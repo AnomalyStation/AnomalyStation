@@ -83,7 +83,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A14 | Nightmare, paradox clone, slaughter and laughter demons, the wizard's last rows | 2 | 10 | 1.5 d | done (two parts: the nightmare and the paradox clone; the demons and the wizard's last rows) |
 | A15 | Revenant | 1 | 6 | 1.5 d | done (branch a15, 3 parts) |
 | A16 | Spies | 1 | 3 | 1.5 d | done |
-| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core; b1 done: the sacrifice; b2 done: tier one and tier two side knowledge with the curses; b3 done (part 1: the rune carver, the armour, the Mask of Madness, the forced combat; part 2: the Shattered Ritual and the ghoul, the Mansus backdoor; part 3: tier four, Space Phase, the Crimson Cleaver, the Lionhunter's Rifle); c1 done: the Path of Ash; next c2, the Path of Void) |
+| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core; b1 done: the sacrifice; b2 done: tier one and tier two side knowledge with the curses; b3 done (part 1: the rune carver, the armour, the Mask of Madness, the forced combat; part 2: the Shattered Ritual and the ghoul, the Mansus backdoor; part 3: tier four, Space Phase, the Crimson Cleaver, the Lionhunter's Rifle); c1 done: the Path of Ash; c2 done: the Path of Void and the roundstart ruleset live; next c3, the Path of Rust) |
 | A18 | Blood cult | 3 (a-c) | 30 | 5 d | planned |
 | A19 | Abductors | 2 (a-b) | 11 | 3 d | planned |
 | A20 | The blob's finish (blob.md B4-B7) | 4 (a-d) | 11 | 6 d | planned |
@@ -496,7 +496,20 @@ long look can end in), the ash spirit (`mob/living/basic/heretic/ash_spirit.dm`)
 heretic summon trait). The ash column is open (`ported_heretic_paths`, DV1455): the tree, the starting knowledge and the paths tab show it.
 The roundstart ruleset stays as it was until the Path of Void lands. The first run of `determine_drafted_knowledge` showed a bad cast in
 the draft's tier pick (the draft of a path had never run before), fixed. Tests: HereticAshPathTests 11, Meta HereticGameplayTests 1 more
-(Volcano Blast and Ashen Passage through a client's action buttons). Next: c2.
+(Volcano Blast and Ashen Passage through a client's action buttons).
+**A17 c2** (the heretic's Path of Void and the heretic in the round). `knowledge/void_lore.dm` whole (the starting knowledge with its
+sub-zero check and the grasp's silence and chill, Void Prison, the Hollow Weave and the ascension's cold check, the Seeking Blade's chill and
+jump to a marked target, the Void Conduit ritual, and Waltz at the End of Time: the void loop, the station-wide void storm, the heretic's
+own storm field, the cold, door and window damage around them, the turned-back bullets and the end with their death),
+`magic/void_phase.dm`, `void_pull.dm` and `void_cold_cone.dm` (with `spells/spell_types/cone/cone_of_cold.dm`, which it needs),
+`structures/void_conduit.dm` whole, `status_effects/void_chill.dm` whole, the void mark and the void passive, `items/voidballd.dm` whole
+(the orb, the prison status, the closing ball), the Hollow Weave and the void cloak with its hood and its pockets
+(`items/heretic_armor.dm:1065-1252`, `datums/storage/subtypes/pockets.dm:220-250`), `datums/proximity_monitor/fields/void_storm.dm`,
+the heretic alternate appearance and `issnowturf`. The void blade, the storm weather and the loops were data only and live already. The
+void column is in `ported_heretic_paths` (DV1455, now ash and void). The roundstart ruleset "Roundstart Heretics" is live with tg's
+weight 3 and minimum population 30 (DV346 no longer lists it). Tests: HereticVoidPathTests 9, Meta HereticGameplayTests 1 more (Void
+Pull through a client's action button) and HereticRoundstartGameplayTests 1 (the ruleset forced from the Dynamic panel makes a heretic),
+DynamicTests moved the heretics to the live list. Next: c3.
 
 **A23 a** (the space pirates). The antagonist and its team (`pirate.dm`: piratespeak, the crew's loot objective counted at the
 cargo hold pad of the pirates' ship, the round-end report), the nine gangs (`pirate_gangs.dm`: the light pool of rogues,

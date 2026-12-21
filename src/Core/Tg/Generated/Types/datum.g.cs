@@ -4212,9 +4212,9 @@ public partial class datum_dynamic_ruleset_roundstart_blood_worm : datum_dynamic
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:136
-[DmPath("/datum/dynamic_ruleset/roundstart/heretic"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_roundstart_heretic : datum_dynamic_ruleset_roundstart
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:136 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/roundstart/heretic")]
+public partial class datum_dynamic_ruleset_roundstart_heretic
 {
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:136
     public datum_dynamic_ruleset_roundstart_heretic()
@@ -6779,9 +6779,9 @@ public partial class datum_atom_hud_alternate_appearance_basic_one_person_revers
 [DmPath("/datum/atom_hud/alternate_appearance/basic/food_demands"), DmGeneratedOnly]
 public partial class datum_atom_hud_alternate_appearance_basic_food_demands : datum_atom_hud_alternate_appearance_basic { }
 
-// tg: code/game/atom/alternate_appearance.dm:232
-[DmPath("/datum/atom_hud/alternate_appearance/basic/heretic"), DmGeneratedOnly, DmInert]
-public partial class datum_atom_hud_alternate_appearance_basic_heretic : datum_atom_hud_alternate_appearance_basic { }
+// tg: code/game/atom/alternate_appearance.dm:232 (the var block of a hand-written class)
+[DmPath("/datum/atom_hud/alternate_appearance/basic/heretic")]
+public partial class datum_atom_hud_alternate_appearance_basic_heretic { }
 
 // tg: code/modules/antagonists/_common/antag_hud.dm:31 (the var block of a hand-written class)
 [DmPath("/datum/atom_hud/alternate_appearance/basic/antagonist_hud")]
@@ -20036,9 +20036,9 @@ public partial class datum_proximity_monitor_advanced_turret_tracking
     }
 }
 
-// tg: code/datums/proximity_monitor/fields/void_storm.dm:7
-[DmPath("/datum/proximity_monitor/advanced/void_storm"), DmGeneratedOnly, DmInert]
-public partial class datum_proximity_monitor_advanced_void_storm : datum_proximity_monitor_advanced
+// tg: code/datums/proximity_monitor/fields/void_storm.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/proximity_monitor/advanced/void_storm")]
+public partial class datum_proximity_monitor_advanced_void_storm
 {
     public DmList turf_effects; // tg: code/datums/proximity_monitor/fields/void_storm.dm:9
 

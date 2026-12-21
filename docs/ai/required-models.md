@@ -395,6 +395,14 @@ These are images only the patient sees (tg's client images, `override` on an inv
   (state `ash_armor`); the burning lantern, a green-tinted lantern
   with a pulsing outline (`icons/obj/lighting.dmi` `lantern`); the ash spirit, a small fast cloud of ash trailing cinders
   (`icons/mob/nonhuman-player/eldritch_mobs.dmi` `ash_walker`). Meanwhile tg's sprites as upright camera-facing pictures (D460).
+- **The heretic's Path of Void** (A17, `items/heretic_blades.dm`, `items/heretic_armor.dm:1065-1252`, `items/voidballd.dm`,
+  `structures/void_conduit.dm`): the void blade, a pale crescent blade that seems to be missing a piece of the world
+  (`icons/obj/weapons/khopesh.dmi` `void_blade`); the Hollow Weave, a robe that is mostly absence (`void_armor`); the void cloak and hood,
+  tar-black cloth with faint runes, whose hood-up state hides the whole cloak (`icons/obj/clothing/suits/armor.dmi` `void_cloak`);
+  the void prison, a small glass orb of swirling darkness (`icons/mob/actions/actions_ecult.dmi` `voidball`) and the larger orb that
+  closes round a prisoner (`voidball_effect`, with the opening and closing flicks); the void conduit, a torn hole in the air that
+  grows from nothing and gives off slow dark rings (`icons/effects/effects.dmi` `void_conduit`). Meanwhile tg's sprites as upright
+  camera-facing pictures (D460).
 - **Drone camogear** (`chameleon/generic_chameleon_clothing.dm:159`, `:250`): the snowflake drone's holographic hat and mask; each
   takes the look of a chosen hat or mask, so it needs those models with a hologram shader on the drone's head. Meanwhile tg's sprites.
 

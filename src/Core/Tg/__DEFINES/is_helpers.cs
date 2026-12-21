@@ -35,6 +35,12 @@ public static partial class GlobalProcs
         return D is datum_weakref;
     }
 
+    // tg: code/__DEFINES/is_helpers.dm:61-67  (GLOB.turfs_snow: the typecache of the snow turfs and their subtypes)
+    public static bool issnowturf(object A)
+    {
+        return A is turf_open_floor_fake_snow || A is turf_open_misc_asteroid_snow || A is turf_open_misc_snow;
+    }
+
     // tg: code/__DEFINES/is_helpers.dm:76
     public static bool isspaceturf(object A)
     {

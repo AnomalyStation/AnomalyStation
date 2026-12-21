@@ -31051,9 +31051,9 @@ public partial class obj_item_heretic_labyrinth_handbook : obj_item
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/voidballd.dm:2
-[DmPath("/obj/item/void_prison"), DmGeneratedOnly, DmInert]
-public partial class obj_item_void_prison : obj_item
+// tg: code/modules/antagonists/heretic/items/voidballd.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/void_prison")]
+public partial class obj_item_void_prison
 {
     // tg: code/modules/antagonists/heretic/items/voidballd.dm:2
     public obj_item_void_prison()

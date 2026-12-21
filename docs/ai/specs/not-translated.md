@@ -5242,14 +5242,20 @@ and the ash blade), the Scorched Mantle (`items/heretic_armor.dm:102-211`), `ite
 summons' base `Initialize`. The ash column is in `ported_heretic_paths` (DV1455). The summon knowledge of the ash spirit was data only
 and live already. tg kept: the fire beam's damage and `fire_blasted` status ignore the heretic's own armour, and the Scorched Mantle's
 timer limb burn (`burn_limbs`) reads the owner after the mantle came off, so taking it off in the first seconds spares the limbs.
+Part c2 translated the Path of Void: `knowledge/void_lore.dm` whole, `magic/void_phase.dm`, `void_pull.dm` and `void_cold_cone.dm` with the
+cone of cold (`cone_of_cold.dm`), `structures/void_conduit.dm` whole, `status_effects/void_chill.dm` whole, the void mark and passive,
+`items/voidballd.dm` whole, the Hollow Weave and the void cloak (`items/heretic_armor.dm:1065-1252`) with its pockets, the void storm
+field (`proximity_monitor/fields/void_storm.dm`), the heretic alternate appearance and `issnowturf`. The column is in
+`ported_heretic_paths` and the "Roundstart Heretics" ruleset is live. tg kept: the void blade's ranged jump lands the heretic behind the
+target even through a wall or a window, as the blade only checks the mark; the Hollow Weave's `on_robes_lost` has an extra argument in tg
+that nothing passes, and the void cloak's `make_invisible` removes the low pressure trait twice.
 Left:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `knowledge/` path lore but the ash path's, `magic/` but the grasp, the shadow cloak, Wave of Desperation, Space Phase and the ash path's, `status_effects/` but the dreams, the ghoul, the crucible's brews, the last resort, the forced combat, the corrosion curse, the paintings' effects, the ash mark and the base and ash passives (the other paths' marks and passives), `structures/` but the crucible and the carving knife, `items/heretic_armor.dm:215-1252` (the other paths' robes), `items/heretic_blades.dm:100-` (the other paths' blades), `basic/heretic/` but the ash spirit (the other summons) | the other paths, their spells, marks, passives, blades and summons (their types stay inert; DV1455 keeps the paths out of the tree) | a heretic | antagonists.md A17 c2-f | (not translated) |
+| `knowledge/` path lore but the ash and void paths', `magic/` but the grasp, the shadow cloak, Wave of Desperation, Space Phase and the ash and void paths', `status_effects/` but the dreams, the ghoul, the crucible's brews, the last resort, the forced combat, the corrosion curse, the paintings' effects, the ash and void marks and the base, ash and void passives (the other paths' marks and passives), `structures/` but the crucible, the carving knife and the void conduit, `items/heretic_armor.dm:215-1064` and `:1253-` (the other paths' robes), `items/heretic_blades.dm:100-` (the other paths' blades), `basic/heretic/` but the ash spirit (the other summons) | the other paths, their spells, marks, passives, blades and summons (their types stay inert; DV1455 keeps the paths out of the tree) | a heretic | antagonists.md A17 c3-f | (not translated) |
 | `status_effects/debuffs.dm:406` | the rusting painting's tile rust (`rust_heretic_act`, the root's no-op until the rust element) | Master of the Rusted Mountain's curse | antagonists.md A17 d (the rust path) | `status_effects/debuffs.cs` |
 | `items/heretic_necks.dm:37-131`, `:171-330` | the crimson medallion (flesh) and the moon amulet (moon) | a heretic of that path | antagonists.md A17 c-f | (not translated) |
-| `knowledge/side_knowledge/tier_one.dm:5` | the void cloak's item (`/obj/item/clothing/suit/hooded/cultrobes/void`, the knowledge is live) | a heretic | antagonists.md A17 c | (not translated) |
 
 ## 404. The giant spiders (antagonists.md A22)
 The package translated `basic/space_fauna/spider/` whole (the growing young: `spider.dm:138-195`, the spiderlings and young spiders

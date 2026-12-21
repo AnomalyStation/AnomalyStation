@@ -53,12 +53,12 @@ public class DynamicTests
             typeof(datum_dynamic_ruleset_midround_from_ghosts_space_changeling), typeof(datum_dynamic_ruleset_midround_from_ghosts_space_changeling_mass),
             typeof(datum_dynamic_ruleset_midround_from_ghosts_xenomorph),
             typeof(datum_dynamic_ruleset_roundstart_meteor), typeof(datum_dynamic_ruleset_midround_from_ghosts_wizard),
-            typeof(datum_dynamic_ruleset_midround_spiders),
+            typeof(datum_dynamic_ruleset_midround_spiders), typeof(datum_dynamic_ruleset_roundstart_heretic),
         })
             Assert.False(Attribute.IsDefined(type, typeof(DmInertAttribute), inherit: false), type.Name + " is inert");
         foreach (Type type in new[]
         {
-            typeof(datum_dynamic_ruleset_roundstart_heretic),
+            typeof(datum_dynamic_ruleset_roundstart_blood_cult),
         })
             Assert.True(Attribute.IsDefined(type, typeof(DmInertAttribute), inherit: false), type.Name + " is live");
     }
@@ -301,9 +301,9 @@ public class DynamicTests
         r.In(() =>
         {
             SSdynamic.set_tier(typeof(datum_dynamic_tier_high), 60);
-            // tg weighs the roundstart heretics 3 at the highest tier; inert here (DV346; the changelings', the example until gaps K1, are live)
-            var heretic = Dm.@new<datum_dynamic_ruleset_roundstart_heretic>(SSdynamic.get_config());
-            Assert.Equal(0f, Dm.num(heretic.get_weight(60, DYNAMIC_TIER_HIGH)));
+            // tg weighs the roundstart blood cult at the highest tier; inert here (DV346; the heretics', the example until the Path of Void, are live)
+            var cult = Dm.@new<datum_dynamic_ruleset_roundstart_blood_cult>(SSdynamic.get_config());
+            Assert.Equal(0f, Dm.num(cult.get_weight(60, DYNAMIC_TIER_HIGH)));
 
             DmList sixty = Dm.list();
             for (int i = 0; i < 60; i++)
@@ -311,8 +311,7 @@ public class DynamicTests
             SSdynamic.rulesets_to_spawn[ROUNDSTART] = 4;
             DmList picked = SSdynamic.pick_roundstart_rulesets(sixty) as DmList;
             Assert.Equal(4, picked.len);
-            Assert.All(Dm.each(picked), t => Assert.Contains(t, new object[] { typeof(datum_dynamic_ruleset_roundstart_traitor), typeof(datum_dynamic_ruleset_roundstart_blood_brother), typeof(datum_dynamic_ruleset_roundstart_nukies),
-                typeof(datum_dynamic_ruleset_roundstart_malf_ai), typeof(datum_dynamic_ruleset_roundstart_revolution), typeof(datum_dynamic_ruleset_roundstart_changeling) })); // the malf AI's since silicons SI8, the revolution's since gaps V1, the changelings' since K1
+            Assert.All(Dm.each(picked), t => Assert.False(Attribute.IsDefined((Type)t, typeof(DmInertAttribute), inherit: false), t + " is inert")); // only live rulesets are picked
 
             Waiting.NoSleep(SSdynamic.queue_ruleset(typeof(datum_dynamic_ruleset_latejoin_traitor)));
             SSdynamic.force_extended();

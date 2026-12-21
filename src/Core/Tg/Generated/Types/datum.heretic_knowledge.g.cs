@@ -899,9 +899,9 @@ public partial class datum_heretic_knowledge_limited_amount_starting_base_rust :
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:51
-[DmPath("/datum/heretic_knowledge/limited_amount/starting/base_void"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_limited_amount_starting_base_void : datum_heretic_knowledge_limited_amount_starting
+// tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:51 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/limited_amount/starting/base_void")]
+public partial class datum_heretic_knowledge_limited_amount_starting_base_void
 {
     // tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:51
     public datum_heretic_knowledge_limited_amount_starting_base_void()
@@ -1137,9 +1137,9 @@ public partial class datum_heretic_knowledge_blade_upgrade_rust : datum_heretic_
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:186
-[DmPath("/datum/heretic_knowledge/blade_upgrade/void"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_blade_upgrade_void : datum_heretic_knowledge_blade_upgrade
+// tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:186 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/blade_upgrade/void")]
+public partial class datum_heretic_knowledge_blade_upgrade_void
 {
     // tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:186
     public datum_heretic_knowledge_blade_upgrade_void()
@@ -1496,9 +1496,9 @@ public partial class datum_heretic_knowledge_ultimate_rust_final : datum_heretic
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:297
-[DmPath("/datum/heretic_knowledge/ultimate/void_final"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_ultimate_void_final : datum_heretic_knowledge_ultimate
+// tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:297 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/ultimate/void_final")]
+public partial class datum_heretic_knowledge_ultimate_void_final
 {
     public datum_looping_sound_void_loop sound_loop; // tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:311
     public datum_weather_void_storm storm; // tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:313
@@ -1699,9 +1699,9 @@ public partial class datum_heretic_knowledge_armor_rust : datum_heretic_knowledg
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:145
-[DmPath("/datum/heretic_knowledge/armor/void"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_armor_void : datum_heretic_knowledge_armor
+// tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:145 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/armor/void")]
+public partial class datum_heretic_knowledge_armor_void
 {
     // tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:145
     public datum_heretic_knowledge_armor_void()
@@ -1870,9 +1870,9 @@ public partial class datum_heretic_knowledge_feast_of_owls
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:105
-[DmPath("/datum/heretic_knowledge/void_prison"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_void_prison : datum_heretic_knowledge
+// tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:105 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/void_prison")]
+public partial class datum_heretic_knowledge_void_prison
 {
     public DmList closet_blacklist; // tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:125
 
@@ -1899,9 +1899,9 @@ public partial class datum_heretic_knowledge_void_prison : datum_heretic_knowled
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:216
-[DmPath("/datum/heretic_knowledge/void_conduit"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_void_conduit : datum_heretic_knowledge
+// tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:216 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/void_conduit")]
+public partial class datum_heretic_knowledge_void_conduit
 {
     // tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:216
     public datum_heretic_knowledge_void_conduit()

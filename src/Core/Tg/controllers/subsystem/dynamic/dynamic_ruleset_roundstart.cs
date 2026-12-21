@@ -84,6 +84,16 @@ public partial class datum_dynamic_ruleset_roundstart_changeling : datum_dynamic
     }
 }
 
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:136
+public partial class datum_dynamic_ruleset_roundstart_heretic : datum_dynamic_ruleset_roundstart
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:144
+    public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
+    {
+        await candidate.add_antag_datum(typeof(datum_antagonist_heretic));
+    }
+}
+
 // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:239
 public partial class datum_dynamic_ruleset_roundstart_nukies : datum_dynamic_ruleset_roundstart
 {

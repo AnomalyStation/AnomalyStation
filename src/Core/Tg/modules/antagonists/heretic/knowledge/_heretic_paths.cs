@@ -43,6 +43,7 @@ public static partial class GlobalProcs
     private static readonly FrozenSet<Type> ported_heretic_paths = new HashSet<Type>
     {
         typeof(datum_heretic_knowledge_tree_column_ash),
+        typeof(datum_heretic_knowledge_tree_column_void),
     }.ToFrozenSet();
 
     /// TRUE when the heretic path column is offered to heretics (DV1455).

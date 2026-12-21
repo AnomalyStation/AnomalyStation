@@ -104,3 +104,16 @@ public partial class datum_status_effect_eldritch_ash : datum_status_effect_eldr
         await base.on_effect();
     }
 }
+
+// MARK OF VOID
+// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:108
+public partial class datum_status_effect_eldritch_void : datum_status_effect_eldritch
+{
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:111
+    public override async DmTask on_effect()
+    {
+        await owner.apply_status_effect(typeof(datum_status_effect_void_chill), 3);
+        await owner.adjust_silence(10 * SECONDS);
+        await base.on_effect();
+    }
+}

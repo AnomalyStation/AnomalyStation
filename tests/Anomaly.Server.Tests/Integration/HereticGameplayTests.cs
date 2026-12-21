@@ -542,6 +542,45 @@ public class HereticGameplayTests
         Assert.Empty(runtimes);
     }
 
+    [MetaServerFact]
+    public void On_MetaStation_a_void_heretic_presses_Void_Pull_to_drag_a_crewman_in_and_chill_him()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19621, TimeoutSteps = 60000 },
+            MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
+        RealHeadlessWorld.Player her = w.Join("Heretic");
+        RealHeadlessWorld.Player crew = w.Join("Crew");
+        var heretic = (mob_living_carbon_human)w.MobOf(her);
+        var crewman = (mob_living_carbon_human)w.MobOf(crew);
+        w.Run(4 * Second);
+        var runtimes = new List<Exception>();
+        Action<Exception> previous = w.World.RuntimeErrorSink;
+        w.World.RuntimeErrorSink = e => { runtimes.Add(e); previous?.Invoke(e); };
+
+        Do(w, () => Waiting.NoSleep(heretic.mind.add_antag_datum(typeof(datum_antagonist_heretic))));
+        w.Run(2 * Second);
+        var (pull, start) = In(w, () =>
+        {
+            var antag = GET_HERETIC(heretic);
+            Waiting.NoSleep(antag.gain_knowledge(typeof(datum_heretic_knowledge_spell_void_pull)));
+            turf stand = get_turf(heretic);
+            turf spot = Dm.each<turf>(range(2, stand)).OrderBy(t => t.dm_id).First(t => get_dist(t, stand) == 2 && t is turf_open_floor && !Dm.truthy(t.density) && !Dm.each<mob>(t.contents).Any());
+            Waiting.NoSleep(crewman.forceMove(spot));
+            return ((antag.get_knowledge(typeof(datum_heretic_knowledge_spell_void_pull)) as datum_heretic_knowledge_spell).created_action_ref as datum_action_cooldown_spell_aoe_void_pull, spot);
+        });
+        w.Run(Second);
+        Assert.NotNull(pull);
+
+        float before = In(w, () => Dm.num(crewman.get_brute_loss()));
+        long button = In(w, () => ((atom_movable_screen_movable_action_button)pull.viewers[heretic.hud_used]).dm_id);
+        Assert.True(her.Session.Click(new ClickTarget(TargetKind.Screen, button, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None));
+        w.Run(2 * Second);
+        Assert.True(In(w, () => get_dist(crewman, heretic) <= 1));
+        Assert.True(In(w, () => Dm.num(crewman.get_brute_loss())) >= before + 30);
+        Assert.NotNull(In(w, () => crewman.has_status_effect(typeof(datum_status_effect_void_chill))));
+
+        Assert.Empty(runtimes);
+    }
+
     private static void Submit(RealHeadlessWorld w, RealHeadlessWorld.Player p, string entry)
     {
         UiWindowState window = p.Session.Replica.UiWindows.Values.FirstOrDefault(v => v.Interface == "ListInputWindow");

@@ -1368,9 +1368,9 @@ public partial class obj_effect_abstract_mystery_box_item
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/voidballd.dm:101
-[DmPath("/obj/effect/abstract/voidball"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_abstract_voidball : obj_effect_abstract
+// tg: code/modules/antagonists/heretic/items/voidballd.dm:101 (the var block of a hand-written class)
+[DmPath("/obj/effect/abstract/voidball")]
+public partial class obj_effect_abstract_voidball
 {
     // tg: code/modules/antagonists/heretic/items/voidballd.dm:101
     public obj_effect_abstract_voidball()

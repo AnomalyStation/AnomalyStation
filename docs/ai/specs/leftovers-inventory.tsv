@@ -323,7 +323,7 @@ not-translated s117		`abductor_items.dm:318`	B	4: antag: abductors (their guide)
 not-translated s117		`paper.dm:516`, `stamps.dm:22`	C	DV44, DV300: stamp and logo tgui assets				
 not-translated s135		syndicatebomb.dm:74 GLOB.active_cosmic_fields	B	4: antag: heretic (cosmic fields)				
 not-translated s135		syndicatebomb.dm:687, :710	C	tg's runtime bug (typepath read) kept out on purpose				
-not-translated s132		dynamic_ruleset_roundstart.dm, dynamic_ruleset_midround.dm, dynamic_ruleset_late	B	4: antags (heretic, cult, ninja, spies, nations...; the spiders came with A22, the pirates with A23); the blob infection with blob plan B7 (the wizard's and the blob's rulesets are live)				
+not-translated s132		dynamic_ruleset_roundstart.dm, dynamic_ruleset_midround.dm, dynamic_ruleset_late	B	4: antags (cult, ninja, spies, nations...; the spiders came with A22, the pirates with A23); the blob infection with blob plan B7 (the wizard's and the blob's rulesets are live)				
 not-translated s132		universal_icon.dm:443-452, :466-479	C	D104: the server reads no .dmi				
 not-translated s132		antags.dm:146	C	DV44: lazy spritesheet, a deliberate shortcut				
 not-translated s139		polling.dm:98	SITE					
@@ -521,7 +521,7 @@ live-partial		/mob/eye/blob pick_blobbernaut_candidate	B	4: blob plan B5 (spores
 live-partial		/mob/eye/blob on_poll_concluded	B	4: blob plan B5 (spores, zombies, blobbernauts)		new since the plan: B5 not_translated the blobbernaut (the blob's minions)	src/Core/Tg/Generated/LivePartial	
 live-partial		/obj/structure/blob/special/factory register_mob	B	4: blob plan B5 (spores, zombies, blobbernauts)		new since the plan: B5 not_translated the factory's spores and zombies (the blob's minions)	src/Core/Tg/Generated/LivePartial	
 live-partial		/obj/structure/blob/special/factory assign_blobbernaut	B	4: blob plan B5 (spores, zombies, blobbernauts)		new since the plan: B5 not_translated the factory's blobbernaut (the blob's minions)	src/Core/Tg/Generated/LivePartial	
-not-translated s277		`datums/storage/subtypes/pockets.dm:220-235`, `heretic/items/unfathomable_curio.	B	4: antag: heretic		new since the plan: the void cloak's pockets and the heretic's curio belt	(generated, inert)	
+not-translated s277		`heretic/items/unfathomable_curio.	B	4: antag: heretic		new since the plan: the heretic's curio belt (the void cloak's pockets are live)	(generated, inert)	
 not-translated s280		`code/modules/mob/living/living.dm:2431`, `:2438`, `:2455`, `:2472`, `:2498`, `:	C	a seam, BYOND-only or never: C: DV882 (the first-person camera's pitch looks at the levels the client draws)		new since the plan: looking up and down: `can_look_up`, `end_look`, `look_up`, `get_looking_turf`, `look_down` and the Look Up and Look Down	`modules/mob/living/living.cs`	
 not-translated s280		`code/modules/mob/living/carbon/life.dm:145`, `:401`	C	a seam, BYOND-only or never: C: never		new since the plan: the carbon `check_breath` and its `handle_suffocation`: dead code in tg (every carbon is a human or an alien, and both o	`modules/mob/living/carbon/life.cs`	
 not-translated s282		`code/modules/antagonists/blob/structures/factory.dm:50`	SITE	the register row of a current Dm.Deferred site		new since the plan: `Be_Pulsed`'s spore: a pulsed factory makes no spore (`Dm.Deferred`; the spores, their AI and the `blob_minion` componen	`modules/antagonists/blob/structures/factory.cs`	

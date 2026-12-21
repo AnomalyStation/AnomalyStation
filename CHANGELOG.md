@@ -10,6 +10,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Added
 
 - Heretics can take the Path of Ash: fire spells, a burning lantern, the Scorched Mantle and the Ashlord's ascension.
+- Heretics now appear in rounds, and can take the Path of Void: cold spells, a void prison, the void cloak and a storm of the Waltz at the End of Time.
 - While you drag an item in the inventory, every slot, hand, bag and strip-menu slot it fits in is outlined green.
 
 ### Changed

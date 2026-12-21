@@ -4749,9 +4749,9 @@ public partial class datum_action_cooldown_spell_pointed_rust_construction : dat
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/void_phase.dm:2
-[DmPath("/datum/action/cooldown/spell/pointed/void_phase"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_pointed_void_phase : datum_action_cooldown_spell_pointed
+// tg: code/modules/antagonists/heretic/magic/void_phase.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/pointed/void_phase")]
+public partial class datum_action_cooldown_spell_pointed_void_phase
 {
     public float min_cast_range = 3; // tg: code/modules/antagonists/heretic/magic/void_phase.dm:21
     public float damage_radius = 1; // tg: code/modules/antagonists/heretic/magic/void_phase.dm:23
@@ -5450,9 +5450,9 @@ public partial class datum_action_cooldown_spell_cone_staggered_entropic_plume :
     }
 }
 
-// tg: code/modules/spells/spell_types/cone/cone_of_cold.dm:2
-[DmPath("/datum/action/cooldown/spell/cone/staggered/cone_of_cold"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_cone_staggered_cone_of_cold : datum_action_cooldown_spell_cone_staggered
+// tg: code/modules/spells/spell_types/cone/cone_of_cold.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/cone/staggered/cone_of_cold")]
+public partial class datum_action_cooldown_spell_cone_staggered_cone_of_cold
 {
     public float turf_freeze_type = 2; // tg: code/modules/spells/spell_types/cone/cone_of_cold.dm:18
     public float unfreeze_turf_duration = 450; // tg: code/modules/spells/spell_types/cone/cone_of_cold.dm:21
@@ -5478,9 +5478,9 @@ public partial class datum_action_cooldown_spell_cone_staggered_cone_of_cold : d
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/void_cold_cone.dm:2
-[DmPath("/datum/action/cooldown/spell/cone/staggered/cone_of_cold/void"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_cone_staggered_cone_of_cold_void : datum_action_cooldown_spell_cone_staggered_cone_of_cold
+// tg: code/modules/antagonists/heretic/magic/void_cold_cone.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/cone/staggered/cone_of_cold/void")]
+public partial class datum_action_cooldown_spell_cone_staggered_cone_of_cold_void
 {
     // tg: code/modules/antagonists/heretic/magic/void_cold_cone.dm:2
     public datum_action_cooldown_spell_cone_staggered_cone_of_cold_void()
@@ -5953,9 +5953,9 @@ public partial class datum_action_cooldown_spell_aoe_fiery_rebirth
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/void_pull.dm:2
-[DmPath("/datum/action/cooldown/spell/aoe/void_pull"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_aoe_void_pull : datum_action_cooldown_spell_aoe
+// tg: code/modules/antagonists/heretic/magic/void_pull.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/aoe/void_pull")]
+public partial class datum_action_cooldown_spell_aoe_void_pull
 {
     // tg: code/modules/antagonists/heretic/magic/void_pull.dm:2
     public datum_action_cooldown_spell_aoe_void_pull()

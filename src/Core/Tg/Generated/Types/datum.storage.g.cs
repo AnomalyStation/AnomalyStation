@@ -1368,9 +1368,9 @@ public partial class datum_storage_pockets_helmet
     }
 }
 
-// tg: code/datums/storage/subtypes/pockets.dm:221
-[DmPath("/datum/storage/pockets/void_cloak"), DmGeneratedOnly, DmInert]
-public partial class datum_storage_pockets_void_cloak : datum_storage_pockets
+// tg: code/datums/storage/subtypes/pockets.dm:221 (the var block of a hand-written class)
+[DmPath("/datum/storage/pockets/void_cloak")]
+public partial class datum_storage_pockets_void_cloak
 {
     // tg: code/datums/storage/subtypes/pockets.dm:221
     public datum_storage_pockets_void_cloak()

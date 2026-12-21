@@ -161,3 +161,68 @@ public partial class datum_status_effect_heretic_passive_ash : datum_status_effe
         return dot;
     }
 }
+
+//---- Void Passive
+// Level 1 Cold and Low pressure resist
+// Level 2 No breathe
+// Level 3 No slip on water/ice
+// tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:689
+public partial class datum_status_effect_heretic_passive_void : datum_status_effect_heretic_passive
+{
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:701
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        object dot = await base.on_apply(__extra);
+        owner.add_traits(Dm.list(TRAIT_RESISTCOLD, TRAIT_RESISTLOWPRESSURE), REF(this));
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:705
+    public override void heretic_level_upgrade(datum source = null)
+    {
+        base.heretic_level_upgrade(source);
+        ADD_TRAIT(owner, TRAIT_NOBREATH, REF(this));
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:709
+    public override void heretic_level_final(datum source = null)
+    {
+        base.heretic_level_final(source);
+        owner.add_traits(Dm.list(TRAIT_NO_SLIP_WATER, TRAIT_NO_SLIP_ICE, TRAIT_NO_SLIP_SLIDE), REF(this));
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:713
+    public override async DmTask<object> on_remove()
+    {
+        owner.remove_traits(Dm.list(TRAIT_RESISTCOLD, TRAIT_RESISTLOWPRESSURE, TRAIT_NOBREATH, TRAIT_NO_SLIP_WATER, TRAIT_NO_SLIP_ICE, TRAIT_NO_SLIP_SLIDE), REF(this));
+        return await base.on_remove();
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:717
+    public override async DmTask<object> tick(object seconds_between_ticks = null)
+    {
+        object dot = await base.tick(seconds_between_ticks);
+        float seconds = Dm.num(seconds_between_ticks);
+        float seconds_gained = 0;
+        foreach (mob_living nearby_guy in Dm.each<mob_living>(oview(4, owner)))
+        {
+            // -75c required - easily achievable with void chill but can also be achieved via spacing (even on icebox)
+            if (Dm.eq(nearby_guy.stat, DEAD) || Dm.num(nearby_guy.bodytemperature) > T0C - 75)
+                continue;
+            if (ismonkey(nearby_guy) && nearby_guy.mind == null)
+                continue;
+
+            seconds_gained += seconds;
+            if (seconds_gained >= 6)
+                break;
+        }
+
+        seconds_of_cold += seconds_gained;
+        if (seconds_of_cold < 30)
+            return dot;
+
+        seconds_of_cold = 0;
+        recharge_spells();
+        return dot;
+    }
+}

@@ -181,3 +181,33 @@ public partial class datum_storage_pockets_helmet : datum_storage_pockets
         ));
     }
 }
+
+///Void cloak pocket
+// tg: code/datums/storage/subtypes/pockets.dm:220
+public partial class datum_storage_pockets_void_cloak : datum_storage_pockets
+{
+    // tg: code/datums/storage/subtypes/pockets.dm:224
+    [DmParams("parent", "max_slots", "max_specific_storage", "max_total_storage")]
+    public override async DmTask New(params object[] __extra)
+    {
+        await base.New(__extra);
+        set_holdable(
+            can_hold_list: Dm.list(
+                typeof(obj_item_ammo_box_speedloader_strilka310_lionhunter),
+                typeof(obj_item_bodypart), // Bodyparts are often used in rituals. They're also often normal sized, so you can only fit one.
+                typeof(obj_item_clothing_neck_eldritch_amulet),
+                typeof(obj_item_clothing_neck_heretic_focus),
+                typeof(obj_item_codex_cicatrix),
+                typeof(obj_item_eldritch_potion),
+                typeof(obj_item_food_grown_flower_poppy), // Used to regain a Living Heart.
+                typeof(obj_item_melee_rune_carver),
+                typeof(obj_item_melee_sickly_blade), // Normal sized, so you can only fit one.
+                typeof(obj_item_organ), // Organs are also often used in rituals.
+                typeof(obj_item_reagent_containers_cup_beaker_eldritch)
+            ),
+            exception_hold_list: Dm.list(
+                typeof(obj_item_bodypart),
+                typeof(obj_item_melee_sickly_blade)
+            ));
+    }
+}

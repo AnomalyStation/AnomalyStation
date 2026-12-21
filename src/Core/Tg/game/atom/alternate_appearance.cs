@@ -340,6 +340,18 @@ public partial class datum_atom_hud_alternate_appearance_basic_blessed_aware : d
     }
 }
 
+// tg: code/game/atom/alternate_appearance.dm:230
+public partial class datum_atom_hud_alternate_appearance_basic_heretic : datum_atom_hud_alternate_appearance_basic
+{
+    // tg: code/game/atom/alternate_appearance.dm:232
+    public override object mobShouldSee(mob viewer = null)
+    {
+        if (IS_HERETIC_OR_MONSTER(viewer))
+            return TRUE;
+        return FALSE;
+    }
+}
+
 /// Only shows the image to one person
 // tg: code/game/atom/alternate_appearance.dm:206
 public partial class datum_atom_hud_alternate_appearance_basic_one_person : datum_atom_hud_alternate_appearance_basic

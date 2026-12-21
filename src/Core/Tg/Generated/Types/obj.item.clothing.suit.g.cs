@@ -403,9 +403,9 @@ public partial class obj_item_clothing_suit_hooded_cultrobes_eldritch_rust : obj
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1066
-[DmPath("/obj/item/clothing/suit/hooded/cultrobes/eldritch/void"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_suit_hooded_cultrobes_eldritch_void : obj_item_clothing_suit_hooded_cultrobes_eldritch
+// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1066 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/hooded/cultrobes/eldritch/void")]
+public partial class obj_item_clothing_suit_hooded_cultrobes_eldritch_void
 {
     public float stealth_cooldown = 0; // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1075
     public object stealth_timer; // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1077
@@ -423,9 +423,9 @@ public partial class obj_item_clothing_suit_hooded_cultrobes_eldritch_void : obj
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1152
-[DmPath("/obj/item/clothing/suit/hooded/cultrobes/void"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_suit_hooded_cultrobes_void : obj_item_clothing_suit_hooded_cultrobes
+// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1152 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/hooded/cultrobes/void")]
+public partial class obj_item_clothing_suit_hooded_cultrobes_void
 {
     public float hood_up = 0; // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1165
 

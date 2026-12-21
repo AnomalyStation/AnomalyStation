@@ -200,3 +200,186 @@ public partial class datum_action_item_action_toggle_flames : datum_action_item_
         return null;
     }
 }
+
+// Void
+// Gives you a short stealth when you are hit
+// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1065
+public partial class obj_item_clothing_suit_hooded_cultrobes_eldritch_void : obj_item_clothing_suit_hooded_cultrobes_eldritch
+{
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1079
+    public override void on_robes_lost(mob_living user = null)
+    {
+        base.on_robes_lost(user);
+        if (!Dm.truthy(timeleft(stealth_timer)))
+            return;
+        // Remove from stealth when you lose the robes
+        deltimer(stealth_timer);
+        end_stealth(user as mob_living_carbon_human);
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1087
+    public override void robes_side_effect(mob_living user = null)
+    {
+        base.robes_side_effect(user);
+        user.adjust_bodytemperature(-INFINITY);
+        ADD_TRAIT(user, TRAIT_HYPOTHERMIC, REF(this));
+        if (!isliving(user))
+            return;
+        Waiting.NoSleep(user.apply_status_effect(typeof(datum_status_effect_frozenstasis_irresistable)));
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1096
+    public override async DmTask<object> hit_reaction(mob_living_carbon_human owner = null, atom_movable hitby = null, string attack_text = null, float? final_block_chance = null, float? damage = null, float? attack_type = null, string damage_type = null)
+    {
+        object dot = await base.hit_reaction(owner, hitby, attack_text, final_block_chance, damage, attack_type, damage_type);
+        if (!(stealth_cooldown <= world.time)) // !COOLDOWN_FINISHED(src, stealth_cooldown)
+            return dot;
+        stealth_cooldown = world.time + 20 * SECONDS; // COOLDOWN_START(src, stealth_cooldown, 20 SECONDS)
+        stealth_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(end_stealth), owner), 5 * SECONDS, TIMER_STOPPABLE, file: "code/modules/antagonists/heretic/items/heretic_armor.dm", line: 1101);
+        owner.alpha = 0;
+        return TRUE;
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1105
+    public virtual void end_stealth(mob_living_carbon_human owner = null)
+    {
+        animate(owner, Dm.named("time", 1 * SECONDS), Dm.named("alpha", Dm.initial(owner, (mob_living_carbon_human p) => p.alpha)));
+    }
+}
+
+// Void cloak. Turns invisible with the hood up, lets you hide stuff.
+// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1126
+public partial class obj_item_clothing_head_hooded_cult_hoodie_void : obj_item_clothing_head_hooded_cult_hoodie
+{
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1141
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        add_traits(Dm.list(TRAIT_NO_STRIP, TRAIT_EXAMINE_SKIP), INNATE_TRAIT);
+        return dot;
+    }
+}
+
+// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1145
+public partial class obj_item_clothing_suit_hooded_cultrobes_void : obj_item_clothing_suit_hooded_cultrobes
+{
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1169
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep(create_storage(storage_type: typeof(datum_storage_pockets_void_cloak)));
+        make_visible();
+        ADD_TRAIT(this, TRAIT_CONTRABAND_BLOCKER, INNATE_TRAIT);
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1175
+    public override void on_hood_up(obj_item_clothing_head_hooded hood = null)
+    {
+        hood_up = TRUE;
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1178
+    public override void on_hood_down(obj_item_clothing_head_hooded hood = null)
+    {
+        hood_up = FALSE;
+        make_visible();
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1181
+    public override async DmTask equipped__proc(mob user = null, object slot = null, float? initial = null)
+    {
+        await base.equipped__proc(user, slot, initial);
+        if (Dm.truthy(Dm.bitand(slot, ITEM_SLOT_OCLOTHING)))
+        {
+            RegisterSignal(user, COMSIG_MOB_EQUIPPED_ITEM, nameof(hide_item));
+            RegisterSignal(user, COMSIG_MOB_UNEQUIPPED_ITEM, nameof(show_item));
+        }
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1186
+    public override async DmTask<object> dropped(mob user = null, float? silent = null, params object[] __extra)
+    {
+        object dot = await base.dropped(user, silent, __extra);
+        UnregisterSignal(user, Dm.list(COMSIG_MOB_UNEQUIPPED_ITEM, COMSIG_MOB_EQUIPPED_ITEM));
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1190
+    [SignalHandler]
+    public virtual void hide_item(datum source = null, obj_item item = null, object slot = null)
+    {
+        if (Dm.truthy(Dm.bitand(slot, ITEM_SLOT_SUITSTORE)))
+            item.add_traits(Dm.list(TRAIT_NO_STRIP, TRAIT_NO_WORN_ICON, TRAIT_EXAMINE_SKIP), REF(this));
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1195
+    [SignalHandler]
+    public virtual void show_item(datum source = null, obj_item item = null, object slot = null)
+    {
+        item.remove_traits(Dm.list(TRAIT_NO_STRIP, TRAIT_NO_WORN_ICON, TRAIT_EXAMINE_SKIP), REF(this));
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1199
+    public override async DmTask<object> examine(mob user = null, params object[] __extra)
+    {
+        object dot = await base.examine(user, __extra);
+        if (!IS_HERETIC(user) || !Dm.truthy(hood_up))
+            return dot;
+
+        // Let examiners know this works as a focus only if the hood is down
+        Dm.append(ref dot, span_notice(I18n.T("Allows you to cast heretic spells while the hood is down.")));
+        Dm.append(ref dot, span_notice(I18n.T("Is space worthy as long as the hood is down.")));
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1208
+    public override object can_create_hood()
+    {
+        if (!isliving(loc))
+            throw new DmCrashException(Dm.text("[] attempted to make a hood on a non-living thing: []", this, loc), "code/modules/antagonists/heretic/items/heretic_armor.dm", 1210);
+        var wearer = (mob_living)loc;
+        if (IS_HERETIC_OR_MONSTER(wearer))
+            return TRUE;
+
+        loc.balloon_alert(loc as mob, I18n.T("can't get the hood up!"));
+        return FALSE;
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1217
+    public override async DmTask on_hood_created(obj_item_clothing_head_hooded hood = null)
+    {
+        await base.on_hood_created(hood);
+        make_invisible();
+    }
+
+    /// Makes our cloak "invisible". Not the wearer, the cloak itself.
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1222
+    public virtual void make_invisible()
+    {
+        add_traits(Dm.list(TRAIT_NO_STRIP, TRAIT_EXAMINE_SKIP), REF(this));
+        flags_cover = Dm.bitor(flags_cover, ALLOW_SURGERY_THROUGH);
+
+        if (isliving(loc))
+        {
+            loc.remove_traits(Dm.list(TRAIT_RESISTLOWPRESSURE, TRAIT_RESISTCOLD), REF(this));
+            loc.balloon_alert(loc as mob, I18n.T("cloak hidden"));
+            loc.visible_message(span_notice(I18n.T("Light shifts around [], making the cloak around them invisible!", loc)));
+        }
+    }
+
+    /// Makes our cloak "visible" again.
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1235
+    public virtual void make_visible()
+    {
+        remove_traits(Dm.list(TRAIT_NO_STRIP, TRAIT_EXAMINE_SKIP), REF(this));
+        flags_cover = Dm.bitand(flags_cover, ~ALLOW_SURGERY_THROUGH);
+
+        if (isliving(loc))
+        {
+            loc.add_traits(Dm.list(TRAIT_RESISTLOWPRESSURE, TRAIT_RESISTCOLD), REF(this));
+            loc.balloon_alert(loc as mob, I18n.T("cloak revealed"));
+            loc.visible_message(span_notice(I18n.T("A kaleidoscope of colours collapses around [], a cloak appearing suddenly around their person!", loc)));
+        }
+    }
+}

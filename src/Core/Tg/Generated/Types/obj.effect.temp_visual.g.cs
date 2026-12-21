@@ -2774,9 +2774,9 @@ public partial class obj_effect_temp_visual_destabilising_tear : obj_effect_temp
     }
 }
 
-// tg: code/modules/antagonists/heretic/structures/void_conduit.dm:106
-[DmPath("/obj/effect/temp_visual/void_conduit_opening"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_void_conduit_opening : obj_effect_temp_visual
+// tg: code/modules/antagonists/heretic/structures/void_conduit.dm:106 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/void_conduit_opening")]
+public partial class obj_effect_temp_visual_void_conduit_opening
 {
     // tg: code/modules/antagonists/heretic/structures/void_conduit.dm:106
     public obj_effect_temp_visual_void_conduit_opening()

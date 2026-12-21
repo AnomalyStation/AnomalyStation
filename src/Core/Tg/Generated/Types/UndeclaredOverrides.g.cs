@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 108 rows over 65 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 105 rows over 63 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -42,8 +42,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_clothing_suit_hooded_cultrobes_cult_shield), "equipped"), // /obj/item/clothing/suit/hooded/cultrobes/cult_shield (tg: code/modules/antagonists/cult/cult_armor.dm:225)
         (typeof(obj_item_clothing_suit_hooded_cultrobes_eldritch_moon), "dropped"), // /obj/item/clothing/suit/hooded/cultrobes/eldritch/moon (tg: code/modules/antagonists/heretic/items/heretic_armor.dm:625)
         (typeof(obj_item_clothing_suit_hooded_cultrobes_eldritch_moon), "equipped"), // /obj/item/clothing/suit/hooded/cultrobes/eldritch/moon (tg: code/modules/antagonists/heretic/items/heretic_armor.dm:582)
-        (typeof(obj_item_clothing_suit_hooded_cultrobes_void), "dropped"), // /obj/item/clothing/suit/hooded/cultrobes/void (tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1193)
-        (typeof(obj_item_clothing_suit_hooded_cultrobes_void), "equipped"), // /obj/item/clothing/suit/hooded/cultrobes/void (tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1187)
         (typeof(obj_item_clothing_suit_armor_abductor_vest), "ui_action_click"), // /obj/item/clothing/suit/armor/abductor/vest (tg: code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:147)
         (typeof(obj_item_clothing_neck_heretic_focus_crimson_medallion), "attack_self"), // /obj/item/clothing/neck/heretic_focus/crimson_medallion (tg: code/modules/antagonists/heretic/items/heretic_necks.dm:105)
         (typeof(obj_item_clothing_neck_heretic_focus_crimson_medallion), "dropped"), // /obj/item/clothing/neck/heretic_focus/crimson_medallion (tg: code/modules/antagonists/heretic/items/heretic_necks.dm:81)
@@ -104,7 +102,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_blood_beam), "ranged_interact_with_atom"), // /obj/item/blood_beam (tg: code/modules/antagonists/cult/cult_items.dm:986)
         (typeof(obj_item_heretic_labyrinth_handbook), "interact_with_atom"), // /obj/item/heretic_labyrinth_handbook (tg: code/modules/antagonists/heretic/items/labyrinth_handbook.dm:55)
         (typeof(obj_item_heretic_labyrinth_handbook), "ranged_interact_with_atom"), // /obj/item/heretic_labyrinth_handbook (tg: code/modules/antagonists/heretic/items/labyrinth_handbook.dm:60)
-        (typeof(obj_item_void_prison), "attack_self"), // /obj/item/void_prison (tg: code/modules/antagonists/heretic/items/voidballd.dm:13)
         (typeof(obj_item_energy_katana), "dropped"), // /obj/item/energy_katana (tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:61)
         (typeof(obj_item_energy_katana), "equipped"), // /obj/item/energy_katana (tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:56)
         (typeof(obj_item_energy_katana), "ranged_interact_with_atom_secondary"), // /obj/item/energy_katana (tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:48)

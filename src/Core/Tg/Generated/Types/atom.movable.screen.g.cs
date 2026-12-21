@@ -3489,9 +3489,9 @@ public partial class atom_movable_screen_alert_status_effect_ghoul : atom_movabl
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/void_chill.dm:99
-[DmPath("/atom/movable/screen/alert/status_effect/void_chill"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_alert_status_effect_void_chill : atom_movable_screen_alert_status_effect
+// tg: code/modules/antagonists/heretic/status_effects/void_chill.dm:99 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/alert/status_effect/void_chill")]
+public partial class atom_movable_screen_alert_status_effect_void_chill
 {
     // tg: code/modules/antagonists/heretic/status_effects/void_chill.dm:99
     public atom_movable_screen_alert_status_effect_void_chill()

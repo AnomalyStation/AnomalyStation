@@ -14640,9 +14640,9 @@ public partial class obj_structure_lock_tear : obj_structure
     }
 }
 
-// tg: code/modules/antagonists/heretic/structures/void_conduit.dm:2
-[DmPath("/obj/structure/void_conduit"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_void_conduit : obj_structure
+// tg: code/modules/antagonists/heretic/structures/void_conduit.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/structure/void_conduit")]
+public partial class obj_structure_void_conduit
 {
     public DmList overlayed_turfs; // tg: code/modules/antagonists/heretic/structures/void_conduit.dm:12
     public float effect_range = 8; // tg: code/modules/antagonists/heretic/structures/void_conduit.dm:14

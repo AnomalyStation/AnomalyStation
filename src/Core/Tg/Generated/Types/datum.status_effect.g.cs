@@ -3853,9 +3853,9 @@ public partial class datum_status_effect_eldritch_sleep
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/voidballd.dm:58
-[DmPath("/datum/status_effect/void_prison"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_void_prison : datum_status_effect
+// tg: code/modules/antagonists/heretic/items/voidballd.dm:58 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/void_prison")]
+public partial class datum_status_effect_void_prison
 {
     public obj_effect_abstract_voidball stasis_overlay; // tg: code/modules/antagonists/heretic/items/voidballd.dm:62
 
@@ -4569,9 +4569,9 @@ public partial class datum_status_effect_heretic_passive_rust : datum_status_eff
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:690
-[DmPath("/datum/status_effect/heretic_passive/void"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_heretic_passive_void : datum_status_effect_heretic_passive
+// tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:690 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/heretic_passive/void")]
+public partial class datum_status_effect_heretic_passive_void
 {
     public float seconds_of_cold = 0; // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:699
 
@@ -4645,9 +4645,9 @@ public partial class datum_status_effect_eldritch_rust : datum_status_effect_eld
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:109
-[DmPath("/datum/status_effect/eldritch/void"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_eldritch_void : datum_status_effect_eldritch
+// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:109 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/eldritch/void")]
+public partial class datum_status_effect_eldritch_void
 {
     // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:109
     public datum_status_effect_eldritch_void()
@@ -4708,9 +4708,9 @@ public partial class datum_status_effect_eldritch_moon : datum_status_effect_eld
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/void_chill.dm:6
-[DmPath("/datum/status_effect/void_chill"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_void_chill : datum_status_effect
+// tg: code/modules/antagonists/heretic/status_effects/void_chill.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/void_chill")]
+public partial class datum_status_effect_void_chill
 {
     public object stacks; // tg: code/modules/antagonists/heretic/status_effects/void_chill.dm:13
     public float stack_limit = 5; // tg: code/modules/antagonists/heretic/status_effects/void_chill.dm:15
@@ -4728,9 +4728,9 @@ public partial class datum_status_effect_void_chill : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/void_chill.dm:90
-[DmPath("/datum/status_effect/void_chill/lasting"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_void_chill_lasting : datum_status_effect_void_chill
+// tg: code/modules/antagonists/heretic/status_effects/void_chill.dm:90 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/void_chill/lasting")]
+public partial class datum_status_effect_void_chill_lasting
 {
     // tg: code/modules/antagonists/heretic/status_effects/void_chill.dm:90
     public datum_status_effect_void_chill_lasting()
@@ -4740,9 +4740,9 @@ public partial class datum_status_effect_void_chill_lasting : datum_status_effec
     }
 }
 
-// tg: code/modules/antagonists/heretic/structures/void_conduit.dm:93
-[DmPath("/datum/status_effect/void_conduit"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_void_conduit : datum_status_effect
+// tg: code/modules/antagonists/heretic/structures/void_conduit.dm:93 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/void_conduit")]
+public partial class datum_status_effect_void_conduit
 {
     // tg: code/modules/antagonists/heretic/structures/void_conduit.dm:93
     public datum_status_effect_void_conduit()
