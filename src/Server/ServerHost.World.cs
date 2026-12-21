@@ -206,6 +206,9 @@ public sealed partial class ServerHost
             case CommandKind.KeyLayout:
                 ApplyKeyLayout(SessionOf(command.Session), command);
                 break;
+            case CommandKind.InventoryFits:
+                ApplyInventoryFitsAsk(SessionOf(command.Session), command); // version 123
+                break;
             case CommandKind.MinimapInput:
                 ApplyMinimapInput(SessionOf(command.Session), command);
                 break;

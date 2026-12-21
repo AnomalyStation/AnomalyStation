@@ -763,4 +763,25 @@ public class InventoryRulesTests
         Assert.False(InventoryRules.IsQuickTransfer(defaults, KeyBindings.NameOf("MouseLeft", false, false), alt: false));
         Assert.False(InventoryRules.IsQuickTransfer(defaults, KeyBindings.NameOf("MouseLeft", true, false), alt: false));
     }
+
+    [Fact]
+    public void ADraggedItemLightsTheEmptyPlacesTheServerSaidItFitsAndNoOthers()
+    {
+        StripModel strip = TabStripViewTests.Dressed(); // window 3
+        var fits = new InventoryFitsMessage { Item = 7, Slots = 0x8000, Hands = 0b10, Storages = new long[] { 50 }, StripWindow = 3, StripKeys = new[] { "head" } };
+        int head = Array.IndexOf(StripView.Keys, "head"), back = Array.IndexOf(StripView.Keys, "back");
+        Assert.True(InventoryRules.Fits(fits, new InvPlace(InvKind.Hand, 0, 2)));
+        Assert.False(InventoryRules.Fits(fits, new InvPlace(InvKind.Hand, 0, 1)));
+        Assert.True(InventoryRules.Fits(fits, new InvPlace(InvKind.Slot, 0, 0x8000)));
+        Assert.False(InventoryRules.Fits(fits, new InvPlace(InvKind.Slot, 9, 0x8000))); // full: never lit
+        Assert.True(InventoryRules.Fits(fits, new InvPlace(InvKind.Cell, 0, 4, 50)));
+        Assert.False(InventoryRules.Fits(fits, new InvPlace(InvKind.Cell, 0, 4, 51)));
+        Assert.True(InventoryRules.Fits(fits, new InvPlace(InvKind.Strip, 0, head), strip));
+        Assert.False(InventoryRules.Fits(fits, new InvPlace(InvKind.Strip, 0, back), strip));
+        Assert.False(InventoryRules.Fits(fits, new InvPlace(InvKind.Strip, 0, head), TabStripViewTests.Model(Array.Empty<(string, UiValue)>(), window: 4)));
+        Assert.False(InventoryRules.Fits(null, new InvPlace(InvKind.Hand, 0, 2)));
+        // the rim: the drag's own light rim and a refusal's blink come first
+        Assert.Equal(UiTokens.InventoryFitRim, InventoryRules.Rim(0, new InvPlace(InvKind.Hand, 0, 2), 0, default, fits));
+        Assert.Equal(UiTokens.InventoryDragRim, InventoryRules.Rim(0, new InvPlace(InvKind.Hand, 0, 2), 0, new InvPlace(InvKind.Hand, 0, 2), fits));
+    }
 }

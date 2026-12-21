@@ -48,7 +48,7 @@ public enum MoveTarget : byte
 }
 
 /// <summary>A human's carried storages and the inventory moves of its client (DV696).</summary>
-public sealed class CarriedStorages
+public sealed partial class CarriedStorages
 {
     /// <summary>The most storages listed (protocol version 100's <c>Limits.MaxStorages</c>).</summary>
     public const int MaxStorages = 8;

@@ -47,6 +47,12 @@ public enum CommandKind : byte
     /// line per keybinding, <c>name TAB key SPACE key</c>. World input, so the replay log keeps it.
     /// </summary>
     KeyLayout,
+
+    /// <summary>
+    /// Version 123: a drag in the Tab inventory began on an item (<see cref="Anomaly.Protocol.InventoryFitsAskMessage"/>): <see cref="QueuedCommand.Text"/>
+    /// is the item's id. World input, so the replay log keeps it (tg's checks read for the answer run in the world).
+    /// </summary>
+    InventoryFits,
 }
 
 /// <summary>

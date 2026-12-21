@@ -197,6 +197,9 @@ public static class UiTokens
     /// <summary>The light rim on the cell under the pointer while an item is dragged.</summary>
     public const uint InventoryDragRim = 0xFFFFFFCC;
 
+    /// <summary>DV1726: the green rim on every place the dragged item fits (tg's slot highlight is green, screen_objects.dm add_overlays).</summary>
+    public const uint InventoryFitRim = 0x4CE64CCC;
+
     /// <summary>Section 15: an active toggle's square in the actions row and menu: a light fill over it ...</summary>
     public const uint ActionActiveFill = 0xFFE15640;
 

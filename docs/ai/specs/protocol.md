@@ -4043,3 +4043,25 @@ The server reads them with the access, once a tick, without calling anything wit
 The empty private block is 5 bytes (`Codec.EmptyOwnBlockBytes`).
 
 Tests: `Protocol/ProtocolV122GuessLimitsTests`, `Integration/OwnGuessLimitsGameplayTests`.
+
+## 127. Version 123 (where a dragged item fits)
+
+DV1726: while an item of the own inventory is dragged in the Tab inventory, every place it fits is outlined green at once. tg lights only the
+slot under the pointer (`screen_objects.dm` `add_overlays`), by checks only the server can make, so the client asks.
+
+- `InventoryFitsAsk` (id 48, client to server, Control): `[varuint item >= 1]`. Sent once when a drag of an own item (a hand, a worn slot, a
+  storage cell) begins; at most `Limits.InventoryFitsAskRate`. Queued as world input (`CommandKind.InventoryFits`, the item id as the text),
+  so the replay log keeps it.
+- `InventoryFits` (id 49, server to client, State): `[varuint item] [varuint slots] [u8 hands] [count] ([varuint storage])... [varuint strip
+  window] [count] ([str key])...`, sent after the tick that applied the ask. `slots` are tg's worn slot bits (within `InventorySlots.Worn`),
+  `hands` bit (held index - 1), `storages` the own carried storages and the other container by entity, `strip window` the pool index of the
+  strip window open to the player (0 for none; no keys without one) and its empty slots' strippable keys (at most `Limits.MaxFitsStripKeys`).
+
+The server reads them in the world, silently (`CarriedStorages.FitsOf`): an empty worn slot by `mob_can_equip` without warnings or delay (as
+`add_overlays` asks it), an empty hand by `can_put_in_hand`, a storage by `can_insert` without messages (one already holding the item always
+fits), a strip slot by what its `try_equip` asks (`TRAIT_NODROP`, `ABSTRACT`, a hand's `can_put_in_hand`, a worn slot's `mob_can_equip`;
+handcuffs and legcuffs take nothing; the strip signals are not sent). An item that is not in the own inventory, an abstract or hand item, and
+a dead or incapacitated player's item fit nowhere. The client lights only empty places the answer names, under the drag's own rim and a
+refusal's blink (`InventoryRules.Fits`).
+
+Tests: `Protocol/ProtocolV123InventoryFitsTests`, `UiOverhaul/CarriedStoragesFitsTests` (Core), `Integration/InventoryFitsGameplayTests`.

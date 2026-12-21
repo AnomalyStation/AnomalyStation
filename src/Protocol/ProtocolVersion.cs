@@ -286,7 +286,9 @@ public static class ProtocolVersion
     /// push to one side), which the client predicts.
     /// Version 122 (docs/ai/specs/protocol.md section 126; MessagesV122.cs): the private block ends with the own mob's guess limits, the
     /// clicks the client must not guess (a pick-up the hand refuses, a door the mob does not open by hand).
-    public const ushort Current = 122;
+    /// Version 123 (docs/ai/specs/protocol.md section 127; MessagesV123.cs): the client asks where an item it drags in the Tab inventory fits
+    /// (InventoryFitsAsk) and the server answers with tg's checks (InventoryFits): the own slots, hands and storages, the strip window's slots.
+    public const ushort Current = 123;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

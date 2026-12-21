@@ -521,9 +521,29 @@ public static class InventoryRules
     /// cell): red while that item's refused move blinks (<paramref name="blinking"/>, <see cref="Blinking"/>), else the light rim while a drag is over
     /// that place (<paramref name="over"/>), else none.
     /// </summary>
-    public static uint Rim(long item, in InvPlace place, long blinking, in InvPlace over)
+    public static uint Rim(long item, in InvPlace place, long blinking, in InvPlace over, InventoryFitsMessage fits = null, StripModel strip = null)
         => item != 0 && item == blinking ? UiTokens.HotbarRefusedRim
-            : over.Kind is InvKind.Hand or InvKind.Slot or InvKind.Cell or InvKind.Nearby or InvKind.Strip && over.SamePlace(place) ? UiTokens.InventoryDragRim : 0u;
+            : over.Kind is InvKind.Hand or InvKind.Slot or InvKind.Cell or InvKind.Nearby or InvKind.Strip && over.SamePlace(place) ? UiTokens.InventoryDragRim
+            : Fits(fits, place, strip) ? UiTokens.InventoryFitRim : 0u;
+
+    /// <summary>
+    /// DV1726: the dragged item fits the empty place <paramref name="place"/> by the server's answer <paramref name="fits"/> (null: no drag): an own
+    /// hand or worn slot, an empty cell of an own storage, an empty slot of the strip window <paramref name="strip"/> when the answer is about it.
+    /// </summary>
+    public static bool Fits(InventoryFitsMessage fits, in InvPlace place, StripModel strip = null)
+    {
+        if (fits == null || fits.Item == 0 || place.Item != 0)
+            return false;
+        return place.Kind switch
+        {
+            InvKind.Hand => fits.FitsHand(place.Index),
+            InvKind.Slot => (fits.Slots & place.Index) != 0,
+            InvKind.Cell => Array.IndexOf(fits.Storages, place.Storage) >= 0,
+            InvKind.Strip => strip != null && strip.Window == fits.StripWindow && place.Index >= 0 && place.Index < StripView.Keys.Length
+                && Array.IndexOf(fits.StripKeys, StripView.Keys[place.Index]) >= 0,
+            _ => false,
+        };
+    }
 
     /// <summary>
     /// How long after the player clicked a thing or used the held one, seconds, an empty storage window that opens counts as opened by it

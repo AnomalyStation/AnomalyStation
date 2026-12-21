@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Added
+
+- While you drag an item in the inventory, every slot, hand, bag and strip-menu slot it fits in is outlined green.
+
 ### Fixed
 
 - The AI's view turns round its eye instead of sliding sideways as you look around.

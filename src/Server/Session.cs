@@ -172,6 +172,12 @@ public sealed class Session
     /// <summary>Version 119: the key layout messages (<see cref="Limits.KeyLayoutRate"/>).</summary>
     internal TokenBucket KeyLayoutBucket = new(Limits.KeyLayoutRate);
 
+    /// <summary>Version 123: the asks where a dragged item fits (<see cref="Limits.InventoryFitsAskRate"/>).</summary>
+    internal TokenBucket InventoryFitsAskBucket = new(Limits.InventoryFitsAskRate);
+
+    /// <summary>Version 123: the answer to the last ask, waiting for the end of the tick (null: none).</summary>
+    internal InventoryFitsMessage PendingFits;
+
     /// <summary>Version 113 (D430): the last MinimapDisplay message this join's client got, null before the first.</summary>
     public byte[] MinimapDisplaySent { get; set; }
 

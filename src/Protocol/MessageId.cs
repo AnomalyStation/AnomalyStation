@@ -164,4 +164,10 @@ public enum MessageId : byte
 
     /// <summary>Version 119: <see cref="Anomaly.Protocol.KeyLayoutMessage"/>: client to server, Control channel (the keys the player has bound to tg's keybinding datums).</summary>
     KeyLayout = 47,
+
+    /// <summary>Version 123: <see cref="Anomaly.Protocol.InventoryFitsAskMessage"/>: client to server, Control channel (a drag in the Tab inventory began on an item).</summary>
+    InventoryFitsAsk = 48,
+
+    /// <summary>Version 123: <see cref="Anomaly.Protocol.InventoryFitsMessage"/>: server to client, State channel (where that item fits, tg's checks; the answer to an ask).</summary>
+    InventoryFits = 49,
 }

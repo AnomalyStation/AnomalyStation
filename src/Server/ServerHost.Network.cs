@@ -277,6 +277,9 @@ public sealed partial class ServerHost
             case MessageId.KeyLayout when channel == Channel.Control:
                 ReceiveKeyLayout(s, message);
                 return;
+            case MessageId.InventoryFitsAsk when channel == Channel.Control:
+                ReceiveInventoryFitsAsk(s, message); // version 123
+                return;
             case MessageId.MinimapInput when channel == Channel.State:
                 ReceiveMinimapInput(s, message);
                 return;
@@ -900,6 +903,7 @@ public sealed partial class ServerHost
             SendPhotoRequests(s); // version 99
             SendHotbar(s); // version 100 (DV693)
             SendStorages(s); // version 100 also (DV696)
+            SendInventoryFits(s); // version 123
             SendActions(s); // version 100 also (DV698)
             SendWeather(s); // version 84
             SendPlayerInfo(s); // version 105 (chat.md 7.3)

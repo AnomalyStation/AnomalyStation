@@ -79,6 +79,7 @@ public partial class GameScene
     private readonly Queue<(double At, MouseButton Button, Vector2 Point)> _pendingReleases = new();
     // Protocol version 17 (drag and drop): the cursor mode's left press, drag and release, and the dragged icon under the pointer.
     private readonly DragModel _drag = new();
+    private long _fitsAsked; // DV1726: the dragged item last asked about, 0 while nothing is dragged
     private InvPlace _dragFrom; // slice 4B-2: the inventory item a cursor-mode press was on (Kind None: none), checked against each new message
     private bool _pressQuick; // slice 4B-2: that press was bound to the quick transfer
     private readonly InventoryNotice _inventoryNotice = new(); // slice 4B-2: the "inventory opened" notice, once per opening
@@ -693,6 +694,12 @@ public partial class GameScene
             _dragFrom = default;
         }
         _hudLayer.DragOver = _drag.Dragging && _dragFrom.Item != 0 ? PointerHud() : default;
+        // DV1726: a drag of an own item asks once where it fits; the answer lights those places while it lasts
+        long dragged = _drag.Dragging && _dragFrom.Kind is InvKind.Hand or InvKind.Slot or InvKind.Cell ? _dragFrom.Item : 0;
+        if (dragged != 0 && dragged != _fitsAsked)
+            _feed.SendInventoryFitsAsk(dragged);
+        _fitsAsked = dragged;
+        _hudLayer.DragFits = dragged != 0 && _feed.InventoryFits.Item == dragged ? _feed.InventoryFits : null;
         UpdateDragIcon(now);
 
         Vector2 size = GetViewport().GetVisibleRect().Size;

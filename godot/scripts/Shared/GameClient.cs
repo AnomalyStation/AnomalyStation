@@ -70,6 +70,7 @@ public sealed class GameClient : IWorldFeed, IDisposable
         Weather = null;
         BuildPreview = BuildPreviewMessage.None; // version 70: the next join sends its own
         GunSight = GunSightMessage.None; // version 92: and its own gun sight, whose hits are not new ones
+        InventoryFits = InventoryFitsMessage.None; // version 123: an old round's items fit nowhere
         _gunSightSeen = false;
         PointerIcon = string.Empty; // version 111: and its own pointer icon
         _photoRequests.Clear(); // version 99: an old round's pictures are not rendered
@@ -186,6 +187,16 @@ public sealed class GameClient : IWorldFeed, IDisposable
         if (_phase == FeedPhase.Playing)
             _transport.Send(Channel.Control, Codec.Encode(layout));
     }
+
+    /// <inheritdoc/>
+    public void SendInventoryFitsAsk(long item)
+    {
+        if (_phase == FeedPhase.Playing && item > 0)
+            _transport.Send(Channel.Control, Codec.Encode(new InventoryFitsAskMessage(item)));
+    }
+
+    /// <inheritdoc/>
+    public InventoryFitsMessage InventoryFits { get; private set; } = InventoryFitsMessage.None;
 
     /// <summary>Version 84 (gaps E2a): the weather of the own mob's level (<see cref="MessageId.Weather"/>), null before the first.</summary>
     public WeatherMessage Weather { get; private set; }
@@ -642,6 +653,13 @@ public sealed class GameClient : IWorldFeed, IDisposable
                 }
                 else
                     Fail($"protocol error: bad PhotoRequest ({error})");
+                break;
+
+            case MessageId.InventoryFits: // version 123 (DV1726): where the item dragged in the Tab inventory fits
+                if (Codec.TryDecode(message, out InventoryFitsMessage fits, out error))
+                    InventoryFits = fits;
+                else
+                    Fail($"protocol error: bad InventoryFits ({error})");
                 break;
 
             case MessageId.GunSight: // version 92 (DV96): the own gun's cone and the own shots' hits, for the crosshair

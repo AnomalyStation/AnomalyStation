@@ -884,6 +884,21 @@ public static class Limits
 
     /// <summary>Version 119: the key layout is sent on joining and when the player rebinds a key.</summary>
     public static readonly RateLimit KeyLayoutRate = new(1, 4);
+
+    /// <summary>Version 123: the largest <see cref="InventoryFitsAskMessage"/>: the id and the item.</summary>
+    public const int MaxInventoryFitsAskBytes = 1 + 10;
+
+    /// <summary>Version 123: one ask per drag begun in the Tab inventory.</summary>
+    public static readonly RateLimit InventoryFitsAskRate = new(10, 20);
+
+    /// <summary>Version 123: the most strip window slots an <see cref="InventoryFitsMessage"/> names (a human's strip menu has 18).</summary>
+    public const int MaxFitsStripKeys = 32;
+
+    /// <summary>Version 123: the most UTF-8 bytes of a strip slot's key (tg's strippable item keys: "suit_storage", "parrot_headset").</summary>
+    public const int MaxFitsStripKeyBytes = 32;
+
+    /// <summary>Version 123: the largest <see cref="InventoryFitsMessage"/>.</summary>
+    public const int MaxInventoryFitsBytes = 1 + 10 + 5 + 1 + 1 + MaxStorageEntries * 10 + 2 + 1 + MaxFitsStripKeys * (1 + MaxFitsStripKeyBytes);
 }
 
 /// <summary>A token bucket: <see cref="PerSecond"/> tokens refill per second of game time (20 ticks), at most <see cref="Burst"/> are kept.</summary>

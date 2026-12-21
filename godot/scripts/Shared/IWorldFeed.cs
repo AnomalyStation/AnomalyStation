@@ -166,6 +166,12 @@ public interface IWorldFeed
     /// <summary>Protocol version 119: sends the keys the player has bound to tg's keybinding datums (nothing for a feed with no server).</summary>
     void SendKeyLayout(KeyLayoutMessage layout) { }
 
+    /// <summary>Protocol version 123 (DV1726): asks where the own item <paramref name="item"/>, dragged in the Tab inventory, fits (nothing for a feed with no server).</summary>
+    void SendInventoryFitsAsk(long item) { }
+
+    /// <summary>Protocol version 123 (DV1726): the server's last answer where a dragged item fits, <see cref="InventoryFitsMessage.None"/> before the first.</summary>
+    InventoryFitsMessage InventoryFits => InventoryFitsMessage.None;
+
     /// <summary>Protocol version 84 (gaps E2a): the weather of the own mob's level the server last sent, null before the first.</summary>
     WeatherMessage Weather => null;
 

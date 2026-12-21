@@ -274,7 +274,10 @@ void fragment() {
     }
 
     // a refused move's red blink on the cell of its item, else the light rim of a drag over this place
-    private uint RimOf(long item, in InvPlace place) => InventoryRules.Rim(item, place, _blink, _over);
+    private uint RimOf(long item, in InvPlace place) => InventoryRules.Rim(item, place, _blink, _over, DragFits, _stripShown);
+
+    /// <summary>DV1726: where the item dragged now fits (the server's answer), null while nothing is dragged.</summary>
+    public InventoryFitsMessage DragFits { get; set; }
     private readonly List<Item> _alerts = new(); // slice D: tg's alerts on the human HUD, in tg's order
     private List<HudRect> _chips = new(); // their chips (Item.Cell is the index)
 
