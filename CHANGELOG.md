@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- The cult has its robes, forge, archives, pylon, soulstone and constructs (juggernaut, wraith, artificer, harvester); the rusted harvester serves heretics.
 - The Blood Cult is playable at round start: cultists draw runes with the ritual dagger, convert with the offer rune, cast blood magic and talk through Communion.
 - Heretics can take the Path of Blades: backstabbing grasp, orbiting silver knives, Realignment, Furious Steel, a riposte and the Wolves Among Sheep arena.
 - Heretics can take the Path of Flesh: ghouls from the dead, Knit Flesh, Armsy the worm, the raw prophet and the flesh stalker.

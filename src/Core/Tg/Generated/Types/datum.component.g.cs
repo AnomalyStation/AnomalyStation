@@ -1362,9 +1362,9 @@ public partial class datum_component_custom_area
     }
 }
 
-// tg: code/datums/components/damage_aura.dm:7
-[DmPath("/datum/component/damage_aura"), DmGeneratedOnly, DmInert]
-public partial class datum_component_damage_aura : datum_component
+// tg: code/datums/components/damage_aura.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/component/damage_aura")]
+public partial class datum_component_damage_aura
 {
     public float? range = 5; // tg: code/datums/components/damage_aura.dm:7
     public float requires_visibility = 1; // tg: code/datums/components/damage_aura.dm:10
@@ -3259,9 +3259,9 @@ public partial class datum_component_reagent_refiller
     public DmList whitelisted_reagents; // tg: code/datums/components/reagent_refiller.dm:13
 }
 
-// tg: code/datums/components/recharging_attacks.dm:4
-[DmPath("/datum/component/recharging_attacks"), DmGeneratedOnly, DmInert]
-public partial class datum_component_recharging_attacks : datum_component
+// tg: code/datums/components/recharging_attacks.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/component/recharging_attacks")]
+public partial class datum_component_recharging_attacks
 {
     public object last_target; // tg: code/datums/components/recharging_attacks.dm:4
     public object last_stat; // tg: code/datums/components/recharging_attacks.dm:6

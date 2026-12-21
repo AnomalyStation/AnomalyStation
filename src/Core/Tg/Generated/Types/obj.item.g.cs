@@ -11606,9 +11606,9 @@ public partial class obj_item_restraints_legcuffs_bola_gonbola
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_items.dm:536
-[DmPath("/obj/item/restraints/legcuffs/bola/cult"), DmGeneratedOnly, DmInert]
-public partial class obj_item_restraints_legcuffs_bola_cult : obj_item_restraints_legcuffs_bola
+// tg: code/modules/antagonists/cult/cult_items.dm:536 (the var block of a hand-written class)
+[DmPath("/obj/item/restraints/legcuffs/bola/cult")]
+public partial class obj_item_restraints_legcuffs_bola_cult
 {
     // tg: code/modules/antagonists/cult/cult_items.dm:536
     public obj_item_restraints_legcuffs_bola_cult()
@@ -13566,9 +13566,9 @@ public partial class obj_item_shield_changeling
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_items.dm:1087
-[DmPath("/obj/item/shield/mirror"), DmGeneratedOnly, DmInert]
-public partial class obj_item_shield_mirror : obj_item_shield
+// tg: code/modules/antagonists/cult/cult_items.dm:1087 (the var block of a hand-written class)
+[DmPath("/obj/item/shield/mirror")]
+public partial class obj_item_shield_mirror
 {
     public float illusions = 2; // tg: code/modules/antagonists/cult/cult_items.dm:1103
 
@@ -30881,9 +30881,9 @@ public partial class obj_item_tome : obj_item
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_items.dm:600
-[DmPath("/obj/item/shuttle_curse"), DmGeneratedOnly, DmInert]
-public partial class obj_item_shuttle_curse : obj_item
+// tg: code/modules/antagonists/cult/cult_items.dm:600 (the var block of a hand-written class)
+[DmPath("/obj/item/shuttle_curse")]
+public partial class obj_item_shuttle_curse
 {
     // tg: code/modules/antagonists/cult/cult_items.dm:600
     public obj_item_shuttle_curse()
@@ -30895,9 +30895,9 @@ public partial class obj_item_shuttle_curse : obj_item
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_items.dm:675
-[DmPath("/obj/item/proteon_orb"), DmGeneratedOnly, DmInert]
-public partial class obj_item_proteon_orb : obj_item
+// tg: code/modules/antagonists/cult/cult_items.dm:675 (the var block of a hand-written class)
+[DmPath("/obj/item/proteon_orb")]
+public partial class obj_item_proteon_orb
 {
     // tg: code/modules/antagonists/cult/cult_items.dm:675
     public obj_item_proteon_orb()
@@ -30911,9 +30911,9 @@ public partial class obj_item_proteon_orb : obj_item
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_items.dm:745
-[DmPath("/obj/item/cult_shift"), DmGeneratedOnly, DmInert]
-public partial class obj_item_cult_shift : obj_item
+// tg: code/modules/antagonists/cult/cult_items.dm:745 (the var block of a hand-written class)
+[DmPath("/obj/item/cult_shift")]
+public partial class obj_item_cult_shift
 {
     public float uses = 4; // tg: code/modules/antagonists/cult/cult_items.dm:750
 
@@ -30927,9 +30927,9 @@ public partial class obj_item_cult_shift : obj_item
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_items.dm:963
-[DmPath("/obj/item/blood_beam"), DmGeneratedOnly, DmInert]
-public partial class obj_item_blood_beam : obj_item
+// tg: code/modules/antagonists/cult/cult_items.dm:963 (the var block of a hand-written class)
+[DmPath("/obj/item/blood_beam")]
+public partial class obj_item_blood_beam
 {
     public float? charging = 0; // tg: code/modules/antagonists/cult/cult_items.dm:975
     public float firing = 0; // tg: code/modules/antagonists/cult/cult_items.dm:976

@@ -1579,7 +1579,6 @@ The live-partial rows are in `live-partial.txt`'s C1 section.
 | `code/datums/ai/generic_behaviors/hunt_target.dm:76`, `pet_commands/pet_use_targeted_ability.dm` | the leaves that fire `/datum/action/cooldown` abilities at a target (`InterceptClickOn`; the shapeshift variant of `use_mob_ability` is live since gaps XB2): `/datum/action/cooldown` is live since C2, each ability's own procs stay inert with its spell | a creature with an ability (the leaves `targeted_mob_ability`, `use_mob_ability` themselves are translated and fall back on `/datum/action`) | C3-C5, spells | none |
 | `generic_behaviors/keep_playing_instrument.dm`, `play_instrument.dm`, `setup_instrument.dm`, `heal_eye_damage.dm`, `basic_ai_behaviors/ventcrawling.dm`, `write_on_paper.dm` | inert leaves whose hosts are not live (instruments, the eyeball, `/datum/pet_command`, ventcrawling, paper); a tree that uses one blocks there (no `perform`, RUNNING) | none yet | C4 (ventcrawling), S3 (paper); `stuff_in_disposal.dm` done with the disposal system (D325); `issue_pet_command.dm` done by C2 | none |
 | `basic_mobs/targeting_strategies/` `beamable_hydro`, `befriendable_cultist`, `empty_paper`, `finished_stove`, `playable_synthesizer`, `slime_food`, `sniffable_hydro`, `treatable_hydro` (the raptors' and the mooks' four are live since gaps LV3) | strategies reading hosts not live: inert, so they only check the distance (the base's `is_valid_target`). The package of the mob that uses one translates it | none yet | C3-C5 | none |
-| `code/modules/mob/living/basic/cult/constructs/_construct.dm:67`, `:87` | a construct's `healing_touch`, `structure_repair` and spells (`Dm.Deferred`; the mystic juggernaut's spells are granted, every other construct's list holds cult actions): the proteon has none; the wraith, juggernaut, artificer and harvester stay inert with the cult | a player proteon, any construct's `Initialize` | the cult | `modules/mob/living/basic/cult/constructs/_construct.cs` |
 | `code/datums/ai/basic_mobs/basic_ai_behaviors/targeting.dm:49-71` | tg's own proximity field for idle searches is commented out at the snapshot ("TEMP DISABLED"); not translated, `update_combat_targets`' other procs are | tg neither | none | `datums/ai/basic_mobs/basic_ai_behaviors/targeting.cs` |
 
 ## 107. Smoking and the service tools (J3, D298)
@@ -3256,7 +3255,6 @@ bedsheets and their bin, the syndicate crate's key and the tram plate stay live-
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `antagonists/cult/cult_structures.dm:91-` | the cult's structures (the altar, forge, archives, pylon and their item dispensers) | the cult | the antagonists (D333) | `modules/antagonists/cult/cult_structures.cs` |
 | `billboard.dm:16`, `containers.dm:17` | the see-through fade of the billboards and the shipping containers for a top-down viewer behind them (DV499, `Dm.Deferred`) | a player behind a billboard or a container | never (the first-person view, DV499) | `game/objects/structures/billboard.cs`, `containers.cs` |
 | `spawner.dm:253-297` (the cult's eldritch gateway), `divine.dm`, `hivebot.dm` | the off-station structures: the cult's proteon gateway (the other mob spawners and Ice Box's cave entrances are live since gaps LV5; the deployable turrets came with gaps JB1; the cannons, cannonballs and mounted guns with the pirates, A23), the religion's sacrificial altar and sect structures, the hivebot beacon | the ruins, Lavaland, the chaplain's sects | the antagonists, the ruins, Lavaland, the religions | (inert) |
 
@@ -3945,7 +3943,6 @@ sparring god's punishment), `is_chaplain_job`, `isAdminObserver`, `GET_CULTIST`,
 spawn converts him to the sect, the bible blesses through the sect and smacks the dead, the echolocator outfit and the psyker
 meltdown make psykers, and SSsounds' list of every sound file walks the host's sound index (`SoundLengths.Paths`) for the dream
 of a random sound. Left:
-| `soulstone.dm:120`, `:318`, `:380-406`, `:425`, `:453`, `:482-585` | corrupting a soulstone, a cultist's capture of the cult's sacrifice target, a shade put into a construct shell and the construct-making procs, a cultist's shade and master: the cult's and the wizard's uses of the stone (live-partial rows and `Dm.NotTranslated`) | a cultist or a wizard with a soulstone | the cult and the wizard (D333) | `modules/antagonists/wizard/equipment/soulstone.cs` |
 | `psyker.dm:403` | the psychic wall's field-of-view effect (`play_fov_effect`) | the psychic wall | presentation (FOV) | `modules/religion/burdened/psyker.cs` |
 | the chapel's 3D models | the altar of the gods in its sects' colours, the ritual totem, the ceremonial blade, the scrolls, the chaplain's revolver, the festival violin, the psyker head and brain, the soulstones, the shade (required-models.md) | always | the models | `godot/assets/models/models.json` |
 
@@ -4053,7 +4050,6 @@ from `strings/modular_maps/syndicatebase.toml`). Kept as tg has them: the tribe'
 the text, the slot machine's curse passes its one second as the callback's argument, and the gas miner's power draw passes the
 draw as an argument `update_use_power` ignores, the firepit's `Initialize` toggles the mapped fire out and its `fire_act`, hand and `extinguish` set it and toggle it back (only a flame's `item_interaction` lights it, and nothing puts it out), and the pride ruin's door on weak lava is burnt by the lava's `initialize_occupant` before its stone tile makes the lava safe and before it has its integrity (a `take_damage` CRASH, as in tg). Left:
 | `mapping.dm:254-263` (`setup_ruins`' ice branches), `_maps/RandomRuins/IceRuins/` | the ice moon's seeding: the code is general and translated, but no level of the ice moon is loaded and its ruins' maps are not converted (DV635) | the ice moon | the ice moon (not loaded) | `controllers/subsystem/mapping.cs` |
-| `cult/runes.dm`, `cult/cult_items.dm`, `cult/cult_structure_pylon.dm` | the cult altar ruin's Nar'Sie rune, cult blade and dagger, veil shifter and pylon are inert | the cult altar ruin | the cult (antagonist-only, D333) | (inert) |
 | `abductor/machinery/`, `abductor/abductor_structures.dm`, `abductor/equipment/gear/abductor_items.dm:284` | the crashed UFO's experiment machine, gland dispenser, pad, operating table and guide are inert | the UFO crash ruin | the abductors (antagonist-only, D333) | (inert) |
 | `computer/arcade/battle.dm`, `orion.dm`, `slotmachine.dm:736`, `cards/deck/cas.dm`, `holodeck/items.dm:61` | the arcade cabinets, the syndicate slot machine, the Cards Against Spess decks and the dodgeball are inert | the syndicate base, the golem ship, the beach biodome | recreation (gaps RC1), the holodeck | (inert) |
 | `surface.dm:20` | the dead god's see-through (DV499) | always | DV499 | `surface.cs` |
@@ -4949,9 +4945,8 @@ a reservation reuses its own, and the port neither). Left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/modules/awaymissions/zlevel.dm:3` | the config folder's `away_missions/` (tg's own `.dmm` files a host drops there, `CONFIG_GATEWAY_CHANCE`): the server mounts no such folder, so the list stays empty (DV1190) | a host's own away map | a seam (the port loads converted maps only) | `modules/awaymissions/zlevel.cs` |
-| `basic/cult/constructs/artificer.dm:74`, `harvester.dm:2`, `:134`, `juggernaut.dm:56`, `wraith.dm:2` | the constructs on the Academy and heretic maps (the non-cult artificer, the harvesters, the angelic juggernaut, the wraith) | the Academy and heretic away missions | the cult and the heretics (D333) | their generated types |
 | `basic/heretic/ash_spirit.dm:5`, `maid_in_the_mirror.dm:3`, `raw_prophet.dm:7`, `flesh_stalker.dm:3` | the heretic summons on the Academy and heretic maps | the Academy and heretic away missions | the heretics (D333) | their generated types |
-| `antagonists/cult/runes.dm:200`, `:1086`, `stacks/sheets/runed_metal.dm:72`, `:120`, `cult/cult_structure_archives.dm:9`, `wizard/equipment/soulstone.dm:277` | the cult's malformed and apocalypse runes, runed metal, the archives and the construct shell on the Academy, cabin and heretic maps; the hardened cult robes the Station Collision safe holds | the Academy, cabin and heretic away missions | the cult (D333) | their generated types |
+| `antagonists/cult/runes.dm:200`, `:1086`, `stacks/sheets/runed_metal.dm:72`, `:120` | the cult's malformed and apocalypse runes, runed metal on the Academy, cabin and heretic maps; the hardened cult robes the Station Collision safe holds | the Academy, cabin and heretic away missions | the cult (D333) | their generated types |
 | `antagonists/abductor/equipment/gland.dm:2`, `abductor/equipment/gear/abductor_posters.dm:6-8` | the heretic mission's abductor gland and the abductors' posters | the heretic away mission | the abductors (D333) | their generated types |
 
 
@@ -5283,8 +5278,6 @@ Left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `basic/heretic/star_gazer.dm:73` (`AddComponent(/datum/component/seethrough_mob)`) | the Star Gazer does not turn translucent for the camera behind it (DV1463) | an ascended cosmic heretic's Star Gazer | the see-through component | (not translated) |
-| `structures/cult_structures.dm:101` (`item_dispenser` `rust_heretic_act`) | the cult's item dispenser has no rust reaction, the other structure types answer the rust element | a rust heretic's rusting touch on the dispenser | antagonists.md A18 (the cult) | (not translated) |
-| `antagonists/cult/harvester.dm:182`, `:220` | the harvester's `wall_walker` rust reactions (the harvester is the cult's) | a rust heretic near a harvester | antagonists.md A18 (the cult) | (not translated) |
 | `items/heretic_necks.dm:37-131` | the crimson medallion (a cultist's and a heretic's focus made at the cult's archives: aura healing, the blood-magic enhancement, the half spell cooldown, the squeeze for health) | a heretic or cultist with the medallion | antagonists.md A18 (the cult: its blood magic and the archives) | (not translated) |
 
 ## 404. The giant spiders (antagonists.md A22)
@@ -5338,16 +5331,21 @@ room (A17).
 ## 400. The blood cult (antagonists.md A18)
 Part a translated the cultist datum, its team, the objectives, the comms and the master's actions, `runes.dm` whole, `blood_magic.dm`
 whole, the ritual item component with the rune spawn action, the cult eyes and halo, the dagger and the eldritch longsword's base of
-`cult_items.dm`, the null rod's rune erasing, the holyboom's cultists and the "Blood Cult" roundstart ruleset. tg has no info window of
-its own for the cult (AntagInfoGeneric shows it).
+`cult_items.dm`, the null rod's rune erasing, the holyboom's cultists and the "Blood Cult" roundstart ruleset. Part b translated the rest of
+`cult_items.dm` and `cult_armor.dm` (robes, hoods and shields, the bolas, the mirror shield, the shuttle curse, the veil shifter, the
+halberd, the blood barrage and beam), the structures (the altar, forge, archives, pylon, the item dispenser base, the gateway and the cult
+turfs), the soulstone's construct shells and corruption, `make_new_construct`, every construct (juggernaut, wraith, artificer, harvester
+and the heretic's rusted harvester, proteon) with its spells and AI, the structure repair, wall walker and recharging attacks, the damage
+aura, the area conversion spell, the phase shift, the dagger's button, and the cult's `narsie_act` on turfs. tg has no info window of its own
+for the cult (AntagInfoGeneric shows it).
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `blood_magic.dm:645` | the construction spell's cyborg-to-construct conversion (`Dm.NotTranslated`; the constructs are part b) | the cult's construction aura on a cyborg | A18 b | `modules/antagonists/cult/blood_magic.cs` |
-| `blood_magic.dm:685` | the soulstone corruption of the construction aura | the aura on a soulstone | A18 b | `modules/antagonists/cult/blood_magic.cs` |
-| `blood_magic.dm` blood rites | the blood halberd, barrage and beam sub-items use inert generated types | the blood rites menu | A18 b | `modules/antagonists/cult/blood_magic.cs` |
-| `runes.dm` `do_sacrifice` | the cyborg branch (`make_new_construct_from_class`) | sacrificing a cyborg on the offer rune | A18 b | `modules/antagonists/cult/runes.cs` |
-| `cult_items.dm` | the rest of the file: tome, the other blades, halberd, shields, the veil walker, the shuttle curse, robes' remaining items | the cult's gear | A18 b | `modules/antagonists/cult/cult_items.cs` |
+| `cult_items.dm` haunted blade and `spells/sword_fling` | the haunted blade, the ghost blade, its action and the sword fling spell | the cult's spirit sword | A18 c | `modules/antagonists/cult/cult_items.cs` |
+| `pet_cult.dm`, `pet_cult_ai.dm` | the cult pets (the cultist pet element, its AI controller and the dead-cultist behaviour) | a cat, dog, fox or penguin beside a cultist | A18 c | |
+| `debuffs.dm:416` | the cult ghost status effect | the haunted blade | A18 c | |
+| `narsie_summon.dm` cinematics | the arm and fail cinematics | the Nar'Sie summoning | A18 c | |
+| `harvester.dm` `seek_prey` | the harvester's tracking of Nar'Sie's souls waits for Nar'Sie (`GLOB.cult_narsie`) | a harvester after the summoning | A18 c | `modules/mob/living/basic/cult/constructs/harvester.cs` |
 | `nullrod_core.dm:14` | the bane component of the spirits | every null rod | spirits | `datums/elements/nullrod_core.cs` |
 | `bibles.dm:325` | the bible's exorcism of a cult blade and rune | the chaplain's bible | A18 c | `modules/library/bibles.cs` |
 | `alert.dm:646` | the bloodsense alert's process | a cultist near the sacrifice target | A18 c | |

@@ -662,6 +662,12 @@ public partial class obj_item_melee_blood_magic_shackles : obj_item_melee_blood_
 // tg: code/modules/antagonists/cult/blood_magic.dm:598
 public partial class obj_item_melee_blood_magic_construction : obj_item_melee_blood_magic
 {
+    // tg: code/modules/antagonists/cult/blood_magic.dm:697
+    public virtual async DmTask<object> check_menu(mob user = null)
+    {
+        return await check_menu_adjacent(user);
+    }
+
     // tg: code/modules/antagonists/cult/blood_magic.dm:605
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
@@ -712,9 +718,33 @@ public partial class obj_item_melee_blood_magic_construction : obj_item_melee_bl
         {
             if (robot_candidate.mmi != null || Dm.truthy(robot_candidate.shell))
             {
-                // The living cyborg becoming a construct needs the cult's construct classes and make_new_construct_from_class.
-                Dm.NotTranslated("code/modules/antagonists/cult/blood_magic.dm:645", "construction aura on a living cyborg: the radial of construct classes and make_new_construct_from_class wait for the cult's constructs (part b)");
-                return null;
+                channeling = TRUE;
+                user.visible_message(span_danger(I18n.T("A dark cloud emanates from []'s hand and swirls around []!", user, robot_candidate)));
+                playsound(T, Dm.resource("sound/machines/airlock/airlock_alien_prying.ogg"), 80, TRUE);
+                object prev_color = robot_candidate.color;
+                robot_candidate.color = "black";
+                if (!Dm.truthy(await do_after(user, 9 * SECONDS, target: robot_candidate)))
+                {
+                    channeling = FALSE;
+                    robot_candidate.color = prev_color;
+                    return null;
+                }
+                await robot_candidate.undeploy();
+                await robot_candidate.emp_act(EMP_HEAVY);
+                object construct_class = await show_radial_menu(user, this, GLOB.construct_radial_images, custom_check: Dm.@new<datum_callback>(this, nameof(check_menu), user), require_near: TRUE, tooltips: TRUE);
+                if (!Dm.truthy(await check_menu(user)) || Dm.truthy(QDELETED(robot_candidate)))
+                {
+                    channeling = FALSE;
+                    robot_candidate.color = prev_color;
+                    return null;
+                }
+                robot_candidate.grab_ghost();
+                user.visible_message(span_danger(I18n.T("The dark cloud recedes from what was formerly [], revealing a []!", robot_candidate, construct_class)));
+                await make_new_construct_from_class(construct_class, THEME_CULT, robot_candidate, user, FALSE, T);
+                uses--;
+                qdel(robot_candidate);
+                channeling = FALSE;
+                return await base.cast_spell(target, user);
             }
 
             uses--;
@@ -744,11 +774,15 @@ public partial class obj_item_melee_blood_magic_construction : obj_item_melee_bl
             return await base.cast_spell(target, user);
         }
 
-        if (target is obj_item_soulstone)
+        if (target is obj_item_soulstone soulstone_candidate)
         {
-            // soulstone.corrupt() belongs to the soulstone's own port (part b).
-            Dm.NotTranslated("code/modules/antagonists/cult/blood_magic.dm:685", "construction aura on a soulstone: soulstone.corrupt waits for the soulstones (part b)");
-            return null;
+            if (!Dm.truthy(await soulstone_candidate.corrupt()))
+                return null;
+
+            uses--;
+            to_chat(user, span_warning(I18n.T("You corrupt []!", soulstone_candidate)));
+            Dm.output_to(user, sound(Dm.resource("sound/effects/magic.ogg"), 0, 1, 25)); // SEND_SOUND
+            return await base.cast_spell(target, user);
         }
 
         to_chat(user, span_warning(I18n.T("The spell will not work on []!", target)));
@@ -781,6 +815,12 @@ public partial class obj_item_melee_blood_magic_armor : obj_item_melee_blood_mag
 // tg: code/modules/antagonists/cult/blood_magic.dm:724
 public partial class obj_item_melee_blood_magic_manipulator : obj_item_melee_blood_magic
 {
+    // tg: code/modules/antagonists/cult/blood_magic.dm:958
+    public virtual async DmTask<object> check_menu(mob user = null)
+    {
+        return await check_menu_adjacent(user);
+    }
+
     // tg: code/modules/antagonists/cult/blood_magic.dm:729
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
@@ -985,8 +1025,8 @@ public partial class obj_item_melee_blood_magic_manipulator : obj_item_melee_blo
         spells["Bloody Halberd (150)"] = Dm.image(Dm.resource("icons/obj/weapons/spear.dmi"), icon_state: "occultpoleaxe0");
         spells["Blood Bolt Barrage (300)"] = Dm.image(Dm.resource("icons/obj/weapons/guns/ballistic.dmi"), icon_state: "arcane_barrage");
         spells["Blood Beam (500)"] = Dm.image(Dm.resource("icons/obj/weapons/hand.dmi"), icon_state: "disintegrate");
-        object choice = await show_radial_menu(user, this, spells, custom_check: Dm.@new<datum_callback>(this, nameof(check_menu_adjacent), user), require_near: TRUE);
-        if (!Dm.truthy(await check_menu_adjacent(user)))
+        object choice = await show_radial_menu(user, this, spells, custom_check: Dm.@new<datum_callback>(this, nameof(check_menu), user), require_near: TRUE);
+        if (!Dm.truthy(await check_menu(user)))
         {
             to_chat(user, span_cult_italic(I18n.T("You decide against conducting a greater blood rite.")));
             return null;

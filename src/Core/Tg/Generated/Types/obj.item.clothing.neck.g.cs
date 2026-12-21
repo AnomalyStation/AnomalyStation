@@ -62,9 +62,9 @@ public partial class obj_item_clothing_neck_heretic_focus
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/heretic_necks.dm:38
-[DmPath("/obj/item/clothing/neck/heretic_focus/crimson_medallion"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_neck_heretic_focus_crimson_medallion : obj_item_clothing_neck_heretic_focus
+// tg: code/modules/antagonists/heretic/items/heretic_necks.dm:38 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/neck/heretic_focus/crimson_medallion")]
+public partial class obj_item_clothing_neck_heretic_focus_crimson_medallion
 {
     public datum_component component; // tg: code/modules/antagonists/heretic/items/heretic_necks.dm:44
     public float? active = 0; // tg: code/modules/antagonists/heretic/items/heretic_necks.dm:46

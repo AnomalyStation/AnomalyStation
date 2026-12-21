@@ -1,6 +1,6 @@
 // Translated from tgstation (snapshot 1d99bd7f): code/modules/antagonists/heretic/items/heretic_necks.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
-// The amber focus, the eldritch medallions and the moon amulet. The crimson medallion (flesh) waits for its path.
+// The amber focus, the eldritch medallions and the moon amulet. The crimson medallion is the cult archives' product.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -48,6 +48,123 @@ public partial class obj_item_clothing_neck_heretic_focus : obj_item_clothing_ne
 
         spell_recharge_cd = world.time + cooldown_period; // COOLDOWN_START(src, spell_recharge_cd, cooldown_period)
         return null;
+    }
+}
+
+// tg: code/modules/antagonists/heretic/items/heretic_necks.dm:36
+public partial class obj_item_clothing_neck_heretic_focus_crimson_medallion : obj_item_clothing_neck_heretic_focus
+{
+    // tg: code/modules/antagonists/heretic/items/heretic_necks.dm:46
+    [DmParams("user", "slot")]
+    public override async DmTask equipped__proc(mob user = null, object slot = null, float? initial = null)
+    {
+        await base.equipped__proc(user, slot, initial);
+        if (!Dm.truthy(Dm.bitand(slot, ITEM_SLOT_NECK)))
+            return;
+
+        string team_color = COLOR_ADMIN_PINK;
+        if (Dm.truthy(IS_CULTIST(user)))
+        {
+            var magic_holder = Dm.locate_type(typeof(datum_action_innate_cult_blood_magic), user.actions) as datum_action_innate_cult_blood_magic;
+            team_color = COLOR_CULT_RED;
+            magic_holder.magic_enhanced = TRUE;
+        }
+        else if (Dm.truthy(IS_HERETIC_OR_MONSTER(user)) && !Dm.truthy(active))
+        {
+            foreach (datum_action_cooldown_spell spell_action in Dm.each<datum_action_cooldown_spell>(user.actions))
+            {
+                spell_action.cooldown_time *= 0.5f;
+                active = TRUE;
+            }
+            team_color = COLOR_GREEN;
+        }
+        else
+            team_color = (string)pick(COLOR_CULT_RED, COLOR_GREEN);
+
+        user.add_traits(Dm.list(TRAIT_MANSUS_TOUCHED, TRAIT_BLOOD_FOUNTAIN), REF(this));
+        to_chat(user, span_alert(I18n.T("Your heart takes on a strange yet soothing irregular rhythm, and your blood feels significantly less viscous than it used to be. You're not sure if that's a good thing.")));
+        component = await user.AddComponent(
+            typeof(datum_component_aura_healing),
+            3, FALSE, 1, 1, null, 5, null, 2, null, null, 0.6f, TRAIT_MANSUS_TOUCHED, team_color) as datum_component;
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_necks.dm:80
+    [DmParams("user")]
+    public override async DmTask<object> dropped(mob user = null, float? silent = null, params object[] __extra)
+    {
+        object dot = await base.dropped(user, silent, __extra);
+
+        if (user is not mob_living)
+            return dot;
+
+        if (HAS_TRAIT_FROM(user, TRAIT_MANSUS_TOUCHED, REF(this)))
+            to_chat(user, span_notice(I18n.T("Your heart and blood return to their regular old rhythm and flow.")));
+
+        if (Dm.truthy(IS_HERETIC_OR_MONSTER(user)) && Dm.truthy(active))
+        {
+            foreach (datum_action_cooldown_spell spell_action in Dm.each<datum_action_cooldown_spell>(user.actions))
+            {
+                spell_action.cooldown_time *= 2;
+                active = FALSE;
+            }
+        }
+        QDEL_NULL(ref component);
+        user.remove_traits(Dm.list(TRAIT_MANSUS_TOUCHED, TRAIT_BLOOD_FOUNTAIN), REF(this));
+
+        // If boosted enable is set, to prevent false dropped() calls from repeatedly nuking the max spells.
+        var magic_holder = Dm.locate_type(typeof(datum_action_innate_cult_blood_magic), user.actions) as datum_action_innate_cult_blood_magic;
+        // Remove the last spell if over new limit, as we will reduce our max spell amount. Done beforehand as it causes a index out of bounds runtime otherwise.
+        if (magic_holder != null && Dm.truthy(magic_holder.magic_enhanced))
+        {
+            qdel(magic_holder.spells[ENHANCED_BLOODCHARGE]);
+            magic_holder.spells[ENHANCED_BLOODCHARGE] = null;
+        }
+        if (magic_holder != null)
+            magic_holder.magic_enhanced = FALSE;
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_necks.dm:104
+    public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
+    {
+        object dot = await base.attack_self(user, modifiers, __extra);
+        to_chat(user, span_danger(I18n.T("You start tightly squeezing []...", this)));
+        if (!Dm.truthy(await do_after(user, 1.25f * SECONDS, this)))
+            return dot;
+        to_chat(user, span_danger(I18n.T("[] explodes into a shower of gore and blood, drenching your arm. You can feel the blood seeping into your skin. You inmediately feel better, but soon, the feeling turns hollow as your veins itch.", this)));
+        Dm.@new<obj_effect_gibspawner_generic>(get_turf(this));
+        var living = (mob_living)user;
+        float heal_amt = Dm.num(await living.adjust_brute_loss(-50));
+        await living.adjust_fire_loss(-(50 - Math.Abs(heal_amt))); // no double dipping
+
+        // I want it to poison the user but I also think it'd be neat if they got their juice as well. But that cancels most of the damage out. So I dunno.
+        var reagents = living.reagents as datum_reagents;
+        if (reagents != null)
+        {
+            await reagents.add_reagent(typeof(datum_reagent_fuel_unholywater), rand(6, 10));
+            await reagents.add_reagent(typeof(datum_reagent_eldritch), rand(6, 10));
+        }
+        qdel(this);
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_necks.dm:119
+    public override async DmTask<object> examine(mob user = null, params object[] __extra)
+    {
+        object dot = await base.examine(user, __extra);
+
+        bool magic_dude = false;
+        if (Dm.truthy(IS_CULTIST(user)))
+        {
+            Dm.append(ref dot, span_cult_bold(I18n.T("This focus will allow you to store one extra spell and halve the empowering time, alongside providing a small regenerative effect.")));
+            magic_dude = true;
+        }
+        if (Dm.truthy(IS_HERETIC_OR_MONSTER(user)))
+            magic_dude = true;
+
+        if (magic_dude)
+            Dm.append(ref dot, span_red(I18n.T("You can also squeeze it to recover a large amount of health quickly, at a cost...")));
+        return dot;
     }
 }
 

@@ -68364,6 +68364,8 @@ public static partial class TypeOrder
 8154	sCyclonic Irritation
 8155	sNebula Nausea
 8156	sPlacid Reflux
+#illusions
+30404	f2
 #image_icon
 17129	ricons/effects/atmospherics.dmi
 37283	n

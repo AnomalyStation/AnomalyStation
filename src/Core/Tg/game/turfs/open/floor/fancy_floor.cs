@@ -271,6 +271,23 @@ public partial class turf_open_floor_fakebasalt : turf_open_floor
 // tg: code/game/turfs/open/floor/fancy_floor.dm:279
 public partial class turf_open_floor_carpet : turf_open_floor
 {
+    // tg: code/game/turfs/open/floor/fancy_floor.dm:518  (the carpet skips the floor's conversion, so it repeats the turf's body)
+    public override async DmTask<object> narsie_act(params object[] __extra)
+    {
+        object force = Dm.arg(__extra, 0);
+        object ignore_mobs = Dm.arg(__extra, 1);
+        object probability = Dm.arg(__extra, 2) ?? 20f;
+        object dot = Dm.truthy(prob(Dm.num(probability))) || Dm.truthy(force) ? TRUE : FALSE;
+        foreach (var A in Dm.each<atom>(this))
+        {
+            if (Dm.truthy(ignore_mobs) && ismob(A))
+                continue;
+            if (ismob(A) || Dm.truthy(dot))
+                await A.narsie_act();
+        }
+        return dot;
+    }
+
     // tg: code/game/turfs/open/floor/fancy_floor.dm:298
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {

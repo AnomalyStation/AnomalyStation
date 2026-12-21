@@ -127,9 +127,9 @@ public partial class datum_action_item_action_bhop_brocket : datum_action_item_a
     }
 }
 
-// tg: code/datums/actions/items/cult_dagger.dm:3
-[DmPath("/datum/action/item_action/cult_dagger"), DmGeneratedOnly, DmInert]
-public partial class datum_action_item_action_cult_dagger : datum_action_item_action
+// tg: code/datums/actions/items/cult_dagger.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/action/item_action/cult_dagger")]
+public partial class datum_action_item_action_cult_dagger
 {
     // tg: code/datums/actions/items/cult_dagger.dm:3
     public datum_action_item_action_cult_dagger()

@@ -34,3 +34,15 @@ public partial class mob_living_basic_construct_juggernaut : mob_living_basic_co
         return BULLET_ACT_FORCE_PIERCE;
     }
 }
+
+// tg: code/modules/mob/living/basic/cult/constructs/juggernaut.dm:56
+public partial class mob_living_basic_construct_juggernaut_angelic : mob_living_basic_construct_juggernaut
+{
+    // tg: code/modules/mob/living/basic/cult/constructs/juggernaut.dm:60
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        ADD_TRAIT(this, TRAIT_ANGELIC, INNATE_TRAIT);
+        return dot;
+    }
+}

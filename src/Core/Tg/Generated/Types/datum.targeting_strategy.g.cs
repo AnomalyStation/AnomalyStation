@@ -105,9 +105,9 @@ public partial class datum_targeting_strategy_basic_same_faction : datum_targeti
     }
 }
 
-// tg: code/modules/mob/living/basic/cult/constructs/construct_ai.dm:60
-[DmPath("/datum/targeting_strategy/basic/same_faction/construct"), DmGeneratedOnly, DmInert]
-public partial class datum_targeting_strategy_basic_same_faction_construct : datum_targeting_strategy_basic_same_faction
+// tg: code/modules/mob/living/basic/cult/constructs/construct_ai.dm:60 (the var block of a hand-written class)
+[DmPath("/datum/targeting_strategy/basic/same_faction/construct")]
+public partial class datum_targeting_strategy_basic_same_faction_construct
 {
     // tg: code/modules/mob/living/basic/cult/constructs/construct_ai.dm:60
     public datum_targeting_strategy_basic_same_faction_construct()

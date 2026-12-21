@@ -11,9 +11,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The soulstone itself (capturing a soul into a shade, releasing it, the exorcism by a bible, the soulful toolbox), the ectoplasm a
-// ghost drops and the chaplain's sparring shard. Left for the cult and the wizard: corrupting a stone, putting a shade into a
-// construct shell and the construct-making procs (make_new_construct_from_class, make_new_construct); those wait for their
-// antagonists (D333). The var blocks are generated (D111).
+// ghost drops and the chaplain's sparring shard. Corrupting a stone, putting a shade into a construct shell and the construct-making procs are in soulstone.constructs.cs. The var blocks are generated.
 
 // tg: code/modules/antagonists/wizard/equipment/soulstone.dm:1
 public partial class obj_item_soulstone : obj_item
@@ -365,8 +363,16 @@ public partial class obj_item_soulstone : obj_item
 
         if (!Dm.truthy(forced))
         {
-            if (user?.mind?.has_antag_datum(typeof(datum_antagonist_cult)) != null)
-                Dm.NotTranslated("code/modules/antagonists/wizard/equipment/soulstone.dm:318", "capture_soul: a cultist's capture refuses the cult's sacrifice target (the cult team); waits for the cult (D333)");
+            datum_antagonist_cult cultist = GET_CULTIST(user);
+            if (cultist != null)
+            {
+                var cult_team = cultist.get_team() as datum_team_cult;
+                if (victim.mind != null && Dm.truthy(cult_team.is_sacrifice_target(victim.mind)))
+                {
+                    to_chat(user, span_cult(I18n.T("<b>\"This soul is mine.</b></span> <span class='cultlarge'>SACRIFICE THEM!\"")));
+                    return FALSE;
+                }
+            }
 
             if (Dm.truthy(grab_sleeping) ? !IS_UNCONSCIOUS_OR_CRIT(victim) : victim.stat != DEAD)
             {
@@ -460,7 +466,10 @@ public partial class obj_item_soulstone : obj_item
         {
             soulstone_spirit.add_ally(user); //Add the master as a faction, allowing inter-mob cooperation
             if (Dm.truthy(IS_CULTIST(user)))
-                Dm.NotTranslated("code/modules/antagonists/wizard/equipment/soulstone.dm:425", "init_shade: a cultist's shade joins the cult (/datum/antagonist/cult/shade); waits for the cult (D333)");
+            {
+                await soulstone_spirit.mind.add_antag_datum(typeof(datum_antagonist_cult_shade));
+                SSblackbox.record_feedback("tally", "cult_shade_created", 1);
+            }
         }
 
         await soulstone_spirit.cancel_camera();
@@ -496,7 +505,8 @@ public partial class obj_item_soulstone : obj_item
         // Cult shades get cult datum
         if (Dm.truthy(user.mind.has_antag_datum(typeof(datum_antagonist_cult))))
         {
-            Dm.NotTranslated("code/modules/antagonists/wizard/equipment/soulstone.dm:453", "assign_master: a cultist master turns the shade into a cult shade (/datum/antagonist/cult/shade); waits for the cult (D333)");
+            await shade.mind.remove_antag_datum(typeof(datum_antagonist_shade_minion));
+            await shade.mind.add_antag_datum(typeof(datum_antagonist_cult_shade));
             return;
         }
 

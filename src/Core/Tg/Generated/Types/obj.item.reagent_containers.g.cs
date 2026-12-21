@@ -1376,9 +1376,9 @@ public partial class obj_item_reagent_containers_cup_beaker
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_items.dm:582
-[DmPath("/obj/item/reagent_containers/cup/beaker/unholywater"), DmGeneratedOnly, DmInert]
-public partial class obj_item_reagent_containers_cup_beaker_unholywater : obj_item_reagent_containers_cup_beaker
+// tg: code/modules/antagonists/cult/cult_items.dm:582 (the var block of a hand-written class)
+[DmPath("/obj/item/reagent_containers/cup/beaker/unholywater")]
+public partial class obj_item_reagent_containers_cup_beaker_unholywater
 {
     // tg: code/modules/antagonists/cult/cult_items.dm:582
     public obj_item_reagent_containers_cup_beaker_unholywater()

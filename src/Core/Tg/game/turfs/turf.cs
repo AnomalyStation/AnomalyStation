@@ -994,8 +994,22 @@ public partial class turf : atom
         return TRUE;
     }
 
-    // tg: code/game/turfs/turf.dm:596  narsie_act(force, ignore_mobs, probability = 20): not declared, its root
-    // /atom/proc/narsie_act (game/atom/atom_act.dm) is not in the core version (ROADMAP section 4).
+    // tg: code/game/turfs/turf.dm:596
+    public override async DmTask<object> narsie_act(params object[] __extra)
+    {
+        object force = Dm.arg(__extra, 0);
+        object ignore_mobs = Dm.arg(__extra, 1);
+        object probability = Dm.arg(__extra, 2) ?? 20f;
+        object dot = Dm.truthy(prob(Dm.num(probability))) || Dm.truthy(force) ? TRUE : FALSE;
+        foreach (var A in Dm.each<atom>(this))
+        {
+            if (Dm.truthy(ignore_mobs) && ismob(A))
+                continue;
+            if (ismob(A) || Dm.truthy(dot))
+                await A.narsie_act();
+        }
+        return dot;
+    }
 
     // tg: code/game/turfs/turf.dm:605  (M3 P4: icon smoothing's diagonal corners call it, __HELPERS/icon_smoothing.dm:318)
     public virtual object get_smooth_underlay_icon(mutable_appearance underlay_appearance = null, turf asking_turf = null, object adjacency_dir = null)

@@ -63,9 +63,9 @@ public partial class datum_action_innate_dash
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_items.dm:519
-[DmPath("/datum/action/innate/dash/cult"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_dash_cult : datum_action_innate_dash
+// tg: code/modules/antagonists/cult/cult_items.dm:519 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/dash/cult")]
+public partial class datum_action_innate_dash_cult
 {
     // tg: code/modules/antagonists/cult/cult_items.dm:519
     public datum_action_innate_dash_cult()
@@ -931,9 +931,9 @@ public partial class datum_action_innate_cult_ghostmark
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_items.dm:890
-[DmPath("/datum/action/innate/cult/halberd"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_cult_halberd : datum_action_innate_cult
+// tg: code/modules/antagonists/cult/cult_items.dm:890 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/cult/halberd")]
+public partial class datum_action_innate_cult_halberd
 {
     public obj_item_melee_cultblade_halberd halberd; // tg: code/modules/antagonists/cult/cult_items.dm:897
     public float cooldown = 0; // tg: code/modules/antagonists/cult/cult_items.dm:898
@@ -1442,9 +1442,9 @@ public partial class datum_action_innate_brain_undeployment
     }
 }
 
-// tg: code/modules/mob/living/basic/cult/constructs/harvester.dm:60
-[DmPath("/datum/action/innate/seek_master"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_seek_master : datum_action_innate
+// tg: code/modules/mob/living/basic/cult/constructs/harvester.dm:60 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/seek_master")]
+public partial class datum_action_innate_seek_master
 {
     public float tracking = 0; // tg: code/modules/mob/living/basic/cult/constructs/harvester.dm:69
     public mob_living_basic_construct the_construct; // tg: code/modules/mob/living/basic/cult/constructs/harvester.dm:71
@@ -1462,9 +1462,9 @@ public partial class datum_action_innate_seek_master : datum_action_innate
     }
 }
 
-// tg: code/modules/mob/living/basic/cult/constructs/harvester.dm:229
-[DmPath("/datum/action/innate/seek_master/heretic"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_seek_master_heretic : datum_action_innate_seek_master
+// tg: code/modules/mob/living/basic/cult/constructs/harvester.dm:229 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/seek_master/heretic")]
+public partial class datum_action_innate_seek_master_heretic
 {
     // tg: code/modules/mob/living/basic/cult/constructs/harvester.dm:229
     public datum_action_innate_seek_master_heretic()
@@ -1478,9 +1478,9 @@ public partial class datum_action_innate_seek_master_heretic : datum_action_inna
     }
 }
 
-// tg: code/modules/mob/living/basic/cult/constructs/harvester.dm:101
-[DmPath("/datum/action/innate/seek_prey"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_seek_prey : datum_action_innate
+// tg: code/modules/mob/living/basic/cult/constructs/harvester.dm:101 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/seek_prey")]
+public partial class datum_action_innate_seek_prey
 {
     // tg: code/modules/mob/living/basic/cult/constructs/harvester.dm:101
     public datum_action_innate_seek_prey()

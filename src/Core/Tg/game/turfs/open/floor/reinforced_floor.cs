@@ -10,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL (engineering package E4): /turf/open/floor/engine's procs (the reinforced floor of the engine, 369 tiles on MetaStation)
-// and the cult floor's. Not here: the engine floor's examine (a live-partial row, D264) and the cult floor's overlay and glow
-// (Dm.Deferred leaves, the cult antagonist). The gas-filled, airless, hull and insulation variants hold only vars (the
+// and the cult floor's. Not here: the engine floor's examine (a live-partial row, D264). The gas-filled, airless, hull and insulation variants hold only vars (the
 // generated part) and turn live with their parent.
 
 // tg: code/game/turfs/open/floor/reinforced_floor.dm:1
@@ -168,9 +167,10 @@ public partial class turf_open_floor_engine_cult : turf_open_floor_engine
         icon_state = "plating"; //we're redefining the base icon_state here so that the Conceal/Reveal Presence spell works for cultists
 
         if (!Dm.truthy(mapload))
-            Dm.Deferred("code/game/turfs/open/floor/reinforced_floor.dm:203", "Initialize: new /obj/effect/temp_visual/cult/turf/floor(src): the cult floor's glow (the cult antagonist, M10+)");
+            Dm.@new<obj_effect_temp_visual_cult_turf_floor>(this);
 
-        Dm.Deferred("code/game/turfs/open/floor/reinforced_floor.dm:205", "Initialize: realappearance = new /obj/effect/cult_turf(src): the overlay that hides the floor from mesons (the cult antagonist, M10+)");
+        realappearance = Dm.@new<obj_effect_cult_turf>(this);
+        realappearance.linked = this;
         return dot;
     }
 

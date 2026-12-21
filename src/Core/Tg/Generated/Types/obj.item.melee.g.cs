@@ -1956,7 +1956,7 @@ public partial class obj_item_melee_blood_magic_shackles
 }
 
 // tg: code/modules/antagonists/cult/blood_magic.dm:591 (the var block of a hand-written class)
-[DmPath("/obj/item/melee/blood_magic/construction"), DmInert]
+[DmPath("/obj/item/melee/blood_magic/construction")]
 public partial class obj_item_melee_blood_magic_construction
 {
     public float channeling = 0; // tg: code/modules/antagonists/cult/blood_magic.dm:595
@@ -1985,7 +1985,7 @@ public partial class obj_item_melee_blood_magic_armor
 }
 
 // tg: code/modules/antagonists/cult/blood_magic.dm:728 (the var block of a hand-written class)
-[DmPath("/obj/item/melee/blood_magic/manipulator"), DmInert]
+[DmPath("/obj/item/melee/blood_magic/manipulator")]
 public partial class obj_item_melee_blood_magic_manipulator
 {
     // tg: code/modules/antagonists/cult/blood_magic.dm:728
@@ -2129,9 +2129,9 @@ public partial class obj_item_melee_cultblade_ghost : obj_item_melee_cultblade
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_items.dm:806
-[DmPath("/obj/item/melee/cultblade/halberd"), DmGeneratedOnly, DmInert]
-public partial class obj_item_melee_cultblade_halberd : obj_item_melee_cultblade
+// tg: code/modules/antagonists/cult/cult_items.dm:806 (the var block of a hand-written class)
+[DmPath("/obj/item/melee/cultblade/halberd")]
+public partial class obj_item_melee_cultblade_halberd
 {
     public datum_action_innate_cult_halberd halberd_act; // tg: code/modules/antagonists/cult/cult_items.dm:825
 

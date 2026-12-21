@@ -821,9 +821,9 @@ public partial class turf_closed_wall_mineral_cult
     }
 }
 
-// tg: code/game/turfs/closed/wall/misc_walls.dm:22
-[DmPath("/turf/closed/wall/mineral/cult/artificer"), DmGeneratedOnly, DmInert]
-public partial class turf_closed_wall_mineral_cult_artificer : turf_closed_wall_mineral_cult
+// tg: code/game/turfs/closed/wall/misc_walls.dm:22 (the var block of a hand-written class)
+[DmPath("/turf/closed/wall/mineral/cult/artificer")]
+public partial class turf_closed_wall_mineral_cult_artificer
 {
     // tg: code/game/turfs/closed/wall/misc_walls.dm:22
     public turf_closed_wall_mineral_cult_artificer()

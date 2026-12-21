@@ -579,3 +579,15 @@ public partial class turf_open_floor : turf_open
         return await base.rust_turf(magic);
     }
 }
+
+public partial class turf_open_floor
+{
+    // tg: code/game/turfs/open/floor.dm:202
+    public override async DmTask<object> narsie_act(params object[] __extra)
+    {
+        object dot = await base.narsie_act(__extra);
+        if (Dm.truthy(dot))
+            await ChangeTurf(typeof(turf_open_floor_engine_cult), flags: CHANGETURF_INHERIT_AIR);
+        return dot;
+    }
+}

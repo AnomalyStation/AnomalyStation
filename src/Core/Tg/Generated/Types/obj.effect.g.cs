@@ -4508,9 +4508,9 @@ public partial class obj_effect_sound_emitter
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_structures.dm:212
-[DmPath("/obj/effect/gateway"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_gateway : obj_effect
+// tg: code/modules/antagonists/cult/cult_structures.dm:212 (the var block of a hand-written class)
+[DmPath("/obj/effect/gateway")]
+public partial class obj_effect_gateway
 {
     // tg: code/modules/antagonists/cult/cult_structures.dm:212
     public obj_effect_gateway()
@@ -4524,9 +4524,9 @@ public partial class obj_effect_gateway : obj_effect
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_turf_overlay.dm:3
-[DmPath("/obj/effect/cult_turf"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_cult_turf : obj_effect
+// tg: code/modules/antagonists/cult/cult_turf_overlay.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/effect/cult_turf")]
+public partial class obj_effect_cult_turf
 {
     public atom linked; // tg: code/modules/antagonists/cult/cult_turf_overlay.dm:9
 

@@ -489,7 +489,7 @@ public partial class obj_structure_emergency_shield_cult_weak : obj_structure_em
 }
 
 // tg: code/game/machinery/shieldgen.dm:103 (the var block of a hand-written class)
-[DmPath("/obj/structure/emergency_shield/cult/barrier"), DmInert]
+[DmPath("/obj/structure/emergency_shield/cult/barrier")]
 public partial class obj_structure_emergency_shield_cult_barrier
 {
     public obj_effect_rune parent_rune; // tg: code/game/machinery/shieldgen.dm:106
@@ -2991,17 +2991,17 @@ public partial class obj_structure_destructible_cult_pants_altar
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_structures.dm:93
-[DmPath("/obj/structure/destructible/cult/item_dispenser"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_destructible_cult_item_dispenser : obj_structure_destructible_cult
+// tg: code/modules/antagonists/cult/cult_structures.dm:93 (the var block of a hand-written class)
+[DmPath("/obj/structure/destructible/cult/item_dispenser")]
+public partial class obj_structure_destructible_cult_item_dispenser
 {
     public DmList options; // tg: code/modules/antagonists/cult/cult_structures.dm:93
     public Type mansus_conversion_path = typeof(obj_item_skub); // tg: code/modules/antagonists/cult/cult_structures.dm:95
 }
 
-// tg: code/modules/antagonists/cult/cult_structure_altar.dm:9
-[DmPath("/obj/structure/destructible/cult/item_dispenser/altar"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_destructible_cult_item_dispenser_altar : obj_structure_destructible_cult_item_dispenser
+// tg: code/modules/antagonists/cult/cult_structure_altar.dm:9 (the var block of a hand-written class)
+[DmPath("/obj/structure/destructible/cult/item_dispenser/altar")]
+public partial class obj_structure_destructible_cult_item_dispenser_altar
 {
     // tg: code/modules/antagonists/cult/cult_structure_altar.dm:9
     public obj_structure_destructible_cult_item_dispenser_altar()
@@ -3022,9 +3022,9 @@ public partial class obj_structure_destructible_cult_item_dispenser_altar : obj_
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_structure_archives.dm:9
-[DmPath("/obj/structure/destructible/cult/item_dispenser/archives"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_destructible_cult_item_dispenser_archives : obj_structure_destructible_cult_item_dispenser
+// tg: code/modules/antagonists/cult/cult_structure_archives.dm:9 (the var block of a hand-written class)
+[DmPath("/obj/structure/destructible/cult/item_dispenser/archives")]
+public partial class obj_structure_destructible_cult_item_dispenser_archives
 {
     // tg: code/modules/antagonists/cult/cult_structure_archives.dm:9
     public obj_structure_destructible_cult_item_dispenser_archives()
@@ -3048,7 +3048,7 @@ public partial class obj_structure_destructible_cult_item_dispenser_archives : o
 }
 
 // tg: code/modules/antagonists/cult/cult_structure_archives.dm:63
-[DmPath("/obj/structure/destructible/cult/item_dispenser/archives/library"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/destructible/cult/item_dispenser/archives/library"), DmGeneratedOnly]
 public partial class obj_structure_destructible_cult_item_dispenser_archives_library : obj_structure_destructible_cult_item_dispenser_archives
 {
     // tg: code/modules/antagonists/cult/cult_structure_archives.dm:63
@@ -3065,9 +3065,9 @@ public partial class obj_structure_destructible_cult_item_dispenser_archives_lib
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_structure_forge.dm:8
-[DmPath("/obj/structure/destructible/cult/item_dispenser/forge"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_destructible_cult_item_dispenser_forge : obj_structure_destructible_cult_item_dispenser
+// tg: code/modules/antagonists/cult/cult_structure_forge.dm:8 (the var block of a hand-written class)
+[DmPath("/obj/structure/destructible/cult/item_dispenser/forge")]
+public partial class obj_structure_destructible_cult_item_dispenser_forge
 {
     // tg: code/modules/antagonists/cult/cult_structure_forge.dm:8
     public obj_structure_destructible_cult_item_dispenser_forge()
@@ -3091,7 +3091,7 @@ public partial class obj_structure_destructible_cult_item_dispenser_forge : obj_
 }
 
 // tg: code/modules/antagonists/cult/cult_structure_forge.dm:53
-[DmPath("/obj/structure/destructible/cult/item_dispenser/forge/engine"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/destructible/cult/item_dispenser/forge/engine"), DmGeneratedOnly]
 public partial class obj_structure_destructible_cult_item_dispenser_forge_engine : obj_structure_destructible_cult_item_dispenser_forge
 {
     // tg: code/modules/antagonists/cult/cult_structure_forge.dm:53
@@ -14707,9 +14707,9 @@ public partial class obj_structure_carp_rift
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/soulstone.dm:277
-[DmPath("/obj/structure/constructshell"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_constructshell : obj_structure
+// tg: code/modules/antagonists/wizard/equipment/soulstone.dm:277 (the var block of a hand-written class)
+[DmPath("/obj/structure/constructshell")]
+public partial class obj_structure_constructshell
 {
     public string extra_desc = "<span class='cult'>A construct shell, used to house bound souls from a soulstone.\nPlacing a soulstone with a soul into this shell allows you to produce your choice of the following:\nAn <b>Artificer</b>, which can produce <b>more shells and soulstones</b>, as well as fortifications.\nA <b>Wraith</b>, which does high damage and can jaunt through walls, though it is quite fragile.\nA <b>Juggernaut</b>, which is very hard to kill and can produce temporary walls, but is slow.</span>"; // tg: code/modules/antagonists/wizard/equipment/soulstone.dm:281
 

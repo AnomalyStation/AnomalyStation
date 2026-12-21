@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 82 rows over 51 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 58 rows over 35 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -36,15 +36,7 @@ internal static partial class UndeclaredOverrides
         (typeof(mob_living_carbon_human), "wash"), // /mob/living/carbon/human (tg: code/modules/mob/living/carbon/human/human.dm:621)
         (typeof(obj_item_clothing_head_helmet_abductor), "dropped"), // /obj/item/clothing/head/helmet/abductor (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:641)
         (typeof(obj_item_clothing_head_helmet_abductor), "equipped"), // /obj/item/clothing/head/helmet/abductor (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:634)
-        (typeof(obj_item_clothing_suit_hooded_cultrobes_hardened), "dropped"), // /obj/item/clothing/suit/hooded/cultrobes/hardened (tg: code/modules/antagonists/cult/cult_armor.dm:153)
-        (typeof(obj_item_clothing_suit_hooded_cultrobes_hardened), "equipped"), // /obj/item/clothing/suit/hooded/cultrobes/hardened (tg: code/modules/antagonists/cult/cult_armor.dm:148)
-        (typeof(obj_item_clothing_suit_hooded_cultrobes_cult_shield), "equipped"), // /obj/item/clothing/suit/hooded/cultrobes/cult_shield (tg: code/modules/antagonists/cult/cult_armor.dm:225)
         (typeof(obj_item_clothing_suit_armor_abductor_vest), "ui_action_click"), // /obj/item/clothing/suit/armor/abductor/vest (tg: code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:147)
-        (typeof(obj_item_clothing_neck_heretic_focus_crimson_medallion), "attack_self"), // /obj/item/clothing/neck/heretic_focus/crimson_medallion (tg: code/modules/antagonists/heretic/items/heretic_necks.dm:105)
-        (typeof(obj_item_clothing_neck_heretic_focus_crimson_medallion), "dropped"), // /obj/item/clothing/neck/heretic_focus/crimson_medallion (tg: code/modules/antagonists/heretic/items/heretic_necks.dm:81)
-        (typeof(obj_item_clothing_neck_heretic_focus_crimson_medallion), "equipped"), // /obj/item/clothing/neck/heretic_focus/crimson_medallion (tg: code/modules/antagonists/heretic/items/heretic_necks.dm:48)
-        (typeof(obj_item_clothing_glasses_hud_health_night_cultblind), "dropped"), // /obj/item/clothing/glasses/hud/health/night/cultblind (tg: code/modules/antagonists/cult/cult_armor.dm:269)
-        (typeof(obj_item_clothing_glasses_hud_health_night_cultblind), "equipped"), // /obj/item/clothing/glasses/hud/health/night/cultblind (tg: code/modules/antagonists/cult/cult_armor.dm:264)
         (typeof(obj_item_paper_guides_antag_abductor), "click_alt"), // /obj/item/paper/guides/antag/abductor (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:318)
         (typeof(obj_item_style_meter), "interact_with_atom"), // /obj/item/style_meter (tg: code/datums/components/style/style_meter.dm:33)
         (typeof(obj_item_storage_belt_unfathomable_curio), "dropped"), // /obj/item/storage/belt/unfathomable_curio (tg: code/modules/antagonists/heretic/items/unfathomable_curio.dm:37)
@@ -53,15 +45,11 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_melee_cultblade_haunted), "dropped"), // /obj/item/melee/cultblade/haunted (tg: code/modules/antagonists/cult/cult_items.dm:459)
         (typeof(obj_item_melee_cultblade_haunted), "equipped"), // /obj/item/melee/cultblade/haunted (tg: code/modules/antagonists/cult/cult_items.dm:451)
         (typeof(obj_item_melee_cultblade_haunted), "ui_action_click"), // /obj/item/melee/cultblade/haunted (tg: code/modules/antagonists/cult/cult_items.dm:263)
-        (typeof(obj_item_melee_cultblade_halberd), "throw_impact"), // /obj/item/melee/cultblade/halberd (tg: code/modules/antagonists/cult/cult_items.dm:848)
         (typeof(obj_item_melee_sickly_blade_cursed), "attack_self_secondary"), // /obj/item/melee/sickly_blade/cursed (tg: code/modules/antagonists/heretic/items/heretic_blades.dm:265)
         (typeof(obj_item_melee_sickly_blade_cursed), "equipped"), // /obj/item/melee/sickly_blade/cursed (tg: code/modules/antagonists/heretic/items/heretic_blades.dm:287)
         (typeof(obj_item_melee_sickly_blade_cursed), "interact_with_atom"), // /obj/item/melee/sickly_blade/cursed (tg: code/modules/antagonists/heretic/items/heretic_blades.dm:296)
         (typeof(obj_item_bodypart), "atom_deconstruct"), // /obj/item/bodypart (tg: code/modules/surgery/bodyparts/_bodyparts.dm:1612)
         (typeof(obj_item_loot_table_maker), "attack_self"), // /obj/item/loot_table_maker (tg: code/game/objects/effects/spawners/random/_random.dm:166)
-        (typeof(obj_item_restraints_legcuffs_bola_cult), "attack_hand"), // /obj/item/restraints/legcuffs/bola/cult (tg: code/modules/antagonists/cult/cult_items.dm:544)
-        (typeof(obj_item_restraints_legcuffs_bola_cult), "throw_impact"), // /obj/item/restraints/legcuffs/bola/cult (tg: code/modules/antagonists/cult/cult_items.dm:561)
-        (typeof(obj_item_shield_mirror), "throw_impact"), // /obj/item/shield/mirror (tg: code/modules/antagonists/cult/cult_items.dm:1156)
         (typeof(obj_item_analyzer_hilbertsanalyzer), "interact_with_atom"), // /obj/item/analyzer/hilbertsanalyzer (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:579)
         (typeof(obj_item_throwing_star_stamina_ninja), "throw_impact"), // /obj/item/throwing_star/stamina/ninja (tg: code/modules/mod/modules/modules_ninja.dm:149)
         (typeof(obj_item_abductor_gizmo), "attack_self"), // /obj/item/abductor/gizmo (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:37)
@@ -76,11 +64,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_abductor_alien_omnitool), "attack_self_secondary"), // /obj/item/abductor/alien_omnitool (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:729)
         (typeof(obj_item_abductor_machine_beacon), "attack_self"), // /obj/item/abductor_machine_beacon (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:541)
         (typeof(obj_item_blood_worm_tester), "attack"), // /obj/item/blood_worm_tester (tg: code/modules/antagonists/blood_worm/blood_worm_tester.dm:30)
-        (typeof(obj_item_shuttle_curse), "attack_self"), // /obj/item/shuttle_curse (tg: code/modules/antagonists/cult/cult_items.dm:611)
-        (typeof(obj_item_proteon_orb), "attack_self"), // /obj/item/proteon_orb (tg: code/modules/antagonists/cult/cult_items.dm:691)
-        (typeof(obj_item_cult_shift), "attack_self"), // /obj/item/cult_shift (tg: code/modules/antagonists/cult/cult_items.dm:767)
-        (typeof(obj_item_blood_beam), "interact_with_atom"), // /obj/item/blood_beam (tg: code/modules/antagonists/cult/cult_items.dm:983)
-        (typeof(obj_item_blood_beam), "ranged_interact_with_atom"), // /obj/item/blood_beam (tg: code/modules/antagonists/cult/cult_items.dm:986)
         (typeof(obj_item_energy_katana), "dropped"), // /obj/item/energy_katana (tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:61)
         (typeof(obj_item_energy_katana), "equipped"), // /obj/item/energy_katana (tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:56)
         (typeof(obj_item_energy_katana), "ranged_interact_with_atom_secondary"), // /obj/item/energy_katana (tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:48)
@@ -93,14 +76,7 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_effect_bump_teleporter), "singularity_pull"), // /obj/effect/bump_teleporter (tg: code/game/objects/effects/bump_teleporter.dm:29)
         (typeof(obj_effect_beam), "singularity_act"), // /obj/effect/beam (tg: code/game/objects/effects/misc.dm:15)
         (typeof(obj_effect_beam), "singularity_pull"), // /obj/effect/beam (tg: code/game/objects/effects/misc.dm:18)
-        (typeof(obj_effect_gateway), "singularity_act"), // /obj/effect/gateway (tg: code/modules/antagonists/cult/cult_structures.dm:219)
-        (typeof(obj_effect_gateway), "singularity_pull"), // /obj/effect/gateway (tg: code/modules/antagonists/cult/cult_structures.dm:222)
-        (typeof(obj_effect_cult_turf), "singularity_act"), // /obj/effect/cult_turf (tg: code/modules/antagonists/cult/cult_turf_overlay.dm:16)
-        (typeof(obj_effect_cult_turf), "singularity_pull"), // /obj/effect/cult_turf (tg: code/modules/antagonists/cult/cult_turf_overlay.dm:19)
-        (typeof(obj_structure_emergency_shield_cult_barrier), "attack_hand"), // /obj/structure/emergency_shield/cult/barrier (tg: code/game/machinery/shieldgen.dm:108)
-        (typeof(obj_structure_destructible_cult_item_dispenser), "attack_hand"), // /obj/structure/destructible/cult/item_dispenser (tg: code/modules/antagonists/cult/cult_structures.dm:108)
         (typeof(obj_structure_spawner_sentient_proteon_spawner), "handle_deconstruct"), // /obj/structure/spawner/sentient/proteon_spawner (tg: code/game/objects/structures/spawner.dm:295)
-        (typeof(obj_structure_constructshell), "item_interaction"), // /obj/structure/constructshell (tg: code/modules/antagonists/wizard/equipment/soulstone.dm:292)
         (typeof(obj_structure_energy_net), "atom_destruction"), // /obj/structure/energy_net (tg: code/modules/mod/modules/modules_ninja.dm:934)
         (typeof(obj_structure_energy_net), "play_attack_sound"), // /obj/structure/energy_net (tg: code/modules/mod/modules/modules_ninja.dm:930)
         (typeof(obj_vehicle_sealed_car), "atom_destruction"), // /obj/vehicle/sealed/car (tg: code/modules/vehicles/cars/car.dm:85)

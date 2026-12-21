@@ -84,7 +84,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A15 | Revenant | 1 | 6 | 1.5 d | done (branch a15, 3 parts) |
 | A16 | Spies | 1 | 3 | 1.5 d | done |
 | A17 | Heretic | 6 (a-f) | 35 | 11 d | done (part a done: the core; b1 done: the sacrifice; b2 done: tier one and tier two side knowledge with the curses; b3 done (part 1: the rune carver, the armour, the Mask of Madness, the forced combat; part 2: the Shattered Ritual and the ghoul, the Mansus backdoor; part 3: tier four, Space Phase, the Crimson Cleaver, the Lionhunter's Rifle); c1 done: the Path of Ash; c2 done: the Path of Void and the roundstart ruleset live; d1 done: the Path of Rust; d2 done: the Path of Flesh; e1 done: the Path of Blades; e2 done: the Path of Cosmos; f1 done: the Path of Knock; f2 done: the Path of Moon, so every path is in) |
-| A18 | Blood cult | 3 (a-c) | 30 | 5 d | in progress (part a done: the team, every rune, blood magic, the comms, the dagger and the roundstart ruleset) |
+| A18 | Blood cult | 3 (a-c) | 30 | 5 d | in progress (parts a and b done: the team, every rune, blood magic, the comms, the dagger and the roundstart ruleset; the cult's gear, structures, soulstone, constructs and the rusted harvester; part c is Nar'Sie) |
 | A19 | Abductors | 2 (a-b) | 11 | 3 d | planned |
 | A20 | The blob's finish (blob.md B4-B7) | 4 (a-d) | 11 | 6 d | planned |
 | A21 | Space dragon and the carp rifts | 1 | 3 | 1.5 d | done |
@@ -436,6 +436,15 @@ cult window of its own beyond AntagInfoGeneric. Tests: `BloodCultTests` (the dag
 a mindshield, the ruleset, holy water) and the Meta gameplay test `BloodCultRoundstartGameplayTests`. Left for parts b and c: see
 not-translated section 400.
 
+**A18 b** (the blood cult's gear, structures and constructs). `cult_items.dm` and `cult_armor.dm` whole bar the haunted blade (robes, hoods
+and shields, the bolas, the mirror shield, the veil shifter, the shuttle curse, the halberd, the blood barrage and beam, the proteon orb),
+the structures (altar, forge, archives, pylon, the dispenser base, the gateway, the cult floor with its glow and mesons overlay, runed
+walls and the cult girder), the soulstone's construct shells, its corruption, `make_new_construct` and the cyborg branches, the shade, every
+construct (juggernaut, wraith, artificer, harvester, proteon) with its spells, `structure_repair`, `wall_walker`, `recharging_attacks`, the
+area conversion spell, the phase shift, the construct targeting strategy, the damage aura and the heretic's rusted harvester with its master
+link, the dagger's button, the crimson medallion, and the cult's `narsie_act` on turfs. Tests: `BloodCultTests` (a soulstone capturing a
+body, a shade into each shell class, each construct's spells, the harvester's area conversion, the wraith's jaunt, the pylon, the forge and archives giving their items, a sacrificed cyborg becoming an artificer; the Meta `BloodCultRoundstartGameplayTests` also smiths the longsword at a forge). A dispenser's made item is spilled off the structure's solid tile by the output seam, so it lands beside it. Left for part c: see not-translated section 400.
+
 **A17 a** (the heretic's core). The antagonist whole (`heretic_antag.dm`: research and the knowledge points, rune drawing with a
 writing tool and the grasp in the offhand, the aura, the sacrifice targets, the admin tools, the round-end report and the
 objectives), the knowledge bases whole (`heretic_knowledge.dm`: spell with charges and holy water's drain, limited, starting,
@@ -529,7 +538,7 @@ rust), `magic/rust_charge.dm`, `rust_construction.dm`, `rust_wave.dm` and `aggre
 machines, the rust mark and the rust passive, the rust blade, the rust robes (`items/heretic_armor.dm`), the rust sower and its
 reagent (`items/heretic_grenade.dm`), the rust walker (`basic/heretic/rust_walker.dm`) and the rusting painting's tile rust. A rusted
 floor turns into plating that is rusted in the same call, as tg does. The rust column is in `ported_heretic_paths` (DV1455, now ash,
-void and rust). Left (not-translated section 399): the cult's item dispenser and harvester rust reactions, which wait for A18.
+void and rust). The cult's item dispenser and harvester rust reactions were ported with A18 b.
 Tests: HereticRustPathTests 8 (seeds 19630-19637), Meta HereticGameplayTests 1 more (Aggressive Spread through a client's action
 button, seed 19638), HereticTests moved to three open paths. Next: d2 (the flesh path).
 

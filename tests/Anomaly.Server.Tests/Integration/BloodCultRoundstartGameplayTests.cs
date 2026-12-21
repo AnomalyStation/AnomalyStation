@@ -15,7 +15,7 @@ namespace Anomaly.Server.Tests.Integration;
 /// <summary>
 /// Dynamic's roundstart Blood Cult on MetaStation through the real server: Alice turns the cultist on in the lobby's Antagonists page,
 /// queues the ruleset from the Dynamic panel and starts the round; she is the cult leader with the dagger the cult gives, she draws
-/// an offer rune with it through the rune list's window and invokes the rune, and Bob, a plain crewman, is not a cultist.
+/// an offer rune with it through the rune list's window and invokes the rune, and Bob, a plain crewman, is not a cultist. A forge placed beside her smiths the eldritch longsword through its radial menu.
 /// </summary>
 public sealed class BloodCultRoundstartGameplayTests
 {
@@ -108,5 +108,19 @@ public sealed class BloodCultRoundstartGameplayTests
         Assert.True(alice.Session.Interact(new ClickTarget(TargetKind.Entity, In(() => rune.dm_id), 0, 0, 0, 16, 16)));
         w.Run(3 * Second);
         Assert.NotNull(In(() => Dm.locate<obj_effect_rune_convert>(me.loc)));
+
+        // a forge beside her: clicking it opens its radial menu and the longsword is smithed on the forge's tile
+        var forge = In(() => Dm.@new<obj_structure_destructible_cult_item_dispenser_forge>(get_step(me, 2 /* SOUTH */)));
+        w.Run(Second);
+        Assert.True(alice.Session.Interact(new ClickTarget(TargetKind.Entity, In(() => forge.dm_id), 0, 0, 0, 16, 16)));
+        w.Run(Second / 2);
+        RadialMenuMessage menu = alice.Session.Replica.TopRadial;
+        Assert.True(menu != null, "no forge menu");
+        int slice = menu.Elements.FindIndex(e => (e.Name ?? "").Contains("Longsword", StringComparison.OrdinalIgnoreCase));
+        Assert.True(slice >= 0, "no longsword slice");
+        Assert.True(alice.Session.RadialPick(menu.MenuId, slice + 1));
+        w.Run(Second);
+        // the made item is spilled off the forge's solid tile
+        Assert.NotNull(In(() => Dm.each<obj_item_melee_cultblade>(Builtins.range(2, forge.loc)).FirstOrDefault()));
     }
 }

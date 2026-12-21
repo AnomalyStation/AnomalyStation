@@ -30,6 +30,25 @@ public partial class turf_closed_wall_mineral_cult : turf_closed_wall_mineral
     }
 }
 
+// tg: code/game/turfs/closed/wall/misc_walls.dm:22
+public partial class turf_closed_wall_mineral_cult_artificer : turf_closed_wall_mineral_cult
+{
+    // tg: code/game/turfs/closed/wall/misc_walls.dm:27
+    public override async DmTask<object> break_wall()
+    {
+        Dm.@new<obj_effect_temp_visual_cult_turf>(get_turf(this));
+        await DmTask.CompletedTask;
+        return null; //excuse me we want no runed metal here
+    }
+
+    // tg: code/game/turfs/closed/wall/misc_walls.dm:31
+    public override async DmTask devastate_wall()
+    {
+        Dm.@new<obj_effect_temp_visual_cult_turf>(get_turf(this));
+        await DmTask.CompletedTask;
+    }
+}
+
 // tg: code/game/turfs/closed/wall/misc_walls.dm:45
 public partial class turf_closed_wall_rust : turf_closed_wall
 {

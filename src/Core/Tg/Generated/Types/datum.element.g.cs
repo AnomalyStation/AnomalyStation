@@ -2241,9 +2241,9 @@ public partial class datum_element_strippable
     }
 }
 
-// tg: code/datums/elements/structure_repair.dm:3
-[DmPath("/datum/element/structure_repair"), DmGeneratedOnly, DmInert]
-public partial class datum_element_structure_repair : datum_element
+// tg: code/datums/elements/structure_repair.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/element/structure_repair")]
+public partial class datum_element_structure_repair
 {
     public object heal_amount; // tg: code/datums/elements/structure_repair.dm:6
     public DmList structure_types_typecache; // tg: code/datums/elements/structure_repair.dm:8
@@ -2537,9 +2537,9 @@ public partial class datum_element_wall_tearer
     }
 }
 
-// tg: code/datums/elements/wall_walker.dm:3
-[DmPath("/datum/element/wall_walker"), DmGeneratedOnly, DmInert]
-public partial class datum_element_wall_walker : datum_element
+// tg: code/datums/elements/wall_walker.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/element/wall_walker")]
+public partial class datum_element_wall_walker
 {
     public Type wall_type; // tg: code/datums/elements/wall_walker.dm:6
     public object or_trait; // tg: code/datums/elements/wall_walker.dm:8

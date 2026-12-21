@@ -1605,3 +1605,5 @@ drawn as tg's 2D sprites until their models exist:
   recoil while firing.
 - **The cannonball stacks** (`icons/obj/stack_objects.dmi` `cannonballs`, `cannonballs_2` to `_14`, `emp_cannonballs`,
   `biggest_cannonballs`, `trashballs`): piles of balls that grow with the stack.
+
+- **The cult's structures and constructs** (`icons/obj/antags/cult/structures.dmi`: altar, forge, archives, pylon with its glow, the runed girder; `icons/mob/nonhuman-player/cult_mobs.dmi`: juggernaut, wraith, artificer, harvester and proteon with their `make_` forming animations): they stay sprite slabs and billboards like the other station objects and mobs; a 3D wraith and artificer would be the first candidates.

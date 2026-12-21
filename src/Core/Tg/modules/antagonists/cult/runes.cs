@@ -559,7 +559,7 @@ public partial class obj_effect_rune_convert : obj_effect_rune
             if (QDELETED(sacrificial) || !Dm.truthy(construct_class))
                 return FALSE;
             sacrificial.grab_ghost();
-            Dm.NotTranslated("code/modules/antagonists/cult/runes.dm:353", "do_sacrifice: make_new_construct_from_class turns a sacrificed cyborg into a construct; waits for the cult's constructs (part b)");
+            await make_new_construct_from_class(construct_class, THEME_CULT, sacrificial, invokers[1] as mob);
             var sacriborg = sacrificial as mob_living_silicon_robot;
             sacrificial.log_message("was sacrificed as a cyborg.", LOG_GAME);
             sacriborg.mmi = null;
@@ -1541,6 +1541,36 @@ public partial class obj_effect_rune_apocalypse : obj_effect_rune
 
 public partial class obj_structure_emergency_shield_cult_barrier : obj_structure_emergency_shield_cult
 {
+    // tg: code/game/machinery/shieldgen.dm:108
+    public override async DmTask<object> attack_hand(mob user = null, DmList modifiers = null, params object[] __extra)
+    {
+        return await parent_rune.attack_hand(user, modifiers);
+    }
+
+    // tg: code/game/machinery/shieldgen.dm:111
+    public override async DmTask<object> attack_animal(mob user = null, DmList modifiers = null)
+    {
+        if (Dm.truthy(IS_CULTIST(user)))
+            return await parent_rune.attack_animal(user);
+        return await base.attack_animal(user, modifiers);
+    }
+
+    // tg: code/game/machinery/shieldgen.dm:117
+    public override object Destroy(float? force = null)
+    {
+        if (parent_rune != null)
+        {
+            if (QDELING(parent_rune))
+            {
+                parent_rune = null;
+                return base.Destroy(force);
+            }
+            parent_rune.visible_message(span_danger(I18n.T("The [] fades away as [] is destroyed!", parent_rune, this)));
+            QDEL_NULL(ref parent_rune);
+        }
+        return base.Destroy(force);
+    }
+
     /// Toggles the barrier's density: when off, the rune no longer blocks anything and turns invisible.
     // tg: code/game/machinery/shieldgen.dm:133
     public virtual void Toggle()

@@ -161,6 +161,16 @@ public partial class datum_action_cooldown_spell_jaunt_ethereal_jaunt : datum_ac
     }
 }
 
+// The wraith's phase shift: tg lets it vanish without the steam.
+// tg: code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:192
+public partial class datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift
+{
+    public override async DmTask do_steam_effects(turf loc = null)
+    {
+        await DmTask.CompletedTask;
+    }
+}
+
 // tg: code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:213
 public partial class obj_effect_dummy_phased_mob_spell_jaunt : obj_effect_dummy_phased_mob
 {

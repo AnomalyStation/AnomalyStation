@@ -6573,9 +6573,9 @@ public partial class mob_living_basic_construct
     }
 }
 
-// tg: code/modules/mob/living/basic/cult/constructs/artificer.dm:2
-[DmPath("/mob/living/basic/construct/artificer"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_construct_artificer : mob_living_basic_construct
+// tg: code/modules/mob/living/basic/cult/constructs/artificer.dm:2 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/construct/artificer")]
+public partial class mob_living_basic_construct_artificer
 {
     // tg: code/modules/mob/living/basic/cult/constructs/artificer.dm:2
     public mob_living_basic_construct_artificer()
@@ -6610,7 +6610,7 @@ public partial class mob_living_basic_construct_artificer : mob_living_basic_con
 }
 
 // tg: code/modules/mob/living/basic/cult/constructs/artificer.dm:41
-[DmPath("/mob/living/basic/construct/artificer/hostile"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/construct/artificer/hostile"), DmGeneratedOnly]
 public partial class mob_living_basic_construct_artificer_hostile : mob_living_basic_construct_artificer
 {
     // tg: code/modules/mob/living/basic/cult/constructs/artificer.dm:41
@@ -6622,9 +6622,9 @@ public partial class mob_living_basic_construct_artificer_hostile : mob_living_b
     }
 }
 
-// tg: code/modules/mob/living/basic/cult/constructs/artificer.dm:47
-[DmPath("/mob/living/basic/construct/artificer/angelic"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_construct_artificer_angelic : mob_living_basic_construct_artificer
+// tg: code/modules/mob/living/basic/cult/constructs/artificer.dm:47 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/construct/artificer/angelic")]
+public partial class mob_living_basic_construct_artificer_angelic
 {
     // tg: code/modules/mob/living/basic/cult/constructs/artificer.dm:47
     public mob_living_basic_construct_artificer_angelic()
@@ -6643,7 +6643,7 @@ public partial class mob_living_basic_construct_artificer_angelic : mob_living_b
 }
 
 // tg: code/modules/mob/living/basic/cult/constructs/artificer.dm:62
-[DmPath("/mob/living/basic/construct/artificer/mystic"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/construct/artificer/mystic"), DmGeneratedOnly]
 public partial class mob_living_basic_construct_artificer_mystic : mob_living_basic_construct_artificer
 {
     // tg: code/modules/mob/living/basic/cult/constructs/artificer.dm:63
@@ -6662,7 +6662,7 @@ public partial class mob_living_basic_construct_artificer_mystic : mob_living_ba
 }
 
 // tg: code/modules/mob/living/basic/cult/constructs/artificer.dm:74
-[DmPath("/mob/living/basic/construct/artificer/noncult"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/construct/artificer/noncult"), DmGeneratedOnly]
 public partial class mob_living_basic_construct_artificer_noncult : mob_living_basic_construct_artificer
 {
     // tg: code/modules/mob/living/basic/cult/constructs/artificer.dm:74
@@ -6673,9 +6673,9 @@ public partial class mob_living_basic_construct_artificer_noncult : mob_living_b
     }
 }
 
-// tg: code/modules/mob/living/basic/cult/constructs/harvester.dm:2
-[DmPath("/mob/living/basic/construct/harvester"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_construct_harvester : mob_living_basic_construct
+// tg: code/modules/mob/living/basic/cult/constructs/harvester.dm:2 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/construct/harvester")]
+public partial class mob_living_basic_construct_harvester
 {
     // tg: code/modules/mob/living/basic/cult/constructs/harvester.dm:2
     public mob_living_basic_construct_harvester()
@@ -6707,9 +6707,9 @@ public partial class mob_living_basic_construct_harvester : mob_living_basic_con
     }
 }
 
-// tg: code/modules/mob/living/basic/cult/constructs/harvester.dm:134
-[DmPath("/mob/living/basic/construct/harvester/heretic"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_construct_harvester_heretic : mob_living_basic_construct_harvester
+// tg: code/modules/mob/living/basic/cult/constructs/harvester.dm:134 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/construct/harvester/heretic")]
+public partial class mob_living_basic_construct_harvester_heretic
 {
     // tg: code/modules/mob/living/basic/cult/constructs/harvester.dm:134
     public mob_living_basic_construct_harvester_heretic()
@@ -6791,9 +6791,9 @@ public partial class mob_living_basic_construct_juggernaut_hostile : mob_living_
     }
 }
 
-// tg: code/modules/mob/living/basic/cult/constructs/juggernaut.dm:56
-[DmPath("/mob/living/basic/construct/juggernaut/angelic"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_construct_juggernaut_angelic : mob_living_basic_construct_juggernaut
+// tg: code/modules/mob/living/basic/cult/constructs/juggernaut.dm:56 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/construct/juggernaut/angelic")]
+public partial class mob_living_basic_construct_juggernaut_angelic
 {
     // tg: code/modules/mob/living/basic/cult/constructs/juggernaut.dm:57
     public mob_living_basic_construct_juggernaut_angelic()
@@ -6864,9 +6864,9 @@ public partial class mob_living_basic_construct_proteon_hostile
     }
 }
 
-// tg: code/modules/mob/living/basic/cult/constructs/wraith.dm:2
-[DmPath("/mob/living/basic/construct/wraith"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_construct_wraith : mob_living_basic_construct
+// tg: code/modules/mob/living/basic/cult/constructs/wraith.dm:2 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/construct/wraith")]
+public partial class mob_living_basic_construct_wraith
 {
     // tg: code/modules/mob/living/basic/cult/constructs/wraith.dm:2
     public mob_living_basic_construct_wraith()
@@ -6896,7 +6896,7 @@ public partial class mob_living_basic_construct_wraith : mob_living_basic_constr
 }
 
 // tg: code/modules/mob/living/basic/cult/constructs/wraith.dm:31
-[DmPath("/mob/living/basic/construct/wraith/hostile"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/construct/wraith/hostile"), DmGeneratedOnly]
 public partial class mob_living_basic_construct_wraith_hostile : mob_living_basic_construct_wraith
 {
     // tg: code/modules/mob/living/basic/cult/constructs/wraith.dm:31
@@ -6907,9 +6907,9 @@ public partial class mob_living_basic_construct_wraith_hostile : mob_living_basi
     }
 }
 
-// tg: code/modules/mob/living/basic/cult/constructs/wraith.dm:36
-[DmPath("/mob/living/basic/construct/wraith/angelic"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_construct_wraith_angelic : mob_living_basic_construct_wraith
+// tg: code/modules/mob/living/basic/cult/constructs/wraith.dm:36 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/construct/wraith/angelic")]
+public partial class mob_living_basic_construct_wraith_angelic
 {
     // tg: code/modules/mob/living/basic/cult/constructs/wraith.dm:37
     public mob_living_basic_construct_wraith_angelic()
@@ -6927,7 +6927,7 @@ public partial class mob_living_basic_construct_wraith_angelic : mob_living_basi
 }
 
 // tg: code/modules/mob/living/basic/cult/constructs/wraith.dm:48
-[DmPath("/mob/living/basic/construct/wraith/mystic"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/construct/wraith/mystic"), DmGeneratedOnly]
 public partial class mob_living_basic_construct_wraith_mystic : mob_living_basic_construct_wraith
 {
     // tg: code/modules/mob/living/basic/cult/constructs/wraith.dm:49

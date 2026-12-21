@@ -518,3 +518,15 @@ public partial class turf_closed_wall : turf_closed
         return await base.rust_turf(magic);
     }
 }
+
+public partial class turf_closed_wall
+{
+    // tg: code/game/turfs/closed/walls.dm:278
+    public override async DmTask<object> narsie_act(params object[] __extra)
+    {
+        object dot = await base.narsie_act(__extra);
+        if (Dm.truthy(dot))
+            await ChangeTurf(typeof(turf_closed_wall_mineral_cult));
+        return dot;
+    }
+}

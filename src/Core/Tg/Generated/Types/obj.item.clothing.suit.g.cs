@@ -147,9 +147,9 @@ public partial class obj_item_clothing_suit_hooded_cultrobes_alt
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_armor.dm:77
-[DmPath("/obj/item/clothing/suit/hooded/cultrobes/alt/ghost"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_suit_hooded_cultrobes_alt_ghost : obj_item_clothing_suit_hooded_cultrobes_alt
+// tg: code/modules/antagonists/cult/cult_armor.dm:77 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/hooded/cultrobes/alt/ghost")]
+public partial class obj_item_clothing_suit_hooded_cultrobes_alt_ghost
 {
     // tg: code/modules/antagonists/cult/cult_armor.dm:77
     public obj_item_clothing_suit_hooded_cultrobes_alt_ghost()
@@ -158,9 +158,9 @@ public partial class obj_item_clothing_suit_hooded_cultrobes_alt_ghost : obj_ite
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_armor.dm:89
-[DmPath("/obj/item/clothing/suit/hooded/cultrobes/hardened"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_suit_hooded_cultrobes_hardened : obj_item_clothing_suit_hooded_cultrobes
+// tg: code/modules/antagonists/cult/cult_armor.dm:89 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/hooded/cultrobes/hardened")]
+public partial class obj_item_clothing_suit_hooded_cultrobes_hardened
 {
     // tg: code/modules/antagonists/cult/cult_armor.dm:89
     public obj_item_clothing_suit_hooded_cultrobes_hardened()
@@ -187,9 +187,9 @@ public partial class obj_item_clothing_suit_hooded_cultrobes_hardened : obj_item
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_armor.dm:197
-[DmPath("/obj/item/clothing/suit/hooded/cultrobes/cult_shield"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_suit_hooded_cultrobes_cult_shield : obj_item_clothing_suit_hooded_cultrobes
+// tg: code/modules/antagonists/cult/cult_armor.dm:197 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/hooded/cultrobes/cult_shield")]
+public partial class obj_item_clothing_suit_hooded_cultrobes_cult_shield
 {
     // tg: code/modules/antagonists/cult/cult_armor.dm:197
     public obj_item_clothing_suit_hooded_cultrobes_cult_shield()

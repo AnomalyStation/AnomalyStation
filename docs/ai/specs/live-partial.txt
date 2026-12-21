@@ -30,8 +30,6 @@
 ## P4 (M3): turfs, structures, smoothing, spawners, decals, undertile
 # The M3 contracts step (phase B) wrote these first rows: the procs of the types that are live in M3 that a later
 # milestone translates. The package translates the rest of each type's procs (or adds rows) to make the type live.
-/turf/closed/wall	narsie_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
-/turf/open/floor	narsie_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 # M3 P4: the hidden infrastructure (pipes, cables, disposal pipes) is live for its undertile lines; the rest of their procs:
 /obj/structure/cable	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/structure/cable	ninjadrain_charge	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
@@ -233,7 +231,6 @@
 ## Engineering E15 (D287): plumbing (the plumbing machines, the plumbed tanks, the ducts and their stack, the plumbing constructor)
 
 ## Gaps G2 (D291): the floors with their own procs, the mineral rocks, the plastitanium walls
-/turf/open/floor/carpet	narsie_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 
 ## Gaps G4 (D291): the memories
 
@@ -379,9 +376,6 @@
 ## Gaps XB1 (D339): xenobiology and cytology, not-translated.md section 242
 
 ## Gaps CH1 (D339): the chapel, not-translated.md section 244
-/obj/item/soulstone	corrupt	M10+	not_translated	the cult's corruption of a soulstone and its shade (the cult, D333)
-/obj/item/soulstone	transfer_to_construct	M10+	not_translated	a shade put into a construct shell becomes a construct (the cult's and the wizard's constructs, D333)
-/obj/item/soulstone	check_menu	M10+	not_translated	the construct shell's radial menu check (the cult's and the wizard's constructs, D333)
 
 ## Gaps KT1 (D339): the restaurant and the food left, not-translated.md section 246
 

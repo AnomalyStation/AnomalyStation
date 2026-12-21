@@ -328,9 +328,9 @@ public partial class obj_item_clothing_glasses_hud_health_night
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_armor.dm:253
-[DmPath("/obj/item/clothing/glasses/hud/health/night/cultblind"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_glasses_hud_health_night_cultblind : obj_item_clothing_glasses_hud_health_night
+// tg: code/modules/antagonists/cult/cult_armor.dm:253 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/glasses/hud/health/night/cultblind")]
+public partial class obj_item_clothing_glasses_hud_health_night_cultblind
 {
     // tg: code/modules/antagonists/cult/cult_armor.dm:253
     public obj_item_clothing_glasses_hud_health_night_cultblind()

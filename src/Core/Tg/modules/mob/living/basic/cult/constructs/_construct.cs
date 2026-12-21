@@ -11,6 +11,12 @@ namespace Anomaly.Core.Tg;
 
 // SKELETON: holds the [DmPath] of a type that a translated GLOB list names (rules 2.3: the earliest .dme file that declares it), written by the W4.0 contracts; the file is translated with its module. X3: get_examine_name and examine.
 
+public sealed partial class TgState
+{
+    // tg: code/modules/mob/living/basic/cult/constructs/_construct.dm:68  the structures an artificer repairs
+    internal DmList construct_structure_types;
+}
+
 // tg: code/modules/mob/living/basic/cult/constructs/_construct.dm:1
 [DmPath("/mob/living/basic/construct")]
 public partial class mob_living_basic_construct : mob_living_basic
@@ -27,25 +33,30 @@ public partial class mob_living_basic_construct : mob_living_basic
         if (Dm.truthy(smashes_walls))
             Waiting.NoSleep(AddElement(typeof(datum_element_wall_tearer), FALSE));
         if (Dm.truthy(can_repair))
-            Dm.Deferred("code/modules/mob/living/basic/cult/constructs/_construct.dm:67", "Initialize: the healing_touch component and the structure_repair element of artificers (with the cult)");
-        add_traits(Dm.list(TRAIT_HEALS_FROM_CULT_PYLONS, TRAIT_SPACEWALK), INNATE_TRAIT);
-        if (this is not mob_living_basic_construct_juggernaut_mystic && construct_spells.len > 0)
-            Dm.Deferred("code/modules/mob/living/basic/cult/constructs/_construct.dm:87", "Initialize: grant_actions_by_list(construct_spells) for the artificer, juggernaut, wraith, harvester and proteon lines, whose lists hold cult actions not yet ported (with the cult)");
-        else
         {
-            grant_actions_by_list(construct_spells);
-            int spell_count = 1;
-            foreach (var spell in Dm.each<datum_action>(actions))
-            {
-                if (!Dm.truthy(construct_spells.Find(spell.type)))
-                    continue;
-                float pos = 2 + spell_count * 31;
-                if (construct_spells.len >= 4)
-                    pos -= 31 * (construct_spells.len - 4);
-                spell.default_button_position = Dm.text("6:[],4:-2", pos);
-                spell_count++;
-                Waiting.NoSleep(update_action_buttons());
-            }
+            Waiting.NoSleep(AddComponent(typeof(datum_component_healing_touch),
+                5f, 0f, null, null, null, 0f,
+                null, null, typecacheof(Dm.list(typeof(mob_living_basic_construct), typeof(mob_living_basic_shade))),
+                Dm.bitor(MOB_MINERAL, MOB_SPIRIT), null,
+                Dm.truthy(can_repair_self) ? HEALING_TOUCH_ANYONE : HEALING_TOUCH_NOT_SELF,
+                "%SOURCE% begins repairing %TARGET%'s dents.", "%TARGET%'s dents are repaired.",
+                TRUE, COLOR_CULT_RED));
+            TgState.Current.construct_structure_types ??= (DmList)typecacheof(Dm.list(typeof(obj_structure_destructible_cult)));
+            Waiting.NoSleep(AddElement(typeof(datum_element_structure_repair), null, TgState.Current.construct_structure_types));
+        }
+        add_traits(Dm.list(TRAIT_HEALS_FROM_CULT_PYLONS, TRAIT_SPACEWALK), INNATE_TRAIT);
+        grant_actions_by_list(construct_spells);
+        int spell_count = 1;
+        foreach (var spell in Dm.each<datum_action>(actions))
+        {
+            if (!Dm.truthy(construct_spells.Find(spell.type)))
+                continue;
+            float pos = 2 + spell_count * 31;
+            if (construct_spells.len >= 4)
+                pos -= 31 * (construct_spells.len - 4);
+            spell.default_button_position = Dm.text("6:[],4:-2", pos);
+            spell_count++;
+            Waiting.NoSleep(update_action_buttons());
         }
 
         if (Dm.truthy(icon_state))
@@ -99,4 +110,11 @@ public partial class mob_living_basic_construct : mob_living_basic
     // tg: code/modules/mob/living/basic/cult/constructs/_construct.dm:138
     public override DmTask<object> electrocute_act(object shock_damage = null, object source = null, float? siemens_coeff = null, float? flags = null, params object[] __extra)
         => DmTask<object>.FromResult(FALSE);
+
+    // tg: code/modules/mob/living/basic/cult/constructs/_construct.dm:134
+    public override async DmTask<object> narsie_act(params object[] __extra)
+    {
+        await DmTask.CompletedTask;
+        return null;
+    }
 }

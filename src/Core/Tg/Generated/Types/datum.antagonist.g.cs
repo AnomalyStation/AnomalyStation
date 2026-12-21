@@ -634,9 +634,9 @@ public partial class datum_antagonist_cult
     }
 }
 
-// tg: code/modules/antagonists/cult/datums/constructs.dm:2
-[DmPath("/datum/antagonist/cult/construct"), DmGeneratedOnly]
-public partial class datum_antagonist_cult_construct : datum_antagonist_cult
+// tg: code/modules/antagonists/cult/datums/constructs.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/cult/construct")]
+public partial class datum_antagonist_cult_construct
 {
     // tg: code/modules/antagonists/cult/datums/constructs.dm:2
     public datum_antagonist_cult_construct()
@@ -649,9 +649,9 @@ public partial class datum_antagonist_cult_construct : datum_antagonist_cult
     }
 }
 
-// tg: code/modules/antagonists/cult/datums/shade.dm:2
-[DmPath("/datum/antagonist/cult/shade"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_cult_shade : datum_antagonist_cult
+// tg: code/modules/antagonists/cult/datums/shade.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/cult/shade")]
+public partial class datum_antagonist_cult_shade
 {
     public object release_time; // tg: code/modules/antagonists/cult/datums/shade.dm:8
     public float invoke_delay = 600; // tg: code/modules/antagonists/cult/datums/shade.dm:10

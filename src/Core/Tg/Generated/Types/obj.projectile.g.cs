@@ -4023,9 +4023,9 @@ public partial class obj_projectile_magic_arcane_barrage : obj_projectile_magic
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_items.dm:932
-[DmPath("/obj/projectile/magic/arcane_barrage/blood"), DmGeneratedOnly, DmInert]
-public partial class obj_projectile_magic_arcane_barrage_blood : obj_projectile_magic_arcane_barrage
+// tg: code/modules/antagonists/cult/cult_items.dm:932 (the var block of a hand-written class)
+[DmPath("/obj/projectile/magic/arcane_barrage/blood")]
+public partial class obj_projectile_magic_arcane_barrage_blood
 {
     // tg: code/modules/antagonists/cult/cult_items.dm:932
     public obj_projectile_magic_arcane_barrage_blood()

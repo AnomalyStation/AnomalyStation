@@ -6182,9 +6182,9 @@ public partial class datum_action_cooldown_spell_aoe_blindness
     }
 }
 
-// tg: code/modules/spells/spell_types/aoe_spell/area_conversion.dm:2
-[DmPath("/datum/action/cooldown/spell/aoe/area_conversion"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_aoe_area_conversion : datum_action_cooldown_spell_aoe
+// tg: code/modules/spells/spell_types/aoe_spell/area_conversion.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/aoe/area_conversion")]
+public partial class datum_action_cooldown_spell_aoe_area_conversion
 {
     // tg: code/modules/spells/spell_types/aoe_spell/area_conversion.dm:2
     public datum_action_cooldown_spell_aoe_area_conversion()
@@ -6742,8 +6742,8 @@ public partial class datum_action_cooldown_spell_jaunt_ethereal_jaunt_ash_long :
     }
 }
 
-// tg: code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:173
-[DmPath("/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shift"), DmGeneratedOnly, DmInert]
+// tg: code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:173 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shift")]
 public partial class datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift : datum_action_cooldown_spell_jaunt_ethereal_jaunt
 {
     // tg: code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:173
@@ -6766,7 +6766,7 @@ public partial class datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift : da
 }
 
 // tg: code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:194
-[DmPath("/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shift/angelic"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shift/angelic"), DmGeneratedOnly]
 public partial class datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift_angelic : datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift
 {
     // tg: code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:194
@@ -6779,7 +6779,7 @@ public partial class datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift_ange
 }
 
 // tg: code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:199
-[DmPath("/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shift/mystic"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shift/mystic"), DmGeneratedOnly]
 public partial class datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift_mystic : datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift
 {
     // tg: code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:199
@@ -6792,7 +6792,7 @@ public partial class datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift_myst
 }
 
 // tg: code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:204
-[DmPath("/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shift/golem"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shift/golem"), DmGeneratedOnly]
 public partial class datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift_golem : datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift
 {
     // tg: code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:204
