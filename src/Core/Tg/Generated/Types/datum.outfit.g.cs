@@ -570,9 +570,9 @@ public partial class datum_outfit_syndicate_support_plasmaman : datum_outfit_syn
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_other.dm:2
-[DmPath("/datum/outfit/cultist"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_cultist : datum_outfit
+// tg: code/modules/antagonists/cult/cult_other.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/outfit/cultist")]
+public partial class datum_outfit_cultist
 {
     // tg: code/modules/antagonists/cult/cult_other.dm:2
     public datum_outfit_cultist()

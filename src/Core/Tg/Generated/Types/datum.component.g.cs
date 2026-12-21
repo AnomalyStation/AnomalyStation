@@ -1310,18 +1310,18 @@ public partial class datum_component_stun_n_cuff
     public float stun_cooldown = 0; // tg: code/datums/components/cuff_n_stun.dm:22
 }
 
-// tg: code/datums/components/cult_kill_tracker.dm:4
-[DmPath("/datum/component/cult_kill_tracker"), DmGeneratedOnly, DmInert]
-public partial class datum_component_cult_kill_tracker : datum_component
+// tg: code/datums/components/cult_kill_tracker.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/component/cult_kill_tracker")]
+public partial class datum_component_cult_kill_tracker
 {
     public DmList cultists_slain; // tg: code/datums/components/cult_kill_tracker.dm:4
     public object last_ref; // tg: code/datums/components/cult_kill_tracker.dm:6
     public float last_stat = 3; // tg: code/datums/components/cult_kill_tracker.dm:8
 }
 
-// tg: code/datums/components/cult_ritual_item.dm:11
-[DmPath("/datum/component/cult_ritual_item"), DmGeneratedOnly, DmInert]
-public partial class datum_component_cult_ritual_item : datum_component
+// tg: code/datums/components/cult_ritual_item.dm:11 (the var block of a hand-written class)
+[DmPath("/datum/component/cult_ritual_item")]
+public partial class datum_component_cult_ritual_item
 {
     public float drawing_a_rune = 0; // tg: code/datums/components/cult_ritual_item.dm:11
     public object examine_message; // tg: code/datums/components/cult_ritual_item.dm:13

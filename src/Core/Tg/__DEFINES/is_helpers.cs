@@ -316,6 +316,9 @@ public static partial class GlobalProcs
     // tg: code/__DEFINES/is_helpers.dm:185  #define isconstruct(A) (istype(A, /mob/living/basic/construct)) (gaps K1: the changeling's Last Resort)
     public static bool isconstruct(object A) => A is mob_living_basic_construct;
 
+    // tg: code/__DEFINES/is_helpers.dm:191  #define isshade(A) (istype(A, /mob/living/basic/shade))
+    public static bool isshade(object A) => A is mob_living_basic_shade;
+
     // tg: code/__DEFINES/is_helpers.dm:198
     public static bool isanimal_or_basicmob(object A)
     {

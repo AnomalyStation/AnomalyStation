@@ -736,17 +736,17 @@ public partial class datum_objective_convert_brother
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_objectives.dm:4
-[DmPath("/datum/objective/sacrifice"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_sacrifice : datum_objective
+// tg: code/modules/antagonists/cult/cult_objectives.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/objective/sacrifice")]
+public partial class datum_objective_sacrifice
 {
     public float sacced = 0; // tg: code/modules/antagonists/cult/cult_objectives.dm:4
     public object sac_image; // tg: code/modules/antagonists/cult/cult_objectives.dm:5
 }
 
-// tg: code/modules/antagonists/cult/cult_objectives.dm:86
-[DmPath("/datum/objective/eldergod"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_eldergod : datum_objective
+// tg: code/modules/antagonists/cult/cult_objectives.dm:86 (the var block of a hand-written class)
+[DmPath("/datum/objective/eldergod")]
+public partial class datum_objective_eldergod
 {
     public float summoned = 0; // tg: code/modules/antagonists/cult/cult_objectives.dm:86
     public float killed = 0; // tg: code/modules/antagonists/cult/cult_objectives.dm:87

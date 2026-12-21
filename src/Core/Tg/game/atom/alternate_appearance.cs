@@ -325,6 +325,16 @@ public partial class datum_atom_hud_alternate_appearance_basic_ais : datum_atom_
     }
 }
 
+// tg: code/game/atom/alternate_appearance.dm:186
+public partial class datum_atom_hud_alternate_appearance_basic_noncult : datum_atom_hud_alternate_appearance_basic
+{
+    // tg: code/game/atom/alternate_appearance.dm:188
+    public override object mobShouldSee(mob M = null)
+    {
+        return !Dm.truthy(IS_CULTIST(M)) ? TRUE : FALSE;
+    }
+}
+
 // Gaps RG3 (D339): the blessed tiles' glow, seen by whoever has the trait to see them (the chaplain's and the wizard's).
 // tg: code/game/atom/alternate_appearance.dm:194
 public partial class datum_atom_hud_alternate_appearance_basic_blessed_aware : datum_atom_hud_alternate_appearance_basic

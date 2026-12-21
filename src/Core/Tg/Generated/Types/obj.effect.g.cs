@@ -4542,9 +4542,9 @@ public partial class obj_effect_cult_turf : obj_effect
     }
 }
 
-// tg: code/modules/antagonists/cult/runes.dm:31
-[DmPath("/obj/effect/rune"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_rune : obj_effect
+// tg: code/modules/antagonists/cult/runes.dm:31 (the var block of a hand-written class)
+[DmPath("/obj/effect/rune")]
+public partial class obj_effect_rune
 {
     public string cultist_name = "basic rune"; // tg: code/modules/antagonists/cult/runes.dm:42
     public string cultist_desc = "a basic rune with no function."; // tg: code/modules/antagonists/cult/runes.dm:44
@@ -4580,9 +4580,9 @@ public partial class obj_effect_rune : obj_effect
     }
 }
 
-// tg: code/modules/antagonists/cult/runes.dm:200
-[DmPath("/obj/effect/rune/malformed"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_rune_malformed : obj_effect_rune
+// tg: code/modules/antagonists/cult/runes.dm:200 (the var block of a hand-written class)
+[DmPath("/obj/effect/rune/malformed")]
+public partial class obj_effect_rune_malformed
 {
     public float randomized = 1; // tg: code/modules/antagonists/cult/runes.dm:205
 
@@ -4597,9 +4597,9 @@ public partial class obj_effect_rune_malformed : obj_effect_rune
     }
 }
 
-// tg: code/modules/antagonists/cult/runes.dm:220
-[DmPath("/obj/effect/rune/malformed/norandom"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_rune_malformed_norandom : obj_effect_rune_malformed
+// tg: code/modules/antagonists/cult/runes.dm:220 (the var block of a hand-written class)
+[DmPath("/obj/effect/rune/malformed/norandom")]
+public partial class obj_effect_rune_malformed_norandom
 {
     // tg: code/modules/antagonists/cult/runes.dm:220
     public obj_effect_rune_malformed_norandom()
@@ -4608,9 +4608,9 @@ public partial class obj_effect_rune_malformed_norandom : obj_effect_rune_malfor
     }
 }
 
-// tg: code/modules/antagonists/cult/runes.dm:224
-[DmPath("/obj/effect/rune/convert"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_rune_convert : obj_effect_rune
+// tg: code/modules/antagonists/cult/runes.dm:224 (the var block of a hand-written class)
+[DmPath("/obj/effect/rune/convert")]
+public partial class obj_effect_rune_convert
 {
     // tg: code/modules/antagonists/cult/runes.dm:224
     public obj_effect_rune_convert()
@@ -4626,9 +4626,9 @@ public partial class obj_effect_rune_convert : obj_effect_rune
     }
 }
 
-// tg: code/modules/antagonists/cult/runes.dm:435
-[DmPath("/obj/effect/rune/empower"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_rune_empower : obj_effect_rune
+// tg: code/modules/antagonists/cult/runes.dm:435 (the var block of a hand-written class)
+[DmPath("/obj/effect/rune/empower")]
+public partial class obj_effect_rune_empower
 {
     // tg: code/modules/antagonists/cult/runes.dm:435
     public obj_effect_rune_empower()
@@ -4642,9 +4642,9 @@ public partial class obj_effect_rune_empower : obj_effect_rune
     }
 }
 
-// tg: code/modules/antagonists/cult/runes.dm:449
-[DmPath("/obj/effect/rune/teleport"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_rune_teleport : obj_effect_rune
+// tg: code/modules/antagonists/cult/runes.dm:449 (the var block of a hand-written class)
+[DmPath("/obj/effect/rune/teleport")]
+public partial class obj_effect_rune_teleport
 {
     public obj_effect_temp_visual_cult_portal inner_portal; // tg: code/modules/antagonists/cult/runes.dm:456
     public obj_effect_temp_visual_cult_rune_spawn_rune2 outer_portal; // tg: code/modules/antagonists/cult/runes.dm:457
@@ -4663,9 +4663,9 @@ public partial class obj_effect_rune_teleport : obj_effect_rune
     }
 }
 
-// tg: code/modules/antagonists/cult/runes.dm:583
-[DmPath("/obj/effect/rune/narsie"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_rune_narsie : obj_effect_rune
+// tg: code/modules/antagonists/cult/runes.dm:583 (the var block of a hand-written class)
+[DmPath("/obj/effect/rune/narsie")]
+public partial class obj_effect_rune_narsie
 {
     public float used = 0; // tg: code/modules/antagonists/cult/runes.dm:602
 
@@ -4692,9 +4692,9 @@ public partial class obj_effect_rune_narsie : obj_effect_rune
     }
 }
 
-// tg: code/modules/antagonists/cult/runes.dm:701
-[DmPath("/obj/effect/rune/raise_dead"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_rune_raise_dead : obj_effect_rune
+// tg: code/modules/antagonists/cult/runes.dm:701 (the var block of a hand-written class)
+[DmPath("/obj/effect/rune/raise_dead")]
+public partial class obj_effect_rune_raise_dead
 {
     // tg: code/modules/antagonists/cult/runes.dm:701
     public obj_effect_rune_raise_dead()
@@ -4707,9 +4707,9 @@ public partial class obj_effect_rune_raise_dead : obj_effect_rune
     }
 }
 
-// tg: code/modules/antagonists/cult/runes.dm:792
-[DmPath("/obj/effect/rune/wall"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_rune_wall : obj_effect_rune
+// tg: code/modules/antagonists/cult/runes.dm:792 (the var block of a hand-written class)
+[DmPath("/obj/effect/rune/wall")]
+public partial class obj_effect_rune_wall
 {
     public obj_structure_emergency_shield_cult_barrier barrier; // tg: code/modules/antagonists/cult/runes.dm:798
 
@@ -4724,9 +4724,9 @@ public partial class obj_effect_rune_wall : obj_effect_rune
     }
 }
 
-// tg: code/modules/antagonists/cult/runes.dm:820
-[DmPath("/obj/effect/rune/summon"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_rune_summon : obj_effect_rune
+// tg: code/modules/antagonists/cult/runes.dm:820 (the var block of a hand-written class)
+[DmPath("/obj/effect/rune/summon")]
+public partial class obj_effect_rune_summon
 {
     // tg: code/modules/antagonists/cult/runes.dm:820
     public obj_effect_rune_summon()
@@ -4741,9 +4741,9 @@ public partial class obj_effect_rune_summon : obj_effect_rune
     }
 }
 
-// tg: code/modules/antagonists/cult/runes.dm:889
-[DmPath("/obj/effect/rune/blood_boil"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_rune_blood_boil : obj_effect_rune
+// tg: code/modules/antagonists/cult/runes.dm:889 (the var block of a hand-written class)
+[DmPath("/obj/effect/rune/blood_boil")]
+public partial class obj_effect_rune_blood_boil
 {
     public float tick_damage = 25; // tg: code/modules/antagonists/cult/runes.dm:898
 
@@ -4763,9 +4763,9 @@ public partial class obj_effect_rune_blood_boil : obj_effect_rune
     }
 }
 
-// tg: code/modules/antagonists/cult/runes.dm:946
-[DmPath("/obj/effect/rune/manifest"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_rune_manifest : obj_effect_rune
+// tg: code/modules/antagonists/cult/runes.dm:946 (the var block of a hand-written class)
+[DmPath("/obj/effect/rune/manifest")]
+public partial class obj_effect_rune_manifest
 {
     public mob_living affecting; // tg: code/modules/antagonists/cult/runes.dm:953
     public float ghost_limit = 3; // tg: code/modules/antagonists/cult/runes.dm:954
@@ -4784,9 +4784,9 @@ public partial class obj_effect_rune_manifest : obj_effect_rune
     }
 }
 
-// tg: code/modules/antagonists/cult/runes.dm:1086
-[DmPath("/obj/effect/rune/apocalypse"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_rune_apocalypse : obj_effect_rune
+// tg: code/modules/antagonists/cult/runes.dm:1086 (the var block of a hand-written class)
+[DmPath("/obj/effect/rune/apocalypse")]
+public partial class obj_effect_rune_apocalypse
 {
     // tg: code/modules/antagonists/cult/runes.dm:1086
     public obj_effect_rune_apocalypse()

@@ -611,9 +611,9 @@ public partial class datum_action_innate_cult
     }
 }
 
-// tg: code/modules/antagonists/cult/blood_magic.dm:9
-[DmPath("/datum/action/innate/cult/blood_magic"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_cult_blood_magic : datum_action_innate_cult
+// tg: code/modules/antagonists/cult/blood_magic.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/cult/blood_magic")]
+public partial class datum_action_innate_cult_blood_magic
 {
     public DmList spells; // tg: code/modules/antagonists/cult/blood_magic.dm:13
     public float channeling = 0; // tg: code/modules/antagonists/cult/blood_magic.dm:14
@@ -636,9 +636,9 @@ public partial class datum_action_innate_cult_blood_magic : datum_action_innate_
     }
 }
 
-// tg: code/modules/antagonists/cult/blood_magic.dm:108
-[DmPath("/datum/action/innate/cult/blood_spell"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_cult_blood_spell : datum_action_innate_cult
+// tg: code/modules/antagonists/cult/blood_magic.dm:108 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/cult/blood_spell")]
+public partial class datum_action_innate_cult_blood_spell
 {
     public float charges = 1; // tg: code/modules/antagonists/cult/blood_magic.dm:111
     public Type magic_path; // tg: code/modules/antagonists/cult/blood_magic.dm:112
@@ -660,7 +660,7 @@ public partial class datum_action_innate_cult_blood_spell : datum_action_innate_
 }
 
 // tg: code/modules/antagonists/cult/blood_magic.dm:162
-[DmPath("/datum/action/innate/cult/blood_spell/stun"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/innate/cult/blood_spell/stun"), DmGeneratedOnly]
 public partial class datum_action_innate_cult_blood_spell_stun : datum_action_innate_cult_blood_spell
 {
     // tg: code/modules/antagonists/cult/blood_magic.dm:162
@@ -675,7 +675,7 @@ public partial class datum_action_innate_cult_blood_spell_stun : datum_action_in
 }
 
 // tg: code/modules/antagonists/cult/blood_magic.dm:169
-[DmPath("/datum/action/innate/cult/blood_spell/teleport"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/innate/cult/blood_spell/teleport"), DmGeneratedOnly]
 public partial class datum_action_innate_cult_blood_spell_teleport : datum_action_innate_cult_blood_spell
 {
     // tg: code/modules/antagonists/cult/blood_magic.dm:169
@@ -689,9 +689,9 @@ public partial class datum_action_innate_cult_blood_spell_teleport : datum_actio
     }
 }
 
-// tg: code/modules/antagonists/cult/blood_magic.dm:176
-[DmPath("/datum/action/innate/cult/blood_spell/emp"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_cult_blood_spell_emp : datum_action_innate_cult_blood_spell
+// tg: code/modules/antagonists/cult/blood_magic.dm:176 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/cult/blood_spell/emp")]
+public partial class datum_action_innate_cult_blood_spell_emp
 {
     // tg: code/modules/antagonists/cult/blood_magic.dm:176
     public datum_action_innate_cult_blood_spell_emp()
@@ -705,7 +705,7 @@ public partial class datum_action_innate_cult_blood_spell_emp : datum_action_inn
 }
 
 // tg: code/modules/antagonists/cult/blood_magic.dm:193
-[DmPath("/datum/action/innate/cult/blood_spell/shackles"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/innate/cult/blood_spell/shackles"), DmGeneratedOnly]
 public partial class datum_action_innate_cult_blood_spell_shackles : datum_action_innate_cult_blood_spell
 {
     // tg: code/modules/antagonists/cult/blood_magic.dm:193
@@ -720,7 +720,7 @@ public partial class datum_action_innate_cult_blood_spell_shackles : datum_actio
 }
 
 // tg: code/modules/antagonists/cult/blood_magic.dm:200
-[DmPath("/datum/action/innate/cult/blood_spell/construction"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/innate/cult/blood_spell/construction"), DmGeneratedOnly]
 public partial class datum_action_innate_cult_blood_spell_construction : datum_action_innate_cult_blood_spell
 {
     // tg: code/modules/antagonists/cult/blood_magic.dm:200
@@ -735,7 +735,7 @@ public partial class datum_action_innate_cult_blood_spell_construction : datum_a
 }
 
 // tg: code/modules/antagonists/cult/blood_magic.dm:207
-[DmPath("/datum/action/innate/cult/blood_spell/equipment"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/innate/cult/blood_spell/equipment"), DmGeneratedOnly]
 public partial class datum_action_innate_cult_blood_spell_equipment : datum_action_innate_cult_blood_spell
 {
     // tg: code/modules/antagonists/cult/blood_magic.dm:207
@@ -748,9 +748,9 @@ public partial class datum_action_innate_cult_blood_spell_equipment : datum_acti
     }
 }
 
-// tg: code/modules/antagonists/cult/blood_magic.dm:213
-[DmPath("/datum/action/innate/cult/blood_spell/dagger"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_cult_blood_spell_dagger : datum_action_innate_cult_blood_spell
+// tg: code/modules/antagonists/cult/blood_magic.dm:213 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/cult/blood_spell/dagger")]
+public partial class datum_action_innate_cult_blood_spell_dagger
 {
     public Type summoned_type = typeof(obj_item_melee_cultblade_dagger); // tg: code/modules/antagonists/cult/blood_magic.dm:218
 
@@ -764,9 +764,9 @@ public partial class datum_action_innate_cult_blood_spell_dagger : datum_action_
     }
 }
 
-// tg: code/modules/antagonists/cult/blood_magic.dm:238
-[DmPath("/datum/action/innate/cult/blood_spell/horror"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_cult_blood_spell_horror : datum_action_innate_cult_blood_spell
+// tg: code/modules/antagonists/cult/blood_magic.dm:238 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/cult/blood_spell/horror")]
+public partial class datum_action_innate_cult_blood_spell_horror
 {
     // tg: code/modules/antagonists/cult/blood_magic.dm:238
     public datum_action_innate_cult_blood_spell_horror()
@@ -781,9 +781,9 @@ public partial class datum_action_innate_cult_blood_spell_horror : datum_action_
     }
 }
 
-// tg: code/modules/antagonists/cult/blood_magic.dm:283
-[DmPath("/datum/action/innate/cult/blood_spell/veiling"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_cult_blood_spell_veiling : datum_action_innate_cult_blood_spell
+// tg: code/modules/antagonists/cult/blood_magic.dm:283 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/cult/blood_spell/veiling")]
+public partial class datum_action_innate_cult_blood_spell_veiling
 {
     public float revealing = 0; // tg: code/modules/antagonists/cult/blood_magic.dm:288
 
@@ -799,7 +799,7 @@ public partial class datum_action_innate_cult_blood_spell_veiling : datum_action
 }
 
 // tg: code/modules/antagonists/cult/blood_magic.dm:337
-[DmPath("/datum/action/innate/cult/blood_spell/manipulation"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/innate/cult/blood_spell/manipulation"), DmGeneratedOnly]
 public partial class datum_action_innate_cult_blood_spell_manipulation : datum_action_innate_cult_blood_spell
 {
     // tg: code/modules/antagonists/cult/blood_magic.dm:337
@@ -815,9 +815,9 @@ public partial class datum_action_innate_cult_blood_spell_manipulation : datum_a
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_comms.dm:18
-[DmPath("/datum/action/innate/cult/comm"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_cult_comm : datum_action_innate_cult
+// tg: code/modules/antagonists/cult/cult_comms.dm:18 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/cult/comm")]
+public partial class datum_action_innate_cult_comm
 {
     // tg: code/modules/antagonists/cult/cult_comms.dm:18
     public datum_action_innate_cult_comm()
@@ -829,9 +829,9 @@ public partial class datum_action_innate_cult_comm : datum_action_innate_cult
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_comms.dm:72
-[DmPath("/datum/action/innate/cult/comm/spirit"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_cult_comm_spirit : datum_action_innate_cult_comm
+// tg: code/modules/antagonists/cult/cult_comms.dm:72 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/cult/comm/spirit")]
+public partial class datum_action_innate_cult_comm_spirit
 {
     // tg: code/modules/antagonists/cult/cult_comms.dm:72
     public datum_action_innate_cult_comm_spirit()
@@ -841,13 +841,13 @@ public partial class datum_action_innate_cult_comm_spirit : datum_action_innate_
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_comms.dm:92
-[DmPath("/datum/action/innate/cult/master"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_cult_master : datum_action_innate_cult { }
+// tg: code/modules/antagonists/cult/cult_comms.dm:92 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/cult/master")]
+public partial class datum_action_innate_cult_master { }
 
-// tg: code/modules/antagonists/cult/cult_comms.dm:101
-[DmPath("/datum/action/innate/cult/master/pass_role"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_cult_master_pass_role : datum_action_innate_cult_master
+// tg: code/modules/antagonists/cult/cult_comms.dm:101 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/cult/master/pass_role")]
+public partial class datum_action_innate_cult_master_pass_role
 {
     // tg: code/modules/antagonists/cult/cult_comms.dm:101
     public datum_action_innate_cult_master_pass_role()
@@ -859,9 +859,9 @@ public partial class datum_action_innate_cult_master_pass_role : datum_action_in
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_comms.dm:158
-[DmPath("/datum/action/innate/cult/master/finalreck"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_cult_master_finalreck : datum_action_innate_cult_master
+// tg: code/modules/antagonists/cult/cult_comms.dm:158 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/cult/master/finalreck")]
+public partial class datum_action_innate_cult_master_finalreck
 {
     // tg: code/modules/antagonists/cult/cult_comms.dm:158
     public datum_action_innate_cult_master_finalreck()
@@ -872,9 +872,9 @@ public partial class datum_action_innate_cult_master_finalreck : datum_action_in
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_comms.dm:228
-[DmPath("/datum/action/innate/cult/master/cultmark"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_cult_master_cultmark : datum_action_innate_cult_master
+// tg: code/modules/antagonists/cult/cult_comms.dm:228 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/cult/master/cultmark")]
+public partial class datum_action_innate_cult_master_cultmark
 {
     public float cult_mark_duration = 900; // tg: code/modules/antagonists/cult/cult_comms.dm:235
     public float cult_mark_cooldown_duration = 1200; // tg: code/modules/antagonists/cult/cult_comms.dm:237
@@ -892,9 +892,9 @@ public partial class datum_action_innate_cult_master_cultmark : datum_action_inn
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_comms.dm:357
-[DmPath("/datum/action/innate/cult/master/pulse"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_cult_master_pulse : datum_action_innate_cult_master
+// tg: code/modules/antagonists/cult/cult_comms.dm:357 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/cult/master/pulse")]
+public partial class datum_action_innate_cult_master_pulse
 {
     public datum_weakref throwee_ref; // tg: code/modules/antagonists/cult/cult_comms.dm:365
     public float pulse_cooldown_duration = 150; // tg: code/modules/antagonists/cult/cult_comms.dm:367
@@ -913,9 +913,9 @@ public partial class datum_action_innate_cult_master_pulse : datum_action_innate
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_comms.dm:278
-[DmPath("/datum/action/innate/cult/ghostmark"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_cult_ghostmark : datum_action_innate_cult
+// tg: code/modules/antagonists/cult/cult_comms.dm:278 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/cult/ghostmark")]
+public partial class datum_action_innate_cult_ghostmark
 {
     public float cult_mark_duration = 600; // tg: code/modules/antagonists/cult/cult_comms.dm:283
     public float cult_mark_cooldown_duration = 600; // tg: code/modules/antagonists/cult/cult_comms.dm:285
@@ -951,7 +951,7 @@ public partial class datum_action_innate_cult_halberd : datum_action_innate_cult
 }
 
 // tg: code/modules/antagonists/cult/rune_spawn_action.dm:3 (the var block of a hand-written class)
-[DmPath("/datum/action/innate/cult/create_rune"), DmInert]
+[DmPath("/datum/action/innate/cult/create_rune")]
 public partial class datum_action_innate_cult_create_rune
 {
     public Type rune_type; // tg: code/modules/antagonists/cult/rune_spawn_action.dm:8
@@ -976,7 +976,7 @@ public partial class datum_action_innate_cult_create_rune
 }
 
 // tg: code/modules/antagonists/cult/rune_spawn_action.dm:96
-[DmPath("/datum/action/innate/cult/create_rune/tele"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/innate/cult/create_rune/tele"), DmGeneratedOnly]
 public partial class datum_action_innate_cult_create_rune_tele : datum_action_innate_cult_create_rune
 {
     // tg: code/modules/antagonists/cult/rune_spawn_action.dm:96
@@ -994,7 +994,7 @@ public partial class datum_action_innate_cult_create_rune_tele : datum_action_in
 }
 
 // tg: code/modules/antagonists/cult/rune_spawn_action.dm:106
-[DmPath("/datum/action/innate/cult/create_rune/wall"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/innate/cult/create_rune/wall"), DmGeneratedOnly]
 public partial class datum_action_innate_cult_create_rune_wall : datum_action_innate_cult_create_rune
 {
     // tg: code/modules/antagonists/cult/rune_spawn_action.dm:106
@@ -1012,7 +1012,7 @@ public partial class datum_action_innate_cult_create_rune_wall : datum_action_in
 }
 
 // tg: code/modules/antagonists/cult/rune_spawn_action.dm:116
-[DmPath("/datum/action/innate/cult/create_rune/revive"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/innate/cult/create_rune/revive"), DmGeneratedOnly]
 public partial class datum_action_innate_cult_create_rune_revive : datum_action_innate_cult_create_rune
 {
     // tg: code/modules/antagonists/cult/rune_spawn_action.dm:116

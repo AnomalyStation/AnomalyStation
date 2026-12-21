@@ -310,7 +310,6 @@
 ## Conveyors (the owner, 2026-11-04)
 
 ## The rest of modules/power (2026-11-05): what it calls of systems not ported yet
-/datum/team/cult	set_blood_target	M10+	deferred	the blood cult's target (the cult, not ported)
 
 ## Exosuits (the owner, 2026-11-07): what the port leaves to systems not ported yet; not-translated.md
 /obj/vehicle/sealed/mecha	ninjadrain_act	M10+	deferred	the ninja's drain (the ninja, not ported)

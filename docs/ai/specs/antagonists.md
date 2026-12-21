@@ -84,7 +84,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A15 | Revenant | 1 | 6 | 1.5 d | done (branch a15, 3 parts) |
 | A16 | Spies | 1 | 3 | 1.5 d | done |
 | A17 | Heretic | 6 (a-f) | 35 | 11 d | done (part a done: the core; b1 done: the sacrifice; b2 done: tier one and tier two side knowledge with the curses; b3 done (part 1: the rune carver, the armour, the Mask of Madness, the forced combat; part 2: the Shattered Ritual and the ghoul, the Mansus backdoor; part 3: tier four, Space Phase, the Crimson Cleaver, the Lionhunter's Rifle); c1 done: the Path of Ash; c2 done: the Path of Void and the roundstart ruleset live; d1 done: the Path of Rust; d2 done: the Path of Flesh; e1 done: the Path of Blades; e2 done: the Path of Cosmos; f1 done: the Path of Knock; f2 done: the Path of Moon, so every path is in) |
-| A18 | Blood cult | 3 (a-c) | 30 | 5 d | planned |
+| A18 | Blood cult | 3 (a-c) | 30 | 5 d | in progress (part a done: the team, every rune, blood magic, the comms, the dagger and the roundstart ruleset) |
 | A19 | Abductors | 2 (a-b) | 11 | 3 d | planned |
 | A20 | The blob's finish (blob.md B4-B7) | 4 (a-d) | 11 | 6 d | planned |
 | A21 | Space dragon and the carp rifts | 1 | 3 | 1.5 d | done |
@@ -424,6 +424,17 @@ on a random station turf with the voided trauma (space-textured limbs, banned fr
 the void eater, the glass shards and the energy void cuffs; the HUD with its two screen buttons; the sunwalker (admin) with its
 igniting touch and water weakness. AntagInfoVoidwalker and AntagInfoSunwalker. The "Voidwalker" midround ruleset (weight 5, min pop
 40) makes its body at the space spawn (DV1478 extended). Rows: not-translated.md section 407. No new deviations (DV1492-DV1494 unused).
+
+**A18 a** (the blood cult's team and its magic). `cultist.dm`, `cult_team.dm`, `cult_objectives.dm`, `cult_comms.dm` (Communion, the master's
+Final Reckoning, Pinpoint, Mark Target) and `cult_other.dm`; `runes.dm` whole (every rune, the Nar'Sie rune's base with its starlight
+fade; the 3x3 summoning is part c); `blood_magic.dm` whole (Prepare Blood Magic, the spells and the hand items); the ritual item component
+(drawing and erasing runes, purging holy water, unanchoring structures) with the rune spawn action; the cult eyes and halo; the eldritch
+longsword's base and the ritual dagger of `cult_items.dm` (the rest of that file is part b); the null rod's rune erasing and cultist kill
+tracking, the holyboom's cultists and the deathmatch cultists' spells. Holy water's deconversion was already live. The roundstart "Blood
+Cult" ruleset is live with tg's weights and minimum population (the blood worms are now the inert example of `DynamicTests`). tg has no
+cult window of its own beyond AntagInfoGeneric. Tests: `BloodCultTests` (the dagger's offer rune and a conversion with a second cultist,
+a mindshield, the ruleset, holy water) and the Meta gameplay test `BloodCultRoundstartGameplayTests`. Left for parts b and c: see
+not-translated section 400.
 
 **A17 a** (the heretic's core). The antagonist whole (`heretic_antag.dm`: research and the knowledge points, rune drawing with a
 writing tool and the grasp in the offhand, the aura, the sacrifice targets, the admin tools, the round-end report and the

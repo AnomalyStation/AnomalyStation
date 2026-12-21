@@ -2026,9 +2026,9 @@ public partial class datum_status_effect_wound_burn_flesh_critical : datum_statu
     }
 }
 
-// tg: code/datums/status_effects/buffs/cult_halo.dm:3
-[DmPath("/datum/status_effect/cult_halo"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_cult_halo : datum_status_effect
+// tg: code/datums/status_effects/buffs/cult_halo.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/cult_halo")]
+public partial class datum_status_effect_cult_halo
 {
     public float halo_start = 0; // tg: code/datums/status_effects/buffs/cult_halo.dm:7
     public mutable_appearance halo_overlay; // tg: code/datums/status_effects/buffs/cult_halo.dm:9

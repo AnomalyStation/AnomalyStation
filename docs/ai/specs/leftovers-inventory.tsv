@@ -91,8 +91,7 @@ Dm.Deferred	652	code/datums/components/fearful/effects.dm:133	C	2D field of view
 Dm.Deferred	653	code/datums/components/fearful/effects.dm:140	C	2D field of view: the first-person view is its own FOV (presentation)		tick: owner.remove_fov_trait(type, FOV_270_DEGREES), the 2D field of view (living_fov.dm)	src/Core/Tg/datums/components/fearful/effects.cs:190	
 Dm.Deferred	654	code/datums/components/fearful/effects.dm:146	C	2D field of view: the first-person view is its own FOV (presentation)		tick: owner.add_fov_trait(type, FOV_270_DEGREES), the terror induced tunnel vision (the 2D field of view, living_fov.dm)	src/Core/Tg/datums/components/fearful/effects.cs:198	
 Dm.Deferred	655	code/datums/elements/footstep.dm:242	C	2D field of view: the first-person view is its own FOV (presentation)		play_humanstep: play_fov_effect(source, 5, \"footstep\", ...) for the hearers (presentation)	src/Core/Tg/datums/elements/footstep.cs:312	
-Dm.Deferred	657	code/datums/elements/nullrod_core.dm:14	B	4: antag: cult (runes) and the spirits		Attach: the effect_remover (the runes), cult_kill_tracker and bane (the spirits) components: the cult and the spirits are not ported	src/Core/Tg/datums/elements/nullrod_core.cs:29	
-Dm.Deferred	658	code/datums/elements/nullrod_core.dm:32	B	4: antag: cult (runes)		on_cult_rune_removed: the cult's runes (not ported)	src/Core/Tg/datums/elements/nullrod_core.cs:38	
+Dm.Deferred	657	code/datums/elements/nullrod_core.dm:14	B	4: antag: spirits		Attach: the bane component (the spirits): the spirits are not ported	src/Core/Tg/datums/elements/nullrod_core.cs:29	
 Dm.Deferred	659	code/datums/elements/body_temp_sensitive.dm:78	C	logs, statistics and profiling (rules 13)		check_safe_environment: a tg unit test's map check (never called in production, PERFORM_ALL_TESTS)	src/Core/Tg/datums/elements/body_temp_sensitive.cs:97	
 Dm.Deferred	660	code/datums/elements/turf_transparency.dm:201	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		update_multi_z: the z pillars and underlays that draw the level below (presentation, rules 13: the 3D client draws the stack, D325)	src/Core/Tg/datums/elements/turf_transparency.cs:58	
 Dm.Deferred	661	code/datums/elements/turf_transparency.dm:228	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		clear_multiz: the z pillars and underlays that draw the level below (presentation, rules 13: the 3D client draws the stack, D325)	src/Core/Tg/datums/elements/turf_transparency.cs:66	
@@ -140,7 +139,6 @@ live-partial	243	/obj/item/book/manual/wiki display_content	C	the wiki in a brow
 live-partial	255	/datum/controller/subsystem/tts establish_connection_to_tts	C	DV262: the clients synthesize speech		the TTS server's voices: the clients synthesize (DV262), Initialize sets the port's voices	src/Core/Tg/Generated/LivePartial	
 live-partial	256	/datum/controller/subsystem/tts Shutdown	C	DV262		the HTTP requests in flight: none (DV262)	src/Core/Tg/Generated/LivePartial	
 live-partial	257	/datum/controller/subsystem/tts fire	C	DV262		polls the HTTP requests and plays the audio: none (DV262), the subsystem has SS_NO_FIRE; its radio half is play_queued_radio	src/Core/Tg/Generated/LivePartial	
-live-partial	321	/datum/team/cult set_blood_target	B	4: antag: cult		the blood cult's target (the cult, not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	322	/obj/vehicle/sealed/mecha ninjadrain_act	B	4: antag: ninja		the ninja's drain (the ninja, not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	323	/obj/vehicle/sealed/mecha ninjadrain_charge	B	4: antag: ninja		the ninja's drain (the ninja, not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	331	/obj/machinery/elevator_control_panel ninjadrain_act	B	4: antag: ninja		the ninja's hack (the ninja, not ported)	src/Core/Tg/Generated/LivePartial	
@@ -321,7 +319,6 @@ not-translated s139		ranged_mob_full_auto.dm:118, :160	C	2D click catcher; the f
 not-translated spower-leftovers		code/modules/antagonists/cult/	B	4: antag: cult				
 not-translated s136		modules/cards/deck/cas.dm (Cards Against Spess, its card texts strings/cas_black	C	D343: Cards Against Spess taken out (license)				
 not-translated s120		cat2_medicines.dm, medicine.dm, others.dm (the impure and overheated messages)	D	stale: done on main (recipes/cat2_medicines.cs, medicine.cs, others.cs: icon2html of the container)				B7
-not-translated s120		pyrotechnics.dm:191 (holyboom)	B	4: antag: cult (IS_CULTIST)				
 not-translated s120		_globalvars/lists/reagents.dm:50 (GLOB.chemical_reagents_list)	C	DV309: lazy chemical_reagents_list, deliberate deviation				
 not-translated s120		holder/ui_data.dm:300 (search_recipe)	C	DV217: input() is tgui's text prompt				
 not-translated s120		ui_data.dm window (Reagents/index.tsx)	C	BYOND verb (wiki button); window state by design				

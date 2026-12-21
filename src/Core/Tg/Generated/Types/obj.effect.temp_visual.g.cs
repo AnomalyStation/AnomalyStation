@@ -677,9 +677,9 @@ public partial class obj_effect_temp_visual_cult_portal : obj_effect_temp_visual
     }
 }
 
-// tg: code/game/objects/effects/temporary_visuals/cult.dm:63
-[DmPath("/obj/effect/temp_visual/cult/rune_spawn"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_cult_rune_spawn : obj_effect_temp_visual_cult
+// tg: code/game/objects/effects/temporary_visuals/cult.dm:63 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/cult/rune_spawn")]
+public partial class obj_effect_temp_visual_cult_rune_spawn
 {
     public float turnedness = 179; // tg: code/game/objects/effects/temporary_visuals/cult.dm:65
 
@@ -692,7 +692,7 @@ public partial class obj_effect_temp_visual_cult_rune_spawn : obj_effect_temp_vi
 }
 
 // tg: code/game/objects/effects/temporary_visuals/cult.dm:82
-[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune1"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune1"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_cult_rune_spawn_rune1 : obj_effect_temp_visual_cult_rune_spawn
 {
     // tg: code/game/objects/effects/temporary_visuals/cult.dm:82
@@ -704,7 +704,7 @@ public partial class obj_effect_temp_visual_cult_rune_spawn_rune1 : obj_effect_t
 }
 
 // tg: code/game/objects/effects/temporary_visuals/cult.dm:86
-[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune1/inner"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune1/inner"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_cult_rune_spawn_rune1_inner : obj_effect_temp_visual_cult_rune_spawn_rune1
 {
     // tg: code/game/objects/effects/temporary_visuals/cult.dm:86
@@ -716,7 +716,7 @@ public partial class obj_effect_temp_visual_cult_rune_spawn_rune1_inner : obj_ef
 }
 
 // tg: code/game/objects/effects/temporary_visuals/cult.dm:90
-[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune1/center"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune1/center"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_cult_rune_spawn_rune1_center : obj_effect_temp_visual_cult_rune_spawn_rune1
 {
     // tg: code/game/objects/effects/temporary_visuals/cult.dm:90
@@ -727,7 +727,7 @@ public partial class obj_effect_temp_visual_cult_rune_spawn_rune1_center : obj_e
 }
 
 // tg: code/game/objects/effects/temporary_visuals/cult.dm:93
-[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune2"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune2"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_cult_rune_spawn_rune2 : obj_effect_temp_visual_cult_rune_spawn
 {
     // tg: code/game/objects/effects/temporary_visuals/cult.dm:93
@@ -739,7 +739,7 @@ public partial class obj_effect_temp_visual_cult_rune_spawn_rune2 : obj_effect_t
 }
 
 // tg: code/game/objects/effects/temporary_visuals/cult.dm:97
-[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune2/inner"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune2/inner"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_cult_rune_spawn_rune2_inner : obj_effect_temp_visual_cult_rune_spawn_rune2
 {
     // tg: code/game/objects/effects/temporary_visuals/cult.dm:97
@@ -751,7 +751,7 @@ public partial class obj_effect_temp_visual_cult_rune_spawn_rune2_inner : obj_ef
 }
 
 // tg: code/game/objects/effects/temporary_visuals/cult.dm:101
-[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune2/center"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune2/center"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_cult_rune_spawn_rune2_center : obj_effect_temp_visual_cult_rune_spawn_rune2
 {
     // tg: code/game/objects/effects/temporary_visuals/cult.dm:101
@@ -762,7 +762,7 @@ public partial class obj_effect_temp_visual_cult_rune_spawn_rune2_center : obj_e
 }
 
 // tg: code/game/objects/effects/temporary_visuals/cult.dm:104
-[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune3"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune3"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_cult_rune_spawn_rune3 : obj_effect_temp_visual_cult_rune_spawn
 {
     // tg: code/game/objects/effects/temporary_visuals/cult.dm:104
@@ -774,7 +774,7 @@ public partial class obj_effect_temp_visual_cult_rune_spawn_rune3 : obj_effect_t
 }
 
 // tg: code/game/objects/effects/temporary_visuals/cult.dm:108
-[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune3/inner"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune3/inner"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_cult_rune_spawn_rune3_inner : obj_effect_temp_visual_cult_rune_spawn_rune3
 {
     // tg: code/game/objects/effects/temporary_visuals/cult.dm:108
@@ -786,7 +786,7 @@ public partial class obj_effect_temp_visual_cult_rune_spawn_rune3_inner : obj_ef
 }
 
 // tg: code/game/objects/effects/temporary_visuals/cult.dm:112
-[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune3/center"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune3/center"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_cult_rune_spawn_rune3_center : obj_effect_temp_visual_cult_rune_spawn_rune3
 {
     // tg: code/game/objects/effects/temporary_visuals/cult.dm:112
@@ -797,7 +797,7 @@ public partial class obj_effect_temp_visual_cult_rune_spawn_rune3_center : obj_e
 }
 
 // tg: code/game/objects/effects/temporary_visuals/cult.dm:115
-[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune4"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune4"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_cult_rune_spawn_rune4 : obj_effect_temp_visual_cult_rune_spawn
 {
     // tg: code/game/objects/effects/temporary_visuals/cult.dm:115
@@ -809,7 +809,7 @@ public partial class obj_effect_temp_visual_cult_rune_spawn_rune4 : obj_effect_t
 }
 
 // tg: code/game/objects/effects/temporary_visuals/cult.dm:119
-[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune4/inner"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune4/inner"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_cult_rune_spawn_rune4_inner : obj_effect_temp_visual_cult_rune_spawn_rune4
 {
     // tg: code/game/objects/effects/temporary_visuals/cult.dm:119
@@ -821,7 +821,7 @@ public partial class obj_effect_temp_visual_cult_rune_spawn_rune4_inner : obj_ef
 }
 
 // tg: code/game/objects/effects/temporary_visuals/cult.dm:123
-[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune4/center"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune4/center"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_cult_rune_spawn_rune4_center : obj_effect_temp_visual_cult_rune_spawn_rune4
 {
     // tg: code/game/objects/effects/temporary_visuals/cult.dm:123
@@ -832,7 +832,7 @@ public partial class obj_effect_temp_visual_cult_rune_spawn_rune4_center : obj_e
 }
 
 // tg: code/game/objects/effects/temporary_visuals/cult.dm:126
-[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune5"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune5"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_cult_rune_spawn_rune5 : obj_effect_temp_visual_cult_rune_spawn
 {
     // tg: code/game/objects/effects/temporary_visuals/cult.dm:126
@@ -844,7 +844,7 @@ public partial class obj_effect_temp_visual_cult_rune_spawn_rune5 : obj_effect_t
 }
 
 // tg: code/game/objects/effects/temporary_visuals/cult.dm:130
-[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune5/inner"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune5/inner"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_cult_rune_spawn_rune5_inner : obj_effect_temp_visual_cult_rune_spawn_rune5
 {
     // tg: code/game/objects/effects/temporary_visuals/cult.dm:130
@@ -856,7 +856,7 @@ public partial class obj_effect_temp_visual_cult_rune_spawn_rune5_inner : obj_ef
 }
 
 // tg: code/game/objects/effects/temporary_visuals/cult.dm:134
-[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune5/center"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune5/center"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_cult_rune_spawn_rune5_center : obj_effect_temp_visual_cult_rune_spawn_rune5
 {
     // tg: code/game/objects/effects/temporary_visuals/cult.dm:134
@@ -867,7 +867,7 @@ public partial class obj_effect_temp_visual_cult_rune_spawn_rune5_center : obj_e
 }
 
 // tg: code/game/objects/effects/temporary_visuals/cult.dm:137
-[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune6"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune6"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_cult_rune_spawn_rune6 : obj_effect_temp_visual_cult_rune_spawn
 {
     // tg: code/game/objects/effects/temporary_visuals/cult.dm:137
@@ -879,7 +879,7 @@ public partial class obj_effect_temp_visual_cult_rune_spawn_rune6 : obj_effect_t
 }
 
 // tg: code/game/objects/effects/temporary_visuals/cult.dm:141
-[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune6/inner"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune6/inner"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_cult_rune_spawn_rune6_inner : obj_effect_temp_visual_cult_rune_spawn_rune6
 {
     // tg: code/game/objects/effects/temporary_visuals/cult.dm:141
@@ -891,7 +891,7 @@ public partial class obj_effect_temp_visual_cult_rune_spawn_rune6_inner : obj_ef
 }
 
 // tg: code/game/objects/effects/temporary_visuals/cult.dm:145
-[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune6/center"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune6/center"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_cult_rune_spawn_rune6_center : obj_effect_temp_visual_cult_rune_spawn_rune6
 {
     // tg: code/game/objects/effects/temporary_visuals/cult.dm:145
@@ -902,7 +902,7 @@ public partial class obj_effect_temp_visual_cult_rune_spawn_rune6_center : obj_e
 }
 
 // tg: code/game/objects/effects/temporary_visuals/cult.dm:148
-[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune7"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune7"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_cult_rune_spawn_rune7 : obj_effect_temp_visual_cult_rune_spawn
 {
     // tg: code/game/objects/effects/temporary_visuals/cult.dm:148
@@ -914,7 +914,7 @@ public partial class obj_effect_temp_visual_cult_rune_spawn_rune7 : obj_effect_t
 }
 
 // tg: code/game/objects/effects/temporary_visuals/cult.dm:152
-[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune7/inner"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune7/inner"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_cult_rune_spawn_rune7_inner : obj_effect_temp_visual_cult_rune_spawn_rune7
 {
     // tg: code/game/objects/effects/temporary_visuals/cult.dm:152
@@ -926,7 +926,7 @@ public partial class obj_effect_temp_visual_cult_rune_spawn_rune7_inner : obj_ef
 }
 
 // tg: code/game/objects/effects/temporary_visuals/cult.dm:156
-[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune7/center"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/cult/rune_spawn/rune7/center"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_cult_rune_spawn_rune7_center : obj_effect_temp_visual_cult_rune_spawn_rune7
 {
     // tg: code/game/objects/effects/temporary_visuals/cult.dm:156

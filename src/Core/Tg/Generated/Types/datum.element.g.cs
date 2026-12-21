@@ -634,9 +634,9 @@ public partial class datum_element_cuffsnapping
     }
 }
 
-// tg: code/datums/elements/cult_eyes.dm:8
-[DmPath("/datum/element/cult_eyes"), DmGeneratedOnly, DmInert]
-public partial class datum_element_cult_eyes : datum_element { }
+// tg: code/datums/elements/cult_eyes.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/element/cult_eyes")]
+public partial class datum_element_cult_eyes { }
 
 // tg: code/datums/elements/curse_announcement.dm:9 (the var block of a hand-written class)
 [DmPath("/datum/element/curse_announcement")]

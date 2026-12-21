@@ -4260,9 +4260,9 @@ public partial class datum_dynamic_ruleset_roundstart_wizard
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:179
-[DmPath("/datum/dynamic_ruleset/roundstart/blood_cult"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_roundstart_blood_cult : datum_dynamic_ruleset_roundstart
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:179 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/roundstart/blood_cult")]
+public partial class datum_dynamic_ruleset_roundstart_blood_cult
 {
     public float ratio_to_be_considered_escaped = 0.5f; // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:197
 
@@ -6717,9 +6717,9 @@ public partial class datum_atom_hud_alternate_appearance_basic_observers
     }
 }
 
-// tg: code/game/atom/alternate_appearance.dm:188
-[DmPath("/datum/atom_hud/alternate_appearance/basic/noncult"), DmGeneratedOnly, DmInert]
-public partial class datum_atom_hud_alternate_appearance_basic_noncult : datum_atom_hud_alternate_appearance_basic { }
+// tg: code/game/atom/alternate_appearance.dm:188 (the var block of a hand-written class)
+[DmPath("/datum/atom_hud/alternate_appearance/basic/noncult")]
+public partial class datum_atom_hud_alternate_appearance_basic_noncult { }
 
 // tg: code/modules/antagonists/_common/antag_hud.dm:6 (the var block of a hand-written class)
 [DmPath("/datum/atom_hud/alternate_appearance/basic/has_antagonist")]
@@ -28171,9 +28171,9 @@ public partial class datum_team_brother_team
     }
 }
 
-// tg: code/modules/antagonists/cult/datums/cult_team.dm:2
-[DmPath("/datum/team/cult"), DmGeneratedOnly, DmInert]
-public partial class datum_team_cult : datum_team
+// tg: code/modules/antagonists/cult/datums/cult_team.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/team/cult")]
+public partial class datum_team_cult
 {
     public atom blood_target; // tg: code/modules/antagonists/cult/datums/cult_team.dm:5
     public image blood_target_image; // tg: code/modules/antagonists/cult/datums/cult_team.dm:7

@@ -117,6 +117,9 @@ public static partial class GlobalProcs
     // tg: code/__DEFINES/antagonists.dm:280  #define IS_CULTIST(mob) (mob?.mind?.has_antag_datum(/datum/antagonist/cult))
     public static object IS_CULTIST(object mob) => (mob as mob)?.mind?.has_antag_datum(typeof(datum_antagonist_cult));
 
+    // tg: code/__DEFINES/antagonists.dm:286  #define IS_CULTIST_OR_CULTIST_MOB(mob) ((IS_CULTIST(mob)) || (mob.has_faction(FACTION_CULT)))
+    public static object IS_CULTIST_OR_CULTIST_MOB(object mob) => Dm.truthy(IS_CULTIST(mob)) ? TRUE : (mob as atom_movable)?.has_faction(FACTION_CULT);
+
     // tg: code/__DEFINES/antagonists.dm:283  #define GET_CULTIST(mob) (mob?.mind?.has_antag_datum(/datum/antagonist/cult))
     public static datum_antagonist_cult GET_CULTIST(object mob) => (mob as mob)?.mind?.has_antag_datum(typeof(datum_antagonist_cult)) as datum_antagonist_cult;
 

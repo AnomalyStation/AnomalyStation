@@ -1886,9 +1886,9 @@ public partial class obj_item_melee_arm_blade_slime
     }
 }
 
-// tg: code/modules/antagonists/cult/blood_magic.dm:347
-[DmPath("/obj/item/melee/blood_magic"), DmGeneratedOnly, DmInert]
-public partial class obj_item_melee_blood_magic : obj_item_melee
+// tg: code/modules/antagonists/cult/blood_magic.dm:347 (the var block of a hand-written class)
+[DmPath("/obj/item/melee/blood_magic")]
+public partial class obj_item_melee_blood_magic
 {
     public object invocation; // tg: code/modules/antagonists/cult/blood_magic.dm:359
     public float uses = 1; // tg: code/modules/antagonists/cult/blood_magic.dm:360
@@ -1913,9 +1913,9 @@ public partial class obj_item_melee_blood_magic : obj_item_melee
     }
 }
 
-// tg: code/modules/antagonists/cult/blood_magic.dm:435
-[DmPath("/obj/item/melee/blood_magic/stun"), DmGeneratedOnly, DmInert]
-public partial class obj_item_melee_blood_magic_stun : obj_item_melee_blood_magic
+// tg: code/modules/antagonists/cult/blood_magic.dm:435 (the var block of a hand-written class)
+[DmPath("/obj/item/melee/blood_magic/stun")]
+public partial class obj_item_melee_blood_magic_stun
 {
     // tg: code/modules/antagonists/cult/blood_magic.dm:435
     public obj_item_melee_blood_magic_stun()
@@ -1927,9 +1927,9 @@ public partial class obj_item_melee_blood_magic_stun : obj_item_melee_blood_magi
     }
 }
 
-// tg: code/modules/antagonists/cult/blood_magic.dm:499
-[DmPath("/obj/item/melee/blood_magic/teleport"), DmGeneratedOnly, DmInert]
-public partial class obj_item_melee_blood_magic_teleport : obj_item_melee_blood_magic
+// tg: code/modules/antagonists/cult/blood_magic.dm:499 (the var block of a hand-written class)
+[DmPath("/obj/item/melee/blood_magic/teleport")]
+public partial class obj_item_melee_blood_magic_teleport
 {
     // tg: code/modules/antagonists/cult/blood_magic.dm:499
     public obj_item_melee_blood_magic_teleport()
@@ -1941,9 +1941,9 @@ public partial class obj_item_melee_blood_magic_teleport : obj_item_melee_blood_
     }
 }
 
-// tg: code/modules/antagonists/cult/blood_magic.dm:553
-[DmPath("/obj/item/melee/blood_magic/shackles"), DmGeneratedOnly, DmInert]
-public partial class obj_item_melee_blood_magic_shackles : obj_item_melee_blood_magic
+// tg: code/modules/antagonists/cult/blood_magic.dm:553 (the var block of a hand-written class)
+[DmPath("/obj/item/melee/blood_magic/shackles")]
+public partial class obj_item_melee_blood_magic_shackles
 {
     // tg: code/modules/antagonists/cult/blood_magic.dm:553
     public obj_item_melee_blood_magic_shackles()
@@ -1955,9 +1955,9 @@ public partial class obj_item_melee_blood_magic_shackles : obj_item_melee_blood_
     }
 }
 
-// tg: code/modules/antagonists/cult/blood_magic.dm:591
-[DmPath("/obj/item/melee/blood_magic/construction"), DmGeneratedOnly, DmInert]
-public partial class obj_item_melee_blood_magic_construction : obj_item_melee_blood_magic
+// tg: code/modules/antagonists/cult/blood_magic.dm:591 (the var block of a hand-written class)
+[DmPath("/obj/item/melee/blood_magic/construction"), DmInert]
+public partial class obj_item_melee_blood_magic_construction
 {
     public float channeling = 0; // tg: code/modules/antagonists/cult/blood_magic.dm:595
 
@@ -1971,9 +1971,9 @@ public partial class obj_item_melee_blood_magic_construction : obj_item_melee_bl
     }
 }
 
-// tg: code/modules/antagonists/cult/blood_magic.dm:707
-[DmPath("/obj/item/melee/blood_magic/armor"), DmGeneratedOnly, DmInert]
-public partial class obj_item_melee_blood_magic_armor : obj_item_melee_blood_magic
+// tg: code/modules/antagonists/cult/blood_magic.dm:707 (the var block of a hand-written class)
+[DmPath("/obj/item/melee/blood_magic/armor")]
+public partial class obj_item_melee_blood_magic_armor
 {
     // tg: code/modules/antagonists/cult/blood_magic.dm:707
     public obj_item_melee_blood_magic_armor()
@@ -1984,9 +1984,9 @@ public partial class obj_item_melee_blood_magic_armor : obj_item_melee_blood_mag
     }
 }
 
-// tg: code/modules/antagonists/cult/blood_magic.dm:728
-[DmPath("/obj/item/melee/blood_magic/manipulator"), DmGeneratedOnly, DmInert]
-public partial class obj_item_melee_blood_magic_manipulator : obj_item_melee_blood_magic
+// tg: code/modules/antagonists/cult/blood_magic.dm:728 (the var block of a hand-written class)
+[DmPath("/obj/item/melee/blood_magic/manipulator"), DmInert]
+public partial class obj_item_melee_blood_magic_manipulator
 {
     // tg: code/modules/antagonists/cult/blood_magic.dm:728
     public obj_item_melee_blood_magic_manipulator()
@@ -1997,9 +1997,9 @@ public partial class obj_item_melee_blood_magic_manipulator : obj_item_melee_blo
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_items.dm:87
-[DmPath("/obj/item/melee/cultblade"), DmGeneratedOnly, DmInert]
-public partial class obj_item_melee_cultblade : obj_item_melee
+// tg: code/modules/antagonists/cult/cult_items.dm:87 (the var block of a hand-written class)
+[DmPath("/obj/item/melee/cultblade")]
+public partial class obj_item_melee_cultblade
 {
     public float free_use = 0; // tg: code/modules/antagonists/cult/cult_items.dm:112
     public DmList alt_continuous; // tg: code/modules/antagonists/cult/cult_items.dm:113
@@ -2043,9 +2043,9 @@ public partial class obj_item_melee_cultblade : obj_item_melee
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_items.dm:11
-[DmPath("/obj/item/melee/cultblade/dagger"), DmGeneratedOnly, DmInert]
-public partial class obj_item_melee_cultblade_dagger : obj_item_melee_cultblade
+// tg: code/modules/antagonists/cult/cult_items.dm:11 (the var block of a hand-written class)
+[DmPath("/obj/item/melee/cultblade/dagger")]
+public partial class obj_item_melee_cultblade_dagger
 {
     public datum_component_boomerang boomerang_component; // tg: code/modules/antagonists/cult/cult_items.dm:33
 

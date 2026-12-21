@@ -26,7 +26,15 @@ public partial class datum_element_nullrod_core : datum_element
             return ELEMENT_INCOMPATIBLE;
 
         await target.AddComponent(typeof(datum_component_anti_magic), Dm.bitor(MAGIC_RESISTANCE, MAGIC_RESISTANCE_HOLY));
-        Dm.Deferred("code/datums/elements/nullrod_core.dm:14", "Attach: the effect_remover (the runes), cult_kill_tracker and bane (the spirits) components: the cult and the spirits are not ported");
+        object rune_remove_line = __extra.Length > 1 ? __extra[1] : "BEGONE FOUL MAGIKS!!";
+        await target.AddComponent(typeof(datum_component_effect_remover),
+            Dm.named("success_feedback", "You disrupt the magic of %THEEFFECT with %THEWEAPON."),
+            Dm.named("success_forcesay", rune_remove_line),
+            Dm.named("tip_text", "Clear rune"),
+            Dm.named("on_clear_callback", Dm.@new<datum_callback>(this, nameof(on_cult_rune_removed), target)),
+            Dm.named("effects_we_clear", Dm.list(typeof(obj_effect_rune), typeof(obj_effect_heretic_rune), typeof(obj_effect_cosmic_rune))));
+        await target.AddComponent(typeof(datum_component_cult_kill_tracker));
+        Dm.Deferred("code/datums/elements/nullrod_core.dm:17", "Attach: the bane component (the spirits' extra damage): the spirits are not ported");
         ADD_TRAIT(target, TRAIT_NULLROD_ITEM, ELEMENT_TRAIT(type));
         return dot;
     }
@@ -35,6 +43,11 @@ public partial class datum_element_nullrod_core : datum_element
     // tg: code/datums/elements/nullrod_core.dm:32
     public virtual void on_cult_rune_removed(obj_item nullrod = null, obj_effect target = null, mob_living user = null)
     {
-        Dm.Deferred("code/datums/elements/nullrod_core.dm:32", "on_cult_rune_removed: the cult's runes (not ported)");
+        if (target is not obj_effect_rune target_rune)
+            return;
+
+        if (Dm.truthy(target_rune.log_when_erased))
+            user.log_message(Dm.text("erased [] rune using []", target_rune.cultist_name, nullrod), LOG_GAME);
+        SSshuttle.shuttle_purchase_requirements_met[SHUTTLE_UNLOCK_NARNAR] = TRUE;
     }
 }

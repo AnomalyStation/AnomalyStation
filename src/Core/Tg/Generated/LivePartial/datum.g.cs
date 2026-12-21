@@ -111,19 +111,6 @@ public partial class datum_paintable_decal_category_warning
     }
 }
 
-// tg: code/modules/antagonists/cult/datums/cult_team.dm:2
-public partial class datum_team_cult
-{
-    // tg: code/modules/antagonists/cult/datums/cult_team.dm:144
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section The
-    [DmGeneratedStub]
-    public virtual DmTask<object> set_blood_target(atom new_target = null, mob marker = null, float? duration = null)
-    {
-        Dm.Deferred("code/modules/antagonists/cult/datums/cult_team.dm:144", "set_blood_target: the blood cult's target (the cult, not ported) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
 // tg: code/modules/fishing/sources/_fish_source.dm:77
 public partial class datum_fish_source
 {

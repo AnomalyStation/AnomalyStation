@@ -20,6 +20,34 @@ public static partial class GlobalProcs
     /// "+-left-offset:+-pixel,+-bottom-offset:+-pixel"
     /// Where the :pixel is optional, and returns
     /// A list in the format (x_offset, y_offset)
+    /// Takes a list in the form (x_offset, y_offset) and converts it to a screen loc string
+    /// Accepts an optional view string/size to force the screen_loc around, so it can't go out of scope
+    // tg: code/__HELPERS/screen_objs.dm:51
+    public static string offset_to_screen_loc(object x_offset = null, object y_offset = null, object view = null)
+    {
+        float xo = Dm.num(x_offset), yo = Dm.num(y_offset);
+        if (Dm.truthy(view))
+        {
+            DmList view_bounds = view_to_pixels(view);
+            xo = Math.Clamp(xo, ICON_SIZE_X, Dm.num(view_bounds[1]));
+            yo = Math.Clamp(yo, ICON_SIZE_Y, Dm.num(view_bounds[2]));
+        }
+
+        // Round with no argument is floor, so we get the non pixel offset here
+        float x = MathF.Floor(xo / ICON_SIZE_X);
+        float pixel_x = Dm.mod(xo, ICON_SIZE_X);
+        float y = MathF.Floor(yo / ICON_SIZE_Y);
+        float pixel_y = Dm.mod(yo, ICON_SIZE_Y);
+
+        string generated_loc = Dm.text("[]", x);
+        if (pixel_x != 0)
+            generated_loc += Dm.text(":[]", pixel_x);
+        generated_loc += Dm.text(",[]", y);
+        if (pixel_y != 0)
+            generated_loc += Dm.text(":[]", pixel_y);
+        return generated_loc;
+    }
+
     /// We require context to get info out of screen locs that contain relative info, so NORTH, SOUTH, etc
     // tg: code/__HELPERS/screen_objs.dm:6
     public static DmList screen_loc_to_offset(object screen_loc = null, object view = null)

@@ -56,7 +56,8 @@ public partial class datum_outfit_deathmatch_loadout_cultish
     {
         await base.pre_equip(user, visuals_only);
         ADD_TRAIT(user, TRAIT_ACT_AS_CULTIST, REF(this));
-        // spells_to_add: the blood spells of the cult are not ported yet, so the cultists get no spells (a row in not-translated.md)
+        await user.apply_status_effect(typeof(datum_status_effect_cult_halo), 0);
+        await user.AddElement(typeof(datum_element_cult_eyes), Dm.named("initial_delay", 0));
     }
 }
 
@@ -66,7 +67,10 @@ public partial class datum_outfit_deathmatch_loadout_cultish_artificer
     public override async DmTask post_equip(mob_living_carbon_human user = null, float? visuals_only = null)
     {
         await base.post_equip(user, visuals_only);
-        // the artificer's manipulation spell gets 300 charges: the spell is not ported yet (a row in not-translated.md)
+        // tg looks the spell up in user.get_all_contents(); the actions live in the user's actions list
+        var magick = Dm.locate<datum_action_innate_cult_blood_spell_manipulation>(user.actions);
+        if (magick != null)
+            magick.charges = 300;
     }
 }
 

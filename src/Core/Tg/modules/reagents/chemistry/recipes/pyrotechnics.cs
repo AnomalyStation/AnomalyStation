@@ -205,8 +205,7 @@ public partial class datum_chemical_reaction_reagent_explosion_holyboom : datum_
             }
             foreach (mob_living_carbon evil_motherfucker in Dm.each<mob_living_carbon>(get_hearers_in_view(effective_size, T)))
             {
-                // IS_CULTIST(evil_motherfucker) ||: the cult is an antagonist, not ported (nobody is a cultist)
-                if (HAS_TRAIT(evil_motherfucker, TRAIT_EVIL))
+                if (Dm.truthy(IS_CULTIST(evil_motherfucker)) || HAS_TRAIT(evil_motherfucker, TRAIT_EVIL))
                 {
                     to_chat(evil_motherfucker, span_userdanger(I18n.T("The divine explosion sears you!")));
                     await evil_motherfucker.Paralyze(40);

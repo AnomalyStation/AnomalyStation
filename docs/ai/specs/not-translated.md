@@ -1660,7 +1660,7 @@ Package J2 translates the job datums and outfits that were inert (security offic
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/modules/library/bibles.dm:325` | exorcising a bound haunted blade (the cult) | a bible on a haunted blade | cult | `modules/library/bibles.cs` |
-| `code/datums/elements/nullrod_core.dm:14`, `:32` | the effect_remover (runes), cult_kill_tracker and bane (spirits) components (`Dm.Deferred`; the cult and the spirits are not ported) | every null rod at init | cult | `datums/elements/nullrod_core.cs` |
+| `code/datums/elements/nullrod_core.dm:14` | the bane component (spirits) (`Dm.Deferred`; the spirits are not ported); the effect_remover and cult_kill_tracker are live (A18) | every null rod at init | spirits | `datums/elements/nullrod_core.cs` |
 | `code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm` | the variants' alternative_sharpness (the right-click's pointy attack), butchering, walking_aid, spirit_holding, kneejerk, prosthetic_icon and `make_item_prosthetic`, chemical_transfer | the variant's init | their own components | `modules/jobs/job_types/chaplain/chaplain_nullrod.cs` |
 | `code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:5` | the menu's non-rod variants stay inert items: the carp-sie plush, the divine bow, the vorpal scythe's shard, the hanzo katana, the energy sword rods | picking one from the menu | plushes, bows, cyberimps, belts, energy weapons | `modules/jobs/job_types/chaplain/chaplain_nullrod.cs` |
 | `code/modules/paperwork/stamps.dm:22` | `get_writing_implement_details`: the stamp's sheet class is the icon state; the PaperSheet window draws it from bureaucracy.dmi's `paper_<state>` impression, not tg's large stamp PNGs (DV44, DV300 proposed) | stamping a paper | DV300 | `modules/paperwork/stamps.cs` |
@@ -1892,7 +1892,6 @@ stand on is not yet:
 | tg | What | Reached by | When | Where |
 |---|---|---|---|---|
 | `code/modules/power/singularity/narsie.dm:153` | a ghost's harvester shell (`Dm.Deferred`; the ghosts' alert of her rising since gaps E1a, her roundender's View Variables entry translated) | Nar'Sie | the cult's constructs | `modules/power/singularity/narsie.cs` |
-| `code/modules/antagonists/cult/` | `set_blood_target` of the team Nar'Sie points at the nearest soul | Nar'Sie | the cult | `docs/ai/specs/live-partial.txt` |
 
 ## 133. The blood brothers (syndicate X4, D316)
 
@@ -1971,7 +1970,6 @@ DM's two-colour `gradient`. The deferred leaves and what stays inert:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `pyrotechnics.dm:191` (`holyboom`) | `IS_CULTIST` of the victims (a comment): nobody is a cultist; the evil trait's check stands | holy water and potassium | the cult (M10+) | `recipes/pyrotechnics.cs` |
 | live-partial rows of section "Gaps P5" | the condiment's and the saltshaker's `suicide_act` (the suicide verb; the portable mixer's screentips are translated, leftovers LO3) | the suicide verb | M10+ | (stubs) |
 | `_globalvars/lists/reagents.dm:50` (`GLOB.chemical_reagents_list`) | built at its first read (DV309 proposed) for the distiller's boiling points and the mass spectrometer's masses; the other readers (the dispenser, the ChemMaster, the portable mixer, the reaction search) keep the holder's GAP and read the reagent type's initial values | those machines | DV309 | `_globalvars/lists/reagents.cs` |
 | `holder/ui_data.dm:300` (`search_recipe`) | `input() as text` is tgui's text prompt (DV217) | the reaction search's product search | DV217 | `holder/ui_data.cs` |
@@ -3089,7 +3087,7 @@ since M10 slice G5 and gaps W1 (tested in `Gaps/CommsCM1Tests.cs`).
 | `communications.dm:331-377`, `:492-509`, `:568-579`, `:682-702`, `:772-776`; `CommunicationsConsole/Main.tsx:283-330` | the cross-sector messages: the `sendToOtherSector` act (`Dm.Deferred`), `send_cross_comms_message`, the admins' reject link (`Topic`) and `can_send_messages_to_other_sectors` (live-partial stubs), the sectors of the window data and its Allied Sectors section: they need other servers named in `cross_server` (inert) and tg's server-to-server topic (`send2otherserver`) | a server configured with other servers | other servers (no package) | `communications.cs`, `CommunicationsConsole.cs` |
 | `communications.dm:122-135` | the battlecruiser card's branch of `emag_act` (section 134) | an admin's spawn of the card | the nuclear operatives (N1) or later | `communications.cs` |
 | `modules_ninja.dm:389-406` | the space ninja's drain of the console (`ninjadrain_act`, `ninjadrain_charge`, live-partial stubs) and its hacker module, the only caller of `try_hack_console`; the hack's pirate and fugitive results start inert rulesets (DV346) | the space ninja | the space ninja (antagonists paused, D333) | live-partial |
-| `elements/nullrod_core.dm:39` | the unlock of Shuttle 667 by a null rod erasing a cult rune (`Dm.Deferred` at `:32`); the Tombstone's (the zombies), the Lepton's (the wabbajack), the blob's, the biohazard disease's and the medisim dome's unlocks are live: the shuttle shows in the catalogue with its prerequisite and cannot be bought | the catalogue | the cult | their systems |
+| `elements/nullrod_core.dm:39` | the unlock of Shuttle 667 by a null rod erasing a cult rune is live (A18); the Tombstone's (the zombies), the Lepton's (the wabbajack), the blob's, the biohazard disease's and the medisim dome's unlocks are live: the shuttle shows in the catalogue with its prerequisite and cannot be bought | the catalogue | the spirits | their systems |
 ## 202. The experimentor and the relics (gaps RD4, D333)
 Translated whole: `research/experimentor/` (`experimentor.dm` with the Experimentor window, `experiments.dm`, `wires.dm`,
 `_defines.dm`), `research/relics.dm`, `datums/components/shielded.dm`, the cardboard ID card (`cards_ids.dm:2071-2209`),
@@ -5337,6 +5335,24 @@ vomit with its worms (`mess.dm`), the energy cuffs' uncuffing that makes the voi
 tg kept: the sunwalker's `process` (`sunwalker_mob.dm:66`) is defined but nothing starts it, so it never runs.
 Closed: nothing is left of the voidwalker. The lazy templates row (s138) still waits for the abductor ships (A19) and the heretic
 room (A17).
+## 400. The blood cult (antagonists.md A18)
+Part a translated the cultist datum, its team, the objectives, the comms and the master's actions, `runes.dm` whole, `blood_magic.dm`
+whole, the ritual item component with the rune spawn action, the cult eyes and halo, the dagger and the eldritch longsword's base of
+`cult_items.dm`, the null rod's rune erasing, the holyboom's cultists and the "Blood Cult" roundstart ruleset. tg has no info window of
+its own for the cult (AntagInfoGeneric shows it).
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `blood_magic.dm:645` | the construction spell's cyborg-to-construct conversion (`Dm.NotTranslated`; the constructs are part b) | the cult's construction aura on a cyborg | A18 b | `modules/antagonists/cult/blood_magic.cs` |
+| `blood_magic.dm:685` | the soulstone corruption of the construction aura | the aura on a soulstone | A18 b | `modules/antagonists/cult/blood_magic.cs` |
+| `blood_magic.dm` blood rites | the blood halberd, barrage and beam sub-items use inert generated types | the blood rites menu | A18 b | `modules/antagonists/cult/blood_magic.cs` |
+| `runes.dm` `do_sacrifice` | the cyborg branch (`make_new_construct_from_class`) | sacrificing a cyborg on the offer rune | A18 b | `modules/antagonists/cult/runes.cs` |
+| `cult_items.dm` | the rest of the file: tome, the other blades, halberd, shields, the veil walker, the shuttle curse, robes' remaining items | the cult's gear | A18 b | `modules/antagonists/cult/cult_items.cs` |
+| `nullrod_core.dm:14` | the bane component of the spirits | every null rod | spirits | `datums/elements/nullrod_core.cs` |
+| `bibles.dm:325` | the bible's exorcism of a cult blade and rune | the chaplain's bible | A18 c | `modules/library/bibles.cs` |
+| `alert.dm:646` | the bloodsense alert's process | a cultist near the sacrifice target | A18 c | |
+| the 3x3 Nar'Sie summoning | the rune's summoning, its sound and the ending | the Nar'Sie rune | A18 c | `modules/antagonists/cult/runes.cs` |
+
 ## 408. The fugitives and their hunters (antagonists.md A26)
 The package translated `antagonists/fugitive/` whole: the fugitive (its five backstories' greetings, its team's round end report, its
 preview of the prisoner between a Yalp Elor cultist and Waldo), the fugitives' outfits (the escapee's CentCom number, Waldo's name, face,

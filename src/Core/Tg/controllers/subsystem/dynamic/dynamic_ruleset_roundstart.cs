@@ -11,8 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL (syndicate package A3, D316): the roundstart base (is_valid_candidate, ruleset_forced_job_check: its job_typepath is a Type,
 // Appendix A), the traitors, extended, (syndicate X4) the blood brothers, (N1) the nuclear operatives and (N3) the clown operatives,
-// (silicons SI8) the malfunctioning AI, (gaps V1) the revolution, (gaps K1) the changelings, the spies. Inert (DV346, never picked): the blood
-// worms, the heretics and the blood cult. The meteor and Nations rulesets (weight 0 as in tg: forced by an admin or the config): the
+// (silicons SI8) the malfunctioning AI, (gaps V1) the revolution, (gaps K1) the changelings, the spies. the heretics and the blood cult. Inert (DV346, never picked): the blood
+// worms. The meteor and Nations rulesets (weight 0 as in tg: forced by an admin or the config): the
 // meteor mode controller's waves, and every department but the assistants made a separatist nation under the United Nations' laws.
 
 // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:1
@@ -91,6 +91,72 @@ public partial class datum_dynamic_ruleset_roundstart_heretic : datum_dynamic_ru
     public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
     {
         await candidate.add_antag_datum(typeof(datum_antagonist_heretic));
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:178
+public partial class datum_dynamic_ruleset_roundstart_blood_cult : datum_dynamic_ruleset_roundstart
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:199
+    public override object get_always_blacklisted_roles()
+    {
+        DmList dot = base.get_always_blacklisted_roles() as DmList;
+        Dm.combine(ref dot, JOB_CHAPLAIN);
+        return dot;
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:202
+    public override async DmTask<object> create_execute_args()
+    {
+        return Dm.list(
+            Dm.@new<datum_team_cult>(),
+            get_most_experienced(selected_minds, pref_flag));
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:208
+    public override async DmTask execute()
+    {
+        await base.execute();
+        // future todo, find a cleaner way to get this from execute args
+        datum_team_cult main_cult = Dm.locate<datum_team_cult>(GLOB.antagonist_teams);
+        await main_cult.setup_objectives();
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:214
+    public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
+    {
+        var cult = Dm.arg<datum_team_cult>(__extra, 0);
+        object most_experienced = Dm.arg(__extra, 1);
+        datum_antagonist_cult cultist = Dm.@new<datum_antagonist_cult>();
+        cultist.give_equipment = TRUE;
+        await candidate.add_antag_datum(cultist, cult);
+        if (most_experienced == candidate)
+            await cultist.make_cult_leader();
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:221
+    public override object round_result()
+    {
+        datum_team_cult main_cult = Dm.locate<datum_team_cult>(GLOB.antagonist_teams);
+        if (Dm.truthy(main_cult.check_cult_victory()))
+        {
+            SSticker.mode_result = "win - cult win";
+            SSticker.news_report = CULT_SUMMON;
+            return TRUE;
+        }
+
+        float num_cultists = main_cult.size_at_maximum != 0 ? main_cult.size_at_maximum : 100;
+        float ratio_to_be_considered_escaped = 0.5f;
+        float escaped_cultists = 0;
+        foreach (datum_mind escapee in Dm.each_cast<datum_mind>(main_cult.members))
+        {
+            if (Dm.truthy(considered_escaped(escapee)))
+                escaped_cultists++;
+        }
+
+        SSticker.mode_result = "loss - staff stopped the cult";
+        SSticker.news_report = (escaped_cultists / num_cultists) >= ratio_to_be_considered_escaped ? CULT_ESCAPE : CULT_FAILURE;
+        return TRUE;
     }
 }
 

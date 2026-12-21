@@ -611,9 +611,9 @@ public partial class datum_antagonist_nukeop_support
     }
 }
 
-// tg: code/modules/antagonists/cult/datums/cultist.dm:2
-[DmPath("/datum/antagonist/cult"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_cult : datum_antagonist
+// tg: code/modules/antagonists/cult/datums/cultist.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/cult")]
+public partial class datum_antagonist_cult
 {
     public float give_equipment = 0; // tg: code/modules/antagonists/cult/datums/cultist.dm:14
     public datum_team_cult cult_team; // tg: code/modules/antagonists/cult/datums/cultist.dm:16
@@ -635,7 +635,7 @@ public partial class datum_antagonist_cult : datum_antagonist
 }
 
 // tg: code/modules/antagonists/cult/datums/constructs.dm:2
-[DmPath("/datum/antagonist/cult/construct"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/cult/construct"), DmGeneratedOnly]
 public partial class datum_antagonist_cult_construct : datum_antagonist_cult
 {
     // tg: code/modules/antagonists/cult/datums/constructs.dm:2

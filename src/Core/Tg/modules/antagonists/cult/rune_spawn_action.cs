@@ -19,4 +19,93 @@ public partial class datum_action_innate_cult_create_rune : datum_action_innate_
             return FALSE;
         return await base.IsAvailable(feedback ?? FALSE);
     }
+
+    // tg: code/modules/antagonists/cult/rune_spawn_action.dm:24
+    public virtual bool turf_check(turf T = null)
+    {
+        if (T == null)
+            return false;
+        if (isspaceturf(T))
+        {
+            to_chat(owner, span_warning(I18n.T("You cannot scribe runes in space!")));
+            return false;
+        }
+        if (Dm.locate<obj_effect_rune>(T) != null)
+        {
+            to_chat(owner, span_cult(I18n.T("There is already a rune here.")));
+            return false;
+        }
+        if (!Dm.truthy(is_station_level(T.z)) && !Dm.truthy(is_mining_level(T.z)))
+        {
+            to_chat(owner, span_warning(I18n.T("The veil is not weak enough here.")));
+            return false;
+        }
+        return true;
+    }
+
+    // tg: code/modules/antagonists/cult/rune_spawn_action.dm:39
+    public override async DmTask<object> Activate()
+    {
+        turf T = get_turf(owner);
+        if (!turf_check(T))
+            return null;
+        string chosen_keyword = null;
+        if (Dm.truthy(Dm.initial(rune_type, (obj_effect_rune p) => p.req_keyword)))
+        {
+            chosen_keyword = await tgui_input_text(owner, "Enter a keyword for the new rune.", "Words of Power", max_length: MAX_NAME_LEN) as string;
+            if (string.IsNullOrEmpty(chosen_keyword) || !turf_check(T))
+                return null;
+        }
+        //the outer ring is always the same across all runes
+        var R1 = Dm.@new<obj_effect_temp_visual_cult_rune_spawn>(T, scribe_time, rune_color);
+        //the rest are not always the same, so we need types for em
+        obj_effect_temp_visual_cult_rune_spawn R2 = null;
+        if (rune_word_type != null && typeof(obj_effect_temp_visual_cult_rune_spawn).IsAssignableFrom(rune_word_type))
+            R2 = Dm.@new(rune_word_type, T, scribe_time, rune_color) as obj_effect_temp_visual_cult_rune_spawn;
+        obj_effect_temp_visual_cult_rune_spawn R3 = null;
+        if (rune_innerring_type != null && typeof(obj_effect_temp_visual_cult_rune_spawn).IsAssignableFrom(rune_innerring_type))
+            R3 = Dm.@new(rune_innerring_type, T, scribe_time, rune_color) as obj_effect_temp_visual_cult_rune_spawn;
+        obj_effect_temp_visual_cult_rune_spawn R4 = null;
+        if (rune_center_type != null && typeof(obj_effect_temp_visual_cult_rune_spawn).IsAssignableFrom(rune_center_type))
+            R4 = Dm.@new(rune_center_type, T, scribe_time, rune_color) as obj_effect_temp_visual_cult_rune_spawn;
+
+        cooldown = base_cooldown + world.time;
+        await owner.update_mob_action_buttons();
+        _addtimer(Dm.@new<datum_callback>(owner, nameof(mob.update_mob_action_buttons)), base_cooldown + 1, file: "code/modules/antagonists/cult/rune_spawn_action.dm", line: 61);
+        DmList mob_health = null;
+        if (Dm.truthy(damage_interrupt) && owner is mob_living as_living)
+            mob_health = Dm.list(as_living.health);
+        float scribe_mod = scribe_time;
+        if (T is turf_open_floor_engine_cult)
+            scribe_mod *= 0.5f;
+        playsound(T, "sound/effects/magic/enter_blood.ogg", 100, FALSE);
+
+        if (Dm.truthy(await do_after(owner, scribe_mod, owner, Dm.truthy(action_interrupt) ? DO_AFTER_CHECK_NEXT_MOVE : NONE,
+                extra_checks: mob_health != null ? Dm.@new<datum_callback>(this, nameof(check_health), owner, mob_health) : null)))
+        {
+            Dm.@new(rune_type, owner.loc, chosen_keyword);
+            return null;
+        }
+
+        qdel(R1);
+        if (R2 != null)
+            qdel(R2);
+        if (R3 != null)
+            qdel(R3);
+        if (R4 != null)
+            qdel(R4);
+        cooldown = 0;
+        await owner.update_mob_action_buttons();
+        return null;
+    }
+
+    // tg: code/modules/antagonists/cult/rune_spawn_action.dm:87
+    public virtual object check_health(mob_living user = null, DmList old_health = null)
+    {
+        if (user.health < Dm.num(old_health[1]))
+            return FALSE;
+
+        old_health[1] = user.health;
+        return TRUE;
+    }
 }

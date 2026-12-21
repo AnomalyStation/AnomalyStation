@@ -535,7 +535,7 @@ proc	/	export_item_and_contents	code/modules/cargo/exports.dm:43	exported_atom,a
 proc	/	export_single_item	code/modules/cargo/exports.dm:68	exported_atom,apply_elastic,delete_unsold,dry_run,external_report,export_markets	yes	full	global
 proc	/	extract_id_tags	code/__HELPERS/atmospherics.dm:132	objects	yes	full	global
 proc	/	faction_check	code/game/atoms_movable.dm:1865	faction_A,faction_B,allies_A,allies_B,exact_match	yes	full	global
-proc	/	failed_narsie_summon	code/modules/antagonists/cult/runes.dm:642		no	-	global
+proc	/	failed_narsie_summon	code/modules/antagonists/cult/runes.dm:642		yes	full	global
 proc	/	fast_emissive_blocker	code/__HELPERS/lighting.dm:36	make_blocker	yes	full	global
 proc	/	fast_split_stack	code/__HELPERS/construction.dm:54	target,amount	yes	full	global
 proc	/	fill_grid_from_icon	code/__HELPERS/icons.dm:1421	grid,I	yes	full	global
@@ -603,7 +603,7 @@ proc	/	generate_chromosome	code/game/objects/items/chromosome.dm:48		yes	full	gl
 proc	/	generate_circuit_datatypes	code/modules/wiremod/core/datatypes.dm:4		yes	full	global
 proc	/	generate_circuit_signal_list	code/modules/wiremod/components/admin/signal_handler/signal_list.dm:19		yes	full	global
 proc	/	generate_code_phrase	code/__HELPERS/names.dm:208	return_list	yes	full	global
-proc	/	generate_cult_rune_types	code/modules/antagonists/cult/runes.dm:8		no	-	global
+proc	/	generate_cult_rune_types	code/modules/antagonists/cult/runes.dm:8		yes	full	global
 proc	/	generate_dummy_lookalike	code/modules/mob/living/carbon/human/dummy.dm:181	slotkey,target	yes	full	global
 proc	/	generate_escape_menu_suicide_icon	code/modules/escape_menu/escape_menu.dm:3		no	-	global
 proc	/	generate_exploration_sites	code/modules/explorer_drone/exploration_site.dm:5		yes	full	global
@@ -934,7 +934,7 @@ proc	/	is_banned_from	code/modules/admin/sql_ban_system.dm:17	player_key,roles	y
 proc	/	is_banned_from_with_details	code/modules/admin/sql_ban_system.dm:91	player_ckey,player_ip,player_cid,role	no	-	global
 proc	/	is_color_dark	code/__HELPERS/colors.dm:3	color,threshold	yes	full	global
 proc	/	is_color_dark_with_saturation	code/game/objects/structures/signboards/holosign.dm:237	color,threshold	yes	full	global
-proc	/	is_convertable_to_cult	code/modules/antagonists/cult/cult_other.dm:15	target,specific_cult	no	-	global
+proc	/	is_convertable_to_cult	code/modules/antagonists/cult/cult_other.dm:15	target,specific_cult	yes	full	global
 proc	/	is_ctf_target	code/modules/capture_the_flag/ctf_game.dm:544	target	yes	full	global
 proc	/	is_file_type	code/__HELPERS/files.dm:166	file,file_type	yes	full	global
 proc	/	is_file_type_in_list	code/__HELPERS/files.dm:149	file,file_types	yes	full	global
@@ -1135,7 +1135,7 @@ proc	/	num2loadingbar	code/__HELPERS/text.dm:1056	percent,numSquares,reverse	yes
 proc	/	objectify	code/modules/admin/verbs/adminfun.dm:276	target,path_or_instance	yes	full	global
 proc	/	odd_organ_name	code/__HELPERS/names.dm:288		yes	full	global
 proc	/	offer_control	code/modules/mob/mob_helpers.dm:369	M	yes	full	global
-proc	/	offset_to_screen_loc	code/__HELPERS/screen_objs.dm:51	x_offset,y_offset,view	no	-	global
+proc	/	offset_to_screen_loc	code/__HELPERS/screen_objs.dm:51	x_offset,y_offset,view	yes	full	global
 proc	/	on_user_set_dir_generic	code/modules/mod/mod_link.dm:38	mod_link,newdir	yes	full	global
 proc	/	onclose	code/datums/browser.dm:474	user,windowid,source	no	-	global
 proc	/	openToolTip	code/modules/tooltip/tooltip.dm:110	user,tip_src,params,title,content,theme	yes	full	global
@@ -1384,7 +1384,7 @@ proc	/	set_base_starlight	code/game/turfs/open/space/space.dm:21	star_color,rang
 proc	/	set_dynamic_human_appearance	code/__HELPERS/dynamic_human_icon_gen.dm:58	arguments	yes	full	global
 proc	/	set_movement_type_addtrait_signals	code/_globalvars/traits/_traits.dm:912	signal_prefix	yes	full	global
 proc	/	set_movement_type_removetrait_signals	code/_globalvars/traits/_traits.dm:919	signal_prefix	yes	full	global
-proc	/	set_narsie_count	code/modules/antagonists/cult/runes.dm:613	new_count	no	-	global
+proc	/	set_narsie_count	code/modules/antagonists/cult/runes.dm:613	new_count	yes	full	global
 proc	/	set_network_broadcast_status	code/game/machinery/computer/telescreen.dm:201	camera_net,is_show_active,announcement	yes	full	global
 proc	/	set_new_religious_sect	code/_globalvars/religion.dm:52	path,reset_existing	yes	full	global
 proc	/	set_observer_default_invisibility	code/modules/mob/dead/observer/observer.dm:960	amount,message	yes	full	global
@@ -1454,7 +1454,7 @@ proc	/	stars	code/modules/mob/mob_helpers.dm:103	phrase,probability	yes	full	glo
 proc	/	start_broadcasting_network	code/game/machinery/computer/telescreen.dm:178	camera_net,announcement	yes	full	global
 proc	/	start_log	code/__HELPERS/logging/_logging.dm:152	log	yes	full	global
 proc	/	start_unequip_mob	code/datums/elements/strippable.dm:302	item,source,user,strip_delay,hidden	yes	full	global
-proc	/	started_narsie_summon	code/modules/antagonists/cult/runes.dm:618		no	-	global
+proc	/	started_narsie_summon	code/modules/antagonists/cult/runes.dm:618		yes	full	global
 proc	/	starts_with_any	code/__HELPERS/text.dm:1239	input_text,beginnings	no	-	global
 proc	/	stat_tracking_export_to_csv_later	code/__HELPERS/stat_tracking.dm:31	filename,costs,counts	no	-	global
 proc	/	stat_tracking_export_to_json_later	code/__HELPERS/stat_tracking.dm:17	filename,costs,counts	no	-	global
@@ -1823,8 +1823,8 @@ proc	/datum/controller/global_vars	InitGlobalall_precise_body_zones	code/__DEFIN
 proc	/datum/controller/global_vars	InitGlobalmaterial_flags_to_string	code/__DEFINES/construction/material.dm:53		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalctf_games	code/__DEFINES/ctf.dm:11		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalcult_narsie	code/__DEFINES/cult.dm:42		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalsacrifices_used	code/__DEFINES/cult.dm:45		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalsacrificed	code/__DEFINES/cult.dm:48		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalsacrifices_used	code/__DEFINES/cult.dm:45		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalsacrificed	code/__DEFINES/cult.dm:48		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaldrone_machine_blacklist_enabled	code/__DEFINES/drone.dm:3		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalfood_quality_description	code/__DEFINES/food.dm:128		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalfood_buffs	code/__DEFINES/food.dm:139		yes	full	proc root
@@ -2623,10 +2623,10 @@ proc	/datum/controller/global_vars	InitGlobalblobs	code/modules/antagonists/blob
 proc	/datum/controller/global_vars	InitGlobalblob_cores	code/modules/antagonists/blob/overmind.dm:3		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaloverminds	code/modules/antagonists/blob/overmind.dm:4		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalblob_nodes	code/modules/antagonists/blob/overmind.dm:5		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalteleport_runes	code/modules/antagonists/cult/runes.dm:3		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalrune_types	code/modules/antagonists/cult/runes.dm:5		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalnarsie_effect_last_modified	code/modules/antagonists/cult/runes.dm:611		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalnarsie_summon_count	code/modules/antagonists/cult/runes.dm:612		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalteleport_runes	code/modules/antagonists/cult/runes.dm:3		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalrune_types	code/modules/antagonists/cult/runes.dm:5		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalnarsie_effect_last_modified	code/modules/antagonists/cult/runes.dm:611		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalnarsie_summon_count	code/modules/antagonists/cult/runes.dm:612		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalheretic_path_knowledges	code/modules/antagonists/heretic/knowledge/_heretic_paths.dm:3		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalheretic_path_datums	code/modules/antagonists/heretic/knowledge/_heretic_paths.dm:4		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalheretic_sacrifice_landmarks	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:4		yes	full	proc root
@@ -5467,71 +5467,71 @@ type	/datum/action/innate/exit_hivemind	/datum/action/innate	code/modules/antago
 proc	/datum/action/innate/exit_hivemind	Activate	code/modules/antagonists/changeling/powers/absorb.dm:261		yes	full	proc
 type	/datum/action/innate/cult	/datum/action/innate	code/modules/antagonists/cult/cult_comms.dm:4	live	datum_action_innate_cult	1	0
 proc	/datum/action/innate/cult	IsAvailable	code/modules/antagonists/cult/cult_comms.dm:12	feedback	yes	full	proc
-type	/datum/action/innate/cult/blood_magic	/datum/action/innate/cult	code/modules/antagonists/cult/blood_magic.dm:9	inert	datum_action_innate_cult_blood_magic	0	0
-proc	/datum/action/innate/cult/blood_magic	Remove	code/modules/antagonists/cult/blood_magic.dm:18		no	-	proc
-proc	/datum/action/innate/cult/blood_magic	IsAvailable	code/modules/antagonists/cult/blood_magic.dm:23	feedback	no	-	proc
-proc	/datum/action/innate/cult/blood_magic	Positioning	code/modules/antagonists/cult/blood_magic.dm:28		no	-	proc root
-proc	/datum/action/innate/cult/blood_magic	Activate	code/modules/antagonists/cult/blood_magic.dm:48		no	-	proc
-type	/datum/action/innate/cult/blood_spell	/datum/action/innate/cult	code/modules/antagonists/cult/blood_magic.dm:108	inert	datum_action_innate_cult_blood_spell	0	0
-proc	/datum/action/innate/cult/blood_spell	Grant	code/modules/antagonists/cult/blood_magic.dm:123	owner,BM	no	-	proc
-proc	/datum/action/innate/cult/blood_spell	Remove	code/modules/antagonists/cult/blood_magic.dm:131		no	-	proc
-proc	/datum/action/innate/cult/blood_spell	IsAvailable	code/modules/antagonists/cult/blood_magic.dm:139	feedback	no	-	proc
-proc	/datum/action/innate/cult/blood_spell	Activate	code/modules/antagonists/cult/blood_magic.dm:144		no	-	proc
-type	/datum/action/innate/cult/blood_spell/stun	/datum/action/innate/cult/blood_spell	code/modules/antagonists/cult/blood_magic.dm:162	inert	datum_action_innate_cult_blood_spell_stun	0	0
-type	/datum/action/innate/cult/blood_spell/teleport	/datum/action/innate/cult/blood_spell	code/modules/antagonists/cult/blood_magic.dm:169	inert	datum_action_innate_cult_blood_spell_teleport	0	0
-type	/datum/action/innate/cult/blood_spell/emp	/datum/action/innate/cult/blood_spell	code/modules/antagonists/cult/blood_magic.dm:176	inert	datum_action_innate_cult_blood_spell_emp	0	0
-proc	/datum/action/innate/cult/blood_spell/emp	Activate	code/modules/antagonists/cult/blood_magic.dm:182		no	-	proc
-type	/datum/action/innate/cult/blood_spell/shackles	/datum/action/innate/cult/blood_spell	code/modules/antagonists/cult/blood_magic.dm:193	inert	datum_action_innate_cult_blood_spell_shackles	0	0
-type	/datum/action/innate/cult/blood_spell/construction	/datum/action/innate/cult/blood_spell	code/modules/antagonists/cult/blood_magic.dm:200	inert	datum_action_innate_cult_blood_spell_construction	0	0
-type	/datum/action/innate/cult/blood_spell/equipment	/datum/action/innate/cult/blood_spell	code/modules/antagonists/cult/blood_magic.dm:207	inert	datum_action_innate_cult_blood_spell_equipment	0	0
-type	/datum/action/innate/cult/blood_spell/dagger	/datum/action/innate/cult/blood_spell	code/modules/antagonists/cult/blood_magic.dm:213	inert	datum_action_innate_cult_blood_spell_dagger	0	0
-proc	/datum/action/innate/cult/blood_spell/dagger	Activate	code/modules/antagonists/cult/blood_magic.dm:220		no	-	proc
-type	/datum/action/innate/cult/blood_spell/horror	/datum/action/innate/cult/blood_spell	code/modules/antagonists/cult/blood_magic.dm:238	inert	datum_action_innate_cult_blood_spell_horror	0	0
-proc	/datum/action/innate/cult/blood_spell/horror	InterceptClickOn	code/modules/antagonists/cult/blood_magic.dm:246	clicker,params,clicked_on	no	-	proc
-proc	/datum/action/innate/cult/blood_spell/horror	do_ability	code/modules/antagonists/cult/blood_magic.dm:260	clicker,clicked_on	no	-	proc
-type	/datum/action/innate/cult/blood_spell/veiling	/datum/action/innate/cult/blood_spell	code/modules/antagonists/cult/blood_magic.dm:283	inert	datum_action_innate_cult_blood_spell_veiling	0	0
-proc	/datum/action/innate/cult/blood_spell/veiling	Activate	code/modules/antagonists/cult/blood_magic.dm:290		no	-	proc
-type	/datum/action/innate/cult/blood_spell/manipulation	/datum/action/innate/cult/blood_spell	code/modules/antagonists/cult/blood_magic.dm:337	inert	datum_action_innate_cult_blood_spell_manipulation	0	0
-type	/datum/action/innate/cult/comm	/datum/action/innate/cult	code/modules/antagonists/cult/cult_comms.dm:18	inert	datum_action_innate_cult_comm	0	0
-proc	/datum/action/innate/cult/comm	IsAvailable	code/modules/antagonists/cult/cult_comms.dm:24	feedback	no	-	proc
-proc	/datum/action/innate/cult/comm	Activate	code/modules/antagonists/cult/cult_comms.dm:29		no	-	proc
-proc	/datum/action/innate/cult/comm	cultist_commune	code/modules/antagonists/cult/cult_comms.dm:47	user,message	no	-	proc root
-type	/datum/action/innate/cult/comm/spirit	/datum/action/innate/cult/comm	code/modules/antagonists/cult/cult_comms.dm:72	inert	datum_action_innate_cult_comm_spirit	0	0
-proc	/datum/action/innate/cult/comm/spirit	IsAvailable	code/modules/antagonists/cult/cult_comms.dm:75	feedback	no	-	proc
-proc	/datum/action/innate/cult/comm/spirit	cultist_commune	code/modules/antagonists/cult/cult_comms.dm:80	user,message	no	-	proc
-type	/datum/action/innate/cult/master	/datum/action/innate/cult	code/modules/antagonists/cult/cult_comms.dm:92	inert	datum_action_innate_cult_master	0	0
-proc	/datum/action/innate/cult/master	IsAvailable	code/modules/antagonists/cult/cult_comms.dm:92	feedback	no	-	proc
-type	/datum/action/innate/cult/master/pass_role	/datum/action/innate/cult/master	code/modules/antagonists/cult/cult_comms.dm:101	inert	datum_action_innate_cult_master_pass_role	0	0
-proc	/datum/action/innate/cult/master/pass_role	IsAvailable	code/modules/antagonists/cult/cult_comms.dm:106	feedback	no	-	proc
-proc	/datum/action/innate/cult/master/pass_role	Activate	code/modules/antagonists/cult/cult_comms.dm:114		no	-	proc
-type	/datum/action/innate/cult/master/finalreck	/datum/action/innate/cult/master	code/modules/antagonists/cult/cult_comms.dm:158	inert	datum_action_innate_cult_master_finalreck	0	0
-proc	/datum/action/innate/cult/master/finalreck	Activate	code/modules/antagonists/cult/cult_comms.dm:162		no	-	proc
-proc	/datum/action/innate/cult/master/finalreck	chant	code/modules/antagonists/cult/cult_comms.dm:213	chant_number	no	-	proc root
-type	/datum/action/innate/cult/master/cultmark	/datum/action/innate/cult/master	code/modules/antagonists/cult/cult_comms.dm:228	inert	datum_action_innate_cult_master_cultmark	0	0
-proc	/datum/action/innate/cult/master/cultmark	IsAvailable	code/modules/antagonists/cult/cult_comms.dm:241	feedback	no	-	proc
-proc	/datum/action/innate/cult/master/cultmark	InterceptClickOn	code/modules/antagonists/cult/cult_comms.dm:244	clicker,params,clicked_on	no	-	proc
-proc	/datum/action/innate/cult/master/cultmark	do_ability	code/modules/antagonists/cult/cult_comms.dm:254	clicker,clicked_on	no	-	proc
-type	/datum/action/innate/cult/master/pulse	/datum/action/innate/cult/master	code/modules/antagonists/cult/cult_comms.dm:357	inert	datum_action_innate_cult_master_pulse	0	0
-proc	/datum/action/innate/cult/master/pulse	IsAvailable	code/modules/antagonists/cult/cult_comms.dm:371	feedback	no	-	proc
-proc	/datum/action/innate/cult/master/pulse	InterceptClickOn	code/modules/antagonists/cult/cult_comms.dm:374	clicker,params,clicked_on	no	-	proc
-proc	/datum/action/innate/cult/master/pulse	do_ability	code/modules/antagonists/cult/cult_comms.dm:387	clicker,clicked_on	no	-	proc
-type	/datum/action/innate/cult/ghostmark	/datum/action/innate/cult	code/modules/antagonists/cult/cult_comms.dm:278	inert	datum_action_innate_cult_ghostmark	0	0
-proc	/datum/action/innate/cult/ghostmark	IsAvailable	code/modules/antagonists/cult/cult_comms.dm:289	feedback	no	-	proc
-proc	/datum/action/innate/cult/ghostmark	Activate	code/modules/antagonists/cult/cult_comms.dm:292		no	-	proc
-proc	/datum/action/innate/cult/ghostmark	update_button_name	code/modules/antagonists/cult/cult_comms.dm:328	current_button,force	no	-	proc
-proc	/datum/action/innate/cult/ghostmark	apply_button_icon	code/modules/antagonists/cult/cult_comms.dm:338	current_button,force	no	-	proc
-proc	/datum/action/innate/cult/ghostmark	reset_button	code/modules/antagonists/cult/cult_comms.dm:346		no	-	proc root
+type	/datum/action/innate/cult/blood_magic	/datum/action/innate/cult	code/modules/antagonists/cult/blood_magic.dm:9	live	datum_action_innate_cult_blood_magic	1	0
+proc	/datum/action/innate/cult/blood_magic	Remove	code/modules/antagonists/cult/blood_magic.dm:18		yes	full	proc
+proc	/datum/action/innate/cult/blood_magic	IsAvailable	code/modules/antagonists/cult/blood_magic.dm:23	feedback	yes	full	proc
+proc	/datum/action/innate/cult/blood_magic	Positioning	code/modules/antagonists/cult/blood_magic.dm:28		yes	full	proc root
+proc	/datum/action/innate/cult/blood_magic	Activate	code/modules/antagonists/cult/blood_magic.dm:48		yes	full	proc
+type	/datum/action/innate/cult/blood_spell	/datum/action/innate/cult	code/modules/antagonists/cult/blood_magic.dm:108	live	datum_action_innate_cult_blood_spell	1	0
+proc	/datum/action/innate/cult/blood_spell	Grant	code/modules/antagonists/cult/blood_magic.dm:123	owner,BM	yes	full	proc
+proc	/datum/action/innate/cult/blood_spell	Remove	code/modules/antagonists/cult/blood_magic.dm:131		yes	full	proc
+proc	/datum/action/innate/cult/blood_spell	IsAvailable	code/modules/antagonists/cult/blood_magic.dm:139	feedback	yes	full	proc
+proc	/datum/action/innate/cult/blood_spell	Activate	code/modules/antagonists/cult/blood_magic.dm:144		yes	full	proc
+type	/datum/action/innate/cult/blood_spell/stun	/datum/action/innate/cult/blood_spell	code/modules/antagonists/cult/blood_magic.dm:162	live	datum_action_innate_cult_blood_spell_stun	0	0
+type	/datum/action/innate/cult/blood_spell/teleport	/datum/action/innate/cult/blood_spell	code/modules/antagonists/cult/blood_magic.dm:169	live	datum_action_innate_cult_blood_spell_teleport	0	0
+type	/datum/action/innate/cult/blood_spell/emp	/datum/action/innate/cult/blood_spell	code/modules/antagonists/cult/blood_magic.dm:176	live	datum_action_innate_cult_blood_spell_emp	1	0
+proc	/datum/action/innate/cult/blood_spell/emp	Activate	code/modules/antagonists/cult/blood_magic.dm:182		yes	full	proc
+type	/datum/action/innate/cult/blood_spell/shackles	/datum/action/innate/cult/blood_spell	code/modules/antagonists/cult/blood_magic.dm:193	live	datum_action_innate_cult_blood_spell_shackles	0	0
+type	/datum/action/innate/cult/blood_spell/construction	/datum/action/innate/cult/blood_spell	code/modules/antagonists/cult/blood_magic.dm:200	live	datum_action_innate_cult_blood_spell_construction	0	0
+type	/datum/action/innate/cult/blood_spell/equipment	/datum/action/innate/cult/blood_spell	code/modules/antagonists/cult/blood_magic.dm:207	live	datum_action_innate_cult_blood_spell_equipment	0	0
+type	/datum/action/innate/cult/blood_spell/dagger	/datum/action/innate/cult/blood_spell	code/modules/antagonists/cult/blood_magic.dm:213	live	datum_action_innate_cult_blood_spell_dagger	1	0
+proc	/datum/action/innate/cult/blood_spell/dagger	Activate	code/modules/antagonists/cult/blood_magic.dm:220		yes	full	proc
+type	/datum/action/innate/cult/blood_spell/horror	/datum/action/innate/cult/blood_spell	code/modules/antagonists/cult/blood_magic.dm:238	live	datum_action_innate_cult_blood_spell_horror	1	0
+proc	/datum/action/innate/cult/blood_spell/horror	InterceptClickOn	code/modules/antagonists/cult/blood_magic.dm:246	clicker,params,clicked_on	yes	full	proc
+proc	/datum/action/innate/cult/blood_spell/horror	do_ability	code/modules/antagonists/cult/blood_magic.dm:260	clicker,clicked_on	yes	full	proc
+type	/datum/action/innate/cult/blood_spell/veiling	/datum/action/innate/cult/blood_spell	code/modules/antagonists/cult/blood_magic.dm:283	live	datum_action_innate_cult_blood_spell_veiling	1	0
+proc	/datum/action/innate/cult/blood_spell/veiling	Activate	code/modules/antagonists/cult/blood_magic.dm:290		yes	full	proc
+type	/datum/action/innate/cult/blood_spell/manipulation	/datum/action/innate/cult/blood_spell	code/modules/antagonists/cult/blood_magic.dm:337	live	datum_action_innate_cult_blood_spell_manipulation	0	0
+type	/datum/action/innate/cult/comm	/datum/action/innate/cult	code/modules/antagonists/cult/cult_comms.dm:18	live	datum_action_innate_cult_comm	1	0
+proc	/datum/action/innate/cult/comm	IsAvailable	code/modules/antagonists/cult/cult_comms.dm:24	feedback	yes	full	proc
+proc	/datum/action/innate/cult/comm	Activate	code/modules/antagonists/cult/cult_comms.dm:29		yes	full	proc
+proc	/datum/action/innate/cult/comm	cultist_commune	code/modules/antagonists/cult/cult_comms.dm:47	user,message	yes	full	proc root
+type	/datum/action/innate/cult/comm/spirit	/datum/action/innate/cult/comm	code/modules/antagonists/cult/cult_comms.dm:72	live	datum_action_innate_cult_comm_spirit	1	0
+proc	/datum/action/innate/cult/comm/spirit	IsAvailable	code/modules/antagonists/cult/cult_comms.dm:75	feedback	yes	full	proc
+proc	/datum/action/innate/cult/comm/spirit	cultist_commune	code/modules/antagonists/cult/cult_comms.dm:80	user,message	yes	full	proc
+type	/datum/action/innate/cult/master	/datum/action/innate/cult	code/modules/antagonists/cult/cult_comms.dm:92	live	datum_action_innate_cult_master	1	0
+proc	/datum/action/innate/cult/master	IsAvailable	code/modules/antagonists/cult/cult_comms.dm:92	feedback	yes	full	proc
+type	/datum/action/innate/cult/master/pass_role	/datum/action/innate/cult/master	code/modules/antagonists/cult/cult_comms.dm:101	live	datum_action_innate_cult_master_pass_role	1	0
+proc	/datum/action/innate/cult/master/pass_role	IsAvailable	code/modules/antagonists/cult/cult_comms.dm:106	feedback	yes	full	proc
+proc	/datum/action/innate/cult/master/pass_role	Activate	code/modules/antagonists/cult/cult_comms.dm:114		yes	full	proc
+type	/datum/action/innate/cult/master/finalreck	/datum/action/innate/cult/master	code/modules/antagonists/cult/cult_comms.dm:158	live	datum_action_innate_cult_master_finalreck	1	0
+proc	/datum/action/innate/cult/master/finalreck	Activate	code/modules/antagonists/cult/cult_comms.dm:162		yes	full	proc
+proc	/datum/action/innate/cult/master/finalreck	chant	code/modules/antagonists/cult/cult_comms.dm:213	chant_number	yes	full	proc root
+type	/datum/action/innate/cult/master/cultmark	/datum/action/innate/cult/master	code/modules/antagonists/cult/cult_comms.dm:228	live	datum_action_innate_cult_master_cultmark	1	0
+proc	/datum/action/innate/cult/master/cultmark	IsAvailable	code/modules/antagonists/cult/cult_comms.dm:241	feedback	yes	full	proc
+proc	/datum/action/innate/cult/master/cultmark	InterceptClickOn	code/modules/antagonists/cult/cult_comms.dm:244	clicker,params,clicked_on	yes	full	proc
+proc	/datum/action/innate/cult/master/cultmark	do_ability	code/modules/antagonists/cult/cult_comms.dm:254	clicker,clicked_on	yes	full	proc
+type	/datum/action/innate/cult/master/pulse	/datum/action/innate/cult/master	code/modules/antagonists/cult/cult_comms.dm:357	live	datum_action_innate_cult_master_pulse	1	0
+proc	/datum/action/innate/cult/master/pulse	IsAvailable	code/modules/antagonists/cult/cult_comms.dm:371	feedback	yes	full	proc
+proc	/datum/action/innate/cult/master/pulse	InterceptClickOn	code/modules/antagonists/cult/cult_comms.dm:374	clicker,params,clicked_on	yes	full	proc
+proc	/datum/action/innate/cult/master/pulse	do_ability	code/modules/antagonists/cult/cult_comms.dm:387	clicker,clicked_on	yes	full	proc
+type	/datum/action/innate/cult/ghostmark	/datum/action/innate/cult	code/modules/antagonists/cult/cult_comms.dm:278	live	datum_action_innate_cult_ghostmark	1	0
+proc	/datum/action/innate/cult/ghostmark	IsAvailable	code/modules/antagonists/cult/cult_comms.dm:289	feedback	yes	full	proc
+proc	/datum/action/innate/cult/ghostmark	Activate	code/modules/antagonists/cult/cult_comms.dm:292		yes	full	proc
+proc	/datum/action/innate/cult/ghostmark	update_button_name	code/modules/antagonists/cult/cult_comms.dm:328	current_button,force	yes	full	proc
+proc	/datum/action/innate/cult/ghostmark	apply_button_icon	code/modules/antagonists/cult/cult_comms.dm:338	current_button,force	yes	full	proc
+proc	/datum/action/innate/cult/ghostmark	reset_button	code/modules/antagonists/cult/cult_comms.dm:346		yes	full	proc root
 type	/datum/action/innate/cult/halberd	/datum/action/innate/cult	code/modules/antagonists/cult/cult_items.dm:890	inert	datum_action_innate_cult_halberd	0	0
 proc	/datum/action/innate/cult/halberd	Grant	code/modules/antagonists/cult/cult_items.dm:900	user,blood_halberd	no	-	proc
 proc	/datum/action/innate/cult/halberd	Activate	code/modules/antagonists/cult/cult_items.dm:904		no	-	proc
-type	/datum/action/innate/cult/create_rune	/datum/action/innate/cult	code/modules/antagonists/cult/rune_spawn_action.dm:3	inert	datum_action_innate_cult_create_rune	1	0
+type	/datum/action/innate/cult/create_rune	/datum/action/innate/cult	code/modules/antagonists/cult/rune_spawn_action.dm:3	live	datum_action_innate_cult_create_rune	1	0
 proc	/datum/action/innate/cult/create_rune	IsAvailable	code/modules/antagonists/cult/rune_spawn_action.dm:19	feedback	yes	full	proc
-proc	/datum/action/innate/cult/create_rune	turf_check	code/modules/antagonists/cult/rune_spawn_action.dm:24	T	no	-	proc root
-proc	/datum/action/innate/cult/create_rune	Activate	code/modules/antagonists/cult/rune_spawn_action.dm:39		no	-	proc
-proc	/datum/action/innate/cult/create_rune	check_health	code/modules/antagonists/cult/rune_spawn_action.dm:87	user,old_health	no	-	proc root
-type	/datum/action/innate/cult/create_rune/tele	/datum/action/innate/cult/create_rune	code/modules/antagonists/cult/rune_spawn_action.dm:96	inert	datum_action_innate_cult_create_rune_tele	0	0
-type	/datum/action/innate/cult/create_rune/wall	/datum/action/innate/cult/create_rune	code/modules/antagonists/cult/rune_spawn_action.dm:106	inert	datum_action_innate_cult_create_rune_wall	0	0
-type	/datum/action/innate/cult/create_rune/revive	/datum/action/innate/cult/create_rune	code/modules/antagonists/cult/rune_spawn_action.dm:116	inert	datum_action_innate_cult_create_rune_revive	0	0
+proc	/datum/action/innate/cult/create_rune	turf_check	code/modules/antagonists/cult/rune_spawn_action.dm:24	T	yes	full	proc root
+proc	/datum/action/innate/cult/create_rune	Activate	code/modules/antagonists/cult/rune_spawn_action.dm:39		yes	full	proc
+proc	/datum/action/innate/cult/create_rune	check_health	code/modules/antagonists/cult/rune_spawn_action.dm:87	user,old_health	yes	full	proc root
+type	/datum/action/innate/cult/create_rune/tele	/datum/action/innate/cult/create_rune	code/modules/antagonists/cult/rune_spawn_action.dm:96	live	datum_action_innate_cult_create_rune_tele	0	0
+type	/datum/action/innate/cult/create_rune/wall	/datum/action/innate/cult/create_rune	code/modules/antagonists/cult/rune_spawn_action.dm:106	live	datum_action_innate_cult_create_rune_wall	0	0
+type	/datum/action/innate/cult/create_rune/revive	/datum/action/innate/cult/create_rune	code/modules/antagonists/cult/rune_spawn_action.dm:116	live	datum_action_innate_cult_create_rune_revive	0	0
 type	/datum/action/innate/expand_sight	/datum/action/innate	code/modules/antagonists/heretic/magic/expand_sight.dm:3	live	datum_action_innate_expand_sight	1	0
 proc	/datum/action/innate/expand_sight	IsAvailable	code/modules/antagonists/heretic/magic/expand_sight.dm:14	feedback	yes	full	proc
 proc	/datum/action/innate/expand_sight	Activate	code/modules/antagonists/heretic/magic/expand_sight.dm:17		yes	full	proc
@@ -9705,12 +9705,12 @@ type	/datum/dynamic_ruleset/roundstart/wizard	/datum/dynamic_ruleset/roundstart	
 proc	/datum/dynamic_ruleset/roundstart/wizard	prepare_for_role	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:164	candidate	yes	full	proc
 proc	/datum/dynamic_ruleset/roundstart/wizard	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:167	candidate	yes	full	proc
 proc	/datum/dynamic_ruleset/roundstart/wizard	round_result	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:170		yes	full	proc
-type	/datum/dynamic_ruleset/roundstart/blood_cult	/datum/dynamic_ruleset/roundstart	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:179	inert	datum_dynamic_ruleset_roundstart_blood_cult	0	0
-proc	/datum/dynamic_ruleset/roundstart/blood_cult	get_always_blacklisted_roles	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:199		no	-	proc
-proc	/datum/dynamic_ruleset/roundstart/blood_cult	create_execute_args	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:202		no	-	proc
-proc	/datum/dynamic_ruleset/roundstart/blood_cult	execute	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:208		no	-	proc
-proc	/datum/dynamic_ruleset/roundstart/blood_cult	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:214	candidate,cult,most_experienced	no	-	proc
-proc	/datum/dynamic_ruleset/roundstart/blood_cult	round_result	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:221		no	-	proc
+type	/datum/dynamic_ruleset/roundstart/blood_cult	/datum/dynamic_ruleset/roundstart	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:179	live	datum_dynamic_ruleset_roundstart_blood_cult	1	0
+proc	/datum/dynamic_ruleset/roundstart/blood_cult	get_always_blacklisted_roles	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:199		yes	full	proc
+proc	/datum/dynamic_ruleset/roundstart/blood_cult	create_execute_args	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:202		yes	full	proc
+proc	/datum/dynamic_ruleset/roundstart/blood_cult	execute	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:208		yes	full	proc
+proc	/datum/dynamic_ruleset/roundstart/blood_cult	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:214	candidate,cult,most_experienced	yes	full	proc
+proc	/datum/dynamic_ruleset/roundstart/blood_cult	round_result	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:221		yes	full	proc
 type	/datum/dynamic_ruleset/roundstart/nukies	/datum/dynamic_ruleset/roundstart	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:240	live	datum_dynamic_ruleset_roundstart_nukies	1	0
 proc	/datum/dynamic_ruleset/roundstart/nukies	prepare_for_role	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:256	candidate	yes	full	proc
 proc	/datum/dynamic_ruleset/roundstart/nukies	execute	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:261		yes	full	proc
@@ -10632,8 +10632,8 @@ type	/datum/atom_hud/alternate_appearance/basic/ais	/datum/atom_hud/alternate_ap
 proc	/datum/atom_hud/alternate_appearance/basic/ais	mobShouldSee	code/game/atom/alternate_appearance.dm:177	M	yes	full	proc
 type	/datum/atom_hud/alternate_appearance/basic/observers	/datum/atom_hud/alternate_appearance/basic	code/game/atom/alternate_appearance.dm:181	live	datum_atom_hud_alternate_appearance_basic_observers	1	0
 proc	/datum/atom_hud/alternate_appearance/basic/observers	mobShouldSee	code/game/atom/alternate_appearance.dm:183	M	yes	full	proc
-type	/datum/atom_hud/alternate_appearance/basic/noncult	/datum/atom_hud/alternate_appearance/basic	code/game/atom/alternate_appearance.dm:188	inert	datum_atom_hud_alternate_appearance_basic_noncult	0	0
-proc	/datum/atom_hud/alternate_appearance/basic/noncult	mobShouldSee	code/game/atom/alternate_appearance.dm:188	M	no	-	proc
+type	/datum/atom_hud/alternate_appearance/basic/noncult	/datum/atom_hud/alternate_appearance/basic	code/game/atom/alternate_appearance.dm:188	live	datum_atom_hud_alternate_appearance_basic_noncult	1	0
+proc	/datum/atom_hud/alternate_appearance/basic/noncult	mobShouldSee	code/game/atom/alternate_appearance.dm:188	M	yes	full	proc
 type	/datum/atom_hud/alternate_appearance/basic/has_antagonist	/datum/atom_hud/alternate_appearance/basic	code/modules/antagonists/_common/antag_hud.dm:6	live	datum_atom_hud_alternate_appearance_basic_has_antagonist	1	0
 proc	/datum/atom_hud/alternate_appearance/basic/has_antagonist	New	code/modules/antagonists/_common/antag_hud.dm:10	key,I,antag_datum_type,team	yes	full	proc
 proc	/datum/atom_hud/alternate_appearance/basic/has_antagonist	Destroy	code/modules/antagonists/_common/antag_hud.dm:17		yes	full	proc
@@ -10933,8 +10933,8 @@ type	/datum/outfit/syndicate/reinforcement/interdyne	/datum/outfit/syndicate/rei
 type	/datum/outfit/syndicate/reinforcement/mi13	/datum/outfit/syndicate/reinforcement	code/modules/antagonists/nukeop/outfits.dm:197	live	datum_outfit_syndicate_reinforcement_mi13	0	0
 type	/datum/outfit/syndicate/support	/datum/outfit/syndicate	code/modules/antagonists/nukeop/outfits.dm:223	live	datum_outfit_syndicate_support	0	0
 type	/datum/outfit/syndicate/support/plasmaman	/datum/outfit/syndicate/support	code/modules/antagonists/nukeop/outfits.dm:145	live	datum_outfit_syndicate_support_plasmaman	0	0
-type	/datum/outfit/cultist	/datum/outfit	code/modules/antagonists/cult/cult_other.dm:2	inert	datum_outfit_cultist	0	0
-proc	/datum/outfit/cultist	post_equip	code/modules/antagonists/cult/cult_other.dm:10	equipped,visuals_only	no	-	proc
+type	/datum/outfit/cultist	/datum/outfit	code/modules/antagonists/cult/cult_other.dm:2	live	datum_outfit_cultist	1	0
+proc	/datum/outfit/cultist	post_equip	code/modules/antagonists/cult/cult_other.dm:10	equipped,visuals_only	yes	full	proc
 type	/datum/outfit/prisoner	/datum/outfit	code/modules/antagonists/fugitive/fugitive_outfits.dm:2	live	datum_outfit_prisoner	1	0
 proc	/datum/outfit/prisoner	post_equip	code/modules/antagonists/fugitive/fugitive_outfits.dm:7	prisoner,visuals_only	yes	full	proc
 type	/datum/outfit/yalp_cultist	/datum/outfit	code/modules/antagonists/fugitive/fugitive_outfits.dm:17	live	datum_outfit_yalp_cultist	0	0
@@ -13105,12 +13105,12 @@ type	/datum/status_effect/wound/burn/flesh	/datum/status_effect/wound/burn	(impl
 type	/datum/status_effect/wound/burn/flesh/moderate	/datum/status_effect/wound/burn/flesh	code/datums/status_effects/wound_effects.dm:279	live	datum_status_effect_wound_burn_flesh_moderate	0	0
 type	/datum/status_effect/wound/burn/flesh/severe	/datum/status_effect/wound/burn/flesh	code/datums/status_effects/wound_effects.dm:281	live	datum_status_effect_wound_burn_flesh_severe	0	0
 type	/datum/status_effect/wound/burn/flesh/critical	/datum/status_effect/wound/burn/flesh	code/datums/status_effects/wound_effects.dm:283	live	datum_status_effect_wound_burn_flesh_critical	0	0
-type	/datum/status_effect/cult_halo	/datum/status_effect	code/datums/status_effects/buffs/cult_halo.dm:3	inert	datum_status_effect_cult_halo	0	0
-proc	/datum/status_effect/cult_halo	on_creation	code/datums/status_effects/buffs/cult_halo.dm:11	new_owner,initial_delay	no	-	proc
-proc	/datum/status_effect/cult_halo	on_apply	code/datums/status_effects/buffs/cult_halo.dm:15		no	-	proc
-proc	/datum/status_effect/cult_halo	on_remove	code/datums/status_effects/buffs/cult_halo.dm:23		no	-	proc
-proc	/datum/status_effect/cult_halo	refresh_halo	code/datums/status_effects/buffs/cult_halo.dm:30		no	-	proc root
-proc	/datum/status_effect/cult_halo	add_halo	code/datums/status_effects/buffs/cult_halo.dm:36	source,overlay_list	no	-	proc root
+type	/datum/status_effect/cult_halo	/datum/status_effect	code/datums/status_effects/buffs/cult_halo.dm:3	live	datum_status_effect_cult_halo	1	0
+proc	/datum/status_effect/cult_halo	on_creation	code/datums/status_effects/buffs/cult_halo.dm:11	new_owner,initial_delay	yes	full	proc
+proc	/datum/status_effect/cult_halo	on_apply	code/datums/status_effects/buffs/cult_halo.dm:15		yes	full	proc
+proc	/datum/status_effect/cult_halo	on_remove	code/datums/status_effects/buffs/cult_halo.dm:23		yes	full	proc
+proc	/datum/status_effect/cult_halo	refresh_halo	code/datums/status_effects/buffs/cult_halo.dm:30		yes	full	proc root
+proc	/datum/status_effect/cult_halo	add_halo	code/datums/status_effects/buffs/cult_halo.dm:36	source,overlay_list	yes	full	proc root
 type	/datum/status_effect/stop_drop_roll	/datum/status_effect	code/datums/status_effects/buffs/stop_drop_roll.dm:2	live	datum_status_effect_stop_drop_roll	1	0
 proc	/datum/status_effect/stop_drop_roll	on_creation	code/datums/status_effects/buffs/stop_drop_roll.dm:11	new_owner,ignore_immobilize	yes	full	proc
 proc	/datum/status_effect/stop_drop_roll	on_apply	code/datums/status_effects/buffs/stop_drop_roll.dm:15		yes	full	proc
@@ -18286,37 +18286,37 @@ proc	/datum/component/stun_n_cuff	UnregisterFromParent	code/datums/components/cu
 proc	/datum/component/stun_n_cuff	on_unarmed_attack	code/datums/components/cuff_n_stun.dm:55	source,target	yes	full	proc root
 proc	/datum/component/stun_n_cuff	cuff_target	code/datums/components/cuff_n_stun.dm:72	human_target	yes	full	proc root
 proc	/datum/component/stun_n_cuff	stun_target	code/datums/components/cuff_n_stun.dm:87	human_target	yes	full	proc root
-type	/datum/component/cult_kill_tracker	/datum/component	code/datums/components/cult_kill_tracker.dm:4	inert	datum_component_cult_kill_tracker	0	0
-proc	/datum/component/cult_kill_tracker	Initialize	code/datums/components/cult_kill_tracker.dm:10		no	-	proc
-proc	/datum/component/cult_kill_tracker	RegisterWithParent	code/datums/components/cult_kill_tracker.dm:14		no	-	proc
-proc	/datum/component/cult_kill_tracker	UnregisterFromParent	code/datums/components/cult_kill_tracker.dm:24		no	-	proc
-proc	/datum/component/cult_kill_tracker	on_attack_zone	code/datums/components/cult_kill_tracker.dm:28	source,target,user	no	-	proc root
-proc	/datum/component/cult_kill_tracker	post_hit	code/datums/components/cult_kill_tracker.dm:37	source,target	no	-	proc root
-proc	/datum/component/cult_kill_tracker	on_examine	code/datums/components/cult_kill_tracker.dm:48	source,viewer,examine_list	no	-	proc root
-proc	/datum/component/cult_kill_tracker	on_sacrificed	code/datums/components/cult_kill_tracker.dm:57	source,rune	no	-	proc root
-proc	/datum/component/cult_kill_tracker	on_projectile_hit	code/datums/components/cult_kill_tracker.dm:74	source,firer,target	no	-	proc root
-type	/datum/component/cult_ritual_item	/datum/component	code/datums/components/cult_ritual_item.dm:11	inert	datum_component_cult_ritual_item	0	0
-proc	/datum/component/cult_ritual_item	Initialize	code/datums/components/cult_ritual_item.dm:21	examine_message,action,turfs_that_boost_us	no	-	proc
-proc	/datum/component/cult_ritual_item	Destroy	code/datums/components/cult_ritual_item.dm:42	force	no	-	proc
-proc	/datum/component/cult_ritual_item	RegisterWithParent	code/datums/components/cult_ritual_item.dm:47		no	-	proc
-proc	/datum/component/cult_ritual_item	UnregisterFromParent	code/datums/components/cult_ritual_item.dm:56		no	-	proc
-proc	/datum/component/cult_ritual_item	on_examine	code/datums/components/cult_ritual_item.dm:70	source,examiner,examine_text	no	-	proc root
-proc	/datum/component/cult_ritual_item	try_scribe_rune	code/datums/components/cult_ritual_item.dm:82	source,user	no	-	proc root
-proc	/datum/component/cult_ritual_item	try_purge_holywater	code/datums/components/cult_ritual_item.dm:104	source,target,user	no	-	proc root
-proc	/datum/component/cult_ritual_item	try_hit_object	code/datums/components/cult_ritual_item.dm:121	source,target,cultist	no	-	proc root
-proc	/datum/component/cult_ritual_item	try_clear_rune	code/datums/components/cult_ritual_item.dm:140	source,target,cultist,params	no	-	proc root
-proc	/datum/component/cult_ritual_item	do_purge_holywater	code/datums/components/cult_ritual_item.dm:157	target,cultist	no	-	proc root
-proc	/datum/component/cult_ritual_item	do_destroy_girder	code/datums/components/cult_ritual_item.dm:178	cult_girder,cultist	no	-	proc root
-proc	/datum/component/cult_ritual_item	do_unanchor_structure	code/datums/components/cult_ritual_item.dm:193	cult_structure,cultist	no	-	proc root
-proc	/datum/component/cult_ritual_item	do_scrape_rune	code/datums/components/cult_ritual_item.dm:204	rune,cultist	no	-	proc root
-proc	/datum/component/cult_ritual_item	start_scribe_rune	code/datums/components/cult_ritual_item.dm:234	tool,cultist	no	-	proc root
-proc	/datum/component/cult_ritual_item	do_scribe_rune	code/datums/components/cult_ritual_item.dm:246	tool,cultist	no	-	proc root
-proc	/datum/component/cult_ritual_item	scribe_narsie_rune	code/datums/components/cult_ritual_item.dm:357	cultist,cult_team	no	-	proc root
-proc	/datum/component/cult_ritual_item	can_scrape_rune	code/datums/components/cult_ritual_item.dm:402	rune,cultist	no	-	proc root
-proc	/datum/component/cult_ritual_item	can_scribe_rune	code/datums/components/cult_ritual_item.dm:427	tool,cultist	no	-	proc root
-proc	/datum/component/cult_ritual_item	check_rune_turf	code/datums/components/cult_ritual_item.dm:450	target,cultist	no	-	proc root
-proc	/datum/component/cult_ritual_item	check_if_in_ritual_site	code/datums/components/cult_ritual_item.dm:473	cultist,cult_team,fail_if_last_site	no	-	proc root
-proc	/datum/component/cult_ritual_item	cleanup_shields	code/datums/components/cult_ritual_item.dm:493		no	-	proc root
+type	/datum/component/cult_kill_tracker	/datum/component	code/datums/components/cult_kill_tracker.dm:4	live	datum_component_cult_kill_tracker	1	0
+proc	/datum/component/cult_kill_tracker	Initialize	code/datums/components/cult_kill_tracker.dm:10		yes	full	proc
+proc	/datum/component/cult_kill_tracker	RegisterWithParent	code/datums/components/cult_kill_tracker.dm:14		yes	full	proc
+proc	/datum/component/cult_kill_tracker	UnregisterFromParent	code/datums/components/cult_kill_tracker.dm:24		yes	full	proc
+proc	/datum/component/cult_kill_tracker	on_attack_zone	code/datums/components/cult_kill_tracker.dm:28	source,target,user	yes	full	proc root
+proc	/datum/component/cult_kill_tracker	post_hit	code/datums/components/cult_kill_tracker.dm:37	source,target	yes	full	proc root
+proc	/datum/component/cult_kill_tracker	on_examine	code/datums/components/cult_kill_tracker.dm:48	source,viewer,examine_list	yes	full	proc root
+proc	/datum/component/cult_kill_tracker	on_sacrificed	code/datums/components/cult_kill_tracker.dm:57	source,rune	yes	full	proc root
+proc	/datum/component/cult_kill_tracker	on_projectile_hit	code/datums/components/cult_kill_tracker.dm:74	source,firer,target	yes	full	proc root
+type	/datum/component/cult_ritual_item	/datum/component	code/datums/components/cult_ritual_item.dm:11	live	datum_component_cult_ritual_item	1	0
+proc	/datum/component/cult_ritual_item	Initialize	code/datums/components/cult_ritual_item.dm:21	examine_message,action,turfs_that_boost_us	yes	full	proc
+proc	/datum/component/cult_ritual_item	Destroy	code/datums/components/cult_ritual_item.dm:42	force	yes	full	proc
+proc	/datum/component/cult_ritual_item	RegisterWithParent	code/datums/components/cult_ritual_item.dm:47		yes	full	proc
+proc	/datum/component/cult_ritual_item	UnregisterFromParent	code/datums/components/cult_ritual_item.dm:56		yes	full	proc
+proc	/datum/component/cult_ritual_item	on_examine	code/datums/components/cult_ritual_item.dm:70	source,examiner,examine_text	yes	full	proc root
+proc	/datum/component/cult_ritual_item	try_scribe_rune	code/datums/components/cult_ritual_item.dm:82	source,user	yes	full	proc root
+proc	/datum/component/cult_ritual_item	try_purge_holywater	code/datums/components/cult_ritual_item.dm:104	source,target,user	yes	full	proc root
+proc	/datum/component/cult_ritual_item	try_hit_object	code/datums/components/cult_ritual_item.dm:121	source,target,cultist	yes	full	proc root
+proc	/datum/component/cult_ritual_item	try_clear_rune	code/datums/components/cult_ritual_item.dm:140	source,target,cultist,params	yes	full	proc root
+proc	/datum/component/cult_ritual_item	do_purge_holywater	code/datums/components/cult_ritual_item.dm:157	target,cultist	yes	full	proc root
+proc	/datum/component/cult_ritual_item	do_destroy_girder	code/datums/components/cult_ritual_item.dm:178	cult_girder,cultist	yes	full	proc root
+proc	/datum/component/cult_ritual_item	do_unanchor_structure	code/datums/components/cult_ritual_item.dm:193	cult_structure,cultist	yes	full	proc root
+proc	/datum/component/cult_ritual_item	do_scrape_rune	code/datums/components/cult_ritual_item.dm:204	rune,cultist	yes	full	proc root
+proc	/datum/component/cult_ritual_item	start_scribe_rune	code/datums/components/cult_ritual_item.dm:234	tool,cultist	yes	full	proc root
+proc	/datum/component/cult_ritual_item	do_scribe_rune	code/datums/components/cult_ritual_item.dm:246	tool,cultist	yes	full	proc root
+proc	/datum/component/cult_ritual_item	scribe_narsie_rune	code/datums/components/cult_ritual_item.dm:357	cultist,cult_team	yes	full	proc root
+proc	/datum/component/cult_ritual_item	can_scrape_rune	code/datums/components/cult_ritual_item.dm:402	rune,cultist	yes	full	proc root
+proc	/datum/component/cult_ritual_item	can_scribe_rune	code/datums/components/cult_ritual_item.dm:427	tool,cultist	yes	full	proc root
+proc	/datum/component/cult_ritual_item	check_rune_turf	code/datums/components/cult_ritual_item.dm:450	target,cultist	yes	full	proc root
+proc	/datum/component/cult_ritual_item	check_if_in_ritual_site	code/datums/components/cult_ritual_item.dm:473	cultist,cult_team,fail_if_last_site	yes	full	proc root
+proc	/datum/component/cult_ritual_item	cleanup_shields	code/datums/components/cult_ritual_item.dm:493		yes	full	proc root
 type	/datum/component/curse_of_hunger	/datum/component	code/datums/components/curse_of_hunger.dm:13	live	datum_component_curse_of_hunger	1	0
 proc	/datum/component/curse_of_hunger	Initialize	code/datums/components/curse_of_hunger.dm:23	add_dropdel,max_health	yes	full	proc
 proc	/datum/component/curse_of_hunger	RegisterWithParent	code/datums/components/curse_of_hunger.dm:31		yes	full	proc
@@ -23941,10 +23941,10 @@ proc	/datum/element/cuffsnapping	check_cuffs_strength	code/datums/elements/cuffs
 proc	/datum/element/cuffsnapping	do_cuffsnap_target	code/datums/elements/cuffsnapping.dm:118	cutter,target,cutter_user,cuffs	yes	full	proc root
 proc	/datum/element/cuffsnapping	try_cuffsnap_item	code/datums/elements/cuffsnapping.dm:126	cutter,target,cutter_user,cuffed,cuffs	yes	full	proc root
 proc	/datum/element/cuffsnapping	do_snip_snap	code/datums/elements/cuffsnapping.dm:135	cutter,target,cutter_user,cuffs,message	yes	full	proc root
-type	/datum/element/cult_eyes	/datum/element	code/datums/elements/cult_eyes.dm:8	inert	datum_element_cult_eyes	0	0
-proc	/datum/element/cult_eyes	Attach	code/datums/elements/cult_eyes.dm:8	target,initial_delay	no	-	proc
-proc	/datum/element/cult_eyes	set_eyes	code/datums/elements/cult_eyes.dm:21	target	no	-	proc root
-proc	/datum/element/cult_eyes	Detach	code/datums/elements/cult_eyes.dm:40	target	no	-	proc
+type	/datum/element/cult_eyes	/datum/element	code/datums/elements/cult_eyes.dm:8	live	datum_element_cult_eyes	1	0
+proc	/datum/element/cult_eyes	Attach	code/datums/elements/cult_eyes.dm:8	target,initial_delay	yes	full	proc
+proc	/datum/element/cult_eyes	set_eyes	code/datums/elements/cult_eyes.dm:21	target	yes	full	proc root
+proc	/datum/element/cult_eyes	Detach	code/datums/elements/cult_eyes.dm:40	target	yes	full	proc
 type	/datum/element/curse_announcement	/datum/element	code/datums/elements/curse_announcement.dm:9	live	datum_element_curse_announcement	1	0
 proc	/datum/element/curse_announcement	Attach	code/datums/elements/curse_announcement.dm:20	target,announcement_message,filter_color,new_name,fantasy_component	yes	full	proc
 proc	/datum/element/curse_announcement	Detach	code/datums/elements/curse_announcement.dm:34	target	yes	full	proc
@@ -24409,7 +24409,7 @@ proc	/datum/element/noticable_organ/ai_control	should_show_text	code/datums/elem
 proc	/datum/element/noticable_organ/ai_control	on_removed	code/datums/elements/noticable_organ.dm:75	target,loser	yes	full	proc
 type	/datum/element/nullrod_core	/datum/element	code/datums/elements/nullrod_core.dm:8	live	datum_element_nullrod_core	1	0
 proc	/datum/element/nullrod_core	Attach	code/datums/elements/nullrod_core.dm:8	target,chaplain_spawnable,rune_remove_line	yes	full	proc
-proc	/datum/element/nullrod_core	on_cult_rune_removed	code/datums/elements/nullrod_core.dm:32	nullrod,target,user	yes	deferred	proc root
+proc	/datum/element/nullrod_core	on_cult_rune_removed	code/datums/elements/nullrod_core.dm:32	nullrod,target,user	yes	full	proc root
 type	/datum/element/obj_regen	/datum/element	code/datums/elements/obj_regen.dm:4	live	datum_element_obj_regen	1	0
 proc	/datum/element/obj_regen	Attach	code/datums/elements/obj_regen.dm:16	target,_rate	yes	full	proc
 proc	/datum/element/obj_regen	Detach	code/datums/elements/obj_regen.dm:30	target	yes	full	proc
@@ -28780,31 +28780,31 @@ proc	/datum/antagonist/nukeop/support	on_gain	code/modules/antagonists/nukeop/da
 proc	/datum/antagonist/nukeop/support	get_spawnpoint	code/modules/antagonists/nukeop/datums/operative_support.dm:34		yes	full	proc
 proc	/datum/antagonist/nukeop/support	forge_objectives	code/modules/antagonists/nukeop/datums/operative_support.dm:37		yes	full	proc
 proc	/datum/antagonist/nukeop/support	late_bodycam	code/modules/antagonists/nukeop/datums/operative_support.dm:42	source,new_teammate	yes	full	proc root
-type	/datum/antagonist/cult	/datum/antagonist	code/modules/antagonists/cult/datums/cultist.dm:2	inert	datum_antagonist_cult	0	0
-proc	/datum/antagonist/cult	can_be_owned	code/modules/antagonists/cult/datums/cultist.dm:20	new_owner	no	-	proc
-proc	/datum/antagonist/cult	greet	code/modules/antagonists/cult/datums/cultist.dm:25		no	-	proc
-proc	/datum/antagonist/cult	on_gain	code/modules/antagonists/cult/datums/cultist.dm:29		no	-	proc
-proc	/datum/antagonist/cult	on_removal	code/modules/antagonists/cult/datums/cultist.dm:53		no	-	proc
-proc	/datum/antagonist/cult	apply_innate_effects	code/modules/antagonists/cult/datums/cultist.dm:70	mob_override	no	-	proc
-proc	/datum/antagonist/cult	remove_innate_effects	code/modules/antagonists/cult/datums/cultist.dm:89	mob_override	no	-	proc
-proc	/datum/antagonist/cult	on_mindshield	code/modules/antagonists/cult/datums/cultist.dm:106	implanter	no	-	proc
-proc	/datum/antagonist/cult	admin_add	code/modules/antagonists/cult/datums/cultist.dm:111	new_owner,admin	no	-	proc
-proc	/datum/antagonist/cult	admin_remove	code/modules/antagonists/cult/datums/cultist.dm:117	user	no	-	proc
-proc	/datum/antagonist/cult	get_admin_commands	code/modules/antagonists/cult/datums/cultist.dm:121		no	-	proc
-proc	/datum/antagonist/cult	get_team	code/modules/antagonists/cult/datums/cultist.dm:132		no	-	proc
-proc	/datum/antagonist/cult	create_team	code/modules/antagonists/cult/datums/cultist.dm:135	new_team	no	-	proc
-proc	/datum/antagonist/cult	equip_cultist	code/modules/antagonists/cult/datums/cultist.dm:152	metal	no	-	proc root
-proc	/datum/antagonist/cult	cult_give_item	code/modules/antagonists/cult/datums/cultist.dm:162	item_path,mob	no	-	proc root
-proc	/datum/antagonist/cult	admin_give_dagger	code/modules/antagonists/cult/datums/cultist.dm:175	admin	no	-	proc root
-proc	/datum/antagonist/cult	admin_give_metal	code/modules/antagonists/cult/datums/cultist.dm:179	admin	no	-	proc root
-proc	/datum/antagonist/cult	admin_take_all	code/modules/antagonists/cult/datums/cultist.dm:183	admin	no	-	proc root
-proc	/datum/antagonist/cult	is_cult_leader	code/modules/antagonists/cult/datums/cultist.dm:190		no	-	proc root
-proc	/datum/antagonist/cult	make_cult_leader	code/modules/antagonists/cult/datums/cultist.dm:194		no	-	proc root
-proc	/datum/antagonist/cult	demote_from_leader	code/modules/antagonists/cult/datums/cultist.dm:229		no	-	proc root
-proc	/datum/antagonist/cult	deathrattle	code/modules/antagonists/cult/datums/cultist.dm:255	source	no	-	proc root
-proc	/datum/antagonist/cult	get_preview_icon	code/modules/antagonists/cult/datums/cultist.dm:270		no	-	proc
-proc	/datum/antagonist/cult	check_invoke_validity	code/modules/antagonists/cult/datums/cultist.dm:290		no	-	proc root
-type	/datum/antagonist/cult/construct	/datum/antagonist/cult	code/modules/antagonists/cult/datums/constructs.dm:2	inert	datum_antagonist_cult_construct	0	0
+type	/datum/antagonist/cult	/datum/antagonist	code/modules/antagonists/cult/datums/cultist.dm:2	live	datum_antagonist_cult	1	0
+proc	/datum/antagonist/cult	can_be_owned	code/modules/antagonists/cult/datums/cultist.dm:20	new_owner	yes	full	proc
+proc	/datum/antagonist/cult	greet	code/modules/antagonists/cult/datums/cultist.dm:25		yes	full	proc
+proc	/datum/antagonist/cult	on_gain	code/modules/antagonists/cult/datums/cultist.dm:29		yes	full	proc
+proc	/datum/antagonist/cult	on_removal	code/modules/antagonists/cult/datums/cultist.dm:53		yes	full	proc
+proc	/datum/antagonist/cult	apply_innate_effects	code/modules/antagonists/cult/datums/cultist.dm:70	mob_override	yes	full	proc
+proc	/datum/antagonist/cult	remove_innate_effects	code/modules/antagonists/cult/datums/cultist.dm:89	mob_override	yes	full	proc
+proc	/datum/antagonist/cult	on_mindshield	code/modules/antagonists/cult/datums/cultist.dm:106	implanter	yes	full	proc
+proc	/datum/antagonist/cult	admin_add	code/modules/antagonists/cult/datums/cultist.dm:111	new_owner,admin	yes	full	proc
+proc	/datum/antagonist/cult	admin_remove	code/modules/antagonists/cult/datums/cultist.dm:117	user	yes	full	proc
+proc	/datum/antagonist/cult	get_admin_commands	code/modules/antagonists/cult/datums/cultist.dm:121		yes	full	proc
+proc	/datum/antagonist/cult	get_team	code/modules/antagonists/cult/datums/cultist.dm:132		yes	full	proc
+proc	/datum/antagonist/cult	create_team	code/modules/antagonists/cult/datums/cultist.dm:135	new_team	yes	full	proc
+proc	/datum/antagonist/cult	equip_cultist	code/modules/antagonists/cult/datums/cultist.dm:152	metal	yes	full	proc root
+proc	/datum/antagonist/cult	cult_give_item	code/modules/antagonists/cult/datums/cultist.dm:162	item_path,mob	yes	full	proc root
+proc	/datum/antagonist/cult	admin_give_dagger	code/modules/antagonists/cult/datums/cultist.dm:175	admin	yes	full	proc root
+proc	/datum/antagonist/cult	admin_give_metal	code/modules/antagonists/cult/datums/cultist.dm:179	admin	yes	full	proc root
+proc	/datum/antagonist/cult	admin_take_all	code/modules/antagonists/cult/datums/cultist.dm:183	admin	yes	full	proc root
+proc	/datum/antagonist/cult	is_cult_leader	code/modules/antagonists/cult/datums/cultist.dm:190		yes	full	proc root
+proc	/datum/antagonist/cult	make_cult_leader	code/modules/antagonists/cult/datums/cultist.dm:194		yes	full	proc root
+proc	/datum/antagonist/cult	demote_from_leader	code/modules/antagonists/cult/datums/cultist.dm:229		yes	full	proc root
+proc	/datum/antagonist/cult	deathrattle	code/modules/antagonists/cult/datums/cultist.dm:255	source	yes	full	proc root
+proc	/datum/antagonist/cult	get_preview_icon	code/modules/antagonists/cult/datums/cultist.dm:270		yes	full	proc
+proc	/datum/antagonist/cult	check_invoke_validity	code/modules/antagonists/cult/datums/cultist.dm:290		yes	full	proc root
+type	/datum/antagonist/cult/construct	/datum/antagonist/cult	code/modules/antagonists/cult/datums/constructs.dm:2	live	datum_antagonist_cult_construct	0	0
 type	/datum/antagonist/cult/shade	/datum/antagonist/cult	code/modules/antagonists/cult/datums/shade.dm:2	inert	datum_antagonist_cult_shade	0	0
 proc	/datum/antagonist/cult/shade	check_invoke_validity	code/modules/antagonists/cult/datums/shade.dm:12		no	-	proc
 type	/datum/antagonist/ert	/datum/antagonist	code/modules/antagonists/ert/ert.dm:7	live	datum_antagonist_ert	1	0
@@ -31820,19 +31820,19 @@ proc	/datum/objective/blood_worm/conquer	check_completion	code/modules/antagonis
 type	/datum/objective/brainwashing	/datum/objective	code/modules/antagonists/brainwashing/brainwashing.dm:86	live	datum_objective_brainwashing	0	0
 type	/datum/objective/convert_brother	/datum/objective	code/modules/antagonists/brother/brother.dm:318	live	datum_objective_convert_brother	1	0
 proc	/datum/objective/convert_brother	check_completion	code/modules/antagonists/brother/brother.dm:323		yes	full	proc
-type	/datum/objective/sacrifice	/datum/objective	code/modules/antagonists/cult/cult_objectives.dm:4	inert	datum_objective_sacrifice	0	0
-proc	/datum/objective/sacrifice	clear_sacrifice	code/modules/antagonists/cult/cult_objectives.dm:8		no	-	proc root
-proc	/datum/objective/sacrifice	find_target	code/modules/antagonists/cult/cult_objectives.dm:16	dupe_search_range,blacklist	no	-	proc
-proc	/datum/objective/sacrifice	on_target_body_del	code/modules/antagonists/cult/cult_objectives.dm:49		no	-	proc root
-proc	/datum/objective/sacrifice	on_mind_transfer	code/modules/antagonists/cult/cult_objectives.dm:53	source,previous_body	no	-	proc root
-proc	/datum/objective/sacrifice	on_possible_mindswap	code/modules/antagonists/cult/cult_objectives.dm:63	source	no	-	proc root
-proc	/datum/objective/sacrifice	do_we_have_a_body	code/modules/antagonists/cult/cult_objectives.dm:69		no	-	proc root
-proc	/datum/objective/sacrifice	check_completion	code/modules/antagonists/cult/cult_objectives.dm:76		no	-	proc
-proc	/datum/objective/sacrifice	update_explanation_text	code/modules/antagonists/cult/cult_objectives.dm:79		no	-	proc
-type	/datum/objective/eldergod	/datum/objective	code/modules/antagonists/cult/cult_objectives.dm:86	inert	datum_objective_eldergod	0	0
-proc	/datum/objective/eldergod	New	code/modules/antagonists/cult/cult_objectives.dm:90		no	-	proc
-proc	/datum/objective/eldergod	update_explanation_text	code/modules/antagonists/cult/cult_objectives.dm:100		no	-	proc
-proc	/datum/objective/eldergod	check_completion	code/modules/antagonists/cult/cult_objectives.dm:103		no	-	proc
+type	/datum/objective/sacrifice	/datum/objective	code/modules/antagonists/cult/cult_objectives.dm:4	live	datum_objective_sacrifice	1	0
+proc	/datum/objective/sacrifice	clear_sacrifice	code/modules/antagonists/cult/cult_objectives.dm:8		yes	full	proc root
+proc	/datum/objective/sacrifice	find_target	code/modules/antagonists/cult/cult_objectives.dm:16	dupe_search_range,blacklist	yes	full	proc
+proc	/datum/objective/sacrifice	on_target_body_del	code/modules/antagonists/cult/cult_objectives.dm:49		yes	full	proc root
+proc	/datum/objective/sacrifice	on_mind_transfer	code/modules/antagonists/cult/cult_objectives.dm:53	source,previous_body	yes	full	proc root
+proc	/datum/objective/sacrifice	on_possible_mindswap	code/modules/antagonists/cult/cult_objectives.dm:63	source	yes	full	proc root
+proc	/datum/objective/sacrifice	do_we_have_a_body	code/modules/antagonists/cult/cult_objectives.dm:69		yes	full	proc root
+proc	/datum/objective/sacrifice	check_completion	code/modules/antagonists/cult/cult_objectives.dm:76		yes	full	proc
+proc	/datum/objective/sacrifice	update_explanation_text	code/modules/antagonists/cult/cult_objectives.dm:79		yes	full	proc
+type	/datum/objective/eldergod	/datum/objective	code/modules/antagonists/cult/cult_objectives.dm:86	live	datum_objective_eldergod	1	0
+proc	/datum/objective/eldergod	New	code/modules/antagonists/cult/cult_objectives.dm:90		yes	full	proc
+proc	/datum/objective/eldergod	update_explanation_text	code/modules/antagonists/cult/cult_objectives.dm:100		yes	full	proc
+proc	/datum/objective/eldergod	check_completion	code/modules/antagonists/cult/cult_objectives.dm:103		yes	full	proc
 type	/datum/objective/accept_no_substitutes	/datum/objective	code/modules/antagonists/evil_clone/evil_clone.dm:37	live	datum_objective_accept_no_substitutes	1	0
 proc	/datum/objective/accept_no_substitutes	set_target_name	code/modules/antagonists/evil_clone/evil_clone.dm:44	new_name	yes	full	proc root
 proc	/datum/objective/accept_no_substitutes	check_completion	code/modules/antagonists/evil_clone/evil_clone.dm:48		yes	full	proc
@@ -33500,17 +33500,17 @@ proc	/datum/team/brother_team	update_name	code/modules/antagonists/brother/broth
 proc	/datum/team/brother_team	forge_brother_objectives	code/modules/antagonists/brother/brother.dm:276		yes	full	proc root
 proc	/datum/team/brother_team	forge_single_objective	code/modules/antagonists/brother/brother.dm:290		yes	full	proc root
 proc	/datum/team/brother_team	set_brothers_left	code/modules/antagonists/brother/brother.dm:302	remaining_brothers	yes	full	proc root
-type	/datum/team/cult	/datum/team	code/modules/antagonists/cult/datums/cult_team.dm:2	inert	datum_team_cult	0	0
-proc	/datum/team/cult	check_size	code/modules/antagonists/cult/datums/cult_team.dm:36		no	-	proc root
-proc	/datum/team/cult	add_member	code/modules/antagonists/cult/datums/cult_team.dm:74	new_member	no	-	proc
-proc	/datum/team/cult	make_image	code/modules/antagonists/cult/datums/cult_team.dm:81	sac_objective	no	-	proc root
-proc	/datum/team/cult	setup_objectives	code/modules/antagonists/cult/datums/cult_team.dm:91		no	-	proc root
-proc	/datum/team/cult	check_cult_victory	code/modules/antagonists/cult/datums/cult_team.dm:101		no	-	proc root
-proc	/datum/team/cult	roundend_report	code/modules/antagonists/cult/datums/cult_team.dm:109		no	-	proc
-proc	/datum/team/cult	is_sacrifice_target	code/modules/antagonists/cult/datums/cult_team.dm:136	mind	no	-	proc root
-proc	/datum/team/cult	set_blood_target	code/modules/antagonists/cult/datums/cult_team.dm:144	new_target,marker,duration	stub	deferred	proc root
-proc	/datum/team/cult	unset_blood_target	code/modules/antagonists/cult/datums/cult_team.dm:180		no	-	proc root
-proc	/datum/team/cult	unset_blood_target_and_timer	code/modules/antagonists/cult/datums/cult_team.dm:201	source	no	-	proc root
+type	/datum/team/cult	/datum/team	code/modules/antagonists/cult/datums/cult_team.dm:2	live	datum_team_cult	1	0
+proc	/datum/team/cult	check_size	code/modules/antagonists/cult/datums/cult_team.dm:36		yes	full	proc root
+proc	/datum/team/cult	add_member	code/modules/antagonists/cult/datums/cult_team.dm:74	new_member	yes	full	proc
+proc	/datum/team/cult	make_image	code/modules/antagonists/cult/datums/cult_team.dm:81	sac_objective	yes	full	proc root
+proc	/datum/team/cult	setup_objectives	code/modules/antagonists/cult/datums/cult_team.dm:91		yes	full	proc root
+proc	/datum/team/cult	check_cult_victory	code/modules/antagonists/cult/datums/cult_team.dm:101		yes	full	proc root
+proc	/datum/team/cult	roundend_report	code/modules/antagonists/cult/datums/cult_team.dm:109		yes	full	proc
+proc	/datum/team/cult	is_sacrifice_target	code/modules/antagonists/cult/datums/cult_team.dm:136	mind	yes	full	proc root
+proc	/datum/team/cult	set_blood_target	code/modules/antagonists/cult/datums/cult_team.dm:144	new_target,marker,duration	yes	full	proc root
+proc	/datum/team/cult	unset_blood_target	code/modules/antagonists/cult/datums/cult_team.dm:180		yes	full	proc root
+proc	/datum/team/cult	unset_blood_target_and_timer	code/modules/antagonists/cult/datums/cult_team.dm:201	source	yes	full	proc root
 type	/datum/team/ert	/datum/team	code/modules/antagonists/ert/ert.dm:3	live	datum_team_ert	1	0
 type	/datum/team/fugitive	/datum/team	code/modules/antagonists/fugitive/fugitive.dm:106	live	datum_team_fugitive	1	0
 proc	/datum/team/fugitive	roundend_report	code/modules/antagonists/fugitive/fugitive.dm:106		yes	full	proc
@@ -51198,7 +51198,7 @@ proc	/mob	__gvb_pray	code/modules/admin/verbs/pray.dm:1	structured_args	yes	full
 proc	/mob	pray	code/modules/admin/verbs/pray.dm:1		yes	full	verb root
 proc	/mob	__gvb_request_internet_sound	code/modules/admin/verbs/request_internet_sound.dm:1	structured_args	yes	full	proc root
 proc	/mob	request_internet_sound	code/modules/admin/verbs/request_internet_sound.dm:1		yes	full	verb root
-proc	/mob	reckon	code/modules/antagonists/cult/cult_comms.dm:209	final	no	-	proc root
+proc	/mob	reckon	code/modules/antagonists/cult/cult_comms.dm:209	final	yes	full	proc root
 proc	/mob	add_client_colour	code/modules/client/client_colour.dm:42	new_color,source,force	yes	full	proc root
 proc	/mob	remove_client_colour	code/modules/client/client_colour.dm:67	source	yes	full	proc root
 proc	/mob	get_client_colour	code/modules/client/client_colour.dm:74	source	yes	full	proc root
@@ -52790,9 +52790,9 @@ proc	/mob/living/carbon/human	set_facial_hair_gradient_color	code/modules/surger
 proc	/mob/living/carbon/human	get_missing_organs	code/modules/surgery/organs/helpers.dm:51	include_appendix	yes	full	proc root
 proc	/mob/living/carbon/human	shared_living_ui_distance	code/modules/tgui/states.dm:123	src_object,viewcheck,allow_tk	yes	full	proc
 proc	/mob/living/carbon/human	force_say	code/modules/tgui_input/say_modal/speech.dm:94	alter_phrases,immediate,major	yes	full	proc root
-type	/mob/living/carbon/human/cult_ghost	/mob/living/carbon/human	code/modules/antagonists/cult/runes.dm:1075	inert	mob_living_carbon_human_cult_ghost	0	0
-proc	/mob/living/carbon/human/cult_ghost	spill_organs	code/modules/antagonists/cult/runes.dm:1075	drop_bitflags	no	-	proc
-proc	/mob/living/carbon/human/cult_ghost	get_organs_for_zone	code/modules/antagonists/cult/runes.dm:1079	zone,include_children	no	-	proc
+type	/mob/living/carbon/human/cult_ghost	/mob/living/carbon/human	code/modules/antagonists/cult/runes.dm:1075	live	mob_living_carbon_human_cult_ghost	1	0
+proc	/mob/living/carbon/human/cult_ghost	spill_organs	code/modules/antagonists/cult/runes.dm:1075	drop_bitflags	yes	full	proc
+proc	/mob/living/carbon/human/cult_ghost	get_organs_for_zone	code/modules/antagonists/cult/runes.dm:1079	zone,include_children	yes	full	proc
 type	/mob/living/carbon/human/dummy	/mob/living/carbon/human	code/modules/mob/living/carbon/human/dummy.dm:3	base	mob_living_carbon_human_dummy	1	0
 proc	/mob/living/carbon/human/dummy	New	code/modules/mob/living/carbon/human/dummy.dm:8	loc	yes	full	proc
 proc	/mob/living/carbon/human/dummy	Initialize	code/modules/mob/living/carbon/human/dummy.dm:10	mapload,species	yes	full	proc
@@ -66385,46 +66385,46 @@ proc	/obj/item/melee/arm_blade	dropped	code/modules/antagonists/changeling/power
 type	/obj/item/melee/arm_blade/false	/obj/item/melee/arm_blade	code/modules/antagonists/changeling/powers/tiny_prick.dm:158	live	obj_item_melee_arm_blade_false	0	0
 type	/obj/item/melee/arm_blade/slime	/obj/item/melee/arm_blade	code/modules/research/xenobiology/crossbreeding/_weapons.dm:9	live	obj_item_melee_arm_blade_slime	1	0
 proc	/obj/item/melee/arm_blade/slime	attack	code/modules/research/xenobiology/crossbreeding/_weapons.dm:14	L,user	yes	full	proc
-type	/obj/item/melee/blood_magic	/obj/item/melee	code/modules/antagonists/cult/blood_magic.dm:347	inert	obj_item_melee_blood_magic	0	0
-proc	/obj/item/melee/blood_magic	Initialize	code/modules/antagonists/cult/blood_magic.dm:364	mapload,spell	no	-	proc
-proc	/obj/item/melee/blood_magic	Destroy	code/modules/antagonists/cult/blood_magic.dm:371		no	-	proc
-proc	/obj/item/melee/blood_magic	attack_self	code/modules/antagonists/cult/blood_magic.dm:385	user	no	-	proc
-proc	/obj/item/melee/blood_magic	attack	code/modules/antagonists/cult/blood_magic.dm:388	M,user	no	-	proc
-proc	/obj/item/melee/blood_magic	interact_with_atom	code/modules/antagonists/cult/blood_magic.dm:397	interacting_with,user,modifiers	no	-	proc
-proc	/obj/item/melee/blood_magic	cast_spell	code/modules/antagonists/cult/blood_magic.dm:416	target,user	no	-	proc root
-type	/obj/item/melee/blood_magic/stun	/obj/item/melee/blood_magic	code/modules/antagonists/cult/blood_magic.dm:435	inert	obj_item_melee_blood_magic_stun	0	0
-proc	/obj/item/melee/blood_magic/stun	cast_spell	code/modules/antagonists/cult/blood_magic.dm:440	target,user	no	-	proc
-type	/obj/item/melee/blood_magic/teleport	/obj/item/melee/blood_magic	code/modules/antagonists/cult/blood_magic.dm:499	inert	obj_item_melee_blood_magic_teleport	0	0
-proc	/obj/item/melee/blood_magic/teleport	cast_spell	code/modules/antagonists/cult/blood_magic.dm:504	target,user	no	-	proc
-type	/obj/item/melee/blood_magic/shackles	/obj/item/melee/blood_magic	code/modules/antagonists/cult/blood_magic.dm:553	inert	obj_item_melee_blood_magic_shackles	0	0
-proc	/obj/item/melee/blood_magic/shackles	cast_spell	code/modules/antagonists/cult/blood_magic.dm:558	target,user	no	-	proc
-proc	/obj/item/melee/blood_magic/shackles	CuffAttack	code/modules/antagonists/cult/blood_magic.dm:570	C,user	no	-	proc root
-type	/obj/item/melee/blood_magic/construction	/obj/item/melee/blood_magic	code/modules/antagonists/cult/blood_magic.dm:591	inert	obj_item_melee_blood_magic_construction	0	0
-proc	/obj/item/melee/blood_magic/construction	examine	code/modules/antagonists/cult/blood_magic.dm:597	user	no	-	proc
-proc	/obj/item/melee/blood_magic/construction	cast_spell	code/modules/antagonists/cult/blood_magic.dm:607	target,user	no	-	proc
+type	/obj/item/melee/blood_magic	/obj/item/melee	code/modules/antagonists/cult/blood_magic.dm:347	live	obj_item_melee_blood_magic	1	0
+proc	/obj/item/melee/blood_magic	Initialize	code/modules/antagonists/cult/blood_magic.dm:364	mapload,spell	yes	full	proc
+proc	/obj/item/melee/blood_magic	Destroy	code/modules/antagonists/cult/blood_magic.dm:371		yes	full	proc
+proc	/obj/item/melee/blood_magic	attack_self	code/modules/antagonists/cult/blood_magic.dm:385	user	yes	full	proc
+proc	/obj/item/melee/blood_magic	attack	code/modules/antagonists/cult/blood_magic.dm:388	M,user	yes	full	proc
+proc	/obj/item/melee/blood_magic	interact_with_atom	code/modules/antagonists/cult/blood_magic.dm:397	interacting_with,user,modifiers	yes	full	proc
+proc	/obj/item/melee/blood_magic	cast_spell	code/modules/antagonists/cult/blood_magic.dm:416	target,user	yes	full	proc root
+type	/obj/item/melee/blood_magic/stun	/obj/item/melee/blood_magic	code/modules/antagonists/cult/blood_magic.dm:435	live	obj_item_melee_blood_magic_stun	1	0
+proc	/obj/item/melee/blood_magic/stun	cast_spell	code/modules/antagonists/cult/blood_magic.dm:440	target,user	yes	full	proc
+type	/obj/item/melee/blood_magic/teleport	/obj/item/melee/blood_magic	code/modules/antagonists/cult/blood_magic.dm:499	live	obj_item_melee_blood_magic_teleport	1	0
+proc	/obj/item/melee/blood_magic/teleport	cast_spell	code/modules/antagonists/cult/blood_magic.dm:504	target,user	yes	full	proc
+type	/obj/item/melee/blood_magic/shackles	/obj/item/melee/blood_magic	code/modules/antagonists/cult/blood_magic.dm:553	live	obj_item_melee_blood_magic_shackles	1	0
+proc	/obj/item/melee/blood_magic/shackles	cast_spell	code/modules/antagonists/cult/blood_magic.dm:558	target,user	yes	full	proc
+proc	/obj/item/melee/blood_magic/shackles	CuffAttack	code/modules/antagonists/cult/blood_magic.dm:570	C,user	yes	full	proc root
+type	/obj/item/melee/blood_magic/construction	/obj/item/melee/blood_magic	code/modules/antagonists/cult/blood_magic.dm:591	inert	obj_item_melee_blood_magic_construction	1	0
+proc	/obj/item/melee/blood_magic/construction	examine	code/modules/antagonists/cult/blood_magic.dm:597	user	yes	full	proc
+proc	/obj/item/melee/blood_magic/construction	cast_spell	code/modules/antagonists/cult/blood_magic.dm:607	target,user	yes	partial	proc
 proc	/obj/item/melee/blood_magic/construction	check_menu	code/modules/antagonists/cult/blood_magic.dm:697	user	no	-	proc root
-type	/obj/item/melee/blood_magic/armor	/obj/item/melee/blood_magic	code/modules/antagonists/cult/blood_magic.dm:707	inert	obj_item_melee_blood_magic_armor	0	0
-proc	/obj/item/melee/blood_magic/armor	cast_spell	code/modules/antagonists/cult/blood_magic.dm:711	target,user	no	-	proc
-type	/obj/item/melee/blood_magic/manipulator	/obj/item/melee/blood_magic	code/modules/antagonists/cult/blood_magic.dm:728	inert	obj_item_melee_blood_magic_manipulator	0	0
-proc	/obj/item/melee/blood_magic/manipulator	examine	code/modules/antagonists/cult/blood_magic.dm:732	user	no	-	proc
-proc	/obj/item/melee/blood_magic/manipulator	cast_spell	code/modules/antagonists/cult/blood_magic.dm:746	target,user	no	-	proc
-proc	/obj/item/melee/blood_magic/manipulator	heal_construct	code/modules/antagonists/cult/blood_magic.dm:774	target,user	no	-	proc root
-proc	/obj/item/melee/blood_magic/manipulator	heal_cultist	code/modules/antagonists/cult/blood_magic.dm:803	human_bloodbag,user	no	-	proc root
-proc	/obj/item/melee/blood_magic/manipulator	drain_victim	code/modules/antagonists/cult/blood_magic.dm:860	human_bloodbag,user	no	-	proc root
-proc	/obj/item/melee/blood_magic/manipulator	blood_draw	code/modules/antagonists/cult/blood_magic.dm:879	target,user	no	-	proc root
-proc	/obj/item/melee/blood_magic/manipulator	attack_self	code/modules/antagonists/cult/blood_magic.dm:903	user	no	-	proc
+type	/obj/item/melee/blood_magic/armor	/obj/item/melee/blood_magic	code/modules/antagonists/cult/blood_magic.dm:707	live	obj_item_melee_blood_magic_armor	1	0
+proc	/obj/item/melee/blood_magic/armor	cast_spell	code/modules/antagonists/cult/blood_magic.dm:711	target,user	yes	full	proc
+type	/obj/item/melee/blood_magic/manipulator	/obj/item/melee/blood_magic	code/modules/antagonists/cult/blood_magic.dm:728	inert	obj_item_melee_blood_magic_manipulator	1	0
+proc	/obj/item/melee/blood_magic/manipulator	examine	code/modules/antagonists/cult/blood_magic.dm:732	user	yes	full	proc
+proc	/obj/item/melee/blood_magic/manipulator	cast_spell	code/modules/antagonists/cult/blood_magic.dm:746	target,user	yes	full	proc
+proc	/obj/item/melee/blood_magic/manipulator	heal_construct	code/modules/antagonists/cult/blood_magic.dm:774	target,user	yes	full	proc root
+proc	/obj/item/melee/blood_magic/manipulator	heal_cultist	code/modules/antagonists/cult/blood_magic.dm:803	human_bloodbag,user	yes	full	proc root
+proc	/obj/item/melee/blood_magic/manipulator	drain_victim	code/modules/antagonists/cult/blood_magic.dm:860	human_bloodbag,user	yes	full	proc root
+proc	/obj/item/melee/blood_magic/manipulator	blood_draw	code/modules/antagonists/cult/blood_magic.dm:879	target,user	yes	full	proc root
+proc	/obj/item/melee/blood_magic/manipulator	attack_self	code/modules/antagonists/cult/blood_magic.dm:903	user	yes	full	proc
 proc	/obj/item/melee/blood_magic/manipulator	check_menu	code/modules/antagonists/cult/blood_magic.dm:958	user	no	-	proc root
-type	/obj/item/melee/cultblade	/obj/item/melee	code/modules/antagonists/cult/cult_items.dm:87	inert	obj_item_melee_cultblade	0	0
-proc	/obj/item/melee/cultblade	Initialize	code/modules/antagonists/cult/cult_items.dm:116	mapload	no	-	proc
-proc	/obj/item/melee/cultblade	hit_reaction	code/modules/antagonists/cult/cult_items.dm:127	owner,hitby,attack_text,final_block_chance,damage,attack_type,damage_type	no	-	proc
-proc	/obj/item/melee/cultblade	attack	code/modules/antagonists/cult/cult_items.dm:138	target,user	no	-	proc
-proc	/obj/item/melee/cultblade	pickup	code/modules/antagonists/cult/cult_items.dm:513	user	no	-	proc
-type	/obj/item/melee/cultblade/dagger	/obj/item/melee/cultblade	code/modules/antagonists/cult/cult_items.dm:11	inert	obj_item_melee_cultblade_dagger	0	0
-proc	/obj/item/melee/cultblade/dagger	Initialize	code/modules/antagonists/cult/cult_items.dm:35	mapload	no	-	proc
-proc	/obj/item/melee/cultblade/dagger	Destroy	code/modules/antagonists/cult/cult_items.dm:50	force	no	-	proc
-proc	/obj/item/melee/cultblade/dagger	hit_reaction	code/modules/antagonists/cult/cult_items.dm:54	owner,hitby,attack_text,final_block_chance,damage,attack_type,damage_type	no	-	proc
-proc	/obj/item/melee/cultblade/dagger	on_thrown	code/modules/antagonists/cult/cult_items.dm:66	user,target	no	-	proc
-proc	/obj/item/melee/cultblade/dagger	on_impact_zone	code/modules/antagonists/cult/cult_items.dm:79	source,hitby,zone,blocked,throwingdatum	no	-	proc root
+type	/obj/item/melee/cultblade	/obj/item/melee	code/modules/antagonists/cult/cult_items.dm:87	live	obj_item_melee_cultblade	1	0
+proc	/obj/item/melee/cultblade	Initialize	code/modules/antagonists/cult/cult_items.dm:116	mapload	yes	full	proc
+proc	/obj/item/melee/cultblade	hit_reaction	code/modules/antagonists/cult/cult_items.dm:127	owner,hitby,attack_text,final_block_chance,damage,attack_type,damage_type	yes	full	proc
+proc	/obj/item/melee/cultblade	attack	code/modules/antagonists/cult/cult_items.dm:138	target,user	yes	full	proc
+proc	/obj/item/melee/cultblade	pickup	code/modules/antagonists/cult/cult_items.dm:513	user	yes	full	proc
+type	/obj/item/melee/cultblade/dagger	/obj/item/melee/cultblade	code/modules/antagonists/cult/cult_items.dm:11	live	obj_item_melee_cultblade_dagger	1	0
+proc	/obj/item/melee/cultblade/dagger	Initialize	code/modules/antagonists/cult/cult_items.dm:35	mapload	yes	full	proc
+proc	/obj/item/melee/cultblade/dagger	Destroy	code/modules/antagonists/cult/cult_items.dm:50	force	yes	full	proc
+proc	/obj/item/melee/cultblade/dagger	hit_reaction	code/modules/antagonists/cult/cult_items.dm:54	owner,hitby,attack_text,final_block_chance,damage,attack_type,damage_type	yes	full	proc
+proc	/obj/item/melee/cultblade/dagger	on_thrown	code/modules/antagonists/cult/cult_items.dm:66	user,target	yes	full	proc
+proc	/obj/item/melee/cultblade/dagger	on_impact_zone	code/modules/antagonists/cult/cult_items.dm:79	source,hitby,zone,blocked,throwingdatum	yes	full	proc root
 type	/obj/item/melee/cultblade/haunted	/obj/item/melee/cultblade	code/modules/antagonists/cult/cult_items.dm:157	inert	obj_item_melee_cultblade_haunted	0	0
 proc	/obj/item/melee/cultblade/haunted	examine	code/modules/antagonists/cult/cult_items.dm:239	user	no	-	proc
 proc	/obj/item/melee/cultblade/haunted	ui_action_click	code/modules/antagonists/cult/cult_items.dm:263	user,actiontype	no	-	proc
@@ -94529,29 +94529,29 @@ type	/obj/effect/temp_visual/cult/door/unruned	/obj/effect/temp_visual/cult/door
 type	/obj/effect/temp_visual/cult/turf	/obj/effect/temp_visual/cult	code/game/objects/effects/temporary_visuals/cult.dm:44	live	obj_effect_temp_visual_cult_turf	0	0
 type	/obj/effect/temp_visual/cult/turf/floor	/obj/effect/temp_visual/cult/turf	code/game/objects/effects/temporary_visuals/cult.dm:50	live	obj_effect_temp_visual_cult_turf_floor	0	0
 type	/obj/effect/temp_visual/cult/portal	/obj/effect/temp_visual/cult	code/game/objects/effects/temporary_visuals/cult.dm:56	live	obj_effect_temp_visual_cult_portal	0	0
-type	/obj/effect/temp_visual/cult/rune_spawn	/obj/effect/temp_visual/cult	code/game/objects/effects/temporary_visuals/cult.dm:63	inert	obj_effect_temp_visual_cult_rune_spawn	0	0
-proc	/obj/effect/temp_visual/cult/rune_spawn	Initialize	code/game/objects/effects/temporary_visuals/cult.dm:67	mapload,set_duration,set_color	no	-	proc
-type	/obj/effect/temp_visual/cult/rune_spawn/rune1	/obj/effect/temp_visual/cult/rune_spawn	code/game/objects/effects/temporary_visuals/cult.dm:82	inert	obj_effect_temp_visual_cult_rune_spawn_rune1	0	0
-type	/obj/effect/temp_visual/cult/rune_spawn/rune1/inner	/obj/effect/temp_visual/cult/rune_spawn/rune1	code/game/objects/effects/temporary_visuals/cult.dm:86	inert	obj_effect_temp_visual_cult_rune_spawn_rune1_inner	0	0
-type	/obj/effect/temp_visual/cult/rune_spawn/rune1/center	/obj/effect/temp_visual/cult/rune_spawn/rune1	code/game/objects/effects/temporary_visuals/cult.dm:90	inert	obj_effect_temp_visual_cult_rune_spawn_rune1_center	0	0
-type	/obj/effect/temp_visual/cult/rune_spawn/rune2	/obj/effect/temp_visual/cult/rune_spawn	code/game/objects/effects/temporary_visuals/cult.dm:93	inert	obj_effect_temp_visual_cult_rune_spawn_rune2	0	0
-type	/obj/effect/temp_visual/cult/rune_spawn/rune2/inner	/obj/effect/temp_visual/cult/rune_spawn/rune2	code/game/objects/effects/temporary_visuals/cult.dm:97	inert	obj_effect_temp_visual_cult_rune_spawn_rune2_inner	0	0
-type	/obj/effect/temp_visual/cult/rune_spawn/rune2/center	/obj/effect/temp_visual/cult/rune_spawn/rune2	code/game/objects/effects/temporary_visuals/cult.dm:101	inert	obj_effect_temp_visual_cult_rune_spawn_rune2_center	0	0
-type	/obj/effect/temp_visual/cult/rune_spawn/rune3	/obj/effect/temp_visual/cult/rune_spawn	code/game/objects/effects/temporary_visuals/cult.dm:104	inert	obj_effect_temp_visual_cult_rune_spawn_rune3	0	0
-type	/obj/effect/temp_visual/cult/rune_spawn/rune3/inner	/obj/effect/temp_visual/cult/rune_spawn/rune3	code/game/objects/effects/temporary_visuals/cult.dm:108	inert	obj_effect_temp_visual_cult_rune_spawn_rune3_inner	0	0
-type	/obj/effect/temp_visual/cult/rune_spawn/rune3/center	/obj/effect/temp_visual/cult/rune_spawn/rune3	code/game/objects/effects/temporary_visuals/cult.dm:112	inert	obj_effect_temp_visual_cult_rune_spawn_rune3_center	0	0
-type	/obj/effect/temp_visual/cult/rune_spawn/rune4	/obj/effect/temp_visual/cult/rune_spawn	code/game/objects/effects/temporary_visuals/cult.dm:115	inert	obj_effect_temp_visual_cult_rune_spawn_rune4	0	0
-type	/obj/effect/temp_visual/cult/rune_spawn/rune4/inner	/obj/effect/temp_visual/cult/rune_spawn/rune4	code/game/objects/effects/temporary_visuals/cult.dm:119	inert	obj_effect_temp_visual_cult_rune_spawn_rune4_inner	0	0
-type	/obj/effect/temp_visual/cult/rune_spawn/rune4/center	/obj/effect/temp_visual/cult/rune_spawn/rune4	code/game/objects/effects/temporary_visuals/cult.dm:123	inert	obj_effect_temp_visual_cult_rune_spawn_rune4_center	0	0
-type	/obj/effect/temp_visual/cult/rune_spawn/rune5	/obj/effect/temp_visual/cult/rune_spawn	code/game/objects/effects/temporary_visuals/cult.dm:126	inert	obj_effect_temp_visual_cult_rune_spawn_rune5	0	0
-type	/obj/effect/temp_visual/cult/rune_spawn/rune5/inner	/obj/effect/temp_visual/cult/rune_spawn/rune5	code/game/objects/effects/temporary_visuals/cult.dm:130	inert	obj_effect_temp_visual_cult_rune_spawn_rune5_inner	0	0
-type	/obj/effect/temp_visual/cult/rune_spawn/rune5/center	/obj/effect/temp_visual/cult/rune_spawn/rune5	code/game/objects/effects/temporary_visuals/cult.dm:134	inert	obj_effect_temp_visual_cult_rune_spawn_rune5_center	0	0
-type	/obj/effect/temp_visual/cult/rune_spawn/rune6	/obj/effect/temp_visual/cult/rune_spawn	code/game/objects/effects/temporary_visuals/cult.dm:137	inert	obj_effect_temp_visual_cult_rune_spawn_rune6	0	0
-type	/obj/effect/temp_visual/cult/rune_spawn/rune6/inner	/obj/effect/temp_visual/cult/rune_spawn/rune6	code/game/objects/effects/temporary_visuals/cult.dm:141	inert	obj_effect_temp_visual_cult_rune_spawn_rune6_inner	0	0
-type	/obj/effect/temp_visual/cult/rune_spawn/rune6/center	/obj/effect/temp_visual/cult/rune_spawn/rune6	code/game/objects/effects/temporary_visuals/cult.dm:145	inert	obj_effect_temp_visual_cult_rune_spawn_rune6_center	0	0
-type	/obj/effect/temp_visual/cult/rune_spawn/rune7	/obj/effect/temp_visual/cult/rune_spawn	code/game/objects/effects/temporary_visuals/cult.dm:148	inert	obj_effect_temp_visual_cult_rune_spawn_rune7	0	0
-type	/obj/effect/temp_visual/cult/rune_spawn/rune7/inner	/obj/effect/temp_visual/cult/rune_spawn/rune7	code/game/objects/effects/temporary_visuals/cult.dm:152	inert	obj_effect_temp_visual_cult_rune_spawn_rune7_inner	0	0
-type	/obj/effect/temp_visual/cult/rune_spawn/rune7/center	/obj/effect/temp_visual/cult/rune_spawn/rune7	code/game/objects/effects/temporary_visuals/cult.dm:156	inert	obj_effect_temp_visual_cult_rune_spawn_rune7_center	0	0
+type	/obj/effect/temp_visual/cult/rune_spawn	/obj/effect/temp_visual/cult	code/game/objects/effects/temporary_visuals/cult.dm:63	live	obj_effect_temp_visual_cult_rune_spawn	1	0
+proc	/obj/effect/temp_visual/cult/rune_spawn	Initialize	code/game/objects/effects/temporary_visuals/cult.dm:67	mapload,set_duration,set_color	yes	full	proc
+type	/obj/effect/temp_visual/cult/rune_spawn/rune1	/obj/effect/temp_visual/cult/rune_spawn	code/game/objects/effects/temporary_visuals/cult.dm:82	live	obj_effect_temp_visual_cult_rune_spawn_rune1	0	0
+type	/obj/effect/temp_visual/cult/rune_spawn/rune1/inner	/obj/effect/temp_visual/cult/rune_spawn/rune1	code/game/objects/effects/temporary_visuals/cult.dm:86	live	obj_effect_temp_visual_cult_rune_spawn_rune1_inner	0	0
+type	/obj/effect/temp_visual/cult/rune_spawn/rune1/center	/obj/effect/temp_visual/cult/rune_spawn/rune1	code/game/objects/effects/temporary_visuals/cult.dm:90	live	obj_effect_temp_visual_cult_rune_spawn_rune1_center	0	0
+type	/obj/effect/temp_visual/cult/rune_spawn/rune2	/obj/effect/temp_visual/cult/rune_spawn	code/game/objects/effects/temporary_visuals/cult.dm:93	live	obj_effect_temp_visual_cult_rune_spawn_rune2	0	0
+type	/obj/effect/temp_visual/cult/rune_spawn/rune2/inner	/obj/effect/temp_visual/cult/rune_spawn/rune2	code/game/objects/effects/temporary_visuals/cult.dm:97	live	obj_effect_temp_visual_cult_rune_spawn_rune2_inner	0	0
+type	/obj/effect/temp_visual/cult/rune_spawn/rune2/center	/obj/effect/temp_visual/cult/rune_spawn/rune2	code/game/objects/effects/temporary_visuals/cult.dm:101	live	obj_effect_temp_visual_cult_rune_spawn_rune2_center	0	0
+type	/obj/effect/temp_visual/cult/rune_spawn/rune3	/obj/effect/temp_visual/cult/rune_spawn	code/game/objects/effects/temporary_visuals/cult.dm:104	live	obj_effect_temp_visual_cult_rune_spawn_rune3	0	0
+type	/obj/effect/temp_visual/cult/rune_spawn/rune3/inner	/obj/effect/temp_visual/cult/rune_spawn/rune3	code/game/objects/effects/temporary_visuals/cult.dm:108	live	obj_effect_temp_visual_cult_rune_spawn_rune3_inner	0	0
+type	/obj/effect/temp_visual/cult/rune_spawn/rune3/center	/obj/effect/temp_visual/cult/rune_spawn/rune3	code/game/objects/effects/temporary_visuals/cult.dm:112	live	obj_effect_temp_visual_cult_rune_spawn_rune3_center	0	0
+type	/obj/effect/temp_visual/cult/rune_spawn/rune4	/obj/effect/temp_visual/cult/rune_spawn	code/game/objects/effects/temporary_visuals/cult.dm:115	live	obj_effect_temp_visual_cult_rune_spawn_rune4	0	0
+type	/obj/effect/temp_visual/cult/rune_spawn/rune4/inner	/obj/effect/temp_visual/cult/rune_spawn/rune4	code/game/objects/effects/temporary_visuals/cult.dm:119	live	obj_effect_temp_visual_cult_rune_spawn_rune4_inner	0	0
+type	/obj/effect/temp_visual/cult/rune_spawn/rune4/center	/obj/effect/temp_visual/cult/rune_spawn/rune4	code/game/objects/effects/temporary_visuals/cult.dm:123	live	obj_effect_temp_visual_cult_rune_spawn_rune4_center	0	0
+type	/obj/effect/temp_visual/cult/rune_spawn/rune5	/obj/effect/temp_visual/cult/rune_spawn	code/game/objects/effects/temporary_visuals/cult.dm:126	live	obj_effect_temp_visual_cult_rune_spawn_rune5	0	0
+type	/obj/effect/temp_visual/cult/rune_spawn/rune5/inner	/obj/effect/temp_visual/cult/rune_spawn/rune5	code/game/objects/effects/temporary_visuals/cult.dm:130	live	obj_effect_temp_visual_cult_rune_spawn_rune5_inner	0	0
+type	/obj/effect/temp_visual/cult/rune_spawn/rune5/center	/obj/effect/temp_visual/cult/rune_spawn/rune5	code/game/objects/effects/temporary_visuals/cult.dm:134	live	obj_effect_temp_visual_cult_rune_spawn_rune5_center	0	0
+type	/obj/effect/temp_visual/cult/rune_spawn/rune6	/obj/effect/temp_visual/cult/rune_spawn	code/game/objects/effects/temporary_visuals/cult.dm:137	live	obj_effect_temp_visual_cult_rune_spawn_rune6	0	0
+type	/obj/effect/temp_visual/cult/rune_spawn/rune6/inner	/obj/effect/temp_visual/cult/rune_spawn/rune6	code/game/objects/effects/temporary_visuals/cult.dm:141	live	obj_effect_temp_visual_cult_rune_spawn_rune6_inner	0	0
+type	/obj/effect/temp_visual/cult/rune_spawn/rune6/center	/obj/effect/temp_visual/cult/rune_spawn/rune6	code/game/objects/effects/temporary_visuals/cult.dm:145	live	obj_effect_temp_visual_cult_rune_spawn_rune6_center	0	0
+type	/obj/effect/temp_visual/cult/rune_spawn/rune7	/obj/effect/temp_visual/cult/rune_spawn	code/game/objects/effects/temporary_visuals/cult.dm:148	live	obj_effect_temp_visual_cult_rune_spawn_rune7	0	0
+type	/obj/effect/temp_visual/cult/rune_spawn/rune7/inner	/obj/effect/temp_visual/cult/rune_spawn/rune7	code/game/objects/effects/temporary_visuals/cult.dm:152	live	obj_effect_temp_visual_cult_rune_spawn_rune7_inner	0	0
+type	/obj/effect/temp_visual/cult/rune_spawn/rune7/center	/obj/effect/temp_visual/cult/rune_spawn/rune7	code/game/objects/effects/temporary_visuals/cult.dm:156	live	obj_effect_temp_visual_cult_rune_spawn_rune7_center	0	0
 type	/obj/effect/temp_visual/dir_setting	/obj/effect/temp_visual	code/game/objects/effects/temporary_visuals/temporary_visual.dm:32	live	obj_effect_temp_visual_dir_setting	1	0
 proc	/obj/effect/temp_visual/dir_setting	Initialize	code/game/objects/effects/temporary_visuals/temporary_visual.dm:34	mapload,set_dir	yes	full	proc
 type	/obj/effect/temp_visual/dir_setting/cult	/obj/effect/temp_visual/dir_setting	(implied by a subtype's path)	live	obj_effect_temp_visual_dir_setting_cult	0	0
@@ -97529,61 +97529,61 @@ proc	/obj/effect/cult_turf	examine	code/modules/antagonists/cult/cult_turf_overl
 proc	/obj/effect/cult_turf	singularity_act	code/modules/antagonists/cult/cult_turf_overlay.dm:16		no	-	proc
 proc	/obj/effect/cult_turf	singularity_pull	code/modules/antagonists/cult/cult_turf_overlay.dm:19	singularity,current_size	no	-	proc
 proc	/obj/effect/cult_turf	Destroy	code/modules/antagonists/cult/cult_turf_overlay.dm:22		no	-	proc
-type	/obj/effect/rune	/obj/effect	code/modules/antagonists/cult/runes.dm:31	inert	obj_effect_rune	0	0
-proc	/obj/effect/rune	Initialize	code/modules/antagonists/cult/runes.dm:78	mapload,set_keyword	no	-	proc
-proc	/obj/effect/rune	examine	code/modules/antagonists/cult/runes.dm:87	user	no	-	proc
-proc	/obj/effect/rune	attack_paw	code/modules/antagonists/cult/runes.dm:96	user,modifiers	no	-	proc
-proc	/obj/effect/rune	attack_hand	code/modules/antagonists/cult/runes.dm:99	user,modifiers	no	-	proc
-proc	/obj/effect/rune	attack_animal	code/modules/antagonists/cult/runes.dm:114	user,modifiers	no	-	proc
-proc	/obj/effect/rune	conceal	code/modules/antagonists/cult/runes.dm:125		no	-	proc root
-proc	/obj/effect/rune	reveal	code/modules/antagonists/cult/runes.dm:130		no	-	proc root
-proc	/obj/effect/rune	can_invoke	code/modules/antagonists/cult/runes.dm:145	user	no	-	proc root
-proc	/obj/effect/rune	invoke	code/modules/antagonists/cult/runes.dm:167	invokers	no	-	proc root
-proc	/obj/effect/rune	do_invoke_glow	code/modules/antagonists/cult/runes.dm:184		no	-	proc root
-proc	/obj/effect/rune	fail_invoke	code/modules/antagonists/cult/runes.dm:190		no	-	proc root
-type	/obj/effect/rune/malformed	/obj/effect/rune	code/modules/antagonists/cult/runes.dm:200	inert	obj_effect_rune_malformed	0	0
-proc	/obj/effect/rune/malformed	Initialize	code/modules/antagonists/cult/runes.dm:207	mapload,set_keyword	no	-	proc
-proc	/obj/effect/rune/malformed	invoke	code/modules/antagonists/cult/runes.dm:215	invokers	no	-	proc
-type	/obj/effect/rune/malformed/norandom	/obj/effect/rune/malformed	code/modules/antagonists/cult/runes.dm:220	inert	obj_effect_rune_malformed_norandom	0	0
-type	/obj/effect/rune/convert	/obj/effect/rune	code/modules/antagonists/cult/runes.dm:224	inert	obj_effect_rune_convert	0	0
-proc	/obj/effect/rune/convert	do_invoke_glow	code/modules/antagonists/cult/runes.dm:233		no	-	proc
-proc	/obj/effect/rune/convert	invoke	code/modules/antagonists/cult/runes.dm:236	invokers	no	-	proc
-proc	/obj/effect/rune/convert	do_convert	code/modules/antagonists/cult/runes.dm:280	convertee,invokers,cult_team	no	-	proc root
-proc	/obj/effect/rune/convert	do_sacrifice	code/modules/antagonists/cult/runes.dm:336	sacrificial,invokers,cult_team	no	-	proc root
-proc	/obj/effect/rune/convert	try_sacrifice_item	code/modules/antagonists/cult/runes.dm:406		no	-	proc root
-proc	/obj/effect/rune/convert	animate_convert_item	code/modules/antagonists/cult/runes.dm:417	old_item,new_movable_typepath	no	-	proc root
-type	/obj/effect/rune/empower	/obj/effect/rune	code/modules/antagonists/cult/runes.dm:435	inert	obj_effect_rune_empower	0	0
-proc	/obj/effect/rune/empower	invoke	code/modules/antagonists/cult/runes.dm:442	invokers	no	-	proc
-type	/obj/effect/rune/teleport	/obj/effect/rune	code/modules/antagonists/cult/runes.dm:449	inert	obj_effect_rune_teleport	0	0
-proc	/obj/effect/rune/teleport	Initialize	code/modules/antagonists/cult/runes.dm:461	mapload,set_keyword	no	-	proc
-proc	/obj/effect/rune/teleport	Destroy	code/modules/antagonists/cult/runes.dm:468		no	-	proc
-proc	/obj/effect/rune/teleport	invoke	code/modules/antagonists/cult/runes.dm:476	invokers	no	-	proc
-proc	/obj/effect/rune/teleport	handle_portal	code/modules/antagonists/cult/runes.dm:557	portal_type,origin	no	-	proc root
-proc	/obj/effect/rune/teleport	close_portal	code/modules/antagonists/cult/runes.dm:574		no	-	proc root
-type	/obj/effect/rune/narsie	/obj/effect/rune	code/modules/antagonists/cult/runes.dm:583	inert	obj_effect_rune_narsie	0	0
-proc	/obj/effect/rune/narsie	Initialize	code/modules/antagonists/cult/runes.dm:604	mapload,set_keyword	no	-	proc
-proc	/obj/effect/rune/narsie	conceal	code/modules/antagonists/cult/runes.dm:608		no	-	proc
-proc	/obj/effect/rune/narsie	invoke	code/modules/antagonists/cult/runes.dm:660	invokers	no	-	proc
-type	/obj/effect/rune/raise_dead	/obj/effect/rune	code/modules/antagonists/cult/runes.dm:701	inert	obj_effect_rune_raise_dead	0	0
-proc	/obj/effect/rune/raise_dead	examine	code/modules/antagonists/cult/runes.dm:707	user	no	-	proc
-proc	/obj/effect/rune/raise_dead	invoke	code/modules/antagonists/cult/runes.dm:712	invokers	no	-	proc
-proc	/obj/effect/rune/raise_dead	validness_checks	code/modules/antagonists/cult/runes.dm:770	target_mob,user	no	-	proc root
-proc	/obj/effect/rune/raise_dead	fail_invoke	code/modules/antagonists/cult/runes.dm:783		no	-	proc
-type	/obj/effect/rune/wall	/obj/effect/rune	code/modules/antagonists/cult/runes.dm:792	inert	obj_effect_rune_wall	0	0
-proc	/obj/effect/rune/wall	Destroy	code/modules/antagonists/cult/runes.dm:800		no	-	proc
-proc	/obj/effect/rune/wall	invoke	code/modules/antagonists/cult/runes.dm:807	invokers	no	-	proc
-type	/obj/effect/rune/summon	/obj/effect/rune	code/modules/antagonists/cult/runes.dm:820	inert	obj_effect_rune_summon	0	0
-proc	/obj/effect/rune/summon	invoke	code/modules/antagonists/cult/runes.dm:828	invokers	no	-	proc
-type	/obj/effect/rune/blood_boil	/obj/effect/rune	code/modules/antagonists/cult/runes.dm:889	inert	obj_effect_rune_blood_boil	0	0
-proc	/obj/effect/rune/blood_boil	do_invoke_glow	code/modules/antagonists/cult/runes.dm:901		no	-	proc
-proc	/obj/effect/rune/blood_boil	invoke	code/modules/antagonists/cult/runes.dm:904	invokers	no	-	proc
-proc	/obj/effect/rune/blood_boil	do_area_burn	code/modules/antagonists/cult/runes.dm:936	T,multiplier	no	-	proc root
-type	/obj/effect/rune/manifest	/obj/effect/rune	code/modules/antagonists/cult/runes.dm:946	inert	obj_effect_rune_manifest	0	0
-proc	/obj/effect/rune/manifest	can_invoke	code/modules/antagonists/cult/runes.dm:957	user	no	-	proc
-proc	/obj/effect/rune/manifest	invoke	code/modules/antagonists/cult/runes.dm:970	invokers	no	-	proc
-type	/obj/effect/rune/apocalypse	/obj/effect/rune	code/modules/antagonists/cult/runes.dm:1086	inert	obj_effect_rune_apocalypse	0	0
-proc	/obj/effect/rune/apocalypse	invoke	code/modules/antagonists/cult/runes.dm:1098	invokers	no	-	proc
-proc	/obj/effect/rune/apocalypse	image_handler	code/modules/antagonists/cult/runes.dm:1202	images,duration	no	-	proc root
+type	/obj/effect/rune	/obj/effect	code/modules/antagonists/cult/runes.dm:31	live	obj_effect_rune	1	0
+proc	/obj/effect/rune	Initialize	code/modules/antagonists/cult/runes.dm:78	mapload,set_keyword	yes	full	proc
+proc	/obj/effect/rune	examine	code/modules/antagonists/cult/runes.dm:87	user	yes	full	proc
+proc	/obj/effect/rune	attack_paw	code/modules/antagonists/cult/runes.dm:96	user,modifiers	yes	full	proc
+proc	/obj/effect/rune	attack_hand	code/modules/antagonists/cult/runes.dm:99	user,modifiers	yes	full	proc
+proc	/obj/effect/rune	attack_animal	code/modules/antagonists/cult/runes.dm:114	user,modifiers	yes	full	proc
+proc	/obj/effect/rune	conceal	code/modules/antagonists/cult/runes.dm:125		yes	full	proc root
+proc	/obj/effect/rune	reveal	code/modules/antagonists/cult/runes.dm:130		yes	full	proc root
+proc	/obj/effect/rune	can_invoke	code/modules/antagonists/cult/runes.dm:145	user	yes	full	proc root
+proc	/obj/effect/rune	invoke	code/modules/antagonists/cult/runes.dm:167	invokers	yes	full	proc root
+proc	/obj/effect/rune	do_invoke_glow	code/modules/antagonists/cult/runes.dm:184		yes	full	proc root
+proc	/obj/effect/rune	fail_invoke	code/modules/antagonists/cult/runes.dm:190		yes	full	proc root
+type	/obj/effect/rune/malformed	/obj/effect/rune	code/modules/antagonists/cult/runes.dm:200	live	obj_effect_rune_malformed	1	0
+proc	/obj/effect/rune/malformed	Initialize	code/modules/antagonists/cult/runes.dm:207	mapload,set_keyword	yes	full	proc
+proc	/obj/effect/rune/malformed	invoke	code/modules/antagonists/cult/runes.dm:215	invokers	yes	full	proc
+type	/obj/effect/rune/malformed/norandom	/obj/effect/rune/malformed	code/modules/antagonists/cult/runes.dm:220	live	obj_effect_rune_malformed_norandom	1	0
+type	/obj/effect/rune/convert	/obj/effect/rune	code/modules/antagonists/cult/runes.dm:224	live	obj_effect_rune_convert	1	0
+proc	/obj/effect/rune/convert	do_invoke_glow	code/modules/antagonists/cult/runes.dm:233		yes	full	proc
+proc	/obj/effect/rune/convert	invoke	code/modules/antagonists/cult/runes.dm:236	invokers	yes	full	proc
+proc	/obj/effect/rune/convert	do_convert	code/modules/antagonists/cult/runes.dm:280	convertee,invokers,cult_team	yes	full	proc root
+proc	/obj/effect/rune/convert	do_sacrifice	code/modules/antagonists/cult/runes.dm:336	sacrificial,invokers,cult_team	yes	partial	proc root
+proc	/obj/effect/rune/convert	try_sacrifice_item	code/modules/antagonists/cult/runes.dm:406		yes	full	proc root
+proc	/obj/effect/rune/convert	animate_convert_item	code/modules/antagonists/cult/runes.dm:417	old_item,new_movable_typepath	yes	full	proc root
+type	/obj/effect/rune/empower	/obj/effect/rune	code/modules/antagonists/cult/runes.dm:435	live	obj_effect_rune_empower	1	0
+proc	/obj/effect/rune/empower	invoke	code/modules/antagonists/cult/runes.dm:442	invokers	yes	full	proc
+type	/obj/effect/rune/teleport	/obj/effect/rune	code/modules/antagonists/cult/runes.dm:449	live	obj_effect_rune_teleport	1	0
+proc	/obj/effect/rune/teleport	Initialize	code/modules/antagonists/cult/runes.dm:461	mapload,set_keyword	yes	full	proc
+proc	/obj/effect/rune/teleport	Destroy	code/modules/antagonists/cult/runes.dm:468		yes	full	proc
+proc	/obj/effect/rune/teleport	invoke	code/modules/antagonists/cult/runes.dm:476	invokers	yes	full	proc
+proc	/obj/effect/rune/teleport	handle_portal	code/modules/antagonists/cult/runes.dm:557	portal_type,origin	yes	full	proc root
+proc	/obj/effect/rune/teleport	close_portal	code/modules/antagonists/cult/runes.dm:574		yes	full	proc root
+type	/obj/effect/rune/narsie	/obj/effect/rune	code/modules/antagonists/cult/runes.dm:583	live	obj_effect_rune_narsie	1	0
+proc	/obj/effect/rune/narsie	Initialize	code/modules/antagonists/cult/runes.dm:604	mapload,set_keyword	yes	full	proc
+proc	/obj/effect/rune/narsie	conceal	code/modules/antagonists/cult/runes.dm:608		yes	full	proc
+proc	/obj/effect/rune/narsie	invoke	code/modules/antagonists/cult/runes.dm:660	invokers	yes	full	proc
+type	/obj/effect/rune/raise_dead	/obj/effect/rune	code/modules/antagonists/cult/runes.dm:701	live	obj_effect_rune_raise_dead	1	0
+proc	/obj/effect/rune/raise_dead	examine	code/modules/antagonists/cult/runes.dm:707	user	yes	full	proc
+proc	/obj/effect/rune/raise_dead	invoke	code/modules/antagonists/cult/runes.dm:712	invokers	yes	full	proc
+proc	/obj/effect/rune/raise_dead	validness_checks	code/modules/antagonists/cult/runes.dm:770	target_mob,user	yes	full	proc root
+proc	/obj/effect/rune/raise_dead	fail_invoke	code/modules/antagonists/cult/runes.dm:783		yes	full	proc
+type	/obj/effect/rune/wall	/obj/effect/rune	code/modules/antagonists/cult/runes.dm:792	live	obj_effect_rune_wall	1	0
+proc	/obj/effect/rune/wall	Destroy	code/modules/antagonists/cult/runes.dm:800		yes	full	proc
+proc	/obj/effect/rune/wall	invoke	code/modules/antagonists/cult/runes.dm:807	invokers	yes	full	proc
+type	/obj/effect/rune/summon	/obj/effect/rune	code/modules/antagonists/cult/runes.dm:820	live	obj_effect_rune_summon	1	0
+proc	/obj/effect/rune/summon	invoke	code/modules/antagonists/cult/runes.dm:828	invokers	yes	full	proc
+type	/obj/effect/rune/blood_boil	/obj/effect/rune	code/modules/antagonists/cult/runes.dm:889	live	obj_effect_rune_blood_boil	1	0
+proc	/obj/effect/rune/blood_boil	do_invoke_glow	code/modules/antagonists/cult/runes.dm:901		yes	full	proc
+proc	/obj/effect/rune/blood_boil	invoke	code/modules/antagonists/cult/runes.dm:904	invokers	yes	full	proc
+proc	/obj/effect/rune/blood_boil	do_area_burn	code/modules/antagonists/cult/runes.dm:936	T,multiplier	yes	full	proc root
+type	/obj/effect/rune/manifest	/obj/effect/rune	code/modules/antagonists/cult/runes.dm:946	live	obj_effect_rune_manifest	1	0
+proc	/obj/effect/rune/manifest	can_invoke	code/modules/antagonists/cult/runes.dm:957	user	yes	full	proc
+proc	/obj/effect/rune/manifest	invoke	code/modules/antagonists/cult/runes.dm:970	invokers	yes	full	proc
+type	/obj/effect/rune/apocalypse	/obj/effect/rune	code/modules/antagonists/cult/runes.dm:1086	live	obj_effect_rune_apocalypse	1	0
+proc	/obj/effect/rune/apocalypse	invoke	code/modules/antagonists/cult/runes.dm:1098	invokers	yes	full	proc
+proc	/obj/effect/rune/apocalypse	image_handler	code/modules/antagonists/cult/runes.dm:1202	images,duration	yes	full	proc root
 type	/obj/effect/cosmic_diamond	/obj/effect	code/modules/antagonists/heretic/cosmic_effect.dm:2	live	obj_effect_cosmic_diamond	0	0
 type	/obj/effect/visible_heretic_influence	/obj/effect	code/modules/antagonists/heretic/influences.dm:77	live	obj_effect_visible_heretic_influence	1	0
 proc	/obj/effect/visible_heretic_influence	Initialize	code/modules/antagonists/heretic/influences.dm:85	mapload	yes	full	proc
@@ -100029,11 +100029,11 @@ type	/obj/structure/emergency_shield/cult	/obj/structure/emergency_shield	code/g
 proc	/obj/structure/emergency_shield/cult	Initialize	code/game/machinery/shieldgen.dm:85	mapload	yes	full	proc
 type	/obj/structure/emergency_shield/cult/narsie	/obj/structure/emergency_shield/cult	code/game/machinery/shieldgen.dm:90	live	obj_structure_emergency_shield_cult_narsie	0	0
 type	/obj/structure/emergency_shield/cult/weak	/obj/structure/emergency_shield/cult	code/game/machinery/shieldgen.dm:95	live	obj_structure_emergency_shield_cult_weak	0	0
-type	/obj/structure/emergency_shield/cult/barrier	/obj/structure/emergency_shield/cult	code/game/machinery/shieldgen.dm:103	inert	obj_structure_emergency_shield_cult_barrier	0	0
+type	/obj/structure/emergency_shield/cult/barrier	/obj/structure/emergency_shield/cult	code/game/machinery/shieldgen.dm:103	inert	obj_structure_emergency_shield_cult_barrier	1	0
 proc	/obj/structure/emergency_shield/cult/barrier	attack_hand	code/game/machinery/shieldgen.dm:108	user,modifiers	no	-	proc
 proc	/obj/structure/emergency_shield/cult/barrier	attack_animal	code/game/machinery/shieldgen.dm:111	user,modifiers	no	-	proc
 proc	/obj/structure/emergency_shield/cult/barrier	Destroy	code/game/machinery/shieldgen.dm:117		no	-	proc
-proc	/obj/structure/emergency_shield/cult/barrier	Toggle	code/game/machinery/shieldgen.dm:133		no	-	proc root
+proc	/obj/structure/emergency_shield/cult/barrier	Toggle	code/game/machinery/shieldgen.dm:133		yes	full	proc root
 type	/obj/structure/ai_core	/obj/structure	code/game/machinery/ai_core/_core.dm:4	live	obj_structure_ai_core	1	0
 proc	/obj/structure/ai_core	Initialize	code/game/machinery/ai_core/_core.dm:19	mapload,state,core_mmi	yes	full	proc
 proc	/obj/structure/ai_core	update_icon_state	code/game/machinery/ai_core/_core.dm:35		yes	full	proc

@@ -488,9 +488,9 @@ public partial class obj_structure_emergency_shield_cult_weak : obj_structure_em
     }
 }
 
-// tg: code/game/machinery/shieldgen.dm:103
-[DmPath("/obj/structure/emergency_shield/cult/barrier"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_emergency_shield_cult_barrier : obj_structure_emergency_shield_cult
+// tg: code/game/machinery/shieldgen.dm:103 (the var block of a hand-written class)
+[DmPath("/obj/structure/emergency_shield/cult/barrier"), DmInert]
+public partial class obj_structure_emergency_shield_cult_barrier
 {
     public obj_effect_rune parent_rune; // tg: code/game/machinery/shieldgen.dm:106
 

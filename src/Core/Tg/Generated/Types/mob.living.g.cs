@@ -18,9 +18,9 @@ public partial class mob_living
     public object last_taste_text; // tg: code/modules/mob/living/taste.dm:5
 }
 
-// tg: code/modules/antagonists/cult/runes.dm:1075
-[DmPath("/mob/living/carbon/human/cult_ghost"), DmGeneratedOnly, DmInert]
-public partial class mob_living_carbon_human_cult_ghost : mob_living_carbon_human { }
+// tg: code/modules/antagonists/cult/runes.dm:1075 (the var block of a hand-written class)
+[DmPath("/mob/living/carbon/human/cult_ghost")]
+public partial class mob_living_carbon_human_cult_ghost { }
 
 // tg: (implied by a subtype's path)
 [DmPath("/mob/living/carbon/human/consistent/slow"), DmGeneratedOnly]

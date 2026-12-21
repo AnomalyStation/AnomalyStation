@@ -2776,6 +2776,39 @@ public static partial class TypeOrder
 33100	y/obj/item/assembly/signaler/anomaly/dimensional
 33101	y/obj/item/assembly/signaler/anomaly/ectoplasm
 33102	y/obj/item/assembly/signaler/anomaly/weather
+#antag_hud_name
+10196	n
+10197	sbrainwashed
+10199	sabductor
+10203	sabductee
+10205	sbattlecruiser_crew
+10207	sbattlecruiser_lead
+10208	sblob
+10211	sblood_worm
+10213	sbrainwashed
+10215	schangeling
+10218	schangeling
+10219	ssynd
+10228	scult
+10272	sfugitive
+10273	sfugitive_hunter
+10275	sheretic
+10276	sheretic_beast
+10277	slunatic
+10278	slunatic_master
+10279	sheretic
+10282	sbrainwashed
+10284	straitor
+10288	sobsessed
+10290	sparadox_clone
+10295	srev
+10296	srev_head
+10303	sninja
+10306	sspy
+10312	straitor
+10324	swizard
+10325	sapprentice
+10328	sapprentice
 #antagpanel_category
 10196	sUncategorized
 10198	sCustom
@@ -9625,6 +9658,9 @@ public static partial class TypeOrder
 26768	f0
 26820	f0
 26849	f0
+#can_be_scribed
+38984	f1
+38985	f0
 #can_breed
 21020	f1
 21025	f0
@@ -16958,6 +16994,19 @@ public static partial class TypeOrder
 32375	sAllows you to walk through walls. After expiring, you are teleported to your original location. Lasts 40 seconds.
 32376	sAllows you to see through walls and objects. Lasts 90 seconds.
 32377	sCauses all wounds you are experiencing to begin to heal you. Fractures, sprains, cuts, and punctures will heal bruises, and flesh damage will heal burns. The more severe the wounds, the stronger the healing. Additionally, prevents slowdown from damage. Lasts 60 seconds. 
+#cultist_name
+38984	sbasic rune
+38985	smalformed rune
+38987	sOffer
+38988	sEmpower
+38989	sTeleport
+38990	sNar'Sie
+38991	sRevive
+38992	sBarrier
+38993	sSummon Cultist
+38994	sBoil Blood
+38995	sSpirit Realm
+38996	sApocalypse
 #cure_text
 1458	s
 1465	sTrauma (Adrenaline / \u0022Determination\u0022)
@@ -40194,6 +40243,9 @@ public static partial class TypeOrder
 29722	smotheyes
 29724	ssnail_eyes
 29725	sjelleyes
+#failed_to_create
+38984	n
+38990	s/proc/failed_narsie_summon
 #fakeable
 14411	f1
 14412	f0
@@ -71152,6 +71204,126 @@ public static partial class TypeOrder
 44911	f101
 44917	f101
 45971	n
+#invocation
+619	n
+622	sTa'gh fara'qha fel d'amar det!
+626	sWur d'dai leev'mai k'sagan!
+628	sKla'atu barada nikt'o!
+629	sFel'th Dol Ab'orod!
+925	n
+928	sC'SM'S 'XP'ND!
+933	sRise, my creations! Jump off your pages and into this realm!
+934	sNOT THE BEES!
+935	sNOUK FHUNMM SACP RISSKA!
+936	sPL'YR DOT PL'CTM' OOO'B'ABEE G!
+939	sIA IA!
+943	s<span class='notice'><b>%CASTER</b> pulls out an invisible chair and sits down.</span>
+944	s<span class='notice'><b>%CASTER</b> looks as if a wall is in front of %PRONOUN_them.</span>
+945	sFL'NT N' ST'L!
+946	sHO HO HO!
+947	sOOGA OOGA OOGA!!!!
+953	sCAVERE INSIDIAS!
+959	sF'LSH'NG S'LV'R!
+961	sIA!
+962	sL'N'R P'R'D!
+963	sR'T'T' ST'R!
+966	sONI SOMA!
+968	s<span class='notice'><b>%CASTER</b> fires %PRONOUN_their finger gun!</span>
+969	sP'WAH, UNLIM'TED P'WAH!
+970	sSigi'lu M'Fan 'Tasia!
+972	sAP'TRA VULN'RA!
+973	sF'R.
+974	sCL'VE!
+976	sFL'MS O' 'T'RN'TY.
+977	sY'O'K!
+978	sSTI KALY.
+979	sE'E'S.
+980	sPI'RC' TH' M'ND.
+981	sOp'n y'r m'd.
+982	sSomeone raises a wall of rust.
+983	sRE'L'TY PH'S'E.
+985	sAcetato!
+991	sMy craft defines me, you could even say it IS me!
+993	sThis is an error!
+995	sKN'A FTAGHU, PUCK 'BTHNK!
+997	sGIN'YU CAPAN.
+1009	s<span class='notice'><b>%CASTER</b> moves %PRONOUN_their hands in the shape of a box, pressing a box out of the air.</span>
+1016	s'NTR'P'C PL'M!
+1017	sISAGE!
+1018	sFR'ZE!
+1023	sHigh Five!
+1026	sCL'M M'N!
+1028	sR'CH T'H TR'TH!
+1029	sST'R 'N'RG'!
+1030	sHU'SWCH H'ANS!!
+1031	sSTAUN EI!!
+1032	sSCREAM FOR ME!!
+1033	sEI NATH!!
+1034	sDOOOOOOOOOOOOOOOOOOOOM!!!
+1037	sA'GRSV SPR'D.
+1039	sR'S 'E!
+1040	sGL'RY T' TH' N'GHT'W'TCH'ER.
+1041	sBR'NG F'RTH TH'M T' M'.
+1042	sF'K 'FF.
+1054	sAULIE OXIN FIERA!
+1055	sFORTI GY AMA!
+1058	sGITTAH WEIGH!
+1060	sFI'RAN DADISKO!
+1062	sSH'PE.
+1064	sREALITY UNCOIL!
+1067	s<span class='danger'><b>%CASTER</b> lets out a mighty roar!</span>
+1068	sB'NA NAH-SLEMA!
+1069	s<span class='danger'><b>%CASTER</b> lets out a mighty roar!</span>
+1070	sRAC'WA NO!
+1071	s<span class='danger'><b>%CASTER</b> lets out a mighty growl!</span>
+1072	sFL'MS.
+1073	sC'SC'D.
+1077	sASH'N P'SSG'
+1091	sST'R R'N.
+1093	sE'P.
+1094	sNEC CANTIO!
+1103	sV'LC'N!
+1104	sUN'LTD P'WAH!
+1106	sR'S'T.
+1108	sSPR'D TH' W'D.
+1112	sD'M'N XP'NS'N!
+1113	sBy the decree of the dark lord, I invoke the curse of the chuuni. Let all my spells be tainted by the power of delusion. O, Reality! Bend to my will!
+1118	sSH''P D' W''P
+1125	sSCYAR NILA
+1126	sHO HO HO!
+1127	n
+1128	sTARCOL MINTI ZHERI!
+1131	s<span class='notice'><b>%CASTER</b> looks as if a blockade is in front of %PRONOUN_them.</span>
+1132	sVictus sano!
+1133	sDiri Cel!
+1134	sGHO'AN GHO'AST!
+1135	sNECREM IMORTIUM!
+1138	sBIRUZ BENNAR!
+1139	sCLANG!
+1140	sSHAPSDAY.
+1141	sAT ANY COST!
+1143	sTHE STARS ALIGN! THE COSMOS BLEEDS!
+1144	sTOKI YO TOMARE!
+1145	sGar Yok!
+1147	s
+1149	sJE'VES?
+26588	n
+26589	sFuu ma'jin!
+26590	sSas'so c'arta forbici!
+26591	sIn'totum Lig'abis!
+26592	sEthra p'ni dedol!
+38984	sAiy ele-mayo!
+38985	sRa'sha yoka!
+38987	sMah'weyh pleggh at e'ntrath!
+38988	sH'drak v'loso, mir'kanas verbot!
+38989	sSas'so c'arta forbici!
+38990	sTOK-LYR RQA-NAP G'OLT-ULOFT!!
+38991	sPasnar val'keriam usinar. Savrae ines amutan. Yam'toth remium il'tarat!
+38992	sKhari'd! Eske'te tannin!
+38993	sN'ath reth sh'yro eth d'rekkathnor!
+38994	sDedo ol'btoh!
+38995	sGal'h'rfikk harfrandid mud'gib!
+38996	sTa'gh fara'qha fel d'amar det!
 #is_dimorphic
 26713	f0
 26714	f0
@@ -104984,6 +105156,9 @@ public static partial class TypeOrder
 #no_low_power
 36412	f1
 36461	f1
+#no_scribe_boost
+38984	f0
+38990	f1
 #no_shot_counter
 33052	f0
 33853	f0
@@ -113147,6 +113322,9 @@ public static partial class TypeOrder
 1356	f0
 1366	f1
 1394	f1
+#req_keyword
+38984	f0
+38989	f1
 #required_bodytype
 5855	f1
 6230	n
@@ -117466,6 +117644,13 @@ public static partial class TypeOrder
 24308	snecromancy
 24309	sforbidden
 24310	stransmutation
+#scribe_damage
+38984	f0.1
+38990	f40.1
+#scribe_delay
+38984	f40
+38990	f500
+38996	f100
 #search_objects
 21542	f0
 #sechud_icon
@@ -120254,6 +120439,9 @@ public static partial class TypeOrder
 33032	y/obj/item/stamp/head/ce
 33033	y/obj/item/stamp/head/rd
 33034	y/obj/item/stamp/head/captain
+#started_creating
+38984	n
+38990	s/proc/started_narsie_summon
 #static_visibility_range
 21584	f16
 #status

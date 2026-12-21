@@ -97,15 +97,15 @@ public class InertMarkTests
     [Fact]
     public void HandPickedTypesFollowTheRule()
     {
-        // The cult's stun blood spell that defines no procs: inert while /datum/action/innate/cult/blood_spell's procs are not
-        // declared (the cult waits for its antagonist; the raw anomaly cores of this example went live with the anomaly refinery,
-        // the mass drivers with the ordnance lab, the departmental protolathe in gaps RD1, the syndicate bomb in the syndicate
-        // campaign G2, the air sensor in engineering package E5, the thermomachine in M7 slice 4, the firelock of M3's example in
-        // M4b slice 2).
-        Assert.Empty(Index.ProcsAt("/datum/action/innate/cult/blood_spell/stun"));
-        Assert.Contains(Index.ProcsAt("/datum/action/innate/cult/blood_spell"), p => p.Translated == "no");
-        AssertInert(typeof(datum_action_innate_cult_blood_spell), true);
-        AssertInert(typeof(datum_action_innate_cult_blood_spell_stun), true);
+        // The cult's library that defines no procs: inert while /obj/structure/destructible/cult/item_dispenser's procs are not
+        // declared (the cult's structures wait for their part; the raw anomaly cores of this example went live with the anomaly
+        // refinery, the mass drivers with the ordnance lab, the departmental protolathe in gaps RD1, the syndicate bomb in the
+        // syndicate campaign G2, the air sensor in engineering package E5, the thermomachine in M7 slice 4, the firelock of M3's
+        // example in M4b slice 2).
+        Assert.Empty(Index.ProcsAt("/obj/structure/destructible/cult/item_dispenser/archives/library"));
+        Assert.Contains(Index.ProcsAt("/obj/structure/destructible/cult/item_dispenser"), p => p.Translated == "no");
+        AssertInert(typeof(obj_structure_destructible_cult_item_dispenser), true);
+        AssertInert(typeof(obj_structure_destructible_cult_item_dispenser_archives), true);
         // M3 P3 declared every proc of /obj/machinery/door/airlock (translated or live-partial stubs): it and its procless
         // subtypes are live.
         Assert.Empty(Index.ProcsAt("/obj/machinery/door/airlock/public/glass/incinerator"));
