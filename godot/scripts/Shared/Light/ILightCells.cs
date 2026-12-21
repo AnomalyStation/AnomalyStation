@@ -18,6 +18,12 @@ public interface ILightCells
     /// <summary>tg's <c>IS_OPAQUE_TURF</c> (replicated as <c>CellFlags.Opaque</c>).</summary>
     bool IsOpaque(int x, int y, int z);
 
+    /// <summary>
+    /// Whether the cell's turf is a closed one (a wall), whose own faces stop the light. An opaque cell that is not one is opaque by a thing in it (plastic
+    /// flaps, a shut curtain, smoke), which <see cref="DoorCellLight"/> closes as it closes a door. The default takes every opaque cell for a wall.
+    /// </summary>
+    bool IsWallTurf(int x, int y, int z) => IsOpaque(x, y, z);
+
     /// <summary>The cell's area base light (<c>base_lighting_color</c> as 0xRRGGBB in the high bytes and <c>base_lighting_alpha</c> in the low byte, <see cref="Anomaly.Protocol.BaseLight"/>'s packing); 0 for none.</summary>
     uint BaseLight(int x, int y, int z);
 

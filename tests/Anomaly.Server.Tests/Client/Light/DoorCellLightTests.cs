@@ -53,6 +53,22 @@ public class DoorCellLightTests
         Assert.True(Red(grid, nx, ny) > before, "the lit face reads the room's corners");
     }
 
+    [Fact]
+    public void AnOpaqueThingInAWallsGapIsClosedAsADoorIs()
+    {
+        // MetaStation's MuleBot access: opaque plastic flaps at (5, 5) in a wall column x = 5 (walls north and south, rooms east and west); a lamp
+        // behind them shone into the corridor, the flaps' cell had no door block. Its plane runs north-south (face EAST), as a door's there would.
+        var cells = new ArrayCells(9, 9);
+        cells.Fill(5, 1, 5, 9, true);
+        cells.SetOpaqueThing(5, 5);
+        cells.SetOpaqueThing(2, 2); // smoke in the open: its neighbours say nothing, it closes north
+        var texels = new byte[10 * 10];
+        DoorCellLight.Fill(texels, cells, 1, (_, _, _) => 0);
+        Assert.Equal(DoorCellLight.SnapX * 127, texels[5 * 10 + 5]);
+        Assert.Equal(DoorCellLight.SnapY * 127, texels[2 * 10 + 2]);
+        Assert.Equal(0, texels[4 * 10 + 5]); // the wall beside it
+    }
+
     // The include's bilinear blend of the four corners around the point.
     private static float Red(LightGrid grid, float px, float py)
     {

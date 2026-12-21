@@ -1251,7 +1251,12 @@ public partial class LightLayer : Node3D
             else
                 HoldThings(lamp, false);
             if (_instant.Contains(id))
-                lamp.Fade = lamp.Target; // switched on: at once, as tg's light
+            {
+                // switched on: at once, as tg's light, and its shadow with it (FadeLamps passes a lamp already at its targets)
+                (lamp.Fade, lamp.Shadow) = (lamp.Target, lamp.ShadowTarget);
+                SetShadow(lamp.Light, lamp.Shadow > 0f);
+                lamp.Light.ShadowOpacity = lamp.Shadow;
+            }
         }
 
         // every shadow pass draws whole chunks of things, so only the shadows of the shadowed lamps nearest the camera hold them and the
@@ -1425,8 +1430,14 @@ public partial class LightLayer : Node3D
         {
             if (lamp.Fade == lamp.Target && lamp.Shadow == lamp.ShadowTarget)
                 continue;
+            // Half a shadow lets the light through the walls and shut doors it must not cross (a lamp behind a shut door lit it for a moment
+            // as the camera came near): a lamp fading in takes its shadow whole at once, one fading out keeps it until it is dark. Only a lamp
+            // already shown without one (the camera sees its tile) fades its shadow in or out.
+            if (lamp.ShadowTarget > lamp.Shadow && lamp.Fade < 1f)
+                lamp.Shadow = lamp.ShadowTarget;
+            else if (lamp.ShadowTarget > lamp.Shadow || lamp.Target > 0f)
+                lamp.Shadow = Mathf.MoveToward(lamp.Shadow, lamp.ShadowTarget, step);
             lamp.Fade = Mathf.MoveToward(lamp.Fade, lamp.Target, step);
-            lamp.Shadow = Mathf.MoveToward(lamp.Shadow, lamp.ShadowTarget, step);
             lamp.Light.LightEnergy = lamp.Fade * lamp.Energy;
             SetShadow(lamp.Light, lamp.Shadow > 0f);
             lamp.Light.ShadowOpacity = lamp.Shadow;

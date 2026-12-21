@@ -28,6 +28,17 @@ internal sealed class ArrayCells : ILightCells
 
     public bool IsSpaceTurf(int x, int y, int z) => _space[y * (MaxX + 1) + x];
 
+    public bool IsWallTurf(int x, int y, int z) => IsOpaque(x, y, z) && !_things.Contains((x, y));
+
+    private readonly HashSet<(int X, int Y)> _things = new();
+
+    /// <summary>Makes the cell opaque by a thing in it, not by a wall (<see cref="ILightCells.IsWallTurf"/>).</summary>
+    public void SetOpaqueThing(int x, int y)
+    {
+        SetOpaque(x, y, true);
+        _things.Add((x, y));
+    }
+
     public void SetOpaque(int x, int y, bool value) => _opaque[y * (MaxX + 1) + x] = value;
 
     public void SetBaseLight(int x, int y, uint value) => _baseLight[y * (MaxX + 1) + x] = value;

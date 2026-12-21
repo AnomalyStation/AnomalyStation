@@ -87,6 +87,15 @@ public sealed class ReplicaLightCells : ILightCells
     private bool IsVoid(string type)
         => type == null ? TurfStyle.Classify(type) == TurfKind.Void : _voidTypes.GetOrAdd(type, static t => TurfStyle.Classify(t) == TurfKind.Void);
 
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, bool> _closedTypes = new();
+
+    // a cell whose turf is not known is taken for a wall, as before opaque things were told apart
+    public bool IsWallTurf(int x, int y, int z)
+    {
+        string type = _world.TurfTypeAt(x, y, z);
+        return type == null || _closedTypes.GetOrAdd(type, static t => TurfStyle.Classify(t) == TurfKind.Closed);
+    }
+
     public bool IsSpaceTurf(int x, int y, int z)
     {
         string type = _world.TurfTypeAt(x, y, z);

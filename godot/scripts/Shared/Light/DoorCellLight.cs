@@ -7,7 +7,8 @@ namespace Anomaly.Client.Shared.Light;
 /// <summary>
 /// The light a point in a closed door's cell takes. tg's closed airlock is opaque: no light passes it, and each side of it is lit by the corners on that side.
 /// A wall's faces lie on its tile's edges and so read the corners of the side they face; a door's leaf stands in the middle of its tile, between the corners of
-/// both sides, and took half the light of the lit room behind it (its frame and the doorway's floor too). In an opaque cell with a door (its plane known), a
+/// both sides, and took half the light of the lit room behind it (its frame and the doorway's floor too). In an opaque cell with a door or another opaque
+/// thing (its plane known, <see cref="Face"/>), a
 /// point reads the two corners of the tile edge on its side of the door's plane: the coordinate across the plane is moved onto that edge. A transparent cell
 /// (an open or a glass door, light passes as in tg) and a wall are read as before.
 /// </summary>
@@ -37,7 +38,21 @@ public static class DoorCellLight
         for (int y = 1; y <= cells.MaxY; y++)
             for (int x = 1; x <= cells.MaxX; x++)
                 if (cells.IsOpaque(x, y, z))
-                    texels[y * w + x] = (byte)(Code(true, doorFace(x, y, z)) * 127);
+                    texels[y * w + x] = (byte)(Code(true, Face(cells, x, y, z, doorFace)) * 127);
+    }
+
+    /// <summary>
+    /// The plane of an opaque cell: its door's; none for a wall; for a cell opaque by a thing in it (plastic flaps in a wall's gap, a shut curtain,
+    /// smoke) the one a door there would take from its neighbours (<see cref="DoorAxis.Near"/>, NORTH when they do not say). Without it a lamp
+    /// behind such a cell shone through it: its picture casts next to no shadow, and the lamp is drawn whenever it is among the shadowed ones.
+    /// </summary>
+    public static byte Face(ILightCells cells, int x, int y, int z, Func<int, int, int, byte> doorFace)
+    {
+        byte face = doorFace(x, y, z);
+        if (face != 0 || cells.IsWallTurf(x, y, z))
+            return face;
+        face = DoorAxis.Near(x, y, z, (cx, cy, cz) => cells.IsOpaque(cx, cy, cz) ? CellClass.Blocking : CellClass.Open);
+        return face != 0 ? face : ByondDirConst.North;
     }
 
     /// <summary>
