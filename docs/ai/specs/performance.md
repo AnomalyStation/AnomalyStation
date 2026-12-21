@@ -312,3 +312,33 @@ Left, the next candidates: the entity spawns (`entities/AddPending`: the nodes a
 prepared on workers), the network's decode (`GameClient.Poll` decodes on the main thread, about 2 ms in the slow frames), a looping
 sound's seamless copy (`SoundLibrary.SeamlessCopy`, up to about 20 ms once per looped sound) and the rest of a level's first light fill
 (its loop over the cells).
+
+## 7. Lamp shadows drawn again every frame: the shadow atlas (2026-12-21)
+
+Asked for more lamps in view and a longer light distance at the same frame rate, the first step was to see what a lamp's shadow costs
+once it is drawn. Godot keeps a positional light's shadow in the atlas until the light or a shadow caster it lights changes, so a
+shadow that holds only walls should cost no shadow pass at all. It did not: on the offline MetaStation (`--fake-server --fake-map
+--view=80,146,1.6,0,0`, medbay, fixed camera, no bots, the sun's shadow off, RTX 4080 SUPER, 1600x900) eight wall-only lamp shadows
+drew 139 shadow draw calls and 1.25 million triangles in every frame.
+
+- **Found** with a probe that left one lamp's shadow on at a time: each lamp alone was kept (0 shadow draw calls in a typical frame),
+  the first six together too, and from the seventh on one more lamp was drawn again every frame. Six omni lamps are what the three
+  quadrants of 1024 px slots of medium's atlas (4, 4, 4, 16) held; the seventh went into the 512 px quadrant.
+- **The cause** (Godot 4.7, `LightStorage::shadow_atlas_update_light`): a light whose quadrant's slot size is not the one that fits it
+  on screen asks to move every frame (after the first 500 ms); when no slot of that size is free the function returns before it stores
+  the light's new version in its slot, so after the light is changed once (a caster moved, a door, a mask) its slot's version never
+  matches again and its shadow is drawn every frame until it moves. With quadrants of different slot sizes some lamp is always in
+  the wrong one (a near lamp when the big slots are full, a lamp walked away from when the small ones are).
+- **The fix** (`ShadowAtlasPlan`): every quadrant is cut the same, so every slot is the size Godot wants and no light asks to move.
+  Medium and high have 64 slots of 512 px (the nearest lamps had 1024 px), max 256 of 512 px. Indoor shots at medium with the old
+  and the new layout show no difference to the eye (mean difference 3 of 255, the film grain's).
+- **Measured** (the same view with 8 bots, each pair run one after the other; the machine was in use, so pairs are comparable, not
+  the rows): medium 64.9 -> 77.0 FPS (p50 12.7 -> 10.6 ms, triangles 5.2 -> 2.5 million, the count with no lamp shadows at all), high
+  56.4 -> 79.2 FPS (p50 14.7 -> 9.8 ms, draw calls 4,573 -> 1,221, triangles 17.5 -> 3.0 million). Max did not gain (57 -> 53 FPS,
+  inside the noise): its frame is the sun's shadow holding the things and the screen-space effects.
+- **The probe's summary** now has `shadow_draws_p50`: the shadow pass's draw calls of a typical frame, the sun's alone (0 where it is
+  off) while the lamps' shadows are kept.
+- **Also read in Godot's source** (`RendererSceneCull`), for the next steps: a shadow caster that moves or changes makes every light
+  it is paired with draw its shadow again, whatever the light's shadow caster mask (the mask is applied only when the shadow is drawn);
+  pairing follows the light's cull mask. So a moving thing that can cast a shadow costs a redraw of every lamp that lights it, also of
+  the lamps whose shadows hold the walls alone; only an instance with shadow casting off, or outside the light's cull mask, does not.

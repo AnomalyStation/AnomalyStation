@@ -168,9 +168,11 @@ public sealed record GraphicsSetting(string Id, string Title, (string Label, int
 /// <summary>
 /// The positional shadow atlas for a count of shadowed lamps (D168, D288): <see cref="Size"/> pixels square, each of its four quadrants split
 /// into 4, 16, 64 or 256 slots (<see cref="Quadrants"/>, Godot's <c>Viewport.PositionalShadowAtlasQuadrantSubdiv</c>). Godot puts an omni
-/// light's shadow in two slots of one quadrant (its two halves) and a spot's in one, a light big on screen in a big slot, a small one in a
-/// small slot or else a bigger one; a light with no free slot has no shadow. So the atlas holds two slots a lamp and one for the camera's own
-/// flashlight spot, the last quadrants cut finer in turn until they do, and the nearest lamps keep the biggest slots.
+/// light's shadow in two slots of one quadrant (its two halves) and a spot's in one; a light with no free slot has no shadow. So the atlas
+/// holds two slots a lamp and one for the camera's own flashlight spot. Every quadrant is cut the same: with quadrants of different slot
+/// sizes Godot wants each light in the size that fits it on screen, and a light left in another size (its own is full) has its shadow drawn
+/// again every frame once anything has changed it (<c>LightStorage::shadow_atlas_update_light</c> does not store the new version on that
+/// path), which cost more than every other part of the lamps' light.
 /// </summary>
 public sealed record ShadowAtlasPlan(int Size, int[] Quadrants)
 {
@@ -187,10 +189,10 @@ public sealed record ShadowAtlasPlan(int Size, int[] Quadrants)
     public static ShadowAtlasPlan For(int shadowedLights, int size)
     {
         int need = 2 * Math.Max(0, shadowedLights) + 1;
-        var quadrants = new[] { 4, 4, 4, 4 };
-        for (int i = 3; quadrants.Sum() < need && quadrants[0] < 256; i = i == 0 ? 3 : i - 1)
-            quadrants[i] *= 4;
-        return new ShadowAtlasPlan(size, quadrants);
+        int each = 4; // a quadrant of one slot would hold no omni lamp
+        while (4 * each < need && each < 256)
+            each *= 4;
+        return new ShadowAtlasPlan(size, new[] { each, each, each, each });
     }
 }
 

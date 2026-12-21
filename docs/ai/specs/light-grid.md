@@ -154,12 +154,13 @@ to a starlit cell gets a full `power * colour` per source, and the sum is normal
   chosen fades out over 0.35 s before it is released (so a light never pops: a new one fades in over the same time).
 - **The positional shadow atlas** (`ShadowAtlasPlan.For(n)`, set by `Quality.Apply`): Godot's Forward+ atlas is one square split
   into four quadrants, each cut into 1, 4, 16, 64 or 256 slots (`positional_shadow_atlas_quad_N`); a spot's shadow takes one slot
-  and an omni light's two of one quadrant (its two halves, cube or dual paraboloid), a light big on screen takes a big slot and a
-  small one a small slot or else a bigger one, and a light with no free slot has no shadow. So the atlas holds `2n + 1` (the +1
-  is the camera's own flashlight spot, which casts a shadow outside the budget): the quadrants start at 4 slots and the last
-  ones are cut 4 times finer in turn until they hold it, so the nearest lamps keep the biggest slots: low (4, 2048) 4, 4, 4, 4
-  (16 of 512 px), medium (8, 4096) 4, 4, 4, 16 (12 of 1024 and 16 of 512), high (16, 4096) 4, 4, 16, 16, max (32, 8192) 16, 16,
-  16, 64 (48 of 1024 and 64 of 512). Until D288's play test the plan counted one slot a lamp, so on medium and max the lamps
+  and an omni light's two of one quadrant (its two halves, cube or dual paraboloid), and a light with no free slot has no shadow.
+  So the atlas holds `2n + 1` (the +1 is the camera's own flashlight spot, which casts a shadow outside the budget), and every
+  quadrant is cut the same, 4 times finer until the four hold it: low (4, 2048) 4 slots a quadrant (16 of 512 px), medium
+  (8, 4096) and high (16, 4096) 16 (64 of 512 px), max (32, 8192) 64 (256 of 512 px). Until 2026-12-21 only the last quadrants
+  were cut finer, so the nearest lamps had 1024 px slots; but with quadrants of different slot sizes Godot wants each light in
+  the size that fits it on screen, and a light left in another size (its own full) had its shadow drawn again every frame once
+  anything had changed it (`docs/ai/specs/performance.md` section 7). Until D288's play test the plan counted one slot a lamp, so on medium and max the lamps
   filled the atlas and the flashlight had no shadow (the debug draw of the atlas showed it). The atlas is 16-bit depth (Godot's
   default), so 4096 is 32 MB and 8192 128 MB.
   **Measured** (D168, M1 Pro, Metal, Forward+, 1920x1080 windowed, vsync off, fake feed with 20 bots, high preset, `--bench=20 --bench-at=80,146` (medbay, 10 lamps in view), two runs each on a loaded machine, load average 11 to 13, so the runs differ by up to 25 per cent): 0 shadowed lights 146 and 135 FPS (7.1 ms a frame on average), 4 lights 119 and 137 (7.8 ms), 10 lights 104 and 136 (8.3 ms), a budget of 16 (10 lamps in line of sight, so also 10 shadows) 95 and 111 (9.8 ms). The 1% low (p99) is 88 and 73 FPS at 0, 82 and 49 at 4, 76 and 44 at 10. So ten shadows cost about 0.5 ms a frame over four and 1.2 ms over none here, inside the noise of the runs; the draw calls (about 870) and primitives (890k) are the same in every run.

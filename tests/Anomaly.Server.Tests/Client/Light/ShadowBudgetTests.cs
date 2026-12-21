@@ -55,14 +55,19 @@ public class ShadowBudgetTests
         Assert.Equal(new[] { 4, 4, 4, 4 }, ShadowAtlasPlan.For(0, 2048).Quadrants);
         Assert.Equal(new[] { 4, 4, 4, 4 }, ShadowAtlasPlan.For(-5, 2048).Quadrants);
         Assert.Equal(new[] { 4, 4, 4, 4 }, ShadowAtlasPlan.For(4, 2048).Quadrants); // low: 8 + 1 of 16
-        // medium: 8 lamps and the spot are 17, more than 16: one quadrant cut finer, 12 slots of 1024 px stay
+        // medium: 8 lamps and the spot are 17, more than 16: every quadrant cut finer
         ShadowAtlasPlan medium = ShadowAtlasPlan.For(8, 4096);
-        Assert.Equal(new[] { 4, 4, 4, 16 }, medium.Quadrants);
-        Assert.Equal((1024, 512), (medium.SlotPixels, medium.SmallestSlotPixels));
-        Assert.Equal(new[] { 16, 16, 16, 64 }, ShadowAtlasPlan.For(32, 8192).Quadrants); // max: 65 of 112
-        Assert.Equal(1024, ShadowAtlasPlan.For(32, 8192).SlotPixels);
+        Assert.Equal(new[] { 16, 16, 16, 16 }, medium.Quadrants);
+        Assert.Equal((512, 512), (medium.SlotPixels, medium.SmallestSlotPixels));
+        Assert.Equal(new[] { 64, 64, 64, 64 }, ShadowAtlasPlan.For(32, 8192).Quadrants); // max: 65 of 256
+        Assert.Equal(512, ShadowAtlasPlan.For(32, 8192).SlotPixels);
         for (int n = 1; n <= 63; n++)
-            Assert.True(ShadowAtlasPlan.For(n, 4096).Slots >= ShadowAtlasPlan.For(n - 1, 4096).Slots);
+        {
+            ShadowAtlasPlan plan = ShadowAtlasPlan.For(n, 4096);
+            Assert.True(plan.Slots >= ShadowAtlasPlan.For(n - 1, 4096).Slots);
+            // quadrants of different slot sizes make Godot draw a lamp's shadow again every frame (ShadowAtlasPlan)
+            Assert.Single(plan.Quadrants.Distinct());
+        }
     }
 
     [Fact]

@@ -226,7 +226,11 @@ public static class FrameProbe
         FrameGpuMs.Add((float)RenderingServer.ViewportGetMeasuredRenderTimeGpu(viewport));
         FrameRenderCpuMs.Add((float)(RenderingServer.ViewportGetMeasuredRenderTimeCpu(viewport) + RenderingServer.GetFrameSetupTimeCpu()));
         FramePrimitives.Add((long)Performance.GetMonitor(Performance.Monitor.RenderTotalPrimitivesInFrame));
+        // the sun's shadow alone in a typical frame (0 where it is off) while the lamps' shadows are kept: a lamp's shadow drawn again every frame shows here
+        FrameShadowDraws.Add((int)RenderingServer.ViewportGetRenderInfo(viewport, RenderingServer.ViewportRenderInfoType.Shadow, RenderingServer.ViewportRenderInfo.DrawCallsInFrame));
     }
+
+    private static readonly List<int> FrameShadowDraws = new();
 
     private static bool _measuring;
     private static readonly List<float> FrameGpuMs = new(), FrameRenderCpuMs = new();
@@ -251,6 +255,7 @@ public static class FrameProbe
         FrameGpuMs.Clear();
         FrameRenderCpuMs.Clear();
         FramePrimitives.Clear();
+        FrameShadowDraws.Clear();
         RunSections.Clear();
         _frame = 0;
     }
@@ -284,7 +289,7 @@ public static class FrameProbe
         string sections = string.Join(" ", RunSections.Where(kv => !kv.Key.Contains(' ')).OrderByDescending(kv => kv.Value).Take(14)
             .Select(kv => string.Create(c, $"{kv.Key}={kv.Value / ms.Count:0.00}")));
         return string.Create(c,
-            $"frames={ms.Count} seconds={seconds:0.0} avg_fps={ms.Count / seconds:0.0} p50_ms={At(0.5):0.0} p95_ms={At(0.95):0.0} p99_ms={At(0.99):0.0} max_ms={ms[^1]:0.0} over33={Over(33)} over50={Over(50)} over100={Over(100)} draws_p50={draws[draws.Count / 2]} draws_max={draws[^1]} gpu_p50_ms={Median(FrameGpuMs):0.00} render_cpu_p50_ms={Median(FrameRenderCpuMs):0.00} primitives_p50={Median(FramePrimitives)} first60_max_ms={first:0.0} {Memory()} | per frame: {sections} | {Allocated()}");
+            $"frames={ms.Count} seconds={seconds:0.0} avg_fps={ms.Count / seconds:0.0} p50_ms={At(0.5):0.0} p95_ms={At(0.95):0.0} p99_ms={At(0.99):0.0} max_ms={ms[^1]:0.0} over33={Over(33)} over50={Over(50)} over100={Over(100)} draws_p50={draws[draws.Count / 2]} draws_max={draws[^1]} gpu_p50_ms={Median(FrameGpuMs):0.00} render_cpu_p50_ms={Median(FrameRenderCpuMs):0.00} primitives_p50={Median(FramePrimitives)} shadow_draws_p50={Median(FrameShadowDraws)} first60_max_ms={first:0.0} {Memory()} | per frame: {sections} | {Allocated()}");
     }
 
     // MB allocated since the world was shown: by the whole process, by the main thread, and by the sections that allocated most.
