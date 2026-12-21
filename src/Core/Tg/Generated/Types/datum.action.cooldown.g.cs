@@ -4173,9 +4173,9 @@ public partial class datum_action_cooldown_spell_pointed_projectile_pyro : datum
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/furious_steel.dm:2
-[DmPath("/datum/action/cooldown/spell/pointed/projectile/furious_steel"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_pointed_projectile_furious_steel : datum_action_cooldown_spell_pointed_projectile
+// tg: code/modules/antagonists/heretic/magic/furious_steel.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/pointed/projectile/furious_steel")]
+public partial class datum_action_cooldown_spell_pointed_projectile_furious_steel
 {
     public Type projectile_effect = typeof(obj_effect_floating_blade); // tg: code/modules/antagonists/heretic/magic/furious_steel.dm:26
     public datum_status_effect_protective_blades blade_effect; // tg: code/modules/antagonists/heretic/magic/furious_steel.dm:28
@@ -4204,7 +4204,7 @@ public partial class datum_action_cooldown_spell_pointed_projectile_furious_stee
 }
 
 // tg: code/modules/antagonists/heretic/magic/furious_steel.dm:144
-[DmPath("/datum/action/cooldown/spell/pointed/projectile/furious_steel/solo"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/spell/pointed/projectile/furious_steel/solo"), DmGeneratedOnly]
 public partial class datum_action_cooldown_spell_pointed_projectile_furious_steel_solo : datum_action_cooldown_spell_pointed_projectile_furious_steel
 {
     // tg: code/modules/antagonists/heretic/magic/furious_steel.dm:144
@@ -4219,7 +4219,7 @@ public partial class datum_action_cooldown_spell_pointed_projectile_furious_stee
 }
 
 // tg: code/modules/antagonists/heretic/magic/furious_steel.dm:151
-[DmPath("/datum/action/cooldown/spell/pointed/projectile/furious_steel/haunted"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/spell/pointed/projectile/furious_steel/haunted"), DmGeneratedOnly]
 public partial class datum_action_cooldown_spell_pointed_projectile_furious_steel_haunted : datum_action_cooldown_spell_pointed_projectile_furious_steel
 {
     // tg: code/modules/antagonists/heretic/magic/furious_steel.dm:151
@@ -7254,9 +7254,9 @@ public partial class datum_action_cooldown_spell_charged_psychic_booster
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/realignment.dm:3
-[DmPath("/datum/action/cooldown/spell/realignment"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_realignment : datum_action_cooldown_spell
+// tg: code/modules/antagonists/heretic/magic/realignment.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/realignment")]
+public partial class datum_action_cooldown_spell_realignment
 {
     // tg: code/modules/antagonists/heretic/magic/realignment.dm:3
     public datum_action_cooldown_spell_realignment()
@@ -7364,9 +7364,9 @@ public partial class datum_action_cooldown_spell_shadow_cloak
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/wolves_among_sheep.dm:7
-[DmPath("/datum/action/cooldown/spell/wolves_among_sheep"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_wolves_among_sheep : datum_action_cooldown_spell
+// tg: code/modules/antagonists/heretic/magic/wolves_among_sheep.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/wolves_among_sheep")]
+public partial class datum_action_cooldown_spell_wolves_among_sheep
 {
     public float? max_range = 9; // tg: code/modules/antagonists/heretic/magic/wolves_among_sheep.dm:23
     public float greatest_dist = 0; // tg: code/modules/antagonists/heretic/magic/wolves_among_sheep.dm:25

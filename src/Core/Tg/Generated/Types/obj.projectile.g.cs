@@ -4759,9 +4759,9 @@ public partial class obj_projectile_magic_bloodchill
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/furious_steel.dm:101
-[DmPath("/obj/projectile/floating_blade"), DmGeneratedOnly, DmInert]
-public partial class obj_projectile_floating_blade : obj_projectile
+// tg: code/modules/antagonists/heretic/magic/furious_steel.dm:101 (the var block of a hand-written class)
+[DmPath("/obj/projectile/floating_blade")]
+public partial class obj_projectile_floating_blade
 {
     public string outline_color = "#f8f8ff"; // tg: code/modules/antagonists/heretic/magic/furious_steel.dm:111
 
@@ -4781,7 +4781,7 @@ public partial class obj_projectile_floating_blade : obj_projectile
 }
 
 // tg: code/modules/antagonists/heretic/magic/furious_steel.dm:136
-[DmPath("/obj/projectile/floating_blade/haunted"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/projectile/floating_blade/haunted"), DmGeneratedOnly]
 public partial class obj_projectile_floating_blade_haunted : obj_projectile_floating_blade
 {
     // tg: code/modules/antagonists/heretic/magic/furious_steel.dm:136

@@ -356,9 +356,9 @@ public partial class datum_status_effect_watery_tile_wetness
     }
 }
 
-// tg: code/datums/proximity_monitor/fields/heretic_arena.dm:198
-[DmPath("/datum/status_effect/arena_tracker"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_arena_tracker : datum_status_effect
+// tg: code/datums/proximity_monitor/fields/heretic_arena.dm:198 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/arena_tracker")]
+public partial class datum_status_effect_arena_tracker
 {
     public float crit_count = 0; // tg: code/datums/proximity_monitor/fields/heretic_arena.dm:204
     public datum_weakref last_attacker; // tg: code/datums/proximity_monitor/fields/heretic_arena.dm:206
@@ -3933,9 +3933,9 @@ public partial class datum_status_effect_fire_blasted
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/realignment.dm:51
-[DmPath("/datum/status_effect/realignment"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_realignment : datum_status_effect
+// tg: code/modules/antagonists/heretic/magic/realignment.dm:51 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/realignment")]
+public partial class datum_status_effect_realignment
 {
     public DmList realignment_traits; // tg: code/modules/antagonists/heretic/magic/realignment.dm:58
 
@@ -4051,9 +4051,9 @@ public partial class datum_status_effect_marshal
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:149
-[DmPath("/datum/status_effect/protective_blades"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_protective_blades : datum_status_effect
+// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:149 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/protective_blades")]
+public partial class datum_status_effect_protective_blades
 {
     public float max_num_blades = 4; // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:154
     public float blade_orbit_radius = 20; // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:156
@@ -4079,9 +4079,9 @@ public partial class datum_status_effect_protective_blades : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:265
-[DmPath("/datum/status_effect/protective_blades/recharging"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_protective_blades_recharging : datum_status_effect_protective_blades
+// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:265 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/protective_blades/recharging")]
+public partial class datum_status_effect_protective_blades_recharging
 {
     public float blade_recharge_time = 600; // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:267
 
@@ -4433,9 +4433,9 @@ public partial class datum_status_effect_heretic_passive_ash
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:140
-[DmPath("/datum/status_effect/heretic_passive/blade"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_heretic_passive_blade : datum_status_effect_heretic_passive
+// tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:140 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/heretic_passive/blade")]
+public partial class datum_status_effect_heretic_passive_blade
 {
     public float base_cooldown = 200; // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:150
     public float cooldown_reduction = 50; // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:152
@@ -4656,9 +4656,9 @@ public partial class datum_status_effect_eldritch_void
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:119
-[DmPath("/datum/status_effect/eldritch/blade"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_eldritch_blade : datum_status_effect_eldritch
+// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:119 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/eldritch/blade")]
+public partial class datum_status_effect_eldritch_blade
 {
     public area locked_to; // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:121
 

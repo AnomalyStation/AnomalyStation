@@ -19974,9 +19974,9 @@ public partial class datum_proximity_monitor_advanced_gravity_warns_on_entrance
 [DmPath("/datum/proximity_monitor/advanced/gravity/subtle_effect")]
 public partial class datum_proximity_monitor_advanced_gravity_subtle_effect { }
 
-// tg: code/datums/proximity_monitor/fields/heretic_arena.dm:29
-[DmPath("/datum/proximity_monitor/advanced/heretic_arena"), DmGeneratedOnly, DmInert]
-public partial class datum_proximity_monitor_advanced_heretic_arena : datum_proximity_monitor_advanced
+// tg: code/datums/proximity_monitor/fields/heretic_arena.dm:29 (the var block of a hand-written class)
+[DmPath("/datum/proximity_monitor/advanced/heretic_arena")]
+public partial class datum_proximity_monitor_advanced_heretic_arena
 {
     public object arena_caster; // tg: code/datums/proximity_monitor/fields/heretic_arena.dm:29
     public DmList contained_mobs; // tg: code/datums/proximity_monitor/fields/heretic_arena.dm:31

@@ -1,7 +1,7 @@
 // Translated from tgstation (snapshot 1d99bd7f): code/modules/antagonists/heretic/status_effects/buffs.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 // The mawed crucible's three brews (buffs.dm:1-142) and Wave of Desperation's last resort (buffs.dm:365-383). The protective
-// blades, the caretaker's refuge and the moon's hiding wait for their paths. 
+// blades (buffs.dm:144-270) are here too; the caretaker's refuge and the moon's hiding wait for their paths. 
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -185,5 +185,138 @@ public partial class datum_status_effect_heretic_lastresort : datum_status_effec
     {
         REMOVE_TRAIT(owner, TRAIT_IGNORESLOWDOWN, TRAIT_STATUS_EFFECT(id));
         return DmTask<object>.FromResult(null);
+    }
+}
+
+// BLADES
+
+/// Summons multiple foating knives around the owner.
+/// Each knife will block an attack straight up.
+// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:148
+public partial class datum_status_effect_protective_blades : datum_status_effect
+{
+    // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:166
+    [DmParams("new_owner", "new_duration", "max_num_blades", "blade_orbit_radius", "time_between_initial_blades", "blade_type")]
+    public override async DmTask<object> on_creation(mob_living new_owner = null, params object[] __extra)
+    {
+        duration = Dm.arg(__extra, 0) is { } d ? Dm.num(d) : STATUS_EFFECT_PERMANENT;
+        max_num_blades = Dm.arg(__extra, 1) is { } n ? Dm.num(n) : 4;
+        blade_orbit_radius = Dm.arg(__extra, 2) is { } r ? Dm.num(r) : 20;
+        time_between_initial_blades = Dm.arg(__extra, 3) is { } t ? Dm.num(t) : 0.25f * SECONDS;
+        blade_type = Dm.arg(__extra, 4) as Type ?? typeof(obj_effect_floating_blade);
+        return await base.on_creation(new_owner, __extra);
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:182
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        RegisterSignal(owner, COMSIG_LIVING_CHECK_BLOCK, nameof(on_shield_reaction));
+        for (int blade_num = 1; blade_num <= max_num_blades; blade_num++)
+        {
+            float time_until_created = (blade_num - 1) * time_between_initial_blades;
+            if (time_until_created <= 0)
+                await create_blade();
+            else
+                _addtimer(Dm.@new<datum_callback>(this, nameof(create_blade)), time_until_created, file: "code/modules/antagonists/heretic/status_effects/buffs.dm", line: 189);
+        }
+
+        return TRUE;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:193
+    public override async DmTask<object> on_remove()
+    {
+        UnregisterSignal(owner, COMSIG_LIVING_CHECK_BLOCK);
+        QDEL_LIST(blades);
+
+        return await base.on_remove();
+    }
+
+    /// Creates a floating blade, adds it to our blade list, and makes it orbit our owner.
+    // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:200
+    public virtual async DmTask create_blade()
+    {
+        if (QDELETED(this) || QDELETED(owner))
+            return;
+
+        var blade = Dm.@new(blade_type, get_turf(owner)) as obj_effect_floating_blade;
+        Dm.append(blades, blade);
+        await blade.orbit(owner, blade_orbit_radius);
+        RegisterSignal(blade, COMSIG_QDELETING, nameof(remove_blade));
+        playsound(get_turf(owner), "sound/items/unsheath.ogg", 33, TRUE);
+    }
+
+    /// Signal proc for [COMSIG_LIVING_CHECK_BLOCK].
+    /// If we have a blade in our list, consume it and block the incoming attack (shield it)
+    // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:212
+    [SignalHandler]
+    public virtual object on_shield_reaction(mob_living_carbon_human source = null, atom_movable hitby = null, object damage = null, object attack_text = null, object attack_type = null, object armour_penetration = null, object damage_type = null)
+    {
+        attack_text ??= "the attack";
+        if (Dm.length(blades) == 0)
+            return null;
+
+        if (HAS_TRAIT(source, TRAIT_BEING_BLADE_SHIELDED))
+            return null;
+
+        this.SEND_SIGNAL(COMSIG_BLADE_BARRIER_TRIGGERED, Dm.list(this));
+        source.SEND_SIGNAL(COMSIG_MOB_BLADE_BARRIER_TRIGGERED, Dm.list(source, this));
+        ADD_TRAIT(source, TRAIT_BEING_BLADE_SHIELDED, TRAIT_STATUS_EFFECT(id));
+        _addtimer(TRAIT_CALLBACK_REMOVE(source, TRAIT_BEING_BLADE_SHIELDED, TRAIT_STATUS_EFFECT(id)), 0.1f * SECONDS, file: "code/modules/antagonists/heretic/status_effects/buffs.dm", line: 235);
+
+        var to_remove = blades[1] as obj_effect_floating_blade;
+
+        playsound(get_turf(source), "sound/items/weapons/parry.ogg", 100, TRUE);
+        source.visible_message(
+            span_warning(I18n.T("[] orbiting [] snaps in front of [], blocking it before vanishing!", to_remove, source, attack_text)),
+            span_warning(I18n.T("[] orbiting you snaps in front of [], blocking it before vanishing!", to_remove, attack_text)),
+            span_hear(I18n.T("You hear a clink.")));
+
+        qdel(to_remove);
+
+        return SUCCESSFUL_BLOCK;
+    }
+
+    /// Remove deleted blades from our blades list properly.
+    // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:248
+    [SignalHandler]
+    public virtual object remove_blade(obj_effect_floating_blade to_remove = null, object force = null)
+    {
+        if (LAZYFIND(blades, to_remove) == null)
+            throw new System.InvalidOperationException(Dm.text("[] called remove_blade() with a blade that was not in its blades list.", type));
+
+        Waiting.NoSleep(to_remove.stop_orbit(owner.orbiters));
+        Dm.remove(blades, to_remove);
+
+        if (Dm.length(blades) == 0 && !QDELETED(this) && Dm.truthy(delete_on_blades_gone))
+            qdel(this);
+
+        return TRUE;
+    }
+}
+
+/// A subtype that doesn't self-delete / disappear when all blades are gone
+/// It instead regenerates over time back to the max after blades are consumed
+// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:264
+public partial class datum_status_effect_protective_blades_recharging : datum_status_effect_protective_blades
+{
+    // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:269
+    [DmParams("new_owner", "new_duration", "max_num_blades", "blade_orbit_radius", "time_between_initial_blades", "blade_type", "blade_recharge_time")]
+    public override async DmTask<object> on_creation(mob_living new_owner = null, params object[] __extra)
+    {
+        blade_recharge_time = Dm.arg(__extra, 5) is { } t ? Dm.num(t) : 1 * MINUTES;
+        // the recharging default blade type is the projectile, as in tg; the callers pass the effect they want
+        return await base.on_creation(new_owner, __extra);
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:281
+    public override object remove_blade(obj_effect_floating_blade to_remove = null, object force = null)
+    {
+        object dot = base.remove_blade(to_remove, force);
+        if (!Dm.truthy(dot))
+            return dot;
+
+        _addtimer(Dm.@new<datum_callback>(this, nameof(create_blade)), blade_recharge_time, file: "code/modules/antagonists/heretic/status_effects/buffs.dm", line: 285);
+        return dot;
     }
 }

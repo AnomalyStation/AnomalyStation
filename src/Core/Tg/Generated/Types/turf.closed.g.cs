@@ -1100,9 +1100,9 @@ public partial class turf_closed_wall_tomb : turf_closed_wall
     }
 }
 
-// tg: code/datums/proximity_monitor/fields/heretic_arena.dm:130
-[DmPath("/turf/closed/indestructible/heretic_wall"), DmGeneratedOnly, DmInert]
-public partial class turf_closed_indestructible_heretic_wall : turf_closed_indestructible
+// tg: code/datums/proximity_monitor/fields/heretic_arena.dm:130 (the var block of a hand-written class)
+[DmPath("/turf/closed/indestructible/heretic_wall")]
+public partial class turf_closed_indestructible_heretic_wall
 {
     // tg: code/datums/proximity_monitor/fields/heretic_arena.dm:130
     public turf_closed_indestructible_heretic_wall()

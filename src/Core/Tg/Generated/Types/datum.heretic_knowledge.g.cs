@@ -223,9 +223,9 @@ public partial class datum_heretic_knowledge_spell_realignment : datum_heretic_k
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:194
-[DmPath("/datum/heretic_knowledge/spell/wolves_among_sheep"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_spell_wolves_among_sheep : datum_heretic_knowledge_spell
+// tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:194 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/spell/wolves_among_sheep")]
+public partial class datum_heretic_knowledge_spell_wolves_among_sheep
 {
     // tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:194
     public datum_heretic_knowledge_spell_wolves_among_sheep()
@@ -243,9 +243,9 @@ public partial class datum_heretic_knowledge_spell_wolves_among_sheep : datum_he
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:326
-[DmPath("/datum/heretic_knowledge/spell/furious_steel"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_spell_furious_steel : datum_heretic_knowledge_spell
+// tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:326 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/spell/furious_steel")]
+public partial class datum_heretic_knowledge_spell_furious_steel
 {
     // tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:326
     public datum_heretic_knowledge_spell_furious_steel()
@@ -740,9 +740,9 @@ public partial class datum_heretic_knowledge_limited_amount_starting_base_ash
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:54
-[DmPath("/datum/heretic_knowledge/limited_amount/starting/base_blade"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_limited_amount_starting_base_blade : datum_heretic_knowledge_limited_amount_starting
+// tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:54 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/limited_amount/starting/base_blade")]
+public partial class datum_heretic_knowledge_limited_amount_starting_base_blade
 {
     // tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:54
     public datum_heretic_knowledge_limited_amount_starting_base_blade()
@@ -1029,9 +1029,9 @@ public partial class datum_heretic_knowledge_blade_upgrade_ash
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:231
-[DmPath("/datum/heretic_knowledge/blade_upgrade/blade"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_blade_upgrade_blade : datum_heretic_knowledge_blade_upgrade
+// tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:231 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/blade_upgrade/blade")]
+public partial class datum_heretic_knowledge_blade_upgrade_blade
 {
     public float offand_force_decrement = 0; // tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:241
     public float last_weapon_force = -1; // tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:243
@@ -1377,9 +1377,9 @@ public partial class datum_heretic_knowledge_ultimate_ash_final
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:358
-[DmPath("/datum/heretic_knowledge/ultimate/blade_final"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_ultimate_blade_final : datum_heretic_knowledge_ultimate
+// tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:358 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/ultimate/blade_final")]
+public partial class datum_heretic_knowledge_ultimate_blade_final
 {
     // tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:358
     public datum_heretic_knowledge_ultimate_blade_final()
@@ -1746,9 +1746,9 @@ public partial class datum_heretic_knowledge_nightwatchers_lantern
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:113
-[DmPath("/datum/heretic_knowledge/duel_stance"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_duel_stance : datum_heretic_knowledge
+// tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:113 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/duel_stance")]
+public partial class datum_heretic_knowledge_duel_stance
 {
     public float in_duelist_stance = 0; // tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:125
 

@@ -657,3 +657,132 @@ public partial class obj_item_clothing_suit_hooded_cultrobes_eldritch_flesh : ob
         }
     }
 }
+
+// Blade
+// Is shock-proof and gives you baton resistance
+// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:214
+public partial class obj_item_clothing_suit_hooded_cultrobes_eldritch_blade : obj_item_clothing_suit_hooded_cultrobes_eldritch
+{
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:225
+    public override void on_robes_gained(mob_living user = null)
+    {
+        base.on_robes_gained(user);
+        user.add_traits(Dm.list(TRAIT_SHOCKIMMUNE, TRAIT_BATON_RESISTANCE), REF(this));
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:229
+    public override void on_robes_lost(mob_living user = null)
+    {
+        base.on_robes_lost(user);
+        user.remove_traits(Dm.list(TRAIT_SHOCKIMMUNE, TRAIT_BATON_RESISTANCE), REF(this));
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:235
+    public override void robes_side_effect(mob_living user = null)
+    {
+        Waiting.NoSleep(start_throwing_blades(user));
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:238
+    public virtual DmTask start_throwing_blades(mob_living target = null)
+    {
+        if (Dm.truthy(murdering_with_blades))
+            return DmTask.CompletedTask;
+        murdering_with_blades = TRUE;
+
+        float delay = 2 * SECONDS;
+        int knives = 100;
+        for (int knife = 1; knife <= knives; knife++)
+        {
+            if (!should_keep_cutting(target))
+                break;
+            _addtimer(Dm.@new<datum_callback>(this, nameof(cut_em_good), target), delay * knife, file: "code/modules/antagonists/heretic/items/heretic_armor.dm", line: 247);
+            delay = max(0.5f * SECONDS, delay - 0.1f * SECONDS);
+        }
+
+        murdering_with_blades = FALSE;
+        return DmTask.CompletedTask;
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:253
+    public virtual bool should_keep_cutting(mob_living target = null)
+    {
+        if (Dm.eq(target.stat, DEAD) || !is_equipped(target))
+            return false;
+        return true;
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:258
+    public virtual void cut_em_good(mob_living target = null)
+    {
+        if (!should_keep_cutting(target))
+            return;
+        var valid_turfs = get_blade_turfs(get_turf(target)) as DmList;
+        if (Dm.length(valid_turfs) == 0)
+        {
+            if (target is mob_living_carbon carbon_target)
+            {
+                var limb = pick(carbon_target.get_bodyparts()) as obj_item_bodypart;
+                Waiting.NoSleep(limb.force_wound_upwards(typeof(datum_wound_slash_flesh_severe)));
+            }
+            return;
+        }
+        throw_blade(pick(valid_turfs) as turf, target);
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:270
+    public virtual object get_blade_turfs(atom user = null)
+    {
+        var turfs_around_us = get_perimeter(user, 4) as DmList;
+        var valid_turfs = Dm.list();
+        foreach (turf_open valid_turf in Dm.each<turf_open>(turfs_around_us))
+        {
+            if (!Dm.truthy(Waiting.NoSleep(valid_turf.is_blocked_turf())) && !Dm.eq(get_angle(valid_turf, user), 180))
+                LAZYOR(ref valid_turfs, valid_turf);
+        }
+        return valid_turfs;
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:306
+    public virtual void throw_blade(turf target_turf = null, atom user = null)
+    {
+        var knife = Dm.@new<obj_item_knife_kitchen_magic>(target_turf);
+        knife.alpha = 0;
+        Waiting.NoSleep(knife.throw_at());
+
+        var transform = Dm.matrix(knife.transform);
+        float angle = Dm.num(get_angle(target_turf, user));
+        transform.Turn(angle);
+        float appear_delay = 0.5f * SECONDS;
+        float throw_delay = 1 * SECONDS;
+        float delete_delay = 10 * SECONDS;
+        _addtimer(Dm.@new<datum_callback>(knife, nameof(atom_movable.throw_at), user, 50, 5, null, FALSE), throw_delay, file: "code/modules/antagonists/heretic/items/heretic_armor.dm", line: 315);
+        animate(knife, Dm.named("transform", transform), Dm.named("time", throw_delay), Dm.named("flags", ANIMATION_PARALLEL));
+        animate(knife, Dm.named("alpha", 255), Dm.named("time", appear_delay), Dm.named("flags", ANIMATION_PARALLEL));
+        animate(Dm.named("alpha", 0), Dm.named("time", delete_delay));
+        _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.qdel), knife), delete_delay + appear_delay + throw_delay, file: "code/modules/antagonists/heretic/items/heretic_armor.dm", line: 319); // QDEL_IN
+    }
+}
+
+// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:277
+public partial class obj_item_knife_kitchen_magic : obj_item_knife_kitchen
+{
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:287
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep(AddElement(typeof(datum_element_movetype_handler)));
+        add_traits(Dm.list(TRAIT_MOVE_PHASING, TRAIT_MOVE_FLOATING, TRAIT_UNCATCHABLE), INNATE_TRAIT);
+        add_filter("dio_knife", 2, Dm.list(Dm.kv("type", "outline"), Dm.kv("color", "#ececff"), Dm.kv("size", 1)));
+        set_embed(typeof(datum_embedding_magic_knife));
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:295
+    public override object get_demolition_modifier(obj target = null)
+    {
+        if (!ismob(target))
+            return 100;
+        return base.get_demolition_modifier(target);
+    }
+}

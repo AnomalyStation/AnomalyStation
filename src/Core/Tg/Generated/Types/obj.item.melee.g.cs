@@ -2271,9 +2271,9 @@ public partial class obj_item_melee_sickly_blade_void : obj_item_melee_sickly_bl
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/heretic_blades.dm:159
-[DmPath("/obj/item/melee/sickly_blade/dark"), DmGeneratedOnly, DmInert]
-public partial class obj_item_melee_sickly_blade_dark : obj_item_melee_sickly_blade
+// tg: code/modules/antagonists/heretic/items/heretic_blades.dm:159 (the var block of a hand-written class)
+[DmPath("/obj/item/melee/sickly_blade/dark")]
+public partial class obj_item_melee_sickly_blade_dark
 {
     public float infused = 0; // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:167
 
@@ -2356,9 +2356,9 @@ public partial class obj_item_melee_sickly_blade_cursed : obj_item_melee_sickly_
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/heretic_blades.dm:316
-[DmPath("/obj/item/melee/sickly_blade/training"), DmGeneratedOnly, DmInert]
-public partial class obj_item_melee_sickly_blade_training : obj_item_melee_sickly_blade
+// tg: code/modules/antagonists/heretic/items/heretic_blades.dm:316 (the var block of a hand-written class)
+[DmPath("/obj/item/melee/sickly_blade/training")]
+public partial class obj_item_melee_sickly_blade_training
 {
     // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:316
     public obj_item_melee_sickly_blade_training()

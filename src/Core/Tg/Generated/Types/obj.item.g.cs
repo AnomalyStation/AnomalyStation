@@ -6926,9 +6926,9 @@ public partial class obj_item_knife_kitchen : obj_item_knife
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:279
-[DmPath("/obj/item/knife/kitchen/magic"), DmGeneratedOnly, DmInert]
-public partial class obj_item_knife_kitchen_magic : obj_item_knife_kitchen
+// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:279 (the var block of a hand-written class)
+[DmPath("/obj/item/knife/kitchen/magic")]
+public partial class obj_item_knife_kitchen_magic
 {
     // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:279
     public obj_item_knife_kitchen_magic()

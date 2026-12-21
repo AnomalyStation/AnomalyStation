@@ -43,7 +43,7 @@ public partial class obj_item_melee_sickly_blade : obj_item_melee
             await human_user.AdjustParalyzed(5 * SECONDS);
             return TRUE;
         }
-        if (Dm.truthy(Dm.bitand(user.SEND_SIGNAL(COMSIG_HERETIC_BLADE_PREATTACK, Dm.list(target, this)), COMPONENT_CANCEL_ATTACK_CHAIN)))
+        if (Dm.truthy(Dm.bitand(user.SEND_SIGNAL(COMSIG_HERETIC_BLADE_PREATTACK, Dm.list(user, target, this)), COMPONENT_CANCEL_ATTACK_CHAIN)))
             return TRUE;
 
         return dot;
@@ -109,14 +109,14 @@ public partial class obj_item_melee_sickly_blade : obj_item_melee
     // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:97
     public override async DmTask afterattack(atom target = null, mob user = null, DmList modifiers = null, DmList attack_modifiers = null)
     {
-        user.SEND_SIGNAL(COMSIG_HERETIC_BLADE_ATTACK, Dm.list(target, this));
+        user.SEND_SIGNAL(COMSIG_HERETIC_BLADE_ATTACK, Dm.list(user, target, this));
         await DmTask.CompletedTask;
     }
 
     // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:100
     public override async DmTask<object> ranged_interact_with_atom(atom interacting_with = null, mob_living user = null, DmList modifiers = null)
     {
-        user.SEND_SIGNAL(COMSIG_HERETIC_RANGED_BLADE_ATTACK, Dm.list(interacting_with, this));
+        user.SEND_SIGNAL(COMSIG_HERETIC_RANGED_BLADE_ATTACK, Dm.list(user, interacting_with, this));
         await DmTask.CompletedTask;
         return ITEM_INTERACT_BLOCKING;
     }
@@ -141,5 +141,74 @@ public partial class obj_item_melee_sickly_blade_flesh : obj_item_melee_sickly_b
             typeof(datum_component_bloody_spreader),
             Dm.named("blood_dna", Dm.list(Dm.kv("Alien DNA", get_blood_type(typeof(datum_blood_type_xeno)))))));
         return dot;
+    }
+}
+
+// Path of the Blade's... blade.
+// Opting for /dark instead of /blade to avoid "sickly_blade/blade".
+// tg: code/modules/antagonists/heretic/items/heretic_blades.dm:158
+public partial class obj_item_melee_sickly_blade_dark : obj_item_melee_sickly_blade
+{
+    // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:169
+    public override async DmTask afterattack(atom target = null, mob user = null, DmList modifiers = null, DmList attack_modifiers = null)
+    {
+        await base.afterattack(target, user, modifiers, attack_modifiers);
+        if (!Dm.truthy(infused) || target == user || target is not mob_living living_target || QDELETED(target))
+            return;
+        if (GET_HERETIC(user) is not datum_antagonist_heretic heretic_datum)
+            return;
+
+        // Apply our heretic mark
+        if (heretic_datum.get_knowledge(typeof(datum_heretic_knowledge_limited_amount_starting_base_blade)) is not datum_heretic_knowledge_limited_amount_starting_base_blade mark_to_apply)
+            return;
+        await mark_to_apply.create_mark(user as mob_living, living_target);
+        infused = FALSE;
+        update_appearance(UPDATE_ICON);
+        await user.update_held_items();
+
+        if (!Dm.truthy(check_behind(user, living_target)))
+            return;
+        // We're officially behind them, apply effects
+        await mark_to_apply.backstab(user as mob_living, living_target);
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:195
+    public override async DmTask<object> dropped(mob user = null, float? silent = null, params object[] __extra)
+    {
+        object dot = await base.dropped(user, silent, __extra);
+        if (Dm.truthy(infused))
+        {
+            infused = FALSE;
+            update_appearance(UPDATE_ICON);
+        }
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:201
+    public override async DmTask<object> update_icon_state(params object[] __extra)
+    {
+        object dot = await base.update_icon_state(__extra);
+        if (Dm.truthy(infused))
+        {
+            icon_state = Dm.text("[]_infused", base_icon_state);
+            inhand_icon_state = Dm.text("[]_infused", base_icon_state);
+        }
+        else
+        {
+            icon_state = Dm.str(base_icon_state);
+            inhand_icon_state = Dm.str(base_icon_state);
+        }
+        return dot;
+    }
+}
+
+// Weaker blade variant given to people so they can participate in the heretic arena spell
+// tg: code/modules/antagonists/heretic/items/heretic_blades.dm:315
+public partial class obj_item_melee_sickly_blade_training : obj_item_melee_sickly_blade
+{
+    // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:322
+    public override object check_usability(mob_living user = null)
+    {
+        return TRUE; // If you can hold this, you can use it
     }
 }

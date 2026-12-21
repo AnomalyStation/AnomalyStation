@@ -5260,11 +5260,22 @@ focused attacker component. The flesh column is in `ported_heretic_paths` (DV145
 organ swap tests `organ_flags & ORGAN_VITAL|ORGAN_UNREMOVABLE`, which is always true, so no organ can be swapped (DV1461 makes it the
 vital or unremovable organ that is refused); a body transfer (the ascension's worm) logs tg's "overridden" stack trace for each spell
 knowledge and starting knowledge that gains again on the same action or body.
+Part e1 translated the Path of Blades: `knowledge/blade_lore.dm` whole (The Cutting Edge: the grasp stabs from behind and its mark locks the
+victim in the area it was made in, and a triggered mark gives the heretic an orbiting knife; Stance of the Torn Champion; the Shattered
+Panoply; Wolves Among Sheep's charges; Empowered Blades with the grasp infused into the sundered blades and the second strike of the other
+hand; Furious Steel's charges; the Maelstrom of Silver), `magic/realignment.dm` (the spell, its effect and alert), `magic/furious_steel.dm`
+(the spell with its knives and the flying blade), `magic/wolves_among_sheep.dm` with `proximity_monitor/fields/heretic_arena.dm` whole
+(the arena of rose stone, the walls on its rim, the imperfect blades handed to the trapped, the tracker with its crown, the heal and the
+extra charge for the heretic who puts three down), the blade mark and passive (the riposte, the safe landing), the protective knives
+(`status_effects/buffs.dm:144-290`) with `knife_effect.dm`, the sundered and imperfect blades and the Shattered Panoply with its magic
+knives. The blade column is in `ported_heretic_paths` (DV1455: ash, void, rust, flesh and blades). The passive's "recently attacked"
+lists took the signal's arguments in the wrong order in tg, so a brave foe never counted (DV1462). tg kept: `protective_blades/recharging`
+defaults to the projectile type as its blade, which only an effect can be; the ascension passes the effect. Next: e2 (the cosmic path).
 Left:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `knowledge/` path lore but the ash, void, rust and flesh paths', `magic/` but the grasp, the shadow cloak, Wave of Desperation, Space Phase and the ash, void, rust and flesh paths', `status_effects/` but the dreams, the ghoul, the crucible's brews, the last resort, the forced combat, the corrosion curse, the paintings' effects, the ash, void, rust and flesh marks and the base, ash, void, rust and flesh passives (the other paths' marks and passives), `structures/` but the crucible, the carving knife and the void conduit, `items/heretic_armor.dm:215-1064` and `:1253-` (the other paths' robes), `items/heretic_blades.dm:100-` (the other paths' blades), `basic/heretic/` but the ash spirit, the rust walker, Armsy, the raw prophet and the flesh stalker (the other summons) | the other paths, their spells, marks, passives, blades and summons (their types stay inert; DV1455 keeps the paths out of the tree) | a heretic | antagonists.md A17 c3-f | (not translated) |
+| `knowledge/` path lore but the ash, void, rust, flesh and blade paths', `magic/` but the grasp, the shadow cloak, Wave of Desperation, Space Phase and the ash, void, rust, flesh and blade paths', `status_effects/` but the dreams, the ghoul, the crucible's brews, the last resort, the forced combat, the corrosion curse, the paintings' effects, the ash, void, rust, flesh and blade marks and the base, ash, void, rust, flesh and blade passives (the other paths' marks and passives), `structures/` but the crucible, the carving knife and the void conduit, `items/heretic_armor.dm:341-1064` and `:1253-` (the other paths' robes), `items/heretic_blades.dm:100-` (the other paths' blades, but the sundered blade and the imperfect blade), `basic/heretic/` but the ash spirit, the rust walker, Armsy, the raw prophet and the flesh stalker (the other summons) | the other paths, their spells, marks, passives, blades and summons (their types stay inert; DV1455 keeps the paths out of the tree) | a heretic | antagonists.md A17 c3-f | (not translated) |
 | `structures/cult_structures.dm:101` (`item_dispenser` `rust_heretic_act`) | the cult's item dispenser has no rust reaction, the other structure types answer the rust element | a rust heretic's rusting touch on the dispenser | antagonists.md A18 (the cult) | (not translated) |
 | `antagonists/cult/harvester.dm:182`, `:220` | the harvester's `wall_walker` rust reactions (the harvester is the cult's) | a rust heretic near a harvester | antagonists.md A18 (the cult) | (not translated) |
 | `items/heretic_necks.dm:37-131`, `:171-330` | the crimson medallion (flesh) and the moon amulet (moon) | a heretic of that path | antagonists.md A17 c-f | (not translated) |

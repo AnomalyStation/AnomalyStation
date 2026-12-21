@@ -83,7 +83,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A14 | Nightmare, paradox clone, slaughter and laughter demons, the wizard's last rows | 2 | 10 | 1.5 d | done (two parts: the nightmare and the paradox clone; the demons and the wizard's last rows) |
 | A15 | Revenant | 1 | 6 | 1.5 d | done (branch a15, 3 parts) |
 | A16 | Spies | 1 | 3 | 1.5 d | done |
-| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core; b1 done: the sacrifice; b2 done: tier one and tier two side knowledge with the curses; b3 done (part 1: the rune carver, the armour, the Mask of Madness, the forced combat; part 2: the Shattered Ritual and the ghoul, the Mansus backdoor; part 3: tier four, Space Phase, the Crimson Cleaver, the Lionhunter's Rifle); c1 done: the Path of Ash; c2 done: the Path of Void and the roundstart ruleset live; d1 done: the Path of Rust; d2 done: the Path of Flesh) |
+| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core; b1 done: the sacrifice; b2 done: tier one and tier two side knowledge with the curses; b3 done (part 1: the rune carver, the armour, the Mask of Madness, the forced combat; part 2: the Shattered Ritual and the ghoul, the Mansus backdoor; part 3: tier four, Space Phase, the Crimson Cleaver, the Lionhunter's Rifle); c1 done: the Path of Ash; c2 done: the Path of Void and the roundstart ruleset live; d1 done: the Path of Rust; d2 done: the Path of Flesh; e1 done: the Path of Blades) |
 | A18 | Blood cult | 3 (a-c) | 30 | 5 d | planned |
 | A19 | Abductors | 2 (a-b) | 11 | 3 d | planned |
 | A20 | The blob's finish (blob.md B4-B7) | 4 (a-d) | 11 | 6 d | planned |
@@ -534,6 +534,21 @@ segment. The flesh column is in `ported_heretic_paths` (DV1455, now ash, void, r
 ORGAN_VITAL|ORGAN_UNREMOVABLE` precedence bug, which refuses every organ swap, is fixed to the intent (DV1461). Converter: Armsy's
 `back` link is held as the segment behind it, not as a typepath. Tests: HereticFleshPathTests 10 (seeds 19640-19649), Meta
 HereticGameplayTests 1 more (Knit Flesh through a client's action button, seed 19649). Next: e (the blade and cosmic paths).
+
+**A17 e1** (the heretic's Path of Blades). `knowledge/blade_lore.dm` whole (The Cutting Edge: the grasp stabs a victim from behind for a
+short paralysis and ten damage, its mark locks the victim in the area it was made in until it is triggered and a triggered mark gives
+the heretic one orbiting knife; Stance of the Torn Champion; the Shattered Panoply; Empowered Blades, which infuse the grasp into the
+sundered blades and follow a blow with the other hand's blade; Furious Steel's and Wolves Among Sheep's knowledges; the Maelstrom of
+Silver: a recharging ring of eight knives, stun shrugging and bonus blade damage that heals), `magic/realignment.dm` (the spell whose
+cooldown grows with each cast, its effect and alert), `magic/furious_steel.dm` (the pointed spell: three orbiting knives that block
+blows and are fired one at a time as projectiles), `magic/wolves_among_sheep.dm` with `proximity_monitor/fields/heretic_arena.dm` whole
+(the rose stone arena as alternate appearances, banished airlocks, the indestructible rim, the imperfect blades handed to the trapped,
+the tracker and its crown, the victor's way out), the blade mark and passive (the riposte and the safe landing), the protective knives
+(`status_effects/buffs.dm`) with `knife_effect.dm`, the sundered and imperfect blades, the Shattered Panoply and its magic knives.
+The blade column is in `ported_heretic_paths` (DV1455, now ash, void, rust, flesh and blades). tg's passive took the weapon and the
+target of the pre-attack signal the wrong way round, so a brave foe was never counted: the arguments are taken in the order they are
+sent (DV1462). Tests: HereticBladePathTests 10 (seeds 18800-18809), Meta HereticGameplayTests 1 more (Furious Steel through a client's
+action button, seed 18805). Next: e2 (the cosmic path).
 
 **A23 a** (the space pirates). The antagonist and its team (`pirate.dm`: piratespeak, the crew's loot objective counted at the
 cargo hold pad of the pirates' ship, the round-end report), the nine gangs (`pirate_gangs.dm`: the light pool of rogues,

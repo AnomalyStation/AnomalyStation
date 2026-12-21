@@ -1102,9 +1102,9 @@ public partial class obj_effect_abstract_z_holder : obj_effect_abstract
     }
 }
 
-// tg: code/datums/proximity_monitor/fields/heretic_arena.dm:5
-[DmPath("/obj/effect/abstract/heretic_arena"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_abstract_heretic_arena : obj_effect_abstract
+// tg: code/datums/proximity_monitor/fields/heretic_arena.dm:5 (the var block of a hand-written class)
+[DmPath("/obj/effect/abstract/heretic_arena")]
+public partial class obj_effect_abstract_heretic_arena
 {
     public datum_proximity_monitor_advanced_heretic_arena arena; // tg: code/datums/proximity_monitor/fields/heretic_arena.dm:13
 
@@ -4856,9 +4856,9 @@ public partial class obj_effect_heretic_influence
     }
 }
 
-// tg: code/modules/antagonists/heretic/knife_effect.dm:3
-[DmPath("/obj/effect/floating_blade"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_floating_blade : obj_effect
+// tg: code/modules/antagonists/heretic/knife_effect.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/effect/floating_blade")]
+public partial class obj_effect_floating_blade
 {
     public string glow_color = "#ececff"; // tg: code/modules/antagonists/heretic/knife_effect.dm:8
 
@@ -4873,7 +4873,7 @@ public partial class obj_effect_floating_blade : obj_effect
 }
 
 // tg: code/modules/antagonists/heretic/knife_effect.dm:17
-[DmPath("/obj/effect/floating_blade/haunted"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/floating_blade/haunted"), DmGeneratedOnly]
 public partial class obj_effect_floating_blade_haunted : obj_effect_floating_blade
 {
     // tg: code/modules/antagonists/heretic/knife_effect.dm:17

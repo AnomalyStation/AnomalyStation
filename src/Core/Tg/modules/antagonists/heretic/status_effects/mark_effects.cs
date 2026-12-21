@@ -148,3 +148,108 @@ public partial class datum_status_effect_eldritch_flesh : datum_status_effect_el
         await base.on_effect();
     }
 }
+
+// MARK OF BLADES
+// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:118
+public partial class datum_status_effect_eldritch_blade : datum_status_effect_eldritch
+{
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:123
+    public override object Destroy(float? force = null)
+    {
+        locked_to = null;
+        return base.Destroy(force);
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:127
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        object dot = await base.on_apply(__extra);
+        RegisterSignal(owner, COMSIG_MOVABLE_PRE_THROW, nameof(on_pre_throw));
+        RegisterSignal(owner, COMSIG_MOVABLE_TELEPORTING, nameof(on_teleport));
+        RegisterSignal(owner, COMSIG_MOVABLE_MOVED, nameof(on_move));
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:133
+    public override async DmTask<object> on_remove()
+    {
+        UnregisterSignal(owner, Dm.list(
+            COMSIG_MOVABLE_PRE_THROW,
+            COMSIG_MOVABLE_TELEPORTING,
+            COMSIG_MOVABLE_MOVED));
+
+        return await base.on_remove();
+    }
+
+    /// Checks if the movement from moving_from to going_to leaves our [var/locked_to] area. Returns TRUE if so.
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:143
+    public virtual bool is_escaping_locked_area(atom moving_from = null, atom going_to = null)
+    {
+        if (locked_to == null)
+            return false;
+
+        // If moving_from isn't in our locked area, it means they've
+        // somehow completely escaped, so we'll opt not to act on them.
+        if (get_area(moving_from) != locked_to)
+            return false;
+
+        // If going_to is in our locked area,
+        // they're just moving within the area like normal.
+        if (get_area(going_to) == locked_to)
+            return false;
+
+        return true;
+    }
+
+    /// Signal proc for [COMSIG_MOVABLE_PRE_THROW] that prevents people from escaping our locked area via throw.
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:160
+    [SignalHandler]
+    public virtual object on_pre_throw(mob_living source = null, DmList throw_args = null)
+    {
+        var throw_dest = throw_args[1] as atom;
+        if (!is_escaping_locked_area(source, throw_dest))
+            return null;
+
+        if (throw_args[4] is mob thrower)
+            to_chat(thrower, span_hypnophrase(I18n.T("An otherworldly force prevents you from throwing [] out of []!", source, get_area_name(locked_to))));
+
+        to_chat(source, span_hypnophrase(I18n.T("An otherworldly force prevents you from being thrown out of []!", get_area_name(locked_to))));
+
+        return COMPONENT_CANCEL_THROW;
+    }
+
+    /// Signal proc for [COMSIG_MOVABLE_TELEPORTING] that blocks any teleports from our locked area.
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:176
+    [SignalHandler]
+    public virtual object on_teleport(mob_living source = null, atom destination = null, object channel = null)
+    {
+        if (!is_escaping_locked_area(source, destination))
+            return null;
+
+        to_chat(source, span_hypnophrase(I18n.T("An otherworldly force prevents your escape from []!", get_area_name(locked_to))));
+
+        Waiting.NoSleep(source.Stun(1 * SECONDS));
+        return TRUE;
+    }
+
+    /// Signal proc for [COMSIG_MOVABLE_MOVED] that blocks any movement out of our locked area
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:188
+    [SignalHandler]
+    public virtual void on_move(mob_living source = null, turf old_loc = null, object movement_dir = null, object forced = null, DmList old_locs = null)
+    {
+        // Let's not mess with heretics dragging a potential victim.
+        if (source.pulledby != null && IS_HERETIC(source.pulledby))
+            return;
+
+        // If the movement's forced, just let it happen regardless.
+        if (Dm.truthy(forced) || !is_escaping_locked_area(old_loc, source))
+            return;
+
+        to_chat(source, span_hypnophrase(I18n.T("An otherworldly force prevents your escape from []!", get_area_name(locked_to))));
+
+        var further_behind_old_loc = get_edge_target_turf(old_loc, REVERSE_DIR(Dm.num(movement_dir))) as turf;
+
+        Waiting.NoSleep(source.Stun(1 * SECONDS));
+        Waiting.NoSleep(source.throw_at(further_behind_old_loc, 3, 1, gentle: TRUE)); // Keeping this gentle so they don't smack into the heretic max speed
+    }
+}

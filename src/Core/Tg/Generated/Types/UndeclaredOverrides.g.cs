@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 104 rows over 62 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 102 rows over 61 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -67,8 +67,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_melee_cultblade_haunted), "equipped"), // /obj/item/melee/cultblade/haunted (tg: code/modules/antagonists/cult/cult_items.dm:451)
         (typeof(obj_item_melee_cultblade_haunted), "ui_action_click"), // /obj/item/melee/cultblade/haunted (tg: code/modules/antagonists/cult/cult_items.dm:263)
         (typeof(obj_item_melee_cultblade_halberd), "throw_impact"), // /obj/item/melee/cultblade/halberd (tg: code/modules/antagonists/cult/cult_items.dm:848)
-        (typeof(obj_item_melee_sickly_blade_dark), "afterattack"), // /obj/item/melee/sickly_blade/dark (tg: code/modules/antagonists/heretic/items/heretic_blades.dm:169)
-        (typeof(obj_item_melee_sickly_blade_dark), "dropped"), // /obj/item/melee/sickly_blade/dark (tg: code/modules/antagonists/heretic/items/heretic_blades.dm:195)
         (typeof(obj_item_melee_sickly_blade_cursed), "attack_self_secondary"), // /obj/item/melee/sickly_blade/cursed (tg: code/modules/antagonists/heretic/items/heretic_blades.dm:265)
         (typeof(obj_item_melee_sickly_blade_cursed), "equipped"), // /obj/item/melee/sickly_blade/cursed (tg: code/modules/antagonists/heretic/items/heretic_blades.dm:287)
         (typeof(obj_item_melee_sickly_blade_cursed), "interact_with_atom"), // /obj/item/melee/sickly_blade/cursed (tg: code/modules/antagonists/heretic/items/heretic_blades.dm:296)

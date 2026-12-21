@@ -52,9 +52,9 @@ public partial class datum_antagonist
     }
 }
 
-// tg: code/datums/proximity_monitor/fields/heretic_arena.dm:291
-[DmPath("/datum/antagonist/heretic_arena_participant"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_heretic_arena_participant : datum_antagonist
+// tg: code/datums/proximity_monitor/fields/heretic_arena.dm:291 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/heretic_arena_participant")]
+public partial class datum_antagonist_heretic_arena_participant
 {
     // tg: code/datums/proximity_monitor/fields/heretic_arena.dm:291
     public datum_antagonist_heretic_arena_participant()

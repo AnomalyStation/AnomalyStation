@@ -478,3 +478,171 @@ public partial class datum_status_effect_heretic_passive_flesh : datum_status_ef
         return dot;
     }
 }
+
+//---- Blade Passive
+// Gives you riposte while wielding a heretic blade
+// Cooldown starts at 20 and goes down 5 seconds per level
+// Level 1 has a 20 second cooldown + counts as block
+// Level 2 Makes you immune to fall damage/stun from falling
+// Level 3 only has the cooldown reduction (nothing else added)
+// tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:139
+public partial class datum_status_effect_heretic_passive_blade : datum_status_effect_heretic_passive
+{
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:161
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        object dot = await base.on_apply(__extra);
+        RegisterSignal(owner, COMSIG_LIVING_CHECK_BLOCK, nameof(on_shield_reaction));
+        RegisterSignal(owner, COMSIG_USER_PRE_ITEM_ATTACK, nameof(hit_someone));
+        return dot;
+    }
+
+    // DEVIATION(DV1462): the signal sends the weapon before the target, which tg's handler takes the other way round, so its
+    // "recently attacked" lists never filled; the arguments are taken in the order they are sent.
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:166
+    [SignalHandler]
+    public virtual void hit_someone(mob_living source = null, obj_item used_weapon = null, atom target = null)
+    {
+        if (target is not mob_living living_target || target == source)
+            return;
+
+        // place the attacked mob in the "recently attacked" list so we can mark honorable foes
+        string target_key = Dm.str(REF(target));
+        recently_attacked_refs ??= Dm.list();
+        LAZYOR(ref recently_attacked_refs, target_key);
+        _addtimer(Dm.@new<datum_callback>(this, nameof(remove_attacked_ref), target_key), 30 * SECONDS, Dm.bitor(Dm.bitor(TIMER_DELETE_ME, TIMER_UNIQUE), TIMER_OVERRIDE), file: "code/modules/antagonists/heretic/status_effects/heretic_passive.dm", line: 175);
+
+        if (Dm.eq(living_target.stat, STABLE) && LAZYFIND(recently_attacked_us_refs, target_key) != null)
+            _addtimer(Dm.@new<datum_callback>(this, nameof(check_crit), living_target), 0.2f * SECONDS, Dm.bitor(TIMER_DELETE_ME, TIMER_UNIQUE), file: "code/modules/antagonists/heretic/status_effects/heretic_passive.dm", line: 178);
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:180
+    public virtual void check_crit(mob_living target = null)
+    {
+        if (QDELETED(target) || Dm.eq(target.stat, STABLE))
+            return;
+        recharge_spells();
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:185
+    public override void heretic_level_upgrade(datum source = null)
+    {
+        base.heretic_level_upgrade(source);
+        RegisterSignal(owner, COMSIG_LIVING_Z_IMPACT, nameof(z_impact_react));
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:189
+    public override async DmTask<object> on_remove()
+    {
+        object dot = await base.on_remove();
+        UnregisterSignal(owner, Dm.list(COMSIG_LIVING_CHECK_BLOCK, COMSIG_LIVING_Z_IMPACT, COMSIG_USER_PRE_ITEM_ATTACK));
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:193
+    public virtual void remove_attacked_ref(object attacked_key = null)
+    {
+        LAZYREMOVE(ref recently_attacked_refs, attacked_key);
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:196
+    public virtual void remove_attacker_ref(object attacker_key = null)
+    {
+        LAZYREMOVE(ref recently_attacked_us_refs, attacker_key);
+    }
+
+    /// Blocks the effects from falling
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:200
+    [SignalHandler]
+    public virtual object z_impact_react(datum source = null, object levels = null, turf fell_on = null)
+    {
+        Dm.@new<obj_effect_temp_visual_mook_dust>(fell_on);
+        owner.visible_message(span_notice(I18n.T("[] lands on [] safely, and quite stylishly on their feet!", owner, fell_on)));
+        owner.SpinAnimation(0.5f * SECONDS, 0);
+        Waiting.Detach(owner.emote("flip"));
+        return Dm.bitor(Dm.bitor(ZIMPACT_CANCEL_DAMAGE, ZIMPACT_NO_MESSAGE), ZIMPACT_NO_SPIN);
+    }
+
+    /// Checks if we can counter-attack
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:209
+    [SignalHandler]
+    public virtual object on_shield_reaction(mob_living_carbon_human source = null, atom_movable hitby = null, object damage = null, object attack_text = null, object attack_type = null, object armour_penetration = null, object damage_type = null)
+    {
+        attack_text ??= "the attack";
+        attack_type ??= MELEE_ATTACK;
+        if (hitby?.loc is not mob_living attacker)
+            return null;
+
+        // place the attacker in the list of "recently attacked us" if we did not attack them first
+        string attacker_key = Dm.str(REF(attacker));
+        if (LAZYFIND(recently_attacked_refs, attacker_key) == null)
+        {
+            recently_attacked_us_refs ??= Dm.list();
+            LAZYADD(ref recently_attacked_us_refs, attacker_key);
+            _addtimer(Dm.@new<datum_callback>(this, nameof(remove_attacker_ref), attacker_key), 2 * MINUTES, Dm.bitor(Dm.bitor(TIMER_DELETE_ME, TIMER_UNIQUE), TIMER_OVERRIDE), file: "code/modules/antagonists/heretic/status_effects/heretic_passive.dm", line: 227);
+        }
+
+        if (!Dm.eq(attack_type, MELEE_ATTACK))
+            return null;
+
+        if (!Dm.truthy(riposte_ready))
+            return null;
+
+        if (Dm.truthy(INCAPACITATED_IGNORING(source, INCAPABLE_GRAB)))
+            return null;
+
+        if (!Dm.truthy(Waiting.NoSleep(source.Adjacent(attacker))))
+            return null;
+
+        // Let's check their held items to see if we can do a riposte
+        var main_hand = source.get_active_held_item() as obj_item;
+        var off_hand = source.get_inactive_held_item() as obj_item;
+        // This is the item that ends up doing the "blocking" (flavor)
+        obj_item_melee_sickly_blade striking_with = null;
+
+        // First we'll check if the offhand is valid
+        if (!QDELETED(off_hand) && off_hand is obj_item_melee_sickly_blade off_blade)
+            striking_with = off_blade;
+
+        // Then we'll check the mainhand
+        // We do mainhand second, because we want to prioritize it over the offhand
+        if (!QDELETED(main_hand) && main_hand is obj_item_melee_sickly_blade main_blade)
+            striking_with = main_blade;
+
+        // No valid item in either slot? No riposte
+        if (striking_with == null)
+            return null;
+
+        // If we made it here, deliver the strike
+        Waiting.NoSleep(counter_attack(source, attacker, striking_with, attack_text));
+
+        // And reset after a bit
+        riposte_ready = FALSE;
+        _addtimer(Dm.@new<datum_callback>(this, nameof(reset_riposte), source), base_cooldown - cooldown_reduction * (Dm.num(passive_level) - 1), file: "code/modules/antagonists/heretic/status_effects/heretic_passive.dm", line: 268);
+
+        if (Dm.num(passive_level) > Dm.num(HERETIC_LEVEL_START))
+            return SUCCESSFUL_BLOCK;
+        return null;
+    }
+
+    /// Does the actual counter-attack
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:272
+    public virtual async DmTask counter_attack(mob_living_carbon_human source = null, mob_living target = null, obj_item_melee_sickly_blade weapon = null, object attack_text = null)
+    {
+        playsound(get_turf(source), "sound/items/weapons/parry.ogg", 100, TRUE);
+        source.balloon_alert(source, I18n.T("riposte used"));
+        source.visible_message(
+            span_warning(I18n.T("[] leans into [] and delivers a sudden riposte back at []!", source, attack_text, target)),
+            span_warning(I18n.T("You lean into [] and deliver a sudden riposte back at []!", attack_text, target)),
+            span_hear(I18n.T("You hear a clink, followed by a stab.")));
+        await weapon.melee_attack_chain(source, target);
+    }
+
+    /// Gives feedback to the user
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:283
+    public virtual void reset_riposte(mob_living_carbon_human source = null)
+    {
+        riposte_ready = TRUE;
+        source.balloon_alert(source, I18n.T("riposte ready"));
+    }
+}

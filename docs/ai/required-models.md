@@ -417,6 +417,14 @@ These are images only the patient sees (tg's client images, `override` on an inv
   `armsy_*`); the raw prophet, a rolling knot of severed arms around one swollen eye (`raw_prophet`); the flesh stalker, a hunched
   patchwork body whose look changes (`stalker`); the touch of Knit Flesh, a red-glowing hand (`icons/obj/weapons/hand.dmi`). Meanwhile
   tg's sprites as upright camera-facing pictures (D460), Armsy's segments each drawn from the sheet.
+- **The heretic's Path of Blades** (A17, `items/heretic_blades.dm`, `items/heretic_armor.dm`, `knife_effect.dm`, the arena of
+  `proximity_monitor/fields/heretic_arena.dm`): the sundered blade, a notched, silver-scarred sword, plain and infused with the grasp
+  (`icons/obj/weapons/khopesh.dmi` `dark_blade`, `dark_blade_infused`); the imperfect blade given to the arena's captives; the Shattered
+  Panoply, a hooded suit of torn plate (`icons/obj/clothing/suits/armor.dmi` `blade_armor`); the floating silver knife that orbits a
+  heretic and is thrown as a projectile, with its outline glow (`icons/effects/eldritch.dmi` `dio_knife`); the arena's rose stone floor,
+  wall and window panes (`icons/turf/floors/rose_stone_turf.dmi`, `icons/turf/walls/rose_stone_wall.dmi`) and the force wall that rims it
+  (`icons/turf/walls.dmi` `eldritch_forcewall`); the crown over a captive's head (`icons/mob/effects/crown.dmi`). Meanwhile tg's sprites as
+  upright camera-facing pictures (D460).
 - **Drone camogear** (`chameleon/generic_chameleon_clothing.dm:159`, `:250`): the snowflake drone's holographic hat and mask; each
   takes the look of a chosen hat or mask, so it needs those models with a hologram shader on the drone's head. Meanwhile tg's sprites.
 

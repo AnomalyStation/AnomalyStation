@@ -25,7 +25,7 @@ namespace Anomaly.Server.Tests.Integration;
 /// Crimson Cleaver cuts him and heals the heretic with his life. A heretic of the Path of Ash presses the button of Volcano Blast and
 /// sets the crewman beside him ablaze, then the button of Ashen Passage, which takes him out of the world and back. A heretic of the Path of Rust presses the button of
 /// Aggressive Spread and the floor around him rusts. A heretic of the Path of Flesh presses the button of Knit Flesh and takes its
-/// touch in his hand.
+/// touch in his hand. A heretic of the Path of Blades presses the button of Furious Steel and three silver knives orbit him.
 /// </summary>
 public class HereticGameplayTests
 {
@@ -646,6 +646,41 @@ public class HereticGameplayTests
         w.Run(2 * Second);
         Assert.NotNull(In(w, () => surgery.attached_hand));
         Assert.True(In(w, () => Dm.@in(surgery.attached_hand, heretic.held_items)));
+
+        Assert.Empty(runtimes);
+    }
+
+    [MetaServerFact]
+    public void On_MetaStation_a_blade_heretic_presses_Furious_Steel_and_three_silver_knives_orbit_him()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 18805, TimeoutSteps = 60000 },
+            MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
+        RealHeadlessWorld.Player her = w.Join("Heretic");
+        var heretic = (mob_living_carbon_human)w.MobOf(her);
+        w.Run(4 * Second);
+        var runtimes = new List<Exception>();
+        Action<Exception> previous = w.World.RuntimeErrorSink;
+        w.World.RuntimeErrorSink = e => { runtimes.Add(e); previous?.Invoke(e); };
+
+        Do(w, () => Waiting.NoSleep(heretic.mind.add_antag_datum(typeof(datum_antagonist_heretic))));
+        w.Run(2 * Second);
+        var steel = In(w, () =>
+        {
+            var antag = GET_HERETIC(heretic);
+            Waiting.NoSleep(antag.gain_knowledge(typeof(datum_heretic_knowledge_limited_amount_starting_base_blade), HERETIC_KNOWLEDGE_START));
+            Waiting.NoSleep(antag.gain_knowledge(typeof(datum_heretic_knowledge_spell_furious_steel)));
+            return Dm.locate<datum_action_cooldown_spell_pointed_projectile_furious_steel>(heretic.actions);
+        });
+        w.Run(Second);
+        Assert.NotNull(steel);
+        Assert.Null(steel.blade_effect);
+
+        long button = In(w, () => ((atom_movable_screen_movable_action_button)steel.viewers[heretic.hud_used]).dm_id);
+        Assert.True(her.Session.Click(new ClickTarget(TargetKind.Screen, button, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None));
+        w.Run(3 * Second);
+        Assert.NotNull(steel.blade_effect);
+        Assert.Equal(3, In(w, () => steel.blade_effect.blades.Count));
+        Assert.Same(steel, In(w, () => heretic.click_intercept));
 
         Assert.Empty(runtimes);
     }
