@@ -116,3 +116,13 @@ public partial class obj_item_screwdriver_power : obj_item_screwdriver
         return BRUTELOSS;
     }
 }
+
+// tg: code/game/objects/items/tools/engineering/screwdriver.dm:66
+public partial class obj_item_screwdriver_abductor : obj_item_screwdriver
+{
+    // tg: code/game/objects/items/tools/engineering/screwdriver.dm:82
+    public override object get_belt_overlay()
+    {
+        return mutable_appearance(Dm.resource("icons/obj/clothing/belt_overlays.dmi"), "screwdriver_alien");
+    }
+}

@@ -1,0 +1,459 @@
+anomaly-map 1
+source _maps/templates/lazy_templates/abductor_ships.dmm tg 1d99bd7f
+size 15 15 3
+chunk 32
+default /turf/open/lava | /area/awaymission/caves
+
+[chunk 1 1 1]
+1,15: /turf/cordon | /area/misc/cordon
+2,15: /turf/closed/indestructible/abductor{icon_state = "alien20"} | /area/centcom/abductor_ship
+3,15: /turf/closed/indestructible/abductor{icon_state = "alien21"} | /area/centcom/abductor_ship
+4,15: /turf/closed/indestructible/abductor{icon_state = "alien22"} | /area/centcom/abductor_ship
+5,15: /turf/closed/indestructible/abductor{icon_state = "alien23"} | /area/centcom/abductor_ship
+6,15: /turf/closed/indestructible/abductor{icon_state = "alien24"} | /area/centcom/abductor_ship
+7,15: /turf/cordon | /area/misc/cordon
+8,15: /turf/cordon | /area/misc/cordon
+9,15: /turf/cordon | /area/misc/cordon
+10,15: /turf/closed/indestructible/abductor{icon_state = "alien20"} | /area/centcom/abductor_ship
+11,15: /turf/closed/indestructible/abductor{icon_state = "alien21"} | /area/centcom/abductor_ship
+12,15: /turf/closed/indestructible/abductor{icon_state = "alien22"} | /area/centcom/abductor_ship
+13,15: /turf/closed/indestructible/abductor{icon_state = "alien23"} | /area/centcom/abductor_ship
+14,15: /turf/closed/indestructible/abductor{icon_state = "alien24"} | /area/centcom/abductor_ship
+15,15: /turf/cordon | /area/misc/cordon
+1,14: /turf/closed/indestructible/abductor{icon_state = "alien16"} | /area/centcom/abductor_ship
+2,14: /turf/closed/indestructible/abductor{icon_state = "alien17"} | /area/centcom/abductor_ship
+3,14: /obj/machinery/abductor/experiment{team_number = 3} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+4,14: /obj/machinery/abductor/console{team_number = 3} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+5,14: /obj/machinery/abductor/pad{team_number = 3} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+6,14: /turf/closed/indestructible/abductor{icon_state = "alien18"} | /area/centcom/abductor_ship
+7,14: /turf/closed/indestructible/abductor{icon_state = "alien19"} | /area/centcom/abductor_ship
+8,14: /turf/cordon | /area/misc/cordon
+9,14: /turf/closed/indestructible/abductor{icon_state = "alien16"} | /area/centcom/abductor_ship
+10,14: /turf/closed/indestructible/abductor{icon_state = "alien17"} | /area/centcom/abductor_ship
+11,14: /obj/machinery/abductor/experiment{team_number = 4} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+12,14: /obj/machinery/abductor/console{team_number = 4} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+13,14: /obj/machinery/abductor/pad{team_number = 4} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+14,14: /turf/closed/indestructible/abductor{icon_state = "alien18"} | /area/centcom/abductor_ship
+15,14: /turf/closed/indestructible/abductor{icon_state = "alien19"} | /area/centcom/abductor_ship
+1,13: /turf/closed/indestructible/abductor{icon_state = "alien14"} | /area/centcom/abductor_ship
+2,13: /obj/machinery/computer/camera_advanced/abductor{team_number = 3} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+3,13: /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+4,13: /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+5,13: /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+6,13: /obj/structure/closet/abductor | /obj/item/storage/box/alienhandcuffs | /obj/item/reagent_containers/cup/beaker/synthflesh | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+7,13: /turf/closed/indestructible/abductor{icon_state = "alien15"} | /area/centcom/abductor_ship
+8,13: /turf/cordon | /area/misc/cordon
+9,13: /turf/closed/indestructible/abductor{icon_state = "alien14"} | /area/centcom/abductor_ship
+10,13: /obj/machinery/computer/camera_advanced/abductor{team_number = 4} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+11,13: /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+12,13: /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+13,13: /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+14,13: /obj/structure/closet/abductor | /obj/item/storage/box/alienhandcuffs | /obj/item/reagent_containers/cup/beaker/synthflesh | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+15,13: /turf/closed/indestructible/abductor{icon_state = "alien15"} | /area/centcom/abductor_ship
+1,12: /turf/closed/indestructible/abductor{icon_state = "alien12"} | /area/centcom/abductor_ship
+2,12: /obj/structure/table/abductor | /obj/item/hemostat/alien{pixel_y = 16} | /obj/item/surgicaldrill/alien{pixel_y = -7} | /obj/item/retractor/alien{pixel_y = 4} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+3,12: /obj/effect/landmark/abductor/scientist{team_number = 3} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+4,12: /obj/structure/table/optable/abductor | /obj/item/surgical_drapes{pixel_y = -5} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+5,12: /obj/effect/landmark/abductor/agent{team_number = 3} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+6,12: /obj/structure/table/abductor | /obj/machinery/recharger{pixel_x = 7} | /obj/item/paper/guides/antag/abductor{pixel_x = -5} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+7,12: /turf/closed/indestructible/abductor{icon_state = "alien13"} | /area/centcom/abductor_ship
+8,12: /turf/cordon | /area/misc/cordon
+9,12: /turf/closed/indestructible/abductor{icon_state = "alien12"} | /area/centcom/abductor_ship
+10,12: /obj/structure/table/abductor | /obj/item/hemostat/alien{pixel_y = 16} | /obj/item/surgicaldrill/alien{pixel_y = -7} | /obj/item/retractor/alien{pixel_y = 4} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+11,12: /obj/effect/landmark/abductor/scientist{team_number = 4} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+12,12: /obj/structure/table/optable/abductor | /obj/item/surgical_drapes{pixel_y = -5} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+13,12: /obj/effect/landmark/abductor/agent{team_number = 4} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+14,12: /obj/structure/table/abductor | /obj/machinery/recharger{pixel_x = 7} | /obj/item/paper/guides/antag/abductor{pixel_x = -5} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+15,12: /turf/closed/indestructible/abductor{icon_state = "alien13"} | /area/centcom/abductor_ship
+1,11: /turf/closed/indestructible/abductor{icon_state = "alien10"} | /area/centcom/abductor_ship
+2,11: /obj/item/scalpel/alien{pixel_y = 7} | /obj/structure/table/abductor | /obj/item/cautery/alien{pixel_y = 15} | /obj/item/circular_saw/alien{pixel_y = -2} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+3,11: /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+4,11: /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+5,11: /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+6,11: /obj/machinery/limbgrower/fullupgrade | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+7,11: /turf/closed/indestructible/abductor{icon_state = "alien11"} | /area/centcom/abductor_ship
+8,11: /turf/cordon | /area/misc/cordon
+9,11: /turf/closed/indestructible/abductor{icon_state = "alien10"} | /area/centcom/abductor_ship
+10,11: /obj/item/scalpel/alien{pixel_y = 7} | /obj/structure/table/abductor | /obj/item/cautery/alien{pixel_y = 15} | /obj/item/circular_saw/alien{pixel_y = -2} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+11,11: /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+12,11: /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+13,11: /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+14,11: /obj/machinery/limbgrower/fullupgrade | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+15,11: /turf/closed/indestructible/abductor{icon_state = "alien11"} | /area/centcom/abductor_ship
+1,10: /turf/closed/indestructible/abductor{icon_state = "alien6"} | /area/centcom/abductor_ship
+2,10: /turf/closed/indestructible/abductor{icon_state = "alien7"} | /area/centcom/abductor_ship
+3,10: /obj/machinery/abductor/gland_dispenser | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+4,10: /obj/structure/table/abductor | /obj/item/toy/plush/abductor{pixel_x = -7; pixel_y = 14} | /obj/item/toy/plush/abductor/agent{pixel_x = 9; pixel_y = 2} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+5,10: /obj/structure/bed/abductor | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+6,10: /turf/closed/indestructible/abductor{icon_state = "alien8"} | /area/centcom/abductor_ship
+7,10: /turf/closed/indestructible/abductor{icon_state = "alien9"} | /area/centcom/abductor_ship
+8,10: /turf/cordon | /area/misc/cordon
+9,10: /turf/closed/indestructible/abductor{icon_state = "alien6"} | /area/centcom/abductor_ship
+10,10: /turf/closed/indestructible/abductor{icon_state = "alien7"} | /area/centcom/abductor_ship
+11,10: /obj/machinery/abductor/gland_dispenser | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+12,10: /obj/structure/table/abductor | /obj/item/toy/plush/abductor{pixel_x = -7; pixel_y = 14} | /obj/item/toy/plush/abductor/agent{pixel_x = 9; pixel_y = 2} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+13,10: /obj/structure/bed/abductor | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+14,10: /turf/closed/indestructible/abductor{icon_state = "alien8"} | /area/centcom/abductor_ship
+15,10: /turf/closed/indestructible/abductor{icon_state = "alien9"} | /area/centcom/abductor_ship
+1,9: /turf/cordon | /area/misc/cordon
+2,9: /turf/closed/indestructible/abductor | /area/centcom/abductor_ship
+3,9: /turf/closed/indestructible/abductor{icon_state = "alien2"} | /area/centcom/abductor_ship
+4,9: /turf/closed/indestructible/abductor{icon_state = "alien3"} | /area/centcom/abductor_ship
+5,9: /turf/closed/indestructible/abductor{icon_state = "alien4"} | /area/centcom/abductor_ship
+6,9: /turf/closed/indestructible/abductor{icon_state = "alien5"} | /area/centcom/abductor_ship
+7,9: /turf/cordon | /area/misc/cordon
+8,9: /turf/cordon | /area/misc/cordon
+9,9: /turf/cordon | /area/misc/cordon
+10,9: /turf/closed/indestructible/abductor | /area/centcom/abductor_ship
+11,9: /turf/closed/indestructible/abductor{icon_state = "alien2"} | /area/centcom/abductor_ship
+12,9: /turf/closed/indestructible/abductor{icon_state = "alien3"} | /area/centcom/abductor_ship
+13,9: /turf/closed/indestructible/abductor{icon_state = "alien4"} | /area/centcom/abductor_ship
+14,9: /turf/closed/indestructible/abductor{icon_state = "alien5"} | /area/centcom/abductor_ship
+15,9: /turf/cordon | /area/misc/cordon
+1,8: /turf/cordon | /area/misc/cordon
+2,8: /turf/cordon | /area/misc/cordon
+3,8: /turf/cordon | /area/misc/cordon
+4,8: /turf/cordon | /area/misc/cordon
+5,8: /turf/cordon | /area/misc/cordon
+6,8: /turf/cordon | /area/misc/cordon
+7,8: /turf/cordon | /area/misc/cordon
+8,8: /turf/cordon | /area/misc/cordon
+9,8: /turf/cordon | /area/misc/cordon
+10,8: /turf/cordon | /area/misc/cordon
+11,8: /turf/cordon | /area/misc/cordon
+12,8: /turf/cordon | /area/misc/cordon
+13,8: /turf/cordon | /area/misc/cordon
+14,8: /turf/cordon | /area/misc/cordon
+15,8: /turf/cordon | /area/misc/cordon
+1,7: /turf/cordon | /area/misc/cordon
+2,7: /turf/closed/indestructible/abductor{icon_state = "alien20"} | /area/centcom/abductor_ship
+3,7: /turf/closed/indestructible/abductor{icon_state = "alien21"} | /area/centcom/abductor_ship
+4,7: /turf/closed/indestructible/abductor{icon_state = "alien22"} | /area/centcom/abductor_ship
+5,7: /turf/closed/indestructible/abductor{icon_state = "alien23"} | /area/centcom/abductor_ship
+6,7: /turf/closed/indestructible/abductor{icon_state = "alien24"} | /area/centcom/abductor_ship
+7,7: /turf/cordon | /area/misc/cordon
+8,7: /turf/cordon | /area/misc/cordon
+9,7: /turf/cordon | /area/misc/cordon
+10,7: /turf/closed/indestructible/abductor{icon_state = "alien20"} | /area/centcom/abductor_ship
+11,7: /turf/closed/indestructible/abductor{icon_state = "alien21"} | /area/centcom/abductor_ship
+12,7: /turf/closed/indestructible/abductor{icon_state = "alien22"} | /area/centcom/abductor_ship
+13,7: /turf/closed/indestructible/abductor{icon_state = "alien23"} | /area/centcom/abductor_ship
+14,7: /turf/closed/indestructible/abductor{icon_state = "alien24"} | /area/centcom/abductor_ship
+15,7: /turf/cordon | /area/misc/cordon
+1,6: /turf/closed/indestructible/abductor{icon_state = "alien16"} | /area/centcom/abductor_ship
+2,6: /turf/closed/indestructible/abductor{icon_state = "alien17"} | /area/centcom/abductor_ship
+3,6: /obj/machinery/abductor/experiment{team_number = 1} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+4,6: /obj/machinery/abductor/console{team_number = 1} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+5,6: /obj/machinery/abductor/pad{team_number = 1} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+6,6: /turf/closed/indestructible/abductor{icon_state = "alien18"} | /area/centcom/abductor_ship
+7,6: /turf/closed/indestructible/abductor{icon_state = "alien19"} | /area/centcom/abductor_ship
+8,6: /turf/cordon | /area/misc/cordon
+9,6: /turf/closed/indestructible/abductor{icon_state = "alien16"} | /area/centcom/abductor_ship
+10,6: /turf/closed/indestructible/abductor{icon_state = "alien17"} | /area/centcom/abductor_ship
+11,6: /obj/machinery/abductor/experiment{team_number = 2} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+12,6: /obj/machinery/abductor/console{team_number = 2} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+13,6: /obj/machinery/abductor/pad{team_number = 2} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+14,6: /turf/closed/indestructible/abductor{icon_state = "alien18"} | /area/centcom/abductor_ship
+15,6: /turf/closed/indestructible/abductor{icon_state = "alien19"} | /area/centcom/abductor_ship
+1,5: /turf/closed/indestructible/abductor{icon_state = "alien14"} | /area/centcom/abductor_ship
+2,5: /obj/machinery/computer/camera_advanced/abductor{team_number = 1} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+3,5: /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+4,5: /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+5,5: /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+6,5: /obj/structure/closet/abductor | /obj/item/storage/box/alienhandcuffs | /obj/item/reagent_containers/cup/beaker/synthflesh | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+7,5: /turf/closed/indestructible/abductor{icon_state = "alien15"} | /area/centcom/abductor_ship
+8,5: /turf/cordon | /area/misc/cordon
+9,5: /turf/closed/indestructible/abductor{icon_state = "alien14"} | /area/centcom/abductor_ship
+10,5: /obj/machinery/computer/camera_advanced/abductor{team_number = 2} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+11,5: /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+12,5: /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+13,5: /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+14,5: /obj/structure/closet/abductor | /obj/item/storage/box/alienhandcuffs | /obj/item/reagent_containers/cup/beaker/synthflesh | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+15,5: /turf/closed/indestructible/abductor{icon_state = "alien15"} | /area/centcom/abductor_ship
+1,4: /turf/closed/indestructible/abductor{icon_state = "alien12"} | /area/centcom/abductor_ship
+2,4: /obj/structure/table/abductor | /obj/item/hemostat/alien{pixel_y = 16} | /obj/item/surgicaldrill/alien{pixel_y = -7} | /obj/item/retractor/alien{pixel_y = 4} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+3,4: /obj/effect/landmark/abductor/scientist | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+4,4: /obj/structure/table/optable/abductor | /obj/item/surgical_drapes{pixel_y = -5} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+5,4: /obj/effect/landmark/abductor/agent | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+6,4: /obj/structure/table/abductor | /obj/machinery/recharger{pixel_x = 7} | /obj/item/paper/guides/antag/abductor{pixel_x = -5} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+7,4: /turf/closed/indestructible/abductor{icon_state = "alien13"} | /area/centcom/abductor_ship
+8,4: /turf/cordon | /area/misc/cordon
+9,4: /turf/closed/indestructible/abductor{icon_state = "alien12"} | /area/centcom/abductor_ship
+10,4: /obj/structure/table/abductor | /obj/item/hemostat/alien{pixel_y = 16} | /obj/item/surgicaldrill/alien{pixel_y = -7} | /obj/item/retractor/alien{pixel_y = 4} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+11,4: /obj/effect/landmark/abductor/scientist{team_number = 2} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+12,4: /obj/structure/table/optable/abductor | /obj/item/surgical_drapes{pixel_y = -5} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+13,4: /obj/effect/landmark/abductor/agent{team_number = 2} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+14,4: /obj/structure/table/abductor | /obj/machinery/recharger{pixel_x = 7} | /obj/item/paper/guides/antag/abductor{pixel_x = -5} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+15,4: /turf/closed/indestructible/abductor{icon_state = "alien13"} | /area/centcom/abductor_ship
+1,3: /turf/closed/indestructible/abductor{icon_state = "alien10"} | /area/centcom/abductor_ship
+2,3: /obj/item/scalpel/alien{pixel_y = 7} | /obj/structure/table/abductor | /obj/item/cautery/alien{pixel_y = 15} | /obj/item/circular_saw/alien{pixel_y = -2} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+3,3: /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+4,3: /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+5,3: /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+6,3: /obj/machinery/limbgrower/fullupgrade | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+7,3: /turf/closed/indestructible/abductor{icon_state = "alien11"} | /area/centcom/abductor_ship
+8,3: /turf/cordon | /area/misc/cordon
+9,3: /turf/closed/indestructible/abductor{icon_state = "alien10"} | /area/centcom/abductor_ship
+10,3: /obj/item/scalpel/alien{pixel_y = 7} | /obj/structure/table/abductor | /obj/item/cautery/alien{pixel_y = 15} | /obj/item/circular_saw/alien{pixel_y = -2} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+11,3: /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+12,3: /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+13,3: /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+14,3: /obj/machinery/limbgrower/fullupgrade | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+15,3: /turf/closed/indestructible/abductor{icon_state = "alien11"} | /area/centcom/abductor_ship
+1,2: /turf/closed/indestructible/abductor{icon_state = "alien6"} | /area/centcom/abductor_ship
+2,2: /turf/closed/indestructible/abductor{icon_state = "alien7"} | /area/centcom/abductor_ship
+3,2: /obj/machinery/abductor/gland_dispenser | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+4,2: /obj/structure/table/abductor | /obj/item/toy/plush/abductor{pixel_x = -7; pixel_y = 14} | /obj/item/toy/plush/abductor/agent{pixel_x = 9; pixel_y = 2} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+5,2: /obj/structure/bed/abductor | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+6,2: /turf/closed/indestructible/abductor{icon_state = "alien8"} | /area/centcom/abductor_ship
+7,2: /turf/closed/indestructible/abductor{icon_state = "alien9"} | /area/centcom/abductor_ship
+8,2: /turf/cordon | /area/misc/cordon
+9,2: /turf/closed/indestructible/abductor{icon_state = "alien6"} | /area/centcom/abductor_ship
+10,2: /turf/closed/indestructible/abductor{icon_state = "alien7"} | /area/centcom/abductor_ship
+11,2: /obj/machinery/abductor/gland_dispenser | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+12,2: /obj/structure/table/abductor | /obj/item/toy/plush/abductor{pixel_x = -7; pixel_y = 14} | /obj/item/toy/plush/abductor/agent{pixel_x = 9; pixel_y = 2} | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+13,2: /obj/structure/bed/abductor | /turf/open/floor/plating/abductor | /area/centcom/abductor_ship
+14,2: /turf/closed/indestructible/abductor{icon_state = "alien8"} | /area/centcom/abductor_ship
+15,2: /turf/closed/indestructible/abductor{icon_state = "alien9"} | /area/centcom/abductor_ship
+1,1: /turf/cordon | /area/misc/cordon
+2,1: /turf/closed/indestructible/abductor | /area/centcom/abductor_ship
+3,1: /turf/closed/indestructible/abductor{icon_state = "alien2"} | /area/centcom/abductor_ship
+4,1: /turf/closed/indestructible/abductor{icon_state = "alien3"} | /area/centcom/abductor_ship
+5,1: /turf/closed/indestructible/abductor{icon_state = "alien4"} | /area/centcom/abductor_ship
+6,1: /turf/closed/indestructible/abductor{icon_state = "alien5"} | /area/centcom/abductor_ship
+7,1: /turf/cordon | /area/misc/cordon
+8,1: /turf/cordon | /area/misc/cordon
+9,1: /turf/cordon | /area/misc/cordon
+10,1: /turf/closed/indestructible/abductor | /area/centcom/abductor_ship
+11,1: /turf/closed/indestructible/abductor{icon_state = "alien2"} | /area/centcom/abductor_ship
+12,1: /turf/closed/indestructible/abductor{icon_state = "alien3"} | /area/centcom/abductor_ship
+13,1: /turf/closed/indestructible/abductor{icon_state = "alien4"} | /area/centcom/abductor_ship
+14,1: /turf/closed/indestructible/abductor{icon_state = "alien5"} | /area/centcom/abductor_ship
+15,1: /turf/cordon | /area/misc/cordon
+
+[chunk 1 1 2]
+1,15: /turf/open/water | /area/awaymission/beach
+2,15: /turf/open/water | /area/awaymission/beach
+3,15: /turf/open/water | /area/awaymission/beach
+4,15: /turf/open/water | /area/awaymission/beach
+5,15: /turf/open/water | /area/awaymission/beach
+6,15: /turf/open/water | /area/awaymission/beach
+7,15: /turf/open/water | /area/awaymission/beach
+8,15: /turf/open/water | /area/awaymission/beach
+9,15: /turf/open/water | /area/awaymission/beach
+10,15: /turf/open/water | /area/awaymission/beach
+11,15: /turf/open/water | /area/awaymission/beach
+12,15: /turf/open/water | /area/awaymission/beach
+13,15: /turf/open/water | /area/awaymission/beach
+14,15: /turf/open/water | /area/awaymission/beach
+15,15: /turf/open/water | /area/awaymission/beach
+1,14: /turf/open/water | /area/awaymission/beach
+2,14: /turf/open/water | /area/awaymission/beach
+3,14: /turf/open/water | /area/awaymission/beach
+4,14: /turf/open/water | /area/awaymission/beach
+5,14: /turf/open/water | /area/awaymission/beach
+6,14: /turf/open/water | /area/awaymission/beach
+7,14: /turf/open/water | /area/awaymission/beach
+8,14: /turf/open/water | /area/awaymission/beach
+9,14: /turf/open/water | /area/awaymission/beach
+10,14: /turf/open/water | /area/awaymission/beach
+11,14: /turf/open/water | /area/awaymission/beach
+12,14: /turf/open/water | /area/awaymission/beach
+13,14: /turf/open/water | /area/awaymission/beach
+14,14: /turf/open/water | /area/awaymission/beach
+15,14: /turf/open/water | /area/awaymission/beach
+1,13: /turf/open/water | /area/awaymission/beach
+2,13: /turf/open/water | /area/awaymission/beach
+3,13: /turf/open/water | /area/awaymission/beach
+4,13: /turf/open/water | /area/awaymission/beach
+5,13: /turf/open/water | /area/awaymission/beach
+6,13: /turf/open/water | /area/awaymission/beach
+7,13: /turf/open/water | /area/awaymission/beach
+8,13: /turf/open/water | /area/awaymission/beach
+9,13: /turf/open/water | /area/awaymission/beach
+10,13: /turf/open/water | /area/awaymission/beach
+11,13: /turf/open/water | /area/awaymission/beach
+12,13: /turf/open/water | /area/awaymission/beach
+13,13: /turf/open/water | /area/awaymission/beach
+14,13: /turf/open/water | /area/awaymission/beach
+15,13: /turf/open/water | /area/awaymission/beach
+1,12: /turf/open/water | /area/awaymission/beach
+2,12: /turf/open/water | /area/awaymission/beach
+3,12: /turf/open/water | /area/awaymission/beach
+4,12: /turf/open/water | /area/awaymission/beach
+5,12: /turf/open/water | /area/awaymission/beach
+6,12: /turf/open/water | /area/awaymission/beach
+7,12: /turf/open/water | /area/awaymission/beach
+8,12: /turf/open/water | /area/awaymission/beach
+9,12: /turf/open/water | /area/awaymission/beach
+10,12: /turf/open/water | /area/awaymission/beach
+11,12: /turf/open/water | /area/awaymission/beach
+12,12: /turf/open/water | /area/awaymission/beach
+13,12: /turf/open/water | /area/awaymission/beach
+14,12: /turf/open/water | /area/awaymission/beach
+15,12: /turf/open/water | /area/awaymission/beach
+1,11: /turf/open/water | /area/awaymission/beach
+2,11: /turf/open/water | /area/awaymission/beach
+3,11: /turf/open/water | /area/awaymission/beach
+4,11: /turf/open/water | /area/awaymission/beach
+5,11: /turf/open/water | /area/awaymission/beach
+6,11: /turf/open/water | /area/awaymission/beach
+7,11: /turf/open/water | /area/awaymission/beach
+8,11: /turf/open/water | /area/awaymission/beach
+9,11: /turf/open/water | /area/awaymission/beach
+10,11: /turf/open/water | /area/awaymission/beach
+11,11: /turf/open/water | /area/awaymission/beach
+12,11: /turf/open/water | /area/awaymission/beach
+13,11: /turf/open/water | /area/awaymission/beach
+14,11: /turf/open/water | /area/awaymission/beach
+15,11: /turf/open/water | /area/awaymission/beach
+1,10: /turf/open/water | /area/awaymission/beach
+2,10: /turf/open/water | /area/awaymission/beach
+3,10: /turf/open/water | /area/awaymission/beach
+4,10: /turf/open/water | /area/awaymission/beach
+5,10: /turf/open/water | /area/awaymission/beach
+6,10: /turf/open/water | /area/awaymission/beach
+7,10: /turf/open/water | /area/awaymission/beach
+8,10: /turf/open/water | /area/awaymission/beach
+9,10: /turf/open/water | /area/awaymission/beach
+10,10: /turf/open/water | /area/awaymission/beach
+11,10: /turf/open/water | /area/awaymission/beach
+12,10: /turf/open/water | /area/awaymission/beach
+13,10: /turf/open/water | /area/awaymission/beach
+14,10: /turf/open/water | /area/awaymission/beach
+15,10: /turf/open/water | /area/awaymission/beach
+1,9: /turf/open/water | /area/awaymission/beach
+2,9: /turf/open/water | /area/awaymission/beach
+3,9: /turf/open/water | /area/awaymission/beach
+4,9: /turf/open/water | /area/awaymission/beach
+5,9: /turf/open/water | /area/awaymission/beach
+6,9: /turf/open/water | /area/awaymission/beach
+7,9: /turf/open/water | /area/awaymission/beach
+8,9: /turf/open/water | /area/awaymission/beach
+9,9: /turf/open/water | /area/awaymission/beach
+10,9: /turf/open/water | /area/awaymission/beach
+11,9: /turf/open/water | /area/awaymission/beach
+12,9: /turf/open/water | /area/awaymission/beach
+13,9: /turf/open/water | /area/awaymission/beach
+14,9: /turf/open/water | /area/awaymission/beach
+15,9: /turf/open/water | /area/awaymission/beach
+1,8: /turf/open/water | /area/awaymission/beach
+2,8: /turf/open/water | /area/awaymission/beach
+3,8: /turf/open/water | /area/awaymission/beach
+4,8: /turf/open/water | /area/awaymission/beach
+5,8: /turf/open/water | /area/awaymission/beach
+6,8: /turf/open/water | /area/awaymission/beach
+7,8: /turf/open/water | /area/awaymission/beach
+8,8: /turf/open/water | /area/awaymission/beach
+9,8: /turf/open/water | /area/awaymission/beach
+10,8: /turf/open/water | /area/awaymission/beach
+11,8: /turf/open/water | /area/awaymission/beach
+12,8: /turf/open/water | /area/awaymission/beach
+13,8: /turf/open/water | /area/awaymission/beach
+14,8: /turf/open/water | /area/awaymission/beach
+15,8: /turf/open/water | /area/awaymission/beach
+1,7: /turf/open/water | /area/awaymission/beach
+2,7: /turf/open/water | /area/awaymission/beach
+3,7: /turf/open/water | /area/awaymission/beach
+4,7: /turf/open/water | /area/awaymission/beach
+5,7: /turf/open/water | /area/awaymission/beach
+6,7: /turf/open/water | /area/awaymission/beach
+7,7: /turf/open/water | /area/awaymission/beach
+8,7: /turf/open/water | /area/awaymission/beach
+9,7: /turf/open/water | /area/awaymission/beach
+10,7: /turf/open/water | /area/awaymission/beach
+11,7: /turf/open/water | /area/awaymission/beach
+12,7: /turf/open/water | /area/awaymission/beach
+13,7: /turf/open/water | /area/awaymission/beach
+14,7: /turf/open/water | /area/awaymission/beach
+15,7: /turf/open/water | /area/awaymission/beach
+1,6: /turf/open/water | /area/awaymission/beach
+2,6: /turf/open/water | /area/awaymission/beach
+3,6: /turf/open/water | /area/awaymission/beach
+4,6: /turf/open/water | /area/awaymission/beach
+5,6: /turf/open/water | /area/awaymission/beach
+6,6: /turf/open/water | /area/awaymission/beach
+7,6: /turf/open/water | /area/awaymission/beach
+8,6: /turf/open/water | /area/awaymission/beach
+9,6: /turf/open/water | /area/awaymission/beach
+10,6: /turf/open/water | /area/awaymission/beach
+11,6: /turf/open/water | /area/awaymission/beach
+12,6: /turf/open/water | /area/awaymission/beach
+13,6: /turf/open/water | /area/awaymission/beach
+14,6: /turf/open/water | /area/awaymission/beach
+15,6: /turf/open/water | /area/awaymission/beach
+1,5: /turf/open/water | /area/awaymission/beach
+2,5: /turf/open/water | /area/awaymission/beach
+3,5: /turf/open/water | /area/awaymission/beach
+4,5: /turf/open/water | /area/awaymission/beach
+5,5: /turf/open/water | /area/awaymission/beach
+6,5: /turf/open/water | /area/awaymission/beach
+7,5: /turf/open/water | /area/awaymission/beach
+8,5: /turf/open/water | /area/awaymission/beach
+9,5: /turf/open/water | /area/awaymission/beach
+10,5: /turf/open/water | /area/awaymission/beach
+11,5: /turf/open/water | /area/awaymission/beach
+12,5: /turf/open/water | /area/awaymission/beach
+13,5: /turf/open/water | /area/awaymission/beach
+14,5: /turf/open/water | /area/awaymission/beach
+15,5: /turf/open/water | /area/awaymission/beach
+1,4: /turf/open/water | /area/awaymission/beach
+2,4: /turf/open/water | /area/awaymission/beach
+3,4: /turf/open/water | /area/awaymission/beach
+4,4: /turf/open/water | /area/awaymission/beach
+5,4: /turf/open/water | /area/awaymission/beach
+6,4: /turf/open/water | /area/awaymission/beach
+7,4: /turf/open/water | /area/awaymission/beach
+8,4: /turf/open/water | /area/awaymission/beach
+9,4: /turf/open/water | /area/awaymission/beach
+10,4: /turf/open/water | /area/awaymission/beach
+11,4: /turf/open/water | /area/awaymission/beach
+12,4: /turf/open/water | /area/awaymission/beach
+13,4: /turf/open/water | /area/awaymission/beach
+14,4: /turf/open/water | /area/awaymission/beach
+15,4: /turf/open/water | /area/awaymission/beach
+1,3: /turf/open/water | /area/awaymission/beach
+2,3: /turf/open/water | /area/awaymission/beach
+3,3: /turf/open/water | /area/awaymission/beach
+4,3: /turf/open/water | /area/awaymission/beach
+5,3: /turf/open/water | /area/awaymission/beach
+6,3: /turf/open/water | /area/awaymission/beach
+7,3: /turf/open/water | /area/awaymission/beach
+8,3: /turf/open/water | /area/awaymission/beach
+9,3: /turf/open/water | /area/awaymission/beach
+10,3: /turf/open/water | /area/awaymission/beach
+11,3: /turf/open/water | /area/awaymission/beach
+12,3: /turf/open/water | /area/awaymission/beach
+13,3: /turf/open/water | /area/awaymission/beach
+14,3: /turf/open/water | /area/awaymission/beach
+15,3: /turf/open/water | /area/awaymission/beach
+1,2: /turf/open/water | /area/awaymission/beach
+2,2: /turf/open/water | /area/awaymission/beach
+3,2: /turf/open/water | /area/awaymission/beach
+4,2: /turf/open/water | /area/awaymission/beach
+5,2: /turf/open/water | /area/awaymission/beach
+6,2: /turf/open/water | /area/awaymission/beach
+7,2: /turf/open/water | /area/awaymission/beach
+8,2: /turf/open/water | /area/awaymission/beach
+9,2: /turf/open/water | /area/awaymission/beach
+10,2: /turf/open/water | /area/awaymission/beach
+11,2: /turf/open/water | /area/awaymission/beach
+12,2: /turf/open/water | /area/awaymission/beach
+13,2: /turf/open/water | /area/awaymission/beach
+14,2: /turf/open/water | /area/awaymission/beach
+15,2: /turf/open/water | /area/awaymission/beach
+1,1: /turf/open/water | /area/awaymission/beach
+2,1: /turf/open/water | /area/awaymission/beach
+3,1: /turf/open/water | /area/awaymission/beach
+4,1: /turf/open/water | /area/awaymission/beach
+5,1: /turf/open/water | /area/awaymission/beach
+6,1: /turf/open/water | /area/awaymission/beach
+7,1: /turf/open/water | /area/awaymission/beach
+8,1: /turf/open/water | /area/awaymission/beach
+9,1: /turf/open/water | /area/awaymission/beach
+10,1: /turf/open/water | /area/awaymission/beach
+11,1: /turf/open/water | /area/awaymission/beach
+12,1: /turf/open/water | /area/awaymission/beach
+13,1: /turf/open/water | /area/awaymission/beach
+14,1: /turf/open/water | /area/awaymission/beach
+15,1: /turf/open/water | /area/awaymission/beach

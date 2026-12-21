@@ -1588,9 +1588,9 @@ public partial class obj_item_clothing_head_helmet_plate_crusader_prophet_blue :
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:624
-[DmPath("/obj/item/clothing/head/helmet/abductor"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_head_helmet_abductor : obj_item_clothing_head_helmet
+// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:624 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/head/helmet/abductor")]
+public partial class obj_item_clothing_head_helmet_abductor
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:624
     public obj_item_clothing_head_helmet_abductor()

@@ -1199,6 +1199,16 @@
 /datum/mutation	quality	decl	code/datums/mutations/_mutations.dm:30	{"K":"null","N":0}
 /datum/mutation	blocks	decl	code/datums/mutations/_mutations.dm:58	{"K":"num","N":4}
 /datum/mutation	alias	decl	code/datums/mutations/_mutations.dm:62	{"K":"null","N":0}
+/datum/antagonist/abductor	team	decl	code/modules/antagonists/abductor/abductor.dm:11	{"K":"null","N":0}
+/datum/antagonist/abductor	name	override	code/modules/antagonists/abductor/abductor.dm:2	{"K":"str","N":0,"S":"\uFF11Abductor"}
+/datum/antagonist/abductor	roundend_category	override	code/modules/antagonists/abductor/abductor.dm:3	{"K":"str","N":0,"S":"abductors"}
+/datum/antagonist/abductor	antagpanel_category	override	code/modules/antagonists/abductor/abductor.dm:4	{"K":"str","N":0,"S":"Abductors"}
+/datum/antagonist/abductor	pref_flag	override	code/modules/antagonists/abductor/abductor.dm:5	{"K":"str","N":0,"S":"Abductor"}
+/datum/antagonist/abductor	antag_hud_name	override	code/modules/antagonists/abductor/abductor.dm:6	{"K":"str","N":0,"S":"abductor"}
+/datum/antagonist/abductor	show_in_antagpanel	override	code/modules/antagonists/abductor/abductor.dm:7	{"K":"num","N":0}
+/datum/antagonist/abductor	show_to_ghosts	override	code/modules/antagonists/abductor/abductor.dm:8	{"K":"num","N":1}
+/datum/antagonist/abductor	suicide_cry	override	code/modules/antagonists/abductor/abductor.dm:9	{"K":"str","N":0,"S":"FOR THE MOTHERSHIP!!"}
+/datum/antagonist/abductor	stinger_sound	override	code/modules/antagonists/abductor/abductor.dm:10	{"K":"res","N":0,"S":"sound/music/antag/ayylien.ogg"}
 /datum/antagonist/brother	special_role	decl	code/modules/antagonists/brother/brother.dm:5	{"K":"str","N":0,"S":"Blood Brother"}
 /datum/antagonist/brother	team	decl	code/modules/antagonists/brother/brother.dm:14	{"K":"null","N":0}
 /datum/antagonist/brother	name	override	code/modules/antagonists/brother/brother.dm:2	{"K":"str","N":0,"S":"\uFF11Brother"}

@@ -298,7 +298,7 @@ shows "not ported yet") or signals nobody registers yet:
 
 | Where (tg) | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
-| `code/datums/elements/drag_activation.dm`, the receivers left in `Generated/Types/UndeclaredOverrides.g.cs` | the receivers of types not ported yet, which D132 refuses with "not ported yet": the abductors' experiment machine (`experiment.dm:26`), the inert car's kidnapping (`car.dm:27`); the sleeper, the DNA scanner, the microwave, the implant chair and the pet carrier are live | a drag onto such a thing | with the abductors, the cars | `Generated/Types/UndeclaredOverrides.g.cs` |
+| `code/datums/elements/drag_activation.dm`, the receivers left in `Generated/Types/UndeclaredOverrides.g.cs` | the receivers of types not ported yet, which D132 refuses with "not ported yet": the inert car's kidnapping (`car.dm:27`); the sleeper, the DNA scanner, the microwave, the implant chair and the pet carrier are live | a drag onto such a thing | with the abductors, the cars | `Generated/Types/UndeclaredOverrides.g.cs` |
 
 ## 7. Construction left inert or for later (M5 slice 4, 2026-10-15)
 
@@ -700,7 +700,7 @@ bioscrambler and dimensional anomalies (`anomalies_vortex.dm`, `anomalies_bioscr
 |---|---|---|---|---|
 | `code/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.dm:160` | the rift's arrival: the living who walk in land on CentCom's evacuation area, paralysed, bruised and flashed. Live where the CentCom level loads (D299); the `Dm.Deferred` is only the guard of a world without it (the test rooms), where tg's do-while would pick forever | a living one walking into the rift in a world without CentCom | never (a guard) | `modules/power/supermatter/supermatter_delamination/cascade_delam_objects.cs` |
 | `code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:243-508` | the floors, walls, objects and random spawns the themes put in (grass, carpets, fake basalt and pits, bronze, abductor and light floors, wood, bamboo, snow, cult and bronze walls, wooden, bronze and material airlocks, platforms, flora, monkeys, goldgrubs, ...) are tg's types; those whose own code is not translated are made inert (D112: drawn with their sprite, their own behaviour waits for its milestone) | a dimensional anomaly | with each type's milestone (M8 to M10+) | (generated, inert) |
-| `code/modules/mob/living/carbon/carbon_defense.dm:621` | `bioscramble`: an inert organ type picked is not put in (DEVIATION(DV89)): the last inert organs are the antagonists' (the abductors' glands; the slaughter demon's heart is live since section 396, the heretic's corrupt organs since section 399); every bodypart type is live since the peg limbs (section 312) | the bioscrambler anomaly's pulse | with those antagonists | `modules/mob/living/carbon/carbon_defense.cs` |
+| `code/modules/mob/living/carbon/carbon_defense.dm:621` | `bioscramble`: an inert organ type picked is not put in (DEVIATION(DV89)): no inert organ is left (the abductors' glands are live since section 401, the slaughter demon's heart since section 396, the heretic's corrupt organs since section 399); every bodypart type is live since the peg limbs (section 312) | the bioscrambler anomaly's pulse | with those antagonists | `modules/mob/living/carbon/carbon_defense.cs` |
 
 ## 39. The lighting left for later (M7 lighting slice L1, D168)
 
@@ -1760,7 +1760,6 @@ NoticeBoard, Photocopier, Fax, NtosFaxBond. The deferred leaves and what stays i
 |---|---|---|---|---|
 | `paperwork.dm:65` | the chameleon stamp's `update_look` (`Dm.Deferred`): the chameleon actions are inert | a chameleon stamp on paperwork | antagonists | `paperwork/paperwork.cs` |
 | `fax.dm:366` | `send_special`'s request manager entry and the admins' fax message (`Dm.Deferred`; the forced fax in a supply pod came with gaps P4d) | a fax to CentCom or the Syndicate | admin tooling | `paperwork/fax.cs` |
-| `abductor_items.dm:318` | the abductors' guide (`/obj/item/paper/guides/antag/abductor`: its `click_alt` that stops the paperplane fold): the type stays inert, an inert Initialize stub would skip the paper's own (the red pill junk mail, the forgotten ship's code, Hilbert's note, the away mission's pamphlet, the valentine and the secret recipes are live) | its antagonist | with the abductors (antagonists) | (inert) |
 | `paper.dm:516`, `stamps.dm:22` | the stamps' and logos' tgui assets: the client draws the stamps from tg's icons (DV44, DV300 proposed) | the PaperSheet window | DV300 | `paperwork/paper.cs` |
 
 ## 130. The antagonist core (syndicate A1, D316)
@@ -1840,7 +1839,7 @@ not yet ported stay inert and weigh 0 (never picked, neither queued nor executed
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, blood cult, nuclear and clown operatives (N1, N3), revolution, spies; pirates (live since A23), xenomorphs, space dragon, abductors, space ninja, revenant (live since A15), spiders (live since A22), space changelings (K1), voidwalker (live since A25), fugitives (live since A26), morph, blob infection (blob plan B7); the latejoin changeling (K1) and revolution; the midround wizard (`dynamic_ruleset_midround.dm:288`, the wizard sweep, section 311) | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
+| `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, blood cult, nuclear and clown operatives (N1, N3), revolution, spies; pirates (live since A23), xenomorphs, space dragon, abductors (live since A19), space ninja, revenant (live since A15), spiders (live since A22), space changelings (K1), voidwalker (live since A25), fugitives (live since A26), morph, blob infection (blob plan B7); the latejoin changeling (K1) and revolution; the midround wizard (`dynamic_ruleset_midround.dm:288`, the wizard sweep, section 311) | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
 | `communications.dm:83` | the round-start report's logo picture (the asset transport, DV44; the station goals came with gaps R1, the station traits' lines with gaps R2) | the round-start command report | DV44 | `datums/communications.cs` |
 | `universal_icon.dm:443-452`, `:466-479` | `get_flat_uni_icon`'s runtime icon files and the state's dir count (the server reads no .dmi, D104: the recipe names no dir, so the client draws the picture's own dir; `icon_exists` reads the generated state table since silicons SI4) | an antagonist's picture | not ported (D104) | `universal_icon.cs` |
 | `antags.dm:146` | the spritesheet's pictures are made the first time a menu asks (tg makes them at the assets' early init; a shortcut, so the dummies do not shift every round's world ids) | the Antagonists page | DV44 | `middleware/antags.cs` |
@@ -2178,7 +2177,6 @@ global list of beacons; the networked pack, core and beacon came with gaps LV1, 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `fulton.dm:121-129`, `:138-196` (client) | a lifted thing the client draws as a 3D model (a crate, a closet) shows neither the balloon overlay nor the rise and the descent: the static props' models play no `animate()` chain and draw no overlay (a lifted mob is a node and shows both, DV377); the thing still lands at the beacon | a fulton pack used on a crate | the client's static props | `MapRenderer.cs` |
-| `lazy_template.dm:130-156` | the other lazy templates' maps (the abductor ships; the ninja den, the nukie base and elevator, the wizard den, the voidwalker void and the heretic's shadow realm are converted) are not converted: their load CRASHes on the missing map | their antagonists | their packages | `tools/Anomaly.Tools.Maps/Program.cs` |
 
 ## 147. The martial arts (syndicate X3, D316)
 
@@ -2243,7 +2241,6 @@ are hidden shuttles), `get_overlap`, `ISINRANGE_EX`, `get_linked_z_levels_in_ran
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `camera_advanced.dm:150`; `construction_console.dm` | the abductor's and the base construction consoles (their own types, inert; the human AI's came with gaps JB1) | Meta's aux base console | their departments | (generated) |
 
 ## 149. The nukie arsenal (syndicate N2, D316)
 
@@ -3296,7 +3293,6 @@ Leaves:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `projectile/beams.dm:430` | the abductors' alien shrink bolt (a var block under the inert magic bolts) | the abductors' shrink ray | the abductors (D333) | (generated) |
 | `capture_the_flag/ctf_equipment.dm`, `awaymissions/cold_stuff.dm:28-33`, `cult/cult_items.dm`, `abductor_items.dm:237-250` | the guns defined outside `modules/projectiles` (22 CTF guns, the cold wands; Station Collision's guns, the heretic mission's shrink ray and napad, and the abductors' shrink ray base and alien pin came with the away missions, section 320; the cult's and the abductors' guns with the abductor pin (the heretic's Lionhunter's Rifle is live with section 399); the psyker chaplain's revolver is live with the chapel, section 244, the crossbreeds' blood chiller with section 243) | capture the flag, the away missions, the antagonists | with those packages (the antagonists: D333) | (generated) |
 
 ## 216. Devices, implants, the RCD family and the disks (gaps DV2, D333)
@@ -3318,7 +3314,6 @@ the jammer's screentip. Leaves:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `implants/implant_abductor.dm` | the abductors' recall implant (the crab-17 phone with its checkout machine is live: `crab17.cs`; the syndicate intelliCard and its AI upgrade disk: `aicard_evil.cs`) | the abductors | the antagonists after the xenomorphs (D333) | (generated, inert) |
 | `pressureplates.dm:41` | the pressure plate's "pp_overlay" picture on the floor tile that hides it (DV529: an `/image` has no `ref()` in the port, and the undertile element is keyed by its arguments' refs) | a plate under a floor tile | an image ref in the shim (object-model.md section 3) | `game/objects/items/devices/pressureplates.cs` |
 
 ## 217. The items' odds (gaps OD1, D333)
@@ -3597,7 +3592,6 @@ casts no unported spell). tg bugs kept: the cold's resistance check of a typepat
 comparisons, the transformation's `Copy` self-assignment, the advanced `update_stage` returning null, the string `>=` of a severity, the
 nebula nausea's `stage_act` on `/datum/disease/advance/nebula_nausea`, the event's `/datum/round_event/disease_outbreak/advance` typo
 type. Left:
-| `abductor/equipment/glands/heal.dm`, `viral.dm` | the abductor glands' cure and random virus | an abductee | the abductors (D333) | (inert) |
 | `modules/antagonists/disease` | the sentient disease: not in the snapshot (D333) | | | |
 
 ## 229. The organs, implants and the recovered crew (gaps OG1, D333, D339, D341)
@@ -3629,8 +3623,6 @@ the binary's), the ethereal heart's examine with no line between 300 and 600 sec
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| the abductor glands (`abductor/equipment/glands/`) | the antagonists' organs, the only organs still inert (16 abductor glands; the slaughter demon's heart is live since section 396, the heretic's 7 corrupted organs since section 399); the species' organs (`brain_item.dm:528`, `:581`, cerulean, dullahan, mushpeople, vampire, the nightmare's) and the Lavaland monster cores are all live | their antagonists | the antagonists (D333) | (generated) |
-| `implants/implant_abductor.dm` | the abductors' recall implant | the abductors, an admin event | section 216's rows | (generated) |
 | `surgery/organs/internal/eyes/_eyes.dm:130`, `:146` | the native field of view (`add_fov_trait`, `Dm.Deferred` when the config's `native_fov` is on) | eyes with a native FOV | the 2D field of view (not in first person) | `eyes/_eyes.cs` |
 ## 230. Bitrunning (gaps BR1-2, D333, D339, D341)
 Gaps BR1 translated bitrunning's machinery whole: `modules/bitrunning/server/` (the quantum server: the domain lazily loaded into a
@@ -3677,7 +3669,6 @@ SSicon_smooth (the beach bar's and the island's carts). Left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 | --- | --- | --- | --- | --- |
 | `heretic_hunt.dm` map, `heretic_summon/raw_prophet` | the heretic hunt's raw prophets (inert; `setup_domain` gives them their AI) and the heretic's things on the map (the big rune, whose colour is set, with its flick; the sickly blade, the rust path's eldritch robes, lionhunter rifle, curio belt and wounded potion; the visible influence; the rust walls and plating) | the heretic hunt | the heretic (D333) | (generated) |
-| `abductor_ship.dm` map | the abductor ship's machinery and gear (the console, experiment machine, gland dispenser, pad and camera console; the baton, silencer, mind device, tools, helmet and shrink ray; the fat sucker, the server, the abductor table frame, plating and glass) | the abductor ship | the abductors (D333) | (generated) |
 | `pirates.dm` map | the pirates' cannons, cannonballs, loot locator (the cutlasses are live) | the pirates domain | the pirates (D333) | (generated) |
 | the domains' maps | the props of other systems left on the maps: the beach bar's Cards Against Spess decks (the clown planet's staff of the honk is live with the wizard sweep, the hoverboard and the wheelchair with the vehicles; the other props, the meateor's fluff, the signpost, the claw hammer, the old computer, the broken television, the tomato smudge, the damaged window helper and the Blood Geometer poster are live since LO20) | the beach bar | the recreation row of section 240 | (generated) |
 
@@ -3824,7 +3815,6 @@ report); no 2D limb is a human's, so the owner's "own limbs" is asked back as th
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `vehicles/cars/car.dm:27` | the cars' Climb in (the clown car's kidnapping too): the cars are inert | the clown car | the vehicles' campaign | (generated) |
-| `antagonists/abductor/machinery/experiment.dm:26` | the abductors' experiment machine: inert | its antagonist | its antagonist (D333) | (generated) |
 | `species_parts/lizard_bodyparts.dm` | an owner question: the lizard's 3D body (D338 draws the species on the human billboard with tg's lizard sprites, which the client already shows); the lizard body and its digitigrade legs are already in `required-models.md` (gaps SP1) | a lizard | the owner's answer | (none) |
 | `modules_supply.dm:192` `bump_mine` | an owner question: the sphere's excavation still digs on the bump (tg's), the drill's only bump-dig left | a mining MOD in sphere mode | the owner's answer | `modules/mod/modules/modules_supply.cs` |
 
@@ -4044,7 +4034,6 @@ from `strings/modular_maps/syndicatebase.toml`). Kept as tg has them: the tribe'
 the text, the slot machine's curse passes its one second as the callback's argument, and the gas miner's power draw passes the
 draw as an argument `update_use_power` ignores, the firepit's `Initialize` toggles the mapped fire out and its `fire_act`, hand and `extinguish` set it and toggle it back (only a flame's `item_interaction` lights it, and nothing puts it out), and the pride ruin's door on weak lava is burnt by the lava's `initialize_occupant` before its stone tile makes the lava safe and before it has its integrity (a `take_damage` CRASH, as in tg). Left:
 | `mapping.dm:254-263` (`setup_ruins`' ice branches), `_maps/RandomRuins/IceRuins/` | the ice moon's seeding: the code is general and translated, but no level of the ice moon is loaded and its ruins' maps are not converted (DV635) | the ice moon | the ice moon (not loaded) | `controllers/subsystem/mapping.cs` |
-| `abductor/machinery/`, `abductor/abductor_structures.dm`, `abductor/equipment/gear/abductor_items.dm:284` | the crashed UFO's experiment machine, gland dispenser, pad, operating table and guide are inert | the UFO crash ruin | the abductors (antagonist-only, D333) | (inert) |
 | `computer/arcade/battle.dm`, `orion.dm`, `slotmachine.dm:736`, `cards/deck/cas.dm`, `holodeck/items.dm:61` | the arcade cabinets, the syndicate slot machine, the Cards Against Spess decks and the dodgeball are inert | the syndicate base, the golem ship, the beach biodome | recreation (gaps RC1), the holodeck | (inert) |
 | `surface.dm:20` | the dead god's see-through (DV499) | always | DV499 | `surface.cs` |
 | the ruins' 3D models | the nest, the eggs, the pillars, the slot machine, the dead god, the ATV and the gas miners keep tg's sprites until their models (required-models.md) | always | the models | `godot/assets/models/models.json` |
@@ -4941,7 +4930,6 @@ a reservation reuses its own, and the port neither). Left:
 | `code/modules/awaymissions/zlevel.dm:3` | the config folder's `away_missions/` (tg's own `.dmm` files a host drops there, `CONFIG_GATEWAY_CHANCE`): the server mounts no such folder, so the list stays empty (DV1190) | a host's own away map | a seam (the port loads converted maps only) | `modules/awaymissions/zlevel.cs` |
 | `basic/heretic/ash_spirit.dm:5`, `maid_in_the_mirror.dm:3`, `raw_prophet.dm:7`, `flesh_stalker.dm:3` | the heretic summons on the Academy and heretic maps | the Academy and heretic away missions | the heretics (D333) | their generated types |
 | `antagonists/cult/runes.dm:200`, `:1086`, `stacks/sheets/runed_metal.dm:72`, `:120` | the cult's malformed and apocalypse runes, runed metal on the Academy, cabin and heretic maps; the hardened cult robes the Station Collision safe holds | the Academy, cabin and heretic away missions | the cult (D333) | their generated types |
-| `antagonists/abductor/equipment/gland.dm:2`, `abductor/equipment/gear/abductor_posters.dm:6-8` | the heretic mission's abductor gland and the abductors' posters | the heretic away mission | the abductors (D333) | their generated types |
 
 
 ## 368. The client's presentation of the world (B9, D430)
@@ -5343,6 +5331,19 @@ tg has no info window of its own for the cult (AntagInfoGeneric shows it). Nothi
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `nullrod_core.dm:14` | the bane component of the spirits | every null rod | spirits | `datums/elements/nullrod_core.cs` |
+
+## 401. The abductors (antagonists.md A19)
+Part a translated the abductor and scientist datums, the team with its experiment objective and round end, the abductees with their random
+objectives, the ship (`abductor_ships.dmm`, a lazy template), the console with its AbductorConsole window, the pad, the observation camera
+(the eye on the far camera), the experiment machine with the ProbingConsole window, the operating table, the vest's disguise and stealth, the
+baton's four modes, the gizmo, the silencer, the mental interface device, the headset, the machine beacon, the agent headgear, the alien
+omnitool and tools, the base gland (`gland.dm`) and the midround "Abductors" ruleset.
+Part b translated the 16 glands' effects (`glands/*.dm`: access, blood, chem, egg, electric, heal, mindshock, plasma, quantum, slime,
+spider, transform, trauma, ventcrawl, viral; the glands now fire through an awaited `activate`), the gland dispenser with its GlandDispenser
+window, the recall implant, the abductor posters, the guide's `click_alt`, the alien screwdriver's belt overlay, the alien plating, and the
+alien floor's random look (which the first import dropped). The alien shrink bolt, the alien airlock and its assembly, the abductor walls,
+floors, beds, closets and tables and the dimensional anomaly's alien theme were already live var blocks over live bases; tests pin them.
+Every abductor surgery variant is live, so the scientist's table offers all of tg's. Closed: nothing is left.
 
 ## 408. The fugitives and their hunters (antagonists.md A26)
 The package translated `antagonists/fugitive/` whole: the fugitive (its five backstories' greetings, its team's round end report, its

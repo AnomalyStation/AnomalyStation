@@ -25,3 +25,20 @@ public partial class turf_open_floor_plating_abductor : turf_open_floor_plating
     // tg: code/game/turfs/open/floor/plating/misc_plating.dm:28
     public override object break_tile() => FALSE;
 }
+
+// tg: code/game/turfs/open/floor/plating/misc_plating.dm:31
+public partial class turf_open_floor_plating_abductor2 : turf_open_floor_plating
+{
+    // tg: code/game/turfs/open/floor/plating/misc_plating.dm:39
+    public override object break_tile() => null; //unbreakable
+
+    // tg: code/game/turfs/open/floor/plating/misc_plating.dm:42
+    public override object burn_tile() => null; //unburnable
+
+    // tg: code/game/turfs/open/floor/plating/misc_plating.dm:45
+    public override async DmTask<object> try_replace_tile(obj_item_stack_tile T = null, mob user = null, DmList modifiers = null)
+    {
+        await DmTask.CompletedTask;
+        return null;
+    }
+}

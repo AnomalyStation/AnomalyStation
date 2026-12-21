@@ -224,7 +224,6 @@ not-translated s36		the client	C	models: required-models.md (supermatter crystal
 not-translated s37		`code/_onclick/hud/rendering/render_plate.dm:337`	C	plane masters not ported (rules 13, D24); cutoffs go to the client as vision (DV81)				
 not-translated s37		`code/modules/mob/living/living.dm:2060`	C	D24: 3D client draws no see-invisible layers beyond the observer layer				
 not-translated s38		`code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:243-508`	B	4: per type (remaining inert theme floors, walls and airlocks: abductor, bronze...)				
-not-translated s38		`code/modules/mob/living/carbon/carbon_defense.dm:621`, `:631`	B	4: the last inert organ types are the antagonists': the abductors' glands (DV89; the slaughter demon's heart is live since A14, the heretic's corrupt organs since A17 b); every bodypart type is live since the peg limbs (A3, 2026-12-10)				
 not-translated s42		`code/modules/lighting/lighting_source.dm:297`, `:322`	C	debug only: light sheet dump (never)				
 not-translated s42		`code/modules/lighting/lighting_object.dm:1-123`, `code/controllers/subsystem/li	C	DV85, D24: the client draws the light; lighting object replaced by the turf's mark				
 not-translated s43		`code/game/gamemodes/objective_items.dm:703`	B	4: antag: traitor stealing objectives (stub's caller)				
@@ -290,7 +289,6 @@ not-translated s119		`research_designs.dm` (the design sheet), `biogenerator.dm:
 not-translated s119		`grown.dm:128` (`ferment`, from `fermenting_barrel.dm:195`)	C	tg's own runtime skipped (barrelmelon ferment; open question)				
 not-translated s118		`OperatingComputer.tsx` (the operations' search)	C			tgui-core's useFuzzySearch is a library outside the tg snapshot, so its scoring cannot be ported as written; the window's case-insensitive substring search over name and tool stays (as the ore silo's)	OperatingComputer.tsx; godot/scripts/Shared/Tgui/Interfaces/OperatingComputer.cs	B8
 not-translated s117		`paperwork.dm:65`	SITE	paperwork.dm:65 site (chameleon stamp)				
-not-translated s117		`abductor_items.dm:318`	B	4: antag: abductors (their guide); the other papers are live				
 not-translated s117		`paper.dm:516`, `stamps.dm:22`	C	DV44, DV300: stamp and logo tgui assets				
 not-translated s135		syndicatebomb.dm:687, :710	C	tg's runtime bug (typepath read) kept out on purpose				
 not-translated s132		dynamic_ruleset_roundstart.dm, dynamic_ruleset_midround.dm, dynamic_ruleset_late	B	4: antags (cult, ninja, spies, nations...; the spiders came with A22, the pirates with A23); the blob infection with blob plan B7 (the wizard's and the blob's rulesets are live)				
@@ -315,9 +313,7 @@ not-translated s137		uplink_items/job.dm:88, :280	B	4: vehicles (clown car); syn
 not-translated s134		emags.dm:227-252, computer/communications.dm:122-135	B	4: antag: nukies' battlecruiser (Starfury map, ghost spawners)				
 not-translated s134		generic_chameleon_clothing.dm:207-237	C	TTS (paid/external service, not ported)				
 not-translated s138		fulton.dm:121-129, :138-196 (client)	C	client static props: no animate chain on 3D models (DV377)				
-not-translated s138		lazy_template.dm:130-156	B	4: antags' lazy templates (abductor ships; the nukie base, the wizard den, the voidwalker void and the heretic's shadow realm are converted)				
 not-translated s147		datums/martial/wrestling.dm (the Wrestling and its champion belt)	C	D80: Goon-derived (wrestling)				
-not-translated s148		camera_advanced.dm:150; construction_console.dm	B	4: antag: abductors (abductor console); the base construction consoles are live				
 not-translated s149		cannonball.dm:90-170	B	4: the ballista (mounted_gun/ballista, ballista_spear inert)				
 not-translated s150		effects.dm:123, :133, :140, :146	SITE					
 not-translated s154		modules_ninja.dm:494, :502	B	4: antag: ninja				
@@ -358,9 +354,7 @@ not-translated s210		guillotine.dm:249-252	C	models: required-models.md (guillot
 not-translated s213		billboard.dm:16, containers.dm:17	SITE					
 not-translated s213		spawner.dm:253-297 (the cult's eldritch gateway), divine.dm, hivebot.dm	B	4: antags: cult (gateway); the cannons, cannonballs and mounted guns (also Ice Box's) came with the pirates (A23)				
 not-translated s214		stacks/sheets/runed_metal.dm	B	4: antag: cult (runed metal)				
-not-translated s215		projectile/beams.dm:430	B	4: antag: abductors				
 not-translated s215		awaymissions/cold_stuff.dm:28-33, cult/cult_i	B	4: cult, abductor guns; the away missions' guns live (A11)			
-not-translated s216		implants/implant_abductor.dm	B	4: antag: abductors (the abductors' recall implant; CRAB-17 is live: crab17.cs)	abductor implant		implants/implant_abductor.dm; (generated, inert)	
 not-translated s216		pressureplates.dm:41	C	DV529: an /image has no ref() in the shim				
 not-translated s217		puzzle_pieces.dm:186	C	DV529: an /image has no ref() in the shim				
 not-translated s219		mod_types.dm:23-25, mod_control.dm:109, :619 (TEMPORARY SEAM, D132; narrowed by 	B	4: antag: ninja (MOD modules)				
@@ -378,13 +372,10 @@ not-translated s225		crossbreeding/_misc.dm:127 (icons/obj/science/slimecrossing
 not-translated s226		drug_reagents.dm:568-579, :632-643, :755-765	C	DV553: game plane animations (presentation)				
 not-translated s227		antagonists/pirate/pirate_roles.dm, antagonists/survivalist/survivalist.dm, anta	B	4: antags: survivalists, blood worm, abductors (moods; the pirates' came with A23)				
 not-translated s227		carbon/life.dm:322-391	C	never: dead code in tg: every carbon is a human or an alien and both override check_breath (human/life.dm:79, alien/life.dm:7)	carbon check_breath		carbon/life.dm:145, :322-391; modules/mob/living/carbon/life.cs	
-not-translated s228		abductor/equipment/glands/heal.dm, viral.dm	B	4: antag: abductors				
 not-translated s228		modules/antagonists/disease	C	not in the snapshot (sentient disease)				
-not-translated s229		brain_item.dm:528, :581, species_types/ (cerulean, dullahan, mushpeople, vampire	B	4: antagonists (D333): the species' organs and the Lavaland cores are all live (recount); the only inert organs left are the antagonists' 16 abductor glands (the slaughter demon's heart is live since A14, the heretic's 7 corrupted organs since A17 b)	species organs		brain_item.dm:528, :581, species_types/; (generated)	LO16
-not-translated s229		implants/implant_abductor.dm, implant_tacmap.dm, implant_battle_royale.dm	B	4: antag: abductors; 2: minimap; 2: admin battle royale				
+not-translated s229		implant_tacmap.dm, implant_battle_royale.dm	B	2: minimap; 2: admin battle royale				
 not-translated s229		surgery/organs/internal/eyes/_eyes.dm:130, :146	SITE					
 not-translated s230		heretic_hunt.dm map	B	4: antag: heretic				
-not-translated s230		abductor_ship.dm map	B	4: antag: abductors				
 not-translated s230		pirates.dm map	B	4: antag: pirates				
 not-translated s230		the domains' maps	B	left after LO20's recount: the beach bar's Cards Against Spess decks (s240's recreation row, LO18); the clown planet's staff of the honk is live with the wizard sweep (A1), the hoverboard and the wheelchair with the vehicles; every other prop is live	domain props		bitrunning maps; (generated)	
 not-translated s232		wiremod/components/admin/sdql.dm	C	SDQL2 not ported (admin query language)				
@@ -394,7 +385,6 @@ not-translated s234		laborshuttle.dm:25	C	tg's bug kept
 not-translated s234		the gear's 3D models	C	models: required-models.md (mining gear)				
 not-translated s235		the fauna's 3D models	C	models: required-models.md (Lavaland fauna)				
 not-translated s241		vehicles/cars/car.dm:27	B	4: vehicles: the clown car (inert)				
-not-translated s241		antagonists/abductor/machinery/experiment.dm:26	B	4: antag: abductors (the fugitive hunters' capture machine done, A26)				
 not-translated s241		species_parts/lizard_bodyparts.dm	C	models: required-models.md (the lizard's 3D body)				
 not-translated s241		modules_supply.dm:192 bump_mine	C	D355 (3): the MOD drill digs as the pickaxe does, no bump dig (DV354)				
 not-translated s236		datums/mapgen/Cavegens/IcemoonCaves.dm, _maps/RandomRuins/IceRuins/ (the lodge, 	B	3: offstation: ice moon (caves and ruins)				
@@ -416,7 +406,6 @@ not-translated s243		shapeshift/shapechange.dm	B	4: antags: cult (juggernaut); t
 not-translated s243		the client	B	2: interface: the client checks (B9 part 4: checked in the code, shot by the B9 shot script; waiting for the lead's look at the shots and the hand checks section 243's row names)			crossbreeding/*; client	B9
 not-translated s243		the 3D models	C	models: required-models.md (crossbreeds)				
 not-translated s245		the 3D models	C	models: required-models.md (library scanner)				
-not-translated s240		abductor/machinery/, abductor/abductor_structures.dm, abductor/equipment/gear/ab	B	4: antag: abductors				
 not-translated s240		computer/arcade/battle.dm, orion.dm, slotmachine.dm:736, cards/deck/cas.dm, item	C	CAS decks (C, D343); the arcade, slots and dodgeball live, the hoverboard live since LO18	hoverboard		items/skateboards.dm:17; (inert)	
 not-translated s240		surface.dm:20	C	DV499				
 not-translated s240		the ruins' 3D models	C	models: required-models.md (ruins)				
@@ -545,7 +534,6 @@ not-translated s316		`datums/components/reskinnable_atom.dm:150-158`	C	a seam, B
 not-translated s320		`code/modules/awaymissions/zlevel.dm:3`	B	a seam, BYOND-only or never: DV1190 (the host's own away maps in the config folder)		new since the plan: the config folder's `away_missions/` (tg's own `.dmm` files a host drops there, `CONFIG_GATEWAY_CHANCE`): the server mou	`modules/awaymissions/zlevel.cs`	
 not-translated s320		`basic/heretic/ash_spirit.dm:5`, `maid_in_the_mirror.d	B	4: antag: heretic		new since the plan: the heretic summons on the Academy and heretic maps	their generated types	
 not-translated s320		`antagonists/cult/runes.dm:200`, `:1086`, `stacks/sheets/runed_metal.dm:72`, `:1	B	4: antag: heretic		new since the plan: the cult's malformed and apocalypse runes, runed metal, the archives and the construct shell on the Academy, cabin and h	their generated types	
-not-translated s320		`antagonists/abductor/equipment/gland.dm:2`, `abductor/equipment/gear/abductor_p	B	4: antag: heretic		new since the plan: the heretic mission's abductor gland and the abductors' posters	their generated types	
 not-translated s368		`grapple_gun.dm:121-123`	B	a seam, BYOND-only or never: the 3D client has no rule yet for which mob transforms are directions (B9)		new since the plan: the zipliner's turn is tg's turn of the picture in the screen's plane (east turns the head to the right): seen from the 	`godot/scripts/Shared/Icons/AppearanceCompositor.cs`	
 not-translated s368		`aquarium_content.dm:87`	B	a seam, BYOND-only or never: a held visual's animation inside its holder's picture needs a protocol change (B9)		new since the plan: a held aquarium's fish swims in the hand slot's picture: the picture draws the fish still at its random start (`pixel_z`	`godot/scripts/Hud`, the held visuals	
 not-translated s370		`blood_worm/blood_worm_host_handling.dm:256`	B	4: antag: blood worms		new since the plan: the blood worm host's blood level display (the blood worm waits for its antagonist, D333)	(none)	

@@ -2577,9 +2577,9 @@ public partial class obj_item_paper_guides_antag_supermatter_sliver : obj_item_p
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:284
-[DmPath("/obj/item/paper/guides/antag/abductor"), DmGeneratedOnly, DmInert]
-public partial class obj_item_paper_guides_antag_abductor : obj_item_paper_guides_antag
+// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:284 (the var block of a hand-written class)
+[DmPath("/obj/item/paper/guides/antag/abductor")]
+public partial class obj_item_paper_guides_antag_abductor
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:284
     public obj_item_paper_guides_antag_abductor()

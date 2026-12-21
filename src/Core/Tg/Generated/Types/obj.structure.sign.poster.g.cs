@@ -923,9 +923,9 @@ public partial class obj_structure_sign_poster_party_game_directional_west : obj
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:9
-[DmPath("/obj/structure/sign/poster/abductor"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_sign_poster_abductor : obj_structure_sign_poster
+// tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:9 (the var block of a hand-written class)
+[DmPath("/obj/structure/sign/poster/abductor")]
+public partial class obj_structure_sign_poster_abductor
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:9
     public obj_structure_sign_poster_abductor()
@@ -938,7 +938,7 @@ public partial class obj_structure_sign_poster_abductor : obj_structure_sign_pos
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:27
-[DmPath("/obj/structure/sign/poster/abductor/random"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/random"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_random : obj_structure_sign_poster_abductor
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:27
@@ -952,7 +952,7 @@ public partial class obj_structure_sign_poster_abductor_random : obj_structure_s
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:32
-[DmPath("/obj/structure/sign/poster/abductor/random/directional"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/random/directional"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_random_directional : obj_structure_sign_poster_abductor_random
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:32
@@ -963,7 +963,7 @@ public partial class obj_structure_sign_poster_abductor_random_directional : obj
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:32
-[DmPath("/obj/structure/sign/poster/abductor/random/directional/north"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/random/directional/north"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_random_directional_north : obj_structure_sign_poster_abductor_random_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:32
@@ -975,7 +975,7 @@ public partial class obj_structure_sign_poster_abductor_random_directional_north
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:32
-[DmPath("/obj/structure/sign/poster/abductor/random/directional/south"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/random/directional/south"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_random_directional_south : obj_structure_sign_poster_abductor_random_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:32
@@ -987,7 +987,7 @@ public partial class obj_structure_sign_poster_abductor_random_directional_south
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:32
-[DmPath("/obj/structure/sign/poster/abductor/random/directional/east"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/random/directional/east"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_random_directional_east : obj_structure_sign_poster_abductor_random_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:32
@@ -999,7 +999,7 @@ public partial class obj_structure_sign_poster_abductor_random_directional_east 
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:32
-[DmPath("/obj/structure/sign/poster/abductor/random/directional/west"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/random/directional/west"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_random_directional_west : obj_structure_sign_poster_abductor_random_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:32
@@ -1011,7 +1011,7 @@ public partial class obj_structure_sign_poster_abductor_random_directional_west 
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:35
-[DmPath("/obj/structure/sign/poster/abductor/ayylian"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayylian"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayylian : obj_structure_sign_poster_abductor
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:35
@@ -1024,7 +1024,7 @@ public partial class obj_structure_sign_poster_abductor_ayylian : obj_structure_
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:39
-[DmPath("/obj/structure/sign/poster/abductor/ayylian/directional"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayylian/directional"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayylian_directional : obj_structure_sign_poster_abductor_ayylian
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:39
@@ -1035,7 +1035,7 @@ public partial class obj_structure_sign_poster_abductor_ayylian_directional : ob
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:39
-[DmPath("/obj/structure/sign/poster/abductor/ayylian/directional/north"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayylian/directional/north"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayylian_directional_north : obj_structure_sign_poster_abductor_ayylian_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:39
@@ -1047,7 +1047,7 @@ public partial class obj_structure_sign_poster_abductor_ayylian_directional_nort
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:39
-[DmPath("/obj/structure/sign/poster/abductor/ayylian/directional/south"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayylian/directional/south"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayylian_directional_south : obj_structure_sign_poster_abductor_ayylian_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:39
@@ -1059,7 +1059,7 @@ public partial class obj_structure_sign_poster_abductor_ayylian_directional_sout
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:39
-[DmPath("/obj/structure/sign/poster/abductor/ayylian/directional/east"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayylian/directional/east"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayylian_directional_east : obj_structure_sign_poster_abductor_ayylian_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:39
@@ -1071,7 +1071,7 @@ public partial class obj_structure_sign_poster_abductor_ayylian_directional_east
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:39
-[DmPath("/obj/structure/sign/poster/abductor/ayylian/directional/west"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayylian/directional/west"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayylian_directional_west : obj_structure_sign_poster_abductor_ayylian_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:39
@@ -1083,7 +1083,7 @@ public partial class obj_structure_sign_poster_abductor_ayylian_directional_west
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:42
-[DmPath("/obj/structure/sign/poster/abductor/ayy"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy : obj_structure_sign_poster_abductor
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:42
@@ -1096,7 +1096,7 @@ public partial class obj_structure_sign_poster_abductor_ayy : obj_structure_sign
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:46
-[DmPath("/obj/structure/sign/poster/abductor/ayy/directional"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy/directional"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_directional : obj_structure_sign_poster_abductor_ayy
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:46
@@ -1107,7 +1107,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_directional : obj_st
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:46
-[DmPath("/obj/structure/sign/poster/abductor/ayy/directional/north"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy/directional/north"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_directional_north : obj_structure_sign_poster_abductor_ayy_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:46
@@ -1119,7 +1119,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_directional_north : 
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:46
-[DmPath("/obj/structure/sign/poster/abductor/ayy/directional/south"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy/directional/south"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_directional_south : obj_structure_sign_poster_abductor_ayy_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:46
@@ -1131,7 +1131,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_directional_south : 
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:46
-[DmPath("/obj/structure/sign/poster/abductor/ayy/directional/east"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy/directional/east"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_directional_east : obj_structure_sign_poster_abductor_ayy_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:46
@@ -1143,7 +1143,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_directional_east : o
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:46
-[DmPath("/obj/structure/sign/poster/abductor/ayy/directional/west"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy/directional/west"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_directional_west : obj_structure_sign_poster_abductor_ayy_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:46
@@ -1155,7 +1155,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_directional_west : o
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:49
-[DmPath("/obj/structure/sign/poster/abductor/ayy_over_tizira"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_over_tizira"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_over_tizira : obj_structure_sign_poster_abductor
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:49
@@ -1168,7 +1168,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_over_tizira : obj_st
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:53
-[DmPath("/obj/structure/sign/poster/abductor/ayy_over_tizira/directional"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_over_tizira/directional"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_over_tizira_directional : obj_structure_sign_poster_abductor_ayy_over_tizira
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:53
@@ -1179,7 +1179,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_over_tizira_directio
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:53
-[DmPath("/obj/structure/sign/poster/abductor/ayy_over_tizira/directional/north"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_over_tizira/directional/north"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_over_tizira_directional_north : obj_structure_sign_poster_abductor_ayy_over_tizira_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:53
@@ -1191,7 +1191,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_over_tizira_directio
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:53
-[DmPath("/obj/structure/sign/poster/abductor/ayy_over_tizira/directional/south"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_over_tizira/directional/south"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_over_tizira_directional_south : obj_structure_sign_poster_abductor_ayy_over_tizira_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:53
@@ -1203,7 +1203,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_over_tizira_directio
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:53
-[DmPath("/obj/structure/sign/poster/abductor/ayy_over_tizira/directional/east"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_over_tizira/directional/east"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_over_tizira_directional_east : obj_structure_sign_poster_abductor_ayy_over_tizira_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:53
@@ -1215,7 +1215,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_over_tizira_directio
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:53
-[DmPath("/obj/structure/sign/poster/abductor/ayy_over_tizira/directional/west"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_over_tizira/directional/west"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_over_tizira_directional_west : obj_structure_sign_poster_abductor_ayy_over_tizira_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:53
@@ -1227,7 +1227,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_over_tizira_directio
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:56
-[DmPath("/obj/structure/sign/poster/abductor/ayy_recruitment"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_recruitment"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_recruitment : obj_structure_sign_poster_abductor
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:56
@@ -1240,7 +1240,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_recruitment : obj_st
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:60
-[DmPath("/obj/structure/sign/poster/abductor/ayy_recruitment/directional"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_recruitment/directional"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_recruitment_directional : obj_structure_sign_poster_abductor_ayy_recruitment
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:60
@@ -1251,7 +1251,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_recruitment_directio
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:60
-[DmPath("/obj/structure/sign/poster/abductor/ayy_recruitment/directional/north"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_recruitment/directional/north"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_recruitment_directional_north : obj_structure_sign_poster_abductor_ayy_recruitment_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:60
@@ -1263,7 +1263,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_recruitment_directio
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:60
-[DmPath("/obj/structure/sign/poster/abductor/ayy_recruitment/directional/south"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_recruitment/directional/south"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_recruitment_directional_south : obj_structure_sign_poster_abductor_ayy_recruitment_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:60
@@ -1275,7 +1275,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_recruitment_directio
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:60
-[DmPath("/obj/structure/sign/poster/abductor/ayy_recruitment/directional/east"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_recruitment/directional/east"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_recruitment_directional_east : obj_structure_sign_poster_abductor_ayy_recruitment_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:60
@@ -1287,7 +1287,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_recruitment_directio
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:60
-[DmPath("/obj/structure/sign/poster/abductor/ayy_recruitment/directional/west"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_recruitment/directional/west"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_recruitment_directional_west : obj_structure_sign_poster_abductor_ayy_recruitment_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:60
@@ -1299,7 +1299,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_recruitment_directio
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:63
-[DmPath("/obj/structure/sign/poster/abductor/ayy_cops"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_cops"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_cops : obj_structure_sign_poster_abductor
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:63
@@ -1312,7 +1312,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_cops : obj_structure
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:67
-[DmPath("/obj/structure/sign/poster/abductor/ayy_cops/directional"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_cops/directional"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_cops_directional : obj_structure_sign_poster_abductor_ayy_cops
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:67
@@ -1323,7 +1323,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_cops_directional : o
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:67
-[DmPath("/obj/structure/sign/poster/abductor/ayy_cops/directional/north"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_cops/directional/north"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_cops_directional_north : obj_structure_sign_poster_abductor_ayy_cops_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:67
@@ -1335,7 +1335,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_cops_directional_nor
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:67
-[DmPath("/obj/structure/sign/poster/abductor/ayy_cops/directional/south"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_cops/directional/south"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_cops_directional_south : obj_structure_sign_poster_abductor_ayy_cops_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:67
@@ -1347,7 +1347,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_cops_directional_sou
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:67
-[DmPath("/obj/structure/sign/poster/abductor/ayy_cops/directional/east"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_cops/directional/east"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_cops_directional_east : obj_structure_sign_poster_abductor_ayy_cops_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:67
@@ -1359,7 +1359,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_cops_directional_eas
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:67
-[DmPath("/obj/structure/sign/poster/abductor/ayy_cops/directional/west"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_cops/directional/west"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_cops_directional_west : obj_structure_sign_poster_abductor_ayy_cops_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:67
@@ -1371,7 +1371,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_cops_directional_wes
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:70
-[DmPath("/obj/structure/sign/poster/abductor/ayy_no"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_no"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_no : obj_structure_sign_poster_abductor
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:70
@@ -1384,7 +1384,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_no : obj_structure_s
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:74
-[DmPath("/obj/structure/sign/poster/abductor/ayy_no/directional"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_no/directional"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_no_directional : obj_structure_sign_poster_abductor_ayy_no
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:74
@@ -1395,7 +1395,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_no_directional : obj
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:74
-[DmPath("/obj/structure/sign/poster/abductor/ayy_no/directional/north"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_no/directional/north"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_no_directional_north : obj_structure_sign_poster_abductor_ayy_no_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:74
@@ -1407,7 +1407,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_no_directional_north
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:74
-[DmPath("/obj/structure/sign/poster/abductor/ayy_no/directional/south"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_no/directional/south"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_no_directional_south : obj_structure_sign_poster_abductor_ayy_no_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:74
@@ -1419,7 +1419,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_no_directional_south
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:74
-[DmPath("/obj/structure/sign/poster/abductor/ayy_no/directional/east"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_no/directional/east"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_no_directional_east : obj_structure_sign_poster_abductor_ayy_no_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:74
@@ -1431,7 +1431,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_no_directional_east 
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:74
-[DmPath("/obj/structure/sign/poster/abductor/ayy_no/directional/west"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_no/directional/west"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_no_directional_west : obj_structure_sign_poster_abductor_ayy_no_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:74
@@ -1443,7 +1443,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_no_directional_west 
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:77
-[DmPath("/obj/structure/sign/poster/abductor/ayy_piping"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_piping"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_piping : obj_structure_sign_poster_abductor
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:77
@@ -1456,7 +1456,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_piping : obj_structu
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:81
-[DmPath("/obj/structure/sign/poster/abductor/ayy_piping/directional"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_piping/directional"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_piping_directional : obj_structure_sign_poster_abductor_ayy_piping
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:81
@@ -1467,7 +1467,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_piping_directional :
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:81
-[DmPath("/obj/structure/sign/poster/abductor/ayy_piping/directional/north"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_piping/directional/north"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_piping_directional_north : obj_structure_sign_poster_abductor_ayy_piping_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:81
@@ -1479,7 +1479,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_piping_directional_n
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:81
-[DmPath("/obj/structure/sign/poster/abductor/ayy_piping/directional/south"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_piping/directional/south"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_piping_directional_south : obj_structure_sign_poster_abductor_ayy_piping_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:81
@@ -1491,7 +1491,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_piping_directional_s
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:81
-[DmPath("/obj/structure/sign/poster/abductor/ayy_piping/directional/east"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_piping/directional/east"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_piping_directional_east : obj_structure_sign_poster_abductor_ayy_piping_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:81
@@ -1503,7 +1503,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_piping_directional_e
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:81
-[DmPath("/obj/structure/sign/poster/abductor/ayy_piping/directional/west"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_piping/directional/west"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_piping_directional_west : obj_structure_sign_poster_abductor_ayy_piping_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:81
@@ -1515,7 +1515,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_piping_directional_w
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:84
-[DmPath("/obj/structure/sign/poster/abductor/ayy_fancy"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_fancy"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_fancy : obj_structure_sign_poster_abductor
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:84
@@ -1528,7 +1528,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_fancy : obj_structur
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:88
-[DmPath("/obj/structure/sign/poster/abductor/ayy_fancy/directional"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_fancy/directional"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_fancy_directional : obj_structure_sign_poster_abductor_ayy_fancy
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:88
@@ -1539,7 +1539,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_fancy_directional : 
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:88
-[DmPath("/obj/structure/sign/poster/abductor/ayy_fancy/directional/north"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_fancy/directional/north"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_fancy_directional_north : obj_structure_sign_poster_abductor_ayy_fancy_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:88
@@ -1551,7 +1551,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_fancy_directional_no
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:88
-[DmPath("/obj/structure/sign/poster/abductor/ayy_fancy/directional/south"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_fancy/directional/south"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_fancy_directional_south : obj_structure_sign_poster_abductor_ayy_fancy_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:88
@@ -1563,7 +1563,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_fancy_directional_so
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:88
-[DmPath("/obj/structure/sign/poster/abductor/ayy_fancy/directional/east"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_fancy/directional/east"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_fancy_directional_east : obj_structure_sign_poster_abductor_ayy_fancy_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:88
@@ -1575,7 +1575,7 @@ public partial class obj_structure_sign_poster_abductor_ayy_fancy_directional_ea
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:88
-[DmPath("/obj/structure/sign/poster/abductor/ayy_fancy/directional/west"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/abductor/ayy_fancy/directional/west"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_abductor_ayy_fancy_directional_west : obj_structure_sign_poster_abductor_ayy_fancy_directional
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:88

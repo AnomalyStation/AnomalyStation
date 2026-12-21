@@ -381,7 +381,9 @@ public partial class turf_open_floor_mineral_abductor : turf_open_floor_mineral
     // tg: code/game/turfs/open/floor/mineral_floor.dm:497
     public override object Initialize(object mapload = null, params object[] __extra)
     {
-        return base.Initialize(mapload, __extra);
+        object dot = base.Initialize(mapload, __extra);
+        icon_state = Dm.text("alienpod[]", Dm.rand(1, 9));
+        return dot;
     }
 
     // tg: code/game/turfs/open/floor/mineral_floor.dm:501

@@ -88,34 +88,19 @@ public partial class datum_antagonist_custom
     }
 }
 
-// tg: code/modules/antagonists/abductor/abductor.dm:2
-[DmPath("/datum/antagonist/abductor"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_abductor : datum_antagonist
+// tg: code/modules/antagonists/abductor/abductor.dm:2 (the vars the hand-written class does not declare)
+[DmPath("/datum/antagonist/abductor")]
+public partial class datum_antagonist_abductor
 {
-    public Type team; // tg: code/modules/antagonists/abductor/abductor.dm:11
     public object sub_role; // tg: code/modules/antagonists/abductor/abductor.dm:12
     public Type outfit; // tg: code/modules/antagonists/abductor/abductor.dm:13
     public Type landmark_type; // tg: code/modules/antagonists/abductor/abductor.dm:14
     public object greet_text; // tg: code/modules/antagonists/abductor/abductor.dm:15
     public Type role_job = typeof(datum_job_abductor_agent); // tg: code/modules/antagonists/abductor/abductor.dm:17
-
-    // tg: code/modules/antagonists/abductor/abductor.dm:2
-    public datum_antagonist_abductor()
-    {
-        name = Dm.text("\\improper Abductor");
-        roundend_category = "abductors";
-        antagpanel_category = "Abductors";
-        pref_flag = "Abductor";
-        antag_hud_name = "abductor";
-        show_in_antagpanel = 0;
-        show_to_ghosts = 1;
-        suicide_cry = "FOR THE MOTHERSHIP!!";
-        stinger_sound = Dm.resource("sound/music/antag/ayylien.ogg");
-    }
 }
 
 // tg: code/modules/antagonists/abductor/abductor.dm:41
-[DmPath("/datum/antagonist/abductor/agent"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/abductor/agent"), DmGeneratedOnly]
 public partial class datum_antagonist_abductor_agent : datum_antagonist_abductor
 {
     // tg: code/modules/antagonists/abductor/abductor.dm:41
@@ -130,9 +115,9 @@ public partial class datum_antagonist_abductor_agent : datum_antagonist_abductor
     }
 }
 
-// tg: code/modules/antagonists/abductor/abductor.dm:49
-[DmPath("/datum/antagonist/abductor/scientist"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_abductor_scientist : datum_antagonist_abductor
+// tg: code/modules/antagonists/abductor/abductor.dm:49 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/abductor/scientist")]
+public partial class datum_antagonist_abductor_scientist
 {
     // tg: code/modules/antagonists/abductor/abductor.dm:49
     public datum_antagonist_abductor_scientist()
@@ -148,7 +133,7 @@ public partial class datum_antagonist_abductor_scientist : datum_antagonist_abdu
 }
 
 // tg: code/modules/antagonists/abductor/abductor.dm:58
-[DmPath("/datum/antagonist/abductor/scientist/onemanteam"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/abductor/scientist/onemanteam"), DmGeneratedOnly]
 public partial class datum_antagonist_abductor_scientist_onemanteam : datum_antagonist_abductor_scientist
 {
     // tg: code/modules/antagonists/abductor/abductor.dm:58
@@ -160,9 +145,9 @@ public partial class datum_antagonist_abductor_scientist_onemanteam : datum_anta
     }
 }
 
-// tg: code/modules/antagonists/abductor/abductee/abductee.dm:8
-[DmPath("/datum/antagonist/abductee"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_abductee : datum_antagonist
+// tg: code/modules/antagonists/abductor/abductee/abductee.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/abductee")]
+public partial class datum_antagonist_abductee
 {
     // tg: code/modules/antagonists/abductor/abductee/abductee.dm:8
     public datum_antagonist_abductee()

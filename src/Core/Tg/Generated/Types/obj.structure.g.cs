@@ -10557,9 +10557,9 @@ public partial class obj_structure_table_frame_wood
     }
 }
 
-// tg: code/modules/antagonists/abductor/abductor_structures.dm:13
-[DmPath("/obj/structure/table_frame/abductor"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_table_frame_abductor : obj_structure_table_frame
+// tg: code/modules/antagonists/abductor/abductor_structures.dm:13 (the var block of a hand-written class)
+[DmPath("/obj/structure/table_frame/abductor")]
+public partial class obj_structure_table_frame_abductor
 {
     // tg: code/modules/antagonists/abductor/abductor_structures.dm:13
     public obj_structure_table_frame_abductor()
@@ -11111,9 +11111,9 @@ public partial class obj_structure_table_optable
     }
 }
 
-// tg: code/modules/antagonists/abductor/abductor_structures.dm:44
-[DmPath("/obj/structure/table/optable/abductor"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_table_optable_abductor : obj_structure_table_optable
+// tg: code/modules/antagonists/abductor/abductor_structures.dm:44 (the var block of a hand-written class)
+[DmPath("/obj/structure/table/optable/abductor")]
+public partial class obj_structure_table_optable_abductor
 {
     public float inject_amount = 0.5f; // tg: code/modules/antagonists/abductor/abductor_structures.dm:57
 

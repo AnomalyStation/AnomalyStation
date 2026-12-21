@@ -244,9 +244,9 @@ public partial class turf_open_floor_plating_abductor
     }
 }
 
-// tg: code/game/turfs/open/floor/plating/misc_plating.dm:32
-[DmPath("/turf/open/floor/plating/abductor2"), DmGeneratedOnly, DmInert]
-public partial class turf_open_floor_plating_abductor2 : turf_open_floor_plating
+// tg: code/game/turfs/open/floor/plating/misc_plating.dm:32 (the var block of a hand-written class)
+[DmPath("/turf/open/floor/plating/abductor2")]
+public partial class turf_open_floor_plating_abductor2
 {
     // tg: code/game/turfs/open/floor/plating/misc_plating.dm:32
     public turf_open_floor_plating_abductor2()

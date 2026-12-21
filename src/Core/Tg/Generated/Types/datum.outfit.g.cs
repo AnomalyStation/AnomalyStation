@@ -28,9 +28,9 @@ public partial class datum_outfit_syndicate_monkey : datum_outfit
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/abduction_outfits.dm:2
-[DmPath("/datum/outfit/abductor"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_abductor : datum_outfit
+// tg: code/modules/antagonists/abductor/equipment/abduction_outfits.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/outfit/abductor")]
+public partial class datum_outfit_abductor
 {
     // tg: code/modules/antagonists/abductor/equipment/abduction_outfits.dm:2
     public datum_outfit_abductor()
@@ -44,7 +44,7 @@ public partial class datum_outfit_abductor : datum_outfit
 }
 
 // tg: code/modules/antagonists/abductor/equipment/abduction_outfits.dm:42
-[DmPath("/datum/outfit/abductor/agent"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/abductor/agent"), DmGeneratedOnly]
 public partial class datum_outfit_abductor_agent : datum_outfit_abductor
 {
     // tg: code/modules/antagonists/abductor/equipment/abduction_outfits.dm:42
@@ -66,7 +66,7 @@ public partial class datum_outfit_abductor_agent : datum_outfit_abductor
 }
 
 // tg: code/modules/antagonists/abductor/equipment/abduction_outfits.dm:54
-[DmPath("/datum/outfit/abductor/agent/cardboard"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/abductor/agent/cardboard"), DmGeneratedOnly]
 public partial class datum_outfit_abductor_agent_cardboard : datum_outfit_abductor_agent
 {
     // tg: code/modules/antagonists/abductor/equipment/abduction_outfits.dm:54
@@ -80,9 +80,9 @@ public partial class datum_outfit_abductor_agent_cardboard : datum_outfit_abduct
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/abduction_outfits.dm:61
-[DmPath("/datum/outfit/abductor/scientist"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_abductor_scientist : datum_outfit_abductor
+// tg: code/modules/antagonists/abductor/equipment/abduction_outfits.dm:61 (the var block of a hand-written class)
+[DmPath("/datum/outfit/abductor/scientist")]
+public partial class datum_outfit_abductor_scientist
 {
     // tg: code/modules/antagonists/abductor/equipment/abduction_outfits.dm:61
     public datum_outfit_abductor_scientist()
@@ -99,7 +99,7 @@ public partial class datum_outfit_abductor_scientist : datum_outfit_abductor
 }
 
 // tg: code/modules/antagonists/abductor/equipment/abduction_outfits.dm:74
-[DmPath("/datum/outfit/abductor/scientist/onemanteam"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/abductor/scientist/onemanteam"), DmGeneratedOnly]
 public partial class datum_outfit_abductor_scientist_onemanteam : datum_outfit_abductor_scientist
 {
     // tg: code/modules/antagonists/abductor/equipment/abduction_outfits.dm:74

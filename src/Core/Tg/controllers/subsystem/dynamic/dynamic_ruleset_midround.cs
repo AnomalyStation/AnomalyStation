@@ -15,7 +15,7 @@ namespace Anomaly.Core.Tg;
 // the wizard (weight 0: a host executes it, DV1016); the morph and the slaughter demon (weight 0 as tg ships them); the nightmare,
 // the paradox clone, the revenant, the space dragon, the spiders, the voidwalker and the fugitives (their hunters' ship ten minutes
 // later); the pirates, light and heavy (a ransom threat at the communications consoles, the gang's ship two minutes later unless
-// paid). Inert (DV346, never picked): the blood worms, the abductors, the space ninja and the blob infection. The obsessed: any
+// paid). the abductors; inert (DV346, never picked): the blood worms, the space ninja and the blob infection. The obsessed: any
 // living crewman with a brain, an antagonist
 // too, gets the obsession brain trauma.
 
@@ -673,6 +673,37 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_nightmare : datu
         ((mob_living_carbon_human)candidate.current).set_species(typeof(datum_species_shadow_nightmare));
         await candidate.current.forceMove(find_maintenance_spawn(atmos_sensitive: TRUE, require_darkness: TRUE) as atom);
         playsound(candidate.current, Dm.resource("sound/effects/magic/ethereal_exit.ogg"), 50, TRUE, -1);
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:591
+public partial class datum_dynamic_ruleset_midround_from_ghosts_abductors : datum_dynamic_ruleset_midround_from_ghosts
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:601
+    public override object can_be_selected()
+    {
+        if (!Dm.truthy(base.can_be_selected()))
+            return FALSE;
+        float num_abductors = 0;
+        foreach (datum_team_abductor_team team in Dm.each<datum_team_abductor_team>(GLOB.antagonist_teams))
+            num_abductors++;
+        return num_abductors < 4 ? TRUE : FALSE;
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:610
+    public override async DmTask<object> create_execute_args()
+    {
+        return Dm.list(await Dm.new_async<datum_team_abductor_team>());
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:613
+    public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
+    {
+        var team = Dm.arg<datum_team_abductor_team>(__extra, 0);
+        if (candidate == selected_minds[1])
+            await candidate.add_antag_datum(typeof(datum_antagonist_abductor_scientist), team); // sets species and moves to spawn point
+        else
+            await candidate.add_antag_datum(typeof(datum_antagonist_abductor_agent), team); // sets species and moves to spawn point
     }
 }
 

@@ -134,16 +134,16 @@ public class mob_living_carbon_human_test_p1_target : mob_living_carbon_human
     }
 }
 
-/// <summary>An abductor baton subtype that declares attack_self: the guard's walk stops at it.</summary>
-[DmPath("/obj/item/melee/baton/abductor/test_p1_declares")]
-public class obj_item_melee_baton_abductor_test_p1_declares : obj_item_melee_baton_abductor
+/// <summary>A loot table maker subtype that declares attack_self: the guard's walk stops at it.</summary>
+[DmPath("/obj/item/loot_table_maker/test_p1_declares")]
+public class obj_item_loot_table_maker_test_p1_declares : obj_item_loot_table_maker
 {
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra) => null;
 }
 
-/// <summary>An abductor baton subtype that declares nothing: the walk finds the baton's undeclared attack_self above it.</summary>
-[DmPath("/obj/item/melee/baton/abductor/test_p1_plain")]
-public class obj_item_melee_baton_abductor_test_p1_plain : obj_item_melee_baton_abductor
+/// <summary>A loot table maker subtype that declares nothing: the walk finds the maker's undeclared attack_self above it.</summary>
+[DmPath("/obj/item/loot_table_maker/test_p1_plain")]
+public class obj_item_loot_table_maker_test_p1_plain : obj_item_loot_table_maker
 {
 }
 

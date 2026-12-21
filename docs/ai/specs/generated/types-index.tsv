@@ -654,7 +654,7 @@ proc	/	getIconMask	code/__HELPERS/icons.dm:590	atom_to_mask	no	-	global
 proc	/	getLetterImage	code/__HELPERS/icons.dm:697	A,letter,uppercase	no	-	global
 proc	/	getRandomAnimalImage	code/__HELPERS/icons.dm:720	animal	no	-	global
 proc	/	getStaticIcon	code/__HELPERS/icons.dm:676	A,safety	no	-	global
-proc	/	get_abductor_console	code/modules/antagonists/abductor/machinery/console.dm:1	team_number	no	-	global
+proc	/	get_abductor_console	code/modules/antagonists/abductor/machinery/console.dm:1	team_number	yes	full	global
 proc	/	get_abstract_branch_descendants	code/__HELPERS/abstract_types.dm:29	root	yes	full	global
 proc	/	get_abstract_types	code/__HELPERS/abstract_types.dm:2		yes	full	global
 proc	/	get_active_player_count	code/__HELPERS/game.dm:172	alive_check,afk_check,human_check	yes	full	global
@@ -2617,7 +2617,7 @@ proc	/datum/controller/global_vars	InitGlobalwhitelist	code/modules/admin/whitel
 proc	/datum/controller/global_vars	InitGlobalantagonists	code/modules/antagonists/_common/antag_datum.dm:4		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalhas_antagonist_huds	code/modules/antagonists/_common/antag_hud.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalantagonist_teams	code/modules/antagonists/_common/antag_team.dm:1		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalabductor_gear	code/modules/antagonists/abductor/equipment/orderable_gear.dm:1		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalabductor_gear	code/modules/antagonists/abductor/equipment/orderable_gear.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalvalid_blobstrains	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalblobs	code/modules/antagonists/blob/overmind.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalblob_cores	code/modules/antagonists/blob/overmind.dm:3		yes	full	proc root
@@ -5448,18 +5448,18 @@ proc	/datum/action/innate/path_debug/sssp	right_clicked	code/modules/admin/verbs
 proc	/datum/action/innate/path_debug/sssp	build_visuals	code/modules/admin/verbs/path_debugger.dm:222		yes	full	proc
 proc	/datum/action/innate/path_debug/sssp	path_ready	code/modules/admin/verbs/path_debugger.dm:245		yes	full	proc
 proc	/datum/action/innate/path_debug/sssp	run_the_path	code/modules/admin/verbs/path_debugger.dm:248	middle_man	yes	full	proc
-type	/datum/action/innate/teleport_in	/datum/action/innate	code/modules/antagonists/abductor/machinery/camera.dm:47	inert	datum_action_innate_teleport_in	0	0
-proc	/datum/action/innate/teleport_in	Activate	code/modules/antagonists/abductor/machinery/camera.dm:54		no	-	proc
-type	/datum/action/innate/teleport_out	/datum/action/innate	code/modules/antagonists/abductor/machinery/camera.dm:79	inert	datum_action_innate_teleport_out	0	0
-proc	/datum/action/innate/teleport_out	Activate	code/modules/antagonists/abductor/machinery/camera.dm:83		no	-	proc
-type	/datum/action/innate/teleport_self	/datum/action/innate	code/modules/antagonists/abductor/machinery/camera.dm:92	inert	datum_action_innate_teleport_self	0	0
-proc	/datum/action/innate/teleport_self	Activate	code/modules/antagonists/abductor/machinery/camera.dm:98		no	-	proc
-type	/datum/action/innate/vest_mode_swap	/datum/action/innate	code/modules/antagonists/abductor/machinery/camera.dm:123	inert	datum_action_innate_vest_mode_swap	0	0
-proc	/datum/action/innate/vest_mode_swap	Activate	code/modules/antagonists/abductor/machinery/camera.dm:127		no	-	proc
-type	/datum/action/innate/vest_disguise_swap	/datum/action/innate	code/modules/antagonists/abductor/machinery/camera.dm:135	inert	datum_action_innate_vest_disguise_swap	0	0
-proc	/datum/action/innate/vest_disguise_swap	Activate	code/modules/antagonists/abductor/machinery/camera.dm:139		no	-	proc
-type	/datum/action/innate/set_droppoint	/datum/action/innate	code/modules/antagonists/abductor/machinery/camera.dm:146	inert	datum_action_innate_set_droppoint	0	0
-proc	/datum/action/innate/set_droppoint	Activate	code/modules/antagonists/abductor/machinery/camera.dm:150		no	-	proc
+type	/datum/action/innate/teleport_in	/datum/action/innate	code/modules/antagonists/abductor/machinery/camera.dm:47	live	datum_action_innate_teleport_in	1	0
+proc	/datum/action/innate/teleport_in	Activate	code/modules/antagonists/abductor/machinery/camera.dm:54		yes	full	proc
+type	/datum/action/innate/teleport_out	/datum/action/innate	code/modules/antagonists/abductor/machinery/camera.dm:79	live	datum_action_innate_teleport_out	1	0
+proc	/datum/action/innate/teleport_out	Activate	code/modules/antagonists/abductor/machinery/camera.dm:83		yes	full	proc
+type	/datum/action/innate/teleport_self	/datum/action/innate	code/modules/antagonists/abductor/machinery/camera.dm:92	live	datum_action_innate_teleport_self	1	0
+proc	/datum/action/innate/teleport_self	Activate	code/modules/antagonists/abductor/machinery/camera.dm:98		yes	full	proc
+type	/datum/action/innate/vest_mode_swap	/datum/action/innate	code/modules/antagonists/abductor/machinery/camera.dm:123	live	datum_action_innate_vest_mode_swap	1	0
+proc	/datum/action/innate/vest_mode_swap	Activate	code/modules/antagonists/abductor/machinery/camera.dm:127		yes	full	proc
+type	/datum/action/innate/vest_disguise_swap	/datum/action/innate	code/modules/antagonists/abductor/machinery/camera.dm:135	live	datum_action_innate_vest_disguise_swap	1	0
+proc	/datum/action/innate/vest_disguise_swap	Activate	code/modules/antagonists/abductor/machinery/camera.dm:139		yes	full	proc
+type	/datum/action/innate/set_droppoint	/datum/action/innate	code/modules/antagonists/abductor/machinery/camera.dm:146	live	datum_action_innate_set_droppoint	1	0
+proc	/datum/action/innate/set_droppoint	Activate	code/modules/antagonists/abductor/machinery/camera.dm:150		yes	full	proc
 type	/datum/action/innate/blobpop	/datum/action/innate	code/modules/antagonists/blob/blob_antag.dm:92	inert	datum_action_innate_blobpop	0	0
 proc	/datum/action/innate/blobpop	Grant	code/modules/antagonists/blob/blob_antag.dm:100	Target	no	-	proc
 proc	/datum/action/innate/blobpop	Activate	code/modules/antagonists/blob/blob_antag.dm:106	timer_activated	no	-	proc
@@ -9612,10 +9612,10 @@ proc	/datum/dynamic_ruleset/midround/from_ghosts/space_dragon	assign_role	code/c
 proc	/datum/dynamic_ruleset/midround/from_ghosts/space_dragon	execute	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:580		yes	full	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/space_dragon	announce_space_dragon	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:584		yes	full	proc root
 proc	/datum/dynamic_ruleset/midround/from_ghosts/space_dragon	false_alarm	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:587		yes	full	proc
-type	/datum/dynamic_ruleset/midround/from_ghosts/abductors	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:591	inert	datum_dynamic_ruleset_midround_from_ghosts_abductors	0	0
-proc	/datum/dynamic_ruleset/midround/from_ghosts/abductors	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:604		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/abductors	create_execute_args	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:612		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/abductors	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:615	candidate,team	no	-	proc
+type	/datum/dynamic_ruleset/midround/from_ghosts/abductors	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:591	live	datum_dynamic_ruleset_midround_from_ghosts_abductors	1	0
+proc	/datum/dynamic_ruleset/midround/from_ghosts/abductors	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:604		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/abductors	create_execute_args	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:612		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/abductors	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:615	candidate,team	yes	full	proc
 type	/datum/dynamic_ruleset/midround/from_ghosts/space_ninja	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:622	inert	datum_dynamic_ruleset_midround_from_ghosts_space_ninja	0	0
 proc	/datum/dynamic_ruleset/midround/from_ghosts/space_ninja	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:640		no	-	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/space_ninja	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:643	candidate	no	-	proc
@@ -10896,14 +10896,14 @@ proc	/datum/outfit	load_from	code/datums/outfit.dm:476	outfit_data	yes	full	proc
 proc	/datum/outfit	vv_get_dropdown	code/datums/outfit.dm:520		no	-	proc
 proc	/datum/outfit	vv_do_topic	code/datums/outfit.dm:525	href_list	no	-	proc
 type	/datum/outfit/syndicate_monkey	/datum/outfit	code/modules/antagonists/_common/antag_spawner.dm:452	live	datum_outfit_syndicate_monkey	0	0
-type	/datum/outfit/abductor	/datum/outfit	code/modules/antagonists/abductor/equipment/abduction_outfits.dm:2	inert	datum_outfit_abductor	0	0
-proc	/datum/outfit/abductor	link_to_console	code/modules/antagonists/abductor/equipment/abduction_outfits.dm:8	H,team_number	no	-	proc root
-proc	/datum/outfit/abductor	post_equip	code/modules/antagonists/abductor/equipment/abduction_outfits.dm:27	user,visuals_only	no	-	proc
-type	/datum/outfit/abductor/agent	/datum/outfit/abductor	code/modules/antagonists/abductor/equipment/abduction_outfits.dm:42	inert	datum_outfit_abductor_agent	0	0
-type	/datum/outfit/abductor/agent/cardboard	/datum/outfit/abductor/agent	code/modules/antagonists/abductor/equipment/abduction_outfits.dm:54	inert	datum_outfit_abductor_agent_cardboard	0	0
-type	/datum/outfit/abductor/scientist	/datum/outfit/abductor	code/modules/antagonists/abductor/equipment/abduction_outfits.dm:61	inert	datum_outfit_abductor_scientist	0	0
-proc	/datum/outfit/abductor/scientist	post_equip	code/modules/antagonists/abductor/equipment/abduction_outfits.dm:67	user,visuals_only	no	-	proc
-type	/datum/outfit/abductor/scientist/onemanteam	/datum/outfit/abductor/scientist	code/modules/antagonists/abductor/equipment/abduction_outfits.dm:74	inert	datum_outfit_abductor_scientist_onemanteam	0	0
+type	/datum/outfit/abductor	/datum/outfit	code/modules/antagonists/abductor/equipment/abduction_outfits.dm:2	live	datum_outfit_abductor	1	0
+proc	/datum/outfit/abductor	link_to_console	code/modules/antagonists/abductor/equipment/abduction_outfits.dm:8	H,team_number	yes	full	proc root
+proc	/datum/outfit/abductor	post_equip	code/modules/antagonists/abductor/equipment/abduction_outfits.dm:27	user,visuals_only	yes	full	proc
+type	/datum/outfit/abductor/agent	/datum/outfit/abductor	code/modules/antagonists/abductor/equipment/abduction_outfits.dm:42	live	datum_outfit_abductor_agent	0	0
+type	/datum/outfit/abductor/agent/cardboard	/datum/outfit/abductor/agent	code/modules/antagonists/abductor/equipment/abduction_outfits.dm:54	live	datum_outfit_abductor_agent_cardboard	0	0
+type	/datum/outfit/abductor/scientist	/datum/outfit/abductor	code/modules/antagonists/abductor/equipment/abduction_outfits.dm:61	live	datum_outfit_abductor_scientist	1	0
+proc	/datum/outfit/abductor/scientist	post_equip	code/modules/antagonists/abductor/equipment/abduction_outfits.dm:67	user,visuals_only	yes	full	proc
+type	/datum/outfit/abductor/scientist/onemanteam	/datum/outfit/abductor/scientist	code/modules/antagonists/abductor/equipment/abduction_outfits.dm:74	live	datum_outfit_abductor_scientist_onemanteam	0	0
 type	/datum/outfit/changeling	/datum/outfit	code/modules/antagonists/changeling/changeling.dm:1062	live	datum_outfit_changeling	0	0
 type	/datum/outfit/changeling_space	/datum/outfit	code/modules/antagonists/changeling/changeling.dm:1069	live	datum_outfit_changeling_space	0	0
 type	/datum/outfit/clown_operative	/datum/outfit	code/modules/antagonists/clown_ops/clownop.dm:75	live	datum_outfit_clown_operative	0	0
@@ -28591,29 +28591,29 @@ type	/datum/antagonist/custom	/datum/antagonist	code/modules/antagonists/_common
 proc	/datum/antagonist/custom	create_team	code/modules/antagonists/_common/antag_datum.dm:105	team	yes	full	proc
 proc	/datum/antagonist/custom	get_team	code/modules/antagonists/_common/antag_datum.dm:108		yes	full	proc
 proc	/datum/antagonist/custom	admin_add	code/modules/antagonists/_common/antag_datum.dm:111	new_owner,admin	yes	full	proc
-type	/datum/antagonist/abductor	/datum/antagonist	code/modules/antagonists/abductor/abductor.dm:2	inert	datum_antagonist_abductor	0	0
-proc	/datum/antagonist/abductor	get_preview_icon	code/modules/antagonists/abductor/abductor.dm:19		no	-	proc
-proc	/datum/antagonist/abductor	create_team	code/modules/antagonists/abductor/abductor.dm:62	new_team	no	-	proc
-proc	/datum/antagonist/abductor	get_team	code/modules/antagonists/abductor/abductor.dm:69		no	-	proc
-proc	/datum/antagonist/abductor	on_gain	code/modules/antagonists/abductor/abductor.dm:72		no	-	proc
-proc	/datum/antagonist/abductor	on_removal	code/modules/antagonists/abductor/abductor.dm:80		no	-	proc
-proc	/datum/antagonist/abductor	greet	code/modules/antagonists/abductor/abductor.dm:84		no	-	proc
-proc	/datum/antagonist/abductor	finalize_abductor	code/modules/antagonists/abductor/abductor.dm:90		no	-	proc root
-proc	/datum/antagonist/abductor	admin_add	code/modules/antagonists/abductor/abductor.dm:158	new_owner,admin	no	-	proc
-proc	/datum/antagonist/abductor	get_admin_commands	code/modules/antagonists/abductor/abductor.dm:181		no	-	proc
-proc	/datum/antagonist/abductor	admin_equip	code/modules/antagonists/abductor/abductor.dm:185	admin	no	-	proc root
-type	/datum/antagonist/abductor/agent	/datum/antagonist/abductor	code/modules/antagonists/abductor/abductor.dm:41	inert	datum_antagonist_abductor_agent	0	0
-type	/datum/antagonist/abductor/scientist	/datum/antagonist/abductor	code/modules/antagonists/abductor/abductor.dm:49	inert	datum_antagonist_abductor_scientist	0	0
-proc	/datum/antagonist/abductor/scientist	on_gain	code/modules/antagonists/abductor/abductor.dm:116		no	-	proc
-proc	/datum/antagonist/abductor/scientist	on_removal	code/modules/antagonists/abductor/abductor.dm:120		no	-	proc
-proc	/datum/antagonist/abductor/scientist	apply_innate_effects	code/modules/antagonists/abductor/abductor.dm:124	mob_override	no	-	proc
-proc	/datum/antagonist/abductor/scientist	remove_innate_effects	code/modules/antagonists/abductor/abductor.dm:128	mob_override	no	-	proc
-proc	/datum/antagonist/abductor/scientist	add_surgery	code/modules/antagonists/abductor/abductor.dm:132	source,operating_on,possible_operations	no	-	proc root
-type	/datum/antagonist/abductor/scientist/onemanteam	/datum/antagonist/abductor/scientist	code/modules/antagonists/abductor/abductor.dm:58	inert	datum_antagonist_abductor_scientist_onemanteam	0	0
-type	/datum/antagonist/abductee	/datum/antagonist	code/modules/antagonists/abductor/abductee/abductee.dm:8	inert	datum_antagonist_abductee	0	0
-proc	/datum/antagonist/abductee	on_gain	code/modules/antagonists/abductor/abductee/abductee.dm:14		no	-	proc
-proc	/datum/antagonist/abductee	greet	code/modules/antagonists/abductor/abductee/abductee.dm:18		no	-	proc
-proc	/datum/antagonist/abductee	give_objective	code/modules/antagonists/abductor/abductee/abductee.dm:24		no	-	proc root
+type	/datum/antagonist/abductor	/datum/antagonist	code/modules/antagonists/abductor/abductor.dm:2	live	datum_antagonist_abductor	1	0
+proc	/datum/antagonist/abductor	get_preview_icon	code/modules/antagonists/abductor/abductor.dm:19		yes	full	proc
+proc	/datum/antagonist/abductor	create_team	code/modules/antagonists/abductor/abductor.dm:62	new_team	yes	full	proc
+proc	/datum/antagonist/abductor	get_team	code/modules/antagonists/abductor/abductor.dm:69		yes	full	proc
+proc	/datum/antagonist/abductor	on_gain	code/modules/antagonists/abductor/abductor.dm:72		yes	full	proc
+proc	/datum/antagonist/abductor	on_removal	code/modules/antagonists/abductor/abductor.dm:80		yes	full	proc
+proc	/datum/antagonist/abductor	greet	code/modules/antagonists/abductor/abductor.dm:84		yes	full	proc
+proc	/datum/antagonist/abductor	finalize_abductor	code/modules/antagonists/abductor/abductor.dm:90		yes	full	proc root
+proc	/datum/antagonist/abductor	admin_add	code/modules/antagonists/abductor/abductor.dm:158	new_owner,admin	yes	full	proc
+proc	/datum/antagonist/abductor	get_admin_commands	code/modules/antagonists/abductor/abductor.dm:181		yes	full	proc
+proc	/datum/antagonist/abductor	admin_equip	code/modules/antagonists/abductor/abductor.dm:185	admin	yes	full	proc root
+type	/datum/antagonist/abductor/agent	/datum/antagonist/abductor	code/modules/antagonists/abductor/abductor.dm:41	live	datum_antagonist_abductor_agent	0	0
+type	/datum/antagonist/abductor/scientist	/datum/antagonist/abductor	code/modules/antagonists/abductor/abductor.dm:49	live	datum_antagonist_abductor_scientist	1	0
+proc	/datum/antagonist/abductor/scientist	on_gain	code/modules/antagonists/abductor/abductor.dm:116		yes	full	proc
+proc	/datum/antagonist/abductor/scientist	on_removal	code/modules/antagonists/abductor/abductor.dm:120		yes	full	proc
+proc	/datum/antagonist/abductor/scientist	apply_innate_effects	code/modules/antagonists/abductor/abductor.dm:124	mob_override	yes	full	proc
+proc	/datum/antagonist/abductor/scientist	remove_innate_effects	code/modules/antagonists/abductor/abductor.dm:128	mob_override	yes	full	proc
+proc	/datum/antagonist/abductor/scientist	add_surgery	code/modules/antagonists/abductor/abductor.dm:132	source,operating_on,possible_operations	yes	full	proc root
+type	/datum/antagonist/abductor/scientist/onemanteam	/datum/antagonist/abductor/scientist	code/modules/antagonists/abductor/abductor.dm:58	live	datum_antagonist_abductor_scientist_onemanteam	0	0
+type	/datum/antagonist/abductee	/datum/antagonist	code/modules/antagonists/abductor/abductee/abductee.dm:8	live	datum_antagonist_abductee	1	0
+proc	/datum/antagonist/abductee	on_gain	code/modules/antagonists/abductor/abductee/abductee.dm:14		yes	full	proc
+proc	/datum/antagonist/abductee	greet	code/modules/antagonists/abductor/abductee/abductee.dm:18		yes	full	proc
+proc	/datum/antagonist/abductee	give_objective	code/modules/antagonists/abductor/abductee/abductee.dm:24		yes	full	proc root
 type	/datum/antagonist/ashwalker	/datum/antagonist	code/modules/antagonists/ashwalker/ashwalker.dm:2	live	datum_antagonist_ashwalker	1	0
 proc	/datum/antagonist/ashwalker	create_team	code/modules/antagonists/ashwalker/ashwalker.dm:11	ashwalker_team	yes	full	proc
 proc	/datum/antagonist/ashwalker	get_team	code/modules/antagonists/ashwalker/ashwalker.dm:18		yes	full	proc
@@ -31780,24 +31780,24 @@ type	/datum/objective/contract	/datum/objective	code/game/gamemodes/objective.dm
 proc	/datum/objective/contract	is_valid_target	code/game/gamemodes/objective.dm:1016	possible_target	yes	full	proc
 proc	/datum/objective/contract	generate_dropoff	code/game/gamemodes/objective.dm:1022		yes	full	proc root
 proc	/datum/objective/contract	dropoff_check	code/game/gamemodes/objective.dm:1031	user,target	yes	full	proc root
-type	/datum/objective/experiment	/datum/objective	code/modules/antagonists/abductor/abductor.dm:245	inert	datum_objective_experiment	0	0
-proc	/datum/objective/experiment	New	code/modules/antagonists/abductor/abductor.dm:247		no	-	proc
-proc	/datum/objective/experiment	check_completion	code/modules/antagonists/abductor/abductor.dm:250		no	-	proc
+type	/datum/objective/experiment	/datum/objective	code/modules/antagonists/abductor/abductor.dm:245	live	datum_objective_experiment	1	0
+proc	/datum/objective/experiment	New	code/modules/antagonists/abductor/abductor.dm:247		yes	full	proc
+proc	/datum/objective/experiment	check_completion	code/modules/antagonists/abductor/abductor.dm:250		yes	full	proc
 type	/datum/objective/abductee	/datum/objective	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:2	live	datum_objective_abductee	0	0
-type	/datum/objective/abductee/random	/datum/objective/abductee	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:6	inert	datum_objective_abductee_random	0	0
-proc	/datum/objective/abductee/random	New	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:6		no	-	proc
-type	/datum/objective/abductee/steal	/datum/objective/abductee	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:10	inert	datum_objective_abductee_steal	0	0
-proc	/datum/objective/abductee/steal	New	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:12		no	-	proc
-type	/datum/objective/abductee/paint	/datum/objective/abductee	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:17	inert	datum_objective_abductee_paint	0	0
-proc	/datum/objective/abductee/paint	New	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:19		no	-	proc
-type	/datum/objective/abductee/speech	/datum/objective/abductee	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:24	inert	datum_objective_abductee_speech	0	0
-proc	/datum/objective/abductee/speech	New	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:26		no	-	proc
-type	/datum/objective/abductee/capture	/datum/objective/abductee	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:31	inert	datum_objective_abductee_capture	0	0
-proc	/datum/objective/abductee/capture	New	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:33		no	-	proc
-type	/datum/objective/abductee/calling	/datum/objective/abductee	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:44	inert	datum_objective_abductee_calling	0	0
-proc	/datum/objective/abductee/calling	New	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:44		no	-	proc
-type	/datum/objective/abductee/forbiddennumber	/datum/objective/abductee	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:51	inert	datum_objective_abductee_forbiddennumber	0	0
-proc	/datum/objective/abductee/forbiddennumber	New	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:51		no	-	proc
+type	/datum/objective/abductee/random	/datum/objective/abductee	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:6	live	datum_objective_abductee_random	1	0
+proc	/datum/objective/abductee/random	New	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:6		yes	full	proc
+type	/datum/objective/abductee/steal	/datum/objective/abductee	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:10	live	datum_objective_abductee_steal	1	0
+proc	/datum/objective/abductee/steal	New	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:12		yes	full	proc
+type	/datum/objective/abductee/paint	/datum/objective/abductee	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:17	live	datum_objective_abductee_paint	1	0
+proc	/datum/objective/abductee/paint	New	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:19		yes	full	proc
+type	/datum/objective/abductee/speech	/datum/objective/abductee	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:24	live	datum_objective_abductee_speech	1	0
+proc	/datum/objective/abductee/speech	New	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:26		yes	full	proc
+type	/datum/objective/abductee/capture	/datum/objective/abductee	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:31	live	datum_objective_abductee_capture	1	0
+proc	/datum/objective/abductee/capture	New	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:33		yes	full	proc
+type	/datum/objective/abductee/calling	/datum/objective/abductee	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:44	live	datum_objective_abductee_calling	1	0
+proc	/datum/objective/abductee/calling	New	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:44		yes	full	proc
+type	/datum/objective/abductee/forbiddennumber	/datum/objective/abductee	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:51	live	datum_objective_abductee_forbiddennumber	1	0
+proc	/datum/objective/abductee/forbiddennumber	New	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:51		yes	full	proc
 type	/datum/objective/blob_takeover	/datum/objective	code/modules/antagonists/blob/blob_antag.dm:88	live	datum_objective_blob_takeover	0	0
 type	/datum/objective/blob_minion	/datum/objective	code/modules/antagonists/blob/blob_minion.dm:22	inert	datum_objective_blob_minion	0	0
 proc	/datum/objective/blob_minion	check_completion	code/modules/antagonists/blob/blob_minion.dm:26		no	-	proc
@@ -33472,9 +33472,9 @@ proc	/datum/team	roundend_report	code/modules/antagonists/_common/antag_team.dm:
 proc	/datum/team	get_team_antags	code/modules/antagonists/_common/antag_team.dm:85	antag_datum,include_subtypes	yes	full	proc root
 proc	/datum/team	antag_listing_entry	code/modules/antagonists/_common/antag_team.dm:102		yes	full	proc root
 proc	/datum/team	antag_listing_name	code/modules/antagonists/_common/antag_team.dm:117		yes	full	proc root
-type	/datum/team/abductor_team	/datum/team	code/modules/antagonists/abductor/abductor.dm:198	inert	datum_team_abductor_team	0	0
-proc	/datum/team/abductor_team	New	code/modules/antagonists/abductor/abductor.dm:206		no	-	proc
-proc	/datum/team/abductor_team	roundend_report	code/modules/antagonists/abductor/abductor.dm:215		no	-	proc
+type	/datum/team/abductor_team	/datum/team	code/modules/antagonists/abductor/abductor.dm:198	live	datum_team_abductor_team	1	0
+proc	/datum/team/abductor_team	New	code/modules/antagonists/abductor/abductor.dm:206		yes	full	proc
+proc	/datum/team/abductor_team	roundend_report	code/modules/antagonists/abductor/abductor.dm:215		yes	full	proc
 type	/datum/team/ashwalkers	/datum/team	code/modules/antagonists/ashwalker/ashwalker.dm:46	live	datum_team_ashwalkers	1	0
 proc	/datum/team/ashwalkers	roundend_report	code/modules/antagonists/ashwalker/ashwalker.dm:53		yes	full	proc
 type	/datum/team/battlecruiser	/datum/team	code/modules/antagonists/battlecruiser/battlecruiser.dm:2	inert	datum_team_battlecruiser	0	0
@@ -56818,7 +56818,7 @@ proc	/obj/item	is_chem_container	code/game/objects/items.dm:2241		yes	full	proc 
 proc	/obj/item	help_light_cig	code/game/objects/items/cigarettes.dm:154	M	yes	full	proc root
 proc	/obj/item	can_be_package_wrapped	code/game/objects/items/stacks/wrap.dm:115		yes	full	proc root
 proc	/obj/item	can_trigger_gun	code/game/objects/items/weaponry/melee/misc.dm:528	user,akimbo_usage	yes	full	proc root
-proc	/obj/item	AbductorCheck	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:7	user	no	-	proc root
+proc	/obj/item	AbductorCheck	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:7	user	yes	full	proc root
 proc	/obj/item	get_item_credit_value	code/modules/economy/_economy.dm:2		yes	full	proc root
 proc	/obj/item	add_blood_DNA	code/modules/forensics/forensics_helpers.dm:147	blood_DNA_to_add,diseases	yes	full	proc
 proc	/obj/item	get_plant_seed	code/modules/hydroponics/seeds.dm:580		yes	full	proc root
@@ -57166,10 +57166,10 @@ type	/obj/item/clothing/head/helmet/plate/crusader/red	/obj/item/clothing/head/h
 type	/obj/item/clothing/head/helmet/plate/crusader/prophet	/obj/item/clothing/head/helmet/plate/crusader	code/game/objects/items/religion.dm:299	live	obj_item_clothing_head_helmet_plate_crusader_prophet	0	0
 type	/obj/item/clothing/head/helmet/plate/crusader/prophet/red	/obj/item/clothing/head/helmet/plate/crusader/prophet	code/game/objects/items/religion.dm:320	live	obj_item_clothing_head_helmet_plate_crusader_prophet_red	0	0
 type	/obj/item/clothing/head/helmet/plate/crusader/prophet/blue	/obj/item/clothing/head/helmet/plate/crusader/prophet	code/game/objects/items/religion.dm:324	live	obj_item_clothing_head_helmet_plate_crusader_prophet_blue	0	0
-type	/obj/item/clothing/head/helmet/abductor	/obj/item/clothing/head/helmet	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:624	inert	obj_item_clothing_head_helmet_abductor	0	0
-proc	/obj/item/clothing/head/helmet/abductor	equipped	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:634	user,slot	no	-	proc
-proc	/obj/item/clothing/head/helmet/abductor	dropped	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:641	user	no	-	proc
-proc	/obj/item/clothing/head/helmet/abductor	can_track	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:645	source,user	no	-	proc root
+type	/obj/item/clothing/head/helmet/abductor	/obj/item/clothing/head/helmet	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:624	live	obj_item_clothing_head_helmet_abductor	1	0
+proc	/obj/item/clothing/head/helmet/abductor	equipped	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:634	user,slot	yes	full	proc
+proc	/obj/item/clothing/head/helmet/abductor	dropped	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:641	user	yes	full	proc
+proc	/obj/item/clothing/head/helmet/abductor	can_track	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:645	source,user	yes	full	proc root
 type	/obj/item/clothing/head/helmet/changeling	/obj/item/clothing/head/helmet	code/modules/antagonists/changeling/powers/mutations.dm:593	live	obj_item_clothing_head_helmet_changeling	1	0
 proc	/obj/item/clothing/head/helmet/changeling	Initialize	code/modules/antagonists/changeling/powers/mutations.dm:611	mapload	yes	full	proc
 type	/obj/item/clothing/head/helmet/changeling_hivehead	/obj/item/clothing/head/helmet	code/modules/antagonists/changeling/powers/mutations.dm:630	live	obj_item_clothing_head_helmet_changeling_hivehead	1	0
@@ -58705,22 +58705,22 @@ proc	/obj/item/clothing/suit/armor/reactive/weather	reactive_activation	code/mod
 proc	/obj/item/clothing/suit/armor/reactive/weather	emp_activation	code/modules/clothing/suits/reactive_armour.dm:525	owner,hitby,attack_text,final_block_chance,damage,attack_type	yes	full	proc
 proc	/obj/item/clothing/suit/armor/reactive/weather	shock_turf_windup	code/modules/clothing/suits/reactive_armour.dm:538	target	yes	full	proc root
 proc	/obj/item/clothing/suit/armor/reactive/weather	shock_turf	code/modules/clothing/suits/reactive_armour.dm:542	target	yes	full	proc root
-type	/obj/item/clothing/suit/armor/abductor	/obj/item/clothing/suit/armor	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:177	inert	obj_item_clothing_suit_armor_abductor	0	0
-proc	/obj/item/clothing/suit/armor/abductor	Destroy	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:177		no	-	proc
-type	/obj/item/clothing/suit/armor/abductor/vest	/obj/item/clothing/suit/armor/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:16	inert	obj_item_clothing_suit_armor_abductor_vest	0	0
-proc	/obj/item/clothing/suit/armor/abductor/vest	toggle_nodrop	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:59		no	-	proc root
-proc	/obj/item/clothing/suit/armor/abductor/vest	flip_mode	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:67		no	-	proc root
-proc	/obj/item/clothing/suit/armor/abductor/vest	SetDisguise	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:83	entry	no	-	proc root
-proc	/obj/item/clothing/suit/armor/abductor/vest	ActivateStealth	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:86		no	-	proc root
-proc	/obj/item/clothing/suit/armor/abductor/vest	return_disguise_name	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:104	source,identity	no	-	proc root
-proc	/obj/item/clothing/suit/armor/abductor/vest	DeactivateStealth	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:111		no	-	proc root
-proc	/obj/item/clothing/suit/armor/abductor/vest	on_z_changed	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:125	source,old_turf,new_turf,same_z_layer	no	-	proc root
-proc	/obj/item/clothing/suit/armor/abductor/vest	reassert_disguise	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:131		no	-	proc root
-proc	/obj/item/clothing/suit/armor/abductor/vest	hit_reaction	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:141	owner,hitby,attack_text,final_block_chance,damage,attack_type,damage_type	no	-	proc
-proc	/obj/item/clothing/suit/armor/abductor/vest	IsReflect	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:144		no	-	proc
-proc	/obj/item/clothing/suit/armor/abductor/vest	ui_action_click	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:147		no	-	proc
-proc	/obj/item/clothing/suit/armor/abductor/vest	Adrenaline	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:157		no	-	proc root
-proc	/obj/item/clothing/suit/armor/abductor/vest	process	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:172	seconds_per_tick	no	-	proc
+type	/obj/item/clothing/suit/armor/abductor	/obj/item/clothing/suit/armor	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:177	live	obj_item_clothing_suit_armor_abductor	1	0
+proc	/obj/item/clothing/suit/armor/abductor	Destroy	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:177		yes	full	proc
+type	/obj/item/clothing/suit/armor/abductor/vest	/obj/item/clothing/suit/armor/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:16	live	obj_item_clothing_suit_armor_abductor_vest	1	0
+proc	/obj/item/clothing/suit/armor/abductor/vest	toggle_nodrop	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:59		yes	full	proc root
+proc	/obj/item/clothing/suit/armor/abductor/vest	flip_mode	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:67		yes	full	proc root
+proc	/obj/item/clothing/suit/armor/abductor/vest	SetDisguise	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:83	entry	yes	full	proc root
+proc	/obj/item/clothing/suit/armor/abductor/vest	ActivateStealth	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:86		yes	full	proc root
+proc	/obj/item/clothing/suit/armor/abductor/vest	return_disguise_name	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:104	source,identity	yes	full	proc root
+proc	/obj/item/clothing/suit/armor/abductor/vest	DeactivateStealth	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:111		yes	full	proc root
+proc	/obj/item/clothing/suit/armor/abductor/vest	on_z_changed	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:125	source,old_turf,new_turf,same_z_layer	yes	full	proc root
+proc	/obj/item/clothing/suit/armor/abductor/vest	reassert_disguise	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:131		yes	full	proc root
+proc	/obj/item/clothing/suit/armor/abductor/vest	hit_reaction	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:141	owner,hitby,attack_text,final_block_chance,damage,attack_type,damage_type	yes	full	proc
+proc	/obj/item/clothing/suit/armor/abductor/vest	IsReflect	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:144		yes	full	proc
+proc	/obj/item/clothing/suit/armor/abductor/vest	ui_action_click	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:147		yes	full	proc
+proc	/obj/item/clothing/suit/armor/abductor/vest	Adrenaline	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:157		yes	full	proc root
+proc	/obj/item/clothing/suit/armor/abductor/vest	process	code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:172	seconds_per_tick	yes	full	proc
 type	/obj/item/clothing/suit/armor/changeling	/obj/item/clothing/suit/armor	code/modules/antagonists/changeling/powers/mutations.dm:564	live	obj_item_clothing_suit_armor_changeling	1	0
 proc	/obj/item/clothing/suit/armor/changeling	Initialize	code/modules/antagonists/changeling/powers/mutations.dm:586	mapload	yes	full	proc
 type	/obj/item/clothing/suit/armor/vest	/obj/item/clothing/suit/armor	code/modules/clothing/suits/armor.dm:48	live	obj_item_clothing_suit_armor_vest	0	0
@@ -60669,8 +60669,8 @@ type	/obj/item/paper/guides/antag	/obj/item/paper/guides	(implied by a subtype's
 type	/obj/item/paper/guides/antag/nuke_instructions	/obj/item/paper/guides/antag	code/game/objects/items/tools/theft_tools.dm:105	live	obj_item_paper_guides_antag_nuke_instructions	0	0
 type	/obj/item/paper/guides/antag/hdd_extraction	/obj/item/paper/guides/antag	code/game/objects/items/tools/theft_tools.dm:116	live	obj_item_paper_guides_antag_hdd_extraction	0	0
 type	/obj/item/paper/guides/antag/supermatter_sliver	/obj/item/paper/guides/antag	code/game/objects/items/tools/theft_tools.dm:144	live	obj_item_paper_guides_antag_supermatter_sliver	0	0
-type	/obj/item/paper/guides/antag/abductor	/obj/item/paper/guides/antag	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:284	inert	obj_item_paper_guides_antag_abductor	0	0
-proc	/obj/item/paper/guides/antag/abductor	click_alt	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:318		no	-	proc
+type	/obj/item/paper/guides/antag/abductor	/obj/item/paper/guides/antag	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:284	live	obj_item_paper_guides_antag_abductor	1	0
+proc	/obj/item/paper/guides/antag/abductor	click_alt	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:318		yes	full	proc
 type	/obj/item/paper/guides/jobs	/obj/item/paper/guides	(implied by a subtype's path)	live	obj_item_paper_guides_jobs	0	1
 type	/obj/item/paper/guides/jobs/medical	/obj/item/paper/guides/jobs	(implied by a subtype's path)	live	obj_item_paper_guides_jobs_medical	0	1
 type	/obj/item/paper/guides/jobs/medical/morgue	/obj/item/paper/guides/jobs/medical	code/game/objects/structures/morgue.dm:7	live	obj_item_paper_guides_jobs_medical_morgue	0	1
@@ -65949,10 +65949,10 @@ proc	/obj/item/implant/radio/antenna	Initialize	code/datums/mutations/antenna.dm
 type	/obj/item/implant/radio/mining	/obj/item/implant/radio	code/game/objects/items/implants/implant_misc.dm:105	live	obj_item_implant_radio_mining	0	0
 type	/obj/item/implant/radio/syndicate	/obj/item/implant/radio	code/game/objects/items/implants/implant_misc.dm:108	live	obj_item_implant_radio_syndicate	0	0
 type	/obj/item/implant/radio/slime	/obj/item/implant/radio	code/game/objects/items/implants/implant_misc.dm:113	live	obj_item_implant_radio_slime	0	0
-type	/obj/item/implant/abductor	/obj/item/implant	code/game/objects/items/implants/implant_abductor.dm:2	inert	obj_item_implant_abductor	0	0
-proc	/obj/item/implant/abductor	activate	code/game/objects/items/implants/implant_abductor.dm:10		no	-	proc
-proc	/obj/item/implant/abductor	implant	code/game/objects/items/implants/implant_abductor.dm:23	target,user,silent,force	no	-	proc
-proc	/obj/item/implant/abductor	link_pad	code/game/objects/items/implants/implant_abductor.dm:37		no	-	proc root
+type	/obj/item/implant/abductor	/obj/item/implant	code/game/objects/items/implants/implant_abductor.dm:2	live	obj_item_implant_abductor	1	0
+proc	/obj/item/implant/abductor	activate	code/game/objects/items/implants/implant_abductor.dm:10		yes	full	proc
+proc	/obj/item/implant/abductor	implant	code/game/objects/items/implants/implant_abductor.dm:23	target,user,silent,force	yes	full	proc
+proc	/obj/item/implant/abductor	link_pad	code/game/objects/items/implants/implant_abductor.dm:37		yes	full	proc root
 type	/obj/item/implant/explosive	/obj/item/implant	code/game/objects/items/implants/implant_explosive.dm:14	live	obj_item_implant_explosive	1	0
 proc	/obj/item/implant/explosive	on_death	code/game/objects/items/implants/implant_explosive.dm:53	source,gibbed	yes	full	proc root
 proc	/obj/item/implant/explosive	activate	code/game/objects/items/implants/implant_explosive.dm:62	cause	yes	full	proc
@@ -66204,19 +66204,19 @@ proc	/obj/item/melee/baton/nunchaku	randomize_state	code/game/objects/items/weap
 proc	/obj/item/melee/baton/nunchaku	after_throw	code/game/objects/items/weaponry/melee/baton.dm:983	callback	yes	full	proc
 proc	/obj/item/melee/baton/nunchaku	afterattack	code/game/objects/items/weaponry/melee/baton.dm:987	target,user,click_parameters	yes	full	proc
 proc	/obj/item/melee/baton/nunchaku	hit_reaction	code/game/objects/items/weaponry/melee/baton.dm:991	owner,hitby,attack_text,final_block_chance,damage,attack_type,damage_type	yes	full	proc
-type	/obj/item/melee/baton/abductor	/obj/item/melee/baton	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:322	inert	obj_item_melee_baton_abductor	0	0
-proc	/obj/item/melee/baton/abductor	Initialize	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:349	mapload	no	-	proc
-proc	/obj/item/melee/baton/abductor	toggle	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:353	user	no	-	proc root
-proc	/obj/item/melee/baton/abductor	update_icon_state	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:378		no	-	proc
-proc	/obj/item/melee/baton/abductor	try_stun	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:394	target,user,harmbatonning	no	-	proc
-proc	/obj/item/melee/baton/abductor	baton_effect	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:397	target,user,modifiers,stun_override,clumsy	no	-	proc
-proc	/obj/item/melee/baton/abductor	get_stun_description	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:414	target,user	no	-	proc
-proc	/obj/item/melee/baton/abductor	get_cyborg_stun_description	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:417	target,user	no	-	proc
-proc	/obj/item/melee/baton/abductor	attack_self	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:420	user	no	-	proc
-proc	/obj/item/melee/baton/abductor	SleepAttack	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:424	target,user	no	-	proc root
-proc	/obj/item/melee/baton/abductor	CuffAttack	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:448	victim,user	no	-	proc root
-proc	/obj/item/melee/baton/abductor	ProbeAttack	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:467	victim,user	no	-	proc root
-proc	/obj/item/melee/baton/abductor	examine	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:504	user	no	-	proc
+type	/obj/item/melee/baton/abductor	/obj/item/melee/baton	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:322	live	obj_item_melee_baton_abductor	1	0
+proc	/obj/item/melee/baton/abductor	Initialize	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:349	mapload	yes	full	proc
+proc	/obj/item/melee/baton/abductor	toggle	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:353	user	yes	full	proc root
+proc	/obj/item/melee/baton/abductor	update_icon_state	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:378		yes	full	proc
+proc	/obj/item/melee/baton/abductor	try_stun	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:394	target,user,harmbatonning	yes	full	proc
+proc	/obj/item/melee/baton/abductor	baton_effect	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:397	target,user,modifiers,stun_override,clumsy	yes	full	proc
+proc	/obj/item/melee/baton/abductor	get_stun_description	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:414	target,user	yes	full	proc
+proc	/obj/item/melee/baton/abductor	get_cyborg_stun_description	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:417	target,user	yes	full	proc
+proc	/obj/item/melee/baton/abductor	attack_self	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:420	user	yes	full	proc
+proc	/obj/item/melee/baton/abductor	SleepAttack	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:424	target,user	yes	full	proc root
+proc	/obj/item/melee/baton/abductor	CuffAttack	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:448	victim,user	yes	full	proc root
+proc	/obj/item/melee/baton/abductor	ProbeAttack	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:467	victim,user	yes	full	proc root
+proc	/obj/item/melee/baton/abductor	examine	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:504	user	yes	full	proc
 type	/obj/item/melee/skateboard	/obj/item/melee	code/game/objects/items/skateboards.dm:3	live	obj_item_melee_skateboard	1	0
 proc	/obj/item/melee/skateboard	attack_self	code/game/objects/items/skateboards.dm:17	user	yes	full	proc
 type	/obj/item/melee/skateboard/improvised	/obj/item/melee/skateboard	code/game/objects/items/skateboards.dm:23	live	obj_item_melee_skateboard_improvised	0	0
@@ -73769,75 +73769,75 @@ proc	/obj/item/organ/heart/roach	do_block_effect	code/game/machinery/dna_infuser
 proc	/obj/item/organ/heart/roach	is_blocking	code/game/machinery/dna_infuser/organ_sets/roach_organs.dm:123	blocker,damage_amount,damagetype,attack_direction	yes	full	proc root
 type	/obj/item/organ/heart/stoat	/obj/item/organ/heart	code/game/machinery/dna_infuser/organ_sets/stoat_organs.dm:119	live	obj_item_organ_heart_stoat	1	0
 proc	/obj/item/organ/heart/stoat	Initialize	code/game/machinery/dna_infuser/organ_sets/stoat_organs.dm:130	mapload	yes	full	proc
-type	/obj/item/organ/heart/gland	/obj/item/organ/heart	code/modules/antagonists/abductor/equipment/gland.dm:2	inert	obj_item_organ_heart_gland	0	0
-proc	/obj/item/organ/heart/gland	Initialize	code/modules/antagonists/abductor/equipment/gland.dm:25	mapload	no	-	proc
-proc	/obj/item/organ/heart/gland	examine	code/modules/antagonists/abductor/equipment/gland.dm:30	user	no	-	proc
-proc	/obj/item/organ/heart/gland	Stop	code/modules/antagonists/abductor/equipment/gland.dm:35		no	-	proc
-proc	/obj/item/organ/heart/gland	ownerCheck	code/modules/antagonists/abductor/equipment/gland.dm:38		no	-	proc root
-proc	/obj/item/organ/heart/gland	Start	code/modules/antagonists/abductor/equipment/gland.dm:45		no	-	proc root
-proc	/obj/item/organ/heart/gland	update_gland_hud	code/modules/antagonists/abductor/equipment/gland.dm:49		no	-	proc root
-proc	/obj/item/organ/heart/gland	mind_control	code/modules/antagonists/abductor/equipment/gland.dm:59	command,user	no	-	proc root
-proc	/obj/item/organ/heart/gland	clear_mind_control	code/modules/antagonists/abductor/equipment/gland.dm:75		no	-	proc root
-proc	/obj/item/organ/heart/gland	on_mob_remove	code/modules/antagonists/abductor/equipment/gland.dm:84	gland_owner,special,movement_flags	no	-	proc
-proc	/obj/item/organ/heart/gland	on_mob_insert	code/modules/antagonists/abductor/equipment/gland.dm:93	gland_owner,special,movement_flags	no	-	proc
-proc	/obj/item/organ/heart/gland	on_life	code/modules/antagonists/abductor/equipment/gland.dm:102	seconds_per_tick	no	-	proc
-proc	/obj/item/organ/heart/gland	activate	code/modules/antagonists/abductor/equipment/gland.dm:117		no	-	proc root
-type	/obj/item/organ/heart/gland/access	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/access.dm:2	inert	obj_item_organ_heart_gland_access	0	0
-proc	/obj/item/organ/heart/gland/access	activate	code/modules/antagonists/abductor/equipment/glands/access.dm:10		no	-	proc
-type	/obj/item/organ/heart/gland/blood	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/blood.dm:2	inert	obj_item_organ_heart_gland_blood	0	0
-proc	/obj/item/organ/heart/gland/blood	activate	code/modules/antagonists/abductor/equipment/glands/blood.dm:13		no	-	proc
-type	/obj/item/organ/heart/gland/chem	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/chem.dm:2	inert	obj_item_organ_heart_gland_chem	0	0
-proc	/obj/item/organ/heart/gland/chem	Initialize	code/modules/antagonists/abductor/equipment/glands/chem.dm:11	mapload	no	-	proc
-proc	/obj/item/organ/heart/gland/chem	activate	code/modules/antagonists/abductor/equipment/glands/chem.dm:18		no	-	proc
-type	/obj/item/organ/heart/gland/egg	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/egg.dm:2	inert	obj_item_organ_heart_gland_egg	0	0
-proc	/obj/item/organ/heart/gland/egg	activate	code/modules/antagonists/abductor/equipment/glands/egg.dm:13		no	-	proc
-type	/obj/item/organ/heart/gland/electric	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/electric.dm:2	inert	obj_item_organ_heart_gland_electric	0	0
-proc	/obj/item/organ/heart/gland/electric	on_mob_insert	code/modules/antagonists/abductor/equipment/glands/electric.dm:10	gland_owner	no	-	proc
-proc	/obj/item/organ/heart/gland/electric	on_mob_remove	code/modules/antagonists/abductor/equipment/glands/electric.dm:14	gland_owner	no	-	proc
-proc	/obj/item/organ/heart/gland/electric	activate	code/modules/antagonists/abductor/equipment/glands/electric.dm:18		no	-	proc
-proc	/obj/item/organ/heart/gland/electric	zap	code/modules/antagonists/abductor/equipment/glands/electric.dm:24		no	-	proc root
-type	/obj/item/organ/heart/gland/heal	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/heal.dm:4	inert	obj_item_organ_heart_gland_heal	0	0
-proc	/obj/item/organ/heart/gland/heal	activate	code/modules/antagonists/abductor/equipment/glands/heal.dm:13		no	-	proc
-proc	/obj/item/organ/heart/gland/heal	reject_implant	code/modules/antagonists/abductor/equipment/glands/heal.dm:81	implant	no	-	proc root
-proc	/obj/item/organ/heart/gland/heal	reject_cyberimp	code/modules/antagonists/abductor/equipment/glands/heal.dm:87	implant	no	-	proc root
-proc	/obj/item/organ/heart/gland/heal	replace_appendix	code/modules/antagonists/abductor/equipment/glands/heal.dm:93	appendix	no	-	proc root
-proc	/obj/item/organ/heart/gland/heal	replace_liver	code/modules/antagonists/abductor/equipment/glands/heal.dm:108	liver	no	-	proc root
-proc	/obj/item/organ/heart/gland/heal	replace_lungs	code/modules/antagonists/abductor/equipment/glands/heal.dm:123	lungs	no	-	proc root
-proc	/obj/item/organ/heart/gland/heal	replace_stomach	code/modules/antagonists/abductor/equipment/glands/heal.dm:138	stomach	no	-	proc root
-proc	/obj/item/organ/heart/gland/heal	replace_eyes	code/modules/antagonists/abductor/equipment/glands/heal.dm:153	eyes	no	-	proc root
-proc	/obj/item/organ/heart/gland/heal	finish_replace_eyes	code/modules/antagonists/abductor/equipment/glands/heal.dm:164		no	-	proc root
-proc	/obj/item/organ/heart/gland/heal	replace_limb	code/modules/antagonists/abductor/equipment/glands/heal.dm:172	body_zone,limb	no	-	proc root
-proc	/obj/item/organ/heart/gland/heal	finish_replace_limb	code/modules/antagonists/abductor/equipment/glands/heal.dm:182	body_zone	no	-	proc root
-proc	/obj/item/organ/heart/gland/heal	replace_blood	code/modules/antagonists/abductor/equipment/glands/heal.dm:189		no	-	proc root
-proc	/obj/item/organ/heart/gland/heal	keep_replacing_blood	code/modules/antagonists/abductor/equipment/glands/heal.dm:193		no	-	proc root
-proc	/obj/item/organ/heart/gland/heal	replace_chest	code/modules/antagonists/abductor/equipment/glands/heal.dm:212	chest	no	-	proc root
-type	/obj/item/organ/heart/gland/mindshock	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/mindshock.dm:2	inert	obj_item_organ_heart_gland_mindshock	0	0
-proc	/obj/item/organ/heart/gland/mindshock	activate	code/modules/antagonists/abductor/equipment/glands/mindshock.dm:11		no	-	proc
-proc	/obj/item/organ/heart/gland/mindshock	mind_control	code/modules/antagonists/abductor/equipment/glands/mindshock.dm:33	command,user	no	-	proc
-proc	/obj/item/organ/heart/gland/mindshock	clear_mind_control	code/modules/antagonists/abductor/equipment/glands/mindshock.dm:65		no	-	proc
-type	/obj/item/organ/heart/gland/plasma	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/plasma.dm:2	inert	obj_item_organ_heart_gland_plasma	0	0
-proc	/obj/item/organ/heart/gland/plasma	activate	code/modules/antagonists/abductor/equipment/glands/plasma.dm:10		no	-	proc
-proc	/obj/item/organ/heart/gland/plasma	vomit_plasma	code/modules/antagonists/abductor/equipment/glands/plasma.dm:15		no	-	proc root
-type	/obj/item/organ/heart/gland/quantum	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/quantum.dm:2	inert	obj_item_organ_heart_gland_quantum	0	0
-proc	/obj/item/organ/heart/gland/quantum	activate	code/modules/antagonists/abductor/equipment/glands/quantum.dm:11		no	-	proc
-proc	/obj/item/organ/heart/gland/quantum	quantum_swap	code/modules/antagonists/abductor/equipment/glands/quantum.dm:21		no	-	proc root
-proc	/obj/item/organ/heart/gland/quantum	mind_control	code/modules/antagonists/abductor/equipment/glands/quantum.dm:33	command,user	no	-	proc
-proc	/obj/item/organ/heart/gland/quantum	clear_mind_control	code/modules/antagonists/abductor/equipment/glands/quantum.dm:44		no	-	proc
-type	/obj/item/organ/heart/gland/slime	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/slime.dm:2	inert	obj_item_organ_heart_gland_slime	0	0
-proc	/obj/item/organ/heart/gland/slime	on_mob_insert	code/modules/antagonists/abductor/equipment/glands/slime.dm:10	gland_owner	no	-	proc
-proc	/obj/item/organ/heart/gland/slime	on_mob_remove	code/modules/antagonists/abductor/equipment/glands/slime.dm:15	gland_owner	no	-	proc
-proc	/obj/item/organ/heart/gland/slime	activate	code/modules/antagonists/abductor/equipment/glands/slime.dm:20		no	-	proc
-type	/obj/item/organ/heart/gland/spiderman	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/spider.dm:2	inert	obj_item_organ_heart_gland_spiderman	0	0
-proc	/obj/item/organ/heart/gland/spiderman	activate	code/modules/antagonists/abductor/equipment/glands/spider.dm:10		no	-	proc
-type	/obj/item/organ/heart/gland/transform	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/transform.dm:2	inert	obj_item_organ_heart_gland_transform	0	0
-proc	/obj/item/organ/heart/gland/transform	activate	code/modules/antagonists/abductor/equipment/glands/transform.dm:11		no	-	proc
-type	/obj/item/organ/heart/gland/trauma	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/trauma.dm:2	inert	obj_item_organ_heart_gland_trauma	0	0
-proc	/obj/item/organ/heart/gland/trauma	activate	code/modules/antagonists/abductor/equipment/glands/trauma.dm:10		no	-	proc
-type	/obj/item/organ/heart/gland/ventcrawling	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/ventcrawl.dm:2	inert	obj_item_organ_heart_gland_ventcrawling	0	0
-proc	/obj/item/organ/heart/gland/ventcrawling	activate	code/modules/antagonists/abductor/equipment/glands/ventcrawl.dm:10		no	-	proc
-type	/obj/item/organ/heart/gland/viral	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/viral.dm:2	inert	obj_item_organ_heart_gland_viral	0	0
-proc	/obj/item/organ/heart/gland/viral	activate	code/modules/antagonists/abductor/equipment/glands/viral.dm:10		no	-	proc
-proc	/obj/item/organ/heart/gland/viral	random_virus	code/modules/antagonists/abductor/equipment/glands/viral.dm:16	max_symptoms,max_level	no	-	proc root
+type	/obj/item/organ/heart/gland	/obj/item/organ/heart	code/modules/antagonists/abductor/equipment/gland.dm:2	live	obj_item_organ_heart_gland	1	0
+proc	/obj/item/organ/heart/gland	Initialize	code/modules/antagonists/abductor/equipment/gland.dm:25	mapload	yes	full	proc
+proc	/obj/item/organ/heart/gland	examine	code/modules/antagonists/abductor/equipment/gland.dm:30	user	yes	full	proc
+proc	/obj/item/organ/heart/gland	Stop	code/modules/antagonists/abductor/equipment/gland.dm:35		yes	full	proc
+proc	/obj/item/organ/heart/gland	ownerCheck	code/modules/antagonists/abductor/equipment/gland.dm:38		yes	full	proc root
+proc	/obj/item/organ/heart/gland	Start	code/modules/antagonists/abductor/equipment/gland.dm:45		yes	full	proc root
+proc	/obj/item/organ/heart/gland	update_gland_hud	code/modules/antagonists/abductor/equipment/gland.dm:49		yes	full	proc root
+proc	/obj/item/organ/heart/gland	mind_control	code/modules/antagonists/abductor/equipment/gland.dm:59	command,user	yes	full	proc root
+proc	/obj/item/organ/heart/gland	clear_mind_control	code/modules/antagonists/abductor/equipment/gland.dm:75		yes	full	proc root
+proc	/obj/item/organ/heart/gland	on_mob_remove	code/modules/antagonists/abductor/equipment/gland.dm:84	gland_owner,special,movement_flags	yes	full	proc
+proc	/obj/item/organ/heart/gland	on_mob_insert	code/modules/antagonists/abductor/equipment/gland.dm:93	gland_owner,special,movement_flags	yes	full	proc
+proc	/obj/item/organ/heart/gland	on_life	code/modules/antagonists/abductor/equipment/gland.dm:102	seconds_per_tick	yes	full	proc
+proc	/obj/item/organ/heart/gland	activate	code/modules/antagonists/abductor/equipment/gland.dm:117		yes	full	proc root
+type	/obj/item/organ/heart/gland/access	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/access.dm:2	live	obj_item_organ_heart_gland_access	1	0
+proc	/obj/item/organ/heart/gland/access	activate	code/modules/antagonists/abductor/equipment/glands/access.dm:10		yes	full	proc
+type	/obj/item/organ/heart/gland/blood	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/blood.dm:2	live	obj_item_organ_heart_gland_blood	1	0
+proc	/obj/item/organ/heart/gland/blood	activate	code/modules/antagonists/abductor/equipment/glands/blood.dm:13		yes	full	proc
+type	/obj/item/organ/heart/gland/chem	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/chem.dm:2	live	obj_item_organ_heart_gland_chem	1	0
+proc	/obj/item/organ/heart/gland/chem	Initialize	code/modules/antagonists/abductor/equipment/glands/chem.dm:11	mapload	yes	full	proc
+proc	/obj/item/organ/heart/gland/chem	activate	code/modules/antagonists/abductor/equipment/glands/chem.dm:18		yes	full	proc
+type	/obj/item/organ/heart/gland/egg	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/egg.dm:2	live	obj_item_organ_heart_gland_egg	1	0
+proc	/obj/item/organ/heart/gland/egg	activate	code/modules/antagonists/abductor/equipment/glands/egg.dm:13		yes	full	proc
+type	/obj/item/organ/heart/gland/electric	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/electric.dm:2	live	obj_item_organ_heart_gland_electric	1	0
+proc	/obj/item/organ/heart/gland/electric	on_mob_insert	code/modules/antagonists/abductor/equipment/glands/electric.dm:10	gland_owner	yes	full	proc
+proc	/obj/item/organ/heart/gland/electric	on_mob_remove	code/modules/antagonists/abductor/equipment/glands/electric.dm:14	gland_owner	yes	full	proc
+proc	/obj/item/organ/heart/gland/electric	activate	code/modules/antagonists/abductor/equipment/glands/electric.dm:18		yes	full	proc
+proc	/obj/item/organ/heart/gland/electric	zap	code/modules/antagonists/abductor/equipment/glands/electric.dm:24		yes	full	proc root
+type	/obj/item/organ/heart/gland/heal	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/heal.dm:4	live	obj_item_organ_heart_gland_heal	1	0
+proc	/obj/item/organ/heart/gland/heal	activate	code/modules/antagonists/abductor/equipment/glands/heal.dm:13		yes	full	proc
+proc	/obj/item/organ/heart/gland/heal	reject_implant	code/modules/antagonists/abductor/equipment/glands/heal.dm:81	implant	yes	full	proc root
+proc	/obj/item/organ/heart/gland/heal	reject_cyberimp	code/modules/antagonists/abductor/equipment/glands/heal.dm:87	implant	yes	full	proc root
+proc	/obj/item/organ/heart/gland/heal	replace_appendix	code/modules/antagonists/abductor/equipment/glands/heal.dm:93	appendix	yes	full	proc root
+proc	/obj/item/organ/heart/gland/heal	replace_liver	code/modules/antagonists/abductor/equipment/glands/heal.dm:108	liver	yes	full	proc root
+proc	/obj/item/organ/heart/gland/heal	replace_lungs	code/modules/antagonists/abductor/equipment/glands/heal.dm:123	lungs	yes	full	proc root
+proc	/obj/item/organ/heart/gland/heal	replace_stomach	code/modules/antagonists/abductor/equipment/glands/heal.dm:138	stomach	yes	full	proc root
+proc	/obj/item/organ/heart/gland/heal	replace_eyes	code/modules/antagonists/abductor/equipment/glands/heal.dm:153	eyes	yes	full	proc root
+proc	/obj/item/organ/heart/gland/heal	finish_replace_eyes	code/modules/antagonists/abductor/equipment/glands/heal.dm:164		yes	full	proc root
+proc	/obj/item/organ/heart/gland/heal	replace_limb	code/modules/antagonists/abductor/equipment/glands/heal.dm:172	body_zone,limb	yes	full	proc root
+proc	/obj/item/organ/heart/gland/heal	finish_replace_limb	code/modules/antagonists/abductor/equipment/glands/heal.dm:182	body_zone	yes	full	proc root
+proc	/obj/item/organ/heart/gland/heal	replace_blood	code/modules/antagonists/abductor/equipment/glands/heal.dm:189		yes	full	proc root
+proc	/obj/item/organ/heart/gland/heal	keep_replacing_blood	code/modules/antagonists/abductor/equipment/glands/heal.dm:193		yes	full	proc root
+proc	/obj/item/organ/heart/gland/heal	replace_chest	code/modules/antagonists/abductor/equipment/glands/heal.dm:212	chest	yes	full	proc root
+type	/obj/item/organ/heart/gland/mindshock	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/mindshock.dm:2	live	obj_item_organ_heart_gland_mindshock	1	0
+proc	/obj/item/organ/heart/gland/mindshock	activate	code/modules/antagonists/abductor/equipment/glands/mindshock.dm:11		yes	full	proc
+proc	/obj/item/organ/heart/gland/mindshock	mind_control	code/modules/antagonists/abductor/equipment/glands/mindshock.dm:33	command,user	yes	full	proc
+proc	/obj/item/organ/heart/gland/mindshock	clear_mind_control	code/modules/antagonists/abductor/equipment/glands/mindshock.dm:65		yes	full	proc
+type	/obj/item/organ/heart/gland/plasma	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/plasma.dm:2	live	obj_item_organ_heart_gland_plasma	1	0
+proc	/obj/item/organ/heart/gland/plasma	activate	code/modules/antagonists/abductor/equipment/glands/plasma.dm:10		yes	full	proc
+proc	/obj/item/organ/heart/gland/plasma	vomit_plasma	code/modules/antagonists/abductor/equipment/glands/plasma.dm:15		yes	full	proc root
+type	/obj/item/organ/heart/gland/quantum	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/quantum.dm:2	live	obj_item_organ_heart_gland_quantum	1	0
+proc	/obj/item/organ/heart/gland/quantum	activate	code/modules/antagonists/abductor/equipment/glands/quantum.dm:11		yes	full	proc
+proc	/obj/item/organ/heart/gland/quantum	quantum_swap	code/modules/antagonists/abductor/equipment/glands/quantum.dm:21		yes	full	proc root
+proc	/obj/item/organ/heart/gland/quantum	mind_control	code/modules/antagonists/abductor/equipment/glands/quantum.dm:33	command,user	yes	full	proc
+proc	/obj/item/organ/heart/gland/quantum	clear_mind_control	code/modules/antagonists/abductor/equipment/glands/quantum.dm:44		yes	full	proc
+type	/obj/item/organ/heart/gland/slime	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/slime.dm:2	live	obj_item_organ_heart_gland_slime	1	0
+proc	/obj/item/organ/heart/gland/slime	on_mob_insert	code/modules/antagonists/abductor/equipment/glands/slime.dm:10	gland_owner	yes	full	proc
+proc	/obj/item/organ/heart/gland/slime	on_mob_remove	code/modules/antagonists/abductor/equipment/glands/slime.dm:15	gland_owner	yes	full	proc
+proc	/obj/item/organ/heart/gland/slime	activate	code/modules/antagonists/abductor/equipment/glands/slime.dm:20		yes	full	proc
+type	/obj/item/organ/heart/gland/spiderman	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/spider.dm:2	live	obj_item_organ_heart_gland_spiderman	1	0
+proc	/obj/item/organ/heart/gland/spiderman	activate	code/modules/antagonists/abductor/equipment/glands/spider.dm:10		yes	full	proc
+type	/obj/item/organ/heart/gland/transform	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/transform.dm:2	live	obj_item_organ_heart_gland_transform	1	0
+proc	/obj/item/organ/heart/gland/transform	activate	code/modules/antagonists/abductor/equipment/glands/transform.dm:11		yes	full	proc
+type	/obj/item/organ/heart/gland/trauma	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/trauma.dm:2	live	obj_item_organ_heart_gland_trauma	1	0
+proc	/obj/item/organ/heart/gland/trauma	activate	code/modules/antagonists/abductor/equipment/glands/trauma.dm:10		yes	full	proc
+type	/obj/item/organ/heart/gland/ventcrawling	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/ventcrawl.dm:2	live	obj_item_organ_heart_gland_ventcrawling	1	0
+proc	/obj/item/organ/heart/gland/ventcrawling	activate	code/modules/antagonists/abductor/equipment/glands/ventcrawl.dm:10		yes	full	proc
+type	/obj/item/organ/heart/gland/viral	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/viral.dm:2	live	obj_item_organ_heart_gland_viral	1	0
+proc	/obj/item/organ/heart/gland/viral	activate	code/modules/antagonists/abductor/equipment/glands/viral.dm:10		yes	full	proc
+proc	/obj/item/organ/heart/gland/viral	random_virus	code/modules/antagonists/abductor/equipment/glands/viral.dm:16	max_symptoms,max_level	yes	full	proc root
 type	/obj/item/organ/heart/corrupt	/obj/item/organ/heart	code/modules/antagonists/heretic/items/corrupted_organs.dm:196	live	obj_item_organ_heart_corrupt	1	0
 proc	/obj/item/organ/heart/corrupt	Initialize	code/modules/antagonists/heretic/items/corrupted_organs.dm:205	mapload	yes	full	proc
 proc	/obj/item/organ/heart/corrupt	on_life	code/modules/antagonists/heretic/items/corrupted_organs.dm:209	seconds_per_tick	yes	full	proc
@@ -77459,9 +77459,9 @@ proc	/obj/item/radio/headset/silicon/ai/evil	Initialize	code/game/objects/items/
 type	/obj/item/radio/headset/silicon/human_ai	/obj/item/radio/headset/silicon	code/game/objects/items/devices/radio/headset.dm:411	live	obj_item_radio_headset_silicon_human_ai	1	0
 proc	/obj/item/radio/headset/silicon/human_ai	equipped	code/game/objects/items/devices/radio/headset.dm:418	user,slot,initial	yes	full	proc
 proc	/obj/item/radio/headset/silicon/human_ai	dropped	code/game/objects/items/devices/radio/headset.dm:422	user,slot,initial	yes	full	proc
-type	/obj/item/radio/headset/abductor	/obj/item/radio/headset	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:518	inert	obj_item_radio_headset_abductor	0	0
-proc	/obj/item/radio/headset/abductor	Initialize	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:524	mapload	no	-	proc
-proc	/obj/item/radio/headset/abductor	screwdriver_act	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:530	user,tool	no	-	proc
+type	/obj/item/radio/headset/abductor	/obj/item/radio/headset	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:518	live	obj_item_radio_headset_abductor	1	0
+proc	/obj/item/radio/headset/abductor	Initialize	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:524	mapload	yes	full	proc
+proc	/obj/item/radio/headset/abductor	screwdriver_act	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:530	user,tool	yes	full	proc
 type	/obj/item/radio/headset/psyker	/obj/item/radio/headset	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:213	live	obj_item_radio_headset_psyker	1	0
 proc	/obj/item/radio/headset/psyker	Initialize	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:219	mapload	yes	full	proc
 proc	/obj/item/radio/headset/psyker	equipped	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:224	user,slot,initial	yes	full	proc
@@ -79035,8 +79035,8 @@ proc	/obj/item/screwdriver	suicide_act	code/game/objects/items/tools/engineering
 proc	/obj/item/screwdriver	Initialize	code/game/objects/items/tools/engineering/screwdriver.dm:59	mapload	yes	full	proc
 type	/obj/item/screwdriver/nuke	/obj/item/screwdriver	code/game/objects/items/tools/theft_tools.dm:89	live	obj_item_screwdriver_nuke	1	0
 proc	/obj/item/screwdriver/nuke	get_belt_overlay	code/game/objects/items/tools/theft_tools.dm:101		yes	full	proc
-type	/obj/item/screwdriver/abductor	/obj/item/screwdriver	code/game/objects/items/tools/engineering/screwdriver.dm:67	inert	obj_item_screwdriver_abductor	0	0
-proc	/obj/item/screwdriver/abductor	get_belt_overlay	code/game/objects/items/tools/engineering/screwdriver.dm:82		no	-	proc
+type	/obj/item/screwdriver/abductor	/obj/item/screwdriver	code/game/objects/items/tools/engineering/screwdriver.dm:67	live	obj_item_screwdriver_abductor	1	0
+proc	/obj/item/screwdriver/abductor	get_belt_overlay	code/game/objects/items/tools/engineering/screwdriver.dm:82		yes	full	proc
 type	/obj/item/screwdriver/power	/obj/item/screwdriver	code/game/objects/items/tools/engineering/screwdriver.dm:86	live	obj_item_screwdriver_power	1	0
 proc	/obj/item/screwdriver/power	get_all_tool_behaviours	code/game/objects/items/tools/engineering/screwdriver.dm:114		yes	full	proc
 proc	/obj/item/screwdriver/power	Initialize	code/game/objects/items/tools/engineering/screwdriver.dm:117	mapload	yes	full	proc
@@ -79628,35 +79628,35 @@ proc	/obj/item/antag_spawner/loadout/contractor	do_special_things	code/modules/a
 type	/obj/item/antag_spawner/loadout/monkey_man	/obj/item/antag_spawner/loadout	code/modules/antagonists/_common/antag_spawner.dm:414	live	obj_item_antag_spawner_loadout_monkey_man	1	0
 proc	/obj/item/antag_spawner/loadout/monkey_man	do_special_things	code/modules/antagonists/_common/antag_spawner.dm:427	monkey_man,user	yes	full	proc
 proc	/obj/item/antag_spawner/loadout/monkey_man	allergy	code/modules/antagonists/_common/antag_spawner.dm:442	second_lifer,folly_species	yes	full	proc root
-type	/obj/item/abductor	/obj/item	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:2	inert	obj_item_abductor	0	0
-proc	/obj/item/abductor	ScientistCheck	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:14	user	no	-	proc root
-type	/obj/item/abductor/gizmo	/obj/item/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:28	inert	obj_item_abductor_gizmo	0	0
-proc	/obj/item/abductor/gizmo	attack_self	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:37	user	no	-	proc
-proc	/obj/item/abductor/gizmo	ranged_interact_with_atom	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:52	interacting_with,user,modifiers	no	-	proc
-proc	/obj/item/abductor/gizmo	interact_with_atom	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:67	interacting_with,user,modifiers	no	-	proc
-proc	/obj/item/abductor/gizmo	scan	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:72	target,user	no	-	proc root
-proc	/obj/item/abductor/gizmo	mark	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:77	target,user	no	-	proc root
-proc	/obj/item/abductor/gizmo	prepare	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:88	target,user	no	-	proc root
-proc	/obj/item/abductor/gizmo	Destroy	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:97		no	-	proc
-type	/obj/item/abductor/silencer	/obj/item/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:105	inert	obj_item_abductor_silencer	0	0
-proc	/obj/item/abductor/silencer	ranged_interact_with_atom	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:111	interacting_with,user,modifiers	no	-	proc
-proc	/obj/item/abductor/silencer	interact_with_atom	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:118	interacting_with,user,modifiers	no	-	proc
-proc	/obj/item/abductor/silencer	radio_off	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:123	target,user	no	-	proc root
-proc	/obj/item/abductor/silencer	radio_off_mob	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:136	target	no	-	proc root
-type	/obj/item/abductor/mind_device	/obj/item/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:145	inert	obj_item_abductor_mind_device	0	0
-proc	/obj/item/abductor/mind_device	attack_self	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:153	user	no	-	proc
-proc	/obj/item/abductor/mind_device	interact_with_atom	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:165	interacting_with,user,modifiers	no	-	proc
-proc	/obj/item/abductor/mind_device	ranged_interact_with_atom	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:170	interacting_with,user,modifiers	no	-	proc
-proc	/obj/item/abductor/mind_device	mind_control	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:181	target,user	no	-	proc root
-proc	/obj/item/abductor/mind_device	mind_message	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:219	target,user	no	-	proc root
-type	/obj/item/abductor/alien_omnitool	/obj/item/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:651	inert	obj_item_abductor_alien_omnitool	0	0
-proc	/obj/item/abductor/alien_omnitool	get_all_tool_behaviours	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:664		no	-	proc
-proc	/obj/item/abductor/alien_omnitool	Initialize	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:682	mapload	no	-	proc
-proc	/obj/item/abductor/alien_omnitool	examine	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:686		no	-	proc
-proc	/obj/item/abductor/alien_omnitool	attack_self	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:690	user	no	-	proc
-proc	/obj/item/abductor/alien_omnitool	attack_self_secondary	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:729	user,modifiers	no	-	proc
-proc	/obj/item/abductor/alien_omnitool	check_menu	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:736	user	no	-	proc root
-proc	/obj/item/abductor/alien_omnitool	set_toolset	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:743	user	no	-	proc root
+type	/obj/item/abductor	/obj/item	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:2	live	obj_item_abductor	1	0
+proc	/obj/item/abductor	ScientistCheck	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:14	user	yes	full	proc root
+type	/obj/item/abductor/gizmo	/obj/item/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:28	live	obj_item_abductor_gizmo	1	0
+proc	/obj/item/abductor/gizmo	attack_self	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:37	user	yes	full	proc
+proc	/obj/item/abductor/gizmo	ranged_interact_with_atom	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:52	interacting_with,user,modifiers	yes	full	proc
+proc	/obj/item/abductor/gizmo	interact_with_atom	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:67	interacting_with,user,modifiers	yes	full	proc
+proc	/obj/item/abductor/gizmo	scan	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:72	target,user	yes	full	proc root
+proc	/obj/item/abductor/gizmo	mark	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:77	target,user	yes	full	proc root
+proc	/obj/item/abductor/gizmo	prepare	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:88	target,user	yes	full	proc root
+proc	/obj/item/abductor/gizmo	Destroy	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:97		yes	full	proc
+type	/obj/item/abductor/silencer	/obj/item/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:105	live	obj_item_abductor_silencer	1	0
+proc	/obj/item/abductor/silencer	ranged_interact_with_atom	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:111	interacting_with,user,modifiers	yes	full	proc
+proc	/obj/item/abductor/silencer	interact_with_atom	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:118	interacting_with,user,modifiers	yes	full	proc
+proc	/obj/item/abductor/silencer	radio_off	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:123	target,user	yes	full	proc root
+proc	/obj/item/abductor/silencer	radio_off_mob	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:136	target	yes	full	proc root
+type	/obj/item/abductor/mind_device	/obj/item/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:145	live	obj_item_abductor_mind_device	1	0
+proc	/obj/item/abductor/mind_device	attack_self	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:153	user	yes	full	proc
+proc	/obj/item/abductor/mind_device	interact_with_atom	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:165	interacting_with,user,modifiers	yes	full	proc
+proc	/obj/item/abductor/mind_device	ranged_interact_with_atom	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:170	interacting_with,user,modifiers	yes	full	proc
+proc	/obj/item/abductor/mind_device	mind_control	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:181	target,user	yes	full	proc root
+proc	/obj/item/abductor/mind_device	mind_message	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:219	target,user	yes	full	proc root
+type	/obj/item/abductor/alien_omnitool	/obj/item/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:651	live	obj_item_abductor_alien_omnitool	1	0
+proc	/obj/item/abductor/alien_omnitool	get_all_tool_behaviours	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:664		yes	full	proc
+proc	/obj/item/abductor/alien_omnitool	Initialize	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:682	mapload	yes	full	proc
+proc	/obj/item/abductor/alien_omnitool	examine	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:686		yes	full	proc
+proc	/obj/item/abductor/alien_omnitool	attack_self	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:690	user	yes	full	proc
+proc	/obj/item/abductor/alien_omnitool	attack_self_secondary	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:729	user,modifiers	yes	full	proc
+proc	/obj/item/abductor/alien_omnitool	check_menu	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:736	user	yes	full	proc root
+proc	/obj/item/abductor/alien_omnitool	set_toolset	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:743	user	yes	full	proc root
 type	/obj/item/firing_pin	/obj/item	code/modules/projectiles/pins.dm:2	live	obj_item_firing_pin	1	0
 proc	/obj/item/firing_pin	Destroy	code/modules/projectiles/pins.dm:25		yes	full	proc
 proc	/obj/item/firing_pin	interact_with_atom	code/modules/projectiles/pins.dm:30	interacting_with,user,modifiers	yes	full	proc
@@ -79702,10 +79702,10 @@ type	/obj/item/firing_pin/tag/red	/obj/item/firing_pin/tag	code/modules/projecti
 type	/obj/item/firing_pin/tag/blue	/obj/item/firing_pin/tag	code/modules/projectiles/pins.dm:372	live	obj_item_firing_pin_tag_blue	0	0
 type	/obj/item/firing_pin/monkey	/obj/item/firing_pin	code/modules/projectiles/pins.dm:377	live	obj_item_firing_pin_monkey	1	0
 proc	/obj/item/firing_pin/monkey	pin_auth	code/modules/projectiles/pins.dm:381	user	yes	full	proc
-type	/obj/item/abductor_machine_beacon	/obj/item	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:534	inert	obj_item_abductor_machine_beacon	0	0
-proc	/obj/item/abductor_machine_beacon	attack_self	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:541	user	no	-	proc
-proc	/obj/item/abductor_machine_beacon	try_spawn_machine	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:548		no	-	proc root
-type	/obj/item/abductor_machine_beacon/chem_dispenser	/obj/item/abductor_machine_beacon	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:565	inert	obj_item_abductor_machine_beacon_chem_dispenser	0	0
+type	/obj/item/abductor_machine_beacon	/obj/item	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:534	live	obj_item_abductor_machine_beacon	1	0
+proc	/obj/item/abductor_machine_beacon	attack_self	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:541	user	yes	full	proc
+proc	/obj/item/abductor_machine_beacon	try_spawn_machine	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:548		yes	full	proc root
+type	/obj/item/abductor_machine_beacon/chem_dispenser	/obj/item/abductor_machine_beacon	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:565	live	obj_item_abductor_machine_beacon_chem_dispenser	0	0
 type	/obj/item/retractor	/obj/item	code/modules/surgery/surgery_tools.dm:2	live	obj_item_retractor	1	1
 proc	/obj/item/retractor	get_surgery_tool_overlay	code/modules/surgery/surgery_tools.dm:20	tray_extended	yes	full	proc
 type	/obj/item/retractor/alien	/obj/item/retractor	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:587	live	obj_item_retractor_alien	0	0
@@ -85996,12 +85996,12 @@ proc	/obj/machinery/computer/camera_advanced	on_port_unregister_object	code/game
 proc	/obj/machinery/computer/camera_advanced	unregister_usb_port	code/game/machinery/computer/camera_advanced.dm:331	port	yes	full	proc root
 type	/obj/machinery/computer/camera_advanced/syndie	/obj/machinery/computer/camera_advanced	code/game/machinery/computer/camera_advanced.dm:86	live	obj_machinery_computer_camera_advanced_syndie	1	0
 proc	/obj/machinery/computer/camera_advanced/syndie	connect_to_shuttle	code/game/machinery/computer/camera_advanced.dm:90	mapload,port,dock	yes	full	proc
-type	/obj/machinery/computer/camera_advanced/abductor	/obj/machinery/computer/camera_advanced	code/modules/antagonists/abductor/machinery/camera.dm:2	inert	obj_machinery_computer_camera_advanced_abductor	0	0
-proc	/obj/machinery/computer/camera_advanced/abductor	can_use	code/game/machinery/computer/camera_advanced.dm:150	user	no	-	proc
-proc	/obj/machinery/computer/camera_advanced/abductor	Destroy	code/modules/antagonists/abductor/machinery/camera.dm:17		no	-	proc
-proc	/obj/machinery/computer/camera_advanced/abductor	CreateEye	code/modules/antagonists/abductor/machinery/camera.dm:23		no	-	proc
-proc	/obj/machinery/computer/camera_advanced/abductor	GrantActions	code/modules/antagonists/abductor/machinery/camera.dm:31	user	no	-	proc
-proc	/obj/machinery/computer/camera_advanced/abductor	IsScientist	code/modules/antagonists/abductor/machinery/camera.dm:42	H	no	-	proc root
+type	/obj/machinery/computer/camera_advanced/abductor	/obj/machinery/computer/camera_advanced	code/modules/antagonists/abductor/machinery/camera.dm:2	live	obj_machinery_computer_camera_advanced_abductor	1	0
+proc	/obj/machinery/computer/camera_advanced/abductor	can_use	code/game/machinery/computer/camera_advanced.dm:150	user	yes	full	proc
+proc	/obj/machinery/computer/camera_advanced/abductor	Destroy	code/modules/antagonists/abductor/machinery/camera.dm:17		yes	full	proc
+proc	/obj/machinery/computer/camera_advanced/abductor	CreateEye	code/modules/antagonists/abductor/machinery/camera.dm:23		yes	full	proc
+proc	/obj/machinery/computer/camera_advanced/abductor	GrantActions	code/modules/antagonists/abductor/machinery/camera.dm:31	user	yes	full	proc
+proc	/obj/machinery/computer/camera_advanced/abductor	IsScientist	code/modules/antagonists/abductor/machinery/camera.dm:42	H	yes	full	proc root
 type	/obj/machinery/computer/camera_advanced/human_ai	/obj/machinery/computer/camera_advanced	code/game/machinery/computer/camera_advanced.dm:282	live	obj_machinery_computer_camera_advanced_human_ai	1	0
 proc	/obj/machinery/computer/camera_advanced/human_ai	screwdriver_act	code/game/machinery/computer/camera_advanced.dm:282	user,tool	yes	full	proc
 type	/obj/machinery/computer/camera_advanced/base_construction	/obj/machinery/computer/camera_advanced	code/game/objects/structures/construction_console/construction_console.dm:11	live	obj_machinery_computer_camera_advanced_base_construction	1	1
@@ -91226,62 +91226,62 @@ proc	/obj/machinery/ore_silo	configure_default_announcements_policy	code/modules
 proc	/obj/machinery/ore_silo	handle_access_action_feedback	code/modules/mining/machine_silo.dm:499	action,silo_user_data,target_user_data	yes	full	proc root
 proc	/obj/machinery/ore_silo	silo_log	code/modules/mining/machine_silo.dm:534	M,action,amount,noun,mats,user_data	yes	full	proc root
 type	/obj/machinery/abductor	/obj/machinery	code/modules/antagonists/abductor/machinery/console.dm:9	live	obj_machinery_abductor	0	0
-type	/obj/machinery/abductor/console	/obj/machinery/abductor	code/modules/antagonists/abductor/machinery/console.dm:16	inert	obj_machinery_abductor_console	0	0
-proc	/obj/machinery/abductor/console	Initialize	code/modules/antagonists/abductor/machinery/console.dm:34	mapload	no	-	proc
-proc	/obj/machinery/abductor/console	Destroy	code/modules/antagonists/abductor/machinery/console.dm:38		no	-	proc
-proc	/obj/machinery/abductor/console	get_abductor_gear	code/modules/antagonists/abductor/machinery/console.dm:56		no	-	proc root
-proc	/obj/machinery/abductor/console	attack_hand	code/modules/antagonists/abductor/machinery/console.dm:65	user,modifiers	no	-	proc
-proc	/obj/machinery/abductor/console	ui_status	code/modules/antagonists/abductor/machinery/console.dm:74	user,state	no	-	proc
-proc	/obj/machinery/abductor/console	ui_state	code/modules/antagonists/abductor/machinery/console.dm:79	user	no	-	proc
-proc	/obj/machinery/abductor/console	ui_interact	code/modules/antagonists/abductor/machinery/console.dm:82	user,ui	no	-	proc
-proc	/obj/machinery/abductor/console	ui_static_data	code/modules/antagonists/abductor/machinery/console.dm:88	user	no	-	proc
-proc	/obj/machinery/abductor/console	ui_data	code/modules/antagonists/abductor/machinery/console.dm:114	user	no	-	proc
-proc	/obj/machinery/abductor/console	ui_act	code/modules/antagonists/abductor/machinery/console.dm:130	action,params,ui,state	no	-	proc
-proc	/obj/machinery/abductor/console	TeleporterRetrieve	code/modules/antagonists/abductor/machinery/console.dm:170		no	-	proc root
-proc	/obj/machinery/abductor/console	TeleporterSend	code/modules/antagonists/abductor/machinery/console.dm:175		no	-	proc root
-proc	/obj/machinery/abductor/console	FlipVest	code/modules/antagonists/abductor/machinery/console.dm:179		no	-	proc root
-proc	/obj/machinery/abductor/console	SelectDisguise	code/modules/antagonists/abductor/machinery/console.dm:183	remote	no	-	proc root
-proc	/obj/machinery/abductor/console	SetDroppoint	code/modules/antagonists/abductor/machinery/console.dm:201	location,user	no	-	proc root
-proc	/obj/machinery/abductor/console	post_machine_initialize	code/modules/antagonists/abductor/machinery/console.dm:210		no	-	proc
-proc	/obj/machinery/abductor/console	AddSnapshot	code/modules/antagonists/abductor/machinery/console.dm:231	target	no	-	proc root
-proc	/obj/machinery/abductor/console	AddGizmo	code/modules/antagonists/abductor/machinery/console.dm:246	G	no	-	proc root
-proc	/obj/machinery/abductor/console	AddVest	code/modules/antagonists/abductor/machinery/console.dm:257	V	no	-	proc root
-proc	/obj/machinery/abductor/console	item_interaction	code/modules/antagonists/abductor/machinery/console.dm:269	user,tool,modifiers	no	-	proc
-proc	/obj/machinery/abductor/console	Dispense	code/modules/antagonists/abductor/machinery/console.dm:280	items_list,cost	no	-	proc root
-type	/obj/machinery/abductor/gland_dispenser	/obj/machinery/abductor	code/modules/antagonists/abductor/machinery/dispenser.dm:2	inert	obj_machinery_abductor_gland_dispenser	0	0
-proc	/obj/machinery/abductor/gland_dispenser	random_color	code/modules/antagonists/abductor/machinery/dispenser.dm:11		no	-	proc root
-proc	/obj/machinery/abductor/gland_dispenser	Initialize	code/modules/antagonists/abductor/machinery/dispenser.dm:15	mapload	no	-	proc
-proc	/obj/machinery/abductor/gland_dispenser	ui_status	code/modules/antagonists/abductor/machinery/dispenser.dm:25	user,state	no	-	proc
-proc	/obj/machinery/abductor/gland_dispenser	ui_state	code/modules/antagonists/abductor/machinery/dispenser.dm:30	user	no	-	proc
-proc	/obj/machinery/abductor/gland_dispenser	ui_interact	code/modules/antagonists/abductor/machinery/dispenser.dm:33	user,ui	no	-	proc
-proc	/obj/machinery/abductor/gland_dispenser	ui_data	code/modules/antagonists/abductor/machinery/dispenser.dm:39	user	no	-	proc
-proc	/obj/machinery/abductor/gland_dispenser	ui_act	code/modules/antagonists/abductor/machinery/dispenser.dm:51	action,params,ui,state	no	-	proc
-proc	/obj/machinery/abductor/gland_dispenser	item_interaction	code/modules/antagonists/abductor/machinery/dispenser.dm:64	user,tool,modifiers	no	-	proc
-proc	/obj/machinery/abductor/gland_dispenser	Dispense	code/modules/antagonists/abductor/machinery/dispenser.dm:76	count	no	-	proc root
-type	/obj/machinery/abductor/experiment	/obj/machinery/abductor	code/modules/antagonists/abductor/machinery/experiment.dm:2	inert	obj_machinery_abductor_experiment	0	0
-proc	/obj/machinery/abductor/experiment	Destroy	code/modules/antagonists/abductor/machinery/experiment.dm:20		no	-	proc
-proc	/obj/machinery/abductor/experiment	mouse_drop_receive	code/modules/antagonists/abductor/machinery/experiment.dm:26	target,user,params	no	-	proc
-proc	/obj/machinery/abductor/experiment	open_machine	code/modules/antagonists/abductor/machinery/experiment.dm:31	drop,density_to_set	no	-	proc
-proc	/obj/machinery/abductor/experiment	close_machine	code/modules/antagonists/abductor/machinery/experiment.dm:35	target,density_to_set	no	-	proc
-proc	/obj/machinery/abductor/experiment	relaymove	code/modules/antagonists/abductor/machinery/experiment.dm:42	user,direction	no	-	proc
-proc	/obj/machinery/abductor/experiment	container_resist_act	code/modules/antagonists/abductor/machinery/experiment.dm:49	user	no	-	proc
-proc	/obj/machinery/abductor/experiment	ui_status	code/modules/antagonists/abductor/machinery/experiment.dm:61	user,state	no	-	proc
-proc	/obj/machinery/abductor/experiment	ui_state	code/modules/antagonists/abductor/machinery/experiment.dm:66	user	no	-	proc
-proc	/obj/machinery/abductor/experiment	ui_interact	code/modules/antagonists/abductor/machinery/experiment.dm:69	user,ui	no	-	proc
-proc	/obj/machinery/abductor/experiment	ui_data	code/modules/antagonists/abductor/machinery/experiment.dm:75	user	no	-	proc
-proc	/obj/machinery/abductor/experiment	ui_act	code/modules/antagonists/abductor/machinery/experiment.dm:88	action,params,ui,state	no	-	proc
-proc	/obj/machinery/abductor/experiment	experiment	code/modules/antagonists/abductor/machinery/experiment.dm:118	occupant,type,user	no	-	proc root
-proc	/obj/machinery/abductor/experiment	send_back	code/modules/antagonists/abductor/machinery/experiment.dm:185	H	no	-	proc root
-proc	/obj/machinery/abductor/experiment	update_icon_state	code/modules/antagonists/abductor/machinery/experiment.dm:195		no	-	proc
-type	/obj/machinery/abductor/pad	/obj/machinery/abductor	code/modules/antagonists/abductor/machinery/pad.dm:2	inert	obj_machinery_abductor_pad	0	0
-proc	/obj/machinery/abductor/pad	Destroy	code/modules/antagonists/abductor/machinery/pad.dm:9		no	-	proc
-proc	/obj/machinery/abductor/pad	Warp	code/modules/antagonists/abductor/machinery/pad.dm:15	target	no	-	proc root
-proc	/obj/machinery/abductor/pad	Send	code/modules/antagonists/abductor/machinery/pad.dm:19		no	-	proc root
-proc	/obj/machinery/abductor/pad	Retrieve	code/modules/antagonists/abductor/machinery/pad.dm:29	target	no	-	proc root
-proc	/obj/machinery/abductor/pad	doMobToLoc	code/modules/antagonists/abductor/machinery/pad.dm:34	place,target	no	-	proc root
-proc	/obj/machinery/abductor/pad	MobToLoc	code/modules/antagonists/abductor/machinery/pad.dm:39	place,target	no	-	proc root
-proc	/obj/machinery/abductor/pad	doPadToLoc	code/modules/antagonists/abductor/machinery/pad.dm:43	place	no	-	proc root
-proc	/obj/machinery/abductor/pad	PadToLoc	code/modules/antagonists/abductor/machinery/pad.dm:49	place	no	-	proc root
+type	/obj/machinery/abductor/console	/obj/machinery/abductor	code/modules/antagonists/abductor/machinery/console.dm:16	live	obj_machinery_abductor_console	1	0
+proc	/obj/machinery/abductor/console	Initialize	code/modules/antagonists/abductor/machinery/console.dm:34	mapload	yes	full	proc
+proc	/obj/machinery/abductor/console	Destroy	code/modules/antagonists/abductor/machinery/console.dm:38		yes	full	proc
+proc	/obj/machinery/abductor/console	get_abductor_gear	code/modules/antagonists/abductor/machinery/console.dm:56		yes	full	proc root
+proc	/obj/machinery/abductor/console	attack_hand	code/modules/antagonists/abductor/machinery/console.dm:65	user,modifiers	yes	full	proc
+proc	/obj/machinery/abductor/console	ui_status	code/modules/antagonists/abductor/machinery/console.dm:74	user,state	yes	full	proc
+proc	/obj/machinery/abductor/console	ui_state	code/modules/antagonists/abductor/machinery/console.dm:79	user	yes	full	proc
+proc	/obj/machinery/abductor/console	ui_interact	code/modules/antagonists/abductor/machinery/console.dm:82	user,ui	yes	full	proc
+proc	/obj/machinery/abductor/console	ui_static_data	code/modules/antagonists/abductor/machinery/console.dm:88	user	yes	full	proc
+proc	/obj/machinery/abductor/console	ui_data	code/modules/antagonists/abductor/machinery/console.dm:114	user	yes	full	proc
+proc	/obj/machinery/abductor/console	ui_act	code/modules/antagonists/abductor/machinery/console.dm:130	action,params,ui,state	yes	full	proc
+proc	/obj/machinery/abductor/console	TeleporterRetrieve	code/modules/antagonists/abductor/machinery/console.dm:170		yes	full	proc root
+proc	/obj/machinery/abductor/console	TeleporterSend	code/modules/antagonists/abductor/machinery/console.dm:175		yes	full	proc root
+proc	/obj/machinery/abductor/console	FlipVest	code/modules/antagonists/abductor/machinery/console.dm:179		yes	full	proc root
+proc	/obj/machinery/abductor/console	SelectDisguise	code/modules/antagonists/abductor/machinery/console.dm:183	remote	yes	full	proc root
+proc	/obj/machinery/abductor/console	SetDroppoint	code/modules/antagonists/abductor/machinery/console.dm:201	location,user	yes	full	proc root
+proc	/obj/machinery/abductor/console	post_machine_initialize	code/modules/antagonists/abductor/machinery/console.dm:210		yes	full	proc
+proc	/obj/machinery/abductor/console	AddSnapshot	code/modules/antagonists/abductor/machinery/console.dm:231	target	yes	full	proc root
+proc	/obj/machinery/abductor/console	AddGizmo	code/modules/antagonists/abductor/machinery/console.dm:246	G	yes	full	proc root
+proc	/obj/machinery/abductor/console	AddVest	code/modules/antagonists/abductor/machinery/console.dm:257	V	yes	full	proc root
+proc	/obj/machinery/abductor/console	item_interaction	code/modules/antagonists/abductor/machinery/console.dm:269	user,tool,modifiers	yes	full	proc
+proc	/obj/machinery/abductor/console	Dispense	code/modules/antagonists/abductor/machinery/console.dm:280	items_list,cost	yes	full	proc root
+type	/obj/machinery/abductor/gland_dispenser	/obj/machinery/abductor	code/modules/antagonists/abductor/machinery/dispenser.dm:2	live	obj_machinery_abductor_gland_dispenser	1	0
+proc	/obj/machinery/abductor/gland_dispenser	random_color	code/modules/antagonists/abductor/machinery/dispenser.dm:11		yes	full	proc root
+proc	/obj/machinery/abductor/gland_dispenser	Initialize	code/modules/antagonists/abductor/machinery/dispenser.dm:15	mapload	yes	full	proc
+proc	/obj/machinery/abductor/gland_dispenser	ui_status	code/modules/antagonists/abductor/machinery/dispenser.dm:25	user,state	yes	full	proc
+proc	/obj/machinery/abductor/gland_dispenser	ui_state	code/modules/antagonists/abductor/machinery/dispenser.dm:30	user	yes	full	proc
+proc	/obj/machinery/abductor/gland_dispenser	ui_interact	code/modules/antagonists/abductor/machinery/dispenser.dm:33	user,ui	yes	full	proc
+proc	/obj/machinery/abductor/gland_dispenser	ui_data	code/modules/antagonists/abductor/machinery/dispenser.dm:39	user	yes	full	proc
+proc	/obj/machinery/abductor/gland_dispenser	ui_act	code/modules/antagonists/abductor/machinery/dispenser.dm:51	action,params,ui,state	yes	full	proc
+proc	/obj/machinery/abductor/gland_dispenser	item_interaction	code/modules/antagonists/abductor/machinery/dispenser.dm:64	user,tool,modifiers	yes	full	proc
+proc	/obj/machinery/abductor/gland_dispenser	Dispense	code/modules/antagonists/abductor/machinery/dispenser.dm:76	count	yes	full	proc root
+type	/obj/machinery/abductor/experiment	/obj/machinery/abductor	code/modules/antagonists/abductor/machinery/experiment.dm:2	live	obj_machinery_abductor_experiment	1	0
+proc	/obj/machinery/abductor/experiment	Destroy	code/modules/antagonists/abductor/machinery/experiment.dm:20		yes	full	proc
+proc	/obj/machinery/abductor/experiment	mouse_drop_receive	code/modules/antagonists/abductor/machinery/experiment.dm:26	target,user,params	yes	full	proc
+proc	/obj/machinery/abductor/experiment	open_machine	code/modules/antagonists/abductor/machinery/experiment.dm:31	drop,density_to_set	yes	full	proc
+proc	/obj/machinery/abductor/experiment	close_machine	code/modules/antagonists/abductor/machinery/experiment.dm:35	target,density_to_set	yes	full	proc
+proc	/obj/machinery/abductor/experiment	relaymove	code/modules/antagonists/abductor/machinery/experiment.dm:42	user,direction	yes	full	proc
+proc	/obj/machinery/abductor/experiment	container_resist_act	code/modules/antagonists/abductor/machinery/experiment.dm:49	user	yes	full	proc
+proc	/obj/machinery/abductor/experiment	ui_status	code/modules/antagonists/abductor/machinery/experiment.dm:61	user,state	yes	full	proc
+proc	/obj/machinery/abductor/experiment	ui_state	code/modules/antagonists/abductor/machinery/experiment.dm:66	user	yes	full	proc
+proc	/obj/machinery/abductor/experiment	ui_interact	code/modules/antagonists/abductor/machinery/experiment.dm:69	user,ui	yes	full	proc
+proc	/obj/machinery/abductor/experiment	ui_data	code/modules/antagonists/abductor/machinery/experiment.dm:75	user	yes	full	proc
+proc	/obj/machinery/abductor/experiment	ui_act	code/modules/antagonists/abductor/machinery/experiment.dm:88	action,params,ui,state	yes	full	proc
+proc	/obj/machinery/abductor/experiment	experiment	code/modules/antagonists/abductor/machinery/experiment.dm:118	occupant,type,user	yes	full	proc root
+proc	/obj/machinery/abductor/experiment	send_back	code/modules/antagonists/abductor/machinery/experiment.dm:185	H	yes	full	proc root
+proc	/obj/machinery/abductor/experiment	update_icon_state	code/modules/antagonists/abductor/machinery/experiment.dm:195		yes	full	proc
+type	/obj/machinery/abductor/pad	/obj/machinery/abductor	code/modules/antagonists/abductor/machinery/pad.dm:2	live	obj_machinery_abductor_pad	1	0
+proc	/obj/machinery/abductor/pad	Destroy	code/modules/antagonists/abductor/machinery/pad.dm:9		yes	full	proc
+proc	/obj/machinery/abductor/pad	Warp	code/modules/antagonists/abductor/machinery/pad.dm:15	target	yes	full	proc root
+proc	/obj/machinery/abductor/pad	Send	code/modules/antagonists/abductor/machinery/pad.dm:19		yes	full	proc root
+proc	/obj/machinery/abductor/pad	Retrieve	code/modules/antagonists/abductor/machinery/pad.dm:29	target	yes	full	proc root
+proc	/obj/machinery/abductor/pad	doMobToLoc	code/modules/antagonists/abductor/machinery/pad.dm:34	place,target	yes	full	proc root
+proc	/obj/machinery/abductor/pad	MobToLoc	code/modules/antagonists/abductor/machinery/pad.dm:39	place,target	yes	full	proc root
+proc	/obj/machinery/abductor/pad	doPadToLoc	code/modules/antagonists/abductor/machinery/pad.dm:43	place	yes	full	proc root
+proc	/obj/machinery/abductor/pad	PadToLoc	code/modules/antagonists/abductor/machinery/pad.dm:49	place	yes	full	proc root
 type	/obj/machinery/nuclearbomb	/obj/machinery	code/modules/antagonists/nukeop/equipment/nuclear_bomb/_nuclear_bomb.dm:7	live	obj_machinery_nuclearbomb	1	1
 proc	/obj/machinery/nuclearbomb	Initialize	code/modules/antagonists/nukeop/equipment/nuclear_bomb/_nuclear_bomb.dm:59	mapload	yes	full	proc
 proc	/obj/machinery/nuclearbomb	Destroy	code/modules/antagonists/nukeop/equipment/nuclear_bomb/_nuclear_bomb.dm:69		yes	full	proc
@@ -101243,63 +101243,63 @@ type	/obj/structure/sign/poster/party_game/directional/north	/obj/structure/sign
 type	/obj/structure/sign/poster/party_game/directional/south	/obj/structure/sign/poster/party_game/directional	code/game/objects/items/tail_pin.dm:36	live	obj_structure_sign_poster_party_game_directional_south	0	0
 type	/obj/structure/sign/poster/party_game/directional/east	/obj/structure/sign/poster/party_game/directional	code/game/objects/items/tail_pin.dm:36	live	obj_structure_sign_poster_party_game_directional_east	0	0
 type	/obj/structure/sign/poster/party_game/directional/west	/obj/structure/sign/poster/party_game/directional	code/game/objects/items/tail_pin.dm:36	live	obj_structure_sign_poster_party_game_directional_west	0	0
-type	/obj/structure/sign/poster/abductor	/obj/structure/sign/poster	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:9	inert	obj_structure_sign_poster_abductor	0	0
-proc	/obj/structure/sign/poster/abductor	tear_poster	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:14	user	no	-	proc
-proc	/obj/structure/sign/poster/abductor	wirecutter_act	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:20	user,tool	no	-	proc
-type	/obj/structure/sign/poster/abductor/random	/obj/structure/sign/poster/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:27	inert	obj_structure_sign_poster_abductor_random	0	0
-type	/obj/structure/sign/poster/abductor/random/directional	/obj/structure/sign/poster/abductor/random	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:32	inert	obj_structure_sign_poster_abductor_random_directional	0	0
-type	/obj/structure/sign/poster/abductor/random/directional/north	/obj/structure/sign/poster/abductor/random/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:32	inert	obj_structure_sign_poster_abductor_random_directional_north	0	0
-type	/obj/structure/sign/poster/abductor/random/directional/south	/obj/structure/sign/poster/abductor/random/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:32	inert	obj_structure_sign_poster_abductor_random_directional_south	0	0
-type	/obj/structure/sign/poster/abductor/random/directional/east	/obj/structure/sign/poster/abductor/random/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:32	inert	obj_structure_sign_poster_abductor_random_directional_east	0	0
-type	/obj/structure/sign/poster/abductor/random/directional/west	/obj/structure/sign/poster/abductor/random/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:32	inert	obj_structure_sign_poster_abductor_random_directional_west	0	0
-type	/obj/structure/sign/poster/abductor/ayylian	/obj/structure/sign/poster/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:35	inert	obj_structure_sign_poster_abductor_ayylian	0	0
-type	/obj/structure/sign/poster/abductor/ayylian/directional	/obj/structure/sign/poster/abductor/ayylian	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:39	inert	obj_structure_sign_poster_abductor_ayylian_directional	0	0
-type	/obj/structure/sign/poster/abductor/ayylian/directional/north	/obj/structure/sign/poster/abductor/ayylian/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:39	inert	obj_structure_sign_poster_abductor_ayylian_directional_north	0	0
-type	/obj/structure/sign/poster/abductor/ayylian/directional/south	/obj/structure/sign/poster/abductor/ayylian/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:39	inert	obj_structure_sign_poster_abductor_ayylian_directional_south	0	0
-type	/obj/structure/sign/poster/abductor/ayylian/directional/east	/obj/structure/sign/poster/abductor/ayylian/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:39	inert	obj_structure_sign_poster_abductor_ayylian_directional_east	0	0
-type	/obj/structure/sign/poster/abductor/ayylian/directional/west	/obj/structure/sign/poster/abductor/ayylian/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:39	inert	obj_structure_sign_poster_abductor_ayylian_directional_west	0	0
-type	/obj/structure/sign/poster/abductor/ayy	/obj/structure/sign/poster/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:42	inert	obj_structure_sign_poster_abductor_ayy	0	0
-type	/obj/structure/sign/poster/abductor/ayy/directional	/obj/structure/sign/poster/abductor/ayy	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:46	inert	obj_structure_sign_poster_abductor_ayy_directional	0	0
-type	/obj/structure/sign/poster/abductor/ayy/directional/north	/obj/structure/sign/poster/abductor/ayy/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:46	inert	obj_structure_sign_poster_abductor_ayy_directional_north	0	0
-type	/obj/structure/sign/poster/abductor/ayy/directional/south	/obj/structure/sign/poster/abductor/ayy/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:46	inert	obj_structure_sign_poster_abductor_ayy_directional_south	0	0
-type	/obj/structure/sign/poster/abductor/ayy/directional/east	/obj/structure/sign/poster/abductor/ayy/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:46	inert	obj_structure_sign_poster_abductor_ayy_directional_east	0	0
-type	/obj/structure/sign/poster/abductor/ayy/directional/west	/obj/structure/sign/poster/abductor/ayy/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:46	inert	obj_structure_sign_poster_abductor_ayy_directional_west	0	0
-type	/obj/structure/sign/poster/abductor/ayy_over_tizira	/obj/structure/sign/poster/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:49	inert	obj_structure_sign_poster_abductor_ayy_over_tizira	0	0
-type	/obj/structure/sign/poster/abductor/ayy_over_tizira/directional	/obj/structure/sign/poster/abductor/ayy_over_tizira	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:53	inert	obj_structure_sign_poster_abductor_ayy_over_tizira_directional	0	0
-type	/obj/structure/sign/poster/abductor/ayy_over_tizira/directional/north	/obj/structure/sign/poster/abductor/ayy_over_tizira/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:53	inert	obj_structure_sign_poster_abductor_ayy_over_tizira_directional_north	0	0
-type	/obj/structure/sign/poster/abductor/ayy_over_tizira/directional/south	/obj/structure/sign/poster/abductor/ayy_over_tizira/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:53	inert	obj_structure_sign_poster_abductor_ayy_over_tizira_directional_south	0	0
-type	/obj/structure/sign/poster/abductor/ayy_over_tizira/directional/east	/obj/structure/sign/poster/abductor/ayy_over_tizira/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:53	inert	obj_structure_sign_poster_abductor_ayy_over_tizira_directional_east	0	0
-type	/obj/structure/sign/poster/abductor/ayy_over_tizira/directional/west	/obj/structure/sign/poster/abductor/ayy_over_tizira/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:53	inert	obj_structure_sign_poster_abductor_ayy_over_tizira_directional_west	0	0
-type	/obj/structure/sign/poster/abductor/ayy_recruitment	/obj/structure/sign/poster/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:56	inert	obj_structure_sign_poster_abductor_ayy_recruitment	0	0
-type	/obj/structure/sign/poster/abductor/ayy_recruitment/directional	/obj/structure/sign/poster/abductor/ayy_recruitment	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:60	inert	obj_structure_sign_poster_abductor_ayy_recruitment_directional	0	0
-type	/obj/structure/sign/poster/abductor/ayy_recruitment/directional/north	/obj/structure/sign/poster/abductor/ayy_recruitment/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:60	inert	obj_structure_sign_poster_abductor_ayy_recruitment_directional_north	0	0
-type	/obj/structure/sign/poster/abductor/ayy_recruitment/directional/south	/obj/structure/sign/poster/abductor/ayy_recruitment/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:60	inert	obj_structure_sign_poster_abductor_ayy_recruitment_directional_south	0	0
-type	/obj/structure/sign/poster/abductor/ayy_recruitment/directional/east	/obj/structure/sign/poster/abductor/ayy_recruitment/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:60	inert	obj_structure_sign_poster_abductor_ayy_recruitment_directional_east	0	0
-type	/obj/structure/sign/poster/abductor/ayy_recruitment/directional/west	/obj/structure/sign/poster/abductor/ayy_recruitment/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:60	inert	obj_structure_sign_poster_abductor_ayy_recruitment_directional_west	0	0
-type	/obj/structure/sign/poster/abductor/ayy_cops	/obj/structure/sign/poster/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:63	inert	obj_structure_sign_poster_abductor_ayy_cops	0	0
-type	/obj/structure/sign/poster/abductor/ayy_cops/directional	/obj/structure/sign/poster/abductor/ayy_cops	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:67	inert	obj_structure_sign_poster_abductor_ayy_cops_directional	0	0
-type	/obj/structure/sign/poster/abductor/ayy_cops/directional/north	/obj/structure/sign/poster/abductor/ayy_cops/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:67	inert	obj_structure_sign_poster_abductor_ayy_cops_directional_north	0	0
-type	/obj/structure/sign/poster/abductor/ayy_cops/directional/south	/obj/structure/sign/poster/abductor/ayy_cops/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:67	inert	obj_structure_sign_poster_abductor_ayy_cops_directional_south	0	0
-type	/obj/structure/sign/poster/abductor/ayy_cops/directional/east	/obj/structure/sign/poster/abductor/ayy_cops/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:67	inert	obj_structure_sign_poster_abductor_ayy_cops_directional_east	0	0
-type	/obj/structure/sign/poster/abductor/ayy_cops/directional/west	/obj/structure/sign/poster/abductor/ayy_cops/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:67	inert	obj_structure_sign_poster_abductor_ayy_cops_directional_west	0	0
-type	/obj/structure/sign/poster/abductor/ayy_no	/obj/structure/sign/poster/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:70	inert	obj_structure_sign_poster_abductor_ayy_no	0	0
-type	/obj/structure/sign/poster/abductor/ayy_no/directional	/obj/structure/sign/poster/abductor/ayy_no	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:74	inert	obj_structure_sign_poster_abductor_ayy_no_directional	0	0
-type	/obj/structure/sign/poster/abductor/ayy_no/directional/north	/obj/structure/sign/poster/abductor/ayy_no/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:74	inert	obj_structure_sign_poster_abductor_ayy_no_directional_north	0	0
-type	/obj/structure/sign/poster/abductor/ayy_no/directional/south	/obj/structure/sign/poster/abductor/ayy_no/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:74	inert	obj_structure_sign_poster_abductor_ayy_no_directional_south	0	0
-type	/obj/structure/sign/poster/abductor/ayy_no/directional/east	/obj/structure/sign/poster/abductor/ayy_no/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:74	inert	obj_structure_sign_poster_abductor_ayy_no_directional_east	0	0
-type	/obj/structure/sign/poster/abductor/ayy_no/directional/west	/obj/structure/sign/poster/abductor/ayy_no/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:74	inert	obj_structure_sign_poster_abductor_ayy_no_directional_west	0	0
-type	/obj/structure/sign/poster/abductor/ayy_piping	/obj/structure/sign/poster/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:77	inert	obj_structure_sign_poster_abductor_ayy_piping	0	0
-type	/obj/structure/sign/poster/abductor/ayy_piping/directional	/obj/structure/sign/poster/abductor/ayy_piping	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:81	inert	obj_structure_sign_poster_abductor_ayy_piping_directional	0	0
-type	/obj/structure/sign/poster/abductor/ayy_piping/directional/north	/obj/structure/sign/poster/abductor/ayy_piping/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:81	inert	obj_structure_sign_poster_abductor_ayy_piping_directional_north	0	0
-type	/obj/structure/sign/poster/abductor/ayy_piping/directional/south	/obj/structure/sign/poster/abductor/ayy_piping/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:81	inert	obj_structure_sign_poster_abductor_ayy_piping_directional_south	0	0
-type	/obj/structure/sign/poster/abductor/ayy_piping/directional/east	/obj/structure/sign/poster/abductor/ayy_piping/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:81	inert	obj_structure_sign_poster_abductor_ayy_piping_directional_east	0	0
-type	/obj/structure/sign/poster/abductor/ayy_piping/directional/west	/obj/structure/sign/poster/abductor/ayy_piping/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:81	inert	obj_structure_sign_poster_abductor_ayy_piping_directional_west	0	0
-type	/obj/structure/sign/poster/abductor/ayy_fancy	/obj/structure/sign/poster/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:84	inert	obj_structure_sign_poster_abductor_ayy_fancy	0	0
-type	/obj/structure/sign/poster/abductor/ayy_fancy/directional	/obj/structure/sign/poster/abductor/ayy_fancy	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:88	inert	obj_structure_sign_poster_abductor_ayy_fancy_directional	0	0
-type	/obj/structure/sign/poster/abductor/ayy_fancy/directional/north	/obj/structure/sign/poster/abductor/ayy_fancy/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:88	inert	obj_structure_sign_poster_abductor_ayy_fancy_directional_north	0	0
-type	/obj/structure/sign/poster/abductor/ayy_fancy/directional/south	/obj/structure/sign/poster/abductor/ayy_fancy/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:88	inert	obj_structure_sign_poster_abductor_ayy_fancy_directional_south	0	0
-type	/obj/structure/sign/poster/abductor/ayy_fancy/directional/east	/obj/structure/sign/poster/abductor/ayy_fancy/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:88	inert	obj_structure_sign_poster_abductor_ayy_fancy_directional_east	0	0
-type	/obj/structure/sign/poster/abductor/ayy_fancy/directional/west	/obj/structure/sign/poster/abductor/ayy_fancy/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:88	inert	obj_structure_sign_poster_abductor_ayy_fancy_directional_west	0	0
+type	/obj/structure/sign/poster/abductor	/obj/structure/sign/poster	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:9	live	obj_structure_sign_poster_abductor	1	0
+proc	/obj/structure/sign/poster/abductor	tear_poster	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:14	user	yes	full	proc
+proc	/obj/structure/sign/poster/abductor	wirecutter_act	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:20	user,tool	yes	full	proc
+type	/obj/structure/sign/poster/abductor/random	/obj/structure/sign/poster/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:27	live	obj_structure_sign_poster_abductor_random	0	0
+type	/obj/structure/sign/poster/abductor/random/directional	/obj/structure/sign/poster/abductor/random	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:32	live	obj_structure_sign_poster_abductor_random_directional	0	0
+type	/obj/structure/sign/poster/abductor/random/directional/north	/obj/structure/sign/poster/abductor/random/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:32	live	obj_structure_sign_poster_abductor_random_directional_north	0	0
+type	/obj/structure/sign/poster/abductor/random/directional/south	/obj/structure/sign/poster/abductor/random/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:32	live	obj_structure_sign_poster_abductor_random_directional_south	0	0
+type	/obj/structure/sign/poster/abductor/random/directional/east	/obj/structure/sign/poster/abductor/random/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:32	live	obj_structure_sign_poster_abductor_random_directional_east	0	0
+type	/obj/structure/sign/poster/abductor/random/directional/west	/obj/structure/sign/poster/abductor/random/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:32	live	obj_structure_sign_poster_abductor_random_directional_west	0	0
+type	/obj/structure/sign/poster/abductor/ayylian	/obj/structure/sign/poster/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:35	live	obj_structure_sign_poster_abductor_ayylian	0	0
+type	/obj/structure/sign/poster/abductor/ayylian/directional	/obj/structure/sign/poster/abductor/ayylian	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:39	live	obj_structure_sign_poster_abductor_ayylian_directional	0	0
+type	/obj/structure/sign/poster/abductor/ayylian/directional/north	/obj/structure/sign/poster/abductor/ayylian/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:39	live	obj_structure_sign_poster_abductor_ayylian_directional_north	0	0
+type	/obj/structure/sign/poster/abductor/ayylian/directional/south	/obj/structure/sign/poster/abductor/ayylian/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:39	live	obj_structure_sign_poster_abductor_ayylian_directional_south	0	0
+type	/obj/structure/sign/poster/abductor/ayylian/directional/east	/obj/structure/sign/poster/abductor/ayylian/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:39	live	obj_structure_sign_poster_abductor_ayylian_directional_east	0	0
+type	/obj/structure/sign/poster/abductor/ayylian/directional/west	/obj/structure/sign/poster/abductor/ayylian/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:39	live	obj_structure_sign_poster_abductor_ayylian_directional_west	0	0
+type	/obj/structure/sign/poster/abductor/ayy	/obj/structure/sign/poster/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:42	live	obj_structure_sign_poster_abductor_ayy	0	0
+type	/obj/structure/sign/poster/abductor/ayy/directional	/obj/structure/sign/poster/abductor/ayy	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:46	live	obj_structure_sign_poster_abductor_ayy_directional	0	0
+type	/obj/structure/sign/poster/abductor/ayy/directional/north	/obj/structure/sign/poster/abductor/ayy/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:46	live	obj_structure_sign_poster_abductor_ayy_directional_north	0	0
+type	/obj/structure/sign/poster/abductor/ayy/directional/south	/obj/structure/sign/poster/abductor/ayy/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:46	live	obj_structure_sign_poster_abductor_ayy_directional_south	0	0
+type	/obj/structure/sign/poster/abductor/ayy/directional/east	/obj/structure/sign/poster/abductor/ayy/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:46	live	obj_structure_sign_poster_abductor_ayy_directional_east	0	0
+type	/obj/structure/sign/poster/abductor/ayy/directional/west	/obj/structure/sign/poster/abductor/ayy/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:46	live	obj_structure_sign_poster_abductor_ayy_directional_west	0	0
+type	/obj/structure/sign/poster/abductor/ayy_over_tizira	/obj/structure/sign/poster/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:49	live	obj_structure_sign_poster_abductor_ayy_over_tizira	0	0
+type	/obj/structure/sign/poster/abductor/ayy_over_tizira/directional	/obj/structure/sign/poster/abductor/ayy_over_tizira	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:53	live	obj_structure_sign_poster_abductor_ayy_over_tizira_directional	0	0
+type	/obj/structure/sign/poster/abductor/ayy_over_tizira/directional/north	/obj/structure/sign/poster/abductor/ayy_over_tizira/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:53	live	obj_structure_sign_poster_abductor_ayy_over_tizira_directional_north	0	0
+type	/obj/structure/sign/poster/abductor/ayy_over_tizira/directional/south	/obj/structure/sign/poster/abductor/ayy_over_tizira/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:53	live	obj_structure_sign_poster_abductor_ayy_over_tizira_directional_south	0	0
+type	/obj/structure/sign/poster/abductor/ayy_over_tizira/directional/east	/obj/structure/sign/poster/abductor/ayy_over_tizira/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:53	live	obj_structure_sign_poster_abductor_ayy_over_tizira_directional_east	0	0
+type	/obj/structure/sign/poster/abductor/ayy_over_tizira/directional/west	/obj/structure/sign/poster/abductor/ayy_over_tizira/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:53	live	obj_structure_sign_poster_abductor_ayy_over_tizira_directional_west	0	0
+type	/obj/structure/sign/poster/abductor/ayy_recruitment	/obj/structure/sign/poster/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:56	live	obj_structure_sign_poster_abductor_ayy_recruitment	0	0
+type	/obj/structure/sign/poster/abductor/ayy_recruitment/directional	/obj/structure/sign/poster/abductor/ayy_recruitment	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:60	live	obj_structure_sign_poster_abductor_ayy_recruitment_directional	0	0
+type	/obj/structure/sign/poster/abductor/ayy_recruitment/directional/north	/obj/structure/sign/poster/abductor/ayy_recruitment/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:60	live	obj_structure_sign_poster_abductor_ayy_recruitment_directional_north	0	0
+type	/obj/structure/sign/poster/abductor/ayy_recruitment/directional/south	/obj/structure/sign/poster/abductor/ayy_recruitment/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:60	live	obj_structure_sign_poster_abductor_ayy_recruitment_directional_south	0	0
+type	/obj/structure/sign/poster/abductor/ayy_recruitment/directional/east	/obj/structure/sign/poster/abductor/ayy_recruitment/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:60	live	obj_structure_sign_poster_abductor_ayy_recruitment_directional_east	0	0
+type	/obj/structure/sign/poster/abductor/ayy_recruitment/directional/west	/obj/structure/sign/poster/abductor/ayy_recruitment/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:60	live	obj_structure_sign_poster_abductor_ayy_recruitment_directional_west	0	0
+type	/obj/structure/sign/poster/abductor/ayy_cops	/obj/structure/sign/poster/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:63	live	obj_structure_sign_poster_abductor_ayy_cops	0	0
+type	/obj/structure/sign/poster/abductor/ayy_cops/directional	/obj/structure/sign/poster/abductor/ayy_cops	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:67	live	obj_structure_sign_poster_abductor_ayy_cops_directional	0	0
+type	/obj/structure/sign/poster/abductor/ayy_cops/directional/north	/obj/structure/sign/poster/abductor/ayy_cops/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:67	live	obj_structure_sign_poster_abductor_ayy_cops_directional_north	0	0
+type	/obj/structure/sign/poster/abductor/ayy_cops/directional/south	/obj/structure/sign/poster/abductor/ayy_cops/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:67	live	obj_structure_sign_poster_abductor_ayy_cops_directional_south	0	0
+type	/obj/structure/sign/poster/abductor/ayy_cops/directional/east	/obj/structure/sign/poster/abductor/ayy_cops/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:67	live	obj_structure_sign_poster_abductor_ayy_cops_directional_east	0	0
+type	/obj/structure/sign/poster/abductor/ayy_cops/directional/west	/obj/structure/sign/poster/abductor/ayy_cops/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:67	live	obj_structure_sign_poster_abductor_ayy_cops_directional_west	0	0
+type	/obj/structure/sign/poster/abductor/ayy_no	/obj/structure/sign/poster/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:70	live	obj_structure_sign_poster_abductor_ayy_no	0	0
+type	/obj/structure/sign/poster/abductor/ayy_no/directional	/obj/structure/sign/poster/abductor/ayy_no	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:74	live	obj_structure_sign_poster_abductor_ayy_no_directional	0	0
+type	/obj/structure/sign/poster/abductor/ayy_no/directional/north	/obj/structure/sign/poster/abductor/ayy_no/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:74	live	obj_structure_sign_poster_abductor_ayy_no_directional_north	0	0
+type	/obj/structure/sign/poster/abductor/ayy_no/directional/south	/obj/structure/sign/poster/abductor/ayy_no/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:74	live	obj_structure_sign_poster_abductor_ayy_no_directional_south	0	0
+type	/obj/structure/sign/poster/abductor/ayy_no/directional/east	/obj/structure/sign/poster/abductor/ayy_no/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:74	live	obj_structure_sign_poster_abductor_ayy_no_directional_east	0	0
+type	/obj/structure/sign/poster/abductor/ayy_no/directional/west	/obj/structure/sign/poster/abductor/ayy_no/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:74	live	obj_structure_sign_poster_abductor_ayy_no_directional_west	0	0
+type	/obj/structure/sign/poster/abductor/ayy_piping	/obj/structure/sign/poster/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:77	live	obj_structure_sign_poster_abductor_ayy_piping	0	0
+type	/obj/structure/sign/poster/abductor/ayy_piping/directional	/obj/structure/sign/poster/abductor/ayy_piping	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:81	live	obj_structure_sign_poster_abductor_ayy_piping_directional	0	0
+type	/obj/structure/sign/poster/abductor/ayy_piping/directional/north	/obj/structure/sign/poster/abductor/ayy_piping/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:81	live	obj_structure_sign_poster_abductor_ayy_piping_directional_north	0	0
+type	/obj/structure/sign/poster/abductor/ayy_piping/directional/south	/obj/structure/sign/poster/abductor/ayy_piping/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:81	live	obj_structure_sign_poster_abductor_ayy_piping_directional_south	0	0
+type	/obj/structure/sign/poster/abductor/ayy_piping/directional/east	/obj/structure/sign/poster/abductor/ayy_piping/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:81	live	obj_structure_sign_poster_abductor_ayy_piping_directional_east	0	0
+type	/obj/structure/sign/poster/abductor/ayy_piping/directional/west	/obj/structure/sign/poster/abductor/ayy_piping/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:81	live	obj_structure_sign_poster_abductor_ayy_piping_directional_west	0	0
+type	/obj/structure/sign/poster/abductor/ayy_fancy	/obj/structure/sign/poster/abductor	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:84	live	obj_structure_sign_poster_abductor_ayy_fancy	0	0
+type	/obj/structure/sign/poster/abductor/ayy_fancy/directional	/obj/structure/sign/poster/abductor/ayy_fancy	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:88	live	obj_structure_sign_poster_abductor_ayy_fancy_directional	0	0
+type	/obj/structure/sign/poster/abductor/ayy_fancy/directional/north	/obj/structure/sign/poster/abductor/ayy_fancy/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:88	live	obj_structure_sign_poster_abductor_ayy_fancy_directional_north	0	0
+type	/obj/structure/sign/poster/abductor/ayy_fancy/directional/south	/obj/structure/sign/poster/abductor/ayy_fancy/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:88	live	obj_structure_sign_poster_abductor_ayy_fancy_directional_south	0	0
+type	/obj/structure/sign/poster/abductor/ayy_fancy/directional/east	/obj/structure/sign/poster/abductor/ayy_fancy/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:88	live	obj_structure_sign_poster_abductor_ayy_fancy_directional_east	0	0
+type	/obj/structure/sign/poster/abductor/ayy_fancy/directional/west	/obj/structure/sign/poster/abductor/ayy_fancy/directional	code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:88	live	obj_structure_sign_poster_abductor_ayy_fancy_directional_west	0	0
 type	/obj/structure/sign/plaques	/obj/structure/sign	(implied by a subtype's path)	live	obj_structure_sign_plaques	0	1
 type	/obj/structure/sign/plaques/kiddie	/obj/structure/sign/plaques	code/game/objects/structures/plaques/static_plaques.dm:150	live	obj_structure_sign_plaques_kiddie	0	1
 type	/obj/structure/sign/plaques/kiddie/devils_tooth	/obj/structure/sign/plaques/kiddie	code/game/objects/structures/plaques/static_plaques.dm:155	live	obj_structure_sign_plaques_kiddie_devils_tooth	0	0
@@ -104246,8 +104246,8 @@ proc	/obj/structure/table_frame	atom_deconstruct	code/game/objects/structures/ta
 proc	/obj/structure/table_frame	narsie_act	code/game/objects/structures/table_frames.dm:100		yes	full	proc
 type	/obj/structure/table_frame/wood	/obj/structure/table_frame	code/game/objects/structures/table_frames.dm:109	live	obj_structure_table_frame_wood	1	0
 proc	/obj/structure/table_frame/wood	get_table_type	code/game/objects/structures/table_frames.dm:117	our_stack	yes	full	proc
-type	/obj/structure/table_frame/abductor	/obj/structure/table_frame	code/modules/antagonists/abductor/abductor_structures.dm:13	inert	obj_structure_table_frame_abductor	0	0
-proc	/obj/structure/table_frame/abductor	get_table_type	code/modules/antagonists/abductor/abductor_structures.dm:20	our_stack	no	-	proc
+type	/obj/structure/table_frame/abductor	/obj/structure/table_frame	code/modules/antagonists/abductor/abductor_structures.dm:13	live	obj_structure_table_frame_abductor	1	0
+proc	/obj/structure/table_frame/abductor	get_table_type	code/modules/antagonists/abductor/abductor_structures.dm:20	our_stack	yes	full	proc
 type	/obj/structure/table	/obj/structure	code/game/objects/structures/tables_racks.dm:16	base	obj_structure_table	1	1
 proc	/obj/structure/table	Initialize	code/game/objects/structures/tables_racks.dm:62	mapload,frame_used,stack_used	yes	full	proc
 proc	/obj/structure/table	apply_frame_properties	code/game/objects/structures/tables_racks.dm:97	frame_used	yes	full	proc root
@@ -104366,11 +104366,11 @@ proc	/obj/structure/table/optable	Moved	code/game/objects/structures/tables_rack
 proc	/obj/structure/table/optable	check_mask_range	code/game/objects/structures/tables_racks.dm:1293		yes	full	proc root
 proc	/obj/structure/table/optable	snap_mask_back	code/game/objects/structures/tables_racks.dm:1307		yes	full	proc root
 proc	/obj/structure/table/optable	update_overlays	code/game/objects/structures/tables_racks.dm:1315		yes	full	proc
-type	/obj/structure/table/optable/abductor	/obj/structure/table/optable	code/modules/antagonists/abductor/abductor_structures.dm:44	inert	obj_structure_table_optable_abductor	0	0
-proc	/obj/structure/table/optable/abductor	Initialize	code/modules/antagonists/abductor/abductor_structures.dm:61	mapload,frame_used,stack_used	no	-	proc
-proc	/obj/structure/table/optable/abductor	on_entered	code/modules/antagonists/abductor/abductor_structures.dm:68	source,AM	no	-	proc root
-proc	/obj/structure/table/optable/abductor	process	code/modules/antagonists/abductor/abductor_structures.dm:74	seconds_per_tick	no	-	proc
-proc	/obj/structure/table/optable/abductor	Destroy	code/modules/antagonists/abductor/abductor_structures.dm:83		no	-	proc
+type	/obj/structure/table/optable/abductor	/obj/structure/table/optable	code/modules/antagonists/abductor/abductor_structures.dm:44	live	obj_structure_table_optable_abductor	1	0
+proc	/obj/structure/table/optable/abductor	Initialize	code/modules/antagonists/abductor/abductor_structures.dm:61	mapload,frame_used,stack_used	yes	full	proc
+proc	/obj/structure/table/optable/abductor	on_entered	code/modules/antagonists/abductor/abductor_structures.dm:68	source,AM	yes	full	proc root
+proc	/obj/structure/table/optable/abductor	process	code/modules/antagonists/abductor/abductor_structures.dm:74	seconds_per_tick	yes	full	proc
+proc	/obj/structure/table/optable/abductor	Destroy	code/modules/antagonists/abductor/abductor_structures.dm:83		yes	full	proc
 type	/obj/structure/table/abductor	/obj/structure/table	code/modules/antagonists/abductor/abductor_structures.dm:27	live	obj_structure_table_abductor	0	0
 type	/obj/structure/table/abductor/wabbajack	/obj/structure/table/abductor	code/modules/shuttle/misc/special.dm:73	live	obj_structure_table_abductor_wabbajack	1	0
 proc	/obj/structure/table/abductor/wabbajack	Initialize	code/modules/shuttle/misc/special.dm:81	mapload,frame_used,stack_used	yes	full	proc
@@ -108714,10 +108714,10 @@ type	/turf/open/floor/plating/icemoon	/turf/open/floor/plating	code/game/turfs/o
 type	/turf/open/floor/plating/abductor	/turf/open/floor/plating	code/game/turfs/open/floor/plating/misc_plating.dm:18	live	turf_open_floor_plating_abductor	1	0
 proc	/turf/open/floor/plating/abductor	Initialize	code/game/turfs/open/floor/plating/misc_plating.dm:24	mapload	yes	full	proc
 proc	/turf/open/floor/plating/abductor	break_tile	code/game/turfs/open/floor/plating/misc_plating.dm:28		yes	full	proc
-type	/turf/open/floor/plating/abductor2	/turf/open/floor/plating	code/game/turfs/open/floor/plating/misc_plating.dm:32	inert	turf_open_floor_plating_abductor2	0	0
-proc	/turf/open/floor/plating/abductor2	break_tile	code/game/turfs/open/floor/plating/misc_plating.dm:39		no	-	proc
-proc	/turf/open/floor/plating/abductor2	burn_tile	code/game/turfs/open/floor/plating/misc_plating.dm:42		no	-	proc
-proc	/turf/open/floor/plating/abductor2	try_replace_tile	code/game/turfs/open/floor/plating/misc_plating.dm:45	T,user,modifiers	no	-	proc
+type	/turf/open/floor/plating/abductor2	/turf/open/floor/plating	code/game/turfs/open/floor/plating/misc_plating.dm:32	live	turf_open_floor_plating_abductor2	1	0
+proc	/turf/open/floor/plating/abductor2	break_tile	code/game/turfs/open/floor/plating/misc_plating.dm:39		yes	full	proc
+proc	/turf/open/floor/plating/abductor2	burn_tile	code/game/turfs/open/floor/plating/misc_plating.dm:42		yes	full	proc
+proc	/turf/open/floor/plating/abductor2	try_replace_tile	code/game/turfs/open/floor/plating/misc_plating.dm:45	T,user,modifiers	yes	full	proc
 type	/turf/open/floor/plating/snowed	/turf/open/floor/plating	code/game/turfs/open/floor/plating/misc_plating.dm:49	live	turf_open_floor_plating_snowed	0	0
 type	/turf/open/floor/plating/snowed/cavern	/turf/open/floor/plating/snowed	code/game/turfs/open/floor/plating/misc_plating.dm:65	live	turf_open_floor_plating_snowed_cavern	0	0
 type	/turf/open/floor/plating/snowed/icemoon	/turf/open/floor/plating/snowed	code/game/turfs/open/floor/plating/misc_plating.dm:68	live	turf_open_floor_plating_snowed_icemoon	0	0

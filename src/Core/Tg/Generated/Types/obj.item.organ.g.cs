@@ -1740,9 +1740,9 @@ public partial class obj_item_organ_heart_stoat
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/gland.dm:2
-[DmPath("/obj/item/organ/heart/gland"), DmGeneratedOnly, DmInert]
-public partial class obj_item_organ_heart_gland : obj_item_organ_heart
+// tg: code/modules/antagonists/abductor/equipment/gland.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/organ/heart/gland")]
+public partial class obj_item_organ_heart_gland
 {
     public string abductor_hint = "baseline placebo referencer"; // tg: code/modules/antagonists/abductor/equipment/gland.dm:8
     public float cooldown_low = 300; // tg: code/modules/antagonists/abductor/equipment/gland.dm:11
@@ -1766,9 +1766,9 @@ public partial class obj_item_organ_heart_gland : obj_item_organ_heart
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/glands/access.dm:2
-[DmPath("/obj/item/organ/heart/gland/access"), DmGeneratedOnly, DmInert]
-public partial class obj_item_organ_heart_gland_access : obj_item_organ_heart_gland
+// tg: code/modules/antagonists/abductor/equipment/glands/access.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/organ/heart/gland/access")]
+public partial class obj_item_organ_heart_gland_access
 {
     // tg: code/modules/antagonists/abductor/equipment/glands/access.dm:2
     public obj_item_organ_heart_gland_access()
@@ -1783,9 +1783,9 @@ public partial class obj_item_organ_heart_gland_access : obj_item_organ_heart_gl
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/glands/blood.dm:2
-[DmPath("/obj/item/organ/heart/gland/blood"), DmGeneratedOnly, DmInert]
-public partial class obj_item_organ_heart_gland_blood : obj_item_organ_heart_gland
+// tg: code/modules/antagonists/abductor/equipment/glands/blood.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/organ/heart/gland/blood")]
+public partial class obj_item_organ_heart_gland_blood
 {
     // tg: code/modules/antagonists/abductor/equipment/glands/blood.dm:2
     public obj_item_organ_heart_gland_blood()
@@ -1803,9 +1803,9 @@ public partial class obj_item_organ_heart_gland_blood : obj_item_organ_heart_gla
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/glands/chem.dm:2
-[DmPath("/obj/item/organ/heart/gland/chem"), DmGeneratedOnly, DmInert]
-public partial class obj_item_organ_heart_gland_chem : obj_item_organ_heart_gland
+// tg: code/modules/antagonists/abductor/equipment/glands/chem.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/organ/heart/gland/chem")]
+public partial class obj_item_organ_heart_gland_chem
 {
     // tg: code/modules/antagonists/abductor/equipment/glands/chem.dm:2
     public obj_item_organ_heart_gland_chem()
@@ -1820,9 +1820,9 @@ public partial class obj_item_organ_heart_gland_chem : obj_item_organ_heart_glan
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/glands/egg.dm:2
-[DmPath("/obj/item/organ/heart/gland/egg"), DmGeneratedOnly, DmInert]
-public partial class obj_item_organ_heart_gland_egg : obj_item_organ_heart_gland
+// tg: code/modules/antagonists/abductor/equipment/glands/egg.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/organ/heart/gland/egg")]
+public partial class obj_item_organ_heart_gland_egg
 {
     // tg: code/modules/antagonists/abductor/equipment/glands/egg.dm:2
     public obj_item_organ_heart_gland_egg()
@@ -1840,9 +1840,9 @@ public partial class obj_item_organ_heart_gland_egg : obj_item_organ_heart_gland
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/glands/electric.dm:2
-[DmPath("/obj/item/organ/heart/gland/electric"), DmGeneratedOnly, DmInert]
-public partial class obj_item_organ_heart_gland_electric : obj_item_organ_heart_gland
+// tg: code/modules/antagonists/abductor/equipment/glands/electric.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/organ/heart/gland/electric")]
+public partial class obj_item_organ_heart_gland_electric
 {
     // tg: code/modules/antagonists/abductor/equipment/glands/electric.dm:2
     public obj_item_organ_heart_gland_electric()
@@ -1857,9 +1857,9 @@ public partial class obj_item_organ_heart_gland_electric : obj_item_organ_heart_
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/glands/heal.dm:4
-[DmPath("/obj/item/organ/heart/gland/heal"), DmGeneratedOnly, DmInert]
-public partial class obj_item_organ_heart_gland_heal : obj_item_organ_heart_gland
+// tg: code/modules/antagonists/abductor/equipment/glands/heal.dm:4 (the var block of a hand-written class)
+[DmPath("/obj/item/organ/heart/gland/heal")]
+public partial class obj_item_organ_heart_gland_heal
 {
     // tg: code/modules/antagonists/abductor/equipment/glands/heal.dm:4
     public obj_item_organ_heart_gland_heal()
@@ -1875,9 +1875,9 @@ public partial class obj_item_organ_heart_gland_heal : obj_item_organ_heart_glan
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/glands/mindshock.dm:2
-[DmPath("/obj/item/organ/heart/gland/mindshock"), DmGeneratedOnly, DmInert]
-public partial class obj_item_organ_heart_gland_mindshock : obj_item_organ_heart_gland
+// tg: code/modules/antagonists/abductor/equipment/glands/mindshock.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/organ/heart/gland/mindshock")]
+public partial class obj_item_organ_heart_gland_mindshock
 {
     public DmList broadcasted_mobs; // tg: code/modules/antagonists/abductor/equipment/glands/mindshock.dm:9
 
@@ -1901,9 +1901,9 @@ public partial class obj_item_organ_heart_gland_mindshock : obj_item_organ_heart
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/glands/plasma.dm:2
-[DmPath("/obj/item/organ/heart/gland/plasma"), DmGeneratedOnly, DmInert]
-public partial class obj_item_organ_heart_gland_plasma : obj_item_organ_heart_gland
+// tg: code/modules/antagonists/abductor/equipment/glands/plasma.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/organ/heart/gland/plasma")]
+public partial class obj_item_organ_heart_gland_plasma
 {
     // tg: code/modules/antagonists/abductor/equipment/glands/plasma.dm:2
     public obj_item_organ_heart_gland_plasma()
@@ -1918,9 +1918,9 @@ public partial class obj_item_organ_heart_gland_plasma : obj_item_organ_heart_gl
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/glands/quantum.dm:2
-[DmPath("/obj/item/organ/heart/gland/quantum"), DmGeneratedOnly, DmInert]
-public partial class obj_item_organ_heart_gland_quantum : obj_item_organ_heart_gland
+// tg: code/modules/antagonists/abductor/equipment/glands/quantum.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/organ/heart/gland/quantum")]
+public partial class obj_item_organ_heart_gland_quantum
 {
     public mob_living_carbon entangled_mob; // tg: code/modules/antagonists/abductor/equipment/glands/quantum.dm:9
 
@@ -1937,9 +1937,9 @@ public partial class obj_item_organ_heart_gland_quantum : obj_item_organ_heart_g
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/glands/slime.dm:2
-[DmPath("/obj/item/organ/heart/gland/slime"), DmGeneratedOnly, DmInert]
-public partial class obj_item_organ_heart_gland_slime : obj_item_organ_heart_gland
+// tg: code/modules/antagonists/abductor/equipment/glands/slime.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/organ/heart/gland/slime")]
+public partial class obj_item_organ_heart_gland_slime
 {
     // tg: code/modules/antagonists/abductor/equipment/glands/slime.dm:2
     public obj_item_organ_heart_gland_slime()
@@ -1954,9 +1954,9 @@ public partial class obj_item_organ_heart_gland_slime : obj_item_organ_heart_gla
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/glands/spider.dm:2
-[DmPath("/obj/item/organ/heart/gland/spiderman"), DmGeneratedOnly, DmInert]
-public partial class obj_item_organ_heart_gland_spiderman : obj_item_organ_heart_gland
+// tg: code/modules/antagonists/abductor/equipment/glands/spider.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/organ/heart/gland/spiderman")]
+public partial class obj_item_organ_heart_gland_spiderman
 {
     // tg: code/modules/antagonists/abductor/equipment/glands/spider.dm:2
     public obj_item_organ_heart_gland_spiderman()
@@ -1971,9 +1971,9 @@ public partial class obj_item_organ_heart_gland_spiderman : obj_item_organ_heart
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/glands/transform.dm:2
-[DmPath("/obj/item/organ/heart/gland/transform"), DmGeneratedOnly, DmInert]
-public partial class obj_item_organ_heart_gland_transform : obj_item_organ_heart_gland
+// tg: code/modules/antagonists/abductor/equipment/glands/transform.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/organ/heart/gland/transform")]
+public partial class obj_item_organ_heart_gland_transform
 {
     // tg: code/modules/antagonists/abductor/equipment/glands/transform.dm:2
     public obj_item_organ_heart_gland_transform()
@@ -1989,9 +1989,9 @@ public partial class obj_item_organ_heart_gland_transform : obj_item_organ_heart
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/glands/trauma.dm:2
-[DmPath("/obj/item/organ/heart/gland/trauma"), DmGeneratedOnly, DmInert]
-public partial class obj_item_organ_heart_gland_trauma : obj_item_organ_heart_gland
+// tg: code/modules/antagonists/abductor/equipment/glands/trauma.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/organ/heart/gland/trauma")]
+public partial class obj_item_organ_heart_gland_trauma
 {
     // tg: code/modules/antagonists/abductor/equipment/glands/trauma.dm:2
     public obj_item_organ_heart_gland_trauma()
@@ -2006,9 +2006,9 @@ public partial class obj_item_organ_heart_gland_trauma : obj_item_organ_heart_gl
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/glands/ventcrawl.dm:2
-[DmPath("/obj/item/organ/heart/gland/ventcrawling"), DmGeneratedOnly, DmInert]
-public partial class obj_item_organ_heart_gland_ventcrawling : obj_item_organ_heart_gland
+// tg: code/modules/antagonists/abductor/equipment/glands/ventcrawl.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/organ/heart/gland/ventcrawling")]
+public partial class obj_item_organ_heart_gland_ventcrawling
 {
     // tg: code/modules/antagonists/abductor/equipment/glands/ventcrawl.dm:2
     public obj_item_organ_heart_gland_ventcrawling()
@@ -2023,9 +2023,9 @@ public partial class obj_item_organ_heart_gland_ventcrawling : obj_item_organ_he
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/glands/viral.dm:2
-[DmPath("/obj/item/organ/heart/gland/viral"), DmGeneratedOnly, DmInert]
-public partial class obj_item_organ_heart_gland_viral : obj_item_organ_heart_gland
+// tg: code/modules/antagonists/abductor/equipment/glands/viral.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/organ/heart/gland/viral")]
+public partial class obj_item_organ_heart_gland_viral
 {
     // tg: code/modules/antagonists/abductor/equipment/glands/viral.dm:2
     public obj_item_organ_heart_gland_viral()

@@ -1978,9 +1978,9 @@ public partial class obj_item_implant_radio_slime : obj_item_implant_radio
     }
 }
 
-// tg: code/game/objects/items/implants/implant_abductor.dm:2
-[DmPath("/obj/item/implant/abductor"), DmGeneratedOnly, DmInert]
-public partial class obj_item_implant_abductor : obj_item_implant
+// tg: code/game/objects/items/implants/implant_abductor.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/implant/abductor")]
+public partial class obj_item_implant_abductor
 {
     public obj_machinery_abductor_pad home; // tg: code/game/objects/items/implants/implant_abductor.dm:6
     public float cooldown = 600; // tg: code/game/objects/items/implants/implant_abductor.dm:7
@@ -26243,9 +26243,9 @@ public partial class obj_item_screwdriver_nuke
     }
 }
 
-// tg: code/game/objects/items/tools/engineering/screwdriver.dm:67
-[DmPath("/obj/item/screwdriver/abductor"), DmGeneratedOnly, DmInert]
-public partial class obj_item_screwdriver_abductor : obj_item_screwdriver
+// tg: code/game/objects/items/tools/engineering/screwdriver.dm:67 (the var block of a hand-written class)
+[DmPath("/obj/item/screwdriver/abductor")]
+public partial class obj_item_screwdriver_abductor
 {
     // tg: code/game/objects/items/tools/engineering/screwdriver.dm:67
     public obj_item_screwdriver_abductor()
@@ -29630,9 +29630,9 @@ public partial class obj_item_antag_spawner_loadout_monkey_man
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:2
-[DmPath("/obj/item/abductor"), DmGeneratedOnly, DmInert]
-public partial class obj_item_abductor : obj_item
+// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/abductor")]
+public partial class obj_item_abductor
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:2
     public obj_item_abductor()
@@ -29644,9 +29644,9 @@ public partial class obj_item_abductor : obj_item
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:28
-[DmPath("/obj/item/abductor/gizmo"), DmGeneratedOnly, DmInert]
-public partial class obj_item_abductor_gizmo : obj_item_abductor
+// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:28 (the var block of a hand-written class)
+[DmPath("/obj/item/abductor/gizmo")]
+public partial class obj_item_abductor_gizmo
 {
     public float? mode = 1; // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:33
     public datum_weakref marked_target_weakref; // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:34
@@ -29663,9 +29663,9 @@ public partial class obj_item_abductor_gizmo : obj_item_abductor
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:105
-[DmPath("/obj/item/abductor/silencer"), DmGeneratedOnly, DmInert]
-public partial class obj_item_abductor_silencer : obj_item_abductor
+// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:105 (the var block of a hand-written class)
+[DmPath("/obj/item/abductor/silencer")]
+public partial class obj_item_abductor_silencer
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:105
     public obj_item_abductor_silencer()
@@ -29678,9 +29678,9 @@ public partial class obj_item_abductor_silencer : obj_item_abductor
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:145
-[DmPath("/obj/item/abductor/mind_device"), DmGeneratedOnly, DmInert]
-public partial class obj_item_abductor_mind_device : obj_item_abductor
+// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:145 (the var block of a hand-written class)
+[DmPath("/obj/item/abductor/mind_device")]
+public partial class obj_item_abductor_mind_device
 {
     public float? mode = 1; // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:151
 
@@ -29695,9 +29695,9 @@ public partial class obj_item_abductor_mind_device : obj_item_abductor
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:651
-[DmPath("/obj/item/abductor/alien_omnitool"), DmGeneratedOnly, DmInert]
-public partial class obj_item_abductor_alien_omnitool : obj_item_abductor
+// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:651 (the var block of a hand-written class)
+[DmPath("/obj/item/abductor/alien_omnitool")]
+public partial class obj_item_abductor_alien_omnitool
 {
     public DmList tool_list; // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:660
     public float active_toolset = 1; // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:662
@@ -30036,9 +30036,9 @@ public partial class obj_item_firing_pin_monkey
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:534
-[DmPath("/obj/item/abductor_machine_beacon"), DmGeneratedOnly, DmInert]
-public partial class obj_item_abductor_machine_beacon : obj_item
+// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:534 (the var block of a hand-written class)
+[DmPath("/obj/item/abductor_machine_beacon")]
+public partial class obj_item_abductor_machine_beacon
 {
     public Type spawned_machine; // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:539
 
@@ -30054,7 +30054,7 @@ public partial class obj_item_abductor_machine_beacon : obj_item
 }
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:565
-[DmPath("/obj/item/abductor_machine_beacon/chem_dispenser"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/abductor_machine_beacon/chem_dispenser"), DmGeneratedOnly]
 public partial class obj_item_abductor_machine_beacon_chem_dispenser : obj_item_abductor_machine_beacon
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:565

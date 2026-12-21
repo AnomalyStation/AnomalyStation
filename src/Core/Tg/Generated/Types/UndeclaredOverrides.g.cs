@@ -12,6 +12,8 @@ namespace Anomaly.Core.Tg;
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
 /// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 58 rows over 35 types.
 /// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 37 rows over 24 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 40 rows over 25 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 35 rows over 22 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -35,14 +37,9 @@ internal static partial class UndeclaredOverrides
         (typeof(atom_movable_render_step), "ex_act"), // /atom/movable/render_step (tg: code/modules/visuals/render_steps.dm:26)
         (typeof(mob_living_carbon), "wash"), // /mob/living/carbon (tg: code/modules/mob/living/carbon/carbon.dm:1024)
         (typeof(mob_living_carbon_human), "wash"), // /mob/living/carbon/human (tg: code/modules/mob/living/carbon/human/human.dm:621)
-        (typeof(obj_item_clothing_head_helmet_abductor), "dropped"), // /obj/item/clothing/head/helmet/abductor (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:641)
-        (typeof(obj_item_clothing_head_helmet_abductor), "equipped"), // /obj/item/clothing/head/helmet/abductor (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:634)
-        (typeof(obj_item_clothing_suit_armor_abductor_vest), "ui_action_click"), // /obj/item/clothing/suit/armor/abductor/vest (tg: code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:147)
-        (typeof(obj_item_paper_guides_antag_abductor), "click_alt"), // /obj/item/paper/guides/antag/abductor (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:318)
         (typeof(obj_item_style_meter), "interact_with_atom"), // /obj/item/style_meter (tg: code/datums/components/style/style_meter.dm:33)
         (typeof(obj_item_storage_belt_unfathomable_curio), "dropped"), // /obj/item/storage/belt/unfathomable_curio (tg: code/modules/antagonists/heretic/items/unfathomable_curio.dm:37)
         (typeof(obj_item_storage_belt_unfathomable_curio), "equipped"), // /obj/item/storage/belt/unfathomable_curio (tg: code/modules/antagonists/heretic/items/unfathomable_curio.dm:27)
-        (typeof(obj_item_melee_baton_abductor), "attack_self"), // /obj/item/melee/baton/abductor (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:420)
         (typeof(obj_item_melee_cultblade_haunted), "dropped"), // /obj/item/melee/cultblade/haunted (tg: code/modules/antagonists/cult/cult_items.dm:459)
         (typeof(obj_item_melee_cultblade_haunted), "equipped"), // /obj/item/melee/cultblade/haunted (tg: code/modules/antagonists/cult/cult_items.dm:451)
         (typeof(obj_item_melee_cultblade_haunted), "ui_action_click"), // /obj/item/melee/cultblade/haunted (tg: code/modules/antagonists/cult/cult_items.dm:263)
@@ -53,26 +50,11 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_loot_table_maker), "attack_self"), // /obj/item/loot_table_maker (tg: code/game/objects/effects/spawners/random/_random.dm:166)
         (typeof(obj_item_analyzer_hilbertsanalyzer), "interact_with_atom"), // /obj/item/analyzer/hilbertsanalyzer (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:579)
         (typeof(obj_item_throwing_star_stamina_ninja), "throw_impact"), // /obj/item/throwing_star/stamina/ninja (tg: code/modules/mod/modules/modules_ninja.dm:149)
-        (typeof(obj_item_abductor_gizmo), "attack_self"), // /obj/item/abductor/gizmo (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:37)
-        (typeof(obj_item_abductor_gizmo), "interact_with_atom"), // /obj/item/abductor/gizmo (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:67)
-        (typeof(obj_item_abductor_gizmo), "ranged_interact_with_atom"), // /obj/item/abductor/gizmo (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:52)
-        (typeof(obj_item_abductor_silencer), "interact_with_atom"), // /obj/item/abductor/silencer (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:118)
-        (typeof(obj_item_abductor_silencer), "ranged_interact_with_atom"), // /obj/item/abductor/silencer (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:111)
-        (typeof(obj_item_abductor_mind_device), "attack_self"), // /obj/item/abductor/mind_device (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:153)
-        (typeof(obj_item_abductor_mind_device), "interact_with_atom"), // /obj/item/abductor/mind_device (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:165)
-        (typeof(obj_item_abductor_mind_device), "ranged_interact_with_atom"), // /obj/item/abductor/mind_device (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:170)
-        (typeof(obj_item_abductor_alien_omnitool), "attack_self"), // /obj/item/abductor/alien_omnitool (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:690)
-        (typeof(obj_item_abductor_alien_omnitool), "attack_self_secondary"), // /obj/item/abductor/alien_omnitool (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:729)
-        (typeof(obj_item_abductor_machine_beacon), "attack_self"), // /obj/item/abductor_machine_beacon (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:541)
         (typeof(obj_item_blood_worm_tester), "attack"), // /obj/item/blood_worm_tester (tg: code/modules/antagonists/blood_worm/blood_worm_tester.dm:30)
         (typeof(obj_item_energy_katana), "dropped"), // /obj/item/energy_katana (tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:61)
         (typeof(obj_item_energy_katana), "equipped"), // /obj/item/energy_katana (tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:56)
         (typeof(obj_item_energy_katana), "ranged_interact_with_atom_secondary"), // /obj/item/energy_katana (tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:48)
         (typeof(obj_machinery), "on_craft_completion"), // /obj/machinery (tg: code/game/machinery/_machinery.dm:825)
-        (typeof(obj_machinery_abductor_console), "attack_hand"), // /obj/machinery/abductor/console (tg: code/modules/antagonists/abductor/machinery/console.dm:65)
-        (typeof(obj_machinery_abductor_console), "item_interaction"), // /obj/machinery/abductor/console (tg: code/modules/antagonists/abductor/machinery/console.dm:269)
-        (typeof(obj_machinery_abductor_gland_dispenser), "item_interaction"), // /obj/machinery/abductor/gland_dispenser (tg: code/modules/antagonists/abductor/machinery/dispenser.dm:64)
-        (typeof(obj_machinery_abductor_experiment), "mouse_drop_receive"), // /obj/machinery/abductor/experiment (tg: code/modules/antagonists/abductor/machinery/experiment.dm:26)
         (typeof(obj_effect_bump_teleporter), "singularity_act"), // /obj/effect/bump_teleporter (tg: code/game/objects/effects/bump_teleporter.dm:26)
         (typeof(obj_effect_bump_teleporter), "singularity_pull"), // /obj/effect/bump_teleporter (tg: code/game/objects/effects/bump_teleporter.dm:29)
         (typeof(obj_effect_beam), "singularity_act"), // /obj/effect/beam (tg: code/game/objects/effects/misc.dm:15)

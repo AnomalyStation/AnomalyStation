@@ -3702,9 +3702,9 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_space_dragon
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:591
-[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/abductors"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_from_ghosts_abductors : datum_dynamic_ruleset_midround_from_ghosts
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:591 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/abductors")]
+public partial class datum_dynamic_ruleset_midround_from_ghosts_abductors
 {
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:591
     public datum_dynamic_ruleset_midround_from_ghosts_abductors()
@@ -28090,9 +28090,9 @@ public partial class datum_team
     }
 }
 
-// tg: code/modules/antagonists/abductor/abductor.dm:198
-[DmPath("/datum/team/abductor_team"), DmGeneratedOnly, DmInert]
-public partial class datum_team_abductor_team : datum_team
+// tg: code/modules/antagonists/abductor/abductor.dm:198 (the var block of a hand-written class)
+[DmPath("/datum/team/abductor_team")]
+public partial class datum_team_abductor_team
 {
     public object team_number; // tg: code/modules/antagonists/abductor/abductor.dm:199
     public DmList abductees; // tg: code/modules/antagonists/abductor/abductor.dm:202

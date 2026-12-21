@@ -483,9 +483,9 @@ public partial class datum_action_innate_path_debug_sssp
     }
 }
 
-// tg: code/modules/antagonists/abductor/machinery/camera.dm:47
-[DmPath("/datum/action/innate/teleport_in"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_teleport_in : datum_action_innate
+// tg: code/modules/antagonists/abductor/machinery/camera.dm:47 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/teleport_in")]
+public partial class datum_action_innate_teleport_in
 {
     public float abductor_pad_cooldown = 80; // tg: code/modules/antagonists/abductor/machinery/camera.dm:47
     public object use_delay; // tg: code/modules/antagonists/abductor/machinery/camera.dm:49
@@ -499,9 +499,9 @@ public partial class datum_action_innate_teleport_in : datum_action_innate
     }
 }
 
-// tg: code/modules/antagonists/abductor/machinery/camera.dm:79
-[DmPath("/datum/action/innate/teleport_out"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_teleport_out : datum_action_innate
+// tg: code/modules/antagonists/abductor/machinery/camera.dm:79 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/teleport_out")]
+public partial class datum_action_innate_teleport_out
 {
     // tg: code/modules/antagonists/abductor/machinery/camera.dm:79
     public datum_action_innate_teleport_out()
@@ -512,9 +512,9 @@ public partial class datum_action_innate_teleport_out : datum_action_innate
     }
 }
 
-// tg: code/modules/antagonists/abductor/machinery/camera.dm:92
-[DmPath("/datum/action/innate/teleport_self"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_teleport_self : datum_action_innate
+// tg: code/modules/antagonists/abductor/machinery/camera.dm:92 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/teleport_self")]
+public partial class datum_action_innate_teleport_self
 {
     public float teleport_self_cooldown = 90; // tg: code/modules/antagonists/abductor/machinery/camera.dm:92
     public object use_delay; // tg: code/modules/antagonists/abductor/machinery/camera.dm:93
@@ -528,9 +528,9 @@ public partial class datum_action_innate_teleport_self : datum_action_innate
     }
 }
 
-// tg: code/modules/antagonists/abductor/machinery/camera.dm:123
-[DmPath("/datum/action/innate/vest_mode_swap"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_vest_mode_swap : datum_action_innate
+// tg: code/modules/antagonists/abductor/machinery/camera.dm:123 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/vest_mode_swap")]
+public partial class datum_action_innate_vest_mode_swap
 {
     // tg: code/modules/antagonists/abductor/machinery/camera.dm:123
     public datum_action_innate_vest_mode_swap()
@@ -541,9 +541,9 @@ public partial class datum_action_innate_vest_mode_swap : datum_action_innate
     }
 }
 
-// tg: code/modules/antagonists/abductor/machinery/camera.dm:135
-[DmPath("/datum/action/innate/vest_disguise_swap"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_vest_disguise_swap : datum_action_innate
+// tg: code/modules/antagonists/abductor/machinery/camera.dm:135 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/vest_disguise_swap")]
+public partial class datum_action_innate_vest_disguise_swap
 {
     // tg: code/modules/antagonists/abductor/machinery/camera.dm:135
     public datum_action_innate_vest_disguise_swap()
@@ -554,9 +554,9 @@ public partial class datum_action_innate_vest_disguise_swap : datum_action_innat
     }
 }
 
-// tg: code/modules/antagonists/abductor/machinery/camera.dm:146
-[DmPath("/datum/action/innate/set_droppoint"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_set_droppoint : datum_action_innate
+// tg: code/modules/antagonists/abductor/machinery/camera.dm:146 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/set_droppoint")]
+public partial class datum_action_innate_set_droppoint
 {
     // tg: code/modules/antagonists/abductor/machinery/camera.dm:146
     public datum_action_innate_set_droppoint()

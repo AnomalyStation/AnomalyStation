@@ -672,9 +672,9 @@ public partial class obj_item_radio_headset_silicon_human_ai
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:518
-[DmPath("/obj/item/radio/headset/abductor"), DmGeneratedOnly, DmInert]
-public partial class obj_item_radio_headset_abductor : obj_item_radio_headset
+// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:518 (the var block of a hand-written class)
+[DmPath("/obj/item/radio/headset/abductor")]
+public partial class obj_item_radio_headset_abductor
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:518
     public obj_item_radio_headset_abductor()

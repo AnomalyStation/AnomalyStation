@@ -2955,9 +2955,9 @@ public partial class obj_machinery_computer_camera_advanced_syndie
     }
 }
 
-// tg: code/modules/antagonists/abductor/machinery/camera.dm:2
-[DmPath("/obj/machinery/computer/camera_advanced/abductor"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_computer_camera_advanced_abductor : obj_machinery_computer_camera_advanced
+// tg: code/modules/antagonists/abductor/machinery/camera.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/machinery/computer/camera_advanced/abductor")]
+public partial class obj_machinery_computer_camera_advanced_abductor
 {
     public float team_number = 0; // tg: code/modules/antagonists/abductor/machinery/camera.dm:3
     public obj_machinery_abductor_console console; // tg: code/modules/antagonists/abductor/machinery/camera.dm:5

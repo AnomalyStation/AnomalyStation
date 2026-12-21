@@ -348,6 +348,9 @@ public static class TguiInterfaces
         ["AntagInfoVoidwalker"] = AntagInfoVoidwalker.Render,
         ["AntagInfoSunwalker"] = AntagInfoSunwalker.Render,
         ["SpyUplink"] = SpyUplink.Render,
+        ["AbductorConsole"] = AbductorConsole.Render,
+        ["ProbingConsole"] = ProbingConsole.Render,
+        ["GlandDispenser"] = GlandDispenser.Render,
         ["Uplink"] = Uplink.Render, // syndicate package A2
         ["DynamicAdmin"] = DynamicAdmin.Render, // syndicate package A3
         ["DynamicTester"] = DynamicTester.Render, // syndicate package A3

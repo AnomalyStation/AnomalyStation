@@ -9572,9 +9572,9 @@ public partial class obj_machinery_abductor : obj_machinery
     }
 }
 
-// tg: code/modules/antagonists/abductor/machinery/console.dm:16
-[DmPath("/obj/machinery/abductor/console"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_abductor_console : obj_machinery_abductor
+// tg: code/modules/antagonists/abductor/machinery/console.dm:16 (the var block of a hand-written class)
+[DmPath("/obj/machinery/abductor/console")]
+public partial class obj_machinery_abductor_console
 {
     public obj_item_abductor_gizmo gizmo; // tg: code/modules/antagonists/abductor/machinery/console.dm:21
     public obj_item_clothing_suit_armor_abductor_vest vest; // tg: code/modules/antagonists/abductor/machinery/console.dm:22
@@ -9604,9 +9604,9 @@ public partial class obj_machinery_abductor_console : obj_machinery_abductor
     }
 }
 
-// tg: code/modules/antagonists/abductor/machinery/dispenser.dm:2
-[DmPath("/obj/machinery/abductor/gland_dispenser"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_abductor_gland_dispenser : obj_machinery_abductor
+// tg: code/modules/antagonists/abductor/machinery/dispenser.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/machinery/abductor/gland_dispenser")]
+public partial class obj_machinery_abductor_gland_dispenser
 {
     public DmList gland_types; // tg: code/modules/antagonists/abductor/machinery/dispenser.dm:7
     public DmList gland_colors; // tg: code/modules/antagonists/abductor/machinery/dispenser.dm:8
@@ -9623,9 +9623,9 @@ public partial class obj_machinery_abductor_gland_dispenser : obj_machinery_abdu
     }
 }
 
-// tg: code/modules/antagonists/abductor/machinery/experiment.dm:2
-[DmPath("/obj/machinery/abductor/experiment"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_abductor_experiment : obj_machinery_abductor
+// tg: code/modules/antagonists/abductor/machinery/experiment.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/machinery/abductor/experiment")]
+public partial class obj_machinery_abductor_experiment
 {
     public float points = 0; // tg: code/modules/antagonists/abductor/machinery/experiment.dm:10
     public float? credits = 0; // tg: code/modules/antagonists/abductor/machinery/experiment.dm:11
@@ -9649,9 +9649,9 @@ public partial class obj_machinery_abductor_experiment : obj_machinery_abductor
     }
 }
 
-// tg: code/modules/antagonists/abductor/machinery/pad.dm:2
-[DmPath("/obj/machinery/abductor/pad"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_abductor_pad : obj_machinery_abductor
+// tg: code/modules/antagonists/abductor/machinery/pad.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/machinery/abductor/pad")]
+public partial class obj_machinery_abductor_pad
 {
     public turf teleport_target; // tg: code/modules/antagonists/abductor/machinery/pad.dm:6
     public obj_machinery_abductor_console console; // tg: code/modules/antagonists/abductor/machinery/pad.dm:7

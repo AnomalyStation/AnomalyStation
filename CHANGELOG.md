@@ -10,7 +10,9 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Added
 
 - Cultists can summon Nar'Sie on her rune (the round ends with her cinematic); haunted blades, cult pets and the bible's exorcism are in.
+- The abductors' 16 glands fire in their abductees (access, blood, chem, egg, electric, heal, mindshock and more), with the ship's gland dispenser, recall implant and posters.
 - The cult has its robes, forge, archives, pylon, soulstone and constructs (juggernaut, wraith, artificer, harvester); the rusted harvester serves heretics.
+- Abductors arrive in the midround: an agent and a scientist on their ship with its console, pad and camera, the experiment machine, the stealth vest and baton, and tg's abductee objectives.
 - The Blood Cult is playable at round start: cultists draw runes with the ritual dagger, convert with the offer rune, cast blood magic and talk through Communion.
 - Heretics can take the Path of Blades: backstabbing grasp, orbiting silver knives, Realignment, Furious Steel, a riposte and the Wolves Among Sheep arena.
 - Heretics can take the Path of Flesh: ghouls from the dead, Knit Flesh, Armsy the worm, the raw prophet and the flesh stalker.

@@ -134,6 +134,9 @@
   "/obj/item/wrench": {
     "scale": 0.69
   },
+  "/obj/machinery/abductor/pad": {
+    "mode": "floor"
+  },
   "/obj/machinery/reagentgrinder": {
     "scale": 0.41,
     "y": 0.067

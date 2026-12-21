@@ -669,9 +669,9 @@ public partial class obj_item_melee_baton_nunchaku
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:322
-[DmPath("/obj/item/melee/baton/abductor"), DmGeneratedOnly, DmInert]
-public partial class obj_item_melee_baton_abductor : obj_item_melee_baton
+// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:322 (the var block of a hand-written class)
+[DmPath("/obj/item/melee/baton/abductor")]
+public partial class obj_item_melee_baton_abductor
 {
     public float? mode = 0; // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:344
     public float sleep_time = 1200; // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:346

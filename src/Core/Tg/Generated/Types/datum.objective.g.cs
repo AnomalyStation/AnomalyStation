@@ -546,9 +546,9 @@ public partial class datum_objective_contract
     public area dropoff; // tg: code/game/gamemodes/objective.dm:1014
 }
 
-// tg: code/modules/antagonists/abductor/abductor.dm:245
-[DmPath("/datum/objective/experiment"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_experiment : datum_objective
+// tg: code/modules/antagonists/abductor/abductor.dm:245 (the var block of a hand-written class)
+[DmPath("/datum/objective/experiment")]
+public partial class datum_objective_experiment
 {
     // tg: code/modules/antagonists/abductor/abductor.dm:245
     public datum_objective_experiment()
@@ -568,13 +568,13 @@ public partial class datum_objective_abductee : datum_objective
     }
 }
 
-// tg: code/modules/antagonists/abductor/abductee/abductee_objectives.dm:6
-[DmPath("/datum/objective/abductee/random"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_abductee_random : datum_objective_abductee { }
+// tg: code/modules/antagonists/abductor/abductee/abductee_objectives.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/objective/abductee/random")]
+public partial class datum_objective_abductee_random { }
 
-// tg: code/modules/antagonists/abductor/abductee/abductee_objectives.dm:10
-[DmPath("/datum/objective/abductee/steal"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_abductee_steal : datum_objective_abductee
+// tg: code/modules/antagonists/abductor/abductee/abductee_objectives.dm:10 (the var block of a hand-written class)
+[DmPath("/datum/objective/abductee/steal")]
+public partial class datum_objective_abductee_steal
 {
     // tg: code/modules/antagonists/abductor/abductee/abductee_objectives.dm:10
     public datum_objective_abductee_steal()
@@ -583,9 +583,9 @@ public partial class datum_objective_abductee_steal : datum_objective_abductee
     }
 }
 
-// tg: code/modules/antagonists/abductor/abductee/abductee_objectives.dm:17
-[DmPath("/datum/objective/abductee/paint"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_abductee_paint : datum_objective_abductee
+// tg: code/modules/antagonists/abductor/abductee/abductee_objectives.dm:17 (the var block of a hand-written class)
+[DmPath("/datum/objective/abductee/paint")]
+public partial class datum_objective_abductee_paint
 {
     // tg: code/modules/antagonists/abductor/abductee/abductee_objectives.dm:17
     public datum_objective_abductee_paint()
@@ -594,9 +594,9 @@ public partial class datum_objective_abductee_paint : datum_objective_abductee
     }
 }
 
-// tg: code/modules/antagonists/abductor/abductee/abductee_objectives.dm:24
-[DmPath("/datum/objective/abductee/speech"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_abductee_speech : datum_objective_abductee
+// tg: code/modules/antagonists/abductor/abductee/abductee_objectives.dm:24 (the var block of a hand-written class)
+[DmPath("/datum/objective/abductee/speech")]
+public partial class datum_objective_abductee_speech
 {
     // tg: code/modules/antagonists/abductor/abductee/abductee_objectives.dm:24
     public datum_objective_abductee_speech()
@@ -605,9 +605,9 @@ public partial class datum_objective_abductee_speech : datum_objective_abductee
     }
 }
 
-// tg: code/modules/antagonists/abductor/abductee/abductee_objectives.dm:31
-[DmPath("/datum/objective/abductee/capture"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_abductee_capture : datum_objective_abductee
+// tg: code/modules/antagonists/abductor/abductee/abductee_objectives.dm:31 (the var block of a hand-written class)
+[DmPath("/datum/objective/abductee/capture")]
+public partial class datum_objective_abductee_capture
 {
     // tg: code/modules/antagonists/abductor/abductee/abductee_objectives.dm:31
     public datum_objective_abductee_capture()
@@ -616,13 +616,13 @@ public partial class datum_objective_abductee_capture : datum_objective_abductee
     }
 }
 
-// tg: code/modules/antagonists/abductor/abductee/abductee_objectives.dm:44
-[DmPath("/datum/objective/abductee/calling"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_abductee_calling : datum_objective_abductee { }
+// tg: code/modules/antagonists/abductor/abductee/abductee_objectives.dm:44 (the var block of a hand-written class)
+[DmPath("/datum/objective/abductee/calling")]
+public partial class datum_objective_abductee_calling { }
 
-// tg: code/modules/antagonists/abductor/abductee/abductee_objectives.dm:51
-[DmPath("/datum/objective/abductee/forbiddennumber"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_abductee_forbiddennumber : datum_objective_abductee { }
+// tg: code/modules/antagonists/abductor/abductee/abductee_objectives.dm:51 (the var block of a hand-written class)
+[DmPath("/datum/objective/abductee/forbiddennumber")]
+public partial class datum_objective_abductee_forbiddennumber { }
 
 // tg: code/modules/antagonists/blob/blob_antag.dm:88
 [DmPath("/datum/objective/blob_takeover"), DmGeneratedOnly]

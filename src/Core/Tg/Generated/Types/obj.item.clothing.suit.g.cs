@@ -1787,13 +1787,13 @@ public partial class obj_item_clothing_suit_armor_reactive_weather
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:177
-[DmPath("/obj/item/clothing/suit/armor/abductor"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_suit_armor_abductor : obj_item_clothing_suit_armor { }
+// tg: code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:177 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/armor/abductor")]
+public partial class obj_item_clothing_suit_armor_abductor { }
 
-// tg: code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:16
-[DmPath("/obj/item/clothing/suit/armor/abductor/vest"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_suit_armor_abductor_vest : obj_item_clothing_suit_armor_abductor
+// tg: code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:16 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/armor/abductor/vest")]
+public partial class obj_item_clothing_suit_armor_abductor_vest
 {
     public float? mode = 1; // tg: code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:31
     public float stealth_active = 0; // tg: code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:33

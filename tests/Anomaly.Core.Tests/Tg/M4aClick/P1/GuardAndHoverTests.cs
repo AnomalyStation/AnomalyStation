@@ -23,25 +23,25 @@ public class GuardAndHoverTests
     public void TheWalkFindsAnUndeclaredOverrideBelowTheDeclaringClassAndStopsAtADeclaration()
     {
         var room = TgToyRoom.Boot(seed: 421);
-        // tg's abductor baton overrides attack_self (abductor/equipment/gear/abductor_items.dm:420), which no C# class below the baton
-        // declares (the baseball bat was the example until gaps WP1 translated it; the abductors stay paused, D333).
-        Assert.True(room.In(() => InertSeam.HasUndeclaredOverride(Dm.@new<obj_item_melee_baton_abductor>(locate(3, 3, 1)), "attack_self")));
-        Assert.True(room.In(() => InertSeam.HasUndeclaredOverride(Dm.@new<obj_item_melee_baton_abductor_test_p1_plain>(locate(3, 3, 1)), "attack_self")));
+        // tg's loot table maker, a debug item, overrides attack_self (spawners/random/_random.dm:166), which no C# class below it
+        // declares (the baseball bat and the abductor baton were the examples until they were translated).
+        Assert.True(room.In(() => InertSeam.HasUndeclaredOverride(Dm.@new<obj_item_loot_table_maker>(locate(3, 3, 1)), "attack_self")));
+        Assert.True(room.In(() => InertSeam.HasUndeclaredOverride(Dm.@new<obj_item_loot_table_maker_test_p1_plain>(locate(3, 3, 1)), "attack_self")));
         // A subtype that declares it: the C# method that runs is its own, so nothing below it is missing.
-        Assert.False(room.In(() => InertSeam.HasUndeclaredOverride(Dm.@new<obj_item_melee_baton_abductor_test_p1_declares>(locate(3, 3, 1)), "attack_self")));
+        Assert.False(room.In(() => InertSeam.HasUndeclaredOverride(Dm.@new<obj_item_loot_table_maker_test_p1_declares>(locate(3, 3, 1)), "attack_self")));
         // A plain base item: nothing of tg's own is missing for the chain's attack_self; and a name outside the list is false.
         Assert.False(room.In(() => InertSeam.HasUndeclaredOverride(Dm.@new<obj_item_test_p1_stub>(locate(3, 3, 1)), "attack_self")));
-        Assert.False(room.In(() => InertSeam.HasUndeclaredOverride(Dm.@new<obj_item_melee_baton_abductor>(locate(3, 3, 1)), "Initialize")));
+        Assert.False(room.In(() => InertSeam.HasUndeclaredOverride(Dm.@new<obj_item_loot_table_maker>(locate(3, 3, 1)), "Initialize")));
     }
 
     [Fact]
     public void AnInertItemsOwnAttackSelfIsRefusedWithoutItsParentsBehaviour()
     {
         var (room, a, sinks) = P1.Room(422);
-        var baton = P1.Hold<obj_item_melee_baton_abductor>(room, a);
+        var baton = P1.Hold<obj_item_loot_table_maker>(room, a);
         int before = room.In(() => DmWorldState.Of(room.World).DeferredCount);
         P1.Click(room, a, baton, "left=1;button=left");
-        Assert.Contains("inert guard: /obj/item/melee/baton/abductor attack_self", P1.Deferred(room));
+        Assert.Contains("inert guard: /obj/item/loot_table_maker attack_self", P1.Deferred(room));
         // /obj/item/attack_self's own line (interact, and its fingerprint) never ran.
         Assert.DoesNotContain("code/_onclick/other_mobs.dm:137", P1.Deferred(room));
         Assert.Contains(sinks.Lines, l => l.Contains("balloon") && l.EndsWith("not ported yet", StringComparison.Ordinal));
@@ -54,10 +54,10 @@ public class GuardAndHoverTests
     {
         Type table = typeof(datum).Assembly.GetType("Anomaly.Core.Tg.UndeclaredOverrides", throwOnError: true);
         var rows = (FrozenSet<(Type Type, string Proc)>)table.GetField("Rows", BindingFlags.NonPublic | BindingFlags.Static).GetValue(null);
-        // The table shrinks as more of tg is ported (566 rows on 2026-11-25, 498 a day later, 200 with the away missions, 89 with the heretic's paths): this
+        // The table shrinks as more of tg is ported (566 rows on 2026-11-25, 498 a day later, 200 with the away missions, 89 with the heretic's paths, 40 with the blood cult): this
         // only checks that the generator wrote it whole.
-        Assert.True(rows.Count > 50, "the table covers Meta's untranslated item, structure and machine overrides");
-        Assert.Contains((typeof(obj_item_melee_baton_abductor), "attack_self"), (IEnumerable<(Type, string)>)rows);
+        Assert.True(rows.Count > 20, "the table covers Meta's untranslated item, structure and machine overrides");
+        Assert.Contains((typeof(obj_item_loot_table_maker), "attack_self"), (IEnumerable<(Type, string)>)rows);
         const BindingFlags declared = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly;
         foreach (var (type, proc) in rows)
         {
