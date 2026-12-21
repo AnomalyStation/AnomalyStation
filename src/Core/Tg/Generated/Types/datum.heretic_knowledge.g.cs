@@ -793,9 +793,9 @@ public partial class datum_heretic_knowledge_limited_amount_starting_base_cosmic
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/flesh_lore.dm:53
-[DmPath("/datum/heretic_knowledge/limited_amount/starting/base_flesh"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_limited_amount_starting_base_flesh : datum_heretic_knowledge_limited_amount_starting
+// tg: code/modules/antagonists/heretic/knowledge/flesh_lore.dm:53 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/limited_amount/starting/base_flesh")]
+public partial class datum_heretic_knowledge_limited_amount_starting_base_flesh
 {
     // tg: code/modules/antagonists/heretic/knowledge/flesh_lore.dm:53
     public datum_heretic_knowledge_limited_amount_starting_base_flesh()
@@ -925,9 +925,9 @@ public partial class datum_heretic_knowledge_limited_amount_starting_base_void
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/flesh_lore.dm:131
-[DmPath("/datum/heretic_knowledge/limited_amount/flesh_ghoul"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_limited_amount_flesh_ghoul : datum_heretic_knowledge_limited_amount
+// tg: code/modules/antagonists/heretic/knowledge/flesh_lore.dm:131 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/limited_amount/flesh_ghoul")]
+public partial class datum_heretic_knowledge_limited_amount_flesh_ghoul
 {
     // tg: code/modules/antagonists/heretic/knowledge/flesh_lore.dm:131
     public datum_heretic_knowledge_limited_amount_flesh_ghoul()
@@ -1072,9 +1072,9 @@ public partial class datum_heretic_knowledge_blade_upgrade_cosmic : datum_hereti
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/flesh_lore.dm:261
-[DmPath("/datum/heretic_knowledge/blade_upgrade/flesh"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_blade_upgrade_flesh : datum_heretic_knowledge_blade_upgrade
+// tg: code/modules/antagonists/heretic/knowledge/flesh_lore.dm:261 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/blade_upgrade/flesh")]
+public partial class datum_heretic_knowledge_blade_upgrade_flesh
 {
     public Type wound_type = typeof(datum_wound_slash_flesh_severe); // tg: code/modules/antagonists/heretic/knowledge/flesh_lore.dm:268
 
@@ -1411,9 +1411,9 @@ public partial class datum_heretic_knowledge_ultimate_cosmic_final : datum_heret
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/flesh_lore.dm:301
-[DmPath("/datum/heretic_knowledge/ultimate/flesh_final"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_ultimate_flesh_final : datum_heretic_knowledge_ultimate
+// tg: code/modules/antagonists/heretic/knowledge/flesh_lore.dm:301 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/ultimate/flesh_final")]
+public partial class datum_heretic_knowledge_ultimate_flesh_final
 {
     // tg: code/modules/antagonists/heretic/knowledge/flesh_lore.dm:301
     public datum_heretic_knowledge_ultimate_flesh_final()

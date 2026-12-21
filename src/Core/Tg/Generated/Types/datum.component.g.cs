@@ -1893,9 +1893,9 @@ public partial class datum_component_fishing_spot
     }
 }
 
-// tg: code/datums/components/focused_attacker.dm:7
-[DmPath("/datum/component/focused_attacker"), DmGeneratedOnly, DmInert]
-public partial class datum_component_focused_attacker : datum_component
+// tg: code/datums/components/focused_attacker.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/component/focused_attacker")]
+public partial class datum_component_focused_attacker
 {
     public object current_gain; // tg: code/datums/components/focused_attacker.dm:7
     public object gain_per_attack; // tg: code/datums/components/focused_attacker.dm:9

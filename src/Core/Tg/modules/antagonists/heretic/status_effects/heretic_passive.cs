@@ -361,3 +361,120 @@ public partial class datum_status_effect_heretic_passive_rust : datum_status_eff
             await carbon_owner.regenerate_limbs();
     }
 }
+
+// Makes you never get disgust, virus immune and immune to damage from space ants
+// Level 2, organs and raw meat heals you. You also become a voracious glutton who likes all food. No slowdown from being fat
+// Level 3, being fat gives damage resistance
+// tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:359
+public partial class datum_status_effect_heretic_passive_flesh : datum_status_effect_heretic_passive
+{
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:369
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        object dot = await base.on_apply(__extra);
+        owner.add_traits(Dm.list(TRAIT_VIRUSIMMUNE, TRAIT_SPACE_ANT_IMMUNITY), REF(this));
+        RegisterSignal(owner, COMSIG_HERETIC_SUMMONED_MOB, nameof(on_summon));
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:374
+    public override async DmTask<object> tick(object seconds_between_ticks = null)
+    {
+        object dot = await base.tick(seconds_between_ticks);
+        owner.set_disgust(0);
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:378
+    public override void heretic_level_upgrade(datum source = null)
+    {
+        base.heretic_level_upgrade(source);
+        RegisterSignal(owner, COMSIG_LIVING_EAT_FOOD, nameof(on_eat));
+        owner.add_traits(Dm.list(TRAIT_FAT_IGNORE_SLOWDOWN, TRAIT_VORACIOUS, TRAIT_GLUTTON), REF(this));
+        if (owner is not mob_living_carbon_human fat_human)
+            return;
+        fat_human.on_fat(null); // Make sure to update the movespeed modifier in case we gain the trait while already fat
+        var tongue = fat_human.get_organ_slot(ORGAN_SLOT_TONGUE) as obj_item_organ_tongue;
+        tongue.liked_foodtypes = ALL;
+        tongue.disliked_foodtypes = NONE;
+        tongue.toxic_foodtypes = NONE;
+    }
+
+    /// Any time you take a bite of something, if it's meat or gory (probably an organ) you will heal some damage
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:392
+    [SignalHandler]
+    public virtual void on_eat(mob eater = null, atom food = null, object foodtypes = null)
+    {
+        if (Dm.truthy(Dm.bitand(foodtypes, Dm.bitor(MEAT, GORE)))) // All edible organs are gory, but not all of them are meat
+            Waiting.NoSleep(heal_glutton());
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:397
+    public virtual async DmTask heal_glutton()
+    {
+        float healed_amount = Dm.num(await owner.heal_overall_damage(2, 2, updating_health: FALSE));
+        healed_amount += Dm.num(await owner.adjust_oxy_loss(-2, FALSE));
+        healed_amount += Dm.num(await owner.adjust_tox_loss(-2, FALSE, TRUE));
+        owner.adjust_blood_volume(2.5f);
+        if (owner is not mob_living_carbon carbon_eater)
+            return;
+        foreach (obj_item_bodypart wounded_limb in Dm.each<obj_item_bodypart>(carbon_eater.get_bodyparts()))
+        {
+            foreach (datum_wound to_cure in Dm.each<datum_wound>(wounded_limb.wounds))
+            {
+                await to_cure.remove_wound();
+                break;
+            }
+        }
+        if (healed_amount > 0)
+        {
+            await owner.updatehealth();
+            Dm.@new<obj_effect_temp_visual_heal>(get_turf(owner), COLOR_RED);
+        }
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:413
+    public override void heretic_level_final(datum source = null)
+    {
+        base.heretic_level_final(source);
+        if (owner is not mob_living_carbon_human fat_human)
+            return;
+        RegisterSignals(fat_human, Dm.list(SIGNAL_ADDTRAIT(TRAIT_FAT), SIGNAL_REMOVETRAIT(TRAIT_FAT)), nameof(on_fat));
+        on_fat(null);
+    }
+
+    /// Gives/Removes damage resistance when we become/lose fatness
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:422
+    [SignalHandler]
+    public virtual void on_fat(datum source = null)
+    {
+        if (HAS_TRAIT(owner, TRAIT_FAT))
+        {
+            owner.damage_resistance += 25;
+            ADD_TRAIT(owner, TRAIT_BATON_RESISTANCE, REF(this));
+        }
+        else
+        {
+            owner.damage_resistance -= 25;
+            REMOVE_TRAIT(owner, TRAIT_BATON_RESISTANCE, REF(this));
+        }
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:431
+    [SignalHandler]
+    public virtual void on_summon(datum source = null, mob_living summoned = null)
+    {
+        recharge_spells();
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:435
+    public override async DmTask<object> on_remove()
+    {
+        object dot = await base.on_remove();
+        owner.remove_traits(Dm.list(TRAIT_VIRUSIMMUNE, TRAIT_SPACE_ANT_IMMUNITY, TRAIT_FAT_IGNORE_SLOWDOWN, TRAIT_VORACIOUS, TRAIT_GLUTTON, TRAIT_BATON_RESISTANCE), REF(this));
+        UnregisterSignal(owner, Dm.list(COMSIG_LIVING_EAT_FOOD, SIGNAL_ADDTRAIT(TRAIT_FAT), SIGNAL_REMOVETRAIT(TRAIT_FAT), COMSIG_HERETIC_SUMMONED_MOB));
+        if (HAS_TRAIT(owner, TRAIT_FAT))
+            owner.damage_resistance -= 25;
+        return dot;
+    }
+}

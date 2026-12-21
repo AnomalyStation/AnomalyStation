@@ -94,8 +94,8 @@ public sealed class HereticRoundstartGameplayTests
         Assert.NotNull(heretic);
         Assert.Null(In(() => w.MobOf(bob).mind.has_antag_datum(typeof(datum_antagonist_heretic))));
         Assert.NotNull(Window(windows, alice, "AntagInfoHeretic"));
-        // ash and void are the open paths: the starting knowledge offers both blades' paths, no other
+        // the paths that are ported are open: the starting knowledge offers their blades, no other
         Assert.True(In(() => heretic_path_is_ported(typeof(datum_heretic_knowledge_tree_column_void))));
-        Assert.False(In(() => heretic_path_is_ported(typeof(datum_heretic_knowledge_tree_column_rust))));
+        Assert.False(In(() => heretic_path_is_ported(typeof(datum_heretic_knowledge_tree_column_blade))));
     }
 }

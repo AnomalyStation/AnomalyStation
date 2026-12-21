@@ -4671,9 +4671,9 @@ public partial class datum_action_cooldown_spell_pointed_blind_eldritch : datum_
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/manse_link.dm:2
-[DmPath("/datum/action/cooldown/spell/pointed/manse_link"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_pointed_manse_link : datum_action_cooldown_spell_pointed
+// tg: code/modules/antagonists/heretic/magic/manse_link.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/pointed/manse_link")]
+public partial class datum_action_cooldown_spell_pointed_manse_link
 {
     public float link_time = 60; // tg: code/modules/antagonists/heretic/magic/manse_link.dm:22
 
@@ -5646,9 +5646,9 @@ public partial class datum_action_cooldown_spell_touch_lay_on_hands
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/flesh_surgery.dm:2
-[DmPath("/datum/action/cooldown/spell/touch/flesh_surgery"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_touch_flesh_surgery : datum_action_cooldown_spell_touch
+// tg: code/modules/antagonists/heretic/magic/flesh_surgery.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/touch/flesh_surgery")]
+public partial class datum_action_cooldown_spell_touch_flesh_surgery
 {
     public float organ_percent_healing = 0.5f; // tg: code/modules/antagonists/heretic/magic/flesh_surgery.dm:23
     public float monster_brute_healing = 10; // tg: code/modules/antagonists/heretic/magic/flesh_surgery.dm:25
@@ -6403,9 +6403,9 @@ public partial class datum_action_cooldown_spell_shapeshift_eldritch_ascension :
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/flesh_ascension.dm:2
-[DmPath("/datum/action/cooldown/spell/shapeshift/shed_human_form"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_shapeshift_shed_human_form : datum_action_cooldown_spell_shapeshift
+// tg: code/modules/antagonists/heretic/magic/flesh_ascension.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/shapeshift/shed_human_form")]
+public partial class datum_action_cooldown_spell_shapeshift_shed_human_form
 {
     public float segment_length = 10; // tg: code/modules/antagonists/heretic/magic/flesh_ascension.dm:20
     public float scare_radius = 9; // tg: code/modules/antagonists/heretic/magic/flesh_ascension.dm:22

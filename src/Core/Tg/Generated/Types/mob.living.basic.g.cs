@@ -8364,9 +8364,9 @@ public partial class mob_living_basic_heretic_summon_fire_shark_wild : mob_livin
     }
 }
 
-// tg: code/modules/mob/living/basic/heretic/flesh_stalker.dm:3
-[DmPath("/mob/living/basic/heretic_summon/stalker"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_heretic_summon_stalker : mob_living_basic_heretic_summon
+// tg: code/modules/mob/living/basic/heretic/flesh_stalker.dm:3 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/heretic_summon/stalker")]
+public partial class mob_living_basic_heretic_summon_stalker
 {
     // tg: code/modules/mob/living/basic/heretic/flesh_stalker.dm:3
     public mob_living_basic_heretic_summon_stalker()
@@ -8385,11 +8385,11 @@ public partial class mob_living_basic_heretic_summon_stalker : mob_living_basic_
     }
 }
 
-// tg: code/modules/mob/living/basic/heretic/flesh_worm.dm:7
-[DmPath("/mob/living/basic/heretic_summon/armsy"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_heretic_summon_armsy : mob_living_basic_heretic_summon
+// tg: code/modules/mob/living/basic/heretic/flesh_worm.dm:7 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/heretic_summon/armsy")]
+public partial class mob_living_basic_heretic_summon_armsy
 {
-    public Type back; // tg: code/modules/mob/living/basic/heretic/flesh_worm.dm:25
+    public mob_living_basic_heretic_summon_armsy back; // tg: code/modules/mob/living/basic/heretic/flesh_worm.dm:25
     public float stacks_to_grow = 5; // tg: code/modules/mob/living/basic/heretic/flesh_worm.dm:27
     public float current_stacks = 0; // tg: code/modules/mob/living/basic/heretic/flesh_worm.dm:29
 
@@ -8454,9 +8454,9 @@ public partial class mob_living_basic_heretic_summon_maid_in_the_mirror : mob_li
     }
 }
 
-// tg: code/modules/mob/living/basic/heretic/raw_prophet.dm:7
-[DmPath("/mob/living/basic/heretic_summon/raw_prophet"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_heretic_summon_raw_prophet : mob_living_basic_heretic_summon
+// tg: code/modules/mob/living/basic/heretic/raw_prophet.dm:7 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/heretic_summon/raw_prophet")]
+public partial class mob_living_basic_heretic_summon_raw_prophet
 {
     // tg: code/modules/mob/living/basic/heretic/raw_prophet.dm:7
     public mob_living_basic_heretic_summon_raw_prophet()
@@ -8477,7 +8477,7 @@ public partial class mob_living_basic_heretic_summon_raw_prophet : mob_living_ba
 }
 
 // tg: code/modules/mob/living/basic/heretic/raw_prophet.dm:74
-[DmPath("/mob/living/basic/heretic_summon/raw_prophet/ascended"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/heretic_summon/raw_prophet/ascended"), DmGeneratedOnly]
 public partial class mob_living_basic_heretic_summon_raw_prophet_ascended : mob_living_basic_heretic_summon_raw_prophet
 {
     // tg: code/modules/mob/living/basic/heretic/raw_prophet.dm:74
@@ -8488,9 +8488,9 @@ public partial class mob_living_basic_heretic_summon_raw_prophet_ascended : mob_
     }
 }
 
-// tg: code/modules/mob/living/basic/heretic/raw_prophet.dm:79
-[DmPath("/mob/living/basic/heretic_summon/raw_prophet/ruins"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_heretic_summon_raw_prophet_ruins : mob_living_basic_heretic_summon_raw_prophet
+// tg: code/modules/mob/living/basic/heretic/raw_prophet.dm:79 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/heretic_summon/raw_prophet/ruins")]
+public partial class mob_living_basic_heretic_summon_raw_prophet_ruins
 {
     // tg: code/modules/mob/living/basic/heretic/raw_prophet.dm:79
     public mob_living_basic_heretic_summon_raw_prophet_ruins()

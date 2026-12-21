@@ -608,3 +608,52 @@ public partial class obj_item_clothing_suit_hooded_cultrobes_void : obj_item_clo
         }
     }
 }
+
+// Flesh
+// Emits a healing aura that affects any heretic summons (excluding the heretic himself)
+// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:426
+public partial class obj_item_clothing_suit_hooded_cultrobes_eldritch_flesh : obj_item_clothing_suit_hooded_cultrobes_eldritch
+{
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:437
+    public override void on_robes_gained(mob_living user = null)
+    {
+        Waiting.NoSleep(gain_healing_aura(user));
+    }
+
+    // The body of on_robes_gained: AddComponent is async
+    private async DmTask gain_healing_aura(mob_living user)
+    {
+        healing_aura = await user.AddComponent(
+            typeof(datum_component_aura_healing),
+            Dm.named("range", 15),
+            Dm.named("brute_heal", 3),
+            Dm.named("burn_heal", 3),
+            Dm.named("blood_heal", 3),
+            Dm.named("suffocation_heal", 3),
+            Dm.named("stamina_heal", 15),
+            Dm.named("simple_heal", 3),
+            Dm.named("requires_visibility", FALSE),
+            Dm.named("limit_to_trait", TRAIT_HERETIC_SUMMON),
+            Dm.named("healing_color", COLOR_RED),
+            Dm.named("self_heal", FALSE)) as datum_component;
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:453
+    public override void on_robes_lost(mob_living user = null)
+    {
+        QDEL_NULL(ref healing_aura);
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:456
+    public override void robes_side_effect(mob_living user = null)
+    {
+        if (user is not mob_living_carbon victim)
+            return;
+        int iteration = 0;
+        foreach (obj_item_bodypart limb in Dm.each<obj_item_bodypart>(victim.get_bodyparts()))
+        {
+            iteration++;
+            _addtimer(Dm.@new<datum_callback>(limb, nameof(obj_item_bodypart.force_wound_upwards), typeof(datum_wound_slash_flesh_critical)), 1 * SECONDS * iteration, file: "code/modules/antagonists/heretic/items/heretic_armor.dm", line: 463);
+        }
+    }
+}

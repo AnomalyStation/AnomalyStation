@@ -410,6 +410,13 @@ These are images only the patient sees (tg's client images, `override` on an inv
   walker, a hulking rust-eaten humanoid that leaves rust in its wake (`icons/mob/nonhuman-player/eldritch_mobs.dmi` `rust_walker_s`);
   the rust overlay drawn on walls and floors (`icons/effects/rust_overlay.dmi`). Meanwhile tg's sprites as upright camera-facing
   pictures (D460).
+- **The heretic's Path of Flesh** (A17, `items/heretic_blades.dm`, `items/heretic_armor.dm`, `mob/living/basic/heretic/flesh_worm.dm`,
+  `raw_prophet.dm`, `flesh_stalker.dm`): the bloody blade, a red-stained crescent blade (`icons/obj/weapons/khopesh.dmi` `flesh_blade`);
+  the writhing embrace, a hooded robe of stitched hide (`icons/obj/clothing/suits/armor.dmi` `flesh_armor`); Armsy, a long worm of
+  malformed limbs, a head and a segment model that bends along the path of the chain (`icons/mob/nonhuman-player/eldritch_mobs.dmi`
+  `armsy_*`); the raw prophet, a rolling knot of severed arms around one swollen eye (`raw_prophet`); the flesh stalker, a hunched
+  patchwork body whose look changes (`stalker`); the touch of Knit Flesh, a red-glowing hand (`icons/obj/weapons/hand.dmi`). Meanwhile
+  tg's sprites as upright camera-facing pictures (D460), Armsy's segments each drawn from the sheet.
 - **Drone camogear** (`chameleon/generic_chameleon_clothing.dm:159`, `:250`): the snowflake drone's holographic hat and mask; each
   takes the look of a chosen hat or mask, so it needs those models with a hologram shader on the drone's head. Meanwhile tg's sprites.
 

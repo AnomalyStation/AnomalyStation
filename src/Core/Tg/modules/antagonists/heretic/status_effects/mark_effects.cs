@@ -130,3 +130,21 @@ public partial class datum_status_effect_eldritch_rust : datum_status_effect_eld
         await base.on_effect();
     }
 }
+
+// MARK OF FLESH
+// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:61
+public partial class datum_status_effect_eldritch_flesh : datum_status_effect_eldritch
+{
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:64
+    public override async DmTask on_effect()
+    {
+        if (ishuman(owner))
+        {
+            var human_owner = (mob_living_carbon_human)owner;
+            var bodypart = pick(human_owner.get_bodyparts()) as obj_item_bodypart;
+            await human_owner.cause_wound_of_type_and_severity(WOUND_SLASH, bodypart, WOUND_SEVERITY_SEVERE);
+        }
+
+        await base.on_effect();
+    }
+}

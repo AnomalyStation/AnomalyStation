@@ -5249,11 +5249,22 @@ field (`proximity_monitor/fields/void_storm.dm`), the heretic alternate appearan
 `ported_heretic_paths` and the "Roundstart Heretics" ruleset is live. tg kept: the void blade's ranged jump lands the heretic behind the
 target even through a wall or a window, as the blade only checks the mark; the Hollow Weave's `on_robes_lost` has an extra argument in tg
 that nothing passes, and the void cloak's `make_invisible` removes the low pressure trait twice.
+Part d2 translated the Path of Flesh: `knowledge/flesh_lore.dm` whole (Principle of Hunger and its grasp ghoul with the ghoul limit,
+the Imperfect Ritual's voiceless dead, Knit Flesh, the flesh armour, the bloody blade upgrade, Raw Ritual, Lonely and Priest's rituals
+and the flesh ascension that triples the ghoul limits), `magic/flesh_surgery.dm` (Knit Flesh: hold, mend and swap organs, mend a
+summon or minion) and `magic/flesh_ascension.dm` (Shed Form: the nearby mortals are frightened, the caster becomes Armsy and turns
+back with the length the worm had grown to), `magic/manse_link.dm` and `magic/expand_sight.dm`, the flesh mark and passive, the
+bloody blade and the writhing embrace robes, the summons (`basic/heretic/flesh_worm.dm`: Armsy, each segment a mob that follows the
+head and dies with it; `raw_prophet.dm` with its ascended and ruins variants; `flesh_stalker.dm`) with the wheel element and the
+focused attacker component. The flesh column is in `ported_heretic_paths` (DV1455: ash, void, rust and flesh). tg kept: Knit Flesh's
+organ swap tests `organ_flags & ORGAN_VITAL|ORGAN_UNREMOVABLE`, which is always true, so no organ can be swapped (DV1461 makes it the
+vital or unremovable organ that is refused); a body transfer (the ascension's worm) logs tg's "overridden" stack trace for each spell
+knowledge and starting knowledge that gains again on the same action or body.
 Left:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `knowledge/` path lore but the ash, void and rust paths', `magic/` but the grasp, the shadow cloak, Wave of Desperation, Space Phase and the ash, void and rust paths', `status_effects/` but the dreams, the ghoul, the crucible's brews, the last resort, the forced combat, the corrosion curse, the paintings' effects, the ash, void and rust marks and the base, ash, void and rust passives (the other paths' marks and passives), `structures/` but the crucible, the carving knife and the void conduit, `items/heretic_armor.dm:215-1064` and `:1253-` (the other paths' robes), `items/heretic_blades.dm:100-` (the other paths' blades), `basic/heretic/` but the ash spirit and the rust walker (the other summons) | the other paths, their spells, marks, passives, blades and summons (their types stay inert; DV1455 keeps the paths out of the tree) | a heretic | antagonists.md A17 c3-f | (not translated) |
+| `knowledge/` path lore but the ash, void, rust and flesh paths', `magic/` but the grasp, the shadow cloak, Wave of Desperation, Space Phase and the ash, void, rust and flesh paths', `status_effects/` but the dreams, the ghoul, the crucible's brews, the last resort, the forced combat, the corrosion curse, the paintings' effects, the ash, void, rust and flesh marks and the base, ash, void, rust and flesh passives (the other paths' marks and passives), `structures/` but the crucible, the carving knife and the void conduit, `items/heretic_armor.dm:215-1064` and `:1253-` (the other paths' robes), `items/heretic_blades.dm:100-` (the other paths' blades), `basic/heretic/` but the ash spirit, the rust walker, Armsy, the raw prophet and the flesh stalker (the other summons) | the other paths, their spells, marks, passives, blades and summons (their types stay inert; DV1455 keeps the paths out of the tree) | a heretic | antagonists.md A17 c3-f | (not translated) |
 | `structures/cult_structures.dm:101` (`item_dispenser` `rust_heretic_act`) | the cult's item dispenser has no rust reaction, the other structure types answer the rust element | a rust heretic's rusting touch on the dispenser | antagonists.md A18 (the cult) | (not translated) |
 | `antagonists/cult/harvester.dm:182`, `:220` | the harvester's `wall_walker` rust reactions (the harvester is the cult's) | a rust heretic near a harvester | antagonists.md A18 (the cult) | (not translated) |
 | `items/heretic_necks.dm:37-131`, `:171-330` | the crimson medallion (flesh) and the moon amulet (moon) | a heretic of that path | antagonists.md A17 c-f | (not translated) |

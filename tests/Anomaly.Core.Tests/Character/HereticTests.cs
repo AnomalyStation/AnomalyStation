@@ -120,14 +120,14 @@ public class HereticTests
     }
 
     [Fact]
-    public void TheInfoWindowShowsTheStartingKnowledgeDoneAndOnlyTheAshVoidAndRustPathsOpen()
+    public void TheInfoWindowShowsTheStartingKnowledgeDoneAndOnlyThePortedPathsOpen()
     {
         var (r, _, bob, _) = Room(19531);
         datum_antagonist_heretic heretic = MakeHeretic(r, bob);
         var data = r.In(() => Waiting.NoSleep(heretic.ui_data(bob)) as DmList);
 
         Assert.Equal(1f, r.In(() => Dm.num(data["charges"])));
-        Assert.Equal(3, r.In(() => (data["paths"] as DmList).len)); // DV1455: only the ported paths are offered
+        Assert.Equal(4, r.In(() => (data["paths"] as DmList).len)); // DV1455: only the ported paths are offered
         var tiers = r.In(() => data["knowledge_tiers"] as DmList);
         var nodes = r.In(() => Dm.each<DmList>((tiers[1] as DmList)["nodes"] as DmList).ToList());
         Assert.Equal(4, nodes.Count);
@@ -137,7 +137,7 @@ public class HereticTests
         var heartNode = nodes.Single(node => r.In(() => Dm.str(node["name"])) == "The Living Heart");
         Assert.Equal("living_heart", r.In(() => Dm.str((heartNode["icon_params"] as DmList)["state"])));
         Assert.Contains("tied to your heart", r.In(() => Dm.str(heartNode["desc"])));
-        Assert.Equal(3, r.In(() => (heretic.get_researchable_knowledge() as DmList).len));
+        Assert.Equal(4, r.In(() => (heretic.get_researchable_knowledge() as DmList).len));
         r.AssertNoRuntimes();
     }
 

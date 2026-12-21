@@ -318,9 +318,9 @@ public partial class obj_item_clothing_suit_hooded_cultrobes_eldritch_cosmic : o
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:427
-[DmPath("/obj/item/clothing/suit/hooded/cultrobes/eldritch/flesh"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_suit_hooded_cultrobes_eldritch_flesh : obj_item_clothing_suit_hooded_cultrobes_eldritch
+// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:427 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/hooded/cultrobes/eldritch/flesh")]
+public partial class obj_item_clothing_suit_hooded_cultrobes_eldritch_flesh
 {
     public datum_component healing_aura; // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:435
 

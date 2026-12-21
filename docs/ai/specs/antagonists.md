@@ -83,7 +83,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A14 | Nightmare, paradox clone, slaughter and laughter demons, the wizard's last rows | 2 | 10 | 1.5 d | done (two parts: the nightmare and the paradox clone; the demons and the wizard's last rows) |
 | A15 | Revenant | 1 | 6 | 1.5 d | done (branch a15, 3 parts) |
 | A16 | Spies | 1 | 3 | 1.5 d | done |
-| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core; b1 done: the sacrifice; b2 done: tier one and tier two side knowledge with the curses; b3 done (part 1: the rune carver, the armour, the Mask of Madness, the forced combat; part 2: the Shattered Ritual and the ghoul, the Mansus backdoor; part 3: tier four, Space Phase, the Crimson Cleaver, the Lionhunter's Rifle); c1 done: the Path of Ash; c2 done: the Path of Void and the roundstart ruleset live; d1 done: the Path of Rust) |
+| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core; b1 done: the sacrifice; b2 done: tier one and tier two side knowledge with the curses; b3 done (part 1: the rune carver, the armour, the Mask of Madness, the forced combat; part 2: the Shattered Ritual and the ghoul, the Mansus backdoor; part 3: tier four, Space Phase, the Crimson Cleaver, the Lionhunter's Rifle); c1 done: the Path of Ash; c2 done: the Path of Void and the roundstart ruleset live; d1 done: the Path of Rust; d2 done: the Path of Flesh) |
 | A18 | Blood cult | 3 (a-c) | 30 | 5 d | planned |
 | A19 | Abductors | 2 (a-b) | 11 | 3 d | planned |
 | A20 | The blob's finish (blob.md B4-B7) | 4 (a-d) | 11 | 6 d | planned |
@@ -521,6 +521,19 @@ floor turns into plating that is rusted in the same call, as tg does. The rust c
 void and rust). Left (not-translated section 399): the cult's item dispenser and harvester rust reactions, which wait for A18.
 Tests: HereticRustPathTests 8 (seeds 19630-19637), Meta HereticGameplayTests 1 more (Aggressive Spread through a client's action
 button, seed 19638), HereticTests moved to three open paths. Next: d2 (the flesh path).
+
+**A17 d2** (the heretic's Path of Flesh). `knowledge/flesh_lore.dm` whole (Principle of Hunger: the grasp makes a ghoul of a dead player
+up to its limit; the Imperfect Ritual's voiceless dead; Knit Flesh; the flesh armour; the bloody blade upgrade; Raw Ritual; the Lonely
+and Priest's rituals; the ascension that triples the ghoul limits and grants Shed Form), `magic/flesh_surgery.dm` (Knit Flesh: hold,
+mend and swap organs, mend a summon or a minion), `magic/flesh_ascension.dm` (Shed Form: mortals in sight are scared, the caster
+becomes Armsy, and turns back with the length the worm grew to), `magic/manse_link.dm` and `magic/expand_sight.dm`, the flesh mark
+and passive, the bloody blade, the writhing embrace robes, the summons (`basic/heretic/flesh_worm.dm`: Armsy, a chain of mobs each
+following the one in front and dying with the head, eating arms to heal and grow; `raw_prophet.dm` with its ascended and ruins
+variants; `flesh_stalker.dm`) and the wheel element and focused attacker component they use. Their sprites are tg's own, drawn per
+segment. The flesh column is in `ported_heretic_paths` (DV1455, now ash, void, rust and flesh). tg's `organ_flags &
+ORGAN_VITAL|ORGAN_UNREMOVABLE` precedence bug, which refuses every organ swap, is fixed to the intent (DV1461). Converter: Armsy's
+`back` link is held as the segment behind it, not as a typepath. Tests: HereticFleshPathTests 10 (seeds 19640-19649), Meta
+HereticGameplayTests 1 more (Knit Flesh through a client's action button, seed 19649). Next: e (the blade and cosmic paths).
 
 **A23 a** (the space pirates). The antagonist and its team (`pirate.dm`: piratespeak, the crew's loot objective counted at the
 cargo hold pad of the pirates' ship, the round-end report), the nine gangs (`pirate_gangs.dm`: the light pool of rogues,

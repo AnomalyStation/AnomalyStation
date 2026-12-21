@@ -1029,9 +1029,9 @@ public partial class datum_action_innate_cult_create_rune_revive : datum_action_
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/expand_sight.dm:3
-[DmPath("/datum/action/innate/expand_sight"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_expand_sight : datum_action_innate
+// tg: code/modules/antagonists/heretic/magic/expand_sight.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/expand_sight")]
+public partial class datum_action_innate_expand_sight
 {
     public float boost_to = 5; // tg: code/modules/antagonists/heretic/magic/expand_sight.dm:10
     public float last_toggle = 0; // tg: code/modules/antagonists/heretic/magic/expand_sight.dm:12

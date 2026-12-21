@@ -24,7 +24,8 @@ namespace Anomaly.Server.Tests.Integration;
 /// the Mansus the ritual loads, which takes the heretic and refuses a stunned crewman. A heretic's click on a crewman with the
 /// Crimson Cleaver cuts him and heals the heretic with his life. A heretic of the Path of Ash presses the button of Volcano Blast and
 /// sets the crewman beside him ablaze, then the button of Ashen Passage, which takes him out of the world and back. A heretic of the Path of Rust presses the button of
-/// Aggressive Spread and the floor around him rusts.
+/// Aggressive Spread and the floor around him rusts. A heretic of the Path of Flesh presses the button of Knit Flesh and takes its
+/// touch in his hand.
 /// </summary>
 public class HereticGameplayTests
 {
@@ -611,6 +612,40 @@ public class HereticGameplayTests
         Assert.True(her.Session.Click(new ClickTarget(TargetKind.Screen, button, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None));
         w.Run(2 * Second);
         Assert.True(In(w, () => Dm.each<turf>(RANGE_TURFS(3, get_turf(heretic))).Any(t => HAS_TRAIT(t, TRAIT_RUSTY) || t is turf_open_floor_plating)));
+
+        Assert.Empty(runtimes);
+    }
+
+    [MetaServerFact]
+    public void On_MetaStation_a_flesh_heretic_presses_Knit_Flesh_and_holds_its_touch()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19649, TimeoutSteps = 60000 },
+            MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
+        RealHeadlessWorld.Player her = w.Join("Heretic");
+        var heretic = (mob_living_carbon_human)w.MobOf(her);
+        w.Run(4 * Second);
+        var runtimes = new List<Exception>();
+        Action<Exception> previous = w.World.RuntimeErrorSink;
+        w.World.RuntimeErrorSink = e => { runtimes.Add(e); previous?.Invoke(e); };
+
+        Do(w, () => Waiting.NoSleep(heretic.mind.add_antag_datum(typeof(datum_antagonist_heretic))));
+        w.Run(2 * Second);
+        var surgery = In(w, () =>
+        {
+            var antag = GET_HERETIC(heretic);
+            Waiting.NoSleep(antag.gain_knowledge(typeof(datum_heretic_knowledge_limited_amount_starting_base_flesh), HERETIC_KNOWLEDGE_START));
+            Waiting.NoSleep(antag.gain_knowledge(typeof(datum_heretic_knowledge_spell_flesh_surgery)));
+            return Dm.locate<datum_action_cooldown_spell_touch_flesh_surgery>(heretic.actions);
+        });
+        w.Run(Second);
+        Assert.NotNull(surgery);
+        Assert.Null(In(w, () => surgery.attached_hand));
+
+        long button = In(w, () => ((atom_movable_screen_movable_action_button)surgery.viewers[heretic.hud_used]).dm_id);
+        Assert.True(her.Session.Click(new ClickTarget(TargetKind.Screen, button, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None));
+        w.Run(2 * Second);
+        Assert.NotNull(In(w, () => surgery.attached_hand));
+        Assert.True(In(w, () => Dm.@in(surgery.attached_hand, heretic.held_items)));
 
         Assert.Empty(runtimes);
     }

@@ -4479,9 +4479,9 @@ public partial class datum_status_effect_heretic_passive_cosmic : datum_status_e
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:360
-[DmPath("/datum/status_effect/heretic_passive/flesh"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_heretic_passive_flesh : datum_status_effect_heretic_passive
+// tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:360 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/heretic_passive/flesh")]
+public partial class datum_status_effect_heretic_passive_flesh
 {
     // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:360
     public datum_status_effect_heretic_passive_flesh()
@@ -4610,9 +4610,9 @@ public partial class datum_status_effect_eldritch : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:62
-[DmPath("/datum/status_effect/eldritch/flesh"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_eldritch_flesh : datum_status_effect_eldritch
+// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:62 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/eldritch/flesh")]
+public partial class datum_status_effect_eldritch_flesh
 {
     // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:62
     public datum_status_effect_eldritch_flesh()

@@ -121,3 +121,25 @@ public partial class obj_item_melee_sickly_blade : obj_item_melee
         return ITEM_INTERACT_BLOCKING;
     }
 }
+
+// Path of Flesh's blade
+// tg: code/modules/antagonists/heretic/items/heretic_blades.dm:124
+public partial class obj_item_melee_sickly_blade_flesh : obj_item_melee_sickly_blade
+{
+    // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:132
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+
+        Waiting.NoSleep(AddComponent(
+            typeof(datum_component_blood_walk),
+            Dm.named("blood_type", typeof(obj_effect_decal_cleanable_blood)),
+            Dm.named("blood_spawn_chance", 66.6f),
+            Dm.named("max_blood", INFINITY)));
+
+        Waiting.NoSleep(AddComponent(
+            typeof(datum_component_bloody_spreader),
+            Dm.named("blood_dna", Dm.list(Dm.kv("Alien DNA", get_blood_type(typeof(datum_blood_type_xeno)))))));
+        return dot;
+    }
+}

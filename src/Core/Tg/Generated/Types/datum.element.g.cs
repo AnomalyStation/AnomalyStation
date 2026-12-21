@@ -2626,9 +2626,9 @@ public partial class datum_element_weather_listener
 [DmPath("/datum/element/web_walker")]
 public partial class datum_element_web_walker { }
 
-// tg: code/datums/elements/wheel.dm:4
-[DmPath("/datum/element/wheel"), DmGeneratedOnly, DmInert]
-public partial class datum_element_wheel : datum_element { }
+// tg: code/datums/elements/wheel.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/element/wheel")]
+public partial class datum_element_wheel { }
 
 // tg: code/datums/elements/window_smash.dm:8
 [DmPath("/datum/element/window_smashing"), DmGeneratedOnly, DmInert]

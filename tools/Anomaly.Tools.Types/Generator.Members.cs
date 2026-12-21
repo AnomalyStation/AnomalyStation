@@ -243,6 +243,8 @@ internal sealed partial class Generator
         // The mob chain's back link is the mob behind it (mob_chain.dm:15) and the blob zombie's corpse is the human inside it
         // (blob_zombie.dm:28); the names are typepaths elsewhere in tg (an outfit's back, a mob spawner's corpse).
         "/datum/component/mob_chain:back",
+        // Armsy's back link is the segment behind it (flesh_worm.dm:25); the name is a typepath elsewhere in tg (an outfit's back).
+        "/mob/living/basic/heretic_summon/armsy:back",
         "/mob/living/basic/blob_minion/zombie:corpse",
     };
 

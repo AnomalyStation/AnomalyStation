@@ -45,6 +45,7 @@ public static partial class GlobalProcs
         typeof(datum_heretic_knowledge_tree_column_ash),
         typeof(datum_heretic_knowledge_tree_column_void),
         typeof(datum_heretic_knowledge_tree_column_rust),
+        typeof(datum_heretic_knowledge_tree_column_flesh),
     }.ToFrozenSet();
 
     /// TRUE when the heretic path column is offered to heretics (DV1455).
