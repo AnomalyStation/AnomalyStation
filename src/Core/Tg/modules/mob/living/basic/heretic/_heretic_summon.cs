@@ -9,10 +9,16 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// SKELETON: holds the [DmPath] of a type that a translated GLOB list names (rules 2.3: the earliest .dme file that declares it), written by the W4.0 contracts; only the type is declared, and the file is translated with its module.
-
 // tg: code/modules/mob/living/basic/heretic/_heretic_summon.dm:1
 [DmPath("/mob/living/basic/heretic_summon")]
 public partial class mob_living_basic_heretic_summon : mob_living_basic
 {
+    // tg: code/modules/mob/living/basic/heretic/_heretic_summon.dm:38
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep(AddElement(typeof(datum_element_death_drops), typeof(obj_effect_gibspawner_generic)));
+        ADD_TRAIT(this, TRAIT_HERETIC_SUMMON, INNATE_TRAIT);
+        return dot;
+    }
 }

@@ -604,9 +604,9 @@ public partial class obj_effect_ebeam_reacting
     public float react_on_init = 0; // tg: code/datums/beam.dm:470
 }
 
-// tg: code/modules/antagonists/heretic/magic/fire_blast.dm:186
-[DmPath("/obj/effect/ebeam/reacting/fire"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_ebeam_reacting_fire : obj_effect_ebeam_reacting
+// tg: code/modules/antagonists/heretic/magic/fire_blast.dm:186 (the var block of a hand-written class)
+[DmPath("/obj/effect/ebeam/reacting/fire")]
+public partial class obj_effect_ebeam_reacting_fire
 {
     // tg: code/modules/antagonists/heretic/magic/fire_blast.dm:186
     public obj_effect_ebeam_reacting_fire()

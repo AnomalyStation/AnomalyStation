@@ -437,9 +437,9 @@ public partial class datum_action_item_action_stickmen : datum_action_item_actio
 [DmPath("/datum/action/item_action/toggle")]
 public partial class datum_action_item_action_toggle { }
 
-// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:158
-[DmPath("/datum/action/item_action/toggle/flames"), DmGeneratedOnly, DmInert]
-public partial class datum_action_item_action_toggle_flames : datum_action_item_action_toggle
+// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:158 (the var block of a hand-written class)
+[DmPath("/datum/action/item_action/toggle/flames")]
+public partial class datum_action_item_action_toggle_flames
 {
     // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:158
     public datum_action_item_action_toggle_flames()

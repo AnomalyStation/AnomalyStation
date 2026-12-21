@@ -42,6 +42,7 @@ public static partial class GlobalProcs
     // land would hand out inert spells and items. DEVIATION(DV1455), until every path is in.
     private static readonly FrozenSet<Type> ported_heretic_paths = new HashSet<Type>
     {
+        typeof(datum_heretic_knowledge_tree_column_ash),
     }.ToFrozenSet();
 
     /// TRUE when the heretic path column is offered to heretics (DV1455).
@@ -318,7 +319,7 @@ public static partial class GlobalProcs
                 else
                 {
                     // rng kinda not correct but like, whatever
-                    int chosen_tier = (int)min(text2num(pick_weight(probabilities)), elligible_knowledge.len);
+                    int chosen_tier = (int)Dm.num(min(text2num(pick_weight(probabilities)), elligible_knowledge.len));
                     var picked_tier = elligible_knowledge[chosen_tier] as DmList;
                     selected_knowledge = pick_n_take(picked_tier) as Type;
 

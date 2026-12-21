@@ -3900,9 +3900,9 @@ public partial class datum_status_effect_heretic_curse
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/ash_ascension.dm:35
-[DmPath("/datum/status_effect/fire_ring"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_fire_ring : datum_status_effect
+// tg: code/modules/antagonists/heretic/magic/ash_ascension.dm:35 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/fire_ring")]
+public partial class datum_status_effect_fire_ring
 {
     public float ring_radius = 1; // tg: code/modules/antagonists/heretic/magic/ash_ascension.dm:40
 
@@ -3916,9 +3916,9 @@ public partial class datum_status_effect_fire_ring : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/fire_blast.dm:157
-[DmPath("/datum/status_effect/fire_blasted"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_fire_blasted : datum_status_effect
+// tg: code/modules/antagonists/heretic/magic/fire_blast.dm:157 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/fire_blasted")]
+public partial class datum_status_effect_fire_blasted
 {
     public float tick_damage = 1; // tg: code/modules/antagonists/heretic/magic/fire_blast.dm:162
     public float animate_duration = 7.5f; // tg: code/modules/antagonists/heretic/magic/fire_blast.dm:164
@@ -4384,9 +4384,9 @@ public partial class datum_status_effect_ghoul
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:6
-[DmPath("/datum/status_effect/heretic_passive"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_heretic_passive : datum_status_effect
+// tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/heretic_passive")]
+public partial class datum_status_effect_heretic_passive
 {
     public datum_antagonist_heretic heretic_datum; // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:12
     public float passive_level = 1; // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:14
@@ -4412,9 +4412,9 @@ public partial class datum_status_effect_heretic_passive : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:87
-[DmPath("/datum/status_effect/heretic_passive/ash"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_heretic_passive_ash : datum_status_effect_heretic_passive
+// tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:87 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/heretic_passive/ash")]
+public partial class datum_status_effect_heretic_passive_ash
 {
     public float seconds_of_fire = 0; // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:95
 
@@ -4621,9 +4621,9 @@ public partial class datum_status_effect_eldritch_flesh : datum_status_effect_el
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:75
-[DmPath("/datum/status_effect/eldritch/ash"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_eldritch_ash : datum_status_effect_eldritch
+// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:75 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/eldritch/ash")]
+public partial class datum_status_effect_eldritch_ash
 {
     public float repetitions = 1; // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:77
 

@@ -6611,11 +6611,11 @@ proc	/datum/action/cooldown/spell/pointed/sword_fling	cast	code/modules/antagoni
 type	/datum/action/cooldown/spell/pointed/apetra_vulnera	/datum/action/cooldown/spell/pointed	code/modules/antagonists/heretic/magic/apetravulnera.dm:2	inert	datum_action_cooldown_spell_pointed_apetra_vulnera	0	0
 proc	/datum/action/cooldown/spell/pointed/apetra_vulnera	is_valid_target	code/modules/antagonists/heretic/magic/apetravulnera.dm:21	cast_on	no	-	proc
 proc	/datum/action/cooldown/spell/pointed/apetra_vulnera	cast	code/modules/antagonists/heretic/magic/apetravulnera.dm:24	cast_on	no	-	proc
-type	/datum/action/cooldown/spell/pointed/ash_beams	/datum/action/cooldown/spell/pointed	code/modules/antagonists/heretic/magic/ash_ascension.dm:104	inert	datum_action_cooldown_spell_pointed_ash_beams	0	0
-proc	/datum/action/cooldown/spell/pointed/ash_beams	is_valid_target	code/modules/antagonists/heretic/magic/ash_ascension.dm:122	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/pointed/ash_beams	cast	code/modules/antagonists/heretic/magic/ash_ascension.dm:125	target	no	-	proc
-proc	/datum/action/cooldown/spell/pointed/ash_beams	line_target	code/modules/antagonists/heretic/magic/ash_ascension.dm:131	offset,range,at,user	no	-	proc root
-proc	/datum/action/cooldown/spell/pointed/ash_beams	fire_line	code/modules/antagonists/heretic/magic/ash_ascension.dm:144	source,turfs	no	-	proc root
+type	/datum/action/cooldown/spell/pointed/ash_beams	/datum/action/cooldown/spell/pointed	code/modules/antagonists/heretic/magic/ash_ascension.dm:104	live	datum_action_cooldown_spell_pointed_ash_beams	1	0
+proc	/datum/action/cooldown/spell/pointed/ash_beams	is_valid_target	code/modules/antagonists/heretic/magic/ash_ascension.dm:122	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/pointed/ash_beams	cast	code/modules/antagonists/heretic/magic/ash_ascension.dm:125	target	yes	full	proc
+proc	/datum/action/cooldown/spell/pointed/ash_beams	line_target	code/modules/antagonists/heretic/magic/ash_ascension.dm:131	offset,range,at,user	yes	full	proc root
+proc	/datum/action/cooldown/spell/pointed/ash_beams	fire_line	code/modules/antagonists/heretic/magic/ash_ascension.dm:144	source,turfs	yes	full	proc root
 type	/datum/action/cooldown/spell/pointed/cleave	/datum/action/cooldown/spell/pointed	code/modules/antagonists/heretic/magic/blood_cleave.dm:2	inert	datum_action_cooldown_spell_pointed_cleave	0	0
 proc	/datum/action/cooldown/spell/pointed/cleave	is_valid_target	code/modules/antagonists/heretic/magic/blood_cleave.dm:24	cast_on	no	-	proc
 proc	/datum/action/cooldown/spell/pointed/cleave	cast	code/modules/antagonists/heretic/magic/blood_cleave.dm:27	cast_on	no	-	proc
@@ -6911,12 +6911,12 @@ proc	/datum/action/cooldown/spell/aoe/moon_ringleader	cast	code/modules/antagoni
 proc	/datum/action/cooldown/spell/aoe/moon_ringleader	get_things_to_cast_on	code/modules/antagonists/heretic/magic/moon_ringleader.dm:27	center,radius_override	no	-	proc
 proc	/datum/action/cooldown/spell/aoe/moon_ringleader	cast_on_thing_in_aoe	code/modules/antagonists/heretic/magic/moon_ringleader.dm:44	victim,caster	no	-	proc
 proc	/datum/action/cooldown/spell/aoe/moon_ringleader	on_attacked	code/modules/antagonists/heretic/magic/moon_ringleader.dm:58	victim,attacker	no	-	proc root
-type	/datum/action/cooldown/spell/aoe/fiery_rebirth	/datum/action/cooldown/spell/aoe	code/modules/antagonists/heretic/magic/nightwatcher_rebirth.dm:2	inert	datum_action_cooldown_spell_aoe_fiery_rebirth	0	0
-proc	/datum/action/cooldown/spell/aoe/fiery_rebirth	before_cast	code/modules/antagonists/heretic/magic/nightwatcher_rebirth.dm:21	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/aoe/fiery_rebirth	cast	code/modules/antagonists/heretic/magic/nightwatcher_rebirth.dm:28	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/aoe/fiery_rebirth	get_things_to_cast_on	code/modules/antagonists/heretic/magic/nightwatcher_rebirth.dm:32	center	no	-	proc
-proc	/datum/action/cooldown/spell/aoe/fiery_rebirth	cast_on_thing_in_aoe	code/modules/antagonists/heretic/magic/nightwatcher_rebirth.dm:48	victim,caster	no	-	proc
-proc	/datum/action/cooldown/spell/aoe/fiery_rebirth	after_cast	code/modules/antagonists/heretic/magic/nightwatcher_rebirth.dm:69	cast_on	no	-	proc
+type	/datum/action/cooldown/spell/aoe/fiery_rebirth	/datum/action/cooldown/spell/aoe	code/modules/antagonists/heretic/magic/nightwatcher_rebirth.dm:2	live	datum_action_cooldown_spell_aoe_fiery_rebirth	1	0
+proc	/datum/action/cooldown/spell/aoe/fiery_rebirth	before_cast	code/modules/antagonists/heretic/magic/nightwatcher_rebirth.dm:21	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/aoe/fiery_rebirth	cast	code/modules/antagonists/heretic/magic/nightwatcher_rebirth.dm:28	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/aoe/fiery_rebirth	get_things_to_cast_on	code/modules/antagonists/heretic/magic/nightwatcher_rebirth.dm:32	center	yes	full	proc
+proc	/datum/action/cooldown/spell/aoe/fiery_rebirth	cast_on_thing_in_aoe	code/modules/antagonists/heretic/magic/nightwatcher_rebirth.dm:48	victim,caster	yes	full	proc
+proc	/datum/action/cooldown/spell/aoe/fiery_rebirth	after_cast	code/modules/antagonists/heretic/magic/nightwatcher_rebirth.dm:69	cast_on	yes	full	proc
 type	/datum/action/cooldown/spell/aoe/void_pull	/datum/action/cooldown/spell/aoe	code/modules/antagonists/heretic/magic/void_pull.dm:2	inert	datum_action_cooldown_spell_aoe_void_pull	0	0
 proc	/datum/action/cooldown/spell/aoe/void_pull	before_cast	code/modules/antagonists/heretic/magic/void_pull.dm:19	cast_on	no	-	proc
 proc	/datum/action/cooldown/spell/aoe/void_pull	get_things_to_cast_on	code/modules/antagonists/heretic/magic/void_pull.dm:26	center	no	-	proc
@@ -7016,14 +7016,14 @@ type	/datum/action/cooldown/spell/shapeshift/gorilla	/datum/action/cooldown/spel
 type	/datum/action/cooldown/spell/shapeshift/polar_bear	/datum/action/cooldown/spell/shapeshift	code/modules/spells/spell_types/shapeshift/polar_bear.dm:2	live	datum_action_cooldown_spell_shapeshift_polar_bear	0	0
 type	/datum/action/cooldown/spell/shapeshift/wizard	/datum/action/cooldown/spell/shapeshift	code/modules/spells/spell_types/shapeshift/shapechange.dm:2	live	datum_action_cooldown_spell_shapeshift_wizard	0	0
 type	/datum/action/cooldown/spell/shapeshift/wolf	/datum/action/cooldown/spell/shapeshift	code/modules/spells/spell_types/shapeshift/wolf.dm:2	live	datum_action_cooldown_spell_shapeshift_wolf	0	0
-type	/datum/action/cooldown/spell/fire_sworn	/datum/action/cooldown/spell	code/modules/antagonists/heretic/magic/ash_ascension.dm:3	inert	datum_action_cooldown_spell_fire_sworn	0	0
-proc	/datum/action/cooldown/spell/fire_sworn	Remove	code/modules/antagonists/heretic/magic/ash_ascension.dm:22	remove_from	no	-	proc
-proc	/datum/action/cooldown/spell/fire_sworn	is_valid_target	code/modules/antagonists/heretic/magic/ash_ascension.dm:26	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/fire_sworn	cast	code/modules/antagonists/heretic/magic/ash_ascension.dm:29	cast_on	no	-	proc
-type	/datum/action/cooldown/spell/fire_cascade	/datum/action/cooldown/spell	code/modules/antagonists/heretic/magic/ash_ascension.dm:64	inert	datum_action_cooldown_spell_fire_cascade	0	0
-proc	/datum/action/cooldown/spell/fire_cascade	cast	code/modules/antagonists/heretic/magic/ash_ascension.dm:82	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/fire_cascade	fire_cascade	code/modules/antagonists/heretic/magic/ash_ascension.dm:87	centre,flame_radius	no	-	proc root
-type	/datum/action/cooldown/spell/fire_cascade/big	/datum/action/cooldown/spell/fire_cascade	code/modules/antagonists/heretic/magic/ash_ascension.dm:99	inert	datum_action_cooldown_spell_fire_cascade_big	0	0
+type	/datum/action/cooldown/spell/fire_sworn	/datum/action/cooldown/spell	code/modules/antagonists/heretic/magic/ash_ascension.dm:3	live	datum_action_cooldown_spell_fire_sworn	1	0
+proc	/datum/action/cooldown/spell/fire_sworn	Remove	code/modules/antagonists/heretic/magic/ash_ascension.dm:22	remove_from	yes	full	proc
+proc	/datum/action/cooldown/spell/fire_sworn	is_valid_target	code/modules/antagonists/heretic/magic/ash_ascension.dm:26	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/fire_sworn	cast	code/modules/antagonists/heretic/magic/ash_ascension.dm:29	cast_on	yes	full	proc
+type	/datum/action/cooldown/spell/fire_cascade	/datum/action/cooldown/spell	code/modules/antagonists/heretic/magic/ash_ascension.dm:64	live	datum_action_cooldown_spell_fire_cascade	1	0
+proc	/datum/action/cooldown/spell/fire_cascade	cast	code/modules/antagonists/heretic/magic/ash_ascension.dm:82	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/fire_cascade	fire_cascade	code/modules/antagonists/heretic/magic/ash_ascension.dm:87	centre,flame_radius	yes	full	proc root
+type	/datum/action/cooldown/spell/fire_cascade/big	/datum/action/cooldown/spell/fire_cascade	code/modules/antagonists/heretic/magic/ash_ascension.dm:99	live	datum_action_cooldown_spell_fire_cascade_big	0	0
 type	/datum/action/cooldown/spell/jaunt	/datum/action/cooldown/spell	code/modules/spells/spell_types/jaunt/_jaunt.dm:15	live	datum_action_cooldown_spell_jaunt	1	0
 proc	/datum/action/cooldown/spell/jaunt	get_caster_from_target	code/modules/spells/spell_types/jaunt/_jaunt.dm:22	target	yes	full	proc
 proc	/datum/action/cooldown/spell/jaunt	PreActivate	code/modules/spells/spell_types/jaunt/_jaunt.dm:28	target	yes	full	proc
@@ -7042,9 +7042,9 @@ proc	/datum/action/cooldown/spell/jaunt/ethereal_jaunt	do_jaunt_in	code/modules/
 proc	/datum/action/cooldown/spell/jaunt/ethereal_jaunt	end_jaunt	code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:133	cast_on,holder,final_point	yes	full	proc root
 proc	/datum/action/cooldown/spell/jaunt/ethereal_jaunt	update_exit_point	code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:156	source	yes	full	proc root
 proc	/datum/action/cooldown/spell/jaunt/ethereal_jaunt	do_steam_effects	code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:167	loc	yes	full	proc root
-type	/datum/action/cooldown/spell/jaunt/ethereal_jaunt/ash	/datum/action/cooldown/spell/jaunt/ethereal_jaunt	code/modules/antagonists/heretic/magic/ash_jaunt.dm:2	inert	datum_action_cooldown_spell_jaunt_ethereal_jaunt_ash	0	0
-proc	/datum/action/cooldown/spell/jaunt/ethereal_jaunt/ash	do_steam_effects	code/modules/antagonists/heretic/magic/ash_jaunt.dm:24		no	-	proc
-type	/datum/action/cooldown/spell/jaunt/ethereal_jaunt/ash/long	/datum/action/cooldown/spell/jaunt/ethereal_jaunt/ash	code/modules/antagonists/heretic/magic/ash_jaunt.dm:28	inert	datum_action_cooldown_spell_jaunt_ethereal_jaunt_ash_long	0	0
+type	/datum/action/cooldown/spell/jaunt/ethereal_jaunt/ash	/datum/action/cooldown/spell/jaunt/ethereal_jaunt	code/modules/antagonists/heretic/magic/ash_jaunt.dm:2	live	datum_action_cooldown_spell_jaunt_ethereal_jaunt_ash	1	0
+proc	/datum/action/cooldown/spell/jaunt/ethereal_jaunt/ash	do_steam_effects	code/modules/antagonists/heretic/magic/ash_jaunt.dm:24		yes	full	proc
+type	/datum/action/cooldown/spell/jaunt/ethereal_jaunt/ash/long	/datum/action/cooldown/spell/jaunt/ethereal_jaunt/ash	code/modules/antagonists/heretic/magic/ash_jaunt.dm:28	live	datum_action_cooldown_spell_jaunt_ethereal_jaunt_ash_long	0	0
 type	/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shift	/datum/action/cooldown/spell/jaunt/ethereal_jaunt	code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:173	inert	datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift	0	0
 proc	/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shift	do_steam_effects	code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:190	mobloc	no	-	proc
 type	/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shift/angelic	/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shift	code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:194	inert	datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift_angelic	0	0
@@ -7146,15 +7146,15 @@ proc	/datum/action/cooldown/spell/charged/beam	before_cast	code/modules/spells/s
 proc	/datum/action/cooldown/spell/charged/beam	cast	code/modules/spells/spell_types/charged/_charged.dm:137	cast_on	yes	full	proc
 proc	/datum/action/cooldown/spell/charged/beam	send_beam	code/modules/spells/spell_types/charged/_charged.dm:142	origin,to_beam,bounces	yes	full	proc root
 proc	/datum/action/cooldown/spell/charged/beam	get_target	code/modules/spells/spell_types/charged/_charged.dm:146	center	yes	full	proc root
-type	/datum/action/cooldown/spell/charged/beam/fire_blast	/datum/action/cooldown/spell/charged/beam	code/modules/antagonists/heretic/magic/fire_blast.dm:2	inert	datum_action_cooldown_spell_charged_beam_fire_blast	0	0
-proc	/datum/action/cooldown/spell/charged/beam/fire_blast	Grant	code/modules/antagonists/heretic/magic/fire_blast.dm:27	grant_to	no	-	proc
-proc	/datum/action/cooldown/spell/charged/beam/fire_blast	Remove	code/modules/antagonists/heretic/magic/fire_blast.dm:31	remove_from	no	-	proc
-proc	/datum/action/cooldown/spell/charged/beam/fire_blast	apply_button_overlay	code/modules/antagonists/heretic/magic/fire_blast.dm:35	current_button,force	no	-	proc
-proc	/datum/action/cooldown/spell/charged/beam/fire_blast	before_cast	code/modules/antagonists/heretic/magic/fire_blast.dm:50	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/charged/beam/fire_blast	cast	code/modules/antagonists/heretic/magic/fire_blast.dm:66	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/charged/beam/fire_blast	send_beam	code/modules/antagonists/heretic/magic/fire_blast.dm:73	origin,to_beam,bounces	no	-	proc
-proc	/datum/action/cooldown/spell/charged/beam/fire_blast	continue_beam	code/modules/antagonists/heretic/magic/fire_blast.dm:114	beamed,bounces	no	-	proc root
-proc	/datum/action/cooldown/spell/charged/beam/fire_blast	get_target	code/modules/antagonists/heretic/magic/fire_blast.dm:129	center	no	-	proc
+type	/datum/action/cooldown/spell/charged/beam/fire_blast	/datum/action/cooldown/spell/charged/beam	code/modules/antagonists/heretic/magic/fire_blast.dm:2	live	datum_action_cooldown_spell_charged_beam_fire_blast	1	0
+proc	/datum/action/cooldown/spell/charged/beam/fire_blast	Grant	code/modules/antagonists/heretic/magic/fire_blast.dm:27	grant_to	yes	full	proc
+proc	/datum/action/cooldown/spell/charged/beam/fire_blast	Remove	code/modules/antagonists/heretic/magic/fire_blast.dm:31	remove_from	yes	full	proc
+proc	/datum/action/cooldown/spell/charged/beam/fire_blast	apply_button_overlay	code/modules/antagonists/heretic/magic/fire_blast.dm:35	current_button,force	yes	full	proc
+proc	/datum/action/cooldown/spell/charged/beam/fire_blast	before_cast	code/modules/antagonists/heretic/magic/fire_blast.dm:50	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/charged/beam/fire_blast	cast	code/modules/antagonists/heretic/magic/fire_blast.dm:66	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/charged/beam/fire_blast	send_beam	code/modules/antagonists/heretic/magic/fire_blast.dm:73	origin,to_beam,bounces	yes	full	proc
+proc	/datum/action/cooldown/spell/charged/beam/fire_blast	continue_beam	code/modules/antagonists/heretic/magic/fire_blast.dm:114	beamed,bounces	yes	full	proc root
+proc	/datum/action/cooldown/spell/charged/beam/fire_blast	get_target	code/modules/antagonists/heretic/magic/fire_blast.dm:129	center	yes	full	proc
 type	/datum/action/cooldown/spell/charged/beam/tesla	/datum/action/cooldown/spell/charged/beam	code/modules/spells/spell_types/charged/tesla_blast.dm:2	live	datum_action_cooldown_spell_charged_beam_tesla	1	0
 proc	/datum/action/cooldown/spell/charged/beam/tesla	send_beam	code/modules/spells/spell_types/charged/tesla_blast.dm:28	origin,to_beam,bolt_energy,bounces	yes	full	proc
 proc	/datum/action/cooldown/spell/charged/beam/tesla	get_target	code/modules/spells/spell_types/charged/tesla_blast.dm:49	center	yes	full	proc
@@ -7607,8 +7607,8 @@ proc	/datum/action/item_action/agent_box	suicide_act	code/datums/actions/items/s
 type	/datum/action/item_action/stickmen	/datum/action/item_action	code/datums/actions/items/summon_stickmen.dm:3	live	datum_action_item_action_stickmen	0	0
 type	/datum/action/item_action/toggle	/datum/action/item_action	code/datums/actions/items/toggles.dm:3	live	datum_action_item_action_toggle	1	0
 proc	/datum/action/item_action/toggle	New	code/datums/actions/items/toggles.dm:3	Target	yes	full	proc
-type	/datum/action/item_action/toggle/flames	/datum/action/item_action/toggle	code/modules/antagonists/heretic/items/heretic_armor.dm:158	inert	datum_action_item_action_toggle_flames	0	0
-proc	/datum/action/item_action/toggle/flames	do_effect	code/modules/antagonists/heretic/items/heretic_armor.dm:161	trigger_flags	no	-	proc
+type	/datum/action/item_action/toggle/flames	/datum/action/item_action/toggle	code/modules/antagonists/heretic/items/heretic_armor.dm:158	live	datum_action_item_action_toggle_flames	1	0
+proc	/datum/action/item_action/toggle/flames	do_effect	code/modules/antagonists/heretic/items/heretic_armor.dm:161	trigger_flags	yes	full	proc
 type	/datum/action/item_action/toggle/gravity	/datum/action/item_action/toggle	code/modules/antagonists/heretic/items/heretic_armor.dm:379	inert	datum_action_item_action_toggle_gravity	0	0
 proc	/datum/action/item_action/toggle/gravity	do_effect	code/modules/antagonists/heretic/items/heretic_armor.dm:382	trigger_flags	no	-	proc
 type	/datum/action/item_action/toggle_light	/datum/action/item_action	code/datums/actions/items/toggles.dm:9	live	datum_action_item_action_toggle_light	0	0
@@ -13772,13 +13772,13 @@ proc	/datum/status_effect/heretic_curse	on_curser_destroyed	code/modules/antagon
 proc	/datum/status_effect/heretic_curse	on_curser_attacked	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:44	source,attacker	yes	full	proc root
 proc	/datum/status_effect/heretic_curse	on_owner_attacked	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:52	source,attacker	yes	full	proc root
 proc	/datum/status_effect/heretic_curse	experience_the_consequences	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:60		yes	full	proc root
-type	/datum/status_effect/fire_ring	/datum/status_effect	code/modules/antagonists/heretic/magic/ash_ascension.dm:35	inert	datum_status_effect_fire_ring	0	0
-proc	/datum/status_effect/fire_ring	on_creation	code/modules/antagonists/heretic/magic/ash_ascension.dm:42	new_owner,duration,radius	no	-	proc
-proc	/datum/status_effect/fire_ring	tick	code/modules/antagonists/heretic/magic/ash_ascension.dm:47	seconds_between_ticks	no	-	proc
-type	/datum/status_effect/fire_blasted	/datum/status_effect	code/modules/antagonists/heretic/magic/fire_blast.dm:157	inert	datum_status_effect_fire_blasted	0	0
-proc	/datum/status_effect/fire_blasted	on_creation	code/modules/antagonists/heretic/magic/fire_blast.dm:166	new_owner,animate_duration,tick_damage	no	-	proc
-proc	/datum/status_effect/fire_blasted	on_apply	code/modules/antagonists/heretic/magic/fire_blast.dm:171		no	-	proc
-proc	/datum/status_effect/fire_blasted	tick	code/modules/antagonists/heretic/magic/fire_blast.dm:180	seconds_between_ticks	no	-	proc
+type	/datum/status_effect/fire_ring	/datum/status_effect	code/modules/antagonists/heretic/magic/ash_ascension.dm:35	live	datum_status_effect_fire_ring	1	0
+proc	/datum/status_effect/fire_ring	on_creation	code/modules/antagonists/heretic/magic/ash_ascension.dm:42	new_owner,duration,radius	yes	full	proc
+proc	/datum/status_effect/fire_ring	tick	code/modules/antagonists/heretic/magic/ash_ascension.dm:47	seconds_between_ticks	yes	full	proc
+type	/datum/status_effect/fire_blasted	/datum/status_effect	code/modules/antagonists/heretic/magic/fire_blast.dm:157	live	datum_status_effect_fire_blasted	1	0
+proc	/datum/status_effect/fire_blasted	on_creation	code/modules/antagonists/heretic/magic/fire_blast.dm:166	new_owner,animate_duration,tick_damage	yes	full	proc
+proc	/datum/status_effect/fire_blasted	on_apply	code/modules/antagonists/heretic/magic/fire_blast.dm:171		yes	full	proc
+proc	/datum/status_effect/fire_blasted	tick	code/modules/antagonists/heretic/magic/fire_blast.dm:180	seconds_between_ticks	yes	full	proc
 type	/datum/status_effect/realignment	/datum/status_effect	code/modules/antagonists/heretic/magic/realignment.dm:51	inert	datum_status_effect_realignment	0	0
 proc	/datum/status_effect/realignment	get_examine_text	code/modules/antagonists/heretic/magic/realignment.dm:60	examiner	no	-	proc
 proc	/datum/status_effect/realignment	on_apply	code/modules/antagonists/heretic/magic/realignment.dm:63		no	-	proc
@@ -13895,18 +13895,18 @@ proc	/datum/status_effect/ghoul	on_creation	code/modules/antagonists/heretic/sta
 proc	/datum/status_effect/ghoul	on_apply	code/modules/antagonists/heretic/status_effects/ghoul.dm:46		yes	full	proc
 proc	/datum/status_effect/ghoul	on_remove	code/modules/antagonists/heretic/status_effects/ghoul.dm:76		yes	full	proc
 proc	/datum/status_effect/ghoul	remove_ghoul_status	code/modules/antagonists/heretic/status_effects/ghoul.dm:81	source	yes	full	proc root
-type	/datum/status_effect/heretic_passive	/datum/status_effect	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:6	inert	datum_status_effect_heretic_passive	0	0
-proc	/datum/status_effect/heretic_passive	on_apply	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:26		no	-	proc
-proc	/datum/status_effect/heretic_passive	on_remove	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:42		no	-	proc
-proc	/datum/status_effect/heretic_passive	heretic_level_upgrade	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:51		no	-	proc root
-proc	/datum/status_effect/heretic_passive	heretic_level_final	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:61		no	-	proc root
-proc	/datum/status_effect/heretic_passive	recharge_spells	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:70		no	-	proc root
-type	/datum/status_effect/heretic_passive/ash	/datum/status_effect/heretic_passive	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:87	inert	datum_status_effect_heretic_passive_ash	0	0
-proc	/datum/status_effect/heretic_passive/ash	on_apply	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:97		no	-	proc
-proc	/datum/status_effect/heretic_passive/ash	heretic_level_upgrade	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:101		no	-	proc
-proc	/datum/status_effect/heretic_passive/ash	heretic_level_final	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:105		no	-	proc
-proc	/datum/status_effect/heretic_passive/ash	on_remove	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:109		no	-	proc
-proc	/datum/status_effect/heretic_passive/ash	tick	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:113	seconds_between_ticks	no	-	proc
+type	/datum/status_effect/heretic_passive	/datum/status_effect	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:6	live	datum_status_effect_heretic_passive	1	0
+proc	/datum/status_effect/heretic_passive	on_apply	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:26		yes	full	proc
+proc	/datum/status_effect/heretic_passive	on_remove	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:42		yes	full	proc
+proc	/datum/status_effect/heretic_passive	heretic_level_upgrade	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:51		yes	full	proc root
+proc	/datum/status_effect/heretic_passive	heretic_level_final	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:61		yes	full	proc root
+proc	/datum/status_effect/heretic_passive	recharge_spells	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:70		yes	full	proc root
+type	/datum/status_effect/heretic_passive/ash	/datum/status_effect/heretic_passive	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:87	live	datum_status_effect_heretic_passive_ash	1	0
+proc	/datum/status_effect/heretic_passive/ash	on_apply	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:97		yes	full	proc
+proc	/datum/status_effect/heretic_passive/ash	heretic_level_upgrade	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:101		yes	full	proc
+proc	/datum/status_effect/heretic_passive/ash	heretic_level_final	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:105		yes	full	proc
+proc	/datum/status_effect/heretic_passive/ash	on_remove	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:109		yes	full	proc
+proc	/datum/status_effect/heretic_passive/ash	tick	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:113	seconds_between_ticks	yes	full	proc
 type	/datum/status_effect/heretic_passive/blade	/datum/status_effect/heretic_passive	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:140	inert	datum_status_effect_heretic_passive_blade	0	0
 proc	/datum/status_effect/heretic_passive/blade	on_apply	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:161		no	-	proc
 proc	/datum/status_effect/heretic_passive/blade	hit_someone	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:166	source,target,used_weapon	no	-	proc root
@@ -13974,9 +13974,9 @@ proc	/datum/status_effect/eldritch	update_owner_underlay	code/modules/antagonist
 proc	/datum/status_effect/eldritch	on_effect	code/modules/antagonists/heretic/status_effects/mark_effects.dm:51		yes	full	proc root
 type	/datum/status_effect/eldritch/flesh	/datum/status_effect/eldritch	code/modules/antagonists/heretic/status_effects/mark_effects.dm:62	inert	datum_status_effect_eldritch_flesh	0	0
 proc	/datum/status_effect/eldritch/flesh	on_effect	code/modules/antagonists/heretic/status_effects/mark_effects.dm:64		no	-	proc
-type	/datum/status_effect/eldritch/ash	/datum/status_effect/eldritch	code/modules/antagonists/heretic/status_effects/mark_effects.dm:75	inert	datum_status_effect_eldritch_ash	0	0
-proc	/datum/status_effect/eldritch/ash	on_creation	code/modules/antagonists/heretic/status_effects/mark_effects.dm:79	new_owner,repetition	no	-	proc
-proc	/datum/status_effect/eldritch/ash	on_effect	code/modules/antagonists/heretic/status_effects/mark_effects.dm:83		no	-	proc
+type	/datum/status_effect/eldritch/ash	/datum/status_effect/eldritch	code/modules/antagonists/heretic/status_effects/mark_effects.dm:75	live	datum_status_effect_eldritch_ash	1	0
+proc	/datum/status_effect/eldritch/ash	on_creation	code/modules/antagonists/heretic/status_effects/mark_effects.dm:79	new_owner,repetition	yes	full	proc
+proc	/datum/status_effect/eldritch/ash	on_effect	code/modules/antagonists/heretic/status_effects/mark_effects.dm:83		yes	full	proc
 type	/datum/status_effect/eldritch/rust	/datum/status_effect/eldritch	code/modules/antagonists/heretic/status_effects/mark_effects.dm:99	inert	datum_status_effect_eldritch_rust	0	0
 proc	/datum/status_effect/eldritch/rust	on_effect	code/modules/antagonists/heretic/status_effects/mark_effects.dm:101		no	-	proc
 type	/datum/status_effect/eldritch/void	/datum/status_effect/eldritch	code/modules/antagonists/heretic/status_effects/mark_effects.dm:109	inert	datum_status_effect_eldritch_void	0	0
@@ -36201,9 +36201,9 @@ proc	/datum/heretic_knowledge/limited_amount/starting	on_eldritch_blade	code/mod
 proc	/datum/heretic_knowledge/limited_amount/starting	create_mark	code/modules/antagonists/heretic/heretic_knowledge.dm:529	source,target	yes	full	proc root
 proc	/datum/heretic_knowledge/limited_amount/starting	trigger_mark	code/modules/antagonists/heretic/heretic_knowledge.dm:539	source,target	yes	full	proc root
 proc	/datum/heretic_knowledge/limited_amount/starting	get_extra_requirements	code/modules/antagonists/heretic/knowledge/void_lore.dm:65		yes	full	proc
-type	/datum/heretic_knowledge/limited_amount/starting/base_ash	/datum/heretic_knowledge/limited_amount/starting	code/modules/antagonists/heretic/knowledge/ash_lore.dm:49	inert	datum_heretic_knowledge_limited_amount_starting_base_ash	0	0
-proc	/datum/heretic_knowledge/limited_amount/starting/base_ash	on_mansus_grasp	code/modules/antagonists/heretic/knowledge/ash_lore.dm:65	source,target	no	-	proc
-proc	/datum/heretic_knowledge/limited_amount/starting/base_ash	trigger_mark	code/modules/antagonists/heretic/knowledge/ash_lore.dm:78	source,target	no	-	proc
+type	/datum/heretic_knowledge/limited_amount/starting/base_ash	/datum/heretic_knowledge/limited_amount/starting	code/modules/antagonists/heretic/knowledge/ash_lore.dm:49	live	datum_heretic_knowledge_limited_amount_starting_base_ash	1	0
+proc	/datum/heretic_knowledge/limited_amount/starting/base_ash	on_mansus_grasp	code/modules/antagonists/heretic/knowledge/ash_lore.dm:65	source,target	yes	full	proc
+proc	/datum/heretic_knowledge/limited_amount/starting/base_ash	trigger_mark	code/modules/antagonists/heretic/knowledge/ash_lore.dm:78	source,target	yes	full	proc
 type	/datum/heretic_knowledge/limited_amount/starting/base_blade	/datum/heretic_knowledge/limited_amount/starting	code/modules/antagonists/heretic/knowledge/blade_lore.dm:54	inert	datum_heretic_knowledge_limited_amount_starting_base_blade	0	0
 proc	/datum/heretic_knowledge/limited_amount/starting/base_blade	on_mansus_grasp	code/modules/antagonists/heretic/knowledge/blade_lore.dm:71	source,target	no	-	proc
 proc	/datum/heretic_knowledge/limited_amount/starting/base_blade	create_mark	code/modules/antagonists/heretic/knowledge/blade_lore.dm:83	source,target	no	-	proc
@@ -36252,8 +36252,8 @@ proc	/datum/heretic_knowledge/blade_upgrade	on_eldritch_blade	code/modules/antag
 proc	/datum/heretic_knowledge/blade_upgrade	on_ranged_eldritch_blade	code/modules/antagonists/heretic/heretic_knowledge.dm:580	source,target,blade	yes	full	proc root
 proc	/datum/heretic_knowledge/blade_upgrade	do_melee_effects	code/modules/antagonists/heretic/heretic_knowledge.dm:589	source,target,blade	yes	full	proc root
 proc	/datum/heretic_knowledge/blade_upgrade	do_ranged_effects	code/modules/antagonists/heretic/heretic_knowledge.dm:596	source,target,blade	yes	full	proc root
-type	/datum/heretic_knowledge/blade_upgrade/ash	/datum/heretic_knowledge/blade_upgrade	code/modules/antagonists/heretic/knowledge/ash_lore.dm:159	inert	datum_heretic_knowledge_blade_upgrade_ash	0	0
-proc	/datum/heretic_knowledge/blade_upgrade/ash	do_melee_effects	code/modules/antagonists/heretic/knowledge/ash_lore.dm:167	source,target,blade	no	-	proc
+type	/datum/heretic_knowledge/blade_upgrade/ash	/datum/heretic_knowledge/blade_upgrade	code/modules/antagonists/heretic/knowledge/ash_lore.dm:159	live	datum_heretic_knowledge_blade_upgrade_ash	1	0
+proc	/datum/heretic_knowledge/blade_upgrade/ash	do_melee_effects	code/modules/antagonists/heretic/knowledge/ash_lore.dm:167	source,target,blade	yes	full	proc
 type	/datum/heretic_knowledge/blade_upgrade/blade	/datum/heretic_knowledge/blade_upgrade	code/modules/antagonists/heretic/knowledge/blade_lore.dm:231	inert	datum_heretic_knowledge_blade_upgrade_blade	0	0
 proc	/datum/heretic_knowledge/blade_upgrade/blade	on_gain	code/modules/antagonists/heretic/knowledge/blade_lore.dm:245	user,our_heretic	no	-	proc
 proc	/datum/heretic_knowledge/blade_upgrade/blade	on_lose	code/modules/antagonists/heretic/knowledge/blade_lore.dm:250	user,our_heretic	no	-	proc
@@ -36299,9 +36299,9 @@ proc	/datum/heretic_knowledge/ultimate	recipe_snowflake_check	code/modules/antag
 proc	/datum/heretic_knowledge/ultimate	is_valid_sacrifice	code/modules/antagonists/heretic/heretic_knowledge.dm:812	sacrifice	yes	full	proc root
 proc	/datum/heretic_knowledge/ultimate	on_finished_recipe	code/modules/antagonists/heretic/heretic_knowledge.dm:815	user,selected_atoms,loc	yes	full	proc
 proc	/datum/heretic_knowledge/ultimate	cleanup_atoms	code/modules/antagonists/heretic/heretic_knowledge.dm:852	selected_atoms	yes	full	proc
-type	/datum/heretic_knowledge/ultimate/ash_final	/datum/heretic_knowledge/ultimate	code/modules/antagonists/heretic/knowledge/ash_lore.dm:190	inert	datum_heretic_knowledge_ultimate_ash_final	0	0
-proc	/datum/heretic_knowledge/ultimate/ash_final	is_valid_sacrifice	code/modules/antagonists/heretic/knowledge/ash_lore.dm:215	sacrifice	no	-	proc
-proc	/datum/heretic_knowledge/ultimate/ash_final	on_finished_recipe	code/modules/antagonists/heretic/knowledge/ash_lore.dm:226	user,selected_atoms,loc	no	-	proc
+type	/datum/heretic_knowledge/ultimate/ash_final	/datum/heretic_knowledge/ultimate	code/modules/antagonists/heretic/knowledge/ash_lore.dm:190	live	datum_heretic_knowledge_ultimate_ash_final	1	0
+proc	/datum/heretic_knowledge/ultimate/ash_final	is_valid_sacrifice	code/modules/antagonists/heretic/knowledge/ash_lore.dm:215	sacrifice	yes	full	proc
+proc	/datum/heretic_knowledge/ultimate/ash_final	on_finished_recipe	code/modules/antagonists/heretic/knowledge/ash_lore.dm:226	user,selected_atoms,loc	yes	full	proc
 type	/datum/heretic_knowledge/ultimate/blade_final	/datum/heretic_knowledge/ultimate	code/modules/antagonists/heretic/knowledge/blade_lore.dm:358	inert	datum_heretic_knowledge_ultimate_blade_final	0	0
 proc	/datum/heretic_knowledge/ultimate/blade_final	is_valid_sacrifice	code/modules/antagonists/heretic/knowledge/blade_lore.dm:373	sacrifice	no	-	proc
 proc	/datum/heretic_knowledge/ultimate/blade_final	on_finished_recipe	code/modules/antagonists/heretic/knowledge/blade_lore.dm:380	user,selected_atoms,loc	no	-	proc
@@ -36348,9 +36348,9 @@ type	/datum/heretic_knowledge/armor/moon	/datum/heretic_knowledge/armor	code/mod
 type	/datum/heretic_knowledge/armor/rust	/datum/heretic_knowledge/armor	code/modules/antagonists/heretic/knowledge/rust_lore.dm:131	live	datum_heretic_knowledge_armor_rust	0	0
 type	/datum/heretic_knowledge/armor/void	/datum/heretic_knowledge/armor	code/modules/antagonists/heretic/knowledge/void_lore.dm:145	inert	datum_heretic_knowledge_armor_void	0	0
 proc	/datum/heretic_knowledge/armor/void	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/void_lore.dm:159	user,atoms,selected_atoms,loc	no	-	proc
-type	/datum/heretic_knowledge/nightwatchers_lantern	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/ash_lore.dm:129	inert	datum_heretic_knowledge_nightwatchers_lantern	0	0
-proc	/datum/heretic_knowledge/nightwatchers_lantern	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/ash_lore.dm:147	user,atoms,selected_atoms,loc	no	-	proc
-proc	/datum/heretic_knowledge/nightwatchers_lantern	prepare_atom_for_ritual_test	code/modules/antagonists/heretic/knowledge/ash_lore.dm:153	what	no	-	proc
+type	/datum/heretic_knowledge/nightwatchers_lantern	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/ash_lore.dm:129	live	datum_heretic_knowledge_nightwatchers_lantern	1	0
+proc	/datum/heretic_knowledge/nightwatchers_lantern	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/ash_lore.dm:147	user,atoms,selected_atoms,loc	yes	full	proc
+proc	/datum/heretic_knowledge/nightwatchers_lantern	prepare_atom_for_ritual_test	code/modules/antagonists/heretic/knowledge/ash_lore.dm:153	what	yes	full	proc
 type	/datum/heretic_knowledge/duel_stance	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/blade_lore.dm:113	inert	datum_heretic_knowledge_duel_stance	0	0
 proc	/datum/heretic_knowledge/duel_stance	on_gain	code/modules/antagonists/heretic/knowledge/blade_lore.dm:127	user,our_heretic	no	-	proc
 proc	/datum/heretic_knowledge/duel_stance	on_lose	code/modules/antagonists/heretic/knowledge/blade_lore.dm:135	user,our_heretic	no	-	proc
@@ -54999,10 +54999,10 @@ proc	/mob/living/basic/guardian/support	Initialize	code/modules/mob/living/basic
 proc	/mob/living/basic/guardian/support	set_guardian_colour	code/modules/mob/living/basic/guardian/guardian_types/support.dm:36	colour	yes	full	proc
 proc	/mob/living/basic/guardian/support	after_healed	code/modules/mob/living/basic/guardian/guardian_types/support.dm:41	healed	yes	full	proc root
 type	/mob/living/basic/heretic_summon	/mob/living/basic	code/modules/mob/living/basic/heretic/_heretic_summon.dm:2	base	mob_living_basic_heretic_summon	1	0
-proc	/mob/living/basic/heretic_summon	Initialize	code/modules/mob/living/basic/heretic/_heretic_summon.dm:35	mapload	no	-	proc
-type	/mob/living/basic/heretic_summon/ash_spirit	/mob/living/basic/heretic_summon	code/modules/mob/living/basic/heretic/ash_spirit.dm:5	inert	mob_living_basic_heretic_summon_ash_spirit	0	0
-proc	/mob/living/basic/heretic_summon/ash_spirit	Initialize	code/modules/mob/living/basic/heretic/ash_spirit.dm:16	mapload	no	-	proc
-proc	/mob/living/basic/heretic_summon/ash_spirit	Life	code/modules/mob/living/basic/heretic/ash_spirit.dm:24	seconds_per_tick	no	-	proc
+proc	/mob/living/basic/heretic_summon	Initialize	code/modules/mob/living/basic/heretic/_heretic_summon.dm:35	mapload	yes	full	proc
+type	/mob/living/basic/heretic_summon/ash_spirit	/mob/living/basic/heretic_summon	code/modules/mob/living/basic/heretic/ash_spirit.dm:5	live	mob_living_basic_heretic_summon_ash_spirit	1	0
+proc	/mob/living/basic/heretic_summon/ash_spirit	Initialize	code/modules/mob/living/basic/heretic/ash_spirit.dm:16	mapload	yes	full	proc
+proc	/mob/living/basic/heretic_summon/ash_spirit	Life	code/modules/mob/living/basic/heretic/ash_spirit.dm:24	seconds_per_tick	yes	full	proc
 type	/mob/living/basic/heretic_summon/fire_shark	/mob/living/basic/heretic_summon	code/modules/mob/living/basic/heretic/fire_shark.dm:2	inert	mob_living_basic_heretic_summon_fire_shark	0	0
 proc	/mob/living/basic/heretic_summon/fire_shark	Initialize	code/modules/mob/living/basic/heretic/fire_shark.dm:27	mapload	no	-	proc
 type	/mob/living/basic/heretic_summon/fire_shark/wild	/mob/living/basic/heretic_summon/fire_shark	code/modules/mob/living/basic/heretic/fire_shark.dm:39	inert	mob_living_basic_heretic_summon_fire_shark_wild	0	0
@@ -58463,14 +58463,14 @@ proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch	robes_side_effect	code/mo
 proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch	is_equipped	code/modules/antagonists/heretic/items/heretic_armor.dm:58	wearer	yes	full	proc root
 proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch	on_hood_up	code/modules/antagonists/heretic/items/heretic_armor.dm:61	hood	yes	full	proc
 proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch	on_hood_down	code/modules/antagonists/heretic/items/heretic_armor.dm:64	hood	yes	full	proc
-type	/obj/item/clothing/suit/hooded/cultrobes/eldritch/ash	/obj/item/clothing/suit/hooded/cultrobes/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:103	inert	obj_item_clothing_suit_hooded_cultrobes_eldritch_ash	0	0
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/ash	Initialize	code/modules/antagonists/heretic/items/heretic_armor.dm:123	mapload	no	-	proc
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/ash	on_robes_gained	code/modules/antagonists/heretic/items/heretic_armor.dm:127	user	no	-	proc
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/ash	on_robes_lost	code/modules/antagonists/heretic/items/heretic_armor.dm:133	user	no	-	proc
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/ash	robes_side_effect	code/modules/antagonists/heretic/items/heretic_armor.dm:141	user	no	-	proc
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/ash	burn_limbs	code/modules/antagonists/heretic/items/heretic_armor.dm:152	limb	no	-	proc root
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/ash	toggle_flames	code/modules/antagonists/heretic/items/heretic_armor.dm:168	user	no	-	proc root
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/ash	process	code/modules/antagonists/heretic/items/heretic_armor.dm:181	seconds_per_tick	no	-	proc
+type	/obj/item/clothing/suit/hooded/cultrobes/eldritch/ash	/obj/item/clothing/suit/hooded/cultrobes/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:103	live	obj_item_clothing_suit_hooded_cultrobes_eldritch_ash	1	0
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/ash	Initialize	code/modules/antagonists/heretic/items/heretic_armor.dm:123	mapload	yes	full	proc
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/ash	on_robes_gained	code/modules/antagonists/heretic/items/heretic_armor.dm:127	user	yes	full	proc
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/ash	on_robes_lost	code/modules/antagonists/heretic/items/heretic_armor.dm:133	user	yes	full	proc
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/ash	robes_side_effect	code/modules/antagonists/heretic/items/heretic_armor.dm:141	user	yes	full	proc
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/ash	burn_limbs	code/modules/antagonists/heretic/items/heretic_armor.dm:152	limb	yes	full	proc root
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/ash	toggle_flames	code/modules/antagonists/heretic/items/heretic_armor.dm:168	user	yes	full	proc root
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/ash	process	code/modules/antagonists/heretic/items/heretic_armor.dm:181	seconds_per_tick	yes	full	proc
 type	/obj/item/clothing/suit/hooded/cultrobes/eldritch/blade	/obj/item/clothing/suit/hooded/cultrobes/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:215	inert	obj_item_clothing_suit_hooded_cultrobes_eldritch_blade	0	0
 proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/blade	on_robes_gained	code/modules/antagonists/heretic/items/heretic_armor.dm:225	user	no	-	proc
 proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/blade	on_robes_lost	code/modules/antagonists/heretic/items/heretic_armor.dm:229	user,robes	no	-	proc
@@ -66450,27 +66450,27 @@ proc	/obj/item/melee/cultblade/halberd	Destroy	code/modules/antagonists/cult/cul
 proc	/obj/item/melee/cultblade/halberd	throw_impact	code/modules/antagonists/cult/cult_items.dm:848	hit_atom,throwingdatum	no	-	proc
 proc	/obj/item/melee/cultblade/halberd	break_halberd	code/modules/antagonists/cult/cult_items.dm:866	T	no	-	proc root
 proc	/obj/item/melee/cultblade/halberd	hit_reaction	code/modules/antagonists/cult/cult_items.dm:877	owner,hitby,attack_text,final_block_chance,damage,attack_type,damage_type	no	-	proc
-type	/obj/item/melee/sickly_blade	/obj/item/melee	code/modules/antagonists/heretic/items/heretic_blades.dm:3	inert	obj_item_melee_sickly_blade	0	0
-proc	/obj/item/melee/sickly_blade	examine	code/modules/antagonists/heretic/items/heretic_blades.dm:33	user	no	-	proc
-proc	/obj/item/melee/sickly_blade	check_usability	code/modules/antagonists/heretic/items/heretic_blades.dm:41	user	no	-	proc root
-proc	/obj/item/melee/sickly_blade	pre_attack	code/modules/antagonists/heretic/items/heretic_blades.dm:44	target,user,modifiers,attack_modifiers	no	-	proc
-proc	/obj/item/melee/sickly_blade	attack_self	code/modules/antagonists/heretic/items/heretic_blades.dm:58	user	no	-	proc
-proc	/obj/item/melee/sickly_blade	reset_attempts	code/modules/antagonists/heretic/items/heretic_blades.dm:80		no	-	proc root
-proc	/obj/item/melee/sickly_blade	seek_safety	code/modules/antagonists/heretic/items/heretic_blades.dm:85	user	no	-	proc root
-proc	/obj/item/melee/sickly_blade	afterattack	code/modules/antagonists/heretic/items/heretic_blades.dm:97	target,user,modifiers,attack_modifiers	no	-	proc
-proc	/obj/item/melee/sickly_blade	ranged_interact_with_atom	code/modules/antagonists/heretic/items/heretic_blades.dm:100	interacting_with,user,modifiers	no	-	proc
-type	/obj/item/melee/sickly_blade/rust	/obj/item/melee/sickly_blade	code/modules/antagonists/heretic/items/heretic_blades.dm:106	inert	obj_item_melee_sickly_blade_rust	0	0
-type	/obj/item/melee/sickly_blade/ash	/obj/item/melee/sickly_blade	code/modules/antagonists/heretic/items/heretic_blades.dm:115	inert	obj_item_melee_sickly_blade_ash	0	0
+type	/obj/item/melee/sickly_blade	/obj/item/melee	code/modules/antagonists/heretic/items/heretic_blades.dm:3	live	obj_item_melee_sickly_blade	1	0
+proc	/obj/item/melee/sickly_blade	examine	code/modules/antagonists/heretic/items/heretic_blades.dm:33	user	yes	full	proc
+proc	/obj/item/melee/sickly_blade	check_usability	code/modules/antagonists/heretic/items/heretic_blades.dm:41	user	yes	full	proc root
+proc	/obj/item/melee/sickly_blade	pre_attack	code/modules/antagonists/heretic/items/heretic_blades.dm:44	target,user,modifiers,attack_modifiers	yes	full	proc
+proc	/obj/item/melee/sickly_blade	attack_self	code/modules/antagonists/heretic/items/heretic_blades.dm:58	user	yes	full	proc
+proc	/obj/item/melee/sickly_blade	reset_attempts	code/modules/antagonists/heretic/items/heretic_blades.dm:80		yes	full	proc root
+proc	/obj/item/melee/sickly_blade	seek_safety	code/modules/antagonists/heretic/items/heretic_blades.dm:85	user	yes	full	proc root
+proc	/obj/item/melee/sickly_blade	afterattack	code/modules/antagonists/heretic/items/heretic_blades.dm:97	target,user,modifiers,attack_modifiers	yes	full	proc
+proc	/obj/item/melee/sickly_blade	ranged_interact_with_atom	code/modules/antagonists/heretic/items/heretic_blades.dm:100	interacting_with,user,modifiers	yes	full	proc
+type	/obj/item/melee/sickly_blade/rust	/obj/item/melee/sickly_blade	code/modules/antagonists/heretic/items/heretic_blades.dm:106	live	obj_item_melee_sickly_blade_rust	0	0
+type	/obj/item/melee/sickly_blade/ash	/obj/item/melee/sickly_blade	code/modules/antagonists/heretic/items/heretic_blades.dm:115	live	obj_item_melee_sickly_blade_ash	0	0
 type	/obj/item/melee/sickly_blade/flesh	/obj/item/melee/sickly_blade	code/modules/antagonists/heretic/items/heretic_blades.dm:125	inert	obj_item_melee_sickly_blade_flesh	0	0
 proc	/obj/item/melee/sickly_blade/flesh	Initialize	code/modules/antagonists/heretic/items/heretic_blades.dm:132	mapload	no	-	proc
-type	/obj/item/melee/sickly_blade/void	/obj/item/melee/sickly_blade	code/modules/antagonists/heretic/items/heretic_blades.dm:149	inert	obj_item_melee_sickly_blade_void	0	0
+type	/obj/item/melee/sickly_blade/void	/obj/item/melee/sickly_blade	code/modules/antagonists/heretic/items/heretic_blades.dm:149	live	obj_item_melee_sickly_blade_void	0	0
 type	/obj/item/melee/sickly_blade/dark	/obj/item/melee/sickly_blade	code/modules/antagonists/heretic/items/heretic_blades.dm:159	inert	obj_item_melee_sickly_blade_dark	0	0
 proc	/obj/item/melee/sickly_blade/dark	afterattack	code/modules/antagonists/heretic/items/heretic_blades.dm:169	target,user,modifiers,attack_modifiers	no	-	proc
 proc	/obj/item/melee/sickly_blade/dark	dropped	code/modules/antagonists/heretic/items/heretic_blades.dm:195	user,silent	no	-	proc
 proc	/obj/item/melee/sickly_blade/dark	update_icon_state	code/modules/antagonists/heretic/items/heretic_blades.dm:201		no	-	proc
-type	/obj/item/melee/sickly_blade/cosmic	/obj/item/melee/sickly_blade	code/modules/antagonists/heretic/items/heretic_blades.dm:212	inert	obj_item_melee_sickly_blade_cosmic	0	0
-type	/obj/item/melee/sickly_blade/lock	/obj/item/melee/sickly_blade	code/modules/antagonists/heretic/items/heretic_blades.dm:221	inert	obj_item_melee_sickly_blade_lock	0	0
-type	/obj/item/melee/sickly_blade/moon	/obj/item/melee/sickly_blade	code/modules/antagonists/heretic/items/heretic_blades.dm:232	inert	obj_item_melee_sickly_blade_moon	0	0
+type	/obj/item/melee/sickly_blade/cosmic	/obj/item/melee/sickly_blade	code/modules/antagonists/heretic/items/heretic_blades.dm:212	live	obj_item_melee_sickly_blade_cosmic	0	0
+type	/obj/item/melee/sickly_blade/lock	/obj/item/melee/sickly_blade	code/modules/antagonists/heretic/items/heretic_blades.dm:221	live	obj_item_melee_sickly_blade_lock	0	0
+type	/obj/item/melee/sickly_blade/moon	/obj/item/melee/sickly_blade	code/modules/antagonists/heretic/items/heretic_blades.dm:232	live	obj_item_melee_sickly_blade_moon	0	0
 type	/obj/item/melee/sickly_blade/cursed	/obj/item/melee/sickly_blade	code/modules/antagonists/heretic/items/heretic_blades.dm:243	inert	obj_item_melee_sickly_blade_cursed	0	0
 proc	/obj/item/melee/sickly_blade/cursed	Initialize	code/modules/antagonists/heretic/items/heretic_blades.dm:255	mapload	no	-	proc
 proc	/obj/item/melee/sickly_blade/cursed	attack_self_secondary	code/modules/antagonists/heretic/items/heretic_blades.dm:265	user	no	-	proc
@@ -76810,17 +76810,17 @@ type	/obj/item/flashlight/lantern/heirloom_moth	/obj/item/flashlight/lantern	cod
 type	/obj/item/flashlight/lantern/syndicate	/obj/item/flashlight/lantern	code/game/objects/items/devices/flashlight.dm:783	live	obj_item_flashlight_lantern_syndicate	0	0
 type	/obj/item/flashlight/lantern/jade	/obj/item/flashlight/lantern	code/game/objects/items/devices/flashlight.dm:792	live	obj_item_flashlight_lantern_jade	0	0
 type	/obj/item/flashlight/lantern/jade/on	/obj/item/flashlight/lantern/jade	code/game/objects/items/devices/flashlight.dm:797	live	obj_item_flashlight_lantern_jade_on	0	0
-type	/obj/item/flashlight/lantern/heretic	/obj/item/flashlight/lantern	code/modules/antagonists/heretic/items/heretic_lantern.dm:2	inert	obj_item_flashlight_lantern_heretic	0	0
-proc	/obj/item/flashlight/lantern/heretic	Initialize	code/modules/antagonists/heretic/items/heretic_lantern.dm:23	mapload	no	-	proc
-proc	/obj/item/flashlight/lantern/heretic	init_slapcrafting	code/modules/antagonists/heretic/items/heretic_lantern.dm:30		no	-	proc
-proc	/obj/item/flashlight/lantern/heretic	set_light_on	code/modules/antagonists/heretic/items/heretic_lantern.dm:33	new_value	no	-	proc
-proc	/obj/item/flashlight/lantern/heretic	equipped	code/modules/antagonists/heretic/items/heretic_lantern.dm:56	user,slot,initial	no	-	proc
-proc	/obj/item/flashlight/lantern/heretic	dropped	code/modules/antagonists/heretic/items/heretic_lantern.dm:63	user,silent	no	-	proc
-proc	/obj/item/flashlight/lantern/heretic	Destroy	code/modules/antagonists/heretic/items/heretic_lantern.dm:70		no	-	proc
-proc	/obj/item/flashlight/lantern/heretic	light_updated	code/modules/antagonists/heretic/items/heretic_lantern.dm:75	source	no	-	proc root
-proc	/obj/item/flashlight/lantern/heretic	process	code/modules/antagonists/heretic/items/heretic_lantern.dm:79	seconds_per_tick	no	-	proc
-proc	/obj/item/flashlight/lantern/heretic	effect_pulse	code/modules/antagonists/heretic/items/heretic_lantern.dm:86	center,seconds_per_tick	no	-	proc root
-proc	/obj/item/flashlight/lantern/heretic	try_effect_pulse	code/modules/antagonists/heretic/items/heretic_lantern.dm:97	seer,center	no	-	proc root
+type	/obj/item/flashlight/lantern/heretic	/obj/item/flashlight/lantern	code/modules/antagonists/heretic/items/heretic_lantern.dm:2	live	obj_item_flashlight_lantern_heretic	1	0
+proc	/obj/item/flashlight/lantern/heretic	Initialize	code/modules/antagonists/heretic/items/heretic_lantern.dm:23	mapload	yes	full	proc
+proc	/obj/item/flashlight/lantern/heretic	init_slapcrafting	code/modules/antagonists/heretic/items/heretic_lantern.dm:30		yes	full	proc
+proc	/obj/item/flashlight/lantern/heretic	set_light_on	code/modules/antagonists/heretic/items/heretic_lantern.dm:33	new_value	yes	full	proc
+proc	/obj/item/flashlight/lantern/heretic	equipped	code/modules/antagonists/heretic/items/heretic_lantern.dm:56	user,slot,initial	yes	full	proc
+proc	/obj/item/flashlight/lantern/heretic	dropped	code/modules/antagonists/heretic/items/heretic_lantern.dm:63	user,silent	yes	full	proc
+proc	/obj/item/flashlight/lantern/heretic	Destroy	code/modules/antagonists/heretic/items/heretic_lantern.dm:70		yes	full	proc
+proc	/obj/item/flashlight/lantern/heretic	light_updated	code/modules/antagonists/heretic/items/heretic_lantern.dm:75	source	yes	full	proc root
+proc	/obj/item/flashlight/lantern/heretic	process	code/modules/antagonists/heretic/items/heretic_lantern.dm:79	seconds_per_tick	yes	full	proc
+proc	/obj/item/flashlight/lantern/heretic	effect_pulse	code/modules/antagonists/heretic/items/heretic_lantern.dm:86	center,seconds_per_tick	yes	full	proc root
+proc	/obj/item/flashlight/lantern/heretic	try_effect_pulse	code/modules/antagonists/heretic/items/heretic_lantern.dm:97	seer,center	yes	full	proc root
 type	/obj/item/flashlight/slime	/obj/item/flashlight	code/game/objects/items/devices/flashlight.dm:800	live	obj_item_flashlight_slime	0	0
 type	/obj/item/flashlight/emp	/obj/item/flashlight	code/game/objects/items/devices/flashlight.dm:815	live	obj_item_flashlight_emp	1	0
 proc	/obj/item/flashlight/emp	Initialize	code/game/objects/items/devices/flashlight.dm:821	mapload	yes	full	proc
@@ -94362,8 +94362,8 @@ proc	/obj/effect/ebeam/reacting	on_turf_change	code/datums/beam.dm:503	source,pa
 proc	/obj/effect/ebeam/reacting	beam_entered	code/datums/beam.dm:512	entered	yes	full	proc root
 proc	/obj/effect/ebeam/reacting	beam_exited	code/datums/beam.dm:517	exited	yes	full	proc root
 proc	/obj/effect/ebeam/reacting	beam_turfs_changed	code/datums/beam.dm:522	post_change_callbacks	yes	full	proc root
-type	/obj/effect/ebeam/reacting/fire	/obj/effect/ebeam/reacting	code/modules/antagonists/heretic/magic/fire_blast.dm:186	inert	obj_effect_ebeam_reacting_fire	0	0
-proc	/obj/effect/ebeam/reacting/fire	beam_entered	code/modules/antagonists/heretic/magic/fire_blast.dm:188	entered	no	-	proc
+type	/obj/effect/ebeam/reacting/fire	/obj/effect/ebeam/reacting	code/modules/antagonists/heretic/magic/fire_blast.dm:186	live	obj_effect_ebeam_reacting_fire	1	0
+proc	/obj/effect/ebeam/reacting/fire	beam_entered	code/modules/antagonists/heretic/magic/fire_blast.dm:188	entered	yes	full	proc
 type	/obj/effect/ebeam/reacting/infrared	/obj/effect/ebeam/reacting	code/modules/assembly/infrared.dm:298	live	obj_effect_ebeam_reacting_infrared	0	0
 type	/obj/effect/ebeam/reacting/electrodes	/obj/effect/ebeam/reacting	code/modules/projectiles/projectile/energy/stun.dm:390	live	obj_effect_ebeam_reacting_electrodes	0	0
 type	/obj/effect/ebeam/tether	/obj/effect/ebeam	code/datums/components/tether.dm:341	live	obj_effect_ebeam_tether	0	0

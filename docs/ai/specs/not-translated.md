@@ -5235,11 +5235,18 @@ Rust Sower are data only and live, their belt and grenade wait for their paths b
 space or a low-pressure outdoor turf with its space hands), `items/crimson_cleaver.dm` whole (the lifesteal, the cleave, the
 boomerang throw, the curse on a heathen with its moods, particles and forced combat) and `items/hunter_rifle.dm` whole (the
 Lionhunter's Rifle with its scope, the aimed homing shot that carries the heretic to the victim, the reticle, the stripper clip).
+Part c1 translated the Path of Ash: `knowledge/ash_lore.dm` whole (the starting knowledge with the eye burn and the grasp refund, the
+lantern's candle check, the fiery blade, the Ashlord's Rite), `magic/ash_jaunt.dm`, `fire_blast.dm`, `nightwatcher_rebirth.dm` and
+`ash_ascension.dm` whole, the ash mark, the base heretic passive with the Vow of Destruction, the sickly blade (`items/heretic_blades.dm:1-100`
+and the ash blade), the Scorched Mantle (`items/heretic_armor.dm:102-211`), `items/heretic_lantern.dm` whole, the ash spirit and the
+summons' base `Initialize`. The ash column is in `ported_heretic_paths` (DV1455). The summon knowledge of the ash spirit was data only
+and live already. tg kept: the fire beam's damage and `fire_blasted` status ignore the heretic's own armour, and the Scorched Mantle's
+timer limb burn (`burn_limbs`) reads the owner after the mantle came off, so taking it off in the first seconds spares the limbs.
 Left:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `knowledge/` path lore, `magic/` but the grasp, the shadow cloak, Wave of Desperation and Space Phase, `status_effects/` but the dreams, the ghoul, the crucible's brews, the last resort, the forced combat, the corrosion curse and the paintings' effects (the paths' marks, the passives), `structures/` but the crucible and the carving knife, `items/heretic_armor.dm:100-1252` (each path's robes) | the paths, side knowledge and their spells, marks and passives (their types stay inert; DV1455 keeps the paths out of the tree) | a heretic | antagonists.md A17 b-f | (not translated) |
+| `knowledge/` path lore but the ash path's, `magic/` but the grasp, the shadow cloak, Wave of Desperation, Space Phase and the ash path's, `status_effects/` but the dreams, the ghoul, the crucible's brews, the last resort, the forced combat, the corrosion curse, the paintings' effects, the ash mark and the base and ash passives (the other paths' marks and passives), `structures/` but the crucible and the carving knife, `items/heretic_armor.dm:215-1252` (the other paths' robes), `items/heretic_blades.dm:100-` (the other paths' blades), `basic/heretic/` but the ash spirit (the other summons) | the other paths, their spells, marks, passives, blades and summons (their types stay inert; DV1455 keeps the paths out of the tree) | a heretic | antagonists.md A17 c2-f | (not translated) |
 | `status_effects/debuffs.dm:406` | the rusting painting's tile rust (`rust_heretic_act`, the root's no-op until the rust element) | Master of the Rusted Mountain's curse | antagonists.md A17 d (the rust path) | `status_effects/debuffs.cs` |
 | `items/heretic_necks.dm:37-131`, `:171-330` | the crimson medallion (flesh) and the moon amulet (moon) | a heretic of that path | antagonists.md A17 c-f | (not translated) |
 | `knowledge/side_knowledge/tier_one.dm:5` | the void cloak's item (`/obj/item/clothing/suit/hooded/cultrobes/void`, the knowledge is live) | a heretic | antagonists.md A17 c | (not translated) |

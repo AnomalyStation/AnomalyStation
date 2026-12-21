@@ -389,6 +389,12 @@ These are images only the patient sees (tg's client images, `override` on an inv
   (`icons/obj/weapons/guns/wide_guns.dmi` state `lionhunter`, its in-hands and back sprite `lionhunter`) and its stripper clip of
   three rough iron balls (`icons/obj/weapons/guns/ammo.dmi` `lionhunter_strip`). Meanwhile tg's sprites as upright camera-facing
   pictures (D460).
+- **The heretic's Path of Ash** (A17, `knowledge/ash_lore.dm`, `items/heretic_blades.dm`, `items/heretic_lantern.dm`,
+  `items/heretic_armor.dm`, `mob/living/basic/heretic/ash_spirit.dm`): the ashen blade, a hunk of molten, slag-warped metal shaped as a
+  crescent sickly blade (`icons/obj/weapons/khopesh.dmi` state `ash_blade`); the Scorched Mantle, a ragged blackened robe with a hood
+  (state `ash_armor`); the burning lantern, a green-tinted lantern
+  with a pulsing outline (`icons/obj/lighting.dmi` `lantern`); the ash spirit, a small fast cloud of ash trailing cinders
+  (`icons/mob/nonhuman-player/eldritch_mobs.dmi` `ash_walker`). Meanwhile tg's sprites as upright camera-facing pictures (D460).
 - **Drone camogear** (`chameleon/generic_chameleon_clothing.dm:159`, `:250`): the snowflake drone's holographic hat and mask; each
   takes the look of a chosen hat or mask, so it needs those models with a hologram shader on the drone's head. Meanwhile tg's sprites.
 

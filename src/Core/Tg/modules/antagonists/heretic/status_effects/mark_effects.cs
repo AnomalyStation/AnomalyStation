@@ -72,3 +72,35 @@ public partial class datum_status_effect_eldritch
         qdel(this); //what happens when this is procced.
     }
 }
+
+// MARK OF ASH
+// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:74
+public partial class datum_status_effect_eldritch_ash : datum_status_effect_eldritch
+{
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:79
+    public override async DmTask<object> on_creation(mob_living new_owner = null, params object[] __extra)
+    {
+        object dot = await base.on_creation(new_owner, __extra);
+        repetitions = max(1, Dm.num(Dm.arg(__extra, 0) ?? 5));
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:83
+    public override async DmTask on_effect()
+    {
+        if (owner is mob_living_carbon carbon_owner)
+        {
+            await carbon_owner.adjust_stamina_loss(6 * repetitions); // first one = 30 stam
+            await carbon_owner.adjust_fire_loss(3 * repetitions); // first one = 15 burn
+            foreach (mob_living_carbon victim in Dm.each<mob_living_carbon>(shuffle(range(1, carbon_owner))))
+            {
+                if (IS_HERETIC(victim) || victim == carbon_owner)
+                    continue;
+                await victim.apply_status_effect(type, repetitions - 1);
+                break;
+            }
+        }
+
+        await base.on_effect();
+    }
+}

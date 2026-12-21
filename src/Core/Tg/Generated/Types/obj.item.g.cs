@@ -19235,9 +19235,9 @@ public partial class obj_item_flashlight_lantern_jade_on : obj_item_flashlight_l
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/heretic_lantern.dm:2
-[DmPath("/obj/item/flashlight/lantern/heretic"), DmGeneratedOnly, DmInert]
-public partial class obj_item_flashlight_lantern_heretic : obj_item_flashlight_lantern
+// tg: code/modules/antagonists/heretic/items/heretic_lantern.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/flashlight/lantern/heretic")]
+public partial class obj_item_flashlight_lantern_heretic
 {
     public DmList effect_cds; // tg: code/modules/antagonists/heretic/items/heretic_lantern.dm:17
     public DmList tick_counts; // tg: code/modules/antagonists/heretic/items/heretic_lantern.dm:19

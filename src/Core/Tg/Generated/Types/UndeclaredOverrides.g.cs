@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 114 rows over 67 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 108 rows over 65 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -70,10 +70,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_melee_cultblade_haunted), "equipped"), // /obj/item/melee/cultblade/haunted (tg: code/modules/antagonists/cult/cult_items.dm:451)
         (typeof(obj_item_melee_cultblade_haunted), "ui_action_click"), // /obj/item/melee/cultblade/haunted (tg: code/modules/antagonists/cult/cult_items.dm:263)
         (typeof(obj_item_melee_cultblade_halberd), "throw_impact"), // /obj/item/melee/cultblade/halberd (tg: code/modules/antagonists/cult/cult_items.dm:848)
-        (typeof(obj_item_melee_sickly_blade), "afterattack"), // /obj/item/melee/sickly_blade (tg: code/modules/antagonists/heretic/items/heretic_blades.dm:97)
-        (typeof(obj_item_melee_sickly_blade), "attack_self"), // /obj/item/melee/sickly_blade (tg: code/modules/antagonists/heretic/items/heretic_blades.dm:58)
-        (typeof(obj_item_melee_sickly_blade), "pre_attack"), // /obj/item/melee/sickly_blade (tg: code/modules/antagonists/heretic/items/heretic_blades.dm:44)
-        (typeof(obj_item_melee_sickly_blade), "ranged_interact_with_atom"), // /obj/item/melee/sickly_blade (tg: code/modules/antagonists/heretic/items/heretic_blades.dm:100)
         (typeof(obj_item_melee_sickly_blade_dark), "afterattack"), // /obj/item/melee/sickly_blade/dark (tg: code/modules/antagonists/heretic/items/heretic_blades.dm:169)
         (typeof(obj_item_melee_sickly_blade_dark), "dropped"), // /obj/item/melee/sickly_blade/dark (tg: code/modules/antagonists/heretic/items/heretic_blades.dm:195)
         (typeof(obj_item_melee_sickly_blade_cursed), "attack_self_secondary"), // /obj/item/melee/sickly_blade/cursed (tg: code/modules/antagonists/heretic/items/heretic_blades.dm:265)
@@ -87,8 +83,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_restraints_legcuffs_bola_cult), "attack_hand"), // /obj/item/restraints/legcuffs/bola/cult (tg: code/modules/antagonists/cult/cult_items.dm:544)
         (typeof(obj_item_restraints_legcuffs_bola_cult), "throw_impact"), // /obj/item/restraints/legcuffs/bola/cult (tg: code/modules/antagonists/cult/cult_items.dm:561)
         (typeof(obj_item_shield_mirror), "throw_impact"), // /obj/item/shield/mirror (tg: code/modules/antagonists/cult/cult_items.dm:1156)
-        (typeof(obj_item_flashlight_lantern_heretic), "dropped"), // /obj/item/flashlight/lantern/heretic (tg: code/modules/antagonists/heretic/items/heretic_lantern.dm:63)
-        (typeof(obj_item_flashlight_lantern_heretic), "equipped"), // /obj/item/flashlight/lantern/heretic (tg: code/modules/antagonists/heretic/items/heretic_lantern.dm:56)
         (typeof(obj_item_analyzer_hilbertsanalyzer), "interact_with_atom"), // /obj/item/analyzer/hilbertsanalyzer (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:579)
         (typeof(obj_item_throwing_star_stamina_ninja), "throw_impact"), // /obj/item/throwing_star/stamina/ninja (tg: code/modules/mod/modules/modules_ninja.dm:149)
         (typeof(obj_item_abductor_gizmo), "attack_self"), // /obj/item/abductor/gizmo (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:37)

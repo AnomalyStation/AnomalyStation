@@ -4521,9 +4521,9 @@ public partial class datum_action_cooldown_spell_pointed_apetra_vulnera : datum_
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/ash_ascension.dm:104
-[DmPath("/datum/action/cooldown/spell/pointed/ash_beams"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_pointed_ash_beams : datum_action_cooldown_spell_pointed
+// tg: code/modules/antagonists/heretic/magic/ash_ascension.dm:104 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/pointed/ash_beams")]
+public partial class datum_action_cooldown_spell_pointed_ash_beams
 {
     public float flame_line_length = 15; // tg: code/modules/antagonists/heretic/magic/ash_ascension.dm:120
 
@@ -5929,9 +5929,9 @@ public partial class datum_action_cooldown_spell_aoe_moon_ringleader : datum_act
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/nightwatcher_rebirth.dm:2
-[DmPath("/datum/action/cooldown/spell/aoe/fiery_rebirth"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_aoe_fiery_rebirth : datum_action_cooldown_spell_aoe
+// tg: code/modules/antagonists/heretic/magic/nightwatcher_rebirth.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/aoe/fiery_rebirth")]
+public partial class datum_action_cooldown_spell_aoe_fiery_rebirth
 {
     public object victims_counter; // tg: code/modules/antagonists/heretic/magic/nightwatcher_rebirth.dm:19
 
@@ -6603,9 +6603,9 @@ public partial class datum_action_cooldown_spell_shapeshift_wolf : datum_action_
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/ash_ascension.dm:3
-[DmPath("/datum/action/cooldown/spell/fire_sworn"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_fire_sworn : datum_action_cooldown_spell
+// tg: code/modules/antagonists/heretic/magic/ash_ascension.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/fire_sworn")]
+public partial class datum_action_cooldown_spell_fire_sworn
 {
     public float fire_radius = 1; // tg: code/modules/antagonists/heretic/magic/ash_ascension.dm:18
     public float? duration = 600; // tg: code/modules/antagonists/heretic/magic/ash_ascension.dm:20
@@ -6627,9 +6627,9 @@ public partial class datum_action_cooldown_spell_fire_sworn : datum_action_coold
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/ash_ascension.dm:64
-[DmPath("/datum/action/cooldown/spell/fire_cascade"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_fire_cascade : datum_action_cooldown_spell
+// tg: code/modules/antagonists/heretic/magic/ash_ascension.dm:64 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/fire_cascade")]
+public partial class datum_action_cooldown_spell_fire_cascade
 {
     public float flame_radius = 4; // tg: code/modules/antagonists/heretic/magic/ash_ascension.dm:80
 
@@ -6652,7 +6652,7 @@ public partial class datum_action_cooldown_spell_fire_cascade : datum_action_coo
 }
 
 // tg: code/modules/antagonists/heretic/magic/ash_ascension.dm:99
-[DmPath("/datum/action/cooldown/spell/fire_cascade/big"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/spell/fire_cascade/big"), DmGeneratedOnly]
 public partial class datum_action_cooldown_spell_fire_cascade_big : datum_action_cooldown_spell_fire_cascade
 {
     // tg: code/modules/antagonists/heretic/magic/ash_ascension.dm:99
@@ -6701,9 +6701,9 @@ public partial class datum_action_cooldown_spell_jaunt_ethereal_jaunt
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/ash_jaunt.dm:2
-[DmPath("/datum/action/cooldown/spell/jaunt/ethereal_jaunt/ash"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_jaunt_ethereal_jaunt_ash : datum_action_cooldown_spell_jaunt_ethereal_jaunt
+// tg: code/modules/antagonists/heretic/magic/ash_jaunt.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/jaunt/ethereal_jaunt/ash")]
+public partial class datum_action_cooldown_spell_jaunt_ethereal_jaunt_ash
 {
     // tg: code/modules/antagonists/heretic/magic/ash_jaunt.dm:2
     public datum_action_cooldown_spell_jaunt_ethereal_jaunt_ash()
@@ -6730,7 +6730,7 @@ public partial class datum_action_cooldown_spell_jaunt_ethereal_jaunt_ash : datu
 }
 
 // tg: code/modules/antagonists/heretic/magic/ash_jaunt.dm:28
-[DmPath("/datum/action/cooldown/spell/jaunt/ethereal_jaunt/ash/long"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/spell/jaunt/ethereal_jaunt/ash/long"), DmGeneratedOnly]
 public partial class datum_action_cooldown_spell_jaunt_ethereal_jaunt_ash_long : datum_action_cooldown_spell_jaunt_ethereal_jaunt_ash
 {
     // tg: code/modules/antagonists/heretic/magic/ash_jaunt.dm:28
@@ -7171,9 +7171,9 @@ public partial class datum_action_cooldown_spell_charged_beam
     public atom initial_target; // tg: code/modules/spells/spell_types/charged/_charged.dm:120
 }
 
-// tg: code/modules/antagonists/heretic/magic/fire_blast.dm:2
-[DmPath("/datum/action/cooldown/spell/charged/beam/fire_blast"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_charged_beam_fire_blast : datum_action_cooldown_spell_charged_beam
+// tg: code/modules/antagonists/heretic/magic/fire_blast.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/charged/beam/fire_blast")]
+public partial class datum_action_cooldown_spell_charged_beam_fire_blast
 {
     public float beam_duration = 20; // tg: code/modules/antagonists/heretic/magic/fire_blast.dm:23
     public float empowered_cast = 0; // tg: code/modules/antagonists/heretic/magic/fire_blast.dm:25

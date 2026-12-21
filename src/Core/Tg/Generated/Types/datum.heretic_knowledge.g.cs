@@ -714,9 +714,9 @@ public partial class datum_heretic_knowledge_limited_amount_starting
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/ash_lore.dm:49
-[DmPath("/datum/heretic_knowledge/limited_amount/starting/base_ash"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_limited_amount_starting_base_ash : datum_heretic_knowledge_limited_amount_starting
+// tg: code/modules/antagonists/heretic/knowledge/ash_lore.dm:49 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/limited_amount/starting/base_ash")]
+public partial class datum_heretic_knowledge_limited_amount_starting_base_ash
 {
     // tg: code/modules/antagonists/heretic/knowledge/ash_lore.dm:49
     public datum_heretic_knowledge_limited_amount_starting_base_ash()
@@ -1014,9 +1014,9 @@ public partial class datum_heretic_knowledge_blade_upgrade
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/ash_lore.dm:159
-[DmPath("/datum/heretic_knowledge/blade_upgrade/ash"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_blade_upgrade_ash : datum_heretic_knowledge_blade_upgrade
+// tg: code/modules/antagonists/heretic/knowledge/ash_lore.dm:159 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/blade_upgrade/ash")]
+public partial class datum_heretic_knowledge_blade_upgrade_ash
 {
     // tg: code/modules/antagonists/heretic/knowledge/ash_lore.dm:159
     public datum_heretic_knowledge_blade_upgrade_ash()
@@ -1360,9 +1360,9 @@ public partial class datum_heretic_knowledge_ultimate
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/ash_lore.dm:190
-[DmPath("/datum/heretic_knowledge/ultimate/ash_final"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_ultimate_ash_final : datum_heretic_knowledge_ultimate
+// tg: code/modules/antagonists/heretic/knowledge/ash_lore.dm:190 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/ultimate/ash_final")]
+public partial class datum_heretic_knowledge_ultimate_ash_final
 {
     // tg: code/modules/antagonists/heretic/knowledge/ash_lore.dm:190
     public datum_heretic_knowledge_ultimate_ash_final()
@@ -1721,9 +1721,9 @@ public partial class datum_heretic_knowledge_armor_void : datum_heretic_knowledg
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/ash_lore.dm:129
-[DmPath("/datum/heretic_knowledge/nightwatchers_lantern"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_nightwatchers_lantern : datum_heretic_knowledge
+// tg: code/modules/antagonists/heretic/knowledge/ash_lore.dm:129 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/nightwatchers_lantern")]
+public partial class datum_heretic_knowledge_nightwatchers_lantern
 {
     // tg: code/modules/antagonists/heretic/knowledge/ash_lore.dm:129
     public datum_heretic_knowledge_nightwatchers_lantern()

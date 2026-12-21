@@ -2166,9 +2166,9 @@ public partial class obj_item_melee_cultblade_halberd : obj_item_melee_cultblade
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/heretic_blades.dm:3
-[DmPath("/obj/item/melee/sickly_blade"), DmGeneratedOnly, DmInert]
-public partial class obj_item_melee_sickly_blade : obj_item_melee
+// tg: code/modules/antagonists/heretic/items/heretic_blades.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/item/melee/sickly_blade")]
+public partial class obj_item_melee_sickly_blade
 {
     public string after_use_message = ""; // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:27
     public float escape_attempts = 0; // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:29
@@ -2211,7 +2211,7 @@ public partial class obj_item_melee_sickly_blade : obj_item_melee
 }
 
 // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:106
-[DmPath("/obj/item/melee/sickly_blade/rust"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/melee/sickly_blade/rust"), DmGeneratedOnly]
 public partial class obj_item_melee_sickly_blade_rust : obj_item_melee_sickly_blade
 {
     // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:106
@@ -2226,7 +2226,7 @@ public partial class obj_item_melee_sickly_blade_rust : obj_item_melee_sickly_bl
 }
 
 // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:115
-[DmPath("/obj/item/melee/sickly_blade/ash"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/melee/sickly_blade/ash"), DmGeneratedOnly]
 public partial class obj_item_melee_sickly_blade_ash : obj_item_melee_sickly_blade
 {
     // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:115
@@ -2257,7 +2257,7 @@ public partial class obj_item_melee_sickly_blade_flesh : obj_item_melee_sickly_b
 }
 
 // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:149
-[DmPath("/obj/item/melee/sickly_blade/void"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/melee/sickly_blade/void"), DmGeneratedOnly]
 public partial class obj_item_melee_sickly_blade_void : obj_item_melee_sickly_blade
 {
     // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:149
@@ -2290,7 +2290,7 @@ public partial class obj_item_melee_sickly_blade_dark : obj_item_melee_sickly_bl
 }
 
 // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:212
-[DmPath("/obj/item/melee/sickly_blade/cosmic"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/melee/sickly_blade/cosmic"), DmGeneratedOnly]
 public partial class obj_item_melee_sickly_blade_cosmic : obj_item_melee_sickly_blade
 {
     // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:212
@@ -2305,7 +2305,7 @@ public partial class obj_item_melee_sickly_blade_cosmic : obj_item_melee_sickly_
 }
 
 // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:221
-[DmPath("/obj/item/melee/sickly_blade/lock"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/melee/sickly_blade/lock"), DmGeneratedOnly]
 public partial class obj_item_melee_sickly_blade_lock : obj_item_melee_sickly_blade
 {
     // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:221
@@ -2322,7 +2322,7 @@ public partial class obj_item_melee_sickly_blade_lock : obj_item_melee_sickly_bl
 }
 
 // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:232
-[DmPath("/obj/item/melee/sickly_blade/moon"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/melee/sickly_blade/moon"), DmGeneratedOnly]
 public partial class obj_item_melee_sickly_blade_moon : obj_item_melee_sickly_blade
 {
     // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:232

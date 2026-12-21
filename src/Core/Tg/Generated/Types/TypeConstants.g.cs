@@ -11112,6 +11112,11 @@ public static partial class TypeOrder
 13715	f116
 13716	f62
 13717	f118
+#channel_time
+1065	f30
+1101	f100
+1103	f25
+1105	f50
 #charge_boost
 34553	f0
 #charges
@@ -40714,6 +40719,9 @@ public static partial class TypeOrder
 43082	rsound/items/weapons/gun/general/mountedgun.ogg
 43085	rsound/items/weapons/thermalpistol.ogg
 43086	rsound/items/xbow_lock.ogg
+#fire_stack_decay_rate
+20956	f-0.55
+20977	f-5
 #firing_effect_type
 23430	y/obj/effect/temp_visual/dir_setting/firing_effect
 23431	y/obj/effect/temp_visual/dir_setting/firing_effect/red

@@ -8292,9 +8292,9 @@ public partial class mob_living_basic_heretic_summon
     }
 }
 
-// tg: code/modules/mob/living/basic/heretic/ash_spirit.dm:5
-[DmPath("/mob/living/basic/heretic_summon/ash_spirit"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_heretic_summon_ash_spirit : mob_living_basic_heretic_summon
+// tg: code/modules/mob/living/basic/heretic/ash_spirit.dm:5 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/heretic_summon/ash_spirit")]
+public partial class mob_living_basic_heretic_summon_ash_spirit
 {
     // tg: code/modules/mob/living/basic/heretic/ash_spirit.dm:5
     public mob_living_basic_heretic_summon_ash_spirit()

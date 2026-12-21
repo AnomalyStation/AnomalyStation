@@ -83,7 +83,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A14 | Nightmare, paradox clone, slaughter and laughter demons, the wizard's last rows | 2 | 10 | 1.5 d | done (two parts: the nightmare and the paradox clone; the demons and the wizard's last rows) |
 | A15 | Revenant | 1 | 6 | 1.5 d | done (branch a15, 3 parts) |
 | A16 | Spies | 1 | 3 | 1.5 d | done |
-| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core; b1 done: the sacrifice; b2 done: tier one and tier two side knowledge with the curses; b3 done (part 1: the rune carver, the armour, the Mask of Madness, the forced combat; part 2: the Shattered Ritual and the ghoul, the Mansus backdoor; part 3: tier four, Space Phase, the Crimson Cleaver, the Lionhunter's Rifle); next c) |
+| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core; b1 done: the sacrifice; b2 done: tier one and tier two side knowledge with the curses; b3 done (part 1: the rune carver, the armour, the Mask of Madness, the forced combat; part 2: the Shattered Ritual and the ghoul, the Mansus backdoor; part 3: tier four, Space Phase, the Crimson Cleaver, the Lionhunter's Rifle); c1 done: the Path of Ash; next c2, the Path of Void) |
 | A18 | Blood cult | 3 (a-c) | 30 | 5 d | planned |
 | A19 | Abductors | 2 (a-b) | 11 | 3 d | planned |
 | A20 | The blob's finish (blob.md B4-B7) | 4 (a-d) | 11 | 6 d | planned |
@@ -480,6 +480,23 @@ and `items/hunter_rifle.dm` whole (the Lionhunter's Rifle with its scope and str
 only from ballistic casings; an aimed shot at a living target past four tiles takes 0.2 s a tile under a spinning reticle its viewers
 see, then homes through walls with the heretic inside it). The rune's requirements now show a knowledge's single line of extra
 requirements (the cleaver's blood). No deviations. Tests: HereticTierFourTests 4, Meta HereticGameplayTests 1 more. Next: c.
+
+**A17 c1** (the heretic's Path of Ash). `knowledge/ash_lore.dm` (Nightwatcher's Secret: its grasp burns the eyes of a victim who still sees,
+its mark refunds three quarters of the grasp's cooldown; the candle check of the Nightwatcher's Lantern; the fiery blade; the Ashlord's Rite,
+which takes only burning or burn-husked bodies and on ascension grants Oath of Flame and the Greater Fire Cascade, doubles Volcano Blast's
+chain, shortens its beam and cooldown, cuts Nightwatcher's Rebirth's cooldown and gives the fire, bomb, breath, cold, heat and pressure
+immunities), `magic/ash_jaunt.dm`, `magic/fire_blast.dm` (the charged chain beam, its blast effect and the fire beam that burns whoever
+walks through it, the Scorched Mantle's empowered cast), `magic/nightwatcher_rebirth.dm` and `magic/ash_ascension.dm` (Oath of Flame's
+fire ring, both fire cascades and the unused Nightwatcher's Rite) whole, the ash mark (`status_effects/mark_effects.dm:74-94`), the
+Vow of Destruction with the base heretic passive (`status_effects/heretic_passive.dm:1-135`), the sickly blade whole
+(`items/heretic_blades.dm:1-100`; its shatter-to-safety, the stun for a stranger who swings it, the signals the knowledges listen to),
+the Scorched Mantle with its flame toggle (`items/heretic_armor.dm:102-211`), the Nightwatcher's Lantern whole
+(`items/heretic_lantern.dm`: the pulse that burns the eyes of who looks, weighed against nearby light and eye protection, and the trance a
+long look can end in), the ash spirit (`mob/living/basic/heretic/ash_spirit.dm`) and the summons' base `Initialize` (death drops and the
+heretic summon trait). The ash column is open (`ported_heretic_paths`, DV1455): the tree, the starting knowledge and the paths tab show it.
+The roundstart ruleset stays as it was until the Path of Void lands. The first run of `determine_drafted_knowledge` showed a bad cast in
+the draft's tier pick (the draft of a path had never run before), fixed. Tests: HereticAshPathTests 11, Meta HereticGameplayTests 1 more
+(Volcano Blast and Ashen Passage through a client's action buttons). Next: c2.
 
 **A23 a** (the space pirates). The antagonist and its team (`pirate.dm`: piratespeak, the crew's loot objective counted at the
 cargo hold pad of the pirates' ship, the round-end report), the nine gangs (`pirate_gangs.dm`: the light pool of rogues,
