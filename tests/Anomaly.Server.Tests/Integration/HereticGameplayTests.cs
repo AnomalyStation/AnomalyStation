@@ -719,6 +719,41 @@ public class HereticGameplayTests
         Assert.Empty(runtimes);
     }
 
+    [MetaServerFact]
+    public void On_MetaStation_a_lock_heretic_presses_Caretakers_Last_Refuge_and_turns_translucent_and_intangible()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 18829, TimeoutSteps = 60000 },
+            MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
+        RealHeadlessWorld.Player her = w.Join("Heretic");
+        var heretic = (mob_living_carbon_human)w.MobOf(her);
+        w.Run(4 * Second);
+        var runtimes = new List<Exception>();
+        Action<Exception> previous = w.World.RuntimeErrorSink;
+        w.World.RuntimeErrorSink = e => { runtimes.Add(e); previous?.Invoke(e); };
+
+        Do(w, () => Waiting.NoSleep(heretic.mind.add_antag_datum(typeof(datum_antagonist_heretic))));
+        w.Run(2 * Second);
+        var refuge = In(w, () =>
+        {
+            var antag = GET_HERETIC(heretic);
+            antag.unlimited_blades = 1;
+            Waiting.NoSleep(antag.gain_knowledge(typeof(datum_heretic_knowledge_limited_amount_starting_base_lock), HERETIC_KNOWLEDGE_START));
+            Waiting.NoSleep(antag.gain_knowledge(typeof(datum_heretic_knowledge_spell_caretaker_refuge)));
+            return Dm.locate<datum_action_cooldown_spell_caretaker>(heretic.actions);
+        });
+        w.Run(Second);
+        Assert.NotNull(refuge);
+        Assert.Null(In(w, () => heretic.has_status_effect(typeof(datum_status_effect_caretaker_refuge))));
+
+        long button = In(w, () => ((atom_movable_screen_movable_action_button)refuge.viewers[heretic.hud_used]).dm_id);
+        Assert.True(her.Session.Click(new ClickTarget(TargetKind.Screen, button, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None));
+        w.Run(2 * Second);
+        Assert.NotNull(In(w, () => heretic.has_status_effect(typeof(datum_status_effect_caretaker_refuge))));
+        Assert.Equal(0, In(w, () => Dm.num(heretic.density)));
+
+        Assert.Empty(runtimes);
+    }
+
     private static void Submit(RealHeadlessWorld w, RealHeadlessWorld.Player p, string entry)
     {
         UiWindowState window = p.Session.Replica.UiWindows.Values.FirstOrDefault(v => v.Interface == "ListInputWindow");

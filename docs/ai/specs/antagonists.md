@@ -83,7 +83,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A14 | Nightmare, paradox clone, slaughter and laughter demons, the wizard's last rows | 2 | 10 | 1.5 d | done (two parts: the nightmare and the paradox clone; the demons and the wizard's last rows) |
 | A15 | Revenant | 1 | 6 | 1.5 d | done (branch a15, 3 parts) |
 | A16 | Spies | 1 | 3 | 1.5 d | done |
-| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core; b1 done: the sacrifice; b2 done: tier one and tier two side knowledge with the curses; b3 done (part 1: the rune carver, the armour, the Mask of Madness, the forced combat; part 2: the Shattered Ritual and the ghoul, the Mansus backdoor; part 3: tier four, Space Phase, the Crimson Cleaver, the Lionhunter's Rifle); c1 done: the Path of Ash; c2 done: the Path of Void and the roundstart ruleset live; d1 done: the Path of Rust; d2 done: the Path of Flesh; e1 done: the Path of Blades; e2 done: the Path of Cosmos) |
+| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core; b1 done: the sacrifice; b2 done: tier one and tier two side knowledge with the curses; b3 done (part 1: the rune carver, the armour, the Mask of Madness, the forced combat; part 2: the Shattered Ritual and the ghoul, the Mansus backdoor; part 3: tier four, Space Phase, the Crimson Cleaver, the Lionhunter's Rifle); c1 done: the Path of Ash; c2 done: the Path of Void and the roundstart ruleset live; d1 done: the Path of Rust; d2 done: the Path of Flesh; e1 done: the Path of Blades; e2 done: the Path of Cosmos; f1 done: the Path of Knock) |
 | A18 | Blood cult | 3 (a-c) | 30 | 5 d | planned |
 | A19 | Abductors | 2 (a-b) | 11 | 3 d | planned |
 | A20 | The blob's finish (blob.md B4-B7) | 4 (a-d) | 11 | 6 d | planned |
@@ -565,6 +565,23 @@ its player) with the death-linked component, the death explosion and AI target-o
 cosmic column is in `ported_heretic_paths` (DV1455, now ash, void, rust, flesh, blades and cosmos). The Star Gazer is not see-through
 for the camera behind it (DV1463). Tests: HereticCosmicPathTests 8 (seeds 18810-18817), Meta HereticGameplayTests 1 more (Cosmic Rune
 through a client's action button, seed 18818); the roundstart test now pins the lock path as not ported. Next: f (the lock and moon paths).
+
+**A17 f1** (the heretic's Path of Knock). `knowledge/lock_lore.dm` whole (A Steward's Secret: its grasp casts without a word and rolls the
+victim's jumpsuit down, the secondary grasp unbolts an airlock, authenticates a terminal, unlocks a turret control, frees an exosuit and
+throws its pilot out, and with the passive's last level keeps most of its charge; Key Keeper's Burden, Concierge's Rite, the Opening
+Blade, Caretaker's Last Refuge and the ascension that tears a rift to the Labyrinth), `items/keyring.dm` whole (the Eldritch Card that
+eats IDs and links a pair of doors with portals: a heretic goes through, a heathen lands on a random airlock and is battered; Ctrl-click
+inverts them), `items/labyrinth_handbook.dm` whole (the barrier of paper only a heretic passes, five charges that come back),
+`magic/burglar_finesse.dm`, `magic/caretaker.dm` with the refuge status (`status_effects/buffs.dm:290-345`: translucent, intangible,
+no hands or spells, cancelled by a null rod), `magic/ascended_shapeshift.dm` (the four summons, stronger and bigger, tearing walls),
+`structures/lock_final.dm` (the rift that polls the ghosts, turns each into a random eldritch monster in the heretic's faction and
+closes when the heretic dies, with its destabilising tear), the lock mark (the victim's access is refused), the Open Invitation passive
+(shock immunity, cheaper shop, x-ray, the grasp that keeps its charge), the key blade (a crowbar), the Shifting Guise (digital camo, quiet
+steps, unknown face and voice; a stranger who wears it drops everything) and the fire shark (`basic/heretic/fire_shark.dm` with
+`death_gases.dm`: the small plasma-bleeding flier). The lock column is in `ported_heretic_paths` (DV1455, now ash, void, rust, flesh,
+blades, cosmos and knock). The ascended forms are not see-through for the camera behind them (DV1463). Tests: HereticLockPathTests 9
+(seeds 18820-18828), Meta HereticGameplayTests 1 more (Caretaker's Last Refuge through a client's action button, seed 18829); the
+roundstart test now pins the moon path as not ported. Next: f2 (the moon path).
 
 **A23 a** (the space pirates). The antagonist and its team (`pirate.dm`: piratespeak, the crew's loot objective counted at the
 cargo hold pad of the pirates' ship, the round-end report), the nine gangs (`pirate_gangs.dm`: the light pool of rogues,

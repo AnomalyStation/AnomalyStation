@@ -1992,9 +1992,9 @@ public partial class obj_effect_forcefield_wizard
     public datum_weakref caster_weakref; // tg: code/game/objects/effects/forcefields.dm:25
 }
 
-// tg: code/modules/antagonists/heretic/items/labyrinth_handbook.dm:2
-[DmPath("/obj/effect/forcefield/wizard/heretic"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_forcefield_wizard_heretic : obj_effect_forcefield_wizard
+// tg: code/modules/antagonists/heretic/items/labyrinth_handbook.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/effect/forcefield/wizard/heretic")]
+public partial class obj_effect_forcefield_wizard_heretic
 {
     // tg: code/modules/antagonists/heretic/items/labyrinth_handbook.dm:2
     public obj_effect_forcefield_wizard_heretic()
@@ -4937,30 +4937,12 @@ public partial class obj_effect_heretic_rune_big
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/keyring.dm:2
-[DmPath("/obj/effect/lock_portal"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_lock_portal : obj_effect
+// tg: code/modules/antagonists/heretic/items/keyring.dm:2 (the vars the hand-written class does not declare)
+[DmPath("/obj/effect/lock_portal")]
+public partial class obj_effect_lock_portal
 {
-    public Type destination; // tg: code/modules/antagonists/heretic/items/keyring.dm:15
     public obj_machinery_door our_airlock; // tg: code/modules/antagonists/heretic/items/keyring.dm:17
     public float inverted = 0; // tg: code/modules/antagonists/heretic/items/keyring.dm:19
-
-    // tg: code/modules/antagonists/heretic/items/keyring.dm:2
-    public obj_effect_lock_portal()
-    {
-        name = "crack in reality";
-        desc = "A crack in space, impossibly deep and painful to the eyes. Definitely not safe.";
-        icon = Dm.resource("icons/effects/eldritch.dmi");
-        icon_state = "realitycrack";
-        light_system = 1;
-        light_power = 1;
-        light_on = 1;
-        light_color = "#008000";
-        light_range = 3;
-        opacity = 1;
-        density = 0;
-        layer = 3;
-    }
 }
 
 // tg: code/modules/antagonists/heretic/magic/cosmic_runes.dm:54 (the var block of a hand-written class)

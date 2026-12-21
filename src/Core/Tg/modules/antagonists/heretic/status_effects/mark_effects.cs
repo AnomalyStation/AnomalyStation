@@ -289,3 +289,28 @@ public partial class datum_status_effect_eldritch_cosmic : datum_status_effect_e
         await base.on_effect();
     }
 }
+
+// MARK OF LOCK
+// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:236
+public partial class datum_status_effect_eldritch_lock : datum_status_effect_eldritch
+{
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:240
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        object dot = await base.on_apply(__extra);
+        RegisterSignal(owner, COMSIG_MOB_TRIED_ACCESS, nameof(attempt_access));
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:244
+    public override async DmTask<object> on_remove()
+    {
+        UnregisterSignal(owner, COMSIG_MOB_TRIED_ACCESS);
+        return await base.on_remove();
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:248
+    [SignalHandler]
+    public virtual object attempt_access(datum source = null, obj door_attempt = null)
+        => ACCESS_DISALLOWED;
+}

@@ -807,9 +807,9 @@ public partial class obj_item_card_id_advanced_bountyhunter_ert : obj_item_card_
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/keyring.dm:98
-[DmPath("/obj/item/card/id/advanced/heretic"), DmGeneratedOnly, DmInert]
-public partial class obj_item_card_id_advanced_heretic : obj_item_card_id_advanced
+// tg: code/modules/antagonists/heretic/items/keyring.dm:98 (the var block of a hand-written class)
+[DmPath("/obj/item/card/id/advanced/heretic")]
+public partial class obj_item_card_id_advanced_heretic
 {
     public DmList fused_ids; // tg: code/modules/antagonists/heretic/items/keyring.dm:100
     public obj_effect_lock_portal portal_one; // tg: code/modules/antagonists/heretic/items/keyring.dm:102

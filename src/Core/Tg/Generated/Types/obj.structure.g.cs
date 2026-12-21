@@ -14614,9 +14614,9 @@ public partial class obj_structure_bouncy_castle
     }
 }
 
-// tg: code/modules/antagonists/heretic/structures/lock_final.dm:2
-[DmPath("/obj/structure/lock_tear"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_lock_tear : obj_structure
+// tg: code/modules/antagonists/heretic/structures/lock_final.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/structure/lock_tear")]
+public partial class obj_structure_lock_tear
 {
     public datum_mind ascendee; // tg: code/modules/antagonists/heretic/structures/lock_final.dm:16
     public float gathering_candidates = 1; // tg: code/modules/antagonists/heretic/structures/lock_final.dm:18

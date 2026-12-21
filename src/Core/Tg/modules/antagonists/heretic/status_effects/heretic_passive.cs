@@ -736,3 +736,74 @@ public static partial class GlobalProcs
             new_field.slows_projectiles__proc();
     }
 }
+
+//---- Lock Passive
+// On gain you can understand and speak every language
+// Level 1 Shock immunity + Side knowledge is cheaper
+// Level 2 Gains X-ray Vision
+// Level 3 your grasp no longer goes on cooldown when opening things
+// tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:442
+public partial class datum_status_effect_heretic_passive_lock : datum_status_effect_heretic_passive
+{
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:459
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        object dot = await base.on_apply(__extra);
+        if (heretic_datum == null)
+            return dot;
+        ADD_TRAIT(owner, TRAIT_SHOCKIMMUNE, REF(this));
+        RegisterSignal(heretic_datum, COMSIG_HERETIC_SHOP_SETUP, nameof(on_shop_setup)); // Just in case we are applying this after the shop was set up
+        RegisterSignal(heretic_datum, COMSIG_HERETIC_RESEARCHED_KNOWLEDGE, nameof(on_research)); // Recharge spells whenever we research something
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:465
+    public override void heretic_level_upgrade(datum source = null)
+    {
+        base.heretic_level_upgrade(source);
+        ADD_TRAIT(owner, TRAIT_XRAY_VISION, REF(this));
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:469
+    public override void heretic_level_final(datum source = null)
+    {
+        base.heretic_level_final(source);
+        ADD_TRAIT(owner, TRAIT_LOCK_GRASP_UPGRADED, REF(this));
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:473
+    public override async DmTask<object> on_remove()
+    {
+        if (heretic_datum != null)
+        {
+            UnregisterSignal(heretic_datum, COMSIG_HERETIC_SHOP_SETUP);
+            UnregisterSignal(heretic_datum, COMSIG_HERETIC_RESEARCHED_KNOWLEDGE);
+        }
+        owner.remove_traits(Dm.list(TRAIT_SHOCKIMMUNE, TRAIT_XRAY_VISION, TRAIT_LOCK_GRASP_UPGRADED), REF(this));
+        return await base.on_remove();
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:479
+    [SignalHandler]
+    public virtual void on_shop_setup(datum_antagonist_heretic heretic_datum = null)
+    {
+        var shop = heretic_datum.heretic_shops[HERETIC_KNOWLEDGE_SHOP] as DmList;
+        foreach (object knowledge_type in Dm.each<object>(shop))
+        {
+            if (shop[knowledge_type] is DmList heretic_info)
+                heretic_info[HKT_COST] = max(1, Dm.num(heretic_info[HKT_COST]) - 1); // Reduce cost by 1, minimum of 1
+        }
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:487
+    [SignalHandler]
+    public virtual void on_research(datum source = null, datum_heretic_knowledge researched_knowledge = null)
+    {
+        points_to_recharge -= Dm.num(researched_knowledge.cost);
+        if (points_to_recharge <= 0)
+        {
+            recharge_spells();
+            points_to_recharge = 2;
+        }
+    }
+}

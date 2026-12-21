@@ -1,7 +1,7 @@
 // Translated from tgstation (snapshot 1d99bd7f): code/modules/antagonists/heretic/items/heretic_armor.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 // The eldritch robes and their hood (heretic_armor.dm:1-99), the armour the Armorer's Ritual makes, and the Scorched Mantle of the
-// Path of Ash, the Path of Rust and the Path of Void. The Starwoven Cloak of the Path of Cosmos follows. The robes of the lock and moon paths come with their paths.
+// Path of Ash, the Path of Rust and the Path of Void. The Starwoven Cloak of the Path of Cosmos and the Shifting Guise of the Path of Knock follow. The moon robes come with their path.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -859,5 +859,40 @@ public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch_cosmic :
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_radiation_protected_clothing)));
         return dot;
+    }
+}
+
+// Lock
+// Gives you digital camo, silences your footsteps and makes you un-examineable
+// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:485
+public partial class obj_item_clothing_suit_hooded_cultrobes_eldritch_lock : obj_item_clothing_suit_hooded_cultrobes_eldritch
+{
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:493
+    public override void on_robes_gained(mob_living user = null)
+    {
+        Waiting.NoSleep(user.AddElement(typeof(datum_element_digitalcamo)));
+        user.add_traits(Dm.list(TRAIT_SILENT_FOOTSTEPS, TRAIT_UNKNOWN_APPEARANCE, TRAIT_UNKNOWN_VOICE), REF(this));
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:497
+    public override void on_robes_lost(mob_living user = null)
+    {
+        user.RemoveElement(typeof(datum_element_digitalcamo));
+        user.remove_traits(Dm.list(TRAIT_SILENT_FOOTSTEPS, TRAIT_UNKNOWN_APPEARANCE, TRAIT_UNKNOWN_VOICE), REF(this));
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:501
+    public override void robes_side_effect(mob_living user = null)
+    {
+        if (user is not mob_living_carbon victim)
+            return;
+        var things = victim.get_equipped_items(ALL);
+        var our_turf = get_turf(victim);
+        var nearby_turfs = Dm.sub(RANGE_TURFS(5, our_turf), our_turf);
+        foreach (obj_item to_throw in Dm.each<obj_item>(things))
+        {
+            if (Dm.truthy(Waiting.NoSleep(user.dropItemToGround(to_throw))))
+                Waiting.NoSleep(to_throw.safe_throw_at(pick(nearby_turfs) as atom, 2, 1, spin: TRUE));
+        }
     }
 }

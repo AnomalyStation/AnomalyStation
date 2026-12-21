@@ -387,9 +387,9 @@ public partial class datum_heretic_knowledge_spell_burglar_finesse : datum_heret
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:219
-[DmPath("/datum/heretic_knowledge/spell/caretaker_refuge"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_spell_caretaker_refuge : datum_heretic_knowledge_spell
+// tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:219 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/spell/caretaker_refuge")]
+public partial class datum_heretic_knowledge_spell_caretaker_refuge
 {
     // tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:219
     public datum_heretic_knowledge_spell_caretaker_refuge()
@@ -820,9 +820,9 @@ public partial class datum_heretic_knowledge_limited_amount_starting_base_flesh
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:49
-[DmPath("/datum/heretic_knowledge/limited_amount/starting/base_lock"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_limited_amount_starting_base_lock : datum_heretic_knowledge_limited_amount_starting
+// tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:49 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/limited_amount/starting/base_lock")]
+public partial class datum_heretic_knowledge_limited_amount_starting_base_lock
 {
     // tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:49
     public datum_heretic_knowledge_limited_amount_starting_base_lock()
@@ -1089,9 +1089,9 @@ public partial class datum_heretic_knowledge_blade_upgrade_flesh
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:206
-[DmPath("/datum/heretic_knowledge/blade_upgrade/flesh/lock"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_blade_upgrade_flesh_lock : datum_heretic_knowledge_blade_upgrade_flesh
+// tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:206 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/blade_upgrade/flesh/lock")]
+public partial class datum_heretic_knowledge_blade_upgrade_flesh_lock
 {
     public float chance = 35; // tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:212
 
@@ -1435,9 +1435,9 @@ public partial class datum_heretic_knowledge_ultimate_flesh_final
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:239
-[DmPath("/datum/heretic_knowledge/ultimate/lock_final"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_ultimate_lock_final : datum_heretic_knowledge_ultimate
+// tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:239 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/ultimate/lock_final")]
+public partial class datum_heretic_knowledge_ultimate_lock_final
 {
     // tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:239
     public datum_heretic_knowledge_ultimate_lock_final()
@@ -1766,9 +1766,9 @@ public partial class datum_heretic_knowledge_duel_stance
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:126
-[DmPath("/datum/heretic_knowledge/key_ring"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_key_ring : datum_heretic_knowledge
+// tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:126 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/key_ring")]
+public partial class datum_heretic_knowledge_key_ring
 {
     // tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:126
     public datum_heretic_knowledge_key_ring()

@@ -4092,9 +4092,9 @@ public partial class datum_status_effect_protective_blades_recharging
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:291
-[DmPath("/datum/status_effect/caretaker_refuge"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_caretaker_refuge : datum_status_effect
+// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:291 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/caretaker_refuge")]
+public partial class datum_status_effect_caretaker_refuge
 {
     // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:291
     public datum_status_effect_caretaker_refuge()
@@ -4499,9 +4499,9 @@ public partial class datum_status_effect_heretic_passive_flesh
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:448
-[DmPath("/datum/status_effect/heretic_passive/lock"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_heretic_passive_lock : datum_status_effect_heretic_passive
+// tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:448 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/heretic_passive/lock")]
+public partial class datum_status_effect_heretic_passive_lock
 {
     public float points_to_recharge = 2; // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:457
 
@@ -4683,9 +4683,9 @@ public partial class datum_status_effect_eldritch_cosmic
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:237
-[DmPath("/datum/status_effect/eldritch/lock"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_eldritch_lock : datum_status_effect_eldritch
+// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:237 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/eldritch/lock")]
+public partial class datum_status_effect_eldritch_lock
 {
     // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:237
     public datum_status_effect_eldritch_lock()

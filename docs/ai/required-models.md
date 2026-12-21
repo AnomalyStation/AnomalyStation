@@ -377,6 +377,7 @@ These are images only the patient sees (tg's client images, `override` on an inv
   heretic's cosmic fields (`icons/effects/eldritch.dmi` `cosmic_carpet`), the cosmic runes (`hand_of_god_structures.dmi`
   `cosmic_rune`) and the star mark halo above a victim's head. Meanwhile tg's sprites as upright camera-facing pictures at tg's size
   (D460).
+- **The heretic's Path of Knock** (A17, `antagonists/heretic/`: `items/keyring.dm`, `structures/lock_final.dm`, `basic/heretic/fire_shark.dm`; `icons/effects/eldritch.dmi` `realitycrack`, `icons/obj/anomaly.dmi` `bhole3`, `icons/mob/nonhuman-player/eldritch_mobs.dmi` `fire_shark`): the **crack in reality** a pair of doors is linked with (a thin glowing green tear standing in the doorway), the **tear to the Labyrinth** an ascended heretic opens (a big dark purple hole in the air, three tiles wide, that spits monsters) and the **fire shark** (a small red space shark with a flame-coloured fin that flies and leaves burning gas). The labyrinth handbook, the Eldritch Card and the key blade stay flat item pictures. Meanwhile tg's sprites as upright camera-facing pictures (D460).
 - **The voidwalker and the sunwalker** (A25, `antagonists/voidwalker/voidwalker_mob.dm`, `icons/mob/simple/voidwalker.dmi`): the
   voidwalker, a tall thin creature of dark glass with a starry purple sheen (`voidwalker`), its faint self-view in space
   (`voidwalker_stealthed`), and the sunwalker (`sunwalker`, `sunwalker_stealthed`), the same body wreathed in a blue-white corona;

@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 99 rows over 59 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 94 rows over 57 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -68,9 +68,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_melee_sickly_blade_cursed), "attack_self_secondary"), // /obj/item/melee/sickly_blade/cursed (tg: code/modules/antagonists/heretic/items/heretic_blades.dm:265)
         (typeof(obj_item_melee_sickly_blade_cursed), "equipped"), // /obj/item/melee/sickly_blade/cursed (tg: code/modules/antagonists/heretic/items/heretic_blades.dm:287)
         (typeof(obj_item_melee_sickly_blade_cursed), "interact_with_atom"), // /obj/item/melee/sickly_blade/cursed (tg: code/modules/antagonists/heretic/items/heretic_blades.dm:296)
-        (typeof(obj_item_card_id_advanced_heretic), "attack_self"), // /obj/item/card/id/advanced/heretic (tg: code/modules/antagonists/heretic/items/keyring.dm:120)
-        (typeof(obj_item_card_id_advanced_heretic), "interact_with_atom"), // /obj/item/card/id/advanced/heretic (tg: code/modules/antagonists/heretic/items/keyring.dm:194)
-        (typeof(obj_item_card_id_advanced_heretic), "item_interaction"), // /obj/item/card/id/advanced/heretic (tg: code/modules/antagonists/heretic/items/keyring.dm:178)
         (typeof(obj_item_bodypart), "atom_deconstruct"), // /obj/item/bodypart (tg: code/modules/surgery/bodyparts/_bodyparts.dm:1612)
         (typeof(obj_item_loot_table_maker), "attack_self"), // /obj/item/loot_table_maker (tg: code/game/objects/effects/spawners/random/_random.dm:166)
         (typeof(obj_item_restraints_legcuffs_bola_cult), "attack_hand"), // /obj/item/restraints/legcuffs/bola/cult (tg: code/modules/antagonists/cult/cult_items.dm:544)
@@ -95,8 +92,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_cult_shift), "attack_self"), // /obj/item/cult_shift (tg: code/modules/antagonists/cult/cult_items.dm:767)
         (typeof(obj_item_blood_beam), "interact_with_atom"), // /obj/item/blood_beam (tg: code/modules/antagonists/cult/cult_items.dm:983)
         (typeof(obj_item_blood_beam), "ranged_interact_with_atom"), // /obj/item/blood_beam (tg: code/modules/antagonists/cult/cult_items.dm:986)
-        (typeof(obj_item_heretic_labyrinth_handbook), "interact_with_atom"), // /obj/item/heretic_labyrinth_handbook (tg: code/modules/antagonists/heretic/items/labyrinth_handbook.dm:55)
-        (typeof(obj_item_heretic_labyrinth_handbook), "ranged_interact_with_atom"), // /obj/item/heretic_labyrinth_handbook (tg: code/modules/antagonists/heretic/items/labyrinth_handbook.dm:60)
         (typeof(obj_item_energy_katana), "dropped"), // /obj/item/energy_katana (tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:61)
         (typeof(obj_item_energy_katana), "equipped"), // /obj/item/energy_katana (tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:56)
         (typeof(obj_item_energy_katana), "ranged_interact_with_atom_secondary"), // /obj/item/energy_katana (tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:48)

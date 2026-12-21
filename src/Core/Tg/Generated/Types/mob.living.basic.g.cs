@@ -8312,9 +8312,9 @@ public partial class mob_living_basic_heretic_summon_ash_spirit
     }
 }
 
-// tg: code/modules/mob/living/basic/heretic/fire_shark.dm:2
-[DmPath("/mob/living/basic/heretic_summon/fire_shark"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_heretic_summon_fire_shark : mob_living_basic_heretic_summon
+// tg: code/modules/mob/living/basic/heretic/fire_shark.dm:2 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/heretic_summon/fire_shark")]
+public partial class mob_living_basic_heretic_summon_fire_shark
 {
     // tg: code/modules/mob/living/basic/heretic/fire_shark.dm:2
     public mob_living_basic_heretic_summon_fire_shark()
@@ -8352,9 +8352,9 @@ public partial class mob_living_basic_heretic_summon_fire_shark : mob_living_bas
     }
 }
 
-// tg: code/modules/mob/living/basic/heretic/fire_shark.dm:39
-[DmPath("/mob/living/basic/heretic_summon/fire_shark/wild"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_heretic_summon_fire_shark_wild : mob_living_basic_heretic_summon_fire_shark
+// tg: code/modules/mob/living/basic/heretic/fire_shark.dm:39 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/heretic_summon/fire_shark/wild")]
+public partial class mob_living_basic_heretic_summon_fire_shark_wild
 {
     // tg: code/modules/mob/living/basic/heretic/fire_shark.dm:39
     protected internal override void dm_init_vars()

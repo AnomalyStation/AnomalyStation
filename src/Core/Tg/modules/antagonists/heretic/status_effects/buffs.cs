@@ -320,3 +320,87 @@ public partial class datum_status_effect_protective_blades_recharging : datum_st
         return dot;
     }
 }
+
+// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:290
+public partial class datum_status_effect_caretaker_refuge : datum_status_effect
+{
+    // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:295
+    private static DmList caretaking_traits => TgState.Current.datum_status_effect_caretaker_refuge__caretaking_traits ??= Dm.list(
+        TRAIT_GODMODE, TRAIT_HANDS_BLOCKED, TRAIT_IGNORESLOWDOWN, TRAIT_SECLUDED_LOCATION);
+
+    // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:297
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        animate(owner, Dm.named("alpha", 45), Dm.named("time", 0.5f * SECONDS));
+        owner.set_density(FALSE);
+        RegisterSignal(owner, COMSIG_MOB_BEFORE_SPELL_CAST, nameof(prevent_spell_usage));
+        RegisterSignal(owner, COMSIG_ATOM_HOLYATTACK, nameof(nullrod_handler));
+        RegisterSignal(owner, COMSIG_CARBON_CUFF_ATTEMPTED, nameof(prevent_cuff));
+        RegisterSignal(owner, COMSIG_BEING_STRIPPED, nameof(no_strip));
+        owner.add_traits(caretaking_traits, TRAIT_STATUS_EFFECT(id));
+        await DmTask.CompletedTask;
+        return TRUE;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:307
+    public override async DmTask<object> on_remove()
+    {
+        owner.remove_traits(caretaking_traits, TRAIT_STATUS_EFFECT(id));
+        owner.alpha = Dm.num(Dm.initial(owner, (mob_living p) => p.alpha));
+        owner.density = Dm.num(Dm.initial(owner, (mob_living p) => p.density));
+        UnregisterSignal(owner, COMSIG_MOB_BEFORE_SPELL_CAST);
+        UnregisterSignal(owner, COMSIG_ATOM_HOLYATTACK);
+        UnregisterSignal(owner, COMSIG_CARBON_CUFF_ATTEMPTED);
+        UnregisterSignal(owner, COMSIG_BEING_STRIPPED);
+        owner.visible_message(
+            span_warning(I18n.T("The haze around [] disappears, leaving them materialized!", owner)),
+            span_notice(I18n.T("You exit the refuge.")));
+        await DmTask.CompletedTask;
+        return null;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:320
+    public override object get_examine_text(mob examiner = null)
+        => span_warning(I18n.T("[]'re enveloped in an unholy haze!", owner.p_Theyre()));
+
+    // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:323
+    [SignalHandler]
+    public virtual object nullrod_handler(datum source = null, obj_item weapon = null)
+    {
+        playsound(get_turf(owner), Dm.resource("sound/effects/curse/curse1.ogg"), 80, TRUE);
+        owner.visible_message(span_warning(I18n.T("[] repels the haze around []!", weapon, owner)));
+        owner.remove_status_effect(type);
+        return null;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:329
+    [SignalHandler]
+    public virtual object no_strip(atom source = null, mob user = null, obj_item equipping = null)
+    {
+        to_chat(user, span_warning(I18n.T("You fail to put anything on [] as they are incorporeal!", source)));
+        return COMPONENT_CANT_STRIP;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:334
+    [SignalHandler]
+    public virtual object prevent_spell_usage(datum source = null, datum spell = null)
+    {
+        if (spell is not datum_action_cooldown_spell_caretaker)
+        {
+            owner.balloon_alert(owner, I18n.T("may not cast spells in refuge!"));
+            return SPELL_CANCEL_CAST;
+        }
+        return null;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:340
+    [SignalHandler]
+    public virtual object prevent_cuff(datum source = null, mob attemptee = null)
+        => COMSIG_CARBON_CUFF_PREVENT;
+}
+
+public sealed partial class TgState
+{
+    // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:295
+    internal DmList datum_status_effect_caretaker_refuge__caretaking_traits;
+}

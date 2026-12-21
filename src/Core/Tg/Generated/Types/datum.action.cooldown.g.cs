@@ -4607,9 +4607,9 @@ public partial class datum_action_cooldown_spell_pointed_blood_siphon : datum_ac
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/burglar_finesse.dm:2
-[DmPath("/datum/action/cooldown/spell/pointed/burglar_finesse"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_pointed_burglar_finesse : datum_action_cooldown_spell_pointed
+// tg: code/modules/antagonists/heretic/magic/burglar_finesse.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/pointed/burglar_finesse")]
+public partial class datum_action_cooldown_spell_pointed_burglar_finesse
 {
     // tg: code/modules/antagonists/heretic/magic/burglar_finesse.dm:2
     public datum_action_cooldown_spell_pointed_burglar_finesse()
@@ -6379,9 +6379,9 @@ public partial class datum_action_cooldown_spell_shapeshift_eldritch : datum_act
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/ascended_shapeshift.dm:3
-[DmPath("/datum/action/cooldown/spell/shapeshift/eldritch/ascension"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_shapeshift_eldritch_ascension : datum_action_cooldown_spell_shapeshift_eldritch
+// tg: code/modules/antagonists/heretic/magic/ascended_shapeshift.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/shapeshift/eldritch/ascension")]
+public partial class datum_action_cooldown_spell_shapeshift_eldritch_ascension
 {
     // tg: code/modules/antagonists/heretic/magic/ascended_shapeshift.dm:3
     public datum_action_cooldown_spell_shapeshift_eldritch_ascension()
@@ -6948,9 +6948,9 @@ public partial class datum_action_cooldown_spell_jaunt_shadow_walk
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/caretaker.dm:2
-[DmPath("/datum/action/cooldown/spell/caretaker"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_caretaker : datum_action_cooldown_spell
+// tg: code/modules/antagonists/heretic/magic/caretaker.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/caretaker")]
+public partial class datum_action_cooldown_spell_caretaker
 {
     // tg: code/modules/antagonists/heretic/magic/caretaker.dm:2
     public datum_action_cooldown_spell_caretaker()

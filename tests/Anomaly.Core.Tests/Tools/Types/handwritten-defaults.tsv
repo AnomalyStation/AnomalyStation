@@ -4820,6 +4820,19 @@
 /obj/effect/puzzle_poddoor_open	icon_state	override	code/game/objects/items/puzzle_pieces.dm:531	{"K":"str","N":0,"S":""}
 /obj/effect/puzzle_poddoor_open	anchored	override	code/game/objects/items/puzzle_pieces.dm:532	{"K":"num","N":1}
 /obj/effect/puzzle_poddoor_open	invisibility	override	code/game/objects/items/puzzle_pieces.dm:533	{"K":"num","N":100}
+/obj/effect/lock_portal	destination	decl	code/modules/antagonists/heretic/items/keyring.dm:15	{"K":"null","N":0}
+/obj/effect/lock_portal	name	override	code/modules/antagonists/heretic/items/keyring.dm:2	{"K":"str","N":0,"S":"crack in reality"}
+/obj/effect/lock_portal	desc	override	code/modules/antagonists/heretic/items/keyring.dm:3	{"K":"str","N":0,"S":"A crack in space, impossibly deep and painful to the eyes. Definitely not safe."}
+/obj/effect/lock_portal	icon	override	code/modules/antagonists/heretic/items/keyring.dm:4	{"K":"res","N":0,"S":"icons/effects/eldritch.dmi"}
+/obj/effect/lock_portal	icon_state	override	code/modules/antagonists/heretic/items/keyring.dm:5	{"K":"str","N":0,"S":"realitycrack"}
+/obj/effect/lock_portal	light_system	override	code/modules/antagonists/heretic/items/keyring.dm:6	{"K":"num","N":1}
+/obj/effect/lock_portal	light_power	override	code/modules/antagonists/heretic/items/keyring.dm:7	{"K":"num","N":1}
+/obj/effect/lock_portal	light_on	override	code/modules/antagonists/heretic/items/keyring.dm:8	{"K":"num","N":1}
+/obj/effect/lock_portal	light_color	override	code/modules/antagonists/heretic/items/keyring.dm:9	{"K":"str","N":0,"S":"#008000"}
+/obj/effect/lock_portal	light_range	override	code/modules/antagonists/heretic/items/keyring.dm:10	{"K":"num","N":3}
+/obj/effect/lock_portal	opacity	override	code/modules/antagonists/heretic/items/keyring.dm:11	{"K":"num","N":1}
+/obj/effect/lock_portal	density	override	code/modules/antagonists/heretic/items/keyring.dm:12	{"K":"num","N":0}
+/obj/effect/lock_portal	layer	override	code/modules/antagonists/heretic/items/keyring.dm:13	{"K":"num","N":3}
 /obj/effect/mob_spawn/ghost_role/human/ash_walker	team	decl	code/modules/mob_spawn/ghost_roles/mining_roles.dm:225	{"K":"null","N":0}
 /obj/effect/mob_spawn/ghost_role/human/ash_walker	eggshell	decl	code/modules/mob_spawn/ghost_roles/mining_roles.dm:226	{"K":"null","N":0}
 /obj/effect/mob_spawn/ghost_role/human/ash_walker	name	override	code/modules/mob_spawn/ghost_roles/mining_roles.dm:211	{"K":"str","N":0,"S":"ash walker egg"}

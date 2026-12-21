@@ -221,7 +221,7 @@ not-translated s7		`code/game/turfs/closed/wall/misc_walls.dm:22-30`	B	4: antago
 not-translated s7		`code/game/turfs/open/space/space.dm:307`	C	never reached in tg: the dimension theme's transform_floor, the only caller, takes floors (isfloorturf), never space				
 not-translated s8		`code/modules/pai/shell.dm:7`, `code/modules/mob/living/basic/slime/slime.dm:227	B	4: supermatter sliver (theft), ritual totem; pAI, repairbot, slime done, the spiderlings and young spiders with A22				
 not-translated s11		`code/datums/components/crafting/_crafting.dm:381`	B	4: per inert result type (GAP D112 in _crafting.cs:449, ends as the result types port)				
-not-translated s16		`code/controllers/subsystem/points_of_interest.dm` callers	B	4: per type (cult runes, the heretic's final lock; the blob core's and the others are live)				
+not-translated s16		`code/controllers/subsystem/points_of_interest.dm` callers	B	4: per type (cult runes; the blob core's, the heretic's final lock and the others are live)				
 not-translated s16		`code/modules/mob/dead/observer/observer.dm:497-512`, `:667-676`	C	DV390: the view range verbs (no client view size); the ghost-see, darkness and manifest verbs and _pointed translated by LO1	ghost toggles		observer.dm:497-536,:753; modules/mob/dead/observer/observer.cs	
 not-translated s16		`code/modules/mob/dead/dead.dm:24`, `:36-77`	C	cross-server Server Hop: one server, no cross-server config (rules 13)				
 not-translated s20		`code/modules/client/client_procs.dm:37-160`	C	tg /client/Topic replaced by ClientSeam.Topic (rules 13, D154, DV59)				
@@ -434,7 +434,6 @@ not-translated s244		the chapel's 3D models	C	models: required-models.md (chapel
 not-translated s238		elites/elite.dm:34	C	seethrough_mob: a 2D large-sprite trick (DV499)				
 not-translated s238		structures/spawner.dm:253-297	B	4: antag: cult (eldritch gateway)				
 not-translated s238		the tendrils', elites' and loot's 3D models	C	models: required-models.md (tendrils, elites, loot)				
-not-translated s243		heretic/magic/ascended_shapeshift.dm	B	4: antag: heretic				
 not-translated s243		shapeshift/shapechange.dm	B	4: antags: cult (juggernaut); the wizard viper spider is live				
 not-translated s243		the client	B	2: interface: the client checks (B9 part 4: checked in the code, shot by the B9 shot script; waiting for the lead's look at the shots and the hand checks section 243's row names)			crossbreeding/*; client	B9
 not-translated s243		the 3D models	C	models: required-models.md (crossbreeds)				
@@ -573,7 +572,7 @@ not-translated s316		`loadout/migrations/quirk_loadout_migration.dm`	C	a seam, B
 not-translated s316		`datums/components/reskinnable_atom.dm:150-158`	C	a seam, BYOND-only or never: never (tg's test build)		new since the plan: the `#ifdef UNIT_TESTS` check that a reskinnable greyscale item has its configs (tg's own test build only)	`datums/components/reskinnable_atom.cs`	
 not-translated s320		`code/modules/awaymissions/zlevel.dm:3`	B	a seam, BYOND-only or never: DV1190 (the host's own away maps in the config folder)		new since the plan: the config folder's `away_missions/` (tg's own `.dmm` files a host drops there, `CONFIG_GATEWAY_CHANCE`): the server mou	`modules/awaymissions/zlevel.cs`	
 not-translated s320		`basic/cult/constructs/artificer.dm:74`, `harvester.dm:2`, `:134`, `juggernaut.d	B	4: antag: heretic		new since the plan: the constructs on the Academy and heretic maps (the non-cult artificer, the harvesters, the angelic juggernaut, the wrai	their generated types	
-not-translated s320		`basic/heretic/ash_spirit.dm:5`, `fire_shark.dm:2`, `:39`, `maid_in_the_mirror.d	B	4: antag: heretic		new since the plan: the heretic summons on the Academy and heretic maps	their generated types	
+not-translated s320		`basic/heretic/ash_spirit.dm:5`, `maid_in_the_mirror.d	B	4: antag: heretic		new since the plan: the heretic summons on the Academy and heretic maps	their generated types	
 not-translated s320		`antagonists/cult/runes.dm:200`, `:1086`, `stacks/sheets/runed_metal.dm:72`, `:1	B	4: antag: heretic		new since the plan: the cult's malformed and apocalypse runes, runed metal, the archives and the construct shell on the Academy, cabin and h	their generated types	
 not-translated s320		`antagonists/abductor/equipment/gland.dm:2`, `abductor/equipment/gear/abductor_p	B	4: antag: heretic		new since the plan: the heretic mission's abductor gland and the abductors' posters	their generated types	
 not-translated s368		`grapple_gun.dm:121-123`	B	a seam, BYOND-only or never: the 3D client has no rule yet for which mob transforms are directions (B9)		new since the plan: the zipliner's turn is tg's turn of the picture in the screen's plane (east turns the head to the right): seen from the 	`godot/scripts/Shared/Icons/AppearanceCompositor.cs`	

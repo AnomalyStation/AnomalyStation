@@ -718,9 +718,9 @@ public partial class datum_element_death_explosion
     }
 }
 
-// tg: code/datums/elements/death_gases.dm:7
-[DmPath("/datum/element/death_gases"), DmGeneratedOnly, DmInert]
-public partial class datum_element_death_gases : datum_element
+// tg: code/datums/elements/death_gases.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/element/death_gases")]
+public partial class datum_element_death_gases
 {
     public Type gas_type; // tg: code/datums/elements/death_gases.dm:10
     public object amount_of_gas; // tg: code/datums/elements/death_gases.dm:12

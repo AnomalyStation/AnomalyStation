@@ -2756,9 +2756,9 @@ public partial class obj_effect_temp_visual_knockblast : obj_effect_temp_visual
     }
 }
 
-// tg: code/modules/antagonists/heretic/structures/lock_final.dm:99
-[DmPath("/obj/effect/temp_visual/destabilising_tear"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_destabilising_tear : obj_effect_temp_visual
+// tg: code/modules/antagonists/heretic/structures/lock_final.dm:99 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/destabilising_tear")]
+public partial class obj_effect_temp_visual_destabilising_tear
 {
     // tg: code/modules/antagonists/heretic/structures/lock_final.dm:99
     public obj_effect_temp_visual_destabilising_tear()

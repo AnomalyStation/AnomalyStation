@@ -31013,9 +31013,9 @@ public partial class obj_item_codex_cicatrix_morbus
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/labyrinth_handbook.dm:22
-[DmPath("/obj/item/heretic_labyrinth_handbook"), DmGeneratedOnly, DmInert]
-public partial class obj_item_heretic_labyrinth_handbook : obj_item
+// tg: code/modules/antagonists/heretic/items/labyrinth_handbook.dm:22 (the var block of a hand-written class)
+[DmPath("/obj/item/heretic_labyrinth_handbook")]
+public partial class obj_item_heretic_labyrinth_handbook
 {
     public Type barrier_type = typeof(obj_effect_forcefield_wizard_heretic); // tg: code/modules/antagonists/heretic/items/labyrinth_handbook.dm:38
     public float charges = 5; // tg: code/modules/antagonists/heretic/items/labyrinth_handbook.dm:40
