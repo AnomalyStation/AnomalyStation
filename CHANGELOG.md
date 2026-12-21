@@ -14,6 +14,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Changed
 
 - Lamps hanging high on the walls of tall rooms are out of reach from the floor: climb a stepladder to change them.
+- The bluespace light replacer fixes lamps on the other level of a tall room from where you stand.
 
 ### Fixed
 

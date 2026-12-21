@@ -2,6 +2,7 @@ using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Tests.M4bAudio;
 using Anomaly.Core.Tests.M5;
+using Anomaly.Core.Tests.Tg.M3Maps.T2;
 using Anomaly.Core.Tg;
 using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
@@ -150,6 +151,7 @@ public class LightReplacerTests
             Assert.Equal("tube", g.Lamp.icon_state);
             Assert.Equal(1f, g.Lamp.switchcount); // the new light's 0, then update() counts the switch on (light.dm:324)
             Assert.Equal(8f, g.Lamp.brightness);
+            Assert.Equal((8f, 1f), (Dm.num(g.Lamp.light_range), Dm.num(g.Lamp.light_on))); // and it emits again
         });
         Assert.Single(Heard(g.R, g.Bob, "sound/machines/click.ogg"));
         // burned out: the same
@@ -357,6 +359,27 @@ public class LightReplacerTests
         g.R.Step(2);
         Assert.Equal(2, Flies());
         g.R.AssertNoRuntimes();
+    }
+
+    // DV1727: on the multi-z fixture (two linked levels, open space at (3, 3, 2)) the bluespace replacer, used from the floor of the lower
+    // level, fixes a broken lamp on the level above.
+    [Fact]
+    public void TheBluespaceReplacerFixesALampOnTheLevelAboveInTheSameStack()
+    {
+        World world = T2Maps.Boot("multiz", out var log);
+        using (world.Enter())
+        {
+            var lamp = Dm.@new<obj_machinery_light_directional_south>(locate(2, 3, 2));
+            lamp.allow_break_on_init = FALSE;
+            mob_living_carbon_human bob = Dm.@new<mob_living_carbon_human>(locate(3, 3, 1));
+            var lr = Dm.@new<obj_item_lightreplacer_blue>(locate(3, 3, 1));
+            Waiting.NoSleep(bob.put_in_hands(lr));
+            world.Step(2);
+            Waiting.NoSleep(lamp.break_light_tube(TRUE));
+            Assert.Equal(ITEM_INTERACT_SUCCESS, Waiting.NoSleep(lr.ranged_interact_with_atom(lamp, bob)));
+            Assert.Equal(LIGHT_OK, Dm.num(lamp.status));
+            Assert.True(log.Runtimes.Count == 0, string.Join("\n", log.Runtimes));
+        }
     }
 
     [Fact]
