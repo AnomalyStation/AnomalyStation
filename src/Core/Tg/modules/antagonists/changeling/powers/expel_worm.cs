@@ -9,9 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps K1 (D327): the whole file: Expel Worm, the changeling host's action that forces a blood worm out of its body. The blood
-// worms are not ported: no blood worm host exists, so IsAvailable never passes, and the worm's leave_host is a deferred leaf
-// (not-translated.md section 187). The var block is generated (D111).
+// The whole file: Expel Worm, the changeling host's action that forces a blood worm out of its body. The var block is generated.
 
 // tg: code/modules/antagonists/changeling/powers/expel_worm.dm:1
 public partial class datum_action_changeling_expel_worm : datum_action
@@ -40,7 +38,7 @@ public partial class datum_action_changeling_expel_worm : datum_action
         mob_living_basic_blood_worm invader = Dm.locate<mob_living_basic_blood_worm>(owner.loc);
         to_chat(owner, span_danger(I18n.T("You expel \\the [] from your body!", invader)));
         to_chat(invader, span_userdanger(I18n.T("You are forcefully expelled by the body of \\the []!", owner.loc)));
-        Dm.Deferred("code/modules/antagonists/changeling/powers/expel_worm.dm:28", "Trigger: invader.leave_host(), the blood worm leaving its host (the blood worms are not ported)"); // hasta la vista, worm
+        invader.leave_host(); // hasta la vista, worm
         return TRUE;
     }
 }

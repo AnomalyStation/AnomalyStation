@@ -3223,9 +3223,9 @@ public partial class atom_movable_screen_alert_status_effect_commanded : atom_mo
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/actions/inject_blood.dm:201
-[DmPath("/atom/movable/screen/alert/status_effect/blood_worm_transfuse"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_alert_status_effect_blood_worm_transfuse : atom_movable_screen_alert_status_effect
+// tg: code/modules/antagonists/blood_worm/actions/inject_blood.dm:201 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/alert/status_effect/blood_worm_transfuse")]
+public partial class atom_movable_screen_alert_status_effect_blood_worm_transfuse
 {
     // tg: code/modules/antagonists/blood_worm/actions/inject_blood.dm:201
     public atom_movable_screen_alert_status_effect_blood_worm_transfuse()
@@ -4192,9 +4192,9 @@ public partial class atom_movable_screen_alert_being_recorded : atom_movable_scr
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/actions/bloodworm_info.dm:2
-[DmPath("/atom/movable/screen/alert/bloodworm_info"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_alert_bloodworm_info : atom_movable_screen_alert
+// tg: code/modules/antagonists/blood_worm/actions/bloodworm_info.dm:2 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/alert/bloodworm_info")]
+public partial class atom_movable_screen_alert_bloodworm_info
 {
     public mob_living_basic_blood_worm worm_owner; // tg: code/modules/antagonists/blood_worm/actions/bloodworm_info.dm:11
 

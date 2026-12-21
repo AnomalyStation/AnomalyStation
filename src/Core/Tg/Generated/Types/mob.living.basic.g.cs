@@ -2039,9 +2039,9 @@ public partial class mob_living_basic_soulscythe
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/blood_worm_mob.dm:2
-[DmPath("/mob/living/basic/blood_worm"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_blood_worm : mob_living_basic
+// tg: code/modules/antagonists/blood_worm/blood_worm_mob.dm:2 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/blood_worm")]
+public partial class mob_living_basic_blood_worm
 {
     public object id_number; // tg: code/modules/antagonists/blood_worm/blood_worm_mob.dm:40
     public string effect_name = ""; // tg: code/modules/antagonists/blood_worm/blood_worm_mob.dm:44
@@ -2101,9 +2101,9 @@ public partial class mob_living_basic_blood_worm : mob_living_basic
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/blood_worm_mob.dm:294
-[DmPath("/mob/living/basic/blood_worm/hatchling"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_blood_worm_hatchling : mob_living_basic_blood_worm
+// tg: code/modules/antagonists/blood_worm/blood_worm_mob.dm:294 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/blood_worm/hatchling")]
+public partial class mob_living_basic_blood_worm_hatchling
 {
     // tg: code/modules/antagonists/blood_worm/blood_worm_mob.dm:294
     public mob_living_basic_blood_worm_hatchling()
@@ -2141,7 +2141,7 @@ public partial class mob_living_basic_blood_worm_hatchling : mob_living_basic_bl
 }
 
 // tg: code/modules/antagonists/blood_worm/blood_worm_mob.dm:436
-[DmPath("/mob/living/basic/blood_worm/hatchling/polymorph"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/blood_worm/hatchling/polymorph"), DmGeneratedOnly]
 public partial class mob_living_basic_blood_worm_hatchling_polymorph : mob_living_basic_blood_worm_hatchling
 {
     // tg: code/modules/antagonists/blood_worm/blood_worm_mob.dm:436
@@ -2151,9 +2151,9 @@ public partial class mob_living_basic_blood_worm_hatchling_polymorph : mob_livin
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/blood_worm_mob.dm:340
-[DmPath("/mob/living/basic/blood_worm/juvenile"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_blood_worm_juvenile : mob_living_basic_blood_worm
+// tg: code/modules/antagonists/blood_worm/blood_worm_mob.dm:340 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/blood_worm/juvenile")]
+public partial class mob_living_basic_blood_worm_juvenile
 {
     // tg: code/modules/antagonists/blood_worm/blood_worm_mob.dm:340
     public mob_living_basic_blood_worm_juvenile()
@@ -2193,7 +2193,7 @@ public partial class mob_living_basic_blood_worm_juvenile : mob_living_basic_blo
 }
 
 // tg: code/modules/antagonists/blood_worm/blood_worm_mob.dm:439
-[DmPath("/mob/living/basic/blood_worm/juvenile/polymorph"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/blood_worm/juvenile/polymorph"), DmGeneratedOnly]
 public partial class mob_living_basic_blood_worm_juvenile_polymorph : mob_living_basic_blood_worm_juvenile
 {
     // tg: code/modules/antagonists/blood_worm/blood_worm_mob.dm:439
@@ -2203,9 +2203,9 @@ public partial class mob_living_basic_blood_worm_juvenile_polymorph : mob_living
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/blood_worm_mob.dm:385
-[DmPath("/mob/living/basic/blood_worm/adult"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_blood_worm_adult : mob_living_basic_blood_worm
+// tg: code/modules/antagonists/blood_worm/blood_worm_mob.dm:385 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/blood_worm/adult")]
+public partial class mob_living_basic_blood_worm_adult
 {
     // tg: code/modules/antagonists/blood_worm/blood_worm_mob.dm:385
     public mob_living_basic_blood_worm_adult()
@@ -2249,7 +2249,7 @@ public partial class mob_living_basic_blood_worm_adult : mob_living_basic_blood_
 }
 
 // tg: code/modules/antagonists/blood_worm/blood_worm_mob.dm:442
-[DmPath("/mob/living/basic/blood_worm/adult/polymorph"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/blood_worm/adult/polymorph"), DmGeneratedOnly]
 public partial class mob_living_basic_blood_worm_adult_polymorph : mob_living_basic_blood_worm_adult
 {
     // tg: code/modules/antagonists/blood_worm/blood_worm_mob.dm:442

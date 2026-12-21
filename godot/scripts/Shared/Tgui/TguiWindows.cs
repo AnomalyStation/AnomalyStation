@@ -346,6 +346,7 @@ public static class TguiInterfaces
         ["AntagInfoSeparatist"] = AntagInfoSeparatist.Render,
         ["AntagInfoSpy"] = AntagInfoSpy.Render,
         ["AntagInfoVoidwalker"] = AntagInfoVoidwalker.Render,
+        ["AntagInfoBloodWorm"] = AntagInfoBloodWorm.Render,
         ["AntagInfoSunwalker"] = AntagInfoSunwalker.Render,
         ["SpyUplink"] = SpyUplink.Render,
         ["AbductorConsole"] = AbductorConsole.Render,

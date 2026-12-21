@@ -371,6 +371,11 @@ These are images only the patient sees (tg's client images, `override` on an inv
   spiderlings (`spiderling`, `*_spiderling`) as smaller versions. Their nest (`icons/effects/effects.dmi`): the egg cluster (`eggs`, a
   lumpy pale clutch; the bloody one from `icons/mob/simple/meteor_heart.dmi`), the cocoons (`cocoon1-3`, the humanoid
   `cocoon_large1-3`) and the web effigy. Meanwhile the client draws tg's sprites as upright camera-facing pictures (D460).
+- **The blood worms** (A27, `antagonists/blood_worm/**`, `icons/mob/nonhuman-player/blood_worm_32x32.dmi`): one rigged worm body in three
+  sizes, a hatchling (small enough to ventcrawl), a juvenile and an adult (as long as a man), each with its dead pose and the juvenile's
+  and adult's polymorph skins; the three cocoons (`cocoon-small`, `cocoon-medium`, `cocoon-large`, a pulsing blood-red egg sac the
+  worm sits in for thirty seconds) and the corrosive spit projectile; the worm's entering and leaving a host (`invade-<stage>` and `leave-<stage>`
+  animations, the adult's 32x48) and the host's blood display. Meanwhile the client draws tg's sprites as upright pictures.
 - **The heretic's Star Gazer** (A17, `basic/heretic/star_gazer.dm`, `icons/mob/nonhuman-player/96x96eldritch_mobs.dmi` `star_gazer`;
   the laser in `icons/effects/160x160.dmi` `gazer_beam_charge`, `icons/effects/beam96x96.dmi` and `beam.dmi` `gazer_beam*`): a huge
   floating cosmic creature, three tiles wide, dark with a starry sheen and a ring of light, that guards an ascended heretic; the

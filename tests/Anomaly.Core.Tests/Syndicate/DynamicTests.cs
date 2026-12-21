@@ -55,13 +55,9 @@ public class DynamicTests
             typeof(datum_dynamic_ruleset_roundstart_meteor), typeof(datum_dynamic_ruleset_midround_from_ghosts_wizard),
             typeof(datum_dynamic_ruleset_midround_spiders), typeof(datum_dynamic_ruleset_roundstart_heretic),
             typeof(datum_dynamic_ruleset_roundstart_blood_cult), typeof(datum_dynamic_ruleset_midround_from_ghosts_abductors),
+            typeof(datum_dynamic_ruleset_roundstart_blood_worm), typeof(datum_dynamic_ruleset_midround_from_ghosts_blood_worms),
         })
             Assert.False(Attribute.IsDefined(type, typeof(DmInertAttribute), inherit: false), type.Name + " is inert");
-        foreach (Type type in new[]
-        {
-            typeof(datum_dynamic_ruleset_roundstart_blood_worm),
-        })
-            Assert.True(Attribute.IsDefined(type, typeof(DmInertAttribute), inherit: false), type.Name + " is live");
     }
 
     [Fact]
@@ -302,8 +298,8 @@ public class DynamicTests
         r.In(() =>
         {
             SSdynamic.set_tier(typeof(datum_dynamic_tier_high), 60);
-            // tg weighs the roundstart blood worms at 1; inert here (DV346)
-            var cult = Dm.@new<datum_dynamic_ruleset_roundstart_blood_worm>(SSdynamic.get_config());
+            // tg weighs the midround space ninja at 3; inert here (DV346)
+            var cult = Dm.@new<datum_dynamic_ruleset_midround_from_ghosts_space_ninja>(SSdynamic.get_config());
             Assert.Equal(0f, Dm.num(cult.get_weight(60, DYNAMIC_TIER_HIGH)));
 
             DmList sixty = Dm.list();

@@ -307,6 +307,9 @@ public static partial class GlobalProcs
         return A is mob_living_basic;
     }
 
+    // tg: code/__DEFINES/is_helpers.dm:195
+    public static bool isbloodworm(object A) => A is mob_living_basic_blood_worm;
+
     // tg: code/__DEFINES/is_helpers.dm:210  #define ismouse(A) (istype(A, /mob/living/basic/mouse)) (silicons SI2: the synthesizer)
     public static bool ismouse(object A) => A is mob_living_basic_mouse;
 

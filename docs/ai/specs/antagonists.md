@@ -97,7 +97,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A24 | Space ninja | 2 (a-b) | 41 | 2.5 d | planned; b after B35-B38 |
 | A25 | Voidwalker and sunwalker | 1 | 2 | 1.5 d | done |
 | A26 | Fugitives and their hunters | 1 | 5 | 2 d | done |
-| A27 | Blood worms | 2 (a-b) | 4 | 2.5 d | planned |
+| A27 | Blood worms | 2 (a-b) | 4 | 2.5 d | done |
 | A28 | The Starfury battlecruiser, highlander; the group's last sweep | 1 | 10 | 1.5 d | planned |
 
 204 items, about 45 helper-days. The item counts are the inventory rows each package closes; a shared row (an umbrella over
@@ -444,6 +444,29 @@ on the way: the server's chat now sends a mind's line to its body's client (tg's
 greetings arrive. A dev verb `hunters PACK [dock]` runs the arrival and docks the ship at the auxiliary dock. Tests:
 FugitiveTests 10, the server's FugitiveGameplayTests (Meta: ruleset, cops' ship docked, a capture). Not-translated section 408
 is closed.
+
+**A27 a. The blood worms (done).** Part a of two, on branch a27. `antagonists/blood_worm/` except the host handling: the antagonist
+and its team with the four objectives and the AntagInfoBloodWorm window (drawn by the client), the hemoparasite tester, the hatchling,
+juvenile and adult worms and their polymorph forms (health, speed, numbered names, growth from the blood they drink with the synthetic
+cap, the text feedback and status alert, the invade effect), the elements `anti_self_harm` and `pressure_sensitive` and the component
+`slide_under_doors`, the actions eject, invade, revive, leech (a living target or a blood container), spit (projectile, adult burst,
+melting restraints, closets and cocoons), inject (with its healing status effect) and the cocoon in its three sizes with their
+structures (the adult polls ghosts for three hatchlings). The worm keeps its actions as instances in `spit_act`, `leech_act`,
+`cocoon_act` and `transfuse_act` because the converter types tg's typepath vars as Type (a translation mechanic, not a deviation).
+The host handling procs are declared as skeletons that report themselves not translated; part b fills them. Tests: BloodWormTests 10,
+the server's BloodWormWindowTests. Not-translated section 409 held part b's rows.
+
+**A27 b. The blood worms' hosts (done).** Part b of two, on branch a27. `blood_worm_host_handling.dm` whole: a worm entering a body
+(the invade visual and sound, the signals on the host, the status alert, the traits that carry the worm's atmos and heart immunities
+to the host, the bleed modifier, the hand organ insertion element, the actions swapped to the host's list, the growth from the
+host's blood, the blood display on the host's HUD), possessing it while it lives (the worm's mind moves in, the body's own mind waits
+in a backseat mob, wormspeak is understood) and returning to the worm when it dies, leaving it (the emerge visual and sound, the
+short helplessness, the body left dead and bloodless), the host's blood and heat ticks, the host's deletion taking the worm with it,
+and running out of blood throwing the worm out. The changeling's Expel Worm now forces the worm out. The element `hand_organ_insertion`
+(a carbon pushing an organ into itself by hand) came with it. The roundstart (a hatchling in a living crewman, at least ten players)
+and midround (one or two hatchlings from vents, the lifesign announcement later) rulesets are live. The moods were already live
+(the survivalists', the worms', the abductors'); their row was stale. Tests: BloodWormTests 17, the server's BloodWormGameplayTests on
+MetaStation (a worm player in a revived corpse walks it with no correction). No deviation.
 
 **A21. Space dragon and the carp rifts (done).** One part on branch a21. The mob (`basic/space_fauna/space_dragon/` whole: the
 dragon of 400 health in its chosen colour with its untinted overlay, its flight, wall tearing and door prying, the swallowing of

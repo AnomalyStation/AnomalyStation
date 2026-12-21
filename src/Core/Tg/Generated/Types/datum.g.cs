@@ -3630,9 +3630,9 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_xenomorph
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:485
-[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/blood_worms"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_from_ghosts_blood_worms : datum_dynamic_ruleset_midround_from_ghosts
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:485 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/blood_worms")]
+public partial class datum_dynamic_ruleset_midround_from_ghosts_blood_worms
 {
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:485
     public datum_dynamic_ruleset_midround_from_ghosts_blood_worms()
@@ -4188,9 +4188,9 @@ public partial class datum_dynamic_ruleset_roundstart_changeling
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:105
-[DmPath("/datum/dynamic_ruleset/roundstart/blood_worm"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_roundstart_blood_worm : datum_dynamic_ruleset_roundstart
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:105 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/roundstart/blood_worm")]
+public partial class datum_dynamic_ruleset_roundstart_blood_worm
 {
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:105
     public datum_dynamic_ruleset_roundstart_blood_worm()
@@ -28142,9 +28142,9 @@ public partial class datum_team_battlecruiser : datum_team
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/blood_worm_team.dm:2
-[DmPath("/datum/team/blood_worm"), DmGeneratedOnly, DmInert]
-public partial class datum_team_blood_worm : datum_team
+// tg: code/modules/antagonists/blood_worm/blood_worm_team.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/team/blood_worm")]
+public partial class datum_team_blood_worm
 {
     public float blood_consumed_total = 0; // tg: code/modules/antagonists/blood_worm/blood_worm_team.dm:5
     public float times_reproduced_total = 0; // tg: code/modules/antagonists/blood_worm/blood_worm_team.dm:6

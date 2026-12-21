@@ -3709,9 +3709,9 @@ public partial class datum_status_effect_golem_lightbulb
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/actions/inject_blood.dm:60
-[DmPath("/datum/status_effect/blood_worm_transfuse"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_blood_worm_transfuse : datum_status_effect
+// tg: code/modules/antagonists/blood_worm/actions/inject_blood.dm:60 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/blood_worm_transfuse")]
+public partial class datum_status_effect_blood_worm_transfuse
 {
     public float damage_regen_rate = 0; // tg: code/modules/antagonists/blood_worm/actions/inject_blood.dm:67
     public float wound_regen_rate = 0; // tg: code/modules/antagonists/blood_worm/actions/inject_blood.dm:69
@@ -3736,7 +3736,7 @@ public partial class datum_status_effect_blood_worm_transfuse : datum_status_eff
 }
 
 // tg: code/modules/antagonists/blood_worm/actions/inject_blood.dm:216
-[DmPath("/datum/status_effect/blood_worm_transfuse/hatchling"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/status_effect/blood_worm_transfuse/hatchling"), DmGeneratedOnly]
 public partial class datum_status_effect_blood_worm_transfuse_hatchling : datum_status_effect_blood_worm_transfuse
 {
     // tg: code/modules/antagonists/blood_worm/actions/inject_blood.dm:216
@@ -3750,7 +3750,7 @@ public partial class datum_status_effect_blood_worm_transfuse_hatchling : datum_
 }
 
 // tg: code/modules/antagonists/blood_worm/actions/inject_blood.dm:227
-[DmPath("/datum/status_effect/blood_worm_transfuse/juvenile"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/status_effect/blood_worm_transfuse/juvenile"), DmGeneratedOnly]
 public partial class datum_status_effect_blood_worm_transfuse_juvenile : datum_status_effect_blood_worm_transfuse
 {
     // tg: code/modules/antagonists/blood_worm/actions/inject_blood.dm:227
@@ -3764,7 +3764,7 @@ public partial class datum_status_effect_blood_worm_transfuse_juvenile : datum_s
 }
 
 // tg: code/modules/antagonists/blood_worm/actions/inject_blood.dm:238
-[DmPath("/datum/status_effect/blood_worm_transfuse/adult"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/status_effect/blood_worm_transfuse/adult"), DmGeneratedOnly]
 public partial class datum_status_effect_blood_worm_transfuse_adult : datum_status_effect_blood_worm_transfuse
 {
     // tg: code/modules/antagonists/blood_worm/actions/inject_blood.dm:238

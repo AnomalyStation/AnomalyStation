@@ -1781,7 +1781,7 @@ these admin tools are tgui's prompts; the tools offer no inert antagonist or obj
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/mob/living/living.dm:1489`, `:1603` | `wabbajack`'s random animal: five of tg's results are inert types (`blood_worm/hatchling/polymorph`, `living_limb_flesh`, `morph`, `seedling`, `seedling/meanie`; the flesh spider and the giant spiders are live since A22), so the new body appears but its `Initialize` (AI controller, abilities, elements) never runs | the staff of chaos, the Wabbajack, `curse_of_polymorph` and `cursed_spring` picking the animal class | each mob's own package | `modules/mob/living/living.wabbajack.cs` |
+| `code/modules/mob/living/living.dm:1489`, `:1603` | `wabbajack`'s random animal: four of tg's results are inert types (`living_limb_flesh`, `morph`, `seedling`, `seedling/meanie`; the flesh spider and the giant spiders are live since A22, the blood worm since A27), so the new body appears but its `Initialize` (AI controller, abilities, elements) never runs | the staff of chaos, the Wabbajack, `curse_of_polymorph` and `cursed_spring` picking the animal class | each mob's own package | `modules/mob/living/living.wabbajack.cs` |
 
 ## 135. The traitor's weapons and explosives (syndicate G2, D316)
 
@@ -3060,7 +3060,6 @@ Translated whole: `game/machinery/limbgrower.dm` (with the Limbgrower window), `
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `antagonists/blood_worm/blood_worm_mob.dm:285` | the blood worm's `lazarus_revive` (antagonists, D333) | a lazarus injector on a dead blood worm | the blood worms' antagonist | `modules/mob/living/living.cs` |
 
 ## 197. The medical wall machines and the kiosk (gaps MD1, D333)
 Translated whole: `machinery/wall_healer.dm`, `machinery/medical_kiosk.dm`, `scanners/scanner_wand.dm`, `machinery/wall_vitals.dm` up to
@@ -3571,7 +3570,6 @@ reproduced); `add_personality_mood_to_viewers` passes its range on as the mood's
 sweet coffee and tea and sadness end where tg's unguarded `mob_mood` read would runtime on a moodless mob. The friendly hug of a
 moodless hugger is DV555. Left:
 | `modules/antagonists/heretic/` (`items/` crimson cleaver, eldritch painting, armour, necks, labyrinth handbook, `knowledge/moon_lore.dm`, `magic/` flesh ascension, madness touch, mind gate, moon parade and ringleader, `status_effects/`) | the heretics' moods (the events are live) | a heretic | the heretics (antagonist-only, D333) | (not translated) |
-| `antagonists/survivalist/survivalist.dm`, `antagonists/blood_worm/blood_worm_tester.dm`, `brain_item.dm:600` (the abductor brain's peanut butter) | the survivalists', blood worm's and abductors' moods (the pirates' are live since A23) | those antagonists | their antagonists (antagonist-only, D333) | (not translated) |
 | `carbon/life.dm:322-391` | the smells' and the chemical euphoria's moods of a carbon breathing without a species' lungs (`check_breath` of carbons, section 1; the lungs give them to humans) | a monkey or alien breathing | with the carbon `check_breath` | `modules/mob/living/carbon/life.cs` |
 
 ## 228. The diseases and virology (gaps VI1, D333, D339, D341)
@@ -4852,7 +4850,6 @@ the keys the tutorials name:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `blood_worm/blood_worm_host_handling.dm:256` | the blood worm host's blood level display (the blood worm waits for its antagonist, D333) | a blood worm in a host | the blood worm | (none) |
 
 ## 371. The minimap (interface.md B12, D430)
 

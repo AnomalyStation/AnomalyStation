@@ -17,6 +17,7 @@ namespace Anomaly.Core.Tg;
 // later); the pirates, light and heavy (a ransom threat at the communications consoles, the gang's ship two minutes later unless
 // paid). the abductors; inert (DV346, never picked): the blood worms, the space ninja and the blob infection. The obsessed: any
 // paid). the abductors; the blood worms; the blob infection; inert (DV346, never picked): the space ninja. The obsessed: any
+// paid). the abductors; the blood worms; inert (DV346, never picked): the space ninja and the blob infection. The obsessed: any
 // living crewman with a brain, an antagonist
 // too, gets the obsession brain trauma.
 
@@ -664,6 +665,59 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_xenomorph : datu
         // xeno login gives antag datums
         obj vent = (Dm.length(vent_list) >= 2 ? pick_n_take(vent_list) : vent_list[1]) as obj;
         await ((mob_living)candidate.current).move_into_vent(vent as obj_machinery_atmospherics_components);
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:485
+public partial class datum_dynamic_ruleset_midround_from_ghosts_blood_worms : datum_dynamic_ruleset_midround_from_ghosts
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:503
+    public override object can_be_selected()
+    {
+        return Dm.num(Dm.truthy(base.can_be_selected()) && Dm.length(find_vent_spawns()) > 0);
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:506
+    public override async DmTask execute()
+    {
+        await base.execute();
+        _addtimer(Dm.@new<datum_callback>(this, nameof(announce_worms)), rand(450, 750) * SECONDS, file: "code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm", line: 507);
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:510
+    public override object create_ruleset_body()
+    {
+        // DEVIATION(DV1498): born on a vent's turf; tg's nullspace hatchling logs a runtime (basic.dm:117)
+        DmList vents = find_vent_spawns() as DmList;
+        return Dm.@new<mob_living_basic_blood_worm_hatchling>(Dm.length(vents) > 0 ? get_turf(vents[1] as atom) : null);
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:513
+    public override async DmTask<object> create_execute_args()
+    {
+        return Dm.list(find_vent_spawns());
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:516
+    [DmParams("candidate", "vent_list")]
+    public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
+    {
+        DmList vent_list = Dm.arg<DmList>(__extra, 0);
+        await candidate.add_antag_datum(typeof(datum_antagonist_blood_worm));
+        obj vent = (Dm.length(vent_list) >= 2 ? pick_n_take(vent_list) : vent_list[1]) as obj;
+        await ((mob_living)candidate.current).move_into_vent(vent as obj_machinery_atmospherics_components);
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:521
+    public virtual async DmTask announce_worms()
+    {
+        priority_announce(I18n.T("Unidentified lifesigns detected coming aboard []. Secure any exterior access, including ducting and ventilation.", station_name()), I18n.T("Lifesign Alert"), ANNOUNCER_ALIENS);
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:524
+    public override async DmTask false_alarm()
+    {
+        await announce_worms();
     }
 }
 

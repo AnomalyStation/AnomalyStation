@@ -2521,9 +2521,9 @@ public partial class mob_living_split_personality_blackout
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/blood_worm_host_mob.dm:2
-[DmPath("/mob/living/blood_worm_host"), DmGeneratedOnly, DmInert]
-public partial class mob_living_blood_worm_host : mob_living
+// tg: code/modules/antagonists/blood_worm/blood_worm_host_mob.dm:2 (the var block of a hand-written class)
+[DmPath("/mob/living/blood_worm_host")]
+public partial class mob_living_blood_worm_host
 {
     public datum_action_changeling_expel_worm expel_worm_action; // tg: code/modules/antagonists/blood_worm/blood_worm_host_mob.dm:5
 

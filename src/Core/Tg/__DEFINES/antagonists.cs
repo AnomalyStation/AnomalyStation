@@ -128,6 +128,12 @@ public static partial class GlobalProcs
     // tg: code/__DEFINES/antagonists.dm:158  #define IS_VALID_GHOUL_MOB(mob) (ishuman(mob) && !isskeleton(mob) && !HAS_TRAIT(mob, TRAIT_LESSER_HUMANOID))
     public static bool IS_VALID_GHOUL_MOB(object mob) => ishuman(mob) && !isskeleton(mob) && !HAS_TRAIT(mob, TRAIT_LESSER_HUMANOID);
 
+    // tg: code/__DEFINES/antagonists.dm:335  #define IS_BLOODWORM(mob) (mob?.mind?.has_antag_datum(/datum/antagonist/blood_worm))
+    public static bool IS_BLOODWORM(object mob) => Dm.truthy((mob as mob)?.mind?.has_antag_datum(typeof(datum_antagonist_blood_worm)));
+
+    // tg: code/__DEFINES/blood_worm_defines.dm:12  #define FIND_BLOOD_WORM(mob)
+    public static object FIND_BLOOD_WORM(object mob) => isbloodworm(mob) ? mob : (mob != null && HAS_TRAIT(mob, TRAIT_BLOOD_WORM_HOST) ? Dm.locate<mob_living_basic_blood_worm>(mob) : null);
+
     // tg: code/__DEFINES/antagonists.dm:293  #define IS_HERETIC(mob) (mob.mind?.has_antag_datum(/datum/antagonist/heretic) || HAS_TRAIT(mob, TRAIT_ACT_AS_HERETIC))
     public static bool IS_HERETIC(object mob) => Dm.truthy((mob as mob)?.mind?.has_antag_datum(typeof(datum_antagonist_heretic))) || HAS_TRAIT(mob, TRAIT_ACT_AS_HERETIC);
 

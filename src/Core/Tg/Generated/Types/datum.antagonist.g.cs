@@ -277,30 +277,12 @@ public partial class datum_antagonist_blob_minion
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/blood_worm_antag.dm:2
-[DmPath("/datum/antagonist/blood_worm"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_blood_worm : datum_antagonist
-{
-    public Type team; // tg: code/modules/antagonists/blood_worm/blood_worm_antag.dm:13
-
-    // tg: code/modules/antagonists/blood_worm/blood_worm_antag.dm:2
-    public datum_antagonist_blood_worm()
-    {
-        name = Dm.text("\\improper Blood Worm");
-        roundend_category = "blood worms";
-        antagpanel_category = "Bloody Monstrosities";
-        pref_flag = "Blood Worm";
-        antag_hud_name = "blood_worm";
-        antag_moodlet = typeof(datum_mood_event_blood_worm);
-        hijack_speed = 0.5f;
-        show_to_ghosts = 1;
-        stinger_sound = Dm.resource("sound/effects/magic/exit_blood.ogg");
-        ui_name = "AntagInfoBloodWorm";
-    }
-}
+// tg: code/modules/antagonists/blood_worm/blood_worm_antag.dm:2 (the vars the hand-written class does not declare)
+[DmPath("/datum/antagonist/blood_worm")]
+public partial class datum_antagonist_blood_worm { }
 
 // tg: code/modules/antagonists/blood_worm/blood_worm_antag.dm:100
-[DmPath("/datum/antagonist/blood_worm/infestation"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/blood_worm/infestation"), DmGeneratedOnly]
 public partial class datum_antagonist_blood_worm_infestation : datum_antagonist_blood_worm
 {
     // tg: code/modules/antagonists/blood_worm/blood_worm_antag.dm:100

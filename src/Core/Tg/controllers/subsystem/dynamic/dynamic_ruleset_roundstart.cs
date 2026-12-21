@@ -84,6 +84,37 @@ public partial class datum_dynamic_ruleset_roundstart_changeling : datum_dynamic
     }
 }
 
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:105
+public partial class datum_dynamic_ruleset_roundstart_blood_worm : datum_dynamic_ruleset_roundstart
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:114
+    public override async DmTask<object> is_valid_candidate(mob candidate = null, client candidate_client = null)
+    {
+        if (!Dm.truthy(await base.is_valid_candidate(candidate, candidate_client)))
+            return FALSE;
+
+        object species_type = candidate_client.prefs.read_preference(typeof(datum_preference_choiced_species));
+        datum_species species = GLOB.species_prototypes[species_type] as datum_species;
+
+        return Dm.@in(TRAIT_NOBLOOD, species.inherent_traits) ? FALSE : TRUE;
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:123
+    public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
+    {
+        if (!Dm.truthy(CAN_HAVE_BLOOD(candidate.current)))
+            throw Dm.CRASH("A roundstart blood worm tried to spawn into a candidate mob with no blood. This shouldn't happen, because we already checked for TRAIT_NOBLOOD in species traits.", "code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm", 124);
+
+        mob_living_carbon_human host = (mob_living_carbon_human)candidate.current;
+        var worm = Dm.@new<mob_living_basic_blood_worm_hatchling>(get_turf(host));
+
+        await candidate.transfer_to(worm);
+        await candidate.add_antag_datum(typeof(datum_antagonist_blood_worm_infestation));
+
+        worm.enter_host(host, silent: true, gain_progress: false);
+    }
+}
+
 // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:136
 public partial class datum_dynamic_ruleset_roundstart_heretic : datum_dynamic_ruleset_roundstart
 {

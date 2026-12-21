@@ -3715,9 +3715,9 @@ public partial class datum_component_sizzle
     }
 }
 
-// tg: code/datums/components/slide_under_doors.dm:7
-[DmPath("/datum/component/slide_under_doors"), DmGeneratedOnly, DmInert]
-public partial class datum_component_slide_under_doors : datum_component
+// tg: code/datums/components/slide_under_doors.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/component/slide_under_doors")]
+public partial class datum_component_slide_under_doors
 {
     public float slide_in_delay = 0; // tg: code/datums/components/slide_under_doors.dm:10
     public float slide_out_delay = 0; // tg: code/datums/components/slide_under_doors.dm:12

@@ -100,9 +100,9 @@ public partial class datum_element_ai_target_damagesource { }
 [DmPath("/datum/element/animal_variety")]
 public partial class datum_element_animal_variety { }
 
-// tg: code/datums/elements/anti_self_harm.dm:8
-[DmPath("/datum/element/anti_self_harm"), DmGeneratedOnly, DmInert]
-public partial class datum_element_anti_self_harm : datum_element { }
+// tg: code/datums/elements/anti_self_harm.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/element/anti_self_harm")]
+public partial class datum_element_anti_self_harm { }
 
 // tg: code/datums/elements/art.dm:2 (the var block of a hand-written class)
 [DmPath("/datum/element/art")]
@@ -1216,9 +1216,9 @@ public partial class datum_element_gravedigger
     }
 }
 
-// tg: code/datums/elements/hand_organ_insertion.dm:2
-[DmPath("/datum/element/hand_organ_insertion"), DmGeneratedOnly, DmInert]
-public partial class datum_element_hand_organ_insertion : datum_element
+// tg: code/datums/elements/hand_organ_insertion.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/element/hand_organ_insertion")]
+public partial class datum_element_hand_organ_insertion
 {
     public float insertion_time = 0; // tg: code/datums/elements/hand_organ_insertion.dm:5
 
@@ -1779,9 +1779,9 @@ public partial class datum_element_poster_tearer
     }
 }
 
-// tg: code/datums/elements/pressure_sensitive.dm:3
-[DmPath("/datum/element/pressure_sensitive"), DmGeneratedOnly, DmInert]
-public partial class datum_element_pressure_sensitive : datum_element
+// tg: code/datums/elements/pressure_sensitive.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/element/pressure_sensitive")]
+public partial class datum_element_pressure_sensitive
 {
     public float min_pressure = 50; // tg: code/datums/elements/pressure_sensitive.dm:8
     public float max_pressure = 550; // tg: code/datums/elements/pressure_sensitive.dm:10

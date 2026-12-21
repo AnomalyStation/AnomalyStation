@@ -1209,6 +1209,17 @@
 /datum/antagonist/abductor	show_to_ghosts	override	code/modules/antagonists/abductor/abductor.dm:8	{"K":"num","N":1}
 /datum/antagonist/abductor	suicide_cry	override	code/modules/antagonists/abductor/abductor.dm:9	{"K":"str","N":0,"S":"FOR THE MOTHERSHIP!!"}
 /datum/antagonist/abductor	stinger_sound	override	code/modules/antagonists/abductor/abductor.dm:10	{"K":"res","N":0,"S":"sound/music/antag/ayylien.ogg"}
+/datum/antagonist/blood_worm	team	decl	code/modules/antagonists/blood_worm/blood_worm_antag.dm:13	{"K":"null","N":0}
+/datum/antagonist/blood_worm	name	override	code/modules/antagonists/blood_worm/blood_worm_antag.dm:2	{"K":"str","N":0,"S":"\uFF11Blood Worm"}
+/datum/antagonist/blood_worm	roundend_category	override	code/modules/antagonists/blood_worm/blood_worm_antag.dm:3	{"K":"str","N":0,"S":"blood worms"}
+/datum/antagonist/blood_worm	antagpanel_category	override	code/modules/antagonists/blood_worm/blood_worm_antag.dm:4	{"K":"str","N":0,"S":"Bloody Monstrosities"}
+/datum/antagonist/blood_worm	pref_flag	override	code/modules/antagonists/blood_worm/blood_worm_antag.dm:5	{"K":"str","N":0,"S":"Blood Worm"}
+/datum/antagonist/blood_worm	antag_hud_name	override	code/modules/antagonists/blood_worm/blood_worm_antag.dm:6	{"K":"str","N":0,"S":"blood_worm"}
+/datum/antagonist/blood_worm	antag_moodlet	override	code/modules/antagonists/blood_worm/blood_worm_antag.dm:7	{"K":"type","N":0,"S":"/datum/mood_event/blood_worm"}
+/datum/antagonist/blood_worm	hijack_speed	override	code/modules/antagonists/blood_worm/blood_worm_antag.dm:8	{"K":"num","N":0.5}
+/datum/antagonist/blood_worm	show_to_ghosts	override	code/modules/antagonists/blood_worm/blood_worm_antag.dm:9	{"K":"num","N":1}
+/datum/antagonist/blood_worm	stinger_sound	override	code/modules/antagonists/blood_worm/blood_worm_antag.dm:10	{"K":"res","N":0,"S":"sound/effects/magic/exit_blood.ogg"}
+/datum/antagonist/blood_worm	ui_name	override	code/modules/antagonists/blood_worm/blood_worm_antag.dm:11	{"K":"str","N":0,"S":"AntagInfoBloodWorm"}
 /datum/antagonist/brother	special_role	decl	code/modules/antagonists/brother/brother.dm:5	{"K":"str","N":0,"S":"Blood Brother"}
 /datum/antagonist/brother	team	decl	code/modules/antagonists/brother/brother.dm:14	{"K":"null","N":0}
 /datum/antagonist/brother	name	override	code/modules/antagonists/brother/brother.dm:2	{"K":"str","N":0,"S":"\uFF11Brother"}

@@ -32,7 +32,6 @@ Dm.Deferred	228	code/_onclick/hud/hud.dm:620	C	DV349, D361: a first-person clien
 Dm.Deferred	230	code/inert guard: " + path + " " + proc	X	the inert guard's dynamic Deferred (D132, DV27): a mechanism, not a leaf		not ported yet: the type's own tg " + proc + " is not translated (D132, DV27)	src/Core/Tg/Infrastructure/InertSeam.cs:174	
 Dm.Deferred	231	code/inert guard: " + path + " " + proc	X	the inert guard's dynamic Deferred (D132, DV27): a mechanism, not a leaf		not ported yet: the type's own tg code is not translated, so its Initialize, which " + proc + " needs, did not run (D112, DV27)	src/Core/Tg/Infrastructure/InertSeam.cs:192	
 Dm.Deferred	232	code/inert guard: " + path + " " + proc	X	the inert guard's dynamic Deferred (D132, DV27): a mechanism, not a leaf		not ported yet: the type's own tg " + proc + " is a live-partial stub (D132, DV27)	src/Core/Tg/Infrastructure/InertSeam.cs:283	
-Dm.Deferred	235	code/modules/antagonists/changeling/powers/expel_worm.dm:28	B	4: antag: blood worms		Trigger: invader.leave_host(), the blood worm leaving its host (the blood worms are not ported)	src/Core/Tg/modules/antagonists/changeling/powers/expel_worm.cs:43	
 Dm.Deferred	258	code/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.dm:160	C	a guard: live where CentCom loads (D299); the Deferred fires only in a world without the CentCom level		consume: the rift's arrival at CentCom's evacuation area (the CentCom level is not loaded, D108, DV190; M10+)	src/Core/Tg/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.cs:199	
 Dm.Deferred	261	code/modules/mapping/reader.dm:526	C	unreachable: the reader gets TGM from the converter		_dmm_load: unreachable, the engine reader gives the TGM shape (DMM syntax is the converter's)	src/Core/Tg/modules/mapping/reader.cs:618	
 Dm.Deferred	263	code/modules/wiremod/core/integrated_circuit.dm:778	C	BYOND's ftp download to the client		attempt_save_to: the circuit's JSON download to the admin's client (BYOND's ftp; the console's load-circuit takes the JSON back)	src/Core/Tg/modules/wiremod/core/integrated_circuit.cs:926	
@@ -341,7 +340,6 @@ not-translated s196		mod/modules/modules_ninja.dm:346-382	B	4: antag: ninja
 not-translated s196		rdconsole.dm:202, programs/techweb.dm:40	C	DV44: the client's own spritesheets				
 not-translated s198		effects/wanted_poster.dm:76-78	C	D104: the port's /icon holds one state				
 not-translated s198		modules_ninja.dm:222, :232, :246	B	4: antag: ninja				
-not-translated s201		antagonists/blood_worm/blood_worm_mob.dm:285	B	4: antag: blood worms				
 not-translated s200		communications.dm:122-135	B	4: antag: nukies' battlecruiser				
 not-translated s200		modules_ninja.dm:389-406	B	4: antag: ninja				
 not-translated s200		elements/nullrod_core.dm:39, living.dm:1747, zombie/organs.dm:101, blob/overmind	B	4: antag: cult (the null rod erasing a cult rune unlocks Shuttle 667; the wabbajack's, the zombies' and the blob's unlocks are live)				
@@ -370,7 +368,6 @@ not-translated s225		toxin_reagents.dm:1227-1243	C	presentation: plane master tr
 not-translated s225		generic_addictions.dm:85-97	C	presentation: plane filters (2D)				
 not-translated s225		crossbreeding/_misc.dm:127 (icons/obj/science/slimecrossing.dmi frozen)	C	models: required-models.md (ice block)				
 not-translated s226		drug_reagents.dm:568-579, :632-643, :755-765	C	DV553: game plane animations (presentation)				
-not-translated s227		antagonists/pirate/pirate_roles.dm, antagonists/survivalist/survivalist.dm, anta	B	4: antags: survivalists, blood worm, abductors (moods; the pirates' came with A23)				
 not-translated s227		carbon/life.dm:322-391	C	never: dead code in tg: every carbon is a human or an alien and both override check_breath (human/life.dm:79, alien/life.dm:7)	carbon check_breath		carbon/life.dm:145, :322-391; modules/mob/living/carbon/life.cs	
 not-translated s228		modules/antagonists/disease	C	not in the snapshot (sentient disease)				
 not-translated s229		implant_tacmap.dm, implant_battle_royale.dm	B	2: minimap; 2: admin battle royale				
@@ -526,7 +523,6 @@ not-translated s320		`basic/heretic/ash_spirit.dm:5`, `maid_in_the_mirror.d	B	4:
 not-translated s320		`antagonists/cult/runes.dm:200`, `:1086`, `stacks/sheets/runed_metal.dm:72`, `:1	B	4: antag: heretic		new since the plan: the cult's malformed and apocalypse runes, runed metal, the archives and the construct shell on the Academy, cabin and h	their generated types	
 not-translated s368		`grapple_gun.dm:121-123`	B	a seam, BYOND-only or never: the 3D client has no rule yet for which mob transforms are directions (B9)		new since the plan: the zipliner's turn is tg's turn of the picture in the screen's plane (east turns the head to the right): seen from the 	`godot/scripts/Shared/Icons/AppearanceCompositor.cs`	
 not-translated s368		`aquarium_content.dm:87`	B	a seam, BYOND-only or never: a held visual's animation inside its holder's picture needs a protocol change (B9)		new since the plan: a held aquarium's fish swims in the hand slot's picture: the picture draws the fish still at its random start (`pixel_z`	`godot/scripts/Hud`, the held visuals	
-not-translated s370		`blood_worm/blood_worm_host_handling.dm:256`	B	4: antag: blood worms		new since the plan: the blood worm host's blood level display (the blood worm waits for its antagonist, D333)	(none)	
 not-translated s373		`code/modules/client/client_procs.dm:1294`	C	a seam, BYOND-only or never: none (the server has no TGS)		new since the plan: `send2adminchat`, the "no admins online" line sent to the admins' external chat through TGS (the line is picked as tg do	`modules/client/client_procs.cs`	
 not-translated s373		`code/modules/interview/interview.dm:141`	C	a seam, BYOND-only or never: never (outside services, D61)		new since the plan: Check Centcom: `open_centcom_bans`, the CentCom ban database over outside HTTP (the button shows with `CENTCOM_BAN_DB` s	`modules/interview/interview.cs`	
 not-translated s373		`code/modules/interview/interview_manager.dm:105`	C	a seam, BYOND-only or never: none (the server has no TGS)		new since the plan: `send2tgs_adminless_only`'s line to the admins' external chat for a queued interview (its count of the admins present is	`modules/interview/interview_manager.cs`	

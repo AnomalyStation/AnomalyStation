@@ -649,9 +649,9 @@ public partial class datum_objective_blob_minion
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/blood_worm_objectives.dm:2
-[DmPath("/datum/objective/blood_worm"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_blood_worm : datum_objective
+// tg: code/modules/antagonists/blood_worm/blood_worm_objectives.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/objective/blood_worm")]
+public partial class datum_objective_blood_worm
 {
     // tg: code/modules/antagonists/blood_worm/blood_worm_objectives.dm:2
     public datum_objective_blood_worm()
@@ -660,9 +660,9 @@ public partial class datum_objective_blood_worm : datum_objective
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/blood_worm_objectives.dm:9
-[DmPath("/datum/objective/blood_worm/kill"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_blood_worm_kill : datum_objective_blood_worm
+// tg: code/modules/antagonists/blood_worm/blood_worm_objectives.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/objective/blood_worm/kill")]
+public partial class datum_objective_blood_worm_kill
 {
     // tg: code/modules/antagonists/blood_worm/blood_worm_objectives.dm:9
     public datum_objective_blood_worm_kill()
@@ -672,9 +672,9 @@ public partial class datum_objective_blood_worm_kill : datum_objective_blood_wor
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/blood_worm_objectives.dm:27
-[DmPath("/datum/objective/blood_worm/consume"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_blood_worm_consume : datum_objective_blood_worm
+// tg: code/modules/antagonists/blood_worm/blood_worm_objectives.dm:27 (the var block of a hand-written class)
+[DmPath("/datum/objective/blood_worm/consume")]
+public partial class datum_objective_blood_worm_consume
 {
     public float blood_required = 0; // tg: code/modules/antagonists/blood_worm/blood_worm_objectives.dm:29
 
@@ -685,9 +685,9 @@ public partial class datum_objective_blood_worm_consume : datum_objective_blood_
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/blood_worm_objectives.dm:42
-[DmPath("/datum/objective/blood_worm/multiply"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_blood_worm_multiply : datum_objective_blood_worm
+// tg: code/modules/antagonists/blood_worm/blood_worm_objectives.dm:42 (the var block of a hand-written class)
+[DmPath("/datum/objective/blood_worm/multiply")]
+public partial class datum_objective_blood_worm_multiply
 {
     public float times_required = 0; // tg: code/modules/antagonists/blood_worm/blood_worm_objectives.dm:44
 
@@ -698,9 +698,9 @@ public partial class datum_objective_blood_worm_multiply : datum_objective_blood
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/blood_worm_objectives.dm:57
-[DmPath("/datum/objective/blood_worm/conquer"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_blood_worm_conquer : datum_objective_blood_worm
+// tg: code/modules/antagonists/blood_worm/blood_worm_objectives.dm:57 (the var block of a hand-written class)
+[DmPath("/datum/objective/blood_worm/conquer")]
+public partial class datum_objective_blood_worm_conquer
 {
     public float worms_required = 0; // tg: code/modules/antagonists/blood_worm/blood_worm_objectives.dm:59
 

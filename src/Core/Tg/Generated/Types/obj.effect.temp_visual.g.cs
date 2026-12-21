@@ -2432,9 +2432,9 @@ public partial class obj_effect_temp_visual_teleport_golem : obj_effect_temp_vis
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/blood_worm_mob.dm:277
-[DmPath("/obj/effect/temp_visual/blood_worm_invade_host"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_blood_worm_invade_host : obj_effect_temp_visual
+// tg: code/modules/antagonists/blood_worm/blood_worm_mob.dm:277 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/blood_worm_invade_host")]
+public partial class obj_effect_temp_visual_blood_worm_invade_host
 {
     // tg: code/modules/antagonists/blood_worm/blood_worm_mob.dm:277
     public obj_effect_temp_visual_blood_worm_invade_host()

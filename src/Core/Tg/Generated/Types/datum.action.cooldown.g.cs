@@ -1355,9 +1355,9 @@ public partial class datum_action_cooldown_mob_cooldown_direct_and_aoe : datum_a
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/actions/_base_action.dm:2
-[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_blood_worm : datum_action_cooldown_mob_cooldown
+// tg: code/modules/antagonists/blood_worm/actions/_base_action.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm")]
+public partial class datum_action_cooldown_mob_cooldown_blood_worm
 {
     // tg: code/modules/antagonists/blood_worm/actions/_base_action.dm:2
     public datum_action_cooldown_mob_cooldown_blood_worm()
@@ -1373,9 +1373,9 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm : datum_actio
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:2
-[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/cocoon"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon : datum_action_cooldown_mob_cooldown_blood_worm
+// tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/cocoon")]
+public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon
 {
     public Type cocoon_type; // tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:8
     public obj_structure_blood_worm_cocoon cocoon; // tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:9
@@ -1394,9 +1394,9 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon : datu
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:231
-[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/hatchling"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon_hatchling : datum_action_cooldown_mob_cooldown_blood_worm_cocoon
+// tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:231 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/hatchling")]
+public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon_hatchling
 {
     // tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:231
     public datum_action_cooldown_mob_cooldown_blood_worm_cocoon_hatchling()
@@ -1411,7 +1411,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon_hatchl
 }
 
 // tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:425
-[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/hatchling/polymorph"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/hatchling/polymorph"), DmGeneratedOnly]
 public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon_hatchling_polymorph : datum_action_cooldown_mob_cooldown_blood_worm_cocoon_hatchling
 {
     // tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:425
@@ -1421,9 +1421,9 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon_hatchl
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:267
-[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/juvenile"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon_juvenile : datum_action_cooldown_mob_cooldown_blood_worm_cocoon
+// tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:267 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/juvenile")]
+public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon_juvenile
 {
     // tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:267
     public datum_action_cooldown_mob_cooldown_blood_worm_cocoon_juvenile()
@@ -1438,7 +1438,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon_juveni
 }
 
 // tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:428
-[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/juvenile/polymorph"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/juvenile/polymorph"), DmGeneratedOnly]
 public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon_juvenile_polymorph : datum_action_cooldown_mob_cooldown_blood_worm_cocoon_juvenile
 {
     // tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:428
@@ -1448,9 +1448,9 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon_juveni
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:303
-[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/adult"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon_adult : datum_action_cooldown_mob_cooldown_blood_worm_cocoon
+// tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:303 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/adult")]
+public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon_adult
 {
     public float num_hatchlings = 3; // tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:313
     public DmList candidates; // tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:315
@@ -1467,9 +1467,9 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon_adult 
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/actions/inject_blood.dm:4
-[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/inject"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_blood_worm_inject : datum_action_cooldown_mob_cooldown_blood_worm
+// tg: code/modules/antagonists/blood_worm/actions/inject_blood.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/inject")]
+public partial class datum_action_cooldown_mob_cooldown_blood_worm_inject
 {
     public float health_cost = 0; // tg: code/modules/antagonists/blood_worm/actions/inject_blood.dm:16
     public float minimum_health = 10; // tg: code/modules/antagonists/blood_worm/actions/inject_blood.dm:17
@@ -1489,7 +1489,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_inject : datu
 }
 
 // tg: code/modules/antagonists/blood_worm/actions/inject_blood.dm:211
-[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/inject/hatchling"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/inject/hatchling"), DmGeneratedOnly]
 public partial class datum_action_cooldown_mob_cooldown_blood_worm_inject_hatchling : datum_action_cooldown_mob_cooldown_blood_worm_inject
 {
     // tg: code/modules/antagonists/blood_worm/actions/inject_blood.dm:211
@@ -1502,7 +1502,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_inject_hatchl
 }
 
 // tg: code/modules/antagonists/blood_worm/actions/inject_blood.dm:222
-[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/inject/juvenile"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/inject/juvenile"), DmGeneratedOnly]
 public partial class datum_action_cooldown_mob_cooldown_blood_worm_inject_juvenile : datum_action_cooldown_mob_cooldown_blood_worm_inject
 {
     // tg: code/modules/antagonists/blood_worm/actions/inject_blood.dm:222
@@ -1515,7 +1515,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_inject_juveni
 }
 
 // tg: code/modules/antagonists/blood_worm/actions/inject_blood.dm:233
-[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/inject/adult"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/inject/adult"), DmGeneratedOnly]
 public partial class datum_action_cooldown_mob_cooldown_blood_worm_inject_adult : datum_action_cooldown_mob_cooldown_blood_worm_inject
 {
     // tg: code/modules/antagonists/blood_worm/actions/inject_blood.dm:233
@@ -1527,9 +1527,9 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_inject_adult 
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/actions/invade_corpse.dm:2
-[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/invade"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_blood_worm_invade : datum_action_cooldown_mob_cooldown_blood_worm
+// tg: code/modules/antagonists/blood_worm/actions/invade_corpse.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/invade")]
+public partial class datum_action_cooldown_mob_cooldown_blood_worm_invade
 {
     // tg: code/modules/antagonists/blood_worm/actions/invade_corpse.dm:2
     public datum_action_cooldown_mob_cooldown_blood_worm_invade()
@@ -1543,9 +1543,9 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_invade : datu
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/actions/leave_host.dm:2
-[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/eject"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_blood_worm_eject : datum_action_cooldown_mob_cooldown_blood_worm
+// tg: code/modules/antagonists/blood_worm/actions/leave_host.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/eject")]
+public partial class datum_action_cooldown_mob_cooldown_blood_worm_eject
 {
     // tg: code/modules/antagonists/blood_worm/actions/leave_host.dm:2
     public datum_action_cooldown_mob_cooldown_blood_worm_eject()
@@ -1560,9 +1560,9 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_eject : datum
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/actions/leech_blood.dm:2
-[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/leech"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_blood_worm_leech : datum_action_cooldown_mob_cooldown_blood_worm
+// tg: code/modules/antagonists/blood_worm/actions/leech_blood.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/leech")]
+public partial class datum_action_cooldown_mob_cooldown_blood_worm_leech
 {
     public float leech_rate = 0; // tg: code/modules/antagonists/blood_worm/actions/leech_blood.dm:13
     public float oxyloss_rate = 0; // tg: code/modules/antagonists/blood_worm/actions/leech_blood.dm:14
@@ -1582,7 +1582,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_leech : datum
 }
 
 // tg: code/modules/antagonists/blood_worm/actions/leech_blood.dm:264
-[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/leech/hatchling"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/leech/hatchling"), DmGeneratedOnly]
 public partial class datum_action_cooldown_mob_cooldown_blood_worm_leech_hatchling : datum_action_cooldown_mob_cooldown_blood_worm_leech
 {
     // tg: code/modules/antagonists/blood_worm/actions/leech_blood.dm:264
@@ -1594,7 +1594,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_leech_hatchli
 }
 
 // tg: code/modules/antagonists/blood_worm/actions/leech_blood.dm:268
-[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/leech/juvenile"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/leech/juvenile"), DmGeneratedOnly]
 public partial class datum_action_cooldown_mob_cooldown_blood_worm_leech_juvenile : datum_action_cooldown_mob_cooldown_blood_worm_leech
 {
     // tg: code/modules/antagonists/blood_worm/actions/leech_blood.dm:268
@@ -1606,7 +1606,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_leech_juvenil
 }
 
 // tg: code/modules/antagonists/blood_worm/actions/leech_blood.dm:272
-[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/leech/adult"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/leech/adult"), DmGeneratedOnly]
 public partial class datum_action_cooldown_mob_cooldown_blood_worm_leech_adult : datum_action_cooldown_mob_cooldown_blood_worm_leech
 {
     // tg: code/modules/antagonists/blood_worm/actions/leech_blood.dm:272
@@ -1617,9 +1617,9 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_leech_adult :
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/actions/revive_host.dm:2
-[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/revive"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_blood_worm_revive : datum_action_cooldown_mob_cooldown_blood_worm
+// tg: code/modules/antagonists/blood_worm/actions/revive_host.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/revive")]
+public partial class datum_action_cooldown_mob_cooldown_blood_worm_revive
 {
     // tg: code/modules/antagonists/blood_worm/actions/revive_host.dm:2
     public datum_action_cooldown_mob_cooldown_blood_worm_revive()
@@ -1634,9 +1634,9 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_revive : datu
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/actions/spit_blood.dm:2
-[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/spit"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_blood_worm_spit : datum_action_cooldown_mob_cooldown_blood_worm
+// tg: code/modules/antagonists/blood_worm/actions/spit_blood.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/spit")]
+public partial class datum_action_cooldown_mob_cooldown_blood_worm_spit
 {
     public float health_cost = 0; // tg: code/modules/antagonists/blood_worm/actions/spit_blood.dm:12
     public float minimum_health = 10; // tg: code/modules/antagonists/blood_worm/actions/spit_blood.dm:13
@@ -1657,7 +1657,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_spit : datum_
 }
 
 // tg: code/modules/antagonists/blood_worm/actions/spit_blood.dm:260
-[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/spit/juvenile"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/spit/juvenile"), DmGeneratedOnly]
 public partial class datum_action_cooldown_mob_cooldown_blood_worm_spit_juvenile : datum_action_cooldown_mob_cooldown_blood_worm_spit
 {
     // tg: code/modules/antagonists/blood_worm/actions/spit_blood.dm:260
@@ -1669,7 +1669,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_spit_juvenile
 }
 
 // tg: code/modules/antagonists/blood_worm/actions/spit_blood.dm:269
-[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/spit/adult"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/mob_cooldown/blood_worm/spit/adult"), DmGeneratedOnly]
 public partial class datum_action_cooldown_mob_cooldown_blood_worm_spit_adult : datum_action_cooldown_mob_cooldown_blood_worm_spit
 {
     // tg: code/modules/antagonists/blood_worm/actions/spit_blood.dm:269

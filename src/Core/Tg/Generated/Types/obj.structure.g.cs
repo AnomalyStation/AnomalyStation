@@ -14552,9 +14552,9 @@ public partial class obj_structure_blood_worm_cocoon : obj_structure
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:255
-[DmPath("/obj/structure/blood_worm_cocoon/hatchling"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_blood_worm_cocoon_hatchling : obj_structure_blood_worm_cocoon
+// tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:255 (the var block of a hand-written class)
+[DmPath("/obj/structure/blood_worm_cocoon/hatchling")]
+public partial class obj_structure_blood_worm_cocoon_hatchling
 {
     // tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:255
     public obj_structure_blood_worm_cocoon_hatchling()
@@ -14567,9 +14567,9 @@ public partial class obj_structure_blood_worm_cocoon_hatchling : obj_structure_b
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:291
-[DmPath("/obj/structure/blood_worm_cocoon/juvenile"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_blood_worm_cocoon_juvenile : obj_structure_blood_worm_cocoon
+// tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:291 (the var block of a hand-written class)
+[DmPath("/obj/structure/blood_worm_cocoon/juvenile")]
+public partial class obj_structure_blood_worm_cocoon_juvenile
 {
     // tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:291
     public obj_structure_blood_worm_cocoon_juvenile()
@@ -14582,9 +14582,9 @@ public partial class obj_structure_blood_worm_cocoon_juvenile : obj_structure_bl
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:413
-[DmPath("/obj/structure/blood_worm_cocoon/adult"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_blood_worm_cocoon_adult : obj_structure_blood_worm_cocoon
+// tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:413 (the var block of a hand-written class)
+[DmPath("/obj/structure/blood_worm_cocoon/adult")]
+public partial class obj_structure_blood_worm_cocoon_adult
 {
     // tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:413
     public obj_structure_blood_worm_cocoon_adult()

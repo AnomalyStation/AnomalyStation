@@ -151,6 +151,8 @@ public partial class datum_mood : datum
     // tg: code/datums/mood.dm:117
     public virtual async DmTask<object> update_nutrition_moodlets()
     {
+        if (mob_parent == null) // PORT: the mood already lost its mob (its QDELETING handler ran first) while something still touches the dying body
+            return FALSE;
         if (HAS_TRAIT(mob_parent, TRAIT_NOHUNGER))
         {
             clear_mood_event(MOOD_CATEGORY_NUTRITION);

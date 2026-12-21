@@ -1959,7 +1959,7 @@ proc	/datum/controller/global_vars	InitGloballogout_timer_set	code/_globalvars/a
 proc	/datum/controller/global_vars	InitGlobalspanname_to_formatting	code/_globalvars/admin.dm:36		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalarcade_prize_pool	code/_globalvars/arcade.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalbitfields	code/_globalvars/bitfields.dm:1		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalblood_worm_team	code/_globalvars/blood_worms.dm:1		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalblood_worm_team	code/_globalvars/blood_worms.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalcolor_vars	code/_globalvars/colorvars.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalrevdata	code/_globalvars/configuration.dm:4		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalhost	code/_globalvars/configuration.dm:6		yes	full	proc root
@@ -6036,106 +6036,106 @@ proc	/datum/action/cooldown/mob_cooldown/teleport	teleport_to	code/datums/action
 type	/datum/action/cooldown/mob_cooldown/dash_attack	/datum/action/cooldown/mob_cooldown	code/datums/actions/mobs/sequences/dash_attack.dm:2	live	datum_action_cooldown_mob_cooldown_dash_attack	0	0
 type	/datum/action/cooldown/mob_cooldown/dash_attack/long_burst	/datum/action/cooldown/mob_cooldown/dash_attack	code/datums/actions/mobs/sequences/dash_attack.dm:14	live	datum_action_cooldown_mob_cooldown_dash_attack_long_burst	0	0
 type	/datum/action/cooldown/mob_cooldown/direct_and_aoe	/datum/action/cooldown/mob_cooldown	code/datums/actions/mobs/sequences/projectile.dm:2	live	datum_action_cooldown_mob_cooldown_direct_and_aoe	0	0
-type	/datum/action/cooldown/mob_cooldown/blood_worm	/datum/action/cooldown/mob_cooldown	code/modules/antagonists/blood_worm/actions/_base_action.dm:2	inert	datum_action_cooldown_mob_cooldown_blood_worm	0	0
-proc	/datum/action/cooldown/mob_cooldown/blood_worm	set_click_ability	code/modules/antagonists/blood_worm/actions/_base_action.dm:15	on_who	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm	unset_click_ability	code/modules/antagonists/blood_worm/actions/_base_action.dm:19	on_who,refund_cooldown	no	-	proc
-type	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	/datum/action/cooldown/mob_cooldown/blood_worm	code/modules/antagonists/blood_worm/actions/cocoon.dm:2	inert	datum_action_cooldown_mob_cooldown_blood_worm_cocoon	0	0
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	create_button	code/modules/antagonists/blood_worm/actions/cocoon.dm:19	viewer	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	update_button_status	code/modules/antagonists/blood_worm/actions/cocoon.dm:24	button,force	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	Grant	code/modules/antagonists/blood_worm/actions/cocoon.dm:31	granted_to	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	Remove	code/modules/antagonists/blood_worm/actions/cocoon.dm:39	removed_from	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	IsAvailable	code/modules/antagonists/blood_worm/actions/cocoon.dm:45	feedback	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	Activate	code/modules/antagonists/blood_worm/actions/cocoon.dm:66	target	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	handle_timer	code/modules/antagonists/blood_worm/actions/cocoon.dm:98		no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	finalize	code/modules/antagonists/blood_worm/actions/cocoon.dm:102		no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	transfer	code/modules/antagonists/blood_worm/actions/cocoon.dm:136	old_worm,new_worm	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	cancel	code/modules/antagonists/blood_worm/actions/cocoon.dm:161		no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	shared_unregister_cocoon	code/modules/antagonists/blood_worm/actions/cocoon.dm:179		no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	on_worm_stat_changed	code/modules/antagonists/blood_worm/actions/cocoon.dm:197	source,new_stat,old_stat	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	on_worm_moved	code/modules/antagonists/blood_worm/actions/cocoon.dm:203	source,old_loc,dir,forced,old_locs	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	on_cocoon_qdel	code/modules/antagonists/blood_worm/actions/cocoon.dm:207	source	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	check_consumed_blood	code/modules/antagonists/blood_worm/actions/cocoon.dm:212	feedback	no	-	proc root
-type	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/hatchling	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	code/modules/antagonists/blood_worm/actions/cocoon.dm:231	inert	datum_action_cooldown_mob_cooldown_blood_worm_cocoon_hatchling	0	0
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/hatchling	Activate	code/modules/antagonists/blood_worm/actions/cocoon.dm:241	target	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/hatchling	transfer	code/modules/antagonists/blood_worm/actions/cocoon.dm:249	old_worm,new_worm	no	-	proc
-type	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/hatchling/polymorph	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/hatchling	code/modules/antagonists/blood_worm/actions/cocoon.dm:425	inert	datum_action_cooldown_mob_cooldown_blood_worm_cocoon_hatchling_polymorph	0	0
-type	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/juvenile	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	code/modules/antagonists/blood_worm/actions/cocoon.dm:267	inert	datum_action_cooldown_mob_cooldown_blood_worm_cocoon_juvenile	0	0
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/juvenile	Activate	code/modules/antagonists/blood_worm/actions/cocoon.dm:277	target	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/juvenile	transfer	code/modules/antagonists/blood_worm/actions/cocoon.dm:285	old_worm,new_worm	no	-	proc
-type	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/juvenile/polymorph	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/juvenile	code/modules/antagonists/blood_worm/actions/cocoon.dm:428	inert	datum_action_cooldown_mob_cooldown_blood_worm_cocoon_juvenile_polymorph	0	0
-type	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/adult	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	code/modules/antagonists/blood_worm/actions/cocoon.dm:303	inert	datum_action_cooldown_mob_cooldown_blood_worm_cocoon_adult	0	0
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/adult	Grant	code/modules/antagonists/blood_worm/actions/cocoon.dm:317	granted_to	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/adult	Remove	code/modules/antagonists/blood_worm/actions/cocoon.dm:324	removed_from	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/adult	Activate	code/modules/antagonists/blood_worm/actions/cocoon.dm:329	target	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/adult	handle_timer	code/modules/antagonists/blood_worm/actions/cocoon.dm:337		no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/adult	finalize	code/modules/antagonists/blood_worm/actions/cocoon.dm:371		no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/adult	transfer	code/modules/antagonists/blood_worm/actions/cocoon.dm:385	old_worm,new_worm	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/adult	cancel	code/modules/antagonists/blood_worm/actions/cocoon.dm:394		no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/adult	shared_unregister_cocoon	code/modules/antagonists/blood_worm/actions/cocoon.dm:399		no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/adult	send_apology_to_candidates	code/modules/antagonists/blood_worm/actions/cocoon.dm:404		no	-	proc root
-type	/datum/action/cooldown/mob_cooldown/blood_worm/inject	/datum/action/cooldown/mob_cooldown/blood_worm	code/modules/antagonists/blood_worm/actions/inject_blood.dm:4	inert	datum_action_cooldown_mob_cooldown_blood_worm_inject	0	0
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/inject	New	code/modules/antagonists/blood_worm/actions/inject_blood.dm:21	Target,original	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/inject	Destroy	code/modules/antagonists/blood_worm/actions/inject_blood.dm:25		no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/inject	IsAvailable	code/modules/antagonists/blood_worm/actions/inject_blood.dm:29	feedback	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/inject	Activate	code/modules/antagonists/blood_worm/actions/inject_blood.dm:42	target	no	-	proc
-type	/datum/action/cooldown/mob_cooldown/blood_worm/inject/hatchling	/datum/action/cooldown/mob_cooldown/blood_worm/inject	code/modules/antagonists/blood_worm/actions/inject_blood.dm:211	inert	datum_action_cooldown_mob_cooldown_blood_worm_inject_hatchling	0	0
-type	/datum/action/cooldown/mob_cooldown/blood_worm/inject/juvenile	/datum/action/cooldown/mob_cooldown/blood_worm/inject	code/modules/antagonists/blood_worm/actions/inject_blood.dm:222	inert	datum_action_cooldown_mob_cooldown_blood_worm_inject_juvenile	0	0
-type	/datum/action/cooldown/mob_cooldown/blood_worm/inject/adult	/datum/action/cooldown/mob_cooldown/blood_worm/inject	code/modules/antagonists/blood_worm/actions/inject_blood.dm:233	inert	datum_action_cooldown_mob_cooldown_blood_worm_inject_adult	0	0
-type	/datum/action/cooldown/mob_cooldown/blood_worm/invade	/datum/action/cooldown/mob_cooldown/blood_worm	code/modules/antagonists/blood_worm/actions/invade_corpse.dm:2	inert	datum_action_cooldown_mob_cooldown_blood_worm_invade	0	0
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/invade	Grant	code/modules/antagonists/blood_worm/actions/invade_corpse.dm:12	granted_to	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/invade	Remove	code/modules/antagonists/blood_worm/actions/invade_corpse.dm:18	removed_from	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/invade	IsAvailable	code/modules/antagonists/blood_worm/actions/invade_corpse.dm:22	feedback	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/invade	on_dragged_onto	code/modules/antagonists/blood_worm/actions/invade_corpse.dm:28	source,over,user	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/invade	Activate	code/modules/antagonists/blood_worm/actions/invade_corpse.dm:35	target	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/invade	invade_check	code/modules/antagonists/blood_worm/actions/invade_corpse.dm:68	worm,victim,feedback	no	-	proc root
-type	/datum/action/cooldown/mob_cooldown/blood_worm/eject	/datum/action/cooldown/mob_cooldown/blood_worm	code/modules/antagonists/blood_worm/actions/leave_host.dm:2	inert	datum_action_cooldown_mob_cooldown_blood_worm_eject	0	0
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/eject	IsAvailable	code/modules/antagonists/blood_worm/actions/leave_host.dm:14	feedback	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/eject	Activate	code/modules/antagonists/blood_worm/actions/leave_host.dm:19	target	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/eject	make_sure_shit_doesnt_go_wack	code/modules/antagonists/blood_worm/actions/leave_host.dm:47	worm	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/eject	do_jitter_effect	code/modules/antagonists/blood_worm/actions/leave_host.dm:50	worm	no	-	proc root
-type	/datum/action/cooldown/mob_cooldown/blood_worm/leech	/datum/action/cooldown/mob_cooldown/blood_worm	code/modules/antagonists/blood_worm/actions/leech_blood.dm:2	inert	datum_action_cooldown_mob_cooldown_blood_worm_leech	0	0
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/leech	IsAvailable	code/modules/antagonists/blood_worm/actions/leech_blood.dm:24	feedback	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/leech	InterceptClickOn	code/modules/antagonists/blood_worm/actions/leech_blood.dm:29	clicker,params,target	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/leech	Activate	code/modules/antagonists/blood_worm/actions/leech_blood.dm:38	target	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/leech	leech_living	code/modules/antagonists/blood_worm/actions/leech_blood.dm:62	leech,target	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/leech	leech_living_start_check	code/modules/antagonists/blood_worm/actions/leech_blood.dm:144	leech,target	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/leech	leech_living_active_check	code/modules/antagonists/blood_worm/actions/leech_blood.dm:153	leech,target	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/leech	incapacitate_leech_living_target	code/modules/antagonists/blood_worm/actions/leech_blood.dm:165	target	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/leech	deincapacitate_leech_living_target	code/modules/antagonists/blood_worm/actions/leech_blood.dm:169	target	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/leech	leech_container	code/modules/antagonists/blood_worm/actions/leech_blood.dm:173	leech,target	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/leech	leech_container_alert_synth_info	code/modules/antagonists/blood_worm/actions/leech_blood.dm:218	leech,target	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/leech	leech_container_start_check	code/modules/antagonists/blood_worm/actions/leech_blood.dm:235	leech,target,feedback	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/leech	leech_container_active_check	code/modules/antagonists/blood_worm/actions/leech_blood.dm:242	leech,target	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/leech	get_blood_in_container	code/modules/antagonists/blood_worm/actions/leech_blood.dm:249	target	no	-	proc root
-type	/datum/action/cooldown/mob_cooldown/blood_worm/leech/hatchling	/datum/action/cooldown/mob_cooldown/blood_worm/leech	code/modules/antagonists/blood_worm/actions/leech_blood.dm:264	inert	datum_action_cooldown_mob_cooldown_blood_worm_leech_hatchling	0	0
-type	/datum/action/cooldown/mob_cooldown/blood_worm/leech/juvenile	/datum/action/cooldown/mob_cooldown/blood_worm/leech	code/modules/antagonists/blood_worm/actions/leech_blood.dm:268	inert	datum_action_cooldown_mob_cooldown_blood_worm_leech_juvenile	0	0
-type	/datum/action/cooldown/mob_cooldown/blood_worm/leech/adult	/datum/action/cooldown/mob_cooldown/blood_worm/leech	code/modules/antagonists/blood_worm/actions/leech_blood.dm:272	inert	datum_action_cooldown_mob_cooldown_blood_worm_leech_adult	0	0
-type	/datum/action/cooldown/mob_cooldown/blood_worm/revive	/datum/action/cooldown/mob_cooldown/blood_worm	code/modules/antagonists/blood_worm/actions/revive_host.dm:2	inert	datum_action_cooldown_mob_cooldown_blood_worm_revive	0	0
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/revive	Grant	code/modules/antagonists/blood_worm/actions/revive_host.dm:14	granted_to	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/revive	Remove	code/modules/antagonists/blood_worm/actions/revive_host.dm:22	removed_from	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/revive	IsAvailable	code/modules/antagonists/blood_worm/actions/revive_host.dm:30	feedback	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/revive	Activate	code/modules/antagonists/blood_worm/actions/revive_host.dm:42	target	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/revive	run_checks	code/modules/antagonists/blood_worm/actions/revive_host.dm:78	worm,host,feedback	no	-	proc root
-type	/datum/action/cooldown/mob_cooldown/blood_worm/spit	/datum/action/cooldown/mob_cooldown/blood_worm	code/modules/antagonists/blood_worm/actions/spit_blood.dm:2	inert	datum_action_cooldown_mob_cooldown_blood_worm_spit	0	0
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	New	code/modules/antagonists/blood_worm/actions/spit_blood.dm:19	Target,original	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	Destroy	code/modules/antagonists/blood_worm/actions/spit_blood.dm:23		no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	set_click_ability	code/modules/antagonists/blood_worm/actions/spit_blood.dm:27	on_who	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	unset_click_ability	code/modules/antagonists/blood_worm/actions/spit_blood.dm:32	on_who,refund_cooldown	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	IsAvailable	code/modules/antagonists/blood_worm/actions/spit_blood.dm:36	feedback	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	InterceptClickOn	code/modules/antagonists/blood_worm/actions/spit_blood.dm:53	clicker,params,target	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	Activate	code/modules/antagonists/blood_worm/actions/spit_blood.dm:81	target	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	fire_normal	code/modules/antagonists/blood_worm/actions/spit_blood.dm:84	clicker,modifiers,target	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	fire_burst	code/modules/antagonists/blood_worm/actions/spit_blood.dm:100	clicker,modifiers,target	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	spit	code/modules/antagonists/blood_worm/actions/spit_blood.dm:123	target,modifiers,projectile_type,count,spread	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	melt_restraints	code/modules/antagonists/blood_worm/actions/spit_blood.dm:138		no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	melt_restraints_in_slot	code/modules/antagonists/blood_worm/actions/spit_blood.dm:169	host,slot	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	finish_melting_restraints	code/modules/antagonists/blood_worm/actions/spit_blood.dm:189	restraints	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	melt_closet	code/modules/antagonists/blood_worm/actions/spit_blood.dm:194	host,closet	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	finish_melting_closet	code/modules/antagonists/blood_worm/actions/spit_blood.dm:212	closet	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	melt_cocoon	code/modules/antagonists/blood_worm/actions/spit_blood.dm:221	host,cocoon	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	finish_melting_cocoon	code/modules/antagonists/blood_worm/actions/spit_blood.dm:239	cocoon	no	-	proc root
-type	/datum/action/cooldown/mob_cooldown/blood_worm/spit/juvenile	/datum/action/cooldown/mob_cooldown/blood_worm/spit	code/modules/antagonists/blood_worm/actions/spit_blood.dm:260	inert	datum_action_cooldown_mob_cooldown_blood_worm_spit_juvenile	0	0
-type	/datum/action/cooldown/mob_cooldown/blood_worm/spit/adult	/datum/action/cooldown/mob_cooldown/blood_worm/spit	code/modules/antagonists/blood_worm/actions/spit_blood.dm:269	inert	datum_action_cooldown_mob_cooldown_blood_worm_spit_adult	0	0
+type	/datum/action/cooldown/mob_cooldown/blood_worm	/datum/action/cooldown/mob_cooldown	code/modules/antagonists/blood_worm/actions/_base_action.dm:2	live	datum_action_cooldown_mob_cooldown_blood_worm	1	0
+proc	/datum/action/cooldown/mob_cooldown/blood_worm	set_click_ability	code/modules/antagonists/blood_worm/actions/_base_action.dm:15	on_who	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm	unset_click_ability	code/modules/antagonists/blood_worm/actions/_base_action.dm:19	on_who,refund_cooldown	yes	full	proc
+type	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	/datum/action/cooldown/mob_cooldown/blood_worm	code/modules/antagonists/blood_worm/actions/cocoon.dm:2	live	datum_action_cooldown_mob_cooldown_blood_worm_cocoon	1	0
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	create_button	code/modules/antagonists/blood_worm/actions/cocoon.dm:19	viewer	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	update_button_status	code/modules/antagonists/blood_worm/actions/cocoon.dm:24	button,force	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	Grant	code/modules/antagonists/blood_worm/actions/cocoon.dm:31	granted_to	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	Remove	code/modules/antagonists/blood_worm/actions/cocoon.dm:39	removed_from	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	IsAvailable	code/modules/antagonists/blood_worm/actions/cocoon.dm:45	feedback	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	Activate	code/modules/antagonists/blood_worm/actions/cocoon.dm:66	target	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	handle_timer	code/modules/antagonists/blood_worm/actions/cocoon.dm:98		yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	finalize	code/modules/antagonists/blood_worm/actions/cocoon.dm:102		yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	transfer	code/modules/antagonists/blood_worm/actions/cocoon.dm:136	old_worm,new_worm	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	cancel	code/modules/antagonists/blood_worm/actions/cocoon.dm:161		yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	shared_unregister_cocoon	code/modules/antagonists/blood_worm/actions/cocoon.dm:179		yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	on_worm_stat_changed	code/modules/antagonists/blood_worm/actions/cocoon.dm:197	source,new_stat,old_stat	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	on_worm_moved	code/modules/antagonists/blood_worm/actions/cocoon.dm:203	source,old_loc,dir,forced,old_locs	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	on_cocoon_qdel	code/modules/antagonists/blood_worm/actions/cocoon.dm:207	source	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	check_consumed_blood	code/modules/antagonists/blood_worm/actions/cocoon.dm:212	feedback	yes	full	proc root
+type	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/hatchling	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	code/modules/antagonists/blood_worm/actions/cocoon.dm:231	live	datum_action_cooldown_mob_cooldown_blood_worm_cocoon_hatchling	1	0
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/hatchling	Activate	code/modules/antagonists/blood_worm/actions/cocoon.dm:241	target	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/hatchling	transfer	code/modules/antagonists/blood_worm/actions/cocoon.dm:249	old_worm,new_worm	yes	full	proc
+type	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/hatchling/polymorph	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/hatchling	code/modules/antagonists/blood_worm/actions/cocoon.dm:425	live	datum_action_cooldown_mob_cooldown_blood_worm_cocoon_hatchling_polymorph	0	0
+type	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/juvenile	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	code/modules/antagonists/blood_worm/actions/cocoon.dm:267	live	datum_action_cooldown_mob_cooldown_blood_worm_cocoon_juvenile	1	0
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/juvenile	Activate	code/modules/antagonists/blood_worm/actions/cocoon.dm:277	target	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/juvenile	transfer	code/modules/antagonists/blood_worm/actions/cocoon.dm:285	old_worm,new_worm	yes	full	proc
+type	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/juvenile/polymorph	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/juvenile	code/modules/antagonists/blood_worm/actions/cocoon.dm:428	live	datum_action_cooldown_mob_cooldown_blood_worm_cocoon_juvenile_polymorph	0	0
+type	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/adult	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon	code/modules/antagonists/blood_worm/actions/cocoon.dm:303	live	datum_action_cooldown_mob_cooldown_blood_worm_cocoon_adult	1	0
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/adult	Grant	code/modules/antagonists/blood_worm/actions/cocoon.dm:317	granted_to	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/adult	Remove	code/modules/antagonists/blood_worm/actions/cocoon.dm:324	removed_from	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/adult	Activate	code/modules/antagonists/blood_worm/actions/cocoon.dm:329	target	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/adult	handle_timer	code/modules/antagonists/blood_worm/actions/cocoon.dm:337		yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/adult	finalize	code/modules/antagonists/blood_worm/actions/cocoon.dm:371		yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/adult	transfer	code/modules/antagonists/blood_worm/actions/cocoon.dm:385	old_worm,new_worm	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/adult	cancel	code/modules/antagonists/blood_worm/actions/cocoon.dm:394		yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/adult	shared_unregister_cocoon	code/modules/antagonists/blood_worm/actions/cocoon.dm:399		yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/cocoon/adult	send_apology_to_candidates	code/modules/antagonists/blood_worm/actions/cocoon.dm:404		yes	full	proc root
+type	/datum/action/cooldown/mob_cooldown/blood_worm/inject	/datum/action/cooldown/mob_cooldown/blood_worm	code/modules/antagonists/blood_worm/actions/inject_blood.dm:4	live	datum_action_cooldown_mob_cooldown_blood_worm_inject	1	0
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/inject	New	code/modules/antagonists/blood_worm/actions/inject_blood.dm:21	Target,original	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/inject	Destroy	code/modules/antagonists/blood_worm/actions/inject_blood.dm:25		yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/inject	IsAvailable	code/modules/antagonists/blood_worm/actions/inject_blood.dm:29	feedback	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/inject	Activate	code/modules/antagonists/blood_worm/actions/inject_blood.dm:42	target	yes	full	proc
+type	/datum/action/cooldown/mob_cooldown/blood_worm/inject/hatchling	/datum/action/cooldown/mob_cooldown/blood_worm/inject	code/modules/antagonists/blood_worm/actions/inject_blood.dm:211	live	datum_action_cooldown_mob_cooldown_blood_worm_inject_hatchling	0	0
+type	/datum/action/cooldown/mob_cooldown/blood_worm/inject/juvenile	/datum/action/cooldown/mob_cooldown/blood_worm/inject	code/modules/antagonists/blood_worm/actions/inject_blood.dm:222	live	datum_action_cooldown_mob_cooldown_blood_worm_inject_juvenile	0	0
+type	/datum/action/cooldown/mob_cooldown/blood_worm/inject/adult	/datum/action/cooldown/mob_cooldown/blood_worm/inject	code/modules/antagonists/blood_worm/actions/inject_blood.dm:233	live	datum_action_cooldown_mob_cooldown_blood_worm_inject_adult	0	0
+type	/datum/action/cooldown/mob_cooldown/blood_worm/invade	/datum/action/cooldown/mob_cooldown/blood_worm	code/modules/antagonists/blood_worm/actions/invade_corpse.dm:2	live	datum_action_cooldown_mob_cooldown_blood_worm_invade	1	0
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/invade	Grant	code/modules/antagonists/blood_worm/actions/invade_corpse.dm:12	granted_to	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/invade	Remove	code/modules/antagonists/blood_worm/actions/invade_corpse.dm:18	removed_from	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/invade	IsAvailable	code/modules/antagonists/blood_worm/actions/invade_corpse.dm:22	feedback	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/invade	on_dragged_onto	code/modules/antagonists/blood_worm/actions/invade_corpse.dm:28	source,over,user	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/invade	Activate	code/modules/antagonists/blood_worm/actions/invade_corpse.dm:35	target	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/invade	invade_check	code/modules/antagonists/blood_worm/actions/invade_corpse.dm:68	worm,victim,feedback	yes	full	proc root
+type	/datum/action/cooldown/mob_cooldown/blood_worm/eject	/datum/action/cooldown/mob_cooldown/blood_worm	code/modules/antagonists/blood_worm/actions/leave_host.dm:2	live	datum_action_cooldown_mob_cooldown_blood_worm_eject	1	0
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/eject	IsAvailable	code/modules/antagonists/blood_worm/actions/leave_host.dm:14	feedback	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/eject	Activate	code/modules/antagonists/blood_worm/actions/leave_host.dm:19	target	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/eject	make_sure_shit_doesnt_go_wack	code/modules/antagonists/blood_worm/actions/leave_host.dm:47	worm	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/eject	do_jitter_effect	code/modules/antagonists/blood_worm/actions/leave_host.dm:50	worm	yes	full	proc root
+type	/datum/action/cooldown/mob_cooldown/blood_worm/leech	/datum/action/cooldown/mob_cooldown/blood_worm	code/modules/antagonists/blood_worm/actions/leech_blood.dm:2	live	datum_action_cooldown_mob_cooldown_blood_worm_leech	1	0
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/leech	IsAvailable	code/modules/antagonists/blood_worm/actions/leech_blood.dm:24	feedback	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/leech	InterceptClickOn	code/modules/antagonists/blood_worm/actions/leech_blood.dm:29	clicker,params,target	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/leech	Activate	code/modules/antagonists/blood_worm/actions/leech_blood.dm:38	target	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/leech	leech_living	code/modules/antagonists/blood_worm/actions/leech_blood.dm:62	leech,target	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/leech	leech_living_start_check	code/modules/antagonists/blood_worm/actions/leech_blood.dm:144	leech,target	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/leech	leech_living_active_check	code/modules/antagonists/blood_worm/actions/leech_blood.dm:153	leech,target	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/leech	incapacitate_leech_living_target	code/modules/antagonists/blood_worm/actions/leech_blood.dm:165	target	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/leech	deincapacitate_leech_living_target	code/modules/antagonists/blood_worm/actions/leech_blood.dm:169	target	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/leech	leech_container	code/modules/antagonists/blood_worm/actions/leech_blood.dm:173	leech,target	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/leech	leech_container_alert_synth_info	code/modules/antagonists/blood_worm/actions/leech_blood.dm:218	leech,target	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/leech	leech_container_start_check	code/modules/antagonists/blood_worm/actions/leech_blood.dm:235	leech,target,feedback	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/leech	leech_container_active_check	code/modules/antagonists/blood_worm/actions/leech_blood.dm:242	leech,target	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/leech	get_blood_in_container	code/modules/antagonists/blood_worm/actions/leech_blood.dm:249	target	yes	full	proc root
+type	/datum/action/cooldown/mob_cooldown/blood_worm/leech/hatchling	/datum/action/cooldown/mob_cooldown/blood_worm/leech	code/modules/antagonists/blood_worm/actions/leech_blood.dm:264	live	datum_action_cooldown_mob_cooldown_blood_worm_leech_hatchling	0	0
+type	/datum/action/cooldown/mob_cooldown/blood_worm/leech/juvenile	/datum/action/cooldown/mob_cooldown/blood_worm/leech	code/modules/antagonists/blood_worm/actions/leech_blood.dm:268	live	datum_action_cooldown_mob_cooldown_blood_worm_leech_juvenile	0	0
+type	/datum/action/cooldown/mob_cooldown/blood_worm/leech/adult	/datum/action/cooldown/mob_cooldown/blood_worm/leech	code/modules/antagonists/blood_worm/actions/leech_blood.dm:272	live	datum_action_cooldown_mob_cooldown_blood_worm_leech_adult	0	0
+type	/datum/action/cooldown/mob_cooldown/blood_worm/revive	/datum/action/cooldown/mob_cooldown/blood_worm	code/modules/antagonists/blood_worm/actions/revive_host.dm:2	live	datum_action_cooldown_mob_cooldown_blood_worm_revive	1	0
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/revive	Grant	code/modules/antagonists/blood_worm/actions/revive_host.dm:14	granted_to	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/revive	Remove	code/modules/antagonists/blood_worm/actions/revive_host.dm:22	removed_from	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/revive	IsAvailable	code/modules/antagonists/blood_worm/actions/revive_host.dm:30	feedback	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/revive	Activate	code/modules/antagonists/blood_worm/actions/revive_host.dm:42	target	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/revive	run_checks	code/modules/antagonists/blood_worm/actions/revive_host.dm:78	worm,host,feedback	yes	full	proc root
+type	/datum/action/cooldown/mob_cooldown/blood_worm/spit	/datum/action/cooldown/mob_cooldown/blood_worm	code/modules/antagonists/blood_worm/actions/spit_blood.dm:2	live	datum_action_cooldown_mob_cooldown_blood_worm_spit	1	0
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	New	code/modules/antagonists/blood_worm/actions/spit_blood.dm:19	Target,original	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	Destroy	code/modules/antagonists/blood_worm/actions/spit_blood.dm:23		yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	set_click_ability	code/modules/antagonists/blood_worm/actions/spit_blood.dm:27	on_who	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	unset_click_ability	code/modules/antagonists/blood_worm/actions/spit_blood.dm:32	on_who,refund_cooldown	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	IsAvailable	code/modules/antagonists/blood_worm/actions/spit_blood.dm:36	feedback	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	InterceptClickOn	code/modules/antagonists/blood_worm/actions/spit_blood.dm:53	clicker,params,target	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	Activate	code/modules/antagonists/blood_worm/actions/spit_blood.dm:81	target	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	fire_normal	code/modules/antagonists/blood_worm/actions/spit_blood.dm:84	clicker,modifiers,target	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	fire_burst	code/modules/antagonists/blood_worm/actions/spit_blood.dm:100	clicker,modifiers,target	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	spit	code/modules/antagonists/blood_worm/actions/spit_blood.dm:123	target,modifiers,projectile_type,count,spread	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	melt_restraints	code/modules/antagonists/blood_worm/actions/spit_blood.dm:138		yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	melt_restraints_in_slot	code/modules/antagonists/blood_worm/actions/spit_blood.dm:169	host,slot	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	finish_melting_restraints	code/modules/antagonists/blood_worm/actions/spit_blood.dm:189	restraints	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	melt_closet	code/modules/antagonists/blood_worm/actions/spit_blood.dm:194	host,closet	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	finish_melting_closet	code/modules/antagonists/blood_worm/actions/spit_blood.dm:212	closet	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	melt_cocoon	code/modules/antagonists/blood_worm/actions/spit_blood.dm:221	host,cocoon	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/blood_worm/spit	finish_melting_cocoon	code/modules/antagonists/blood_worm/actions/spit_blood.dm:239	cocoon	yes	full	proc root
+type	/datum/action/cooldown/mob_cooldown/blood_worm/spit/juvenile	/datum/action/cooldown/mob_cooldown/blood_worm/spit	code/modules/antagonists/blood_worm/actions/spit_blood.dm:260	live	datum_action_cooldown_mob_cooldown_blood_worm_spit_juvenile	0	0
+type	/datum/action/cooldown/mob_cooldown/blood_worm/spit/adult	/datum/action/cooldown/mob_cooldown/blood_worm/spit	code/modules/antagonists/blood_worm/actions/spit_blood.dm:269	live	datum_action_cooldown_mob_cooldown_blood_worm_spit_adult	0	0
 type	/datum/action/cooldown/mob_cooldown/replace_star_gazer	/datum/action/cooldown/mob_cooldown	code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:310	live	datum_action_cooldown_mob_cooldown_replace_star_gazer	1	0
 proc	/datum/action/cooldown/mob_cooldown/replace_star_gazer	Activate	code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:324	target	yes	full	proc
 type	/datum/action/cooldown/mob_cooldown/transform_weapon	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/boss/blood_drunk_miner/blood_drunk_actions.dm:21	live	datum_action_cooldown_mob_cooldown_transform_weapon	1	0
@@ -9593,14 +9593,14 @@ proc	/datum/dynamic_ruleset/midround/from_ghosts/xenomorph	false_alarm	code/cont
 proc	/datum/dynamic_ruleset/midround/from_ghosts/xenomorph	create_ruleset_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:473		yes	full	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/xenomorph	create_execute_args	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:476		yes	full	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/xenomorph	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:479	candidate,vent_list	yes	full	proc
-type	/datum/dynamic_ruleset/midround/from_ghosts/blood_worms	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:485	inert	datum_dynamic_ruleset_midround_from_ghosts_blood_worms	0	0
-proc	/datum/dynamic_ruleset/midround/from_ghosts/blood_worms	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:502		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/blood_worms	execute	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:505		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/blood_worms	create_ruleset_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:509		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/blood_worms	create_execute_args	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:512		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/blood_worms	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:515	candidate,vent_list	no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/blood_worms	announce_worms	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:520		no	-	proc root
-proc	/datum/dynamic_ruleset/midround/from_ghosts/blood_worms	false_alarm	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:523		no	-	proc
+type	/datum/dynamic_ruleset/midround/from_ghosts/blood_worms	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:485	live	datum_dynamic_ruleset_midround_from_ghosts_blood_worms	1	0
+proc	/datum/dynamic_ruleset/midround/from_ghosts/blood_worms	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:502		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/blood_worms	execute	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:505		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/blood_worms	create_ruleset_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:509		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/blood_worms	create_execute_args	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:512		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/blood_worms	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:515	candidate,vent_list	yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/blood_worms	announce_worms	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:520		yes	full	proc root
+proc	/datum/dynamic_ruleset/midround/from_ghosts/blood_worms	false_alarm	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:523		yes	full	proc
 type	/datum/dynamic_ruleset/midround/from_ghosts/nightmare	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:527	live	datum_dynamic_ruleset_midround_from_ghosts_nightmare	1	0
 proc	/datum/dynamic_ruleset/midround/from_ghosts/nightmare	apply_prefs_to_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:538	body	yes	full	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/nightmare	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:541		yes	full	proc
@@ -9696,9 +9696,9 @@ type	/datum/dynamic_ruleset/roundstart/blood_brother	/datum/dynamic_ruleset/roun
 proc	/datum/dynamic_ruleset/roundstart/blood_brother	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:86	candidate	yes	full	proc
 type	/datum/dynamic_ruleset/roundstart/changeling	/datum/dynamic_ruleset/roundstart	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:90	live	datum_dynamic_ruleset_roundstart_changeling	1	0
 proc	/datum/dynamic_ruleset/roundstart/changeling	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:98	candidate	yes	full	proc
-type	/datum/dynamic_ruleset/roundstart/blood_worm	/datum/dynamic_ruleset/roundstart	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:105	inert	datum_dynamic_ruleset_roundstart_blood_worm	0	0
-proc	/datum/dynamic_ruleset/roundstart/blood_worm	is_valid_candidate	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:114	candidate,candidate_client	no	-	proc
-proc	/datum/dynamic_ruleset/roundstart/blood_worm	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:123	candidate	no	-	proc
+type	/datum/dynamic_ruleset/roundstart/blood_worm	/datum/dynamic_ruleset/roundstart	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:105	live	datum_dynamic_ruleset_roundstart_blood_worm	1	0
+proc	/datum/dynamic_ruleset/roundstart/blood_worm	is_valid_candidate	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:114	candidate,candidate_client	yes	full	proc
+proc	/datum/dynamic_ruleset/roundstart/blood_worm	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:123	candidate	yes	full	proc
 type	/datum/dynamic_ruleset/roundstart/heretic	/datum/dynamic_ruleset/roundstart	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:136	live	datum_dynamic_ruleset_roundstart_heretic	1	0
 proc	/datum/dynamic_ruleset/roundstart/heretic	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:144	candidate	yes	full	proc
 type	/datum/dynamic_ruleset/roundstart/wizard	/datum/dynamic_ruleset/roundstart	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:148	live	datum_dynamic_ruleset_roundstart_wizard	1	0
@@ -13705,20 +13705,20 @@ proc	/datum/status_effect/golem/bananium	on_remove	code/game/objects/items/stack
 type	/datum/status_effect/golem/lightbulb	/datum/status_effect/golem	code/game/objects/items/stacks/golem_food/golem_status_effects.dm:497	live	datum_status_effect_golem_lightbulb	1	0
 proc	/datum/status_effect/golem/lightbulb	on_apply	code/game/objects/items/stacks/golem_food/golem_status_effects.dm:511		yes	full	proc
 proc	/datum/status_effect/golem/lightbulb	on_remove	code/game/objects/items/stacks/golem_food/golem_status_effects.dm:519		yes	full	proc
-type	/datum/status_effect/blood_worm_transfuse	/datum/status_effect	code/modules/antagonists/blood_worm/actions/inject_blood.dm:60	inert	datum_status_effect_blood_worm_transfuse	0	0
-proc	/datum/status_effect/blood_worm_transfuse	on_creation	code/modules/antagonists/blood_worm/actions/inject_blood.dm:82	new_owner,new_worm	no	-	proc
-proc	/datum/status_effect/blood_worm_transfuse	Destroy	code/modules/antagonists/blood_worm/actions/inject_blood.dm:90		no	-	proc
-proc	/datum/status_effect/blood_worm_transfuse	tick	code/modules/antagonists/blood_worm/actions/inject_blood.dm:94	seconds_between_ticks	no	-	proc
-proc	/datum/status_effect/blood_worm_transfuse	update_shown_duration	code/modules/antagonists/blood_worm/actions/inject_blood.dm:107		no	-	proc
-proc	/datum/status_effect/blood_worm_transfuse	heal_damage	code/modules/antagonists/blood_worm/actions/inject_blood.dm:113	seconds_between_ticks	no	-	proc root
-proc	/datum/status_effect/blood_worm_transfuse	heal_wounds	code/modules/antagonists/blood_worm/actions/inject_blood.dm:133	seconds_between_ticks	no	-	proc root
-proc	/datum/status_effect/blood_worm_transfuse	heal_organs	code/modules/antagonists/blood_worm/actions/inject_blood.dm:157	seconds_between_ticks	no	-	proc root
-proc	/datum/status_effect/blood_worm_transfuse	heal_traumas	code/modules/antagonists/blood_worm/actions/inject_blood.dm:165	seconds_between_ticks	no	-	proc root
-proc	/datum/status_effect/blood_worm_transfuse	attach_to_worm	code/modules/antagonists/blood_worm/actions/inject_blood.dm:178	new_worm	no	-	proc root
-proc	/datum/status_effect/blood_worm_transfuse	detach_from_worm	code/modules/antagonists/blood_worm/actions/inject_blood.dm:190	source,force	no	-	proc root
-type	/datum/status_effect/blood_worm_transfuse/hatchling	/datum/status_effect/blood_worm_transfuse	code/modules/antagonists/blood_worm/actions/inject_blood.dm:216	inert	datum_status_effect_blood_worm_transfuse_hatchling	0	0
-type	/datum/status_effect/blood_worm_transfuse/juvenile	/datum/status_effect/blood_worm_transfuse	code/modules/antagonists/blood_worm/actions/inject_blood.dm:227	inert	datum_status_effect_blood_worm_transfuse_juvenile	0	0
-type	/datum/status_effect/blood_worm_transfuse/adult	/datum/status_effect/blood_worm_transfuse	code/modules/antagonists/blood_worm/actions/inject_blood.dm:238	inert	datum_status_effect_blood_worm_transfuse_adult	0	0
+type	/datum/status_effect/blood_worm_transfuse	/datum/status_effect	code/modules/antagonists/blood_worm/actions/inject_blood.dm:60	live	datum_status_effect_blood_worm_transfuse	1	0
+proc	/datum/status_effect/blood_worm_transfuse	on_creation	code/modules/antagonists/blood_worm/actions/inject_blood.dm:82	new_owner,new_worm	yes	full	proc
+proc	/datum/status_effect/blood_worm_transfuse	Destroy	code/modules/antagonists/blood_worm/actions/inject_blood.dm:90		yes	full	proc
+proc	/datum/status_effect/blood_worm_transfuse	tick	code/modules/antagonists/blood_worm/actions/inject_blood.dm:94	seconds_between_ticks	yes	full	proc
+proc	/datum/status_effect/blood_worm_transfuse	update_shown_duration	code/modules/antagonists/blood_worm/actions/inject_blood.dm:107		yes	full	proc
+proc	/datum/status_effect/blood_worm_transfuse	heal_damage	code/modules/antagonists/blood_worm/actions/inject_blood.dm:113	seconds_between_ticks	yes	full	proc root
+proc	/datum/status_effect/blood_worm_transfuse	heal_wounds	code/modules/antagonists/blood_worm/actions/inject_blood.dm:133	seconds_between_ticks	yes	full	proc root
+proc	/datum/status_effect/blood_worm_transfuse	heal_organs	code/modules/antagonists/blood_worm/actions/inject_blood.dm:157	seconds_between_ticks	yes	full	proc root
+proc	/datum/status_effect/blood_worm_transfuse	heal_traumas	code/modules/antagonists/blood_worm/actions/inject_blood.dm:165	seconds_between_ticks	yes	full	proc root
+proc	/datum/status_effect/blood_worm_transfuse	attach_to_worm	code/modules/antagonists/blood_worm/actions/inject_blood.dm:178	new_worm	yes	full	proc root
+proc	/datum/status_effect/blood_worm_transfuse	detach_from_worm	code/modules/antagonists/blood_worm/actions/inject_blood.dm:190	source,force	yes	full	proc root
+type	/datum/status_effect/blood_worm_transfuse/hatchling	/datum/status_effect/blood_worm_transfuse	code/modules/antagonists/blood_worm/actions/inject_blood.dm:216	live	datum_status_effect_blood_worm_transfuse_hatchling	0	0
+type	/datum/status_effect/blood_worm_transfuse/juvenile	/datum/status_effect/blood_worm_transfuse	code/modules/antagonists/blood_worm/actions/inject_blood.dm:227	live	datum_status_effect_blood_worm_transfuse_juvenile	0	0
+type	/datum/status_effect/blood_worm_transfuse/adult	/datum/status_effect/blood_worm_transfuse	code/modules/antagonists/blood_worm/actions/inject_blood.dm:238	live	datum_status_effect_blood_worm_transfuse_adult	0	0
 type	/datum/status_effect/darkness_adapted	/datum/status_effect	code/modules/antagonists/changeling/powers/darkness_adaptation.dm:54	live	datum_status_effect_darkness_adapted	1	0
 proc	/datum/status_effect/darkness_adapted	on_apply	code/modules/antagonists/changeling/powers/darkness_adaptation.dm:66		yes	full	proc
 proc	/datum/status_effect/darkness_adapted	on_remove	code/modules/antagonists/changeling/powers/darkness_adaptation.dm:75		yes	full	proc
@@ -19951,24 +19951,24 @@ type	/datum/component/sizzle	/datum/component	code/datums/components/sizzle.dm:2
 proc	/datum/component/sizzle	Initialize	code/datums/components/sizzle.dm:9	grilled_time	yes	full	proc
 proc	/datum/component/sizzle	InheritComponent	code/datums/components/sizzle.dm:22	C,i_am_original,grilled_time	yes	full	proc
 proc	/datum/component/sizzle	time_elapsed	code/datums/components/sizzle.dm:30		yes	full	proc root
-type	/datum/component/slide_under_doors	/datum/component	code/datums/components/slide_under_doors.dm:7	inert	datum_component_slide_under_doors	0	0
-proc	/datum/component/slide_under_doors	Initialize	code/datums/components/slide_under_doors.dm:19	slide_in_delay,slide_out_delay	no	-	proc
-proc	/datum/component/slide_under_doors	RegisterWithParent	code/datums/components/slide_under_doors.dm:26		no	-	proc
-proc	/datum/component/slide_under_doors	UnregisterFromParent	code/datums/components/slide_under_doors.dm:32		no	-	proc
-proc	/datum/component/slide_under_doors	on_user_login	code/datums/components/slide_under_doors.dm:40	user,user_client	no	-	proc root
-proc	/datum/component/slide_under_doors	notify_user	code/datums/components/slide_under_doors.dm:44		no	-	proc root
-proc	/datum/component/slide_under_doors	on_user_unarmed_attack	code/datums/components/slide_under_doors.dm:47	user,target,is_adjacent,modifiers	no	-	proc root
-proc	/datum/component/slide_under_doors	try_slide_under_door	code/datums/components/slide_under_doors.dm:57	user,door	no	-	proc root
-proc	/datum/component/slide_under_doors	can_slide_under_door	code/datums/components/slide_under_doors.dm:74	user,door	no	-	proc root
-proc	/datum/component/slide_under_doors	slide_under_door	code/datums/components/slide_under_doors.dm:96	user,door	no	-	proc root
-proc	/datum/component/slide_under_doors	try_slide_out_from_under_door	code/datums/components/slide_under_doors.dm:109	move_dir	no	-	proc root
-proc	/datum/component/slide_under_doors	slide_out_from_under_door	code/datums/components/slide_under_doors.dm:131	move_dir	no	-	proc root
-proc	/datum/component/slide_under_doors	register_user_and_door	code/datums/components/slide_under_doors.dm:151	user,door	no	-	proc root
-proc	/datum/component/slide_under_doors	unregister_user_and_door	code/datums/components/slide_under_doors.dm:161		no	-	proc root
-proc	/datum/component/slide_under_doors	on_user_moved	code/datums/components/slide_under_doors.dm:171	user,door,dir,forced,old_locs	no	-	proc root
-proc	/datum/component/slide_under_doors	on_door_qdeleting	code/datums/components/slide_under_doors.dm:176	door,force	no	-	proc root
-proc	/datum/component/slide_under_doors	on_door_density_changed	code/datums/components/slide_under_doors.dm:180	door	no	-	proc root
-proc	/datum/component/slide_under_doors	on_door_relaymove	code/datums/components/slide_under_doors.dm:185	door,user,move_dir	no	-	proc root
+type	/datum/component/slide_under_doors	/datum/component	code/datums/components/slide_under_doors.dm:7	live	datum_component_slide_under_doors	1	0
+proc	/datum/component/slide_under_doors	Initialize	code/datums/components/slide_under_doors.dm:19	slide_in_delay,slide_out_delay	yes	full	proc
+proc	/datum/component/slide_under_doors	RegisterWithParent	code/datums/components/slide_under_doors.dm:26		yes	full	proc
+proc	/datum/component/slide_under_doors	UnregisterFromParent	code/datums/components/slide_under_doors.dm:32		yes	full	proc
+proc	/datum/component/slide_under_doors	on_user_login	code/datums/components/slide_under_doors.dm:40	user,user_client	yes	full	proc root
+proc	/datum/component/slide_under_doors	notify_user	code/datums/components/slide_under_doors.dm:44		yes	full	proc root
+proc	/datum/component/slide_under_doors	on_user_unarmed_attack	code/datums/components/slide_under_doors.dm:47	user,target,is_adjacent,modifiers	yes	full	proc root
+proc	/datum/component/slide_under_doors	try_slide_under_door	code/datums/components/slide_under_doors.dm:57	user,door	yes	full	proc root
+proc	/datum/component/slide_under_doors	can_slide_under_door	code/datums/components/slide_under_doors.dm:74	user,door	yes	full	proc root
+proc	/datum/component/slide_under_doors	slide_under_door	code/datums/components/slide_under_doors.dm:96	user,door	yes	full	proc root
+proc	/datum/component/slide_under_doors	try_slide_out_from_under_door	code/datums/components/slide_under_doors.dm:109	move_dir	yes	full	proc root
+proc	/datum/component/slide_under_doors	slide_out_from_under_door	code/datums/components/slide_under_doors.dm:131	move_dir	yes	full	proc root
+proc	/datum/component/slide_under_doors	register_user_and_door	code/datums/components/slide_under_doors.dm:151	user,door	yes	full	proc root
+proc	/datum/component/slide_under_doors	unregister_user_and_door	code/datums/components/slide_under_doors.dm:161		yes	full	proc root
+proc	/datum/component/slide_under_doors	on_user_moved	code/datums/components/slide_under_doors.dm:171	user,door,dir,forced,old_locs	yes	full	proc root
+proc	/datum/component/slide_under_doors	on_door_qdeleting	code/datums/components/slide_under_doors.dm:176	door,force	yes	full	proc root
+proc	/datum/component/slide_under_doors	on_door_density_changed	code/datums/components/slide_under_doors.dm:180	door	yes	full	proc root
+proc	/datum/component/slide_under_doors	on_door_relaymove	code/datums/components/slide_under_doors.dm:185	door,user,move_dir	yes	full	proc root
 type	/datum/component/slime_friends	/datum/component	code/datums/components/slime_friends.dm:3	live	datum_component_slime_friends	1	0
 proc	/datum/component/slime_friends	Initialize	code/datums/components/slime_friends.dm:30		yes	full	proc
 proc	/datum/component/slime_friends	Destroy	code/datums/components/slime_friends.dm:38	force	yes	full	proc
@@ -23689,10 +23689,10 @@ proc	/datum/element/ai_target_damagesource	on_attacked	code/datums/elements/ai_t
 type	/datum/element/animal_variety	/datum/element	code/datums/elements/animal_variety.dm:9	live	datum_element_animal_variety	1	0
 proc	/datum/element/animal_variety	Attach	code/datums/elements/animal_variety.dm:9	target,icon_prefix,chosen_sprite_suffix,modify_pixels	yes	full	proc
 proc	/datum/element/animal_variety	Detach	code/datums/elements/animal_variety.dm:33	target	yes	full	proc
-type	/datum/element/anti_self_harm	/datum/element	code/datums/elements/anti_self_harm.dm:8	inert	datum_element_anti_self_harm	0	0
-proc	/datum/element/anti_self_harm	Attach	code/datums/elements/anti_self_harm.dm:8	target	no	-	proc
-proc	/datum/element/anti_self_harm	Detach	code/datums/elements/anti_self_harm.dm:14	target	no	-	proc
-proc	/datum/element/anti_self_harm	on_hostile_pre_attackingtarget	code/datums/elements/anti_self_harm.dm:18	parent_mob,target,is_adjacent,modifiers	no	-	proc root
+type	/datum/element/anti_self_harm	/datum/element	code/datums/elements/anti_self_harm.dm:8	live	datum_element_anti_self_harm	1	0
+proc	/datum/element/anti_self_harm	Attach	code/datums/elements/anti_self_harm.dm:8	target	yes	full	proc
+proc	/datum/element/anti_self_harm	Detach	code/datums/elements/anti_self_harm.dm:14	target	yes	full	proc
+proc	/datum/element/anti_self_harm	on_hostile_pre_attackingtarget	code/datums/elements/anti_self_harm.dm:18	parent_mob,target,is_adjacent,modifiers	yes	full	proc root
 type	/datum/element/art	/datum/element	code/datums/elements/art.dm:2	live	datum_element_art	1	0
 proc	/datum/element/art	Attach	code/datums/elements/art.dm:6	target,impress	yes	full	proc
 proc	/datum/element/art	Detach	code/datums/elements/art.dm:13	target	yes	full	proc
@@ -24198,12 +24198,12 @@ proc	/datum/element/gravedigger	Attach	code/datums/elements/gravedigger.dm:19	ta
 proc	/datum/element/gravedigger	Detach	code/datums/elements/gravedigger.dm:27	source	yes	full	proc
 proc	/datum/element/gravedigger	dig_checks	code/datums/elements/gravedigger.dm:31	source,user,interacting_with,modifiers	yes	full	proc root
 proc	/datum/element/gravedigger	perform_digging	code/datums/elements/gravedigger.dm:46	user,dig_area,our_tool	yes	full	proc root
-type	/datum/element/hand_organ_insertion	/datum/element	code/datums/elements/hand_organ_insertion.dm:2	inert	datum_element_hand_organ_insertion	0	0
-proc	/datum/element/hand_organ_insertion	Attach	code/datums/elements/hand_organ_insertion.dm:7	target,insertion_time	no	-	proc
-proc	/datum/element/hand_organ_insertion	Detach	code/datums/elements/hand_organ_insertion.dm:16	source	no	-	proc
-proc	/datum/element/hand_organ_insertion	on_item_interaction_secondary	code/datums/elements/hand_organ_insertion.dm:21	parent,target,tool,modifiers	no	-	proc root
-proc	/datum/element/hand_organ_insertion	attempt_to_insert_organ	code/datums/elements/hand_organ_insertion.dm:31	user,organ	no	-	proc root
-proc	/datum/element/hand_organ_insertion	can_insert_organ	code/datums/elements/hand_organ_insertion.dm:67	user,organ,feedback	no	-	proc root
+type	/datum/element/hand_organ_insertion	/datum/element	code/datums/elements/hand_organ_insertion.dm:2	live	datum_element_hand_organ_insertion	1	0
+proc	/datum/element/hand_organ_insertion	Attach	code/datums/elements/hand_organ_insertion.dm:7	target,insertion_time	yes	full	proc
+proc	/datum/element/hand_organ_insertion	Detach	code/datums/elements/hand_organ_insertion.dm:16	source	yes	full	proc
+proc	/datum/element/hand_organ_insertion	on_item_interaction_secondary	code/datums/elements/hand_organ_insertion.dm:21	parent,target,tool,modifiers	yes	full	proc root
+proc	/datum/element/hand_organ_insertion	attempt_to_insert_organ	code/datums/elements/hand_organ_insertion.dm:31	user,organ	yes	full	proc root
+proc	/datum/element/hand_organ_insertion	can_insert_organ	code/datums/elements/hand_organ_insertion.dm:67	user,organ,feedback	yes	full	proc root
 type	/datum/element/hat_wearer	/datum/element	code/datums/elements/hat_wearer.dm:5	live	datum_element_hat_wearer	1	0
 proc	/datum/element/hat_wearer	Attach	code/datums/elements/hat_wearer.dm:14	target,offsets,remove_hat_signals,traits_prevent_checks	yes	full	proc
 proc	/datum/element/hat_wearer	Detach	code/datums/elements/hat_wearer.dm:28	target	yes	full	proc
@@ -24494,11 +24494,11 @@ proc	/datum/element/poster_tearer	Attach	code/datums/elements/poster_tearer.dm:1
 proc	/datum/element/poster_tearer	Detach	code/datums/elements/poster_tearer.dm:20	source	yes	full	proc
 proc	/datum/element/poster_tearer	on_attacked_poster	code/datums/elements/poster_tearer.dm:25	user,target,proximity_flag	yes	full	proc root
 proc	/datum/element/poster_tearer	tear_it_down	code/datums/elements/poster_tearer.dm:38	user,target	yes	full	proc root
-type	/datum/element/pressure_sensitive	/datum/element	code/datums/elements/pressure_sensitive.dm:3	inert	datum_element_pressure_sensitive	0	0
-proc	/datum/element/pressure_sensitive	Attach	code/datums/elements/pressure_sensitive.dm:16	target,min_pressure,max_pressure,low_pressure_damage,high_pressure_damage,mapload	no	-	proc
-proc	/datum/element/pressure_sensitive	Detach	code/datums/elements/pressure_sensitive.dm:35	target	no	-	proc
-proc	/datum/element/pressure_sensitive	on_life	code/datums/elements/pressure_sensitive.dm:40	target,seconds_per_tick	no	-	proc root
-proc	/datum/element/pressure_sensitive	check_safe_environment	code/datums/elements/pressure_sensitive.dm:76	target	no	-	proc root
+type	/datum/element/pressure_sensitive	/datum/element	code/datums/elements/pressure_sensitive.dm:3	live	datum_element_pressure_sensitive	1	0
+proc	/datum/element/pressure_sensitive	Attach	code/datums/elements/pressure_sensitive.dm:16	target,min_pressure,max_pressure,low_pressure_damage,high_pressure_damage,mapload	yes	full	proc
+proc	/datum/element/pressure_sensitive	Detach	code/datums/elements/pressure_sensitive.dm:35	target	yes	full	proc
+proc	/datum/element/pressure_sensitive	on_life	code/datums/elements/pressure_sensitive.dm:40	target,seconds_per_tick	yes	full	proc root
+proc	/datum/element/pressure_sensitive	check_safe_environment	code/datums/elements/pressure_sensitive.dm:76	target	yes	deferred	proc root
 type	/datum/element/prevent_attacking_of_types	/datum/element	code/datums/elements/prevent_attacking_of_types.dm:4	live	datum_element_prevent_attacking_of_types	1	0
 proc	/datum/element/prevent_attacking_of_types	Attach	code/datums/elements/prevent_attacking_of_types.dm:13	target,typecache,alert_message	yes	full	proc
 proc	/datum/element/prevent_attacking_of_types	Detach	code/datums/elements/prevent_attacking_of_types.dm:24	source	yes	full	proc
@@ -28646,20 +28646,20 @@ proc	/datum/antagonist/blob_minion	New	code/modules/antagonists/blob/blob_minion
 proc	/datum/antagonist/blob_minion	on_gain	code/modules/antagonists/blob/blob_minion.dm:14		yes	full	proc
 proc	/datum/antagonist/blob_minion	greet	code/modules/antagonists/blob/blob_minion.dm:18		yes	full	proc
 proc	/datum/antagonist/blob_minion	forge_objectives	code/modules/antagonists/blob/blob_minion.dm:32		yes	full	proc
-type	/datum/antagonist/blood_worm	/datum/antagonist	code/modules/antagonists/blood_worm/blood_worm_antag.dm:2	inert	datum_antagonist_blood_worm	0	0
-proc	/datum/antagonist/blood_worm	Destroy	code/modules/antagonists/blood_worm/blood_worm_antag.dm:15		no	-	proc
-proc	/datum/antagonist/blood_worm	greet	code/modules/antagonists/blood_worm/blood_worm_antag.dm:19		no	-	proc
-proc	/datum/antagonist/blood_worm	forge_objectives	code/modules/antagonists/blood_worm/blood_worm_antag.dm:30		no	-	proc
-proc	/datum/antagonist/blood_worm	create_team	code/modules/antagonists/blood_worm/blood_worm_antag.dm:33	new_team	no	-	proc
-proc	/datum/antagonist/blood_worm	get_team	code/modules/antagonists/blood_worm/blood_worm_antag.dm:37		no	-	proc
-proc	/datum/antagonist/blood_worm	on_gain	code/modules/antagonists/blood_worm/blood_worm_antag.dm:40		no	-	proc
-proc	/datum/antagonist/blood_worm	on_removal	code/modules/antagonists/blood_worm/blood_worm_antag.dm:45		no	-	proc
-proc	/datum/antagonist/blood_worm	apply_innate_effects	code/modules/antagonists/blood_worm/blood_worm_antag.dm:49	mob_override	no	-	proc
-proc	/datum/antagonist/blood_worm	remove_innate_effects	code/modules/antagonists/blood_worm/blood_worm_antag.dm:61	mob_override	no	-	proc
-proc	/datum/antagonist/blood_worm	admin_add	code/modules/antagonists/blood_worm/blood_worm_antag.dm:69	new_owner,admin	no	-	proc
-proc	/datum/antagonist/blood_worm	get_preview_icon	code/modules/antagonists/blood_worm/blood_worm_antag.dm:83		no	-	proc
-proc	/datum/antagonist/blood_worm	ui_static_data	code/modules/antagonists/blood_worm/blood_worm_antag.dm:92	user	no	-	proc
-type	/datum/antagonist/blood_worm/infestation	/datum/antagonist/blood_worm	code/modules/antagonists/blood_worm/blood_worm_antag.dm:100	inert	datum_antagonist_blood_worm_infestation	0	0
+type	/datum/antagonist/blood_worm	/datum/antagonist	code/modules/antagonists/blood_worm/blood_worm_antag.dm:2	live	datum_antagonist_blood_worm	1	0
+proc	/datum/antagonist/blood_worm	Destroy	code/modules/antagonists/blood_worm/blood_worm_antag.dm:15		yes	full	proc
+proc	/datum/antagonist/blood_worm	greet	code/modules/antagonists/blood_worm/blood_worm_antag.dm:19		yes	full	proc
+proc	/datum/antagonist/blood_worm	forge_objectives	code/modules/antagonists/blood_worm/blood_worm_antag.dm:30		yes	full	proc
+proc	/datum/antagonist/blood_worm	create_team	code/modules/antagonists/blood_worm/blood_worm_antag.dm:33	new_team	yes	full	proc
+proc	/datum/antagonist/blood_worm	get_team	code/modules/antagonists/blood_worm/blood_worm_antag.dm:37		yes	full	proc
+proc	/datum/antagonist/blood_worm	on_gain	code/modules/antagonists/blood_worm/blood_worm_antag.dm:40		yes	full	proc
+proc	/datum/antagonist/blood_worm	on_removal	code/modules/antagonists/blood_worm/blood_worm_antag.dm:45		yes	full	proc
+proc	/datum/antagonist/blood_worm	apply_innate_effects	code/modules/antagonists/blood_worm/blood_worm_antag.dm:49	mob_override	yes	full	proc
+proc	/datum/antagonist/blood_worm	remove_innate_effects	code/modules/antagonists/blood_worm/blood_worm_antag.dm:61	mob_override	yes	full	proc
+proc	/datum/antagonist/blood_worm	admin_add	code/modules/antagonists/blood_worm/blood_worm_antag.dm:69	new_owner,admin	yes	full	proc
+proc	/datum/antagonist/blood_worm	get_preview_icon	code/modules/antagonists/blood_worm/blood_worm_antag.dm:83		yes	full	proc
+proc	/datum/antagonist/blood_worm	ui_static_data	code/modules/antagonists/blood_worm/blood_worm_antag.dm:92	user	yes	full	proc
+type	/datum/antagonist/blood_worm/infestation	/datum/antagonist/blood_worm	code/modules/antagonists/blood_worm/blood_worm_antag.dm:100	live	datum_antagonist_blood_worm_infestation	0	0
 type	/datum/antagonist/brainwashed	/datum/antagonist	code/modules/antagonists/brainwashing/brainwashing.dm:31	live	datum_antagonist_brainwashed	1	0
 proc	/datum/antagonist/brainwashed	ui_static_data	code/modules/antagonists/brainwashing/brainwashing.dm:43	user	yes	full	proc
 proc	/datum/antagonist/brainwashed	farewell	code/modules/antagonists/brainwashing/brainwashing.dm:49		yes	full	proc
@@ -31801,22 +31801,22 @@ proc	/datum/objective/abductee/forbiddennumber	New	code/modules/antagonists/abdu
 type	/datum/objective/blob_takeover	/datum/objective	code/modules/antagonists/blob/blob_antag.dm:88	live	datum_objective_blob_takeover	0	0
 type	/datum/objective/blob_minion	/datum/objective	code/modules/antagonists/blob/blob_minion.dm:22	live	datum_objective_blob_minion	1	0
 proc	/datum/objective/blob_minion	check_completion	code/modules/antagonists/blob/blob_minion.dm:26		yes	full	proc
-type	/datum/objective/blood_worm	/datum/objective	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:2	inert	datum_objective_blood_worm	0	0
-proc	/datum/objective/blood_worm	get_blood_worm_team	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:4		no	-	proc root
-type	/datum/objective/blood_worm/kill	/datum/objective/blood_worm	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:9	inert	datum_objective_blood_worm_kill	0	0
-proc	/datum/objective/blood_worm/kill	check_completion	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:12		no	-	proc
-type	/datum/objective/blood_worm/consume	/datum/objective/blood_worm	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:27	inert	datum_objective_blood_worm_consume	0	0
-proc	/datum/objective/blood_worm/consume	New	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:31	text	no	-	proc
-proc	/datum/objective/blood_worm/consume	update_explanation_text	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:35		no	-	proc
-proc	/datum/objective/blood_worm/consume	check_completion	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:38		no	-	proc
-type	/datum/objective/blood_worm/multiply	/datum/objective/blood_worm	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:42	inert	datum_objective_blood_worm_multiply	0	0
-proc	/datum/objective/blood_worm/multiply	New	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:46	text	no	-	proc
-proc	/datum/objective/blood_worm/multiply	update_explanation_text	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:50		no	-	proc
-proc	/datum/objective/blood_worm/multiply	check_completion	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:53		no	-	proc
-type	/datum/objective/blood_worm/conquer	/datum/objective/blood_worm	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:57	inert	datum_objective_blood_worm_conquer	0	0
-proc	/datum/objective/blood_worm/conquer	New	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:61	text	no	-	proc
-proc	/datum/objective/blood_worm/conquer	update_explanation_text	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:65		no	-	proc
-proc	/datum/objective/blood_worm/conquer	check_completion	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:68		no	-	proc
+type	/datum/objective/blood_worm	/datum/objective	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:2	live	datum_objective_blood_worm	1	0
+proc	/datum/objective/blood_worm	get_blood_worm_team	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:4		yes	full	proc root
+type	/datum/objective/blood_worm/kill	/datum/objective/blood_worm	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:9	live	datum_objective_blood_worm_kill	1	0
+proc	/datum/objective/blood_worm/kill	check_completion	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:12		yes	full	proc
+type	/datum/objective/blood_worm/consume	/datum/objective/blood_worm	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:27	live	datum_objective_blood_worm_consume	1	0
+proc	/datum/objective/blood_worm/consume	New	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:31	text	yes	full	proc
+proc	/datum/objective/blood_worm/consume	update_explanation_text	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:35		yes	full	proc
+proc	/datum/objective/blood_worm/consume	check_completion	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:38		yes	full	proc
+type	/datum/objective/blood_worm/multiply	/datum/objective/blood_worm	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:42	live	datum_objective_blood_worm_multiply	1	0
+proc	/datum/objective/blood_worm/multiply	New	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:46	text	yes	full	proc
+proc	/datum/objective/blood_worm/multiply	update_explanation_text	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:50		yes	full	proc
+proc	/datum/objective/blood_worm/multiply	check_completion	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:53		yes	full	proc
+type	/datum/objective/blood_worm/conquer	/datum/objective/blood_worm	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:57	live	datum_objective_blood_worm_conquer	1	0
+proc	/datum/objective/blood_worm/conquer	New	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:61	text	yes	full	proc
+proc	/datum/objective/blood_worm/conquer	update_explanation_text	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:65		yes	full	proc
+proc	/datum/objective/blood_worm/conquer	check_completion	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:68		yes	full	proc
 type	/datum/objective/brainwashing	/datum/objective	code/modules/antagonists/brainwashing/brainwashing.dm:86	live	datum_objective_brainwashing	0	0
 type	/datum/objective/convert_brother	/datum/objective	code/modules/antagonists/brother/brother.dm:318	live	datum_objective_convert_brother	1	0
 proc	/datum/objective/convert_brother	check_completion	code/modules/antagonists/brother/brother.dm:323		yes	full	proc
@@ -33479,18 +33479,18 @@ type	/datum/team/ashwalkers	/datum/team	code/modules/antagonists/ashwalker/ashwa
 proc	/datum/team/ashwalkers	roundend_report	code/modules/antagonists/ashwalker/ashwalker.dm:53		yes	full	proc
 type	/datum/team/battlecruiser	/datum/team	code/modules/antagonists/battlecruiser/battlecruiser.dm:2	inert	datum_team_battlecruiser	0	0
 proc	/datum/team/battlecruiser	update_objectives	code/modules/antagonists/battlecruiser/battlecruiser.dm:9		no	-	proc root
-type	/datum/team/blood_worm	/datum/team	code/modules/antagonists/blood_worm/blood_worm_team.dm:2	inert	datum_team_blood_worm	0	0
-proc	/datum/team/blood_worm	New	code/modules/antagonists/blood_worm/blood_worm_team.dm:15	starting_members	no	-	proc
-proc	/datum/team/blood_worm	add_member	code/modules/antagonists/blood_worm/blood_worm_team.dm:24	member	no	-	proc
-proc	/datum/team/blood_worm	remove_member	code/modules/antagonists/blood_worm/blood_worm_team.dm:29	member	no	-	proc
-proc	/datum/team/blood_worm	on_mind_transferred	code/modules/antagonists/blood_worm/blood_worm_team.dm:34	member,previous_body	no	-	proc root
-proc	/datum/team/blood_worm	register_member_mob	code/modules/antagonists/blood_worm/blood_worm_team.dm:39	member_mob	no	-	proc root
-proc	/datum/team/blood_worm	unregister_member_mob	code/modules/antagonists/blood_worm/blood_worm_team.dm:46	member_mob	no	-	proc root
-proc	/datum/team/blood_worm	on_blood_worm_consumed_blood	code/modules/antagonists/blood_worm/blood_worm_team.dm:52	worm,normal_blood_amount,synth_blood_amount,total_blood_amount	no	-	proc root
-proc	/datum/team/blood_worm	on_blood_worm_reproduced	code/modules/antagonists/blood_worm/blood_worm_team.dm:56	worm	no	-	proc root
-proc	/datum/team/blood_worm	roundend_report	code/modules/antagonists/blood_worm/blood_worm_team.dm:60		no	-	proc
-proc	/datum/team/blood_worm	print_objective_list	code/modules/antagonists/blood_worm/blood_worm_team.dm:76		no	-	proc root
-proc	/datum/team/blood_worm	did_we_win	code/modules/antagonists/blood_worm/blood_worm_team.dm:82		no	-	proc root
+type	/datum/team/blood_worm	/datum/team	code/modules/antagonists/blood_worm/blood_worm_team.dm:2	live	datum_team_blood_worm	1	0
+proc	/datum/team/blood_worm	New	code/modules/antagonists/blood_worm/blood_worm_team.dm:15	starting_members	yes	full	proc
+proc	/datum/team/blood_worm	add_member	code/modules/antagonists/blood_worm/blood_worm_team.dm:24	member	yes	full	proc
+proc	/datum/team/blood_worm	remove_member	code/modules/antagonists/blood_worm/blood_worm_team.dm:29	member	yes	full	proc
+proc	/datum/team/blood_worm	on_mind_transferred	code/modules/antagonists/blood_worm/blood_worm_team.dm:34	member,previous_body	yes	full	proc root
+proc	/datum/team/blood_worm	register_member_mob	code/modules/antagonists/blood_worm/blood_worm_team.dm:39	member_mob	yes	full	proc root
+proc	/datum/team/blood_worm	unregister_member_mob	code/modules/antagonists/blood_worm/blood_worm_team.dm:46	member_mob	yes	full	proc root
+proc	/datum/team/blood_worm	on_blood_worm_consumed_blood	code/modules/antagonists/blood_worm/blood_worm_team.dm:52	worm,normal_blood_amount,synth_blood_amount,total_blood_amount	yes	full	proc root
+proc	/datum/team/blood_worm	on_blood_worm_reproduced	code/modules/antagonists/blood_worm/blood_worm_team.dm:56	worm	yes	full	proc root
+proc	/datum/team/blood_worm	roundend_report	code/modules/antagonists/blood_worm/blood_worm_team.dm:60		yes	full	proc
+proc	/datum/team/blood_worm	print_objective_list	code/modules/antagonists/blood_worm/blood_worm_team.dm:76		yes	full	proc root
+proc	/datum/team/blood_worm	did_we_win	code/modules/antagonists/blood_worm/blood_worm_team.dm:82		yes	full	proc root
 type	/datum/team/brother_team	/datum/team	code/modules/antagonists/brother/brother.dm:209	live	datum_team_brother_team	1	0
 proc	/datum/team/brother_team	New	code/modules/antagonists/brother/brother.dm:213	starting_members	yes	full	proc
 proc	/datum/team/brother_team	add_member	code/modules/antagonists/brother/brother.dm:218	new_member	yes	full	proc
@@ -50308,8 +50308,8 @@ proc	/atom/movable/screen/alert/status_effect/golem_status	imminent_warning	code
 proc	/atom/movable/screen/alert/status_effect/golem_status	update_overlays	code/game/objects/items/stacks/golem_food/golem_status_effects.dm:66		yes	full	proc
 proc	/atom/movable/screen/alert/status_effect/golem_status	Destroy	code/game/objects/items/stacks/golem_food/golem_status_effects.dm:70		yes	full	proc
 type	/atom/movable/screen/alert/status_effect/commanded	/atom/movable/screen/alert/status_effect	code/game/objects/items/weaponry/melee/chainofcommand.dm:67	live	atom_movable_screen_alert_status_effect_commanded	0	0
-type	/atom/movable/screen/alert/status_effect/blood_worm_transfuse	/atom/movable/screen/alert/status_effect	code/modules/antagonists/blood_worm/actions/inject_blood.dm:201	inert	atom_movable_screen_alert_status_effect_blood_worm_transfuse	0	0
-proc	/atom/movable/screen/alert/status_effect/blood_worm_transfuse	Initialize	code/modules/antagonists/blood_worm/actions/inject_blood.dm:206	mapload,hud_owner	no	-	proc
+type	/atom/movable/screen/alert/status_effect/blood_worm_transfuse	/atom/movable/screen/alert/status_effect	code/modules/antagonists/blood_worm/actions/inject_blood.dm:201	live	atom_movable_screen_alert_status_effect_blood_worm_transfuse	1	0
+proc	/atom/movable/screen/alert/status_effect/blood_worm_transfuse	Initialize	code/modules/antagonists/blood_worm/actions/inject_blood.dm:206	mapload,hud_owner	yes	full	proc
 type	/atom/movable/screen/alert/status_effect/eldritch_sleep	/atom/movable/screen/alert/status_effect	code/modules/antagonists/heretic/items/eldritch_flask.dm:106	live	atom_movable_screen_alert_status_effect_eldritch_sleep	0	0
 type	/atom/movable/screen/alert/status_effect/void_prison	/atom/movable/screen/alert/status_effect	code/modules/antagonists/heretic/items/voidballd.dm:116	live	atom_movable_screen_alert_status_effect_void_prison	0	0
 type	/atom/movable/screen/alert/status_effect/unholy_determination	/atom/movable/screen/alert/status_effect	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.dm:5	live	atom_movable_screen_alert_status_effect_unholy_determination	0	0
@@ -50415,10 +50415,10 @@ type	/atom/movable/screen/alert/irradiated	/atom/movable/screen/alert	code/datum
 type	/atom/movable/screen/alert/radioactive_area	/atom/movable/screen/alert	code/datums/components/radioactive_exposure.dm:76	live	atom_movable_screen_alert_radioactive_area	0	0
 type	/atom/movable/screen/alert/iv_connected	/atom/movable/screen/alert	code/game/machinery/iv_drip.dm:449	live	atom_movable_screen_alert_iv_connected	0	0
 type	/atom/movable/screen/alert/being_recorded	/atom/movable/screen/alert	code/game/machinery/camera/silicon_camera.dm:36	live	atom_movable_screen_alert_being_recorded	0	0
-type	/atom/movable/screen/alert/bloodworm_info	/atom/movable/screen/alert	code/modules/antagonists/blood_worm/actions/bloodworm_info.dm:2	inert	atom_movable_screen_alert_bloodworm_info	0	0
-proc	/atom/movable/screen/alert/bloodworm_info	Initialize	code/modules/antagonists/blood_worm/actions/bloodworm_info.dm:13	mapload,hud_owner	no	-	proc
-proc	/atom/movable/screen/alert/bloodworm_info	Destroy	code/modules/antagonists/blood_worm/actions/bloodworm_info.dm:17		no	-	proc
-proc	/atom/movable/screen/alert/bloodworm_info	MouseEntered	code/modules/antagonists/blood_worm/actions/bloodworm_info.dm:21	location,control,params	no	-	proc
+type	/atom/movable/screen/alert/bloodworm_info	/atom/movable/screen/alert	code/modules/antagonists/blood_worm/actions/bloodworm_info.dm:2	live	atom_movable_screen_alert_bloodworm_info	1	0
+proc	/atom/movable/screen/alert/bloodworm_info	Initialize	code/modules/antagonists/blood_worm/actions/bloodworm_info.dm:13	mapload,hud_owner	yes	full	proc
+proc	/atom/movable/screen/alert/bloodworm_info	Destroy	code/modules/antagonists/blood_worm/actions/bloodworm_info.dm:17		yes	full	proc
+proc	/atom/movable/screen/alert/bloodworm_info	MouseEntered	code/modules/antagonists/blood_worm/actions/bloodworm_info.dm:21	location,control,params	yes	full	proc
 type	/atom/movable/screen/alert/bitrunning	/atom/movable/screen/alert	code/modules/bitrunning/alerts.dm:2	live	atom_movable_screen_alert_bitrunning	0	0
 type	/atom/movable/screen/alert/bitrunning/qserver_domain_complete	/atom/movable/screen/alert/bitrunning	code/modules/bitrunning/alerts.dm:7	live	atom_movable_screen_alert_bitrunning_qserver_domain_complete	1	0
 proc	/atom/movable/screen/alert/bitrunning/qserver_domain_complete	Click	code/modules/bitrunning/alerts.dm:12	location,control,params	yes	full	proc
@@ -54090,61 +54090,61 @@ proc	/mob/living/basic/pet/cat/runtime	deploy_the_cats	code/modules/mob/living/b
 type	/mob/living/basic/soulscythe	/mob/living/basic	code/game/objects/items/weaponry/melee/soulscythe.dm:255	base	mob_living_basic_soulscythe	1	0
 proc	/mob/living/basic/soulscythe	Initialize	code/game/objects/items/weaponry/melee/soulscythe.dm:264	mapload	yes	full	proc
 proc	/mob/living/basic/soulscythe	Life	code/game/objects/items/weaponry/melee/soulscythe.dm:268	seconds_per_tick	yes	full	proc
-type	/mob/living/basic/blood_worm	/mob/living/basic	code/modules/antagonists/blood_worm/blood_worm_mob.dm:2	inert	mob_living_basic_blood_worm	0	0
-proc	/mob/living/basic/blood_worm	consume_blood	code/modules/antagonists/blood_worm/blood_worm_blood_consumption.dm:4	blood_amount,synth_content,should_heal	no	-	proc root
-proc	/mob/living/basic/blood_worm	reset_consumed_blood	code/modules/antagonists/blood_worm/blood_worm_blood_consumption.dm:33		no	-	proc root
-proc	/mob/living/basic/blood_worm	get_consumed_blood	code/modules/antagonists/blood_worm/blood_worm_blood_consumption.dm:37		no	-	proc root
-proc	/mob/living/basic/blood_worm	enter_host	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:4	new_host,silent,gain_progress	no	-	proc root
-proc	/mob/living/basic/blood_worm	leave_host	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:83		no	-	proc root
-proc	/mob/living/basic/blood_worm	unregister_host	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:107		no	-	proc root
-proc	/mob/living/basic/blood_worm	possess_host	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:151		no	-	proc root
-proc	/mob/living/basic/blood_worm	possess_worm	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:173		no	-	proc root
-proc	/mob/living/basic/blood_worm	on_host_qdel	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:192	source,force	no	-	proc root
-proc	/mob/living/basic/blood_worm	on_host_stat_changed	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:196	source,new_stat,old_stat	no	-	proc root
-proc	/mob/living/basic/blood_worm	on_host_handle_blood	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:203	source,seconds_per_tick,times_fired	no	-	proc root
-proc	/mob/living/basic/blood_worm	on_host_life	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:207	source,seconds_per_tick,times_fired	no	-	proc root
-proc	/mob/living/basic/blood_worm	handle_host_blood	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:219	seconds_per_tick,times_fired	no	-	proc root
-proc	/mob/living/basic/blood_worm	handle_host_temperature	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:228	seconds_per_tick,times_fired	no	-	proc root
-proc	/mob/living/basic/blood_worm	on_host_adjust_oxy_damage	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:238	source,type,amount,forced	no	-	proc root
-proc	/mob/living/basic/blood_worm	on_host_pre_update_blood_status	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:242	source,had_blood,has_blood,old_blood_volume	no	-	proc root
-proc	/mob/living/basic/blood_worm	create_host_hud	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:247	source	no	-	proc root
-proc	/mob/living/basic/blood_worm	Initialize	code/modules/antagonists/blood_worm/blood_worm_mob.dm:99	mapload	no	-	proc
-proc	/mob/living/basic/blood_worm	Destroy	code/modules/antagonists/blood_worm/blood_worm_mob.dm:148		no	-	proc
-proc	/mob/living/basic/blood_worm	Login	code/modules/antagonists/blood_worm/blood_worm_mob.dm:165		no	-	proc
-proc	/mob/living/basic/blood_worm	Logout	code/modules/antagonists/blood_worm/blood_worm_mob.dm:174		no	-	proc
-proc	/mob/living/basic/blood_worm	process	code/modules/antagonists/blood_worm/blood_worm_mob.dm:180	seconds_per_tick,times_fired	no	-	proc
-proc	/mob/living/basic/blood_worm	Life	code/modules/antagonists/blood_worm/blood_worm_mob.dm:186	seconds_per_tick,times_fired	no	-	proc
-proc	/mob/living/basic/blood_worm	handle_environment	code/modules/antagonists/blood_worm/blood_worm_mob.dm:195	environment,seconds_per_tick,times_fired	no	-	proc
-proc	/mob/living/basic/blood_worm	update_name	code/modules/antagonists/blood_worm/blood_worm_mob.dm:201	updates	no	-	proc
-proc	/mob/living/basic/blood_worm	can_adjust_brute_loss	code/modules/antagonists/blood_worm/blood_worm_mob.dm:207	amount,forced,required_bodytype	no	-	proc
-proc	/mob/living/basic/blood_worm	can_adjust_fire_loss	code/modules/antagonists/blood_worm/blood_worm_mob.dm:210	amount,forced,required_bodytype	no	-	proc
-proc	/mob/living/basic/blood_worm	can_adjust_tox_loss	code/modules/antagonists/blood_worm/blood_worm_mob.dm:213	amount,forced,required_bodytype	no	-	proc
-proc	/mob/living/basic/blood_worm	can_adjust_oxy_loss	code/modules/antagonists/blood_worm/blood_worm_mob.dm:216	amount,forced,required_bodytype	no	-	proc
-proc	/mob/living/basic/blood_worm	set_stat	code/modules/antagonists/blood_worm/blood_worm_mob.dm:219	new_stat	no	-	proc
-proc	/mob/living/basic/blood_worm	Moved	code/modules/antagonists/blood_worm/blood_worm_mob.dm:225	old_loc,movement_dir,forced,old_locs,momentum_change	no	-	proc
-proc	/mob/living/basic/blood_worm	get_worm_health	code/modules/antagonists/blood_worm/blood_worm_mob.dm:232		no	-	proc root
-proc	/mob/living/basic/blood_worm	adjust_worm_health	code/modules/antagonists/blood_worm/blood_worm_mob.dm:236	amount	no	-	proc root
-proc	/mob/living/basic/blood_worm	grant_actions	code/modules/antagonists/blood_worm/blood_worm_mob.dm:239	target,actions	no	-	proc root
-proc	/mob/living/basic/blood_worm	remove_actions	code/modules/antagonists/blood_worm/blood_worm_mob.dm:243	target,actions	no	-	proc root
-proc	/mob/living/basic/blood_worm	sync_health	code/modules/antagonists/blood_worm/blood_worm_mob.dm:247	already_ejecting	no	-	proc root
-proc	/mob/living/basic/blood_worm	get_eject_volume_threshold	code/modules/antagonists/blood_worm/blood_worm_mob.dm:273		no	-	proc root
-proc	/mob/living/basic/blood_worm	lazarus_revive	code/modules/antagonists/blood_worm/blood_worm_mob.dm:285	reviver,malfunctioning	no	-	proc
-proc	/mob/living/basic/blood_worm	examining	code/modules/antagonists/blood_worm/blood_worm_text_feedback.dm:4	target,result	no	-	proc
-proc	/mob/living/basic/blood_worm	on_host_examining	code/modules/antagonists/blood_worm/blood_worm_text_feedback.dm:7	source,target,examine_strings,examine_overrides	no	-	proc root
-proc	/mob/living/basic/blood_worm	add_special_examining_messages	code/modules/antagonists/blood_worm/blood_worm_text_feedback.dm:11	target,result	no	-	proc root
-proc	/mob/living/basic/blood_worm	get_info_title	code/modules/antagonists/blood_worm/blood_worm_text_feedback.dm:66		no	-	proc root
-proc	/mob/living/basic/blood_worm	get_info_desc	code/modules/antagonists/blood_worm/blood_worm_text_feedback.dm:69		no	-	proc root
-proc	/mob/living/basic/blood_worm	to_chat_self	code/modules/antagonists/blood_worm/blood_worm_text_feedback.dm:76	text	no	-	proc root
-proc	/mob/living/basic/blood_worm	balloon_alert_self	code/modules/antagonists/blood_worm/blood_worm_text_feedback.dm:80	text	no	-	proc root
-type	/mob/living/basic/blood_worm/hatchling	/mob/living/basic/blood_worm	code/modules/antagonists/blood_worm/blood_worm_mob.dm:294	inert	mob_living_basic_blood_worm_hatchling	0	0
-proc	/mob/living/basic/blood_worm/hatchling	Initialize	code/modules/antagonists/blood_worm/blood_worm_mob.dm:331	mapload	no	-	proc
-type	/mob/living/basic/blood_worm/hatchling/polymorph	/mob/living/basic/blood_worm/hatchling	code/modules/antagonists/blood_worm/blood_worm_mob.dm:436	inert	mob_living_basic_blood_worm_hatchling_polymorph	0	0
-type	/mob/living/basic/blood_worm/juvenile	/mob/living/basic/blood_worm	code/modules/antagonists/blood_worm/blood_worm_mob.dm:340	inert	mob_living_basic_blood_worm_juvenile	0	0
-proc	/mob/living/basic/blood_worm/juvenile	Initialize	code/modules/antagonists/blood_worm/blood_worm_mob.dm:378	mapload	no	-	proc
-type	/mob/living/basic/blood_worm/juvenile/polymorph	/mob/living/basic/blood_worm/juvenile	code/modules/antagonists/blood_worm/blood_worm_mob.dm:439	inert	mob_living_basic_blood_worm_juvenile_polymorph	0	0
-type	/mob/living/basic/blood_worm/adult	/mob/living/basic/blood_worm	code/modules/antagonists/blood_worm/blood_worm_mob.dm:385	inert	mob_living_basic_blood_worm_adult	0	0
-proc	/mob/living/basic/blood_worm/adult	Initialize	code/modules/antagonists/blood_worm/blood_worm_mob.dm:430	mapload	no	-	proc
-type	/mob/living/basic/blood_worm/adult/polymorph	/mob/living/basic/blood_worm/adult	code/modules/antagonists/blood_worm/blood_worm_mob.dm:442	inert	mob_living_basic_blood_worm_adult_polymorph	0	0
+type	/mob/living/basic/blood_worm	/mob/living/basic	code/modules/antagonists/blood_worm/blood_worm_mob.dm:2	live	mob_living_basic_blood_worm	1	0
+proc	/mob/living/basic/blood_worm	consume_blood	code/modules/antagonists/blood_worm/blood_worm_blood_consumption.dm:4	blood_amount,synth_content,should_heal	yes	full	proc root
+proc	/mob/living/basic/blood_worm	reset_consumed_blood	code/modules/antagonists/blood_worm/blood_worm_blood_consumption.dm:33		yes	full	proc root
+proc	/mob/living/basic/blood_worm	get_consumed_blood	code/modules/antagonists/blood_worm/blood_worm_blood_consumption.dm:37		yes	full	proc root
+proc	/mob/living/basic/blood_worm	enter_host	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:4	new_host,silent,gain_progress	yes	full	proc root
+proc	/mob/living/basic/blood_worm	leave_host	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:83		yes	full	proc root
+proc	/mob/living/basic/blood_worm	unregister_host	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:107		yes	full	proc root
+proc	/mob/living/basic/blood_worm	possess_host	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:151		yes	full	proc root
+proc	/mob/living/basic/blood_worm	possess_worm	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:173		yes	full	proc root
+proc	/mob/living/basic/blood_worm	on_host_qdel	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:192	source,force	yes	full	proc root
+proc	/mob/living/basic/blood_worm	on_host_stat_changed	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:196	source,new_stat,old_stat	yes	full	proc root
+proc	/mob/living/basic/blood_worm	on_host_handle_blood	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:203	source,seconds_per_tick,times_fired	yes	full	proc root
+proc	/mob/living/basic/blood_worm	on_host_life	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:207	source,seconds_per_tick,times_fired	yes	full	proc root
+proc	/mob/living/basic/blood_worm	handle_host_blood	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:219	seconds_per_tick,times_fired	yes	full	proc root
+proc	/mob/living/basic/blood_worm	handle_host_temperature	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:228	seconds_per_tick,times_fired	yes	full	proc root
+proc	/mob/living/basic/blood_worm	on_host_adjust_oxy_damage	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:238	source,type,amount,forced	yes	full	proc root
+proc	/mob/living/basic/blood_worm	on_host_pre_update_blood_status	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:242	source,had_blood,has_blood,old_blood_volume	yes	full	proc root
+proc	/mob/living/basic/blood_worm	create_host_hud	code/modules/antagonists/blood_worm/blood_worm_host_handling.dm:247	source	yes	full	proc root
+proc	/mob/living/basic/blood_worm	Initialize	code/modules/antagonists/blood_worm/blood_worm_mob.dm:99	mapload	yes	full	proc
+proc	/mob/living/basic/blood_worm	Destroy	code/modules/antagonists/blood_worm/blood_worm_mob.dm:148		yes	full	proc
+proc	/mob/living/basic/blood_worm	Login	code/modules/antagonists/blood_worm/blood_worm_mob.dm:165		yes	full	proc
+proc	/mob/living/basic/blood_worm	Logout	code/modules/antagonists/blood_worm/blood_worm_mob.dm:174		yes	full	proc
+proc	/mob/living/basic/blood_worm	process	code/modules/antagonists/blood_worm/blood_worm_mob.dm:180	seconds_per_tick,times_fired	yes	full	proc
+proc	/mob/living/basic/blood_worm	Life	code/modules/antagonists/blood_worm/blood_worm_mob.dm:186	seconds_per_tick,times_fired	yes	full	proc
+proc	/mob/living/basic/blood_worm	handle_environment	code/modules/antagonists/blood_worm/blood_worm_mob.dm:195	environment,seconds_per_tick,times_fired	yes	full	proc
+proc	/mob/living/basic/blood_worm	update_name	code/modules/antagonists/blood_worm/blood_worm_mob.dm:201	updates	yes	full	proc
+proc	/mob/living/basic/blood_worm	can_adjust_brute_loss	code/modules/antagonists/blood_worm/blood_worm_mob.dm:207	amount,forced,required_bodytype	yes	full	proc
+proc	/mob/living/basic/blood_worm	can_adjust_fire_loss	code/modules/antagonists/blood_worm/blood_worm_mob.dm:210	amount,forced,required_bodytype	yes	full	proc
+proc	/mob/living/basic/blood_worm	can_adjust_tox_loss	code/modules/antagonists/blood_worm/blood_worm_mob.dm:213	amount,forced,required_bodytype	yes	full	proc
+proc	/mob/living/basic/blood_worm	can_adjust_oxy_loss	code/modules/antagonists/blood_worm/blood_worm_mob.dm:216	amount,forced,required_bodytype	yes	full	proc
+proc	/mob/living/basic/blood_worm	set_stat	code/modules/antagonists/blood_worm/blood_worm_mob.dm:219	new_stat	yes	full	proc
+proc	/mob/living/basic/blood_worm	Moved	code/modules/antagonists/blood_worm/blood_worm_mob.dm:225	old_loc,movement_dir,forced,old_locs,momentum_change	yes	full	proc
+proc	/mob/living/basic/blood_worm	get_worm_health	code/modules/antagonists/blood_worm/blood_worm_mob.dm:232		yes	full	proc root
+proc	/mob/living/basic/blood_worm	adjust_worm_health	code/modules/antagonists/blood_worm/blood_worm_mob.dm:236	amount	yes	full	proc root
+proc	/mob/living/basic/blood_worm	grant_actions	code/modules/antagonists/blood_worm/blood_worm_mob.dm:239	target,actions	yes	full	proc root
+proc	/mob/living/basic/blood_worm	remove_actions	code/modules/antagonists/blood_worm/blood_worm_mob.dm:243	target,actions	yes	full	proc root
+proc	/mob/living/basic/blood_worm	sync_health	code/modules/antagonists/blood_worm/blood_worm_mob.dm:247	already_ejecting	yes	full	proc root
+proc	/mob/living/basic/blood_worm	get_eject_volume_threshold	code/modules/antagonists/blood_worm/blood_worm_mob.dm:273		yes	full	proc root
+proc	/mob/living/basic/blood_worm	lazarus_revive	code/modules/antagonists/blood_worm/blood_worm_mob.dm:285	reviver,malfunctioning	yes	full	proc
+proc	/mob/living/basic/blood_worm	examining	code/modules/antagonists/blood_worm/blood_worm_text_feedback.dm:4	target,result	yes	full	proc
+proc	/mob/living/basic/blood_worm	on_host_examining	code/modules/antagonists/blood_worm/blood_worm_text_feedback.dm:7	source,target,examine_strings,examine_overrides	yes	full	proc root
+proc	/mob/living/basic/blood_worm	add_special_examining_messages	code/modules/antagonists/blood_worm/blood_worm_text_feedback.dm:11	target,result	yes	full	proc root
+proc	/mob/living/basic/blood_worm	get_info_title	code/modules/antagonists/blood_worm/blood_worm_text_feedback.dm:66		yes	full	proc root
+proc	/mob/living/basic/blood_worm	get_info_desc	code/modules/antagonists/blood_worm/blood_worm_text_feedback.dm:69		yes	full	proc root
+proc	/mob/living/basic/blood_worm	to_chat_self	code/modules/antagonists/blood_worm/blood_worm_text_feedback.dm:76	text	yes	full	proc root
+proc	/mob/living/basic/blood_worm	balloon_alert_self	code/modules/antagonists/blood_worm/blood_worm_text_feedback.dm:80	text	yes	full	proc root
+type	/mob/living/basic/blood_worm/hatchling	/mob/living/basic/blood_worm	code/modules/antagonists/blood_worm/blood_worm_mob.dm:294	live	mob_living_basic_blood_worm_hatchling	1	0
+proc	/mob/living/basic/blood_worm/hatchling	Initialize	code/modules/antagonists/blood_worm/blood_worm_mob.dm:331	mapload	yes	full	proc
+type	/mob/living/basic/blood_worm/hatchling/polymorph	/mob/living/basic/blood_worm/hatchling	code/modules/antagonists/blood_worm/blood_worm_mob.dm:436	live	mob_living_basic_blood_worm_hatchling_polymorph	0	0
+type	/mob/living/basic/blood_worm/juvenile	/mob/living/basic/blood_worm	code/modules/antagonists/blood_worm/blood_worm_mob.dm:340	live	mob_living_basic_blood_worm_juvenile	1	0
+proc	/mob/living/basic/blood_worm/juvenile	Initialize	code/modules/antagonists/blood_worm/blood_worm_mob.dm:378	mapload	yes	full	proc
+type	/mob/living/basic/blood_worm/juvenile/polymorph	/mob/living/basic/blood_worm/juvenile	code/modules/antagonists/blood_worm/blood_worm_mob.dm:439	live	mob_living_basic_blood_worm_juvenile_polymorph	0	0
+type	/mob/living/basic/blood_worm/adult	/mob/living/basic/blood_worm	code/modules/antagonists/blood_worm/blood_worm_mob.dm:385	live	mob_living_basic_blood_worm_adult	1	0
+proc	/mob/living/basic/blood_worm/adult	Initialize	code/modules/antagonists/blood_worm/blood_worm_mob.dm:430	mapload	yes	full	proc
+type	/mob/living/basic/blood_worm/adult/polymorph	/mob/living/basic/blood_worm/adult	code/modules/antagonists/blood_worm/blood_worm_mob.dm:442	live	mob_living_basic_blood_worm_adult_polymorph	0	0
 type	/mob/living/basic/voidwalker	/mob/living/basic	code/modules/antagonists/voidwalker/voidwalker_mob.dm:6	live	mob_living_basic_voidwalker	1	0
 proc	/mob/living/basic/voidwalker	Initialize	code/modules/antagonists/voidwalker/voidwalker_mob.dm:87	mapload,tamer	yes	full	proc
 proc	/mob/living/basic/voidwalker	unique_setup	code/modules/antagonists/voidwalker/voidwalker_mob.dm:127		yes	full	proc root
@@ -56229,8 +56229,8 @@ type	/mob/living/split_personality/traitor	/mob/living/split_personality	code/da
 proc	/mob/living/split_personality/traitor	Login	code/datums/brain_damage/split_personality.dm:256		yes	full	proc
 type	/mob/living/split_personality/blackout	/mob/living/split_personality	code/datums/brain_damage/split_personality.dm:339	live	mob_living_split_personality_blackout	1	0
 proc	/mob/living/split_personality/blackout	Login	code/datums/brain_damage/split_personality.dm:342		yes	full	proc
-type	/mob/living/blood_worm_host	/mob/living	code/modules/antagonists/blood_worm/blood_worm_host_mob.dm:2	inert	mob_living_blood_worm_host	0	0
-proc	/mob/living/blood_worm_host	Login	code/modules/antagonists/blood_worm/blood_worm_host_mob.dm:7		no	-	proc
+type	/mob/living/blood_worm_host	/mob/living	code/modules/antagonists/blood_worm/blood_worm_host_mob.dm:2	live	mob_living_blood_worm_host	1	0
+proc	/mob/living/blood_worm_host	Login	code/modules/antagonists/blood_worm/blood_worm_host_mob.dm:7		yes	full	proc
 type	/mob/living/circuit_drone	/mob/living	code/modules/wiremod/shell/drone.dm:7	live	mob_living_circuit_drone	1	0
 proc	/mob/living/circuit_drone	Initialize	code/modules/wiremod/shell/drone.dm:17	mapload	yes	full	proc
 proc	/mob/living/circuit_drone	examine	code/modules/wiremod/shell/drone.dm:24	user	yes	full	proc
@@ -79735,13 +79735,13 @@ type	/obj/item/surgicaldrill/cyborg	/obj/item/surgicaldrill	code/modules/surgery
 type	/obj/item/surgicaldrill/augment	/obj/item/surgicaldrill	code/modules/surgery/surgery_tools.dm:203	live	obj_item_surgicaldrill_augment	0	0
 type	/obj/item/surgicaldrill/cruel	/obj/item/surgicaldrill	code/modules/surgery/surgery_tools.dm:744	live	obj_item_surgicaldrill_cruel	0	0
 type	/obj/item/surgicaldrill/cruel/augment	/obj/item/surgicaldrill/cruel	code/modules/surgery/surgery_tools.dm:794	live	obj_item_surgicaldrill_cruel_augment	0	0
-type	/obj/item/blood_worm_tester	/obj/item	code/modules/antagonists/blood_worm/blood_worm_tester.dm:2	inert	obj_item_blood_worm_tester	0	0
-proc	/obj/item/blood_worm_tester	Initialize	code/modules/antagonists/blood_worm/blood_worm_tester.dm:16	mapload	no	-	proc
-proc	/obj/item/blood_worm_tester	update_icon_state	code/modules/antagonists/blood_worm/blood_worm_tester.dm:21		no	-	proc
-proc	/obj/item/blood_worm_tester	update_desc	code/modules/antagonists/blood_worm/blood_worm_tester.dm:26	updates	no	-	proc
-proc	/obj/item/blood_worm_tester	attack	code/modules/antagonists/blood_worm/blood_worm_tester.dm:30	target_mob,user,modifiers,attack_modifiers	no	-	proc
-proc	/obj/item/blood_worm_tester	can_inject	code/modules/antagonists/blood_worm/blood_worm_tester.dm:78	target_mob,user,target_zone	no	-	proc root
-proc	/obj/item/blood_worm_tester	report_results	code/modules/antagonists/blood_worm/blood_worm_tester.dm:81	is_worm	no	-	proc root
+type	/obj/item/blood_worm_tester	/obj/item	code/modules/antagonists/blood_worm/blood_worm_tester.dm:2	live	obj_item_blood_worm_tester	1	0
+proc	/obj/item/blood_worm_tester	Initialize	code/modules/antagonists/blood_worm/blood_worm_tester.dm:16	mapload	yes	full	proc
+proc	/obj/item/blood_worm_tester	update_icon_state	code/modules/antagonists/blood_worm/blood_worm_tester.dm:21		yes	full	proc
+proc	/obj/item/blood_worm_tester	update_desc	code/modules/antagonists/blood_worm/blood_worm_tester.dm:26	updates	yes	full	proc
+proc	/obj/item/blood_worm_tester	attack	code/modules/antagonists/blood_worm/blood_worm_tester.dm:30	target_mob,user,modifiers,attack_modifiers	yes	full	proc
+proc	/obj/item/blood_worm_tester	can_inject	code/modules/antagonists/blood_worm/blood_worm_tester.dm:78	target_mob,user,target_zone	yes	full	proc root
+proc	/obj/item/blood_worm_tester	report_results	code/modules/antagonists/blood_worm/blood_worm_tester.dm:81	is_worm	yes	full	proc root
 type	/obj/item/changeling	/obj/item	code/modules/antagonists/changeling/powers/transform.dm:125	live	obj_item_changeling	1	0
 proc	/obj/item/changeling	attack_hand	code/modules/antagonists/changeling/powers/transform.dm:131	user,modifiers	yes	full	proc
 proc	/obj/item/changeling	attack_paw	code/modules/antagonists/changeling/powers/transform.dm:138	user,modifiers	yes	full	proc
@@ -94714,8 +94714,8 @@ type	/obj/effect/temp_visual/morgue_content	/obj/effect/temp_visual	code/game/ob
 proc	/obj/effect/temp_visual/morgue_content	Initialize	code/game/objects/structures/morgue.dm:207	mapload,sliding_in	yes	full	proc
 type	/obj/effect/temp_visual/dust_cloud	/obj/effect/temp_visual	code/game/objects/structures/lavaland/vent_mining/vent_misc.dm:17	live	obj_effect_temp_visual_dust_cloud	0	0
 type	/obj/effect/temp_visual/teleport_golem	/obj/effect/temp_visual	code/modules/antagonists/abductor/machinery/pad.dm:64	live	obj_effect_temp_visual_teleport_golem	0	0
-type	/obj/effect/temp_visual/blood_worm_invade_host	/obj/effect/temp_visual	code/modules/antagonists/blood_worm/blood_worm_mob.dm:277	inert	obj_effect_temp_visual_blood_worm_invade_host	0	0
-proc	/obj/effect/temp_visual/blood_worm_invade_host	Initialize	code/modules/antagonists/blood_worm/blood_worm_mob.dm:281	mapload,effect_name	no	-	proc
+type	/obj/effect/temp_visual/blood_worm_invade_host	/obj/effect/temp_visual	code/modules/antagonists/blood_worm/blood_worm_mob.dm:277	live	obj_effect_temp_visual_blood_worm_invade_host	1	0
+proc	/obj/effect/temp_visual/blood_worm_invade_host	Initialize	code/modules/antagonists/blood_worm/blood_worm_mob.dm:281	mapload,effect_name	yes	full	proc
 type	/obj/effect/temp_visual/eldritch_sparks	/obj/effect/temp_visual	code/modules/antagonists/cult/sword_fling.dm:97	live	obj_effect_temp_visual_eldritch_sparks	0	0
 type	/obj/effect/temp_visual/sword_sparks	/obj/effect/temp_visual	code/modules/antagonists/cult/sword_fling.dm:100	live	obj_effect_temp_visual_sword_sparks	0	0
 type	/obj/effect/temp_visual/blessed	/obj/effect/temp_visual	code/modules/antagonists/cult/sword_fling.dm:103	live	obj_effect_temp_visual_blessed	0	0
@@ -105320,12 +105320,12 @@ type	/obj/structure/blob/shield/core	/obj/structure/blob/shield	code/modules/ant
 type	/obj/structure/blob/shield/reflective	/obj/structure/blob/shield	code/modules/antagonists/blob/structures/shield.dm:51	live	obj_structure_blob_shield_reflective	0	0
 type	/obj/structure/blob/shield/reflective/core	/obj/structure/blob/shield/reflective	code/modules/antagonists/blob/structures/shield.dm:62	live	obj_structure_blob_shield_reflective_core	0	0
 type	/obj/structure/blood_worm_cocoon	/obj/structure	code/modules/antagonists/blood_worm/actions/cocoon.dm:223	live	obj_structure_blood_worm_cocoon	0	0
-type	/obj/structure/blood_worm_cocoon/hatchling	/obj/structure/blood_worm_cocoon	code/modules/antagonists/blood_worm/actions/cocoon.dm:255	inert	obj_structure_blood_worm_cocoon_hatchling	0	0
-proc	/obj/structure/blood_worm_cocoon/hatchling	examine	code/modules/antagonists/blood_worm/actions/cocoon.dm:263	user	no	-	proc
-type	/obj/structure/blood_worm_cocoon/juvenile	/obj/structure/blood_worm_cocoon	code/modules/antagonists/blood_worm/actions/cocoon.dm:291	inert	obj_structure_blood_worm_cocoon_juvenile	0	0
-proc	/obj/structure/blood_worm_cocoon/juvenile	examine	code/modules/antagonists/blood_worm/actions/cocoon.dm:299	user	no	-	proc
-type	/obj/structure/blood_worm_cocoon/adult	/obj/structure/blood_worm_cocoon	code/modules/antagonists/blood_worm/actions/cocoon.dm:413	inert	obj_structure_blood_worm_cocoon_adult	0	0
-proc	/obj/structure/blood_worm_cocoon/adult	examine	code/modules/antagonists/blood_worm/actions/cocoon.dm:421	user	no	-	proc
+type	/obj/structure/blood_worm_cocoon/hatchling	/obj/structure/blood_worm_cocoon	code/modules/antagonists/blood_worm/actions/cocoon.dm:255	live	obj_structure_blood_worm_cocoon_hatchling	1	0
+proc	/obj/structure/blood_worm_cocoon/hatchling	examine	code/modules/antagonists/blood_worm/actions/cocoon.dm:263	user	yes	full	proc
+type	/obj/structure/blood_worm_cocoon/juvenile	/obj/structure/blood_worm_cocoon	code/modules/antagonists/blood_worm/actions/cocoon.dm:291	live	obj_structure_blood_worm_cocoon_juvenile	1	0
+proc	/obj/structure/blood_worm_cocoon/juvenile	examine	code/modules/antagonists/blood_worm/actions/cocoon.dm:299	user	yes	full	proc
+type	/obj/structure/blood_worm_cocoon/adult	/obj/structure/blood_worm_cocoon	code/modules/antagonists/blood_worm/actions/cocoon.dm:413	live	obj_structure_blood_worm_cocoon_adult	1	0
+proc	/obj/structure/blood_worm_cocoon/adult	examine	code/modules/antagonists/blood_worm/actions/cocoon.dm:421	user	yes	full	proc
 type	/obj/structure/bouncy_castle	/obj/structure	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:130	live	obj_structure_bouncy_castle	1	0
 proc	/obj/structure/bouncy_castle	Initialize	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:138	mapload,gored	yes	full	proc
 proc	/obj/structure/bouncy_castle	play_attack_sound	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:152	damage_amount,damage_type,damage_flag	yes	full	proc

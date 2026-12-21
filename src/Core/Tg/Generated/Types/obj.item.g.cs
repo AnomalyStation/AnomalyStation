@@ -30443,9 +30443,9 @@ public partial class obj_item_surgicaldrill_cruel_augment : obj_item_surgicaldri
     }
 }
 
-// tg: code/modules/antagonists/blood_worm/blood_worm_tester.dm:2
-[DmPath("/obj/item/blood_worm_tester"), DmGeneratedOnly, DmInert]
-public partial class obj_item_blood_worm_tester : obj_item
+// tg: code/modules/antagonists/blood_worm/blood_worm_tester.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/blood_worm_tester")]
+public partial class obj_item_blood_worm_tester
 {
     public float spent = 0; // tg: code/modules/antagonists/blood_worm/blood_worm_tester.dm:14
 

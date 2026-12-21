@@ -12,6 +12,8 @@ client's top-right corner, in its window title and in the first line of the serv
 - Blob infection: a crewman can become a blob host and pop into a core; cell cultures grow free blob spores that a ghost can play.
 - The blob has all its strains: blazing oil, cryogenic poison, electromagnetic web, energized jelly, explosive lattice, pressurized slime, regenerative materia, distributed neurons and the debris devourer.
 - A blob overmind can make a blobbernaut from a factory: a ghost takes it, it heals near the core and nodes and wastes away without them or its factory; minions talk by blob telepathy.
+- Blood worms: hatchling, juvenile and adult worms that leech blood, spit, invade and grow in cocoons, with their antagonist window and hemoparasite tester.
+- Blood worms take over corpses: they enter a body, drive it once revived, leave it, and appear at round start and midround; changelings can expel a worm.
 - Blob factories release spores that hunt the crew and burst into a cloud when they die; the blob's creatures pass through its tiles.
 - Cultists can summon Nar'Sie on her rune (the round ends with her cinematic); haunted blades, cult pets and the bible's exorcism are in.
 - The abductors' 16 glands fire in their abductees (access, blood, chem, egg, electric, heal, mindshock and more), with the ship's gland dispenser, recall implant and posters.
