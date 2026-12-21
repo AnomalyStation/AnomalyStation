@@ -696,7 +696,7 @@ public partial class LightLayer : Node3D
 
     private byte ExteriorFlags(int x, int y, int z)
     {
-        byte flags = _replica.CellFlagsAt(x, y, z);
+        byte flags = (byte)_replica.CellFlagsAt(x, y, z); // light reads only the low bits (opacity, starlight)
         return _replica.ReceivesExteriorLight(x, y, z) ? (byte)(flags | CellFlags.Starlight) : (byte)(flags & ~CellFlags.Starlight);
     }
 

@@ -9,10 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: the factory blob as a structure (its report, its overmind's list, its pulse and spore cooldown, the spore and
-// blobbernaut bookkeeping signals). The spores it makes and the blobbernaut it sustains come with the blob's minions: the spore's
-// creation is deferred in Be_Pulsed, and register_mob and assign_blobbernaut are rows of docs/ai/specs/live-partial.txt.
-// The var blocks are generated (D111).
+// PARTIAL: the factory blob (its report, its overmind's list, its pulse spawning spores up to its limit on its cooldown, its spores'
+// and zombies' bookkeeping, the blobbernaut it sustains). The var blocks are generated (D111).
 
 // tg: code/modules/antagonists/blob/structures/factory.dm:1
 public partial class obj_structure_blob_special_factory : obj_structure_blob_special
@@ -53,10 +51,24 @@ public partial class obj_structure_blob_special_factory : obj_structure_blob_spe
         if (!(spore_delay <= world.time)) // COOLDOWN_FINISHED(src, spore_delay)
             return dot;
         spore_delay = world.time + spore_cooldown; // COOLDOWN_START(src, spore_delay, spore_cooldown)
-        // tg: :50-52  var/mob/living/basic/blob_minion/created_spore = (overmind) ? overmind.create_spore(loc) : new(loc);
-        // register_mob(created_spore); RegisterSignal(created_spore, COMSIG_BLOB_ZOMBIFIED, PROC_REF(on_zombie_created))
-        Dm.Deferred("code/modules/antagonists/blob/structures/factory.dm:50", "Be_Pulsed: the factory's spore (the blob's minions, B5)");
+        // tg's bare new(loc) takes the var's declared type, the abstract /mob/living/basic/blob_minion ("Blob Error"): an
+        // overmind-less factory makes that, as in tg.
+        var created_spore = overmind != null
+            ? (mob_living_basic_blob_minion)await overmind.create_spore(loc as turf)
+            : Dm.@new<mob_living_basic_blob_minion>(loc);
+        register_mob(created_spore);
+        RegisterSignal(created_spore, COMSIG_BLOB_ZOMBIFIED, nameof(on_zombie_created));
         return dot;
+    }
+
+    /// Tracks the existence of a mob in our mobs list
+    // tg: code/modules/antagonists/blob/structures/factory.dm:55
+    public virtual void register_mob(mob_living_basic_blob_minion blob_mob = null)
+    {
+        Dm.combine(ref spores_and_zombies, blob_mob);
+        blob_mob.link_to_factory(this);
+        RegisterSignal(blob_mob, COMSIG_LIVING_DEATH, nameof(on_spore_died));
+        RegisterSignal(blob_mob, COMSIG_QDELETING, nameof(on_spore_lost));
     }
 
     /// When a spore or zombie dies reset our spawn cooldown so we don't instantly replace it
@@ -81,6 +93,24 @@ public partial class obj_structure_blob_special_factory : obj_structure_blob_spe
     public virtual void on_zombie_created(mob_living spore = null, mob_living zombie = null)
     {
         register_mob(zombie as mob_living_basic_blob_minion);
+    }
+
+    /// Produce a blobbernaut
+    // tg: code/modules/antagonists/blob/structures/factory.dm:77
+    public virtual async DmTask assign_blobbernaut(mob_living new_naut = null)
+    {
+        is_creating_blobbernaut = FALSE;
+        if (new_naut == null)
+            return;
+
+        await modify_max_integrity(Dm.initial(this, (obj_structure_blob_special_factory p) => p.max_integrity) * 0.25f); //factories that produced a blobbernaut have much lower health
+        visible_message(span_boldwarning(I18n.T("The blobbernaut [] its way out of the factory blob!", pick("rips", "tears", "shreds"))));
+        playsound(loc, Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
+
+        blobbernaut = new_naut as mob_living_basic_blob_minion_blobbernaut_minion;
+        blobbernaut.link_to_factory(this);
+        RegisterSignals(new_naut, Dm.list(COMSIG_QDELETING, COMSIG_LIVING_DEATH), nameof(on_blobbernaut_death));
+        update_appearance(UPDATE_ICON);
     }
 
     /// When our brave soldier dies, reset our max integrity

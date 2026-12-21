@@ -42,11 +42,11 @@ public sealed partial class ReplicaWorld
         if (solid.Length != 0 && solid.Length != (sent + 7) / 8)
             throw Bad("a map growth's solidity bits are " + solid.Length + " bytes, its cells need " + (sent + 7) / 8);
         ushort[] types, bases;
-        byte[] flags;
+        ushort[] flags;
         try
         {
             types = grid.ExpandCells();
-            flags = grid.FlagRuns.Count == 0 ? new byte[sent] : grid.ExpandFlags();
+            flags = grid.FlagRuns.Count == 0 ? new ushort[sent] : grid.ExpandFlags();
             bases = grid.BaseLightRuns.Count == 0 ? new ushort[sent] : grid.ExpandBaseLights();
         }
         catch (InvalidOperationException e)
@@ -95,7 +95,7 @@ public sealed partial class ReplicaWorld
                 for (int k = 0; k < sent; k++) _turfAppearance[fresh[k]] = looks[k];
             _maxTurfAppearance = Math.Max(_maxTurfAppearance, maxLook);
         }
-        _flags = growth.Relay(_flags) ?? new byte[cells];
+        _flags = growth.Relay(_flags) ?? new ushort[cells];
         _baseLightCells = growth.Relay(_baseLightCells) ?? new ushort[cells];
         _turfTypeCells = growth.Relay(_turfTypeCells) ?? new int[cells];
         for (int k = 0; k < sent; k++)

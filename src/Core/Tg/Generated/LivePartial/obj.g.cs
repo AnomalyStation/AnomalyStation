@@ -331,27 +331,6 @@ public partial class obj_machinery_elevator_control_panel
     }
 }
 
-// tg: code/modules/antagonists/blob/structures/factory.dm:2
-public partial class obj_structure_blob_special_factory
-{
-    // tg: code/modules/antagonists/blob/structures/factory.dm:55
-    // STUB(B5): docs/ai/specs/live-partial.txt, section The
-    [DmGeneratedStub]
-    public virtual void register_mob(mob_living_basic_blob_minion blob_mob = null)
-    {
-        Dm.NotTranslated("code/modules/antagonists/blob/structures/factory.dm:55", "register_mob: the factory's spores and zombies (the blob's minions) (B5)");
-    }
-
-    // tg: code/modules/antagonists/blob/structures/factory.dm:77
-    // STUB(B5): docs/ai/specs/live-partial.txt, section The
-    [DmGeneratedStub]
-    public virtual DmTask assign_blobbernaut(mob_living new_naut = null)
-    {
-        Dm.NotTranslated("code/modules/antagonists/blob/structures/factory.dm:77", "assign_blobbernaut: the factory's blobbernaut (the blob's minions) (B5)");
-        return DmTask.CompletedTask;
-    }
-}
-
 // tg: code/modules/power/cable.dm:18
 public partial class obj_structure_cable
 {

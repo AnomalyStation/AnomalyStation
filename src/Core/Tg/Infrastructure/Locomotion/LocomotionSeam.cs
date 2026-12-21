@@ -350,6 +350,36 @@ public static partial class LocomotionSeam
         return false;
     }
 
+    /// <summary>
+    /// MapGrid's <c>CellFlags.Blob</c> (protocol version 124): whether the tile (x, y, z) is solid only through things a <c>PASSBLOB</c> mover
+    /// passes (tg's blob tiles, <c>_blob.dm:11</c> <c>pass_flags_self = PASSBLOB</c>, which the base <c>CanAllowThrough</c> lets such a mover
+    /// through): its turf is not dense, and every dense non-mob movable that makes it <see cref="IsSolid"/> has <c>PASSBLOB</c> in its
+    /// <c>pass_flags_self</c>. A capsule with <see cref="MotionParams.PassesBlob"/> walks through such a tile; the controller's view and the
+    /// client's prediction both use exactly this. Read-only and raw like <see cref="IsSolid"/>; outside the map: false.
+    /// </summary>
+    public static bool IsBlob(World world, int x, int y, int z)
+    {
+        ArgumentNullException.ThrowIfNull(world);
+        turf cell = MapView.TurfAt(world, x, y, z);
+        if (cell == null || Dm.truthy(cell.density))
+            return false;
+        bool any = false;
+        foreach (atom thing in cell.dm_held)
+        {
+            if (thing is mob or obj_vehicle_sealed_mecha || RidesFree(thing) || thing is not atom_movable movable)
+                continue;
+            if (!Dm.truthy(movable.density) || BlocksFace(movable))
+                continue;
+            if (!Dm.truthy(Dm.bitand(movable.pass_flags_self, PASSBLOB)))
+                return false;
+            any = true;
+        }
+        return any;
+    }
+
+    /// <summary>Whether tg's blob tiles let <paramref name="mob"/> through: <c>PASSBLOB</c> in its <c>pass_flags</c> (the blob's creatures, <c>blob_minion.dm:53</c>).</summary>
+    internal static bool PassesBlob(mob_living mob) => Dm.truthy(Dm.bitand(mob.pass_flags, PASSBLOB));
+
     /// <summary>DV915: whether an airlock or a windoor stands on the tile (x, y, z) (<see cref="ICollisionView.DoorAt"/>). Outside the map: false.</summary>
     public static bool DoorAt(World world, int x, int y, int z)
     {

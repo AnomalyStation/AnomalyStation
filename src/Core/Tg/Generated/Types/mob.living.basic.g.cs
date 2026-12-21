@@ -5925,9 +5925,9 @@ public partial class mob_living_basic_blob_minion_spore_minion_weak : mob_living
     }
 }
 
-// tg: code/modules/mob/living/basic/blob_minions/blob_spore.dm:125
-[DmPath("/mob/living/basic/blob_minion/spore/independent"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_blob_minion_spore_independent : mob_living_basic_blob_minion_spore
+// tg: code/modules/mob/living/basic/blob_minions/blob_spore.dm:125 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/blob_minion/spore/independent")]
+public partial class mob_living_basic_blob_minion_spore_independent
 {
     // tg: code/modules/mob/living/basic/blob_minions/blob_spore.dm:125
     public mob_living_basic_blob_minion_spore_independent()
@@ -5979,9 +5979,9 @@ public partial class mob_living_basic_blob_minion_zombie
 [DmPath("/mob/living/basic/blob_minion/zombie/controlled")]
 public partial class mob_living_basic_blob_minion_zombie_controlled { }
 
-// tg: code/modules/mob/living/basic/blob_minions/blobbernaut.dm:6
-[DmPath("/mob/living/basic/blob_minion/blobbernaut"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_blob_minion_blobbernaut : mob_living_basic_blob_minion
+// tg: code/modules/mob/living/basic/blob_minions/blobbernaut.dm:6 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/blob_minion/blobbernaut")]
+public partial class mob_living_basic_blob_minion_blobbernaut
 {
     public mutable_appearance vein_overlay; // tg: code/modules/mob/living/basic/blob_minions/blobbernaut.dm:31
     public mutable_appearance eyes_overlay; // tg: code/modules/mob/living/basic/blob_minions/blobbernaut.dm:33
@@ -6022,15 +6022,15 @@ public partial class mob_living_basic_blob_minion_blobbernaut : mob_living_basic
     }
 }
 
-// tg: code/modules/mob/living/basic/blob_minions/blobbernaut.dm:109
-[DmPath("/mob/living/basic/blob_minion/blobbernaut/minion"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_blob_minion_blobbernaut_minion : mob_living_basic_blob_minion_blobbernaut
+// tg: code/modules/mob/living/basic/blob_minions/blobbernaut.dm:109 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/blob_minion/blobbernaut/minion")]
+public partial class mob_living_basic_blob_minion_blobbernaut_minion
 {
     public float orphaned = 0; // tg: code/modules/mob/living/basic/blob_minions/blobbernaut.dm:109
 }
 
 // tg: code/modules/mob/living/basic/blob_minions/blobbernaut.dm:183
-[DmPath("/mob/living/basic/blob_minion/blobbernaut/independent"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/blob_minion/blobbernaut/independent"), DmGeneratedOnly]
 public partial class mob_living_basic_blob_minion_blobbernaut_independent : mob_living_basic_blob_minion_blobbernaut
 {
     // tg: code/modules/mob/living/basic/blob_minions/blobbernaut.dm:183

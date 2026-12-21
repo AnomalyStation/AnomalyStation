@@ -141,7 +141,8 @@ public partial class datum_antagonist : datum
     ///Called by the transfer_to() mind proc after the mind (mind.current and new_character.mind) has moved but before the player (key and client) is transferred.
     // tg: code/modules/antagonists/_common/antag_datum.dm:188
     [ShouldCallParent]
-    public virtual async DmTask on_body_transfer(mob_living old_body = null, mob_living new_body = null)
+    // new_body is any mob, as in DM, where it is not type-checked: a blob's overmind eye is not living but still gets the info button
+    public virtual async DmTask on_body_transfer(mob_living old_body = null, mob new_body = null)
     {
         if (old_body != null)
             await remove_innate_effects(old_body);
@@ -158,11 +159,11 @@ public partial class datum_antagonist : datum
         {
             if (old_body != null)
                 clear_antag_moodies(old_body);
-            await give_antag_moodies(new_body);
+            await give_antag_moodies(new_body as mob_living);
         }
-        await apply_innate_effects(new_body);
-        if (new_body.stat != DEAD)
-            new_body.add_to_current_living_antags();
+        await apply_innate_effects(new_body as mob_living);
+        if (new_body is mob_living living && living.stat != DEAD) // a non-living body (an overmind's eye) has no living antags list
+            living.add_to_current_living_antags();
     }
 
     //This handles the application of antag huds/special abilities

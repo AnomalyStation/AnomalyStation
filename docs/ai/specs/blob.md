@@ -42,7 +42,7 @@ The owner left the blob's design decisions to the contributor (2026-12-03, on th
   - blobbernaut: base, minion.
   They come with the `blob_minion` component, three behaviour trees and the `blob_minion` antagonist.
 - **Antagonist datums:** blob, blob/infection and blob_minion; the objectives `blob_takeover` and `blob_minion`; the round-end report; the preview pictures.
-- **Rulesets (2 midround):** "Blob" (from ghosts, at a `blobstart` landmark; Meta has 25) and "Blob Infection" (from the living). Both have min_pop 30, weights 0/1/3/3 and a false alarm. Both are inert today (DV346).
+- **Rulesets (2 midround):** "Blob" (from ghosts, at a `blobstart` landmark; Meta has 25) and "Blob Infection" (from the living). Both have min_pop 30, weights 0/1/3/3 and a false alarm. The infection came with B7 (both are live).
 - **HUD:** `/datum/hud/blob_overmind` (10 screen objects: 8 buttons plus the power and health maptext), and the blobbernaut's overmind-health screen.
 - **Window:** `AntagInfoBlob.tsx`.
 - **Sprites:** `blob.dmi` (32 states, 4-direction tiles animated over 12 frames, tinted by the strain colour), `icons/hud/blob.dmi`, and the `marker` state of `eyemob.dmi`.
@@ -158,9 +158,22 @@ Each PR includes:
   - Built (DV917, no protocol change): the eye is a ghost's capsule the server flies from the player's frames, not predicted (`LocomotionSeam.ServerFlown`: the private block carries no capsule), so a crossing tg's `Move` refuses never moves the client's view first; a refused crossing holds the eye at that border and it slides along it (`BlobEyeFlightGameplayTests`); the client sees it as a ghost (`ObserverVision.IsOvermind`) and aims and clicks from its drawn place. The `marker` lies flat by its look (`world_looks.json`). The "Blob" ruleset's base `prepare_for_role` takes any mob as the body (tg types it `/mob/living`, which DM does not check). The blobbernaut button calls `create_blobbernaut`, a live-partial row until B5.
   - Keys (DV918, no protocol change): the powers are rebindable keys in their own "Blob" group of Settings > Keybindings, 1 to 6 for blobbernaut, resource, factory and node blob, readapt strain and relocate core (the HUD's bottom row from the left), Q jump to core, E jump to node, R place blob core (tg's jump-to-core button before placement) and H blob help (the "Open Blob Information" action button). A key sends the click of that HUD button, so the server's checks apply; the keys are live only for the overmind, where they come before the body's Q, E, R, H and digits, and the HUD buttons show them in their corner.
 - **B4. PASSBLOB for player capsules** (1 day; **protocol change, the owner releases**). A blob cell flag in MapGrid and Delta (the v73 flaps precedent), so standing capsules treat blob cells as solid. No mispredictions (D314).
+  - Built (protocol version 124, protocol.md section 128): a blob tile was already a solid cell for every capsule (it is dense), so the
+    crew stopped at it in the prediction and on the server alike; what was missing was the way through for the blob's creatures. A cell
+    solid only through `PASSBLOB` things carries `CellFlags.Blob` (`LocomotionSeam.IsBlob`; the cell flags grow past a byte), and a mob
+    with `PASSBLOB` in its `pass_flags` (`LocomotionSeam.PassesBlob`) has `MotionParams.PassesBlob`: its capsule walks through such cells
+    on the server and in the client's prediction alike (`BlobPasserView`). Tests: `BlobMotionTests`, `ProtocolV124Tests`,
+    `MispredictReproTests.WalkingIntoABlobTileAndABlobCreaturePassingItArePredicted`, `BlobPassGameplayTests` (Meta).
 - **B5. Spores, zombies, blobbernauts** (3.5 days, after B4). Factory spores and their AI, zombification, controlled zombies, death clouds, rally, blobbernauts from the ghost poll with their HUD, the `blob_minion` component and antagonist, and minion telepathy.
-- **B6. The other 9 strains and their reagents** (3 days): blazing oil, cryogenic poison, electromagnetic web, energized jelly, explosive lattice, pressurized slime, regenerative materia, distributed neurons, debris devourer. Retires B1's temporary DV.
-- **B7. Blob infection and the rest** (1.5 days). The "Blob Infection" ruleset, the Pop action, the preview, the independent spore (gold core, cytology cell lines), and the brain's `blob_act`.
+  - Built, the factory's spores: the overmind's `create_spore`, the factory's pulse making a spore every 8 s up to 3 (`Be_Pulsed`,
+    `register_mob`), the spores dying with their factory; the spore mob, its behaviour tree, the `blob_minion` component (PASSBLOB, the
+    strain's colour, the death cloud of the strain's reagent or tg's spore toxin with `blob_spore_burst`) were live already through the
+    wizard's blobies, and so were zombification and the zombies (`BlobMinionTests`). Built after it (A20 b, no protocol change): the blobbernauts from the
+    ghost poll (`create_blobbernaut`, `assign_blobbernaut`, the mob with its strain-coloured veins and eyes, its overmind-health HUD, its
+    decay without the blob or its factory), the `blob_minion` antagonist and objective, and tests of the minions' telepathy, of zombification
+    with an overmind's factory (the controlled zombie the factory tracks) and of the rally (`BlobMinionTests`, Meta `BlobbernautGameplayTests`).
+- **B6. The other 9 strains and their reagents** (3 days): blazing oil, cryogenic poison, electromagnetic web, energized jelly, explosive lattice, pressurized slime, regenerative materia, distributed neurons, debris devourer. Retires B1's temporary DV. **Built (A20 c, no protocol change):** the nine strains and their reagents, each hook of `blobstrains/*.dm`, `valid_blobstrains` whole (14 selectable) and the reroll menu's six choices; `BlobStrainTests`, Meta `BlobStrainGameplayTests`.
+- **B7. Blob infection and the rest** (1.5 days). The "Blob Infection" ruleset, the Pop action, the preview, the independent spore (gold core, cytology cell lines), and the brain's `blob_act`. **Built (A20 d, no protocol change):** the ruleset (a living crewman signed up for the role becomes a host), the Pop action with its six-minute timer, the infection's preview, the independent spore (a ghost may take it; the gold core never spawns it, tg gives it `NO_SPAWN`) and the brain's `blob_act`; `BlobB7Tests`, Meta `BlobInfectionGameplayTests`. Only Q8's area recolour is left.
 
 **Total:** about 20 builder-days. Protocol: B4 for certain, and maybe B3 and Q8.
 

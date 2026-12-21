@@ -4065,3 +4065,17 @@ a dead or incapacitated player's item fit nowhere. The client lights only empty 
 refusal's blink (`InventoryRules.Fits`).
 
 Tests: `Protocol/ProtocolV123InventoryFitsTests`, `UiOverhaul/CarriedStoragesFitsTests` (Core), `Integration/InventoryFitsGameplayTests`.
+
+## 128. Version 124 (the blob's tiles in the prediction)
+
+tg's blob tiles are dense (`_blob.dm:7`), so they were already solid cells for every capsule, and the blob's creatures, which tg lets
+through them (`pass_flags_self = PASSBLOB`, the `blob_minion` component's `PASSBLOB`), were stopped as well. **MapGrid and Delta cell
+flags**: bit 256 is `CellFlags.Blob`, the cell is solid only through things a `PASSBLOB` mover passes (`LocomotionSeam.IsBlob`). The
+flags no longer fit a byte: MapGrid's flags runs were varints already (their value may now be up to `CellFlags.All`, 511), and a Delta's
+cell flags change carries its flags as a varint instead of a byte. **OwnBlock motion parameters**: the closing passes-flaps byte gains
+bit 2, `MotionParams.PassesBlob` (`LocomotionSeam.PassesBlob`: `PASSBLOB` in the mob's `pass_flags`); any bit but 1 and 2 is refused.
+A capsule with it treats a blob cell as open on the server and in the prediction; everyone else stops at it as before.
+
+Tests: `Protocol/ProtocolV124Tests` (the bit and the flag round-trip), `Motion/BlobMotionTests` (the crew stop, a blob creature passes, a
+wall stays a wall), `Integration/MispredictReproTests.WalkingIntoABlobTileAndABlobCreaturePassingItArePredicted` (no correction walking
+into a blob tile, nor walking through it with `PASSBLOB`).

@@ -522,7 +522,7 @@ public partial class datum_antagonist_heretic : datum_antagonist
     }
 
     // tg: code/modules/antagonists/heretic/heretic_antag.dm:473
-    public override async DmTask on_body_transfer(mob_living old_body = null, mob_living new_body = null)
+    public override async DmTask on_body_transfer(mob_living old_body = null, mob new_body = null)
     {
         await base.on_body_transfer(old_body, new_body);
         if (old_body == new_body) // if they were using a temporary body
@@ -532,7 +532,7 @@ public partial class datum_antagonist_heretic : datum_antagonist
         {
             var knowledge = (researched_knowledge[knowledge_path] as DmList)[HKT_INSTANCE] as datum_heretic_knowledge;
             await knowledge.on_lose(old_body, this);
-            await knowledge.on_gain(new_body, this);
+            await knowledge.on_gain(new_body as mob_living, this);
         }
     }
 

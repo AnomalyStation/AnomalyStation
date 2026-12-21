@@ -567,9 +567,9 @@ public partial class datum_action_innate_set_droppoint
     }
 }
 
-// tg: code/modules/antagonists/blob/blob_antag.dm:92
-[DmPath("/datum/action/innate/blobpop"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_blobpop : datum_action_innate
+// tg: code/modules/antagonists/blob/blob_antag.dm:92 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/blobpop")]
+public partial class datum_action_innate_blobpop
 {
     public float autoplace_time = 3600; // tg: code/modules/antagonists/blob/blob_antag.dm:98
 

@@ -898,7 +898,7 @@ public static partial class Codec
             w.WriteVarUInt(CheckCoordinate(parameters.PullX, Limits.MaxMapSize, "pull x"));
             w.WriteVarUInt(CheckCoordinate(parameters.PullY, Limits.MaxMapSize, "pull y"));
         }
-        w.WriteByte(parameters.PassesFlaps ? (byte)1 : (byte)0); // version 73 (DV360)
+        w.WriteByte((byte)((parameters.PassesFlaps ? 1 : 0) | (parameters.PassesBlob ? 2 : 0))); // version 73 (DV360); version 124: bit 2, PassesBlob
         // version 89 (DV534): the handhold flags; version 101: bit 4, what the mob pulls, [varuint world id] after the byte
         // version 101 (DV703): bit 8, Turn around's ask to turn the view, [byte number][u16 yaw] after the pulled world id
         // version 115 (DV1436): bit 16, the unsteady mob, [byte stagger][byte sway][byte tremor] after the view's turn
@@ -1026,9 +1026,9 @@ public static partial class Codec
             throw Bad("a pull speed outside a 16-bit range");
         int pullX = pullSpeed == 0 ? 0 : ReadRanged(ref r, 1, Limits.MaxMapSize, "the pull's x");
         int pullY = pullSpeed == 0 ? 0 : ReadRanged(ref r, 1, Limits.MaxMapSize, "the pull's y");
-        byte passesFlaps = r.ReadByte(); // version 73 (DV360)
-        if (passesFlaps > 1)
-            throw Bad("the own flaps flag is not 0 or 1");
+        byte passesFlaps = r.ReadByte(); // version 73 (DV360); version 124: bit 2, PassesBlob
+        if (passesFlaps > 3)
+            throw Bad("the own flaps and blob flags have bits other than 1 and 2");
         byte handhold = r.ReadByte(); // version 89 (DV534); version 101: bit 4, the pulled thing, and bit 8, the view's turn
         if (handhold > 31)
             throw Bad("the own handhold flags have bits other than 1, 2, 4, 8 and 16");
@@ -1055,7 +1055,7 @@ public static partial class Codec
         }
         parameters = parameters with
         {
-            Wind = wind, PullX = pullX, PullY = pullY, PullSpeed = (short)pullSpeed, PassesFlaps = passesFlaps == 1,
+            Wind = wind, PullX = pullX, PullY = pullY, PullSpeed = (short)pullSpeed, PassesFlaps = (passesFlaps & 1) != 0, PassesBlob = (passesFlaps & 2) != 0,
             HaltsAtHandhold = (handhold & 1) != 0, SteersByHandhold = (handhold & 2) != 0, Pulling = pulling, TurnSeq = turnSeq, TurnYaw = turnYaw,
             Stagger = stagger, Sway = sway, Tremor = tremor,
         };

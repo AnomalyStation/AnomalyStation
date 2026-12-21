@@ -29,6 +29,8 @@ public sealed class OwnExcludingView : ICollisionView
 
     public bool IsFlaps(int x, int y, int z) => _inner.IsFlaps(x, y, z);
 
+    public bool IsBlob(int x, int y, int z) => _inner.IsBlob(x, y, z);
+
     public bool IsHandhold(int x, int y, int z) => _inner.IsHandhold(x, y, z);
 
     public int LevelShift(int x, int y, int z, byte dir) => _inner.LevelShift(x, y, z, dir);
@@ -77,6 +79,8 @@ internal sealed class OpenCellView : ICollisionView
     public bool IsClimbWalkable(int x, int y, int z) => _inner.IsClimbWalkable(x, y, z);
 
     public bool IsFlaps(int x, int y, int z) => _inner.IsFlaps(x, y, z);
+
+    public bool IsBlob(int x, int y, int z) => _inner.IsBlob(x, y, z);
 
     public bool IsHandhold(int x, int y, int z) => _inner.IsHandhold(x, y, z);
 

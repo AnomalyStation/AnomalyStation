@@ -66,6 +66,9 @@ public interface ILocomotionView
 
     /// <summary>Version 73 (DV360): whether tg's plastic flaps that refuse a standing mob stand on the tile (<c>LocomotionSeam.IsFlaps</c>, MapGrid's <c>CellFlags.Flaps</c>); a default member, as <see cref="FacesOf"/>.</summary>
     bool IsFlaps(World world, int x, int y, int z) => LocomotionSeam.IsFlaps(world, x, y, z);
+
+    /// <summary>Version 124: whether the tile is solid only through tg's blob tiles (<c>LocomotionSeam.IsBlob</c>, MapGrid's <c>CellFlags.Blob</c>); a default member, as <see cref="FacesOf"/>.</summary>
+    bool IsBlob(World world, int x, int y, int z) => LocomotionSeam.IsBlob(world, x, y, z);
 }
 
 /// <summary>

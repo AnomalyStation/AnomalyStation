@@ -38,7 +38,7 @@ public partial class datum_antagonist_ashwalker : datum_antagonist
     }
 
     // tg: code/modules/antagonists/ashwalker/ashwalker.dm:21
-    public override async DmTask on_body_transfer(mob_living old_body = null, mob_living new_body = null)
+    public override async DmTask on_body_transfer(mob_living old_body = null, mob new_body = null)
     {
         await base.on_body_transfer(old_body, new_body);
         UnregisterSignal(old_body, COMSIG_MOB_EXAMINATE);

@@ -91,3 +91,25 @@ public partial class mob_living_basic_blob_minion_spore_minion : mob_living_basi
             qdel(GetComponent(typeof(datum_component_ghost_direct_control)));
     }
 }
+
+// tg: code/modules/mob/living/basic/blob_minions/blob_spore.dm:125
+/// Independent spore spawned by cytology, extremely weak and shitty like all spores but exhibits a high degree of sentience in addition to the predatory nature of inherent to blob creatures.
+public partial class mob_living_basic_blob_minion_spore_independent : mob_living_basic_blob_minion_spore
+{
+    // tg: code/modules/mob/living/basic/blob_minions/blob_spore.dm:133
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        //free but incredibly shitty antag. Good job hazard to add some friction to gathering spore toxin.
+        Waiting.Detach(AddComponent(typeof(datum_component_ghost_direct_control), ROLE_FREE_BLOB, null, null, TRUE, null, null, null, POLL_IGNORE_FREE_SPORE, null, null,
+            Dm.@new<datum_callback>(this, nameof(on_assumed_control))));
+        return dot;
+    }
+
+    // tg: code/modules/mob/living/basic/blob_minions/blob_spore.dm:141
+    public virtual void on_assumed_control()
+    {
+        to_chat(this, span_blobannounce(I18n.T("You are a spore born free from the shackles of an overmind.\n\nHowever this strange predicament has not muted the hostility you feel towards creatures that are not your kin, this base instinct appears to be a part of your true self.")));
+        Dm.output_to(this, Dm.sound(Dm.resource("sound/music/antag/blobalert.ogg"), volume: 50)); // SEND_SOUND
+    }
+}

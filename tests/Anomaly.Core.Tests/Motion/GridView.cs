@@ -55,6 +55,18 @@ internal sealed class GridView : ICollisionView
 
     public bool IsFlaps(int x, int y, int z) => z == 1 && _flaps.Contains((x, y));
 
+    private readonly HashSet<(int X, int Y)> _blob = new();
+
+    /// <summary>A tile solid only through tg's blob tiles (PASSBLOB).</summary>
+    public GridView Blob(int x, int y)
+    {
+        _solid.Add((x, y));
+        _blob.Add((x, y));
+        return this;
+    }
+
+    public bool IsBlob(int x, int y, int z) => z == 1 && _blob.Contains((x, y));
+
     private readonly HashSet<(int X, int Y)> _ladders = new();
 
     /// <summary>DV397: a ladder on a tile (its rails block, LadderBody).</summary>

@@ -110,7 +110,7 @@ public partial class datum_mind : datum
         new_character.mind = this; //and associate our new body with ourself
         antag_hud = new_character.add_alt_appearance(typeof(datum_atom_hud_alternate_appearance_basic_antagonist_hud), "combo_hud", this) as datum_atom_hud_alternate_appearance_basic_antagonist_hud;
         foreach (datum_antagonist antag_datum in Dm.each_cast<datum_antagonist>(antag_datums)) //Makes sure all antag datums effects are applied in the new body
-            await antag_datum.on_body_transfer(old_current, current as mob_living);
+            await antag_datum.on_body_transfer(old_current, current);
         if (iscarbon(new_character))
         {
             mob_living_carbon carbon_character = (mob_living_carbon)new_character;

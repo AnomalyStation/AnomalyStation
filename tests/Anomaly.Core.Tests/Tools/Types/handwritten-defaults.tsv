@@ -2944,6 +2944,24 @@
 /mob/living/basic/spider/giant/tarantula	web_type	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:358	{"K":"type","N":0,"S":"/datum/action/cooldown/mob_cooldown/lay_web/sealer"}
 /mob/living/basic/spider/giant/tarantula	menu_description	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:359	{"K":"str","N":0,"S":"Tank spider variant with an enormous amount of health and damage, but is very slow when not on webbing. It also has a charge ability to close distance with a target after a small windup."}
 /mob/living/basic/spider/giant/tarantula	innate_actions	init	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:360	{"K":"list","N":0,"L":[{"Value":{"K":"type","N":0,"S":"/datum/action/cooldown/mob_cooldown/charge/basic_charge"}},{"Value":{"K":"type","N":0,"S":"/datum/action/cooldown/mob_cooldown/lay_web/solid_web"}},{"Value":{"K":"type","N":0,"S":"/datum/action/cooldown/mob_cooldown/lay_web/web_passage"}}]}
+/mob/eye/blob	blobstrain	decl	code/modules/antagonists/blob/overmind.dm:39	{"K":"null","N":0}
+/mob/eye/blob	name	override	code/modules/antagonists/blob/overmind.dm:17	{"K":"str","N":0,"S":"Blob Overmind"}
+/mob/eye/blob	real_name	override	code/modules/antagonists/blob/overmind.dm:18	{"K":"str","N":0,"S":"Blob Overmind"}
+/mob/eye/blob	desc	override	code/modules/antagonists/blob/overmind.dm:19	{"K":"str","N":0,"S":"The overmind. It controls the blob."}
+/mob/eye/blob	icon	override	code/modules/antagonists/blob/overmind.dm:20	{"K":"res","N":0,"S":"icons/mob/eyemob.dmi"}
+/mob/eye/blob	icon_state	override	code/modules/antagonists/blob/overmind.dm:21	{"K":"str","N":0,"S":"marker"}
+/mob/eye/blob	mouse_opacity	override	code/modules/antagonists/blob/overmind.dm:22	{"K":"num","N":1}
+/mob/eye/blob	move_on_shuttle	override	code/modules/antagonists/blob/overmind.dm:23	{"K":"num","N":1}
+/mob/eye/blob	invisibility	override	code/modules/antagonists/blob/overmind.dm:24	{"K":"num","N":60}
+/mob/eye/blob	layer	override	code/modules/antagonists/blob/overmind.dm:25	{"K":"num","N":5}
+/mob/eye/blob	plane	override	code/modules/antagonists/blob/overmind.dm:26	{"K":"num","N":-3}
+/mob/eye/blob	see_invisible	override	code/modules/antagonists/blob/overmind.dm:27	{"K":"num","N":25}
+/mob/eye/blob	pass_flags	override	code/modules/antagonists/blob/overmind.dm:28	{"K":"num","N":8}
+/mob/eye/blob	faction	init	code/modules/antagonists/blob/overmind.dm:29	{"K":"list","N":0,"L":[{"Value":{"K":"str","N":0,"S":"Blob"}}]}
+/mob/eye/blob	lighting_cutoff_red	override	code/modules/antagonists/blob/overmind.dm:31	{"K":"num","N":0}
+/mob/eye/blob	lighting_cutoff_green	override	code/modules/antagonists/blob/overmind.dm:32	{"K":"num","N":35}
+/mob/eye/blob	lighting_cutoff_blue	override	code/modules/antagonists/blob/overmind.dm:33	{"K":"num","N":20}
+/mob/eye/blob	hud_type	override	code/modules/antagonists/blob/overmind.dm:34	{"K":"type","N":0,"S":"/datum/hud/blob_overmind"}
 /mob/eye/camera/remote/xenobio	allowed_area	decl	code/modules/research/xenobiology/xenobio_camera.dm:4	{"K":"null","N":0}
 /mob/eye/camera/remote/xenobio	visible_to_user	override	code/modules/research/xenobiology/xenobio_camera.dm:3	{"K":"num","N":1}
 /obj	obj_flags	decl	code/game/objects/objs.dm:6	{"K":"num","N":2}

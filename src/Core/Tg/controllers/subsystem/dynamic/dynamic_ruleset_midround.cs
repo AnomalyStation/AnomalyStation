@@ -11,11 +11,12 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL (syndicate package A3, D316): the midround base, the from-ghosts and from-living bases, the midround traitor and mass traitors;
 // syndicate N1c: the from-ghosts base's poll of the ghosts (SSpolling, since X2) and the nuclear operatives; N3: the clown operatives;
-// gaps K1: the space changelings and the mass space changelings; gaps X5: the xenomorphs' alien infestation; the blob B3: the blob;
+// gaps K1: the space changelings and the mass space changelings; gaps X5: the xenomorphs' alien infestation; the blob, with its infection (a crewman who pops into the overmind);
 // the wizard (weight 0: a host executes it, DV1016); the morph and the slaughter demon (weight 0 as tg ships them); the nightmare,
 // the paradox clone, the revenant, the space dragon, the spiders, the voidwalker and the fugitives (their hunters' ship ten minutes
 // later); the pirates, light and heavy (a ransom threat at the communications consoles, the gang's ship two minutes later unless
 // paid). the abductors; inert (DV346, never picked): the blood worms, the space ninja and the blob infection. The obsessed: any
+// paid). the abductors; the blood worms; the blob infection; inert (DV346, never picked): the space ninja. The obsessed: any
 // living crewman with a brain, an antagonist
 // too, gets the obsession brain trauma.
 
@@ -553,6 +554,20 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_space_changeling
     public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
     {
         await generate_changeling_meteor(candidate);
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1225
+public partial class datum_dynamic_ruleset_midround_from_living_blob : datum_dynamic_ruleset_midround_from_living
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1241
+    public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
+    {
+        await candidate.add_antag_datum(typeof(datum_antagonist_blob_infection));
+        notify_ghosts(
+            I18n.T("[] has become a blob host!", candidate.current.real_name),
+            source: candidate.current,
+            header: I18n.T("So Bulbous..."));
     }
 }
 

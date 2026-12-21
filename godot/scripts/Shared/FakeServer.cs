@@ -141,14 +141,14 @@ public sealed partial class FakeServer
     private readonly bool _isMap;
     private readonly int _width, _height;
     private byte[] _solidBits;
-    private byte[] _cellFlags;
+    private ushort[] _cellFlags;
     private readonly AppearanceTables _tables = new();
     private FakeMapBinding _binding;
     private readonly List<MapEntity> _mapEntities = new();
     private readonly Dictionary<long, MapEntity> _mapById = new();
     private readonly List<DoorRun> _doorRuns = new();
     private readonly List<(int X, int Y, int Z, bool Solid)> _solidChanges = new();
-    private readonly List<(int X, int Y, int Z, byte Flags)> _flagChanges = new();
+    private readonly List<(int X, int Y, int Z, ushort Flags)> _flagChanges = new();
 
     private sealed class MapEntity
     {
@@ -1624,7 +1624,7 @@ public sealed partial class FakeServer
     {
         int i = CellIndex(x, y, z);
         byte bits = (byte)(face & CellFlags.Faces);
-        _cellFlags[i] = (byte)(blocked ? _cellFlags[i] | bits : _cellFlags[i] & ~bits);
+        _cellFlags[i] = (ushort)(blocked ? _cellFlags[i] | bits : _cellFlags[i] & ~bits);
         _flagChanges.Add((x, y, z, _cellFlags[i]));
     }
 
@@ -1635,7 +1635,7 @@ public sealed partial class FakeServer
             _solidBits[i >> 3] |= (byte)(1 << (i & 7));
         else
             _solidBits[i >> 3] &= (byte)~(1 << (i & 7));
-        _cellFlags[i] = (byte)(opaque ? _cellFlags[i] | CellFlags.Opaque : _cellFlags[i] & ~CellFlags.Opaque);
+        _cellFlags[i] = (ushort)(opaque ? _cellFlags[i] | CellFlags.Opaque : _cellFlags[i] & ~CellFlags.Opaque);
         _solidChanges.Add((x, y, z, solid));
         _flagChanges.Add((x, y, z, _cellFlags[i]));
     }

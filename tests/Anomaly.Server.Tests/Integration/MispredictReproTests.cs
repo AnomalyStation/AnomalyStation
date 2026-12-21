@@ -139,6 +139,43 @@ public class MispredictReproTests(ITestOutputHelper output)
     [Theory]
     [InlineData(0)]
     [InlineData(2)]
+    public void WalkingIntoABlobTileAndABlobCreaturePassingItArePredicted(int latency)
+    {
+        var (w, p, me) = Prepare(latency, 6, 12);
+        using (w)
+        {
+            In(w, () => Dm.@new<obj_structure_blob_normal>(locate(8, 12, 1)));
+            In(w, () => Dm.@new<obj_structure_blob_normal>(locate(9, 12, 1)));
+            w.Run(4);
+            var before = p.Counters;
+            p.Keys = MoveKeys.Right;
+            w.Run(Second);
+            p.Keys = MoveKeys.None;
+            w.Run(Second);
+            Assert.Equal(7, w.ServerState(p).TileX);
+            output.WriteLine("walked into the blob: " + Report(p, before));
+            Assert.Equal(before.Corrections, p.Counters.Corrections);
+            Assert.Equal(before.Mismatches, p.Counters.Mismatches);
+
+            // a blob creature (blob_minion.dm:53 gives its mob PASSBLOB) walks through the blob's tiles
+            Do(w, () => ((mob_living)me).pass_flags = Dm.num(Dm.bitor(((mob_living)me).pass_flags, PASSBLOB)));
+            w.Run(Second);
+            var passing = p.Counters;
+            p.Keys = MoveKeys.Right;
+            for (int i = 0; i < 3 * Second && w.ServerState(p).TileX < 10; i++)
+                w.Run(1);
+            p.Keys = MoveKeys.None;
+            w.Run(Second);
+            Assert.True(w.ServerState(p).TileX >= 10, "walked through the blob");
+            output.WriteLine("passed the blob: " + Report(p, passing));
+            Assert.Equal(passing.Corrections, p.Counters.Corrections);
+            Assert.Equal(passing.Mismatches, p.Counters.Mismatches);
+        }
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(2)]
     public void ClimbingOntoATableAndSteppingOffIsPredicted(int latency)
     {
         var (w, p, me) = Prepare(latency, 7, 12);

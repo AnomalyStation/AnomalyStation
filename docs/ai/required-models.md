@@ -477,6 +477,14 @@ models.
   the node (`blank_blob` with `blob` and `blob_node_overlay`), the factory (`blob_factory`) and the resource blob (`blob_resource`).
   Lumpy organic growths about a person's height, each with the strain's tint on its flesh and its overlay's eye, pod or bulb untinted;
   the factory's pods open when it makes a spore (B5).
+- **The blobbernaut** (antagonists.md A20 b, `mob/living/basic/blob_minions/blobbernaut.dm`, `icons/mob/nonhuman-player/blob.dmi` states
+  `blobbernaut`, `blobbernaut_veins`, `blobbernaut_eyes`): a hulking, hunched mass of flesh about two metres tall and as wide as a
+  doorway, walking on short stubby limbs, with glowing yellow eyes and veins in the strain's complementary colour over a body in the
+  strain's colour (the independent one is pale with olive veins); it has a death state and a "produce" state of bursting out of the
+  factory. It walks inside the blob's jelly. Meanwhile the client draws tg's sprite.
+- **The blob spore** (antagonists.md A20 a, `mob/living/basic/blob_minions/blob_spore.dm`, `icons/mob/nonhuman-player/blob.dmi` state
+  `blobpod`, the independent one `blobpod_independent`): a fragile floating fungal pod about knee to waist high, tinted by the strain's
+  colour (the independent one keeps tg's orange), which drifts inside the blob's jelly. Meanwhile the client draws tg's sprite.
 
 ## Research
 

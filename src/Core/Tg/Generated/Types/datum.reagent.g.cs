@@ -65,9 +65,9 @@ public partial class datum_reagent_blob
     }
 }
 
-// tg: code/modules/antagonists/blob/blobstrains/blazing_oil.dm:30
-[DmPath("/datum/reagent/blob/blazing_oil"), DmGeneratedOnly, DmInert]
-public partial class datum_reagent_blob_blazing_oil : datum_reagent_blob
+// tg: code/modules/antagonists/blob/blobstrains/blazing_oil.dm:30 (the var block of a hand-written class)
+[DmPath("/datum/reagent/blob/blazing_oil")]
+public partial class datum_reagent_blob_blazing_oil
 {
     // tg: code/modules/antagonists/blob/blobstrains/blazing_oil.dm:30
     public datum_reagent_blob_blazing_oil()
@@ -78,9 +78,9 @@ public partial class datum_reagent_blob_blazing_oil : datum_reagent_blob
     }
 }
 
-// tg: code/modules/antagonists/blob/blobstrains/cryogenic_poison.dm:14
-[DmPath("/datum/reagent/blob/cryogenic_poison"), DmGeneratedOnly, DmInert]
-public partial class datum_reagent_blob_cryogenic_poison : datum_reagent_blob
+// tg: code/modules/antagonists/blob/blobstrains/cryogenic_poison.dm:14 (the var block of a hand-written class)
+[DmPath("/datum/reagent/blob/cryogenic_poison")]
+public partial class datum_reagent_blob_cryogenic_poison
 {
     // tg: code/modules/antagonists/blob/blobstrains/cryogenic_poison.dm:14
     public datum_reagent_blob_cryogenic_poison()
@@ -92,9 +92,9 @@ public partial class datum_reagent_blob_cryogenic_poison : datum_reagent_blob
     }
 }
 
-// tg: code/modules/antagonists/blob/blobstrains/distributed_neurons.dm:21
-[DmPath("/datum/reagent/blob/distributed_neurons"), DmGeneratedOnly, DmInert]
-public partial class datum_reagent_blob_distributed_neurons : datum_reagent_blob
+// tg: code/modules/antagonists/blob/blobstrains/distributed_neurons.dm:21 (the var block of a hand-written class)
+[DmPath("/datum/reagent/blob/distributed_neurons")]
+public partial class datum_reagent_blob_distributed_neurons
 {
     // tg: code/modules/antagonists/blob/blobstrains/distributed_neurons.dm:21
     public datum_reagent_blob_distributed_neurons()
@@ -105,9 +105,9 @@ public partial class datum_reagent_blob_distributed_neurons : datum_reagent_blob
     }
 }
 
-// tg: code/modules/antagonists/blob/blobstrains/electromagnetic_web.dm:22
-[DmPath("/datum/reagent/blob/electromagnetic_web"), DmGeneratedOnly, DmInert]
-public partial class datum_reagent_blob_electromagnetic_web : datum_reagent_blob
+// tg: code/modules/antagonists/blob/blobstrains/electromagnetic_web.dm:22 (the var block of a hand-written class)
+[DmPath("/datum/reagent/blob/electromagnetic_web")]
+public partial class datum_reagent_blob_electromagnetic_web
 {
     // tg: code/modules/antagonists/blob/blobstrains/electromagnetic_web.dm:22
     public datum_reagent_blob_electromagnetic_web()
@@ -118,9 +118,9 @@ public partial class datum_reagent_blob_electromagnetic_web : datum_reagent_blob
     }
 }
 
-// tg: code/modules/antagonists/blob/blobstrains/energized_jelly.dm:25
-[DmPath("/datum/reagent/blob/energized_jelly"), DmGeneratedOnly, DmInert]
-public partial class datum_reagent_blob_energized_jelly : datum_reagent_blob
+// tg: code/modules/antagonists/blob/blobstrains/energized_jelly.dm:25 (the var block of a hand-written class)
+[DmPath("/datum/reagent/blob/energized_jelly")]
+public partial class datum_reagent_blob_energized_jelly
 {
     // tg: code/modules/antagonists/blob/blobstrains/energized_jelly.dm:25
     public datum_reagent_blob_energized_jelly()
@@ -131,9 +131,9 @@ public partial class datum_reagent_blob_energized_jelly : datum_reagent_blob
     }
 }
 
-// tg: code/modules/antagonists/blob/blobstrains/explosive_lattice.dm:34
-[DmPath("/datum/reagent/blob/explosive_lattice"), DmGeneratedOnly, DmInert]
-public partial class datum_reagent_blob_explosive_lattice : datum_reagent_blob
+// tg: code/modules/antagonists/blob/blobstrains/explosive_lattice.dm:34 (the var block of a hand-written class)
+[DmPath("/datum/reagent/blob/explosive_lattice")]
+public partial class datum_reagent_blob_explosive_lattice
 {
     // tg: code/modules/antagonists/blob/blobstrains/explosive_lattice.dm:34
     public datum_reagent_blob_explosive_lattice()
@@ -157,9 +157,9 @@ public partial class datum_reagent_blob_networked_fibers
     }
 }
 
-// tg: code/modules/antagonists/blob/blobstrains/pressurized_slime.dm:38
-[DmPath("/datum/reagent/blob/pressurized_slime"), DmGeneratedOnly, DmInert]
-public partial class datum_reagent_blob_pressurized_slime : datum_reagent_blob
+// tg: code/modules/antagonists/blob/blobstrains/pressurized_slime.dm:38 (the var block of a hand-written class)
+[DmPath("/datum/reagent/blob/pressurized_slime")]
+public partial class datum_reagent_blob_pressurized_slime
 {
     // tg: code/modules/antagonists/blob/blobstrains/pressurized_slime.dm:38
     public datum_reagent_blob_pressurized_slime()
@@ -183,9 +183,9 @@ public partial class datum_reagent_blob_reactive_spines
     }
 }
 
-// tg: code/modules/antagonists/blob/blobstrains/regenerative_materia.dm:14
-[DmPath("/datum/reagent/blob/regenerative_materia"), DmGeneratedOnly, DmInert]
-public partial class datum_reagent_blob_regenerative_materia : datum_reagent_blob
+// tg: code/modules/antagonists/blob/blobstrains/regenerative_materia.dm:14 (the var block of a hand-written class)
+[DmPath("/datum/reagent/blob/regenerative_materia")]
+public partial class datum_reagent_blob_regenerative_materia
 {
     // tg: code/modules/antagonists/blob/blobstrains/regenerative_materia.dm:14
     public datum_reagent_blob_regenerative_materia()

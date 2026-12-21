@@ -169,7 +169,7 @@ public partial class mob_eye
     }
 }
 
-// tg: code/modules/antagonists/blob/overmind.dm:17 (the var block of a hand-written class)
+// tg: code/modules/antagonists/blob/overmind.dm:17 (the vars the hand-written class does not declare)
 [DmPath("/mob/eye/blob")]
 public partial class mob_eye_blob
 {
@@ -177,7 +177,6 @@ public partial class mob_eye_blob
     public float blob_points = 0; // tg: code/modules/antagonists/blob/overmind.dm:36
     public float max_blob_points = 100; // tg: code/modules/antagonists/blob/overmind.dm:37
     public float last_attack = 0; // tg: code/modules/antagonists/blob/overmind.dm:38
-    public datum_blobstrain_reagent blobstrain; // tg: code/modules/antagonists/blob/overmind.dm:39
     public DmList blob_mobs; // tg: code/modules/antagonists/blob/overmind.dm:40
     public DmList all_blobs; // tg: code/modules/antagonists/blob/overmind.dm:42
     public DmList resource_blobs; // tg: code/modules/antagonists/blob/overmind.dm:43
@@ -199,40 +198,12 @@ public partial class mob_eye_blob
     public float has_announced = 0; // tg: code/modules/antagonists/blob/overmind.dm:59
     public DmList strain_choices; // tg: code/modules/antagonists/blob/overmind.dm:62
     public float end_round_on_victory = 1; // tg: code/modules/antagonists/blob/overmind.dm:65
-
-    // tg: code/modules/antagonists/blob/overmind.dm:17
-    public mob_eye_blob()
-    {
-        name = "Blob Overmind";
-        real_name = "Blob Overmind";
-        desc = "The overmind. It controls the blob.";
-        icon = Dm.resource("icons/mob/eyemob.dmi");
-        icon_state = "marker";
-        mouse_opacity = 1;
-        move_on_shuttle = 1;
-        invisibility = 60;
-        layer = 5;
-        plane = -3;
-        see_invisible = 25;
-        pass_flags = 8;
-        lighting_cutoff_red = 0;
-        lighting_cutoff_green = 35;
-        lighting_cutoff_blue = 20;
-        hud_type = typeof(datum_hud_blob_overmind);
-    }
-
-    // tg: code/modules/antagonists/blob/overmind.dm:29
-    protected internal override void dm_init_vars()
-    {
-        base.dm_init_vars();
-        faction = Dm.list("Blob"); // tg: code/modules/antagonists/blob/overmind.dm:29
-        blob_mobs = Dm.list(); // tg: code/modules/antagonists/blob/overmind.dm:40
-        all_blobs = Dm.list(); // tg: code/modules/antagonists/blob/overmind.dm:42
-        resource_blobs = Dm.list(); // tg: code/modules/antagonists/blob/overmind.dm:43
-        factory_blobs = Dm.list(); // tg: code/modules/antagonists/blob/overmind.dm:44
-        node_blobs = Dm.list(); // tg: code/modules/antagonists/blob/overmind.dm:45
-        blobs_legit = Dm.list(); // tg: code/modules/antagonists/blob/overmind.dm:52
-    }
+    // GAP(types): blob_mobs = list() (code/modules/antagonists/blob/overmind.dm:40): to be initialized in the hand-written dm_init_vars of mob_eye_blob
+    // GAP(types): all_blobs = list() (code/modules/antagonists/blob/overmind.dm:42): to be initialized in the hand-written dm_init_vars of mob_eye_blob
+    // GAP(types): resource_blobs = list() (code/modules/antagonists/blob/overmind.dm:43): to be initialized in the hand-written dm_init_vars of mob_eye_blob
+    // GAP(types): factory_blobs = list() (code/modules/antagonists/blob/overmind.dm:44): to be initialized in the hand-written dm_init_vars of mob_eye_blob
+    // GAP(types): node_blobs = list() (code/modules/antagonists/blob/overmind.dm:45): to be initialized in the hand-written dm_init_vars of mob_eye_blob
+    // GAP(types): blobs_legit = list() (code/modules/antagonists/blob/overmind.dm:52): to be initialized in the hand-written dm_init_vars of mob_eye_blob
 }
 
 // tg: code/modules/mob/eye/camera/camera.dm:6 (the var block of a hand-written class)

@@ -223,7 +223,7 @@ public static partial class LocomotionSeam
             c.Slowdown = Dm.num(mob.cached_multiplicative_slowdown);
             (short driftX, short driftY) = weightless ? DriftOf(mob) : ((short)0, (short)0);
             var parameters = Carried(new MotionParams(MotionMath.TilesPerTickFor(c.Slowdown, c.Scaled(seam.SpeedScale)), MotionMath.DefaultRadius, canMove, MoveDelayTicks(c.Slowdown), IsNoClip(mob), driftX, driftY, HAS_TRAIT(mob, TRAIT_ON_CLIMBABLE),
-                Feel: seam.Feel, Belt: BeltsAround(c), PassesFlaps: PassesFlaps(mob)), c);
+                Feel: seam.Feel, Belt: BeltsAround(c), PassesFlaps: PassesFlaps(mob), PassesBlob: PassesBlob(mob)), c);
             if (ride != null)
                 parameters = RideParams(ride, mob, parameters, canMove, seam.SpeedScale);
 
@@ -971,7 +971,7 @@ public static partial class LocomotionSeam
             canMove ? (short)0 : DriftBlockTicks(c.Mob),
             canMove && c.OnGrid && driftX == 0 && driftY == 0 && UsesZeroG(c.Mob) && !IsNoClip(c.Mob) && PushDrifts(c.Mob)
                 ? (short)Math.Clamp(MotionMath.Quantize(MotionMath.TickDeciseconds / InertiaDelayFromRest(c.Mob)), 0, short.MaxValue) : (short)0,
-            Seam.Of(World.Current).Feel, BeltsAround(c), PassesFlaps: PassesFlaps(c.Mob),
+            Seam.Of(World.Current).Feel, BeltsAround(c), PassesFlaps: PassesFlaps(c.Mob), PassesBlob: PassesBlob(c.Mob),
             HaltsAtHandhold: (driftX != 0 || driftY != 0) && HaltsAtHandhold(c.Mob),
             SteersByHandhold: c.OnGrid && UsesZeroG(c.Mob) && !IsNoClip(c.Mob) && !SteersWithoutBackup(c.Mob) && !HAS_TRAIT(c.Mob, TRAIT_NOGRAV_ALWAYS_DRIFT),
             Pulling: c.Mob.pulling?.dm_id ?? 0, TurnSeq: c.TurnSeq, TurnYaw: c.TurnYaw), c);

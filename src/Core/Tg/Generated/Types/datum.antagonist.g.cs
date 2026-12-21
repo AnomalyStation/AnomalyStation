@@ -247,9 +247,9 @@ public partial class datum_antagonist_blob
     }
 }
 
-// tg: code/modules/antagonists/blob/blob_antag.dm:157
-[DmPath("/datum/antagonist/blob/infection"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_blob_infection : datum_antagonist_blob
+// tg: code/modules/antagonists/blob/blob_antag.dm:157 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/blob/infection")]
+public partial class datum_antagonist_blob_infection
 {
     // tg: code/modules/antagonists/blob/blob_antag.dm:157
     public datum_antagonist_blob_infection()
@@ -260,9 +260,9 @@ public partial class datum_antagonist_blob_infection : datum_antagonist_blob
     }
 }
 
-// tg: code/modules/antagonists/blob/blob_minion.dm:2
-[DmPath("/datum/antagonist/blob_minion"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_blob_minion : datum_antagonist
+// tg: code/modules/antagonists/blob/blob_minion.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/blob_minion")]
+public partial class datum_antagonist_blob_minion
 {
     public datum_weakref overmind; // tg: code/modules/antagonists/blob/blob_minion.dm:8
 

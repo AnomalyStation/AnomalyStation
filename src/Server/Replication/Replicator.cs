@@ -119,7 +119,7 @@ public sealed partial class Replicator : IReplicator
 
     // Version 3: the flags byte, the base-light index and the turf type of every tile as the clients have them, with the
     // append-only base-light and turf type tables (a Delta extends them; a join sends them whole).
-    private byte[] _cellFlags;
+    private ushort[] _cellFlags;
     private ushort[] _cellBase;
     private int[] _cellTurfType;
     private readonly List<BaseLight> _baseLights = new();
@@ -1555,7 +1555,7 @@ public sealed partial class Replicator : IReplicator
         _cellSolid = new byte[(cells + 7) / 8];
         _cellAppearance = new uint[cells];
         _cellMarked = new bool[cells];
-        _cellFlags = new byte[cells];
+        _cellFlags = new ushort[cells];
         _cellBase = new ushort[cells];
         _cellTurfType = new int[cells];
         _cellGas = new GasLevel[cells][];
@@ -1632,15 +1632,16 @@ public sealed partial class Replicator : IReplicator
         _turfTypesBefore = _turfTypePaths.Count;
     }
 
-    // The flags byte of a tile (CellFlags): the faces LocomotionSeam gives the controller, tg's opacity, starlight, the climb-walkable bit (version 37).
-    private byte FlagsOf(int x, int y, int z)
+    // The flags of a tile (CellFlags): the faces LocomotionSeam gives the controller, tg's opacity, starlight, the climb-walkable bit (version 37), the blob bit (version 124).
+    private ushort FlagsOf(int x, int y, int z)
     {
         int flags = (int)_locomotion.FacesOf(_world, x, y, z) & CellFlags.Faces;
         if (_locomotion.IsClimbWalkable(_world, x, y, z)) flags |= CellFlags.ClimbWalkable;
         if (_locomotion.IsFlaps(_world, x, y, z)) flags |= CellFlags.Flaps; // version 73 (DV360)
+        if (_locomotion.IsBlob(_world, x, y, z)) flags |= CellFlags.Blob; // version 124
         if (CellState.IsOpaque(_world, x, y, z)) flags |= CellFlags.Opaque;
         if (CellState.IsStarlit(_world, x, y, z)) flags |= CellFlags.Starlight;
-        return (byte)flags;
+        return (ushort)flags;
     }
 
     // Version 5: the gas a tile shows (CellState.GasOf: tg's gas overlays of the turf), null for none.
@@ -1806,7 +1807,7 @@ public sealed partial class Replicator : IReplicator
                 changes++;
             }
 
-            byte flags = FlagsOf(x, y, z);
+            ushort flags = FlagsOf(x, y, z);
             if (flags != _cellFlags[i])
             {
                 bool opacity = ((flags ^ _cellFlags[i]) & CellFlags.Opaque) != 0;

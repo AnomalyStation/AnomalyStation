@@ -464,7 +464,7 @@ player's brain keeps their mind in tg's brain mob: `transfer_identity` whole, th
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
 | `code/datums/mind/_mind.dm:220` | `transfer_to`: `client.init_verbs()`, the character's verbs (`Dm.Deferred`) | a mind with a client moved | M9 (verbs) | `datums/mind/_mind.cs` |
-| `code/modules/mob/living/brain/brain.dm:55`, `:94`, `:104` | the brain mob's `blob_act`, its mouse pointer in a mech and its policy keywords (not declared; its suicide procs are translated) | blobs, mechs, the policy config | M10+ | (not declared) |
+| `code/modules/mob/living/brain/brain.dm:94`, `:104` | the brain mob's mouse pointer in a mech and its policy keywords (not declared; its suicide procs and its `blob_act` are translated) | mechs, the policy config | M10+ | (not declared) |
 
 ## 23. Plumbing left out by the fluid ducts (2026-10-17)
 
@@ -1781,7 +1781,7 @@ these admin tools are tgui's prompts; the tools offer no inert antagonist or obj
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/mob/living/living.dm:1489`, `:1603` | `wabbajack`'s random animal: six of tg's results are inert types (`/mob/living/basic/blob_minion/blobbernaut`, `blood_worm/hatchling/polymorph`, `living_limb_flesh`, `morph`, `seedling`, `seedling/meanie`; the flesh spider and the giant spiders are live since A22), so the new body appears but its `Initialize` (AI controller, abilities, elements) never runs | the staff of chaos, the Wabbajack, `curse_of_polymorph` and `cursed_spring` picking the animal class | each mob's own package | `modules/mob/living/living.wabbajack.cs` |
+| `code/modules/mob/living/living.dm:1489`, `:1603` | `wabbajack`'s random animal: five of tg's results are inert types (`blood_worm/hatchling/polymorph`, `living_limb_flesh`, `morph`, `seedling`, `seedling/meanie`; the flesh spider and the giant spiders are live since A22), so the new body appears but its `Initialize` (AI controller, abilities, elements) never runs | the staff of chaos, the Wabbajack, `curse_of_polymorph` and `cursed_spring` picking the animal class | each mob's own package | `modules/mob/living/living.wabbajack.cs` |
 
 ## 135. The traitor's weapons and explosives (syndicate G2, D316)
 
@@ -1839,7 +1839,7 @@ not yet ported stay inert and weigh 0 (never picked, neither queued nor executed
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, blood cult, nuclear and clown operatives (N1, N3), revolution, spies; pirates (live since A23), xenomorphs, space dragon, abductors (live since A19), space ninja, revenant (live since A15), spiders (live since A22), space changelings (K1), voidwalker (live since A25), fugitives (live since A26), morph, blob infection (blob plan B7); the latejoin changeling (K1) and revolution; the midround wizard (`dynamic_ruleset_midround.dm:288`, the wizard sweep, section 311) | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
+| `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, blood cult, nuclear and clown operatives (N1, N3), revolution, spies; pirates (live since A23), xenomorphs, space dragon, abductors (live since A19), space ninja, revenant (live since A15), spiders (live since A22), space changelings (K1), voidwalker (live since A25), fugitives (live since A26), morph; the latejoin changeling (K1) and revolution; the midround wizard (`dynamic_ruleset_midround.dm:288`, the wizard sweep, section 311) | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
 | `communications.dm:83` | the round-start report's logo picture (the asset transport, DV44; the station goals came with gaps R1, the station traits' lines with gaps R2) | the round-start command report | DV44 | `datums/communications.cs` |
 | `universal_icon.dm:443-452`, `:466-479` | `get_flat_uni_icon`'s runtime icon files and the state's dir count (the server reads no .dmi, D104: the recipe names no dir, so the client draws the picture's own dir; `icon_exists` reads the generated state table since silicons SI4) | an antagonist's picture | not ported (D104) | `universal_icon.cs` |
 | `antags.dm:146` | the spritesheet's pictures are made the first time a menu asks (tg makes them at the assets' early init; a shortcut, so the dummies do not shift every round's world ids) | the Antagonists page | DV44 | `middleware/antags.cs` |
@@ -3907,7 +3907,6 @@ spells "violently !". Left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `minebots/minebot_upgrades.dm:40` | the minebot's sentience potion (its `after_success`: the AI upgrade's health, damage and gun cooldown); the minebot itself (`/mob/living/basic/mining_drone`) and its upgrades are still inert | a mining sentience potion on a minebot | the minebots (Lavaland's gear, LV1-5, D353) | (generated) |
-| `cell_lines/common.dm` blob spore, blobbernaut | the independent blob spore and blobbernaut a cell line grows are inert | a grown blob cell line | the blob (antagonists, D333) | (generated) |
 | the 3D models | the extracts, potions, petri dish, swab, biopsy tool, vatbeast and the suction tube keep tg's sprites until their models (required-models.md) | always | the models | `godot/assets/models/models.json` |
 ## 244. The chapel (gaps CH1, D339)
 Translated whole: `modules/religion/` (`religion_sects.dm` with its nine sects, `rites.dm`, `religion_structures.dm` (the altar,
@@ -4418,16 +4417,16 @@ cooking (`food_and_drinks/machinery/`), the anomaly cores' signalers (`research/
 
 ## 282. The blob left for later (the blob B1, docs/ai/specs/blob.md)
 
-The blob B1 made the blob's structures, its five live strains (DV926), the overmind's server half, the antagonist datum and the
+The blob B1 made the blob's structures, its first five strains (the others came with section 402), the overmind's server half, the antagonist datum and the
 `blob_act` sweep live: the blob core's point of interest, the chemical spray's, decals', walls', floors', rocks' and the other
 `blob_act` overrides, a turret's blob branch, a blob's `zap_act`, the field generator's `blob_act` and the Tombstone's blob unlock
 left the rows above. The blob B3 made the overmind's player half live: its eye, clicks, HUD, telepathy, info window and the "Blob"
-ruleset (it left the inert rulesets' row). The blob's minions are rows of `docs/ai/specs/live-partial.txt` ("The blob B1"). Left:
+ruleset (it left the inert rulesets' row). The blob's minions are rows of `docs/ai/specs/live-partial.txt` ("The blob B1"). The blob's
+finish (A20 d) made the "Blob Infection" ruleset, the infected host's Pop action and the infection's preview live, and closed this section's
+Pop row. Left:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/antagonists/blob/structures/factory.dm:50` | `Be_Pulsed`'s spore: a pulsed factory makes no spore (`Dm.Deferred`; the spores, their AI and the `blob_minion` component) | a factory in a core's or node's pulse range | the blob B5 | `modules/antagonists/blob/structures/factory.cs` |
-| `code/modules/antagonists/blob/blob_antag.dm:83` | `apply_innate_effects`' Pop action of an infected host (`Dm.NotTranslated`; the overmind's own branch is translated) | the "Blob Infection" ruleset, inert (DV346) | the blob B7 | `modules/antagonists/blob/blob_antag.cs` |
 | `code/modules/antagonists/blob/overmind.dm:260` | the victory's area recolour: `victory_sequence` gives each station area the blob's colour, icon and layer on the server, but areas have no appearance on the wire, so the client does not draw it (blob.md Q8, a gap row as D142 allows) | a blob's victory | an area appearance on the wire (a protocol change) | `modules/antagonists/blob/overmind.cs` |
 
 ## 283. The admin tools left by the player panel and the people verbs (D362 AD3, D370)
@@ -5344,6 +5343,24 @@ window, the recall implant, the abductor posters, the guide's `click_alt`, the a
 alien floor's random look (which the first import dropped). The alien shrink bolt, the alien airlock and its assembly, the abductor walls,
 floors, beds, closets and tables and the dimensional anomaly's alien theme were already live var blocks over live bases; tests pin them.
 Every abductor surgery variant is live, so the scientist's table offers all of tg's. Closed: nothing is left.
+
+## 402. The blob's minions and the rest of its finish (antagonists.md A20)
+
+Part a made the blob's tiles passable for its creatures in the client's prediction (MapGrid's blob bit and the own `PassesBlob`, protocol
+version 124) and the factory's spores live: the overmind's `create_spore`, the factory's pulse making a spore every 8 s up to 3 and its
+spores' bookkeeping (it closed section 282's `Be_Pulsed` row and the `create_spore` and `register_mob` rows of `live-partial.txt`). The
+spore mob, its behaviour tree, the `blob_minion` component with its death cloud, zombification and the zombies were live already through
+the wizard's blobies. Part b made the blobbernaut live: the overmind's `create_blobbernaut` with its ghost poll (`pick_blobbernaut_candidate`,
+`on_poll_concluded`), the factory's `assign_blobbernaut`, the blobbernaut mob with its strain-coloured veins and eyes, its overmind-health
+HUD and its starvation away from the blob or without its factory, the `blob_minion` antagonist with its objective, and tests of the minions'
+telepathy, of a factory spore raising a dead crewman as a controlled zombie that the factory tracks, and of the rally. Closed: nothing is
+left of this section's three rows. Part c made the other nine strains live with their reagents (blazing oil, cryogenic poison,
+electromagnetic web, energized jelly, explosive lattice, pressurized slime, regenerative materia, distributed neurons, the debris
+devourer: every proc of their `blobstrains/*.dm` files) and `valid_blobstrains` whole, which retired the temporary deviation; the
+multiplex strain (admin only, never in the list) stays inert. Part d made the blob's finish whole: the "Blob Infection" midround ruleset
+(a living crewman becomes a host), the Pop action (the core where he stands, his body gibbed, tg's six-minute timer that pops him at a
+random blobstart when the spot is invalid), the infection's preview picture, the independent spore a cytology cell line grows (a ghost
+may take it) and the brain mob's `blob_act`. Left of the blob: only section 282's area recolour row.
 
 ## 408. The fugitives and their hunters (antagonists.md A26)
 The package translated `antagonists/fugitive/` whole: the fugitive (its five backstories' greetings, its team's round end report, its

@@ -29,7 +29,7 @@ public class CodecV3Tests
         byte[] bytes = Codec.Encode(grid);
         Assert.True(Codec.TryDecode(bytes, out MapGrid back, out ProtocolError error), error.ToString());
         Msg.AssertEqual(grid, back);
-        byte[] flags = back.ExpandFlags();
+        ushort[] flags = back.ExpandFlags();
         Assert.Equal(CellFlags.FaceNorth | CellFlags.FaceWest, flags[197]);
         Assert.Equal(CellFlags.Opaque, flags[198]);
         Assert.Equal(CellFlags.Starlight, flags[199]);
@@ -53,7 +53,7 @@ public class CodecV3Tests
     public void AMapGridRefusesWhatTheDocumentationForbids()
     {
         MapGrid g = Grid(4, 4);
-        g.FlagRuns[^1] = new TurfRun(1, 256); // past the flags byte (version 73's Flaps took its last bit, 128)
+        g.FlagRuns[^1] = new TurfRun(1, CellFlags.All + 1); // past the defined bits (version 124: Blob, 256)
         Assert.Throws<ProtocolException>(() => Codec.Encode(g));
         g = Grid(4, 4);
         g.FlagRuns.RemoveAt(g.FlagRuns.Count - 1); // the runs must cover every cell

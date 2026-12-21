@@ -635,9 +635,9 @@ public partial class datum_objective_blob_takeover : datum_objective
     }
 }
 
-// tg: code/modules/antagonists/blob/blob_minion.dm:22
-[DmPath("/datum/objective/blob_minion"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_blob_minion : datum_objective
+// tg: code/modules/antagonists/blob/blob_minion.dm:22 (the var block of a hand-written class)
+[DmPath("/datum/objective/blob_minion")]
+public partial class datum_objective_blob_minion
 {
     public datum_weakref overmind; // tg: code/modules/antagonists/blob/blob_minion.dm:24
 

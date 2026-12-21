@@ -209,7 +209,7 @@ not-translated s16		`code/controllers/subsystem/points_of_interest.dm` callers	B
 not-translated s16		`code/modules/mob/dead/observer/observer.dm:497-512`, `:667-676`	C	DV390: the view range verbs (no client view size); the ghost-see, darkness and manifest verbs and _pointed translated by LO1	ghost toggles		observer.dm:497-536,:753; modules/mob/dead/observer/observer.cs	
 not-translated s16		`code/modules/mob/dead/dead.dm:24`, `:36-77`	C	cross-server Server Hop: one server, no cross-server config (rules 13)				
 not-translated s20		`code/modules/client/client_procs.dm:37-160`	C	tg /client/Topic replaced by ClientSeam.Topic (rules 13, D154, DV59)				
-not-translated s22		`code/modules/mob/living/brain/brain.dm:55`, `:94`, `:104`	B	4: blob plan B7 (the brain's blob_act); the mouse pointer in a mech is the 2D client's cursor and the policy keywords the server's policy config (2: admin); the suicide procs are translated (LO9)	brain mob suicide		brain.dm:43-50,:55; modules/mob/living/brain/brain.cs	
+not-translated s22		`code/modules/mob/living/brain/brain.dm:94`, `:104`	B	4: the mouse pointer in a mech is the 2D client's cursor and the policy keywords the server's policy config (2: admin); the suicide procs are translated (LO9)	brain mob suicide		brain.dm:43-50; modules/mob/living/brain/brain.cs	
 not-translated s23		`code/modules/plumbing/ducts.dm:21`	C	mapping-test overlap log under PERFORM_ALL_TESTS (logs; never in production)				
 not-translated s24		(client)	C	plane master filters: the 3D client draws no planes (D24, rules 13)				
 not-translated s24		(client)	C	3D client: batched map decals keep one picture; no ported caller animates one				
@@ -291,7 +291,7 @@ not-translated s118		`OperatingComputer.tsx` (the operations' search)	C			tgui-c
 not-translated s117		`paperwork.dm:65`	SITE	paperwork.dm:65 site (chameleon stamp)				
 not-translated s117		`paper.dm:516`, `stamps.dm:22`	C	DV44, DV300: stamp and logo tgui assets				
 not-translated s135		syndicatebomb.dm:687, :710	C	tg's runtime bug (typepath read) kept out on purpose				
-not-translated s132		dynamic_ruleset_roundstart.dm, dynamic_ruleset_midround.dm, dynamic_ruleset_late	B	4: antags (cult, ninja, spies, nations...; the spiders came with A22, the pirates with A23); the blob infection with blob plan B7 (the wizard's and the blob's rulesets are live)				
+not-translated s132		dynamic_ruleset_roundstart.dm, dynamic_ruleset_midround.dm, dynamic_ruleset_late	B	4: antags (cult, ninja, spies, nations...; the spiders came with A22, the pirates with A23); (the wizard's and the blob's rulesets, the blob infection included, are live)				
 not-translated s132		universal_icon.dm:443-452, :466-479	C	D104: the server reads no .dmi				
 not-translated s132		antags.dm:146	C	DV44: lazy spritesheet, a deliberate shortcut				
 not-translated s139		polling.dm:98	SITE					
@@ -395,7 +395,6 @@ not-translated s237		create_legion_turrets.dm:81	C	DV623: deliberate fix of a tg
 not-translated s237		mining_loot/megafauna/the_thing.dm:129, :165	C	DV624: deliberate deviation				
 not-translated s237		the megafauna's 3D models	C	models: required-models.md (megafauna)				
 not-translated s242		minebots/minebot_upgrades.dm:40	B	LV1-5 (D353): the minebot (/mob/living/basic/mining_drone) and its upgrades are still inert; the AI upgrade's after_success comes with them	minebot sentience		minebots/minebot_upgrades.dm:40; (generated)	
-not-translated s242		cell_lines/common.dm blob spore, blobbernaut	B	4: blob plan B7 (the independent spore), B5 (the blobbernaut)				
 not-translated s242		the 3D models	C	models: required-models.md (xenobiology)				
 not-translated s244		psyker.dm:403	SITE					
 not-translated s244		the chapel's 3D models	C	models: required-models.md (chapel)				
@@ -430,7 +429,6 @@ PORT-CHECKLIST/types		/obj/vehicle/sealed/car/clowncar	B	4: antag: the clown car
 PORT-CHECKLIST/types		/obj/vehicle/sealed/car (base, speedwagon)	B	4: the cars come with the clown car (admin speedwagon)				
 PORT-CHECKLIST/types		/obj/item/reagent_containers/cup/phylactery (eldritch flask)	B	4: antag: heretic				
 PORT-CHECKLIST/types		/obj/item/food/grown/flower/poppy/blessed	B	4: antag: heretic				
-Dm.Deferred		code/modules/antagonists/blob/structures/factory.dm:50	B	4: blob plan B5 (spores, zombies, blobbernauts)		new since the plan: Be_Pulsed: the factory's spore (the blob's minions, B5)	src/Core/Tg/modules/antagonists/blob/structures/factory.cs:58	
 Dm.Deferred		code/modules/cargo/centcom_podlauncher.dm:358	C	a seam or BYOND-only (rules 13): pod sounds: the sound file an admin uploads for the pod's falling, landing, opening and le		new since the plan: pod sounds: the sound file an admin uploads for the pod's falling, landing, opening and leaving sounds	src/Core/Tg/modules/cargo/centcom_podlauncher.cs:646	
 Dm.Deferred		code/modules/buildmode/submodes/mapgen.dm:16	C	a seam or BYOND-only (rules 13): mapgen: the map generators of mapGenerators/ are not translated (left out of the list)		new since the plan: mapgen: the map generators of mapGenerators/ are not translated (left out of the list)	src/Core/Tg/modules/buildmode/submodes/mapgen.cs:35	
 Dm.Deferred		code/modules/admin/view_variables/filterrific.dm:92	C	a seam or BYOND-only (rules 13): modify_icon_value: BYOND's file prompt for an icon		new since the plan: modify_icon_value: BYOND's file prompt for an icon	src/Core/Tg/modules/admin/view_variables/filterrific.cs:258	
@@ -462,17 +460,9 @@ Dm.Deferred		code/controllers/subsystem/lag_switch.dm:117	C	a seam or BYOND-only
 Dm.Deferred		code/controllers/admin.dm:51	C	a seam or BYOND-only (rules 13): Restart Controller: the Master's Recover (a new Master takes over the old one's subsystems		new since the plan: Restart Controller: the Master's Recover (a new Master takes over the old one's subsystems) is not translated	src/Core/Tg/controllers/admin.cs:31	
 Dm.Deferred		code/datums/outfit.dm:466	C	a seam or BYOND-only (rules 13): save_to_file: the outfit's json is made, the file download to the admin's client (ftp) is 		new since the plan: save_to_file: the outfit's json is made, the file download to the admin's client (ftp) is not translated	src/Core/Tg/datums/outfit.cs:607	
 Dm.Deferred		code/datums/ai/basic_mobs/admin_ai_templates.dm:140	C	a seam or BYOND-only (rules 13): Hostile Ranged: the firing sound is picked from an uploaded sound file (input() as null|so		new since the plan: Hostile Ranged: the firing sound is picked from an uploaded sound file (input() as null|sound); the projectile keeps its	src/Core/Tg/datums/ai/basic_mobs/admin_ai_templates.cs:207	
-live-partial		/mob/eye/blob create_spore	B	4: blob plan B5 (spores, zombies, blobbernauts)		new since the plan: B5 deferred the blob spores (the blob's minions)	src/Core/Tg/Generated/LivePartial	
-live-partial		/mob/eye/blob create_blobbernaut	B	4: blob plan B5 (spores, zombies, blobbernauts)		new since the plan: B5 not_translated the blobbernaut (the blob's minions)	src/Core/Tg/Generated/LivePartial	
-live-partial		/mob/eye/blob pick_blobbernaut_candidate	B	4: blob plan B5 (spores, zombies, blobbernauts)		new since the plan: B5 not_translated the blobbernaut (the blob's minions)	src/Core/Tg/Generated/LivePartial	
-live-partial		/mob/eye/blob on_poll_concluded	B	4: blob plan B5 (spores, zombies, blobbernauts)		new since the plan: B5 not_translated the blobbernaut (the blob's minions)	src/Core/Tg/Generated/LivePartial	
-live-partial		/obj/structure/blob/special/factory register_mob	B	4: blob plan B5 (spores, zombies, blobbernauts)		new since the plan: B5 not_translated the factory's spores and zombies (the blob's minions)	src/Core/Tg/Generated/LivePartial	
-live-partial		/obj/structure/blob/special/factory assign_blobbernaut	B	4: blob plan B5 (spores, zombies, blobbernauts)		new since the plan: B5 not_translated the factory's blobbernaut (the blob's minions)	src/Core/Tg/Generated/LivePartial	
 not-translated s277		`heretic/items/unfathomable_curio.	B	4: antag: heretic		new since the plan: the heretic's curio belt (the void cloak's pockets are live)	(generated, inert)	
 not-translated s280		`code/modules/mob/living/living.dm:2431`, `:2438`, `:2455`, `:2472`, `:2498`, `:	C	a seam, BYOND-only or never: C: DV882 (the first-person camera's pitch looks at the levels the client draws)		new since the plan: looking up and down: `can_look_up`, `end_look`, `look_up`, `get_looking_turf`, `look_down` and the Look Up and Look Down	`modules/mob/living/living.cs`	
 not-translated s280		`code/modules/mob/living/carbon/life.dm:145`, `:401`	C	a seam, BYOND-only or never: C: never		new since the plan: the carbon `check_breath` and its `handle_suffocation`: dead code in tg (every carbon is a human or an alien, and both o	`modules/mob/living/carbon/life.cs`	
-not-translated s282		`code/modules/antagonists/blob/structures/factory.dm:50`	SITE	the register row of a current Dm.Deferred site		new since the plan: `Be_Pulsed`'s spore: a pulsed factory makes no spore (`Dm.Deferred`; the spores, their AI and the `blob_minion` componen	`modules/antagonists/blob/structures/factory.cs`	
-not-translated s282		`code/modules/antagonists/blob/blob_antag.dm:83`	B	4: blob plan B7 (blob infection and the rest)		new since the plan: `apply_innate_effects`' Pop action of an infected host (`Dm.NotTranslated`; the overmind's own branch is translated)	`modules/antagonists/blob/blob_antag.cs`	
 not-translated s282		`code/modules/antagonists/blob/overmind.dm:260`	B	4: blob: an area appearance on the wire (left out by the blob's port as a gap row, blob.md Q8)		new since the plan: the victory's area recolour: `victory_sequence` gives each station area the blob's colour, icon and layer on the server,	`modules/antagonists/blob/overmind.cs`	
 not-translated s283		`code/modules/admin/topic.dm:1142`	C	a seam, BYOND-only or never: never (outside services, D61)		new since the plan: `centcomlookup`: the CentCom ban database over outside HTTP	`modules/admin/topic.cs`	
 Dm.Deferred		code/modules/interview/interview.dm:156	C	a seam, BYOND-only or never: never (outside services, D61)		new since the plan: ui_data: check_centcom_permabans, the CentCom ban database request (no outside HTTP)	src/Core/Tg/modules/interview/interview.cs:228	

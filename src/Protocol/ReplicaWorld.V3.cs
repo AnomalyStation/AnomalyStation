@@ -11,7 +11,7 @@ public sealed partial class ReplicaWorld
 {
     // ---- the cells (MapGrid version 3 and the Delta's cell changes) ----
 
-    private byte[] _flags;
+    private ushort[] _flags;
     private ushort[] _baseLightCells;
     private int[] _turfTypeCells;
     private readonly List<BaseLight> _baseLights = new();
@@ -22,7 +22,7 @@ public sealed partial class ReplicaWorld
     private bool InMap(int x, int y, int z) => _map != null && x >= 1 && y >= 1 && z >= 1 && x <= _map.Width && y <= _map.Height && z <= _map.Levels;
 
     /// <summary>The cell's flags byte (<see cref="CellFlags"/>: MapGrid's runs, then <see cref="Delta.CellFlagsChanged"/>); outside the map: 0.</summary>
-    public byte CellFlagsAt(int x, int y, int z) => InMap(x, y, z) && _flags != null ? _flags[CellIndex(x, y, z)] : (byte)0;
+    public ushort CellFlagsAt(int x, int y, int z) => InMap(x, y, z) && _flags != null ? _flags[CellIndex(x, y, z)] : (ushort)0;
 
     /// <summary>The cell's blocked faces (<see cref="CellFlags.FacesOf"/> of <see cref="CellFlagsAt"/>): what <see cref="CollisionView"/>'s <c>EdgesOf</c> returns from version 3 on.</summary>
     public TileEdges FacesOf(int x, int y, int z) => CellFlags.FacesOf(CellFlagsAt(x, y, z));
@@ -32,6 +32,9 @@ public sealed partial class ReplicaWorld
 
     /// <summary>Version 73 (DV360): whether tg's plastic flaps that refuse a standing mob stand on the cell (<see cref="CellFlags.Flaps"/>); outside the map: false.</summary>
     public bool IsFlaps(int x, int y, int z) => (CellFlagsAt(x, y, z) & CellFlags.Flaps) != 0;
+
+    /// <summary>Version 124: whether the cell is solid only through tg's blob tiles (<see cref="CellFlags.Blob"/>); outside the map: false.</summary>
+    public bool IsBlob(int x, int y, int z) => (CellFlagsAt(x, y, z) & CellFlags.Blob) != 0;
 
     /// <summary>Whether the cell blocks light (<see cref="CellFlags.Opaque"/>); outside the map: true.</summary>
     public bool IsOpaque(int x, int y, int z) => !InMap(x, y, z) || (CellFlagsAt(x, y, z) & CellFlags.Opaque) != 0;
@@ -63,7 +66,7 @@ public sealed partial class ReplicaWorld
         int cells = grid.CellCount;
         try
         {
-            _flags = grid.FlagRuns.Count == 0 ? new byte[cells] : grid.ExpandFlags();
+            _flags = grid.FlagRuns.Count == 0 ? new ushort[cells] : grid.ExpandFlags();
             _baseLightCells = grid.BaseLightRuns.Count == 0 ? new ushort[cells] : grid.ExpandBaseLights();
         }
         catch (InvalidOperationException e)
@@ -71,7 +74,7 @@ public sealed partial class ReplicaWorld
             throw Bad(e.Message);
         }
 
-        foreach (byte f in _flags)
+        foreach (ushort f in _flags)
             if ((f & ~CellFlags.All) != 0)
                 throw Bad("a map cell flags byte sets bits that are not defined");
         if (grid.BaseLights.Count > Limits.MaxBaseLightEntries)

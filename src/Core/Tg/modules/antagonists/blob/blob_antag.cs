@@ -9,10 +9,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: the blob antagonist (its report with the overmind's largest size, greeting, objective, preview picture, info window
-// data, antag panel status) and who a blob can attack (/atom, /mob/living and the phased mob's can_blob_attack). Left for the blob
-// infection: the Pop action (/datum/action/innate/blobpop, :91-146), the infected host's branch of apply_innate_effects and the
-// infection's preview (/datum/antagonist/blob/infection, :156-174), which stay inert. The var blocks are generated (D111).
+// The whole file: the blob antagonist (its report with the overmind's largest size, greeting, objective, preview picture, info window
+// data, antag panel status), the infected host's Pop action and the infection's antagonist with its preview, and who a blob can attack
+// (/atom, /mob/living and the phased mob's can_blob_attack). The var blocks are generated.
 
 // tg: code/modules/antagonists/blob/blob_antag.dm:1
 public partial class datum_antagonist_blob : datum_antagonist
@@ -82,7 +81,7 @@ public partial class datum_antagonist_blob : datum_antagonist
         if (!isovermind(user))
             return data;
         mob_eye_blob blob = user as mob_eye_blob;
-        datum_blobstrain_reagent blobstrain = blob.blobstrain;
+        datum_blobstrain blobstrain = blob.blobstrain;
 
         if (blobstrain == null)
             return data;
@@ -108,9 +107,117 @@ public partial class datum_antagonist_blob : datum_antagonist
     {
         if (isovermind(owner.current) || Dm.truthy(has_already_popped))
             return FALSE;
-        // tg: :83-85  if(!pop_action) pop_action = new; pop_action.Grant(owner.current)
-        Dm.NotTranslated("code/modules/antagonists/blob/blob_antag.dm:83", "apply_innate_effects: the infected host's Pop action (the blob infection)");
+        if (pop_action == null)
+            pop_action = Dm.@new<datum_action_innate_blobpop>();
+        await pop_action.Grant(owner.current);
         return null;
+    }
+}
+
+// tg: code/modules/antagonists/blob/blob_antag.dm:92
+/// Non-overminds get this on blob antag assignment
+public partial class datum_action_innate_blobpop : datum_action_innate
+{
+    // tg: code/modules/antagonists/blob/blob_antag.dm:101
+    public override async DmTask<object> Grant(mob grant_to = null, params object[] __extra)
+    {
+        object result = await base.Grant(grant_to, __extra);
+        if (owner != null)
+        {
+            _addtimer(Dm.@new<datum_callback>(this, nameof(Activate), TRUE), autoplace_time, TIMER_UNIQUE | TIMER_OVERRIDE, file: "code/modules/antagonists/blob/blob_antag.dm", line: 104);
+            to_chat(owner, span_bolddanger(I18n.T("You will automatically pop and place your blob core in [].", DisplayTimeText(autoplace_time))));
+        }
+        return result;
+    }
+
+    /// Activate with its timer_activated argument: the callback of Grant's timer passes TRUE (a call by name takes the overload with the most parameters)
+    // tg: code/modules/antagonists/blob/blob_antag.dm:108
+    public virtual async DmTask<object> Activate(object timer_activated)
+    {
+        return await pop(Dm.truthy(timer_activated) ? TRUE : FALSE);
+    }
+
+    // tg: code/modules/antagonists/blob/blob_antag.dm:108
+    public override async DmTask<object> Activate()
+    {
+        return await pop(FALSE);
+    }
+
+    // tg: code/modules/antagonists/blob/blob_antag.dm:108  (Activate's timer_activated argument)
+    public virtual async DmTask<object> pop(float timer_activated)
+    {
+        mob_living old_body = owner as mob_living;
+        if (owner == null)
+            return null;
+
+        datum_antagonist_blob blobtag = owner.mind.has_antag_datum(typeof(datum_antagonist_blob)) as datum_antagonist_blob;
+        if (blobtag == null)
+        {
+            await Remove(owner);
+            return null;
+        }
+
+        bool ok = true;
+        turf target_turf = get_turf(owner) as turf;
+        if (Dm.truthy(target_turf.density))
+        {
+            to_chat(owner, span_warning(I18n.T("This spot is too dense to place a blob core on!")));
+            ok = false;
+        }
+        area target_area = get_area(target_turf) as area;
+        if (isspaceturf(target_turf) || !Dm.truthy(Dm.bitand(target_area?.area_flags, BLOBS_ALLOWED)) || !Dm.truthy(is_station_level(target_turf.z)))
+        {
+            to_chat(owner, span_warning(I18n.T("You cannot place your core here!")));
+            ok = false;
+        }
+
+        float placement_override = BLOB_FORCE_PLACEMENT;
+        if (!ok)
+        {
+            if (!Dm.truthy(timer_activated))
+                return FALSE;
+            placement_override = BLOB_RANDOM_PLACEMENT;
+            to_chat(owner, span_warning(I18n.T("Because your current location is an invalid starting spot and you need to pop, you've been moved to a random location!")));
+        }
+
+        mob_eye_blob blob_cam = Dm.@new<mob_eye_blob>(get_turf(old_body), blobtag.starting_points_human_blob);
+        await owner.mind.transfer_to(blob_cam);
+        await old_body.gib();
+        await blob_cam.place_blob_core(placement_override, TRUE);
+        playsound(get_turf(blob_cam), "sound/music/antag/blobalert.ogg", 50, FALSE);
+        blobtag.has_already_popped = TRUE;
+
+        notify_ghosts(
+            I18n.T("A Blob host has burst in []", get_area_name(blob_cam.blob_core)),
+            source: blob_cam.blob_core,
+            ghost_sound: "sound/music/antag/blobalert.ogg",
+            header: I18n.T("Blob Awakening!"),
+            notify_volume: 75);
+        return TRUE;
+    }
+}
+
+// tg: code/modules/antagonists/blob/blob_antag.dm:156
+/// A subtype of blob meant to represent the infective version.
+public partial class datum_antagonist_blob_infection : datum_antagonist_blob
+{
+    // tg: code/modules/antagonists/blob/blob_antag.dm:162
+    public override async DmTask<object> get_preview_icon()
+    {
+        icon blob_icon = await base.get_preview_icon() as icon;
+
+        Type reactive_spines = typeof(datum_blobstrain_reagent_reactive_spines);
+        icon blob_head = Dm.icon(Dm.resource("icons/mob/nonhuman-player/blob.dmi"), "blob_head");
+        blob_head.Blend(Dm.initial(reactive_spines, (datum_blobstrain_reagent_reactive_spines p) => p.complementary_color), ICON_MULTIPLY);
+
+        icon human_icon = await render_preview_outfit(typeof(datum_outfit_job_miner)) as icon;
+        human_icon.Blend(blob_head, ICON_OVERLAY);
+        // change_opacity(0.7): the alpha channel scaled
+        human_icon.MapColors(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0.7f, 0, 0, 0, 0);
+
+        blob_icon.Blend(finish_preview_icon(human_icon) as icon, ICON_OVERLAY);
+
+        return blob_icon;
     }
 }
 

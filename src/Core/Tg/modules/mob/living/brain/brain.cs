@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL (M6 slice 5, gibbing: a gibbed player's brain keeps their mind in tg's brain mob, transfer_identity): the brain mob
-// whole (its suicide's messages and damage too) but blob_act (blobs, M10+: the atom's blob_act is not declared), the mouse pointer of a brain in a mech (mechs, M10+)
+// whole (its suicide's messages and damage too, its blob_act) but the mouse pointer of a brain in a mech (mechs, M10+)
 // and the policy keywords (the server's policy config, M10).
 // The var block is generated (D111); the [DmPath] is in _onclick/other_mobs.cs (rules 2.3).
 
@@ -98,6 +98,12 @@ public partial class mob_living_brain : mob_living
     public override object ex_act(object severity = null, object target = null, params object[] __extra)
     {
         return FALSE;
+    }
+
+    // tg: code/modules/mob/living/brain/brain.dm:55
+    public override async DmTask<object> blob_act(obj_structure_blob B = null)
+    {
+        return null;
     }
 
     //no eyes

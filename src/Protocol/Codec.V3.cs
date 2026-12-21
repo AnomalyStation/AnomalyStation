@@ -174,7 +174,7 @@ public static partial class Codec
         || d.TurfTypeChanged.Count > 0 || d.StarlightChanged.HasValue;
 
     private static long MaxDeltaV3Size(Delta d) =>
-        1 + 10 + 10 + (long)d.CellFlagsChanged.Count * (5 + 5 + 5 + 1) + 10 + 10 + (long)d.NewBaseLights.Count * 4
+        1 + 10 + 10 + (long)d.CellFlagsChanged.Count * (5 + 5 + 5 + 3) + 10 + 10 + (long)d.NewBaseLights.Count * 4
         + 10 + (long)d.BaseLightChanged.Count * (5 + 5 + 5 + 5) + 10 + 10 + MaxNewTurfTypeBytes(d)
         + 10 + (long)d.TurfTypeChanged.Count * (5 + 5 + 5 + 5) + MaxLightBytes;
 
@@ -202,7 +202,7 @@ public static partial class Codec
                 if ((c.Flags & ~CellFlags.All) != 0)
                     throw Bad("a cell flags byte that sets bits that are not defined");
                 WriteCell(ref w, c.X, c.Y, c.Z);
-                w.WriteByte(c.Flags);
+                w.WriteVarUInt(c.Flags); // a varint from version 124 (the blob bit, 256)
             }
         }
 
@@ -271,10 +271,10 @@ public static partial class Codec
             for (int i = 0; i < n; i++)
             {
                 ReadCell(ref r, out int x, out int y, out int z);
-                byte flags = r.ReadByte();
-                if ((flags & ~CellFlags.All) != 0)
+                ulong flags = r.ReadVarUInt();
+                if ((flags & ~(ulong)CellFlags.All) != 0)
                     throw Bad("a cell flags byte that sets bits that are not defined");
-                d.CellFlagsChanged.Add(new CellFlagsChange(x, y, z, flags));
+                d.CellFlagsChanged.Add(new CellFlagsChange(x, y, z, (ushort)flags));
             }
 
             if (n == 0) throw Bad("a Delta flags cell flag changes and has none");

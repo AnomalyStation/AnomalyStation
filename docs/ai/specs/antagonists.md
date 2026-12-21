@@ -29,7 +29,7 @@ crew, the glitch, ash walkers, ERT). PORT-CHECKLIST's wizard row is unticked thr
 | Slaughter and laughter demons | in wizard/ | mobs and blood crawl live | 4 | midround ghosts (weight 0), the wizard's bottle |
 | Fugitives and hunters | 1,021 | 76 (hunter gear, part) | 43 | midround ghosts (3, 20), hunters as ghost roles |
 | Giant spiders | 57 + 1,857 | 76 spider types live | 57 | midround (0/0/1/2, 30), egg ghost roles |
-| Blob | 2,747 | blob.md B1-B3 | 26 | live; blob.md's B4-B7 not done |
+| Blob | 2,747 | blob.md B1-B7 | 26 | live (the victory's area recolour is a gap row, Q8) |
 
 **Not ported at all**: space ninja (393 + `modules_ninja.dm` 1,020, inert 19; midround ghosts 0/0/1/2, 30), spies (1,410,
 inert 28; roundstart 0/1/3/3, 10), space dragon (661 + 447, inert 14; midround ghosts 0/3/5/5, 30), voidwalker and sunwalker
@@ -90,7 +90,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A19 | Abductors | 2 (a-b) | 11 | 3 d | in progress (part a done: the team, the ship, the consoles, the gear, the abductees and the ruleset) |
 | A20 | The blob's finish (blob.md B4-B7) | 4 (a-d) | 11 | 6 d | planned |
 | A19 | Abductors | 2 (a-b) | 11 | 3 d | done (a: the team, the ship, the consoles, the gear, the abductees and the ruleset; b: the 16 glands, the dispenser, the recall implant, the posters and the alien fittings) |
-| A20 | The blob's finish (blob.md B4-B7) | 4 (a-d) | 11 | 6 d | a done (branch a20) |
+| A20 | The blob's finish (blob.md B4-B7) | 4 (a-d) | 11 | 6 d | done (branch a20) |
 | A21 | Space dragon and the carp rifts | 1 | 3 | 1.5 d | done |
 | A22 | Giant spiders | 1 | 9 | 1.5 d | done |
 | A23 | Pirates | 2 (a-b) | 6 | 2.5 d | done (a, b) |
@@ -316,6 +316,44 @@ fix. Off-station (group 3): Ice Box's mounted guns come with A23's cannons only 
 ## 9. Results
 
 (one paragraph per package as it lands)
+
+**A20 a** (the blob's tiles for its creatures and the factory's spores). Protocol version 124 (main holds 122 and 123): a cell solid
+only through `PASSBLOB` things carries MapGrid's `CellFlags.Blob` (the cell flags grow past a byte; a Delta's change is a varint), and
+a mob with `PASSBLOB` has `MotionParams.PassesBlob`, so its capsule walks through blob tiles on the server and in the prediction alike;
+the crew already stopped at them (a blob tile is dense). The factory's pulse makes a spore every 8 s up to 3 through the overmind's
+`create_spore`, and its spores die with it; the spore mob, its behaviour tree, the death cloud and zombification were live already
+(the wizard's blobies). No deviation. Tests: `BlobMinionTests`, `BlobMotionTests`, `ProtocolV124Tests`,
+`MispredictReproTests.WalkingIntoABlobTileAndABlobCreaturePassingItArePredicted`, Meta `BlobPassGameplayTests`. Left: not-translated
+section 402 (the blobbernaut, the `blob_minion` antagonist, zombification checked with a factory).
+
+**A20 b** (the blobbernaut and the minions' antagonist). The overmind's `create_blobbernaut` (on a factory under its eye, with the
+factory at half health or better and 40 points) polls the ghosts through SSpolling for 20 s (tg's `pick_blobbernaut_candidate` and
+`on_poll_concluded`): nobody takes it, the points come back; a ghost does, the factory (`assign_blobbernaut`) falls to a quarter of its
+health, the blobbernaut mob (`blobbernaut.dm` whole: the player's `/minion` variant, the independent one) takes the ghost's key at half
+health, and `blob_minion` gives its mind the `blob_minion` antagonist and its "protect the blob core" objective. Its strain colours
+the veins and eyes (the eyes glow), it carries the overmind-health HUD, flashes its veins when it decays, and heals near the core and
+nodes, but loses health when no blob is within two tiles and again once its factory is gone (the "no factory" alert); it dies with
+tg's sound and `_death` flick. The telepathy (`send_blob_telepathy`), the controlled zombie that a factory spore raises from a dead
+crewman and the factory tracks (`on_zombie_created`) and the rally (only for minions without a player) were checked with the new
+tests. No deviation. Tests: `BlobMinionTests` (seeds 19770-19774), Meta `BlobbernautGameplayTests`. Left: A20 c and d.
+
+**A20 c** (the blob's other nine strains). Blazing oil, cryogenic poison, electromagnetic web, energized jelly, explosive lattice,
+pressurized slime, regenerative materia, distributed neurons and the debris devourer are live with their reagents and every hook tg
+gives them (attack, expand, damage taken, death, EMP, extinguish, tesla, spore death, the debris devourer's examine and its minions'
+eating), and `valid_blobstrains` holds all 14 of tg's selectable strains: B1's temporary deviation is gone, so the reroll menu offers
+tg's six. Each strain's colour reaches the jelly, carpet and tendrils through the tile's own colour (a readapt repaints every tile for
+the client); the effects use tg's own visuals (the hotspot, the sparks, the fast explosion, the wet floor, the slime and frost chemicals)
+and sounds. No deviation. Tests: `BlobStrainTests` (seeds 19790-19799), Meta `BlobStrainGameplayTests` (19800). Left: A20 d.
+
+**A20 d** (Blob Infection and the rest). The "Blob Infection" midround ruleset (tg's weights 0/1/3/3, min_pop 30) drafts a living crewman
+who signed up for the role: he gets the blob antagonist (`/datum/antagonist/blob/infection`, its objective, its preview picture of a miner
+with a blob head) and the Pop action, with tg's "you will automatically pop in 6 minutes" notice, and the ghosts are told ("So
+Bulbous..."). Popping (the button, or the timer) makes an overmind at his tile that takes his mind, gibs his body, places the core where
+he stood (a dense or groundless spot, or one outside blob areas, refuses a manual pop; the timer then moves the core to a random
+blobstart) with the stinger and a ghost notice. The independent spore (a cytology cell line's `blob_spore`) is live: orange pod, a poll
+for a ghost to take it, tg's welcome line and stinger, the spore sack when it dies. The brain mob's `blob_act` does nothing, as in tg.
+The victory's area recolour stays a gap row (Q8, the owner's). No deviation. Tests: `BlobB7Tests` (seeds 19810-19814), Meta
+`BlobInfectionGameplayTests` (19815).
 
 **Cosmetic list** (for one fix helper at the end of the group; a line goes when its fix lands):
 - The revenant's clients: the top hotbar (Shift+1..9 spells) covers the build watermark and the Stat Panel button; the

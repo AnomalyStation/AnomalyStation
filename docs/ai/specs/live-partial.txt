@@ -399,11 +399,3 @@
 ## The MetaStation leftovers' small mechanics (gaps MT5)
 
 ## The blob B1 (D358): the blob grows; docs/ai/specs/blob.md section 4
-# The overmind's speech and clicks came with its player (B3); the spores, zombies and blobbernauts come with the minions (B5): the HUD's
-# blobbernaut button calls create_blobbernaut, which stays this row until B5.
-/mob/eye/blob	create_spore	B5	deferred	the blob spores (the blob's minions)
-/mob/eye/blob	create_blobbernaut	B5	not_translated	the blobbernaut (the blob's minions)
-/mob/eye/blob	pick_blobbernaut_candidate	B5	not_translated	the blobbernaut (the blob's minions)
-/mob/eye/blob	on_poll_concluded	B5	not_translated	the blobbernaut (the blob's minions)
-/obj/structure/blob/special/factory	register_mob	B5	not_translated	the factory's spores and zombies (the blob's minions)
-/obj/structure/blob/special/factory	assign_blobbernaut	B5	not_translated	the factory's blobbernaut (the blob's minions)

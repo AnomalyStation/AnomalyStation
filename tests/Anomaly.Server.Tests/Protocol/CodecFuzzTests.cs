@@ -669,7 +669,7 @@ public class CodecFuzzTests
             for (int i = rng.Next(0, 3); i > 0; i--)
                 delta.TurfAppearanceChanged.Add(new CellAppearanceChange(rng.Next(1, 256), rng.Next(1, 256), rng.Next(1, 17), TableRef.Public((uint)rng.Next(0, 30))));
             for (int i = rng.Next(0, 3); i > 0; i--)
-                delta.CellFlagsChanged.Add(new CellFlagsChange(rng.Next(1, 256), rng.Next(1, 256), rng.Next(1, 17), (byte)rng.Next(CellFlags.All + 1)));
+                delta.CellFlagsChanged.Add(new CellFlagsChange(rng.Next(1, 256), rng.Next(1, 256), rng.Next(1, 17), (ushort)rng.Next(CellFlags.All + 1)));
             if (rng.Next(3) == 0)
             {
                 delta.FirstNewBaseLight = (uint)rng.Next(1, 40);

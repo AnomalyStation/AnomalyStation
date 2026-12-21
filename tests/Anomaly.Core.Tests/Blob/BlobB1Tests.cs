@@ -99,7 +99,7 @@ public class BlobB1Tests
     }
 
     [Fact]
-    public void TheBlobsTypesAreLiveAndTheOvermindRollsOnlyTheFiveLiveStrains()
+    public void TheBlobsTypesAreLiveAndTheOvermindRollsAnyOfTgsStrains()
     {
         Type[] live =
         {
@@ -117,11 +117,9 @@ public class BlobB1Tests
 
         var (r, _) = Room(9101);
         var strains = r.In(() => Dm.each_cast<Type>(GLOB.valid_blobstrains).ToHashSet());
-        Assert.Equal(new HashSet<Type>
-        {
-            typeof(datum_blobstrain_reagent_reactive_spines), typeof(datum_blobstrain_reagent_replicating_foam), typeof(datum_blobstrain_reagent_synchronous_mesh),
-            typeof(datum_blobstrain_reagent_networked_fibers), typeof(datum_blobstrain_reagent_shifting_fragments),
-        }, strains);
+        Assert.Equal(14, strains.Count); // 13 reagent strains and the debris devourer (BlobStrainTests lists them)
+        Assert.DoesNotContain(typeof(datum_blobstrain_multiplex), strains);
+        Assert.DoesNotContain(typeof(datum_blobstrain_reagent), strains);
         mob_eye_blob om = Overmind(r, 10, 7);
         Assert.Contains(r.In(() => om.blobstrain.type), strains);
         // the overmind's colour is its strain's complementary colour, and it holds the shuttle
@@ -624,18 +622,19 @@ public class BlobB1Tests
     }
 
     [Fact]
-    public void TheRerollMenuOffersTheFourOtherLiveStrains()
+    public void TheRerollMenuOffersSixOfTheOtherStrains()
     {
         var (r, _) = Room(9121);
         mob_eye_blob om = Placed(r, 10, 7, typeof(datum_blobstrain_reagent_reactive_spines));
-        // tg offers BLOB_POWER_REROLL_CHOICES (6) strains; with the five live ones (DV926) the menu holds the four besides the current
-        // one. The menu is built before the radial waits for the player's pick.
+        // tg offers BLOB_POWER_REROLL_CHOICES (6) of the strains besides the current one. The menu is built before the radial waits
+        // for the player's pick.
         r.In(() => Waiting.Detach(om.open_reroll_menu()));
         var offered = r.In(() => Dm.each(om.strain_choices).Select(Dm.str).ToHashSet());
-        var expected = r.In(() => Dm.each_cast<Type>(GLOB.valid_blobstrains).Where(t => t != typeof(datum_blobstrain_reagent_reactive_spines))
+        var others = r.In(() => Dm.each_cast<Type>(GLOB.valid_blobstrains).Where(t => t != typeof(datum_blobstrain_reagent_reactive_spines))
             .Select(t => Dm.str(Dm.initial(t, (datum_blobstrain p) => p.name))).ToHashSet());
-        Assert.Equal(4, expected.Count);
-        Assert.Equal(expected, offered);
+        Assert.Equal(13, others.Count);
+        Assert.Equal(BLOB_POWER_REROLL_CHOICES, offered.Count);
+        Assert.Subset(others, offered);
         Assert.True(r.In(() => Dm.each(om.strain_choices).All(k => om.strain_choices[k] is datum_radial_menu_choice c && c.image != null && Dm.truthy(c.info))));
         r.AssertNoRuntimes();
     }

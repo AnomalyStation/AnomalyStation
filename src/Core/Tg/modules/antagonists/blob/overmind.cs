@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but create_spore (the blob's minions, B5: a row of docs/ai/specs/live-partial.txt): the blob's global lists, the
+// The whole file: the blob's global lists, the
 // overmind's start (its strain, the shuttle held by the hostile environment, the processing), its placement timers, the biohazard
 // alert with the status displays and the Tombstone, critical mass, victory and defeat, its points and core health, its speech (the
 // blob telepathy, the blob B3), examine, the status tab, and its eye's movement rule. The var blocks are generated (D111).
@@ -79,6 +79,43 @@ public static partial class GlobalProcs
 // tg: code/modules/antagonists/blob/overmind.dm:16
 public partial class mob_eye_blob : mob_eye
 {
+    // tg: code/modules/antagonists/blob/overmind.dm:39  (tg types it /datum/blobstrain/reagent, but the debris devourer is a plain /datum/blobstrain)
+    public datum_blobstrain blobstrain;
+
+    // tg: code/modules/antagonists/blob/overmind.dm:17  (the generated constructor, kept here: hand mode)
+    public mob_eye_blob()
+    {
+        name = "Blob Overmind";
+        real_name = "Blob Overmind";
+        desc = "The overmind. It controls the blob.";
+        icon = Dm.resource("icons/mob/eyemob.dmi");
+        icon_state = "marker";
+        mouse_opacity = 1;
+        move_on_shuttle = 1;
+        invisibility = 60;
+        layer = 5;
+        plane = -3;
+        see_invisible = 25;
+        pass_flags = 8;
+        lighting_cutoff_red = 0;
+        lighting_cutoff_green = 35;
+        lighting_cutoff_blue = 20;
+        hud_type = typeof(datum_hud_blob_overmind);
+    }
+
+    // tg: code/modules/antagonists/blob/overmind.dm:29  (the generated var initializers, kept here: hand mode)
+    protected internal override void dm_init_vars()
+    {
+        base.dm_init_vars();
+        faction = Dm.list("Blob"); // tg: code/modules/antagonists/blob/overmind.dm:29
+        blob_mobs = Dm.list(); // tg: code/modules/antagonists/blob/overmind.dm:40
+        all_blobs = Dm.list(); // tg: code/modules/antagonists/blob/overmind.dm:42
+        resource_blobs = Dm.list(); // tg: code/modules/antagonists/blob/overmind.dm:43
+        factory_blobs = Dm.list(); // tg: code/modules/antagonists/blob/overmind.dm:44
+        node_blobs = Dm.list(); // tg: code/modules/antagonists/blob/overmind.dm:45
+        blobs_legit = Dm.list(); // tg: code/modules/antagonists/blob/overmind.dm:52
+    }
+
     // tg: code/modules/antagonists/blob/overmind.dm:67
     [DmParams("mapload", "starting_points")]
     public override object Initialize(object mapload = null, params object[] __extra)
@@ -151,14 +188,14 @@ public partial class mob_eye_blob : mob_eye
             return FALSE;
 
         float had_strain = FALSE;
-        if (blobstrain is datum_blobstrain_reagent)
+        if (blobstrain != null)
         {
             await blobstrain.on_lose();
             qdel(blobstrain);
             had_strain = TRUE;
         }
 
-        blobstrain = await Dm.new_async((Type)new_strain, this) as datum_blobstrain_reagent;
+        blobstrain = await Dm.new_async((Type)new_strain, this) as datum_blobstrain;
         await blobstrain.on_gain();
 
         if (Dm.truthy(had_strain))
@@ -259,7 +296,14 @@ public partial class mob_eye_blob : mob_eye
     }
 
     /// Create a blob spore and link it to us
-    // tg: code/modules/antagonists/blob/overmind.dm:185  create_spore: a row of docs/ai/specs/live-partial.txt (the blob's minions)
+    // tg: code/modules/antagonists/blob/overmind.dm:185
+    public virtual async DmTask<object> create_spore(turf spore_turf = null, Type spore_type = null)
+    {
+        spore_type ??= typeof(mob_living_basic_blob_minion_spore_minion);
+        var spore = (mob_living_basic_blob_minion_spore)Dm.@new(spore_type, spore_turf, TRUE); // blob_borne = TRUE
+        await spore.AddComponent(typeof(datum_component_blob_minion), this);
+        return spore;
+    }
 
     /// Add something to our list of mobs and wait for it to die
     // tg: code/modules/antagonists/blob/overmind.dm:191

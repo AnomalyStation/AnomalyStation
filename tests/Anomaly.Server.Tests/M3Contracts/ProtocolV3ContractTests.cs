@@ -17,7 +17,7 @@ public class ProtocolV3ContractTests
         Assert.Equal((byte)TileEdges.East, CellFlags.FaceEast);
         Assert.Equal((byte)TileEdges.West, CellFlags.FaceWest);
         Assert.Equal(TileEdges.North | TileEdges.West, CellFlags.FacesOf((byte)(CellFlags.FaceNorth | CellFlags.FaceWest | CellFlags.Opaque | CellFlags.Starlight)));
-        Assert.Equal(0, CellFlags.All & ~(CellFlags.Faces | CellFlags.Opaque | CellFlags.Starlight | CellFlags.ClimbWalkable | CellFlags.Flaps)); // version 37 adds ClimbWalkable, 73 Flaps
+        Assert.Equal(0, CellFlags.All & ~(CellFlags.Faces | CellFlags.Opaque | CellFlags.Starlight | CellFlags.ClimbWalkable | CellFlags.Flaps | CellFlags.Blob)); // version 37 adds ClimbWalkable, 73 Flaps, 124 Blob
         Assert.Equal(0, CellFlags.Faces & (CellFlags.Opaque | CellFlags.Starlight));
     }
 
@@ -36,11 +36,11 @@ public class ProtocolV3ContractTests
     public void TheCellRunsExpandOnePerCell()
     {
         var grid = new MapGrid { Width = 3, Height = 2, Levels = 1 };
-        Assert.Equal(new byte[6], grid.ExpandFlags()); // no runs: all zero
+        Assert.Equal(new ushort[6], grid.ExpandFlags()); // no runs: all zero
         Assert.Equal(new ushort[6], grid.ExpandBaseLights());
         grid.FlagRuns.Add(new TurfRun(2, CellFlags.Opaque));
         grid.FlagRuns.Add(new TurfRun(4, CellFlags.FaceEast));
-        Assert.Equal(new byte[] { 16, 16, 4, 4, 4, 4 }, grid.ExpandFlags());
+        Assert.Equal(new ushort[] { 16, 16, 4, 4, 4, 4 }, grid.ExpandFlags());
         grid.BaseLights.Add(new BaseLight(0xFFFFFF80));
         grid.BaseLightRuns.Add(new TurfRun(6, 1));
         Assert.Equal(new ushort[] { 1, 1, 1, 1, 1, 1 }, grid.ExpandBaseLights());

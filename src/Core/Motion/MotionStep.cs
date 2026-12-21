@@ -54,6 +54,13 @@ public interface ICollisionView
     /// </summary>
     bool IsFlaps(int x, int y, int z) => false;
 
+    /// <summary>
+    /// Protocol version 124: true when the tile (x, y) of level z is solid only through tg's blob tiles (<c>pass_flags_self = PASSBLOB</c>):
+    /// a <see cref="MotionParams.PassesBlob"/> capsule walks through it, as tg's <c>CanAllowThrough</c> lets a <c>PASSBLOB</c> mover pass
+    /// them. A view that cannot tell answers false.
+    /// </summary>
+    bool IsBlob(int x, int y, int z) => false;
+
     /// <summary>DV534: whether a weightless capsule may hold on to the tile (x, y) of level z (tg's <c>get_spacemove_backup</c>): a solid cell, or a lattice where the view knows them.</summary>
     bool IsHandhold(int x, int y, int z) => IsSolid(x, y, z);
 
@@ -342,6 +349,8 @@ public static class MotionStep
             view = new NoClipView(view);
         else if (parameters.OnClimbable)
             view = new ClimberView(view); // DEVIATION(DV153): a climber walks over the climb_walkable tiles (D239)
+        if (!parameters.NoClip && parameters.PassesBlob)
+            view = new BlobPasserView(view); // a blob creature walks through the blob's tiles (PASSBLOB)
         if (!parameters.NoClip && !parameters.PassesFlaps && state.Posture != Posture.Lying)
             view = new FlapsView(view); // DEVIATION(DV360): the flaps stop a standing capsule at their tile, before tg's refused Move
         int radius = RadiusSubunits(parameters.Radius);
@@ -1249,6 +1258,37 @@ internal sealed class ClimberView : ICollisionView
 
     public bool IsFlaps(int x, int y, int z) => _inner.IsFlaps(x, y, z);
 
+    public bool IsBlob(int x, int y, int z) => _inner.IsBlob(x, y, z);
+
+    public TileEdges EdgesOf(int x, int y, int z) => _inner.EdgesOf(x, y, z);
+
+    public bool LadderAt(int x, int y, int z) => _inner.LadderAt(x, y, z);
+
+    public bool DoorAt(int x, int y, int z) => _inner.DoorAt(x, y, z);
+
+    public void GatherCapsules(int x, int y, int z, int range, long exclude, List<CapsuleObstacle> into) => _inner.GatherCapsules(x, y, z, range, exclude, into);
+}
+
+/// <summary>
+/// The view of a <see cref="MotionParams.PassesBlob"/> capsule (a blob creature): a tile solid only through tg's blob tiles
+/// (<see cref="ICollisionView.IsBlob"/>) is open; everything else is the real view's.
+/// </summary>
+internal sealed class BlobPasserView : ICollisionView
+{
+    private readonly ICollisionView _inner;
+
+    public BlobPasserView(ICollisionView inner) => _inner = inner;
+
+    public bool IsSolid(int x, int y, int z) => _inner.IsSolid(x, y, z) && !_inner.IsBlob(x, y, z);
+
+    public bool IsOutsideMap(int x, int y, int z) => _inner.IsOutsideMap(x, y, z);
+
+    public bool IsClimbWalkable(int x, int y, int z) => _inner.IsClimbWalkable(x, y, z);
+
+    public bool IsFlaps(int x, int y, int z) => _inner.IsFlaps(x, y, z);
+
+    public bool IsBlob(int x, int y, int z) => _inner.IsBlob(x, y, z);
+
     public TileEdges EdgesOf(int x, int y, int z) => _inner.EdgesOf(x, y, z);
 
     public bool LadderAt(int x, int y, int z) => _inner.LadderAt(x, y, z);
@@ -1275,6 +1315,8 @@ internal sealed class FlapsView : ICollisionView
     public bool IsClimbWalkable(int x, int y, int z) => _inner.IsClimbWalkable(x, y, z);
 
     public bool IsFlaps(int x, int y, int z) => _inner.IsFlaps(x, y, z);
+
+    public bool IsBlob(int x, int y, int z) => _inner.IsBlob(x, y, z);
 
     public TileEdges EdgesOf(int x, int y, int z) => _inner.EdgesOf(x, y, z);
 

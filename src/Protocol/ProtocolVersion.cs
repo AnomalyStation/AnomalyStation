@@ -288,7 +288,10 @@ public static class ProtocolVersion
     /// clicks the client must not guess (a pick-up the hand refuses, a door the mob does not open by hand).
     /// Version 123 (docs/ai/specs/protocol.md section 127; MessagesV123.cs): the client asks where an item it drags in the Tab inventory fits
     /// (InventoryFitsAsk) and the server answers with tg's checks (InventoryFits): the own slots, hands and storages, the strip window's slots.
-    public const ushort Current = 123;
+    /// Version 124 (docs/ai/specs/protocol.md section 128; MessagesV124.cs): a MapGrid cell's blob bit (the cell flags grow past a byte;
+    /// a Delta's cell flags change is a varint) and the own motion parameters' PassesBlob (bit 2 of the passes-flaps byte): the client
+    /// predicts tg's blob tiles stopping the crew and letting the blob's creatures through.
+    public const ushort Current = 124;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

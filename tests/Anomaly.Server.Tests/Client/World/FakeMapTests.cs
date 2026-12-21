@@ -83,7 +83,7 @@ default /turf/open/space/basic | /area/space
         Assert.False(grid.IsSolid(2, 4, 1));
         Assert.False(grid.IsSolid(2, 3, 1), "a border window does not block the cell");
         // Flags: the window faces east; walls and the closed airlock are opaque; space next to the room is starlit.
-        byte[] flags = grid.ExpandFlags();
+        ushort[] flags = grid.ExpandFlags();
         Assert.Equal(CellFlags.FaceEast, flags[(2 - 1) + (3 - 1) * 6] & CellFlags.Faces);
         Assert.NotEqual(0, flags[(1 - 1) + (5 - 1) * 6] & CellFlags.Opaque);
         Assert.NotEqual(0, flags[(3 - 1) + (5 - 1) * 6] & CellFlags.Opaque);

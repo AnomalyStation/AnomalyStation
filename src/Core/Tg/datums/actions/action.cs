@@ -123,7 +123,8 @@ public partial class datum_action : datum
         if (remove_from != null)
             LAZYREMOVE(ref remove_from.actions, this); // We aren't always properly inserted into the viewers list, gotta make sure that action's cleared
         viewers = Dm.list();
-        UnregisterSignal(remove_from, COMSIG_MOB_KEYDOWN);
+        if (remove_from != null) // DM only logs a runtime for a null mob (a body transfer to a non-living mob, such as an overmind's eye)
+            UnregisterSignal(remove_from, COMSIG_MOB_KEYDOWN);
 
         if (remove_from == null)
             return;

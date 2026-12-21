@@ -582,6 +582,8 @@ public sealed partial class ReplicaWorld
 
         public bool IsFlaps(int x, int y, int z) { (x, y) = At(x, y, z); return _world.IsFlaps(x, y, z); }
 
+        public bool IsBlob(int x, int y, int z) { (x, y) = At(x, y, z); return _world.IsBlob(x, y, z); }
+
         public bool IsHandhold(int x, int y, int z) { (x, y) = At(x, y, z); return _world.IsSolid(x, y, z) || _world.IsLattice(x, y, z); }
 
         public TileEdges EdgesOf(int x, int y, int z) { (x, y) = At(x, y, z); return _world.FacesOf(x, y, z); }

@@ -40,11 +40,11 @@ public static partial class CellFlags
     /// <summary>A space cell whose starlight is on (tg's <c>enable_starlight</c>): a light source with <see cref="MapGrid.Starlight"/>'s values.</summary>
     public const byte Starlight = 32;
 
-    /// <summary>Every valid bit; a decoder refuses any other (version 37: <see cref="ClimbWalkable"/>; version 73: <see cref="Flaps"/>).</summary>
-    public const byte All = Faces | Opaque | Starlight | ClimbWalkable | Flaps;
+    /// <summary>Every valid bit; a decoder refuses any other (version 37: <see cref="ClimbWalkable"/>; version 73: <see cref="Flaps"/>; version 124: <see cref="Blob"/>).</summary>
+    public const ushort All = Faces | Opaque | Starlight | ClimbWalkable | Flaps | Blob;
 
     /// <summary>The blocked faces of a flags byte.</summary>
-    public static TileEdges FacesOf(byte flags) => (TileEdges)(flags & Faces);
+    public static TileEdges FacesOf(ushort flags) => (TileEdges)(flags & Faces);
 }
 
 /// <summary>
@@ -82,7 +82,7 @@ public readonly record struct LightState(float Range, float Power, uint Rgba, bo
 }
 
 /// <summary>A cell's flags changed (a door's opacity and faces, a window built: M3 doors, M5 construction).</summary>
-public readonly record struct CellFlagsChange(int X, int Y, int Z, byte Flags);
+public readonly record struct CellFlagsChange(int X, int Y, int Z, ushort Flags);
 
 /// <summary>A cell's base light changed (its area changed: M5's area editing; never in M3 after the join).</summary>
 public readonly record struct CellBaseLightChange(int X, int Y, int Z, ushort BaseLight);
@@ -111,11 +111,11 @@ public sealed partial class MapGrid
     /// <summary>Version 3: tg's <c>GLOB.starlight_range</c>, <c>starlight_power</c> and <c>starlight_color</c> with <c>LIGHTING_HEIGHT_SPACE</c>, the light of every <see cref="CellFlags.Starlight"/> cell (<see cref="Delta.StarlightChanged"/> later).</summary>
     public LightState Starlight { get; set; }
 
-    /// <summary>The flags runs expanded, one byte per cell in the order of <see cref="Runs"/> (an empty list of runs is all zero). Throws <see cref="InvalidOperationException"/> when the runs do not fit.</summary>
-    public byte[] ExpandFlags()
+    /// <summary>The flags runs expanded, one value per cell in the order of <see cref="Runs"/> (an empty list of runs is all zero). Throws <see cref="InvalidOperationException"/> when the runs do not fit.</summary>
+    public ushort[] ExpandFlags()
     {
-        var cells = new byte[SentCellCount];
-        Expand(FlagRuns, cells.Length, byte.MaxValue, (start, count, value) => Array.Fill(cells, (byte)value, start, count), "flags");
+        var cells = new ushort[SentCellCount];
+        Expand(FlagRuns, cells.Length, ushort.MaxValue, (start, count, value) => Array.Fill(cells, (ushort)value, start, count), "flags");
         return cells;
     }
 

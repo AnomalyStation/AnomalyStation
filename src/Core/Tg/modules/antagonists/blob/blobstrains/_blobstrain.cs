@@ -22,15 +22,6 @@ public partial class datum_controller_global_vars
     public virtual void InitGlobalvalid_blobstrains()
     {
         valid_blobstrains = Dm.sub(subtypesof(typeof(datum_blobstrain)), Dm.list(typeof(datum_blobstrain_reagent), typeof(datum_blobstrain_multiplex))) as DmList;
-        // DEVIATION(DV926): a strain whose own procs or whose reagent's are not translated yet (inert, types-converter.md 4) is left
-        // out, so an overmind never rolls a strain that would run the base's reactions or a reagent that does nothing; the blob's
-        // other strains drop this filter.
-        foreach (Type strain in Dm.each_cast<Type>(valid_blobstrains.Copy()))
-        {
-            Type strain_reagent = Dm.initial(strain, (datum_blobstrain p) => (p as datum_blobstrain_reagent)?.reagent) as Type;
-            if (strain.IsDefined(typeof(DmInertAttribute), inherit: false) || strain_reagent == null || strain_reagent.IsDefined(typeof(DmInertAttribute), inherit: false))
-                valid_blobstrains.Remove(strain);
-        }
         Dm.append(ref gvars_datum_init_order, "valid_blobstrains");
     }
 }

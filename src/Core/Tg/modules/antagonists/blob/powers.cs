@@ -9,10 +9,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the blobbernaut's ghost poll (create_blobbernaut, pick_blobbernaut_candidate, on_poll_concluded: rows of
-// docs/ai/specs/live-partial.txt, with the blob's minions): the price check, the core's placement (by hand, forced and random),
-// the jumps, the special structures, the strong and reflective upgrades, relocation, removal, expansion and attack, the rally and
-// the strain reroll. The var blocks are generated (D111).
+// The whole file: the price check, the core's placement (by hand, forced and random), the jumps, the special structures, the
+// blobbernaut's ghost poll, the strong and reflective upgrades, relocation, removal, expansion and attack, the rally and the strain
+// reroll. The var blocks are generated (D111).
 
 // tg: code/modules/antagonists/blob/powers.dm:3
 public partial class mob_eye_blob : mob_eye
@@ -483,8 +482,6 @@ public partial class mob_eye_blob : mob_eye
             DmList new_strains = Dm.sub(GLOB.valid_blobstrains.Copy(), blobstrain.type) as DmList;
             for (float unused = 1, unused__end = BLOB_POWER_REROLL_CHOICES; unused <= unused__end; unused++)
             {
-                if (!Dm.truthy(length(new_strains))) // DEVIATION(DV926): fewer live strains than BLOB_POWER_REROLL_CHOICES; offer what is left
-                    break;
                 Type strain = pick_n_take(new_strains) as Type;
 
                 image strain_icon = image(Dm.resource("icons/mob/nonhuman-player/blob.dmi"), icon_state: "blob_core");
@@ -526,5 +523,74 @@ public partial class mob_eye_blob : mob_eye
                 return;
             }
         }
+    }
+
+    /** Preliminary check before polling ghosts. */
+    // tg: code/modules/antagonists/blob/powers.dm:174
+    public virtual async DmTask create_blobbernaut()
+    {
+        turf current_turf = get_turf(this);
+        var factory = Dm.locate_type(typeof(obj_structure_blob_special_factory), current_turf) as obj_structure_blob_special_factory;
+        if (factory == null)
+        {
+            to_chat(this, span_warning(I18n.T("You must be on a factory blob!")));
+            return;
+        }
+        if (factory.blobbernaut != null || Dm.truthy(factory.is_creating_blobbernaut)) //if it already made or making a blobbernaut, it can't do it again
+        {
+            to_chat(this, span_warning(I18n.T("This factory blob is already sustaining a blobbernaut.")));
+            return;
+        }
+        if (Dm.num(factory.get_integrity()) < factory.max_integrity * 0.5f)
+        {
+            to_chat(this, span_warning(I18n.T("This factory blob is too damaged to sustain a blobbernaut.")));
+            return;
+        }
+        if (!Dm.truthy(can_buy(BLOBMOB_BLOBBERNAUT_RESOURCE_COST)))
+            return;
+
+        factory.is_creating_blobbernaut = TRUE;
+        to_chat(this, span_notice(I18n.T("You attempt to produce a blobbernaut.")));
+        await pick_blobbernaut_candidate(factory);
+    }
+
+    /// Polls ghosts to get a blobbernaut candidate.
+    // tg: code/modules/antagonists/blob/powers.dm:194
+    public virtual async DmTask pick_blobbernaut_candidate(obj_structure_blob_special_factory factory = null)
+    {
+        if (factory == null)
+            return;
+        icon blobbernaut_icon = Dm.icon(icon, "blobbernaut");
+        blobbernaut_icon.Blend(blobstrain.color, ICON_MULTIPLY);
+        image blobbernaut_image = Dm.image(blobbernaut_icon);
+        mob chosen_one = await SSpolling.poll_ghosts_for_target(
+            check_jobban: ROLE_BLOB,
+            poll_time: 20 * SECONDS,
+            checked_target: factory,
+            ignore_category: POLL_IGNORE_BLOB,
+            alert_pic: blobbernaut_image,
+            jump_target: factory,
+            role_name_text: "blobbernaut",
+            chat_text_border_icon: blobbernaut_image) as mob;
+        await on_poll_concluded(factory, chosen_one as mob_dead_observer);
+    }
+
+    /// Called when the ghost poll concludes
+    // tg: code/modules/antagonists/blob/powers.dm:213
+    public virtual async DmTask on_poll_concluded(obj_structure_blob_special_factory factory = null, mob_dead_observer ghost = null)
+    {
+        if (ghost == null)
+        {
+            to_chat(this, span_warning(I18n.T("You could not conjure a sentience for your blobbernaut. Your points have been refunded. Try again later.")));
+            add_points(BLOBMOB_BLOBBERNAUT_RESOURCE_COST);
+            await factory.assign_blobbernaut(null);
+            return;
+        }
+
+        Type mob_type = typeof(mob_living_basic_blob_minion_blobbernaut_minion);
+        var blobber = Dm.@new(mob_type, get_turf(factory), TRUE) as mob_living_basic_blob_minion_blobbernaut_minion; // blob_borne = TRUE
+        await blobber.AddComponent(typeof(datum_component_blob_minion), this, null, blobber.death_cloud_size);
+        await factory.assign_blobbernaut(blobber);
+        blobber.assign_key(ghost.key, blobstrain);
     }
 }

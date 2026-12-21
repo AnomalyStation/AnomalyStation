@@ -277,12 +277,13 @@ public struct MotionState
 /// to either side and slows in waves (<see cref="MotionStep.Staggered"/>), the same in the server's step and the client's prediction.</param>
 /// <param name="Sway">DV1436 (protocol version 115): how dizzy the mob is, 0 to 255: the own first-person view sways by it.</param>
 /// <param name="Tremor">DV1436 (protocol version 115): how much the mob jitters, 0 to 255: the own first-person view trembles by it.</param>
+/// <param name="PassesBlob">Protocol version 124: tg's blob tiles (<c>pass_flags_self = PASSBLOB</c>) let this mover through (<c>PASSBLOB</c> in its <c>pass_flags</c>: the blob's creatures). Without it a blob tile is solid (<see cref="ICollisionView.IsBlob"/>).</param>
 /// <param name="PassesFlaps">DV360 (protocol version 73): tg's plastic flaps (<c>CanAllowThrough</c>) let this mover through standing: <c>PASSFLAPS</c> or <c>PASSGLASS</c>, a tiny or ventcrawling mob, a mulebot's passenger. Without it only a lying capsule enters a flaps tile (<see cref="ICollisionView.IsFlaps"/>).</param>
 public readonly record struct MotionParams(float TilesPerTick, float Radius, bool CanMove, short MoveDelayTicks, bool NoClip = false, short DriftX = 0, short DriftY = 0, bool OnClimbable = false,
     ulong GravityMask = 0, int GravityX = 0, int GravityY = 0, float OtherTilesPerTick = 0f, float IntentTilesPerTick = 0f, short IntentMoveDelayTicks = 0,
     bool OtherCanMove = false, float InertiaTilesPerTick = 0f, short UnblockTicks = 0, short ImpulseSpeed = 0, MoveFeel Feel = default, BeltField Belt = default,
     BeltField Wind = default, int PullX = 0, int PullY = 0, short PullSpeed = 0, bool PassesFlaps = false, bool HaltsAtHandhold = false, bool SteersByHandhold = false, long Pulling = 0, byte TurnSeq = 0, ushort TurnYaw = 0,
-    byte Stagger = 0, byte Sway = 0, byte Tremor = 0)
+    byte Stagger = 0, byte Sway = 0, byte Tremor = 0, bool PassesBlob = false)
 {
     /// <summary>The bits of a full <see cref="GravityMask"/>: 7 x 7 tiles.</summary>
     public const ulong GravityMaskAll = (1UL << 49) - 1;

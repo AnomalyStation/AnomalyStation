@@ -5460,9 +5460,9 @@ type	/datum/action/innate/vest_disguise_swap	/datum/action/innate	code/modules/a
 proc	/datum/action/innate/vest_disguise_swap	Activate	code/modules/antagonists/abductor/machinery/camera.dm:139		yes	full	proc
 type	/datum/action/innate/set_droppoint	/datum/action/innate	code/modules/antagonists/abductor/machinery/camera.dm:146	live	datum_action_innate_set_droppoint	1	0
 proc	/datum/action/innate/set_droppoint	Activate	code/modules/antagonists/abductor/machinery/camera.dm:150		yes	full	proc
-type	/datum/action/innate/blobpop	/datum/action/innate	code/modules/antagonists/blob/blob_antag.dm:92	inert	datum_action_innate_blobpop	0	0
-proc	/datum/action/innate/blobpop	Grant	code/modules/antagonists/blob/blob_antag.dm:100	Target	no	-	proc
-proc	/datum/action/innate/blobpop	Activate	code/modules/antagonists/blob/blob_antag.dm:106	timer_activated	no	-	proc
+type	/datum/action/innate/blobpop	/datum/action/innate	code/modules/antagonists/blob/blob_antag.dm:92	live	datum_action_innate_blobpop	1	0
+proc	/datum/action/innate/blobpop	Grant	code/modules/antagonists/blob/blob_antag.dm:100	Target	yes	full	proc
+proc	/datum/action/innate/blobpop	Activate	code/modules/antagonists/blob/blob_antag.dm:106	timer_activated	yes	full	proc
 type	/datum/action/innate/exit_hivemind	/datum/action/innate	code/modules/antagonists/changeling/powers/absorb.dm:257	live	datum_action_innate_exit_hivemind	1	0
 proc	/datum/action/innate/exit_hivemind	Activate	code/modules/antagonists/changeling/powers/absorb.dm:261		yes	full	proc
 type	/datum/action/innate/cult	/datum/action/innate	code/modules/antagonists/cult/cult_comms.dm:4	live	datum_action_innate_cult	1	0
@@ -9675,8 +9675,8 @@ proc	/datum/dynamic_ruleset/midround/from_living/malf_ai	get_always_blacklisted_
 proc	/datum/dynamic_ruleset/midround/from_living/malf_ai	job_check	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1206	candidate	yes	full	proc
 proc	/datum/dynamic_ruleset/midround/from_living/malf_ai	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1209	candidate	yes	full	proc
 proc	/datum/dynamic_ruleset/midround/from_living/malf_ai	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1222		yes	full	proc
-type	/datum/dynamic_ruleset/midround/from_living/blob	/datum/dynamic_ruleset/midround/from_living	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1226	inert	datum_dynamic_ruleset_midround_from_living_blob	0	0
-proc	/datum/dynamic_ruleset/midround/from_living/blob	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1241	candidate	no	-	proc
+type	/datum/dynamic_ruleset/midround/from_living/blob	/datum/dynamic_ruleset/midround/from_living	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1226	live	datum_dynamic_ruleset_midround_from_living_blob	1	0
+proc	/datum/dynamic_ruleset/midround/from_living/blob	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1241	candidate	yes	full	proc
 type	/datum/dynamic_ruleset/midround/from_living/obsesed	/datum/dynamic_ruleset/midround/from_living	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1250	live	datum_dynamic_ruleset_midround_from_living_obsesed	1	0
 proc	/datum/dynamic_ruleset/midround/from_living/obsesed	is_valid_candidate	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1264	candidate,candidate_client	yes	full	proc
 proc	/datum/dynamic_ruleset/midround/from_living/obsesed	antag_check	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1267	candidate	yes	full	proc
@@ -28637,15 +28637,15 @@ proc	/datum/antagonist/blob	remove_innate_effects	code/modules/antagonists/blob/
 proc	/datum/antagonist/blob	get_preview_icon	code/modules/antagonists/blob/blob_antag.dm:44		yes	full	proc
 proc	/datum/antagonist/blob	ui_data	code/modules/antagonists/blob/blob_antag.dm:55	user	yes	full	proc
 proc	/datum/antagonist/blob	create_objectives	code/modules/antagonists/blob/blob_antag.dm:75		yes	full	proc root
-proc	/datum/antagonist/blob	apply_innate_effects	code/modules/antagonists/blob/blob_antag.dm:80	mob_override	yes	partial	proc
+proc	/datum/antagonist/blob	apply_innate_effects	code/modules/antagonists/blob/blob_antag.dm:80	mob_override	yes	full	proc
 proc	/datum/antagonist/blob	antag_listing_status	code/modules/antagonists/blob/blob_antag.dm:148		yes	full	proc
-type	/datum/antagonist/blob/infection	/datum/antagonist/blob	code/modules/antagonists/blob/blob_antag.dm:157	inert	datum_antagonist_blob_infection	0	0
-proc	/datum/antagonist/blob/infection	get_preview_icon	code/modules/antagonists/blob/blob_antag.dm:161		no	-	proc
-type	/datum/antagonist/blob_minion	/datum/antagonist	code/modules/antagonists/blob/blob_minion.dm:2	inert	datum_antagonist_blob_minion	0	0
-proc	/datum/antagonist/blob_minion	New	code/modules/antagonists/blob/blob_minion.dm:10	overmind	no	-	proc
-proc	/datum/antagonist/blob_minion	on_gain	code/modules/antagonists/blob/blob_minion.dm:14		no	-	proc
-proc	/datum/antagonist/blob_minion	greet	code/modules/antagonists/blob/blob_minion.dm:18		no	-	proc
-proc	/datum/antagonist/blob_minion	forge_objectives	code/modules/antagonists/blob/blob_minion.dm:32		no	-	proc
+type	/datum/antagonist/blob/infection	/datum/antagonist/blob	code/modules/antagonists/blob/blob_antag.dm:157	live	datum_antagonist_blob_infection	1	0
+proc	/datum/antagonist/blob/infection	get_preview_icon	code/modules/antagonists/blob/blob_antag.dm:161		yes	full	proc
+type	/datum/antagonist/blob_minion	/datum/antagonist	code/modules/antagonists/blob/blob_minion.dm:2	live	datum_antagonist_blob_minion	1	0
+proc	/datum/antagonist/blob_minion	New	code/modules/antagonists/blob/blob_minion.dm:10	overmind	yes	full	proc
+proc	/datum/antagonist/blob_minion	on_gain	code/modules/antagonists/blob/blob_minion.dm:14		yes	full	proc
+proc	/datum/antagonist/blob_minion	greet	code/modules/antagonists/blob/blob_minion.dm:18		yes	full	proc
+proc	/datum/antagonist/blob_minion	forge_objectives	code/modules/antagonists/blob/blob_minion.dm:32		yes	full	proc
 type	/datum/antagonist/blood_worm	/datum/antagonist	code/modules/antagonists/blood_worm/blood_worm_antag.dm:2	inert	datum_antagonist_blood_worm	0	0
 proc	/datum/antagonist/blood_worm	Destroy	code/modules/antagonists/blood_worm/blood_worm_antag.dm:15		no	-	proc
 proc	/datum/antagonist/blood_worm	greet	code/modules/antagonists/blood_worm/blood_worm_antag.dm:19		no	-	proc
@@ -31799,8 +31799,8 @@ proc	/datum/objective/abductee/calling	New	code/modules/antagonists/abductor/abd
 type	/datum/objective/abductee/forbiddennumber	/datum/objective/abductee	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:51	live	datum_objective_abductee_forbiddennumber	1	0
 proc	/datum/objective/abductee/forbiddennumber	New	code/modules/antagonists/abductor/abductee/abductee_objectives.dm:51		yes	full	proc
 type	/datum/objective/blob_takeover	/datum/objective	code/modules/antagonists/blob/blob_antag.dm:88	live	datum_objective_blob_takeover	0	0
-type	/datum/objective/blob_minion	/datum/objective	code/modules/antagonists/blob/blob_minion.dm:22	inert	datum_objective_blob_minion	0	0
-proc	/datum/objective/blob_minion	check_completion	code/modules/antagonists/blob/blob_minion.dm:26		no	-	proc
+type	/datum/objective/blob_minion	/datum/objective	code/modules/antagonists/blob/blob_minion.dm:22	live	datum_objective_blob_minion	1	0
+proc	/datum/objective/blob_minion	check_completion	code/modules/antagonists/blob/blob_minion.dm:26		yes	full	proc
 type	/datum/objective/blood_worm	/datum/objective	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:2	inert	datum_objective_blood_worm	0	0
 proc	/datum/objective/blood_worm	get_blood_worm_team	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:4		no	-	proc root
 type	/datum/objective/blood_worm/kill	/datum/objective/blood_worm	code/modules/antagonists/blood_worm/blood_worm_objectives.dm:9	inert	datum_objective_blood_worm_kill	0	0
@@ -34038,31 +34038,31 @@ proc	/datum/blobstrain/reagent	New	code/modules/antagonists/blob/blobstrains/_re
 proc	/datum/blobstrain/reagent	attack_living	code/modules/antagonists/blob/blobstrains/_reagent.dm:9	L	yes	full	proc
 proc	/datum/blobstrain/reagent	blobbernaut_attack	code/modules/antagonists/blob/blobstrains/_reagent.dm:14	blobbernaut,victim	yes	full	proc
 proc	/datum/blobstrain/reagent	on_sporedeath	code/modules/antagonists/blob/blobstrains/_reagent.dm:23	dead_minion,death_cloud_size	yes	full	proc
-type	/datum/blobstrain/reagent/blazing_oil	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/blazing_oil.dm:4	inert	datum_blobstrain_reagent_blazing_oil	0	0
-proc	/datum/blobstrain/reagent/blazing_oil	extinguish_reaction	code/modules/antagonists/blob/blobstrains/blazing_oil.dm:16	B	no	-	proc
-proc	/datum/blobstrain/reagent/blazing_oil	damage_reaction	code/modules/antagonists/blob/blobstrains/blazing_oil.dm:19	B,damage,damage_type,damage_flag	no	-	proc
-type	/datum/blobstrain/reagent/cryogenic_poison	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/cryogenic_poison.dm:3	live	datum_blobstrain_reagent_cryogenic_poison	0	0
-type	/datum/blobstrain/reagent/distributed_neurons	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/distributed_neurons.dm:3	inert	datum_blobstrain_reagent_distributed_neurons	0	0
-proc	/datum/blobstrain/reagent/distributed_neurons	damage_reaction	code/modules/antagonists/blob/blobstrains/distributed_neurons.dm:14	blob_tile,damage,damage_type,damage_flag	no	-	proc
-type	/datum/blobstrain/reagent/electromagnetic_web	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/electromagnetic_web.dm:3	inert	datum_blobstrain_reagent_electromagnetic_web	0	0
-proc	/datum/blobstrain/reagent/electromagnetic_web	damage_reaction	code/modules/antagonists/blob/blobstrains/electromagnetic_web.dm:12	B,damage,damage_type,damage_flag	no	-	proc
-proc	/datum/blobstrain/reagent/electromagnetic_web	death_reaction	code/modules/antagonists/blob/blobstrains/electromagnetic_web.dm:17	B,damage_flag	no	-	proc
-type	/datum/blobstrain/reagent/energized_jelly	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/energized_jelly.dm:3	inert	datum_blobstrain_reagent_energized_jelly	0	0
-proc	/datum/blobstrain/reagent/energized_jelly	damage_reaction	code/modules/antagonists/blob/blobstrains/energized_jelly.dm:12	B,damage,damage_type,damage_flag	no	-	proc
-proc	/datum/blobstrain/reagent/energized_jelly	tesla_reaction	code/modules/antagonists/blob/blobstrains/energized_jelly.dm:17	B,power	no	-	proc
-proc	/datum/blobstrain/reagent/energized_jelly	emp_reaction	code/modules/antagonists/blob/blobstrains/energized_jelly.dm:20	B,severity	no	-	proc
-type	/datum/blobstrain/reagent/explosive_lattice	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/explosive_lattice.dm:3	inert	datum_blobstrain_reagent_explosive_lattice	0	0
-proc	/datum/blobstrain/reagent/explosive_lattice	damage_reaction	code/modules/antagonists/blob/blobstrains/explosive_lattice.dm:14	B,damage,damage_type,damage_flag	no	-	proc
-proc	/datum/blobstrain/reagent/explosive_lattice	on_sporedeath	code/modules/antagonists/blob/blobstrains/explosive_lattice.dm:21	dead_spore,death_cloud_size	no	-	proc
+type	/datum/blobstrain/reagent/blazing_oil	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/blazing_oil.dm:4	live	datum_blobstrain_reagent_blazing_oil	1	0
+proc	/datum/blobstrain/reagent/blazing_oil	extinguish_reaction	code/modules/antagonists/blob/blobstrains/blazing_oil.dm:16	B	yes	full	proc
+proc	/datum/blobstrain/reagent/blazing_oil	damage_reaction	code/modules/antagonists/blob/blobstrains/blazing_oil.dm:19	B,damage,damage_type,damage_flag	yes	full	proc
+type	/datum/blobstrain/reagent/cryogenic_poison	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/cryogenic_poison.dm:3	live	datum_blobstrain_reagent_cryogenic_poison	1	0
+type	/datum/blobstrain/reagent/distributed_neurons	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/distributed_neurons.dm:3	live	datum_blobstrain_reagent_distributed_neurons	1	0
+proc	/datum/blobstrain/reagent/distributed_neurons	damage_reaction	code/modules/antagonists/blob/blobstrains/distributed_neurons.dm:14	blob_tile,damage,damage_type,damage_flag	yes	full	proc
+type	/datum/blobstrain/reagent/electromagnetic_web	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/electromagnetic_web.dm:3	live	datum_blobstrain_reagent_electromagnetic_web	1	0
+proc	/datum/blobstrain/reagent/electromagnetic_web	damage_reaction	code/modules/antagonists/blob/blobstrains/electromagnetic_web.dm:12	B,damage,damage_type,damage_flag	yes	full	proc
+proc	/datum/blobstrain/reagent/electromagnetic_web	death_reaction	code/modules/antagonists/blob/blobstrains/electromagnetic_web.dm:17	B,damage_flag	yes	full	proc
+type	/datum/blobstrain/reagent/energized_jelly	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/energized_jelly.dm:3	live	datum_blobstrain_reagent_energized_jelly	1	0
+proc	/datum/blobstrain/reagent/energized_jelly	damage_reaction	code/modules/antagonists/blob/blobstrains/energized_jelly.dm:12	B,damage,damage_type,damage_flag	yes	full	proc
+proc	/datum/blobstrain/reagent/energized_jelly	tesla_reaction	code/modules/antagonists/blob/blobstrains/energized_jelly.dm:17	B,power	yes	full	proc
+proc	/datum/blobstrain/reagent/energized_jelly	emp_reaction	code/modules/antagonists/blob/blobstrains/energized_jelly.dm:20	B,severity	yes	full	proc
+type	/datum/blobstrain/reagent/explosive_lattice	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/explosive_lattice.dm:3	live	datum_blobstrain_reagent_explosive_lattice	1	0
+proc	/datum/blobstrain/reagent/explosive_lattice	damage_reaction	code/modules/antagonists/blob/blobstrains/explosive_lattice.dm:14	B,damage,damage_type,damage_flag	yes	full	proc
+proc	/datum/blobstrain/reagent/explosive_lattice	on_sporedeath	code/modules/antagonists/blob/blobstrains/explosive_lattice.dm:21	dead_spore,death_cloud_size	yes	full	proc
 type	/datum/blobstrain/reagent/networked_fibers	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/networked_fibers.dm:3	live	datum_blobstrain_reagent_networked_fibers	1	0
 proc	/datum/blobstrain/reagent/networked_fibers	expand_reaction	code/modules/antagonists/blob/blobstrains/networked_fibers.dm:14	spawning_blob,new_blob,chosen_turf,overmind	yes	full	proc
-type	/datum/blobstrain/reagent/pressurized_slime	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/pressurized_slime.dm:3	inert	datum_blobstrain_reagent_pressurized_slime	0	0
-proc	/datum/blobstrain/reagent/pressurized_slime	damage_reaction	code/modules/antagonists/blob/blobstrains/pressurized_slime.dm:15	B,damage,damage_type,damage_flag	no	-	proc
-proc	/datum/blobstrain/reagent/pressurized_slime	death_reaction	code/modules/antagonists/blob/blobstrains/pressurized_slime.dm:22	B,damage_flag	no	-	proc
-proc	/datum/blobstrain/reagent/pressurized_slime	extinguisharea	code/modules/antagonists/blob/blobstrains/pressurized_slime.dm:27	B,probchance	no	-	proc root
+type	/datum/blobstrain/reagent/pressurized_slime	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/pressurized_slime.dm:3	live	datum_blobstrain_reagent_pressurized_slime	1	0
+proc	/datum/blobstrain/reagent/pressurized_slime	damage_reaction	code/modules/antagonists/blob/blobstrains/pressurized_slime.dm:15	B,damage,damage_type,damage_flag	yes	full	proc
+proc	/datum/blobstrain/reagent/pressurized_slime	death_reaction	code/modules/antagonists/blob/blobstrains/pressurized_slime.dm:22	B,damage_flag	yes	full	proc
+proc	/datum/blobstrain/reagent/pressurized_slime	extinguisharea	code/modules/antagonists/blob/blobstrains/pressurized_slime.dm:27	B,probchance	yes	full	proc root
 type	/datum/blobstrain/reagent/reactive_spines	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/reactive_spines.dm:3	live	datum_blobstrain_reagent_reactive_spines	1	0
 proc	/datum/blobstrain/reagent/reactive_spines	damage_reaction	code/modules/antagonists/blob/blobstrains/reactive_spines.dm:15	B,damage,damage_type,damage_flag	yes	full	proc
-type	/datum/blobstrain/reagent/regenerative_materia	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/regenerative_materia.dm:3	live	datum_blobstrain_reagent_regenerative_materia	0	0
+type	/datum/blobstrain/reagent/regenerative_materia	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/regenerative_materia.dm:3	live	datum_blobstrain_reagent_regenerative_materia	1	0
 type	/datum/blobstrain/reagent/replicating_foam	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/replicating_foam.dm:2	live	datum_blobstrain_reagent_replicating_foam	1	0
 proc	/datum/blobstrain/reagent/replicating_foam	damage_reaction	code/modules/antagonists/blob/blobstrains/replicating_foam.dm:13	B,damage,damage_type,damage_flag	yes	full	proc
 proc	/datum/blobstrain/reagent/replicating_foam	expand_reaction	code/modules/antagonists/blob/blobstrains/replicating_foam.dm:24	B,newB,T,O	yes	full	proc
@@ -34071,15 +34071,15 @@ proc	/datum/blobstrain/reagent/shifting_fragments	expand_reaction	code/modules/a
 proc	/datum/blobstrain/reagent/shifting_fragments	damage_reaction	code/modules/antagonists/blob/blobstrains/shifting_fragments.dm:17	B,damage,damage_type,damage_flag	yes	full	proc
 type	/datum/blobstrain/reagent/synchronous_mesh	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/synchronous_mesh.dm:3	live	datum_blobstrain_reagent_synchronous_mesh	1	0
 proc	/datum/blobstrain/reagent/synchronous_mesh	damage_reaction	code/modules/antagonists/blob/blobstrains/synchronous_mesh.dm:14	B,damage,damage_type,damage_flag	yes	full	proc
-type	/datum/blobstrain/debris_devourer	/datum/blobstrain	code/modules/antagonists/blob/blobstrains/debris_devourer.dm:7	inert	datum_blobstrain_debris_devourer	0	0
-proc	/datum/blobstrain/debris_devourer	attack_living	code/modules/antagonists/blob/blobstrains/debris_devourer.dm:16	L,nearby_blobs	no	-	proc
-proc	/datum/blobstrain/debris_devourer	on_sporedeath	code/modules/antagonists/blob/blobstrains/debris_devourer.dm:21	spore,death_cloud_size	no	-	proc
-proc	/datum/blobstrain/debris_devourer	expand_reaction	code/modules/antagonists/blob/blobstrains/debris_devourer.dm:33	B,newB,T,O,coefficient	no	-	proc
-proc	/datum/blobstrain/debris_devourer	debris_attack	code/modules/antagonists/blob/blobstrains/debris_devourer.dm:37	attacking,source	no	-	proc root
-proc	/datum/blobstrain/debris_devourer	blobbernaut_attack	code/modules/antagonists/blob/blobstrains/debris_devourer.dm:54	blobbernaut,victim	no	-	proc
-proc	/datum/blobstrain/debris_devourer	damage_reaction	code/modules/antagonists/blob/blobstrains/debris_devourer.dm:58	B,damage,damage_type,damage_flag,coefficient	no	-	proc
-proc	/datum/blobstrain/debris_devourer	examine	code/modules/antagonists/blob/blobstrains/debris_devourer.dm:61	user	no	-	proc
-proc	/datum/blobstrain/debris_devourer	on_blobmob_atom_interacted	code/modules/antagonists/blob/blobstrains/debris_devourer.dm:76	minion,interacted_atom,adjacent,modifiers	no	-	proc
+type	/datum/blobstrain/debris_devourer	/datum/blobstrain	code/modules/antagonists/blob/blobstrains/debris_devourer.dm:7	live	datum_blobstrain_debris_devourer	1	0
+proc	/datum/blobstrain/debris_devourer	attack_living	code/modules/antagonists/blob/blobstrains/debris_devourer.dm:16	L,nearby_blobs	yes	full	proc
+proc	/datum/blobstrain/debris_devourer	on_sporedeath	code/modules/antagonists/blob/blobstrains/debris_devourer.dm:21	spore,death_cloud_size	yes	full	proc
+proc	/datum/blobstrain/debris_devourer	expand_reaction	code/modules/antagonists/blob/blobstrains/debris_devourer.dm:33	B,newB,T,O,coefficient	yes	full	proc
+proc	/datum/blobstrain/debris_devourer	debris_attack	code/modules/antagonists/blob/blobstrains/debris_devourer.dm:37	attacking,source	yes	full	proc root
+proc	/datum/blobstrain/debris_devourer	blobbernaut_attack	code/modules/antagonists/blob/blobstrains/debris_devourer.dm:54	blobbernaut,victim	yes	full	proc
+proc	/datum/blobstrain/debris_devourer	damage_reaction	code/modules/antagonists/blob/blobstrains/debris_devourer.dm:58	B,damage,damage_type,damage_flag,coefficient	yes	full	proc
+proc	/datum/blobstrain/debris_devourer	examine	code/modules/antagonists/blob/blobstrains/debris_devourer.dm:61	user	yes	full	proc
+proc	/datum/blobstrain/debris_devourer	on_blobmob_atom_interacted	code/modules/antagonists/blob/blobstrains/debris_devourer.dm:76	minion,interacted_atom,adjacent,modifiers	yes	full	proc
 type	/datum/blobstrain/multiplex	/datum/blobstrain	code/modules/antagonists/blob/blobstrains/multiplex.dm:2	inert	datum_blobstrain_multiplex	0	0
 proc	/datum/blobstrain/multiplex	New	code/modules/antagonists/blob/blobstrains/multiplex.dm:5	new_overmind,blobstrains	no	-	proc
 proc	/datum/blobstrain/multiplex	damage_reaction	code/modules/antagonists/blob/blobstrains/multiplex.dm:18	B,damage,damage_type,damage_flag,coefficient	no	-	proc
@@ -34120,31 +34120,31 @@ type	/datum/reagent/blob	/datum/reagent	code/modules/antagonists/blob/blobstrain
 proc	/datum/reagent/blob	New	code/modules/antagonists/blob/blobstrains/_reagent.dm:34		yes	full	proc
 proc	/datum/reagent/blob	return_mob_expose_reac_volume	code/modules/antagonists/blob/blobstrains/_reagent.dm:43	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	yes	full	proc root
 proc	/datum/reagent/blob	expose_mob	code/modules/antagonists/blob/blobstrains/_reagent.dm:49	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	yes	full	proc
-type	/datum/reagent/blob/blazing_oil	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/blazing_oil.dm:30	inert	datum_reagent_blob_blazing_oil	0	0
-proc	/datum/reagent/blob/blazing_oil	expose_mob	code/modules/antagonists/blob/blobstrains/blazing_oil.dm:34	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	no	-	proc
-type	/datum/reagent/blob/cryogenic_poison	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/cryogenic_poison.dm:14	inert	datum_reagent_blob_cryogenic_poison	0	0
-proc	/datum/reagent/blob/cryogenic_poison	expose_mob	code/modules/antagonists/blob/blobstrains/cryogenic_poison.dm:19	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	no	-	proc
-proc	/datum/reagent/blob/cryogenic_poison	on_mob_life	code/modules/antagonists/blob/blobstrains/cryogenic_poison.dm:28	exposed_mob,seconds_per_tick,metabolization_ratio	no	-	proc
-type	/datum/reagent/blob/distributed_neurons	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/distributed_neurons.dm:21	inert	datum_reagent_blob_distributed_neurons	0	0
-proc	/datum/reagent/blob/distributed_neurons	expose_mob	code/modules/antagonists/blob/blobstrains/distributed_neurons.dm:25	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	no	-	proc
-type	/datum/reagent/blob/electromagnetic_web	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/electromagnetic_web.dm:22	inert	datum_reagent_blob_electromagnetic_web	0	0
-proc	/datum/reagent/blob/electromagnetic_web	expose_mob	code/modules/antagonists/blob/blobstrains/electromagnetic_web.dm:26	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	no	-	proc
-type	/datum/reagent/blob/energized_jelly	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/energized_jelly.dm:25	inert	datum_reagent_blob_energized_jelly	0	0
-proc	/datum/reagent/blob/energized_jelly	expose_mob	code/modules/antagonists/blob/blobstrains/energized_jelly.dm:29	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	no	-	proc
-type	/datum/reagent/blob/explosive_lattice	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/explosive_lattice.dm:34	inert	datum_reagent_blob_explosive_lattice	0	0
-proc	/datum/reagent/blob/explosive_lattice	expose_mob	code/modules/antagonists/blob/blobstrains/explosive_lattice.dm:38	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	no	-	proc
+type	/datum/reagent/blob/blazing_oil	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/blazing_oil.dm:30	live	datum_reagent_blob_blazing_oil	1	0
+proc	/datum/reagent/blob/blazing_oil	expose_mob	code/modules/antagonists/blob/blobstrains/blazing_oil.dm:34	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	yes	full	proc
+type	/datum/reagent/blob/cryogenic_poison	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/cryogenic_poison.dm:14	live	datum_reagent_blob_cryogenic_poison	1	0
+proc	/datum/reagent/blob/cryogenic_poison	expose_mob	code/modules/antagonists/blob/blobstrains/cryogenic_poison.dm:19	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	yes	full	proc
+proc	/datum/reagent/blob/cryogenic_poison	on_mob_life	code/modules/antagonists/blob/blobstrains/cryogenic_poison.dm:28	exposed_mob,seconds_per_tick,metabolization_ratio	yes	full	proc
+type	/datum/reagent/blob/distributed_neurons	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/distributed_neurons.dm:21	live	datum_reagent_blob_distributed_neurons	1	0
+proc	/datum/reagent/blob/distributed_neurons	expose_mob	code/modules/antagonists/blob/blobstrains/distributed_neurons.dm:25	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	yes	full	proc
+type	/datum/reagent/blob/electromagnetic_web	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/electromagnetic_web.dm:22	live	datum_reagent_blob_electromagnetic_web	1	0
+proc	/datum/reagent/blob/electromagnetic_web	expose_mob	code/modules/antagonists/blob/blobstrains/electromagnetic_web.dm:26	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	yes	full	proc
+type	/datum/reagent/blob/energized_jelly	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/energized_jelly.dm:25	live	datum_reagent_blob_energized_jelly	1	0
+proc	/datum/reagent/blob/energized_jelly	expose_mob	code/modules/antagonists/blob/blobstrains/energized_jelly.dm:29	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	yes	full	proc
+type	/datum/reagent/blob/explosive_lattice	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/explosive_lattice.dm:34	live	datum_reagent_blob_explosive_lattice	1	0
+proc	/datum/reagent/blob/explosive_lattice	expose_mob	code/modules/antagonists/blob/blobstrains/explosive_lattice.dm:38	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	yes	full	proc
 type	/datum/reagent/blob/networked_fibers	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/networked_fibers.dm:32	live	datum_reagent_blob_networked_fibers	1	0
 proc	/datum/reagent/blob/networked_fibers	expose_mob	code/modules/antagonists/blob/blobstrains/networked_fibers.dm:36	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	yes	full	proc
-type	/datum/reagent/blob/pressurized_slime	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/pressurized_slime.dm:38	inert	datum_reagent_blob_pressurized_slime	0	0
-proc	/datum/reagent/blob/pressurized_slime	expose_mob	code/modules/antagonists/blob/blobstrains/pressurized_slime.dm:42	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	no	-	proc
+type	/datum/reagent/blob/pressurized_slime	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/pressurized_slime.dm:38	live	datum_reagent_blob_pressurized_slime	1	0
+proc	/datum/reagent/blob/pressurized_slime	expose_mob	code/modules/antagonists/blob/blobstrains/pressurized_slime.dm:42	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	yes	full	proc
 type	/datum/reagent/blob/reactive_spines	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/reactive_spines.dm:33	live	datum_reagent_blob_reactive_spines	1	0
 proc	/datum/reagent/blob/reactive_spines	return_mob_expose_reac_volume	code/modules/antagonists/blob/blobstrains/reactive_spines.dm:37	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	yes	full	proc
 proc	/datum/reagent/blob/reactive_spines	expose_mob	code/modules/antagonists/blob/blobstrains/reactive_spines.dm:42	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	yes	full	proc
-type	/datum/reagent/blob/regenerative_materia	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/regenerative_materia.dm:14	inert	datum_reagent_blob_regenerative_materia	0	0
-proc	/datum/reagent/blob/regenerative_materia	expose_mob	code/modules/antagonists/blob/blobstrains/regenerative_materia.dm:19	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	no	-	proc
-proc	/datum/reagent/blob/regenerative_materia	on_mob_life	code/modules/antagonists/blob/blobstrains/regenerative_materia.dm:29	metabolizer,seconds_per_tick,metabolization_ratio	no	-	proc
-proc	/datum/reagent/blob/regenerative_materia	on_mob_metabolize	code/modules/antagonists/blob/blobstrains/regenerative_materia.dm:34	metabolizer	no	-	proc
-proc	/datum/reagent/blob/regenerative_materia	on_mob_end_metabolize	code/modules/antagonists/blob/blobstrains/regenerative_materia.dm:38	metabolizer	no	-	proc
+type	/datum/reagent/blob/regenerative_materia	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/regenerative_materia.dm:14	live	datum_reagent_blob_regenerative_materia	1	0
+proc	/datum/reagent/blob/regenerative_materia	expose_mob	code/modules/antagonists/blob/blobstrains/regenerative_materia.dm:19	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	yes	full	proc
+proc	/datum/reagent/blob/regenerative_materia	on_mob_life	code/modules/antagonists/blob/blobstrains/regenerative_materia.dm:29	metabolizer,seconds_per_tick,metabolization_ratio	yes	full	proc
+proc	/datum/reagent/blob/regenerative_materia	on_mob_metabolize	code/modules/antagonists/blob/blobstrains/regenerative_materia.dm:34	metabolizer	yes	full	proc
+proc	/datum/reagent/blob/regenerative_materia	on_mob_end_metabolize	code/modules/antagonists/blob/blobstrains/regenerative_materia.dm:38	metabolizer	yes	full	proc
 type	/datum/reagent/blob/replicating_foam	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/replicating_foam.dm:29	live	datum_reagent_blob_replicating_foam	1	0
 proc	/datum/reagent/blob/replicating_foam	expose_mob	code/modules/antagonists/blob/blobstrains/replicating_foam.dm:33	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	yes	full	proc
 type	/datum/reagent/blob/shifting_fragments	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/shifting_fragments.dm:31	live	datum_reagent_blob_shifting_fragments	1	0
@@ -54640,9 +54640,9 @@ proc	/mob/living/basic/blob_minion/spore/minion	on_strain_updated	code/modules/m
 type	/mob/living/basic/blob_minion/spore/minion/weak	/mob/living/basic/blob_minion/spore/minion	code/modules/mob/living/basic/blob_minions/blob_spore.dm:107	inert	mob_living_basic_blob_minion_spore_minion_weak	0	0
 proc	/mob/living/basic/blob_minion/spore/minion/weak	zombify	code/modules/mob/living/basic/blob_minions/blob_spore.dm:115		no	-	proc
 proc	/mob/living/basic/blob_minion/spore/minion/weak	on_strain_updated	code/modules/mob/living/basic/blob_minions/blob_spore.dm:118		no	-	proc
-type	/mob/living/basic/blob_minion/spore/independent	/mob/living/basic/blob_minion/spore	code/modules/mob/living/basic/blob_minions/blob_spore.dm:125	inert	mob_living_basic_blob_minion_spore_independent	0	0
-proc	/mob/living/basic/blob_minion/spore/independent	Initialize	code/modules/mob/living/basic/blob_minions/blob_spore.dm:130	mapload	no	-	proc
-proc	/mob/living/basic/blob_minion/spore/independent	on_assumed_control	code/modules/mob/living/basic/blob_minions/blob_spore.dm:141		no	-	proc root
+type	/mob/living/basic/blob_minion/spore/independent	/mob/living/basic/blob_minion/spore	code/modules/mob/living/basic/blob_minions/blob_spore.dm:125	live	mob_living_basic_blob_minion_spore_independent	1	0
+proc	/mob/living/basic/blob_minion/spore/independent	Initialize	code/modules/mob/living/basic/blob_minions/blob_spore.dm:130	mapload	yes	full	proc
+proc	/mob/living/basic/blob_minion/spore/independent	on_assumed_control	code/modules/mob/living/basic/blob_minions/blob_spore.dm:141		yes	full	proc root
 type	/mob/living/basic/blob_minion/zombie	/mob/living/basic/blob_minion	code/modules/mob/living/basic/blob_minions/blob_zombie.dm:3	live	mob_living_basic_blob_minion_zombie	1	0
 proc	/mob/living/basic/blob_minion/zombie	Initialize	code/modules/mob/living/basic/blob_minions/blob_zombie.dm:32	mapload	yes	full	proc
 proc	/mob/living/basic/blob_minion/zombie	death	code/modules/mob/living/basic/blob_minions/blob_zombie.dm:37	gibbed	yes	full	proc
@@ -54655,17 +54655,17 @@ proc	/mob/living/basic/blob_minion/zombie	consume_corpse	code/modules/mob/living
 proc	/mob/living/basic/blob_minion/zombie	on_corpse_revived	code/modules/mob/living/basic/blob_minions/blob_zombie.dm:83		yes	full	proc root
 type	/mob/living/basic/blob_minion/zombie/controlled	/mob/living/basic/blob_minion/zombie	code/modules/mob/living/basic/blob_minions/blob_zombie.dm:91	live	mob_living_basic_blob_minion_zombie_controlled	1	0
 proc	/mob/living/basic/blob_minion/zombie/controlled	consume_corpse	code/modules/mob/living/basic/blob_minions/blob_zombie.dm:91	new_corpse	yes	full	proc
-type	/mob/living/basic/blob_minion/blobbernaut	/mob/living/basic/blob_minion	code/modules/mob/living/basic/blob_minions/blobbernaut.dm:6	inert	mob_living_basic_blob_minion_blobbernaut	0	0
-proc	/mob/living/basic/blob_minion/blobbernaut	Initialize	code/modules/mob/living/basic/blob_minions/blobbernaut.dm:37	mapload	no	-	proc
-proc	/mob/living/basic/blob_minion/blobbernaut	death	code/modules/mob/living/basic/blob_minions/blobbernaut.dm:54	gibbed	no	-	proc
-proc	/mob/living/basic/blob_minion/blobbernaut	create_mob_hud	code/modules/mob/living/basic/blob_minions/blobbernaut.dm:60		no	-	proc
-proc	/mob/living/basic/blob_minion/blobbernaut	on_strain_updated	code/modules/mob/living/basic/blob_minions/blobbernaut.dm:66	overmind,new_strain	no	-	proc
-proc	/mob/living/basic/blob_minion/blobbernaut	update_overlays	code/modules/mob/living/basic/blob_minions/blobbernaut.dm:87		no	-	proc
-type	/mob/living/basic/blob_minion/blobbernaut/minion	/mob/living/basic/blob_minion/blobbernaut	code/modules/mob/living/basic/blob_minions/blobbernaut.dm:109	inert	mob_living_basic_blob_minion_blobbernaut_minion	0	0
-proc	/mob/living/basic/blob_minion/blobbernaut/minion	Life	code/modules/mob/living/basic/blob_minions/blobbernaut.dm:111	seconds_per_tick	no	-	proc
-proc	/mob/living/basic/blob_minion/blobbernaut/minion	assign_key	code/modules/mob/living/basic/blob_minions/blobbernaut.dm:164	ckey,blobstrain	no	-	proc root
-proc	/mob/living/basic/blob_minion/blobbernaut/minion	on_factory_destroyed	code/modules/mob/living/basic/blob_minions/blobbernaut.dm:176		no	-	proc
-type	/mob/living/basic/blob_minion/blobbernaut/independent	/mob/living/basic/blob_minion/blobbernaut	code/modules/mob/living/basic/blob_minions/blobbernaut.dm:183	inert	mob_living_basic_blob_minion_blobbernaut_independent	0	0
+type	/mob/living/basic/blob_minion/blobbernaut	/mob/living/basic/blob_minion	code/modules/mob/living/basic/blob_minions/blobbernaut.dm:6	live	mob_living_basic_blob_minion_blobbernaut	1	0
+proc	/mob/living/basic/blob_minion/blobbernaut	Initialize	code/modules/mob/living/basic/blob_minions/blobbernaut.dm:37	mapload	yes	full	proc
+proc	/mob/living/basic/blob_minion/blobbernaut	death	code/modules/mob/living/basic/blob_minions/blobbernaut.dm:54	gibbed	yes	full	proc
+proc	/mob/living/basic/blob_minion/blobbernaut	create_mob_hud	code/modules/mob/living/basic/blob_minions/blobbernaut.dm:60		yes	full	proc
+proc	/mob/living/basic/blob_minion/blobbernaut	on_strain_updated	code/modules/mob/living/basic/blob_minions/blobbernaut.dm:66	overmind,new_strain	yes	full	proc
+proc	/mob/living/basic/blob_minion/blobbernaut	update_overlays	code/modules/mob/living/basic/blob_minions/blobbernaut.dm:87		yes	full	proc
+type	/mob/living/basic/blob_minion/blobbernaut/minion	/mob/living/basic/blob_minion/blobbernaut	code/modules/mob/living/basic/blob_minions/blobbernaut.dm:109	live	mob_living_basic_blob_minion_blobbernaut_minion	1	0
+proc	/mob/living/basic/blob_minion/blobbernaut/minion	Life	code/modules/mob/living/basic/blob_minions/blobbernaut.dm:111	seconds_per_tick	yes	full	proc
+proc	/mob/living/basic/blob_minion/blobbernaut/minion	assign_key	code/modules/mob/living/basic/blob_minions/blobbernaut.dm:164	ckey,blobstrain	yes	full	proc root
+proc	/mob/living/basic/blob_minion/blobbernaut/minion	on_factory_destroyed	code/modules/mob/living/basic/blob_minions/blobbernaut.dm:176		yes	full	proc
+type	/mob/living/basic/blob_minion/blobbernaut/independent	/mob/living/basic/blob_minion/blobbernaut	code/modules/mob/living/basic/blob_minions/blobbernaut.dm:183	live	mob_living_basic_blob_minion_blobbernaut_independent	0	0
 type	/mob/living/basic/clown	/mob/living/basic	code/modules/mob/living/basic/clown/clown.dm:2	live	mob_living_basic_clown	1	0
 proc	/mob/living/basic/clown	Initialize	code/modules/mob/living/basic/clown/clown.dm:43	mapload	yes	full	proc
 proc	/mob/living/basic/clown	retaliate_callback	code/modules/mob/living/basic/clown/clown.dm:56	attacker	yes	full	proc root
@@ -55865,7 +55865,7 @@ proc	/mob/living/brain	send_applicable_messages	code/modules/mob/living/brain/br
 proc	/mob/living/brain	get_visible_suicide_message	code/modules/mob/living/brain/brain.dm:46		yes	full	proc
 proc	/mob/living/brain	apply_suicide_damage	code/modules/mob/living/brain/brain.dm:49	suicide_tool,damage_type	yes	full	proc
 proc	/mob/living/brain	ex_act	code/modules/mob/living/brain/brain.dm:52		yes	full	proc
-proc	/mob/living/brain	blob_act	code/modules/mob/living/brain/brain.dm:55	B	no	-	proc
+proc	/mob/living/brain	blob_act	code/modules/mob/living/brain/brain.dm:55	B	yes	full	proc
 proc	/mob/living/brain	get_eye_protection	code/modules/mob/living/brain/brain.dm:58		yes	full	proc
 proc	/mob/living/brain	get_ear_protection	code/modules/mob/living/brain/brain.dm:61	ignore_deafness	yes	full	proc
 proc	/mob/living/brain	flash_act	code/modules/mob/living/brain/brain.dm:64	intensity,override_blindness_check,affect_silicon,visual,type,length	yes	full	proc
@@ -56422,7 +56422,7 @@ proc	/mob/eye/blob	set_strain	code/modules/antagonists/blob/overmind.dm:110	new_
 proc	/mob/eye/blob	can_z_move	code/modules/antagonists/blob/overmind.dm:130	direction,start,destination,z_move_flags,rider	yes	full	proc
 proc	/mob/eye/blob	is_valid_turf	code/modules/antagonists/blob/overmind.dm:142	tile	yes	full	proc root
 proc	/mob/eye/blob	process	code/modules/antagonists/blob/overmind.dm:148		yes	full	proc
-proc	/mob/eye/blob	create_spore	code/modules/antagonists/blob/overmind.dm:185	spore_turf,spore_type	stub	deferred	proc root
+proc	/mob/eye/blob	create_spore	code/modules/antagonists/blob/overmind.dm:185	spore_turf,spore_type	yes	full	proc root
 proc	/mob/eye/blob	register_new_minion	code/modules/antagonists/blob/overmind.dm:191	minion	yes	full	proc root
 proc	/mob/eye/blob	clear_biohazard_display	code/modules/antagonists/blob/overmind.dm:195		yes	full	proc root
 proc	/mob/eye/blob	begin_victory	code/modules/antagonists/blob/overmind.dm:199		yes	full	proc root
@@ -56448,9 +56448,9 @@ proc	/mob/eye/blob	jump_to_node	code/modules/antagonists/blob/powers.dm:91		yes	
 proc	/mob/eye/blob	create_special	code/modules/antagonists/blob/powers.dm:109	price,blobstrain,min_separation,needs_node,tile	yes	full	proc root
 proc	/mob/eye/blob	toggle_node_req	code/modules/antagonists/blob/powers.dm:143		yes	full	proc root
 proc	/mob/eye/blob	create_shield	code/modules/antagonists/blob/powers.dm:151	tile	yes	full	proc root
-proc	/mob/eye/blob	create_blobbernaut	code/modules/antagonists/blob/powers.dm:174		stub	not_translated	proc root
-proc	/mob/eye/blob	pick_blobbernaut_candidate	code/modules/antagonists/blob/powers.dm:194	factory	stub	not_translated	proc root
-proc	/mob/eye/blob	on_poll_concluded	code/modules/antagonists/blob/powers.dm:213	factory,ghost	stub	not_translated	proc root
+proc	/mob/eye/blob	create_blobbernaut	code/modules/antagonists/blob/powers.dm:174		yes	full	proc root
+proc	/mob/eye/blob	pick_blobbernaut_candidate	code/modules/antagonists/blob/powers.dm:194	factory	yes	full	proc root
+proc	/mob/eye/blob	on_poll_concluded	code/modules/antagonists/blob/powers.dm:213	factory,ghost	yes	full	proc root
 proc	/mob/eye/blob	relocate_core	code/modules/antagonists/blob/powers.dm:227		yes	full	proc root
 proc	/mob/eye/blob	remove_blob	code/modules/antagonists/blob/powers.dm:255	tile	yes	full	proc root
 proc	/mob/eye/blob	expand_blob	code/modules/antagonists/blob/powers.dm:278	tile	yes	full	proc root
@@ -105290,11 +105290,11 @@ proc	/obj/structure/blob/special/factory	scannerreport	code/modules/antagonists/
 proc	/obj/structure/blob/special/factory	creation_action	code/modules/antagonists/blob/structures/factory.dm:30		yes	full	proc
 proc	/obj/structure/blob/special/factory	Destroy	code/modules/antagonists/blob/structures/factory.dm:34		yes	full	proc
 proc	/obj/structure/blob/special/factory	Be_Pulsed	code/modules/antagonists/blob/structures/factory.dm:41		yes	full	proc
-proc	/obj/structure/blob/special/factory	register_mob	code/modules/antagonists/blob/structures/factory.dm:55	blob_mob	stub	not_translated	proc root
+proc	/obj/structure/blob/special/factory	register_mob	code/modules/antagonists/blob/structures/factory.dm:55	blob_mob	yes	full	proc root
 proc	/obj/structure/blob/special/factory	on_spore_died	code/modules/antagonists/blob/structures/factory.dm:62	dead_spore	yes	full	proc root
 proc	/obj/structure/blob/special/factory	on_spore_lost	code/modules/antagonists/blob/structures/factory.dm:67	dead_spore	yes	full	proc root
 proc	/obj/structure/blob/special/factory	on_zombie_created	code/modules/antagonists/blob/structures/factory.dm:72	spore,zombie	yes	full	proc root
-proc	/obj/structure/blob/special/factory	assign_blobbernaut	code/modules/antagonists/blob/structures/factory.dm:77	new_naut	stub	not_translated	proc root
+proc	/obj/structure/blob/special/factory	assign_blobbernaut	code/modules/antagonists/blob/structures/factory.dm:77	new_naut	yes	full	proc root
 proc	/obj/structure/blob/special/factory	on_blobbernaut_death	code/modules/antagonists/blob/structures/factory.dm:92	death_naut	yes	full	proc root
 type	/obj/structure/blob/special/node	/obj/structure/blob/special	code/modules/antagonists/blob/structures/node.dm:2	live	obj_structure_blob_special_node	1	0
 proc	/obj/structure/blob/special/node	Initialize	code/modules/antagonists/blob/structures/node.dm:22	mapload	yes	full	proc
