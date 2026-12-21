@@ -155,3 +155,19 @@ public partial class turf_closed_wall_concrete_reinforced : turf_closed_wall_con
         return null;
     }
 }
+
+// tg: code/game/turfs/closed/wall/concrete_walls.dm:118
+public partial class turf_closed_wall_concrete_reinforced : turf_closed_wall_concrete
+{
+    // tg: code/game/turfs/closed/wall/concrete_walls.dm:118
+    public override async DmTask<object> rust_turf(float? magic = null)
+    {
+        // tg: call(src, /turf/closed/wall/r_wall::rust_turf())(magic): the reinforced wall's body; its ..() is the plain wall's
+        if (HAS_TRAIT(this, TRAIT_RUSTY))
+        {
+            await ChangeTurf(typeof(turf_closed_wall_rust));
+            return TRUE;
+        }
+        return await base.rust_turf(magic);
+    }
+}

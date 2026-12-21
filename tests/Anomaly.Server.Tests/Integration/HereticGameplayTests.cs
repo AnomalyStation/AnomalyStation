@@ -23,7 +23,8 @@ namespace Anomaly.Server.Tests.Integration;
 /// crewman offered with a suit and latex gloves rises as a shattered risen in his own body; a locker offered with a codex links to
 /// the Mansus the ritual loads, which takes the heretic and refuses a stunned crewman. A heretic's click on a crewman with the
 /// Crimson Cleaver cuts him and heals the heretic with his life. A heretic of the Path of Ash presses the button of Volcano Blast and
-/// sets the crewman beside him ablaze, then the button of Ashen Passage, which takes him out of the world and back.
+/// sets the crewman beside him ablaze, then the button of Ashen Passage, which takes him out of the world and back. A heretic of the Path of Rust presses the button of
+/// Aggressive Spread and the floor around him rusts.
 /// </summary>
 public class HereticGameplayTests
 {
@@ -577,6 +578,39 @@ public class HereticGameplayTests
         Assert.True(In(w, () => get_dist(crewman, heretic) <= 1));
         Assert.True(In(w, () => Dm.num(crewman.get_brute_loss())) >= before + 30);
         Assert.NotNull(In(w, () => crewman.has_status_effect(typeof(datum_status_effect_void_chill))));
+
+        Assert.Empty(runtimes);
+    }
+
+    [MetaServerFact]
+    public void On_MetaStation_a_rust_heretic_presses_Aggressive_Spread_to_rust_the_floor_around_him()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19638, TimeoutSteps = 60000 },
+            MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
+        RealHeadlessWorld.Player her = w.Join("Heretic");
+        var heretic = (mob_living_carbon_human)w.MobOf(her);
+        w.Run(4 * Second);
+        var runtimes = new List<Exception>();
+        Action<Exception> previous = w.World.RuntimeErrorSink;
+        w.World.RuntimeErrorSink = e => { runtimes.Add(e); previous?.Invoke(e); };
+
+        Do(w, () => Waiting.NoSleep(heretic.mind.add_antag_datum(typeof(datum_antagonist_heretic))));
+        w.Run(2 * Second);
+        var spread = In(w, () =>
+        {
+            var antag = GET_HERETIC(heretic);
+            Waiting.NoSleep(antag.gain_knowledge(typeof(datum_heretic_knowledge_limited_amount_starting_base_rust), HERETIC_KNOWLEDGE_START));
+            Waiting.NoSleep(antag.gain_knowledge(typeof(datum_heretic_knowledge_spell_area_conversion)));
+            return Dm.locate<datum_action_cooldown_spell_aoe_rust_conversion>(heretic.actions);
+        });
+        w.Run(Second);
+        Assert.NotNull(spread);
+        Assert.False(In(w, () => Dm.each<turf>(RANGE_TURFS(3, get_turf(heretic))).Any(t => HAS_TRAIT(t, TRAIT_RUSTY))));
+
+        long button = In(w, () => ((atom_movable_screen_movable_action_button)spread.viewers[heretic.hud_used]).dm_id);
+        Assert.True(her.Session.Click(new ClickTarget(TargetKind.Screen, button, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None));
+        w.Run(2 * Second);
+        Assert.True(In(w, () => Dm.each<turf>(RANGE_TURFS(3, get_turf(heretic))).Any(t => HAS_TRAIT(t, TRAIT_RUSTY) || t is turf_open_floor_plating)));
 
         Assert.Empty(runtimes);
     }

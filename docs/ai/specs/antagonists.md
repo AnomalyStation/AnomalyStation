@@ -83,7 +83,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A14 | Nightmare, paradox clone, slaughter and laughter demons, the wizard's last rows | 2 | 10 | 1.5 d | done (two parts: the nightmare and the paradox clone; the demons and the wizard's last rows) |
 | A15 | Revenant | 1 | 6 | 1.5 d | done (branch a15, 3 parts) |
 | A16 | Spies | 1 | 3 | 1.5 d | done |
-| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core; b1 done: the sacrifice; b2 done: tier one and tier two side knowledge with the curses; b3 done (part 1: the rune carver, the armour, the Mask of Madness, the forced combat; part 2: the Shattered Ritual and the ghoul, the Mansus backdoor; part 3: tier four, Space Phase, the Crimson Cleaver, the Lionhunter's Rifle); c1 done: the Path of Ash; c2 done: the Path of Void and the roundstart ruleset live; next c3, the Path of Rust) |
+| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core; b1 done: the sacrifice; b2 done: tier one and tier two side knowledge with the curses; b3 done (part 1: the rune carver, the armour, the Mask of Madness, the forced combat; part 2: the Shattered Ritual and the ghoul, the Mansus backdoor; part 3: tier four, Space Phase, the Crimson Cleaver, the Lionhunter's Rifle); c1 done: the Path of Ash; c2 done: the Path of Void and the roundstart ruleset live; d1 done: the Path of Rust) |
 | A18 | Blood cult | 3 (a-c) | 30 | 5 d | planned |
 | A19 | Abductors | 2 (a-b) | 11 | 3 d | planned |
 | A20 | The blob's finish (blob.md B4-B7) | 4 (a-d) | 11 | 6 d | planned |
@@ -509,7 +509,18 @@ the heretic alternate appearance and `issnowturf`. The void blade, the storm wea
 void column is in `ported_heretic_paths` (DV1455, now ash and void). The roundstart ruleset "Roundstart Heretics" is live with tg's
 weight 3 and minimum population 30 (DV346 no longer lists it). Tests: HereticVoidPathTests 9, Meta HereticGameplayTests 1 more (Void
 Pull through a client's action button) and HereticRoundstartGameplayTests 1 (the ruleset forced from the Dynamic panel makes a heretic),
-DynamicTests moved the heretics to the live list. Next: c3.
+DynamicTests moved the heretics to the live list.
+
+**A17 d1** (the heretic's Path of Rust). `knowledge/rust_lore.dm` whole (Blacksmith's Tale and its grasp, Leeching Walk, the rust armour,
+Rust Construction, Aggressive Spread, the rust blade upgrade, Rust Charge, Entropic Plume and the rust ascension with its spreading
+rust), `magic/rust_charge.dm`, `rust_construction.dm`, `rust_wave.dm` and `aggressive_spread.dm`, `elements/rust.dm` whole with the
+`rust_turf` and `rust_heretic_act` sites of the walls (plain, reinforced, titanium, plastitanium, concrete), floors, windoors and
+machines, the rust mark and the rust passive, the rust blade, the rust robes (`items/heretic_armor.dm`), the rust sower and its
+reagent (`items/heretic_grenade.dm`), the rust walker (`basic/heretic/rust_walker.dm`) and the rusting painting's tile rust. A rusted
+floor turns into plating that is rusted in the same call, as tg does. The rust column is in `ported_heretic_paths` (DV1455, now ash,
+void and rust). Left (not-translated section 399): the cult's item dispenser and harvester rust reactions, which wait for A18.
+Tests: HereticRustPathTests 8 (seeds 19630-19637), Meta HereticGameplayTests 1 more (Aggressive Spread through a client's action
+button, seed 19638), HereticTests moved to three open paths. Next: d2 (the flesh path).
 
 **A23 a** (the space pirates). The antagonist and its team (`pirate.dm`: piratespeak, the crew's loot objective counted at the
 cargo hold pad of the pirates' ship, the round-end report), the nine gangs (`pirate_gangs.dm`: the light pool of rogues,

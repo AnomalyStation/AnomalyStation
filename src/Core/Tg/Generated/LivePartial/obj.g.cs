@@ -137,15 +137,6 @@ public partial class obj_machinery_door_window
         return DmTask<object>.FromResult(default);
     }
 
-    // tg: code/game/machinery/doors/windowdoor.dm:355
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P3
-    [DmGeneratedStub]
-    public override DmTask<object> rust_heretic_act(object rust_strength = null)
-    {
-        Dm.Deferred("code/game/machinery/doors/windowdoor.dm:355", "rust_heretic_act: antagonist, engine, mech and other parity-tier interactions (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
     // tg: code/modules/mod/modules/modules_ninja.dm:663
     // STUB(M10+): docs/ai/specs/live-partial.txt, section P3
     [DmGeneratedStub]

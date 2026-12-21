@@ -184,3 +184,33 @@ public partial class turf_closed_wall_mineral_plastitanium_explosive : turf_clos
         return base.ex_act(severity, target, __extra);
     }
 }
+
+// tg: code/game/turfs/closed/wall/mineral_walls.dm:307
+public partial class turf_closed_wall_mineral_titanium : turf_closed_wall_mineral
+{
+    // tg: code/game/turfs/closed/wall/mineral_walls.dm:307
+    public override async DmTask<object> rust_turf(float? magic = null)
+    {
+        if (HAS_TRAIT(this, TRAIT_RUSTY))
+        {
+            await ChangeTurf(typeof(turf_closed_wall_rust));
+            return TRUE;
+        }
+        return await base.rust_turf(magic);
+    }
+}
+
+// tg: code/game/turfs/closed/wall/mineral_walls.dm:399
+public partial class turf_closed_wall_mineral_plastitanium : turf_closed_wall_mineral
+{
+    // tg: code/game/turfs/closed/wall/mineral_walls.dm:399
+    public override async DmTask<object> rust_turf(float? magic = null)
+    {
+        if (HAS_TRAIT(this, TRAIT_RUSTY))
+        {
+            await ChangeTurf(typeof(turf_closed_wall_rust));
+            return TRUE;
+        }
+        return await base.rust_turf(magic);
+    }
+}

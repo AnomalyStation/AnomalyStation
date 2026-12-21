@@ -22,67 +22,6 @@ public partial class turf_closed_wall
         Dm.Deferred("code/game/turfs/closed/walls.dm:278", "narsie_act: antagonist, engine, mech and other parity-tier interactions (M10+)");
         return DmTask<object>.FromResult(default);
     }
-
-    // tg: code/game/turfs/closed/walls.dm:331
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
-    [DmGeneratedStub]
-    public override DmTask<object> rust_turf(float? magic = null)
-    {
-        Dm.Deferred("code/game/turfs/closed/walls.dm:331", "rust_turf: antagonist, engine, mech and other parity-tier interactions (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/turfs/closed/wall/concrete_walls.dm:98
-public partial class turf_closed_wall_concrete_reinforced
-{
-    // tg: code/game/turfs/closed/wall/concrete_walls.dm:118
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section The
-    [DmGeneratedStub]
-    public override DmTask<object> rust_turf(float? magic = null)
-    {
-        Dm.Deferred("code/game/turfs/closed/wall/concrete_walls.dm:118", "rust_turf: antagonist, engine, mech and other parity-tier interactions (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/turfs/closed/wall/mineral_walls.dm:267
-public partial class turf_closed_wall_mineral_titanium
-{
-    // tg: code/game/turfs/closed/wall/mineral_walls.dm:307
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M10
-    [DmGeneratedStub]
-    public override DmTask<object> rust_turf(float? magic = null)
-    {
-        Dm.Deferred("code/game/turfs/closed/wall/mineral_walls.dm:307", "rust_turf: antagonist, engine, mech and other parity-tier interactions (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/turfs/closed/wall/mineral_walls.dm:316
-public partial class turf_closed_wall_mineral_plastitanium
-{
-    // tg: code/game/turfs/closed/wall/mineral_walls.dm:399
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask<object> rust_turf(float? magic = null)
-    {
-        Dm.Deferred("code/game/turfs/closed/wall/mineral_walls.dm:399", "rust_turf: antagonist, engine, mech and other parity-tier interactions (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/turfs/closed/wall/reinf_walls.dm:2
-public partial class turf_closed_wall_r_wall
-{
-    // tg: code/game/turfs/closed/wall/reinf_walls.dm:232
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
-    [DmGeneratedStub]
-    public override DmTask<object> rust_turf(float? magic = null)
-    {
-        Dm.Deferred("code/game/turfs/closed/wall/reinf_walls.dm:232", "rust_turf: antagonist, engine, mech and other parity-tier interactions (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
 }
 
 // tg: code/game/turfs/open/floor.dm:3
@@ -94,15 +33,6 @@ public partial class turf_open_floor
     public override DmTask<object> narsie_act(params object[] __extra)
     {
         Dm.Deferred("code/game/turfs/open/floor.dm:202", "narsie_act: antagonist, engine, mech and other parity-tier interactions (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
-    // tg: code/game/turfs/open/floor.dm:367
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
-    [DmGeneratedStub]
-    public override DmTask<object> rust_turf(float? magic = null)
-    {
-        Dm.Deferred("code/game/turfs/open/floor.dm:367", "rust_turf: antagonist, engine, mech and other parity-tier interactions (M10+)");
         return DmTask<object>.FromResult(default);
     }
 }

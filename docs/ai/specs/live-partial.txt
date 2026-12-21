@@ -25,17 +25,13 @@
 /obj/machinery/door/airlock	narsie_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/machinery/door/airlock	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/machinery/door/window	narsie_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
-/obj/machinery/door/window	rust_heretic_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/machinery/door/window	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 
 ## P4 (M3): turfs, structures, smoothing, spawners, decals, undertile
 # The M3 contracts step (phase B) wrote these first rows: the procs of the types that are live in M3 that a later
 # milestone translates. The package translates the rest of each type's procs (or adds rows) to make the type live.
 /turf/closed/wall	narsie_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
-/turf/closed/wall	rust_turf	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
-/turf/closed/wall/r_wall	rust_turf	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /turf/open/floor	narsie_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
-/turf/open/floor	rust_turf	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 # M3 P4: the hidden infrastructure (pipes, cables, disposal pipes) is live for its undertile lines; the rest of their procs:
 /obj/structure/cable	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/structure/cable	ninjadrain_charge	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
@@ -201,7 +197,6 @@
 
 ## M10 slice G (D272): shuttles
 /datum/controller/subsystem/shuttle	Recover	M10+	deferred	the Master's restart of a subsystem (slice H)
-/turf/closed/wall/mineral/titanium	rust_turf	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/machinery/computer/communications	send_cross_comms_message	M10+	deferred	the cross-server messages (no other server is configured)
 /obj/machinery/computer/communications	Topic	M10+	deferred	the admins' cross-server message links (admin tools, M10+)
 /obj/machinery/computer/communications	can_send_messages_to_other_sectors	M10+	deferred	the cross-server messages (no other server is configured)
@@ -239,7 +234,6 @@
 
 ## Gaps G2 (D291): the floors with their own procs, the mineral rocks, the plastitanium walls
 /turf/open/floor/carpet	narsie_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
-/turf/closed/wall/mineral/plastitanium	rust_turf	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 
 ## Gaps G4 (D291): the memories
 
@@ -412,7 +406,6 @@
 ## The MetaStation leftovers' photography (gaps MT3)
 
 ## The MetaStation leftovers' small mechanics (gaps MT5)
-/turf/closed/wall/concrete/reinforced	rust_turf	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 
 ## The blob B1 (D358): the blob grows; docs/ai/specs/blob.md section 4
 # The overmind's speech and clicks came with its player (B3); the spores, zombies and blobbernauts come with the minions (B5): the HUD's

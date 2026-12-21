@@ -268,9 +268,9 @@ public partial class datum_action_cooldown_mob_cooldown_charge_hallucination_cha
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/rust_charge.dm:3
-[DmPath("/datum/action/cooldown/mob_cooldown/charge/rust"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_charge_rust : datum_action_cooldown_mob_cooldown_charge
+// tg: code/modules/antagonists/heretic/magic/rust_charge.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/charge/rust")]
+public partial class datum_action_cooldown_mob_cooldown_charge_rust
 {
     // tg: code/modules/antagonists/heretic/magic/rust_charge.dm:3
     public datum_action_cooldown_mob_cooldown_charge_rust()
@@ -4722,9 +4722,9 @@ public partial class datum_action_cooldown_spell_pointed_mind_gate : datum_actio
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/rust_construction.dm:2
-[DmPath("/datum/action/cooldown/spell/pointed/rust_construction"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_pointed_rust_construction : datum_action_cooldown_spell_pointed
+// tg: code/modules/antagonists/heretic/magic/rust_construction.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/pointed/rust_construction")]
+public partial class datum_action_cooldown_spell_pointed_rust_construction
 {
     public float filter_duration = 1200; // tg: code/modules/antagonists/heretic/magic/rust_construction.dm:23
 
@@ -5426,9 +5426,9 @@ public partial class datum_action_cooldown_spell_cone_staggered_fire_breath
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/rust_wave.dm:3
-[DmPath("/datum/action/cooldown/spell/cone/staggered/entropic_plume"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_cone_staggered_entropic_plume : datum_action_cooldown_spell_cone_staggered
+// tg: code/modules/antagonists/heretic/magic/rust_wave.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/cone/staggered/entropic_plume")]
+public partial class datum_action_cooldown_spell_cone_staggered_entropic_plume
 {
     // tg: code/modules/antagonists/heretic/magic/rust_wave.dm:3
     public datum_action_cooldown_spell_cone_staggered_entropic_plume()
@@ -5868,9 +5868,9 @@ public partial class datum_action_cooldown_spell_aoe
     public float aoe_radius = 7; // tg: code/modules/spells/spell_types/aoe_spell/_aoe_spell.dm:13
 }
 
-// tg: code/modules/antagonists/heretic/magic/aggressive_spread.dm:2
-[DmPath("/datum/action/cooldown/spell/aoe/rust_conversion"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_aoe_rust_conversion : datum_action_cooldown_spell_aoe
+// tg: code/modules/antagonists/heretic/magic/aggressive_spread.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/aoe/rust_conversion")]
+public partial class datum_action_cooldown_spell_aoe_rust_conversion
 {
     // tg: code/modules/antagonists/heretic/magic/aggressive_spread.dm:2
     public datum_action_cooldown_spell_aoe_rust_conversion()
@@ -5892,7 +5892,7 @@ public partial class datum_action_cooldown_spell_aoe_rust_conversion : datum_act
 }
 
 // tg: code/modules/antagonists/heretic/magic/aggressive_spread.dm:62
-[DmPath("/datum/action/cooldown/spell/aoe/rust_conversion/construct"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/spell/aoe/rust_conversion/construct"), DmGeneratedOnly]
 public partial class datum_action_cooldown_spell_aoe_rust_conversion_construct : datum_action_cooldown_spell_aoe_rust_conversion
 {
     // tg: code/modules/antagonists/heretic/magic/aggressive_spread.dm:62

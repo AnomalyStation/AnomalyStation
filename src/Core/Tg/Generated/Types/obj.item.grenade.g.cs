@@ -568,9 +568,9 @@ public partial class obj_item_grenade_chem_grenade_holy
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/heretic_grenade.dm:7
-[DmPath("/obj/item/grenade/chem_grenade/rust_sower"), DmGeneratedOnly, DmInert]
-public partial class obj_item_grenade_chem_grenade_rust_sower : obj_item_grenade_chem_grenade
+// tg: code/modules/antagonists/heretic/items/heretic_grenade.dm:7 (the var block of a hand-written class)
+[DmPath("/obj/item/grenade/chem_grenade/rust_sower")]
+public partial class obj_item_grenade_chem_grenade_rust_sower
 {
     // tg: code/modules/antagonists/heretic/items/heretic_grenade.dm:7
     public obj_item_grenade_chem_grenade_rust_sower()

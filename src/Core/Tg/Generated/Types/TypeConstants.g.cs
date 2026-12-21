@@ -116940,6 +116940,8 @@ public static partial class TypeOrder
 2270	f2
 2271	f3
 2273	f2
+#rust_counter_required
+4316	f60
 #rust_resistance
 44052	f1
 44054	f1

@@ -9,9 +9,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (gaps RG3, D339): the rust element (:1-95; hydrogen peroxide rusting a wall or plating: the rust overlay, the examine line,
-// burned off with a welder or scraped off, washed off by space cola, no floor tiles on it). The heretic's rust (:97-139, its
-// corruption of whoever walks on it) waits for the heretic (D333; not-translated.md section 226). The var block is generated.
+// The rust element (hydrogen peroxide rusting a wall or plating: the rust overlay, the examine line, burned off with a welder or
+// scraped off, washed off by space cola, no floor tiles on it) and the heretic's rust (its corruption of whoever walks on it).
+// The var block is generated.
 
 /**
  * Adding this element to an atom will have it automatically render an overlay.
@@ -135,5 +135,65 @@ public partial class datum_element_rust : datum_element
             return ITEM_INTERACT_BLOCKING;
         }
         return null;
+    }
+}
+
+/// For rust applied by heretics
+// tg: code/datums/elements/rust.dm:97
+public partial class datum_element_rust_heretic : datum_element_rust
+{
+    // tg: code/datums/elements/rust.dm:99
+    [DmParams("target", "rust_icon", "rust_icon_state")]
+    public override async DmTask<object> Attach(datum target = null, params object[] __extra)
+    {
+        object dot = await base.Attach(target, __extra);
+        if (Dm.eq(dot, ELEMENT_INCOMPATIBLE))
+            return dot;
+        RegisterSignal(target, COMSIG_ATOM_ENTERED, nameof(on_entered));
+        RegisterSignal(target, COMSIG_ATOM_EXITED, nameof(on_exited));
+        return dot;
+    }
+
+    // tg: code/datums/elements/rust.dm:106
+    public override object Detach(datum source = null, params object[] __extra)
+    {
+        object dot = base.Detach(source, __extra);
+        UnregisterSignal(source, COMSIG_ATOM_ENTERED);
+        UnregisterSignal(source, COMSIG_ATOM_EXITED);
+        foreach (obj_effect_glowing_rune rune_to_remove in Dm.each<obj_effect_glowing_rune>(source))
+            qdel(rune_to_remove);
+        foreach (mob_living victim in Dm.each<mob_living>(source))
+            victim.remove_status_effect(typeof(datum_status_effect_rust_corruption));
+        return dot;
+    }
+
+    // tg: code/datums/elements/rust.dm:115
+    [SignalHandler]
+    public virtual void on_entered(turf source = null, atom_movable entered = null, atom old_loc = null, params object[] __extra)
+    {
+        if (HAS_TRAIT(entered, TRAIT_RUSTIMMUNE) || HAS_TRAIT(entered, TRAIT_MAGICALLY_PHASED) || Dm.truthy(Dm.bitand(entered.movement_type, Dm.bitor(MOVETYPES_NOT_TOUCHING_GROUND, VENTCRAWLING))))
+            return;
+
+        if (entered is obj_vehicle_sealed_mecha victim_mecha)
+        {
+            Waiting.NoSleep(victim_mecha.take_damage(20, armour_penetration: 100));
+            return;
+        }
+        if (entered is not mob_living victim)
+            return;
+        if (IS_HERETIC(victim))
+            return;
+        if (Dm.truthy(victim.can_block_magic(MAGIC_RESISTANCE)))
+            return;
+        Waiting.NoSleep(victim.apply_status_effect(typeof(datum_status_effect_rust_corruption)));
+    }
+
+    // tg: code/datums/elements/rust.dm:134
+    [SignalHandler]
+    public virtual void on_exited(turf source = null, atom_movable gone = null, params object[] __extra)
+    {
+        if (gone is not mob_living leaver)
+            return;
+        leaver.remove_status_effect(typeof(datum_status_effect_rust_corruption));
     }
 }

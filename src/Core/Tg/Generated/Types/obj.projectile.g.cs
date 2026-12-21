@@ -4057,9 +4057,9 @@ public partial class obj_projectile_magic_aoe
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/rust_wave.dm:89
-[DmPath("/obj/projectile/magic/aoe/rust_wave"), DmGeneratedOnly, DmInert]
-public partial class obj_projectile_magic_aoe_rust_wave : obj_projectile_magic_aoe
+// tg: code/modules/antagonists/heretic/magic/rust_wave.dm:89 (the var block of a hand-written class)
+[DmPath("/obj/projectile/magic/aoe/rust_wave")]
+public partial class obj_projectile_magic_aoe_rust_wave
 {
     // tg: code/modules/antagonists/heretic/magic/rust_wave.dm:89
     public obj_projectile_magic_aoe_rust_wave()
@@ -4084,7 +4084,7 @@ public partial class obj_projectile_magic_aoe_rust_wave : obj_projectile_magic_a
 }
 
 // tg: code/modules/antagonists/heretic/magic/rust_wave.dm:122
-[DmPath("/obj/projectile/magic/aoe/rust_wave/short"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/projectile/magic/aoe/rust_wave/short"), DmGeneratedOnly]
 public partial class obj_projectile_magic_aoe_rust_wave_short : obj_projectile_magic_aoe_rust_wave
 {
     // tg: code/modules/antagonists/heretic/magic/rust_wave.dm:122

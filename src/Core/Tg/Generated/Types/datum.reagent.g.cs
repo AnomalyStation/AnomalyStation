@@ -236,9 +236,9 @@ public partial class datum_reagent_blob_synchronous_mesh
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/heretic_grenade.dm:51
-[DmPath("/datum/reagent/heretic_rust"), DmGeneratedOnly, DmInert]
-public partial class datum_reagent_heretic_rust : datum_reagent
+// tg: code/modules/antagonists/heretic/items/heretic_grenade.dm:51 (the var block of a hand-written class)
+[DmPath("/datum/reagent/heretic_rust")]
+public partial class datum_reagent_heretic_rust
 {
     // tg: code/modules/antagonists/heretic/items/heretic_grenade.dm:51
     public datum_reagent_heretic_rust()

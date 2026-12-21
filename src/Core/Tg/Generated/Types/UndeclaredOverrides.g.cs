@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 105 rows over 63 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 104 rows over 62 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -36,7 +36,6 @@ internal static partial class UndeclaredOverrides
         (typeof(mob_living_carbon_human), "wash"), // /mob/living/carbon/human (tg: code/modules/mob/living/carbon/human/human.dm:621)
         (typeof(obj_item_clothing_head_helmet_abductor), "dropped"), // /obj/item/clothing/head/helmet/abductor (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:641)
         (typeof(obj_item_clothing_head_helmet_abductor), "equipped"), // /obj/item/clothing/head/helmet/abductor (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:634)
-        (typeof(obj_item_clothing_head_hooded_cult_hoodie_eldritch_rust), "equipped"), // /obj/item/clothing/head/hooded/cult_hoodie/eldritch/rust (tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1020)
         (typeof(obj_item_clothing_suit_hooded_cultrobes_hardened), "dropped"), // /obj/item/clothing/suit/hooded/cultrobes/hardened (tg: code/modules/antagonists/cult/cult_armor.dm:153)
         (typeof(obj_item_clothing_suit_hooded_cultrobes_hardened), "equipped"), // /obj/item/clothing/suit/hooded/cultrobes/hardened (tg: code/modules/antagonists/cult/cult_armor.dm:148)
         (typeof(obj_item_clothing_suit_hooded_cultrobes_cult_shield), "equipped"), // /obj/item/clothing/suit/hooded/cultrobes/cult_shield (tg: code/modules/antagonists/cult/cult_armor.dm:225)

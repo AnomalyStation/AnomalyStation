@@ -117,3 +117,16 @@ public partial class datum_status_effect_eldritch_void : datum_status_effect_eld
         await base.on_effect();
     }
 }
+
+// MARK OF RUST
+// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:98
+public partial class datum_status_effect_eldritch_rust : datum_status_effect_eldritch
+{
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:101
+    public override async DmTask on_effect()
+    {
+        owner.adjust_disgust(100);
+        await owner.adjust_confusion(10 * SECONDS);
+        await base.on_effect();
+    }
+}

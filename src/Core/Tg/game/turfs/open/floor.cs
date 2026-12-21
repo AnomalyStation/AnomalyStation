@@ -561,3 +561,21 @@ public partial class turf_open_floor_material : turf_open_floor
         return dot;
     }
 }
+
+// tg: code/game/turfs/open/floor.dm:367
+public partial class turf_open_floor : turf_open
+{
+    // tg: code/game/turfs/open/floor.dm:367
+    public override async DmTask<object> rust_turf(float? magic = null)
+    {
+        if (HAS_TRAIT(this, TRAIT_RUSTY))
+            return FALSE;
+        if (GetType() != typeof(turf_open_floor_plating)) // tg: ChangeTurf to the turf's own type is a no-op
+        {
+            // TURF-IDENTITY: tg's ..() after the ChangeTurf runs on the new plating, which is rusted in the same call
+            var plating = await ChangeTurf(typeof(turf_open_floor_plating)) as turf;
+            return plating == null ? TRUE : await plating.rust_turf(magic);
+        }
+        return await base.rust_turf(magic);
+    }
+}

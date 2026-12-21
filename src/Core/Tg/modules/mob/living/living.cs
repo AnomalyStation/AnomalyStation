@@ -3881,3 +3881,16 @@ public partial class datum_verb_metadata_mob_living_pulled : datum_verb_metadata
         ____register_verb_arg(typeof(mob_living), "/mob/living/proc/__gvb_pulled", "thing_pulled", VERB_ARG_TYPE_MOB | VERB_ARG_TYPE_OBJ, typeof(atom_movable), VERB_ARG_SOURCE_VIEW, 1);
     }
 }
+
+// tg: code/game/atom/atom_act.dm:239
+public partial class mob_living : mob
+{
+    ///wrapper proc that passes our mob's rust_strength to the target we are rusting
+    // tg: code/game/atom/atom_act.dm:239
+    public virtual async DmTask do_rust_heretic_act(atom target = null)
+    {
+        var heretic_data = GET_HERETIC(this);
+        object result = await target.rust_heretic_act(heretic_data?.rust_strength);
+        SEND_SIGNAL(COMSIG_MOB_RUST_HERETIC_ACT, Dm.list(this, target, result));
+    }
+}

@@ -271,6 +271,9 @@ public partial class datum_heretic_knowledge : datum
 // tg: code/modules/antagonists/heretic/heretic_knowledge.dm:212
 public partial class datum_heretic_knowledge_spell : datum_heretic_knowledge
 {
+    /// The mob ability of a knowledge whose action is not a spell (Rust Charge), which created_action_ref cannot hold.
+    private datum_action_cooldown plain_action;
+
     // tg: code/modules/antagonists/heretic/heretic_knowledge.dm:234
     public override async DmTask New(params object[] __extra)
     {
@@ -285,6 +288,8 @@ public partial class datum_heretic_knowledge_spell : datum_heretic_knowledge
     {
         qdel(created_action_ref);
         created_action_ref = null;
+        qdel(plain_action);
+        plain_action = null;
         return base.Destroy(force);
     }
 
@@ -294,6 +299,13 @@ public partial class datum_heretic_knowledge_spell : datum_heretic_knowledge
         // Added spells are tracked on the body, and not the mind,
         // because we handle heretic mind transfers
         // via the antag datum (on_gain and on_lose).
+        // Rust Charge hands out a mob ability, not a spell: it has no charges or spell signals to follow, so it is only granted.
+        if (created_action_ref == null && !typeof(datum_action_cooldown_spell).IsAssignableFrom(action_to_add))
+        {
+            plain_action = await Dm.new_async(action_to_add, this) as datum_action_cooldown;
+            await plain_action.Grant(user);
+            return;
+        }
         created_action_ref ??= await Dm.new_async(action_to_add, this) as datum_action_cooldown_spell;
         await created_action_ref.Grant(user);
 
@@ -315,6 +327,12 @@ public partial class datum_heretic_knowledge_spell : datum_heretic_knowledge
     // tg: code/modules/antagonists/heretic/heretic_knowledge.dm:265
     public override async DmTask on_lose(mob user = null, datum_antagonist_heretic our_heretic = null)
     {
+        if (plain_action != null)
+        {
+            qdel(plain_action);
+            plain_action = null;
+            return;
+        }
         if (created_action_ref?.owner == user)
             await created_action_ref.Remove(user);
 

@@ -2013,9 +2013,9 @@ public partial class datum_element_rust
     }
 }
 
-// tg: code/datums/elements/rust.dm:99
-[DmPath("/datum/element/rust/heretic"), DmGeneratedOnly, DmInert]
-public partial class datum_element_rust_heretic : datum_element_rust { }
+// tg: code/datums/elements/rust.dm:99 (the var block of a hand-written class)
+[DmPath("/datum/element/rust/heretic")]
+public partial class datum_element_rust_heretic { }
 
 // tg: code/datums/elements/rust_healing.dm:3 (the var block of a hand-written class)
 [DmPath("/datum/element/rust_healing")]

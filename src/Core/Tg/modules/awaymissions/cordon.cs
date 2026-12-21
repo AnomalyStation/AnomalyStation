@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M10 slice G1 (D272): the whole file, the border of tg's turf reservations (the shuttles' transit docks); attack_ghost of the
-// secret cordon came with the ghost's click (E2, D287). rust_heretic_act of the cordon has no /atom root yet (the heretics).
+// secret cordon came with the ghost's click (E2, D287).
 
 /// Turf type that appears to be a world border, completely impassable and non-interactable to all physical (alive) entities.
 // tg: code/modules/awaymissions/cordon.dm:2
@@ -111,4 +111,11 @@ public partial class area_misc_cordon : area_misc
         }
         return dot;
     }
+}
+
+// tg: code/modules/awaymissions/cordon.dm:23
+public partial class turf_cordon : turf
+{
+    // tg: code/modules/awaymissions/cordon.dm:23
+    public override DmTask<object> rust_heretic_act(object rust_strength = null) => DmTask<object>.FromResult(FALSE);
 }

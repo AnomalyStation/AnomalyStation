@@ -3089,9 +3089,9 @@ public partial class datum_status_effect_pacify_visible : datum_status_effect_pa
     }
 }
 
-// tg: code/datums/status_effects/debuffs/rust_corruption.dm:2
-[DmPath("/datum/status_effect/rust_corruption"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_rust_corruption : datum_status_effect
+// tg: code/datums/status_effects/debuffs/rust_corruption.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/rust_corruption")]
+public partial class datum_status_effect_rust_corruption
 {
     // tg: code/datums/status_effects/debuffs/rust_corruption.dm:2
     public datum_status_effect_rust_corruption()
@@ -4546,9 +4546,9 @@ public partial class datum_status_effect_heretic_passive_moon : datum_status_eff
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:578
-[DmPath("/datum/status_effect/heretic_passive/rust"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_heretic_passive_rust : datum_status_effect_heretic_passive
+// tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:578 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/heretic_passive/rust")]
+public partial class datum_status_effect_heretic_passive_rust
 {
     public float rust_counter = 0; // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:588
     public float rust_counter_required = 60; // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:590
@@ -4634,9 +4634,9 @@ public partial class datum_status_effect_eldritch_ash
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:99
-[DmPath("/datum/status_effect/eldritch/rust"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_eldritch_rust : datum_status_effect_eldritch
+// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:99 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/eldritch/rust")]
+public partial class datum_status_effect_eldritch_rust
 {
     // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:99
     public datum_status_effect_eldritch_rust()

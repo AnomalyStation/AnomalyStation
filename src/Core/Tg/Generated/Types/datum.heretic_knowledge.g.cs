@@ -873,9 +873,9 @@ public partial class datum_heretic_knowledge_limited_amount_starting_base_moon :
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:54
-[DmPath("/datum/heretic_knowledge/limited_amount/starting/base_rust"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_limited_amount_starting_base_rust : datum_heretic_knowledge_limited_amount_starting
+// tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:54 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/limited_amount/starting/base_rust")]
+public partial class datum_heretic_knowledge_limited_amount_starting_base_rust
 {
     // tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:54
     public datum_heretic_knowledge_limited_amount_starting_base_rust()
@@ -1122,9 +1122,9 @@ public partial class datum_heretic_knowledge_blade_upgrade_moon : datum_heretic_
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:162
-[DmPath("/datum/heretic_knowledge/blade_upgrade/rust"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_blade_upgrade_rust : datum_heretic_knowledge_blade_upgrade
+// tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:162 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/blade_upgrade/rust")]
+public partial class datum_heretic_knowledge_blade_upgrade_rust
 {
     // tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:162
     public datum_heretic_knowledge_blade_upgrade_rust()
@@ -1476,9 +1476,9 @@ public partial class datum_heretic_knowledge_ultimate_moon_final : datum_heretic
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:195
-[DmPath("/datum/heretic_knowledge/ultimate/rust_final"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_ultimate_rust_final : datum_heretic_knowledge_ultimate
+// tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:195 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/ultimate/rust_final")]
+public partial class datum_heretic_knowledge_ultimate_rust_final
 {
     public float immunities_active = 0; // tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:208
     public Type ritual_location = typeof(area_station_command_bridge); // tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:210

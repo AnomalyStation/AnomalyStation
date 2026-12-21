@@ -1291,9 +1291,9 @@ public partial class obj_effect_temp_visual_dir_setting_ash_shift_out : obj_effe
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/rust_wave.dm:52
-[DmPath("/obj/effect/temp_visual/dir_setting/entropic"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_dir_setting_entropic : obj_effect_temp_visual_dir_setting
+// tg: code/modules/antagonists/heretic/magic/rust_wave.dm:52 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/dir_setting/entropic")]
+public partial class obj_effect_temp_visual_dir_setting_entropic
 {
     // tg: code/modules/antagonists/heretic/magic/rust_wave.dm:52
     public obj_effect_temp_visual_dir_setting_entropic()

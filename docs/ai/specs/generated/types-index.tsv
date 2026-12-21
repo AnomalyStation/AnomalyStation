@@ -5869,12 +5869,12 @@ proc	/datum/action/cooldown/mob_cooldown/charge/hallucination_charge	hallucinati
 proc	/datum/action/cooldown/mob_cooldown/charge/hallucination_charge	hit_target	code/datums/actions/mobs/charge.dm:311	source,A,damage_dealt	yes	full	proc
 type	/datum/action/cooldown/mob_cooldown/charge/hallucination_charge/hallucination_surround	/datum/action/cooldown/mob_cooldown/charge/hallucination_charge	code/datums/actions/mobs/charge.dm:318	live	datum_action_cooldown_mob_cooldown_charge_hallucination_charge_hallucination_surround	1	0
 proc	/datum/action/cooldown/mob_cooldown/charge/hallucination_charge/hallucination_surround	charge_sequence	code/datums/actions/mobs/charge.dm:325	charger,target_atom,delay,past	yes	full	proc
-type	/datum/action/cooldown/mob_cooldown/charge/rust	/datum/action/cooldown/mob_cooldown/charge	code/modules/antagonists/heretic/magic/rust_charge.dm:3	inert	datum_action_cooldown_mob_cooldown_charge_rust	0	0
-proc	/datum/action/cooldown/mob_cooldown/charge/rust	Activate	code/modules/antagonists/heretic/magic/rust_charge.dm:11	target_atom	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/charge/rust	on_move	code/modules/antagonists/heretic/magic/rust_charge.dm:23	source,new_loc,target	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/charge/rust	DestroySurroundings	code/modules/antagonists/heretic/magic/rust_charge.dm:36	charger	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/charge/rust	on_bump	code/modules/antagonists/heretic/magic/rust_charge.dm:46	source,target	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/charge/rust	affect_aoe	code/modules/antagonists/heretic/magic/rust_charge.dm:58		no	-	proc root
+type	/datum/action/cooldown/mob_cooldown/charge/rust	/datum/action/cooldown/mob_cooldown/charge	code/modules/antagonists/heretic/magic/rust_charge.dm:3	live	datum_action_cooldown_mob_cooldown_charge_rust	1	0
+proc	/datum/action/cooldown/mob_cooldown/charge/rust	Activate	code/modules/antagonists/heretic/magic/rust_charge.dm:11	target_atom	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/charge/rust	on_move	code/modules/antagonists/heretic/magic/rust_charge.dm:23	source,new_loc,target	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/charge/rust	DestroySurroundings	code/modules/antagonists/heretic/magic/rust_charge.dm:36	charger	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/charge/rust	on_bump	code/modules/antagonists/heretic/magic/rust_charge.dm:46	source,target	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/charge/rust	affect_aoe	code/modules/antagonists/heretic/magic/rust_charge.dm:58		yes	full	proc root
 type	/datum/action/cooldown/mob_cooldown/charge/sunwalker	/datum/action/cooldown/mob_cooldown/charge	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:91	live	datum_action_cooldown_mob_cooldown_charge_sunwalker	1	0
 proc	/datum/action/cooldown/mob_cooldown/charge/sunwalker	on_move	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:98	source,new_loc,target	yes	full	proc
 proc	/datum/action/cooldown/mob_cooldown/charge/sunwalker	charge_end	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:103	source	yes	full	proc
@@ -6640,13 +6640,13 @@ type	/datum/action/cooldown/spell/pointed/mind_gate	/datum/action/cooldown/spell
 proc	/datum/action/cooldown/spell/pointed/mind_gate	can_cast_spell	code/modules/antagonists/heretic/magic/mind_gate.dm:23	feedback	no	-	proc
 proc	/datum/action/cooldown/spell/pointed/mind_gate	is_valid_target	code/modules/antagonists/heretic/magic/mind_gate.dm:26	cast_on	no	-	proc
 proc	/datum/action/cooldown/spell/pointed/mind_gate	cast	code/modules/antagonists/heretic/magic/mind_gate.dm:29	cast_on	no	-	proc
-type	/datum/action/cooldown/spell/pointed/rust_construction	/datum/action/cooldown/spell/pointed	code/modules/antagonists/heretic/magic/rust_construction.dm:2	inert	datum_action_cooldown_spell_pointed_rust_construction	0	0
-proc	/datum/action/cooldown/spell/pointed/rust_construction	aim_assist	code/modules/antagonists/heretic/magic/rust_construction.dm:28	clicker,target	no	-	proc
-proc	/datum/action/cooldown/spell/pointed/rust_construction	is_valid_target	code/modules/antagonists/heretic/magic/rust_construction.dm:31	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/pointed/rust_construction	before_cast	code/modules/antagonists/heretic/magic/rust_construction.dm:43	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/pointed/rust_construction	cast	code/modules/antagonists/heretic/magic/rust_construction.dm:52	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/pointed/rust_construction	fade_wall_filter	code/modules/antagonists/heretic/magic/rust_construction.dm:123	wall	no	-	proc root
-proc	/datum/action/cooldown/spell/pointed/rust_construction	remove_wall_filter	code/modules/antagonists/heretic/magic/rust_construction.dm:133	wall	no	-	proc root
+type	/datum/action/cooldown/spell/pointed/rust_construction	/datum/action/cooldown/spell/pointed	code/modules/antagonists/heretic/magic/rust_construction.dm:2	live	datum_action_cooldown_spell_pointed_rust_construction	1	0
+proc	/datum/action/cooldown/spell/pointed/rust_construction	aim_assist	code/modules/antagonists/heretic/magic/rust_construction.dm:28	clicker,target	yes	full	proc
+proc	/datum/action/cooldown/spell/pointed/rust_construction	is_valid_target	code/modules/antagonists/heretic/magic/rust_construction.dm:31	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/pointed/rust_construction	before_cast	code/modules/antagonists/heretic/magic/rust_construction.dm:43	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/pointed/rust_construction	cast	code/modules/antagonists/heretic/magic/rust_construction.dm:52	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/pointed/rust_construction	fade_wall_filter	code/modules/antagonists/heretic/magic/rust_construction.dm:123	wall	yes	full	proc root
+proc	/datum/action/cooldown/spell/pointed/rust_construction	remove_wall_filter	code/modules/antagonists/heretic/magic/rust_construction.dm:133	wall	yes	full	proc root
 type	/datum/action/cooldown/spell/pointed/void_phase	/datum/action/cooldown/spell/pointed	code/modules/antagonists/heretic/magic/void_phase.dm:2	live	datum_action_cooldown_spell_pointed_void_phase	1	0
 proc	/datum/action/cooldown/spell/pointed/void_phase	before_cast	code/modules/antagonists/heretic/magic/void_phase.dm:25	cast_on	yes	full	proc
 proc	/datum/action/cooldown/spell/pointed/void_phase	cast	code/modules/antagonists/heretic/magic/void_phase.dm:34	cast_on	yes	full	proc
@@ -6779,11 +6779,11 @@ proc	/datum/action/cooldown/spell/cone/staggered/fire_breath	calculate_cone_shap
 proc	/datum/action/cooldown/spell/cone/staggered/fire_breath	do_turf_cone_effect	code/datums/mutations/fire_breath.dm:82	target_turf,caster,level	yes	full	proc
 proc	/datum/action/cooldown/spell/cone/staggered/fire_breath	do_mob_cone_effect	code/datums/mutations/fire_breath.dm:87	target_mob,caster,level	yes	full	proc
 proc	/datum/action/cooldown/spell/cone/staggered/fire_breath	do_obj_cone_effect	code/datums/mutations/fire_breath.dm:94	target_obj,caster,level	yes	full	proc
-type	/datum/action/cooldown/spell/cone/staggered/entropic_plume	/datum/action/cooldown/spell/cone/staggered	code/modules/antagonists/heretic/magic/rust_wave.dm:3	inert	datum_action_cooldown_spell_cone_staggered_entropic_plume	0	0
-proc	/datum/action/cooldown/spell/cone/staggered/entropic_plume	cast	code/modules/antagonists/heretic/magic/rust_wave.dm:23	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/cone/staggered/entropic_plume	do_turf_cone_effect	code/modules/antagonists/heretic/magic/rust_wave.dm:27	target_turf,caster,level	no	-	proc
-proc	/datum/action/cooldown/spell/cone/staggered/entropic_plume	do_mob_cone_effect	code/modules/antagonists/heretic/magic/rust_wave.dm:33	victim,caster,level	no	-	proc
-proc	/datum/action/cooldown/spell/cone/staggered/entropic_plume	calculate_cone_shape	code/modules/antagonists/heretic/magic/rust_wave.dm:41	current_level	no	-	proc
+type	/datum/action/cooldown/spell/cone/staggered/entropic_plume	/datum/action/cooldown/spell/cone/staggered	code/modules/antagonists/heretic/magic/rust_wave.dm:3	live	datum_action_cooldown_spell_cone_staggered_entropic_plume	1	0
+proc	/datum/action/cooldown/spell/cone/staggered/entropic_plume	cast	code/modules/antagonists/heretic/magic/rust_wave.dm:23	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/cone/staggered/entropic_plume	do_turf_cone_effect	code/modules/antagonists/heretic/magic/rust_wave.dm:27	target_turf,caster,level	yes	full	proc
+proc	/datum/action/cooldown/spell/cone/staggered/entropic_plume	do_mob_cone_effect	code/modules/antagonists/heretic/magic/rust_wave.dm:33	victim,caster,level	yes	full	proc
+proc	/datum/action/cooldown/spell/cone/staggered/entropic_plume	calculate_cone_shape	code/modules/antagonists/heretic/magic/rust_wave.dm:41	current_level	yes	full	proc
 type	/datum/action/cooldown/spell/cone/staggered/cone_of_cold	/datum/action/cooldown/spell/cone/staggered	code/modules/spells/spell_types/cone/cone_of_cold.dm:2	live	datum_action_cooldown_spell_cone_staggered_cone_of_cold	1	0
 proc	/datum/action/cooldown/spell/cone/staggered/cone_of_cold	do_turf_cone_effect	code/modules/spells/spell_types/cone/cone_of_cold.dm:38	target_turf,caster,level	yes	full	proc
 proc	/datum/action/cooldown/spell/cone/staggered/cone_of_cold	do_mob_cone_effect	code/modules/spells/spell_types/cone/cone_of_cold.dm:46	target_mob,caster,level	yes	full	proc
@@ -6900,12 +6900,12 @@ proc	/datum/action/cooldown/spell/aoe	is_valid_target	code/modules/spells/spell_
 proc	/datum/action/cooldown/spell/aoe	cast	code/modules/spells/spell_types/aoe_spell/_aoe_spell.dm:20	cast_on	yes	full	proc
 proc	/datum/action/cooldown/spell/aoe	get_things_to_cast_on	code/modules/spells/spell_types/aoe_spell/_aoe_spell.dm:50	center	yes	full	proc root
 proc	/datum/action/cooldown/spell/aoe	cast_on_thing_in_aoe	code/modules/spells/spell_types/aoe_spell/_aoe_spell.dm:71	victim,caster	yes	full	proc root
-type	/datum/action/cooldown/spell/aoe/rust_conversion	/datum/action/cooldown/spell/aoe	code/modules/antagonists/heretic/magic/aggressive_spread.dm:2	inert	datum_action_cooldown_spell_aoe_rust_conversion	0	0
-proc	/datum/action/cooldown/spell/aoe/rust_conversion	before_cast	code/modules/antagonists/heretic/magic/aggressive_spread.dm:19	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/aoe/rust_conversion	after_cast	code/modules/antagonists/heretic/magic/aggressive_spread.dm:26	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/aoe/rust_conversion	get_things_to_cast_on	code/modules/antagonists/heretic/magic/aggressive_spread.dm:36	center	no	-	proc
-proc	/datum/action/cooldown/spell/aoe/rust_conversion	cast_on_thing_in_aoe	code/modules/antagonists/heretic/magic/aggressive_spread.dm:48	victim,caster	no	-	proc
-type	/datum/action/cooldown/spell/aoe/rust_conversion/construct	/datum/action/cooldown/spell/aoe/rust_conversion	code/modules/antagonists/heretic/magic/aggressive_spread.dm:62	inert	datum_action_cooldown_spell_aoe_rust_conversion_construct	0	0
+type	/datum/action/cooldown/spell/aoe/rust_conversion	/datum/action/cooldown/spell/aoe	code/modules/antagonists/heretic/magic/aggressive_spread.dm:2	live	datum_action_cooldown_spell_aoe_rust_conversion	1	0
+proc	/datum/action/cooldown/spell/aoe/rust_conversion	before_cast	code/modules/antagonists/heretic/magic/aggressive_spread.dm:19	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/aoe/rust_conversion	after_cast	code/modules/antagonists/heretic/magic/aggressive_spread.dm:26	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/aoe/rust_conversion	get_things_to_cast_on	code/modules/antagonists/heretic/magic/aggressive_spread.dm:36	center	yes	full	proc
+proc	/datum/action/cooldown/spell/aoe/rust_conversion	cast_on_thing_in_aoe	code/modules/antagonists/heretic/magic/aggressive_spread.dm:48	victim,caster	yes	full	proc
+type	/datum/action/cooldown/spell/aoe/rust_conversion/construct	/datum/action/cooldown/spell/aoe/rust_conversion	code/modules/antagonists/heretic/magic/aggressive_spread.dm:62	live	datum_action_cooldown_spell_aoe_rust_conversion_construct	0	0
 type	/datum/action/cooldown/spell/aoe/moon_ringleader	/datum/action/cooldown/spell/aoe	code/modules/antagonists/heretic/magic/moon_ringleader.dm:2	inert	datum_action_cooldown_spell_aoe_moon_ringleader	0	0
 proc	/datum/action/cooldown/spell/aoe/moon_ringleader	cast	code/modules/antagonists/heretic/magic/moon_ringleader.dm:22	caster	no	-	proc
 proc	/datum/action/cooldown/spell/aoe/moon_ringleader	get_things_to_cast_on	code/modules/antagonists/heretic/magic/moon_ringleader.dm:27	center,radius_override	no	-	proc
@@ -13531,8 +13531,8 @@ proc	/datum/status_effect/pacify	on_remove	code/datums/status_effects/debuffs/pa
 type	/datum/status_effect/pacify/visible	/datum/status_effect/pacify	code/modules/projectiles/guns/magic/wands/wand_pax.dm:50	inert	datum_status_effect_pacify_visible	0	0
 proc	/datum/status_effect/pacify/visible	on_apply	code/modules/projectiles/guns/magic/wands/wand_pax.dm:52		no	-	proc
 proc	/datum/status_effect/pacify/visible	on_remove	code/modules/projectiles/guns/magic/wands/wand_pax.dm:57		no	-	proc
-type	/datum/status_effect/rust_corruption	/datum/status_effect	code/datums/status_effects/debuffs/rust_corruption.dm:2	inert	datum_status_effect_rust_corruption	0	0
-proc	/datum/status_effect/rust_corruption	tick	code/datums/status_effects/debuffs/rust_corruption.dm:7	seconds_between_ticks	no	-	proc
+type	/datum/status_effect/rust_corruption	/datum/status_effect	code/datums/status_effects/debuffs/rust_corruption.dm:2	live	datum_status_effect_rust_corruption	1	0
+proc	/datum/status_effect/rust_corruption	tick	code/datums/status_effects/debuffs/rust_corruption.dm:7	seconds_between_ticks	yes	full	proc
 type	/datum/status_effect/eye_blur	/datum/status_effect	code/datums/status_effects/debuffs/screen_blur.dm:7	live	datum_status_effect_eye_blur	1	0
 proc	/datum/status_effect/eye_blur	on_creation	code/datums/status_effects/debuffs/screen_blur.dm:12	new_owner,duration	yes	full	proc
 proc	/datum/status_effect/eye_blur	on_apply	code/datums/status_effects/debuffs/screen_blur.dm:16		yes	full	proc
@@ -13950,14 +13950,14 @@ proc	/datum/status_effect/heretic_passive/moon	tick	code/modules/antagonists/her
 proc	/datum/status_effect/heretic_passive/moon	heretic_level_upgrade	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:553		no	-	proc
 proc	/datum/status_effect/heretic_passive/moon	heretic_level_final	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:557		no	-	proc
 proc	/datum/status_effect/heretic_passive/moon	on_remove	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:561		no	-	proc
-type	/datum/status_effect/heretic_passive/rust	/datum/status_effect/heretic_passive	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:578	inert	datum_status_effect_heretic_passive_rust	0	0
-proc	/datum/status_effect/heretic_passive/rust	on_apply	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:592		no	-	proc
-proc	/datum/status_effect/heretic_passive/rust	on_remove	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:598		no	-	proc
-proc	/datum/status_effect/heretic_passive/rust	heretic_level_upgrade	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:602		no	-	proc
-proc	/datum/status_effect/heretic_passive/rust	heretic_level_final	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:607		no	-	proc
-proc	/datum/status_effect/heretic_passive/rust	on_rust_tile_rusted	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:612	heretic,rusted_target,result	no	-	proc root
-proc	/datum/status_effect/heretic_passive/rust	on_move	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:629	source,old_loc,dir,forced,old_locs	no	-	proc root
-proc	/datum/status_effect/heretic_passive/rust	on_life	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:643	source,seconds_per_tick	no	-	proc root
+type	/datum/status_effect/heretic_passive/rust	/datum/status_effect/heretic_passive	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:578	live	datum_status_effect_heretic_passive_rust	1	0
+proc	/datum/status_effect/heretic_passive/rust	on_apply	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:592		yes	full	proc
+proc	/datum/status_effect/heretic_passive/rust	on_remove	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:598		yes	full	proc
+proc	/datum/status_effect/heretic_passive/rust	heretic_level_upgrade	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:602		yes	full	proc
+proc	/datum/status_effect/heretic_passive/rust	heretic_level_final	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:607		yes	full	proc
+proc	/datum/status_effect/heretic_passive/rust	on_rust_tile_rusted	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:612	heretic,rusted_target,result	yes	full	proc root
+proc	/datum/status_effect/heretic_passive/rust	on_move	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:629	source,old_loc,dir,forced,old_locs	yes	full	proc root
+proc	/datum/status_effect/heretic_passive/rust	on_life	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:643	source,seconds_per_tick	yes	full	proc root
 type	/datum/status_effect/heretic_passive/void	/datum/status_effect/heretic_passive	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:690	live	datum_status_effect_heretic_passive_void	1	0
 proc	/datum/status_effect/heretic_passive/void	on_apply	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:701		yes	full	proc
 proc	/datum/status_effect/heretic_passive/void	heretic_level_upgrade	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:705		yes	full	proc
@@ -13977,8 +13977,8 @@ proc	/datum/status_effect/eldritch/flesh	on_effect	code/modules/antagonists/here
 type	/datum/status_effect/eldritch/ash	/datum/status_effect/eldritch	code/modules/antagonists/heretic/status_effects/mark_effects.dm:75	live	datum_status_effect_eldritch_ash	1	0
 proc	/datum/status_effect/eldritch/ash	on_creation	code/modules/antagonists/heretic/status_effects/mark_effects.dm:79	new_owner,repetition	yes	full	proc
 proc	/datum/status_effect/eldritch/ash	on_effect	code/modules/antagonists/heretic/status_effects/mark_effects.dm:83		yes	full	proc
-type	/datum/status_effect/eldritch/rust	/datum/status_effect/eldritch	code/modules/antagonists/heretic/status_effects/mark_effects.dm:99	inert	datum_status_effect_eldritch_rust	0	0
-proc	/datum/status_effect/eldritch/rust	on_effect	code/modules/antagonists/heretic/status_effects/mark_effects.dm:101		no	-	proc
+type	/datum/status_effect/eldritch/rust	/datum/status_effect/eldritch	code/modules/antagonists/heretic/status_effects/mark_effects.dm:99	live	datum_status_effect_eldritch_rust	1	0
+proc	/datum/status_effect/eldritch/rust	on_effect	code/modules/antagonists/heretic/status_effects/mark_effects.dm:101		yes	full	proc
 type	/datum/status_effect/eldritch/void	/datum/status_effect/eldritch	code/modules/antagonists/heretic/status_effects/mark_effects.dm:109	live	datum_status_effect_eldritch_void	1	0
 proc	/datum/status_effect/eldritch/void	on_effect	code/modules/antagonists/heretic/status_effects/mark_effects.dm:111		yes	full	proc
 type	/datum/status_effect/eldritch/blade	/datum/status_effect/eldritch	code/modules/antagonists/heretic/status_effects/mark_effects.dm:119	inert	datum_status_effect_eldritch_blade	0	0
@@ -24606,11 +24606,11 @@ proc	/datum/element/rust	secondary_tool_act	code/datums/elements/rust.dm:48	sour
 proc	/datum/element/rust	handle_tool_use	code/datums/elements/rust.dm:55	source,user,item	yes	full	proc root
 proc	/datum/element/rust	on_reagent_expose	code/datums/elements/rust.dm:81	source,reagent_splashed,reac_volume,methods	yes	full	proc root
 proc	/datum/element/rust	on_interaction	code/datums/elements/rust.dm:90	source,user,tool,modifiers	yes	full	proc root
-type	/datum/element/rust/heretic	/datum/element/rust	code/datums/elements/rust.dm:99	inert	datum_element_rust_heretic	0	0
-proc	/datum/element/rust/heretic	Attach	code/datums/elements/rust.dm:99	target,rust_icon,rust_icon_state	no	-	proc
-proc	/datum/element/rust/heretic	Detach	code/datums/elements/rust.dm:106	source	no	-	proc
-proc	/datum/element/rust/heretic	on_entered	code/datums/elements/rust.dm:115	source,entered	no	-	proc root
-proc	/datum/element/rust/heretic	on_exited	code/datums/elements/rust.dm:134	source,gone	no	-	proc root
+type	/datum/element/rust/heretic	/datum/element/rust	code/datums/elements/rust.dm:99	live	datum_element_rust_heretic	1	0
+proc	/datum/element/rust/heretic	Attach	code/datums/elements/rust.dm:99	target,rust_icon,rust_icon_state	yes	full	proc
+proc	/datum/element/rust/heretic	Detach	code/datums/elements/rust.dm:106	source	yes	full	proc
+proc	/datum/element/rust/heretic	on_entered	code/datums/elements/rust.dm:115	source,entered	yes	full	proc root
+proc	/datum/element/rust/heretic	on_exited	code/datums/elements/rust.dm:134	source,gone	yes	full	proc root
 type	/datum/element/rust_healing	/datum/element	code/datums/elements/rust_healing.dm:3	live	datum_element_rust_healing	1	0
 proc	/datum/element/rust_healing	Attach	code/datums/elements/rust_healing.dm:10	target,baton_resistance,heal_amount,stamina_heal_amount	yes	full	proc
 proc	/datum/element/rust_healing	Detach	code/datums/elements/rust_healing.dm:23	source	yes	full	proc
@@ -34336,11 +34336,11 @@ proc	/datum/reagent/toxin/berserker	on_mob_life	code/modules/reagents/chemistry/
 proc	/datum/reagent/toxin/berserker	on_mob_metabolize	code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1820	affected_mob	yes	full	proc
 proc	/datum/reagent/toxin/berserker	on_mob_end_metabolize	code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1825	affected_mob	yes	full	proc
 proc	/datum/reagent/toxin/berserker	on_stamcrit	code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1830	affected_mob	yes	full	proc root
-type	/datum/reagent/heretic_rust	/datum/reagent	code/modules/antagonists/heretic/items/heretic_grenade.dm:51	inert	datum_reagent_heretic_rust	0	0
-proc	/datum/reagent/heretic_rust	expose_atom	code/modules/antagonists/heretic/items/heretic_grenade.dm:59	exposed_atom,reac_volume	no	-	proc
-proc	/datum/reagent/heretic_rust	expose_mob	code/modules/antagonists/heretic/items/heretic_grenade.dm:65	exposed_mob,methods,reac_volume	no	-	proc
-proc	/datum/reagent/heretic_rust	expose_turf	code/modules/antagonists/heretic/items/heretic_grenade.dm:106	exposed_turf,reac_volume	no	-	proc
-proc	/datum/reagent/heretic_rust	on_mob_life	code/modules/antagonists/heretic/items/heretic_grenade.dm:110	affected_mob,seconds_per_tick,metabolization_ratio	no	-	proc
+type	/datum/reagent/heretic_rust	/datum/reagent	code/modules/antagonists/heretic/items/heretic_grenade.dm:51	live	datum_reagent_heretic_rust	1	0
+proc	/datum/reagent/heretic_rust	expose_atom	code/modules/antagonists/heretic/items/heretic_grenade.dm:59	exposed_atom,reac_volume	yes	full	proc
+proc	/datum/reagent/heretic_rust	expose_mob	code/modules/antagonists/heretic/items/heretic_grenade.dm:65	exposed_mob,methods,reac_volume	yes	full	proc
+proc	/datum/reagent/heretic_rust	expose_turf	code/modules/antagonists/heretic/items/heretic_grenade.dm:106	exposed_turf,reac_volume	yes	full	proc
+proc	/datum/reagent/heretic_rust	on_mob_life	code/modules/antagonists/heretic/items/heretic_grenade.dm:110	affected_mob,seconds_per_tick,metabolization_ratio	yes	full	proc
 type	/datum/reagent/gondola_mutation_toxin	/datum/reagent	code/modules/reagents/chemistry/reagents/other_reagents.dm:2924	live	datum_reagent_gondola_mutation_toxin	1	0
 proc	/datum/reagent/gondola_mutation_toxin	expose_mob	code/modules/reagents/chemistry/reagents/other_reagents.dm:2931	exposed_mob,methods,reac_volume,show_message,touch_protection	yes	full	proc
 type	/datum/reagent/gondola_mutation_toxin/virtual_domain	/datum/reagent/gondola_mutation_toxin	code/modules/bitrunning/virtual_domain/domains/gondola_asteroid.dm:33	live	datum_reagent_gondola_mutation_toxin_virtual_domain	0	0
@@ -36224,11 +36224,11 @@ proc	/datum/heretic_knowledge/limited_amount/starting/base_lock	on_secondary_man
 type	/datum/heretic_knowledge/limited_amount/starting/base_moon	/datum/heretic_knowledge/limited_amount/starting	code/modules/antagonists/heretic/knowledge/moon_lore.dm:55	inert	datum_heretic_knowledge_limited_amount_starting_base_moon	0	0
 proc	/datum/heretic_knowledge/limited_amount/starting/base_moon	on_gain	code/modules/antagonists/heretic/knowledge/moon_lore.dm:71	user,our_heretic	no	-	proc
 proc	/datum/heretic_knowledge/limited_amount/starting/base_moon	on_mansus_grasp	code/modules/antagonists/heretic/knowledge/moon_lore.dm:75	source,target	no	-	proc
-type	/datum/heretic_knowledge/limited_amount/starting/base_rust	/datum/heretic_knowledge/limited_amount/starting	code/modules/antagonists/heretic/knowledge/rust_lore.dm:54	inert	datum_heretic_knowledge_limited_amount_starting_base_rust	0	0
-proc	/datum/heretic_knowledge/limited_amount/starting/base_rust	on_gain	code/modules/antagonists/heretic/knowledge/rust_lore.dm:70	user,our_heretic	no	-	proc
-proc	/datum/heretic_knowledge/limited_amount/starting/base_rust	on_lose	code/modules/antagonists/heretic/knowledge/rust_lore.dm:75	user,our_heretic	no	-	proc
-proc	/datum/heretic_knowledge/limited_amount/starting/base_rust	on_mansus_grasp	code/modules/antagonists/heretic/knowledge/rust_lore.dm:80	source,target	no	-	proc
-proc	/datum/heretic_knowledge/limited_amount/starting/base_rust	on_secondary_mansus_grasp	code/modules/antagonists/heretic/knowledge/rust_lore.dm:94	source,target	no	-	proc root
+type	/datum/heretic_knowledge/limited_amount/starting/base_rust	/datum/heretic_knowledge/limited_amount/starting	code/modules/antagonists/heretic/knowledge/rust_lore.dm:54	live	datum_heretic_knowledge_limited_amount_starting_base_rust	1	0
+proc	/datum/heretic_knowledge/limited_amount/starting/base_rust	on_gain	code/modules/antagonists/heretic/knowledge/rust_lore.dm:70	user,our_heretic	yes	full	proc
+proc	/datum/heretic_knowledge/limited_amount/starting/base_rust	on_lose	code/modules/antagonists/heretic/knowledge/rust_lore.dm:75	user,our_heretic	yes	full	proc
+proc	/datum/heretic_knowledge/limited_amount/starting/base_rust	on_mansus_grasp	code/modules/antagonists/heretic/knowledge/rust_lore.dm:80	source,target	yes	full	proc
+proc	/datum/heretic_knowledge/limited_amount/starting/base_rust	on_secondary_mansus_grasp	code/modules/antagonists/heretic/knowledge/rust_lore.dm:94	source,target	yes	full	proc root
 type	/datum/heretic_knowledge/limited_amount/starting/base_void	/datum/heretic_knowledge/limited_amount/starting	code/modules/antagonists/heretic/knowledge/void_lore.dm:51	live	datum_heretic_knowledge_limited_amount_starting_base_void	1	0
 proc	/datum/heretic_knowledge/limited_amount/starting/base_void	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/void_lore.dm:68	user,atoms,selected_atoms,loc	yes	full	proc
 proc	/datum/heretic_knowledge/limited_amount/starting/base_void	on_mansus_grasp	code/modules/antagonists/heretic/knowledge/void_lore.dm:80	source,target	yes	full	proc
@@ -36272,8 +36272,8 @@ type	/datum/heretic_knowledge/blade_upgrade/flesh/lock	/datum/heretic_knowledge/
 proc	/datum/heretic_knowledge/blade_upgrade/flesh/lock	do_melee_effects	code/modules/antagonists/heretic/knowledge/lock_lore.dm:214	source,target,blade	no	-	proc
 type	/datum/heretic_knowledge/blade_upgrade/moon	/datum/heretic_knowledge/blade_upgrade	code/modules/antagonists/heretic/knowledge/moon_lore.dm:158	inert	datum_heretic_knowledge_blade_upgrade_moon	0	0
 proc	/datum/heretic_knowledge/blade_upgrade/moon	do_melee_effects	code/modules/antagonists/heretic/knowledge/moon_lore.dm:166	source,target,blade	no	-	proc
-type	/datum/heretic_knowledge/blade_upgrade/rust	/datum/heretic_knowledge/blade_upgrade	code/modules/antagonists/heretic/knowledge/rust_lore.dm:162	inert	datum_heretic_knowledge_blade_upgrade_rust	0	0
-proc	/datum/heretic_knowledge/blade_upgrade/rust	do_melee_effects	code/modules/antagonists/heretic/knowledge/rust_lore.dm:169	source,target,blade	no	-	proc
+type	/datum/heretic_knowledge/blade_upgrade/rust	/datum/heretic_knowledge/blade_upgrade	code/modules/antagonists/heretic/knowledge/rust_lore.dm:162	live	datum_heretic_knowledge_blade_upgrade_rust	1	0
+proc	/datum/heretic_knowledge/blade_upgrade/rust	do_melee_effects	code/modules/antagonists/heretic/knowledge/rust_lore.dm:169	source,target,blade	yes	full	proc
 type	/datum/heretic_knowledge/blade_upgrade/void	/datum/heretic_knowledge/blade_upgrade	code/modules/antagonists/heretic/knowledge/void_lore.dm:186	live	datum_heretic_knowledge_blade_upgrade_void	1	0
 proc	/datum/heretic_knowledge/blade_upgrade/void	do_melee_effects	code/modules/antagonists/heretic/knowledge/void_lore.dm:194	source,target,blade	yes	full	proc
 proc	/datum/heretic_knowledge/blade_upgrade/void	do_ranged_effects	code/modules/antagonists/heretic/knowledge/void_lore.dm:200	user,target,blade	yes	full	proc
@@ -36320,15 +36320,15 @@ proc	/datum/heretic_knowledge/ultimate/moon_final	on_finished_recipe	code/module
 proc	/datum/heretic_knowledge/ultimate/moon_final	attempt_conversion	code/modules/antagonists/heretic/knowledge/moon_lore.dm:254	convertee,user	no	-	proc root
 proc	/datum/heretic_knowledge/ultimate/moon_final	on_life	code/modules/antagonists/heretic/knowledge/moon_lore.dm:281	source,seconds_per_tick	no	-	proc root
 proc	/datum/heretic_knowledge/ultimate/moon_final	should_mind_explode	code/modules/antagonists/heretic/knowledge/moon_lore.dm:327	target	no	-	proc root
-type	/datum/heretic_knowledge/ultimate/rust_final	/datum/heretic_knowledge/ultimate	code/modules/antagonists/heretic/knowledge/rust_lore.dm:195	inert	datum_heretic_knowledge_ultimate_rust_final	0	0
-proc	/datum/heretic_knowledge/ultimate/rust_final	on_research	code/modules/antagonists/heretic/knowledge/rust_lore.dm:229	user,our_heretic	no	-	proc
-proc	/datum/heretic_knowledge/ultimate/rust_final	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/rust_lore.dm:236	user,atoms,selected_atoms,loc	no	-	proc
-proc	/datum/heretic_knowledge/ultimate/rust_final	on_finished_recipe	code/modules/antagonists/heretic/knowledge/rust_lore.dm:245	user,selected_atoms,loc	no	-	proc
-proc	/datum/heretic_knowledge/ultimate/rust_final	trigger	code/modules/antagonists/heretic/knowledge/rust_lore.dm:255	center	no	-	proc root
-proc	/datum/heretic_knowledge/ultimate/rust_final	transform_area	code/modules/antagonists/heretic/knowledge/rust_lore.dm:273	turfs	no	-	proc root
-proc	/datum/heretic_knowledge/ultimate/rust_final	delay_transform_turfs	code/modules/antagonists/heretic/knowledge/rust_lore.dm:283	turfs	no	-	proc root
-proc	/datum/heretic_knowledge/ultimate/rust_final	on_move	code/modules/antagonists/heretic/knowledge/rust_lore.dm:293	source,old_loc,dir,forced,old_locs	no	-	proc root
-proc	/datum/heretic_knowledge/ultimate/rust_final	on_life	code/modules/antagonists/heretic/knowledge/rust_lore.dm:312	source,seconds_per_tick	no	-	proc root
+type	/datum/heretic_knowledge/ultimate/rust_final	/datum/heretic_knowledge/ultimate	code/modules/antagonists/heretic/knowledge/rust_lore.dm:195	live	datum_heretic_knowledge_ultimate_rust_final	1	0
+proc	/datum/heretic_knowledge/ultimate/rust_final	on_research	code/modules/antagonists/heretic/knowledge/rust_lore.dm:229	user,our_heretic	yes	full	proc
+proc	/datum/heretic_knowledge/ultimate/rust_final	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/rust_lore.dm:236	user,atoms,selected_atoms,loc	yes	full	proc
+proc	/datum/heretic_knowledge/ultimate/rust_final	on_finished_recipe	code/modules/antagonists/heretic/knowledge/rust_lore.dm:245	user,selected_atoms,loc	yes	full	proc
+proc	/datum/heretic_knowledge/ultimate/rust_final	trigger	code/modules/antagonists/heretic/knowledge/rust_lore.dm:255	center	yes	full	proc root
+proc	/datum/heretic_knowledge/ultimate/rust_final	transform_area	code/modules/antagonists/heretic/knowledge/rust_lore.dm:273	turfs	yes	full	proc root
+proc	/datum/heretic_knowledge/ultimate/rust_final	delay_transform_turfs	code/modules/antagonists/heretic/knowledge/rust_lore.dm:283	turfs	yes	full	proc root
+proc	/datum/heretic_knowledge/ultimate/rust_final	on_move	code/modules/antagonists/heretic/knowledge/rust_lore.dm:293	source,old_loc,dir,forced,old_locs	yes	full	proc root
+proc	/datum/heretic_knowledge/ultimate/rust_final	on_life	code/modules/antagonists/heretic/knowledge/rust_lore.dm:312	source,seconds_per_tick	yes	full	proc root
 type	/datum/heretic_knowledge/ultimate/void_final	/datum/heretic_knowledge/ultimate	code/modules/antagonists/heretic/knowledge/void_lore.dm:297	live	datum_heretic_knowledge_ultimate_void_final	1	0
 proc	/datum/heretic_knowledge/ultimate/void_final	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/void_lore.dm:317	user,atoms,selected_atoms,loc	yes	full	proc
 proc	/datum/heretic_knowledge/ultimate/void_final	on_finished_recipe	code/modules/antagonists/heretic/knowledge/void_lore.dm:329	user,selected_atoms,loc	yes	full	proc
@@ -51543,7 +51543,7 @@ proc	/mob/living	apply_necropolis_curse	code/datums/status_effects/debuffs/debuf
 proc	/mob/living	do_jitter_animation	code/datums/status_effects/debuffs/jitteriness.dm:55	jitter_amount	yes	full	proc root
 proc	/mob/living	do_stagger_animation	code/datums/status_effects/debuffs/staggered.dm:45		yes	full	proc root
 proc	/mob/living	get_blood_dna_list	code/game/atom/_atom.dm:522		yes	full	proc root
-proc	/mob/living	do_rust_heretic_act	code/game/atom/atom_act.dm:239	target	no	-	proc root
+proc	/mob/living	do_rust_heretic_act	code/game/atom/atom_act.dm:239	target	yes	full	proc root
 proc	/mob/living	get_examine_name	code/game/atom/atom_examine.dm:193	user	yes	full	proc
 proc	/mob/living	Move_Pulled	code/game/atoms_movable.dm:637	moving_atom	yes	full	proc
 proc	/mob/living	med_hud_set_health	code/game/data_huds.dm:174		yes	full	proc root
@@ -55033,12 +55033,12 @@ proc	/mob/living/basic/heretic_summon/raw_prophet	melee_attack	code/modules/mob/
 type	/mob/living/basic/heretic_summon/raw_prophet/ascended	/mob/living/basic/heretic_summon/raw_prophet	code/modules/mob/living/basic/heretic/raw_prophet.dm:74	inert	mob_living_basic_heretic_summon_raw_prophet_ascended	0	0
 type	/mob/living/basic/heretic_summon/raw_prophet/ruins	/mob/living/basic/heretic_summon/raw_prophet	code/modules/mob/living/basic/heretic/raw_prophet.dm:79	inert	mob_living_basic_heretic_summon_raw_prophet_ruins	0	0
 proc	/mob/living/basic/heretic_summon/raw_prophet/ruins	get_innate_abilities	code/modules/mob/living/basic/heretic/raw_prophet.dm:81		no	-	proc
-type	/mob/living/basic/heretic_summon/rust_walker	/mob/living/basic/heretic_summon	code/modules/mob/living/basic/heretic/rust_walker.dm:3	inert	mob_living_basic_heretic_summon_rust_walker	0	0
-proc	/mob/living/basic/heretic_summon/rust_walker	Initialize	code/modules/mob/living/basic/heretic/rust_walker.dm:18	mapload	no	-	proc
-proc	/mob/living/basic/heretic_summon/rust_walker	setDir	code/modules/mob/living/basic/heretic/rust_walker.dm:28	newdir	no	-	proc
-proc	/mob/living/basic/heretic_summon/rust_walker	do_rust_heretic_act	code/modules/mob/living/basic/heretic/rust_walker.dm:32	target	no	-	proc
-proc	/mob/living/basic/heretic_summon/rust_walker	update_icon_state	code/modules/mob/living/basic/heretic/rust_walker.dm:35		no	-	proc
-proc	/mob/living/basic/heretic_summon/rust_walker	Life	code/modules/mob/living/basic/heretic/rust_walker.dm:45	seconds_per_tick	no	-	proc
+type	/mob/living/basic/heretic_summon/rust_walker	/mob/living/basic/heretic_summon	code/modules/mob/living/basic/heretic/rust_walker.dm:3	live	mob_living_basic_heretic_summon_rust_walker	1	0
+proc	/mob/living/basic/heretic_summon/rust_walker	Initialize	code/modules/mob/living/basic/heretic/rust_walker.dm:18	mapload	yes	full	proc
+proc	/mob/living/basic/heretic_summon/rust_walker	setDir	code/modules/mob/living/basic/heretic/rust_walker.dm:28	newdir	yes	full	proc
+proc	/mob/living/basic/heretic_summon/rust_walker	do_rust_heretic_act	code/modules/mob/living/basic/heretic/rust_walker.dm:32	target	yes	full	proc
+proc	/mob/living/basic/heretic_summon/rust_walker	update_icon_state	code/modules/mob/living/basic/heretic/rust_walker.dm:35		yes	full	proc
+proc	/mob/living/basic/heretic_summon/rust_walker	Life	code/modules/mob/living/basic/heretic/rust_walker.dm:45	seconds_per_tick	yes	full	proc
 type	/mob/living/basic/heretic_summon/star_gazer	/mob/living/basic/heretic_summon	code/modules/mob/living/basic/heretic/star_gazer.dm:2	inert	mob_living_basic_heretic_summon_star_gazer	0	0
 proc	/mob/living/basic/heretic_summon/star_gazer	Initialize	code/modules/mob/living/basic/heretic/star_gazer.dm:58	mapload,master	no	-	proc
 proc	/mob/living/basic/heretic_summon/star_gazer	Destroy	code/modules/mob/living/basic/heretic/star_gazer.dm:89		no	-	proc
@@ -57386,9 +57386,9 @@ proc	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/cosmic	Initialize	code/
 type	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/flesh	/obj/item/clothing/head/hooded/cult_hoodie/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:466	live	obj_item_clothing_head_hooded_cult_hoodie_eldritch_flesh	0	0
 type	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/lock	/obj/item/clothing/head/hooded/cult_hoodie/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:513	live	obj_item_clothing_head_hooded_cult_hoodie_eldritch_lock	0	0
 type	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/moon	/obj/item/clothing/head/hooded/cult_hoodie/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:787	live	obj_item_clothing_head_hooded_cult_hoodie_eldritch_moon	0	0
-type	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/rust	/obj/item/clothing/head/hooded/cult_hoodie/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:1013	inert	obj_item_clothing_head_hooded_cult_hoodie_eldritch_rust	0	0
-proc	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/rust	equipped	code/modules/antagonists/heretic/items/heretic_armor.dm:1020	user,slot	no	-	proc
-proc	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/rust	on_move	code/modules/antagonists/heretic/items/heretic_armor.dm:1032	source,old_loc,dir,forced,old_locs	no	-	proc root
+type	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/rust	/obj/item/clothing/head/hooded/cult_hoodie/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:1013	live	obj_item_clothing_head_hooded_cult_hoodie_eldritch_rust	1	0
+proc	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/rust	equipped	code/modules/antagonists/heretic/items/heretic_armor.dm:1020	user,slot	yes	full	proc
+proc	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/rust	on_move	code/modules/antagonists/heretic/items/heretic_armor.dm:1032	source,old_loc,dir,forced,old_locs	yes	full	proc root
 type	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/void	/obj/item/clothing/head/hooded/cult_hoodie/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:1109	live	obj_item_clothing_head_hooded_cult_hoodie_eldritch_void	0	0
 type	/obj/item/clothing/head/hooded/cult_hoodie/void	/obj/item/clothing/head/hooded/cult_hoodie	code/modules/antagonists/heretic/items/heretic_armor.dm:1129	live	obj_item_clothing_head_hooded_cult_hoodie_void	1	0
 proc	/obj/item/clothing/head/hooded/cult_hoodie/void	Initialize	code/modules/antagonists/heretic/items/heretic_armor.dm:1147	mapload	yes	full	proc
@@ -58508,18 +58508,18 @@ proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	kill_wearer	code/mod
 proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	on_death	code/modules/antagonists/heretic/items/heretic_armor.dm:726	wearer	no	-	proc root
 proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	process	code/modules/antagonists/heretic/items/heretic_armor.dm:740	seconds_per_tick	no	-	proc
 proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	check_braindeath	code/modules/antagonists/heretic/items/heretic_armor.dm:775	wearer	no	-	proc root
-type	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	/obj/item/clothing/suit/hooded/cultrobes/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:850	inert	obj_item_clothing_suit_hooded_cultrobes_eldritch_rust	0	0
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	Initialize	code/modules/antagonists/heretic/items/heretic_armor.dm:870	mapload	no	-	proc
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	on_robes_gained	code/modules/antagonists/heretic/items/heretic_armor.dm:877	user	no	-	proc
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	on_robes_lost	code/modules/antagonists/heretic/items/heretic_armor.dm:889	user,robes	no	-	proc
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	robes_side_effect	code/modules/antagonists/heretic/items/heretic_armor.dm:905	user	no	-	proc
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	vomit_your_guts_out	code/modules/antagonists/heretic/items/heretic_armor.dm:922	victim	no	-	proc root
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	register_turf_listener	code/modules/antagonists/heretic/items/heretic_armor.dm:929	source	no	-	proc root
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	on_turf_became_rusty	code/modules/antagonists/heretic/items/heretic_armor.dm:939	source,rust_trait	no	-	proc root
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	update_rust_state	code/modules/antagonists/heretic/items/heretic_armor.dm:946	source	no	-	proc root
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	on_move	code/modules/antagonists/heretic/items/heretic_armor.dm:979	source,old_loc,dir,forced,old_locs	no	-	proc root
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	update_rust	code/modules/antagonists/heretic/items/heretic_armor.dm:985		no	-	proc root
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	worn_overlays	code/modules/antagonists/heretic/items/heretic_armor.dm:998	standing,isinhands,icon_file,bodyshape	no	-	proc
+type	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	/obj/item/clothing/suit/hooded/cultrobes/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:850	live	obj_item_clothing_suit_hooded_cultrobes_eldritch_rust	1	0
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	Initialize	code/modules/antagonists/heretic/items/heretic_armor.dm:870	mapload	yes	full	proc
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	on_robes_gained	code/modules/antagonists/heretic/items/heretic_armor.dm:877	user	yes	full	proc
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	on_robes_lost	code/modules/antagonists/heretic/items/heretic_armor.dm:889	user,robes	yes	full	proc
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	robes_side_effect	code/modules/antagonists/heretic/items/heretic_armor.dm:905	user	yes	full	proc
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	vomit_your_guts_out	code/modules/antagonists/heretic/items/heretic_armor.dm:922	victim	yes	full	proc root
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	register_turf_listener	code/modules/antagonists/heretic/items/heretic_armor.dm:929	source	yes	full	proc root
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	on_turf_became_rusty	code/modules/antagonists/heretic/items/heretic_armor.dm:939	source,rust_trait	yes	full	proc root
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	update_rust_state	code/modules/antagonists/heretic/items/heretic_armor.dm:946	source	yes	full	proc root
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	on_move	code/modules/antagonists/heretic/items/heretic_armor.dm:979	source,old_loc,dir,forced,old_locs	yes	full	proc root
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	update_rust	code/modules/antagonists/heretic/items/heretic_armor.dm:985		yes	full	proc root
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	worn_overlays	code/modules/antagonists/heretic/items/heretic_armor.dm:998	standing,isinhands,icon_file,bodyshape	yes	full	proc
 type	/obj/item/clothing/suit/hooded/cultrobes/eldritch/void	/obj/item/clothing/suit/hooded/cultrobes/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:1066	live	obj_item_clothing_suit_hooded_cultrobes_eldritch_void	1	0
 proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/void	on_robes_lost	code/modules/antagonists/heretic/items/heretic_armor.dm:1079	user,robes	yes	full	proc
 proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/void	robes_side_effect	code/modules/antagonists/heretic/items/heretic_armor.dm:1087	user	yes	full	proc
@@ -70450,11 +70450,11 @@ type	/obj/item/grenade/chem_grenade/tuberculosis	/obj/item/grenade/chem_grenade	
 proc	/obj/item/grenade/chem_grenade/tuberculosis	Initialize	code/game/objects/items/grenades/chem_grenade.dm:669	mapload	yes	full	proc
 type	/obj/item/grenade/chem_grenade/holy	/obj/item/grenade/chem_grenade	code/game/objects/items/grenades/chem_grenade.dm:684	live	obj_item_grenade_chem_grenade_holy	1	0
 proc	/obj/item/grenade/chem_grenade/holy	Initialize	code/game/objects/items/grenades/chem_grenade.dm:690	mapload	yes	full	proc
-type	/obj/item/grenade/chem_grenade/rust_sower	/obj/item/grenade/chem_grenade	code/modules/antagonists/heretic/items/heretic_grenade.dm:7	inert	obj_item_grenade_chem_grenade_rust_sower	0	0
-proc	/obj/item/grenade/chem_grenade/rust_sower	update_icon_state	code/modules/antagonists/heretic/items/heretic_grenade.dm:16		no	-	proc
-proc	/obj/item/grenade/chem_grenade/rust_sower	Initialize	code/modules/antagonists/heretic/items/heretic_grenade.dm:23	mapload	no	-	proc
-proc	/obj/item/grenade/chem_grenade/rust_sower	detonate	code/modules/antagonists/heretic/items/heretic_grenade.dm:40	lanced_by	no	-	proc
-proc	/obj/item/grenade/chem_grenade/rust_sower	on_try_grind	code/modules/antagonists/heretic/items/heretic_grenade.dm:46		no	-	proc root
+type	/obj/item/grenade/chem_grenade/rust_sower	/obj/item/grenade/chem_grenade	code/modules/antagonists/heretic/items/heretic_grenade.dm:7	live	obj_item_grenade_chem_grenade_rust_sower	1	0
+proc	/obj/item/grenade/chem_grenade/rust_sower	update_icon_state	code/modules/antagonists/heretic/items/heretic_grenade.dm:16		yes	full	proc
+proc	/obj/item/grenade/chem_grenade/rust_sower	Initialize	code/modules/antagonists/heretic/items/heretic_grenade.dm:23	mapload	yes	full	proc
+proc	/obj/item/grenade/chem_grenade/rust_sower	detonate	code/modules/antagonists/heretic/items/heretic_grenade.dm:40	lanced_by	yes	full	proc
+proc	/obj/item/grenade/chem_grenade/rust_sower	on_try_grind	code/modules/antagonists/heretic/items/heretic_grenade.dm:46		yes	full	proc root
 type	/obj/item/grenade/clusterbuster	/obj/item/grenade	code/game/objects/items/grenades/clusterbuster.dm:9	live	obj_item_grenade_clusterbuster	1	0
 proc	/obj/item/grenade/clusterbuster	apply_grenade_fantasy_bonuses	code/game/objects/items/grenades/clusterbuster.dm:20	quality	yes	full	proc
 proc	/obj/item/grenade/clusterbuster	remove_grenade_fantasy_bonuses	code/game/objects/items/grenades/clusterbuster.dm:24	quality	yes	full	proc
@@ -83819,7 +83819,7 @@ proc	/obj/machinery	on_construction	code/game/machinery/_machinery.dm:1262	user	
 proc	/obj/machinery	on_deconstruction	code/game/machinery/_machinery.dm:1271	disassembled	yes	full	proc root
 proc	/obj/machinery	zap_act	code/game/machinery/_machinery.dm:1275	power,zap_flags	yes	full	proc
 proc	/obj/machinery	adjust_item_drop_location	code/game/machinery/_machinery.dm:1285	dropped_atom	yes	full	proc root
-proc	/obj/machinery	rust_heretic_act	code/game/machinery/_machinery.dm:1293	rust_strength	no	-	proc
+proc	/obj/machinery	rust_heretic_act	code/game/machinery/_machinery.dm:1293	rust_strength	yes	full	proc
 proc	/obj/machinery	vv_edit_var	code/game/machinery/_machinery.dm:1298	vname,vval	yes	full	proc
 proc	/obj/machinery	AI_notify_hack	code/game/machinery/_machinery.dm:1326		yes	full	proc root
 proc	/obj/machinery	update_last_used	code/game/machinery/_machinery.dm:1331	user	yes	full	proc root
@@ -84337,7 +84337,7 @@ proc	/obj/machinery/door/window	play_attack_sound	code/game/machinery/doors/wind
 proc	/obj/machinery/door/window	on_deconstruction	code/game/machinery/doors/windowdoor.dm:335	disassembled	yes	full	proc
 proc	/obj/machinery/door/window	drop_debris	code/game/machinery/doors/windowdoor.dm:348	debris	yes	full	proc root
 proc	/obj/machinery/door/window	narsie_act	code/game/machinery/doors/windowdoor.dm:352		stub	deferred	proc
-proc	/obj/machinery/door/window	rust_heretic_act	code/game/machinery/doors/windowdoor.dm:355		stub	deferred	proc
+proc	/obj/machinery/door/window	rust_heretic_act	code/game/machinery/doors/windowdoor.dm:355		yes	full	proc
 proc	/obj/machinery/door/window	should_atmos_process	code/game/machinery/doors/windowdoor.dm:366	air,exposed_temperature	yes	full	proc
 proc	/obj/machinery/door/window	atmos_expose	code/game/machinery/doors/windowdoor.dm:369	air,exposed_temperature	yes	full	proc
 proc	/obj/machinery/door/window	emag_act	code/game/machinery/doors/windowdoor.dm:372	user,emag_card	yes	full	proc
@@ -94586,8 +94586,8 @@ type	/obj/effect/temp_visual/dir_setting/curse/grasp_portal/fading	/obj/effect/t
 type	/obj/effect/temp_visual/dir_setting/curse/hand	/obj/effect/temp_visual/dir_setting/curse	code/game/objects/effects/temporary_visuals/miscellaneous.dm:170	live	obj_effect_temp_visual_dir_setting_curse_hand	0	0
 type	/obj/effect/temp_visual/dir_setting/ash_shift	/obj/effect/temp_visual/dir_setting	code/modules/antagonists/heretic/magic/ash_jaunt.dm:33	live	obj_effect_temp_visual_dir_setting_ash_shift	0	0
 type	/obj/effect/temp_visual/dir_setting/ash_shift/out	/obj/effect/temp_visual/dir_setting/ash_shift	code/modules/antagonists/heretic/magic/ash_jaunt.dm:39	live	obj_effect_temp_visual_dir_setting_ash_shift_out	0	0
-type	/obj/effect/temp_visual/dir_setting/entropic	/obj/effect/temp_visual/dir_setting	code/modules/antagonists/heretic/magic/rust_wave.dm:52	inert	obj_effect_temp_visual_dir_setting_entropic	0	0
-proc	/obj/effect/temp_visual/dir_setting/entropic	setDir	code/modules/antagonists/heretic/magic/rust_wave.dm:56	dir	no	-	proc
+type	/obj/effect/temp_visual/dir_setting/entropic	/obj/effect/temp_visual/dir_setting	code/modules/antagonists/heretic/magic/rust_wave.dm:52	live	obj_effect_temp_visual_dir_setting_entropic	1	0
+proc	/obj/effect/temp_visual/dir_setting/entropic	setDir	code/modules/antagonists/heretic/magic/rust_wave.dm:56	dir	yes	full	proc
 type	/obj/effect/temp_visual/dir_setting/cloak_walk	/obj/effect/temp_visual/dir_setting	code/modules/antagonists/heretic/magic/shadow_cloak.dm:216	live	obj_effect_temp_visual_dir_setting_cloak_walk	1	0
 proc	/obj/effect/temp_visual/dir_setting/cloak_walk	Initialize	code/modules/antagonists/heretic/magic/shadow_cloak.dm:219	mapload,set_dir	yes	full	proc
 type	/obj/effect/temp_visual/dir_setting/miner_death	/obj/effect/temp_visual/dir_setting	code/modules/mob/living/basic/boss/blood_drunk_miner/blood_drunk_objects.dm:12	live	obj_effect_temp_visual_dir_setting_miner_death	1	0
@@ -97604,8 +97604,8 @@ proc	/obj/effect/heretic_influence	generate_name	code/modules/antagonists/hereti
 type	/obj/effect/floating_blade	/obj/effect	code/modules/antagonists/heretic/knife_effect.dm:3	inert	obj_effect_floating_blade	0	0
 proc	/obj/effect/floating_blade	Initialize	code/modules/antagonists/heretic/knife_effect.dm:10	mapload	no	-	proc
 type	/obj/effect/floating_blade/haunted	/obj/effect/floating_blade	code/modules/antagonists/heretic/knife_effect.dm:17	inert	obj_effect_floating_blade_haunted	0	0
-type	/obj/effect/glowing_rune	/obj/effect	code/modules/antagonists/heretic/rust_effect.dm:3	inert	obj_effect_glowing_rune	0	0
-proc	/obj/effect/glowing_rune	Initialize	code/modules/antagonists/heretic/rust_effect.dm:10	mapload	no	-	proc
+type	/obj/effect/glowing_rune	/obj/effect	code/modules/antagonists/heretic/rust_effect.dm:3	live	obj_effect_glowing_rune	1	0
+proc	/obj/effect/glowing_rune	Initialize	code/modules/antagonists/heretic/rust_effect.dm:10	mapload	yes	full	proc
 type	/obj/effect/heretic_rune	/obj/effect	code/modules/antagonists/heretic/transmutation_rune.dm:3	live	obj_effect_heretic_rune	1	0
 proc	/obj/effect/heretic_rune	Initialize	code/modules/antagonists/heretic/transmutation_rune.dm:15	mapload	yes	full	proc
 proc	/obj/effect/heretic_rune	examine	code/modules/antagonists/heretic/transmutation_rune.dm:22	user	yes	full	proc
@@ -106821,9 +106821,9 @@ type	/obj/projectile/magic/aoe	/obj/projectile/magic	code/modules/projectiles/pr
 proc	/obj/projectile/magic/aoe	reduce_range	code/modules/projectiles/projectile/magic.dm:425		yes	full	proc
 proc	/obj/projectile/magic/aoe	prehit_pierce	code/modules/projectiles/projectile/magic.dm:437	target	yes	full	proc
 proc	/obj/projectile/magic/aoe	move_animate	code/modules/projectiles/projectile/magic.dm:442	animate_x,animate_y,animate_time,deleting	yes	full	proc
-type	/obj/projectile/magic/aoe/rust_wave	/obj/projectile/magic/aoe	code/modules/antagonists/heretic/magic/rust_wave.dm:89	inert	obj_projectile_magic_aoe_rust_wave	0	0
-proc	/obj/projectile/magic/aoe/rust_wave	Moved	code/modules/antagonists/heretic/magic/rust_wave.dm:100	old_loc,movement_dir,forced,old_locs,momentum_change	no	-	proc
-type	/obj/projectile/magic/aoe/rust_wave/short	/obj/projectile/magic/aoe/rust_wave	code/modules/antagonists/heretic/magic/rust_wave.dm:122	inert	obj_projectile_magic_aoe_rust_wave_short	0	0
+type	/obj/projectile/magic/aoe/rust_wave	/obj/projectile/magic/aoe	code/modules/antagonists/heretic/magic/rust_wave.dm:89	live	obj_projectile_magic_aoe_rust_wave	1	0
+proc	/obj/projectile/magic/aoe/rust_wave	Moved	code/modules/antagonists/heretic/magic/rust_wave.dm:100	old_loc,movement_dir,forced,old_locs,momentum_change	yes	full	proc
+type	/obj/projectile/magic/aoe/rust_wave/short	/obj/projectile/magic/aoe/rust_wave	code/modules/antagonists/heretic/magic/rust_wave.dm:122	live	obj_projectile_magic_aoe_rust_wave_short	0	0
 type	/obj/projectile/magic/aoe/lightning	/obj/projectile/magic/aoe	code/modules/projectiles/projectile/magic.dm:458	live	obj_projectile_magic_aoe_lightning	1	0
 proc	/obj/projectile/magic/aoe/lightning	fire	code/modules/projectiles/projectile/magic.dm:473	setAngle	yes	full	proc
 proc	/obj/projectile/magic/aoe/lightning	on_hit	code/modules/projectiles/projectile/magic.dm:478	target,blocked,pierce_hit	yes	full	proc
@@ -108146,8 +108146,8 @@ proc	/turf	add_blueprints_preround	code/game/turfs/turf.dm:622	AM	yes	full	proc 
 proc	/turf	is_transition_turf	code/game/turfs/turf.dm:629		yes	full	proc root
 proc	/turf	acid_act	code/game/turfs/turf.dm:632	acidpwr,acid_volume	yes	full	proc
 proc	/turf	acid_melt	code/game/turfs/turf.dm:641		yes	full	proc root
-proc	/turf	rust_heretic_act	code/game/turfs/turf.dm:645	rust_strength	no	-	proc
-proc	/turf	rust_turf	code/game/turfs/turf.dm:655	magic	yes	skeleton	proc root
+proc	/turf	rust_heretic_act	code/game/turfs/turf.dm:645	rust_strength	yes	full	proc
+proc	/turf	rust_turf	code/game/turfs/turf.dm:655	magic	yes	full	proc root
 proc	/turf	handle_fall	code/game/turfs/turf.dm:661	faller	yes	full	proc
 proc	/turf	photograph	code/game/turfs/turf.dm:666	limit	yes	full	proc root
 proc	/turf	AllowDrop	code/game/turfs/turf.dm:680		yes	full	proc
@@ -108255,7 +108255,7 @@ proc	/turf/closed/wall	acid_melt	code/game/turfs/closed/walls.dm:286		yes	full	p
 proc	/turf/closed/wall	rcd_vals	code/game/turfs/closed/walls.dm:289	user,the_rcd	yes	full	proc
 proc	/turf/closed/wall	rcd_act	code/game/turfs/closed/walls.dm:297	user,the_rcd,rcd_data	yes	full	proc
 proc	/turf/closed/wall	add_dent	code/game/turfs/closed/walls.dm:309	denttype,x,y	yes	full	proc root
-proc	/turf/closed/wall	rust_turf	code/game/turfs/closed/walls.dm:331	magic	stub	deferred	proc
+proc	/turf/closed/wall	rust_turf	code/game/turfs/closed/walls.dm:331	magic	yes	full	proc
 proc	/turf/closed/wall	Bumped	code/game/turfs/closed/walls.dm:341	bumped_atom	yes	full	proc
 proc	/turf/closed/wall	Exited	code/game/turfs/closed/walls.dm:345	gone,direction	yes	full	proc
 proc	/turf/closed/wall	wrench_act	code/game/turfs/closed/walls.dm:349	user,tool	yes	full	proc
@@ -108276,7 +108276,7 @@ proc	/turf/closed/wall/concrete	process	code/game/turfs/closed/wall/concrete_wal
 type	/turf/closed/wall/concrete/reinforced	/turf/closed/wall/concrete	code/game/turfs/closed/wall/concrete_walls.dm:98	live	turf_closed_wall_concrete_reinforced	1	0
 proc	/turf/closed/wall/concrete/reinforced	rcd_vals	code/game/turfs/closed/wall/concrete_walls.dm:112		yes	full	proc
 proc	/turf/closed/wall/concrete/reinforced	rcd_act	code/game/turfs/closed/wall/concrete_walls.dm:115		yes	full	proc
-proc	/turf/closed/wall/concrete/reinforced	rust_turf	code/game/turfs/closed/wall/concrete_walls.dm:118	magic	stub	deferred	proc
+proc	/turf/closed/wall/concrete/reinforced	rust_turf	code/game/turfs/closed/wall/concrete_walls.dm:118	magic	yes	full	proc
 type	/turf/closed/wall/material	/turf/closed/wall	code/game/turfs/closed/wall/material_walls.dm:2	live	turf_closed_wall_material	1	0
 proc	/turf/closed/wall/material	break_wall	code/game/turfs/closed/wall/material_walls.dm:14		yes	full	proc
 proc	/turf/closed/wall/material	devastate_wall	code/game/turfs/closed/wall/material_walls.dm:20		yes	full	proc
@@ -108309,16 +108309,16 @@ type	/turf/closed/wall/mineral/snow	/turf/closed/wall/mineral	code/game/turfs/cl
 proc	/turf/closed/wall/mineral/snow	hulk_recoil	code/game/turfs/closed/wall/mineral_walls.dm:245	arm,hulkman,damage	yes	full	proc
 type	/turf/closed/wall/mineral/abductor	/turf/closed/wall/mineral	code/game/turfs/closed/wall/mineral_walls.dm:249	live	turf_closed_wall_mineral_abductor	0	0
 type	/turf/closed/wall/mineral/titanium	/turf/closed/wall/mineral	code/game/turfs/closed/wall/mineral_walls.dm:267	live	turf_closed_wall_mineral_titanium	1	0
-proc	/turf/closed/wall/mineral/titanium	rust_turf	code/game/turfs/closed/wall/mineral_walls.dm:283	magic	stub	deferred	proc
+proc	/turf/closed/wall/mineral/titanium	rust_turf	code/game/turfs/closed/wall/mineral_walls.dm:283	magic	yes	full	proc
 proc	/turf/closed/wall/mineral/titanium	copyTurf	code/game/turfs/closed/wall/mineral_walls.dm:303	copy_to_turf,copy_air,flags	yes	full	proc
-proc	/turf/closed/wall/mineral/titanium	rust_turf	code/game/turfs/closed/wall/mineral_walls.dm:307	magic	stub	deferred	proc
+proc	/turf/closed/wall/mineral/titanium	rust_turf	code/game/turfs/closed/wall/mineral_walls.dm:307	magic	yes	full	proc
 type	/turf/closed/wall/mineral/titanium/nodiagonal	/turf/closed/wall/mineral/titanium	code/game/turfs/closed/wall/mineral_walls.dm:290	live	turf_closed_wall_mineral_titanium_nodiagonal	0	0
 type	/turf/closed/wall/mineral/titanium/overspace	/turf/closed/wall/mineral/titanium	code/game/turfs/closed/wall/mineral_walls.dm:295	live	turf_closed_wall_mineral_titanium_overspace	0	0
 type	/turf/closed/wall/mineral/titanium/interior	/turf/closed/wall/mineral/titanium	code/game/turfs/closed/wall/mineral_walls.dm:299	live	turf_closed_wall_mineral_titanium_interior	1	0
 proc	/turf/closed/wall/mineral/titanium/interior	copyTurf	code/game/turfs/closed/wall/mineral_walls.dm:299	copy_to_turf,copy_air,flags	yes	full	proc
 type	/turf/closed/wall/mineral/plastitanium	/turf/closed/wall/mineral	code/game/turfs/closed/wall/mineral_walls.dm:316	live	turf_closed_wall_mineral_plastitanium	1	1
-proc	/turf/closed/wall/mineral/plastitanium	rust_turf	code/game/turfs/closed/wall/mineral_walls.dm:383	magic	stub	deferred	proc
-proc	/turf/closed/wall/mineral/plastitanium	rust_turf	code/game/turfs/closed/wall/mineral_walls.dm:399	magic	stub	deferred	proc
+proc	/turf/closed/wall/mineral/plastitanium	rust_turf	code/game/turfs/closed/wall/mineral_walls.dm:383	magic	yes	full	proc
+proc	/turf/closed/wall/mineral/plastitanium	rust_turf	code/game/turfs/closed/wall/mineral_walls.dm:399	magic	yes	full	proc
 proc	/turf/closed/wall/mineral/plastitanium	hulk_recoil	code/game/turfs/closed/wall/mineral_walls.dm:411	arm,hulkman,damage	yes	full	proc
 proc	/turf/closed/wall/mineral/plastitanium	copyTurf	code/game/turfs/closed/wall/mineral_walls.dm:414	copy_to_turf,copy_air,flags	yes	full	proc
 type	/turf/closed/wall/mineral/plastitanium/wall_fill	/turf/closed/wall/mineral/plastitanium	code/game/turfs/closed/wall/mineral_walls.dm:331	live	turf_closed_wall_mineral_plastitanium_wall_fill	0	0
@@ -108353,7 +108353,7 @@ proc	/turf/closed/wall/r_wall	update_icon_state	code/game/turfs/closed/wall/rein
 proc	/turf/closed/wall/r_wall	wall_singularity_pull	code/game/turfs/closed/wall/reinf_walls.dm:214	current_size	yes	full	proc
 proc	/turf/closed/wall/r_wall	rcd_vals	code/game/turfs/closed/wall/reinf_walls.dm:219	user,the_rcd	yes	full	proc
 proc	/turf/closed/wall/r_wall	rcd_act	code/game/turfs/closed/wall/reinf_walls.dm:228	user,the_rcd,rcd_data	yes	full	proc
-proc	/turf/closed/wall/r_wall	rust_turf	code/game/turfs/closed/wall/reinf_walls.dm:232	magic	stub	deferred	proc
+proc	/turf/closed/wall/r_wall	rust_turf	code/game/turfs/closed/wall/reinf_walls.dm:232	magic	yes	full	proc
 proc	/turf/closed/wall/r_wall	drill_act	code/modules/vehicles/mecha/equipment/tools/mining_tools.dm:170	drill,user	yes	full	proc
 type	/turf/closed/wall/r_wall/rust	/turf/closed/wall/r_wall	code/game/turfs/closed/wall/misc_walls.dm:63	live	turf_closed_wall_r_wall_rust	1	0
 proc	/turf/closed/wall/r_wall/rust	Initialize	code/game/turfs/closed/wall/misc_walls.dm:65	mapload	yes	full	proc
@@ -108672,7 +108672,7 @@ proc	/turf/open/floor	narsie_act	code/game/turfs/open/floor.dm:202	force,ignore_
 proc	/turf/open/floor	acid_melt	code/game/turfs/open/floor.dm:207		yes	full	proc
 proc	/turf/open/floor	rcd_vals	code/game/turfs/open/floor.dm:210	user,the_rcd	yes	full	proc
 proc	/turf/open/floor	rcd_act	code/game/turfs/open/floor.dm:272	user,the_rcd,rcd_data	yes	full	proc
-proc	/turf/open/floor	rust_turf	code/game/turfs/open/floor.dm:367	magic	stub	deferred	proc
+proc	/turf/open/floor	rust_turf	code/game/turfs/open/floor.dm:367	magic	yes	full	proc
 type	/turf/open/floor/plating	/turf/open/floor	code/game/turfs/open/floor/plating.dm:7	live	turf_open_floor_plating	1	1
 proc	/turf/open/floor/plating	broken_states	code/game/turfs/open/floor/plating.dm:25		yes	full	proc
 proc	/turf/open/floor/plating	burnt_states	code/game/turfs/open/floor/plating.dm:28		yes	full	proc
@@ -109829,7 +109829,7 @@ type	/turf/baseturf_skipover/trapdoor	/turf/baseturf_skipover	code/game/turfs/ba
 type	/turf/baseturf_bottom	/turf	code/game/turfs/baseturf_skipover.dm:20	base	turf_baseturf_bottom	1	0
 type	/turf/cordon	/turf	code/modules/awaymissions/cordon.dm:3	base	turf_cordon	1	0
 proc	/turf/cordon	AfterChange	code/modules/awaymissions/cordon.dm:19		yes	full	proc
-proc	/turf/cordon	rust_heretic_act	code/modules/awaymissions/cordon.dm:23		no	-	proc
+proc	/turf/cordon	rust_heretic_act	code/modules/awaymissions/cordon.dm:23		yes	full	proc
 proc	/turf/cordon	acid_act	code/modules/awaymissions/cordon.dm:26	acidpwr,acid_volume,acid_id	yes	full	proc
 proc	/turf/cordon	Melt	code/modules/awaymissions/cordon.dm:29		yes	full	proc
 proc	/turf/cordon	singularity_act	code/modules/awaymissions/cordon.dm:33		yes	full	proc

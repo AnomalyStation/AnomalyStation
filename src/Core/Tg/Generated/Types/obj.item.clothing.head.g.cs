@@ -3936,9 +3936,9 @@ public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch_moon : o
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1013
-[DmPath("/obj/item/clothing/head/hooded/cult_hoodie/eldritch/rust"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch_rust : obj_item_clothing_head_hooded_cult_hoodie_eldritch
+// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1013 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/head/hooded/cult_hoodie/eldritch/rust")]
+public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch_rust
 {
     // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1013
     public obj_item_clothing_head_hooded_cult_hoodie_eldritch_rust()

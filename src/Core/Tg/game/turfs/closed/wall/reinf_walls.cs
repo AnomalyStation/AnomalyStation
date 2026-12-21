@@ -343,3 +343,19 @@ public partial class turf_closed_wall_r_wall_plastitanium_syndicate : turf_close
         return FALSE;
     }
 }
+
+// tg: code/game/turfs/closed/wall/reinf_walls.dm:232
+public partial class turf_closed_wall_r_wall : turf_closed_wall
+{
+    // tg: code/game/turfs/closed/wall/reinf_walls.dm:232
+    public override async DmTask<object> rust_turf(float? magic = null)
+    {
+        if (HAS_TRAIT(this, TRAIT_RUSTY))
+        {
+            await ChangeTurf(typeof(turf_closed_wall_rust));
+            return TRUE;
+        }
+        // tg: ..() runs the wall's rust_turf, which scrapes a rusty wall away; a rusty reinforced wall never gets here
+        return await base.rust_turf(magic);
+    }
+}

@@ -403,6 +403,13 @@ These are images only the patient sees (tg's client images, `override` on an inv
   closes round a prisoner (`voidball_effect`, with the opening and closing flicks); the void conduit, a torn hole in the air that
   grows from nothing and gives off slow dark rings (`icons/effects/effects.dmi` `void_conduit`). Meanwhile tg's sprites as upright
   camera-facing pictures (D460).
+- **The heretic's Path of Rust** (A17, `items/heretic_blades.dm`, `items/heretic_armor.dm`, `items/heretic_grenade.dm`,
+  `mob/living/basic/heretic/rust_walker.dm`, `effects/rust_effect`): the rust blade, a pitted, flaking crescent blade
+  (`icons/obj/weapons/khopesh.dmi` `rust_blade`); the rust robes, a corroded hooded robe (`icons/obj/clothing/suits/armor.dmi`
+  `rust_armor`); the rust sower, a grenade that bursts into a cloud of rust (`icons/obj/weapons/grenade.dmi` `rustgrenade`); the rust
+  walker, a hulking rust-eaten humanoid that leaves rust in its wake (`icons/mob/nonhuman-player/eldritch_mobs.dmi` `rust_walker_s`);
+  the rust overlay drawn on walls and floors (`icons/effects/rust_overlay.dmi`). Meanwhile tg's sprites as upright camera-facing
+  pictures (D460).
 - **Drone camogear** (`chameleon/generic_chameleon_clothing.dm:159`, `:250`): the snowflake drone's holographic hat and mask; each
   takes the look of a chosen hat or mask, so it needs those models with a hologram shader on the drone's head. Meanwhile tg's sprites.
 

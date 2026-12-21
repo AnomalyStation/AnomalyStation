@@ -8499,9 +8499,9 @@ public partial class mob_living_basic_heretic_summon_raw_prophet_ruins : mob_liv
     }
 }
 
-// tg: code/modules/mob/living/basic/heretic/rust_walker.dm:3
-[DmPath("/mob/living/basic/heretic_summon/rust_walker"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_heretic_summon_rust_walker : mob_living_basic_heretic_summon
+// tg: code/modules/mob/living/basic/heretic/rust_walker.dm:3 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/heretic_summon/rust_walker")]
+public partial class mob_living_basic_heretic_summon_rust_walker
 {
     // tg: code/modules/mob/living/basic/heretic/rust_walker.dm:3
     public mob_living_basic_heretic_summon_rust_walker()

@@ -15,9 +15,9 @@ namespace Anomaly.Core.Tg;
 public partial class datum_status_effect_heretic_passive : datum_status_effect
 {
     // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:1-3  #define HERETIC_LEVEL_START, HERETIC_LEVEL_UPGRADE, HERETIC_LEVEL_FINAL
-    private const float HERETIC_LEVEL_START = 1;
-    private const float HERETIC_LEVEL_UPGRADE = 2;
-    private const float HERETIC_LEVEL_FINAL = 3;
+    protected const float HERETIC_LEVEL_START = 1;
+    protected const float HERETIC_LEVEL_UPGRADE = 2;
+    protected const float HERETIC_LEVEL_FINAL = 3;
 
     // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:26
     public override async DmTask<object> on_apply(params object[] __extra)
@@ -224,5 +224,140 @@ public partial class datum_status_effect_heretic_passive_void : datum_status_eff
         seconds_of_cold = 0;
         recharge_spells();
         return dot;
+    }
+}
+
+//---- Rust Passive
+// Level 2 and 3 will increase our rust strength
+// Level 1 provides healing and baton resist when standing on rust
+// Level 2 will heal wounds when standing on rust
+// Level 3 will restore lost limbs when standing on rust
+// tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:577
+public partial class datum_status_effect_heretic_passive_rust : datum_status_effect_heretic_passive
+{
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:592
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        object dot = await base.on_apply(__extra);
+        RegisterSignal(owner, COMSIG_MOVABLE_MOVED, nameof(on_move));
+        RegisterSignal(owner, COMSIG_LIVING_LIFE, nameof(on_life));
+        RegisterSignal(owner, COMSIG_MOB_RUST_HERETIC_ACT, nameof(on_rust_tile_rusted));
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:598
+    public override async DmTask<object> on_remove()
+    {
+        UnregisterSignal(owner, Dm.list(COMSIG_MOVABLE_MOVED, COMSIG_LIVING_LIFE, COMSIG_MOB_RUST_HERETIC_ACT));
+        return await base.on_remove();
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:602
+    public override void heretic_level_upgrade(datum source = null)
+    {
+        base.heretic_level_upgrade(source);
+        if (heretic_datum.rust_strength < 2)
+            heretic_datum.increase_rust_strength(); // Bring us up to 2
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:607
+    public override void heretic_level_final(datum source = null)
+    {
+        base.heretic_level_final(source);
+        if (heretic_datum.rust_strength < 3)
+            heretic_datum.increase_rust_strength(); // Bring us up to 3
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:612
+    [SignalHandler]
+    public virtual void on_rust_tile_rusted(mob_living heretic = null, atom rusted_target = null, object result = null)
+    {
+        if (!isturf(rusted_target) || !HAS_TRAIT(rusted_target, TRAIT_RUSTY) || !Dm.truthy(result))
+            return;
+
+        rust_counter += 1;
+        rust_counter_required -= 1;
+        if (rust_counter_required <= 0)
+        {
+            rust_counter_required = Dm.initial(this, (datum_status_effect_heretic_passive_rust p) => p.rust_counter_required);
+            recharge_spells();
+        }
+    }
+
+    /*
+     * Signal proc for [COMSIG_MOVABLE_MOVED].
+     *
+     * Checks if we should have baton resistance on the new turf.
+     */
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:629
+    [SignalHandler]
+    public virtual void on_move(mob source = null, atom old_loc = null, object dir = null, object forced = null, DmList old_locs = null)
+    {
+        if (Dm.truthy(source.is_touching_rust()))
+            ADD_TRAIT(source, TRAIT_BATON_RESISTANCE, REF(this));
+        else
+            REMOVE_TRAIT(source, TRAIT_BATON_RESISTANCE, REF(this));
+    }
+
+    /**
+     * Signal proc for [COMSIG_LIVING_LIFE].
+     *
+     * Gradually heals the heretic ([source]) on rust,
+     * including baton knockdown and stamina damage.
+     */
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:643
+    [SignalHandler]
+    public virtual void on_life(mob_living source = null, object seconds_per_tick = null)
+    {
+        if (!Dm.truthy(source.is_touching_rust()))
+            return;
+        Waiting.NoSleep(heal_on_rust(source, Dm.num(seconds_per_tick)));
+    }
+
+    // The body of on_life: the damage procs are async
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:647
+    private async DmTask heal_on_rust(mob_living source, float seconds_per_tick)
+    {
+        // Heals all damage + Stamina
+        bool need_mob_update = false;
+        float delta_time = DELTA_WORLD_TIME(SSmobs) * 0.5f; // SSmobs.wait is 2 secs, so this should be halved.
+        float main_healing = 1 + 1 * Dm.num(passive_level) * delta_time;
+        float stam_healing = 5 + 5 * Dm.num(passive_level) * delta_time;
+        need_mob_update |= Dm.truthy(await source.heal_overall_damage(-main_healing, -main_healing, updating_health: FALSE));
+        need_mob_update |= Dm.truthy(await source.adjust_stamina_loss(-stam_healing, updating_stamina: FALSE));
+        need_mob_update |= Dm.truthy(await source.adjust_tox_loss(-main_healing, updating_health: FALSE, forced: TRUE)); // Slimes are people too
+        need_mob_update |= Dm.truthy(await source.adjust_oxy_loss(-main_healing, updating_health: FALSE));
+        if (need_mob_update)
+        {
+            await source.updatehealth();
+            Dm.@new<obj_effect_temp_visual_heal>(get_turf(owner), COLOR_BROWN);
+        }
+        // Reduces duration of stuns/etc
+        float stun_reduction = 0.5f * Dm.num(passive_level) * delta_time;
+        await source.AdjustAllImmobility(-stun_reduction);
+        // Heals blood loss
+        source.adjust_blood_volume(2.5f * delta_time, maximum: BLOOD_VOLUME_NORMAL);
+        if (source.reagents is datum_reagents holder)
+        {
+            foreach (datum_reagent reagent in Dm.each<datum_reagent>(holder.reagent_list))
+                reagent.volume -= 1 * Dm.num(reagent.purge_multiplier) * seconds_per_tick;
+            await holder.update_total();
+        }
+
+        if (source is not mob_living_carbon carbon_owner)
+            return;
+        if (Dm.num(passive_level) < HERETIC_LEVEL_UPGRADE)
+            return;
+        foreach (obj_item_bodypart wounded_limb in Dm.each_cast<obj_item_bodypart>(carbon_owner.get_bodyparts()))
+        {
+            foreach (datum_wound to_cure in Dm.each<datum_wound>(wounded_limb.wounds))
+                await to_cure.remove_wound();
+        }
+        foreach (obj_item_organ organ in Dm.each<obj_item_organ>(carbon_owner.organs))
+            await organ.apply_organ_damage(round(-2 * seconds_per_tick));
+        if (Dm.num(passive_level) < HERETIC_LEVEL_FINAL)
+            return;
+        if ((carbon_owner.get_missing_limbs() as DmList)?.Count > 0)
+            await carbon_owner.regenerate_limbs();
     }
 }

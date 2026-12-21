@@ -661,3 +661,21 @@ public partial class obj_machinery_door_window : obj_machinery_door
         return Dm.num(!Dm.truthy(density) || !Dm.eq(dir, to_dir) || (Dm.truthy(check_access_list(pass_info.access)) && Dm.truthy(hasPower()) && !Dm.truthy(pass_info.no_id)));
     }
 }
+
+// tg: code/game/machinery/doors/windowdoor.dm:355
+public partial class obj_machinery_door_window : obj_machinery_door
+{
+    // tg: code/game/machinery/doors/windowdoor.dm:355
+    public override async DmTask<object> rust_heretic_act(object rust_strength = null)
+    {
+        if (HAS_TRAIT(this, TRAIT_RUSTY))
+            return FALSE;
+
+        await add_atom_colour(COLOR_RUSTED_GLASS, FIXED_COLOUR_PRIORITY);
+        await AddElement(typeof(datum_element_rust));
+        set_armor(typeof(datum_armor_none));
+        await take_damage(Dm.num(get_integrity()) * 0.5f);
+        await modify_max_integrity(Dm.initial(this, (obj_machinery_door_window w) => w.max_integrity) * 0.2f);
+        return TRUE;
+    }
+}

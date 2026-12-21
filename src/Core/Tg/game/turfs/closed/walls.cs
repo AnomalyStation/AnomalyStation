@@ -502,3 +502,19 @@ public partial class turf_closed_wall : turf_closed
         return FALSE;
     }
 }
+
+// tg: code/game/turfs/closed/walls.dm:331
+public partial class turf_closed_wall : turf_closed
+{
+    // tg: code/game/turfs/closed/walls.dm:331
+    public override async DmTask<object> rust_turf(float? magic = null)
+    {
+        if (HAS_TRAIT(this, TRAIT_RUSTY))
+        {
+            await ScrapeAway();
+            return TRUE;
+        }
+
+        return await base.rust_turf(magic);
+    }
+}

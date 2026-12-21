@@ -1557,3 +1557,15 @@ public partial class obj_machinery : obj
         return await base.vv_edit_var(vname, vval);
     }
 }
+
+// tg: code/game/machinery/_machinery.dm:1293
+public partial class obj_machinery : obj
+{
+    // tg: code/game/machinery/_machinery.dm:1293
+    public override async DmTask<object> rust_heretic_act(object rust_strength = null)
+    {
+        float damage = 500 + Dm.num(rust_strength) * 200;
+        await take_damage(damage, BRUTE, BOMB, 1);
+        return TRUE;
+    }
+}

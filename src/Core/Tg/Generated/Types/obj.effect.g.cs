@@ -4884,9 +4884,9 @@ public partial class obj_effect_floating_blade_haunted : obj_effect_floating_bla
     }
 }
 
-// tg: code/modules/antagonists/heretic/rust_effect.dm:3
-[DmPath("/obj/effect/glowing_rune"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_glowing_rune : obj_effect
+// tg: code/modules/antagonists/heretic/rust_effect.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/effect/glowing_rune")]
+public partial class obj_effect_glowing_rune
 {
     // tg: code/modules/antagonists/heretic/rust_effect.dm:3
     public obj_effect_glowing_rune()

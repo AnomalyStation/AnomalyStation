@@ -59,7 +59,9 @@ public partial class datum_element_block_turf_fingerprints : datum_element
         }
 
         the_turf.interaction_flags_atom = Dm.bitor(the_turf.interaction_flags_atom, INTERACT_ATOM_NO_FINGERPRINT_ATTACK_HAND);
-        RegisterSignal(the_turf, COMSIG_TURF_CHANGE, nameof(replace_our_turf));
+        // A turf change carries the old turf's signal registrations over to the new turf but not the flag, so the signal may
+        // already be there (a floor with an influence on it that gets rusted or pried): re-register quietly.
+        RegisterSignal(the_turf, COMSIG_TURF_CHANGE, nameof(replace_our_turf), @override: TRUE);
     }
 
     // tg: code/datums/elements/block_turf_fingerprints.dm:43

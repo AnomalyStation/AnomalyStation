@@ -1058,15 +1058,30 @@ public partial class turf : atom
         return;
     }
 
-    // tg: code/game/turfs/turf.dm:645  rust_heretic_act(rust_strength = RUST_RESISTANCE_BASIC): not declared, its root
-    // /atom/proc/rust_heretic_act (game/atom/atom_act.dm) is not in the core version (ROADMAP section 4).
+    /// Check if the heretic is strong enough to rust this turf, and if so, rusts the turf with an added visual effect.
+    // tg: code/game/turfs/turf.dm:645
+    public override async DmTask<object> rust_heretic_act(object rust_strength = null)
+    {
+        if (Dm.num(rust_strength ?? RUST_RESISTANCE_BASIC) < rust_resistance)
+            return FALSE;
+
+        float rune_x = x, rune_y = y, rune_z = z; // TURF-IDENTITY: a floor replaces itself with plating while it rusts
+        if (Dm.truthy(await rust_turf(magic: TRUE)))
+        {
+            Dm.@new<obj_effect_glowing_rune>(QDELETED(this) ? locate(rune_x, rune_y, rune_z) : this);
+            return TRUE;
+        }
+        return FALSE;
+    }
 
     /// Override this to change behaviour when being rusted
     // tg: code/game/turfs/turf.dm:655
     public virtual async DmTask<object> rust_turf(float? magic = null)
     {
-        Dm.NotTranslated("code/game/turfs/turf.dm:655", "rust_turf: the rust elements are not in the core version (ROADMAP section 4)");
-        return null;
+        if (Dm.truthy(Dm.bitand(turf_flags, NO_RUST)) || HAS_TRAIT(this, TRAIT_RUSTIMMUNE) || HAS_TRAIT(this, TRAIT_RUSTY))
+            return FALSE;
+        await AddElement(Dm.truthy(magic) ? typeof(datum_element_rust_heretic) : typeof(datum_element_rust));
+        return TRUE;
     }
 
     // tg: code/game/turfs/turf.dm:661

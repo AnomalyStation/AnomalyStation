@@ -104,13 +104,9 @@ Dm.Deferred	684	code/datums/station_traits/negative_traits.dm:477	C	2D render pl
 live-partial	6	/obj/machinery/door/airlock narsie_act	B	4: antag: cult		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	7	/obj/machinery/door/airlock ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	8	/obj/machinery/door/window narsie_act	B	4: antag: cult		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	9	/obj/machinery/door/window rust_heretic_act	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	10	/obj/machinery/door/window ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	16	/turf/closed/wall narsie_act	B	4: antag: cult		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	17	/turf/closed/wall rust_turf	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	18	/turf/closed/wall/r_wall rust_turf	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	21	/turf/open/floor narsie_act	B	4: antag: cult		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	22	/turf/open/floor rust_turf	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	26	/obj/structure/cable ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	27	/obj/structure/cable ninjadrain_charge	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	33	/obj/machinery/door/firedoor ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
@@ -129,7 +125,6 @@ live-partial	106	/atom/movable/screen/fullscreen/cursor_catcher calculate_params
 live-partial	107	/atom/movable/screen/fullscreen/cursor_catcher/scope Click	C	DV98		the 2D cursor tracking of the scope's tracker (DV98)	src/Core/Tg/Generated/LivePartial	
 live-partial	108	/atom/movable/screen/fullscreen/cursor_catcher/scope calculate_params	C	DV98		the cursor's pixel to a turf, scaled by the range modifier (DV98)	src/Core/Tg/Generated/LivePartial	
 live-partial	130	/datum/controller/subsystem/shuttle Recover	C	the Master's subsystem Recover (rules 13: no MC restart)		the Master's restart of a subsystem (slice H)	src/Core/Tg/Generated/LivePartial	
-live-partial	139	/turf/closed/wall/mineral/titanium rust_turf	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	140	/obj/machinery/computer/communications send_cross_comms_message	C	cross-server messages (rules 13)		the cross-server messages (no other server is configured)	src/Core/Tg/Generated/LivePartial	
 live-partial	141	/obj/machinery/computer/communications Topic	C	cross-server messages (rules 13)		the admins' cross-server message links (admin tools, M10+)	src/Core/Tg/Generated/LivePartial	
 live-partial	142	/obj/machinery/computer/communications can_send_messages_to_other_sectors	C	cross-server messages (rules 13)		the cross-server messages (no other server is configured)	src/Core/Tg/Generated/LivePartial	
@@ -140,7 +135,6 @@ live-partial	155	/datum/paintable_decal_category generate_independent_decal_spri
 live-partial	156	/datum/paintable_decal_category generate_colored_decal_spritesheet_icon	C	D104/DV44		the decal painter's sprite sheet: the server sends no assets, the client draws the sheet from its own .dmi files (DV44)	src/Core/Tg/Generated/LivePartial	
 live-partial	157	/datum/paintable_decal_category/warning generate_colored_decal_spritesheet_icon	C	D104/DV44		the decal painter's sprite sheet: the server sends no assets, the client draws the sheet from its own .dmi files (DV44)	src/Core/Tg/Generated/LivePartial	
 live-partial	165	/turf/open/floor/carpet narsie_act	B	4: antag: cult		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	168	/turf/closed/wall/mineral/plastitanium rust_turf	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	170	/obj/machinery/vending ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	215	/mob/living/basic/bot ninjadrain_act	B	4: antag: ninja		the ninja's draining gloves (antagonists)	src/Core/Tg/Generated/LivePartial	
 live-partial	216	/mob/living/basic/bot/medbot ninjadrain_act	B	4: antag: ninja		the ninja's draining gloves (antagonists)	src/Core/Tg/Generated/LivePartial	
@@ -172,7 +166,6 @@ live-partial	385	/datum/fish_source/hydro_tray generate_wiki_contents	C	the wiki
 live-partial	386	/datum/fish_source/aquarium generate_wiki_contents	C	the wiki generator (tooling, rules 13)		the fish sources' autowiki tables (tg's wiki generator, datum/autowiki, is not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	387	/datum/fish_source/vending generate_wiki_contents	C	the wiki generator (tooling, rules 13)		the fish sources' autowiki tables (tg's wiki generator, datum/autowiki, is not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	388	/datum/fish_source/surgery generate_wiki_contents	C	the wiki generator (tooling, rules 13)		the fish sources' autowiki tables (tg's wiki generator, datum/autowiki, is not ported)	src/Core/Tg/Generated/LivePartial	
-live-partial	399	/turf/closed/wall/concrete/reinforced rust_turf	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 not-translated s1	line 29	code/__HELPERS/guid.dm:6	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 46	code/datums/cogbar.dm:24	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 49	code/game/turfs/turf.dm:176	SITE	the register row of a current Dm.Deferred site				
@@ -410,7 +403,6 @@ not-translated s225		toxin_reagents.dm:1227-1243	C	presentation: plane master tr
 not-translated s225		generic_addictions.dm:85-97	C	presentation: plane filters (2D)				
 not-translated s225		crossbreeding/_misc.dm:127 (icons/obj/science/slimecrossing.dmi frozen)	C	models: required-models.md (ice block)				
 not-translated s226		drug_reagents.dm:568-579, :632-643, :755-765	C	DV553: game plane animations (presentation)				
-not-translated s226		elements/rust.dm:97-139	B	4: antag: heretic (rust)				
 not-translated s227		antagonists/pirate/pirate_roles.dm, antagonists/survivalist/survivalist.dm, anta	B	4: antags: survivalists, blood worm, abductors (moods; the pirates' came with A23)				
 not-translated s227		carbon/life.dm:322-391	C	never: dead code in tg: every carbon is a human or an alien and both override check_breath (human/life.dm:79, alien/life.dm:7)	carbon check_breath		carbon/life.dm:145, :322-391; modules/mob/living/carbon/life.cs	
 not-translated s228		abductor/equipment/glands/heal.dm, viral.dm	B	4: antag: abductors				
@@ -475,7 +467,6 @@ not-translated s257		camera_image_capturing.dm:18	SITE
 not-translated s257		(client)	C	DV683: deliberate deviation				
 not-translated s258		greyscale_modify_menu.dm:299-316	C	D104, DV686				
 not-translated s258		(client)	C	DV687: deliberate subset of BYOND particles				
-not-translated s258		concrete_walls.dm:118	B	4: antag: heretic (rust_turf stubs)				
 PORT-CHECKLIST/types		/obj/item/toy/cards/deck/cas, /black (Cards Against Spess)	C	D343: Cards Against Spess taken out (licence)				
 PORT-CHECKLIST/types		/obj/vehicle/sealed/car/clowncar	B	4: antag: the clown car (traitor clown)				
 PORT-CHECKLIST/types		/obj/vehicle/sealed/car (base, speedwagon)	B	4: the cars come with the clown car (admin speedwagon)				
@@ -606,7 +597,6 @@ not-translated s398		`spy_uplink.dm:113-130`	B	4: antag: spies (the cosmetic lis
 not-translated s450		`__HELPERS/lighting.dm:77`	B	DV12: emissives (the glass floor's partial block, with the floors)		new since the plan: `partially_block_emissives`: a chain of BYOND render relays (`render_target`, `render_source`, the `render_step` objects	`__HELPERS/lighting.cs`	
 not-translated s399		`items/heretic_necks.dm:37-131`, `:171-330`	B	4: antag: heretic (A17c-f)		new since the plan: the crimson medallion (flesh) and the moon amulet (moon)	(not translated)	
 not-translated s399		`knowledge/side_knowledge/tier_one.dm:5`	B	4: antag: heretic (A17c)		new since the plan: the void cloak's item (`/obj/item/clothing/suit/hooded/cultrobes/void`, the knowledge is live)	(not translated)	
-not-translated s399		`status_effects/debuffs.dm:406`	B	4: antag: heretic		new since the plan: the rusting painting's tile rust (`rust_heretic_act`, the root's no-op until the rust element)	`status_effects/debuffs.cs`	
 not-translated s399		`knowledge/` path lore, `magic/` but the grasp, the shadow cloak, Wave of Desper	B	4: antag: heretic (A17c-f)		new since the plan: the paths, side knowledge and their spells, marks and passives (their types stay inert; DV1455 keeps the paths out of th	(not translated)	
 not-translated s377		`code/modules/admin/verbs/map_export.dm:200`	C	a seam, BYOND-only or never: none		new since the plan: the TGM key table (`calculate_tgm_header_index`, `GLOB.save_file_chars`): the `.as3dmap` has no keys (DV1385)	`modules/admin/verbs/map_export.cs`	
 not-translated s458		`controllers/master.dm:899`, `:912`	C	a seam, BYOND-only or never: never		new since the plan: `world.Profile(PROFILE_START/STOP)` around a subsystem with `SS_PROFILE`'s fire: no subsystem of tg's sets it, and the h	`controllers/master.cs`	

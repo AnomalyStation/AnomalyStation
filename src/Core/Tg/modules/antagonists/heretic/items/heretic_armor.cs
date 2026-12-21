@@ -1,7 +1,7 @@
 // Translated from tgstation (snapshot 1d99bd7f): code/modules/antagonists/heretic/items/heretic_armor.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 // The eldritch robes and their hood (heretic_armor.dm:1-99), the armour the Armorer's Ritual makes, and the Scorched Mantle of the
-// Path of Ash. The robes of the other paths (blade, cosmic, flesh, lock, moon, rust, void) and the void cloak come with their paths.
+// Path of Ash, the Path of Rust and the Path of Void. The robes of the other paths (blade, cosmic, flesh, lock, moon) come with their paths.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -198,6 +198,231 @@ public partial class datum_action_item_action_toggle_flames : datum_action_item_
         item_target.toggle_flames(owner as mob_living);
         await DmTask.CompletedTask;
         return null;
+    }
+}
+
+// Rust
+// Gains more armor while standing on top of rust. Has an animated overlay
+// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:851
+public partial class obj_item_clothing_suit_hooded_cultrobes_eldritch_rust : obj_item_clothing_suit_hooded_cultrobes_eldritch
+{
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:870
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        object_overlay ??= image(icon, icon_state: "rust_armor_overlay");
+        hood_object_overlay ??= image("icons/obj/clothing/head/helmet.dmi", icon_state: "rust_armor_overlay");
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:876
+    public override void on_robes_gained(mob_living user = null)
+    {
+        base.on_robes_gained(user);
+        RegisterSignal(user, COMSIG_MOVABLE_MOVED, nameof(on_move));
+        register_turf_listener(user);
+        rust_overlay = Dm.@new<atom_movable>();
+        rust_overlay.icon = "icons/mob/clothing/suits/armor.dmi";
+        rust_overlay.render_target = "*rust_overlay_" + REF(rust_overlay);
+        rust_overlay.vis_flags = Dm.bitor(Dm.bitor(Dm.bitor(rust_overlay.vis_flags, VIS_INHERIT_DIR), VIS_INHERIT_LAYER), VIS_INHERIT_ID);
+        Dm.append(user.vis_contents, rust_overlay); // Should be invisible, we just update the sprite as needed
+
+        update_appearance(UPDATE_ICON);
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:889
+    public override void on_robes_lost(mob_living user = null)
+    {
+        base.on_robes_lost(user);
+        UnregisterSignal(user, COMSIG_MOVABLE_MOVED);
+        if (listening_turf != null)
+        {
+            UnregisterSignal(listening_turf, SIGNAL_ADDTRAIT(TRAIT_RUSTY));
+            listening_turf = null;
+        }
+        Dm.remove(user.vis_contents, rust_overlay);
+        rusted = FALSE;
+        set_armor(typeof(datum_armor_eldritch_armor_rust));
+
+        REMOVE_TRAIT(user, TRAIT_PIERCEIMMUNE, REF(this));
+        cut_overlay(object_overlay);
+        QDEL_NULL(ref rust_overlay);
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:906
+    public override void robes_side_effect(mob_living user = null)
+    {
+        base.robes_side_effect(user);
+        if (user is not mob_living_carbon victim)
+            return;
+        var organ_list = victim.organs;
+        if (!Dm.truthy(Dm.length(organ_list)))
+            return;
+
+        int iteration = 0;
+        float organs_to_puke = rand(1, 3);
+        foreach (var to_puke in Dm.each(organ_list))
+        {
+            if (iteration > organs_to_puke)
+                break;
+            iteration++;
+            _addtimer(Dm.@new<datum_callback>(this, nameof(vomit_your_guts_out), victim), 1 * SECONDS * iteration, file: "code/modules/antagonists/heretic/items/heretic_armor.dm", line: 921);
+        }
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:924
+    public virtual async DmTask vomit_your_guts_out(mob_living_carbon victim = null)
+    {
+        if (QDELETED(victim) || !is_equipped(victim))
+            return;
+        await victim.vomit(Dm.bitor(Dm.bitor(Dm.bitor(MOB_VOMIT_BLOOD, MOB_VOMIT_MESSAGE), MOB_VOMIT_HARM), MOB_VOMIT_FORCE));
+        await victim.spew_organ(rand(4, 6));
+    }
+
+    /// Keeps our turf rust listener aligned with where the wearer currently stands.
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:930
+    public virtual void register_turf_listener(mob source = null)
+    {
+        var new_turf = get_turf(source);
+        if (listening_turf == new_turf)
+            return;
+        if (listening_turf != null)
+            UnregisterSignal(listening_turf, SIGNAL_ADDTRAIT(TRAIT_RUSTY));
+        listening_turf = new_turf;
+        if (listening_turf != null)
+            RegisterSignal(listening_turf, SIGNAL_ADDTRAIT(TRAIT_RUSTY), nameof(on_turf_became_rusty));
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:940
+    [SignalHandler]
+    public virtual void on_turf_became_rusty(turf source = null, object rust_trait = null)
+    {
+        if (loc is not mob_living wearer || !is_equipped(wearer))
+            return;
+        update_rust_state(wearer);
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:946
+    public virtual void update_rust_state(mob source = null)
+    {
+        if (Dm.truthy(source.is_touching_rust()))
+        {
+            set_armor(typeof(datum_armor_eldritch_armor_rust_on_rust));
+
+            ADD_TRAIT(source, TRAIT_PIERCEIMMUNE, REF(this));
+            rust_grace_period = 0; // COOLDOWN_RESET
+            if (Dm.truthy(rusted)) // Already rusted, don't update overlay
+                return;
+            rusted = TRUE;
+            update_rust();
+        }
+        else
+        {
+            if (!Dm.truthy(rusted)) // Already unrusted, don't update overlay
+                return;
+            // Start the timer for the first time we step off rust
+            if (rust_grace_period == 0) // !COOLDOWN_STARTED
+            {
+                rust_grace_period = world.time + 1 * SECONDS; // COOLDOWN_START
+                return;
+            }
+            if (!(rust_grace_period <= world.time)) // !COOLDOWN_FINISHED
+                return;
+
+            // *Actually* remove the effects after our grace period expires.
+            // Keep in mind since we call updates `on_move` this means you can technically stand still to keep the benefits.
+            rust_grace_period = 0;
+            set_armor(typeof(datum_armor_eldritch_armor_rust));
+            REMOVE_TRAIT(source, TRAIT_PIERCEIMMUNE, REF(this));
+            rusted = FALSE;
+            update_rust();
+        }
+    }
+
+    /*
+     * Signal proc for [COMSIG_MOVABLE_MOVED].
+     *
+     * Checks if our armor values should be increased on the new turf
+     */
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:984
+    [SignalHandler]
+    public virtual void on_move(mob source = null, atom old_loc = null, object dir = null, object forced = null, DmList old_locs = null)
+    {
+        register_turf_listener(source);
+        update_rust_state(source);
+    }
+
+    /// Updates the icon of our overlay and applies the animation
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:990
+    public virtual void update_rust()
+    {
+        // Animation + Update the overlay sprite on our armor
+        if (!Dm.truthy(rusted))
+        {
+            if (rust_overlay != null)
+            {
+                rust_overlay.icon_state = null;
+                flick(worn_icon_state + "_off", rust_overlay);
+            }
+            cut_overlay(object_overlay);
+            hood?.cut_overlay(hood_object_overlay);
+            return;
+        }
+        if (rust_overlay != null)
+        {
+            rust_overlay.icon_state = worn_icon_state + "_overlay";
+            flick(worn_icon_state + "_on", rust_overlay);
+        }
+        add_overlay(object_overlay);
+        hood?.add_overlay(hood_object_overlay);
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1003
+    public override object worn_overlays(mutable_appearance standing = null, float? isinhands = null, object icon_file = null, float? bodyshape = null)
+    {
+        bodyshape ??= NONE;
+        object dot = base.worn_overlays(standing, isinhands, icon_file, bodyshape);
+        // Visual-only previews and non-heretics have no animated rust target.
+        if (rust_overlay == null)
+            return dot;
+        // Should basically catch toggling the hood on/off while standing on rust
+        rust_overlay.icon_state = Dm.truthy(rusted) ? worn_icon_state + "_overlay" : null;
+        var rust_appearance = mutable_appearance() as mutable_appearance;
+        rust_appearance.render_source = rust_overlay.render_target;
+        Dm.append(ref dot, rust_appearance);
+        return dot;
+    }
+}
+
+// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1018
+public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch_rust : obj_item_clothing_head_hooded_cult_hoodie_eldritch
+{
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1026
+    public override async DmTask equipped__proc(mob user = null, object slot = null, float? initial = null)
+    {
+        await base.equipped__proc(user, slot, initial);
+        if (!Dm.truthy(Dm.bitand(slot_flags, slot)))
+        {
+            UnregisterSignal(user, COMSIG_MOVABLE_MOVED);
+            return;
+        }
+        RegisterSignal(user, COMSIG_MOVABLE_MOVED, nameof(on_move));
+    }
+
+    /*
+     * Signal proc for [COMSIG_MOVABLE_MOVED].
+     *
+     * Checks if our armor values should be increased on the new turf
+     */
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1038
+    [SignalHandler]
+    public virtual void on_move(mob source = null, atom old_loc = null, object dir = null, object forced = null, DmList old_locs = null)
+    {
+        var mover_turf = get_turf(source);
+        if (HAS_TRAIT(mover_turf, TRAIT_RUSTY))
+            set_armor(typeof(datum_armor_eldritch_armor_rust_on_rust));
+        else
+            set_armor(typeof(datum_armor_eldritch_armor_rust));
     }
 }
 
