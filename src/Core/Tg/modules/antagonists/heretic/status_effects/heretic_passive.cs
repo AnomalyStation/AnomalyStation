@@ -807,3 +807,93 @@ public partial class datum_status_effect_heretic_passive_lock : datum_status_eff
         }
     }
 }
+
+//---- Moon Passive
+// Heals 5 brain damage per level
+// Prevents brain trauma
+// Level 2 grants sleep immunity
+// Level 3, Mind gate + Ringleader's rise will channel the moon amulet effects
+// tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:500
+public partial class datum_status_effect_heretic_passive_moon : datum_status_effect_heretic_passive
+{
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:518
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        object dot = await base.on_apply(__extra);
+        RegisterSignal(owner, COMSIG_MOB_APPLIED_MOONLIGHT_AMULET, nameof(on_amulet));
+        var our_brain = owner.get_organ_slot(ORGAN_SLOT_BRAIN) as obj_item_organ_brain;
+        if (our_brain == null)
+            return dot;
+        ADD_TRAIT(our_brain, TRAIT_BRAIN_TRAUMA_IMMUNITY, REF(this));
+        await owner.AddElement(typeof(datum_element_relay_attackers));
+        RegisterSignal(owner, COMSIG_ATOM_WAS_ATTACKED, nameof(on_attacked));
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:528
+    [SignalHandler]
+    public virtual void on_amulet(datum source = null, params object[] __extra)
+    {
+        recharge_spells();
+    }
+
+    /// Saves world.time when we are attacked by anything
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:533
+    [SignalHandler]
+    public virtual void on_attacked(mob victim = null, atom attacker = null)
+    {
+        last_attack = world.time;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:537
+    public override async DmTask<object> tick(object seconds_between_ticks = null)
+    {
+        object dot = await base.tick(seconds_between_ticks);
+        float seconds = Dm.num(seconds_between_ticks);
+        float healing_amount = (world.time > last_attack + combat_lockout) ? -1 * passive_level * seconds : -2 * passive_level * seconds;
+        if (Dm.truthy(heretic_datum.ascended))
+            healing_amount = -15 * seconds;
+        if (!Dm.truthy(amulet_equipped))
+            healing_amount *= 0.5f; // Half healing if you dont have the moon amulet
+        await owner.adjust_organ_loss(ORGAN_SLOT_BRAIN, healing_amount);
+
+        var our_brain = owner.get_organ_slot(ORGAN_SLOT_BRAIN) as obj_item_organ_brain;
+        if (our_brain == null)
+            return dot;
+        foreach (datum_brain_trauma trauma in Dm.each_cast<datum_brain_trauma>(our_brain.traumas))
+        {
+            if (trauma is datum_brain_trauma_mild || trauma is datum_brain_trauma_severe)
+                our_brain.cure_trauma_type(trauma.GetType(), trauma.resilience);
+        }
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:553
+    public override void heretic_level_upgrade(datum source = null)
+    {
+        base.heretic_level_upgrade(source);
+        ADD_TRAIT(owner, TRAIT_SLEEPIMMUNE, REF(this));
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:557
+    public override void heretic_level_final(datum source = null)
+    {
+        base.heretic_level_final(source);
+        amulet = Dm.@new<obj_item_clothing_neck_moon_amulet>();
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:561
+    public override async DmTask<object> on_remove()
+    {
+        UnregisterSignal(owner, COMSIG_MOB_APPLIED_MOONLIGHT_AMULET);
+        var our_brain = owner.get_organ_slot(ORGAN_SLOT_BRAIN) as obj_item_organ_brain;
+        if (our_brain == null)
+            return await base.on_remove();
+        REMOVE_TRAIT(our_brain, TRAIT_BRAIN_TRAUMA_IMMUNITY, REF(this));
+        REMOVE_TRAIT(owner, TRAIT_SLEEPIMMUNE, REF(this));
+        UnregisterSignal(owner, COMSIG_ATOM_WAS_ATTACKED);
+        qdel(amulet);
+        amulet = null;
+        return await base.on_remove();
+    }
+}

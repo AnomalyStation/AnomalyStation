@@ -838,9 +838,9 @@ public partial class datum_objective_heretic_summon
     }
 }
 
-// tg: code/modules/antagonists/heretic/moon_lunatic.dm:76
-[DmPath("/datum/objective/lunatic"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_lunatic : datum_objective
+// tg: code/modules/antagonists/heretic/moon_lunatic.dm:76 (the var block of a hand-written class)
+[DmPath("/datum/objective/lunatic")]
+public partial class datum_objective_lunatic
 {
     public datum_mind master; // tg: code/modules/antagonists/heretic/moon_lunatic.dm:77
     public float is_master = 0; // tg: code/modules/antagonists/heretic/moon_lunatic.dm:79

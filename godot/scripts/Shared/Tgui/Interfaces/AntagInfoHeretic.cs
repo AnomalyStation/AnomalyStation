@@ -11,8 +11,8 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 // rejects ascension), the paths with their pros, cons and passives, and the research tab with the knowledge tree (DAWN to DUSK) and the
 // knowledge shop. A knowledge node is tg's round button: the node background of icons/ui_icons/antags/heretic/knowledge.dmi under the
 // knowledge's own icon, its cost in the corner; its tooltip is plain text (tg's BlockQuote headers become "Result:" and "Recipe:" lines).
-// tg's DmIcon frame and direction are not read (the first frame, facing south), and the ascension node's icon fills its button. The paths not ported yet are not sent (DV1455), so the
-// paths tab can be empty: it says so instead of tg's crash on an empty list.
+// tg's DmIcon frame and direction are not read (the first frame, facing south), and the ascension node's icon fills its button. All eight paths are sent, so the
+// paths tab says so, instead of tg's crash, when the list is empty.
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 
 public static class AntagInfoHeretic

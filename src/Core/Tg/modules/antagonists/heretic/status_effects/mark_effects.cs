@@ -314,3 +314,61 @@ public partial class datum_status_effect_eldritch_lock : datum_status_effect_eld
     public virtual object attempt_access(datum source = null, obj door_attempt = null)
         => ACCESS_DISALLOWED;
 }
+
+// MARK OF MOON
+// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:254
+public partial class datum_status_effect_eldritch_moon : datum_status_effect_eldritch
+{
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:259
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        object dot = await base.on_apply(__extra);
+        if (Dm.truthy(owner.can_block_magic(MAGIC_RESISTANCE_MOON)))
+            return FALSE;
+        ADD_TRAIT(owner, TRAIT_PACIFISM, TRAIT_STATUS_EFFECT(id));
+        Waiting.Detach(owner.emote(pick("giggle", "laugh")));
+        owner.balloon_alert(owner, I18n.T("you feel unable to hurt a soul!"));
+        RegisterSignal(owner, COMSIG_MOB_APPLY_DAMAGE, nameof(on_damaged));
+        return TRUE;
+    }
+
+    /// Checks for damage so the heretic can't just attack them with another weapon whilst they are unable to fight back
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:270
+    [SignalHandler]
+    public virtual void on_damaged(datum source = null, object damage = null, object damagetype = null, params object[] __extra)
+    {
+        // The grasp itself deals stamina damage so we will ignore it
+        if (Dm.eq(damagetype, STAMINA))
+            return;
+
+        damage_sustained += Dm.num(damage);
+
+        if (damage_sustained < 15)
+            return;
+
+        // Removes the trait in here since we don't wanna destroy the mark before its detonated or allow detonation triggers with other weapons
+        REMOVE_TRAIT(owner, TRAIT_PACIFISM, TRAIT_STATUS_EFFECT(id));
+        owner.balloon_alert(owner, I18n.T("you feel able to once again strike!"));
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:286
+    public override async DmTask on_effect()
+    {
+        await owner.adjust_confusion(30 * SECONDS);
+        await owner.adjust_organ_loss(ORGAN_SLOT_BRAIN, 25, 160);
+        Waiting.Detach(owner.emote(pick("giggle", "laugh")));
+        await owner.add_mood_event("Moon Insanity", typeof(datum_mood_event_moon_insanity));
+        await base.on_effect();
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:293
+    public override async DmTask<object> on_remove()
+    {
+        object dot = await base.on_remove();
+        UnregisterSignal(owner, COMSIG_MOB_APPLY_DAMAGE);
+
+        // In case the trait was not removed earlier
+        REMOVE_TRAIT(owner, TRAIT_PACIFISM, TRAIT_STATUS_EFFECT(id));
+        return dot;
+    }
+}

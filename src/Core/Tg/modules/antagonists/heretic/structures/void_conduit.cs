@@ -14,8 +14,7 @@ public partial class obj_structure_void_conduit : obj_structure
 {
     /// Overlay to apply to the tiles in range of the conduit
     // tg: code/modules/antagonists/heretic/structures/void_conduit.dm:10 (static)
-    private static image _void_overlay;
-    public static image void_overlay => _void_overlay ??= Dm.image(Dm.resource("icons/turf/overlays.dmi"), null, "voidtile");
+    public static image void_overlay => TgState.Current.obj_structure_void_conduit__void_overlay ??= Dm.image(Dm.resource("icons/turf/overlays.dmi"), null, "voidtile");
 
     // tg: code/modules/antagonists/heretic/structures/void_conduit.dm:20
     public override object Initialize(object mapload = null, params object[] __extra)
@@ -147,4 +146,10 @@ public partial class obj_effect_temp_visual_void_conduit_opening : obj_effect_te
 
     /// tg reads /obj/structure/void_conduit::alpha, the structure's default.
     private static float initial_structure_alpha() => 255;
+}
+
+// tg: code/modules/antagonists/heretic/structures/void_conduit.dm:10  (the type's static void_overlay, rules 7.6)
+public sealed partial class TgState
+{
+    internal image obj_structure_void_conduit__void_overlay;
 }

@@ -309,3 +309,162 @@ public partial class datum_status_effect_star_mark : datum_status_effect
         return await base.on_remove();
     }
 }
+
+/// Used by moon heretics to make people mad
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:179
+public partial class datum_status_effect_moon_converted : datum_status_effect
+{
+    // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:200
+    public override async DmTask<object> on_creation(mob_living new_owner = null, params object[] __extra)
+    {
+        object dot = await base.on_creation(new_owner, __extra);
+        moon_insanity_overlay = mutable_appearance(effect_icon, effect_icon_state, ABOVE_MOB_LAYER) as mutable_appearance;
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:204
+    public override object Destroy(float? force = null)
+    {
+        qdel(moon_insanity_overlay);
+        moon_insanity_overlay = null;
+        return base.Destroy(force);
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:208
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        RegisterSignal(owner, COMSIG_MOB_APPLY_DAMAGE, nameof(on_damaged));
+        // Heals them so people who are in crit can have this affect applied on them and still be of some use for the heretic
+        float sanity = Dm.num(owner.mob_mood?.sanity);
+        await owner.adjust_brute_loss(-150 + sanity);
+        await owner.adjust_fire_loss(-150 + sanity);
+
+        to_chat(owner, span_hypnophrase(I18n.T("THE MOON SHOWS YOU THE TRUTH AND THE LIARS WISH TO COVER IT, SLAY THEM ALL!!!")));
+        owner.balloon_alert(owner, I18n.T("they lie..THEY ALL LIE!!!"));
+        await owner.SetUnconscious(60 * SECONDS, ignore_canstun: FALSE);
+        ADD_TRAIT(owner, TRAIT_MUTE, TRAIT_STATUS_EFFECT(id));
+        RegisterSignal(owner, COMSIG_ATOM_UPDATE_OVERLAYS, nameof(update_owner_overlay));
+        owner.update_appearance(UPDATE_OVERLAYS);
+        await owner.cause_hallucination(typeof(datum_hallucination_delusion_preset_moon), Dm.text("[] status effect", id),
+            Dm.named("duration", duration), Dm.named("affects_us", FALSE), Dm.named("affects_others", TRUE));
+        return TRUE;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:223
+    [SignalHandler]
+    public virtual void on_damaged(datum source = null, object damage = null, object damagetype = null, params object[] __extra)
+    {
+        // Stamina damage is funky so we will ignore it
+        if (Dm.eq(damagetype, STAMINA))
+            return;
+
+        damage_sustained += Dm.num(damage);
+
+        if (damage_sustained < 75)
+            return;
+
+        qdel(this);
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:237
+    [SignalHandler]
+    public virtual void update_owner_overlay(atom source = null, DmList overlays = null)
+    {
+        Dm.append(overlays, moon_insanity_overlay);
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:241
+    public override async DmTask<object> on_remove()
+    {
+        // Span warning and unconscious so they realize they aren't evil anymore
+        to_chat(owner, span_warning(I18n.T("Your mind is cleared from the effect of the mansus, your alligiences are as they were before")));
+        REMOVE_TRAIT(owner, TRAIT_MUTE, TRAIT_STATUS_EFFECT(id));
+        await owner.AdjustUnconscious(5 * SECONDS, ignore_canstun: FALSE);
+        owner.log_message(Dm.text("[] is no longer insane.", owner), LOG_GAME);
+        UnregisterSignal(owner, COMSIG_ATOM_UPDATE_OVERLAYS);
+        UnregisterSignal(owner, COMSIG_MOB_APPLY_DAMAGE);
+        owner.update_appearance(UPDATE_OVERLAYS);
+        return await base.on_remove();
+    }
+}
+
+// exists to apply sleep and deny adding duplicates
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:254
+public partial class datum_status_effect_moon_slept : datum_status_effect
+{
+    // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:260
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        object dot = await owner.SetUnconscious(Dm.num(duration) * 0.5f, ignore_canstun: FALSE);
+        if (!Dm.truthy(dot))
+            owner.balloon_alert(owner, I18n.T("sleep resisted!"));
+        to_chat(owner, span_hypnophrase(I18n.T("THE MOON SHOWS YOU THE TRUTH AND THE LIARS WISH TO COVER IT, w-wait no that's not right")));
+        owner.balloon_alert(owner, I18n.T("they lie..wait-what are they lying about?"));
+        return dot;
+    }
+}
+
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:420
+public partial class datum_status_effect_moon_parade : datum_status_effect
+{
+    // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:435
+    public override async DmTask<object> on_creation(mob_living new_owner = null, params object[] __extra)
+    {
+        leashed_to = Dm.arg(__extra, 0) as atom;
+        return await base.on_creation(new_owner, __extra);
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:439
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        if (leashed_to == null)
+            return FALSE;
+        owner.balloon_alert(owner, I18n.T("you feel unable to move away from the []!", leashed_to));
+        leash_component = await owner.AddComponent(typeof(datum_component_leash), leashed_to, Dm.named("distance", 1)) as datum_component_leash;
+        RegisterSignal(leashed_to, COMSIG_QDELETING, nameof(delete_self));
+        RegisterSignal(owner, COMSIG_MOB_CLIENT_PRE_LIVING_MOVE, nameof(block_move));
+        RegisterSignal(owner, COMSIG_MOB_APPLY_DAMAGE, nameof(on_damage_received));
+        return TRUE;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:449
+    public override async DmTask<object> on_remove()
+    {
+        object dot = await base.on_remove();
+        qdel(leash_component);
+        leash_component = null;
+        UnregisterSignal(owner, Dm.list(COMSIG_MOB_CLIENT_PRE_LIVING_MOVE, COMSIG_MOB_APPLY_DAMAGE));
+        if (leashed_to != null)
+            UnregisterSignal(leashed_to, COMSIG_QDELETING);
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:456
+    [SignalHandler]
+    public virtual void delete_self(datum source = null)
+    {
+        qdel(this);
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:460
+    [SignalHandler]
+    public virtual void on_damage_received(mob attacked = null, object damage_amount = null, object damagetype = null, params object[] __extra)
+    {
+        if (Dm.eq(damagetype, STAMINA))
+            return;
+        damage_received += Dm.num(damage_amount);
+        if (damage_received >= damage_release_threshold)
+        {
+            owner.balloon_alert(owner, I18n.T("you are free!"));
+            qdel(this);
+        }
+    }
+
+    // Blocks movement in order to make it appear like the character is transfixed to the projectile and wandering after it
+    // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:471
+    [SignalHandler]
+    public virtual object block_move(datum source = null)
+    {
+        return COMSIG_MOB_CLIENT_BLOCK_PRE_LIVING_MOVE;
+    }
+}

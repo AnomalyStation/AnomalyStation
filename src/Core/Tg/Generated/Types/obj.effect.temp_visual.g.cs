@@ -2693,9 +2693,9 @@ public partial class obj_effect_temp_visual_moon_ringleader : obj_effect_temp_vi
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/moon_ringleader.dm:95
-[DmPath("/obj/effect/temp_visual/moon_ringleader/ringleader"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_moon_ringleader_ringleader : obj_effect_temp_visual_moon_ringleader { }
+// tg: code/modules/antagonists/heretic/magic/moon_ringleader.dm:95 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/moon_ringleader/ringleader")]
+public partial class obj_effect_temp_visual_moon_ringleader_ringleader { }
 
 // tg: code/modules/antagonists/heretic/magic/nightwatcher_rebirth.dm:78
 [DmPath("/obj/effect/temp_visual/eldritch_smoke"), DmGeneratedOnly]

@@ -6636,10 +6636,10 @@ proc	/datum/action/cooldown/spell/pointed/manse_link	New	code/modules/antagonist
 proc	/datum/action/cooldown/spell/pointed/manse_link	is_valid_target	code/modules/antagonists/heretic/magic/manse_link.dm:30	cast_on	yes	full	proc
 proc	/datum/action/cooldown/spell/pointed/manse_link	before_cast	code/modules/antagonists/heretic/magic/manse_link.dm:37	cast_on	yes	full	proc
 proc	/datum/action/cooldown/spell/pointed/manse_link	do_linking	code/modules/antagonists/heretic/magic/manse_link.dm:49	linkee	yes	full	proc root
-type	/datum/action/cooldown/spell/pointed/mind_gate	/datum/action/cooldown/spell/pointed	code/modules/antagonists/heretic/magic/mind_gate.dm:2	inert	datum_action_cooldown_spell_pointed_mind_gate	0	0
-proc	/datum/action/cooldown/spell/pointed/mind_gate	can_cast_spell	code/modules/antagonists/heretic/magic/mind_gate.dm:23	feedback	no	-	proc
-proc	/datum/action/cooldown/spell/pointed/mind_gate	is_valid_target	code/modules/antagonists/heretic/magic/mind_gate.dm:26	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/pointed/mind_gate	cast	code/modules/antagonists/heretic/magic/mind_gate.dm:29	cast_on	no	-	proc
+type	/datum/action/cooldown/spell/pointed/mind_gate	/datum/action/cooldown/spell/pointed	code/modules/antagonists/heretic/magic/mind_gate.dm:2	live	datum_action_cooldown_spell_pointed_mind_gate	1	0
+proc	/datum/action/cooldown/spell/pointed/mind_gate	can_cast_spell	code/modules/antagonists/heretic/magic/mind_gate.dm:23	feedback	yes	full	proc
+proc	/datum/action/cooldown/spell/pointed/mind_gate	is_valid_target	code/modules/antagonists/heretic/magic/mind_gate.dm:26	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/pointed/mind_gate	cast	code/modules/antagonists/heretic/magic/mind_gate.dm:29	cast_on	yes	full	proc
 type	/datum/action/cooldown/spell/pointed/rust_construction	/datum/action/cooldown/spell/pointed	code/modules/antagonists/heretic/magic/rust_construction.dm:2	live	datum_action_cooldown_spell_pointed_rust_construction	1	0
 proc	/datum/action/cooldown/spell/pointed/rust_construction	aim_assist	code/modules/antagonists/heretic/magic/rust_construction.dm:28	clicker,target	yes	full	proc
 proc	/datum/action/cooldown/spell/pointed/rust_construction	is_valid_target	code/modules/antagonists/heretic/magic/rust_construction.dm:31	cast_on	yes	full	proc
@@ -6906,11 +6906,11 @@ proc	/datum/action/cooldown/spell/aoe/rust_conversion	after_cast	code/modules/an
 proc	/datum/action/cooldown/spell/aoe/rust_conversion	get_things_to_cast_on	code/modules/antagonists/heretic/magic/aggressive_spread.dm:36	center	yes	full	proc
 proc	/datum/action/cooldown/spell/aoe/rust_conversion	cast_on_thing_in_aoe	code/modules/antagonists/heretic/magic/aggressive_spread.dm:48	victim,caster	yes	full	proc
 type	/datum/action/cooldown/spell/aoe/rust_conversion/construct	/datum/action/cooldown/spell/aoe/rust_conversion	code/modules/antagonists/heretic/magic/aggressive_spread.dm:62	live	datum_action_cooldown_spell_aoe_rust_conversion_construct	0	0
-type	/datum/action/cooldown/spell/aoe/moon_ringleader	/datum/action/cooldown/spell/aoe	code/modules/antagonists/heretic/magic/moon_ringleader.dm:2	inert	datum_action_cooldown_spell_aoe_moon_ringleader	0	0
-proc	/datum/action/cooldown/spell/aoe/moon_ringleader	cast	code/modules/antagonists/heretic/magic/moon_ringleader.dm:22	caster	no	-	proc
-proc	/datum/action/cooldown/spell/aoe/moon_ringleader	get_things_to_cast_on	code/modules/antagonists/heretic/magic/moon_ringleader.dm:27	center,radius_override	no	-	proc
-proc	/datum/action/cooldown/spell/aoe/moon_ringleader	cast_on_thing_in_aoe	code/modules/antagonists/heretic/magic/moon_ringleader.dm:44	victim,caster	no	-	proc
-proc	/datum/action/cooldown/spell/aoe/moon_ringleader	on_attacked	code/modules/antagonists/heretic/magic/moon_ringleader.dm:58	victim,attacker	no	-	proc root
+type	/datum/action/cooldown/spell/aoe/moon_ringleader	/datum/action/cooldown/spell/aoe	code/modules/antagonists/heretic/magic/moon_ringleader.dm:2	live	datum_action_cooldown_spell_aoe_moon_ringleader	1	0
+proc	/datum/action/cooldown/spell/aoe/moon_ringleader	cast	code/modules/antagonists/heretic/magic/moon_ringleader.dm:22	caster	yes	full	proc
+proc	/datum/action/cooldown/spell/aoe/moon_ringleader	get_things_to_cast_on	code/modules/antagonists/heretic/magic/moon_ringleader.dm:27	center,radius_override	yes	full	proc
+proc	/datum/action/cooldown/spell/aoe/moon_ringleader	cast_on_thing_in_aoe	code/modules/antagonists/heretic/magic/moon_ringleader.dm:44	victim,caster	yes	full	proc
+proc	/datum/action/cooldown/spell/aoe/moon_ringleader	on_attacked	code/modules/antagonists/heretic/magic/moon_ringleader.dm:58	victim,attacker	yes	full	proc root
 type	/datum/action/cooldown/spell/aoe/fiery_rebirth	/datum/action/cooldown/spell/aoe	code/modules/antagonists/heretic/magic/nightwatcher_rebirth.dm:2	live	datum_action_cooldown_spell_aoe_fiery_rebirth	1	0
 proc	/datum/action/cooldown/spell/aoe/fiery_rebirth	before_cast	code/modules/antagonists/heretic/magic/nightwatcher_rebirth.dm:21	cast_on	yes	full	proc
 proc	/datum/action/cooldown/spell/aoe/fiery_rebirth	cast	code/modules/antagonists/heretic/magic/nightwatcher_rebirth.dm:28	cast_on	yes	full	proc
@@ -7374,11 +7374,11 @@ proc	/datum/action/cooldown/track_target	Trigger	code/modules/antagonists/hereti
 proc	/datum/action/cooldown/track_target	Activate	code/modules/antagonists/heretic/heretic_living_heart.dm:108	target	yes	full	proc
 proc	/datum/action/cooldown/track_target	check_menu	code/modules/antagonists/heretic/heretic_living_heart.dm:196		yes	full	proc root
 proc	/datum/action/cooldown/track_target	get_balloon_message	code/modules/antagonists/heretic/heretic_living_heart.dm:204	tracked_thing	yes	full	proc root
-type	/datum/action/cooldown/lunatic_track	/datum/action/cooldown	code/modules/antagonists/heretic/magic/lunatic_track.dm:2	inert	datum_action_cooldown_lunatic_track	0	0
-proc	/datum/action/cooldown/lunatic_track	Grant	code/modules/antagonists/heretic/magic/lunatic_track.dm:11	granted	no	-	proc
-proc	/datum/action/cooldown/lunatic_track	Activate	code/modules/antagonists/heretic/magic/lunatic_track.dm:16	target	no	-	proc
-proc	/datum/action/cooldown/lunatic_track	get_balloon_message	code/modules/antagonists/heretic/magic/lunatic_track.dm:34	tracked_mob	no	-	proc root
-proc	/datum/action/cooldown/lunatic_track	generate_balloon_message	code/modules/antagonists/heretic/magic/lunatic_track.dm:42	tracked_mob	no	-	proc root
+type	/datum/action/cooldown/lunatic_track	/datum/action/cooldown	code/modules/antagonists/heretic/magic/lunatic_track.dm:2	live	datum_action_cooldown_lunatic_track	1	0
+proc	/datum/action/cooldown/lunatic_track	Grant	code/modules/antagonists/heretic/magic/lunatic_track.dm:11	granted	yes	full	proc
+proc	/datum/action/cooldown/lunatic_track	Activate	code/modules/antagonists/heretic/magic/lunatic_track.dm:16	target	yes	full	proc
+proc	/datum/action/cooldown/lunatic_track	get_balloon_message	code/modules/antagonists/heretic/magic/lunatic_track.dm:34	tracked_mob	yes	full	proc root
+proc	/datum/action/cooldown/lunatic_track	generate_balloon_message	code/modules/antagonists/heretic/magic/lunatic_track.dm:42	tracked_mob	yes	full	proc root
 type	/datum/action/cooldown/grand_ritual	/datum/action/cooldown	code/modules/antagonists/wizard/grand_ritual/grand_ritual.dm:24	live	datum_action_cooldown_grand_ritual	1	0
 proc	/datum/action/cooldown/grand_ritual	IsAvailable	code/modules/antagonists/wizard/grand_ritual/grand_ritual.dm:85	feedback	yes	full	proc
 proc	/datum/action/cooldown/grand_ritual	Activate	code/modules/antagonists/wizard/grand_ritual/grand_ritual.dm:96	trigger_flags	yes	full	proc
@@ -13832,9 +13832,9 @@ proc	/datum/status_effect/caretaker_refuge	nullrod_handler	code/modules/antagoni
 proc	/datum/status_effect/caretaker_refuge	no_strip	code/modules/antagonists/heretic/status_effects/buffs.dm:329	source,user,equipping	yes	full	proc root
 proc	/datum/status_effect/caretaker_refuge	prevent_spell_usage	code/modules/antagonists/heretic/status_effects/buffs.dm:334	source,spell	yes	full	proc root
 proc	/datum/status_effect/caretaker_refuge	prevent_cuff	code/modules/antagonists/heretic/status_effects/buffs.dm:340	source,attemptee	yes	full	proc root
-type	/datum/status_effect/moon_grasp_hide	/datum/status_effect	code/modules/antagonists/heretic/status_effects/buffs.dm:346	inert	datum_status_effect_moon_grasp_hide	0	0
-proc	/datum/status_effect/moon_grasp_hide	on_apply	code/modules/antagonists/heretic/status_effects/buffs.dm:352		no	-	proc
-proc	/datum/status_effect/moon_grasp_hide	on_remove	code/modules/antagonists/heretic/status_effects/buffs.dm:356		no	-	proc
+type	/datum/status_effect/moon_grasp_hide	/datum/status_effect	code/modules/antagonists/heretic/status_effects/buffs.dm:346	live	datum_status_effect_moon_grasp_hide	1	0
+proc	/datum/status_effect/moon_grasp_hide	on_apply	code/modules/antagonists/heretic/status_effects/buffs.dm:352		yes	full	proc
+proc	/datum/status_effect/moon_grasp_hide	on_remove	code/modules/antagonists/heretic/status_effects/buffs.dm:356		yes	full	proc
 type	/datum/status_effect/heretic_lastresort	/datum/status_effect	code/modules/antagonists/heretic/status_effects/buffs.dm:366	live	datum_status_effect_heretic_lastresort	1	0
 proc	/datum/status_effect/heretic_lastresort	on_apply	code/modules/antagonists/heretic/status_effects/buffs.dm:377		yes	full	proc
 proc	/datum/status_effect/heretic_lastresort	on_remove	code/modules/antagonists/heretic/status_effects/buffs.dm:382		yes	full	proc
@@ -13858,15 +13858,15 @@ proc	/datum/status_effect/star_mark	on_apply	code/modules/antagonists/heretic/st
 proc	/datum/status_effect/star_mark	update_owner_overlay	code/modules/antagonists/heretic/status_effects/debuffs.dm:165	source,overlays	yes	full	proc root
 proc	/datum/status_effect/star_mark	on_remove	code/modules/antagonists/heretic/status_effects/debuffs.dm:170		yes	full	proc
 type	/datum/status_effect/star_mark/extended	/datum/status_effect/star_mark	code/modules/antagonists/heretic/status_effects/debuffs.dm:176	live	datum_status_effect_star_mark_extended	0	0
-type	/datum/status_effect/moon_converted	/datum/status_effect	code/modules/antagonists/heretic/status_effects/debuffs.dm:180	inert	datum_status_effect_moon_converted	0	0
-proc	/datum/status_effect/moon_converted	on_creation	code/modules/antagonists/heretic/status_effects/debuffs.dm:200		no	-	proc
-proc	/datum/status_effect/moon_converted	Destroy	code/modules/antagonists/heretic/status_effects/debuffs.dm:204		no	-	proc
-proc	/datum/status_effect/moon_converted	on_apply	code/modules/antagonists/heretic/status_effects/debuffs.dm:208		no	-	proc
-proc	/datum/status_effect/moon_converted	on_damaged	code/modules/antagonists/heretic/status_effects/debuffs.dm:223	source,damage,damagetype	no	-	proc root
-proc	/datum/status_effect/moon_converted	update_owner_overlay	code/modules/antagonists/heretic/status_effects/debuffs.dm:237	source,overlays	no	-	proc root
-proc	/datum/status_effect/moon_converted	on_remove	code/modules/antagonists/heretic/status_effects/debuffs.dm:241		no	-	proc
-type	/datum/status_effect/moon_slept	/datum/status_effect	code/modules/antagonists/heretic/status_effects/debuffs.dm:254	inert	datum_status_effect_moon_slept	0	0
-proc	/datum/status_effect/moon_slept	on_apply	code/modules/antagonists/heretic/status_effects/debuffs.dm:260		no	-	proc
+type	/datum/status_effect/moon_converted	/datum/status_effect	code/modules/antagonists/heretic/status_effects/debuffs.dm:180	live	datum_status_effect_moon_converted	1	0
+proc	/datum/status_effect/moon_converted	on_creation	code/modules/antagonists/heretic/status_effects/debuffs.dm:200		yes	full	proc
+proc	/datum/status_effect/moon_converted	Destroy	code/modules/antagonists/heretic/status_effects/debuffs.dm:204		yes	full	proc
+proc	/datum/status_effect/moon_converted	on_apply	code/modules/antagonists/heretic/status_effects/debuffs.dm:208		yes	full	proc
+proc	/datum/status_effect/moon_converted	on_damaged	code/modules/antagonists/heretic/status_effects/debuffs.dm:223	source,damage,damagetype	yes	full	proc root
+proc	/datum/status_effect/moon_converted	update_owner_overlay	code/modules/antagonists/heretic/status_effects/debuffs.dm:237	source,overlays	yes	full	proc root
+proc	/datum/status_effect/moon_converted	on_remove	code/modules/antagonists/heretic/status_effects/debuffs.dm:241		yes	full	proc
+type	/datum/status_effect/moon_slept	/datum/status_effect	code/modules/antagonists/heretic/status_effects/debuffs.dm:254	live	datum_status_effect_moon_slept	1	0
+proc	/datum/status_effect/moon_slept	on_apply	code/modules/antagonists/heretic/status_effects/debuffs.dm:260		yes	full	proc
 type	/datum/status_effect/eldritch_painting	/datum/status_effect	code/modules/antagonists/heretic/status_effects/debuffs.dm:275	live	datum_status_effect_eldritch_painting	1	0
 proc	/datum/status_effect/eldritch_painting	on_apply	code/modules/antagonists/heretic/status_effects/debuffs.dm:281		yes	full	proc
 proc	/datum/status_effect/eldritch_painting	tick	code/modules/antagonists/heretic/status_effects/debuffs.dm:290	seconds_between_ticks	yes	full	proc
@@ -13882,13 +13882,13 @@ type	/datum/status_effect/eldritch_painting/beauty	/datum/status_effect/eldritch
 proc	/datum/status_effect/eldritch_painting/beauty	on_tick	code/modules/antagonists/heretic/status_effects/debuffs.dm:374	seconds_between_ticks	yes	full	proc
 type	/datum/status_effect/eldritch_painting/rusting	/datum/status_effect/eldritch_painting	code/modules/antagonists/heretic/status_effects/debuffs.dm:397	live	datum_status_effect_eldritch_painting_rusting	1	0
 proc	/datum/status_effect/eldritch_painting/rusting	on_tick	code/modules/antagonists/heretic/status_effects/debuffs.dm:401	seconds_between_ticks	yes	full	proc
-type	/datum/status_effect/moon_parade	/datum/status_effect	code/modules/antagonists/heretic/status_effects/debuffs.dm:421	inert	datum_status_effect_moon_parade	0	0
-proc	/datum/status_effect/moon_parade	on_creation	code/modules/antagonists/heretic/status_effects/debuffs.dm:435	new_owner,leashed_by	no	-	proc
-proc	/datum/status_effect/moon_parade	on_apply	code/modules/antagonists/heretic/status_effects/debuffs.dm:439		no	-	proc
-proc	/datum/status_effect/moon_parade	on_remove	code/modules/antagonists/heretic/status_effects/debuffs.dm:449		no	-	proc
-proc	/datum/status_effect/moon_parade	delete_self	code/modules/antagonists/heretic/status_effects/debuffs.dm:456	source	no	-	proc root
-proc	/datum/status_effect/moon_parade	on_damage_received	code/modules/antagonists/heretic/status_effects/debuffs.dm:460	attacked,damage_amount,damagetype	no	-	proc root
-proc	/datum/status_effect/moon_parade	block_move	code/modules/antagonists/heretic/status_effects/debuffs.dm:471	source	no	-	proc root
+type	/datum/status_effect/moon_parade	/datum/status_effect	code/modules/antagonists/heretic/status_effects/debuffs.dm:421	live	datum_status_effect_moon_parade	1	0
+proc	/datum/status_effect/moon_parade	on_creation	code/modules/antagonists/heretic/status_effects/debuffs.dm:435	new_owner,leashed_by	yes	full	proc
+proc	/datum/status_effect/moon_parade	on_apply	code/modules/antagonists/heretic/status_effects/debuffs.dm:439		yes	full	proc
+proc	/datum/status_effect/moon_parade	on_remove	code/modules/antagonists/heretic/status_effects/debuffs.dm:449		yes	full	proc
+proc	/datum/status_effect/moon_parade	delete_self	code/modules/antagonists/heretic/status_effects/debuffs.dm:456	source	yes	full	proc root
+proc	/datum/status_effect/moon_parade	on_damage_received	code/modules/antagonists/heretic/status_effects/debuffs.dm:460	attacked,damage_amount,damagetype	yes	full	proc root
+proc	/datum/status_effect/moon_parade	block_move	code/modules/antagonists/heretic/status_effects/debuffs.dm:471	source	yes	full	proc root
 type	/datum/status_effect/ghoul	/datum/status_effect	code/modules/antagonists/heretic/status_effects/ghoul.dm:2	live	datum_status_effect_ghoul	1	0
 proc	/datum/status_effect/ghoul	Destroy	code/modules/antagonists/heretic/status_effects/ghoul.dm:17		yes	full	proc
 proc	/datum/status_effect/ghoul	on_creation	code/modules/antagonists/heretic/status_effects/ghoul.dm:23	new_owner,new_max_health,master_mind,on_made_callback,on_lost_callback	yes	full	proc
@@ -13942,14 +13942,14 @@ proc	/datum/status_effect/heretic_passive/lock	heretic_level_final	code/modules/
 proc	/datum/status_effect/heretic_passive/lock	on_remove	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:473		yes	full	proc
 proc	/datum/status_effect/heretic_passive/lock	on_shop_setup	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:479	heretic_datum	yes	full	proc root
 proc	/datum/status_effect/heretic_passive/lock	on_research	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:487	source,researched_knowledge	yes	full	proc root
-type	/datum/status_effect/heretic_passive/moon	/datum/status_effect/heretic_passive	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:501	inert	datum_status_effect_heretic_passive_moon	0	0
-proc	/datum/status_effect/heretic_passive/moon	on_apply	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:518		no	-	proc
-proc	/datum/status_effect/heretic_passive/moon	on_amulet	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:528	source	no	-	proc root
-proc	/datum/status_effect/heretic_passive/moon	on_attacked	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:533	victim,attacker	no	-	proc root
-proc	/datum/status_effect/heretic_passive/moon	tick	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:537	seconds_between_ticks	no	-	proc
-proc	/datum/status_effect/heretic_passive/moon	heretic_level_upgrade	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:553		no	-	proc
-proc	/datum/status_effect/heretic_passive/moon	heretic_level_final	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:557		no	-	proc
-proc	/datum/status_effect/heretic_passive/moon	on_remove	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:561		no	-	proc
+type	/datum/status_effect/heretic_passive/moon	/datum/status_effect/heretic_passive	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:501	live	datum_status_effect_heretic_passive_moon	1	0
+proc	/datum/status_effect/heretic_passive/moon	on_apply	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:518		yes	full	proc
+proc	/datum/status_effect/heretic_passive/moon	on_amulet	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:528	source	yes	full	proc root
+proc	/datum/status_effect/heretic_passive/moon	on_attacked	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:533	victim,attacker	yes	full	proc root
+proc	/datum/status_effect/heretic_passive/moon	tick	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:537	seconds_between_ticks	yes	full	proc
+proc	/datum/status_effect/heretic_passive/moon	heretic_level_upgrade	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:553		yes	full	proc
+proc	/datum/status_effect/heretic_passive/moon	heretic_level_final	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:557		yes	full	proc
+proc	/datum/status_effect/heretic_passive/moon	on_remove	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:561		yes	full	proc
 type	/datum/status_effect/heretic_passive/rust	/datum/status_effect/heretic_passive	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:578	live	datum_status_effect_heretic_passive_rust	1	0
 proc	/datum/status_effect/heretic_passive/rust	on_apply	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:592		yes	full	proc
 proc	/datum/status_effect/heretic_passive/rust	on_remove	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:598		yes	full	proc
@@ -13997,11 +13997,11 @@ type	/datum/status_effect/eldritch/lock	/datum/status_effect/eldritch	code/modul
 proc	/datum/status_effect/eldritch/lock	on_apply	code/modules/antagonists/heretic/status_effects/mark_effects.dm:240		yes	full	proc
 proc	/datum/status_effect/eldritch/lock	on_remove	code/modules/antagonists/heretic/status_effects/mark_effects.dm:244		yes	full	proc
 proc	/datum/status_effect/eldritch/lock	attempt_access	code/modules/antagonists/heretic/status_effects/mark_effects.dm:248	source,door_attempt	yes	full	proc root
-type	/datum/status_effect/eldritch/moon	/datum/status_effect/eldritch	code/modules/antagonists/heretic/status_effects/mark_effects.dm:255	inert	datum_status_effect_eldritch_moon	0	0
-proc	/datum/status_effect/eldritch/moon	on_apply	code/modules/antagonists/heretic/status_effects/mark_effects.dm:259		no	-	proc
-proc	/datum/status_effect/eldritch/moon	on_damaged	code/modules/antagonists/heretic/status_effects/mark_effects.dm:270	source,damage,damagetype	no	-	proc root
-proc	/datum/status_effect/eldritch/moon	on_effect	code/modules/antagonists/heretic/status_effects/mark_effects.dm:286		no	-	proc
-proc	/datum/status_effect/eldritch/moon	on_remove	code/modules/antagonists/heretic/status_effects/mark_effects.dm:293		no	-	proc
+type	/datum/status_effect/eldritch/moon	/datum/status_effect/eldritch	code/modules/antagonists/heretic/status_effects/mark_effects.dm:255	live	datum_status_effect_eldritch_moon	1	0
+proc	/datum/status_effect/eldritch/moon	on_apply	code/modules/antagonists/heretic/status_effects/mark_effects.dm:259		yes	full	proc
+proc	/datum/status_effect/eldritch/moon	on_damaged	code/modules/antagonists/heretic/status_effects/mark_effects.dm:270	source,damage,damagetype	yes	full	proc root
+proc	/datum/status_effect/eldritch/moon	on_effect	code/modules/antagonists/heretic/status_effects/mark_effects.dm:286		yes	full	proc
+proc	/datum/status_effect/eldritch/moon	on_remove	code/modules/antagonists/heretic/status_effects/mark_effects.dm:293		yes	full	proc
 type	/datum/status_effect/void_chill	/datum/status_effect	code/modules/antagonists/heretic/status_effects/void_chill.dm:6	live	datum_status_effect_void_chill	1	0
 proc	/datum/status_effect/void_chill	on_creation	code/modules/antagonists/heretic/status_effects/void_chill.dm:19	new_owner,new_stacks	yes	full	proc
 proc	/datum/status_effect/void_chill	on_apply	code/modules/antagonists/heretic/status_effects/void_chill.dm:26		yes	full	proc
@@ -28947,17 +28947,17 @@ proc	/datum/antagonist/heretic_monster	on_removal	code/modules/antagonists/heret
 proc	/datum/antagonist/heretic_monster	apply_innate_effects	code/modules/antagonists/heretic/heretic_monsters.dm:26	mob_override	yes	full	proc
 proc	/datum/antagonist/heretic_monster	remove_innate_effects	code/modules/antagonists/heretic/heretic_monsters.dm:31	mob_override	yes	full	proc
 proc	/datum/antagonist/heretic_monster	set_owner	code/modules/antagonists/heretic/heretic_monsters.dm:39	master	yes	full	proc root
-type	/datum/antagonist/lunatic	/datum/antagonist	code/modules/antagonists/heretic/moon_lunatic.dm:3	inert	datum_antagonist_lunatic	0	0
-proc	/datum/antagonist/lunatic	on_gain	code/modules/antagonists/heretic/moon_lunatic.dm:22		no	-	proc
-proc	/datum/antagonist/lunatic	on_removal	code/modules/antagonists/heretic/moon_lunatic.dm:38		no	-	proc
-proc	/datum/antagonist/lunatic	on_removal	code/modules/antagonists/heretic/moon_lunatic.dm:43		no	-	proc
-proc	/datum/antagonist/lunatic	set_master	code/modules/antagonists/heretic/moon_lunatic.dm:48	heretic_master,heretic_body	no	-	proc root
-proc	/datum/antagonist/lunatic	apply_innate_effects	code/modules/antagonists/heretic/moon_lunatic.dm:57	mob_override	no	-	proc
-proc	/datum/antagonist/lunatic	remove_innate_effects	code/modules/antagonists/heretic/moon_lunatic.dm:64	mob_override	no	-	proc
-type	/datum/antagonist/lunatic/master	/datum/antagonist/lunatic	code/modules/antagonists/heretic/moon_lunatic.dm:90	inert	datum_antagonist_lunatic_master	0	0
-proc	/datum/antagonist/lunatic/master	on_gain	code/modules/antagonists/heretic/moon_lunatic.dm:93		no	-	proc
-proc	/datum/antagonist/lunatic/master	apply_innate_effects	code/modules/antagonists/heretic/moon_lunatic.dm:100	mob_override	no	-	proc
-proc	/datum/antagonist/lunatic/master	remove_innate_effects	code/modules/antagonists/heretic/moon_lunatic.dm:104	mob_override	no	-	proc
+type	/datum/antagonist/lunatic	/datum/antagonist	code/modules/antagonists/heretic/moon_lunatic.dm:3	live	datum_antagonist_lunatic	1	0
+proc	/datum/antagonist/lunatic	on_gain	code/modules/antagonists/heretic/moon_lunatic.dm:22		yes	full	proc
+proc	/datum/antagonist/lunatic	on_removal	code/modules/antagonists/heretic/moon_lunatic.dm:38		yes	full	proc
+proc	/datum/antagonist/lunatic	on_removal	code/modules/antagonists/heretic/moon_lunatic.dm:43		yes	full	proc
+proc	/datum/antagonist/lunatic	set_master	code/modules/antagonists/heretic/moon_lunatic.dm:48	heretic_master,heretic_body	yes	full	proc root
+proc	/datum/antagonist/lunatic	apply_innate_effects	code/modules/antagonists/heretic/moon_lunatic.dm:57	mob_override	yes	full	proc
+proc	/datum/antagonist/lunatic	remove_innate_effects	code/modules/antagonists/heretic/moon_lunatic.dm:64	mob_override	yes	full	proc
+type	/datum/antagonist/lunatic/master	/datum/antagonist/lunatic	code/modules/antagonists/heretic/moon_lunatic.dm:90	live	datum_antagonist_lunatic_master	1	0
+proc	/datum/antagonist/lunatic/master	on_gain	code/modules/antagonists/heretic/moon_lunatic.dm:93		yes	full	proc
+proc	/datum/antagonist/lunatic/master	apply_innate_effects	code/modules/antagonists/heretic/moon_lunatic.dm:100	mob_override	yes	full	proc
+proc	/datum/antagonist/lunatic/master	remove_innate_effects	code/modules/antagonists/heretic/moon_lunatic.dm:104	mob_override	yes	full	proc
 type	/datum/antagonist/soultrapped_heretic	/datum/antagonist	code/modules/antagonists/heretic/soultrapped_heretic.dm:3	inert	datum_antagonist_soultrapped_heretic	0	0
 proc	/datum/antagonist/soultrapped_heretic	on_gain	code/modules/antagonists/heretic/soultrapped_heretic.dm:20		no	-	proc
 type	/datum/antagonist/highlander	/datum/antagonist	code/modules/antagonists/highlander/highlander.dm:2	live	datum_antagonist_highlander	1	0
@@ -31850,8 +31850,8 @@ proc	/datum/objective/heretic_research	update_explanation_text	code/modules/anta
 proc	/datum/objective/heretic_research	check_completion	code/modules/antagonists/heretic/heretic_antag.dm:1159		yes	full	proc
 type	/datum/objective/heretic_summon	/datum/objective	code/modules/antagonists/heretic/heretic_antag.dm:1166	live	datum_objective_heretic_summon	1	0
 proc	/datum/objective/heretic_summon	check_completion	code/modules/antagonists/heretic/heretic_antag.dm:1172		yes	full	proc
-type	/datum/objective/lunatic	/datum/objective	code/modules/antagonists/heretic/moon_lunatic.dm:76	inert	datum_objective_lunatic	0	0
-proc	/datum/objective/lunatic	update_explanation_text	code/modules/antagonists/heretic/moon_lunatic.dm:81		no	-	proc
+type	/datum/objective/lunatic	/datum/objective	code/modules/antagonists/heretic/moon_lunatic.dm:76	live	datum_objective_lunatic	1	0
+proc	/datum/objective/lunatic	update_explanation_text	code/modules/antagonists/heretic/moon_lunatic.dm:81		yes	full	proc
 type	/datum/objective/heretic_trapped	/datum/objective	code/modules/antagonists/heretic/soultrapped_heretic.dm:17	live	datum_objective_heretic_trapped	0	0
 type	/datum/objective/nightmare_fluff	/datum/objective	code/modules/antagonists/nightmare/nightmare.dm:37	live	datum_objective_nightmare_fluff	1	0
 proc	/datum/objective/nightmare_fluff	New	code/modules/antagonists/nightmare/nightmare.dm:37		yes	full	proc
@@ -36221,9 +36221,9 @@ proc	/datum/heretic_knowledge/limited_amount/starting/base_lock	on_gain	code/mod
 proc	/datum/heretic_knowledge/limited_amount/starting/base_lock	on_lose	code/modules/antagonists/heretic/knowledge/lock_lore.dm:74	user,our_heretic	yes	full	proc
 proc	/datum/heretic_knowledge/limited_amount/starting/base_lock	on_mansus_grasp	code/modules/antagonists/heretic/knowledge/lock_lore.dm:78	source,target	yes	full	proc
 proc	/datum/heretic_knowledge/limited_amount/starting/base_lock	on_secondary_mansus_grasp	code/modules/antagonists/heretic/knowledge/lock_lore.dm:88	source,target	yes	full	proc root
-type	/datum/heretic_knowledge/limited_amount/starting/base_moon	/datum/heretic_knowledge/limited_amount/starting	code/modules/antagonists/heretic/knowledge/moon_lore.dm:55	inert	datum_heretic_knowledge_limited_amount_starting_base_moon	0	0
-proc	/datum/heretic_knowledge/limited_amount/starting/base_moon	on_gain	code/modules/antagonists/heretic/knowledge/moon_lore.dm:71	user,our_heretic	no	-	proc
-proc	/datum/heretic_knowledge/limited_amount/starting/base_moon	on_mansus_grasp	code/modules/antagonists/heretic/knowledge/moon_lore.dm:75	source,target	no	-	proc
+type	/datum/heretic_knowledge/limited_amount/starting/base_moon	/datum/heretic_knowledge/limited_amount/starting	code/modules/antagonists/heretic/knowledge/moon_lore.dm:55	live	datum_heretic_knowledge_limited_amount_starting_base_moon	1	0
+proc	/datum/heretic_knowledge/limited_amount/starting/base_moon	on_gain	code/modules/antagonists/heretic/knowledge/moon_lore.dm:71	user,our_heretic	yes	full	proc
+proc	/datum/heretic_knowledge/limited_amount/starting/base_moon	on_mansus_grasp	code/modules/antagonists/heretic/knowledge/moon_lore.dm:75	source,target	yes	full	proc
 type	/datum/heretic_knowledge/limited_amount/starting/base_rust	/datum/heretic_knowledge/limited_amount/starting	code/modules/antagonists/heretic/knowledge/rust_lore.dm:54	live	datum_heretic_knowledge_limited_amount_starting_base_rust	1	0
 proc	/datum/heretic_knowledge/limited_amount/starting/base_rust	on_gain	code/modules/antagonists/heretic/knowledge/rust_lore.dm:70	user,our_heretic	yes	full	proc
 proc	/datum/heretic_knowledge/limited_amount/starting/base_rust	on_lose	code/modules/antagonists/heretic/knowledge/rust_lore.dm:75	user,our_heretic	yes	full	proc
@@ -36270,8 +36270,8 @@ type	/datum/heretic_knowledge/blade_upgrade/flesh	/datum/heretic_knowledge/blade
 proc	/datum/heretic_knowledge/blade_upgrade/flesh	do_melee_effects	code/modules/antagonists/heretic/knowledge/flesh_lore.dm:270	source,target,blade	yes	full	proc
 type	/datum/heretic_knowledge/blade_upgrade/flesh/lock	/datum/heretic_knowledge/blade_upgrade/flesh	code/modules/antagonists/heretic/knowledge/lock_lore.dm:206	live	datum_heretic_knowledge_blade_upgrade_flesh_lock	1	0
 proc	/datum/heretic_knowledge/blade_upgrade/flesh/lock	do_melee_effects	code/modules/antagonists/heretic/knowledge/lock_lore.dm:214	source,target,blade	yes	full	proc
-type	/datum/heretic_knowledge/blade_upgrade/moon	/datum/heretic_knowledge/blade_upgrade	code/modules/antagonists/heretic/knowledge/moon_lore.dm:158	inert	datum_heretic_knowledge_blade_upgrade_moon	0	0
-proc	/datum/heretic_knowledge/blade_upgrade/moon	do_melee_effects	code/modules/antagonists/heretic/knowledge/moon_lore.dm:166	source,target,blade	no	-	proc
+type	/datum/heretic_knowledge/blade_upgrade/moon	/datum/heretic_knowledge/blade_upgrade	code/modules/antagonists/heretic/knowledge/moon_lore.dm:158	live	datum_heretic_knowledge_blade_upgrade_moon	1	0
+proc	/datum/heretic_knowledge/blade_upgrade/moon	do_melee_effects	code/modules/antagonists/heretic/knowledge/moon_lore.dm:166	source,target,blade	yes	full	proc
 type	/datum/heretic_knowledge/blade_upgrade/rust	/datum/heretic_knowledge/blade_upgrade	code/modules/antagonists/heretic/knowledge/rust_lore.dm:162	live	datum_heretic_knowledge_blade_upgrade_rust	1	0
 proc	/datum/heretic_knowledge/blade_upgrade/rust	do_melee_effects	code/modules/antagonists/heretic/knowledge/rust_lore.dm:169	source,target,blade	yes	full	proc
 type	/datum/heretic_knowledge/blade_upgrade/void	/datum/heretic_knowledge/blade_upgrade	code/modules/antagonists/heretic/knowledge/void_lore.dm:186	live	datum_heretic_knowledge_blade_upgrade_void	1	0
@@ -36314,12 +36314,12 @@ proc	/datum/heretic_knowledge/ultimate/flesh_final	on_finished_recipe	code/modul
 type	/datum/heretic_knowledge/ultimate/lock_final	/datum/heretic_knowledge/ultimate	code/modules/antagonists/heretic/knowledge/lock_lore.dm:239	live	datum_heretic_knowledge_ultimate_lock_final	1	0
 proc	/datum/heretic_knowledge/ultimate/lock_final	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/lock_lore.dm:256	user,atoms,selected_atoms,loc	yes	full	proc
 proc	/datum/heretic_knowledge/ultimate/lock_final	on_finished_recipe	code/modules/antagonists/heretic/knowledge/lock_lore.dm:275	user,selected_atoms,loc	yes	full	proc
-type	/datum/heretic_knowledge/ultimate/moon_final	/datum/heretic_knowledge/ultimate	code/modules/antagonists/heretic/knowledge/moon_lore.dm:201	inert	datum_heretic_knowledge_ultimate_moon_final	0	0
-proc	/datum/heretic_knowledge/ultimate/moon_final	is_valid_sacrifice	code/modules/antagonists/heretic/knowledge/moon_lore.dm:216	sacrifice	no	-	proc
-proc	/datum/heretic_knowledge/ultimate/moon_final	on_finished_recipe	code/modules/antagonists/heretic/knowledge/moon_lore.dm:225	user,selected_atoms,loc	no	-	proc
-proc	/datum/heretic_knowledge/ultimate/moon_final	attempt_conversion	code/modules/antagonists/heretic/knowledge/moon_lore.dm:254	convertee,user	no	-	proc root
-proc	/datum/heretic_knowledge/ultimate/moon_final	on_life	code/modules/antagonists/heretic/knowledge/moon_lore.dm:281	source,seconds_per_tick	no	-	proc root
-proc	/datum/heretic_knowledge/ultimate/moon_final	should_mind_explode	code/modules/antagonists/heretic/knowledge/moon_lore.dm:327	target	no	-	proc root
+type	/datum/heretic_knowledge/ultimate/moon_final	/datum/heretic_knowledge/ultimate	code/modules/antagonists/heretic/knowledge/moon_lore.dm:201	live	datum_heretic_knowledge_ultimate_moon_final	1	0
+proc	/datum/heretic_knowledge/ultimate/moon_final	is_valid_sacrifice	code/modules/antagonists/heretic/knowledge/moon_lore.dm:216	sacrifice	yes	full	proc
+proc	/datum/heretic_knowledge/ultimate/moon_final	on_finished_recipe	code/modules/antagonists/heretic/knowledge/moon_lore.dm:225	user,selected_atoms,loc	yes	full	proc
+proc	/datum/heretic_knowledge/ultimate/moon_final	attempt_conversion	code/modules/antagonists/heretic/knowledge/moon_lore.dm:254	convertee,user	yes	full	proc root
+proc	/datum/heretic_knowledge/ultimate/moon_final	on_life	code/modules/antagonists/heretic/knowledge/moon_lore.dm:281	source,seconds_per_tick	yes	full	proc root
+proc	/datum/heretic_knowledge/ultimate/moon_final	should_mind_explode	code/modules/antagonists/heretic/knowledge/moon_lore.dm:327	target	yes	full	proc root
 type	/datum/heretic_knowledge/ultimate/rust_final	/datum/heretic_knowledge/ultimate	code/modules/antagonists/heretic/knowledge/rust_lore.dm:195	live	datum_heretic_knowledge_ultimate_rust_final	1	0
 proc	/datum/heretic_knowledge/ultimate/rust_final	on_research	code/modules/antagonists/heretic/knowledge/rust_lore.dm:229	user,our_heretic	yes	full	proc
 proc	/datum/heretic_knowledge/ultimate/rust_final	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/rust_lore.dm:236	user,atoms,selected_atoms,loc	yes	full	proc
@@ -50856,9 +50856,9 @@ type	/atom/movable/screen/navigate_arrow	/atom/movable/screen	code/modules/antag
 proc	/atom/movable/screen/navigate_arrow	start_effect	code/modules/antagonists/heretic/heretic_living_heart.dm:283	tracked_turf,arrow_color	yes	full	proc root
 proc	/atom/movable/screen/navigate_arrow	Destroy	code/modules/antagonists/heretic/heretic_living_heart.dm:290		yes	full	proc
 proc	/atom/movable/screen/navigate_arrow	end_effect	code/modules/antagonists/heretic/heretic_living_heart.dm:296		yes	full	proc root
-type	/atom/movable/screen/moon_health	/atom/movable/screen	code/modules/antagonists/heretic/items/heretic_armor.dm:804	inert	atom_movable_screen_moon_health	0	0
-proc	/atom/movable/screen/moon_health	Initialize	code/modules/antagonists/heretic/items/heretic_armor.dm:810	mapload,hud_owner	no	-	proc
-proc	/atom/movable/screen/moon_health	update_health	code/modules/antagonists/heretic/items/heretic_armor.dm:822	brain,damage_amount,maximum,required_organ_flag	no	-	proc root
+type	/atom/movable/screen/moon_health	/atom/movable/screen	code/modules/antagonists/heretic/items/heretic_armor.dm:804	live	atom_movable_screen_moon_health	1	0
+proc	/atom/movable/screen/moon_health	Initialize	code/modules/antagonists/heretic/items/heretic_armor.dm:810	mapload,hud_owner	yes	full	proc
+proc	/atom/movable/screen/moon_health	update_health	code/modules/antagonists/heretic/items/heretic_armor.dm:822	brain,damage_amount,maximum,required_organ_flag	yes	full	proc root
 type	/atom/movable/screen/buildmode	/atom/movable/screen	code/modules/buildmode/buttons.dm:2	live	atom_movable_screen_buildmode	1	0
 proc	/atom/movable/screen/buildmode	New	code/modules/buildmode/buttons.dm:8	bld	yes	full	proc
 proc	/atom/movable/screen/buildmode	Destroy	code/modules/buildmode/buttons.dm:12		yes	full	proc
@@ -58493,21 +58493,21 @@ type	/obj/item/clothing/suit/hooded/cultrobes/eldritch/lock	/obj/item/clothing/s
 proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/lock	on_robes_gained	code/modules/antagonists/heretic/items/heretic_armor.dm:493	user	yes	full	proc
 proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/lock	on_robes_lost	code/modules/antagonists/heretic/items/heretic_armor.dm:497	user,robes	yes	full	proc
 proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/lock	robes_side_effect	code/modules/antagonists/heretic/items/heretic_armor.dm:501	user	yes	full	proc
-type	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	/obj/item/clothing/suit/hooded/cultrobes/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:532	inert	obj_item_clothing_suit_hooded_cultrobes_eldritch_moon	0	0
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	equipped	code/modules/antagonists/heretic/items/heretic_armor.dm:582	user,slot,initial	no	-	proc
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	dropped	code/modules/antagonists/heretic/items/heretic_armor.dm:625	user	no	-	proc
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	on_apply_modifiers	code/modules/antagonists/heretic/items/heretic_armor.dm:640	user,damage_mods,damage,damagetype,def_zone,sharpness,attack_direction,attacking_item	no	-	proc root
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	adjust_damage	code/modules/antagonists/heretic/items/heretic_armor.dm:647	user,type,amount,forced	no	-	proc root
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	handle_damage	code/modules/antagonists/heretic/items/heretic_armor.dm:652	user,damage	no	-	proc root
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	limb_damage	code/modules/antagonists/heretic/items/heretic_armor.dm:659	user,part,brute,burn	no	-	proc root
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	on_hud_created	code/modules/antagonists/heretic/items/heretic_armor.dm:665	wearer	no	-	proc root
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	on_hud_remove	code/modules/antagonists/heretic/items/heretic_armor.dm:681	wearer	no	-	proc root
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	can_mob_unequip	code/modules/antagonists/heretic/items/heretic_armor.dm:693	user	no	-	proc
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	item_attack_response	code/modules/antagonists/heretic/items/heretic_armor.dm:702	victim,weapon,attacker	no	-	proc root
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	kill_wearer	code/modules/antagonists/heretic/items/heretic_armor.dm:716	wearer	no	-	proc root
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	on_death	code/modules/antagonists/heretic/items/heretic_armor.dm:726	wearer	no	-	proc root
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	process	code/modules/antagonists/heretic/items/heretic_armor.dm:740	seconds_per_tick	no	-	proc
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	check_braindeath	code/modules/antagonists/heretic/items/heretic_armor.dm:775	wearer	no	-	proc root
+type	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	/obj/item/clothing/suit/hooded/cultrobes/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:532	live	obj_item_clothing_suit_hooded_cultrobes_eldritch_moon	1	0
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	equipped	code/modules/antagonists/heretic/items/heretic_armor.dm:582	user,slot,initial	yes	full	proc
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	dropped	code/modules/antagonists/heretic/items/heretic_armor.dm:625	user	yes	full	proc
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	on_apply_modifiers	code/modules/antagonists/heretic/items/heretic_armor.dm:640	user,damage_mods,damage,damagetype,def_zone,sharpness,attack_direction,attacking_item	yes	full	proc root
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	adjust_damage	code/modules/antagonists/heretic/items/heretic_armor.dm:647	user,type,amount,forced	yes	full	proc root
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	handle_damage	code/modules/antagonists/heretic/items/heretic_armor.dm:652	user,damage	yes	full	proc root
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	limb_damage	code/modules/antagonists/heretic/items/heretic_armor.dm:659	user,part,brute,burn	yes	full	proc root
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	on_hud_created	code/modules/antagonists/heretic/items/heretic_armor.dm:665	wearer	yes	full	proc root
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	on_hud_remove	code/modules/antagonists/heretic/items/heretic_armor.dm:681	wearer	yes	full	proc root
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	can_mob_unequip	code/modules/antagonists/heretic/items/heretic_armor.dm:693	user	yes	full	proc
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	item_attack_response	code/modules/antagonists/heretic/items/heretic_armor.dm:702	victim,weapon,attacker	yes	full	proc root
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	kill_wearer	code/modules/antagonists/heretic/items/heretic_armor.dm:716	wearer	yes	full	proc root
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	on_death	code/modules/antagonists/heretic/items/heretic_armor.dm:726	wearer	yes	full	proc root
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	process	code/modules/antagonists/heretic/items/heretic_armor.dm:740	seconds_per_tick	yes	full	proc
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/moon	check_braindeath	code/modules/antagonists/heretic/items/heretic_armor.dm:775	wearer	yes	full	proc root
 type	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	/obj/item/clothing/suit/hooded/cultrobes/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:850	live	obj_item_clothing_suit_hooded_cultrobes_eldritch_rust	1	0
 proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	Initialize	code/modules/antagonists/heretic/items/heretic_armor.dm:870	mapload	yes	full	proc
 proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust	on_robes_gained	code/modules/antagonists/heretic/items/heretic_armor.dm:877	user	yes	full	proc
@@ -59655,18 +59655,18 @@ proc	/obj/item/clothing/neck/eldritch_amulet	equipped	code/modules/antagonists/h
 proc	/obj/item/clothing/neck/eldritch_amulet	dropped	code/modules/antagonists/heretic/items/heretic_necks.dm:153	user	yes	full	proc
 type	/obj/item/clothing/neck/eldritch_amulet/piercing	/obj/item/clothing/neck/eldritch_amulet	code/modules/antagonists/heretic/items/heretic_necks.dm:158	live	obj_item_clothing_neck_eldritch_amulet_piercing	0	0
 type	/obj/item/clothing/neck/fake_heretic_amulet	/obj/item/clothing/neck	code/modules/antagonists/heretic/items/heretic_necks.dm:164	live	obj_item_clothing_neck_fake_heretic_amulet	0	0
-type	/obj/item/clothing/neck/moon_amulet	/obj/item/clothing/neck	code/modules/antagonists/heretic/items/heretic_necks.dm:172	inert	obj_item_clothing_neck_moon_amulet	0	0
-proc	/obj/item/clothing/neck/moon_amulet	examine	code/modules/antagonists/heretic/items/heretic_necks.dm:187	user	no	-	proc
-proc	/obj/item/clothing/neck/moon_amulet	equipped	code/modules/antagonists/heretic/items/heretic_necks.dm:192	user,slot	no	-	proc
-proc	/obj/item/clothing/neck/moon_amulet	on_amulet_activate	code/modules/antagonists/heretic/items/heretic_necks.dm:203	user	no	-	proc root
-proc	/obj/item/clothing/neck/moon_amulet	on_amulet_deactivate	code/modules/antagonists/heretic/items/heretic_necks.dm:216	user	no	-	proc root
-proc	/obj/item/clothing/neck/moon_amulet	dropped	code/modules/antagonists/heretic/items/heretic_necks.dm:225	user	no	-	proc
-proc	/obj/item/clothing/neck/moon_amulet	attack	code/modules/antagonists/heretic/items/heretic_necks.dm:229	target,user,modifiers,attack_modifiers	no	-	proc
-proc	/obj/item/clothing/neck/moon_amulet	blade_channel	code/modules/antagonists/heretic/items/heretic_necks.dm:234	attacker,victim	no	-	proc root
-proc	/obj/item/clothing/neck/moon_amulet	channel_amulet	code/modules/antagonists/heretic/items/heretic_necks.dm:239	user,target	no	-	proc root
-proc	/obj/item/clothing/neck/moon_amulet	on_equip_item	code/modules/antagonists/heretic/items/heretic_necks.dm:285	user,blade,slot	no	-	proc root
-proc	/obj/item/clothing/neck/moon_amulet	modify_attack_message	code/modules/antagonists/heretic/items/heretic_necks.dm:302	weapon,victim,attacker	no	-	proc root
-proc	/obj/item/clothing/neck/moon_amulet	on_dropped_item	code/modules/antagonists/heretic/items/heretic_necks.dm:322	user,dropped_item	no	-	proc root
+type	/obj/item/clothing/neck/moon_amulet	/obj/item/clothing/neck	code/modules/antagonists/heretic/items/heretic_necks.dm:172	live	obj_item_clothing_neck_moon_amulet	1	0
+proc	/obj/item/clothing/neck/moon_amulet	examine	code/modules/antagonists/heretic/items/heretic_necks.dm:187	user	yes	full	proc
+proc	/obj/item/clothing/neck/moon_amulet	equipped	code/modules/antagonists/heretic/items/heretic_necks.dm:192	user,slot	yes	full	proc
+proc	/obj/item/clothing/neck/moon_amulet	on_amulet_activate	code/modules/antagonists/heretic/items/heretic_necks.dm:203	user	yes	full	proc root
+proc	/obj/item/clothing/neck/moon_amulet	on_amulet_deactivate	code/modules/antagonists/heretic/items/heretic_necks.dm:216	user	yes	full	proc root
+proc	/obj/item/clothing/neck/moon_amulet	dropped	code/modules/antagonists/heretic/items/heretic_necks.dm:225	user	yes	full	proc
+proc	/obj/item/clothing/neck/moon_amulet	attack	code/modules/antagonists/heretic/items/heretic_necks.dm:229	target,user,modifiers,attack_modifiers	yes	full	proc
+proc	/obj/item/clothing/neck/moon_amulet	blade_channel	code/modules/antagonists/heretic/items/heretic_necks.dm:234	attacker,victim	yes	full	proc root
+proc	/obj/item/clothing/neck/moon_amulet	channel_amulet	code/modules/antagonists/heretic/items/heretic_necks.dm:239	user,target	yes	full	proc root
+proc	/obj/item/clothing/neck/moon_amulet	on_equip_item	code/modules/antagonists/heretic/items/heretic_necks.dm:285	user,blade,slot	yes	full	proc root
+proc	/obj/item/clothing/neck/moon_amulet	modify_attack_message	code/modules/antagonists/heretic/items/heretic_necks.dm:302	weapon,victim,attacker	yes	full	proc root
+proc	/obj/item/clothing/neck/moon_amulet	on_dropped_item	code/modules/antagonists/heretic/items/heretic_necks.dm:322	user,dropped_item	yes	full	proc root
 type	/obj/item/clothing/neck/chameleon	/obj/item/clothing/neck	code/modules/clothing/chameleon/generic_chameleon_clothing.dm:391	live	obj_item_clothing_neck_chameleon	0	0
 type	/obj/item/clothing/neck/chameleon/broken	/obj/item/clothing/neck/chameleon	code/modules/clothing/chameleon/generic_chameleon_clothing.dm:402	live	obj_item_clothing_neck_chameleon_broken	1	0
 proc	/obj/item/clothing/neck/chameleon/broken	Initialize	code/modules/clothing/chameleon/generic_chameleon_clothing.dm:402	mapload	yes	full	proc
@@ -94737,8 +94737,8 @@ type	/obj/effect/temp_visual/rune_light	/obj/effect/temp_visual	code/modules/ant
 proc	/obj/effect/temp_visual/rune_light	Initialize	code/modules/antagonists/heretic/magic/cosmic_runes.dm:191	mapload	yes	full	proc
 type	/obj/effect/temp_visual/fire_blast_bonus	/obj/effect/temp_visual	code/modules/antagonists/heretic/magic/fire_blast.dm:203	live	obj_effect_temp_visual_fire_blast_bonus	0	0
 type	/obj/effect/temp_visual/moon_ringleader	/obj/effect/temp_visual	code/modules/antagonists/heretic/magic/moon_ringleader.dm:90	live	obj_effect_temp_visual_moon_ringleader	0	0
-type	/obj/effect/temp_visual/moon_ringleader/ringleader	/obj/effect/temp_visual/moon_ringleader	code/modules/antagonists/heretic/magic/moon_ringleader.dm:95	inert	obj_effect_temp_visual_moon_ringleader_ringleader	0	0
-proc	/obj/effect/temp_visual/moon_ringleader/ringleader	Initialize	code/modules/antagonists/heretic/magic/moon_ringleader.dm:95	mapload	no	-	proc
+type	/obj/effect/temp_visual/moon_ringleader/ringleader	/obj/effect/temp_visual/moon_ringleader	code/modules/antagonists/heretic/magic/moon_ringleader.dm:95	live	obj_effect_temp_visual_moon_ringleader_ringleader	1	0
+proc	/obj/effect/temp_visual/moon_ringleader/ringleader	Initialize	code/modules/antagonists/heretic/magic/moon_ringleader.dm:95	mapload	yes	full	proc
 type	/obj/effect/temp_visual/eldritch_smoke	/obj/effect/temp_visual	code/modules/antagonists/heretic/magic/nightwatcher_rebirth.dm:78	live	obj_effect_temp_visual_eldritch_smoke	0	0
 type	/obj/effect/temp_visual/voidin	/obj/effect/temp_visual	code/modules/antagonists/heretic/magic/void_phase.dm:63	live	obj_effect_temp_visual_voidin	0	0
 type	/obj/effect/temp_visual/voidout	/obj/effect/temp_visual	code/modules/antagonists/heretic/magic/void_phase.dm:71	live	obj_effect_temp_visual_voidout	0	0
@@ -106925,12 +106925,12 @@ type	/obj/projectile/floating_blade	/obj/projectile	code/modules/antagonists/her
 proc	/obj/projectile/floating_blade	Initialize	code/modules/antagonists/heretic/magic/furious_steel.dm:113	mapload	yes	full	proc
 proc	/obj/projectile/floating_blade	prehit_pierce	code/modules/antagonists/heretic/magic/furious_steel.dm:117	hit	yes	full	proc
 type	/obj/projectile/floating_blade/haunted	/obj/projectile/floating_blade	code/modules/antagonists/heretic/magic/furious_steel.dm:136	live	obj_projectile_floating_blade_haunted	0	0
-type	/obj/projectile/moon_parade	/obj/projectile	code/modules/antagonists/heretic/magic/moon_parade.dm:25	inert	obj_projectile_moon_parade	0	0
-proc	/obj/projectile/moon_parade	Initialize	code/modules/antagonists/heretic/magic/moon_parade.dm:40	mapload	no	-	proc
-proc	/obj/projectile/moon_parade	prehit_pierce	code/modules/antagonists/heretic/magic/moon_parade.dm:44	A	no	-	proc
-proc	/obj/projectile/moon_parade	on_hit	code/modules/antagonists/heretic/magic/moon_parade.dm:72	target,blocked,pierce_hit	no	-	proc
-proc	/obj/projectile/moon_parade	was_hit_already	code/modules/antagonists/heretic/magic/moon_parade.dm:87	victim	no	-	proc root
-proc	/obj/projectile/moon_parade	Destroy	code/modules/antagonists/heretic/magic/moon_parade.dm:94		no	-	proc
+type	/obj/projectile/moon_parade	/obj/projectile	code/modules/antagonists/heretic/magic/moon_parade.dm:25	live	obj_projectile_moon_parade	1	0
+proc	/obj/projectile/moon_parade	Initialize	code/modules/antagonists/heretic/magic/moon_parade.dm:40	mapload	yes	full	proc
+proc	/obj/projectile/moon_parade	prehit_pierce	code/modules/antagonists/heretic/magic/moon_parade.dm:44	A	yes	full	proc
+proc	/obj/projectile/moon_parade	on_hit	code/modules/antagonists/heretic/magic/moon_parade.dm:72	target,blocked,pierce_hit	yes	full	proc
+proc	/obj/projectile/moon_parade	was_hit_already	code/modules/antagonists/heretic/magic/moon_parade.dm:87	victim	yes	full	proc root
+proc	/obj/projectile/moon_parade	Destroy	code/modules/antagonists/heretic/magic/moon_parade.dm:94		yes	full	proc
 type	/obj/projectile/fishing_cast	/obj/projectile	code/modules/fishing/fishing_rod.dm:839	live	obj_projectile_fishing_cast	1	0
 proc	/obj/projectile/fishing_cast	fire	code/modules/fishing/fishing_rod.dm:849	angle,direct_target	yes	full	proc
 proc	/obj/projectile/fishing_cast	on_entered	code/modules/fishing/fishing_rod.dm:857	source,entered_atom	yes	full	proc

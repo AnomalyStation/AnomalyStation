@@ -309,9 +309,10 @@ public partial class datum_heretic_knowledge_spell : datum_heretic_knowledge
         created_action_ref ??= await Dm.new_async(action_to_add, this) as datum_action_cooldown_spell;
         await created_action_ref.Grant(user);
 
-        RegisterSignal(created_action_ref, COMSIG_ACTION_STATUS_UPDATE, nameof(action_update));
-        RegisterSignal(created_action_ref, COMSIG_QDELETING, nameof(action_delete));
-        RegisterSignal(created_action_ref, COMSIG_SPELL_CAN_CAST_CHECK, nameof(spell_check));
+        // The spell outlives a body change (the knowledge is lost and gained again), so its own signals are registered again over the old ones.
+        RegisterSignal(created_action_ref, COMSIG_ACTION_STATUS_UPDATE, nameof(action_update), TRUE);
+        RegisterSignal(created_action_ref, COMSIG_QDELETING, nameof(action_delete), TRUE);
+        RegisterSignal(created_action_ref, COMSIG_SPELL_CAN_CAST_CHECK, nameof(spell_check), TRUE);
 
         RegisterSignals(user, Dm.list(COMSIG_MOB_BEFORE_SPELL_CAST, COMSIG_MOB_SPELL_ACTIVATED), nameof(check_charges));
         if (created_action_ref is datum_action_cooldown_spell_pointed_projectile)

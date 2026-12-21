@@ -1,7 +1,8 @@
 // Translated from tgstation (snapshot 1d99bd7f): code/modules/antagonists/heretic/items/heretic_armor.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 // The eldritch robes and their hood (heretic_armor.dm:1-99), the armour the Armorer's Ritual makes, and the Scorched Mantle of the
-// Path of Ash, the Path of Rust and the Path of Void. The Starwoven Cloak of the Path of Cosmos and the Shifting Guise of the Path of Knock follow. The moon robes come with their path.
+// Path of Ash, the Path of Rust and the Path of Void; the robes of the Paths of Flesh, Blade, Cosmos, Knock and Moon are below.
+using System.Collections.Immutable;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -894,5 +895,376 @@ public partial class obj_item_clothing_suit_hooded_cultrobes_eldritch_lock : obj
             if (Dm.truthy(Waiting.NoSleep(user.dropItemToGround(to_throw))))
                 Waiting.NoSleep(to_throw.safe_throw_at(pick(nearby_turfs) as atom, 2, 1, spin: TRUE));
         }
+    }
+}
+
+// Moon
+// Converts all damage into brain damage, nullifying the attack in the process
+// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:531
+public partial class obj_item_clothing_suit_hooded_cultrobes_eldritch_moon : obj_item_clothing_suit_hooded_cultrobes_eldritch
+{
+    //---- Messages that get sent when someone wearing the moon robes is attacked
+    /// Visible message that nearby people see
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:552
+    private static readonly ImmutableArray<object> visible_message_list =
+    [
+        "%USER seems to hardly register that they have been harmed by %ATTACKER, not even flinching naturally.",
+        "Though wounded, %USER seems oblivious to %ATTACKER.",
+        "You hear %USER laughing. But they have not made a single sound, even when struck by %ATTACKER.",
+    ];
+
+    /// Message sent to the wearer who got attacked
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:558
+    private static readonly ImmutableArray<object> self_message_list =
+    [
+        "Your body ripples as still water freshly disturbed. The sensation is exquisite, and you have %ATTACKER to thank.",
+        "A bell tolls. %ATTACKER has struck the hour and you tick to that tune.",
+        "%ATTACKER bumps you and you spill your tea. It's fine. You've plenty of cups.",
+        "You hear a roaring crash. The waves hit the boat. The sea is vast and dark. You see %ATTACKER striking the water, cursing its master.",
+        "Sequins scatter into the air around %ATTACKER. The sequins...",
+        "You notice that a button has popped off your collar. How did that happen? Maybe %ATTACKER is to blame.",
+        "%ATTACKER isn't very funny, and you're struggling to see the punchline.",
+    ];
+
+    /// Message sent to blind people nearby
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:570
+    private static readonly ImmutableArray<object> blind_message_list =
+    [
+        "You hear echoing laughter.",
+        "You hear a distance chorus.",
+        "You hear the sound of bells and whistles.",
+        "You hear the clack of a tambourine.",
+    ];
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:582
+    public override async DmTask equipped__proc(mob user = null, object slot = null, float? initial = null)
+    {
+        await base.equipped__proc(user, slot, initial);
+        if (user is not mob_living_carbon_human human_user || !Dm.truthy(Dm.bitand(slot_flags, slot)))
+            return;
+        // Gives the hud to the wearer, if there's no hud, register the signal to be given on creation
+        if (human_user.hud_used != null)
+            on_hud_created(human_user);
+        else
+        {
+            RegisterSignal(human_user, COMSIG_MOB_HUD_CREATED, nameof(on_hud_created));
+            Dm.append(signal_registered, COMSIG_MOB_HUD_CREATED);
+        }
+
+        human_user.add_movespeed_mod_immunities(REF(this), typeof(datum_movespeed_modifier_equipment_speedmod));
+        RegisterSignal(human_user, COMSIG_MOB_APPLY_DAMAGE_MODIFIERS, nameof(on_apply_modifiers));
+        Dm.append(signal_registered, COMSIG_MOB_APPLY_DAMAGE_MODIFIERS);
+
+        // adjust ignores damage modifiers so we listen to them separately
+        DmList damage_adjust_signals = Dm.list(
+            COMSIG_LIVING_ADJUST_BRUTE_DAMAGE,
+            COMSIG_LIVING_ADJUST_BURN_DAMAGE,
+            COMSIG_LIVING_ADJUST_OXY_DAMAGE,
+            COMSIG_LIVING_ADJUST_TOX_DAMAGE,
+            COMSIG_LIVING_ADJUST_STAMINA_DAMAGE);
+
+        RegisterSignals(human_user, damage_adjust_signals, nameof(adjust_damage));
+        foreach (object adjust_signal in Dm.each(damage_adjust_signals))
+            Dm.append(signal_registered, adjust_signal);
+
+        RegisterSignal(human_user, COMSIG_LIVING_DEATH, nameof(on_death));
+        Dm.append(signal_registered, COMSIG_LIVING_DEATH);
+
+        RegisterSignal(human_user, COMSIG_SEND_ITEM_ATTACK_MESSAGE_CARBON, nameof(item_attack_response));
+        Dm.append(signal_registered, COMSIG_SEND_ITEM_ATTACK_MESSAGE_CARBON);
+
+        RegisterSignal(human_user, COMSIG_CARBON_LIMB_DAMAGED, nameof(limb_damage));
+        Dm.append(signal_registered, COMSIG_CARBON_LIMB_DAMAGED);
+
+        var our_brain = human_user.get_organ_slot(ORGAN_SLOT_BRAIN) as obj_item_organ_brain;
+        if (our_brain == null)
+            return;
+        ADD_TRAIT(our_brain, TRAIT_BRAIN_DAMAGE_NODEATH, REF(this));
+        START_PROCESSING(SSobj, this);
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:625
+    public override async DmTask<object> dropped(mob user = null, float? silent = null, params object[] __extra)
+    {
+        object dot = await base.dropped(user, silent, __extra);
+        if (user is not mob_living_carbon_human wearer)
+            return dot;
+        UnregisterSignal(wearer, signal_registered);
+        signal_registered = Dm.list();
+
+        wearer.remove_movespeed_mod_immunities(REF(this), typeof(datum_movespeed_modifier_equipment_speedmod));
+        var our_brain = wearer.get_organ_slot(ORGAN_SLOT_BRAIN) as obj_item_organ_brain;
+        if (our_brain != null)
+            REMOVE_TRAIT(our_brain, TRAIT_BRAIN_DAMAGE_NODEATH, REF(this));
+        braindead = FALSE;
+        on_hud_remove(wearer);
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:640
+    [SignalHandler]
+    public virtual void on_apply_modifiers(mob_living user = null, DmList damage_mods = null, object damage = null, object damagetype = null, object def_zone = null, object sharpness = null, object attack_direction = null, object attacking_item = null)
+    {
+        if (Dm.truthy(braindead))
+            return;
+        Dm.append(ref damage_mods, 0);
+        handle_damage(user, Dm.num(damage));
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:647
+    [SignalHandler]
+    public virtual object adjust_damage(mob_living user = null, object type = null, object amount = null, object forced = null)
+    {
+        handle_damage(user, Dm.num(amount));
+        return COMPONENT_IGNORE_CHANGE;
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:652
+    public virtual void handle_damage(mob_living user = null, float damage = 0)
+    {
+        if (damage <= 0 || Dm.truthy(braindead))
+            return;
+        Waiting.NoSleep(handle_damage_async(user, damage));
+    }
+
+    private async DmTask handle_damage_async(mob_living user, float damage)
+    {
+        await user.adjust_organ_loss(ORGAN_SLOT_BRAIN, damage * damage_modifier);
+        check_braindeath(user as mob_living_carbon_human);
+    }
+
+    /// Some sources of damage directly damage the limbs, so we have to handle physical damage on the limbs, not just mob-level damage
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:659
+    [SignalHandler]
+    public virtual object limb_damage(mob_living user = null, obj_item_bodypart part = null, object brute = null, object burn = null)
+    {
+        handle_damage(user, max(Dm.num(brute), 0) + max(Dm.num(burn), 0));
+        return COMPONENT_PREVENT_LIMB_DAMAGE;
+    }
+
+    /// Gives the health HUD to the wearer
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:665
+    [SignalHandler]
+    public virtual void on_hud_created(mob_living_carbon_human wearer = null)
+    {
+        datum_hud original_hud = wearer.hud_used;
+
+        foreach (string removing in new[] { HUD_MOB_STAMINA, HUD_MOB_HEALTH, HUD_MOB_HEALTHDOLL })
+        {
+            var to_remove = original_hud.screen_objects?[removing] as atom_movable_screen;
+            if (to_remove != null)
+                to_remove.SetInvisibility(INVISIBILITY_ABSTRACT, type);
+        }
+
+        wearer.mob_mood.unmodify_hud();
+        // Add the moon health hud element
+        Waiting.NoSleep(original_hud.add_screen_object(typeof(atom_movable_screen_moon_health), HUD_HERETIC_MOON_HEALTH, HUD_GROUP_INFO, update_screen: TRUE));
+        UnregisterSignal(wearer, COMSIG_MOB_HUD_CREATED);
+        Dm.remove(signal_registered, COMSIG_MOB_HUD_CREATED);
+    }
+
+    /// Removes the HUD element from the wearer
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:681
+    public virtual void on_hud_remove(mob_living_carbon_human wearer = null)
+    {
+        datum_hud original_hud = wearer.hud_used;
+        if (original_hud == null)
+            return;
+        var moon_screen = original_hud.screen_objects?[HUD_HERETIC_MOON_HEALTH] as atom_movable_screen;
+        qdel(moon_screen);
+        // Restore the old health elements
+        foreach (string restoring in new[] { HUD_MOB_STAMINA, HUD_MOB_HEALTH, HUD_MOB_HEALTHDOLL })
+        {
+            var to_restore = original_hud.screen_objects?[restoring] as atom_movable_screen;
+            if (to_restore != null)
+                to_restore.RemoveInvisibility(type);
+        }
+
+        // Updates HUD on its own
+        wearer.mob_mood.modify_hud();
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:693
+    public override object can_mob_unequip(mob user = null)
+    {
+        if (user is not mob_living_carbon_human wearer)
+            return base.can_mob_unequip(user);
+        if (Dm.num(wearer.get_organ_loss(ORGAN_SLOT_BRAIN)) > 0)
+        {
+            wearer.balloon_alert(user, I18n.T("can't strip, brain damaged!"));
+            return FALSE;
+        }
+        return base.can_mob_unequip(user);
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:702
+    [SignalHandler]
+    public virtual object item_attack_response(mob_living victim = null, obj_item weapon = null, mob_living attacker = null)
+    {
+        string visible = Dm.str(pick([.. visible_message_list]));
+        visible = replacetext(visible, "%USER", Dm.str(victim.get_visible_name()));
+        visible = replacetext(visible, "%ATTACKER", Dm.str(attacker.get_visible_name()));
+
+        // tg runs replacetext over the whole message list here, so the wearer's line never got a name in it
+        string self_message = Dm.str(pick([.. self_message_list]));
+        self_message = replacetext(self_message, "%ATTACKER", Dm.str(attacker.get_visible_name()));
+
+        string blind_message = Dm.str(pick([.. blind_message_list]));
+        victim.visible_message(span_danger(visible), span_userdanger(self_message), span_danger(blind_message));
+        return SIGNAL_MESSAGE_MODIFIED;
+    }
+
+    /// Once you reach this point you're completely brain dead, so lets play our effects before you eat shit
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:716
+    public virtual async DmTask kill_wearer(mob_living_carbon_human wearer = null)
+    {
+        if (IS_HERETIC(wearer))
+        {
+            var temp_spell = Dm.@new<datum_action_cooldown_spell_aoe_moon_ringleader>(wearer);
+            await temp_spell.cast(wearer);
+            qdel(temp_spell);
+        }
+        var our_brain = wearer.get_organ_slot(ORGAN_SLOT_BRAIN) as obj_item_organ_brain;
+        REMOVE_TRAIT(our_brain, TRAIT_BRAIN_DAMAGE_NODEATH, REF(this));
+        await wearer.death();
+    }
+
+    /// Blows up your head when you die
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:726
+    [SignalHandler]
+    public virtual void on_death(mob wearer = null, object gibbed = null)
+    {
+        if (wearer is not mob_living_carbon_human human_wearer)
+            return;
+        var to_explode = human_wearer.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart_head;
+        if (to_explode == null)
+            return;
+        human_wearer.visible_message(span_warning(I18n.T("[]'s head splatters with a sickening crunch!", human_wearer)), ignored_mobs: Dm.list(human_wearer));
+        Dm.@new<obj_effect_gibspawner_generic>(get_turf(human_wearer), human_wearer);
+        Waiting.NoSleep(blow_up_head(to_explode));
+    }
+
+    private async DmTask blow_up_head(obj_item_bodypart_head to_explode)
+    {
+        await to_explode.dismember(dam_type: BRUTE, silent: TRUE);
+        await to_explode.drop_organs();
+        qdel(to_explode);
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:740
+    public override object process(object seconds_per_tick = null, params object[] __extra)
+    {
+        var wearer = loc as mob_living_carbon_human;
+        if (wearer == null || wearer.wear_suit != this || Dm.eq(wearer.stat, DEAD))
+            return base.process(seconds_per_tick, __extra);
+        Waiting.NoSleep(armour_tick(wearer));
+        return null;
+    }
+
+    private async DmTask armour_tick(mob_living_carbon_human wearer)
+    {
+        if (!IS_HERETIC_OR_MONSTER(wearer))
+            await wearer.adjust_organ_loss(ORGAN_SLOT_BRAIN, 20);
+        float brain_damage = Dm.num(wearer.get_organ_loss(ORGAN_SLOT_BRAIN));
+        float emote_rng = 0;
+        string[] emote_list = System.Array.Empty<string>();
+        if (brain_damage >= 1 && brain_damage <= 30)
+        {
+            emote_rng = 20;
+            emote_list = new[] { "laugh" };
+        }
+        else if (brain_damage >= 31 && brain_damage <= 60)
+        {
+            emote_rng = 40;
+            emote_list = new[] { "laugh", "smile" };
+        }
+        else if (brain_damage >= 61 && brain_damage <= 100)
+        {
+            emote_rng = 60;
+            emote_list = new[] { "laugh", "smile", "cough" };
+        }
+        else if (brain_damage >= 101 && brain_damage <= 150)
+        {
+            emote_rng = 80;
+            emote_list = new[] { "laugh", "smile", "cough", "gasp" };
+        }
+        else if (brain_damage >= 151 && brain_damage <= 200)
+        {
+            emote_rng = 100;
+            emote_list = new[] { "laugh", "smile", "cough", "gasp", "scream" };
+        }
+        if (!prob(emote_rng))
+            return;
+        foreach (string perform in emote_list)
+            await wearer.emote(perform);
+        check_braindeath(wearer);
+    }
+
+    /// Checks if you are brain dead, starts the dying process once you've reached it
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:775
+    public virtual void check_braindeath(mob_living_carbon_human wearer = null)
+    {
+        var our_brain = wearer?.get_organ_slot(ORGAN_SLOT_BRAIN) as obj_item_organ_brain;
+        if (our_brain == null || Dm.truthy(braindead) || Dm.num(our_brain.damage) < Dm.num(our_brain.maxHealth))
+            return;
+
+        braindead = TRUE;
+        Waiting.NoSleep(wearer.set_organ_loss(ORGAN_SLOT_BRAIN, INFINITY));
+        playsound(wearer, Dm.resource("sound/effects/pope_entry.ogg"), 50);
+        to_chat(wearer, span_bold(span_hypnophrase(I18n.T("A terrible fate has befallen you."))));
+        _addtimer(Dm.@new<datum_callback>(this, nameof(kill_wearer), wearer), 5 * SECONDS, file: "code/modules/antagonists/heretic/items/heretic_armor.dm", line: 784);
+    }
+}
+
+// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:803
+public partial class atom_movable_screen_moon_health : atom_movable_screen
+{
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:810
+    [DmParams("mapload", "hud_owner")]
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        datum_hud hud_owner = Dm.arg<datum_hud>(__extra, 0);
+        if (hud_owner == null || hud_owner.mymob is not mob_living_carbon_human wearer)
+            return INITIALIZE_HINT_QDEL;
+        var our_brain = wearer.get_organ_slot(ORGAN_SLOT_BRAIN) as obj_item_organ_brain;
+        if (our_brain == null)
+            return INITIALIZE_HINT_QDEL;
+        update_health(our_brain);
+        RegisterSignal(our_brain, COMSIG_ORGAN_ADJUST_DAMAGE, nameof(update_health));
+        return dot;
+    }
+
+    /// Changes the icon based on the brain health of the wearer
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:822
+    [SignalHandler]
+    public virtual void update_health(obj_item_organ_brain brain = null, object damage_amount = null, object maximum = null, object required_organ_flag = null)
+    {
+        if (brain.owner is not mob_living_carbon_human wearer)
+        {
+            qdel(this);
+            return;
+        }
+        if (wearer.wear_suit is obj_item_clothing_suit_hooded_cultrobes_eldritch_moon robes)
+        {
+            if (Dm.truthy(robes.braindead))
+            {
+                icon_state = base_icon_state + "_6";
+                return; // Don't update the icon once our "dying" process has begun
+            }
+        }
+        float damage = Dm.num(brain.damage);
+        if (damage <= 20)
+            icon_state = base_icon_state + "_1";
+        else if (damage <= 50)
+            icon_state = base_icon_state + "_2";
+        else if (damage <= 100)
+            icon_state = base_icon_state + "_3";
+        else if (damage <= 150)
+            icon_state = base_icon_state + "_4";
+        else if (damage <= 189)
+            icon_state = base_icon_state + "_5";
+        else
+            icon_state = base_icon_state + "_6";
     }
 }

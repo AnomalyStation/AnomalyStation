@@ -94,9 +94,7 @@ public sealed class HereticRoundstartGameplayTests
         Assert.NotNull(heretic);
         Assert.Null(In(() => w.MobOf(bob).mind.has_antag_datum(typeof(datum_antagonist_heretic))));
         Assert.NotNull(Window(windows, alice, "AntagInfoHeretic"));
-        // the paths that are ported are open: the starting knowledge offers their blades, no other
-        Assert.True(In(() => heretic_path_is_ported(typeof(datum_heretic_knowledge_tree_column_void))));
-        Assert.True(In(() => heretic_path_is_ported(typeof(datum_heretic_knowledge_tree_column_lock))));
-        Assert.False(In(() => heretic_path_is_ported(typeof(datum_heretic_knowledge_tree_column_moon))));
+        // every path is offered: the paths list and the starting knowledge hold all eight columns
+        Assert.Equal(8, In(() => (GLOB.heretic_path_datums as DmList).len));
     }
 }

@@ -12,6 +12,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Heretics can take the Path of Blades: backstabbing grasp, orbiting silver knives, Realignment, Furious Steel, a riposte and the Wolves Among Sheep arena.
 - Heretics can take the Path of Flesh: ghouls from the dead, Knit Flesh, Armsy the worm, the raw prophet and the flesh stalker.
 - Heretics can take the Path of Knock: a grasp that opens locks, the Eldritch Card's portals, the labyrinth handbook, Burglar's Finesse, the Caretaker's refuge and the Labyrinth rift.
+- Heretics can take the Path of Moon: a grasp that hides and maddens, Mind Gate, Lunar Parade, Ringleader's Rise, the moonlight amulet, the Resplendent Regalia and lunatics.
 - Heretics can take the Path of Cosmos: star marks and cosmic fields, Cosmic Rune, Star Blast, Star Touch, Cosmic Expansion and the Star Gazer.
 - Heretics can take the Path of Ash: fire spells, a burning lantern, the Scorched Mantle and the Ashlord's ascension.
 - Heretics now appear in rounds, and can take the Path of Void: cold spells, a void prison, the void cloak and a storm of the Waltz at the End of Time.

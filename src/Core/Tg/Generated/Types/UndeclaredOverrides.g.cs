@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 94 rows over 57 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 89 rows over 55 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -39,15 +39,10 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_clothing_suit_hooded_cultrobes_hardened), "dropped"), // /obj/item/clothing/suit/hooded/cultrobes/hardened (tg: code/modules/antagonists/cult/cult_armor.dm:153)
         (typeof(obj_item_clothing_suit_hooded_cultrobes_hardened), "equipped"), // /obj/item/clothing/suit/hooded/cultrobes/hardened (tg: code/modules/antagonists/cult/cult_armor.dm:148)
         (typeof(obj_item_clothing_suit_hooded_cultrobes_cult_shield), "equipped"), // /obj/item/clothing/suit/hooded/cultrobes/cult_shield (tg: code/modules/antagonists/cult/cult_armor.dm:225)
-        (typeof(obj_item_clothing_suit_hooded_cultrobes_eldritch_moon), "dropped"), // /obj/item/clothing/suit/hooded/cultrobes/eldritch/moon (tg: code/modules/antagonists/heretic/items/heretic_armor.dm:625)
-        (typeof(obj_item_clothing_suit_hooded_cultrobes_eldritch_moon), "equipped"), // /obj/item/clothing/suit/hooded/cultrobes/eldritch/moon (tg: code/modules/antagonists/heretic/items/heretic_armor.dm:582)
         (typeof(obj_item_clothing_suit_armor_abductor_vest), "ui_action_click"), // /obj/item/clothing/suit/armor/abductor/vest (tg: code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:147)
         (typeof(obj_item_clothing_neck_heretic_focus_crimson_medallion), "attack_self"), // /obj/item/clothing/neck/heretic_focus/crimson_medallion (tg: code/modules/antagonists/heretic/items/heretic_necks.dm:105)
         (typeof(obj_item_clothing_neck_heretic_focus_crimson_medallion), "dropped"), // /obj/item/clothing/neck/heretic_focus/crimson_medallion (tg: code/modules/antagonists/heretic/items/heretic_necks.dm:81)
         (typeof(obj_item_clothing_neck_heretic_focus_crimson_medallion), "equipped"), // /obj/item/clothing/neck/heretic_focus/crimson_medallion (tg: code/modules/antagonists/heretic/items/heretic_necks.dm:48)
-        (typeof(obj_item_clothing_neck_moon_amulet), "attack"), // /obj/item/clothing/neck/moon_amulet (tg: code/modules/antagonists/heretic/items/heretic_necks.dm:229)
-        (typeof(obj_item_clothing_neck_moon_amulet), "dropped"), // /obj/item/clothing/neck/moon_amulet (tg: code/modules/antagonists/heretic/items/heretic_necks.dm:225)
-        (typeof(obj_item_clothing_neck_moon_amulet), "equipped"), // /obj/item/clothing/neck/moon_amulet (tg: code/modules/antagonists/heretic/items/heretic_necks.dm:192)
         (typeof(obj_item_clothing_glasses_hud_health_night_cultblind), "dropped"), // /obj/item/clothing/glasses/hud/health/night/cultblind (tg: code/modules/antagonists/cult/cult_armor.dm:269)
         (typeof(obj_item_clothing_glasses_hud_health_night_cultblind), "equipped"), // /obj/item/clothing/glasses/hud/health/night/cultblind (tg: code/modules/antagonists/cult/cult_armor.dm:264)
         (typeof(obj_item_paper_guides_antag_abductor), "click_alt"), // /obj/item/paper/guides/antag/abductor (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:318)

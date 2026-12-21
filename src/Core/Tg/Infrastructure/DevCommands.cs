@@ -1015,7 +1015,12 @@ public static class DevCommands
             return Inv($"buy: {Label(target)} is no heretic");
         if (heretic.get_knowledge(type) != null)
             return Inv($"buy: {Label(target)} already knows {typePath}");
-        Waiting.Detach(heretic.gain_knowledge(type));
+        // the knowledge is researched from the shop that offers it, as the window does: the starting knowledges sit in the start shop
+        string category = HERETIC_KNOWLEDGE_TREE;
+        foreach (string shop in new[] { HERETIC_KNOWLEDGE_START, HERETIC_KNOWLEDGE_DRAFT, HERETIC_KNOWLEDGE_SHOP })
+            if ((heretic.heretic_shops[shop] as DmList)?[type] is DmList)
+                category = shop;
+        Waiting.Detach(heretic.gain_knowledge(type, category));
         return Inv($"{Label(target)}: {typePath} {(heretic.get_knowledge(type) != null ? "learned" : "refused by tg")}");
     }
 

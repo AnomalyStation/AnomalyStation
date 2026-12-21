@@ -1359,9 +1359,9 @@ public partial class datum_antagonist_heretic_monster : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/heretic/moon_lunatic.dm:3
-[DmPath("/datum/antagonist/lunatic"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_lunatic : datum_antagonist
+// tg: code/modules/antagonists/heretic/moon_lunatic.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/lunatic")]
+public partial class datum_antagonist_lunatic
 {
     public datum_mind ascended_heretic; // tg: code/modules/antagonists/heretic/moon_lunatic.dm:13
     public mob_living_carbon_human ascended_body; // tg: code/modules/antagonists/heretic/moon_lunatic.dm:15
@@ -1384,9 +1384,9 @@ public partial class datum_antagonist_lunatic : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/heretic/moon_lunatic.dm:90
-[DmPath("/datum/antagonist/lunatic/master"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_lunatic_master : datum_antagonist_lunatic
+// tg: code/modules/antagonists/heretic/moon_lunatic.dm:90 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/lunatic/master")]
+public partial class datum_antagonist_lunatic_master
 {
     // tg: code/modules/antagonists/heretic/moon_lunatic.dm:90
     public datum_antagonist_lunatic_master()

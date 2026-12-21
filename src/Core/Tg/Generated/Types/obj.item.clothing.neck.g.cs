@@ -125,9 +125,9 @@ public partial class obj_item_clothing_neck_fake_heretic_amulet : obj_item_cloth
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/heretic_necks.dm:172
-[DmPath("/obj/item/clothing/neck/moon_amulet"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_neck_moon_amulet : obj_item_clothing_neck
+// tg: code/modules/antagonists/heretic/items/heretic_necks.dm:172 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/neck/moon_amulet")]
+public partial class obj_item_clothing_neck_moon_amulet
 {
     public float sanity_damage = 20; // tg: code/modules/antagonists/heretic/items/heretic_necks.dm:178
     public DmList possible_sounds; // tg: code/modules/antagonists/heretic/items/heretic_necks.dm:179

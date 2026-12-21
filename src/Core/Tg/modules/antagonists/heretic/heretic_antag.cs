@@ -364,8 +364,6 @@ public partial class datum_antagonist_heretic : datum_antagonist
         {
             foreach (Type path_type in Dm.each<Type>(subtypesof(typeof(datum_heretic_knowledge_tree_column))))
             {
-                if (!heretic_path_is_ported(path_type)) // DEVIATION(DV1455): only the ported paths are offered
-                    continue;
                 var path = Dm.@new(path_type) as datum_heretic_knowledge_tree_column;
                 Dm.append(path_info, Dm.list(await path.get_ui_data(this, HERETIC_KNOWLEDGE_START)));
                 qdel(path);

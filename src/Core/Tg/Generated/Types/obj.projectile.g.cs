@@ -4796,9 +4796,9 @@ public partial class obj_projectile_floating_blade_haunted : obj_projectile_floa
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/moon_parade.dm:25
-[DmPath("/obj/projectile/moon_parade"), DmGeneratedOnly, DmInert]
-public partial class obj_projectile_moon_parade : obj_projectile
+// tg: code/modules/antagonists/heretic/magic/moon_parade.dm:25 (the var block of a hand-written class)
+[DmPath("/obj/projectile/moon_parade")]
+public partial class obj_projectile_moon_parade
 {
     public datum_looping_sound_moon_parade soundloop; // tg: code/modules/antagonists/heretic/magic/moon_parade.dm:36
     public DmList mobs_hit; // tg: code/modules/antagonists/heretic/magic/moon_parade.dm:38

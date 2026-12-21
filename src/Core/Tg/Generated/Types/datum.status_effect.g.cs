@@ -4106,9 +4106,9 @@ public partial class datum_status_effect_caretaker_refuge
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:346
-[DmPath("/datum/status_effect/moon_grasp_hide"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_moon_grasp_hide : datum_status_effect
+// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:346 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/moon_grasp_hide")]
+public partial class datum_status_effect_moon_grasp_hide
 {
     // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:346
     public datum_status_effect_moon_grasp_hide()
@@ -4227,9 +4227,9 @@ public partial class datum_status_effect_star_mark_extended : datum_status_effec
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:180
-[DmPath("/datum/status_effect/moon_converted"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_moon_converted : datum_status_effect
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:180 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/moon_converted")]
+public partial class datum_status_effect_moon_converted
 {
     public float damage_sustained = 0; // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:187
     public mutable_appearance moon_insanity_overlay; // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:189
@@ -4248,9 +4248,9 @@ public partial class datum_status_effect_moon_converted : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:254
-[DmPath("/datum/status_effect/moon_slept"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_moon_slept : datum_status_effect
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:254 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/moon_slept")]
+public partial class datum_status_effect_moon_slept
 {
     // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:254
     public datum_status_effect_moon_slept()
@@ -4344,9 +4344,9 @@ public partial class datum_status_effect_eldritch_painting_rusting
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:421
-[DmPath("/datum/status_effect/moon_parade"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_moon_parade : datum_status_effect
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:421 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/moon_parade")]
+public partial class datum_status_effect_moon_parade
 {
     public datum_component_leash leash_component; // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:427
     public atom leashed_to; // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:429
@@ -4521,9 +4521,9 @@ public partial class datum_status_effect_heretic_passive_lock
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:501
-[DmPath("/datum/status_effect/heretic_passive/moon"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_heretic_passive_moon : datum_status_effect_heretic_passive
+// tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:501 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/heretic_passive/moon")]
+public partial class datum_status_effect_heretic_passive_moon
 {
     public obj_item_clothing_neck_moon_amulet amulet; // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:510
     public float last_attack = 0; // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:512
@@ -4695,9 +4695,9 @@ public partial class datum_status_effect_eldritch_lock
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:255
-[DmPath("/datum/status_effect/eldritch/moon"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_eldritch_moon : datum_status_effect_eldritch
+// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:255 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/eldritch/moon")]
+public partial class datum_status_effect_eldritch_moon
 {
     public float damage_sustained = 0; // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:257
 

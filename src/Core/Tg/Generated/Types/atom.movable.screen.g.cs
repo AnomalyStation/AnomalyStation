@@ -6573,9 +6573,9 @@ public partial class atom_movable_screen_navigate_arrow
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:804
-[DmPath("/atom/movable/screen/moon_health"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_moon_health : atom_movable_screen
+// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:804 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/moon_health")]
+public partial class atom_movable_screen_moon_health
 {
     // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:804
     public atom_movable_screen_moon_health()

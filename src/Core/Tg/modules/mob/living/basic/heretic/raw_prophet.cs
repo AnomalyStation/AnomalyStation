@@ -1,5 +1,6 @@
 // Translated from tgstation (snapshot 1d99bd7f): code/modules/mob/living/basic/heretic/raw_prophet.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
+using System.Collections.Immutable;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -19,12 +20,12 @@ public partial class mob_living_basic_heretic_summon_raw_prophet : mob_living_ba
 {
     /// List of innate abilities we have to add.
     // tg: code/modules/mob/living/basic/heretic/raw_prophet.dm:21
-    protected static readonly object[] innate_abilities =
-    {
+    protected static readonly ImmutableArray<object> innate_abilities =
+    [
         typeof(datum_action_cooldown_spell_jaunt_ethereal_jaunt_ash_long),
         typeof(datum_action_cooldown_spell_list_target_telepathy_eldritch),
         typeof(datum_action_innate_expand_sight),
-    };
+    ];
 
     // tg: code/modules/mob/living/basic/heretic/raw_prophet.dm:27
     public override object Initialize(object mapload = null, params object[] __extra)
@@ -54,7 +55,7 @@ public partial class mob_living_basic_heretic_summon_raw_prophet : mob_living_ba
     // tg: code/modules/mob/living/basic/heretic/raw_prophet.dm:50
     public virtual DmList get_innate_abilities()
     {
-        var returnable_list = Dm.list(innate_abilities);
+        var returnable_list = Dm.list([.. innate_abilities]);
         Dm.append(ref returnable_list, Dm.list(Dm.kv(typeof(datum_action_cooldown_spell_pointed_blind_eldritch), BB_TARGETED_ACTION)));
         return returnable_list;
     }
@@ -90,7 +91,7 @@ public partial class mob_living_basic_heretic_summon_raw_prophet_ruins : mob_liv
     // tg: code/modules/mob/living/basic/heretic/raw_prophet.dm:82
     public override DmList get_innate_abilities()
     {
-        var returnable_list = Dm.list(innate_abilities);
+        var returnable_list = Dm.list([.. innate_abilities]);
         Dm.append(ref returnable_list, Dm.list(Dm.kv(typeof(datum_action_cooldown_mob_cooldown_watcher_gaze), BB_TARGETED_ACTION)));
         return returnable_list;
     }

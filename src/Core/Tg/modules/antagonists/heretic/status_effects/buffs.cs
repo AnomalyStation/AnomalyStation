@@ -404,3 +404,23 @@ public sealed partial class TgState
     // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:295
     internal DmList datum_status_effect_caretaker_refuge__caretaking_traits;
 }
+
+// Path Of Moon status effect which hides the identity of the heretic
+// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:345
+public partial class datum_status_effect_moon_grasp_hide : datum_status_effect
+{
+    // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:352
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        owner.add_traits(Dm.list(TRAIT_UNKNOWN_APPEARANCE, TRAIT_UNKNOWN_VOICE, TRAIT_SILENT_FOOTSTEPS), TRAIT_STATUS_EFFECT(id));
+        await DmTask.CompletedTask;
+        return TRUE;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:356
+    public override async DmTask<object> on_remove()
+    {
+        owner.remove_traits(Dm.list(TRAIT_UNKNOWN_APPEARANCE, TRAIT_UNKNOWN_VOICE, TRAIT_SILENT_FOOTSTEPS), TRAIT_STATUS_EFFECT(id));
+        return await base.on_remove();
+    }
+}

@@ -4697,9 +4697,9 @@ public partial class datum_action_cooldown_spell_pointed_manse_link
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/mind_gate.dm:2
-[DmPath("/datum/action/cooldown/spell/pointed/mind_gate"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_pointed_mind_gate : datum_action_cooldown_spell_pointed
+// tg: code/modules/antagonists/heretic/magic/mind_gate.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/pointed/mind_gate")]
+public partial class datum_action_cooldown_spell_pointed_mind_gate
 {
     // tg: code/modules/antagonists/heretic/magic/mind_gate.dm:2
     public datum_action_cooldown_spell_pointed_mind_gate()
@@ -5903,9 +5903,9 @@ public partial class datum_action_cooldown_spell_aoe_rust_conversion_construct :
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/moon_ringleader.dm:2
-[DmPath("/datum/action/cooldown/spell/aoe/moon_ringleader"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_aoe_moon_ringleader : datum_action_cooldown_spell_aoe
+// tg: code/modules/antagonists/heretic/magic/moon_ringleader.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/aoe/moon_ringleader")]
+public partial class datum_action_cooldown_spell_aoe_moon_ringleader
 {
     public Type moon_effect = typeof(obj_effect_temp_visual_moon_ringleader); // tg: code/modules/antagonists/heretic/magic/moon_ringleader.dm:20
 
@@ -8457,9 +8457,9 @@ public partial class datum_action_cooldown_track_target
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/lunatic_track.dm:2
-[DmPath("/datum/action/cooldown/lunatic_track"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_lunatic_track : datum_action_cooldown
+// tg: code/modules/antagonists/heretic/magic/lunatic_track.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/lunatic_track")]
+public partial class datum_action_cooldown_lunatic_track
 {
     // tg: code/modules/antagonists/heretic/magic/lunatic_track.dm:2
     public datum_action_cooldown_lunatic_track()

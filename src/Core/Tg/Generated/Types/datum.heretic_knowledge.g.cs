@@ -847,9 +847,9 @@ public partial class datum_heretic_knowledge_limited_amount_starting_base_lock
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/moon_lore.dm:55
-[DmPath("/datum/heretic_knowledge/limited_amount/starting/base_moon"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_limited_amount_starting_base_moon : datum_heretic_knowledge_limited_amount_starting
+// tg: code/modules/antagonists/heretic/knowledge/moon_lore.dm:55 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/limited_amount/starting/base_moon")]
+public partial class datum_heretic_knowledge_limited_amount_starting_base_moon
 {
     // tg: code/modules/antagonists/heretic/knowledge/moon_lore.dm:55
     public datum_heretic_knowledge_limited_amount_starting_base_moon()
@@ -1107,9 +1107,9 @@ public partial class datum_heretic_knowledge_blade_upgrade_flesh_lock
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/moon_lore.dm:158
-[DmPath("/datum/heretic_knowledge/blade_upgrade/moon"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_blade_upgrade_moon : datum_heretic_knowledge_blade_upgrade
+// tg: code/modules/antagonists/heretic/knowledge/moon_lore.dm:158 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/blade_upgrade/moon")]
+public partial class datum_heretic_knowledge_blade_upgrade_moon
 {
     // tg: code/modules/antagonists/heretic/knowledge/moon_lore.dm:158
     public datum_heretic_knowledge_blade_upgrade_moon()
@@ -1459,9 +1459,9 @@ public partial class datum_heretic_knowledge_ultimate_lock_final
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/moon_lore.dm:201
-[DmPath("/datum/heretic_knowledge/ultimate/moon_final"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_ultimate_moon_final : datum_heretic_knowledge_ultimate
+// tg: code/modules/antagonists/heretic/knowledge/moon_lore.dm:201 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/ultimate/moon_final")]
+public partial class datum_heretic_knowledge_ultimate_moon_final
 {
     // tg: code/modules/antagonists/heretic/knowledge/moon_lore.dm:201
     public datum_heretic_knowledge_ultimate_moon_final()

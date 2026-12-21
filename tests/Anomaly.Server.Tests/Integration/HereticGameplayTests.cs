@@ -754,6 +754,43 @@ public class HereticGameplayTests
         Assert.Empty(runtimes);
     }
 
+    [MetaServerFact]
+    public void On_MetaStation_a_moon_heretic_presses_Ringleaders_Rise_and_illusions_close_in_on_a_crewman()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 18830, TimeoutSteps = 60000 },
+            MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
+        RealHeadlessWorld.Player her = w.Join("Heretic");
+        RealHeadlessWorld.Player him = w.Join("Crewman");
+        var heretic = (mob_living_carbon_human)w.MobOf(her);
+        var crewman = (mob_living_carbon_human)w.MobOf(him);
+        w.Run(4 * Second);
+        var runtimes = new List<Exception>();
+        Action<Exception> previous = w.World.RuntimeErrorSink;
+        w.World.RuntimeErrorSink = e => { runtimes.Add(e); previous?.Invoke(e); };
+
+        Do(w, () => Waiting.NoSleep(heretic.mind.add_antag_datum(typeof(datum_antagonist_heretic))));
+        w.Run(2 * Second);
+        var rise = In(w, () =>
+        {
+            var antag = GET_HERETIC(heretic);
+            antag.unlimited_blades = 1;
+            Waiting.NoSleep(antag.gain_knowledge(typeof(datum_heretic_knowledge_limited_amount_starting_base_moon), HERETIC_KNOWLEDGE_START));
+            Waiting.NoSleep(antag.gain_knowledge(typeof(datum_heretic_knowledge_spell_moon_ringleader)));
+            Waiting.NoSleep(crewman.forceMove(get_step(heretic, Dm.NORTH) ?? get_turf(heretic)));
+            return Dm.locate<datum_action_cooldown_spell_aoe_moon_ringleader>(heretic.actions);
+        });
+        w.Run(Second);
+        Assert.NotNull(rise);
+        Assert.Empty(In(w, () => Dm.each<mob_living_basic_illusion_shover>(Dm.world).ToList()));
+
+        long button = In(w, () => ((atom_movable_screen_movable_action_button)rise.viewers[heretic.hud_used]).dm_id);
+        Assert.True(her.Session.Click(new ClickTarget(TargetKind.Screen, button, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None));
+        w.Run(2 * Second);
+        Assert.NotEmpty(In(w, () => Dm.each<mob_living_basic_illusion_shover>(Dm.world).ToList()));
+
+        Assert.Empty(runtimes);
+    }
+
     private static void Submit(RealHeadlessWorld w, RealHeadlessWorld.Player p, string entry)
     {
         UiWindowState window = p.Session.Replica.UiWindows.Values.FirstOrDefault(v => v.Interface == "ListInputWindow");
