@@ -18,7 +18,7 @@ namespace Anomaly.Server.Tests.Integration;
 /// </summary>
 public class ReachUpGameplayTests
 {
-    private static string Fixture()
+    internal static string Fixture()
     {
         for (string dir = AppContext.BaseDirectory; dir != null; dir = Path.GetDirectoryName(dir))
         {

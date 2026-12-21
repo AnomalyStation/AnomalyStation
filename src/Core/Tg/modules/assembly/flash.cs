@@ -158,7 +158,7 @@ public partial class obj_item_assembly_flash : obj_item_assembly
         if (Dm.truthy(override_vision_checks))
             return get_hearers_in_view(range, get_turf(target_loc));
         if (isturf(target_loc) || (ismob(target_loc) && isturf(target_loc.loc)))
-            return viewers(range, get_turf(target_loc));
+            return LinkedLevels.Through(get_turf(target_loc), c => viewers(range, c)); // DEVIATION(DV1729): and through the open space of its column
         else
             return typecache_filter_list(target_loc.get_all_contents() as DmList, GLOB.typecache_living);
     }

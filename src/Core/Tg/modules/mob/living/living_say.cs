@@ -587,7 +587,8 @@ public partial class mob_living : mob
                     continue; //Remove if underlying cause (likely byond issue) is fixed. See TG PR #49004.
                 if (player_mob.stat != DEAD) //not dead, not important
                     continue;
-                if (player_mob.z != z || get_dist(player_mob, this) > 7) //they're out of range of normal hearing
+                // DEVIATION(DV1729): a ghost on another level of the speaker's stack is in range too (get_dist counts the levels)
+                if (!Dm.@in(player_mob.z, SSmapping.get_connected_levels(get_turf(this))) || get_dist(player_mob, this) > 7) //they're out of range of normal hearing
                 {
                     if (is_speaker_whispering)
                     {

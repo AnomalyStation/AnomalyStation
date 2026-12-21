@@ -236,7 +236,7 @@ public partial class obj_item_laser_pointer : obj_item
                 to_chat(user, span_warning(I18n.T("\\The [] is too far away!", target)));
                 return;
             }
-            if (!Dm.@in(user, view(max_range, target))) //check if we are visible from the target's PoV
+            if (!Dm.@in(user, LinkedLevels.Through(target, c => view(max_range, c)))) //check if we are visible from the target's PoV // DEVIATION(DV1731): through open space
             {
                 if (crystal_lens == null)
                 {

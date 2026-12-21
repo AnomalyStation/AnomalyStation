@@ -15,6 +15,12 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - Lamps hanging high on the walls of tall rooms are out of reach from the floor: climb a stepladder to change them.
 - The bluespace light replacer fixes lamps on the other level of a tall room from where you stand.
+- Sounds carry through floors to the level right above or below, muffled where no open way joins the two.
+- Speech, emotes, messages and flashes reach the other half of a tall room, as far as you can see through the open space.
+- You can examine things on the upper half of a tall room from its floor.
+- The AI's camera keys switch to cameras on the other level, and explosions shake players on the levels above and below.
+- Jukeboxes are heard muffled on the floors above and below, and radiation spreads through a tall room's open space.
+- Turrets, creatures and scanners see, and long-reach tools reach, through a tall room's open space to the other level.
 
 ### Fixed
 

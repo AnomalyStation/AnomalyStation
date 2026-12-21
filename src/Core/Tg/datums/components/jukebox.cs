@@ -263,6 +263,15 @@ public partial class datum_jukebox : datum
     {
         foreach (mob nearby in Dm.each<mob>(hearers(sound_range, parent)))
             register_listener(nearby);
+        // DEVIATION(DV1732): and the mobs in hearing range on the levels right above and below, through the floor
+        turf here = get_turf(parent);
+        foreach (turf level in new[] { GET_TURF_ABOVE(here) as turf, GET_TURF_BELOW(here) as turf })
+        {
+            if (level == null)
+                continue;
+            foreach (mob nearby in Dm.each<mob>(hearers(sound_range, level)))
+                register_listener(nearby);
+        }
     }
 
     /// Helper to get all mobs currently, ACTIVELY listening to the jukebox.
@@ -383,7 +392,7 @@ public partial class datum_jukebox : datum
             var listener_turf = get_turf(listener);
             if (sound_turf == null || listener_turf == null)
                 return FALSE;
-            if (sound_turf.z != listener_turf.z)
+            if (Math.Abs(sound_turf.z - listener_turf.z) > 1 || !Dm.@in(listener_turf.z, SSmapping.get_connected_levels(sound_turf))) // DEVIATION(DV1732)
                 return FALSE;
             if (abs(sound_turf.x - listener_turf.x) > Dm.num(x_cutoff))
                 return FALSE;
@@ -422,8 +431,11 @@ public partial class datum_jukebox : datum
         {
             active_song_sound.x = 0;
             active_song_sound.z = 0;
+            active_song_sound.y = 0; // DEVIATION(DV1732): the sound is shared, another listener's level offset must not stay on it
         }
-        else if (sound_turf.z != listener_turf.z) // Could MAYBE model multi-z jukeboxes but that's too complex for now
+        // DEVIATION(DV1732): the levels right above and below of the same stack hear it, as playsound_local places a sound of another
+        // level (its y, 5 a level); the listener's client muffles it through a floor by the station graph's occlusion
+        else if (Math.Abs(sound_turf.z - listener_turf.z) > 1 || !Dm.@in(listener_turf.z, SSmapping.get_connected_levels(sound_turf)))
             listeners[listener] = Dm.bitor(listeners[listener], SOUND_MUTE);
         else
         {
@@ -438,6 +450,7 @@ public partial class datum_jukebox : datum
 
             active_song_sound.x = new_x;
             active_song_sound.z = new_z;
+            active_song_sound.y = (sound_turf.z - listener_turf.z) * 5; // DEVIATION(DV1732)
 
             object pref_volume = listener.client?.prefs.read_preference(typeof(datum_preference_numeric_volume_sound_jukebox));
             if (!Dm.truthy(pref_volume))

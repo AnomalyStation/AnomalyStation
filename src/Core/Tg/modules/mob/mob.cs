@@ -814,6 +814,11 @@ public partial class mob : atom_movable
             Dm.@new<datum_callback_verb_callback>(this, nameof(run_examinate), examinify).InvokeAsync();
     }
 
+    // DEVIATION(DV1730): an open-space turf is lit by the light of the turf it looks down on: in 3D the lamps of a tall room's lower level
+    // light its upper half, whose turfs keep no light of their own
+    private static bool LitFromBelow(turf t)
+        => istransparentturf(t) && GET_TURF_BELOW(t) is turf below && (Dm.truthy(below.luminosity) || Dm.truthy(below.get_dynamic_lumcount()));
+
     // tg: code/modules/mob/mob.dm:556
     public virtual async DmTask run_examinate(atom examinify = null, float? force_examinate_more = null)
     {
@@ -821,7 +826,8 @@ public partial class mob : atom_movable
         if (QDELETED(examinify)) // since this can run async we might have had the atom get qdeleted already
             return;
 
-        if (isturf(examinify) && !Dm.truthy(Dm.bitand(sight, SEE_TURFS)) && !Dm.@in(examinify, view(Dm.truthy(client) ? client.view : world.view, this)))
+        // DEVIATION(DV1730): the view takes in the levels seen through the open space of the mob's column (LinkedLevels.Through)
+        if (isturf(examinify) && !Dm.truthy(Dm.bitand(sight, SEE_TURFS)) && !Dm.@in(examinify, LinkedLevels.Through(this, c => view(Dm.truthy(client) ? client.view : world.view, c))))
         {
             // shift-click catcher may issue examinate() calls for out-of-sight turfs
             return;
@@ -833,7 +839,7 @@ public partial class mob : atom_movable
             if (!Dm.truthy(await blind_examine_check(examinify)))
                 return;
         }
-        else if (Dm.truthy(examine_turf) && !(Dm.truthy(examine_turf.luminosity) || Dm.truthy(examine_turf.get_dynamic_lumcount())) && get_dist(this, examine_turf) > 1 && !Dm.truthy(has_nightvision()))
+        else if (Dm.truthy(examine_turf) && !(Dm.truthy(examine_turf.luminosity) || Dm.truthy(examine_turf.get_dynamic_lumcount()) || LitFromBelow(examine_turf)) && get_dist(this, examine_turf) > 1 && !Dm.truthy(has_nightvision()))
         {
             // it is in darkness that you cannot see and farther than next to you (:569)
             return;
@@ -900,7 +906,7 @@ public partial class mob : atom_movable
         {
             atom examined_atom = Dm.locate_ref(href_list["run_examinate"]) as atom;
             //run_examinate only early returns this check for turfs for some reason.
-            if (Dm.@in(examined_atom, view(client != null ? client.view : world.view, this)))
+            if (Dm.@in(examined_atom, LinkedLevels.Through(this, c => view(client != null ? client.view : world.view, c)))) // DEVIATION(DV1730)
                 await run_examinate(examined_atom, force_examinate_more: TRUE);
         }
         return dot;

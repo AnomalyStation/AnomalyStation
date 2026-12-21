@@ -547,7 +547,8 @@ public partial class datum_controller_subsystem_explosions : datum_controller_su
         foreach (mob listener in Dm.each_cast<mob>(GLOB.player_list))
         {
             turf listener_turf = get_turf(listener);
-            if (!Dm.truthy(listener_turf) || listener_turf.z != blast_z)
+            // DEVIATION(DV1731): a listener on another level of the blast's multi-z stack feels it too (get_dist counts the levels)
+            if (!Dm.truthy(listener_turf) || (listener_turf.z != blast_z && !Dm.@in(listener_turf.z, SSmapping.get_connected_levels(epicenter))))
                 continue;
 
             float distance = get_dist(epicenter, listener_turf);

@@ -426,6 +426,17 @@ public static partial class GlobalProcs
         turf target_turf = get_turf(target);
         if (get_dist(source, target) > length)
             return FALSE;
+        if (current != null && target_turf != null && current.z != target_turf.z)
+        {
+            // DEVIATION(DV1734): tg's line never leaves the source's level. Here it goes through a tall room's open space: the levels'
+            // floors between count as steps, and the rest of the line is checked on the level where it meets the source's or the target's column.
+            float rise = Math.Abs(Dm.num(target_turf.z) - Dm.num(current.z));
+            turf from = LinkedLevels.Column(current, target_turf.z);
+            if (from != null && Dm.truthy(can_see(from, target_turf, length - rise)))
+                return TRUE;
+            turf to = LinkedLevels.Column(target_turf, current.z);
+            return to != null && Dm.truthy(can_see(current, to, length - rise)) ? TRUE : FALSE;
+        }
         if (current == target_turf)
             return TRUE;
         float steps = 1;

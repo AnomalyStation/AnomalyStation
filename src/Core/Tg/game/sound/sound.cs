@@ -81,26 +81,26 @@ public static partial class GlobalProcs
         turf above_turf = GET_TURF_ABOVE(turf_source) as turf;
         turf below_turf = GET_TURF_BELOW(turf_source) as turf;
 
+        // DEVIATION(DV1728): the levels right above and below are gathered whatever the turf between them, not only through see-through
+        // open space (tg's istransparentturf): in 3D a sound carries through a floor, and the listener's client muffles it by the station
+        // graph's occlusion (SoundFeed.Occlusion: no path of air through a solid floor). Combined, not appended: the hearer searches cross
+        // levels themselves (DV1729), so a listener must not be gathered twice.
         // tg passes a fourth argument (TRUE) to get_hearers_in_range and get_hearers_in_view, which declare three: dropped (rules 7.3)
         if (Dm.truthy(ignore_walls))
         {
+            // the levels right above and below come with the search itself (DV1729)
             listeners = get_hearers_in_range(maxdistance, turf_source, RECURSIVE_CONTENTS_CLIENT_MOBS) as DmList;
-            if (Dm.truthy(above_turf) && istransparentturf(above_turf))
-                Dm.append(ref listeners, get_hearers_in_range(maxdistance, above_turf, RECURSIVE_CONTENTS_CLIENT_MOBS));
-
-            if (Dm.truthy(below_turf) && istransparentturf(turf_source))
-                Dm.append(ref listeners, get_hearers_in_range(maxdistance, below_turf, RECURSIVE_CONTENTS_CLIENT_MOBS));
         }
 
         else //these sounds don't carry through walls
         {
             listeners = get_hearers_in_view(maxdistance, turf_source, RECURSIVE_CONTENTS_CLIENT_MOBS) as DmList;
 
-            if (Dm.truthy(above_turf) && istransparentturf(above_turf))
-                Dm.append(ref listeners, get_hearers_in_view(maxdistance, above_turf, RECURSIVE_CONTENTS_CLIENT_MOBS));
+            if (Dm.truthy(above_turf)) // DEVIATION(DV1728)
+                Dm.combine(ref listeners, get_hearers_in_view(maxdistance, above_turf, RECURSIVE_CONTENTS_CLIENT_MOBS));
 
-            if (Dm.truthy(below_turf) && istransparentturf(turf_source))
-                Dm.append(ref listeners, get_hearers_in_view(maxdistance, below_turf, RECURSIVE_CONTENTS_CLIENT_MOBS));
+            if (Dm.truthy(below_turf)) // DEVIATION(DV1728)
+                Dm.combine(ref listeners, get_hearers_in_view(maxdistance, below_turf, RECURSIVE_CONTENTS_CLIENT_MOBS));
             foreach (mob listening_ghost in Dm.each_cast<mob>(datum_controller_subsystem_mobs.dead_players_by_zlevel[source_z]))
                 Dm.append(ref listeners, listening_ghost);
         }

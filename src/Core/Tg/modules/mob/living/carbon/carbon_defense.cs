@@ -88,7 +88,7 @@ public partial class mob_living_carbon : mob_living
         string attack_message_spectator = I18n.T("[] [][] with [][]!", this, message_verb_continuous, message_hit_area, weapon, extra_wound_details);
         string attack_message_victim = I18n.T("You're [][] with [][]!", message_verb_continuous, message_hit_area, weapon, extra_wound_details);
         string attack_message_attacker = I18n.T("You [] [][] with [][]!", message_verb_simple, this, message_hit_area, weapon, extra_wound_details);
-        if (Dm.@in(user, viewers(this, null)))
+        if (Dm.@in(user, LinkedLevels.Through(this, c => viewers(c, null)))) // DEVIATION(DV1729)
         {
             attack_message_spectator = I18n.T("[] [] [][] with [][]!", user, message_verb_continuous, this, message_hit_area, weapon, extra_wound_details);
             attack_message_victim = I18n.T("[] [] you[] with [][]!", user, message_verb_continuous, message_hit_area, weapon, extra_wound_details);

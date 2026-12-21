@@ -46,7 +46,9 @@ public static partial class GlobalProcs
         pulse_information.threshold = threshold;
         pulse_information.chance = chance;
         pulse_information.minimum_exposure_time = minimum_exposure_time;
-        pulse_information.turfs_to_process = RANGE_TURFS(max_range, source);
+        // DEVIATION(DV1733): and the turfs of the levels joined to the source's column by see-through open space (a tall room's two halves);
+        // the insulation between is still taken along the line on the source's level (get_line keeps to it), the open space adding none
+        pulse_information.turfs_to_process = LinkedLevels.Through(source, c => RANGE_TURFS(max_range, c));
 
         Dm.append(ref SSradiation.processing, pulse_information);
 

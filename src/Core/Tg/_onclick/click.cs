@@ -424,9 +424,36 @@ public static partial class GlobalProcs
         if (istype(here, typeof(obj_effect_abstract_reach_checker)))
             return FALSE;
 
-        obj_effect_abstract_reach_checker dummy = Dm.@new<obj_effect_abstract_reach_checker>(get_turf(here));
+        // DEVIATION(DV1734): tg's long reach stays on the reacher's level. Here it goes through a tall room's open space: the dummy walks on
+        // its own level to the target's column (floating, so it does not fall through the open space) and each level between counts as a try.
+        turf from_turf = get_turf(here), there_turf = get_turf(there);
+        turf column = null;
+        float rise = 0;
+        if (from_turf != null && there_turf != null && from_turf.z != there_turf.z)
+        {
+            column = LinkedLevels.Column(there_turf, from_turf.z);
+            if (column == null || there.loc != there_turf)
+                return FALSE;
+            rise = Math.Abs(Dm.num(there_turf.z) - Dm.num(from_turf.z));
+        }
+
+        obj_effect_abstract_reach_checker dummy = Dm.@new<obj_effect_abstract_reach_checker>(from_turf);
+        if (column != null)
+            dummy.movement_type = Dm.num(Dm.bitor(dummy.movement_type, FLOATING));
         for (float i = 1, i__end = Dm.num(reach); i <= i__end; i++) //Limit it to that many tries
         {
+            if (column != null)
+            {
+                if (dummy.loc == column)
+                {
+                    if (i - 1 + rise <= i__end)
+                        dot = TRUE;
+                    break;
+                }
+                if (!Dm.truthy(await dummy.Move(get_step(dummy, get_dir(dummy, column)))))
+                    break;
+                continue;
+            }
             turf T = get_step(dummy, get_dir(dummy, there));
             if (Dm.truthy(await there.IsReachableBy(dummy)))
             {

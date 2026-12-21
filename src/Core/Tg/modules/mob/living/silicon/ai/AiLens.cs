@@ -192,7 +192,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
                     to_chat(this, span_notice(I18n.T("Camera view: [].", html_encode(Dm.str(next.c_tag)))));
                     return true;
                 }
-                to_chat(this, span_notice(I18n.T("No available camera in that direction on this level.")));
+                to_chat(this, span_notice(I18n.T("No available camera in that direction.")));
             }
         }
         LensLightChanged?.Invoke(camera);
@@ -207,7 +207,8 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         float distance = float.PositiveInfinity;
         foreach (object tag in Dm.each(list))
         {
-            if (list[tag] is not obj_machinery_camera target || target.z != from.z || target == from)
+            // DEVIATION(DV1731): a camera on another level of the same multi-z stack is a neighbour too (a tall room's upper half)
+            if (list[tag] is not obj_machinery_camera target || !Dm.@in(target.z, SSmapping.get_connected_levels(get_turf(from))) || target == from)
                 continue;
             float x = target.x - from.x, y = target.y - from.y;
             float squared = x * x + y * y;

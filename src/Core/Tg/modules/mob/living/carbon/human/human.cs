@@ -145,7 +145,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
         if (Dm.truthy(href_list["see_id"]))
         {
             mob viewer = usr as mob;
-            bool can_see_still = Dm.@in(viewer, viewers(this, null));
+            bool can_see_still = Dm.@in(viewer, LinkedLevels.Through(this, c => viewers(c, null))); // DEVIATION(DV1729)
 
             obj_item_card_id id = (wear_id as obj_item)?.GetID() as obj_item_card_id;
             bool same_id = id != null && (Dm.eq(href_list["id_ref"], REF(id)) || Dm.eq(href_list["id_name"], id.registered_name));

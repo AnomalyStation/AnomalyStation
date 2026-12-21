@@ -118,8 +118,17 @@ public static partial class GlobalProcs
      * * source - object at the center of our search area. everything in get_turf(source) is guaranteed to be part of the search area
      * * contents_type - the type of contents we want to be looking for. defaults to hearing sensitive
      */
-    // tg: code/__HELPERS/spatial_info.dm:84
+    // DEVIATION(DV1729): in 3D the search also runs from the turfs of the source's column joined to it by see-through open space
+    // (LinkedLevels.Through): a tall room's two levels see and hear each other; a solid floor still stops it, as a wall does.
     public static object get_hearers_in_view(object view_radius = null, atom source = null, string contents_type = null)
+    {
+        if (get_turf(source) == null || Dm.le(view_radius, 0))
+            return get_hearers_in_view_on_level(view_radius, source, contents_type);
+        return LinkedLevels.Through(source, a => get_hearers_in_view_on_level(view_radius, a, contents_type) as DmList);
+    }
+
+    // tg: code/__HELPERS/spatial_info.dm:84
+    private static object get_hearers_in_view_on_level(object view_radius, atom source, string contents_type)
     {
         contents_type ??= RECURSIVE_CONTENTS_HEARING_SENSITIVE;
         DmList dot = null;
@@ -194,8 +203,23 @@ public static partial class GlobalProcs
      * * source - object at the center of our search area. everything in get_turf(source) is guaranteed to be part of the search area
      * * contents_type - the type of contents we want to be looking for. defaults to hearing sensitive
      */
-    // tg: code/__HELPERS/spatial_info.dm:133
+    // DEVIATION(DV1729): in 3D the levels right above and below are searched too, whatever the turf between: a search that ignores
+    // walls ignores floors as well (playsound's ignore_walls, DV1728).
     public static object get_hearers_in_range(object range = null, atom source = null, string contents_type = null)
+    {
+        DmList dot = get_hearers_in_range_on_level(range, source, contents_type) as DmList;
+        turf center_turf = get_turf(source);
+        if (dot == null || Dm.le(range, 0))
+            return dot;
+        if (GET_TURF_ABOVE(center_turf) is turf above)
+            Dm.combine(ref dot, get_hearers_in_range_on_level(range, above, contents_type));
+        if (GET_TURF_BELOW(center_turf) is turf below)
+            Dm.combine(ref dot, get_hearers_in_range_on_level(range, below, contents_type));
+        return dot;
+    }
+
+    // tg: code/__HELPERS/spatial_info.dm:133
+    private static object get_hearers_in_range_on_level(object range, atom source, string contents_type)
     {
         contents_type ??= RECURSIVE_CONTENTS_HEARING_SENSITIVE;
         DmList dot = null;
@@ -239,8 +263,16 @@ public static partial class GlobalProcs
      * * view_radius - what radius search circle we are using, worse performance as this increases but not as much as it used to
      * * source - object at the center of our search area. everything in get_turf(source) is guaranteed to be part of the search area
      */
-    // tg: code/__HELPERS/spatial_info.dm:167
+    // DEVIATION(DV1729): as get_hearers_in_view, through the see-through open space of the source's column
     public static DmList get_hearers_in_LOS(object view_radius = null, atom source = null, string contents_type = null)
+    {
+        if (get_turf(source) == null || Dm.le(view_radius, 0))
+            return get_hearers_in_LOS_on_level(view_radius, source, contents_type);
+        return LinkedLevels.Through(source, a => get_hearers_in_LOS_on_level(view_radius, a, contents_type));
+    }
+
+    // tg: code/__HELPERS/spatial_info.dm:167
+    private static DmList get_hearers_in_LOS_on_level(object view_radius, atom source, string contents_type)
     {
         contents_type ??= RECURSIVE_CONTENTS_HEARING_SENSITIVE;
         turf center_turf = get_turf(source);

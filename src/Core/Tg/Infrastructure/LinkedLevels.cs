@@ -42,11 +42,29 @@ public static class LinkedLevels
     {
         DmList found = search(center);
         turf here = GlobalProcs.get_turf(center);
+        if (here == null)
+            return found;
         for (turf at = here; at != null && GlobalProcs.istransparentturf(at); )
             Add(found, at = GlobalProcs.GET_TURF_BELOW(at) as turf, search);
         for (turf at = GlobalProcs.GET_TURF_ABOVE(here) as turf; at != null && GlobalProcs.istransparentturf(at); at = GlobalProcs.GET_TURF_ABOVE(at) as turf)
             Add(found, at, search);
         return found;
+    }
+
+    /// <summary>
+    /// The turf of <paramref name="at"/>'s column on level <paramref name="z"/> when see-through open space joins them, by the rule of
+    /// <see cref="Through"/> (down while the turf is open space, up while the turf over it is); null when a floor or the stack's end is between.
+    /// </summary>
+    public static turf Column(turf at, float z)
+    {
+        while (at != null && at.z != z)
+        {
+            if (z < at.z)
+                at = GlobalProcs.istransparentturf(at) ? GlobalProcs.GET_TURF_BELOW(at) as turf : null;
+            else
+                at = GlobalProcs.GET_TURF_ABOVE(at) is turf above && GlobalProcs.istransparentturf(above) ? above : null;
+        }
+        return at;
     }
 
     private static void Add(DmList found, turf from, Func<atom, DmList> search)
