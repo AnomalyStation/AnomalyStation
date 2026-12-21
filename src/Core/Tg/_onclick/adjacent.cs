@@ -105,10 +105,12 @@ public partial class turf : atom
 }
 
 // DEVIATION(DV425): in 3D a thing on the level above is in reach through an open column (a hole, the stairs' opening): a turf one level
-// above the other is adjacent to it when the lower one opens up into the level above (tg's zPassOut and zPassIn, no ceiling of the port's)
-// and the upper turf is adjacent, by tg's rules on its level, to the open turf over the lower one. The reach goes up only (the owner,
-// 2026-11-14): the mob of the pair (the mover a mob's own Adjacent passes, else the neighbor) stands on the lower turf; with no mob in it
-// the other level stays out of reach. tg's Adjacent never reaches another level.
+// above the other is adjacent to it when the lower one opens up into the level above (tg's zPassOut and zPassIn, no ceiling of the port's),
+// the upper turf holds what stands on it (a floor, a wall, a stepladder's top; not open space a thing falls through) and it is adjacent, by tg's rules on its level,
+// to the open turf over the lower one. So an item at a hole's edge is in reach from under the hole, but a lamp hanging on the upper half of
+// a tall room's wall (its turf is open space) is not: the stepladder reaches it. The reach goes up only: the mob of the pair (the mover a
+// mob's own Adjacent passes, else the neighbor) stands on the lower turf; with no mob in it the other level stays out of reach. tg's
+// Adjacent never reaches another level.
 public partial class turf : atom
 {
     private async DmTask<object> AdjacentAcrossLevels(turf other, atom neighbor, atom target, atom_movable mover)
@@ -122,7 +124,9 @@ public partial class turf : atom
             return FALSE; // up only: a mob reaches up into the level above, never down into the one below
         if (!FlightSeam.OpensUp(lower) || GET_TURF_ABOVE(lower) is not turf above || above.z != upper.z)
             return FALSE;
-        return above == upper ? TRUE : await upper.Adjacent(above, target, mover);
+        if (GET_TURF_BELOW(upper) is turf under && Dm.truthy(upper.zPassOut(DOWN)) && Dm.truthy(under.zPassIn(DOWN)))
+            return FALSE; // open space up there, nothing holds what is on it: out of an arm's reach from below
+        return await upper.Adjacent(above, target, mover);
     }
 }
 

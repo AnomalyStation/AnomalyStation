@@ -602,7 +602,7 @@ public partial class GameScene
             _hit = _picker.SpillTarget(_hit, ray, exclude, _feed.Replica, ClickButton.Left, PreviewModifiers(), _throwModeOn);
             _hitShape = _hit.IsHit ? _picker.LastShape : null;
             (_throwRay, _throwThird, _throwLead, _throwExclude) = (ray, thirdPerson, lead, exclude); // the one-key throw's pick (ThrowAtCrosshair)
-            reach = WorldPicker.InReach((int)Math.Round(ox), (int)Math.Round(oy), z, _hit, _picker.OpensUp((int)Math.Round(ox), (int)Math.Round(oy), z));
+            reach = WorldPicker.InReach((int)Math.Round(ox), (int)Math.Round(oy), z, _hit, _picker.ReachesUp((int)Math.Round(ox), (int)Math.Round(oy), z, _hit));
             // D320: the held tool's next build on the aimed tile; the server names the tile, none where a click would not build
             BuildPreviewMessage preview = _feed.BuildPreview;
             _buildGhost?.Show(preview, BuildGhostPlacement.Shows(preview, _hit), preview.X, preview.Y, preview.Z, _ghostIcons);

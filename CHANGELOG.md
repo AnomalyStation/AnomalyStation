@@ -11,6 +11,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - While you drag an item in the inventory, every slot, hand, bag and strip-menu slot it fits in is outlined green.
 
+### Changed
+
+- Lamps hanging high on the walls of tall rooms are out of reach from the floor: climb a stepladder to change them.
+
 ### Fixed
 
 - A lamp behind a shut door or opaque plastic flaps no longer shines through them as you come near.

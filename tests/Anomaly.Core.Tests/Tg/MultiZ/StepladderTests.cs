@@ -105,6 +105,33 @@ public class StepladderTests
         }
     }
 
+    // DV425: a lamp hanging over open space on the level above (a tall room's upper wall) is out of reach from the floor under the hole;
+    // from the stepladder's top, on that level, it is in reach.
+    [Fact]
+    public void ALampOverOpenSpaceAboveIsReachedFromTheLaddersTopNotFromTheFloor()
+    {
+        World world = Boot(out TgTestWorld.Log log);
+        using (world.Enter())
+        {
+            Waiting.NoSleep(locate(2, 3, 2).ChangeTurf(typeof(turf_open_openspace)));
+            var lamp = Dm.@new<obj_machinery_light>(locate(2, 3, 2));
+            var wrench = Dm.@new<obj_item_wrench>(locate(3, 4, 2)); // on the upper floor at the hole's edge
+            mob_living_carbon_human bob = Dm.@new<mob_living_carbon_human>(locate(3, 3, 1));
+            world.Step(2);
+            Assert.False(Dm.truthy(Waiting.NoSleep(lamp.IsReachableBy(bob))));
+            Assert.True(Dm.truthy(Waiting.NoSleep(wrench.IsReachableBy(bob))));
+
+            Waiting.NoSleep(bob.forceMove(locate(3, 2, 1)));
+            var ladder = Dm.@new<obj_structure_stepladder>(locate(3, 3, 1));
+            world.Step(25);
+            Waiting.Detach(ladder.climb_up(bob));
+            world.Step(45);
+            Assert.Same(locate(3, 3, 2), bob.loc);
+            Assert.True(Dm.truthy(Waiting.NoSleep(lamp.IsReachableBy(bob))));
+            Assert.True(log.Runtimes.Count == 0, string.Join("\n", log.Runtimes));
+        }
+    }
+
     [Fact]
     public void ASideClosedByAWindowIsNeitherClimbedFromNorLandedOn()
     {

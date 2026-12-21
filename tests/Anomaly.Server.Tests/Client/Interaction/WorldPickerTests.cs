@@ -589,9 +589,25 @@ public class WorldPickerTests
         Assert.True(WorldPicker.InReach(3, 3, 1, near));
         Assert.False(WorldPicker.InReach(3, 3, 1, far));
         Assert.False(WorldPicker.InReach(3, 3, 1, up));
-        Assert.True(WorldPicker.InReach(3, 3, 1, up, opensUp: true)); // DV425: under a hole the level above is in reach
-        Assert.False(WorldPicker.InReach(3, 3, 1, far with { Z = 2 }, opensUp: true));
+        Assert.True(WorldPicker.InReach(3, 3, 1, up, reachesUp: true)); // DV425: under a hole the level above is in reach
+        Assert.False(WorldPicker.InReach(3, 3, 1, far with { Z = 2 }, reachesUp: true));
         Assert.False(WorldPicker.InReach(3, 3, 1, PickHit.None));
+    }
+
+    [Fact]
+    public void TheReachGoesUpOnlyToAFloorNotIntoOpenSpace()
+    {
+        // A tall room: (3, 3, 1) has open space over it, so has (4, 4, 2) where a lamp hangs; (4, 3, 2) is the upper floor at the hole's edge.
+        var world = new PickFixture { Levels = 2 };
+        world.NoCeiling.Add((3, 3, 1));
+        world.Open.Add((3, 3, 2));
+        world.Open.Add((4, 4, 2));
+        var picker = new WorldPicker(world);
+        var edge = new PickHit(PickSurface.Floor, TargetKind.Entity, 9, 4, 3, 2, 1, 0, 0, 0, 1, 1);
+        var lamp = edge with { Y = 4 };
+        Assert.True(picker.ReachesUp(3, 3, 1, edge));
+        Assert.False(picker.ReachesUp(3, 3, 1, lamp));
+        Assert.False(picker.ReachesUp(2, 2, 1, edge)); // under a ceiling: no reach up at all
     }
 
     [Fact]

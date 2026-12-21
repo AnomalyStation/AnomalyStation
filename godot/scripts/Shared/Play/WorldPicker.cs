@@ -500,11 +500,15 @@ public sealed class WorldPicker : IWorldPicker
 
     /// <summary>
     /// The reach mirror of the crosshair (interaction.md 4.3): tg's <c>Adjacent</c> on tiles, without the border details: the target's tile is the
-    /// own tile or a neighbour on the same level, or (DV425, <paramref name="opensUp"/>: the own tile opens into the level above) on the level
-    /// above. It never stops a click; the server decides.
+    /// own tile or a neighbour on the same level, or (DV425, <paramref name="reachesUp"/>: <see cref="ReachesUp"/>) on the level above. It never
+    /// stops a click; the server decides.
     /// </summary>
-    public static bool InReach(int ownTileX, int ownTileY, int ownZ, in PickHit hit, bool opensUp = false)
-        => hit.IsHit && hit.Kind != TargetKind.Screen && (hit.Z == ownZ || opensUp && hit.Z == ownZ + 1) && Math.Abs(hit.X - ownTileX) <= 1 && Math.Abs(hit.Y - ownTileY) <= 1;
+    public static bool InReach(int ownTileX, int ownTileY, int ownZ, in PickHit hit, bool reachesUp = false)
+        => hit.IsHit && hit.Kind != TargetKind.Screen && (hit.Z == ownZ || reachesUp && hit.Z == ownZ + 1) && Math.Abs(hit.X - ownTileX) <= 1 && Math.Abs(hit.Y - ownTileY) <= 1;
+
+    /// <summary>DV425: whether the reach goes up from the own cell to <paramref name="hit"/>: the cell opens into the level above and the hit's cell
+    /// up there is not open space (a lamp hanging in a tall room's upper half needs the stepladder). A stepladder's top is not told apart here.</summary>
+    public bool ReachesUp(int x, int y, int z, in PickHit hit) => hit.Z == z + 1 && OpensUp(x, y, z) && !_world.OpenBelow(hit.X, hit.Y, hit.Z);
 
     /// <summary>DV425: whether the cell opens into the level above (no ceiling, a level there whose turf over it is open space): the reach goes up through it.</summary>
     public bool OpensUp(int x, int y, int z)
