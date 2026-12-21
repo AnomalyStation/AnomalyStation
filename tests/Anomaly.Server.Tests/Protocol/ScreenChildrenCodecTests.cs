@@ -47,7 +47,7 @@ public class ScreenChildrenCodecTests
         int n = Codec.EncodeOwnBlock(own, block);
         // flags (screen), depth, version 43's 0 actions done and flags, 0 added, 1 changed: id 40 (zigzag 80), appearance (1 << 1), a null screenLoc, group 0, look 4 (children),
         // 1 child: id 300 (varuint 0xAC 0x02), its appearance (3 << 2 | opaque 2 | private 1 = 15), 0 removed
-        Assert.Equal(new byte[] { 4, 0, 0, 0, 0, 1, 80, 2, 0, 0, 4, 1, 0xAC, 0x02, 15, 0 }, block.AsSpan(0, n).ToArray());
+        Assert.Equal(new byte[] { 4, 0, 0, 0, 0, 0, 1, 80, 2, 0, 0, 4, 1, 0xAC, 0x02, 15, 0 }, block.AsSpan(0, n).ToArray());
     }
 
     [Fact]

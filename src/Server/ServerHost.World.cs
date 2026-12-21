@@ -343,6 +343,27 @@ public sealed partial class ServerHost
     /// Version 95: the cooldown a melee blow with the active hand would set now, milliseconds: the held thing's <c>attack_speed</c> (an empty
     /// hand's <c>CLICK_CD_MELEE</c>) through the mob's modifiers and its status effects', as mob_living's changeNext_move takes it (click.dm:23).
     /// </summary>
+    /// <summary>
+    /// Version 122: the own mob's empty-handed clicks the client must not guess, read without side effects from what tg's procs check.
+    /// A pick-up: can_put_in_hand's hand index, put_in_hand_check's MOBILITY_PICKUP and its COMSIG_LIVING_TRY_PUT_IN_HAND, which any listener
+    /// may refuse (a xenomorph's itempicky claws, the reach mutation), and has_hand_for_held_index. A door: resolve_unarmed_attack reaches
+    /// attack_hand only for a carbon (a human's attack_hand, any other's attack_paw, which a door turns into attack_hand), never an alien's
+    /// (attack_alien pries) or another mob's.
+    /// </summary>
+    internal static OwnGuessLimits GuessLimitsOf(mob own)
+    {
+        if (own is not mob_living living)
+            return OwnGuessLimits.All;
+        var limits = OwnGuessLimits.None;
+        int hand = (int)living.active_hand_index;
+        if (hand < 1 || hand > living.held_items.len || ((int)living.mobility_flags & MOBILITY_PICKUP) == 0
+            || Dm.truthy(living._listen_lookup?[COMSIG_LIVING_TRY_PUT_IN_HAND]) || !Dm.truthy(living.has_hand_for_held_index(hand)))
+            limits |= OwnGuessLimits.NoPickup;
+        if (living is not mob_living_carbon || living is mob_living_carbon_alien)
+            limits |= OwnGuessLimits.NoDoorByHand;
+        return limits;
+    }
+
     internal static int MeleeCooldownMs(mob own)
     {
         if (own is not mob_living living)
@@ -371,6 +392,7 @@ public sealed partial class ServerHost
                 // version 89: click.dm ClickOn's first refusals, before the click reaches what was clicked
                 s.HandsBlocked = own != null && (Dm.truthy(INCAPACITATED_IGNORING(own, INCAPABLE_RESTRAINTS | INCAPABLE_STASIS)) || HAS_TRAIT(own, TRAIT_HANDS_BLOCKED));
                 s.MeleeCooldownMs = MeleeCooldownMs(own); // version 95
+                s.GuessLimits = GuessLimitsOf(own); // version 122
                 s.ToolPassesSpills = PuddleClicks.ToolPasses(own);
                 s.FullPileUnits = UrcTunables.PileFullUnits.Value;
                 List<string> now = (own as mob_living)?.get_access() is DmList list

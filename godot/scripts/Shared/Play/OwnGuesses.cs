@@ -450,7 +450,9 @@ public sealed class OwnGuesses
             // door.dm attack_hand -> try_to_activate_door with an empty hand
             List<ScreenEntry> hands = Hands(out int active, out _);
             (int x, int y, _) = _ownTile();
-            if (active >= 0 && !ItemIn(hands[active], out _) && Opens(target.State.Door, x, y, target.State.X, target.State.Y))
+            // version 122: a mob whose click does not reach the door's attack_hand (a xenomorph prying it) is not guessed opening it
+            if (active >= 0 && !ItemIn(hands[active], out _) && (_replica.Own.GuessLimits & OwnGuessLimits.NoDoorByHand) == 0
+                && Opens(target.State.Door, x, y, target.State.X, target.State.Y))
                 OpenDoor(guess, target, action.FrameSeq);
             return;
         }
@@ -459,11 +461,14 @@ public sealed class OwnGuesses
             PickUp(guess, target);
     }
 
+    // Version 122: the server says whether the active hand takes items at all (a xenomorph's claws, a missing hand refuse them).
+    private bool HandTakesItems() => (_replica.Own.GuessLimits & OwnGuessLimits.NoPickup) == 0;
+
     // item attack_hand -> attempt_pickup: from the world into the empty active hand.
     private void PickUp(Guess guess, ReplicaEntity item)
     {
         List<ScreenEntry> hands = Hands(out int active, out _);
-        if (active < 0 || ItemIn(hands[active], out _) || item.State.Appearance.IsNone)
+        if (active < 0 || ItemIn(hands[active], out _) || item.State.Appearance.IsNone || !HandTakesItems())
             return;
         _replica.GuessHidden(item.Id);
         guess.Hidden = item.Id;
@@ -473,7 +478,7 @@ public sealed class OwnGuesses
     // item attack_hand on an item the mob wears or holds in another hand: temporarilyRemoveItemFromInventory, put_in_active_hand.
     private void TakeToHand(Guess guess, in ScreenEntry box, in ScreenChild item, in ScreenEntry activeHand)
     {
-        if (box.Id == activeHand.Id || ItemIn(activeHand, out _) || item.HasStorage) // a storage's attack_hand opens it (storage.dm on_attack_hand)
+        if (box.Id == activeHand.Id || ItemIn(activeHand, out _) || item.HasStorage || !HandTakesItems()) // a storage's attack_hand opens it (storage.dm on_attack_hand)
             return;
         GuessEntry(guess, Emptied(box, item));
         GuessEntry(guess, Holding(activeHand, item));

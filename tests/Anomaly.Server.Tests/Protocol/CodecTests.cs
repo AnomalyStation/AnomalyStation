@@ -400,7 +400,7 @@ public class CodecTests
         Assert.Equal(ProtocolError.BadValue, error);
         // Same bytes with type 0 decode.
         byte[] ok = Msg.Raw(MessageId.Snapshot, r => r.VarUInt(1).VarUInt(0).VarUInt(0).VarUInt(1).String("/mob").VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(1)
-            .VarInt(1).VarUInt(0).VarUInt(1).VarUInt(1).VarUInt(1).Byte(2).String("").Single(0f).VarUInt(0).Byte(0).VarUInt(0).Byte(0).Byte(0).VarUInt(0).Byte(0));
+            .VarInt(1).VarUInt(0).VarUInt(1).VarUInt(1).VarUInt(1).Byte(2).String("").Single(0f).VarUInt(0).Byte(0).VarUInt(0).Byte(0).Byte(0).VarUInt(0).Byte(0).Byte(0));
         Assert.True(Codec.TryDecode(ok, out Snapshot decoded, out error), error.ToString());
         Assert.Equal(Msg.State(1, lastMove: 1), decoded.Entities[0]);
         // An entity cannot have moved after the Snapshot's own tick, and its appearance must be in the Snapshot's table.
@@ -527,7 +527,7 @@ public class CodecTests
             0, // version 44: no ceilings
             0, // version 47: no sun
             0, // version 96: no turf lights
-            0, 0, 0, 0, // the private block: empty (flags, input buffer depth, version 43's actions done and flags)
+            0, 0, 0, 0, 0, // the private block: empty (flags, input buffer depth, version 43's actions done and flags, version 122's guess limits)
         };
         Assert.Equal(expected, Codec.Encode(d));
         Assert.True(Codec.TryDecode(expected, out Delta decoded, out ProtocolError error), error.ToString());
@@ -567,7 +567,7 @@ public class CodecTests
             0, // version 44: no ceilings
             0, // version 47: no sun
             0, // version 96: no turf lights
-            0, 0, 0, 0, // the private block: empty
+            0, 0, 0, 0, 0, // the private block: empty
         };
         Assert.Equal(expected, Codec.Encode(d));
         Assert.True(Codec.TryDecode(expected, out Delta decoded, out ProtocolError error), error.ToString());
@@ -633,7 +633,7 @@ public class CodecTests
         {
             r.VarUInt(1).VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0).Byte(0).VarUInt(0);
             changed(r);
-            r.VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0).Byte(0).Byte(0).VarUInt(0).Byte(0); // despawned, ceilings, sun (version 47), turf lights (version 96), the private block
+            r.VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0).Byte(0).Byte(0).VarUInt(0).Byte(0).Byte(0); // despawned, ceilings, sun (version 47), turf lights (version 96), the private block
         });
         const ulong MaskX = 1 << 2, MaskGlide = 1 << 10;
 

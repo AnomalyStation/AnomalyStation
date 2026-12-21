@@ -1069,6 +1069,7 @@ public sealed partial class ServerHost
             ActionsDone = s.ActionsReceived - (uint)s.PendingActions.Count,
             Access = s.Access,
             HandsBlocked = s.HandsBlocked,
+            GuessLimits = s.GuessLimits,
             ToolPassesSpills = s.ToolPassesSpills,
             FullPileUnits = s.FullPileUnits,
             MeleeCooldownMs = s.MeleeCooldownMs,

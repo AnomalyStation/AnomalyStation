@@ -46,7 +46,7 @@ public class ScreenChildFlickCodecTests
         int n = Codec.EncodeOwnBlock(own, block);
         // as ScreenChildrenCodecTests' children alone, with the look 4 | 64 and, after the child's appearance (15), its flick (4 << 1 | private 1 = 9)
         // and the tick it started in (200: varuint 0xC8 0x01)
-        Assert.Equal(new byte[] { 4, 0, 0, 0, 0, 1, 80, 2, 0, 0, 68, 1, 0xAC, 0x02, 15, 9, 0xC8, 0x01, 0 }, block.AsSpan(0, n).ToArray());
+        Assert.Equal(new byte[] { 4, 0, 0, 0, 0, 0, 1, 80, 2, 0, 0, 68, 1, 0xAC, 0x02, 15, 9, 0xC8, 0x01, 0 }, block.AsSpan(0, n).ToArray());
     }
 
     [Fact]

@@ -35,7 +35,7 @@ public class ProtocolV51Tests
         Assert.True(ProtocolVersion.Current >= 51);
         var buffer = new byte[64];
         // flags 0, depth 0, 0 settled, v43 flags 2 (the eye), eye 5
-        Assert.Equal(new byte[] { 0, 0, 0, 2, 5 }, buffer.AsSpan(0, Codec.EncodeOwnBlock(new OwnBlock { Eye = 5 }, buffer)).ToArray());
+        Assert.Equal(new byte[] { 0, 0, 0, 2, 5, 0 }, buffer.AsSpan(0, Codec.EncodeOwnBlock(new OwnBlock { Eye = 5 }, buffer)).ToArray());
         Assert.Equal(Codec.EmptyOwnBlockBytes, Codec.EncodeOwnBlock(new OwnBlock(), buffer));
         foreach (long? eye in new long?[] { null, 0, 300, 1L << 40 })
         {

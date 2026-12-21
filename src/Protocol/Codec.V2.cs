@@ -12,8 +12,8 @@ namespace Anomaly.Protocol;
 
 public static partial class Codec
 {
-    /// <summary>The bytes of a private block that holds nothing (no motion, no tables, no screen entries): flags, the input buffer depth, and (version 43) no actions done and no access.</summary>
-    public const int EmptyOwnBlockBytes = 4;
+    /// <summary>The bytes of a private block that holds nothing (no motion, no tables, no screen entries): flags, the input buffer depth, and (version 43) no actions done and no access, and (version 122) no guess limits.</summary>
+    public const int EmptyOwnBlockBytes = 5;
 
     /// <summary>The largest per-connection Delta header of version 2 (tick, lastInputSeq, own entity) before the shared body. The version-1 <c>EncodeDelta</c> (no private block) appends an empty one, so it counts here too.</summary>
     public const int MaxDeltaHeaderBytesV2 = MaxDeltaHeaderBytes;

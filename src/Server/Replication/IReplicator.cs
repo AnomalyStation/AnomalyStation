@@ -58,6 +58,9 @@ public readonly record struct PrivateInputs(int Session, long ClientId, long Own
     /// <summary>Version 89: tg's ClickOn refuses the own mob's clicks now (<see cref="OwnBlock.HandsBlocked"/>).</summary>
     public bool HandsBlocked { get; init; }
 
+    /// <summary>Version 122: the own mob's clicks the client must not guess (<see cref="OwnBlock.GuessLimits"/>).</summary>
+    public OwnGuessLimits GuessLimits { get; init; }
+
     internal bool ToolPassesSpills { get; init; }
     internal float FullPileUnits { get; init; }
 

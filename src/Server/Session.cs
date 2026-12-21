@@ -352,6 +352,9 @@ public sealed class Session
     // Version 89: tg's ClickOn refuses the own mob's clicks (incapacitated or TRAIT_HANDS_BLOCKED), read with the access.
     internal bool HandsBlocked;
 
+    // Version 122: the own mob's clicks the client must not guess (OwnBlock.GuessLimits), read with the access.
+    internal OwnGuessLimits GuessLimits;
+
     // Version 95: the own mob's melee click cooldown in milliseconds (ServerHost.MeleeCooldownMs), read with the access.
     internal int MeleeCooldownMs = OwnBlock.DefaultMeleeCooldownMs;
     internal bool ToolPassesSpills;

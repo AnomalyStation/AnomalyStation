@@ -284,7 +284,9 @@ public static class ProtocolVersion
     /// transport packs a large server-to-client message (Brotli; a join's MapGrid and Snapshot).
     /// Version 121 (docs/ai/specs/protocol.md section 125): the own motion state carries a stumble in progress (DV1710: a drug's random step as a
     /// push to one side), which the client predicts.
-    public const ushort Current = 121;
+    /// Version 122 (docs/ai/specs/protocol.md section 126; MessagesV122.cs): the private block ends with the own mob's guess limits, the
+    /// clicks the client must not guess (a pick-up the hand refuses, a door the mob does not open by hand).
+    public const ushort Current = 122;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

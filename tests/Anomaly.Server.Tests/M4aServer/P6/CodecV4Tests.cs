@@ -342,7 +342,7 @@ public class CodecV4Tests
         int n = Codec.EncodeOwnBlock(changed, block);
         // flags (screen), depth, version 43's actions done and flags, 0 added, 1 changed: id 40 (zigzag 80), appearance (1 << 1), a null
         // screenLoc, group 6, no flick or animation (version 11), 0 removed
-        Assert.Equal(new byte[] { 4, 0, 0, 0, 0, 1, 80, 2, 0, 6, 0, 0 }, block.AsSpan(0, n).ToArray());
+        Assert.Equal(new byte[] { 4, 0, 0, 0, 0, 0, 1, 80, 2, 0, 6, 0, 0 }, block.AsSpan(0, n).ToArray());
     }
 
     [Fact]
@@ -351,10 +351,10 @@ public class CodecV4Tests
         var own = new OwnBlock();
         own.ScreenAdded.Add(new ScreenEntry(1, TableRef.Public(1), null) { Group = HudGroup.Last + 1 });
         Assert.Throws<ProtocolException>(() => Codec.EncodeOwnBlock(own, new byte[64]));
-        // Crafted: the same entry with group 7: flags (screen), depth, version 43's actions done and flags (protocol 51 gave bit 1 a
+        // Crafted: the same entry with group 7: flags (screen), depth, version 43's actions done and flags, version 122's guess limits (protocol 51 gave bit 1 a
         // meaning, so the old bytes, which put a 2 there, no longer reached the group), 1 added (id 1, appearance 1, no screenLoc, group 7,
         // no look), 0 changed, 0 removed.
-        byte[] bytes = { 4, 0, 0, 0, 1, 2, 2, 0, 7, 0, 0, 0 };
+        byte[] bytes = { 4, 0, 0, 0, 0, 1, 2, 2, 0, 7, 0, 0, 0 };
         var snapshot = new Delta { Tick = 1 };
         byte[] delta = Msg.Raw(MessageId.Delta, r => r.VarUInt(1).VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0).Byte(0).VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0).Bytes(bytes));
         Assert.False(Codec.TryDecode(delta, out Delta _, out ProtocolError error));
@@ -376,7 +376,7 @@ public class CodecV4Tests
         // flags (images, bit 3), depth 0, version 43's actions done and flags (0, 0), 2 added: id 1 (zigzag 2), private ref 1 (3), attached 4000, version 27's holder 4000 and its
         // name "tank" (length + 1 = 5); id +2 (4), public ref 1 (2), 0, holder 0, no name (0); 1 changed: id 2 (4), private ref 2 (5),
         // long.MaxValue, holder 0, no name; 2 removed: 9 (18) and +1 (2). Version 30 ends each image with its turf's x, y and z (0, 0, 0 for none); version 35 adds the override flag (0).
-        byte[] expectedStart = { 8, 0, 0, 0, 2, 2, 3, 0xA0, 0x1F, 0xA0, 0x1F, 5, (byte)'t', (byte)'a', (byte)'n', (byte)'k', 0, 0, 0, 0, 4, 2, 0, 0, 0, 0, 0, 0, 0,
+        byte[] expectedStart = { 8, 0, 0, 0, 0, 2, 2, 3, 0xA0, 0x1F, 0xA0, 0x1F, 5, (byte)'t', (byte)'a', (byte)'n', (byte)'k', 0, 0, 0, 0, 4, 2, 0, 0, 0, 0, 0, 0, 0,
             1, 4, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x7F, 0, 0, 0, 0, 0, 0, 2, 18, 2 };
         Assert.Equal(expectedStart, buffer.AsSpan(0, n).ToArray());
 
@@ -421,9 +421,9 @@ public class CodecV4Tests
         // Crafted: flagged and empty, an id of 0 (zigzag 0), one more than the cap of removed ids.
         foreach (byte[] bad in new[]
                  {
-                     new byte[] { 8, 0, 0, 0, 0 },
-                     new byte[] { 8, 0, 1, 0, 2, 0, 0, 0 },
-                     new byte[] { 8, 0, 1, 2, 0, 0, 0, 0, 0 },
+                     new byte[] { 8, 0, 0, 0, 0, 0 },
+                     new byte[] { 8, 0, 1, 0, 0, 2, 0, 0, 0 },
+                     new byte[] { 8, 0, 1, 2, 0, 0, 0, 0, 0, 0 },
                  })
         {
             byte[] delta = Msg.Raw(MessageId.Delta, r => r.VarUInt(1).VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0).Byte(0).VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0).Bytes(bad));
@@ -431,7 +431,7 @@ public class CodecV4Tests
             Assert.NotEqual(ProtocolError.None, error);
         }
 
-        var many = new List<byte> { 8, 0, 0, 0, 0x81, 0x04 }; // 513 removed ids: a count of one over the cap
+        var many = new List<byte> { 8, 0, 0, 0, 0, 0x81, 0x04 }; // 513 removed ids: a count of one over the cap
         for (int i = 0; i < Limits.MaxPrivateImages + 1; i++) many.Add(2);
         byte[] tooMany = Msg.Raw(MessageId.Delta, r => r.VarUInt(1).VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0).Byte(0).VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0).Bytes(many.ToArray()));
         Assert.False(Codec.TryDecode(tooMany, out Delta _, out ProtocolError e2));
@@ -472,14 +472,14 @@ public class CodecV4Tests
         // A change of only the flags: the wire mask has bit 12 (Pos, Yaw, X, Y, Z, Dir, LastMoveTick, Appearance, Posture, Name, GlideSize, Light, Flags).
         byte[] bytes = Codec.Encode(Msg.Delta(1, changed: new[] { new EntityChange { Id = 4, Mask = NetField.Flags, Flags = EntityFlags.Thrown } }));
         // id 5, tick 1, seq 0, own 0, first type 0, 0 types, parts 0, 0 spawned, 1 changed: id 4 (zigzag 8), mask 4096 (0x80 0x20), flags 1; 0 despawned; the empty private block
-        Assert.Equal(new byte[] { 5, 1, 0, 0, 0, 0, 0, 0, 1, 8, 0x80, 0x20, 1, 0, 0, 0, 0, 0, 0, 0, 0 }, bytes);
+        Assert.Equal(new byte[] { 5, 1, 0, 0, 0, 0, 0, 0, 1, 8, 0x80, 0x20, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, bytes);
     }
 
     [Fact]
     public void ThePushableBitIsDecoded()
     {
         // version 56: bit 3 (Pushable) was the byte's one undefined bit, refused before
-        byte[] craftedChange = Msg.Raw(MessageId.Delta, r => r.VarUInt(1).VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0).Byte(0).VarUInt(0).VarUInt(1).VarInt(4).VarUInt(4096).Byte(8).VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0).Byte(0).Byte(0).VarUInt(0).Byte(0));
+        byte[] craftedChange = Msg.Raw(MessageId.Delta, r => r.VarUInt(1).VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0).Byte(0).VarUInt(0).VarUInt(1).VarInt(4).VarUInt(4096).Byte(8).VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0).Byte(0).Byte(0).VarUInt(0).Byte(0).Byte(0));
         Assert.True(Codec.TryDecode(craftedChange, out Delta delta, out ProtocolError error), error.ToString());
         Assert.Equal(EntityFlags.Pushable, delta.Changed[0].Flags);
         Assert.Equal(craftedChange, Codec.Encode(delta));

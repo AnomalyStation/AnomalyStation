@@ -15,7 +15,7 @@ public class ProtocolV89HandsTests
         Assert.True(back.Own.HandsBlocked);
         var buffer = new byte[64];
         // flags 0, depth 0, nothing settled, the version 43 flags byte with bit 6
-        Assert.Equal(new byte[] { 0, 0, 0, 64 }, buffer.AsSpan(0, Codec.EncodeOwnBlock(new OwnBlock { HandsBlocked = true }, buffer)).ToArray());
+        Assert.Equal(new byte[] { 0, 0, 0, 64, 0 }, buffer.AsSpan(0, Codec.EncodeOwnBlock(new OwnBlock { HandsBlocked = true }, buffer)).ToArray());
         Assert.True(ProtocolVersion.Current >= 89); // the flag came in with 89 and stays
     }
 }

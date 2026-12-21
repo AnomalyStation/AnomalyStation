@@ -31,7 +31,7 @@ public class ProtocolV31Tests
         var buffer = new byte[256];
         int n = Codec.EncodeOwnBlock(d.Own, buffer);
         // flags (vision, bit 7), depth 0, version 43's 0 actions done and flags, sight 16, then 4.5, 5, 15 and 5 as little endian singles
-        byte[] expected = { 128, 0, 0, 0, 16, 0, 0, 0x90, 0x40, 0, 0, 0xA0, 0x40, 0, 0, 0x70, 0x41, 0, 0, 0xA0, 0x40 };
+        byte[] expected = { 128, 0, 0, 0, 0, 16, 0, 0, 0x90, 0x40, 0, 0, 0xA0, 0x40, 0, 0, 0x70, 0x41, 0, 0, 0xA0, 0x40 };
         Assert.Equal(expected, buffer.AsSpan(0, n).ToArray());
     }
 

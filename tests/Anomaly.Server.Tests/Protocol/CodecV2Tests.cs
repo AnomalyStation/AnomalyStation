@@ -227,9 +227,9 @@ public class CodecV2Tests
         s.Appearances.Add(new AppearanceEntry());
         byte[] bytes = Codec.Encode(s);
         // id, tick 5, seq 0, own 0, 0 types, 0 resources, 0 strings, 1 appearance (presence 0), 0 entities, the empty private block
-        Assert.Equal(new byte[] { 4, 5, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0 }, bytes);
+        Assert.Equal(new byte[] { 4, 5, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0 }, bytes);
         s.Appearances[0] = new AppearanceEntry { Alpha = 254 };
-        Assert.Equal(new byte[] { 4, 5, 0, 0, 0, 0, 0, 1, 0x20, 254, 0, 0, 0, 0, 0 }, Codec.Encode(s));
+        Assert.Equal(new byte[] { 4, 5, 0, 0, 0, 0, 0, 1, 0x20, 254, 0, 0, 0, 0, 0, 0 }, Codec.Encode(s));
     }
 
     [Fact]
@@ -268,7 +268,7 @@ public class CodecV2Tests
         {
             r.VarUInt(5).VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(1).String("a").VarUInt(1).String("b").VarUInt((ulong)count);
             entries(r);
-            r.VarUInt(0).Byte(0).Byte(0).VarUInt(0).Byte(0);
+            r.VarUInt(0).Byte(0).Byte(0).VarUInt(0).Byte(0).Byte(0);
         });
 
         Assert.True(Codec.TryDecode(Craft(r => r.VarUInt(1).VarUInt(2)), out Snapshot _, out ProtocolError error), error.ToString());
@@ -401,14 +401,14 @@ public class CodecV2Tests
     }
 
     [Fact]
-    public void TheEmptyPrivateBlockIsFourBytesAndAMotionBlockIsSmall()
+    public void TheEmptyPrivateBlockIsFiveBytesAndAMotionBlockIsSmall()
     {
         var empty = new OwnBlock();
         var buffer = new byte[64];
         Assert.Equal(Codec.EmptyOwnBlockBytes, Codec.EncodeOwnBlock(empty, buffer));
         var motion = new OwnBlock { HasMotion = true, Motion = MotionState.AtTile(10, 10, 1), Params = MotionParams.DefaultRun, InputBufferDepth = 1 };
         int length = Codec.EncodeOwnBlock(motion, buffer);
-        Assert.InRange(length, 20, 49); // version 121's stumble byte (DV1710); version 120's parameters flag byte; about 16 bytes of state and 8 of parameters (scope 2d), the velocity and the feel's 10 (DV263), the flaps byte (DV360), the handhold halt byte (version 89)
+        Assert.InRange(length, 20, 50); // version 122's guess limits byte; version 121's stumble byte (DV1710); version 120's parameters flag byte; about 16 bytes of state and 8 of parameters (scope 2d), the velocity and the feel's 10 (DV263), the flaps byte (DV360), the handhold halt byte (version 89)
         Delta withMotion = Msg.Delta(1);
         withMotion.Own = motion;
         Assert.True(Codec.TryDecode(Codec.Encode(withMotion), out Delta d, out _));
@@ -479,7 +479,7 @@ public class CodecV2Tests
 
         // The decoder: undefined flag bits, a flagged part that is empty, an invalid motion.
         byte[] Own(Action<Msg.RawWriter> r) => Msg.Raw(MessageId.Delta, w => { w.VarUInt(1).VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0).Byte(0).VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(0); r(w); }); // ... ceilings, sun, turf lights (version 96)
-        Assert.True(Codec.TryDecode(Own(r => r.Byte(0).Byte(0).VarUInt(0).Byte(0)), out Delta _, out ProtocolError error), error.ToString());
+        Assert.True(Codec.TryDecode(Own(r => r.Byte(0).Byte(0).VarUInt(0).Byte(0).Byte(0)), out Delta _, out ProtocolError error), error.ToString());
         foreach (byte[] bad in new[]
                  {
                      Own(r => r.Byte(8).Byte(0)),
@@ -659,7 +659,7 @@ public class CodecV2Tests
             r.VarUInt(5).VarUInt(0).VarUInt(0).VarUInt(1).String("/mob").VarUInt(0).VarUInt(0).VarUInt(1).Byte(0);
             r.VarUInt(1).VarInt(1).VarUInt(0).VarUInt(1).VarUInt(1).VarUInt(1).Byte(2).String("").Single(0f);
             tail(r);
-            r.Byte(0).Byte(0).VarUInt(0).Byte(0);
+            r.Byte(0).Byte(0).VarUInt(0).Byte(0).Byte(0);
         });
 
         Assert.True(Codec.TryDecode(Entity(r => r.VarUInt(5).Byte(0).VarUInt(1)), out Snapshot _, out ProtocolError error), error.ToString());
@@ -688,7 +688,7 @@ public class CodecV2Tests
     public void ADeltaCarriesNewTableEntriesOnlyWhenThereAreAnd()
     {
         Delta d = Msg.Delta(10);
-        Assert.Equal(new byte[] { 5, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, Codec.Encode(d));
+        Assert.Equal(new byte[] { 5, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, Codec.Encode(d));
         d.FirstNewResource = 40;
         d.NewResources.Add("icons/x.dmi");
         d.FirstNewAppearance = 7;
@@ -744,7 +744,7 @@ public class CodecV2Tests
             r.VarUInt(0); // version 44: no ceiling cells
             r.VarUInt(0); // version 47: no sun
             r.VarUInt(0); // version 96: no turf lights
-            r.Byte(0).Byte(0).VarUInt(0).Byte(0);
+            r.Byte(0).Byte(0).VarUInt(0).Byte(0).Byte(0);
         });
 
         Assert.True(Codec.TryDecode(Cells(r => r.VarUInt(1).VarUInt(2).VarUInt(2).VarUInt(1).Byte(1), 8), out Delta _, out error), error.ToString());

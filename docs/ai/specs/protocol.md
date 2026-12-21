@@ -4020,3 +4020,26 @@ The stumble is part of `MotionState`, so the own block's motion carries it after
 replays the rest of the push from each server state as it replays a slide, and tilts its view toward the push.
 
 Tests: `Motion/LurchTests`, `Protocol/ProtocolV121LurchTests`, `Integration/StumbleGameplayTests`.
+
+## 126. Version 122 (the clicks the client must not guess)
+
+The client guesses an empty-handed click's outcome before the server answers (DV179): an item clicked goes into the active hand, a door
+clicked starts opening. For some mobs the server's answer is different every time: a xenomorph's claws refuse most items (tg's `itempicky`
+component sends a refusal on `COMSIG_LIVING_TRY_PUT_IN_HAND`), a handless mob has no hand to put it in, and a xenomorph's click on a closed
+door pries it with a five-second `do_after` (`attack_alien`). The client drew the item in the hand or the door opening for a few frames,
+then the server's state took it back.
+
+The private block now ends, after version 78's parts, with a byte of guess limits (`OwnGuessLimits`, MessagesV122.cs; undefined bits are
+refused):
+
+- bit 0 (1), `NoPickup`: a click does not put an item in the active hand: no hand at that index, no `MOBILITY_PICKUP`, no usable hand
+  (`has_hand_for_held_index`), or anything listening to `COMSIG_LIVING_TRY_PUT_IN_HAND`, which may refuse any item (itempicky, the reach
+  mutation). The client guesses no pick-up from the world and no item taken from a slot into the hand.
+- bit 1 (2), `NoDoorByHand`: a click on a door does not reach its `attack_hand`: tg's `resolve_unarmed_attack` reaches `attack_hand` for a
+  carbon (a human's directly, another's through `attack_paw`, which a door turns into `attack_hand`) but not for an alien or any other
+  mob. The client guesses no door opened by a click; a bump is guessed as before.
+
+The server reads them with the access, once a tick, without calling anything with side effects (`ServerHost.GuessLimitsOf`).
+The empty private block is 5 bytes (`Codec.EmptyOwnBlockBytes`).
+
+Tests: `Protocol/ProtocolV122GuessLimitsTests`, `Integration/OwnGuessLimitsGameplayTests`.

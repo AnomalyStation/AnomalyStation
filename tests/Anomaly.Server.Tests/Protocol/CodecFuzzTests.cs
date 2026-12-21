@@ -939,7 +939,7 @@ public class CodecFuzzTests
     public void ANaNGlideInAnEntityRecordIsRefusedAsBadValue()
     {
         byte[] good = Msg.Raw(MessageId.Snapshot, r => r.VarUInt(1).VarUInt(0).VarUInt(0).VarUInt(1).String("/mob").VarUInt(0).VarUInt(0).VarUInt(0).VarUInt(1)
-            .VarInt(1).VarUInt(0).VarUInt(1).VarUInt(1).VarUInt(1).Byte(2).String("").Single(1.5f).VarUInt(0).Byte(0).VarUInt(0).Byte(0).Byte(0).VarUInt(0).Byte(0));
+            .VarInt(1).VarUInt(0).VarUInt(1).VarUInt(1).VarUInt(1).Byte(2).String("").Single(1.5f).VarUInt(0).Byte(0).VarUInt(0).Byte(0).Byte(0).VarUInt(0).Byte(0).Byte(0));
         Assert.True(Codec.TryDecode(good, out Snapshot _, out _));
         foreach (float bad in new[] { float.NaN, float.PositiveInfinity, float.NegativeInfinity })
         {

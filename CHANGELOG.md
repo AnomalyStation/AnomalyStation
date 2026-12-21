@@ -16,6 +16,8 @@ client's top-right corner, in its window title and in the first line of the serv
 - A door with an unrestricted latch no longer starts opening and snaps shut while the latch is still being worked.
 - Console and window buttons respond faster on a jittery connection: a press no longer waits behind buffered movement.
 - Clicking a bag with C4 puts the charge in the bag; plant it on the bag in combat mode.
+- Xenomorphs and others who can't hold an item now just get a message; the item no longer flashes into their hand for a moment.
+- A xenomorph prying a door no longer sees it start opening at each click before the prying is done.
 - The DNA console's sequencer shows its gene pairs joined by their bonds again, and its sequence pictures sit two to a row.
 - A person who has lost both arms can no longer pull things: the pull ends when the last hand goes, and a hand back lets them pull again.
 - Linen bins and food processors stand on a table's top instead of clipping through it; the processor is slightly shorter to fit the ceiling.

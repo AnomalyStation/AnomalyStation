@@ -25,6 +25,9 @@ public readonly record struct OwnState(long Tick, uint AckedSeq, bool HasMotion,
     /// <summary>Version 89: tg's ClickOn refuses the own mob's clicks now (<see cref="OwnBlock.HandsBlocked"/>).</summary>
     public bool HandsBlocked { get; init; }
 
+    /// <summary>Version 122: the own mob's clicks the client must not guess (<see cref="OwnBlock.GuessLimits"/>).</summary>
+    public OwnGuessLimits GuessLimits { get; init; }
+
     /// <summary>Version 95: the own mob's melee click cooldown, milliseconds (<see cref="OwnBlock.MeleeCooldownMs"/>).</summary>
     public int MeleeCooldownMs { get; init; } = OwnBlock.DefaultMeleeCooldownMs;
 }
@@ -473,7 +476,7 @@ public sealed partial class ReplicaWorld
         ApplyOwnV78(block, isSnapshot); // version 78
         if (block.HasMotion && !block.ParamsOmitted)
             _ownParams = block.Params; // version 120: a block without parameters means the last ones sent
-        _own = new OwnState(tick, ackedSeq, block.HasMotion, block.Motion, block.HasMotion ? _ownParams : default, block.InputBufferDepth) { ActionsDone = block.ActionsDone, HandsBlocked = block.HandsBlocked, MeleeCooldownMs = block.MeleeCooldownMs };
+        _own = new OwnState(tick, ackedSeq, block.HasMotion, block.Motion, block.HasMotion ? _ownParams : default, block.InputBufferDepth) { ActionsDone = block.ActionsDone, HandsBlocked = block.HandsBlocked, GuessLimits = block.GuessLimits, MeleeCooldownMs = block.MeleeCooldownMs };
         _ownPending = true;
     }
 

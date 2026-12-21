@@ -12,7 +12,7 @@ public class ProtocolV43Tests
     private static readonly DoorState Engineering = new(DoorFlags.Openable, 8, new[] { "engineering" }, new[] { "maint_tunnels", "atmospherics" });
 
     [Fact]
-    public void TheOwnBlocksActionsAndAccessRoundTripAndAnEmptyBlockIsFourBytes()
+    public void TheOwnBlocksActionsAndAccessRoundTripAndAnEmptyBlockIsFiveBytes()
     {
         Delta d = Msg.Delta(9);
         d.Own.ActionsDone = 300;
@@ -21,7 +21,7 @@ public class ProtocolV43Tests
         Msg.AssertEqual(d.Own, back.Own);
         var buffer = new byte[64];
         // flags 0, depth 0, 300 settled (varuint 0xAC 0x02), no access
-        Assert.Equal(new byte[] { 0, 0, 0xAC, 0x02, 0 }, buffer.AsSpan(0, Codec.EncodeOwnBlock(new OwnBlock { ActionsDone = 300 }, buffer)).ToArray());
+        Assert.Equal(new byte[] { 0, 0, 0xAC, 0x02, 0, 0 }, buffer.AsSpan(0, Codec.EncodeOwnBlock(new OwnBlock { ActionsDone = 300 }, buffer)).ToArray());
         Assert.Equal(Codec.EmptyOwnBlockBytes, Codec.EncodeOwnBlock(new OwnBlock(), buffer));
         // an empty list is a change to no access, distinct from no change
         d.Own.Access = new List<string>();

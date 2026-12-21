@@ -15,9 +15,9 @@ public class ProtocolV95CooldownTests
         Assert.Equal(200, back.Own.MeleeCooldownMs);
         var buffer = new byte[64];
         // flags 0, depth 0, nothing settled, the version 43 flags byte with bit 7, then 300 as a varuint
-        Assert.Equal(new byte[] { 0, 0, 0, 128, 0xAC, 0x02 }, buffer.AsSpan(0, Codec.EncodeOwnBlock(new OwnBlock { MeleeCooldownMs = 300 }, buffer)).ToArray());
+        Assert.Equal(new byte[] { 0, 0, 0, 128, 0xAC, 0x02, 0 }, buffer.AsSpan(0, Codec.EncodeOwnBlock(new OwnBlock { MeleeCooldownMs = 300 }, buffer)).ToArray());
         // tg's CLICK_CD_MELEE costs nothing on the wire
-        Assert.Equal(new byte[] { 0, 0, 0, 0 }, buffer.AsSpan(0, Codec.EncodeOwnBlock(new OwnBlock(), buffer)).ToArray());
+        Assert.Equal(new byte[] { 0, 0, 0, 0, 0 }, buffer.AsSpan(0, Codec.EncodeOwnBlock(new OwnBlock(), buffer)).ToArray());
         Assert.True(Codec.TryDecode(Codec.Encode(Msg.Delta(9)), out back, out error), error.ToString());
         Assert.Equal(OwnBlock.DefaultMeleeCooldownMs, back.Own.MeleeCooldownMs);
     }
