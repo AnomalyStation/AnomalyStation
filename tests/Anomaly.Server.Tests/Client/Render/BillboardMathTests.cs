@@ -271,6 +271,14 @@ public class BillboardMathTests
         Assert.False(SpriteRect.Of(96, 96, 0, 0).IsCentredBigIcon(0, 0)); // a big icon drawn from its corner
         Assert.False(SpriteRect.Of(32, 32, 0, 0).IsCentredBigIcon(0, 0)); // a tile-sized icon
         Assert.False(SpriteRect.Of(32, 32, 0, 0).IsCentredBigIcon(4, -6)); // a small one with a ground offset
+        Assert.False(SpriteRect.Of(32, 32, 0, 0).IsCentredBigIcon(0, -6)); // a tile-sized one is never centred
+    }
+
+    [Fact]
+    public void NarSieIsACentredBigIcon()
+    {
+        SpriteRect narsie = SpriteRect.Of(504, 532, 0, 0);
+        Assert.True(narsie.IsCentredBigIcon(-236, -256));
     }
 
     [Fact]

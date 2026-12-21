@@ -1311,3 +1311,134 @@ public partial class atom_movable_screen_alert_lowcell_plasma : atom_movable_scr
         return dot;
     }
 }
+
+// tg: code/_onclick/hud/screen_objects/alert.dm:646 (the blood cult's blood sense: the arrow to the blood target, a construct's master or Nar'Sie)
+public partial class atom_movable_screen_alert_bloodsense : atom_movable_screen_alert
+{
+    // tg: code/_onclick/hud/screen_objects/alert.dm:654
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        TgState.Current.atom_movable_screen_alert_bloodsense__narnar = Dm.image(Dm.resource("icons/hud/screen_alert.dmi"), icon_state: "mini_nar");
+        START_PROCESSING(SSprocessing, this);
+        return dot;
+    }
+
+    // tg: code/_onclick/hud/screen_objects/alert.dm:659
+    public override object Destroy(float? force = null)
+    {
+        construct_owner = null;
+        STOP_PROCESSING(SSprocessing, this);
+        return base.Destroy(force);
+    }
+
+    // tg: code/_onclick/hud/screen_objects/alert.dm:664
+    public override object process(object seconds_per_tick = null, params object[] __extra)
+    {
+        atom blood_target = null;
+
+        if (owner.mind == null)
+            return null;
+
+        construct_owner = isconstruct(owner) ? owner as mob_living_basic_construct : null;
+
+        // construct track
+        if (construct_owner != null && Dm.truthy(construct_owner.seeking) && construct_owner.construct_master != null)
+        {
+            blood_target = construct_owner.construct_master as atom;
+            desc = Dm.text("Your blood sense is leading you to []", construct_owner.construct_master);
+        }
+
+        // cult track
+        var antag = owner.mind.has_antag_datum(typeof(datum_antagonist_cult), TRUE) as datum_antagonist_cult;
+        if (antag != null)
+        {
+            var sac_objective = Dm.locate<datum_objective_sacrifice>(antag.cult_team.objectives);
+            if (antag.cult_team.blood_target != null)
+            {
+                if (get_turf(antag.cult_team.blood_target) == null)
+                    antag.cult_team.unset_blood_target();
+                else
+                    blood_target = antag.cult_team.blood_target;
+            }
+            if (blood_target == null)
+            {
+                if (sac_objective != null && !Dm.truthy(sac_objective.check_completion()))
+                {
+                    if (Dm.eq(icon_state, "runed_sense0"))
+                        return null;
+                    animate(this, Dm.named("transform", null), Dm.named("time", 1), Dm.named("loop", 0));
+                    angle = 0;
+                    cut_overlays();
+                    icon_state = "runed_sense0";
+                    desc = Dm.text("Nar'Sie demands that [] be sacrificed before the summoning ritual can begin.", sac_objective.target);
+                    add_overlay(sac_objective.sac_image);
+                }
+                else
+                {
+                    var summon_objective = Dm.locate<datum_objective_eldergod>(antag.cult_team.objectives);
+                    if (summon_objective == null)
+                        return null;
+                    DmList location_list = Dm.list();
+                    foreach (area area_to_check in Dm.each<area>(summon_objective.summon_spots))
+                        Dm.append(ref location_list, area_to_check.get_original_area_name());
+                    desc = Dm.text("The sacrifice is complete, summon Nar'Sie! The summoning can only take place in []!", english_list(location_list));
+                    if (Dm.eq(icon_state, "runed_sense1"))
+                        return null;
+                    animate(this, Dm.named("transform", null), Dm.named("time", 1), Dm.named("loop", 0));
+                    angle = 0;
+                    cut_overlays();
+                    icon_state = "runed_sense1";
+                    add_overlay(TgState.Current.atom_movable_screen_alert_bloodsense__narnar);
+                }
+                return null;
+            }
+        }
+
+        // actual tracking
+        var P = get_turf(blood_target);
+        var Q = get_turf(owner);
+        if (P == null || Q == null || !Dm.eq(P.z, Q.z)) //The target is on a different Z level, we cannot sense that far.
+        {
+            icon_state = "runed_sense2";
+            desc = "You can no longer sense your target's presence.";
+            return null;
+        }
+        if (isliving(blood_target))
+        {
+            var real_target = (mob_living)blood_target;
+            desc = Dm.text("You are currently tracking [] in []", real_target.real_name, get_area_name(blood_target));
+        }
+        else
+            desc = Dm.text("You are currently tracking [] in []", blood_target, get_area_name(blood_target));
+
+        float target_angle = Dm.num(get_angle(Q, P));
+        float target_dist = get_dist(P, Q);
+        cut_overlays();
+        if (target_dist <= 1) icon_state = "runed_sense2";
+        else if (target_dist <= 8) icon_state = "arrow8";
+        else if (target_dist <= 15) icon_state = "arrow7";
+        else if (target_dist <= 22) icon_state = "arrow6";
+        else if (target_dist <= 29) icon_state = "arrow5";
+        else if (target_dist <= 36) icon_state = "arrow4";
+        else if (target_dist <= 43) icon_state = "arrow3";
+        else if (target_dist <= 50) icon_state = "arrow2";
+        else if (target_dist <= 57) icon_state = "arrow1";
+        else if (target_dist <= 64) icon_state = "arrow0";
+        else if (target_dist <= 400) icon_state = "arrow";
+        float difference = target_angle - Dm.num(angle);
+        angle = target_angle;
+        if (difference == 0)
+            return null;
+        var final = Dm.matrix((matrix)transform);
+        final.Turn(difference);
+        animate(this, Dm.named("transform", final), Dm.named("time", 5), Dm.named("loop", 0));
+        return null;
+    }
+}
+
+public sealed partial class TgState
+{
+    // tg: code/_onclick/hud/screen_objects/alert.dm:650  var/static/image/narnar
+    internal object atom_movable_screen_alert_bloodsense__narnar;
+}

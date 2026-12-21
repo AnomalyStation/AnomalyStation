@@ -2076,9 +2076,9 @@ public partial class obj_item_melee_cultblade_dagger
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_items.dm:157
-[DmPath("/obj/item/melee/cultblade/haunted"), DmGeneratedOnly, DmInert]
-public partial class obj_item_melee_cultblade_haunted : obj_item_melee_cultblade
+// tg: code/modules/antagonists/cult/cult_items.dm:157 (the var block of a hand-written class)
+[DmPath("/obj/item/melee/cultblade/haunted")]
+public partial class obj_item_melee_cultblade_haunted
 {
     public DmList path_sword_actions; // tg: code/modules/antagonists/cult/cult_items.dm:172
     public DmList path_wielder_actions; // tg: code/modules/antagonists/cult/cult_items.dm:174
@@ -2113,9 +2113,9 @@ public partial class obj_item_melee_cultblade_haunted : obj_item_melee_cultblade
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_items.dm:502
-[DmPath("/obj/item/melee/cultblade/ghost"), DmGeneratedOnly, DmInert]
-public partial class obj_item_melee_cultblade_ghost : obj_item_melee_cultblade
+// tg: code/modules/antagonists/cult/cult_items.dm:502 (the var block of a hand-written class)
+[DmPath("/obj/item/melee/cultblade/ghost")]
+public partial class obj_item_melee_cultblade_ghost
 {
     // tg: code/modules/antagonists/cult/cult_items.dm:502
     public obj_item_melee_cultblade_ghost()

@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Cultists can summon Nar'Sie on her rune (the round ends with her cinematic); haunted blades, cult pets and the bible's exorcism are in.
 - The cult has its robes, forge, archives, pylon, soulstone and constructs (juggernaut, wraith, artificer, harvester); the rusted harvester serves heretics.
 - The Blood Cult is playable at round start: cultists draw runes with the ritual dagger, convert with the offer rune, cast blood magic and talk through Communion.
 - Heretics can take the Path of Blades: backstabbing grasp, orbiting silver knives, Realignment, Furious Steel, a riposte and the Wolves Among Sheep arena.
@@ -36,6 +37,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Nar'Sie is drawn, centred on her tile as in tg.
 - Holding a tool that builds ceilings, you can click a lamp hanging in the upper half of a tall room again.
 - A lamp behind a shut door or opaque plastic flaps no longer shines through them as you come near.
 - Lamp shadows are no longer drawn again every frame on medium and higher graphics: a clearly higher frame rate near many lamps.

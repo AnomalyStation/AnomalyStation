@@ -2976,3 +2976,28 @@ public partial class obj_machinery_door_airlock_material : obj_machinery_door_ai
         await base.prepare_deconstruction_assembly(assembly);
     }
 }
+
+// The airlock turning into a cult airlock when Nar'Sie's influence reaches it.
+public partial class obj_machinery_door_airlock
+{
+    // tg: code/game/machinery/doors/airlock.dm:283
+    public override async DmTask<object> narsie_act(params object[] __extra)
+    {
+        var T = get_turf(this);
+        obj_machinery_door_airlock_cult A;
+        if (GLOB.cult_narsie != null)
+        {
+            bool runed = Dm.truthy(prob(20));
+            if (Dm.truthy(glass))
+                A = runed ? Dm.@new<obj_machinery_door_airlock_cult_glass>(T) : Dm.@new<obj_machinery_door_airlock_cult_unruned_glass>(T);
+            else
+                A = runed ? Dm.@new<obj_machinery_door_airlock_cult>(T) : Dm.@new<obj_machinery_door_airlock_cult_unruned>(T);
+            A.name = name;
+        }
+        else
+            A = Dm.@new<obj_machinery_door_airlock_cult_weak>(T);
+        qdel(this);
+        await DmTask.CompletedTask;
+        return null;
+    }
+}

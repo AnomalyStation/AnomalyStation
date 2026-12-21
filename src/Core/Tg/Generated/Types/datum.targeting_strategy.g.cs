@@ -261,9 +261,9 @@ public partial class datum_targeting_strategy_basic_mook
     }
 }
 
-// tg: code/modules/mob/living/basic/pets/pet_cult/pet_cult_ai.dm:22
-[DmPath("/datum/targeting_strategy/basic/cultist"), DmGeneratedOnly, DmInert]
-public partial class datum_targeting_strategy_basic_cultist : datum_targeting_strategy_basic
+// tg: code/modules/mob/living/basic/pets/pet_cult/pet_cult_ai.dm:22 (the var block of a hand-written class)
+[DmPath("/datum/targeting_strategy/basic/cultist")]
+public partial class datum_targeting_strategy_basic_cultist
 {
     // tg: code/modules/mob/living/basic/pets/pet_cult/pet_cult_ai.dm:22
     public datum_targeting_strategy_basic_cultist()

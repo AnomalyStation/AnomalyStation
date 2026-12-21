@@ -1,3 +1,4 @@
+using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Tests.M4bAudio;
@@ -328,12 +329,16 @@ public class DeliveryTests
     [Fact]
     public void AnInertContainerThrownOrDroppedSoundsAsAnEmptyOneInsteadOfReadingItsMissingHolder()
     {
-        // The cult's unholy water flask's type is inert (its Initialize is not translated while the cult is not ported, D333), so
-        // it has no reagent holder; the Meta singularity scenarios threw such containers into walls (reagent_containers.dm:355
+        // An inert drink's type (the first generated-only cup) has no reagent holder; the Meta singularity scenarios threw such containers into walls (reagent_containers.dm:355
         // read reagents.total_volume). (The coffee cup this test first used is live since gaps H3, the potion bottle with the
         // necropolis loot.)
         var r = Room(8302);
-        var cup = r.In(() => Dm.@new<obj_item_reagent_containers_cup_beaker_unholywater>(locate(5, 5, 1)));
+        var inertCup = typeof(obj_item_reagent_containers_cup).Assembly.GetTypes()
+            .Where(t => typeof(obj_item_reagent_containers_cup).IsAssignableFrom(t) && InertSeam.IsInertType(t) && t.IsDefined(typeof(DmGeneratedOnlyAttribute), false))
+            .OrderBy(t => t.Name).FirstOrDefault();
+        if (inertCup == null)
+            return; // every drink type is live now: nothing is left to pin
+        var cup = (obj_item_reagent_containers_cup)r.In(() => Dm.@new(inertCup, locate(5, 5, 1)));
         r.In(() =>
         {
             Assert.Null(cup.reagents);

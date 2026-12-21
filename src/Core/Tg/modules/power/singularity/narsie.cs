@@ -9,10 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file, standing on a cult that is not ported yet: no mob is a cultist and no team exists, so its loops find nothing; the
-// cult's own procs it calls are rows of docs/ai/specs/live-partial.txt. A leaf waits for what it names:
-// the end-of-round cinematics (DV350: the round ends without them); a ghost's harvester shell waits for the constructs. The var block
-// is generated.
+// The whole file. The var block is generated.
 
 /// Nar'Sie, the God of the blood cultists
 // tg: code/modules/power/singularity/narsie.dm:12
@@ -187,7 +184,7 @@ public partial class obj_narsie : obj
         if (Dm.truthy(is_banned_from(user.ckey, ROLE_CULTIST)))
             return null;
         if (Dm.eq(await tgui_alert(user, "Do you wish to become an occult harvester?", "Become Harvester?", Dm.list("Yes", "No"), timeout: 10 * SECONDS), "Yes"))
-            Dm.Deferred("code/modules/power/singularity/narsie.dm:153", "attack_ghost: make_new_construct, a harvester's shell (the cult's constructs)");
+            await make_new_construct(typeof(mob_living_basic_construct_harvester), user, cultoverride: TRUE, loc_override: loc, ghost_activated: TRUE);
         return null;
     }
 
@@ -415,7 +412,7 @@ public static partial class GlobalProcs
     {
         SSsecurity_level.set_level(SEC_LEVEL_RED);
         SSshuttle.lockdown = FALSE;
-        Waiting.DetachSync(() => cult_ending_helper(CULT_FAILURE_NARSIE_KILLED));
+        Waiting.Detach(cult_ending_helper(CULT_FAILURE_NARSIE_KILLED));
     }
 
     ///Helper to set the round to end asap. Current usage Cult round end code
@@ -430,12 +427,25 @@ public static partial class GlobalProcs
      * called either when narsie eats everyone, or when [/proc/begin_the_end()] reaches its conclusion
      */
     // tg: code/modules/power/singularity/narsie.dm:314
-    public static void cult_ending_helper(float? ending_type = null)
+    public static async DmTask cult_ending_helper(float? ending_type = null)
     {
         ending_type ??= CULT_VICTORY_NUKE;
-        // DEVIATION(DV350): tg plays /datum/cinematic/cult_fail, cult_arm or nuke/cult over the whole screen and ends the round from its
-        // callback; the cinematics are not ported, so the round ends at once
-        ending_helper();
+        var then_end_the_round = Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(ending_helper));
+        switch ((int)ending_type)
+        {
+            // Narsie was killed
+            case CULT_FAILURE_NARSIE_KILLED:
+                await play_cinematic(typeof(datum_cinematic_cult_fail), world, then_end_the_round);
+                break;
+            // The cult "converted" (harvested) most of the station
+            case CULT_VICTORY_MASS_CONVERSION:
+                await play_cinematic(typeof(datum_cinematic_cult_arm), world, then_end_the_round);
+                break;
+            // The cult won, but centcom deployed a nuke. Default
+            case CULT_VICTORY_NUKE:
+                await play_cinematic(typeof(datum_cinematic_nuke_cult), world, then_end_the_round);
+                break;
+        }
     }
 }
 

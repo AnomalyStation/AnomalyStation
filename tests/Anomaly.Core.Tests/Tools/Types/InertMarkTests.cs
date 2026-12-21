@@ -1,3 +1,4 @@
+using System.Linq;
 using System.IO;
 using System.Reflection;
 using System.Runtime.CompilerServices;
@@ -97,12 +98,12 @@ public class InertMarkTests
     [Fact]
     public void HandPickedTypesFollowTheRule()
     {
-        // The cult's haunted blade: its procs are not declared (part of the Nar'Sie work), so it stays inert (the raw anomaly
+        // The cult's haunted blade is live with the rest of the cult (the raw anomaly
         // cores of this example went live with the anomaly refinery, the mass drivers with the ordnance lab, the departmental
         // protolathe in gaps RD1, the syndicate bomb in the syndicate campaign G2, the air sensor in engineering package E5,
         // the thermomachine in M7 slice 4, the firelock of M3's example in M4b slice 2, the cult's dispensers with the cult's gear).
-        Assert.Contains(Index.ProcsAt("/obj/item/melee/cultblade/haunted"), p => p.Translated == "no");
-        AssertInert(typeof(obj_item_melee_cultblade_haunted), true);
+        Assert.DoesNotContain(Index.ProcsAt("/obj/item/melee/cultblade/haunted"), p => p.Translated == "no");
+        AssertInert(typeof(obj_item_melee_cultblade_haunted), false);
         // M3 P3 declared every proc of /obj/machinery/door/airlock (translated or live-partial stubs): it and its procless
         // subtypes are live.
         Assert.Empty(Index.ProcsAt("/obj/machinery/door/airlock/public/glass/incinerator"));
@@ -119,10 +120,12 @@ public class InertMarkTests
         Assert.Empty(Index.ProcsAt("/obj/item/clothing/under/rank/security"));
         Assert.Equal("live", Index.ByPath["/obj/item/clothing/under/rank/security"].State);
         AssertInert(typeof(obj_item_clothing_under_rank_security), false);
-        // A type with undeclared procs under a live base type: inert (the chicken cutlet, the okonomiyaki and the cult's unholy
-        // water were the examples of one undeclared proc until they were translated; the haunted blade stands for the rest).
-        Assert.NotEmpty(Index.ProcsAt("/obj/item/melee/cultblade/haunted").Where(p => p.Translated == "no").Select(p => p.Name).Distinct());
-        AssertInert(typeof(obj_item_melee_cultblade_haunted), true);
+        // A type with undeclared procs under a live base type: inert (the cult's haunted blade and unholy water were examples
+        // until they were translated, so the first such item type of the generated code stands for the rest).
+        var inertItem = typeof(obj_item).Assembly.GetTypes().Where(t => t.IsDefined(typeof(DmInertAttribute), inherit: false) && typeof(obj_item).IsAssignableFrom(t))
+            .Select(t => (Type: t, Path: DmTypes.PathOf(t))).Where(x => Index.ProcsAt(x.Path).Any(p => p.Translated == "no")).OrderBy(x => x.Path, StringComparer.Ordinal).First();
+        Assert.NotEmpty(Index.ProcsAt(inertItem.Path).Where(p => p.Translated == "no").Select(p => p.Name).Distinct());
+        AssertInert(inertItem.Type, true);
         // A data-only datum type under /datum: live, and its class is generated only.
         AssertInert(typeof(datum_bitfield_status_flags), false);
         Assert.True(typeof(datum_bitfield_status_flags).IsDefined(typeof(DmGeneratedOnlyAttribute), false));

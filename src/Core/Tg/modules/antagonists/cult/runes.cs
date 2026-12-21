@@ -104,10 +104,10 @@ public static partial class GlobalProcs
     private static object narsie_gradient(float index, string c1, string mid, string end)
     {
         if (index <= 3)
-            return BlendHSV((index - 1) / 2, c1, mid);
+            return BlendHSV(c1, mid, (index - 1) / 2);
         if (index <= 6)
             return mid;
-        return BlendHSV((index - 6) / 3, mid, end);
+        return BlendHSV(mid, end, (index - 6) / 3);
     }
 
     /// When narsie begins to be summoned, slowly dim the saturation of parallax and starlight
@@ -153,7 +153,7 @@ public static partial class GlobalProcs
         {
             if (GLOB.narsie_effect_last_modified > started)
                 return;
-            await set_starlight(BlendHSV(i / 4f, starting_color, end_color));
+            await set_starlight(BlendHSV(starting_color, end_color, i / 4f));
             await Dm.sleep(8 * SECONDS);
         }
     }

@@ -122,5 +122,19 @@ public sealed class BloodCultRoundstartGameplayTests
         w.Run(Second);
         // the made item is spilled off the forge's solid tile
         Assert.NotNull(In(() => Dm.each<obj_item_melee_cultblade>(Builtins.range(2, forge.loc)).FirstOrDefault()));
+
+        // the Geometer's rune on her tile, in an area the cult's summoning objective names: the invocation calls Nar'Sie
+        // down and the cult team's ending starts
+        var narsieRune = In(() => Dm.@new<obj_effect_rune_narsie>(get_step(me, 8 /* EAST */)));
+        In(() =>
+        {
+            var team = ((datum_antagonist_cult)me.mind.has_antag_datum(typeof(datum_antagonist_cult))).cult_team;
+            var objective = Dm.locate<datum_objective_eldergod>(team.objectives);
+            Dm.append(ref objective.summon_spots, get_area(narsieRune));
+            return 0;
+        });
+        In(() => { Waiting.Detach(narsieRune.invoke(Dm.list(me))); return 0; });
+        w.Run(10 * Second);
+        Assert.NotNull(In(() => GLOB.cult_narsie));
     }
 }

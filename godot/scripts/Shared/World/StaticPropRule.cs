@@ -36,6 +36,12 @@ public static class StaticPropRule
     public const string MimicCratePrefix = "/mob/living/basic/mimic/crate";
 
     /// <summary>
+    /// tg's Nar'Sie (narsie.dm): the entity layer centres her 16-tile picture on her tile as tg does (DV49's big icons); the batch has no
+    /// such rule and read her pixel_y as a ground offset, so until her first step she stood 0.9 m south of her tile, untouched by those rules.
+    /// </summary>
+    public const string NarsieType = "/obj/narsie";
+
+    /// <summary>
     /// Whether an entity of this type and kind of position may be a static prop at all. A particle effect never is: it lives a second or two,
     /// flicks, blanks itself or glides away, and is drawn see-through and faded near the eye, all of which the entity layer does
     /// (the space play test, 2026-10-15: a trail particle blanked after its flick fell from the batch to a placeholder box). Nor is a shot or a
@@ -48,7 +54,7 @@ public static class StaticPropRule
         // DV1103: the entity layer owns the same solid picture and hit geometry before and after a move.
         => !hasPos && GroundSprite.For(typePath).Depth == 0f
             && !(typePath != null && (typePath.StartsWith("/mob", StringComparison.Ordinal) && !typePath.StartsWith(MimicCratePrefix, StringComparison.Ordinal) || typePath == HotspotType || typePath == BlastType
-            || typePath.StartsWith(ParticlePrefix, StringComparison.Ordinal) || typePath.StartsWith(PointArrowPrefix, StringComparison.Ordinal) || typePath == MiningPingType || typePath == HologramType || ShotLook.KindOf(typePath) != ShotKind.None
+            || typePath.StartsWith(ParticlePrefix, StringComparison.Ordinal) || typePath.StartsWith(PointArrowPrefix, StringComparison.Ordinal) || typePath == MiningPingType || typePath == HologramType || typePath == NarsieType || ShotLook.KindOf(typePath) != ShotKind.None
             || typePath.StartsWith(FoamedMetalPrefix, StringComparison.Ordinal) || typePath.StartsWith(WoodenBarricadePrefix, StringComparison.Ordinal)
             || typePath.StartsWith("/obj/structure/barricade/security", StringComparison.Ordinal)
             || typePath.StartsWith("/obj/projectile", StringComparison.Ordinal) || typePath.StartsWith("/obj/effect/projectile", StringComparison.Ordinal)

@@ -2428,9 +2428,9 @@ public partial class datum_bt_node_ai_behavior_perch_on_target_haunt { }
 [DmPath("/datum/bt_node/ai_behavior/parrot_repeat_speech")]
 public partial class datum_bt_node_ai_behavior_parrot_repeat_speech { }
 
-// tg: code/modules/mob/living/basic/pets/pet_cult/pet_cult_bt.dm:7
-[DmPath("/datum/bt_node/ai_behavior/find_occupied_rune"), DmGeneratedOnly, DmInert]
-public partial class datum_bt_node_ai_behavior_find_occupied_rune : datum_bt_node_ai_behavior
+// tg: code/modules/mob/living/basic/pets/pet_cult/pet_cult_bt.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/bt_node/ai_behavior/find_occupied_rune")]
+public partial class datum_bt_node_ai_behavior_find_occupied_rune
 {
     // tg: code/modules/mob/living/basic/pets/pet_cult/pet_cult_bt.dm:7
     public datum_bt_node_ai_behavior_find_occupied_rune()
@@ -2439,9 +2439,9 @@ public partial class datum_bt_node_ai_behavior_find_occupied_rune : datum_bt_nod
     }
 }
 
-// tg: code/modules/mob/living/basic/pets/pet_cult/pet_cult_bt.dm:34
-[DmPath("/datum/bt_node/ai_behavior/activate_rune"), DmGeneratedOnly, DmInert]
-public partial class datum_bt_node_ai_behavior_activate_rune : datum_bt_node_ai_behavior
+// tg: code/modules/mob/living/basic/pets/pet_cult/pet_cult_bt.dm:34 (the var block of a hand-written class)
+[DmPath("/datum/bt_node/ai_behavior/activate_rune")]
+public partial class datum_bt_node_ai_behavior_activate_rune
 {
     // tg: code/modules/mob/living/basic/pets/pet_cult/pet_cult_bt.dm:34
     public datum_bt_node_ai_behavior_activate_rune()
@@ -2450,9 +2450,9 @@ public partial class datum_bt_node_ai_behavior_activate_rune : datum_bt_node_ai_
     }
 }
 
-// tg: code/modules/mob/living/basic/pets/pet_cult/pet_cult_bt.dm:60
-[DmPath("/datum/bt_node/ai_behavior/find_dead_cultist"), DmGeneratedOnly, DmInert]
-public partial class datum_bt_node_ai_behavior_find_dead_cultist : datum_bt_node_ai_behavior { }
+// tg: code/modules/mob/living/basic/pets/pet_cult/pet_cult_bt.dm:60 (the var block of a hand-written class)
+[DmPath("/datum/bt_node/ai_behavior/find_dead_cultist")]
+public partial class datum_bt_node_ai_behavior_find_dead_cultist { }
 
 // tg: code/modules/mob/living/basic/slime/ai/slime_bt.dm:8 (the var block of a hand-written class)
 [DmPath("/datum/bt_node/ai_behavior/change_slime_face")]

@@ -65,12 +65,15 @@ public readonly record struct SpriteRect(double Left, double Right, double Botto
     /// wider or taller than the 32-pixel square, the offsets minus half the overhang. Such a picture's <c>pixel_y</c> is read as height (the
     /// picture's middle at half a tile up), not as the ground offset north that small pictures' offsets are (M3 R2).
     /// </summary>
+    public const double CentreTolerancePx = 8;
+
     public bool IsCentredBigIcon(int pixelX, int pixelY)
     {
         double widthPx = Math.Round(Width / PixelSize), heightPx = Math.Round((Top - Bottom) / PixelSize);
         if (widthPx <= 32 && heightPx <= 32)
             return false;
-        return pixelX == -(widthPx - 32) / 2 && pixelY == -(heightPx - 32) / 2;
+        // within CentreTolerancePx: tg's Nar'Sie (504 x 532) is at -236, -256, six pixels off the exact -250
+        return Math.Abs(pixelX + (widthPx - 32) / 2) < CentreTolerancePx && Math.Abs(pixelY + (heightPx - 32) / 2) < CentreTolerancePx;
     }
 
     /// <summary>

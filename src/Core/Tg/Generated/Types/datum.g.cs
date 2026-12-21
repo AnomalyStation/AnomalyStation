@@ -10201,13 +10201,13 @@ public partial class datum_cinematic
 [DmPath("/datum/cinematic/malf")]
 public partial class datum_cinematic_malf { }
 
-// tg: code/datums/cinematics/narsie_summon.dm:4
-[DmPath("/datum/cinematic/cult_arm"), DmGeneratedOnly, DmInert]
-public partial class datum_cinematic_cult_arm : datum_cinematic { }
+// tg: code/datums/cinematics/narsie_summon.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/cinematic/cult_arm")]
+public partial class datum_cinematic_cult_arm { }
 
-// tg: code/datums/cinematics/narsie_summon.dm:20
-[DmPath("/datum/cinematic/cult_fail"), DmGeneratedOnly, DmInert]
-public partial class datum_cinematic_cult_fail : datum_cinematic { }
+// tg: code/datums/cinematics/narsie_summon.dm:20 (the var block of a hand-written class)
+[DmPath("/datum/cinematic/cult_fail")]
+public partial class datum_cinematic_cult_fail { }
 
 // tg: code/datums/cinematics/nuke_cinematics.dm:4 (the var block of a hand-written class)
 [DmPath("/datum/cinematic/nuke")]
@@ -12155,9 +12155,9 @@ public partial class datum_pet_command_untargeted_ability_pet_lights
     }
 }
 
-// tg: code/modules/mob/living/basic/pets/pet_cult/pet_cult_ai.dm:29
-[DmPath("/datum/pet_command/untargeted_ability/draw_rune"), DmGeneratedOnly, DmInert]
-public partial class datum_pet_command_untargeted_ability_draw_rune : datum_pet_command_untargeted_ability
+// tg: code/modules/mob/living/basic/pets/pet_cult/pet_cult_ai.dm:29 (the var block of a hand-written class)
+[DmPath("/datum/pet_command/untargeted_ability/draw_rune")]
+public partial class datum_pet_command_untargeted_ability_draw_rune
 {
     // tg: code/modules/mob/living/basic/pets/pet_cult/pet_cult_ai.dm:29
     public datum_pet_command_untargeted_ability_draw_rune()

@@ -11,6 +11,7 @@ namespace Anomaly.Core.Tg;
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
 /// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 58 rows over 35 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 37 rows over 24 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides

@@ -1081,6 +1081,53 @@ public partial class mob_living : mob
         await gib();
         return 20;
     }
+
+    // tg: code/modules/mob/living/living_defense.dm:658
+    public override async DmTask<object> narsie_act(params object[] __extra)
+    {
+        if (HAS_TRAIT(this, TRAIT_GODMODE) || QDELETED(this))
+            return null;
+
+        var narsie = GLOB.cult_narsie;
+        if (narsie != null && Dm.truthy(narsie.souls_needed[this]))
+        {
+            Dm.remove(ref narsie.souls_needed, this);
+            narsie.souls += 1;
+            if (narsie.souls == narsie.soul_goal && Dm.eq(narsie.resolved, FALSE))
+            {
+                narsie.resolved = TRUE;
+                sound_to_playing_players("sound/announcer/alarm/nuke_alarm.ogg", 70);
+                _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/cult_ending_helper", CULT_VICTORY_MASS_CONVERSION), 12 * SECONDS, file: "code/modules/mob/living/living_defense.dm", line: 668);
+                _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/ending_helper"), 27 * SECONDS, file: "code/modules/mob/living/living_defense.dm", line: 669);
+            }
+        }
+
+        if (client != null)
+            await make_new_construct(typeof(mob_living_basic_construct_harvester), this, cultoverride: TRUE);
+        else
+        {
+            switch ((int)rand(1, 4))
+            {
+                case 1:
+                    Dm.@new<mob_living_basic_construct_juggernaut_hostile>(get_turf(this));
+                    break;
+                case 2:
+                    Dm.@new<mob_living_basic_construct_wraith_hostile>(get_turf(this));
+                    break;
+                case 3:
+                    Dm.@new<mob_living_basic_construct_artificer_hostile>(get_turf(this));
+                    break;
+                case 4:
+                    Dm.@new<mob_living_basic_construct_proteon_hostile>(get_turf(this));
+                    break;
+            }
+        }
+
+        spawn_dust();
+        investigate_log("has been gibbed by Nar'Sie.", INVESTIGATE_DEATHS);
+        await gib();
+        return TRUE;
+    }
 }
 
 // tg: code/modules/mob/living/living_defense.dm:643 (interleaved types, rules 1.9; M7 EMP)

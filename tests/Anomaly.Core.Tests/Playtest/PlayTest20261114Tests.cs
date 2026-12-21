@@ -1,3 +1,4 @@
+using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Tests.M4bAudio;
@@ -39,9 +40,15 @@ public class PlayTest20261114Tests
     {
         AudioRoom r = Room(16102);
         mob_living_carbon_human bob = r.Join(3, LineY, "Bob");
-        // the cult's unholy water flask: inert while the cult is not ported (D333; the soda cans are ported now, the jerrycans
-        // since gaps OD1, the Lavaland flight potion with the necropolis loot)
-        var can = Held<obj_item_reagent_containers_cup_beaker_unholywater>(r, bob);
+        // the first generated-only (inert) cup
+        var inertCup = typeof(obj_item_reagent_containers_cup).Assembly.GetTypes()
+            .Where(t => typeof(obj_item_reagent_containers_cup).IsAssignableFrom(t) && InertSeam.IsInertType(t) && t.IsDefined(typeof(DmGeneratedOnlyAttribute), false))
+            .OrderBy(t => t.Name).FirstOrDefault();
+        if (inertCup == null)
+            return; // every drink type is live now: nothing is left to pin
+        var can = (obj_item_reagent_containers_cup)r.In(() => Dm.@new(inertCup, locate(3, LineY, 1)));
+        r.In(() => Waiting.NoSleep(bob.put_in_active_hand(can)));
+        r.Step();
         Assert.True(r.In(() => InertSeam.IsInert(can) && can.reagents == null));
         Assert.True(Dm.truthy(r.In(() => Waiting.NoSleep(can.attack_self(bob)))));
         Assert.True(Dm.truthy(r.In(() => Waiting.NoSleep(can.attack_self_secondary(bob)))));

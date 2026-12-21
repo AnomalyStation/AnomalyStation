@@ -22,9 +22,7 @@
 ## P3 (M3): machinery, doors, access, lights
 # The M3 contracts step (phase B) wrote these first rows: the procs of the types that are live in M3 that a later
 # milestone translates. The package translates the rest of each type's procs (or adds rows) to make the type live.
-/obj/machinery/door/airlock	narsie_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/machinery/door/airlock	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
-/obj/machinery/door/window	narsie_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/machinery/door/window	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 
 ## P4 (M3): turfs, structures, smoothing, spawners, decals, undertile

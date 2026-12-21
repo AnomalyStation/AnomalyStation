@@ -388,7 +388,23 @@ public partial class obj_item_book_bible : obj_item_book
 
         if (bible_smacked is obj_item_melee_cultblade_haunted && !(Dm.truthy(user?.mind?.has_antag_datum(typeof(datum_antagonist_cult))) || HAS_TRAIT(user, TRAIT_ACT_AS_CULTIST)))
         {
-            Dm.Deferred("code/modules/library/bibles.dm:325", "interact_with_atom: exorcising a bound haunted blade (the cult, not ported)");
+            var sword_smacked = (obj_item_melee_cultblade_haunted)bible_smacked;
+            if (!Dm.truthy(sword_smacked.bound))
+            {
+                sword_smacked.balloon_alert(user, I18n.T("must be bound!"));
+                return ITEM_INTERACT_BLOCKING;
+            }
+            var sword = sword_smacked;
+            sword.balloon_alert(user, I18n.T("exorcising..."));
+            playsound(this, "sound/effects/hallucinations/veryfar_noise.ogg", 40, TRUE);
+            if (Dm.truthy(await do_after(user, 12 * SECONDS, target: sword)))
+            {
+                playsound(this, "sound/effects/pray_chaplain.ogg", 60, TRUE);
+                Dm.@new<obj_item_nullrod_nullblade>(get_turf(sword));
+                user.visible_message(span_notice(I18n.T("[] exorcises []!", user, sword)));
+                qdel(sword);
+                return ITEM_INTERACT_SUCCESS;
+            }
             return ITEM_INTERACT_BLOCKING;
         }
         return NONE;

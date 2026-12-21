@@ -8,8 +8,8 @@ in section 12; they will most likely not be ported.
 
 Sources:
 - tg's snapshot `1d99bd7f` (2026-10-04) in `../tgstation/`;
-- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-21): 46,051 tg types, of them 45,154
-  live and 887 inert; 65,645 tg procs, of them 62,256 translated (94%) and 64 stubbed;
+- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-21): 46,051 tg types, of them 45,219
+  live and 822 inert; 65,645 tg procs, of them 62,477 translated (95%) and 62 stubbed;
 - the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-15): 46,051 tg types, of them 43,924
   live and 2,117 inert; 65,645 tg procs, of them 59,042 translated (89%) and 113 stubbed;
 - the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-11): 46,051 tg types, of them 43,765
@@ -62,13 +62,13 @@ How to read a row:
 ## 0. Overview by tg area
 
 Share of tg's procs declared in each area of `code/` (translated or stubbed), recounted 2026-12-21 by
-`tools/checklist/refresh-port-checklist.py`. All of `code/`: 62,320/65,645 (94%). An area at 100% can still have leaves in
+`tools/checklist/refresh-port-checklist.py`. All of `code/`: 62,539/65,645 (95%). An area at 100% can still have leaves in
 `not-translated.md`; the rows below say what of it runs.
 
 | State | Areas (procs declared / tg procs) |
 |---|---|
-| Done (100%) | AI modules 71/71, art 98/98, awaymissions 136/136, basketball 51/51, bitrunning 277/277, brain traumas 216/216, CTF 101/101, deathmatch 113/113, detective work 36/36, devices 724/724, diseases 308/308, dna 104/104, dna infuser 174/174, economy 45/45, experisci 127/127, food and drinks 969/969, forensics 37/37, grenades 141/141, hallucination 236/236, holiday 110/110, holodeck 65/65, hydroponics 529/529, instruments 97/97, keybindings 71/71, language 65/65, library 228/228, lost crew 38/38, mafia 124/124, materials 197/197, memory 188/188, meteors 78/78, minimap 127/127, mining 947/947, movespeed and actionspeed 28/28, mutations 235/235, newscaster 71/71, paperwork 407/407, plumbing 148/148, porta turrets 105/105, power 994/994, quirks 287/287, rcd 182/182, recycling (disposal pipes) 232/232, religion 283/283, research 993/993, robot items 198/198, security levels 20/20, silicons 528/528, simple animals 448/448, skills 13/13, species (`carbon/human/species_types`) 273/273, station goals 94/94, storage 217/217, TCG 67/67, telecomms 123/123, transit tubes 74/74, tutorials 48/48, uplink 58/58, vending 148/148, water structures 60/60, weaponry 426/426, weather 66/66, wounds 182/182 |
-| Mostly ported (70-99%) | clothing 1,172/1,173, fishing 786/787, reagents 2,038/2,041, computers 524/525, items 1,277/1,280, modular computers 749/751, transport 367/368, machinery 1,707/1,715, explorer drones 206/207, structures 1,376/1,383, events 561/564, AI controllers 848/853, wiremod 1,056/1,063, surgery dir (bodyparts, organs) 1,605/1,616, station traits 137/138, cargo 395/398, tools 257/259, projectiles 1,144/1,153, jobs 249/251, pai 122/123, atmospherics 1,167/1,178, photography 105/106, buildmode 101/102, basic mobs 2,726/2,756, stacks 393/398, doors 367/372, achievements 71/72, shuttles 395/401, mob spawners 114/116, implants 157/160, manufactorio 95/97, mapfluff 262/268, `mob/living` base 616/631, wires 190/195, actions 239/246, carbon 1,144/1,182, cards 59/61, status effects 724/755, turfs 728/761, tgui 137/144, vehicles and mechs 831/876, spells 404/426, components 3,384/3,579, MODsuits 832/882, effects 824/876, elements 1,126/1,200, mapping 361/393, subsystems 1,411/1,578, martial arts 143/164, lobby menu 27/31, antagonists 3,178/3,715, `__HELPERS` 924/1,108, `_onclick` 724/935, client 559/737, admin 1,225/1,643, admin verbs 696/975 |
+| Done (100%) | AI modules 71/71, art 98/98, awaymissions 136/136, basketball 51/51, bitrunning 277/277, brain traumas 216/216, computers 525/525, CTF 101/101, deathmatch 113/113, detective work 36/36, devices 724/724, diseases 308/308, dna 104/104, dna infuser 174/174, economy 45/45, experisci 127/127, food and drinks 969/969, forensics 37/37, grenades 141/141, hallucination 236/236, holiday 110/110, holodeck 65/65, hydroponics 529/529, instruments 97/97, keybindings 71/71, language 65/65, library 228/228, lost crew 38/38, mafia 124/124, materials 197/197, memory 188/188, meteors 78/78, minimap 127/127, mining 947/947, movespeed and actionspeed 28/28, mutations 235/235, newscaster 71/71, paperwork 407/407, plumbing 148/148, porta turrets 105/105, power 994/994, quirks 287/287, rcd 182/182, recycling (disposal pipes) 232/232, religion 283/283, research 993/993, robot items 198/198, security levels 20/20, silicons 528/528, simple animals 448/448, skills 13/13, species (`carbon/human/species_types`) 273/273, station goals 94/94, storage 217/217, TCG 67/67, telecomms 123/123, transit tubes 74/74, tutorials 48/48, uplink 58/58, vending 148/148, water structures 60/60, weaponry 426/426, weather 66/66, wounds 182/182 |
+| Mostly ported (70-99%) | clothing 1,172/1,173, fishing 786/787, reagents 2,038/2,041, items 1,277/1,280, modular computers 749/751, transport 367/368, machinery 1,707/1,715, explorer drones 206/207, structures 1,376/1,383, events 561/564, AI controllers 848/853, wiremod 1,056/1,063, surgery dir (bodyparts, organs) 1,605/1,616, station traits 137/138, cargo 395/398, tools 257/259, projectiles 1,144/1,153, jobs 249/251, pai 122/123, basic mobs 2,733/2,756, atmospherics 1,167/1,178, photography 105/106, buildmode 101/102, stacks 393/398, doors 367/372, achievements 71/72, shuttles 395/401, mob spawners 114/116, implants 157/160, manufactorio 95/97, `mob/living` base 617/631, mapfluff 262/268, wires 190/195, actions 239/246, carbon 1,144/1,182, cards 59/61, status effects 726/755, turfs 728/761, tgui 137/144, vehicles and mechs 831/876, spells 404/426, components 3,384/3,579, elements 1,133/1,200, MODsuits 832/882, effects 824/876, mapping 361/393, antagonists 3,370/3,715, subsystems 1,414/1,578, martial arts 143/164, lobby menu 27/31, `__HELPERS` 924/1,108, `_onclick` 727/935, client 559/737, admin 1,225/1,643, admin verbs 696/975 |
 
 ---
 
@@ -87,7 +87,7 @@ Live mechanics that still miss a window, a leaf or a piece the owner put off.
 - [x] Memory panel (gaps G4: the 54 memories and the HUD button; win: MemoryPanel; DV191 retired by gaps S3: the captain's code folder). The tattoo kit came with leftovers LO13. Left: the engravings (with the art), the memories of callers not yet live
 - [x] Floors with their own procs (gaps G2; the engine floor family, 35 types, Meta 496 tiles: engineering E4): wood (Meta 480), carpet (223), grass (68), large, circuit, the reinforced plating (`plating/reinforced`) and others (Meta's 24 floor types, 1,045 tiles); volcanic mineral turfs (9), plastitanium walls (5). Left inert, none on Meta: the tram's high-traction floor, the rusted and meat platings, the random, ore, gibtonite and biome rocks, the explosive plastitanium wall, snow, ice and lavaland floors
 - [x] Meta's untranslated mapping helpers and spawners (gaps G3; the dead body placer's cadavers came with gaps OG1; left: the holidays wait for `check_holidays`) (ROADMAP 3, M4 follow-up): request console helpers (Meta 64), mail sorting, `dead_body_placer`, Ian's birthday and new year, `turn_off_lights_with_lightswitch`, xmas trees, costumes, maintenance MOD, `round_default_module`
-- [ ] The deferred leaves of ported mechanics: `not-translated.md` (331 sections; 10 of them closed, 1,305 rows left after the stale ones were dropped; the sites tagged M10+) and `live-partial.txt` (64 lines); each names its milestone; classified and planned in `docs/ai/specs/leftovers.md` (D358: group 1 of the owner's order)
+- [ ] The deferred leaves of ported mechanics: `not-translated.md` (332 sections; 10 of them closed, 1,305 rows left after the stale ones were dropped; the sites tagged M10+) and `live-partial.txt` (62 lines); each names its milestone; classified and planned in `docs/ai/specs/leftovers.md` (D358: group 1 of the owner's order)
 - [ ] The deferred leaves of ported mechanics: `not-translated.md` (299 sections; 10 of them closed, 1,305 rows left after the stale ones were dropped; the sites tagged M10+) and `live-partial.txt` (111 lines); each names its milestone; classified and planned in `docs/ai/specs/leftovers.md` (D358: group 1 of the owner's order)
 - [ ] The deferred leaves of ported mechanics: `not-translated.md` (284 sections; 10 of them closed, 1,305 rows left after the stale ones were dropped; the sites tagged M10+) and `live-partial.txt` (116 lines); each names its milestone; classified and planned in `docs/ai/specs/leftovers.md` (D358: group 1 of the owner's order)
 - [ ] The deferred leaves of ported mechanics: `not-translated.md` (283 sections; 10 of them closed, 1,305 rows left after the stale ones were dropped; the sites tagged M10+) and `live-partial.txt` (116 lines); each names its milestone; classified and planned in `docs/ai/specs/leftovers.md` (D358: group 1 of the owner's order)
@@ -135,9 +135,9 @@ Already ported: the ticker, the lobby and the round start, late join, the emerge
 
 ---
 
-## 3. Antagonists (`modules/antagonists` 3,178/3,715; `/datum/antagonist` 128/142)
-## 3. Antagonists (`modules/antagonists` 3,178/3,715; `/datum/antagonist` 128/142)
-## 3. Antagonists (`modules/antagonists` 3,178/3,715; `/datum/antagonist` 128/142)
+## 3. Antagonists (`modules/antagonists` 3,370/3,715; `/datum/antagonist` 134/142)
+## 3. Antagonists (`modules/antagonists` 3,370/3,715; `/datum/antagonist` 134/142)
+## 3. Antagonists (`modules/antagonists` 3,370/3,715; `/datum/antagonist` 134/142)
 
 Each row means the antagonist with its datum, team, objectives, powers, items, HUD icon and info window.
 
@@ -446,8 +446,8 @@ ruins, the CentCom level and the transit and reserved levels. The port runs the 
 - [ ] The tgui windows the client does not draw: 17 of tg's 444; the full index is section 13
 - [ ] The tgui windows the client does not draw: 41 of tg's 444; the full index is section 13
 - [ ] The HUDs of other mobs (`/datum/hud`: pAI (done, silicons SI6), alien and larva (done, gaps X5), blob overmind, revenant (done, A15), guardian and dextrous (done, syndicate X2), soulscythe (done, B11), the player slime (done, B11)); the human and ghost HUDs are live (the robot's: silicons SI2, the AI's: SI4; the ghost's toggle boxes: B11)
-- [ ] Action buttons: item actions (`/datum/action/item_action` 123/125 live); spells (226), innate actions (`/datum/action/innate` 154/162) and vehicle actions (`/datum/action/vehicle` 33/43) come with their owners
-- [ ] The remaining screen alerts (`/atom/movable/screen/alert` 194/201 live)
+- [ ] Action buttons: item actions (`/datum/action/item_action` 124/125 live); spells (226), innate actions (`/datum/action/innate` 160/162) and vehicle actions (`/datum/action/vehicle` 33/43) come with their owners
+- [ ] The remaining screen alerts (`/atom/movable/screen/alert` 195/201 live)
 - [x] tg's stat panel (the Status tab: round time, the shuttle's ETA, the security level; the MC and admin tabs) (B3: the stat panel window with its Status, verb, MC, Tickets and SDQL2 tabs)
 - [x] tg's Navigate verb: its list of destinations, the path line on the floor, the navigate button on the human's, cyborg's, pAI's and aliens' HUDs, the human's area creator button (B10)
 - [x] tg's escape menu: an Esc menu with tg's items in the client's own style (D282; M10x G3-G6, 1.0.4-pre-alpha to 1.0.6-pre-alpha)

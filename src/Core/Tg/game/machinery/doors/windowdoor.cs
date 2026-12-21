@@ -679,3 +679,13 @@ public partial class obj_machinery_door_window : obj_machinery_door
         return TRUE;
     }
 }
+
+// tg: code/game/machinery/doors/windowdoor.dm:352
+public partial class obj_machinery_door_window : obj_machinery_door
+{
+    public override async DmTask<object> narsie_act(params object[] __extra)
+    {
+        await add_atom_colour(NARSIE_WINDOW_COLOUR, FIXED_COLOUR_PRIORITY);
+        return null;
+    }
+}

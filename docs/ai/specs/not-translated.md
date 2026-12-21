@@ -1598,7 +1598,6 @@ Package J3 makes live the job gear of smoking and the service tools: `game/objec
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/datums/elements/pet_cult.dm`, `code/modules/mob/living/basic/pets/pet_cult/` | `cultist_pet`: the pets a cult sacrifices into its own (inert: `AddElement` does nothing); the cult's commands and runes | a cult | the cult | the pets' files |
 | `corgi.dm`, `poly.dm`, `runtime.dm` | the legacy `.sav` branches of Ian, Poly and Runtime (no such file here) | a meal | none | the mirror files |
 
 ## 109. The bots (C3, D298)
@@ -1658,7 +1657,6 @@ Package J2 translates the job datums and outfits that were inert (security offic
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/library/bibles.dm:325` | exorcising a bound haunted blade (the cult) | a bible on a haunted blade | cult | `modules/library/bibles.cs` |
 | `code/datums/elements/nullrod_core.dm:14` | the bane component (spirits) (`Dm.Deferred`; the spirits are not ported); the effect_remover and cult_kill_tracker are live (A18) | every null rod at init | spirits | `datums/elements/nullrod_core.cs` |
 | `code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm` | the variants' alternative_sharpness (the right-click's pointy attack), butchering, walking_aid, spirit_holding, kneejerk, prosthetic_icon and `make_item_prosthetic`, chemical_transfer | the variant's init | their own components | `modules/jobs/job_types/chaplain/chaplain_nullrod.cs` |
 | `code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:5` | the menu's non-rod variants stay inert items: the carp-sie plush, the divine bow, the vorpal scythe's shard, the hanzo katana, the energy sword rods | picking one from the menu | plushes, bows, cyberimps, belts, energy weapons | `modules/jobs/job_types/chaplain/chaplain_nullrod.cs` |
@@ -1890,7 +1888,6 @@ stand on is not yet:
 
 | tg | What | Reached by | When | Where |
 |---|---|---|---|---|
-| `code/modules/power/singularity/narsie.dm:153` | a ghost's harvester shell (`Dm.Deferred`; the ghosts' alert of her rising since gaps E1a, her roundender's View Variables entry translated) | Nar'Sie | the cult's constructs | `modules/power/singularity/narsie.cs` |
 
 ## 133. The blood brothers (syndicate X4, D316)
 
@@ -2730,7 +2727,6 @@ The ion storm came with the silicons (SI11).
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `events/portal_storm.dm:24-31` `/datum/round_event/portal_storm/portal_storm_narsie` | its constructs (`/mob/living/basic/construct/artificer/hostile`, `juggernaut/hostile`, `wraith/hostile`) are inert, so the storm (weight 0) brings inert mobs | an admin or a wizard forcing the Nar'Sie storm | the cult's constructs | (the event runs; the constructs are generated, inert) |
 
 ## 179. The cargo and shuttle events (gaps E3, D327)
 
@@ -4021,8 +4017,6 @@ been severed. Aborting.", the admins' window closing). The scanner's and the bin
 news post without a news network says so and goes on into it; the check-out's period is `max(params, 1)`; the admins' window reads the
 `author_ckey` of the uploader its page query sends. Left:
 | `controllers/subsystem/dbcore.dm:266-301`, `:363`, `:371` | the SQL connection pool (rust-g, rules 13): the host's database answers through seams (DV1638) | `SQL_ENABLED` in the config | never (DV1638) | `controllers/subsystem/dbcore.cs` |
-| `lib_machines.dm:584` | the forbidden lore's cult dagger (`/obj/item/melee/cultblade/dagger`) is inert | an emagged console's lore | the cult (antagonists, D333) | (generated) |
-| Meta's library | the cult's archives in the library (`structures/destructible/cult/item_dispenser/archives/library`) are inert | always | the cult (antagonists, D333) | (generated) |
 | `tgui/.../DSMBook.tsx`, `IDCBook.tsx` | a blank page's DeForest logo (an SVG mask in tg's stylesheet) is its name in text | an empty page | the kit | `godot/scripts/Shared/Tgui/Interfaces/PaginatedBook.cs` |
 | the 3D models | the scanner's open panel (`bigscanner2`) has no hatch on its model; the visitor and admin consoles share the old computer's model | always | the models | `godot/assets/models/models.json` |
 
@@ -5336,20 +5330,19 @@ whole, the ritual item component with the rune spawn action, the cult eyes and h
 halberd, the blood barrage and beam), the structures (the altar, forge, archives, pylon, the item dispenser base, the gateway and the cult
 turfs), the soulstone's construct shells and corruption, `make_new_construct`, every construct (juggernaut, wraith, artificer, harvester
 and the heretic's rusted harvester, proteon) with its spells and AI, the structure repair, wall walker and recharging attacks, the damage
-aura, the area conversion spell, the phase shift, the dagger's button, and the cult's `narsie_act` on turfs. tg has no info window of its own
-for the cult (AntagInfoGeneric shows it).
+aura, the area conversion spell, the phase shift, the dagger's button, and the cult's `narsie_act` on turfs. Part c translated the Nar'Sie
+summoning's cinematics (`narsie_summon.dm`: the arm and the fail, played by `cult_ending_helper`), the Geometer's own leftovers (a ghost's
+harvester shell, `narsie_act` on living mobs, observers, airlocks and windoors), the bloodsense alert's process, the haunted blade with its
+ghost, binding, fling spell (`sword_fling.dm`) and action, the soul trapped heretic and the three heretic spells it needs (blood siphon,
+blood cleave, apetravulnera), the cult ghost status effect, the bible's exorcism of a bound haunted blade (`bibles.dm:325`) and the cult
+pets (the `pet_cult` element, its AI controller and the dead-cultist behaviour). The 3x3 summoning rune, `GLOB.cult_narsie`, the harvester's
+`seek_prey` and the cult team's win and loss were already live from parts a and b. tg's bible does not erase runes itself: only the
+syndicate bible carries the effect remover (`bibles.dm:370`), which was already translated, and the null rod's erasing came with part a.
+tg has no info window of its own for the cult (AntagInfoGeneric shows it). Nothing of A18 is left.
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `cult_items.dm` haunted blade and `spells/sword_fling` | the haunted blade, the ghost blade, its action and the sword fling spell | the cult's spirit sword | A18 c | `modules/antagonists/cult/cult_items.cs` |
-| `pet_cult.dm`, `pet_cult_ai.dm` | the cult pets (the cultist pet element, its AI controller and the dead-cultist behaviour) | a cat, dog, fox or penguin beside a cultist | A18 c | |
-| `debuffs.dm:416` | the cult ghost status effect | the haunted blade | A18 c | |
-| `narsie_summon.dm` cinematics | the arm and fail cinematics | the Nar'Sie summoning | A18 c | |
-| `harvester.dm` `seek_prey` | the harvester's tracking of Nar'Sie's souls waits for Nar'Sie (`GLOB.cult_narsie`) | a harvester after the summoning | A18 c | `modules/mob/living/basic/cult/constructs/harvester.cs` |
 | `nullrod_core.dm:14` | the bane component of the spirits | every null rod | spirits | `datums/elements/nullrod_core.cs` |
-| `bibles.dm:325` | the bible's exorcism of a cult blade and rune | the chaplain's bible | A18 c | `modules/library/bibles.cs` |
-| `alert.dm:646` | the bloodsense alert's process | a cultist near the sacrifice target | A18 c | |
-| the 3x3 Nar'Sie summoning | the rune's summoning, its sound and the ending | the Nar'Sie rune | A18 c | `modules/antagonists/cult/runes.cs` |
 
 ## 408. The fugitives and their hunters (antagonists.md A26)
 The package translated `antagonists/fugitive/` whole: the fugitive (its five backstories' greetings, its team's round end report, its

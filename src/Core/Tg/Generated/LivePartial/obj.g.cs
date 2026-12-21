@@ -62,15 +62,6 @@ public partial class obj_item_stock_parts_power_store_cell
 // tg: code/game/machinery/airlock_control.dm:3
 public partial class obj_machinery_door_airlock
 {
-    // tg: code/game/machinery/doors/airlock.dm:283
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P3
-    [DmGeneratedStub]
-    public override DmTask<object> narsie_act(params object[] __extra)
-    {
-        Dm.Deferred("code/game/machinery/doors/airlock.dm:283", "narsie_act: antagonist, engine, mech and other parity-tier interactions (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
     // tg: code/modules/mod/modules/modules_ninja.dm:412
     // STUB(M10+): docs/ai/specs/live-partial.txt, section P3
     [DmGeneratedStub]
@@ -97,15 +88,6 @@ public partial class obj_machinery_door_firedoor
 // tg: code/game/machinery/doors/windowdoor.dm:2
 public partial class obj_machinery_door_window
 {
-    // tg: code/game/machinery/doors/windowdoor.dm:352
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P3
-    [DmGeneratedStub]
-    public override DmTask<object> narsie_act(params object[] __extra)
-    {
-        Dm.Deferred("code/game/machinery/doors/windowdoor.dm:352", "narsie_act: antagonist, engine, mech and other parity-tier interactions (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
     // tg: code/modules/mod/modules/modules_ninja.dm:663
     // STUB(M10+): docs/ai/specs/live-partial.txt, section P3
     [DmGeneratedStub]

@@ -958,9 +958,9 @@ public partial class datum_action_item_action_skybulge
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_items.dm:251
-[DmPath("/datum/action/item_action/haunted_blade"), DmGeneratedOnly, DmInert]
-public partial class datum_action_item_action_haunted_blade : datum_action_item_action
+// tg: code/modules/antagonists/cult/cult_items.dm:251 (the var block of a hand-written class)
+[DmPath("/datum/action/item_action/haunted_blade")]
+public partial class datum_action_item_action_haunted_blade
 {
     // tg: code/modules/antagonists/cult/cult_items.dm:251
     public datum_action_item_action_haunted_blade()

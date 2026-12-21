@@ -1254,3 +1254,17 @@ public partial class mob_dead_observer : mob_dead
         return dot;
     }
 }
+
+public partial class mob_dead_observer
+{
+    // tg: code/modules/mob/dead/observer/observer.dm:157
+    public override async DmTask<object> narsie_act(params object[] __extra)
+    {
+        var old_color = color;
+        color = COLOR_CULT_RED;
+        animate(this, Dm.named("color", old_color), Dm.named("time", 10), Dm.named("flags", ANIMATION_PARALLEL));
+        _addtimer(Dm.@new<datum_callback>(this, nameof(update_atom_colour)), 1 * SECONDS, file: "code/modules/mob/dead/observer/observer.dm", line: 160);
+        await DmTask.CompletedTask;
+        return null;
+    }
+}

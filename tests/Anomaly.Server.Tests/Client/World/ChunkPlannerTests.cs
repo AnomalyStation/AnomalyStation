@@ -219,6 +219,7 @@ public sealed class ChunkPlannerTests
     [InlineData("/obj/structure/chair", false, true)]
     [InlineData("/obj/machinery/door/airlock", false, true)]
     [InlineData("/obj/effect/hotspot", false, false)] // M4b slice 3: flames, drawn by the entity layer
+    [InlineData("/obj/narsie", false, false)] // her 16-tile picture stands centred on her tile only in the entity layer
     public void OnlyANonMobWithoutACapsuleIsAStaticProp(string type, bool hasPos, bool expected) => Assert.Equal(expected, StaticPropRule.IsCandidate(type, hasPos));
 
     [Fact]

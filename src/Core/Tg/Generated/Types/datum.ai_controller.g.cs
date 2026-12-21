@@ -2365,9 +2365,9 @@ public partial class datum_ai_controller_basic_controller_penguin_baby : datum_a
     }
 }
 
-// tg: code/modules/mob/living/basic/pets/pet_cult/pet_cult_ai.dm:2
-[DmPath("/datum/ai_controller/basic_controller/pet_cult"), DmGeneratedOnly, DmInert]
-public partial class datum_ai_controller_basic_controller_pet_cult : datum_ai_controller_basic_controller
+// tg: code/modules/mob/living/basic/pets/pet_cult/pet_cult_ai.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/ai_controller/basic_controller/pet_cult")]
+public partial class datum_ai_controller_basic_controller_pet_cult
 {
     // tg: code/modules/mob/living/basic/pets/pet_cult/pet_cult_ai.dm:8
     public datum_ai_controller_basic_controller_pet_cult()

@@ -4472,9 +4472,9 @@ public partial class datum_action_cooldown_spell_pointed_projectile_spell_cards
     }
 }
 
-// tg: code/modules/antagonists/cult/sword_fling.dm:3
-[DmPath("/datum/action/cooldown/spell/pointed/sword_fling"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_pointed_sword_fling : datum_action_cooldown_spell_pointed
+// tg: code/modules/antagonists/cult/sword_fling.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/pointed/sword_fling")]
+public partial class datum_action_cooldown_spell_pointed_sword_fling
 {
     public obj_item_melee_cultblade_haunted flinged_sword; // tg: code/modules/antagonists/cult/sword_fling.dm:19
 
@@ -4497,9 +4497,9 @@ public partial class datum_action_cooldown_spell_pointed_sword_fling : datum_act
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/apetravulnera.dm:2
-[DmPath("/datum/action/cooldown/spell/pointed/apetra_vulnera"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_pointed_apetra_vulnera : datum_action_cooldown_spell_pointed
+// tg: code/modules/antagonists/heretic/magic/apetravulnera.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/pointed/apetra_vulnera")]
+public partial class datum_action_cooldown_spell_pointed_apetra_vulnera
 {
     public Type wound_type = typeof(datum_wound_slash_flesh_critical_cleave); // tg: code/modules/antagonists/heretic/magic/apetravulnera.dm:19
 
@@ -4545,9 +4545,9 @@ public partial class datum_action_cooldown_spell_pointed_ash_beams
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/blood_cleave.dm:2
-[DmPath("/datum/action/cooldown/spell/pointed/cleave"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_pointed_cleave : datum_action_cooldown_spell_pointed
+// tg: code/modules/antagonists/heretic/magic/blood_cleave.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/pointed/cleave")]
+public partial class datum_action_cooldown_spell_pointed_cleave
 {
     public float cleave_radius = 1; // tg: code/modules/antagonists/heretic/magic/blood_cleave.dm:20
     public Type wound_type = typeof(datum_wound_slash_flesh_critical_cleave); // tg: code/modules/antagonists/heretic/magic/blood_cleave.dm:22
@@ -4572,7 +4572,7 @@ public partial class datum_action_cooldown_spell_pointed_cleave : datum_action_c
 }
 
 // tg: code/modules/antagonists/heretic/magic/blood_cleave.dm:57
-[DmPath("/datum/action/cooldown/spell/pointed/cleave/long"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/spell/pointed/cleave/long"), DmGeneratedOnly]
 public partial class datum_action_cooldown_spell_pointed_cleave_long : datum_action_cooldown_spell_pointed_cleave
 {
     // tg: code/modules/antagonists/heretic/magic/blood_cleave.dm:57
@@ -4584,9 +4584,9 @@ public partial class datum_action_cooldown_spell_pointed_cleave_long : datum_act
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/blood_siphon.dm:2
-[DmPath("/datum/action/cooldown/spell/pointed/blood_siphon"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_pointed_blood_siphon : datum_action_cooldown_spell_pointed
+// tg: code/modules/antagonists/heretic/magic/blood_siphon.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/pointed/blood_siphon")]
+public partial class datum_action_cooldown_spell_pointed_blood_siphon
 {
     // tg: code/modules/antagonists/heretic/magic/blood_siphon.dm:2
     public datum_action_cooldown_spell_pointed_blood_siphon()

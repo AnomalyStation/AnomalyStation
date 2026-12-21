@@ -1731,3 +1731,24 @@ public partial class datum_status_effect_midas_blight : datum_status_effect
         return null;
     }
 }
+
+// A cult ghost (a manifested spirit): sees the dead, cannot use the manifest rune again and cannot be deconverted by holy water.
+// tg: code/datums/status_effects/debuffs/debuffs.dm:416
+public partial class datum_status_effect_cultghost : datum_status_effect
+{
+    // tg: code/datums/status_effects/debuffs/debuffs.dm:422
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        owner.set_invis_see(SEE_INVISIBLE_OBSERVER);
+        await DmTask.CompletedTask;
+        return TRUE;
+    }
+
+    // tg: code/datums/status_effects/debuffs/debuffs.dm:426
+    public override async DmTask<object> tick(object seconds_between_ticks = null)
+    {
+        if (owner.reagents != null)
+            await ((datum_reagents)owner.reagents).del_reagent(typeof(datum_reagent_water_holywater)); //can't be deconverted
+        return null;
+    }
+}

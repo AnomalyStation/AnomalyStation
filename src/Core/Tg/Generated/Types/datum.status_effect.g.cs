@@ -2434,9 +2434,9 @@ public partial class datum_status_effect_his_wrath
     }
 }
 
-// tg: code/datums/status_effects/debuffs/debuffs.dm:417
-[DmPath("/datum/status_effect/cultghost"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_cultghost : datum_status_effect
+// tg: code/datums/status_effects/debuffs/debuffs.dm:417 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/cultghost")]
+public partial class datum_status_effect_cultghost
 {
     // tg: code/datums/status_effects/debuffs/debuffs.dm:417
     public datum_status_effect_cultghost()

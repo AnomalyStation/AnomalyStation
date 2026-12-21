@@ -1396,9 +1396,9 @@ public partial class datum_antagonist_lunatic_master
     }
 }
 
-// tg: code/modules/antagonists/heretic/soultrapped_heretic.dm:3
-[DmPath("/datum/antagonist/soultrapped_heretic"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_soultrapped_heretic : datum_antagonist
+// tg: code/modules/antagonists/heretic/soultrapped_heretic.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/soultrapped_heretic")]
+public partial class datum_antagonist_soultrapped_heretic
 {
     // tg: code/modules/antagonists/heretic/soultrapped_heretic.dm:3
     public datum_antagonist_soultrapped_heretic()

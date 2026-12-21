@@ -917,3 +917,376 @@ public partial class obj_item_blood_beam : obj_item
         }
     }
 }
+
+// The haunted longsword: a heretic sacrificed to Nar'Sie, sealed in a blade; whoever wields it may unseal the spirit and share its powers.
+// tg: code/modules/antagonists/cult/cult_items.dm:156
+public partial class obj_item_melee_cultblade_haunted : obj_item_melee_cultblade
+{
+    private const string WIELDER_SPELLS = "wielder_spell";
+    private const string SWORD_SPELLS = "sword_spell";
+    private const string SWORD_PREFIX = "sword_prefix";
+
+    /// Nested static table used to index abilities and names (heretic_paths_to_haunted_sword_abilities, :181). Never written to.
+    // tg: code/modules/antagonists/cult/cult_items.dm:181
+    private static readonly System.Collections.Frozen.FrozenDictionary<string, (System.Type[] wielder, System.Type[] sword, string prefix)> heretic_paths_to_haunted_sword_abilities = System.Collections.Frozen.FrozenDictionary.ToFrozenDictionary(new System.Collections.Generic.Dictionary<string, (System.Type[] wielder, System.Type[] sword, string prefix)>
+    {
+        [PATH_ASH] = (new[] { typeof(datum_action_cooldown_spell_jaunt_ethereal_jaunt_ash) }, new[] { typeof(datum_action_cooldown_spell_pointed_ash_beams) }, "ashen"),
+        [PATH_FLESH] = (new[] { typeof(datum_action_cooldown_spell_pointed_blood_siphon) }, new[] { typeof(datum_action_cooldown_spell_pointed_cleave) }, "sanguine"),
+        [PATH_VOID] = (new[] { typeof(datum_action_cooldown_spell_pointed_void_phase) }, new[] { typeof(datum_action_cooldown_spell_aoe_void_pull) }, "tenebrous"),
+        [PATH_BLADE] = (new[] { typeof(datum_action_cooldown_spell_pointed_projectile_furious_steel_haunted) }, new[] { typeof(datum_action_cooldown_spell_pointed_projectile_furious_steel_solo) }, "keen"),
+        [PATH_RUST] = (new[] { typeof(datum_action_cooldown_spell_cone_staggered_entropic_plume) }, new[] { typeof(datum_action_cooldown_spell_aoe_rust_conversion), typeof(datum_action_cooldown_spell_pointed_rust_construction) }, "rusted"),
+        [PATH_COSMIC] = (new[] { typeof(datum_action_cooldown_spell_conjure_cosmic_expansion) }, new[] { typeof(datum_action_cooldown_spell_pointed_projectile_star_blast) }, "astral"),
+        [PATH_LOCK] = (new[] { typeof(datum_action_cooldown_spell_pointed_burglar_finesse) }, new[] { typeof(datum_action_cooldown_spell_pointed_apetra_vulnera) }, "incisive"),
+        [PATH_MOON] = (new[] { typeof(datum_action_cooldown_spell_pointed_projectile_moon_parade) }, new[] { typeof(datum_action_cooldown_spell_pointed_mind_gate) }, "shimmering"),
+        [PATH_START] = (null, null, "stillborn"), // lol loser
+    });
+
+    // tg: code/modules/antagonists/cult/cult_items.dm:239
+    public override async DmTask<object> examine(mob user = null, params object[] __extra)
+    {
+        DmList dot = await base.examine(user, __extra) as DmList;
+
+        string examine_text;
+        if (Dm.truthy(bound))
+            examine_text = Dm.text("[] shines a dull, sickly green, the power emanating from it clearly bound by the runes on its blade. You could unbind it, and wield its fearsome power. But is it worth loosening the bindings of the spirit inside?", this);
+        else
+            examine_text = Dm.text("[] flares a bright and malicious pale lime shade. Someone has unbound the spirit within, and power now clearly resonates from inside the blade, barely restrained and brimming with fury. You may attempt to bind it once more, sealing the horror, or try to harness its strength as a blade.", this);
+
+        Dm.append(ref dot, span_cult(examine_text));
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/cult/cult_items.dm:263
+    public override async DmTask<object> ui_action_click(mob user = null, object actiontype = null)
+    {
+        var living = user as mob_living;
+        if (Dm.truthy(DOING_INTERACTION_WITH_TARGET(living, this)))
+            return null; // gtfo
+        if (Dm.truthy(bound))
+        {
+            await unbind_blade(user);
+            return null;
+        }
+        if (Dm.truthy(user.mind?.holy_role))
+            await on_priest_handle(living, actiontype);
+        else if (Dm.truthy(IS_CULTIST_OR_CULTIST_MOB(user)))
+            await on_cultist_handle(living, actiontype);
+        else if (IS_HERETIC_OR_MONSTER(user) || IS_LUNATIC(user))
+            await on_heresy_handle(living, actiontype);
+        else if (Dm.truthy(IS_WIZARD(user)))
+            await on_wizard_handle(living, actiontype);
+        else
+            await on_normie_handle(living, actiontype);
+        return null;
+    }
+
+    // tg: code/modules/antagonists/cult/cult_items.dm:281
+    public virtual async DmTask<object> on_priest_handle(mob_living user = null, object actiontype = null)
+    {
+        user.visible_message(span_cult_bold(I18n.T("You begin chanting the holy hymns of []...", GLOB.deity)),
+            span_cult_bold(I18n.T("[] begins chanting while holding [] aloft...", user, this)));
+        if (!Dm.truthy(await do_after(user, 6 * SECONDS, this)))
+        {
+            to_chat(user, span_notice(I18n.T("You were interrupted!")));
+            return null;
+        }
+        playsound(user, "sound/effects/pray_chaplain.ogg", 60, TRUE);
+        return TRUE;
+    }
+
+    // tg: code/modules/antagonists/cult/cult_items.dm:290
+    public virtual async DmTask<object> on_cultist_handle(mob_living user = null, object actiontype = null)
+    {
+        var binding_implements = Dm.list(typeof(obj_item_melee_cultblade_dagger), typeof(obj_item_melee_sickly_blade_cursed));
+        if (!Dm.truthy(user.is_holding_item_of_types(binding_implements)))
+        {
+            to_chat(user, span_notice(I18n.T("You need to hold a ritual dagger to bind []!", this)));
+            return null;
+        }
+
+        user.visible_message(span_cult_bold(I18n.T("You begin slicing open your palm on top of []...", this)),
+            span_cult_bold(I18n.T("[] begins slicing open [] palm on top of []...", user, user.p_their(), this)));
+        if (!Dm.truthy(await do_after(user, 6 * SECONDS, this)))
+        {
+            to_chat(user, span_notice(I18n.T("You were interrupted!")));
+            return null;
+        }
+        playsound(user, "sound/items/weapons/slice.ogg", 30, TRUE);
+        return TRUE;
+    }
+
+    // tg: code/modules/antagonists/cult/cult_items.dm:304
+    public virtual async DmTask<object> on_heresy_handle(mob_living user = null, object actiontype = null)
+    {
+        var binding_implements = Dm.list(typeof(obj_item_clothing_neck_eldritch_amulet), typeof(obj_item_clothing_neck_heretic_focus));
+        if (!Dm.truthy(user.is_holding_item_of_types(binding_implements)))
+        {
+            to_chat(user, span_notice(I18n.T("You need to hold a focus to bind []!", this)));
+            return null;
+        }
+
+        user.visible_message(span_cult_bold(I18n.T("You channel the Mansus through your focus, empowering the sealing runes...")),
+            span_cult_bold(I18n.T("[] holds up their eldritch focus on top of [] and begins concentrating...", user, this)));
+        if (!Dm.truthy(await do_after(user, 6 * SECONDS, this)))
+        {
+            to_chat(user, span_notice(I18n.T("You were interrupted!")));
+            return null;
+        }
+        return TRUE;
+    }
+
+    // tg: code/modules/antagonists/cult/cult_items.dm:317
+    public virtual async DmTask<object> on_wizard_handle(mob_living user = null, object actiontype = null)
+    {
+        user.visible_message(span_cult_bold(I18n.T("You begin quickly and nimbly casting the sealing runes.")),
+            span_cult_bold(I18n.T("[] begins tracing anti-light runes on []...", user, this)));
+        if (!Dm.truthy(await do_after(user, 3 * SECONDS, this)))
+        {
+            to_chat(user, span_notice(I18n.T("You were interrupted!")));
+            return null;
+        }
+        return TRUE;
+    }
+
+    // tg: code/modules/antagonists/cult/cult_items.dm:324
+    public virtual async DmTask<object> on_normie_handle(mob_living user = null, object actiontype = null)
+    {
+        var binding_implements = Dm.list(typeof(obj_item_book_bible));
+        if (!Dm.truthy(user.is_holding_item_of_types(binding_implements)))
+        {
+            to_chat(user, span_notice(I18n.T("You need to wield a bible to bind []!", this)));
+            return null;
+        }
+
+        string passage = Dm.text("[] []:[]", pick(GLOB.first_names_male), rand(1, 9), rand(1, 25)); // Space Bibles will have Alejandro 9:21 passages, as part of the Very New Testament.
+        user.visible_message(span_cult_bold(I18n.T("You start reading aloud the passage in []...", passage)),
+            span_cult_bold(I18n.T("[] starts reading aloud the passage in []...", user, passage)));
+        if (!Dm.truthy(await do_after(user, 12 * SECONDS, this)))
+        {
+            to_chat(user, span_notice(I18n.T("You were interrupted!")));
+            return null;
+        }
+
+        await rebind_blade(user);
+        return null;
+    }
+
+    // tg: code/modules/antagonists/cult/cult_items.dm:339
+    public virtual async DmTask unbind_blade(mob user = null)
+    {
+        var holup = await tgui_alert(user, "Are you sure you wish to unseal the spirit within?", "Sealed Evil In A Jar", Dm.list("I need the power!", "Maybe not..."));
+        if (!Dm.eq(holup, "I need the power!"))
+            return;
+        to_chat(user, span_cult_bold(I18n.T("You start focusing on the power of the blade, letting it guide your fingers along the inscribed runes...")));
+        if (!Dm.truthy(await do_after(user, 5 * SECONDS, this)))
+        {
+            to_chat(user, span_notice(I18n.T("You were interrupted!")));
+            return;
+        }
+        visible_message(span_danger(I18n.T("[] has unbound []!", user, this)));
+        bound = FALSE;
+        foreach (datum_action_cooldown_spell sword_spell in Dm.each<datum_action_cooldown_spell>(path_sword_actions))
+            await sword_spell.Grant(trapped_entity);
+        foreach (datum_action_cooldown_spell wielder_spell in Dm.each<datum_action_cooldown_spell>(path_wielder_actions))
+            await wielder_spell.Grant(user);
+        free_use = TRUE;
+        force += 5;
+        armour_penetration += 10;
+        light_range += 3;
+        await trapped_entity.update_mob_action_buttons();
+
+        playsound(this, "sound/misc/insane_low_laugh.ogg", 200, TRUE); //quiet
+        binding_filters_update();
+    }
+
+    // tg: code/modules/antagonists/cult/cult_items.dm:362
+    public virtual async DmTask rebind_blade(mob user = null)
+    {
+        visible_message(span_danger(I18n.T("[] has bound []!", user, this)));
+        bound = TRUE;
+        force -= 5;
+        armour_penetration -= 10;
+        free_use = FALSE; // it's a cult blade and you sealed away the other power.
+        light_range -= 3;
+        foreach (datum_action_cooldown_spell sword_spell in Dm.each<datum_action_cooldown_spell>(path_sword_actions))
+            await sword_spell.Remove(trapped_entity);
+        foreach (datum_action_cooldown_spell wielder_spell in Dm.each<datum_action_cooldown_spell>(path_wielder_actions))
+            await wielder_spell.Remove(user);
+        await trapped_entity.update_mob_action_buttons();
+
+        playsound(this, "sound/effects/hallucinations/wail.ogg", 20, TRUE); // add BOUND alert and UNBOUND
+        binding_filters_update();
+    }
+
+    // tg: code/modules/antagonists/cult/cult_items.dm:378
+    [DmParams("mapload", "soul_to_bind", "awakener", "do_bind")]
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        var soul_to_bind = Dm.arg<mob>(__extra, 0);
+        var awakener = Dm.arg<mob>(__extra, 1);
+        object do_bind = Dm.arg(__extra, 2) ?? TRUE;
+        add_traits(Dm.list(TRAIT_CASTABLE_LOC, TRAIT_SPELLS_TRANSFER_TO_LOC), INNATE_TRAIT);
+        if (Dm.truthy(do_bind) && !Dm.truthy(mapload))
+            Waiting.NoSleep(bind_soul(soul_to_bind, awakener));
+        binding_filters_update();
+        _addtimer(Dm.@new<datum_callback>(this, nameof(start_glow_loop)), rand(0.1f * SECONDS, 1.9f * SECONDS), file: "code/modules/antagonists/cult/cult_items.dm", line: 384);
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/cult/cult_items.dm:386
+    public virtual async DmTask bind_soul(mob soul_to_bind = null, mob awakener = null)
+    {
+        var trapped_mind = soul_to_bind?.mind;
+
+        if (trapped_mind == null)
+            return; // Can't do anything further down the list
+
+        await AddComponent(typeof(datum_component_spirit_holding),
+            Dm.named("soul_to_bind", trapped_mind),
+            Dm.named("awakener", awakener),
+            Dm.named("allow_renaming", FALSE),
+            Dm.named("allow_channeling", FALSE),
+            Dm.named("allow_exorcism", FALSE));
+
+        // Get the heretic's new body and antag datum.
+        trapped_entity = trapped_mind.current as mob_living;
+        trapped_entity.PossessByPlayer(trapped_mind.key);
+        var heretic_holder = GET_HERETIC(trapped_entity);
+        if (heretic_holder == null)
+            _stack_trace(Dm.text("[] in but not a heretic on the heretic soul blade.", soul_to_bind), "code/modules/antagonists/cult/cult_items.dm", 402);
+
+        // Give the spirit a spell that lets them try to fly around.
+        var fling_act = Dm.@new<datum_action_cooldown_spell_pointed_sword_fling>(trapped_mind, this);
+        await fling_act.Grant(trapped_entity);
+
+        // Set the sword's path for spell selection.
+        heretic_path = heretic_holder?.heretic_path?.route ?? PATH_START;
+
+        // Copy the objectives to keep for roundend, remove the datum as neither us nor the heretic need it anymore
+        DmList copied_objectives = heretic_holder != null ? heretic_holder.objectives.Copy() : Dm.list();
+        await trapped_entity.mind.remove_antag_datum(typeof(datum_antagonist_heretic));
+
+        // Add the fallen antag datum, give them a heads-up of what's happening.
+        var bozo = Dm.@new<datum_antagonist_soultrapped_heretic>();
+        foreach (object objective in Dm.each(copied_objectives))
+            Dm.combine(ref bozo.objectives, objective);
+        await trapped_entity.mind.add_antag_datum(bozo);
+
+        var path_spells = heretic_paths_to_haunted_sword_abilities[Dm.str(heretic_path)];
+        name = Dm.text("[] []", path_spells.prefix, name);
+
+        // Creating the path spells.
+        // The sword is created bound - so we do not grant it the spells just yet, but we still create and store them.
+        if (path_spells.sword != null)
+        {
+            foreach (var sword_spell in path_spells.sword)
+            {
+                var instanced_spell = await Dm.new_async(sword_spell, trapped_entity) as datum_action_cooldown_spell;
+                LAZYADD(ref path_sword_actions, instanced_spell);
+                instanced_spell.overlay_icon_state = "bg_cult_border"; // for flavor, and also helps distinguish
+            }
+        }
+
+        if (path_spells.wielder != null)
+        {
+            foreach (var wielder_spell in path_spells.wielder)
+            {
+                var instanced_spell = await Dm.new_async(wielder_spell, trapped_entity) as datum_action_cooldown_spell;
+                LAZYADD(ref path_wielder_actions, instanced_spell);
+                instanced_spell.overlay_icon_state = "bg_cult_border";
+            }
+        }
+
+        binding_filters_update();
+    }
+
+    // tg: code/modules/antagonists/cult/cult_items.dm:451
+    public override async DmTask equipped__proc(mob user = null, object slot = null, float? initial = null)
+    {
+        await base.equipped__proc(user, slot, initial);
+        if (!Dm.truthy(Dm.bitand(slot, ITEM_SLOT_HANDS)) || Dm.truthy(bound))
+            return;
+        foreach (datum_action_cooldown_spell wielder_spell in Dm.each<datum_action_cooldown_spell>(path_wielder_actions))
+            await wielder_spell.Grant(user);
+        binding_filters_update();
+    }
+
+    // tg: code/modules/antagonists/cult/cult_items.dm:459
+    public override async DmTask<object> dropped(mob user = null, float? silent = null, params object[] __extra)
+    {
+        object dot = await base.dropped(user, silent, __extra);
+        foreach (datum_action_cooldown_spell wielder_spell in Dm.each<datum_action_cooldown_spell>(path_wielder_actions))
+            await wielder_spell.Remove(user);
+        binding_filters_update();
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/cult/cult_items.dm:465
+    public virtual void binding_filters_update(mob user = null)
+    {
+        object h_color = heretic_path != null ? GLOB.heretic_path_to_color[heretic_path] : "#FF00FF";
+
+        // on bound
+        if (Dm.truthy(bound))
+        {
+            remove_filter("unbound_ray", update: FALSE);
+            add_filter("bind_glow", 2, Dm.list(Dm.kv("type", "outline"), Dm.kv("color", h_color), Dm.kv("size", 0.1f)));
+            return;
+        }
+
+        // on unbound
+        // we re-add this every time it's picked up or dropped
+        remove_filter("bind_glow", update: FALSE);
+        add_filter(name: "unbound_ray", priority: 1, @params: Dm.list(
+            Dm.kv("type", "rays"),
+            Dm.kv("size", 16),
+            Dm.kv("color", COLOR_HERETIC_GREEN), // the sickly green of the heretic leaking through
+            Dm.kv("density", 16)));
+        // because otherwise the animations stack and it looks ridiculous
+        object ray_filter = get_filter("unbound_ray");
+        animate(ray_filter, Dm.named("offset", 100), Dm.named("time", 2 * MINUTES), Dm.named("loop", -1), Dm.named("flags", ANIMATION_PARALLEL)); // Absurdly long animate so nobody notices it hitching when it loops
+        animate(Dm.named("offset", 0), Dm.named("time", 2 * MINUTES));
+    }
+
+    // tg: code/modules/antagonists/cult/cult_items.dm:489
+    public virtual void start_glow_loop()
+    {
+        object filter = get_filter("bind_glow");
+        if (filter == null)
+            return;
+
+        animate(filter, Dm.named("alpha", 110), Dm.named("time", 1.5f * SECONDS), Dm.named("loop", -1));
+        animate(Dm.named("alpha", 40), Dm.named("time", 2.5f * SECONDS));
+    }
+}
+
+// tg: code/modules/antagonists/cult/cult_items.dm:250
+public partial class datum_action_item_action_haunted_blade : datum_action_item_action
+{
+    // tg: code/modules/antagonists/cult/cult_items.dm:255
+    public override void apply_button_icon(atom_movable_screen_movable_action_button button = null, float? force = null)
+    {
+        var blade = target as obj_item_melee_cultblade_haunted;
+        if (blade != null)
+        {
+            button_icon_state = Dm.text("spirit_[]", Dm.truthy(blade.bound) ? "sealed" : "unsealed");
+            name = Dm.text("[] Spirit", Dm.truthy(blade.bound) ? "Unseal" : "Seal");
+        }
+
+        base.apply_button_icon(button, force);
+    }
+}
+
+// The free blade a cultist ghost wields: it cannot be dropped and vanishes when it leaves their hand.
+// tg: code/modules/antagonists/cult/cult_items.dm:501
+public partial class obj_item_melee_cultblade_ghost : obj_item_melee_cultblade
+{
+    // tg: code/modules/antagonists/cult/cult_items.dm:509
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        ADD_TRAIT(this, TRAIT_NODROP, CULT_TRAIT);
+        return dot;
+    }
+}

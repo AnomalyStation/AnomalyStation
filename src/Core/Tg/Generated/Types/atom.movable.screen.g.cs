@@ -2124,9 +2124,9 @@ public partial class atom_movable_screen_alert_nofactory : atom_movable_screen_a
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/alert.dm:646
-[DmPath("/atom/movable/screen/alert/bloodsense"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_alert_bloodsense : atom_movable_screen_alert
+// tg: code/_onclick/hud/screen_objects/alert.dm:646 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/alert/bloodsense")]
+public partial class atom_movable_screen_alert_bloodsense
 {
     public float? angle = 0; // tg: code/_onclick/hud/screen_objects/alert.dm:651
     public mob_living_basic_construct construct_owner; // tg: code/_onclick/hud/screen_objects/alert.dm:652

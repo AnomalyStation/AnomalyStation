@@ -1712,9 +1712,9 @@ public partial class datum_element_wears_collar
     }
 }
 
-// tg: code/datums/elements/pet_cult.dm:5
-[DmPath("/datum/element/cultist_pet"), DmGeneratedOnly, DmInert]
-public partial class datum_element_cultist_pet : datum_element
+// tg: code/datums/elements/pet_cult.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/element/cultist_pet")]
+public partial class datum_element_cultist_pet
 {
     public object pet_cult_icon; // tg: code/datums/elements/pet_cult.dm:8
     public object pet_cult_icon_state; // tg: code/datums/elements/pet_cult.dm:10
