@@ -58,6 +58,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Lamp shadows are no longer drawn again every frame on medium and higher graphics: a clearly higher frame rate near many lamps.
 - Furniture shadows no longer appear and vanish at your feet as you walk: every lamp with a shadow keeps them.
 - Room lamps keep their shadows much farther in crowded places and when you turn round: they take the shadows before small glows.
+- A tall room lit by lamps hung high no longer shows a lighter band on the upper half of its walls.
 - The AI's view turns round its eye instead of sliding sideways as you look around.
 - The game no longer keeps the previous round's world in memory after a round change, which made memory grow each round.
 - A player whose router changes their connection's port mid-game is no longer dropped from the server.

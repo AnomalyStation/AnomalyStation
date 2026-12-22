@@ -885,7 +885,7 @@ public partial class LightLayer : Node3D
                 TallRoomLight.FillMask(_tallMask, _cells, _stackLow, StackCount);
                 _tallMaskStale = false;
             }
-            TallRoomLight.CarryUp(texels, _tallMask, grid.Width, grid.Height, StackCount);
+            TallRoomLight.Share(texels, _tallMask, grid.Width, grid.Height, StackCount);
         }
         int height = grid.Height * StackCount;
         if (dark && (_zeroTexels == null || _zeroTexels.Length != texels.Length))
