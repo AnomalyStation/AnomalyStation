@@ -563,16 +563,17 @@ public static partial class LocomotionSeam
 
     /// <summary>
     /// DEVIATION(DV534): whether <paramref name="candidate"/>'s tile is within the hand's reach of <paramref name="mob"/>'s capsule
-    /// (<see cref="MotionMath.HandReach"/> from its centre), so tg's <c>get_spacemove_backup</c> may hold on to it; a mob without a
-    /// capsule on a turf reaches its range 1, as in tg.
+    /// (<see cref="MotionMath.HandReach"/> from its centre; a diagonal tile reaches farther when <paramref name="steering"/>, see
+    /// <see cref="MotionMath.InHandReach"/>), so tg's <c>get_spacemove_backup</c> may hold on to it; a mob without a capsule on a turf
+    /// reaches its range 1, as in tg.
     /// </summary>
-    public static bool InHandReach(mob mob, atom candidate)
+    public static bool InHandReach(mob mob, atom candidate, bool steering = false)
     {
         World world = World.CurrentOrNull;
         if (world == null || mob is not mob_living living || mob.loc is not turf || get_turf(candidate) is not turf t
             || !Seam.Of(world).Capsules.TryGetValue(mob.dm_id, out Capsule c) || !ReferenceEquals(c.Mob, living) || !c.OnGrid)
             return true;
-        return MotionMath.InHandReach(c.State.X, c.State.Y, (int)t.x, (int)t.y);
+        return MotionMath.InHandReach(c.State.X, c.State.Y, (int)t.x, (int)t.y, steering);
     }
 
     // DEVIATION(DV534): tg checks a drift's halt after each of its loop's moves (drift_handler.dm:153 after_move); the capsule drifts a
