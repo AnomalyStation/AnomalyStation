@@ -11762,6 +11762,8 @@
     {
       // Holographic barriers (holosign.dm): the projection's first frame node only, a live frame playing tg's flicker; an opened barrier shows holosign_pass.
       "id": "holobarrier_security",
+      "scale": 0.802,
+      "offset": [ 0, -0.095, 0 ],
       "icons": ["icons/effects/holosigns.dmi"],
       "states": ["holosign_sec"],
       "rule": "single",

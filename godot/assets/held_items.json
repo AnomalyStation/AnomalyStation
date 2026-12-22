@@ -144,11 +144,11 @@
   },
   "icons/obj/custom/stepladder.dmi:stepladder_folded": {
     "yaw": -3,
-    "pitch": -30,
-    "roll": -63,
-    "scale": 1.47,
+    "pitch": -28,
+    "roll": -29,
+    "scale": 1.6,
     "x": -0.083,
-    "y": -0.148,
+    "y": -0.291,
     "z": 0.083
   },
   "icons/obj/devices/mecha_equipment.dmi:mecha_disabler": {
