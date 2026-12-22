@@ -43,6 +43,26 @@ public static class ModelOverlays
     }
 
     /// <summary>
+    /// The overlay a <see cref="ModelPart.ShowsOverlay"/> part shows: the first one it names (<see cref="ModelPart.Overlays"/>), or, naming none, the first one
+    /// no other part of the model names (an AI core's screen, whose face is any of tg's displays, beside its indicator lights).
+    /// </summary>
+    public static bool TryShownBy(ModelPart part, ModelEntry model, IAppearanceSource source, AppearanceEntry root, out TableRef reference, out string state)
+    {
+        foreach ((TableRef overlay, AppearanceEntry entry) in All(source, root))
+        {
+            state = source.ResolveString(entry.IconState) ?? string.Empty;
+            string name = state;
+            if (part.Overlays.Length > 0 ? !part.Overlays.Contains(name) : model.Parts.Values.Any(p => p.Overlays.Contains(name)))
+                continue;
+            reference = overlay;
+            return true;
+        }
+        reference = default;
+        state = null;
+        return false;
+    }
+
+    /// <summary>
     /// The states of the root's emissives (EMISSIVE_PLANE overlays whose colour matrix lights a channel, tg's emissive_appearance), nested ones too; the
     /// blockers (alpha only) are not. A model's <c>glowOverlays</c> may name them.
     /// </summary>

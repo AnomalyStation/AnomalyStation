@@ -138,6 +138,10 @@ public sealed record ModelPart(string File, string Node, System.Numerics.Vector2
     public ModelFrame LiveFrame(ModelFrame authored)
         => Picture == "appearance" && authored != null ? authored with { State = null } : authored;
 
+    /// <summary>For a model-textured surface: it shows one overlay of the appearance alone (<see cref="ModelOverlays.TryShownBy"/>), see-through round it, playing its
+    /// animation and glowing while tg gives it an emissive; without such an overlay it is not drawn.</summary>
+    public bool ShowsOverlay => Picture == "overlay";
+
     /// <summary>Its name in the entry's parts (a smoothing kit's module: <c>single</c>, <c>end</c>, ...).</summary>
     public string Name { get; init; } = string.Empty;
 

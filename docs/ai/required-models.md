@@ -192,6 +192,11 @@ the client draws meanwhile.
 
 ## Machines
 
+- **Station AI core** (`modules/mob/living/silicon/ai/ai_defines.dm`, `icons/mob/silicon/ai.dmi`: the chosen core display states such as
+  `ai`, `ai-red`, `ai-empty`, `ai-crash` and the other faces, and the dead and card states): the AI's body, a heavy cabinet with a screen
+  on its front. Done (`structures/construction_wave/ai_core`): its screen shows tg's live display overlay (the chosen face, its animation,
+  the dead and empty screens) and its indicators tg's lights; the Cybersun ruin's core and the empty finished core share it.
+
 - **Limb grower** (gaps MD3, `game/machinery/limbgrower.dm`, `icons/obj/machines/limbgrower.dmi` states `limbgrower_idleoff`,
   `limbgrower_idleon`, `limbgrower_panelopen`, flicks `limbgrower_fill` and `limbgrower_unfill`): medbay's tank that grows limbs in
   green synthflesh, its vat filling and draining as a limb grows. Done (`machines/required_models/limb_grower`): its display shows tg's

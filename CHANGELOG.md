@@ -38,6 +38,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Changed
 
+- The AI core is a 3D cabinet with its chosen face alive on the screen, and its construction stages have new models.
 - The chat shows unread counts and the open tab in colour when not in use; its old lines fade after a minute (set it under the chat's gear).
 - Opening the Local, Radio or OOC chat tab switches what you type, and the T key, to that channel.
 - Ceilings are no longer darkened: they are drawn as bright as their tiles and lit like any other surface.

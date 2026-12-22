@@ -2177,6 +2177,19 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                     if (model.OverlayParts && piece.Frame?.State != null && !ModelFrame.Follows(piece.Frame.State, record.SeenState)
                         && !(overlays ??= ModelOverlayStates(record, entry).ToHashSet()).Contains(piece.Frame.State))
                         continue;
+                    if (partSpec.ShowsOverlay)
+                    {
+                        int missesBefore = _textures.Library.PendingMisses;
+                        if (piece.Frame != null && ModelOverlays.TryShownBy(partSpec, model, _tables, entry, out TableRef shownOverlay, out string overlayState)
+                            && TryModelOverlayPicture(shownOverlay, piece.Frame, out int shownPicture, out AtlasAnimation shownAnimation))
+                        {
+                            bool lit = (emissives ??= ModelOverlays.EmissiveStates(_tables, entry).ToHashSet()).Contains(overlayState);
+                            parts.Add((piece.Mesh, shownPicture, placements[i].Yaw, false, partSpec.Glow ?? (lit ? 1f : 0f), partSpec, false, piece.Pivot, shownAnimation));
+                        }
+                        else if (_textures.Library.PendingMisses != missesBefore)
+                            _awaitingIcons.Add(record); // its sheet still loads: built again when it is in (RetryAwaitingIcons)
+                        continue;
+                    }
                     // A live frame (ModelFrame): the thing's own picture as tg composes it now (its state, its overlays) for the frame's dir, while it shows the
                     // frame's state or a variant of it (a vending machine off or broken); else the frame the model was made from.
                     ModelFrame surfaceFrame = partSpec.LiveFrame(piece.Frame);

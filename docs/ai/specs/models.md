@@ -245,6 +245,11 @@ the sides and rear. Atlas identity compares decoded pixels and dimensions, allow
 Standard, bronze and modular consoles and both construction frames keep their authored metre scale. Computer construction states 0..4 and generic machine
 states box_0..2 select mutually exclusive parts; the generic machine chassis is not the computer chassis.
 
+A part with `picture: "overlay"` shows one overlay alone, animated, over the authored frame's UVs: the first of its own `overlays` the appearance has, or, naming
+none, the first overlay no other part of the entry names (the AI core's screen, any of some sixty displays, beside its lights). It glows while tg gives
+that overlay's state an emissive, and is not drawn without the overlay. The station AI and the Cybersun core are mobs, yet static props
+(`StaticPropRule`), so the map draws them by their model.
+
 Entries with `overlayFrames: true` play matching overlay surfaces independently, updating atlas IDs in place. Wide frames keep their original dimensions
 (bar signs use 64 x 32). Explicit glTF emission works even without an Overlay/Emission material name; a part's `glow` overrides it and `glowOverlays`
 enables it only while one of the specified source overlays is present. Source entity lights still supply room illumination.

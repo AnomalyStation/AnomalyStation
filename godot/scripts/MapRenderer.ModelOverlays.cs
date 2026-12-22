@@ -71,17 +71,20 @@ public partial class MapRenderer
         foreach ((TableRef reference, AppearanceEntry overlay) in ModelOverlays.All(_tables, entry))
         {
             if (_tables.ResolveString(overlay.IconState) == frame.State)
-            {
-                bool found = IsSquareFrame(frame)
-                    ? _atlas.TryPictureFacing(_tables, reference, frame.Dir, trim: false, out picture)
-                    : _atlas.TryPictureFrame(_tables, reference, frame.Width, frame.Height, out picture);
-                if (!found)
-                    return false;
-                _atlas.TryModelAnimation(_tables, reference, frame.Dir, frame.Width, frame.Height, out animation);
-                return true;
-            }
+                return TryModelOverlayPicture(reference, frame, out picture, out animation);
         }
         return false;
+    }
+
+    private bool TryModelOverlayPicture(TableRef reference, ModelFrame frame, out int picture, out AtlasAnimation animation)
+    {
+        animation = null;
+        bool found = IsSquareFrame(frame)
+            ? _atlas.TryPictureFacing(_tables, reference, frame.Dir, trim: false, out picture)
+            : _atlas.TryPictureFrame(_tables, reference, frame.Width, frame.Height, out picture);
+        if (found)
+            _atlas.TryModelAnimation(_tables, reference, frame.Dir, frame.Width, frame.Height, out animation);
+        return found;
     }
 
     private void StepModelOverlayFrames()

@@ -35,6 +35,12 @@ public static class StaticPropRule
     /// <summary>tg's crate mimic (mimic.dm): a mob wearing a crate's icon and states, batched as the crate's model so it looks like the crates around it.</summary>
     public const string MimicCratePrefix = "/mob/living/basic/mimic/crate";
 
+    /// <summary>The station AI and the Cybersun ruin's core (ai_defines.dm, cybersun_aicore.dm): mobs that are a cabinet standing in its place, batched as the AI core's model.</summary>
+    public const string AiPrefix = "/mob/living/silicon/ai", CybersunCorePrefix = "/mob/living/basic/cybersun_ai_core";
+
+    // A played one has a capsule as any player's mob, yet stands on its tile all the same.
+    private static bool IsCore(string typePath) => typePath != null && (PropKinds.Is(typePath, AiPrefix) || PropKinds.Is(typePath, CybersunCorePrefix));
+
     /// <summary>
     /// tg's Nar'Sie (narsie.dm): the entity layer centres her 16-tile picture on her tile as tg does (DV49's big icons); the batch has no
     /// such rule and read her pixel_y as a ground offset, so until her first step she stood 0.9 m south of her tile, untouched by those rules.
@@ -48,11 +54,11 @@ public static class StaticPropRule
     /// shot's effect (D176, <see cref="ShotLook"/>: the entity layer draws them in 3D; a projectile spawned in the batch drew tg's sprite there
     /// for its first tile, a tracer, a muzzle flash or an impact never left it), nor any other projectile, projectile effect or beam segment (DV77, DV78),
     /// nor tg's point arrow (DV232: in the batch it stood on the pointer's own tile, where tg spawns it), nor tg's foamed metal (DV247: a block of its picture).
-    /// A crate mimic is the one mob that is: drawn as a billboard it gave itself away among the crates' models.
+    /// A crate mimic is a mob that is: drawn as a billboard it gave itself away among the crates' models; so is an AI, whose body is its core.
     /// </summary>
     public static bool IsCandidate(string typePath, bool hasPos)
         // DV1103: the entity layer owns the same solid picture and hit geometry before and after a move.
-        => !hasPos && GroundSprite.For(typePath).Depth == 0f
+        => IsCore(typePath) || !hasPos && GroundSprite.For(typePath).Depth == 0f
             && !(typePath != null && (typePath.StartsWith("/mob", StringComparison.Ordinal) && !typePath.StartsWith(MimicCratePrefix, StringComparison.Ordinal) || typePath == HotspotType || typePath == BlastType
             || typePath.StartsWith(ParticlePrefix, StringComparison.Ordinal) || typePath.StartsWith(PointArrowPrefix, StringComparison.Ordinal) || typePath == MiningPingType || typePath == HologramType || typePath == NarsieType || ShotLook.KindOf(typePath) != ShotKind.None
             || typePath.StartsWith(FoamedMetalPrefix, StringComparison.Ordinal) || typePath.StartsWith(WoodenBarricadePrefix, StringComparison.Ordinal)

@@ -580,6 +580,23 @@
     "nearest": true,
     "triangles": 60
   },
+  "ai_core": {
+    "source": "assets/tg/icons/mob/silicon/ai.png",
+    "state": "ai-core",
+    "rect": [
+      192,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "33776c1b986aa00f00f250d3b37ca7e5c5a885fee65afcec50adf0ec1c9cb7b1",
+    "nearest": true,
+    "triangles": 144,
+    "overlays": {
+      "AI_screen": "ai",
+      "AI_lights": "lights_active"
+    }
+  },
   "ai_core_build_0": {
     "source": "assets/tg/icons/mob/silicon/ai.png",
     "state": "build_0",
@@ -591,7 +608,7 @@
     ],
     "source_sha256": "33776c1b986aa00f00f250d3b37ca7e5c5a885fee65afcec50adf0ec1c9cb7b1",
     "nearest": true,
-    "triangles": 140
+    "triangles": 124
   },
   "ai_core_build_1": {
     "source": "assets/tg/icons/mob/silicon/ai.png",
@@ -604,7 +621,7 @@
     ],
     "source_sha256": "33776c1b986aa00f00f250d3b37ca7e5c5a885fee65afcec50adf0ec1c9cb7b1",
     "nearest": true,
-    "triangles": 140
+    "triangles": 124
   },
   "ai_core_build_2": {
     "source": "assets/tg/icons/mob/silicon/ai.png",
@@ -617,7 +634,7 @@
     ],
     "source_sha256": "33776c1b986aa00f00f250d3b37ca7e5c5a885fee65afcec50adf0ec1c9cb7b1",
     "nearest": true,
-    "triangles": 140
+    "triangles": 124
   },
   "ai_core_build_3": {
     "source": "assets/tg/icons/mob/silicon/ai.png",
@@ -630,7 +647,7 @@
     ],
     "source_sha256": "33776c1b986aa00f00f250d3b37ca7e5c5a885fee65afcec50adf0ec1c9cb7b1",
     "nearest": true,
-    "triangles": 140
+    "triangles": 124
   },
   "ai_core_build_3b": {
     "source": "assets/tg/icons/mob/silicon/ai.png",
@@ -643,7 +660,7 @@
     ],
     "source_sha256": "33776c1b986aa00f00f250d3b37ca7e5c5a885fee65afcec50adf0ec1c9cb7b1",
     "nearest": true,
-    "triangles": 140
+    "triangles": 124
   },
   "ai_core_build_4": {
     "source": "assets/tg/icons/mob/silicon/ai.png",
@@ -656,7 +673,7 @@
     ],
     "source_sha256": "33776c1b986aa00f00f250d3b37ca7e5c5a885fee65afcec50adf0ec1c9cb7b1",
     "nearest": true,
-    "triangles": 140
+    "triangles": 124
   },
   "sink_frame": {
     "source": "assets/tg/icons/obj/watercloset.png",

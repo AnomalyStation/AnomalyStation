@@ -61,4 +61,25 @@ public sealed class EmissiveModelOverlayTests
         Assert.Equal(new[] { "bar_emissive", "light-emissive-on" }, ModelOverlays.EmissiveStates(_tables, look).OrderBy(s => s, StringComparer.Ordinal).ToArray());
         Assert.Equal(new[] { "light-on", "holder" }, States(look));
     }
+
+    [Theory]
+    [InlineData("ai-clown", "lights_active")]
+    [InlineData("ai-red_dead", "lights_dead")]
+    [InlineData(null, "lights_active")] // an AI with neither client nor mind: tg adds no screen
+    public void AnAiCoresScreenShowsWhateverDisplayItHasAndItsLightsTheirOwn(string display, string lights)
+    {
+        ModelEntry core = ModelCatalog.Parse("""
+            { "models": [ { "id": "core", "icons": [ "ai.dmi" ], "states": [ "ai-core" ], "rule": "single", "texture": "model",
+              "source": { "width": 2, "height": 2 }, "fit": { "width": "uniform", "height": 2 },
+              "parts": { "model": "a.glb", "screen": { "file": "a.glb", "picture": "overlay" },
+                         "lights": { "file": "a.glb", "picture": "overlay", "overlays": [ "lights_active", "lights_dead" ] } } } ] }
+            """).Entries.Single();
+        // the lights first, as death.dm adds them
+        AppearanceEntry root = display == null ? Root(_tables.Add("ai.dmi", lights), Emissive(lights))
+            : Root(_tables.Add("ai.dmi", lights), Emissive(lights), _tables.Add("ai.dmi", display), Emissive(display));
+        Assert.Equal(display != null, ModelOverlays.TryShownBy(core.Parts["screen"], core, _tables, root, out _, out string screen));
+        Assert.Equal(display, screen);
+        Assert.True(ModelOverlays.TryShownBy(core.Parts["lights"], core, _tables, root, out _, out string shown));
+        Assert.Equal(lights, shown);
+    }
 }

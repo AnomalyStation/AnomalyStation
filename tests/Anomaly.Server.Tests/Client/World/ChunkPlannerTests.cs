@@ -214,6 +214,10 @@ public sealed class ChunkPlannerTests
     [Theory]
     [InlineData("/mob/living/carbon/human", false, false)]
     [InlineData("/mob/living/basic/mouse", false, false)]
+    [InlineData("/mob/living/silicon/ai", false, true)] // an AI's body is its core, drawn as a model
+    [InlineData("/mob/living/silicon/ai", true, true)] // a played one has a capsule
+    [InlineData("/mob/living/basic/cybersun_ai_core", false, true)]
+    [InlineData("/mob/living/silicon/robot", false, false)]
     [InlineData("/obj/item/toolbox", true, false)]
     [InlineData("/obj/item/toolbox", false, true)]
     [InlineData("/obj/structure/chair", false, true)]

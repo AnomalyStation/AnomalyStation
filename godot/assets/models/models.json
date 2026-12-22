@@ -12281,13 +12281,29 @@
       "parts": {"model": "structures/construction_wave/windoor_secure_frame_02.glb"}
     },
     {
+      // The finished AI core (ai_core/_core.dm), the station AI (ai.dm) and the Cybersun ruin's core (cybersun_aicore.dm): the screen shows the
+      // chosen display, its dead twin or ai-empty, the indicators tg's lights.
+      "id": "ai_core",
+      "icons": ["icons/mob/silicon/ai.dmi"],
+      "states": ["ai-core"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 2.0, "height": 2.0},
+      "fit": {"width": "uniform", "height": 2.0},
+      "parts": {
+        "model": {"file": "structures/construction_wave/ai_core.glb", "node": "ai_core", "live": false},
+        "screen": {"file": "structures/construction_wave/ai_core.glb", "node": "AI_screen", "picture": "overlay"},
+        "lights": {"file": "structures/construction_wave/ai_core.glb", "node": "AI_lights", "picture": "overlay", "overlays": ["lights_active", "lights_dead"]}
+      }
+    },
+    {
       // The AI core's construction stages (ai_core.dm: build_[state], 3b with the brain in).
       "id": "ai_core_build_0",
       "icons": ["icons/mob/silicon/ai.dmi"],
       "states": ["build_0"],
       "rule": "single",
       "texture": "model",
-      "source": {"width": 1.826, "height": 2.0},
+      "source": {"width": 2.0, "height": 2.0},
       "fit": {"width": "uniform", "height": 2.0},
       "parts": {"model": "structures/construction_wave/ai_core_build_0.glb"}
     },
@@ -12297,7 +12313,7 @@
       "states": ["build_1"],
       "rule": "single",
       "texture": "model",
-      "source": {"width": 1.826, "height": 2.0},
+      "source": {"width": 2.0, "height": 2.0},
       "fit": {"width": "uniform", "height": 2.0},
       "parts": {"model": "structures/construction_wave/ai_core_build_1.glb"}
     },
@@ -12307,7 +12323,7 @@
       "states": ["build_2"],
       "rule": "single",
       "texture": "model",
-      "source": {"width": 1.826, "height": 2.0},
+      "source": {"width": 2.0, "height": 2.0},
       "fit": {"width": "uniform", "height": 2.0},
       "parts": {"model": "structures/construction_wave/ai_core_build_2.glb"}
     },
@@ -12317,7 +12333,7 @@
       "states": ["build_3"],
       "rule": "single",
       "texture": "model",
-      "source": {"width": 1.826, "height": 2.0},
+      "source": {"width": 2.0, "height": 2.0},
       "fit": {"width": "uniform", "height": 2.0},
       "parts": {"model": "structures/construction_wave/ai_core_build_3.glb"}
     },
@@ -12327,7 +12343,7 @@
       "states": ["build_3b"],
       "rule": "single",
       "texture": "model",
-      "source": {"width": 1.826, "height": 2.0},
+      "source": {"width": 2.0, "height": 2.0},
       "fit": {"width": "uniform", "height": 2.0},
       "parts": {"model": "structures/construction_wave/ai_core_build_3b.glb"}
     },
@@ -12337,7 +12353,7 @@
       "states": ["build_4"],
       "rule": "single",
       "texture": "model",
-      "source": {"width": 1.826, "height": 2.0},
+      "source": {"width": 2.0, "height": 2.0},
       "fit": {"width": "uniform", "height": 2.0},
       "parts": {"model": "structures/construction_wave/ai_core_build_4.glb"}
     },
