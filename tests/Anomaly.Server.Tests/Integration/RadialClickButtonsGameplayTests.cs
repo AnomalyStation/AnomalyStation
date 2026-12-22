@@ -56,8 +56,60 @@ public class RadialClickButtonsGameplayTests
         Assert.False(In(w, () => Dm.truthy(locker.locked)));
     }
 
-    [Fact]
-    public void A_table_flips_from_the_radials_Flip_and_not_on_either_click()
+    private static List<RadialEntry> TableEntries(RealHeadlessWorld w, RealHeadlessWorld.Player player, obj_structure_table table)
+    {
+        ClickTarget target = On(table);
+        var answers = new List<ContextHintsMessage>();
+        player.Client.ContextHintsReceived += answers.Add;
+        try
+        {
+            player.Session.Rehover();
+            Assert.True(player.Session.Hover(target, w.Now));
+            w.Run(Second);
+        }
+        finally
+        {
+            player.Client.ContextHintsReceived -= answers.Add;
+        }
+        ContextHintsMessage answer = answers.LastOrDefault(h => KeyChips.AnswerFor(h, target) != null);
+        Assert.NotNull(answer);
+        return RadialModel.Build(answer, 0, targetIsEntity: true);
+    }
+
+    private static void PickTableAction(RealHeadlessWorld.Player player, obj_structure_table table, List<RadialEntry> entries, string label, bool asList)
+    {
+        RadialEntry offered = Assert.Single(entries, e => e.Label is "Flip" or "Flip upright");
+        Assert.Equal(label, offered.Label);
+        Assert.Equal(RadialKind.Extra, offered.Kind);
+
+        var menu = new RadialModel();
+        RadialEntry choice;
+        if (asList)
+        {
+            menu.OpenSticky(entries, asList: true);
+            int index = entries.IndexOf(offered);
+            var layout = ItemListLayout.Place(menu.Entries, 320, 160, 1280, 720, 1, first: index);
+            int row = index - layout.First;
+            float rowCenter = layout.Bounds.Top + (row + 1.5f) * layout.RowHeight; // the list reserves its first row for the title
+            menu.AimList(layout, layout.Bounds.Left + 10, rowCenter);
+            Assert.Equal(RadialOutcome.Choice, menu.PickSticky(PlayAction.PrimaryClick, out choice));
+        }
+        else
+        {
+            menu.Press(0);
+            Assert.True(menu.Update(RadialModel.HoldSeconds));
+            menu.SetEntries(entries);
+            Assert.True(menu.AimAtLabel(label));
+            Assert.Equal(RadialOutcome.Choice, menu.Release(RadialModel.HoldSeconds, out choice));
+        }
+        Assert.Equal(offered, choice);
+        Assert.True(player.Session.ContextPick(On(table), choice.Label));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void A_tables_offered_flip_and_reverse_run_after_the_delay(bool withWrench)
     {
         using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 5312, TimeoutSteps = 8000 });
         RealHeadlessWorld.Player p = w.Join("Alice");
@@ -67,21 +119,81 @@ public class RadialClickButtonsGameplayTests
             foreach (obj_item held in new[] { me.get_item_for_held_index(1) as obj_item, me.get_item_for_held_index(2) as obj_item })
                 if (held != null)
                     qdel(held);
+            if (withWrench)
+                Assert.True(Dm.truthy(Waiting.NoSleep(me.put_in_active_hand(Dm.@new<obj_item_wrench>(me.loc)))));
+            ((mob_living)me).set_combat_mode(Dm.FALSE);
             return 0;
         });
         var table = Beside<obj_structure_table>(w, me, Dm.EAST);
         w.Run(Second);
         Assert.True(In(w, () => Dm.truthy(table.can_flip)));
 
-        Click(w, p, table, ClickButton.Left, 4 * Second);
-        Assert.False(In(w, () => Dm.truthy(table.is_flipped)), "an empty hand's left click does not flip it");
+        if (!withWrench)
+        {
+            Click(w, p, table, ClickButton.Left, 4 * Second);
+            Assert.False(In(w, () => Dm.truthy(table.is_flipped)), "a bare left click does not flip it");
+            Click(w, p, table, ClickButton.Right, 8 * Second);
+            Assert.False(In(w, () => Dm.truthy(table.is_flipped)), "DV503 leaves the table upright after a bare right click");
+        }
 
-        Click(w, p, table, ClickButton.Right, 8 * Second);
-        Assert.False(In(w, () => Dm.truthy(table.is_flipped)), "DV503: the right click does not flip it");
+        List<RadialEntry> upright = TableEntries(w, p, table);
+        Assert.Contains(upright, e => e.Label == "Climb" && e.Kind == RadialKind.DropSelf);
+        PickTableAction(p, table, upright, "Flip", asList: withWrench);
+        w.Run(Second);
+        Assert.False(In(w, () => Dm.truthy(table.is_flipped)), "the flip still takes time");
+        w.Run(7 * Second);
+        Assert.True(In(w, () => Dm.truthy(table.is_flipped)));
 
-        Assert.True(p.Session.ContextPick(On(table), "Flip"));
-        w.Run(8 * Second); // tg's do_after: max_integrity * 0.25 deciseconds
-        Assert.True(In(w, () => Dm.truthy(table.is_flipped)), "the radial's Flip flips it");
+        if (!withWrench)
+        {
+            Click(w, p, table, ClickButton.Right, 8 * Second);
+            Assert.True(In(w, () => Dm.truthy(table.is_flipped)), "a bare right click leaves a flipped table on its side");
+        }
+        List<RadialEntry> flipped = TableEntries(w, p, table);
+        PickTableAction(p, table, flipped, "Flip upright", asList: withWrench);
+        w.Run(Second);
+        Assert.True(In(w, () => Dm.truthy(table.is_flipped)), "the reverse flip still takes time");
+        w.Run(7 * Second);
+        Assert.False(In(w, () => Dm.truthy(table.is_flipped)));
+
+        if (withWrench)
+        {
+            RadialEntry deconstruct = Assert.Single(TableEntries(w, p, table), e => e.Label == "Deconstruct");
+            Assert.Equal(RadialKind.Hint, deconstruct.Kind);
+            Assert.Equal(ClickButton.Right, deconstruct.Button);
+            Assert.Equal(ClickModifiers.None, deconstruct.Modifiers);
+            Assert.True(p.Session.Click(On(table), deconstruct.Button, deconstruct.Modifiers));
+            w.Run(8 * Second);
+            Assert.True(In(w, () => QDELETED(table)));
+        }
+        else
+        {
+            RadialEntry stale = Assert.Single(flipped, e => e.Label == "Flip upright");
+            Assert.True(p.Session.ContextPick(On(table), stale.Label));
+            w.Run(8 * Second);
+            Assert.False(In(w, () => Dm.truthy(table.is_flipped)), "the server rechecks a stale choice against the current state");
+        }
+        Assert.Equal(0, w.World.RuntimeErrorCount);
+    }
+
+    [Fact]
+    public void A_rolling_table_and_an_unreachable_table_have_no_flip_action()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 5316, TimeoutSteps = 8000 });
+        RealHeadlessWorld.Player player = w.Join("Alice");
+        mob me = w.MobOf(player);
+        var rolling = Beside<obj_structure_table_rolling>(w, me, Dm.EAST);
+        var distant = In(w, () => Dm.@new<obj_structure_table>(get_step(get_step(me, Dm.WEST), Dm.WEST)));
+        w.Run(Second);
+
+        foreach (obj_structure_table table in new obj_structure_table[] { rolling, distant })
+        {
+            Assert.DoesNotContain(TableEntries(w, player, table), e => e.Label is "Flip" or "Flip upright");
+            Assert.True(player.Session.ContextPick(On(table), "Flip"));
+            w.Run(8 * Second);
+            Assert.False(In(w, () => Dm.truthy(table.is_flipped)));
+        }
+        Assert.Equal(0, w.World.RuntimeErrorCount);
     }
 
     // microwave.dm:510 ui_interact: with ingredients in it tg shows its radial (eject, cook, charge) and acts only on the pick

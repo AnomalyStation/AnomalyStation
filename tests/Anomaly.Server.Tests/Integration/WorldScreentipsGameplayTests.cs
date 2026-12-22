@@ -121,8 +121,7 @@ public class WorldScreentipsGameplayTests
         Assert.Equal(runtimes, w.World.RuntimeErrorCount);
     }
 
-    // tg's wall context (walls.dm:63) names rods' wall support and nothing for a welder; a table's (tables_racks.dm:183) a wrench's
-    // deconstruction and, through its bare-hand element, the flip
+    // The wall keeps its tool context. The table keeps its secondary tool clicks, with Flip handled by the radial under DV503.
     [Fact]
     public void A_wall_and_a_table_name_tgs_tool_lines()
     {
@@ -145,9 +144,11 @@ public class WorldScreentipsGameplayTests
 
         var top = new ClickTarget(TargetKind.Entity, In(w, () => table.dm_id), 0, 0, 0, 16, 16);
         List<ContextHint> hand = Look(w, alice, body, hints, top, null);
-        Assert.True(hand.Contains(new ContextHint(ClickButton.Right, ClickModifiers.None, "Flip")), Seen(hand));
+        Assert.DoesNotContain(hand, h => h.Label is "Flip" or "Flip upright");
         List<ContextHint> wrench = Look(w, alice, body, hints, top, () => Dm.@new<obj_item_wrench>(body.loc));
         Assert.True(wrench.Contains(new ContextHint(ClickButton.Right, ClickModifiers.None, "Deconstruct")), Seen(wrench));
+        List<ContextHint> screwdriver = Look(w, alice, body, hints, top, () => Dm.@new<obj_item_screwdriver>(body.loc));
+        Assert.True(screwdriver.Contains(new ContextHint(ClickButton.Right, ClickModifiers.None, "Disassemble")), Seen(screwdriver));
         Assert.Equal(runtimes, w.World.RuntimeErrorCount);
     }
 }
