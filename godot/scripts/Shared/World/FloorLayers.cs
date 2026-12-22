@@ -123,6 +123,9 @@ public static class FloorLayers
                 return gameBase + 16 + Sub(layer - HighPipe);
             if (layer >= TramFloor - 0.005f && layer < TramFloor + 0.005f)
                 return gameBase + 17;
+            // A navigation beacon is set into the floor (floor.dmi), though tg gives it the layer of the low objects: over the pipes and pumps, under the high pipes.
+            if (typePath != null && PropKinds.Is(typePath, "/obj/machinery/navbeacon"))
+                return gameBase + 15.5f;
             // The cleanables tg moves to the game plane (the ants at LOW_OBJ_LAYER; ash, garbage, a chemical pile, wrapping shreds at CLEANABLE_OBJECT_LAYER; gibs and rubble
             // at GIB_LAYER) are still dirt on the floor: they lie on it, in that order, over a tram's platform. A cobweb (WALL_OBJ_LAYER) and the splatters on windows
             // (ABOVE_WINDOW_LAYER) stay upright.

@@ -246,7 +246,7 @@ public static class PropKinds
     /// <summary>
     /// Flat floor equipment that tg draws mid-frame in the top-down view (the icon has 4 to 7 clear rows under what is drawn, which at 2 m per 32 pixels held a holopad 0.4 m above the
     /// floor): the picture rests on the floor instead (M3 R3, "check that machines and structures stand on the floor"). The things that stand up (a disposal bin, a toilet) keep their
-    /// picture's place, and the wall fixtures (a sink, a shower) are mounted high on purpose. M3 R5 (D122): the holopad, the navigation beacon, the AI slipper and the igniter are on tg's
+    /// picture's place, and the wall fixtures (a sink, a shower) are mounted high on purpose. M3 R5 (D122): the holopad, the AI slipper and the igniter are on tg's
     /// floor plane, so they lie flat (<see cref="FloorLayers"/>) whenever the appearance says its plane and layer; this list is what they were before, and what a feed that sends
     /// neither still gets.
     /// </summary>
@@ -262,7 +262,7 @@ public static class PropKinds
 
     private static readonly string[] FlatFloorEquipment =
     {
-        "/obj/machinery/holopad", "/obj/machinery/navbeacon", "/obj/machinery/ai_slipper", "/obj/machinery/igniter", "/obj/structure/marker_beacon",
+        "/obj/machinery/holopad", "/obj/machinery/ai_slipper", "/obj/machinery/igniter", "/obj/structure/marker_beacon",
         "/obj/machinery/power/solar", "/obj/machinery/power/tracker", "/obj/machinery/hydroponics/soil",
     };
 

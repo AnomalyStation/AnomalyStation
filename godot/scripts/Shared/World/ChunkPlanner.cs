@@ -694,6 +694,13 @@ public static class ChunkPlanner
             case RenderKind.Firelock:
             case RenderKind.DoorAssembly:
             case RenderKind.Curtain:
+                offsetX = offsetY = 0f;
+                // A curtain hangs where the mapper turned it; SOUTH is every type's default and says nothing, so it hangs across the passage.
+                if (shape == RenderKind.Curtain && WallMounts.IsCardinal(e.Dir) && e.Dir != ByondDirConst.South)
+                {
+                    pieceFace = e.Dir == ByondDirConst.North ? ByondDirConst.North : ByondDirConst.East;
+                    break;
+                }
                 // Across the passage it closes (D121): its own cell's face when the plan already decided it, else the rule (and the doors beside it).
                 // A door over open space straight above another (a two-level station's tall doorway or window) stands as the one under it: no floors
                 // on its own level say which way the passage runs.
@@ -702,7 +709,6 @@ public static class ChunkPlanner
                     pieceFace = probe.DoorFace?.Invoke(e.X, e.Y, e.Z) ?? 0;
                 if (pieceFace == 0)
                     pieceFace = DoorAxis.Choose(e.X, e.Y, e.Z, probe.Class, probe.DoorFace, e.Dir);
-                offsetX = offsetY = 0f;
                 break;
             default:
                 offsetX = offsetY = 0f;

@@ -3514,6 +3514,10 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     public bool OpenBelow(int x, int y, int z)
         => _replica != null && z > 1 && InMap(x, y, z) && _replica.IsLinkedBelow(z) && KindOf(_replica.TurfTypeIndexAt(x, y, z)) == TurfKind.Void;
 
+    /// <summary>The way a curtain is drawn to hang (NORTH or EAST); 0 for any other thing.</summary>
+    public byte CurtainFace(long entityId)
+        => _records.TryGetValue(entityId, out StaticRecord record) && record.Placed.Shape == RenderKind.Curtain ? record.Placed.Face : (byte)0;
+
     /// <summary>True when a 3D model draws the static thing (its way to face is the model's turn; a picture's is one of its sides).</summary>
     public bool DrawnByModel(long entityId) => _records.TryGetValue(entityId, out StaticRecord record) && (record.Model != null || record.ModelOverride != null);
 

@@ -52,6 +52,10 @@ public sealed class MapTurnsTests
         // a turf turns the dir it has, an area nothing
         Assert.Equal("/turf/open/floor/iron", Text(MapTurns.Turned(Member("/turf/open/floor/iron"), clockwise: true)));
         Assert.Equal("/turf/open/floor/iron{dir = 4}", Text(MapTurns.Turned(Member("/turf/open/floor/iron{dir = 1}"), clockwise: true)));
+        // a curtain turns from the way it hangs, between its two ways; an unseen one the map does not turn is left to its surroundings
+        Assert.Equal("/obj/structure/curtain{dir = 4}", Text(MapTurns.Turned(Member("/obj/structure/curtain{dir = 1}"), clockwise: true, facing: 1)));
+        Assert.Equal("/obj/structure/curtain{dir = 1}", Text(MapTurns.Turned(Member("/obj/structure/curtain"), clockwise: true, facing: 4)));
+        Assert.Equal("/obj/structure/curtain", Text(MapTurns.Turned(Member("/obj/structure/curtain"), clockwise: true)));
         Assert.Equal("/area/space", Text(MapTurns.Turned(Member("/area/space"), clockwise: true)));
     }
 

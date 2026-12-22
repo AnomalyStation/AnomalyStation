@@ -1217,9 +1217,11 @@ public partial class GameScene
         MapDocument map = _editor.Document;
         if (map.InStep)
             return;
-        // the way a thing is seen to face: the game turns some by its own rules (a closet away from the wall behind it), whatever the map says
+        // the way a thing is seen to face: the game turns some by its own rules (a closet away from the wall behind it), whatever the map says,
+        // and a curtain hangs across its passage
         int Facing(int x, int y, int z, int member)
-            => _editor.Feed.Shown && _editor.Feed.ThingOf(x, y, z, member) is var id and not 0 && _editor.Feed.Replica.TryGet(id, out ReplicaEntity thing) ? thing.State.Dir : 0;
+            => _editor.Feed.Shown && _editor.Feed.ThingOf(x, y, z, member) is var id and not 0 && _editor.Feed.Replica.TryGet(id, out ReplicaEntity thing)
+                ? _map.CurtainFace(id) is var hangs and not 0 ? hangs : thing.State.Dir : 0;
         try
         {
             if (_editorRegion == null && _editorSelected is { Member: EditorCeilingMember })

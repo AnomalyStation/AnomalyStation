@@ -224,6 +224,18 @@ public sealed class WalkFix2DoorTests : WalkFixBase
         Assert.Equal(North, alone.Face);
     }
 
+    [Theory]
+    [InlineData(2, 1)] // the default: across the passage between the walls east and west
+    [InlineData(1, 1)]
+    [InlineData(4, 4)] // turned by the mapper: as it says, whatever is around it
+    [InlineData(8, 4)]
+    public void ACurtainHangsAsItsDirSaysAndAcrossThePassageByDefault(int dir, int face)
+    {
+        Assert.True(ChunkPlanner.TryPlace(new PlanEntity(9, "/obj/structure/curtain", 5, 5, 1, (byte)dir, Anomaly.Protocol.TableRef.Public(9), 0, 0, Anomaly.Protocol.LightState.None, "bathroom-open"),
+            (x, y, z) => x is 4 or 6, (x, y, z) => x is 4 or 6, out Placed placed));
+        Assert.Equal(face, placed.Face);
+    }
+
     [Fact]
     public void ADoorsFaceFromTheScoresAndTheTieBreaksAreTestedDirectly()
     {

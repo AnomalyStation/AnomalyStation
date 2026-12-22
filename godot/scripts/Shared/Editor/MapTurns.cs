@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Linq;
+using Anomaly.Client.Shared.World;
 using Anomaly.Core.Tg;
 
 namespace Anomaly.Client.Shared.Editor;
@@ -89,6 +90,13 @@ public static class MapTurns
         }
         if (MapEdits.IsTurf(member.Path) && !said)
             return turned;
+        if (PropKinds.Classify(member.Path) == RenderKind.Curtain)
+        {
+            // A curtain hangs one of two ways, and SOUTH leaves the way to what is around it (ChunkPlanner): it turns from the way it is seen to
+            // hang between NORTH and EAST; one nobody sees and the map does not turn follows its surroundings, which turn with it.
+            int hangs = facing > 0 ? facing : DirOf(member);
+            return facing <= 0 && hangs == 2 ? turned : MapEdits.WithVar(turned, "dir", hangs is 4 or 8 ? "1" : "4");
+        }
         int now = said || facing <= 0 ? DirOf(member) : facing;
         return MapEdits.WithVar(turned, "dir", Dir(now, clockwise).ToString(CultureInfo.InvariantCulture));
     }
@@ -101,7 +109,7 @@ public static class MapTurns
     {
         ArgumentNullException.ThrowIfNull(clip);
         if (clip.Thing is { } thing)
-            return MapClip.Of(Turned(thing, clockwise));
+            return MapClip.Of(Turned(thing, clockwise, DirOf(thing)));
         var box = new TurnBox(0, 0, clip.Width, clip.Height, 0, 0, clockwise);
         var tiles = new string[clip.Tiles.Count];
         for (int i = 0; i < clip.Tiles.Count; i++)

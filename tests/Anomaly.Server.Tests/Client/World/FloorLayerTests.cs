@@ -349,7 +349,7 @@ default /turf/open/space/basic | /area/space
         }
         var entities = map.Entities.Select((e, i) => new PlanEntity(e.Id, e.TypePath, e.X, e.Y, e.Z, e.Dir, binding.EntityAppearances[i], e.PixelX, e.PixelY, e.Light, e.IconState, e.Plane, e.Layer)).ToList();
         Dictionary<long, Placed> placed = ChunkPlanner.Plan(binding.Grid, null, entities).Chunks.SelectMany(c => c.Placed).ToDictionary(p => p.EntityId);
-        foreach (FakeMapEntity e in map.Entities.Where(e => e.TypePath != "/obj/machinery/navbeacon"))
+        foreach (FakeMapEntity e in map.Entities)
         {
             Assert.True(placed.TryGetValue(e.Id, out Placed p), e.TypePath);
             Assert.Equal(PlacedKind.FloorDecal, p.Kind);
@@ -563,6 +563,8 @@ default /turf/open/space/basic | /area/space
         Assert.True(gibs < zone);
         Assert.False(FloorLayers.TryLift(Gp, 3.2f, "/obj/effect/decal/cleanable/cobweb", out _)); // WALL_OBJ_LAYER
         Assert.False(FloorLayers.TryLift(Gp, 3.3f, "/obj/effect/decal/cleanable/blood/hitsplatter", out _)); // ABOVE_WINDOW_LAYER
+        Assert.True(FloorLayers.TryLift(Gp, FloorLayers.LowObj, "/obj/machinery/navbeacon", out float beacon));
+        Assert.True(beacon < tram);
         Assert.False(FloorLayers.TryLift(Gp, FloorLayers.LowObj, "/obj/structure/bed", out _), "a plain thing of that layer still stands");
     }
 
