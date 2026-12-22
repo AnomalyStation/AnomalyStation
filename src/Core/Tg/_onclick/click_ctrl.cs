@@ -57,7 +57,10 @@ public partial class mob_living : mob
      * For most objects, pull
      */
     // tg: code/_onclick/click_ctrl.dm:33
-    public override async DmTask<object> base_click_ctrl(atom target = null)
+    public override DmTask<object> base_click_ctrl(atom target = null) => HandleCtrlClick(target, tightenInHelp: false);
+
+    // DEVIATION(DV1753): share tg's normal click signals, reach and grab with the SS14 faithful Ctrl+left route.
+    internal async DmTask<object> HandleCtrlClick(atom target, bool tightenInHelp)
     {
         object dot = null;
         dot = await base.base_click_ctrl(target);
@@ -67,7 +70,7 @@ public partial class mob_living : mob
         dot = TRUE;
         // DEVIATION(DV66): a ctrl-click on what the mob already pulls lets go of it (tg: nothing for a thing, a stronger grab for a mob,
         // which a mob in combat mode still gets); a ctrl-click on another thing pulls that one instead, as tg's start_pulling does.
-        if (target == pulling && !(target is mob_living && Dm.truthy(combat_mode)))
+        if (target == pulling && !(target is mob_living && (Dm.truthy(combat_mode) || tightenInHelp)))
         {
             await stop_pulling();
             return dot;

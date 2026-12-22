@@ -1254,8 +1254,13 @@ public sealed partial class ServerHost
 
             // DEVIATION(DV1340): outside combat mode a ctrl-click on the mob he pulls lets go (DV66): tg's Grip, Choke or Strangle for that click goes as
             // the radial's own entry, which tightens the grip
-            if (!outOfReach && viewer.mob is mob_living puller && puller.pulling == target && target is mob_living && !Dm.truthy(puller.combat_mode))
+            if (!outOfReach && viewer.mob is mob_living puller && puller.pulling == target && target is mob_living pulled && !Dm.truthy(puller.combat_mode))
+            {
                 message.Hints.RemoveAll(h => h.Action == ContextHintAction.Click && h.Button == ClickButton.Left && h.Modifiers == ClickModifiers.Ctrl);
+                // DEVIATION(DV1753): this click now tightens the grip for SS14 faithful. Use the offered stage so an immune target has no grip prompt.
+                if (ClientSeam.Ss14Faithful(puller) && RadialExtras.GripLabel(puller, pulled) is string grip && message.Hints.Count < Limits.MaxContextHints)
+                    message.Hints.Add(new ContextHint(ClickButton.Left, ClickModifiers.Ctrl, Labelled(s, message, grip)));
+            }
 
             // D230 (version 36), D238: the radial's Buckle, Unbuckle, Climb in, Climb, Pull and Stop pulling (and the rest of RadialExtras.Of) after tg's entries, a label tg gives not repeated.
             foreach ((RadialExtra kind, string label) in outOfReach ? Enumerable.Empty<(RadialExtra, string)>() : QuietExtras(s, viewer.mob, target))

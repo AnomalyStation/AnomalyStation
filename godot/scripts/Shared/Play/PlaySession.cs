@@ -325,6 +325,7 @@ public sealed class PlaySession : IDisposable
     {
         if (target == 0 || button == ClickButton.None)
             return false;
+        SyncToolClickFallback();
         Send(Make(ActionKind.Click, target, button, modifiers));
         return true;
     }
@@ -568,7 +569,7 @@ public sealed class PlaySession : IDisposable
         _feed.SendKeyLayout(layout);
     }
 
-    // DV1083–1085, DV1091: send the SS14 faithful switch before the first click, interact, key or verb after a preset change.
+    // DV1083–1085, DV1091, DV1753: send the preset switch before the first action or hover after a change.
     private bool _toolClickFallbackSent;
 
     private void SyncToolClickFallback()
@@ -577,6 +578,8 @@ public sealed class PlaySession : IDisposable
             return;
         _toolClickFallbackSent = Options.ToolClickFallback;
         RunVerb(Options.ToolClickFallback ? PlayOptions.ToolClickFallbackOnVerb : PlayOptions.ToolClickFallbackOffVerb);
+        Hints = null;
+        _refreshHoverForPreset = true;
     }
 
     /// <summary>Protocol version 78: run the command verb <paramref name="path"/> of the own mob (a <see cref="VerbEntry.Path"/> the server listed).</summary>
@@ -681,6 +684,8 @@ public sealed class PlaySession : IDisposable
     private ClickTarget _hovered;
     private ClickTarget _pendingHover;
     private bool _hasPendingHover;
+    // DV1753: refresh the preset-dependent hints without discarding the server's last hover, which may still need an exit.
+    private bool _refreshHoverForPreset;
     private double _lastHoverAt = double.NegativeInfinity;
 
     /// <summary>The target the last hover named (what the hints belong to); none after the pointer left it.</summary>
@@ -712,17 +717,20 @@ public sealed class PlaySession : IDisposable
     /// </summary>
     public bool Hover(in ClickTarget target, double now)
     {
+        SyncToolClickFallback();
         if (LiveHud.IsOurs(target)) // a belt cell, the own sprite (slice 4A)
             return Hover(ClickTarget.None, now);
         if (!target.SameThing(_hintsLook))
             (_hintsLook, Hints) = (target, null); // DV691: a new look, or none: the answer in hand was for an earlier one
-        bool repeat = target.IsSet && target.Kind != TargetKind.Screen && !_heldKeybindings.Contains(KeybindingCode.ViewPetCommands) && now - _lastHoverAt >= RepeatHoverInterval; // DV691
+        bool repeat = !_heldKeybindings.Contains(KeybindingCode.ViewPetCommands)
+            && (_refreshHoverForPreset || target.IsSet && target.Kind != TargetKind.Screen && now - _lastHoverAt >= RepeatHoverInterval); // DV691
         if (!target.IsSet)
         {
             _hovered = default;
             if (!_serverHovered.IsSet)
             {
                 _hasPendingHover = false;
+                _refreshHoverForPreset = false;
                 return false;
             }
         }
@@ -735,17 +743,18 @@ public sealed class PlaySession : IDisposable
             return false;
         _lastHoverAt = now;
         _hasPendingHover = false;
+        if (_pendingHover.IsSet && _pendingHover.SameThing(_serverHovered) && _pendingHover.Aim == _serverHovered.Aim && !repeat)
+        {
+            _hovered = _pendingHover; // back on what the server still has: nothing to send
+            return false;
+        }
+        _refreshHoverForPreset = false;
         if (!_pendingHover.IsSet)
         {
             _serverHovered = default;
             UnhoversSent++;
             Send(Make(ActionKind.Unhover));
             return true;
-        }
-        if (_pendingHover.SameThing(_serverHovered) && _pendingHover.Aim == _serverHovered.Aim && !repeat)
-        {
-            _hovered = _pendingHover; // back on what the server still has: nothing to send
-            return false;
         }
         _hovered = _pendingHover;
         _serverHovered = _pendingHover;

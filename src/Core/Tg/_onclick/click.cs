@@ -201,7 +201,12 @@ public partial class mob : atom_movable
         }
         if (Dm.truthy(LAZYACCESS(modifiers, CTRL_CLICK)))
         {
-            await CtrlClickOn(A);
+            // DEVIATION(DV1753): only the standard Ctrl+left gesture on an already pulled mob restores tg's grip in help mode.
+            if (this is mob_living puller && A is mob_living && A == puller.pulling && !Dm.truthy(puller.combat_mode)
+                && Dm.truthy(LAZYACCESS(modifiers, LEFT_CLICK)) && ClientSeam.Ss14Faithful(puller))
+                await puller.HandleCtrlClick(A, tightenInHelp: true);
+            else
+                await CtrlClickOn(A);
             return;
         }
 
