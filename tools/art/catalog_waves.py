@@ -313,7 +313,7 @@ def entry(spec):
             e[k] = spec[k]
     e['rule'] = spec.get('rule', 'single')
     e['texture'] = 'model'
-    for k in ('scale', 'turn', 'offset', 'multiTile', 'flatColors', 'rest', 'azimuth', 'overlayFrames', 'flickFrame'):
+    for k in ('scale', 'turn', 'offset', 'tableOffset', 'multiTile', 'flatColors', 'rest', 'azimuth', 'overlayFrames', 'flickFrame'):
         if k in spec:
             e[k] = spec[k]
     w, h = spec.get('size', (2.0, 2.0))

@@ -2240,8 +2240,12 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 WorldScale.WallHeight, (x, y, z) => OpenBelow(x, y, z + 1) && !_replica.CeilingAt(x, y, z).Exists);
         }
         // The catalog's offset, in the model's own frame (a firelock beside its tile's airlock, a windoor on the tile's edge, a lamp on the wall's face).
+        // A thing on a table is drawn with the entry's "tableOffset" when it has one, else with its offset as on the floor (ModelEntry.OffsetOn).
         if (!onDesk)
-            origin += new Basis(Vector3.Up, parts[0].Yaw) * new Vector3(model.Offset.X, model.Offset.Y, model.Offset.Z) * gatewayScale;
+        {
+            System.Numerics.Vector3 offset = model.OffsetOn(record.Placed.Kind == PlacedKind.Resting && record.Placed.Height > 0f);
+            origin += new Basis(Vector3.Up, parts[0].Yaw) * new Vector3(offset.X, offset.Y, offset.Z) * gatewayScale;
+        }
         // A thing bigger than its tile (ModelEntry.SpanWidth) stands in the middle of the tiles its sprite covers, east and north of its own, unturned.
         origin += new Vector3((model.SpanWidth - 1) * TileSpace.TileSize / 2f, 0f, -(model.SpanHeight - 1) * TileSpace.TileSize / 2f);
         // A door that is not one of the door animation's (a firelock) slides by its own state (SlideByState).

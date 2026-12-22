@@ -446,6 +446,15 @@ public sealed class ModelEntry
     public System.Numerics.Vector3 Offset;
 
     /// <summary>
+    /// The catalog's <c>"tableOffset"</c>: the offset a thing on a table is drawn with, in place of <see cref="Offset"/> (the food processor stands in the middle
+    /// of its table); null: the offset is the same on a table as on the floor.
+    /// </summary>
+    public System.Numerics.Vector3? TableOffset;
+
+    /// <summary>The <see cref="Offset"/> a thing on the tile is drawn with: <see cref="TableOffset"/> on a table (<paramref name="onTable"/>) when the entry has one.</summary>
+    public System.Numerics.Vector3 OffsetOn(bool onTable) => onTable && TableOffset is { } table ? table : Offset;
+
+    /// <summary>
     /// The tiles the thing covers east and north of its own (tg's <c>bound_width</c> and <c>bound_height</c> over 32: a 2 x 2 shuttle engine): BYOND draws such a
     /// sprite from its tile's south-west corner, so the model stands in the middle of them, whatever its turn. 1 x 1 by default.
     /// </summary>
@@ -711,6 +720,8 @@ public sealed class ModelCatalog
             }
             if (e.TryGetProperty("offset", out JsonElement offset))
                 entry.Offset = new System.Numerics.Vector3(offset[0].GetSingle(), offset[1].GetSingle(), offset[2].GetSingle());
+            if (e.TryGetProperty("tableOffset", out JsonElement tableOffset))
+                entry.TableOffset = new System.Numerics.Vector3(tableOffset[0].GetSingle(), tableOffset[1].GetSingle(), tableOffset[2].GetSingle());
             if (e.TryGetProperty("occupantScale", out JsonElement occupantScale))
                 entry.OccupantScale = occupantScale.GetSingle();
             if (e.TryGetProperty("span", out JsonElement span))
