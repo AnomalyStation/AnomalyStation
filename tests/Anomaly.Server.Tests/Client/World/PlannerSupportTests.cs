@@ -218,7 +218,7 @@ public sealed class PlannerSupportTests
     [Fact]
     public void ThePresetsFollowTheScope()
     {
-        Assert.Equal(new[] { 4, 8, 16, 32 }, RenderPreset.All.Select(p => p.ShadowedLights));
+        Assert.Equal(new[] { 4, 24, 64, 96 }, RenderPreset.All.Select(p => p.ShadowedLights));
         Assert.True(RenderPreset.Low.Fsr);
         Assert.All(RenderPreset.All, p => Assert.False(p.Fsr2)); // FSR 2.2 stays opt-in
         Assert.Equal(0.75f, RenderPreset.Low.RenderScale);

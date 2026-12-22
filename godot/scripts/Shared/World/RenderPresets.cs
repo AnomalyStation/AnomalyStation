@@ -10,10 +10,11 @@ public sealed record RenderPreset
     public string Name { get; init; } = CustomName;
 
     /// <summary>How far from the camera lamps are drawn, in tiles: their Godot lights fade out beyond (D288).</summary>
-    public int LightDistance { get; init; } = 18;
+    public int LightDistance { get; init; } = 24;
 
-    /// <summary>How many lamps cast shadows, the nearest first; a lamp beyond the budget is drawn without one only while the camera sees it (D288).</summary>
-    public int ShadowedLights { get; init; } = 8;
+    /// <summary>How many lamps cast shadows, the nearest first; a lamp beyond the budget is drawn without one only while the camera sees it (D288).
+    /// A shadow that is kept costs next to nothing, so the count is bounded by the atlas's slots (<see cref="ShadowAtlasPlan"/>), not by the frame.</summary>
+    public int ShadowedLights { get; init; } = 24;
 
     /// <summary>The positional shadow atlas's side in pixels (<see cref="ShadowAtlasPlan"/>).</summary>
     public int ShadowAtlas { get; init; } = 4096;
@@ -96,12 +97,12 @@ public sealed record RenderPreset
 
     public static readonly RenderPreset High = new()
     {
-        Name = "high", LightDistance = 24, ShadowedLights = 16, ShadowFilter = 3, SunShadow = 3, ObjectShadowLamps = 8, Ssao = 2, Reflections = true, Msaa = 4, ViewDistance = 160f, ObjectChunks = 8,
+        Name = "high", LightDistance = 32, ShadowedLights = 64, ShadowAtlas = 8192, ShadowFilter = 3, SunShadow = 3, ObjectShadowLamps = 8, Ssao = 2, Reflections = true, Msaa = 4, ViewDistance = 160f, ObjectChunks = 8,
     };
 
     public static readonly RenderPreset Max = new()
     {
-        Name = "max", LightDistance = 32, ShadowedLights = 32, ShadowAtlas = 8192, ShadowFilter = 4, SunShadow = 4, ObjectShadows = 2, ObjectShadowLamps = 16, Ssao = 3, Ssil = true, Reflections = true, Msaa = 4,
+        Name = "max", LightDistance = 48, ShadowedLights = 96, ShadowAtlas = 8192, ShadowFilter = 4, SunShadow = 4, ObjectShadows = 2, ObjectShadowLamps = 16, Ssao = 3, Ssil = true, Reflections = true, Msaa = 4,
         ViewDistance = 256f, ObjectChunks = 8,
     };
 
@@ -129,7 +130,7 @@ public sealed record GraphicsSetting(string Id, string Title, (string Label, int
     {
         new("light_distance", "Light distance", new[] { ("12 tiles", 12), ("18 tiles", 18), ("24 tiles", 24), ("32 tiles", 32), ("48 tiles", 48) },
             p => p.LightDistance, (p, v) => p with { LightDistance = v }),
-        new("shadowed_lights", "Lamps with shadows", new[] { 0, 2, 4, 6, 8, 10, 12, 16, 24, 32 }.Select(n => (n.ToString(System.Globalization.CultureInfo.InvariantCulture), n)).ToArray(),
+        new("shadowed_lights", "Lamps with shadows", new[] { 0, 2, 4, 6, 8, 10, 12, 16, 24, 32, 48, 64, 96, 128 }.Select(n => (n.ToString(System.Globalization.CultureInfo.InvariantCulture), n)).ToArray(),
             p => p.ShadowedLights, (p, v) => p with { ShadowedLights = v }),
         new("shadow_atlas", "Shadow resolution", new[] { ("low", 1024), ("medium", 2048), ("high", 4096), ("ultra", 8192) },
             p => p.ShadowAtlas, (p, v) => p with { ShadowAtlas = v }),

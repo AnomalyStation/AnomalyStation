@@ -157,7 +157,7 @@ to a starlit cell gets a full `power * colour` per source, and the sum is normal
   and an omni light's two of one quadrant (its two halves, cube or dual paraboloid), and a light with no free slot has no shadow.
   So the atlas holds `2n + 1` (the +1 is the camera's own flashlight spot, which casts a shadow outside the budget), and every
   quadrant is cut the same, 4 times finer until the four hold it: low (4, 2048) 4 slots a quadrant (16 of 512 px), medium
-  (8, 4096) and high (16, 4096) 16 (64 of 512 px), max (32, 8192) 64 (256 of 512 px). Until 2026-12-21 only the last quadrants
+  (24, 4096) 16 (64 of 512 px), high (64, 8192) and max (96, 8192) 64 (256 of 512 px). Until 2026-12-21 only the last quadrants
   were cut finer, so the nearest lamps had 1024 px slots; but with quadrants of different slot sizes Godot wants each light in
   the size that fits it on screen, and a light left in another size (its own full) had its shadow drawn again every frame once
   anything had changed it (`docs/ai/specs/performance.md` section 7). Until D288's play test the plan counted one slot a lamp, so on medium and max the lamps
@@ -324,7 +324,10 @@ the share so mesons and night vision see as far as before. At a share of 0 the t
   test, 2026-10-29). Their normal bias is three shadow texels (`LampShadowNormalBias`; Godot's one left faint stripes close up).
   The flashlights (Godot's 3 cm spot bias) see the same instances with the face 1 cm toward them (`LightLayer.BeamBlockLayer`):
   10 cm left the door's window insert black in the beam. A mob's
-  picture casts one with the preset's character shadows; the own body's picture in first person is not drawn but still casts its
+  picture casts one with the preset's character shadows, through a copy of it drawn only into shadows (`Billboard.SyncShadow`,
+  render layer `LightLayer.CharacterLayer`, which only the lamps holding the things light: `HoldThings` sets their cull mask): Godot
+  draws a lamp's shadow again whenever a shadow caster that lamp lights moves, whatever the lamp's shadow caster mask, so a picture
+  both seen and casting made every lamp around a walking mob draw its shadow every frame (`performance.md` section 7); the own body's picture in first person is not drawn but still casts its
   shadow (`Billboard.ShadowOnly`, the owner, 2026-10-29; on its own render layer, `LightLayer.OwnBodyLayer`, which the own
   flashlight's shadow leaves out: held before the body and shone down, it drew the body's shadow ahead of it), turned across the view as the camera's right (`EntityLayer.MobShadows`; off on low, since a moving mob
   makes the lamps near it redraw their shadows every frame): the billboards turn to the main camera in the shadow passes too
@@ -367,9 +370,9 @@ the share so mesons and night vision see as far as before. At a share of 0 the t
 
   | Setting | low | medium | high | max |
   |---|---|---|---|---|
-  | Light distance (tiles) | 12 | 18 | 24 | 32 |
-  | Lamps with shadows | 4 | 8 | 16 | 32 |
-  | Shadow atlas (px) | 2048 | 4096 | 4096 | 8192 |
+  | Light distance (tiles) | 12 | 24 | 32 | 48 |
+  | Lamps with shadows | 4 | 24 | 64 | 96 |
+  | Shadow atlas (px) | 2048 | 4096 | 8192 | 8192 |
   | Shadow softness | hard | low | medium | high |
   | Lamp shadows | dual paraboloid | cube | cube | cube |
   | Object shadows | off | nearest lamps | nearest lamps | lamps and sun |

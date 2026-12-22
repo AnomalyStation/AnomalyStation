@@ -1512,7 +1512,7 @@ public partial class EntityLayer : Node3D
         if (!playing)
         {
             if (e.Animating && !e.Spinning && !e.Lunging && quad != null)
-                quad.MaterialOverride = e.Billboard.PictureMaterial; // the rest material: zoned while the focus shows the zones
+                e.Billboard.SetQuadMaterial(e.Billboard.PictureMaterial); // the rest material: zoned while the focus shows the zones
             e.Animating = false;
             return;
         }
@@ -1547,7 +1547,7 @@ public partial class EntityLayer : Node3D
         e.Billboard.PickOpacity = (float)Math.Min(look.Alpha, 1.0);
         e.AnimateMaterial.SetShaderParameter("fixed_plane", e.VisualFlat);
         e.AnimateMaterial.SetShaderParameter("modulate", new Vector4((float)look.Red, (float)look.Green, (float)look.Blue, (float)Math.Min(look.Alpha, 1.0)));
-        quad.MaterialOverride = e.AnimateMaterial;
+        e.Billboard.SetQuadMaterial(e.AnimateMaterial);
         e.Animating = true;
     }
 
@@ -2617,7 +2617,7 @@ public partial class EntityLayer : Node3D
         if (e.Lunging && (age >= LungeVisual.Seconds || lying && e.Billboard.SpriteDepth > 0f))
         {
             if (!e.Spinning && quad != null)
-                quad.MaterialOverride = e.Billboard.PictureMaterial;
+                e.Billboard.SetQuadMaterial(e.Billboard.PictureMaterial);
             e.Lunging = false;
         }
         if (age >= LungeVisual.Seconds)
@@ -2644,7 +2644,7 @@ public partial class EntityLayer : Node3D
         e.SpinMaterial.SetShaderParameter("pivot", pivot);
         double c = Math.Cos(spin), s = Math.Sin(spin);
         e.Billboard.PickTransform = Affine.Translate(-pivot.X, -pivot.Y).Then(new Affine(c, -s, 0, s, c, 0)).Then(Affine.Translate(pivot.X, pivot.Y));
-        quad.MaterialOverride = e.SpinMaterial;
+        e.Billboard.SetQuadMaterial(e.SpinMaterial);
         e.Billboard.PickUsesSpin = true; // the spin shader applies its own roll without walk sway
         e.Lunging = true;
     }
@@ -2658,7 +2658,7 @@ public partial class EntityLayer : Node3D
         if (!thrown)
         {
             if (e.Spinning && quad != null)
-                quad.MaterialOverride = e.Billboard.PictureMaterial;
+                e.Billboard.SetQuadMaterial(e.Billboard.PictureMaterial);
             e.Spinning = false;
             return;
         }
@@ -2675,7 +2675,7 @@ public partial class EntityLayer : Node3D
         e.SpinMaterial.SetShaderParameter("spin", (float)ThrowVisual.Spin(age));
         SpriteRect rect = e.Billboard.Rect;
         e.SpinMaterial.SetShaderParameter("pivot", new Vector2((float)(rect.Left + rect.Right) / 2f, (float)(rect.Bottom + rect.Top) / 2f));
-        quad.MaterialOverride = e.SpinMaterial;
+        e.Billboard.SetQuadMaterial(e.SpinMaterial);
         e.Spinning = true;
     }
 

@@ -128,7 +128,7 @@ public partial class Billboard : Node3D
             if (value == _fullbright)
                 return;
             _fullbright = value;
-            _instance.SetInstanceShaderParameter("fullbright", value);
+            Param("fullbright", value);
         }
     }
 
@@ -180,12 +180,13 @@ public partial class Billboard : Node3D
 
     private bool _reflects;
 
-    // a casting picture is on the characters' layer, which only the nearest lamps' shadows hold (D288); the own body's in first person on its own
+    // The own body's picture in first person is drawn only into shadows, on its own layer. A picture that is seen casts none itself: its
+    // shadow is its copy's (SyncShadow).
     private void Apply()
     {
-        _instance.CastShadow = !_castsShadow ? GeometryInstance3D.ShadowCastingSetting.Off
-            : _shadowOnly ? GeometryInstance3D.ShadowCastingSetting.ShadowsOnly : GeometryInstance3D.ShadowCastingSetting.On;
-        uint shadowLayer = !_castsShadow ? 1u : _shadowOnly ? Anomaly.Client.Light.LightLayer.OwnBodyLayer : Anomaly.Client.Light.LightLayer.CharacterLayer;
+        bool ownShadow = _castsShadow && _shadowOnly;
+        _instance.CastShadow = ownShadow ? GeometryInstance3D.ShadowCastingSetting.ShadowsOnly : GeometryInstance3D.ShadowCastingSetting.Off;
+        uint shadowLayer = ownShadow ? Anomaly.Client.Light.LightLayer.OwnBodyLayer : 1u;
         uint layers = _reflects && !_shadowOnly ? shadowLayer | Anomaly.Client.Light.LightLayer.MirrorHiddenLayer : shadowLayer;
         if (_instance.Layers != layers)
         {
@@ -195,6 +196,60 @@ public partial class Billboard : Node3D
             _instance.Layers = layers;
         }
         _instance.Visible = !_shadowOnly || _castsShadow;
+        if (_instance.GetParent() != null)
+            SyncShadow();
+    }
+
+    // The copy that casts a seen picture's shadow (D288). Godot draws a lamp's shadow again whenever a shadow caster that lamp lights moves,
+    // whatever the lamp's shadow holds, so a picture both seen and casting made every lamp around it draw its shadow in every frame it moved.
+    // The picture casts none; this copy of it, drawn only into shadows, is on the characters' layer, which only the lamps whose shadows hold
+    // the characters light (LightLayer.HoldThings), so a mob that moves has those few lamps alone draw their shadows again.
+    private MeshInstance3D _shadow;
+
+    private void SyncShadow()
+    {
+        if (!_castsShadow || _shadowOnly || OnTop)
+        {
+            if (_shadow != null)
+                _shadow.Visible = false;
+            return;
+        }
+        if (_shadow == null)
+        {
+            _shadow = new MeshInstance3D
+            {
+                Name = "Shadow", Mesh = _box, MaterialOverride = _instance.MaterialOverride,
+                CastShadow = GeometryInstance3D.ShadowCastingSetting.ShadowsOnly, Layers = Anomaly.Client.Light.LightLayer.CharacterLayer,
+            };
+            AddChild(_shadow); // after the picture's own instance: EntityLayer reads the quad as the first child
+            _shadow.SetInstanceShaderParameter("sprite_volume", _spriteDepth > 0f);
+            _shadow.SetInstanceShaderParameter("face_eye", _facesEye);
+            _shadow.SetInstanceShaderParameter("face_back", _facesBack);
+            _shadow.SetInstanceShaderParameter("lie_flat", _flat);
+            _shadow.SetInstanceShaderParameter("flat_yaw", _flatYaw);
+            _shadow.SetInstanceShaderParameter("flat_thin", _flatThin);
+            _shadow.SetInstanceShaderParameter("lie_right", _lieRight);
+            _shadow.SetInstanceShaderParameter("lie_up", _lieUp);
+            _shadow.SetInstanceShaderParameter("sway", _sway);
+            _shadow.SetInstanceShaderParameter("depth_rank", _depthRank);
+            _shadow.SetInstanceShaderParameter("depth_snap", _depthSnap);
+        }
+        _shadow.Visible = true;
+    }
+
+    // A per-instance shader parameter of the picture, on its shadow copy too.
+    private void Param(string name, Variant value)
+    {
+        _instance?.SetInstanceShaderParameter(name, value);
+        _shadow?.SetInstanceShaderParameter(name, value);
+    }
+
+    /// <summary>The material the quad draws with now (the rest material, or an animation's or a spin's while it plays), on its shadow copy too.</summary>
+    public void SetQuadMaterial(Material material)
+    {
+        _instance.MaterialOverride = material;
+        if (_shadow != null)
+            _shadow.MaterialOverride = material;
     }
 
     // A mob (or the own hidden body) often faces a different side in a mirror than the main camera sees: this quad, for the mirrors'
@@ -248,7 +303,7 @@ public partial class Billboard : Node3D
             if (_instance == null)
                 _Ready();
             _sway = value;
-            _instance.SetInstanceShaderParameter("sway", value);
+            Param("sway", value);
             OnTexts("sway", value);
             _throughWalls?.SetInstanceShaderParameter("sway", value);
             _reflection?.SetInstanceShaderParameter("sway", value);
@@ -271,7 +326,7 @@ public partial class Billboard : Node3D
             if (_instance == null)
                 _Ready();
             _facesEye = value;
-            _instance.SetInstanceShaderParameter("face_eye", value);
+            Param("face_eye", value);
             OnTexts("face_eye", value);
             _reflection?.SetInstanceShaderParameter("face_eye", value);
         }
@@ -293,7 +348,7 @@ public partial class Billboard : Node3D
             if (_instance == null)
                 _Ready();
             _facesBack = value;
-            _instance.SetInstanceShaderParameter("face_back", value);
+            Param("face_back", value);
             OnTexts("face_back", value);
         }
     }
@@ -331,7 +386,7 @@ public partial class Billboard : Node3D
             if (value == _spriteDepth)
                 return;
             _spriteDepth = value;
-            _instance?.SetInstanceShaderParameter("sprite_volume", value > 0f);
+            Param("sprite_volume", value > 0f);
             if (_raster != null)
                 Place();
         }
@@ -347,7 +402,7 @@ public partial class Billboard : Node3D
             if (_instance == null)
                 _Ready();
             _flatYaw = value;
-            _instance.SetInstanceShaderParameter("flat_yaw", value);
+            Param("flat_yaw", value);
             _throughWalls?.SetInstanceShaderParameter("flat_yaw", value);
         }
     }
@@ -369,8 +424,8 @@ public partial class Billboard : Node3D
                 _Ready();
             _lieRight = value.Right;
             _lieUp = value.Up;
-            _instance.SetInstanceShaderParameter("lie_right", _lieRight);
-            _instance.SetInstanceShaderParameter("lie_up", _lieUp);
+            Param("lie_right", _lieRight);
+            Param("lie_up", _lieUp);
             _throughWalls?.SetInstanceShaderParameter("lie_right", _lieRight);
             _throughWalls?.SetInstanceShaderParameter("lie_up", _lieUp);
             _reflection?.SetInstanceShaderParameter("lie_right", _lieRight);
@@ -395,7 +450,7 @@ public partial class Billboard : Node3D
             if (_instance == null)
                 _Ready();
             _flatThin = value;
-            _instance.SetInstanceShaderParameter("flat_thin", value);
+            Param("flat_thin", value);
         }
     }
 
@@ -411,7 +466,7 @@ public partial class Billboard : Node3D
             if (_instance == null)
                 _Ready();
             _flat = value;
-            _instance.SetInstanceShaderParameter("lie_flat", value);
+            Param("lie_flat", value);
             OnTexts("lie_flat", value);
             if (_raster != null)
             {
@@ -439,8 +494,8 @@ public partial class Billboard : Node3D
             return;
         _depthRank = rank;
         _depthSnap = snap;
-        _instance.SetInstanceShaderParameter("depth_rank", rank);
-        _instance.SetInstanceShaderParameter("depth_snap", snap);
+        Param("depth_rank", rank);
+        Param("depth_snap", snap);
         OnTexts("depth_rank", rank);
         OnTexts("depth_snap", snap);
         if (_throughWalls != null && _wantThroughWalls)
@@ -514,6 +569,7 @@ public partial class Billboard : Node3D
         _instance = new MeshInstance3D { Mesh = _box };
         Apply();
         AddChild(_instance);
+        SyncShadow();
     }
 
     /// <summary>
@@ -544,15 +600,15 @@ public partial class Billboard : Node3D
             _onTopShader ??= GD.Load<Shader>("res://shaders/picture_billboard_ontop.gdshader");
             _onTop ??= new ShaderMaterial { Shader = _onTopShader };
             _onTop.SetShaderParameter("picture", picture.Standing.GetShaderParameter("picture"));
-            _instance.MaterialOverride = _onTop;
+            SetQuadMaterial(_onTop);
             _instance.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
             return;
         }
         _plainMaterial = picture.Standing;
         _zonedFor = null;
-        _instance.MaterialOverride = _plainMaterial;
+        SetQuadMaterial(_plainMaterial);
         if (picture.Translucent)
-            _instance.SetInstanceShaderParameter("sprite_volume", _spriteDepth > 0f);
+            Param("sprite_volume", _spriteDepth > 0f);
     }
 
     // ui-overhaul.md section 20: the picture's own material (SetPicture's), the same material over the zoned texture (ShowZones) and what it shows
@@ -607,7 +663,7 @@ public partial class Billboard : Node3D
             && !ReferenceEquals(shown, _onTop))
             shown.SetShaderParameter("picture", DrawnTexture);
         else
-            _instance.MaterialOverride = PictureMaterial;
+            SetQuadMaterial(PictureMaterial);
     }
 
     /// <summary>
@@ -681,7 +737,7 @@ public partial class Billboard : Node3D
         _raster = null;
         _zonedFor = null;
         if (_instance != null)
-            _instance.MaterialOverride = null;
+            SetQuadMaterial(null);
         SyncThroughWalls();
     }
 

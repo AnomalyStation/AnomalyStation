@@ -342,3 +342,25 @@ drew 139 shadow draw calls and 1.25 million triangles in every frame.
   it is paired with draw its shadow again, whatever the light's shadow caster mask (the mask is applied only when the shadow is drawn);
   pairing follows the light's cull mask. So a moving thing that can cast a shadow costs a redraw of every lamp that lights it, also of
   the lamps whose shadows hold the walls alone; only an instance with shadow casting off, or outside the light's cull mask, does not.
+
+**More lamps with shadows, a longer light distance (the same day).** With the shadows kept, the same fixed view under the ceiling at 48
+tiles of light distance (272 sources in reach) and no bots: 0, 16, 32, 64 and 128 shadowed lamps are 4.8, 5.0, 5.0, 4.9 and 5.0 ms a
+frame at the median (GPU 1.9, 2.3, 2.4, 2.45, 2.46 ms), the triangle count the same in all. So a kept shadow costs next to nothing and
+the count is bounded by the atlas's slots, not by the frame.
+
+- **Moving characters were the cost.** With 30 walking bots and character shadows on, 64 shadowed lamps fell to 75 FPS (p50 11.8 ms,
+  21.8 million triangles, 3,066 shadow draw calls a frame) against 146 FPS with character shadows off: a mob's picture was lit by every
+  lamp around it and cast shadows, so each step made all of them draw their shadows again, also those whose shadows hold the walls
+  alone. Now the picture casts none and a copy of it, drawn only into shadows, is on a layer only the lamps holding the things light
+  (`Billboard.SyncShadow`): 109 FPS (p50 7.4 ms, 12.1 million triangles, 1,989 shadow draw calls), the same as with 8 shadowed lamps
+  (119 FPS, the same triangles and draw calls). What is left is the preset's lamps with object shadows drawing the things again while a
+  mob moves in them.
+- **A light's cull mask is changed with the light hidden** (`LightLayer.HoldThings`): Godot 4.7 keeps a light's pairs across the
+  change and then neither unpairs what the new mask leaves out (`_instance_unpair` returns early, so those casters go on drawing its
+  shadow again and a freed lamp dangles in their lists) nor pairs what it adds. Hiding unpairs under the old mask; shown again, it pairs anew.
+- **The presets** (lamps with shadows, light distance in tiles, atlas): medium 8, 18 -> 24, 24; high 16, 24, 4096 -> 64, 32, 8192
+  (96 MB more video memory); max 32, 32 -> 96, 48; low as it was (not measured on a weak GPU, where every shadow sampled costs more).
+- **Measured on a live MetaStation server** (a teleport every 4 s through 14 tiles, the worst case for new shadows; 80 s, the old
+  numbers against the new on the same build): medium 150.0 -> 142.4 FPS (p50 5.8 -> 5.9 ms, p95 12.3 -> 13.2), high 117.1 -> 107.3 FPS
+  (p50 7.4 -> 7.8 ms, p95 16.7 -> 18.5, frames over 33 ms 57 -> 80), max with the new numbers 72.5 FPS (p50 12.0 ms). So three to
+  four times the lamps with shadows and a longer distance cost 5 to 8 % on that tour, most of it the shadows drawn after each teleport.

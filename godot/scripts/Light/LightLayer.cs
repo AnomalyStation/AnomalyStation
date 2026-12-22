@@ -22,7 +22,7 @@ namespace Anomaly.Client.Light;
 /// </summary>
 public partial class LightLayer : Node3D
 {
-    /// <summary>D288: the render layers of the 3D things (models, pieces) and of the characters' pictures, which only the nearest lamps' shadows draw.</summary>
+    /// <summary>D288: the render layers of the 3D things (models, pieces) and of the characters' shadow copies (<c>Billboard.SyncShadow</c>), which only the nearest lamps' shadows draw.</summary>
     public const uint ThingLayer = 1u << 10, CharacterLayer = 1u << 11;
 
     /// <summary>The render layer of the own held things in first person (Hud/ViewModel): the own beam starts beside them and does not light them.</summary>
@@ -1370,11 +1370,20 @@ public partial class LightLayer : Node3D
             lamp.Light.ShadowCasterMask = casters;
             _castersChanged++;
         }
-        // the own body's shadow-only picture (first person) moves with every step, and Godot draws again the shadow of every lamp it is
-        // paired with, whatever the caster mask: it is paired only with the lamps that cast it (it is never drawn lit, so no light misses it)
-        uint cull = ((casters & OwnBodyLayer) != 0 ? uint.MaxValue : ~OwnBodyLayer) & ~MapViewLayer;
+        // the characters' shadow copies and the own body's shadow-only picture (first person) move with every step, and Godot draws again the
+        // shadow of every lamp they are paired with, whatever the caster mask: they are paired only with the lamps that cast them (they are
+        // never drawn lit, so no light misses them)
+        uint cull = (things ? uint.MaxValue : ~(OwnBodyLayer | CharacterLayer)) & ~MapViewLayer;
         if (lamp.Light.LightCullMask != cull)
+        {
+            // Godot 4.7 keeps a light's pairs across a change of its cull mask and then cannot unpair the ones the new mask leaves out (they
+            // go on drawing its shadow again, and the freed lamp dangles in their lists); nor does it pair what the new mask adds. Hidden, it
+            // has no pairs, and shown again it pairs anew.
+            bool shown = lamp.Light.Visible;
+            lamp.Light.Visible = false;
             lamp.Light.LightCullMask = cull;
+            lamp.Light.Visible = shown;
+        }
     }
 
     // DV688: a flame's lamp flickers (tg's fire_flicker_middleman): its energy times the flicker's brightness now; a spark's fades out.
@@ -1474,7 +1483,7 @@ public partial class LightLayer : Node3D
     private Lamp NewLamp(long id, bool instant, bool view = false)
     {
         var omni = view ? new OmniLight3D { LightSpecular = 0f, OmniAttenuation = LampAttenuation, LightVolumetricFogEnergy = 0f, DistanceFadeEnabled = true, ShadowEnabled = false, Layers = MapViewLayer, LightCullMask = MapViewLayer }
-            : new OmniLight3D { ShadowBias = LampShadowBias, ShadowNormalBias = LampShadowNormalBias, LightSpecular = 0f, OmniAttenuation = LampAttenuation, LightVolumetricFogEnergy = LampFogEnergy, DistanceFadeEnabled = true, ShadowEnabled = false, ShadowCasterMask = ~(ThingLayer | CharacterLayer | OwnBodyLayer | BeamBlockLayer | MapViewLayer), LightCullMask = ~(OwnBodyLayer | MapViewLayer) };
+            : new OmniLight3D { ShadowBias = LampShadowBias, ShadowNormalBias = LampShadowNormalBias, LightSpecular = 0f, OmniAttenuation = LampAttenuation, LightVolumetricFogEnergy = LampFogEnergy, DistanceFadeEnabled = true, ShadowEnabled = false, ShadowCasterMask = ~(ThingLayer | CharacterLayer | OwnBodyLayer | BeamBlockLayer | MapViewLayer), LightCullMask = ~(OwnBodyLayer | CharacterLayer | MapViewLayer) };
         AddChild(omni);
         var lamp = new Lamp { Light = omni, Fade = instant ? 1f : 0f, View = view };
         _lamps[id] = lamp;

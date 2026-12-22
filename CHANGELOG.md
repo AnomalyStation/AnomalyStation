@@ -13,6 +13,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Changed
 
+- Many more lamps cast shadows and light is drawn farther: 24 lamps to 24 tiles on medium, 64 to 32 on high, 96 to 48 on extreme.
 - Lamps hanging high on the walls of tall rooms are out of reach from the floor: climb a stepladder to change them.
 - The bluespace light replacer fixes lamps on the other level of a tall room from where you stand.
 - Sounds carry through floors to the level right above or below, muffled where no open way joins the two.

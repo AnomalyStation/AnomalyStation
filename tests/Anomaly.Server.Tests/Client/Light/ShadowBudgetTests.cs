@@ -11,7 +11,7 @@ public class ShadowBudgetTests
     public void ThePresetsAreLowMediumHighAndMaxEachDrawingMoreLampsWithMoreShadows()
     {
         Assert.Equal(new[] { "low", "medium", "high", "max" }, RenderPreset.All.Select(p => p.Name));
-        Assert.Equal(new[] { 4, 8, 16, 32 }, RenderPreset.All.Select(p => p.ShadowedLights));
+        Assert.Equal(new[] { 4, 24, 64, 96 }, RenderPreset.All.Select(p => p.ShadowedLights));
         Assert.Equal(new[] { 0, 1, 1, 2 }, RenderPreset.All.Select(p => p.ObjectShadows));
         Assert.Equal(new[] { 4, 4, 8, 16 }, RenderPreset.All.Select(p => p.ObjectShadowLamps)); // the owner: max held the crates' shadows too short
         for (int i = 1; i < RenderPreset.All.Length; i++)
