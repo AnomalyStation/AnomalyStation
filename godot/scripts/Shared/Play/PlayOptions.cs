@@ -220,6 +220,13 @@ public enum PlayAction : ushort // D430: tg's keybinding datums are actions past
     /// </summary>
     MoveDownLevel,
 
+    /// <summary>
+    /// DEVIATION(DV1755): starts tg's climb on the table, rail or crate the crosshair points at, as the wheel's Climb does (<see cref="ClimbKey"/>)
+    /// [Shift+Space; none in Classic TG, as tg has no climb key]. Where the key without Shift is the up-a-level key, it is that key's press when the mob
+    /// changes level or there is nothing to climb.
+    /// </summary>
+    Climb,
+
     /// <summary>Hides or shows the whole interface (the console's <c>ui toggle</c>) [Shift+F4, SS14's HideUI; F6 before].</summary>
     HideInterface,
 
@@ -463,6 +470,7 @@ public sealed class KeyBindings
         b.Set(TgKeybindings.ActionOf("Give_Item"), "G");
         b.Set(TgKeybindings.ActionOf("look down"), "Semicolon"); // look up stays unbound: L is the language menu
         b.Set(TgKeybindings.ActionOf("drop_item_specific"), "Ctrl_X");
+        b.Set(PlayAction.Climb, "Shift_Space"); // DV1755: no other action of this layout uses it
         for (int n = 1; n <= 10; n++)
             b.Set((PlayAction)((int)PlayAction.Hotbar1 + n - 1), "Key" + n % 10, "Kp" + n % 10); // section 10: the hotbar on 1 to 9 and 0
         for (int n = 1; n <= SlotKeys.Count; n++)
@@ -579,6 +587,7 @@ public sealed class KeyBindings
         b.Claim(PlayAction.MoveUpLevel, "Pageup");
         b.Claim(PlayAction.MoveDownLevel, "Pagedown");
         b.Claim(PlayAction.HoldThrow, "Space");
+        b.Unbind(PlayAction.Climb); // DV1755: tg has no climb key (its keybinding datums name none); listed in Settings for the player to bind
         b.Claim(PlayAction.CloseWindows, "Home");
         b.Claim(PlayAction.Scoreboard, "K");
         // D430, DEVIATION(DV1321): tg's datums the client has no action of its own for take tg's keys over the port's own (the target keys take the keypad
@@ -680,7 +689,7 @@ public sealed class KeyBindings
         or PlayAction.StopPulling or PlayAction.Resist or PlayAction.CraftingMenu or PlayAction.ViewPetCommands or PlayAction.Inventory
         or (>= PlayAction.Hotbar1 and <= PlayAction.Hotbar10) or PlayAction.QuickTransfer or PlayAction.WorldInteract or PlayAction.AltUseInHand
         or PlayAction.QuickEquipBag or PlayAction.QuickEquipBelt or PlayAction.QuickEquipLeftPocket or PlayAction.QuickEquipRightPocket
-        or PlayAction.QuickEquipSuitStorage or PlayAction.OpenBackpack or PlayAction.OpenBelt or PlayAction.MovePulled
+        or PlayAction.QuickEquipSuitStorage or PlayAction.OpenBackpack or PlayAction.OpenBelt or PlayAction.MovePulled or PlayAction.Climb
         or (>= PlayAction.SlotSuitStorage and <= PlayAction.SlotRightPocket); // section 10: the bottom slot keys click a body's slots
 
     /// <summary>Sets the keys of <paramref name="action"/> and takes each of them from any other action that had it (a key serves one action).</summary>
@@ -977,6 +986,7 @@ public sealed class KeyBindings
         PlayAction.PushToTalkTyping => "Push to talk while typing in the chat",
         PlayAction.MoveUpLevel => "Up a level (flying)",
         PlayAction.MoveDownLevel => "Down a level (flying)",
+        PlayAction.Climb => "Climb what the crosshair points at (a table, rail or crate)",
         PlayAction.Pull => "Pull what the crosshair points at",
         PlayAction.Scoreboard => "Scoreboard (deathmatch, while held)",
         PlayAction.QuickTransfer => "Quick transfer (an item of the Tab inventory to the hand, a held one into the backpack)",
@@ -1446,6 +1456,21 @@ public sealed class PlayOptions
     // DV723, DV724: the switches' values, and whether the player set them by hand (then a preset no longer sets them, and the file keeps them)
     private bool _useInHand = Ss14FillInsByDefault, _interactToSit = Ss14FillInsByDefault, _useInHandByHand, _interactToSitByHand;
     private bool _walkHold, _walkHoldByHand;
+    private bool _upKeyClimbs, _upKeyClimbsByHand;
+
+    /// <summary>
+    /// DEVIATION(DV1755): the up-a-level key (Space) climbs the climbable thing the crosshair points at when the mob would not change level
+    /// (<see cref="ClimbKey.UpKeyClimbs"/>); otherwise it does what it does without the switch. On with SS14 faithful, off with the default
+    /// preset and Classic TG, unless the player set it by hand.
+    /// </summary>
+    public bool UpKeyClimbs
+    {
+        get => _upKeyClimbs;
+        set => (_upKeyClimbs, _upKeyClimbsByHand) = (value, true);
+    }
+
+    /// <summary>DV1755: whether a preset turns <see cref="UpKeyClimbs"/> on: SS14 faithful alone.</summary>
+    public static bool UpKeyClimbsOf(ControlPreset preset) => preset == ControlPreset.Ss14;
 
     /// <summary>
     /// DEVIATION(DV871): tg's "Hold to toggle move intent" (<c>keybinding/living.dm</c>): the walk key going down switches walk and run and going up switches
@@ -1515,6 +1540,8 @@ public sealed class PlayOptions
             _interactToSit = FillInsOf(preset);
         if (!_walkHoldByHand)
             _walkHold = preset != ControlPreset.Default;
+        if (!_upKeyClimbsByHand)
+            _upKeyClimbs = UpKeyClimbsOf(preset);
     }
 
     // DV720, DV871: each preset starts with its own stock keys. The file holds the changes to each layout separately.
@@ -1978,6 +2005,8 @@ public sealed class PlayOptions
             sb.Append("use_in_hand=").Append(_useInHand ? "self" : "item").Append('\n');
         if (_interactToSitByHand)
             sb.Append("interact_to_sit=").Append(_interactToSit ? "true" : "false").Append('\n');
+        if (_upKeyClimbsByHand)
+            sb.Append("up_key_climbs=").Append(_upKeyClimbs ? "true" : "false").Append('\n'); // DV1755: as the fill-ins, else it follows the preset
         sb.Append("head_bob=").Append(HeadBob ? "true" : "false").Append('\n');
         sb.Append("show_stats=").Append(ShowStats ? "true" : "false").Append('\n');
         sb.Append("minimap=").Append(Minimap ? "true" : "false").Append('\n');
@@ -2685,6 +2714,14 @@ public sealed class PlayOptions
                 if (value is "true" or "false")
                 {
                     InteractToSit = value == "true";
+                    return true;
+                }
+                problem = "expected true or false";
+                return false;
+            case "up_key_climbs":
+                if (value is "true" or "false")
+                {
+                    UpKeyClimbs = value == "true";
                     return true;
                 }
                 problem = "expected true or false";

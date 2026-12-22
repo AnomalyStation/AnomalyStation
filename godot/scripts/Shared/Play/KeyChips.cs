@@ -103,14 +103,15 @@ public static class KeyChips
 
     // The actions a line is pressed with, in the order the prompt lists them (ui-overhaul.md section 12, "The hints, improved"): the left click with
     // the held item, the world interact key (tg's empty-hand click), then tg's screentip keys (code/__DEFINES/screentips.dm: RMB, Alt-LMB, Ctrl-LMB,
-    // Shift-LMB), the move-pulled key, and the port's stop pulling.
+    // Shift-LMB), the climb key (DV1755), the move-pulled key, and the port's stop pulling.
     private static readonly PlayAction[] Order =
     {
         PlayAction.PrimaryClick, PlayAction.WorldInteract, PlayAction.SecondaryClick, PlayAction.AltInteract, PlayAction.Pull, PlayAction.Examine,
-        PlayAction.MovePulled, PlayAction.StopPulling,
+        PlayAction.Climb, PlayAction.MovePulled, PlayAction.StopPulling,
     };
 
-    private static PlayAction? ActionOf(ContextHint hint) => hint.Action switch
+    // climbKey: the climb key would climb the hovered thing (ClimbKey.Offers), so its Climb entry is that key's line (DV1755)
+    private static PlayAction? ActionOf(ContextHint hint, bool climbKey = false) => hint.Action switch
     {
         ContextHintAction.Click => (hint.Button, hint.Modifiers) switch
         {
@@ -122,7 +123,8 @@ public static class KeyChips
             _ => null, // Alt+right, Ctrl+right, Ctrl+Shift: no action of their own to name a key
         },
         ContextHintAction.StopPulling => PlayAction.StopPulling,
-        _ => null, // the radial's drags and extras are no key press
+        ContextHintAction.DropSelf when climbKey && hint.Label == ClimbKey.ClimbLabel => PlayAction.Climb, // DV1755: the climb key sends the wheel's Climb
+        _ => null, // the radial's other drags and extras are no key press
     };
 
     /// <summary>
@@ -167,9 +169,10 @@ public static class KeyChips
         }
         if (hints != null)
         {
+            bool climbKey = ClimbKey.Offers(hints);
             foreach (ContextHint hint in hints.Hints)
             {
-                if (ActionOf(hint) is PlayAction action)
+                if (ActionOf(hint, climbKey) is PlayAction action)
                     Found(action, hint.Label);
             }
             Found(PlayAction.WorldInteract, hints.EmptyHand);
@@ -272,7 +275,7 @@ public static class KeyChips
     // every other entry (the drags, the radial's own actions, a second entry for a chord, a chord the client sends only from the radial) on the radial's
     // key, the wheel being where it is picked. Then the interact key's and the move-pulled key's lines, and Examine on a thing or turf in reach (tg's
     // examinate takes anything in view, which the hovered thing is). Basic keeps the primary click, the interact key and the first of: stop pulling,
-    // move here, the right click, a drag, another radial action, the Alt click, the pull.
+    // move here, the right click, the climb key's Climb, a drag, another radial action, the Alt click, the pull.
     private static List<PromptLine> AllPrompts(ContextHintsMessage hints, KeyBindings bindings, bool basic)
     {
         var lines = new List<PromptLine>();
@@ -280,6 +283,7 @@ public static class KeyChips
             return lines;
         var keyed = new PromptLine?[Order.Length];
         var others = new List<(Source Source, PromptLine Line)>();
+        bool climbKey = ClimbKey.Offers(hints);
         string radial = MouseButtonOf(bindings, PlayAction.SecondaryClick) is string hold ? I18n.T("Hold []", hold) : null;
         PromptLine? Keyed(PlayAction action) => keyed[Array.IndexOf(Order, action)];
         bool Fill(PlayAction action, string label)
@@ -307,11 +311,11 @@ public static class KeyChips
                 if (!hint.Modifiers.HasFlag(ClickModifiers.Alt))
                     continue;
             }
-            if (string.IsNullOrEmpty(hint.Label) || ActionOf(hint) is PlayAction action && Fill(action, hint.Label))
+            if (string.IsNullOrEmpty(hint.Label) || ActionOf(hint, climbKey) is PlayAction action && Fill(action, hint.Label))
                 continue;
             bool alt = hint.Action == ContextHintAction.Click && hint.Modifiers is ClickModifiers.Alt or (ClickModifiers.Alt | ClickModifiers.Shift);
             string button = alt ? MouseButtonOf(bindings, hint.Button == ClickButton.Right ? PlayAction.SecondaryClick : PlayAction.PrimaryClick) : null;
-            if (button != null && ActionOf(hint) == null)
+            if (button != null && ActionOf(hint, climbKey) == null)
                 others.Add((Source.Chord, new PromptLine((hint.Modifiers.HasFlag(ClickModifiers.Shift) ? "Alt+Shift+" : "Alt+") + button, hint.Label)));
             else if (radial != null)
                 others.Add((hint.Action is ContextHintAction.DropSelf or ContextHintAction.DropOntoSelf ? Source.Drag : Source.Radial, new PromptLine(radial, hint.Label)));
@@ -339,7 +343,7 @@ public static class KeyChips
                     lines.Add(l);
             }
             PromptLine? FirstOf(Source source) => others.Where(o => o.Source == source && extra.Contains(o.Line)).Select(o => (PromptLine?)o.Line).FirstOrDefault();
-            if ((keyed[stopRank] ?? Keyed(PlayAction.MovePulled) ?? Keyed(PlayAction.SecondaryClick) ?? FirstOf(Source.Drag) ?? FirstOf(Source.Radial)
+            if ((keyed[stopRank] ?? Keyed(PlayAction.MovePulled) ?? Keyed(PlayAction.SecondaryClick) ?? Keyed(PlayAction.Climb) ?? FirstOf(Source.Drag) ?? FirstOf(Source.Radial)
                 ?? Keyed(PlayAction.AltInteract) ?? Keyed(PlayAction.Pull)) is PromptLine one)
                 lines.Add(one);
             return lines;

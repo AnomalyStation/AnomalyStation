@@ -10,6 +10,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Added
 
 - Lifts with a stop list show and accept only the floors they serve.
+- Shift+Space climbs the table, rail or crate you face; plain Space can climb too, and does by default in SS14 faithful.
 
 ### Fixed
 

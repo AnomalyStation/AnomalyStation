@@ -225,4 +225,64 @@ public class ClimbGameplayTests(ITestOutputHelper output)
 
         Assert.Equal(bootRuntimes, w.World.RuntimeErrorCount);
     }
+
+    /// <summary>
+    /// DV1755: the climb key's path through the real server. Alice hovers a railing as the crosshair does; the server's answer decides what the key
+    /// does (<see cref="ClimbKey.OnPress"/>): from behind it nothing is offered and the key climbs nothing; from in front of it, the wheel's Climb, and
+    /// she is over it after tg's wait. The up-a-level key with its switch on makes the same choice.
+    /// </summary>
+    [MetaServerFact]
+    public void The_climb_key_vaults_a_railing_only_where_the_server_offers_Climb()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 37, TimeoutSteps = 6000 },
+            MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
+        RealHeadlessWorld.Player alice = w.Join("Alice");
+        var a = (mob_living_carbon_human)w.MobOf(alice);
+        int z = In(w, () => (int)a.z);
+        int bootRuntimes = w.World.RuntimeErrorCount;
+        var hints = new List<ContextHintsMessage>();
+        alice.Client.ContextHintsReceived += hints.Add;
+        w.Run(Second);
+        (int sx, int sy) = Tile(w, a);
+        (int px, int py) = OpenPatch(w, z, sx, sy);
+        Assert.NotEqual(0, px);
+        var railing = In(w, () => Dm.@new<obj_structure_railing>(locate(px, py, z)));
+        w.Run(2);
+        Assert.Equal((int)Dm.SOUTH, In(w, () => (int)Dm.num(railing.dir)));
+        PlayAction? space = KeyBindings.Defaults().ActionOfPress("Space", shift: false);
+
+        // the server's answer to a hover of the railing from where she stands
+        ContextHintsMessage AnswerFrom(int x, int y)
+        {
+            Put(w, a, x, y);
+            hints.Clear();
+            alice.Session.Rehover();
+            alice.Session.Hover(Entity(railing.dm_id), w.Now);
+            w.Run(4);
+            return hints.LastOrDefault(h => h.Target == railing.dm_id);
+        }
+
+        // ---- 1. Behind the railing (north of its tile, which it guards on the south): tg's can_climb refuses, so nothing is offered.
+        ContextHintsMessage behind = AnswerFrom(px, py + 1);
+        Assert.NotNull(behind);
+        Assert.Equal(ClimbKey.Press.UpLevel, ClimbKey.OnPress(false, behind, space)); // the up press, nothing on foot (DV1091)
+        Assert.False(ClimbKey.UpKeyClimbs(true, false, behind));
+
+        // ---- 2. In front of it (south): the key climbs, the switch's Space too, and tg's wait puts her on the railing's tile.
+        ContextHintsMessage front = AnswerFrom(px, py - 1);
+        Assert.Equal(ClimbKey.Press.Climb, ClimbKey.OnPress(false, front, space));
+        Assert.True(ClimbKey.UpKeyClimbs(true, false, front));
+        Assert.False(ClimbKey.UpKeyClimbs(false, false, front)); // the switch off: Space does what it did
+        Assert.Equal(ClimbKey.Press.UpLevel, ClimbKey.OnPress(true, front, space)); // a mob that changes level goes up instead
+        Climb(w, alice, a, railing); // the key's drop, the wheel's
+        w.Run(Second * 3 / 2);
+        Assert.Equal((px, py - 1), Tile(w, a)); // still climbing
+        w.Run(Second);
+        Assert.Equal((px, py), Tile(w, a));
+        output.WriteLine("railing vaulted by the key's choice");
+
+        Do(w, () => qdel(railing));
+        w.Run(Second * 2);
+        Assert.Equal(bootRuntimes, w.World.RuntimeErrorCount);
+    }
 }
