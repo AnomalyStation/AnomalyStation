@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- The AI's core no longer twitches when its player holds a movement key: the keys fly the AI's eye and the core stays put.
+
 ## [1.30.0-pre-alpha] - 2026-12-20
 
 ### Protocol
