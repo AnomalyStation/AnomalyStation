@@ -15873,14 +15873,15 @@
     },
     {
       "id": "food_processor",
-      "offset": [ 0, -0.716, 0.752 ],
+      "offset": [ 0, -0.579, 0.752 ],
+      "tableOffset": [ 0, 0, 0 ],
       "dir": {"awayFromWall": true},
       "icons": ["icons/obj/machines/kitchen.dmi"],
       "states": ["processor", "processor_open"],
       "rule": "single",
       "texture": "model",
       "source": {"width": 2.0, "height": 2.0},
-      "fit": {"width": "tile", "height": 2.0},
+      "fit": {"width": "tile", "height": 1.8},
       "open": {"states": ["processor_open"], "seconds": 0.53},
       "parts": {
         "model": {"file": "machines/service_wave/food_processor.glb", "node": "Processor"},

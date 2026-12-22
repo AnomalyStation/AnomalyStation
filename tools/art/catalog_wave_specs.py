@@ -482,6 +482,7 @@ SPECS += [
     service('seed_extractor', 'seed_extractor.glb', 'icons/obj/service/hydroponics/equipment.dmi', ['sextractor', 'sextractor_open'], awayFromWall=True,
             clips={'maintenance_open': 'open s:sextractor_open', 'maintenance_close': None}),
     service('food_processor', 'food_processor.glb', KITCHEN, ['processor', 'processor_open'], awayFromWall=True,
+            offset=[0, -0.579, 0.752], tableOffset=[0, 0, 0], fit={'width': 'tile', 'height': 1.8},
             clips={'maintenance_open': 'open s:processor_open', 'maintenance_close': None}),
     service('slime_processor', 'slime_processor.glb', KITCHEN, ['processor_slime', 'processor_slime_open'], awayFromWall=True,
             clips={'maintenance_open': 'open s:processor_slime_open', 'maintenance_close': None}),

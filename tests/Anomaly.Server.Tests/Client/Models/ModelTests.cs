@@ -169,6 +169,38 @@ public sealed class ModelTests
     }
 
     [Fact]
+    public void TheFoodProcessorStandsCentredOnATableWithItsTopUnderTheCeiling()
+    {
+        // Its floor offset sinks the model 0.579 m under the floor, so its "tableOffset" is zero: on a table its base stands on the table top, centred, and its
+        // fitted height (1.8 m) keeps the top under the 2 m ceiling. On the floor only the height of its top (0.655 m above the floor) is kept: the model is a tenth shorter.
+        ModelEntry processor = Catalog.Entries.Single(e => e.Id == "food_processor");
+        (Vector3 min, Vector3 max) = Bounds(Build("food_processor", "model"));
+        Assert.Equal(0f, min.Y, 3);
+        Assert.Equal(0.655f, max.Y + processor.Offset.Y, 2);
+        Assert.Equal(processor.Offset, processor.OffsetOn(false));
+        Vector3 onTable = processor.OffsetOn(true);
+        Assert.Equal(Vector3.Zero, onTable);
+        // its footprint on the table (the model's x and z extents about the tile's centre) lies within the tile's half width
+        Assert.True(max.X + onTable.X <= Tile / 2 && min.X + onTable.X >= -Tile / 2 && max.Z + onTable.Z <= Tile / 2 && min.Z + onTable.Z >= -Tile / 2,
+            $"the footprint on a table is x {min.X + onTable.X}..{max.X + onTable.X}, z {min.Z + onTable.Z}..{max.Z + onTable.Z}");
+        Assert.True(WorldScale.TableTop + max.Y <= WorldScale.DefaultWallHeight, $"the top on a table is {WorldScale.TableTop + max.Y} m");
+    }
+
+    [Fact]
+    public void AConveyorSwitchKeepsItsOffsetOnATableAndItsHousingRestsOnTheSurface()
+    {
+        // The switch's housing is 0.835 m above the floor in its model; its offset (-0.835) puts that on the floor. Without a "tableOffset" the offset is the
+        // same on a table, so the housing stands on the table top (the table's top is the origin's height plus that offset).
+        ModelEntry conveyor = Catalog.Entries.Single(e => e.Id == "conveyor_switch_off");
+        Assert.Null(conveyor.TableOffset);
+        Assert.Equal(conveyor.Offset, conveyor.OffsetOn(true));
+        Assert.Equal(conveyor.Offset, conveyor.OffsetOn(false));
+        float bottom = Math.Min(Bounds(Build(conveyor.Id, "model")).Min.Y, Bounds(Build(conveyor.Id, "Switch_Mount")).Min.Y);
+        Assert.Equal(0.835f, bottom, 3);
+        Assert.Equal(0f, bottom + conveyor.OffsetOn(true).Y, 3);
+    }
+
+    [Fact]
     public void ATableModulesOpenSidesAreDrawnInToItsFootprintAndItsJoinedSidesReachTheTilesEdge()
     {
         // The owner (2026-10-19): tables 0.8 of a tile. Each module unturned joins ModelRules.JoinsOf (north is -z): a joined side reaches the tile's edge (1 m),

@@ -92,6 +92,10 @@ public sealed class WalkFix2ItemTests : WalkFixBase
             Thing(9, "/obj/machinery/hydroponics/soil/rich", 6, 3), // a soil plot's picture on the floor, not mid-air
             Thing(10, "/obj/item/kirbyplants/random", 4, 4),
             Thing(11, "/obj/item/kirbyplants/organic/applebush", 5, 4),
+            Thing(12, "/obj/structure/bedsheetbin", 4, 4), // a linen bin on the table (tg's maps put it there)
+            Thing(13, "/obj/structure/bedsheetbin", 6, 6), // a linen bin on the floor
+            Thing(14, "/obj/machinery/processor", 4, 4),   // a food processor on the table
+            Thing(15, "/obj/machinery/processor", 6, 6),   // a food processor on the floor
         };
         Dictionary<long, Placed> placed = ChunkPlanner.Plan(grid, null, entities).Chunks.SelectMany(c => c.Placed).ToDictionary(p => p.EntityId);
         Assert.Equal((PlacedKind.Resting, WorldGeometry.TableTop), (placed[8].Kind, placed[8].Height));
@@ -107,6 +111,11 @@ public sealed class WalkFix2ItemTests : WalkFixBase
         Assert.Equal(PlacedKind.Billboard, placed[7].Kind);
         Assert.Equal((PlacedKind.Resting, WorldGeometry.TableTop), (placed[10].Kind, placed[10].Height));
         Assert.Equal((PlacedKind.Resting, 0f), (placed[11].Kind, placed[11].Height));
+        // a linen bin and a food processor stand on a table's top, and on the floor without one
+        Assert.Equal((PlacedKind.Resting, WorldGeometry.TableTop), (placed[12].Kind, placed[12].Height));
+        Assert.Equal((PlacedKind.Billboard, 0f), (placed[13].Kind, placed[13].Height));
+        Assert.Equal((PlacedKind.Resting, WorldGeometry.TableTop), (placed[14].Kind, placed[14].Height));
+        Assert.Equal((PlacedKind.Billboard, 0f), (placed[15].Kind, placed[15].Height));
     }
 
     [Fact]

@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- Linen bins and food processors stand on a table's top instead of clipping through it; the processor is slightly shorter to fit the ceiling.
+
 ## [1.30.0-pre-alpha] - 2026-12-20
 
 ### Protocol
