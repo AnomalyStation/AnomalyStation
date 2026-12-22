@@ -581,8 +581,8 @@ public partial class obj_item : obj
     // tg: code/game/objects/items.dm:380
     public virtual async DmTask<object> suicide_act(mob_living user = null)
     {
-        Dm.NotTranslated("code/game/objects/items.dm:380", "suicide_act: M2 P2 (skeleton)");
-        return default;
+        // an item with no suicide of its own returns nothing
+        return null;
     }
 
     // tg: code/game/objects/items.dm:404
@@ -1420,8 +1420,8 @@ public partial class obj_item : obj
     // tg: code/game/objects/items.dm:1185
     public virtual object apply_outline(object outline_color = null)
     {
-        Dm.NotTranslated("code/game/objects/items.dm:1185", "apply_outline: M2 P2 (skeleton)");
-        return default;
+        // the outline round an inventory icon under the mouse: the 2D HUD's, which the client does not draw
+        return null;
     }
 
     /// Called when a mob tries to use the item as a tool. Handles most checks.
@@ -1616,11 +1616,106 @@ public partial class obj_item : obj
         return this;
     }
 
+    // tg: code/game/objects/items.dm:1367  #define MAX_MATS_PER_BITE
+    private const int MAX_MATS_PER_BITE = 2;
+
     // tg: code/game/objects/items.dm:1369
     public virtual async DmTask<object> on_accidental_consumption(mob_living_carbon victim = null, mob_living_carbon user = null, obj_item source_item = null, float? discover_after = null)
     {
-        Dm.NotTranslated("code/game/objects/items.dm:1369", "on_accidental_consumption: M2 P2 (skeleton)");
-        return default;
+        discover_after ??= TRUE;
+        if (Dm.truthy(get_sharpness()) && force >= 5) //if we've got something sharp with a decent force (ie, not plastic)
+        {
+            Waiting.Detach(victim.emote("scream"));
+            victim.visible_message(span_warning(I18n.T("[] looks like [] just bit something they shouldn't have!", victim, victim.p_theyve())),
+                span_boldwarning(I18n.T("OH GOD! Was that a crunch? That didn't feel good at all!!")));
+
+            await victim.apply_damage(max(15, force), BRUTE, BODY_ZONE_HEAD, wound_bonus: 10, sharpness: TRUE);
+            victim.losebreath += 2;
+            if (Dm.truthy(await force_embed(victim, BODY_ZONE_CHEST))) //and if it embeds successfully in their chest, cause a lot of pain
+            {
+                await victim.apply_damage(max(25, force * 1.5f), BRUTE, BODY_ZONE_CHEST, wound_bonus: 7, sharpness: TRUE);
+                victim.losebreath += 6;
+                discover_after = FALSE;
+            }
+            if (QDELETED(this)) // in case trying to embed it caused its deletion (say, if it's DROPDEL)
+                return null;
+            if (source_item?.reagents is datum_reagents bitten)
+                await bitten.add_reagent(typeof(datum_reagent_blood), 2);
+            return discover_after;
+        }
+
+        if (Dm.truthy(length(custom_materials))) //if we've got materials, let's see what's in it
+        {
+            // How many mats have we found? You can only be affected by two material datums by default
+            int found_mats = 0;
+            // How much of each material is in it? Used to determine if the glass should break
+            float total_material_amount = 0;
+
+            foreach (object mats in Dm.each(custom_materials.Copy()))
+            {
+                total_material_amount += Dm.num(custom_materials[mats]);
+                if (found_mats >= MAX_MATS_PER_BITE)
+                    continue; //continue instead of break so we can finish adding up all the mats to the total
+
+                var discovered_mat = (datum_material)mats;
+                if (Dm.truthy(await discovered_mat.on_accidental_mat_consumption(victim, source_item)))
+                    found_mats++;
+            }
+
+            //if there's glass in it and the glass is more than 60% of the item, then we can shatter it
+            if (Dm.num(custom_materials[Waiting.NoSleep(SSmaterials.get_material(typeof(datum_material_glass)))]) >= total_material_amount * 0.60f)
+            {
+                if (prob(66)) //66% chance to break it
+                {
+                    // The glass shard that is spawned into the source item
+                    var broken_glass = (obj_item_shard)await Dm.new_async(typeof(obj_item_shard), loc);
+                    broken_glass.name = Dm.text("broken []", name);
+                    broken_glass.desc = Dm.text("This used to be \\a [], but it sure isn't anymore.", name);
+                    playsound(victim, SFX_SHATTER, 25, TRUE);
+                    qdel(this);
+                    if (QDELETED(source_item))
+                        await broken_glass.on_accidental_consumption(victim, user);
+                }
+                else //33% chance to just "crack" it (play a sound) and leave it in the bread
+                    playsound(victim, SFX_SHATTER, 15, TRUE);
+                discover_after = FALSE;
+            }
+
+            victim.adjust_disgust(33);
+            victim.visible_message(span_warning(I18n.T("[] looks like [] just bitten into something hard.", victim, victim.p_theyve())),
+                span_warning(I18n.T("Eugh! Did I just bite into something?")));
+            return discover_after;
+        }
+
+        if (w_class > WEIGHT_CLASS_TINY) //small items like soap or toys that don't have mat datums
+        {
+            to_chat(victim, span_warning(source_item != null ? I18n.T("Something strange was in \\the []...", source_item) : I18n.T("I just bit something strange...")));
+            return discover_after;
+        }
+
+        var stomach = victim.get_organ_by_type(typeof(obj_item_organ_stomach)) as obj_item_organ_stomach;
+        if (stomach != null && Dm.truthy(await stomach.consume_thing(this)))
+        {
+            victim.losebreath += 2;
+            to_chat(victim, span_warning(I18n.T("You swallow hard. []", source_item != null ? I18n.T("Something small was in \\the []...", source_item) : "")));
+            return FALSE;
+        }
+
+        // victim's chest (for cavity implanting the item)
+        var victim_cavity = (obj_item_bodypart_chest)victim.get_bodypart(BODY_ZONE_CHEST);
+        if (victim_cavity.cavity_item != null)
+        {
+            await victim.vomit(vomit_flags: MOB_VOMIT_MESSAGE | MOB_VOMIT_HARM, lost_nutrition: 5, distance: 0);
+            await forceMove(drop_location() as atom);
+            to_chat(victim, span_warning(I18n.T("You vomit up a []! []", name, source_item != null ? I18n.T("Was that in \\the []?", source_item) : "")));
+            return FALSE;
+        }
+
+        await victim.transferItemToLoc(this, victim, TRUE);
+        victim.losebreath += 2;
+        victim_cavity.cavity_item = this;
+        to_chat(victim, span_warning(I18n.T("You swallow hard. []", source_item != null ? I18n.T("Something small was in \\the []...", source_item) : "")));
+        return FALSE;
     }
 
     /**

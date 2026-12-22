@@ -507,3 +507,15 @@ public partial class datum_admin_verb_reset_ooc_color : datum_admin_verb
         GLOB.OOC_COLOR = null;
     }
 }
+
+public partial class client
+{
+    // tg: code/modules/client/verbs/ooc.dm:167  GAME_VERB_DESC(/client, admin_notice, "Adminnotice", ...)
+    public virtual void admin_notice()
+    {
+        if (Dm.truthy(GLOB.admin_notice))
+            to_chat(this, I18n.T("[]\n \t []", span_boldnotice("Admin Notice:"), GLOB.admin_notice));
+        else
+            to_chat(this, span_notice(I18n.T("There are no admin notices at the moment.")));
+    }
+}

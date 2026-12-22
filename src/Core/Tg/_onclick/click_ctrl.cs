@@ -92,12 +92,9 @@ public partial class mob : atom_movable
     // tg: code/_onclick/click_ctrl.dm:50
     public virtual async DmTask CtrlMiddleClickOn(atom A = null)
     {
-        // tg: :51  if(check_rights_for(client, R_ADMIN))
-        // GAP(lead): check_rights_for (admin/holder.dm) is not declared; its first test is the client's admin holder, which
-        // no client has before the admin tools (M10).
-        if (Dm.truthy(client?.holder))
+        if (Dm.truthy(check_rights_for(client, R_ADMIN)))
         {
-            Dm.NotTranslated("code/_onclick/click_ctrl.dm:51", "CtrlMiddleClickOn: check_rights_for(client, R_ADMIN) and client.toggle_tag_datum(A) (the admin's datum tag, M10+)");
+            Dm.NotTranslated("code/_onclick/click_ctrl.dm:51", "CtrlMiddleClickOn: client.toggle_tag_datum(A), the admin's tagged datums: their list is read by BYOND's stat panel and verb prompts, which the port does not have");
             return;
         }
         await CtrlClickOn(A);

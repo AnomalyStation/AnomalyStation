@@ -28,6 +28,23 @@ public class test_p4_inert_probe : obj_structure
         => throw new InvalidOperationException("the inert probe's own Initialize ran");
 }
 
+/// <summary>Inert stand-ins for a door, a floor, a wall and an area: every type of those the generator knows is live.</summary>
+[DmPath("/obj/machinery/door/airlock/test_p4_inert_airlock"), DmInert]
+public class test_p4_inert_airlock : obj_machinery_door_airlock
+{
+    public override object Initialize(object mapload = null, params object[] __extra)
+        => throw new InvalidOperationException("the inert airlock's own Initialize ran");
+}
+
+[DmPath("/turf/open/floor/test_p4_inert_floor"), DmInert]
+public class test_p4_inert_floor : turf_open_floor;
+
+[DmPath("/turf/closed/test_p4_inert_wall"), DmInert]
+public class test_p4_inert_wall : turf_closed;
+
+[DmPath("/area/ruin/test_p4_inert_area"), DmInert]
+public class test_p4_inert_area : area_ruin;
+
 /// <summary>The live sibling of <see cref="test_p4_inert_probe"/>: its own <c>Initialize</c> runs.</summary>
 [DmPath("/obj/structure/test_p4_live_probe")]
 public class test_p4_live_probe : obj_structure
@@ -59,7 +76,7 @@ public class InertInitTests
         Assert.False(InertSeam.IsInertType(typeof(test_p4_live_probe)));
         Assert.False(InertSeam.IsInertType(typeof(obj_structure)));
         // the mark is not inherited: each inert class carries its own (types-converter.md 4.3)
-        Assert.True(InertSeam.IsInertType(FirstInertGenerated(typeof(obj_machinery_door_airlock))));
+        Assert.True(InertSeam.IsInertType(FirstInertGenerated(typeof(obj_item))));
     }
 
     [Fact]
@@ -109,13 +126,12 @@ public class InertInitTests
     }
 
     [Fact]
-    public void AGeneratedInertAirlockSubtypeInitializesWithoutRunningAnyDoorCode()
+    public void AnInertAirlockInitializesWithoutRunningAnyDoorCode()
     {
         var room = TgToyRoom.Create();
         using (room.World.Enter())
         {
-            Type airlock = FirstInertGenerated(typeof(obj_machinery_door_airlock));
-            var door = Dm.@new(airlock, ToyRoom.FloorBottomLeft()) as obj_machinery_door;
+            var door = Dm.@new<test_p4_inert_airlock>(ToyRoom.FloorBottomLeft());
 
             Assert.Empty(room.RuntimeText); // no door, machinery or materials code ran (M3 contracts: they reach leaves)
             Assert.False(QDELETED(door));
@@ -133,9 +149,8 @@ public class InertInitTests
         var room = TgToyRoom.Create();
         using (room.World.Enter())
         {
-            Type floorType = FirstInertGenerated(typeof(turf_open_floor));
             turf at = locate(3, 3, 1);
-            var floor = Dm.@new(floorType, at) as turf_open;
+            var floor = Dm.@new(typeof(test_p4_inert_floor), at) as turf_open;
 
             Assert.Empty(room.RuntimeText);
             Assert.Same(floor, locate(3, 3, 1));
@@ -148,11 +163,10 @@ public class InertInitTests
     [Fact]
     public void AnInertClosedTurfInitializes()
     {
-        // every subtype of /turf/open/space is live now, so only the closed turf has an inert subtype left to check
         var room = TgToyRoom.Create();
         using (room.World.Enter())
         {
-            var wall = Dm.@new(FirstInertGenerated(typeof(turf_closed)), locate(3, 3, 1)) as turf;
+            var wall = Dm.@new(typeof(test_p4_inert_wall), locate(3, 3, 1)) as turf;
             Assert.True(Dm.truthy(Dm.bitand(wall.flags_1, INITIALIZED_1)));
             Assert.NotNull(wall.baseturfs);
             Assert.Empty(room.RuntimeText);
@@ -165,8 +179,7 @@ public class InertInitTests
         var room = TgToyRoom.Create();
         using (room.World.Enter())
         {
-            Type areaType = FirstInertGenerated(typeof(area_ruin_comms_agent)); // the maintenance (D296), bar, AI, supply pod loading and heretic sacrifice areas are live
-            var inert = Dm.@new(areaType) as area;
+            var inert = Dm.@new<test_p4_inert_area>();
 
             Assert.Empty(room.RuntimeText);
             Assert.True(Dm.truthy(Dm.bitand(inert.flags_1, INITIALIZED_1)));

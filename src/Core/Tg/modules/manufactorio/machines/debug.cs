@@ -16,7 +16,7 @@ public partial class obj_loop_spawner : obj
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        foreach (datum_controller_subsystem_processing subsystem in Dm.each<datum_controller_subsystem_processing>(Master.subsystems))
+        foreach (datum_controller_subsystem_processing subsystem in Dm.each<datum_controller_subsystem_processing>(Master?.subsystems))
         {
             if (istype(subsystem, subsystem_to_process_us))
             {

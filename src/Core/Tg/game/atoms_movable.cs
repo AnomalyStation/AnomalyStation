@@ -569,9 +569,7 @@ public partial class atom_movable : atom
             if (Dm.truthy(Dm.bitand(z_move_flags, ZMOVE_FEEDBACK)))
             {
                 if (Dm.truthy(rider))
-                    // GAP(lead): "[src] [p_are()] incapable of flight.": the root /datum/proc/p_are
-                    // (__HELPERS/pronouns.dm:33) is not declared yet.
-                    Dm.NotTranslated("code/game/atoms_movable.dm:463", "can_z_move: the rider's feedback needs p_are (__HELPERS/pronouns.dm:33, not declared yet; M2)");
+                    to_chat(rider, span_warning(I18n.T("[] [] incapable of flight.", this, p_are())));
                 else
                     to_chat(this, span_warning(I18n.T("You are not Superman.")));
             }
@@ -1573,14 +1571,26 @@ public partial class atom_movable : atom
     // tg: code/game/atoms_movable.dm:1122
     public virtual void become_active_storage(datum_storage source = null)
     {
-        Dm.NotTranslated("code/game/atoms_movable.dm:1122", "become_active_storage: storage is translated in M5");
+        if (!HAS_TRAIT(this, TRAIT_ACTIVE_STORAGE))
+        {
+            foreach (atom_movable location in Dm.each_cast<atom_movable>(Dm.add(get_nested_locs(this), this)))
+                LAZYADDASSOCLIST(ref location.important_recursive_contents, RECURSIVE_CONTENTS_ACTIVE_STORAGE, this);
+        }
+        ADD_TRAIT(this, TRAIT_ACTIVE_STORAGE, REF(source));
     }
 
     ///called when this movable's storage component is no longer viewed by any players, unsets important_recursive_contents
     // tg: code/game/atoms_movable.dm:1129
     public virtual void lose_active_storage(datum_storage source = null)
     {
-        Dm.NotTranslated("code/game/atoms_movable.dm:1129", "lose_active_storage: storage is translated in M5");
+        if (!HAS_TRAIT(this, TRAIT_ACTIVE_STORAGE))
+            return;
+        REMOVE_TRAIT(this, TRAIT_ACTIVE_STORAGE, REF(source));
+        if (HAS_TRAIT(this, TRAIT_ACTIVE_STORAGE))
+            return;
+
+        foreach (atom_movable location in Dm.each_cast<atom_movable>(Dm.add(get_nested_locs(this), this)))
+            LAZYREMOVEASSOC(ref location.important_recursive_contents, RECURSIVE_CONTENTS_ACTIVE_STORAGE, this);
     }
 
     ///Sets the anchored var and returns if it was successfully changed or not.
@@ -2932,8 +2942,31 @@ public partial class atom_movable : atom
     // tg: code/game/atoms_movable.dm:2054
     public virtual async DmTask<object> edit_faction(mob user = null)
     {
-        Dm.NotTranslated("code/game/atoms_movable.dm:2054", "edit_faction: an admin tgui prompt (M10+)");
-        return null;
+        object prompt = await tgui_alert(usr, "Would you like to Add or Remove faction?", "Add/Remove?", Dm.list("Add", "Remove"));
+        if (prompt == null)
+            return FALSE;
+
+        if (Dm.eq(prompt, "Add"))
+        {
+            object faction_to_add = await tgui_input_text(user, "Enter a faction name to add.", "Add Faction", max_length: MAX_NAME_LEN);
+            if (faction_to_add == null)
+                return FALSE;
+            return add_faction(faction_to_add);
+        }
+
+        DmList current_factions = LAZYLISTDUPLICATE(faction);
+        if (!Dm.truthy(LAZYLEN(current_factions)))
+        {
+            to_chat(user, span_warning(I18n.T("[] has no factions left to remove!", this)));
+            return FALSE;
+        }
+
+        current_factions = sort_list(current_factions, "/proc/" + nameof(cmp_text_asc)) as DmList; // sort alphabetically
+
+        object faction_to_remove = await tgui_input_list(user, "Select a faction to remove.", "Remove faction", current_factions);
+        if (faction_to_remove == null)
+            return FALSE;
+        return remove_faction(faction_to_remove);
     }
 
     /**
@@ -2942,7 +2975,9 @@ public partial class atom_movable : atom
     // tg: code/game/atoms_movable.dm:2083
     public virtual object faction_to_text()
     {
-        Dm.NotTranslated("code/game/atoms_movable.dm:2083", "faction_to_text: factions and allies are translated in M2 (mob AI)");
-        return null;
+        DmList factions_printout = Dm.list();
+        foreach (object faction_string in Dm.each(get_faction()))
+            Dm.append(ref factions_printout, Dm.text("\n[]", faction_string));
+        return jointext(factions_printout, "");
     }
 }

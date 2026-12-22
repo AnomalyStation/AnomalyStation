@@ -325,7 +325,6 @@ public sealed class AdminEventsGameplayTests : IDisposable
         RealHeadlessWorld.Player boss = w.Join("Boss");
         RealHeadlessWorld.Player mod = w.Join("Mod");
         RealHeadlessWorld.Player pleb = w.Join("Pleb");
-        List<ServerText> bossChat = Listen(boss);
         w.Run(4 * Second);
         var plebMob = (mob_living_carbon_human)w.MobOf(pleb);
 
@@ -369,9 +368,10 @@ public sealed class AdminEventsGameplayTests : IDisposable
         Assert.Equal(new object[] { ACCESS_BRIG }, In(w, () => Dm.each(door.req_access).ToArray()));
         Assert.Empty(In(w, () => Dm.each(door.req_one_access).ToArray()));
 
-        // a button whose system is not translated tells the admin
+        // Summon Guns asks whether to make survivalists
         Act(w, boss, bossWindow, "guns");
-        Assert.True(Heard(bossChat, "Summon Guns is not ported yet"));
+        Choose(w, boss, "No Antags");
+        Assert.True(In(w, () => GLOB.summon_guns != null));
     }
 
     [Fact]

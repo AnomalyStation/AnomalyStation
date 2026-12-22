@@ -70,7 +70,7 @@ ticket tallies, the admin verbs' `BLACKBOX_LOG_ADMIN_VERB` lines, the Secrets pa
 the keycard device, the anomalies, the explosions, the leash, the bar signs, the malf picker, the shades and `log_active_turfs`.
 What is left:
 | `controllers/subsystem/blackbox.dm:60` | `Recover`: a subsystem rebuilt by an admin keeps the old one's feedback | an admin's recreate of the subsystem | never (rules 13) | `controllers/subsystem/blackbox.cs` |
-| `debug.dm:702`, `:729`, `:737`, `secrets.dm` (the deferred buttons) | their `BLACKBOX_LOG_ADMIN_VERB` and `record_feedback` lines: the verb or button does nothing here | the verb or button | with the verb or button | `debug.cs`, `secrets.cs` |
+| `debug.dm:702`, `:729`, `:737` | their `BLACKBOX_LOG_ADMIN_VERB` and `record_feedback` lines: the verb or button does nothing here | the verb or button | with the verb or button | `debug.cs`, `secrets.cs` |
 ## 456. The round logs on (emissives-logs-db.md L1)
 The host writes every logging flag tg's `config/logging.txt` ships (33, `ServerHost.TgLoggingText`), or the host's own
 `config/logging.txt` (shipped in `config/`), and the shipped `server.txt` turns `LOGS` on (D448): attack, admin, access, PDA,
@@ -826,7 +826,7 @@ trigger, the aim pause, the self-shot and its mood events), `ballistic/pistol.dm
 Eagle), `boxes_magazines/_box_magazine.dm` (the ammo box and the magazine), `internal/{_internal,_cylinder,revolver}.dm`, `speedloaders.dm` (the .38 loader's
 pictures), `external/pistol.dm` and `rechargable.dm`, `_ammunition.dm`'s `collect_into_box`, `storage/holsters.dm` and the holsters' storage lists
 (`datums/storage/subtypes/holsters.dm`), the recharger's power pack branch, `embedding.dm`'s `setup_shrapnel`, `projectile.dm`'s `on_ricochet` auto aim with
-`inLineOfSight` and `is_in_sight`, `clear_suppressor`, and tg's `gun_go_bang`. The casings, bullets and magazines that only set vars are the generated var
+`inLineOfSight` and `is_in_sight`, and tg's `gun_go_bang`. The casings, bullets and magazines that only set vars are the generated var
 blocks (D111; the .38, .357, 9mm and 10mm casings and bullets, the speed loaders, the cylinders). tg's `setup_shrapnel` returns nothing, so the
 `COMSIG_PROJECTILE_ON_EMBEDDED` payload is null, as in tg. Leaves:
 

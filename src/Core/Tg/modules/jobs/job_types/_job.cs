@@ -706,7 +706,7 @@ public partial class datum_job : datum
     // tg: code/modules/jobs/job_types/_job.dm:661
     public virtual object get_lobby_icon()
     {
-        Dm.NotTranslated("code/modules/jobs/job_types/_job.dm:661", "get_lobby_icon: the job's lobby icon (the preferences menu's job page)");
+        Dm.NotTranslated("code/modules/jobs/job_types/_job.dm:661", "get_lobby_icon: not translated, its one caller (get_job_hud_icon) is called by nothing in tg");
         return default;
     }
 }

@@ -1386,8 +1386,36 @@ public partial class obj_item_card_id_advanced : obj_item_card_id
     // tg: code/game/objects/items/cards_ids.dm:1228
     public virtual async DmTask<object> recolor_id(mob_living user = null, obj_item_toy_crayon our_crayon = null)
     {
-        Dm.NotTranslated("code/game/objects/items/cards_ids.dm:1228", "recolor_id: recolouring the card with a crayon (the colour input, tgui, M10+)");
-        return default;
+        if (Dm.truthy(our_crayon.is_capped))
+        {
+            balloon_alert(user, I18n.T("take the cap off first!"));
+            return ITEM_INTERACT_BLOCKING;
+        }
+        object choice = await tgui_alert(usr, "Recolor Department or Subdepartment?", "Recoloring ID...", Dm.list("Department", "Subdepartment"));
+        if (choice == null
+            || QDELETED(user)
+            || QDELETED(this)
+            || QDELETED(our_crayon)
+            || !Dm.truthy(await usr.can_perform_action(this, ALLOW_RESTING))
+            || !Dm.truthy(await usr.can_perform_action(our_crayon, ALLOW_RESTING)))
+            return ITEM_INTERACT_BLOCKING;
+
+        if (Dm.eq(choice, "Department"))
+        {
+            if (!Dm.truthy(await do_after(user, 2 * SECONDS)))
+                return ITEM_INTERACT_BLOCKING;
+            department_color_override = our_crayon.paint_color;
+            balloon_alert(user, I18n.T("recolored"));
+        }
+        else if (Dm.eq(choice, "Subdepartment"))
+        {
+            if (!Dm.truthy(await do_after(user, 1 * SECONDS)))
+                return ITEM_INTERACT_BLOCKING;
+            subdepartment_color_override = our_crayon.paint_color;
+            balloon_alert(user, I18n.T("recolored"));
+        }
+        await update_icon();
+        return ITEM_INTERACT_SUCCESS;
     }
 
     // tg: code/game/objects/items/cards_ids.dm:1256

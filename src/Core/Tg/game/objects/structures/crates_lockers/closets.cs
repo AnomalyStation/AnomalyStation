@@ -941,14 +941,11 @@ public partial class obj_structure_closet : obj_structure
             if (!Dm.truthy(num_choices))
                 return ITEM_INTERACT_BLOCKING;
 
-            object choice = null;
+            object choice;
             if (num_choices == 1)
                 choice = ((DmList)access_choices)[1];
             else
-            {
-                Dm.NotTranslated("code/game/objects/structures/crates_lockers/closets.dm:747", "item_interaction: tgui_input_list of the card reader's access types (tgui, M10+)");
-                choice = null;
-            }
+                choice = await tgui_input_list(user, "Set Access Type", "Access Type", (DmList)access_choices);
             if (choice == null)
                 return ITEM_INTERACT_BLOCKING;
 

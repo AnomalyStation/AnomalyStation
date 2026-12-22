@@ -405,10 +405,8 @@ public partial class obj_item_lightreplacer : obj_item
         light.brightness = old_light.brightness;
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            // target.create_reagents(LIGHT_REAGENT_CAPACITY, SEALED_CONTAINER | TRANSPARENT); target.reagents.add_reagent(/datum/reagent/toxin/plasma, 10):
-            // the rigged bulb. The fixture's own handling of a bulb with reagents (heating them, spark_act) is chemistry (M8, the
-            // NotTranslated sites of light.cs), and the plasma reagent is not translated either.
-            Dm.NotTranslated("code/game/objects/items/devices/lightreplacer.dm:317", "replace_light: the emagged replacer's plasma in the fitted bulb (rigged bulbs: the reagent holder's plasma and its burning, chemistry, M8)");
+            light.create_reagents(LIGHT_REAGENT_CAPACITY, SEALED_CONTAINER | TRANSPARENT);
+            await (light.reagents as datum_reagents).add_reagent(typeof(datum_reagent_toxin_plasma), 10);
         }
         light.on = Dm.num(light.has_power());
         await light.update();

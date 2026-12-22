@@ -247,9 +247,59 @@ public partial class client : datum
         }
         else if (Dm.eq(sw__1, INCORPOREAL_MOVE_SHADOW))
         {
-            // the shadow walk's trail (:190-231): the ninja's movement, not ported (mobloc is read there)
-            Dm.NotTranslated("code/modules/mob/mob_movement.dm:190", "Process_Incorpmove: the shadow walk (the ninja)");
-            return null;
+            turf from = get_turf(L);
+            if (prob(50))
+            {
+                float locx, locy;
+                switch (Dm.num(direct))
+                {
+                    case NORTH:
+                        locx = from.x;
+                        locy = from.y + 2;
+                        if (locy > Dm.world.maxy)
+                            return null;
+                        break;
+                    case SOUTH:
+                        locx = from.x;
+                        locy = from.y - 2;
+                        if (locy < 1)
+                            return null;
+                        break;
+                    case EAST:
+                        locy = from.y;
+                        locx = from.x + 2;
+                        if (locx > Dm.world.maxx)
+                            return null;
+                        break;
+                    case WEST:
+                        locy = from.y;
+                        locx = from.x - 2;
+                        if (locx < 1)
+                            return null;
+                        break;
+                    default:
+                        return null;
+                }
+                if (locate(locx, locy, from.z) is turf target)
+                {
+                    await L.forceMove(target);
+                    int limit = 2; //For only two trailing shadows.
+                    foreach (turf T in Dm.each<turf>(get_line(from, L.loc as turf)))
+                    {
+                        Dm.@new<obj_effect_temp_visual_dir_setting_ninja_shadow>(T, L.dir);
+                        limit--;
+                        if (limit <= 0)
+                            break;
+                    }
+                }
+            }
+            else
+            {
+                Dm.@new<obj_effect_temp_visual_dir_setting_ninja_shadow>(from, L.dir);
+                if (get_step(L, Dm.num(direct)) is turf T)
+                    await L.forceMove(T);
+            }
+            await L.setDir(direct);
         }
         else if (Dm.eq(sw__1, INCORPOREAL_MOVE_JAUNT)) //Incorporeal move, but blocked by holy-watered tiles and salt piles.
         {

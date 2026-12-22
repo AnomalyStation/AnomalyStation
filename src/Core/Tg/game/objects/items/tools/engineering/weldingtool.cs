@@ -194,8 +194,32 @@ public partial class obj_item_weldingtool : obj_item
     // tg: code/game/objects/items/tools/engineering/weldingtool.dm:162
     public virtual async DmTask<object> try_heal_loop(atom interacting_with = null, mob_living user = null, float? repeating = null)
     {
-        Dm.NotTranslated("code/game/objects/items/tools/engineering/weldingtool.dm:162", "try_heal_loop: repairing robotic limbs (robotic bodyparts and item_heal, M6)");
-        return default;
+        repeating ??= FALSE;
+        var attacked_humanoid = interacting_with as mob_living_carbon_human;
+        var affecting = attacked_humanoid.get_bodypart(check_zone(user.zone_selected) as string) as obj_item_bodypart;
+        if (affecting == null || !Dm.truthy(IS_ROBOTIC_LIMB(affecting)))
+            return NONE;
+
+        if (!Dm.truthy(affecting.brute_dam))
+        {
+            balloon_alert(user, I18n.T("limb not damaged"));
+            return ITEM_INTERACT_BLOCKING;
+        }
+
+        user.visible_message(span_notice(I18n.T("[] starts to fix some of the dents on [] [].", user, attacked_humanoid == user ? user.p_their() : Dm.text("[]'s", attacked_humanoid), affecting.name)),
+            span_notice(I18n.T("You start fixing some of the dents on [] [].", attacked_humanoid == user ? "your" : Dm.text("[]'s", attacked_humanoid), affecting.name)));
+        float use_delay = Dm.truthy(repeating) ? 1 * SECONDS : 0;
+        if (user == attacked_humanoid)
+            use_delay = 5 * SECONDS;
+
+        if (!Dm.truthy(await use_tool(attacked_humanoid, user, use_delay, volume: 50, amount: 1)))
+            return ITEM_INTERACT_BLOCKING;
+
+        if (!Dm.truthy(await attacked_humanoid.item_heal(user, brute_heal: 15, burn_heal: 0, heal_message_brute: "dents", heal_message_burn: "burnt wires", required_bodytype: BODYTYPE_ROBOTIC)))
+            return ITEM_INTERACT_BLOCKING;
+
+        Waiting.Detach(try_heal_loop(interacting_with, user, TRUE));
+        return ITEM_INTERACT_SUCCESS;
     }
 
     // tg: code/game/objects/items/tools/engineering/weldingtool.dm:187

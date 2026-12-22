@@ -765,8 +765,9 @@ public partial class turf_open_indestructible_hierophant : turf_open_indestructi
     {
         object dot = null;
         dot = await base.update_overlays(__extra);
-        Dm.NotTranslated("code/game/turfs/open/_open.dm:426", "update_overlays: emissive_appearance (a /mutable_appearance, lead decision D2) is translated with light (M3)");
-        return dot;
+        DmList overlays = dot as DmList ?? Dm.list();
+        Dm.append(ref overlays, emissive_appearance(emissive_icon, icon_state, this));
+        return overlays;
     }
 
     // tg: code/game/turfs/open/_open.dm:420

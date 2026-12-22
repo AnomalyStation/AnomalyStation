@@ -1285,7 +1285,7 @@ public partial class turf : atom
     // tg: code/game/turfs/turf.dm:775
     public virtual object reachableAdjacentTurfs(atom_movable requester = null, DmList access = null, object simulated_only = null, float? no_id = null)
     {
-        Dm.NotTranslated("code/game/turfs/turf.dm:775", "reachableAdjacentTurfs: pathfinding (LinkBlockedWithAccess, bots and mob AI) is translated in M2 or later");
+        Dm.NotTranslated("code/game/turfs/turf.dm:775", "reachableAdjacentTurfs: not translated, nothing in tg calls it");
         return null;
     }
 

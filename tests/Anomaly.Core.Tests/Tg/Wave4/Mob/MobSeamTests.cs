@@ -10,41 +10,27 @@ using TgMob = Anomaly.Core.Tg.mob;
 namespace Anomaly.Core.Tests.Tg.Wave4.Mob;
 
 /// <summary>
-/// The procs of mob.dm and objs.dm that package C leaves for later milestones (translation-rules.md 1.4: "never leave a
-/// silent empty body"): each is Dm.NotTranslated, so a world with NotTranslatedThrows on stops at it and names the tg site,
-/// and the pieces of the same files that are translated but only reach other types' leaves (observers, client colours, the
-/// HUD) behave as tg's.
+/// The small procs of mob.dm and objs.dm on mobs with no client, mind or equipment: they answer as tg's do.
 /// </summary>
 public class MobSeamTests
 {
     private static T NewAt<T>(int x = 3, int y = 3) where T : atom => Dm.@new<T>(MobRoom.T(x, y));
 
-    private static void AssertSeam(string file, Action call)
-    {
-        var e = Assert.Throws<DmNotTranslatedException>(call);
-        Assert.StartsWith(file + ":", e.Where);
-    }
-
-    private static void AssertSeam(string file, Func<DmTask<object>> call) => AssertSeam(file, () => Waiting.NoSleep(call()));
-
-    private static void AssertSeam(string file, Func<DmTask> call) => AssertSeam(file, () => Waiting.NoSleep(call()));
-
     [Fact]
-    public void TheMobProcsOfLaterMilestonesStopAtTheirTgSiteInsteadOfDoingNothing()
+    public void TheMobProcsAnswerForAMobWithNoClientOrMind()
     {
         var room = new MobRoom();
         room.In(() =>
         {
             var m = NewAt<TgMob>();
             var other = NewAt<obj>();
-            const string mobdm = "code/modules/mob/mob.dm";
             // M4a P2: show_message, attack_ui, execute_mode, swap_hand, perform_hand_swap and activate_hand are translated
             // (tests/Anomaly.Core.Tests/Tg/M4aHands/P2); they are no longer seams.
             // visible_message is translated (closet-air fix: mob.dm:280, to the hearers in view); its runechat and emphasis are deferred leaves.
             // M9 slice A: audible_message and runechat_prefs_check are translated (mob.dm:358-438), as visible_message's runechat and emphasis.
             // run_examinate and the living handle_eye_contact are translated (M4a P2, D128)
             // M6 slice 3b: Topic is translated (D154: a chat link reaches it through ClientSeam.Topic)
-            AssertSeam(mobdm, () => m.check_respawn_delay());
+            // check_respawn_delay is translated (mob.dm:860)
             // get_status_tab_items is translated (the stat panel's Status tab): tg's offset line only
             var items = (DmList)m.get_status_tab_items();
             Assert.Equal(1, items.len);
@@ -82,16 +68,15 @@ public class MobSeamTests
     }
 
     [Fact]
-    public void TheLivingMobProcsOfLaterMilestonesStopAtTheirTgSiteToo()
+    public void ALivingMobWithABareFaceCanMakeEyeContact()
     {
         var room = new MobRoom();
         room.In(() =>
         {
             var living = NewAt<mob_living>();
-            const string mobdm = "code/modules/mob/mob.dm";
             // BrainTraumasB1Tests exercises on_block_magic_effects through can_block_magic.
             var carbon = NewAt<mob_living_carbon>();
-            AssertSeam(mobdm, () => carbon.can_eye_contact());
+            Assert.True(Dm.eq(carbon.can_eye_contact(), TRUE)); // nothing hides the face
             Assert.True(Dm.eq(living.can_eye_contact(), TRUE));
         });
     }

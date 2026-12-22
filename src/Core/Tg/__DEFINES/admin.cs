@@ -92,6 +92,9 @@ public static partial class GlobalProcs
     // tg: code/__DEFINES/admin.dm:60
     public static string ADMIN_LOOKUP(object user) => Dm.text("[][]", key_name_admin(user), ADMIN_QUE(user));
 
+    // tg: code/__DEFINES/admin.dm:55
+    public static string ADMIN_KICK(object user) => Dm.text("(<a href='byond://?_src_=holder;[];boot2=[]'>KICK</a>)", HrefToken(forceGlobal: TRUE), AdminLinkRef(user));
+
     // tg: code/__DEFINES/admin.dm:61
     public static string ADMIN_LOOKUPFLW(object user) => Dm.text("[][] []", key_name_admin(user), ADMIN_QUE(user), ADMIN_FLW(user));
 

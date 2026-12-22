@@ -60,7 +60,7 @@ public partial class datum_secrets_menu
             if (first == null || T.z < first.z || (T.z == first.z && (T.y < first.y || (T.y == first.y && T.x < first.x))))
                 first = T;
         }
-        var thunderdome_corner = locate(first.x - 3, first.y - 1, 1) as turf; // have to do a little bit of coord manipulation to get it in the right spot
+        var thunderdome_corner = locate(first.x - 3, first.y - 1, first.z) as turf; // tg's z is 1, its CentCom; here z 1 is the station
         await thunderdome_template.load(thunderdome_corner);
     }
 

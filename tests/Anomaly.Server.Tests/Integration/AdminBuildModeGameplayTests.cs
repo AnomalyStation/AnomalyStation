@@ -904,13 +904,12 @@ public sealed class AdminBuildModeGameplayTests : IDisposable
             Click(w, boss, TurfAt(bx + 2, by));
             Assert.True(Heard(chat, "Select generator type first."));
 
-            // only the translated generators are listed (the cave generator is the one translated)
             Configure(w, boss, "boss");
             UiWindowState list = Window(boss, "ListInputWindow");
             Assert.NotNull(list);
-            string name = In(w, () => Dm.str(Dm.initial(typeof(datum_map_generator_cave_generator), (datum_map_generator p) => p.buildmode_name)));
+            string name = In(w, () => Dm.str(Dm.initial(typeof(datum_map_generator_cult_floor), (datum_map_generator p) => p.buildmode_name)));
             Submit(w, boss, "ListInputWindow", UiValue.Of(name));
-            Assert.Equal(typeof(datum_map_generator_cave_generator), In(w, () => ((datum_buildmode_mode_mapgen)Bm(w, "boss").mode).generator_path));
+            Assert.Equal(typeof(datum_map_generator_cult_floor), In(w, () => ((datum_buildmode_mode_mapgen)Bm(w, "boss").mode).generator_path));
 
             // two corners and the third click; its confirmation, then it ran without a runtime
             int errors = w.World.RuntimeErrorCount;

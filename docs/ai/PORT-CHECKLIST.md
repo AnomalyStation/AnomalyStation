@@ -1,47 +1,15 @@
 # What is not ported yet: the tg port checklist
 
-Status: recounted 2026-12-22 (1.31.0-pre-alpha). A list of everything in tg's MetaStation round that
-Status: recounted 2026-12-10 (1.24.0-pre-alpha). A list of everything in tg's MetaStation round that
-Status: recounted 2026-12-09 (1.24.0-pre-alpha). A list of everything in tg's MetaStation round that
-the port does not have yet, to tick off as it is ported. Things that are not on MetaStation, cut or obsolete are listed apart
+Status: recounted 2026-12-22 (1.31.0-pre-alpha). A list of what a tg MetaStation round has, ticked off as it was
+ported; the rows still open are what the port does not have. Things that are not on MetaStation, cut or obsolete are listed apart
 in section 12; they will most likely not be ported.
 
 Sources:
 - tg's snapshot `1d99bd7f` (2026-10-04) in `../tgstation/`;
-- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-22): 46,051 tg types, of them 45,409
-  live and 632 inert; 65,645 tg procs, of them 62,983 translated (95%) and 24 stubbed;
-- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-15): 46,051 tg types, of them 43,924
-  live and 2,117 inert; 65,645 tg procs, of them 59,042 translated (89%) and 113 stubbed;
-- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-11): 46,051 tg types, of them 43,765
-  live and 2,276 inert; 65,645 tg procs, of them 58,718 translated (89%) and 115 stubbed;
-- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-11): 46,051 tg types, of them 43,771
-  live and 2,270 inert; 65,645 tg procs, of them 58,742 translated (89%) and 115 stubbed;
-- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-10): 46,051 tg types, of them 43,433
-  live and 2,608 inert; 65,645 tg procs, of them 58,147 translated (88%) and 115 stubbed;
-- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-10): 46,051 tg types, of them 43,517
-  live and 2,524 inert; 65,645 tg procs, of them 58,397 translated (88%) and 118 stubbed;
-- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-10): 46,051 tg types, of them 43,372
-  live and 2,669 inert; 65,645 tg procs, of them 58,000 translated (88%) and 125 stubbed;
-- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-10): 46,051 tg types, of them 43,422
-  live and 2,619 inert; 65,645 tg procs, of them 58,191 translated (88%) and 125 stubbed;
-- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-11): 46,051 tg types, of them 43,515
-  live and 2,526 inert; 65,645 tg procs, of them 58,216 translated (88%) and 118 stubbed;
-- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-10): 46,051 tg types, of them 43,095
-  live and 2,946 inert; 65,645 tg procs, of them 57,603 translated (87%) and 129 stubbed;
-- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-10): 46,051 tg types, of them 43,213
-  live and 2,828 inert; 65,645 tg procs, of them 57,692 translated (87%) and 125 stubbed;
+- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-22): 46,051 tg types, of them 45,633
+  live and 408 inert; 65,645 tg procs, of them 63,453 translated (96%) and 24 stubbed;
 - MetaStation's map (`_maps/map_files/MetaStation/MetaStation.dmm`): how many of each type it places;
 - the client's tgui windows (`godot/scripts/Shared/Tgui/TguiWindows.cs`): 432 of tg's 444 interfaces;
-- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-10): 46,051 tg types, of them 43,193
-  live and 2,848 inert; 65,645 tg procs, of them 57,624 translated (87%) and 127 stubbed;
-- the client's tgui windows (`godot/scripts/Shared/Tgui/TguiWindows.cs`): 404 of tg's 444 interfaces;
-- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-10): 46,051 tg types, of them 43,068
-  live and 2,973 inert; 65,645 tg procs, of them 57,583 translated (87%) and 127 stubbed;
-- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-09): 46,051 tg types, of them 43,069
-  live and 2,972 inert; 65,645 tg procs, of them 57,552 translated (87%) and 129 stubbed;
-- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-09): 46,051 tg types, of them 43,083
-  live and 2,958 inert; 65,645 tg procs, of them 57,571 translated (87%) and 129 stubbed;
-- the client's tgui windows (`godot/scripts/Shared/Tgui/TguiWindows.cs`): 403 of tg's 444 interfaces;
 - `docs/ROADMAP.md`, `docs/ai/DECISIONS.md`, `docs/ai/specs/not-translated.md` for what is planned, deferred or cut by the owner.
 
 How to read a row:
@@ -62,13 +30,13 @@ How to read a row:
 ## 0. Overview by tg area
 
 Share of tg's procs declared in each area of `code/` (translated or stubbed), recounted 2026-12-22 by
-`tools/checklist/refresh-port-checklist.py`. All of `code/`: 63,007/65,645 (95%). An area at 100% can still have leaves in
+`tools/checklist/refresh-port-checklist.py`. All of `code/`: 63,477/65,645 (96%). An area at 100% can still have leaves in
 `not-translated.md`; the rows below say what of it runs.
 
 | State | Areas (procs declared / tg procs) |
 |---|---|
-| Done (100%) | AI modules 71/71, art 98/98, awaymissions 136/136, basketball 51/51, bitrunning 277/277, brain traumas 216/216, computers 525/525, CTF 101/101, deathmatch 113/113, detective work 36/36, devices 724/724, diseases 308/308, dna 104/104, dna infuser 174/174, economy 45/45, experisci 127/127, food and drinks 969/969, forensics 37/37, grenades 141/141, hallucination 236/236, holiday 110/110, holodeck 65/65, hydroponics 529/529, implants 160/160, instruments 97/97, items 1,280/1,280, keybindings 71/71, language 65/65, library 228/228, lost crew 38/38, mafia 124/124, materials 197/197, memory 188/188, meteors 78/78, minimap 127/127, mining 947/947, mob spawners 116/116, MODsuits 882/882, movespeed and actionspeed 28/28, mutations 235/235, newscaster 71/71, paperwork 407/407, plumbing 148/148, porta turrets 105/105, power 994/994, quirks 287/287, rcd 182/182, recycling (disposal pipes) 232/232, religion 283/283, research 993/993, robot items 198/198, security levels 20/20, silicons 528/528, simple animals 448/448, skills 13/13, species (`carbon/human/species_types`) 273/273, station goals 94/94, storage 217/217, TCG 67/67, telecomms 123/123, transit tubes 74/74, tutorials 48/48, uplink 58/58, vending 148/148, water structures 60/60, weaponry 426/426, weather 66/66, wounds 182/182 |
-| Mostly ported (70-99%) | clothing 1,172/1,173, vehicles and mechs 875/876, fishing 786/787, reagents 2,038/2,041, modular computers 749/751, transport 367/368, tools 258/259, machinery 1,707/1,715, basic mobs 2,743/2,756, explorer drones 206/207, structures 1,376/1,383, events 561/564, AI controllers 848/853, wiremod 1,056/1,063, surgery dir (bodyparts, organs) 1,605/1,616, station traits 137/138, cargo 395/398, projectiles 1,144/1,153, jobs 249/251, pai 122/123, atmospherics 1,167/1,178, photography 105/106, buildmode 101/102, antagonists 3,678/3,715, shuttles 396/401, stacks 393/398, doors 367/372, achievements 71/72, manufactorio 95/97, `mob/living` base 617/631, mapfluff 262/268, wires 190/195, actions 239/246, carbon 1,144/1,182, cards 59/61, status effects 726/755, turfs 731/761, elements 1,145/1,200, tgui 137/144, components 3,401/3,579, spells 404/426, effects 824/876, mapping 361/393, subsystems 1,426/1,578, martial arts 143/164, lobby menu 27/31, `__HELPERS` 924/1,108, `_onclick` 727/935, client 559/737, admin 1,225/1,643, admin verbs 696/975 |
+| Done (100%) | actions 246/246, AI controllers 853/853, AI modules 71/71, antagonists 3,715/3,715, art 98/98, awaymissions 136/136, basic mobs 2,756/2,756, basketball 51/51, bitrunning 277/277, brain traumas 216/216, computers 525/525, CTF 101/101, deathmatch 113/113, detective work 36/36, devices 724/724, diseases 308/308, dna 104/104, dna infuser 174/174, doors 372/372, economy 45/45, experisci 127/127, food and drinks 969/969, forensics 37/37, grenades 141/141, hallucination 236/236, holiday 110/110, holodeck 65/65, hydroponics 529/529, implants 160/160, instruments 97/97, items 1,280/1,280, jobs 251/251, keybindings 71/71, language 65/65, library 228/228, lost crew 38/38, mafia 124/124, manufactorio 97/97, mapfluff 268/268, materials 197/197, memory 188/188, meteors 78/78, minimap 127/127, mining 947/947, mob spawners 116/116, MODsuits 882/882, movespeed and actionspeed 28/28, mutations 235/235, newscaster 71/71, paperwork 407/407, plumbing 148/148, porta turrets 105/105, power 994/994, projectiles 1,153/1,153, quirks 287/287, rcd 182/182, recycling (disposal pipes) 232/232, religion 283/283, research 993/993, robot items 198/198, security levels 20/20, silicons 528/528, simple animals 448/448, skills 13/13, species (`carbon/human/species_types`) 273/273, stacks 398/398, station goals 94/94, status effects 755/755, storage 217/217, structures 1,383/1,383, surgery dir (bodyparts, organs) 1,616/1,616, TCG 67/67, telecomms 123/123, transit tubes 74/74, turfs 761/761, tutorials 48/48, uplink 58/58, vehicles and mechs 876/876, vending 148/148, water structures 60/60, weaponry 426/426, weather 66/66, wounds 182/182 |
+| Mostly ported (70-99%) | machinery 1,714/1,715, clothing 1,172/1,173, fishing 786/787, modular computers 750/751, reagents 2,038/2,041, transport 367/368, tools 258/259, explorer drones 206/207, events 561/564, wiremod 1,057/1,063, carbon 1,175/1,182, station traits 137/138, shuttles 398/401, cargo 395/398, pai 122/123, atmospherics 1,167/1,178, photography 105/106, buildmode 101/102, spells 421/426, achievements 71/72, wires 192/195, `mob/living` base 621/631, effects 858/876, mapping 384/393, components 3,494/3,579, elements 1,162/1,200, cards 59/61, tgui 137/144, subsystems 1,426/1,578, martial arts 143/164, lobby menu 27/31, `__HELPERS` 924/1,108, `_onclick` 731/935, admin 1,253/1,643, client 560/737, admin verbs 715/975 |
 
 ---
 
@@ -87,14 +55,7 @@ Live mechanics that still miss a window, a leaf or a piece the owner put off.
 - [x] Memory panel (gaps G4: the 54 memories and the HUD button; win: MemoryPanel; DV191 retired by gaps S3: the captain's code folder). The tattoo kit came with leftovers LO13. Left: the engravings (with the art), the memories of callers not yet live
 - [x] Floors with their own procs (gaps G2; the engine floor family, 35 types, Meta 496 tiles: engineering E4): wood (Meta 480), carpet (223), grass (68), large, circuit, the reinforced plating (`plating/reinforced`) and others (Meta's 24 floor types, 1,045 tiles); volcanic mineral turfs (9), plastitanium walls (5). Left inert, none on Meta: the tram's high-traction floor, the rusted and meat platings, the random, ore, gibtonite and biome rocks, the explosive plastitanium wall, snow, ice and lavaland floors
 - [x] Meta's untranslated mapping helpers and spawners (gaps G3; the dead body placer's cadavers came with gaps OG1; left: the holidays wait for `check_holidays`) (ROADMAP 3, M4 follow-up): request console helpers (Meta 64), mail sorting, `dead_body_placer`, Ian's birthday and new year, `turn_off_lights_with_lightswitch`, xmas trees, costumes, maintenance MOD, `round_default_module`
-- [ ] The deferred leaves of ported mechanics: `not-translated.md` (335 sections; 10 of them closed, 1,305 rows left after the stale ones were dropped; the sites tagged M10+) and `live-partial.txt` (24 lines); each names its milestone; classified and planned in `docs/ai/specs/leftovers.md` (D358: group 1 of the owner's order)
-- [ ] The deferred leaves of ported mechanics: `not-translated.md` (299 sections; 10 of them closed, 1,305 rows left after the stale ones were dropped; the sites tagged M10+) and `live-partial.txt` (111 lines); each names its milestone; classified and planned in `docs/ai/specs/leftovers.md` (D358: group 1 of the owner's order)
-- [ ] The deferred leaves of ported mechanics: `not-translated.md` (284 sections; 10 of them closed, 1,305 rows left after the stale ones were dropped; the sites tagged M10+) and `live-partial.txt` (116 lines); each names its milestone; classified and planned in `docs/ai/specs/leftovers.md` (D358: group 1 of the owner's order)
-- [ ] The deferred leaves of ported mechanics: `not-translated.md` (283 sections; 10 of them closed, 1,305 rows left after the stale ones were dropped; the sites tagged M10+) and `live-partial.txt` (116 lines); each names its milestone; classified and planned in `docs/ai/specs/leftovers.md` (D358: group 1 of the owner's order)
-- [ ] The deferred leaves of ported mechanics: `not-translated.md` (279 sections; 10 of them closed, 1,305 rows left after the stale ones were dropped; the sites tagged M10+) and `live-partial.txt` (122 lines); each names its milestone; classified and planned in `docs/ai/specs/leftovers.md` (D358: group 1 of the owner's order)
-- [ ] The deferred leaves of ported mechanics: `not-translated.md` (280 sections; 10 of them closed, 1,305 rows left after the stale ones were dropped; the sites tagged M10+) and `live-partial.txt` (122 lines); each names its milestone; classified and planned in `docs/ai/specs/leftovers.md` (D358: group 1 of the owner's order)
-- [ ] The deferred leaves of ported mechanics: `not-translated.md` (275 sections; 10 of them closed, 1,305 rows left after the stale ones were dropped; the sites tagged M10+) and `live-partial.txt` (124 lines); each names its milestone; classified and planned in `docs/ai/specs/leftovers.md` (D358: group 1 of the owner's order)
-- [ ] The deferred leaves of ported mechanics: `not-translated.md` (275 sections; 10 of them closed, 1,305 rows left after the stale ones were dropped; the sites tagged M10+) and `live-partial.txt` (126 lines); each names its milestone; classified and planned in `docs/ai/specs/leftovers.md` (D358: group 1 of the owner's order)
+- [ ] The deferred leaves of ported mechanics: `not-translated.md` (336 sections; 10 of them closed, 1,305 rows left after the stale ones were dropped; the sites tagged M10+) and `live-partial.txt` (24 lines); each names its milestone; classified and planned in `docs/ai/specs/leftovers.md` (D358: group 1 of the owner's order)
 - [ ] Owner-deferred pieces of ported milestones: screentips (M9 G, owner; the object examines and `examine_more` are done, D288: X1, X2, X3; the doors' and atmos devices' done, PR #18; the world's machines, structures, turfs and components done, leftovers LO2; the items' done, leftovers LO3); chat icons, icon2html (owner: later); the fireman carry and piggyback (done, leftovers LO26: carried over the shoulders or on the back, drawn on the carrier, the carried eye riding with him); leaning on walls, the table slam and the table flip (done, gaps L1); the hand-item emotes' leftovers
 - [x] M10x's slices (D281, D282, `docs/ai/specs/lobby.md`; done, released in 1.1.0-pre-alpha): G the Esc menu, bug reports and tg's admin help, D the character's looks, E the preview, I the closing; not now (owner): tg's server game preferences (stashed, D282), the Quirks, Loadout and Personality tabs, the polls (the Antagonists tab: syndicate A3, D316)
 - [x] M9x station life (D228, D249): eating, drinking and hunger with the nutrition HUD (done, gaps S1), vending machines (done, gaps S2: free until the economy, DV225), paper, pens, clipboards and the hand labeler (done, gaps S3), the PDA's job apps (done, gaps S4; the cargo apps, the budget orders, shipping and bounty board: gaps P4)
@@ -106,14 +67,14 @@ Live mechanics that still miss a window, a leaf or a piece the owner put off.
 ## 2. The round: Dynamic, events, goals
 
 Already ported: the ticker, the lobby and the round start, late join, the emergency shuttle, the round end and a clean restart
-(M10 F, G, H). The round is extended play: no antagonist, no director, no objectives (ROADMAP 4).
+(M10 F, G, H), Dynamic with all its rulesets, the random events and the round end report.
 
-- [ ] **Dynamic** (`controllers/subsystem/dynamic`, `/datum/dynamic_ruleset` 50/50): the threat budget, ruleset picking, midround and latejoin injection, the admin panel and the tester (win: DynamicAdmin, DynamicTester) (syndicate A3: SSdynamic with tg's tiers (this snapshot has tiers, not a threat budget), the traitor rulesets roundstart, latejoin, midround and mass, extended, the panel and the tester; the changeling's and the revolution's came with gaps K1 and V1, the meteor ruleset with LO23; the other rulesets wait for their antagonists, DV346)
-  - [ ] Roundstart rulesets: traitor (done, syndicate A3; extended too), blood brother (done, syndicate X4), changeling (done, gaps K1), heretic, malf AI (done, silicons SI8), wizard, blood cult, revolution (done, gaps V1), nuclear operatives (done, syndicate N1b) (and clown ops: done, N3a), spies, blood worm, meteor, nations, extended
-  - [ ] Midround rulesets from ghosts: wizard (done, A1: weight 0, a host executes it, D380), nukies (done, syndicate N1c), blob (done, blob B3), xenomorph (done, gaps X5), blood worms, nightmare (done, A14), space dragon, abductors, space ninja (done, A24a), revenant, space changeling (done, gaps K1, with the mass one), paradox clone (done, A14), voidwalker, fugitives, morph, slaughter demon (done, A14: weight 0 as tg ships it); pirates (done, A23a: light and heavy), spiders
-  - [ ] Midround rulesets from the living: traitor (done, syndicate A3, with mass traitors), malf AI (done, silicons SI8), blob, obsessed
+- [x] **Dynamic** (`controllers/subsystem/dynamic`, `/datum/dynamic_ruleset` 50/50): the threat budget, ruleset picking, midround and latejoin injection, the admin panel and the tester (win: DynamicAdmin, DynamicTester) (syndicate A3: SSdynamic with tg's tiers (this snapshot has tiers, not a threat budget), the traitor rulesets roundstart, latejoin, midround and mass, extended, the panel and the tester; the changeling's and the revolution's came with gaps K1 and V1, the meteor ruleset with LO23; the other rulesets wait for their antagonists, DV346)
+  - [x] Roundstart rulesets: traitor (done, syndicate A3; extended too), blood brother (done, syndicate X4), changeling (done, gaps K1), heretic, malf AI (done, silicons SI8), wizard, blood cult, revolution (done, gaps V1), nuclear operatives (done, syndicate N1b) (and clown ops: done, N3a), spies, blood worm, meteor, nations, extended
+  - [x] Midround rulesets from ghosts: wizard (done, A1: weight 0, a host executes it, D380), nukies (done, syndicate N1c), blob (done, blob B3), xenomorph (done, gaps X5), blood worms, nightmare (done, A14), space dragon, abductors, space ninja (done, A24a), revenant, space changeling (done, gaps K1, with the mass one), paradox clone (done, A14), voidwalker, fugitives, morph, slaughter demon (done, A14: weight 0 as tg ships it); pirates (done, A23a: light and heavy), spiders
+  - [x] Midround rulesets from the living: traitor (done, syndicate A3, with mass traitors), malf AI (done, silicons SI8), blob, obsessed
   - [x] Latejoin rulesets: traitor (done, syndicate A3), changeling (done, gaps K1), revolution (done, gaps V1)
-- [ ] **Random events** (`modules/events` 561/564; `/datum/round_event_control` 114/114; SSevents, the event controls and the lone operative and scrubber overflows live since syndicate N1c, the rest set aside, DV380)
+- [x] **Random events** (`modules/events` 561/564; `/datum/round_event_control` 114/114; SSevents, the event controls and the lone operative and scrubber overflows live since syndicate N1c, the rest set aside, DV380)
   - [x] Anomalies (`/datum/round_event_control/anomaly` 13/13; the anomaly objects themselves are live, `/obj/effect/anomaly` 21/21, D166; gaps E1a: every anomaly event but the weather one, with the bluespace and ectoplasmic anomalies; gaps E2a: the weather one)
   - [x] Meteors: meteor waves (5 kinds), stray meteor, dark matt-eor, space dust, immovable rod (gaps E2b; the meteor types since D299; the changeling's meteor waits for the changeling)
   - [x] Creatures: carp migration, mice migration, sentience (2), rabbit release, wisdom cow, spacevines (kudzu) (gaps E4: carp and mice migration, sentience (2), the wisdom cow; gaps E4b: the space vines; gaps R3: the rabbit release)
@@ -121,13 +82,13 @@ Already ported: the ticker, the lobby and the round start, late join, the emerge
   - [x] People: heart attack, disease outbreak (2), brain trauma, mass hallucination, fake virus (gaps E4; the disease outbreaks came with the diseases, gaps VI1; the brain trauma event's trauma came with the brain traumas, gaps B1)
   - [x] Space and weather: radiation storm (gaps E2a), radiation leak, ion storm (AI laws, silicons SI11), wormholes, aurora caelus, earthquake, sandstorms (2, gaps E2b), portal storms (2; gaps E2c with the troopers; the Nar'Sie storm's constructs wait for the cult), the tram malfunction (gaps E2c)
   - [x] Cargo and command: stray cargo (2), shuttle loan, shuttle catastrophe, shuttle insurance, market crash, bureaucratic error, false alarm, night shift (gaps E1b: market crash, bureaucratic error, false alarm, night shift; gaps E3: the cargo and shuttle ones)
-  - [ ] Antagonist events: lone operative (done, syndicate N1c), wizard events (33: summon guns and magic and the rest), bitrunning glitch (done, gaps BR2), dynamic tweak
+  - [x] Antagonist events: lone operative (done, syndicate N1c), wizard events (33: summon guns and magic and the rest), bitrunning glitch (done, gaps BR2), dynamic tweak
   - [x] Holiday events: Easter, Santa, Valentines, spooky (see Holidays) (gaps R3)
 - [x] **Station traits** (`datums/station_traits` 137/138, 81 traits; win: StationTraitsPanel; gaps R2: all of them with the lobby's sign-up buttons, the round-start report's lines and the admins' panel, and the cargo gorilla's, bridge assistant's and Pun Pun's jobs; left (not-translated.md 184): six traits wait out of the random pool for their systems (the shuttle firesale, the closet anomaly, the scryers, pet day, the veteran advisor's and the human AI's jobs), the nebulas' parallax; the radioactive nebula with its subsystem, exposure, spawn immunity and shielders, Ian's extra lives and the cybernetic revolution's organs are done (LO14); the icemoon's bright day and forested are planetary), for example: galactic grant, lucky winner, filled and empty maintenance, premium internals, strong and distant supply lines, bountiful bounties, quick and slow shuttle, luxury and cramped escape pods, pet day, birthday, glowsticks, bot and machine languages, colored assistants, Ian's adventure, the trait jobs (cargo gorilla, Pun Pun), scryers, skub, spiked drinks, blackout, late arrivals, hangover, structural weakness, carp and spider infestation, mail blocked, vending shortage, unnatural atmosphere, storms, nebula
 - [x] **Station goals** (`modules/station_goals` 94/94; gaps R1: all three with their windows; the carp sampler is gaps OD2's, its self-mutation waits for the space dragon, `not-translated.md` section 218): bluespace artillery, DNA vault, meteor shield satellites (win: BluespaceArtillery, DnaVault, SatelliteControl)
 - [x] **Security levels** (`modules/security_levels` 20/20): green, blue, red, delta and their effects (emergency maintenance access, shuttle times, the status displays and lights); keycard authentication devices (Meta 8; win: KeycardAuth) (the levels, the keycard devices, the shuttle times and the status displays with the syndicate and silicon packages; gaps R4: the red alert's door access, the fire alarms' picture and light, the defibrillator mounts' clamps, the APC's night lights, the computers' alert relevancy and the supermatter's delta)
 - [x] **The station's self-destruct** (the nuclear self-destruct terminal, Meta 1; win: NuclearBomb) and the nuke disk with its pinpointer (Meta 1) (syndicate N1a)
-- [ ] **Round end leftovers** (not-translated.md 82): the antagonists' report and objectives (done, syndicate A1), the end credits (gaps R5: the roll and the verb; tgstation ships no contributors.dmi, and the server cannot read one, D104), the cinematics (`datums/cinematics`: the nuke's done, syndicate N1a; the malf's, silicons SI8; Nar'Sie left); the achievements, the speed round, the hardcore random score and the service awards came with interface B1 (tg has no hub medals left), commendations (done, gaps R5; the OOC heart waits for the chat icons), the market report (done, gaps P4d; the restaurant venues done, gaps KT1), the AI laws in the report (done, silicons SI5), the round-end song, the roundstart logout report and the reopened suicide roles (done, B30)
+- [x] **Round end leftovers** (not-translated.md 82): the antagonists' report and objectives (done, syndicate A1), the end credits (gaps R5: the roll and the verb; tgstation ships no contributors.dmi, and the server cannot read one, D104), the cinematics (`datums/cinematics`: the nuke's done, syndicate N1a; the malf's, silicons SI8; Nar'Sie left); the achievements, the speed round, the hardcore random score and the service awards came with interface B1 (tg has no hub medals left), commendations (done, gaps R5; the OOC heart waits for the chat icons), the market report (done, gaps P4d; the restaurant venues done, gaps KT1), the AI laws in the report (done, silicons SI5), the round-end song, the roundstart logout report and the reopened suicide roles (done, B30)
 - [x] **Votes** (`datums/votes` 4/4: restart, map, custom; win: VotePanel) and polls (owner: not now) (the owner, 2026-11-08: SSvote, the restart and custom votes, the VotePanel; A9: the map vote with SSmap_vote and the map rotation of maps.txt, D381, not-translated.md 318)
 - [x] **Achievements and scores** (`/datum/award` 134/134; win: Achievements, AchievementsAdminPanel) (interface B1: SSachievements, every award and score, the Achievements window, the unlock line and sound, the round end's awards and report, the scores' readers; kept in the server's database, D360; the awards given in play are B2's)
 - [x] **Holidays** (`modules/holiday` 110/110 procs, 78 holidays): date-driven names, decorations and events (Meta's xmas tree spawners, Ian's birthday helpers) (gaps R3: the calendar, every holiday, the readers and the holiday events; monkey day's Pun Pun and the station traits' decal colours wait for gaps R2; on with the real date, D332, gaps R6)
@@ -135,40 +96,35 @@ Already ported: the ticker, the lobby and the round start, late join, the emerge
 
 ---
 
-## 3. Antagonists (`modules/antagonists` 3,678/3,715; `/datum/antagonist` 142/142)
-## 3. Antagonists (`modules/antagonists` 3,678/3,715; `/datum/antagonist` 142/142)
-## 3. Antagonists (`modules/antagonists` 3,678/3,715; `/datum/antagonist` 142/142)
+## 3. Antagonists (`modules/antagonists` 3,715/3,715; `/datum/antagonist` 142/142)
 
 Each row means the antagonist with its datum, team, objectives, powers, items, HUD icon and info window.
 
 - [x] Traitor: uplink (370 uplink items, `/datum/uplink_item` 370/370; win: Uplink), telecrystals, objectives, codewords, final objectives (win: AntagInfoTraitor) (syndicate A2: 364 of 370 entries live, those with an unported item hidden, DV343; the uplink implant, G3a)
 - [x] Changeling: absorbing, DNA, the 40 abilities, the cellular emporium, fallen changeling (win: AntagInfoChangeling, CellularEmporium, LingMMITalk) (gaps K1: the roundstart, latejoin and space changeling rulesets live, the hivemind, the headslug and its egg; left: the flattened picture of the flesh ID, the legion brood's creator, the spider infestation's bloody spider eggs, the blood worm's expulsion, the cure of diseases, the arm blade against computers (the aliens' attack), not-translated.md 187)
-- [ ] Heretic: paths, influences, rituals, the 116 knowledges, ascension, lunatics, summons, the arena (win: AntagInfoHeretic)
+- [x] Heretic: paths, influences, rituals, the 116 knowledges, ascension, lunatics, summons, the arena (win: AntagInfoHeretic)
 - [x] Blood brothers (win: AntagInfoBrother) (syndicate X4: the conversion by flash, the team's objectives and name; the preference picture with A3)
 - [x] Malfunctioning AI: modules and the doomsday device (silicons SI8; win: AntagInfoMalf, MalfunctionModulePicker, AiVoiceChanger; mech domination LO17)
-- [x] Wizard: spellbook (88 entries; win: Spellbook), 226 spells (`modules/spells` 404/426), apprentice (win: ApprenticeContract), the wizard's shuttle and den, imps, wizard events (win: AntagInfoWizard, AntagInfoDemon) (the wizard port and its sweep A1; the last rows, A14: the team's report, the minion's objectives, the academy teacher, the imp, the teleport flux, the roman outfit)
-- [x] Wizard: spellbook (88 entries; win: Spellbook), 226 spells (`modules/spells` 404/426), apprentice (win: ApprenticeContract), the wizard's shuttle and den, imps, wizard events (win: AntagInfoWizard, AntagInfoDemon) (the wizard port and its sweep A1; the last rows, A14: the team's report, the minion's objectives, the academy teacher, the imp, the teleport flux, the roman outfit)
-- [x] Wizard: spellbook (88 entries; win: Spellbook), 226 spells (`modules/spells` 404/426), apprentice (win: ApprenticeContract), the wizard's shuttle and den, imps, wizard events (win: AntagInfoWizard, AntagInfoDemon) (the wizard port and its sweep A1; the last rows, A14: the team's report, the minion's objectives, the academy teacher, the imp, the teleport flux, the roman outfit)
-- [ ] Blood cult: runes, the cult's magic, constructs and shades, soulstones, Nar'Sie and the summoning, the cult's structures
+- [x] Wizard: spellbook (88 entries; win: Spellbook), 226 spells (`modules/spells` 421/426), apprentice (win: ApprenticeContract), the wizard's shuttle and den, imps, wizard events (win: AntagInfoWizard, AntagInfoDemon) (the wizard port and its sweep A1; the last rows, A14: the team's report, the minion's objectives, the academy teacher, the imp, the teleport flux, the roman outfit)
+- [x] Blood cult: runes, the cult's magic, constructs and shades, soulstones, Nar'Sie and the summoning, the cult's structures
 - [x] Revolution: head revolutionaries, conversion by flash, the enemy of the state, the revolution's end (win: AntagInfoRevolution) (gaps V1; the drinks that read revolutionaries since gaps RG1: the cuba libre heals them, grenadine weakens them, the garibaldi's resilience; the death moodlet comes with the moods)
 - [x] Nuclear operatives: the team, the nuke and the disk, the war declaration, the syndicate base and shuttle, reinforcements, clown operatives, the lone operative (the nuke and the disk: syndicate N1a; the team, the leader, the outfits, the base, the infiltrator, the reinforcements and the roundstart ruleset: N1b; the war declaration, the infiltrator's navigation computer, the lone operative and the midround nukies: N1c; the arsenal's guns: N2a; the bags, kits and pinatas: N2b; the reinforcements and the assault pod: N2c; the clown operatives, their gear and rulesets: N3a; the bananium nuke's clowning of the station with the fear and phobia system: N3b; done but the MODsuits and the silicons, booked)
-- [ ] Spies: bounties and the spy uplink (win: AntagInfoSpy, SpyUplink)
-- [ ] Blood worm (new in this snapshot; win: AntagInfoBloodWorm)
+- [x] Spies: bounties and the spy uplink (win: AntagInfoSpy, SpyUplink)
+- [x] Blood worm (new in this snapshot; win: AntagInfoBloodWorm)
 - [x] Nations: departments as nations, separatists (win: AntagInfoSeparatist) (done, B28: the Nations ruleset, the assistants' and the silicons' nations, the separatist's window)
-- [ ] Obsessed (and the former obsessed; its midround ruleset: done, B28), paradox clone, brainwashed and hypnotized victims (win: AntagInfoBrainwashed) (the obsessed and the hypnotized: done with the brain traumas, gaps B1; the brainwashed victims with their window: done, LO23; the paradox clone: done, A14)
+- [x] Obsessed (and the former obsessed; its midround ruleset: done, B28), paradox clone, brainwashed and hypnotized victims (win: AntagInfoBrainwashed) (the obsessed and the hypnotized: done with the brain traumas, gaps B1; the brainwashed victims with their window: done, LO23; the paradox clone: done, A14)
 - [x] Xenomorphs: the castes, larvae, facehuggers and eggs, resin, the hive, the queen (carbon aliens 9/9 with the abstract base; `/obj/structure/alien` 17/17; gaps X5: with the nest, the alien HUDs, the hivemind, the infestation ruleset, the aliens' attacks on doors, vents and rocks, and ventcrawling; left: the royals' see-through (DV460), the pipe vision inside the vents, the see-death mood with the moods, the 3D models in required-models.md)
-- [ ] Blob: the overmind (its server half: points, placement, the Biohazard Alert, victory and defeat, blob B1; its eye, clicks, powers, HUD, telepathy and the "Blob" ruleset, blob B3, DV917; the blobbernaut button works with A20 b), the strains (all 14 selectable strains live: five with B1, nine with A20 c; the admin-only multiplex stays inert), blob structures (`/obj/structure/blob` 11/11), the factory's spores (done, A20 a, with PASSBLOB for capsules, protocol 124), blobbernauts and the minion antagonist (done, A20 b), the AntagInfoBlob window (done with B3)
-- [ ] Space dragon with carp rifts
-- [ ] Nightmare (light eater; win: AntagInfoNightmare), revenant (done, A15: the spirit, its spells, objectives and ruleset; win: AntagInfoGeneric), morph (win: AntagInfoMorph) (the morph: done, A10, its disguise drawn as the copied thing, DV1185; the nightmare: done, A14, with its Terrorize)
+- [x] Blob: the overmind (its server half: points, placement, the Biohazard Alert, victory and defeat, blob B1; its eye, clicks, powers, HUD, telepathy and the "Blob" ruleset, blob B3, DV917; the blobbernaut button works with A20 b), the strains (all 14 selectable strains live: five with B1, nine with A20 c; the admin-only multiplex stays inert), blob structures (`/obj/structure/blob` 11/11), the factory's spores (done, A20 a, with PASSBLOB for capsules, protocol 124), blobbernauts and the minion antagonist (done, A20 b), the AntagInfoBlob window (done with B3)
+- [x] Space dragon with carp rifts
+- [x] Nightmare (light eater; win: AntagInfoNightmare), revenant (done, A15: the spirit, its spells, objectives and ruleset; win: AntagInfoGeneric), morph (win: AntagInfoMorph) (the morph: done, A10, its disguise drawn as the copied thing, DV1185; the nightmare: done, A14, with its Terrorize)
 - [x] Space ninja (win: AntagInfoNinja) (A24 a: datum, outfit, katana, c4, modules, ruleset; the drain procs of other machines wait, A24 b, not-translated.md 406)
-- [ ] Pirates: the pirate crews (done, A23a: the nine gangs, their threat and ransom, outfits, sleepers and ships), their shuttle equipment and the cargo pad (A23b; win: CargoHoldTerminal)
-- [ ] Giant spiders (48 types) and their webs and eggs (`/obj/structure/spider` 16/16)
-- [ ] Abductors: the ship, the consoles, the glands and the experiments (win: AbductorConsole, GlandDispenser, ProbingConsole)
-- [ ] Fugitives and their hunters
+- [x] Pirates: the pirate crews (done, A23a: the nine gangs, their threat and ransom, outfits, sleepers and ships), their shuttle equipment and the cargo pad (A23b; win: CargoHoldTerminal)
+- [x] Giant spiders (48 types) and their webs and eggs (`/obj/structure/spider` 16/16)
+- [x] Abductors: the ship, the consoles, the glands and the experiments (win: AbductorConsole, GlandDispenser, ProbingConsole)
+- [x] Fugitives and their hunters
 - [x] Slaughter and laughter demons (the demons and their blood crawl with the wizard port; A14: their report, the demon heart, the devil's kiss, the "Slaughter Demon" ruleset; win: AntagInfoDemon)
-- [ ] Voidwalker and sunwalker (win: AntagInfoVoidwalker, AntagInfoSunwalker)
+- [x] Voidwalker and sunwalker (win: AntagInfoVoidwalker, AntagInfoSunwalker)
 - [x] Minor antagonist datums: sentient creature (win: AntagInfoSentient; done), syndicate monkey (done, syndicate G4c), venus human trap (done, gaps E4b), pyroclastic anomaly (done, LO20), survivalist (done), highlander (done, A28), valentines and the heartbreaker (done), magic servant, recovered crew (done, gaps OG1), the bitrunning glitch (done, gaps BR2: the cyber police, the cyber tactical unit, the netguardian prime and the domain ghost actor; win: AntagInfoGlitch), ash walkers
-- [x] Minor antagonist datums: sentient creature (win: AntagInfoSentient; done), syndicate monkey (done, syndicate G4c), venus human trap (done, gaps E4b), pyroclastic anomaly (done, LO20), survivalist (done), highlander (done, A28), valentines and the heartbreaker (done), magic servant (done, A1), recovered crew (done, gaps OG1), the bitrunning glitch (done, gaps BR2: the cyber police, the cyber tactical unit, the netguardian prime and the domain ghost actor; win: AntagInfoGlitch), ash walkers
 - [x] Syndicate battlecruiser: the SBC Starfury (its map, corvette and fighters), the crew's team and antagonist, their ghost spawners, the coordinates card at the communications console (A28)
 - [x] ERT and deathsquad (admin-called teams; `/datum/antagonist/ert` 40/40, `/datum/job/ert` live; rechecked, A28)
 - [x] Objectives (`/datum/objective` 98/98) and the antagonist HUD icons for all (syndicate A1; the AI's objectives and the last steal targets, the supermatter sliver, a functional AI and the black box, LO23; left: the wizard's summon magic, not-translated 130)
@@ -179,12 +135,11 @@ Each row means the antagonist with its datum, team, objectives, powers, items, H
 ## 4. Jobs, roles and the character
 
 Already ported: the lobby, the occupations page and every job whose datum is live (D278, OPEN_JOBS), the heads of staff and
-captaincy (D274), outfits 222/513, ID trims 152/159, the moods (gaps MS1), screen alerts 168/201, emotes 188/227.
+captaincy (D274), the outfits, ID trims, moods, screen alerts and emotes.
 
 - [x] Jobs that can now be taken with their kits (gaps J2, D298): security officer with the department assignment, warden, bartender, cook, chaplain with the religion choice, clown, mime
 - [x] Jobs whose datum is not ported (cannot be taken): veteran security advisor and human AI (done, gaps JB1: both jobs with their station traits, outfits, trims and gear, the human AI's camera console pod and lawset note; left: the veteran's paraplegic quirk waits for the quirks (its wheelchair is live, LO18), not-translated.md 253) (the bridge assistant and the trait jobs Pun Pun and cargo gorilla: done, gaps R2; the cyborg since silicons SI2, the AI since SI4)
-- [ ] The departments behind the open jobs (section 5): every station job opens with tg's slots (D278) and its department's systems are live; left (round-departments.md 1.4): gun crafting, the reflex hammer, the paramedic's crowbar, the scientist's tie, the held bee, the janitor's revolver, the second lawyer's suit, the miner's goliath plates (B31); tg's job configuration (B33)
-- [ ] The departments behind the open jobs (section 5): every station job opens with tg's slots (D278) and its department's systems are live; left (round-departments.md 1.4): gun crafting, the reflex hammer, the paramedic's crowbar, the scientist's tie, the held bee, the janitor's revolver, the second lawyer's suit, the miner's goliath plates (B31); the DNA vault's board, the bluespace scrubber, the dish drive, the sheetifier, the turtle (B32); tg's job configuration (done, B33: a host's jobconfig.toml, not-translated.md 379)
+- [x] The departments behind the open jobs (section 5): every station job opens with tg's slots (D278) and its department's systems are live; left (round-departments.md 1.4): gun crafting, the reflex hammer, the paramedic's crowbar, the scientist's tie, the held bee, the janitor's revolver, the second lawyer's suit, the miner's goliath plates (B31); tg's job configuration (B33)
 - [x] Job playtime and its requirements (win: TrackedPlaytime); the character-to-job slots (D267) (done: `job_exp.cs`, the TrackedPlaytime window, the preferences' `set_job_to_profile`)
 - [x] Roundstart species (tg's config): human, felinid, lizard, moth, plasmaman, ethereal and cerulean are live and selectable (gaps SP1, D338; D349: SP2a the moth and the plasmaman with his envirosuits and plasma burning, SP2b the ethereal and lustrous with the glow and charge, SP2c the cerulean; Character Setup's species page fixed, the server offers tg's roundstart list of live species, `ALL_SPECIES_ROUNDSTART` every live species with a description; drawn from tg's sprites on the human body)
 - [x] Other species (made by magic, mutation or events; D349): fly, jelly, slime, luminescent and stargazer, pod, mush, snail, golem, skeleton, zombie, abductor, dullahan, vampire, spirit and ghost, shadow and the nightmare's species side, android and monkey are live (SP2b, SP2c, SP3a, SP3b). Left (D333, antagonist sides): the abductor's gear and summon item, the nightmare's terrorize, romerol (the golem shells and their ghost roles came with LO16); the luminescent's slime extracts work but their colour effects wait for xenobiology (live-partial `## Species SP2c`)
@@ -205,7 +160,7 @@ captaincy (D274), outfits 222/513, ID trims 152/159, the moods (gaps MS1), scree
 - [x] Martial arts (syndicate X3): CQC and the chef's cooking, the sleeping carp (X3a: the base, the combo display, the scroll, the carp gloves and the bo staff), boxing, evil and hunter boxing, plasma fist, mushpunch, psychotic brawling, jungle arts, kaza ruk, spider's bite (X3b); wrestling is kept out (D80: Goon-derived); their remaining sources and leaves are not-translated.md section 147
 - [x] Organs not ported (`/obj/item/organ` 324/324 live): cybernetic implants (40/43 live: the eye HUDs and the surgical processor, gaps P1; the rest, gaps P6; the BCI, gaps CI3; left: the vorpal scythe's shard; the cursed katana's came with gaps LV5), the species' tails, snouts, spines and fangs (gaps SP1), the eye augments, hearts, tongues, stomachs, livers, lungs, vocal cords, the appendix and its inflammation and the golem, plasmaman, skeleton, ethereal, slime and snail organs that work without their species (gaps OG1, win: HighLuminosityEyesMenu, TacVisorEyesMenu); left (not-translated.md 229): the antagonists' organs only (the abductor glands, the heretic's corrupted organs, the slaughter demon's heart); the species' own organs and Lavaland's monster cores are live (recounted with LO16)
 - [x] Implants (`/obj/item/implant` 45/45 live): tracking, chemical, exile; storage, explosive, freedom, uplink, radio, EMP, stealth, deathrattle and the nuclear operative's (syndicate G3a); the beacon, the bluespace grounding implant and the exile's anti-teleport kind, the implant pad and the mindshield implanter with the genetic purifier (done, gaps DV2; win: ImplantPad, ImplantChair); the spell implant (gaps OG1); left: the tactical map, the abductor's, the battle royale's (not-translated.md 216), the camouflage and MOD ones; the circuit implant, gaps CI3
-- [ ] Ghost roles and spawners (`mob_spawn.dm`, the drone shells and the spawners menu done, silicons SI7; the corpse spawners done, gaps E2c and E3; the mining ghost roles done, gaps LV6 (`mining_roles.dm`); the unused and away roles and the species corpses done, B34 (`unused_roles.dm`, `away_roles.dm`, `species_corpses.dm`); the antagonists' spawners left (the battlecruiser, group 4; the pirates' done, A23a); `modules/mob_spawn` 116/116, `/obj/effect/mob_spawn` 201/203; win: SpawnersMenu done), ghost polls and alerts (done, syndicate X2: SSpolling and the poll alert), DNR (done, silicons SI6), ghosts' scans and data HUDs (done, gaps E2 and leftovers LO1, with the ghost-see and darkness toggles, pointing, jump-to-interact and the revival alert's source), the minigames menu (done, gaps S4d, with Mafia; win: MinigamesMenu done), possession and deadchat control
+- [x] Ghost roles and spawners (`mob_spawn.dm`, the drone shells and the spawners menu done, silicons SI7; the corpse spawners done, gaps E2c and E3; the mining ghost roles done, gaps LV6 (`mining_roles.dm`); the unused and away roles and the species corpses done, B34 (`unused_roles.dm`, `away_roles.dm`, `species_corpses.dm`); the antagonists' spawners left (the battlecruiser, group 4; the pirates' done, A23a); `modules/mob_spawn` 116/116, `/obj/effect/mob_spawn` 203/203; win: SpawnersMenu done), ghost polls and alerts (done, syndicate X2: SSpolling and the poll alert), DNR (done, silicons SI6), ghosts' scans and data HUDs (done, gaps E2 and leftovers LO1, with the ghost-see and darkness toggles, pointing, jump-to-interact and the revival alert's source), the minigames menu (done, gaps S4d, with Mafia; win: MinigamesMenu done), possession and deadchat control
 
 ---
 
@@ -234,7 +189,7 @@ EMP and shocks, the engineering tools, the RPD, construction and destruction, ex
 - [x] The station blueprints with area editing (engineering E14) (win: Blueprints)
 - [x] The airlock painter (Meta 3) and the decal and tile painters (engineering E14; tg's tile painter is the decal painter's Tiles and Trimlines categories) (win: DecalPainter)
 - [x] Plumbing (engineering E15; the reactions wait for chemistry) (`modules/plumbing` 148/148, machines 0/24; ducts partly ported): the chemical factory (win: ChemAcclimator, ChemAutomaticBuffer, ChemDisposer, ChemFilter, ChemMixingChamber, ChemPress, ChemReactionChamber, ChemSplitter, ChemSynthesizer; synthesizer Meta 1), the plumbed reagent tanks (Meta 11)
-- [x] The big manipulator (engineering E16; the lathe's designs since silicons SI3) (`game/machinery/big_manipulator` 128/128; win: BigManipulator) and the manufacturing machines (`modules/manufactorio` 95/97; win: ManufacturingSorter): not mapped, buildable
+- [x] The big manipulator (engineering E16; the lathe's designs since silicons SI3) (`game/machinery/big_manipulator` 128/128; win: BigManipulator) and the manufacturing machines (`modules/manufactorio` 97/97; win: ManufacturingSorter): not mapped, buildable
 - [x] The portable gravity unit (engineering E16; no weather until SSweather) (win: Portagrav) and the barometric (mining weather) monitors (Meta 2; win: AnomalousWeatherTower)
 - [x] The disposal pipe dispenser (`/obj/machinery/pipedispenser` and its disposal subtype, Meta 1; win: PipeDispenser) (gaps MT2; the transit tube dispenser too)
 - [x] The engineering shift played on a MetaStation server (B37, D445; `EngineeringShiftGameplayTests`): the station engineer turns the engine's emitters on by hand, locks one with his ID, the crystal gains energy, and he maxes an Engineering SMES's input and output in its window; the atmospheric technician unlocks the distro's air alarm with his ID and sets it to refill, maxes the Air to Distro pump in its window (the distro's pressure rises) and reads the pump with the analyzer from his pocket; the chief engineer logs in at his office's APC control console, switches the office's lights off and back on, and lays plating then a wall on the space by the hull with his RCD
@@ -251,8 +206,8 @@ scanner's mutations, eye damage, the brain item, the choke, the bronchodilation 
 - [x] The medical shift played on a MetaStation server (B36, D445; `MedicalShiftGameplayTests`): the doctor scans a bruised crewman with the analyzer from his surgery kit and sutures his chest; the paramedic finds him on the crew monitor from his belt, unfolds the roller bed from his backpack, buckles him on it and moves him onto a stasis bed; the chemist mixes helbital at the dispenser, presses a pill at the ChemMaster and feeds it to him; the chief medical officer opens his locker with his ID for the hypospray, finds the crewman with the crew pinpointer and injects him; the coroner strips a body on the morgue's table and autopsies it with the tray's tools and the autopsy scanner (the report in his hand)
 - [x] Surgery, reworked in this snapshot as operations (`/datum/surgery_operation` 120/120, gaps P1, `modules/surgery/operations`): amputation, adding and replacing limbs, organ manipulation and repair, bone repair, debridement, healing, revival, autopsy and dissection, brainwashing, lobotomy, pacification, plastic surgery, lipoplasty, cavity implants, implant removal, dental, bioware, virus, filter, pump, puncture and wing repair, zombie, asthma
 - [x] Surgical tools (gaps P1; the antagonists' supermatter theft scalpel and hemostat stay inert: scalpel, retractor, hemostat, cautery, circular saw, drill, drapes; Meta 1-3 each), surgery disks, the surgery tray, the operating computer (Meta 5; win: OperatingComputer)
-- [ ] Chemical reactions (`/datum/chemical_reaction` 717/717 live): the reaction engine is live (gaps F1: the holder's reactions, the equilibria, the reaction datum, SSreagents) with every live reaction indexed (the owner, 2026-11-03); every chemistry reaction is live (gaps P5: the explosive, flash, EMP and mob-spawning mixes, medicines, drugs, catalysts, the randomized recipes); the kitchen's food and soup reactions are live (gaps H2); the slime extracts' are live (gaps XB1; the crossbreeds' cores are gaps XB2); purity, impurities and pH (the pH booklet, Meta 1)
-- [ ] The reagents not ported (`/datum/reagent` 954/954 live): the blob's reagents and the heretic's rust wait for their antagonists (D333); romerol is live (LO8: the dormant zombie tumour, the Romerol kit and surgery) and the mutation toxins turn into every species (LO8); concrete with its walls and floors came with gaps MT5; the vaccine and the disease and transformation toxins came with VI1's diseases in gaps train 12); the drinks and the food reagents are done (gaps RG1: every alcohol, soft drink and food reagent with the drunkenness, the drinker traits and the liver); the medicines, the toxins and the impure and inverse reagents are live (gaps RG2: strange reagent's revival, helbital's game with death, the sleeping and breath-stopping toxins, the impure medicines; left, not-translated 225: the fish procs, gibbium's GBS, the spider serum's antagonist, rotatium's plane turn in the client, the moods); the drugs, pyrotechnics, other reagents, the gases' reagents and eigenstasium with the eigenlinked lockers are live (gaps RG3)
+- [x] Chemical reactions (`/datum/chemical_reaction` 717/717 live): the reaction engine is live (gaps F1: the holder's reactions, the equilibria, the reaction datum, SSreagents) with every live reaction indexed (the owner, 2026-11-03); every chemistry reaction is live (gaps P5: the explosive, flash, EMP and mob-spawning mixes, medicines, drugs, catalysts, the randomized recipes); the kitchen's food and soup reactions are live (gaps H2); the slime extracts' are live (gaps XB1; the crossbreeds' cores are gaps XB2); purity, impurities and pH (the pH booklet, Meta 1)
+- [x] The reagents not ported (`/datum/reagent` 954/954 live): the blob's reagents and the heretic's rust wait for their antagonists (D333); romerol is live (LO8: the dormant zombie tumour, the Romerol kit and surgery) and the mutation toxins turn into every species (LO8); concrete with its walls and floors came with gaps MT5; the vaccine and the disease and transformation toxins came with VI1's diseases in gaps train 12); the drinks and the food reagents are done (gaps RG1: every alcohol, soft drink and food reagent with the drunkenness, the drinker traits and the liver); the medicines, the toxins and the impure and inverse reagents are live (gaps RG2: strange reagent's revival, helbital's game with death, the sleeping and breath-stopping toxins, the impure medicines; left, not-translated 225: the fish procs, gibbium's GBS, the spider serum's antagonist, rotatium's plane turn in the client, the moods); the drugs, pyrotechnics, other reagents, the gases' reagents and eigenstasium with the eigenlinked lockers are live (gaps RG3)
 - [x] Chemistry machines (gaps P5): the chem dispenser (Meta 3, and the booze and soda dispensers 1+1; win: ChemDispenser), the ChemMaster and CondiMaster (Meta 4+3; win: ChemMaster), the chem heater (Meta 4; win: ChemHeater), the chem separator (Meta 1; win: ChemSeparator), the mass spectrometer (Meta 1; win: MassSpec), the reagent grinder (Meta 9), the smoke machine (done, gaps F1; win: SmokeMachine), the portable chem mixer (win: PortableChemMixer), the medipen refiller
 - [x] The crew monitoring console (Meta 5; win: CrewConsole) with the jumpsuits' suit sensors (gaps J5)
 - [x] Medical records (gaps SC2; Meta 5 consoles and 7 laptops; win: MedicalRecords, NtosRecords)
@@ -262,7 +217,7 @@ scanner's mutations, eye damage, the brain item, the choke, the bronchodilation 
 - [x] The morgue and the crematorium (Meta 13) (gaps MD2)
 - [x] The recovered crew (`modules/lost_crew` 61/61; gaps OG1: the long-term body bag's injured body, its mind lockbox, the ghost role on revival and the reward, the morgue's cadavers); body bags and the autopsy scanner's scan are done (gaps J5)
 - [x] Medbots (gaps C3, section 7)
-- [ ] Genetics, virology, organs, implants and brain traumas (section 4)
+- [x] Genetics, virology, organs, implants and brain traumas (section 4)
 
 ### 5.3 Science
 
@@ -273,7 +228,7 @@ scanner's mutations, eye damage, the brain item, the choke, the bronchodilation 
 - [x] Ordnance: tank transfer valves (Meta 5; win: TransferValve; done, syndicate G4b), the tank compressor (Meta 1; win: TankCompressor; done, gaps OR1), the burn and freezer chambers (section 5.1), the doppler array (Meta 1; win: DopplerArray; done, gaps OR1), the mass drivers to the testing range and their controllers (Meta 4; win: MassDriverControl; done, gaps OR1), bomb cores, ordnance disks (Meta 4)
 - [x] Xenobiology (gaps C4: the slime itself is live; gaps XB1: the extracts with their reactions, the potions, the console with its eye, actions and hotkeys, cytology; gaps XB2: the crossbreeds, every family and colour with their cookies, potions, gear and status effects; left: a luminescent's activation of an extract and the crossbreeds' jellyperson and golem changes, gaps SP3, and the client checks of not-translated.md section 243): slimes (Meta 3; `basic/slime` 5/5) and their feeding, growth and splitting, slime extracts (`/obj/item/slime_extract` 23/23) and their reactions, the crossbreeds (`/obj/item/slimecross` 254/254), the slime management console with its camera (Meta 2), the slime processor (Meta 1), the monkey recycler (Meta 1), the pens' shield wall generators (Meta 2), cell lines and the growing vat (Meta 1), the biopsy tool and the microscope (Meta 1+1; win: Microscope)
 - [x] Robotics: mechs (`/obj/vehicle/sealed/mecha` 28/28: Ripley, Clarke, Odysseus, Gygax, Durand, H.O.N.K., Phazon, Savannah-Ivanov, Reticence, Marauder, Vim; Meta 2 and a wreckage) with their 133 parts and equipment (win: Mecha; the syringe gun's darts and the mounted taser's tase, leftovers LO17), the AI and MMI pilots and the malf AI's domination (leftovers LO17), the chassis built from its limbs along its construction path (leftovers LO17), the mech bay recharge ports and consoles (Meta 6+5; win: MechBayPowerConsole), the mech pad and its console (Meta 1+1; win: MechpadConsole; done, gaps OR2), the exosuit control consoles (Meta 2; win: ExosuitControlConsole), building cyborgs (section 6), robotic limbs (Meta 4)
-- [x] Circuits (wiremod; `modules/wiremod` 1,056/1,063, 191 components): integrated circuits (Meta 4), shells, USB ports, the component printer and the module duplicator (Meta 2+2; win: ComponentPrinter), the BCI implanter (Meta 2), the circuit multitool (Meta 6) (win: IntegratedCircuit, CircuitModule, CircuitAccessChecker, CircuitSignalHandler, ProcCallMenu) (gaps CI1: the core with the integrated circuit, ports, datatypes, variables, the circuit multitool, the USB cable, the component printer, the module duplicator and the save and load, the shell component, the math, list, string, table, variable, utility and module components, the compact remote (Meta 4) and the controller (Meta 3), the IntegratedCircuit editor (DV571), ComponentPrinter, CircuitModule and CircuitAdminPanel; gaps CI2: the action, entity, ID, NTNet, sensor, wirenet and admin components with CircuitAccessChecker and CircuitSignalHandler, the BORIS container, the bot, money bot, drone, server, airlock, dispenser, scanner gate, gun, keyboard, scanner, MOD module, assembly, undertile and wallmount shells and their assemblies, Meta's loaded circuits (hello world and speech relay, Meta 2+2); gaps CI3: the BCI with its components and overlays and the BCI implanter (Meta 2), the circuit implant, the USB port with the USB components and every machine's and computer program's circuit component, the computers as shells; left: the quantum pad's and the launchpad console's components (gaps OR1), the proc call and SDQL components with ProcCallMenu, the admin tools)
+- [x] Circuits (wiremod; `modules/wiremod` 1,057/1,063, 191 components): integrated circuits (Meta 4), shells, USB ports, the component printer and the module duplicator (Meta 2+2; win: ComponentPrinter), the BCI implanter (Meta 2), the circuit multitool (Meta 6) (win: IntegratedCircuit, CircuitModule, CircuitAccessChecker, CircuitSignalHandler, ProcCallMenu) (gaps CI1: the core with the integrated circuit, ports, datatypes, variables, the circuit multitool, the USB cable, the component printer, the module duplicator and the save and load, the shell component, the math, list, string, table, variable, utility and module components, the compact remote (Meta 4) and the controller (Meta 3), the IntegratedCircuit editor (DV571), ComponentPrinter, CircuitModule and CircuitAdminPanel; gaps CI2: the action, entity, ID, NTNet, sensor, wirenet and admin components with CircuitAccessChecker and CircuitSignalHandler, the BORIS container, the bot, money bot, drone, server, airlock, dispenser, scanner gate, gun, keyboard, scanner, MOD module, assembly, undertile and wallmount shells and their assemblies, Meta's loaded circuits (hello world and speech relay, Meta 2+2); gaps CI3: the BCI with its components and overlays and the BCI implanter (Meta 2), the circuit implant, the USB port with the USB components and every machine's and computer program's circuit component, the computers as shells; left: the quantum pad's and the launchpad console's components (gaps OR1), the proc call and SDQL components with ProcCallMenu, the admin tools)
 - [x] Anomaly research: raw anomaly cores (Meta 3; done, gaps OR2), the anomaly refinery (Meta 1; win: AnomalyRefinery; done, gaps OR2), refined cores and their artefacts (the anomalies are live, D166; the cores' signals, the reactive armours, the polymorph belt and the perceptomatrix: done, gaps OR2; the wormhole projector, the gravity gun, the anomalock heart, the Atlas spine, the MOD anomaly-locked modules, the dimensional bomb core, the weather tower and the anomaly releaser get their cores; left: the psyker reactive armour, D333, not-translated.md 254)
 - [x] Exploration drones (`modules/explorer_drone` 206/207; gaps EX1): the launcher and drones (Meta 2+2; done: the fuel, travel, tools, cargo, events, adventures and loot), the exoscanner and its console (Meta 1+1; done: the wide, point and deep scans; win: ExodroneConsole, ExoscannerConsole, AdventureBrowser; the admins' adventure manager runs from the server console's `adventures`, not-translated.md 249)
 - [x] The gizmo machines (new in this snapshot; the "tucker tubes" gizmo, Meta 1, and the gizmo spawner, Meta 1; `research/gizmo` whole: done, gaps OR2)
@@ -281,8 +236,8 @@ scanner's mutations, eye damage, the brain item, the choke, the bronchodilation 
 
 ### 5.4 Service
 
-- [ ] **Food and eating** (`modules/food_and_drinks` 969/969): 1,285 food types (`/obj/item/food` 1,285/1,285 live; gaps S1, and gaps H2: the food subtypes' cooking procs, the donuts, fish fillets, cans and pizzas), eating (done, gaps S1), the grown produce (`/obj/item/food/grown` 154/154, gaps P2), food quality and moodlets (the moodlets done, gaps MS1), the crafting recipes (`/datum/crafting_recipe` 1,282/1,288 live) that make food
-- [x] **Food and eating** (`modules/food_and_drinks` 969/969): 1,285 food types (`/obj/item/food` 1,285/1,285 live; gaps S1, and gaps H2: the food subtypes' cooking procs, the donuts, fish fillets, cans and pizzas; gaps KT1: the food subtypes' own procs left and the recipe guides; the four left are the golems', the heretic's, the wizard's and the watcher grave ruin's), eating (done, gaps S1), the grown produce (`/obj/item/food/grown` 154/154, gaps P2), food quality and moodlets (the moodlets done, gaps MS1), the crafting recipes (`/datum/crafting_recipe` 1,282/1,288 live) that make food
+- [x] **Food and eating** (`modules/food_and_drinks` 969/969): 1,285 food types (`/obj/item/food` 1,285/1,285 live; gaps S1, and gaps H2: the food subtypes' cooking procs, the donuts, fish fillets, cans and pizzas), eating (done, gaps S1), the grown produce (`/obj/item/food/grown` 154/154, gaps P2), food quality and moodlets (the moodlets done, gaps MS1), the crafting recipes (`/datum/crafting_recipe` 1,288/1,288 live) that make food
+- [x] **Food and eating** (`modules/food_and_drinks` 969/969): 1,285 food types (`/obj/item/food` 1,285/1,285 live; gaps S1, and gaps H2: the food subtypes' cooking procs, the donuts, fish fillets, cans and pizzas; gaps KT1: the food subtypes' own procs left and the recipe guides; the four left are the golems', the heretic's, the wizard's and the watcher grave ruin's), eating (done, gaps S1), the grown produce (`/obj/item/food/grown` 154/154, gaps P2), food quality and moodlets (the moodlets done, gaps MS1), the crafting recipes (`/datum/crafting_recipe` 1,288/1,288 live) that make food
 - [x] **Kitchen machines** (gaps H2): microwaves (4/4 types live; Meta 2), the oven and range (Meta 3), the griddle (Meta 2), grills and stoves, the deep fryer (Meta 1), the food processor (Meta 2), the gibber (Meta 1) and the meat spike (Meta 2 and a frame), the ice cream vat (Meta 1), the food cart (Meta 1), smartfridges and drying racks (Meta 14; win: SmartVend), the cook's order console (Meta 1; win: ProduceConsole), kitchen tools (knives, rolling pins, plates, trays)
 - [x] **The restaurant** (gaps KT1): the restaurant and the bar venues, robot customers (eleven kinds, their orders, thought bubbles and payments), the restaurant portals (Meta 2) and their holosigns (Meta 2), the round end's venue report
 - [x] **Bar**: the drinks' effects, drunkenness and the cocktails' job, healing and special effects (done, gaps RG1); drinks and glassware (done, gaps H3: the glass styles, the drinking and shot glasses, the bottles, cans, the mauna mug and the organ jar; Meta 41), the bar sign (done, gaps H3; Meta 1), the jukebox and the radiant dance machine (done, gaps H3; win: Jukebox; not mapped), shakers (Meta 5; live), condiments (`/obj/item/reagent_containers/condiment` 46/46; Meta 19), the coffee maker (Meta 1; done, gaps H2), the fermenting barrel (Meta 1; `/obj/structure/fermenting_barrel` 3/3), Pun Pun (section 7, done)
@@ -293,7 +248,7 @@ scanner's mutations, eye damage, the brain item, the choke, the bronchodilation 
 - [x] **Theatre**: the clown's and the mime's kit and powers (mime spells, the invisible wall; done, gaps J2; the advanced guides' invisible blockade and finger guns, gaps LB1), costumes (the costume spawners), the theatre's curtains (Meta 8; done with the curtain button, gaps ST2)
 - [x] **Washing and household** (gaps H1; the toilet's fish kept alive and the puddle's tadpoles since gaps FI1; the toilet's fishing spot since gaps FI2): sinks (Meta 32), showers (Meta 31), toilets (14) and urinals (5), puddles (3), washing machines (Meta 4), bedsheets (13) and their bins (2) (done, syndicate G3c), dressers (6), mirrors (13) and razors (3) for hair and beards
 - [x] **Vending machines** (gaps S2; `modules/vending` 148/148; 84 of 85 types live; all of Meta's 92 machines; win: Vending): products, restocking (refills Meta 3), wires, tilting and crushing, the prices and payment (gaps P4a), the custom vendor with its owner's stock and prices (its greed sect and indestructible kinds), the admins' subtype vendor and the museum's (leftovers LO13), the labor camp's paid in labour points (gaps LV1). Left: NtosRestock (the PDA app, S4; NtosCouponMaster with gaps P4b), the runic vendor (the wizard)
-- [ ] **Recreation**: the holodeck (its computer Meta 1; win: Holodeck; done, gaps RC1, with its 29 programs; the skate park's board: done, leftovers LO18), the skateboards, the hoverboards and the scooter (with their ollie, kickflip, crashes and table grinds; done, leftovers LO18), the bicycle, the speedbike and the golf cart with its bed, parts kit and hotrod engine (done, leftovers LO18), the arcade (Orion Trail Meta 1, the battle arcade, the amputation arcade; win: OrionGame, BattleArcade; done, gaps RC1), slot machines and the roulette (win: SlotMachine, Roulette; done, gaps RC1), playing cards (done, syndicate G3d), dice (Meta 2), the trading card game (done, gaps RC1, with SStrading_card_game and the card holders), toys (`/obj/item/toy` 195/197; Meta 40) and plushies (done, syndicate G3c), crayons and spray cans (graffiti; win: Crayon), the gym's punching bags, weight machines and training machine (Meta 3, 5, 3; win: TrainingMachine; done, gaps ST4, with the training toolbox; the athletics experience and the exercised status came with gaps SL1); leftovers LO13: the spray can's paint in a face and its restyling of robotic limbs, the holodeck's fish and the chapel court's robes, a pen or a syringe in a foam dart, the walking pine tree
+- [x] **Recreation**: the holodeck (its computer Meta 1; win: Holodeck; done, gaps RC1, with its 29 programs; the skate park's board: done, leftovers LO18), the skateboards, the hoverboards and the scooter (with their ollie, kickflip, crashes and table grinds; done, leftovers LO18), the bicycle, the speedbike and the golf cart with its bed, parts kit and hotrod engine (done, leftovers LO18), the arcade (Orion Trail Meta 1, the battle arcade, the amputation arcade; win: OrionGame, BattleArcade; done, gaps RC1), slot machines and the roulette (win: SlotMachine, Roulette; done, gaps RC1), playing cards (done, syndicate G3d), dice (Meta 2), the trading card game (done, gaps RC1, with SStrading_card_game and the card holders), toys (`/obj/item/toy` 195/197; Meta 40) and plushies (done, syndicate G3c), crayons and spray cans (graffiti; win: Crayon), the gym's punching bags, weight machines and training machine (Meta 3, 5, 3; win: TrainingMachine; done, gaps ST4, with the training toolbox; the athletics experience and the exercised status came with gaps SL1); leftovers LO13: the spray can's paint in a face and its restyling of robotic limbs, the holodeck's fish and the chapel court's robes, a pen or a syringe in a foam dart, the walking pine tree
 - [x] **Music** (silicons SI6c; the legacy MIDI instruments' notes from Ogg renders, LO29; the synthesizer's circuit shell, gaps CI3): instruments (26 types; Meta 4) and the piano and other musician structures, songs and the instrument editor (win: InstrumentEditor)
 - [x] **Art** (silicons SI4d: canvases, easels, paintings and frames, the portrait printer; sculpting came with silicons SI2; the PDA painter: gaps MT2): canvases and easels (Meta 15+7; win: Canvas), paintings and frames (Meta 13; their persistence: done, SSpersistence, A8), sculpting (carving blocks, the chisel), the portrait printer (win: NtosPortraitPrinter), the PDA painter (Meta 6; win: PaintingMachine). Left: the paintings' persistence, with Persistence above (D332)
 - [x] **Photography** (gaps J3: cameras and photos; gaps MT3: the photo's picture as the photographer's client's 3D render, DV685, the booths, the frames; `modules/photography` 105/106 before it): cameras (Meta 4) and photos with their pictures, picture frames (Meta 5), photo albums (their keeping between rounds: D332), the photo booths and their button (Meta 2+1) (the greenscreen camera is done, 5.7); NtOS's image files (LO12: the PDA camera app and its circuit component, a photo scanned into a PDA, the file manager's copies to a disk and prints on photo paper or a canvas, NanoPaint with its window, the virtual pet's and the portrait printer's pictures, the messenger's photo attachments; win: NtosCamera, NtosNanopaint), the detective board's photos and a record made from a photo in the records' preview (LO12)
@@ -313,7 +268,7 @@ scanner's mutations, eye damage, the brain item, the choke, the bronchodilation 
 - [x] **The labor camp**: the gulag teleporter and its console (Meta 1+1; win: GulagTeleporterConsole), the item reclaimer (Meta 1; win: GulagItemReclaimer), points and the claim console (win: LaborClaimConsole), the prison's plate press and produceporter (gaps LC1; the claim console and stacker: Lavaland L2b)
 - [x] The labor shuttle's flight (Meta 1; done, gaps LV1): the prisoners' trip to the labour camp and the guards' call back
 - [x] **The auxiliary base**: the construction console with its camera (Meta 1; done 2026-11-14: its drone kept in the aux base, the internal RCD, fans, turrets, Log out), the base's controller (win: AuxBaseConsole) and the base's landing (done, gaps LV1: the landing field designator, the drop to Lavaland with its blind drop, the turrets' controls, the mining shuttle beacon's landing site)
-- [ ] **Bitrunning** (`modules/bitrunning` 277/277): the netpods (done, gaps BR1; Meta 3; win: NetpodOutfits), the quantum server and its console (done, gaps BR1; Meta 1+1; win: QuantumConsole), the byteforge (done, gaps BR1; Meta 1), domains and avatars (the avatar, the safehouses and the test, gondola asteroid and grasslands hunt domains done, gaps BR1; win: AvatarHelp; the other domains with their mobs, spawners and secondary objectives done, gaps BR2; the six megafauna domains with their virtual megafauna done, gaps LV4), the bitrunning order console (done, gaps BR1), the glitch (section 3; done, gaps BR2; win: AntagInfoGlitch), the domains' terrain and props of other systems (the windows, rock, hull, signposts, meateor fluff, barmaid and the rest; done, LO20); left: `not-translated.md` section 230 (the ability disks' spells, the heretic, abductor and pirate domains' gear with their antagonists, the vault door, the glacier's plasma lava, the staff of the honk and the Cards Against Spess decks)
+- [x] **Bitrunning** (`modules/bitrunning` 277/277): the netpods (done, gaps BR1; Meta 3; win: NetpodOutfits), the quantum server and its console (done, gaps BR1; Meta 1+1; win: QuantumConsole), the byteforge (done, gaps BR1; Meta 1), domains and avatars (the avatar, the safehouses and the test, gondola asteroid and grasslands hunt domains done, gaps BR1; win: AvatarHelp; the other domains with their mobs, spawners and secondary objectives done, gaps BR2; the six megafauna domains with their virtual megafauna done, gaps LV4), the bitrunning order console (done, gaps BR1), the glitch (section 3; done, gaps BR2; win: AntagInfoGlitch), the domains' terrain and props of other systems (the windows, rock, hull, signposts, meateor fluff, barmaid and the rest; done, LO20); left: `not-translated.md` section 230 (the ability disks' spells, the heretic, abductor and pirate domains' gear with their antagonists, the vault door, the glacier's plasma lava, the staff of the honk and the Cards Against Spess decks)
 - [x] The supply shift played on a MetaStation server (B37, D445; `SupplyShiftGameplayTests`): the cargo technician orders a pack at the supply console, calls the shuttle, and prices the crate it brings with the universal scanner from his hand; an assistant requests a pack at a request console (the reason and the budget asked by tgui's inputs) and the quartermaster approves it from his console's request list and calls the shuttle, which brings the crate; the shaft miner redeems his voucher at the mining console (tg's radial of kits), opens the ore redemption machine's windoor with his access, pours his ore bag into it, claims the points to his ID and buys from the mining console for the next shuttle; the bitrunner loads a domain at the quantum console and drags himself onto a netpod, which closes and wakes him as the domain's avatar
 
 ### 5.6 Security
@@ -368,8 +323,7 @@ access, the crew manifest, the heads' outfits and captaincy, the automated annou
 
 ## 7. Creatures and bots
 
-Already ported: the human and the ghost; 12 of 563 basic mob types (mimics, constructs, guardians, heretic summons and the
-soulscythe, with their antagonists still to come). The holoparasites (guardians, 11 types) are live since syndicate X2.
+Already ported: the human, the ghost and every basic mob type; the rows say which package brought which.
 
 - [x] The basic mobs' AI (gaps C1; `datums/ai` 399 types live, 107 inert with their hosts; all 343 behaviour trees embedded): planning, behaviours, targeting, pathfinding (JPS, SSpathfinder), the basic mob. Left: each creature's own trees and leaves (C2-C5), `not-translated.md` section 104
 - [x] Meta's pets (gaps C2; Tom and Pete wait for C4; left: `not-translated.md` section 108): Ian and the corgi puppies, Runtime, Poly (and its speech memory), Renault the fox, McGriff the pug, Sgt. Araneus, Citrus the sloth, Wags-His-Tail the lizard, Tom the mouse, Pete the goat, the vomit goose, the baby penguin; petting, pet commands and taming
@@ -378,8 +332,8 @@ soulscythe, with their antagonists still to come). The holoparasites (guardians,
 - [x] Vermin: mice (chewing cables), cockroaches, rats (gaps C4; left: `not-translated.md` section 110)
 - [x] Space fauna: carp (13 types) and other space mobs (gaps C4: carp, bears and snakes live; the ruin and gateway fauna, the gorilla and the deer with gaps C6; those of an antagonist or event wait for it; the morph and the jungle's mega arachnid and seedlings with A10)
 - [x] Farm animals: chickens and eggs, cows and milk, goats, pigs, sheep, rabbits; butchering (a person's limbs and the neck slice with LO16) and riding (`riding` component inert) (gaps C4; the gorilla and the deer with C6)
-- [ ] Lavaland's fauna (`/mob/living/basic/mining` 48/48), its megafauna and elites, raptors and ranching (24 types; win: RaptorDex, NtosRaptorDex): gaps LV2-LV5 (D353). Done, gaps LV2: the goliaths, watchers, legions with their skulls and infested corpses, hivelords, basilisks, brimdemons, bileworms, lobstrosities and the node drone, spawned by the biomes and respawned in ash storms, the monster organs and the kinetic crusher with the fauna's trophies; done, gaps LV3: the goldgrubs, gutlunchers, raptors with the ranching (the colours, breeding, eggs, growth, the riding minigame's taming, the troughs, the RaptorDex and NtosRaptorDex windows), the mooks and the ice moon's ice demons, ice whelps, polar bears and wolves, with their crusher trophies; done, gaps LV4: the megafauna on the legacy simple animal base (the ash drake, Bubblegum, the colossus, the hierophant, the legion, the demonic frost miner, the wendigo, the clockwork defender) and the bosses (the blood-drunk miners, the Thing), the drake, Bubblegum and the colossus placed by the cave generator and called by the menacing vents, with their attacks, loot and crusher trophies; done, gaps LV5: the necropolis tendrils placed by the cave generator (their lash, chasers, cross spikes and stab, their necropolis floor, their locked chest), the necropolis chests' loot (the berserker armour, memento mori, gauntlets, godslayer armour, eye of god, wisp lantern, Jacob's ladder, book of Babel, potion of flight, rod of Asclepius, warp cubes, immortality talisman, paradox bags, cursed katana, Cain and Abel, lava and dragon boats, the instant summons spellbook), the monster nests and the ice moon's cave entrances and demonic portals, the elites on the legacy `asteroid` base (the goliath broodmother, the herald, the legionnaire, pandora) with their tumor, arena, ghost poll, loot and crusher trophies; done, gaps LV6: the ruins that place the mobs, the elite tumors and the puzzle chest; left (`not-translated.md` sections 235, 236, 237, 238): the riding minigame's first-person arrows (an owner question), the achievements (D332)
-- [ ] Hostile creatures of events and antagonists (spiders, xenos (the player xenomorphs done, gaps X5; the AI-controlled basic aliens are 9/18 live), blob minions, hivebots, gorillas, bears, clowns, skeletons, zombies, statues, demons): with their events and antagonists
+- [x] Lavaland's fauna (`/mob/living/basic/mining` 48/48), its megafauna and elites, raptors and ranching (24 types; win: RaptorDex, NtosRaptorDex): gaps LV2-LV5 (D353). Done, gaps LV2: the goliaths, watchers, legions with their skulls and infested corpses, hivelords, basilisks, brimdemons, bileworms, lobstrosities and the node drone, spawned by the biomes and respawned in ash storms, the monster organs and the kinetic crusher with the fauna's trophies; done, gaps LV3: the goldgrubs, gutlunchers, raptors with the ranching (the colours, breeding, eggs, growth, the riding minigame's taming, the troughs, the RaptorDex and NtosRaptorDex windows), the mooks and the ice moon's ice demons, ice whelps, polar bears and wolves, with their crusher trophies; done, gaps LV4: the megafauna on the legacy simple animal base (the ash drake, Bubblegum, the colossus, the hierophant, the legion, the demonic frost miner, the wendigo, the clockwork defender) and the bosses (the blood-drunk miners, the Thing), the drake, Bubblegum and the colossus placed by the cave generator and called by the menacing vents, with their attacks, loot and crusher trophies; done, gaps LV5: the necropolis tendrils placed by the cave generator (their lash, chasers, cross spikes and stab, their necropolis floor, their locked chest), the necropolis chests' loot (the berserker armour, memento mori, gauntlets, godslayer armour, eye of god, wisp lantern, Jacob's ladder, book of Babel, potion of flight, rod of Asclepius, warp cubes, immortality talisman, paradox bags, cursed katana, Cain and Abel, lava and dragon boats, the instant summons spellbook), the monster nests and the ice moon's cave entrances and demonic portals, the elites on the legacy `asteroid` base (the goliath broodmother, the herald, the legionnaire, pandora) with their tumor, arena, ghost poll, loot and crusher trophies; done, gaps LV6: the ruins that place the mobs, the elite tumors and the puzzle chest; left (`not-translated.md` sections 235, 236, 237, 238): the riding minigame's first-person arrows (an owner question), the achievements (D332)
+- [x] Hostile creatures of events and antagonists (spiders, xenos (the player xenomorphs done, gaps X5; the AI-controlled basic aliens are 9/18 live), blob minions, hivebots, gorillas, bears, clowns, skeletons, zombies, statues, demons): with their events and antagonists
 
 ---
 
@@ -392,20 +346,20 @@ tiles (stacks 589/621 since gaps SK1: the hides tanned, every sheet's recipes, t
 the runed metal for the cult, `not-translated.md` section 214).
 
 - [x] Clothing leftovers (gaps CL1; gaps J1 made the 58 inert clothing types the jobs start in live, with the accessories, medals and hoods; before it 817/1794 live; Meta 161 inert pieces: hazard vests, traffic cones, gas masks, surgical masks, welding masks and goggles, science goggles, earmuffs...): their own procs (mask sounds, visor toggles, ear protection), accessories, suit sensors (section 5.2): the procs of `modules/clothing` left (glasses, masks, hats, gloves, shoes, suits, jumpsuits, badges, neckwear), the laser tag game, the strong pull, the series and onwear mood components, the theatre's fake wizard costumes, the clothing's suicides; the clothing and inventory elements (LO5: pepper and spray paint dirtying a visor, the mesh texture worn suits put on the limbs, the spray can's recolouring of GAGS clothes, dressing another by attacking with clothing, opening a worn bag from the strip menu, the cable's suit sensor repair), the ethereal clothes, the horrific necktie and the monkey mind helmet (with their ghost polls) and the pearl necklace (LO5). Left (not-translated.md 209): chameleon clothing (traitor gear, D333), the plasmamen's clothing (species), the fugitive hunters' psyker reactive armour (D333; the other reactive armours, the polymorph belt and the perceptomatrix: done, gaps OR2) and the admin outfits; the wheelys, the roller skates and the ski shoes: done, leftovers LO18; the collar bomb: done, LO23
-- [ ] Cups and containers (310/314 live since gaps OD1's jerrycans, OD2's blastoff ampoule and BR1's bitrunning bottles, 135 before the food and bar packages; Meta 92 inert then; left: the cult's and the heretic's flasks and the Lavaland potions): drinking glasses, bowls, mugs, cans, the shaker, salt and pepper
+- [x] Cups and containers (310/314 live since gaps OD1's jerrycans, OD2's blastoff ampoule and BR1's bitrunning bottles, 135 before the food and bar packages; Meta 92 inert then; left: the cult's and the heretic's flasks and the Lavaland potions): drinking glasses, bowls, mugs, cans, the shaker, salt and pepper
 - [x] MODsuits (`modules/mod` 882/882; `/obj/item/mod` 245/245 live; Meta: 12 MOD units in the suit storage units, 7 modules and the maintenance MOD spawner): the control unit, themes, 100+ modules, the MOD installer and paint (win: MODsuit, MODpaint, NtosMODsuit) (gaps MO1, the core: the control unit with its themes, skins and parts, deploying and sealing, the cores, the module base with the general and visor modules, the action buttons and pins, the AI and pAI assistant, the MODlink with the scryer and its calls, the paint kit and skin appliers, the shell's construction, the wires, the hat stabilizer, the MODsuit Control app (win: MODsuit, MODpaint, NtosMODsuit); gaps MO2, the modules: the engineering, medical, security, supply, service, science, maintenance and timeline modules, the storage of holding, kinesis and pathfinder modules, the anomaly core slot and the antagonists' modules, the uplink's MODsuits; gaps FX1: the drill digs on its click held on the rock, as a pick, not on a bump (DV354; the sphere's excavation keeps the bump); A1: the soul shard cores, the wizard's enchanted suit running on its wearer's sanity; left: the space ninja's modules (M10+), the circuit module (wiremod), and leaves of unported systems (achievements; the anomaly cores came with gaps OR2; the particles came with LO4; the body textures came with LO5), not-translated.md 219 and 222)
 - [x] Paperwork (`modules/paperwork`, gaps S3; M9x): paper (368 types; Meta 20 sheets, 47 paper bins, 6 carbon bins) with writing and stamping (win: PaperSheet), pens (Meta 67), folders (89; win: Folder), clipboards (8; win: Clipboard), stamps (15), the hand labeler (15), the paper cutter (4), filing cabinets (17; win: FilingCabinet; a telekinetic pulls a paper at random, LO16), notice boards (16; win: NoticeBoard), carbon paper, paper planes
 - [x] Smoking (gaps J3): cigarettes and cigars, packs, lighters and zippos, matches, pipes, cigarette butts; the e-cigarettes (9/9 live, gaps OD1: the cap, the voltage, the emag's smoke and burst); the smoke particles and the flame flicker (gaps MT5, DV687, DV688; the generators per particle, LO4). Left: rolling rollies with dried plants (P2), `not-translated.md` section 107
 - [x] Grenades and explosives (76/79 live; C4 is done; the smoke grenade by D303; gaps F1: chem grenades and casings (Meta 4), smart metal foam grenades (10), cleaner grenades (3), antiweed (1), teargas, clusterbusters and gas crystals): flashbangs, EMP grenades, the syndicate's charges, landmines and traps (done, gaps ST5: the landmines and the mine spawner, the magic traps and the tripwire; the fugitive hunters' bounty trap waits, not-translated.md 213), the grenade launcher (Meta 1); the IED and the halved pipe (done, gaps WP1) (syndicate G2: the minibomb, HE, frag, gluon, EMP and hypnotic grenades, the pizza bomb, the Earthcracker, the syndicate bombs and beacons); the rotfrag and rotsting grenades (admin goofs; done, gaps OD3). Left: the ninja's charge and the heretic's rust sower (antagonists, D333), the MODsuit's mirage grenade (its module, gaps MO2)
 - [x] Guns left out of M7x (240/333 live; the projectiles tree 943/1077): the kinetic accelerator, plasma cutters, syringe, dart and chem guns, launchers, bows and crossbows, toy and foam guns, magic guns and staves, syndicate guns, attachments and gun crafting (done, syndicate G4b: the reagent gun, the meat hook with the magic gun base, the pie and pneumatic cannons, the blast cannon, the bolt rifle base and the rebar crossbows; done, gaps GU1: the special energy guns (the ion carbine, the plasma cutters, the wormhole projector, the gravity gun, the tesla cannon, the marksman revolver, the photon cannon, the Event Horizon), the dueling pistols and their case, the laser gatling, the crank guns, the lasers, energy, pulse and stun guns left, the SC/FISHER, the kinetic accelerator's light mount, the guns' fantasy bonuses, the firing pins, the bolt-action rifles, pipe guns and SKS, the pistols and shotguns left, the bows and arrows, the Donksoft guns and magazines, their casings and projectiles, these guns' light and bayonet mounts, the gun kits' recipes). Left (`not-translated.md` section 215): the magic guns, staves and wands (53, the wizard, D333), the 22 CTF guns, the antagonists' guns (the cycler, the enchanted rifle, the Hand of Midas, the heretics', the cult's and the abductors'; the harpoon gun, the Ansem/SC pistol, the bioterror darts and the ball of ants: done, LO23), the away missions' four, the wiremod gun, the bloodchill and the psyker chaplain's revolver
 - [x] Melee leftovers (32/105 live; since gaps WP1 the types of `weaponry/melee/`, `weaponry/shields.dm` and `tools/medical/cane.dm` are 166/176 live): energy swords (done, syndicate G2: the energy axe, swords, sabers, cutlass, blades, the double-bladed sword, the power fist; the implants' hardlight blade, gaps P6), shields (17/17; done, gaps J4 and WP1: the strobe shield, the ballistic shield's plates), the chain of command (Meta 1; done, gaps WP1, with its right-button haste), knives (27/27 live; Meta 5; their suicides, gaps WP1), spears (16/16; done, gaps WP1: the explosive lance, the Grey Tide with its illusions, the bone, bamboo, military and dragonator spears, the wireprod, the headpike, the pillow lance), claymores and katanas (gaps DE1: the claymore's base with the carrot, the shortsword and the gladius, the weak and ceremonial claymores; the katanas, gaps WP1; the cutlass, leftovers LO10; left: the highlander's; and `melee/misc.dm` whole: the bee sword, the curator's whip, the roasting stick, the cleric mace, the sord, the carpenter hammer, the bamboo staff, the moonlight greatsword), chainsaws, the sabres, baseball bats with kneecapping, the high-frequency blade, the supermatter sword, the stunsword, teleprods and nunchaku (done, gaps WP1), canes (1; done, gaps WP1: the cane, the crutches, the white cane), the broom (1; live). The soulscythe is live (gaps LV4; its spirit's HUD left, section 237). Left: the highlander's claymore (section 206)
-- [x] Storage leftovers (gaps SR1; `/obj/item/storage` 750/752 live, every kind mapped on Meta live): boxes (262/274), bags (43/45), belts (87/91), backpacks (103/103), toolboxes (45/46), lockboxes (16/17), can rings (5/5), secure briefcases, candle and crayon boxes, cafeteria trays, monkey cube boxes and dice bags (live before; dice bags: gaps DE1), fishing toolboxes (done, gaps SR1: every `PopulateContents` of `items/storage/`, the paper sack's designs and hat, the gum packets and wrappers, the can ring's count, the organ transport box's coolant freezing what it holds, the test tube racks, the garment bags, the sheaths' draw and counterattack, the wand belts and bandolier, the bag of holding's rift, the MEAT backpack, the quivers and money bags, and the storage kinds of `datums/storage/subtypes/`). The living duffel bag and its curse of hunger, the carpskin bag's and the Easter basket's storage kinds came with leftovers LO19; a quick-gather storage (trash bags, satchels) collects the clicked pile (`handle_mass_pickup`, leftovers LO24). Left, `not-translated.md` section 208: the rumble royale kit, the decrypted curiosity (bitrunning); the dueling case came with gaps GU1; section 277: the heretic's curio and void cloak pockets, the poster boy's box; the psyker holster with the fugitive hunters, the wrestling belt never (D80)
+- [x] Storage leftovers (gaps SR1; `/obj/item/storage` 751/752 live, every kind mapped on Meta live): boxes (262/274), bags (43/45), belts (87/91), backpacks (103/103), toolboxes (45/46), lockboxes (16/17), can rings (5/5), secure briefcases, candle and crayon boxes, cafeteria trays, monkey cube boxes and dice bags (live before; dice bags: gaps DE1), fishing toolboxes (done, gaps SR1: every `PopulateContents` of `items/storage/`, the paper sack's designs and hat, the gum packets and wrappers, the can ring's count, the organ transport box's coolant freezing what it holds, the test tube racks, the garment bags, the sheaths' draw and counterattack, the wand belts and bandolier, the bag of holding's rift, the MEAT backpack, the quivers and money bags, and the storage kinds of `datums/storage/subtypes/`). The living duffel bag and its curse of hunger, the carpskin bag's and the Easter basket's storage kinds came with leftovers LO19; a quick-gather storage (trash bags, satchels) collects the clicked pile (`handle_mass_pickup`, leftovers LO24). Left, `not-translated.md` section 208: the rumble royale kit, the decrypted curiosity (bitrunning); the dueling case came with gaps GU1; section 277: the heretic's curio and void cloak pockets, the poster boy's box; the psyker holster with the fugitive hunters, the wrestling belt never (D80)
 - [x] Assemblies (the 31 types of `modules/assembly` all live; Meta 47): timers (11), proximity sensors (6), the mousetrap (1), health sensors, infrared emitters, voice analyzers (win: ProximitySensor, HealthSensor, InfraredEmitter), the electropack (Meta 2; win: Electropack), the compact remote (Meta 4) (done, gaps AS1: the assembly holder with its two halves drawn, the timer (win: Timer), health sensor, infrared emitter and its beam, armed mousetraps and the mousetrap box, the voice analyzer; holders on gibtonite, fuel tanks, cups and tank bombs, the shock kit's electric chair; the compact remote is wiremod and the IED is inert: not-translated.md section 205; done, LO19: the trapdoor with its controller, remote, parts kit and mapped placer, and the flasher button's controller)
 - [x] Disks (99/100 live; Meta 21): tech and design disks, ordnance disks, NtOS program disks (inserting, ejecting and the file manager's copying: done, syndicate G3d, with the syndicate and virus disks), DNA data disks (done, gaps P3), the nuke disk; the floppy disk's write-protect tab, its stickers (written or picked from a radial), the disk stacks and the flat parcel, the theme and black market disks (done, gaps DV2). The bitrunning disks came with gaps BR1 (their spells and trophies wait, `not-translated.md` section 230). Left: the syndicate AI upgrade disk (`not-translated.md` section 216)
 - [x] Rapid part exchange devices (gaps OD3; `research/part_replacer.dm` and its storage whole, 13 types made live; not mapped on Meta: the protolathe prints them, cargo sells the crate, an engineering cyborg's upgrade adds one): the RPED swapping an open machine's parts for better ones and listing a shut one's, the bluespace RPED at range through its beam and its guard against reagents and rigged cells, the tiered, cargo and cyborg RPEDs; a machine frame filled with its board and parts, a computer frame wired and glassed, a vending machine restocked; the storage's thirty-stack quota and the lowest-tier dump
 - [x] Items' odds (gaps OD1; 102 types made live; Meta 19 Space Law books, the party poster, a can and a boritos bag): the ruins' puzzles (`puzzle_pieces.dm` whole: the hologrid plates, the light mechanism, the buttons, keycard pads, password and PIN panels, the shield and one-way gates, the pod door relay and the PIN's clues), the inhaler and its canisters with albuterol, the jerrycans, the instrument, augment and chaplain's armaments beacons, the taster, the bear armor, the door seal's suicide, the boritos bags and the crushed and food cans, the balloon mallet, the surgical razor's tray picture, the stingball's rebounds, the party poster's tail pin, the ID's honorific picker and the manuals' suicides. Left: the wizard's teleportation scroll (`not-translated.md` section 217)
 - [x] Devices (`items/devices` 724/724 procs; gaps DE1 and DV2): binoculars (4), tape recorders and tapes (9+1; done, gaps DE1: recording, playback, the transcript, the tape's sides, unspooling and respooling), telephones (9; the red phone, done, gaps DE1), the laser pointer (1), the inspector (2; done, gaps DE1: the N-spect contraband scan), the universal price scanner, the radio jammer (done, syndicate G2), the chameleon projector (done, syndicate G1d), pinpointers (10/10 live; the vent pointer, gaps LV1), the bluespace locator (win: BluespaceLocator; done, gaps TP1), the radioactive microlaser (win: RadioactiveMicrolaser; done, syndicate G2), the eight ball (win: EightBallVote; done, syndicate G4a), the reverse bear trap (done, syndicate G4a); the boombox and its music tapes, the hydro-vaporizer, the forcefield projector, pressure plates, the table clock, the quantum spin inverter, the desynchronizer, the hemoanalytic scanner, the quantum keycard, the pipe painter, the anomaly neutralizer and releaser, the polycircuit, the slime scanner, the flashlights' and scanners' leftovers (the flashdark, the space bubble lantern, the penlight's holosign, the disease analyzer), the machine wand and the portable wind turbine (done, gaps DV2). Left: the battle royale (an admin event), the syndicate intelliCard (`not-translated.md` section 216); the debug items (the human spawner, the omnitool, the spawntool) are done, gaps OD2
-- [ ] Household and odds (gaps DE1 for the most): pillows (6; done, gaps DE1, with the pillow suit and the mattress shield; the pillow lance, gaps WP1), lipstick (7; done, syndicate G3b), the desk bell (12; live), skub (1; done, gaps DE1), the rubber ducky and the bike horn (2; live), banners (15/15 and the banner backpacks, the godstaves, the courtroom's gavel, the dice and dice bags, the shooting targets and the melee file's odd weapons: done, gaps DE1, the Die of Fate with its servant summon and the random spellbook, A1; Meta 1), the V8 engine and the House Edge, the street drugs, the flatpacks and the flatpack cart, the piggy banks, the ethereal disco ball, the busts and the Maneki-Neko, the virgin mary, the rolling table dock, the bot pad and its remote, the carp DNA sampler, the lead pipe and the lead-acid battery, the hair dye spray, the gun maintenance kits and the pitchfork (done, gaps OD2; Meta: the two flatpacks, the battery, the vault piggy bank), vending refills (56/57, gaps S2), vehicle keys (7/7 live; Meta 2), granters (manuals that teach skills and spells, `/obj/item/book/granter` 47/47 live: the skill, crafting, sign language, origami, chuunibyou and smoke manuals, done, gaps SL1; the wizard's 12 spellbooks wait for the wizard). Left: the wizard's spellbooks (section 221) and the Die of Fate (`not-translated.md` section 206), the piggy banks' persistence (section 218)
+- [x] Household and odds (gaps DE1 for the most): pillows (6; done, gaps DE1, with the pillow suit and the mattress shield; the pillow lance, gaps WP1), lipstick (7; done, syndicate G3b), the desk bell (12; live), skub (1; done, gaps DE1), the rubber ducky and the bike horn (2; live), banners (15/15 and the banner backpacks, the godstaves, the courtroom's gavel, the dice and dice bags, the shooting targets and the melee file's odd weapons: done, gaps DE1, the Die of Fate with its servant summon and the random spellbook, A1; Meta 1), the V8 engine and the House Edge, the street drugs, the flatpacks and the flatpack cart, the piggy banks, the ethereal disco ball, the busts and the Maneki-Neko, the virgin mary, the rolling table dock, the bot pad and its remote, the carp DNA sampler, the lead pipe and the lead-acid battery, the hair dye spray, the gun maintenance kits and the pitchfork (done, gaps OD2; Meta: the two flatpacks, the battery, the vault piggy bank), vending refills (56/57, gaps S2), vehicle keys (7/7 live; Meta 2), granters (manuals that teach skills and spells, `/obj/item/book/granter` 47/47 live: the skill, crafting, sign language, origami, chuunibyou and smoke manuals, done, gaps SL1; the wizard's 12 spellbooks wait for the wizard). Left: the wizard's spellbooks (section 221) and the Die of Fate (`not-translated.md` section 206), the piggy banks' persistence (section 218)
 - [x] Toys (gaps TY1): `toys.dm` whole (the water balloon, the cap gun, the toy swords and the double-bladed toy, the windup toolbox, the snap pops, the talking figures with their chatter voices, the toy nuke and AI, the action figures, the dummy, the steampunk watch, the Codex Cicatrix toy, the Intento, the banhammer and the rest; the floor-placeable toys are set down where the floor is clicked), the toy mechs and their battles (`toy_mechs.dm`), the latex glove balloon, the hourglass. Left: the wizard's frog statue (the trading card game came with gaps RC1) (`not-translated.md` section 212); the Donksoft guns came with gaps GU1
 - [x] Laptops (`/obj/item/modular_computer/laptop` and the civilian preset, Meta 2; gaps MT2; a 3D model waits, required-models.md): opening and closing, their icon states and the messenger's ending
 
@@ -430,12 +384,12 @@ holosigns.
 ## 10. Beyond the station: MetaStation's other levels and shuttles
 
 In tg a MetaStation round also loads Lavaland (its mining level: Meta's map config names no other), space levels with
-ruins, the CentCom level and the transit and reserved levels. The port runs the station level only (D90: one level).
+ruins, the CentCom level and the transit and reserved levels. The port loads them all.
 
-- [ ] Lavaland: the mining level and its base (reached by the mining, labour and public mining shuttles and the auxiliary base's drop, with the miners' shelters: done, gaps LV1), lava and chasms (the `chasm` component live), ash storms, the necropolis and tendrils with their loot, the fauna, megafauna and elites (the mobs and tendrils: gaps LV2-LV5, D353; the common fauna, the monster organs and the kinetic crusher done, gaps LV2; the goldgrubs, gutlunchers, raptors with the mining base's ranch and mooks done, gaps LV3; the megafauna with their loot and the menacing vents done, gaps LV4; the tendrils with their necropolis floor and chests, the necropolis loot and the elites with their tumor done, gaps LV5), ash walkers and the lavaland ruins (done, gaps LV6, D355: the ruin seeding with every LavaRuins template and its code, the mining ghost roles, the ash walkers with their nest, eggs and offerings) (the ash flora and the elephant graveyard's parts: done, gaps OD3: the bone statues, the wasteland's earth and very strong rock, the oil well, the filled graves)
-- [ ] Space levels with ruins (gaps SH1, D354): the seven ruin levels and the empty one with their edges and the seeding (done, OS1); the whiteship at the whiteshipdock ruin (done, OS2); the derelicts' own code (OS3, OS4)
-- [ ] The CentCom level: where the shuttles arrive, the admin rooms, the Thunderdome, the syndicate and wizard bases
-- [ ] Shuttles beyond the emergency shuttle (gaps SH1, D354): the cargo, mining and labor shuttles' trips (done; the mining and labor shuttles' with gaps LV1; `computer/shuttle` 33/33, left inert: the cyborg mothership's bridge and the custom shuttle's; win: ShuttleConsole), the arrivals shuttle, the ferry, the whiteship (done, OS2), custom shuttles (the custom docking port is inert; win: ShuttleBlueprints), buying shuttles (the whole catalogue converted, OS2), the emergency shuttle console's authorizations (win: EmergencyShuttleConsole)
+- [x] Lavaland: the mining level and its base (reached by the mining, labour and public mining shuttles and the auxiliary base's drop, with the miners' shelters: done, gaps LV1), lava and chasms (the `chasm` component live), ash storms, the necropolis and tendrils with their loot, the fauna, megafauna and elites (the mobs and tendrils: gaps LV2-LV5, D353; the common fauna, the monster organs and the kinetic crusher done, gaps LV2; the goldgrubs, gutlunchers, raptors with the mining base's ranch and mooks done, gaps LV3; the megafauna with their loot and the menacing vents done, gaps LV4; the tendrils with their necropolis floor and chests, the necropolis loot and the elites with their tumor done, gaps LV5), ash walkers and the lavaland ruins (done, gaps LV6, D355: the ruin seeding with every LavaRuins template and its code, the mining ghost roles, the ash walkers with their nest, eggs and offerings) (the ash flora and the elephant graveyard's parts: done, gaps OD3: the bone statues, the wasteland's earth and very strong rock, the oil well, the filled graves)
+- [x] Space levels with ruins (gaps SH1, D354): the seven ruin levels and the empty one with their edges and the seeding (done, OS1); the whiteship at the whiteshipdock ruin (done, OS2); the derelicts' own code (OS3, OS4)
+- [x] The CentCom level: where the shuttles arrive, the admin rooms, the Thunderdome, the syndicate and wizard bases
+- [x] Shuttles beyond the emergency shuttle (gaps SH1, D354): the cargo, mining and labor shuttles' trips (done; the mining and labor shuttles' with gaps LV1; `computer/shuttle` 33/33, left inert: the cyborg mothership's bridge and the custom shuttle's; win: ShuttleConsole), the arrivals shuttle, the ferry, the whiteship (done, OS2), custom shuttles (the custom docking port is inert; win: ShuttleBlueprints), buying shuttles (the whole catalogue converted, OS2), the emergency shuttle console's authorizations (win: EmergencyShuttleConsole)
 - [x] Weather (`datums/weather`, gaps E2a): SSweather, every weather type (ash, radiation, rain, sand, snow, void storms, the floor is lava), the storms' sounds, drawn by the client (protocol 84)
 
 ---
@@ -445,29 +399,27 @@ ruins, the CentCom level and the transit and reserved levels. The port runs the 
 ### 11.1 Interface and HUD
 
 - [ ] The tgui windows the client does not draw: 12 of tg's 444; the full index is section 13
-- [ ] The tgui windows the client does not draw: 41 of tg's 444; the full index is section 13
-- [ ] The HUDs of other mobs (`/datum/hud`: pAI (done, silicons SI6), alien and larva (done, gaps X5), blob overmind, revenant (done, A15), guardian and dextrous (done, syndicate X2), soulscythe (done, B11), the player slime (done, B11)); the human and ghost HUDs are live (the robot's: silicons SI2, the AI's: SI4; the ghost's toggle boxes: B11)
-- [ ] Action buttons: item actions (`/datum/action/item_action` 124/125 live); spells (226), innate actions (`/datum/action/innate` 162/162) and vehicle actions (`/datum/action/vehicle` 40/43) come with their owners
-- [ ] The remaining screen alerts (`/atom/movable/screen/alert` 197/201 live)
+- [x] The HUDs of other mobs (`/datum/hud`: pAI (done, silicons SI6), alien and larva (done, gaps X5), blob overmind, revenant (done, A15), guardian and dextrous (done, syndicate X2), soulscythe (done, B11), the player slime (done, B11)); the human and ghost HUDs are live (the robot's: silicons SI2, the AI's: SI4; the ghost's toggle boxes: B11)
+- [x] Action buttons: item actions (`/datum/action/item_action` 125/125 live); spells (226), innate actions (`/datum/action/innate` 162/162) and vehicle actions (`/datum/action/vehicle` 43/43) come with their owners
+- [x] The remaining screen alerts (`/atom/movable/screen/alert` 201/201 live)
 - [x] tg's stat panel (the Status tab: round time, the shuttle's ETA, the security level; the MC and admin tabs) (B3: the stat panel window with its Status, verb, MC, Tickets and SDQL2 tabs)
 - [x] tg's Navigate verb: its list of destinations, the path line on the floor, the navigate button on the human's, cyborg's, pAI's and aliens' HUDs, the human's area creator button (B10)
 - [x] tg's escape menu: an Esc menu with tg's items in the client's own style (D282; M10x G3-G6, 1.0.4-pre-alpha to 1.0.6-pre-alpha)
 - [ ] Hotkeys help (win: HotkeysHelp); tg's keybindings (`/datum/keybinding` 86/86 live; the client's Settings window has a Keybindings tab, D282)
-- [ ] tgui input leftovers (win: CheckboxInput; KeyComboModal done, B5)
+- [x] tgui input leftovers (win: CheckboxInput; KeyComboModal done, B5)
 - [x] The minimap (`modules/minimap` 127/127, new in this snapshot; D315: `load_z` translated for every player's minimap, DV266; tg's blips, every blip site and the tacmap implant on that minimap (B12 part 1, DV1355); the minimap action opens tg's display as a window with its toolbar, drawing, labels and floors (B12 part 2, protocol 113, DV1356); the reconnaissance platform's hologram, pulsing light and shared map for its viewers (B12 part 3, protocol 114, DV1358))
 - [x] The new players' tutorials (`modules/tutorials` 48/48; SStutorials, the switch hands and drop tutorials, completions in the server's database, B11)
-- [ ] The playtime tracker, the achievements, the votes and the memories (sections 2 and 4; the language menu came with gaps L2; the achievements came with interface B1)
+- [x] The playtime tracker, the achievements, the votes and the memories (sections 2 and 4; the language menu came with gaps L2; the achievements came with interface B1)
 
 ### 11.2 Admin and server tools
 
 Already ported (M10 I, D275): kick, local bans and notes in SQLite, the dev commands. The admin tools campaign (D362, `docs/ai/specs/admin.md`): AD1 tg's verb registry (SSadmin_verbs, the `/datum/admin_verb` singletons, the Admin Verb Panel, `admin-verb`).
 
-- [ ] Admin verbs (`modules/admin` 1,225/1,643): the player panel, view variables, the spawn panel (win: SpawnPanel, SpawnSearch), secrets (win: Secrets), smites, forcing events (win: ForceEvent), the dynamic panel (Check Antagonists, the traitor panel, the team panel and the combo HUD: syndicate A1), the outfit manager and editor and select equipment (win: OutfitManager, OutfitEditor, SelectEquipment), command reports (win: CommandReport), the admin PDA and fax (win: AdminPDA, AdminFax), the law and borg panels (win: Lawpanel, BorgPanel), the beaker panel (win: BeakerPanel), the skill panel (done, gaps SL1: the console's skill-panel; win: SkillPanel), Assume and Give Direct Control (done, D346: the dev possess, unpossess and givecontrol, the Player tab's Possess section and tool), the sentience balloon, ghost pool protection, the trophy and painting panels, the CentCom pod launcher (win: CentcomPodLauncher), the shuttle manipulator (win: ShuttleManipulator), the admin verb panel (win: AdminVerbPanel), the policy panel (win: Policypanel), the banning, unbanning and permissions panels with the admins and ranks in the database, the whitelist and the shuttle links (done, interface B15)
-- [ ] Admin verbs (`modules/admin` 1,225/1,643): the player panel, view variables, the spawn panel (win: SpawnPanel, SpawnSearch), secrets (win: Secrets), smites, forcing events (win: ForceEvent), the dynamic panel (Check Antagonists, the traitor panel, the team panel and the combo HUD: syndicate A1), the outfit manager and editor and select equipment (win: OutfitManager, OutfitEditor, SelectEquipment), command reports (win: CommandReport), the admin PDA and fax (win: AdminPDA, AdminFax), the law and borg panels (win: Lawpanel, BorgPanel), the beaker panel (win: BeakerPanel), the skill panel (done, gaps SL1: the console's skill-panel; win: SkillPanel), Assume and Give Direct Control (done, D346: the dev possess, unpossess and givecontrol, the Player tab's Possess section and tool), the sentience balloon, ghost pool protection, the trophy and painting panels, the CentCom pod launcher (win: CentcomPodLauncher), the shuttle manipulator (win: ShuttleManipulator), the admin verb panel (win: AdminVerbPanel), the policy panel (win: Policypanel)
+- [x] Admin verbs (`modules/admin` 1,253/1,643): the player panel, view variables, the spawn panel (win: SpawnPanel, SpawnSearch), secrets (win: Secrets), smites, forcing events (win: ForceEvent), the dynamic panel (Check Antagonists, the traitor panel, the team panel and the combo HUD: syndicate A1), the outfit manager and editor and select equipment (win: OutfitManager, OutfitEditor, SelectEquipment), command reports (win: CommandReport), the admin PDA and fax (win: AdminPDA, AdminFax), the law and borg panels (win: Lawpanel, BorgPanel), the beaker panel (win: BeakerPanel), the skill panel (done, gaps SL1: the console's skill-panel; win: SkillPanel), Assume and Give Direct Control (done, D346: the dev possess, unpossess and givecontrol, the Player tab's Possess section and tool), the sentience balloon, ghost pool protection, the trophy and painting panels, the CentCom pod launcher (win: CentcomPodLauncher), the shuttle manipulator (win: ShuttleManipulator), the admin verb panel (win: AdminVerbPanel), the policy panel (win: Policypanel), the banning, unbanning and permissions panels with the admins and ranks in the database, the whitelist and the shuttle links (done, interface B15); left out on purpose: the verbs that only serve BYOND or tg's own servers (the verb tab, the hub, the asset caches, the wiki and sprite generators, the 2D HUD tests, the map rotation, the job configuration file writer, tg's database connection)
 - [x] Admin help tickets and admin PMs (win: Adminhelp; M10x G6, 1.0.6-pre-alpha)
-- [ ] The player ticket history (win: PlayerTicketHistory, the database), prayers and the requests to CentCom and the Syndicate (win: RequestManager), new players' interviews (win: Interview, InterviewManager)
-- [ ] Debug windows: appearance and plane debuggers, filterrific, the particle editor, the color matrix editor, the light controller and spawner, the MC overview and dependency debug, the timer and atmos control panels, the AI behaviour tree viewer, the log viewer, the event logger, the sprite auditor, the color blind tester, the matrix math tester
-- [ ] Build mode (`modules/buildmode` 101/102)
+- [x] The player ticket history (win: PlayerTicketHistory, the database), prayers and the requests to CentCom and the Syndicate (win: RequestManager), new players' interviews (win: Interview, InterviewManager)
+- [x] Debug windows: appearance and plane debuggers, filterrific, the particle editor, the color matrix editor, the light controller and spawner, the MC overview and dependency debug, the timer and atmos control panels, the AI behaviour tree viewer, the log viewer, the event logger, the sprite auditor, the color blind tester, the matrix math tester; left out on purpose: the appearance and plane debuggers, the particle editor and the sprite auditor, which debug BYOND's own renderer
+- [x] Build mode (`modules/buildmode` 101/102)
 - [x] The logs, the blackbox and the round's data file (emissives-logs-db.md L1-L3; the TGS relays stay out)
 
 ### 11.3 Minigames
@@ -488,7 +440,7 @@ removed them. Short notes only, no checkboxes; move a row into the main list if 
 ### 12.1 Other maps only
 
 - The tram and transport (`modules/transport` 367/368): TramStation's tram, its controls, crossing signals and plaques, the tram malfunction event; elevators and lift indicators (win: TramControl, TramController, ElevatorPanel, CrossingSignal, TramPlaque).
-- Multi-z: stairs (0/8), ladders (0/5), open space and falling between levels. MetaStation is one level; IceBoxStation and TramStation are not.
+- Multi-z: stairs, ladders, open space and falling between levels (done, D325). MetaStation is one level; MetaStation Tall, IceBoxStation and TramStation are not.
 - IceBoxStation's Icemoon: the icy mining level that replaces Lavaland there, its structures (`structures/icemoon` 6/6), snow storms, the ice wilderness and its fauna (the ice demons, ice whelps, polar bears and wolves are live since gaps LV3; the cave entrances and demonic portals that spawn them since gaps LV5; the level is not loaded).
 
 ### 12.2 In tg's code but not mapped on MetaStation
@@ -496,14 +448,17 @@ removed them. Short notes only, no checkboxes; move a row into the main list if 
 A MetaStation round can still meet them (built from boards, ordered or found in ruins), but the map places none:
 - [x] Sleepers (`/obj/machinery/sleeper` 8/8, win: Sleeper; done, LO27): the sleeper with its Sleeper window, and its syndicate, Nanotrasen, self-controlled, old and party pod variants (D359, revising D216); tg's MetaStation maps stasis beds instead.
 - New machines of this snapshot that Meta does not map: the mail sorter (done, LO14), the produce teleporter, the dish drive, the lipid extractor (done, LO30), the robotic factory that turns people into cyborgs, the reconnaissance platform (minimap table), the nebula shielding machine (done, LO14; its station trait has weight 0 and is never rolled at random).
-- New machines of this snapshot that Meta does not map: the mail sorter (done, LO14), the produce teleporter, the dish drive, the lipid extractor, the robotic factory that turns people into cyborgs, the reconnaissance platform (minimap table), the nebula shielding machine (done, LO14; its station trait has weight 0 and is never rolled at random).
 - The experimental cloner (`game/machinery/experimental_cloner` 64/64; win: ExperimentalCloner): a ruin's prototype of the outlawed cloning pods.
 
 ### 12.3 Away missions, ruins, admin and debug content
 
 - Away missions behind the gateway (`modules/awaymissions` 136/136, `_maps/RandomZLevels`): the away maps and their content (done, A11: the eight maps, loaded at the round start or by an admin, and every type on them live but the antagonists'; the gateway control console's picture of its destination is drawn since D383, DV1193). Meta's gateway itself is in the main list (5.7).
-- Ruin-only content (`modules/mapfluff` 262/268): the ruins' own machines, mobs, puzzles and loot (the vault controller, win: VaultController; the lore terminals, win: Terminal; the wish granter; the abstract puzzle gizmos; the anomalous crystals); Lavaland's ruins' code is done (gaps LV6, section 10).
+- Ruin-only content (`modules/mapfluff` 268/268): the ruins' own machines, mobs, puzzles and loot (the vault controller, win: VaultController; the lore terminals, win: Terminal; the wish granter; the abstract puzzle gizmos; the anomalous crystals); Lavaland's ruins' code is done (gaps LV6, section 10).
 - Admin-only and one-off: the highlander, the greentext, the admin's CentCom rooms; the pirates' data siphon comes with the pirates (section 3).
+- Left out on purpose: wrestling and its belt (from Goonstation, D80), the Cards Against Spess decks (their licence), the injector map
+  helpers that download an icon or a sound while the game runs, the loot table maker and the SDQL circuit component (mappers' and
+  coders' tools), and the elements and move loops nothing in tg uses (befriend by petting, bump click, firestacker, no crit hitting,
+  only pull living, self knockback, forced and random movement).
 - Debug tools: the debug chemical synthesizer and recipe debugger (win: ChemDebugSynthesizer, ChemRecipeDebug), the debug component printer, the cyborg boot debug (win: CyborgBootDebug), `modules/debugging`.
 
 ### 12.4 Replaced by the port's own engine (not ported by design)
@@ -530,7 +485,7 @@ Well-known SS13 mechanics that are not in tg any more; nothing to port. Checked 
 
 ## 13. Index of the tgui windows not drawn yet
 
-396 of tg's 444 windows (the client drew 48 when this index was made); 334 of the 396 are ticked now. One row per
+396 of tg's 444 windows (the client drew 48 when this index was made); 386 of the 396 are ticked now. One row per
 window, grouped by where its mechanic sits above; tick it when the client draws it (a registration in TguiWindows.cs), in the
 package that draws it. Windows of section 12 are listed for completeness.
 
@@ -549,20 +504,20 @@ package that draws it. Windows of section 12 are listed for completeness.
 - [x] Supermatter (E2)
 - [x] Tank (E3)
 
-### The round and antagonists (sections 2, 3): 47 (37 drawn)
+### The round and antagonists (sections 2, 3): 47 (47 drawn)
 
-- [ ] AbductorConsole
+- [x] AbductorConsole
 - [x] Achievements (B1)
 - [x] AiVoiceChanger (silicons SI8)
 - [x] AntagInfoBlob (the blob B3)
-- [ ] AntagInfoBloodWorm
+- [x] AntagInfoBloodWorm
 - [x] AntagInfoBrainwashed (LO23)
 - [x] AntagInfoBrother (syndicate X4)
 - [x] AntagInfoChangeling (gaps K1)
 - [x] AntagInfoDemon (A14)
 - [x] AntagInfoGeneric (syndicate A1)
 - [x] AntagInfoGlitch (gaps BR2)
-- [ ] AntagInfoHeretic
+- [x] AntagInfoHeretic
 - [x] AntagInfoMalf (silicons SI8)
 - [x] AntagInfoMorph (A10)
 - [x] AntagInfoNightmare (A14)
@@ -571,35 +526,35 @@ package that draws it. Windows of section 12 are listed for completeness.
 - [x] AntagInfoSentient (syndicate G3c)
 - [x] AntagInfoSeparatist (B28)
 - [x] AntagInfoShade (gaps CH1)
-- [ ] AntagInfoSpy
-- [ ] AntagInfoSunwalker
+- [x] AntagInfoSpy
+- [x] AntagInfoSunwalker
 - [x] AntagInfoTraitor (syndicate A2)
-- [ ] AntagInfoVoidwalker
+- [x] AntagInfoVoidwalker
 - [x] AntagInfoWizard (A14)
 - [x] ApprenticeContract (A14)
 - [x] BlackMarketUplink
 - [x] BluespaceArtillery (gaps R1)
-- [ ] CargoHoldTerminal
+- [x] CargoHoldTerminal
 - [x] CellularEmporium (gaps K1)
 - [x] ChameleonCard (syndicate package G1b)
 - [x] DnaVault (gaps R1)
 - [x] DynamicAdmin (syndicate A3)
 - [x] DynamicTester (syndicate A3)
-- [ ] GlandDispenser
+- [x] GlandDispenser
 - [x] KeycardAuth (gaps package J4)
 - [x] LTSRBT
 - [x] LingMMITalk (gaps K1)
 - [x] MalfunctionModulePicker (silicons SI8)
 - [x] NuclearBomb (syndicate N1a)
-- [ ] ProbingConsole
+- [x] ProbingConsole
 - [x] SatelliteControl (gaps R1)
 - [x] Spellbook (A14)
-- [ ] SpyUplink
+- [x] SpyUplink
 - [x] StationTraitsPanel (gaps R2)
 - [x] Uplink (syndicate A2)
 - [x] VotePanel (the owner, 2026-11-08: votes)
 
-### Jobs, character and ghosts (section 4): 10 (9 drawn)
+### Jobs, character and ghosts (section 4): 10 (10 drawn)
 
 - [x] EcholocationFocus (LO28)
 - [x] GhostMenu (silicons SI6; the extra view distance left out, DV390)
@@ -610,7 +565,7 @@ package that draws it. Windows of section 12 are listed for completeness.
 - [x] SlimeBodySwapper (gaps SP2c)
 - [x] SpawnersMenu (silicons SI7)
 - [x] TacVisorEyesMenu (gaps OG1)
-- [ ] TrackedPlaytime
+- [x] TrackedPlaytime
 
 ### Engineering and atmospherics (5.1): 34 (34 drawn)
 
@@ -688,7 +643,7 @@ package that draws it. Windows of section 12 are listed for completeness.
 - [x] ExosuitFabricator (silicons SI3)
 - [x] ExperimentConfigure (gaps RD3)
 - [x] Experimentor (gaps RD4)
-- [ ] Fabrication
+- [ ] Fabrication (nothing in tg opens it)
 - [x] Fabricator (gaps RD1)
 - [x] Flatpacker (LO14)
 - [x] IntegratedCircuit (gaps CI1)
@@ -740,7 +695,7 @@ package that draws it. Windows of section 12 are listed for completeness.
 - [x] Vendatray (gaps ST2)
 - [x] Vending
 
-### Cargo, economy and mining (5.5): 25 (24 drawn)
+### Cargo, economy and mining (5.5): 25 (25 drawn)
 
 - [x] AccountingConsole
 - [x] AuxBaseConsole (gaps LV1)
@@ -758,7 +713,7 @@ package that draws it. Windows of section 12 are listed for completeness.
 - [x] HoloPay
 - [x] LaborClaimConsole (Lavaland L2b)
 - [x] MatMarket
-- [ ] MineBot
+- [x] MineBot
 - [x] NetpodOutfits (gaps BR1)
 - [x] OreBox (Lavaland L2a)
 - [x] OreContainer (gaps ST5)
@@ -795,7 +750,7 @@ package that draws it. Windows of section 12 are listed for completeness.
 - [x] RequestsConsole (gaps SC1)
 - [x] Teleporter (gaps TP1)
 
-### Silicons and bots (6, 7): 22 (21 drawn)
+### Silicons and bots (6, 7): 22 (22 drawn)
 
 - [x] AiAirlock (silicons SI2)
 - [x] AiCoreDisplayPicker (silicons SI4)
@@ -811,7 +766,7 @@ package that draws it. Windows of section 12 are listed for completeness.
 - [x] PaiCard (silicons SI6)
 - [x] PaiInterface (silicons SI6)
 - [x] PaiSubmit (silicons SI6)
-- [ ] PetBuilder
+- [x] PetBuilder
 - [x] PortraitPicker (silicons SI4d)
 - [x] RemoteRobotControl (silicons SI4)
 - [x] RepairBot (gaps package C3)
@@ -888,75 +843,75 @@ package that draws it. Windows of section 12 are listed for completeness.
 - [x] NtosSupermatter (E2)
 - [x] NtosTechweb (gaps RD2)
 - [x] NtosVirtualPet
-- [ ] RestockTracker
+- [ ] RestockTracker (nothing in tg opens it)
 - [x] SyndicateContractor (syndicate X1a)
 
-### Beyond the station: shuttles and Lavaland (10): 5 (4 drawn)
+### Beyond the station: shuttles and Lavaland (10): 5 (5 drawn)
 
 - [x] EmergencyShuttleConsole
 - [x] NtosRaptorDex (gaps LV3)
 - [x] RaptorDex (gaps LV3)
-- [ ] ShuttleBlueprints
+- [x] ShuttleBlueprints
 - [x] ShuttleConsole
 
-### Interface (11.1): 4 (2 drawn)
+### Interface (11.1): 4 (3 drawn)
 
-- [ ] CheckboxInput
+- [x] CheckboxInput
 - [x] ColorPickerModal (M10x D5, 1.0.6-pre-alpha)
-- [ ] HotkeysHelp
+- [ ] HotkeysHelp (the client's Settings window lists the keys)
 - [x] KeyComboModal (B5)
 
-### Admin and debug (11.2): 49 (12 drawn)
+### Admin and debug (11.2): 49 (45 drawn)
 
-- [ ] AchievementsAdminPanel
+- [x] AchievementsAdminPanel
 - [x] AdminBookViewer (gaps LB1)
-- [ ] AdminFax
-- [ ] AdminPDA
+- [x] AdminFax
+- [x] AdminPDA
 - [x] AdminVerbPanel (D362 AD1)
 - [x] Adminhelp (M10x G6, 1.0.6-pre-alpha)
-- [ ] AppearanceDebug
-- [ ] AtmosControlPanel
-- [ ] BeakerPanel
-- [ ] BehaviorTreeViewer
-- [ ] BorgPanel
-- [ ] CentcomPodLauncher
+- [ ] AppearanceDebug (debugs BYOND's appearances)
+- [x] AtmosControlPanel
+- [x] BeakerPanel
+- [x] BehaviorTreeViewer
+- [x] BorgPanel
+- [x] CentcomPodLauncher
 - [x] CircuitAdminPanel (gaps CI1)
-- [ ] ColorBlindTester
+- [x] ColorBlindTester
 - [x] ColorMatrixEditor (B17)
-- [ ] CommandReport
-- [ ] ControllerOverview
-- [ ] EventLogger
-- [ ] Filterrific
-- [ ] ForceEvent
-- [ ] GhostPoolProtection
+- [x] CommandReport
+- [x] ControllerOverview
+- [x] EventLogger
+- [x] Filterrific
+- [x] ForceEvent
+- [x] GhostPoolProtection
 - [x] GreyscaleModifyMenu
 - [x] Interview (B14)
 - [x] InterviewManager (B14)
-- [ ] Lawpanel
-- [ ] LightController
-- [ ] LightSpawn
-- [ ] LogViewer
-- [ ] LuaEditor
-- [ ] MCDependencyDebug
+- [x] Lawpanel
+- [x] LightController
+- [x] LightSpawn
+- [x] LogViewer
+- [x] LuaEditor
+- [x] MCDependencyDebug
 - [x] MatrixMathTester (B17)
-- [ ] OutfitEditor
-- [ ] OutfitManager
-- [ ] PaintingAdminPanel
-- [ ] ParticleEdit
-- [ ] PlaneMasterDebug
-- [ ] PlayerTicketHistory
-- [ ] Policypanel
-- [ ] RequestManager
+- [x] OutfitEditor
+- [x] OutfitManager
+- [x] PaintingAdminPanel
+- [ ] ParticleEdit (edits BYOND's particles)
+- [ ] PlaneMasterDebug (debugs BYOND's planes)
+- [x] PlayerTicketHistory
+- [x] Policypanel
+- [x] RequestManager
 - [x] Secrets (the power and light buttons live, DV351)
-- [ ] SelectEquipment
-- [ ] SentienceFunBalloon
-- [ ] ShuttleManipulator
+- [x] SelectEquipment
+- [x] SentienceFunBalloon
+- [x] ShuttleManipulator
 - [x] SkillPanel (gaps SL1)
-- [ ] SpawnPanel
-- [ ] SpawnSearch
-- [ ] SpriteAuditor
+- [x] SpawnPanel
+- [x] SpawnSearch
+- [ ] SpriteAuditor (audits BYOND's .dmi files)
 - [x] Timer (gaps AS1; the timer assembly's window, not an admin one)
-- [ ] TrophyAdminPanel
+- [x] TrophyAdminPanel
 
 ### Minigames (11.3): 5 (5 drawn)
 
@@ -966,20 +921,20 @@ package that draws it. Windows of section 12 are listed for completeness.
 - [x] DeathmatchPanel (B26)
 - [x] MafiaPanel
 
-### Not for MetaStation (section 12): 15 (8 drawn)
+### Not for MetaStation (section 12): 15 (12 drawn)
 
 - [x] ChemDebugSynthesizer
-- [ ] ChemRecipeDebug
-- [ ] CodexGigas
-- [ ] CrossingSignal
+- [x] ChemRecipeDebug
+- [ ] CodexGigas (nothing in tg opens it)
+- [ ] CrossingSignal (nothing in tg opens it)
 - [x] CyborgBootDebug (silicons SI2)
 - [x] ElevatorPanel (D325: multi-z elevators)
-- [ ] EngravedMessage
-- [ ] ExperimentalCloner
+- [ ] EngravedMessage (nothing in tg opens it)
+- [x] ExperimentalCloner
 - [x] Puzzgrid (smite, component, window, Validate Puzzgrid Config)
 - [x] Sleeper (LO27)
-- [ ] Terminal
+- [x] Terminal
 - [x] TramControl (the tram port)
 - [x] TramController (the tram port)
 - [x] TramPlaque (the tram port)
-- [ ] VaultController
+- [x] VaultController

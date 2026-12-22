@@ -397,8 +397,15 @@ public partial class obj_structure_table : obj_structure
     // tg: code/game/objects/structures/tables_racks.dm:375
     public virtual async DmTask<object> deck_act(mob_living user = null, obj_item_toy_cards_deck dealer_deck = null, DmList modifiers = null, object flip = null)
     {
-        Dm.NotTranslated("code/game/objects/structures/tables_racks.dm:375", "deck_act: dealing cards (M10+)");
-        return default;
+        if (!HAS_TRAIT(dealer_deck, TRAIT_WIELDED))
+            return NONE;
+
+        obj_item_toy_singlecard card = await dealer_deck.draw(user);
+        if (card == null)
+            return ITEM_INTERACT_BLOCKING;
+        if (Dm.truthy(flip))
+            card.Flip();
+        return await table_place_act(user, card, modifiers);
     }
 
     // Where putting things on tables is handled.

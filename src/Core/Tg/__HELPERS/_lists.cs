@@ -1812,8 +1812,9 @@ public static partial class GlobalProcs
     // tg: code/__HELPERS/_lists.dm:1227
     public static object coords2turf(DmList coords = null)
     {
-        Dm.NotTranslated("code/__HELPERS/_lists.dm:1227", "coords2turf: needs locate(x, y, z), a Builtins member of the atom wave (planned, rules Appendix C.1)");
-        return default;
+        if (Dm.@in("x", coords))
+            return locate(Dm.num(coords["x"]), Dm.num(coords["y"]), Dm.num(coords["z"]));
+        return locate(Dm.num(coords[1]), Dm.num(coords[2]), Dm.num(coords[3]));
     }
 
     /**

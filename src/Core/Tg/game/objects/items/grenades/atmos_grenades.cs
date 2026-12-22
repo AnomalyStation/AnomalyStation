@@ -29,9 +29,8 @@ public partial class obj_item_grenade_gas_crystal : obj_item_grenade
         }
         if (shrapnel_type != null && Dm.truthy(shrapnel_radius))
         {
-            // shrapnel_initialized = TRUE; AddComponent(/datum/component/pellet_cloud, ...): no gas crystal has shrapnel (the
-            // pellet clouds come with the guns and grenades after the core version)
-            Dm.NotTranslated("code/game/objects/items/grenades/atmos_grenades.dm:17", "arm_grenade: the pellet cloud of a shrapnel grenade (the guns and grenades' pellet clouds, after the core version)");
+            shrapnel_initialized = TRUE;
+            await AddComponent(typeof(datum_component_pellet_cloud), Dm.named("projectile_type", shrapnel_type), Dm.named("magnitude", shrapnel_radius));
         }
         active = TRUE;
         icon_state = Dm.text("[]_active", Dm.initial(GetType(), (obj_item_grenade_gas_crystal g) => g.icon_state));

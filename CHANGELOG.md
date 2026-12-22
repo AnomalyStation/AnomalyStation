@@ -9,6 +9,9 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Welding mends robotic limbs, doors crush mechs, mechs open windoors for their crew, zombie bites infect, and crystal grenades throw shrapnel.
+- Crayons recolor ID cards, emagged light replacers fit rigged bulbs, spray paint darkens windows, and you can swallow things hidden in food.
+- The escape menu's Pray and Admin Notice work.
 - Admins: the secrets menu's remaining fun buttons work, such as Reset Thunderdome, Summon Guns, custom portal storms and Everyone is the Antag.
 - Clicking the mind control alert reads you the order again; the AI's hacking alert jumps to the APC.
 - Admins: Stealth Mode, Invisimin, Library Management, Load Circuit and RETA Door Access are in the verb list.

@@ -66820,8 +66820,8 @@ proc	/obj/item/bodypart	get_cache_key	code/modules/mob/living/carbon/carbon_upda
 proc	/obj/item/bodypart	generate_icon_key	code/modules/mob/living/carbon/carbon_update_icons.dm:443		yes	full	proc root
 proc	/obj/item/bodypart	generate_husk_key	code/modules/mob/living/carbon/carbon_update_icons.dm:475		yes	full	proc root
 proc	/obj/item/bodypart	handle_masking	code/modules/mob/living/carbon/carbon_update_icons.dm:508	limb_overlay	yes	full	proc root
-proc	/obj/item/bodypart	apply_fantasy_bonuses	code/modules/surgery/bodyparts/_bodyparts.dm:246	bonus	no	-	proc
-proc	/obj/item/bodypart	remove_fantasy_bonuses	code/modules/surgery/bodyparts/_bodyparts.dm:254	bonus	no	-	proc
+proc	/obj/item/bodypart	apply_fantasy_bonuses	code/modules/surgery/bodyparts/_bodyparts.dm:246	bonus	yes	full	proc
+proc	/obj/item/bodypart	remove_fantasy_bonuses	code/modules/surgery/bodyparts/_bodyparts.dm:254	bonus	yes	full	proc
 proc	/obj/item/bodypart	Initialize	code/modules/surgery/bodyparts/_bodyparts.dm:262	mapload	yes	full	proc
 proc	/obj/item/bodypart	Destroy	code/modules/surgery/bodyparts/_bodyparts.dm:296		yes	full	proc
 proc	/obj/item/bodypart	grind_results	code/modules/surgery/bodyparts/_bodyparts.dm:327		yes	full	proc
@@ -109481,9 +109481,9 @@ type	/turf/open/indestructible/necropolis/air	/turf/open/indestructible/necropol
 type	/turf/open/indestructible/boss	/turf/open/indestructible	code/game/turfs/open/_open.dm:395	base	turf_open_indestructible_boss	1	0
 type	/turf/open/indestructible/boss/air	/turf/open/indestructible/boss	code/game/turfs/open/_open.dm:403	base	turf_open_indestructible_boss_air	1	0
 type	/turf/open/indestructible/hierophant	/turf/open/indestructible	code/game/turfs/open/_open.dm:406	base	turf_open_indestructible_hierophant	1	0
-proc	/turf/open/indestructible/hierophant	set_smoothed_icon_state	code/game/turfs/open/_open.dm:420	new_junction	no	-	proc
+proc	/turf/open/indestructible/hierophant	set_smoothed_icon_state	code/game/turfs/open/_open.dm:420	new_junction	yes	full	proc
 proc	/turf/open/indestructible/hierophant	update_overlays	code/game/turfs/open/_open.dm:424		yes	full	proc
-proc	/turf/open/indestructible/hierophant	get_smooth_underlay_icon	code/game/turfs/open/_open.dm:436	underlay_appearance,asking_turf,adjacency_dir	no	-	proc
+proc	/turf/open/indestructible/hierophant	get_smooth_underlay_icon	code/game/turfs/open/_open.dm:436	underlay_appearance,asking_turf,adjacency_dir	yes	full	proc
 type	/turf/open/indestructible/hierophant/two	/turf/open/indestructible/hierophant	code/game/turfs/open/_open.dm:429	base	turf_open_indestructible_hierophant_two	1	0
 type	/turf/open/indestructible/paper	/turf/open/indestructible	code/game/turfs/open/_open.dm:440	base	turf_open_indestructible_paper	1	0
 type	/turf/open/indestructible/binary	/turf/open/indestructible	code/game/turfs/open/_open.dm:450	base	turf_open_indestructible_binary	1	0

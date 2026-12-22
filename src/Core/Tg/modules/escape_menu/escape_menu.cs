@@ -251,7 +251,10 @@ public partial class datum_escape_menu : datum
         else if (Dm.eq(action, "view_ticket"))
             this.client?.view_latest_ticket();
         else if (Dm.eq(action, "pray"))
-            Dm.NotTranslated("code/modules/escape_menu/escape_menu.dm:225", "on_message: pray, the pray keybinding");
+            {
+            var pray_verb = (datum_keybinding)GLOB.keybindings_by_name[Dm.initial(typeof(datum_keybinding_client_communication_pray), (datum_keybinding p) => p.name)];
+            Waiting.NoSleep(pray_verb.down(client));
+        }
         else if (Dm.eq(action, "see_notes"))
         {
             if (!Dm.truthy(config.Get(typeof(datum_config_entry_flag_see_own_notes))))
@@ -278,7 +281,7 @@ public partial class datum_escape_menu : datum
         else if (Dm.eq(action, "resource_changelog"))
             client?.changelog();
         else if (Dm.eq(action, "admin_notice"))
-            Dm.NotTranslated("code/modules/escape_menu/escape_menu.dm:255", "on_message: admin_notice, the admin notice verb");
+            client?.admin_notice();
         else if (Dm.eq(action, "toggle_ignore"))
         {
             object ckey = payload_list["ckey"];

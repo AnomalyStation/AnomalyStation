@@ -458,8 +458,28 @@ public partial class obj_structure_grille : obj_structure
     // tg: code/game/objects/structures/grille.dm:395
     public virtual void temporary_shatter(float? time_to_go = null, float? time_to_return = null)
     {
-        Dm.NotTranslated("code/game/objects/structures/grille.dm:395", "temporary_shatter: the dramatic shattering of an antagonist ability (M10+)");
+        time_to_go ??= 0 * SECONDS;
+        time_to_return ??= 4 * SECONDS;
+        if (Dm.truthy(dramatically_disappearing))
+            return;
+
+        //disappear in 1 second
+        dramatically_disappearing = TRUE;
+        _addtimer(Dm.@new<datum_callback>(this, nameof(moveToNullspace)), Dm.num(time_to_go), file: "code/game/objects/structures/grille.dm", line: 401); //woosh
+
+        // come back in 1 + 4 seconds
+        float back = Dm.num(time_to_go + time_to_return);
+        _addtimer(Dm.@new<datum_callback>(this, nameof(restore_integrity), atom_integrity), back, file: "code/game/objects/structures/grille.dm", line: 404); //set the health back (icon is updated on move)
+        _addtimer(Dm.@new<datum_callback>(this, nameof(forceMove), loc), back, file: "code/game/objects/structures/grille.dm", line: 405); //we back boys
+        _addtimer(Dm.@new<datum_callback>(this, nameof(end_shatter)), back, file: "code/game/objects/structures/grille.dm", line: 406); //also set the var back
     }
+
+    // VARSET_CALLBACK(src, atom_integrity, ...) and VARSET_CALLBACK(src, dramatically_disappearing, FALSE)
+    [DmCallable]
+    public virtual void restore_integrity(float integrity) => atom_integrity = integrity;
+
+    [DmCallable]
+    public virtual void end_shatter() => dramatically_disappearing = FALSE;
 
     /// Do some very specific checks to see if we *would* get shocked. Returns TRUE if it's shocked
     // tg: code/game/objects/structures/grille.dm:409

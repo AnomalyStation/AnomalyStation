@@ -111,7 +111,10 @@ public partial class obj_item_gun : obj_item
     // tg: code/modules/projectiles/gun.dm:171
     public virtual void clear_suppressor()
     {
-        Dm.NotTranslated("code/modules/projectiles/gun.dm:171", "clear_suppressor: the suppressor attachments come with the ballistic guns' suppressors (ROADMAP)");
+        if (!Dm.truthy(can_unsuppress))
+            return;
+        suppressed = SUPPRESSED_NONE;
+        update_appearance();
     }
 
     // tg: code/modules/projectiles/gun.dm:177

@@ -444,12 +444,7 @@ public partial class obj_item_bodypart : obj_item
 
         RegisterSignal(this, COMSIG_ATOM_RESTYLE, nameof(on_attempt_feature_restyle)); // gaps OG1: restyling.dm
 
-        if (texture_bodypart_overlay != null)
-        {
-            // texture_bodypart_overlay = new texture_bodypart_overlay(); add_bodypart_overlay(texture_bodypart_overlay,
-            // update = FALSE): limb textures (the appearance, M2 P3); a human's limbs have none.
-            Dm.NotTranslated("code/modules/surgery/bodyparts/_bodyparts.dm:273", "Initialize: the limb's texture overlay (appearance, M2 P3)");
-        }
+        // :272-274 makes texture_bodypart_overlay's typepath into an overlay; no tg bodypart type sets one
 
         if (Dm.truthy(IS_ORGANIC_LIMB(this)))
             blood_dna_info = Dm.list(Dm.kv("Unknown DNA", get_blood_type(typeof(datum_blood_type_human_o_plus))));

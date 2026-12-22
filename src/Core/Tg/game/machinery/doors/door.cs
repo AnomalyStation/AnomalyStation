@@ -880,7 +880,8 @@ public partial class obj_machinery_door : obj_machinery
             }
             foreach (obj_vehicle_sealed_mecha mech in Dm.each<obj_vehicle_sealed_mecha>(checked_turf)) // Your fancy metal won't save you here!
             {
-                Dm.NotTranslated("code/game/machinery/doors/door.dm:682", "crush: an unsafe door closing on a mecha (mech.take_damage(DOOR_CRUSH_DAMAGE), log_combat; mechs, M5)");
+                await mech.take_damage(DOOR_CRUSH_DAMAGE);
+                log_combat(this, mech, "crushed");
             }
         }
     }

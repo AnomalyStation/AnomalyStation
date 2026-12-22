@@ -383,11 +383,17 @@ public partial class datum_computer_file_program_messenger : datum_computer_file
 
         if (Dm.eq(action, "PDA_siliconSelectPhoto"))
         {
-            // the silicon's camera (user.aicamera.selectpicture) and the temporary image asset (:321-332): the silicons, the camera
             if (!issilicon(usr))
                 return FALSE;
-            Dm.NotTranslated("code/modules/modular_computers/file_system/programs/messenger/messenger_program.dm:324", "ui_act: PDA_siliconSelectPhoto, a silicon's camera picture (the silicons and the camera)");
-            return FALSE;
+            var user = (mob_living_silicon)usr;
+            if (user.aicamera == null)
+                return FALSE;
+            if (await user.aicamera.selectpicture(user) is not datum_picture)
+                return FALSE;
+            // tg registers the picture as the asset of this name; there is no asset transport, the name stands for the attachment
+            selected_image = Dm.text("ntos_messenger[]_temp_image.png", REF(this)); // TEMP_IMAGE_PATH
+            update_pictures_for_all();
+            return TRUE;
         }
         return null;
     }

@@ -79,9 +79,9 @@ public partial class client : datum
                     clicklimiter[ADMINSWARNED_AT] = minute;
 
                     msg += I18n.T(" Administrators have been informed.");
-                    // tg: :904-909  the aimbot notes and the admins' click-limit notice (key_name, ADMIN_LOOKUPFLW, ADMIN_KICK,
-                    // add_system_note): admin tooling, M10
-                    Dm.NotTranslated("code/modules/client/client_procs.dm:904", "client/Click: the admins' notice of a player over the per-minute click limit (ADMIN_LOOKUPFLW, ADMIN_KICK, add_system_note; admin tooling, M10+)");
+                    // tg: :900-903  the aimbot notice is for BYOND's middle click exploit (and writes a database note)
+                    log_game(Dm.text("[] Has hit the per-minute click limit of [] clicks in a given game minute", key_name(this), mcl));
+                    message_admins(Dm.text("[] [] Has hit the per-minute click limit of [] clicks in a given game minute", ADMIN_LOOKUPFLW(usr), ADMIN_KICK(usr), mcl));
                 }
                 to_chat(this, span_danger(I18n.T("[]", msg)));
                 return;

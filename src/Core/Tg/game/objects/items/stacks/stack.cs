@@ -475,10 +475,7 @@ public partial class obj_item_stack : obj_item
         foreach (datum_stack_recipe_radial recipe in Dm.each<datum_stack_recipe_radial>(recipes))
         {
             datum_radial_menu_choice option = Dm.@new<datum_radial_menu_choice>();
-            // option.image = image(icon = initial(recipe.result_type.icon), icon_state = initial(recipe.result_type.icon_state))
-            // (:368-371): GAP(types): /datum/radial_menu_choice/var/image is generated as a Type (radial.cs extract_image), so the
-            // choice cannot hold its picture; only runed metal (cult, M10+) has radial recipes.
-            Dm.NotTranslated("code/game/objects/items/stacks/stack.dm:368", "show_construction_radial: a radial recipe's choice image (/datum/radial_menu_choice/var/image is generated as a Type, GAP(types); runed metal only, M10+)");
+            option.image = Dm.image(icon: Dm.initial(recipe.result_type, (atom p) => p.icon), icon_state: Dm.initial(recipe.result_type, (atom p) => p.icon_state));
 
             if (Dm.truthy(recipe.desc))
                 option.info = recipe.desc;

@@ -1519,7 +1519,7 @@ public partial class obj_machinery : obj
     // tg: code/game/machinery/_machinery.dm:1337
     public virtual void add_as_sabotage_target()
     {
-        Dm.NotTranslated("code/game/machinery/_machinery.dm:1337", "add_as_sabotage_target: antagonist objectives (M10+)");
+        // tg's body is empty: no machine is a sabotage target
     }
 }
 

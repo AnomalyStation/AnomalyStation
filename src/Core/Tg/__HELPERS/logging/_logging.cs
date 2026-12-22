@@ -130,9 +130,7 @@ public static partial class GlobalProcs
             {
                 if (Dm.truthy(include_link))
                 {
-                    // GAP(lead): /client/proc/getStealthKey (modules/admin/stealthmode.dm) is not declared (admins, M10); a
-                    // stealthed admin needs the admin tooling.
-                    Dm.NotTranslated("code/__HELPERS/logging/_logging.dm:208", "key_name: the stealth key of a stealthed admin's link (getStealthKey; admin tooling, M10+)");
+                    Dm.append(ref dot, Dm.text("<a href='byond://?priv_msg=[]'>", GLOB.stealthminID?[C.ckey])); // getStealthKey()
                 }
                 Dm.append(ref dot, "Administrator");
             }

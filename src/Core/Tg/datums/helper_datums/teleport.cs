@@ -71,15 +71,8 @@ public static partial class GlobalProcs
         if ((pressure <= HAZARD_LOW_PRESSURE) || (pressure >= HAZARD_HIGH_PRESSURE))
             return dot;
 
-        if (Dm.truthy(extended_safety_checks))
-        {
-            if (islava(floor_turf)) //chasms aren't /floor, and so are pre-filtered
-            {
-                // var/turf/open/lava/lava_turf = floor_turf; if(!lava_turf.is_safe()) return: /turf/open/lava is not a
-                // /turf/open/floor, so isfloorturf above already returned for it (tg's own comment calls this dead code)
-                Dm.NotTranslated("code/datums/helper_datums/teleport.dm:208", "is_safe_turf: lava_turf.is_safe(), lava (the planets, after M10)");
-            }
-        }
+        // extended_safety_checks' lava_turf.is_safe() (:208-211) never runs: /turf/open/lava is not a /turf/open/floor, so
+        // isfloorturf above already returned for it
 
         // Check that we're not warping onto a table or window
         if (!Dm.truthy(dense_atoms))

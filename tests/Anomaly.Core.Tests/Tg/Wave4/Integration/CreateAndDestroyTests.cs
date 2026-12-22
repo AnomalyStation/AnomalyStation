@@ -186,6 +186,10 @@ public class CreateAndDestroyTests
                 DmList to_del = Dm.sub(spawn_at.contents, cached_contents) as DmList;
                 foreach (atom to_kill in Dm.each_cast<atom>(to_del))
                     qdel(to_kill, force: TRUE);
+                // a biome spawner scatters its mob up to a tile away
+                foreach (turf around in Dm.each<turf>(range(1, spawn_at)))
+                    foreach (mob stray in Dm.each<mob>(around.contents.Copy()))
+                        qdel(stray, force: TRUE);
 
                 foreach ((string name, DmList list) in MobLists())
                     Assert.True(length(list) == 0, "after " + type_path.Name + ", GLOB." + name + " lists " + length(list));

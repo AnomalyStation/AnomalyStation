@@ -38,7 +38,7 @@ public partial class mob_living_basic_zombie : mob_living_basic
         object dot = await base.melee_attack(target, modifiers, ignore_cooldown);
         if (!Dm.truthy(dot) || !Dm.truthy(infection_chance) || !ishuman(target) || !prob(infection_chance))
             return dot;
-        Dm.NotTranslated("code/modules/mob/living/basic/ruin_defender/zombie.dm:43", "melee_attack: try_to_zombie_infect, the zombie infection (modules/zombie)");
+        await try_to_zombie_infect(target as mob_living_carbon_human, this);
         return dot;
     }
 }

@@ -1071,8 +1071,7 @@ public partial class mob_living_carbon : mob_living
     // tg: code/modules/mob/mob.dm:728
     public override object can_eye_contact()
     {
-        Dm.NotTranslated("code/modules/mob/mob.dm:728", "can_eye_contact: /mob/living/carbon's obscured_slots (clothing) is translated in M2");
-        return null;
+        return Dm.truthy(Dm.bitand(obscured_slots, HIDEFACE)) ? FALSE : TRUE;
     }
 }
 
@@ -1202,8 +1201,26 @@ public partial class mob : atom_movable
     // tg: code/modules/mob/mob.dm:860
     public virtual async DmTask<object> check_respawn_delay(float? override_delay = null)
     {
-        Dm.NotTranslated("code/modules/mob/mob.dm:860", "check_respawn_delay: respawning is translated with the round loop (M10+)");
-        return null;
+        object config_delay = config.Get(typeof(datum_config_entry_number_respawn_delay));
+        if (!Dm.truthy(override_delay) && !Dm.truthy(config_delay))
+            return TRUE;
+
+        float death_time = Dm.world.time - persistent_client.time_of_death;
+
+        float required_delay = Dm.truthy(override_delay) ? Dm.num(override_delay) : Dm.num(config_delay);
+
+        if (death_time < required_delay)
+        {
+            if (!Dm.truthy(check_rights_for(usr.client, R_ADMIN)))
+            {
+                to_chat(usr, I18n.T("You have been dead for [].", DisplayTimeText(death_time, 1)));
+                to_chat(usr, span_warning(I18n.T("You must wait [] to respawn!", DisplayTimeText(required_delay, 1))));
+                return FALSE;
+            }
+            if (!Dm.eq(await tgui_alert(usr, I18n.T("You have been dead for [] out of required []. Do you want to use your permissions to circumvent it?", DisplayTimeText(death_time, 1), DisplayTimeText(required_delay, 1)), "Respawn", Dm.list("Yes", "No")), "Yes"))
+                return FALSE;
+        }
+        return TRUE;
     }
 
     // tg: code/modules/mob/mob.dm:886-895  GAME_VERB(/mob, reset_ui_positions_for_mob, ...), GAME_VERB_NATIVE(/mob, DisClick, ...) and

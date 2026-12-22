@@ -144,8 +144,7 @@ public partial class mob : atom_movable
 
             foreach (object A in Dm.each(persistent_client.player_actions))
             {
-                // GAP(lead): /datum/action and its Grant (datums/actions/action.dm) are not declared (actions, M2).
-                Dm.NotTranslated("code/modules/mob/login.dm:114", "Login: A.Grant(src) for the player's actions (actions, M2)");
+                await ((datum_action)A).Grant(this);
             }
 
             foreach (datum_callback CB in Dm.each_cast<datum_callback>(persistent_client.post_login_callbacks))

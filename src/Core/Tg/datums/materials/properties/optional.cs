@@ -275,9 +275,12 @@ public partial class datum_material_property_teleporting : datum_material_proper
         if (isfloorturf(@object) && !Dm.truthy(skin_contact) && !Dm.truthy(source.get_property(MATERIAL_PENETRATING)))
             return;
 
-        // var/value = source.get_property(id); do_teleport(target, get_turf(target), value, channel = TELEPORT_CHANNEL_BLUESPACE)
-        // and the stack's use(1) or the object's take_damage (:202-207): do_teleport is not translated.
-        Dm.NotTranslated("code/datums/materials/properties/optional.dm:202", "on_contact: do_teleport of whoever touches a bluespace material (teleportation, M10+)");
+        object value = source.get_property(id);
+        Waiting.NoSleep(do_teleport(as_movable, get_turf(target), value, channel: TELEPORT_CHANNEL_BLUESPACE));
+        if (isstack(@object))
+            Waiting.NoSleep((@object as obj_item_stack).use(1));
+        else if (Dm.truthy(@object.uses_integrity))
+            Waiting.NoSleep(@object.take_damage(@object.max_integrity * Dm.num(value) * 0.01f));
     }
 }
 

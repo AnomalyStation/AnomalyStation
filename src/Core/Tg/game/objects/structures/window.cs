@@ -1,5 +1,6 @@
 // Translated from tgstation (snapshot 1d99bd7f): code/game/objects/structures/window.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
+using System;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -453,7 +454,12 @@ public partial class obj_structure_window : obj_structure
     [SignalHandler]
     public virtual void on_painted(obj_structure_window source = null, mob user = null, obj_item_toy_crayon_spraycan spraycan = null, object is_dark_color = null)
     {
-        Dm.NotTranslated("code/game/objects/structures/window.dm:375", "on_painted: spray painting (M10+)");
+        if (!Dm.truthy(spraycan.actually_paints))
+            return;
+        if (Dm.truthy(is_dark_color) && Dm.truthy(fulltile)) //Opaque directional windows restrict vision even in directions they are not placed in, please don't do this
+            Waiting.NoSleep(set_opacity(255));
+        else
+            Waiting.NoSleep(set_opacity(Dm.initial(this, (obj_structure_window p) => p.opacity)));
     }
 
     // tg: code/game/objects/structures/window.dm:384
@@ -559,8 +565,50 @@ public partial class obj_structure_window : obj_structure
     // tg: code/game/objects/structures/window.dm:456
     public virtual void temporary_shatter(float? time_to_go = null, float? time_to_return = null, float? take_grill = null)
     {
-        Dm.NotTranslated("code/game/objects/structures/window.dm:456", "temporary_shatter: the dramatic shattering of an antagonist ability (M10+)");
+        time_to_go ??= 1 * SECONDS;
+        time_to_return ??= 4 * SECONDS;
+        take_grill ??= TRUE;
+        if (Dm.truthy(dramatically_disappearing))
+            return;
+
+        // do a cute breaking animation
+        float go = Dm.num(time_to_go);
+        const float time_interval = 2; //per how many steps should we do damage? (2 DECISECONDS)
+        for (int damage_step = 1; damage_step <= MathF.Floor(go / time_interval) - 1; damage_step++) //10 ds / 2 ds = 5 damage steps, minus 1 so we dont actually break it
+        {
+            // slowly drain our total health for the illusion of shattering
+            _addtimer(Dm.@new<datum_callback>(this, nameof(take_damage), MathF.Floor(Dm.num(atom_integrity) / (go / time_interval))), time_interval * damage_step, file: "code/game/objects/structures/window.dm", line: 464);
+        }
+
+        //disappear in 1 second
+        dramatically_disappearing = TRUE;
+        _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.playsound), loc, break_sound, 70, TRUE), go, file: "code/game/objects/structures/window.dm", line: 468); //SHATTER SOUND
+        _addtimer(Dm.@new<datum_callback>(this, nameof(moveToNullspace)), go, file: "code/game/objects/structures/window.dm", line: 469); //woosh
+
+        // come back in 1 + 4 seconds
+        float back = Dm.num(time_to_go + time_to_return);
+        _addtimer(Dm.@new<datum_callback>(this, nameof(restore_integrity), atom_integrity), back, file: "code/game/objects/structures/window.dm", line: 472); //set the health back (icon is updated on move)
+        _addtimer(Dm.@new<datum_callback>(this, nameof(forceMove), loc), back, file: "code/game/objects/structures/window.dm", line: 473); //we back boys
+        _addtimer(Dm.@new<datum_callback>(this, nameof(end_shatter)), back, file: "code/game/objects/structures/window.dm", line: 474); //also set the var back
+        _addtimer(Dm.@new<datum_callback>(this, nameof(update_appearance)), back, file: "code/game/objects/structures/window.dm", line: 475);
+        _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.playsound), get_turf(this), Dm.resource("sound/effects/glass/glass_reverse.ogg"), 70, TRUE), back, file: "code/game/objects/structures/window.dm", line: 476);
+
+        if (Dm.truthy(take_grill))
+        {
+            foreach (obj_structure_grille grill in Dm.each<obj_structure_grille>(loc))
+            {
+                grill.temporary_shatter(time_to_go, time_to_return);
+                break;
+            }
+        }
     }
+
+    // VARSET_CALLBACK(src, atom_integrity, ...) and VARSET_CALLBACK(src, dramatically_disappearing, FALSE)
+    [DmCallable]
+    public virtual void restore_integrity(float integrity) => atom_integrity = integrity;
+
+    [DmCallable]
+    public virtual void end_shatter() => dramatically_disappearing = FALSE;
 
     // tg: code/game/objects/structures/window.dm:482
     public override async DmTask<object> Moved(atom old_loc = null, object movement_dir = null, object forced = null, DmList old_locs = null, float? momentum_change = null)

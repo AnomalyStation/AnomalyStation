@@ -202,7 +202,23 @@ public partial class obj_machinery_door_window : obj_machinery_door
         if (!ismob(AM))
         {
             if (ismecha(AM))
-                Dm.NotTranslated("code/game/machinery/doors/windowdoor.dm:158", "Bumped: a mech's occupants opening the windoor (mechs, M10+)");
+            {
+                var mecha = (obj_vehicle_sealed_mecha)AM;
+                foreach (mob_living occupant in Dm.each<mob_living>(mecha.occupants?.Copy()))
+                {
+                    if (Dm.truthy(elevator_mode) && Dm.eq(elevator_status, LIFT_PLATFORM_UNLOCKED))
+                    {
+                        await open();
+                        return null;
+                    }
+                    if (Dm.truthy(await allowed__proc(occupant)))
+                    {
+                        await open_and_close();
+                        return null;
+                    }
+                }
+                await run_animation(DOOR_DENY_ANIMATION);
+            }
             return null;
         }
         if (!Dm.truthy(SSticker))
@@ -602,10 +618,10 @@ public partial class obj_machinery_door_window : obj_machinery_door
     public override async DmTask try_to_crowbar(obj_item I = null, mob user = null, float? forced = null)
     {
         forced ??= FALSE;
-        if (istype(I, typeof(obj_item_crowbar_power)))
+        if (I is obj_item_crowbar_power power_tool && Dm.truthy(power_tool.limit_jaws_access) && Dm.truthy(forced))
         {
-            // power_tool.limit_jaws_access: the jaws of life (after the core version)
-            Dm.NotTranslated("code/game/machinery/doors/windowdoor.dm:470", "try_to_crowbar: the jaws of life's access limit (after the core version)");
+            playsound(loc, "sound/machines/buzz/buzz-sigh.ogg", 50, FALSE);
+            user.balloon_alert(user, I18n.T("cannot pry open!"));
             return;
         }
 

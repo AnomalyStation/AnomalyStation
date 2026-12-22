@@ -450,8 +450,10 @@ public partial class atom : datum
     // tg: code/game/atom/_atom.dm:342
     public virtual object onAwayMission()
     {
-        Dm.NotTranslated("code/game/atom/_atom.dm:342", "onAwayMission: z-level traits are translated in a later milestone");
-        return null;
+        turf current_turf = get_turf(this);
+        if (current_turf == null)
+            return FALSE;
+        return Dm.truthy(is_away_level(current_turf.z)) ? TRUE : FALSE;
     }
 
     /**
