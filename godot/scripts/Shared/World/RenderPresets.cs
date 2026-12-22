@@ -28,12 +28,12 @@ public sealed record RenderPreset
     /// <summary>The sun's shadow, 0 off to 4 ultra (<see cref="SunShadowPlan"/>).</summary>
     public int SunShadow { get; init; } = 2;
 
-    /// <summary>Which shadows hold the machines and the furniture (D288): 0 none (the walls alone), 1 the nearest lamps', 2 those and the sun's.
-    /// Every shadow pass draws whole chunks of them, so they are the dearest shadows.</summary>
+    /// <summary>Which shadows hold the machines and the furniture (D288): 0 none (the walls alone), 1 every shadowed lamp's, 2 those and the sun's.
+    /// Every shadow pass draws whole chunks of them, so they are the dearest shadows to draw; a lamp's is kept once drawn.</summary>
     public int ObjectShadows { get; init; } = 1;
 
-    /// <summary>How many of the shadowed lamps nearest the camera hold the things and the characters in their shadows (the others' hold the walls
-    /// alone; the owner, 2026-10-29: on max the crates ten metres off had none).</summary>
+    /// <summary>How many of the shadowed lamps nearest the camera hold the characters in their shadows: a character that moves has each of
+    /// them draw its shadow again. The things stand still and are in every shadowed lamp's shadow (<see cref="ObjectShadows"/>).</summary>
     public int ObjectShadowLamps { get; init; } = 4;
 
     /// <summary>The characters' pictures cast shadows too (each moving one makes the lamps near it redraw their shadows every frame).</summary>
@@ -138,9 +138,9 @@ public sealed record GraphicsSetting(string Id, string Title, (string Label, int
             p => p.ShadowFilter, (p, v) => p with { ShadowFilter = v }),
         new("cube_shadows", "Lamp shadows", new[] { ("fast (dual paraboloid)", 0), ("accurate (cube)", 1) },
             p => p.CubeShadows ? 1 : 0, (p, v) => p with { CubeShadows = v != 0 }),
-        new("object_shadows", "Object shadows", new[] { ("off", 0), ("nearest lamps", 1), ("lamps and sun", 2) },
+        new("object_shadows", "Object shadows", new[] { ("off", 0), ("lamps", 1), ("lamps and sun", 2) },
             p => p.ObjectShadows, (p, v) => p with { ObjectShadows = v }),
-        new("object_shadow_lamps", "Lamps with object shadows", new[] { 2, 4, 8, 16, 32 }.Select(n => (n.ToString(System.Globalization.CultureInfo.InvariantCulture), n)).ToArray(),
+        new("object_shadow_lamps", "Lamps with character shadows", new[] { 2, 4, 8, 16, 32 }.Select(n => (n.ToString(System.Globalization.CultureInfo.InvariantCulture), n)).ToArray(),
             p => p.ObjectShadowLamps, (p, v) => p with { ObjectShadowLamps = v }),
         new("character_shadows", "Character shadows", OffOn, p => p.CharacterShadows ? 1 : 0, (p, v) => p with { CharacterShadows = v != 0 }),
         new("sun_shadow", "Sun shadows", new[] { ("off", 0), ("low", 1), ("medium", 2), ("high", 3), ("ultra", 4) },

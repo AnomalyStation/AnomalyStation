@@ -165,7 +165,7 @@ public partial class LightLayer : Node3D
 
     private int _budget = 4;
     private int _objectShadows = 1; // RenderPreset.ObjectShadows
-    private int _objectShadowLamps = 4; // RenderPreset.ObjectShadowLamps: the shadowed lamps nearest the camera whose shadows hold the things and the characters
+    private int _objectShadowLamps = 4; // RenderPreset.ObjectShadowLamps: the shadowed lamps nearest the camera whose shadows hold the characters
     private readonly List<(float Distance, long Id)> _thingOrder = new();
     private readonly Plane[] _frustum = new Plane[6]; // the camera's at the last selection (world space, normals out)
     private Vector3 _selectedLook;
@@ -1249,7 +1249,7 @@ public partial class LightLayer : Node3D
             if (shadowed && !small)
                 _thingOrder.Add((priority >= OutOfView ? distance + OutOfViewKey : distance, id));
             else
-                HoldThings(lamp, false);
+                HoldThings(lamp, false, false);
             if (_instant.Contains(id))
             {
                 // switched on: at once, as tg's light, and its shadow with it (FadeLamps passes a lamp already at its targets)
@@ -1259,11 +1259,11 @@ public partial class LightLayer : Node3D
             }
         }
 
-        // every shadow pass draws whole chunks of things, so only the shadows of the shadowed lamps nearest the camera hold them and the
-        // characters, whatever their priority (the own body's shadow is among them); the rest shade the walls
+        // every shadowed lamp that is not small holds the things; the shadowed lamps nearest the camera hold the characters too, whatever their
+        // priority (the own body's shadow is among them)
         _thingOrder.Sort();
         for (int i = 0; i < _thingOrder.Count; i++)
-            HoldThings(_lamps[_thingOrder[i].Id], i < _objectShadowLamps);
+            HoldThings(_lamps[_thingOrder[i].Id], true, i < _objectShadowLamps);
         _effectShadows = effects;
         SelectViewLamps();
         _instant.Clear();
@@ -1362,9 +1362,17 @@ public partial class LightLayer : Node3D
 
     private static int _shadowsOn, _castersChanged;
 
-    private void HoldThings(Lamp lamp, bool things)
+    // What a lamp's shadow holds besides the walls and the doors. The things (the machines and the furniture) stand still, so every shadowed
+    // lamp that is not small keeps them in its shadow: held only by the lamps nearest the camera, a lamp's shadows of them came and went at
+    // the player's feet with every few steps. The characters move, and each move draws the shadow again of every lamp holding them, so only
+    // the nearest lamps do.
+    private void HoldThings(Lamp lamp, bool things, bool characters)
     {
-        uint casters = (!things ? ~(ThingLayer | CharacterLayer | OwnBodyLayer) : _objectShadows > 0 ? uint.MaxValue : ~ThingLayer) & ~(BeamBlockLayer | MapViewLayer);
+        uint casters = ~(BeamBlockLayer | MapViewLayer);
+        if (!things || _objectShadows <= 0)
+            casters &= ~ThingLayer;
+        if (!characters)
+            casters &= ~(CharacterLayer | OwnBodyLayer);
         if (lamp.Light.ShadowCasterMask != casters)
         {
             lamp.Light.ShadowCasterMask = casters;
@@ -1373,7 +1381,7 @@ public partial class LightLayer : Node3D
         // the characters' shadow copies and the own body's shadow-only picture (first person) move with every step, and Godot draws again the
         // shadow of every lamp they are paired with, whatever the caster mask: they are paired only with the lamps that cast them (they are
         // never drawn lit, so no light misses them)
-        uint cull = (things ? uint.MaxValue : ~(OwnBodyLayer | CharacterLayer)) & ~MapViewLayer;
+        uint cull = (characters ? uint.MaxValue : ~(OwnBodyLayer | CharacterLayer)) & ~MapViewLayer;
         if (lamp.Light.LightCullMask != cull)
         {
             // Godot 4.7 keeps a light's pairs across a change of its cull mask and then cannot unpair the ones the new mask leaves out (they

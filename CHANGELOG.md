@@ -56,6 +56,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Holding a tool that builds ceilings, you can click a lamp hanging in the upper half of a tall room again.
 - A lamp behind a shut door or opaque plastic flaps no longer shines through them as you come near.
 - Lamp shadows are no longer drawn again every frame on medium and higher graphics: a clearly higher frame rate near many lamps.
+- Furniture shadows no longer appear and vanish at your feet as you walk: every lamp with a shadow keeps them.
 - The AI's view turns round its eye instead of sliding sideways as you look around.
 - The game no longer keeps the previous round's world in memory after a round change, which made memory grow each round.
 - A player whose router changes their connection's port mid-game is no longer dropped from the server.

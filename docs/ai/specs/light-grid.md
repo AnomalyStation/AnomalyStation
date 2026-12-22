@@ -309,8 +309,11 @@ the share so mesons and night vision see as far as before. At a share of 0 the t
   0.35 s (their shadows by `shadow_opacity`), and Godot's distance fade takes them out over the last 6 m of the distance.
 - **Shadows of things.** The 3D models and pieces (`StaticProps`' MultiMeshes, render layer `LightLayer.ThingLayer`) cast
   shadows; the flat pictures (props, items) do not. A shadow pass draws whole chunks of them (a chunk is one MultiMesh), so they
-  are the dearest shadows: only the shadows of the preset's lamps with object shadows hold them (`RenderPreset.ObjectShadowLamps`,
-  by `ShadowCasterMask`; the other lamps' shadows hold the walls alone), and the sun's only with the preset's object shadows at
+  are the dearest shadows to draw, but they stand still and a shadow is kept once drawn, so every shadowed lamp that is not small
+  holds them (`LightLayer.HoldThings`, by `ShadowCasterMask`). Until 2026-12-22 only the lamps nearest the camera did
+  (`RenderPreset.ObjectShadowLamps`): walking changed which lamps those were every few steps, and a lamp's shadows of the furniture
+  came and went at the player's feet, a room lit by one lamp going light and dark with a single step (`performance.md` section 7).
+  That count is now the lamps whose shadows hold the characters, which move. The sun's shadow holds the things only with the preset's object shadows at
   "lamps and sun". An airlock or a blast door that is not glass (`PieceParts.BlocksLight`: tg's door is opaque shut, its glass
   ones, firelocks and windoors are not) is drawn in the walls' layer instead (`PropInstance.Wall`, its own MultiMesh per chunk), so
   every shadowed lamp's shadow holds it: on the things' layer a lamp beyond the nearest lit the room behind a shut door. And a shut
@@ -375,8 +378,8 @@ the share so mesons and night vision see as far as before. At a share of 0 the t
   | Shadow atlas (px) | 2048 | 4096 | 8192 | 8192 |
   | Shadow softness | hard | low | medium | high |
   | Lamp shadows | dual paraboloid | cube | cube | cube |
-  | Object shadows | off | nearest lamps | nearest lamps | lamps and sun |
-  | Lamps with object shadows | 4 | 4 | 8 | 16 |
+  | Object shadows | off | lamps | lamps | lamps and sun |
+  | Lamps with character shadows | 4 | 4 | 8 | 16 |
   | Character shadows | off | on | on | on |
   | Sun shadow (atlas, splits, metres) | 2048, 2, 40 | 4096, 2, 60 | 4096, 4, 100 | 8192, 4, 150 |
   | Ambient occlusion | off | off | medium | high |
