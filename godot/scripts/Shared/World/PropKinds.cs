@@ -350,12 +350,12 @@ public static class PropKinds
 
     /// <summary>
     /// Whether a thing of this type that shares a tile with a table stands on the table top: the items and the small machines tg's maps put
-    /// on tables (a microwave, a coffee maker), and the few small structures (a desk bell, a microscope, a serving dish, the newsfeed TV). The other
-    /// structures stay on the floor (a sign is a mount, a chair never shares a table's tile).
+    /// on tables (a microwave, a coffee maker), and the few small structures (a desk bell, a microscope, a serving dish, the newsfeed TV, a linen bin,
+    /// which tg's maps put on tables). The other structures stay on the floor (a sign is a mount, a chair never shares a table's tile).
     /// </summary>
     public static bool StandsOnTable(string path)
         => Is(path, "/obj/item") || Is(path, "/obj/machinery") || Is(path, "/obj/structure/desk_bell") || Is(path, "/obj/structure/microscope")
-            || Is(path, "/obj/structure/reagent_dispensers/servingdish") || Is(path, "/obj/structure/showcase/machinery/tv");
+            || Is(path, "/obj/structure/reagent_dispensers/servingdish") || Is(path, "/obj/structure/showcase/machinery/tv") || Is(path, "/obj/structure/bedsheetbin");
 
     /// <summary>
     /// Wall furniture that stands out of the wall face instead of lying flat on it (<see cref="Placed.Fin"/>): tg's security cameras, whose top-down
