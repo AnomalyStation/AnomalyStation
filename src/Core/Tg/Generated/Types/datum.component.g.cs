@@ -605,9 +605,9 @@ public partial class datum_component_butchering
 [DmPath("/datum/component/butchering/recycler")]
 public partial class datum_component_butchering_recycler { }
 
-// tg: code/datums/components/butchering.dm:527
-[DmPath("/datum/component/butchering/mecha"), DmGeneratedOnly, DmInert]
-public partial class datum_component_butchering_mecha : datum_component_butchering { }
+// tg: code/datums/components/butchering.dm:527 (the var block of a hand-written class)
+[DmPath("/datum/component/butchering/mecha")]
+public partial class datum_component_butchering_mecha { }
 
 // tg: code/datums/components/butchering.dm:558 (the var block of a hand-written class)
 [DmPath("/datum/component/butchering/wearable")]

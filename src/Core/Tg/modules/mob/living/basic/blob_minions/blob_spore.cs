@@ -113,3 +113,18 @@ public partial class mob_living_basic_blob_minion_spore_independent : mob_living
         Dm.output_to(this, Dm.sound(Dm.resource("sound/music/antag/blobalert.ogg"), volume: 50)); // SEND_SOUND
     }
 }
+
+/// Weakened spore spawned by distributed neurons, can't zombify people and makes a teeny explosion
+// tg: code/modules/mob/living/basic/blob_minions/blob_spore.dm:106
+public partial class mob_living_basic_blob_minion_spore_minion_weak : mob_living_basic_blob_minion_spore_minion
+{
+    // tg: code/modules/mob/living/basic/blob_minions/blob_spore.dm:115
+    public override async DmTask zombify(mob_living_carbon_human target)
+    {
+    }
+
+    // tg: code/modules/mob/living/basic/blob_minions/blob_spore.dm:118
+    public override void on_strain_updated(mob_eye_blob overmind = null, datum_blobstrain new_strain = null)
+    {
+    }
+}

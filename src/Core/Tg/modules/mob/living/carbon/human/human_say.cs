@@ -111,3 +111,21 @@ public sealed partial class TgState
     internal regex mob_living_carbon_human__say__tongueless_lower = Dm.regex("[gdntke]+", "g");
     internal regex mob_living_carbon_human__say__tongueless_upper = Dm.regex("[GDNTKE]+", "g");
 }
+
+// tg: code/modules/mob/living/carbon/human/human_say.dm:49
+public partial class mob_living_carbon_human : mob_living_carbon
+{
+    // tg: code/modules/mob/living/carbon/human/human_say.dm:49
+    public override object binarycheck()
+    {
+        if (IS_UNCONSCIOUS_OR_CRIT(this))
+            return FALSE;
+        if (Dm.truthy(Dm.bitand((get_area(this) as area)?.area_flags, BINARY_JAMMING)))
+            return FALSE;
+        if (get_organ_slot(ORGAN_SLOT_BRAIN) is obj_item_organ_brain_cybernetic_ai)
+            return TRUE;
+        if (ears is not obj_item_radio_headset dongle)
+            return FALSE;
+        return Dm.bitand(dongle.special_channels, RADIO_SPECIAL_BINARY);
+    }
+}

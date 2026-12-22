@@ -160,7 +160,7 @@ public class WizardRandomLoadoutTests
     {
         var room = TgToyRoom.Create(seed: 23);
         using var scope = room.World.Enter();
-        var wizard = new mob_living_carbon_human { mind = new datum_mind() };
+        var wizard = new mob_living_carbon_human { mind = new datum_mind(), dna = Dm.@new<datum_dna>() }; // the book takes fingerprints
         var entry = new datum_spellbook_entry_blink();
         var book = new obj_item_spellbook { owner = wizard.mind, entries = Dm.list(entry), uses = 9 };
         World.Current.usr = wizard;

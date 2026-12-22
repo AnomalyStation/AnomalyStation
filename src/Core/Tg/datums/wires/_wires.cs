@@ -359,6 +359,7 @@ public partial class datum_wires
             ui = Dm.@new<datum_tgui>(user, this, "Wires", Dm.str(holder.name) + " Wires");
             await ui.open();
         }
+        await try_study_photo(user);
         return null;
     }
 
@@ -366,18 +367,63 @@ public partial class datum_wires
 
     // tg: code/datums/wires/_wires.dm:276  (the admin ghost with the AI interaction sees every wire's purpose)
     public virtual bool can_reveal_wires(mob user) => isAdminGhostAI(user) || Dm.truthy(user?.is_holding_item_of_type(typeof(obj_item_multitool_abductor)))
-        || !Dm.truthy(randomize) && Dm.truthy(user?.is_holding_item_of_type(typeof(obj_item_blueprints)));
+        || !Dm.truthy(randomize) && (Dm.truthy(user?.is_holding_item_of_type(typeof(obj_item_blueprints))) || holds_studied_photo(user));
+
+    // tg: code/datums/wires/_wires.dm:289  a photo of the blueprints works as well, once studied
+    private bool holds_studied_photo(mob user)
+    {
+        if (user?.mind == null || studied_photos == null)
+            return false;
+        foreach (obj_item_photo photo in Dm.each<obj_item_photo>(user.held_items))
+        {
+            if (Dm.truthy(photo.picture?.has_blueprints) && Dm.eq(LAZYACCESS(studied_photos, REF(user.mind)), REF(photo)))
+                return true;
+        }
+        return false;
+    }
+
+    // tg: code/datums/wires/_wires.dm:307  #define STUDY_INTERACTION_KEY
+    private const string STUDY_INTERACTION_KEY = "studying_photo";
+
+    // tg: code/datums/wires/_wires.dm:312
+    public virtual async DmTask try_study_photo(mob user = null)
+    {
+        if (Dm.truthy(randomize))
+            return;
+        if (user.mind == null)
+            return;
+        if (Dm.truthy(DOING_INTERACTION(user, STUDY_INTERACTION_KEY)))
+            return;
+        if (Dm.truthy(LAZYACCESS(studied_photos, REF(user.mind))))
+            return;
+        foreach (obj_item_photo photo in Dm.each<obj_item_photo>(user.held_items))
+        {
+            if (!Dm.truthy(photo.picture?.has_blueprints))
+                continue;
+
+            float study_length = 1 * SECONDS * Dm.floor(Dm.num(min(photo.picture.psize_x, photo.picture.psize_y)) / 32);
+            if (study_length >= 4 * SECONDS)
+                to_chat(user, span_notice(I18n.T("<i>You squint []... Hey, there's blueprints in the frame! Really wish the photo was zoomed in, though. It's rather difficult to make out the wires.</i>", photo)));
+            else
+                to_chat(user, span_notice(I18n.T("<i>You glance at [], looking for wires in the pictured blueprints.</i>", photo)));
+
+            if (Dm.truthy(await do_after(user, study_length, holder, interaction_key: STUDY_INTERACTION_KEY, cog_icon: null)))
+                LAZYSET(ref studied_photos, REF(user.mind), REF(photo));
+            return;
+        }
+    }
 
     public virtual bool always_reveal_wire(object color) => false;
 
     public override async DmTask<object> ui_data(mob user = null)
     {
         DmList payload = Dm.list();
+        bool colorblind = HAS_TRAIT(user, TRAIT_COLORBLIND);
         foreach (object color in Dm.each(colors))
-            Dm.append(payload, Dm.list(Dm.list(Dm.kv("color", color), Dm.kv("shownColor", color),
+            Dm.append(payload, Dm.list(Dm.list(Dm.kv("color", color), Dm.kv("shownColor", colorblind ? default_possible_colors[color] : color),
                 Dm.kv("wire", (can_reveal_wires(user) || always_reveal_wire(color)) && !Dm.truthy(is_dud(get_wire(color))) ? get_wire(color) : null),
                 Dm.kv("cut", is_color_cut(color)), Dm.kv("attached", is_attached(color)))));
-        return Dm.list(Dm.kv("wires", payload), Dm.kv("status", get_status()), Dm.kv("proper_name", proper_name));
+        return Dm.list(Dm.kv("wires", payload), Dm.kv("status", get_status()), Dm.kv("proper_name", Dm.eq(proper_name, "Unknown") ? null : proper_name));
     }
 
     // tg: code/datums/wires/_wires.dm:376

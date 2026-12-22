@@ -276,25 +276,6 @@ public class HudBindingsAndOutfitTests
         r.AssertNoRuntimes();
     }
 
-    [Fact]
-    public void AnItemWhoseOwnEquippedIsNotTranslatedIsRefusedAndStaysWhereItLies()
-    {
-        var r = new T2Room(4409);
-        mob_living_carbon_human bob = r.Join(8, 8, "Bob", name: "bob");
-        RecordingSinks sinks = RecordingSinks.Install(r.World);
-        obj_item curio = r.In(() => Dm.@new<obj_item_storage_belt_unfathomable_curio>(locate(9, 8, 1)));
-        r.In(() =>
-        {
-            Assert.True(InertSeam.HasUndeclaredOverride(curio, "equipped")); // unfathomable_curio.dm:27; every item's own pickup is translated
-            Assert.False(Dm.truthy(Waiting.NoSleep(bob.put_in_hands(curio))));
-            Waiting.NoSleep(curio.attack_hand(bob));
-            Assert.Null(bob.get_active_held_item());
-            Assert.Same(locate(9, 8, 1), curio.loc);
-        });
-        Assert.Contains(sinks.Lines, l => l.Contains("balloon") && l.EndsWith("not ported yet", StringComparison.Ordinal));
-        r.AssertNoRuntimes();
-    }
-
     /// <summary>The message sink's chat html (tg's to_chat payload), for the examine box.</summary>
     private sealed class ChatHtml : IMessageSink
     {

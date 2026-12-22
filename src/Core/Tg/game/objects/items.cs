@@ -2915,3 +2915,28 @@ public partial class obj_item : obj
         return 0;
     }
 }
+
+// tg: code/game/objects/items.dm:484 (fingerprints of a window's use, leaving a storage, a painted item in its slot)
+public partial class obj_item : obj
+{
+    // tg: code/game/objects/items.dm:484
+    public override async DmTask<object> ui_act(object action = null, DmList @params = null, datum_tgui ui = null, datum_ui_state state = null)
+    {
+        add_fingerprint(usr);
+        return await base.ui_act(action, @params, ui, state);
+    }
+
+    // tg: code/game/objects/items.dm:859
+    public override void on_exit_storage(datum_storage master_storage = null)
+    {
+        base.on_exit_storage(master_storage);
+        do_drop_animation(master_storage.parent as atom);
+    }
+
+    // tg: code/game/objects/items.dm:1846
+    public override async DmTask update_atom_colour()
+    {
+        await base.update_atom_colour();
+        update_slot_icon();
+    }
+}

@@ -9,6 +9,13 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Security bots and security glasses judge people by weapons, clothing and arrest warrants; losing both hands or legs disables you; walking makes you hungry.
+- Showers and soap wash the clothes you wear; a severed head keeps its hair, eyes and face; a washed brain comes out smooth.
+- Jet boots can fly: toggle the flight jets to hover, with tg's flame and sound; a stun shuts them off.
+- Status effects that did nothing now work: decloning, slimed, strandling, cloudstruck, the bounty mark, stop-drop-and-roll and the lightning orb.
+- Wands of pax, baldness, pranks and tentacles work on yourself; mechs' drills butcher; the null rod turns away magic as in tg.
+- New recipes: the strobe shield, flashlight eyes, desk lamps, the morbid surgical toolset and the modified jaws of recovery.
+- Studying a photo of a machine's blueprints shows its wires; colour-blind people see the wires in their own colours.
 - Shift+T opens a wheel of chat channels: pick one to start typing on it.
 - Click a speaker's name in the chat to put @Name in your line: everyone sees that player's name marked, and that player the whole line.
 - The clown car: a clown traitor can buy it, drive it, kidnap rammed crew into its trunk and fire them from its cannon; hull weakpoints now hide in the station's floors.

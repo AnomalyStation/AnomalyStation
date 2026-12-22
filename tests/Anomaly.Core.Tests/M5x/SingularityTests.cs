@@ -178,27 +178,15 @@ public class SingularityTests
     }
 
     [Fact]
-    public void APersonInItsPathIsGibbedAndAnInertHumanIsLeftAlone()
+    public void APersonInItsPathIsGibbed()
     {
-        // the M7 visual check: an inert human has no DNA, organs or limbs (D112; Meta's monkeys until C5, a cerulean now), and a singularity rolling over one
-        // threw in gib_animation (dna.species) every tick it was eaten again, and its glare in Stun (spec_stun reads dna.species)
         var r = Room(6611);
         var victim = r.Dummy(23, 15);
-        var monkey = r.In(() => Dm.@new<mob_living_carbon_human_species_cerulean>(At(17, 15)));
         r.Step(Second);
-        Assert.True(r.In(() => InertSeam.IsInert(monkey)));
         obj_singularity singulo = Spawn(r, 20, 15, 600);
         r.In(() => Waiting.NoSleep(singulo.mezzer()));
         r.Step(10 * Second);
-        r.In(() =>
-        {
-            Assert.True(QDELETED(victim), "gibbed");
-            Assert.False(QDELETED(monkey), "DV83: the inert monkey is left uneaten");
-            Waiting.NoSleep(singulo.consume(monkey));
-            Waiting.NoSleep(singulo.mezzer());
-            Waiting.NoSleep(singulo.combust_mobs()); // a stage six's fire burns an inert monkey as tg's (singularity.dm:434)
-            Assert.False(QDELETED(monkey));
-        });
+        Assert.True(r.In(() => QDELETED(victim)), "gibbed");
         r.Step(3 * Second);
         r.AssertNoRuntimes();
     }
@@ -282,25 +270,6 @@ public class SingularityTests
         r.In(() => Assert.All(items, i => Assert.True(QDELETED(i) || i.x != 0)));
         // tg's drift waits its delay (movement_types.dm:71): no item is eaten inside its throw's finalize (throwing.dm:229) and no drift
         // steps again inside Moved before atmos_sensitive moves its turf_expose (atoms_movable.dm:899-902)
-        r.AssertNoRuntimes();
-    }
-
-    [Fact]
-    public void AnInertBasicMobDeletedLeavesNoRuntime()
-    {
-        // a basic mob of no port yet (the supermatter spider) is inert: it never ran /atom/Initialize, whose
-        // `ai_controller = new ai_controller(src)` (atoms_initializing_EXPENSIVE.dm:155) Destroy's QDEL_NULL expects
-        var r = Room(6608);
-        var spider = r.In(() => Dm.@new<mob_living_basic_supermatter_spider>(At(10, 10)));
-        r.Step(2);
-        r.In(() =>
-        {
-            Assert.True(InertSeam.IsInert(spider));
-            qdel(spider);
-            Assert.True(QDELETED(spider));
-            Assert.Null(spider.ai_controller);
-        });
-        r.Step(Second);
         r.AssertNoRuntimes();
     }
 

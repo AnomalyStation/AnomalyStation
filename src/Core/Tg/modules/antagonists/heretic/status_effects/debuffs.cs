@@ -468,3 +468,40 @@ public partial class datum_status_effect_moon_parade : datum_status_effect
         return COMSIG_MOB_CLIENT_BLOCK_PRE_LIVING_MOVE;
     }
 }
+
+/// The rust wave's cloud over the eyes
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:51
+public partial class datum_status_effect_cloudstruck : datum_status_effect
+{
+    // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:61
+    [DmParams("new_owner", "duration")]
+    public override async DmTask<object> on_creation(mob_living new_owner = null, params object[] __extra)
+    {
+        object duration = Dm.arg(__extra, 0) ?? 10 * SECONDS;
+        this.duration = Dm.num_or_null(duration);
+        if (TgState.Current.datum_status_effect_cloudstruck__mob_overlay == null)
+            TgState.Current.datum_status_effect_cloudstruck__mob_overlay = mutable_appearance(Dm.resource("icons/effects/eldritch.dmi"), "cloud_swirl", ABOVE_MOB_LAYER) as mutable_appearance;
+        return await base.on_creation(new_owner, Dm.forward(__extra, duration));
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:67
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        owner.add_overlay(TgState.Current.datum_status_effect_cloudstruck__mob_overlay);
+        await owner.become_blind(id);
+        return TRUE;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:72
+    public override async DmTask<object> on_remove()
+    {
+        owner.cure_blind(id);
+        owner.cut_overlay(TgState.Current.datum_status_effect_cloudstruck__mob_overlay);
+        return null;
+    }
+}
+
+public sealed partial class TgState
+{
+    internal mutable_appearance datum_status_effect_cloudstruck__mob_overlay;
+}

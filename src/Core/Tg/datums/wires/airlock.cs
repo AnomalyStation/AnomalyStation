@@ -271,3 +271,10 @@ public partial class datum_wires_airlock
             Dm.truthy(door.safe) ? "The check wiring light is off." : "The check wiring light is on.");
     }
 }
+
+// tg: code/datums/wires/airlock.dm:227
+public partial class datum_wires_airlock : datum_wires
+{
+    // tg: code/datums/wires/airlock.dm:227
+    public override bool can_reveal_wires(mob user) => HAS_TRAIT(user, TRAIT_KNOW_ENGI_WIRES) || base.can_reveal_wires(user);
+}

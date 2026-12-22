@@ -9,9 +9,6 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: slip, set_usable_hands and the movement-type handlers translated; the carbon's Move (hunger) comes with its
-// mechanics. set_usable_legs is not overridden: the base's update_usable_leg_status (living.cs) sets the same traits.
-
 // tg: code/modules/mob/living/carbon/carbon_movement.dm:1
 public partial class mob_living_carbon : mob_living
 {
@@ -25,29 +22,6 @@ public partial class mob_living_carbon : mob_living
             log_combat(this, (slipped_on as atom) ?? get_turf(this) as atom, "slipped on the", null, (Dm.truthy(Dm.bitand(lube_flags, SLIDE)) ? "(SLIDING)" : null));
 
         return await base.slip(knockdown_amount, slipped_on, lube_flags, paralyze, daze, force_drop);
-    }
-
-    // Without a usable hand the mob is handsblocked (held items drop, the pull ends); a hand back lifts it. Without hands and
-    // legs, not flying, the mob is immobilized too (the legs' trait, set in the base).
-    // tg: code/modules/mob/living/carbon/carbon_movement.dm:34
-    public override object set_usable_hands(object new_value = null)
-    {
-        object dot = base.set_usable_hands(new_value);
-        if (dot == null)
-            return dot;
-        if (Dm.num(dot) == 0) // From having no usable hands to having some.
-        {
-            REMOVE_TRAIT(this, TRAIT_HANDS_BLOCKED, LACKING_MANIPULATION_APPENDAGES_TRAIT);
-            if (usable_hands != 0)
-                REMOVE_TRAIT(this, TRAIT_IMMOBILIZED, LACKING_LOCOMOTION_APPENDAGES_TRAIT);
-        }
-        else if (usable_hands == 0 && default_num_hands > 0) // From having usable hands to no longer having them.
-        {
-            ADD_TRAIT(this, TRAIT_HANDS_BLOCKED, LACKING_MANIPULATION_APPENDAGES_TRAIT);
-            if (!Dm.truthy(usable_legs) && !Dm.truthy(Dm.bitand(movement_type, Dm.bitor(FLYING, FLOATING))))
-                ADD_TRAIT(this, TRAIT_IMMOBILIZED, LACKING_LOCOMOTION_APPENDAGES_TRAIT);
-        }
-        return dot;
     }
 
     // Floating or flying lifts the legless floor lock and slowdown (a legless Cerulean stands and swims in zero-g).
@@ -90,5 +64,68 @@ public partial class mob_living_carbon : mob_living
             else
                 remove_movespeed_modifier(typeof(datum_movespeed_modifier_limbless));
         }
+    }
+}
+
+// tg: code/modules/mob/living/carbon/carbon_movement.dm:9
+public partial class mob_living_carbon : mob_living
+{
+    // tg: code/modules/mob/living/carbon/carbon_movement.dm:9
+    public override async DmTask<object> Move(atom newloc = null, object direction = null, float? glide_size_override = null, float? update_dir = null)
+    {
+        object dot = await base.Move(newloc, direction, glide_size_override, update_dir);
+        if (!Dm.truthy(dot) || Dm.truthy(Dm.bitand(movement_type, FLOATING))) //floating is easy
+            return dot;
+        if (nutrition <= 0 || stat == DEAD)
+            return dot;
+        float hunger_loss = HUNGER_FACTOR / 10f;
+        if (Dm.eq(move_intent, MOVE_INTENT_RUN))
+            hunger_loss *= 2;
+        await adjust_nutrition(-1 * hunger_loss);
+        return dot;
+    }
+
+    // tg: code/modules/mob/living/carbon/carbon_movement.dm:20
+    public override async DmTask<object> set_usable_legs(object new_value = null)
+    {
+        object dot = await base.set_usable_legs(new_value);
+        if (dot == null)
+            return dot;
+        if (Dm.eq(dot, 0))
+        {
+            if (usable_legs != 0) //From having no usable legs to having some.
+            {
+                REMOVE_TRAIT(this, TRAIT_FLOORED, LACKING_LOCOMOTION_APPENDAGES_TRAIT);
+                REMOVE_TRAIT(this, TRAIT_IMMOBILIZED, LACKING_LOCOMOTION_APPENDAGES_TRAIT);
+            }
+        }
+        else if (usable_legs == 0 && !Dm.truthy(Dm.bitand(movement_type, Dm.bitor(FLYING, FLOATING)))) //From having usable legs to no longer having them.
+        {
+            ADD_TRAIT(this, TRAIT_FLOORED, LACKING_LOCOMOTION_APPENDAGES_TRAIT);
+            if (!Dm.truthy(usable_hands))
+                ADD_TRAIT(this, TRAIT_IMMOBILIZED, LACKING_LOCOMOTION_APPENDAGES_TRAIT);
+        }
+        return dot;
+    }
+
+    // tg: code/modules/mob/living/carbon/carbon_movement.dm:34
+    public override object set_usable_hands(object new_value = null)
+    {
+        object dot = base.set_usable_hands(new_value);
+        if (dot == null)
+            return dot;
+        if (Dm.eq(dot, 0))
+        {
+            REMOVE_TRAIT(this, TRAIT_HANDS_BLOCKED, LACKING_MANIPULATION_APPENDAGES_TRAIT);
+            if (usable_hands != 0) //From having no usable hands to having some.
+                REMOVE_TRAIT(this, TRAIT_IMMOBILIZED, LACKING_LOCOMOTION_APPENDAGES_TRAIT);
+        }
+        else if (usable_hands == 0 && default_num_hands > 0) //From having usable hands to no longer having them.
+        {
+            ADD_TRAIT(this, TRAIT_HANDS_BLOCKED, LACKING_MANIPULATION_APPENDAGES_TRAIT);
+            if (!Dm.truthy(usable_legs) && !Dm.truthy(Dm.bitand(movement_type, Dm.bitor(FLYING, FLOATING))))
+                ADD_TRAIT(this, TRAIT_IMMOBILIZED, LACKING_LOCOMOTION_APPENDAGES_TRAIT);
+        }
+        return dot;
     }
 }

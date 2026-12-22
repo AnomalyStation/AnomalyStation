@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file: the recipes that take a radio (the radio gloves, and the black market uplink of market_uplink.dm:166) keep headsets and
+// The whole file: the recipes whose ingredients exclude some subtypes, and those that take a radio (the radio gloves, and the black market uplink of market_uplink.dm:166) keep headsets and
 // intercoms out of it. The other equipment recipes only set vars; the var blocks are generated (D111), the shared blacklist lives in
 // TgState (rules 10.6).
 
@@ -38,4 +38,40 @@ public sealed partial class TgState
 {
     // tg: code/datums/components/crafting/equipment.dm:39  var/static/list/radio_types_blacklist
     internal DmList datum_crafting_recipe_radio_containing__radio_types_blacklist;
+}
+
+// tg: code/datums/components/crafting/equipment.dm:12
+public partial class datum_crafting_recipe_strobeshield : datum_crafting_recipe
+{
+    // tg: code/datums/components/crafting/equipment.dm:12
+    [DmParams()]
+    public override async DmTask New(params object[] __extra)
+    {
+        LAZYADD(ref blacklist, typecacheof(typeof(obj_item_shield_riot), ignore_root_path: TRUE));
+        await base.New(__extra);
+    }
+}
+
+// tg: code/datums/components/crafting/equipment.dm:171
+public partial class datum_crafting_recipe_flashlight_eyes : datum_crafting_recipe
+{
+    // tg: code/datums/components/crafting/equipment.dm:171
+    [DmParams()]
+    public override async DmTask New(params object[] __extra)
+    {
+        LAZYADD(ref blacklist, typecacheof(typeof(obj_item_flashlight_flare)));
+        await base.New(__extra);
+    }
+}
+
+// tg: code/datums/components/crafting/equipment.dm:301
+public partial class datum_crafting_recipe_morbid_surgical_toolset : datum_crafting_recipe
+{
+    // tg: code/datums/components/crafting/equipment.dm:301
+    [DmParams()]
+    public override async DmTask New(params object[] __extra)
+    {
+        LAZYADD(ref blacklist, typecacheof(typeof(obj_item_organ_cyberimp_arm_toolkit_surgery), ignore_root_path: TRUE));
+        await base.New(__extra);
+    }
 }

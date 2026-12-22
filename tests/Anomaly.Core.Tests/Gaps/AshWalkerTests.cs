@@ -230,6 +230,11 @@ public class AshWalkerTests
     {
         var r = new AudioRoom(15, 15, seed: 13625);
         Feed feed = Listen(r);
+        r.In(() => // the toy room's own floor is indestructible, which no chasm replaces
+        {
+            foreach (turf t in Dm.each<turf>(block(4, 4, 1, 10, 10, 1)).ToArray())
+                Waiting.NoSleep(t.ChangeTurf(typeof(turf_open_floor_iron)));
+        });
         var nest = r.In(() => Dm.@new<obj_structure_lavaland_ash_walker>(locate(7, 7, 1)));
         mob_living_carbon_human bob = r.Join(7, 4, "Bob");
         r.In(() => Jumpsuit(bob));

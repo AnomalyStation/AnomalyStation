@@ -5908,9 +5908,9 @@ public partial class mob_living_basic_blob_minion_spore_minion
     }
 }
 
-// tg: code/modules/mob/living/basic/blob_minions/blob_spore.dm:107
-[DmPath("/mob/living/basic/blob_minion/spore/minion/weak"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_blob_minion_spore_minion_weak : mob_living_basic_blob_minion_spore_minion
+// tg: code/modules/mob/living/basic/blob_minions/blob_spore.dm:107 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/blob_minion/spore/minion/weak")]
+public partial class mob_living_basic_blob_minion_spore_minion_weak
 {
     // tg: code/modules/mob/living/basic/blob_minions/blob_spore.dm:107
     public mob_living_basic_blob_minion_spore_minion_weak()

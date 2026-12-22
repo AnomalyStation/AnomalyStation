@@ -299,9 +299,6 @@ public partial class mob : atom_movable
     // tg: code/modules/mob/mob.dm:202  GAME_VERB_PROC(/mob, Cell, "Cell", "Admin"): not declared, verbs are translated with
     // the player command layer (rules 7.10).
 
-    // tg: code/modules/mob/mob.dm:221  /mob/proc/get_photo_description(obj/item/camera/camera): not declared, the type of
-    // its parameter (/obj/item/camera, modules/photography) is not ported yet (photography, M9).
-
     /**
      * Show a message to this mob (visual or audible)
      */
@@ -2379,5 +2376,17 @@ public partial class datum_verb_metadata_mob_examinate : datum_verb_metadata_mob
     public override void register_args()
     {
         ____register_verb_arg(typeof(mob), "/mob/proc/__gvb_examinate", "examinify", VERB_ARG_TYPE_MOB | VERB_ARG_TYPE_OBJ | VERB_ARG_TYPE_TURF, typeof(atom), VERB_ARG_SOURCE_VIEW);
+    }
+}
+
+// tg: code/modules/mob/mob.dm:1064
+public partial class mob : atom_movable
+{
+    // tg: code/modules/mob/mob.dm:1064
+    public override async DmTask<object> buckle_mob(mob_living M = null, float? force = null, float? check_loc = null, float? buckle_mob_flags = null)
+    {
+        if (Dm.truthy(M.buckled))
+            return FALSE;
+        return await base.buckle_mob(M, force, check_loc, buckle_mob_flags);
     }
 }

@@ -1467,9 +1467,9 @@ public partial class datum_crafting_recipe_crackpipe : datum_crafting_recipe
     }
 }
 
-// tg: code/datums/components/crafting/equipment.dm:2
-[DmPath("/datum/crafting_recipe/strobeshield"), DmGeneratedOnly, DmInert]
-public partial class datum_crafting_recipe_strobeshield : datum_crafting_recipe
+// tg: code/datums/components/crafting/equipment.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/crafting_recipe/strobeshield")]
+public partial class datum_crafting_recipe_strobeshield
 {
     // tg: code/datums/components/crafting/equipment.dm:2
     public datum_crafting_recipe_strobeshield()
@@ -1758,9 +1758,9 @@ public partial class datum_crafting_recipe_mousetrap : datum_crafting_recipe
     }
 }
 
-// tg: code/datums/components/crafting/equipment.dm:159
-[DmPath("/datum/crafting_recipe/flashlight_eyes"), DmGeneratedOnly, DmInert]
-public partial class datum_crafting_recipe_flashlight_eyes : datum_crafting_recipe
+// tg: code/datums/components/crafting/equipment.dm:159 (the var block of a hand-written class)
+[DmPath("/datum/crafting_recipe/flashlight_eyes")]
+public partial class datum_crafting_recipe_flashlight_eyes
 {
     // tg: code/datums/components/crafting/equipment.dm:159
     public datum_crafting_recipe_flashlight_eyes()
@@ -2014,9 +2014,9 @@ public partial class datum_crafting_recipe_tether_anchor : datum_crafting_recipe
     }
 }
 
-// tg: code/datums/components/crafting/equipment.dm:292
-[DmPath("/datum/crafting_recipe/morbid_surgical_toolset"), DmGeneratedOnly, DmInert]
-public partial class datum_crafting_recipe_morbid_surgical_toolset : datum_crafting_recipe
+// tg: code/datums/components/crafting/equipment.dm:292 (the var block of a hand-written class)
+[DmPath("/datum/crafting_recipe/morbid_surgical_toolset")]
+public partial class datum_crafting_recipe_morbid_surgical_toolset
 {
     // tg: code/datums/components/crafting/equipment.dm:292
     public datum_crafting_recipe_morbid_surgical_toolset()
@@ -2226,9 +2226,9 @@ public partial class datum_crafting_recipe_flatpack_cart : datum_crafting_recipe
     }
 }
 
-// tg: code/datums/components/crafting/furniture.dm:86
-[DmPath("/datum/crafting_recipe/lamp"), DmGeneratedOnly, DmInert]
-public partial class datum_crafting_recipe_lamp : datum_crafting_recipe
+// tg: code/datums/components/crafting/furniture.dm:86 (the var block of a hand-written class)
+[DmPath("/datum/crafting_recipe/lamp")]
+public partial class datum_crafting_recipe_lamp
 {
     // tg: code/datums/components/crafting/furniture.dm:86
     public datum_crafting_recipe_lamp()
@@ -2249,7 +2249,7 @@ public partial class datum_crafting_recipe_lamp : datum_crafting_recipe
 }
 
 // tg: code/datums/components/crafting/furniture.dm:102
-[DmPath("/datum/crafting_recipe/lamp/green"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/crafting_recipe/lamp/green"), DmGeneratedOnly]
 public partial class datum_crafting_recipe_lamp_green : datum_crafting_recipe_lamp
 {
     // tg: code/datums/components/crafting/furniture.dm:102
@@ -6677,9 +6677,9 @@ public partial class datum_crafting_recipe_makeshift_radio_jammer : datum_crafti
     }
 }
 
-// tg: code/datums/components/crafting/tools.dm:123
-[DmPath("/datum/crafting_recipe/jaws_of_recovery"), DmGeneratedOnly, DmInert]
-public partial class datum_crafting_recipe_jaws_of_recovery : datum_crafting_recipe
+// tg: code/datums/components/crafting/tools.dm:123 (the var block of a hand-written class)
+[DmPath("/datum/crafting_recipe/jaws_of_recovery")]
+public partial class datum_crafting_recipe_jaws_of_recovery
 {
     // tg: code/datums/components/crafting/tools.dm:123
     public datum_crafting_recipe_jaws_of_recovery()

@@ -35,3 +35,47 @@ public partial class obj_item_gun_magic_wand_prank : obj_item_gun_magic_wand
         return MANUAL_SUICIDE;
     }
 }
+
+/// Used by the wand suicide, keep slipping until you hit a wall and explode
+// tg: code/modules/projectiles/guns/magic/wands/wand_prank.dm:60
+public partial class datum_status_effect_slippery_death : datum_status_effect
+{
+    // tg: code/modules/projectiles/guns/magic/wands/wand_prank.dm:67
+    [DmParams("new_owner", "set_duration")]
+    public override async DmTask<object> on_creation(mob_living new_owner = null, params object[] __extra)
+    {
+        object dot = await base.on_creation(new_owner, __extra);
+        direction = pick(GLOB.cardinals);
+        await new_owner.setDir(direction);
+        await new_owner.Stun(INFINITY, ignore_canstun: TRUE);
+        ADD_TRAIT(new_owner, TRAIT_IMMOBILIZED, REF(this));
+        RegisterSignals(new_owner, Dm.list(COMSIG_MOVABLE_Z_CHANGED, COMSIG_LIVING_DEATH, COMSIG_LIVING_MOB_BUMP, COMSIG_LIVING_MOB_BUMPED), nameof(die));
+        return dot;
+    }
+
+    // tg: code/modules/projectiles/guns/magic/wands/wand_prank.dm:75
+    public override async DmTask<object> tick(object seconds_between_ticks = null)
+    {
+        turf turf = get_step(owner, Dm.num(direction)) as turf;
+        if (turf == null || Dm.truthy(await turf.is_blocked_turf()))
+        {
+            die();
+            return null;
+        }
+        await owner.Move(turf);
+        return null;
+    }
+
+    /// When we hit anything, die, or change z level we burst
+    // tg: code/modules/projectiles/guns/magic/wands/wand_prank.dm:83
+    [SignalHandler]
+    public virtual void die()
+    {
+        // gibbing sends the death signal this proc also listens to: the effect goes first, so the body bursts once
+        mob_living victim = owner;
+        if (QDELETED(this) || victim == null)
+            return;
+        qdel(this);
+        Waiting.Detach(victim.gib(DROP_ALL_REMAINS));
+    }
+}

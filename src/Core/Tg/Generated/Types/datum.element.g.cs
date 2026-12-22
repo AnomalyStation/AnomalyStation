@@ -747,9 +747,9 @@ public partial class datum_element_delete_on_drop
     }
 }
 
-// tg: code/datums/elements/deliver_first.dm:12
-[DmPath("/datum/element/deliver_first"), DmGeneratedOnly, DmInert]
-public partial class datum_element_deliver_first : datum_element
+// tg: code/datums/elements/deliver_first.dm:12 (the var block of a hand-written class)
+[DmPath("/datum/element/deliver_first")]
+public partial class datum_element_deliver_first
 {
     public object goal_area_type; // tg: code/datums/elements/deliver_first.dm:15
     public object payment; // tg: code/datums/elements/deliver_first.dm:17
@@ -866,9 +866,9 @@ public partial class datum_element_earhealing
     }
 }
 
-// tg: code/datums/elements/easily_fragmented.dm:7
-[DmPath("/datum/element/easily_fragmented"), DmGeneratedOnly, DmInert]
-public partial class datum_element_easily_fragmented : datum_element
+// tg: code/datums/elements/easily_fragmented.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/element/easily_fragmented")]
+public partial class datum_element_easily_fragmented
 {
     public object break_chance; // tg: code/datums/elements/easily_fragmented.dm:10
 
@@ -2630,9 +2630,9 @@ public partial class datum_element_web_walker { }
 [DmPath("/datum/element/wheel")]
 public partial class datum_element_wheel { }
 
-// tg: code/datums/elements/window_smash.dm:8
-[DmPath("/datum/element/window_smashing"), DmGeneratedOnly, DmInert]
-public partial class datum_element_window_smashing : datum_element { }
+// tg: code/datums/elements/window_smash.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/element/window_smashing")]
+public partial class datum_element_window_smashing { }
 
 // tg: code/datums/elements/decals/_decal.dm:2 (the var block of a hand-written class)
 [DmPath("/datum/element/decal")]

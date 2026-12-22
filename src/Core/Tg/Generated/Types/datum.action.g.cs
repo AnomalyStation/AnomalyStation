@@ -1585,16 +1585,16 @@ public partial class datum_action_vehicle_sealed_thank
     }
 }
 
-// tg: code/modules/vehicles/vehicle_actions.dm:454
-[DmPath("/datum/action/vehicle/sealed/noise"), DmGeneratedOnly, DmInert]
-public partial class datum_action_vehicle_sealed_noise : datum_action_vehicle_sealed
+// tg: code/modules/vehicles/vehicle_actions.dm:454 (the var block of a hand-written class)
+[DmPath("/datum/action/vehicle/sealed/noise")]
+public partial class datum_action_vehicle_sealed_noise
 {
     public object sound_path = Dm.resource("sound/items/carhorn.ogg"); // tg: code/modules/vehicles/vehicle_actions.dm:454
     public string sound_message = "makes a sound."; // tg: code/modules/vehicles/vehicle_actions.dm:455
 }
 
 // tg: code/modules/vehicles/vehicle_actions.dm:471
-[DmPath("/datum/action/vehicle/sealed/noise/chime"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/vehicle/sealed/noise/chime"), DmGeneratedOnly]
 public partial class datum_action_vehicle_sealed_noise_chime : datum_action_vehicle_sealed_noise
 {
     // tg: code/modules/vehicles/vehicle_actions.dm:471
@@ -1609,7 +1609,7 @@ public partial class datum_action_vehicle_sealed_noise_chime : datum_action_vehi
 }
 
 // tg: code/modules/vehicles/vehicle_actions.dm:478
-[DmPath("/datum/action/vehicle/sealed/noise/buzz"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/vehicle/sealed/noise/buzz"), DmGeneratedOnly]
 public partial class datum_action_vehicle_sealed_noise_buzz : datum_action_vehicle_sealed_noise
 {
     // tg: code/modules/vehicles/vehicle_actions.dm:478

@@ -145,9 +145,9 @@ public partial class datum_action_item_action_cult_dagger
     }
 }
 
-// tg: code/datums/actions/items/flight.dm:3
-[DmPath("/datum/action/item_action/toggle_flight"), DmGeneratedOnly, DmInert]
-public partial class datum_action_item_action_toggle_flight : datum_action_item_action
+// tg: code/datums/actions/items/flight.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/action/item_action/toggle_flight")]
+public partial class datum_action_item_action_toggle_flight
 {
     public mutable_appearance jet_fire; // tg: code/datums/actions/items/flight.dm:8
     public datum_looping_sound_burning_jet burning_audio; // tg: code/datums/actions/items/flight.dm:10

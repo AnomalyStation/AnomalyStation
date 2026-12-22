@@ -953,3 +953,27 @@ public partial class datum_status_effect_arm_speed_penalty : datum_status_effect
         return Dm.eq(owner.active_hand_index, hand_index) ? click_cd_mod : 1;
     }
 }
+
+// tg: code/modules/surgery/bodyparts/default_parts.dm:47
+public partial class obj_item_bodypart_chest : obj_item_bodypart
+{
+    // tg: code/modules/surgery/bodyparts/default_parts.dm:47
+    public override object get_butcher_drops()
+    {
+        DmList dot = base.get_butcher_drops() as DmList;
+        Type species = GLOB.species_list[Dm.truthy(species_id) ? species_id : limb_id] as Type;
+        Type skin = species == null ? null : Dm.initial(species, (datum_species p) => p.skinned_type);
+        if (skin != null)
+        {
+            dot ??= Dm.list();
+            dot[skin] = 1;
+        }
+        return dot;
+    }
+
+    // tg: code/modules/surgery/bodyparts/default_parts.dm:54
+    public override async DmTask<object> grind_results()
+    {
+        return null;
+    }
+}

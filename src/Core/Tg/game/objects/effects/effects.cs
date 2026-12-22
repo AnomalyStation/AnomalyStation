@@ -104,3 +104,20 @@ public partial class obj_effect_abstract : obj_effect
         return null;
     }
 }
+
+// tg: code/game/objects/effects/effects.dm:18
+public partial class obj_effect : obj
+{
+    // tg: code/game/objects/effects/effects.dm:18
+    public override async DmTask<object> attack_generic(mob user = null, float? damage_amount = null, string damage_type = null, object damage_flag = null, float? sound_effect = null, float? armor_penetration = null)
+    {
+        return null;
+    }
+}
+
+// tg: code/game/objects/effects/effects.dm:55
+public partial class obj_effect_abstract : obj_effect
+{
+    // tg: code/game/objects/effects/effects.dm:55
+    public override object has_gravity(turf gravity_turf = null) => FALSE;
+}

@@ -838,3 +838,25 @@ public partial class datum_status_effect_limited_buff_health_buff : datum_status
         to_chat(owner, span_warning(I18n.T("You don't feel any healthier.")));
     }
 }
+
+// tg: code/datums/status_effects/buffs.dm:401
+public partial class datum_status_effect_lightningorb : datum_status_effect
+{
+    // tg: code/datums/status_effects/buffs.dm:407
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        object dot = await base.on_apply(__extra);
+        await owner.add_movespeed_modifier(typeof(datum_movespeed_modifier_status_effect_yellow_orb));
+        to_chat(owner, span_notice(I18n.T("You feel fast!")));
+        return dot;
+    }
+
+    // tg: code/datums/status_effects/buffs.dm:412
+    public override async DmTask<object> on_remove()
+    {
+        object dot = await base.on_remove();
+        owner.remove_movespeed_modifier(typeof(datum_movespeed_modifier_status_effect_yellow_orb));
+        to_chat(owner, span_notice(I18n.T("You slow down.")));
+        return dot;
+    }
+}

@@ -227,9 +227,9 @@ public partial class mob_living_carbon_human_species_ethereal : mob_living_carbo
     }
 }
 
-// tg: code/modules/mob/living/carbon/human/human.dm:1135
-[DmPath("/mob/living/carbon/human/species/cerulean"), DmGeneratedOnly, DmInert]
-public partial class mob_living_carbon_human_species_cerulean : mob_living_carbon_human_species
+// tg: code/modules/mob/living/carbon/human/human.dm:1135 (the var block of a hand-written class)
+[DmPath("/mob/living/carbon/human/species/cerulean")]
+public partial class mob_living_carbon_human_species_cerulean
 {
     // tg: code/modules/mob/living/carbon/human/human.dm:1135
     public mob_living_carbon_human_species_cerulean()
@@ -238,9 +238,9 @@ public partial class mob_living_carbon_human_species_cerulean : mob_living_carbo
     }
 }
 
-// tg: code/modules/mob/living/carbon/human/human.dm:1143
-[DmPath("/mob/living/carbon/human/species/cerulean/abyss"), DmGeneratedOnly, DmInert]
-public partial class mob_living_carbon_human_species_cerulean_abyss : mob_living_carbon_human_species_cerulean { }
+// tg: code/modules/mob/living/carbon/human/human.dm:1143 (the var block of a hand-written class)
+[DmPath("/mob/living/carbon/human/species/cerulean/abyss")]
+public partial class mob_living_carbon_human_species_cerulean_abyss { }
 
 // tg: code/modules/mob/living/carbon/human/human.dm:1162
 [DmPath("/mob/living/carbon/human/species/moth"), DmGeneratedOnly]
@@ -319,9 +319,9 @@ public partial class mob_living_carbon_human_species_skeleton : mob_living_carbo
     }
 }
 
-// tg: code/modules/mob/living/carbon/human/human.dm:1182
-[DmPath("/mob/living/carbon/human/species/skeleton/cerulean"), DmGeneratedOnly, DmInert]
-public partial class mob_living_carbon_human_species_skeleton_cerulean : mob_living_carbon_human_species_skeleton { }
+// tg: code/modules/mob/living/carbon/human/human.dm:1182 (the var block of a hand-written class)
+[DmPath("/mob/living/carbon/human/species/skeleton/cerulean")]
+public partial class mob_living_carbon_human_species_skeleton_cerulean { }
 
 // tg: code/modules/mob/living/carbon/human/human.dm:1195
 [DmPath("/mob/living/carbon/human/species/snail"), DmGeneratedOnly]

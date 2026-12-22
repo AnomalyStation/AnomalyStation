@@ -547,3 +547,30 @@ public partial class datum_action_vehicle_sealed_thank : datum_action_vehicle_se
         return dot;
     }
 }
+
+/// The Vim's chime and buzz
+// tg: code/modules/vehicles/vehicle_actions.dm:448
+public partial class datum_action_vehicle_sealed_noise : datum_action_vehicle_sealed
+{
+    // tg: code/modules/vehicles/vehicle_actions.dm:440  #define VIM_SOUND_COOLDOWN (1 SECONDS)
+    ///cooldown between uses of the sound maker
+    private const float VIM_SOUND_COOLDOWN = 1 * SECONDS;
+
+    // tg: code/modules/vehicles/vehicle_actions.dm:452
+    public override async DmTask<object> Trigger(mob clicker = null, object trigger_flags = null, params object[] __extra)
+    {
+        object dot = await base.Trigger(clicker, trigger_flags, __extra);
+        if (!Dm.truthy(dot))
+            return FALSE;
+        var vim_mecha = vehicle_entered_target as obj_vehicle_sealed_mecha_vim;
+        if (vim_mecha.sound_cooldown > world.time) // !COOLDOWN_FINISHED(vim_mecha, sound_cooldown), inline
+        {
+            vim_mecha.balloon_alert(owner, I18n.T("on cooldown!"));
+            return FALSE;
+        }
+        vim_mecha.sound_cooldown = world.time + VIM_SOUND_COOLDOWN; // COOLDOWN_START, inline
+        vehicle_entered_target.visible_message(span_notice(I18n.T("[] []", vehicle_entered_target, sound_message)));
+        playsound(vim_mecha, sound_path, 75);
+        return TRUE;
+    }
+}

@@ -120,3 +120,66 @@ public partial class datum_anonymous_theme_wizards : datum_anonymous_theme
     public override object anonymous_ai_name(float is_ai = FALSE) =>
         Dm.text("Crystallized Knowledge [] +[]", Dm.truthy(is_ai) ? "Nexus" : "Sliver", rand(1, 99));
 }
+
+// tg: code/modules/admin/verbs/anonymousnames.dm:151
+public partial class datum_anonymous_theme_employees : datum_anonymous_theme
+{
+    // tg: code/modules/admin/verbs/anonymousnames.dm:151
+    public override void announce_to_all_players() =>
+        priority_announce(I18n.T("As punishment for this station's poor productivity when compared to neighbor stations, names and identities will be restricted until further notice."),
+            I18n.T("Finance Report"), ((datum_centcom_announcer)SSstation.announcer).get_rand_alert_sound());
+
+    // tg: code/modules/admin/verbs/anonymousnames.dm:154
+    public override object anonymous_name(mob target)
+    {
+        string name = Dm.truthy(Dm.bitand(target.mind.assigned_role.job_flags, JOB_HEAD_OF_STAFF)) ? "Manager " : "Employee ";
+        for (int i = 1; i <= 6; i++)
+            name += prob(30) || i == 1 ? ascii2text(rand(65, 90)) : ascii2text(rand(48, 57)); // A - Z, 0 - 9
+        return name;
+    }
+
+    // tg: code/modules/admin/verbs/anonymousnames.dm:164
+    public override object anonymous_ai_name(float is_ai = FALSE) =>
+        Dm.text("Employee [] [] []", Dm.truthy(is_ai) ? "Core" : JOB_ASSISTANT, capitalize(pick(GLOB.ing_verbs)), pick(GLOB.phonetic_alphabet));
+}
+
+// tg: code/modules/admin/verbs/anonymousnames.dm:198
+public partial class datum_anonymous_theme_spider_clan : datum_anonymous_theme
+{
+    // tg: code/modules/admin/verbs/anonymousnames.dm:198
+    public override object anonymous_name(mob target) => Dm.text("[] []", pick(GLOB.ninja_titles), pick(GLOB.ninja_names));
+
+    // tg: code/modules/admin/verbs/anonymousnames.dm:201
+    public override void announce_to_all_players() =>
+        priority_announce(I18n.T("Your station has been sold out to the Spider Clan. Your new designations will be applied now."),
+            I18n.T("New Management"), ((datum_centcom_announcer)SSstation.announcer).get_rand_alert_sound());
+
+    // tg: code/modules/admin/verbs/anonymousnames.dm:204
+    public override object anonymous_ai_name(float is_ai = FALSE)
+    {
+        object posibrain_name = pick(GLOB.posibrain_names);
+        if (Dm.truthy(is_ai))
+            return Dm.text("Shaolin Templemaster []", posibrain_name);
+        object martial_prefix = capitalize(pick(GLOB.martial_prefix));
+        object martial_style = pick(Dm.list("Monkey", "Tiger", "Viper", "Mantis", "Crane", "Panda", "Bat", "Bear", "Centipede", "Frog"));
+        return Dm.text("\"[] []\" []", martial_prefix, martial_style, posibrain_name);
+    }
+}
+
+// tg: code/modules/admin/verbs/anonymousnames.dm:217
+public partial class datum_anonymous_theme_station : datum_anonymous_theme
+{
+    // tg: code/modules/admin/verbs/anonymousnames.dm:217
+    public override void theme_extras() => set_station_name(Dm.text("[] []", pick(GLOB.first_names), pick(GLOB.last_names)));
+
+    // tg: code/modules/admin/verbs/anonymousnames.dm:220
+    public override void announce_to_all_players() =>
+        priority_announce(I18n.T("Confirmed level 9 reality error event near []. All personnel must try their best to carry on, as to not trigger more reality events by accident.", station_name()),
+            I18n.T("Central Command Higher Dimensional Affairs"), Dm.resource("sound/announcer/notice/notice1.ogg"));
+
+    // tg: code/modules/admin/verbs/anonymousnames.dm:223
+    public override object anonymous_name(mob target) => new_station_name();
+
+    // tg: code/modules/admin/verbs/anonymousnames.dm:226
+    public override object anonymous_ai_name(float is_ai = FALSE) => new_station_name();
+}

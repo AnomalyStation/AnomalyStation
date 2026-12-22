@@ -28927,9 +28927,9 @@ public partial class datum_anonymous_theme
     public object extras_enabled; // tg: code/modules/admin/verbs/anonymousnames.dm:46
 }
 
-// tg: code/modules/admin/verbs/anonymousnames.dm:149
-[DmPath("/datum/anonymous_theme/employees"), DmGeneratedOnly, DmInert]
-public partial class datum_anonymous_theme_employees : datum_anonymous_theme
+// tg: code/modules/admin/verbs/anonymousnames.dm:149 (the var block of a hand-written class)
+[DmPath("/datum/anonymous_theme/employees")]
+public partial class datum_anonymous_theme_employees
 {
     // tg: code/modules/admin/verbs/anonymousnames.dm:149
     public datum_anonymous_theme_employees()
@@ -28950,9 +28950,9 @@ public partial class datum_anonymous_theme_wizards
     }
 }
 
-// tg: code/modules/admin/verbs/anonymousnames.dm:196
-[DmPath("/datum/anonymous_theme/spider_clan"), DmGeneratedOnly, DmInert]
-public partial class datum_anonymous_theme_spider_clan : datum_anonymous_theme
+// tg: code/modules/admin/verbs/anonymousnames.dm:196 (the var block of a hand-written class)
+[DmPath("/datum/anonymous_theme/spider_clan")]
+public partial class datum_anonymous_theme_spider_clan
 {
     // tg: code/modules/admin/verbs/anonymousnames.dm:196
     public datum_anonymous_theme_spider_clan()
@@ -28961,9 +28961,9 @@ public partial class datum_anonymous_theme_spider_clan : datum_anonymous_theme
     }
 }
 
-// tg: code/modules/admin/verbs/anonymousnames.dm:214
-[DmPath("/datum/anonymous_theme/station"), DmGeneratedOnly, DmInert]
-public partial class datum_anonymous_theme_station : datum_anonymous_theme
+// tg: code/modules/admin/verbs/anonymousnames.dm:214 (the var block of a hand-written class)
+[DmPath("/datum/anonymous_theme/station")]
+public partial class datum_anonymous_theme_station
 {
     // tg: code/modules/admin/verbs/anonymousnames.dm:214
     public datum_anonymous_theme_station()
@@ -29801,9 +29801,9 @@ public partial class datum_blobstrain_debris_devourer
     }
 }
 
-// tg: code/modules/antagonists/blob/blobstrains/multiplex.dm:2
-[DmPath("/datum/blobstrain/multiplex"), DmGeneratedOnly, DmInert]
-public partial class datum_blobstrain_multiplex : datum_blobstrain
+// tg: code/modules/antagonists/blob/blobstrains/multiplex.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/blobstrain/multiplex")]
+public partial class datum_blobstrain_multiplex
 {
     public DmList blobstrains; // tg: code/modules/antagonists/blob/blobstrains/multiplex.dm:2
     public object typeshare; // tg: code/modules/antagonists/blob/blobstrains/multiplex.dm:3

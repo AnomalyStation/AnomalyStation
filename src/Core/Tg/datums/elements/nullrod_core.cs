@@ -34,7 +34,7 @@ public partial class datum_element_nullrod_core : datum_element
             Dm.named("on_clear_callback", Dm.@new<datum_callback>(this, nameof(on_cult_rune_removed), target)),
             Dm.named("effects_we_clear", Dm.list(typeof(obj_effect_rune), typeof(obj_effect_heretic_rune), typeof(obj_effect_cosmic_rune))));
         await target.AddComponent(typeof(datum_component_cult_kill_tracker));
-        Dm.Deferred("code/datums/elements/nullrod_core.dm:17", "Attach: the bane component (the spirits' extra damage): the spirits are not ported");
+        await target.AddComponent(typeof(datum_component_bane), Dm.named("affected_biotypes", MOB_SPIRIT), Dm.named("added_damage", 25));
         ADD_TRAIT(target, TRAIT_NULLROD_ITEM, ELEMENT_TRAIT(type));
         return dot;
     }

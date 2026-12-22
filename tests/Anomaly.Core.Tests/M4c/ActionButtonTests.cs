@@ -291,20 +291,16 @@ public class ActionButtonTests
     [Fact]
     public void AnInertActionTypesButtonRefusesItsClick()
     {
-        // DV27 (D132): /datum/action/item_action/toggle_flight has its own do_effect (flight.dm), not translated, so
-        // its type is inert: its button refuses the click ("not ported yet") instead of running the item's attack_self.
+        // DV27 (D132): wrestling is left out of the port, so its actions stay inert: the button refuses the click ("not ported
+        // yet") instead of running the action's inherited code.
         var (r, bob) = Room(7509);
-        var boots = Wear<obj_item_clothing_shoes_magboots>(r, bob, ITEM_SLOT_FEET);
-        r.In(() =>
-        {
-            Assert.True(InertSeam.IsInertType(typeof(datum_action_item_action_toggle_flight)));
-            Waiting.NoSleep(boots.add_item_action(typeof(datum_action_item_action_toggle_flight)));
-        });
-        atom_movable_screen_movable_action_button button = r.In(() => Dm.each_cast<datum_action>(boots.actions)
-            .Single(a => a is datum_action_item_action_toggle_flight).viewers[bob.hud_used] as atom_movable_screen_movable_action_button);
-        Assert.NotNull(button); // granted on the feet like the boots' own button
+        datum_action_slam slam = r.In(() => Dm.@new<datum_action_slam>(bob));
+        Assert.True(InertSeam.IsInertType(typeof(datum_action_slam)));
+        r.In(() => Waiting.NoSleep(slam.Grant(bob)));
+        var button = r.In(() => slam.viewers[bob.hud_used] as atom_movable_screen_movable_action_button);
+        Assert.NotNull(button);
         ClickButton(r, bob, button);
-        r.In(() => Assert.Equal(FALSE, boots.magpulse));
+        Assert.Contains(r.In(() => DmWorldState.Of(r.World).DeferredSites.ToArray()), k => k.Contains("/datum/action/slam Trigger", StringComparison.Ordinal));
         r.AssertNoRuntimes();
     }
 

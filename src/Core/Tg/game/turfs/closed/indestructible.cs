@@ -30,8 +30,6 @@ public partial class turf_closed_indestructible : turf_closed
         baseturfs = typeof(turf_open_indestructible_plating);
     }
 
-    // tg: code/game/turfs/closed/indestructible.dm:11  TerraformTurf(path, new_baseturf, flags, defer_change, ignore_air):
-    // not declared, its root /turf/proc/TerraformTurf (game/turfs/change_turf.dm) is translated with ChangeTurf (M3, M5).
     // tg: code/game/turfs/closed/indestructible.dm:14
     [DmParams("acidpwr", "acid_volume", "acid_id")]
     public override async DmTask<object> acid_act(object acidpwr = null, object acid_volume = null, params object[] __extra)
@@ -217,5 +215,15 @@ public partial class turf_closed_indestructible_fakeglass : turf_closed_indestru
         Dm.append(underlays, mutable_appearance(Dm.resource("icons/obj/structures.dmi"), "grille", layer - 0.01f, this)); //add a grille underlay
         Dm.append(underlays, mutable_appearance(Dm.resource("icons/turf/floors.dmi"), "plating", layer - 0.02f, this)); //add the plating underlay, below the grille
         return dot;
+    }
+}
+
+// tg: code/game/turfs/closed/indestructible.dm:11
+public partial class turf_closed_indestructible : turf_closed
+{
+    // tg: code/game/turfs/closed/indestructible.dm:11
+    public override async DmTask<object> TerraformTurf(object path = null, object new_baseturf = null, object flags = null, params object[] __extra)
+    {
+        return null;
     }
 }

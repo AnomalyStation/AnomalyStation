@@ -408,3 +408,18 @@ public partial class mob_living_carbon_human : mob_living_carbon
         await adjust_brute_loss(1 * Dm.num(seconds_per_tick));
     }
 }
+
+// tg: code/modules/mob/living/carbon/human/life.dm:279
+public partial class mob_living_carbon_human : mob_living_carbon
+{
+    // tg: code/modules/mob/living/carbon/human/life.dm:279
+    public override object has_smoke_protection()
+    {
+        foreach (obj_item_clothing equip in Dm.each<obj_item_clothing>(get_equipped_items()))
+        {
+            if (Dm.truthy(Dm.bitand(equip.clothing_flags, BLOCK_GAS_SMOKE_EFFECT)))
+                return TRUE;
+        }
+        return base.has_smoke_protection();
+    }
+}

@@ -9,14 +9,11 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only Initialize, Destroy, get_face_name, update_limb, update_bodypart_damage_state and update_owner_name
-// translated (M2 P2, scope.md 2e "bodyparts"); M6 slice 4: can_dismember and drop_organs; X3: examine. Butchering, the dropped head's icon and its voice come with M6, M8
-// and M9.
+// The whole file: the head with its face, damage states, organs, examine, butchering, dropped looks and voice.
 
 // tg: code/modules/surgery/bodyparts/head.dm:1
 // [DmPath("/obj/item/bodypart/head")] is on the part in code/modules/mob/living/carbon/carbon_update_icons.dm, the
 // earliest .dme file that declares /obj/item/bodypart/head (rules 2.3).
-// The type block (head.dm:1-87) is translated in full by the M2 contracts step; the procs are still skeletons.
 public partial class obj_item_bodypart_head : obj_item_bodypart
 {
     // The constant var overrides of the type block (rules 10.2), in DM declaration order.
@@ -328,5 +325,49 @@ public partial class obj_item_bodypart_head : obj_item_bodypart
         else if (old_states >= HUMAN_DISFIGURATION_HEAD_DAMAGE_STATES)
             REMOVE_TRAIT(this, TRAIT_DISFIGURED, BODYPART_TRAIT);
         return dot;
+    }
+}
+
+// tg: code/modules/surgery/bodyparts/head.dm:102
+public partial class obj_item_bodypart_head : obj_item_bodypart
+{
+    // tg: code/modules/surgery/bodyparts/head.dm:102
+    public override object get_butcher_drops()
+    {
+        DmList dot = base.get_butcher_drops() as DmList;
+        Type species = GLOB.species_list[Dm.truthy(species_id) ? species_id : limb_id] as Type;
+        Type skin = species == null ? null : Dm.initial(species, (datum_species p) => p.skinned_type);
+        if (skin != null)
+        {
+            dot ??= Dm.list();
+            dot[skin] = 1;
+        }
+        return dot;
+    }
+
+    // tg: code/modules/surgery/bodyparts/head.dm:116
+    public override async DmTask<object> grind_results()
+    {
+        return null;
+    }
+
+    // tg: code/modules/surgery/bodyparts/head.dm:187
+    public override async DmTask<object> get_limb_icon(object dropped = null)
+    {
+        DmList dot = await base.get_limb_icon(dropped) as DmList;
+        if (Dm.truthy(dropped)) // These overlays are applied as standing overlays so we only need them if dropped
+        {
+            Dm.append(ref dot, get_hair_overlays(dropped));
+            Dm.append(ref dot, get_eye_overlays(dropped));
+        }
+
+        Dm.append(ref dot, get_lips_overlays(dropped));
+        return dot;
+    }
+
+    // tg: code/modules/surgery/bodyparts/head.dm:195
+    public override object get_voice(float? add_id_name = null)
+    {
+        return I18n.T("The head of []", get_face_name());
     }
 }

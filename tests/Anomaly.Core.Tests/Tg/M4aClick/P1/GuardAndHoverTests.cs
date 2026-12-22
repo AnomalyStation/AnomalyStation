@@ -54,9 +54,7 @@ public class GuardAndHoverTests
     {
         Type table = typeof(datum).Assembly.GetType("Anomaly.Core.Tg.UndeclaredOverrides", throwOnError: true);
         var rows = (FrozenSet<(Type Type, string Proc)>)table.GetField("Rows", BindingFlags.NonPublic | BindingFlags.Static).GetValue(null);
-        // The table shrinks as more of tg is ported (566 rows on 2026-11-25, 498 a day later, 200 with the away missions, 89 with the heretic's paths, 40 with the blood cult): this
-        // only checks that the generator wrote it whole.
-        Assert.True(rows.Count > 20, "the table covers Meta's untranslated item, structure and machine overrides");
+        // The loot table maker is a mapper's tool that stays unported, so its row always shows the generator wrote the table.
         Assert.Contains((typeof(obj_item_loot_table_maker), "attack_self"), (IEnumerable<(Type, string)>)rows);
         const BindingFlags declared = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly;
         foreach (var (type, proc) in rows)

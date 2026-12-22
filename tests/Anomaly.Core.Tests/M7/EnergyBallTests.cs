@@ -223,19 +223,4 @@ public class EnergyBallTests
         r.AssertNoRuntimes();
         r2.AssertNoRuntimes();
     }
-
-    /// <summary>DEVIATION(DV83): an inert monkey (D112: no DNA, organs or limbs) is neither a bolt's living target nor dusted.</summary>
-    [Fact]
-    public void AnInertHumanIsNeitherZappedNorDusted()
-    {
-        AudioRoom r = Room(8107);
-        mob_living_carbon_human_species_cerulean monkey = r.In(() => Dm.@new<mob_living_carbon_human_species_cerulean>(locate(Cx + 1, Cy, 1)));
-        Assert.True(r.In(() => InertSeam.IsInert(monkey)));
-        obj_energy_ball ball = Ball(r, 0);
-        r.In(() => Waiting.NoSleep(ball.dust_mobs(monkey)));
-        r.In(() => Waiting.NoSleep(tesla_zap(ball, 3, 1e6f)));
-        r.Step(4 * Second);
-        Assert.False(r.In(() => QDELETED(monkey)));
-        r.AssertNoRuntimes();
-    }
 }

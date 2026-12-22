@@ -682,3 +682,22 @@ public partial class area
     // TURF-IDENTITY: where the last replaced turf of this area sat in its per-z turf list (turf.dm_replace_listed_turf's search hint).
     internal float dm_relist_hint = 1;
 }
+
+// tg: code/game/turfs/change_turf.dm:40
+public partial class turf_open : turf
+{
+    // tg: code/game/turfs/change_turf.dm:40
+    public override async DmTask<object> copyTurf(turf copy_to_turf = null, float? copy_air = null, object flags = null)
+    {
+        object dot = await base.copyTurf(copy_to_turf, copy_air, flags);
+        turf_open copy = (turf_open)dot; // the turf as it is after the change
+        if (GetComponent(typeof(datum_component_wet_floor)) is datum_component_wet_floor slip)
+        {
+            var new_wet_floor_component = await copy.AddComponent(typeof(datum_component_wet_floor)) as datum_component_wet_floor;
+            await new_wet_floor_component.InheritComponent(slip);
+        }
+        if (Dm.truthy(copy_air))
+            copy.air.copy_from(air);
+        return dot;
+    }
+}

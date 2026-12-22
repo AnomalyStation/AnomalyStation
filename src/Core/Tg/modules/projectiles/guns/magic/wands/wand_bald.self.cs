@@ -51,3 +51,46 @@ public partial class obj_item_gun_magic_wand_bald : obj_item_gun_magic_wand
         return null;
     }
 }
+
+/// Mostly just handles animation
+// tg: code/modules/projectiles/guns/magic/wands/wand_bald.dm:107
+public partial class datum_status_effect_bald_flare : datum_status_effect
+{
+    // tg: code/modules/projectiles/guns/magic/wands/wand_bald.dm:104  #define BALD_RAYS_FILTER "bald_ray"
+    private const string BALD_RAYS_FILTER = "bald_ray";
+
+    // tg: code/modules/projectiles/guns/magic/wands/wand_bald.dm:112
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        object dot = await base.on_apply(__extra);
+        owner.visible_message(span_warning(I18n.T("[]'s bald head releases a bright flash of light!", owner)));
+        foreach (mob_living viewer in Dm.each<mob_living>(viewers(3, owner)))
+        {
+            if (viewer != owner)
+                await viewer.flash_act();
+        }
+
+        float height = max(Dm.num((owner as mob_living_carbon_human)?.mob_height) - 2, 0);
+
+        owner.add_filter(name: BALD_RAYS_FILTER, priority: 1, @params: Dm.list(
+            Dm.kv("type", "rays"),
+            Dm.kv("y", height),
+            Dm.kv("size", 10),
+            Dm.kv("color", COLOR_VERY_SOFT_YELLOW),
+            Dm.kv("density", 20)));
+
+        object ray_filter = owner.get_filter(BALD_RAYS_FILTER);
+        float length = Dm.num(duration);
+        Dm.animate(ray_filter, Dm.named("size", 30), Dm.named("time", length * 0.85f));
+        Dm.animate(Dm.named("size", 0), Dm.named("time", length * 0.15f));
+        Dm.animate(ray_filter, Dm.named("offset", 1.5f), Dm.named("time", length), Dm.named("flags", ANIMATION_PARALLEL));
+        return dot;
+    }
+
+    // tg: code/modules/projectiles/guns/magic/wands/wand_bald.dm:134
+    public override async DmTask<object> on_remove()
+    {
+        owner.remove_filter(BALD_RAYS_FILTER);
+        return null;
+    }
+}

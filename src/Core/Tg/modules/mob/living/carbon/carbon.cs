@@ -1609,3 +1609,84 @@ public partial class mob_living_carbon : mob_living
         return await base.vv_edit_var(var_name, var_value);
     }
 }
+
+// tg: code/modules/mob/living/carbon/carbon.dm:287 (attack_ui, harvest, wash, the attack type, the photo's description, dropItemToGround)
+public partial class mob_living_carbon : mob_living
+{
+    // tg: code/modules/mob/living/carbon/carbon.dm:287
+    public override async DmTask<object> attack_ui(object slot = null, object @params = null)
+    {
+        if (!Dm.truthy(has_hand_for_held_index(active_hand_index)))
+            return 0;
+        return await base.attack_ui(slot, @params);
+    }
+
+    // tg: code/modules/mob/living/carbon/carbon.dm:775
+    public override async DmTask harvest(mob_living user = null)
+    {
+        if (QDELETED(this))
+            return;
+        int organs_amt = 0;
+        foreach (obj_item_organ organ in Dm.each_cast<obj_item_organ>(organs))
+        {
+            if (!prob(50))
+                continue;
+            organs_amt++;
+            await organ.Remove(this);
+            await organ.forceMove(drop_location() as atom);
+        }
+        if (organs_amt != 0)
+            to_chat(user, span_notice(I18n.T("You retrieve some of []'s internal organs!", this)));
+        await remove_all_embedded_objects();
+    }
+
+    // tg: code/modules/mob/living/carbon/carbon.dm:1024
+    public override async DmTask<object> wash(object clean_types = null, params object[] __extra)
+    {
+        object dot = await base.wash(clean_types, __extra);
+        // Wash equipped stuff that cannot be covered
+        foreach (obj_item held_thing in Dm.each<obj_item>(held_items))
+            dot = Dm.bitor(dot, await held_thing.wash(clean_types));
+
+        // Check and wash stuff that isn't covered
+        object covered = hidden_slots_to_inventory_slots(covered_slots);
+        foreach (obj_item worn in Dm.each_cast<obj_item>(get_equipped_items()))
+        {
+            object slot = get_slot_by_item(worn);
+            // Don't wash glasses if something other than them is covering our eyes
+            if (Dm.eq(slot, ITEM_SLOT_EYES) && Dm.truthy(is_eyes_covered(ITEM_SLOT_MASK | ITEM_SLOT_HEAD)))
+                continue;
+            if (Dm.truthy(Dm.bitand(covered, slot)))
+                continue;
+            // /obj/item/wash() already updates our clothing slot
+            object washed = await worn.wash(clean_types);
+            if (Dm.truthy(washed))
+                dot = washed;
+        }
+        return dot;
+    }
+
+    // tg: code/modules/mob/living/carbon/carbon.dm:1161
+    public override object get_attack_type()
+    {
+        if (Dm.truthy(has_active_hand()) && get_active_hand() is obj_item_bodypart_arm active_arm)
+            return active_arm.attack_type;
+        return base.get_attack_type();
+    }
+
+    // tg: code/modules/mob/living/carbon/carbon.dm:1174
+    public override object get_photo_description(obj_item_camera camera = null)
+    {
+        if (HAS_TRAIT(this, TRAIT_INVISIBLE_TO_CAMERA))
+            return Dm.truthy(camera.see_ghosts) ? Dm.initial(typeof(mob_dead_observer), "photo_description") : null;
+        return base.get_photo_description(camera);
+    }
+
+    // tg: code/modules/mob/living/carbon/carbon.dm:1231
+    public override async DmTask<object> dropItemToGround(obj_item to_drop = null, float? force = null, float? silent = null, float? invdrop = null, params object[] __extra)
+    {
+        if (to_drop != null && (Dm.@in(to_drop, organs) || Dm.@in(to_drop, bodyparts))) //let's not do this, aight?
+            return FALSE;
+        return await base.dropItemToGround(to_drop, force, silent, invdrop, __extra);
+    }
+}

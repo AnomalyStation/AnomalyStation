@@ -1071,3 +1071,56 @@ public partial class datum_status_effect_moodlet_in_area : datum_status_effect
             owner.clear_mood_event(Dm.text("[]_[]", id, moodlet_type));
     }
 }
+
+/// The mark of the bounty bolt: the caster is rewarded when its bearer dies
+// tg: code/datums/status_effects/neutral.dm:125
+public partial class datum_status_effect_bounty : datum_status_effect
+{
+    // tg: code/datums/status_effects/neutral.dm:131
+    [DmParams("new_owner", "caster")]
+    public override async DmTask<object> on_creation(mob_living new_owner = null, params object[] __extra)
+    {
+        // tg stores the caster after ..(), whose on_apply already names them, so its message says "by ."; stored first here
+        rewarded = Dm.arg(__extra, 0) as mob_living;
+        return await base.on_creation(new_owner, __extra);
+    }
+
+    // tg: code/datums/status_effects/neutral.dm:136
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        to_chat(owner, span_boldnotice(I18n.T("You hear something behind you talking... \"You have been marked for death by []. If you die, they will be rewarded.\"", rewarded)));
+        playsound(owner, Dm.resource("sound/items/weapons/gun/shotgun/rack.ogg"), 75, FALSE);
+        return await base.on_apply(__extra);
+    }
+
+    // tg: code/datums/status_effects/neutral.dm:141
+    public override async DmTask<object> tick(object seconds_between_ticks = null)
+    {
+        if (owner.stat == DEAD)
+        {
+            await rewards();
+            qdel(this);
+        }
+        return null;
+    }
+
+    // tg: code/datums/status_effects/neutral.dm:146
+    public virtual async DmTask rewards()
+    {
+        if (rewarded == null || rewarded.mind == null || rewarded.stat == DEAD)
+            return;
+        to_chat(owner, span_boldnotice(I18n.T("You hear something behind you talking... \"Bounty claimed.\"")));
+        playsound(owner, Dm.resource("sound/items/weapons/gun/shotgun/shot.ogg"), 75, FALSE);
+        to_chat(rewarded, span_greentext(I18n.T("You feel a surge of mana flow into you!")));
+        foreach (datum_action_cooldown_spell spell in Dm.each<datum_action_cooldown_spell>(rewarded.actions))
+            await spell.reset_spell_cooldown();
+
+        float need_mob_update = FALSE;
+        need_mob_update += Dm.num(await rewarded.adjust_brute_loss(-25, updating_health: FALSE));
+        need_mob_update += Dm.num(await rewarded.adjust_fire_loss(-25, updating_health: FALSE));
+        need_mob_update += Dm.num(await rewarded.adjust_tox_loss(-25, updating_health: FALSE));
+        need_mob_update += Dm.num(await rewarded.adjust_oxy_loss(-25, updating_health: FALSE));
+        if (need_mob_update != 0)
+            await rewarded.updatehealth();
+    }
+}

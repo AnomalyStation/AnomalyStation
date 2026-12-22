@@ -1348,3 +1348,258 @@ public partial class mob_living_carbon_human : mob_living_carbon
         return dot;
     }
 }
+
+// tg: code/modules/mob/living/carbon/human/human.dm:40 (the static look, the perspective, the threat assessment, the restraints, washing, records, vomiting, gloved hands)
+public partial class mob_living_carbon_human : mob_living_carbon
+{
+    // tg: code/modules/mob/living/carbon/human/human.dm:40
+    public override object get_unconscious_appearance() => get_generic_humanoid_static_appearance();
+
+    // tg: code/modules/mob/living/carbon/human/human.dm:86
+    public override async DmTask<object> reset_perspective(atom new_eye = null, params object[] __extra)
+    {
+        object force_reset = Dm.arg(__extra, 0);
+        // This is in case a species needs to prevent perspective changes in certain cases, like Dullahans preventing perspective changes when they're looking through their head.
+        if (Dm.truthy((dna?.species as datum_species)?.prevent_perspective_change) && !Dm.truthy(force_reset))
+        {
+            update_fullscreen();
+            return null;
+        }
+        return await base.reset_perspective(new_eye, __extra);
+    }
+
+    // tg: code/modules/mob/living/carbon/human/human.dm:408  #define CHECK_PERMIT(item)
+    private static bool needs_permit(obj_item item) => item != null && Dm.truthy(Dm.bitand(item.item_flags, NEEDS_PERMIT));
+
+    // tg: code/modules/mob/living/carbon/human/human.dm:410
+    public override object assess_threat(object judgement_criteria = null, string lasercolor = null, datum_callback weaponcheck = null)
+    {
+        lasercolor ??= "";
+        bool judges(int flag) => Dm.truthy(Dm.bitand(judgement_criteria, flag));
+        if (judges(JUDGE_EMAGGED) || HAS_TRAIT(this, TRAIT_ALWAYS_WANTED))
+            return 10; //Everyone is a criminal!
+
+        float threatcount = judges(JUDGE_CHILLOUT) ? -THREAT_ASSESS_DANGEROUS : 0;
+
+        //Lasertag bullshit
+        if (lasercolor != "")
+        {
+            if (lasercolor == "b") //Lasertag turrets target the opposing team, how great is that? -Sieve
+            {
+                if (wear_suit is obj_item_clothing_suit_redtag)
+                    threatcount += 4;
+                if (Dm.truthy(is_holding_item_of_type(typeof(obj_item_gun_energy_laser_redtag))))
+                    threatcount += 4;
+                if (belt is obj_item_gun_energy_laser_redtag)
+                    threatcount += 2;
+            }
+
+            if (lasercolor == "r")
+            {
+                if (wear_suit is obj_item_clothing_suit_bluetag)
+                    threatcount += 4;
+                if (Dm.truthy(is_holding_item_of_type(typeof(obj_item_gun_energy_laser_bluetag))))
+                    threatcount += 4;
+                if (belt is obj_item_gun_energy_laser_bluetag)
+                    threatcount += 2;
+            }
+
+            return threatcount;
+        }
+
+        //Check for ID
+        obj_item_card_id idcard = get_idcard(FALSE) as obj_item_card_id;
+        threatcount += Dm.num((idcard?.trim as datum_id_trim)?.threat_modifier);
+        if (judges(JUDGE_IDCHECK) && idcard == null && Dm.eq(name, "Unknown"))
+            threatcount += 4;
+
+        //Check for weapons
+        if (judges(JUDGE_WEAPONCHECK) && (idcard == null || !Dm.@in(ACCESS_WEAPONS, idcard.access)))
+        {
+            foreach (obj_item toy_gun in Dm.each<obj_item>(held_items)) //if they're holding a gun
+            {
+                if (needs_permit(toy_gun))
+                    threatcount += 4;
+            }
+            if (needs_permit(belt) || needs_permit(back)) //if a weapon is present in the belt or back slot
+                threatcount += 2; //not enough to trigger look_for_perp() on it's own unless they also have criminal status.
+        }
+
+        //Check for arrest warrant
+        if (judges(JUDGE_RECORDCHECK))
+        {
+            object perpname = get_face_name(get_id_name() as string);
+            switch ((find_record(perpname) as datum_record_crew)?.wanted_status)
+            {
+                case WANTED_ARREST:
+                    threatcount += 5;
+                    break;
+                case WANTED_PRISONER:
+                case WANTED_SUSPECT:
+                case WANTED_PAROLE:
+                    threatcount += 2;
+                    break;
+            }
+        }
+
+        //Check for dresscode violations
+        if (head is obj_item_clothing_head_wizard)
+            threatcount += 2;
+
+        //Check for nonhuman scum
+        object species_id = (dna?.species as datum_species)?.id;
+        if (Dm.truthy(species_id) && !Dm.eq(species_id, SPECIES_HUMAN))
+            threatcount += 1;
+
+        //mindshield implants imply trustworthyness
+        if (HAS_TRAIT(this, TRAIT_MINDSHIELD))
+            threatcount -= 1;
+
+        return threatcount;
+    }
+
+    // tg: code/modules/mob/living/carbon/human/human.dm:574
+    public override object get_all_attached_restraints()
+    {
+        DmList dot = base.get_all_attached_restraints() as DmList;
+        if (Dm.truthy(wear_suit?.breakouttime))
+            Dm.append(ref dot, wear_suit);
+        return dot;
+    }
+
+    // tg: code/modules/mob/living/carbon/human/human.dm:579
+    public override async DmTask<object> cuff_resist(obj_item cuffs = null, object breakouttime = null, float? cuff_break = null)
+    {
+        if (!HAS_TRAIT(this, TRAIT_HULK))
+            return await base.cuff_resist(cuffs, breakouttime, cuff_break);
+        await say(pick(";RAAAAAAAARGH!", ";HNNNNNNNNNGGGGGGH!", ";GWAAAAAAAARRRHHH!", "NNNNNNNNGGGGGGGGHH!", ";AAAAAAARRRGH!"), forced: "hulk");
+        return await base.cuff_resist(cuffs, cuff_break: FAST_CUFFBREAK);
+    }
+
+    // tg: code/modules/mob/living/carbon/human/human.dm:621
+    public override async DmTask<object> wash(object clean_types = null, params object[] __extra)
+    {
+        object dot = await base.wash(clean_types, __extra);
+        if (!Dm.truthy(is_mouth_covered()) && Dm.truthy(await clean_lips()))
+            dot = Dm.bitor(dot, COMPONENT_CLEANED);
+
+        // Wash hands if exposed
+        if (gloves == null && Dm.truthy(Dm.bitand(clean_types, CLEAN_TYPE_BLOOD)) && blood_in_hands > 0 && !Dm.truthy(Dm.bitand(covered_slots, HIDEGLOVES)))
+        {
+            blood_in_hands = 0;
+            await update_worn_gloves();
+            dot = Dm.bitor(dot, COMPONENT_CLEANED);
+        }
+        return dot;
+    }
+
+    // (clear_cuffs, human.dm:659, is not here: the parent already takes off every restraint get_all_attached_restraints lists,
+    // the straight jacket with them, so tg's own branch after it is never reached)
+
+    // tg: code/modules/mob/living/carbon/human/human.dm:670
+    public override void replace_records_name(object oldname = null, object newname = null) // Only humans have records right now, move this up if changed.
+    {
+        var crew_record = find_record(oldname) as datum_record_crew;
+        var locked_record = find_record(oldname, locked_only: TRUE) as datum_record_locked;
+
+        if (crew_record != null)
+            crew_record.name = Dm.str(newname);
+        if (locked_record != null)
+            locked_record.name = Dm.str(newname);
+    }
+
+    // tg: code/modules/mob/living/carbon/human/human.dm:701
+    public override async DmTask<object> vomit(float? vomit_flags = null, Type vomit_type = null, float? lost_nutrition = null, float? distance = null, float? purge_ratio = null)
+    {
+        object flags = vomit_flags ?? (object)VOMIT_CATEGORY_DEFAULT;
+        if (!(Dm.truthy(Dm.bitand(flags, MOB_VOMIT_BLOOD)) && !Dm.truthy(CAN_HAVE_BLOOD(this)) && !HAS_TRAIT(this, TRAIT_TOXINLOVER)))
+            return await base.vomit(vomit_flags, vomit_type, lost_nutrition, distance, purge_ratio);
+
+        if (Dm.truthy(Dm.bitand(flags, MOB_VOMIT_MESSAGE)))
+            visible_message(
+                span_warning(I18n.T("[] dry heaves!", this)),
+                span_userdanger(I18n.T("You try to throw up, but there's nothing in your stomach!")));
+        if (Dm.truthy(Dm.bitand(flags, MOB_VOMIT_STUN)))
+            await Stun(20 * SECONDS);
+        if (Dm.truthy(Dm.bitand(flags, MOB_VOMIT_KNOCKDOWN)))
+            await Knockdown(20 * SECONDS);
+
+        return TRUE;
+    }
+
+    // tg: code/modules/mob/living/carbon/human/human.dm:1074
+    public override object can_touch_acid(atom acided_atom = null, object acid_power = null, object acid_volume = null)
+    {
+        if (gloves != null && Dm.truthy(Dm.bitand(gloves.resistance_flags, UNACIDABLE | ACID_PROOF)))
+            return TRUE;
+        return base.can_touch_acid(acided_atom, acid_power, acid_volume);
+    }
+
+    // tg: code/modules/mob/living/carbon/human/human.dm:1079
+    public override object can_touch_burning(atom burning_atom = null, object acid_power = null, object acid_volume = null)
+    {
+        if (gloves != null && Dm.num(gloves.max_heat_protection_temperature) >= BURNING_ITEM_MINIMUM_TEMPERATURE)
+            return TRUE;
+        return base.can_touch_burning(burning_atom, acid_power, acid_volume);
+    }
+}
+
+// tg: code/modules/mob/living/carbon/human/human.dm:1138
+public partial class mob_living_carbon_human_species_cerulean : mob_living_carbon_human_species
+{
+    // tg: code/modules/mob/living/carbon/human/human.dm:1138
+    [DmParams("mrace", "icon_update", "pref_load", "replace_missing")]
+    public override void set_species(object mrace = null, float? icon_update = null, params object[] __extra)
+    {
+        base.set_species(mrace, icon_update, __extra);
+        var species = dna.species as datum_species;
+        dna.features[FEATURE_FRILLS] = Dm.initial(typeof(datum_sprite_accessory_frills_aquatic), (datum_sprite_accessory a) => a.name);
+        species.mutant_organs[typeof(obj_item_organ_frills)] = Dm.initial(typeof(datum_sprite_accessory_frills_aquatic), (datum_sprite_accessory a) => a.name);
+        Waiting.NoSleep(species.regenerate_organs(this, excluded_zones: Dm.sub(GLOB.all_body_zones, BODY_ZONE_HEAD) as DmList));
+    }
+}
+
+// tg: code/modules/mob/living/carbon/human/human.dm:1144
+public partial class mob_living_carbon_human_species_cerulean_abyss : mob_living_carbon_human_species_cerulean
+{
+    // tg: code/modules/mob/living/carbon/human/human.dm:1133
+    private const float COLOR_AMP_DARKER = 0.33f;
+
+    // tg: code/modules/mob/living/carbon/human/human.dm:1144
+    [DmParams("mrace", "icon_update", "pref_load", "replace_missing")]
+    public override void set_species(object mrace = null, float? icon_update = null, params object[] __extra)
+    {
+        base.set_species(mrace, icon_update, __extra);
+        var species = dna.species as datum_species;
+        string bright = copytext(dna.features[FEATURE_TAIL_FISH_COLOR], 2);
+        float Darker(int start) => min(255, Dm.num(hex2num(copytext(bright, start, start + 2))) * COLOR_AMP_DARKER);
+        dna.features[FEATURE_TAIL_FISH_COLOR] = sanitize_hexcolor(rgb(Darker(1), Darker(3), Darker(5)));
+        object horns = Dm.initial(typeof(datum_sprite_accessory_horns_angler), (datum_sprite_accessory a) => a.name);
+        dna.features[FEATURE_HORNS] = horns;
+        species.mutantlungs = typeof(obj_item_organ_lungs_fish_amphibious);
+        species.mutant_organs = Dm.list(
+            Dm.kv(typeof(obj_item_organ_tail_fish_cerulean_abyss), Dm.initial(typeof(datum_sprite_accessory_tails_fish_cerulean), (datum_sprite_accessory a) => a.name)),
+            Dm.kv(typeof(obj_item_organ_horns), horns),
+            Dm.kv(typeof(obj_item_organ_frills), Dm.initial(typeof(datum_sprite_accessory_frills_aquatic), (datum_sprite_accessory a) => a.name)));
+        Waiting.NoSleep(species.regenerate_organs(this, excluded_zones: GLOB.limb_zones));
+    }
+}
+
+// tg: code/modules/mob/living/carbon/human/human.dm:1182
+public partial class mob_living_carbon_human_species_skeleton_cerulean : mob_living_carbon_human_species_skeleton
+{
+    // tg: code/modules/mob/living/carbon/human/human.dm:1182
+    [DmParams("mrace", "icon_update", "pref_load", "replace_missing")]
+    public override void set_species(object mrace = null, float? icon_update = null, params object[] __extra)
+    {
+        base.set_species(mrace, icon_update, __extra);
+        var species = dna.species as datum_species;
+        foreach (object zone in Dm.each(GLOB.leg_zones))
+            Dm.remove(ref species.bodypart_overrides, zone);
+        dna.features[FEATURE_TAIL_FISH_COLOR] = "#fee5ca";
+        dna.features[FEATURE_FRILLS] = Dm.initial(typeof(datum_sprite_accessory_frills_aquatic), (datum_sprite_accessory a) => a.name);
+        species.mutant_organs[typeof(obj_item_organ_tail_fish_cerulean_skeletal)] = Dm.initial(typeof(datum_sprite_accessory_tails_fish_cerulean_skeleton), (datum_sprite_accessory a) => a.name);
+        species.mutant_organs[typeof(obj_item_organ_frills)] = Dm.initial(typeof(datum_sprite_accessory_frills_aquatic), (datum_sprite_accessory a) => a.name);
+        Waiting.NoSleep(species.regenerate_organs(this));
+    }
+}

@@ -101,6 +101,10 @@ public class MegafaunaLootTests
         var staff = Hold<obj_item_lava_staff>(r, bob);
         turf target = r.In(() => locate(6, 4, 1));
         r.Command(() => Waiting.Detach(staff.ranged_interact_with_atom(target, bob)));
+        Assert.False(RunUntil(r, 60, () => islava(locate(6, 4, 1))), "the toy room's indestructible floor stays");
+        target = r.In(() => Waiting.NoSleep(locate(6, 4, 1).ChangeTurf(typeof(turf_open_floor_iron))) as turf);
+        r.Step(10 * Second);
+        r.Command(() => Waiting.Detach(staff.ranged_interact_with_atom(target, bob)));
         Assert.True(RunUntil(r, 60, () => islava(locate(6, 4, 1))), "the floor turned to lava");
         r.AssertNoRuntimes();
     }

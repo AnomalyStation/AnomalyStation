@@ -189,4 +189,15 @@ public partial class datum_status_effect_stop_drop_roll_hallucinating : datum_st
         }
         return FALSE;
     }
+
+    // tg: code/datums/status_effects/buffs/stop_drop_roll.dm:127
+    public override void stop_rolling_successful()
+    {
+        (hallucination_weakref?.resolve() as datum_hallucination_fire)?.clear_fire();
+
+        owner.visible_message(
+            span_danger(I18n.T("[] stops flailing around on the ground.", owner)),
+            span_notice(I18n.T("You extinguish yourself.")));
+        qdel(this);
+    }
 }

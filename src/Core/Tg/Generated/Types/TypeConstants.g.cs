@@ -118769,6 +118769,10 @@ public static partial class TypeOrder
 29475	spipe cleaner piece
 29499	sconveyor belt
 29501	sthermoplastic tram tile
+#skinned_type
+13696	y/obj/item/stack/sheet/animalhide/carbon/human
+13707	y/obj/item/stack/sheet/animalhide/carbon/lizard
+13710	y/obj/item/stack/sheet/animalhide/carbon/monkey
 #slot
 11723	n
 11725	sWeapon

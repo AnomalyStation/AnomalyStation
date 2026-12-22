@@ -595,3 +595,21 @@ public partial class mob_living_silicon_pai : mob_living_silicon
         return await target.attack_pai_secondary(this, modifiers);
     }
 }
+
+/// Drones use their own attack_drone, so that what refuses them can tell them apart from hands
+// tg: code/_onclick/other_mobs.dm:251
+public partial class mob_living_basic_drone : mob_living_basic
+{
+    // tg: code/_onclick/other_mobs.dm:251
+    public override async DmTask<object> resolve_unarmed_attack(atom attack_target = null, DmList modifiers = null, params object[] __extra)
+    {
+        await attack_target.attack_drone(this, modifiers);
+        return null;
+    }
+
+    // tg: code/_onclick/other_mobs.dm:254
+    public override async DmTask<object> resolve_right_click_attack(atom target = null, DmList modifiers = null)
+    {
+        return await target.attack_drone_secondary(this, modifiers);
+    }
+}

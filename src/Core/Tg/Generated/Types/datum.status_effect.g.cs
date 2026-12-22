@@ -860,9 +860,9 @@ public partial class datum_status_effect_regenerative_core
     }
 }
 
-// tg: code/datums/status_effects/buffs.dm:402
-[DmPath("/datum/status_effect/lightningorb"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_lightningorb : datum_status_effect
+// tg: code/datums/status_effects/buffs.dm:402 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/lightningorb")]
+public partial class datum_status_effect_lightningorb
 {
     // tg: code/datums/status_effects/buffs.dm:402
     public datum_status_effect_lightningorb()
@@ -1434,9 +1434,9 @@ public partial class datum_status_effect_headache_soothed
     }
 }
 
-// tg: code/datums/status_effects/neutral.dm:126
-[DmPath("/datum/status_effect/bounty"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_bounty : datum_status_effect
+// tg: code/datums/status_effects/neutral.dm:126 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/bounty")]
+public partial class datum_status_effect_bounty
 {
     public mob_living rewarded; // tg: code/datums/status_effects/neutral.dm:129
 
@@ -2060,7 +2060,7 @@ public partial class datum_status_effect_stop_drop_roll
 }
 
 // tg: code/datums/status_effects/buffs/stop_drop_roll.dm:98 (the var block of a hand-written class)
-[DmPath("/datum/status_effect/stop_drop_roll/hallucinating"), DmInert]
+[DmPath("/datum/status_effect/stop_drop_roll/hallucinating")]
 public partial class datum_status_effect_stop_drop_roll_hallucinating
 {
     public datum_weakref hallucination_weakref; // tg: code/datums/status_effects/buffs/stop_drop_roll.dm:98
@@ -2398,9 +2398,9 @@ public partial class datum_status_effect_incapacitating_immobilized_wizard_tenta
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wands/wand_tentacle.dm:147
-[DmPath("/datum/status_effect/incapacitating/immobilized/wizard_tentacle/suicide"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_incapacitating_immobilized_wizard_tentacle_suicide : datum_status_effect_incapacitating_immobilized_wizard_tentacle
+// tg: code/modules/projectiles/guns/magic/wands/wand_tentacle.dm:147 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/incapacitating/immobilized/wizard_tentacle/suicide")]
+public partial class datum_status_effect_incapacitating_immobilized_wizard_tentacle_suicide
 {
     // tg: code/modules/projectiles/guns/magic/wands/wand_tentacle.dm:147
     public datum_status_effect_incapacitating_immobilized_wizard_tentacle_suicide()
@@ -2761,9 +2761,9 @@ public partial class datum_status_effect_designated_target
     }
 }
 
-// tg: code/datums/status_effects/debuffs/decloning.dm:5
-[DmPath("/datum/status_effect/decloning"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_decloning : datum_status_effect
+// tg: code/datums/status_effects/debuffs/decloning.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/decloning")]
+public partial class datum_status_effect_decloning
 {
     public float strikes_left = 100; // tg: code/datums/status_effects/debuffs/decloning.dm:11
 
@@ -3078,9 +3078,9 @@ public partial class datum_status_effect_pacify
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wands/wand_pax.dm:50
-[DmPath("/datum/status_effect/pacify/visible"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_pacify_visible : datum_status_effect_pacify
+// tg: code/modules/projectiles/guns/magic/wands/wand_pax.dm:50 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/pacify/visible")]
+public partial class datum_status_effect_pacify_visible
 {
     // tg: code/modules/projectiles/guns/magic/wands/wand_pax.dm:50
     public datum_status_effect_pacify_visible()
@@ -3357,9 +3357,9 @@ public partial class datum_status_effect_static_vision
     }
 }
 
-// tg: code/datums/status_effects/debuffs/strandling.dm:6
-[DmPath("/datum/status_effect/strandling"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_strandling : datum_status_effect
+// tg: code/datums/status_effects/debuffs/strandling.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/strandling")]
+public partial class datum_status_effect_strandling
 {
     public float time_to_remove = 35; // tg: code/datums/status_effects/debuffs/strandling.dm:10
 
@@ -3484,9 +3484,9 @@ public partial class datum_status_effect_slime_leech
     }
 }
 
-// tg: code/datums/status_effects/debuffs/slime/slimed.dm:47
-[DmPath("/datum/status_effect/slimed"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_slimed : datum_status_effect
+// tg: code/datums/status_effects/debuffs/slime/slimed.dm:47 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/slimed")]
+public partial class datum_status_effect_slimed
 {
     public float slime_stacks = 10; // tg: code/datums/status_effects/debuffs/slime/slimed.dm:53
     public object slime_color; // tg: code/datums/status_effects/debuffs/slime/slimed.dm:55
@@ -4166,9 +4166,9 @@ public partial class datum_status_effect_forced_combat_amok
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:52
-[DmPath("/datum/status_effect/cloudstruck"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_cloudstruck : datum_status_effect
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:52 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/cloudstruck")]
+public partial class datum_status_effect_cloudstruck
 {
     // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:52
     public datum_status_effect_cloudstruck()
@@ -5215,9 +5215,9 @@ public partial class datum_status_effect_ice_block_talisman
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wands/wand_bald.dm:108
-[DmPath("/datum/status_effect/bald_flare"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_bald_flare : datum_status_effect
+// tg: code/modules/projectiles/guns/magic/wands/wand_bald.dm:108 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/bald_flare")]
+public partial class datum_status_effect_bald_flare
 {
     // tg: code/modules/projectiles/guns/magic/wands/wand_bald.dm:108
     public datum_status_effect_bald_flare()
@@ -5242,9 +5242,9 @@ public partial class datum_status_effect_levitate
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wands/wand_prank.dm:61
-[DmPath("/datum/status_effect/slippery_death"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_slippery_death : datum_status_effect
+// tg: code/modules/projectiles/guns/magic/wands/wand_prank.dm:61 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/slippery_death")]
+public partial class datum_status_effect_slippery_death
 {
     public object direction; // tg: code/modules/projectiles/guns/magic/wands/wand_prank.dm:65
 

@@ -1055,3 +1055,19 @@ public partial class mob_living_carbon : mob_living
         return dot;
     }
 }
+
+// tg: code/modules/mob/living/carbon/carbon_defense.dm:117
+public partial class mob_living_carbon : mob_living
+{
+    // tg: code/modules/mob/living/carbon/carbon_defense.dm:117
+    public override async DmTask<object> attack_drone(mob_living_basic_drone user = null, DmList modifiers = null)
+    {
+        return null; //so we don't call the carbon's attack_hand().
+    }
+
+    // tg: code/modules/mob/living/carbon/carbon_defense.dm:120
+    public override async DmTask<object> attack_drone_secondary(mob_living_basic_drone user = null, DmList modifiers = null)
+    {
+        return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
+    }
+}

@@ -1423,3 +1423,20 @@ public sealed partial class TgState
     // tg: code/modules/modular_computers/computers/item/computer.dm:41  /obj/item/modular_computer's var/static/list/default_programs
     internal DmList obj_item_modular_computer__default_programs;
 }
+
+// tg: code/modules/modular_computers/computers/item/computer.dm:848
+public partial class obj_item_modular_computer : obj_item
+{
+    // tg: code/modules/modular_computers/computers/item/computer.dm:848
+    public override async DmTask<object> on_saboteur(datum source = null, object disrupt_duration = null)
+    {
+        object dot = await base.on_saboteur(source, disrupt_duration);
+        if (!Dm.truthy(has_light))
+            return dot;
+        await set_light_on(FALSE);
+        update_appearance();
+        await update_item_action_buttons(force: TRUE); //force it because we added an overlay, not changed its icon
+        disabled_time = world.time + Dm.num(disrupt_duration); // COOLDOWN_START, inline
+        return TRUE;
+    }
+}

@@ -76,3 +76,14 @@ public sealed partial class TgState
     // tg: code/game/turfs/closed/_closed.dm:32  /turf/closed/add_large_wall_overlay's var/static/list/wall_overlays (gaps G2, D291)
     internal DmList turf_closed__add_large_wall_overlay__wall_overlays = Dm.list();
 }
+
+// tg: code/game/turfs/closed/_closed.dm:14
+public partial class turf_closed : turf
+{
+    // tg: code/game/turfs/closed/_closed.dm:14
+    public override void AfterChange(object flags = null, object oldType = null)
+    {
+        base.AfterChange(flags, oldType);
+        Dm.remove(ref SSair.high_pressure_delta, this);
+    }
+}

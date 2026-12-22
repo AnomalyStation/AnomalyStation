@@ -323,3 +323,37 @@ public partial class mob_living_carbon : mob_living
     }
 }
 
+// tg: code/modules/mob/transform_procs.dm:172
+public partial class mob : atom_movable
+{
+    // tg: code/modules/mob/transform_procs.dm:172
+    public virtual async DmTask Alienize()
+    {
+        var new_xeno = await transform_into_mob(pick(typeof(mob_living_carbon_alien_adult_hunter), typeof(mob_living_carbon_alien_adult_sentinel), typeof(mob_living_carbon_alien_adult_drone))) as mob_living_carbon_alien_adult;
+        if (new_xeno == null)
+            return;
+
+        to_chat(new_xeno, span_boldnotice(I18n.T("You are now an alien. Hiss.")));
+    }
+
+    // tg: code/modules/mob/transform_procs.dm:179
+    public virtual async DmTask slimeize(object reproduce = null)
+    {
+        var new_slime = await transform_into_mob(typeof(mob_living_basic_slime)) as mob_living_basic_slime;
+        if (new_slime == null)
+            return;
+        if (Dm.truthy(reproduce))
+        {
+            int number = prob(1400f / 1600 * 100) ? 2 : (int)rand(3, 4); //reproduce (has a small chance of producing 3 or 4 offspring)
+            for (int i = 2; i <= number; i++)
+            {
+                var brainless_child = Dm.@new<mob_living_basic_slime>(new_slime.loc);
+                await brainless_child.set_nutrition(Dm.round(nutrition / number));
+                await step_away(brainless_child, new_slime);
+            }
+        }
+
+        new_slime.set_combat_mode(TRUE);
+        to_chat(new_slime, span_boldnotice(I18n.T("You are now a slime. Blorble.")));
+    }
+}

@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL (M6 slice 5, gibbing: a gibbed player's brain keeps their mind in tg's brain mob, transfer_identity): the brain mob
 // whole (its suicide's messages and damage too, its blob_act) but the mouse pointer of a brain in a mech (mechs, M10+)
-// and the policy keywords (the server's policy config, M10).
+// and the policy keywords (only tg's policy verb reads them). Its speech is in brain_say.cs.
 // The var block is generated (D111); the [DmPath] is in _onclick/other_mobs.cs (rules 2.3).
 
 // tg: code/modules/mob/living/brain/brain.dm:1

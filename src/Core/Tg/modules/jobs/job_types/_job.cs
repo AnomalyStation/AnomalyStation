@@ -765,3 +765,18 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         apply_pref_hologram_display(player_client);
     }
 }
+
+// tg: code/modules/jobs/job_types/_job.dm:442
+public partial class datum_outfit_job : datum_outfit
+{
+    // tg: code/modules/jobs/job_types/_job.dm:442
+    public override object get_chameleon_disguise_info()
+    {
+        DmList types = base.get_chameleon_disguise_info() as DmList;
+        Dm.remove(ref types, typeof(obj_item_storage_backpack)); //otherwise this will override the actual backpacks
+        Dm.append(ref types, backpack);
+        Dm.append(ref types, satchel);
+        Dm.append(ref types, duffelbag);
+        return types;
+    }
+}

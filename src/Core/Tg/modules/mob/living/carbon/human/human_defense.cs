@@ -1106,3 +1106,21 @@ public partial class mob_living_carbon_human : mob_living_carbon
         return dot;
     }
 }
+
+// tg: code/modules/mob/living/carbon/human/human_defense.dm:545
+public partial class mob_living_carbon_human : mob_living_carbon
+{
+    // tg: code/modules/mob/living/carbon/human/human_defense.dm:545
+    public override async DmTask help_shake_act(mob_living_carbon helper = null, object force_friendly = null)
+    {
+        if (helper == null)
+            return;
+
+        if (wear_suit != null)
+            wear_suit.add_fingerprint(helper);
+        else
+            w_uniform?.add_fingerprint(helper);
+
+        await base.help_shake_act(helper, force_friendly);
+    }
+}

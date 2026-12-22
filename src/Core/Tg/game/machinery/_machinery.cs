@@ -1569,3 +1569,33 @@ public partial class obj_machinery : obj
         return TRUE;
     }
 }
+
+// tg: code/game/machinery/_machinery.dm:805
+public partial class obj_machinery : obj
+{
+    // tg: code/game/machinery/_machinery.dm:805
+    public override async DmTask<object> base_item_interaction(mob_living user = null, obj_item tool = null, DmList modifiers = null)
+    {
+        if (Dm.truthy(user._listen_lookup?[COMSIG_TRY_USE_MACHINE]) && Dm.truthy(Dm.bitand(user._SendSignal(COMSIG_TRY_USE_MACHINE, Dm.list(user, this)), COMPONENT_CANT_USE_MACHINE_TOOLS)))
+            return ITEM_INTERACT_BLOCKING;
+
+        //takes priority in case material container or other atoms that hook onto item interaction signals won't give it a chance
+        if (tool is obj_item_storage_part_replacer)
+        {
+            update_last_used(user);
+            return await tool.interact_with_atom(this, user, modifiers);
+        }
+
+        object dot = await base.base_item_interaction(user, tool, modifiers);
+        if (Dm.truthy(dot))
+            update_last_used(user);
+        return dot;
+    }
+
+    // tg: code/game/machinery/_machinery.dm:825
+    public override async DmTask on_craft_completion(DmList components = null, datum_crafting_recipe current_recipe = null, atom crafter = null)
+    {
+        await base.on_craft_completion(components, current_recipe, crafter);
+        await RefreshParts();
+    }
+}

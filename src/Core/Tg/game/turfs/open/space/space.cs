@@ -17,8 +17,8 @@ namespace Anomaly.Core.Tg;
 // update_starlight, enable_starlight): a lit space turf is a light source of the server's lumcount, and its light_on is the
 // starlit flag of the client's cell (D116); set_starlight's starlight objects and COMSIG_STARLIGHT_COLOR_CHANGED are presentation;
 // (M5 slice 4) building on space and its turf changes (item_interaction with rods and tiles, ChangeTurf's nearstation area,
-// attempt_lattice_replacement); E13: rcd_vals and rcd_act (the RCD); not here: replace_floor (its callers are
-// M10+, as /turf/open's); acid_act (silicons SI1c) and singularity_act; /turf/open/space/openspace is at the end of this file (DV436). The [DmPath] of /turf/open/space is on
+// attempt_lattice_replacement); E13: rcd_vals and rcd_act (the RCD); replace_floor (what lays floor over
+// space); acid_act (silicons SI1c) and singularity_act; /turf/open/space/openspace is at the end of this file (DV436). The [DmPath] of /turf/open/space is on
 // controllers/subsystem/air.cs, the earliest .dme file that declares it (rules 2.3).
 
 // tg: code/game/turfs/open/space/space.dm:1-43  the starlight globals and procs (rules 7.8, 10.6)
@@ -499,5 +499,22 @@ public partial class turf_open_space_openspace : turf_open_space
             return TRUE;
         }
         return FALSE;
+    }
+}
+
+// tg: code/game/turfs/open/space/space.dm:307
+public partial class turf_open_space : turf_open
+{
+    // tg: code/game/turfs/open/space/space.dm:307
+    public override async DmTask replace_floor(Type new_floor_path = null, object flags = null)
+    {
+        if (!Dm.truthy(Dm.initial(new_floor_path, (turf_open p) => p.overfloor_placed)))
+        {
+            await ChangeTurf(new_floor_path, flags: flags);
+            return;
+        }
+        // Create plating under tiled floor we try to create directly onto space
+        var plating = (turf)turf.dm_identity(await place_on_top(typeof(turf_open_floor_plating), flags: flags) as turf ?? this);
+        await plating.place_on_top(new_floor_path, flags: flags);
     }
 }

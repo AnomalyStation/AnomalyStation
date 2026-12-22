@@ -3894,3 +3894,42 @@ public partial class mob_living : mob
         SEND_SIGNAL(COMSIG_MOB_RUST_HERETIC_ACT, Dm.list(this, target, result));
     }
 }
+
+// tg: code/modules/mob/living/living.dm:316 (the photo's description, being thrown, one-handed mobs)
+public partial class mob_living : mob
+{
+    // tg: code/modules/mob/living/living.dm:316
+    public override object get_photo_description(obj_item_camera camera = null)
+    {
+        DmList holding = Dm.list();
+        float len = Dm.length(held_items);
+        foreach (obj_item held_item in Dm.each<obj_item>(held_items))
+        {
+            if (Dm.length(holding) == 0)
+                Dm.append(holding, I18n.T("[] [] holding \\a []", p_They(), p_are(), held_item));
+            else if (Dm.num(held_items.Find(held_item)) == len)
+                Dm.append(holding, I18n.T(", and \\a []", held_item));
+            else
+                Dm.append(holding, I18n.T(", \\a []", held_item));
+        }
+        return I18n.T("You can also see [] on the photo[][]", this, health < (maxHealth * 0.75f) ? I18n.T(", looking a bit hurt") : "",
+            Dm.length(holding) != 0 ? Dm.text(". [].", holding.Join("")) : ".");
+    }
+
+    // tg: code/modules/mob/living/living.dm:1475
+    public override async DmTask<object> throw_at(atom target = null, object range = null, object speed = null, atom thrower = null, float? spin = null, float? diagonals_first = null, datum_callback callback = null, float? force = null, float? gentle = null, object quickstart = null, Type throw_datum_typepath = null, params object[] __extra)
+    {
+        await stop_pulling();
+        return await base.throw_at(target, range, speed, thrower, spin, diagonals_first, callback, force, gentle, quickstart, throw_datum_typepath, __extra);
+    }
+
+    // tg: code/modules/mob/living/living.dm:2698
+    public override object perform_hand_swap(object held_index = null)
+    {
+        //safeguard for one-handed mobs lol
+        if (Dm.length(held_items) == 1)
+            held_index = 1;
+
+        return base.perform_hand_swap(held_index);
+    }
+}

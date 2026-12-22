@@ -1361,3 +1361,16 @@ public partial class mob_living : mob
         return TRUE;
     }
 }
+
+// tg: code/modules/mob/living/living_defense.dm:791
+public partial class mob_living : mob
+{
+    // tg: code/modules/mob/living/living_defense.dm:791
+    public override async DmTask<object> handle_ricochet(obj_projectile ricocheting_projectile = null)
+    {
+        float face_angle = Dm.num(get_angle_raw(ricocheting_projectile.x, ricocheting_projectile.pixel_x, ricocheting_projectile.pixel_y, ricocheting_projectile.p_y, x, y, pixel_x, pixel_y));
+        float new_angle_s = SIMPLIFY_DEGREES(face_angle + GET_ANGLE_OF_INCIDENCE(face_angle, Dm.num(ricocheting_projectile.angle) + 180));
+        ricocheting_projectile.set_angle(new_angle_s);
+        return TRUE;
+    }
+}

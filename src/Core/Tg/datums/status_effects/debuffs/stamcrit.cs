@@ -123,12 +123,10 @@ public partial class datum_status_effect_incapacitating_stamcrit : datum_status_
     [SignalHandler]
     public virtual void check_remove(datum source = null)
     {
-        if (isbasicmob(owner))
+        if (owner is mob_living_basic basic_owner)
         {
-            // tg: :78-81  a basic mob leaves stamina crit below its stamina_crit_threshold
-            // GAP(lead): /mob/living/basic's staminaloss and stamina_crit_threshold are not declared (basic mobs, a later
-            // milestone); no basic mob takes stamina damage in M2.
-            Dm.NotTranslated("code/datums/status_effects/debuffs/stamcrit.dm:78", "check_remove: a basic mob's stamina_crit_threshold (basic mobs, later)");
+            if (basic_owner.staminaloss < basic_owner.stamina_crit_threshold)
+                qdel(this);
             return;
         }
 

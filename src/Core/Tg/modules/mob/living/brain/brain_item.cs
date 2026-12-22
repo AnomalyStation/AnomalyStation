@@ -986,3 +986,67 @@ public partial class obj_item_organ_brain
         return dot;
     }
 }
+
+// tg: code/modules/mob/living/brain/brain_item.dm:136 (the smooth look, the scanner's traumas, the washing machine, the swap of brains)
+public partial class obj_item_organ_brain : obj_item_organ
+{
+    // tg: code/modules/mob/living/brain/brain_item.dm:136
+    public override async DmTask<object> update_icon_state(params object[] __extra)
+    {
+        icon_state = Dm.text("[][]", Dm.initial(this, (obj_item_organ_brain p) => p.icon_state), Dm.truthy(smooth_brain) ? "-smooth" : "");
+        return await base.update_icon_state(__extra);
+    }
+
+    // tg: code/modules/mob/living/brain/brain_item.dm:262
+    public override object get_status_appendix(object scanpower = null, object add_tooltips = null)
+    {
+        DmList trauma_text = null;
+        foreach (datum_brain_trauma trauma in Dm.each_cast<datum_brain_trauma>(traumas))
+        {
+            string trauma_desc = "";
+            if (Dm.eq(trauma.resilience, TRAUMA_RESILIENCE_BASIC))
+                trauma_desc = conditional_tooltip(I18n.T("Mild "), I18n.T("Repair via brain surgery or medication such as [].", Dm.initial(typeof(datum_reagent_medicine_neurine), "name")), add_tooltips);
+            else if (Dm.eq(trauma.resilience, TRAUMA_RESILIENCE_SURGERY))
+                trauma_desc = conditional_tooltip(I18n.T("Severe "), I18n.T("Repair via brain surgery."), add_tooltips);
+            else if (Dm.eq(trauma.resilience, TRAUMA_RESILIENCE_LOBOTOMY))
+                trauma_desc = conditional_tooltip(I18n.T("Deep-rooted "), I18n.T("Repair via Lobotomy."), add_tooltips);
+            else if (Dm.eq(trauma.resilience, TRAUMA_RESILIENCE_WOUND))
+                trauma_desc = conditional_tooltip(I18n.T("Fracture-derived "), I18n.T("Repair via treatment of wounds afflicting the head."), add_tooltips);
+            else if (Dm.eq(trauma.resilience, TRAUMA_RESILIENCE_MAGIC))
+                trauma_desc = conditional_tooltip(I18n.T("Persistent "), I18n.T("Only repairable via magic."), add_tooltips);
+            else if (Dm.eq(trauma.resilience, TRAUMA_RESILIENCE_ABSOLUTE))
+                trauma_desc = conditional_tooltip(I18n.T("Permanent "), I18n.T("Irreparable under normal circumstances."), add_tooltips);
+            trauma_desc += Dm.str(capitalize(trauma.scan_desc));
+            LAZYADD(ref trauma_text, trauma_desc);
+        }
+        return LAZYLEN(trauma_text) != 0 ? I18n.T("Mental trauma: [].", english_list(trauma_text, and_text: ", and ")) : null;
+    }
+
+    // tg: code/modules/mob/living/brain/brain_item.dm:484
+    public override async DmTask machine_wash(obj_machinery_washing_machine washer = null, params object[] __extra)
+    {
+        await base.machine_wash(washer, __extra);
+        if (Dm.truthy(can_smoothen_out) && !Dm.truthy(smooth_brain))
+        {
+            smooth_brain = TRUE;
+            update_appearance();
+        }
+
+        if (HAS_TRAIT(washer, TRAIT_BRAINWASHING))
+        {
+            await set_organ_damage(0);
+            cure_all_traumas(TRAUMA_RESILIENCE_LOBOTOMY);
+        }
+        else
+            await set_organ_damage(BRAIN_DAMAGE_DEATH);
+    }
+
+    // tg: code/modules/mob/living/brain/brain_item.dm:756
+    public override async DmTask<object> replace_into(mob_living_carbon new_owner = null)
+    {
+        var old_brain = new_owner.get_organ_slot(ORGAN_SLOT_BRAIN) as obj_item_organ_brain;
+        await old_brain.Remove(new_owner, special: TRUE, movement_flags: NO_ID_TRANSFER);
+        qdel(old_brain);
+        return await Insert(new_owner, special: TRUE, movement_flags: NO_ID_TRANSFER | DELETE_IF_REPLACED);
+    }
+}

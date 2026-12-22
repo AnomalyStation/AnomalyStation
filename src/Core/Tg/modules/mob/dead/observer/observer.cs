@@ -1268,3 +1268,15 @@ public partial class mob_dead_observer
         return null;
     }
 }
+
+// tg: code/modules/mob/dead/observer/observer.dm:153
+public partial class mob_dead_observer : mob_dead
+{
+    // tg: code/modules/mob/dead/observer/observer.dm:153
+    public override object get_photo_description(obj_item_camera camera = null)
+    {
+        if (!Dm.truthy(invisibility) || Dm.truthy(camera.see_ghosts))
+            return photo_description;
+        return null;
+    }
+}

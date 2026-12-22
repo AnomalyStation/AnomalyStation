@@ -1079,3 +1079,15 @@ public sealed partial class TgState
     internal DmList obj_machinery_door__Initialize__loc_connections = Dm.list(
         Dm.kv(COMSIG_ATOM_MAGICALLY_UNLOCKED, nameof(obj_machinery_door.on_magic_unlock)));
 }
+
+// tg: code/game/machinery/doors/door.dm:322
+public partial class obj_machinery_door : obj_machinery
+{
+    // tg: code/game/machinery/doors/door.dm:322
+    public override async DmTask<object> attack_tk(mob user = null)
+    {
+        if (Dm.truthy(requiresID()) && !Dm.truthy(await allowed__proc(null)))
+            return null;
+        return await base.attack_tk(user);
+    }
+}

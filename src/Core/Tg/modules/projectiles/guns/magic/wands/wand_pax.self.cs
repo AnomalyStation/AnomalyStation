@@ -39,3 +39,27 @@ public partial class obj_item_gun_magic_wand_pax : obj_item_gun_magic_wand
         return SHAME;
     }
 }
+
+/// Default pacify status effect has no screen alert but this one does
+// tg: code/modules/projectiles/guns/magic/wands/wand_pax.dm:49
+public partial class datum_status_effect_pacify_visible : datum_status_effect_pacify
+{
+    // tg: code/modules/projectiles/guns/magic/wands/wand_pax.dm:52
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        if (!HAS_TRAIT(owner, TRAIT_PACIFISM))
+            owner.visible_message(span_notice(I18n.T("[] seems to relax.", owner)), span_notice(I18n.T("You feel your muscles loosen and your will to fight melt away.")));
+        return await base.on_apply(__extra);
+    }
+
+    // tg: code/modules/projectiles/guns/magic/wands/wand_pax.dm:57
+    public override async DmTask<object> on_remove()
+    {
+        object dot = await base.on_remove();
+        // Might have it from somewhere else
+        if (HAS_TRAIT(owner, TRAIT_PACIFISM))
+            return dot;
+        owner.visible_message(span_warning(I18n.T("[] suddenly tenses up.", owner)), span_notice(I18n.T("You suddenly remember that violence is an option.")));
+        return dot;
+    }
+}

@@ -3107,9 +3107,9 @@ public partial class atom_movable_screen_alert_status_effect_gravity_sickness : 
     }
 }
 
-// tg: code/datums/status_effects/debuffs/strandling.dm:87
-[DmPath("/atom/movable/screen/alert/status_effect/strandling"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_alert_status_effect_strandling : atom_movable_screen_alert_status_effect
+// tg: code/datums/status_effects/debuffs/strandling.dm:87 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/alert/status_effect/strandling")]
+public partial class atom_movable_screen_alert_status_effect_strandling
 {
     // tg: code/datums/status_effects/debuffs/strandling.dm:87
     public atom_movable_screen_alert_status_effect_strandling()
@@ -3164,9 +3164,9 @@ public partial class atom_movable_screen_alert_status_effect_slime_leech : atom_
     }
 }
 
-// tg: code/datums/status_effects/debuffs/slime/slimed.dm:7
-[DmPath("/atom/movable/screen/alert/status_effect/slimed"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_alert_status_effect_slimed : atom_movable_screen_alert_status_effect
+// tg: code/datums/status_effects/debuffs/slime/slimed.dm:7 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/alert/status_effect/slimed")]
+public partial class atom_movable_screen_alert_status_effect_slimed
 {
     // tg: code/datums/status_effects/debuffs/slime/slimed.dm:7
     public atom_movable_screen_alert_status_effect_slimed()

@@ -1988,3 +1988,69 @@ public partial class obj_item_bodypart
         return dot;
     }
 }
+
+// tg: code/modules/surgery/bodyparts/_bodyparts.dm:246 (the fantasy bonuses, the grinder, a painted limb, a destroyed limb's organs)
+public partial class obj_item_bodypart : obj_item
+{
+    // tg: code/modules/surgery/bodyparts/_bodyparts.dm:246
+    public override async DmTask apply_fantasy_bonuses(object bonus = null)
+    {
+        await base.apply_fantasy_bonuses(bonus);
+        unarmed_damage_low = Dm.num(modify_fantasy_variable("unarmed_damage_low", unarmed_damage_low, bonus, minimum: 1));
+        unarmed_damage_high = Dm.num(modify_fantasy_variable("unarmed_damage_high", unarmed_damage_high, bonus, minimum: 1));
+        brute_modifier = Dm.num(modify_fantasy_variable("brute_modifier", brute_modifier, Dm.num(bonus) * 0.02f, minimum: 0.7f));
+        burn_modifier = Dm.num(modify_fantasy_variable("burn_modifier", burn_modifier, Dm.num(bonus) * 0.02f, minimum: 0.7f));
+        wound_resistance = Dm.num(modify_fantasy_variable("wound_resistance", wound_resistance, bonus));
+    }
+
+    // tg: code/modules/surgery/bodyparts/_bodyparts.dm:254
+    public override async DmTask remove_fantasy_bonuses(object bonus = null)
+    {
+        unarmed_damage_low = Dm.num(reset_fantasy_variable("unarmed_damage_low", unarmed_damage_low));
+        unarmed_damage_high = Dm.num(reset_fantasy_variable("unarmed_damage_high", unarmed_damage_high));
+        brute_modifier = Dm.num(reset_fantasy_variable("brute_modifier", brute_modifier));
+        burn_modifier = Dm.num(reset_fantasy_variable("burn_modifier", burn_modifier));
+        wound_resistance = Dm.num(reset_fantasy_variable("wound_resistance", wound_resistance));
+        await base.remove_fantasy_bonuses(bonus);
+    }
+
+    // tg: code/modules/surgery/bodyparts/_bodyparts.dm:327
+    public override async DmTask<object> grind_results()
+    {
+        return Dm.truthy(IS_ORGANIC_LIMB(this)) ? Dm.list() : Dm.list(Dm.kv(typeof(datum_reagent_bone_dust), 10), Dm.kv(typeof(datum_reagent_consumable_liquidgibs), 5));
+    }
+
+    // tg: code/modules/surgery/bodyparts/_bodyparts.dm:1307
+    public override async DmTask update_atom_colour()
+    {
+        await base.update_atom_colour();
+        for (int i = 1; i <= COLOUR_PRIORITY_AMOUNT; i++)
+        {
+            if (atom_colours?[i] is not DmList checked_color)
+            {
+                remove_color_override(LIMB_COLOR_ATOM_COLOR + i);
+                continue;
+            }
+            object actual_color = checked_color[ATOM_COLOR_VALUE_INDEX];
+            if (Dm.eq(checked_color[ATOM_COLOR_TYPE_INDEX], ATOM_COLOR_TYPE_FILTER) && actual_color is DmList color_filter)
+                actual_color = apply_matrix_to_color(COLOR_WHITE, color_filter["color"] as DmList, Dm.truthy(color_filter["space"]) ? Dm.num(color_filter["space"]) : COLORSPACE_RGB);
+            add_color_override(actual_color, LIMB_COLOR_ATOM_COLOR + i);
+        }
+        await update_limb();
+        // Recolors mutant overlays to match new mutant colors
+        foreach (datum_bodypart_overlay_mutant overlay in Dm.each<datum_bodypart_overlay_mutant>(bodypart_overlays))
+            overlay.inherit_color(this, force: TRUE);
+        // Update either owner's bodyparts or our icon if we don't have one
+        if (owner != null)
+            await owner.update_body_parts();
+        else
+            await update_icon_dropped();
+    }
+
+    // tg: code/modules/surgery/bodyparts/_bodyparts.dm:1612
+    public override async DmTask atom_deconstruct(float? disassembled = null)
+    {
+        await drop_organs();
+        await base.atom_deconstruct(disassembled);
+    }
+}

@@ -136,3 +136,35 @@ public partial class datum_status_effect_incapacitating_immobilized_wizard_tenta
         release();
     }
 }
+
+/// This one kills you
+// tg: code/modules/projectiles/guns/magic/wands/wand_tentacle.dm:146
+public partial class datum_status_effect_incapacitating_immobilized_wizard_tentacle_suicide : datum_status_effect_incapacitating_immobilized_wizard_tentacle
+{
+    // tg: code/modules/projectiles/guns/magic/wands/wand_tentacle.dm:3  #define RETRACT_TIME (0.7 SECONDS)
+    private const float RETRACT_TIME = 0.7f * SECONDS;
+
+    // tg: code/modules/projectiles/guns/magic/wands/wand_tentacle.dm:149
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        object dot = await base.on_apply(__extra);
+        await owner.Stun(6 * SECONDS, ignore_canstun: TRUE);
+        return dot;
+    }
+
+    // tg: code/modules/projectiles/guns/magic/wands/wand_tentacle.dm:153
+    public override async DmTask<object> on_remove()
+    {
+        bool had_tentacle = tentacle != null;
+        object dot = await base.on_remove();
+        if (owner == null || !had_tentacle)
+            return dot;
+        owner.visible_message(span_suicide(I18n.T("The tentacle drags [] directly to hell!", owner)));
+        await owner.unequip_everything();
+        Dm.animate(owner, Dm.named("transform", new matrix().Scale(0)), Dm.named("time", RETRACT_TIME));
+        Dm.animate(owner, Dm.named("pixel_y", -12), Dm.named("time", RETRACT_TIME), Dm.named("flags", ANIMATION_PARALLEL));
+        _addtimer(Dm.@new<datum_callback>(owner, nameof(mob.ghostize)), RETRACT_TIME - 1, file: "code/modules/projectiles/guns/magic/wands/wand_tentacle.dm", line: 162);
+        _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.qdel), owner), RETRACT_TIME, file: "code/modules/projectiles/guns/magic/wands/wand_tentacle.dm", line: 163); // QDEL_IN
+        return dot;
+    }
+}

@@ -503,8 +503,6 @@ public partial class turf_open_indestructible : turf_open
     }
 
     // tg: code/game/turfs/open/_open.dm:309  singularity_act(): at the file's end (M5x slice 5).
-    // tg: code/game/turfs/open/_open.dm:312  TerraformTurf(path, new_baseturf, flags, defer_change, ignore_air): not
-    // declared, its root /turf/proc/TerraformTurf (game/turfs/change_turf.dm) is translated with ChangeTurf (M3, M5).
 }
 
 // tg: code/game/turfs/open/_open.dm:316
@@ -1259,6 +1257,16 @@ public partial class turf_open_indestructible : turf_open
 {
     // tg: code/game/turfs/open/_open.dm:309
     public override async DmTask<object> singularity_act()
+    {
+        return null;
+    }
+}
+
+// tg: code/game/turfs/open/_open.dm:312
+public partial class turf_open_indestructible : turf_open
+{
+    // tg: code/game/turfs/open/_open.dm:312
+    public override async DmTask<object> TerraformTurf(object path = null, object new_baseturf = null, object flags = null, params object[] __extra)
     {
         return null;
     }

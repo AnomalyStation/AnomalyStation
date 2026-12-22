@@ -673,3 +673,50 @@ public partial class datum_component_butchering_wearable : datum_component_butch
     }
 }
 
+/// The butchering of a mech's drill
+// tg: code/datums/components/butchering.dm:525
+public partial class datum_component_butchering_mecha : datum_component_butchering
+{
+    // tg: code/datums/components/butchering.dm:527
+    public override async DmTask RegisterWithParent()
+    {
+        await base.RegisterWithParent();
+        RegisterSignal(parent, COMSIG_MECHA_EQUIPMENT_ATTACHED, nameof(enable_butchering));
+        RegisterSignal(parent, COMSIG_MECHA_EQUIPMENT_DETACHED, nameof(disable_butchering));
+        RegisterSignal(parent, COMSIG_MECHA_DRILL_MOB, nameof(on_drill));
+    }
+
+    // tg: code/datums/components/butchering.dm:533
+    public override async DmTask UnregisterFromParent(params object[] __extra)
+    {
+        await base.UnregisterFromParent(__extra);
+        UnregisterSignal(parent, Dm.list(
+            COMSIG_MECHA_DRILL_MOB,
+            COMSIG_MECHA_EQUIPMENT_ATTACHED,
+            COMSIG_MECHA_EQUIPMENT_DETACHED));
+    }
+
+    /// Enables the butchering mechanic for the mecha who has equipped us.
+    // tg: code/datums/components/butchering.dm:542
+    [SignalHandler]
+    public virtual void enable_butchering(datum source = null)
+    {
+        butchering_enabled = TRUE;
+    }
+
+    /// Disables the butchering mechanic for the mecha who has dropped us.
+    // tg: code/datums/components/butchering.dm:547
+    [SignalHandler]
+    public virtual void disable_butchering(datum source = null)
+    {
+        butchering_enabled = FALSE;
+    }
+
+    ///When we are ready to drill through a mob
+    // tg: code/datums/components/butchering.dm:552
+    [SignalHandler]
+    public virtual void on_drill(datum source = null, obj_vehicle_sealed_mecha chassis = null, mob_living target = null)
+    {
+        Waiting.Detach(on_butchering(chassis, target));
+    }
+}

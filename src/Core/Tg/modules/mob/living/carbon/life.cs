@@ -697,3 +697,21 @@ public partial class mob_living_carbon : mob_living
         return heart.Restart();
     }
 }
+
+// tg: code/modules/mob/living/carbon/life.dm:553
+public partial class mob_living_carbon : mob_living
+{
+    // tg: code/modules/mob/living/carbon/life.dm:553
+    public override async DmTask handle_environment(datum_gas_mixture environment = null, object seconds_per_tick = null, params object[] __extra)
+    {
+        float areatemp = Dm.num(await get_temperature(environment));
+
+        if (stat != DEAD) // If you are dead your body does not stabilize naturally
+            await natural_bodytemperature_stabilization(environment, seconds_per_tick);
+        else if (!Dm.truthy(on_fire) && areatemp < bodytemperature) // lowers your dead body temperature to room temperature over time
+            adjust_bodytemperature(areatemp - bodytemperature, null, null, FALSE, TRUE);
+
+        if (!Dm.truthy(on_fire) || areatemp > bodytemperature) // If we are not on fire or the area is hotter
+            adjust_bodytemperature(areatemp - bodytemperature, null, null, TRUE, TRUE);
+    }
+}

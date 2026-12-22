@@ -43,3 +43,15 @@ public sealed partial class TgState
         typeof(obj_item_toy_crayon_spraycan)
     )) as DmList;
 }
+
+// tg: code/datums/components/crafting/tools.dm:134
+public partial class datum_crafting_recipe_jaws_of_recovery : datum_crafting_recipe
+{
+    // tg: code/datums/components/crafting/tools.dm:134
+    [DmParams()]
+    public override async DmTask New(params object[] __extra)
+    {
+        LAZYADD(ref blacklist, typecacheof(typeof(obj_item_crowbar_power_paramedic), ignore_root_path: TRUE));
+        await base.New(__extra);
+    }
+}
