@@ -880,10 +880,10 @@ public static partial class LocomotionSeam
     // the mob steps) and face_atom on a click, which refuses a buckled mob and one unconscious or in crit
     // (_onclick/click.dm:426, IS_UNCONSCIOUS_OR_CRIT). So a dead, unconscious or critical body keeps its dir, a buckled one
     // keeps the dir its chair gives it, and a soft crit mob turns only while it crawls. A mob that steers a remote_control (a
-    // camera eye) keeps its dir too: client/Move relays its keys before any step (mob_movement.dm:107).
+    // camera eye) keeps its dir too: client/Move relays its keys before any step (mob_movement.dm:107); so does an AI, whose keys and view are its eye's.
     internal static bool CanFace(mob_living mob, byte wishDir)
     {
-        if (mob.remote_control != null)
+        if (mob.remote_control != null || isAI(mob))
             return false;
         // DEVIATION(DV421): a leaning mob standing still keeps its back to the wall while the player looks around (tg's lean ends on a
         // turn, and the view turns a player's mob, DV15); a step (COMSIG_MOB_CLIENT_PRE_MOVE) ends the lean as in tg

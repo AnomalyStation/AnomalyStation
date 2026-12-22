@@ -139,6 +139,18 @@ public class AiTests
         var ai = Aiize(r, bob);
         r.In(() => LocomotionSeam.Register(ai));
         int startX = r.In(() => (int)ai.eyeobj.x);
+        var core = r.In(() => ai.loc);
+        float coreDir = r.In(() => ai.dir);
+        // what the player's client predicts the core by: told it may move, it would step the core at each key press
+        void CoreStaysPut() => r.In(() =>
+        {
+            Assert.True(LocomotionSeam.TryGetState(World.Current, ai.dm_id, out _, out Anomaly.Core.Motion.MotionParams p));
+            Assert.False(p.CanMove, "the client does not predict a step of the core");
+            Assert.Same(core, ai.loc);
+            Assert.Equal(coreDir, ai.dir);
+        });
+        r.Step(1);
+        CoreStaysPut(); // before a key is held
         bool between = false;
         for (uint seq = 1; seq <= 10; seq++)
         {
@@ -149,7 +161,11 @@ public class AiTests
         int moved = r.In(() => (int)ai.eyeobj.x) - startX;
         Assert.True(between, "the eye flies between tile centres");
         Assert.InRange(moved, 2, 5); // 0.35 tiles a tick for 10 ticks; tg's AIMove would have stepped 10
-        Assert.Same(r.In(() => ai.loc), r.In(() => get_turf(ai))); // the core stays
+        CoreStaysPut();
+        // the keys let go, the view turned east: the core neither moves nor turns
+        r.In(() => LocomotionSeam.SetFrame(ai, new Anomaly.Core.Motion.MotionInput(11, 0, 0, 0x4000, Anomaly.Core.Motion.MotionInputFlags.None)));
+        r.Step(2);
+        CoreStaysPut();
 
         // DV424: the meson vision switch: tg's SEE_TURFS off and back on
         Assert.True(r.In(() => Dm.truthy(Dm.bitand(ai.sight, SEE_TURFS))), "tg's AI sees turfs");

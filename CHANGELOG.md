@@ -56,6 +56,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- The AI core no longer turns with its player's view: only the camera does.
 - Navigation beacons lie flat on the floor instead of standing up.
 - Curtains can be turned in the map editor.
 - The mouse pointer always stays in the lobby, and the hide-the-interface key (F2) does nothing there.
