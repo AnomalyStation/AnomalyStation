@@ -79,16 +79,12 @@ D433: player content first; the antagonists a normal round meets before the rare
 
 | Id | Antagonist | Parts | Items | Size | Status |
 |---|---|---|---|---|---|
-| A13 | The traitor's leftovers: steal targets, clown car, detomatix; the group's row sweep | 1 | 18 | 1 d | planned |
+| A13 | The traitor's leftovers: steal targets, clown car, detomatix; the group's row sweep | 1 | 18 | 1 d | done (the cars with the clown car and the speedwagon, the hull weakpoints, the chameleon stamp, the sweep) |
 | A14 | Nightmare, paradox clone, slaughter and laughter demons, the wizard's last rows | 2 | 10 | 1.5 d | done (two parts: the nightmare and the paradox clone; the demons and the wizard's last rows) |
 | A15 | Revenant | 1 | 6 | 1.5 d | done (branch a15, 3 parts) |
 | A16 | Spies | 1 | 3 | 1.5 d | done |
 | A17 | Heretic | 6 (a-f) | 35 | 11 d | done (part a done: the core; b1 done: the sacrifice; b2 done: tier one and tier two side knowledge with the curses; b3 done (part 1: the rune carver, the armour, the Mask of Madness, the forced combat; part 2: the Shattered Ritual and the ghoul, the Mansus backdoor; part 3: tier four, Space Phase, the Crimson Cleaver, the Lionhunter's Rifle); c1 done: the Path of Ash; c2 done: the Path of Void and the roundstart ruleset live; d1 done: the Path of Rust; d2 done: the Path of Flesh; e1 done: the Path of Blades; e2 done: the Path of Cosmos; f1 done: the Path of Knock; f2 done: the Path of Moon, so every path is in) |
-| A18 | Blood cult | 3 (a-c) | 30 | 5 d | in progress (parts a and b done: the team, every rune, blood magic, the comms, the dagger and the roundstart ruleset; the cult's gear, structures, soulstone, constructs and the rusted harvester; part c is Nar'Sie) |
-| A19 | Abductors | 2 (a-b) | 11 | 3 d | planned |
 | A18 | Blood cult | 3 (a-c) | 30 | 5 d | done (the team, every rune, blood magic, the comms, the dagger and the roundstart ruleset; the cult's gear, structures, soulstone, constructs and the rusted harvester; the Nar'Sie summoning with its cinematics, the haunted blade, the pets and the bible's exorcism) |
-| A19 | Abductors | 2 (a-b) | 11 | 3 d | in progress (part a done: the team, the ship, the consoles, the gear, the abductees and the ruleset) |
-| A20 | The blob's finish (blob.md B4-B7) | 4 (a-d) | 11 | 6 d | planned |
 | A19 | Abductors | 2 (a-b) | 11 | 3 d | done (a: the team, the ship, the consoles, the gear, the abductees and the ruleset; b: the 16 glands, the dispenser, the recall implant, the posters and the alien fittings) |
 | A20 | The blob's finish (blob.md B4-B7) | 4 (a-d) | 11 | 6 d | done (branch a20) |
 | A21 | Space dragon and the carp rifts | 1 | 3 | 1.5 d | done |
@@ -316,6 +312,8 @@ fix. Off-station (group 3): Ice Box's mounted guns come with A23's cannons only 
 ## 9. Results
 
 (one paragraph per package as it lands)
+
+**A13**. The traitor's leftovers. The cars are live (`vehicles/cars/` whole: the base car with its Climb in, the clown car with its kidnapping, trunk, cannon, dice panel, horn and crash dump, the speedwagon, and the sealed car's actions), with the clown car's uplink entry and the syndicate MMI entry; the hull weakpoints are placed at round start (`place_weakpoints`); the chameleon stamp morphs for a paperwork's stamp. The steal targets' `add_stealing_item_objective` callers, the head of personnel's captain-replacement objective, the spare ID safe, the detomatix disk with the rigged PDA, the syndicate monkey agent's case and the revolution's deconversion by a head blow were found already live; their stale rows are closed and `TraitorLeftoversTests` pins them. `ClownCarGameplayTests` drives the car on MetaStation with a kidnapped passenger until a crash dumps both. Deviations: none. Section 395 of not-translated.md lists the rows; the antagonist group's umbrella rows in the inventory carry their package. Shots: a clown driving the clown car with a passenger inside (`antag me` is not needed: `spawn clowncar` next to a clown, climb in with a bike horn in the car); the uplink's Clown Car entry on a clown traitor.
 
 **A20 a** (the blob's tiles for its creatures and the factory's spores). Protocol version 124 (main holds 122 and 123): a cell solid
 only through `PASSBLOB` things carries MapGrid's `CellFlags.Blob` (the cell flags grow past a byte; a Delta's change is a varint), and

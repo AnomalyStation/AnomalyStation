@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The vermin's migration and the flat satchels hidden under the floor; the hull weakpoints stay inert (a row).
+// The vermin's migration and the flat satchels hidden under the floor; the hull weakpoints.
 
 // tg: code/controllers/subsystem/minor_mapping.dm:3 SUBSYSTEM_DEF(minor_mapping)
 public partial class datum_controller_subsystem_minor_mapping : datum_controller_subsystem
@@ -111,7 +111,21 @@ public partial class datum_controller_subsystem_minor_mapping : datum_controller
     // tg: code/controllers/subsystem/minor_mapping.dm:108
     public virtual void place_weakpoints(object weakpoint_amount = null)
     {
-        Dm.Deferred("code/controllers/subsystem/minor_mapping.dm:108", "place_weakpoints: the hull weakpoints (the weakpoint stays inert, with the void raptor's assault)");
+        if (Dm.num(weakpoint_amount) == 0)
+            return;
+        DmList turfs = find_satchel_suitable_turfs();
+        ///List of areas where weakpoints should not be placed.
+        DmList blacklisted_area_types = get_blacklist_areas();
+        Dm.append(blacklisted_area_types, typeof(area_station_maintenance));
+        while (Dm.length(turfs) > 0 && Dm.num(weakpoint_amount) > 0)
+        {
+            var turf = pick_n_take(turfs) as turf;
+            if (Dm.truthy(is_type_in_list(get_area(turf) as datum, blacklisted_area_types)))
+                continue;
+            var new_point = Dm.@new<obj_effect_weakpoint>(turf);
+            new_point.SEND_SIGNAL(COMSIG_OBJ_HIDE, Dm.list(new_point, turf.underfloor_accessibility));
+            weakpoint_amount = Dm.num(weakpoint_amount) - 1;
+        }
     }
 
     /// Areas for minor_mapping procs to avoid. Mutate or adjust based on use case.

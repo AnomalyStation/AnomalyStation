@@ -277,19 +277,19 @@ public class HudBindingsAndOutfitTests
     }
 
     [Fact]
-    public void AnItemWhoseOwnPickupIsNotTranslatedIsRefusedAndStaysWhereItLies()
+    public void AnItemWhoseOwnEquippedIsNotTranslatedIsRefusedAndStaysWhereItLies()
     {
         var r = new T2Room(4409);
         mob_living_carbon_human bob = r.Join(8, 8, "Bob", name: "bob");
         RecordingSinks sinks = RecordingSinks.Install(r.World);
-        obj_item blade = r.In(() => Dm.@new<obj_item_melee_cultblade>(locate(9, 8, 1))); // gaps S3 made the paper live, gaps DV2 the RWD (the examples until then)
+        obj_item curio = r.In(() => Dm.@new<obj_item_storage_belt_unfathomable_curio>(locate(9, 8, 1)));
         r.In(() =>
         {
-            Assert.True(InertSeam.HasUndeclaredOverride(blade, "pickup")); // cult_items.dm (the cult blade's pickup: the cult, an antagonist, D333)
-            Assert.False(Dm.truthy(Waiting.NoSleep(bob.put_in_hands(blade))));
-            Waiting.NoSleep(blade.attack_hand(bob));
+            Assert.True(InertSeam.HasUndeclaredOverride(curio, "equipped")); // unfathomable_curio.dm:27; every item's own pickup is translated
+            Assert.False(Dm.truthy(Waiting.NoSleep(bob.put_in_hands(curio))));
+            Waiting.NoSleep(curio.attack_hand(bob));
             Assert.Null(bob.get_active_held_item());
-            Assert.Same(locate(9, 8, 1), blade.loc);
+            Assert.Same(locate(9, 8, 1), curio.loc);
         });
         Assert.Contains(sinks.Lines, l => l.Contains("balloon") && l.EndsWith("not ported yet", StringComparison.Ordinal));
         r.AssertNoRuntimes();

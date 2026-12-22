@@ -513,7 +513,6 @@ sends for a ctrl-click on the HUD's health doll (DV72). What they reach that wai
 
 | Where (tg) | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
-| `code/_onclick/item_attack.dm:452` | `attack_effects`: a revolutionary's deconversion by blunt trauma (`mind.has_antag_datum(/datum/antagonist/rev)`, `remove_revolutionary`; `Dm.NotTranslated` behind the antagonist datum, which no mind holds before the antagonists) | a blunt head hit on a conscious revolutionary | M10 (antagonists) | `_onclick/item_attack.cs` |
 | (client) | the own prediction of a confused step: the client predicts the straight wish and is corrected to the server's scrambled step (DV15) | a confused player's walk | (none planned) | `godot/scripts/Shared/Play/OwnPrediction.cs` |
 
 ## 26. EMP left for later (M7 EMP slice, D162)
@@ -745,7 +744,6 @@ technicians' and the chief engineer's `populate_contents_immediate` (`closets/se
 
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
-| `code/game/gamemodes/objective_items.dm:703` | `/obj/item/pipe_dispenser/add_stealing_item_objective` (a generated deferred stub) | the traitors' stealing objectives | M10 (antagonists) | `Generated/LivePartial/obj.g.cs` |
 
 Not a leaf: `mouse_wheeled` (`RPD.dm:579`, the layer change by the mouse wheel) is translated and registered on `COMSIG_MOUSE_SCROLL_ON`
 as tg does, but the client sends no mouse wheel input to the server yet (`/atom/MouseWheel` and `mob/MouseWheelOn` are translated and
@@ -793,7 +791,6 @@ name-wide V3 rule had made it a `Type`. Leaves:
 | tg | what | when it is reached | milestone | C# |
 |---|---|---|---|---|
 | `code/game/objects/items/handcuffs.dm` | `vv_edit_var` of the cable restraints (a live-partial stub; the handcuffs' fantasy bonuses are translated, leftovers LO25) | the admin variable editor | M10+ | (generated stubs) |
-| `code/game/objects/items/weaponry/melee/baton.dm` | `add_stealing_item_objective` of the batons (live-partial stubs; their fantasy bonuses are translated) | an item's examine, the traitors' objectives | M10+ | (generated stubs) |
 
 ## 47. The gun core, the energy guns, the pins and the recharger left for later (M7x slice B)
 
@@ -810,7 +807,6 @@ types tool's `ObjectHoldingVars` (the pin holds its typepath until Initialize, t
 | tg | what | when it is reached | milestone | C# |
 |---|---|---|---|---|
 | `code/modules/projectiles/ammunition/_firing.dm:99` | never: `spread` (`Dm.NotTranslated`), a 2D turf scatter that nothing in tg calls; the guns' spread is our own 3D cone (`ShotGeometry.Scatter`, `ShotSpread`), kept as it is | nothing | never | `modules/projectiles/ammunition/_firing.cs` |
-| `code/game/gamemodes/objective_items.dm:374`, `:805`, `:840` | `add_stealing_item_objective` of the HoS's gun, the laser and the security temperature gun (live-partial stubs) | the traitors' objectives | M10 | (generated stubs) |
 
 ## 48. Ballistic guns, magazines and bullets left for later (M7x slice C)
 
@@ -847,7 +843,6 @@ the gunpoint, the recharger's battle rifle branch and the WT-550 and battle rifl
 |---|---|---|---|---|
 | `code/datums/components/fullauto.dm:128`, `:218` | a press or a drag over a click catcher or a screen object: `parse_caught_click_modifiers` (the turf under the catcher; `Dm.NotTranslated`); the first-person client sends the world thing under the crosshair, never a catcher | never in the first-person client | the 2D client's click catcher | `datums/components/fullauto.cs` |
 | `code/modules/projectiles/guns/ballistic/automatic.dm:89` | the WT-550's `add_bayonet_point` (`Dm.Deferred`): the bayonet mount | a gun's init | after the core version (attachments, ROADMAP) | `guns/ballistic/shotgun.cs`, `automatic.cs` |
-| `code/game/gamemodes/objective_items.dm:143`, `:386`, `:823` | `add_stealing_item_objective` of the double-barrel, the compact combat shotgun and the riot shotgun (live-partial stubs) | the traitors' objectives | M10 | (generated stubs) |
 | `code/datums/components/scope.dm:59`, `:253`, `cursor_catcher.dm:41-66`, `scope.dm:217-231` | the 2D scope view: `process` (panning the client's pixel offsets), the tracker's cursor tracking (`MouseEntered`, `MouseMove`, `calculate_params`, the scope's `Click`) and `stop_zooming`'s pan back (live-partial rows); DV98 zooms the first-person field of view instead and `given_turf` stays null, so `on_gun_fire` never redirects a shot | never in the first-person client | the 2D client | `datums/components/scope.cs`, `game/objects/effects/cursor_catcher.cs` |
 
 ## 50. The reagent holder and metabolism left for later (M8 slice A)
@@ -903,7 +898,6 @@ Leaves:
 | tg | what | when it is reached | milestone | C# |
 |---|---|---|---|---|
 | `code/modules/mob/dead/observer/observer.dm:417` | `send_revival_notification`: `window_flash(client)`, the game window's taskbar flash (`Dm.Deferred`) | a body being defibrillated | M9 (the client window) | `modules/mob/dead/observer/observer.cs` |
-| `code/game/gamemodes/objective_items.dm:922` | the CMO's defibrillator as a traitor's stealing objective (`live-partial.txt`) | a traitor objective | M10 (objectives) | (generated stub) |
 
 ## 54. Reagent containers and delivery left for later (M8 slice C, D190, D192)
 
@@ -1108,7 +1102,7 @@ the PDA presets (`role_tablet_presets.dm`), `file_system/computer_file.dm`, `pro
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `pda.dm:92`, `messenger_program.dm:294`, `:324`, `:767`, `send_rigged_message`, `message.dm` `emag_act` | the detomatix and other virus disks, a rigged PDA's explosion, a silicon's camera picture, the message monitor's emag | antagonists, silicons | M10+ | `pda.cs`, `messenger_program.cs`, `message.cs` |
+| `pda.dm:92`, `messenger_program.dm:294`, `:324`, `:767`, `send_rigged_message`, `message.dm` `emag_act` | a silicon's camera picture, the message monitor's emag (the detomatix and the other virus disks and the rigged PDA's explosion are live) | antagonists, silicons | M10+ | `pda.cs`, `messenger_program.cs`, `message.cs` |
 
 ## 75. Grabs, the offering and the hand items (M9 slice F, D263)
 
@@ -1218,7 +1212,7 @@ Not translated, each recorded at its site:
 
 | What | When | Where |
 |---|---|---|
-| the console's ninja drain, the cross-server messages (the emag came with G1a; the hacks, the syndicate console, the nuke codes and the spare ID safe codes with gaps CM1: section 200 lists what is left) | after M10 (antagonists, other servers) | `communications.cs` (live-partial stubs) |
+| the cross-server messages (the emag came with G1a; the hacks, the syndicate console, the nuke codes and the spare ID safe codes with gaps CM1: section 200 lists what is left) | after M10 (antagonists, other servers) | `communications.cs` (live-partial stubs) |
 | the hulks' and rust's effect on titanium walls | after M10 | `mineral_walls.cs` (live-partial stubs) |
 
 ## 81. The heads of staff (M10 slice G2, D274)
@@ -1233,7 +1227,7 @@ Not translated, each recorded at its site:
 
 | What | When | Where |
 |---|---|---|
-| the HoP's traitor objective and mail goodies, the rust heretic on the spare ID safe, the safe frame's emag | after M10 (antagonists, the mail) | live-partial stubs |
+| the HoP's mail goodies (the objective, the safe frame's emag and the spare ID safe are live) | after M10 (antagonists, the mail) | live-partial stubs |
 
 ## 82. The round's end and restart (M10 slice H)
 
@@ -1560,7 +1554,6 @@ scrubs. Deferred leaves (`Dm.Deferred`) and `live-partial.txt` rows (section "Ga
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/modules/clothing/suits/wintercoats.dm:551`, `:564`, `suits/jobs.dm:471` | the engineering winter coat's and hood's and the atmospherics overalls' `emissive_appearance` lights (DEVIATION DV12) | a worn coat, hood or overalls | never as such (emissives, DV12) | `modules/clothing/suits/wintercoats.cs`, `jobs.cs` |
-| `code/game/gamemodes/objective_items.dm:267`, `:437` | `add_stealing_item_objective` of the lawyer's badge and the captain's medal (live-partial rows) | the traitors' steal objectives | M10+ (antagonists) | (generated stubs) |
 | `code/datums/components/bubble_icon_override.dm`, `badges.dm:17` | the lawyer's badge's `accessory_equipped` does not call its parent in tg, so the badge's bubble is registered only when it is already worn at init; the port keeps it. The speech bubble itself is the client's `bubble_icon` (not drawn yet) | speaking in the badge | (tg's own, the client's speech bubbles) | `datums/components/bubble_icon_override.cs` |
 
 ## 104. The creatures' AI core (C1, D298)
@@ -1613,8 +1606,6 @@ Package C3 makes every bot of tg live with its controller, tree, leaves and stra
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `space_fauna/` `meteor_heart/`, `supermatter_spider.dm` | tied to an antagonist or event not ported (the meteor heart; the morph came with group 3's A10, the demons with the wizard and section 396, the revenant with group 4's A15, the space dragon with A21 (section 403), the giant spiders with A22 (section 404), the changeling's headslug came with gaps K1, the restaurant's robot customers with gaps KT1) or to the cascade | their antagonist or event | with them | none |
-| `controllers/subsystem/minor_mapping.dm:108` | the hull weakpoints (the type is inert); the migration and the flat satchels under the floor run (LO14) | round start | M10+ | `controllers/subsystem/minor_mapping.cs` |
-| `controllers/subsystem/minor_mapping.dm:63`, `:108` | the flat satchels under the floor and the hull weakpoints (both types inert); the migration itself runs | round start | M10+ | `controllers/subsystem/minor_mapping.cs` |
 | `datums/components/butchering.dm` recycler, mecha, wearable | the recycler's, the mech drill's and the wearable's variants (a person's limb, the replacement limb and the neck slice are translated) | a recycler, a mech | M10+ | `datums/components/butchering.cs` |
 | `magicarp.dm`, `projectiles/projectile/magic*` | the magic bolts are inert objects (a magicarp fires them, they only fly and hit) | a wizard | that antagonist | `space_fauna/carp/carp.cs` |
 
@@ -1626,7 +1617,6 @@ Beyond the list, what a monkey's body needed: `/obj/item/organ/tail` and the tai
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `generic_behaviors/keep_playing_instrument.dm`, `play_instrument.dm`, `setup_instrument.dm` | the instruments are inert; `generic_play_instrument` only runs for a tamed monkey holding one, and then it blocks at the inert leaf | a player handing Pun Pun an instrument | music | none |
-| `modules/antagonists/syndicate_monkey/`, `_common/antag_spawner.dm:414-452`, `storage/toolboxes/weapons.dm:255` `monkeycase`, `shotgun.dm:421` | the syndicate monkey agent with its uplink, the monkey gun case (its monkeylock pin came with gaps GU1): antagonists and uplinks, none on Meta, each pulls in a host that is not live | an uplink, a science crate | antagonists | (inert) |
 | `code/modules/mob/living/carbon/human/monkey.dm:92` | the legacy `Punpun.sav` converter (tg's old format, no such file exists here) | none | never | `carbon/human/monkey.cs` |
 
 ## 112. Security and detective gear (J4, D298)
@@ -1637,7 +1627,6 @@ Package J4 makes live the detective's work (`modules/detectivework/` whole, the 
 |---|---|---|---|---|
 | `game/objects/structures/detectiveboard.dm:107` | an evidence photo's picture in the window (`browse_rsc` of the photo's image into a tgui window: the client's tgui pictures take no browse_rsc names yet; the card shows its name and description) | a photo on the board | with the tgui pictures' browse_rsc names | `game/objects/structures/detectiveboard.cs` |
 | `code/modules/clothing/masks/hailer.dm:64` | the hailer mask's voice filter, an ffmpeg filter graph: the client plays filter graphs plain (DV262) | speaking through it | when filter graphs are rebuilt | `modules/clothing/masks/hailer.cs` |
-| live-partial rows of section "Gaps J4" | the traitor's steal objectives, the megaphone's suicide (the grenades' fantasy bonuses are translated, leftovers LO25) (the screentips are translated, leftovers LO3) | their systems | M10+ | generated stubs |
 
 ## 113. The last creatures (C6, D298)
 
@@ -1755,7 +1744,6 @@ NoticeBoard, Photocopier, Fax, NtosFaxBond. The deferred leaves and what stays i
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `paperwork.dm:65` | the chameleon stamp's `update_look` (`Dm.Deferred`): the chameleon actions are inert | a chameleon stamp on paperwork | antagonists | `paperwork/paperwork.cs` |
 | `fax.dm:366` | `send_special`'s request manager entry and the admins' fax message (`Dm.Deferred`; the forced fax in a supply pod came with gaps P4d) | a fax to CentCom or the Syndicate | admin tooling | `paperwork/fax.cs` |
 | `paper.dm:516`, `stamps.dm:22` | the stamps' and logos' tgui assets: the client draws the stamps from tg's icons (DV44, DV300 proposed) | the PaperSheet window | DV300 | `paperwork/paper.cs` |
 
@@ -2098,7 +2086,6 @@ criminal check counts a missing record as wanted), and the mode button of the ma
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `uplink_items/job.dm:88`, `:280` | the syndicate MMI (the silicons) and the clown car (the vehicles): out of this campaign (the owner), their entries stay hidden (the springlock module's is sold since gaps MO2) | those jobs' uplinks | their campaigns | (generated) |
 | live-partial rows of section "Syndicate G4b" | the magic gun's `vv_edit_var` (the variable editor, D275; the magic guns' fantasy bonuses are translated, leftovers LO25); the transfer valve's screentips are translated (leftovers LO3) | an admin's var edit or event item | M10+ | the generated stubs |
 | `transfer_valve.dm:276` | a heretic's cosmic field that keeps the valve shut (`GLOB.active_cosmic_fields` not declared; `Dm.Deferred`, as the grenade's) | opening the valve near one | the heretics (antagonists) | `transfer_valve.cs` |
 
@@ -2115,7 +2102,6 @@ regulator, the modular computer console and the modular computer itself (the PDA
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| 1 `emag_act` proc of an inert type (recounted, LO23; the sleeper's is live with the sleeper, LO27; the wizard's magical energy cannon's and the luxury shuttle's scanner gate's are live with `shuttle/misc/special.cs`; the fat sucker's is live with the fat sucker, LO30): the clown car's (`clowncar.dm:180`, with the cars); every other type with an `emag_act` is live | it comes with the cars; until then the clown car is inert and an emag does nothing to it | an emag on one of them | their packages | (generated) |
 
 Translated (stage G1b): `clothing/chameleon/` but the drones' camogear: the chameleon change action (`_chameleon_action.dm` whole: the
 disguise list, the look copied from the picked type with its greyscale icons, the EMP's 30 seconds of random looks), the outfit action
@@ -2985,7 +2971,7 @@ Translated whole: `structures/janitor.dm`, `suits/wetfloor.dm`, `vehicles/ridden
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `riding/riding_vehicle.dm:400-442` | the speedwagon's riding (the rest of the file is live: the secway's with gaps SE1, the lava and dragon boats' with gaps LV5, the others with leftovers LO18) | riding the admin speedwagon | with the cars (the clown car) | `datums/components/riding/riding_vehicle.cs` |
+| `riding/riding_vehicle.dm:400-442` | the speedwagon's riding (the rest of the file is live: the secway's with gaps SE1, the lava and dragon boats' with gaps LV5, the others with leftovers LO18) | riding the admin speedwagon | never (the speedwagon is sealed with no ridable element: tg's riding code for it is unreachable) | `datums/components/riding/riding_vehicle.cs` |
 
 
 ## 194. The fabricators (gaps RD1, D333)
@@ -3065,7 +3051,6 @@ Scrapheap Challenge with its modular pieces, the Arena with its arena level, and
 and the shuttle catastrophe offer them. The messages to CentCom and the Syndicate and the status display messages were live
 since M10 slice G5 and gaps W1 (tested in `Gaps/CommsCM1Tests.cs`).
 | `communications.dm:331-377`, `:492-509`, `:568-579`, `:682-702`, `:772-776`; `CommunicationsConsole/Main.tsx:283-330` | the cross-sector messages: the `sendToOtherSector` act (`Dm.Deferred`), `send_cross_comms_message`, the admins' reject link (`Topic`) and `can_send_messages_to_other_sectors` (live-partial stubs), the sectors of the window data and its Allied Sectors section: they need other servers named in `cross_server` (inert) and tg's server-to-server topic (`send2otherserver`) | a server configured with other servers | other servers (no package) | `communications.cs`, `CommunicationsConsole.cs` |
-| `modules_ninja.dm:389-406` | the space ninja's drain of the console (`ninjadrain_act`, `ninjadrain_charge`, live-partial stubs) and its hacker module, the only caller of `try_hack_console`; the hack's pirate and fugitive results start inert rulesets (DV346) | the space ninja | the space ninja (antagonists paused, D333) | live-partial |
 | `elements/nullrod_core.dm:39` | the unlock of Shuttle 667 by a null rod erasing a cult rune is live (A18); the Tombstone's (the zombies), the Lepton's (the wabbajack), the blob's, the biohazard disease's and the medisim dome's unlocks are live: the shuttle shows in the catalogue with its prerequisite and cannot be bought | the catalogue | the spirits | their systems |
 ## 202. The experimentor and the relics (gaps RD4, D333)
 Translated whole: `research/experimentor/` (`experimentor.dm` with the Experimentor window, `experiments.dm`, `wires.dm`,
@@ -3800,7 +3785,6 @@ lizard and an ash walker with digitigrade legs, standing and lying, and his seve
 report); no 2D limb is a human's, so the owner's "own limbs" is asked back as the 3D models' question (D338). Left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `vehicles/cars/car.dm:27` | the cars' Climb in (the clown car's kidnapping too): the cars are inert | the clown car | the vehicles' campaign | (generated) |
 | `species_parts/lizard_bodyparts.dm` | an owner question: the lizard's 3D body (D338 draws the species on the human billboard with tg's lizard sprites, which the client already shows); the lizard body and its digitigrade legs are already in `required-models.md` (gaps SP1) | a lizard | the owner's answer | (none) |
 | `modules_supply.dm:192` `bump_mine` | an owner question: the sphere's excavation still digs on the bump (tg's), the drill's only bump-dig left | a mining MOD in sphere mode | the owner's answer | `modules/mod/modules/modules_supply.cs` |
 
@@ -4739,7 +4723,6 @@ tg's `give_award` and `get_award_status` calls are live at every ported site (in
 |---|---|---|---|---|
 | `antagonists/cult/cult_items.dm:668`, `cult/runes.dm:684` | the cultists' shuttle curse and Nar'Sie's summoning achievements | the blood cult | group 4: the cult | none |
 | `heretic/knowledge/rust_lore.dm:250` | the Rust path's ascension achievement (`heretic_knowledge.dm:847`, the other ascensions', is live) | the heretic's Rust final knowledge, inert | group 4: the heretic | none |
-| `vehicles/cars/clowncar.dm:86`, `:316` | the clown car's Round and Full and The Best Driver achievements | the clown car (the clown's uplink) | group 4: the traitor's clown items | none |
 | `datums/components/style/style.dm:177`, `:183` | the style meter's high score | the style meter (section 115's row) | with the style meter | none |
 
 ## 362. tg's stat panel (B3, D430)
@@ -5085,6 +5068,9 @@ legacy mode (its unlisted jobs: DV1392). DV181 is retired. What is left:
 |---|---|---|---|---|
 | `entries/jobs.dm:51-203` (`generate_config`, `import_config_from_txt`, `regenerate_job_config`, `generate_blank_job_config`, `generate_job_config_excluding_legacy`, `export_toml`), `admin/verbs/config_helpers.dm:3` | the admin verb Generate Job Configuration: a fresh `jobconfig.toml` from the codebase's values, `jobs.txt` or the old TOML, sent to the admin's computer | an admin with R_SERVER, the Server tab | waits for a file download to the client (BYOND's `ftp()`, none in the client, as the outfit's and the circuit's exports) and `rustg_toml_encode`; a host copies tg's own `config/jobconfig.toml` (docs/hosting.md) | `controllers/configuration/entries/jobs.cs` |
 | `_job_configs.dm:16-22` | `New`'s check that `datum_var_name` names a job var | tg's unit tests only (`PERFORM_ALL_TESTS(focus_only/missing_job_datum_variables)`) | never (FALSE in production, rules 1.7) | `datums/job_configs/_job_configs.cs` |
+## 395. The traitor's leftovers (antagonists.md A13)
+Part 1 translated `vehicles/cars/` whole (`car.dm`, `clowncar.dm`, `speedwagon.dm`) with the sealed car's actions in `vehicle_actions.dm`, and the clown car's and the syndicate MMI's uplink entries (`uplink_items/job.dm:88`, `:280`), which the regen unhid. Part 2 found the steal targets' callers (`objective_items.dm`), the head of personnel's objective and the spare ID safe already live. Part 3 placed the hull weakpoints (`minor_mapping.dm:108`) and made the chameleon stamp morph for paperwork (`paperwork.dm:65`); the detomatix and the rigged PDA (`pda.dm:92`, `messenger_program.dm:294`, `:767`), the monkey agent's case (`antag_spawner.dm:414-452`) and the head-blow deconversion (`item_attack.dm:452`) were already live. The Round and Full and The Best Driver awards are given by the clown car. Closed rows: the steal targets' stubs and the Gaps J4 live-partial row, the weakpoints, the monkey agent, the chameleon stamp, the job uplink entries, the clown car's emag, the cars' Climb in and the clown car's achievements; the speedwagon's riding is reclassified as never. Left: the silicon's camera picture in the messenger (silicons) and the message monitor's emag.
+
 ## 396. The nightmare, the paradox clone, the demons and the wizard's last rows (antagonists.md A14)
 Part 1 translated the nightmare antagonist (`antagonists/nightmare/nightmare.dm` whole: the datum with its dulled moods, the
 preview outfit, the fluff objective), the Terrorize spell its brain grants an antagonist (`spell_types/pointed/terrorize.dm`) with

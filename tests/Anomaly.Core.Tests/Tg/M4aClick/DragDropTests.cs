@@ -15,7 +15,7 @@ namespace Anomaly.Core.Tests.Tg.M4aClick;
 /// (tg's storage on_mousedrop_onto, the defib unit test's shape); onto its wearer it opens; a storage dragged onto a table dumps its
 /// contents onto the table's tile after tg's 2 s; the held item dragged onto a storage goes in; items dragged within an open storage
 /// reorder (the item's mousedrop_receive, the free cell's); an open closet takes an item dragged onto it; a drag onto the dragged thing
-/// itself or a quick short one is tg's click; the client's drag bookkeeping is reset by the drop; an inert type's own receiver is refused.
+/// itself or a quick short one is tg's click; the client's drag bookkeeping is reset by the drop; every type's own receiver is translated.
 /// </summary>
 public class DragDropTests
 {
@@ -226,21 +226,14 @@ public class DragDropTests
     }
 
     [Fact]
-    public void AnInertTypesOwnReceiverIsRefusedNotRunAsItsParents()
+    public void EveryTypesOwnReceiverIsTranslatedSoNoDropIsRefused()
     {
+        // no type's own mouse_drop_receive is untranslated any more, so there is none left to show the guard's refusal with: this fails
+        // when the generated table names one again
         Assert.Contains("mouse_drop_receive", InertSeam.GuardedProcs);
         Assert.Contains("mouse_drop_dragged", InertSeam.GuardedProcs);
-        var (r, bob) = Room(9109);
-        obj_machinery_abductor_experiment scanner = r.In(() => Dm.@new<obj_machinery_abductor_experiment>(locate(5, 4, 1)));
-        turf spot = T(r, 4, 5);
-        obj_item thing = Thing(r, spot);
-        Drop(r, bob, thing, scanner);
-        r.In(() =>
-        {
-            Assert.Same(spot, thing.loc);
-            Assert.Contains(DmWorldState.Of(r.World).DeferredSites, k => k.Contains("mouse_drop_receive", StringComparison.Ordinal));
-        });
-        r.AssertNoRuntimes();
+        foreach (Type type in Dm.each_cast<Type>(Dm.typesof(typeof(atom))))
+            Assert.False(UndeclaredOverrides.Has(type, "mouse_drop_receive"), type.Name + "'s own mouse_drop_receive is not translated");
     }
 
     private static object[] Nums(DmList list) => Dm.each_cast<object>(list).Select(x => (object)Dm.num(x)).ToArray();

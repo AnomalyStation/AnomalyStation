@@ -10,12 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 58 rows over 35 types.
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 37 rows over 24 types.
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 40 rows over 25 types.
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 35 rows over 22 types.
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 34 rows over 21 types.
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 28 rows over 18 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 22 rows over 16 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -42,9 +37,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_style_meter), "interact_with_atom"), // /obj/item/style_meter (tg: code/datums/components/style/style_meter.dm:33)
         (typeof(obj_item_storage_belt_unfathomable_curio), "dropped"), // /obj/item/storage/belt/unfathomable_curio (tg: code/modules/antagonists/heretic/items/unfathomable_curio.dm:37)
         (typeof(obj_item_storage_belt_unfathomable_curio), "equipped"), // /obj/item/storage/belt/unfathomable_curio (tg: code/modules/antagonists/heretic/items/unfathomable_curio.dm:27)
-        (typeof(obj_item_melee_cultblade_haunted), "dropped"), // /obj/item/melee/cultblade/haunted (tg: code/modules/antagonists/cult/cult_items.dm:459)
-        (typeof(obj_item_melee_cultblade_haunted), "equipped"), // /obj/item/melee/cultblade/haunted (tg: code/modules/antagonists/cult/cult_items.dm:451)
-        (typeof(obj_item_melee_cultblade_haunted), "ui_action_click"), // /obj/item/melee/cultblade/haunted (tg: code/modules/antagonists/cult/cult_items.dm:263)
         (typeof(obj_item_melee_sickly_blade_cursed), "attack_self_secondary"), // /obj/item/melee/sickly_blade/cursed (tg: code/modules/antagonists/heretic/items/heretic_blades.dm:265)
         (typeof(obj_item_melee_sickly_blade_cursed), "equipped"), // /obj/item/melee/sickly_blade/cursed (tg: code/modules/antagonists/heretic/items/heretic_blades.dm:287)
         (typeof(obj_item_melee_sickly_blade_cursed), "interact_with_atom"), // /obj/item/melee/sickly_blade/cursed (tg: code/modules/antagonists/heretic/items/heretic_blades.dm:296)
@@ -57,11 +49,5 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_effect_beam), "singularity_act"), // /obj/effect/beam (tg: code/game/objects/effects/misc.dm:15)
         (typeof(obj_effect_beam), "singularity_pull"), // /obj/effect/beam (tg: code/game/objects/effects/misc.dm:18)
         (typeof(obj_structure_spawner_sentient_proteon_spawner), "handle_deconstruct"), // /obj/structure/spawner/sentient/proteon_spawner (tg: code/game/objects/structures/spawner.dm:295)
-        (typeof(obj_vehicle_sealed_car), "atom_destruction"), // /obj/vehicle/sealed/car (tg: code/modules/vehicles/cars/car.dm:85)
-        (typeof(obj_vehicle_sealed_car), "attack_hand"), // /obj/vehicle/sealed/car (tg: code/modules/vehicles/cars/car.dm:48)
-        (typeof(obj_vehicle_sealed_car), "mouse_drop_receive"), // /obj/vehicle/sealed/car (tg: code/modules/vehicles/cars/car.dm:27)
-        (typeof(obj_vehicle_sealed_car_clowncar), "atom_destruction"), // /obj/vehicle/sealed/car/clowncar (tg: code/modules/vehicles/cars/clowncar.dm:191)
-        (typeof(obj_vehicle_sealed_car_clowncar), "item_interaction"), // /obj/vehicle/sealed/car/clowncar (tg: code/modules/vehicles/cars/clowncar.dm:102)
-        (typeof(obj_vehicle_sealed_car_clowncar), "take_damage"), // /obj/vehicle/sealed/car/clowncar (tg: code/modules/vehicles/cars/clowncar.dm:96)
     };
 }

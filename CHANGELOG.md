@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- The clown car: a clown traitor can buy it, drive it, kidnap rammed crew into its trunk and fire them from its cannon; hull weakpoints now hide in the station's floors.
 - The Syndicate battlecruiser: a traitor's coordinates card at the communications console calls the SBC Starfury, a ship in deep space whose crew ghosts can take.
 - Blob infection: a crewman can become a blob host and pop into a core; cell cultures grow free blob spores that a ghost can play.
 - The space ninja: a midround antagonist with the ninja suit (cloak, hacker gloves, energy net, adrenaline boost), the energy katana and its dash, throwing stars and a spider charge.

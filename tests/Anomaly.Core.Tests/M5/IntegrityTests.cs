@@ -271,16 +271,13 @@ public class IntegrityTests
     public void ATypeWhoseOwnDamageProcsAreNotTranslatedTakesNoDamage()
     {
         var r = new AudioRoom(10, 10, seed: 5108);
-        // the ninja's energy net has its own play_attack_sound, not translated: the guard refuses the damage (DV27)
-        // (the meteor heart ruin's fluff is translated since its domain props were, the locker of M5 slice 1 is translated since M5 slice 7, the cable since M5 slice 10, the disposal pipe since D325,
-        // the cardboard cutout since syndicate G3c, the secure crate since syndicate G4c, the pinata since syndicate N2b, the
-        // projected forcefield since gaps DV2)
-        var closet = Place<obj_structure_energy_net>(r, 5, 5);
+        // the cult's eldritch gateway has its own handle_deconstruct, not translated: the guard refuses the damage (DV27)
+        var gateway = Place<obj_structure_spawner_sentient_proteon_spawner>(r, 5, 5);
         r.Step(Second);
-        float start = Integrity(r, closet);
-        Assert.Null(Hit(r, closet, 50, BRUTE, ""));
-        Assert.Equal(start, Integrity(r, closet));
-        Assert.True(r.In(() => InertSeam.MissingDamageOverride(closet)));
+        float start = Integrity(r, gateway);
+        Assert.Null(Hit(r, gateway, 50, BRUTE, ""));
+        Assert.Equal(start, Integrity(r, gateway));
+        Assert.True(r.In(() => InertSeam.MissingDamageOverride(gateway)));
         var window = Place<obj_structure_window>(r, 6, 6);
         Assert.False(r.In(() => InertSeam.MissingDamageOverride(window)));
         r.AssertNoRuntimes();

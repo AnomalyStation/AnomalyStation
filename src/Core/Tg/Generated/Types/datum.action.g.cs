@@ -1490,9 +1490,9 @@ public partial class datum_action_vehicle_sealed_climb_out_vim : datum_action_ve
     }
 }
 
-// tg: code/modules/vehicles/vehicle_actions.dm:220
-[DmPath("/datum/action/vehicle/sealed/remove_key"), DmGeneratedOnly, DmInert]
-public partial class datum_action_vehicle_sealed_remove_key : datum_action_vehicle_sealed
+// tg: code/modules/vehicles/vehicle_actions.dm:220 (the var block of a hand-written class)
+[DmPath("/datum/action/vehicle/sealed/remove_key")]
+public partial class datum_action_vehicle_sealed_remove_key
 {
     // tg: code/modules/vehicles/vehicle_actions.dm:220
     public datum_action_vehicle_sealed_remove_key()
@@ -1503,9 +1503,9 @@ public partial class datum_action_vehicle_sealed_remove_key : datum_action_vehic
     }
 }
 
-// tg: code/modules/vehicles/vehicle_actions.dm:232
-[DmPath("/datum/action/vehicle/sealed/horn"), DmGeneratedOnly, DmInert]
-public partial class datum_action_vehicle_sealed_horn : datum_action_vehicle_sealed
+// tg: code/modules/vehicles/vehicle_actions.dm:232 (the var block of a hand-written class)
+[DmPath("/datum/action/vehicle/sealed/horn")]
+public partial class datum_action_vehicle_sealed_horn
 {
     public object hornsound = Dm.resource("sound/items/carhorn.ogg"); // tg: code/modules/vehicles/vehicle_actions.dm:235
 
@@ -1518,9 +1518,9 @@ public partial class datum_action_vehicle_sealed_horn : datum_action_vehicle_sea
     }
 }
 
-// tg: code/modules/vehicles/vehicle_actions.dm:252
-[DmPath("/datum/action/vehicle/sealed/headlights"), DmGeneratedOnly, DmInert]
-public partial class datum_action_vehicle_sealed_headlights : datum_action_vehicle_sealed
+// tg: code/modules/vehicles/vehicle_actions.dm:252 (the var block of a hand-written class)
+[DmPath("/datum/action/vehicle/sealed/headlights")]
+public partial class datum_action_vehicle_sealed_headlights
 {
     // tg: code/modules/vehicles/vehicle_actions.dm:252
     public datum_action_vehicle_sealed_headlights()
@@ -1531,9 +1531,9 @@ public partial class datum_action_vehicle_sealed_headlights : datum_action_vehic
     }
 }
 
-// tg: code/modules/vehicles/vehicle_actions.dm:267
-[DmPath("/datum/action/vehicle/sealed/dump_kidnapped_mobs"), DmGeneratedOnly, DmInert]
-public partial class datum_action_vehicle_sealed_dump_kidnapped_mobs : datum_action_vehicle_sealed
+// tg: code/modules/vehicles/vehicle_actions.dm:267 (the var block of a hand-written class)
+[DmPath("/datum/action/vehicle/sealed/dump_kidnapped_mobs")]
+public partial class datum_action_vehicle_sealed_dump_kidnapped_mobs
 {
     // tg: code/modules/vehicles/vehicle_actions.dm:267
     public datum_action_vehicle_sealed_dump_kidnapped_mobs()
@@ -1544,9 +1544,9 @@ public partial class datum_action_vehicle_sealed_dump_kidnapped_mobs : datum_act
     }
 }
 
-// tg: code/modules/vehicles/vehicle_actions.dm:280
-[DmPath("/datum/action/vehicle/sealed/roll_the_dice"), DmGeneratedOnly, DmInert]
-public partial class datum_action_vehicle_sealed_roll_the_dice : datum_action_vehicle_sealed
+// tg: code/modules/vehicles/vehicle_actions.dm:280 (the var block of a hand-written class)
+[DmPath("/datum/action/vehicle/sealed/roll_the_dice")]
+public partial class datum_action_vehicle_sealed_roll_the_dice
 {
     // tg: code/modules/vehicles/vehicle_actions.dm:280
     public datum_action_vehicle_sealed_roll_the_dice()
@@ -1557,9 +1557,9 @@ public partial class datum_action_vehicle_sealed_roll_the_dice : datum_action_ve
     }
 }
 
-// tg: code/modules/vehicles/vehicle_actions.dm:294
-[DmPath("/datum/action/vehicle/sealed/cannon"), DmGeneratedOnly, DmInert]
-public partial class datum_action_vehicle_sealed_cannon : datum_action_vehicle_sealed
+// tg: code/modules/vehicles/vehicle_actions.dm:294 (the var block of a hand-written class)
+[DmPath("/datum/action/vehicle/sealed/cannon")]
+public partial class datum_action_vehicle_sealed_cannon
 {
     // tg: code/modules/vehicles/vehicle_actions.dm:294
     public datum_action_vehicle_sealed_cannon()
@@ -1570,9 +1570,9 @@ public partial class datum_action_vehicle_sealed_cannon : datum_action_vehicle_s
     }
 }
 
-// tg: code/modules/vehicles/vehicle_actions.dm:309
-[DmPath("/datum/action/vehicle/sealed/thank"), DmGeneratedOnly, DmInert]
-public partial class datum_action_vehicle_sealed_thank : datum_action_vehicle_sealed
+// tg: code/modules/vehicles/vehicle_actions.dm:309 (the var block of a hand-written class)
+[DmPath("/datum/action/vehicle/sealed/thank")]
+public partial class datum_action_vehicle_sealed_thank
 {
     public float thank_time_cooldown = 0; // tg: code/modules/vehicles/vehicle_actions.dm:312
 

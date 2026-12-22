@@ -59,8 +59,7 @@ public partial class obj_item_paperwork : obj_item
         }
 
         to_chat(user, span_notice(I18n.T("[] morphs into the appropriate stamp, which you use to complete the paperwork.", tool)));
-        // stamp_action.update_look(stamp_requested): the chameleon stamp's action is inert (the chameleon kit, antagonists)
-        Dm.Deferred("code/modules/paperwork/paperwork.dm:65", "item_interaction: the chameleon stamp's update_look (the chameleon actions are inert, antagonists)");
+        await stamp_action.update_look(stamp_requested as Type);
         add_stamp();
         return ITEM_INTERACT_SUCCESS;
     }

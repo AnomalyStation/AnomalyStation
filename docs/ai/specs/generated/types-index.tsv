@@ -3687,7 +3687,7 @@ proc	/datum/controller/subsystem/minor_mapping	Initialize	code/controllers/subsy
 proc	/datum/controller/subsystem/minor_mapping	trigger_migration	code/controllers/subsystem/minor_mapping.dm:37	to_spawn	yes	full	proc root
 proc	/datum/controller/subsystem/minor_mapping	valid_mouse_turf	code/controllers/subsystem/minor_mapping.dm:56	proposed_turf	yes	full	proc root
 proc	/datum/controller/subsystem/minor_mapping	place_satchels	code/controllers/subsystem/minor_mapping.dm:63	satchel_amount	yes	full	proc root
-proc	/datum/controller/subsystem/minor_mapping	place_weakpoints	code/controllers/subsystem/minor_mapping.dm:108	weakpoint_amount	yes	deferred	proc root
+proc	/datum/controller/subsystem/minor_mapping	place_weakpoints	code/controllers/subsystem/minor_mapping.dm:108	weakpoint_amount	yes	full	proc root
 proc	/datum/controller/subsystem/minor_mapping	get_blacklist_areas	code/controllers/subsystem/minor_mapping.dm:125		yes	full	proc root
 type	/datum/controller/subsystem/mobs	/datum/controller/subsystem	code/controllers/subsystem/mobs.dm:2	base	datum_controller_subsystem_mobs	1	0
 proc	/datum/controller/subsystem/mobs	New	code/controllers/subsystem/mobs.dm:1		yes	full	proc
@@ -8148,20 +8148,20 @@ proc	/datum/action/vehicle/sealed	Destroy	code/modules/vehicles/vehicle_actions.
 type	/datum/action/vehicle/sealed/climb_out	/datum/action/vehicle/sealed	code/modules/vehicles/vehicle_actions.dm:208	live	datum_action_vehicle_sealed_climb_out	1	0
 proc	/datum/action/vehicle/sealed/climb_out	Trigger	code/modules/vehicles/vehicle_actions.dm:212	clicker,trigger_flags	yes	full	proc
 type	/datum/action/vehicle/sealed/climb_out/vim	/datum/action/vehicle/sealed/climb_out	code/modules/vehicles/vehicle_actions.dm:449	live	datum_action_vehicle_sealed_climb_out_vim	0	0
-type	/datum/action/vehicle/sealed/remove_key	/datum/action/vehicle/sealed	code/modules/vehicles/vehicle_actions.dm:220	inert	datum_action_vehicle_sealed_remove_key	0	0
-proc	/datum/action/vehicle/sealed/remove_key	Trigger	code/modules/vehicles/vehicle_actions.dm:224	clicker,trigger_flags	no	-	proc
-type	/datum/action/vehicle/sealed/horn	/datum/action/vehicle/sealed	code/modules/vehicles/vehicle_actions.dm:232	inert	datum_action_vehicle_sealed_horn	0	0
-proc	/datum/action/vehicle/sealed/horn	Trigger	code/modules/vehicles/vehicle_actions.dm:237	clicker,trigger_flags	no	-	proc
-type	/datum/action/vehicle/sealed/headlights	/datum/action/vehicle/sealed	code/modules/vehicles/vehicle_actions.dm:252	inert	datum_action_vehicle_sealed_headlights	0	0
-proc	/datum/action/vehicle/sealed/headlights	Trigger	code/modules/vehicles/vehicle_actions.dm:256	clicker,trigger_flags	no	-	proc
-type	/datum/action/vehicle/sealed/dump_kidnapped_mobs	/datum/action/vehicle/sealed	code/modules/vehicles/vehicle_actions.dm:267	inert	datum_action_vehicle_sealed_dump_kidnapped_mobs	0	0
-proc	/datum/action/vehicle/sealed/dump_kidnapped_mobs	Trigger	code/modules/vehicles/vehicle_actions.dm:271	clicker,trigger_flags	no	-	proc
-type	/datum/action/vehicle/sealed/roll_the_dice	/datum/action/vehicle/sealed	code/modules/vehicles/vehicle_actions.dm:280	inert	datum_action_vehicle_sealed_roll_the_dice	0	0
-proc	/datum/action/vehicle/sealed/roll_the_dice	Trigger	code/modules/vehicles/vehicle_actions.dm:284	clicker,trigger_flags	no	-	proc
-type	/datum/action/vehicle/sealed/cannon	/datum/action/vehicle/sealed	code/modules/vehicles/vehicle_actions.dm:294	inert	datum_action_vehicle_sealed_cannon	0	0
-proc	/datum/action/vehicle/sealed/cannon	Trigger	code/modules/vehicles/vehicle_actions.dm:298	clicker,trigger_flags	no	-	proc
-type	/datum/action/vehicle/sealed/thank	/datum/action/vehicle/sealed	code/modules/vehicles/vehicle_actions.dm:309	inert	datum_action_vehicle_sealed_thank	0	0
-proc	/datum/action/vehicle/sealed/thank	Trigger	code/modules/vehicles/vehicle_actions.dm:315	clicker,trigger_flags	no	-	proc
+type	/datum/action/vehicle/sealed/remove_key	/datum/action/vehicle/sealed	code/modules/vehicles/vehicle_actions.dm:220	live	datum_action_vehicle_sealed_remove_key	1	0
+proc	/datum/action/vehicle/sealed/remove_key	Trigger	code/modules/vehicles/vehicle_actions.dm:224	clicker,trigger_flags	yes	full	proc
+type	/datum/action/vehicle/sealed/horn	/datum/action/vehicle/sealed	code/modules/vehicles/vehicle_actions.dm:232	live	datum_action_vehicle_sealed_horn	1	0
+proc	/datum/action/vehicle/sealed/horn	Trigger	code/modules/vehicles/vehicle_actions.dm:237	clicker,trigger_flags	yes	full	proc
+type	/datum/action/vehicle/sealed/headlights	/datum/action/vehicle/sealed	code/modules/vehicles/vehicle_actions.dm:252	live	datum_action_vehicle_sealed_headlights	1	0
+proc	/datum/action/vehicle/sealed/headlights	Trigger	code/modules/vehicles/vehicle_actions.dm:256	clicker,trigger_flags	yes	full	proc
+type	/datum/action/vehicle/sealed/dump_kidnapped_mobs	/datum/action/vehicle/sealed	code/modules/vehicles/vehicle_actions.dm:267	live	datum_action_vehicle_sealed_dump_kidnapped_mobs	1	0
+proc	/datum/action/vehicle/sealed/dump_kidnapped_mobs	Trigger	code/modules/vehicles/vehicle_actions.dm:271	clicker,trigger_flags	yes	full	proc
+type	/datum/action/vehicle/sealed/roll_the_dice	/datum/action/vehicle/sealed	code/modules/vehicles/vehicle_actions.dm:280	live	datum_action_vehicle_sealed_roll_the_dice	1	0
+proc	/datum/action/vehicle/sealed/roll_the_dice	Trigger	code/modules/vehicles/vehicle_actions.dm:284	clicker,trigger_flags	yes	full	proc
+type	/datum/action/vehicle/sealed/cannon	/datum/action/vehicle/sealed	code/modules/vehicles/vehicle_actions.dm:294	live	datum_action_vehicle_sealed_cannon	1	0
+proc	/datum/action/vehicle/sealed/cannon	Trigger	code/modules/vehicles/vehicle_actions.dm:298	clicker,trigger_flags	yes	full	proc
+type	/datum/action/vehicle/sealed/thank	/datum/action/vehicle/sealed	code/modules/vehicles/vehicle_actions.dm:309	live	datum_action_vehicle_sealed_thank	1	0
+proc	/datum/action/vehicle/sealed/thank	Trigger	code/modules/vehicles/vehicle_actions.dm:315	clicker,trigger_flags	yes	full	proc
 type	/datum/action/vehicle/sealed/noise	/datum/action/vehicle/sealed	code/modules/vehicles/vehicle_actions.dm:454	inert	datum_action_vehicle_sealed_noise	0	0
 proc	/datum/action/vehicle/sealed/noise	Trigger	code/modules/vehicles/vehicle_actions.dm:457	clicker,trigger_flags	no	-	proc
 type	/datum/action/vehicle/sealed/noise/chime	/datum/action/vehicle/sealed/noise	code/modules/vehicles/vehicle_actions.dm:471	inert	datum_action_vehicle_sealed_noise_chime	0	0
@@ -107491,46 +107491,46 @@ type	/obj/vehicle/sealed/mecha/ripley/cargo	/obj/vehicle/sealed/mecha/ripley	cod
 proc	/obj/vehicle/sealed/mecha/ripley/cargo	Initialize	code/modules/vehicles/mecha/working/ripley.dm:256	mapload	yes	full	proc
 proc	/obj/vehicle/sealed/mecha/ripley/cargo	Destroy	code/modules/vehicles/mecha/working/ripley.dm:268		yes	full	proc
 proc	/obj/vehicle/sealed/mecha/ripley/cargo	populate_parts	code/modules/vehicles/mecha/working/ripley.dm:274		yes	full	proc
-type	/obj/vehicle/sealed/car	/obj/vehicle/sealed	code/modules/vehicles/cars/car.dm:2	inert	obj_vehicle_sealed_car	0	0
-proc	/obj/vehicle/sealed/car	generate_actions	code/modules/vehicles/cars/car.dm:20		no	-	proc
-proc	/obj/vehicle/sealed/car	mouse_drop_receive	code/modules/vehicles/cars/car.dm:27	dropping,user,params	no	-	proc
-proc	/obj/vehicle/sealed/car	mob_try_exit	code/modules/vehicles/cars/car.dm:36	future_pedestrian,user,silent	no	-	proc
-proc	/obj/vehicle/sealed/car	attack_hand	code/modules/vehicles/cars/car.dm:48	user,modifiers	no	-	proc
-proc	/obj/vehicle/sealed/car	mob_try_forced_enter	code/modules/vehicles/cars/car.dm:62	forcer,kidnapped,silent	no	-	proc root
-proc	/obj/vehicle/sealed/car	is_car_stationary	code/modules/vehicles/cars/car.dm:73	old_loc	no	-	proc root
-proc	/obj/vehicle/sealed/car	mob_forced_enter	code/modules/vehicles/cars/car.dm:77	kidnapped,silent	no	-	proc root
-proc	/obj/vehicle/sealed/car	atom_destruction	code/modules/vehicles/cars/car.dm:85	damage_flag	no	-	proc
-proc	/obj/vehicle/sealed/car	relaymove	code/modules/vehicles/cars/car.dm:90	user,direction	no	-	proc
-proc	/obj/vehicle/sealed/car	vehicle_move	code/modules/vehicles/cars/car.dm:95	direction	no	-	proc
-type	/obj/vehicle/sealed/car/clowncar	/obj/vehicle/sealed/car	code/modules/vehicles/cars/clowncar.dm:2	inert	obj_vehicle_sealed_car_clowncar	0	0
-proc	/obj/vehicle/sealed/car/clowncar	Initialize	code/modules/vehicles/cars/clowncar.dm:39	mapload	no	-	proc
-proc	/obj/vehicle/sealed/car/clowncar	process	code/modules/vehicles/cars/clowncar.dm:44		no	-	proc
-proc	/obj/vehicle/sealed/car/clowncar	generate_actions	code/modules/vehicles/cars/clowncar.dm:48		no	-	proc
-proc	/obj/vehicle/sealed/car/clowncar	auto_assign_occupant_flags	code/modules/vehicles/cars/clowncar.dm:54	M	no	-	proc
-proc	/obj/vehicle/sealed/car/clowncar	mob_forced_enter	code/modules/vehicles/cars/clowncar.dm:65	M,silent	no	-	proc
-proc	/obj/vehicle/sealed/car/clowncar	irish_car_bomb	code/modules/vehicles/cars/clowncar.dm:78		no	-	proc root
-proc	/obj/vehicle/sealed/car/clowncar	after_add_occupant	code/modules/vehicles/cars/clowncar.dm:82	M,control_flags	no	-	proc
-proc	/obj/vehicle/sealed/car/clowncar	attack_animal	code/modules/vehicles/cars/clowncar.dm:88	user,modifiers	no	-	proc
-proc	/obj/vehicle/sealed/car/clowncar	mob_exit	code/modules/vehicles/cars/clowncar.dm:92	M,silent,randomstep	no	-	proc
-proc	/obj/vehicle/sealed/car/clowncar	take_damage	code/modules/vehicles/cars/clowncar.dm:96	damage_amount,damage_type,damage_flag,sound_effect,attack_dir	no	-	proc
-proc	/obj/vehicle/sealed/car/clowncar	item_interaction	code/modules/vehicles/cars/clowncar.dm:102	user,tool,modifiers	no	-	proc
-proc	/obj/vehicle/sealed/car/clowncar	Bump	code/modules/vehicles/cars/clowncar.dm:111	bumped	no	-	proc
-proc	/obj/vehicle/sealed/car/clowncar	check_crossed	code/modules/vehicles/cars/clowncar.dm:163	source,crossed	no	-	proc root
-proc	/obj/vehicle/sealed/car/clowncar	emag_act	code/modules/vehicles/cars/clowncar.dm:180	user,emag_card	no	-	proc
-proc	/obj/vehicle/sealed/car/clowncar	atom_destruction	code/modules/vehicles/cars/clowncar.dm:191	damage_flag	no	-	proc
-proc	/obj/vehicle/sealed/car/clowncar	roll_the_dice	code/modules/vehicles/cars/clowncar.dm:207	user	no	-	proc root
-proc	/obj/vehicle/sealed/car/clowncar	reset_icon	code/modules/vehicles/cars/clowncar.dm:242		no	-	proc root
-proc	/obj/vehicle/sealed/car/clowncar	cover_in_oil	code/modules/vehicles/cars/clowncar.dm:247		no	-	proc root
-proc	/obj/vehicle/sealed/car/clowncar	stop_dropping_oil	code/modules/vehicles/cars/clowncar.dm:252		no	-	proc root
-proc	/obj/vehicle/sealed/car/clowncar	toggle_cannon	code/modules/vehicles/cars/clowncar.dm:256	user	no	-	proc root
-proc	/obj/vehicle/sealed/car/clowncar	activate_cannon	code/modules/vehicles/cars/clowncar.dm:276		no	-	proc root
-proc	/obj/vehicle/sealed/car/clowncar	deactivate_cannon	code/modules/vehicles/cars/clowncar.dm:283		no	-	proc root
-proc	/obj/vehicle/sealed/car/clowncar	fire_cannon_at	code/modules/vehicles/cars/clowncar.dm:291	user,target,modifiers	no	-	proc root
-proc	/obj/vehicle/sealed/car/clowncar	increment_thanks_counter	code/modules/vehicles/cars/clowncar.dm:311		no	-	proc root
-type	/obj/vehicle/sealed/car/speedwagon	/obj/vehicle/sealed/car	code/modules/vehicles/cars/speedwagon.dm:3	inert	obj_vehicle_sealed_car_speedwagon	0	0
-proc	/obj/vehicle/sealed/car/speedwagon	update_overlays	code/modules/vehicles/cars/speedwagon.dm:17		no	-	proc
-proc	/obj/vehicle/sealed/car/speedwagon	Bump	code/modules/vehicles/cars/speedwagon.dm:23	bumped	no	-	proc
-proc	/obj/vehicle/sealed/car/speedwagon	Moved	code/modules/vehicles/cars/speedwagon.dm:45	old_loc,movement_dir,forced,old_locs,momentum_change	no	-	proc
+type	/obj/vehicle/sealed/car	/obj/vehicle/sealed	code/modules/vehicles/cars/car.dm:2	live	obj_vehicle_sealed_car	1	0
+proc	/obj/vehicle/sealed/car	generate_actions	code/modules/vehicles/cars/car.dm:20		yes	full	proc
+proc	/obj/vehicle/sealed/car	mouse_drop_receive	code/modules/vehicles/cars/car.dm:27	dropping,user,params	yes	full	proc
+proc	/obj/vehicle/sealed/car	mob_try_exit	code/modules/vehicles/cars/car.dm:36	future_pedestrian,user,silent	yes	full	proc
+proc	/obj/vehicle/sealed/car	attack_hand	code/modules/vehicles/cars/car.dm:48	user,modifiers	yes	full	proc
+proc	/obj/vehicle/sealed/car	mob_try_forced_enter	code/modules/vehicles/cars/car.dm:62	forcer,kidnapped,silent	yes	full	proc root
+proc	/obj/vehicle/sealed/car	is_car_stationary	code/modules/vehicles/cars/car.dm:73	old_loc	yes	full	proc root
+proc	/obj/vehicle/sealed/car	mob_forced_enter	code/modules/vehicles/cars/car.dm:77	kidnapped,silent	yes	full	proc root
+proc	/obj/vehicle/sealed/car	atom_destruction	code/modules/vehicles/cars/car.dm:85	damage_flag	yes	full	proc
+proc	/obj/vehicle/sealed/car	relaymove	code/modules/vehicles/cars/car.dm:90	user,direction	yes	full	proc
+proc	/obj/vehicle/sealed/car	vehicle_move	code/modules/vehicles/cars/car.dm:95	direction	yes	full	proc
+type	/obj/vehicle/sealed/car/clowncar	/obj/vehicle/sealed/car	code/modules/vehicles/cars/clowncar.dm:2	live	obj_vehicle_sealed_car_clowncar	1	0
+proc	/obj/vehicle/sealed/car/clowncar	Initialize	code/modules/vehicles/cars/clowncar.dm:39	mapload	yes	full	proc
+proc	/obj/vehicle/sealed/car/clowncar	process	code/modules/vehicles/cars/clowncar.dm:44		yes	full	proc
+proc	/obj/vehicle/sealed/car/clowncar	generate_actions	code/modules/vehicles/cars/clowncar.dm:48		yes	full	proc
+proc	/obj/vehicle/sealed/car/clowncar	auto_assign_occupant_flags	code/modules/vehicles/cars/clowncar.dm:54	M	yes	full	proc
+proc	/obj/vehicle/sealed/car/clowncar	mob_forced_enter	code/modules/vehicles/cars/clowncar.dm:65	M,silent	yes	full	proc
+proc	/obj/vehicle/sealed/car/clowncar	irish_car_bomb	code/modules/vehicles/cars/clowncar.dm:78		yes	full	proc root
+proc	/obj/vehicle/sealed/car/clowncar	after_add_occupant	code/modules/vehicles/cars/clowncar.dm:82	M,control_flags	yes	full	proc
+proc	/obj/vehicle/sealed/car/clowncar	attack_animal	code/modules/vehicles/cars/clowncar.dm:88	user,modifiers	yes	full	proc
+proc	/obj/vehicle/sealed/car/clowncar	mob_exit	code/modules/vehicles/cars/clowncar.dm:92	M,silent,randomstep	yes	full	proc
+proc	/obj/vehicle/sealed/car/clowncar	take_damage	code/modules/vehicles/cars/clowncar.dm:96	damage_amount,damage_type,damage_flag,sound_effect,attack_dir	yes	full	proc
+proc	/obj/vehicle/sealed/car/clowncar	item_interaction	code/modules/vehicles/cars/clowncar.dm:102	user,tool,modifiers	yes	full	proc
+proc	/obj/vehicle/sealed/car/clowncar	Bump	code/modules/vehicles/cars/clowncar.dm:111	bumped	yes	full	proc
+proc	/obj/vehicle/sealed/car/clowncar	check_crossed	code/modules/vehicles/cars/clowncar.dm:163	source,crossed	yes	full	proc root
+proc	/obj/vehicle/sealed/car/clowncar	emag_act	code/modules/vehicles/cars/clowncar.dm:180	user,emag_card	yes	full	proc
+proc	/obj/vehicle/sealed/car/clowncar	atom_destruction	code/modules/vehicles/cars/clowncar.dm:191	damage_flag	yes	full	proc
+proc	/obj/vehicle/sealed/car/clowncar	roll_the_dice	code/modules/vehicles/cars/clowncar.dm:207	user	yes	full	proc root
+proc	/obj/vehicle/sealed/car/clowncar	reset_icon	code/modules/vehicles/cars/clowncar.dm:242		yes	full	proc root
+proc	/obj/vehicle/sealed/car/clowncar	cover_in_oil	code/modules/vehicles/cars/clowncar.dm:247		yes	full	proc root
+proc	/obj/vehicle/sealed/car/clowncar	stop_dropping_oil	code/modules/vehicles/cars/clowncar.dm:252		yes	full	proc root
+proc	/obj/vehicle/sealed/car/clowncar	toggle_cannon	code/modules/vehicles/cars/clowncar.dm:256	user	yes	full	proc root
+proc	/obj/vehicle/sealed/car/clowncar	activate_cannon	code/modules/vehicles/cars/clowncar.dm:276		yes	full	proc root
+proc	/obj/vehicle/sealed/car/clowncar	deactivate_cannon	code/modules/vehicles/cars/clowncar.dm:283		yes	full	proc root
+proc	/obj/vehicle/sealed/car/clowncar	fire_cannon_at	code/modules/vehicles/cars/clowncar.dm:291	user,target,modifiers	yes	full	proc root
+proc	/obj/vehicle/sealed/car/clowncar	increment_thanks_counter	code/modules/vehicles/cars/clowncar.dm:311		yes	full	proc root
+type	/obj/vehicle/sealed/car/speedwagon	/obj/vehicle/sealed/car	code/modules/vehicles/cars/speedwagon.dm:3	live	obj_vehicle_sealed_car_speedwagon	1	0
+proc	/obj/vehicle/sealed/car/speedwagon	update_overlays	code/modules/vehicles/cars/speedwagon.dm:17		yes	full	proc
+proc	/obj/vehicle/sealed/car/speedwagon	Bump	code/modules/vehicles/cars/speedwagon.dm:23	bumped	yes	full	proc
+proc	/obj/vehicle/sealed/car/speedwagon	Moved	code/modules/vehicles/cars/speedwagon.dm:45	old_loc,movement_dir,forced,old_locs,momentum_change	yes	full	proc
 type	/obj/vehicle/ridden	/obj/vehicle	code/modules/vehicles/ridden.dm:2	live	obj_vehicle_ridden	1	1
 proc	/obj/vehicle/ridden	examine	code/modules/vehicles/ridden.dm:10	user	yes	full	proc
 proc	/obj/vehicle/ridden	examine_key_message	code/modules/vehicles/ridden.dm:16		yes	full	proc root

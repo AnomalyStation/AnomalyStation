@@ -877,9 +877,9 @@ public partial class obj_vehicle_sealed_mecha_ripley_cargo
     }
 }
 
-// tg: code/modules/vehicles/cars/car.dm:2
-[DmPath("/obj/vehicle/sealed/car"), DmGeneratedOnly, DmInert]
-public partial class obj_vehicle_sealed_car : obj_vehicle_sealed
+// tg: code/modules/vehicles/cars/car.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/vehicle/sealed/car")]
+public partial class obj_vehicle_sealed_car
 {
     public float car_traits = 0; // tg: code/modules/vehicles/cars/car.dm:6
     public object engine_sound = Dm.resource("sound/vehicles/carrev.ogg"); // tg: code/modules/vehicles/cars/car.dm:8
@@ -897,9 +897,9 @@ public partial class obj_vehicle_sealed_car : obj_vehicle_sealed
     }
 }
 
-// tg: code/modules/vehicles/cars/clowncar.dm:2
-[DmPath("/obj/vehicle/sealed/car/clowncar"), DmGeneratedOnly, DmInert]
-public partial class obj_vehicle_sealed_car_clowncar : obj_vehicle_sealed_car
+// tg: code/modules/vehicles/cars/clowncar.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/vehicle/sealed/car/clowncar")]
+public partial class obj_vehicle_sealed_car_clowncar
 {
     public DmList headlight_colors; // tg: code/modules/vehicles/cars/clowncar.dm:18
     public float dice_cooldown_time = 150; // tg: code/modules/vehicles/cars/clowncar.dm:20
@@ -938,9 +938,9 @@ public partial class obj_vehicle_sealed_car_clowncar : obj_vehicle_sealed_car
     }
 }
 
-// tg: code/modules/vehicles/cars/speedwagon.dm:3
-[DmPath("/obj/vehicle/sealed/car/speedwagon"), DmGeneratedOnly, DmInert]
-public partial class obj_vehicle_sealed_car_speedwagon : obj_vehicle_sealed_car
+// tg: code/modules/vehicles/cars/speedwagon.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/vehicle/sealed/car/speedwagon")]
+public partial class obj_vehicle_sealed_car_speedwagon
 {
     public float crash_all = 0; // tg: code/modules/vehicles/cars/speedwagon.dm:15
 

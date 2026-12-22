@@ -418,3 +418,132 @@ public partial class datum_action_vehicle_ridden_scooter_skateboard_kickflip : d
         return dot;
     }
 }
+
+// tg: code/modules/vehicles/vehicle_actions.dm:219
+public partial class datum_action_vehicle_sealed_remove_key : datum_action_vehicle_sealed
+{
+    // tg: code/modules/vehicles/vehicle_actions.dm:224
+    public override async DmTask<object> Trigger(mob clicker = null, object trigger_flags = null, params object[] __extra)
+    {
+        object dot = await base.Trigger(clicker, trigger_flags, __extra);
+        if (!Dm.truthy(dot))
+            return dot;
+        await vehicle_entered_target.remove_key(owner);
+        return dot;
+    }
+}
+
+// tg: code/modules/vehicles/vehicle_actions.dm:231
+public partial class datum_action_vehicle_sealed_horn : datum_action_vehicle_sealed
+{
+    // tg: code/modules/vehicles/vehicle_actions.dm:237
+    public override async DmTask<object> Trigger(mob clicker = null, object trigger_flags = null, params object[] __extra)
+    {
+        object dot = await base.Trigger(clicker, trigger_flags, __extra);
+        if (!Dm.truthy(dot))
+            return dot;
+        if (Dm.truthy(TIMER_COOLDOWN_RUNNING(this, COOLDOWN_CAR_HONK)))
+            return dot;
+        // TIMER_COOLDOWN_START(src, COOLDOWN_CAR_HONK, 2 SECONDS) (inline, rules 11.1 (f))
+        LAZYSET(ref dm_datum_cold.cooldowns, COOLDOWN_CAR_HONK, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, COOLDOWN_CAR_HONK), 2 * SECONDS, file: "code/modules/vehicles/vehicle_actions.dm", line: 242));
+        vehicle_entered_target.visible_message(span_danger(I18n.T("[] loudly honks!", vehicle_entered_target)));
+        to_chat(owner, span_notice(I18n.T("You press []'s horn.", vehicle_entered_target)));
+        if (vehicle_target.inserted_key is obj_item_bikehorn horn)
+        {
+            await horn.attack_self(owner); //The bikehorn plays a sound instead
+            return dot;
+        }
+        playsound(vehicle_entered_target, hornsound, 75);
+        return dot;
+    }
+}
+
+// tg: code/modules/vehicles/vehicle_actions.dm:251
+public partial class datum_action_vehicle_sealed_headlights : datum_action_vehicle_sealed
+{
+    // tg: code/modules/vehicles/vehicle_actions.dm:256
+    public override async DmTask<object> Trigger(mob clicker = null, object trigger_flags = null, params object[] __extra)
+    {
+        object dot = await base.Trigger(clicker, trigger_flags, __extra);
+        if (!Dm.truthy(dot))
+            return dot;
+        to_chat(owner, span_notice(I18n.T("You flip the switch for the vehicle's headlights.")));
+        vehicle_entered_target.headlights_toggle = Dm.truthy(vehicle_entered_target.headlights_toggle) ? 0 : 1;
+        await vehicle_entered_target.set_light_on(vehicle_entered_target.headlights_toggle);
+        vehicle_entered_target.update_appearance();
+        playsound(owner, Dm.truthy(vehicle_entered_target.headlights_toggle) ? Dm.resource("sound/items/weapons/magin.ogg") : Dm.resource("sound/items/weapons/magout.ogg"), 40, TRUE);
+        return dot;
+    }
+}
+
+// tg: code/modules/vehicles/vehicle_actions.dm:266
+public partial class datum_action_vehicle_sealed_dump_kidnapped_mobs : datum_action_vehicle_sealed
+{
+    // tg: code/modules/vehicles/vehicle_actions.dm:271
+    public override async DmTask<object> Trigger(mob clicker = null, object trigger_flags = null, params object[] __extra)
+    {
+        object dot = await base.Trigger(clicker, trigger_flags, __extra);
+        if (!Dm.truthy(dot))
+            return dot;
+        vehicle_entered_target.visible_message(span_danger(I18n.T("[] starts dumping the people inside of it.", vehicle_entered_target)));
+        await vehicle_entered_target.dump_specific_mobs(VEHICLE_CONTROL_KIDNAPPED);
+        return dot;
+    }
+}
+
+// tg: code/modules/vehicles/vehicle_actions.dm:279
+public partial class datum_action_vehicle_sealed_roll_the_dice : datum_action_vehicle_sealed
+{
+    // tg: code/modules/vehicles/vehicle_actions.dm:284
+    public override async DmTask<object> Trigger(mob clicker = null, object trigger_flags = null, params object[] __extra)
+    {
+        object dot = await base.Trigger(clicker, trigger_flags, __extra);
+        if (!Dm.truthy(dot))
+            return dot;
+        if (vehicle_entered_target is obj_vehicle_sealed_car_clowncar C)
+            await C.roll_the_dice(owner);
+        return dot;
+    }
+}
+
+// tg: code/modules/vehicles/vehicle_actions.dm:293
+public partial class datum_action_vehicle_sealed_cannon : datum_action_vehicle_sealed
+{
+    // tg: code/modules/vehicles/vehicle_actions.dm:298
+    public override async DmTask<object> Trigger(mob clicker = null, object trigger_flags = null, params object[] __extra)
+    {
+        object dot = await base.Trigger(clicker, trigger_flags, __extra);
+        if (!Dm.truthy(dot))
+            return dot;
+        if (vehicle_entered_target is obj_vehicle_sealed_car_clowncar C)
+            C.toggle_cannon(owner);
+        return dot;
+    }
+}
+
+// tg: code/modules/vehicles/vehicle_actions.dm:308
+public partial class datum_action_vehicle_sealed_thank : datum_action_vehicle_sealed
+{
+    // tg: code/modules/vehicles/vehicle_actions.dm:315
+    public override async DmTask<object> Trigger(mob clicker = null, object trigger_flags = null, params object[] __extra)
+    {
+        object dot = await base.Trigger(clicker, trigger_flags, __extra);
+        if (!Dm.truthy(dot))
+            return dot;
+        if (vehicle_entered_target is not obj_vehicle_sealed_car_clowncar clown_car)
+            return dot;
+        if (!(thank_time_cooldown <= world.time)) // !COOLDOWN_FINISHED
+            return dot;
+        thank_time_cooldown = world.time + 6 * SECONDS; // COOLDOWN_START
+        DmList drivers = clown_car.return_drivers();
+        if (!Dm.truthy(LAZYLEN(drivers)))
+        {
+            to_chat(owner, span_danger(I18n.T("You prepare to thank the driver, only to realize that they don't exist.")));
+            return dot;
+        }
+        mob clown = pick(drivers) as mob;
+        await owner.say(Dm.text("Thank you for the fun ride, []!", clown.name));
+        clown_car.increment_thanks_counter();
+        return dot;
+    }
+}

@@ -108,6 +108,11 @@ the client draws meanwhile.
   roofed front seat and an open cargo bed behind it (one crate, dispenser, flatpack cart, machine or potted plant on it, or two
   standing passengers, one lying), its hood that opens on the battery or the V8, and the hotrod variant with the engine showing; the
   flat-packed parts kit. Meanwhile the client draws tg's split sprites, each part at its tg pixel offset.
+- **Clown car and BM Speedwagon** (`vehicles/cars/clowncar.dm`, `speedwagon.dm`; `icons/mob/rideables/vehicles.dmi` `clowncar`, `clowncar_fire`,
+  `clowncar_tofire`, `clowncar_fromfire`, `clowncar_recoil`, `icons/obj/toys/car.dmi` `speedwagon`, `speedwagon_cover`): the car a
+  clown drives with a bike horn for a key, with its trunk of kidnapped passengers, the cannon that opens up on its roof (the emag's
+  siege mode) and the headlights; and the admin's three-by-three speedwagon, its cover drawn over its four seats. Meanwhile the
+  client draws tg's sprites, the speedwagon offset by its 48 px.
 
 ## Cargo
 

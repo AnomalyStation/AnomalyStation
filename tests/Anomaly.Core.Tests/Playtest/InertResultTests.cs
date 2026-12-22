@@ -21,13 +21,13 @@ public class InertResultTests
         var (room, a) = P4aToolTests.Room(9801);
         room.In(() =>
         {
-            var cuffs = Dm.@new<obj_item_clothing_head_helmet_abductor>(null);
-            Assert.False(Dm.truthy(Waiting.NoSleep(a.put_in_hands(cuffs))));
-            Assert.Same(get_turf(a), cuffs.loc);
-            var other = Dm.@new<obj_item_clothing_head_helmet_abductor>(locate(7, 7, 1));
+            var curio = Dm.@new<obj_item_storage_belt_unfathomable_curio>(null);
+            Assert.False(Dm.truthy(Waiting.NoSleep(a.put_in_hands(curio))));
+            Assert.Same(get_turf(a), curio.loc);
+            var other = Dm.@new<obj_item_storage_belt_unfathomable_curio>(locate(7, 7, 1));
             Assert.False(Dm.truthy(Waiting.NoSleep(a.put_in_hands(other))));
             Assert.Same(locate(7, 7, 1), other.loc);
-            var gone = Dm.@new<obj_item_clothing_head_helmet_abductor>(null);
+            var gone = Dm.@new<obj_item_storage_belt_unfathomable_curio>(null);
             Assert.False(Dm.truthy(Waiting.NoSleep(a.put_in_hands(gone, del_on_fail: 1))));
             Assert.True(QDELETED(gone));
         });

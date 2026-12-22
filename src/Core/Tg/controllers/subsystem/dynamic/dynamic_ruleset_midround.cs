@@ -15,9 +15,6 @@ namespace Anomaly.Core.Tg;
 // the wizard (weight 0: a host executes it, DV1016); the morph and the slaughter demon (weight 0 as tg ships them); the nightmare,
 // the paradox clone, the revenant, the space dragon, the spiders, the voidwalker, the space ninja and the fugitives (their hunters' ship ten minutes
 // later); the pirates, light and heavy (a ransom threat at the communications consoles, the gang's ship two minutes later unless
-// paid). the abductors; inert (DV346, never picked): the blood worms, the space ninja and the blob infection. The obsessed: any
-// paid). the abductors; the blood worms; the blob infection; inert (DV346, never picked): the space ninja. The obsessed: any
-// paid). the abductors; the blood worms; inert (DV346, never picked): the space ninja and the blob infection. The obsessed: any
 // paid). the abductors; the blood worms; the blob infection; the space ninja. The obsessed: any
 // living crewman with a brain, an antagonist
 // too, gets the obsession brain trauma.

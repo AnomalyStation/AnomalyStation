@@ -160,8 +160,8 @@ public class ChangeTurfTests
             turf old = locate(2, 3, 1);
             var area_before = (area)old.loc;
             var before = old.contents.Items().ToArray();
-            // the fixture's crowbar and landmark; the round start may also hide a flat satchel under the floor (SSminor_mapping)
-            Assert.Equal(2, before.Count(o => o is not obj_item_storage_backpack_satchel_flat));
+            // the fixture's crowbar and landmark; the round start may also hide a flat satchel or a weakpoint under the floor (SSminor_mapping)
+            Assert.Equal(2, before.Count(o => o is not (obj_item_storage_backpack_satchel_flat or obj_effect_weakpoint)));
             var wall = (turf)Change(old, typeof(turf_closed_wall));
             Assert.IsType<turf_closed_wall>(wall);
             Assert.Same(wall, locate(2, 3, 1));
