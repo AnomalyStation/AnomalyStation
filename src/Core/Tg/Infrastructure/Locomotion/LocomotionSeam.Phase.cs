@@ -780,6 +780,9 @@ public static partial class LocomotionSeam
             return true; // client/Move moves an incorporeal mob before its other checks (:70), DV29
         if (Dm.truthy(mob.incorporeal_move) || Dm.truthy(mob.remote_control))
             return false;
+        // tg: code/modules/mob/mob_movement.dm:77: an AI's keys fly its eye (DV423); its own mob never moves
+        if (isAI(mob))
+            return false;
         if (PreviewGrabHolds(mob))
             return false;
         if (Dm.truthy(mob.buckled))
