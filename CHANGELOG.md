@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- Pulling a fire alarm by hand, signaler or circuit closes the area's other fire doors, even after a hot or cold spot has closed some of them.
+
 ## [1.31.0-pre-alpha] - 2026-12-23
 
 ### Protocol
