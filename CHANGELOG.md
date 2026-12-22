@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- A patient buckled to a stasis bed now lies along its mattress with the head at the raised headrest, instead of across the bed.
+
 ## [1.30.0-pre-alpha] - 2026-12-20
 
 ### Protocol

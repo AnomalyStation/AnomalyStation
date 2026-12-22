@@ -279,7 +279,38 @@ public sealed class ModelTests
         Assert.True(catalog.Find("icons/obj/bed.dmi", "bed").RestOnTop);
         foreach (string state in new[] { "emerg_down", "emerg_up", "med_down", "med_up" })
             Assert.True(catalog.Find("icons/obj/medical/medical_bed.dmi", state).RestOnTop, state);
+        foreach (string state in new[] { "stasis", "stasis_broken", "stasis_maintenance" })
+            Assert.True(catalog.Find("icons/obj/machines/stasis.dmi", state).RestOnTop, state);
         Assert.False(catalog.Find("icons/obj/chairs.dmi", "chair").RestOnTop);
+    }
+
+    [Theory]
+    [InlineData("model")]
+    [InlineData("stasis_v3_maintenance")]
+    [InlineData("stasis_v3_broken")]
+    public void AStasisPatientAndHisSheetLieOnTheMattressFromTheFootToTheRaisedHeadrest(string part)
+    {
+        // the capsule's file (unturned): feet at y 0, the mattress pads' top at 0.772, the headrest up to 1.39 at its -Z end (the legs and the foot frame stay low)
+        ModelMeshData mesh = Build("stasis", part);
+        float bottom = mesh.Positions.Min(p => p.Y) + mesh.Pivot.Y, top = mesh.Positions.Max(p => p.Y) + mesh.Pivot.Y;
+        float mattress = ModelMesh.TopAtCentre(mesh);
+        Assert.InRange((mattress - bottom) / (top - bottom), .54f, .57f);
+        float middle = (mattress + top) / 2;
+        Vector3[] headrest = mesh.Positions.Where(p => p.Y + mesh.Pivot.Y > middle).ToArray();
+        Assert.NotEmpty(headrest);
+        // the tile's centre is at -Pivot in the mesh's frame: the headrest lies north of it (-Z)
+        Assert.All(headrest, p => Assert.True(p.Z + mesh.Pivot.Z < 0f, $"{part}: headrest vertex {p} is not at the north end"));
+
+        // a sheet over the first 0.6875 of the bed's picture (22 of 32 pixels): on the pads (z -0.71 to 0.72, 0.48 wide between the rails), from the foot (south), short of
+        // the head pad (its south edge at z -0.403)
+        (float x0, float x1, float z0, float z1, float turn) = ModelMesh.SheetOnBed("stasis", (-1f, 1f), 1f, ModelMesh.MattressOf(mesh), 0f, .6875f)!.Value;
+        Vector3 At(float x, float z) => Vector3.Transform(new Vector3(x, 0f, z), Matrix4x4.CreateRotationY(turn)); // as Godot's Basis(Up, turn)
+        Assert.InRange(At(x0, 0f).Z, .70f, .73f);
+        Assert.InRange(At(x1, 0f).Z, -.30f, -.24f);
+        Assert.InRange(At(0f, z0).X, -.246f, -.22f);
+        Assert.InRange(At(0f, z1).X, .22f, .246f);
+        // a bed with its head at +X keeps its own frame
+        Assert.Equal((-1f, .5f, -.4f, .4f, 0f), ModelMesh.SheetOnBed("station_bed", (-1f, 1f), .4f, null, 0f, .75f)!.Value);
     }
 
     [Fact]

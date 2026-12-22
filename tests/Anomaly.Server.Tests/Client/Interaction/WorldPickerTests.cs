@@ -1,6 +1,7 @@
 using System.IO;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
+using Anomaly.Client.Shared.Models;
 using Anomaly.Client.Shared.World;
 using Anomaly.Protocol;
 using FlightArc = Anomaly.Core.Motion.FlightArc;
@@ -931,6 +932,7 @@ public class WorldPickerTests
     [InlineData("operating_table", 0)]
     [InlineData("emergency_stretcher", 2)]
     [InlineData("morgue_tray", 1)]
+    [InlineData("stasis", 1)]
     public void EitherLyingAnglePutsTheHeadAtTheSameSupportEnd(string model, int quarterTurns)
     {
         const float modelYaw = 0.38f;
@@ -943,6 +945,23 @@ public class WorldPickerTests
             // On open ground the same player faces east, independent of the previous support.
             Assert.Equal(angle == 270 ? MathF.PI : 0f, PlayerSpritePose.Yaw(posture, 64, null, modelYaw), 5);
         }
+    }
+
+    [Theory]
+    [InlineData(ByondDir.North, 0.0, -1.0)]
+    [InlineData(ByondDir.East, -1.0, 0.0)]
+    [InlineData(ByondDir.South, 0.0, 1.0)]
+    [InlineData(ByondDir.West, 1.0, 0.0)]
+    public void ASupportedPatientOnAStasisBedHasHisHeadAtTheHeadrestForEveryDir(byte dir, double east, double north)
+    {
+        // the headrest is the model's -Z end (ModelTests); the renderer turns the model with Basis(Up, yaw), which carries -Z to (-sin yaw, 0, -cos yaw),
+        // so the head's compass way is east = -sin yaw and north = cos yaw: for a dir, yaw is DirYaw(dir) - DirYaw(South)
+        ModelCatalog catalog = ModelCatalog.Parse(File.ReadAllText(ModelCatalog.Locate()!));
+        ModelEntry stasis = catalog.Find("icons/obj/machines/stasis.dmi", "stasis");
+        float yaw = ModelRules.Choose(stasis, "stasis", dir, 0)[0].Yaw;
+        (double headEast, double headNorth) = PlayerSpritePose.HeadWay(PlayerSpritePose.HeadYaw(0, "stasis", yaw));
+        Assert.Equal(east, headEast, 5);
+        Assert.Equal(north, headNorth, 5);
     }
 
     [Fact]

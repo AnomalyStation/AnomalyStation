@@ -282,7 +282,7 @@ public partial class MapRenderer
 
     /// <summary>
     /// A bedsheet on a bed (bedsheet_bin.dm: tg draws its picture over the bed's): its south picture laid flat on the mattress in the bed model's frame,
-    /// across the share of the bed's width tg's sheet covers of the bed's picture (to the pillow) and over the bed's depth; its world pick box with it.
+    /// along the share of the bed's length tg's sheet covers of the bed's picture (from the foot to the pillow) and over its width; its world pick box with it.
     /// Null when the picture or the bed's measures are not there yet.
     /// </summary>
     private MeshInstance3D LaySheet(StaticRecord bed, TableRef look, out Aabb box)
@@ -304,16 +304,15 @@ public partial class MapRenderer
                 (bedLeft, bedWidth) = (bx - bedPicture.OriginX, bw);
         }
         float from = Mathf.Clamp((left - sheet.OriginX - bedLeft) / bedWidth, 0f, 1f), to = Mathf.Clamp((left + width - sheet.OriginX - bedLeft) / bedWidth, 0f, 1f);
-        float x0 = face.MinX + from * (face.MaxX - face.MinX), x1 = face.MinX + to * (face.MaxX - face.MinX);
-        // shortcut: the bed's depth is taken as symmetric about its origin (FrontOf both ways); measure its back when a bed model is not centred
-        float depth = _models.FrontOf(bed.Model), y = _models.LieTopOf(bed.Model) + 0.005f;
-        if (x1 - x0 <= 0f)
+        if (ModelMesh.SheetOnBed(bed.Model.Id, (face.MinX, face.MaxX), _models.FrontOf(bed.Model), _models.MattressOf(bed.Model), from, to)
+                is not var (x0, x1, z0, z1, turn) || x1 - x0 <= 0f)
             return null;
-        // the picture's top row lies at the bed's back (-z), as tg's top-down picture of a south-facing bed
+        float y = _models.LieTopOf(bed.Model) + 0.005f;
+        // the picture's right is the bed's head (+x) and its top row the bed's back (-z), as tg's top-down picture of a south-facing bed
         float u0 = (float)left / image.Width, u1 = (float)(left + width) / image.Width, v0 = (float)top / image.Height, v1 = (float)(top + height) / image.Height;
         var arrays = new Godot.Collections.Array();
         arrays.Resize((int)Mesh.ArrayType.Max);
-        arrays[(int)Mesh.ArrayType.Vertex] = new[] { new Vector3(x0, y, -depth), new Vector3(x1, y, -depth), new Vector3(x1, y, depth), new Vector3(x0, y, depth) };
+        arrays[(int)Mesh.ArrayType.Vertex] = new[] { new Vector3(x0, y, z0), new Vector3(x1, y, z0), new Vector3(x1, y, z1), new Vector3(x0, y, z1) };
         arrays[(int)Mesh.ArrayType.Normal] = new[] { Vector3.Up, Vector3.Up, Vector3.Up, Vector3.Up };
         arrays[(int)Mesh.ArrayType.TexUV] = new[] { new Vector2(u0, v0), new Vector2(u1, v0), new Vector2(u1, v1), new Vector2(u0, v1) };
         arrays[(int)Mesh.ArrayType.Index] = new[] { 0, 1, 2, 0, 2, 3 };
@@ -326,10 +325,10 @@ public partial class MapRenderer
             material.SetShaderParameter("emission_mask", ImageTexture.CreateFromImage(AppearanceTextures.ToImage(sheet.Emission)));
         mesh.SurfaceSetMaterial(0, material);
         // IgnoreOcclusionCulling: the wall occluders' coarse depth test culled the flat sheet's zero-height bounds from some sides
-        var node = new MeshInstance3D { Name = "SheetOnBed", Mesh = mesh, Transform = new Transform3D(new Basis(Vector3.Up, bed.ModelYaw), bed.ModelOrigin + bed.CarryOffset),
+        var node = new MeshInstance3D { Name = "SheetOnBed", Mesh = mesh, Transform = new Transform3D(new Basis(Vector3.Up, bed.ModelYaw + turn), bed.ModelOrigin + bed.CarryOffset),
             CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, IgnoreOcclusionCulling = true };
         AddChild(node);
-        box = node.Transform * new Aabb(new Vector3(x0, y - 0.01f, -depth), new Vector3(x1 - x0, 0.03f, 2f * depth));
+        box = node.Transform * new Aabb(new Vector3(x0, y - 0.01f, z0), new Vector3(x1 - x0, 0.03f, z1 - z0));
         return node;
     }
 }

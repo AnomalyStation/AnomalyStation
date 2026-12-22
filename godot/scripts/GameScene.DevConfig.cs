@@ -7,7 +7,7 @@ namespace Anomaly.Client;
 // The dev menu's Config tab: tuning numbers of the client's drawing, kept in the options (DevMenuOptions).
 public partial class GameScene
 {
-    private static readonly string[] BedModels = { "station_bed", "emergency_stretcher", "operating_table", "morgue_tray", LyingTuning.TableModel };
+    private static readonly string[] BedModels = { "station_bed", "emergency_stretcher", "operating_table", "morgue_tray", "stasis", LyingTuning.TableModel };
     private int _bedModel;
 
     private static void ApplyLyingOptions(DevMenuOptions dev)
