@@ -13,11 +13,12 @@ namespace Anomaly.Core.Tg;
 // syndicate N1c: the from-ghosts base's poll of the ghosts (SSpolling, since X2) and the nuclear operatives; N3: the clown operatives;
 // gaps K1: the space changelings and the mass space changelings; gaps X5: the xenomorphs' alien infestation; the blob, with its infection (a crewman who pops into the overmind);
 // the wizard (weight 0: a host executes it, DV1016); the morph and the slaughter demon (weight 0 as tg ships them); the nightmare,
-// the paradox clone, the revenant, the space dragon, the spiders, the voidwalker and the fugitives (their hunters' ship ten minutes
+// the paradox clone, the revenant, the space dragon, the spiders, the voidwalker, the space ninja and the fugitives (their hunters' ship ten minutes
 // later); the pirates, light and heavy (a ransom threat at the communications consoles, the gang's ship two minutes later unless
 // paid). the abductors; inert (DV346, never picked): the blood worms, the space ninja and the blob infection. The obsessed: any
 // paid). the abductors; the blood worms; the blob infection; inert (DV346, never picked): the space ninja. The obsessed: any
 // paid). the abductors; the blood worms; inert (DV346, never picked): the space ninja and the blob infection. The obsessed: any
+// paid). the abductors; the blood worms; the blob infection; the space ninja. The obsessed: any
 // living crewman with a brain, an antagonist
 // too, gets the obsession brain trauma.
 
@@ -1233,6 +1234,27 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_voidwalker : dat
         await candidate.add_antag_datum(typeof(datum_antagonist_voidwalker));
         await candidate.current.forceMove(find_space_spawn() as atom);
         playsound(candidate.current, Dm.resource("sound/effects/magic/ethereal_exit.ogg"), 50, TRUE, -1);
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:621
+public partial class datum_dynamic_ruleset_midround_from_ghosts_space_ninja : datum_dynamic_ruleset_midround_from_ghosts
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:640
+    public override object can_be_selected()
+        => Dm.truthy(base.can_be_selected()) && find_space_spawn() != null ? TRUE : FALSE;
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:643
+    public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
+    {
+        var new_ninja = candidate.current as mob_living_carbon_human;
+        await new_ninja.forceMove(find_space_spawn() as atom); // ninja antag datum needs the mob to be in place first
+        await randomize_human_normie(new_ninja);
+        string new_name = Dm.text("[] []", pick(GLOB.ninja_titles), pick(GLOB.ninja_names));
+        new_ninja.name = new_name;
+        new_ninja.real_name = new_name;
+        new_ninja.dna.update_dna_identity(); // ninja antag datum needs dna to be set first
+        await candidate.add_antag_datum(typeof(datum_antagonist_ninja));
     }
 }
 

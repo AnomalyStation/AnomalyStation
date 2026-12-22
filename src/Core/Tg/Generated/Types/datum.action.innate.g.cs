@@ -82,9 +82,9 @@ public partial class datum_action_innate_dash_cult
     }
 }
 
-// tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:72
-[DmPath("/datum/action/innate/dash/ninja"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_dash_ninja : datum_action_innate_dash
+// tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:72 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/dash/ninja")]
+public partial class datum_action_innate_dash_ninja
 {
     // tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:72
     public datum_action_innate_dash_ninja()

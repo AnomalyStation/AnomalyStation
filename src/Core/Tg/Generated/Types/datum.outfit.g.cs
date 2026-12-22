@@ -1384,9 +1384,9 @@ public partial class datum_outfit_revolutionary : datum_outfit
     }
 }
 
-// tg: code/modules/antagonists/space_ninja/outfit.dm:2
-[DmPath("/datum/outfit/ninja"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_ninja : datum_outfit
+// tg: code/modules/antagonists/space_ninja/outfit.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/outfit/ninja")]
+public partial class datum_outfit_ninja
 {
     // tg: code/modules/antagonists/space_ninja/outfit.dm:2
     public datum_outfit_ninja()
@@ -1413,7 +1413,7 @@ public partial class datum_outfit_ninja : datum_outfit
 }
 
 // tg: code/modules/antagonists/space_ninja/outfit.dm:38
-[DmPath("/datum/outfit/ninja/plasmaman"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/ninja/plasmaman"), DmGeneratedOnly]
 public partial class datum_outfit_ninja_plasmaman : datum_outfit_ninja
 {
     // tg: code/modules/antagonists/space_ninja/outfit.dm:38

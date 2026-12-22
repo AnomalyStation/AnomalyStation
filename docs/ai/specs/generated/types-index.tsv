@@ -5339,10 +5339,10 @@ proc	/datum/action/innate/dash	teleport	code/datums/dash_weapon.dm:44	user,targe
 proc	/datum/action/innate/dash	charge	code/datums/dash_weapon.dm:76		yes	full	proc root
 type	/datum/action/innate/dash/cult	/datum/action/innate/dash	code/modules/antagonists/cult/cult_items.dm:519	live	datum_action_innate_dash_cult	1	0
 proc	/datum/action/innate/dash/cult	IsAvailable	code/modules/antagonists/cult/cult_items.dm:529	feedback	yes	full	proc
-type	/datum/action/innate/dash/ninja	/datum/action/innate/dash	code/modules/antagonists/space_ninja/equipment/energy_katana.dm:72	inert	datum_action_innate_dash_ninja	0	0
-proc	/datum/action/innate/dash/ninja	GiveAction	code/modules/antagonists/space_ninja/equipment/energy_katana.dm:78	viewer	no	-	proc
-proc	/datum/action/innate/dash/ninja	HideFrom	code/modules/antagonists/space_ninja/equipment/energy_katana.dm:81	viewer	no	-	proc
-proc	/datum/action/innate/dash/ninja	attack_teleport	code/modules/antagonists/space_ninja/equipment/energy_katana.dm:85	user,stabbing	no	-	proc root
+type	/datum/action/innate/dash/ninja	/datum/action/innate/dash	code/modules/antagonists/space_ninja/equipment/energy_katana.dm:72	live	datum_action_innate_dash_ninja	1	0
+proc	/datum/action/innate/dash/ninja	GiveAction	code/modules/antagonists/space_ninja/equipment/energy_katana.dm:78	viewer	yes	full	proc
+proc	/datum/action/innate/dash/ninja	HideFrom	code/modules/antagonists/space_ninja/equipment/energy_katana.dm:81	viewer	yes	full	proc
+proc	/datum/action/innate/dash/ninja	attack_teleport	code/modules/antagonists/space_ninja/equipment/energy_katana.dm:85	user,stabbing	yes	full	proc root
 type	/datum/action/innate/dash/hierophant	/datum/action/innate/dash	code/modules/mining/lavaland/mining_loot/megafauna/hierophant.dm:248	live	datum_action_innate_dash_hierophant	1	0
 proc	/datum/action/innate/dash/hierophant	teleport	code/modules/mining/lavaland/mining_loot/megafauna/hierophant.dm:257	user,target	yes	full	proc
 proc	/datum/action/innate/dash/hierophant	charge	code/modules/mining/lavaland/mining_loot/megafauna/hierophant.dm:265		yes	full	proc
@@ -9616,9 +9616,9 @@ type	/datum/dynamic_ruleset/midround/from_ghosts/abductors	/datum/dynamic_rulese
 proc	/datum/dynamic_ruleset/midround/from_ghosts/abductors	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:604		yes	full	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/abductors	create_execute_args	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:612		yes	full	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/abductors	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:615	candidate,team	yes	full	proc
-type	/datum/dynamic_ruleset/midround/from_ghosts/space_ninja	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:622	inert	datum_dynamic_ruleset_midround_from_ghosts_space_ninja	0	0
-proc	/datum/dynamic_ruleset/midround/from_ghosts/space_ninja	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:640		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/space_ninja	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:643	candidate	no	-	proc
+type	/datum/dynamic_ruleset/midround/from_ghosts/space_ninja	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:622	live	datum_dynamic_ruleset_midround_from_ghosts_space_ninja	1	0
+proc	/datum/dynamic_ruleset/midround/from_ghosts/space_ninja	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:640		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/space_ninja	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:643	candidate	yes	full	proc
 type	/datum/dynamic_ruleset/midround/from_ghosts/revenant	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:654	live	datum_dynamic_ruleset_midround_from_ghosts_revenant	1	0
 proc	/datum/dynamic_ruleset/midround/from_ghosts/revenant	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:669		yes	full	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/revenant	create_ruleset_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:680		yes	full	proc
@@ -10107,9 +10107,9 @@ type	/datum/embedding/combat_knife/weak	/datum/embedding/combat_knife	code/game/
 type	/datum/embedding/spear	/datum/embedding	code/game/objects/items/weaponry/melee/spear.dm:42	live	datum_embedding_spear	0	0
 type	/datum/embedding/throwing_star	/datum/embedding	code/game/objects/items/weaponry/ranged/throwing_star.dm:23	live	datum_embedding_throwing_star	0	0
 type	/datum/embedding/throwing_star/stamina	/datum/embedding/throwing_star	code/game/objects/items/weaponry/ranged/throwing_star.dm:34	live	datum_embedding_throwing_star_stamina	0	0
-type	/datum/embedding/throwing_star/stamina/energy	/datum/embedding/throwing_star/stamina	code/modules/mod/modules/modules_ninja.dm:161	inert	datum_embedding_throwing_star_stamina_energy	0	0
-proc	/datum/embedding/throwing_star/stamina/energy	on_successful_embed	code/modules/mod/modules/modules_ninja.dm:163	victim,target_limb	no	-	proc
-proc	/datum/embedding/throwing_star/stamina/energy	process_effect	code/modules/mod/modules/modules_ninja.dm:167	seconds_per_tick	no	-	proc
+type	/datum/embedding/throwing_star/stamina/energy	/datum/embedding/throwing_star/stamina	code/modules/mod/modules/modules_ninja.dm:161	live	datum_embedding_throwing_star_stamina_energy	1	0
+proc	/datum/embedding/throwing_star/stamina/energy	on_successful_embed	code/modules/mod/modules/modules_ninja.dm:163	victim,target_limb	yes	full	proc
+proc	/datum/embedding/throwing_star/stamina/energy	process_effect	code/modules/mod/modules/modules_ninja.dm:167	seconds_per_tick	yes	full	proc
 type	/datum/embedding/throwing_star/toy	/datum/embedding/throwing_star	code/game/objects/items/weaponry/ranged/throwing_star.dm:48	live	datum_embedding_throwing_star_toy	0	0
 type	/datum/embedding/magic_knife	/datum/embedding	code/modules/antagonists/heretic/items/heretic_armor.dm:301	live	datum_embedding_magic_knife	0	0
 type	/datum/embedding/rune_carver	/datum/embedding	code/modules/antagonists/heretic/structures/carving_knife.dm:39	live	datum_embedding_rune_carver	0	0
@@ -10999,9 +10999,9 @@ type	/datum/outfit/pirate/siren	/datum/outfit/pirate	code/modules/antagonists/pi
 proc	/datum/outfit/pirate/siren	pre_equip	code/modules/antagonists/pirate/pirate_outfits.dm:221	pre_equipped,visuals_only	yes	full	proc
 proc	/datum/outfit/pirate/siren	post_equip	code/modules/antagonists/pirate/pirate_outfits.dm:227	equipped	yes	full	proc
 type	/datum/outfit/revolutionary	/datum/outfit	code/modules/antagonists/revolution/revolution.dm:592	live	datum_outfit_revolutionary	0	0
-type	/datum/outfit/ninja	/datum/outfit	code/modules/antagonists/space_ninja/outfit.dm:2	inert	datum_outfit_ninja	0	0
-proc	/datum/outfit/ninja	post_equip	code/modules/antagonists/space_ninja/outfit.dm:15	ninja	no	-	proc
-type	/datum/outfit/ninja/plasmaman	/datum/outfit/ninja	code/modules/antagonists/space_ninja/outfit.dm:38	inert	datum_outfit_ninja_plasmaman	0	0
+type	/datum/outfit/ninja	/datum/outfit	code/modules/antagonists/space_ninja/outfit.dm:2	live	datum_outfit_ninja	1	0
+proc	/datum/outfit/ninja	post_equip	code/modules/antagonists/space_ninja/outfit.dm:15	ninja	yes	full	proc
+type	/datum/outfit/ninja/plasmaman	/datum/outfit/ninja	code/modules/antagonists/space_ninja/outfit.dm:38	live	datum_outfit_ninja_plasmaman	0	0
 type	/datum/outfit/ninja_preview	/datum/outfit	code/modules/antagonists/space_ninja/outfit.dm:31	live	datum_outfit_ninja_preview	0	0
 type	/datum/outfit/spy	/datum/outfit	code/modules/antagonists/spy/spy.dm:205	live	datum_outfit_spy	0	0
 type	/datum/outfit/traitor	/datum/outfit	code/modules/antagonists/traitor/datum_traitor.dm:322	live	datum_outfit_traitor	1	0
@@ -29127,14 +29127,14 @@ proc	/datum/antagonist/space_dragon	permanant_empower	code/modules/antagonists/s
 proc	/datum/antagonist/space_dragon	rift_empower	code/modules/antagonists/space_dragon/space_dragon.dm:212		yes	full	proc root
 proc	/datum/antagonist/space_dragon	rift_depower	code/modules/antagonists/space_dragon/space_dragon.dm:225		yes	full	proc root
 proc	/datum/antagonist/space_dragon	roundend_report	code/modules/antagonists/space_dragon/space_dragon.dm:244		yes	full	proc
-type	/datum/antagonist/ninja	/datum/antagonist	code/modules/antagonists/space_ninja/space_ninja.dm:2	inert	datum_antagonist_ninja	0	0
-proc	/datum/antagonist/ninja	equip_space_ninja	code/modules/antagonists/space_ninja/space_ninja.dm:27	ninja	no	-	proc root
-proc	/datum/antagonist/ninja	addMemories	code/modules/antagonists/space_ninja/space_ninja.dm:35		no	-	proc root
-proc	/datum/antagonist/ninja	addObjectives	code/modules/antagonists/space_ninja/space_ninja.dm:63		no	-	proc root
-proc	/datum/antagonist/ninja	greet	code/modules/antagonists/space_ninja/space_ninja.dm:103		no	-	proc
-proc	/datum/antagonist/ninja	on_gain	code/modules/antagonists/space_ninja/space_ninja.dm:111		no	-	proc
-proc	/datum/antagonist/ninja	admin_add	code/modules/antagonists/space_ninja/space_ninja.dm:121	new_owner,admin	no	-	proc
-proc	/datum/antagonist/ninja	on_respawn	code/modules/antagonists/space_ninja/space_ninja.dm:127	new_character	no	-	proc
+type	/datum/antagonist/ninja	/datum/antagonist	code/modules/antagonists/space_ninja/space_ninja.dm:2	live	datum_antagonist_ninja	1	0
+proc	/datum/antagonist/ninja	equip_space_ninja	code/modules/antagonists/space_ninja/space_ninja.dm:27	ninja	yes	full	proc root
+proc	/datum/antagonist/ninja	addMemories	code/modules/antagonists/space_ninja/space_ninja.dm:35		yes	full	proc root
+proc	/datum/antagonist/ninja	addObjectives	code/modules/antagonists/space_ninja/space_ninja.dm:63		yes	full	proc root
+proc	/datum/antagonist/ninja	greet	code/modules/antagonists/space_ninja/space_ninja.dm:103		yes	full	proc
+proc	/datum/antagonist/ninja	on_gain	code/modules/antagonists/space_ninja/space_ninja.dm:111		yes	full	proc
+proc	/datum/antagonist/ninja	admin_add	code/modules/antagonists/space_ninja/space_ninja.dm:121	new_owner,admin	yes	full	proc
+proc	/datum/antagonist/ninja	on_respawn	code/modules/antagonists/space_ninja/space_ninja.dm:127	new_character	yes	full	proc
 type	/datum/antagonist/spider	/datum/antagonist	code/modules/antagonists/spiders/spiders.dm:2	live	datum_antagonist_spider	1	0
 proc	/datum/antagonist/spider	New	code/modules/antagonists/spiders/spiders.dm:11	directive	yes	full	proc
 proc	/datum/antagonist/spider	on_gain	code/modules/antagonists/spiders/spiders.dm:15		yes	full	proc
@@ -49581,7 +49581,7 @@ proc	/atom	prepare_huds	code/modules/mob/mob.dm:183		yes	full	proc root
 proc	/atom	visible_message	code/modules/mob/mob.dm:280	message,self_message,blind_message,vision_distance,ignored_mobs,visible_message_flags	yes	full	proc root
 proc	/atom	audible_message	code/modules/mob/mob.dm:358	message,deaf_message,hearing_distance,self_message,audible_message_flags	yes	full	proc root
 proc	/atom	runechat_prefs_check	code/modules/mob/mob.dm:422	target,visible_message_flags	yes	full	proc root
-proc	/atom	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:198	ninja,hacking_module	no	-	proc root
+proc	/atom	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:198	ninja,hacking_module	yes	full	proc root
 proc	/atom	fire_projectile	code/modules/projectiles/projectile.dm:1389	projectile_type,target,sound,firer,ignore_targets	yes	full	proc root
 proc	/atom	fire_nuclear_particle	code/modules/projectiles/projectile/energy/nuclear_particle.dm:34	angle	yes	full	proc root
 proc	/atom	animate_atom_living	code/modules/projectiles/projectile/magic.dm:187	owner	yes	full	proc root
@@ -52463,8 +52463,8 @@ proc	/mob/living/carbon	finish_monkeyize	code/modules/mob/transform_procs.dm:30	
 proc	/mob/living/carbon	humanize	code/modules/mob/transform_procs.dm:47	species,instant	yes	full	proc root
 proc	/mob/living/carbon	finish_humanize	code/modules/mob/transform_procs.dm:71	species	yes	full	proc root
 proc	/mob/living/carbon	AIize	code/modules/mob/transform_procs.dm:123	preference_source,transfer_after	yes	full	proc
-proc	/mob/living/carbon	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:523	ninja,hacking_module	no	-	proc
-proc	/mob/living/carbon	ninja_knockdown	code/modules/mod/modules/modules_ninja.dm:534		no	-	proc root
+proc	/mob/living/carbon	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:523	ninja,hacking_module	yes	full	proc
+proc	/mob/living/carbon	ninja_knockdown	code/modules/mod/modules/modules_ninja.dm:534		yes	full	proc root
 proc	/mob/living/carbon	apply_saved_bodyparts	code/modules/research/xenobiology/crossbreeding/_misc.dm:28	parts	yes	full	proc root
 proc	/mob/living/carbon	save_bodyparts	code/modules/research/xenobiology/crossbreeding/_misc.dm:41		yes	full	proc root
 proc	/mob/living/carbon	regenerate_limbs	code/modules/surgery/bodyparts/dismemberment.dm:359	excluded_zones	yes	full	proc root
@@ -53399,8 +53399,8 @@ proc	/mob/living/silicon/robot	try_speak	code/modules/mob/living/silicon/robot/r
 proc	/mob/living/silicon/robot	create_modularInterface	code/modules/mob/living/silicon/silicon.dm:126		yes	full	proc
 proc	/mob/living/silicon/robot	is_antag	code/modules/mob/mob_helpers.dm:263	blacklisted_antag_flags	yes	full	proc
 proc	/mob/living/silicon/robot	replace_banned_cyborg	code/modules/mob/transform_procs.dm:156		yes	full	proc root
-proc	/mob/living/silicon/robot	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:494	ninja,hacking_module	stub	deferred	proc
-proc	/mob/living/silicon/robot	ninjadrain_charge	code/modules/mod/modules/modules_ninja.dm:502	ninja,hacking_module	stub	deferred	proc root
+proc	/mob/living/silicon/robot	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:494	ninja,hacking_module	yes	full	proc
+proc	/mob/living/silicon/robot	ninjadrain_charge	code/modules/mod/modules/modules_ninja.dm:502	ninja,hacking_module	yes	full	proc root
 proc	/mob/living/silicon/robot	shared_ui_interaction	code/modules/tgui/states.dm:87	src_object	yes	full	proc
 proc	/mob/living/silicon/robot	default_can_use_topic	code/modules/tgui/states/default.dm:28	src_object	yes	full	proc
 proc	/mob/living/silicon/robot	hands_can_use_topic	code/modules/tgui/states/hands.dm:27	src_object	yes	full	proc
@@ -53712,7 +53712,7 @@ proc	/mob/living/basic/bot	generate_bot_path	code/modules/mob/living/basic/bots/
 proc	/mob/living/basic/bot	handle_loop_movement	code/modules/mob/living/basic/bots/bot_hud.dm:91	source,oldloc,dir,forced	yes	full	proc root
 proc	/mob/living/basic/bot	handle_hud_path	code/modules/mob/living/basic/bots/bot_hud.dm:97		yes	full	proc root
 proc	/mob/living/basic/bot	clear_path_hud	code/modules/mob/living/basic/bots/bot_hud.dm:108	remove_hud	yes	full	proc root
-proc	/mob/living/basic/bot	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:551	ninja,hacking_module	stub	deferred	proc
+proc	/mob/living/basic/bot	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:551	ninja,hacking_module	yes	full	proc
 type	/mob/living/basic/bot/dedbot	/mob/living/basic/bot	code/modules/mob/living/basic/bots/dedbot.dm:7	live	mob_living_basic_bot_dedbot	1	0
 proc	/mob/living/basic/bot/dedbot	Initialize	code/modules/mob/living/basic/bots/dedbot.dm:43	mapload	yes	full	proc
 type	/mob/living/basic/bot/cleanbot	/mob/living/basic/bot	code/modules/mob/living/basic/bots/cleanbot/cleanbot.dm:4	live	mob_living_basic_bot_cleanbot	1	1
@@ -53864,7 +53864,7 @@ proc	/mob/living/basic/bot/medbot	pre_attack	code/modules/mob/living/basic/bots/
 proc	/mob/living/basic/bot/medbot	medicate_patient	code/modules/mob/living/basic/bots/medbot/medbot.dm:349	patient	yes	full	proc root
 proc	/mob/living/basic/bot/medbot	on_techweb_research	code/modules/mob/living/basic/bots/medbot/medbot.dm:392	source,design	yes	full	proc root
 proc	/mob/living/basic/bot/medbot	on_techweb_unresearch	code/modules/mob/living/basic/bots/medbot/medbot.dm:401	source,design	yes	full	proc root
-proc	/mob/living/basic/bot/medbot	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:565	ninja,hacking_module	stub	deferred	proc
+proc	/mob/living/basic/bot/medbot	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:565	ninja,hacking_module	yes	full	proc
 type	/mob/living/basic/bot/medbot/autopatrol	/mob/living/basic/bot/medbot	code/modules/mob/living/basic/bots/medbot/medbot.dm:439	live	mob_living_basic_bot_medbot_autopatrol	0	1
 type	/mob/living/basic/bot/medbot/stationary	/mob/living/basic/bot/medbot	code/modules/mob/living/basic/bots/medbot/medbot.dm:442	live	mob_living_basic_bot_medbot_stationary	0	0
 type	/mob/living/basic/bot/medbot/mysterious	/mob/living/basic/bot/medbot	code/modules/mob/living/basic/bots/medbot/medbot.dm:445	live	mob_living_basic_bot_medbot_mysterious	0	0
@@ -61435,7 +61435,7 @@ proc	/obj/item/gun/ballistic/bow/divine	on_selected	code/modules/projectiles/gun
 type	/obj/item/gun/ballistic/bow/ashenbow	/obj/item/gun/ballistic/bow	code/modules/projectiles/guns/ballistic/bows/bow_types.dm:44	live	obj_item_gun_ballistic_bow_ashenbow	0	0
 type	/obj/item/gun/energy	/obj/item/gun	code/modules/projectiles/guns/energy.dm:2	live	obj_item_gun_energy	1	1
 proc	/obj/item/gun/energy	get_turret_properties	code/game/machinery/porta_turret/portable_turret.dm:969		yes	full	proc
-proc	/obj/item/gun/energy	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:574	ninja,hacking_module	stub	deferred	proc
+proc	/obj/item/gun/energy	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:574	ninja,hacking_module	yes	full	proc
 proc	/obj/item/gun/energy	fire_sounds	code/modules/projectiles/guns/energy.dm:58		yes	full	proc
 proc	/obj/item/gun/energy	emp_act	code/modules/projectiles/guns/energy.dm:81	severity	yes	full	proc
 proc	/obj/item/gun/energy	get_cell	code/modules/projectiles/guns/energy.dm:89	interface,user	yes	full	proc
@@ -67721,9 +67721,9 @@ proc	/obj/item/mod/module/stealth/wraith	on_part_deactivation	code/modules/mod/m
 proc	/obj/item/mod/module/stealth/wraith	start_stealth	code/modules/mod/modules/modules_antag.dm:528		yes	full	proc root
 proc	/obj/item/mod/module/stealth/wraith	unstealth	code/modules/mod/modules/modules_antag.dm:540	source	yes	full	proc
 proc	/obj/item/mod/module/stealth/wraith	examine_more	code/modules/mod/modules/modules_antag.dm:554	user	yes	full	proc
-type	/obj/item/mod/module/stealth/ninja	/obj/item/mod/module/stealth	code/modules/mod/modules/modules_ninja.dm:62	inert	obj_item_mod_module_stealth_ninja	0	0
-proc	/obj/item/mod/module/stealth/ninja	on_activation	code/modules/mod/modules/modules_ninja.dm:76	activator	no	-	proc
-proc	/obj/item/mod/module/stealth/ninja	on_deactivation	code/modules/mod/modules/modules_ninja.dm:80	activator,display_message,deleting	no	-	proc
+type	/obj/item/mod/module/stealth/ninja	/obj/item/mod/module/stealth	code/modules/mod/modules/modules_ninja.dm:62	live	obj_item_mod_module_stealth_ninja	1	0
+proc	/obj/item/mod/module/stealth/ninja	on_activation	code/modules/mod/modules/modules_ninja.dm:76	activator	yes	full	proc
+proc	/obj/item/mod/module/stealth/ninja	on_deactivation	code/modules/mod/modules/modules_ninja.dm:80	activator,display_message,deleting	yes	full	proc
 type	/obj/item/mod/module/welding	/obj/item/mod/module	code/modules/mod/modules/modules_engineering.dm:5	live	obj_item_mod_module_welding	1	0
 proc	/obj/item/mod/module/welding	on_part_activation	code/modules/mod/modules/modules_engineering.dm:16		yes	full	proc
 proc	/obj/item/mod/module/welding	on_part_deactivation	code/modules/mod/modules/modules_engineering.dm:22	deleting	yes	full	proc
@@ -67732,10 +67732,10 @@ proc	/obj/item/mod/module/welding/syndicate	generate_worn_overlay	code/modules/m
 proc	/obj/item/mod/module/welding/syndicate	on_part_activation	code/modules/mod/modules/modules_engineering.dm:46		yes	full	proc
 proc	/obj/item/mod/module/welding/syndicate	on_part_deactivation	code/modules/mod/modules/modules_engineering.dm:50	deleting	yes	full	proc
 proc	/obj/item/mod/module/welding/syndicate	on_combat_mode_toggle	code/modules/mod/modules/modules_engineering.dm:55	toggler	yes	full	proc root
-type	/obj/item/mod/module/welding/camera_vision	/obj/item/mod/module/welding	code/modules/mod/modules/modules_ninja.dm:86	inert	obj_item_mod_module_welding_camera_vision	0	0
-proc	/obj/item/mod/module/welding/camera_vision	on_part_activation	code/modules/mod/modules/modules_ninja.dm:97		no	-	proc
-proc	/obj/item/mod/module/welding/camera_vision	on_part_deactivation	code/modules/mod/modules/modules_ninja.dm:105	deleting	no	-	proc
-proc	/obj/item/mod/module/welding/camera_vision	can_track	code/modules/mod/modules/modules_ninja.dm:113	source,user	no	-	proc root
+type	/obj/item/mod/module/welding/camera_vision	/obj/item/mod/module/welding	code/modules/mod/modules/modules_ninja.dm:86	live	obj_item_mod_module_welding_camera_vision	1	0
+proc	/obj/item/mod/module/welding/camera_vision	on_part_activation	code/modules/mod/modules/modules_ninja.dm:97		yes	full	proc
+proc	/obj/item/mod/module/welding/camera_vision	on_part_deactivation	code/modules/mod/modules/modules_ninja.dm:105	deleting	yes	full	proc
+proc	/obj/item/mod/module/welding/camera_vision	can_track	code/modules/mod/modules/modules_ninja.dm:113	source,user	yes	full	proc root
 type	/obj/item/mod/module/t_ray	/obj/item/mod/module	code/modules/mod/modules/modules_engineering.dm:62	live	obj_item_mod_module_t_ray	1	0
 proc	/obj/item/mod/module/t_ray	on_active_process	code/modules/mod/modules/modules_engineering.dm:76	seconds_per_tick	yes	full	proc
 type	/obj/item/mod/module/magboot	/obj/item/mod/module	code/modules/mod/modules/modules_engineering.dm:81	live	obj_item_mod_module_magboot	1	0
@@ -67801,8 +67801,8 @@ proc	/obj/item/mod/module/emp_shield	on_uninstall	code/modules/mod/modules/modul
 type	/obj/item/mod/module/emp_shield/advanced	/obj/item/mod/module/emp_shield	code/modules/mod/modules/modules_general.dm:407	live	obj_item_mod_module_emp_shield_advanced	1	0
 proc	/obj/item/mod/module/emp_shield/advanced	on_part_activation	code/modules/mod/modules/modules_general.dm:413		yes	full	proc
 proc	/obj/item/mod/module/emp_shield/advanced	on_part_deactivation	code/modules/mod/modules/modules_general.dm:416	deleting	yes	full	proc
-type	/obj/item/mod/module/emp_shield/pulse	/obj/item/mod/module/emp_shield	code/modules/mod/modules/modules_ninja.dm:798	inert	obj_item_mod_module_emp_shield_pulse	0	0
-proc	/obj/item/mod/module/emp_shield/pulse	on_use	code/modules/mod/modules/modules_ninja.dm:807	activator	no	-	proc
+type	/obj/item/mod/module/emp_shield/pulse	/obj/item/mod/module/emp_shield	code/modules/mod/modules/modules_ninja.dm:798	live	obj_item_mod_module_emp_shield_pulse	1	0
+proc	/obj/item/mod/module/emp_shield/pulse	on_use	code/modules/mod/modules/modules_ninja.dm:807	activator	yes	full	proc
 type	/obj/item/mod/module/flashlight	/obj/item/mod/module	code/modules/mod/modules/modules_general.dm:421	live	obj_item_mod_module_flashlight	1	0
 proc	/obj/item/mod/module/flashlight	on_activation	code/modules/mod/modules/modules_general.dm:445	activator	yes	full	proc
 proc	/obj/item/mod/module/flashlight	on_deactivation	code/modules/mod/modules/modules_general.dm:450	activator,display_message,deleting	yes	full	proc
@@ -67837,9 +67837,9 @@ proc	/obj/item/mod/module/dna_lock	on_emp	code/modules/mod/modules/modules_gener
 proc	/obj/item/mod/module/dna_lock	on_emag	code/modules/mod/modules/modules_general.dm:665	source,user,emag_card	yes	full	proc root
 proc	/obj/item/mod/module/dna_lock	on_mod_activation	code/modules/mod/modules/modules_general.dm:671	source,user	yes	full	proc root
 proc	/obj/item/mod/module/dna_lock	on_mod_removal	code/modules/mod/modules/modules_general.dm:677	source,user	yes	full	proc root
-type	/obj/item/mod/module/dna_lock/reinforced	/obj/item/mod/module/dna_lock	code/modules/mod/modules/modules_ninja.dm:773	inert	obj_item_mod_module_dna_lock_reinforced	0	0
-proc	/obj/item/mod/module/dna_lock/reinforced	on_mod_activation	code/modules/mod/modules/modules_ninja.dm:781	source,user	no	-	proc
-proc	/obj/item/mod/module/dna_lock/reinforced	on_emp	code/modules/mod/modules/modules_ninja.dm:793	source,severity	no	-	proc
+type	/obj/item/mod/module/dna_lock/reinforced	/obj/item/mod/module/dna_lock	code/modules/mod/modules/modules_ninja.dm:773	live	obj_item_mod_module_dna_lock_reinforced	1	0
+proc	/obj/item/mod/module/dna_lock/reinforced	on_mod_activation	code/modules/mod/modules/modules_ninja.dm:781	source,user	yes	full	proc
+proc	/obj/item/mod/module/dna_lock/reinforced	on_emp	code/modules/mod/modules/modules_ninja.dm:793	source,severity	yes	full	proc
 type	/obj/item/mod/module/plasma_stabilizer	/obj/item/mod/module	code/modules/mod/modules/modules_general.dm:685	live	obj_item_mod_module_plasma_stabilizer	1	1
 proc	/obj/item/mod/module/plasma_stabilizer	generate_worn_overlay	code/modules/mod/modules/modules_general.dm:698	source,standing	yes	full	proc
 proc	/obj/item/mod/module/plasma_stabilizer	on_equip	code/modules/mod/modules/modules_general.dm:708		yes	full	proc
@@ -67952,33 +67952,33 @@ proc	/obj/item/mod/module/thread_ripper	on_part_deactivation	code/modules/mod/mo
 type	/obj/item/mod/module/surgical_processor	/obj/item/mod/module	code/modules/mod/modules/modules_medical.dm:381	live	obj_item_mod_module_surgical_processor	0	0
 type	/obj/item/mod/module/surgical_processor/preloaded	/obj/item/mod/module/surgical_processor	code/modules/mod/modules/modules_medical.dm:398	live	obj_item_mod_module_surgical_processor_preloaded	0	0
 type	/obj/item/mod/module/surgical_processor/emergency	/obj/item/mod/module/surgical_processor	code/modules/mod/modules/modules_medical.dm:428	live	obj_item_mod_module_surgical_processor_emergency	0	0
-type	/obj/item/mod/module/hacker	/obj/item/mod/module	code/modules/mod/modules/modules_ninja.dm:179	inert	obj_item_mod_module_hacker	0	0
-proc	/obj/item/mod/module/hacker	on_part_activation	code/modules/mod/modules/modules_ninja.dm:201		no	-	proc
-proc	/obj/item/mod/module/hacker	on_part_deactivation	code/modules/mod/modules/modules_ninja.dm:204	deleting	no	-	proc
-proc	/obj/item/mod/module/hacker	hack	code/modules/mod/modules/modules_ninja.dm:207	source,target,proximity,modifiers	no	-	proc root
-proc	/obj/item/mod/module/hacker	charge_message	code/modules/mod/modules/modules_ninja.dm:215	drained_atom,drain_amount	no	-	proc root
-type	/obj/item/mod/module/weapon_recall	/obj/item/mod/module	code/modules/mod/modules/modules_ninja.dm:682	inert	obj_item_mod_module_weapon_recall	0	0
-proc	/obj/item/mod/module/weapon_recall	on_part_activation	code/modules/mod/modules/modules_ninja.dm:701		no	-	proc
-proc	/obj/item/mod/module/weapon_recall	on_part_deactivation	code/modules/mod/modules/modules_ninja.dm:704	deleting	no	-	proc
-proc	/obj/item/mod/module/weapon_recall	on_use	code/modules/mod/modules/modules_ninja.dm:707		no	-	proc
-proc	/obj/item/mod/module/weapon_recall	set_weapon	code/modules/mod/modules/modules_ninja.dm:732	weapon	no	-	proc root
-proc	/obj/item/mod/module/weapon_recall	recall_weapon	code/modules/mod/modules/modules_ninja.dm:737	caught	no	-	proc root
-proc	/obj/item/mod/module/weapon_recall	catch_weapon	code/modules/mod/modules/modules_ninja.dm:756	source,hit_atom,thrownthing	no	-	proc root
-proc	/obj/item/mod/module/weapon_recall	deleted_weapon	code/modules/mod/modules/modules_ninja.dm:766	source	no	-	proc root
-type	/obj/item/mod/module/energy_net	/obj/item/mod/module	code/modules/mod/modules/modules_ninja.dm:828	inert	obj_item_mod_module_energy_net	0	0
-proc	/obj/item/mod/module/energy_net	on_part_deactivation	code/modules/mod/modules/modules_ninja.dm:842	deleting	no	-	proc
-proc	/obj/item/mod/module/energy_net	on_select_use	code/modules/mod/modules/modules_ninja.dm:846	target	no	-	proc
-proc	/obj/item/mod/module/energy_net	add_net	code/modules/mod/modules/modules_ninja.dm:859	net	no	-	proc root
-proc	/obj/item/mod/module/energy_net	remove_net	code/modules/mod/modules/modules_ninja.dm:863	net	no	-	proc root
-type	/obj/item/mod/module/adrenaline_boost	/obj/item/mod/module	code/modules/mod/modules/modules_ninja.dm:950	inert	obj_item_mod_module_adrenaline_boost	0	0
-proc	/obj/item/mod/module/adrenaline_boost	Initialize	code/modules/mod/modules/modules_ninja.dm:969	mapload	no	-	proc
-proc	/obj/item/mod/module/adrenaline_boost	used	code/modules/mod/modules/modules_ninja.dm:974		no	-	proc
-proc	/obj/item/mod/module/adrenaline_boost	on_use	code/modules/mod/modules/modules_ninja.dm:980	activator	no	-	proc
-proc	/obj/item/mod/module/adrenaline_boost	on_install	code/modules/mod/modules/modules_ninja.dm:991		no	-	proc
-proc	/obj/item/mod/module/adrenaline_boost	on_uninstall	code/modules/mod/modules/modules_ninja.dm:995	deleting	no	-	proc
-proc	/obj/item/mod/module/adrenaline_boost	try_boost	code/modules/mod/modules/modules_ninja.dm:999	source,user,attacking_item	no	-	proc root
-proc	/obj/item/mod/module/adrenaline_boost	charge_boost	code/modules/mod/modules/modules_ninja.dm:1005	attacking_item	no	-	proc root
-proc	/obj/item/mod/module/adrenaline_boost	boost_aftereffects	code/modules/mod/modules/modules_ninja.dm:1016	affected_mob	no	-	proc root
+type	/obj/item/mod/module/hacker	/obj/item/mod/module	code/modules/mod/modules/modules_ninja.dm:179	live	obj_item_mod_module_hacker	1	0
+proc	/obj/item/mod/module/hacker	on_part_activation	code/modules/mod/modules/modules_ninja.dm:201		yes	full	proc
+proc	/obj/item/mod/module/hacker	on_part_deactivation	code/modules/mod/modules/modules_ninja.dm:204	deleting	yes	full	proc
+proc	/obj/item/mod/module/hacker	hack	code/modules/mod/modules/modules_ninja.dm:207	source,target,proximity,modifiers	yes	full	proc root
+proc	/obj/item/mod/module/hacker	charge_message	code/modules/mod/modules/modules_ninja.dm:215	drained_atom,drain_amount	yes	full	proc root
+type	/obj/item/mod/module/weapon_recall	/obj/item/mod/module	code/modules/mod/modules/modules_ninja.dm:682	live	obj_item_mod_module_weapon_recall	1	0
+proc	/obj/item/mod/module/weapon_recall	on_part_activation	code/modules/mod/modules/modules_ninja.dm:701		yes	full	proc
+proc	/obj/item/mod/module/weapon_recall	on_part_deactivation	code/modules/mod/modules/modules_ninja.dm:704	deleting	yes	full	proc
+proc	/obj/item/mod/module/weapon_recall	on_use	code/modules/mod/modules/modules_ninja.dm:707		yes	full	proc
+proc	/obj/item/mod/module/weapon_recall	set_weapon	code/modules/mod/modules/modules_ninja.dm:732	weapon	yes	full	proc root
+proc	/obj/item/mod/module/weapon_recall	recall_weapon	code/modules/mod/modules/modules_ninja.dm:737	caught	yes	full	proc root
+proc	/obj/item/mod/module/weapon_recall	catch_weapon	code/modules/mod/modules/modules_ninja.dm:756	source,hit_atom,thrownthing	yes	full	proc root
+proc	/obj/item/mod/module/weapon_recall	deleted_weapon	code/modules/mod/modules/modules_ninja.dm:766	source	yes	full	proc root
+type	/obj/item/mod/module/energy_net	/obj/item/mod/module	code/modules/mod/modules/modules_ninja.dm:828	live	obj_item_mod_module_energy_net	1	0
+proc	/obj/item/mod/module/energy_net	on_part_deactivation	code/modules/mod/modules/modules_ninja.dm:842	deleting	yes	full	proc
+proc	/obj/item/mod/module/energy_net	on_select_use	code/modules/mod/modules/modules_ninja.dm:846	target	yes	full	proc
+proc	/obj/item/mod/module/energy_net	add_net	code/modules/mod/modules/modules_ninja.dm:859	net	yes	full	proc root
+proc	/obj/item/mod/module/energy_net	remove_net	code/modules/mod/modules/modules_ninja.dm:863	net	yes	full	proc root
+type	/obj/item/mod/module/adrenaline_boost	/obj/item/mod/module	code/modules/mod/modules/modules_ninja.dm:950	live	obj_item_mod_module_adrenaline_boost	1	0
+proc	/obj/item/mod/module/adrenaline_boost	Initialize	code/modules/mod/modules/modules_ninja.dm:969	mapload	yes	full	proc
+proc	/obj/item/mod/module/adrenaline_boost	used	code/modules/mod/modules/modules_ninja.dm:974		yes	full	proc
+proc	/obj/item/mod/module/adrenaline_boost	on_use	code/modules/mod/modules/modules_ninja.dm:980	activator	yes	full	proc
+proc	/obj/item/mod/module/adrenaline_boost	on_install	code/modules/mod/modules/modules_ninja.dm:991		yes	full	proc
+proc	/obj/item/mod/module/adrenaline_boost	on_uninstall	code/modules/mod/modules/modules_ninja.dm:995	deleting	yes	full	proc
+proc	/obj/item/mod/module/adrenaline_boost	try_boost	code/modules/mod/modules/modules_ninja.dm:999	source,user,attacking_item	yes	full	proc root
+proc	/obj/item/mod/module/adrenaline_boost	charge_boost	code/modules/mod/modules/modules_ninja.dm:1005	attacking_item	yes	full	proc root
+proc	/obj/item/mod/module/adrenaline_boost	boost_aftereffects	code/modules/mod/modules/modules_ninja.dm:1016	affected_mob	yes	full	proc root
 type	/obj/item/mod/module/reagent_scanner	/obj/item/mod/module	code/modules/mod/modules/modules_science.dm:5	live	obj_item_mod_module_reagent_scanner	1	0
 proc	/obj/item/mod/module/reagent_scanner	on_activation	code/modules/mod/modules/modules_science.dm:17	activator	yes	full	proc
 proc	/obj/item/mod/module/reagent_scanner	on_deactivation	code/modules/mod/modules/modules_science.dm:20	activator,display_message,deleting	yes	full	proc
@@ -70540,13 +70540,13 @@ proc	/obj/item/grenade/c4	plant_c4	code/game/objects/items/grenades/plastic.dm:1
 proc	/obj/item/grenade/c4	shout_syndicate_crap	code/game/objects/items/grenades/plastic.dm:157	player	yes	full	proc root
 proc	/obj/item/grenade/c4	suicide_act	code/game/objects/items/grenades/plastic.dm:172	user	yes	full	proc
 type	/obj/item/grenade/c4/x4	/obj/item/grenade/c4	code/game/objects/items/grenades/plastic.dm:187	live	obj_item_grenade_c4_x4	0	0
-type	/obj/item/grenade/c4/ninja	/obj/item/grenade/c4	code/modules/antagonists/space_ninja/equipment/ninja_explosive.dm:10	inert	obj_item_grenade_c4_ninja	0	0
-proc	/obj/item/grenade/c4/ninja	Destroy	code/modules/antagonists/space_ninja/equipment/ninja_explosive.dm:20		no	-	proc
-proc	/obj/item/grenade/c4/ninja	examine	code/modules/antagonists/space_ninja/equipment/ninja_explosive.dm:25	user	no	-	proc
-proc	/obj/item/grenade/c4/ninja	set_detonation_area	code/modules/antagonists/space_ninja/equipment/ninja_explosive.dm:42	ninja_antag	no	-	proc root
-proc	/obj/item/grenade/c4/ninja	plant_c4	code/modules/antagonists/space_ninja/equipment/ninja_explosive.dm:50	bomb_target,user	no	-	proc
-proc	/obj/item/grenade/c4/ninja	detonate	code/modules/antagonists/space_ninja/equipment/ninja_explosive.dm:61	lanced_by	no	-	proc
-proc	/obj/item/grenade/c4/ninja	check_loc	code/modules/antagonists/space_ninja/equipment/ninja_explosive.dm:90	bomb_target,user	no	-	proc root
+type	/obj/item/grenade/c4/ninja	/obj/item/grenade/c4	code/modules/antagonists/space_ninja/equipment/ninja_explosive.dm:10	live	obj_item_grenade_c4_ninja	1	0
+proc	/obj/item/grenade/c4/ninja	Destroy	code/modules/antagonists/space_ninja/equipment/ninja_explosive.dm:20		yes	full	proc
+proc	/obj/item/grenade/c4/ninja	examine	code/modules/antagonists/space_ninja/equipment/ninja_explosive.dm:25	user	yes	full	proc
+proc	/obj/item/grenade/c4/ninja	set_detonation_area	code/modules/antagonists/space_ninja/equipment/ninja_explosive.dm:42	ninja_antag	yes	full	proc root
+proc	/obj/item/grenade/c4/ninja	plant_c4	code/modules/antagonists/space_ninja/equipment/ninja_explosive.dm:50	bomb_target,user	yes	full	proc
+proc	/obj/item/grenade/c4/ninja	detonate	code/modules/antagonists/space_ninja/equipment/ninja_explosive.dm:61	lanced_by	yes	full	proc
+proc	/obj/item/grenade/c4/ninja	check_loc	code/modules/antagonists/space_ninja/equipment/ninja_explosive.dm:90	bomb_target,user	yes	full	proc root
 type	/obj/item/grenade/smokebomb	/obj/item/grenade	code/game/objects/items/grenades/smokebomb.dm:7	live	obj_item_grenade_smokebomb	1	0
 proc	/obj/item/grenade/smokebomb	Initialize	code/game/objects/items/grenades/smokebomb.dm:34	mapload	yes	full	proc
 proc	/obj/item/grenade/smokebomb	detonate	code/game/objects/items/grenades/smokebomb.dm:39	lanced_by	yes	full	proc
@@ -75726,8 +75726,8 @@ proc	/obj/item/stock_parts/power_store	blob_act	code/modules/power/power_store.d
 proc	/obj/item/stock_parts/power_store	get_electrocute_damage	code/modules/power/power_store.dm:338		yes	full	proc root
 proc	/obj/item/stock_parts/power_store	get_part_rating	code/modules/power/power_store.dm:341		yes	full	proc
 type	/obj/item/stock_parts/power_store/cell	/obj/item/stock_parts/power_store	code/modules/power/cell.dm:8	live	obj_item_stock_parts_power_store_cell	1	1
-proc	/obj/item/stock_parts/power_store/cell	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:327	ninja,hacking_module	stub	deferred	proc
-proc	/obj/item/stock_parts/power_store/cell	ninjadrain_charge	code/modules/mod/modules/modules_ninja.dm:333	ninja,hacking_module	stub	deferred	proc root
+proc	/obj/item/stock_parts/power_store/cell	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:327	ninja,hacking_module	yes	full	proc
+proc	/obj/item/stock_parts/power_store/cell	ninjadrain_charge	code/modules/mod/modules/modules_ninja.dm:333	ninja,hacking_module	yes	full	proc root
 proc	/obj/item/stock_parts/power_store/cell	Initialize	code/modules/power/cell.dm:23	mapload	yes	full	proc
 proc	/obj/item/stock_parts/power_store/cell	grind_results	code/modules/power/cell.dm:33		yes	full	proc
 type	/obj/item/stock_parts/power_store/cell/lead	/obj/item/stock_parts/power_store/cell	code/game/objects/items/maintenance_loot.dm:35	live	obj_item_stock_parts_power_store_cell_lead	1	1
@@ -79405,10 +79405,10 @@ type	/obj/item/pneumatic_cannon/pie/selfcharge	/obj/item/pneumatic_cannon/pie	co
 type	/obj/item/pneumatic_cannon/pie/selfcharge/cyborg	/obj/item/pneumatic_cannon/pie/selfcharge	code/game/objects/items/weaponry/ranged/pneumatic_cannon.dm:379	live	obj_item_pneumatic_cannon_pie_selfcharge_cyborg	0	0
 type	/obj/item/throwing_star	/obj/item	code/game/objects/items/weaponry/ranged/throwing_star.dm:2	live	obj_item_throwing_star	0	0
 type	/obj/item/throwing_star/stamina	/obj/item/throwing_star	code/game/objects/items/weaponry/ranged/throwing_star.dm:28	live	obj_item_throwing_star_stamina	0	0
-type	/obj/item/throwing_star/stamina/ninja	/obj/item/throwing_star/stamina	code/modules/mod/modules/modules_ninja.dm:129	inert	obj_item_throwing_star_stamina_ninja	0	0
-proc	/obj/item/throwing_star/stamina/ninja	Initialize	code/modules/mod/modules/modules_ninja.dm:141	mapload	no	-	proc
-proc	/obj/item/throwing_star/stamina/ninja	on_thrown	code/modules/mod/modules/modules_ninja.dm:145	user,target	no	-	proc
-proc	/obj/item/throwing_star/stamina/ninja	throw_impact	code/modules/mod/modules/modules_ninja.dm:149	hit_atom,throwingdatum	no	-	proc
+type	/obj/item/throwing_star/stamina/ninja	/obj/item/throwing_star/stamina	code/modules/mod/modules/modules_ninja.dm:129	live	obj_item_throwing_star_stamina_ninja	1	0
+proc	/obj/item/throwing_star/stamina/ninja	Initialize	code/modules/mod/modules/modules_ninja.dm:141	mapload	yes	full	proc
+proc	/obj/item/throwing_star/stamina/ninja	on_thrown	code/modules/mod/modules/modules_ninja.dm:145	user,target	yes	full	proc
+proc	/obj/item/throwing_star/stamina/ninja	throw_impact	code/modules/mod/modules/modules_ninja.dm:149	hit_atom,throwingdatum	yes	full	proc
 type	/obj/item/throwing_star/toy	/obj/item/throwing_star	code/game/objects/items/weaponry/ranged/throwing_star.dm:40	live	obj_item_throwing_star_toy	0	0
 type	/obj/item/bedsheet	/obj/item	code/game/objects/structures/bedsheet_bin.dm:8	live	obj_item_bedsheet	1	1
 proc	/obj/item/bedsheet	Initialize	code/game/objects/structures/bedsheet_bin.dm:40	mapload	yes	full	proc
@@ -80337,12 +80337,12 @@ proc	/obj/item/nuclear_challenge/literally_just_does_the_message	check_allowed	c
 proc	/obj/item/nuclear_challenge/literally_just_does_the_message	war_was_declared	code/modules/antagonists/nukeop/equipment/nuclear_challenge.dm:185	user,memo	yes	full	proc
 proc	/obj/item/nuclear_challenge/literally_just_does_the_message	distribute_tc	code/modules/antagonists/nukeop/equipment/nuclear_challenge.dm:203		yes	full	proc
 type	/obj/item/fake_e_cutlass	/obj/item	code/modules/antagonists/pirate/pirate_outfits.dm:64	live	obj_item_fake_e_cutlass	0	0
-type	/obj/item/energy_katana	/obj/item	code/modules/antagonists/space_ninja/equipment/energy_katana.dm:13	inert	obj_item_energy_katana	0	0
-proc	/obj/item/energy_katana	Initialize	code/modules/antagonists/space_ninja/equipment/energy_katana.dm:42	mapload	no	-	proc
-proc	/obj/item/energy_katana	ranged_interact_with_atom_secondary	code/modules/antagonists/space_ninja/equipment/energy_katana.dm:48	interacting_with,user,modifiers	no	-	proc
-proc	/obj/item/energy_katana	equipped	code/modules/antagonists/space_ninja/equipment/energy_katana.dm:56	user,slot,initial	no	-	proc
-proc	/obj/item/energy_katana	dropped	code/modules/antagonists/space_ninja/equipment/energy_katana.dm:61	user	no	-	proc
-proc	/obj/item/energy_katana	Destroy	code/modules/antagonists/space_ninja/equipment/energy_katana.dm:66		no	-	proc
+type	/obj/item/energy_katana	/obj/item	code/modules/antagonists/space_ninja/equipment/energy_katana.dm:13	live	obj_item_energy_katana	1	0
+proc	/obj/item/energy_katana	Initialize	code/modules/antagonists/space_ninja/equipment/energy_katana.dm:42	mapload	yes	full	proc
+proc	/obj/item/energy_katana	ranged_interact_with_atom_secondary	code/modules/antagonists/space_ninja/equipment/energy_katana.dm:48	interacting_with,user,modifiers	yes	full	proc
+proc	/obj/item/energy_katana	equipped	code/modules/antagonists/space_ninja/equipment/energy_katana.dm:56	user,slot,initial	yes	full	proc
+proc	/obj/item/energy_katana	dropped	code/modules/antagonists/space_ninja/equipment/energy_katana.dm:61	user	yes	full	proc
+proc	/obj/item/energy_katana	Destroy	code/modules/antagonists/space_ninja/equipment/energy_katana.dm:66		yes	full	proc
 type	/obj/item/void_eater	/obj/item	code/modules/antagonists/voidwalker/voidwalker_loot.dm:52	live	obj_item_void_eater	1	0
 proc	/obj/item/void_eater	Initialize	code/modules/antagonists/voidwalker/voidwalker_loot.dm:71	mapload	yes	full	proc
 type	/obj/item/veilrender	/obj/item	code/modules/antagonists/wizard/equipment/artefact.dm:7	live	obj_item_veilrender	1	0
@@ -84030,7 +84030,7 @@ proc	/obj/machinery/door/airlock	user_toggle_open	code/game/machinery/doors/airl
 proc	/obj/machinery/door/airlock	get_wires	code/game/machinery/doors/airlock.dm:1891		yes	full	proc root
 proc	/obj/machinery/door/airlock	set_cycle_pump	code/game/machinery/doors/airlock.dm:1938	pump	yes	full	proc root
 proc	/obj/machinery/door/airlock	unset_cycle_pump	code/game/machinery/doors/airlock.dm:1942		yes	full	proc root
-proc	/obj/machinery/door/airlock	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:412	ninja,hacking_module	stub	deferred	proc
+proc	/obj/machinery/door/airlock	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:412	ninja,hacking_module	yes	full	proc
 proc	/obj/machinery/door/airlock	beforeShuttleMove	code/modules/shuttle/mobile_port/shuttle_move_callbacks.dm:191	newT,rotation,move_mode,moving_dock	yes	full	proc
 proc	/obj/machinery/door/airlock	afterShuttleMove	code/modules/shuttle/mobile_port/shuttle_move_callbacks.dm:205	oldT,movement_force,shuttle_dir,shuttle_preferred_direction,move_dir,rotation	yes	full	proc
 proc	/obj/machinery/door/airlock	shuttleRotate	code/modules/shuttle/mobile_port/shuttle_rotate_callbacks.dm:109	rotation,params	yes	full	proc
@@ -84233,7 +84233,7 @@ proc	/obj/machinery/door/firedoor	open	code/game/machinery/doors/firedoor.dm:685
 proc	/obj/machinery/door/firedoor	close	code/game/machinery/doors/firedoor.dm:693		yes	full	proc
 proc	/obj/machinery/door/firedoor	on_deconstruction	code/game/machinery/doors/firedoor.dm:701	disassembled	yes	full	proc
 proc	/obj/machinery/door/firedoor	Moved	code/game/machinery/doors/firedoor.dm:715	old_loc,movement_dir,forced,old_locs,momentum_change	yes	full	proc
-proc	/obj/machinery/door/firedoor	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:675	ninja,hacking_module	stub	deferred	proc
+proc	/obj/machinery/door/firedoor	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:675	ninja,hacking_module	yes	full	proc
 type	/obj/machinery/door/firedoor/closed	/obj/machinery/door/firedoor	code/game/machinery/doors/firedoor.dm:721	live	obj_machinery_door_firedoor_closed	0	0
 type	/obj/machinery/door/firedoor/border_only	/obj/machinery/door/firedoor	code/game/machinery/doors/firedoor.dm:726	live	obj_machinery_door_firedoor_border_only	1	0
 proc	/obj/machinery/door/firedoor/border_only	Initialize	code/game/machinery/doors/firedoor.dm:737	mapload	yes	full	proc
@@ -84351,7 +84351,7 @@ proc	/obj/machinery/door/window	unrestricted_side	code/game/machinery/doors/wind
 proc	/obj/machinery/door/window	try_to_crowbar	code/game/machinery/doors/windowdoor.dm:468	I,user,forced	yes	partial	proc
 proc	/obj/machinery/door/window	rcd_vals	code/game/machinery/doors/windowdoor.dm:484	user,the_rcd	yes	full	proc
 proc	/obj/machinery/door/window	rcd_act	code/game/machinery/doors/windowdoor.dm:490	user,the_rcd,rcd_data	yes	full	proc
-proc	/obj/machinery/door/window	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:663	ninja,hacking_module	stub	deferred	proc
+proc	/obj/machinery/door/window	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:663	ninja,hacking_module	yes	full	proc
 type	/obj/machinery/door/window/brigdoor	/obj/machinery/door/window	code/game/machinery/doors/windowdoor.dm:497	live	obj_machinery_door_window_brigdoor	0	1
 type	/obj/machinery/door/window/brigdoor/security	/obj/machinery/door/window/brigdoor	(implied by a subtype's path)	live	obj_machinery_door_window_brigdoor_security	0	1
 type	/obj/machinery/door/window/brigdoor/security/cell	/obj/machinery/door/window/brigdoor/security	code/game/machinery/doors/windowdoor.dm:506	live	obj_machinery_door_window_brigdoor_security_cell	0	1
@@ -84515,8 +84515,8 @@ proc	/obj/machinery/power/apc	BorgShiftClick	code/_onclick/cyborg.dm:144	user	ye
 proc	/obj/machinery/power/apc	borg_click_alt	code/_onclick/cyborg.dm:150	user	yes	full	proc
 proc	/obj/machinery/power/apc	attack_robot_secondary	code/_onclick/cyborg.dm:157	user,modifiers	yes	full	proc
 proc	/obj/machinery/power/apc	set_hacked_hud	code/game/data_huds.dm:473		yes	full	proc root
-proc	/obj/machinery/power/apc	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:259	ninja,hacking_module	stub	deferred	proc
-proc	/obj/machinery/power/apc	ninjadrain_charge	code/modules/mod/modules/modules_ninja.dm:265	ninja,hacking_module	stub	deferred	proc root
+proc	/obj/machinery/power/apc	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:259	ninja,hacking_module	yes	full	proc
+proc	/obj/machinery/power/apc	ninjadrain_charge	code/modules/mod/modules/modules_ninja.dm:265	ninja,hacking_module	yes	full	proc root
 proc	/obj/machinery/power/apc	update_appearance	code/modules/power/apc/apc_appearance.dm:3	updates	yes	full	proc
 proc	/obj/machinery/power/apc	update_icon_state	code/modules/power/apc/apc_appearance.dm:23		yes	full	proc
 proc	/obj/machinery/power/apc	update_overlays	code/modules/power/apc/apc_appearance.dm:44		yes	full	proc
@@ -84896,8 +84896,8 @@ type	/obj/machinery/power/supermatter_crystal/engine	/obj/machinery/power/superm
 type	/obj/machinery/power/supermatter_crystal/small	/obj/machinery/power/supermatter_crystal	code/modules/power/supermatter/supermatter_variants.dm:58	live	obj_machinery_power_supermatter_crystal_small	1	0
 proc	/obj/machinery/power/supermatter_crystal/small	Initialize	code/modules/power/supermatter/supermatter_variants.dm:67	mapload	yes	full	proc
 type	/obj/machinery/power/smes	/obj/machinery/power	code/modules/power/smes.dm:5	live	obj_machinery_power_smes	1	1
-proc	/obj/machinery/power/smes	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:297	ninja,hacking_module	stub	deferred	proc
-proc	/obj/machinery/power/smes	ninjadrain_charge	code/modules/mod/modules/modules_ninja.dm:303	ninja,hacking_module	stub	deferred	proc root
+proc	/obj/machinery/power/smes	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:297	ninja,hacking_module	yes	full	proc
+proc	/obj/machinery/power/smes	ninjadrain_charge	code/modules/mod/modules/modules_ninja.dm:303	ninja,hacking_module	yes	full	proc root
 proc	/obj/machinery/power/smes	Initialize	code/modules/power/smes.dm:47	mapload	yes	full	proc
 proc	/obj/machinery/power/smes	get_cell	code/modules/power/smes.dm:75		yes	full	proc
 proc	/obj/machinery/power/smes	on_construction	code/modules/power/smes.dm:83	user	yes	full	proc
@@ -85344,7 +85344,7 @@ proc	/obj/machinery/teleport/station	update_icon_state	code/game/machinery/telep
 type	/obj/machinery/vending	/obj/machinery	code/modules/vending/vendor/_vending.dm:37	live	obj_machinery_vending	1	1
 proc	/obj/machinery/vending	reset_prices	code/controllers/subsystem/economy.dm:269	recordlist,premiumlist	yes	full	proc root
 proc	/obj/machinery/vending	shock	code/datums/wires/vending.dm:97	shocking,chance,shock_source,siemens_coeff	yes	full	proc
-proc	/obj/machinery/vending	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:591	ninja,hacking_module	stub	deferred	proc
+proc	/obj/machinery/vending	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:591	ninja,hacking_module	yes	full	proc
 proc	/obj/machinery/vending	Initialize	code/modules/vending/vendor/_vending.dm:210	mapload	yes	full	proc
 proc	/obj/machinery/vending	atom_break	code/modules/vending/vendor/_vending.dm:252	damage_flag	yes	full	proc
 proc	/obj/machinery/vending	on_deconstruction	code/modules/vending/vendor/_vending.dm:284	disassembled	yes	full	proc
@@ -86146,8 +86146,8 @@ proc	/obj/machinery/computer/communications	add_message	code/game/machinery/comp
 proc	/obj/machinery/computer/communications	try_hack_console	code/game/machinery/computer/communications.dm:854	hacker,duration	yes	full	proc root
 proc	/obj/machinery/computer/communications	can_hack	code/game/machinery/computer/communications.dm:866	hacker,feedback	yes	full	proc root
 proc	/obj/machinery/computer/communications	hack_console	code/game/machinery/computer/communications.dm:886	hacker	yes	full	proc root
-proc	/obj/machinery/computer/communications	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:391	ninja,hacking_module	stub	deferred	proc
-proc	/obj/machinery/computer/communications	ninjadrain_charge	code/modules/mod/modules/modules_ninja.dm:399	ninja,hacking_module	stub	deferred	proc root
+proc	/obj/machinery/computer/communications	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:391	ninja,hacking_module	yes	full	proc
+proc	/obj/machinery/computer/communications	ninjadrain_charge	code/modules/mod/modules/modules_ninja.dm:399	ninja,hacking_module	yes	full	proc root
 type	/obj/machinery/computer/communications/syndicate	/obj/machinery/computer/communications	code/game/machinery/computer/communications.dm:63	live	obj_machinery_computer_communications_syndicate	1	0
 proc	/obj/machinery/computer/communications/syndicate	emag_act	code/game/machinery/computer/communications.dm:71	user,emag_card	yes	full	proc
 proc	/obj/machinery/computer/communications/syndicate	can_buy_shuttles	code/game/machinery/computer/communications.dm:74	user	yes	full	proc
@@ -86499,9 +86499,9 @@ proc	/obj/machinery/computer/records/security	has_armory_access	code/game/machin
 proc	/obj/machinery/computer/records/security	invalidate_crime	code/game/machinery/computer/records/security.dm:298	user,target,params	yes	full	proc root
 proc	/obj/machinery/computer/records/security	print_finish	code/game/machinery/computer/records/security.dm:329	printable	yes	full	proc root
 proc	/obj/machinery/computer/records/security	print_record	code/game/machinery/computer/records/security.dm:337	user,target,params	yes	full	proc root
-proc	/obj/machinery/computer/records/security	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:222	ninja,hacking_module	stub	deferred	proc
-proc	/obj/machinery/computer/records/security	ninjadrain_charge	code/modules/mod/modules/modules_ninja.dm:232	ninja,hacking_module	stub	deferred	proc root
-proc	/obj/machinery/computer/records/security	can_hack	code/modules/mod/modules/modules_ninja.dm:246	hacker,feedback	stub	deferred	proc root
+proc	/obj/machinery/computer/records/security	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:222	ninja,hacking_module	yes	full	proc
+proc	/obj/machinery/computer/records/security	ninjadrain_charge	code/modules/mod/modules/modules_ninja.dm:232	ninja,hacking_module	yes	full	proc root
+proc	/obj/machinery/computer/records/security	can_hack	code/modules/mod/modules/modules_ninja.dm:246	hacker,feedback	yes	full	proc root
 type	/obj/machinery/computer/records/security/syndie	/obj/machinery/computer/records/security	code/game/machinery/computer/records/security.dm:21	live	obj_machinery_computer_records_security_syndie	0	0
 type	/obj/machinery/computer/records/security/laptop	/obj/machinery/computer/records/security	code/game/machinery/computer/records/security.dm:26	live	obj_machinery_computer_records_security_laptop	0	0
 type	/obj/machinery/computer/records/security/laptop/syndie	/obj/machinery/computer/records/security/laptop	code/game/machinery/computer/records/security.dm:35	live	obj_machinery_computer_records_security_laptop_syndie	0	0
@@ -86619,7 +86619,7 @@ proc	/obj/machinery/computer/gateway_control	ui_close	code/modules/awaymissions/
 proc	/obj/machinery/computer/gateway_control	try_to_linkup	code/modules/awaymissions/gateway.dm:384		yes	full	proc root
 proc	/obj/machinery/computer/gateway_control	try_to_connect	code/modules/awaymissions/gateway.dm:387	D	yes	full	proc root
 type	/obj/machinery/computer/tram_controls	/obj/machinery/computer	code/modules/transport/tram/tram_controls.dm:2	live	obj_machinery_computer_tram_controls	1	0
-proc	/obj/machinery/computer/tram_controls	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:637	ninja,hacking_module	stub	deferred	proc
+proc	/obj/machinery/computer/tram_controls	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:637	ninja,hacking_module	yes	full	proc
 proc	/obj/machinery/computer/tram_controls	post_machine_initialize	code/modules/transport/tram/tram_controls.dm:53		yes	full	proc
 proc	/obj/machinery/computer/tram_controls	RefreshParts	code/modules/transport/tram/tram_controls.dm:69		yes	full	proc
 proc	/obj/machinery/computer/tram_controls	update_current_power_usage	code/modules/transport/tram/tram_controls.dm:73		yes	full	proc
@@ -86988,7 +86988,7 @@ proc	/obj/machinery/button	on_deconstruction	code/game/machinery/buttons.dm:319	
 proc	/obj/machinery/button	dump_inventory_contents	code/game/machinery/buttons.dm:323	subset	yes	full	proc
 proc	/obj/machinery/button	examine	code/game/machinery/buttons.dm:335	user	yes	full	proc
 proc	/obj/machinery/button	add_context	code/game/machinery/buttons.dm:346	source,context,held_item,user	yes	full	proc
-proc	/obj/machinery/button	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:669	ninja,hacking_module	stub	deferred	proc
+proc	/obj/machinery/button	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:669	ninja,hacking_module	yes	full	proc
 type	/obj/machinery/button/indestructible	/obj/machinery/button	code/game/machinery/buttons.dm:29	live	obj_machinery_button_indestructible	0	0
 type	/obj/machinery/button/door	/obj/machinery/button	code/game/machinery/buttons.dm:390	live	obj_machinery_button_door	1	1
 proc	/obj/machinery/button/door	setup_device	code/game/machinery/buttons.dm:401	mapload	yes	full	proc
@@ -87874,7 +87874,7 @@ proc	/obj/machinery/recycler	emergency_stop	code/game/machinery/recycler.dm:260	
 proc	/obj/machinery/recycler	reboot	code/game/machinery/recycler.dm:266		yes	full	proc root
 proc	/obj/machinery/recycler	crush_living	code/game/machinery/recycler.dm:271	living_mob	yes	full	proc root
 proc	/obj/machinery/recycler	on_deconstruction	code/game/machinery/recycler.dm:289	disassembled	yes	full	proc
-proc	/obj/machinery/recycler	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:608	ninja,hacking_module	stub	deferred	proc
+proc	/obj/machinery/recycler	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:608	ninja,hacking_module	yes	full	proc
 type	/obj/machinery/recycler/deathtrap	/obj/machinery/recycler	code/game/machinery/recycler.dm:293	live	obj_machinery_recycler_deathtrap	1	0
 proc	/obj/machinery/recycler/deathtrap	Initialize	code/game/machinery/recycler.dm:297	mapload	yes	full	proc
 type	/obj/machinery/recycler/lumbermill	/obj/machinery/recycler	code/modules/awaymissions/mission_code/Cabin.dm:92	live	obj_machinery_recycler_lumbermill	1	0
@@ -88589,7 +88589,7 @@ proc	/obj/machinery/camera	removeXRay	code/game/machinery/camera/presets.dm:202	
 proc	/obj/machinery/camera	isMotion	code/game/machinery/camera/presets.dm:208		yes	full	proc root
 proc	/obj/machinery/camera	upgradeMotion	code/game/machinery/camera/presets.dm:211		yes	full	proc root
 proc	/obj/machinery/camera	removeMotion	code/game/machinery/camera/presets.dm:223		yes	full	proc root
-proc	/obj/machinery/camera	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:539	ninja,hacking_module	no	-	proc
+proc	/obj/machinery/camera	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:539	ninja,hacking_module	yes	full	proc
 proc	/obj/machinery/camera	hypotheticalShuttleMove	code/modules/shuttle/mobile_port/shuttle_move_callbacks.dm:242	rotation,move_mode,moving_dock	yes	full	proc
 proc	/obj/machinery/camera	beforeShuttleMove	code/modules/shuttle/mobile_port/shuttle_move_callbacks.dm:247	newT,rotation,move_mode,moving_dock	yes	full	proc
 proc	/obj/machinery/camera	afterShuttleMove	code/modules/shuttle/mobile_port/shuttle_move_callbacks.dm:253	oldT,movement_force,shuttle_dir,shuttle_preferred_direction,move_dir,rotation	yes	full	proc
@@ -92864,8 +92864,8 @@ proc	/obj/machinery/rnd	wirecutter_act_secondary	code/modules/research/rdmachine
 proc	/obj/machinery/rnd	is_insertion_ready	code/modules/research/rdmachines.dm:133	user	yes	full	proc root
 proc	/obj/machinery/rnd	on_deconstruction	code/modules/research/rdmachines.dm:155	disassembled	yes	full	proc
 type	/obj/machinery/rnd/server	/obj/machinery/rnd	code/modules/research/server.dm:15	live	obj_machinery_rnd_server	1	1
-proc	/obj/machinery/rnd/server	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:370	ninja,hacking_module	stub	deferred	proc
-proc	/obj/machinery/rnd/server	ninjadrain_charge	code/modules/mod/modules/modules_ninja.dm:377	ninja,hacking_module	stub	deferred	proc root
+proc	/obj/machinery/rnd/server	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:370	ninja,hacking_module	yes	full	proc
+proc	/obj/machinery/rnd/server	ninjadrain_charge	code/modules/mod/modules/modules_ninja.dm:377	ninja,hacking_module	yes	full	proc root
 proc	/obj/machinery/rnd/server	Initialize	code/modules/research/server.dm:28	mapload	yes	full	proc
 proc	/obj/machinery/rnd/server	Destroy	code/modules/research/server.dm:41		yes	full	proc
 proc	/obj/machinery/rnd/server	update_icon_state	code/modules/research/server.dm:48		yes	full	proc
@@ -92883,8 +92883,8 @@ proc	/obj/machinery/rnd/server/oldstation	add_context	code/modules/mapfluff/ruin
 proc	/obj/machinery/rnd/server/oldstation	examine	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_rnd.dm:19	user	yes	full	proc
 proc	/obj/machinery/rnd/server/oldstation	item_interaction	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_rnd.dm:27	user,tool,modifiers	yes	full	proc
 type	/obj/machinery/rnd/server/master	/obj/machinery/rnd/server	code/modules/research/server.dm:119	live	obj_machinery_rnd_server_master	1	1
-proc	/obj/machinery/rnd/server/master	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:346	ninja,hacking_module	stub	deferred	proc
-proc	/obj/machinery/rnd/server/master	ninjadrain_charge	code/modules/mod/modules/modules_ninja.dm:358	ninja,hacking_module	stub	deferred	proc
+proc	/obj/machinery/rnd/server/master	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:346	ninja,hacking_module	yes	full	proc
+proc	/obj/machinery/rnd/server/master	ninjadrain_charge	code/modules/mod/modules/modules_ninja.dm:358	ninja,hacking_module	yes	full	proc
 proc	/obj/machinery/rnd/server/master	Initialize	code/modules/research/server.dm:126	mapload	yes	full	proc
 proc	/obj/machinery/rnd/server/master	Destroy	code/modules/research/server.dm:134		yes	full	proc
 proc	/obj/machinery/rnd/server/master	get_status_text	code/modules/research/server.dm:138		yes	full	proc
@@ -93196,7 +93196,7 @@ type	/obj/machinery/anomalous_crystal/possessor	/obj/machinery/anomalous_crystal
 proc	/obj/machinery/anomalous_crystal/possessor	ActivationReaction	code/modules/mining/lavaland/mining_loot/megafauna/colossus.dm:334	user,method	yes	full	proc
 proc	/obj/machinery/anomalous_crystal/possessor	is_valid_animal	code/modules/mining/lavaland/mining_loot/megafauna/colossus.dm:359	check_mob	yes	full	proc root
 type	/obj/machinery/elevator_control_panel	/obj/machinery	code/modules/transport/elevator/elev_panel.dm:13	live	obj_machinery_elevator_control_panel	1	0
-proc	/obj/machinery/elevator_control_panel	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:623	ninja,hacking_module	stub	deferred	proc
+proc	/obj/machinery/elevator_control_panel	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:623	ninja,hacking_module	yes	full	proc
 proc	/obj/machinery/elevator_control_panel	Initialize	code/modules/transport/elevator/elev_panel.dm:55	mapload	yes	full	proc
 proc	/obj/machinery/elevator_control_panel	post_machine_initialize	code/modules/transport/elevator/elev_panel.dm:72		yes	full	proc
 proc	/obj/machinery/elevator_control_panel	link_with_lift	code/modules/transport/elevator/elev_panel.dm:83	log_error	yes	full	proc root
@@ -105825,8 +105825,8 @@ proc	/obj/structure/ash_walker_eggshell	play_attack_sound	code/modules/mob_spawn
 proc	/obj/structure/ash_walker_eggshell	attack_ghost	code/modules/mob_spawn/ghost_roles/mining_roles.dm:193	user	yes	full	proc
 proc	/obj/structure/ash_walker_eggshell	Destroy	code/modules/mob_spawn/ghost_roles/mining_roles.dm:198		yes	full	proc
 type	/obj/structure/cable	/obj/structure	code/modules/power/cable.dm:18	live	obj_structure_cable	1	1
-proc	/obj/structure/cable	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:429	ninja,hacking_module	stub	deferred	proc
-proc	/obj/structure/cable	ninjadrain_charge	code/modules/mod/modules/modules_ninja.dm:435	ninja,hacking_module	stub	deferred	proc root
+proc	/obj/structure/cable	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:429	ninja,hacking_module	yes	full	proc
+proc	/obj/structure/cable	ninjadrain_charge	code/modules/mod/modules/modules_ninja.dm:435	ninja,hacking_module	yes	full	proc root
 proc	/obj/structure/cable	Initialize	code/modules/power/cable.dm:50	mapload	yes	full	proc
 proc	/obj/structure/cable	LateInitialize	code/modules/power/cable.dm:63		yes	full	proc
 proc	/obj/structure/cable	examine	code/modules/power/cable.dm:67	user	yes	full	proc
@@ -105881,13 +105881,13 @@ type	/obj/structure/cable/multilayer/layer3	/obj/structure/cable/multilayer	code
 type	/obj/structure/cable/multilayer/multiz	/obj/structure/cable/multilayer	code/modules/power/multiz.dm:2	live	obj_structure_cable_multilayer_multiz	1	0
 proc	/obj/structure/cable/multilayer/multiz	get_cable_connections	code/modules/power/multiz.dm:8	powernetless_only	yes	full	proc
 proc	/obj/structure/cable/multilayer/multiz	examine	code/modules/power/multiz.dm:14	user	yes	full	proc
-type	/obj/structure/energy_net	/obj/structure	code/modules/mod/modules/modules_ninja.dm:909	inert	obj_structure_energy_net	0	0
-proc	/obj/structure/energy_net	Initialize	code/modules/mod/modules/modules_ninja.dm:922	mapload	no	-	proc
-proc	/obj/structure/energy_net	play_attack_sound	code/modules/mod/modules/modules_ninja.dm:930	damage,damage_type,damage_flag	no	-	proc
-proc	/obj/structure/energy_net	atom_destruction	code/modules/mod/modules/modules_ninja.dm:934	damage_flag	no	-	proc
-proc	/obj/structure/energy_net	attack_paw	code/modules/mod/modules/modules_ninja.dm:939	user,modifiers	no	-	proc
-proc	/obj/structure/energy_net	user_buckle_mob	code/modules/mod/modules/modules_ninja.dm:942	buckled_mob,user,check_loc	no	-	proc
-proc	/obj/structure/energy_net	user_unbuckle_mob	code/modules/mod/modules/modules_ninja.dm:945	buckled_mob,user	no	-	proc
+type	/obj/structure/energy_net	/obj/structure	code/modules/mod/modules/modules_ninja.dm:909	live	obj_structure_energy_net	1	0
+proc	/obj/structure/energy_net	Initialize	code/modules/mod/modules/modules_ninja.dm:922	mapload	yes	full	proc
+proc	/obj/structure/energy_net	play_attack_sound	code/modules/mod/modules/modules_ninja.dm:930	damage,damage_type,damage_flag	yes	full	proc
+proc	/obj/structure/energy_net	atom_destruction	code/modules/mod/modules/modules_ninja.dm:934	damage_flag	yes	full	proc
+proc	/obj/structure/energy_net	attack_paw	code/modules/mod/modules/modules_ninja.dm:939	user,modifiers	yes	full	proc
+proc	/obj/structure/energy_net	user_buckle_mob	code/modules/mod/modules/modules_ninja.dm:942	buckled_mob,user,check_loc	yes	full	proc
+proc	/obj/structure/energy_net	user_unbuckle_mob	code/modules/mod/modules/modules_ninja.dm:945	buckled_mob,user	yes	full	proc
 type	/obj/structure/chrono_field	/obj/structure	code/modules/mod/modules/modules_timeline.dm:313	live	obj_structure_chrono_field	1	0
 proc	/obj/structure/chrono_field	Initialize	code/modules/mod/modules/modules_timeline.dm:335	mapload,target,tem	yes	full	proc
 proc	/obj/structure/chrono_field	Destroy	code/modules/mod/modules/modules_timeline.dm:357		yes	full	proc
@@ -107067,11 +107067,11 @@ proc	/obj/projectile/organ	Initialize	code/modules/mod/modules/modules_medical.d
 proc	/obj/projectile/organ	Destroy	code/modules/mod/modules/modules_medical.dm:195		yes	full	proc
 proc	/obj/projectile/organ	Exited	code/modules/mod/modules/modules_medical.dm:199	gone,direction	yes	full	proc
 proc	/obj/projectile/organ	on_hit	code/modules/mod/modules/modules_medical.dm:204	target,blocked,pierce_hit	yes	full	proc
-type	/obj/projectile/energy_net	/obj/projectile	code/modules/mod/modules/modules_ninja.dm:868	inert	obj_projectile_energy_net	0	0
-proc	/obj/projectile/energy_net	Initialize	code/modules/mod/modules/modules_ninja.dm:880	mapload,net_module	no	-	proc
-proc	/obj/projectile/energy_net	fire	code/modules/mod/modules/modules_ninja.dm:884	setAngle	no	-	proc
-proc	/obj/projectile/energy_net	on_hit	code/modules/mod/modules/modules_ninja.dm:889	target,blocked,pierce_hit	no	-	proc
-proc	/obj/projectile/energy_net	Destroy	code/modules/mod/modules/modules_ninja.dm:904		no	-	proc
+type	/obj/projectile/energy_net	/obj/projectile	code/modules/mod/modules/modules_ninja.dm:868	live	obj_projectile_energy_net	1	0
+proc	/obj/projectile/energy_net	Initialize	code/modules/mod/modules/modules_ninja.dm:880	mapload,net_module	yes	full	proc
+proc	/obj/projectile/energy_net	fire	code/modules/mod/modules/modules_ninja.dm:884	setAngle	yes	full	proc
+proc	/obj/projectile/energy_net	on_hit	code/modules/mod/modules/modules_ninja.dm:889	target,blocked,pierce_hit	yes	full	proc
+proc	/obj/projectile/energy_net	Destroy	code/modules/mod/modules/modules_ninja.dm:904		yes	full	proc
 type	/obj/projectile/energy	/obj/projectile	code/modules/projectiles/projectile/energy/_energy.dm:2	live	obj_projectile_energy	0	0
 type	/obj/projectile/energy/chrono_beam	/obj/projectile/energy	code/modules/mod/modules/modules_timeline.dm:297	live	obj_projectile_energy_chrono_beam	1	0
 proc	/obj/projectile/energy/chrono_beam	on_hit	code/modules/mod/modules/modules_timeline.dm:303	target,blocked,pierce_hit	yes	full	proc
@@ -107263,8 +107263,8 @@ proc	/obj/vehicle/sealed/mecha	diag_hud_set_mechcell	code/game/data_huds.dm:422	
 proc	/obj/vehicle/sealed/mecha	diag_hud_set_mechstat	code/game/data_huds.dm:429		yes	full	proc root
 proc	/obj/vehicle/sealed/mecha	diag_hud_set_mechtracking	code/game/data_huds.dm:438		yes	full	proc root
 proc	/obj/vehicle/sealed/mecha	diag_hud_set_camera	code/game/data_huds.dm:449		yes	full	proc root
-proc	/obj/vehicle/sealed/mecha	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:464	ninja,hacking_module	stub	deferred	proc
-proc	/obj/vehicle/sealed/mecha	ninjadrain_charge	code/modules/mod/modules/modules_ninja.dm:471	ninja,hacking_module	stub	deferred	proc root
+proc	/obj/vehicle/sealed/mecha	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:464	ninja,hacking_module	yes	full	proc
+proc	/obj/vehicle/sealed/mecha	ninjadrain_charge	code/modules/mod/modules/modules_ninja.dm:471	ninja,hacking_module	yes	full	proc root
 proc	/obj/vehicle/sealed/mecha	CanEnterDisposals	code/modules/recycling/disposal/bin.dm:755		yes	full	proc
 proc	/obj/vehicle/sealed/mecha	Initialize	code/modules/vehicles/mecha/_mecha.dm:208	mapload,built_manually	yes	full	proc
 proc	/obj/vehicle/sealed/mecha	Destroy	code/modules/vehicles/mecha/_mecha.dm:255		yes	full	proc

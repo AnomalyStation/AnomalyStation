@@ -98,7 +98,7 @@ public class ModsuitsMO2MetaTests : IClassFixture<MetaWorldFixture>
                 + $"missing: {string.Join(", ", missing)}; loose modules {liveLooseModules} live, inert: {string.Join(", ", inertLoose)}; MO2 runtimes {runtimes.Count}");
             foreach (var group in runtimes.GroupBy(e => e.Message.Length > 140 ? e.Message[..140] : e.Message))
                 _output.WriteLine($"  runtime x{group.Count()}: {group.Key}");
-            Assert.Equal(12, mods); // the heads' and departments' units
+            Assert.Equal(13, mods); // the station's 12 heads' and departments' units plus the syndicate unit of the lavaland base ruin (z3)
             Assert.Empty(missing);
             Assert.Empty(leftOut); // the research director's circuit module is live with the circuit shells
             Assert.Empty(inertLoose);

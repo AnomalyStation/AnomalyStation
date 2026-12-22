@@ -15,9 +15,8 @@ namespace Anomaly.Core.Tests.Gaps;
 /// helmet, chestplate, gauntlets and boots onto him and retracts them; activated, it seals each part one step at a time and runs on its
 /// core's cell, which drains while it is on and is swapped by hand with the cover open; its general modules (storage, flashlight,
 /// ion jetpack) work; the paint kit recolours it from the MODpaint window; a MOD shell is built into a control unit; two MODlink
-/// scryers call each other, and the Scryers station trait hangs one on a crewman; the MODsuit window shows the suit and works its acts; a pAI card without a pAI is refused; the D132
-/// seam (narrowed by gaps MO2, which ported the department modules) keeps the space ninja's inert modules out of a pre-equipped suit
-/// and out of install, and the wizard's suit gets its soul shard core.
+/// scryers call each other, and the Scryers station trait hangs one on a crewman; the MODsuit window shows the suit and works its acts; a pAI card without a pAI is refused; the space
+/// ninja's modules install in a suit, and the wizard's suit gets its soul shard core.
 /// </summary>
 public class ModsuitsMO1Tests
 {
@@ -475,12 +474,11 @@ public class ModsuitsMO1Tests
     }
 
     [Fact]
-    public void TheSeamKeepsTheNinjasInertModulesOutOfASuit()
+    public void EverySuitModuleIsLiveAndTheNinjasModulesInstall()
     {
-        // D132 seam, narrowed by gaps MO2: the department modules are live and installed; the space ninja's (M10+) stay inert
         var (r, feed, bob) = Room(9410);
         Assert.False(InertSeam.IsInertType(typeof(obj_item_mod_module_welding)), "the welding module is live since gaps MO2");
-        Assert.True(InertSeam.IsInertType(typeof(obj_item_mod_module_hacker)), "the ninja's hacker module is M10+'s");
+        Assert.False(InertSeam.IsInertType(typeof(obj_item_mod_module_hacker)), "the ninja's hacker module is live");
         var mod = Make<obj_item_mod_control_pre_equipped_civilian>(r, bob.loc);
         r.In(() =>
         {
@@ -491,15 +489,10 @@ public class ModsuitsMO1Tests
         var hacker = Make<obj_item_mod_module_hacker>(r, bob.loc);
         r.Command(() => Waiting.Detach(mod.install(hacker, bob)));
         r.Step(2);
-        r.In(() =>
-        {
-            Assert.False(Dm.@in(hacker, mod.modules));
-            Assert.Same(bob.loc, hacker.loc);
-        });
-        Assert.True(feed.Any("balloon: not ported yet"));
+        r.In(() => Assert.True(Dm.@in(hacker, mod.modules)));
+        Assert.False(feed.Any("balloon: not ported yet"));
 
-        // the engineering suit gets all its modules (gaps MO2); the ninja's suit gets its live ones only (storage, anti slip,
-        // EMP shield, quick cuff), not its cloak, star dispenser, status readout and reinforced DNA lock
+        // the engineering suit gets all its modules (gaps MO2); the ninja's suit gets its cloak too
         var engineering = Make<obj_item_mod_control_pre_equipped_engineering>(r, bob.loc);
         r.In(() =>
         {
@@ -516,7 +509,7 @@ public class ModsuitsMO1Tests
         r.In(() =>
         {
             Assert.Contains(Dm.each(ninja.modules), m => m is obj_item_mod_module_noslip);
-            Assert.DoesNotContain(Dm.each(ninja.modules), m => m is obj_item_mod_module_stealth_ninja);
+            Assert.Contains(Dm.each(ninja.modules), m => m is obj_item_mod_module_stealth_ninja);
             foreach (object module in Dm.each(ninja.modules))
                 Assert.False(InertSeam.IsInertType(module.GetType()), module.GetType().Name + " is inert");
         });

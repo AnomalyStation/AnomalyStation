@@ -1821,9 +1821,9 @@ public partial class datum_antagonist_space_dragon
     }
 }
 
-// tg: code/modules/antagonists/space_ninja/space_ninja.dm:2
-[DmPath("/datum/antagonist/ninja"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_ninja : datum_antagonist
+// tg: code/modules/antagonists/space_ninja/space_ninja.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/ninja")]
+public partial class datum_antagonist_ninja
 {
     public float give_objectives = 1; // tg: code/modules/antagonists/space_ninja/space_ninja.dm:17
 

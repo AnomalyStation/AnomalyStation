@@ -15,6 +15,7 @@ namespace Anomaly.Core.Tg;
 /// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 40 rows over 25 types.
 /// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 35 rows over 22 types.
 /// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 34 rows over 21 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 28 rows over 18 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -50,18 +51,12 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_bodypart), "atom_deconstruct"), // /obj/item/bodypart (tg: code/modules/surgery/bodyparts/_bodyparts.dm:1612)
         (typeof(obj_item_loot_table_maker), "attack_self"), // /obj/item/loot_table_maker (tg: code/game/objects/effects/spawners/random/_random.dm:166)
         (typeof(obj_item_analyzer_hilbertsanalyzer), "interact_with_atom"), // /obj/item/analyzer/hilbertsanalyzer (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:579)
-        (typeof(obj_item_throwing_star_stamina_ninja), "throw_impact"), // /obj/item/throwing_star/stamina/ninja (tg: code/modules/mod/modules/modules_ninja.dm:149)
-        (typeof(obj_item_energy_katana), "dropped"), // /obj/item/energy_katana (tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:61)
-        (typeof(obj_item_energy_katana), "equipped"), // /obj/item/energy_katana (tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:56)
-        (typeof(obj_item_energy_katana), "ranged_interact_with_atom_secondary"), // /obj/item/energy_katana (tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:48)
         (typeof(obj_machinery), "on_craft_completion"), // /obj/machinery (tg: code/game/machinery/_machinery.dm:825)
         (typeof(obj_effect_bump_teleporter), "singularity_act"), // /obj/effect/bump_teleporter (tg: code/game/objects/effects/bump_teleporter.dm:26)
         (typeof(obj_effect_bump_teleporter), "singularity_pull"), // /obj/effect/bump_teleporter (tg: code/game/objects/effects/bump_teleporter.dm:29)
         (typeof(obj_effect_beam), "singularity_act"), // /obj/effect/beam (tg: code/game/objects/effects/misc.dm:15)
         (typeof(obj_effect_beam), "singularity_pull"), // /obj/effect/beam (tg: code/game/objects/effects/misc.dm:18)
         (typeof(obj_structure_spawner_sentient_proteon_spawner), "handle_deconstruct"), // /obj/structure/spawner/sentient/proteon_spawner (tg: code/game/objects/structures/spawner.dm:295)
-        (typeof(obj_structure_energy_net), "atom_destruction"), // /obj/structure/energy_net (tg: code/modules/mod/modules/modules_ninja.dm:934)
-        (typeof(obj_structure_energy_net), "play_attack_sound"), // /obj/structure/energy_net (tg: code/modules/mod/modules/modules_ninja.dm:930)
         (typeof(obj_vehicle_sealed_car), "atom_destruction"), // /obj/vehicle/sealed/car (tg: code/modules/vehicles/cars/car.dm:85)
         (typeof(obj_vehicle_sealed_car), "attack_hand"), // /obj/vehicle/sealed/car (tg: code/modules/vehicles/cars/car.dm:48)
         (typeof(obj_vehicle_sealed_car), "mouse_drop_receive"), // /obj/vehicle/sealed/car (tg: code/modules/vehicles/cars/car.dm:27)

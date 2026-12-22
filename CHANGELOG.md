@@ -10,6 +10,8 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Added
 
 - Blob infection: a crewman can become a blob host and pop into a core; cell cultures grow free blob spores that a ghost can play.
+- The space ninja: a midround antagonist with the ninja suit (cloak, hacker gloves, energy net, adrenaline boost), the energy katana and its dash, throwing stars and a spider charge.
+- The space ninja's gloves drain power from APCs, cables and cells, jam doors, hack records and servers, turn cyborgs and overload bots.
 - The blob has all its strains: blazing oil, cryogenic poison, electromagnetic web, energized jelly, explosive lattice, pressurized slime, regenerative materia, distributed neurons and the debris devourer.
 - A blob overmind can make a blobbernaut from a factory: a ghost takes it, it heals near the core and nodes and wastes away without them or its factory; minions talk by blob telepathy.
 - Blood worms: hatchling, juvenile and adult worms that leech blood, spit, invade and grow in cocoons, with their antagonist window and hemoparasite tester.

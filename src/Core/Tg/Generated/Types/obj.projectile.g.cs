@@ -5680,9 +5680,9 @@ public partial class obj_projectile_organ
     }
 }
 
-// tg: code/modules/mod/modules/modules_ninja.dm:868
-[DmPath("/obj/projectile/energy_net"), DmGeneratedOnly, DmInert]
-public partial class obj_projectile_energy_net : obj_projectile
+// tg: code/modules/mod/modules/modules_ninja.dm:868 (the var block of a hand-written class)
+[DmPath("/obj/projectile/energy_net")]
+public partial class obj_projectile_energy_net
 {
     public Type line; // tg: code/modules/mod/modules/modules_ninja.dm:876
     public datum_weakref net_module; // tg: code/modules/mod/modules/modules_ninja.dm:878

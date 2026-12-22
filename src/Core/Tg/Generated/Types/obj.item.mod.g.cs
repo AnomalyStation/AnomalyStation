@@ -2043,9 +2043,9 @@ public partial class obj_item_mod_module_stealth_wraith
     }
 }
 
-// tg: code/modules/mod/modules/modules_ninja.dm:62
-[DmPath("/obj/item/mod/module/stealth/ninja"), DmGeneratedOnly, DmInert]
-public partial class obj_item_mod_module_stealth_ninja : obj_item_mod_module_stealth
+// tg: code/modules/mod/modules/modules_ninja.dm:62 (the var block of a hand-written class)
+[DmPath("/obj/item/mod/module/stealth/ninja")]
+public partial class obj_item_mod_module_stealth_ninja
 {
     // tg: code/modules/mod/modules/modules_ninja.dm:62
     public obj_item_mod_module_stealth_ninja()
@@ -2108,9 +2108,9 @@ public partial class obj_item_mod_module_welding_syndicate
     }
 }
 
-// tg: code/modules/mod/modules/modules_ninja.dm:86
-[DmPath("/obj/item/mod/module/welding/camera_vision"), DmGeneratedOnly, DmInert]
-public partial class obj_item_mod_module_welding_camera_vision : obj_item_mod_module_welding
+// tg: code/modules/mod/modules/modules_ninja.dm:86 (the var block of a hand-written class)
+[DmPath("/obj/item/mod/module/welding/camera_vision")]
+public partial class obj_item_mod_module_welding_camera_vision
 {
     // tg: code/modules/mod/modules/modules_ninja.dm:86
     public obj_item_mod_module_welding_camera_vision()
@@ -2563,9 +2563,9 @@ public partial class obj_item_mod_module_emp_shield_advanced
     }
 }
 
-// tg: code/modules/mod/modules/modules_ninja.dm:798
-[DmPath("/obj/item/mod/module/emp_shield/pulse"), DmGeneratedOnly, DmInert]
-public partial class obj_item_mod_module_emp_shield_pulse : obj_item_mod_module_emp_shield
+// tg: code/modules/mod/modules/modules_ninja.dm:798 (the var block of a hand-written class)
+[DmPath("/obj/item/mod/module/emp_shield/pulse")]
+public partial class obj_item_mod_module_emp_shield_pulse
 {
     // tg: code/modules/mod/modules/modules_ninja.dm:798
     public obj_item_mod_module_emp_shield_pulse()
@@ -2776,9 +2776,9 @@ public partial class obj_item_mod_module_dna_lock
     }
 }
 
-// tg: code/modules/mod/modules/modules_ninja.dm:773
-[DmPath("/obj/item/mod/module/dna_lock/reinforced"), DmGeneratedOnly, DmInert]
-public partial class obj_item_mod_module_dna_lock_reinforced : obj_item_mod_module_dna_lock
+// tg: code/modules/mod/modules/modules_ninja.dm:773 (the var block of a hand-written class)
+[DmPath("/obj/item/mod/module/dna_lock/reinforced")]
+public partial class obj_item_mod_module_dna_lock_reinforced
 {
     // tg: code/modules/mod/modules/modules_ninja.dm:773
     public obj_item_mod_module_dna_lock_reinforced()
@@ -3669,9 +3669,9 @@ public partial class obj_item_mod_module_surgical_processor_emergency : obj_item
     }
 }
 
-// tg: code/modules/mod/modules/modules_ninja.dm:179
-[DmPath("/obj/item/mod/module/hacker"), DmGeneratedOnly, DmInert]
-public partial class obj_item_mod_module_hacker : obj_item_mod_module
+// tg: code/modules/mod/modules/modules_ninja.dm:179 (the var block of a hand-written class)
+[DmPath("/obj/item/mod/module/hacker")]
+public partial class obj_item_mod_module_hacker
 {
     public float communication_console_hack_success = 0; // tg: code/modules/mod/modules/modules_ninja.dm:189
     public float door_hack_counter = 0; // tg: code/modules/mod/modules/modules_ninja.dm:191
@@ -3694,9 +3694,9 @@ public partial class obj_item_mod_module_hacker : obj_item_mod_module
     }
 }
 
-// tg: code/modules/mod/modules/modules_ninja.dm:682
-[DmPath("/obj/item/mod/module/weapon_recall"), DmGeneratedOnly, DmInert]
-public partial class obj_item_mod_module_weapon_recall : obj_item_mod_module
+// tg: code/modules/mod/modules/modules_ninja.dm:682 (the var block of a hand-written class)
+[DmPath("/obj/item/mod/module/weapon_recall")]
+public partial class obj_item_mod_module_weapon_recall
 {
     public obj_item linked_weapon; // tg: code/modules/mod/modules/modules_ninja.dm:697
     public Type accepted_type = typeof(obj_item_energy_katana); // tg: code/modules/mod/modules/modules_ninja.dm:699
@@ -3722,9 +3722,9 @@ public partial class obj_item_mod_module_weapon_recall : obj_item_mod_module
     }
 }
 
-// tg: code/modules/mod/modules/modules_ninja.dm:828
-[DmPath("/obj/item/mod/module/energy_net"), DmGeneratedOnly, DmInert]
-public partial class obj_item_mod_module_energy_net : obj_item_mod_module
+// tg: code/modules/mod/modules/modules_ninja.dm:828 (the var block of a hand-written class)
+[DmPath("/obj/item/mod/module/energy_net")]
+public partial class obj_item_mod_module_energy_net
 {
     public DmList energy_nets; // tg: code/modules/mod/modules/modules_ninja.dm:840
 
@@ -3750,9 +3750,9 @@ public partial class obj_item_mod_module_energy_net : obj_item_mod_module
     }
 }
 
-// tg: code/modules/mod/modules/modules_ninja.dm:950
-[DmPath("/obj/item/mod/module/adrenaline_boost"), DmGeneratedOnly, DmInert]
-public partial class obj_item_mod_module_adrenaline_boost : obj_item_mod_module
+// tg: code/modules/mod/modules/modules_ninja.dm:950 (the var block of a hand-written class)
+[DmPath("/obj/item/mod/module/adrenaline_boost")]
+public partial class obj_item_mod_module_adrenaline_boost
 {
     public Type reagent_required = typeof(datum_reagent_uranium_radium); // tg: code/modules/mod/modules/modules_ninja.dm:965
     public float reagent_required_amount = 20; // tg: code/modules/mod/modules/modules_ninja.dm:967

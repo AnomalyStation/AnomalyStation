@@ -49,6 +49,7 @@ public static class TguiInterfaces
         ["AntagInfoShade"] = AntagInfoShade.Render,
         ["AntagInfoMorph"] = AntagInfoMorph.Render,
         ["AntagInfoNightmare"] = AntagInfoNightmare.Render,
+        ["AntagInfoNinja"] = AntagInfoNinja.Render,
         ["AntagInfoDemon"] = AntagInfoDemon.Render,
         ["AntagInfoBrainwashed"] = AntagInfoBrainwashed.Render,
         ["Wires"] = Wires.Render,

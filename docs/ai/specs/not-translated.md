@@ -811,7 +811,6 @@ types tool's `ObjectHoldingVars` (the pin holds its typepath until Initialize, t
 | tg | what | when it is reached | milestone | C# |
 |---|---|---|---|---|
 | `code/modules/projectiles/ammunition/_firing.dm:99` | never: `spread` (`Dm.NotTranslated`), a 2D turf scatter that nothing in tg calls; the guns' spread is our own 3D cone (`ShotGeometry.Scatter`, `ShotSpread`), kept as it is | nothing | never | `modules/projectiles/ammunition/_firing.cs` |
-| `code/modules/projectiles/guns/energy.dm:574` (modules_ninja.dm) | `ninjadrain_act` of the energy guns (a live-partial stub; their `vv_edit_var` is translated) | a ninja | the ninja (group 4) | (generated stubs) |
 | `code/game/gamemodes/objective_items.dm:374`, `:805`, `:840` | `add_stealing_item_objective` of the HoS's gun, the laser and the security temperature gun (live-partial stubs) | the traitors' objectives | M10 | (generated stubs) |
 
 ## 48. Ballistic guns, magazines and bullets left for later (M7x slice C)
@@ -1220,7 +1219,7 @@ Not translated, each recorded at its site:
 
 | What | When | Where |
 |---|---|---|
-| the console's ninja drain and battlecruiser card, the cross-server messages (the emag came with G1a; the hacks, the syndicate console, the nuke codes and the spare ID safe codes with gaps CM1: section 200 lists what is left) | after M10 (antagonists, other servers) | `communications.cs` (live-partial stubs) |
+| the cross-server messages (the emag came with G1a; the hacks, the syndicate console, the nuke codes and the spare ID safe codes with gaps CM1: section 200 lists what is left) | after M10 (antagonists, other servers) | `communications.cs` (live-partial stubs) |
 | the hulks' and rust's effect on titanium walls | after M10 | `mineral_walls.cs` (live-partial stubs) |
 
 ## 81. The heads of staff (M10 slice G2, D274)
@@ -1607,7 +1606,6 @@ Package C3 makes every bot of tg live with its controller, tree, leaves and stra
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `modules/mob/living/simple_animal/bot/bot_announcement.dm:197`, `datums/actions/cooldown_action.dm:80` | the action button's maptext (a shortcut's prefix, the seconds left): the client's bar draws no maptext | a player bot's bar | M10+ | `bot_announcement.cs` |
-| live-partial rows of section "Gaps C3" | the ninja's `ninjadrain_act` (the mop's fantasy bonuses and the cleanbot's `vv_edit_var` are translated) | antagonists | the ninja (group 4) | (generated stubs) |
 
 ## 110. Vermin, space fauna and farm animals (C4, D298)
 
@@ -1984,7 +1982,6 @@ chassis built from its limbs and step by step, leftovers LO17). The walk is DV35
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `modules_ninja.dm:464-480` | the ninja's drain | a ninja | the ninja (M10+) | (generated stubs) |
 | `marauder.dm:131` (`view_size.setTo(4.5)`) | the zoom's view size: a tile view has no first-person counterpart (DV358) | the Marauder's zoom | never as such | `combat/marauder.cs` |
 
 ## 141. Status displays (gaps W1, D298)
@@ -2038,7 +2035,6 @@ elevator mode of `game/machinery/doors/door.dm`.
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/mod/modules/modules_ninja.dm:623` | the ninja's hack of an elevator panel | a ninja's gloves on a panel | the ninja (M10+) | `Generated/LivePartial` |
 
 ## 146. Disposals and the mail (the owner, 2026-11-09, D325)
 
@@ -2371,7 +2367,6 @@ of stacks, the reagents the cyborgs synthesize; `notify_ghosts`, `on_saboteur`'s
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `modules_ninja.dm:494`, `:502` | the space ninja draining a cyborg (`live-partial.txt`) | the ninja | M10+ | (generated stubs) |
 | `_onclick/hud/robot.dm:9` | the HUD's navigate button (the floor changer: B11) (as the human's HUD; the language button: gaps L2) | the HUD | M10+ | `_onclick/hud/robot.cs` |
 | `robot.dm` (`GLOB.current_anonymous_theme`), `game.dm:204` (`winset` flash) | the admins' anonymous names, the taskbar flash | admins, the chat | presentation, M10+ | the robot's files |
 | `art/statues.dm:79`, `:94` | the drake's and dragonman's glowing eyes (DV12; the sculptors' personality moods, `:416-419`, are live with the personalities, section 315) | a chisel, sculptors | M10+ | `art/statues.cs` |
@@ -2942,7 +2937,6 @@ coupon, `coupon.dm:84`), the washing effect (`status_effects/neutral.dm:661-770`
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `modules_ninja.dm:608` | the recycler's `ninjadrain_act` (a `live-partial.txt` stub) | a space ninja's gloves on a recycler | the ninja (antagonists, D333) | (generated stub) |
 
 ## 191. The kitchen machines (gaps H2, D333)
 
@@ -3030,7 +3024,6 @@ console's board (`computer_circuitboards.dm:470-524`), the hard drive's steal ob
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `mod/modules/modules_ninja.dm:346-382` | the space ninja's drain of an R&D server and the master server (its hard drive overloaded, research points stolen): live-partial stubs | a ninja's draining gloves | the space ninja (antagonists, D333) | (generated stubs) |
 | `rdconsole.dm:202`, `programs/techweb.dm:40` | `ui_assets`: the materials' and designs' spritesheets are the client's own copies (DV44) | opening the Techweb window | (by design, DV44) | `modules/research/rdconsole.cs` |
 
 ## 198. The records consoles (gaps SC2, D333)
@@ -3045,7 +3038,6 @@ pictures; the list defines `PHYSICAL_STATUSES`, `MENTAL_STATUSES` and `WANTED_ST
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `effects/wanted_poster.dm:76-78` | the poster's own `wanted`, `poster_being_set` and `poster_ripped` states (`Insert`): the port's `/icon` holds one state (D104), so the hanging flick of a printed poster shows nothing | hanging or ripping a printed poster | with icon states in the recipes (D104) | `game/objects/effects/wanted_poster.cs` |
-| `modules_ninja.dm:222`, `:232`, `:246` | the space ninja's drain and hack of the security records (live-partial rows of section "Gaps SC2") | a ninja's hacker module on the console | M10+ (antagonists, D333) | (generated stubs) |
 
 ## 199. The teleporter (gaps TP1, D333)
 
@@ -3076,8 +3068,6 @@ Scrapheap Challenge with its modular pieces, the Arena with its arena level, and
 and the shuttle catastrophe offer them. The messages to CentCom and the Syndicate and the status display messages were live
 since M10 slice G5 and gaps W1 (tested in `Gaps/CommsCM1Tests.cs`).
 | `communications.dm:331-377`, `:492-509`, `:568-579`, `:682-702`, `:772-776`; `CommunicationsConsole/Main.tsx:283-330` | the cross-sector messages: the `sendToOtherSector` act (`Dm.Deferred`), `send_cross_comms_message`, the admins' reject link (`Topic`) and `can_send_messages_to_other_sectors` (live-partial stubs), the sectors of the window data and its Allied Sectors section: they need other servers named in `cross_server` (inert) and tg's server-to-server topic (`send2otherserver`) | a server configured with other servers | other servers (no package) | `communications.cs`, `CommunicationsConsole.cs` |
-| `communications.dm:122-135` | the battlecruiser card's branch of `emag_act` (section 134) | an admin's spawn of the card | the nuclear operatives (N1) or later | `communications.cs` |
-| `modules_ninja.dm:389-406` | the space ninja's drain of the console (`ninjadrain_act`, `ninjadrain_charge`, live-partial stubs) and its hacker module, the only caller of `try_hack_console`; the hack's pirate and fugitive results start inert rulesets (DV346) | the space ninja | the space ninja (antagonists paused, D333) | live-partial |
 | `elements/nullrod_core.dm:39` | the unlock of Shuttle 667 by a null rod erasing a cult rune is live (A18); the Tombstone's (the zombies), the Lepton's (the wabbajack), the blob's, the biohazard disease's and the medisim dome's unlocks are live: the shuttle shows in the catalogue with its prerequisite and cannot be bought | the catalogue | the spirits | their systems |
 ## 202. The experimentor and the relics (gaps RD4, D333)
 Translated whole: `research/experimentor/` (`experimentor.dm` with the Experimentor window, `experiments.dm`, `wires.dm`,
@@ -3388,7 +3378,7 @@ shock absorber and the advanced EMP shield modules. Leaves:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `mod_types.dm:23-25`, `mod_control.dm:109`, `:619` (TEMPORARY SEAM, D132; narrowed by gaps MO2) | the space ninja's modules (`modules_ninja.dm` but the cloaking module, the antagonists', D333: the ninja cloak, the camera vision welding module, the hacker, the weapon recall, the adrenaline boost, the energy net, the EMP pulse and the reinforced DNA lock) are inert: a pre-equipped suit is made without them, a theme's inbuilt one is not installed, and `install` refuses one by hand with tg's "not ported yet" balloon (`InertSeam.MissingInitialize`), so that an inert type never runs as the base module (every other module file is live since gaps MO2, section 222) | the space ninja's suits (the ninja's and the empty ninja kind), the administrative suit (its ninja cloak), a module put into a suit | the ninja (M10+) | `mod_types.cs`, `mod_control.cs`; `Gaps/ModsuitsMO1Tests` and `Gaps/ModsuitsMO2MetaTests` pin it |
+| `mod_types.dm:23-25`, `mod_control.dm:109`, `:619` (TEMPORARY SEAM, D132; lifted by A24 a) | closed: the space ninja's modules are live, so every module type a suit carries makes and installs; the seam stays as a guard for a type a regen leaves inert | - | done | `modules/mod/mod_types.cs`, `modules/mod/mod_control.cs` |
 | `mod_clothes.dm:51` | `handle_cerulean_modsuit` (`Dm.NotTranslated`): the Cerulean species' modsuit icon, cut and blended on the server (icon procs), read only by `cerulean_update_icons.dm` | a Cerulean in a MODsuit (the species is not ported) | M10+ (species) | `modules/mod/mod_clothes.cs` |
 | `mod_theme.dm:94-104` | the themes' `New` checking that a theme's variants are made of the same parts: `#ifdef UNIT_TESTS` only, inactive in production as in tg | the unit test build | none | `modules/mod/mod_theme.cs` (comment) |
 | `mod_types.dm` (the ninja's, the wizard's, the syndicate's, the ERT's and the admins' suits) | those suits are live with their themes and, since gaps MO2, with their modules but the space ninja's (the seam above; the uplink sells the Syndicate, elite and infiltrator suits since gaps MO2); the antagonists' outfits and spells that hand them out are the antagonists' (D333) | an admin's spawn | the antagonists (D333) | `modules/mod/mod_types.cs`, `modules/uplink/uplink_items.cs` |
@@ -3456,7 +3446,7 @@ the module's next icon update, the anomaly core slot's screwdriver takes out a c
 counts its `3 SECONDS` (30 deciseconds) to kill down by seconds (a victim is erased after about 30 seconds), the pathfinder's pod shake sets
 `pixel_x` from `base_pixel_y`, and the disposal selector's first tag is a destination's name (`Initialize`, `:387`), which no sorting
 junction matches (the port keeps NONE, which routes and shows the same, until a destination is picked). Leaves:
-| `modules_ninja.dm:60-1020` | the space ninja's modules (the advanced cloak, the camera vision welding module, the star dispenser and its stamina stars, the hacker with its `ninjadrain_act` procs, the weapon recall, the reinforced DNA lock, the EMP pulse, the ninja status readout, the energy net, the adrenaline boost): inert, the D132 seam (section 219) keeps them out of a suit | the ninja's suits, the administrative suit's cloak, a module put into a suit | the ninja (M10+, D333) | `modules/mod/modules/modules_ninja.cs` (PARTIAL); (generated, inert) |
+| `modules_ninja.dm:60-1020` | closed by A24 a and b: the drain procs of the machines and mobs are in `modules_ninja_drain.cs` | the ninja's suits | done | `modules/mod/modules/modules_ninja.cs`; `modules/mod/modules/modules_ninja_drain.cs` |
 | `module_kinesis.dm:80-92` | the kinesis drag: the cursor catcher's `given_turf` stays null in the first-person client (DV98), so a grabbed object floats where it was grabbed (with its beam, glow and hum) until it is thrown or let go | a kinesis module grabbing something | DV98 (the cursor catcher's 3D aim) | `modules/mod/modules/module_kinesis.cs` |
 
 ## 223. The roundstart species, part 1: lizards and felinids (gaps SP1, D333, D338)

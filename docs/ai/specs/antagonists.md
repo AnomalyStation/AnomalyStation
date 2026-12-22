@@ -94,7 +94,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A21 | Space dragon and the carp rifts | 1 | 3 | 1.5 d | done |
 | A22 | Giant spiders | 1 | 9 | 1.5 d | done |
 | A23 | Pirates | 2 (a-b) | 6 | 2.5 d | done (a, b) |
-| A24 | Space ninja | 2 (a-b) | 41 | 2.5 d | planned; b after B35-B38 |
+| A24 | Space ninja | 2 (a-b) | 41 | 2.5 d | done (a and b) |
 | A25 | Voidwalker and sunwalker | 1 | 2 | 1.5 d | done |
 | A26 | Fugitives and their hunters | 1 | 5 | 2 d | done |
 | A27 | Blood worms | 2 (a-b) | 4 | 2.5 d | done |
@@ -444,6 +444,27 @@ on the way: the server's chat now sends a mind's line to its body's client (tg's
 greetings arrive. A dev verb `hunters PACK [dock]` runs the arrival and docks the ship at the auxiliary dock. Tests:
 FugitiveTests 10, the server's FugitiveGameplayTests (Meta: ruleset, cops' ship docked, a capture). Not-translated section 408
 is closed.
+
+**A24 a. The space ninja (done).** Part a of two, on branch a24. `antagonists/space_ninja/` whole (the datum, its seven objectives and
+memories, the outfit with its post-equip, the energy katana with its dash and attack teleport, the ninja c4 that works only in its
+area), `modules_ninja.dm` but the other machines' drain procs (cloak and advanced cloak, camera vision, star dispenser with its EMP
+stars, the hacker, weapon recall, reinforced DNA lock, EMP pulse, status readout, energy net, adrenaline boost), the seam in the ninja
+suit lifted, the "Space Ninja" midround ruleset and AntagInfoNinja. Part b is below. Tests: `SpaceNinjaTests`
+(core, seeds 19890-19897) and `SpaceNinjaGameplayTests` (server, seed 19898). Shots for the lead: the stealthed ninja (alpha, `antag me ninja`,
+then the cloak from the suit's menu), the katana's dash (right-click a far turf with the katana), the energy net (`spawn
+obj/structure/energy_net X Y`).
+
+**A24 b. The ninja's drain (done).** Part b of two. Every `ninjadrain_act` and `ninjadrain_charge` of `modules_ninja.dm` (`modules/mod/modules/modules_ninja_drain.cs`):
+the security records (arrest everyone, the scramble objective), APCs (drain, emag, spark flick), SMES, cables, cells, R&D servers and the master
+server (research points wiped, the hard drive overloaded, the research secrets objective), the communications console (the threat message
+objective), airlocks (emag, the door count objective), windoors, firedoors, buttons, mechs, cyborgs (hijacked to the ninja's faction and laws,
+the hijack objective), carbon mobs (the electric touch), cameras, bots and medbots (overload and explosion), energy guns, vending machines,
+the recycler, the elevator panel and the tram controls (a tram malfunction). The hacker's click hook answers a channelling drain with
+COMPONENT_CANCEL_ATTACK_CHAIN at once. The live-partial rows are gone and section 406 is closed. Tests: `SpaceNinjaTests` (seeds 19910-19917), the
+Meta `SpaceNinjaGameplayTests` (seed 19918). Shots for the lead: a ninja on the showroom draining an APC (`spawn obj/machinery/power/apc 4 6`,
+`antag me ninja`, right-click it: sparks and the charge message), hacking a cyborg (`spawn mob/living/silicon/robot 3 6`: the sparks and the model change
+after six seconds), the electric touch on a crewman (right-click: sparks, knockdown, jitter).
+
 
 **A27 a. The blood worms (done).** Part a of two, on branch a27. `antagonists/blood_worm/` except the host handling: the antagonist
 and its team with the four objectives and the AntagInfoBloodWorm window (drawn by the client), the hemoparasite tester, the hatchling,

@@ -22,15 +22,11 @@
 ## P3 (M3): machinery, doors, access, lights
 # The M3 contracts step (phase B) wrote these first rows: the procs of the types that are live in M3 that a later
 # milestone translates. The package translates the rest of each type's procs (or adds rows) to make the type live.
-/obj/machinery/door/airlock	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
-/obj/machinery/door/window	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 
 ## P4 (M3): turfs, structures, smoothing, spawners, decals, undertile
 # The M3 contracts step (phase B) wrote these first rows: the procs of the types that are live in M3 that a later
 # milestone translates. The package translates the rest of each type's procs (or adds rows) to make the type live.
 # M3 P4: the hidden infrastructure (pipes, cables, disposal pipes) is live for its undertile lines; the rest of their procs:
-/obj/structure/cable	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
-/obj/structure/cable	ninjadrain_charge	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 
 ## I1 (M3): integration
 # I1a: the sign base and the poster structure (signs/_signs.dm, effects/posters/poster.dm), live so that random posters pick a poster at init
@@ -48,7 +44,6 @@
 
 ## M4b slice 2: firelocks and fire alarms
 # The firelocks and the fire alarms are live; the procs they leave out:
-/obj/machinery/door/firedoor	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 
 ## M4b slice 2: air alarms
 # The air alarms are live; the procs they leave out:
@@ -71,7 +66,6 @@
 # M4a P4a: the welder's and the base tools' later procs (the welder, the wrench, the screwdriver, the crowbar and the
 # wirecutters are live).
 # M4a P4b: the buttons, the assemblies and the door controllers (construction M5, tgui M9, the AI and shuttles later).
-/obj/machinery/button	ninjadrain_act	M10+	deferred	the space ninja's drain (antagonists, after the core version)
 
 ## P5 (M4a): ID cards, trims, SSid_access, jobs, outfit
 # M4a P5: rows for the ID card types (holopay and money M10, chameleon and prisoner after the core version).
@@ -83,8 +77,6 @@
 ## M4c slice 2: space suits, helmets and magboots
 # The space helmet and suit (and their var-only subtypes: the EVA and NASA suits and helmets), the magboots, the helmet and
 # head bases, the stock parts, the power store and the power cell are live; the procs they leave out:
-/obj/item/stock_parts/power_store/cell	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
-/obj/item/stock_parts/power_store/cell	ninjadrain_charge	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 
 ## M4c slice 3: item action buttons
 # The item action and the action datums the M4c items use (set_internals, toggle, toggle_spacesuit, adjust, adjust_visor,
@@ -141,12 +133,8 @@
 
 
 ## M7 slice 2 (the power storage and the placeholder source)
-/obj/machinery/power/smes	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
-/obj/machinery/power/smes	ninjadrain_charge	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 
 ## M7 slice 3: the APC (2026-10-20)
-/obj/machinery/power/apc	ninjadrain_act	M10+	deferred	the space ninja's drain (antagonist gear, the parity tier after M10)
-/obj/machinery/power/apc	ninjadrain_charge	M10+	deferred	the space ninja's drain (antagonist gear, the parity tier after M10)
 
 ## M7 slice G1 (Meta's solars)
 ## M7 shocks slice (2026-10-20): the gloves turn live with the insulated ones (electrocute_mob reads their siemens_coefficient)
@@ -161,7 +149,6 @@
 ## M7 power monitor slice (S6, D162)
 ## M7x slice E (batons, flashes, restraints)
 ## M7x slice B (gun core, energy guns, pins, recharger)
-/obj/item/gun/energy	ninjadrain_act	M10+	deferred	the ninja's power drain (antagonists, M10+)
 
 ## M7x slice C (ballistics: the base, revolvers, pistols, magazines)
 
@@ -196,8 +183,6 @@
 /obj/machinery/computer/communications	send_cross_comms_message	M10+	deferred	the cross-server messages (no other server is configured)
 /obj/machinery/computer/communications	Topic	M10+	deferred	the admins' cross-server message links (admin tools, M10+)
 /obj/machinery/computer/communications	can_send_messages_to_other_sectors	M10+	deferred	the cross-server messages (no other server is configured)
-/obj/machinery/computer/communications	ninjadrain_act	M10+	deferred	the space ninja's drain of the console (the ninja is not ported, D333)
-/obj/machinery/computer/communications	ninjadrain_charge	M10+	deferred	the space ninja's drain of the console (the ninja is not ported, D333)
 
 ## M10 slice I (D275): the admin rank's admin-tool procs (the admins' variable editor and the permissions panel, not ported)
 
@@ -238,7 +223,6 @@
 # "Gaps P2") were translated by the kitchen package (gaps H2, D333); their rows are gone.
 
 ## Gaps S2 (D291): the vending machines
-/obj/machinery/vending	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 
 ## Gaps J1 (D298): the clothing every job starts in
 
@@ -249,8 +233,6 @@
 ## Gaps C2 (D298): Meta's pets
 
 ## Gaps C3 (the bots, D298)
-/mob/living/basic/bot	ninjadrain_act	M10+	deferred	the ninja's draining gloves (antagonists)
-/mob/living/basic/bot/medbot	ninjadrain_act	M10+	deferred	the ninja's draining gloves (antagonists)
 
 ## Gaps C4 (D298): vermin, space fauna and farm animals
 
@@ -307,11 +289,8 @@
 ## The rest of modules/power (2026-11-05): what it calls of systems not ported yet
 
 ## Exosuits (the owner, 2026-11-07): what the port leaves to systems not ported yet; not-translated.md
-/obj/vehicle/sealed/mecha	ninjadrain_act	M10+	deferred	the ninja's drain (the ninja, not ported)
-/obj/vehicle/sealed/mecha	ninjadrain_charge	M10+	deferred	the ninja's drain (the ninja, not ported)
 
 ## Multi-z elevators (D325, 2026-11-09): not-translated.md section 145
-/obj/machinery/elevator_control_panel	ninjadrain_act	M10+	deferred	the ninja's hack (the ninja, not ported)
 
 ## Syndicate G4c (D316): His Grace, the supply pod, the monkey agent; not-translated.md section 137.
 
@@ -325,8 +304,6 @@
 ## Silicons SI1 (D326): the silicon base, laws, the law rack and the law modules.
 
 ## Silicons SI2 (D326): cyborgs.
-/mob/living/silicon/robot	ninjadrain_act	M10+	deferred	the space ninja's drain (antagonists, after the core version)
-/mob/living/silicon/robot	ninjadrain_charge	M10+	deferred	the space ninja's drain (antagonists, after the core version)
 
 
 ## Silicons SI4 (D326): the AI, the camera net, holopads and the verb registry.
@@ -338,7 +315,6 @@
 ## Silicons SI6c (D326): the instruments.
 
 ## Trams (the tram port, 2026-11-12): not-translated.md section 163
-/obj/machinery/computer/tram_controls	ninjadrain_act	M10+	deferred	the ninja's hack (the ninja, not ported)
 
 ## Gaps P4d (D298): the rest of cargo (the express console, the markets, the order consoles, the department orders)
 
@@ -349,18 +325,10 @@
 ## Gaps E4b (D327): the space vines, not-translated.md section 181
 
 ## Gaps H1 (D333): washing and the household, not-translated.md section 190
-/obj/machinery/recycler	ninjadrain_act	M10+	deferred	the space ninja's draining gloves (antagonists, D333)
 
 ## Gaps RD2 (D333): the R&D consoles and servers, not-translated.md section 196
-/obj/machinery/rnd/server	ninjadrain_act	M10+	deferred	the space ninja's draining gloves (antagonists, D333)
-/obj/machinery/rnd/server	ninjadrain_charge	M10+	deferred	the space ninja's draining gloves (antagonists, D333)
-/obj/machinery/rnd/server/master	ninjadrain_act	M10+	deferred	the space ninja's draining gloves (antagonists, D333)
-/obj/machinery/rnd/server/master	ninjadrain_charge	M10+	deferred	the space ninja's draining gloves (antagonists, D333)
 
 ## Gaps SC2 (D333): the records consoles, not-translated.md section 198
-/obj/machinery/computer/records/security	ninjadrain_act	M10+	deferred	the space ninja's hack of the security records (antagonists, D333)
-/obj/machinery/computer/records/security	ninjadrain_charge	M10+	deferred	the space ninja's hack of the security records (antagonists, D333)
-/obj/machinery/computer/records/security	can_hack	M10+	deferred	the space ninja's hack of the security records (antagonists, D333)
 
 
 ## Gaps AS1 (D333): the assemblies, not-translated.md section 205

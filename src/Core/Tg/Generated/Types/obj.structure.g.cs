@@ -16877,9 +16877,9 @@ public partial class obj_structure_cable_multilayer_multiz
     }
 }
 
-// tg: code/modules/mod/modules/modules_ninja.dm:909
-[DmPath("/obj/structure/energy_net"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_energy_net : obj_structure
+// tg: code/modules/mod/modules/modules_ninja.dm:909 (the var block of a hand-written class)
+[DmPath("/obj/structure/energy_net")]
+public partial class obj_structure_energy_net
 {
     // tg: code/modules/mod/modules/modules_ninja.dm:909
     public obj_structure_energy_net()

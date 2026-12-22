@@ -92,19 +92,6 @@ Dm.Deferred	661	code/datums/elements/turf_transparency.dm:228	C	2D render planes
 Dm.Deferred	663	code/datums/elements/atmos_requirements.dm:96	C	logs, statistics and profiling (rules 13)		check_safe_environment: a tg unit test's map check (never called in production, PERFORM_ALL_TESTS)	src/Core/Tg/datums/elements/atmos_requirements.cs:133	
 Dm.Deferred	671	code/inert guard: " + path + " Trigger	X	the inert guard's dynamic Deferred (D132, DV27): a mechanism, not a leaf		not ported yet: the action type's own tg procs are not translated (D132, DV27)	src/Core/Tg/datums/actions/action.cs:580	
 Dm.Deferred	684	code/datums/station_traits/negative_traits.dm:477	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		nebula New: SSparallax.swap_out_random_parallax_layer, the nebula's parallax layer (no parallax in the 3D view)	src/Core/Tg/datums/station_traits/negative_traits.cs:480	
-live-partial	7	/obj/machinery/door/airlock ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	10	/obj/machinery/door/window ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	26	/obj/structure/cable ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	27	/obj/structure/cable ninjadrain_charge	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	33	/obj/machinery/door/firedoor ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	52	/obj/machinery/button ninjadrain_act	B	4: antag: ninja		the space ninja's drain (antagonists, after the core version)	src/Core/Tg/Generated/LivePartial	
-live-partial	56	/obj/item/stock_parts/power_store/cell ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	57	/obj/item/stock_parts/power_store/cell ninjadrain_charge	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	80	/obj/machinery/power/smes ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	81	/obj/machinery/power/smes ninjadrain_charge	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	82	/obj/machinery/power/apc ninjadrain_act	B	4: antag: ninja		the space ninja's drain (antagonist gear, the parity tier after M10)	src/Core/Tg/Generated/LivePartial	
-live-partial	83	/obj/machinery/power/apc ninjadrain_charge	B	4: antag: ninja		the space ninja's drain (antagonist gear, the parity tier after M10)	src/Core/Tg/Generated/LivePartial	
-live-partial	98	/obj/item/gun/energy ninjadrain_act	B	4: antag: ninja		the ninja's power drain (antagonists, M10+)	src/Core/Tg/Generated/LivePartial	
 live-partial	103	/datum/component/scope process	C	DV98: the scope zooms by the field of view		the 2D view's panning to the cursor (DV98: the first-person camera zooms by the field of view instead)	src/Core/Tg/Generated/LivePartial	
 live-partial	104	/atom/movable/screen/fullscreen/cursor_catcher MouseEntered	C	DV98		the 2D cursor tracking of the scope's tracker (DV98)	src/Core/Tg/Generated/LivePartial	
 live-partial	105	/atom/movable/screen/fullscreen/cursor_catcher MouseMove	C	DV98		the 2D cursor tracking of the scope's tracker (DV98)	src/Core/Tg/Generated/LivePartial	
@@ -115,32 +102,14 @@ live-partial	130	/datum/controller/subsystem/shuttle Recover	C	the Master's subs
 live-partial	140	/obj/machinery/computer/communications send_cross_comms_message	C	cross-server messages (rules 13)		the cross-server messages (no other server is configured)	src/Core/Tg/Generated/LivePartial	
 live-partial	141	/obj/machinery/computer/communications Topic	C	cross-server messages (rules 13)		the admins' cross-server message links (admin tools, M10+)	src/Core/Tg/Generated/LivePartial	
 live-partial	142	/obj/machinery/computer/communications can_send_messages_to_other_sectors	C	cross-server messages (rules 13)		the cross-server messages (no other server is configured)	src/Core/Tg/Generated/LivePartial	
-live-partial	143	/obj/machinery/computer/communications ninjadrain_act	B	4: antag: ninja		the space ninja's drain of the console (the ninja is not ported, D333)	src/Core/Tg/Generated/LivePartial	
-live-partial	144	/obj/machinery/computer/communications ninjadrain_charge	B	4: antag: ninja		the space ninja's drain of the console (the ninja is not ported, D333)	src/Core/Tg/Generated/LivePartial	
 live-partial	154	/datum/paintable_decal_category generate_all_spritesheet_icons	C	D104/DV44: the client draws the decal sheet from its .dmi files		the decal painter's sprite sheet: the server sends no assets, the client draws the sheet from its own .dmi files (DV44)	src/Core/Tg/Generated/LivePartial	
 live-partial	155	/datum/paintable_decal_category generate_independent_decal_spritesheet_icons	C	D104/DV44		the decal painter's sprite sheet: the server sends no assets, the client draws the sheet from its own .dmi files (DV44)	src/Core/Tg/Generated/LivePartial	
 live-partial	156	/datum/paintable_decal_category generate_colored_decal_spritesheet_icon	C	D104/DV44		the decal painter's sprite sheet: the server sends no assets, the client draws the sheet from its own .dmi files (DV44)	src/Core/Tg/Generated/LivePartial	
 live-partial	157	/datum/paintable_decal_category/warning generate_colored_decal_spritesheet_icon	C	D104/DV44		the decal painter's sprite sheet: the server sends no assets, the client draws the sheet from its own .dmi files (DV44)	src/Core/Tg/Generated/LivePartial	
-live-partial	170	/obj/machinery/vending ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	215	/mob/living/basic/bot ninjadrain_act	B	4: antag: ninja		the ninja's draining gloves (antagonists)	src/Core/Tg/Generated/LivePartial	
-live-partial	216	/mob/living/basic/bot/medbot ninjadrain_act	B	4: antag: ninja		the ninja's draining gloves (antagonists)	src/Core/Tg/Generated/LivePartial	
 live-partial	243	/obj/item/book/manual/wiki display_content	C	the wiki in a browser: no web view, no wikiurl (rules 13)		the wiki page in a browser window; the client has no web view (no wikiurl is configured either)	src/Core/Tg/Generated/LivePartial	
 live-partial	255	/datum/controller/subsystem/tts establish_connection_to_tts	C	DV262: the clients synthesize speech		the TTS server's voices: the clients synthesize (DV262), Initialize sets the port's voices	src/Core/Tg/Generated/LivePartial	
 live-partial	256	/datum/controller/subsystem/tts Shutdown	C	DV262		the HTTP requests in flight: none (DV262)	src/Core/Tg/Generated/LivePartial	
 live-partial	257	/datum/controller/subsystem/tts fire	C	DV262		polls the HTTP requests and plays the audio: none (DV262), the subsystem has SS_NO_FIRE; its radio half is play_queued_radio	src/Core/Tg/Generated/LivePartial	
-live-partial	322	/obj/vehicle/sealed/mecha ninjadrain_act	B	4: antag: ninja		the ninja's drain (the ninja, not ported)	src/Core/Tg/Generated/LivePartial	
-live-partial	323	/obj/vehicle/sealed/mecha ninjadrain_charge	B	4: antag: ninja		the ninja's drain (the ninja, not ported)	src/Core/Tg/Generated/LivePartial	
-live-partial	331	/obj/machinery/elevator_control_panel ninjadrain_act	B	4: antag: ninja		the ninja's hack (the ninja, not ported)	src/Core/Tg/Generated/LivePartial	
-live-partial	335	/mob/living/silicon/robot ninjadrain_act	B	4: antag: ninja		the space ninja's drain (antagonists, after the core version)	src/Core/Tg/Generated/LivePartial	
-live-partial	336	/mob/living/silicon/robot ninjadrain_charge	B	4: antag: ninja		the space ninja's drain (antagonists, after the core version)	src/Core/Tg/Generated/LivePartial	
-live-partial	353	/obj/machinery/computer/tram_controls ninjadrain_act	B	4: antag: ninja		the ninja's hack (the ninja, not ported)	src/Core/Tg/Generated/LivePartial	
-live-partial	361	/obj/machinery/recycler ninjadrain_act	B	4: antag: ninja		the space ninja's draining gloves (antagonists, D333)	src/Core/Tg/Generated/LivePartial	
-live-partial	362	/obj/machinery/rnd/server ninjadrain_act	B	4: antag: ninja		the space ninja's draining gloves (antagonists, D333)	src/Core/Tg/Generated/LivePartial	
-live-partial	363	/obj/machinery/rnd/server ninjadrain_charge	B	4: antag: ninja		the space ninja's draining gloves (antagonists, D333)	src/Core/Tg/Generated/LivePartial	
-live-partial	364	/obj/machinery/rnd/server/master ninjadrain_act	B	4: antag: ninja		the space ninja's draining gloves (antagonists, D333)	src/Core/Tg/Generated/LivePartial	
-live-partial	365	/obj/machinery/rnd/server/master ninjadrain_charge	B	4: antag: ninja		the space ninja's draining gloves (antagonists, D333)	src/Core/Tg/Generated/LivePartial	
-live-partial	366	/obj/machinery/computer/records/security ninjadrain_act	B	4: antag: ninja		the space ninja's hack of the security records (antagonists, D333)	src/Core/Tg/Generated/LivePartial	
-live-partial	367	/obj/machinery/computer/records/security ninjadrain_charge	B	4: antag: ninja		the space ninja's hack of the security records (antagonists, D333)	src/Core/Tg/Generated/LivePartial	
 live-partial	368	/obj/machinery/computer/records/security can_hack	B	4: antag: ninja		the space ninja's hack of the security records (antagonists, D333)	src/Core/Tg/Generated/LivePartial	
 live-partial	383	/datum/fish_source generate_wiki_contents	C	the wiki generator (tooling, rules 13)		the fish sources' autowiki tables (tg's wiki generator, datum/autowiki, is not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	384	/datum/fish_source/holographic generate_wiki_contents	C	the wiki generator (tooling, rules 13)		the fish sources' autowiki tables (tg's wiki generator, datum/autowiki, is not ported)	src/Core/Tg/Generated/LivePartial	
@@ -231,7 +200,6 @@ not-translated s45		(BYOND's mouse)	C	3D client input: right/middle MouseDown no
 not-translated s45		`code/modules/projectiles/projectile.dm:934` (`process_movement`)	C	unreachable: no floor type has flags_ricochet (DV97)				
 not-translated s46		`code/game/objects/items/weaponry/melee/baton.dm`	B	4: antag: traitor stealing objectives (baton fantasy bonuses translated)				
 not-translated s47		`code/modules/projectiles/ammunition/_firing.dm:99`	C	never: nothing in tg calls the casing's spread(); the guns' spread is our own reworked 3D cone (ShotGeometry.Scatter), kept	shot spread		ammunition/_firing.dm:99; modules/projectiles/ammunition/_firing.cs	LO19
-not-translated s47		`code/modules/projectiles/guns/energy.dm:574` (modules_ninja.dm)	B	4: antag: ninja (ninjadrain_act; the vv_edit_var is translated, B16)				
 not-translated s47		`code/game/gamemodes/objective_items.dm:374`, `:805`, `:840`	B	4: antag: traitor stealing objectives				
 not-translated s49		`code/datums/components/fullauto.dm:128`, `:218`	C	first-person client sends the thing under the crosshair: no click catcher (2D only)				
 not-translated s49		`code/game/gamemodes/objective_items.dm:143`, `:386`, `:823`	B	4: antag: traitor stealing objectives				
@@ -270,7 +238,6 @@ not-translated s105		`code/datums/components/bubble_icon_override.dm`, `badges.d
 not-translated s104		`code/datums/ai/basic_mobs/basic_ai_behaviors/targeting.dm:49-71`	C	tg's own code disabled at the snapshot (TEMP DISABLED proximity field)				
 not-translated s108		`corgi.dm`, `poly.dm`, `runtime.dm`	D	stale: done on main (corgi.cs examine: icon2html of the pinned card); the .sav branches stay section 108's				B7
 not-translated s109		`modules/mob/living/simple_animal/bot/bot_announcement.dm:197`, `datums/actions/	SITE	bot_announcement.dm:197 site (action maptext)				
-not-translated s109		live-partial rows of section "Gaps C3"	B	4: antag: ninja (ninjadrain_act; the cleanbot's vv_edit_var is translated, B16)				
 not-translated s111		`modules/antagonists/syndicate_monkey/`, `_common/antag_spawner.dm:414-452`, `st	B	4: antag: syndicate monkey agent, monkey gun case (the sentience helmet came with LO5)				
 not-translated s111		`code/modules/mob/living/carbon/human/monkey.dm:92`	C	legacy Punpun.sav converter: no such file				
 not-translated s112		`code/modules/clothing/masks/hailer.dm:64`	C	DV262: ffmpeg voice filter graphs played plain				
@@ -303,11 +270,9 @@ not-translated s120		_globalvars/lists/reagents.dm:50 (GLOB.chemical_reagents_li
 not-translated s120		holder/ui_data.dm:300 (search_recipe)	C	DV217: input() is tgui's text prompt				
 not-translated s120		ui_data.dm window (Reagents/index.tsx)	C	BYOND verb (wiki button); window state by design				
 not-translated s120		Thermometer.jsx	C	BYOND winset (window transparency)				
-not-translated s140		modules_ninja.dm:464-480	B	4: antag: ninja				
 not-translated s140		marauder.dm:131 (view_size.setTo(4.5))	C	DV358: tile view size has no first-person counterpart				
 not-translated s143		code/datums/elements/turf_transparency.dm:201, :228	SITE					
 not-translated s143		code/datums/elements/turf_transparency.dm:1-174	C	presentation: z pillars (3D client draws every level)				
-not-translated s145		code/modules/mod/modules/modules_ninja.dm:623	B	4: antag: ninja				
 not-translated s137		uplink_items/job.dm:88, :280	B	4: vehicles (clown car); syndicate MMI MISSING				
 not-translated s134		emags.dm:227-252, computer/communications.dm:122-135	B	4: antag: nukies' battlecruiser (Starfury map, ghost spawners)				
 not-translated s134		generic_chameleon_clothing.dm:207-237	C	TTS (paid/external service, not ported)				
@@ -315,7 +280,6 @@ not-translated s138		fulton.dm:121-129, :138-196 (client)	C	client static props:
 not-translated s147		datums/martial/wrestling.dm (the Wrestling and its champion belt)	C	D80: Goon-derived (wrestling)				
 not-translated s149		cannonball.dm:90-170	B	4: the ballista (mounted_gun/ballista, ballista_spear inert)				
 not-translated s150		effects.dm:123, :133, :140, :146	SITE					
-not-translated s154		modules_ninja.dm:494, :502	B	4: antag: ninja				
 not-translated s157		sprite_editing/workspace.dm:271	C	D104: the server renders no icons (workspace to_icon)				
 not-translated s163		code/modules/transport/tram/tram_controller.dm:765	C	3D sound placed by the client (threed_sound not needed)				
 not-translated s165		hulk.dm:97-251	C	D80: Goon-derived (hulk swing)				
@@ -333,15 +297,10 @@ not-translated s184		negative_traits.dm:477, station.dm:29	SITE
 not-translated s185		the heretic, wizard and abductor gear, the hypnochair, the medical kiosk, the ex	B	4: heretic, wizard, abductors (their trauma calls)				
 not-translated s187		powers/expel_worm.dm:28	SITE					
 not-translated s189		alien/adult/queen.dm:25	SITE					
-not-translated s190		modules_ninja.dm:608	B	4: antag: ninja				
 not-translated s191		components/ingredients_holder.dm:143	SITE					
 not-translated s194		_production.dm:238-256, autolathe.dm:142-184	C	DV44: the client's own design sheet				
-not-translated s196		mod/modules/modules_ninja.dm:346-382	B	4: antag: ninja				
 not-translated s196		rdconsole.dm:202, programs/techweb.dm:40	C	DV44: the client's own spritesheets				
 not-translated s198		effects/wanted_poster.dm:76-78	C	D104: the port's /icon holds one state				
-not-translated s198		modules_ninja.dm:222, :232, :246	B	4: antag: ninja				
-not-translated s200		communications.dm:122-135	B	4: antag: nukies' battlecruiser				
-not-translated s200		modules_ninja.dm:389-406	B	4: antag: ninja				
 not-translated s200		elements/nullrod_core.dm:39, living.dm:1747, zombie/organs.dm:101, blob/overmind	B	4: antag: cult (the null rod erasing a cult rune unlocks Shuttle 667; the wabbajack's, the zombies' and the blob's unlocks are live)				
 not-translated s203		structures/flora.dm:318, :1122 (DV499)	SITE					
 not-translated s207		crates_lockers/closet_see_inside.dm (the datum whole)	C	presentation: 2D see-inside images; first-person view by design				
@@ -355,7 +314,6 @@ not-translated s214		stacks/sheets/runed_metal.dm	B	4: antag: cult (runed metal)
 not-translated s215		awaymissions/cold_stuff.dm:28-33, cult/cult_i	B	4: cult, abductor guns; the away missions' guns live (A11)			
 not-translated s216		pressureplates.dm:41	C	DV529: an /image has no ref() in the shim				
 not-translated s217		puzzle_pieces.dm:186	C	DV529: an /image has no ref() in the shim				
-not-translated s219		mod_types.dm:23-25, mod_control.dm:109, :619 (TEMPORARY SEAM, D132; narrowed by 	B	4: antag: ninja (MOD modules)				
 not-translated s219		mod_clothes.dm:51	C	server-side icon blending (cerulean modsuit cut, D104)				
 not-translated s219		mod_theme.dm:94-104	C	UNIT_TESTS-only check, inactive as in tg				
 not-translated s219		mod_types.dm (the ninja's, the wizard's, the syndicate's, the ERT's and the admi	B	4: antags (the ninja's outfit); 3: offstation: ERT (the wizard's suit is live)				

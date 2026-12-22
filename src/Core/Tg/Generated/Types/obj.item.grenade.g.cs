@@ -1068,9 +1068,9 @@ public partial class obj_item_grenade_c4_x4 : obj_item_grenade_c4
     }
 }
 
-// tg: code/modules/antagonists/space_ninja/equipment/ninja_explosive.dm:10
-[DmPath("/obj/item/grenade/c4/ninja"), DmGeneratedOnly, DmInert]
-public partial class obj_item_grenade_c4_ninja : obj_item_grenade_c4
+// tg: code/modules/antagonists/space_ninja/equipment/ninja_explosive.dm:10 (the var block of a hand-written class)
+[DmPath("/obj/item/grenade/c4/ninja")]
+public partial class obj_item_grenade_c4_ninja
 {
     public datum_weakref detonator; // tg: code/modules/antagonists/space_ninja/equipment/ninja_explosive.dm:16
     public area detonation_area; // tg: code/modules/antagonists/space_ninja/equipment/ninja_explosive.dm:18

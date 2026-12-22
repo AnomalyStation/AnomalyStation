@@ -42,7 +42,7 @@ public partial class obj_item_mod_module : obj_item_mod
             Waiting.NoSleep(mod.uninstall(this));
         if (device != null)
         {
-            // The port's guard: an inert module subtype (a space ninja's, M10+) never ran this Initialize, so its device is still the typepath.
+            // The port's guard: an inert module subtype never ran this Initialize, so its device is still the typepath.
             if (device is datum made_device)
             {
                 UnregisterSignal(made_device, COMSIG_QDELETING);

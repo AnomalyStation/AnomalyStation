@@ -346,9 +346,9 @@ public partial class datum_embedding_throwing_star_stamina : datum_embedding_thr
     }
 }
 
-// tg: code/modules/mod/modules/modules_ninja.dm:161
-[DmPath("/datum/embedding/throwing_star/stamina/energy"), DmGeneratedOnly, DmInert]
-public partial class datum_embedding_throwing_star_stamina_energy : datum_embedding_throwing_star_stamina
+// tg: code/modules/mod/modules/modules_ninja.dm:161 (the var block of a hand-written class)
+[DmPath("/datum/embedding/throwing_star/stamina/energy")]
+public partial class datum_embedding_throwing_star_stamina_energy
 {
     public float emp_cd = 0; // tg: code/modules/mod/modules/modules_ninja.dm:161
 }

@@ -28707,9 +28707,9 @@ public partial class obj_item_throwing_star_stamina : obj_item_throwing_star
     }
 }
 
-// tg: code/modules/mod/modules/modules_ninja.dm:129
-[DmPath("/obj/item/throwing_star/stamina/ninja"), DmGeneratedOnly, DmInert]
-public partial class obj_item_throwing_star_stamina_ninja : obj_item_throwing_star_stamina
+// tg: code/modules/mod/modules/modules_ninja.dm:129 (the var block of a hand-written class)
+[DmPath("/obj/item/throwing_star/stamina/ninja")]
+public partial class obj_item_throwing_star_stamina_ninja
 {
     // tg: code/modules/mod/modules/modules_ninja.dm:129
     public obj_item_throwing_star_stamina_ninja()
@@ -31269,9 +31269,9 @@ public partial class obj_item_fake_e_cutlass : obj_item
     }
 }
 
-// tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:13
-[DmPath("/obj/item/energy_katana"), DmGeneratedOnly, DmInert]
-public partial class obj_item_energy_katana : obj_item
+// tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:13 (the var block of a hand-written class)
+[DmPath("/obj/item/energy_katana")]
+public partial class obj_item_energy_katana
 {
     public datum_effect_system_basic_spark_spread spark_system; // tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:39
     public datum_action_innate_dash_ninja jaunt; // tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:40
