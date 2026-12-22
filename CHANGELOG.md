@@ -9,6 +9,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Clicking the mind control alert reads you the order again; the AI's hacking alert jumps to the APC.
+- Admins: Stealth Mode, Invisimin, Library Management, Load Circuit and RETA Door Access are in the verb list.
 - Snow keeps footprints; party button, teambuilding machines, hivebot beacons, instant doors, bump teleporters, engravings and stickers work.
 - The arrivals shuttle announces newcomers; build mode's jungle, cave and lavaland generators and the station reload work.
 - Heretics can summon the Maid in the Mirror, walk through mirrors, madden with a touch and make the Unfathomable Curio; rust spreads over floors as in tg.

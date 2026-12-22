@@ -1954,9 +1954,9 @@ public partial class atom_movable_screen_alert_hypnosis : atom_movable_screen_al
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/alert.dm:321
-[DmPath("/atom/movable/screen/alert/mind_control"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_alert_mind_control : atom_movable_screen_alert
+// tg: code/_onclick/hud/screen_objects/alert.dm:321 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/alert/mind_control")]
+public partial class atom_movable_screen_alert_mind_control
 {
     public object command; // tg: code/_onclick/hud/screen_objects/alert.dm:326
 
@@ -3923,9 +3923,9 @@ public partial class atom_movable_screen_alert_newlaw : atom_movable_screen_aler
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/alert.dm:881
-[DmPath("/atom/movable/screen/alert/hackingapc"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_alert_hackingapc : atom_movable_screen_alert
+// tg: code/_onclick/hud/screen_objects/alert.dm:881 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/alert/hackingapc")]
+public partial class atom_movable_screen_alert_hackingapc
 {
     public atom target; // tg: code/_onclick/hud/screen_objects/alert.dm:888
 

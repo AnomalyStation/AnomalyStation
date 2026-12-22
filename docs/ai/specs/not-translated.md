@@ -5037,7 +5037,6 @@ Closed: nothing is left.
 The package ported Reset Tram, Make pAI, Create Black Market Item, the AI triumvirate toggle, Set Round End Sound (the sound is a game sound, DV1400), There Can Be Only One with the highlander's claymore and the kiltborg, the gondola pod's mob, the proc call circuit component with its window, the newscaster photos (the machine, the newspaper and the admin newscaster send the picture), Possess and Release, Check Bomb Impact, Manage Religious Sect, Populate World, Create or Modify Area, the OOC colour verbs, the private message verbs, the card verbs (reload, validate, print, the pack test), Pause Camera Updates, Toggle Admin ESP, Debug Spell Requirements, UnPrison and Spawn Debug Full Crew. The SpaceBet app was already live. B22 (Validate Puzzgrids) and B23 (the hallucination list per type) own their verbs. What is left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `library_control` | the library manager window: the port has no `library_manager` (`admin_verbs.dm`) | the verb | with the library's database | (inert) |
 | `reestablish_db_connection` | `SSdbcore.Connect` is not translated: the port has no tg database (`admin_verbs.dm`) | the verb | none | (inert) |
 | `generate_job_config` | writes the job configuration file of the jobs: the port's config is read from files made by hand (`verbs/config_helpers.dm:3`) | the verb | none | (inert) |
 | `admin_change_map`, `admin_revert_map` | changing the next map: the port's server runs one map for a run (`admin_verbs.dm`) | the verbs | none | (inert) |
@@ -5047,10 +5046,7 @@ The package ported Reset Tram, Make pAI, Create Black Market Item, the AI triumv
 | `test_movable_UI`, `test_snap_ui`, `toggle_fov` | the 2D HUD's movable screen tests and the 2D field of view cone: the first person view has neither (`admin_verbs.dm`) | the verbs | none | (inert) |
 | `toggle_lobby_transparency`, `toggle_view_range` | the lobby menu's skin and the view size (no view size in the port, DV390) (`admin_verbs.dm`) | the verbs | none | (inert) |
 | `see_dirty_varedits` | the mapping debug's visibility of dirty variable edits (`admin_verbs.dm`) | the verb | none | (inert) |
-| `reta_manual_trigger` | the RETA module is not ported (`admin_verbs.dm`) | the verb | with the RETA module | (inert) |
-| `stealth` | Stealth Mode needs `enable_stealth_mode` and the fake key of the player lists, not translated (the dev command `invisimin` stands for Invisimin, DV576) (`admin_verbs.dm:201`) | the verb | none | (inert) |
 | `toggle_hub` | BYOND Hub visibility: the port has no hub of that kind (`verbs/server.dm:9`) | the verb | none | (inert) |
-| `load_circuit` | loading a circuit from a file or text: the circuit duplicator's import is not translated (`wiremod/core/duplicator.dm:223`) | the verb | with the circuit duplicator | (inert) |
 
 ## 379b. The events' admin setups (interface.md B20)
 The package translated every `/datum/event_admin_setup` that was still generated-only: the stray and dark matter meteors, the sandstorm, the immovable rod, the stray cargo and syndicate pod, the shuttle catastrophe and loan, the heart attack, the mass hallucination, the wisdom cow, the space vines, the disease outbreaks, the bitrunning glitch, the supermatter surge, the department revolt, the scrubber overflow, the madness text and the object rain, with `tgui_input_checkboxes` (`tgui_input/checkboxes.dm` whole) and the client's CheckboxInput window. What is left:

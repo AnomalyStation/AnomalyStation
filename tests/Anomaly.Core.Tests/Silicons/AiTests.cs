@@ -100,6 +100,24 @@ public class AiTests
     }
 
     [Fact]
+    public void ClickingTheHackingAlertMovesTheEyeToTheApc()
+    {
+        var (r, _, bob) = Room(9520);
+        var ai = Aiize(r, bob);
+        r.In(() =>
+        {
+            ai.eyeobj.setLoc(locate(6, 5, 1));
+            var alert = ai.throw_alert(ALERT_HACKING_APC, typeof(atom_movable_screen_alert_hackingapc)) as atom_movable_screen_alert_hackingapc;
+            alert.target = locate(3, 3, 1);
+            World.Current.usr = ai;
+            Waiting.NoSleep(alert.Click());
+            World.Current.usr = null;
+            Assert.Same(locate(3, 3, 1), get_turf(ai.eyeobj));
+        });
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void TheCameraNetLeavesStaticWhereNoCameraSees()
     {
         var (r, _, bob) = Room(9502);

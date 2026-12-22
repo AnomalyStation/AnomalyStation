@@ -175,6 +175,46 @@ public class AdminGhostTests
         Assert.True(r.In(() => QDELETED(aliceGhost)));
         r.AssertNoRuntimes();
     }
+
+    [Fact]
+    public void AStealthedAdminGhostGetsAnotherKeyAndIsSeenByNobodyUntilItTurnsItOff()
+    {
+        var (r, bob) = Room(19250);
+        var ghost = AdminGhost(r, bob);
+        client c = ghost.client;
+        string name = r.In(() => Dm.str(ghost.name));
+        r.Command(() => Waiting.Detach(SSadmin_verbs.dynamic_invoke_verb(c, typeof(datum_admin_verb_stealth))));
+        Answer(r, ghost, "TextInputModal", "act/submit", Dm.list(Dm.kv("entry", "Nobody")));
+        r.In(() =>
+        {
+            Assert.Equal("Nobody", Dm.str(c.holder.fakekey));
+            Assert.Equal(INVISIBILITY_ABSTRACT, Dm.num(ghost.invisibility));
+            Assert.Equal(0f, ghost.alpha);
+            Assert.StartsWith("@", Dm.str(c.getStealthKey()), StringComparison.Ordinal);
+            Assert.Equal(c.ckey, Dm.str(findTrueKey(c.getStealthKey())));
+            Assert.Same(c, disambiguate_client(c.getStealthKey())); // a private message to the made-up key reaches the admin
+        });
+        Verb(r, c, typeof(datum_admin_verb_stealth));
+        r.In(() =>
+        {
+            Assert.Null(c.holder.fakekey);
+            Assert.NotEqual(INVISIBILITY_ABSTRACT, Dm.num(ghost.invisibility));
+            Assert.Equal(name, Dm.str(ghost.name));
+        });
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void InvisiminHidesAnAdminGhostFromGhostsAndBringsItBack()
+    {
+        var (r, bob) = Room(19251);
+        var ghost = AdminGhost(r, bob);
+        Verb(r, ghost.client, typeof(datum_admin_verb_invisimin));
+        Assert.Equal((float)INVISIBILITY_ADMIN, r.In(() => Dm.num(ghost.invisibility)));
+        Verb(r, ghost.client, typeof(datum_admin_verb_invisimin));
+        Assert.NotEqual((float)INVISIBILITY_ADMIN, r.In(() => Dm.num(ghost.invisibility)));
+        r.AssertNoRuntimes();
+    }
 }
 
 /// <summary>

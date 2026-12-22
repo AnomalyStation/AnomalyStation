@@ -547,7 +547,7 @@ proc	/	filter_fancy_list	code/__HELPERS/type_processing.dm:134	L,filter	yes	full
 proc	/	filter_filename_pda	code/__HELPERS/text.dm:293	name	yes	full	global
 proc	/	filter_illegal_filename_chars	code/__HELPERS/text.dm:289	name	yes	full	global
 proc	/	filter_name_ic	code/__HELPERS/text.dm:278	name	yes	full	global
-proc	/	findTrueKey	code/modules/admin/admin_verbs.dm:173	stealth_key	no	-	global
+proc	/	findTrueKey	code/modules/admin/admin_verbs.dm:173	stealth_key	yes	full	global
 proc	/	find_by_id_tag	code/__HELPERS/atmospherics.dm:140	objects,id_tag	yes	full	global
 proc	/	find_exposed_wires	code/controllers/subsystem/minor_mapping.dm:81		yes	full	global
 proc	/	find_functional_ntnet_relay	code/modules/NTNet/relays.dm:2		yes	full	global
@@ -588,7 +588,7 @@ proc	/	gauss_blur_filter	code/__HELPERS/filters.dm:230	size	yes	full	global
 proc	/	gaussian	code/__DEFINES/maths.dm:170	mean,stddev	yes	full	global
 proc	/	gender_has_physique	code/modules/client/preferences/body_type.dm:31	gender	yes	full	global
 proc	/	generateMapList	code/modules/awaymissions/zlevel.dm:72	filename	yes	full	global
-proc	/	generateStealthCkey	code/modules/admin/admin_verbs.dm:181		no	-	global
+proc	/	generateStealthCkey	code/modules/admin/admin_verbs.dm:181		yes	full	global
 proc	/	generate_adjacent_directions	code/__HELPERS/icon_smoothing.dm:73		yes	full	global
 proc	/	generate_admin_objective_list	code/game/gamemodes/objective.dm:1001		yes	full	global
 proc	/	generate_admin_trait_name_map	code/_globalvars/traits/admin_tooling.dm:448		yes	full	global
@@ -4524,8 +4524,8 @@ type	/datum/admin_verb/hide_verbs	/datum/admin_verb	code/modules/admin/admin_ver
 proc	/datum/admin_verb/hide_verbs	__avd_do_verb	code/modules/admin/admin_verbs.dm:12	user,structured_args	no	-	proc
 type	/datum/admin_verb/admin_ghost	/datum/admin_verb	code/modules/admin/admin_verbs.dm:19	live	datum_admin_verb_admin_ghost	1	0
 proc	/datum/admin_verb/admin_ghost	__avd_do_verb	code/modules/admin/admin_verbs.dm:19	user,structured_args	yes	full	proc
-type	/datum/admin_verb/invisimin	/datum/admin_verb	code/modules/admin/admin_verbs.dm:62	inert	datum_admin_verb_invisimin	0	0
-proc	/datum/admin_verb/invisimin	__avd_do_verb	code/modules/admin/admin_verbs.dm:62	user,structured_args	no	-	proc
+type	/datum/admin_verb/invisimin	/datum/admin_verb	code/modules/admin/admin_verbs.dm:62	live	datum_admin_verb_invisimin	1	0
+proc	/datum/admin_verb/invisimin	__avd_do_verb	code/modules/admin/admin_verbs.dm:62	user,structured_args	yes	full	proc
 type	/datum/admin_verb/toggle_admin_esp	/datum/admin_verb	code/modules/admin/admin_verbs.dm:94	live	datum_admin_verb_toggle_admin_esp	1	0
 proc	/datum/admin_verb/toggle_admin_esp	__avd_do_verb	code/modules/admin/admin_verbs.dm:94	user,structured_args	yes	full	proc
 type	/datum/admin_verb/check_antagonists	/datum/admin_verb	code/modules/admin/admin_verbs.dm:121	live	datum_admin_verb_check_antagonists	1	0
@@ -4550,8 +4550,8 @@ type	/datum/admin_verb/game_panel	/datum/admin_verb	code/modules/admin/admin_ver
 proc	/datum/admin_verb/game_panel	__avd_do_verb	code/modules/admin/admin_verbs.dm:160	user,structured_args	yes	full	proc
 type	/datum/admin_verb/poll_panel	/datum/admin_verb	code/modules/admin/admin_verbs.dm:164	live	datum_admin_verb_poll_panel	1	0
 proc	/datum/admin_verb/poll_panel	__avd_do_verb	code/modules/admin/admin_verbs.dm:164	user,structured_args	yes	full	proc
-type	/datum/admin_verb/stealth	/datum/admin_verb	code/modules/admin/admin_verbs.dm:201	inert	datum_admin_verb_stealth	0	0
-proc	/datum/admin_verb/stealth	__avd_do_verb	code/modules/admin/admin_verbs.dm:201	user,structured_args	no	-	proc
+type	/datum/admin_verb/stealth	/datum/admin_verb	code/modules/admin/admin_verbs.dm:201	live	datum_admin_verb_stealth	1	0
+proc	/datum/admin_verb/stealth	__avd_do_verb	code/modules/admin/admin_verbs.dm:201	user,structured_args	yes	full	proc
 type	/datum/admin_verb/drop_bomb	/datum/admin_verb	code/modules/admin/admin_verbs.dm:247	live	datum_admin_verb_drop_bomb	1	0
 proc	/datum/admin_verb/drop_bomb	__avd_do_verb	code/modules/admin/admin_verbs.dm:247	user,structured_args	yes	full	proc
 type	/datum/admin_verb/drop_bomb_dynex	/datum/admin_verb	code/modules/admin/admin_verbs.dm:285	live	datum_admin_verb_drop_bomb_dynex	1	0
@@ -4606,8 +4606,8 @@ type	/datum/admin_verb/debug_spell_requirements	/datum/admin_verb	code/modules/a
 proc	/datum/admin_verb/debug_spell_requirements	__avd_do_verb	code/modules/admin/admin_verbs.dm:632	user,structured_args	yes	full	proc
 type	/datum/admin_verb/load_lazy_template	/datum/admin_verb	code/modules/admin/admin_verbs.dm:664	live	datum_admin_verb_load_lazy_template	1	0
 proc	/datum/admin_verb/load_lazy_template	__avd_do_verb	code/modules/admin/admin_verbs.dm:664	user,structured_args	yes	full	proc
-type	/datum/admin_verb/library_control	/datum/admin_verb	code/modules/admin/admin_verbs.dm:694	inert	datum_admin_verb_library_control	0	0
-proc	/datum/admin_verb/library_control	__avd_do_verb	code/modules/admin/admin_verbs.dm:694	user,structured_args	no	-	proc
+type	/datum/admin_verb/library_control	/datum/admin_verb	code/modules/admin/admin_verbs.dm:694	live	datum_admin_verb_library_control	1	0
+proc	/datum/admin_verb/library_control	__avd_do_verb	code/modules/admin/admin_verbs.dm:694	user,structured_args	yes	full	proc
 type	/datum/admin_verb/create_mob_worm	/datum/admin_verb	code/modules/admin/admin_verbs.dm:700	live	datum_admin_verb_create_mob_worm	1	0
 proc	/datum/admin_verb/create_mob_worm	__avd_do_verb	code/modules/admin/admin_verbs.dm:700	user,structured_args	yes	full	proc
 type	/datum/admin_verb/give_ai_controller	/datum/admin_verb	code/modules/admin/admin_verbs.dm:737	live	datum_admin_verb_give_ai_controller	1	0
@@ -5063,14 +5063,14 @@ type	/datum/admin_verb/debug_nature_map_generator	/datum/admin_verb	code/modules
 proc	/datum/admin_verb/debug_nature_map_generator	__avd_do_verb	code/modules/procedural_mapping/mapGenerator.dm:139	user,structured_args	yes	full	proc
 type	/datum/admin_verb/generate_wikichem_list	/datum/admin_verb	code/modules/reagents/chemistry/chem_wiki_render.dm:1	inert	datum_admin_verb_generate_wikichem_list	0	0
 proc	/datum/admin_verb/generate_wikichem_list	__avd_do_verb	code/modules/reagents/chemistry/chem_wiki_render.dm:1	user,structured_args	no	-	proc
-type	/datum/admin_verb/reta_manual_trigger	/datum/admin_verb	code/modules/reta/reta_debug.dm:6	inert	datum_admin_verb_reta_manual_trigger	0	0
-proc	/datum/admin_verb/reta_manual_trigger	__avd_do_verb	code/modules/reta/reta_debug.dm:6	user,structured_args	no	-	proc
+type	/datum/admin_verb/reta_manual_trigger	/datum/admin_verb	code/modules/reta/reta_debug.dm:6	live	datum_admin_verb_reta_manual_trigger	1	0
+proc	/datum/admin_verb/reta_manual_trigger	__avd_do_verb	code/modules/reta/reta_debug.dm:6	user,structured_args	yes	full	proc
 type	/datum/admin_verb/reset_tram	/datum/admin_verb	code/modules/transport/admin.dm:1	live	datum_admin_verb_reset_tram	1	0
 proc	/datum/admin_verb/reset_tram	__avd_do_verb	code/modules/transport/admin.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/view_all_circuits	/datum/admin_verb	code/modules/wiremod/core/admin_panel.dm:2	live	datum_admin_verb_view_all_circuits	1	0
 proc	/datum/admin_verb/view_all_circuits	__avd_do_verb	code/modules/wiremod/core/admin_panel.dm:2	user,structured_args	yes	full	proc
-type	/datum/admin_verb/load_circuit	/datum/admin_verb	code/modules/wiremod/core/duplicator.dm:223	inert	datum_admin_verb_load_circuit	0	0
-proc	/datum/admin_verb/load_circuit	__avd_do_verb	code/modules/wiremod/core/duplicator.dm:223	user,structured_args	no	-	proc
+type	/datum/admin_verb/load_circuit	/datum/admin_verb	code/modules/wiremod/core/duplicator.dm:223	live	datum_admin_verb_load_circuit	1	0
+proc	/datum/admin_verb/load_circuit	__avd_do_verb	code/modules/wiremod/core/duplicator.dm:223	user,structured_args	yes	full	proc
 type	/datum/tgs_revision_information	/datum	code/__DEFINES/tgs.dm:196	live	datum_tgs_revision_information	0	0
 type	/datum/tgs_revision_information/test_merge	/datum/tgs_revision_information	code/__DEFINES/tgs.dm:240	live	datum_tgs_revision_information_test_merge	0	0
 type	/datum/tgs_version	/datum	code/__DEFINES/tgs.dm:205	inert	datum_tgs_version	0	0
@@ -50166,8 +50166,8 @@ type	/atom/movable/screen/alert/cold	/atom/movable/screen/alert	code/_onclick/hu
 type	/atom/movable/screen/alert/lowpressure	/atom/movable/screen/alert	code/_onclick/hud/screen_objects/alert.dm:304	live	atom_movable_screen_alert_lowpressure	0	0
 type	/atom/movable/screen/alert/highpressure	/atom/movable/screen/alert	code/_onclick/hud/screen_objects/alert.dm:309	live	atom_movable_screen_alert_highpressure	0	0
 type	/atom/movable/screen/alert/hypnosis	/atom/movable/screen/alert	code/_onclick/hud/screen_objects/alert.dm:314	live	atom_movable_screen_alert_hypnosis	0	0
-type	/atom/movable/screen/alert/mind_control	/atom/movable/screen/alert	code/_onclick/hud/screen_objects/alert.dm:321	inert	atom_movable_screen_alert_mind_control	0	0
-proc	/atom/movable/screen/alert/mind_control	Click	code/_onclick/hud/screen_objects/alert.dm:328		no	-	proc
+type	/atom/movable/screen/alert/mind_control	/atom/movable/screen/alert	code/_onclick/hud/screen_objects/alert.dm:321	live	atom_movable_screen_alert_mind_control	1	0
+proc	/atom/movable/screen/alert/mind_control	Click	code/_onclick/hud/screen_objects/alert.dm:328		yes	full	proc
 type	/atom/movable/screen/alert/embeddedobject	/atom/movable/screen/alert	code/_onclick/hud/screen_objects/alert.dm:335	live	atom_movable_screen_alert_embeddedobject	1	0
 proc	/atom/movable/screen/alert/embeddedobject	Click	code/_onclick/hud/screen_objects/alert.dm:342		yes	full	proc
 type	/atom/movable/screen/alert/negative	/atom/movable/screen/alert	code/_onclick/hud/screen_objects/alert.dm:351	base	atom_movable_screen_alert_negative	1	0
@@ -50376,8 +50376,8 @@ type	/atom/movable/screen/alert/nocore	/atom/movable/screen/alert	code/_onclick/
 type	/atom/movable/screen/alert/hacked	/atom/movable/screen/alert	code/_onclick/hud/screen_objects/alert.dm:863	live	atom_movable_screen_alert_hacked	0	0
 type	/atom/movable/screen/alert/locked	/atom/movable/screen/alert	code/_onclick/hud/screen_objects/alert.dm:868	live	atom_movable_screen_alert_locked	0	0
 type	/atom/movable/screen/alert/newlaw	/atom/movable/screen/alert	code/_onclick/hud/screen_objects/alert.dm:874	live	atom_movable_screen_alert_newlaw	0	0
-type	/atom/movable/screen/alert/hackingapc	/atom/movable/screen/alert	code/_onclick/hud/screen_objects/alert.dm:881	inert	atom_movable_screen_alert_hackingapc	0	0
-proc	/atom/movable/screen/alert/hackingapc	Click	code/_onclick/hud/screen_objects/alert.dm:890		no	-	proc
+type	/atom/movable/screen/alert/hackingapc	/atom/movable/screen/alert	code/_onclick/hud/screen_objects/alert.dm:881	live	atom_movable_screen_alert_hackingapc	1	0
+proc	/atom/movable/screen/alert/hackingapc	Click	code/_onclick/hud/screen_objects/alert.dm:890		yes	full	proc
 type	/atom/movable/screen/alert/low_mech_integrity	/atom/movable/screen/alert	code/_onclick/hud/screen_objects/alert.dm:903	live	atom_movable_screen_alert_low_mech_integrity	0	0
 type	/atom/movable/screen/alert/revival	/atom/movable/screen/alert	code/_onclick/hud/screen_objects/alert.dm:911	live	atom_movable_screen_alert_revival	1	0
 proc	/atom/movable/screen/alert/revival	Click	code/_onclick/hud/screen_objects/alert.dm:917		yes	full	proc
@@ -111058,11 +111058,11 @@ proc	/client	__avd_ban_panel	code/modules/admin/admin_verbs.dm:152		no	-	proc ro
 proc	/client	__avd_unban_panel	code/modules/admin/admin_verbs.dm:156		no	-	proc root
 proc	/client	__avd_game_panel	code/modules/admin/admin_verbs.dm:160		no	-	proc root
 proc	/client	__avd_poll_panel	code/modules/admin/admin_verbs.dm:164		no	-	proc root
-proc	/client	getStealthKey	code/modules/admin/admin_verbs.dm:169		no	-	proc root
-proc	/client	createStealthKey	code/modules/admin/admin_verbs.dm:198		no	-	proc root
+proc	/client	getStealthKey	code/modules/admin/admin_verbs.dm:169		yes	full	proc root
+proc	/client	createStealthKey	code/modules/admin/admin_verbs.dm:198		yes	full	proc root
 proc	/client	__avd_stealth	code/modules/admin/admin_verbs.dm:201		no	-	proc root
-proc	/client	enable_stealth_mode	code/modules/admin/admin_verbs.dm:209		no	-	proc root
-proc	/client	disable_stealth_mode	code/modules/admin/admin_verbs.dm:227		no	-	proc root
+proc	/client	enable_stealth_mode	code/modules/admin/admin_verbs.dm:209		yes	full	proc root
+proc	/client	disable_stealth_mode	code/modules/admin/admin_verbs.dm:227		yes	full	proc root
 proc	/client	__avd_drop_bomb	code/modules/admin/admin_verbs.dm:247		no	-	proc root
 proc	/client	__avd_drop_bomb_dynex	code/modules/admin/admin_verbs.dm:285		no	-	proc root
 proc	/client	__avd_get_dynex_range	code/modules/admin/admin_verbs.dm:295		no	-	proc root

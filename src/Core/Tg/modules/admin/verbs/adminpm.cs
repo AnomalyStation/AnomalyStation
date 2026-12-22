@@ -584,7 +584,8 @@ public static partial class GlobalProcs
             return null;
 
         object searching_ckey = whom;
-        // if(IS_FAKE_KEY(whom)) searching_ckey = findTrueKey(whom): the stealth keys (not translated: no stealth mode)
+        if (IS_FAKE_KEY(whom))
+            searching_ckey = findTrueKey(whom);
 
         if (Dm.eq(searching_ckey, client.EXTERNAL_PM_USER))
             return client.EXTERNAL_PM_USER;

@@ -195,9 +195,11 @@ public class LibraryArchiveTests
         LibraryBookRow rude = lib.Archive.Add("Rude Words", "Mallory", "...", "Adult", ckey: "mallory");
         lib.Archive.Add("Kind Words", "Alice", "Thanks.", "Fiction", ckey: "alice");
         lib.R.In(() => Dm.@new<datum_admins>(Dm.list(Dm.@new<datum_admin_rank>("!localhost!", RANK_SOURCE_LOCAL, R_EVERYTHING, R_DBRANKS, R_EVERYTHING)), lib.Bob.ckey, 1, 1));
-        var admin = lib.R.In(() => Dm.@new<obj_machinery_computer_libraryconsole_admin_only_do_not_map_in_you_fucker>(locate(5, 4, 1)));
         lib.R.Step(Second);
-        JsonElement payload = Open(lib, admin, out string window);
+        Take(lib.Bob);
+        lib.R.Command(() => Waiting.Detach(SSadmin_verbs.dynamic_invoke_verb(lib.Bob.client, typeof(datum_admin_verb_library_control))));
+        lib.R.Step(4);
+        JsonElement payload = LastFullUpdate(Take(lib.Bob), out string window);
         Assert.Equal("LibraryAdmin", InterfaceOf(payload));
 
         // the uploader's ckey narrows the admins' page

@@ -368,3 +368,14 @@ public partial class client : datum
         }
     }
 }
+
+// tg: code/modules/wiremod/core/duplicator.dm:223  ADMIN_VERB(load_circuit, R_VAREDIT, "Load Circuit", "Loads a circuit from a file or direct input.", ADMIN_CATEGORY_FUN)
+public partial class datum_admin_verb_load_circuit : datum_admin_verb
+{
+    // tg's alert offers a file too; here the circuit's JSON is pasted, the "Direct Input" choice.
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        object txt = await tgui_input_text(user, "Input JSON", "Input JSON", max_length: INFINITY, multiline: TRUE, encode: FALSE);
+        await user.load_circuit(txt as string);
+    }
+}

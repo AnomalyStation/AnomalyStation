@@ -424,7 +424,16 @@ public class AbductorTests
         var shock = Gland<obj_item_organ_heart_gland_mindshock>(r, bob);
         r.In(() => Waiting.NoSleep(shock.mind_control("do a dance", bob)));
         Assert.True(r.In(() => Dm.truthy(shock.active_mind_control) && Dm.length(shock.broadcasted_mobs) == 1));
-        Assert.NotNull(r.In(() => carol.alerts?[ALERT_MIND_CONTROL]));
+        var alert = r.In(() => carol.alerts?[ALERT_MIND_CONTROL] as atom_movable_screen_alert_mind_control);
+        Assert.NotNull(alert);
+        Feed feed = Listen(r);
+        r.In(() =>
+        {
+            World.Current.usr = carol;
+            Waiting.NoSleep(alert.Click());
+            World.Current.usr = null;
+        });
+        Assert.True(feed.Any("do a dance"), "a click on the alert reads the order again");
         r.In(() => shock.clear_mind_control());
         Assert.Null(r.In(() => carol.alerts?[ALERT_MIND_CONTROL]));
 

@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: add_admin_verbs, AGhost, Toggle Admin AI Interact, remove_admin_verbs, Atmos Control Panel, View Behavior Tree, OSay, the bomb verbs, Create Mob Worm and the Give and Remove verbs (mob action, spell, disease, AI controller). The file's other ADMIN_VERBs come in the campaign's
+// PARTIAL: add_admin_verbs, AGhost, Toggle Admin AI Interact, remove_admin_verbs, Atmos Control Panel, View Behavior Tree, OSay, the bomb verbs, Create Mob Worm and the Give and Remove verbs (mob action, spell, disease, AI controller), Stealth Mode, Invisimin, Library Management. The file's other ADMIN_VERBs come in the campaign's
 // slices (docs/ai/specs/admin.md). control_freak is BYOND's skin and macro lock (rules 13).
 
 public partial class client
@@ -969,5 +969,151 @@ public partial class datum_admin_verb_unprison : datum_admin_verb
         message_admins(Dm.text("[] has unprisoned []", key_name_admin(user), key_name_admin(prisoner)));
         log_admin(Dm.text("[] has unprisoned []", key_name(user), key_name(prisoner)));
         BLACKBOX_LOG_ADMIN_VERB("Unprison");
+    }
+}
+
+public static partial class GlobalProcs
+{
+    /// Takes a stealthed ckey as input, returns the true key it represents
+    // tg: code/modules/admin/admin_verbs.dm:173
+    public static object findTrueKey(object stealth_key = null)
+    {
+        if (!Dm.truthy(stealth_key))
+            return null;
+        foreach (object potentialKey in Dm.each(GLOB.stealthminID))
+            if (Dm.eq(GLOB.stealthminID[potentialKey], stealth_key))
+                return potentialKey;
+        return null;
+    }
+
+    /// Hands back a stealth ckey to use, guarenteed to be unique
+    // tg: code/modules/admin/admin_verbs.dm:182
+    public static string generateStealthCkey()
+    {
+        float guess = rand(0, 1000);
+        while (findTrueKey("@" + num2text(guess)) != null) // the number is taken: the next one
+            guess += 1;
+        return "@" + num2text(guess);
+    }
+}
+
+// Stealth Mode: the admin plays under a made-up key, and as a ghost is unseen even by other ghosts.
+public partial class client
+{
+    // tg: code/modules/admin/admin_verbs.dm:2  #define STEALTH_MODE_TRAIT "stealth_mode" (the file's own)
+    private const string STEALTH_MODE_TRAIT = "stealth_mode";
+
+    /// Returns this client's stealthed ckey
+    // tg: code/modules/admin/admin_verbs.dm:169
+    public virtual object getStealthKey() => GLOB.stealthminID[ckey];
+
+    // tg: code/modules/admin/admin_verbs.dm:198
+    public virtual void createStealthKey()
+    {
+        GLOB.stealthminID[Dm.str(ckey)] = generateStealthCkey();
+    }
+
+    // tg: code/modules/admin/admin_verbs.dm:209
+    public virtual async DmTask enable_stealth_mode()
+    {
+        string new_key = ckeyEx(await stripped_input(mob, "Enter your desired display name.", "Fake Key", Dm.str(key), 26));
+        if (!Dm.truthy(new_key))
+            return;
+        holder.fakekey = new_key;
+        createStealthKey();
+        if (isobserver(mob))
+        {
+            mob.SetInvisibility(INVISIBILITY_ABSTRACT, INVISIBILITY_SOURCE_STEALTHMODE, INVISIBILITY_PRIORITY_ADMIN);
+            mob.alpha = 0; //JUUUUST IN CASE
+            mob.name = " ";
+            mob.mouse_opacity = MOUSE_OPACITY_TRANSPARENT;
+        }
+
+        ADD_TRAIT(mob, TRAIT_ORBITING_FORBIDDEN, STEALTH_MODE_TRAIT);
+        QDEL_NULL(ref mob.dm_atom_cold.orbiters);
+
+        log_admin(Dm.text("[] has turned stealth mode ON", key_name(this)));
+        message_admins(Dm.text("[] has turned stealth mode ON", key_name_admin(this)));
+    }
+
+    // tg: code/modules/admin/admin_verbs.dm:227
+    public virtual void disable_stealth_mode()
+    {
+        holder.fakekey = null;
+        if (isobserver(mob))
+        {
+            mob.RemoveInvisibility(INVISIBILITY_SOURCE_STEALTHMODE);
+            if (!HAS_TRAIT_FROM(mob, TRAIT_INVISIMIN, ADMIN_TRAIT)) // Don't reset our alpha if we're also invisimin'd
+                mob.alpha = Dm.num(Dm.initial(mob, (atom p) => p.alpha));
+            if (mob.mind != null)
+                mob.name = Dm.str(Dm.truthy(mob.mind.ghostname) ? mob.mind.ghostname : mob.mind.name);
+            else
+                mob.name = Dm.str(mob.real_name);
+            mob.mouse_opacity = Dm.num(Dm.initial(mob, (atom p) => p.mouse_opacity));
+        }
+
+        REMOVE_TRAIT(mob, TRAIT_ORBITING_FORBIDDEN, STEALTH_MODE_TRAIT);
+
+        log_admin(Dm.text("[] has turned stealth mode OFF", key_name(this)));
+        message_admins(Dm.text("[] has turned stealth mode OFF", key_name_admin(this)));
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:201  ADMIN_VERB(stealth, R_STEALTH, "Stealth Mode", "Toggle stealth.", ADMIN_CATEGORY_MAIN)
+public partial class datum_admin_verb_stealth : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        if (Dm.truthy(user.holder.fakekey))
+            user.disable_stealth_mode();
+        else
+            await user.enable_stealth_mode();
+
+        BLACKBOX_LOG_ADMIN_VERB("Stealth Mode");
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:62  ADMIN_VERB(invisimin, R_ADMIN, "Invisimin", "Toggles ghost-like invisibility.", ADMIN_CATEGORY_GAME)
+public partial class datum_admin_verb_invisimin : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        bool off = HAS_TRAIT(user.mob, TRAIT_INVISIMIN);
+        if (user.mob is mob_living living)
+            DevCommands.Invisimin(living); // DEVIATION(DV576): a living admin is see-through and visible to ghosts
+        else
+        {
+            DmList traits = Dm.list(TRAIT_INVISIMIN, TRAIT_ORBITING_FORBIDDEN, TRAIT_MOVE_PHASING, TRAIT_PIERCEIMMUNE, TRAIT_INVISIBLE_TO_CAMERA);
+            if (off)
+            {
+                user.mob.remove_traits(traits, ADMIN_TRAIT);
+                user.mob.add_to_all_human_data_huds();
+                user.mob.RemoveInvisibility(INVISIBILITY_SOURCE_INVISIMIN);
+                if (isobserver(user.mob) && !Dm.truthy(user.holder.fakekey)) // Set the alpha back if we're not still stealth mode
+                    user.mob.alpha = Dm.num(Dm.initial(user.mob, (atom p) => p.alpha));
+            }
+            else
+            {
+                user.mob.add_traits(traits, ADMIN_TRAIT);
+                user.mob.remove_from_all_data_huds();
+                user.mob.SetInvisibility(INVISIBILITY_ADMIN, INVISIBILITY_SOURCE_INVISIMIN, INVISIBILITY_PRIORITY_ADMIN);
+                if (isobserver(user.mob))
+                    user.mob.alpha = 0;
+                QDEL_NULL(ref user.mob.dm_atom_cold.orbiters);
+            }
+        }
+        to_chat(user, span_adminnotice(span_bold(off ? "Invisimin off. Invisibility reset." : "Invisimin on. You are now invisible to players and ghosts.")));
+        await DmTask.CompletedTask;
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:694  ADMIN_VERB(library_control, R_BAN, "Library Management", "List and manage the Library.", ADMIN_CATEGORY_MAIN)
+public partial class datum_admin_verb_library_control : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        user.holder.library_manager ??= await Dm.new_async<obj_machinery_computer_libraryconsole_admin_only_do_not_map_in_you_fucker>(null);
+        await user.holder.library_manager.ui_interact(user.mob);
+        BLACKBOX_LOG_ADMIN_VERB("Library Management");
     }
 }

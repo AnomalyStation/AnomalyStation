@@ -412,9 +412,9 @@ public partial class datum_admin_verb_admin_ghost
     }
 }
 
-// tg: code/modules/admin/admin_verbs.dm:62
-[DmPath("/datum/admin_verb/invisimin"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_invisimin : datum_admin_verb
+// tg: code/modules/admin/admin_verbs.dm:62 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/invisimin")]
+public partial class datum_admin_verb_invisimin
 {
     // tg: code/modules/admin/admin_verbs.dm:62
     public datum_admin_verb_invisimin()
@@ -607,9 +607,9 @@ public partial class datum_admin_verb_poll_panel
     }
 }
 
-// tg: code/modules/admin/admin_verbs.dm:201
-[DmPath("/datum/admin_verb/stealth"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_stealth : datum_admin_verb
+// tg: code/modules/admin/admin_verbs.dm:201 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/stealth")]
+public partial class datum_admin_verb_stealth
 {
     // tg: code/modules/admin/admin_verbs.dm:201
     public datum_admin_verb_stealth()
@@ -1027,9 +1027,9 @@ public partial class datum_admin_verb_load_lazy_template
     }
 }
 
-// tg: code/modules/admin/admin_verbs.dm:694
-[DmPath("/datum/admin_verb/library_control"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_library_control : datum_admin_verb
+// tg: code/modules/admin/admin_verbs.dm:694 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/library_control")]
+public partial class datum_admin_verb_library_control
 {
     // tg: code/modules/admin/admin_verbs.dm:694
     public datum_admin_verb_library_control()
@@ -4452,9 +4452,9 @@ public partial class datum_admin_verb_generate_wikichem_list : datum_admin_verb
     }
 }
 
-// tg: code/modules/reta/reta_debug.dm:6
-[DmPath("/datum/admin_verb/reta_manual_trigger"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_reta_manual_trigger : datum_admin_verb
+// tg: code/modules/reta/reta_debug.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/reta_manual_trigger")]
+public partial class datum_admin_verb_reta_manual_trigger
 {
     // tg: code/modules/reta/reta_debug.dm:6
     public datum_admin_verb_reta_manual_trigger()
@@ -4497,9 +4497,9 @@ public partial class datum_admin_verb_view_all_circuits
     }
 }
 
-// tg: code/modules/wiremod/core/duplicator.dm:223
-[DmPath("/datum/admin_verb/load_circuit"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_load_circuit : datum_admin_verb
+// tg: code/modules/wiremod/core/duplicator.dm:223 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/load_circuit")]
+public partial class datum_admin_verb_load_circuit
 {
     // tg: code/modules/wiremod/core/duplicator.dm:223
     public datum_admin_verb_load_circuit()

@@ -1442,3 +1442,34 @@ public sealed partial class TgState
     // tg: code/_onclick/hud/screen_objects/alert.dm:650  var/static/image/narnar
     internal object atom_movable_screen_alert_bloodsense__narnar;
 }
+
+// tg: code/_onclick/hud/screen_objects/alert.dm:320
+public partial class atom_movable_screen_alert_mind_control : atom_movable_screen_alert
+{
+    // tg: code/_onclick/hud/screen_objects/alert.dm:328
+    public override async DmTask<object> Click(object location = null, object control = null, object @params = null)
+    {
+        object dot = await base.Click(location, control, @params);
+        if (!Dm.truthy(dot))
+            return dot;
+        to_chat(owner, span_mind_control(Dm.text("[]", command)));
+        return dot;
+    }
+}
+
+// tg: code/_onclick/hud/screen_objects/alert.dm:880
+public partial class atom_movable_screen_alert_hackingapc : atom_movable_screen_alert
+{
+    // tg: code/_onclick/hud/screen_objects/alert.dm:890
+    public override async DmTask<object> Click(object location = null, object control = null, object @params = null)
+    {
+        object dot = await base.Click(location, control, @params);
+        if (!Dm.truthy(dot))
+            return dot;
+        var ai_owner = owner as mob_living_silicon_ai;
+        turf target_turf = get_turf(target);
+        if (target_turf != null)
+            ai_owner.eyeobj.setLoc(target_turf);
+        return dot;
+    }
+}
