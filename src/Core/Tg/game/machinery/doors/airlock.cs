@@ -3001,3 +3001,34 @@ public partial class obj_machinery_door_airlock
         return null;
     }
 }
+
+// SKIPS ICON ANIMATIONS: tg's doors for tests, without sleeps or animations
+// tg: code/game/machinery/doors/airlock.dm:2617
+public partial class obj_machinery_door_airlock_instant : obj_machinery_door_airlock
+{
+    // tg: code/game/machinery/doors/airlock.dm:2622
+    public override async DmTask<object> open(float? forced = null, mob_living opener = null)
+    {
+        forced ??= DEFAULT_DOOR_CHECKS;
+        if (Dm.truthy(_listen_lookup?[COMSIG_AIRLOCK_OPEN])) // SEND_SIGNAL (__DEFINES/dcs/helpers.dm:7)
+            _SendSignal(COMSIG_AIRLOCK_OPEN, Dm.list(this, forced));
+        if (opener != null && Dm.truthy(opener._listen_lookup?[COMSIG_MOB_OPENED_AIRLOCK]))
+            opener._SendSignal(COMSIG_MOB_OPENED_AIRLOCK, Dm.list(opener, forced));
+        operating = TRUE;
+        set_density(FALSE);
+        await set_airlock_state(AIRLOCK_OPEN, animated: FALSE);
+        return TRUE;
+    }
+
+    // tg: code/game/machinery/doors/airlock.dm:2631
+    public override async DmTask<object> close(float? forced = null, params object[] __extra)
+    {
+        forced ??= DEFAULT_DOOR_CHECKS;
+        if (Dm.truthy(_listen_lookup?[COMSIG_AIRLOCK_CLOSE]))
+            _SendSignal(COMSIG_AIRLOCK_CLOSE, Dm.list(this, forced));
+        operating = TRUE;
+        set_density(TRUE);
+        await set_airlock_state(AIRLOCK_CLOSED, animated: FALSE);
+        return TRUE;
+    }
+}

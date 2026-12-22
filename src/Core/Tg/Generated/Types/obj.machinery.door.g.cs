@@ -1323,12 +1323,12 @@ public partial class obj_machinery_door_airlock_multi_tile_public : obj_machiner
 [DmPath("/obj/machinery/door/airlock/multi_tile/public/glass"), DmGeneratedOnly]
 public partial class obj_machinery_door_airlock_multi_tile_public_glass : obj_machinery_door_airlock_multi_tile_public { }
 
-// tg: code/game/machinery/doors/airlock.dm:2622
-[DmPath("/obj/machinery/door/airlock/instant"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_door_airlock_instant : obj_machinery_door_airlock { }
+// tg: code/game/machinery/doors/airlock.dm:2622 (the var block of a hand-written class)
+[DmPath("/obj/machinery/door/airlock/instant")]
+public partial class obj_machinery_door_airlock_instant { }
 
 // tg: code/game/machinery/doors/airlock.dm:2639
-[DmPath("/obj/machinery/door/airlock/instant/glass"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/door/airlock/instant/glass"), DmGeneratedOnly]
 public partial class obj_machinery_door_airlock_instant_glass : obj_machinery_door_airlock_instant
 {
     // tg: code/game/machinery/doors/airlock.dm:2639
@@ -2787,9 +2787,9 @@ public partial class obj_machinery_door_window_right_directional_west : obj_mach
     }
 }
 
-// tg: code/game/machinery/doors/windowdoor.dm:559
-[DmPath("/obj/machinery/door/window/instant"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_door_window_instant : obj_machinery_door_window { }
+// tg: code/game/machinery/doors/windowdoor.dm:559 (the var block of a hand-written class)
+[DmPath("/obj/machinery/door/window/instant")]
+public partial class obj_machinery_door_window_instant { }
 
 // tg: code/modules/mining/equipment/survival_pod.dm:175
 [DmPath("/obj/machinery/door/window/survival_pod"), DmGeneratedOnly]
@@ -3224,9 +3224,9 @@ public partial class obj_machinery_door_puzzle_keycard_syndicate_custodial : obj
     }
 }
 
-// tg: code/modules/mapfluff/ruins/icemoonruin_code/library.dm:2
-[DmPath("/obj/machinery/door/puzzle/keycard/library"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_door_puzzle_keycard_library : obj_machinery_door_puzzle_keycard
+// tg: code/modules/mapfluff/ruins/icemoonruin_code/library.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/machinery/door/puzzle/keycard/library")]
+public partial class obj_machinery_door_puzzle_keycard_library
 {
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/library.dm:2
     public obj_machinery_door_puzzle_keycard_library()

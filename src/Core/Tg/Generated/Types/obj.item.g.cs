@@ -20327,9 +20327,9 @@ public partial class obj_item_tape_dyed : obj_item_tape
     }
 }
 
-// tg: code/modules/mapfluff/ruins/icemoonruin_code/commsagent.dm:2
-[DmPath("/obj/item/tape/frozen"), DmGeneratedOnly, DmInert]
-public partial class obj_item_tape_frozen : obj_item_tape
+// tg: code/modules/mapfluff/ruins/icemoonruin_code/commsagent.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/tape/frozen")]
+public partial class obj_item_tape_frozen
 {
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/commsagent.dm:2
     public obj_item_tape_frozen()
@@ -22102,9 +22102,9 @@ public partial class obj_item_analyzer_ranged
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:574
-[DmPath("/obj/item/analyzer/hilbertsanalyzer"), DmGeneratedOnly, DmInert]
-public partial class obj_item_analyzer_hilbertsanalyzer : obj_item_analyzer
+// tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:574 (the var block of a hand-written class)
+[DmPath("/obj/item/analyzer/hilbertsanalyzer")]
+public partial class obj_item_analyzer_hilbertsanalyzer
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:574
     public obj_item_analyzer_hilbertsanalyzer()

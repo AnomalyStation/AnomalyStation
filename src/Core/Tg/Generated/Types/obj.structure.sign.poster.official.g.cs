@@ -3051,9 +3051,9 @@ public partial class obj_structure_sign_poster_official_corporate_perks_vacation
     }
 }
 
-// tg: code/game/objects/effects/posters/official.dm:343
-[DmPath("/obj/structure/sign/poster/official/jim_nortons"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_sign_poster_official_jim_nortons : obj_structure_sign_poster_official
+// tg: code/game/objects/effects/posters/official.dm:343 (the var block of a hand-written class)
+[DmPath("/obj/structure/sign/poster/official/jim_nortons")]
+public partial class obj_structure_sign_poster_official_jim_nortons
 {
     // tg: code/game/objects/effects/posters/official.dm:343
     public obj_structure_sign_poster_official_jim_nortons()
@@ -3065,7 +3065,7 @@ public partial class obj_structure_sign_poster_official_jim_nortons : obj_struct
 }
 
 // tg: code/game/objects/effects/posters/official.dm:355
-[DmPath("/obj/structure/sign/poster/official/jim_nortons/directional"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/official/jim_nortons/directional"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_official_jim_nortons_directional : obj_structure_sign_poster_official_jim_nortons
 {
     // tg: code/game/objects/effects/posters/official.dm:355
@@ -3076,7 +3076,7 @@ public partial class obj_structure_sign_poster_official_jim_nortons_directional 
 }
 
 // tg: code/game/objects/effects/posters/official.dm:355
-[DmPath("/obj/structure/sign/poster/official/jim_nortons/directional/north"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/official/jim_nortons/directional/north"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_official_jim_nortons_directional_north : obj_structure_sign_poster_official_jim_nortons_directional
 {
     // tg: code/game/objects/effects/posters/official.dm:355
@@ -3088,7 +3088,7 @@ public partial class obj_structure_sign_poster_official_jim_nortons_directional_
 }
 
 // tg: code/game/objects/effects/posters/official.dm:355
-[DmPath("/obj/structure/sign/poster/official/jim_nortons/directional/south"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/official/jim_nortons/directional/south"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_official_jim_nortons_directional_south : obj_structure_sign_poster_official_jim_nortons_directional
 {
     // tg: code/game/objects/effects/posters/official.dm:355
@@ -3100,7 +3100,7 @@ public partial class obj_structure_sign_poster_official_jim_nortons_directional_
 }
 
 // tg: code/game/objects/effects/posters/official.dm:355
-[DmPath("/obj/structure/sign/poster/official/jim_nortons/directional/east"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/official/jim_nortons/directional/east"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_official_jim_nortons_directional_east : obj_structure_sign_poster_official_jim_nortons_directional
 {
     // tg: code/game/objects/effects/posters/official.dm:355
@@ -3112,7 +3112,7 @@ public partial class obj_structure_sign_poster_official_jim_nortons_directional_
 }
 
 // tg: code/game/objects/effects/posters/official.dm:355
-[DmPath("/obj/structure/sign/poster/official/jim_nortons/directional/west"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/official/jim_nortons/directional/west"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_official_jim_nortons_directional_west : obj_structure_sign_poster_official_jim_nortons_directional
 {
     // tg: code/game/objects/effects/posters/official.dm:355

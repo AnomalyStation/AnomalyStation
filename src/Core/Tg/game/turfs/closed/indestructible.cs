@@ -30,6 +30,12 @@ public partial class turf_closed_indestructible : turf_closed
         baseturfs = typeof(turf_open_indestructible_plating);
     }
 
+    // tg: code/game/turfs/closed/indestructible.dm:11
+    public override async DmTask<object> TerraformTurf(object path = null, object new_baseturf = null, object flags = null, params object[] __extra)
+    {
+        return null;
+    }
+
     // tg: code/game/turfs/closed/indestructible.dm:14
     [DmParams("acidpwr", "acid_volume", "acid_id")]
     public override async DmTask<object> acid_act(object acidpwr = null, object acid_volume = null, params object[] __extra)
@@ -218,12 +224,47 @@ public partial class turf_closed_indestructible_fakeglass : turf_closed_indestru
     }
 }
 
-// tg: code/game/turfs/closed/indestructible.dm:11
-public partial class turf_closed_indestructible : turf_closed
+// tg: code/game/turfs/closed/indestructible.dm:30
+public partial class turf_closed_indestructible_weeb : turf_closed_indestructible
 {
-    // tg: code/game/turfs/closed/indestructible.dm:11
-    public override async DmTask<object> TerraformTurf(object path = null, object new_baseturf = null, object flags = null, params object[] __extra)
+    // tg: code/game/turfs/closed/indestructible.dm:40
+    public override object Initialize(object mapload = null, params object[] __extra)
     {
-        return null;
+        object dot = base.Initialize(mapload, __extra);
+        update_appearance();
+        return dot;
+    }
+
+    // tg: code/game/turfs/closed/indestructible.dm:44
+    public override async DmTask<object> update_overlays(params object[] __extra)
+    {
+        DmList dot = await base.update_overlays(__extra) as DmList ?? Dm.list();
+        // tg: :38  var/static/mutable_appearance/indestructible_paper (the appearance cache makes one of it)
+        Dm.append(ref dot, mutable_appearance(Dm.resource("icons/obj/smooth_structures/structure_variations.dmi"), "paper-whole", layer: CLOSED_TURF_LAYER - 0.1f));
+        return dot;
+    }
+}
+
+// tg: code/game/turfs/closed/indestructible.dm:379
+public partial class turf_closed_indestructible_resin_membrane : turf_closed_indestructible_resin
+{
+    // tg: code/game/turfs/closed/indestructible.dm:387
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Dm.append(underlays, mutable_appearance(Dm.resource("icons/turf/floors.dmi"), "engine", layer: layer - 0.01f, offset_spokesman: this)); // add the reinforced floor underneath
+        return dot;
+    }
+}
+
+// tg: code/game/turfs/closed/indestructible.dm:392
+public partial class turf_closed_indestructible_grille : turf_closed_indestructible
+{
+    // tg: code/game/turfs/closed/indestructible.dm:397
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Dm.append(underlays, mutable_appearance(Dm.resource("icons/turf/floors.dmi"), "plating", layer: layer - 0.01f, offset_spokesman: this));
+        return dot;
     }
 }

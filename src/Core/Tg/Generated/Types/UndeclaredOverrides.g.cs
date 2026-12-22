@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 11 rows over 8 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 8 rows over 6 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -33,9 +33,6 @@ internal static partial class UndeclaredOverrides
         (typeof(atom_movable_lighting_object), "wash"), // /atom/movable/lighting_object (tg: code/modules/lighting/lighting_object.dm:138)
         (typeof(atom_movable_render_step), "ex_act"), // /atom/movable/render_step (tg: code/modules/visuals/render_steps.dm:26)
         (typeof(obj_item_loot_table_maker), "attack_self"), // /obj/item/loot_table_maker (tg: code/game/objects/effects/spawners/random/_random.dm:166)
-        (typeof(obj_item_analyzer_hilbertsanalyzer), "interact_with_atom"), // /obj/item/analyzer/hilbertsanalyzer (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:579)
-        (typeof(obj_effect_bump_teleporter), "singularity_act"), // /obj/effect/bump_teleporter (tg: code/game/objects/effects/bump_teleporter.dm:26)
-        (typeof(obj_effect_bump_teleporter), "singularity_pull"), // /obj/effect/bump_teleporter (tg: code/game/objects/effects/bump_teleporter.dm:29)
         (typeof(obj_effect_beam), "singularity_act"), // /obj/effect/beam (tg: code/game/objects/effects/misc.dm:15)
         (typeof(obj_effect_beam), "singularity_pull"), // /obj/effect/beam (tg: code/game/objects/effects/misc.dm:18)
     };

@@ -5922,9 +5922,9 @@ public partial class obj_structure_headpike_military : obj_structure_headpike
     }
 }
 
-// tg: code/game/objects/structures/hivebot.dm:2
-[DmPath("/obj/structure/hivebot_beacon"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_hivebot_beacon : obj_structure
+// tg: code/game/objects/structures/hivebot.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/structure/hivebot_beacon")]
+public partial class obj_structure_hivebot_beacon
 {
     public string bot_type = "norm"; // tg: code/game/objects/structures/hivebot.dm:8
     public float bot_amt = 10; // tg: code/game/objects/structures/hivebot.dm:9

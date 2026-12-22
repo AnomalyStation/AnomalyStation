@@ -2211,9 +2211,9 @@ public partial class obj_effect_temp_visual_despawn_effect
     }
 }
 
-// tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:748
-[DmPath("/obj/effect/temp_visual/mech_sparks"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_mech_sparks : obj_effect_temp_visual
+// tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:748 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/mech_sparks")]
+public partial class obj_effect_temp_visual_mech_sparks
 {
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:748
     public obj_effect_temp_visual_mech_sparks()

@@ -689,3 +689,46 @@ public partial class obj_machinery_door_window : obj_machinery_door
         return null;
     }
 }
+
+// Subtype used in tg's unit tests to ensure instant windoor open/close
+// tg: code/game/machinery/doors/windowdoor.dm:557
+public partial class obj_machinery_door_window_instant : obj_machinery_door_window
+{
+    // tg: code/game/machinery/doors/windowdoor.dm:559
+    public override async DmTask<object> open(float? forced = null, mob_living opener = null)
+    {
+        forced ??= DEFAULT_DOOR_CHECKS;
+        if (!Dm.truthy(density) || Dm.truthy(operating) || !Dm.truthy(try_to_force_door_open(forced)))
+            return FALSE;
+
+        operating = TRUE;
+
+        set_density(FALSE);
+        await set_opacity(FALSE);
+        air_update_turf(TRUE, FALSE);
+
+        operating = FALSE;
+        update_appearance();
+
+        return TRUE;
+    }
+
+    // tg: code/game/machinery/doors/windowdoor.dm:574
+    public override async DmTask<object> close(float? forced = null, params object[] __extra)
+    {
+        forced ??= DEFAULT_DOOR_CHECKS;
+        if (Dm.truthy(density) || Dm.truthy(operating) || !Dm.truthy(try_to_force_door_shut(forced)))
+            return FALSE;
+
+        operating = TRUE;
+
+        set_density(TRUE);
+        await set_opacity(TRUE);
+        air_update_turf(TRUE, TRUE);
+
+        operating = FALSE;
+        update_appearance();
+
+        return TRUE;
+    }
+}

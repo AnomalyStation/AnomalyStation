@@ -269,3 +269,21 @@ public partial class datum_id_trim_job_security_officer : datum_id_trim_job
         return dot;
     }
 }
+
+// tg: code/datums/id_trim/jobs.dm:1346
+public partial class datum_id_trim_job_warden : datum_id_trim_job
+{
+    // tg: code/datums/id_trim/jobs.dm:1376
+    public override object refresh_trim_access()
+    {
+        object dot = base.refresh_trim_access();
+
+        if (!Dm.truthy(dot))
+            return dot;
+
+        // Config check for if sec has maint access.
+        if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_security_has_maint_access))))
+            Dm.combine(ref access, Dm.list(ACCESS_MAINT_TUNNELS));
+        return dot;
+    }
+}

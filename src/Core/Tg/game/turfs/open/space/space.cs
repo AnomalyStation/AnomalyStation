@@ -214,6 +214,19 @@ public partial class turf_open_space : turf_open
         return;
     }
 
+    // tg: code/game/turfs/open/space/space.dm:307
+    public override async DmTask replace_floor(Type new_floor_path = null, object flags = null)
+    {
+        if (!Dm.truthy(Dm.initial(new_floor_path, (turf_open p) => p.overfloor_placed)))
+        {
+            await ChangeTurf(new_floor_path, flags: flags);
+            return;
+        }
+        // Create plating under tiled floor we try to create directly onto space
+        var plating = (turf)turf.dm_identity(await place_on_top(typeof(turf_open_floor_plating), flags: flags) as turf ?? this);
+        await plating.place_on_top(new_floor_path, flags: flags);
+    }
+
     // tg: code/game/turfs/open/space/space.dm:93
     public override void AfterChange(object flags = null, object oldType = null)
     {
@@ -435,10 +448,78 @@ public partial class turf_open_space : turf_open
 }
 
 // tg: code/game/turfs/open/space/space.dm:224-280  /turf/open/space/openspace: open space with space's air, the levels' passage (DV436: the
-// multi-z debug map's space levels are made of it); not here: its Initialize (the planes and the mapping log), LateInitialize (transparency is
-// the client's, TurfStyle), Destroy and the starlight procs over its turf below (:282-305, lighting, D24)
+// multi-z debug map's space levels are made of it)
 public partial class turf_open_space_openspace : turf_open_space
 {
+    // tg: code/game/turfs/open/space/space.dm:229
+    public override object Initialize(object mapload = null, params object[] __extra) // handle plane and layer here so that they don't cover other obs/turfs in Dream Maker
+    {
+        base.Initialize(mapload, __extra);
+        // tg: :231-232, PERFORM_ALL_TESTS(maptest_log_mapping) is FALSE in production (rules 1.7)
+        icon_state = "pure_white";
+        // We make the assumption that the space plane will never be blacklisted, as an optimization
+        if (Dm.truthy(SSmapping.max_plane_offset))
+            plane = TRANSPARENT_FLOOR_PLANE - (PLANE_RANGE * Dm.num(SSmapping.z_level_to_plane_offset[z]));
+        return INITIALIZE_HINT_LATELOAD;
+    }
+
+    // tg: code/game/turfs/open/space/space.dm:239
+    public override void LateInitialize(params object[] __extra)
+    {
+        ADD_TURF_TRANSPARENCY(this, INNATE_TRAIT);
+    }
+
+    // tg: code/game/turfs/open/space/space.dm:242
+    [DmParams()]
+    public override object Destroy(float? force = null)
+    {
+        // Signals persist through destroy, GO HOME
+        turf below = GET_TURF_BELOW(this) as turf;
+        if (below != null)
+            UnregisterSignal(below, COMSIG_TURF_CHANGE);
+        return base.Destroy(force);
+    }
+
+    // tg: code/game/turfs/open/space/space.dm:281
+    public override async DmTask enable_starlight()
+    {
+        turf below = GET_TURF_BELOW(this) as turf;
+        // Override = TRUE beacuse we could have our starlight updated many times without a failure, which'd trigger this
+        RegisterSignal(below, COMSIG_TURF_CHANGE, nameof(on_below_change), @override: TRUE);
+        if (!isspaceturf(below) || Dm.truthy(light_on))
+            return;
+        await set_light(l_on: TRUE, l_range: GLOB.starlight_range, l_power: GLOB.starlight_power, l_color: GLOB.starlight_color);
+        Dm.append(ref GLOB.starlight, this);
+    }
+
+    // tg: code/game/turfs/open/space/space.dm:290
+    public override async DmTask<object> update_starlight()
+    {
+        object dot = await base.update_starlight();
+        if (Dm.truthy(dot))
+            return dot;
+        // If we're here, the starlight is not to be
+        turf below = GET_TURF_BELOW(this) as turf;
+        UnregisterSignal(below, COMSIG_TURF_CHANGE);
+        return dot;
+    }
+
+    // tg: code/game/turfs/open/space/space.dm:298
+    [SignalHandler]
+    public virtual void on_below_change(turf source = null, object path = null, DmList new_baseturfs = null, object flags = null, DmList post_change_callbacks = null)
+    {
+        if (isspaceturf(source) && !ispath(path, typeof(turf_open_space)))
+        {
+            Dm.append(ref GLOB.starlight, this);
+            Waiting.NoSleep(set_light(l_on: TRUE, l_range: GLOB.starlight_range, l_power: GLOB.starlight_power, l_color: GLOB.starlight_color));
+        }
+        else if (!isspaceturf(source) && ispath(path, typeof(turf_open_space)))
+        {
+            Dm.remove(ref GLOB.starlight, this);
+            Waiting.NoSleep(set_light(l_on: FALSE));
+        }
+    }
+
     // tg: code/game/turfs/open/space/space.dm:249
     [DmParams()]
     public override object zAirIn(object direction = null, turf source = null)
@@ -499,22 +580,5 @@ public partial class turf_open_space_openspace : turf_open_space
             return TRUE;
         }
         return FALSE;
-    }
-}
-
-// tg: code/game/turfs/open/space/space.dm:307
-public partial class turf_open_space : turf_open
-{
-    // tg: code/game/turfs/open/space/space.dm:307
-    public override async DmTask replace_floor(Type new_floor_path = null, object flags = null)
-    {
-        if (!Dm.truthy(Dm.initial(new_floor_path, (turf_open p) => p.overfloor_placed)))
-        {
-            await ChangeTurf(new_floor_path, flags: flags);
-            return;
-        }
-        // Create plating under tiled floor we try to create directly onto space
-        var plating = (turf)turf.dm_identity(await place_on_top(typeof(turf_open_floor_plating), flags: flags) as turf ?? this);
-        await plating.place_on_top(new_floor_path, flags: flags);
     }
 }

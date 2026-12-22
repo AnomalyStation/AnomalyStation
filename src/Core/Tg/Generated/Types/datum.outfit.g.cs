@@ -8432,9 +8432,9 @@ public partial class datum_outfit_survey_laborer : datum_outfit
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:636
-[DmPath("/datum/outfit/doctorhilbert"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_doctorhilbert : datum_outfit
+// tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:636 (the var block of a hand-written class)
+[DmPath("/datum/outfit/doctorhilbert")]
+public partial class datum_outfit_doctorhilbert
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:636
     public datum_outfit_doctorhilbert()

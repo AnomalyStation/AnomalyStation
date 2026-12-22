@@ -1187,6 +1187,7 @@
 /datum/keybinding/living/toggle_move_intent_alternative	full_name	override	code/datums/keybinding/living.dm:157	{"K":"str","N":0,"S":"press to cycle move intent"}
 /datum/keybinding/living/toggle_move_intent_alternative	description	override	code/datums/keybinding/living.dm:158	{"K":"str","N":0,"S":"Pressing this cycle to the opposite move intent, does not cycle back"}
 /datum/keybinding/living/toggle_move_intent_alternative	keybind_signal	override	code/datums/keybinding/living.dm:159	{"K":"str","N":0,"S":"keybinding_mob_togglemoveintentalt_down"}
+/datum/map_generator/ca	start	decl	code/modules/procedural_mapping/mapGenerators/cellular.dm:16	{"K":"null","N":0}
 /datum/material	id	decl	code/datums/materials/_material.dm:15	{"K":"null","N":0}
 /datum/material	abstract_type	override	code/datums/materials/_material.dm:9	{"K":"type","N":0,"S":"/datum/material"}
 /datum/memory/good_food	food	decl	code/datums/memory/general_memories.dm:269	{"K":"null","N":0}
@@ -4814,6 +4815,15 @@
 /obj/machinery/spaceship_navigation_beacon	icon_state	override	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:5	{"K":"str","N":0,"S":"beacon_active"}
 /obj/machinery/spaceship_navigation_beacon	base_icon_state	override	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:6	{"K":"str","N":0,"S":"beacon"}
 /obj/machinery/spaceship_navigation_beacon	density	override	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:7	{"K":"num","N":1}
+/obj/effect/bump_teleporter	id	decl	code/game/objects/effects/bump_teleporter.dm:12	{"K":"null","N":0}
+/obj/effect/bump_teleporter	name	override	code/game/objects/effects/bump_teleporter.dm:3	{"K":"str","N":0,"S":"bump teleporter (forceMove)"}
+/obj/effect/bump_teleporter	desc	override	code/game/objects/effects/bump_teleporter.dm:4	{"K":"str","N":0,"S":"Use me when you want to move every single mob without any exceptions."}
+/obj/effect/bump_teleporter	icon	override	code/game/objects/effects/bump_teleporter.dm:5	{"K":"res","N":0,"S":"icons/hud/screen_gen.dmi"}
+/obj/effect/bump_teleporter	icon_state	override	code/game/objects/effects/bump_teleporter.dm:6	{"K":"str","N":0,"S":"x2"}
+/obj/effect/bump_teleporter	invisibility	override	code/game/objects/effects/bump_teleporter.dm:7	{"K":"num","N":101}
+/obj/effect/bump_teleporter	anchored	override	code/game/objects/effects/bump_teleporter.dm:8	{"K":"num","N":1}
+/obj/effect/bump_teleporter	density	override	code/game/objects/effects/bump_teleporter.dm:9	{"K":"num","N":1}
+/obj/effect/bump_teleporter	opacity	override	code/game/objects/effects/bump_teleporter.dm:10	{"K":"num","N":0}
 /obj/effect/anomaly/dimensional	theme	decl	code/game/objects/effects/anomalies/anomalies_dimensional.dm:13	{"K":"null","N":0}
 /obj/effect/anomaly/dimensional	name	override	code/game/objects/effects/anomalies/anomalies_dimensional.dm:3	{"K":"str","N":0,"S":"dimensional anomaly"}
 /obj/effect/anomaly/dimensional	icon_state	override	code/game/objects/effects/anomalies/anomalies_dimensional.dm:4	{"K":"str","N":0,"S":"dimensional"}
@@ -4889,6 +4899,9 @@
 /obj/effect/sliding_puzzle/prison	prisoner	decl	code/modules/mapfluff/ruins/lavalandruin_code/puzzle.dm:277	{"K":"null","N":0}
 /obj/effect/sliding_puzzle/prison	auto_setup	override	code/modules/mapfluff/ruins/lavalandruin_code/puzzle.dm:276	{"K":"num","N":0}
 /obj/effect/sliding_puzzle/prison	element_type	override	code/modules/mapfluff/ruins/lavalandruin_code/puzzle.dm:278	{"K":"type","N":0,"S":"/obj/structure/puzzle_element/prison"}
+/obj/effect/mapping_helpers/circuit_spawner	circuit_shell	decl	code/modules/mapping/mapping_helpers.dm:1221	{"K":"null","N":0}
+/obj/effect/mapping_helpers/circuit_spawner	name	override	code/modules/mapping/mapping_helpers.dm:1218	{"K":"str","N":0,"S":"circuit spawner"}
+/obj/effect/mapping_helpers/circuit_spawner	icon_state	override	code/modules/mapping/mapping_helpers.dm:1219	{"K":"str","N":0,"S":"circuit"}
 /obj/structure/closet/crate/critter	tank	decl	code/game/objects/structures/crates_lockers/crates/critter.dm:22	{"K":"null","N":0}
 /obj/structure/closet/crate/critter	name	override	code/game/objects/structures/crates_lockers/crates/critter.dm:2	{"K":"str","N":0,"S":"critter crate"}
 /obj/structure/closet/crate/critter	desc	override	code/game/objects/structures/crates_lockers/crates/critter.dm:3	{"K":"str","N":0,"S":"A crate designed for safe transport of animals. It has an oxygen tank for safe transport in space."}

@@ -1,5 +1,14 @@
 # Not translated: deferred leaves, stubs and seams
 
+## 385. The map's leftover types
+The turfs, areas, spawners, mapping helpers, doors, machines, signs and map generators that were still inert are translated.
+Nothing is left of them but these:
+
+| tg site | What is left | Why |
+| --- | --- | --- |
+| `code/modules/mapping/mapping_helpers.dm` custom_icon and custom_sound injectors | the two helpers stay inert | they download a file at run time, which no client has |
+| `code/modules/mapping/mapping_helpers.dm:832` | the trait injector's unknown-trait warning | needs the trait name map; a mapping check only |
+
 ## 384. The basketball minigame (interface.md B25)
 The package translated `modules/basketball`'s controller (`controller.dm`: the signup lobby with the BasketballPanel window, the stadium
 picked and loaded as a lazy template, the two teams and the referee dealt out of the signed-up ghosts, their bodies, the countdown said by
@@ -4491,7 +4500,6 @@ AD10 made build mode live: the verb, the View Variables entry, the pod launcher'
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/buildmode/submodes/mapgen.dm:16` | the map generators other than the cave generator (not translated), and the station map reload check | the map generation mode | the procedural mapping pass | `modules/buildmode/submodes/mapgen.cs` |
 | `code/modules/buildmode/submodes/area_edit.dm` | the tint over the selected area: an image on an area does not reach the client | the area edit mode | none (images are drawn on turfs and movables) | `modules/buildmode/submodes/area_edit.cs` |
 
 ## 293. The debug admin tools (D362 AD11, D370)

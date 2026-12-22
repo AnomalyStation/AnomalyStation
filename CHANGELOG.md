@@ -9,6 +9,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Snow keeps footprints; party button, teambuilding machines, hivebot beacons, instant doors, bump teleporters, engravings and stickers work.
+- The arrivals shuttle announces newcomers; build mode's jungle, cave and lavaland generators and the station reload work.
 - Heretics can summon the Maid in the Mirror, walk through mirrors, madden with a touch and make the Unfathomable Curio; rust spreads over floors as in tg.
 - Cultists get their cursed blade, runed metal recipes and the eldritch gateway that lets proteons through.
 - Mining style meter glasses, the wolf pelt cloak, supermatter spiders and the clown PDA's laugh track.

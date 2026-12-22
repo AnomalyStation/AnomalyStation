@@ -710,3 +710,10 @@ public static partial class GlobalProcs
     // tg: code/__DEFINES/is_helpers.dm:193  #define isstargazer(A) (istype(A, /mob/living/basic/heretic_summon/star_gazer))
     public static bool isstargazer(object A) => A is mob_living_basic_heretic_summon_star_gazer;
 }
+
+public static partial class GlobalProcs
+{
+    // tg: code/__DEFINES/is_helpers.dm:367  #define is_area_nearby_station(checked_area)
+    public static bool is_area_nearby_station(area checked_area)
+        => checked_area is area_space or area_space_nearstation or area_station_asteroid;
+}

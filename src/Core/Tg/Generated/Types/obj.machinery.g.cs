@@ -2106,9 +2106,9 @@ public partial class obj_machinery_firealarm_directional_west : obj_machinery_fi
     }
 }
 
-// tg: code/game/machinery/firealarm.dm:634
-[DmPath("/obj/machinery/firealarm/partyalarm"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_firealarm_partyalarm : obj_machinery_firealarm
+// tg: code/game/machinery/firealarm.dm:634 (the var block of a hand-written class)
+[DmPath("/obj/machinery/firealarm/partyalarm")]
+public partial class obj_machinery_firealarm_partyalarm
 {
     // tg: code/game/machinery/firealarm.dm:634
     public obj_machinery_firealarm_partyalarm()
@@ -5375,9 +5375,9 @@ public partial class obj_machinery_syndicatebomb_shuttle_loan
     }
 }
 
-// tg: code/game/machinery/teambuilder.dm:5
-[DmPath("/obj/machinery/teambuilder"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_teambuilder : obj_machinery
+// tg: code/game/machinery/teambuilder.dm:5 (the var block of a hand-written class)
+[DmPath("/obj/machinery/teambuilder")]
+public partial class obj_machinery_teambuilder
 {
     public float humans_only = 0; // tg: code/game/machinery/teambuilder.dm:14
     public string team_color = "#FFFFFF"; // tg: code/game/machinery/teambuilder.dm:16
@@ -5398,7 +5398,7 @@ public partial class obj_machinery_teambuilder : obj_machinery
 }
 
 // tg: code/game/machinery/teambuilder.dm:48
-[DmPath("/obj/machinery/teambuilder/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/teambuilder/red"), DmGeneratedOnly]
 public partial class obj_machinery_teambuilder_red : obj_machinery_teambuilder
 {
     // tg: code/game/machinery/teambuilder.dm:48
@@ -5413,7 +5413,7 @@ public partial class obj_machinery_teambuilder_red : obj_machinery_teambuilder
 }
 
 // tg: code/game/machinery/teambuilder.dm:55
-[DmPath("/obj/machinery/teambuilder/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/teambuilder/blue"), DmGeneratedOnly]
 public partial class obj_machinery_teambuilder_blue : obj_machinery_teambuilder
 {
     // tg: code/game/machinery/teambuilder.dm:55

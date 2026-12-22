@@ -131,3 +131,15 @@ public partial class turf_open_misc_sandy_dirt : turf_open_misc
         return Dm.list("sand_damaged");
     }
 }
+
+// tg: code/game/turfs/open/sand.dm:114
+public partial class turf_open_misc_ironsand : turf_open_misc
+{
+    // tg: code/game/turfs/open/sand.dm:124
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        icon_state = Dm.text("ironsand[]", rand(1, 15));
+        return dot;
+    }
+}

@@ -2227,30 +2227,16 @@ public partial class obj_effect_big_manipulator_arm
     }
 }
 
-// tg: code/game/objects/effects/bump_teleporter.dm:3
-[DmPath("/obj/effect/bump_teleporter"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_bump_teleporter : obj_effect
+// tg: code/game/objects/effects/bump_teleporter.dm:3 (the vars the hand-written class does not declare)
+[DmPath("/obj/effect/bump_teleporter")]
+public partial class obj_effect_bump_teleporter
 {
-    public Type id; // tg: code/game/objects/effects/bump_teleporter.dm:12
     public object id_target; // tg: code/game/objects/effects/bump_teleporter.dm:14
-
-    // tg: code/game/objects/effects/bump_teleporter.dm:3
-    public obj_effect_bump_teleporter()
-    {
-        name = "bump teleporter (forceMove)";
-        desc = "Use me when you want to move every single mob without any exceptions.";
-        icon = Dm.resource("icons/hud/screen_gen.dmi");
-        icon_state = "x2";
-        invisibility = 101;
-        anchored = 1;
-        density = 1;
-        opacity = 0;
-    }
 }
 
-// tg: code/game/objects/effects/bump_teleporter.dm:64
-[DmPath("/obj/effect/bump_teleporter/filtering"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_bump_teleporter_filtering : obj_effect_bump_teleporter
+// tg: code/game/objects/effects/bump_teleporter.dm:64 (the var block of a hand-written class)
+[DmPath("/obj/effect/bump_teleporter/filtering")]
+public partial class obj_effect_bump_teleporter_filtering
 {
     // tg: code/game/objects/effects/bump_teleporter.dm:64
     public obj_effect_bump_teleporter_filtering()
@@ -5503,9 +5489,9 @@ public partial class obj_effect_baseturf_helper_lava_land_surface : obj_effect_b
     }
 }
 
-// tg: code/modules/mapping/mapping_helpers.dm:89
-[DmPath("/obj/effect/baseturf_helper/reinforced_plating"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_baseturf_helper_reinforced_plating : obj_effect_baseturf_helper
+// tg: code/modules/mapping/mapping_helpers.dm:89 (the var block of a hand-written class)
+[DmPath("/obj/effect/baseturf_helper/reinforced_plating")]
+public partial class obj_effect_baseturf_helper_reinforced_plating
 {
     // tg: code/modules/mapping/mapping_helpers.dm:89
     public obj_effect_baseturf_helper_reinforced_plating()
@@ -5522,9 +5508,9 @@ public partial class obj_effect_baseturf_helper_reinforced_plating : obj_effect_
     }
 }
 
-// tg: code/modules/mapping/mapping_helpers.dm:100
-[DmPath("/obj/effect/baseturf_helper/reinforced_plating/ceiling"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_baseturf_helper_reinforced_plating_ceiling : obj_effect_baseturf_helper_reinforced_plating
+// tg: code/modules/mapping/mapping_helpers.dm:100 (the var block of a hand-written class)
+[DmPath("/obj/effect/baseturf_helper/reinforced_plating/ceiling")]
+public partial class obj_effect_baseturf_helper_reinforced_plating_ceiling
 {
     // tg: code/modules/mapping/mapping_helpers.dm:100
     public obj_effect_baseturf_helper_reinforced_plating_ceiling()

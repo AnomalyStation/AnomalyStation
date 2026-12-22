@@ -1923,9 +1923,9 @@ public partial class datum_id_trim_job_veteran_advisor
     }
 }
 
-// tg: code/datums/id_trim/jobs.dm:1346
-[DmPath("/datum/id_trim/job/warden"), DmGeneratedOnly, DmInert]
-public partial class datum_id_trim_job_warden : datum_id_trim_job
+// tg: code/datums/id_trim/jobs.dm:1346 (the var block of a hand-written class)
+[DmPath("/datum/id_trim/job/warden")]
+public partial class datum_id_trim_job_warden
 {
     // tg: code/datums/id_trim/jobs.dm:1346
     public datum_id_trim_job_warden()

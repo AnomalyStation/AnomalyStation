@@ -734,3 +734,51 @@ public partial class datum_action_peephole_cancel : datum_action
         return base.Destroy(force);
     }
 }
+
+// tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:574
+public partial class obj_item_analyzer_hilbertsanalyzer : obj_item_analyzer
+{
+    // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:579
+    public override async DmTask<object> interact_with_atom(atom interacting_with = null, mob_living user = null, DmList modifiers = null)
+    {
+        if (interacting_with is not obj_item_hilbertshotel sphere)
+            return await base.interact_with_atom(interacting_with, user, modifiers);
+        if (!Dm.truthy(await interacting_with.IsReachableBy(user)))
+        {
+            to_chat(user, span_warning(I18n.T("It's too far away to scan!")));
+            return ITEM_INTERACT_BLOCKING;
+        }
+        if (Dm.truthy(length(sphere.activeRooms)))
+        {
+            to_chat(user, I18n.T("Currently Occupied Rooms:"));
+            foreach (object roomnumber in Dm.each(sphere.activeRooms))
+                to_chat(user, Dm.text("[]", roomnumber));
+        }
+        else
+            to_chat(user, I18n.T("No currenty occupied rooms."));
+        if (Dm.truthy(sphere.storedRooms.len))
+        {
+            to_chat(user, I18n.T("Vacated Rooms:"));
+            foreach (object roomnumber in Dm.each(sphere.storedRooms))
+                to_chat(user, Dm.text("[]", roomnumber));
+        }
+        else
+            to_chat(user, I18n.T("No vacated rooms."));
+        return ITEM_INTERACT_SUCCESS;
+    }
+}
+
+// tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:636
+public partial class datum_outfit_doctorhilbert : datum_outfit
+{
+    // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:644
+    public override async DmTask pre_equip(mob_living_carbon_human hilbert = null, float? visuals_only = null)
+    {
+        await base.pre_equip(hilbert, visuals_only);
+        if (!Dm.truthy(visuals_only))
+        {
+            hilbert.gender = MALE;
+            await hilbert.update_body();
+        }
+    }
+}

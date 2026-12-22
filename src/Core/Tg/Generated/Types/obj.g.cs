@@ -390,9 +390,9 @@ public partial class obj_docking_port_mobile_syndicate_corvette : obj_docking_po
     }
 }
 
-// tg: code/modules/shuttle/mobile_port/variants/elevator.dm:2
-[DmPath("/obj/docking_port/mobile/elevator"), DmGeneratedOnly, DmInert]
-public partial class obj_docking_port_mobile_elevator : obj_docking_port_mobile
+// tg: code/modules/shuttle/mobile_port/variants/elevator.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/docking_port/mobile/elevator")]
+public partial class obj_docking_port_mobile_elevator
 {
     // tg: code/modules/shuttle/mobile_port/variants/elevator.dm:2
     public obj_docking_port_mobile_elevator()
@@ -660,9 +660,9 @@ public partial class obj_docking_port_stationary_laborcamp_home_nebula : obj_doc
     }
 }
 
-// tg: code/modules/shuttle/mobile_port/shuttle_move_callbacks.dm:434
-[DmPath("/obj/docking_port/stationary/movable"), DmGeneratedOnly, DmInert]
-public partial class obj_docking_port_stationary_movable : obj_docking_port_stationary { }
+// tg: code/modules/shuttle/mobile_port/shuttle_move_callbacks.dm:434 (the var block of a hand-written class)
+[DmPath("/obj/docking_port/stationary/movable")]
+public partial class obj_docking_port_stationary_movable { }
 
 // tg: code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:9
 [DmPath("/obj/docking_port/stationary/starfury_corvette"), DmGeneratedOnly]
@@ -928,9 +928,9 @@ public partial class obj_mafia_game_board
     }
 }
 
-// tg: code/modules/manufactorio/machines/debug.dm:2
-[DmPath("/obj/loop_spawner"), DmGeneratedOnly, DmInert]
-public partial class obj_loop_spawner : obj
+// tg: code/modules/manufactorio/machines/debug.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/loop_spawner")]
+public partial class obj_loop_spawner
 {
     public Type to_spawn = typeof(obj_item_screwdriver); // tg: code/modules/manufactorio/machines/debug.dm:8
     public Type subsystem_to_process_us = typeof(datum_controller_subsystem_processing_obj); // tg: code/modules/manufactorio/machines/debug.dm:10

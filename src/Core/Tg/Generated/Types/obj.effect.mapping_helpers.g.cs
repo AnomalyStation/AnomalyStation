@@ -1877,9 +1877,9 @@ public partial class obj_effect_mapping_helpers_no_lava
     }
 }
 
-// tg: code/modules/mapping/mapping_helpers.dm:712
-[DmPath("/obj/effect/mapping_helpers/no_atoms_ontop"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mapping_helpers_no_atoms_ontop : obj_effect_mapping_helpers
+// tg: code/modules/mapping/mapping_helpers.dm:712 (the var block of a hand-written class)
+[DmPath("/obj/effect/mapping_helpers/no_atoms_ontop")]
+public partial class obj_effect_mapping_helpers_no_atoms_ontop
 {
     // tg: code/modules/mapping/mapping_helpers.dm:712
     public obj_effect_mapping_helpers_no_atoms_ontop()
@@ -1919,9 +1919,9 @@ public partial class obj_effect_mapping_helpers_atom_injector_obj_flag
     }
 }
 
-// tg: code/modules/mapping/mapping_helpers.dm:778
-[DmPath("/obj/effect/mapping_helpers/atom_injector/component_injector"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mapping_helpers_atom_injector_component_injector : obj_effect_mapping_helpers_atom_injector
+// tg: code/modules/mapping/mapping_helpers.dm:778 (the var block of a hand-written class)
+[DmPath("/obj/effect/mapping_helpers/atom_injector/component_injector")]
+public partial class obj_effect_mapping_helpers_atom_injector_component_injector
 {
     public Type component_type; // tg: code/modules/mapping/mapping_helpers.dm:781
     public DmList component_args; // tg: code/modules/mapping/mapping_helpers.dm:783
@@ -1963,9 +1963,9 @@ public partial class obj_effect_mapping_helpers_atom_injector_element_injector
     }
 }
 
-// tg: code/modules/mapping/mapping_helpers.dm:824
-[DmPath("/obj/effect/mapping_helpers/atom_injector/trait_injector"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mapping_helpers_atom_injector_trait_injector : obj_effect_mapping_helpers_atom_injector
+// tg: code/modules/mapping/mapping_helpers.dm:824 (the var block of a hand-written class)
+[DmPath("/obj/effect/mapping_helpers/atom_injector/trait_injector")]
+public partial class obj_effect_mapping_helpers_atom_injector_trait_injector
 {
     public object trait_name; // tg: code/modules/mapping/mapping_helpers.dm:827
 
@@ -1977,9 +1977,9 @@ public partial class obj_effect_mapping_helpers_atom_injector_trait_injector : o
     }
 }
 
-// tg: code/modules/mapping/mapping_helpers.dm:847
-[DmPath("/obj/effect/mapping_helpers/atom_injector/human_icon_injector"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mapping_helpers_atom_injector_human_icon_injector : obj_effect_mapping_helpers_atom_injector
+// tg: code/modules/mapping/mapping_helpers.dm:847 (the var block of a hand-written class)
+[DmPath("/obj/effect/mapping_helpers/atom_injector/human_icon_injector")]
+public partial class obj_effect_mapping_helpers_atom_injector_human_icon_injector
 {
     public Type outfit_path; // tg: code/modules/mapping/mapping_helpers.dm:850
     public Type species_path = typeof(datum_species_human); // tg: code/modules/mapping/mapping_helpers.dm:852
@@ -2118,20 +2118,12 @@ public partial class obj_effect_mapping_helpers_trapdoor_placer
     }
 }
 
-// tg: code/modules/mapping/mapping_helpers.dm:1218
-[DmPath("/obj/effect/mapping_helpers/circuit_spawner"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mapping_helpers_circuit_spawner : obj_effect_mapping_helpers
+// tg: code/modules/mapping/mapping_helpers.dm:1218 (the vars the hand-written class does not declare)
+[DmPath("/obj/effect/mapping_helpers/circuit_spawner")]
+public partial class obj_effect_mapping_helpers_circuit_spawner
 {
-    public atom_movable circuit_shell; // tg: code/modules/mapping/mapping_helpers.dm:1221
     public float shell_capacity = 500; // tg: code/modules/mapping/mapping_helpers.dm:1223
     public object json_url; // tg: code/modules/mapping/mapping_helpers.dm:1225
-
-    // tg: code/modules/mapping/mapping_helpers.dm:1218
-    public obj_effect_mapping_helpers_circuit_spawner()
-    {
-        name = "circuit spawner";
-        icon_state = "circuit";
-    }
 }
 
 // tg: code/modules/mapping/mapping_helpers.dm:1273 (the var block of a hand-written class)
@@ -2265,9 +2257,9 @@ public partial class obj_effect_mapping_helpers_requests_console_ore_update
     }
 }
 
-// tg: code/modules/mapping/mapping_helpers.dm:1433
-[DmPath("/obj/effect/mapping_helpers/engraving"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mapping_helpers_engraving : obj_effect_mapping_helpers
+// tg: code/modules/mapping/mapping_helpers.dm:1433 (the var block of a hand-written class)
+[DmPath("/obj/effect/mapping_helpers/engraving")]
+public partial class obj_effect_mapping_helpers_engraving
 {
     // tg: code/modules/mapping/mapping_helpers.dm:1433
     public obj_effect_mapping_helpers_engraving()
@@ -2308,9 +2300,9 @@ public partial class obj_effect_mapping_helpers_mob_buckler
     }
 }
 
-// tg: code/modules/mapping/mapping_helpers.dm:1514
-[DmPath("/obj/effect/mapping_helpers/basic_mob_flags"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mapping_helpers_basic_mob_flags : obj_effect_mapping_helpers
+// tg: code/modules/mapping/mapping_helpers.dm:1514 (the var block of a hand-written class)
+[DmPath("/obj/effect/mapping_helpers/basic_mob_flags")]
+public partial class obj_effect_mapping_helpers_basic_mob_flags
 {
     public object flag_to_give; // tg: code/modules/mapping/mapping_helpers.dm:1519
 
@@ -2324,7 +2316,7 @@ public partial class obj_effect_mapping_helpers_basic_mob_flags : obj_effect_map
 }
 
 // tg: code/modules/mapping/mapping_helpers.dm:1537
-[DmPath("/obj/effect/mapping_helpers/basic_mob_flags/del_on_death"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mapping_helpers/basic_mob_flags/del_on_death"), DmGeneratedOnly]
 public partial class obj_effect_mapping_helpers_basic_mob_flags_del_on_death : obj_effect_mapping_helpers_basic_mob_flags
 {
     // tg: code/modules/mapping/mapping_helpers.dm:1537
@@ -2337,7 +2329,7 @@ public partial class obj_effect_mapping_helpers_basic_mob_flags_del_on_death : o
 }
 
 // tg: code/modules/mapping/mapping_helpers.dm:1542
-[DmPath("/obj/effect/mapping_helpers/basic_mob_flags/flip_on_death"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mapping_helpers/basic_mob_flags/flip_on_death"), DmGeneratedOnly]
 public partial class obj_effect_mapping_helpers_basic_mob_flags_flip_on_death : obj_effect_mapping_helpers_basic_mob_flags
 {
     // tg: code/modules/mapping/mapping_helpers.dm:1542
@@ -2350,7 +2342,7 @@ public partial class obj_effect_mapping_helpers_basic_mob_flags_flip_on_death : 
 }
 
 // tg: code/modules/mapping/mapping_helpers.dm:1547
-[DmPath("/obj/effect/mapping_helpers/basic_mob_flags/remain_dense_while_dead"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mapping_helpers/basic_mob_flags/remain_dense_while_dead"), DmGeneratedOnly]
 public partial class obj_effect_mapping_helpers_basic_mob_flags_remain_dense_while_dead : obj_effect_mapping_helpers_basic_mob_flags
 {
     // tg: code/modules/mapping/mapping_helpers.dm:1547
@@ -2363,7 +2355,7 @@ public partial class obj_effect_mapping_helpers_basic_mob_flags_remain_dense_whi
 }
 
 // tg: code/modules/mapping/mapping_helpers.dm:1552
-[DmPath("/obj/effect/mapping_helpers/basic_mob_flags/flammable_mob"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mapping_helpers/basic_mob_flags/flammable_mob"), DmGeneratedOnly]
 public partial class obj_effect_mapping_helpers_basic_mob_flags_flammable_mob : obj_effect_mapping_helpers_basic_mob_flags
 {
     // tg: code/modules/mapping/mapping_helpers.dm:1552
@@ -2376,7 +2368,7 @@ public partial class obj_effect_mapping_helpers_basic_mob_flags_flammable_mob : 
 }
 
 // tg: code/modules/mapping/mapping_helpers.dm:1557
-[DmPath("/obj/effect/mapping_helpers/basic_mob_flags/immune_to_getting_wet"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mapping_helpers/basic_mob_flags/immune_to_getting_wet"), DmGeneratedOnly]
 public partial class obj_effect_mapping_helpers_basic_mob_flags_immune_to_getting_wet : obj_effect_mapping_helpers_basic_mob_flags
 {
     // tg: code/modules/mapping/mapping_helpers.dm:1557
@@ -2388,9 +2380,9 @@ public partial class obj_effect_mapping_helpers_basic_mob_flags_immune_to_gettin
     }
 }
 
-// tg: code/modules/mapping/mapping_helpers.dm:1562
-[DmPath("/obj/effect/mapping_helpers/wall_dent"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mapping_helpers_wall_dent : obj_effect_mapping_helpers
+// tg: code/modules/mapping/mapping_helpers.dm:1562 (the var block of a hand-written class)
+[DmPath("/obj/effect/mapping_helpers/wall_dent")]
+public partial class obj_effect_mapping_helpers_wall_dent
 {
     public float dent_type = 2; // tg: code/modules/mapping/mapping_helpers.dm:1566
 
@@ -2404,7 +2396,7 @@ public partial class obj_effect_mapping_helpers_wall_dent : obj_effect_mapping_h
 }
 
 // tg: code/modules/mapping/mapping_helpers.dm:1583
-[DmPath("/obj/effect/mapping_helpers/wall_dent/impact"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mapping_helpers/wall_dent/impact"), DmGeneratedOnly]
 public partial class obj_effect_mapping_helpers_wall_dent_impact : obj_effect_mapping_helpers_wall_dent
 {
     // tg: code/modules/mapping/mapping_helpers.dm:1583
@@ -2416,9 +2408,9 @@ public partial class obj_effect_mapping_helpers_wall_dent_impact : obj_effect_ma
     }
 }
 
-// tg: code/modules/mapping/mapping_helpers.dm:1588
-[DmPath("/obj/effect/mapping_helpers/sticker_placer"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mapping_helpers_sticker_placer : obj_effect_mapping_helpers
+// tg: code/modules/mapping/mapping_helpers.dm:1588 (the var block of a hand-written class)
+[DmPath("/obj/effect/mapping_helpers/sticker_placer")]
+public partial class obj_effect_mapping_helpers_sticker_placer
 {
     public Type sticker_type = typeof(obj_item_sticker_smile); // tg: code/modules/mapping/mapping_helpers.dm:1592
     public Type target_type; // tg: code/modules/mapping/mapping_helpers.dm:1594

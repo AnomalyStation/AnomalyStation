@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // welds, access and the abandoned airlocks of the map), broken_floor and burnt_floor; M4b slice 2: the air alarm helpers
 // (the locks, accesses, thresholds, sensor links and the surgery scrubbers); gaps G3 (D291): the APC helpers, the lights-off
 // helper, the dead body placer (its bodies deferred: the morgue is inert), Ian's birthday and new year helpers and the request
-// console helpers. The damaged window helper (a virtual domain's cracked windows). The element injector and the broken machine helper (the space ruins'). The other injectors and the file's other helpers stay inert (D112) until their milestones.
+// console helpers. The damaged window helper (a virtual domain's cracked windows). The element injector and the broken machine helper (the space ruins'). The custom icon and sound injectors stay inert (D112): they download a file at run time, which no client has.
 // Gaps BR1 (D339): the baseturf helper (:6-46). The trapdoor placer (:1193). The away missions' level trait injector (:1203), mob
 // buckler (:1476) and blessing (:1635). The var blocks are generated (D111).
 
@@ -1592,5 +1592,344 @@ public partial class obj_effect_mapping_helpers_blessing : obj_effect_mapping_he
         if (isturf(loc))
             Waiting.NoSleep(loc.AddElement(typeof(datum_element_blessed_turf), invisible));
         return INITIALIZE_HINT_QDEL;
+    }
+}
+
+// tg: code/modules/mapping/mapping_helpers.dm:89
+public partial class obj_effect_baseturf_helper_reinforced_plating : obj_effect_baseturf_helper
+{
+    // tg: code/modules/mapping/mapping_helpers.dm:93
+    public override async DmTask replace_baseturf(turf thing = null)
+    {
+        if (thing is turf_open_floor_plating)
+            return; //Plates should not be placed under other plates
+        await thing.stack_ontop_of_baseturf(typeof(turf_open_floor_plating), baseturf);
+    }
+}
+
+//This applies the reinforced plating to the above Z level for every tile in the area where this is placed
+// tg: code/modules/mapping/mapping_helpers.dm:100
+public partial class obj_effect_baseturf_helper_reinforced_plating_ceiling : obj_effect_baseturf_helper_reinforced_plating
+{
+    // tg: code/modules/mapping/mapping_helpers.dm:102
+    public override async DmTask replace_baseturf(turf thing = null)
+    {
+        turf ceiling = get_step_multiz(thing, UP) as turf;
+        if (ceiling == null)
+            throw Dm.CRASH("baseturf helper is attempting to modify the Z level above but there is no Z level above it.", "code/modules/mapping/mapping_helpers.dm", 105);
+        if (isspaceturf(ceiling) || ceiling is turf_open_openspace)
+            return;
+        await base.replace_baseturf(ceiling);
+    }
+}
+
+// tg: code/modules/mapping/mapping_helpers.dm:710
+public partial class obj_effect_mapping_helpers_no_atoms_ontop : obj_effect_mapping_helpers
+{
+    // The New() that INITIALIZE_IMMEDIATE(/obj/effect/mapping_helpers/no_atoms_ontop) defines (__DEFINES/subsystems.dm:96; inline)
+    // tg: code/modules/mapping/mapping_helpers.dm:710
+    [DmParams("loc")]
+    public override async DmTask New(params object[] __extra)
+    {
+        object loc = Dm.arg(__extra, 0);
+        await base.New(Dm.forward(__extra, loc));
+        if (!Dm.truthy(Dm.bitand(flags_1, INITIALIZED_1)))
+        {
+            float previous_initialized_value = SSatoms.initialized;
+            SSatoms.initialized = INITIALIZATION_INNEW_MAPLOAD;
+            DmList args = Dm.args(Dm.forward(__extra, loc));
+            args[1] = TRUE;
+            SSatoms.InitAtom(this, FALSE, args);
+            SSatoms.initialized = previous_initialized_value;
+        }
+    }
+
+    // tg: code/modules/mapping/mapping_helpers.dm:714
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        turf loc_turf = get_turf(this);
+        loc_turf.turf_flags = Dm.bitor(loc_turf.turf_flags, TURF_BLOCKS_POPULATE_TERRAIN_FLORAFEATURES);
+        return dot;
+    }
+}
+
+///This helper applies components to things on the map directly.
+// tg: code/modules/mapping/mapping_helpers.dm:778
+public partial class obj_effect_mapping_helpers_atom_injector_component_injector : obj_effect_mapping_helpers_atom_injector
+{
+    // tg: code/modules/mapping/mapping_helpers.dm:785
+    public override object check_validity()
+    {
+        if (!ispath(component_type, typeof(datum_component)))
+            throw Dm.CRASH(Dm.text("Wrong component type in [] - [] is not a component", type, component_type), "code/modules/mapping/mapping_helpers.dm", 787);
+        return TRUE;
+    }
+
+    // tg: code/modules/mapping/mapping_helpers.dm:790
+    public override void inject(atom target = null)
+    {
+        DmList arguments = Dm.list(component_type);
+        Dm.append(ref arguments, component_args);
+        Waiting.NoSleep(target._AddComponent(arguments));
+    }
+
+    // tg: code/modules/mapping/mapping_helpers.dm:795
+    public override object generate_stack_trace()
+    {
+        object dot = base.generate_stack_trace();
+        return Dm.text("[] | component type: [] | component arguments: []", dot, component_type, list2params(component_args));
+    }
+}
+
+///This helper applies traits to things on the map directly.
+// tg: code/modules/mapping/mapping_helpers.dm:824
+public partial class obj_effect_mapping_helpers_atom_injector_trait_injector : obj_effect_mapping_helpers_atom_injector
+{
+    // tg: code/modules/mapping/mapping_helpers.dm:829
+    public override object check_validity()
+    {
+        if (trait_name is not string)
+            throw Dm.CRASH(Dm.text("Wrong trait in [] - [] is not a trait", type, trait_name), "code/modules/mapping/mapping_helpers.dm", 831);
+        Dm.Deferred("code/modules/mapping/mapping_helpers.dm:832", "trait_injector: the unknown-trait warning needs the trait name map, a mapping check only");
+        return TRUE;
+    }
+
+    // tg: code/modules/mapping/mapping_helpers.dm:838
+    public override void inject(atom target = null)
+    {
+        ADD_TRAIT(target, Dm.str(trait_name), MAPPING_HELPER_TRAIT);
+    }
+
+    // tg: code/modules/mapping/mapping_helpers.dm:841
+    public override object generate_stack_trace()
+    {
+        object dot = base.generate_stack_trace();
+        return Dm.text("[] | trait name: []", dot, trait_name);
+    }
+}
+
+///This helper applies dynamic human icons to things on the map
+// tg: code/modules/mapping/mapping_helpers.dm:847
+public partial class obj_effect_mapping_helpers_atom_injector_human_icon_injector : obj_effect_mapping_helpers_atom_injector
+{
+    // tg: code/modules/mapping/mapping_helpers.dm:864
+    public override object check_validity()
+    {
+        if (!ispath(species_path, typeof(datum_species)))
+            throw Dm.CRASH(Dm.text("Wrong species path in [] - [] is not a species", type, species_path), "code/modules/mapping/mapping_helpers.dm", 866);
+        if (outfit_path != null && !ispath(outfit_path, typeof(datum_outfit)))
+            throw Dm.CRASH(Dm.text("Wrong outfit path in [] - [] is not an outfit", type, species_path), "code/modules/mapping/mapping_helpers.dm", 868);
+        if (mob_spawn_path != null && !ispath(mob_spawn_path, typeof(obj_effect_mob_spawn)))
+            throw Dm.CRASH(Dm.text("Wrong mob spawn path in [] - [] is not a mob spawner", type, mob_spawn_path), "code/modules/mapping/mapping_helpers.dm", 870);
+        if (Dm.truthy(l_hand) && !ispath(l_hand, typeof(obj_item)))
+            throw Dm.CRASH(Dm.text("Wrong left hand item path in [] - [] is not an item", type, l_hand), "code/modules/mapping/mapping_helpers.dm", 872);
+        if (Dm.truthy(r_hand) && !ispath(r_hand, typeof(obj_item)))
+            throw Dm.CRASH(Dm.text("Wrong left hand item path in [] - [] is not an item", type, r_hand), "code/modules/mapping/mapping_helpers.dm", 874);
+        return TRUE;
+    }
+
+    // tg: code/modules/mapping/mapping_helpers.dm:877  (`animated` is BYOND's frame count of the generated icon: the port draws the body)
+    public override void inject(atom target = null)
+    {
+        apply_dynamic_human_appearance(target, outfit_path, species_path, mob_spawn_path, r_hand, l_hand, bloody_slots);
+    }
+
+    // tg: code/modules/mapping/mapping_helpers.dm:880
+    public override object generate_stack_trace()
+    {
+        object dot = base.generate_stack_trace();
+        return Dm.text("[] | outfit path: [] | species path: [] | mob spawner path: [] | right/left hand path: []/[]", dot, outfit_path, species_path, mob_spawn_path, r_hand, l_hand);
+    }
+}
+
+// tg: code/modules/mapping/mapping_helpers.dm:1218
+public partial class obj_effect_mapping_helpers_circuit_spawner : obj_effect_mapping_helpers
+{
+    /// The shell for the circuit, a typepath (hand-declared: the converter would type it as an instance)
+    // tg: code/modules/mapping/mapping_helpers.dm:1221
+    public Type circuit_shell;
+
+    // tg: code/modules/mapping/mapping_helpers.dm:1218
+    public obj_effect_mapping_helpers_circuit_spawner()
+    {
+        name = "circuit spawner";
+        icon_state = "circuit";
+    }
+
+    // tg: code/modules/mapping/mapping_helpers.dm:1227
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.Detach(spawn_circuit()); // INVOKE_ASYNC
+        return dot;
+    }
+
+    // tg: code/modules/mapping/mapping_helpers.dm:1231
+    public virtual async DmTask spawn_circuit()
+    {
+        DmList errors = Dm.list();
+        var new_circuit = await Dm.new_async(typeof(obj_item_integrated_circuit_loaded), loc) as obj_item_integrated_circuit;
+        object json_data = load_data();
+        await new_circuit.load_circuit_data(json_data, errors);
+        if (circuit_shell == null)
+            return;
+        atom_movable shell = await Dm.new_async(circuit_shell, loc) as atom_movable;
+        datum_component_shell shell_component = shell.GetComponent(typeof(datum_component_shell)) as datum_component_shell;
+        if (shell_component != null)
+        {
+            shell_component.shell_flags = Dm.num(Dm.bitor(Dm.bitor(shell_component.shell_flags, SHELL_FLAG_CIRCUIT_UNMODIFIABLE), SHELL_FLAG_CIRCUIT_UNREMOVABLE));
+            await shell_component.attach_circuit(new_circuit);
+        }
+        else
+        {
+            await shell.AddComponent(typeof(datum_component_shell),
+                Dm.named("capacity", shell_capacity),
+                Dm.named("shell_flags", Dm.bitor(SHELL_FLAG_CIRCUIT_UNMODIFIABLE, SHELL_FLAG_CIRCUIT_UNREMOVABLE)),
+                Dm.named("starting_circuit", new_circuit));
+        }
+    }
+
+    // tg: code/modules/mapping/mapping_helpers.dm:1250
+    public virtual object load_data()
+    {
+        // tg keeps a cache and one request at a time (rust-g's async requests); the host's request here is blocking
+        log_asset(Dm.text("Circuit Spawner fetching json from: []", json_url));
+        datum_http_request request = Dm.@new<datum_http_request>();
+        request.prepare(RUSTG_HTTP_METHOD_GET, json_url, "");
+        request.execute_blocking();
+        datum_http_response response = request.into_response();
+        if (Dm.truthy(response.errored) || !Dm.eq(response.status_code, 200))
+            throw Dm.CRASH(Dm.text("Failed to fetch mapped custom json from url [], code: [], error: []", json_url, response.status_code, response.error), "code/modules/mapping/mapping_helpers.dm", 1265);
+        return response.body;
+    }
+}
+
+// tg: code/modules/mapping/mapping_helpers.dm:1433
+public partial class obj_effect_mapping_helpers_engraving : obj_effect_mapping_helpers
+{
+    // tg: code/modules/mapping/mapping_helpers.dm:1439
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        base.Initialize(mapload, __extra);
+        return INITIALIZE_HINT_LATELOAD;
+    }
+
+    // tg: code/modules/mapping/mapping_helpers.dm:1443
+    public override void LateInitialize(params object[] __extra)
+    {
+        turf engraved_wall = get_turf(this);
+
+        if (!isclosedturf(engraved_wall) || !Dm.truthy(SSpersistence.saved_engravings.len) || HAS_TRAIT(engraved_wall, TRAIT_NOT_ENGRAVABLE))
+        {
+            qdel(this);
+            return;
+        }
+
+        object engraving = pick_n_take(SSpersistence.saved_engravings);
+        if (engraving is not DmList entry)
+        {
+            stack_trace("something's wrong with the engraving data! one of the saved engravings wasn't a list!", "code/modules/mapping/mapping_helpers.dm", 1452);
+            qdel(this);
+            return;
+        }
+
+        Waiting.NoSleep(engraved_wall.AddComponent(typeof(datum_component_engraved), entry["story"], FALSE, entry["story_value"]));
+        qdel(this);
+    }
+}
+
+///Basic mob flag helpers for things like deleting on death.
+// tg: code/modules/mapping/mapping_helpers.dm:1514
+public partial class obj_effect_mapping_helpers_basic_mob_flags : obj_effect_mapping_helpers
+{
+    // tg: code/modules/mapping/mapping_helpers.dm:1521
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        if (!Dm.truthy(mapload))
+        {
+            log_mapping(Dm.text("[] spawned outside of mapload!", this));
+            return INITIALIZE_HINT_QDEL;
+        }
+        return dot;
+    }
+
+    // tg: code/modules/mapping/mapping_helpers.dm:1527
+    public override void LateInitialize(params object[] __extra)
+    {
+        bool had_any_mobs = false;
+        foreach (mob_living_basic basic_mobs in Dm.each<mob_living_basic>(loc))
+        {
+            had_any_mobs = true;
+            basic_mobs.basic_mob_flags = Dm.num(Dm.bitor(basic_mobs.basic_mob_flags, flag_to_give));
+        }
+        if (!had_any_mobs)
+            throw Dm.CRASH(Dm.text("[] called on a turf without any basic mobs.", this), "code/modules/mapping/mapping_helpers.dm", 1533);
+        qdel(this);
+    }
+}
+
+// tg: code/modules/mapping/mapping_helpers.dm:1562
+public partial class obj_effect_mapping_helpers_wall_dent : obj_effect_mapping_helpers
+{
+    // tg: code/modules/mapping/mapping_helpers.dm:1568, :1629  (tg defines Initialize twice on this type: the second, meant for the
+    // no-teleport helper, calls the first as its parent and marks the turf too)
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = dent_wall(mapload, __extra);
+        turf our_turf = get_turf(this);
+        ADD_TRAIT(our_turf, TRAIT_NO_TELEPORT, INNATE_TRAIT);
+        return dot;
+    }
+
+    private object dent_wall(object mapload, object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        if (!Dm.truthy(mapload))
+        {
+            log_mapping(Dm.text("[] spawned outside of mapload!", this));
+            return dot;
+        }
+
+        if (get_turf(this) is not turf_closed_wall our_turf) // In case a locker ate us or something
+        {
+            log_mapping(Dm.text("[] placed on a non-wall turf!", this));
+            return dot;
+        }
+
+        our_turf.add_dent(dent_type, pixel_x + pixel_w - ICON_SIZE_X / 2, pixel_y + pixel_z - ICON_SIZE_Y / 2);
+        return INITIALIZE_HINT_QDEL;
+    }
+}
+
+// tg: code/modules/mapping/mapping_helpers.dm:1588
+public partial class obj_effect_mapping_helpers_sticker_placer : obj_effect_mapping_helpers
+{
+    // tg: code/modules/mapping/mapping_helpers.dm:1598
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        turf target_turf = get_turf(this);
+        foreach (atom atom_on_turf in Dm.each<atom>(target_turf.get_all_contents()))
+        {
+            if (atom_on_turf == this)
+                continue;
+            if (Dm.truthy(target_name) && !Dm.eq(atom_on_turf.name, target_name))
+                continue;
+            if (target_type != null && !istype(atom_on_turf, target_type))
+                continue;
+            obj_item_sticker sticker = Dm.@new(sticker_type, target_turf) as obj_item_sticker;
+            Waiting.NoSleep(atom_on_turf.AddComponent(
+                typeof(datum_component_sticker),
+                sticker,
+                NORTH,
+                pixel_x + pixel_w + (ICON_SIZE_X / 2),
+                pixel_y + pixel_z + (ICON_SIZE_Y / 2),
+                null,
+                null,
+                sticker.examine_text));
+            return INITIALIZE_HINT_QDEL;
+        }
+        return base.Initialize(mapload, __extra);
     }
 }

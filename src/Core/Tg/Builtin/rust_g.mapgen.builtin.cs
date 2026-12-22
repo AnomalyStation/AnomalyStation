@@ -461,6 +461,26 @@ public static partial class GlobalProcs
         }
     }
 
+    /// <summary>rust-g's <c>noise_get_at_coordinates</c>: 2D Perlin noise from a seed, 0 to 1. Not the crate's gradient table, so a
+    /// seed gives another landscape of the same character.</summary>
+    public static float rustg_noise_get_at_coordinates(float seed, float x, float y)
+    {
+        int ix = (int)MathF.Floor(x), iy = (int)MathF.Floor(y);
+        float fx = x - ix, fy = y - iy;
+        float Dot(int gx, int gy)
+        {
+            uint h = unchecked((uint)(gx * 374761393 + gy * 668265263 + (int)seed * 1274126177));
+            h = unchecked((h ^ (h >> 13)) * 1103515245);
+            (float sin, float cos) = MathF.SinCos((h >> 16) / 65536f * MathF.Tau);
+            return cos * (x - gx) + sin * (y - gy);
+        }
+        static float Fade(float t) => t * t * t * (t * (t * 6 - 15) + 10);
+        float u = Fade(fx), v = Fade(fy);
+        float bottom = float.Lerp(Dot(ix, iy), Dot(ix + 1, iy), u);
+        float top = float.Lerp(Dot(ix, iy + 1), Dot(ix + 1, iy + 1), u);
+        return Math.Clamp(float.Lerp(bottom, top, v) * 0.7071f + 0.5f, 0f, 1f);
+    }
+
     /// <summary>The dbpnoise crate 0.1.2's gen_noise.</summary>
     internal static class DbpNoise
     {

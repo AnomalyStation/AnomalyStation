@@ -1920,9 +1920,9 @@ public partial class obj_effect_mob_spawn_corpse_human_cyber_police
     }
 }
 
-// tg: code/modules/mapfluff/ruins/icemoonruin_code/mining_site.dm:25
-[DmPath("/obj/effect/mob_spawn/corpse/human/minesite"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_corpse_human_minesite : obj_effect_mob_spawn_corpse_human
+// tg: code/modules/mapfluff/ruins/icemoonruin_code/mining_site.dm:25 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/corpse/human/minesite")]
+public partial class obj_effect_mob_spawn_corpse_human_minesite
 {
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/mining_site.dm:25
     public obj_effect_mob_spawn_corpse_human_minesite()
@@ -1934,7 +1934,7 @@ public partial class obj_effect_mob_spawn_corpse_human_minesite : obj_effect_mob
 }
 
 // tg: code/modules/mapfluff/ruins/icemoonruin_code/mining_site.dm:35
-[DmPath("/obj/effect/mob_spawn/corpse/human/minesite/overseer"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/corpse/human/minesite/overseer"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_corpse_human_minesite_overseer : obj_effect_mob_spawn_corpse_human_minesite
 {
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/mining_site.dm:35

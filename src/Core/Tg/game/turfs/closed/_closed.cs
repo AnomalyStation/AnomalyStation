@@ -32,8 +32,12 @@ public partial class turf_closed : turf
         tacmap_color = TACMAP_BLACK;
     }
 
-    // tg: code/game/turfs/closed/_closed.dm:14  AfterChange(): not declared, its root /turf/proc/AfterChange
-    // (game/turfs/change_turf.dm) is translated with ChangeTurf (M3, M5).
+    // tg: code/game/turfs/closed/_closed.dm:14
+    public override void AfterChange(object flags = null, object oldType = null)
+    {
+        base.AfterChange(flags, oldType);
+        Dm.remove(ref SSair.high_pressure_delta, this);
+    }
 
     // tg: code/game/turfs/closed/_closed.dm:18
     public override object get_smooth_underlay_icon(mutable_appearance underlay_appearance = null, turf asking_turf = null, object adjacency_dir = null)
@@ -75,15 +79,4 @@ public sealed partial class TgState
 {
     // tg: code/game/turfs/closed/_closed.dm:32  /turf/closed/add_large_wall_overlay's var/static/list/wall_overlays (gaps G2, D291)
     internal DmList turf_closed__add_large_wall_overlay__wall_overlays = Dm.list();
-}
-
-// tg: code/game/turfs/closed/_closed.dm:14
-public partial class turf_closed : turf
-{
-    // tg: code/game/turfs/closed/_closed.dm:14
-    public override void AfterChange(object flags = null, object oldType = null)
-    {
-        base.AfterChange(flags, oldType);
-        Dm.remove(ref SSair.high_pressure_delta, this);
-    }
 }

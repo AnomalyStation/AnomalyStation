@@ -109,3 +109,18 @@ public partial class obj_effect_forcefield_arena_shuttle_entrance : obj_effect_f
         return null;
     }
 }
+
+// tg: code/game/area/areas/shuttles.dm:129
+public partial class area_shuttle_arrival : area_shuttle
+{
+    // tg: code/game/area/areas/shuttles.dm:132
+    public override void on_joining_game(mob_living boarder = null)
+    {
+        if (SSshuttle.arrivals != null && Dm.eq(SSshuttle.arrivals.mode, SHUTTLE_CALL))
+        {
+            atom_movable_screen_splash Spl = Dm.@new<atom_movable_screen_splash>(null, null, boarder.client, TRUE);
+            Spl.fade(TRUE);
+            boarder.playsound_local(get_turf(boarder) as turf, Dm.resource("sound/announcer/ApproachingTG.ogg"), 25);
+        }
+    }
+}

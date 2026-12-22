@@ -1140,9 +1140,9 @@ public partial class turf_closed_indestructible_oldshuttle_corner : turf_closed_
     }
 }
 
-// tg: code/game/turfs/closed/indestructible.dm:30
-[DmPath("/turf/closed/indestructible/weeb"), DmGeneratedOnly, DmInert]
-public partial class turf_closed_indestructible_weeb : turf_closed_indestructible
+// tg: code/game/turfs/closed/indestructible.dm:30 (the var block of a hand-written class)
+[DmPath("/turf/closed/indestructible/weeb")]
+public partial class turf_closed_indestructible_weeb
 {
     // tg: code/game/turfs/closed/indestructible.dm:30
     public turf_closed_indestructible_weeb()
@@ -1689,9 +1689,9 @@ public partial class turf_closed_indestructible_resin : turf_closed_indestructib
     }
 }
 
-// tg: code/game/turfs/closed/indestructible.dm:379
-[DmPath("/turf/closed/indestructible/resin/membrane"), DmGeneratedOnly, DmInert]
-public partial class turf_closed_indestructible_resin_membrane : turf_closed_indestructible_resin
+// tg: code/game/turfs/closed/indestructible.dm:379 (the var block of a hand-written class)
+[DmPath("/turf/closed/indestructible/resin/membrane")]
+public partial class turf_closed_indestructible_resin_membrane
 {
     // tg: code/game/turfs/closed/indestructible.dm:379
     public turf_closed_indestructible_resin_membrane()
@@ -1706,9 +1706,9 @@ public partial class turf_closed_indestructible_resin_membrane : turf_closed_ind
     }
 }
 
-// tg: code/game/turfs/closed/indestructible.dm:392
-[DmPath("/turf/closed/indestructible/grille"), DmGeneratedOnly, DmInert]
-public partial class turf_closed_indestructible_grille : turf_closed_indestructible
+// tg: code/game/turfs/closed/indestructible.dm:392 (the var block of a hand-written class)
+[DmPath("/turf/closed/indestructible/grille")]
+public partial class turf_closed_indestructible_grille
 {
     // tg: code/game/turfs/closed/indestructible.dm:392
     public turf_closed_indestructible_grille()

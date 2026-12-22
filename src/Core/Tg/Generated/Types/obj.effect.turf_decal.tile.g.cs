@@ -1491,9 +1491,9 @@ public partial class obj_effect_turf_decal_tile_dark_tram : obj_effect_turf_deca
     }
 }
 
-// tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:142
-[DmPath("/obj/effect/turf_decal/tile/holiday"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_turf_decal_tile_holiday : obj_effect_turf_decal_tile
+// tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:142 (the var block of a hand-written class)
+[DmPath("/obj/effect/turf_decal/tile/holiday")]
+public partial class obj_effect_turf_decal_tile_holiday
 {
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:142
     public obj_effect_turf_decal_tile_holiday()
@@ -1504,7 +1504,7 @@ public partial class obj_effect_turf_decal_tile_holiday : obj_effect_turf_decal_
 }
 
 // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:152
-[DmPath("/obj/effect/turf_decal/tile/holiday/rainbow"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/turf_decal/tile/holiday/rainbow"), DmGeneratedOnly]
 public partial class obj_effect_turf_decal_tile_holiday_rainbow : obj_effect_turf_decal_tile_holiday
 {
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:152
@@ -1517,7 +1517,7 @@ public partial class obj_effect_turf_decal_tile_holiday_rainbow : obj_effect_tur
 }
 
 // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156
-[DmPath("/obj/effect/turf_decal/tile/holiday/rainbow/opposingcorners"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/turf_decal/tile/holiday/rainbow/opposingcorners"), DmGeneratedOnly]
 public partial class obj_effect_turf_decal_tile_holiday_rainbow_opposingcorners : obj_effect_turf_decal_tile_holiday_rainbow
 {
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156
@@ -1528,7 +1528,7 @@ public partial class obj_effect_turf_decal_tile_holiday_rainbow_opposingcorners 
 }
 
 // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156
-[DmPath("/obj/effect/turf_decal/tile/holiday/rainbow/half"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/turf_decal/tile/holiday/rainbow/half"), DmGeneratedOnly]
 public partial class obj_effect_turf_decal_tile_holiday_rainbow_half : obj_effect_turf_decal_tile_holiday_rainbow
 {
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156
@@ -1539,7 +1539,7 @@ public partial class obj_effect_turf_decal_tile_holiday_rainbow_half : obj_effec
 }
 
 // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156
-[DmPath("/obj/effect/turf_decal/tile/holiday/rainbow/half/contrasted"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/turf_decal/tile/holiday/rainbow/half/contrasted"), DmGeneratedOnly]
 public partial class obj_effect_turf_decal_tile_holiday_rainbow_half_contrasted : obj_effect_turf_decal_tile_holiday_rainbow_half
 {
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156
@@ -1550,7 +1550,7 @@ public partial class obj_effect_turf_decal_tile_holiday_rainbow_half_contrasted 
 }
 
 // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156
-[DmPath("/obj/effect/turf_decal/tile/holiday/rainbow/anticorner"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/turf_decal/tile/holiday/rainbow/anticorner"), DmGeneratedOnly]
 public partial class obj_effect_turf_decal_tile_holiday_rainbow_anticorner : obj_effect_turf_decal_tile_holiday_rainbow
 {
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156
@@ -1561,7 +1561,7 @@ public partial class obj_effect_turf_decal_tile_holiday_rainbow_anticorner : obj
 }
 
 // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156
-[DmPath("/obj/effect/turf_decal/tile/holiday/rainbow/anticorner/contrasted"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/turf_decal/tile/holiday/rainbow/anticorner/contrasted"), DmGeneratedOnly]
 public partial class obj_effect_turf_decal_tile_holiday_rainbow_anticorner_contrasted : obj_effect_turf_decal_tile_holiday_rainbow_anticorner
 {
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156
@@ -1572,7 +1572,7 @@ public partial class obj_effect_turf_decal_tile_holiday_rainbow_anticorner_contr
 }
 
 // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156
-[DmPath("/obj/effect/turf_decal/tile/holiday/rainbow/fourcorners"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/turf_decal/tile/holiday/rainbow/fourcorners"), DmGeneratedOnly]
 public partial class obj_effect_turf_decal_tile_holiday_rainbow_fourcorners : obj_effect_turf_decal_tile_holiday_rainbow
 {
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156
@@ -1583,7 +1583,7 @@ public partial class obj_effect_turf_decal_tile_holiday_rainbow_fourcorners : ob
 }
 
 // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156
-[DmPath("/obj/effect/turf_decal/tile/holiday/rainbow/full"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/turf_decal/tile/holiday/rainbow/full"), DmGeneratedOnly]
 public partial class obj_effect_turf_decal_tile_holiday_rainbow_full : obj_effect_turf_decal_tile_holiday_rainbow
 {
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156
@@ -1594,7 +1594,7 @@ public partial class obj_effect_turf_decal_tile_holiday_rainbow_full : obj_effec
 }
 
 // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156
-[DmPath("/obj/effect/turf_decal/tile/holiday/rainbow/diagonal_centre"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/turf_decal/tile/holiday/rainbow/diagonal_centre"), DmGeneratedOnly]
 public partial class obj_effect_turf_decal_tile_holiday_rainbow_diagonal_centre : obj_effect_turf_decal_tile_holiday_rainbow
 {
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156
@@ -1605,7 +1605,7 @@ public partial class obj_effect_turf_decal_tile_holiday_rainbow_diagonal_centre 
 }
 
 // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156
-[DmPath("/obj/effect/turf_decal/tile/holiday/rainbow/diagonal_edge"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/turf_decal/tile/holiday/rainbow/diagonal_edge"), DmGeneratedOnly]
 public partial class obj_effect_turf_decal_tile_holiday_rainbow_diagonal_edge : obj_effect_turf_decal_tile_holiday_rainbow
 {
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156
@@ -1616,7 +1616,7 @@ public partial class obj_effect_turf_decal_tile_holiday_rainbow_diagonal_edge : 
 }
 
 // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156
-[DmPath("/obj/effect/turf_decal/tile/holiday/rainbow/tram"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/turf_decal/tile/holiday/rainbow/tram"), DmGeneratedOnly]
 public partial class obj_effect_turf_decal_tile_holiday_rainbow_tram : obj_effect_turf_decal_tile_holiday_rainbow
 {
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156
@@ -1627,7 +1627,7 @@ public partial class obj_effect_turf_decal_tile_holiday_rainbow_tram : obj_effec
 }
 
 // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:159
-[DmPath("/obj/effect/turf_decal/tile/holiday/random"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/turf_decal/tile/holiday/random"), DmGeneratedOnly]
 public partial class obj_effect_turf_decal_tile_holiday_random : obj_effect_turf_decal_tile_holiday
 {
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:159
@@ -1640,7 +1640,7 @@ public partial class obj_effect_turf_decal_tile_holiday_random : obj_effect_turf
 }
 
 // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163
-[DmPath("/obj/effect/turf_decal/tile/holiday/random/opposingcorners"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/turf_decal/tile/holiday/random/opposingcorners"), DmGeneratedOnly]
 public partial class obj_effect_turf_decal_tile_holiday_random_opposingcorners : obj_effect_turf_decal_tile_holiday_random
 {
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163
@@ -1651,7 +1651,7 @@ public partial class obj_effect_turf_decal_tile_holiday_random_opposingcorners :
 }
 
 // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163
-[DmPath("/obj/effect/turf_decal/tile/holiday/random/half"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/turf_decal/tile/holiday/random/half"), DmGeneratedOnly]
 public partial class obj_effect_turf_decal_tile_holiday_random_half : obj_effect_turf_decal_tile_holiday_random
 {
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163
@@ -1662,7 +1662,7 @@ public partial class obj_effect_turf_decal_tile_holiday_random_half : obj_effect
 }
 
 // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163
-[DmPath("/obj/effect/turf_decal/tile/holiday/random/half/contrasted"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/turf_decal/tile/holiday/random/half/contrasted"), DmGeneratedOnly]
 public partial class obj_effect_turf_decal_tile_holiday_random_half_contrasted : obj_effect_turf_decal_tile_holiday_random_half
 {
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163
@@ -1673,7 +1673,7 @@ public partial class obj_effect_turf_decal_tile_holiday_random_half_contrasted :
 }
 
 // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163
-[DmPath("/obj/effect/turf_decal/tile/holiday/random/anticorner"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/turf_decal/tile/holiday/random/anticorner"), DmGeneratedOnly]
 public partial class obj_effect_turf_decal_tile_holiday_random_anticorner : obj_effect_turf_decal_tile_holiday_random
 {
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163
@@ -1684,7 +1684,7 @@ public partial class obj_effect_turf_decal_tile_holiday_random_anticorner : obj_
 }
 
 // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163
-[DmPath("/obj/effect/turf_decal/tile/holiday/random/anticorner/contrasted"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/turf_decal/tile/holiday/random/anticorner/contrasted"), DmGeneratedOnly]
 public partial class obj_effect_turf_decal_tile_holiday_random_anticorner_contrasted : obj_effect_turf_decal_tile_holiday_random_anticorner
 {
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163
@@ -1695,7 +1695,7 @@ public partial class obj_effect_turf_decal_tile_holiday_random_anticorner_contra
 }
 
 // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163
-[DmPath("/obj/effect/turf_decal/tile/holiday/random/fourcorners"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/turf_decal/tile/holiday/random/fourcorners"), DmGeneratedOnly]
 public partial class obj_effect_turf_decal_tile_holiday_random_fourcorners : obj_effect_turf_decal_tile_holiday_random
 {
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163
@@ -1706,7 +1706,7 @@ public partial class obj_effect_turf_decal_tile_holiday_random_fourcorners : obj
 }
 
 // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163
-[DmPath("/obj/effect/turf_decal/tile/holiday/random/full"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/turf_decal/tile/holiday/random/full"), DmGeneratedOnly]
 public partial class obj_effect_turf_decal_tile_holiday_random_full : obj_effect_turf_decal_tile_holiday_random
 {
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163
@@ -1717,7 +1717,7 @@ public partial class obj_effect_turf_decal_tile_holiday_random_full : obj_effect
 }
 
 // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163
-[DmPath("/obj/effect/turf_decal/tile/holiday/random/diagonal_centre"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/turf_decal/tile/holiday/random/diagonal_centre"), DmGeneratedOnly]
 public partial class obj_effect_turf_decal_tile_holiday_random_diagonal_centre : obj_effect_turf_decal_tile_holiday_random
 {
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163
@@ -1728,7 +1728,7 @@ public partial class obj_effect_turf_decal_tile_holiday_random_diagonal_centre :
 }
 
 // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163
-[DmPath("/obj/effect/turf_decal/tile/holiday/random/diagonal_edge"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/turf_decal/tile/holiday/random/diagonal_edge"), DmGeneratedOnly]
 public partial class obj_effect_turf_decal_tile_holiday_random_diagonal_edge : obj_effect_turf_decal_tile_holiday_random
 {
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163
@@ -1739,7 +1739,7 @@ public partial class obj_effect_turf_decal_tile_holiday_random_diagonal_edge : o
 }
 
 // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163
-[DmPath("/obj/effect/turf_decal/tile/holiday/random/tram"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/turf_decal/tile/holiday/random/tram"), DmGeneratedOnly]
 public partial class obj_effect_turf_decal_tile_holiday_random_tram : obj_effect_turf_decal_tile_holiday_random
 {
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163

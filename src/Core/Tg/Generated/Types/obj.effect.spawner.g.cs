@@ -43,9 +43,9 @@ public partial class obj_effect_spawner_foam_starter_small : obj_effect_spawner_
     }
 }
 
-// tg: code/game/objects/effects/spawners/bombspawner.dm:6
-[DmPath("/obj/effect/spawner/newbomb"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_newbomb : obj_effect_spawner
+// tg: code/game/objects/effects/spawners/bombspawner.dm:6 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/newbomb")]
+public partial class obj_effect_spawner_newbomb
 {
     public datum_gas_mixture first_gasmix; // tg: code/game/objects/effects/spawners/bombspawner.dm:12
     public datum_gas_mixture second_gasmix; // tg: code/game/objects/effects/spawners/bombspawner.dm:13
@@ -59,25 +59,25 @@ public partial class obj_effect_spawner_newbomb : obj_effect_spawner
     }
 }
 
-// tg: code/game/objects/effects/spawners/bombspawner.dm:42
-[DmPath("/obj/effect/spawner/newbomb/plasma"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_newbomb_plasma : obj_effect_spawner_newbomb { }
+// tg: code/game/objects/effects/spawners/bombspawner.dm:42 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/newbomb/plasma")]
+public partial class obj_effect_spawner_newbomb_plasma { }
 
-// tg: code/game/objects/effects/spawners/bombspawner.dm:55
-[DmPath("/obj/effect/spawner/newbomb/tritium"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_newbomb_tritium : obj_effect_spawner_newbomb { }
+// tg: code/game/objects/effects/spawners/bombspawner.dm:55 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/newbomb/tritium")]
+public partial class obj_effect_spawner_newbomb_tritium { }
 
-// tg: code/game/objects/effects/spawners/bombspawner.dm:70
-[DmPath("/obj/effect/spawner/newbomb/isolated_tritium"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_newbomb_isolated_tritium : obj_effect_spawner_newbomb { }
+// tg: code/game/objects/effects/spawners/bombspawner.dm:70 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/newbomb/isolated_tritium")]
+public partial class obj_effect_spawner_newbomb_isolated_tritium { }
 
-// tg: code/game/objects/effects/spawners/bombspawner.dm:85
-[DmPath("/obj/effect/spawner/newbomb/noblium"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_newbomb_noblium : obj_effect_spawner_newbomb { }
+// tg: code/game/objects/effects/spawners/bombspawner.dm:85 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/newbomb/noblium")]
+public partial class obj_effect_spawner_newbomb_noblium { }
 
-// tg: code/game/objects/effects/spawners/bombspawner.dm:98
-[DmPath("/obj/effect/spawner/newbomb/pressure"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_newbomb_pressure : obj_effect_spawner_newbomb { }
+// tg: code/game/objects/effects/spawners/bombspawner.dm:98 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/newbomb/pressure")]
+public partial class obj_effect_spawner_newbomb_pressure { }
 
 // tg: code/game/objects/effects/spawners/costume.dm:2 (the var block of a hand-written class)
 [DmPath("/obj/effect/spawner/costume")]
@@ -1956,9 +1956,9 @@ public partial class obj_effect_spawner_random_bedsheet_any_double : obj_effect_
     }
 }
 
-// tg: code/game/objects/effects/spawners/random/biome_mobs.dm:2
-[DmPath("/obj/effect/spawner/random/biome_mob"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_random_biome_mob : obj_effect_spawner_random
+// tg: code/game/objects/effects/spawners/random/biome_mobs.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/random/biome_mob")]
+public partial class obj_effect_spawner_random_biome_mob
 {
     // tg: code/game/objects/effects/spawners/random/biome_mobs.dm:2
     public obj_effect_spawner_random_biome_mob()
@@ -1980,7 +1980,7 @@ public partial class obj_effect_spawner_random_biome_mob : obj_effect_spawner_ra
 }
 
 // tg: code/game/objects/effects/spawners/random/biome_mobs.dm:29
-[DmPath("/obj/effect/spawner/random/biome_mob/grass"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/spawner/random/biome_mob/grass"), DmGeneratedOnly]
 public partial class obj_effect_spawner_random_biome_mob_grass : obj_effect_spawner_random_biome_mob
 {
     // tg: code/game/objects/effects/spawners/random/biome_mobs.dm:29
@@ -1991,12 +1991,12 @@ public partial class obj_effect_spawner_random_biome_mob_grass : obj_effect_spaw
     }
 }
 
-// tg: code/game/objects/effects/spawners/random/biome_mobs.dm:200
-[DmPath("/obj/effect/spawner/random/biome_mob/grass/shuttle_only"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_random_biome_mob_grass_shuttle_only : obj_effect_spawner_random_biome_mob_grass { }
+// tg: code/game/objects/effects/spawners/random/biome_mobs.dm:200 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/random/biome_mob/grass/shuttle_only")]
+public partial class obj_effect_spawner_random_biome_mob_grass_shuttle_only { }
 
 // tg: code/game/objects/effects/spawners/random/biome_mobs.dm:49
-[DmPath("/obj/effect/spawner/random/biome_mob/fairy"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/spawner/random/biome_mob/fairy"), DmGeneratedOnly]
 public partial class obj_effect_spawner_random_biome_mob_fairy : obj_effect_spawner_random_biome_mob
 {
     // tg: code/game/objects/effects/spawners/random/biome_mobs.dm:49
@@ -2007,12 +2007,12 @@ public partial class obj_effect_spawner_random_biome_mob_fairy : obj_effect_spaw
     }
 }
 
-// tg: code/game/objects/effects/spawners/random/biome_mobs.dm:205
-[DmPath("/obj/effect/spawner/random/biome_mob/fairy/shuttle_only"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_random_biome_mob_fairy_shuttle_only : obj_effect_spawner_random_biome_mob_fairy { }
+// tg: code/game/objects/effects/spawners/random/biome_mobs.dm:205 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/random/biome_mob/fairy/shuttle_only")]
+public partial class obj_effect_spawner_random_biome_mob_fairy_shuttle_only { }
 
 // tg: code/game/objects/effects/spawners/random/biome_mobs.dm:60
-[DmPath("/obj/effect/spawner/random/biome_mob/snow"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/spawner/random/biome_mob/snow"), DmGeneratedOnly]
 public partial class obj_effect_spawner_random_biome_mob_snow : obj_effect_spawner_random_biome_mob
 {
     // tg: code/game/objects/effects/spawners/random/biome_mobs.dm:60
@@ -2023,12 +2023,12 @@ public partial class obj_effect_spawner_random_biome_mob_snow : obj_effect_spawn
     }
 }
 
-// tg: code/game/objects/effects/spawners/random/biome_mobs.dm:215
-[DmPath("/obj/effect/spawner/random/biome_mob/snow/shuttle_only"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_random_biome_mob_snow_shuttle_only : obj_effect_spawner_random_biome_mob_snow { }
+// tg: code/game/objects/effects/spawners/random/biome_mobs.dm:215 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/random/biome_mob/snow/shuttle_only")]
+public partial class obj_effect_spawner_random_biome_mob_snow_shuttle_only { }
 
 // tg: code/game/objects/effects/spawners/random/biome_mobs.dm:76
-[DmPath("/obj/effect/spawner/random/biome_mob/jungle"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/spawner/random/biome_mob/jungle"), DmGeneratedOnly]
 public partial class obj_effect_spawner_random_biome_mob_jungle : obj_effect_spawner_random_biome_mob
 {
     // tg: code/game/objects/effects/spawners/random/biome_mobs.dm:76
@@ -2039,12 +2039,12 @@ public partial class obj_effect_spawner_random_biome_mob_jungle : obj_effect_spa
     }
 }
 
-// tg: code/game/objects/effects/spawners/random/biome_mobs.dm:210
-[DmPath("/obj/effect/spawner/random/biome_mob/jungle/shuttle_only"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_random_biome_mob_jungle_shuttle_only : obj_effect_spawner_random_biome_mob_jungle { }
+// tg: code/game/objects/effects/spawners/random/biome_mobs.dm:210 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/random/biome_mob/jungle/shuttle_only")]
+public partial class obj_effect_spawner_random_biome_mob_jungle_shuttle_only { }
 
 // tg: code/game/objects/effects/spawners/random/biome_mobs.dm:84
-[DmPath("/obj/effect/spawner/random/biome_mob/lavaland"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/spawner/random/biome_mob/lavaland"), DmGeneratedOnly]
 public partial class obj_effect_spawner_random_biome_mob_lavaland : obj_effect_spawner_random_biome_mob
 {
     // tg: code/game/objects/effects/spawners/random/biome_mobs.dm:84
@@ -2055,12 +2055,12 @@ public partial class obj_effect_spawner_random_biome_mob_lavaland : obj_effect_s
     }
 }
 
-// tg: code/game/objects/effects/spawners/random/biome_mobs.dm:220
-[DmPath("/obj/effect/spawner/random/biome_mob/lavaland/shuttle_only"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_random_biome_mob_lavaland_shuttle_only : obj_effect_spawner_random_biome_mob_lavaland { }
+// tg: code/game/objects/effects/spawners/random/biome_mobs.dm:220 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/random/biome_mob/lavaland/shuttle_only")]
+public partial class obj_effect_spawner_random_biome_mob_lavaland_shuttle_only { }
 
 // tg: code/game/objects/effects/spawners/random/biome_mobs.dm:100
-[DmPath("/obj/effect/spawner/random/biome_mob/beach"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/spawner/random/biome_mob/beach"), DmGeneratedOnly]
 public partial class obj_effect_spawner_random_biome_mob_beach : obj_effect_spawner_random_biome_mob
 {
     // tg: code/game/objects/effects/spawners/random/biome_mobs.dm:100
@@ -2071,12 +2071,12 @@ public partial class obj_effect_spawner_random_biome_mob_beach : obj_effect_spaw
     }
 }
 
-// tg: code/game/objects/effects/spawners/random/biome_mobs.dm:225
-[DmPath("/obj/effect/spawner/random/biome_mob/beach/shuttle_only"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_random_biome_mob_beach_shuttle_only : obj_effect_spawner_random_biome_mob_beach { }
+// tg: code/game/objects/effects/spawners/random/biome_mobs.dm:225 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/random/biome_mob/beach/shuttle_only")]
+public partial class obj_effect_spawner_random_biome_mob_beach_shuttle_only { }
 
 // tg: code/game/objects/effects/spawners/random/biome_mobs.dm:109
-[DmPath("/obj/effect/spawner/random/biome_mob/maint"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/spawner/random/biome_mob/maint"), DmGeneratedOnly]
 public partial class obj_effect_spawner_random_biome_mob_maint : obj_effect_spawner_random_biome_mob
 {
     // tg: code/game/objects/effects/spawners/random/biome_mobs.dm:109
@@ -2087,12 +2087,12 @@ public partial class obj_effect_spawner_random_biome_mob_maint : obj_effect_spaw
     }
 }
 
-// tg: code/game/objects/effects/spawners/random/biome_mobs.dm:230
-[DmPath("/obj/effect/spawner/random/biome_mob/maint/shuttle_only"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_random_biome_mob_maint_shuttle_only : obj_effect_spawner_random_biome_mob_maint { }
+// tg: code/game/objects/effects/spawners/random/biome_mobs.dm:230 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/random/biome_mob/maint/shuttle_only")]
+public partial class obj_effect_spawner_random_biome_mob_maint_shuttle_only { }
 
 // tg: code/game/objects/effects/spawners/random/biome_mobs.dm:126
-[DmPath("/obj/effect/spawner/random/biome_mob/hostile"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/spawner/random/biome_mob/hostile"), DmGeneratedOnly]
 public partial class obj_effect_spawner_random_biome_mob_hostile : obj_effect_spawner_random_biome_mob
 {
     // tg: code/game/objects/effects/spawners/random/biome_mobs.dm:126
@@ -2103,12 +2103,12 @@ public partial class obj_effect_spawner_random_biome_mob_hostile : obj_effect_sp
     }
 }
 
-// tg: code/game/objects/effects/spawners/random/biome_mobs.dm:235
-[DmPath("/obj/effect/spawner/random/biome_mob/hostile/shuttle_only"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_random_biome_mob_hostile_shuttle_only : obj_effect_spawner_random_biome_mob_hostile { }
+// tg: code/game/objects/effects/spawners/random/biome_mobs.dm:235 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/random/biome_mob/hostile/shuttle_only")]
+public partial class obj_effect_spawner_random_biome_mob_hostile_shuttle_only { }
 
 // tg: code/game/objects/effects/spawners/random/biome_mobs.dm:184
-[DmPath("/obj/effect/spawner/random/biome_mob/clown"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/spawner/random/biome_mob/clown"), DmGeneratedOnly]
 public partial class obj_effect_spawner_random_biome_mob_clown : obj_effect_spawner_random_biome_mob
 {
     // tg: code/game/objects/effects/spawners/random/biome_mobs.dm:184
@@ -3050,9 +3050,9 @@ public partial class obj_effect_spawner_random_decoration_glowstick : obj_effect
     }
 }
 
-// tg: code/game/objects/effects/spawners/random/decoration.dm:118
-[DmPath("/obj/effect/spawner/random/decoration/glowstick/on"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_random_decoration_glowstick_on : obj_effect_spawner_random_decoration_glowstick
+// tg: code/game/objects/effects/spawners/random/decoration.dm:118 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/random/decoration/glowstick/on")]
+public partial class obj_effect_spawner_random_decoration_glowstick_on
 {
     // tg: code/game/objects/effects/spawners/random/decoration.dm:118
     public obj_effect_spawner_random_decoration_glowstick_on()
@@ -6803,9 +6803,9 @@ public partial class obj_effect_spawner_random_weapon : obj_effect_spawner_rando
     }
 }
 
-// tg: code/game/objects/effects/spawners/random/weapon.dm:5
-[DmPath("/obj/effect/spawner/random/weapon/full_gun"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_random_weapon_full_gun : obj_effect_spawner_random_weapon
+// tg: code/game/objects/effects/spawners/random/weapon.dm:5 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/random/weapon/full_gun")]
+public partial class obj_effect_spawner_random_weapon_full_gun
 {
     // tg: code/game/objects/effects/spawners/random/weapon.dm:5
     public obj_effect_spawner_random_weapon_full_gun()

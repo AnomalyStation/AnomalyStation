@@ -420,3 +420,19 @@ public partial class turf_open_misc_asteroid_basalt_smooth : turf_open_misc_aste
         await DmTask.CompletedTask;
     }
 }
+
+// tg: code/game/turfs/open/asteroid.dm:433
+public partial class turf_open_misc_asteroid_snow_ice : turf_open_misc_asteroid_snow
+{
+    // tg: code/game/turfs/open/asteroid.dm:447
+    public override object break_tile()
+    {
+        return FALSE;
+    }
+
+    // tg: code/game/turfs/open/asteroid.dm:450
+    public override object burn_tile()
+    {
+        return FALSE;
+    }
+}

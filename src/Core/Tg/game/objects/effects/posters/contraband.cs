@@ -182,3 +182,33 @@ public partial class obj_structure_sign_poster_contraband_fake_bombable : obj_st
         playsound(loc, Dm.resource("sound/items/handling/paper_drop.ogg"), 50, TRUE);
     }
 }
+
+// tg: code/game/objects/effects/posters/contraband.dm:494
+public partial class obj_structure_sign_poster_contraband_little_fruits : obj_structure_sign_poster_contraband
+{
+    public override async DmTask<object> examine_more(mob user = null)
+    {
+        DmList dot = await base.examine_more(user) as DmList ?? Dm.list();
+        Dm.append(ref dot, span_notice(I18n.T("<i>You browse some of the poster's information...</i>")));
+        Dm.append(ref dot, "\t" + span_info(I18n.T("Oh no, there's been a terrible accident at the Little Fruits factory! We shrunk the fruits!")));
+        Dm.append(ref dot, "\t" + span_info(I18n.T("Wait, hang on, that's what we've always done! That's right, at Little Fruits our gummy candies are made to be as healthy as the real deal, but smaller and sweeter, too!")));
+        Dm.append(ref dot, "\t" + span_info(I18n.T("Get yourself a bag of our Classic Mix today, or perhaps you're interested in our other options? See our full range today on the extranet at little_fruits.kr.tg.")));
+        Dm.append(ref dot, "\t" + span_info(I18n.T("Little Fruits: Size Matters.")));
+        return dot;
+    }
+}
+
+// tg: code/game/objects/effects/posters/contraband.dm:580
+public partial class obj_structure_sign_poster_contraband_rush_propaganda : obj_structure_sign_poster_contraband
+{
+    public override async DmTask<object> examine_more(mob user = null)
+    {
+        DmList dot = await base.examine_more(user) as DmList ?? Dm.list();
+        Dm.append(ref dot, span_notice(I18n.T("<i>You browse some of the poster's information...</i>")));
+        Dm.append(ref dot, "\t" + span_info(I18n.T("TerraGov needs you!")));
+        Dm.append(ref dot, "\t" + span_info(I18n.T("A new life in the colonies awaits intrepid adventurers! All registered colonists are guaranteed transport, land and subsidies!")));
+        Dm.append(ref dot, "\t" + span_info(I18n.T("You could join the legacy of hardworking humans who settled such new frontiers as Mars, Adasta or Saint Mungo!")));
+        Dm.append(ref dot, "\t" + span_info(I18n.T("To apply, inquire at your nearest Colonial Affairs office for evaluation. Our locations can be found at www.terra.gov/colonial_affairs.")));
+        return dot;
+    }
+}

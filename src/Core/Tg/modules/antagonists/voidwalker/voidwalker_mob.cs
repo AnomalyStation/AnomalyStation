@@ -216,10 +216,6 @@ public partial class mob_living_basic_voidwalker : mob_living_basic
         return dot;
     }
 
-    // tg: code/__DEFINES/is_helpers.dm:367  #define is_area_nearby_station(checked_area)
-    private static bool is_area_nearby_station(area checked_area)
-        => istype(checked_area, typeof(area_space)) || istype(checked_area, typeof(area_space_nearstation)) || istype(checked_area, typeof(area_station_asteroid));
-
     // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:204
     public override async DmTask<object> death(object gibbed = null, params object[] __extra)
     {

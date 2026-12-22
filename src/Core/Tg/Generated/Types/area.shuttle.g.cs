@@ -307,9 +307,9 @@ public partial class area_shuttle_transit : area_shuttle
     }
 }
 
-// tg: code/game/area/areas/shuttles.dm:129
-[DmPath("/area/shuttle/arrival"), DmGeneratedOnly, DmInert]
-public partial class area_shuttle_arrival : area_shuttle
+// tg: code/game/area/areas/shuttles.dm:129 (the var block of a hand-written class)
+[DmPath("/area/shuttle/arrival")]
+public partial class area_shuttle_arrival
 {
     // tg: code/game/area/areas/shuttles.dm:129
     public area_shuttle_arrival()

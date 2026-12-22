@@ -551,9 +551,9 @@ public partial class turf_open_misc_asteroid_snow_icemoon_do_not_scrape : turf_o
     }
 }
 
-// tg: code/game/turfs/open/asteroid.dm:433
-[DmPath("/turf/open/misc/asteroid/snow/ice"), DmGeneratedOnly, DmInert]
-public partial class turf_open_misc_asteroid_snow_ice : turf_open_misc_asteroid_snow
+// tg: code/game/turfs/open/asteroid.dm:433 (the var block of a hand-written class)
+[DmPath("/turf/open/misc/asteroid/snow/ice")]
+public partial class turf_open_misc_asteroid_snow_ice
 {
     // tg: code/game/turfs/open/asteroid.dm:433
     public turf_open_misc_asteroid_snow_ice()
@@ -575,7 +575,7 @@ public partial class turf_open_misc_asteroid_snow_ice : turf_open_misc_asteroid_
 }
 
 // tg: code/game/turfs/open/asteroid.dm:454
-[DmPath("/turf/open/misc/asteroid/snow/ice/icemoon"), DmGeneratedOnly, DmInert]
+[DmPath("/turf/open/misc/asteroid/snow/ice/icemoon"), DmGeneratedOnly]
 public partial class turf_open_misc_asteroid_snow_ice_icemoon : turf_open_misc_asteroid_snow_ice
 {
     // tg: code/game/turfs/open/asteroid.dm:454
@@ -712,9 +712,9 @@ public partial class turf_open_misc_asteroid_plasma : turf_open_misc_asteroid
     }
 }
 
-// tg: code/game/turfs/open/basalt.dm:2
-[DmPath("/turf/open/misc/basalt"), DmGeneratedOnly, DmInert]
-public partial class turf_open_misc_basalt : turf_open_misc
+// tg: code/game/turfs/open/basalt.dm:2 (the var block of a hand-written class)
+[DmPath("/turf/open/misc/basalt")]
+public partial class turf_open_misc_basalt
 {
     // tg: code/game/turfs/open/basalt.dm:2
     public turf_open_misc_basalt()
@@ -729,7 +729,7 @@ public partial class turf_open_misc_basalt : turf_open_misc
 }
 
 // tg: code/game/turfs/open/basalt.dm:21
-[DmPath("/turf/open/misc/basalt/safe"), DmGeneratedOnly, DmInert]
+[DmPath("/turf/open/misc/basalt/safe"), DmGeneratedOnly]
 public partial class turf_open_misc_basalt_safe : turf_open_misc_basalt
 {
     // tg: code/game/turfs/open/basalt.dm:21
@@ -942,9 +942,9 @@ public partial class turf_open_misc_ice_icemoon_no_planet_atmos : turf_open_misc
     }
 }
 
-// tg: code/game/turfs/open/ice.dm:94
-[DmPath("/turf/open/misc/ice/icemoon/no_planet_atmos/holed"), DmGeneratedOnly, DmInert]
-public partial class turf_open_misc_ice_icemoon_no_planet_atmos_holed : turf_open_misc_ice_icemoon_no_planet_atmos { }
+// tg: code/game/turfs/open/ice.dm:94 (the var block of a hand-written class)
+[DmPath("/turf/open/misc/ice/icemoon/no_planet_atmos/holed")]
+public partial class turf_open_misc_ice_icemoon_no_planet_atmos_holed { }
 
 // tg: code/game/turfs/open/ice.dm:99
 [DmPath("/turf/open/misc/ice/temperate"), DmGeneratedOnly]
@@ -1197,9 +1197,9 @@ public partial class turf_open_misc_sandy_dirt
     }
 }
 
-// tg: code/game/turfs/open/sand.dm:114
-[DmPath("/turf/open/misc/ironsand"), DmGeneratedOnly, DmInert]
-public partial class turf_open_misc_ironsand : turf_open_misc
+// tg: code/game/turfs/open/sand.dm:114 (the var block of a hand-written class)
+[DmPath("/turf/open/misc/ironsand")]
+public partial class turf_open_misc_ironsand
 {
     // tg: code/game/turfs/open/sand.dm:114
     public turf_open_misc_ironsand()
@@ -1216,9 +1216,9 @@ public partial class turf_open_misc_ironsand : turf_open_misc
     }
 }
 
-// tg: code/game/turfs/open/snow.dm:2
-[DmPath("/turf/open/misc/snow"), DmGeneratedOnly, DmInert]
-public partial class turf_open_misc_snow : turf_open_misc
+// tg: code/game/turfs/open/snow.dm:2 (the var block of a hand-written class)
+[DmPath("/turf/open/misc/snow")]
+public partial class turf_open_misc_snow
 {
     // tg: code/game/turfs/open/snow.dm:2
     public turf_open_misc_snow()
@@ -1242,7 +1242,7 @@ public partial class turf_open_misc_snow : turf_open_misc
 }
 
 // tg: code/game/turfs/open/snow.dm:55
-[DmPath("/turf/open/misc/snow/actually_safe"), DmGeneratedOnly, DmInert]
+[DmPath("/turf/open/misc/snow/actually_safe"), DmGeneratedOnly]
 public partial class turf_open_misc_snow_actually_safe : turf_open_misc_snow
 {
     // tg: code/game/turfs/open/snow.dm:55

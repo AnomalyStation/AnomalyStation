@@ -617,9 +617,9 @@ public partial class area_icemoon_surface : area_icemoon
     }
 }
 
-// tg: code/game/area/areas/mining.dm:212
-[DmPath("/area/icemoon/surface/outdoors"), DmGeneratedOnly, DmInert]
-public partial class area_icemoon_surface_outdoors : area_icemoon_surface
+// tg: code/game/area/areas/mining.dm:212 (the var block of a hand-written class)
+[DmPath("/area/icemoon/surface/outdoors")]
+public partial class area_icemoon_surface_outdoors
 {
     // tg: code/game/area/areas/mining.dm:212
     public area_icemoon_surface_outdoors()
@@ -630,12 +630,12 @@ public partial class area_icemoon_surface_outdoors : area_icemoon_surface
 }
 
 // tg: (implied by a subtype's path)
-[DmPath("/area/icemoon/surface/outdoors/nospawn"), DmGeneratedOnly, DmInert]
+[DmPath("/area/icemoon/surface/outdoors/nospawn"), DmGeneratedOnly]
 public partial class area_icemoon_surface_outdoors_nospawn : area_icemoon_surface_outdoors { }
 
-// tg: code/game/area/areas/mining.dm:224
-[DmPath("/area/icemoon/surface/outdoors/less_spawns"), DmGeneratedOnly, DmInert]
-public partial class area_icemoon_surface_outdoors_less_spawns : area_icemoon_surface_outdoors
+// tg: code/game/area/areas/mining.dm:224 (the var block of a hand-written class)
+[DmPath("/area/icemoon/surface/outdoors/less_spawns")]
+public partial class area_icemoon_surface_outdoors_less_spawns
 {
     // tg: code/game/area/areas/mining.dm:224
     public area_icemoon_surface_outdoors_less_spawns()
@@ -645,7 +645,7 @@ public partial class area_icemoon_surface_outdoors_less_spawns : area_icemoon_su
 }
 
 // tg: code/game/area/areas/mining.dm:236
-[DmPath("/area/icemoon/surface/outdoors/always_forested"), DmGeneratedOnly, DmInert]
+[DmPath("/area/icemoon/surface/outdoors/always_forested"), DmGeneratedOnly]
 public partial class area_icemoon_surface_outdoors_always_forested : area_icemoon_surface_outdoors
 {
     // tg: code/game/area/areas/mining.dm:236
@@ -658,7 +658,7 @@ public partial class area_icemoon_surface_outdoors_always_forested : area_icemoo
 }
 
 // tg: code/game/area/areas/mining.dm:241
-[DmPath("/area/icemoon/surface/outdoors/rocky"), DmGeneratedOnly, DmInert]
+[DmPath("/area/icemoon/surface/outdoors/rocky"), DmGeneratedOnly]
 public partial class area_icemoon_surface_outdoors_rocky : area_icemoon_surface_outdoors
 {
     // tg: code/game/area/areas/mining.dm:241
@@ -671,7 +671,7 @@ public partial class area_icemoon_surface_outdoors_rocky : area_icemoon_surface_
 }
 
 // tg: code/game/area/areas/mining.dm:246
-[DmPath("/area/icemoon/surface/outdoors/noteleport"), DmGeneratedOnly, DmInert]
+[DmPath("/area/icemoon/surface/outdoors/noteleport"), DmGeneratedOnly]
 public partial class area_icemoon_surface_outdoors_noteleport : area_icemoon_surface_outdoors
 {
     // tg: code/game/area/areas/mining.dm:246
@@ -682,7 +682,7 @@ public partial class area_icemoon_surface_outdoors_noteleport : area_icemoon_sur
 }
 
 // tg: code/game/area/areas/mining.dm:249
-[DmPath("/area/icemoon/surface/outdoors/noruins"), DmGeneratedOnly, DmInert]
+[DmPath("/area/icemoon/surface/outdoors/noruins"), DmGeneratedOnly]
 public partial class area_icemoon_surface_outdoors_noruins : area_icemoon_surface_outdoors
 {
     // tg: code/game/area/areas/mining.dm:249
@@ -695,7 +695,7 @@ public partial class area_icemoon_surface_outdoors_noruins : area_icemoon_surfac
 }
 
 // tg: code/game/area/areas/mining.dm:254
-[DmPath("/area/icemoon/surface/outdoors/labor_camp"), DmGeneratedOnly, DmInert]
+[DmPath("/area/icemoon/surface/outdoors/labor_camp"), DmGeneratedOnly]
 public partial class area_icemoon_surface_outdoors_labor_camp : area_icemoon_surface_outdoors
 {
     // tg: code/game/area/areas/mining.dm:254
@@ -707,7 +707,7 @@ public partial class area_icemoon_surface_outdoors_labor_camp : area_icemoon_sur
 }
 
 // tg: code/game/area/areas/mining.dm:258
-[DmPath("/area/icemoon/surface/outdoors/unexplored"), DmGeneratedOnly, DmInert]
+[DmPath("/area/icemoon/surface/outdoors/unexplored"), DmGeneratedOnly]
 public partial class area_icemoon_surface_outdoors_unexplored : area_icemoon_surface_outdoors
 {
     // tg: code/game/area/areas/mining.dm:258
@@ -718,9 +718,9 @@ public partial class area_icemoon_surface_outdoors_unexplored : area_icemoon_sur
     }
 }
 
-// tg: code/game/area/areas/mining.dm:262
-[DmPath("/area/icemoon/surface/outdoors/unexplored/rivers"), DmGeneratedOnly, DmInert]
-public partial class area_icemoon_surface_outdoors_unexplored_rivers : area_icemoon_surface_outdoors_unexplored
+// tg: code/game/area/areas/mining.dm:262 (the var block of a hand-written class)
+[DmPath("/area/icemoon/surface/outdoors/unexplored/rivers")]
+public partial class area_icemoon_surface_outdoors_unexplored_rivers
 {
     // tg: code/game/area/areas/mining.dm:262
     public area_icemoon_surface_outdoors_unexplored_rivers()
@@ -731,7 +731,7 @@ public partial class area_icemoon_surface_outdoors_unexplored_rivers : area_icem
 }
 
 // tg: code/game/area/areas/mining.dm:272
-[DmPath("/area/icemoon/surface/outdoors/unexplored/rivers/no_monsters"), DmGeneratedOnly, DmInert]
+[DmPath("/area/icemoon/surface/outdoors/unexplored/rivers/no_monsters"), DmGeneratedOnly]
 public partial class area_icemoon_surface_outdoors_unexplored_rivers_no_monsters : area_icemoon_surface_outdoors_unexplored_rivers
 {
     // tg: code/game/area/areas/mining.dm:272

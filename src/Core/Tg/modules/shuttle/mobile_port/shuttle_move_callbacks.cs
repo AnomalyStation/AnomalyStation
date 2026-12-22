@@ -708,3 +708,24 @@ public partial class obj_docking_port_stationary_public_mining_dock : obj_dockin
         return null;
     }
 }
+
+// Special movable stationary port, for your mothership shenanigans
+// tg: code/modules/shuttle/mobile_port/shuttle_move_callbacks.dm:434
+public partial class obj_docking_port_stationary_movable : obj_docking_port_stationary
+{
+    public override async DmTask<object> onShuttleMove(turf newT = null, turf oldT = null, DmList movement_force = null, object move_dir = null, obj_docking_port_stationary old_dock = null, obj_docking_port_mobile moving_dock = null)
+    {
+        if (!Dm.truthy(moving_dock.can_move_docking_ports) || old_dock == this)
+            return FALSE;
+
+        if (newT == oldT) // In case of in place shuttle rotation shenanigans.
+            return null;
+
+        if (loc != oldT) // This is for multi tile objects
+            return null;
+
+        await abstract_move(newT);
+
+        return TRUE;
+    }
+}

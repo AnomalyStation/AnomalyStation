@@ -62,3 +62,17 @@ public partial class obj_structure_sign_poster_official_plasma_effects : obj_str
         return dot;
     }
 }
+
+// tg: code/game/objects/effects/posters/official.dm:347
+public partial class obj_structure_sign_poster_official_jim_nortons : obj_structure_sign_poster_official
+{
+    public override async DmTask<object> examine_more(mob user = null)
+    {
+        DmList dot = await base.examine_more(user) as DmList ?? Dm.list();
+        Dm.append(ref dot, span_notice(I18n.T("<i>You browse some of the poster's information...</i>")));
+        Dm.append(ref dot, "\t" + span_info(I18n.T("From our roots in Trois-Rivières, we've worked to bring you the best coffee money can buy since 1965.")));
+        Dm.append(ref dot, "\t" + span_info(I18n.T("So stop by Jim's today- have a hot cup of coffee and a donut, and live like the Québécois do.")));
+        Dm.append(ref dot, "\t" + span_info(I18n.T("Jim Norton's Québécois Coffee: Toujours Le Bienvenu.")));
+        return dot;
+    }
+}

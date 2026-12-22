@@ -94,3 +94,16 @@ public sealed partial class TgState
 {
     internal DmList turf_open_misc_ice__tool_screentips;
 }
+
+///Ice turf with a fishing spot already dug
+// tg: code/game/turfs/open/ice.dm:91
+public partial class turf_open_misc_ice_icemoon_no_planet_atmos_holed : turf_open_misc_ice_icemoon_no_planet_atmos
+{
+    // tg: code/game/turfs/open/ice.dm:94
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        spawn_hole();
+        return dot;
+    }
+}

@@ -10,7 +10,7 @@ using Anomaly.Core.Kernel;
 namespace Anomaly.Core.Tg;
 
 // tg: code/game/turfs/open/space/space.dm:225 (the var block of a hand-written class)
-[DmPath("/turf/open/space/openspace"), DmInert]
+[DmPath("/turf/open/space/openspace")]
 public partial class turf_open_space_openspace
 {
     // tg: code/game/turfs/open/space/space.dm:225

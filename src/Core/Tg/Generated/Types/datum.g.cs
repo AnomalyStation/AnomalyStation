@@ -15534,9 +15534,9 @@ public partial class datum_map_generator_cave_generator_lavaland_ruin_version : 
     }
 }
 
-// tg: code/datums/mapgen/JungleGenerator.dm:6
-[DmPath("/datum/map_generator/jungle_generator"), DmGeneratedOnly, DmInert]
-public partial class datum_map_generator_jungle_generator : datum_map_generator
+// tg: code/datums/mapgen/JungleGenerator.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/map_generator/jungle_generator")]
+public partial class datum_map_generator_jungle_generator
 {
     public DmList possible_biomes; // tg: code/datums/mapgen/JungleGenerator.dm:6
     public float perlin_zoom = 65; // tg: code/datums/mapgen/JungleGenerator.dm:33
@@ -15727,9 +15727,9 @@ public partial class datum_map_generator_asteroid_filled : datum_map_generator_a
     }
 }
 
-// tg: code/modules/procedural_mapping/mapGenerators/cellular.dm:6
-[DmPath("/datum/map_generator/ca"), DmGeneratedOnly, DmInert]
-public partial class datum_map_generator_ca : datum_map_generator
+// tg: code/modules/procedural_mapping/mapGenerators/cellular.dm:6 (the vars the hand-written class does not declare)
+[DmPath("/datum/map_generator/ca")]
+public partial class datum_map_generator_ca
 {
     public DmList b_rule; // tg: code/modules/procedural_mapping/mapGenerators/cellular.dm:6
     public DmList s_rule; // tg: code/modules/procedural_mapping/mapGenerators/cellular.dm:7
@@ -15741,7 +15741,6 @@ public partial class datum_map_generator_ca : datum_map_generator
     public float width = 10; // tg: code/modules/procedural_mapping/mapGenerators/cellular.dm:13
     public float height = 10; // tg: code/modules/procedural_mapping/mapGenerators/cellular.dm:14
     public DmList type_map; // tg: code/modules/procedural_mapping/mapGenerators/cellular.dm:15
-    public Type start; // tg: code/modules/procedural_mapping/mapGenerators/cellular.dm:16
 
     // tg: code/modules/procedural_mapping/mapGenerators/cellular.dm:6
     protected internal override void dm_init_vars()
@@ -15754,7 +15753,7 @@ public partial class datum_map_generator_ca : datum_map_generator
 }
 
 // tg: code/modules/procedural_mapping/mapGenerators/cellular.dm:87
-[DmPath("/datum/map_generator/ca/caves"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/map_generator/ca/caves"), DmGeneratedOnly]
 public partial class datum_map_generator_ca_caves : datum_map_generator_ca
 {
     // tg: code/modules/procedural_mapping/mapGenerators/cellular.dm:90
@@ -15774,7 +15773,7 @@ public partial class datum_map_generator_ca_caves : datum_map_generator_ca
 }
 
 // tg: code/modules/procedural_mapping/mapGenerators/cellular.dm:93
-[DmPath("/datum/map_generator/ca/maze"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/map_generator/ca/maze"), DmGeneratedOnly]
 public partial class datum_map_generator_ca_maze : datum_map_generator_ca
 {
     // tg: code/modules/procedural_mapping/mapGenerators/cellular.dm:95
@@ -15829,9 +15828,9 @@ public partial class datum_map_generator_cult_floor : datum_map_generator_cult
     }
 }
 
-// tg: code/modules/procedural_mapping/mapGenerators/lava_river.dm:3
-[DmPath("/datum/map_generator/lavaland"), DmGeneratedOnly, DmInert]
-public partial class datum_map_generator_lavaland : datum_map_generator
+// tg: code/modules/procedural_mapping/mapGenerators/lava_river.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/map_generator/lavaland")]
+public partial class datum_map_generator_lavaland
 {
     public object start_z; // tg: code/modules/procedural_mapping/mapGenerators/lava_river.dm:3
     public float min_x = 0; // tg: code/modules/procedural_mapping/mapGenerators/lava_river.dm:4
@@ -15854,7 +15853,7 @@ public partial class datum_map_generator_lavaland : datum_map_generator
 }
 
 // tg: code/modules/procedural_mapping/mapGenerators/lavaland.dm:24
-[DmPath("/datum/map_generator/lavaland/ground_only"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/map_generator/lavaland/ground_only"), DmGeneratedOnly]
 public partial class datum_map_generator_lavaland_ground_only : datum_map_generator_lavaland
 {
     // tg: code/modules/procedural_mapping/mapGenerators/lavaland.dm:25
@@ -15872,7 +15871,7 @@ public partial class datum_map_generator_lavaland_ground_only : datum_map_genera
 }
 
 // tg: code/modules/procedural_mapping/mapGenerators/lavaland.dm:28
-[DmPath("/datum/map_generator/lavaland/dense_ores"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/map_generator/lavaland/dense_ores"), DmGeneratedOnly]
 public partial class datum_map_generator_lavaland_dense_ores : datum_map_generator_lavaland
 {
     // tg: code/modules/procedural_mapping/mapGenerators/lavaland.dm:29
@@ -15890,7 +15889,7 @@ public partial class datum_map_generator_lavaland_dense_ores : datum_map_generat
 }
 
 // tg: code/modules/procedural_mapping/mapGenerators/lavaland.dm:32
-[DmPath("/datum/map_generator/lavaland/normal_ores"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/map_generator/lavaland/normal_ores"), DmGeneratedOnly]
 public partial class datum_map_generator_lavaland_normal_ores : datum_map_generator_lavaland
 {
     // tg: code/modules/procedural_mapping/mapGenerators/lavaland.dm:33
@@ -15979,9 +15978,9 @@ public partial class datum_map_generator_repair_enclose_room : datum_map_generat
     }
 }
 
-// tg: code/modules/procedural_mapping/mapGenerators/repair.dm:88
-[DmPath("/datum/map_generator/repair/reload_station_map"), DmGeneratedOnly, DmInert]
-public partial class datum_map_generator_repair_reload_station_map : datum_map_generator_repair
+// tg: code/modules/procedural_mapping/mapGenerators/repair.dm:88 (the var block of a hand-written class)
+[DmPath("/datum/map_generator/repair/reload_station_map")]
+public partial class datum_map_generator_repair_reload_station_map
 {
     public float x_low = 0; // tg: code/modules/procedural_mapping/mapGenerators/repair.dm:89
     public float x_high = 0; // tg: code/modules/procedural_mapping/mapGenerators/repair.dm:90
@@ -16006,7 +16005,7 @@ public partial class datum_map_generator_repair_reload_station_map : datum_map_g
 }
 
 // tg: code/modules/procedural_mapping/mapGenerators/repair.dm:99
-[DmPath("/datum/map_generator/repair/reload_station_map/clean"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/map_generator/repair/reload_station_map/clean"), DmGeneratedOnly]
 public partial class datum_map_generator_repair_reload_station_map_clean : datum_map_generator_repair_reload_station_map
 {
     // tg: code/modules/procedural_mapping/mapGenerators/repair.dm:99
@@ -16018,7 +16017,7 @@ public partial class datum_map_generator_repair_reload_station_map_clean : datum
 }
 
 // tg: code/modules/procedural_mapping/mapGenerators/repair.dm:103
-[DmPath("/datum/map_generator/repair/reload_station_map/clean/in_place"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/map_generator/repair/reload_station_map/clean/in_place"), DmGeneratedOnly]
 public partial class datum_map_generator_repair_reload_station_map_clean_in_place : datum_map_generator_repair_reload_station_map_clean
 {
     // tg: code/modules/procedural_mapping/mapGenerators/repair.dm:104
@@ -34683,9 +34682,9 @@ public partial class datum_map_generator_module_bottom_layer_lavaland_mineral_de
     }
 }
 
-// tg: code/modules/procedural_mapping/mapGenerators/repair.dm:2
-[DmPath("/datum/map_generator_module/bottom_layer/repair_floor_plasteel"), DmGeneratedOnly, DmInert]
-public partial class datum_map_generator_module_bottom_layer_repair_floor_plasteel : datum_map_generator_module_bottom_layer
+// tg: code/modules/procedural_mapping/mapGenerators/repair.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/map_generator_module/bottom_layer/repair_floor_plasteel")]
+public partial class datum_map_generator_module_bottom_layer_repair_floor_plasteel
 {
     public float ignore_wall = 0; // tg: code/modules/procedural_mapping/mapGenerators/repair.dm:3
 
@@ -34704,7 +34703,7 @@ public partial class datum_map_generator_module_bottom_layer_repair_floor_plaste
 }
 
 // tg: code/modules/procedural_mapping/mapGenerators/repair.dm:12
-[DmPath("/datum/map_generator_module/bottom_layer/repair_floor_plasteel/flatten"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/map_generator_module/bottom_layer/repair_floor_plasteel/flatten"), DmGeneratedOnly]
 public partial class datum_map_generator_module_bottom_layer_repair_floor_plasteel_flatten : datum_map_generator_module_bottom_layer_repair_floor_plasteel
 {
     // tg: code/modules/procedural_mapping/mapGenerators/repair.dm:12
@@ -34988,17 +34987,17 @@ public partial class datum_map_generator_module_rand_rocks : datum_map_generator
     }
 }
 
-// tg: code/modules/procedural_mapping/mapGenerators/lava_river.dm:20
-[DmPath("/datum/map_generator_module/river"), DmGeneratedOnly, DmInert]
-public partial class datum_map_generator_module_river : datum_map_generator_module
+// tg: code/modules/procedural_mapping/mapGenerators/lava_river.dm:20 (the var block of a hand-written class)
+[DmPath("/datum/map_generator_module/river")]
+public partial class datum_map_generator_module_river
 {
     public Type river_type = typeof(turf_open_lava_smooth); // tg: code/modules/procedural_mapping/mapGenerators/lava_river.dm:20
     public float river_nodes = 3; // tg: code/modules/procedural_mapping/mapGenerators/lava_river.dm:21
 }
 
-// tg: code/modules/procedural_mapping/mapGenerators/repair.dm:19
-[DmPath("/datum/map_generator_module/reload_station_map"), DmGeneratedOnly, DmInert]
-public partial class datum_map_generator_module_reload_station_map : datum_map_generator_module { }
+// tg: code/modules/procedural_mapping/mapGenerators/repair.dm:19 (the var block of a hand-written class)
+[DmPath("/datum/map_generator_module/reload_station_map")]
+public partial class datum_map_generator_module_reload_station_map { }
 
 // tg: code/modules/procedural_mapping/mapGenerators/syndicate.dm:13
 [DmPath("/datum/map_generator_module/syndie_furniture"), DmGeneratedOnly]

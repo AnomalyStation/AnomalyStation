@@ -947,3 +947,34 @@ public partial class obj_item_circuit_component_firealarm : obj_item_circuit_com
         return null;
     }
 }
+
+// tg: code/game/machinery/firealarm.dm:634
+public partial class obj_machinery_firealarm_partyalarm : obj_machinery_firealarm
+{
+    // tg: code/game/machinery/firealarm.dm:638
+    public override void reset(mob user = null, float? silent = null)
+    {
+        if (!Dm.truthy(is_operational) || !Dm.truthy(can_reset))
+            return;
+        my_area.party = FALSE;
+        my_area.cut_overlay(TgState.Current.obj_machinery_firealarm_partyalarm__party_overlay);
+    }
+
+    // tg: code/game/machinery/firealarm.dm:644
+    public override void alarm(mob user = null, float? silent = null)
+    {
+        if (!Dm.truthy(is_operational) || !Dm.truthy(can_trigger))
+            return;
+        if (Dm.truthy(my_area.party) || is_area_nearby_station(my_area))
+            return;
+        TgState.Current.obj_machinery_firealarm_partyalarm__party_overlay ??= iconstate2appearance(Dm.resource("icons/area/areas_misc.dmi"), "party");
+        my_area.party = TRUE;
+        my_area.add_overlay(TgState.Current.obj_machinery_firealarm_partyalarm__party_overlay);
+    }
+}
+
+public sealed partial class TgState
+{
+    // tg: code/game/machinery/firealarm.dm:636  /obj/machinery/firealarm/partyalarm/var/static/party_overlay
+    internal object obj_machinery_firealarm_partyalarm__party_overlay;
+}

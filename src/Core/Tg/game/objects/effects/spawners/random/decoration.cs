@@ -25,3 +25,16 @@ public partial class obj_effect_spawner_random_decoration_statue : obj_effect_sp
         return statue;
     }
 }
+
+// tg: code/game/objects/effects/spawners/random/decoration.dm:118
+public partial class obj_effect_spawner_random_decoration_glowstick_on : obj_effect_spawner_random_decoration_glowstick
+{
+    // tg: code/game/objects/effects/spawners/random/decoration.dm:130
+    public override async DmTask<object> make_item(object spawn_loc = null, object type_path_to_make = null)
+    {
+        object dot = await base.make_item(spawn_loc, type_path_to_make);
+        obj_item_flashlight_glowstick glowstick = dot as obj_item_flashlight_glowstick;
+        await glowstick.set_light_on(TRUE);
+        return dot;
+    }
+}

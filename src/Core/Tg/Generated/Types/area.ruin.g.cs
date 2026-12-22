@@ -317,9 +317,9 @@ public partial class area_ruin_powered_shuttle_medium_3 : area_ruin_powered_shut
 [DmPath("/area/ruin/powered/shuttle/medium_4"), DmGeneratedOnly]
 public partial class area_ruin_powered_shuttle_medium_4 : area_ruin_powered_shuttle { }
 
-// tg: code/game/area/areas/ruins/icemoon.dm:27
-[DmPath("/area/ruin/comms_agent"), DmGeneratedOnly, DmInert]
-public partial class area_ruin_comms_agent : area_ruin
+// tg: code/game/area/areas/ruins/icemoon.dm:27 (the var block of a hand-written class)
+[DmPath("/area/ruin/comms_agent")]
+public partial class area_ruin_comms_agent
 {
     // tg: code/game/area/areas/ruins/icemoon.dm:27
     public area_ruin_comms_agent()
@@ -330,7 +330,7 @@ public partial class area_ruin_comms_agent : area_ruin
 }
 
 // tg: code/game/area/areas/ruins/icemoon.dm:35
-[DmPath("/area/ruin/comms_agent/maint"), DmGeneratedOnly, DmInert]
+[DmPath("/area/ruin/comms_agent/maint"), DmGeneratedOnly]
 public partial class area_ruin_comms_agent_maint : area_ruin_comms_agent
 {
     // tg: code/game/area/areas/ruins/icemoon.dm:35

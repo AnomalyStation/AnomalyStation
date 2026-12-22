@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M3 P2: the file, but what the port does not have yet: the open turf's wet floor (/turf/open/copyTurf). M4b slice 1 (the air that moves): the atmos adjacency, the active-turf
+// M3 P2: the file (the open turf's copyTurf at its end). M4b slice 1 (the air that moves): the atmos adjacency, the active-turf
 // bookkeeping, the inherited air (CHANGETURF_INHERIT_AIR) and Assimilate_Air. M7 lumcount: the lighting corners and the
 // directional opacity (the lighting object is the turf's mark, DV85) and the space starlight. M10 slice G2: the global
 // blacklisted_automated_baseturfs (:2), which the baseturf helpers read (baseturfs.dm). The shuttle ceiling a shuttle's new hull
@@ -689,15 +689,20 @@ public partial class turf_open : turf
     // tg: code/game/turfs/change_turf.dm:40
     public override async DmTask<object> copyTurf(turf copy_to_turf = null, float? copy_air = null, object flags = null)
     {
+        copy_air ??= FALSE;
         object dot = await base.copyTurf(copy_to_turf, copy_air, flags);
-        turf_open copy = (turf_open)dot; // the turf as it is after the change
-        if (GetComponent(typeof(datum_component_wet_floor)) is datum_component_wet_floor slip)
+        // TURF-IDENTITY: tg's copy_to_turf names the location, which the parent may have changed
+        turf_open target = turf.dm_identity(copy_to_turf) as turf_open;
+        if (target == null)
+            throw Dm.CRASH("ASSERT: copy_to_turf is not an open turf", "code/game/turfs/change_turf.dm", 42);
+        datum_component_wet_floor slip = GetComponent(typeof(datum_component_wet_floor)) as datum_component_wet_floor;
+        if (slip != null)
         {
-            var new_wet_floor_component = await copy.AddComponent(typeof(datum_component_wet_floor)) as datum_component_wet_floor;
+            var new_wet_floor_component = await target.AddComponent(typeof(datum_component_wet_floor)) as datum_component_wet_floor;
             await new_wet_floor_component.InheritComponent(slip);
         }
         if (Dm.truthy(copy_air))
-            copy.air.copy_from(air);
+            target.air.copy_from(air);
         return dot;
     }
 }

@@ -2855,7 +2855,7 @@ proc	/datum/controller/global_vars	InitGlobalgravity_generators	code/modules/pow
 proc	/datum/controller/global_vars	InitGlobalmain_supermatter_engine	code/modules/power/supermatter/supermatter.dm:15		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalsm_delam_list	code/modules/power/supermatter/supermatter_delamination/_sm_delam.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalsm_gas_behavior	code/modules/power/supermatter/supermatter_gas.dm:61		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalreloading_map	code/modules/procedural_mapping/mapGenerators/repair.dm:116		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalreloading_map	code/modules/procedural_mapping/mapGenerators/repair.dm:116		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalgun_saw_types	code/modules/projectiles/guns/ballistic.dm:809		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalglass_style_singletons	code/modules/reagents/reagent_containers/cups/_glass_datum.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaladdictions	code/modules/reagents/withdrawal/_addiction.dm:1		yes	full	proc root
@@ -11445,8 +11445,8 @@ type	/datum/outfit/roroco	/datum/outfit	code/modules/mapfluff/ruins/icemoonruin_
 type	/datum/outfit/roroco/processing	/datum/outfit/roroco	code/modules/mapfluff/ruins/icemoonruin_code/roroco.dm:69	live	datum_outfit_roroco_processing	0	0
 type	/datum/outfit/museum_chef	/datum/outfit	code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:154	live	datum_outfit_museum_chef	0	0
 type	/datum/outfit/survey_laborer	/datum/outfit	code/modules/mapfluff/ruins/spaceruin_code/crashedship.dm:32	live	datum_outfit_survey_laborer	0	0
-type	/datum/outfit/doctorhilbert	/datum/outfit	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:636	inert	datum_outfit_doctorhilbert	0	0
-proc	/datum/outfit/doctorhilbert	pre_equip	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:644	hilbert,visuals_only	no	-	proc
+type	/datum/outfit/doctorhilbert	/datum/outfit	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:636	live	datum_outfit_doctorhilbert	1	0
+proc	/datum/outfit/doctorhilbert	pre_equip	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:644	hilbert,visuals_only	yes	full	proc
 type	/datum/outfit/waystation	/datum/outfit	code/modules/mapfluff/ruins/spaceruin_code/waystation.dm:43	live	datum_outfit_waystation	0	0
 type	/datum/outfit/waystation/cargohauler	/datum/outfit/waystation	code/modules/mapfluff/ruins/spaceruin_code/waystation.dm:46	live	datum_outfit_waystation_cargohauler	0	0
 type	/datum/outfit/waystation/qm	/datum/outfit/waystation	code/modules/mapfluff/ruins/spaceruin_code/waystation.dm:55	live	datum_outfit_waystation_qm	0	0
@@ -25788,8 +25788,8 @@ type	/datum/id_trim/job/station_engineer	/datum/id_trim/job	code/datums/id_trim/
 type	/datum/id_trim/job/station_engineer/gunner	/datum/id_trim/job/station_engineer	code/datums/id_trim/ruins.dm:104	live	datum_id_trim_job_station_engineer_gunner	0	0
 type	/datum/id_trim/job/veteran_advisor	/datum/id_trim/job	code/datums/id_trim/jobs.dm:1313	live	datum_id_trim_job_veteran_advisor	1	0
 proc	/datum/id_trim/job/veteran_advisor	refresh_trim_access	code/datums/id_trim/jobs.dm:1335		yes	full	proc
-type	/datum/id_trim/job/warden	/datum/id_trim/job	code/datums/id_trim/jobs.dm:1346	inert	datum_id_trim_job_warden	0	0
-proc	/datum/id_trim/job/warden	refresh_trim_access	code/datums/id_trim/jobs.dm:1376		no	-	proc
+type	/datum/id_trim/job/warden	/datum/id_trim/job	code/datums/id_trim/jobs.dm:1346	live	datum_id_trim_job_warden	1	0
+proc	/datum/id_trim/job/warden	refresh_trim_access	code/datums/id_trim/jobs.dm:1376		yes	full	proc
 type	/datum/id_trim/job/human_ai	/datum/id_trim/job	code/datums/id_trim/jobs.dm:1390	live	datum_id_trim_job_human_ai	0	0
 type	/datum/id_trim/job/visiting_engineer	/datum/id_trim/job	code/modules/lost_crew/character/_assignment.dm:45	live	datum_id_trim_job_visiting_engineer	0	0
 type	/datum/id_trim/job/visiting_doctor	/datum/id_trim/job	code/modules/lost_crew/character/_assignment.dm:64	live	datum_id_trim_job_visiting_doctor	0	0
@@ -26074,8 +26074,8 @@ type	/datum/map_generator/cave_generator/icemoon/surface/noruins	/datum/map_gene
 type	/datum/map_generator/cave_generator/icemoon/deep	/datum/map_generator/cave_generator/icemoon	code/datums/mapgen/Cavegens/IcemoonCaves.dm:88	live	datum_map_generator_cave_generator_icemoon_deep	0	0
 type	/datum/map_generator/cave_generator/lavaland	/datum/map_generator/cave_generator	code/datums/mapgen/Cavegens/LavalandGenerator.dm:2	live	datum_map_generator_cave_generator_lavaland	0	0
 type	/datum/map_generator/cave_generator/lavaland/ruin_version	/datum/map_generator/cave_generator/lavaland	code/datums/mapgen/Cavegens/LavalandGenerator.dm:28	live	datum_map_generator_cave_generator_lavaland_ruin_version	0	0
-type	/datum/map_generator/jungle_generator	/datum/map_generator	code/datums/mapgen/JungleGenerator.dm:6	inert	datum_map_generator_jungle_generator	0	0
-proc	/datum/map_generator/jungle_generator	generate_terrain	code/datums/mapgen/JungleGenerator.dm:36	turfs,generate_in	no	-	proc
+type	/datum/map_generator/jungle_generator	/datum/map_generator	code/datums/mapgen/JungleGenerator.dm:6	live	datum_map_generator_jungle_generator	1	0
+proc	/datum/map_generator/jungle_generator	generate_terrain	code/datums/mapgen/JungleGenerator.dm:36	turfs,generate_in	yes	full	proc
 type	/datum/map_generator/snowy	/datum/map_generator	code/modules/awaymissions/mission_code/Cabin.dm:136	live	datum_map_generator_snowy	0	0
 type	/datum/map_generator/repressurize	/datum/map_generator	code/modules/procedural_mapping/mapGeneratorModules/helpers.dm:67	live	datum_map_generator_repressurize	0	0
 type	/datum/map_generator/massdelete	/datum/map_generator	code/modules/procedural_mapping/mapGeneratorModules/helpers.dm:71	live	datum_map_generator_massdelete	0	0
@@ -26087,29 +26087,29 @@ type	/datum/map_generator/asteroid/hollow	/datum/map_generator/asteroid	code/mod
 type	/datum/map_generator/asteroid/hollow/random	/datum/map_generator/asteroid/hollow	code/modules/procedural_mapping/mapGenerators/asteroid.dm:37	live	datum_map_generator_asteroid_hollow_random	0	0
 type	/datum/map_generator/asteroid/hollow/random/monsters	/datum/map_generator/asteroid/hollow/random	code/modules/procedural_mapping/mapGenerators/asteroid.dm:43	live	datum_map_generator_asteroid_hollow_random_monsters	0	0
 type	/datum/map_generator/asteroid/filled	/datum/map_generator/asteroid	code/modules/procedural_mapping/mapGenerators/asteroid.dm:50	live	datum_map_generator_asteroid_filled	0	0
-type	/datum/map_generator/ca	/datum/map_generator	code/modules/procedural_mapping/mapGenerators/cellular.dm:6	inert	datum_map_generator_ca	0	0
-proc	/datum/map_generator/ca	defineRegion	code/modules/procedural_mapping/mapGenerators/cellular.dm:18	Start,End,replace	no	-	proc
-proc	/datum/map_generator/ca	initialize	code/modules/procedural_mapping/mapGenerators/cellular.dm:31		no	-	proc root
-proc	/datum/map_generator/ca	generate	code/modules/procedural_mapping/mapGenerators/cellular.dm:40		no	-	proc
-proc	/datum/map_generator/ca	apply_rule	code/modules/procedural_mapping/mapGenerators/cellular.dm:58	x,y	no	-	proc root
-type	/datum/map_generator/ca/caves	/datum/map_generator/ca	code/modules/procedural_mapping/mapGenerators/cellular.dm:87	inert	datum_map_generator_ca_caves	0	0
-type	/datum/map_generator/ca/maze	/datum/map_generator/ca	code/modules/procedural_mapping/mapGenerators/cellular.dm:93	inert	datum_map_generator_ca_maze	0	0
+type	/datum/map_generator/ca	/datum/map_generator	code/modules/procedural_mapping/mapGenerators/cellular.dm:6	live	datum_map_generator_ca	1	0
+proc	/datum/map_generator/ca	defineRegion	code/modules/procedural_mapping/mapGenerators/cellular.dm:18	Start,End,replace	yes	full	proc
+proc	/datum/map_generator/ca	initialize	code/modules/procedural_mapping/mapGenerators/cellular.dm:31		yes	full	proc root
+proc	/datum/map_generator/ca	generate	code/modules/procedural_mapping/mapGenerators/cellular.dm:40		yes	full	proc
+proc	/datum/map_generator/ca	apply_rule	code/modules/procedural_mapping/mapGenerators/cellular.dm:58	x,y	yes	full	proc root
+type	/datum/map_generator/ca/caves	/datum/map_generator/ca	code/modules/procedural_mapping/mapGenerators/cellular.dm:87	live	datum_map_generator_ca_caves	0	0
+type	/datum/map_generator/ca/maze	/datum/map_generator/ca	code/modules/procedural_mapping/mapGenerators/cellular.dm:93	live	datum_map_generator_ca_maze	0	0
 type	/datum/map_generator/cult	/datum/map_generator	code/modules/procedural_mapping/mapGenerators/cult.dm:8	live	datum_map_generator_cult	0	0
 type	/datum/map_generator/cult/floor	/datum/map_generator/cult	code/modules/procedural_mapping/mapGenerators/cult.dm:14	live	datum_map_generator_cult_floor	0	0
-type	/datum/map_generator/lavaland	/datum/map_generator	code/modules/procedural_mapping/mapGenerators/lava_river.dm:3	inert	datum_map_generator_lavaland	0	0
-proc	/datum/map_generator/lavaland	defineRegion	code/modules/procedural_mapping/mapGenerators/lava_river.dm:11	Start,End,replace	no	-	proc
-type	/datum/map_generator/lavaland/ground_only	/datum/map_generator/lavaland	code/modules/procedural_mapping/mapGenerators/lavaland.dm:24	inert	datum_map_generator_lavaland_ground_only	0	0
-type	/datum/map_generator/lavaland/dense_ores	/datum/map_generator/lavaland	code/modules/procedural_mapping/mapGenerators/lavaland.dm:28	inert	datum_map_generator_lavaland_dense_ores	0	0
-type	/datum/map_generator/lavaland/normal_ores	/datum/map_generator/lavaland	code/modules/procedural_mapping/mapGenerators/lavaland.dm:32	inert	datum_map_generator_lavaland_normal_ores	0	0
+type	/datum/map_generator/lavaland	/datum/map_generator	code/modules/procedural_mapping/mapGenerators/lava_river.dm:3	live	datum_map_generator_lavaland	1	0
+proc	/datum/map_generator/lavaland	defineRegion	code/modules/procedural_mapping/mapGenerators/lava_river.dm:11	Start,End,replace	yes	full	proc
+type	/datum/map_generator/lavaland/ground_only	/datum/map_generator/lavaland	code/modules/procedural_mapping/mapGenerators/lavaland.dm:24	live	datum_map_generator_lavaland_ground_only	0	0
+type	/datum/map_generator/lavaland/dense_ores	/datum/map_generator/lavaland	code/modules/procedural_mapping/mapGenerators/lavaland.dm:28	live	datum_map_generator_lavaland_dense_ores	0	0
+type	/datum/map_generator/lavaland/normal_ores	/datum/map_generator/lavaland	code/modules/procedural_mapping/mapGenerators/lavaland.dm:32	live	datum_map_generator_lavaland_normal_ores	0	0
 type	/datum/map_generator/nature	/datum/map_generator	code/modules/procedural_mapping/mapGenerators/nature.dm:5	live	datum_map_generator_nature	0	0
 type	/datum/map_generator/repair	/datum/map_generator	code/modules/procedural_mapping/mapGenerators/repair.dm:72	live	datum_map_generator_repair	0	0
 type	/datum/map_generator/repair/delete_walls	/datum/map_generator/repair	code/modules/procedural_mapping/mapGenerators/repair.dm:77	live	datum_map_generator_repair_delete_walls	0	0
 type	/datum/map_generator/repair/enclose_room	/datum/map_generator/repair	code/modules/procedural_mapping/mapGenerators/repair.dm:82	live	datum_map_generator_repair_enclose_room	0	0
-type	/datum/map_generator/repair/reload_station_map	/datum/map_generator/repair	code/modules/procedural_mapping/mapGenerators/repair.dm:88	inert	datum_map_generator_repair_reload_station_map	0	0
-proc	/datum/map_generator/repair/reload_station_map	defineRegion	code/modules/procedural_mapping/mapGenerators/repair.dm:106	start,end	no	-	proc
-proc	/datum/map_generator/repair/reload_station_map	generate	code/modules/procedural_mapping/mapGenerators/repair.dm:118	clean	no	-	proc
-type	/datum/map_generator/repair/reload_station_map/clean	/datum/map_generator/repair/reload_station_map	code/modules/procedural_mapping/mapGenerators/repair.dm:99	inert	datum_map_generator_repair_reload_station_map_clean	0	0
-type	/datum/map_generator/repair/reload_station_map/clean/in_place	/datum/map_generator/repair/reload_station_map/clean	code/modules/procedural_mapping/mapGenerators/repair.dm:103	inert	datum_map_generator_repair_reload_station_map_clean_in_place	0	0
+type	/datum/map_generator/repair/reload_station_map	/datum/map_generator/repair	code/modules/procedural_mapping/mapGenerators/repair.dm:88	live	datum_map_generator_repair_reload_station_map	1	0
+proc	/datum/map_generator/repair/reload_station_map	defineRegion	code/modules/procedural_mapping/mapGenerators/repair.dm:106	start,end	yes	full	proc
+proc	/datum/map_generator/repair/reload_station_map	generate	code/modules/procedural_mapping/mapGenerators/repair.dm:118	clean	yes	full	proc
+type	/datum/map_generator/repair/reload_station_map/clean	/datum/map_generator/repair/reload_station_map	code/modules/procedural_mapping/mapGenerators/repair.dm:99	live	datum_map_generator_repair_reload_station_map_clean	0	0
+type	/datum/map_generator/repair/reload_station_map/clean/in_place	/datum/map_generator/repair/reload_station_map/clean	code/modules/procedural_mapping/mapGenerators/repair.dm:103	live	datum_map_generator_repair_reload_station_map_clean_in_place	0	0
 type	/datum/map_generator/shuttle	/datum/map_generator	(implied by a subtype's path)	live	datum_map_generator_shuttle	0	0
 type	/datum/map_generator/shuttle/full	/datum/map_generator/shuttle	code/modules/procedural_mapping/mapGenerators/shuttle.dm:9	live	datum_map_generator_shuttle_full	0	0
 type	/datum/map_generator/shuttle/floor	/datum/map_generator/shuttle	code/modules/procedural_mapping/mapGenerators/shuttle.dm:15	live	datum_map_generator_shuttle_floor	0	0
@@ -37862,9 +37862,9 @@ type	/datum/map_generator_module/bottom_layer/cult_floor	/datum/map_generator_mo
 type	/datum/map_generator_module/bottom_layer/lavaland_default	/datum/map_generator_module/bottom_layer	code/modules/procedural_mapping/mapGenerators/lavaland.dm:3	live	datum_map_generator_module_bottom_layer_lavaland_default	0	0
 type	/datum/map_generator_module/bottom_layer/lavaland_mineral	/datum/map_generator_module/bottom_layer	code/modules/procedural_mapping/mapGenerators/lavaland.dm:6	live	datum_map_generator_module_bottom_layer_lavaland_mineral	0	0
 type	/datum/map_generator_module/bottom_layer/lavaland_mineral/dense	/datum/map_generator_module/bottom_layer/lavaland_mineral	code/modules/procedural_mapping/mapGenerators/lavaland.dm:9	live	datum_map_generator_module_bottom_layer_lavaland_mineral_dense	0	0
-type	/datum/map_generator_module/bottom_layer/repair_floor_plasteel	/datum/map_generator_module/bottom_layer	code/modules/procedural_mapping/mapGenerators/repair.dm:2	inert	datum_map_generator_module_bottom_layer_repair_floor_plasteel	0	0
-proc	/datum/map_generator_module/bottom_layer/repair_floor_plasteel	place	code/modules/procedural_mapping/mapGenerators/repair.dm:6	T	no	-	proc
-type	/datum/map_generator_module/bottom_layer/repair_floor_plasteel/flatten	/datum/map_generator_module/bottom_layer/repair_floor_plasteel	code/modules/procedural_mapping/mapGenerators/repair.dm:12	inert	datum_map_generator_module_bottom_layer_repair_floor_plasteel_flatten	0	0
+type	/datum/map_generator_module/bottom_layer/repair_floor_plasteel	/datum/map_generator_module/bottom_layer	code/modules/procedural_mapping/mapGenerators/repair.dm:2	live	datum_map_generator_module_bottom_layer_repair_floor_plasteel	1	0
+proc	/datum/map_generator_module/bottom_layer/repair_floor_plasteel	place	code/modules/procedural_mapping/mapGenerators/repair.dm:6	T	yes	full	proc
+type	/datum/map_generator_module/bottom_layer/repair_floor_plasteel/flatten	/datum/map_generator_module/bottom_layer/repair_floor_plasteel	code/modules/procedural_mapping/mapGenerators/repair.dm:12	live	datum_map_generator_module_bottom_layer_repair_floor_plasteel_flatten	0	0
 type	/datum/map_generator_module/bottom_layer/shuttle_floor	/datum/map_generator_module/bottom_layer	code/modules/procedural_mapping/mapGenerators/shuttle.dm:2	live	datum_map_generator_module_bottom_layer_shuttle_floor	0	0
 type	/datum/map_generator_module/bottom_layer/syndie_floor	/datum/map_generator_module/bottom_layer	code/modules/procedural_mapping/mapGenerators/syndicate.dm:5	live	datum_map_generator_module_bottom_layer_syndie_floor	0	0
 type	/datum/map_generator_module/splatter_layer	/datum/map_generator_module	code/modules/procedural_mapping/mapGeneratorModule.dm:140	live	datum_map_generator_module_splatter_layer	0	0
@@ -37888,10 +37888,10 @@ type	/datum/map_generator_module/dead_trees	/datum/map_generator_module	code/mod
 type	/datum/map_generator_module/rand_bushes	/datum/map_generator_module	code/modules/procedural_mapping/mapGeneratorModules/nature.dm:15	live	datum_map_generator_module_rand_bushes	1	0
 proc	/datum/map_generator_module/rand_bushes	New	code/modules/procedural_mapping/mapGeneratorModules/nature.dm:17		yes	full	proc
 type	/datum/map_generator_module/rand_rocks	/datum/map_generator_module	code/modules/procedural_mapping/mapGeneratorModules/nature.dm:26	live	datum_map_generator_module_rand_rocks	0	0
-type	/datum/map_generator_module/river	/datum/map_generator_module	code/modules/procedural_mapping/mapGenerators/lava_river.dm:20	inert	datum_map_generator_module_river	0	0
-proc	/datum/map_generator_module/river	generate	code/modules/procedural_mapping/mapGenerators/lava_river.dm:23		no	-	proc
-type	/datum/map_generator_module/reload_station_map	/datum/map_generator_module	code/modules/procedural_mapping/mapGenerators/repair.dm:19	inert	datum_map_generator_module_reload_station_map	0	0
-proc	/datum/map_generator_module/reload_station_map	generate	code/modules/procedural_mapping/mapGenerators/repair.dm:19		no	-	proc
+type	/datum/map_generator_module/river	/datum/map_generator_module	code/modules/procedural_mapping/mapGenerators/lava_river.dm:20	live	datum_map_generator_module_river	1	0
+proc	/datum/map_generator_module/river	generate	code/modules/procedural_mapping/mapGenerators/lava_river.dm:23		yes	full	proc
+type	/datum/map_generator_module/reload_station_map	/datum/map_generator_module	code/modules/procedural_mapping/mapGenerators/repair.dm:19	live	datum_map_generator_module_reload_station_map	1	0
+proc	/datum/map_generator_module/reload_station_map	generate	code/modules/procedural_mapping/mapGenerators/repair.dm:19		yes	full	proc
 type	/datum/map_generator_module/syndie_furniture	/datum/map_generator_module	code/modules/procedural_mapping/mapGenerators/syndicate.dm:13	live	datum_map_generator_module_syndie_furniture	0	0
 type	/datum/trader_data	/datum	code/modules/mob/living/basic/trader/trader_data.dm:5	live	datum_trader_data	1	0
 proc	/datum/trader_data	return_trader_phrase	code/modules/mob/living/basic/trader/trader_data.dm:80	say_text	yes	full	proc root
@@ -77045,8 +77045,8 @@ proc	/obj/item/tape	screwdriver_act	code/game/objects/items/devices/taperecorder
 type	/obj/item/tape/random	/obj/item/tape	code/game/objects/items/devices/taperecorder.dm:486	live	obj_item_tape_random	1	0
 proc	/obj/item/tape/random	Initialize	code/game/objects/items/devices/taperecorder.dm:488	mapload	yes	full	proc
 type	/obj/item/tape/dyed	/obj/item/tape	code/game/objects/items/devices/taperecorder.dm:493	live	obj_item_tape_dyed	0	0
-type	/obj/item/tape/frozen	/obj/item/tape	code/modules/mapfluff/ruins/icemoonruin_code/commsagent.dm:2	inert	obj_item_tape_frozen	0	0
-proc	/obj/item/tape/frozen	Initialize	code/modules/mapfluff/ruins/icemoonruin_code/commsagent.dm:45	mapload	no	-	proc
+type	/obj/item/tape/frozen	/obj/item/tape	code/modules/mapfluff/ruins/icemoonruin_code/commsagent.dm:2	live	obj_item_tape_frozen	1	0
+proc	/obj/item/tape/frozen	Initialize	code/modules/mapfluff/ruins/icemoonruin_code/commsagent.dm:45	mapload	yes	full	proc
 type	/obj/item/tape/comms_wall	/obj/item/tape	code/modules/mapfluff/ruins/icemoonruin_code/commsagent.dm:50	live	obj_item_tape_comms_wall	0	0
 type	/obj/item/tape/captains_log	/obj/item/tape	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:189	live	obj_item_tape_captains_log	1	0
 proc	/obj/item/tape/captains_log	Initialize	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:316	mapload	yes	full	proc
@@ -77725,8 +77725,8 @@ proc	/obj/item/analyzer	collect_scan_info	code/game/objects/items/devices/scanne
 proc	/obj/item/analyzer	on_analyze	code/game/objects/items/devices/scanners/gas_analyzer.dm:203	source,target	yes	full	proc root
 type	/obj/item/analyzer/ranged	/obj/item/analyzer	code/game/objects/items/devices/scanners/gas_analyzer.dm:261	live	obj_item_analyzer_ranged	1	0
 proc	/obj/item/analyzer/ranged	grind_results	code/game/objects/items/devices/scanners/gas_analyzer.dm:269		yes	full	proc
-type	/obj/item/analyzer/hilbertsanalyzer	/obj/item/analyzer	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:574	inert	obj_item_analyzer_hilbertsanalyzer	0	0
-proc	/obj/item/analyzer/hilbertsanalyzer	interact_with_atom	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:579	interacting_with,user,modifiers	no	-	proc
+type	/obj/item/analyzer/hilbertsanalyzer	/obj/item/analyzer	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:574	live	obj_item_analyzer_hilbertsanalyzer	1	0
+proc	/obj/item/analyzer/hilbertsanalyzer	interact_with_atom	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:579	interacting_with,user,modifiers	yes	full	proc
 type	/obj/item/analyzer/drone	/obj/item/analyzer	code/modules/mob/living/basic/drone/drone_tools.dm:95	live	obj_item_analyzer_drone	0	0
 type	/obj/item/plant_analyzer	/obj/item	code/game/objects/items/devices/scanners/plant_analyzer.dm:5	live	obj_item_plant_analyzer	1	1
 proc	/obj/item/plant_analyzer	Initialize	code/game/objects/items/devices/scanners/plant_analyzer.dm:28	mapload	yes	full	proc
@@ -84148,10 +84148,10 @@ proc	/obj/machinery/door/airlock/multi_tile	setDir	code/game/machinery/doors/air
 proc	/obj/machinery/door/airlock/multi_tile	narsie_act	code/game/machinery/doors/airlock.dm:2609		yes	full	proc
 type	/obj/machinery/door/airlock/multi_tile/public	/obj/machinery/door/airlock/multi_tile	(implied by a subtype's path)	live	obj_machinery_door_airlock_multi_tile_public	0	0
 type	/obj/machinery/door/airlock/multi_tile/public/glass	/obj/machinery/door/airlock/multi_tile/public	(implied by a subtype's path)	live	obj_machinery_door_airlock_multi_tile_public_glass	0	0
-type	/obj/machinery/door/airlock/instant	/obj/machinery/door/airlock	code/game/machinery/doors/airlock.dm:2622	inert	obj_machinery_door_airlock_instant	0	0
-proc	/obj/machinery/door/airlock/instant	open	code/game/machinery/doors/airlock.dm:2622	forced,opener	no	-	proc
-proc	/obj/machinery/door/airlock/instant	close	code/game/machinery/doors/airlock.dm:2631	forced,force_crush	no	-	proc
-type	/obj/machinery/door/airlock/instant/glass	/obj/machinery/door/airlock/instant	code/game/machinery/doors/airlock.dm:2639	inert	obj_machinery_door_airlock_instant_glass	0	0
+type	/obj/machinery/door/airlock/instant	/obj/machinery/door/airlock	code/game/machinery/doors/airlock.dm:2622	live	obj_machinery_door_airlock_instant	1	0
+proc	/obj/machinery/door/airlock/instant	open	code/game/machinery/doors/airlock.dm:2622	forced,opener	yes	full	proc
+proc	/obj/machinery/door/airlock/instant	close	code/game/machinery/doors/airlock.dm:2631	forced,force_crush	yes	full	proc
+type	/obj/machinery/door/airlock/instant/glass	/obj/machinery/door/airlock/instant	code/game/machinery/doors/airlock.dm:2639	live	obj_machinery_door_airlock_instant_glass	0	0
 type	/obj/machinery/door/airlock/survival_pod	/obj/machinery/door/airlock	code/modules/mining/equipment/survival_pod.dm:155	live	obj_machinery_door_airlock_survival_pod	0	0
 type	/obj/machinery/door/airlock/survival_pod/glass	/obj/machinery/door/airlock/survival_pod	code/modules/mining/equipment/survival_pod.dm:162	live	obj_machinery_door_airlock_survival_pod_glass	0	0
 type	/obj/machinery/door/airlock/tram	/obj/machinery/door/airlock	code/modules/transport/tram/tram_doors.dm:5	live	obj_machinery_door_airlock_tram	1	0
@@ -84417,9 +84417,9 @@ type	/obj/machinery/door/window/right/directional/north	/obj/machinery/door/wind
 type	/obj/machinery/door/window/right/directional/south	/obj/machinery/door/window/right/directional	code/game/machinery/doors/windowdoor.dm:515	live	obj_machinery_door_window_right_directional_south	0	1
 type	/obj/machinery/door/window/right/directional/east	/obj/machinery/door/window/right/directional	code/game/machinery/doors/windowdoor.dm:515	live	obj_machinery_door_window_right_directional_east	0	1
 type	/obj/machinery/door/window/right/directional/west	/obj/machinery/door/window/right/directional	code/game/machinery/doors/windowdoor.dm:515	live	obj_machinery_door_window_right_directional_west	0	1
-type	/obj/machinery/door/window/instant	/obj/machinery/door/window	code/game/machinery/doors/windowdoor.dm:559	inert	obj_machinery_door_window_instant	0	0
-proc	/obj/machinery/door/window/instant	open	code/game/machinery/doors/windowdoor.dm:559	forced,opener	no	-	proc
-proc	/obj/machinery/door/window/instant	close	code/game/machinery/doors/windowdoor.dm:574	forced	no	-	proc
+type	/obj/machinery/door/window/instant	/obj/machinery/door/window	code/game/machinery/doors/windowdoor.dm:559	live	obj_machinery_door_window_instant	1	0
+proc	/obj/machinery/door/window/instant	open	code/game/machinery/doors/windowdoor.dm:559	forced,opener	yes	full	proc
+proc	/obj/machinery/door/window/instant	close	code/game/machinery/doors/windowdoor.dm:574	forced	yes	full	proc
 type	/obj/machinery/door/window/survival_pod	/obj/machinery/door/window	code/modules/mining/equipment/survival_pod.dm:175	live	obj_machinery_door_window_survival_pod	0	0
 type	/obj/machinery/door/window/survival_pod/left	/obj/machinery/door/window/survival_pod	(implied by a subtype's path)	live	obj_machinery_door_window_survival_pod_left	0	0
 type	/obj/machinery/door/window/survival_pod/left/directional	/obj/machinery/door/window/survival_pod/left	code/modules/mining/equipment/survival_pod.dm:179	live	obj_machinery_door_window_survival_pod_left_directional	0	0
@@ -84466,9 +84466,9 @@ type	/obj/machinery/door/puzzle/keycard/syndicate_bio	/obj/machinery/door/puzzle
 type	/obj/machinery/door/puzzle/keycard/syndicate_chem	/obj/machinery/door/puzzle/keycard	code/modules/mapfluff/centcom/nuke_ops.dm:44	live	obj_machinery_door_puzzle_keycard_syndicate_chem	0	0
 type	/obj/machinery/door/puzzle/keycard/syndicate_fridge	/obj/machinery/door/puzzle/keycard	code/modules/mapfluff/centcom/nuke_ops.dm:49	live	obj_machinery_door_puzzle_keycard_syndicate_fridge	0	0
 type	/obj/machinery/door/puzzle/keycard/syndicate_custodial	/obj/machinery/door/puzzle/keycard	code/modules/mapfluff/centcom/nuke_ops.dm:54	live	obj_machinery_door_puzzle_keycard_syndicate_custodial	0	0
-type	/obj/machinery/door/puzzle/keycard/library	/obj/machinery/door/puzzle/keycard	code/modules/mapfluff/ruins/icemoonruin_code/library.dm:2	inert	obj_machinery_door_puzzle_keycard_library	0	0
-proc	/obj/machinery/door/puzzle/keycard/library	animation_length	code/modules/mapfluff/ruins/icemoonruin_code/library.dm:8	animation	no	-	proc
-proc	/obj/machinery/door/puzzle/keycard/library	animation_segment_delay	code/modules/mapfluff/ruins/icemoonruin_code/library.dm:13	animation	no	-	proc
+type	/obj/machinery/door/puzzle/keycard/library	/obj/machinery/door/puzzle/keycard	code/modules/mapfluff/ruins/icemoonruin_code/library.dm:2	live	obj_machinery_door_puzzle_keycard_library	1	0
+proc	/obj/machinery/door/puzzle/keycard/library	animation_length	code/modules/mapfluff/ruins/icemoonruin_code/library.dm:8	animation	yes	full	proc
+proc	/obj/machinery/door/puzzle/keycard/library	animation_segment_delay	code/modules/mapfluff/ruins/icemoonruin_code/library.dm:13	animation	yes	full	proc
 type	/obj/machinery/door/puzzle/keycard/icebox	/obj/machinery/door/puzzle/keycard	(implied by a subtype's path)	live	obj_machinery_door_puzzle_keycard_icebox	0	0
 type	/obj/machinery/door/puzzle/keycard/icebox/office	/obj/machinery/door/puzzle/keycard/icebox	code/modules/mapfluff/ruins/icemoonruin_code/mailroom.dm:2	live	obj_machinery_door_puzzle_keycard_icebox_office	0	0
 type	/obj/machinery/door/puzzle/keycard/icebox/processing	/obj/machinery/door/puzzle/keycard/icebox	code/modules/mapfluff/ruins/icemoonruin_code/mailroom.dm:13	live	obj_machinery_door_puzzle_keycard_icebox_processing	0	0
@@ -87283,9 +87283,9 @@ type	/obj/machinery/firealarm/directional/north	/obj/machinery/firealarm/directi
 type	/obj/machinery/firealarm/directional/south	/obj/machinery/firealarm/directional	code/game/machinery/firealarm.dm:624	live	obj_machinery_firealarm_directional_south	0	1
 type	/obj/machinery/firealarm/directional/east	/obj/machinery/firealarm/directional	code/game/machinery/firealarm.dm:624	live	obj_machinery_firealarm_directional_east	0	1
 type	/obj/machinery/firealarm/directional/west	/obj/machinery/firealarm/directional	code/game/machinery/firealarm.dm:624	live	obj_machinery_firealarm_directional_west	0	1
-type	/obj/machinery/firealarm/partyalarm	/obj/machinery/firealarm	code/game/machinery/firealarm.dm:634	inert	obj_machinery_firealarm_partyalarm	0	0
-proc	/obj/machinery/firealarm/partyalarm	reset	code/game/machinery/firealarm.dm:638	user,silent	no	-	proc
-proc	/obj/machinery/firealarm/partyalarm	alarm	code/game/machinery/firealarm.dm:644	user,silent	no	-	proc
+type	/obj/machinery/firealarm/partyalarm	/obj/machinery/firealarm	code/game/machinery/firealarm.dm:634	live	obj_machinery_firealarm_partyalarm	1	0
+proc	/obj/machinery/firealarm/partyalarm	reset	code/game/machinery/firealarm.dm:638	user,silent	yes	full	proc
+proc	/obj/machinery/firealarm/partyalarm	alarm	code/game/machinery/firealarm.dm:644	user,silent	yes	full	proc
 type	/obj/machinery/flasher	/obj/machinery	code/game/machinery/flasher.dm:4	live	obj_machinery_flasher	1	1
 proc	/obj/machinery/flasher	Initialize	code/game/machinery/flasher.dm:27	mapload	yes	full	proc
 proc	/obj/machinery/flasher	vv_edit_var	code/game/machinery/flasher.dm:33	vname,vval	yes	full	proc
@@ -88272,12 +88272,12 @@ proc	/obj/machinery/syndicatebomb/nukie/empty	Initialize	code/game/machinery/syn
 type	/obj/machinery/syndicatebomb/self_destruct	/obj/machinery/syndicatebomb	code/game/machinery/syndicatebomb.dm:368	live	obj_machinery_syndicatebomb_self_destruct	0	0
 type	/obj/machinery/syndicatebomb/shuttle_loan	/obj/machinery/syndicatebomb	code/modules/events/shuttle_loan/shuttle_loan_items.dm:6	live	obj_machinery_syndicatebomb_shuttle_loan	1	0
 proc	/obj/machinery/syndicatebomb/shuttle_loan	Initialize	code/modules/events/shuttle_loan/shuttle_loan_items.dm:8	mapload	yes	full	proc
-type	/obj/machinery/teambuilder	/obj/machinery	code/game/machinery/teambuilder.dm:5	inert	obj_machinery_teambuilder	0	0
-proc	/obj/machinery/teambuilder	Initialize	code/game/machinery/teambuilder.dm:20	mapload	no	-	proc
-proc	/obj/machinery/teambuilder	examine_more	code/game/machinery/teambuilder.dm:28	user	no	-	proc
-proc	/obj/machinery/teambuilder	on_entered	code/game/machinery/teambuilder.dm:32	source,AM	no	-	proc root
-type	/obj/machinery/teambuilder/red	/obj/machinery/teambuilder	code/game/machinery/teambuilder.dm:48	inert	obj_machinery_teambuilder_red	0	0
-type	/obj/machinery/teambuilder/blue	/obj/machinery/teambuilder	code/game/machinery/teambuilder.dm:55	inert	obj_machinery_teambuilder_blue	0	0
+type	/obj/machinery/teambuilder	/obj/machinery	code/game/machinery/teambuilder.dm:5	live	obj_machinery_teambuilder	1	0
+proc	/obj/machinery/teambuilder	Initialize	code/game/machinery/teambuilder.dm:20	mapload	yes	full	proc
+proc	/obj/machinery/teambuilder	examine_more	code/game/machinery/teambuilder.dm:28	user	yes	full	proc
+proc	/obj/machinery/teambuilder	on_entered	code/game/machinery/teambuilder.dm:32	source,AM	yes	full	proc root
+type	/obj/machinery/teambuilder/red	/obj/machinery/teambuilder	code/game/machinery/teambuilder.dm:48	live	obj_machinery_teambuilder_red	0	0
+type	/obj/machinery/teambuilder/blue	/obj/machinery/teambuilder	code/game/machinery/teambuilder.dm:55	live	obj_machinery_teambuilder_blue	0	0
 type	/obj/machinery/transformer	/obj/machinery	code/game/machinery/transformer.dm:2	live	obj_machinery_transformer	1	0
 proc	/obj/machinery/transformer	Initialize	code/game/machinery/transformer.dm:27	mapload	yes	full	proc
 proc	/obj/machinery/transformer	examine	code/game/machinery/transformer.dm:35	user	yes	full	proc
@@ -94689,8 +94689,8 @@ proc	/obj/effect/temp_visual/crit	Initialize	code/game/objects/effects/temporary
 type	/obj/effect/temp_visual/jet_plume	/obj/effect/temp_visual	code/game/objects/effects/temporary_visuals/miscellaneous.dm:713	live	obj_effect_temp_visual_jet_plume	0	0
 type	/obj/effect/temp_visual/despawn_effect	/obj/effect/temp_visual	code/game/objects/effects/temporary_visuals/miscellaneous.dm:721	live	obj_effect_temp_visual_despawn_effect	1	0
 proc	/obj/effect/temp_visual/despawn_effect	Initialize	code/game/objects/effects/temporary_visuals/miscellaneous.dm:724	mapload,copy_from	yes	full	proc
-type	/obj/effect/temp_visual/mech_sparks	/obj/effect/temp_visual	code/game/objects/effects/temporary_visuals/miscellaneous.dm:748	inert	obj_effect_temp_visual_mech_sparks	0	0
-proc	/obj/effect/temp_visual/mech_sparks	Initialize	code/game/objects/effects/temporary_visuals/miscellaneous.dm:752	mapload,set_color	no	-	proc
+type	/obj/effect/temp_visual/mech_sparks	/obj/effect/temp_visual	code/game/objects/effects/temporary_visuals/miscellaneous.dm:748	live	obj_effect_temp_visual_mech_sparks	1	0
+proc	/obj/effect/temp_visual/mech_sparks	Initialize	code/game/objects/effects/temporary_visuals/miscellaneous.dm:752	mapload,set_color	yes	full	proc
 type	/obj/effect/temp_visual/mech_attack_aoe_charge	/obj/effect/temp_visual	code/game/objects/effects/temporary_visuals/miscellaneous.dm:758	live	obj_effect_temp_visual_mech_attack_aoe_charge	0	0
 type	/obj/effect/temp_visual/mech_attack_aoe_attack	/obj/effect/temp_visual	code/game/objects/effects/temporary_visuals/miscellaneous.dm:766	live	obj_effect_temp_visual_mech_attack_aoe_attack	0	0
 type	/obj/effect/temp_visual/spotlight	/obj/effect/temp_visual	code/game/objects/effects/temporary_visuals/miscellaneous.dm:774	live	obj_effect_temp_visual_spotlight	0	0
@@ -95141,19 +95141,19 @@ proc	/obj/effect/spawner/debug_leash	Initialize	code/datums/components/leash.dm:
 type	/obj/effect/spawner/foam_starter	/obj/effect/spawner	code/game/objects/effects/effect_system/fluid_spread/effects_foam.dm:497	live	obj_effect_spawner_foam_starter	1	0
 proc	/obj/effect/spawner/foam_starter	Initialize	code/game/objects/effects/effect_system/fluid_spread/effects_foam.dm:500	mapload	yes	full	proc
 type	/obj/effect/spawner/foam_starter/small	/obj/effect/spawner/foam_starter	code/game/objects/effects/effect_system/fluid_spread/effects_foam.dm:506	live	obj_effect_spawner_foam_starter_small	0	0
-type	/obj/effect/spawner/newbomb	/obj/effect/spawner	code/game/objects/effects/spawners/bombspawner.dm:6	inert	obj_effect_spawner_newbomb	0	0
-proc	/obj/effect/spawner/newbomb	Initialize	code/game/objects/effects/spawners/bombspawner.dm:21	mapload,assembly	no	-	proc
-proc	/obj/effect/spawner/newbomb	calculate_pressure	code/game/objects/effects/spawners/bombspawner.dm:37	gasmix,pressure	no	-	proc root
-type	/obj/effect/spawner/newbomb/plasma	/obj/effect/spawner/newbomb	code/game/objects/effects/spawners/bombspawner.dm:42	inert	obj_effect_spawner_newbomb_plasma	0	0
-proc	/obj/effect/spawner/newbomb/plasma	Initialize	code/game/objects/effects/spawners/bombspawner.dm:42	mapload	no	-	proc
-type	/obj/effect/spawner/newbomb/tritium	/obj/effect/spawner/newbomb	code/game/objects/effects/spawners/bombspawner.dm:55	inert	obj_effect_spawner_newbomb_tritium	0	0
-proc	/obj/effect/spawner/newbomb/tritium	Initialize	code/game/objects/effects/spawners/bombspawner.dm:55	mapload,assembly	no	-	proc
-type	/obj/effect/spawner/newbomb/isolated_tritium	/obj/effect/spawner/newbomb	code/game/objects/effects/spawners/bombspawner.dm:70	inert	obj_effect_spawner_newbomb_isolated_tritium	0	0
-proc	/obj/effect/spawner/newbomb/isolated_tritium	Initialize	code/game/objects/effects/spawners/bombspawner.dm:70	mapload	no	-	proc
-type	/obj/effect/spawner/newbomb/noblium	/obj/effect/spawner/newbomb	code/game/objects/effects/spawners/bombspawner.dm:85	inert	obj_effect_spawner_newbomb_noblium	0	0
-proc	/obj/effect/spawner/newbomb/noblium	Initialize	code/game/objects/effects/spawners/bombspawner.dm:85	mapload	no	-	proc
-type	/obj/effect/spawner/newbomb/pressure	/obj/effect/spawner/newbomb	code/game/objects/effects/spawners/bombspawner.dm:98	inert	obj_effect_spawner_newbomb_pressure	0	0
-proc	/obj/effect/spawner/newbomb/pressure	Initialize	code/game/objects/effects/spawners/bombspawner.dm:98	mapload	no	-	proc
+type	/obj/effect/spawner/newbomb	/obj/effect/spawner	code/game/objects/effects/spawners/bombspawner.dm:6	live	obj_effect_spawner_newbomb	1	0
+proc	/obj/effect/spawner/newbomb	Initialize	code/game/objects/effects/spawners/bombspawner.dm:21	mapload,assembly	yes	full	proc
+proc	/obj/effect/spawner/newbomb	calculate_pressure	code/game/objects/effects/spawners/bombspawner.dm:37	gasmix,pressure	yes	full	proc root
+type	/obj/effect/spawner/newbomb/plasma	/obj/effect/spawner/newbomb	code/game/objects/effects/spawners/bombspawner.dm:42	live	obj_effect_spawner_newbomb_plasma	1	0
+proc	/obj/effect/spawner/newbomb/plasma	Initialize	code/game/objects/effects/spawners/bombspawner.dm:42	mapload	yes	full	proc
+type	/obj/effect/spawner/newbomb/tritium	/obj/effect/spawner/newbomb	code/game/objects/effects/spawners/bombspawner.dm:55	live	obj_effect_spawner_newbomb_tritium	1	0
+proc	/obj/effect/spawner/newbomb/tritium	Initialize	code/game/objects/effects/spawners/bombspawner.dm:55	mapload,assembly	yes	full	proc
+type	/obj/effect/spawner/newbomb/isolated_tritium	/obj/effect/spawner/newbomb	code/game/objects/effects/spawners/bombspawner.dm:70	live	obj_effect_spawner_newbomb_isolated_tritium	1	0
+proc	/obj/effect/spawner/newbomb/isolated_tritium	Initialize	code/game/objects/effects/spawners/bombspawner.dm:70	mapload	yes	full	proc
+type	/obj/effect/spawner/newbomb/noblium	/obj/effect/spawner/newbomb	code/game/objects/effects/spawners/bombspawner.dm:85	live	obj_effect_spawner_newbomb_noblium	1	0
+proc	/obj/effect/spawner/newbomb/noblium	Initialize	code/game/objects/effects/spawners/bombspawner.dm:85	mapload	yes	full	proc
+type	/obj/effect/spawner/newbomb/pressure	/obj/effect/spawner/newbomb	code/game/objects/effects/spawners/bombspawner.dm:98	live	obj_effect_spawner_newbomb_pressure	1	0
+proc	/obj/effect/spawner/newbomb/pressure	Initialize	code/game/objects/effects/spawners/bombspawner.dm:98	mapload	yes	full	proc
 type	/obj/effect/spawner/costume	/obj/effect/spawner	code/game/objects/effects/spawners/costume.dm:2	live	obj_effect_spawner_costume	1	0
 proc	/obj/effect/spawner/costume	Initialize	code/game/objects/effects/spawners/costume.dm:9	mapload	yes	full	proc
 type	/obj/effect/spawner/costume/chicken	/obj/effect/spawner/costume	code/game/objects/effects/spawners/costume.dm:16	live	obj_effect_spawner_costume_chicken	0	0
@@ -95299,34 +95299,34 @@ type	/obj/effect/spawner/random/bedsheet/double	/obj/effect/spawner/random/bedsh
 type	/obj/effect/spawner/random/bedsheet/any	/obj/effect/spawner/random/bedsheet	code/game/objects/effects/spawners/random/bedsheet.dm:47	live	obj_effect_spawner_random_bedsheet_any	1	0
 proc	/obj/effect/spawner/random/bedsheet/any	Initialize	code/game/objects/effects/spawners/random/bedsheet.dm:52	mapload	yes	full	proc
 type	/obj/effect/spawner/random/bedsheet/any/double	/obj/effect/spawner/random/bedsheet/any	code/game/objects/effects/spawners/random/bedsheet.dm:63	live	obj_effect_spawner_random_bedsheet_any_double	0	0
-type	/obj/effect/spawner/random/biome_mob	/obj/effect/spawner/random	code/game/objects/effects/spawners/random/biome_mobs.dm:2	inert	obj_effect_spawner_random_biome_mob	0	0
-proc	/obj/effect/spawner/random/biome_mob	make_item	code/game/objects/effects/spawners/random/biome_mobs.dm:10	spawn_loc,type_path_to_make	no	-	proc
-proc	/obj/effect/spawner/random/biome_mob	get_spawn_locations	code/game/objects/effects/spawners/random/biome_mobs.dm:21	radius,ignore_groundless	no	-	proc
-type	/obj/effect/spawner/random/biome_mob/grass	/obj/effect/spawner/random/biome_mob	code/game/objects/effects/spawners/random/biome_mobs.dm:29	inert	obj_effect_spawner_random_biome_mob_grass	0	0
-type	/obj/effect/spawner/random/biome_mob/grass/shuttle_only	/obj/effect/spawner/random/biome_mob/grass	code/game/objects/effects/spawners/random/biome_mobs.dm:200	inert	obj_effect_spawner_random_biome_mob_grass_shuttle_only	0	0
-proc	/obj/effect/spawner/random/biome_mob/grass/shuttle_only	Initialize	code/game/objects/effects/spawners/random/biome_mobs.dm:200	mapload	no	-	proc
-type	/obj/effect/spawner/random/biome_mob/fairy	/obj/effect/spawner/random/biome_mob	code/game/objects/effects/spawners/random/biome_mobs.dm:49	inert	obj_effect_spawner_random_biome_mob_fairy	0	0
-type	/obj/effect/spawner/random/biome_mob/fairy/shuttle_only	/obj/effect/spawner/random/biome_mob/fairy	code/game/objects/effects/spawners/random/biome_mobs.dm:205	inert	obj_effect_spawner_random_biome_mob_fairy_shuttle_only	0	0
-proc	/obj/effect/spawner/random/biome_mob/fairy/shuttle_only	Initialize	code/game/objects/effects/spawners/random/biome_mobs.dm:205	mapload	no	-	proc
-type	/obj/effect/spawner/random/biome_mob/snow	/obj/effect/spawner/random/biome_mob	code/game/objects/effects/spawners/random/biome_mobs.dm:60	inert	obj_effect_spawner_random_biome_mob_snow	0	0
-type	/obj/effect/spawner/random/biome_mob/snow/shuttle_only	/obj/effect/spawner/random/biome_mob/snow	code/game/objects/effects/spawners/random/biome_mobs.dm:215	inert	obj_effect_spawner_random_biome_mob_snow_shuttle_only	0	0
-proc	/obj/effect/spawner/random/biome_mob/snow/shuttle_only	Initialize	code/game/objects/effects/spawners/random/biome_mobs.dm:215	mapload	no	-	proc
-type	/obj/effect/spawner/random/biome_mob/jungle	/obj/effect/spawner/random/biome_mob	code/game/objects/effects/spawners/random/biome_mobs.dm:76	inert	obj_effect_spawner_random_biome_mob_jungle	0	0
-type	/obj/effect/spawner/random/biome_mob/jungle/shuttle_only	/obj/effect/spawner/random/biome_mob/jungle	code/game/objects/effects/spawners/random/biome_mobs.dm:210	inert	obj_effect_spawner_random_biome_mob_jungle_shuttle_only	0	0
-proc	/obj/effect/spawner/random/biome_mob/jungle/shuttle_only	Initialize	code/game/objects/effects/spawners/random/biome_mobs.dm:210	mapload	no	-	proc
-type	/obj/effect/spawner/random/biome_mob/lavaland	/obj/effect/spawner/random/biome_mob	code/game/objects/effects/spawners/random/biome_mobs.dm:84	inert	obj_effect_spawner_random_biome_mob_lavaland	0	0
-type	/obj/effect/spawner/random/biome_mob/lavaland/shuttle_only	/obj/effect/spawner/random/biome_mob/lavaland	code/game/objects/effects/spawners/random/biome_mobs.dm:220	inert	obj_effect_spawner_random_biome_mob_lavaland_shuttle_only	0	0
-proc	/obj/effect/spawner/random/biome_mob/lavaland/shuttle_only	Initialize	code/game/objects/effects/spawners/random/biome_mobs.dm:220	mapload	no	-	proc
-type	/obj/effect/spawner/random/biome_mob/beach	/obj/effect/spawner/random/biome_mob	code/game/objects/effects/spawners/random/biome_mobs.dm:100	inert	obj_effect_spawner_random_biome_mob_beach	0	0
-type	/obj/effect/spawner/random/biome_mob/beach/shuttle_only	/obj/effect/spawner/random/biome_mob/beach	code/game/objects/effects/spawners/random/biome_mobs.dm:225	inert	obj_effect_spawner_random_biome_mob_beach_shuttle_only	0	0
-proc	/obj/effect/spawner/random/biome_mob/beach/shuttle_only	Initialize	code/game/objects/effects/spawners/random/biome_mobs.dm:225	mapload	no	-	proc
-type	/obj/effect/spawner/random/biome_mob/maint	/obj/effect/spawner/random/biome_mob	code/game/objects/effects/spawners/random/biome_mobs.dm:109	inert	obj_effect_spawner_random_biome_mob_maint	0	0
-type	/obj/effect/spawner/random/biome_mob/maint/shuttle_only	/obj/effect/spawner/random/biome_mob/maint	code/game/objects/effects/spawners/random/biome_mobs.dm:230	inert	obj_effect_spawner_random_biome_mob_maint_shuttle_only	0	0
-proc	/obj/effect/spawner/random/biome_mob/maint/shuttle_only	Initialize	code/game/objects/effects/spawners/random/biome_mobs.dm:230	mapload	no	-	proc
-type	/obj/effect/spawner/random/biome_mob/hostile	/obj/effect/spawner/random/biome_mob	code/game/objects/effects/spawners/random/biome_mobs.dm:126	inert	obj_effect_spawner_random_biome_mob_hostile	0	0
-type	/obj/effect/spawner/random/biome_mob/hostile/shuttle_only	/obj/effect/spawner/random/biome_mob/hostile	code/game/objects/effects/spawners/random/biome_mobs.dm:235	inert	obj_effect_spawner_random_biome_mob_hostile_shuttle_only	0	0
-proc	/obj/effect/spawner/random/biome_mob/hostile/shuttle_only	Initialize	code/game/objects/effects/spawners/random/biome_mobs.dm:235	mapload	no	-	proc
-type	/obj/effect/spawner/random/biome_mob/clown	/obj/effect/spawner/random/biome_mob	code/game/objects/effects/spawners/random/biome_mobs.dm:184	inert	obj_effect_spawner_random_biome_mob_clown	0	0
+type	/obj/effect/spawner/random/biome_mob	/obj/effect/spawner/random	code/game/objects/effects/spawners/random/biome_mobs.dm:2	live	obj_effect_spawner_random_biome_mob	1	0
+proc	/obj/effect/spawner/random/biome_mob	make_item	code/game/objects/effects/spawners/random/biome_mobs.dm:10	spawn_loc,type_path_to_make	yes	full	proc
+proc	/obj/effect/spawner/random/biome_mob	get_spawn_locations	code/game/objects/effects/spawners/random/biome_mobs.dm:21	radius,ignore_groundless	yes	full	proc
+type	/obj/effect/spawner/random/biome_mob/grass	/obj/effect/spawner/random/biome_mob	code/game/objects/effects/spawners/random/biome_mobs.dm:29	live	obj_effect_spawner_random_biome_mob_grass	0	0
+type	/obj/effect/spawner/random/biome_mob/grass/shuttle_only	/obj/effect/spawner/random/biome_mob/grass	code/game/objects/effects/spawners/random/biome_mobs.dm:200	live	obj_effect_spawner_random_biome_mob_grass_shuttle_only	1	0
+proc	/obj/effect/spawner/random/biome_mob/grass/shuttle_only	Initialize	code/game/objects/effects/spawners/random/biome_mobs.dm:200	mapload	yes	full	proc
+type	/obj/effect/spawner/random/biome_mob/fairy	/obj/effect/spawner/random/biome_mob	code/game/objects/effects/spawners/random/biome_mobs.dm:49	live	obj_effect_spawner_random_biome_mob_fairy	0	0
+type	/obj/effect/spawner/random/biome_mob/fairy/shuttle_only	/obj/effect/spawner/random/biome_mob/fairy	code/game/objects/effects/spawners/random/biome_mobs.dm:205	live	obj_effect_spawner_random_biome_mob_fairy_shuttle_only	1	0
+proc	/obj/effect/spawner/random/biome_mob/fairy/shuttle_only	Initialize	code/game/objects/effects/spawners/random/biome_mobs.dm:205	mapload	yes	full	proc
+type	/obj/effect/spawner/random/biome_mob/snow	/obj/effect/spawner/random/biome_mob	code/game/objects/effects/spawners/random/biome_mobs.dm:60	live	obj_effect_spawner_random_biome_mob_snow	0	0
+type	/obj/effect/spawner/random/biome_mob/snow/shuttle_only	/obj/effect/spawner/random/biome_mob/snow	code/game/objects/effects/spawners/random/biome_mobs.dm:215	live	obj_effect_spawner_random_biome_mob_snow_shuttle_only	1	0
+proc	/obj/effect/spawner/random/biome_mob/snow/shuttle_only	Initialize	code/game/objects/effects/spawners/random/biome_mobs.dm:215	mapload	yes	full	proc
+type	/obj/effect/spawner/random/biome_mob/jungle	/obj/effect/spawner/random/biome_mob	code/game/objects/effects/spawners/random/biome_mobs.dm:76	live	obj_effect_spawner_random_biome_mob_jungle	0	0
+type	/obj/effect/spawner/random/biome_mob/jungle/shuttle_only	/obj/effect/spawner/random/biome_mob/jungle	code/game/objects/effects/spawners/random/biome_mobs.dm:210	live	obj_effect_spawner_random_biome_mob_jungle_shuttle_only	1	0
+proc	/obj/effect/spawner/random/biome_mob/jungle/shuttle_only	Initialize	code/game/objects/effects/spawners/random/biome_mobs.dm:210	mapload	yes	full	proc
+type	/obj/effect/spawner/random/biome_mob/lavaland	/obj/effect/spawner/random/biome_mob	code/game/objects/effects/spawners/random/biome_mobs.dm:84	live	obj_effect_spawner_random_biome_mob_lavaland	0	0
+type	/obj/effect/spawner/random/biome_mob/lavaland/shuttle_only	/obj/effect/spawner/random/biome_mob/lavaland	code/game/objects/effects/spawners/random/biome_mobs.dm:220	live	obj_effect_spawner_random_biome_mob_lavaland_shuttle_only	1	0
+proc	/obj/effect/spawner/random/biome_mob/lavaland/shuttle_only	Initialize	code/game/objects/effects/spawners/random/biome_mobs.dm:220	mapload	yes	full	proc
+type	/obj/effect/spawner/random/biome_mob/beach	/obj/effect/spawner/random/biome_mob	code/game/objects/effects/spawners/random/biome_mobs.dm:100	live	obj_effect_spawner_random_biome_mob_beach	0	0
+type	/obj/effect/spawner/random/biome_mob/beach/shuttle_only	/obj/effect/spawner/random/biome_mob/beach	code/game/objects/effects/spawners/random/biome_mobs.dm:225	live	obj_effect_spawner_random_biome_mob_beach_shuttle_only	1	0
+proc	/obj/effect/spawner/random/biome_mob/beach/shuttle_only	Initialize	code/game/objects/effects/spawners/random/biome_mobs.dm:225	mapload	yes	full	proc
+type	/obj/effect/spawner/random/biome_mob/maint	/obj/effect/spawner/random/biome_mob	code/game/objects/effects/spawners/random/biome_mobs.dm:109	live	obj_effect_spawner_random_biome_mob_maint	0	0
+type	/obj/effect/spawner/random/biome_mob/maint/shuttle_only	/obj/effect/spawner/random/biome_mob/maint	code/game/objects/effects/spawners/random/biome_mobs.dm:230	live	obj_effect_spawner_random_biome_mob_maint_shuttle_only	1	0
+proc	/obj/effect/spawner/random/biome_mob/maint/shuttle_only	Initialize	code/game/objects/effects/spawners/random/biome_mobs.dm:230	mapload	yes	full	proc
+type	/obj/effect/spawner/random/biome_mob/hostile	/obj/effect/spawner/random/biome_mob	code/game/objects/effects/spawners/random/biome_mobs.dm:126	live	obj_effect_spawner_random_biome_mob_hostile	0	0
+type	/obj/effect/spawner/random/biome_mob/hostile/shuttle_only	/obj/effect/spawner/random/biome_mob/hostile	code/game/objects/effects/spawners/random/biome_mobs.dm:235	live	obj_effect_spawner_random_biome_mob_hostile_shuttle_only	1	0
+proc	/obj/effect/spawner/random/biome_mob/hostile/shuttle_only	Initialize	code/game/objects/effects/spawners/random/biome_mobs.dm:235	mapload	yes	full	proc
+type	/obj/effect/spawner/random/biome_mob/clown	/obj/effect/spawner/random/biome_mob	code/game/objects/effects/spawners/random/biome_mobs.dm:184	live	obj_effect_spawner_random_biome_mob_clown	0	0
 type	/obj/effect/spawner/random/bureaucracy	/obj/effect/spawner/random	code/game/objects/effects/spawners/random/bureaucracy.dm:2	live	obj_effect_spawner_random_bureaucracy	0	1
 type	/obj/effect/spawner/random/bureaucracy/pen	/obj/effect/spawner/random/bureaucracy	code/game/objects/effects/spawners/random/bureaucracy.dm:6	live	obj_effect_spawner_random_bureaucracy_pen	0	1
 type	/obj/effect/spawner/random/bureaucracy/stamp	/obj/effect/spawner/random/bureaucracy	code/game/objects/effects/spawners/random/bureaucracy.dm:19	live	obj_effect_spawner_random_bureaucracy_stamp	0	1
@@ -95380,8 +95380,8 @@ proc	/obj/effect/spawner/random/decoration/statue	make_item	code/game/objects/ef
 type	/obj/effect/spawner/random/decoration/showcase	/obj/effect/spawner/random/decoration	code/game/objects/effects/spawners/random/decoration.dm:91	live	obj_effect_spawner_random_decoration_showcase	0	1
 type	/obj/effect/spawner/random/decoration/microwave	/obj/effect/spawner/random/decoration	code/game/objects/effects/spawners/random/decoration.dm:97	live	obj_effect_spawner_random_decoration_microwave	0	1
 type	/obj/effect/spawner/random/decoration/glowstick	/obj/effect/spawner/random/decoration	code/game/objects/effects/spawners/random/decoration.dm:105	live	obj_effect_spawner_random_decoration_glowstick	0	1
-type	/obj/effect/spawner/random/decoration/glowstick/on	/obj/effect/spawner/random/decoration/glowstick	code/game/objects/effects/spawners/random/decoration.dm:118	inert	obj_effect_spawner_random_decoration_glowstick_on	0	0
-proc	/obj/effect/spawner/random/decoration/glowstick/on	make_item	code/game/objects/effects/spawners/random/decoration.dm:130	spawn_loc,type_path_to_make	no	-	proc
+type	/obj/effect/spawner/random/decoration/glowstick/on	/obj/effect/spawner/random/decoration/glowstick	code/game/objects/effects/spawners/random/decoration.dm:118	live	obj_effect_spawner_random_decoration_glowstick_on	1	0
+proc	/obj/effect/spawner/random/decoration/glowstick/on	make_item	code/game/objects/effects/spawners/random/decoration.dm:130	spawn_loc,type_path_to_make	yes	full	proc
 type	/obj/effect/spawner/random/decoration/paint	/obj/effect/spawner/random/decoration	code/game/objects/effects/spawners/random/decoration.dm:138	live	obj_effect_spawner_random_decoration_paint	0	0
 type	/obj/effect/spawner/random/decoration/flower	/obj/effect/spawner/random/decoration	code/game/objects/effects/spawners/random/decoration.dm:144	live	obj_effect_spawner_random_decoration_flower	0	0
 type	/obj/effect/spawner/random/engineering	/obj/effect/spawner/random	code/game/objects/effects/spawners/random/engineering.dm:2	live	obj_effect_spawner_random_engineering	0	1
@@ -95608,8 +95608,8 @@ type	/obj/effect/spawner/random/vending/snackvend	/obj/effect/spawner/random/ven
 proc	/obj/effect/spawner/random/vending/snackvend	Initialize	code/game/objects/effects/spawners/random/vending.dm:21	mapload	yes	full	proc
 type	/obj/effect/spawner/random/vending/colavend	/obj/effect/spawner/random/vending	code/game/objects/effects/spawners/random/vending.dm:27	live	obj_effect_spawner_random_vending_colavend	0	1
 type	/obj/effect/spawner/random/weapon	/obj/effect/spawner/random	code/game/objects/effects/spawners/random/weapon.dm:2	live	obj_effect_spawner_random_weapon	0	0
-type	/obj/effect/spawner/random/weapon/full_gun	/obj/effect/spawner/random/weapon	code/game/objects/effects/spawners/random/weapon.dm:5	inert	obj_effect_spawner_random_weapon_full_gun	0	0
-proc	/obj/effect/spawner/random/weapon/full_gun	make_item	code/game/objects/effects/spawners/random/weapon.dm:7	spawn_loc,type_path_to_make	no	-	proc
+type	/obj/effect/spawner/random/weapon/full_gun	/obj/effect/spawner/random/weapon	code/game/objects/effects/spawners/random/weapon.dm:5	live	obj_effect_spawner_random_weapon_full_gun	1	0
+proc	/obj/effect/spawner/random/weapon/full_gun	make_item	code/game/objects/effects/spawners/random/weapon.dm:7	spawn_loc,type_path_to_make	yes	full	proc
 type	/obj/effect/spawner/random/special_lighter	/obj/effect/spawner/random	code/game/objects/items/lighter.dm:392	live	obj_effect_spawner_random_special_lighter	0	0
 type	/obj/effect/spawner/random/glass_shards	/obj/effect/spawner/random	code/modules/antagonists/voidwalker/voidwalker_loot.dm:78	live	obj_effect_spawner_random_glass_shards	1	0
 proc	/obj/effect/spawner/random/glass_shards	Initialize	code/modules/antagonists/voidwalker/voidwalker_loot.dm:86	mapload	yes	full	proc
@@ -96051,16 +96051,16 @@ proc	/obj/effect/big_manipulator_arm	update_overlays	code/game/machinery/big_man
 proc	/obj/effect/big_manipulator_arm	update_item_overlay	code/game/machinery/big_manipulator/manipulator_arm.dm:22		yes	full	proc root
 proc	/obj/effect/big_manipulator_arm	update_claw	code/game/machinery/big_manipulator/manipulator_arm.dm:34	clawed_item	yes	full	proc root
 proc	/obj/effect/big_manipulator_arm	calculate_item_offset	code/game/machinery/big_manipulator/manipulator_arm.dm:39	is_x,pixels_to_offset	yes	full	proc root
-type	/obj/effect/bump_teleporter	/obj/effect	code/game/objects/effects/bump_teleporter.dm:3	inert	obj_effect_bump_teleporter	0	0
-proc	/obj/effect/bump_teleporter	Initialize	code/game/objects/effects/bump_teleporter.dm:18	mapload	no	-	proc
-proc	/obj/effect/bump_teleporter	Destroy	code/game/objects/effects/bump_teleporter.dm:22		no	-	proc
-proc	/obj/effect/bump_teleporter	singularity_act	code/game/objects/effects/bump_teleporter.dm:26		no	-	proc
-proc	/obj/effect/bump_teleporter	singularity_pull	code/game/objects/effects/bump_teleporter.dm:29	singularity,current_size	no	-	proc
-proc	/obj/effect/bump_teleporter	Bumped	code/game/objects/effects/bump_teleporter.dm:32	bumper	no	-	proc
-proc	/obj/effect/bump_teleporter	validate_setup	code/game/objects/effects/bump_teleporter.dm:44	checkable	no	-	proc root
-proc	/obj/effect/bump_teleporter	teleport_action	code/game/objects/effects/bump_teleporter.dm:59	target,destination	no	-	proc root
-type	/obj/effect/bump_teleporter/filtering	/obj/effect/bump_teleporter	code/game/objects/effects/bump_teleporter.dm:64	inert	obj_effect_bump_teleporter_filtering	0	0
-proc	/obj/effect/bump_teleporter/filtering	teleport_action	code/game/objects/effects/bump_teleporter.dm:69	target,destination	no	-	proc
+type	/obj/effect/bump_teleporter	/obj/effect	code/game/objects/effects/bump_teleporter.dm:3	live	obj_effect_bump_teleporter	1	0
+proc	/obj/effect/bump_teleporter	Initialize	code/game/objects/effects/bump_teleporter.dm:18	mapload	yes	full	proc
+proc	/obj/effect/bump_teleporter	Destroy	code/game/objects/effects/bump_teleporter.dm:22		yes	full	proc
+proc	/obj/effect/bump_teleporter	singularity_act	code/game/objects/effects/bump_teleporter.dm:26		yes	full	proc
+proc	/obj/effect/bump_teleporter	singularity_pull	code/game/objects/effects/bump_teleporter.dm:29	singularity,current_size	yes	full	proc
+proc	/obj/effect/bump_teleporter	Bumped	code/game/objects/effects/bump_teleporter.dm:32	bumper	yes	full	proc
+proc	/obj/effect/bump_teleporter	validate_setup	code/game/objects/effects/bump_teleporter.dm:44	checkable	yes	full	proc root
+proc	/obj/effect/bump_teleporter	teleport_action	code/game/objects/effects/bump_teleporter.dm:59	target,destination	yes	full	proc root
+type	/obj/effect/bump_teleporter/filtering	/obj/effect/bump_teleporter	code/game/objects/effects/bump_teleporter.dm:64	live	obj_effect_bump_teleporter_filtering	1	0
+proc	/obj/effect/bump_teleporter/filtering	teleport_action	code/game/objects/effects/bump_teleporter.dm:69	target,destination	yes	full	proc
 type	/obj/effect/countdown	/obj/effect	code/game/objects/effects/countdown.dm:2	live	obj_effect_countdown	1	0
 proc	/obj/effect/countdown	Initialize	code/game/objects/effects/countdown.dm:17	mapload	yes	full	proc
 proc	/obj/effect/countdown	examine	code/game/objects/effects/countdown.dm:21	user	yes	full	proc
@@ -96997,30 +96997,30 @@ type	/obj/effect/turf_decal/tile/dark/full	/obj/effect/turf_decal/tile/dark	code
 type	/obj/effect/turf_decal/tile/dark/diagonal_centre	/obj/effect/turf_decal/tile/dark	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:138	live	obj_effect_turf_decal_tile_dark_diagonal_centre	0	0
 type	/obj/effect/turf_decal/tile/dark/diagonal_edge	/obj/effect/turf_decal/tile/dark	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:138	live	obj_effect_turf_decal_tile_dark_diagonal_edge	0	0
 type	/obj/effect/turf_decal/tile/dark/tram	/obj/effect/turf_decal/tile/dark	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:138	live	obj_effect_turf_decal_tile_dark_tram	0	0
-type	/obj/effect/turf_decal/tile/holiday	/obj/effect/turf_decal/tile	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:142	inert	obj_effect_turf_decal_tile_holiday	0	0
-proc	/obj/effect/turf_decal/tile/holiday	Initialize	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:145	mapload	no	-	proc
-type	/obj/effect/turf_decal/tile/holiday/rainbow	/obj/effect/turf_decal/tile/holiday	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:152	inert	obj_effect_turf_decal_tile_holiday_rainbow	0	0
-type	/obj/effect/turf_decal/tile/holiday/rainbow/opposingcorners	/obj/effect/turf_decal/tile/holiday/rainbow	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156	inert	obj_effect_turf_decal_tile_holiday_rainbow_opposingcorners	0	0
-type	/obj/effect/turf_decal/tile/holiday/rainbow/half	/obj/effect/turf_decal/tile/holiday/rainbow	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156	inert	obj_effect_turf_decal_tile_holiday_rainbow_half	0	0
-type	/obj/effect/turf_decal/tile/holiday/rainbow/half/contrasted	/obj/effect/turf_decal/tile/holiday/rainbow/half	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156	inert	obj_effect_turf_decal_tile_holiday_rainbow_half_contrasted	0	0
-type	/obj/effect/turf_decal/tile/holiday/rainbow/anticorner	/obj/effect/turf_decal/tile/holiday/rainbow	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156	inert	obj_effect_turf_decal_tile_holiday_rainbow_anticorner	0	0
-type	/obj/effect/turf_decal/tile/holiday/rainbow/anticorner/contrasted	/obj/effect/turf_decal/tile/holiday/rainbow/anticorner	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156	inert	obj_effect_turf_decal_tile_holiday_rainbow_anticorner_contrasted	0	0
-type	/obj/effect/turf_decal/tile/holiday/rainbow/fourcorners	/obj/effect/turf_decal/tile/holiday/rainbow	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156	inert	obj_effect_turf_decal_tile_holiday_rainbow_fourcorners	0	0
-type	/obj/effect/turf_decal/tile/holiday/rainbow/full	/obj/effect/turf_decal/tile/holiday/rainbow	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156	inert	obj_effect_turf_decal_tile_holiday_rainbow_full	0	0
-type	/obj/effect/turf_decal/tile/holiday/rainbow/diagonal_centre	/obj/effect/turf_decal/tile/holiday/rainbow	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156	inert	obj_effect_turf_decal_tile_holiday_rainbow_diagonal_centre	0	0
-type	/obj/effect/turf_decal/tile/holiday/rainbow/diagonal_edge	/obj/effect/turf_decal/tile/holiday/rainbow	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156	inert	obj_effect_turf_decal_tile_holiday_rainbow_diagonal_edge	0	0
-type	/obj/effect/turf_decal/tile/holiday/rainbow/tram	/obj/effect/turf_decal/tile/holiday/rainbow	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156	inert	obj_effect_turf_decal_tile_holiday_rainbow_tram	0	0
-type	/obj/effect/turf_decal/tile/holiday/random	/obj/effect/turf_decal/tile/holiday	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:159	inert	obj_effect_turf_decal_tile_holiday_random	0	0
-type	/obj/effect/turf_decal/tile/holiday/random/opposingcorners	/obj/effect/turf_decal/tile/holiday/random	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163	inert	obj_effect_turf_decal_tile_holiday_random_opposingcorners	0	0
-type	/obj/effect/turf_decal/tile/holiday/random/half	/obj/effect/turf_decal/tile/holiday/random	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163	inert	obj_effect_turf_decal_tile_holiday_random_half	0	0
-type	/obj/effect/turf_decal/tile/holiday/random/half/contrasted	/obj/effect/turf_decal/tile/holiday/random/half	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163	inert	obj_effect_turf_decal_tile_holiday_random_half_contrasted	0	0
-type	/obj/effect/turf_decal/tile/holiday/random/anticorner	/obj/effect/turf_decal/tile/holiday/random	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163	inert	obj_effect_turf_decal_tile_holiday_random_anticorner	0	0
-type	/obj/effect/turf_decal/tile/holiday/random/anticorner/contrasted	/obj/effect/turf_decal/tile/holiday/random/anticorner	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163	inert	obj_effect_turf_decal_tile_holiday_random_anticorner_contrasted	0	0
-type	/obj/effect/turf_decal/tile/holiday/random/fourcorners	/obj/effect/turf_decal/tile/holiday/random	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163	inert	obj_effect_turf_decal_tile_holiday_random_fourcorners	0	0
-type	/obj/effect/turf_decal/tile/holiday/random/full	/obj/effect/turf_decal/tile/holiday/random	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163	inert	obj_effect_turf_decal_tile_holiday_random_full	0	0
-type	/obj/effect/turf_decal/tile/holiday/random/diagonal_centre	/obj/effect/turf_decal/tile/holiday/random	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163	inert	obj_effect_turf_decal_tile_holiday_random_diagonal_centre	0	0
-type	/obj/effect/turf_decal/tile/holiday/random/diagonal_edge	/obj/effect/turf_decal/tile/holiday/random	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163	inert	obj_effect_turf_decal_tile_holiday_random_diagonal_edge	0	0
-type	/obj/effect/turf_decal/tile/holiday/random/tram	/obj/effect/turf_decal/tile/holiday/random	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163	inert	obj_effect_turf_decal_tile_holiday_random_tram	0	0
+type	/obj/effect/turf_decal/tile/holiday	/obj/effect/turf_decal/tile	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:142	live	obj_effect_turf_decal_tile_holiday	1	0
+proc	/obj/effect/turf_decal/tile/holiday	Initialize	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:145	mapload	yes	full	proc
+type	/obj/effect/turf_decal/tile/holiday/rainbow	/obj/effect/turf_decal/tile/holiday	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:152	live	obj_effect_turf_decal_tile_holiday_rainbow	0	0
+type	/obj/effect/turf_decal/tile/holiday/rainbow/opposingcorners	/obj/effect/turf_decal/tile/holiday/rainbow	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156	live	obj_effect_turf_decal_tile_holiday_rainbow_opposingcorners	0	0
+type	/obj/effect/turf_decal/tile/holiday/rainbow/half	/obj/effect/turf_decal/tile/holiday/rainbow	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156	live	obj_effect_turf_decal_tile_holiday_rainbow_half	0	0
+type	/obj/effect/turf_decal/tile/holiday/rainbow/half/contrasted	/obj/effect/turf_decal/tile/holiday/rainbow/half	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156	live	obj_effect_turf_decal_tile_holiday_rainbow_half_contrasted	0	0
+type	/obj/effect/turf_decal/tile/holiday/rainbow/anticorner	/obj/effect/turf_decal/tile/holiday/rainbow	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156	live	obj_effect_turf_decal_tile_holiday_rainbow_anticorner	0	0
+type	/obj/effect/turf_decal/tile/holiday/rainbow/anticorner/contrasted	/obj/effect/turf_decal/tile/holiday/rainbow/anticorner	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156	live	obj_effect_turf_decal_tile_holiday_rainbow_anticorner_contrasted	0	0
+type	/obj/effect/turf_decal/tile/holiday/rainbow/fourcorners	/obj/effect/turf_decal/tile/holiday/rainbow	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156	live	obj_effect_turf_decal_tile_holiday_rainbow_fourcorners	0	0
+type	/obj/effect/turf_decal/tile/holiday/rainbow/full	/obj/effect/turf_decal/tile/holiday/rainbow	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156	live	obj_effect_turf_decal_tile_holiday_rainbow_full	0	0
+type	/obj/effect/turf_decal/tile/holiday/rainbow/diagonal_centre	/obj/effect/turf_decal/tile/holiday/rainbow	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156	live	obj_effect_turf_decal_tile_holiday_rainbow_diagonal_centre	0	0
+type	/obj/effect/turf_decal/tile/holiday/rainbow/diagonal_edge	/obj/effect/turf_decal/tile/holiday/rainbow	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156	live	obj_effect_turf_decal_tile_holiday_rainbow_diagonal_edge	0	0
+type	/obj/effect/turf_decal/tile/holiday/rainbow/tram	/obj/effect/turf_decal/tile/holiday/rainbow	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:156	live	obj_effect_turf_decal_tile_holiday_rainbow_tram	0	0
+type	/obj/effect/turf_decal/tile/holiday/random	/obj/effect/turf_decal/tile/holiday	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:159	live	obj_effect_turf_decal_tile_holiday_random	0	0
+type	/obj/effect/turf_decal/tile/holiday/random/opposingcorners	/obj/effect/turf_decal/tile/holiday/random	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163	live	obj_effect_turf_decal_tile_holiday_random_opposingcorners	0	0
+type	/obj/effect/turf_decal/tile/holiday/random/half	/obj/effect/turf_decal/tile/holiday/random	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163	live	obj_effect_turf_decal_tile_holiday_random_half	0	0
+type	/obj/effect/turf_decal/tile/holiday/random/half/contrasted	/obj/effect/turf_decal/tile/holiday/random/half	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163	live	obj_effect_turf_decal_tile_holiday_random_half_contrasted	0	0
+type	/obj/effect/turf_decal/tile/holiday/random/anticorner	/obj/effect/turf_decal/tile/holiday/random	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163	live	obj_effect_turf_decal_tile_holiday_random_anticorner	0	0
+type	/obj/effect/turf_decal/tile/holiday/random/anticorner/contrasted	/obj/effect/turf_decal/tile/holiday/random/anticorner	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163	live	obj_effect_turf_decal_tile_holiday_random_anticorner_contrasted	0	0
+type	/obj/effect/turf_decal/tile/holiday/random/fourcorners	/obj/effect/turf_decal/tile/holiday/random	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163	live	obj_effect_turf_decal_tile_holiday_random_fourcorners	0	0
+type	/obj/effect/turf_decal/tile/holiday/random/full	/obj/effect/turf_decal/tile/holiday/random	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163	live	obj_effect_turf_decal_tile_holiday_random_full	0	0
+type	/obj/effect/turf_decal/tile/holiday/random/diagonal_centre	/obj/effect/turf_decal/tile/holiday/random	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163	live	obj_effect_turf_decal_tile_holiday_random_diagonal_centre	0	0
+type	/obj/effect/turf_decal/tile/holiday/random/diagonal_edge	/obj/effect/turf_decal/tile/holiday/random	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163	live	obj_effect_turf_decal_tile_holiday_random_diagonal_edge	0	0
+type	/obj/effect/turf_decal/tile/holiday/random/tram	/obj/effect/turf_decal/tile/holiday/random	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:163	live	obj_effect_turf_decal_tile_holiday_random_tram	0	0
 type	/obj/effect/turf_decal/trimline	/obj/effect/turf_decal	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:169	live	obj_effect_turf_decal_trimline	0	1
 type	/obj/effect/turf_decal/trimline/white	/obj/effect/turf_decal/trimline	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:243	live	obj_effect_turf_decal_trimline_white	0	1
 type	/obj/effect/turf_decal/trimline/white/line	/obj/effect/turf_decal/trimline/white	code/game/objects/effects/decals/turfdecal/tilecoloring.dm:245	live	obj_effect_turf_decal_trimline_white_line	0	0
@@ -97847,9 +97847,9 @@ type	/obj/effect/mob_spawn/corpse/human/bitrunner	/obj/effect/mob_spawn/corpse/h
 proc	/obj/effect/mob_spawn/corpse/human/bitrunner	special	code/modules/bitrunning/virtual_domain/domains/wendigo.dm:11	spawned_mob,mob_possessor,apply_prefs	yes	full	proc
 type	/obj/effect/mob_spawn/corpse/human/cyber_police	/obj/effect/mob_spawn/corpse/human	code/modules/mob_spawn/corpses/mob_corpses.dm:410	live	obj_effect_mob_spawn_corpse_human_cyber_police	1	0
 proc	/obj/effect/mob_spawn/corpse/human/cyber_police	special	code/modules/bitrunning/virtual_domain/domains/wendigo.dm:15	spawned_mob,mob_possessor,apply_prefs	yes	full	proc
-type	/obj/effect/mob_spawn/corpse/human/minesite	/obj/effect/mob_spawn/corpse/human	code/modules/mapfluff/ruins/icemoonruin_code/mining_site.dm:25	inert	obj_effect_mob_spawn_corpse_human_minesite	0	0
-proc	/obj/effect/mob_spawn/corpse/human/minesite	special	code/modules/mapfluff/ruins/icemoonruin_code/mining_site.dm:30	spawned_mob,mob_possessor,apply_prefs	no	-	proc
-type	/obj/effect/mob_spawn/corpse/human/minesite/overseer	/obj/effect/mob_spawn/corpse/human/minesite	code/modules/mapfluff/ruins/icemoonruin_code/mining_site.dm:35	inert	obj_effect_mob_spawn_corpse_human_minesite_overseer	0	0
+type	/obj/effect/mob_spawn/corpse/human/minesite	/obj/effect/mob_spawn/corpse/human	code/modules/mapfluff/ruins/icemoonruin_code/mining_site.dm:25	live	obj_effect_mob_spawn_corpse_human_minesite	1	0
+proc	/obj/effect/mob_spawn/corpse/human/minesite	special	code/modules/mapfluff/ruins/icemoonruin_code/mining_site.dm:30	spawned_mob,mob_possessor,apply_prefs	yes	full	proc
+type	/obj/effect/mob_spawn/corpse/human/minesite/overseer	/obj/effect/mob_spawn/corpse/human/minesite	code/modules/mapfluff/ruins/icemoonruin_code/mining_site.dm:35	live	obj_effect_mob_spawn_corpse_human_minesite_overseer	0	0
 type	/obj/effect/mob_spawn/corpse/human/roroco_packing	/obj/effect/mob_spawn/corpse/human	code/modules/mapfluff/ruins/icemoonruin_code/roroco.dm:76	live	obj_effect_mob_spawn_corpse_human_roroco_packing	0	0
 type	/obj/effect/mob_spawn/corpse/human/roroco_processing	/obj/effect/mob_spawn/corpse/human	code/modules/mapfluff/ruins/icemoonruin_code/roroco.dm:81	live	obj_effect_mob_spawn_corpse_human_roroco_processing	0	0
 type	/obj/effect/mob_spawn/corpse/human/laborer	/obj/effect/mob_spawn/corpse/human	code/modules/mapfluff/ruins/spaceruin_code/crashedship.dm:28	live	obj_effect_mob_spawn_corpse_human_laborer	0	0
@@ -98066,10 +98066,10 @@ type	/obj/effect/baseturf_helper/beach/water	/obj/effect/baseturf_helper/beach	c
 type	/obj/effect/baseturf_helper/lava	/obj/effect/baseturf_helper	code/modules/mapping/mapping_helpers.dm:81	live	obj_effect_baseturf_helper_lava	0	0
 type	/obj/effect/baseturf_helper/lava_land	/obj/effect/baseturf_helper	(implied by a subtype's path)	live	obj_effect_baseturf_helper_lava_land	0	0
 type	/obj/effect/baseturf_helper/lava_land/surface	/obj/effect/baseturf_helper/lava_land	code/modules/mapping/mapping_helpers.dm:85	live	obj_effect_baseturf_helper_lava_land_surface	0	0
-type	/obj/effect/baseturf_helper/reinforced_plating	/obj/effect/baseturf_helper	code/modules/mapping/mapping_helpers.dm:89	inert	obj_effect_baseturf_helper_reinforced_plating	0	0
-proc	/obj/effect/baseturf_helper/reinforced_plating	replace_baseturf	code/modules/mapping/mapping_helpers.dm:93	thing	no	-	proc
-type	/obj/effect/baseturf_helper/reinforced_plating/ceiling	/obj/effect/baseturf_helper/reinforced_plating	code/modules/mapping/mapping_helpers.dm:100	inert	obj_effect_baseturf_helper_reinforced_plating_ceiling	0	0
-proc	/obj/effect/baseturf_helper/reinforced_plating/ceiling	replace_baseturf	code/modules/mapping/mapping_helpers.dm:102	thing	no	-	proc
+type	/obj/effect/baseturf_helper/reinforced_plating	/obj/effect/baseturf_helper	code/modules/mapping/mapping_helpers.dm:89	live	obj_effect_baseturf_helper_reinforced_plating	1	0
+proc	/obj/effect/baseturf_helper/reinforced_plating	replace_baseturf	code/modules/mapping/mapping_helpers.dm:93	thing	yes	full	proc
+type	/obj/effect/baseturf_helper/reinforced_plating/ceiling	/obj/effect/baseturf_helper/reinforced_plating	code/modules/mapping/mapping_helpers.dm:100	live	obj_effect_baseturf_helper_reinforced_plating_ceiling	1	0
+proc	/obj/effect/baseturf_helper/reinforced_plating/ceiling	replace_baseturf	code/modules/mapping/mapping_helpers.dm:102	thing	yes	full	proc
 type	/obj/effect/ctf	/obj/effect	code/modules/capture_the_flag/ctf_game.dm:324	live	obj_effect_ctf	0	0
 type	/obj/effect/ctf/flag_reset	/obj/effect/ctf	code/modules/capture_the_flag/ctf_game.dm:331	live	obj_effect_ctf_flag_reset	1	0
 proc	/obj/effect/ctf/flag_reset	Destroy	code/modules/capture_the_flag/ctf_game.dm:338		yes	full	proc
@@ -98719,9 +98719,9 @@ proc	/obj/effect/mapping_helpers/turn_off_lights_with_lightswitch	LateInitialize
 type	/obj/effect/mapping_helpers/no_lava	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:703	live	obj_effect_mapping_helpers_no_lava	1	0
 proc	/obj/effect/mapping_helpers/no_lava	New	code/modules/mapping/mapping_helpers.dm:700	loc	yes	full	proc
 proc	/obj/effect/mapping_helpers/no_lava	Initialize	code/modules/mapping/mapping_helpers.dm:705	mapload	yes	full	proc
-type	/obj/effect/mapping_helpers/no_atoms_ontop	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:712	inert	obj_effect_mapping_helpers_no_atoms_ontop	0	0
-proc	/obj/effect/mapping_helpers/no_atoms_ontop	New	code/modules/mapping/mapping_helpers.dm:710	loc	no	-	proc
-proc	/obj/effect/mapping_helpers/no_atoms_ontop	Initialize	code/modules/mapping/mapping_helpers.dm:714	mapload	no	-	proc
+type	/obj/effect/mapping_helpers/no_atoms_ontop	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:712	live	obj_effect_mapping_helpers_no_atoms_ontop	1	0
+proc	/obj/effect/mapping_helpers/no_atoms_ontop	New	code/modules/mapping/mapping_helpers.dm:710	loc	yes	full	proc
+proc	/obj/effect/mapping_helpers/no_atoms_ontop	Initialize	code/modules/mapping/mapping_helpers.dm:714	mapload	yes	full	proc
 type	/obj/effect/mapping_helpers/atom_injector	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:721	live	obj_effect_mapping_helpers_atom_injector	1	0
 proc	/obj/effect/mapping_helpers/atom_injector	LateInitialize	code/modules/mapping/mapping_helpers.dm:732		yes	full	proc
 proc	/obj/effect/mapping_helpers/atom_injector	check_validity	code/modules/mapping/mapping_helpers.dm:754		yes	full	proc root
@@ -98729,22 +98729,22 @@ proc	/obj/effect/mapping_helpers/atom_injector	inject	code/modules/mapping/mappi
 proc	/obj/effect/mapping_helpers/atom_injector	generate_stack_trace	code/modules/mapping/mapping_helpers.dm:762		yes	full	proc root
 type	/obj/effect/mapping_helpers/atom_injector/obj_flag	/obj/effect/mapping_helpers/atom_injector	code/modules/mapping/mapping_helpers.dm:766	live	obj_effect_mapping_helpers_atom_injector_obj_flag	1	0
 proc	/obj/effect/mapping_helpers/atom_injector/obj_flag	inject	code/modules/mapping/mapping_helpers.dm:770	target	yes	full	proc
-type	/obj/effect/mapping_helpers/atom_injector/component_injector	/obj/effect/mapping_helpers/atom_injector	code/modules/mapping/mapping_helpers.dm:778	inert	obj_effect_mapping_helpers_atom_injector_component_injector	0	0
-proc	/obj/effect/mapping_helpers/atom_injector/component_injector	check_validity	code/modules/mapping/mapping_helpers.dm:785		no	-	proc
-proc	/obj/effect/mapping_helpers/atom_injector/component_injector	inject	code/modules/mapping/mapping_helpers.dm:790	target	no	-	proc
-proc	/obj/effect/mapping_helpers/atom_injector/component_injector	generate_stack_trace	code/modules/mapping/mapping_helpers.dm:795		no	-	proc
+type	/obj/effect/mapping_helpers/atom_injector/component_injector	/obj/effect/mapping_helpers/atom_injector	code/modules/mapping/mapping_helpers.dm:778	live	obj_effect_mapping_helpers_atom_injector_component_injector	1	0
+proc	/obj/effect/mapping_helpers/atom_injector/component_injector	check_validity	code/modules/mapping/mapping_helpers.dm:785		yes	full	proc
+proc	/obj/effect/mapping_helpers/atom_injector/component_injector	inject	code/modules/mapping/mapping_helpers.dm:790	target	yes	full	proc
+proc	/obj/effect/mapping_helpers/atom_injector/component_injector	generate_stack_trace	code/modules/mapping/mapping_helpers.dm:795		yes	full	proc
 type	/obj/effect/mapping_helpers/atom_injector/element_injector	/obj/effect/mapping_helpers/atom_injector	code/modules/mapping/mapping_helpers.dm:801	live	obj_effect_mapping_helpers_atom_injector_element_injector	1	0
 proc	/obj/effect/mapping_helpers/atom_injector/element_injector	check_validity	code/modules/mapping/mapping_helpers.dm:808		yes	full	proc
 proc	/obj/effect/mapping_helpers/atom_injector/element_injector	inject	code/modules/mapping/mapping_helpers.dm:813	target	yes	full	proc
 proc	/obj/effect/mapping_helpers/atom_injector/element_injector	generate_stack_trace	code/modules/mapping/mapping_helpers.dm:818		yes	full	proc
-type	/obj/effect/mapping_helpers/atom_injector/trait_injector	/obj/effect/mapping_helpers/atom_injector	code/modules/mapping/mapping_helpers.dm:824	inert	obj_effect_mapping_helpers_atom_injector_trait_injector	0	0
-proc	/obj/effect/mapping_helpers/atom_injector/trait_injector	check_validity	code/modules/mapping/mapping_helpers.dm:829		no	-	proc
-proc	/obj/effect/mapping_helpers/atom_injector/trait_injector	inject	code/modules/mapping/mapping_helpers.dm:838	target	no	-	proc
-proc	/obj/effect/mapping_helpers/atom_injector/trait_injector	generate_stack_trace	code/modules/mapping/mapping_helpers.dm:841		no	-	proc
-type	/obj/effect/mapping_helpers/atom_injector/human_icon_injector	/obj/effect/mapping_helpers/atom_injector	code/modules/mapping/mapping_helpers.dm:847	inert	obj_effect_mapping_helpers_atom_injector_human_icon_injector	0	0
-proc	/obj/effect/mapping_helpers/atom_injector/human_icon_injector	check_validity	code/modules/mapping/mapping_helpers.dm:864		no	-	proc
-proc	/obj/effect/mapping_helpers/atom_injector/human_icon_injector	inject	code/modules/mapping/mapping_helpers.dm:877	target	no	-	proc
-proc	/obj/effect/mapping_helpers/atom_injector/human_icon_injector	generate_stack_trace	code/modules/mapping/mapping_helpers.dm:880		no	-	proc
+type	/obj/effect/mapping_helpers/atom_injector/trait_injector	/obj/effect/mapping_helpers/atom_injector	code/modules/mapping/mapping_helpers.dm:824	live	obj_effect_mapping_helpers_atom_injector_trait_injector	1	0
+proc	/obj/effect/mapping_helpers/atom_injector/trait_injector	check_validity	code/modules/mapping/mapping_helpers.dm:829		yes	full	proc
+proc	/obj/effect/mapping_helpers/atom_injector/trait_injector	inject	code/modules/mapping/mapping_helpers.dm:838	target	yes	full	proc
+proc	/obj/effect/mapping_helpers/atom_injector/trait_injector	generate_stack_trace	code/modules/mapping/mapping_helpers.dm:841		yes	full	proc
+type	/obj/effect/mapping_helpers/atom_injector/human_icon_injector	/obj/effect/mapping_helpers/atom_injector	code/modules/mapping/mapping_helpers.dm:847	live	obj_effect_mapping_helpers_atom_injector_human_icon_injector	1	0
+proc	/obj/effect/mapping_helpers/atom_injector/human_icon_injector	check_validity	code/modules/mapping/mapping_helpers.dm:864		yes	full	proc
+proc	/obj/effect/mapping_helpers/atom_injector/human_icon_injector	inject	code/modules/mapping/mapping_helpers.dm:877	target	yes	full	proc
+proc	/obj/effect/mapping_helpers/atom_injector/human_icon_injector	generate_stack_trace	code/modules/mapping/mapping_helpers.dm:880		yes	full	proc
 type	/obj/effect/mapping_helpers/atom_injector/custom_icon	/obj/effect/mapping_helpers/atom_injector	code/modules/mapping/mapping_helpers.dm:886	inert	obj_effect_mapping_helpers_atom_injector_custom_icon	0	0
 proc	/obj/effect/mapping_helpers/atom_injector/custom_icon	check_validity	code/modules/mapping/mapping_helpers.dm:895		no	-	proc
 proc	/obj/effect/mapping_helpers/atom_injector/custom_icon	inject	code/modules/mapping/mapping_helpers.dm:920	target	no	-	proc
@@ -98768,10 +98768,10 @@ type	/obj/effect/mapping_helpers/airlock_note_placer	/obj/effect/mapping_helpers
 proc	/obj/effect/mapping_helpers/airlock_note_placer	LateInitialize	code/modules/mapping/mapping_helpers.dm:1152		yes	full	proc
 type	/obj/effect/mapping_helpers/trapdoor_placer	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:1194	live	obj_effect_mapping_helpers_trapdoor_placer	1	0
 proc	/obj/effect/mapping_helpers/trapdoor_placer	LateInitialize	code/modules/mapping/mapping_helpers.dm:1198		yes	full	proc
-type	/obj/effect/mapping_helpers/circuit_spawner	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:1218	inert	obj_effect_mapping_helpers_circuit_spawner	0	0
-proc	/obj/effect/mapping_helpers/circuit_spawner	Initialize	code/modules/mapping/mapping_helpers.dm:1227	mapload	no	-	proc
-proc	/obj/effect/mapping_helpers/circuit_spawner	spawn_circuit	code/modules/mapping/mapping_helpers.dm:1231		no	-	proc root
-proc	/obj/effect/mapping_helpers/circuit_spawner	load_data	code/modules/mapping/mapping_helpers.dm:1250		no	-	proc root
+type	/obj/effect/mapping_helpers/circuit_spawner	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:1218	live	obj_effect_mapping_helpers_circuit_spawner	1	0
+proc	/obj/effect/mapping_helpers/circuit_spawner	Initialize	code/modules/mapping/mapping_helpers.dm:1227	mapload	yes	full	proc
+proc	/obj/effect/mapping_helpers/circuit_spawner	spawn_circuit	code/modules/mapping/mapping_helpers.dm:1231		yes	full	proc root
+proc	/obj/effect/mapping_helpers/circuit_spawner	load_data	code/modules/mapping/mapping_helpers.dm:1250		yes	full	proc root
 type	/obj/effect/mapping_helpers/broken_floor	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:1273	live	obj_effect_mapping_helpers_broken_floor	1	1
 proc	/obj/effect/mapping_helpers/broken_floor	LateInitialize	code/modules/mapping/mapping_helpers.dm:1279		yes	full	proc
 type	/obj/effect/mapping_helpers/burnt_floor	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:1285	live	obj_effect_mapping_helpers_burnt_floor	1	1
@@ -98798,28 +98798,28 @@ type	/obj/effect/mapping_helpers/requests_console/information	/obj/effect/mappin
 proc	/obj/effect/mapping_helpers/requests_console/information	payload	code/modules/mapping/mapping_helpers.dm:1422	console	yes	full	proc
 type	/obj/effect/mapping_helpers/requests_console/ore_update	/obj/effect/mapping_helpers/requests_console	code/modules/mapping/mapping_helpers.dm:1426	live	obj_effect_mapping_helpers_requests_console_ore_update	1	1
 proc	/obj/effect/mapping_helpers/requests_console/ore_update	payload	code/modules/mapping/mapping_helpers.dm:1429	console	yes	full	proc
-type	/obj/effect/mapping_helpers/engraving	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:1433	inert	obj_effect_mapping_helpers_engraving	0	0
-proc	/obj/effect/mapping_helpers/engraving	Initialize	code/modules/mapping/mapping_helpers.dm:1439	mapload	no	-	proc
-proc	/obj/effect/mapping_helpers/engraving	LateInitialize	code/modules/mapping/mapping_helpers.dm:1443		no	-	proc
+type	/obj/effect/mapping_helpers/engraving	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:1433	live	obj_effect_mapping_helpers_engraving	1	0
+proc	/obj/effect/mapping_helpers/engraving	Initialize	code/modules/mapping/mapping_helpers.dm:1439	mapload	yes	full	proc
+proc	/obj/effect/mapping_helpers/engraving	LateInitialize	code/modules/mapping/mapping_helpers.dm:1443		yes	full	proc
 type	/obj/effect/mapping_helpers/bombable_wall	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:1461	live	obj_effect_mapping_helpers_bombable_wall	1	0
 proc	/obj/effect/mapping_helpers/bombable_wall	Initialize	code/modules/mapping/mapping_helpers.dm:1465	mapload	yes	full	proc
 type	/obj/effect/mapping_helpers/mob_buckler	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:1477	live	obj_effect_mapping_helpers_mob_buckler	1	0
 proc	/obj/effect/mapping_helpers/mob_buckler	Initialize	code/modules/mapping/mapping_helpers.dm:1483	mapload	yes	full	proc
 proc	/obj/effect/mapping_helpers/mob_buckler	LateInitialize	code/modules/mapping/mapping_helpers.dm:1491		yes	full	proc
-type	/obj/effect/mapping_helpers/basic_mob_flags	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:1514	inert	obj_effect_mapping_helpers_basic_mob_flags	0	0
-proc	/obj/effect/mapping_helpers/basic_mob_flags	Initialize	code/modules/mapping/mapping_helpers.dm:1521	mapload	no	-	proc
-proc	/obj/effect/mapping_helpers/basic_mob_flags	LateInitialize	code/modules/mapping/mapping_helpers.dm:1527		no	-	proc
-type	/obj/effect/mapping_helpers/basic_mob_flags/del_on_death	/obj/effect/mapping_helpers/basic_mob_flags	code/modules/mapping/mapping_helpers.dm:1537	inert	obj_effect_mapping_helpers_basic_mob_flags_del_on_death	0	0
-type	/obj/effect/mapping_helpers/basic_mob_flags/flip_on_death	/obj/effect/mapping_helpers/basic_mob_flags	code/modules/mapping/mapping_helpers.dm:1542	inert	obj_effect_mapping_helpers_basic_mob_flags_flip_on_death	0	0
-type	/obj/effect/mapping_helpers/basic_mob_flags/remain_dense_while_dead	/obj/effect/mapping_helpers/basic_mob_flags	code/modules/mapping/mapping_helpers.dm:1547	inert	obj_effect_mapping_helpers_basic_mob_flags_remain_dense_while_dead	0	0
-type	/obj/effect/mapping_helpers/basic_mob_flags/flammable_mob	/obj/effect/mapping_helpers/basic_mob_flags	code/modules/mapping/mapping_helpers.dm:1552	inert	obj_effect_mapping_helpers_basic_mob_flags_flammable_mob	0	0
-type	/obj/effect/mapping_helpers/basic_mob_flags/immune_to_getting_wet	/obj/effect/mapping_helpers/basic_mob_flags	code/modules/mapping/mapping_helpers.dm:1557	inert	obj_effect_mapping_helpers_basic_mob_flags_immune_to_getting_wet	0	0
-type	/obj/effect/mapping_helpers/wall_dent	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:1562	inert	obj_effect_mapping_helpers_wall_dent	0	0
-proc	/obj/effect/mapping_helpers/wall_dent	Initialize	code/modules/mapping/mapping_helpers.dm:1568	mapload	no	-	proc
-proc	/obj/effect/mapping_helpers/wall_dent	Initialize	code/modules/mapping/mapping_helpers.dm:1629	mapload	no	-	proc
-type	/obj/effect/mapping_helpers/wall_dent/impact	/obj/effect/mapping_helpers/wall_dent	code/modules/mapping/mapping_helpers.dm:1583	inert	obj_effect_mapping_helpers_wall_dent_impact	0	0
-type	/obj/effect/mapping_helpers/sticker_placer	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:1588	inert	obj_effect_mapping_helpers_sticker_placer	0	0
-proc	/obj/effect/mapping_helpers/sticker_placer	Initialize	code/modules/mapping/mapping_helpers.dm:1598	mapload	no	-	proc
+type	/obj/effect/mapping_helpers/basic_mob_flags	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:1514	live	obj_effect_mapping_helpers_basic_mob_flags	1	0
+proc	/obj/effect/mapping_helpers/basic_mob_flags	Initialize	code/modules/mapping/mapping_helpers.dm:1521	mapload	yes	full	proc
+proc	/obj/effect/mapping_helpers/basic_mob_flags	LateInitialize	code/modules/mapping/mapping_helpers.dm:1527		yes	full	proc
+type	/obj/effect/mapping_helpers/basic_mob_flags/del_on_death	/obj/effect/mapping_helpers/basic_mob_flags	code/modules/mapping/mapping_helpers.dm:1537	live	obj_effect_mapping_helpers_basic_mob_flags_del_on_death	0	0
+type	/obj/effect/mapping_helpers/basic_mob_flags/flip_on_death	/obj/effect/mapping_helpers/basic_mob_flags	code/modules/mapping/mapping_helpers.dm:1542	live	obj_effect_mapping_helpers_basic_mob_flags_flip_on_death	0	0
+type	/obj/effect/mapping_helpers/basic_mob_flags/remain_dense_while_dead	/obj/effect/mapping_helpers/basic_mob_flags	code/modules/mapping/mapping_helpers.dm:1547	live	obj_effect_mapping_helpers_basic_mob_flags_remain_dense_while_dead	0	0
+type	/obj/effect/mapping_helpers/basic_mob_flags/flammable_mob	/obj/effect/mapping_helpers/basic_mob_flags	code/modules/mapping/mapping_helpers.dm:1552	live	obj_effect_mapping_helpers_basic_mob_flags_flammable_mob	0	0
+type	/obj/effect/mapping_helpers/basic_mob_flags/immune_to_getting_wet	/obj/effect/mapping_helpers/basic_mob_flags	code/modules/mapping/mapping_helpers.dm:1557	live	obj_effect_mapping_helpers_basic_mob_flags_immune_to_getting_wet	0	0
+type	/obj/effect/mapping_helpers/wall_dent	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:1562	live	obj_effect_mapping_helpers_wall_dent	1	0
+proc	/obj/effect/mapping_helpers/wall_dent	Initialize	code/modules/mapping/mapping_helpers.dm:1568	mapload	yes	full	proc
+proc	/obj/effect/mapping_helpers/wall_dent	Initialize	code/modules/mapping/mapping_helpers.dm:1629	mapload	yes	full	proc
+type	/obj/effect/mapping_helpers/wall_dent/impact	/obj/effect/mapping_helpers/wall_dent	code/modules/mapping/mapping_helpers.dm:1583	live	obj_effect_mapping_helpers_wall_dent_impact	0	0
+type	/obj/effect/mapping_helpers/sticker_placer	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:1588	live	obj_effect_mapping_helpers_sticker_placer	1	0
+proc	/obj/effect/mapping_helpers/sticker_placer	Initialize	code/modules/mapping/mapping_helpers.dm:1598	mapload	yes	full	proc
 type	/obj/effect/mapping_helpers/no_tele_turf	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:1626	live	obj_effect_mapping_helpers_no_tele_turf	0	0
 type	/obj/effect/mapping_helpers/blessing	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:1636	live	obj_effect_mapping_helpers_blessing	1	0
 proc	/obj/effect/mapping_helpers/blessing	Initialize	code/modules/mapping/mapping_helpers.dm:1643	mapload	yes	full	proc
@@ -100634,13 +100634,13 @@ type	/obj/structure/sign/poster/contraband/eistee/directional/north	/obj/structu
 type	/obj/structure/sign/poster/contraband/eistee/directional/south	/obj/structure/sign/poster/contraband/eistee/directional	code/game/objects/effects/posters/contraband.dm:487	live	obj_structure_sign_poster_contraband_eistee_directional_south	0	0
 type	/obj/structure/sign/poster/contraband/eistee/directional/east	/obj/structure/sign/poster/contraband/eistee/directional	code/game/objects/effects/posters/contraband.dm:487	live	obj_structure_sign_poster_contraband_eistee_directional_east	0	0
 type	/obj/structure/sign/poster/contraband/eistee/directional/west	/obj/structure/sign/poster/contraband/eistee/directional	code/game/objects/effects/posters/contraband.dm:487	live	obj_structure_sign_poster_contraband_eistee_directional_west	0	0
-type	/obj/structure/sign/poster/contraband/little_fruits	/obj/structure/sign/poster/contraband	code/game/objects/effects/posters/contraband.dm:490	inert	obj_structure_sign_poster_contraband_little_fruits	0	0
-proc	/obj/structure/sign/poster/contraband/little_fruits	examine_more	code/game/objects/effects/posters/contraband.dm:494	user	no	-	proc
-type	/obj/structure/sign/poster/contraband/little_fruits/directional	/obj/structure/sign/poster/contraband/little_fruits	code/game/objects/effects/posters/contraband.dm:503	inert	obj_structure_sign_poster_contraband_little_fruits_directional	0	0
-type	/obj/structure/sign/poster/contraband/little_fruits/directional/north	/obj/structure/sign/poster/contraband/little_fruits/directional	code/game/objects/effects/posters/contraband.dm:503	inert	obj_structure_sign_poster_contraband_little_fruits_directional_north	0	0
-type	/obj/structure/sign/poster/contraband/little_fruits/directional/south	/obj/structure/sign/poster/contraband/little_fruits/directional	code/game/objects/effects/posters/contraband.dm:503	inert	obj_structure_sign_poster_contraband_little_fruits_directional_south	0	0
-type	/obj/structure/sign/poster/contraband/little_fruits/directional/east	/obj/structure/sign/poster/contraband/little_fruits/directional	code/game/objects/effects/posters/contraband.dm:503	inert	obj_structure_sign_poster_contraband_little_fruits_directional_east	0	0
-type	/obj/structure/sign/poster/contraband/little_fruits/directional/west	/obj/structure/sign/poster/contraband/little_fruits/directional	code/game/objects/effects/posters/contraband.dm:503	inert	obj_structure_sign_poster_contraband_little_fruits_directional_west	0	0
+type	/obj/structure/sign/poster/contraband/little_fruits	/obj/structure/sign/poster/contraband	code/game/objects/effects/posters/contraband.dm:490	live	obj_structure_sign_poster_contraband_little_fruits	1	0
+proc	/obj/structure/sign/poster/contraband/little_fruits	examine_more	code/game/objects/effects/posters/contraband.dm:494	user	yes	full	proc
+type	/obj/structure/sign/poster/contraband/little_fruits/directional	/obj/structure/sign/poster/contraband/little_fruits	code/game/objects/effects/posters/contraband.dm:503	live	obj_structure_sign_poster_contraband_little_fruits_directional	0	0
+type	/obj/structure/sign/poster/contraband/little_fruits/directional/north	/obj/structure/sign/poster/contraband/little_fruits/directional	code/game/objects/effects/posters/contraband.dm:503	live	obj_structure_sign_poster_contraband_little_fruits_directional_north	0	0
+type	/obj/structure/sign/poster/contraband/little_fruits/directional/south	/obj/structure/sign/poster/contraband/little_fruits/directional	code/game/objects/effects/posters/contraband.dm:503	live	obj_structure_sign_poster_contraband_little_fruits_directional_south	0	0
+type	/obj/structure/sign/poster/contraband/little_fruits/directional/east	/obj/structure/sign/poster/contraband/little_fruits/directional	code/game/objects/effects/posters/contraband.dm:503	live	obj_structure_sign_poster_contraband_little_fruits_directional_east	0	0
+type	/obj/structure/sign/poster/contraband/little_fruits/directional/west	/obj/structure/sign/poster/contraband/little_fruits/directional	code/game/objects/effects/posters/contraband.dm:503	live	obj_structure_sign_poster_contraband_little_fruits_directional_west	0	0
 type	/obj/structure/sign/poster/contraband/jumbo_bar	/obj/structure/sign/poster/contraband	code/game/objects/effects/posters/contraband.dm:506	live	obj_structure_sign_poster_contraband_jumbo_bar	0	0
 type	/obj/structure/sign/poster/contraband/jumbo_bar/directional	/obj/structure/sign/poster/contraband/jumbo_bar	code/game/objects/effects/posters/contraband.dm:510	live	obj_structure_sign_poster_contraband_jumbo_bar_directional	0	0
 type	/obj/structure/sign/poster/contraband/jumbo_bar/directional/north	/obj/structure/sign/poster/contraband/jumbo_bar/directional	code/game/objects/effects/posters/contraband.dm:510	live	obj_structure_sign_poster_contraband_jumbo_bar_directional_north	0	0
@@ -100690,13 +100690,13 @@ type	/obj/structure/sign/poster/contraband/thunderdrome/directional/north	/obj/s
 type	/obj/structure/sign/poster/contraband/thunderdrome/directional/south	/obj/structure/sign/poster/contraband/thunderdrome/directional	code/game/objects/effects/posters/contraband.dm:573	live	obj_structure_sign_poster_contraband_thunderdrome_directional_south	0	0
 type	/obj/structure/sign/poster/contraband/thunderdrome/directional/east	/obj/structure/sign/poster/contraband/thunderdrome/directional	code/game/objects/effects/posters/contraband.dm:573	live	obj_structure_sign_poster_contraband_thunderdrome_directional_east	0	0
 type	/obj/structure/sign/poster/contraband/thunderdrome/directional/west	/obj/structure/sign/poster/contraband/thunderdrome/directional	code/game/objects/effects/posters/contraband.dm:573	live	obj_structure_sign_poster_contraband_thunderdrome_directional_west	0	0
-type	/obj/structure/sign/poster/contraband/rush_propaganda	/obj/structure/sign/poster/contraband	code/game/objects/effects/posters/contraband.dm:576	inert	obj_structure_sign_poster_contraband_rush_propaganda	0	0
-proc	/obj/structure/sign/poster/contraband/rush_propaganda	examine_more	code/game/objects/effects/posters/contraband.dm:580	user	no	-	proc
-type	/obj/structure/sign/poster/contraband/rush_propaganda/directional	/obj/structure/sign/poster/contraband/rush_propaganda	code/game/objects/effects/posters/contraband.dm:589	inert	obj_structure_sign_poster_contraband_rush_propaganda_directional	0	0
-type	/obj/structure/sign/poster/contraband/rush_propaganda/directional/north	/obj/structure/sign/poster/contraband/rush_propaganda/directional	code/game/objects/effects/posters/contraband.dm:589	inert	obj_structure_sign_poster_contraband_rush_propaganda_directional_north	0	0
-type	/obj/structure/sign/poster/contraband/rush_propaganda/directional/south	/obj/structure/sign/poster/contraband/rush_propaganda/directional	code/game/objects/effects/posters/contraband.dm:589	inert	obj_structure_sign_poster_contraband_rush_propaganda_directional_south	0	0
-type	/obj/structure/sign/poster/contraband/rush_propaganda/directional/east	/obj/structure/sign/poster/contraband/rush_propaganda/directional	code/game/objects/effects/posters/contraband.dm:589	inert	obj_structure_sign_poster_contraband_rush_propaganda_directional_east	0	0
-type	/obj/structure/sign/poster/contraband/rush_propaganda/directional/west	/obj/structure/sign/poster/contraband/rush_propaganda/directional	code/game/objects/effects/posters/contraband.dm:589	inert	obj_structure_sign_poster_contraband_rush_propaganda_directional_west	0	0
+type	/obj/structure/sign/poster/contraband/rush_propaganda	/obj/structure/sign/poster/contraband	code/game/objects/effects/posters/contraband.dm:576	live	obj_structure_sign_poster_contraband_rush_propaganda	1	0
+proc	/obj/structure/sign/poster/contraband/rush_propaganda	examine_more	code/game/objects/effects/posters/contraband.dm:580	user	yes	full	proc
+type	/obj/structure/sign/poster/contraband/rush_propaganda/directional	/obj/structure/sign/poster/contraband/rush_propaganda	code/game/objects/effects/posters/contraband.dm:589	live	obj_structure_sign_poster_contraband_rush_propaganda_directional	0	0
+type	/obj/structure/sign/poster/contraband/rush_propaganda/directional/north	/obj/structure/sign/poster/contraband/rush_propaganda/directional	code/game/objects/effects/posters/contraband.dm:589	live	obj_structure_sign_poster_contraband_rush_propaganda_directional_north	0	0
+type	/obj/structure/sign/poster/contraband/rush_propaganda/directional/south	/obj/structure/sign/poster/contraband/rush_propaganda/directional	code/game/objects/effects/posters/contraband.dm:589	live	obj_structure_sign_poster_contraband_rush_propaganda_directional_south	0	0
+type	/obj/structure/sign/poster/contraband/rush_propaganda/directional/east	/obj/structure/sign/poster/contraband/rush_propaganda/directional	code/game/objects/effects/posters/contraband.dm:589	live	obj_structure_sign_poster_contraband_rush_propaganda_directional_east	0	0
+type	/obj/structure/sign/poster/contraband/rush_propaganda/directional/west	/obj/structure/sign/poster/contraband/rush_propaganda/directional	code/game/objects/effects/posters/contraband.dm:589	live	obj_structure_sign_poster_contraband_rush_propaganda_directional_west	0	0
 type	/obj/structure/sign/poster/contraband/tipper_cream_soda	/obj/structure/sign/poster/contraband	code/game/objects/effects/posters/contraband.dm:592	live	obj_structure_sign_poster_contraband_tipper_cream_soda	0	0
 type	/obj/structure/sign/poster/contraband/tipper_cream_soda/directional	/obj/structure/sign/poster/contraband/tipper_cream_soda	code/game/objects/effects/posters/contraband.dm:596	live	obj_structure_sign_poster_contraband_tipper_cream_soda_directional	0	0
 type	/obj/structure/sign/poster/contraband/tipper_cream_soda/directional/north	/obj/structure/sign/poster/contraband/tipper_cream_soda/directional	code/game/objects/effects/posters/contraband.dm:596	live	obj_structure_sign_poster_contraband_tipper_cream_soda_directional_north	0	0
@@ -101126,13 +101126,13 @@ type	/obj/structure/sign/poster/official/corporate_perks_vacation/directional/no
 type	/obj/structure/sign/poster/official/corporate_perks_vacation/directional/south	/obj/structure/sign/poster/official/corporate_perks_vacation/directional	code/game/objects/effects/posters/official.dm:340	live	obj_structure_sign_poster_official_corporate_perks_vacation_directional_south	0	0
 type	/obj/structure/sign/poster/official/corporate_perks_vacation/directional/east	/obj/structure/sign/poster/official/corporate_perks_vacation/directional	code/game/objects/effects/posters/official.dm:340	live	obj_structure_sign_poster_official_corporate_perks_vacation_directional_east	0	0
 type	/obj/structure/sign/poster/official/corporate_perks_vacation/directional/west	/obj/structure/sign/poster/official/corporate_perks_vacation/directional	code/game/objects/effects/posters/official.dm:340	live	obj_structure_sign_poster_official_corporate_perks_vacation_directional_west	0	0
-type	/obj/structure/sign/poster/official/jim_nortons	/obj/structure/sign/poster/official	code/game/objects/effects/posters/official.dm:343	inert	obj_structure_sign_poster_official_jim_nortons	0	0
-proc	/obj/structure/sign/poster/official/jim_nortons	examine_more	code/game/objects/effects/posters/official.dm:347	user	no	-	proc
-type	/obj/structure/sign/poster/official/jim_nortons/directional	/obj/structure/sign/poster/official/jim_nortons	code/game/objects/effects/posters/official.dm:355	inert	obj_structure_sign_poster_official_jim_nortons_directional	0	0
-type	/obj/structure/sign/poster/official/jim_nortons/directional/north	/obj/structure/sign/poster/official/jim_nortons/directional	code/game/objects/effects/posters/official.dm:355	inert	obj_structure_sign_poster_official_jim_nortons_directional_north	0	0
-type	/obj/structure/sign/poster/official/jim_nortons/directional/south	/obj/structure/sign/poster/official/jim_nortons/directional	code/game/objects/effects/posters/official.dm:355	inert	obj_structure_sign_poster_official_jim_nortons_directional_south	0	0
-type	/obj/structure/sign/poster/official/jim_nortons/directional/east	/obj/structure/sign/poster/official/jim_nortons/directional	code/game/objects/effects/posters/official.dm:355	inert	obj_structure_sign_poster_official_jim_nortons_directional_east	0	0
-type	/obj/structure/sign/poster/official/jim_nortons/directional/west	/obj/structure/sign/poster/official/jim_nortons/directional	code/game/objects/effects/posters/official.dm:355	inert	obj_structure_sign_poster_official_jim_nortons_directional_west	0	0
+type	/obj/structure/sign/poster/official/jim_nortons	/obj/structure/sign/poster/official	code/game/objects/effects/posters/official.dm:343	live	obj_structure_sign_poster_official_jim_nortons	1	0
+proc	/obj/structure/sign/poster/official/jim_nortons	examine_more	code/game/objects/effects/posters/official.dm:347	user	yes	full	proc
+type	/obj/structure/sign/poster/official/jim_nortons/directional	/obj/structure/sign/poster/official/jim_nortons	code/game/objects/effects/posters/official.dm:355	live	obj_structure_sign_poster_official_jim_nortons_directional	0	0
+type	/obj/structure/sign/poster/official/jim_nortons/directional/north	/obj/structure/sign/poster/official/jim_nortons/directional	code/game/objects/effects/posters/official.dm:355	live	obj_structure_sign_poster_official_jim_nortons_directional_north	0	0
+type	/obj/structure/sign/poster/official/jim_nortons/directional/south	/obj/structure/sign/poster/official/jim_nortons/directional	code/game/objects/effects/posters/official.dm:355	live	obj_structure_sign_poster_official_jim_nortons_directional_south	0	0
+type	/obj/structure/sign/poster/official/jim_nortons/directional/east	/obj/structure/sign/poster/official/jim_nortons/directional	code/game/objects/effects/posters/official.dm:355	live	obj_structure_sign_poster_official_jim_nortons_directional_east	0	0
+type	/obj/structure/sign/poster/official/jim_nortons/directional/west	/obj/structure/sign/poster/official/jim_nortons/directional	code/game/objects/effects/posters/official.dm:355	live	obj_structure_sign_poster_official_jim_nortons_directional_west	0	0
 type	/obj/structure/sign/poster/official/twenty_four_seven	/obj/structure/sign/poster/official	code/game/objects/effects/posters/official.dm:358	live	obj_structure_sign_poster_official_twenty_four_seven	0	0
 type	/obj/structure/sign/poster/official/twenty_four_seven/directional	/obj/structure/sign/poster/official/twenty_four_seven	code/game/objects/effects/posters/official.dm:362	live	obj_structure_sign_poster_official_twenty_four_seven_directional	0	0
 type	/obj/structure/sign/poster/official/twenty_four_seven/directional/north	/obj/structure/sign/poster/official/twenty_four_seven/directional	code/game/objects/effects/posters/official.dm:362	live	obj_structure_sign_poster_official_twenty_four_seven_directional_north	0	0
@@ -103442,9 +103442,9 @@ proc	/obj/structure/headpike	attack_hand	code/game/objects/structures/headpike.d
 type	/obj/structure/headpike/bone	/obj/structure/headpike	code/game/objects/structures/headpike.dm:14	live	obj_structure_headpike_bone	0	0
 type	/obj/structure/headpike/bamboo	/obj/structure/headpike	code/game/objects/structures/headpike.dm:19	live	obj_structure_headpike_bamboo	0	0
 type	/obj/structure/headpike/military	/obj/structure/headpike	code/game/objects/structures/headpike.dm:24	live	obj_structure_headpike_military	0	0
-type	/obj/structure/hivebot_beacon	/obj/structure	code/game/objects/structures/hivebot.dm:2	inert	obj_structure_hivebot_beacon	0	0
-proc	/obj/structure/hivebot_beacon	Initialize	code/game/objects/structures/hivebot.dm:11	mapload	no	-	proc
-proc	/obj/structure/hivebot_beacon	warpbots	code/game/objects/structures/hivebot.dm:18		no	-	proc root
+type	/obj/structure/hivebot_beacon	/obj/structure	code/game/objects/structures/hivebot.dm:2	live	obj_structure_hivebot_beacon	1	0
+proc	/obj/structure/hivebot_beacon	Initialize	code/game/objects/structures/hivebot.dm:11	mapload	yes	full	proc
+proc	/obj/structure/hivebot_beacon	warpbots	code/game/objects/structures/hivebot.dm:18		yes	full	proc root
 type	/obj/structure/holosign	/obj/structure	code/game/objects/structures/holosign.dm:5	live	obj_structure_holosign	1	0
 proc	/obj/structure/holosign	Initialize	code/game/objects/structures/holosign.dm:22	mapload,source_projector	yes	full	proc
 proc	/obj/structure/holosign	Destroy	code/game/objects/structures/holosign.dm:30		yes	full	proc
@@ -107849,8 +107849,8 @@ type	/obj/docking_port/mobile/syndicate_fighter/fighter_one	/obj/docking_port/mo
 type	/obj/docking_port/mobile/syndicate_fighter/fighter_two	/obj/docking_port/mobile/syndicate_fighter	code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:56	live	obj_docking_port_mobile_syndicate_fighter_fighter_two	0	0
 type	/obj/docking_port/mobile/syndicate_fighter/fighter_three	/obj/docking_port/mobile/syndicate_fighter	code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:60	live	obj_docking_port_mobile_syndicate_fighter_fighter_three	0	0
 type	/obj/docking_port/mobile/syndicate_corvette	/obj/docking_port/mobile	code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:64	live	obj_docking_port_mobile_syndicate_corvette	0	0
-type	/obj/docking_port/mobile/elevator	/obj/docking_port/mobile	code/modules/shuttle/mobile_port/variants/elevator.dm:2	inert	obj_docking_port_mobile_elevator	0	0
-proc	/obj/docking_port/mobile/elevator	request	code/modules/shuttle/mobile_port/variants/elevator.dm:6	S	no	-	proc
+type	/obj/docking_port/mobile/elevator	/obj/docking_port/mobile	code/modules/shuttle/mobile_port/variants/elevator.dm:2	live	obj_docking_port_mobile_elevator	1	0
+proc	/obj/docking_port/mobile/elevator	request	code/modules/shuttle/mobile_port/variants/elevator.dm:6	S	yes	full	proc
 type	/obj/docking_port/mobile/infiltrator	/obj/docking_port/mobile	code/modules/shuttle/mobile_port/variants/infiltrator.dm:3	live	obj_docking_port_mobile_infiltrator	1	0
 proc	/obj/docking_port/mobile/infiltrator	Initialize	code/modules/shuttle/mobile_port/variants/infiltrator.dm:10	mapload	yes	full	proc
 proc	/obj/docking_port/mobile/infiltrator	Destroy	code/modules/shuttle/mobile_port/variants/infiltrator.dm:14	force	yes	full	proc
@@ -107900,8 +107900,8 @@ type	/obj/docking_port/stationary/mining_home/common/northstar	/obj/docking_port
 type	/obj/docking_port/stationary/laborcamp_home	/obj/docking_port/stationary	code/modules/mining/laborcamp/laborshuttle.dm:31	live	obj_docking_port_stationary_laborcamp_home	0	1
 type	/obj/docking_port/stationary/laborcamp_home/kilo	/obj/docking_port/stationary/laborcamp_home	code/modules/mining/laborcamp/laborshuttle.dm:39	live	obj_docking_port_stationary_laborcamp_home_kilo	0	0
 type	/obj/docking_port/stationary/laborcamp_home/nebula	/obj/docking_port/stationary/laborcamp_home	code/modules/mining/laborcamp/laborshuttle.dm:42	live	obj_docking_port_stationary_laborcamp_home_nebula	0	0
-type	/obj/docking_port/stationary/movable	/obj/docking_port/stationary	code/modules/shuttle/mobile_port/shuttle_move_callbacks.dm:434	inert	obj_docking_port_stationary_movable	0	0
-proc	/obj/docking_port/stationary/movable	onShuttleMove	code/modules/shuttle/mobile_port/shuttle_move_callbacks.dm:434	newT,oldT,movement_force,move_dir,old_dock,moving_dock	no	-	proc
+type	/obj/docking_port/stationary/movable	/obj/docking_port/stationary	code/modules/shuttle/mobile_port/shuttle_move_callbacks.dm:434	live	obj_docking_port_stationary_movable	1	0
+proc	/obj/docking_port/stationary/movable	onShuttleMove	code/modules/shuttle/mobile_port/shuttle_move_callbacks.dm:434	newT,oldT,movement_force,move_dir,old_dock,moving_dock	yes	full	proc
 type	/obj/docking_port/stationary/starfury_corvette	/obj/docking_port/stationary	code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:9	live	obj_docking_port_stationary_starfury_corvette	0	0
 type	/obj/docking_port/stationary/starfury_fighter	/obj/docking_port/stationary	code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:19	live	obj_docking_port_stationary_starfury_fighter	0	0
 type	/obj/docking_port/stationary/starfury_fighter/fighter_one	/obj/docking_port/stationary/starfury_fighter	code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:28	live	obj_docking_port_stationary_starfury_fighter_fighter_one	0	0
@@ -107929,9 +107929,9 @@ proc	/obj/tear_in_reality	deranged	code/modules/antagonists/wizard/equipment/art
 type	/obj/starlight_appearance	/obj	code/modules/lighting/static_lighting_area.dm:8	live	obj_starlight_appearance	0	0
 type	/obj/mafia_game_board	/obj	code/modules/mafia/map_pieces.dm:12	live	obj_mafia_game_board	1	0
 proc	/obj/mafia_game_board	attack_ghost	code/modules/mafia/map_pieces.dm:18	user	yes	full	proc
-type	/obj/loop_spawner	/obj	code/modules/manufactorio/machines/debug.dm:2	inert	obj_loop_spawner	0	0
-proc	/obj/loop_spawner	Initialize	code/modules/manufactorio/machines/debug.dm:12	mapload	no	-	proc
-proc	/obj/loop_spawner	process	code/modules/manufactorio/machines/debug.dm:17	seconds_per_tick	no	-	proc
+type	/obj/loop_spawner	/obj	code/modules/manufactorio/machines/debug.dm:2	live	obj_loop_spawner	1	0
+proc	/obj/loop_spawner	Initialize	code/modules/manufactorio/machines/debug.dm:12	mapload	yes	full	proc
+proc	/obj/loop_spawner	process	code/modules/manufactorio/machines/debug.dm:17	seconds_per_tick	yes	full	proc
 type	/obj/lightning_thrower	/obj	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:105	live	obj_lightning_thrower	1	0
 proc	/obj/lightning_thrower	Initialize	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:122	mapload	yes	full	proc
 proc	/obj/lightning_thrower	Destroy	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:126		yes	full	proc
@@ -108381,9 +108381,9 @@ proc	/turf/closed/indestructible/heretic_wall	CanAllowThrough	code/datums/proxim
 proc	/turf/closed/indestructible/heretic_wall	Bumped	code/datums/proximity_monitor/fields/heretic_arena.dm:145	bumped_atom	yes	full	proc
 type	/turf/closed/indestructible/oldshuttle	/turf/closed/indestructible	code/game/turfs/closed/indestructible.dm:25	live	turf_closed_indestructible_oldshuttle	0	0
 type	/turf/closed/indestructible/oldshuttle/corner	/turf/closed/indestructible/oldshuttle	code/game/turfs/closed/indestructible.dm:58	live	turf_closed_indestructible_oldshuttle_corner	0	0
-type	/turf/closed/indestructible/weeb	/turf/closed/indestructible	code/game/turfs/closed/indestructible.dm:30	inert	turf_closed_indestructible_weeb	0	0
-proc	/turf/closed/indestructible/weeb	Initialize	code/game/turfs/closed/indestructible.dm:40	mapload	no	-	proc
-proc	/turf/closed/indestructible/weeb	update_overlays	code/game/turfs/closed/indestructible.dm:44		no	-	proc
+type	/turf/closed/indestructible/weeb	/turf/closed/indestructible	code/game/turfs/closed/indestructible.dm:30	live	turf_closed_indestructible_weeb	1	0
+proc	/turf/closed/indestructible/weeb	Initialize	code/game/turfs/closed/indestructible.dm:40	mapload	yes	full	proc
+proc	/turf/closed/indestructible/weeb	update_overlays	code/game/turfs/closed/indestructible.dm:44		yes	full	proc
 type	/turf/closed/indestructible/sandstone	/turf/closed/indestructible	code/game/turfs/closed/indestructible.dm:49	live	turf_closed_indestructible_sandstone	0	0
 type	/turf/closed/indestructible/splashscreen	/turf/closed/indestructible	code/game/turfs/closed/indestructible.dm:61	live	turf_closed_indestructible_splashscreen	1	0
 proc	/turf/closed/indestructible/splashscreen	New	code/game/turfs/closed/indestructible.dm:70	loc	yes	full	proc
@@ -108430,10 +108430,10 @@ type	/turf/closed/indestructible/necropolis	/turf/closed/indestructible	code/gam
 proc	/turf/closed/indestructible/necropolis	get_smooth_underlay_icon	code/game/turfs/closed/indestructible.dm:312	underlay_appearance,asking_turf,adjacency_dir	yes	full	proc
 type	/turf/closed/indestructible/iron	/turf/closed/indestructible	code/game/turfs/closed/indestructible.dm:318	live	turf_closed_indestructible_iron	0	0
 type	/turf/closed/indestructible/resin	/turf/closed/indestructible	code/game/turfs/closed/indestructible.dm:370	live	turf_closed_indestructible_resin	0	0
-type	/turf/closed/indestructible/resin/membrane	/turf/closed/indestructible/resin	code/game/turfs/closed/indestructible.dm:379	inert	turf_closed_indestructible_resin_membrane	0	0
-proc	/turf/closed/indestructible/resin/membrane	Initialize	code/game/turfs/closed/indestructible.dm:387	mapload	no	-	proc
-type	/turf/closed/indestructible/grille	/turf/closed/indestructible	code/game/turfs/closed/indestructible.dm:392	inert	turf_closed_indestructible_grille	0	0
-proc	/turf/closed/indestructible/grille	Initialize	code/game/turfs/closed/indestructible.dm:397	mapload	no	-	proc
+type	/turf/closed/indestructible/resin/membrane	/turf/closed/indestructible/resin	code/game/turfs/closed/indestructible.dm:379	live	turf_closed_indestructible_resin_membrane	1	0
+proc	/turf/closed/indestructible/resin/membrane	Initialize	code/game/turfs/closed/indestructible.dm:387	mapload	yes	full	proc
+type	/turf/closed/indestructible/grille	/turf/closed/indestructible	code/game/turfs/closed/indestructible.dm:392	live	turf_closed_indestructible_grille	1	0
+proc	/turf/closed/indestructible/grille	Initialize	code/game/turfs/closed/indestructible.dm:397	mapload	yes	full	proc
 type	/turf/closed/indestructible/meat	/turf/closed/indestructible	code/game/turfs/closed/indestructible.dm:402	live	turf_closed_indestructible_meat	0	0
 type	/turf/closed/indestructible/binary	/turf/closed/indestructible	code/modules/bitrunning/turfs.dm:7	live	turf_closed_indestructible_binary	0	0
 type	/turf/closed/indestructible/hotelwall	/turf/closed/indestructible	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:265	live	turf_closed_indestructible_hotelwall	0	0
@@ -109423,17 +109423,17 @@ proc	/turf/open/space	Initialize	code/game/turfs/open/space/space_EXPENSIVE.dm:1
 proc	/turf/open/space	levelupdate	code/game/turfs/turf.dm:523		yes	full	proc
 type	/turf/open/space/basic	/turf/open/space	code/game/turfs/open/space/space.dm:77	base	turf_open_space_basic	1	1
 proc	/turf/open/space/basic	New	code/game/turfs/open/space/space.dm:79		yes	full	proc
-type	/turf/open/space/openspace	/turf/open/space	code/game/turfs/open/space/space.dm:225	inert	turf_open_space_openspace	1	0
-proc	/turf/open/space/openspace	Initialize	code/game/turfs/open/space/space.dm:229	mapload	no	-	proc
-proc	/turf/open/space/openspace	LateInitialize	code/game/turfs/open/space/space.dm:239		no	-	proc
-proc	/turf/open/space/openspace	Destroy	code/game/turfs/open/space/space.dm:242		no	-	proc
+type	/turf/open/space/openspace	/turf/open/space	code/game/turfs/open/space/space.dm:225	live	turf_open_space_openspace	1	0
+proc	/turf/open/space/openspace	Initialize	code/game/turfs/open/space/space.dm:229	mapload	yes	full	proc
+proc	/turf/open/space/openspace	LateInitialize	code/game/turfs/open/space/space.dm:239		yes	full	proc
+proc	/turf/open/space/openspace	Destroy	code/game/turfs/open/space/space.dm:242		yes	full	proc
 proc	/turf/open/space/openspace	zAirIn	code/game/turfs/open/space/space.dm:249		yes	full	proc
 proc	/turf/open/space/openspace	zAirOut	code/game/turfs/open/space/space.dm:252		yes	full	proc
 proc	/turf/open/space/openspace	zPassIn	code/game/turfs/open/space/space.dm:255	direction	yes	full	proc
 proc	/turf/open/space/openspace	zPassOut	code/game/turfs/open/space/space.dm:268	direction	yes	full	proc
-proc	/turf/open/space/openspace	enable_starlight	code/game/turfs/open/space/space.dm:281		no	-	proc
-proc	/turf/open/space/openspace	update_starlight	code/game/turfs/open/space/space.dm:290		no	-	proc
-proc	/turf/open/space/openspace	on_below_change	code/game/turfs/open/space/space.dm:298	source,path,new_baseturfs,flags,post_change_callbacks	no	-	proc root
+proc	/turf/open/space/openspace	enable_starlight	code/game/turfs/open/space/space.dm:281		yes	full	proc
+proc	/turf/open/space/openspace	update_starlight	code/game/turfs/open/space/space.dm:290		yes	full	proc
+proc	/turf/open/space/openspace	on_below_change	code/game/turfs/open/space/space.dm:298	source,path,new_baseturfs,flags,post_change_callbacks	yes	full	proc root
 type	/turf/open/space/transit	/turf/open/space	code/game/turfs/open/space/transit.dm:2	live	turf_open_space_transit	1	0
 proc	/turf/open/space/transit	Initialize	code/game/turfs/open/space/transit.dm:10	mapload	yes	full	proc
 proc	/turf/open/space/transit	Destroy	code/game/turfs/open/space/transit.dm:17		yes	full	proc
@@ -109481,9 +109481,9 @@ type	/turf/open/indestructible/necropolis/air	/turf/open/indestructible/necropol
 type	/turf/open/indestructible/boss	/turf/open/indestructible	code/game/turfs/open/_open.dm:395	base	turf_open_indestructible_boss	1	0
 type	/turf/open/indestructible/boss/air	/turf/open/indestructible/boss	code/game/turfs/open/_open.dm:403	base	turf_open_indestructible_boss_air	1	0
 type	/turf/open/indestructible/hierophant	/turf/open/indestructible	code/game/turfs/open/_open.dm:406	base	turf_open_indestructible_hierophant	1	0
-proc	/turf/open/indestructible/hierophant	set_smoothed_icon_state	code/game/turfs/open/_open.dm:420	new_junction	no	-	proc
+proc	/turf/open/indestructible/hierophant	set_smoothed_icon_state	code/game/turfs/open/_open.dm:420	new_junction	yes	full	proc
 proc	/turf/open/indestructible/hierophant	update_overlays	code/game/turfs/open/_open.dm:424		yes	partial	proc
-proc	/turf/open/indestructible/hierophant	get_smooth_underlay_icon	code/game/turfs/open/_open.dm:436	underlay_appearance,asking_turf,adjacency_dir	no	-	proc
+proc	/turf/open/indestructible/hierophant	get_smooth_underlay_icon	code/game/turfs/open/_open.dm:436	underlay_appearance,asking_turf,adjacency_dir	yes	full	proc
 type	/turf/open/indestructible/hierophant/two	/turf/open/indestructible/hierophant	code/game/turfs/open/_open.dm:429	base	turf_open_indestructible_hierophant_two	1	0
 type	/turf/open/indestructible/paper	/turf/open/indestructible	code/game/turfs/open/_open.dm:440	base	turf_open_indestructible_paper	1	0
 type	/turf/open/indestructible/binary	/turf/open/indestructible	code/game/turfs/open/_open.dm:450	base	turf_open_indestructible_binary	1	0
@@ -109577,10 +109577,10 @@ proc	/turf/open/misc/asteroid/snow	item_interaction	code/game/turfs/open/asteroi
 type	/turf/open/misc/asteroid/snow/icemoon	/turf/open/misc/asteroid/snow	code/game/turfs/open/asteroid.dm:413	live	turf_open_misc_asteroid_snow_icemoon	0	0
 type	/turf/open/misc/asteroid/snow/icemoon/do_not_chasm	/turf/open/misc/asteroid/snow/icemoon	code/game/turfs/open/asteroid.dm:420	live	turf_open_misc_asteroid_snow_icemoon_do_not_chasm	0	0
 type	/turf/open/misc/asteroid/snow/icemoon/do_not_scrape	/turf/open/misc/asteroid/snow/icemoon	code/game/turfs/open/asteroid.dm:424	live	turf_open_misc_asteroid_snow_icemoon_do_not_scrape	0	0
-type	/turf/open/misc/asteroid/snow/ice	/turf/open/misc/asteroid/snow	code/game/turfs/open/asteroid.dm:433	inert	turf_open_misc_asteroid_snow_ice	0	0
-proc	/turf/open/misc/asteroid/snow/ice	break_tile	code/game/turfs/open/asteroid.dm:447		no	-	proc
-proc	/turf/open/misc/asteroid/snow/ice	burn_tile	code/game/turfs/open/asteroid.dm:450		no	-	proc
-type	/turf/open/misc/asteroid/snow/ice/icemoon	/turf/open/misc/asteroid/snow/ice	code/game/turfs/open/asteroid.dm:454	inert	turf_open_misc_asteroid_snow_ice_icemoon	0	0
+type	/turf/open/misc/asteroid/snow/ice	/turf/open/misc/asteroid/snow	code/game/turfs/open/asteroid.dm:433	live	turf_open_misc_asteroid_snow_ice	1	0
+proc	/turf/open/misc/asteroid/snow/ice	break_tile	code/game/turfs/open/asteroid.dm:447		yes	full	proc
+proc	/turf/open/misc/asteroid/snow/ice	burn_tile	code/game/turfs/open/asteroid.dm:450		yes	full	proc
+type	/turf/open/misc/asteroid/snow/ice/icemoon	/turf/open/misc/asteroid/snow/ice	code/game/turfs/open/asteroid.dm:454	live	turf_open_misc_asteroid_snow_ice_icemoon	0	0
 type	/turf/open/misc/asteroid/snow/airless	/turf/open/misc/asteroid/snow	code/game/turfs/open/asteroid.dm:460	live	turf_open_misc_asteroid_snow_airless	0	0
 type	/turf/open/misc/asteroid/snow/temperatre	/turf/open/misc/asteroid/snow	code/game/turfs/open/asteroid.dm:464	live	turf_open_misc_asteroid_snow_temperatre	0	0
 type	/turf/open/misc/asteroid/snow/coldroom	/turf/open/misc/asteroid/snow	code/game/turfs/open/asteroid.dm:468	live	turf_open_misc_asteroid_snow_coldroom	0	0
@@ -109590,9 +109590,9 @@ type	/turf/open/misc/asteroid/snow/standard_air	/turf/open/misc/asteroid/snow	co
 type	/turf/open/misc/asteroid/moon	/turf/open/misc/asteroid	code/game/turfs/open/asteroid.dm:486	live	turf_open_misc_asteroid_moon	0	0
 type	/turf/open/misc/asteroid/moon/dug	/turf/open/misc/asteroid/moon	code/game/turfs/open/asteroid.dm:496	live	turf_open_misc_asteroid_moon_dug	0	0
 type	/turf/open/misc/asteroid/plasma	/turf/open/misc/asteroid	code/game/turfs/open/asteroid.dm:504	live	turf_open_misc_asteroid_plasma	0	0
-type	/turf/open/misc/basalt	/turf/open/misc	code/game/turfs/open/basalt.dm:2	inert	turf_open_misc_basalt	0	0
-proc	/turf/open/misc/basalt	Initialize	code/game/turfs/open/basalt.dm:9	mapload	no	-	proc
-type	/turf/open/misc/basalt/safe	/turf/open/misc/basalt	code/game/turfs/open/basalt.dm:21	inert	turf_open_misc_basalt_safe	0	0
+type	/turf/open/misc/basalt	/turf/open/misc	code/game/turfs/open/basalt.dm:2	live	turf_open_misc_basalt	1	0
+proc	/turf/open/misc/basalt	Initialize	code/game/turfs/open/basalt.dm:9	mapload	yes	full	proc
+type	/turf/open/misc/basalt/safe	/turf/open/misc/basalt	code/game/turfs/open/basalt.dm:21	live	turf_open_misc_basalt_safe	0	0
 type	/turf/open/misc/grass	/turf/open/misc	code/game/turfs/open/grass.dm:2	live	turf_open_misc_grass	1	0
 proc	/turf/open/misc/grass	broken_states	code/game/turfs/open/grass.dm:28		yes	full	proc
 proc	/turf/open/misc/grass	burnt_states	code/game/turfs/open/grass.dm:34		yes	full	proc
@@ -109617,8 +109617,8 @@ proc	/turf/open/misc/ice	spawn_hole	code/game/turfs/open/ice.dm:67		yes	full	pro
 type	/turf/open/misc/ice/smooth	/turf/open/misc/ice	code/game/turfs/open/ice.dm:76	live	turf_open_misc_ice_smooth	0	0
 type	/turf/open/misc/ice/icemoon	/turf/open/misc/ice	code/game/turfs/open/ice.dm:83	live	turf_open_misc_ice_icemoon	0	0
 type	/turf/open/misc/ice/icemoon/no_planet_atmos	/turf/open/misc/ice/icemoon	code/game/turfs/open/ice.dm:89	live	turf_open_misc_ice_icemoon_no_planet_atmos	0	0
-type	/turf/open/misc/ice/icemoon/no_planet_atmos/holed	/turf/open/misc/ice/icemoon/no_planet_atmos	code/game/turfs/open/ice.dm:94	inert	turf_open_misc_ice_icemoon_no_planet_atmos_holed	0	0
-proc	/turf/open/misc/ice/icemoon/no_planet_atmos/holed	Initialize	code/game/turfs/open/ice.dm:94	mapload	no	-	proc
+type	/turf/open/misc/ice/icemoon/no_planet_atmos/holed	/turf/open/misc/ice/icemoon/no_planet_atmos	code/game/turfs/open/ice.dm:94	live	turf_open_misc_ice_icemoon_no_planet_atmos_holed	1	0
+proc	/turf/open/misc/ice/icemoon/no_planet_atmos/holed	Initialize	code/game/turfs/open/ice.dm:94	mapload	yes	full	proc
 type	/turf/open/misc/ice/temperate	/turf/open/misc/ice	code/game/turfs/open/ice.dm:99	live	turf_open_misc_ice_temperate	0	0
 type	/turf/open/misc/ice/coldroom	/turf/open/misc/ice	code/game/turfs/open/ice.dm:105	live	turf_open_misc_ice_coldroom	0	0
 type	/turf/open/misc/dirt	/turf/open/misc	code/game/turfs/open/planet.dm:2	live	turf_open_misc_dirt	0	0
@@ -109647,14 +109647,14 @@ proc	/turf/open/misc/beach/coast/corner	break_tile	code/game/turfs/open/sand.dm:
 type	/turf/open/misc/sandy_dirt	/turf/open/misc	code/game/turfs/open/sand.dm:91	live	turf_open_misc_sandy_dirt	1	0
 proc	/turf/open/misc/sandy_dirt	break_tile	code/game/turfs/open/sand.dm:106		yes	full	proc
 proc	/turf/open/misc/sandy_dirt	broken_states	code/game/turfs/open/sand.dm:110		yes	full	proc
-type	/turf/open/misc/ironsand	/turf/open/misc	code/game/turfs/open/sand.dm:114	inert	turf_open_misc_ironsand	0	0
-proc	/turf/open/misc/ironsand	Initialize	code/game/turfs/open/sand.dm:124	mapload	no	-	proc
-type	/turf/open/misc/snow	/turf/open/misc	code/game/turfs/open/snow.dm:2	inert	turf_open_misc_snow	0	0
-proc	/turf/open/misc/snow	Initialize	code/game/turfs/open/snow.dm:18	mapload	no	-	proc
-proc	/turf/open/misc/snow	broken_states	code/game/turfs/open/snow.dm:22		no	-	proc
-proc	/turf/open/misc/snow	add_footprint	code/game/turfs/open/snow.dm:25	walker,movement_direction	no	-	proc
-proc	/turf/open/misc/snow	snow_clear_footprints	code/game/turfs/open/snow.dm:44	source,storm	no	-	proc root
-type	/turf/open/misc/snow/actually_safe	/turf/open/misc/snow	code/game/turfs/open/snow.dm:55	inert	turf_open_misc_snow_actually_safe	0	0
+type	/turf/open/misc/ironsand	/turf/open/misc	code/game/turfs/open/sand.dm:114	live	turf_open_misc_ironsand	1	0
+proc	/turf/open/misc/ironsand	Initialize	code/game/turfs/open/sand.dm:124	mapload	yes	full	proc
+type	/turf/open/misc/snow	/turf/open/misc	code/game/turfs/open/snow.dm:2	live	turf_open_misc_snow	1	0
+proc	/turf/open/misc/snow	Initialize	code/game/turfs/open/snow.dm:18	mapload	yes	full	proc
+proc	/turf/open/misc/snow	broken_states	code/game/turfs/open/snow.dm:22		yes	full	proc
+proc	/turf/open/misc/snow	add_footprint	code/game/turfs/open/snow.dm:25	walker,movement_direction	yes	full	proc
+proc	/turf/open/misc/snow	snow_clear_footprints	code/game/turfs/open/snow.dm:44	source,storm	yes	full	proc root
+type	/turf/open/misc/snow/actually_safe	/turf/open/misc/snow	code/game/turfs/open/snow.dm:55	live	turf_open_misc_snow_actually_safe	0	0
 type	/turf/open/lava	/turf/open	code/game/turfs/open/lava.dm:8	live	turf_open_lava	1	0
 proc	/turf/open/lava	Initialize	code/game/turfs/open/lava.dm:50	mapload	yes	full	proc
 proc	/turf/open/lava	Destroy	code/game/turfs/open/lava.dm:62		yes	full	proc
@@ -110565,20 +110565,20 @@ type	/area/lavaland/surface/outdoors/virtual_domain	/area/lavaland/surface/outdo
 type	/area/lavaland/underground	/area/lavaland	code/game/area/areas/mining.dm:155	live	area_lavaland_underground	0	0
 type	/area/icemoon	/area	code/game/area/areas/mining.dm:190	live	area_icemoon	0	0
 type	/area/icemoon/surface	/area/icemoon	code/game/area/areas/mining.dm:203	live	area_icemoon_surface	0	0
-type	/area/icemoon/surface/outdoors	/area/icemoon/surface	code/game/area/areas/mining.dm:212	inert	area_icemoon_surface_outdoors	0	0
-proc	/area/icemoon/surface/outdoors	Initialize	code/game/area/areas/mining.dm:215	mapload	no	-	proc
-type	/area/icemoon/surface/outdoors/nospawn	/area/icemoon/surface/outdoors	(implied by a subtype's path)	inert	area_icemoon_surface_outdoors_nospawn	0	0
-type	/area/icemoon/surface/outdoors/less_spawns	/area/icemoon/surface/outdoors	code/game/area/areas/mining.dm:224	inert	area_icemoon_surface_outdoors_less_spawns	0	0
-proc	/area/icemoon/surface/outdoors/less_spawns	New	code/game/area/areas/mining.dm:226		no	-	proc
-type	/area/icemoon/surface/outdoors/always_forested	/area/icemoon/surface/outdoors	code/game/area/areas/mining.dm:236	inert	area_icemoon_surface_outdoors_always_forested	0	0
-type	/area/icemoon/surface/outdoors/rocky	/area/icemoon/surface/outdoors	code/game/area/areas/mining.dm:241	inert	area_icemoon_surface_outdoors_rocky	0	0
-type	/area/icemoon/surface/outdoors/noteleport	/area/icemoon/surface/outdoors	code/game/area/areas/mining.dm:246	inert	area_icemoon_surface_outdoors_noteleport	0	0
-type	/area/icemoon/surface/outdoors/noruins	/area/icemoon/surface/outdoors	code/game/area/areas/mining.dm:249	inert	area_icemoon_surface_outdoors_noruins	0	0
-type	/area/icemoon/surface/outdoors/labor_camp	/area/icemoon/surface/outdoors	code/game/area/areas/mining.dm:254	inert	area_icemoon_surface_outdoors_labor_camp	0	0
-type	/area/icemoon/surface/outdoors/unexplored	/area/icemoon/surface/outdoors	code/game/area/areas/mining.dm:258	inert	area_icemoon_surface_outdoors_unexplored	0	0
-type	/area/icemoon/surface/outdoors/unexplored/rivers	/area/icemoon/surface/outdoors/unexplored	code/game/area/areas/mining.dm:262	inert	area_icemoon_surface_outdoors_unexplored_rivers	0	0
-proc	/area/icemoon/surface/outdoors/unexplored/rivers	New	code/game/area/areas/mining.dm:265		no	-	proc
-type	/area/icemoon/surface/outdoors/unexplored/rivers/no_monsters	/area/icemoon/surface/outdoors/unexplored/rivers	code/game/area/areas/mining.dm:272	inert	area_icemoon_surface_outdoors_unexplored_rivers_no_monsters	0	0
+type	/area/icemoon/surface/outdoors	/area/icemoon/surface	code/game/area/areas/mining.dm:212	live	area_icemoon_surface_outdoors	1	0
+proc	/area/icemoon/surface/outdoors	Initialize	code/game/area/areas/mining.dm:215	mapload	yes	full	proc
+type	/area/icemoon/surface/outdoors/nospawn	/area/icemoon/surface/outdoors	(implied by a subtype's path)	live	area_icemoon_surface_outdoors_nospawn	0	0
+type	/area/icemoon/surface/outdoors/less_spawns	/area/icemoon/surface/outdoors	code/game/area/areas/mining.dm:224	live	area_icemoon_surface_outdoors_less_spawns	1	0
+proc	/area/icemoon/surface/outdoors/less_spawns	New	code/game/area/areas/mining.dm:226		yes	full	proc
+type	/area/icemoon/surface/outdoors/always_forested	/area/icemoon/surface/outdoors	code/game/area/areas/mining.dm:236	live	area_icemoon_surface_outdoors_always_forested	0	0
+type	/area/icemoon/surface/outdoors/rocky	/area/icemoon/surface/outdoors	code/game/area/areas/mining.dm:241	live	area_icemoon_surface_outdoors_rocky	0	0
+type	/area/icemoon/surface/outdoors/noteleport	/area/icemoon/surface/outdoors	code/game/area/areas/mining.dm:246	live	area_icemoon_surface_outdoors_noteleport	0	0
+type	/area/icemoon/surface/outdoors/noruins	/area/icemoon/surface/outdoors	code/game/area/areas/mining.dm:249	live	area_icemoon_surface_outdoors_noruins	0	0
+type	/area/icemoon/surface/outdoors/labor_camp	/area/icemoon/surface/outdoors	code/game/area/areas/mining.dm:254	live	area_icemoon_surface_outdoors_labor_camp	0	0
+type	/area/icemoon/surface/outdoors/unexplored	/area/icemoon/surface/outdoors	code/game/area/areas/mining.dm:258	live	area_icemoon_surface_outdoors_unexplored	0	0
+type	/area/icemoon/surface/outdoors/unexplored/rivers	/area/icemoon/surface/outdoors/unexplored	code/game/area/areas/mining.dm:262	live	area_icemoon_surface_outdoors_unexplored_rivers	1	0
+proc	/area/icemoon/surface/outdoors/unexplored/rivers	New	code/game/area/areas/mining.dm:265		yes	full	proc
+type	/area/icemoon/surface/outdoors/unexplored/rivers/no_monsters	/area/icemoon/surface/outdoors/unexplored/rivers	code/game/area/areas/mining.dm:272	live	area_icemoon_surface_outdoors_unexplored_rivers_no_monsters	0	0
 type	/area/icemoon/underground	/area/icemoon	code/game/area/areas/mining.dm:275	live	area_icemoon_underground	0	0
 type	/area/icemoon/underground/unexplored	/area/icemoon/underground	code/game/area/areas/mining.dm:284	live	area_icemoon_underground_unexplored	0	0
 type	/area/icemoon/underground/unexplored/no_rivers	/area/icemoon/underground/unexplored	code/game/area/areas/mining.dm:289	live	area_icemoon_underground_unexplored_no_rivers	0	0
@@ -110629,8 +110629,8 @@ type	/area/shuttle/abandoned/cargo	/area/shuttle/abandoned	code/game/area/areas/
 type	/area/shuttle/abandoned/medbay	/area/shuttle/abandoned	code/game/area/areas/shuttles.dm:116	live	area_shuttle_abandoned_medbay	0	0
 type	/area/shuttle/abandoned/pod	/area/shuttle/abandoned	code/game/area/areas/shuttles.dm:119	live	area_shuttle_abandoned_pod	0	0
 type	/area/shuttle/transit	/area/shuttle	code/game/area/areas/shuttles.dm:123	live	area_shuttle_transit	0	0
-type	/area/shuttle/arrival	/area/shuttle	code/game/area/areas/shuttles.dm:129	inert	area_shuttle_arrival	0	0
-proc	/area/shuttle/arrival	on_joining_game	code/game/area/areas/shuttles.dm:132	boarder	no	-	proc
+type	/area/shuttle/arrival	/area/shuttle	code/game/area/areas/shuttles.dm:129	live	area_shuttle_arrival	1	0
+proc	/area/shuttle/arrival	on_joining_game	code/game/area/areas/shuttles.dm:132	boarder	yes	full	proc
 type	/area/shuttle/pod_1	/area/shuttle	code/game/area/areas/shuttles.dm:139	live	area_shuttle_pod_1	0	0
 type	/area/shuttle/pod_2	/area/shuttle	code/game/area/areas/shuttles.dm:142	live	area_shuttle_pod_2	0	0
 type	/area/shuttle/pod_3	/area/shuttle	code/game/area/areas/shuttles.dm:145	live	area_shuttle_pod_3	0	0
@@ -110701,9 +110701,9 @@ type	/area/ruin/powered/shuttle/medium_1	/area/ruin/powered/shuttle	(implied by 
 type	/area/ruin/powered/shuttle/medium_2	/area/ruin/powered/shuttle	(implied by a subtype's path)	live	area_ruin_powered_shuttle_medium_2	0	0
 type	/area/ruin/powered/shuttle/medium_3	/area/ruin/powered/shuttle	(implied by a subtype's path)	live	area_ruin_powered_shuttle_medium_3	0	0
 type	/area/ruin/powered/shuttle/medium_4	/area/ruin/powered/shuttle	(implied by a subtype's path)	live	area_ruin_powered_shuttle_medium_4	0	0
-type	/area/ruin/comms_agent	/area/ruin	code/game/area/areas/ruins/icemoon.dm:27	inert	area_ruin_comms_agent	0	0
-proc	/area/ruin/comms_agent	Initialize	code/game/area/areas/ruins/icemoon.dm:30	mapload	no	-	proc
-type	/area/ruin/comms_agent/maint	/area/ruin/comms_agent	code/game/area/areas/ruins/icemoon.dm:35	inert	area_ruin_comms_agent_maint	0	0
+type	/area/ruin/comms_agent	/area/ruin	code/game/area/areas/ruins/icemoon.dm:27	live	area_ruin_comms_agent	1	0
+proc	/area/ruin/comms_agent	Initialize	code/game/area/areas/ruins/icemoon.dm:30	mapload	yes	full	proc
+type	/area/ruin/comms_agent/maint	/area/ruin/comms_agent	code/game/area/areas/ruins/icemoon.dm:35	live	area_ruin_comms_agent_maint	0	0
 type	/area/ruin/plasma_facility	/area/ruin	(implied by a subtype's path)	live	area_ruin_plasma_facility	0	0
 type	/area/ruin/plasma_facility/commons	/area/ruin/plasma_facility	code/game/area/areas/ruins/icemoon.dm:39	live	area_ruin_plasma_facility_commons	0	0
 type	/area/ruin/plasma_facility/operations	/area/ruin/plasma_facility	code/game/area/areas/ruins/icemoon.dm:45	live	area_ruin_plasma_facility_operations	0	0

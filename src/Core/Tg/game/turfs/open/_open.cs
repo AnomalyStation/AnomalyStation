@@ -503,6 +503,11 @@ public partial class turf_open_indestructible : turf_open
     }
 
     // tg: code/game/turfs/open/_open.dm:309  singularity_act(): at the file's end (M5x slice 5).
+    // tg: code/game/turfs/open/_open.dm:312
+    public override async DmTask<object> TerraformTurf(object path = null, object new_baseturf = null, object flags = null, params object[] __extra)
+    {
+        return null;
+    }
 }
 
 // tg: code/game/turfs/open/_open.dm:316
@@ -755,9 +760,6 @@ public partial class turf_open_indestructible_hierophant : turf_open_indestructi
     // tg: code/game/turfs/open/_open.dm:418
     public object emissive_icon = Dm.resource("icons/turf/floors/hierophant_floor_e.dmi");
 
-    // tg: code/game/turfs/open/_open.dm:420  set_smoothed_icon_state(new_junction): not declared, its root
-    // /atom/proc/set_smoothed_icon_state (__HELPERS/icon_smoothing.dm) is translated with icon smoothing (M3).
-
     // tg: code/game/turfs/open/_open.dm:424
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
@@ -767,8 +769,19 @@ public partial class turf_open_indestructible_hierophant : turf_open_indestructi
         return dot;
     }
 
-    // tg: code/game/turfs/open/_open.dm:436  get_smooth_underlay_icon(mutable_appearance/underlay_appearance, ...): not
-    // declared, as /turf/proc/get_smooth_underlay_icon (game/turfs/turf.cs: /mutable_appearance is not ported, D2).
+    // tg: code/game/turfs/open/_open.dm:420
+    public override object set_smoothed_icon_state(object new_junction = null)
+    {
+        object dot = base.set_smoothed_icon_state(new_junction);
+        update_appearance(UPDATE_OVERLAYS);
+        return dot;
+    }
+
+    // tg: code/game/turfs/open/_open.dm:436
+    public override object get_smooth_underlay_icon(mutable_appearance underlay_appearance = null, turf asking_turf = null, object adjacency_dir = null)
+    {
+        return FALSE;
+    }
 }
 
 // tg: code/game/turfs/open/_open.dm:428
@@ -1257,16 +1270,6 @@ public partial class turf_open_indestructible : turf_open
 {
     // tg: code/game/turfs/open/_open.dm:309
     public override async DmTask<object> singularity_act()
-    {
-        return null;
-    }
-}
-
-// tg: code/game/turfs/open/_open.dm:312
-public partial class turf_open_indestructible : turf_open
-{
-    // tg: code/game/turfs/open/_open.dm:312
-    public override async DmTask<object> TerraformTurf(object path = null, object new_baseturf = null, object flags = null, params object[] __extra)
     {
         return null;
     }

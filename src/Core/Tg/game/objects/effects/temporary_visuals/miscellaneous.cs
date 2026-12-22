@@ -642,3 +642,16 @@ public partial class obj_effect_temp_visual_annoyed : obj_effect_temp_visual
         return dot;
     }
 }
+
+// tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:748
+public partial class obj_effect_temp_visual_mech_sparks : obj_effect_temp_visual
+{
+    // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:752
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        pixel_x = rand(-16, 16);
+        pixel_y = rand(-8, 8);
+        return dot;
+    }
+}
