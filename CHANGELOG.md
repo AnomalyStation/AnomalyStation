@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- A person who has lost both arms can no longer pull things: the pull ends when the last hand goes, and a hand back lets them pull again.
 - Linen bins and food processors stand on a table's top instead of clipping through it; the processor is slightly shorter to fit the ceiling.
 - The AI's core no longer twitches when its player holds a movement key: the keys fly the AI's eye and the core stays put.
 

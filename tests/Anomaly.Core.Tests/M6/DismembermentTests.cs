@@ -20,6 +20,7 @@ namespace Anomaly.Core.Tests.M6;
 public class DismembermentTests
 {
     private const int Second = 20;
+    private const string CtrlClick = "left=1;ctrl=1;button=left;icon-x=16;icon-y=16";
 
     private static AudioRoom Room(ulong seed)
     {
@@ -248,6 +249,126 @@ public class DismembermentTests
             Assert.Null(Waiting.NoSleep(victim.dismembering_strike(attacker, BODY_ZONE_CHEST)));
             Assert.Null(Part(victim, BODY_ZONE_R_LEG));
             Assert.Null(leg.owner);
+        });
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void LosingBothArmsEndsAPullAndRefusesANewOneUntilAnArmIsBack()
+    {
+        var r = Room(6708);
+        mob_living_carbon_human victim = r.Join(6, 5, "Victim");
+        obj_structure_closet_crate crate = r.In(() => Dm.@new<obj_structure_closet_crate>(locate(6, 4, 1)));
+        r.Step(Second);
+        r.Command(() => ClientSeam.Click(victim.client, crate, CtrlClick));
+        r.Step(Second + 2);
+        r.In(() =>
+        {
+            Assert.Same(crate, victim.pulling);
+            Assert.True(Dm.truthy(Dm.bitand(victim.mobility_flags, MOBILITY_PULL)));
+        });
+
+        r.In(() =>
+        {
+            DevCommands.Dismember(victim, BODY_ZONE_L_ARM);
+            DevCommands.Dismember(victim, BODY_ZONE_R_ARM);
+        });
+        r.Step(Second);
+        r.In(() =>
+        {
+            Assert.Equal(0f, victim.usable_hands);
+            // tg's set_usable_hands (carbon_movement.dm:34): no hands blocks them, which ends the pull and clears MOBILITY_PULL
+            Assert.True(HAS_TRAIT_FROM(victim, TRAIT_HANDS_BLOCKED, LACKING_MANIPULATION_APPENDAGES_TRAIT));
+            Assert.Null(victim.pulling);
+            Assert.Null(crate.pulledby);
+            Assert.False(Dm.truthy(Dm.bitand(victim.mobility_flags, MOBILITY_PULL)));
+        });
+
+        r.Command(() => ClientSeam.Click(victim.client, crate, CtrlClick));
+        r.Step(Second + 2);
+        r.In(() =>
+        {
+            Assert.Null(victim.pulling);
+            Assert.Null(crate.pulledby);
+        });
+
+        r.In(() => Waiting.NoSleep(victim.regenerate_limb(BODY_ZONE_L_ARM)));
+        r.Step(Second);
+        r.In(() =>
+        {
+            Assert.Equal(1f, victim.usable_hands);
+            Assert.False(HAS_TRAIT(victim, TRAIT_HANDS_BLOCKED));
+            Assert.True(Dm.truthy(Dm.bitand(victim.mobility_flags, MOBILITY_PULL)));
+        });
+        r.Command(() => ClientSeam.Click(victim.client, crate, CtrlClick));
+        r.Step(Second + 2);
+        r.In(() => Assert.Same(crate, victim.pulling));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void LostLegsAndHandsGiveTgsTraitsWhicheverGoesFirstAndWhicheverComesBack()
+    {
+        var r = Room(6709);
+        mob_living_carbon_human hands_first = r.Dummy(5, 5);
+        mob_living_carbon_human legs_first = r.Dummy(7, 5);
+        r.Step(Second);
+
+        // hands first: the hands block; the immobilize comes only once the legs are gone too; a hand back lifts both
+        r.In(() =>
+        {
+            DevCommands.Dismember(hands_first, BODY_ZONE_L_ARM);
+            DevCommands.Dismember(hands_first, BODY_ZONE_R_ARM);
+        });
+        r.Step(Second);
+        r.In(() =>
+        {
+            Assert.True(HAS_TRAIT_FROM(hands_first, TRAIT_HANDS_BLOCKED, LACKING_MANIPULATION_APPENDAGES_TRAIT));
+            Assert.False(HAS_TRAIT_FROM(hands_first, TRAIT_IMMOBILIZED, LACKING_LOCOMOTION_APPENDAGES_TRAIT));
+        });
+        r.In(() =>
+        {
+            DevCommands.Dismember(hands_first, BODY_ZONE_L_LEG);
+            DevCommands.Dismember(hands_first, BODY_ZONE_R_LEG);
+        });
+        r.Step(Second);
+        r.In(() =>
+        {
+            Assert.True(HAS_TRAIT_FROM(hands_first, TRAIT_HANDS_BLOCKED, LACKING_MANIPULATION_APPENDAGES_TRAIT));
+            Assert.True(HAS_TRAIT_FROM(hands_first, TRAIT_IMMOBILIZED, LACKING_LOCOMOTION_APPENDAGES_TRAIT));
+        });
+        r.In(() => Waiting.NoSleep(hands_first.regenerate_limb(BODY_ZONE_L_ARM)));
+        r.Step(Second);
+        r.In(() =>
+        {
+            Assert.False(HAS_TRAIT(hands_first, TRAIT_HANDS_BLOCKED));
+            Assert.False(HAS_TRAIT(hands_first, TRAIT_IMMOBILIZED));
+        });
+
+        // legs first: the hands gone after the legs immobilize; a hand back lifts both
+        r.In(() =>
+        {
+            DevCommands.Dismember(legs_first, BODY_ZONE_L_LEG);
+            DevCommands.Dismember(legs_first, BODY_ZONE_R_LEG);
+        });
+        r.Step(Second);
+        r.In(() =>
+        {
+            DevCommands.Dismember(legs_first, BODY_ZONE_L_ARM);
+            DevCommands.Dismember(legs_first, BODY_ZONE_R_ARM);
+        });
+        r.Step(Second);
+        r.In(() =>
+        {
+            Assert.True(HAS_TRAIT_FROM(legs_first, TRAIT_HANDS_BLOCKED, LACKING_MANIPULATION_APPENDAGES_TRAIT));
+            Assert.True(HAS_TRAIT_FROM(legs_first, TRAIT_IMMOBILIZED, LACKING_LOCOMOTION_APPENDAGES_TRAIT));
+        });
+        r.In(() => Waiting.NoSleep(legs_first.regenerate_limb(BODY_ZONE_L_ARM)));
+        r.Step(Second);
+        r.In(() =>
+        {
+            Assert.False(HAS_TRAIT(legs_first, TRAIT_HANDS_BLOCKED));
+            Assert.False(HAS_TRAIT(legs_first, TRAIT_IMMOBILIZED));
         });
         r.AssertNoRuntimes();
     }

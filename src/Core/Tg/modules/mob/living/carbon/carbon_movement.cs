@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: slip and the movement-type handlers translated; the carbon's Move (hunger), set_usable_legs and
-// set_usable_hands come with their mechanics.
+// PARTIAL: slip, set_usable_hands and the movement-type handlers translated; the carbon's Move (hunger) comes with its
+// mechanics. set_usable_legs is not overridden: the base's update_usable_leg_status (living.cs) sets the same traits.
 
 // tg: code/modules/mob/living/carbon/carbon_movement.dm:1
 public partial class mob_living_carbon : mob_living
@@ -25,6 +25,29 @@ public partial class mob_living_carbon : mob_living
             log_combat(this, (slipped_on as atom) ?? get_turf(this) as atom, "slipped on the", null, (Dm.truthy(Dm.bitand(lube_flags, SLIDE)) ? "(SLIDING)" : null));
 
         return await base.slip(knockdown_amount, slipped_on, lube_flags, paralyze, daze, force_drop);
+    }
+
+    // Without a usable hand the mob is handsblocked (held items drop, the pull ends); a hand back lifts it. Without hands and
+    // legs, not flying, the mob is immobilized too (the legs' trait, set in the base).
+    // tg: code/modules/mob/living/carbon/carbon_movement.dm:34
+    public override object set_usable_hands(object new_value = null)
+    {
+        object dot = base.set_usable_hands(new_value);
+        if (dot == null)
+            return dot;
+        if (Dm.num(dot) == 0) // From having no usable hands to having some.
+        {
+            REMOVE_TRAIT(this, TRAIT_HANDS_BLOCKED, LACKING_MANIPULATION_APPENDAGES_TRAIT);
+            if (usable_hands != 0)
+                REMOVE_TRAIT(this, TRAIT_IMMOBILIZED, LACKING_LOCOMOTION_APPENDAGES_TRAIT);
+        }
+        else if (usable_hands == 0 && default_num_hands > 0) // From having usable hands to no longer having them.
+        {
+            ADD_TRAIT(this, TRAIT_HANDS_BLOCKED, LACKING_MANIPULATION_APPENDAGES_TRAIT);
+            if (!Dm.truthy(usable_legs) && !Dm.truthy(Dm.bitand(movement_type, Dm.bitor(FLYING, FLOATING))))
+                ADD_TRAIT(this, TRAIT_IMMOBILIZED, LACKING_LOCOMOTION_APPENDAGES_TRAIT);
+        }
+        return dot;
     }
 
     // Floating or flying lifts the legless floor lock and slowdown (a legless Cerulean stands and swims in zero-g).
