@@ -36,6 +36,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Changed
 
+- Ceilings are no longer darkened: they are drawn as bright as their tiles and lit like any other surface.
 - Camera screens look like old monitors: the camera sweeps, turns by on-screen buttons, can be locked, and has night vision for the dark.
 - The security holobarrier is drawn a little smaller, and a folded stepladder sits better in the hand.
 - Many more lamps cast shadows and light is drawn farther: 24 lamps to 24 tiles on medium, 64 to 32 on high, 96 to 48 on extreme.

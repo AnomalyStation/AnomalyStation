@@ -11,7 +11,6 @@ render_mode cull_disabled, diffuse_burley;
 #include "res://shaders/emission_mask.gdshaderinc"
 
 uniform sampler2DArray pictures : source_color, filter_nearest_mipmap_anisotropic, repeat_disable;
-uniform float ceiling_dim = 0.55;
 uniform bool ceilings = true;
 uniform sampler2DArray anomaly_emission_masks : filter_nearest, repeat_disable; // one layer per picture, tg's emissive overlays as the picture's emission mask
 uniform bool anomaly_masked = false; // the page has a layer that glows
@@ -54,7 +53,6 @@ void fragment() {
 	vec3 albedo = c.rgb;
 	if (v_part > 0.5 && v_part < 1.5) {
         if (v_condition < 0.0 && (UV.x < 0.04 || UV.y < 0.04 || UV.x > 0.96 || UV.y > 0.96)) { albedo = vec3(0.9, 0.4, 0.05); }
-		albedo *= ceiling_dim;
 	}
 	if (anomaly_ghosted(v_world, FRAGCOORD.xy)) { discard; } // a shuttle the editor shows at its dock
 	albedo = anomaly_previewed(albedo, v_world, 1.0); // the editor's preview of a turf
