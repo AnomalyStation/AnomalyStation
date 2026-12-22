@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- A person who has lost both arms can no longer pull things: the pull ends when the last hand goes, and a hand back lets them pull again.
+
 ## [1.30.0-pre-alpha] - 2026-12-20
 
 ### Protocol
