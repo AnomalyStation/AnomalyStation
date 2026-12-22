@@ -11,6 +11,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - Lifts with a stop list show and accept only the floors they serve.
 
+### Fixed
+
+- Maps up to 64 levels deep now load.
+
 ## [1.31.0-pre-alpha] - 2026-12-23
 
 ### Protocol
