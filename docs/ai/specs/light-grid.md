@@ -292,15 +292,23 @@ the share so mesons and night vision see as far as before. At a share of 0 the t
   the wall's height (under the fixture, so its ceiling is lit; a source with `light_height` below 0.5 at 0.25 m); a light a mob
   carries is at its drawn hand. A source's change, a switch off and a despawn reach its lamp at once (tg's switches and
   `flicker()` are instant); a source switched on appears with the selection, brought forward to the next frame.
-- **Which are drawn** (`SelectLamps`, every 0.2 s): the sources within the preset's light distance + 2 tiles, by priority
-  (`ShadowedLightSelector.Priority`, the owner, 2026-10-29) and nearest first within it, every light whose range (plus 2 m)
-  reaches into the camera's frustum before every one that does not, whatever its kind (the owner, 2026-10-29; a turn of the view
-  by 20 degrees brings the next selection forward), so the shadows go where they are seen (a lamp with a shadow keeps it until
-  another is a tile nearer): first the effects (`/obj/effect` and `/obj/projectile`: tg's fire, sparks and flashes, the light
-  of an explosion, which has none of its own), then the lights on bodies (the other holders' flashlight spots, all of them
-  within the budget, then what a mob carries), then the lamps and the machines. The first `budget` get a shadow, and of those
-  the preset's lamps with object shadows (4, 4, 8, 16) nearest the camera, those reaching the view first, hold the things and the
-  characters, whatever their priority (an effect far off took them before); a light of range under 2.5 tiles is drawn only within
+- **Which are drawn** (`SelectLamps`, every 0.2 s): the sources within the preset's light distance + 2 tiles, in the order of
+  the priority table (`LightPriorities`, `godot/assets/light_priorities.json`, D472; edited by hand, loaded at the client's start,
+  its problems printed and the built-in table used for what it cannot read): an ordered list of tiers, and a light's tier by its
+  type or the nearest listed parent type, else by whether a mob carries it, else by its range. As shipped: the effects
+  (`/obj/effect` and `/obj/projectile`: tg's fire, sparks and flashes, the light of an explosion, which has none of its own;
+  `instant`, their shadow comes at once), the other holders' flashlight spots (all of them within the budget), what a mob carries,
+  the lamps (range 2.5 tiles and more: the wall, floor and ceiling lamps) and the glows (under 2.5 tiles: screens, APCs, fire
+  alarms). Inside a tier the nearest goes first (a lamp with a shadow keeps it until another is 3 tiles nearer); a tier with
+  `inViewFirst` puts the lights whose range (plus 2 m) reaches into the camera's frustum before its others (a turn of the view by
+  20 degrees brings the next selection forward). The lamps' tier has it off: until 2026-12-22 every light in view went before
+  every other whatever its kind, and the glows took 11 to 18 of medium's 24 shadows, so on MetaStation Tall (about 100 sources in
+  range, two levels) a real lamp in view lost its shadow from 9 to 13 tiles off and one behind the camera from 5 to 6, and a turn
+  of the view drew them all anew. With the lamps before the glows and the view ignored for them, they keep their shadows out to
+  14 to 17 tiles all around at medium (21 to 28 at high) and a turn changes nothing; in such places the glows have no shadow and
+  are drawn only while the camera sees their tile. The first `budget` get a shadow; every one of
+  those that is not small holds the things, and the preset's lamps with character shadows (4, 4, 8, 16) nearest the camera, those
+  reaching the view first, hold the characters too, whatever their priority; a light of range under 2.5 tiles is drawn only within
   10 tiles (a screen's or an APC's light lights next to nothing farther) and its shadow holds the walls and the doors alone. A
   light beyond the budget, small or big, is drawn only while the camera has a line of sight to its tile
   (`ShadowedLightSelector.HasLineOfSight`), since without a shadow its light crosses the walls and the shut doors (the owner's

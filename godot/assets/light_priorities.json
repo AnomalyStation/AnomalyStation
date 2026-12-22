@@ -1,0 +1,40 @@
+{
+  // Which lights get a shadow first.
+  //
+  // A graphics preset gives shadows to a set number of lights ("Lamps with shadows"). Where more lights are in range than that,
+  // this table decides who goes first. A light left without a shadow would shine through walls, so it is drawn only while you can
+  // see its tile: in a crowded place the tiers at the bottom of this list are the ones that pop in and out.
+  //
+  // "tiers": the order, the first tier first. Inside a tier the nearest light goes first.
+  //   "instant": the light gets its shadow the moment it appears (for short flashes; other lights wait their turn, two at a time).
+  //   "inViewFirst": inside the tier, the lights shining into what you look at go before the ones behind you. More of them get a
+  //     shadow ahead of you, but turning round changes which ones have it. Without it the nearest go first all around you.
+  //   The tier named "flashlights" is where the other players' flashlight beams stand. Your own flashlight always has its shadow.
+  "tiers": [
+    // fire, sparks, flashes, shots: what lights an explosion
+    { "name": "effects", "instant": true, "inViewFirst": true },
+    { "name": "flashlights", "inViewFirst": true },
+    // a flare, a lantern or a glowing thing on a mob
+    { "name": "carried", "inViewFirst": true },
+    // the wall, floor and ceiling lamps that light the rooms
+    { "name": "lamps" },
+    // screens, APCs, fire alarms, vending machines: a faint glow around the thing itself
+    { "name": "glows", "inViewFirst": true }
+  ],
+
+  // A light's tier, by the first of these that fits:
+  // 1. "types": its type, or the nearest parent type listed (tg's type paths: "/obj/machinery/light" also covers "/obj/machinery/light/small").
+  //    Add a line here to move one kind of light up or down.
+  "types": {
+    "/obj/effect": "effects",
+    "/obj/projectile": "effects"
+  },
+  // 2. "carried": anything a mob holds or wears.
+  "carried": "carried",
+  // 3. "byRange": by how far the light reaches, in tiles (tg's light_range): the first line whose "from" it reaches.
+  //    Wall, floor and ceiling lamps reach 4 to 8 tiles; a screen, an APC or a fire alarm glows for about 1.5.
+  "byRange": [
+    { "from": 2.5, "tier": "lamps" },
+    { "from": 0, "tier": "glows" }
+  ]
+}

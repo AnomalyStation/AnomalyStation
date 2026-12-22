@@ -103,7 +103,6 @@ public partial class LightLayer : Node3D
     // the lit turfs' groups (a light floor's three by three tiles, by level and by floor or ceiling) to the turf that lights each and how many it stands in for
     private readonly Dictionary<(long Group, int Z, bool Ceiling), (long First, int Count)> _turfLamps = new();
     private const int MaxNewShadows = 2;        // lamps that gain a shadow in one selection (each draws its cube anew; a turn gave several at once)
-    private const int OutOfView = 3;             // added to a light's priority when its light does not reach the view: it takes a shadow after every one that does
     private const float ViewMargin = 2f;         // metres added to a light's range in that test, so a small turn finds its shadow there
     private const float TurnReselectCos = 0.94f; // the view turned 20 degrees since the last selection: the next is now
     private const float OutOfViewKey = 1e6f;     // added to an order's distance key for a light out of view
@@ -189,8 +188,9 @@ public partial class LightLayer : Node3D
     private SunShadowPlan _sunPlan = SunShadowPlan.For(2);
     private readonly Dictionary<long, Lamp> _lamps = new();
     private readonly HashSet<long> _instant = new(); // sources switched on since the last selection: their lamps appear at once
-    private readonly List<(int Priority, float Distance, long Id)> _lampOrder = new();
-    private int _effectShadows; // the effects' shadows (ShadowedLightSelector.Priority 0), which come before the other flashlights' spots
+    // the candidates in the order they take the shadows: by their tier of LightPriorities, a tier that puts its lights in view first by that, then nearest first
+    private readonly List<(int Rank, float Distance, long Id, int Tier, bool Seen)> _lampOrder = new();
+    private int _effectShadows; // the shadows of the tiers before the flashlights' (the effects), which come before the other flashlights' spots
     private readonly List<long> _lampGone = new();
     private DirectionalLight3D _sun;
     private Vector3 _sunShown;
@@ -1157,6 +1157,7 @@ public partial class LightLayer : Node3D
         float camX = _camera.GlobalPosition.X / TileSpace.TileSize + 0.5f;
         float camY = -_camera.GlobalPosition.Z / TileSpace.TileSize + 0.5f;
         float reach = _lightDistance + 2f;
+        LightPriorities priorities = LightPriorities.Active;
         LoadFrustum();
         _lampOrder.Clear();
         // D302: a burning room's many hotspots light it as one lamp per group of tiles (FireGroup), a Godot light for each would cost far more than the flames
@@ -1194,22 +1195,24 @@ public partial class LightLayer : Node3D
             float keep = _lamps.TryGetValue(id, out Lamp had) && had.ShadowTarget > 0f ? ShadowKeepTiles : 0f;
             ReplicaEntity e = null;
             bool onBody = _replica != null && _replica.TryGet(id, out e) && e.IsMob();
-            // the owner (2026-10-29): the lights that reach the view before the others, whatever their kind and distance
+            // whether its light reaches the view: a tier may put those first (LightTier.InViewFirst), and they hold the characters first
             var centre = new Vector3(TileSpace.WorldX(at.X), TileSpace.WorldY(at.Z) + WorldScale.WallHeight * 0.5f, TileSpace.WorldZ(at.Y));
             bool seen = InView(centre, Math.Max(at.S.Range, 1f) * TileSpace.TileSize + ViewMargin);
-            _lampOrder.Add((ShadowedLightSelector.Priority(e?.TypePath, onBody) + (seen ? 0 : OutOfView), MathF.Sqrt(d2) - keep, id));
+            int tier = priorities.TierOf(e?.TypePath, onBody, at.S.Range);
+            _lampOrder.Add((2 * tier + (priorities.Tiers[tier].InViewFirst && !seen ? 1 : 0), MathF.Sqrt(d2) - keep, id, tier, seen));
         }
 
-        _lampOrder.Sort((a, b) => a.Priority != b.Priority ? a.Priority.CompareTo(b.Priority) : a.Distance != b.Distance ? a.Distance.CompareTo(b.Distance) : a.Id.CompareTo(b.Id));
+        _lampOrder.Sort((a, b) => a.Rank != b.Rank ? a.Rank.CompareTo(b.Rank) : a.Distance != b.Distance ? a.Distance.CompareTo(b.Distance) : a.Id.CompareTo(b.Id));
         foreach (Lamp lamp in _lamps.Values)
             lamp.Target = 0f;
         // the effects take the shadows first, then the other flashlights' spots (UpdateBeams) and the lights on bodies, then the lamps
         int shadows = _budget, effects = 0, newShadows = 0, fireShadows = 0;
         bool beamsTaken = false;
         _thingOrder.Clear();
-        foreach ((int priority, float distance, long id) in _lampOrder)
+        foreach ((int _, float distance, long id, int tier, bool seen) in _lampOrder)
         {
-            if (priority > 0 && !beamsTaken)
+            bool instant = priorities.Tiers[tier].Instant;
+            if (tier >= priorities.FlashlightTier && !beamsTaken)
             {
                 shadows = Math.Max(0, shadows - _beamShadows);
                 beamsTaken = true;
@@ -1217,17 +1220,17 @@ public partial class LightLayer : Node3D
             var at = _lit[id];
             bool small = at.S.Range < SmallRange;
             bool had = _lamps.TryGetValue(id, out Lamp known) && known.ShadowTarget > 0f;
-            // an effect (fire, sparks) is short-lived: its shadow comes at once; a lamp past this selection's new shadows waits for the next
+            // a light of an instant tier (fire, sparks) is short-lived: its shadow comes at once; a lamp past this selection's new shadows waits for the next
             bool fire = IsFire(id);
-            bool shadowed = shadows > 0 && (had || priority == 0 || newShadows < MaxNewShadows) && !(fire && fireShadows >= MaxFireShadows);
+            bool shadowed = shadows > 0 && (had || instant || newShadows < MaxNewShadows) && !(fire && fireShadows >= MaxFireShadows);
             if (shadowed)
             {
                 if (fire)
                     fireShadows++;
                 shadows--;
-                if (priority == 0)
+                if (tier < priorities.FlashlightTier)
                     effects++;
-                else if (!had)
+                if (!instant && !had)
                     newShadows++;
             }
             // the owner's play test (2026-10-29): a light without a shadow crosses walls and shut doors, a small one too (maintenance's dim lamps,
@@ -1247,7 +1250,7 @@ public partial class LightLayer : Node3D
             lamp.Target = shown ? 1f : 0f;
             lamp.ShadowTarget = shadowed ? 1f : 0f;
             if (shadowed && !small)
-                _thingOrder.Add((priority >= OutOfView ? distance + OutOfViewKey : distance, id));
+                _thingOrder.Add((seen ? distance : distance + OutOfViewKey, id));
             else
                 HoldThings(lamp, false, false);
             if (_instant.Contains(id))

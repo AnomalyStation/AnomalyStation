@@ -1,3 +1,4 @@
+using System.IO;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Light;
 using Anomaly.Client.Shared.World;
@@ -73,14 +74,74 @@ public class ShadowBudgetTests
     [Fact]
     public void TheEffectsTakeTheShadowsFirstThenTheLightsOnBodiesThenTheLamps()
     {
-        Assert.Equal(0, ShadowedLightSelector.Priority("/obj/effect/hotspot", false)); // an explosion's fire
-        Assert.Equal(0, ShadowedLightSelector.Priority("/obj/effect/particle_effect/sparks", false));
-        Assert.Equal(0, ShadowedLightSelector.Priority("/obj/effect/dummy/lighting_obj", false)); // a flash
-        Assert.Equal(0, ShadowedLightSelector.Priority("/obj/projectile/beam/laser", false));
-        Assert.Equal(1, ShadowedLightSelector.Priority("/mob/living/carbon/human", true)); // a flare or a lamp in hand
-        Assert.Equal(2, ShadowedLightSelector.Priority("/obj/machinery/light", false));
-        Assert.Equal(2, ShadowedLightSelector.Priority("/obj/machinery/computer", false));
-        Assert.Equal(2, ShadowedLightSelector.Priority(null, false)); // the dev light room's sources
+        // the shipped table (godot/assets/light_priorities.json) and the built-in one it falls back to say the same
+        var errors = new List<string>();
+        LightPriorities shipped = LightPriorities.Parse(File.ReadAllText(Path.Combine(RepoRoot(), "godot", "assets", "light_priorities.json")), errors);
+        Assert.Empty(errors);
+        foreach (LightPriorities table in new[] { shipped, LightPriorities.BuiltIn() })
+        {
+            Assert.Equal(new[] { "effects", "flashlights", "carried", "lamps", "glows" }, table.Tiers.Select(t => t.Name));
+            Assert.Equal(1, table.FlashlightTier);
+            string Tier(string type, bool carried, float range) => table.Tiers[table.TierOf(type, carried, range)].Name;
+            Assert.Equal("effects", Tier("/obj/effect/hotspot", false, 2)); // an explosion's fire
+            Assert.Equal("effects", Tier("/obj/effect/particle_effect/sparks", false, 2));
+            Assert.Equal("effects", Tier("/obj/effect/dummy/lighting_obj", true, 5)); // a flash, also one on a mob
+            Assert.Equal("effects", Tier("/obj/projectile/beam/laser", false, 2));
+            Assert.Equal("carried", Tier("/mob/living/carbon/human", true, 4)); // a flare or a lamp in hand
+            Assert.Equal("carried", Tier("/mob/living/carbon/human", true, 1.4f)); // a glowing thing on a mob too
+            Assert.Equal("lamps", Tier("/obj/machinery/light", false, 8));
+            Assert.Equal("lamps", Tier("/obj/machinery/light/small", false, 4));
+            Assert.Equal("lamps", Tier(null, false, 3)); // a light floor, the dev light room's sources
+            Assert.Equal("glows", Tier("/obj/machinery/computer", false, 1.4f));
+            Assert.Equal("glows", Tier("/obj/machinery/firealarm", false, 1.6f));
+            // the short flashes get their shadows at once; the lamps keep theirs whichever way the view is turned
+            Assert.True(table.Tiers[0].Instant);
+            Assert.All(table.Tiers.Skip(1), t => Assert.False(t.Instant));
+            Assert.False(table.Tiers.Single(t => t.Name == "lamps").InViewFirst);
+            Assert.True(table.Tiers.Single(t => t.Name == "effects").InViewFirst);
+        }
+    }
+
+    private static string RepoRoot()
+    {
+        string dir = AppContext.BaseDirectory;
+        while (!File.Exists(Path.Combine(dir, "AnomalyStation.sln")))
+            dir = Path.GetDirectoryName(dir) ?? throw new InvalidOperationException("no AnomalyStation.sln above the tests");
+        return dir;
+    }
+
+    [Fact]
+    public void ALightPriorityTableIsEditedByTypeAndReportsWhatItCannotUse()
+    {
+        var errors = new List<string>();
+        LightPriorities table = LightPriorities.Parse("""
+            {
+              // a designer's own order: the supermatter's glow before every lamp, the vending machines last
+              "tiers": [ { "name": "first", "instant": true }, { "name": "lamps" }, { "name": "last", "inViewFirst": true } ],
+              "types": { "/obj/machinery/power/supermatter_crystal": "first", "/obj/machinery/vending": "last", "/obj/machinery/light/": "lamps", "/obj/thing": "nowhere" },
+              "carried": "lamps",
+              "byRange": [ { "from": 0, "tier": "last" }, { "from": 3, "tier": "lamps" } ],
+            }
+            """, errors);
+        Assert.Equal("types: /obj/thing: no tier named 'nowhere'", Assert.Single(errors));
+        string Tier(string type, bool carried, float range) => table.Tiers[table.TierOf(type, carried, range)].Name;
+        Assert.Equal("first", Tier("/obj/machinery/power/supermatter_crystal/engine", false, 4)); // the nearest listed parent type
+        Assert.Equal("last", Tier("/obj/machinery/vending/cola", false, 8)); // a type's line beats its range
+        Assert.Equal("lamps", Tier("/obj/machinery/light/small", false, 1)); // (a path may end in a slash)
+        Assert.Equal("lamps", Tier("/obj/item/flashlight/flare", true, 1));
+        Assert.Equal("lamps", Tier("/obj/thing", false, 3)); // the refused line is not there: by its range
+        Assert.Equal("last", Tier("/obj/thing", false, 2.9f)); // (the lines of byRange in any order)
+        Assert.Equal(3, table.FlashlightTier); // no tier named for the beams: they go after every tier
+        Assert.True(table.Tiers[2].InViewFirst);
+
+        // a file that cannot be read, or one with no tiers, is the built-in table, and says why
+        errors.Clear();
+        Assert.Equal(5, LightPriorities.Parse("{ not json", errors).Tiers.Count);
+        Assert.Single(errors);
+        errors.Clear();
+        Assert.Equal(5, LightPriorities.Parse("""{ "tiers": [] }""", errors).Tiers.Count);
+        Assert.Equal("tiers: none", Assert.Single(errors));
+        Assert.Equal(5, LightPriorities.Parse(null).Tiers.Count);
     }
 
     [Fact]

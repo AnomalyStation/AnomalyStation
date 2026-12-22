@@ -33,6 +33,18 @@ public partial class GameScene
     /// <summary>The 2D things' looks by type (WorldLooks), which the dev menu edits.</summary>
     public const string WorldLooksPath = "res://assets/world_looks.json";
 
+    /// <summary>The table of which lights get a shadow first (<c>LightPriorities</c>), edited by hand.</summary>
+    public const string LightPrioritiesPath = "res://assets/light_priorities.json";
+
+    private static void LoadLightPriorities()
+    {
+        var errors = new List<string>();
+        Anomaly.Client.Shared.Light.LightPriorities.Active = Anomaly.Client.Shared.Light.LightPriorities.Parse(
+            Godot.FileAccess.FileExists(LightPrioritiesPath) ? Godot.FileAccess.GetFileAsString(LightPrioritiesPath) : null, errors);
+        foreach (string error in errors)
+            GD.PrintErr($"[anomaly] light_priorities.json: {error}");
+    }
+
     private void DrawToolsTab()
     {
         // D285: the first-person held things' tuning (ViewModel), saved into held_items.json for everyone: every thing's own place on the screen,

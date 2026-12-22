@@ -16,15 +16,6 @@ public static class ShadowedLightSelector
     public static bool UsesCornerLightOnly(string typePath) => typePath == "/obj/effect/cross_action/spacetime_dist";
 
     /// <summary>
-    /// D288: which lights take the shadows first (the owner, 2026-10-29), lower first: 0 the effects (tg's fire, sparks, flashes and
-    /// projectiles: what lights an explosion), 1 the lights on bodies (what a mob carries or wears), 2 the lamps and the machines.
-    /// </summary>
-    public static int Priority(string typePath, bool onBody) =>
-        typePath != null && (typePath.StartsWith("/obj/effect", StringComparison.Ordinal) || typePath.StartsWith("/obj/projectile", StringComparison.Ordinal))
-            ? 0
-            : onBody ? 1 : 2;
-
-    /// <summary>
     /// D302: the group of burning tiles a hotspot at this tile lights with: one lamp for each three by three tiles of the map.
     /// shortcut: a group ignores walls, so a fire across a wall may light only its own side's neighbours; split groups by room if a play test shows it.
     /// </summary>
