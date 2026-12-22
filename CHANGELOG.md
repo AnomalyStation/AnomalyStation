@@ -57,6 +57,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- MetaStation Tall no longer starts with leaking air: the upper roofs are airless and the xenobiology pens keep their cold and gas on both levels.
 - The Antagonists page now shows every antagonist's picture (nuclear and clown operatives, head revs, blood brothers, fugitives), with their hair.
 - The AI core no longer turns with its player's view: only the camera does.
 - Navigation beacons lie flat on the floor instead of standing up.
