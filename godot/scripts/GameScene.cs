@@ -1203,7 +1203,8 @@ public partial class GameScene : Node3D
             _escapeSerial = escape.Serial;
             _escMenu.Show(escape.Data);
         }
-        if (_mouse.Windows(WindowsOpen || _hudLayer?.CompactStorage > 0))
+        // the lobby has no view to give the mouse to: whatever captured it there (leaving the chat's input by Tab, Esc or a click) frees it again
+        if (_mouse.Windows(WindowsOpen || _hudLayer?.CompactStorage > 0 || InLobby, reopened: InLobby))
             CursorModeChanged();
         SyncMouse();
         _cursorHint.Visible = _mouse.CursorMode && !PointerPanelsOpen && !InLobby;
@@ -1505,7 +1506,8 @@ public partial class GameScene : Node3D
                 SaveOptions();
                 break;
             case PlayAction.HideInterface:
-                InterfaceCommand("toggle");
+                if (!InLobby)
+                    InterfaceCommand("toggle");
                 break;
             default:
                 if (!OnSpeechKey(action) && !OnEmoteWheelKey(action) && !OnChatChannelKey(action))

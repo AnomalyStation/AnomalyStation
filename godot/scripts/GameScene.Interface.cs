@@ -34,7 +34,7 @@ public partial class GameScene
     {
         bool splash = _hudLayer?.SplashShown ?? false;
         _hudLayer?.SetSplashBackdrop(splash);
-        bool hidden = _interfaceHiddenByPlayer || splash;
+        bool hidden = _interfaceHiddenByPlayer && !InLobby || splash; // the lobby is all interface: it always shows
         if (hidden == _interfaceHiddenNow)
             return;
         _interfaceHiddenNow = hidden;

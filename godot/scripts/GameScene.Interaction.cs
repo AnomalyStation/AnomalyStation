@@ -2465,6 +2465,8 @@ public partial class GameScene
     // Cursor mode was turned on or off (by Tab or by a window, MouseOwner); the pointer follows in SyncMouse.
     private void CursorModeChanged()
     {
+        if (App.Instance.Args.Automated)
+            GD.Print("[anomaly] cursor: " + (_mouse.CursorMode ? "free" : "captured"));
         CloseThingsHere("cursor mode"); // ui-overhaul.md 18
         _radialModel.Reset();
         _radialSticky = false;

@@ -55,6 +55,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- The mouse pointer always stays in the lobby, and the hide-the-interface key (F2) does nothing there.
 - The chat window keeps its size: many tabs or its settings no longer push the text and buttons past its edge.
 - A pet carrier's right-click menu has Release pet, and dragging an open carrier from your hand onto the floor lets the pet out instead of dropping it.
 - Security cameras show every level of a tall room, with real lamps and shadows, and see farther than 7 tiles instead of ending in grey.
