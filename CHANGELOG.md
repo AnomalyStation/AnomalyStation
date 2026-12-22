@@ -49,6 +49,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- A pet carrier's right-click menu has Release pet, and dragging an open carrier from your hand onto the floor lets the pet out instead of dropping it.
 - Nar'Sie is drawn, centred on her tile as in tg.
 - Holding a tool that builds ceilings, you can click a lamp hanging in the upper half of a tall room again.
 - A lamp behind a shut door or opaque plastic flaps no longer shines through them as you come near.

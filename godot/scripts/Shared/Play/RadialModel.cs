@@ -153,7 +153,7 @@ public readonly record struct RadialEntry(RadialKind Kind, string Label, ClickBu
     {
         ("turn over", "undo"), ("flip", "undo"), ("turn around", "sync-alt"), ("rotate", "sync-alt"), ("offer", "gift"), ("give", "gift"),
         ("adjust", "sliders-h"), ("internals", "lungs"), ("use in hand", "hand-holding"), ("strip", "tshirt"), ("unbuckle", "sign-out-alt"),
-        ("buckle", "chair"), ("eject", "eject"), ("unlock", "unlock"), ("lock", "lock"),
+        ("buckle", "chair"), ("eject", "eject"), ("unlock", "unlock"), ("lock", "lock"), ("release pet", "paw"),
     };
 
     /// <summary>The Font Awesome icon of an extra (<see cref="RadialKind.Extra"/>) entry labelled <paramref name="label"/>.</summary>

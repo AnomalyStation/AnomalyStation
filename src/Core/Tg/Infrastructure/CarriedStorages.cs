@@ -600,6 +600,12 @@ public sealed partial class CarriedStorages
                 // code/modules/mob/inventory.dm:349 (dropItemToGround, which refuses TRAIT_NODROP); a dead body acts on nothing
                 if (user.stat == DEAD)
                     return false;
+                // DEVIATION(DV1735): tg's drag of an open carrier onto the floor lets its animals out and keeps the carrier in the hand
+                if (item is obj_item_pet_carrier carrier && Dm.truthy(carrier.open) && carrier.CanUnload(user))
+                {
+                    await carrier.Unload(user);
+                    return true;
+                }
                 return await user.dropItemToGround(item) != null || QDELETED(item); // deleted: a DROPDEL item, or a stack merged where it fell
         }
     }

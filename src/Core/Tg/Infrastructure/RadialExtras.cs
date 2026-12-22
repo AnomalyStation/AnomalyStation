@@ -93,6 +93,12 @@ public enum RadialExtra : byte
     /// (human_context.dm:12-17: Grip, Choke, Strangle).
     /// </summary>
     Grip = 18,
+
+    /// <summary>
+    /// DV1735: the animals of an unlocked pet carrier (held or beside the player) let out: its door opened, then tg's drag of it onto the floor
+    /// (<c>/obj/item/pet_carrier/mouse_drop_dragged</c>), onto the tile the player aims at (<see cref="obj_item_pet_carrier.Unload"/>).
+    /// </summary>
+    Release = 19,
 }
 
 public static class RadialExtras
@@ -125,6 +131,9 @@ public static class RadialExtras
         // DEVIATION(DV898): tg's drags of the thing onto the own sprite, which first person never shows (the held thing too)
         if (user is mob_living dragger && target is atom_movable dragged)
             entries.AddRange(OntoSelf.Of(dragger, dragged));
+        // DEVIATION(DV1735): tg's drag of the carrier onto the floor
+        if (user is mob_living keeper && target is obj_item_pet_carrier pets && pets.CanUnload(keeper))
+            entries.Add((RadialExtra.Release, I18n.T("Release pet")));
         if (user is not mob_living living || target is not atom_movable thing || thing == user || QDELETED(thing) || QDELETED(user)
             || !isturf(thing.loc) || !Dm.truthy(Waiting.NoSleep(thing.Adjacent(user))))
             return entries;
@@ -274,7 +283,7 @@ public static class RadialExtras
         }
         foreach ((RadialExtra kind, string offered) in Of(user, target))
         {
-            if (offered != label || !(kind == RadialExtra.Grip && target is mob_living && user is mob_living || kind == RadialExtra.Flip && target is obj_structure_table || kind == RadialExtra.StepIn && target is obj_structure_closet && user is mob_living
+            if (offered != label || !(kind == RadialExtra.Grip && target is mob_living && user is mob_living || kind == RadialExtra.Release && target is obj_item_pet_carrier || kind == RadialExtra.Flip && target is obj_structure_table || kind == RadialExtra.StepIn && target is obj_structure_closet && user is mob_living
                 || kind is RadialExtra.TurnOver or RadialExtra.Offer && target is mob_living || kind == RadialExtra.TurnAround && target is mob_living && user is mob_living))
                 continue;
             World world = World.Current;
@@ -284,6 +293,8 @@ public static class RadialExtras
                 world.usr = user;
                 if (kind == RadialExtra.Grip)
                     Waiting.Detach(Grip((mob_living)user, (mob_living)target));
+                else if (kind == RadialExtra.Release)
+                    Waiting.Detach(((obj_item_pet_carrier)target).Unload(user)); // DV1735
                 else if (kind == RadialExtra.TurnAround)
                     Waiting.Detach(LocomotionSeam.TurnAround(world, (mob_living)user, (mob_living)target));
                 else if (target is obj_structure_table table)

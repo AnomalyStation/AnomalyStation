@@ -226,6 +226,22 @@ public partial class obj_item_pet_carrier : obj_item
         return null;
     }
 
+    /// <summary>
+    /// DEVIATION(DV1735): whether the menu's Release pet would let the animals out now, asked quietly: some inside, the door not locked, and tg's drag
+    /// of the carrier onto the floor where the user aims passes.
+    /// </summary>
+    public bool CanUnload(mob_living user)
+        => !Dm.truthy(locked) && Dm.truthy(length(occupants)) && obj_item_stack.build_location(user) is turf floor && isopenturf(floor)
+            && ClimbIn.DragPasses(user, this, floor);
+
+    /// <summary>DEVIATION(DV1735): a closed door opened, then tg's drag of the carrier onto the floor where the user (usr) aims, with all of tg's checks.</summary>
+    public async DmTask Unload(mob user)
+    {
+        if (!Dm.truthy(open))
+            await attack_self(user);
+        await base_mouse_drop_handler(obj_item_stack.build_location(user));
+    }
+
     // tg: code/game/objects/items/pet_carrier.dm:185
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
