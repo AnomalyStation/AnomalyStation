@@ -26,6 +26,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Holding a tool that builds ceilings, you can click a lamp hanging in the upper half of a tall room again.
 - A lamp behind a shut door or opaque plastic flaps no longer shines through them as you come near.
 - Lamp shadows are no longer drawn again every frame on medium and higher graphics: a clearly higher frame rate near many lamps.
 - The AI's view turns round its eye instead of sliding sideways as you look around.

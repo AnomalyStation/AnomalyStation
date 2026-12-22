@@ -1368,6 +1368,7 @@ public partial class GameScene
         // what the mouse is on. Where there is none, the place tool with what makes a ceiling (a floor, a lattice, a catwalk) is on the place it would be,
         // from inside the map and over a tile that has a floor: over open space the ray goes on up to what is seen there.
         _pickWorld.IgnoreCeilings = !EditorUnder || EditorDragCeiling == false; // (nor does a stroke that began on the floor take to the ceiling)
+        _picker.EmptyCeilingsYield = false;
         _picker.PickEmptyCeilings = !beside && EditorUnder && origin.Y >= TileSpace.WorldY(1) && !_editorPasting
             && (EditorDragCeiling ?? (_editorTool == EditorTool.Place && EditorBrush() is { } roof && MapEdits.CeilingFrom(roof.Path) != null));
         // The levels (5.8, 5.17): a ray goes no higher than the top level shown. Locked, it goes no lower than the edited one, whose open tile is the hit and

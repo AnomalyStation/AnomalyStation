@@ -66,6 +66,12 @@ public sealed class WorldPicker : IWorldPicker
     public PickShape LastShape { get; private set; }
     public bool PickEmptyCeilings { get; set; }
 
+    /// <summary>
+    /// With <see cref="PickEmptyCeilings"/>, an empty ceiling under open space is picked only when no thing up there is behind it: a held item
+    /// turned the ceiling on (D295), and a lamp hanging in a tall room's upper half is still its target. Alt and the map editor leave it off.
+    /// </summary>
+    public bool EmptyCeilingsYield { get; set; }
+
     // DEVIATION(DV1108): the station AI aims at drawn surfaces in camera coverage. A missed
     // ray must not fabricate a turf at eye level over the open shaft it just passed through.
     public Func<int, int, int, TargetKind, bool> AiCameraTarget { get; set; }
@@ -372,6 +378,13 @@ public sealed class WorldPicker : IWorldPicker
                 if (limitSurface == PickSurface.Floor && z > 1 && _world.OpenBelow(fx, fy, z))
                     return Pick(ray with { Z = z - 1, OriginUp = ray.OriginUp + _world.LevelHeight }, exclude, skip, entitiesOnly, depth + 1);
                 // (a ceiling tool wants the empty ceiling itself, not what is above it: on a lower level the pick went on up to the next level's turf)
+                if (limitSurface == PickSurface.Ceiling && z < _world.Levels && EmptyCeilingsYield && AiCameraTarget == null && !_world.HasCeiling(fx, fy, z)
+                    && _world.LevelAbove(fx, fy, z) && _world.OpenBelow(fx, fy, z + 1))
+                {
+                    PickHit above = Pick(ray with { Z = z + 1, OriginUp = ray.OriginUp - _world.LevelHeight }, exclude, skip, true, depth + 1);
+                    if (above.IsHit)
+                        return above;
+                }
                 if (limitSurface == PickSurface.Ceiling && z < _world.Levels && !CeilingAt(fx, fy, z) && _world.LevelAbove(fx, fy, z))
                 {
                     if (_world.OpenBelow(fx, fy, z + 1))

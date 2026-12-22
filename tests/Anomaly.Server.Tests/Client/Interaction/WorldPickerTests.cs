@@ -595,6 +595,35 @@ public class WorldPickerTests
     }
 
     [Fact]
+    public void AHeldItemsLookUpThroughTheOpenCeilingPicksTheLampAboveNotTheEmptyCeiling()
+    {
+        // A tall room: no ceiling over row 3 of level 1, open space over it on level 2; a lamp hangs high on level 2's tile (4, 3).
+        var world = new PickFixture { Levels = 2 };
+        for (int x = 2; x <= 4; x++)
+        {
+            world.NoCeiling.Add((x, 3, 1));
+            world.Open.Add((x, 3, 2));
+        }
+        world.AddStatic(PickShape.BoxOf(40, PickSurface.StaticProp, 4, 3, 2, 6.6, 4.4, 1.2, 7.9, 5.6, 1.9, 2));
+        double pitch = 33 * Math.PI / 180;
+        var ray = new PickRay(3, 5, Eye, 1, Math.Cos(pitch), 0, Math.Sin(pitch), WorldPicker.DefaultRange);
+        var picker = new WorldPicker(world) { PickEmptyCeilings = true, EmptyCeilingsYield = true };
+        PickHit lamp = picker.Pick(ray, 0);
+        Assert.Equal(40L, lamp.Id);
+        Assert.Equal((4, 3, 2), (lamp.X, lamp.Y, lamp.Z));
+        Assert.False(WorldPicker.InReach(2, 3, 1, lamp, picker.ReachesUp(2, 3, 1, lamp))); // a bare arm does not get a lamp over open space (DV425)
+
+        picker.EmptyCeilingsYield = false; // Alt asks for the ceiling itself
+        Assert.Equal(PickSurface.Ceiling, picker.Pick(ray, 0).Surface);
+
+        world.Static.Clear(); // nothing behind it: the empty ceiling is still built from below
+        picker.EmptyCeilingsYield = true;
+        PickHit ceiling = picker.Pick(ray, 0);
+        Assert.Equal(PickSurface.Ceiling, ceiling.Surface);
+        Assert.Equal(1, ceiling.Z);
+    }
+
+    [Fact]
     public void TheReachGoesUpOnlyToAFloorNotIntoOpenSpace()
     {
         // A tall room: (3, 3, 1) has open space over it, so has (4, 4, 2) where a lamp hangs; (4, 3, 2) is the upper floor at the hole's edge.

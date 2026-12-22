@@ -239,6 +239,7 @@ public partial class GameScene
         _pickWorld.PickExclude = _feed.OwnEntity;
         PickRay ray = Viewed(new PickRay(origin.X, -origin.Z, origin.Y - TileSpace.WorldY(z), z, normal.X, -normal.Z, normal.Y, 64.0), camera);
         // D295: a type that goes on a ceiling, aimed up through a hole, lands on the empty ceiling there
+        _picker.EmptyCeilingsYield = false;
         _picker.PickEmptyCeilings = _devTool == DevTool.Spawn && _spawnSelected != null && CeilingSpawnLine(_spawnSelected.Path, 0, 0, 0) != null;
         _toolHit = _picker.Pick(ray, _feed.OwnEntity, entitiesOnly: false);
         _toolShape = _picker.LastShape;

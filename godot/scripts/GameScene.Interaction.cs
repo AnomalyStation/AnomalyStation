@@ -570,7 +570,9 @@ public partial class GameScene
             _pickWorld.PickExclude = exclude;
             double lead = 0;
             PickRay ray = thirdPerson ? ThirdPersonRay(camera, z, pointerAim, out lead) : MakeRay(camera, z, WorldPicker.DefaultRange);
-            _picker.PickEmptyCeilings = Input.IsKeyPressed(Key.Alt) || HoldsACeilingTool();
+            bool altCeiling = Input.IsKeyPressed(Key.Alt);
+            _picker.PickEmptyCeilings = altCeiling || HoldsACeilingTool();
+            _picker.EmptyCeilingsYield = !altCeiling;
             _picker.SeeIntoWalls = _entities.TRayShown; // DV356
             _picker.SeatTile = _feed.Replica != null && _feed.Replica.TryGet(_feed.OwnEntity, out ReplicaEntity me) && PostureBits.IsBuckled(me.State.Posture)
                 ? (me.State.X, me.State.Y, me.State.Z) : default;
