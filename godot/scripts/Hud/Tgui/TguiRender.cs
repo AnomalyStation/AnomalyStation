@@ -225,9 +225,13 @@ public static class TguiRender
         }
         // tg's Box is a block whose buttons are inline: two or more plain (not fluid) buttons, or non-fluid image buttons with no text (Techweb's design
         // icons), flow in a row, wrapping at its width
-        Control content = UiNode.FlowsInline(node.Children)
-            ? Flow(node.Children, env)
-            : Container(node.Children, env, false);
+        List<UiNode> backdrops = node.Children.Where(c => c.Kind == UiKind.Icon && c.Backdrop).ToList();
+        List<UiNode> flowing = backdrops.Count == 0 ? node.Children : node.Children.Where(c => !backdrops.Contains(c)).ToList();
+        Control content = UiNode.FlowsInline(flowing)
+            ? Flow(flowing, env)
+            : Container(flowing, env, false);
+        if (backdrops.Count > 0)
+            content = WithBackdrops(content, backdrops, env);
         if (node.Fill) // a filling box (tgui's Window.Content) spans its window: its background reaches the bottom
         {
             content.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
@@ -244,6 +248,27 @@ public static class TguiRender
         panel.AddThemeStyleboxOverride("panel", style);
         panel.AddChild(content);
         return panel;
+    }
+
+    // tgui's absolutely positioned icon (position="absolute" top left): drawn behind the content at a fraction of the box's size,
+    // without taking any room in the flow
+    private static Control WithBackdrops(Control content, List<UiNode> backdrops, TguiRenderEnv env)
+    {
+        var stack = new MarginContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        var layer = new Control { MouseFilter = Control.MouseFilterEnum.Ignore, ClipContents = true };
+        foreach (UiNode backdrop in backdrops)
+        {
+            Control icon = Icon(backdrop);
+            icon.MouseFilter = Control.MouseFilterEnum.Ignore;
+            icon.Size = icon.GetCombinedMinimumSize();
+            layer.AddChild(icon);
+            layer.Resized += () => icon.Position = new Vector2((float)backdrop.AnchorX * layer.Size.X, (float)backdrop.AnchorY * layer.Size.Y);
+        }
+        stack.AddChild(layer);
+        content.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+        content.SizeFlagsVertical = Control.SizeFlags.ExpandFill;
+        stack.AddChild(content);
+        return stack;
     }
 
     private static Control Stack(UiNode node, TguiRenderEnv env)

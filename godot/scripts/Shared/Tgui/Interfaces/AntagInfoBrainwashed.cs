@@ -19,7 +19,7 @@ public static class AntagInfoBrainwashed
         return c.Window(400, 400, null,
             new UiNode(UiKind.Box) { Key = "content", Background = "#722e7d", Fill = true }.With(
                 // tg: AntagInfoBrainwashed.tsx:17  <Icon size={16} name="flushed" color="#3f1945" position="absolute" top="42%" left="26%" />
-                new UiNode(UiKind.Icon) { Key = "flushed", Icon = "flushed", Color = "#3f1945", Size = 16 },
+                new UiNode(UiKind.Icon) { Key = "flushed", Icon = "flushed", Color = "#3f1945", Size = 16, Backdrop = true, AnchorX = 0.26, AnchorY = 0.42 },
                 new UiNode(UiKind.Section) { Key = "section", Fill = true }.With(
                     new UiNode(UiKind.Stack) { Key = "stack", Vertical = true, Fill = true, TextAlign = "center" }.With(
                         new UiNode(UiKind.StackItem) { Key = "wingdings_top", Text = "Hey, no! Stop translating this!" },

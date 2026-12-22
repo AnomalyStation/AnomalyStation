@@ -17,7 +17,7 @@ public static class AntagInfoShade
         return c.Window(400, 400, null,
             new UiNode(UiKind.Box) { Key = "content", Background = "#9d0032", Fill = true }.With(
                 // tg: AntagInfoShade.jsx:12  <Icon size={20} name="ghost" color="#660020" position="absolute" top="20%" left="28%" />
-                new UiNode(UiKind.Icon) { Key = "ghost", Icon = "ghost", Color = "#660020", Size = 20 },
+                new UiNode(UiKind.Icon) { Key = "ghost", Icon = "ghost", Color = "#660020", Size = 20, Backdrop = true, AnchorX = 0.28, AnchorY = 0.2 },
                 new UiNode(UiKind.Section) { Key = "section", Fill = true }.With(
                     new UiNode(UiKind.Stack) { Key = "stack", Vertical = true, Fill = true, TextAlign = "center" }.With(
                         new UiNode(UiKind.StackItem) { Key = "captured", FontSize = "20px", Text = "Your soul has been captured!" },

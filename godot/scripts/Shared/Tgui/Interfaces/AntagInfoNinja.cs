@@ -16,7 +16,7 @@ public static class AntagInfoNinja
         return c.Window(550, 450, null,
             new UiNode(UiKind.Box) { Key = "content", Fill = true }.With(
                 // tg: AntagInfoNinja.tsx:20  <Icon size={30} name="spider" color="#003300" position="absolute" top="10%" left="10%" />
-                new UiNode(UiKind.Icon) { Key = "spider", Icon = "spider", Color = "#003300", Size = 30 },
+                new UiNode(UiKind.Icon) { Key = "spider", Icon = "spider", Color = "#003300", Size = 30, Backdrop = true, AnchorX = 0.1, AnchorY = 0.1 },
                 new UiNode(UiKind.Section) { Key = "section", Fill = true, Scrollable = true }.With(
                     new UiNode(UiKind.Stack) { Key = "stack", Vertical = true, Color = "green" }.With(
                         new UiNode(UiKind.StackItem) { Key = "title", TextAlign = "center", FontSize = "20px" }.With(

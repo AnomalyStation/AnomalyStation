@@ -383,6 +383,13 @@ public sealed class UiNode
     /// </summary>
     public bool MapPicture { get; set; }
 
+    /// <summary>An icon drawn behind its box's content at (AnchorX, AnchorY), fractions of the box (tgui's position="absolute" top left).</summary>
+    public bool Backdrop { get; set; }
+
+    public double AnchorX { get; set; }
+
+    public double AnchorY { get; set; }
+
     /// <summary>An icon's turn in degrees, clockwise (tgui-core's <c>rotation</c>: SolarControl's arrow at the azimuth); a picture of tg's icons turns the same way (CSS <c>rotate</c>: the safe's dial).</summary>
     public double Rotation { get; set; }
 
