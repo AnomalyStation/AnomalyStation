@@ -24,6 +24,83 @@ public class ChatChannelKeyTests
         return input;
     }
 
+    private static string ChannelOfTab(string id) => ChatInputModel.ChannelOf(ChatLog.DefaultPages().Single(p => p.Id == id));
+
+    [Fact]
+    public void ATabStandsForTheOneChannelItShows()
+    {
+        Assert.Equal(SayChannels.Say, ChannelOfTab("local"));
+        Assert.Equal(SayChannels.Radio, ChannelOfTab("radio"));
+        Assert.Equal(SayChannels.Ooc, ChannelOfTab("ooc"));
+        foreach (string id in new[] { "main", "combat", "messages", "dead" })
+            Assert.Null(ChannelOfTab(id));
+        var log = new ChatLog();
+        ChatPage own = log.AddPage();
+        Assert.Null(ChatInputModel.ChannelOf(own));
+        log.ToggleAcceptedType(ChatLog.TypeOoc);
+        Assert.Equal(SayChannels.Ooc, ChatInputModel.ChannelOf(own));
+        log.ToggleAcceptedType(ChatLog.TypeCombat);
+        Assert.Null(ChatInputModel.ChannelOf(own)); // a mixed tab: never OOC by accident
+    }
+
+    [Fact]
+    public void AnOpenedTabTakesTheInputAndTheSayKeyToItsChannel()
+    {
+        var input = SentToSecurity();
+        input.OpenTab(SayChannels.Ooc);
+        Assert.Equal(SayChannels.Ooc, input.Channel);
+        input.SelectForSpeech(SayChannels.Radio); // a key with a channel of its own keeps it
+        Assert.Equal(SayChannels.Radio, input.Channel);
+        input.SelectForSpeech(SayChannels.Say);
+        Assert.Equal(SayChannels.Ooc, input.Channel);
+        input.Input("hello", 1);
+        Assert.True(input.Enter());
+        Assert.Equal(new SayOut(SayTypes.Entry, SayChannels.Ooc, "hello"), Entry());
+
+        input.OpenTab(null); // back to Say, and the say key to the last picked channel
+        Assert.Equal(SayChannels.Say, input.Channel);
+        input.SelectForSpeech(SayChannels.Say);
+        Assert.Equal("Sec", input.Destination);
+    }
+
+    [Fact]
+    public void ALineBeingTypedKeepsAChannelThatFitsTheOpenedTab()
+    {
+        var input = Input();
+        input.SetRadioPrefixes(new[] { ":s " });
+        input.SetChannel(ChatInputModel.Whisper);
+        input.Input("psst", 0);
+        input.OpenTab(SayChannels.Say);
+        Assert.Equal(ChatInputModel.Whisper, input.Channel);
+        input.OpenTab(null);
+        Assert.Equal(ChatInputModel.Whisper, input.Channel);
+        input.OpenTab(SayChannels.Ooc);
+        Assert.Equal(SayChannels.Ooc, input.Channel);
+        input.OpenTab(null); // the OOC tab chose OOC: it does not outlive the tab
+        Assert.Equal(SayChannels.Say, input.Channel);
+        Assert.Equal("psst", input.Value);
+        input.SetRadioPrefix(":s ");
+        input.OpenTab(SayChannels.Radio);
+        Assert.Equal("Sec", input.Destination);
+    }
+
+    [Fact]
+    public void InTheLobbyATabNeverLeavesOoc()
+    {
+        var input = Input();
+        input.Lobby = true;
+        input.OpenTab(SayChannels.Say);
+        Assert.Equal(SayChannels.Ooc, input.Channel);
+        input.OpenTab(null);
+        Assert.Equal(SayChannels.Ooc, input.Channel);
+        input.Lobby = false; // the round: the tab's channel, not the lobby's OOC
+        Assert.Equal(SayChannels.Say, input.Channel);
+        input.Lobby = true;
+        input.Input("still typing", 0);
+        input.Lobby = false;
+        Assert.Equal(SayChannels.Ooc, input.Channel);
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]

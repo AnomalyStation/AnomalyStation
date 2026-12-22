@@ -1342,6 +1342,11 @@ public partial class GameScene : Node3D
                 _tguiWindows.KeyCombo(combo);
             return;
         }
+        if (key.PhysicalKeycode == Key.Escape && _emoteWheel.IsOpen)
+        {
+            _emoteWheel.Close();
+            return;
+        }
         if (key.PhysicalKeycode == Key.Escape && _slotKeys.Cancel())
             return; // ui-overhaul.md section 10: Esc cancels a held slot key's strip, nothing taken
         if (key.PhysicalKeycode == Key.Escape)

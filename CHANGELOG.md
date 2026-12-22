@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Shift+T opens a wheel of chat channels: pick one to start typing on it.
 - The clown car: a clown traitor can buy it, drive it, kidnap rammed crew into its trunk and fire them from its cannon; hull weakpoints now hide in the station's floors.
 - The Syndicate battlecruiser: a traitor's coordinates card at the communications console calls the SBC Starfury, a ship in deep space whose crew ghosts can take.
 - Blob infection: a crewman can become a blob host and pop into a core; cell cultures grow free blob spores that a ghost can play.
@@ -36,6 +37,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Changed
 
+- The chat shows unread counts and the open tab in colour when not in use; its old lines fade after a minute (set it under the chat's gear).
+- Opening the Local, Radio or OOC chat tab switches what you type, and the T key, to that channel.
 - Ceilings are no longer darkened: they are drawn as bright as their tiles and lit like any other surface.
 - Camera screens look like old monitors: the camera sweeps, turns by on-screen buttons, can be locked, and has night vision for the dark.
 - The security holobarrier is drawn a little smaller, and a folded stepladder sits better in the hand.
@@ -51,6 +54,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- The chat window keeps its size: many tabs or its settings no longer push the text and buttons past its edge.
 - A pet carrier's right-click menu has Release pet, and dragging an open carrier from your hand onto the floor lets the pet out instead of dropping it.
 - Security cameras show every level of a tall room, with real lamps and shadows, and see farther than 7 tiles instead of ending in grey.
 - Nar'Sie is drawn, centred on her tile as in tg.

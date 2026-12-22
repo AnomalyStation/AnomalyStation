@@ -61,6 +61,9 @@ public enum RadialKind : byte
 
     /// <summary>Choose the worn headset's departments for the local chat cycle.</summary>
     ChatDepartments = 17,
+
+    /// <summary>A channel of the chat channel wheel: <see cref="RadialEntry.Element"/> is its place in the list the wheel was opened with.</summary>
+    ChatChannel = 18,
 }
 
 /// <summary>One entry of the radial.</summary>
@@ -124,6 +127,17 @@ public readonly record struct RadialEntry(RadialKind Kind, string Label, ClickBu
         RadialKind.EmotePanel => "ellipsis-h",
         RadialKind.Extra => ClimbsIn(Label) ? "sign-in-alt" : ExtraIcon(Label),
         RadialKind.UseInHand => "hand-holding",
+        RadialKind.ChatChannel => Label switch
+        {
+            SayChannels.Say => "comment",
+            ChatInputModel.Whisper => "comment-dots",
+            ChatInputModel.Shout => "bullhorn",
+            SayChannels.Me => "smile",
+            SayChannels.Ooc => "globe",
+            SayChannels.Pray => "pray",
+            ChatInputModel.Command => "terminal",
+            _ => "broadcast-tower", // Radio and the headset's departments
+        },
         _ => null,
     };
 

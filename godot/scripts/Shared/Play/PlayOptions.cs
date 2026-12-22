@@ -314,6 +314,9 @@ public enum PlayAction : ushort // D430: tg's keybinding datums are actions past
     /// <summary>[Ctrl+T] Advance the chat window's channel in any preset.</summary>
     CycleChannel,
 
+    /// <summary>[Shift+T] The chat channel wheel: held and let go over a channel, or tapped and clicked, it opens the chat's input on it.</summary>
+    ChannelWheel,
+
     /// <summary>
     /// ui-overhaul.md section 20 (package 6a): the anatomical focus, held [V; SS14's faithful preset gives V to the backpack, which leaves this unbound there]:
     /// while held, the mob under the crosshair shows its body zones on its picture (<see cref="AnatomicalFocus"/>). It selects nothing.
@@ -446,6 +449,7 @@ public sealed class KeyBindings
         b.Set(PlayAction.Pray, "P");
         b.Set(PlayAction.EmoteWheel, "J");
         b.Set(PlayAction.CycleChannel, "Ctrl_T");
+        b.Set(PlayAction.ChannelWheel, "Shift_T");
         b.Set(PlayAction.CraftingMenu, "Shift_G");
         b.Set(PlayAction.LanguageMenu, "L");
         b.Set(PlayAction.Navigate, "Shift_M");
@@ -954,6 +958,7 @@ public sealed class KeyBindings
         >= PlayAction.ActionButton1 and <= PlayAction.ActionButton10 => "Action button " + (action - PlayAction.ActionButton1 + 1),
         >= PlayAction.ActionButton11 and <= PlayAction.ActionButton20 => "Second row action button " + (action - PlayAction.ActionButton11 + 1),
         PlayAction.CycleChannel => "Cycle chat channel",
+        PlayAction.ChannelWheel => "Chat channel wheel",
         PlayAction.Console => "Dev console",
         PlayAction.ChatCommand => "Chat command",
         PlayAction.Options => "Settings",
@@ -1231,6 +1236,11 @@ public sealed class PlayOptions
 
     /// <summary>Show the channel button in either chat layout. Otherwise the input names the channel.</summary>
     public bool ChatChannelButton { get; set; } = true;
+
+    public const int MinChatFadeDelay = 5, MaxChatFadeDelay = 300;
+
+    /// <summary>How long a line stays whole in the round's chat while it is not in use, seconds; then it fades out (<see cref="ChatFade"/>).</summary>
+    public int ChatFadeDelay { get; set; } = 60;
 
     private const string SkippedDepartments = "chat_skip_departments.";
     private readonly SortedDictionary<string, ChatDepartments> _chatDepartments = new(StringComparer.Ordinal);
@@ -2015,6 +2025,7 @@ public sealed class PlayOptions
         sb.Append("chat_opacity=").Append(ChatOpacityPercent.ToString(c)).Append('\n');
         sb.Append("compact_chat=").Append(CompactChat ? "true" : "false").Append('\n');
         sb.Append("chat_channel_button=").Append(ChatChannelButton ? "true" : "false").Append('\n');
+        sb.Append("chat_fade_delay=").Append(ChatFadeDelay.ToString(c)).Append('\n');
         foreach ((string key, ChatDepartments departments) in _chatDepartments)
             if (departments.SkippedKeys is { Length: > 0 } skipped)
                 sb.Append(SkippedDepartments).Append(key).Append('=').Append(skipped).Append('\n');
@@ -2404,6 +2415,14 @@ public sealed class PlayOptions
                 return TryBool(value, v => CompactChat = v, out problem);
             case "chat_channel_button":
                 return TryBool(value, v => ChatChannelButton = v, out problem);
+            case "chat_fade_delay":
+                if (int.TryParse(value, NumberStyles.None, c, out int fadeDelay) && fadeDelay is >= MinChatFadeDelay and <= MaxChatFadeDelay)
+                {
+                    ChatFadeDelay = fadeDelay;
+                    return true;
+                }
+                problem = $"expected {MinChatFadeDelay} to {MaxChatFadeDelay}";
+                return false;
             case "master_volume":
                 return TryPercent(value, v => MasterVolumePercent = v, out problem);
             case "effects_volume":

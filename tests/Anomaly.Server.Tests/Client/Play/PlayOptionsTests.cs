@@ -167,7 +167,7 @@ public class PlayOptionsTests
         KeyBindings keys = KeyBindings.Defaults();
         Assert.Equal(new[] { "Shift_G" }, keys.KeysOf(PlayAction.CraftingMenu));
         Assert.Equal(PlayAction.CraftingMenu, keys.ActionOfPress("G", shift: true));
-        Assert.Equal(PlayAction.Say, keys.ActionOfPress("T", shift: true)); // the retired chat window key falls back to Say
+        Assert.Equal(PlayAction.ChannelWheel, keys.ActionOfPress("T", shift: true));
         Assert.Equal(PlayAction.Say, keys.ActionOfPress("T", shift: false));
         Assert.Equal(PlayAction.MoveForward, keys.ActionOfPress("W", shift: true));
         Assert.Equal("Shift", KeyBindings.NameOf("Shift", true));
@@ -715,6 +715,7 @@ public class PlayOptionsTests
         [PlayAction.DevMenu] = new[] { "Backslash" },
         // not in the table, so unchanged
         [PlayAction.CycleChannel] = new[] { "Ctrl_T" },
+        [PlayAction.ChannelWheel] = new[] { "Shift_T" },
         [PlayAction.PushToTalkTyping] = new[] { "Alt" },
         [PlayAction.HoldThrow] = Array.Empty<string>(), // DV422: Space is it for a mob that cannot change level
         // DV918: the blob overmind's keys, on the body's keys it has no use for
@@ -754,6 +755,18 @@ public class PlayOptionsTests
         Assert.True(options.ChatChannelButton);
         Assert.False(options.TrySet("chat_channel_button", "maybe", out string problem));
         Assert.NotEmpty(problem);
+    }
+
+    [Fact]
+    public void TheChatFadeDelayIsAMinuteByDefaultAndSavedInTheFile()
+    {
+        var options = new PlayOptions();
+        Assert.Equal(60, options.ChatFadeDelay);
+        options.ChatFadeDelay = 25;
+        Assert.Equal(25, PlayOptions.Parse(options.ToText()).ChatFadeDelay);
+        Assert.False(options.TrySet("chat_fade_delay", "0", out string problem));
+        Assert.NotEmpty(problem);
+        Assert.Equal(25, options.ChatFadeDelay);
     }
 
     [Fact]

@@ -60,6 +60,9 @@ public sealed class ChatEntry
 
     /// <summary>When it came, in seconds.</summary>
     public double CreatedAt { get; init; }
+
+    /// <summary>When it last came (a repeat counted on it), in seconds: the start of its time at rest (<see cref="ChatFade"/>).</summary>
+    public double LastAt { get; set; }
 }
 
 public sealed class ChatLog
@@ -199,6 +202,7 @@ public sealed class ChatLog
         if (combinable != null)
         {
             combinable.Times++;
+            combinable.LastAt = now;
             MarkDirty(_visible.LastIndexOf(combinable));
             return null;
         }
@@ -216,6 +220,7 @@ public sealed class ChatLog
             Blocks = blocks.Any(b => b.Table >= 0 || b.Rule || b.Align != HtmlAlign.Left) ? blocks : null,
             Box = ChatBox.Of(html, type),
             CreatedAt = now,
+            LastAt = now,
         };
         _messages.Add(message);
         if (Current.Accepts(message.Type))

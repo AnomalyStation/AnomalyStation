@@ -12,7 +12,7 @@ tg references: the compact say window `tgui/packages/tgui-say` (DM side `code/mo
 | Y | compact bar, Radio | tg `radio` [Y] |
 | M | compact bar, Me | tg `me` [M] |
 | O | compact bar, OOC | tg `ooc` [O] |
-| Shift+T | the big chat window | owner (D247) |
+| Shift+T | the chat channel wheel: the emote wheel with every channel that can be written to; a pick opens the input on it | owner (D474; the big chat window's key before D464) |
 | Ctrl+T | the next channel (the chat window opens with its input on it) | SS14's Tab in the chat box; Tab itself is the cursor-mode key here (DV224) |
 | J | the emote wheel | D256: tg has no emote key; G was tg's `give` (offering an item, M9), so J, a letter tg leaves free |
 | G | the crafting menu (was give; the offer is the radial's "Offer item" since the UI overhaul's package 2, slice E) | Space Station 14's `OpenCraftingMenu` [G] |
@@ -40,6 +40,9 @@ Opening the compact bar closes the big window and the other way round (D247). Al
 - **Compact chat layout (default).** Settings → Chat → Layout and appearance → Compact chat layout (`compact_chat`) uses a smaller header holding Emotes, Message and close. The frame provides a single backing. The channel button opens a list in channel colors with departments under Radio. Below 300 units wide the button shrinks and Enter takes the place of Send.
 - **Original layout.** Turn off Compact chat layout to use the title, log backing and action row. An existing `compact_chat=false` keeps this layout. Use the row to pick Say, Whisper, Shout, Radio (Common and the worn headset's departments), Me or OOC, or open Emotes or Message. The channel button cycles.
 - **Top: tabs** as tg's chat pages: All, Local (speech and emotes), Radio, Combat, OOC, Messages. *Proposal*: tg's own page editor (custom tabs with type filters) comes later.
+- **The tabs and the input (D474).** A tab that shows one kind of message, Local, Radio or OOC, stands for that channel (`ChatInputModel.ChannelOf`): opening it moves the input there and puts the caret in it, and the plain say key writes there. Any other tab moves the input back to Say, and the say key recalls the last picked channel as before. A line being typed keeps a channel that fits the new tab. The open tab is drawn in its channel's colour (Say's for a tab with none).
+- **At rest (D474)** (the round's window, neither typed in nor pointed at) the tab row shows the open tab and the tabs with unread lines, each in its place. A line of the log is whole for `chat_fade_delay` seconds (60; the chat's gear, "Text fades after"), then fades out over 4 s where it stands (`ChatFade`, a shader on the log); the whole log shows again when the window is used. Leaving a scrolled-up log for the game goes back to its end.
+- **The window's size is the player's alone (D474)**: the tabs and the settings' rows wrap, and settings taller than the window scroll.
 - **Middle: the log**: everything said, heard, seen and done to you, in tg's colours and styles; up to 2500 lines kept; text can be selected and copied; when you scroll up, new lines do not pull you down and a "↓ new messages" button appears.
 - Say resumes a draft first. Otherwise it recalls the last channel selected from the list or by cycling and used to send a message this round. Dedicated keys and one-line overrides leave that choice alone. Losing a department clears its memory and blocks its draft until you choose a destination (DV1106).
 - With SS14 controls, typing `/help` after Say recalls a radio channel runs the command and preserves the channel choice. This applies to both chat inputs.

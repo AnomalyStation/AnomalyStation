@@ -252,4 +252,41 @@ public class ChatPlaceTests
         Assert.True(ChatPlace.GeometryChanged(at, at with { Width = 500 })); // resized
         Assert.True(ChatPlace.GeometryChanged(at, at with { Height = 300 }));
     }
+
+    [Fact]
+    public void AnOldLineFadesAfterTheDelayAndARepeatStartsItAgain()
+    {
+        Assert.Equal(1f, ChatFade.Alpha(60, 60));
+        Assert.Equal(0.5f, ChatFade.Alpha(60 + ChatFade.Seconds / 2, 60));
+        Assert.Equal(0f, ChatFade.Alpha(60 + ChatFade.Seconds, 60));
+
+        var log = new ChatLog();
+        var bands = new List<(int End, float Alpha)>();
+        ChatFade.Bands(log.Visible, 0, 60, bands);
+        Assert.Empty(bands);
+        log.Add(ChatLog.TypeOoc, "a", 0);
+        log.Add(ChatLog.TypeOoc, "b", 0);
+        log.Add(ChatLog.TypeOoc, "c", 10);
+        ChatFade.Bands(log.Visible, 50, 60, bands);
+        Assert.Empty(bands); // all whole
+        ChatFade.Bands(log.Visible, 62, 60, bands);
+        Assert.Equal(new[] { (2, 0.5f) }, bands); // a and b half gone, c whole
+        ChatFade.Bands(log.Visible, 72, 60, bands);
+        Assert.Equal(new[] { (2, 0f), (3, 0.5f) }, bands);
+        log.Add(ChatLog.TypeOoc, "c", 14);
+        Assert.Equal(2, log.Visible[2].Times);
+        ChatFade.Bands(log.Visible, 72, 60, bands);
+        Assert.Equal(new[] { (2, 0f) }, bands); // c came again at 14: whole until 74
+    }
+
+    [Fact]
+    public void TheFadeNeverHasMoreBandsThanItsShader()
+    {
+        var log = new ChatLog();
+        for (int i = 0; i < 400; i++)
+            log.Add(ChatLog.TypeOoc, "line " + i, i % 2 * 100);
+        var bands = new List<(int End, float Alpha)>();
+        ChatFade.Bands(log.Visible, 110, 60, bands);
+        Assert.Equal(ChatFade.MaxBands, bands.Count);
+    }
 }

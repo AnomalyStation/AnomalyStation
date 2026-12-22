@@ -15,7 +15,8 @@ namespace Anomaly.Client.Hud;
 /// the window, any edge or corner resizes it; it follows the windows' scale. The log's text can be selected and copied; tg's links in it are
 /// clicked as in the feed.
 /// In the round (ui-overhaul.md section 13, <see cref="Round"/>) it is see-through while the player is not typing (<see cref="ChatPlace.BackingAlpha"/>;
-/// the log's text whole, outlined) and shows its input row only while the player types (<see cref="ChatInputRows"/>).
+/// the log's text outlined, its old lines faded out, <see cref="ChatFade"/>; of the tabs, the open one and those with unread lines) and shows its input
+/// row only while the player types (<see cref="ChatInputRows"/>).
 /// </summary>
 public sealed partial class ChatWindow : Control
 {
@@ -72,7 +73,15 @@ public sealed partial class ChatWindow : Control
 
     /// <summary>chat.md 7.1: how opaque the window's backgrounds are (PlayOptions.ChatOpacity, 0: none); the text stays solid.</summary>
     public float Opacity { get; set; } = 1f;
-    private HBoxContainer _tabs;
+
+    /// <summary>How long a line stays whole while the round's window is see-through, seconds (PlayOptions.ChatFadeDelay).</summary>
+    public int FadeDelay { get; set; } = 60;
+
+    /// <summary>The player set <see cref="FadeDelay"/> in the chat's settings.</summary>
+    public event Action<int> FadeDelayChanged;
+
+    private bool _rest; // the round's window is see-through: neither typed in nor pointed at
+    private HFlowContainer _tabs;
     private RichTextLabel _text;
     private Button _scrollButton;
     private Button _cycleButton, _channel, _mic, _send;
@@ -155,8 +164,7 @@ public sealed partial class ChatWindow : Control
         _header.CustomMinimumSize = new Vector2(0, compact ? ChatChrome.HeaderHeight : (float)TguiWindows.TitleBarHeight);
         foreach (Button button in _headerButtons.Values)
             button.Visible = compact;
-        _tabsRow.CustomMinimumSize = new Vector2(0, compact ? ChatChrome.TabsHeight : 0);
-        _logBox.CustomMinimumSize = new Vector2(0, compact ? ChatChrome.MinLogHeight : 0);
+        _tabs.CustomMinimumSize = new Vector2(0, compact ? ChatChrome.TabsHeight : 0);
         FitLog(_text.Scale.X);
         _inputRow.CustomMinimumSize = new Vector2(0, compact ? ChatChrome.InputHeight : 0);
         _cycleButton.Visible = channelButton && !compact;
@@ -229,7 +237,7 @@ public sealed partial class ChatWindow : Control
         gear.AddThemeColorOverride("font_color", TguiTheme.TitleText);
         gear.Pressed += () =>
         {
-            _settings.Visible = !_settings.Visible;
+            _settingsOpen = !_settingsOpen;
             _settingsKey = null;
         };
         options.AddChild(gear);
@@ -245,16 +253,16 @@ public sealed partial class ChatWindow : Control
         header.AddChild(options);
         column.AddChild(header);
 
-        // tg's ChatTabs
-        _tabs = new HBoxContainer();
-        _tabs.AddThemeConstantOverride("separation", 2);
-        // DV782: the tabs scroll sideways in a window narrower than they are (the docked layout's panel), so they never push it wider
-        _tabsRow = new ScrollContainer { HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled, VerticalScrollMode = ScrollContainer.ScrollMode.Disabled };
-        _tabsRow.AddChild(_tabs);
-        column.AddChild(_tabsRow);
-        _settings = new VBoxContainer { Visible = false };
+        // tg's ChatTabs. Every row of the window wraps or scrolls: one wider than the window would push all of them past its frame.
+        _tabs = new HFlowContainer();
+        _tabs.AddThemeConstantOverride("h_separation", 2);
+        _tabs.AddThemeConstantOverride("v_separation", 0);
+        column.AddChild(_tabs);
+        _settingsBox = new ScrollContainer { Visible = false, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+        _settings = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         _settings.AddThemeConstantOverride("separation", 0); // compact: the panel sits over the log
-        column.AddChild(_settings);
+        _settingsBox.AddChild(_settings);
+        column.AddChild(_settingsBox);
 
         // tg's ChatPanel: the log, and "Scroll to bottom" while it is scrolled up
         var logBox = new Panel { SizeFlagsVertical = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore };
@@ -274,6 +282,7 @@ public sealed partial class ChatWindow : Control
         _text.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         _text.OffsetRight = _text.OffsetBottom = -2;
         ChatText.Style(_text, LogFontSize);
+        _text.Material = _fade = new ShaderMaterial { Shader = new Shader { Code = FadeShader } };
         _text.AddThemeColorOverride("font_outline_color", ChatLines.Rgba(UiTokens.TextOutline));
         // a little room at the sides, so a boxed message's frame is never cut by the log's edge or its scroll bar
         _text.AddThemeStyleboxOverride("normal", new StyleBoxEmpty { ContentMarginLeft = 2, ContentMarginRight = 6 });
@@ -453,7 +462,6 @@ public sealed partial class ChatWindow : Control
     /// </summary>
     public HudRect? Docked { get; set; }
 
-    private ScrollContainer _tabsRow;
     private bool _openedForBar;
 
     private bool _inBar;
@@ -467,7 +475,6 @@ public sealed partial class ChatWindow : Control
             if (_inBar == value)
                 return;
             _inBar = value;
-            _tabsRow.HorizontalScrollMode = value ? ScrollContainer.ScrollMode.ShowNever : ScrollContainer.ScrollMode.Disabled;
             if (value)
             {
                 _openedForBar = !Visible;
@@ -497,6 +504,20 @@ public sealed partial class ChatWindow : Control
         // tg's loadChatFromStorage: the pages and lines of the last session
         if (FileAccess.FileExists(SavedChatPath))
             _log.Load(FileAccess.GetFileAsString(SavedChatPath), Time.GetTicksMsec() / 1000.0);
+        FollowTab();
+    }
+
+    private (ChatPage Page, string Channel) _followed;
+
+    // The input moves to the open tab's channel when another tab opens or the open one's types change.
+    private void FollowTab()
+    {
+        (ChatPage, string) tab = (_log.Current, ChatInputModel.ChannelOf(_log.Current));
+        if (tab == _followed)
+            return;
+        _followed = tab;
+        _input.OpenTab(tab.Item2);
+        SyncInput();
     }
 
     private const string SavedChatPath = "user://chat.json";
@@ -559,14 +580,28 @@ public sealed partial class ChatWindow : Control
     /// <summary>DV1106: borrow the full input for a closed log's draft or remembered destination.</summary>
     public void FocusSpeech(string channel, ControlPreset preset)
     {
-        if (!Visible)
-        {
-            _returnToFeed = true;
-            Open();
-        }
+        OpenForLine();
         _input.SelectForSpeech(channel, preset);
         StartTyping();
         SyncInput();
+    }
+
+    /// <summary>The input takes the keyboard on a channel picked from the channel list or the channel wheel.</summary>
+    public void FocusChannel(in ChannelChoice choice)
+    {
+        OpenForLine();
+        _input.Choose(choice);
+        StartTyping();
+        SyncInput();
+    }
+
+    // a closed window opens for one line
+    private void OpenForLine()
+    {
+        if (Visible)
+            return;
+        _returnToFeed = true;
+        Open();
     }
 
     /// <summary>Focus an existing draft or explicitly open a channel for a command.</summary>
@@ -743,12 +778,14 @@ public sealed partial class ChatWindow : Control
         // section 13: the round's backing (the panel, the header, the tabs) at its rest share unless typed in or hovered under Tab; the log's text whole
         bool pointerOver = CursorMode && _frame.GetGlobalRect().HasPoint(GetViewport().GetMousePosition());
         _hovered = Round && Docked == null && pointerOver;
-        float backing = Round && Docked == null ? ChatPlace.BackingAlpha(_edit.HasFocus(), CursorMode, pointerOver) : 1f;
+        bool naming = GetViewport().GuiGetFocusOwner() is Control field && _settingsBox.IsAncestorOf(field); // a tab's name being typed
+        float backing = Round && Docked == null ? ChatPlace.BackingAlpha(_edit.HasFocus() || naming, CursorMode, pointerOver) : 1f;
+        _rest = backing < 1f;
         // the scroll bar and "Scroll to bottom" fade with the backing: at rest only the text shows
         _text.GetVScrollBar().Modulate = _scrollButton.Modulate = new Color(1, 1, 1, backing);
         _frame.SelfModulate = _logBox.SelfModulate = new Color(1, 1, 1, Opacity * backing);
         _header.SelfModulate = new Color(1, 1, 1, Opacity);
-        _header.Modulate = _tabs.Modulate = new Color(1, 1, 1, backing);
+        _header.Modulate = new Color(1, 1, 1, backing);
         if (_outlined != ChatPlace.TextOutlined(Opacity, backing))
         {
             _outlined = ChatPlace.TextOutlined(Opacity, backing);
@@ -787,6 +824,10 @@ public sealed partial class ChatWindow : Control
         SyncLog();
         if (anchor is ChatScrollAnchor saved)
             RestoreAfterLayout(saved, _generation);
+        // back in the game the newest lines show, wherever the player had scrolled to
+        if (_rest && !CursorMode && !IsAtBottom())
+            ScrollToBottom();
+        SyncFade();
         bool tracking = anchor == null && IsAtBottom();
         _log.SetScrollTracking(tracking);
         _scrollButton.Visible = !tracking;
@@ -847,7 +888,8 @@ public sealed partial class ChatWindow : Control
     // tg's ChatTabs: a tab per page, its unread count (up to 99) unless it is muted.
     private void SyncTabs()
     {
-        string key = string.Join("|", _log.Pages.Select(p => p.Name + ":" + (p == _log.Current) + ":" + (p.HideUnreadCount ? 0 : p.UnreadCount)));
+        string key = _rest + "|" + string.Join("|", _log.Pages.Select(p => p.Name + ":" + (p == _log.Current) + ":" + (p.HideUnreadCount ? 0 : p.UnreadCount)))
+            + "|" + ChatInputModel.ChannelOf(_log.Current);
         if (key == _tabsKey)
             return;
         _tabsKey = key;
@@ -855,36 +897,104 @@ public sealed partial class ChatWindow : Control
             child.QueueFree();
         foreach (ChatPage page in _log.Pages)
         {
-            string text = page.Name + (!page.HideUnreadCount && page.UnreadCount > 0 ? "  " + Math.Min(page.UnreadCount, 99) : "");
-            Button tab = MakeButton(text, page == _log.Current, transparent: true);
+            bool open = page == _log.Current, unread = !page.HideUnreadCount && page.UnreadCount > 0;
+            string name = page.Name.Length > MaxTabName ? page.Name[..(MaxTabName - 1)] + "…" : page.Name;
+            Button tab = MakeButton(name + (unread ? "  " + Math.Min(page.UnreadCount, 99) : ""), open && !_rest, transparent: true);
+            if (open)
+            {
+                // the open tab is in the colour of the channel its lines are written to, strong enough to tell from the grey tabs (Say's is pale)
+                (float r, float g, float b) = SayColours.Of(ChatInputModel.ChannelOf(page) ?? SayChannels.Say);
+                var channel = new Color(r, g, b);
+                channel = Color.FromHsv(channel.H, Math.Max(channel.S, 0.6f), Math.Max(channel.V, 0.95f));
+                foreach (string state in new[] { "font_color", "font_hover_color", "font_pressed_color" })
+                    tab.AddThemeColorOverride(state, channel);
+            }
+            if (_rest)
+            {
+                // see-through, only the open tab and the tabs with unread lines show, each where it stands in the whole row
+                tab.Modulate = new Color(1, 1, 1, open || unread ? 1 : 0);
+                if (!open)
+                    tab.AddThemeColorOverride("font_color", TguiTheme.Text);
+                tab.AddThemeColorOverride("font_outline_color", ChatLines.Rgba(UiTokens.TextOutline));
+                tab.AddThemeConstantOverride("outline_size", UiTokens.ChatLogOutline);
+            }
             ChatPage picked = page;
             tab.Pressed += () =>
             {
                 _log.ChangePage(picked);
                 _tabsKey = null;
+                _followed = default; // the open tab clicked again takes the input back to its channel
+                FollowTab();
+                if (ChatInputModel.ChannelOf(picked) is string writesTo && _input.Allowed(writesTo))
+                    StartTyping();
             };
             _tabs.AddChild(tab);
         }
         // tg's ChatTabs: the button that adds a page (addChatPage), whose settings then open
         Button add = MakeButton("+", false, transparent: true);
+        add.Modulate = new Color(1, 1, 1, _rest ? 0 : 1);
         add.TooltipText = "New tab";
         add.Pressed += () =>
         {
-            _log.AddPage();
-            _settings.Visible = true;
-            _tabsKey = _settingsKey = null;
+            Changed(() => _log.AddPage());
+            _settingsOpen = true;
         };
         _tabs.AddChild(add);
     }
 
+    private const int MaxTabName = 24; // letters of a tab's name shown
+
+    // ChatFade's bands: the text above each band's end (the label's own pixels) is drawn at its alpha.
+    private const string FadeShader = """
+        shader_type canvas_item;
+        uniform int band_count = 0;
+        uniform vec2 bands[48];
+        varying float at_y;
+        void vertex() { at_y = VERTEX.y; }
+        void fragment() {
+            for (int i = 0; i < band_count; i++) {
+                if (at_y < bands[i].x) {
+                    COLOR.a *= bands[i].y;
+                    break;
+                }
+            }
+        }
+        """;
+
+    private ShaderMaterial _fade;
+    private readonly List<(int End, float Alpha)> _bands = new();
+    private readonly Vector2[] _bandUniform = new Vector2[ChatFade.MaxBands];
+
+    // At rest the lines older than the delay fade out where they stand; in use the whole log shows.
+    private void SyncFade()
+    {
+        _bands.Clear();
+        if (_rest)
+            ChatFade.Bands(_log.Visible, Now(), FadeDelay, _bands);
+        double scrolled = _text.GetVScrollBar().Value;
+        for (int i = 0; i < _bands.Count; i++)
+            _bandUniform[i] = new Vector2((float)(EntryTop(_bands[i].End) - scrolled), _bands[i].Alpha);
+        _fade.SetShaderParameter("band_count", _bands.Count);
+        if (_bands.Count > 0)
+            _fade.SetShaderParameter("bands", _bandUniform);
+    }
+
+    private bool _settingsOpen;
+    private ScrollContainer _settingsBox;
     private VBoxContainer _settings;
     private string _settingsKey;
 
     // tg's ChatPageSettings: the current page's place, name, mute and removal, and the message types it shows (the admin ones apart)
     private void SyncSettings()
     {
-        if (!_settings.Visible)
+        // hidden at rest with the rest of the window, but not under a slider's drag that left it
+        _settingsBox.Visible = _settingsOpen && (!_rest || _settingsBox.Visible && Input.IsMouseButtonPressed(MouseButton.Left));
+        if (!_settingsBox.Visible)
             return;
+        // as tall as its rows, or as the window has room for over a strip of the log; the rest scrolls
+        float others = _column.GetCombinedMinimumSize().Y - _settingsBox.GetCombinedMinimumSize().Y;
+        float room = _frame.Size.Y - 2 * ChatChrome.Inset - others - LogFontSize * 2;
+        _settingsBox.CustomMinimumSize = new Vector2(0, Math.Max(0, Math.Min(room, _settings.GetCombinedMinimumSize().Y)));
         ChatPage page = _log.Current;
         string key = page.Id + ":" + _log.Pages.IndexOf(page) + ":" + page.HideUnreadCount + ":" + string.Join(",", page.AcceptedTypes.Where(t => t.Value).Select(t => t.Key));
         if (key == _settingsKey)
@@ -893,10 +1003,12 @@ public sealed partial class ChatWindow : Control
         foreach (Node child in _settings.GetChildren())
             child.QueueFree();
 
-        var row = new HBoxContainer();
+        var row = new HFlowContainer();
+        row.AddThemeConstantOverride("h_separation", 4);
+        row.AddThemeConstantOverride("v_separation", 2);
         if (!page.IsMain)
             row.AddChild(SettingsButton("«", "Reorder tab to the left", () => _log.MovePage(-1)));
-        var name = new LineEdit { Text = page.Name, SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        var name = new LineEdit { Text = page.Name, SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(100, 0) };
         name.AddThemeFontSizeOverride("font_size", TguiRender.FontSize);
         name.FocusExited += () => Rename(name.Text);
         name.TextSubmitted += Rename;
@@ -911,6 +1023,29 @@ public sealed partial class ChatWindow : Control
             row.AddChild(SettingsButton("Remove", null, () => _log.RemovePage()));
         row.AddChild(SettingsButton("Save chat log", "Export current tab history into HTML file", SaveChatLog));
         _settings.AddChild(row);
+
+        var fade = new HFlowContainer();
+        fade.AddThemeConstantOverride("h_separation", 6);
+        fade.AddChild(TguiRender.Text("Text fades after", null, true, TguiRender.FontSize, null));
+        var delay = new HSlider
+        {
+            MinValue = PlayOptions.MinChatFadeDelay, MaxValue = PlayOptions.MaxChatFadeDelay, Step = 5, Value = FadeDelay, FocusMode = FocusModeEnum.None,
+            CustomMinimumSize = new Vector2(110, 0), SizeFlagsVertical = SizeFlags.ShrinkCenter,
+            TooltipText = "How long a line stays on screen while the chat is not in use (all tabs)",
+        };
+        StyleBoxFlat track = TguiRender.Flat(new Color(1, 1, 1, 0.3f), 2); // the theme's is lost on the see-through backing
+        track.ContentMarginTop = track.ContentMarginBottom = 2;
+        delay.AddThemeStyleboxOverride("slider", track);
+        Label seconds = TguiRender.Text(FadeDelay + " s", null, false, TguiRender.FontSize, null);
+        delay.ValueChanged += value =>
+        {
+            FadeDelay = (int)value;
+            seconds.Text = FadeDelay + " s";
+            FadeDelayChanged?.Invoke(FadeDelay);
+        };
+        fade.AddChild(delay);
+        fade.AddChild(seconds);
+        _settings.AddChild(fade);
 
         void Types(string heading, bool admin)
         {
@@ -952,6 +1087,7 @@ public sealed partial class ChatWindow : Control
     {
         change();
         _tabsKey = _settingsKey = null;
+        FollowTab();
     }
 
     private Button SettingsButton(string text, string tooltip, Action pressed)
@@ -1189,12 +1325,7 @@ public sealed partial class ChatWindow : Control
         button.Pressed += () =>
         {
             _picker.Hide();
-            if (choice.Prefix != null)
-                _input?.SetRadioPrefix(choice.Prefix);
-            else
-                _input?.SetChannel(choice.Channel);
-            StartTyping();
-            SyncInput();
+            FocusChannel(choice);
         };
         return button;
     }

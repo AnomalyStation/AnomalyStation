@@ -141,6 +141,46 @@ public static class ChatPlace
 }
 
 /// <summary>
+/// The see-through chat window's old lines: each is whole for the player's delay (<c>chat_fade_delay</c>), then fades out. It keeps its place in the
+/// log, so nothing moves when the window shows whole again.
+/// </summary>
+public static class ChatFade
+{
+    /// <summary>How long a line takes to fade out, seconds.</summary>
+    public const double Seconds = 4;
+
+    /// <summary>The most bands the log's shader takes (<c>ChatWindow.FadeShader</c>).</summary>
+    public const int MaxBands = 48;
+
+    private const int Steps = 32; // lines that came close together share a band
+
+    /// <summary>How visible a line that last came <paramref name="age"/> seconds ago is, 1 to 0.</summary>
+    public static float Alpha(double age, double delay)
+        => (float)(Math.Ceiling(Math.Clamp(1 - (age - delay) / Seconds, 0, 1) * Steps) / Steps);
+
+    /// <summary>
+    /// The log cut into bands of equally visible lines, from the top: the index after each band's last line, and its alpha. The lines after the
+    /// last band are whole.
+    /// </summary>
+    public static void Bands(IReadOnlyList<ChatEntry> lines, double now, double delay, List<(int End, float Alpha)> bands)
+    {
+        bands.Clear();
+        float band = 1f;
+        for (int i = 0; i <= lines.Count; i++)
+        {
+            float alpha = i < lines.Count ? Alpha(now - lines[i].LastAt, delay) : 1f;
+            if (i > 0 && alpha != band)
+            {
+                if (bands.Count == MaxBands)
+                    return;
+                bands.Add((i, band));
+            }
+            band = alpha;
+        }
+    }
+}
+
+/// <summary>
 /// Whether the chat window's row of chat buttons and its input row are shown (ui-overhaul.md section 13). In the round (<see cref="Round"/>) they are
 /// hidden until the player goes to type (a chat key, or a click in the window under Tab) and hidden again when the input is sent, cancelled or loses
 /// focus; the lobby's window always shows them. Whenever the input has the keyboard, however it got it, they are shown: a change of place never hides

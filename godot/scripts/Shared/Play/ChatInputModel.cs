@@ -117,6 +117,8 @@ public sealed class ChatInputModel
                 Prefix = null;
             }
             _pick = Pick.None;
+            if (!_lobby && Value.Length == 0)
+                Select(TabChannel ?? SayChannels.Say, null, Pick.None); // the lobby's OOC does not follow the player into the round
         }
     }
 
@@ -220,13 +222,63 @@ public sealed class ChatInputModel
             _lastPick = channel == SayChannels.Say ? null : (channel, null);
     }
 
-    /// <summary>Normal Say resumes a draft first. Dedicated keys select their own channel for this line.</summary>
+    /// <summary>The open tab's own channel (<see cref="ChannelOf"/>), or null: the plain say key writes there.</summary>
+    public string TabChannel { get; private set; }
+
+    /// <summary>The channel a tab stands for: Say, Radio or OOC when that is the one kind of message it shows, null for any other tab.</summary>
+    public static string ChannelOf(ChatPage page)
+    {
+        string only = null;
+        foreach (ChatMessageType type in ChatLog.MessageTypes)
+        {
+            if (type.Important || !page.AcceptedTypes.GetValueOrDefault(type.Type))
+                continue;
+            if (only != null)
+                return null;
+            only = type.Type;
+        }
+        return only switch { ChatLog.TypeLocalChat => SayChannels.Say, ChatLog.TypeRadio => SayChannels.Radio, ChatLog.TypeOoc => SayChannels.Ooc, _ => null };
+    }
+
+    /// <summary>
+    /// A tab was opened: the line goes to its channel, or to Say from a tab with none, so a line in character does not stay on OOC. A line being
+    /// typed keeps a channel that already fits the tab (a whisper under Local, a department under Radio) or that no tab chose.
+    /// </summary>
+    public void OpenTab(string channel)
+    {
+        string before = TabChannel;
+        TabChannel = channel;
+        if (DepartmentUnavailable)
+            return;
+        bool fits = channel switch
+        {
+            null => Channel != before,
+            SayChannels.Say => Prefix == null && Channel is Whisper or Shout or SayChannels.Me,
+            SayChannels.Radio => Prefix is not (null or EmoteKey),
+            _ => false,
+        };
+        if (Value.Length == 0 || !fits)
+            Select(channel ?? SayChannels.Say, null, Pick.None);
+    }
+
+    /// <summary>A line of the channel list was picked (<see cref="Choices"/>).</summary>
+    public void Choose(in ChannelChoice choice)
+    {
+        if (choice.Prefix != null)
+            SetRadioPrefix(choice.Prefix);
+        else
+            SetChannel(choice.Channel);
+    }
+
+    /// <summary>Normal Say resumes a draft first, then writes to the open tab's channel. Dedicated keys select their own channel for this line.</summary>
     public void SelectForSpeech(string channel, ControlPreset preset = ControlPreset.Default)
     {
         _slashCommands = preset == ControlPreset.Ss14;
         if (DepartmentUnavailable || channel == SayChannels.Say && Value.Length != 0)
             return;
-        if (channel == SayChannels.Say && _lastPick is { } last)
+        if (channel == SayChannels.Say && TabChannel != null)
+            Select(TabChannel, null, Pick.None);
+        else if (channel == SayChannels.Say && _lastPick is { } last)
             Select(last.Channel, last.Prefix, Pick.Recalled);
         else
             Select(channel, null, Pick.None);
@@ -279,10 +331,7 @@ public sealed class ChatInputModel
             ChannelChoice next = choices[(at + step) % choices.Count];
             if (!next.Enabled || next.Prefix != null && !Departments.Includes(next.Prefix))
                 continue;
-            if (next.Prefix != null)
-                SetRadioPrefix(next.Prefix);
-            else
-                SetChannel(next.Channel);
+            Choose(next);
             return;
         }
     }

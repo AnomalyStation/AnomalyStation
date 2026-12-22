@@ -85,7 +85,8 @@ Open the belt like any other storage to see all its contents. The retired belt s
 | Tab | cursor mode: the mouse is free for the HUD and open windows |
 | Shift+left click | examine |
 | Ctrl+left click / H or Delete | pull what is under the crosshair (or the pointer in cursor mode) / stop pulling (also the HUD's pull button) |
-| T / , / Y / M / O / J | say / whisper / radio / me (an emote) / OOC / the emote wheel |
+| T / , / Y / M / O / J | say (on the open chat tab's channel) / whisper / radio / me (an emote) / OOC / the emote wheel |
+| Shift+T | the chat channel wheel: pick where to write |
 | hold Shift / hold Caps Lock | pet commands (hover a friendly pet) / the deathmatch scoreboard |
 | Shift+G / Shift+M / L / ; / Home | the crafting menu / navigate / the language menu / look down / close the windows |
 | hold V | anatomical focus: the mob under the crosshair (within 15 m) shows its body zones on its picture, each named beside it; the zone under the crosshair is outlined. Selects nothing. Not in cursor mode; the SS14 faithful preset gives V to the backpack, so the focus has no key there |

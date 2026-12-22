@@ -96,6 +96,11 @@ public partial class GameScene
         _chatWindow.MessengerRequested += () => _session?.Keybinding(KeybindingCode.OpenMessenger); // the PDA's messenger (slice E, D251)
         _chatWindow.LinkClicked += OpenChatLink;
         _chatWindow.MicHeld += MicButton; // D309
+        _chatWindow.FadeDelayChanged += seconds =>
+        {
+            _options.ChatFadeDelay = seconds;
+            SaveOptions();
+        };
     }
 
     private bool _chatHudShown = true;
@@ -107,6 +112,7 @@ public partial class GameScene
             return;
         bool shown = InLobby || _options.Hud.ShowChat;
         _chatWindow.Opacity = _options.ChatOpacity;
+        _chatWindow.FadeDelay = _options.ChatFadeDelay;
         _chatWindow.CursorMode = _mouse.CursorMode;
         // DV1098: switching off the HUD hides the idle log. The chat keys can still open a window.
         if (!shown && _chatHudShown && !ChatTyping && !_chatWindow.ChoosingChannel)

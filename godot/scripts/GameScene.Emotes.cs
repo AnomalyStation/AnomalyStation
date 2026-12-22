@@ -7,17 +7,19 @@ namespace Anomaly.Client;
 
 // M9 slice B (protocol version 39, D256, docs/ai/specs/chat.md 5): the emote wheel on J, drawn by the radial's view (Hud/Radial) from
 // Shared/Play/EmoteWheel. A pick sends tg's emote keybinding (PlaySession.Emote); "More..." the hidden verb that opens tg's emote panel.
+// The chat channel wheel on Shift+T is the same wheel with the chat's channels: a pick opens the chat's input on it.
 public partial class GameScene
 {
     private readonly EmoteWheel _emoteWheel = new();
     private Radial _emoteRadial;
+    private string _wheelKey; // the physical key that opened the wheel: its release ends the hold, whatever modifier was let go first
+    private IReadOnlyList<ChannelChoice> _wheelChannels;
 
     private void BuildEmoteWheel(CanvasLayer ui)
     {
         _emoteRadial = new Radial();
         ui.AddChild(_emoteRadial);
         _emoteRadial.Bind(_emoteWheel.Model);
-        _emoteRadial.Title = "Emote";
     }
 
     private void UpdateEmoteWheel(double now)
@@ -36,15 +38,21 @@ public partial class GameScene
         _emoteRadial.Refresh();
     }
 
-    // The wheel's key went down: it opens (a second press closes the wheel a tap left open).
+    // A wheel's key went down: it opens (a second press closes the wheel a tap left open).
     private bool OnEmoteWheelKey(PlayAction? action)
     {
-        if (action != PlayAction.EmoteWheel)
+        bool channels = action == PlayAction.ChannelWheel;
+        if (!channels && action != PlayAction.EmoteWheel || channels && _chatWindow == null)
             return false;
+        _wheelKey = _pressKey;
         if (_emoteWheel.Sticky)
             _emoteWheel.Close();
         else
-            _emoteWheel.Press(App.NowSeconds);
+        {
+            _wheelChannels = channels ? _chatInput.Choices() : null;
+            _emoteRadial.Title = channels ? "Chat channel" : "Emote";
+            _emoteWheel.Press(App.NowSeconds, channels ? EmoteWheel.Channels(_wheelChannels) : null);
+        }
         GetViewport().SetInputAsHandled();
         return true;
     }
@@ -52,10 +60,11 @@ public partial class GameScene
     // The wheel's key went up: the segment aimed at is sent; a tap leaves the wheel open.
     private void OnEmoteWheelKeyUp(InputEventKey key)
     {
-        if (!_options.Bindings.Has(PlayAction.EmoteWheel, key.PhysicalKeycode.ToString()))
+        if (_wheelKey != key.PhysicalKeycode.ToString())
             return;
+        _wheelKey = null;
         if (_emoteWheel.Release(App.NowSeconds) is RadialEntry entry)
-            SendEmote(entry);
+            PickFromWheel(entry);
     }
 
     // A mouse button while the wheel is open is the wheel's: a left click picks when it waits after a tap, another button closes it.
@@ -68,14 +77,16 @@ public partial class GameScene
             if (button.ButtonIndex != MouseButton.Left)
                 _emoteWheel.Close();
             else if (_emoteWheel.Click() is RadialEntry entry)
-                SendEmote(entry);
+                PickFromWheel(entry);
         }
         return true;
     }
 
-    private void SendEmote(in RadialEntry entry)
+    private void PickFromWheel(in RadialEntry entry)
     {
-        if (entry.Kind == RadialKind.EmotePanel)
+        if (entry.Kind == RadialKind.ChatChannel)
+            _chatWindow.FocusChannel(_wheelChannels[entry.Element]);
+        else if (entry.Kind == RadialKind.EmotePanel)
             _session.Keybinding(KeybindingCode.VerbEmotePanel);
         else if (EmoteWheel.KeyOf(entry) is string key)
             _session.Emote(key);

@@ -5,7 +5,8 @@ namespace Anomaly.Client.Shared;
 /// <summary>
 /// The emote wheel on its key (Y): held and released over a segment it sends that emote (tg's emote keybinding, protocol version 39);
 /// tapped it stays open until a click picks a segment or Esc closes it. Eight of tg's emotes and "More...", which opens tg's emote
-/// panel. The aiming and timing are the radial's (<see cref="RadialModel"/>).
+/// panel. The aiming and timing are the radial's (<see cref="RadialModel"/>). The chat channel wheel's key (Shift+T) opens it the same way with the
+/// chat's channels as its segments (<see cref="Channels"/>).
 /// </summary>
 public sealed class EmoteWheel
 {
@@ -37,18 +38,34 @@ public sealed class EmoteWheel
     /// <summary>The emote key of an emote segment, null for any other.</summary>
     public static string KeyOf(in RadialEntry entry) => entry.Kind == RadialKind.Emote ? entry.Label.ToLowerInvariant() : null;
 
-    /// <summary>The key went down (ignored while the wheel waits after a tap).</summary>
-    public void Press(double now)
+    /// <summary>The segments of the chat channel wheel: each of <paramref name="choices"/> that can be picked now.</summary>
+    public static List<RadialEntry> Channels(IReadOnlyList<ChannelChoice> choices)
     {
-        if (!Sticky)
-            Model.Press(now);
+        var entries = new List<RadialEntry>(choices.Count);
+        for (int i = 0; i < choices.Count; i++)
+        {
+            if (choices[i].Enabled)
+                entries.Add(new RadialEntry(RadialKind.ChatChannel, choices[i].Label, Element: i));
+        }
+        return entries;
+    }
+
+    private List<RadialEntry> _entries;
+
+    /// <summary>The key went down (ignored while the wheel waits after a tap): the wheel shows <paramref name="entries"/>, or the emotes.</summary>
+    public void Press(double now, List<RadialEntry> entries = null)
+    {
+        if (Sticky)
+            return;
+        _entries = entries ?? Entries();
+        Model.Press(now);
     }
 
     /// <summary>Every frame: the wheel opens once the key is held long enough.</summary>
     public void Update(double now)
     {
         if (Model.Update(now))
-            Model.SetEntries(Entries());
+            Model.SetEntries(_entries);
     }
 
     /// <summary>The key went up: the segment aimed at (null over the centre); a tap opens the wheel until a click or Esc.</summary>
@@ -59,7 +76,7 @@ public sealed class EmoteWheel
         switch (Model.Release(now, out RadialEntry choice))
         {
             case RadialOutcome.Tap:
-                Model.OpenSticky(Entries());
+                Model.OpenSticky(_entries);
                 Sticky = true;
                 return null;
             case RadialOutcome.Choice:

@@ -1,4 +1,5 @@
 using Anomaly.Client.Shared;
+using Anomaly.Protocol;
 
 namespace Anomaly.Server.Tests.Client.Play;
 
@@ -52,5 +53,28 @@ public class EmoteWheelTests
         wheel.Close();
         Assert.False(wheel.IsOpen || wheel.Sticky);
         Assert.Null(wheel.Click());
+    }
+
+    [Fact]
+    public void TheChannelWheelOffersEachChannelThatCanBePicked()
+    {
+        var input = new ChatInputModel(_ => { });
+        input.SetRadioPrefixes(new[] { ":s " });
+        IReadOnlyList<ChannelChoice> choices = input.Choices();
+        var wheel = new EmoteWheel();
+        wheel.Press(0, EmoteWheel.Channels(choices));
+        wheel.Update(1);
+        Assert.Equal(choices.Select(c => c.Label), wheel.Model.Entries.Select(e => e.Label));
+        Assert.True(wheel.Model.AimAtLabel("Sec"));
+        RadialEntry pick = wheel.Release(1.1).Value;
+        Assert.Equal(RadialKind.ChatChannel, pick.Kind);
+        input.Choose(choices[pick.Element]);
+        Assert.Equal("Sec", input.Destination);
+
+        input.Lobby = true;
+        Assert.Equal(new[] { SayChannels.Ooc, SayChannels.Pray }, EmoteWheel.Channels(input.Choices()).Select(e => e.Label));
+        wheel.Press(2); // the emotes again
+        wheel.Update(3);
+        Assert.Equal(EmoteWheel.MoreLabel, wheel.Model.Entries[^1].Label);
     }
 }
