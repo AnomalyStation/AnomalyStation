@@ -36,6 +36,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Changed
 
+- Camera screens look like old monitors: the camera sweeps, turns by on-screen buttons, can be locked, and has night vision for the dark.
 - The security holobarrier is drawn a little smaller, and a folded stepladder sits better in the hand.
 - Many more lamps cast shadows and light is drawn farther: 24 lamps to 24 tiles on medium, 64 to 32 on high, 96 to 48 on extreme.
 - Lamps hanging high on the walls of tall rooms are out of reach from the floor: climb a stepladder to change them.
@@ -50,6 +51,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Fixed
 
 - A pet carrier's right-click menu has Release pet, and dragging an open carrier from your hand onto the floor lets the pet out instead of dropping it.
+- Security cameras show every level of a tall room, with real lamps and shadows, and see farther than 7 tiles instead of ending in grey.
 - Nar'Sie is drawn, centred on her tile as in tg.
 - Holding a tool that builds ceilings, you can click a lamp hanging in the upper half of a tall room again.
 - A lamp behind a shut door or opaque plastic flaps no longer shines through them as you come near.

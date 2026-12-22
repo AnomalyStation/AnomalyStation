@@ -24,6 +24,22 @@ public static class Quality
     /// <summary>The ambient occlusion pass under the camera, whose level is the preset's <see cref="RenderPreset.Ssao"/>; null leaves it alone. Set once by the game scene.</summary>
     public static AmbientOcclusionPass AmbientOcclusion { get; set; }
 
+    /// <summary>Cuts the viewport's positional shadow atlas as <paramref name="atlas"/> says.</summary>
+    public static void SetShadowAtlas(Viewport viewport, ShadowAtlasPlan atlas)
+    {
+        viewport.PositionalShadowAtlasSize = atlas.Size;
+        for (int quadrant = 0; quadrant < 4; quadrant++)
+        {
+            viewport.SetPositionalShadowAtlasQuadrantSubdiv(quadrant, atlas.Quadrants[quadrant] switch
+            {
+                4 => Viewport.PositionalShadowAtlasQuadrantSubdiv.Subdiv4,
+                16 => Viewport.PositionalShadowAtlasQuadrantSubdiv.Subdiv16,
+                64 => Viewport.PositionalShadowAtlasQuadrantSubdiv.Subdiv64,
+                _ => Viewport.PositionalShadowAtlasQuadrantSubdiv.Subdiv256,
+            });
+        }
+    }
+
     /// <summary>Applies <paramref name="preset"/> to the viewport, the camera and the light layer (any of which may be null).</summary>
     public static void Apply(RenderPreset preset, Viewport viewport, Camera3D camera, LightLayer light)
     {
@@ -39,18 +55,7 @@ public static class Quality
             viewport.Scaling3DMode = preset.Fsr2 ? Viewport.Scaling3DModeEnum.Fsr2
                 : preset.Fsr ? Viewport.Scaling3DModeEnum.Fsr : Viewport.Scaling3DModeEnum.Bilinear;
             viewport.Scaling3DScale = preset.RenderScale;
-            ShadowAtlasPlan atlas = ShadowAtlasPlan.For(preset.ShadowedLights, preset.ShadowAtlas);
-            viewport.PositionalShadowAtlasSize = atlas.Size;
-            for (int quadrant = 0; quadrant < 4; quadrant++)
-            {
-                viewport.SetPositionalShadowAtlasQuadrantSubdiv(quadrant, atlas.Quadrants[quadrant] switch
-                {
-                    4 => Viewport.PositionalShadowAtlasQuadrantSubdiv.Subdiv4,
-                    16 => Viewport.PositionalShadowAtlasQuadrantSubdiv.Subdiv16,
-                    64 => Viewport.PositionalShadowAtlasQuadrantSubdiv.Subdiv64,
-                    _ => Viewport.PositionalShadowAtlasQuadrantSubdiv.Subdiv256,
-                });
-            }
+            SetShadowAtlas(viewport, ShadowAtlasPlan.For(preset.ShadowedLights, preset.ShadowAtlas));
             viewport.UseOcclusionCulling = Occlusion;
         }
         var filter = (RenderingServer.ShadowQuality)Math.Clamp(preset.ShadowFilter, 0, 5);

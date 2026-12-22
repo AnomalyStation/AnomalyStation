@@ -807,6 +807,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     }
 
     private int _feedTileVersion;
+    private readonly Dictionary<(int, int, int), int> _feedChunkVersions = new();
 
     private void AddTiles(Node3D root, List<(TileCell Tile, int Page, int Layer, int Side, Color Faces)> tiles, ArrayMesh mesh, Aabb bounds, (int, int, int)? key)
     {
@@ -815,6 +816,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         {
             _turfSlots.Remove(key.Value);
             _feedTileVersion++;
+            _feedChunkVersions[key.Value] = _feedChunkVersions.GetValueOrDefault(key.Value) + 1;
         }
         List<TurfSlot> slots = null;
         var used = new HashSet<string>();

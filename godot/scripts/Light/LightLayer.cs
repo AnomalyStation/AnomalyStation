@@ -1392,15 +1392,20 @@ public partial class LightLayer : Node3D
     {
         double now = Time.GetTicksMsec() / 1000.0;
         foreach (Lamp lamp in _lamps.Values)
-        {
-            if (lamp.Flicker == null && lamp.FadeTicks == 0 && lamp.PulseStart < 0)
-                continue;
-            double brightness = (lamp.Flicker?.At(now) ?? 1) * (lamp.FadeTicks != 0 ? LightFade.At(now - lamp.FadeStart, lamp.FadeTicks / 10.0) : 1)
-                * (lamp.PulseStart >= 0 ? LightPulse.Brightness(now - lamp.PulseStart) : 1);
-            lamp.Light.LightEnergy = lamp.Fade * lamp.Energy * (float)brightness;
-            if (lamp.PulseStart >= 0)
-                lamp.Light.OmniRange = lamp.PulseRange * (float)LightPulse.Scale(now - lamp.PulseStart);
-        }
+            Flicker(lamp, now);
+    }
+
+    // False for a lamp that burns evenly: its energy is left alone.
+    private static bool Flicker(Lamp lamp, double now)
+    {
+        if (lamp.Flicker == null && lamp.FadeTicks == 0 && lamp.PulseStart < 0)
+            return false;
+        double brightness = (lamp.Flicker?.At(now) ?? 1) * (lamp.FadeTicks != 0 ? LightFade.At(now - lamp.FadeStart, lamp.FadeTicks / 10.0) : 1)
+            * (lamp.PulseStart >= 0 ? LightPulse.Brightness(now - lamp.PulseStart) : 1);
+        lamp.Light.LightEnergy = lamp.Fade * lamp.Energy * (float)brightness;
+        if (lamp.PulseStart >= 0)
+            lamp.Light.OmniRange = lamp.PulseRange * (float)LightPulse.Scale(now - lamp.PulseStart);
+        return true;
     }
 
     // DV1704: a flickering lamp's light follows its fading glow (the same level); once the glow is lit again the light is its own again.

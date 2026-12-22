@@ -182,7 +182,7 @@ public partial class GameScene
         _departmentMenu.IdPressed += ToggleChatDepartment;
         ui.AddChild(_departmentMenu);
         _tguiWindows.PositionsChanged += SaveOptions;
-        _tguiHost = new Hud.Tgui.TguiHost { CreateFeed = viewport => new CameraFeed(viewport, _map, _entities) };
+        _tguiHost = new Hud.Tgui.TguiHost { CreateFeed = viewport => new CameraFeed(viewport, _map, _entities, _light) };
         _tguiHost.LobbySettings = () => _optionsPanel.Visible = true; // D282
         var tguiLayer = new CanvasLayer { Name = "Tgui", Layer = 5 }; // over the HUD, the crosshair and the screentips
         AddChild(tguiLayer); // not an interface layer: a console or computer used in the world opens its window with the interface hidden

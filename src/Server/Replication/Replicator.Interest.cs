@@ -387,6 +387,9 @@ public sealed partial class Replicator
                     for (int k = 1; k <= shown.Count; k++)
                         if (shown[(float)k] is turf t && owner.InMap((int)t.x, (int)t.y, (int)t.z))
                             _viewTiles.Add(owner.CellIndex((int)t.x, (int)t.y, (int)t.z));
+                    if (view.FeedTurfs != null)
+                        foreach (turf t in view.FeedTurfs)
+                            _viewTiles.Add(owner.CellIndex((int)t.x, (int)t.y, (int)t.z));
                 }
             }
             if (!_viewTiles.SetEquals(_viewTilesWas))

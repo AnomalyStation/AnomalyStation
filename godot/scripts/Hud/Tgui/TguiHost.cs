@@ -565,12 +565,14 @@ public partial class TguiHost : Control
         if (!frame.MapViews.TryGetValue(key, out Control view))
         {
             view = node.MapPicture ? new TguiMapPicture(() => _replica, _textures) { MapRef = key } : new TguiMapView(() => _replica, _textures);
+            if (node.FeedCells != null)
+                view = CameraScreen.Framed(view);
             frame.MapViews[key] = view;
         }
         used.Add(key);
-        if (view is TguiMapView map)
+        if ((view is AspectRatioContainer ? view.GetChild(0) : view) is TguiMapView map)
         {
-            (map.From, map.MapRef) = (node.MapFrom, key);
+            (map.From, map.MapRef, map.Title) = (node.MapFrom, key, node.Text);
             if (node.FeedCells != null)
                 map.SetFeed(node.FeedCells, CreateFeed);
         }

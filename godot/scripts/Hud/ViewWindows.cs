@@ -27,6 +27,7 @@ public partial class AreaView : SubViewportContainer
     internal MulticamAim? Aim { get; set; }
     internal CameraFeed Feed { get; private set; }
     internal void BindFeed(Func<SubViewport, CameraFeed> create) => Feed = create?.Invoke(_viewport);
+    private CameraScreen _screen; // an AI's camera window's monitor; null for a map seen from above
 
     /// <summary>A left press on the view.</summary>
     public event Action Clicked;
@@ -55,9 +56,21 @@ public partial class AreaView : SubViewportContainer
 
     public override void _Process(double delta)
     {
-        var origin = Aim?.Origin(Area.GetValueOrDefault());
-        if (Area is not ViewArea area || Feed?.ShowArea(area, origin?.Hidden ?? 0, !Aim.HasValue) != true)
+        if (Area is ViewArea seen && Aim is MulticamAim aim && Feed != null)
         {
+            _screen ??= new CameraScreen(this, _viewport, _camera, _blank);
+            var eye = aim.Origin(seen);
+            ReplicaWorld world = Feed.Replica;
+            string name = eye.Hidden != 0 && world?.TryGet(eye.Hidden, out ReplicaEntity mount) == true ? mount.State.Name : null;
+            _blank.Visible = !_screen.Show(eye.Hidden, name ?? "AI EYE", (eye.X, eye.Y, eye.Z, aim.Yaw, aim.Pitch), Feed,
+                () => Feed.ShowArea(seen, eye.Hidden, false), world?.Tick ?? 0, delta);
+            if (_blank.Visible)
+                _screen.Hide();
+            return;
+        }
+        if (Area is not ViewArea area || Feed?.ShowArea(area, 0, true) != true)
+        {
+            _screen?.Hide();
             _blank.Visible = true;
             _viewport.RenderTargetUpdateMode = SubViewport.UpdateMode.Disabled;
             Render.MapViewSight.Close(this);
@@ -65,15 +78,6 @@ public partial class AreaView : SubViewportContainer
         }
         _blank.Visible = false;
         _viewport.RenderTargetUpdateMode = SubViewport.UpdateMode.Always;
-        if (Aim is MulticamAim aim && origin is { } eye)
-        {
-            _camera.Projection = Camera3D.ProjectionType.Perspective;
-            _camera.Fov = 70f;
-            _camera.Far = 60f;
-            _camera.Position = new Vector3(eye.X, eye.Y, eye.Z);
-            _camera.Rotation = new Vector3(aim.Pitch, aim.Yaw, 0f);
-            return;
-        }
         _camera.Projection = Camera3D.ProjectionType.Orthogonal;
         float x = (TileSpace.WorldX(area.X1) + TileSpace.WorldX(area.X2)) / 2f;
         float z = (TileSpace.WorldZ(area.Y1) + TileSpace.WorldZ(area.Y2)) / 2f;
@@ -156,7 +160,7 @@ public partial class ViewWindows : Node
             string key = "pip:" + area.ScreenId;
             wanted.Add(key);
             long pipId = area.ScreenId;
-            var (window, view, buttons) = Ensure(key, "Camera", new Vector2(240, 240), null, () => ClickScreen(pipId));
+            var (window, view, buttons) = Ensure(key, "Camera", new Vector2(320, 290), null, () => ClickScreen(pipId));
             view.Area = area;
             visible = true;
             view.Aim = Views.Resolve(pipId, area, CurrentAim);
@@ -179,8 +183,9 @@ public partial class ViewWindows : Node
         window.AddThemeStyleboxOverride("panel", TguiRender.Flat(TguiTheme.WindowBg, 1));
         var column = new VBoxContainer();
         window.AddChild(column);
+        bool pip = key.StartsWith("pip:", StringComparison.Ordinal);
         // the multicamera windows share one place in the options (they are made and removed often); a popup keeps its own
-        var chrome = new WindowChrome(window, key.StartsWith("pip:", StringComparison.Ordinal) ? "multicam" : key, _options, _saved) { MinSize = new Vector2(120, 120) };
+        var chrome = new WindowChrome(window, pip ? "multicam" : key, _options, _saved) { MinSize = new Vector2(120, 120) };
         column.AddChild(chrome.TitleBar(string.IsNullOrEmpty(title) ? "View" : title, close ?? (() => { })));
         var buttons = new HBoxContainer();
         column.AddChild(buttons);
@@ -188,7 +193,8 @@ public partial class ViewWindows : Node
         view.BindFeed(CreateFeed);
         if (clicked != null)
             view.Clicked += clicked;
-        column.AddChild(view);
+        bool camera = pip || MulticamViews.PopupId(key[(key.IndexOf(':') + 1)..]) > 0;
+        column.AddChild(camera ? CameraScreen.Framed(view) : view);
         column.AddChild(chrome.Grip());
         _layer.AddChild(window);
         chrome.Place(new Vector2(320 + _windows.Count * 24, 120 + _windows.Count * 24), size + new Vector2(0, (float)TguiWindows.TitleBarHeight + 8));

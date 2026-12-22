@@ -25,17 +25,21 @@ public partial class TguiMapView : SubViewportContainer
     /// <summary>The REF of the atom the view is drawn from (<c>"[0x1f]"</c>), null for none.</summary>
     public string From { get; set; }
 
+    /// <summary>The camera's name, written on its picture.</summary>
+    public string Title { get; set; }
+
     private CameraFeed _feed;
+    private CameraScreen _screen; // a security camera's monitor; null for any other map
     private string _encoded;
 
     internal void SetFeed(string cells, Func<SubViewport, CameraFeed> create)
     {
-        _feed ??= create?.Invoke(_viewport);
-        if (_encoded != cells)
+        if (_feed == null && create != null)
         {
-            _encoded = cells;
-            _static.Visible = true;
+            _feed = create(_viewport);
+            _screen = new CameraScreen(this, _viewport, _camera, _static);
         }
+        _encoded = cells;
     }
 
     /// <summary>The map's id (tg's <c>assigned_map</c>): the server's turf rectangle of the map and its screen objects are found by it.</summary>
@@ -77,8 +81,12 @@ public partial class TguiMapView : SubViewportContainer
         ReplicaWorld replica = IsVisibleInTree() ? _replica() : null; // a hidden window's view draws nothing and holds no eye
         _overlay.MapRef = MapRef;
         long id = CameraViewPose.IdOfRef(From);
-        if (replica != null && id != 0 && replica.TryGet(id, out ReplicaEntity seen)
-            && (_encoded == null || _feed?.ShowCamera(replica, seen.State, _encoded) == true))
+        if (_screen != null)
+        {
+            ShowCamera(replica, id, delta);
+            return;
+        }
+        if (replica != null && id != 0 && replica.TryGet(id, out ReplicaEntity seen))
         {
             ShowLive();
             (float x, float y, float z, float yaw, float pitch) = CameraViewPose.Of(seen.State.X, seen.State.Y, seen.State.Z, seen.State.Dir);
@@ -113,6 +121,25 @@ public partial class TguiMapView : SubViewportContainer
         _overlay.OverWorld = false;
         _static.Visible = true;
         _viewport.RenderTargetUpdateMode = SubViewport.UpdateMode.Disabled;
+        MapViewSight.Close(this);
+        Report(replica == null ? null : "static");
+    }
+
+    private void ShowCamera(ReplicaWorld replica, long id, double delta)
+    {
+        if (replica != null && id != 0 && replica.TryGet(id, out ReplicaEntity seen)
+            && _screen.Show(id, Title, CameraViewPose.OnScreen(seen.State.X, seen.State.Y, seen.State.Z, seen.State.Dir, _feed.OpenBelow), _feed,
+                () => _feed.ShowCamera(replica, seen.State, _encoded), replica.Tick, delta))
+        {
+            _overlay.OverWorld = true;
+            _static.Visible = false;
+            MapViewSight.Look(this, new MapViewSight.Eye(seen.State.X, seen.State.Y, seen.State.Z, CameraViewPose.DrawnReach));
+            Report($"from {From} at {seen.State.X},{seen.State.Y},{seen.State.Z}");
+            return;
+        }
+        _screen.Hide();
+        _overlay.OverWorld = false;
+        _static.Visible = true;
         MapViewSight.Close(this);
         Report(replica == null ? null : "static");
     }

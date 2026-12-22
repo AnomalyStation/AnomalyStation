@@ -73,7 +73,8 @@ public partial class atom_movable_screen_movable_pic_in_pic_ai : atom_movable_sc
     public override void set_view_size(float width = 0, float height = 0, float? do_refresh = null)
     {
         do_refresh ??= TRUE;
-        aiEye.static_visibility_range = round(max(width, height) / 2) + 1;
+        // DEVIATION(DV1736): the window's view in perspective needs the static as far as it sees
+        aiEye.static_visibility_range = max(round(max(width, height) / 2) + 1, CameraSight.ScreenRange);
         if (ai != null)
             ai.camera_visibility(aiEye);
         base.set_view_size(width, height, do_refresh);

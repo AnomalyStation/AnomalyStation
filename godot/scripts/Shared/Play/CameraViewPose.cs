@@ -27,24 +27,47 @@ public sealed class FeedTurfDemand
 /// </summary>
 public static class CameraViewPose
 {
-    // DV1109: parse only the screen's turfs on the camera's current level. A stale position, a malformed
+    // DV1109: parse only the screen's turfs, on the camera's level and those linked to it. A stale position, a malformed
     // or missing list, and a camera that has just moved off the old list must all show static.
     public static HashSet<(int X, int Y, int Z)> FeedCells(string encoded, int x, int y, int z, MapGrid map)
     {
-        var cells = new HashSet<(int, int, int)>();
-        if (map == null || string.IsNullOrEmpty(encoded) || !encoded.EndsWith(';'))
-            return cells;
-        foreach (string tile in encoded.Split(';', StringSplitOptions.RemoveEmptyEntries))
-        {
-            string[] coords = tile.Split(',');
-            if (coords.Length != 3 || !int.TryParse(coords[0], out int tx) || !int.TryParse(coords[1], out int ty)
-                || !int.TryParse(coords[2], out int tz) || tx < 1 || ty < 1 || tz < 1 || tx > map.Width || ty > map.Height || tz > map.Levels)
-                return new();
-            if (tz == z)
-                cells.Add((tx, ty, tz));
-        }
+        if (map == null)
+            return new();
+        var cells = Anomaly.Core.Motion.FeedCells.Decode(encoded, map.Width, map.Height, map.Levels);
         if (!cells.Contains((x, y, z)))
-            cells.Clear();
+            return new();
+        var (low, high) = StackOf(z, map);
+        cells.RemoveWhere(cell => cell.Z < low || cell.Z > high);
+        return cells;
+    }
+
+    /// <summary>The lowest and the highest level joined to level <paramref name="z"/>.</summary>
+    public static (int Low, int High) StackOf(int z, MapGrid map)
+    {
+        int low = z, high = z;
+        while (map.LinkedBelowLevels.Contains(low))
+            low--;
+        while (map.LinkedBelowLevels.Contains(high + 1))
+            high++;
+        return (low, high);
+    }
+
+    /// <summary>How far, in tiles, an AI's camera window sees, and how far any camera's picture goes on past what it sees, into the dark.</summary>
+    public const int EyeReach = 15, DrawnReach = 24;
+
+    /// <summary>DEVIATION(DV1736): the tiles an AI's camera window looks into about <paramref name="eye"/>: those the camera net covers, on every joined level.</summary>
+    public static HashSet<(int X, int Y, int Z)> EyeCells((int X, int Y, int Z) eye, MapGrid map,
+        IReadOnlyDictionary<(int X, int Y, int Z), ulong> chunks, Func<int, int, int, bool> obscured)
+    {
+        var cells = new HashSet<(int, int, int)>();
+        if (map == null || eye.Z < 1 || eye.Z > map.Levels)
+            return cells;
+        var (low, high) = StackOf(eye.Z, map);
+        for (int z = low; z <= high; z++)
+            for (int y = Math.Max(1, eye.Y - EyeReach); y <= Math.Min(map.Height, eye.Y + EyeReach); y++)
+                for (int x = Math.Max(1, eye.X - EyeReach); x <= Math.Min(map.Width, eye.X + EyeReach); x++)
+                    if (chunks.ContainsKey((ReplicaWorld.ChunkCoord(x), ReplicaWorld.ChunkCoord(y), z)) && !obscured(x, y, z))
+                        cells.Add((x, y, z));
         return cells;
     }
 
@@ -80,6 +103,20 @@ public static class CameraViewPose
 
     /// <summary>How far the view tilts down, in radians (about 20 degrees).</summary>
     public const float Pitch = -0.35f;
+
+    /// <summary>The tilt of a camera over an opening to the floor below, in radians (30 degrees).</summary>
+    public const float PitchOverOpening = -MathF.PI / 6f;
+
+    /// <summary>
+    /// <see cref="Of"/> for a camera's monitor (DV1737): one whose own tile, or the tile before it (a gallery's edge), is open to the level
+    /// below hangs over a tall room and looks further down.
+    /// </summary>
+    public static (float X, float Y, float Z, float Yaw, float Pitch) OnScreen(int x, int y, int z, byte dir, Func<int, int, int, bool> openBelow)
+    {
+        var pose = Of(x, y, z, dir);
+        int dx = ((dir & 8) != 0 ? 1 : 0) - ((dir & 4) != 0 ? 1 : 0), dy = ((dir & 2) != 0 ? 1 : 0) - ((dir & 1) != 0 ? 1 : 0);
+        return openBelow(x, y, z) || openBelow(x + dx, y + dy, z) ? pose with { Pitch = PitchOverOpening } : pose;
+    }
 
     /// <summary>The Godot position, yaw and pitch of the view of a camera on BYOND tile (<paramref name="x"/>, <paramref name="y"/>, <paramref name="z"/>) facing <paramref name="dir"/>.</summary>
     public static (float X, float Y, float Z, float Yaw, float Pitch) Of(int x, int y, int z, byte dir)

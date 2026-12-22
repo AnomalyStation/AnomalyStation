@@ -36,6 +36,8 @@ public class CameraFeedTests
 
     private readonly MapGrid _map = new() { Width = 255, Height = 255, Levels = 5 };
 
+    private static string Pack(params (int, int, int)[] cells) => Anomaly.Core.Motion.FeedCells.Encode(cells);
+
     [Fact]
     public void HiddenPlacementsKeepIndependentAimAcrossPopOutAndClose()
     {
@@ -101,7 +103,7 @@ public class CameraFeedTests
     [InlineData(5)]
     public void OnlyScreenTurfsOnTheSelectedLevelSurvive(int z)
     {
-        var cells = CameraViewPose.FeedCells($"80,40,{z};82,40,{z};80,40,3;", 80, 40, z, _map);
+        var cells = CameraViewPose.FeedCells(Pack((80, 40, z), (82, 40, z), (80, 40, 3)), 80, 40, z, _map);
         Assert.Equal(2, cells.Count);
         Assert.Contains((80, 40, z), cells);
         Assert.Contains((82, 40, z), cells);
@@ -115,13 +117,50 @@ public class CameraFeedTests
     [Theory]
     [InlineData(null)]
     [InlineData("")]
-    [InlineData("2,3,1;bad;")]
-    [InlineData("2,3,1;256,3,1;")]
-    [InlineData("2,3,1")]
-    [InlineData("2,3,2;")]
-    [InlineData("42,43,1;")]
+    [InlineData("1,2,3,1,1:AQ==;bad;")]
+    [InlineData("1,2,3,1,1:AQ==;1,256,3,1,1:AQ==;")]
+    [InlineData("1,2,3,1,1:AQ==;6,2,3,1,1:AQ==;")]
+    [InlineData("1,2,3,9,9:AQ==;")]
+    [InlineData("1,2,3,1,1:AQ==")]
+    [InlineData("1,2,3,2147483647,2147483647:AQ==;")]
+    [InlineData("2,2,3,1,1:AQ==;")]
+    [InlineData("1,42,43,1,1:AQ==;")]
     public void MissingMalformedOrStaleSignalIsStatic(string cells)
         => Assert.Empty(CameraViewPose.FeedCells(cells, 2, 3, 1, _map));
+
+    [Fact]
+    public void JoinedLevelsSurviveAndTheWidestSightFitsAWindowsString()
+    {
+        _map.LinkedBelowLevels.Add(3);
+        _map.LinkedBelowLevels.Add(4);
+        var seen = new HashSet<(int X, int Y, int Z)>();
+        for (int z = 1; z <= 5; z++)
+            for (int y = 85; y <= 115; y++)
+                for (int x = 85; x <= 115; x++)
+                    if ((x + y * z) % 3 != 0 || (x, y) == (100, 100))
+                        seen.Add((x, y, z));
+        string packed = Pack(seen.ToArray());
+        Assert.True(packed.Length < Limits.MaxUiStringBytes, packed.Length.ToString());
+        var cells = CameraViewPose.FeedCells(packed, 100, 100, 3, _map);
+        Assert.True(cells.SetEquals(seen.Where(c => c.Z is >= 2 and <= 4)));
+        Assert.Equal((1, 1), CameraViewPose.StackOf(1, _map));
+    }
+
+    [Fact]
+    public void AnAiEyeSeesOnlyCoveredTilesOnEveryJoinedLevel()
+    {
+        _map.LinkedBelowLevels.Add(2);
+        var chunks = new Dictionary<(int, int, int), ulong>();
+        foreach (int y in new[] { 1, 8, 16, 24, 32 })
+            foreach (int x in new[] { 1, 8, 16, 24, 32 })
+                (chunks[(x, y, 1)], chunks[(x, y, 2)], chunks[(x, y, 3)]) = (0, 0, 0);
+        var cells = CameraViewPose.EyeCells((20, 20, 1), _map, chunks, (x, _, _) => x == 21);
+        Assert.Contains((20 - CameraViewPose.EyeReach, 20, 1), cells);
+        Assert.Contains((20, 20, 2), cells);
+        Assert.DoesNotContain((21, 20, 1), cells);
+        Assert.DoesNotContain((20, 20, 3), cells);
+        Assert.Empty(CameraViewPose.EyeCells((20, 20, 1), _map, new Dictionary<(int, int, int), ulong>(), (_, _, _) => false));
+    }
 
     [Fact]
     public void ChangingOrClosingASelectionNeverRetainsTheOldTurfs()
@@ -134,13 +173,13 @@ public class CameraFeedTests
         }
         UiValue Signal(string id, string cells, bool live) => UiValue.ObjectOf(("ref", UiValue.Of(id)),
             ("status", UiValue.Of(live)), ("feedCells", UiValue.Of(cells)));
-        UiNode first = Render(Signal("[0xa]", "12,4,1;", true));
-        UiNode next = Render(Signal("[0xb]", "50,7,5;", true));
+        UiNode first = Render(Signal("[0xa]", Pack((12, 4, 1)), true));
+        UiNode next = Render(Signal("[0xb]", Pack((50, 7, 5)), true));
         Assert.Equal(first.MapRef, next.MapRef);
         Assert.Equal("[0xb]", next.MapFrom);
-        Assert.Equal("50,7,5;", next.FeedCells);
+        Assert.Equal(Pack((50, 7, 5)), next.FeedCells);
         Assert.Empty(CameraViewPose.FeedCells(first.FeedCells, 50, 7, 5, _map));
-        foreach (UiNode closed in new[] { Render(UiValue.Null), Render(Signal("[0xb]", "50,7,5;", false)) })
+        foreach (UiNode closed in new[] { Render(UiValue.Null), Render(Signal("[0xb]", Pack((50, 7, 5)), false)) })
         {
             Assert.Null(closed.MapFrom);
             Assert.Empty(closed.FeedCells);
@@ -150,7 +189,7 @@ public class CameraFeedTests
     [Fact]
     public void ThePlayersOtherInterestAndMovingPicturesCannotFillAFeedHole()
     {
-        var cells = CameraViewPose.FeedCells("20,30,3;22,30,3;", 20, 30, 3, _map);
+        var cells = CameraViewPose.FeedCells(Pack((20, 30, 3), (22, 30, 3)), 20, 30, 3, _map);
         var state = new EntityState(12, 1, 20, 30, 3, 1, "", 0, 0);
         var pose = new EntityPose(20.4f, 30, 3, 1);
         Assert.True(CameraViewPose.ContainsActor(cells, pose, state));

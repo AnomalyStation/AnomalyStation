@@ -88,6 +88,8 @@ public partial class datum_computer_file_program_secureye : datum_computer_file_
             camera["name"] = active_camera.c_tag;
             camera["ref"] = REF(active_camera);
             camera["status"] = active_camera.camera_enabled;
+            // DEVIATION(DV1736): as the security console: looked up again while it is watched.
+            update_active_camera_screen();
             // DEVIATION(DV1109): the same CameraConsole map control and turf list as the security console.
             camera["feedCells"] = cam_screen?.FeedCells() ?? "";
             data["activeCamera"] = camera;
@@ -218,14 +220,12 @@ public partial class datum_computer_file_program_secureye : datum_computer_file_
         // DEVIATION(DV1109): only reuse a populated screen for the same camera, turf and optics.
         bool xray = Dm.truthy(active_camera.isXRay(ignore_malf_upgrades: TRUE));
         var source = (active_camera.dm_id, active_camera.view_range, xray);
-        if (last_camera_turf == new_cam_turf && cam_screen.FeedSource == source && cam_screen.vis_contents.Count > 0)
+        if (last_camera_turf == new_cam_turf && cam_screen.FeedSource == source && cam_screen.vis_contents.Count > 0
+            && Dm.world.time - cam_screen.FeedTime < atom_movable_screen_map_view_camera.FeedRefresh)
             return;
 
-        DmList visible_turfs = Dm.list();
-        DmList visible_things = xray ? range(active_camera.view_range, new_cam_turf) : view(active_camera.view_range, new_cam_turf);
-
-        foreach (turf visible_turf in Dm.each<turf>(visible_things))
-            visible_turfs.Add(visible_turf);
+        // DEVIATION(DV1736): the screen's own sight, farther than view(view_range) and through open space
+        DmList visible_turfs = CameraSight.Turfs(active_camera, new_cam_turf, xray);
 
         //Get coordinates for a rectangle area that contains the turfs we see so we can then clear away the static in the resulting rectangle area
         DmList bbox = get_bbox_of_atoms(visible_turfs);
@@ -235,6 +235,7 @@ public partial class datum_computer_file_program_secureye : datum_computer_file_
         cam_screen.show_camera(visible_turfs, size_x, size_y);
         last_camera_turf = new_cam_turf;
         cam_screen.FeedSource = source;
+        cam_screen.FeedTime = Dm.world.time;
         cam_screen.set_display(active_camera);
     }
 }

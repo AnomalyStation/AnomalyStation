@@ -49,8 +49,8 @@ public static class CameraConsole
         return queried.OrderBy(c => c.Str("name"), StringComparer.Ordinal).ToList();
     }
 
-    // tg: CameraConsole.tsx:86
-    public static UiNode Render(TguiContext c) => c.Window(850, 708, null, Content(c));
+    // tg: CameraConsole.tsx:86  DEVIATION(DV1737): 900 by 580 for tg's 850 by 708, about the 4 by 3 picture beside a list of a set width
+    public static UiNode Render(TguiContext c) => c.Window(900, 580, null, Content(c));
 
     /// <summary>tg's <c>CameraContent</c>: the camera list and the map view, shared with NtosSecurEye.</summary>
     // tg: CameraConsole.tsx:94
@@ -58,8 +58,8 @@ public static class CameraConsole
     {
         string searchText = c.UseState("searchText", "");
         return new UiNode(UiKind.Stack) { Fill = true }.With(
-            new UiNode(UiKind.StackItem) { Key = "selector", Grow = 1 }.With(CameraSelector(c, searchText)),
-            new UiNode(UiKind.StackItem) { Key = "controls", Grow = 3 }.With(CameraControls(c, searchText)));
+            new UiNode(UiKind.StackItem) { Key = "selector", Width = "220px" }.With(CameraSelector(c, searchText)),
+            new UiNode(UiKind.StackItem) { Key = "controls", Grow = 1 }.With(CameraControls(c, searchText)));
     }
 
     // tg: CameraConsole.tsx:115
@@ -85,6 +85,7 @@ public static class CameraConsole
                     Text = camera.Str("name"),
                     Tooltip = camera.Str("name"),
                     Fluid = true,
+                    Width = "200px", // a longer name is cut, its tooltip has it whole
                     Color = "transparent",
                     Selected = active == camera.Str("ref"),
                     OnClick = () => c.Act("switch_camera", ("camera", camera.Str("ref"))),
@@ -128,6 +129,7 @@ public static class CameraConsole
                 Key = "map:" + mapRef,
                 MapRef = mapRef,
                 MapFrom = live ? activeCamera.Str("ref") : null,
+                Text = live ? activeCamera.Str("name") : null,
                 FeedCells = live ? activeCamera.Str("feedCells") : "",
                 Width = "100%",
                 Height = "100%",

@@ -210,11 +210,14 @@ public partial class atom_movable_screen_movable_pic_in_pic : atom_movable_scree
             return;
         viewing_turfs = get_visible_turfs();
         Dm.append(ref shown, viewing_turfs);
+        // DEVIATION(DV1736): the window is a view in perspective, which looks past tg's small rectangle
+        FeedTurfs = CameraSight.Around(get_turf(center));
         if (popup_screen != null)
         {
             DmList popup_shown = popup_screen.vis_contents; // a list: changed in place
             popup_shown.Cut();
             Dm.append(ref popup_shown, viewing_turfs);
+            popup_screen.FeedTurfs = FeedTurfs;
         }
     }
 

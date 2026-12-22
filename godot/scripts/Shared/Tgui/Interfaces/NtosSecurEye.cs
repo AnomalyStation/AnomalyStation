@@ -9,5 +9,5 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 public static class NtosSecurEye
 {
     // tg: NtosSecurEye.tsx:4
-    public static UiNode Render(TguiContext c) => NtosWindow.Render(c, 800, 600, null, CameraConsole.Content(c));
+    public static UiNode Render(TguiContext c) => NtosWindow.Render(c, 900, 600, null, CameraConsole.Content(c));
 }
