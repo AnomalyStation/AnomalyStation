@@ -1,0 +1,31 @@
+anomaly-map 1
+source _maps/shuttles/starfury/starfury_fighter2.dmm tg 1d99bd7f
+size 5 7 1
+chunk 32
+default /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/sbc_fighter2
+
+[chunk 1 1 1]
+1,7: /turf/template_noop | /area/template_noop
+2,7: /turf/template_noop | /area/template_noop
+3,7: /obj/machinery/porta_turret/syndicate/energy/heavy{dir = 1} | /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/sbc_fighter2
+4,7: /turf/template_noop | /area/template_noop
+5,7: /turf/template_noop | /area/template_noop
+1,6: /obj/machinery/camera/directional/east{network = list("SBC_Fighter2"); c_tag = "Fighter 2 - Port"} | /turf/template_noop | /area/shuttle/sbc_fighter2
+5,6: /obj/machinery/camera/directional/west{network = list("SBC_Fighter2"); c_tag = "Fighter 2 - Starboard"} | /turf/template_noop | /area/shuttle/sbc_fighter2
+1,5: /obj/machinery/porta_turret/syndicate/energy{dir = 9} | /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/sbc_fighter2
+3,5: /obj/machinery/computer/shuttle/starfury/fighter/fighter_two | /turf/open/floor/mineral/plastitanium | /area/shuttle/sbc_fighter2
+5,5: /obj/machinery/porta_turret/syndicate/energy{dir = 5} | /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/sbc_fighter2
+2,4: /obj/machinery/computer/camera_advanced/shuttle_docker/syndicate/fighter/fighter_two{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/shuttle/sbc_fighter2
+3,4: /obj/machinery/turretid{ailock = 1; desc = "A specially designed set of turret controls. Looks to be covered in protective casing to prevent AI interfacing."; lethal = 1; name = "Ship Turret Control"; pixel_x = -32; pixel_y = 26; req_access = list("syndicate")} | /obj/structure/chair/comfy/shuttle{dir = 1; name = "tactical chair"} | /obj/effect/turf_decal/siding/thinplating_new/dark/end{dir = 1} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/sbc_fighter2
+4,4: /obj/machinery/computer/security{dir = 8; network = list("SBC_Fighter2")} | /turf/open/floor/mineral/plastitanium | /area/shuttle/sbc_fighter2
+2,3: /obj/structure/rack | /obj/item/storage/toolbox/mechanical | /obj/item/multitool | /obj/machinery/light/small/directional/west | /turf/open/floor/mineral/plastitanium | /area/shuttle/sbc_fighter2
+3,3: /obj/effect/turf_decal/siding/thinplating_new/dark/end | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/sbc_fighter2
+4,3: /obj/structure/rack | /obj/item/clothing/mask/gas/syndicate | /obj/item/tank/internals/emergency_oxygen/engi | /obj/machinery/light/small/directional/east | /turf/open/floor/mineral/plastitanium | /area/shuttle/sbc_fighter2
+1,2: /obj/machinery/power/shuttle_engine/propulsion/burst | /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/sbc_fighter2
+3,2: /obj/machinery/button/door{id = "SBC_fighter2_bolt"; name = "Bolt Control"; normaldoorcontrol = 1; pixel_x = 25; specialfunctions = 4} | /turf/open/floor/mineral/plastitanium | /area/shuttle/sbc_fighter2
+5,2: /obj/machinery/power/shuttle_engine/propulsion/burst | /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/sbc_fighter2
+1,1: /turf/template_noop | /area/template_noop
+2,1: /obj/machinery/power/shuttle_engine/propulsion/burst | /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/sbc_fighter2
+3,1: /obj/machinery/door/airlock/external{id_tag = "SBC_fighter2_bolt"; name = "Syndicate Fighter Airlock"} | /obj/docking_port/mobile/syndicate_fighter/fighter_two | /obj/structure/fans/tiny | /obj/effect/mapping_helpers/airlock/access/all/syndicate/general | /turf/open/floor/mineral/plastitanium | /area/shuttle/sbc_fighter2
+4,1: /obj/machinery/power/shuttle_engine/propulsion/burst | /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/sbc_fighter2
+5,1: /turf/template_noop | /area/template_noop

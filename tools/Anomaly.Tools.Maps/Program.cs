@@ -250,6 +250,9 @@ public static class Program
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(Shelters);
         // The Arena emergency shuttle's arena level (code/datums/shuttles/emergency.dm's /datum/map_template/arena), at maps/templates/the_arena.as3dmap
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.Add("templates/the_arena.dmm");
+        // The Syndicate battlecruiser (code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm's /datum/map_template/battlecruiser_starfury), at
+        // maps/templates/battlecruiser_starfury.as3dmap, which summon_battlecruiser loads in empty space
+        if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.Add("templates/battlecruiser_starfury.dmm");
         // The heretic's Mansus backdoor (the Keys to the Backdoor knowledge's /datum/map_template/masus_backdoor), at
         // maps/templates/mansus_backdoor.as3dmap
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.Add("templates/mansus_backdoor.dmm");
@@ -518,6 +521,8 @@ public static class Program
         "infiltrator/infiltrator_clown.dmm",
         // the fugitive hunters' ships, which the Fugitive midround ruleset loads in empty space (code/datums/shuttles/hunter.dm)
         "hunter/hunter_space_cop.dmm", "hunter/hunter_russian.dmm", "hunter/hunter_bounty.dmm", "hunter/hunter_psyker.dmm", "hunter/hunter_mi13_foodtruck.dmm",
+        // the SBC Starfury's corvette and three fighters, which its docking bays load at the round's start (code/datums/shuttles/starfury.dm)
+        "starfury/starfury_corvette.dmm", "starfury/starfury_fighter1.dmm", "starfury/starfury_fighter2.dmm", "starfury/starfury_fighter3.dmm",
         // the pirates' ships, which the Pirates midround rulesets load in empty space (code/datums/shuttles/pirate.dm)
         "pirate/pirate_default.dmm", "pirate/pirate_silverscale.dmm", "pirate/pirate_dutchman.dmm", "pirate/pirate_ex_interdyne.dmm",
         "pirate/pirate_grey.dmm", "pirate/pirate_irs.dmm", "pirate/pirate_geode.dmm", "pirate/pirate_medieval.dmm", "pirate/pirate_siren.dmm",

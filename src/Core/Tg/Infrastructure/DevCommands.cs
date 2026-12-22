@@ -827,6 +827,16 @@ public static class DevCommands
     }
 
     /// <summary>
+    /// <c>battlecruiser</c>: the call the battlecruiser coordinates card makes at the communications console, at once: the ghosts' poll,
+    /// the Starfury in deep space with its crew spawners (<c>summon_battlecruiser</c>) and the announcement.
+    /// </summary>
+    public static string Battlecruiser()
+    {
+        Waiting.Detach(summon_battlecruiser());
+        return "battlecruiser: the ghosts are polled for 30 seconds, then the Starfury loads";
+    }
+
+    /// <summary>
     /// <c>pirates GANG [dock]</c>: the Pirates midround ruleset (light or heavy, by the gang) run for GANG, as an admin's configured
     /// ruleset is: the ransom threat at every communications console and, two minutes later unless the station pays, the ghosts' poll
     /// and the gang's ship. With <paramref name="dock"/> no threat is sent: the poll, the ship and its announcement come at once

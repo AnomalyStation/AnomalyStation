@@ -1479,7 +1479,7 @@ proc	/	strip_outer_punctuation	code/__HELPERS/text.dm:1258	input	yes	full	global
 proc	/	strippable_alternate_action_internals	code/modules/mob/living/carbon/human/human_stripping.dm:289	item,source,user	yes	full	global
 proc	/	stripped_input	code/__HELPERS/text.dm:119	user,message,title,default,max_length,no_trim	yes	full	global
 proc	/	stripped_multiline_input	code/__HELPERS/text.dm:138	user,message,title,default,max_length,no_trim	no	-	global
-proc	/	summon_battlecruiser	code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:136	team	no	-	global
+proc	/	summon_battlecruiser	code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:136	team	yes	full	global
 proc	/	summon_events	code/modules/spells/spell_types/right_and_wrong.dm:257	user	yes	full	global
 proc	/	summon_ghosts	code/modules/spells/spell_types/right_and_wrong.dm:196	user	yes	full	global
 proc	/	summon_guns	code/modules/spells/spell_types/right_and_wrong.dm:238	user,survivor_probability	yes	full	global
@@ -28621,14 +28621,14 @@ proc	/datum/antagonist/ashwalker	on_body_transfer	code/modules/antagonists/ashwa
 proc	/datum/antagonist/ashwalker	on_gain	code/modules/antagonists/ashwalker/ashwalker.dm:26		yes	full	proc
 proc	/datum/antagonist/ashwalker	on_removal	code/modules/antagonists/ashwalker/ashwalker.dm:32		yes	full	proc
 proc	/datum/antagonist/ashwalker	on_examinate	code/modules/antagonists/ashwalker/ashwalker.dm:39	source,A	yes	full	proc root
-type	/datum/antagonist/battlecruiser	/datum/antagonist	code/modules/antagonists/battlecruiser/battlecruiser.dm:16	inert	datum_antagonist_battlecruiser	0	0
-proc	/datum/antagonist/battlecruiser	get_team	code/modules/antagonists/battlecruiser/battlecruiser.dm:27		no	-	proc
-proc	/datum/antagonist/battlecruiser	greet	code/modules/antagonists/battlecruiser/battlecruiser.dm:30		no	-	proc
-proc	/datum/antagonist/battlecruiser	create_team	code/modules/antagonists/battlecruiser/battlecruiser.dm:44	team	no	-	proc
-proc	/datum/antagonist/battlecruiser	apply_innate_effects	code/modules/antagonists/battlecruiser/battlecruiser.dm:51	mob_override	no	-	proc
-proc	/datum/antagonist/battlecruiser	on_gain	code/modules/antagonists/battlecruiser/battlecruiser.dm:54		no	-	proc
-type	/datum/antagonist/battlecruiser/ally	/datum/antagonist/battlecruiser	code/modules/antagonists/battlecruiser/battlecruiser.dm:36	inert	datum_antagonist_battlecruiser_ally	0	0
-type	/datum/antagonist/battlecruiser/captain	/datum/antagonist/battlecruiser	code/modules/antagonists/battlecruiser/battlecruiser.dm:40	inert	datum_antagonist_battlecruiser_captain	0	0
+type	/datum/antagonist/battlecruiser	/datum/antagonist	code/modules/antagonists/battlecruiser/battlecruiser.dm:16	live	datum_antagonist_battlecruiser	1	0
+proc	/datum/antagonist/battlecruiser	get_team	code/modules/antagonists/battlecruiser/battlecruiser.dm:27		yes	full	proc
+proc	/datum/antagonist/battlecruiser	greet	code/modules/antagonists/battlecruiser/battlecruiser.dm:30		yes	full	proc
+proc	/datum/antagonist/battlecruiser	create_team	code/modules/antagonists/battlecruiser/battlecruiser.dm:44	team	yes	full	proc
+proc	/datum/antagonist/battlecruiser	apply_innate_effects	code/modules/antagonists/battlecruiser/battlecruiser.dm:51	mob_override	yes	full	proc
+proc	/datum/antagonist/battlecruiser	on_gain	code/modules/antagonists/battlecruiser/battlecruiser.dm:54		yes	full	proc
+type	/datum/antagonist/battlecruiser/ally	/datum/antagonist/battlecruiser	code/modules/antagonists/battlecruiser/battlecruiser.dm:36	live	datum_antagonist_battlecruiser_ally	0	0
+type	/datum/antagonist/battlecruiser/captain	/datum/antagonist/battlecruiser	code/modules/antagonists/battlecruiser/battlecruiser.dm:40	live	datum_antagonist_battlecruiser_captain	0	0
 type	/datum/antagonist/blob	/datum/antagonist	code/modules/antagonists/blob/blob_antag.dm:2	live	datum_antagonist_blob	1	0
 proc	/datum/antagonist/blob	roundend_report	code/modules/antagonists/blob/blob_antag.dm:18		yes	full	proc
 proc	/datum/antagonist/blob	greet	code/modules/antagonists/blob/blob_antag.dm:28		yes	full	proc
@@ -33477,8 +33477,8 @@ proc	/datum/team/abductor_team	New	code/modules/antagonists/abductor/abductor.dm
 proc	/datum/team/abductor_team	roundend_report	code/modules/antagonists/abductor/abductor.dm:215		yes	full	proc
 type	/datum/team/ashwalkers	/datum/team	code/modules/antagonists/ashwalker/ashwalker.dm:46	live	datum_team_ashwalkers	1	0
 proc	/datum/team/ashwalkers	roundend_report	code/modules/antagonists/ashwalker/ashwalker.dm:53		yes	full	proc
-type	/datum/team/battlecruiser	/datum/team	code/modules/antagonists/battlecruiser/battlecruiser.dm:2	inert	datum_team_battlecruiser	0	0
-proc	/datum/team/battlecruiser	update_objectives	code/modules/antagonists/battlecruiser/battlecruiser.dm:9		no	-	proc root
+type	/datum/team/battlecruiser	/datum/team	code/modules/antagonists/battlecruiser/battlecruiser.dm:2	live	datum_team_battlecruiser	1	0
+proc	/datum/team/battlecruiser	update_objectives	code/modules/antagonists/battlecruiser/battlecruiser.dm:9		yes	full	proc root
 type	/datum/team/blood_worm	/datum/team	code/modules/antagonists/blood_worm/blood_worm_team.dm:2	live	datum_team_blood_worm	1	0
 proc	/datum/team/blood_worm	New	code/modules/antagonists/blood_worm/blood_worm_team.dm:15	starting_members	yes	full	proc
 proc	/datum/team/blood_worm	add_member	code/modules/antagonists/blood_worm/blood_worm_team.dm:24	member	yes	full	proc
@@ -66803,10 +66803,10 @@ proc	/obj/item/card/emag/doorjack	use_charge	code/game/objects/items/emags.dm:19
 proc	/obj/item/card/emag/doorjack	recharge	code/game/objects/items/emags.dm:198	user	yes	full	proc root
 proc	/obj/item/card/emag/doorjack	examine	code/game/objects/items/emags.dm:203	user	yes	full	proc
 proc	/obj/item/card/emag/doorjack	can_emag	code/game/objects/items/emags.dm:213	target,user	yes	full	proc
-type	/obj/item/card/emag/battlecruiser	/obj/item/card/emag	code/game/objects/items/emags.dm:227	inert	obj_item_card_emag_battlecruiser	0	0
-proc	/obj/item/card/emag/battlecruiser	use_charge	code/game/objects/items/emags.dm:237	user	no	-	proc root
-proc	/obj/item/card/emag/battlecruiser	examine	code/game/objects/items/emags.dm:241	user	no	-	proc
-proc	/obj/item/card/emag/battlecruiser	can_emag	code/game/objects/items/emags.dm:245	target,user	no	-	proc
+type	/obj/item/card/emag/battlecruiser	/obj/item/card/emag	code/game/objects/items/emags.dm:227	live	obj_item_card_emag_battlecruiser	1	0
+proc	/obj/item/card/emag/battlecruiser	use_charge	code/game/objects/items/emags.dm:237	user	yes	full	proc root
+proc	/obj/item/card/emag/battlecruiser	examine	code/game/objects/items/emags.dm:241	user	yes	full	proc
+proc	/obj/item/card/emag/battlecruiser	can_emag	code/game/objects/items/emags.dm:245	target,user	yes	full	proc
 type	/obj/item/card/emagfake	/obj/item/card	code/game/objects/items/emags.dm:98	live	obj_item_card_emagfake	1	0
 proc	/obj/item/card/emagfake	get_displayed_name	code/game/objects/items/emags.dm:107	honorifics	yes	full	proc
 proc	/obj/item/card/emagfake	attack_self	code/game/objects/items/emags.dm:110	user	yes	full	proc
@@ -97767,11 +97767,11 @@ type	/obj/effect/mob_spawn/ghost_role/human/oldstation/sec	/obj/effect/mob_spawn
 type	/obj/effect/mob_spawn/ghost_role/human/oldstation/eng	/obj/effect/mob_spawn/ghost_role/human/oldstation	code/modules/mob_spawn/ghost_roles/space_roles.dm:51	live	obj_effect_mob_spawn_ghost_role_human_oldstation_eng	0	0
 type	/obj/effect/mob_spawn/ghost_role/human/oldstation/sci	/obj/effect/mob_spawn/ghost_role/human/oldstation	code/modules/mob_spawn/ghost_roles/space_roles.dm:72	live	obj_effect_mob_spawn_ghost_role_human_oldstation_sci	0	0
 type	/obj/effect/mob_spawn/ghost_role/human/syndicate	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/unused_roles.dm:91	live	obj_effect_mob_spawn_ghost_role_human_syndicate	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/syndicate/battlecruiser	/obj/effect/mob_spawn/ghost_role/human/syndicate	code/modules/mob_spawn/ghost_roles/space_roles.dm:100	inert	obj_effect_mob_spawn_ghost_role_human_syndicate_battlecruiser	0	0
-proc	/obj/effect/mob_spawn/ghost_role/human/syndicate/battlecruiser	allow_spawn	code/modules/mob_spawn/ghost_roles/space_roles.dm:115	user,silent	no	-	proc
-proc	/obj/effect/mob_spawn/ghost_role/human/syndicate/battlecruiser	special	code/modules/mob_spawn/ghost_roles/space_roles.dm:122	spawned_mob,possesser	no	-	proc
-type	/obj/effect/mob_spawn/ghost_role/human/syndicate/battlecruiser/assault	/obj/effect/mob_spawn/ghost_role/human/syndicate/battlecruiser	code/modules/mob_spawn/ghost_roles/space_roles.dm:139	inert	obj_effect_mob_spawn_ghost_role_human_syndicate_battlecruiser_assault	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/syndicate/battlecruiser/captain	/obj/effect/mob_spawn/ghost_role/human/syndicate/battlecruiser	code/modules/mob_spawn/ghost_roles/space_roles.dm:161	inert	obj_effect_mob_spawn_ghost_role_human_syndicate_battlecruiser_captain	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/syndicate/battlecruiser	/obj/effect/mob_spawn/ghost_role/human/syndicate	code/modules/mob_spawn/ghost_roles/space_roles.dm:100	live	obj_effect_mob_spawn_ghost_role_human_syndicate_battlecruiser	1	0
+proc	/obj/effect/mob_spawn/ghost_role/human/syndicate/battlecruiser	allow_spawn	code/modules/mob_spawn/ghost_roles/space_roles.dm:115	user,silent	yes	full	proc
+proc	/obj/effect/mob_spawn/ghost_role/human/syndicate/battlecruiser	special	code/modules/mob_spawn/ghost_roles/space_roles.dm:122	spawned_mob,possesser	yes	full	proc
+type	/obj/effect/mob_spawn/ghost_role/human/syndicate/battlecruiser/assault	/obj/effect/mob_spawn/ghost_role/human/syndicate/battlecruiser	code/modules/mob_spawn/ghost_roles/space_roles.dm:139	live	obj_effect_mob_spawn_ghost_role_human_syndicate_battlecruiser_assault	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/syndicate/battlecruiser/captain	/obj/effect/mob_spawn/ghost_role/human/syndicate/battlecruiser	code/modules/mob_spawn/ghost_roles/space_roles.dm:161	live	obj_effect_mob_spawn_ghost_role_human_syndicate_battlecruiser_captain	0	0
 type	/obj/effect/mob_spawn/ghost_role/human/actor	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/space_roles.dm:187	live	obj_effect_mob_spawn_ghost_role_human_actor	0	0
 type	/obj/effect/mob_spawn/ghost_role/human/director	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/space_roles.dm:212	live	obj_effect_mob_spawn_ghost_role_human_director	0	0
 type	/obj/effect/mob_spawn/ghost_role/human/prisoner_transport	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/unused_roles.dm:5	live	obj_effect_mob_spawn_ghost_role_human_prisoner_transport	1	0

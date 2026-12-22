@@ -1335,9 +1335,9 @@ public partial class obj_item_card_emag_doorjack
     }
 }
 
-// tg: code/game/objects/items/emags.dm:227
-[DmPath("/obj/item/card/emag/battlecruiser"), DmGeneratedOnly, DmInert]
-public partial class obj_item_card_emag_battlecruiser : obj_item_card_emag
+// tg: code/game/objects/items/emags.dm:227 (the var block of a hand-written class)
+[DmPath("/obj/item/card/emag/battlecruiser")]
+public partial class obj_item_card_emag_battlecruiser
 {
     public float used = 0; // tg: code/game/objects/items/emags.dm:233
     public Type team; // tg: code/game/objects/items/emags.dm:235

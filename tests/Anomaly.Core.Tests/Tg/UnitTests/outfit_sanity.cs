@@ -10,12 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tests.Tg.UnitTests;
 
-// ADAPTED (M8 slice F, closing D180): the room is the toy room, a strict world (a reached Dm.NotTranslated throws), and the outfits checked
-// are the station jobs' (/datum/outfit/job and its subtypes: security with its mindshield, the chips of the engineers, doctors, cooks
-// and the rest); the other outfits of tg (antagonists, event roles, ghost roles) dress with items the port does not carry. Left out of
-// the job set, with the reasons in docs/ai/specs/not-translated.md section 55: the gimmick assistants (large worn sprites, M4a rows) and
-// the bitrunning domain's outfit (the MODsuit outfits are checked since gaps MO1, which made the MODsuits live); the duffel bag user
-// (duffel bags are an inert type, their storage waits). The
+// ADAPTED: the room is the toy room, a strict world (a reached Dm.NotTranslated throws), and the outfits checked are every outfit but the
+// deathmatch loadouts' (as tg does), the gimmick assistants (large worn sprites) and the bitrunning domain's outfit.
 // "Mr. Runtime" outfits (stacks in hands, duffel, satchel and backpack users) and the final backpack_contents and belt_contents
 // checks are tg's. EQUIP_OUTFIT_ITEM's whole path is also run: equip() itself, which implants and activates the chips.
 
@@ -81,6 +77,8 @@ public sealed class datum_unit_test_outfit_sanity : TgUnitTest
         TgStrings.Mount(DmWorldState.Of(World.Current).Files, Anomaly.Core.Tests.Tools.TgClone.Root); // J2: the french beret and the italian moustache load their speech at init
         if (SSjob == null)
             Dm.@new<datum_controller_subsystem_job>(); // the cook's pre_equip reads SSjob (no cook was hired here: tg's first cook, the chef)
+        if (SSresearch == null)
+            Dm.@new<datum_controller_subsystem_research>(); // the CentCom outfits' debug tech disk reads SSresearch.techwebs
     }
 
     // CHECK_OUTFIT_SLOT(outfit_key, slot_name) (outfit_sanity.dm:1-12), a file-local macro (#undef at the end of the file) that reads the
@@ -108,10 +106,9 @@ public sealed class datum_unit_test_outfit_sanity : TgUnitTest
         string prototype_name = prototype_outfit.name;
         mob_living_carbon_human H = allocate<mob_living_carbon_human_consistent>();
 
-        // the station jobs' outfits and tg's own test outfits
-        var outfits_to_check = Dm.each_cast<Type>(subtypesof(typeof(datum_outfit_job))).ToList();
-        outfits_to_check.Add(typeof(datum_outfit_job));
-        outfits_to_check.AddRange(new[] { typeof(datum_outfit_stacks_in_hands), typeof(datum_outfit_stachel_user), typeof(datum_outfit_backpack_user) });
+        // every outfit but the deathmatch loadouts' (outfit_sanity.dm:47-48)
+        var outfits_to_check = Dm.each_cast<Type>(subtypesof(typeof(datum_outfit))).ToList();
+        outfits_to_check.RemoveAll(t => typeof(datum_outfit_deathmatch_loadout).IsAssignableFrom(t));
 
         foreach (Type outfit_type in outfits_to_check)
         {

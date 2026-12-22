@@ -1118,9 +1118,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_syndicate : obj_effec
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:100
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/syndicate/battlecruiser"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_syndicate_battlecruiser : obj_effect_mob_spawn_ghost_role_human_syndicate
+// tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:100 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/syndicate/battlecruiser")]
+public partial class obj_effect_mob_spawn_ghost_role_human_syndicate_battlecruiser
 {
     public datum_team antag_team; // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:111
     public Type antag_datum_to_give = typeof(datum_antagonist_battlecruiser); // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:113
@@ -1141,7 +1141,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_syndicate_battlecruis
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:139
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/syndicate/battlecruiser/assault"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/syndicate/battlecruiser/assault"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_syndicate_battlecruiser_assault : obj_effect_mob_spawn_ghost_role_human_syndicate_battlecruiser
 {
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:139
@@ -1158,7 +1158,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_syndicate_battlecruis
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:161
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/syndicate/battlecruiser/captain"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/syndicate/battlecruiser/captain"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_syndicate_battlecruiser_captain : obj_effect_mob_spawn_ghost_role_human_syndicate_battlecruiser
 {
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:161

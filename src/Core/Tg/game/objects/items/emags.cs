@@ -9,9 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The syndicate campaign G1a (D316): the emag, its look-alikes, the fake emag and the doorjack. PARTIAL: the battlecruiser
-// card (emags.dm:227-252) stays inert: it summons the Starfury (summon_battlecruiser, the battlecruiser team), which is not
-// ported (not-translated.md section 134).
+// The emag, its look-alikes, the fake emag, the doorjack and the battlecruiser coordinates card (which the communications console
+// answers by calling the Starfury).
 
 /*
  * EMAG AND SUBTYPES
@@ -276,5 +275,43 @@ public partial class obj_item_card_emag_doorjack : obj_item_card_emag
         }
         to_chat(user, span_warning(I18n.T("[] is unable to interface with this. It only seems to fit into airlock electronics.", this)));
         return FALSE;
+    }
+}
+
+/*
+ * Battlecruiser coordinates upload card: used on the communications console, it calls the Syndicate battlecruiser.
+ */
+// tg: code/game/objects/items/emags.dm:227
+public partial class obj_item_card_emag_battlecruiser : obj_item_card_emag
+{
+    // tg: code/game/objects/items/emags.dm:237
+    public virtual void use_charge(mob user = null)
+    {
+        used = TRUE;
+        to_chat(user, span_boldwarning(I18n.T("You use [], and it interfaces with the communication console. No going back...", this)));
+    }
+
+    // tg: code/game/objects/items/emags.dm:241
+    public override async DmTask<object> examine(mob user = null, params object[] __extra)
+    {
+        DmList dot = await base.examine(user, __extra) as DmList;
+        Dm.append(dot, span_notice(I18n.T("It can only be used on the communications console.")));
+        return dot;
+    }
+
+    // tg: code/game/objects/items/emags.dm:245
+    public override object can_emag(atom target = null, mob user = null)
+    {
+        if (Dm.truthy(used))
+        {
+            to_chat(user, span_warning(I18n.T("[] is used up.", this)));
+            return FALSE;
+        }
+        if (target is not obj_machinery_computer_communications)
+        {
+            to_chat(user, span_warning(I18n.T("[] is unable to interface with this. It only seems to interface with the communication console.", this)));
+            return FALSE;
+        }
+        return TRUE;
     }
 }

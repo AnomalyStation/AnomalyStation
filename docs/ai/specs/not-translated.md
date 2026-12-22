@@ -387,7 +387,6 @@ Teleport buttons, the chat links (`Topic`, `observer_view`), the double click (`
 
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
-| `code/controllers/subsystem/points_of_interest.dm` callers | `make_point_of_interest` and `remove_point_of_interest` of the cult runes, the heretic's final lock (`lock_final.dm`) and CTF (the nuke and its disk, mechs, eye mobs, the immovable rod, his grace, the eightball, the blob core, mob spawners, the deadchat control component, the horrific necktie, the infiltrator shuttle, the colossus and ash drake loot, the pulse rifle, the greentext and the phylactery are live) | their files are not translated | with their files | — |
 | `code/modules/mob/dead/observer/observer.dm:497-512`, `:667-676` | the View Range and Add View Range verbs (DV390: the client has no view size); the ghost-see, darkness and manifest verbs and `_pointed` are translated (leftovers LO1), boo, possess, the darkness and HUD switches and the manifest are the ghost menu's (silicons SI6) | nothing (no command bar) | never as such (DV390) | `modules/mob/dead/observer/observer.cs` |
 | `code/modules/mob/dead/observer/observer.dm:378` | Re-enter Corpse: the lag switch's disabled-keyloop notice (`Dm.Deferred`; its measures are off) | a ghost re-entering a dead body | M10 (the lag switch) | `modules/mob/dead/observer/observer.cs` |
 | `code/modules/mob/dead/dead.dm:24`, `:36-77` | the Server Hop verb and its assignment with a cross-server config (`Dm.NotTranslated`) | a cross-server config | after the core version (one server) | `modules/mob/dead/dead.cs` |
@@ -941,7 +940,7 @@ HUD), the stamina display, `GLOB.human_heights_to_offsets` and `GLOB.security_ve
 | tg | what | when it is reached | milestone | C# |
 |---|---|---|---|---|
 | `code/game/data_huds.dm:502-513` | `get_cached_width` and `get_cached_height` of an `/image` (the shim's image type, not the port's: an image's procs would be helpers); the atom's read the icon file's size since leftovers LO1 (`IconSizes`, DV108 retired) | no caller but a human's wide sprites (`human_update_icons.dm:980`, a section 1 row) | with that row | (not declared) |
-| the tests | the ported `outfit_sanity` checks the station jobs' outfits, not the antagonists' and event outfits, nor the gimmick assistant and bitrunning domain outfits (the MODsuit outfits are checked since gaps MO1) (and not the duffel bag user: the duffel bag is an inert type); `verify_basic_huds` (basic mobs, M10) | the unit tests | M10+ | `tests/Anomaly.Core.Tests/Tg/UnitTests/` |
+| the tests | `verify_basic_huds` (basic mobs, M10) | the unit tests | M10+ | `tests/Anomaly.Core.Tests/Tg/UnitTests/` |
 
 ## 56. Hallucinations left for later (M8 slice G, D187)
 
@@ -1219,7 +1218,7 @@ Not translated, each recorded at its site:
 
 | What | When | Where |
 |---|---|---|
-| the cross-server messages (the emag came with G1a; the hacks, the syndicate console, the nuke codes and the spare ID safe codes with gaps CM1: section 200 lists what is left) | after M10 (antagonists, other servers) | `communications.cs` (live-partial stubs) |
+| the console's ninja drain, the cross-server messages (the emag came with G1a; the hacks, the syndicate console, the nuke codes and the spare ID safe codes with gaps CM1: section 200 lists what is left) | after M10 (antagonists, other servers) | `communications.cs` (live-partial stubs) |
 | the hulks' and rust's effect on titanium walls | after M10 | `mineral_walls.cs` (live-partial stubs) |
 
 ## 81. The heads of staff (M10 slice G2, D274)
@@ -1516,7 +1515,7 @@ background (the stars of the memories' qualities).
 
 | tg | What | When it runs | Milestone | Where |
 |---|---|---|---|---|
-| the memory callers of types that are not live: `antag.dm:145-170`, `_mind.dm:427`, `revolution.dm:309`, `revolution_handler.dm:75`, `:105`, `enemy_of_the_state.dm:25`, `battlecruiser.dm:62`, `brother.dm:115`, `heretic_knowledge.dm:751`, `absorb.dm:89-92`, `paradox_clone.dm:58`, `positronic.dm:202`, `robot_parts.dm:312`, `syndicatebomb.dm:314`, `wires/syndicatebomb.dm:62`, `:112`, `:136`, `slotmachine.dm:428`, `dna_infuser.dm:95`, `_fish_source.dm:288`, `deck.dm:138`, `:217`, `lost_crew_manager.dm:92`, `bibles.dm:133`, `cargo_gorilla.dm:39`, `falling_hazard.dm:80`, `spill.dm:71`, `face_decal.dm:133`, `kill_achievement.dm:57`, `_operation.dm:1150`, the quirks' (`allergic.dm:64`, `addict.dm:146`, `:214`, `family_heirloom.dm:55`) | their memories come with their hosts (antagonists, cyborgs, bombs, games, fishing, food, surgery operations, quirks) | | with each host | not declared |
+| the memory callers of types that are not live: `antag.dm:145-170`, `_mind.dm:427`, `revolution.dm:309`, `revolution_handler.dm:75`, `:105`, `enemy_of_the_state.dm:25`, `brother.dm:115`, `heretic_knowledge.dm:751`, `absorb.dm:89-92`, `paradox_clone.dm:58`, `positronic.dm:202`, `robot_parts.dm:312`, `syndicatebomb.dm:314`, `wires/syndicatebomb.dm:62`, `:112`, `:136`, `slotmachine.dm:428`, `dna_infuser.dm:95`, `_fish_source.dm:288`, `deck.dm:138`, `:217`, `lost_crew_manager.dm:92`, `bibles.dm:133`, `cargo_gorilla.dm:39`, `falling_hazard.dm:80`, `spill.dm:71`, `face_decal.dm:133`, `kill_achievement.dm:57`, `_operation.dm:1150`, the quirks' (`allergic.dm:64`, `addict.dm:146`, `:214`, `family_heirloom.dm:55`) | their memories come with their hosts (antagonists, cyborgs, bombs, games, fishing, food, surgery operations, quirks) | | with each host | not declared |
 
 ## 102. Eating, drinking and hunger with the nutrition HUD (S1, D291)
 
@@ -1837,7 +1836,6 @@ not yet ported stay inert and weigh 0 (never picked, neither queued nor executed
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, blood cult, nuclear and clown operatives (N1, N3), revolution, spies; pirates (live since A23), xenomorphs, space dragon, abductors (live since A19), space ninja, revenant (live since A15), spiders (live since A22), space changelings (K1), voidwalker (live since A25), fugitives (live since A26), morph; the latejoin changeling (K1) and revolution; the midround wizard (`dynamic_ruleset_midround.dm:288`, the wizard sweep, section 311) | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
 | `communications.dm:83` | the round-start report's logo picture (the asset transport, DV44; the station goals came with gaps R1, the station traits' lines with gaps R2) | the round-start command report | DV44 | `datums/communications.cs` |
 | `universal_icon.dm:443-452`, `:466-479` | `get_flat_uni_icon`'s runtime icon files and the state's dir count (the server reads no .dmi, D104: the recipe names no dir, so the client draws the picture's own dir; `icon_exists` reads the generated state table since silicons SI4) | an antagonist's picture | not ported (D104) | `universal_icon.cs` |
 | `antags.dm:146` | the spritesheet's pictures are made the first time a menu asks (tg makes them at the assets' early init; a shortcut, so the dummies do not shift every round's world ids) | the Antagonists page | DV44 | `middleware/antags.cs` |
@@ -2117,7 +2115,6 @@ regulator, the modular computer console and the modular computer itself (the PDA
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `emags.dm:227-252`, `computer/communications.dm:122-135` | the battlecruiser card and its branch of the communications console's `emag_act`: `summon_battlecruiser` loads the Starfury's map and the battlecruiser team's ghost spawners, none of them ported; the card stays inert and the console answers FALSE to it | only an admin spawns the card | the nuclear operatives (N1) or later | `emags.cs`, `communications.cs` |
 | 1 `emag_act` proc of an inert type (recounted, LO23; the sleeper's is live with the sleeper, LO27; the wizard's magical energy cannon's and the luxury shuttle's scanner gate's are live with `shuttle/misc/special.cs`; the fat sucker's is live with the fat sucker, LO30): the clown car's (`clowncar.dm:180`, with the cars); every other type with an `emag_act` is live | it comes with the cars; until then the clown car is inert and an emag does nothing to it | an emag on one of them | their packages | (generated) |
 
 Translated (stage G1b): `clothing/chameleon/` but the drones' camogear: the chameleon change action (`_chameleon_action.dm` whole: the
@@ -3068,6 +3065,7 @@ Scrapheap Challenge with its modular pieces, the Arena with its arena level, and
 and the shuttle catastrophe offer them. The messages to CentCom and the Syndicate and the status display messages were live
 since M10 slice G5 and gaps W1 (tested in `Gaps/CommsCM1Tests.cs`).
 | `communications.dm:331-377`, `:492-509`, `:568-579`, `:682-702`, `:772-776`; `CommunicationsConsole/Main.tsx:283-330` | the cross-sector messages: the `sendToOtherSector` act (`Dm.Deferred`), `send_cross_comms_message`, the admins' reject link (`Topic`) and `can_send_messages_to_other_sectors` (live-partial stubs), the sectors of the window data and its Allied Sectors section: they need other servers named in `cross_server` (inert) and tg's server-to-server topic (`send2otherserver`) | a server configured with other servers | other servers (no package) | `communications.cs`, `CommunicationsConsole.cs` |
+| `modules_ninja.dm:389-406` | the space ninja's drain of the console (`ninjadrain_act`, `ninjadrain_charge`, live-partial stubs) and its hacker module, the only caller of `try_hack_console`; the hack's pirate and fugitive results start inert rulesets (DV346) | the space ninja | the space ninja (antagonists paused, D333) | live-partial |
 | `elements/nullrod_core.dm:39` | the unlock of Shuttle 667 by a null rod erasing a cult rune is live (A18); the Tombstone's (the zombies), the Lepton's (the wabbajack), the blob's, the biohazard disease's and the medisim dome's unlocks are live: the shuttle shows in the catalogue with its prerequisite and cannot be bought | the catalogue | the spirits | their systems |
 ## 202. The experimentor and the relics (gaps RD4, D333)
 Translated whole: `research/experimentor/` (`experimentor.dm` with the Experimentor window, `experiments.dm`, `wires.dm`,
@@ -5406,3 +5404,20 @@ their reads as tg has them.
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `deathmatch_loadouts.dm` cultish and cultish_artificer `spells_to_add` | the cult's blood spells (and the artificer's 300 charges of its manipulation spell): the cult is not ported, so the cultist loadouts get no spells | the Cultish loadouts | the cult | `modules/deathmatch/deathmatch_loadouts.cs` |
+
+## 322. The Starfury battlecruiser and the highlander (antagonists.md A28)
+
+Translated whole: `antagonists/battlecruiser/battlecruiser.dm` (the team with its nuke objective, the crewman antagonist with the
+self destruct code), `shuttle/mobile_port/variants/battlecruiser_starfury.dm`'s `summon_battlecruiser` (the ghosts' poll, the ship loaded
+in deep space, one crew spawner per ghost, the announcement), the battlecruiser spawners of `space_roles.dm` (one chance per player),
+the battlecruiser card (`emags.dm:227-252`) and its branch of the communications console's `emag_act` (`communications.dm:122-135`). The
+Starfury's four shuttle maps and its template are converted (`maps/shuttles/starfury/`, `maps/templates/battlecruiser_starfury.as3dmap`);
+the corvette and the three fighters load in their bays at the start of a round. The highlander (the antagonist, the controller, the
+claymores, the admin's There Can Be Only One) was live before the package and now has tests. The ported `outfit_sanity` now checks every
+outfit but the deathmatch loadouts', the gimmick assistants' and the bitrunning domain's, and the points of interest callers are all live.
+The `battlecruiser` dev verb calls the ship at once.
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/modules/spells/spell_types/aoe_spell/sacred_flame.dm`, `conjure/ed_swarm.dm`, `pointed/abyssal_gaze.dm`, `pointed/dominate.dm`, `self/voice_of_god.dm`, `antagonists/heretic/magic/madness_touch.dm`, `mirror_walk.dm` | seven spells (and the clown's voice of god) are still inert types: nothing live grants them but the heretic knowledges that name the last two | the heretic's mad touch and mirror walk knowledge, a wizard's or chaplain's gifts | the package that ports each host | `modules/spells/` |
+

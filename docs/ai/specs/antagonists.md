@@ -98,7 +98,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A25 | Voidwalker and sunwalker | 1 | 2 | 1.5 d | done |
 | A26 | Fugitives and their hunters | 1 | 5 | 2 d | done |
 | A27 | Blood worms | 2 (a-b) | 4 | 2.5 d | done |
-| A28 | The Starfury battlecruiser, highlander; the group's last sweep | 1 | 10 | 1.5 d | planned |
+| A28 | The Starfury battlecruiser, highlander; the group's last sweep | 1 | 10 | 1.5 d | done |
 
 204 items, about 45 helper-days. The item counts are the inventory rows each package closes; a shared row (an umbrella over
 several antagonists) is counted at the package that closes its last piece.
@@ -714,3 +714,16 @@ CargoHoldTerminalWindowTests, PirateGameplayTests (Meta: the terminal's window a
 **A19 a** (the abductors' team, ship, consoles and gear). `abductor.dm` (the agent, scientist and solo scientist datums, the team with its experiment objective and round end), `abductee/` (the abductee and its random objectives, pulled from part b: the experiment machine needs them), `machinery/` except the gland dispenser (the console with its AbductorConsole window, the pad, the camera console whose eye is the far camera, the experiment machine with its ProbingConsole window), `abductor_structures.dm`, `abduction_outfits.dm`, `orderable_gear.dm`, `gland.dm`'s base, `abductor_clothing.dm` (the vest's disguise as a real appearance change, stealth, combat mode) and `abductor_items.dm` (gizmo, silencer, mental interface device, the baton's four modes with their icons, headset, machine beacon, agent headgear, alien omnitool and tools). `abductor_ships.dmm` is converted as a lazy template (`maps/templates/lazy_templates/`). The midround "Abductors" ruleset is live with tg's weights and minimum population. Tests: `AbductorTests` (core, 15), `AbductorWindowTests` (client windows) and the Meta gameplay test `AbductorGameplayTests` (the forced ruleset, the pair on the ship, the scientist buying at the console). No new deviations.
 
 **A19 b** (the glands and the alien fittings). The 16 glands' effects (`glands/*.dm`; the base gland's `activate` is now an awaited proc, as the effects vomit, zap, teleport and add components), the gland dispenser with its GlandDispenser window (a coloured button per gland kind), the recall implant (home pad through the abductor's team console, else a random console; a 60 second cooldown), the abductor posters (only an abductor tears one, and only with a tool of toolspeed under 0.2), the guide's `click_alt`, the alien screwdriver's belt overlay, the alien plating (unbreakable, unburnable, no tile) and the alien floor's random look (dropped by the first import). The alien shrink bolt, the alien airlock, walls, floors, bed, closet and tables and the dimensional anomaly's alien theme were already live; the fat sucker and the server are on the bitrunning domain, not the ship, and are live. Every abductor surgery variant is live, so the scientist's `add_surgery` filter for inert operations is gone. Tests: `AbductorTests` (a case per gland family, the dispenser, the surgery, the implant, the bolt, the posters, the fittings), the GlandDispenser window and, in the Meta gameplay test, the scientist taking a gland from the ship's storage. No new deviations.
+
+**A28. The Starfury battlecruiser, the highlander and the last sweep (done).** One part on branch a28. `antagonists/battlecruiser/` whole
+(the team with its nuke objective, the crewman antagonist with the self destruct code), `summon_battlecruiser` (the ghosts' poll, the
+Starfury loaded in empty space, a crew spawner filled per ghost, the announcement), the battlecruiser spawners (one chance per player),
+the battlecruiser card and the communications console's branch for it. The Starfury's four shuttle maps and its template are converted
+(the corvette and the three fighters load in their bays at round start). The highlander was live already (the antagonist, the controller,
+the claymores, the admin's There Can Be Only One) and now has tests. Sweep: the ported `outfit_sanity` checks every outfit but the
+deathmatch loadouts', the gimmick assistants' and the bitrunning domain's; the points of interest callers and the rulesets are all live;
+the ruleset, points of interest, outfit and the card rows are closed. What stays (not-translated.md section 322): seven inert spells
+and the crafting results of inert types. The converter's default run still refuses CTF's downtown map (two unknown helmets).
+Tests: `BattlecruiserTests` (3), `HighlanderTests` (3), the gameplay test `BattlecruiserGameplayTests`. Shots: `battlecruiser` then a
+ghost takes a spawner on the Starfury; a `spawn /obj/item/card/emag/battlecruiser` card used by a traitor on the console; a highlander
+duel (`antag me /datum/antagonist/highlander` on two players). No deviations.

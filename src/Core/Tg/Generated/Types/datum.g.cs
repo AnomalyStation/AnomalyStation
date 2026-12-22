@@ -28127,9 +28127,9 @@ public partial class datum_team_ashwalkers
     }
 }
 
-// tg: code/modules/antagonists/battlecruiser/battlecruiser.dm:2
-[DmPath("/datum/team/battlecruiser"), DmGeneratedOnly, DmInert]
-public partial class datum_team_battlecruiser : datum_team
+// tg: code/modules/antagonists/battlecruiser/battlecruiser.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/team/battlecruiser")]
+public partial class datum_team_battlecruiser
 {
     public Type core_objective = typeof(datum_objective_nuclear); // tg: code/modules/antagonists/battlecruiser/battlecruiser.dm:5
     public obj_machinery_nuclearbomb nuke; // tg: code/modules/antagonists/battlecruiser/battlecruiser.dm:7

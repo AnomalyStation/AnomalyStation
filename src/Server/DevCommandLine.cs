@@ -350,6 +350,10 @@ public enum DevVerb : byte
     /// fugitives' ten minute wait.</summary>
     Hunters,
 
+    /// <summary><c>battlecruiser</c> calls the Syndicate battlecruiser as the coordinates card at the communications console does, at
+    /// once: the ghosts' poll, the Starfury loaded in deep space with its crew spawners and the announcement.</summary>
+    Battlecruiser,
+
     /// <summary><c>pirates GANG [dock]</c> runs the Pirates midround ruleset for GANG (rogues, silverscales, skeletons, interdyne, grey,
     /// irs, lustrous, medieval or siren): the ransom threat at the communications consoles, and the gang's ship two minutes later unless
     /// the station pays; with <c>dock</c> there is no threat: the ghosts' poll, the gang's ship and its announcement come at once and
@@ -959,6 +963,13 @@ public static class DevCommandLine
                 command = new DevCommand(verb, Mode: w.Length == 3 ? pack + " dock" : pack);
                 return true;
             }
+            case DevVerb.Battlecruiser:
+            {
+                if (w.Length != 1)
+                    return Fail("usage: battlecruiser", out error);
+                command = new DevCommand(verb);
+                return true;
+            }
             case DevVerb.LazyLoad:
             {
                 // syndicate X1a: [WHO] KEY
@@ -1491,6 +1502,7 @@ public static class DevCommandLine
             case "antag": verb = DevVerb.Antag; return true;
             case "rift": verb = DevVerb.Rift; return true;
             case "hunters": verb = DevVerb.Hunters; return true;
+            case "battlecruiser": verb = DevVerb.Battlecruiser; return true;
             case "pirates": verb = DevVerb.Pirates; return true;
             case "trauma": verb = DevVerb.Trauma; return true;
             case "action": verb = DevVerb.Action; return true;

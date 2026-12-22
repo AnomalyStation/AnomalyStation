@@ -13,8 +13,7 @@ namespace Anomaly.Core.Tg;
 // announcement, the emergency maintenance access, the messages, the status display page and the messages to CentCom. The emag came
 // with G1a (D316). Gaps CM1 (D333): the rest of the file but what is listed below: the shuttle purchases (the catalogue page, the
 // purchase access, the departmental shuttles' lock), the nuke codes' request, the captain's spare ID safe codes, the syndicate console
-// and the console hacks. Not here: the battlecruiser card's branch of emag_act (the Starfury, not-translated.md 139's neighbour rows),
-// the cross-sector messages (other servers: send2otherserver, the cross_server config; sendToOtherSector stays Deferred and its
+// and the console hacks. Not here: the cross-sector messages (other servers: send2otherserver, the cross_server config; sendToOtherSector stays Deferred and its
 // procs live-partial stubs), the admins' reject link (Topic) and the ninja's drain (ninjadrain_act, the space ninja).
 
 // tg: code/game/machinery/computer/communications.dm:20  var/static/battlecruiser_called; COOLDOWN_DECLARE(static/...); var/static/last_status_display
@@ -23,6 +22,7 @@ public sealed partial class TgState
     internal float communications_important_action_cooldown;
     internal float communications_emergency_access_cooldown;
     internal DmList communications_last_status_display;
+    internal object communications_battlecruiser_called;
 }
 
 // tg: code/game/machinery/computer/communications.dm:10
@@ -91,12 +91,27 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
     // tg: code/game/machinery/computer/communications.dm:121
     public override async DmTask<object> emag_act(mob user = null, obj_item_card_emag emag_card = null, params object[] __extra)
     {
-        if (emag_card is obj_item_card_emag_battlecruiser)
+        if (emag_card is obj_item_card_emag_battlecruiser caller_card)
         {
-            // tg :122-135: the battlecruiser card (a traitor's) checks the user, marks battlecruiser_called, uses its charge and
-            // summons the Starfury (summon_battlecruiser) with an alert sound. The card stays inert with the Starfury, its map and the
-            // battlecruiser team (not-translated.md section 134): no live code hands this card over.
-            return FALSE;
+            if (user != null)
+            {
+                if (!Dm.truthy(IS_TRAITOR(user)))
+                {
+                    to_chat(user, span_danger(I18n.T("You get the feeling this is a bad idea.")));
+                    return FALSE;
+                }
+            }
+            if (Dm.truthy(TgState.Current.communications_battlecruiser_called))
+            {
+                if (user != null)
+                    to_chat(user, span_danger(I18n.T("The card reports a long-range message already sent to the Syndicate fleet...?")));
+                return FALSE;
+            }
+            TgState.Current.communications_battlecruiser_called = TRUE;
+            caller_card.use_charge(user);
+            _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.summon_battlecruiser), caller_card.team), rand(20 * SECONDS, 1 * MINUTES), file: "code/game/machinery/computer/communications.dm", line: 132);
+            playsound(this, "sound/machines/terminal/terminal_alert.ogg", 50, FALSE);
+            return TRUE;
         }
 
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))

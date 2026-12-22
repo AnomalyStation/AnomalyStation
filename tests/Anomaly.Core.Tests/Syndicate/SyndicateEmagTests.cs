@@ -40,10 +40,9 @@ public class SyndicateEmagTests
         foreach (Type type in new[]
         {
             typeof(obj_item_card_emag), typeof(obj_item_card_emag_doorjack), typeof(obj_item_card_emag_bluespace), typeof(obj_item_card_emag_blue),
-            typeof(obj_item_card_emag_halloween), typeof(obj_item_card_emagfake),
+            typeof(obj_item_card_emag_halloween), typeof(obj_item_card_emagfake), typeof(obj_item_card_emag_battlecruiser),
         })
             Assert.False(Attribute.IsDefined(type, typeof(DmInertAttribute), inherit: false), type.Name + " is inert");
-        Assert.True(Attribute.IsDefined(typeof(obj_item_card_emag_battlecruiser), typeof(DmInertAttribute), inherit: false));
         var r = new AudioRoom(5, 5, seed: 3);
         Assert.False(r.In(() => uplink_item_hidden(Dm.@new<datum_uplink_item_device_tools_emag>())), "the emag is hidden");
         Assert.False(r.In(() => uplink_item_hidden(Dm.@new<datum_uplink_item_device_tools_doorjack>())), "the doorjack is hidden");

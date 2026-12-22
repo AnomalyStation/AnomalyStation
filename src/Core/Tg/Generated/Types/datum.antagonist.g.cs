@@ -179,9 +179,9 @@ public partial class datum_antagonist_ashwalker
     }
 }
 
-// tg: code/modules/antagonists/battlecruiser/battlecruiser.dm:16
-[DmPath("/datum/antagonist/battlecruiser"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_battlecruiser : datum_antagonist
+// tg: code/modules/antagonists/battlecruiser/battlecruiser.dm:16 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/battlecruiser")]
+public partial class datum_antagonist_battlecruiser
 {
     public datum_team_battlecruiser battlecruiser_team; // tg: code/modules/antagonists/battlecruiser/battlecruiser.dm:25
 
@@ -200,7 +200,7 @@ public partial class datum_antagonist_battlecruiser : datum_antagonist
 }
 
 // tg: code/modules/antagonists/battlecruiser/battlecruiser.dm:36
-[DmPath("/datum/antagonist/battlecruiser/ally"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/battlecruiser/ally"), DmGeneratedOnly]
 public partial class datum_antagonist_battlecruiser_ally : datum_antagonist_battlecruiser
 {
     // tg: code/modules/antagonists/battlecruiser/battlecruiser.dm:36
@@ -212,7 +212,7 @@ public partial class datum_antagonist_battlecruiser_ally : datum_antagonist_batt
 }
 
 // tg: code/modules/antagonists/battlecruiser/battlecruiser.dm:40
-[DmPath("/datum/antagonist/battlecruiser/captain"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/battlecruiser/captain"), DmGeneratedOnly]
 public partial class datum_antagonist_battlecruiser_captain : datum_antagonist_battlecruiser
 {
     // tg: code/modules/antagonists/battlecruiser/battlecruiser.dm:40

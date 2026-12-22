@@ -440,6 +440,7 @@ These are images only the patient sees (tg's client images, `override` on an inv
   upright camera-facing pictures (D460).
 - **Drone camogear** (`chameleon/generic_chameleon_clothing.dm:159`, `:250`): the snowflake drone's holographic hat and mask; each
   takes the look of a chosen hat or mask, so it needs those models with a hologram shader on the drone's head. Meanwhile tg's sprites.
+- **The Starfury's gear** (`icons/obj/antags/syndicate_tools.dmi` `battlecruisercaller`, the battlecruiser coordinates card; `icons/obj/machines/sleeper.dmi` the crew's syndicate sleepers; the corvette's and fighters' consoles and docking bays from `_maps/shuttles/starfury/`): drawn as tg's 2D sprites until their models exist.
 
 ## Xenomorphs
 
