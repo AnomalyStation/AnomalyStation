@@ -133,6 +133,13 @@ of one side of the screen" in SS13 and SS14, which "feels weird in first person 
   (default `#17FFC1`). The entry is shown read-only under the settings so the player sees what it holds.
 - Highlights apply to the chat window's log and to the chat lines over the view.
 
+### 7.3a Mentions (D475, DV1739)
+
+A click on the speaker's name in a said line puts "@Name" into the input at the caret ("@Name, " at its start) and types on; an empty line first takes
+the clicked line's channel. The server (`ServerHost.Mentions.cs`) sends "@Name" in a said line as `<span class='mention'>Name</span>` when a player goes
+by that name: the keys in OOC, else the names and voices of the players' mobs or a word of one. Any other "@word" stays as typed. The chat draws the
+span marked, and the whole line when it is the player's own name; there is no sound.
+
 ### 7.4 Proof
 
 - Unit tests for the matching (words, regex, whole word, case, whole message, job and character filters, the

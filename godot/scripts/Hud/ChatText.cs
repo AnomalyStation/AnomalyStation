@@ -272,6 +272,13 @@ public static class ChatText
                 at = end;
                 continue;
             }
+            // a speaker's name keeps its look, and is underlined under the pointer: a click mentions them
+            bool speaker = link is ChatLink named && ChatMentions.TryTarget(named.Href, out _);
+            if (speaker)
+            {
+                text.PushMeta(link.Value.Href, RichTextLabel.MetaUnderline.OnHover);
+                link = null;
+            }
             if (link is ChatLink l2)
             {
                 text.PushMeta(l2.Href);
@@ -332,6 +339,8 @@ public static class ChatText
                 text.Pop();
                 text.Pop();
             }
+            if (speaker)
+                text.Pop();
             at = end;
         }
     }

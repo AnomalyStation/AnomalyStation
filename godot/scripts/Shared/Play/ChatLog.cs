@@ -210,9 +210,13 @@ public sealed class ChatLog
         var spans = new List<ChatSpan>();
         var blocks = new List<HtmlBlock>();
         string plain = HtmlText.ToPlain(html, links, spans, blocks);
+        string kind = string.IsNullOrEmpty(type) ? TypeOf(html) : type;
+        ChatLink? speaker = ChatMentions.SpeakerLink(kind, plain, html, spans, links);
+        if (speaker is ChatLink link)
+            links.Add(link);
         var message = new ChatEntry
         {
-            Type = string.IsNullOrEmpty(type) ? TypeOf(html) : type,
+            Type = kind,
             Html = html,
             Plain = plain,
             Links = links.Count > 0 ? links : null,

@@ -172,6 +172,7 @@ public static class ChatStyles
         R("minor_announcement_text", Hsl(0, 0, 91.8), null, null), // :1196
         R("ooc_alert", Hsl(0, 0, 100), true, null), // :1210
         R("ooc_announcement_text", Hsl(47.9, 100, 40), null, null), // :1221
+        R("mention", ChatMentions.Rgba, true, null), // the port's, over every colour of tg's
     };
 
     /// <summary>The style an element with <paramref name="classes"/> (its <c>class</c> attribute) gives text inside <paramref name="inherited"/>.</summary>
@@ -269,6 +270,7 @@ public static class ChatStyles
         ["blobannounce"] = new(1.85f), ["cult_bold_italic"] = new(1.85f), ["cult_large"] = new(1.85f), ["narsie"] = new(9.25f), ["narsiesmall"] = new(3.7f), ["colossus"] = new(3.1f), // :604-649
         ["revenbignotice"] = new(1.85f), ["revendanger"] = new(1.85f), ["deconversion_message"] = new(1.85f), // :682-703
         ["alertsyndie"] = new(1.85f), ["spiderbroodmother"] = new(1.85f), ["spiderbreacher"] = new(1.4f), ["spiderscout"] = new(1.2f), // :733-751
+        ["mention"] = new(Bg: (ChatMentions.Rgba & 0xFFFFFF00) | ChatHighlighter.MarkBackAlpha), // the port's: a mentioned player's name (ChatMentions)
         ["sans"] = new(Font: "Comic Sans MS"), ["papyrus"] = new(Font: "Papyrus"), ["robot"] = new(Font: "Courier New"), ["tape_recorder"] = new(Font: "Courier New"), // :761-773
         ["command_headset"] = new(1.6f), ["soapbox"] = new(1.35f), ["small"] = new(0.6f), ["smaller"] = new(0.9f), ["slightly_larger"] = new(1.15f), // :778-796
         ["big"] = new(1.85f), ["reallybig"] = new(2.45f), ["extremelybig"] = new(3.1f), ["greentext"] = new(1.85f), ["redtext"] = new(1.85f), // :800-817

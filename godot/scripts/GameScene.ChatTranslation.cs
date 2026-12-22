@@ -82,7 +82,7 @@ public partial class GameScene
         if (!WillTranslate(words) || await Translated(words) is not string translated)
             return;
         var (plain, spans, links) = ChatTranslation.Compose(entry.Plain, entry.Spans, entry.Links, start, length, translated);
-        entry.Highlight = Highlighter.Match(plain, entry.Html, quiet: true); // chat.md 7.3: the new text's highlights (its sound played with the original)
+        entry.Highlight = Highlighter.Match(plain, entry.Html, quiet: true, own: OwnNames()); // chat.md 7.3: the new text's highlights (its sound played with the original)
         _chatLog.Retext(entry, plain, spans, links);
     }
 

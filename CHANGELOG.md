@@ -10,6 +10,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Added
 
 - Shift+T opens a wheel of chat channels: pick one to start typing on it.
+- Click a speaker's name in the chat to put @Name in your line: everyone sees that player's name marked, and that player the whole line.
 - The clown car: a clown traitor can buy it, drive it, kidnap rammed crew into its trunk and fire them from its cannon; hull weakpoints now hide in the station's floors.
 - The Syndicate battlecruiser: a traitor's coordinates card at the communications console calls the SBC Starfury, a ship in deep space whose crew ghosts can take.
 - Blob infection: a crewman can become a blob host and pop into a core; cell cultures grow free blob spores that a ghost can play.

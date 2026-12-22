@@ -32,12 +32,22 @@ public partial class GameScene
     /// <summary>A new line's highlights; the sound plays unless <paramref name="quiet"/> (a repeat counted on an earlier line, as tg plays none for it).</summary>
     private ChatHighlight HighlightNew(string plain, string html, bool quiet)
     {
-        ChatHighlight highlight = Highlighter.Match(plain, html, App.NowSeconds, quiet);
+        ChatHighlight highlight = Highlighter.Match(plain, html, App.NowSeconds, quiet, OwnNames());
         if (highlight?.Sound != null)
             _sound?.PlayOwn(highlight.Sound, highlight.Volume, vary: false); // tg: .sound 'file' volume=N
         return highlight;
     }
 
+    // the names a mention of the player may use: the character's, the body's (a clown's, a cyborg's) and the account's (OOC)
+    private List<string> OwnNames()
+    {
+        var own = new List<string> { _feed?.PlayerInfo?.Character, (_feed as GameClient)?.PlayerName };
+        if (_feed != null && _feed.Replica.TryGet(_feed.OwnEntity, out ReplicaEntity body))
+            own.Add(body.State.Name);
+        own.RemoveAll(string.IsNullOrWhiteSpace);
+        return own;
+    }
+
     // tg's "Apply now" (chatRenderer.rebuildChat): the kept lines highlighted again, newest first within a budget, without sounds
-    private void RehighlightChat() => _chatLog?.Rehighlight(entry => Highlighter.Match(entry.Plain, entry.Html, quiet: true), ChatHighlighter.RehighlightBudget);
+    private void RehighlightChat() => _chatLog?.Rehighlight(entry => Highlighter.Match(entry.Plain, entry.Html, quiet: true, own: OwnNames()), ChatHighlighter.RehighlightBudget);
 }

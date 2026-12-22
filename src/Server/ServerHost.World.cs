@@ -1475,7 +1475,7 @@ public sealed partial class ServerHost
             string html = message["html"] as string ?? message["text"] as string;
             if (html == null) return;
             string type = message["type"] as string;
-            Route(target, new ServerText(Truncate(type, Limits.MaxServerTextTypeBytes), Truncate(html, Limits.MaxServerTextBytes)), 0);
+            Route(target, new ServerText(Truncate(type, Limits.MaxServerTextTypeBytes), Truncate(_host.MarkMentions(html), Limits.MaxServerTextBytes)), 0);
         }
 
         public void Output(object target, string text)
@@ -1493,6 +1493,7 @@ public sealed partial class ServerHost
         // Version 38 (DV160): tg's runechat image as the finished line; the client measures, stacks and fades it over the speaker.
         public void Runechat(object viewer, object atom, string maptext, float lifespan)
         {
+            maptext = _host.BareMentions(maptext);
             Session s = viewer is client c ? _host.SessionOfClient(c) : null;
             // shortcut: a line over a turf (a turf speaker) or over what the replica does not show is dropped; no translated speaker is one yet
             if (s == null || string.IsNullOrEmpty(maptext) || Encoding.UTF8.GetByteCount(maptext) > Limits.MaxRunechatBytes

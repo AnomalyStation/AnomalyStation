@@ -443,10 +443,12 @@ public sealed class ChatHighlighter
     /// inside what is said (tg's <c>message</c> element), never the speaker's name. The sound is that of the first matching setting that plays one,
     /// once per line, not for the player's own action ("You put on your helmet.", tg's isSelfActionMessage), and at most once in
     /// <see cref="SoundCooldownSeconds"/>; <paramref name="quiet"/> (a line highlighted again) plays none.
+    /// A mention of the player by one of their <paramref name="own"/> names marks the whole line (<see cref="ChatMentions"/>).
     /// </summary>
-    public ChatHighlight Match(string plain, string html, double now = 0, bool quiet = false)
+    public ChatHighlight Match(string plain, string html, double now = 0, bool quiet = false, IReadOnlyCollection<string> own = null)
     {
-        if (string.IsNullOrEmpty(plain) || _parsers.Count == 0)
+        bool mentioned = own != null && ChatMentions.Mentions(html, own);
+        if (string.IsNullOrEmpty(plain) || _parsers.Count == 0 && !mentioned)
             return null;
         LineRegions regions = LineRegions.Of(plain, html);
         var marks = new List<HighlightMark>();
@@ -504,7 +506,9 @@ public sealed class ChatHighlighter
                 }
             }
         }
-        return marks.Count == 0 ? null : new ChatHighlight { Marks = marks, Whole = whole, Sound = sound, Volume = volume };
+        if (mentioned)
+            whole = ChatMentions.OwnRgba;
+        return marks.Count == 0 && whole == 0 ? null : new ChatHighlight { Marks = marks, Whole = whole, Sound = sound, Volume = volume };
     }
 
     /// <summary>
@@ -556,6 +560,10 @@ public sealed class ChatHighlighter
     /// </summary>
     public readonly record struct LineRegions(int LabelStart, int LabelEnd, int SaidStart, int SaidEnd, int CopyLabelStart = 0, int CopyLabelEnd = 0)
     {
+        /// <summary>The speaker's name after the label, empty when the line has none or is a translated one.</summary>
+        public int NameStart { get; init; }
+        public int NameEnd { get; init; }
+
         // the range of private-use characters the markers are taken from; HtmlText's own marks are below it (E000, E001, E100 to F0FF)
         private const char MarkFirst = '\uF100', MarkLast = '\uF8FF';
 
@@ -622,7 +630,10 @@ public sealed class ChatHighlighter
                     (labelStart, labelEnd) = (label.Index, label.Index + label.Length);
             }
             if (plain == original)
-                return saidStart >= 0 ? new LineRegions(labelStart, labelEnd, saidStart, saidEnd < saidStart ? plain.Length : saidEnd) : new LineRegions(labelStart, labelEnd, 0, 0);
+            {
+                var regions = saidStart >= 0 ? new LineRegions(labelStart, labelEnd, saidStart, saidEnd < saidStart ? plain.Length : saidEnd) : new LineRegions(labelStart, labelEnd, 0, 0);
+                return nameStart < 0 ? regions : regions with { NameStart = Math.Max(nameStart, labelEnd), NameEnd = nameEnd };
+            }
             // a translated line (ChatTranslation.Compose): its text up to the label as the original's, and the original after a line break at its end
             if (labelEnd == 0)
                 return none;

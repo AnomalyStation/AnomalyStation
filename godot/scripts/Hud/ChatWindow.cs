@@ -700,7 +700,12 @@ public sealed partial class ChatWindow : Control
         if (button.Pressed)
             _pressedLink = _hoveredLink;
         else if (_pressedLink != null && _pressedLink == _hoveredLink)
-            LinkClicked?.Invoke(_pressedLink);
+        {
+            if (ChatMentions.TryTarget(_pressedLink, out MentionTarget who))
+                Mention(who);
+            else
+                LinkClicked?.Invoke(_pressedLink);
+        }
         if (_pressedLink != null)
             _text.AcceptEvent();
         if (!button.Pressed)
@@ -720,6 +725,17 @@ public sealed partial class ChatWindow : Control
     {
         if (!_actionListOpen && Visible && _rows.Click(CursorMode, OnBody()))
             StartTyping();
+    }
+
+    // a speaker's name was clicked: "@Name" goes in where the caret is, and the line goes on from there
+    private void Mention(in MentionTarget who)
+    {
+        if (_input == null)
+            return;
+        int caret = _input.Mention(who, _edit.GetCaretColumn(), Now());
+        SyncInput();
+        StartTyping();
+        _edit.SetCaretColumn(caret);
     }
 
     /// <summary>D307: speech to text's words after what is typed, for the player to send or fix.</summary>
@@ -781,6 +797,7 @@ public sealed partial class ChatWindow : Control
         bool naming = GetViewport().GuiGetFocusOwner() is Control field && _settingsBox.IsAncestorOf(field); // a tab's name being typed
         float backing = Round && Docked == null ? ChatPlace.BackingAlpha(_edit.HasFocus() || naming, CursorMode, pointerOver) : 1f;
         _rest = backing < 1f;
+        _text.MouseFilter = _rest && !CursorMode ? MouseFilterEnum.Ignore : MouseFilterEnum.Stop; // back in the game no name stays under the pointer
         // the scroll bar and "Scroll to bottom" fade with the backing: at rest only the text shows
         _text.GetVScrollBar().Modulate = _scrollButton.Modulate = new Color(1, 1, 1, backing);
         _frame.SelfModulate = _logBox.SelfModulate = new Color(1, 1, 1, Opacity * backing);

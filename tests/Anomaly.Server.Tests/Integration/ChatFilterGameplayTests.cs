@@ -68,6 +68,27 @@ public sealed class ChatFilterGameplayTests : IDisposable
     }
 
     [Fact]
+    public void A_mention_is_marked_only_for_a_player_who_exists()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19113, TimeoutSteps = 4000 }, Config(19113, lobby: false), strict: false);
+        (RealHeadlessWorld.Player alice, List<string> aliceTexts) = Join(w, "Alice");
+        (RealHeadlessWorld.Player bob, _) = Join(w, "Bob");
+        w.Run(4 * Second);
+        int bootRuntimes = w.World.RuntimeErrorCount;
+
+        Say(w, bob, SayChannels.Ooc, "@alice and @hello");
+        Assert.Equal(1, Count(aliceTexts, "<span class='mention'>alice</span> and @hello"));
+
+        string name;
+        using (w.World.Enter())
+            name = Anomaly.Core.DmShim.Dm.str(Anomaly.Core.DmShim.Dm.each<client>(GlobalProcs.GLOB.clients).Single(c => (string)c.key == "Alice").mob.real_name);
+        string shown = System.Net.WebUtility.HtmlEncode(name);
+        Say(w, alice, SayChannels.Say, "me @" + name + ", @hello");
+        Assert.Equal(1, Count(aliceTexts, "<span class='mention'>" + shown + "</span>, @hello"));
+        Assert.Equal(bootRuntimes, w.World.RuntimeErrorCount);
+    }
+
+    [Fact]
     public void A_player_ignores_and_unignores_another_on_OOC()
     {
         using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19112, TimeoutSteps = 4000 }, Config(19112, lobby: false), strict: false);

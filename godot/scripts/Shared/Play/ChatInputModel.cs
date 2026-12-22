@@ -261,6 +261,39 @@ public sealed class ChatInputModel
             Select(channel ?? SayChannels.Say, null, Pick.None);
     }
 
+    // the radio labels of tg's messages (__DEFINES/radio.dm) and the keys that answer on them
+    private static readonly Dictionary<string, string> LabelPrefixes = new()
+    {
+        ["Command"] = ":c ", ["Engineering"] = ":e ", ["Medical"] = ":m ", ["Science"] = ":n ", ["AI Private"] = ":o ", ["Entertainment"] = ":p ",
+        ["Security"] = ":s ", ["Syndicate"] = ":t ", ["Supply"] = ":u ", ["Service"] = ":v ", ["CentCom"] = ":y ",
+    };
+
+    /// <summary>
+    /// A speaker's name was clicked: "@Name" goes in at <paramref name="caret"/>, and the place after it is returned. A line begun by it answers
+    /// where the clicked one was said (its department, OOC, or aloud); a line being typed keeps its channel.
+    /// </summary>
+    public int Mention(in MentionTarget who, int caret, double now)
+    {
+        caret = Math.Clamp(caret, 0, Value.Length);
+        string before = Value.Substring(0, caret), after = Value.Substring(caret);
+        string added = (before.Length > 0 && !char.IsWhiteSpace(before[^1]) ? " " : "") + "@" + who.Name + (before.Trim().Length == 0 ? ", " : " ");
+        if (Value.Length + added.Length > MaxLength)
+            return caret;
+        if (Value.Length == 0 && !DepartmentUnavailable)
+        {
+            if (who.Type == ChatLog.TypeOoc)
+                Select(SayChannels.Ooc, null, Pick.None);
+            else if (who.Radio != null && LabelPrefixes.TryGetValue(who.Radio, out string prefix))
+                Select(SayChannels.Say, prefix, Pick.Manual);
+            else if (who.Radio == "Common")
+                Select(SayChannels.Radio, null, Pick.None);
+            else if (who.Radio == null && (Prefix != null || Channel is not (Whisper or Shout)))
+                Select(SayChannels.Say, null, Pick.None);
+        }
+        Input(before + added + after.TrimStart(), now);
+        return caret + added.Length;
+    }
+
     /// <summary>A line of the channel list was picked (<see cref="Choices"/>).</summary>
     public void Choose(in ChannelChoice choice)
     {
