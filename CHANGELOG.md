@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Added
+
+- Lifts with a stop list show and accept only the floors they serve.
+
 ## [1.31.0-pre-alpha] - 2026-12-23
 
 ### Protocol

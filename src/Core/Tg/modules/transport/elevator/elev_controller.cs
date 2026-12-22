@@ -167,6 +167,10 @@ public partial class obj_item_assembly_control_elevator : obj_item_assembly_cont
             return FALSE;
         }
 
+        // DEVIATION(DV1756): refuse a bypassed floor before the same-floor door shortcut or the call announcement.
+        if (!lift.serves_z_level(loc.z))
+            return FALSE;
+
         // If the elevator is already here, open the doors.
         obj_structure_transport_linear prime_lift = lift.return_closest_platform_to_z(loc.z) as obj_structure_transport_linear;
         if (Dm.eq(prime_lift.z, loc.z))
