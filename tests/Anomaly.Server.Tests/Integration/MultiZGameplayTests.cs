@@ -19,7 +19,7 @@ namespace Anomaly.Server.Tests.Integration;
 /// </summary>
 public class MultiZGameplayTests
 {
-    private static string Fixture()
+    internal static string Fixture()
     {
         for (string dir = AppContext.BaseDirectory; dir != null; dir = Path.GetDirectoryName(dir))
         {

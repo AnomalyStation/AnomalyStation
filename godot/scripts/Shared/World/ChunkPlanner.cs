@@ -602,7 +602,7 @@ public static class ChunkPlanner
             Classify = (x, y, z) => isWallLike(x, y, z) ? CellClass.Blocking : (isOpen ?? ((cx, cy, cz) => !isWall(cx, cy, cz)))(x, y, z) ? CellClass.Open : CellClass.Void,
         }, out placed);
 
-    private const string CobwebType = "/obj/effect/decal/cleanable/cobweb";
+    internal const string CobwebType = "/obj/effect/decal/cleanable/cobweb";
 
     /// <summary>The farthest a billboard's pixel offset moves it from its tile's centre (metres): it stays inside its own tile, not in the wall beside it.</summary>
     public const float MaxGroundOffset = 0.9f;
