@@ -335,14 +335,24 @@ public sealed class PlaySession : IDisposable
     /// Version 34: <paramref name="aim"/> is the camera's ray (<see cref="AimOf"/>) of a click on the world, so a shot flies along the crosshair (DV94).
     /// False, and nothing sent, for local HUD targets (including stale belt cells), missing targets or missing buttons.
     /// </summary>
-    public bool Click(in ClickTarget target, ClickButton button, ClickModifiers modifiers, ShotAim? aim = null)
+    public bool Click(in ClickTarget target, ClickButton button, ClickModifiers modifiers, ShotAim? aim = null, bool carryShortcut = false)
     {
         SyncToolClickFallback();
         if (!target.IsSet || button == ClickButton.None || LiveHud.IsOurs(target)) // slice 4A: any other of ours (the own sprite) is never sent
             return false;
+        // DV1754: only a plain physical Alt-left click can select the matching Carry offer.
+        if (carryShortcut && Options.ToolClickFallback && target.Kind == TargetKind.Entity
+            && button == ClickButton.Left && modifiers == ClickModifiers.Alt
+            && KeyChips.AnswerFor(Hints, target)?.Hints.Any(hint =>
+                hint.Action == ContextHintAction.DropOntoSelf && hint.Label == RadialEntry.CarryLabel) == true)
+            return ContextPick(target, RadialEntry.CarryLabel);
         Send(MakeTargeted(ActionKind.Click, target, button, modifiers, aim));
         return true;
     }
+
+    /// <summary>Whether a physical mouse press may choose the SS14 carry action; a cursor release still has to be a click.</summary>
+    public static bool IsCarryMousePress(bool leftButton, ClickModifiers modifiers, bool extraModifierPressed)
+        => leftButton && modifiers == ClickModifiers.Alt && !extraModifierPressed;
 
     /// <summary>
     /// Version 81 (D328): throw what the hand holds at <paramref name="target"/> (an entity or a turf), with the crosshair's body zone on a mob and the

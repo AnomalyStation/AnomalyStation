@@ -224,6 +224,14 @@ public static class RadialExtras
         => holder != body && holder.pulling == body && holder.grab_state == GRAB_AGGRESSIVE && !IS_UNCONSCIOUS_OR_CRIT(holder)
             && body.buckled == null && Dm.truthy(holder.can_be_firemanned(body)) && ClimbIn.DragPasses(holder, body, holder);
 
+    // DV1754: a server-side BYOND click parameter, set only when executing the existing Carry context choice.
+    internal const string Ss14CarryClickParam = "ss14_carry";
+
+    internal static bool CanSs14Carry(mob user, atom target)
+        => user is mob_living_carbon_human holder && ClientSeam.Ss14Faithful(holder) && !QDELETED(holder)
+            && target is mob_living_carbon body && !QDELETED(body) && isturf(body.loc)
+            && Dm.truthy(Waiting.NoSleep(body.Adjacent(holder))) && CanCarry(holder, body);
+
     /// <summary>
     /// DV891: whether <paramref name="rider"/>'s drag of himself onto <paramref name="carrier"/> would start tg's piggyback now, asked quietly: the
     /// drag's checks (<see cref="ClimbIn.DropPasses"/>) and <c>mouse_buckle_handling</c>'s way to <c>piggyback</c> (human.dm:870): the carrier
@@ -242,6 +250,13 @@ public static class RadialExtras
         ArgumentNullException.ThrowIfNull(player);
         if (!player.dm_connected || player.gc_destroyed != null || player.mob is not mob user || target == null)
             return;
+        // DEVIATION(DV1754): the Alt-left shortcut selects the offered Carry entry. A stale choice does nothing.
+        if (target is mob_living_carbon && ClientSeam.Ss14Faithful(user) && label == I18n.T("Carry"))
+        {
+            if (CanSs14Carry(user, target))
+                ClientSeam.Click(player, target, ClientSeam.ClickParams(LEFT_CLICK, false, false, true, 16, 16) + ";" + Ss14CarryClickParam + "=1");
+            return;
+        }
         if (target is obj_item own)
         {
             // DV694: tg's click on the item's action button of that name, as the button's own click (its can_use, cooldown and Trigger)

@@ -34,6 +34,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - The switch hands and drop tutorials are off for now, until they work better in first person.
 - MetaStation Tall, the arrivals, labor, mining, pirate and box emergency shuttles and the box white ship: signs, lights, cameras and wall fixtures placed better, by Tamuren.
 - In SS14 faithful, repeated Ctrl+left clicks tighten grabs outside combat mode, and Stop Pulling (H by default) releases them.
+- In SS14 faithful, Alt+left-click starts a fireman carry on an eligible downed person already held in an aggressive grab.
 
 ### Fixed
 

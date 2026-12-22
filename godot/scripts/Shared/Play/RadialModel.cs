@@ -159,7 +159,8 @@ public readonly record struct RadialEntry(RadialKind Kind, string Label, ClickBu
 
     // DV891: the server's Carry (a drop of the grabbed body onto oneself) and Piggyback (a drop of oneself onto the grabber), told apart from
     // Strip and Buckle by their English labels (RadialExtras.cs), as InteractToSit tells Buckle
-    private const string CarryLabel = "Carry", PiggybackLabel = "Piggyback";
+    internal const string CarryLabel = "Carry";
+    private const string PiggybackLabel = "Piggyback";
 
     /// <summary>DV891: the server's Carry, a drop of the grabbed body onto oneself that lifts him (no strip window opens for it).</summary>
     public bool Carries => Kind == RadialKind.DropOntoSelf && Label == CarryLabel;

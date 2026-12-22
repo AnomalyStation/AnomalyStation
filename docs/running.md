@@ -73,6 +73,7 @@ Open the belt like any other storage to see all its contents. The retired belt s
 | Middle click, X / Shift+X | swap hands / swap the items in your hands |
 | Q / R / E / Z / G | drop / throw the held item at the crosshair / quick equip / use the held item (tg's activate in hand) / give |
 | Ctrl+E / Alt+E or Alt+left click / Alt+Z | use what is under the crosshair with an empty hand, even while holding something (a mob only out of combat mode) / alt-click it / alt-click the held item |
+| Alt+left click (SS14 faithful) | carry the lying person beside you whom you hold in an aggressive grab, when Carry is offered; the drop key sets them down. Elsewhere it is the usual alt-click |
 | Shift+B / Shift+E / Ctrl+1 / Ctrl+2 / Shift+Q | quick equip into or out of the backpack / belt / left pocket / right pocket / suit storage |
 | 1 to 6 or keypad 1 to 6 / Shift+1 to 9 | Default equipment slots in order (suit storage, ID, worn belt, back, left pocket, right pocket) / abilities |
 | 1 to 9 / keypad 1 to 6 | SS14 faithful abilities / equipment slots in the same order. Classic TG uses the number row for equipment and keeps its keypad targeting keys. |

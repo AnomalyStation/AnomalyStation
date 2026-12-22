@@ -54,10 +54,27 @@ public partial class mob_living : mob
     // tg: code/_onclick/click_alt.dm:27
     public override async DmTask<object> base_click_alt(atom target = null)
     {
+        DmList click = dm_attack_target == target && dm_attack_tick == World.Current.Tick ? dm_attack_modifiers : null;
+        bool carry = Dm.truthy(LAZYACCESS(click, RadialExtras.Ss14CarryClickParam));
+        if (carry && !RadialExtras.CanSs14Carry(this, target))
+            return TRUE;
+
         object dot = null;
         dot = await base.base_click_alt(target);
         if (Dm.truthy(dot))
             return dot;
+
+        // DEVIATION(DV1754): a checked Carry choice still goes through the native Alt hooks, then the usual drag.
+        // Recheck after the hooks and consume a stale choice even if it can no longer start a drag.
+        if (carry)
+        {
+            if (RadialExtras.CanSs14Carry(this, target))
+            {
+                string drag = ClientSeam.DropParams(LEFT_CLICK, false, false, false, 16, 16, null);
+                ClientSeam.Drop(client, target, this, drag, drag, 255);
+            }
+            return TRUE;
+        }
 
         return await try_open_loot_panel_on(target);
     }

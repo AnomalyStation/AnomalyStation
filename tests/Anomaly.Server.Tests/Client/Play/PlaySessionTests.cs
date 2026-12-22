@@ -72,6 +72,59 @@ public class PlaySessionTests
     }
 
     [Theory]
+    [InlineData(true, ContextHintAction.DropOntoSelf, ActionKind.ContextPick)]
+    [InlineData(false, ContextHintAction.DropOntoSelf, ActionKind.Click)]
+    [InlineData(true, ContextHintAction.DropSelf, ActionKind.Click)]
+    public void Carry_mouse_routing_requires_the_current_targets_carry_offer(bool matchingTarget, ContextHintAction offered, ActionKind expected)
+    {
+        (RecordingFeed feed, PlayRig rig) = Rig();
+        rig.Run(0.5);
+        rig.Session.Options.LoadControlPreset(ControlPreset.Ss14);
+        var target = new ClickTarget(TargetKind.Entity, feed.OwnEntity + 100, 0, 0, 0);
+        Assert.True(rig.Session.Hover(target, 1));
+        feed.Actions.Clear();
+        var hints = new ContextHintsMessage { TargetKind = TargetKind.Entity, Target = matchingTarget ? target.Id : target.Id + 1 };
+        hints.Hints.Add(new ContextHint(ClickButton.Left, ClickModifiers.None, "Carry", offered));
+        rig.Session.HintsArrived(hints);
+
+        Assert.True(rig.Session.Click(target, ClickButton.Left, ClickModifiers.Alt, carryShortcut: true));
+        ActionMessage sent = Assert.Single(feed.Actions, action => action.Kind is ActionKind.ContextPick or ActionKind.Click);
+        Assert.Equal(expected, sent.Kind);
+        Assert.Equal(target.Id, sent.Target);
+        if (expected == ActionKind.ContextPick)
+            Assert.Equal("Carry", sent.Text);
+        else
+            Assert.Equal(ClickModifiers.Alt, sent.Modifiers);
+    }
+
+    [Theory]
+    [InlineData(ClickModifiers.Alt, false)]
+    [InlineData(ClickModifiers.Ctrl, false)]
+    [InlineData(ClickModifiers.None, true)]
+    public void Alt_fallback_and_grip_routes_keep_the_server_hover(ClickModifiers modifiers, bool radialGrip)
+    {
+        (RecordingFeed feed, PlayRig rig) = Rig();
+        rig.Run(0.5);
+        rig.Session.Options.LoadControlPreset(ControlPreset.Ss14);
+        var target = new ClickTarget(TargetKind.Entity, feed.OwnEntity + 100, 0, 0, 0);
+        Assert.True(rig.Session.Hover(target, 1));
+        var hints = new ContextHintsMessage { TargetKind = TargetKind.Entity, Target = target.Id };
+        hints.Hints.Add(new ContextHint(ClickButton.Left, ClickModifiers.Ctrl, "Grip"));
+        rig.Session.HintsArrived(hints);
+        rig.Session.Keybinding(KeybindingCode.ViewPetCommands);
+
+        if (radialGrip)
+            Assert.True(rig.Session.ContextPick(target, "Grip"));
+        else
+            Assert.True(rig.Session.Click(target, ClickButton.Left, modifiers, carryShortcut: modifiers == ClickModifiers.Alt));
+
+        Assert.False(rig.Session.Hover(target, 1.6)); // the held pet menu suppresses same-target repeats
+        Assert.True(rig.Session.Hover(ClickTarget.None, 1.7));
+        Assert.Single(feed.Actions, action => action.Kind == ActionKind.Hover);
+        Assert.Single(feed.Actions, action => action.Kind == ActionKind.Unhover);
+    }
+
+    [Theory]
     [InlineData(ClickButton.Left)]
     [InlineData(ClickButton.Middle)]
     public void WorldActionListEndsAnExistingMouseHoldExactlyOnce(ClickButton button)
