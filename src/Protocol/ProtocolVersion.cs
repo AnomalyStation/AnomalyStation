@@ -290,7 +290,8 @@ public static class ProtocolVersion
     /// (InventoryFitsAsk) and the server answers with tg's checks (InventoryFits): the own slots, hands and storages, the strip window's slots.
     /// Version 124 (docs/ai/specs/protocol.md section 128; MessagesV124.cs): a MapGrid cell's blob bit (the cell flags grow past a byte;
     /// a Delta's cell flags change is a varint) and the own motion parameters' PassesBlob (bit 2 of the passes-flaps byte): the client
-    /// predicts tg's blob tiles stopping the crew and letting the blob's creatures through.
+    /// predicts tg's blob tiles stopping the crew and letting the blob's creatures through; and a window's string holds up to 8192 bytes
+    /// (Limits.MaxUiStringBytes, as a resource), so the Antagonists page's three-figure pictures reach the client.
     public const ushort Current = 124;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>

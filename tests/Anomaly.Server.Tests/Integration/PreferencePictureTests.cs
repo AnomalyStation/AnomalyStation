@@ -101,4 +101,37 @@ public class PreferencePictureTests
         Assert.Equal((96, 96), (width, height));
         Assert.True(opaque > 96 * 24, "the head and chest fill a third of the picture: " + opaque);
     }
+
+    // The Antagonists page (tg's create_spritesheets): every picture fits a window string, three dressed figures too (the operatives',
+    // over 7 KB), and the client draws it; a hairstyle keeps its state through the flattening (the spy's CIA hair was the face file's ""
+    // state, tg's ERROR sprite)
+    [Fact]
+    public void Every_antagonists_picture_reaches_the_window_and_draws_with_its_hair()
+    {
+        using var rig = new BotServerRig(strict: true);
+        var pictures = new List<(string Key, string Resource, string State)>();
+        using (rig.World.Enter())
+        {
+            var create = typeof(datum_preferences).GetMethod("datum_asset_spritesheet_batched_antagonists_create_spritesheets",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+            DmList sheet = Anomaly.Core.Kernel.Waiting.NoSleep((Anomaly.Core.Kernel.DmTask<DmList>)create.Invoke(null, null));
+            foreach (object key in Dm.each(sheet))
+            {
+                var picture = (icon)sheet[key];
+                pictures.Add(((string)key, picture.dm_resource(), picture.dm_state));
+            }
+        }
+        foreach (string key in new[] { "operative", "clownoperative", "headrevolutionary", "bloodbrother", "fugitive", "spy", "glitch" })
+            Assert.Contains(pictures, p => p.Key == key);
+        Assert.All(pictures, p => Assert.True(System.Text.Encoding.UTF8.GetByteCount(p.Resource) <= Limits.MaxUiStringBytes, $"{p.Key}: {p.Resource.Length} bytes"));
+        Assert.All(pictures, p => Assert.DoesNotContain("human_face.dmi,,", p.Resource, StringComparison.Ordinal));
+        Assert.Contains("human_face.dmi,hair_cia", pictures.Single(p => p.Key == "spy").Resource, StringComparison.Ordinal);
+
+        string root = Anomaly.Server.Tests.M3Maps.I1d.MetaPictureTests.IconRoot();
+        if (root == null)
+            return;
+        var library = new IconLibrary(new DirectoryIconFiles(root));
+        foreach (var (key, resource, state) in pictures)
+            Assert.True(Opaque(library, (resource, state), out _, out _) > 0, key + " draws nothing");
+    }
 }

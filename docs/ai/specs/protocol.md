@@ -4076,6 +4076,10 @@ cell flags change carries its flags as a varint instead of a byte. **OwnBlock mo
 bit 2, `MotionParams.PassesBlob` (`LocomotionSeam.PassesBlob`: `PASSBLOB` in the mob's `pass_flags`); any bit but 1 and 2 is refused.
 A capsule with it treats a blob cell as open on the server and in the prediction; everyone else stops at it as before.
 
+**Window strings**: a string in a window's payload holds up to 8192 bytes (`Limits.MaxUiStringBytes`, was 4096), as much as a
+resource: a picture's recipe sent in a window's data (the preferences' Antagonists page: the operatives' three dressed figures are over
+7 KB) was cut at 4096 and drew nothing. A browser page's HTML goes in pieces of that size.
+
 Tests: `Protocol/ProtocolV124Tests` (the bit and the flag round-trip), `Motion/BlobMotionTests` (the crew stop, a blob creature passes, a
 wall stays a wall), `Integration/MispredictReproTests.WalkingIntoABlobTileAndABlobCreaturePassingItArePredicted` (no correction walking
 into a blob tile, nor walking through it with `PASSBLOB`).

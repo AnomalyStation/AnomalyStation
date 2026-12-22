@@ -323,7 +323,9 @@ public static partial class Dm
         {
             if (state is not string text)
                 throw new DmRuntimeException("icon(): the icon state is not text: " + KindOf(state));
-            made.dm_state = text;
+            // BYOND names the one state of icon(file, state) "": icon(that_icon, "") (getFlatIcon's copy of a hair overlay) keeps it
+            if (!(text.Length == 0 && icon is DmShim.icon { dm_state: not null }))
+                made.dm_state = text;
         }
         if (dir != null)
         {

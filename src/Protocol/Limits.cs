@@ -444,8 +444,9 @@ public static class Limits
     /// <summary>The byte cap of a window's title (tg's <c>title</c>: usually the object's name).</summary>
     public const int MaxUiTitleBytes = 256;
 
-    /// <summary>The byte cap of one string in a payload (a name, a message, a description).</summary>
-    public const int MaxUiStringBytes = 4096;
+    /// <summary>The byte cap of one string in a payload (a name, a message, a description); a picture's recipe in it is a resource, so it
+    /// holds one as long as <see cref="MaxResourceBytes"/> (the Antagonists page's three-figure pictures are over 7 KB).</summary>
+    public const int MaxUiStringBytes = MaxResourceBytes;
 
     /// <summary>The byte cap of an object's field name.</summary>
     public const int MaxUiKeyBytes = 128;
