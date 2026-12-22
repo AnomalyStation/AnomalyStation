@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Admins: the secrets menu's remaining fun buttons work, such as Reset Thunderdome, Summon Guns, custom portal storms and Everyone is the Antag.
 - Clicking the mind control alert reads you the order again; the AI's hacking alert jumps to the APC.
 - Admins: Stealth Mode, Invisimin, Library Management, Load Circuit and RETA Door Access are in the verb list.
 - Snow keeps footprints; party button, teambuilding machines, hivebot beacons, instant doors, bump teleporters, engravings and stickers work.

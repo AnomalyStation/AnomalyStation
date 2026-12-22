@@ -40201,6 +40201,8 @@ public static partial class TypeOrder
 33948	f300
 33953	f175
 33955	f150
+#extras_enabled
+12511	n
 #eye_color_left
 29696	s#FF0000
 29697	s#000000

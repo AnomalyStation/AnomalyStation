@@ -9,11 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The panel and its buttons but the ones whose systems are not translated: they tell the admin and leave a deferred leaf (the
-// `deferred` helper below): the lists of bombers, signalers, law changes, the manifest, DNA and fingerprints, the
-// Thunderdome reset, Anonymous Names, Triple AI, There Can Be Only One, Summon Guns, Magic and Events, the Tower of Babel, the Custom
-// Portal Storm, Everyone is the antag, Chinese Cartoons, Make N.E.R.D. and Fully Immerse. The deferred buttons
-// leave out their blackbox counts. Not translated: the everyone_is_an_antag_controller (it needs the antagonists of the deferred button).
+// The panel and its buttons; the longer "fun" ones are in secrets.fun.cs. The lists of bombers, signalers, law changes, the manifest,
+// DNA and fingerprints are those of the admin tools.
 
 public static partial class GlobalProcs
 {
@@ -217,7 +214,7 @@ public partial class datum_secrets_menu : datum
                 break;
             }
             case "tdomereset":
-                deferred(user, "Reset Thunderdome", "the thunderdome map template");
+                await reset_thunderdome();
                 break;
 
             case "set_name":
@@ -347,7 +344,8 @@ public partial class datum_secrets_menu : datum
             case "anon_name":
                 if (!funmin)
                     return dot;
-                deferred(user, "Anonymous Names", "anonymousnames.dm");
+                await holder.anon_names();
+                SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("Anonymous Names"));
                 break;
             case "tripleAI":
                 if (!funmin)
@@ -370,23 +368,52 @@ public partial class datum_secrets_menu : datum
             case "guns":
                 if (!funmin)
                     return dot;
-                deferred(user, "Summon Guns", "summon_guns");
+                SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("Summon Guns"));
+                object answer_guns = await tgui_alert(usr, "Do you want this to create survivors antagonists?", "", Dm.list("No Antags", "Some Antags", "All Antags!"));
+                summon_guns(holder.mob, Dm.eq(answer_guns, "Some Antags") ? 25 : Dm.eq(answer_guns, "All Antags!") ? 100 : 0);
                 break;
             case "magic":
                 if (!funmin)
                     return dot;
-                deferred(user, "Summon Magic", "summon_magic");
+                SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("Summon Magic"));
+                object answer_magic = await tgui_alert(usr, "Do you want this to create magician antagonists?", "", Dm.list("No Antags", "Some Antags", "All Antags!"));
+                summon_magic(holder.mob, Dm.eq(answer_magic, "Some Antags") ? 25 : Dm.eq(answer_magic, "All Antags!") ? 100 : 0);
                 break;
             case "towerOfBabel":
             case "cureTowerOfBabel":
                 if (!funmin)
                     return dot;
-                deferred(user, "Tower of Babel", "the mass tower of babel");
+                if (Dm.eq(action, "cureTowerOfBabel"))
+                    holder.tower_of_babel_undo();
+                else if (Dm.eq(await tgui_alert(usr, "Would you like to randomize language for everyone?", "", Dm.list("Yes", "No")), "Yes"))
+                {
+                    SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("Tower of babel"));
+                    await holder.tower_of_babel();
+                }
                 break;
             case "events":
                 if (!funmin)
                     return dot;
-                deferred(user, "Summon Events", "summon_events");
+                if (Dm.truthy(SSevents.wizardmode))
+                {
+                    object events_choice = await tgui_alert(usr, "What would you like to do?", "", Dm.list("Intensify Summon Events", "Turn Off Summon Events", "Nothing"));
+                    if (Dm.eq(events_choice, "Intensify Summon Events"))
+                    {
+                        summon_events(holder);
+                        SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("Summon Events", "Intensify"));
+                    }
+                    else if (Dm.eq(events_choice, "Turn Off Summon Events"))
+                    {
+                        SSevents.toggleWizardmode();
+                        SSevents.resetFrequency();
+                        SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("Summon Events", "Disable"));
+                    }
+                }
+                else if (Dm.eq(await tgui_alert(usr, "Do you want to toggle summon events on?", "", Dm.list("Yes", "No")), "Yes"))
+                {
+                    summon_events(holder);
+                    SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("Summon Events", "Enable"));
+                }
                 break;
 
             case "eagles":
@@ -494,7 +521,7 @@ public partial class datum_secrets_menu : datum
             case "customportal":
                 if (!funmin)
                     return dot;
-                deferred(user, "Custom Portal Storm", "the pref-like picker window");
+                await custom_portal_storm();
                 break;
 
             case "changebombcap":
@@ -552,7 +579,31 @@ public partial class datum_secrets_menu : datum
             case "antag_all":
                 if (!funmin)
                     return dot;
-                deferred(user, "Everyone is the antag", "the antagonists of the wizard, ninja, cult, heretic and nightmare");
+                if (!Dm.truthy(SSticker.HasRoundStarted()))
+                {
+                    await tgui_alert(usr, "The game hasn't started yet!");
+                    return dot;
+                }
+                if (GLOB.everyone_an_antag != null
+                    && !Dm.eq(await tgui_alert(usr, "The everyone is antag secret has already been triggered. Do you want to stack antags?", "DANGER ZONE. Are you sure about this?", Dm.list("Confirm", "Abort")), "Confirm"))
+                    return dot;
+
+                object chosen_antag = await tgui_input_list(usr, "Choose antag", "Chose antag", Dm.list(ROLE_TRAITOR, ROLE_CHANGELING, ROLE_HERETIC, ROLE_CULTIST, ROLE_NINJA, ROLE_WIZARD, ROLE_NIGHTMARE));
+                if (!Dm.truthy(chosen_antag))
+                    return dot;
+                object objective = await tgui_input_text(usr, "Enter an objective", "Objective");
+                if (!Dm.truthy(objective))
+                    return dot;
+                if (!Dm.eq(await tgui_alert(usr, Dm.text("Make everyone in to [] with objective: []", chosen_antag, objective), "Are you sure about this?", Dm.list("Confirm", "Abort")), "Confirm"))
+                    return dot;
+                float keep_generic_objecives = Dm.eq(await tgui_alert(usr, "Generate normal objectives?", "Give default objectives?", Dm.list("Yes", "No")), "Yes") ? TRUE : FALSE;
+
+                GLOB.everyone_an_antag = (datum_everyone_is_an_antag_controller)await Dm.new_async(typeof(datum_everyone_is_an_antag_controller), chosen_antag, objective, keep_generic_objecives);
+                SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list(Dm.text("[] All", chosen_antag), objective));
+                foreach (mob_living player in Dm.each<mob_living>(GLOB.player_list.Copy()))
+                    await GLOB.everyone_an_antag.make_antag(null, player);
+                message_admins(span_adminnotice(Dm.text("[] used everyone is antag secret. Antag is []. Objective is []. Generate default objectives: []", key_name_admin(holder), chosen_antag, objective, keep_generic_objecives)));
+                log_admin(Dm.text("[] used everyone is antag secret: [] . Objective is []. Generate default objectives: []. ", key_name(holder), chosen_antag, objective, keep_generic_objecives));
                 break;
             case "massbraindamage":
                 if (!funmin)
@@ -571,7 +622,7 @@ public partial class datum_secrets_menu : datum
             case "anime":
                 if (!funmin)
                     return dot;
-                deferred(user, "Chinese Cartoons", "the seifuku and the cat ears");
+                await chinese_cartoons();
                 break;
             case "masspurrbation":
                 if (!funmin)
@@ -591,10 +642,21 @@ public partial class datum_secrets_menu : datum
             case "unmassimmerse":
                 if (!funmin)
                     return dot;
-                deferred(user, "Fully Immerse Everyone", "manual breathing and blinking");
+                if (Dm.eq(action, "massimmerse"))
+                {
+                    await mass_immerse();
+                    message_admins(Dm.text("[] has Fully Immersed everyone!", key_name_admin(holder)));
+                    log_admin(Dm.text("[] has Fully Immersed everyone.", key_name(holder)));
+                }
+                else
+                {
+                    await mass_immerse(remove: TRUE);
+                    message_admins(Dm.text("[] has Un-Fully Immersed everyone!", key_name_admin(holder)));
+                    log_admin(Dm.text("[] has Un-Fully Immersed everyone.", key_name(holder)));
+                }
                 break;
             case "makeNerd":
-                deferred(user, "Make N.E.R.D.", "the drone");
+                await make_nerd();
                 break;
             case "mass_heal":
             {
@@ -683,14 +745,6 @@ public partial class datum_secrets_menu : datum
         if (holder != null)
             log_admin(Dm.text("[] used secret: [].", key_name(holder), action));
         return dot;
-    }
-
-    // PORT: a button whose system is not translated tells the admin and leaves a deferred leaf
-    private static void deferred(mob user, string what, string needs)
-    {
-        to_chat(user, span_warning(Dm.text("[] is not ported yet (it needs []).", what, needs)), confidential: TRUE);
-        // one deferred leaf per button, so each is counted in the world log
-        Dm.Deferred(Dm.text("code/modules/admin/verbs/secrets.dm:[]", what), Dm.text("secrets menu: []", what));
     }
 
     // locate(type) in SSevents.control

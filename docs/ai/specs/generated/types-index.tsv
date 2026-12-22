@@ -408,7 +408,7 @@ proc	/	convert_integer_to_words	code/__HELPERS/text.dm:940	number,capitalise	yes
 proc	/	convert_list_to_filter	code/__HELPERS/filters.dm:371	list_filter	yes	full	global
 proc	/	convert_notes_sql	code/modules/admin/sql_message_system.dm:722	ckey	no	-	global
 proc	/	convert_ph_to_readable_color	code/__HELPERS/reagents.dm:92	pH	yes	full	global
-proc	/	coords2turf	code/__HELPERS/_lists.dm:1227	coords	yes	skeleton	global
+proc	/	coords2turf	code/__HELPERS/_lists.dm:1227	coords	yes	full	global
 proc	/	copy_appearance_filter_overlays	code/__HELPERS/icons.dm:1368	appearance_to_copy	no	-	global
 proc	/	cosmic_trail_based_on_passive	code/datums/elements/effect_trail.dm:32	source	yes	full	global
 proc	/	costly_icon2html	code/__HELPERS/icons.dm:1069	thing,target,sourceonly	yes	full	global
@@ -496,7 +496,7 @@ proc	/	display_unread_notes	code/modules/admin/sql_message_system.dm:697	display
 proc	/	do_after	code/datums/timed_actions.dm:211	user,delay,target,timed_action_flags,show_progress,extra_checks,interaction_key,max_interact_count,cog_icon,cog_iconstate,bar_override	yes	full	global
 proc	/	do_chem_smoke	code/game/objects/effects/effect_system/fluid_spread/effects_smoke.dm:400	range,holder,location,reagent_type,reagent_volume,carry,carry_limit,log,amount,smoke_type,silent	yes	full	global
 proc	/	do_foam	code/game/objects/effects/effect_system/fluid_spread/effects_foam.dm:188	range,holder,location,reagent_type,reagent_volume,carry,amount,log,foam_type,result_type,stop_reactions,reagent_scale	yes	full	global
-proc	/	do_portal_spawn	code/modules/admin/verbs/secrets.dm:741	loc,mobtype,numtospawn,portal_appearance,players,humanoutfit	no	-	global
+proc	/	do_portal_spawn	code/modules/admin/verbs/secrets.dm:741	loc,mobtype,numtospawn,portal_appearance,players,humanoutfit	yes	full	global
 proc	/	do_smoke	code/game/objects/effects/effect_system/fluid_spread/effects_smoke.dm:170	range,holder,location,amount,smoke_type,effect_type,log	yes	full	global
 proc	/	do_sparks	code/game/objects/effects/effect_system/effects_sparks.dm:8	number,cardinal_only,source,holder,spark_type	yes	full	global
 proc	/	do_sweep	code/game/objects/items/tools/janitorial/broom.dm:85	broomer,user,target,sweep_dir	yes	full	global
@@ -948,7 +948,7 @@ proc	/	is_mononym	code/__HELPERS/names.dm:391	given_name	no	-	global
 proc	/	is_on_a_planet	code/__HELPERS/levels.dm:35	what	yes	full	global
 proc	/	is_ooc_filtered	code/__HELPERS/chat_filter.dm:31	message	yes	full	global
 proc	/	is_path_in_list	code/__HELPERS/_lists.dm:314	path_to_check,list_to_check,zebra	yes	full	global
-proc	/	is_safe_turf	code/datums/helper_datums/teleport.dm:174	random_location,extended_safety_checks,dense_atoms,no_teleport	yes	partial	global
+proc	/	is_safe_turf	code/datums/helper_datums/teleport.dm:174	random_location,extended_safety_checks,dense_atoms,no_teleport	yes	full	global
 proc	/	is_soft_ic_filtered	code/__HELPERS/chat_filter.dm:19	message	yes	full	global
 proc	/	is_soft_ic_filtered_for_pdas	code/__HELPERS/chat_filter.dm:78	message	yes	full	global
 proc	/	is_soft_ooc_filtered	code/__HELPERS/chat_filter.dm:40	message	yes	full	global
@@ -970,7 +970,7 @@ proc	/	isvineimmune	code/modules/events/space_vines/vine_controller.dm:162	targe
 proc	/	join_admin_ranks	code/modules/admin/admin_ranks.dm:237	ranks	yes	full	global
 proc	/	json_deserialize_datum	code/datums/datum.dm:256	jsonlist,options,target_type,strict_target_type	yes	skeleton	global
 proc	/	json_serialize_datum	code/datums/datum.dm:247	D,options	yes	skeleton	global
-proc	/	key_name	code/__HELPERS/logging/_logging.dm:161	whom,include_link,include_name	yes	partial	global
+proc	/	key_name	code/__HELPERS/logging/_logging.dm:161	whom,include_link,include_name	yes	full	global
 proc	/	key_name_admin	code/__HELPERS/logging/_logging.dm:243	whom,include_name	yes	full	global
 proc	/	key_name_and_tag	code/__HELPERS/logging/_logging.dm:246	whom,include_link,include_name	yes	full	global
 proc	/	keywords_lookup	code/modules/admin/verbs/adminhelp.dm:962	msg,external	yes	full	global
@@ -1089,7 +1089,7 @@ proc	/	make_new_construct	code/modules/antagonists/wizard/equipment/soulstone.dm
 proc	/	make_new_construct_from_class	code/modules/antagonists/wizard/equipment/soulstone.dm:482	construct_class,theme,target,creator,cultoverride,loc_override	yes	full	global
 proc	/	make_tuple	code/__HELPERS/maths.dm:209	number	yes	full	global
 proc	/	make_types_fancy	code/__HELPERS/type_processing.dm:93	types	yes	full	global
-proc	/	mass_immerse	code/modules/admin/verbs/admin.dm:257	remove	no	-	global
+proc	/	mass_immerse	code/modules/admin/verbs/admin.dm:257	remove	yes	full	global
 proc	/	mass_purrbation	code/modules/mob/living/carbon/human/species_types/felinid.dm:39		yes	full	global
 proc	/	mass_remove_purrbation	code/modules/mob/living/carbon/human/species_types/felinid.dm:44		yes	full	global
 proc	/	material_insertion_animation	code/game/objects/effects/material_insert.dm:7	material	yes	full	global
@@ -1189,7 +1189,7 @@ proc	/	populate_spontaneous_fish_traits	code/modules/fishing/fish/fish_traits.dm
 proc	/	populate_total_uf_len_by_block	code/datums/dna/dna.dm:20		yes	full	global
 proc	/	populate_total_ui_len_by_block	code/datums/dna/dna.dm:9		yes	full	global
 proc	/	populate_virtual_areas	code/modules/bitrunning/areas.dm:80		yes	full	global
-proc	/	portal_announce	code/modules/admin/verbs/secrets.dm:729	announcement,playlightning	no	-	global
+proc	/	portal_announce	code/modules/admin/verbs/secrets.dm:729	announcement,playlightning	yes	full	global
 proc	/	power_fail	code/__HELPERS/game.dm:314	duration_min,duration_max	yes	full	global
 proc	/	power_failure	code/game/gamemodes/events.dm:9		yes	full	global
 proc	/	power_restore	code/game/gamemodes/events.dm:47		yes	full	global
@@ -1567,7 +1567,7 @@ proc	/	unvalidated_client_error	code/__HELPERS/clients.dm:16	target	yes	full	glo
 proc	/	update_all_doors_reta_lights	code/modules/reta/reta_system.dm:274		yes	full	global
 proc	/	update_all_security_huds	code/game/data_huds.dm:346		yes	full	global
 proc	/	update_cable_icons_on_turf	code/modules/power/power.dm:380	T	yes	full	global
-proc	/	update_config_movespeed_type_lookup	code/_globalvars/lists/mobs.dm:107	update_mobs	yes	skeleton	global
+proc	/	update_config_movespeed_type_lookup	code/_globalvars/lists/mobs.dm:107	update_mobs	yes	full	global
 proc	/	update_everything_flag_in_db	code/modules/admin/admin_ranks.dm:353		no	-	global
 proc	/	update_matching_security_huds	code/game/data_huds.dm:338	perp_name	yes	full	global
 proc	/	update_midnight_rollover	code/__HELPERS/time.dm:19		yes	full	global
@@ -9423,9 +9423,9 @@ type	/datum/config_entry/keyed_list/roundstart_races	/datum/config_entry/keyed_l
 proc	/datum/config_entry/keyed_list/roundstart_races	ValidateListEntry	code/controllers/configuration/entries/game_options.dm:120	key_name,key_value	no	-	proc
 type	/datum/config_entry/keyed_list/roundstart_no_hard_check	/datum/config_entry/keyed_list	code/controllers/configuration/entries/game_options.dm:128	inert	datum_config_entry_keyed_list_roundstart_no_hard_check	0	0
 proc	/datum/config_entry/keyed_list/roundstart_no_hard_check	ValidateListEntry	code/controllers/configuration/entries/game_options.dm:131	key_name,key_value	no	-	proc
-type	/datum/config_entry/keyed_list/multiplicative_movespeed	/datum/config_entry/keyed_list	code/controllers/configuration/entries/game_options.dm:202	inert	datum_config_entry_keyed_list_multiplicative_movespeed	0	0
-proc	/datum/config_entry/keyed_list/multiplicative_movespeed	ValidateAndSet	code/controllers/configuration/entries/game_options.dm:209		no	-	proc
-proc	/datum/config_entry/keyed_list/multiplicative_movespeed	vv_edit_var	code/controllers/configuration/entries/game_options.dm:214	var_name,var_value	no	-	proc
+type	/datum/config_entry/keyed_list/multiplicative_movespeed	/datum/config_entry/keyed_list	code/controllers/configuration/entries/game_options.dm:202	live	datum_config_entry_keyed_list_multiplicative_movespeed	1	0
+proc	/datum/config_entry/keyed_list/multiplicative_movespeed	ValidateAndSet	code/controllers/configuration/entries/game_options.dm:209		yes	full	proc
+proc	/datum/config_entry/keyed_list/multiplicative_movespeed	vv_edit_var	code/controllers/configuration/entries/game_options.dm:214	var_name,var_value	yes	full	proc
 type	/datum/config_entry/keyed_list/gateway_delays_by_id	/datum/config_entry/keyed_list	code/controllers/configuration/entries/game_options.dm:284	live	datum_config_entry_keyed_list_gateway_delays_by_id	0	0
 type	/datum/config_entry/keyed_list/specified_laws	/datum/config_entry/keyed_list	code/controllers/configuration/entries/game_options.dm:312	live	datum_config_entry_keyed_list_specified_laws	0	0
 type	/datum/config_entry/keyed_list/random_laws	/datum/config_entry/keyed_list	code/controllers/configuration/entries/game_options.dm:316	live	datum_config_entry_keyed_list_random_laws	0	0
@@ -26551,7 +26551,7 @@ type	/datum/material_property/teleporting	/datum/material_property	code/datums/m
 proc	/datum/material_property/teleporting	get_descriptor	code/datums/materials/properties/optional.dm:168	value	yes	full	proc
 proc	/datum/material_property/teleporting	get_tooltip	code/datums/materials/properties/optional.dm:171	value	yes	full	proc
 proc	/datum/material_property/teleporting	attach_to	code/datums/materials/properties/optional.dm:174	material	yes	full	proc
-proc	/datum/material_property/teleporting	on_contact	code/datums/materials/properties/optional.dm:185	source,object,target,user,def_zone,skin_contact	yes	partial	proc root
+proc	/datum/material_property/teleporting	on_contact	code/datums/materials/properties/optional.dm:185	source,object,target,user,def_zone,skin_contact	yes	full	proc root
 type	/datum/material_property/penetrating	/datum/material_property	code/datums/materials/properties/optional.dm:210	live	datum_material_property_penetrating	1	0
 proc	/datum/material_property/penetrating	get_descriptor	code/datums/materials/properties/optional.dm:213	value	yes	full	proc
 proc	/datum/material_property/penetrating	get_tooltip	code/datums/materials/properties/optional.dm:216	value	yes	full	proc
@@ -33865,12 +33865,12 @@ proc	/datum/secrets_menu	ui_close	code/modules/admin/verbs/secrets.dm:27		yes	fu
 proc	/datum/secrets_menu	ui_interact	code/modules/admin/verbs/secrets.dm:30	user,ui	yes	full	proc
 proc	/datum/secrets_menu	ui_data	code/modules/admin/verbs/secrets.dm:36	user	yes	full	proc
 proc	/datum/secrets_menu	ui_act	code/modules/admin/verbs/secrets.dm:44	action,params,ui,state	yes	full	proc
-type	/datum/everyone_is_an_antag_controller	/datum	code/modules/admin/verbs/secrets.dm:779	inert	datum_everyone_is_an_antag_controller	0	0
-proc	/datum/everyone_is_an_antag_controller	New	code/modules/admin/verbs/secrets.dm:783	chosen_antag,objective,keep_generic_objecives	no	-	proc
-proc	/datum/everyone_is_an_antag_controller	Destroy	code/modules/admin/verbs/secrets.dm:790		no	-	proc
-proc	/datum/everyone_is_an_antag_controller	assign_admin_objective_and_antag	code/modules/admin/verbs/secrets.dm:794	player,antag_datum	no	-	proc root
-proc	/datum/everyone_is_an_antag_controller	make_antag_delay	code/modules/admin/verbs/secrets.dm:801	source,player	no	-	proc root
-proc	/datum/everyone_is_an_antag_controller	make_antag	code/modules/admin/verbs/secrets.dm:806	source,player	no	-	proc root
+type	/datum/everyone_is_an_antag_controller	/datum	code/modules/admin/verbs/secrets.dm:779	live	datum_everyone_is_an_antag_controller	1	0
+proc	/datum/everyone_is_an_antag_controller	New	code/modules/admin/verbs/secrets.dm:783	chosen_antag,objective,keep_generic_objecives	yes	full	proc
+proc	/datum/everyone_is_an_antag_controller	Destroy	code/modules/admin/verbs/secrets.dm:790		yes	full	proc
+proc	/datum/everyone_is_an_antag_controller	assign_admin_objective_and_antag	code/modules/admin/verbs/secrets.dm:794	player,antag_datum	yes	full	proc root
+proc	/datum/everyone_is_an_antag_controller	make_antag_delay	code/modules/admin/verbs/secrets.dm:801	source,player	yes	full	proc root
+proc	/datum/everyone_is_an_antag_controller	make_antag	code/modules/admin/verbs/secrets.dm:806	source,player	yes	full	proc root
 type	/datum/select_equipment	/datum	code/modules/admin/verbs/selectequipment.dm:19	inert	datum_select_equipment	1	0
 proc	/datum/select_equipment	New	code/modules/admin/verbs/selectequipment.dm:37	_user,target	yes	full	proc
 proc	/datum/select_equipment	ui_interact	code/modules/admin/verbs/selectequipment.dm:45	user,ui	yes	full	proc
@@ -40422,7 +40422,7 @@ proc	/datum/escape_menu	build_admin_list	code/modules/escape_menu/escape_menu.dm
 proc	/datum/escape_menu	build_player_list	code/modules/escape_menu/escape_menu.dm:169		yes	full	proc root
 proc	/datum/escape_menu	build_ignored_offline	code/modules/escape_menu/escape_menu.dm:181		yes	full	proc root
 proc	/datum/escape_menu	send_update	code/modules/escape_menu/escape_menu.dm:189	data	yes	full	proc root
-proc	/datum/escape_menu	on_message	code/modules/escape_menu/escape_menu.dm:192	type,payload,href_list	yes	partial	proc root
+proc	/datum/escape_menu	on_message	code/modules/escape_menu/escape_menu.dm:192	type,payload,href_list	yes	full	proc root
 type	/datum/anomaly_placer	/datum	code/modules/events/anomaly/anomaly_placer.dm:7	live	datum_anomaly_placer	1	0
 proc	/datum/anomaly_placer	findValidArea	code/modules/events/anomaly/anomaly_placer.dm:7		yes	full	proc root
 proc	/datum/anomaly_placer	findValidTurf	code/modules/events/anomaly/anomaly_placer.dm:27	target_area	yes	full	proc root
@@ -46423,7 +46423,7 @@ proc	/datum/computer_file/program/messenger	update_pictures_for_all	code/modules
 proc	/datum/computer_file/program/messenger	set_ringtone	code/modules/modular_computers/file_system/programs/messenger/messenger_program.dm:142	new_ringtone,user	yes	full	proc root
 proc	/datum/computer_file/program/messenger	ui_interact	code/modules/modular_computers/file_system/programs/messenger/messenger_program.dm:153	user,ui	yes	full	proc
 proc	/datum/computer_file/program/messenger	ui_state	code/modules/modular_computers/file_system/programs/messenger/messenger_program.dm:157	user	yes	full	proc
-proc	/datum/computer_file/program/messenger	ui_act	code/modules/modular_computers/file_system/programs/messenger/messenger_program.dm:162	action,params,ui,state	yes	partial	proc
+proc	/datum/computer_file/program/messenger	ui_act	code/modules/modular_computers/file_system/programs/messenger/messenger_program.dm:162	action,params,ui,state	yes	full	proc
 proc	/datum/computer_file/program/messenger	ui_static_data	code/modules/modular_computers/file_system/programs/messenger/messenger_program.dm:334	user	yes	full	proc
 proc	/datum/computer_file/program/messenger	ui_data	code/modules/modular_computers/file_system/programs/messenger/messenger_program.dm:344	user	yes	full	proc
 proc	/datum/computer_file/program/messenger	ui_assets	code/modules/modular_computers/file_system/programs/messenger/messenger_program.dm:385	user	yes	full	proc
@@ -49321,7 +49321,7 @@ proc	/atom	CanAllowThrough	code/game/atom/_atom.dm:243	mover,border_dir	yes	full
 proc	/atom	onCentCom	code/game/atom/_atom.dm:263		yes	full	proc root
 proc	/atom	onSyndieBase	code/game/atom/_atom.dm:293		yes	full	proc root
 proc	/atom	on_escaped_shuttle	code/game/atom/_atom.dm:321	check_for_launch_status	yes	full	proc root
-proc	/atom	onAwayMission	code/game/atom/_atom.dm:342		yes	skeleton	proc root
+proc	/atom	onAwayMission	code/game/atom/_atom.dm:342		yes	full	proc root
 proc	/atom	on_craft_completion	code/game/atom/_atom.dm:360	components,current_recipe,crafter	yes	full	proc root
 proc	/atom	assume_air	code/game/atom/_atom.dm:392	giver	yes	full	proc root
 proc	/atom	remove_air	code/game/atom/_atom.dm:396	amount	yes	full	proc root
@@ -49606,7 +49606,7 @@ proc	/atom/movable	onZImpact	code/game/atoms_movable.dm:354	impacted_turf,levels
 proc	/atom/movable	try_step_multiz	code/game/atoms_movable.dm:373	direction,z_move_flags	yes	full	proc root
 proc	/atom/movable	zMove	code/game/atoms_movable.dm:392	dir,target,z_move_flags	yes	full	proc root
 proc	/atom/movable	get_z_move_affected	code/game/atoms_movable.dm:415	z_move_flags,returning_list	yes	full	proc root
-proc	/atom/movable	can_z_move	code/game/atoms_movable.dm:439	direction,start,destination,z_move_flags,rider	yes	partial	proc root
+proc	/atom/movable	can_z_move	code/game/atoms_movable.dm:439	direction,start,destination,z_move_flags,rider	yes	full	proc root
 proc	/atom/movable	vv_edit_var	code/game/atoms_movable.dm:473	var_name,var_value	yes	full	proc
 proc	/atom/movable	start_pulling	code/game/atoms_movable.dm:525	pulled_atom,state,force,supress_message	yes	full	proc root
 proc	/atom/movable	stop_pulling	code/game/atoms_movable.dm:563		yes	full	proc root
@@ -49632,8 +49632,8 @@ proc	/atom/movable	become_hearing_sensitive	code/game/atoms_movable.dm:1032	trai
 proc	/atom/movable	lose_hearing_sensitivity	code/game/atoms_movable.dm:1054	trait_source	yes	full	proc root
 proc	/atom/movable	become_area_sensitive	code/game/atoms_movable.dm:1074	trait_source	yes	full	proc root
 proc	/atom/movable	lose_area_sensitivity	code/game/atoms_movable.dm:1081	trait_source	yes	full	proc root
-proc	/atom/movable	become_active_storage	code/game/atoms_movable.dm:1122	source	yes	skeleton	proc root
-proc	/atom/movable	lose_active_storage	code/game/atoms_movable.dm:1129	source	yes	skeleton	proc root
+proc	/atom/movable	become_active_storage	code/game/atoms_movable.dm:1122	source	yes	full	proc root
+proc	/atom/movable	lose_active_storage	code/game/atoms_movable.dm:1129	source	yes	full	proc root
 proc	/atom/movable	set_anchored	code/game/atoms_movable.dm:1140	anchorvalue	yes	full	proc root
 proc	/atom/movable	set_currently_z_moving	code/game/atoms_movable.dm:1151	new_z_moving_value,forced	yes	full	proc root
 proc	/atom/movable	forceMove	code/game/atoms_movable.dm:1159	destination	yes	full	proc root
@@ -49703,8 +49703,8 @@ proc	/atom/movable	add_faction	code/game/atoms_movable.dm:1980	faction_or_factio
 proc	/atom/movable	remove_faction	code/game/atoms_movable.dm:1994	faction_or_factions	yes	full	proc root
 proc	/atom/movable	has_faction	code/game/atoms_movable.dm:2019	faction_or_factions,match_all	yes	full	proc root
 proc	/atom/movable	has_faction_or_allies	code/game/atoms_movable.dm:2037	faction_or_factions,allies_list,match_all	yes	full	proc root
-proc	/atom/movable	edit_faction	code/game/atoms_movable.dm:2054	user	yes	skeleton	proc root
-proc	/atom/movable	faction_to_text	code/game/atoms_movable.dm:2083		yes	skeleton	proc root
+proc	/atom/movable	edit_faction	code/game/atoms_movable.dm:2054	user	yes	full	proc root
+proc	/atom/movable	faction_to_text	code/game/atoms_movable.dm:2083		yes	full	proc root
 proc	/atom/movable	can_infuse	code/game/machinery/dna_infuser/dna_infusion.dm:3	feedback_target	yes	full	proc root
 proc	/atom/movable	get_infusion_entry	code/game/machinery/dna_infuser/dna_infusion.dm:26		yes	full	proc root
 proc	/atom/movable	machine_wash	code/game/machinery/washing_machine.dm:291	washer	yes	full	proc root
@@ -51265,7 +51265,7 @@ proc	/mob	resist_grab	code/modules/mob/living/living.dm:1180	moving_resist	yes	f
 proc	/mob	throw_item	code/modules/mob/living/living_item_handling.dm:32	target	yes	full	proc root
 proc	/mob	set_currently_z_moving	code/modules/mob/living/living_movement.dm:155	value	yes	full	proc
 proc	/mob	binarycheck	code/modules/mob/living/living_say.dm:499		yes	full	proc root
-proc	/mob	Login	code/modules/mob/login.dm:29		yes	partial	proc root
+proc	/mob	Login	code/modules/mob/login.dm:29		yes	full	proc root
 proc	/mob	auto_deadmin_on_login	code/modules/mob/login.dm:164		yes	full	proc root
 proc	/mob	Logout	code/modules/mob/logout.dm:1		yes	full	proc root
 proc	/mob	Destroy	code/modules/mob/mob.dm:26		yes	full	proc
@@ -51306,7 +51306,7 @@ proc	/mob	mode	code/modules/mob/mob.dm:788		yes	full	proc root
 proc	/mob	execute_mode	code/modules/mob/mob.dm:792		yes	full	proc root
 proc	/mob	abandon_mob	code/modules/mob/mob.dm:814		no	-	verb root
 proc	/mob	__gvb_abandon_mob	code/modules/mob/mob.dm:814	structured_args	no	-	proc root
-proc	/mob	check_respawn_delay	code/modules/mob/mob.dm:860	override_delay	yes	skeleton	proc root
+proc	/mob	check_respawn_delay	code/modules/mob/mob.dm:860	override_delay	yes	full	proc root
 proc	/mob	cancel_camera	code/modules/mob/mob.dm:880		yes	full	verb root
 proc	/mob	__gvb_cancel_camera	code/modules/mob/mob.dm:880	structured_args	yes	full	proc root
 proc	/mob	__gvb_reset_ui_positions_for_mob	code/modules/mob/mob.dm:887	structured_args	no	-	proc root
@@ -52456,7 +52456,7 @@ proc	/mob/living/carbon	get_liked_foodtypes	code/modules/mob/living/taste.dm:91	
 proc	/mob/living/carbon	get_disliked_foodtypes	code/modules/mob/living/taste.dm:110		yes	full	proc
 proc	/mob/living/carbon	get_toxic_foodtypes	code/modules/mob/living/taste.dm:125		yes	full	proc
 proc	/mob/living/carbon	get_food_taste_reaction	code/modules/mob/living/taste.dm:179	food,foodtypes	yes	full	proc
-proc	/mob/living/carbon	can_eye_contact	code/modules/mob/mob.dm:728		yes	skeleton	proc
+proc	/mob/living/carbon	can_eye_contact	code/modules/mob/mob.dm:728		yes	full	proc
 proc	/mob/living/carbon	get_random_valid_zone	code/modules/mob/mob_helpers.dm:63	base_zone,base_probability,blacklisted_parts,even_weights,bypass_warning	yes	full	proc
 proc	/mob/living/carbon	monkeyize	code/modules/mob/transform_procs.dm:7	instant	yes	full	proc root
 proc	/mob/living/carbon	finish_monkeyize	code/modules/mob/transform_procs.dm:30		yes	full	proc root
@@ -55297,7 +55297,7 @@ proc	/mob/living/basic/stickman/ranged	Initialize	code/modules/mob/living/basic/
 type	/mob/living/basic/zombie	/mob/living/basic	code/modules/mob/living/basic/ruin_defender/zombie.dm:3	live	mob_living_basic_zombie	1	0
 proc	/mob/living/basic/zombie	Initialize	code/modules/mob/living/basic/ruin_defender/zombie.dm:31	mapload	yes	full	proc
 proc	/mob/living/basic/zombie	get_unconscious_appearance	code/modules/mob/living/basic/ruin_defender/zombie.dm:36		yes	full	proc
-proc	/mob/living/basic/zombie	melee_attack	code/modules/mob/living/basic/ruin_defender/zombie.dm:39	target,modifiers,ignore_cooldown	yes	partial	proc
+proc	/mob/living/basic/zombie	melee_attack	code/modules/mob/living/basic/ruin_defender/zombie.dm:39	target,modifiers,ignore_cooldown	yes	full	proc
 type	/mob/living/basic/zombie/rotten	/mob/living/basic/zombie	code/modules/mob/living/basic/ruin_defender/zombie.dm:47	live	mob_living_basic_zombie_rotten	0	0
 type	/mob/living/basic/zombie/rotten/assistant	/mob/living/basic/zombie/rotten	code/modules/mob/living/basic/ruin_defender/zombie.dm:55	live	mob_living_basic_zombie_rotten_assistant	0	0
 type	/mob/living/basic/mimic	/mob/living/basic	code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:11	base	mob_living_basic_mimic	1	0
@@ -56684,7 +56684,7 @@ proc	/obj/item	add_stealing_item_objective	code/game/objects/items.dm:348		yes	f
 proc	/obj/item	add_weapon_description	code/game/objects/items.dm:352		yes	full	proc root
 proc	/obj/item	check_allowed_items	code/game/objects/items.dm:363	target,not_inside,target_self	yes	full	proc root
 proc	/obj/item	blob_act	code/game/objects/items.dm:370	B	yes	full	proc
-proc	/obj/item	suicide_act	code/game/objects/items.dm:380	user	yes	skeleton	proc root
+proc	/obj/item	suicide_act	code/game/objects/items.dm:380	user	yes	full	proc root
 proc	/obj/item	set_greyscale	code/game/objects/items.dm:383	colors,new_config,new_worn_config,new_inhand_left,new_inhand_right	yes	full	proc
 proc	/obj/item	update_greyscale	code/game/objects/items.dm:393		yes	full	proc
 proc	/obj/item	move_to_top	code/game/objects/items.dm:404		yes	full	verb root
@@ -56761,7 +56761,7 @@ proc	/obj/item	openTip	code/game/objects/items.dm:1152	location,control,params,u
 proc	/obj/item	MouseEntered	code/game/objects/items.dm:1160	location,control,params	yes	full	proc
 proc	/obj/item	base_mouse_drop_handler	code/game/objects/items.dm:1173	over,src_location,over_location,params	no	-	proc
 proc	/obj/item	MouseExited	code/game/objects/items.dm:1180		yes	full	proc
-proc	/obj/item	apply_outline	code/game/objects/items.dm:1185	outline_color	yes	skeleton	proc root
+proc	/obj/item	apply_outline	code/game/objects/items.dm:1185	outline_color	yes	full	proc root
 proc	/obj/item	use_tool	code/game/objects/items.dm:1217	target,user,delay,amount,volume,extra_checks	yes	full	proc root
 proc	/obj/item	tool_start_check	code/game/objects/items.dm:1264	user,amount,heat_required	yes	full	proc root
 proc	/obj/item	tool_use_check	code/game/objects/items.dm:1270	user,amount,heat_required	yes	full	proc root
@@ -56774,7 +56774,7 @@ proc	/obj/item	doMove	code/game/objects/items.dm:1319	destination	yes	full	proc
 proc	/obj/item	canStrip	code/game/objects/items.dm:1332	stripper,owner	yes	full	proc root
 proc	/obj/item	doStrip	code/game/objects/items.dm:1336	stripper,owner	yes	full	proc root
 proc	/obj/item	on_thrown	code/game/objects/items.dm:1340	user,target	yes	full	proc root
-proc	/obj/item	on_accidental_consumption	code/game/objects/items.dm:1369	victim,user,source_item,discover_after	yes	skeleton	proc root
+proc	/obj/item	on_accidental_consumption	code/game/objects/items.dm:1369	victim,user,source_item,discover_after	yes	full	proc root
 proc	/obj/item	update_item_action_buttons	code/game/objects/items.dm:1453	update_flags,force	yes	full	proc root
 proc	/obj/item	wash	code/game/objects/items.dm:1458	clean_types	yes	full	proc
 proc	/obj/item	handle_openspace_click	code/game/objects/items.dm:1467	target,user,modifiers	yes	full	proc root
@@ -61006,7 +61006,7 @@ proc	/obj/item/gun	add_seclight_point	code/modules/projectiles/gun.dm:151		yes	f
 proc	/obj/item/gun	add_bayonet_point	code/modules/projectiles/gun.dm:155		yes	full	proc root
 proc	/obj/item/gun	add_deep_lore	code/modules/projectiles/gun.dm:159		yes	full	proc root
 proc	/obj/item/gun	Exited	code/modules/projectiles/gun.dm:162	gone,direction	yes	full	proc
-proc	/obj/item/gun	clear_suppressor	code/modules/projectiles/gun.dm:171		yes	skeleton	proc root
+proc	/obj/item/gun	clear_suppressor	code/modules/projectiles/gun.dm:171		yes	full	proc root
 proc	/obj/item/gun	throw_impact	code/modules/projectiles/gun.dm:177	hit_atom,throwingdatum	yes	full	proc
 proc	/obj/item/gun	toss_gun_hard	code/modules/projectiles/gun.dm:185	thrower,target	yes	full	proc root
 proc	/obj/item/gun	examine	code/modules/projectiles/gun.dm:194	user	yes	full	proc
@@ -66635,7 +66635,7 @@ proc	/obj/item/card/id/advanced	Destroy	code/game/objects/items/cards_ids.dm:120
 proc	/obj/item/card/id/advanced	add_context	code/game/objects/items/cards_ids.dm:1209	source,context,held_item,user	yes	full	proc
 proc	/obj/item/card/id/advanced	after_input_check	code/game/objects/items/cards_ids.dm:1215	user	yes	full	proc root
 proc	/obj/item/card/id/advanced	item_interaction	code/game/objects/items/cards_ids.dm:1220	user,tool,modifiers	yes	full	proc
-proc	/obj/item/card/id/advanced	recolor_id	code/game/objects/items/cards_ids.dm:1228	user,our_crayon	yes	skeleton	proc root
+proc	/obj/item/card/id/advanced	recolor_id	code/game/objects/items/cards_ids.dm:1228	user,our_crayon	yes	full	proc root
 proc	/obj/item/card/id/advanced	on_loc_equipped	code/game/objects/items/cards_ids.dm:1256	source,equipper,slot	yes	full	proc
 proc	/obj/item/card/id/advanced	on_loc_dropped	code/game/objects/items/cards_ids.dm:1261	source,dropper	yes	full	proc
 proc	/obj/item/card/id/advanced	update_intern_status	code/game/objects/items/cards_ids.dm:1266	source,user,slot	yes	full	proc root
@@ -66820,9 +66820,9 @@ proc	/obj/item/bodypart	get_cache_key	code/modules/mob/living/carbon/carbon_upda
 proc	/obj/item/bodypart	generate_icon_key	code/modules/mob/living/carbon/carbon_update_icons.dm:443		yes	full	proc root
 proc	/obj/item/bodypart	generate_husk_key	code/modules/mob/living/carbon/carbon_update_icons.dm:475		yes	full	proc root
 proc	/obj/item/bodypart	handle_masking	code/modules/mob/living/carbon/carbon_update_icons.dm:508	limb_overlay	yes	full	proc root
-proc	/obj/item/bodypart	apply_fantasy_bonuses	code/modules/surgery/bodyparts/_bodyparts.dm:246	bonus	yes	full	proc
-proc	/obj/item/bodypart	remove_fantasy_bonuses	code/modules/surgery/bodyparts/_bodyparts.dm:254	bonus	yes	full	proc
-proc	/obj/item/bodypart	Initialize	code/modules/surgery/bodyparts/_bodyparts.dm:262	mapload	yes	partial	proc
+proc	/obj/item/bodypart	apply_fantasy_bonuses	code/modules/surgery/bodyparts/_bodyparts.dm:246	bonus	no	-	proc
+proc	/obj/item/bodypart	remove_fantasy_bonuses	code/modules/surgery/bodyparts/_bodyparts.dm:254	bonus	no	-	proc
+proc	/obj/item/bodypart	Initialize	code/modules/surgery/bodyparts/_bodyparts.dm:262	mapload	yes	full	proc
 proc	/obj/item/bodypart	Destroy	code/modules/surgery/bodyparts/_bodyparts.dm:296		yes	full	proc
 proc	/obj/item/bodypart	grind_results	code/modules/surgery/bodyparts/_bodyparts.dm:327		yes	full	proc
 proc	/obj/item/bodypart	ex_act	code/modules/surgery/bodyparts/_bodyparts.dm:330	severity,target	yes	full	proc
@@ -70380,7 +70380,7 @@ proc	/obj/item/grenade/barrier	ui_action_click	code/game/machinery/deployable.dm
 type	/obj/item/grenade/antigravity	/obj/item/grenade	code/game/objects/items/grenades/antigravity.dm:2	live	obj_item_grenade_antigravity	1	0
 proc	/obj/item/grenade/antigravity	detonate	code/game/objects/items/grenades/antigravity.dm:10	lanced_by	yes	full	proc
 type	/obj/item/grenade/gas_crystal	/obj/item/grenade	code/game/objects/items/grenades/atmos_grenades.dm:2	live	obj_item_grenade_gas_crystal	1	0
-proc	/obj/item/grenade/gas_crystal	arm_grenade	code/game/objects/items/grenades/atmos_grenades.dm:10	user,delayoverride,msg,volume	yes	partial	proc
+proc	/obj/item/grenade/gas_crystal	arm_grenade	code/game/objects/items/grenades/atmos_grenades.dm:10	user,delayoverride,msg,volume	yes	full	proc
 type	/obj/item/grenade/gas_crystal/healium_crystal	/obj/item/grenade/gas_crystal	code/game/objects/items/grenades/atmos_grenades.dm:28	live	obj_item_grenade_gas_crystal_healium_crystal	1	0
 proc	/obj/item/grenade/gas_crystal/healium_crystal	detonate	code/game/objects/items/grenades/atmos_grenades.dm:34	lanced_by	yes	full	proc
 type	/obj/item/grenade/gas_crystal/proto_nitrate_crystal	/obj/item/grenade/gas_crystal	code/game/objects/items/grenades/atmos_grenades.dm:51	live	obj_item_grenade_gas_crystal_proto_nitrate_crystal	1	0
@@ -72316,7 +72316,7 @@ proc	/obj/item/stack	ui_interact	code/game/objects/items/stacks/stack.dm:330	use
 proc	/obj/item/stack	ui_data	code/game/objects/items/stacks/stack.dm:336	user	yes	full	proc
 proc	/obj/item/stack	ui_static_data	code/game/objects/items/stacks/stack.dm:341	user	yes	full	proc
 proc	/obj/item/stack	ui_act	code/game/objects/items/stacks/stack.dm:346	action,params,ui,state	yes	full	proc
-proc	/obj/item/stack	show_construction_radial	code/game/objects/items/stacks/stack.dm:362	builder	yes	partial	proc root
+proc	/obj/item/stack	show_construction_radial	code/game/objects/items/stacks/stack.dm:362	builder	yes	full	proc root
 proc	/obj/item/stack	radial_check	code/game/objects/items/stacks/stack.dm:410	builder	yes	full	proc root
 proc	/obj/item/stack	make_item	code/game/objects/items/stacks/stack.dm:422	builder,recipe,multiplier	yes	full	proc root
 proc	/obj/item/stack	vv_edit_var	code/game/objects/items/stacks/stack.dm:518	vname,vval	yes	full	proc
@@ -76930,7 +76930,7 @@ proc	/obj/item/lightreplacer	Use	code/game/objects/items/devices/lightreplacer.d
 proc	/obj/item/lightreplacer	add_uses	code/game/objects/items/devices/lightreplacer.dm:270	amount	yes	full	proc root
 proc	/obj/item/lightreplacer	add_shard	code/game/objects/items/devices/lightreplacer.dm:273	user	yes	full	proc root
 proc	/obj/item/lightreplacer	Charge	code/game/objects/items/devices/lightreplacer.dm:284	user,coeff	yes	full	proc root
-proc	/obj/item/lightreplacer	replace_light	code/game/objects/items/devices/lightreplacer.dm:292	target,user	yes	partial	proc root
+proc	/obj/item/lightreplacer	replace_light	code/game/objects/items/devices/lightreplacer.dm:292	target,user	yes	full	proc root
 type	/obj/item/lightreplacer/advanced	/obj/item/lightreplacer	code/game/objects/items/devices/lightreplacer.dm:327	live	obj_item_lightreplacer_advanced	0	0
 type	/obj/item/lightreplacer/blue	/obj/item/lightreplacer	code/game/objects/items/devices/lightreplacer.dm:337	live	obj_item_lightreplacer_blue	1	0
 proc	/obj/item/lightreplacer/blue	emag_act	code/game/objects/items/devices/lightreplacer.dm:346		yes	full	proc
@@ -79092,7 +79092,7 @@ proc	/obj/item/weldingtool	cyborg_unequip	code/game/objects/items/tools/engineer
 proc	/obj/item/weldingtool	use_tool	code/game/objects/items/tools/engineering/weldingtool.dm:137	target,user,delay,amount,volume,extra_checks	yes	full	proc
 proc	/obj/item/weldingtool	interact_with_atom	code/game/objects/items/tools/engineering/weldingtool.dm:145	interacting_with,user,modifiers	yes	full	proc
 proc	/obj/item/weldingtool	light_updated	code/game/objects/items/tools/engineering/weldingtool.dm:158	source	yes	full	proc root
-proc	/obj/item/weldingtool	try_heal_loop	code/game/objects/items/tools/engineering/weldingtool.dm:162	interacting_with,user,repeating	yes	skeleton	proc root
+proc	/obj/item/weldingtool	try_heal_loop	code/game/objects/items/tools/engineering/weldingtool.dm:162	interacting_with,user,repeating	yes	full	proc root
 proc	/obj/item/weldingtool	afterattack	code/game/objects/items/tools/engineering/weldingtool.dm:187	target,user,modifiers,attack_modifiers	yes	full	proc
 proc	/obj/item/weldingtool	attack_self	code/game/objects/items/tools/engineering/weldingtool.dm:200	user	yes	full	proc
 proc	/obj/item/weldingtool	get_fuel	code/game/objects/items/tools/engineering/weldingtool.dm:211		yes	full	proc root
@@ -83823,7 +83823,7 @@ proc	/obj/machinery	rust_heretic_act	code/game/machinery/_machinery.dm:1293	rust
 proc	/obj/machinery	vv_edit_var	code/game/machinery/_machinery.dm:1298	vname,vval	yes	full	proc
 proc	/obj/machinery	AI_notify_hack	code/game/machinery/_machinery.dm:1326		yes	full	proc root
 proc	/obj/machinery	update_last_used	code/game/machinery/_machinery.dm:1331	user	yes	full	proc root
-proc	/obj/machinery	add_as_sabotage_target	code/game/machinery/_machinery.dm:1337		yes	skeleton	proc root
+proc	/obj/machinery	add_as_sabotage_target	code/game/machinery/_machinery.dm:1337		yes	full	proc root
 proc	/obj/machinery	remove_eye_control	code/game/machinery/computer/camera_advanced.dm:109	user	yes	full	proc root
 proc	/obj/machinery	powered	code/modules/power/power.dm:119	chan,ignore_use_power	yes	full	proc root
 proc	/obj/machinery	available_energy	code/modules/power/power.dm:135	consider_cell	yes	full	proc root
@@ -83890,7 +83890,7 @@ proc	/obj/machinery/door	try_to_force_door_open	code/game/machinery/doors/door.d
 proc	/obj/machinery/door	close	code/game/machinery/doors/door.dm:619	forced	yes	full	proc root
 proc	/obj/machinery/door	try_to_force_door_shut	code/game/machinery/doors/door.dm:658	force_type	yes	full	proc root
 proc	/obj/machinery/door	CheckForMobs	code/game/machinery/doors/door.dm:661		yes	full	proc root
-proc	/obj/machinery/door	crush	code/game/machinery/doors/door.dm:666		yes	partial	proc root
+proc	/obj/machinery/door	crush	code/game/machinery/doors/door.dm:666		yes	full	proc root
 proc	/obj/machinery/door	autoclose	code/game/machinery/doors/door.dm:687		yes	full	proc root
 proc	/obj/machinery/door	autoclose_in	code/game/machinery/doors/door.dm:691	wait	yes	full	proc root
 proc	/obj/machinery/door	requiresID	code/game/machinery/doors/door.dm:694		yes	full	proc root
@@ -84348,7 +84348,7 @@ proc	/obj/machinery/door/window	crowbar_act	code/game/machinery/doors/windowdoor
 proc	/obj/machinery/door/window	interact	code/game/machinery/doors/windowdoor.dm:455	user	yes	full	proc
 proc	/obj/machinery/door/window	try_to_activate_door	code/game/machinery/doors/windowdoor.dm:458	user,access_bypass,bumped	yes	full	proc
 proc	/obj/machinery/door/window	unrestricted_side	code/game/machinery/doors/windowdoor.dm:463	opener	yes	full	proc
-proc	/obj/machinery/door/window	try_to_crowbar	code/game/machinery/doors/windowdoor.dm:468	I,user,forced	yes	partial	proc
+proc	/obj/machinery/door/window	try_to_crowbar	code/game/machinery/doors/windowdoor.dm:468	I,user,forced	yes	full	proc
 proc	/obj/machinery/door/window	rcd_vals	code/game/machinery/doors/windowdoor.dm:484	user,the_rcd	yes	full	proc
 proc	/obj/machinery/door/window	rcd_act	code/game/machinery/doors/windowdoor.dm:490	user,the_rcd,rcd_data	yes	full	proc
 proc	/obj/machinery/door/window	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:663	ninja,hacking_module	yes	full	proc
@@ -99175,7 +99175,7 @@ proc	/obj/structure/closet	on_craft_completion	code/game/objects/structures/crat
 proc	/obj/structure/closet	inherit_airlock_electronics_access	code/game/objects/structures/crates_lockers/closets.dm:671	access_control	yes	full	proc root
 proc	/obj/structure/closet	multitool_act	code/game/objects/structures/crates_lockers/closets.dm:679	user,tool	yes	full	proc
 proc	/obj/structure/closet	set_access	code/game/objects/structures/crates_lockers/closets.dm:687	accesses	yes	full	proc root
-proc	/obj/structure/closet	item_interaction	code/game/objects/structures/crates_lockers/closets.dm:695	user,tool,modifiers	yes	partial	proc
+proc	/obj/structure/closet	item_interaction	code/game/objects/structures/crates_lockers/closets.dm:695	user,tool,modifiers	yes	full	proc
 proc	/obj/structure/closet	item_interaction_secondary	code/game/objects/structures/crates_lockers/closets.dm:813	user,tool,modifiers	yes	full	proc
 proc	/obj/structure/closet	can_install_airlock_electronics	code/game/objects/structures/crates_lockers/closets.dm:819	user	yes	full	proc root
 proc	/obj/structure/closet	can_unscrew_airlock_electronics	code/game/objects/structures/crates_lockers/closets.dm:834	user	yes	full	proc root
@@ -103395,7 +103395,7 @@ proc	/obj/structure/grille	should_atmos_process	code/game/objects/structures/gri
 proc	/obj/structure/grille	atmos_expose	code/game/objects/structures/grille.dm:374	air,exposed_temperature	yes	full	proc
 proc	/obj/structure/grille	hitby	code/game/objects/structures/grille.dm:377	AM,skipcatch,hitpush,blocked,throwingdatum	yes	full	proc
 proc	/obj/structure/grille	get_dumping_location	code/game/objects/structures/grille.dm:392		yes	full	proc
-proc	/obj/structure/grille	temporary_shatter	code/game/objects/structures/grille.dm:395	time_to_go,time_to_return	yes	skeleton	proc root
+proc	/obj/structure/grille	temporary_shatter	code/game/objects/structures/grille.dm:395	time_to_go,time_to_return	yes	full	proc root
 proc	/obj/structure/grille	is_shocked	code/game/objects/structures/grille.dm:409		yes	full	proc root
 proc	/obj/structure/grille	hypotheticalShuttleMove	code/modules/shuttle/mobile_port/shuttle_move_callbacks.dm:355	rotation,move_mode,moving_dock	yes	full	proc
 proc	/obj/structure/grille	beforeShuttleMove	code/modules/shuttle/mobile_port/shuttle_move_callbacks.dm:360	newT,rotation,move_mode,moving_dock	yes	full	proc
@@ -104272,7 +104272,7 @@ proc	/obj/structure/table	screwdriver_act_secondary	code/game/objects/structures
 proc	/obj/structure/table	wrench_act_secondary	code/game/objects/structures/tables_racks.dm:332	user,tool	yes	full	proc
 proc	/obj/structure/table	base_item_interaction	code/game/objects/structures/tables_racks.dm:343	user,tool,modifiers	yes	full	proc
 proc	/obj/structure/table	tray_act	code/game/objects/structures/tables_racks.dm:365	user,used_tray	yes	full	proc root
-proc	/obj/structure/table	deck_act	code/game/objects/structures/tables_racks.dm:375	user,dealer_deck,modifiers,flip	yes	skeleton	proc root
+proc	/obj/structure/table	deck_act	code/game/objects/structures/tables_racks.dm:375	user,dealer_deck,modifiers,flip	yes	full	proc root
 proc	/obj/structure/table	table_place_act	code/game/objects/structures/tables_racks.dm:387	user,tool,modifiers	yes	full	proc root
 proc	/obj/structure/table	AfterPutItemOnTable	code/game/objects/structures/tables_racks.dm:404	thing,user	yes	full	proc root
 proc	/obj/structure/table	atom_deconstruct	code/game/objects/structures/tables_racks.dm:407	disassembled	yes	full	proc
@@ -104604,7 +104604,7 @@ proc	/obj/structure/window	play_attack_sound	code/game/objects/structures/window
 proc	/obj/structure/window	atom_deconstruct	code/game/objects/structures/window.dm:349	disassembled	yes	full	proc
 proc	/obj/structure/window	spawn_debris	code/game/objects/structures/window.dm:357	location	yes	full	proc root
 proc	/obj/structure/window	post_rotation	code/game/objects/structures/window.dm:372	user,degrees	yes	full	proc root
-proc	/obj/structure/window	on_painted	code/game/objects/structures/window.dm:375	source,user,spraycan,is_dark_color	yes	skeleton	proc root
+proc	/obj/structure/window	on_painted	code/game/objects/structures/window.dm:375	source,user,spraycan,is_dark_color	yes	full	proc root
 proc	/obj/structure/window	wash	code/game/objects/structures/window.dm:384	clean_types	yes	full	proc
 proc	/obj/structure/window	Destroy	code/game/objects/structures/window.dm:401		yes	full	proc
 proc	/obj/structure/window	Move	code/game/objects/structures/window.dm:407		yes	full	proc
@@ -104615,7 +104615,7 @@ proc	/obj/structure/window	should_atmos_process	code/game/objects/structures/win
 proc	/obj/structure/window	atmos_expose	code/game/objects/structures/window.dm:442	air,exposed_temperature	yes	full	proc
 proc	/obj/structure/window	get_dumping_location	code/game/objects/structures/window.dm:445		yes	full	proc
 proc	/obj/structure/window	CanAStarPass	code/game/objects/structures/window.dm:448	to_dir,pass_info	yes	full	proc
-proc	/obj/structure/window	temporary_shatter	code/game/objects/structures/window.dm:456	time_to_go,time_to_return,take_grill	yes	skeleton	proc root
+proc	/obj/structure/window	temporary_shatter	code/game/objects/structures/window.dm:456	time_to_go,time_to_return,take_grill	yes	full	proc root
 proc	/obj/structure/window	Moved	code/game/objects/structures/window.dm:482	old_loc,movement_dir,forced,old_locs,momentum_change	yes	full	proc
 proc	/obj/structure/window	cool_bolts	code/game/objects/structures/window.dm:638		yes	full	proc root
 proc	/obj/structure/window	mech_melee_attack	code/modules/vehicles/mecha/mech_melee_attack.dm:70	mecha_attacker,user	yes	full	proc
@@ -109481,9 +109481,9 @@ type	/turf/open/indestructible/necropolis/air	/turf/open/indestructible/necropol
 type	/turf/open/indestructible/boss	/turf/open/indestructible	code/game/turfs/open/_open.dm:395	base	turf_open_indestructible_boss	1	0
 type	/turf/open/indestructible/boss/air	/turf/open/indestructible/boss	code/game/turfs/open/_open.dm:403	base	turf_open_indestructible_boss_air	1	0
 type	/turf/open/indestructible/hierophant	/turf/open/indestructible	code/game/turfs/open/_open.dm:406	base	turf_open_indestructible_hierophant	1	0
-proc	/turf/open/indestructible/hierophant	set_smoothed_icon_state	code/game/turfs/open/_open.dm:420	new_junction	yes	full	proc
-proc	/turf/open/indestructible/hierophant	update_overlays	code/game/turfs/open/_open.dm:424		yes	partial	proc
-proc	/turf/open/indestructible/hierophant	get_smooth_underlay_icon	code/game/turfs/open/_open.dm:436	underlay_appearance,asking_turf,adjacency_dir	yes	full	proc
+proc	/turf/open/indestructible/hierophant	set_smoothed_icon_state	code/game/turfs/open/_open.dm:420	new_junction	no	-	proc
+proc	/turf/open/indestructible/hierophant	update_overlays	code/game/turfs/open/_open.dm:424		yes	full	proc
+proc	/turf/open/indestructible/hierophant	get_smooth_underlay_icon	code/game/turfs/open/_open.dm:436	underlay_appearance,asking_turf,adjacency_dir	no	-	proc
 type	/turf/open/indestructible/hierophant/two	/turf/open/indestructible/hierophant	code/game/turfs/open/_open.dm:429	base	turf_open_indestructible_hierophant_two	1	0
 type	/turf/open/indestructible/paper	/turf/open/indestructible	code/game/turfs/open/_open.dm:440	base	turf_open_indestructible_paper	1	0
 type	/turf/open/indestructible/binary	/turf/open/indestructible	code/game/turfs/open/_open.dm:450	base	turf_open_indestructible_binary	1	0
@@ -111199,7 +111199,7 @@ proc	/client	__avd_stop_weather	code/modules/admin/verbs/adminweather.dm:87		no	
 proc	/client	__gvb_triple_ai	code/modules/admin/verbs/ai_triumvirate.dm:31	structured_args	yes	full	proc root
 proc	/client	triple_ai	code/modules/admin/verbs/ai_triumvirate.dm:31		yes	full	proc root
 proc	/client	__gvb_anon_names	code/modules/admin/verbs/anonymousnames.dm:10	structured_args	no	-	proc root
-proc	/client	anon_names	code/modules/admin/verbs/anonymousnames.dm:10		no	-	proc root
+proc	/client	anon_names	code/modules/admin/verbs/anonymousnames.dm:10		yes	full	proc root
 proc	/client	__avd_atmos_debug	code/modules/admin/verbs/atmosdebug.dm:2		no	-	proc root
 proc	/client	__avd_power_debug	code/modules/admin/verbs/atmosdebug.dm:24		no	-	proc root
 proc	/client	__avd_beaker_panel	code/modules/admin/verbs/beakerpanel.dm:91		no	-	proc root
@@ -111394,7 +111394,7 @@ proc	/client	set_client_age_from_db	code/modules/client/client_procs.dm:661	conn
 proc	/client	findJoinDate	code/modules/client/client_procs.dm:794		yes	full	proc root
 proc	/client	validate_key_in_db	code/modules/client/client_procs.dm:807		no	-	proc root
 proc	/client	add_system_note	code/modules/client/client_procs.dm:838	system_ckey,message	no	-	proc root
-proc	/client	Click	code/modules/client/client_procs.dm:866	object,location,control,params	yes	partial	proc root
+proc	/client	Click	code/modules/client/client_procs.dm:866	object,location,control,params	yes	full	proc root
 proc	/client	add_verbs_from_config	code/modules/client/client_procs.dm:945		yes	full	proc root
 proc	/client	is_afk	code/modules/client/client_procs.dm:958	duration	yes	full	proc root
 proc	/client	send_resources	code/modules/client/client_procs.dm:965		no	-	proc root
@@ -111443,7 +111443,7 @@ proc	/client	ooc	code/modules/client/verbs/ooc.dm:5		yes	full	verb root
 proc	/client	__gvb_ooc	code/modules/client/verbs/ooc.dm:5	structured_args	yes	full	proc root
 proc	/client	__avd_set_ooc_color	code/modules/client/verbs/ooc.dm:150		no	-	proc root
 proc	/client	__avd_reset_ooc_color	code/modules/client/verbs/ooc.dm:159		no	-	proc root
-proc	/client	admin_notice	code/modules/client/verbs/ooc.dm:167		no	-	verb root
+proc	/client	admin_notice	code/modules/client/verbs/ooc.dm:167		yes	full	verb root
 proc	/client	__gvb_admin_notice	code/modules/client/verbs/ooc.dm:167	structured_args	no	-	proc root
 proc	/client	motd	code/modules/client/verbs/ooc.dm:173		yes	full	verb root
 proc	/client	__gvb_motd	code/modules/client/verbs/ooc.dm:173	structured_args	yes	full	proc root
@@ -111520,7 +111520,7 @@ proc	/client	drop_item	code/modules/mob/mob_movement.dm:6		no	-	verb root
 proc	/client	__gvb_drop_item	code/modules/mob/mob_movement.dm:6	structured_args	no	-	proc root
 proc	/client	Move	code/modules/mob/mob_movement.dm:46	new_loc,direct	yes	full	proc root
 proc	/client	Process_Grab	code/modules/mob/mob_movement.dm:152		yes	full	proc root
-proc	/client	Process_Incorpmove	code/modules/mob/mob_movement.dm:180	direct	yes	partial	proc root
+proc	/client	Process_Incorpmove	code/modules/mob/mob_movement.dm:180	direct	yes	full	proc root
 proc	/client	check_has_body_select	code/modules/mob/mob_movement.dm:397		yes	full	proc root
 proc	/client	body_toggle_head	code/modules/mob/mob_movement.dm:407		yes	full	verb root
 proc	/client	__gvb_body_toggle_head	code/modules/mob/mob_movement.dm:407	structured_args	yes	full	proc root
@@ -111548,8 +111548,8 @@ proc	/client	__avd_makepAI	code/modules/pai/debug.dm:1		no	-	proc root
 proc	/client	__avd_debug_nature_map_generator	code/modules/procedural_mapping/mapGenerator.dm:139		no	-	proc root
 proc	/client	__avd_generate_wikichem_list	code/modules/reagents/chemistry/chem_wiki_render.dm:1		no	-	proc root
 proc	/client	__avd_reta_manual_trigger	code/modules/reta/reta_debug.dm:6		no	-	proc root
-proc	/client	tower_of_babel	code/modules/spells/spell_types/tower_of_babel.dm:72		no	-	proc root
-proc	/client	tower_of_babel_undo	code/modules/spells/spell_types/tower_of_babel.dm:79		no	-	proc root
+proc	/client	tower_of_babel	code/modules/spells/spell_types/tower_of_babel.dm:72		yes	full	proc root
+proc	/client	tower_of_babel_undo	code/modules/spells/spell_types/tower_of_babel.dm:79		yes	full	proc root
 proc	/client	uiclose	code/modules/tgui/external.dm:186	window_id	yes	full	verb root
 proc	/client	__gvb_uiclose	code/modules/tgui/external.dm:186	window_id	no	-	proc root
 proc	/client	tgui_say_create_open_command	code/modules/tgui_input/say_modal/modal.dm:12	channel	no	-	proc root

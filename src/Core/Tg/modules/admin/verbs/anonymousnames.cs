@@ -1,5 +1,6 @@
 // Translated from tgstation (snapshot 1d99bd7f): code/modules/admin/verbs/anonymousnames.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
+using System;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -12,6 +13,41 @@ namespace Anomaly.Core.Tg;
 public partial class datum_controller_global_vars
 {
     public datum_anonymous_theme current_anonymous_theme;
+}
+
+public partial class client
+{
+    // tg: code/modules/admin/verbs/anonymousnames.dm:10  GAME_VERB_PROC(/client, anon_names, "Setup Anonymous Names", "Admin.Events")
+    public virtual async DmTask anon_names()
+    {
+        if (GLOB.current_anonymous_theme != null)
+        {
+            if (!Dm.eq(await tgui_alert(usr, "Anon mode is currently enabled. Disable?", "cold feet", Dm.list("Disable Anon Names", "Keep it Enabled")), "Disable Anon Names"))
+                return;
+            message_admins(span_adminnotice(Dm.text("[] has disabled anonymous names.", key_name_admin(usr))));
+            qdel(GLOB.current_anonymous_theme);
+            GLOB.current_anonymous_theme = null;
+            return;
+        }
+        DmList input_list = Dm.list("Cancel");
+        foreach (Type theme in Dm.each_cast<Type>(typesof(typeof(datum_anonymous_theme)) as DmList))
+            input_list[Dm.str(Dm.initial(theme, (datum_anonymous_theme t) => t.name))] = theme;
+        object result = await tgui_input_list(usr, "Choose an anonymous theme", "going dark", input_list);
+        if (usr == null || !Dm.truthy(result) || Dm.eq(result, "Cancel"))
+            return;
+        var chosen_theme = (Type)input_list[result];
+        object extras_enabled = "No";
+        object alert_players = "No";
+        if (SSticker.current_state > GAME_STATE_PREGAME) //before anonnames is done, for asking a sleep
+        {
+            if (Dm.truthy(Dm.initial(chosen_theme, (datum_anonymous_theme t) => t.extras_enabled)))
+                extras_enabled = await tgui_alert(usr, extras_enabled, "extras", Dm.list("Yes", "No"));
+            alert_players = await tgui_alert(usr, "Alert crew? These are IC Themed FROM centcom.", "announcement", Dm.list("Yes", "No"));
+        }
+        GLOB.current_anonymous_theme = (datum_anonymous_theme)await Dm.new_async(chosen_theme,
+            Dm.eq(extras_enabled, "Yes") ? TRUE : FALSE, Dm.eq(alert_players, "Yes") ? TRUE : FALSE);
+        message_admins(span_adminnotice(Dm.text("[] has enabled anonymous names. THEME: [].", key_name_admin(usr), GLOB.current_anonymous_theme)));
+    }
 }
 
 // tg: code/modules/admin/verbs/anonymousnames.dm:48

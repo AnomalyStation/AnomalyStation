@@ -268,6 +268,9 @@ public static class Program
         // The holodeck's programs (tg's /datum/map_template/holodeck mappaths) the holodeck console loads into its area, at
         // maps/templates/<name>.as3dmap
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(HolodeckPrograms);
+        // The Thunderdome arena the secrets menu resets (code/modules/admin/verbs/secrets.dm THUNDERDOME_TEMPLATE_FILE), at
+        // maps/templates/admin_thunderdome.as3dmap
+        if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.Add("templates/admin_thunderdome.dmm");
         // The away missions (tg's _maps/RandomZLevels, the maps config/awaymissionconfig.txt names), at maps/RandomZLevels/<name>.as3dmap,
         // which createRandomZlevel and Load Away Mission load as a new level
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(RandomZLevels);

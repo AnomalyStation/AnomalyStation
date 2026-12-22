@@ -78,3 +78,30 @@ public static partial class GlobalProcs
             to_cure.remove_status_effect(typeof(datum_status_effect_tower_of_babel_magical));
     }
 }
+
+public partial class client
+{
+    // tg: code/modules/spells/spell_types/tower_of_babel.dm:72
+    public virtual async DmTask tower_of_babel()
+    {
+        if (!Dm.truthy(SSticker.HasRoundStarted()))
+        {
+            await tgui_alert(usr, "The game hasn't started yet!");
+            return;
+        }
+        GLOB.tower_of_babel = (datum_tower_of_babel)await Dm.new_async(typeof(datum_tower_of_babel), usr);
+    }
+
+    // tg: code/modules/spells/spell_types/tower_of_babel.dm:79
+    public virtual void tower_of_babel_undo()
+    {
+        if (GLOB.tower_of_babel == null)
+            return;
+        message_admins(Dm.text("[] has cured the station from the effects of Tower of Babel!", ADMIN_LOOKUPFLW(usr)));
+        log_admin(Dm.text("[] has cured the station from the effects of Tower of Babel.", key_name(usr)));
+        usr.log_message("has cured the station from the effects of Tower of Babel!", LOG_GAME);
+        deadchat_broadcast(Dm.text("The [] has been cured, people will now communicate normally.", span_name("Tower of Babel")), message_type: DEADCHAT_ANNOUNCEMENT);
+        qdel(GLOB.tower_of_babel);
+        GLOB.tower_of_babel = null;
+    }
+}

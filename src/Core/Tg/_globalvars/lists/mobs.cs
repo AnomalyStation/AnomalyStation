@@ -526,7 +526,19 @@ public static partial class GlobalProcs
     public static async DmTask update_config_movespeed_type_lookup(float? update_mobs = null)
     {
         update_mobs ??= TRUE;
-        Dm.NotTranslated("code/_globalvars/lists/mobs.dm:107", "update_config_movespeed_type_lookup: the multiplicative_movespeed config entry (game_options) is translated with the configuration of M1");
+        DmList mob_types = Dm.list();
+        var entry_value = config.Get(typeof(datum_config_entry_keyed_list_multiplicative_movespeed)) as DmList;
+        foreach (object path in Dm.each(entry_value))
+        {
+            object value = entry_value[path];
+            if (!Dm.truthy(value))
+                continue;
+            foreach (object subpath in Dm.each(typesof((Type)path) as DmList))
+                mob_types[subpath] = value;
+        }
+        GLOB.mob_config_movespeed_type_lookup = mob_types;
+        if (Dm.truthy(update_mobs))
+            await update_mob_config_movespeeds();
     }
 
     // tg: code/_globalvars/lists/mobs.dm:120

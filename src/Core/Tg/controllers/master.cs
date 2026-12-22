@@ -401,9 +401,7 @@ public partial class datum_controller_master : datum_controller
 
         if (Dm.truthy(init_sss))
         {
-            // init_subtypes (__HELPERS/global_lists.dm:138) is translated with Recover, the only caller that passes init_sss
-            // (master.dm:319, MC recovery, rules 13); world/New passes FALSE.
-            Dm.NotTranslated("code/controllers/master.dm:330", "Initialize: init_subtypes (__HELPERS/global_lists.dm:138) is not translated yet");
+            init_subtypes(typeof(datum_controller_subsystem), subsystems);
         }
 
         init_stage_completed = 0;

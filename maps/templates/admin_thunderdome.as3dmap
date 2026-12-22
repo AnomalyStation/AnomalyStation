@@ -1,0 +1,314 @@
+anomaly-map 1
+source _maps/templates/admin_thunderdome.dmm tg 1d99bd7f
+size 33 11 1
+chunk 32
+default /turf/closed/indestructible/riveted | /area/template_noop
+
+[chunk 1 1 1]
+1,11: /turf/template_noop | /area/template_noop
+2,11: /turf/template_noop | /area/template_noop
+3,11: /turf/template_noop | /area/template_noop
+4,11: /turf/template_noop | /area/template_noop
+5,11: /turf/template_noop | /area/template_noop
+6,11: /turf/template_noop | /area/template_noop
+7,11: /turf/template_noop | /area/template_noop
+8,11: /turf/template_noop | /area/template_noop
+10,11: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+11,11: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+12,11: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+13,11: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+14,11: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+15,11: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+16,11: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+17,11: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+18,11: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+19,11: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+20,11: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+21,11: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+22,11: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+23,11: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+24,11: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+26,11: /turf/template_noop | /area/template_noop
+27,11: /turf/template_noop | /area/template_noop
+28,11: /turf/template_noop | /area/template_noop
+29,11: /turf/template_noop | /area/template_noop
+30,11: /turf/template_noop | /area/template_noop
+31,11: /turf/template_noop | /area/template_noop
+32,11: /turf/template_noop | /area/template_noop
+10,10: /obj/machinery/igniter/on | /obj/effect/turf_decal/delivery | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+11,10: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+12,10: /obj/effect/turf_decal/bot | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+13,10: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+14,10: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+15,10: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+16,10: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+17,10: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+18,10: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+19,10: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+20,10: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+21,10: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+22,10: /obj/effect/turf_decal/bot | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+23,10: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+24,10: /obj/machinery/igniter/on | /obj/effect/turf_decal/delivery | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+2,9: /obj/structure/rack | /obj/item/clothing/under/color/red | /obj/item/clothing/shoes/sneakers/brown | /obj/item/clothing/suit/armor/tdome/red | /obj/item/clothing/head/helmet/thunderdome | /obj/item/melee/baton/security/loaded | /obj/item/melee/energy/sword/saber/red | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+3,9: /obj/machinery/door/poddoor{id = "thunderdomegen"; name = "General Supply"} | /obj/effect/turf_decal/loading_area{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+4,9: /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/stripes/line{dir = 9} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+5,9: /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+6,9: /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+7,9: /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+8,9: /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/stripes/line{dir = 5} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+9,9: /obj/machinery/door/poddoor{id = "thunderdome"; name = "Thunderdome Blast Door"} | /obj/effect/turf_decal/loading_area{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+10,9: /obj/effect/turf_decal/tile/red/half/contrasted{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+11,9: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+12,9: /obj/effect/turf_decal/delivery | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+13,9: /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+14,9: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+15,9: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+16,9: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+17,9: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+18,9: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+19,9: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+20,9: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+21,9: /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+22,9: /obj/effect/turf_decal/delivery | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+23,9: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+24,9: /obj/effect/turf_decal/tile/green/half/contrasted{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+25,9: /obj/machinery/door/poddoor{id = "thunderdome"; name = "Thunderdome Blast Door"} | /obj/effect/turf_decal/loading_area{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+26,9: /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/stripes/line{dir = 9} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+27,9: /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+28,9: /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+29,9: /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+30,9: /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/stripes/line{dir = 5} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+31,9: /obj/machinery/door/poddoor{id = "thunderdomegen"; name = "General Supply"} | /obj/effect/turf_decal/loading_area{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+32,9: /obj/structure/rack | /obj/item/clothing/under/color/green | /obj/item/clothing/shoes/sneakers/brown | /obj/item/clothing/suit/armor/tdome/green | /obj/item/clothing/head/helmet/thunderdome | /obj/item/melee/baton/security/loaded | /obj/item/melee/energy/sword/saber/green | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+2,8: /obj/structure/rack | /obj/item/clothing/under/color/red | /obj/item/clothing/shoes/sneakers/brown | /obj/item/clothing/suit/armor/tdome/red | /obj/item/clothing/head/helmet/thunderdome | /obj/item/melee/baton/security/loaded | /obj/item/melee/energy/sword/saber/red | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+3,8: /obj/machinery/door/poddoor{id = "thunderdomegen"; name = "General Supply"} | /obj/effect/turf_decal/loading_area{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+4,8: /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+5,8: /obj/machinery/recharger{pixel_y = 4} | /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/delivery | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+6,8: /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+7,8: /obj/machinery/recharger{pixel_y = 4} | /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/delivery | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+8,8: /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+9,8: /obj/machinery/door/poddoor{id = "thunderdome"; name = "Thunderdome Blast Door"} | /obj/effect/turf_decal/loading_area{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+10,8: /obj/effect/turf_decal/tile/red{dir = 1} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+11,8: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+12,8: /obj/effect/turf_decal/delivery | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+13,8: /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+14,8: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+15,8: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+16,8: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+17,8: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+18,8: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+19,8: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+20,8: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+21,8: /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+22,8: /obj/effect/turf_decal/delivery | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+23,8: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+24,8: /obj/effect/turf_decal/tile/green{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+25,8: /obj/machinery/door/poddoor{id = "thunderdome"; name = "Thunderdome Blast Door"} | /obj/effect/turf_decal/loading_area{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+26,8: /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+27,8: /obj/machinery/recharger{pixel_y = 4} | /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/delivery | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+28,8: /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+29,8: /obj/machinery/recharger{pixel_y = 4} | /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/delivery | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+30,8: /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+31,8: /obj/machinery/door/poddoor{id = "thunderdomegen"; name = "General Supply"} | /obj/effect/turf_decal/loading_area{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+32,8: /obj/structure/rack | /obj/item/clothing/under/color/green | /obj/item/clothing/shoes/sneakers/brown | /obj/item/clothing/suit/armor/tdome/green | /obj/item/clothing/head/helmet/thunderdome | /obj/item/melee/baton/security/loaded | /obj/item/melee/energy/sword/saber/green | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+2,7: /obj/structure/rack | /obj/item/clothing/under/color/red | /obj/item/clothing/shoes/sneakers/brown | /obj/item/clothing/suit/armor/tdome/red | /obj/item/clothing/head/helmet/thunderdome | /obj/item/melee/baton/security/loaded | /obj/item/melee/energy/sword/saber/red | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+3,7: /obj/machinery/door/poddoor{id = "thunderdomegen"; name = "General Supply"} | /obj/effect/turf_decal/loading_area{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+4,7: /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+5,7: /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+6,7: /obj/machinery/camera/directional/north{c_tag = "Red Team"; network = list("thunder"); pixel_x = 11; pixel_y = -9; resistance_flags = 64} | /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+7,7: /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+8,7: /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+9,7: /obj/machinery/door/poddoor{id = "thunderdome"; name = "Thunderdome Blast Door"} | /obj/effect/turf_decal/loading_area{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+10,7: /obj/effect/turf_decal/loading_area{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+11,7: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+12,7: /obj/effect/turf_decal/delivery | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+13,7: /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+14,7: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+15,7: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+16,7: /turf/open/floor/circuit/green | /area/template_noop
+17,7: /obj/machinery/flasher{id = "tdomeflash"; name = "Thunderdome Flash"} | /turf/open/floor/circuit/green | /area/template_noop
+18,7: /turf/open/floor/circuit/green | /area/template_noop
+19,7: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+20,7: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+21,7: /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+22,7: /obj/effect/turf_decal/delivery | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+23,7: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+24,7: /obj/effect/turf_decal/loading_area{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+25,7: /obj/machinery/door/poddoor{id = "thunderdome"; name = "Thunderdome Blast Door"} | /obj/effect/turf_decal/loading_area{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+26,7: /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+27,7: /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+28,7: /obj/machinery/camera/directional/north{c_tag = "Green Team"; network = list("thunder"); pixel_x = 12; pixel_y = -10; resistance_flags = 64} | /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+29,7: /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+30,7: /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+31,7: /obj/machinery/door/poddoor{id = "thunderdomegen"; name = "General Supply"} | /obj/effect/turf_decal/loading_area{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+32,7: /obj/structure/rack | /obj/item/clothing/under/color/green | /obj/item/clothing/shoes/sneakers/brown | /obj/item/clothing/suit/armor/tdome/green | /obj/item/clothing/head/helmet/thunderdome | /obj/item/melee/baton/security/loaded | /obj/item/melee/energy/sword/saber/green | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+2,6: /obj/structure/rack | /obj/item/clothing/under/color/red | /obj/item/clothing/shoes/sneakers/brown | /obj/item/clothing/suit/armor/tdome/red | /obj/item/clothing/head/helmet/thunderdome | /obj/item/melee/baton/security/loaded | /obj/item/melee/energy/sword/saber/red | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+3,6: /obj/machinery/door/poddoor{id = "thunderdomegen"; name = "General Supply"} | /obj/effect/turf_decal/loading_area{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+4,6: /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+5,6: /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+6,6: /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+7,6: /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+8,6: /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+9,6: /obj/machinery/door/poddoor{id = "thunderdome"; name = "Thunderdome Blast Door"} | /obj/effect/turf_decal/loading_area{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+10,6: /obj/effect/turf_decal/loading_area{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+11,6: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+12,6: /obj/effect/turf_decal/delivery | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+13,6: /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+14,6: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+15,6: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+16,6: /turf/open/floor/circuit/green | /area/template_noop
+17,6: /obj/machinery/camera/motion/thunderdome{pixel_x = 10} | /turf/open/floor/circuit/green | /area/template_noop
+18,6: /turf/open/floor/circuit/green | /area/template_noop
+19,6: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+20,6: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+21,6: /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+22,6: /obj/effect/turf_decal/delivery | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+23,6: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+24,6: /obj/effect/turf_decal/loading_area{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+25,6: /obj/machinery/door/poddoor{id = "thunderdome"; name = "Thunderdome Blast Door"} | /obj/effect/turf_decal/loading_area{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+26,6: /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+27,6: /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+28,6: /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+29,6: /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+30,6: /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+31,6: /obj/machinery/door/poddoor{id = "thunderdomegen"; name = "General Supply"} | /obj/effect/turf_decal/loading_area{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+32,6: /obj/structure/rack | /obj/item/clothing/under/color/green | /obj/item/clothing/shoes/sneakers/brown | /obj/item/clothing/suit/armor/tdome/green | /obj/item/clothing/head/helmet/thunderdome | /obj/item/melee/baton/security/loaded | /obj/item/melee/energy/sword/saber/green | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+2,5: /obj/structure/rack | /obj/item/clothing/under/color/red | /obj/item/clothing/shoes/sneakers/brown | /obj/item/clothing/suit/armor/tdome/red | /obj/item/clothing/head/helmet/thunderdome | /obj/item/melee/baton/security/loaded | /obj/item/melee/energy/sword/saber/red | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+3,5: /obj/machinery/door/poddoor{id = "thunderdomegen"; name = "General Supply"} | /obj/effect/turf_decal/loading_area{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+4,5: /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+5,5: /obj/machinery/recharger{pixel_y = 4} | /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/delivery | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+6,5: /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+7,5: /obj/machinery/recharger{pixel_y = 4} | /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/delivery | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+8,5: /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+9,5: /obj/machinery/door/poddoor{id = "thunderdome"; name = "Thunderdome Blast Door"} | /obj/effect/turf_decal/loading_area{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+10,5: /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+11,5: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+12,5: /obj/effect/turf_decal/delivery | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+13,5: /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+14,5: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+15,5: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+16,5: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+17,5: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+18,5: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+19,5: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+20,5: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+21,5: /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+22,5: /obj/effect/turf_decal/delivery | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+23,5: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+24,5: /obj/effect/turf_decal/tile/green | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+25,5: /obj/machinery/door/poddoor{id = "thunderdome"; name = "Thunderdome Blast Door"} | /obj/effect/turf_decal/loading_area{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+26,5: /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+27,5: /obj/machinery/recharger{pixel_y = 4} | /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/delivery | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+28,5: /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+29,5: /obj/machinery/recharger{pixel_y = 4} | /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/delivery | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+30,5: /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+31,5: /obj/machinery/door/poddoor{id = "thunderdomegen"; name = "General Supply"} | /obj/effect/turf_decal/loading_area{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+32,5: /obj/structure/rack | /obj/item/clothing/under/color/green | /obj/item/clothing/shoes/sneakers/brown | /obj/item/clothing/suit/armor/tdome/green | /obj/item/clothing/head/helmet/thunderdome | /obj/item/melee/baton/security/loaded | /obj/item/melee/energy/sword/saber/green | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+2,4: /obj/structure/rack | /obj/item/clothing/under/color/red | /obj/item/clothing/shoes/sneakers/brown | /obj/item/clothing/suit/armor/tdome/red | /obj/item/clothing/head/helmet/thunderdome | /obj/item/melee/baton/security/loaded | /obj/item/melee/energy/sword/saber/red | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+3,4: /obj/machinery/door/poddoor{id = "thunderdomegen"; name = "General Supply"} | /obj/effect/turf_decal/loading_area{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+4,4: /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/stripes/line{dir = 10} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+5,4: /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/stripes/line | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+6,4: /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/stripes/line | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+7,4: /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/stripes/line | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+8,4: /obj/effect/landmark/thunderdome/two | /obj/effect/turf_decal/stripes/line{dir = 6} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+9,4: /obj/machinery/door/poddoor{id = "thunderdome"; name = "Thunderdome Blast Door"} | /obj/effect/turf_decal/loading_area{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+10,4: /obj/effect/turf_decal/tile/red/half/contrasted{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+11,4: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+12,4: /obj/effect/turf_decal/delivery | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+13,4: /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+14,4: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+15,4: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+16,4: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+17,4: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+18,4: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+19,4: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+20,4: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+21,4: /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+22,4: /obj/effect/turf_decal/delivery | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+23,4: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+24,4: /obj/effect/turf_decal/tile/green/half/contrasted{dir = 4} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+25,4: /obj/machinery/door/poddoor{id = "thunderdome"; name = "Thunderdome Blast Door"} | /obj/effect/turf_decal/loading_area{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+26,4: /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/stripes/line{dir = 10} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+27,4: /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/stripes/line | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+28,4: /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/stripes/line | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+29,4: /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/stripes/line | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+30,4: /obj/effect/landmark/thunderdome/one | /obj/effect/turf_decal/stripes/line{dir = 6} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+31,4: /obj/machinery/door/poddoor{id = "thunderdomegen"; name = "General Supply"} | /obj/effect/turf_decal/loading_area{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+32,4: /obj/structure/rack | /obj/item/clothing/under/color/green | /obj/item/clothing/shoes/sneakers/brown | /obj/item/clothing/suit/armor/tdome/green | /obj/item/clothing/head/helmet/thunderdome | /obj/item/melee/baton/security/loaded | /obj/item/melee/energy/sword/saber/green | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+4,3: /obj/machinery/door/poddoor{id = "thunderdomehea"; name = "Heavy Supply"} | /obj/effect/turf_decal/loading_area | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+5,3: /obj/machinery/door/poddoor{id = "thunderdomehea"; name = "Heavy Supply"} | /obj/effect/turf_decal/loading_area | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+6,3: /obj/machinery/door/poddoor{id = "thunderdomehea"; name = "Heavy Supply"} | /obj/effect/turf_decal/loading_area | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+7,3: /obj/machinery/door/poddoor{id = "thunderdomehea"; name = "Heavy Supply"} | /obj/effect/turf_decal/loading_area | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+8,3: /obj/machinery/door/poddoor{id = "thunderdomehea"; name = "Heavy Supply"} | /obj/effect/turf_decal/loading_area | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+10,3: /obj/machinery/igniter/on | /obj/effect/turf_decal/delivery | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+11,3: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+12,3: /obj/effect/turf_decal/bot | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+13,3: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+14,3: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+15,3: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+16,3: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+17,3: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+18,3: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+19,3: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+20,3: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+21,3: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+22,3: /obj/effect/turf_decal/bot | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+23,3: /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+24,3: /obj/machinery/igniter/on | /obj/effect/turf_decal/delivery | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+26,3: /obj/machinery/door/poddoor{id = "thunderdomehea"; name = "Heavy Supply"} | /obj/effect/turf_decal/loading_area | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+27,3: /obj/machinery/door/poddoor{id = "thunderdomehea"; name = "Heavy Supply"} | /obj/effect/turf_decal/loading_area | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+28,3: /obj/machinery/door/poddoor{id = "thunderdomehea"; name = "Heavy Supply"} | /obj/effect/turf_decal/loading_area | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+29,3: /obj/machinery/door/poddoor{id = "thunderdomehea"; name = "Heavy Supply"} | /obj/effect/turf_decal/loading_area | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+30,3: /obj/machinery/door/poddoor{id = "thunderdomehea"; name = "Heavy Supply"} | /obj/effect/turf_decal/loading_area | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+1,2: /turf/template_noop | /area/template_noop
+2,2: /turf/template_noop | /area/template_noop
+4,2: /obj/structure/rack | /obj/item/clothing/under/color/red | /obj/item/clothing/shoes/sneakers/brown | /obj/item/clothing/suit/armor/vest | /obj/item/clothing/head/helmet/swat | /obj/item/gun/energy/laser | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+5,2: /obj/structure/rack | /obj/item/clothing/under/color/red | /obj/item/clothing/shoes/sneakers/brown | /obj/item/clothing/suit/armor/vest | /obj/item/clothing/head/helmet/swat | /obj/item/gun/energy/laser | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+6,2: /obj/structure/rack | /obj/item/clothing/under/color/red | /obj/item/clothing/shoes/sneakers/brown | /obj/item/clothing/suit/armor/vest | /obj/item/clothing/head/helmet/swat | /obj/item/gun/energy/laser | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+7,2: /obj/structure/rack | /obj/item/clothing/under/color/red | /obj/item/clothing/shoes/sneakers/brown | /obj/item/clothing/suit/armor/vest | /obj/item/clothing/head/helmet/swat | /obj/item/gun/energy/laser | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+8,2: /obj/structure/rack | /obj/item/clothing/under/color/red | /obj/item/clothing/shoes/sneakers/brown | /obj/item/clothing/suit/armor/vest | /obj/item/clothing/head/helmet/swat | /obj/item/gun/energy/laser | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+10,2: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+11,2: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+12,2: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+13,2: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+14,2: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+15,2: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+16,2: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+17,2: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+18,2: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+19,2: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+20,2: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+21,2: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+22,2: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+23,2: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+24,2: /obj/effect/light_emitter/thunderdome | /turf/closed/indestructible/fakeglass | /area/template_noop
+26,2: /obj/structure/rack | /obj/item/clothing/under/color/green | /obj/item/clothing/shoes/sneakers/brown | /obj/item/clothing/suit/armor/vest | /obj/item/clothing/head/helmet/swat | /obj/item/gun/energy/laser | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+27,2: /obj/structure/rack | /obj/item/clothing/under/color/green | /obj/item/clothing/shoes/sneakers/brown | /obj/item/clothing/suit/armor/vest | /obj/item/clothing/head/helmet/swat | /obj/item/gun/energy/laser | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+28,2: /obj/structure/rack | /obj/item/clothing/under/color/green | /obj/item/clothing/shoes/sneakers/brown | /obj/item/clothing/suit/armor/vest | /obj/item/clothing/head/helmet/swat | /obj/item/gun/energy/laser | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+29,2: /obj/structure/rack | /obj/item/clothing/under/color/green | /obj/item/clothing/shoes/sneakers/brown | /obj/item/clothing/suit/armor/vest | /obj/item/clothing/head/helmet/swat | /obj/item/gun/energy/laser | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+30,2: /obj/structure/rack | /obj/item/clothing/under/color/green | /obj/item/clothing/shoes/sneakers/brown | /obj/item/clothing/suit/armor/vest | /obj/item/clothing/head/helmet/swat | /obj/item/gun/energy/laser | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/light_emitter/thunderdome | /turf/open/floor/iron | /area/template_noop
+32,2: /turf/template_noop | /area/template_noop
+1,1: /turf/template_noop | /area/template_noop
+2,1: /turf/template_noop | /area/template_noop
+10,1: /turf/template_noop | /area/template_noop
+11,1: /turf/template_noop | /area/template_noop
+12,1: /turf/template_noop | /area/template_noop
+13,1: /turf/template_noop | /area/template_noop
+14,1: /turf/template_noop | /area/template_noop
+15,1: /turf/template_noop | /area/template_noop
+16,1: /turf/template_noop | /area/template_noop
+17,1: /turf/template_noop | /area/template_noop
+18,1: /turf/template_noop | /area/template_noop
+19,1: /turf/template_noop | /area/template_noop
+20,1: /turf/template_noop | /area/template_noop
+21,1: /turf/template_noop | /area/template_noop
+22,1: /turf/template_noop | /area/template_noop
+23,1: /turf/template_noop | /area/template_noop
+24,1: /turf/template_noop | /area/template_noop
+32,1: /turf/template_noop | /area/template_noop
+
+[chunk 33 1 1]
+33,11: /turf/template_noop | /area/template_noop
+33,2: /turf/template_noop | /area/template_noop
+33,1: /turf/template_noop | /area/template_noop

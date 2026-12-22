@@ -183,3 +183,25 @@ public partial class datum_config_entry_number_movedelay
 public partial class datum_config_entry_flag_ghost_fun_verbs : datum_config_entry_flag
 {
 }
+
+// tg: code/controllers/configuration/entries/game_options.dm:202
+public partial class datum_config_entry_keyed_list_multiplicative_movespeed : datum_config_entry_keyed_list
+{
+    // tg: code/controllers/configuration/entries/game_options.dm:210
+    public override async DmTask<object> ValidateAndSet(object str_val = null)
+    {
+        object dot = await base.ValidateAndSet(str_val);
+        if (Dm.truthy(dot))
+            await update_config_movespeed_type_lookup(TRUE);
+        return dot;
+    }
+
+    // tg: code/controllers/configuration/entries/game_options.dm:215
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = await base.vv_edit_var(var_name, var_value);
+        if (Dm.truthy(dot) && var_name is "config_entry_value")
+            await update_config_movespeed_type_lookup(TRUE);
+        return dot;
+    }
+}

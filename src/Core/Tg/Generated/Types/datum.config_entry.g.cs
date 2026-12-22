@@ -1454,9 +1454,9 @@ public partial class datum_config_entry_keyed_list_roundstart_no_hard_check : da
     }
 }
 
-// tg: code/controllers/configuration/entries/game_options.dm:202
-[DmPath("/datum/config_entry/keyed_list/multiplicative_movespeed"), DmGeneratedOnly, DmInert]
-public partial class datum_config_entry_keyed_list_multiplicative_movespeed : datum_config_entry_keyed_list
+// tg: code/controllers/configuration/entries/game_options.dm:202 (the var block of a hand-written class)
+[DmPath("/datum/config_entry/keyed_list/multiplicative_movespeed")]
+public partial class datum_config_entry_keyed_list_multiplicative_movespeed
 {
     // tg: code/controllers/configuration/entries/game_options.dm:202
     public datum_config_entry_keyed_list_multiplicative_movespeed()

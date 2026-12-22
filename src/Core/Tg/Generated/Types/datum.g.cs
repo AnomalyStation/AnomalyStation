@@ -29095,9 +29095,9 @@ public partial class datum_secrets_menu
     public float is_funmin = 0; // tg: code/modules/admin/verbs/secrets.dm:11
 }
 
-// tg: code/modules/admin/verbs/secrets.dm:779
-[DmPath("/datum/everyone_is_an_antag_controller"), DmGeneratedOnly, DmInert]
-public partial class datum_everyone_is_an_antag_controller : datum
+// tg: code/modules/admin/verbs/secrets.dm:779 (the var block of a hand-written class)
+[DmPath("/datum/everyone_is_an_antag_controller")]
+public partial class datum_everyone_is_an_antag_controller
 {
     public string chosen_antag = ""; // tg: code/modules/admin/verbs/secrets.dm:779
     public string objective = ""; // tg: code/modules/admin/verbs/secrets.dm:780
