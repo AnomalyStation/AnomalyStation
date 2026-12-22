@@ -11,8 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL (gaps G2, D291): the circuit floors (they glow while their area has light power and draw 120 W of it, red while a
 // nuke threatens the station), the high-traction, plastic, retro and engraved (cult) floors. Not here, so they stay inert
-// with their own milestones: the tram's high-traction floor (holiday colours), the rusted platings (the rust element, heretics)
-// and the living meat floor (custom materials).
+// with their own milestones: the tram's high-traction floor (holiday colours), the living meat floor (custom materials).
 
 // Usage for a bar light is 160, let's do a bit less then that since these tend to be used a lot in one place
 //Circuit flooring, glows a little
@@ -203,6 +202,30 @@ public partial class turf_open_floor_material_meat : turf_open_floor_material
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(set_custom_materials(Dm.list(Dm.kv(Waiting.NoSleep(SSmaterials.get_material(typeof(datum_material_meat))), SHEET_MATERIAL_AMOUNT))));
+        return dot;
+    }
+}
+
+// tg: code/game/turfs/open/floor/misc_floor.dm:285
+public partial class turf_open_floor_plating_heretic_rust : turf_open_floor_plating
+{
+    // tg: code/game/turfs/open/floor/misc_floor.dm:287
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep(AddElement(typeof(datum_element_rust_heretic)));
+        color = null;
+        return dot;
+    }
+}
+
+// tg: code/game/turfs/open/floor/misc_floor.dm:295  a fluff turf for KiloStation: the rust goes on without changing the turf
+public partial class turf_open_floor_plating_plasma_rust : turf_open_floor_plating_plasma
+{
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep(AddElement(typeof(datum_element_rust)));
         return dot;
     }
 }

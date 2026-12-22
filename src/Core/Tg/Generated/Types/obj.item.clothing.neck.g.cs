@@ -1162,9 +1162,9 @@ public partial class obj_item_clothing_neck_cloak_herald_cloak
     }
 }
 
-// tg: code/modules/spells/spell_types/shapeshift/wolf.dm:12
-[DmPath("/obj/item/clothing/neck/cloak/wolf_coat"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_neck_cloak_wolf_coat : obj_item_clothing_neck_cloak
+// tg: code/modules/spells/spell_types/shapeshift/wolf.dm:12 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/neck/cloak/wolf_coat")]
+public partial class obj_item_clothing_neck_cloak_wolf_coat
 {
     public obj_item_clothing_head_hooded hood; // tg: code/modules/spells/spell_types/shapeshift/wolf.dm:24
 

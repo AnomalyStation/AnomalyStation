@@ -8416,9 +8416,9 @@ public partial class mob_living_basic_heretic_summon_armsy
     }
 }
 
-// tg: code/modules/mob/living/basic/heretic/maid_in_the_mirror.dm:3
-[DmPath("/mob/living/basic/heretic_summon/maid_in_the_mirror"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_heretic_summon_maid_in_the_mirror : mob_living_basic_heretic_summon
+// tg: code/modules/mob/living/basic/heretic/maid_in_the_mirror.dm:3 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/heretic_summon/maid_in_the_mirror")]
+public partial class mob_living_basic_heretic_summon_maid_in_the_mirror
 {
     public float harmed_by_examine = 1; // tg: code/modules/mob/living/basic/heretic/maid_in_the_mirror.dm:20
     public float recent_examine_damage_cooldown = 100; // tg: code/modules/mob/living/basic/heretic/maid_in_the_mirror.dm:22
@@ -10813,9 +10813,9 @@ public partial class mob_living_basic_spaceman
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/supermatter_spider.dm:3
-[DmPath("/mob/living/basic/supermatter_spider"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_supermatter_spider : mob_living_basic
+// tg: code/modules/mob/living/basic/space_fauna/supermatter_spider.dm:3 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/supermatter_spider")]
+public partial class mob_living_basic_supermatter_spider
 {
     public float single_use = 1; // tg: code/modules/mob/living/basic/space_fauna/supermatter_spider.dm:40
 
@@ -10858,7 +10858,7 @@ public partial class mob_living_basic_supermatter_spider : mob_living_basic
 }
 
 // tg: code/modules/mob/living/basic/space_fauna/supermatter_spider.dm:78
-[DmPath("/mob/living/basic/supermatter_spider/overcharged"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/supermatter_spider/overcharged"), DmGeneratedOnly]
 public partial class mob_living_basic_supermatter_spider_overcharged : mob_living_basic_supermatter_spider
 {
     // tg: code/modules/mob/living/basic/space_fauna/supermatter_spider.dm:78

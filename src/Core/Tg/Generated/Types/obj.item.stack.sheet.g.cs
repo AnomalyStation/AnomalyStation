@@ -1670,9 +1670,9 @@ public partial class obj_item_stack_sheet_mineral_bamboo_fifty : obj_item_stack_
     }
 }
 
-// tg: code/game/objects/items/stacks/sheets/runed_metal.dm:72
-[DmPath("/obj/item/stack/sheet/runed_metal"), DmGeneratedOnly, DmInert]
-public partial class obj_item_stack_sheet_runed_metal : obj_item_stack_sheet
+// tg: code/game/objects/items/stacks/sheets/runed_metal.dm:72 (the var block of a hand-written class)
+[DmPath("/obj/item/stack/sheet/runed_metal")]
+public partial class obj_item_stack_sheet_runed_metal
 {
     // tg: code/game/objects/items/stacks/sheets/runed_metal.dm:72
     public obj_item_stack_sheet_runed_metal()
@@ -1700,7 +1700,7 @@ public partial class obj_item_stack_sheet_runed_metal : obj_item_stack_sheet
 }
 
 // tg: code/game/objects/items/stacks/sheets/runed_metal.dm:114
-[DmPath("/obj/item/stack/sheet/runed_metal/fifty"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/stack/sheet/runed_metal/fifty"), DmGeneratedOnly]
 public partial class obj_item_stack_sheet_runed_metal_fifty : obj_item_stack_sheet_runed_metal
 {
     // tg: code/game/objects/items/stacks/sheets/runed_metal.dm:114
@@ -1711,7 +1711,7 @@ public partial class obj_item_stack_sheet_runed_metal_fifty : obj_item_stack_she
 }
 
 // tg: code/game/objects/items/stacks/sheets/runed_metal.dm:117
-[DmPath("/obj/item/stack/sheet/runed_metal/ten"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/stack/sheet/runed_metal/ten"), DmGeneratedOnly]
 public partial class obj_item_stack_sheet_runed_metal_ten : obj_item_stack_sheet_runed_metal
 {
     // tg: code/game/objects/items/stacks/sheets/runed_metal.dm:117
@@ -1722,7 +1722,7 @@ public partial class obj_item_stack_sheet_runed_metal_ten : obj_item_stack_sheet
 }
 
 // tg: code/game/objects/items/stacks/sheets/runed_metal.dm:120
-[DmPath("/obj/item/stack/sheet/runed_metal/five"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/stack/sheet/runed_metal/five"), DmGeneratedOnly]
 public partial class obj_item_stack_sheet_runed_metal_five : obj_item_stack_sheet_runed_metal
 {
     // tg: code/game/objects/items/stacks/sheets/runed_metal.dm:120

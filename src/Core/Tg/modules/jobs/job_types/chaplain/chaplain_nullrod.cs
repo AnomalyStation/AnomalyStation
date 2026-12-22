@@ -457,6 +457,19 @@ public partial class obj_item_nullrod_spear : obj_item_nullrod
     }
 }
 
+// The unholy version of the spear above.
+// tg: code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:787
+public partial class obj_item_brass_spear : obj_item
+{
+    // tg: code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:807
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep(AddComponent(typeof(datum_component_walking_aid)));
+        return dot;
+    }
+}
+
 // tg: code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:813
 public partial class obj_item_nullrod_nullblade : obj_item_nullrod
 {

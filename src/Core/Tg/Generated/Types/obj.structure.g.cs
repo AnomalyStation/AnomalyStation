@@ -10101,9 +10101,9 @@ public partial class obj_structure_spawner_sentient
     public string assumed_control_message = "You are a sentient mob from a badly coded spawner"; // tg: code/game/objects/structures/spawner.dm:230
 }
 
-// tg: code/game/objects/structures/spawner.dm:253
-[DmPath("/obj/structure/spawner/sentient/proteon_spawner"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_spawner_sentient_proteon_spawner : obj_structure_spawner_sentient
+// tg: code/game/objects/structures/spawner.dm:253 (the var block of a hand-written class)
+[DmPath("/obj/structure/spawner/sentient/proteon_spawner")]
+public partial class obj_structure_spawner_sentient_proteon_spawner
 {
     // tg: code/game/objects/structures/spawner.dm:253
     public obj_structure_spawner_sentient_proteon_spawner()

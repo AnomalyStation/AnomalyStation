@@ -1108,9 +1108,9 @@ public partial class obj_item_storage_belt_holster_nukie_cowboy_full { }
 [DmPath("/obj/item/storage/belt/holster/psyker")]
 public partial class obj_item_storage_belt_holster_psyker { }
 
-// tg: code/modules/antagonists/heretic/items/unfathomable_curio.dm:4
-[DmPath("/obj/item/storage/belt/unfathomable_curio"), DmGeneratedOnly, DmInert]
-public partial class obj_item_storage_belt_unfathomable_curio : obj_item_storage_belt
+// tg: code/modules/antagonists/heretic/items/unfathomable_curio.dm:4 (the var block of a hand-written class)
+[DmPath("/obj/item/storage/belt/unfathomable_curio")]
+public partial class obj_item_storage_belt_unfathomable_curio
 {
     public string heretic_shield_icon = "unfathomable_shield"; // tg: code/modules/antagonists/heretic/items/unfathomable_curio.dm:14
     public float max_charges = 1; // tg: code/modules/antagonists/heretic/items/unfathomable_curio.dm:15

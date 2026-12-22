@@ -84,3 +84,25 @@ public partial class turf_closed_wall_material_meat : turf_closed_wall_material
         return dot;
     }
 }
+
+// tg: code/game/turfs/closed/wall/misc_walls.dm:56
+public partial class turf_closed_wall_heretic_rust : turf_closed_wall
+{
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep(AddElement(typeof(datum_element_rust_heretic)));
+        return dot;
+    }
+}
+
+// tg: code/game/turfs/closed/wall/misc_walls.dm:72
+public partial class turf_closed_wall_r_wall_heretic_rust : turf_closed_wall_r_wall
+{
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep(AddElement(typeof(datum_element_rust_heretic)));
+        return dot;
+    }
+}

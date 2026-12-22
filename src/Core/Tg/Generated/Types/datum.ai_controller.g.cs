@@ -43,9 +43,9 @@ public partial class datum_ai_controller
     }
 }
 
-// tg: code/datums/ai/bane/bane_controller.dm:6
-[DmPath("/datum/ai_controller/bane"), DmGeneratedOnly, DmInert]
-public partial class datum_ai_controller_bane : datum_ai_controller
+// tg: code/datums/ai/bane/bane_controller.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/ai_controller/bane")]
+public partial class datum_ai_controller_bane
 {
     // tg: code/datums/ai/bane/bane_controller.dm:6
     public datum_ai_controller_bane()

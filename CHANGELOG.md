@@ -9,6 +9,9 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Heretics can summon the Maid in the Mirror, walk through mirrors, madden with a touch and make the Unfathomable Curio; rust spreads over floors as in tg.
+- Cultists get their cursed blade, runed metal recipes and the eldritch gateway that lets proteons through.
+- Mining style meter glasses, the wolf pelt cloak, supermatter spiders and the clown PDA's laugh track.
 - Security bots and security glasses judge people by weapons, clothing and arrest warrants; losing both hands or legs disables you; walking makes you hungry.
 - Showers and soap wash the clothes you wear; a severed head keeps its hair, eyes and face; a washed brain comes out smooth.
 - Jet boots can fly: toggle the flight jets to hover, with tg's flame and sound; a stun shuts them off.

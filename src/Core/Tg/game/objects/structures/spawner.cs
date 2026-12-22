@@ -9,9 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: the monster nests (the base with its GPS holotag, the syndicate, skeleton, clown and mining nests, the netherworld
-// link and the sentient spawner). Not here: the cult's eldritch gateway (`sentient/proteon_spawner`, :253-297), which waits for
-// the cult (antagonist-only, D333). The var blocks are generated.
+// The monster nests (the base with its GPS holotag, the syndicate, skeleton, clown and mining nests, the netherworld link and the
+// sentient spawner) and the cult's eldritch gateway. The var blocks are generated.
 
 // tg: code/game/objects/structures/spawner.dm:1
 public partial class obj_structure_spawner : obj_structure
@@ -177,6 +176,59 @@ public partial class obj_structure_spawner_sentient : obj_structure_spawner
     public virtual void became_player_controlled(mob proteon = null)
     {
         return;
+    }
+}
+
+// The cult's eldritch gateway.
+// tg: code/game/objects/structures/spawner.dm:253
+public partial class obj_structure_spawner_sentient_proteon_spawner : obj_structure_spawner_sentient
+{
+    // tg: code/game/objects/structures/spawner.dm:269
+    public override object examine_status(mob user = null)
+    {
+        if (Dm.truthy(IS_CULTIST(user)) || !isliving(user))
+            return span_cult(I18n.T("It's at <b>[]%</b> stability.", Dm.round(Dm.num(atom_integrity) * 100 / Dm.num(max_integrity))));
+        return base.examine_status(user);
+    }
+
+    // tg: code/game/objects/structures/spawner.dm:274
+    public override async DmTask<object> examine(mob user = null, params object[] __extra)
+    {
+        object dot = await base.examine(user, __extra);
+        if (!Dm.truthy(IS_CULTIST(user)) && user is mob_living living_user)
+        {
+            await living_user.adjust_organ_loss(ORGAN_SLOT_BRAIN, 15);
+            Dm.append(ref dot, span_danger(I18n.T("The voices of the damned echo relentlessly in your mind, continously rebounding on the walls of your self the more you focus on []. Your head pounds, better keep away...", this)));
+        }
+        else
+            Dm.append(ref dot, span_cult(I18n.T("The gateway will create one weak proteon construct every [] seconds, up to a total of [], that may be controlled by the spirits of the dead.", spawn_time * 0.1f, max_mobs)));
+        return dot;
+    }
+
+    // tg: code/game/objects/structures/spawner.dm:283
+    public override void became_player_controlled(mob proteon = null)
+    {
+        Waiting.NoSleep(proteon.mind.add_antag_datum(typeof(datum_antagonist_cult)));
+        proteon.add_filter("awoken_proteon", 3, Dm.list(Dm.kv("type", "outline"), Dm.kv("color", COLOR_CULT_RED), Dm.kv("size", 2)));
+        visible_message(span_cult_bold(I18n.T("[] awakens, glowing an eerie red as it stirs from its stupor!", proteon)));
+        playsound(proteon, Dm.resource("sound/items/haunted/ghostitemattack.ogg"), 100, TRUE);
+        proteon.balloon_alert_to_viewers(I18n.T("awoken!"));
+        _addtimer(Dm.@new<datum_callback>(this, nameof(remove_wake_outline), proteon), 8 * SECONDS, file: "code/game/objects/structures/spawner.dm", line: 289);
+    }
+
+    // tg: code/game/objects/structures/spawner.dm:291
+    public virtual void remove_wake_outline(mob proteon = null)
+    {
+        proteon.remove_filter("awoken_proteon");
+        proteon.add_filter("sentient_proteon", 3, Dm.list(Dm.kv("type", "outline"), Dm.kv("color", COLOR_CULT_RED), Dm.kv("size", 2), Dm.kv("alpha", 40)));
+    }
+
+    // tg: code/game/objects/structures/spawner.dm:295
+    public override async DmTask handle_deconstruct(float? disassembled = null)
+    {
+        playsound(this, Dm.resource("sound/effects/hallucinations/veryfar_noise.ogg"), 75);
+        visible_message(span_cult_bold(I18n.T("[] completely falls apart, the screams of the damned reaching a feverous pitch before slowly fading away into nothing.", this)));
+        await base.handle_deconstruct(disassembled);
     }
 }
 

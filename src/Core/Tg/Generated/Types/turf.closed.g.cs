@@ -878,9 +878,9 @@ public partial class turf_closed_wall_ice : turf_closed_wall
 [DmPath("/turf/closed/wall/rust")]
 public partial class turf_closed_wall_rust { }
 
-// tg: code/game/turfs/closed/wall/misc_walls.dm:56
-[DmPath("/turf/closed/wall/heretic_rust"), DmGeneratedOnly, DmInert]
-public partial class turf_closed_wall_heretic_rust : turf_closed_wall { }
+// tg: code/game/turfs/closed/wall/misc_walls.dm:56 (the var block of a hand-written class)
+[DmPath("/turf/closed/wall/heretic_rust")]
+public partial class turf_closed_wall_heretic_rust { }
 
 // tg: code/game/turfs/closed/wall/reinf_walls.dm:2 (the var block of a hand-written class)
 [DmPath("/turf/closed/wall/r_wall")]
@@ -925,9 +925,9 @@ public partial class turf_closed_wall_r_wall_rust
     }
 }
 
-// tg: code/game/turfs/closed/wall/misc_walls.dm:72
-[DmPath("/turf/closed/wall/r_wall/heretic_rust"), DmGeneratedOnly, DmInert]
-public partial class turf_closed_wall_r_wall_heretic_rust : turf_closed_wall_r_wall { }
+// tg: code/game/turfs/closed/wall/misc_walls.dm:72 (the var block of a hand-written class)
+[DmPath("/turf/closed/wall/r_wall/heretic_rust")]
+public partial class turf_closed_wall_r_wall_heretic_rust { }
 
 // tg: code/game/turfs/closed/wall/reinf_walls.dm:239
 [DmPath("/turf/closed/wall/r_wall/plastitanium"), DmGeneratedOnly]

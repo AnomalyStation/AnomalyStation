@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 18 rows over 12 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 11 rows over 8 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -32,18 +32,11 @@ internal static partial class UndeclaredOverrides
         (typeof(atom_movable_lighting_object), "ex_act"), // /atom/movable/lighting_object (tg: code/modules/lighting/lighting_object.dm:122)
         (typeof(atom_movable_lighting_object), "wash"), // /atom/movable/lighting_object (tg: code/modules/lighting/lighting_object.dm:138)
         (typeof(atom_movable_render_step), "ex_act"), // /atom/movable/render_step (tg: code/modules/visuals/render_steps.dm:26)
-        (typeof(obj_item_style_meter), "interact_with_atom"), // /obj/item/style_meter (tg: code/datums/components/style/style_meter.dm:33)
-        (typeof(obj_item_storage_belt_unfathomable_curio), "dropped"), // /obj/item/storage/belt/unfathomable_curio (tg: code/modules/antagonists/heretic/items/unfathomable_curio.dm:37)
-        (typeof(obj_item_storage_belt_unfathomable_curio), "equipped"), // /obj/item/storage/belt/unfathomable_curio (tg: code/modules/antagonists/heretic/items/unfathomable_curio.dm:27)
-        (typeof(obj_item_melee_sickly_blade_cursed), "attack_self_secondary"), // /obj/item/melee/sickly_blade/cursed (tg: code/modules/antagonists/heretic/items/heretic_blades.dm:265)
-        (typeof(obj_item_melee_sickly_blade_cursed), "equipped"), // /obj/item/melee/sickly_blade/cursed (tg: code/modules/antagonists/heretic/items/heretic_blades.dm:287)
-        (typeof(obj_item_melee_sickly_blade_cursed), "interact_with_atom"), // /obj/item/melee/sickly_blade/cursed (tg: code/modules/antagonists/heretic/items/heretic_blades.dm:296)
         (typeof(obj_item_loot_table_maker), "attack_self"), // /obj/item/loot_table_maker (tg: code/game/objects/effects/spawners/random/_random.dm:166)
         (typeof(obj_item_analyzer_hilbertsanalyzer), "interact_with_atom"), // /obj/item/analyzer/hilbertsanalyzer (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:579)
         (typeof(obj_effect_bump_teleporter), "singularity_act"), // /obj/effect/bump_teleporter (tg: code/game/objects/effects/bump_teleporter.dm:26)
         (typeof(obj_effect_bump_teleporter), "singularity_pull"), // /obj/effect/bump_teleporter (tg: code/game/objects/effects/bump_teleporter.dm:29)
         (typeof(obj_effect_beam), "singularity_act"), // /obj/effect/beam (tg: code/game/objects/effects/misc.dm:15)
         (typeof(obj_effect_beam), "singularity_pull"), // /obj/effect/beam (tg: code/game/objects/effects/misc.dm:18)
-        (typeof(obj_structure_spawner_sentient_proteon_spawner), "handle_deconstruct"), // /obj/structure/spawner/sentient/proteon_spawner (tg: code/game/objects/structures/spawner.dm:295)
     };
 }

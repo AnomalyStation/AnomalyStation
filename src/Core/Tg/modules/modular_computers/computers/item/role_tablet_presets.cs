@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // The whole file (M9 slice E: the job PDAs): the departments' PDAs and their apps, the heads' extra apps, the captain's and the
 // lawyer's mass messaging, the mime's and the curator's silenced alerts, the clown's slipping PDA, the syndicate and clear PDAs.
 // Left out with a comment or a marked leaf (the heads' fax notifier came with the faxes, gaps S3; the clown's virus disk charges
-// on a slip with the virus disks, syndicate G3d): the clown's sitcom laughter (the wearertargeting/sitcomlaughter component). The apps of other milestones
+// on a slip with the virus disks, syndicate G3d). The apps of other milestones
 // (records, robot control, cargo, status display and the like) are stored as tg stores them, as generated-only programs (their
 // windows are not-translated.md 74). The var blocks are generated (D111).
 
@@ -101,8 +101,7 @@ public partial class obj_item_modular_computer_pda_crew_clown : obj_item_modular
             Dm.named("on_slip_callback", Dm.@new<datum_callback>(this, nameof(AfterSlip))),
             Dm.named("can_slip_callback", Dm.@new<datum_callback>(this, nameof(try_slip))),
             Dm.named("slot_whitelist", ITEM_SLOT_ID | ITEM_SLOT_BELT)));
-        // AddComponent(/datum/component/wearertargeting/sitcomlaughter, CALLBACK(src, PROC_REF(after_sitcom_laugh))): the sitcom
-        // laughter component (the laughter of a slip, after the core version)
+        Waiting.NoSleep(AddComponent(typeof(datum_component_wearertargeting_sitcomlaughter), Dm.@new<datum_callback>(this, nameof(after_sitcom_laugh))));
         return dot;
     }
 

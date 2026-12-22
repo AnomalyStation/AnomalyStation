@@ -2514,7 +2514,7 @@ proc	/datum/controller/global_vars	InitGlobalmythril_recipes	code/game/objects/i
 proc	/datum/controller/global_vars	InitGlobalabductor_recipes	code/game/objects/items/stacks/sheets/mineral.dm:505		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalmetalhydrogen_recipes	code/game/objects/items/stacks/sheets/mineral.dm:557		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalzaukerite_recipes	code/game/objects/items/stacks/sheets/mineral.dm:594		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalruned_metal_recipes	code/game/objects/items/stacks/sheets/runed_metal.dm:3		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalruned_metal_recipes	code/game/objects/items/stacks/sheets/runed_metal.dm:3		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalmetal_recipes	code/game/objects/items/stacks/sheets/sheet_types.dm:17		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalplasteel_recipes	code/game/objects/items/stacks/sheets/sheet_types.dm:294		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalwood_recipes	code/game/objects/items/stacks/sheets/sheet_types.dm:344		yes	full	proc root
@@ -6514,8 +6514,8 @@ type	/datum/action/cooldown/spell/conjure/construct/lesser	/datum/action/cooldow
 type	/datum/action/cooldown/spell/conjure/creature	/datum/action/cooldown/spell/conjure	code/modules/spells/spell_types/conjure/creatures.dm:2	live	datum_action_cooldown_spell_conjure_creature	0	0
 type	/datum/action/cooldown/spell/conjure/cult_floor	/datum/action/cooldown/spell/conjure	code/modules/spells/spell_types/conjure/cult_turfs.dm:2	live	datum_action_cooldown_spell_conjure_cult_floor	0	0
 type	/datum/action/cooldown/spell/conjure/cult_wall	/datum/action/cooldown/spell/conjure	code/modules/spells/spell_types/conjure/cult_turfs.dm:19	live	datum_action_cooldown_spell_conjure_cult_wall	0	0
-type	/datum/action/cooldown/spell/conjure/summon_ed_swarm	/datum/action/cooldown/spell/conjure	code/modules/spells/spell_types/conjure/ed_swarm.dm:3	inert	datum_action_cooldown_spell_conjure_summon_ed_swarm	0	0
-proc	/datum/action/cooldown/spell/conjure/summon_ed_swarm	post_summon	code/modules/spells/spell_types/conjure/ed_swarm.dm:10	summoned_object,cast_on	no	-	proc
+type	/datum/action/cooldown/spell/conjure/summon_ed_swarm	/datum/action/cooldown/spell/conjure	code/modules/spells/spell_types/conjure/ed_swarm.dm:3	live	datum_action_cooldown_spell_conjure_summon_ed_swarm	1	0
+proc	/datum/action/cooldown/spell/conjure/summon_ed_swarm	post_summon	code/modules/spells/spell_types/conjure/ed_swarm.dm:10	summoned_object,cast_on	yes	full	proc
 type	/datum/action/cooldown/spell/conjure/invisible_chair	/datum/action/cooldown/spell/conjure	code/modules/spells/spell_types/conjure/invisible_chair.dm:2	live	datum_action_cooldown_spell_conjure_invisible_chair	1	0
 proc	/datum/action/cooldown/spell/conjure/invisible_chair	post_summon	code/modules/spells/spell_types/conjure/invisible_chair.dm:25	summoned_object,cast_on	yes	full	proc
 type	/datum/action/cooldown/spell/conjure/invisible_wall	/datum/action/cooldown/spell/conjure	code/modules/spells/spell_types/conjure/invisible_wall.dm:2	live	datum_action_cooldown_spell_conjure_invisible_wall	0	0
@@ -6701,15 +6701,15 @@ proc	/datum/action/cooldown/spell/pointed/declare_evil	can_cast_spell	code/modul
 proc	/datum/action/cooldown/spell/pointed/declare_evil	is_valid_target	code/modules/religion/honorbound/honorbound_trauma.dm:290	cast_on	yes	full	proc
 proc	/datum/action/cooldown/spell/pointed/declare_evil	before_cast	code/modules/religion/honorbound/honorbound_trauma.dm:321	cast_on	yes	full	proc
 proc	/datum/action/cooldown/spell/pointed/declare_evil	cast	code/modules/religion/honorbound/honorbound_trauma.dm:328	cast_on	yes	full	proc
-type	/datum/action/cooldown/spell/pointed/abyssal_gaze	/datum/action/cooldown/spell/pointed	code/modules/spells/spell_types/pointed/abyssal_gaze.dm:3	inert	datum_action_cooldown_spell_pointed_abyssal_gaze	0	0
-proc	/datum/action/cooldown/spell/pointed/abyssal_gaze	is_valid_target	code/modules/spells/spell_types/pointed/abyssal_gaze.dm:26	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/pointed/abyssal_gaze	cast	code/modules/spells/spell_types/pointed/abyssal_gaze.dm:29	cast_on	no	-	proc
+type	/datum/action/cooldown/spell/pointed/abyssal_gaze	/datum/action/cooldown/spell/pointed	code/modules/spells/spell_types/pointed/abyssal_gaze.dm:3	live	datum_action_cooldown_spell_pointed_abyssal_gaze	1	0
+proc	/datum/action/cooldown/spell/pointed/abyssal_gaze	is_valid_target	code/modules/spells/spell_types/pointed/abyssal_gaze.dm:26	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/pointed/abyssal_gaze	cast	code/modules/spells/spell_types/pointed/abyssal_gaze.dm:29	cast_on	yes	full	proc
 type	/datum/action/cooldown/spell/pointed/barnyardcurse	/datum/action/cooldown/spell/pointed	code/modules/spells/spell_types/pointed/barnyard.dm:2	live	datum_action_cooldown_spell_pointed_barnyardcurse	1	0
 proc	/datum/action/cooldown/spell/pointed/barnyardcurse	is_valid_target	code/modules/spells/spell_types/pointed/barnyard.dm:18	cast_on	yes	full	proc
 proc	/datum/action/cooldown/spell/pointed/barnyardcurse	cast	code/modules/spells/spell_types/pointed/barnyard.dm:31	cast_on	yes	full	proc
-type	/datum/action/cooldown/spell/pointed/dominate	/datum/action/cooldown/spell/pointed	code/modules/spells/spell_types/pointed/dominate.dm:2	inert	datum_action_cooldown_spell_pointed_dominate	0	0
-proc	/datum/action/cooldown/spell/pointed/dominate	is_valid_target	code/modules/spells/spell_types/pointed/dominate.dm:22	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/pointed/dominate	cast	code/modules/spells/spell_types/pointed/dominate.dm:40	cast_on	no	-	proc
+type	/datum/action/cooldown/spell/pointed/dominate	/datum/action/cooldown/spell/pointed	code/modules/spells/spell_types/pointed/dominate.dm:2	live	datum_action_cooldown_spell_pointed_dominate	1	0
+proc	/datum/action/cooldown/spell/pointed/dominate	is_valid_target	code/modules/spells/spell_types/pointed/dominate.dm:22	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/pointed/dominate	cast	code/modules/spells/spell_types/pointed/dominate.dm:40	cast_on	yes	full	proc
 type	/datum/action/cooldown/spell/pointed/mind_transfer	/datum/action/cooldown/spell/pointed	code/modules/spells/spell_types/pointed/mind_transfer.dm:2	live	datum_action_cooldown_spell_pointed_mind_transfer	1	0
 proc	/datum/action/cooldown/spell/pointed/mind_transfer	can_cast_spell	code/modules/spells/spell_types/pointed/mind_transfer.dm:39	feedback	yes	full	proc
 proc	/datum/action/cooldown/spell/pointed/mind_transfer	is_valid_target	code/modules/spells/spell_types/pointed/mind_transfer.dm:51	cast_on	yes	full	proc
@@ -6857,10 +6857,10 @@ proc	/datum/action/cooldown/spell/touch/flesh_surgery	insert_organ_into_mob	code
 proc	/datum/action/cooldown/spell/touch/flesh_surgery	extraction_checks	code/modules/antagonists/heretic/magic/flesh_surgery.dm:369	picked_organ,hand,victim,caster	yes	full	proc root
 proc	/datum/action/cooldown/spell/touch/flesh_surgery	heal_checks	code/modules/antagonists/heretic/magic/flesh_surgery.dm:376	hand,healing,caster	yes	full	proc root
 proc	/datum/action/cooldown/spell/touch/flesh_surgery	insertion_checks	code/modules/antagonists/heretic/magic/flesh_surgery.dm:383	inserted_organ,hand,victim,caster	yes	full	proc root
-type	/datum/action/cooldown/spell/touch/mad_touch	/datum/action/cooldown/spell/touch	code/modules/antagonists/heretic/magic/madness_touch.dm:3	inert	datum_action_cooldown_spell_touch_mad_touch	0	0
-proc	/datum/action/cooldown/spell/touch/mad_touch	is_valid_target	code/modules/antagonists/heretic/magic/madness_touch.dm:16	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/touch/mad_touch	on_antimagic_triggered	code/modules/antagonists/heretic/magic/madness_touch.dm:24	hand,victim,caster	no	-	proc
-proc	/datum/action/cooldown/spell/touch/mad_touch	cast_on_hand_hit	code/modules/antagonists/heretic/magic/madness_touch.dm:30	hand,victim,caster	no	-	proc
+type	/datum/action/cooldown/spell/touch/mad_touch	/datum/action/cooldown/spell/touch	code/modules/antagonists/heretic/magic/madness_touch.dm:3	live	datum_action_cooldown_spell_touch_mad_touch	1	0
+proc	/datum/action/cooldown/spell/touch/mad_touch	is_valid_target	code/modules/antagonists/heretic/magic/madness_touch.dm:16	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/touch/mad_touch	on_antimagic_triggered	code/modules/antagonists/heretic/magic/madness_touch.dm:24	hand,victim,caster	yes	full	proc
+proc	/datum/action/cooldown/spell/touch/mad_touch	cast_on_hand_hit	code/modules/antagonists/heretic/magic/madness_touch.dm:30	hand,victim,caster	yes	full	proc
 type	/datum/action/cooldown/spell/touch/mansus_grasp	/datum/action/cooldown/spell/touch	code/modules/antagonists/heretic/magic/mansus_grasp.dm:2	live	datum_action_cooldown_spell_touch_mansus_grasp	1	0
 proc	/datum/action/cooldown/spell/touch/mansus_grasp	is_valid_target	code/modules/antagonists/heretic/magic/mansus_grasp.dm:20	cast_on	yes	full	proc
 proc	/datum/action/cooldown/spell/touch/mansus_grasp	can_cast_spell	code/modules/antagonists/heretic/magic/mansus_grasp.dm:23	feedback	yes	full	proc
@@ -6980,10 +6980,10 @@ type	/datum/action/cooldown/spell/aoe/repulse/xeno	/datum/action/cooldown/spell/
 proc	/datum/action/cooldown/spell/aoe/repulse/xeno	cast	code/modules/spells/spell_types/aoe_spell/repulse.dm:105	cast_on	yes	full	proc
 proc	/datum/action/cooldown/spell/aoe/repulse/xeno	is_strongman	code/modules/spells/spell_types/aoe_spell/repulse.dm:116	owner	yes	full	proc root
 proc	/datum/action/cooldown/spell/aoe/repulse/xeno	after_spin	code/modules/spells/spell_types/aoe_spell/repulse.dm:123		yes	full	proc root
-type	/datum/action/cooldown/spell/aoe/sacred_flame	/datum/action/cooldown/spell/aoe	code/modules/spells/spell_types/aoe_spell/sacred_flame.dm:2	inert	datum_action_cooldown_spell_aoe_sacred_flame	0	0
-proc	/datum/action/cooldown/spell/aoe/sacred_flame	get_things_to_cast_on	code/modules/spells/spell_types/aoe_spell/sacred_flame.dm:19	center	no	-	proc
-proc	/datum/action/cooldown/spell/aoe/sacred_flame	cast_on_thing_in_aoe	code/modules/spells/spell_types/aoe_spell/sacred_flame.dm:26	victim,caster	no	-	proc
-proc	/datum/action/cooldown/spell/aoe/sacred_flame	cast	code/modules/spells/spell_types/aoe_spell/sacred_flame.dm:36	cast_on	no	-	proc
+type	/datum/action/cooldown/spell/aoe/sacred_flame	/datum/action/cooldown/spell/aoe	code/modules/spells/spell_types/aoe_spell/sacred_flame.dm:2	live	datum_action_cooldown_spell_aoe_sacred_flame	1	0
+proc	/datum/action/cooldown/spell/aoe/sacred_flame	get_things_to_cast_on	code/modules/spells/spell_types/aoe_spell/sacred_flame.dm:19	center	yes	full	proc
+proc	/datum/action/cooldown/spell/aoe/sacred_flame	cast_on_thing_in_aoe	code/modules/spells/spell_types/aoe_spell/sacred_flame.dm:26	victim,caster	yes	full	proc
+proc	/datum/action/cooldown/spell/aoe/sacred_flame	cast	code/modules/spells/spell_types/aoe_spell/sacred_flame.dm:36	cast_on	yes	full	proc
 type	/datum/action/cooldown/spell/shapeshift	/datum/action/cooldown/spell	code/modules/spells/spell_types/shapeshift/_shapeshift.dm:10	live	datum_action_cooldown_spell_shapeshift	1	0
 proc	/datum/action/cooldown/spell/shapeshift	Remove	code/modules/spells/spell_types/shapeshift/_shapeshift.dm:35	remove_from	yes	full	proc
 proc	/datum/action/cooldown/spell/shapeshift	is_valid_target	code/modules/spells/spell_types/shapeshift/_shapeshift.dm:39	cast_on	yes	full	proc
@@ -7050,15 +7050,15 @@ proc	/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shift	do_steam_effects	co
 type	/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shift/angelic	/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shift	code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:194	live	datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift_angelic	0	0
 type	/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shift/mystic	/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shift	code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:199	live	datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift_mystic	0	0
 type	/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shift/golem	/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shift	code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:204	live	datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift_golem	0	0
-type	/datum/action/cooldown/spell/jaunt/mirror_walk	/datum/action/cooldown/spell/jaunt	code/modules/antagonists/heretic/magic/mirror_walk.dm:2	inert	datum_action_cooldown_spell_jaunt_mirror_walk	0	0
-proc	/datum/action/cooldown/spell/jaunt/mirror_walk	Grant	code/modules/antagonists/heretic/magic/mirror_walk.dm:26	grant_to	no	-	proc
-proc	/datum/action/cooldown/spell/jaunt/mirror_walk	Remove	code/modules/antagonists/heretic/magic/mirror_walk.dm:30	remove_from	no	-	proc
-proc	/datum/action/cooldown/spell/jaunt/mirror_walk	can_cast_spell	code/modules/antagonists/heretic/magic/mirror_walk.dm:34	feedback	no	-	proc
-proc	/datum/action/cooldown/spell/jaunt/mirror_walk	cast	code/modules/antagonists/heretic/magic/mirror_walk.dm:53	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/jaunt/mirror_walk	enter_jaunt	code/modules/antagonists/heretic/magic/mirror_walk.dm:60	jaunter,loc_override	no	-	proc
-proc	/datum/action/cooldown/spell/jaunt/mirror_walk	exit_jaunt	code/modules/antagonists/heretic/magic/mirror_walk.dm:85	unjaunter,loc_override	no	-	proc
-proc	/datum/action/cooldown/spell/jaunt/mirror_walk	on_jaunt_exited	code/modules/antagonists/heretic/magic/mirror_walk.dm:108	jaunt,unjaunter	no	-	proc
-proc	/datum/action/cooldown/spell/jaunt/mirror_walk	is_reflection_nearby	code/modules/antagonists/heretic/magic/mirror_walk.dm:134	caster	no	-	proc root
+type	/datum/action/cooldown/spell/jaunt/mirror_walk	/datum/action/cooldown/spell/jaunt	code/modules/antagonists/heretic/magic/mirror_walk.dm:2	live	datum_action_cooldown_spell_jaunt_mirror_walk	1	0
+proc	/datum/action/cooldown/spell/jaunt/mirror_walk	Grant	code/modules/antagonists/heretic/magic/mirror_walk.dm:26	grant_to	yes	full	proc
+proc	/datum/action/cooldown/spell/jaunt/mirror_walk	Remove	code/modules/antagonists/heretic/magic/mirror_walk.dm:30	remove_from	yes	full	proc
+proc	/datum/action/cooldown/spell/jaunt/mirror_walk	can_cast_spell	code/modules/antagonists/heretic/magic/mirror_walk.dm:34	feedback	yes	full	proc
+proc	/datum/action/cooldown/spell/jaunt/mirror_walk	cast	code/modules/antagonists/heretic/magic/mirror_walk.dm:53	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/jaunt/mirror_walk	enter_jaunt	code/modules/antagonists/heretic/magic/mirror_walk.dm:60	jaunter,loc_override	yes	full	proc
+proc	/datum/action/cooldown/spell/jaunt/mirror_walk	exit_jaunt	code/modules/antagonists/heretic/magic/mirror_walk.dm:85	unjaunter,loc_override	yes	full	proc
+proc	/datum/action/cooldown/spell/jaunt/mirror_walk	on_jaunt_exited	code/modules/antagonists/heretic/magic/mirror_walk.dm:108	jaunt,unjaunter	yes	full	proc
+proc	/datum/action/cooldown/spell/jaunt/mirror_walk	is_reflection_nearby	code/modules/antagonists/heretic/magic/mirror_walk.dm:134	caster	yes	full	proc root
 type	/datum/action/cooldown/spell/jaunt/space_crawl	/datum/action/cooldown/spell/jaunt	code/modules/antagonists/heretic/magic/space_crawl.dm:9	live	datum_action_cooldown_spell_jaunt_space_crawl	1	0
 proc	/datum/action/cooldown/spell/jaunt/space_crawl	Grant	code/modules/antagonists/heretic/magic/space_crawl.dm:26	grant_to	yes	full	proc
 proc	/datum/action/cooldown/spell/jaunt/space_crawl	Remove	code/modules/antagonists/heretic/magic/space_crawl.dm:30	remove_from	yes	full	proc
@@ -7310,11 +7310,11 @@ proc	/datum/action/cooldown/spell/summonitem	try_recall_item	code/modules/spells
 type	/datum/action/cooldown/spell/summonitem/abductor	/datum/action/cooldown/spell/summonitem	code/modules/spells/spell_types/self/summonitem.dm:180	live	datum_action_cooldown_spell_summonitem_abductor	1	0
 proc	/datum/action/cooldown/spell/summonitem/abductor	can_link_to	code/modules/spells/spell_types/self/summonitem.dm:193	potential_mark,caster	yes	full	proc
 proc	/datum/action/cooldown/spell/summonitem/abductor	try_unlink_item	code/modules/spells/spell_types/self/summonitem.dm:204	caster	yes	full	proc
-type	/datum/action/cooldown/spell/voice_of_god	/datum/action/cooldown/spell	code/modules/spells/spell_types/self/voice_of_god.dm:2	inert	datum_action_cooldown_spell_voice_of_god	0	0
-proc	/datum/action/cooldown/spell/voice_of_god	before_cast	code/modules/spells/spell_types/self/voice_of_god.dm:23	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/voice_of_god	cast	code/modules/spells/spell_types/self/voice_of_god.dm:35	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/voice_of_god	invocation	code/modules/spells/spell_types/self/voice_of_god.dm:41	invoker	no	-	proc
-type	/datum/action/cooldown/spell/voice_of_god/clown	/datum/action/cooldown/spell/voice_of_god	code/modules/spells/spell_types/self/voice_of_god.dm:45	inert	datum_action_cooldown_spell_voice_of_god_clown	0	0
+type	/datum/action/cooldown/spell/voice_of_god	/datum/action/cooldown/spell	code/modules/spells/spell_types/self/voice_of_god.dm:2	live	datum_action_cooldown_spell_voice_of_god	1	0
+proc	/datum/action/cooldown/spell/voice_of_god	before_cast	code/modules/spells/spell_types/self/voice_of_god.dm:23	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/voice_of_god	cast	code/modules/spells/spell_types/self/voice_of_god.dm:35	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/voice_of_god	invocation	code/modules/spells/spell_types/self/voice_of_god.dm:41	invoker	yes	full	proc
+type	/datum/action/cooldown/spell/voice_of_god/clown	/datum/action/cooldown/spell/voice_of_god	code/modules/spells/spell_types/self/voice_of_god.dm:45	live	datum_action_cooldown_spell_voice_of_god_clown	0	0
 type	/datum/action/cooldown/spell/summon_mob	/datum/action/cooldown/spell	code/modules/spells/spell_types/summon/servant.dm:3	live	datum_action_cooldown_spell_summon_mob	1	0
 proc	/datum/action/cooldown/spell/summon_mob	Grant	code/modules/spells/spell_types/summon/servant.dm:28	grant_to	yes	full	proc
 proc	/datum/action/cooldown/spell/summon_mob	before_cast	code/modules/spells/spell_types/summon/servant.dm:33	invoker,feedback	yes	full	proc
@@ -16181,12 +16181,12 @@ proc	/datum/ai_controller	on_tamed	code/datums/ai/basic_mobs/base_basic_controll
 proc	/datum/ai_controller	on_untamed	code/datums/ai/basic_mobs/base_basic_controller.dm:71	source,old_friend	yes	full	proc root
 proc	/datum/ai_controller	on_master_tame	code/datums/ai/basic_mobs/base_basic_controller.dm:75	master,master_new_friend	yes	full	proc root
 proc	/datum/ai_controller	forgive_target	code/datums/ai/basic_mobs/base_basic_controller.dm:79	target	yes	full	proc root
-type	/datum/ai_controller/bane	/datum/ai_controller	code/datums/ai/bane/bane_controller.dm:6	inert	datum_ai_controller_bane	0	0
-proc	/datum/ai_controller/bane	TryPossessPawn	code/datums/ai/bane/bane_controller.dm:10	new_pawn	no	-	proc
-proc	/datum/ai_controller/bane	on_stat_changed	code/datums/ai/bane/bane_controller.dm:15	source,new_stat	no	-	proc
-proc	/datum/ai_controller/bane	setup_able_to_run	code/datums/ai/bane/bane_controller.dm:19		no	-	proc
-proc	/datum/ai_controller/bane	clear_able_to_run	code/datums/ai/bane/bane_controller.dm:23		no	-	proc
-proc	/datum/ai_controller/bane	get_able_to_run	code/datums/ai/bane/bane_controller.dm:27		no	-	proc
+type	/datum/ai_controller/bane	/datum/ai_controller	code/datums/ai/bane/bane_controller.dm:6	live	datum_ai_controller_bane	1	0
+proc	/datum/ai_controller/bane	TryPossessPawn	code/datums/ai/bane/bane_controller.dm:10	new_pawn	yes	full	proc
+proc	/datum/ai_controller/bane	on_stat_changed	code/datums/ai/bane/bane_controller.dm:15	source,new_stat	yes	full	proc
+proc	/datum/ai_controller/bane	setup_able_to_run	code/datums/ai/bane/bane_controller.dm:19		yes	full	proc
+proc	/datum/ai_controller/bane	clear_able_to_run	code/datums/ai/bane/bane_controller.dm:23		yes	full	proc
+proc	/datum/ai_controller/bane	get_able_to_run	code/datums/ai/bane/bane_controller.dm:27		yes	full	proc
 type	/datum/ai_controller/basic_controller	/datum/ai_controller	code/datums/ai/basic_mobs/base_basic_controller.dm:2	live	datum_ai_controller_basic_controller	1	0
 proc	/datum/ai_controller/basic_controller	TryPossessPawn	code/datums/ai/basic_mobs/base_basic_controller.dm:5	new_pawn	yes	full	proc
 proc	/datum/ai_controller/basic_controller	on_stat_changed	code/datums/ai/basic_mobs/base_basic_controller.dm:18	source,new_stat	yes	full	proc
@@ -17845,12 +17845,12 @@ proc	/datum/component/bayonet_attachable	on_update_icon_state	code/datums/compon
 proc	/datum/component/bayonet_attachable	on_parent_deleted	code/datums/components/bayonet_attachable.dm:198	source	yes	full	proc root
 proc	/datum/component/bayonet_attachable	on_being_sawnoff	code/datums/components/bayonet_attachable.dm:202	source,user	yes	full	proc root
 proc	/datum/component/bayonet_attachable	on_sawn_off	code/datums/components/bayonet_attachable.dm:210	source,user	yes	full	proc root
-type	/datum/component/beetlejuice	/datum/component	code/datums/components/beetlejuice.dm:2	inert	datum_component_beetlejuice	0	0
-proc	/datum/component/beetlejuice	Initialize	code/datums/components/beetlejuice.dm:12		no	-	proc
-proc	/datum/component/beetlejuice	update_regex	code/datums/components/beetlejuice.dm:28		no	-	proc root
-proc	/datum/component/beetlejuice	vv_edit_var	code/datums/components/beetlejuice.dm:31	var_name,var_value	no	-	proc
-proc	/datum/component/beetlejuice	say_react	code/datums/components/beetlejuice.dm:36	source,speaker,message	no	-	proc root
-proc	/datum/component/beetlejuice	apport	code/datums/components/beetlejuice.dm:58	target	no	-	proc root
+type	/datum/component/beetlejuice	/datum/component	code/datums/components/beetlejuice.dm:2	live	datum_component_beetlejuice	1	0
+proc	/datum/component/beetlejuice	Initialize	code/datums/components/beetlejuice.dm:12		yes	full	proc
+proc	/datum/component/beetlejuice	update_regex	code/datums/components/beetlejuice.dm:28		yes	full	proc root
+proc	/datum/component/beetlejuice	vv_edit_var	code/datums/components/beetlejuice.dm:31	var_name,var_value	yes	full	proc
+proc	/datum/component/beetlejuice	say_react	code/datums/components/beetlejuice.dm:36	source,speaker,message	yes	full	proc root
+proc	/datum/component/beetlejuice	apport	code/datums/components/beetlejuice.dm:58	target	yes	full	proc root
 type	/datum/component/blob_minion	/datum/component	code/datums/components/blob_minion.dm:5	live	datum_component_blob_minion	1	0
 proc	/datum/component/blob_minion	Initialize	code/datums/components/blob_minion.dm:15	new_overmind,on_strain_changed,new_death_cloud_size,new_strain	yes	full	proc
 proc	/datum/component/blob_minion	InheritComponent	code/datums/components/blob_minion.dm:32	new_comp,i_am_original,new_overmind,on_strain_changed,new_death_cloud_size,new_strain	yes	full	proc
@@ -18456,10 +18456,10 @@ proc	/datum/component/wearertargeting/punchcooldown	Initialize	code/datums/compo
 proc	/datum/component/wearertargeting/punchcooldown	reducecooldown	code/datums/components/punchcooldown.dm:17	M,target	yes	full	proc root
 proc	/datum/component/wearertargeting/punchcooldown	changewarcry	code/datums/components/punchcooldown.dm:25	source,user	yes	full	proc root
 proc	/datum/component/wearertargeting/punchcooldown	do_changewarcry	code/datums/components/punchcooldown.dm:29	user	yes	full	proc root
-type	/datum/component/wearertargeting/sitcomlaughter	/datum/component/wearertargeting	code/datums/components/sitcomlaughter.dm:2	inert	datum_component_wearertargeting_sitcomlaughter	0	0
-proc	/datum/component/wearertargeting/sitcomlaughter	Initialize	code/datums/components/sitcomlaughter.dm:17	post_comedy_callback,laugh_delay	no	-	proc
-proc	/datum/component/wearertargeting/sitcomlaughter	Destroy	code/datums/components/sitcomlaughter.dm:25	force	no	-	proc
-proc	/datum/component/wearertargeting/sitcomlaughter	EngageInComedy	code/datums/components/sitcomlaughter.dm:30	source	no	-	proc root
+type	/datum/component/wearertargeting/sitcomlaughter	/datum/component/wearertargeting	code/datums/components/sitcomlaughter.dm:2	live	datum_component_wearertargeting_sitcomlaughter	1	0
+proc	/datum/component/wearertargeting/sitcomlaughter	Initialize	code/datums/components/sitcomlaughter.dm:17	post_comedy_callback,laugh_delay	yes	full	proc
+proc	/datum/component/wearertargeting/sitcomlaughter	Destroy	code/datums/components/sitcomlaughter.dm:25	force	yes	full	proc
+proc	/datum/component/wearertargeting/sitcomlaughter	EngageInComedy	code/datums/components/sitcomlaughter.dm:30	source	yes	full	proc root
 type	/datum/component/echolocation	/datum/component	code/datums/components/echolocation.dm:3	live	datum_component_echolocation	1	0
 proc	/datum/component/echolocation	Initialize	code/datums/components/echolocation.dm:38	echo_range,image_expiry_time,fade_in_time,fade_out_time,echo_icon	yes	full	proc
 proc	/datum/component/echolocation	Destroy	code/datums/components/echolocation.dm:101	force	yes	full	proc
@@ -18953,14 +18953,14 @@ proc	/datum/component/ingredients_holder	on_processed	code/datums/components/ing
 proc	/datum/component/ingredients_holder	on_slice_taken	code/datums/components/ingredients_holder.dm:293	source,user,slice	yes	full	proc root
 proc	/datum/component/ingredients_holder	on_requesting_context_from_item	code/datums/components/ingredients_holder.dm:305	source,context,held_item,user	yes	full	proc root
 proc	/datum/component/ingredients_holder	food_exited	code/datums/components/ingredients_holder.dm:317	source,gone	yes	full	proc root
-type	/datum/component/interaction_booby_trap	/datum/component	code/datums/components/interaction_booby_trap.dm:6	inert	datum_component_interaction_booby_trap	0	0
-proc	/datum/component/interaction_booby_trap	Initialize	code/datums/components/interaction_booby_trap.dm:26	explosion_light_range,explosion_heavy_range,triggered_sound,trigger_delay,sound_loop_type,defuse_tool,additional_triggers,on_triggered_callback,on_defused_callback	no	-	proc
-proc	/datum/component/interaction_booby_trap	Destroy	code/datums/components/interaction_booby_trap.dm:59	force	no	-	proc
-proc	/datum/component/interaction_booby_trap	on_touched	code/datums/components/interaction_booby_trap.dm:67	source	no	-	proc root
-proc	/datum/component/interaction_booby_trap	trigger_explosive	code/datums/components/interaction_booby_trap.dm:73	source	no	-	proc root
-proc	/datum/component/interaction_booby_trap	explode	code/datums/components/interaction_booby_trap.dm:83	source	no	-	proc root
-proc	/datum/component/interaction_booby_trap	on_defused	code/datums/components/interaction_booby_trap.dm:92	source,user,tool	no	-	proc root
-proc	/datum/component/interaction_booby_trap	on_examine	code/datums/components/interaction_booby_trap.dm:99	source,examiner,examine_list	no	-	proc root
+type	/datum/component/interaction_booby_trap	/datum/component	code/datums/components/interaction_booby_trap.dm:6	live	datum_component_interaction_booby_trap	1	0
+proc	/datum/component/interaction_booby_trap	Initialize	code/datums/components/interaction_booby_trap.dm:26	explosion_light_range,explosion_heavy_range,triggered_sound,trigger_delay,sound_loop_type,defuse_tool,additional_triggers,on_triggered_callback,on_defused_callback	yes	full	proc
+proc	/datum/component/interaction_booby_trap	Destroy	code/datums/components/interaction_booby_trap.dm:59	force	yes	full	proc
+proc	/datum/component/interaction_booby_trap	on_touched	code/datums/components/interaction_booby_trap.dm:67	source	yes	full	proc root
+proc	/datum/component/interaction_booby_trap	trigger_explosive	code/datums/components/interaction_booby_trap.dm:73	source	yes	full	proc root
+proc	/datum/component/interaction_booby_trap	explode	code/datums/components/interaction_booby_trap.dm:83	source	yes	full	proc root
+proc	/datum/component/interaction_booby_trap	on_defused	code/datums/components/interaction_booby_trap.dm:92	source,user,tool	yes	full	proc root
+proc	/datum/component/interaction_booby_trap	on_examine	code/datums/components/interaction_booby_trap.dm:99	source,examiner,examine_list	yes	full	proc root
 type	/datum/component/irradiated	/datum/component	code/datums/components/irradiated.dm:16	live	datum_component_irradiated	1	0
 proc	/datum/component/irradiated	Initialize	code/datums/components/irradiated.dm:25		yes	full	proc
 proc	/datum/component/irradiated	RegisterWithParent	code/datums/components/irradiated.dm:51		yes	full	proc
@@ -20093,18 +20093,18 @@ proc	/datum/component/spill	UnregisterFromParent	code/datums/components/spill.dm
 proc	/datum/component/spill	equip_react	code/datums/components/spill.dm:45	source,equipper,slot	yes	full	proc root
 proc	/datum/component/spill	drop_react	code/datums/components/spill.dm:53	source,dropper	yes	full	proc root
 proc	/datum/component/spill	knockdown_react	code/datums/components/spill.dm:58	fool,amount	yes	full	proc root
-type	/datum/component/spin2win	/datum/component	code/datums/components/spin2win.dm:8	inert	datum_component_spin2win	0	0
-proc	/datum/component/spin2win	Initialize	code/datums/components/spin2win.dm:24	spin_cooldown_time,on_spin_callback,on_unspin_callback,start_spin_message,end_spin_message	no	-	proc
-proc	/datum/component/spin2win	Destroy	code/datums/components/spin2win.dm:41	force	no	-	proc
-proc	/datum/component/spin2win	RegisterWithParent	code/datums/components/spin2win.dm:46		no	-	proc
-proc	/datum/component/spin2win	UnregisterFromParent	code/datums/components/spin2win.dm:50		no	-	proc
-proc	/datum/component/spin2win	on_examine	code/datums/components/spin2win.dm:54	source,user,examine_list	no	-	proc root
-proc	/datum/component/spin2win	on_attack_self	code/datums/components/spin2win.dm:66	source,user,location,direction	no	-	proc root
-proc	/datum/component/spin2win	start_spinning	code/datums/components/spin2win.dm:78	spinning_user	no	-	proc root
-proc	/datum/component/spin2win	stop_spinning	code/datums/components/spin2win.dm:93	user	no	-	proc root
-proc	/datum/component/spin2win	process	code/datums/components/spin2win.dm:107	seconds_per_tick	no	-	proc
-proc	/datum/component/spin2win	on_spin_dropped	code/datums/components/spin2win.dm:118	source,user	no	-	proc root
-proc	/datum/component/spin2win	on_spin_equipped	code/datums/components/spin2win.dm:123	source,equipper,slot	no	-	proc root
+type	/datum/component/spin2win	/datum/component	code/datums/components/spin2win.dm:8	live	datum_component_spin2win	1	0
+proc	/datum/component/spin2win	Initialize	code/datums/components/spin2win.dm:24	spin_cooldown_time,on_spin_callback,on_unspin_callback,start_spin_message,end_spin_message	yes	full	proc
+proc	/datum/component/spin2win	Destroy	code/datums/components/spin2win.dm:41	force	yes	full	proc
+proc	/datum/component/spin2win	RegisterWithParent	code/datums/components/spin2win.dm:46		yes	full	proc
+proc	/datum/component/spin2win	UnregisterFromParent	code/datums/components/spin2win.dm:50		yes	full	proc
+proc	/datum/component/spin2win	on_examine	code/datums/components/spin2win.dm:54	source,user,examine_list	yes	full	proc root
+proc	/datum/component/spin2win	on_attack_self	code/datums/components/spin2win.dm:66	source,user,location,direction	yes	full	proc root
+proc	/datum/component/spin2win	start_spinning	code/datums/components/spin2win.dm:78	spinning_user	yes	full	proc root
+proc	/datum/component/spin2win	stop_spinning	code/datums/components/spin2win.dm:93	user	yes	full	proc root
+proc	/datum/component/spin2win	process	code/datums/components/spin2win.dm:107	seconds_per_tick	yes	full	proc
+proc	/datum/component/spin2win	on_spin_dropped	code/datums/components/spin2win.dm:118	source,user	yes	full	proc root
+proc	/datum/component/spin2win	on_spin_equipped	code/datums/components/spin2win.dm:123	source,equipper,slot	yes	full	proc root
 type	/datum/component/spinny	/datum/component	code/datums/components/spinny.dm:7	live	datum_component_spinny	1	0
 proc	/datum/component/spinny	Initialize	code/datums/components/spinny.dm:13	steps,reverse	yes	full	proc
 proc	/datum/component/spinny	Destroy	code/datums/components/spinny.dm:21	force	yes	full	proc
@@ -20316,15 +20316,15 @@ proc	/datum/component/tattoo	on_examine	code/datums/components/tattoo.dm:43	sour
 proc	/datum/component/tattoo	setup_tatted_owner	code/datums/components/tattoo.dm:47	new_owner	yes	full	proc root
 proc	/datum/component/tattoo	clear_tatted_owner	code/datums/components/tattoo.dm:50	old_owner	yes	full	proc root
 proc	/datum/component/tattoo	on_bodypart_owner_examine	code/datums/components/tattoo.dm:53	bodypart_owner,user,examine_list	yes	full	proc root
-type	/datum/component/technointrovert	/datum/component	code/datums/components/technointrovert.dm:3	inert	datum_component_technointrovert	0	0
-proc	/datum/component/technointrovert	Initialize	code/datums/components/technointrovert.dm:9	whitelist,message	no	-	proc
-proc	/datum/component/technointrovert	RegisterWithParent	code/datums/components/technointrovert.dm:16		no	-	proc
-proc	/datum/component/technointrovert	UnregisterFromParent	code/datums/components/technointrovert.dm:20		no	-	proc
-proc	/datum/component/technointrovert	PostTransfer	code/datums/components/technointrovert.dm:23	new_parent	no	-	proc
-proc	/datum/component/technointrovert	InheritComponent	code/datums/components/technointrovert.dm:27	friend,i_am_original,arguments	no	-	proc
-proc	/datum/component/technointrovert	is_in_whitelist	code/datums/components/technointrovert.dm:32	source,machine	no	-	proc root
-proc	/datum/component/technointrovert	on_try_use_machine	code/datums/components/technointrovert.dm:38	source,machine	no	-	proc root
-proc	/datum/component/technointrovert	on_try_wires_interact	code/datums/components/technointrovert.dm:43	source,machine	no	-	proc root
+type	/datum/component/technointrovert	/datum/component	code/datums/components/technointrovert.dm:3	live	datum_component_technointrovert	1	0
+proc	/datum/component/technointrovert	Initialize	code/datums/components/technointrovert.dm:9	whitelist,message	yes	full	proc
+proc	/datum/component/technointrovert	RegisterWithParent	code/datums/components/technointrovert.dm:16		yes	full	proc
+proc	/datum/component/technointrovert	UnregisterFromParent	code/datums/components/technointrovert.dm:20		yes	full	proc
+proc	/datum/component/technointrovert	PostTransfer	code/datums/components/technointrovert.dm:23	new_parent	yes	full	proc
+proc	/datum/component/technointrovert	InheritComponent	code/datums/components/technointrovert.dm:27	friend,i_am_original,arguments	yes	full	proc
+proc	/datum/component/technointrovert	is_in_whitelist	code/datums/components/technointrovert.dm:32	source,machine	yes	full	proc root
+proc	/datum/component/technointrovert	on_try_use_machine	code/datums/components/technointrovert.dm:38	source,machine	yes	full	proc root
+proc	/datum/component/technointrovert	on_try_wires_interact	code/datums/components/technointrovert.dm:43	source,machine	yes	full	proc root
 type	/datum/component/temporary_body	/datum/component	code/datums/components/temporary_body.dm:10	live	datum_component_temporary_body	1	0
 proc	/datum/component/temporary_body	Initialize	code/datums/components/temporary_body.dm:18	old_mind,return_on_death,return_on_revive	yes	full	proc
 proc	/datum/component/temporary_body	RegisterWithParent	code/datums/components/temporary_body.dm:30		yes	full	proc
@@ -21111,40 +21111,40 @@ proc	/datum/component/riding/vehicle/golfcart	handle_ride	code/datums/components
 proc	/datum/component/riding/vehicle/golfcart	update_parent_layer_and_offsets	code/datums/components/riding/riding_vehicle.dm:521	dir,animate	yes	full	proc
 proc	/datum/component/riding/vehicle/golfcart	get_rider_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:527	pass_index,offsetter	yes	full	proc
 proc	/datum/component/riding/vehicle/golfcart	get_parent_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:535		yes	full	proc
-type	/datum/component/style	/datum/component	code/datums/components/style/style.dm:25	inert	datum_component_style	0	0
-proc	/datum/component/style	Initialize	code/datums/components/style/style.dm:75	multitooled,stored_permanent_multiplier	no	-	proc
-proc	/datum/component/style	RegisterWithParent	code/datums/components/style/style.dm:85		no	-	proc
-proc	/datum/component/style	UnregisterFromParent	code/datums/components/style/style.dm:105		no	-	proc
-proc	/datum/component/style	Destroy	code/datums/components/style/style.dm:120	force	no	-	proc
-proc	/datum/component/style	on_hud_created	code/datums/components/style/style.dm:130	source	no	-	proc root
-proc	/datum/component/style	process	code/datums/components/style/style.dm:142	seconds_per_tick	no	-	proc
-proc	/datum/component/style	add_action	code/datums/components/style/style.dm:147	action,amount	no	-	proc root
-proc	/datum/component/style	remove_action	code/datums/components/style/style.dm:160	action_id	no	-	proc root
-proc	/datum/component/style	change_points	code/datums/components/style/style.dm:164	amount,use_multiplier	no	-	proc root
-proc	/datum/component/style	update_screen	code/datums/components/style/style.dm:186	rank_changed	no	-	proc root
-proc	/datum/component/style	update_meter	code/datums/components/style/style.dm:213	new_rank,go_back	no	-	proc root
-proc	/datum/component/style	rank_to_color	code/datums/components/style/style.dm:220	new_rank	no	-	proc root
-proc	/datum/component/style	point_to_rank	code/datums/components/style/style.dm:233		no	-	proc root
-proc	/datum/component/style	rank_to_string	code/datums/components/style/style.dm:247	new_rank	no	-	proc root
-proc	/datum/component/style	format_rank_string	code/datums/components/style/style.dm:260	new_rank	no	-	proc root
-proc	/datum/component/style	generate_multiplier	code/datums/components/style/style.dm:263		no	-	proc root
-proc	/datum/component/style	generate_actions	code/datums/components/style/style.dm:266		no	-	proc root
-proc	/datum/component/style	action_to_color	code/datums/components/style/style.dm:273	action	no	-	proc root
-proc	/datum/component/style	hotswap	code/datums/components/style/style.dm:307	source,weapon,target,modifiers	no	-	proc root
-proc	/datum/component/style	hotswap_interact	code/datums/components/style/style.dm:319	source,weapon,target,modifiers	no	-	proc root
-proc	/datum/component/style	adjust_permanent_multiplier	code/datums/components/style/style.dm:331	modifier	no	-	proc root
-proc	/datum/component/style	on_punch	code/datums/components/style/style.dm:335	punching_person,attacked_atom,proximity	no	-	proc root
-proc	/datum/component/style	on_attack	code/datums/components/style/style.dm:347	attacking_person,attacked_mob	no	-	proc root
-proc	/datum/component/style	on_mine	code/datums/components/style/style.dm:360	source,rock,exp_multiplier	no	-	proc root
-proc	/datum/component/style	on_resonator_burst	code/datums/components/style/style.dm:383	source,creator,hit_living	no	-	proc root
-proc	/datum/component/style	on_projectile_parry	code/datums/components/style/style.dm:391	source,parried	no	-	proc root
-proc	/datum/component/style	on_gibtonite_defuse	code/datums/components/style/style.dm:399	source,det_time	no	-	proc root
-proc	/datum/component/style	on_crusher_detonate	code/datums/components/style/style.dm:404	source,target,crusher,backstabbed	no	-	proc root
-proc	/datum/component/style	on_geyser_discover	code/datums/components/style/style.dm:415	source,geyser	no	-	proc root
-proc	/datum/component/style	on_vent_win	code/datums/components/style/style.dm:420	source,vent	no	-	proc root
-proc	/datum/component/style	on_taunt	code/datums/components/style/style.dm:427		no	-	proc root
-proc	/datum/component/style	on_take_damage	code/datums/components/style/style.dm:434		no	-	proc root
-proc	/datum/component/style	on_death	code/datums/components/style/style.dm:440	source,died,gibbed	no	-	proc root
+type	/datum/component/style	/datum/component	code/datums/components/style/style.dm:25	live	datum_component_style	1	0
+proc	/datum/component/style	Initialize	code/datums/components/style/style.dm:75	multitooled,stored_permanent_multiplier	yes	full	proc
+proc	/datum/component/style	RegisterWithParent	code/datums/components/style/style.dm:85		yes	full	proc
+proc	/datum/component/style	UnregisterFromParent	code/datums/components/style/style.dm:105		yes	full	proc
+proc	/datum/component/style	Destroy	code/datums/components/style/style.dm:120	force	yes	full	proc
+proc	/datum/component/style	on_hud_created	code/datums/components/style/style.dm:130	source	yes	full	proc root
+proc	/datum/component/style	process	code/datums/components/style/style.dm:142	seconds_per_tick	yes	full	proc
+proc	/datum/component/style	add_action	code/datums/components/style/style.dm:147	action,amount	yes	full	proc root
+proc	/datum/component/style	remove_action	code/datums/components/style/style.dm:160	action_id	yes	full	proc root
+proc	/datum/component/style	change_points	code/datums/components/style/style.dm:164	amount,use_multiplier	yes	full	proc root
+proc	/datum/component/style	update_screen	code/datums/components/style/style.dm:186	rank_changed	yes	full	proc root
+proc	/datum/component/style	update_meter	code/datums/components/style/style.dm:213	new_rank,go_back	yes	full	proc root
+proc	/datum/component/style	rank_to_color	code/datums/components/style/style.dm:220	new_rank	yes	full	proc root
+proc	/datum/component/style	point_to_rank	code/datums/components/style/style.dm:233		yes	full	proc root
+proc	/datum/component/style	rank_to_string	code/datums/components/style/style.dm:247	new_rank	yes	full	proc root
+proc	/datum/component/style	format_rank_string	code/datums/components/style/style.dm:260	new_rank	yes	full	proc root
+proc	/datum/component/style	generate_multiplier	code/datums/components/style/style.dm:263		yes	full	proc root
+proc	/datum/component/style	generate_actions	code/datums/components/style/style.dm:266		yes	full	proc root
+proc	/datum/component/style	action_to_color	code/datums/components/style/style.dm:273	action	yes	full	proc root
+proc	/datum/component/style	hotswap	code/datums/components/style/style.dm:307	source,weapon,target,modifiers	yes	full	proc root
+proc	/datum/component/style	hotswap_interact	code/datums/components/style/style.dm:319	source,weapon,target,modifiers	yes	full	proc root
+proc	/datum/component/style	adjust_permanent_multiplier	code/datums/components/style/style.dm:331	modifier	yes	full	proc root
+proc	/datum/component/style	on_punch	code/datums/components/style/style.dm:335	punching_person,attacked_atom,proximity	yes	full	proc root
+proc	/datum/component/style	on_attack	code/datums/components/style/style.dm:347	attacking_person,attacked_mob	yes	full	proc root
+proc	/datum/component/style	on_mine	code/datums/components/style/style.dm:360	source,rock,exp_multiplier	yes	full	proc root
+proc	/datum/component/style	on_resonator_burst	code/datums/components/style/style.dm:383	source,creator,hit_living	yes	full	proc root
+proc	/datum/component/style	on_projectile_parry	code/datums/components/style/style.dm:391	source,parried	yes	full	proc root
+proc	/datum/component/style	on_gibtonite_defuse	code/datums/components/style/style.dm:399	source,det_time	yes	full	proc root
+proc	/datum/component/style	on_crusher_detonate	code/datums/components/style/style.dm:404	source,target,crusher,backstabbed	yes	full	proc root
+proc	/datum/component/style	on_geyser_discover	code/datums/components/style/style.dm:415	source,geyser	yes	full	proc root
+proc	/datum/component/style	on_vent_win	code/datums/components/style/style.dm:420	source,vent	yes	full	proc root
+proc	/datum/component/style	on_taunt	code/datums/components/style/style.dm:427		yes	full	proc root
+proc	/datum/component/style	on_take_damage	code/datums/components/style/style.dm:434		yes	full	proc root
+proc	/datum/component/style	on_death	code/datums/components/style/style.dm:440	source,died,gibbed	yes	full	proc root
 type	/datum/component/trader	/datum/component	code/datums/components/trader/trader.dm:40	live	datum_component_trader	1	0
 proc	/datum/component/trader	Initialize	code/datums/components/trader/trader.dm:70	trader_data_path,trader_data	yes	full	proc
 proc	/datum/component/trader	RegisterWithParent	code/datums/components/trader/trader.dm:97		yes	full	proc
@@ -36167,8 +36167,8 @@ type	/datum/heretic_knowledge/spell/moon_parade	/datum/heretic_knowledge/spell	c
 type	/datum/heretic_knowledge/spell/moon_ringleader	/datum/heretic_knowledge/spell	code/modules/antagonists/heretic/knowledge/moon_lore.dm:185	live	datum_heretic_knowledge_spell_moon_ringleader	0	0
 type	/datum/heretic_knowledge/spell/rust_charge	/datum/heretic_knowledge/spell	code/modules/antagonists/heretic/knowledge/rust_lore.dm:107	live	datum_heretic_knowledge_spell_rust_charge	0	0
 type	/datum/heretic_knowledge/spell/rust_construction	/datum/heretic_knowledge/spell	code/modules/antagonists/heretic/knowledge/rust_lore.dm:118	live	datum_heretic_knowledge_spell_rust_construction	0	0
-type	/datum/heretic_knowledge/spell/area_conversion	/datum/heretic_knowledge/spell	code/modules/antagonists/heretic/knowledge/rust_lore.dm:145	inert	datum_heretic_knowledge_spell_area_conversion	0	0
-proc	/datum/heretic_knowledge/spell/area_conversion	on_gain	code/modules/antagonists/heretic/knowledge/rust_lore.dm:174	user,our_heretic	no	-	proc
+type	/datum/heretic_knowledge/spell/area_conversion	/datum/heretic_knowledge/spell	code/modules/antagonists/heretic/knowledge/rust_lore.dm:145	live	datum_heretic_knowledge_spell_area_conversion	1	0
+proc	/datum/heretic_knowledge/spell/area_conversion	on_gain	code/modules/antagonists/heretic/knowledge/rust_lore.dm:174	user,our_heretic	yes	full	proc
 type	/datum/heretic_knowledge/spell/entropic_plume	/datum/heretic_knowledge/spell	code/modules/antagonists/heretic/knowledge/rust_lore.dm:178	live	datum_heretic_knowledge_spell_entropic_plume	0	0
 type	/datum/heretic_knowledge/spell/basic	/datum/heretic_knowledge/spell	code/modules/antagonists/heretic/knowledge/starting_lore.dm:20	live	datum_heretic_knowledge_spell_basic	1	0
 proc	/datum/heretic_knowledge/spell/basic	on_gain	code/modules/antagonists/heretic/knowledge/starting_lore.dm:33	user,our_heretic	yes	full	proc
@@ -55019,12 +55019,12 @@ proc	/mob/living/basic/heretic_summon/armsy	tail_deleted	code/modules/mob/living
 proc	/mob/living/basic/heretic_summon/armsy	melee_attack	code/modules/mob/living/basic/heretic/flesh_worm.dm:97	target,modifiers,ignore_cooldown	yes	full	proc
 proc	/mob/living/basic/heretic_summon/armsy	on_arm_eaten	code/modules/mob/living/basic/heretic/flesh_worm.dm:109		yes	full	proc root
 proc	/mob/living/basic/heretic_summon/armsy	get_length	code/modules/mob/living/basic/heretic/flesh_worm.dm:131		yes	full	proc root
-type	/mob/living/basic/heretic_summon/maid_in_the_mirror	/mob/living/basic/heretic_summon	code/modules/mob/living/basic/heretic/maid_in_the_mirror.dm:3	inert	mob_living_basic_heretic_summon_maid_in_the_mirror	0	0
-proc	/mob/living/basic/heretic_summon/maid_in_the_mirror	Initialize	code/modules/mob/living/basic/heretic/maid_in_the_mirror.dm:31	mapload	no	-	proc
-proc	/mob/living/basic/heretic_summon/maid_in_the_mirror	death	code/modules/mob/living/basic/heretic/maid_in_the_mirror.dm:50	gibbed	no	-	proc
-proc	/mob/living/basic/heretic_summon/maid_in_the_mirror	examine	code/modules/mob/living/basic/heretic/maid_in_the_mirror.dm:56	user	no	-	proc
-proc	/mob/living/basic/heretic_summon/maid_in_the_mirror	clear_recent_examiner	code/modules/mob/living/basic/heretic/maid_in_the_mirror.dm:88	mob_ref	no	-	proc root
-proc	/mob/living/basic/heretic_summon/maid_in_the_mirror	melee_attack	code/modules/mob/living/basic/heretic/maid_in_the_mirror.dm:95	target,modifiers,ignore_cooldown	no	-	proc
+type	/mob/living/basic/heretic_summon/maid_in_the_mirror	/mob/living/basic/heretic_summon	code/modules/mob/living/basic/heretic/maid_in_the_mirror.dm:3	live	mob_living_basic_heretic_summon_maid_in_the_mirror	1	0
+proc	/mob/living/basic/heretic_summon/maid_in_the_mirror	Initialize	code/modules/mob/living/basic/heretic/maid_in_the_mirror.dm:31	mapload	yes	full	proc
+proc	/mob/living/basic/heretic_summon/maid_in_the_mirror	death	code/modules/mob/living/basic/heretic/maid_in_the_mirror.dm:50	gibbed	yes	full	proc
+proc	/mob/living/basic/heretic_summon/maid_in_the_mirror	examine	code/modules/mob/living/basic/heretic/maid_in_the_mirror.dm:56	user	yes	full	proc
+proc	/mob/living/basic/heretic_summon/maid_in_the_mirror	clear_recent_examiner	code/modules/mob/living/basic/heretic/maid_in_the_mirror.dm:88	mob_ref	yes	full	proc root
+proc	/mob/living/basic/heretic_summon/maid_in_the_mirror	melee_attack	code/modules/mob/living/basic/heretic/maid_in_the_mirror.dm:95	target,modifiers,ignore_cooldown	yes	full	proc
 type	/mob/living/basic/heretic_summon/raw_prophet	/mob/living/basic/heretic_summon	code/modules/mob/living/basic/heretic/raw_prophet.dm:7	live	mob_living_basic_heretic_summon_raw_prophet	1	0
 proc	/mob/living/basic/heretic_summon/raw_prophet	Initialize	code/modules/mob/living/basic/heretic/raw_prophet.dm:26	mapload	yes	full	proc
 proc	/mob/living/basic/heretic_summon/raw_prophet	get_innate_abilities	code/modules/mob/living/basic/heretic/raw_prophet.dm:50		yes	full	proc root
@@ -55411,11 +55411,11 @@ type	/mob/living/basic/roro	/mob/living/basic	code/modules/mob/living/basic/spac
 proc	/mob/living/basic/roro	Initialize	code/modules/mob/living/basic/space_fauna/roro.dm:52	mapload	yes	full	proc
 type	/mob/living/basic/spaceman	/mob/living/basic	code/modules/mob/living/basic/space_fauna/spaceman.dm:2	live	mob_living_basic_spaceman	1	0
 proc	/mob/living/basic/spaceman	Initialize	code/modules/mob/living/basic/space_fauna/spaceman.dm:29	mapload	yes	full	proc
-type	/mob/living/basic/supermatter_spider	/mob/living/basic	code/modules/mob/living/basic/space_fauna/supermatter_spider.dm:3	inert	mob_living_basic_supermatter_spider	0	0
-proc	/mob/living/basic/supermatter_spider	Initialize	code/modules/mob/living/basic/space_fauna/supermatter_spider.dm:42	mapload	no	-	proc
-proc	/mob/living/basic/supermatter_spider	early_melee_attack	code/modules/mob/living/basic/space_fauna/supermatter_spider.dm:51	target,modifiers,ignore_cooldown	no	-	proc
-proc	/mob/living/basic/supermatter_spider	dust_feedback	code/modules/mob/living/basic/space_fauna/supermatter_spider.dm:73	target	no	-	proc root
-type	/mob/living/basic/supermatter_spider/overcharged	/mob/living/basic/supermatter_spider	code/modules/mob/living/basic/space_fauna/supermatter_spider.dm:78	inert	mob_living_basic_supermatter_spider_overcharged	0	0
+type	/mob/living/basic/supermatter_spider	/mob/living/basic	code/modules/mob/living/basic/space_fauna/supermatter_spider.dm:3	live	mob_living_basic_supermatter_spider	1	0
+proc	/mob/living/basic/supermatter_spider	Initialize	code/modules/mob/living/basic/space_fauna/supermatter_spider.dm:42	mapload	yes	full	proc
+proc	/mob/living/basic/supermatter_spider	early_melee_attack	code/modules/mob/living/basic/space_fauna/supermatter_spider.dm:51	target,modifiers,ignore_cooldown	yes	full	proc
+proc	/mob/living/basic/supermatter_spider	dust_feedback	code/modules/mob/living/basic/space_fauna/supermatter_spider.dm:73	target	yes	full	proc root
+type	/mob/living/basic/supermatter_spider/overcharged	/mob/living/basic/supermatter_spider	code/modules/mob/living/basic/space_fauna/supermatter_spider.dm:78	live	mob_living_basic_supermatter_spider_overcharged	0	0
 type	/mob/living/basic/bear	/mob/living/basic	code/modules/mob/living/basic/space_fauna/bear/_bear.dm:3	live	mob_living_basic_bear	1	0
 proc	/mob/living/basic/bear	Initialize	code/modules/mob/living/basic/space_fauna/bear/_bear.dm:44	mapload	yes	full	proc
 proc	/mob/living/basic/bear	Login	code/modules/mob/living/basic/space_fauna/bear/_bear.dm:51		yes	full	proc
@@ -59793,11 +59793,11 @@ type	/obj/item/clothing/neck/cloak/herald_cloak	/obj/item/clothing/neck/cloak	co
 proc	/obj/item/clothing/neck/cloak/herald_cloak	reactionshot	code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/herald.dm:271	owner	yes	full	proc root
 proc	/obj/item/clothing/neck/cloak/herald_cloak	shoot_projectile	code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/herald.dm:276	marker,set_angle,owner	yes	full	proc root
 proc	/obj/item/clothing/neck/cloak/herald_cloak	hit_reaction	code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/herald.dm:284	owner,hitby,attack_text,final_block_chance,damage,attack_type	yes	full	proc
-type	/obj/item/clothing/neck/cloak/wolf_coat	/obj/item/clothing/neck/cloak	code/modules/spells/spell_types/shapeshift/wolf.dm:12	inert	obj_item_clothing_neck_cloak_wolf_coat	0	0
-proc	/obj/item/clothing/neck/cloak/wolf_coat	Initialize	code/modules/spells/spell_types/shapeshift/wolf.dm:26	mapload	no	-	proc
-proc	/obj/item/clothing/neck/cloak/wolf_coat	Destroy	code/modules/spells/spell_types/shapeshift/wolf.dm:35		no	-	proc
-proc	/obj/item/clothing/neck/cloak/wolf_coat	on_hood_created	code/modules/spells/spell_types/shapeshift/wolf.dm:40	hood	no	-	proc root
-proc	/obj/item/clothing/neck/cloak/wolf_coat	on_hood_deleted	code/modules/spells/spell_types/shapeshift/wolf.dm:46		no	-	proc root
+type	/obj/item/clothing/neck/cloak/wolf_coat	/obj/item/clothing/neck/cloak	code/modules/spells/spell_types/shapeshift/wolf.dm:12	live	obj_item_clothing_neck_cloak_wolf_coat	1	0
+proc	/obj/item/clothing/neck/cloak/wolf_coat	Initialize	code/modules/spells/spell_types/shapeshift/wolf.dm:26	mapload	yes	full	proc
+proc	/obj/item/clothing/neck/cloak/wolf_coat	Destroy	code/modules/spells/spell_types/shapeshift/wolf.dm:35		yes	full	proc
+proc	/obj/item/clothing/neck/cloak/wolf_coat	on_hood_created	code/modules/spells/spell_types/shapeshift/wolf.dm:40	hood	yes	full	proc root
+proc	/obj/item/clothing/neck/cloak/wolf_coat	on_hood_deleted	code/modules/spells/spell_types/shapeshift/wolf.dm:46		yes	full	proc root
 type	/obj/item/clothing/neck/mod	/obj/item/clothing/neck	code/modules/mod/mod_clothes.dm:170	live	obj_item_clothing_neck_mod	1	0
 proc	/obj/item/clothing/neck/mod	Initialize	code/modules/mod/mod_clothes.dm:182	mapload	yes	full	proc
 type	/obj/item/clothing/neck/link_scryer	/obj/item/clothing/neck	code/modules/mod/mod_link.dm:142	live	obj_item_clothing_neck_link_scryer	1	0
@@ -64403,23 +64403,23 @@ proc	/obj/item/food/deadmouse	item_interaction	code/modules/mob/living/basic/ver
 proc	/obj/item/food/deadmouse	interact_with_atom	code/modules/mob/living/basic/vermin/mouse.dm:401	interacting_with,user,modifiers	yes	full	proc
 type	/obj/item/food/deadmouse/moldy	/obj/item/food/deadmouse	code/modules/mob/living/basic/vermin/mouse.dm:413	live	obj_item_food_deadmouse_moldy	1	0
 proc	/obj/item/food/deadmouse/moldy	grind_results	code/modules/mob/living/basic/vermin/mouse.dm:420		yes	full	proc
-type	/obj/item/style_meter	/obj/item	code/datums/components/style/style_meter.dm:2	inert	obj_item_style_meter	0	0
-proc	/obj/item/style_meter	Initialize	code/datums/components/style/style_meter.dm:20	mapload	no	-	proc
-proc	/obj/item/style_meter	Destroy	code/datums/components/style/style_meter.dm:24	force	no	-	proc
-proc	/obj/item/style_meter	examine	code/datums/components/style/style_meter.dm:29	user	no	-	proc
-proc	/obj/item/style_meter	interact_with_atom	code/datums/components/style/style_meter.dm:33	interacting_with,user,modifiers	no	-	proc
-proc	/obj/item/style_meter	Moved	code/datums/components/style/style_meter.dm:58	old_loc,Dir,momentum_change	no	-	proc
-proc	/obj/item/style_meter	check_wearing	code/datums/components/style/style_meter.dm:66	source,equipper,slot	no	-	proc root
-proc	/obj/item/style_meter	on_drop	code/datums/components/style/style_meter.dm:78	source,user	no	-	proc root
-proc	/obj/item/style_meter	on_examine	code/datums/components/style/style_meter.dm:88	source,user,examine_list	no	-	proc root
-proc	/obj/item/style_meter	on_click_alt	code/datums/components/style/style_meter.dm:96	source,user	no	-	proc root
-proc	/obj/item/style_meter	multitool_act	code/datums/components/style/style_meter.dm:107	user,tool	no	-	proc
-proc	/obj/item/style_meter	redirect_multitool	code/datums/components/style/style_meter.dm:114	source,user,tool	no	-	proc root
-proc	/obj/item/style_meter	clean_up	code/datums/components/style/style_meter.dm:120	old_location	no	-	proc root
-proc	/obj/item/style_meter	start_meter	code/datums/components/style/style_meter.dm:129	human_wearer	no	-	proc root
-proc	/obj/item/style_meter	on_vent_win	code/datums/components/style/style_meter.dm:135	source,vent	no	-	proc root
-proc	/obj/item/style_meter	on_death	code/datums/components/style/style_meter.dm:142	source,died,gibbed	no	-	proc root
-proc	/obj/item/style_meter	adjust_permanent_multiplier	code/datums/components/style/style_meter.dm:155	modifier	no	-	proc root
+type	/obj/item/style_meter	/obj/item	code/datums/components/style/style_meter.dm:2	live	obj_item_style_meter	1	0
+proc	/obj/item/style_meter	Initialize	code/datums/components/style/style_meter.dm:20	mapload	yes	full	proc
+proc	/obj/item/style_meter	Destroy	code/datums/components/style/style_meter.dm:24	force	yes	full	proc
+proc	/obj/item/style_meter	examine	code/datums/components/style/style_meter.dm:29	user	yes	full	proc
+proc	/obj/item/style_meter	interact_with_atom	code/datums/components/style/style_meter.dm:33	interacting_with,user,modifiers	yes	full	proc
+proc	/obj/item/style_meter	Moved	code/datums/components/style/style_meter.dm:58	old_loc,Dir,momentum_change	yes	full	proc
+proc	/obj/item/style_meter	check_wearing	code/datums/components/style/style_meter.dm:66	source,equipper,slot	yes	full	proc root
+proc	/obj/item/style_meter	on_drop	code/datums/components/style/style_meter.dm:78	source,user	yes	full	proc root
+proc	/obj/item/style_meter	on_examine	code/datums/components/style/style_meter.dm:88	source,user,examine_list	yes	full	proc root
+proc	/obj/item/style_meter	on_click_alt	code/datums/components/style/style_meter.dm:96	source,user	yes	full	proc root
+proc	/obj/item/style_meter	multitool_act	code/datums/components/style/style_meter.dm:107	user,tool	yes	full	proc
+proc	/obj/item/style_meter	redirect_multitool	code/datums/components/style/style_meter.dm:114	source,user,tool	yes	full	proc root
+proc	/obj/item/style_meter	clean_up	code/datums/components/style/style_meter.dm:120	old_location	yes	full	proc root
+proc	/obj/item/style_meter	start_meter	code/datums/components/style/style_meter.dm:129	human_wearer	yes	full	proc root
+proc	/obj/item/style_meter	on_vent_win	code/datums/components/style/style_meter.dm:135	source,vent	yes	full	proc root
+proc	/obj/item/style_meter	on_death	code/datums/components/style/style_meter.dm:142	source,died,gibbed	yes	full	proc root
+proc	/obj/item/style_meter	adjust_permanent_multiplier	code/datums/components/style/style_meter.dm:155	modifier	yes	full	proc root
 type	/obj/item/riding_offhand	/obj/item	code/datums/elements/ridable.dm:159	live	obj_item_riding_offhand	1	0
 proc	/obj/item/riding_offhand	dropped	code/datums/elements/ridable.dm:169		yes	full	proc
 proc	/obj/item/riding_offhand	equipped	code/datums/elements/ridable.dm:173		yes	full	proc
@@ -64604,13 +64604,13 @@ type	/obj/item/storage/belt/holster/nukie/cowboy/full	/obj/item/storage/belt/hol
 proc	/obj/item/storage/belt/holster/nukie/cowboy/full	PopulateContents	code/game/objects/items/storage/holsters.dm:104		yes	full	proc
 type	/obj/item/storage/belt/holster/psyker	/obj/item/storage/belt/holster	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:249	live	obj_item_storage_belt_holster_psyker	1	0
 proc	/obj/item/storage/belt/holster/psyker	Initialize	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:249	mapload	yes	full	proc
-type	/obj/item/storage/belt/unfathomable_curio	/obj/item/storage/belt	code/modules/antagonists/heretic/items/unfathomable_curio.dm:4	inert	obj_item_storage_belt_unfathomable_curio	0	0
-proc	/obj/item/storage/belt/unfathomable_curio	Initialize	code/modules/antagonists/heretic/items/unfathomable_curio.dm:20	mapload	no	-	proc
-proc	/obj/item/storage/belt/unfathomable_curio	equipped	code/modules/antagonists/heretic/items/unfathomable_curio.dm:27	user,slot,initial	no	-	proc
-proc	/obj/item/storage/belt/unfathomable_curio	dropped	code/modules/antagonists/heretic/items/unfathomable_curio.dm:37	user	no	-	proc
-proc	/obj/item/storage/belt/unfathomable_curio	shield_reaction	code/modules/antagonists/heretic/items/unfathomable_curio.dm:42	owner,hitby,damage,attack_text,attack_type,armour_penetration,damage_type	no	-	proc root
-proc	/obj/item/storage/belt/unfathomable_curio	shield_damaged	code/modules/antagonists/heretic/items/unfathomable_curio.dm:57	wearer,attack_text,new_current_charges	no	-	proc root
-proc	/obj/item/storage/belt/unfathomable_curio	examine	code/modules/antagonists/heretic/items/unfathomable_curio.dm:72	user	no	-	proc
+type	/obj/item/storage/belt/unfathomable_curio	/obj/item/storage/belt	code/modules/antagonists/heretic/items/unfathomable_curio.dm:4	live	obj_item_storage_belt_unfathomable_curio	1	0
+proc	/obj/item/storage/belt/unfathomable_curio	Initialize	code/modules/antagonists/heretic/items/unfathomable_curio.dm:20	mapload	yes	full	proc
+proc	/obj/item/storage/belt/unfathomable_curio	equipped	code/modules/antagonists/heretic/items/unfathomable_curio.dm:27	user,slot,initial	yes	full	proc
+proc	/obj/item/storage/belt/unfathomable_curio	dropped	code/modules/antagonists/heretic/items/unfathomable_curio.dm:37	user	yes	full	proc
+proc	/obj/item/storage/belt/unfathomable_curio	shield_reaction	code/modules/antagonists/heretic/items/unfathomable_curio.dm:42	owner,hitby,damage,attack_text,attack_type,armour_penetration,damage_type	yes	full	proc root
+proc	/obj/item/storage/belt/unfathomable_curio	shield_damaged	code/modules/antagonists/heretic/items/unfathomable_curio.dm:57	wearer,attack_text,new_current_charges	yes	full	proc root
+proc	/obj/item/storage/belt/unfathomable_curio	examine	code/modules/antagonists/heretic/items/unfathomable_curio.dm:72	user	yes	full	proc
 type	/obj/item/storage/belt/chameleon	/obj/item/storage/belt	code/modules/clothing/chameleon/generic_chameleon_clothing.dm:334	live	obj_item_storage_belt_chameleon	1	0
 proc	/obj/item/storage/belt/chameleon	Initialize	code/modules/clothing/chameleon/generic_chameleon_clothing.dm:338	mapload	yes	full	proc
 type	/obj/item/storage/belt/chameleon/broken	/obj/item/storage/belt/chameleon	code/modules/clothing/chameleon/generic_chameleon_clothing.dm:344	live	obj_item_storage_belt_chameleon_broken	1	0
@@ -66471,14 +66471,14 @@ proc	/obj/item/melee/sickly_blade/dark	update_icon_state	code/modules/antagonist
 type	/obj/item/melee/sickly_blade/cosmic	/obj/item/melee/sickly_blade	code/modules/antagonists/heretic/items/heretic_blades.dm:212	live	obj_item_melee_sickly_blade_cosmic	0	0
 type	/obj/item/melee/sickly_blade/lock	/obj/item/melee/sickly_blade	code/modules/antagonists/heretic/items/heretic_blades.dm:221	live	obj_item_melee_sickly_blade_lock	0	0
 type	/obj/item/melee/sickly_blade/moon	/obj/item/melee/sickly_blade	code/modules/antagonists/heretic/items/heretic_blades.dm:232	live	obj_item_melee_sickly_blade_moon	0	0
-type	/obj/item/melee/sickly_blade/cursed	/obj/item/melee/sickly_blade	code/modules/antagonists/heretic/items/heretic_blades.dm:243	inert	obj_item_melee_sickly_blade_cursed	0	0
-proc	/obj/item/melee/sickly_blade/cursed	Initialize	code/modules/antagonists/heretic/items/heretic_blades.dm:255	mapload	no	-	proc
-proc	/obj/item/melee/sickly_blade/cursed	attack_self_secondary	code/modules/antagonists/heretic/items/heretic_blades.dm:265	user	no	-	proc
-proc	/obj/item/melee/sickly_blade/cursed	seek_safety	code/modules/antagonists/heretic/items/heretic_blades.dm:268	user,secondary_attack	no	-	proc
-proc	/obj/item/melee/sickly_blade/cursed	check_usability	code/modules/antagonists/heretic/items/heretic_blades.dm:273	user	no	-	proc
-proc	/obj/item/melee/sickly_blade/cursed	equipped	code/modules/antagonists/heretic/items/heretic_blades.dm:287	user,slot	no	-	proc
-proc	/obj/item/melee/sickly_blade/cursed	interact_with_atom	code/modules/antagonists/heretic/items/heretic_blades.dm:296	target,user,modifiers	no	-	proc
-proc	/obj/item/melee/sickly_blade/cursed	hit_reaction	code/modules/antagonists/heretic/items/heretic_blades.dm:309	owner,hitby,attack_text,final_block_chance,damage,attack_type,damage_type	no	-	proc
+type	/obj/item/melee/sickly_blade/cursed	/obj/item/melee/sickly_blade	code/modules/antagonists/heretic/items/heretic_blades.dm:243	live	obj_item_melee_sickly_blade_cursed	1	0
+proc	/obj/item/melee/sickly_blade/cursed	Initialize	code/modules/antagonists/heretic/items/heretic_blades.dm:255	mapload	yes	full	proc
+proc	/obj/item/melee/sickly_blade/cursed	attack_self_secondary	code/modules/antagonists/heretic/items/heretic_blades.dm:265	user	yes	full	proc
+proc	/obj/item/melee/sickly_blade/cursed	seek_safety	code/modules/antagonists/heretic/items/heretic_blades.dm:268	user,secondary_attack	yes	full	proc
+proc	/obj/item/melee/sickly_blade/cursed	check_usability	code/modules/antagonists/heretic/items/heretic_blades.dm:273	user	yes	full	proc
+proc	/obj/item/melee/sickly_blade/cursed	equipped	code/modules/antagonists/heretic/items/heretic_blades.dm:287	user,slot	yes	full	proc
+proc	/obj/item/melee/sickly_blade/cursed	interact_with_atom	code/modules/antagonists/heretic/items/heretic_blades.dm:296	target,user,modifiers	yes	full	proc
+proc	/obj/item/melee/sickly_blade/cursed	hit_reaction	code/modules/antagonists/heretic/items/heretic_blades.dm:309	owner,hitby,attack_text,final_block_chance,damage,attack_type,damage_type	yes	full	proc
 type	/obj/item/melee/sickly_blade/training	/obj/item/melee/sickly_blade	code/modules/antagonists/heretic/items/heretic_blades.dm:316	live	obj_item_melee_sickly_blade_training	1	0
 proc	/obj/item/melee/sickly_blade/training	check_usability	code/modules/antagonists/heretic/items/heretic_blades.dm:322	user	yes	full	proc
 type	/obj/item/melee/rune_carver	/obj/item/melee	code/modules/antagonists/heretic/structures/carving_knife.dm:3	live	obj_item_melee_rune_carver	1	0
@@ -72503,14 +72503,14 @@ type	/obj/item/stack/sheet/mineral/wood/fifty	/obj/item/stack/sheet/mineral/wood
 type	/obj/item/stack/sheet/mineral/bamboo	/obj/item/stack/sheet/mineral	code/game/objects/items/stacks/sheets/sheet_types.dm:475	live	obj_item_stack_sheet_mineral_bamboo	1	0
 proc	/obj/item/stack/sheet/mineral/bamboo	get_main_recipes	code/game/objects/items/stacks/sheets/sheet_types.dm:495		yes	full	proc
 type	/obj/item/stack/sheet/mineral/bamboo/fifty	/obj/item/stack/sheet/mineral/bamboo	code/game/objects/items/stacks/sheets/sheet_types.dm:500	live	obj_item_stack_sheet_mineral_bamboo_fifty	0	0
-type	/obj/item/stack/sheet/runed_metal	/obj/item/stack/sheet	code/game/objects/items/stacks/sheets/runed_metal.dm:72	inert	obj_item_stack_sheet_runed_metal	0	0
-proc	/obj/item/stack/sheet/runed_metal	grind_results	code/game/objects/items/stacks/sheets/runed_metal.dm:86		no	-	proc
-proc	/obj/item/stack/sheet/runed_metal	interact	code/game/objects/items/stacks/sheets/runed_metal.dm:89	user	no	-	proc
-proc	/obj/item/stack/sheet/runed_metal	radial_check	code/game/objects/items/stacks/sheets/runed_metal.dm:106	builder	no	-	proc
-proc	/obj/item/stack/sheet/runed_metal	get_main_recipes	code/game/objects/items/stacks/sheets/runed_metal.dm:109		no	-	proc
-type	/obj/item/stack/sheet/runed_metal/fifty	/obj/item/stack/sheet/runed_metal	code/game/objects/items/stacks/sheets/runed_metal.dm:114	inert	obj_item_stack_sheet_runed_metal_fifty	0	0
-type	/obj/item/stack/sheet/runed_metal/ten	/obj/item/stack/sheet/runed_metal	code/game/objects/items/stacks/sheets/runed_metal.dm:117	inert	obj_item_stack_sheet_runed_metal_ten	0	0
-type	/obj/item/stack/sheet/runed_metal/five	/obj/item/stack/sheet/runed_metal	code/game/objects/items/stacks/sheets/runed_metal.dm:120	inert	obj_item_stack_sheet_runed_metal_five	0	0
+type	/obj/item/stack/sheet/runed_metal	/obj/item/stack/sheet	code/game/objects/items/stacks/sheets/runed_metal.dm:72	live	obj_item_stack_sheet_runed_metal	1	0
+proc	/obj/item/stack/sheet/runed_metal	grind_results	code/game/objects/items/stacks/sheets/runed_metal.dm:86		yes	full	proc
+proc	/obj/item/stack/sheet/runed_metal	interact	code/game/objects/items/stacks/sheets/runed_metal.dm:89	user	yes	full	proc
+proc	/obj/item/stack/sheet/runed_metal	radial_check	code/game/objects/items/stacks/sheets/runed_metal.dm:106	builder	yes	full	proc
+proc	/obj/item/stack/sheet/runed_metal	get_main_recipes	code/game/objects/items/stacks/sheets/runed_metal.dm:109		yes	full	proc
+type	/obj/item/stack/sheet/runed_metal/fifty	/obj/item/stack/sheet/runed_metal	code/game/objects/items/stacks/sheets/runed_metal.dm:114	live	obj_item_stack_sheet_runed_metal_fifty	0	0
+type	/obj/item/stack/sheet/runed_metal/ten	/obj/item/stack/sheet/runed_metal	code/game/objects/items/stacks/sheets/runed_metal.dm:117	live	obj_item_stack_sheet_runed_metal_ten	0	0
+type	/obj/item/stack/sheet/runed_metal/five	/obj/item/stack/sheet/runed_metal	code/game/objects/items/stacks/sheets/runed_metal.dm:120	live	obj_item_stack_sheet_runed_metal_five	0	0
 type	/obj/item/stack/sheet/iron	/obj/item/stack/sheet	code/game/objects/items/stacks/sheets/sheet_types.dm:162	live	obj_item_stack_sheet_iron	1	1
 proc	/obj/item/stack/sheet/iron	Initialize	code/game/objects/items/stacks/sheets/sheet_types.dm:182	mapload	yes	full	proc
 proc	/obj/item/stack/sheet/iron	examine	code/game/objects/items/stacks/sheets/sheet_types.dm:192	user	yes	full	proc
@@ -81721,8 +81721,8 @@ proc	/obj/item/instrument/piano_synth/headphones	update_icon_for_playing_music	c
 proc	/obj/item/instrument/piano_synth/headphones	update_icon_state	code/modules/instruments/piano_synth.dm:55		yes	full	proc
 type	/obj/item/instrument/piano_synth/headphones/spacepods	/obj/item/instrument/piano_synth/headphones	code/modules/instruments/piano_synth.dm:60	live	obj_item_instrument_piano_synth_headphones_spacepods	0	0
 type	/obj/item/instrument/bilehorn	/obj/item/instrument	code/modules/mob/living/basic/lavaland/bileworm/bileworm_instrument.dm:2	live	obj_item_instrument_bilehorn	0	0
-type	/obj/item/brass_spear	/obj/item	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:787	inert	obj_item_brass_spear	0	0
-proc	/obj/item/brass_spear	Initialize	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:807	mapload	no	-	proc
+type	/obj/item/brass_spear	/obj/item	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:787	live	obj_item_brass_spear	1	0
+proc	/obj/item/brass_spear	Initialize	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:807	mapload	yes	full	proc
 type	/obj/item/vorpalscythe	/obj/item	code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:32	live	obj_item_vorpalscythe	1	0
 proc	/obj/item/vorpalscythe	examine	code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:65	user	yes	full	proc
 proc	/obj/item/vorpalscythe	Initialize	code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:79	mapload	yes	full	proc
@@ -95680,9 +95680,9 @@ proc	/obj/effect/dummy/phased_mob	can_blob_attack	code/modules/antagonists/blob/
 type	/obj/effect/dummy/phased_mob/space_dive	/obj/effect/dummy/phased_mob	code/datums/components/space_dive.dm:115	live	obj_effect_dummy_phased_mob_space_dive	0	0
 type	/obj/effect/dummy/phased_mob/space_dive/voidwalker	/obj/effect/dummy/phased_mob/space_dive	code/datums/components/space_dive.dm:119	live	obj_effect_dummy_phased_mob_space_dive_voidwalker	0	0
 type	/obj/effect/dummy/phased_mob/space_dive/sunwalker	/obj/effect/dummy/phased_mob/space_dive	code/datums/components/space_dive.dm:123	live	obj_effect_dummy_phased_mob_space_dive_sunwalker	0	0
-type	/obj/effect/dummy/phased_mob/mirror_walk	/obj/effect/dummy/phased_mob	code/modules/antagonists/heretic/magic/mirror_walk.dm:159	inert	obj_effect_dummy_phased_mob_mirror_walk	0	0
-proc	/obj/effect/dummy/phased_mob/mirror_walk	Initialize	code/modules/antagonists/heretic/magic/mirror_walk.dm:161	mapload,jaunter	no	-	proc
-proc	/obj/effect/dummy/phased_mob/mirror_walk	process	code/modules/antagonists/heretic/magic/mirror_walk.dm:165	seconds_per_tick	no	-	proc
+type	/obj/effect/dummy/phased_mob/mirror_walk	/obj/effect/dummy/phased_mob	code/modules/antagonists/heretic/magic/mirror_walk.dm:159	live	obj_effect_dummy_phased_mob_mirror_walk	1	0
+proc	/obj/effect/dummy/phased_mob/mirror_walk	Initialize	code/modules/antagonists/heretic/magic/mirror_walk.dm:161	mapload,jaunter	yes	full	proc
+proc	/obj/effect/dummy/phased_mob/mirror_walk	process	code/modules/antagonists/heretic/magic/mirror_walk.dm:165	seconds_per_tick	yes	full	proc
 type	/obj/effect/dummy/phased_mob/spell_jaunt	/obj/effect/dummy/phased_mob	code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:213	live	obj_effect_dummy_phased_mob_spell_jaunt	1	0
 proc	/obj/effect/dummy/phased_mob/spell_jaunt	phased_check	code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:217	user,direction	yes	full	proc
 type	/obj/effect/dummy/phased_mob/spell_jaunt/space	/obj/effect/dummy/phased_mob/spell_jaunt	code/modules/antagonists/heretic/magic/space_crawl.dm:148	live	obj_effect_dummy_phased_mob_spell_jaunt_space	0	0
@@ -104153,12 +104153,12 @@ type	/obj/structure/spawner/sentient	/obj/structure/spawner	code/game/objects/st
 proc	/obj/structure/spawner/sentient	Initialize	code/game/objects/structures/spawner.dm:232	mapload	yes	full	proc
 proc	/obj/structure/spawner/sentient	on_mob_spawn	code/game/objects/structures/spawner.dm:241	created_atom	yes	full	proc
 proc	/obj/structure/spawner/sentient	became_player_controlled	code/game/objects/structures/spawner.dm:249	proteon	yes	full	proc root
-type	/obj/structure/spawner/sentient/proteon_spawner	/obj/structure/spawner/sentient	code/game/objects/structures/spawner.dm:253	inert	obj_structure_spawner_sentient_proteon_spawner	0	0
-proc	/obj/structure/spawner/sentient/proteon_spawner	examine_status	code/game/objects/structures/spawner.dm:269	user	no	-	proc
-proc	/obj/structure/spawner/sentient/proteon_spawner	examine	code/game/objects/structures/spawner.dm:274	user	no	-	proc
-proc	/obj/structure/spawner/sentient/proteon_spawner	became_player_controlled	code/game/objects/structures/spawner.dm:283	proteon	no	-	proc
-proc	/obj/structure/spawner/sentient/proteon_spawner	remove_wake_outline	code/game/objects/structures/spawner.dm:291	proteon	no	-	proc root
-proc	/obj/structure/spawner/sentient/proteon_spawner	handle_deconstruct	code/game/objects/structures/spawner.dm:295	disassembled	no	-	proc
+type	/obj/structure/spawner/sentient/proteon_spawner	/obj/structure/spawner/sentient	code/game/objects/structures/spawner.dm:253	live	obj_structure_spawner_sentient_proteon_spawner	1	0
+proc	/obj/structure/spawner/sentient/proteon_spawner	examine_status	code/game/objects/structures/spawner.dm:269	user	yes	full	proc
+proc	/obj/structure/spawner/sentient/proteon_spawner	examine	code/game/objects/structures/spawner.dm:274	user	yes	full	proc
+proc	/obj/structure/spawner/sentient/proteon_spawner	became_player_controlled	code/game/objects/structures/spawner.dm:283	proteon	yes	full	proc
+proc	/obj/structure/spawner/sentient/proteon_spawner	remove_wake_outline	code/game/objects/structures/spawner.dm:291	proteon	yes	full	proc root
+proc	/obj/structure/spawner/sentient/proteon_spawner	handle_deconstruct	code/game/objects/structures/spawner.dm:295	disassembled	yes	full	proc
 type	/obj/structure/spawner/ice_moon	/obj/structure/spawner	code/game/objects/structures/icemoon/cave_entrance.dm:13	live	obj_structure_spawner_ice_moon	1	0
 proc	/obj/structure/spawner/ice_moon	Initialize	code/game/objects/structures/icemoon/cave_entrance.dm:27	mapload	yes	full	proc
 proc	/obj/structure/spawner/ice_moon	clear_rock	code/game/objects/structures/icemoon/cave_entrance.dm:35		yes	full	proc root
@@ -108341,8 +108341,8 @@ type	/turf/closed/wall/mineral/bronze	/turf/closed/wall/mineral	code/game/turfs/
 type	/turf/closed/wall/ice	/turf/closed/wall	code/game/turfs/closed/wall/misc_walls.dm:33	live	turf_closed_wall_ice	0	0
 type	/turf/closed/wall/rust	/turf/closed/wall	code/game/turfs/closed/wall/misc_walls.dm:49	live	turf_closed_wall_rust	1	0
 proc	/turf/closed/wall/rust	Initialize	code/game/turfs/closed/wall/misc_walls.dm:49	mapload	yes	full	proc
-type	/turf/closed/wall/heretic_rust	/turf/closed/wall	code/game/turfs/closed/wall/misc_walls.dm:56	inert	turf_closed_wall_heretic_rust	0	0
-proc	/turf/closed/wall/heretic_rust	Initialize	code/game/turfs/closed/wall/misc_walls.dm:56	mapload	no	-	proc
+type	/turf/closed/wall/heretic_rust	/turf/closed/wall	code/game/turfs/closed/wall/misc_walls.dm:56	live	turf_closed_wall_heretic_rust	1	0
+proc	/turf/closed/wall/heretic_rust	Initialize	code/game/turfs/closed/wall/misc_walls.dm:56	mapload	yes	full	proc
 type	/turf/closed/wall/r_wall	/turf/closed/wall	code/game/turfs/closed/wall/reinf_walls.dm:2	live	turf_closed_wall_r_wall	1	1
 proc	/turf/closed/wall/r_wall	deconstruction_hints	code/game/turfs/closed/wall/reinf_walls.dm:26	user	yes	full	proc
 proc	/turf/closed/wall/r_wall	devastate_wall	code/game/turfs/closed/wall/reinf_walls.dm:43		yes	full	proc
@@ -108357,8 +108357,8 @@ proc	/turf/closed/wall/r_wall	rust_turf	code/game/turfs/closed/wall/reinf_walls.
 proc	/turf/closed/wall/r_wall	drill_act	code/modules/vehicles/mecha/equipment/tools/mining_tools.dm:170	drill,user	yes	full	proc
 type	/turf/closed/wall/r_wall/rust	/turf/closed/wall/r_wall	code/game/turfs/closed/wall/misc_walls.dm:63	live	turf_closed_wall_r_wall_rust	1	0
 proc	/turf/closed/wall/r_wall/rust	Initialize	code/game/turfs/closed/wall/misc_walls.dm:65	mapload	yes	full	proc
-type	/turf/closed/wall/r_wall/heretic_rust	/turf/closed/wall/r_wall	code/game/turfs/closed/wall/misc_walls.dm:72	inert	turf_closed_wall_r_wall_heretic_rust	0	0
-proc	/turf/closed/wall/r_wall/heretic_rust	Initialize	code/game/turfs/closed/wall/misc_walls.dm:72	mapload	no	-	proc
+type	/turf/closed/wall/r_wall/heretic_rust	/turf/closed/wall/r_wall	code/game/turfs/closed/wall/misc_walls.dm:72	live	turf_closed_wall_r_wall_heretic_rust	1	0
+proc	/turf/closed/wall/r_wall/heretic_rust	Initialize	code/game/turfs/closed/wall/misc_walls.dm:72	mapload	yes	full	proc
 type	/turf/closed/wall/r_wall/plastitanium	/turf/closed/wall/r_wall	code/game/turfs/closed/wall/reinf_walls.dm:239	live	turf_closed_wall_r_wall_plastitanium	0	0
 type	/turf/closed/wall/r_wall/plastitanium/nodiagonal	/turf/closed/wall/r_wall/plastitanium	code/game/turfs/closed/wall/reinf_walls.dm:253	live	turf_closed_wall_r_wall_plastitanium_nodiagonal	0	0
 type	/turf/closed/wall/r_wall/plastitanium/overspace	/turf/closed/wall/r_wall/plastitanium	code/game/turfs/closed/wall/reinf_walls.dm:258	live	turf_closed_wall_r_wall_plastitanium_overspace	0	0
@@ -108684,11 +108684,11 @@ type	/turf/open/floor/plating/lavaland_baseturf	/turf/open/floor/plating	code/ga
 type	/turf/open/floor/plating/rust	/turf/open/floor/plating	code/game/turfs/open/floor/misc_floor.dm:274	live	turf_open_floor_plating_rust	1	0
 proc	/turf/open/floor/plating/rust	Initialize	code/game/turfs/open/floor/misc_floor.dm:276	mapload	yes	full	proc
 type	/turf/open/floor/plating/rust/airless	/turf/open/floor/plating/rust	code/game/turfs/open/floor/misc_floor.dm:282	live	turf_open_floor_plating_rust_airless	0	0
-type	/turf/open/floor/plating/heretic_rust	/turf/open/floor/plating	code/game/turfs/open/floor/misc_floor.dm:285	inert	turf_open_floor_plating_heretic_rust	0	0
-proc	/turf/open/floor/plating/heretic_rust	Initialize	code/game/turfs/open/floor/misc_floor.dm:287	mapload	no	-	proc
+type	/turf/open/floor/plating/heretic_rust	/turf/open/floor/plating	code/game/turfs/open/floor/misc_floor.dm:285	live	turf_open_floor_plating_heretic_rust	1	0
+proc	/turf/open/floor/plating/heretic_rust	Initialize	code/game/turfs/open/floor/misc_floor.dm:287	mapload	yes	full	proc
 type	/turf/open/floor/plating/plasma	/turf/open/floor/plating	code/game/turfs/open/floor/misc_floor.dm:293	live	turf_open_floor_plating_plasma	0	0
-type	/turf/open/floor/plating/plasma/rust	/turf/open/floor/plating/plasma	code/game/turfs/open/floor/misc_floor.dm:295	inert	turf_open_floor_plating_plasma_rust	0	0
-proc	/turf/open/floor/plating/plasma/rust	Initialize	code/game/turfs/open/floor/misc_floor.dm:295	mapload	no	-	proc
+type	/turf/open/floor/plating/plasma/rust	/turf/open/floor/plating/plasma	code/game/turfs/open/floor/misc_floor.dm:295	live	turf_open_floor_plating_plasma_rust	1	0
+proc	/turf/open/floor/plating/plasma/rust	Initialize	code/game/turfs/open/floor/misc_floor.dm:295	mapload	yes	full	proc
 type	/turf/open/floor/plating/foam	/turf/open/floor/plating	code/game/turfs/open/floor/plating.dm:159	live	turf_open_floor_plating_foam	1	1
 proc	/turf/open/floor/plating/foam	Initialize	code/game/turfs/open/floor/plating.dm:165	mapload	yes	full	proc
 proc	/turf/open/floor/plating/foam	burn_tile	code/game/turfs/open/floor/plating.dm:169		yes	full	proc

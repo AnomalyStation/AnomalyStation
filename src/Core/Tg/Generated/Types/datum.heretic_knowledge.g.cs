@@ -507,9 +507,9 @@ public partial class datum_heretic_knowledge_spell_rust_construction : datum_her
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:145
-[DmPath("/datum/heretic_knowledge/spell/area_conversion"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_spell_area_conversion : datum_heretic_knowledge_spell
+// tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:145 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/spell/area_conversion")]
+public partial class datum_heretic_knowledge_spell_area_conversion
 {
     // tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:145
     public datum_heretic_knowledge_spell_area_conversion()

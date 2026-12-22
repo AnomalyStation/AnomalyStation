@@ -401,9 +401,9 @@ public partial class datum_component_bayonet_attachable
     public obj_item bayonet; // tg: code/datums/components/bayonet_attachable.dm:24
 }
 
-// tg: code/datums/components/beetlejuice.dm:2
-[DmPath("/datum/component/beetlejuice"), DmGeneratedOnly, DmInert]
-public partial class datum_component_beetlejuice : datum_component
+// tg: code/datums/components/beetlejuice.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/component/beetlejuice")]
+public partial class datum_component_beetlejuice
 {
     public object keyword; // tg: code/datums/components/beetlejuice.dm:2
     public DmList first_heard; // tg: code/datums/components/beetlejuice.dm:3
@@ -1620,9 +1620,9 @@ public partial class datum_component_wearertargeting_punchcooldown
     }
 }
 
-// tg: code/datums/components/sitcomlaughter.dm:2
-[DmPath("/datum/component/wearertargeting/sitcomlaughter"), DmGeneratedOnly, DmInert]
-public partial class datum_component_wearertargeting_sitcomlaughter : datum_component_wearertargeting
+// tg: code/datums/components/sitcomlaughter.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/component/wearertargeting/sitcomlaughter")]
+public partial class datum_component_wearertargeting_sitcomlaughter
 {
     public DmList comedysounds; // tg: code/datums/components/sitcomlaughter.dm:7
     public datum_callback post_comedy_callback; // tg: code/datums/components/sitcomlaughter.dm:9
@@ -2336,9 +2336,9 @@ public partial class datum_component_ingredients_holder
     }
 }
 
-// tg: code/datums/components/interaction_booby_trap.dm:6
-[DmPath("/datum/component/interaction_booby_trap"), DmGeneratedOnly, DmInert]
-public partial class datum_component_interaction_booby_trap : datum_component
+// tg: code/datums/components/interaction_booby_trap.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/component/interaction_booby_trap")]
+public partial class datum_component_interaction_booby_trap
 {
     public object explosion_light_range; // tg: code/datums/components/interaction_booby_trap.dm:6
     public object explosion_heavy_range; // tg: code/datums/components/interaction_booby_trap.dm:8
@@ -3929,9 +3929,9 @@ public partial class datum_component_spill
     }
 }
 
-// tg: code/datums/components/spin2win.dm:8
-[DmPath("/datum/component/spin2win"), DmGeneratedOnly, DmInert]
-public partial class datum_component_spin2win : datum_component
+// tg: code/datums/components/spin2win.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/component/spin2win")]
+public partial class datum_component_spin2win
 {
     public float spin_duration = 50; // tg: code/datums/components/spin2win.dm:8
     public float spin_cooldown = 0; // tg: code/datums/components/spin2win.dm:10
@@ -4212,9 +4212,9 @@ public partial class datum_component_tattoo
     public object tattoo_description; // tg: code/datums/components/tattoo.dm:10
 }
 
-// tg: code/datums/components/technointrovert.dm:3
-[DmPath("/datum/component/technointrovert"), DmGeneratedOnly, DmInert]
-public partial class datum_component_technointrovert : datum_component
+// tg: code/datums/components/technointrovert.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/component/technointrovert")]
+public partial class datum_component_technointrovert
 {
     public DmList whitelist; // tg: code/datums/components/technointrovert.dm:5
     public string message = "That %TARGET is strange! Let's avoid it."; // tg: code/datums/components/technointrovert.dm:7
@@ -5589,9 +5589,9 @@ public partial class datum_component_riding_vehicle_golfcart
     }
 }
 
-// tg: code/datums/components/style/style.dm:25
-[DmPath("/datum/component/style"), DmGeneratedOnly, DmInert]
-public partial class datum_component_style : datum_component
+// tg: code/datums/components/style/style.dm:25 (the var block of a hand-written class)
+[DmPath("/datum/component/style")]
+public partial class datum_component_style
 {
     public float style_points = -1; // tg: code/datums/components/style/style.dm:25
     public float point_multiplier = 1; // tg: code/datums/components/style/style.dm:27

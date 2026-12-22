@@ -1702,9 +1702,9 @@ public partial class obj_item_weaponcrafting_gunkit_sks : obj_item_weaponcraftin
     }
 }
 
-// tg: code/datums/components/style/style_meter.dm:2
-[DmPath("/obj/item/style_meter"), DmGeneratedOnly, DmInert]
-public partial class obj_item_style_meter : obj_item
+// tg: code/datums/components/style/style_meter.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/style_meter")]
+public partial class obj_item_style_meter
 {
     public datum_component_style style_meter; // tg: code/datums/components/style/style_meter.dm:12
     public mutable_appearance meter_appearance; // tg: code/datums/components/style/style_meter.dm:14
@@ -37466,9 +37466,9 @@ public partial class obj_item_instrument_bilehorn : obj_item_instrument
     }
 }
 
-// tg: code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:787
-[DmPath("/obj/item/brass_spear"), DmGeneratedOnly, DmInert]
-public partial class obj_item_brass_spear : obj_item
+// tg: code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:787 (the var block of a hand-written class)
+[DmPath("/obj/item/brass_spear")]
+public partial class obj_item_brass_spear
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:787
     public obj_item_brass_spear()

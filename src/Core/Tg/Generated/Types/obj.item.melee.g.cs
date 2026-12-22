@@ -2336,9 +2336,9 @@ public partial class obj_item_melee_sickly_blade_moon : obj_item_melee_sickly_bl
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/heretic_blades.dm:243
-[DmPath("/obj/item/melee/sickly_blade/cursed"), DmGeneratedOnly, DmInert]
-public partial class obj_item_melee_sickly_blade_cursed : obj_item_melee_sickly_blade
+// tg: code/modules/antagonists/heretic/items/heretic_blades.dm:243 (the var block of a hand-written class)
+[DmPath("/obj/item/melee/sickly_blade/cursed")]
+public partial class obj_item_melee_sickly_blade_cursed
 {
     // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:243
     public obj_item_melee_sickly_blade_cursed()

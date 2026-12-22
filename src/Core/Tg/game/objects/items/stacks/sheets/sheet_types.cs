@@ -15,7 +15,7 @@ namespace Anomaly.Core.Tg;
 // planks of can_barricade); the cloth's [DmPath] is held here for M2 F1 (the clothing's repair stack); the paper frames
 // (paperframe_recipes and the sheet: gaps ST5, the paper frame separator); gaps SK1 (D333): the bamboo, cloth, durathread,
 // cardboard (with the clown's and the chameleon stamp's boxes), bronze, bone, pizza and hauntium sheets and their recipe lists. The
-// runed metal (the cult's, runed_metal.dm) waits for the cult (D333).
+// runed metal (the cult's) is in runed_metal.cs.
 
 /* Diffrent misc types of sheets
  * Contains:

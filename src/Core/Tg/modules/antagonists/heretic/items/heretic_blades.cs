@@ -202,6 +202,101 @@ public partial class obj_item_melee_sickly_blade_dark : obj_item_melee_sickly_bl
     }
 }
 
+// What!? This blade is given to cultists as an altar item when they sacrifice a heretic.
+// It is also given to the heretic themself if they sacrifice a cultist.
+// tg: code/modules/antagonists/heretic/items/heretic_blades.dm:243
+public partial class obj_item_melee_sickly_blade_cursed : obj_item_melee_sickly_blade
+{
+    // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:255
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+
+        string examine_text = I18n.T("Allows the scribing of blood runes of the cult of Nar'Sie.\nThe combination of eldritch power and Nar'Sie's might allows for vastly increased rune drawing speed,\nalongside the vicious strength of the blade being more powerful than usual.\n\n<b>It can also be shattered in-hand by cultists (via right-click), teleporting them to relative safety.<b>");
+
+        Waiting.NoSleep(AddComponent(typeof(datum_component_cult_ritual_item), span_cult(examine_text), Dm.named("turfs_that_boost_us", typeof(turf)))); // Always fast to draw!
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:265
+    public override async DmTask<object> attack_self_secondary(mob user = null, object modifiers = null)
+    {
+        await seek_safety(user as mob_living, secondary_attack: true);
+        return null;
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:268
+    public override async DmTask seek_safety(mob_living user = null)
+        => await seek_safety(user, secondary_attack: false);
+
+    public virtual async DmTask seek_safety(mob_living user, bool secondary_attack)
+    {
+        if (Dm.truthy(IS_CULTIST(user)) && !secondary_attack)
+            return;
+        await base.seek_safety(user);
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:273
+    public override object check_usability(mob_living user = null)
+    {
+        if (IS_HERETIC_OR_MONSTER(user) || Dm.truthy(IS_CULTIST(user)))
+            return TRUE;
+        if (Dm.truthy(prob(15)))
+        {
+            to_chat(user, span_cult_large((string)pick(I18n.T("\"An untouched mind? Amusing.\""), I18n.T("\" I suppose it isn't worth the effort to stop you.\""), I18n.T("\"Go ahead. I don't care.\""), I18n.T("\"You'll be mine soon enough.\""))));
+            var human_user = user;
+            Waiting.NoSleep(human_user.apply_damage(5, BURN, ((mob_living_carbon)user).get_active_hand()));
+            playsound(this, SFX_SEAR, 25, TRUE);
+            to_chat(user, span_danger(I18n.T("Your hand sizzles."))); // Nar nar might not care but their essence still doesn't like you
+        }
+        else if (Dm.truthy(prob(15)))
+        {
+            to_chat(user, span_big(span_hypnophrase(I18n.T("LW'NAFH'NAHOR UH'ENAH'YMG EPGOKA AH NAFL MGEMPGAH'EHYE"))));
+            to_chat(user, span_danger(I18n.T("Horrible, unintelligible utterances flood your mind!")));
+            Waiting.NoSleep(user.adjust_organ_loss(ORGAN_SLOT_BRAIN, 15)); // This can kill you if you ignore it
+        }
+        return TRUE;
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:287
+    public override async DmTask equipped__proc(mob user = null, object slot = null, float? initial = null)
+    {
+        await base.equipped__proc(user, slot, initial);
+        if (IS_HERETIC_OR_MONSTER(user))
+            after_use_message = "The Mansus hears your call...";
+        else if (Dm.truthy(IS_CULTIST(user)))
+            after_use_message = "Nar'Sie hears your call...";
+        else
+            after_use_message = null;
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:296
+    public override async DmTask<object> interact_with_atom(atom target = null, mob_living user = null, DmList modifiers = null)
+    {
+        await base.interact_with_atom(target, user, modifiers);
+
+        var heretic_datum = GET_HERETIC(user);
+        if (heretic_datum == null)
+            return NONE;
+
+        // Can only carve runes with it if off combat mode.
+        if (isopenturf(target) && !Dm.truthy(user.combat_mode))
+        {
+            heretic_datum.try_draw_rune(user, (turf)target, drawing_time: 14 * SECONDS); // Faster than pen, slower than cicatrix
+            return ITEM_INTERACT_BLOCKING;
+        }
+        return NONE;
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:309
+    public override async DmTask<object> hit_reaction(mob_living_carbon_human owner = null, atom_movable hitby = null, string attack_text = null, float? final_block_chance = null, float? damage = null, float? attack_type = null, string damage_type = null)
+    {
+        if (attack_type == OVERWHELMING_ATTACK)
+            return FALSE;
+        return await base.hit_reaction(owner, hitby, attack_text, final_block_chance, damage, attack_type, damage_type);
+    }
+}
+
 // Weaker blade variant given to people so they can participate in the heretic arena spell
 // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:315
 public partial class obj_item_melee_sickly_blade_training : obj_item_melee_sickly_blade

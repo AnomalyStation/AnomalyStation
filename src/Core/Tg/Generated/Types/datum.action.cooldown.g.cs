@@ -3785,9 +3785,9 @@ public partial class datum_action_cooldown_spell_conjure_cult_wall : datum_actio
     }
 }
 
-// tg: code/modules/spells/spell_types/conjure/ed_swarm.dm:3
-[DmPath("/datum/action/cooldown/spell/conjure/summon_ed_swarm"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_conjure_summon_ed_swarm : datum_action_cooldown_spell_conjure
+// tg: code/modules/spells/spell_types/conjure/ed_swarm.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/conjure/summon_ed_swarm")]
+public partial class datum_action_cooldown_spell_conjure_summon_ed_swarm
 {
     // tg: code/modules/spells/spell_types/conjure/ed_swarm.dm:3
     public datum_action_cooldown_spell_conjure_summon_ed_swarm()
@@ -5000,9 +5000,9 @@ public partial class datum_action_cooldown_spell_pointed_declare_evil
     }
 }
 
-// tg: code/modules/spells/spell_types/pointed/abyssal_gaze.dm:3
-[DmPath("/datum/action/cooldown/spell/pointed/abyssal_gaze"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_pointed_abyssal_gaze : datum_action_cooldown_spell_pointed
+// tg: code/modules/spells/spell_types/pointed/abyssal_gaze.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/pointed/abyssal_gaze")]
+public partial class datum_action_cooldown_spell_pointed_abyssal_gaze
 {
     public float blind_duration = 40; // tg: code/modules/spells/spell_types/pointed/abyssal_gaze.dm:22
     public float amount_to_cool = 200; // tg: code/modules/spells/spell_types/pointed/abyssal_gaze.dm:24
@@ -5049,9 +5049,9 @@ public partial class datum_action_cooldown_spell_pointed_barnyardcurse
     }
 }
 
-// tg: code/modules/spells/spell_types/pointed/dominate.dm:2
-[DmPath("/datum/action/cooldown/spell/pointed/dominate"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_pointed_dominate : datum_action_cooldown_spell_pointed
+// tg: code/modules/spells/spell_types/pointed/dominate.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/pointed/dominate")]
+public partial class datum_action_cooldown_spell_pointed_dominate
 {
     // tg: code/modules/spells/spell_types/pointed/dominate.dm:2
     public datum_action_cooldown_spell_pointed_dominate()
@@ -5676,9 +5676,9 @@ public partial class datum_action_cooldown_spell_touch_flesh_surgery
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/madness_touch.dm:3
-[DmPath("/datum/action/cooldown/spell/touch/mad_touch"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_touch_mad_touch : datum_action_cooldown_spell_touch
+// tg: code/modules/antagonists/heretic/magic/madness_touch.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/touch/mad_touch")]
+public partial class datum_action_cooldown_spell_touch_mad_touch
 {
     // tg: code/modules/antagonists/heretic/magic/madness_touch.dm:3
     public datum_action_cooldown_spell_touch_mad_touch()
@@ -6319,9 +6319,9 @@ public partial class datum_action_cooldown_spell_aoe_repulse_xeno
     }
 }
 
-// tg: code/modules/spells/spell_types/aoe_spell/sacred_flame.dm:2
-[DmPath("/datum/action/cooldown/spell/aoe/sacred_flame"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_aoe_sacred_flame : datum_action_cooldown_spell_aoe
+// tg: code/modules/spells/spell_types/aoe_spell/sacred_flame.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/aoe/sacred_flame")]
+public partial class datum_action_cooldown_spell_aoe_sacred_flame
 {
     public float firestacks_to_give = 20; // tg: code/modules/spells/spell_types/aoe_spell/sacred_flame.dm:17
 
@@ -6806,9 +6806,9 @@ public partial class datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift_gole
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/mirror_walk.dm:2
-[DmPath("/datum/action/cooldown/spell/jaunt/mirror_walk"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_jaunt_mirror_walk : datum_action_cooldown_spell_jaunt
+// tg: code/modules/antagonists/heretic/magic/mirror_walk.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/jaunt/mirror_walk")]
+public partial class datum_action_cooldown_spell_jaunt_mirror_walk
 {
     public float phase_out_time = 15; // tg: code/modules/antagonists/heretic/magic/mirror_walk.dm:17
     public float phase_in_time = 20; // tg: code/modules/antagonists/heretic/magic/mirror_walk.dm:19
@@ -8075,9 +8075,9 @@ public partial class datum_action_cooldown_spell_summonitem_abductor
     }
 }
 
-// tg: code/modules/spells/spell_types/self/voice_of_god.dm:2
-[DmPath("/datum/action/cooldown/spell/voice_of_god"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_voice_of_god : datum_action_cooldown_spell
+// tg: code/modules/spells/spell_types/self/voice_of_god.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/voice_of_god")]
+public partial class datum_action_cooldown_spell_voice_of_god
 {
     public object command; // tg: code/modules/spells/spell_types/self/voice_of_god.dm:15
     public float cooldown_mod = 1; // tg: code/modules/spells/spell_types/self/voice_of_god.dm:17
@@ -8108,7 +8108,7 @@ public partial class datum_action_cooldown_spell_voice_of_god : datum_action_coo
 }
 
 // tg: code/modules/spells/spell_types/self/voice_of_god.dm:45
-[DmPath("/datum/action/cooldown/spell/voice_of_god/clown"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/spell/voice_of_god/clown"), DmGeneratedOnly]
 public partial class datum_action_cooldown_spell_voice_of_god_clown : datum_action_cooldown_spell_voice_of_god
 {
     // tg: code/modules/spells/spell_types/self/voice_of_god.dm:45

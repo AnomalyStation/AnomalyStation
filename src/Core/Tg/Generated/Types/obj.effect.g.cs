@@ -1680,9 +1680,9 @@ public partial class obj_effect_dummy_phased_mob_space_dive_sunwalker : obj_effe
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/mirror_walk.dm:159
-[DmPath("/obj/effect/dummy/phased_mob/mirror_walk"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_dummy_phased_mob_mirror_walk : obj_effect_dummy_phased_mob
+// tg: code/modules/antagonists/heretic/magic/mirror_walk.dm:159 (the var block of a hand-written class)
+[DmPath("/obj/effect/dummy/phased_mob/mirror_walk")]
+public partial class obj_effect_dummy_phased_mob_mirror_walk
 {
     // tg: code/modules/antagonists/heretic/magic/mirror_walk.dm:159
     public obj_effect_dummy_phased_mob_mirror_walk()

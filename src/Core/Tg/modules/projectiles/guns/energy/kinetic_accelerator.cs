@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // Gaps J6 (D298): the file whole: the proto-kinetic accelerator, its bolt, the pressure rule (a quarter damage where
 // lavaland_equipment_pressure_check fails, so on the station's air; full damage in thin air and space), the modkits' base and every
 // modkit. Live-partial rows: the cyborg upgrade procs (AI and cyborgs), the screentip elements' rows stay where they were; gaps GU1
-// (D333): the fantasy bonuses (the fantasy component that calls them is not ported) and the seclight mount. The projectile is parriable (parry.cs); only the style meter, not ported, grants the trait.
+// (D333): the fantasy bonuses (the fantasy component that calls them is not ported) and the seclight mount. The projectile is parriable (parry.cs); the style meter grants the trait.
 
 // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:1
 public static partial class GlobalProcs

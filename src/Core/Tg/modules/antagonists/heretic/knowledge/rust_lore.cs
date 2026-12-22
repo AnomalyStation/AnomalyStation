@@ -249,3 +249,13 @@ public partial class datum_heretic_knowledge_ultimate_rust_final : datum_heretic
             await source.updatehealth();
     }
 }
+
+// tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:145
+public partial class datum_heretic_knowledge_spell_area_conversion : datum_heretic_knowledge_spell
+{
+    // tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:174
+    public override async DmTask on_gain(mob user = null, datum_antagonist_heretic our_heretic = null)
+    {
+        await base.on_gain(user, our_heretic);
+    }
+}

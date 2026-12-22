@@ -96,9 +96,9 @@ public partial class turf_open_floor_plating_rust_airless : turf_open_floor_plat
     }
 }
 
-// tg: code/game/turfs/open/floor/misc_floor.dm:285
-[DmPath("/turf/open/floor/plating/heretic_rust"), DmGeneratedOnly, DmInert]
-public partial class turf_open_floor_plating_heretic_rust : turf_open_floor_plating
+// tg: code/game/turfs/open/floor/misc_floor.dm:285 (the var block of a hand-written class)
+[DmPath("/turf/open/floor/plating/heretic_rust")]
+public partial class turf_open_floor_plating_heretic_rust
 {
     // tg: code/game/turfs/open/floor/misc_floor.dm:285
     public turf_open_floor_plating_heretic_rust()
@@ -118,9 +118,9 @@ public partial class turf_open_floor_plating_plasma : turf_open_floor_plating
     }
 }
 
-// tg: code/game/turfs/open/floor/misc_floor.dm:295
-[DmPath("/turf/open/floor/plating/plasma/rust"), DmGeneratedOnly, DmInert]
-public partial class turf_open_floor_plating_plasma_rust : turf_open_floor_plating_plasma { }
+// tg: code/game/turfs/open/floor/misc_floor.dm:295 (the var block of a hand-written class)
+[DmPath("/turf/open/floor/plating/plasma/rust")]
+public partial class turf_open_floor_plating_plasma_rust { }
 
 // tg: code/game/turfs/open/floor/plating.dm:159 (the var block of a hand-written class)
 [DmPath("/turf/open/floor/plating/foam")]
