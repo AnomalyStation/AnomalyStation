@@ -95,7 +95,7 @@ public class ChatMentionTests
 
         // a line being typed keeps its channel, and the name goes in at the caret
         input.Input("ask about it", 1);
-        Assert.Equal(11, input.Mention(new MentionTarget(ChatLog.TypeOoc, null, "Chatty"), 3, 1));
+        Assert.Equal(12, input.Mention(new MentionTarget(ChatLog.TypeOoc, null, "Chatty"), 3, 1));
         Assert.Equal(("ask @Chatty about it", ":m "), (input.Value, input.Prefix));
 
         input.Input("", 2);

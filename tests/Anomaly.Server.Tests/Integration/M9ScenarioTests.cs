@@ -272,7 +272,7 @@ public class M9ScenarioTests(ITestOutputHelper output)
         Do(w, () => qdel(behind));
         w.Run(3 * Second);
 
-        // ---- 7. Masked, without her ID and PDA, Alice is "Unknown" to Bob.
+        // ---- 7. Masked, without her ID and PDA, Alice keeps her voice and looks "Unknown" to Bob (tg's get_message_voice).
         Do(w, () =>
         {
             if (aliceMob.wear_mask != null)
@@ -289,8 +289,7 @@ public class M9ScenarioTests(ITestOutputHelper output)
         string masked = chat["Bob"].LastOrDefault(t => t.Contains("Who am I?", StringComparison.Ordinal));
         Assert.True(masked != null, Lines("Bob"));
         output.WriteLine("masked: " + masked);
-        Assert.Contains("Unknown", masked, StringComparison.Ordinal);
-        Assert.DoesNotContain(aliceName, masked, StringComparison.Ordinal);
+        Assert.Contains(aliceName + " (as Unknown)", masked, StringComparison.Ordinal);
 
         // ---- 8. A flood of lines: tg's spam filter (SPAM_TRIGGER_AUTOMUTE) drops the ones past the limit.
         w.Run(6 * Second); // a fresh count window

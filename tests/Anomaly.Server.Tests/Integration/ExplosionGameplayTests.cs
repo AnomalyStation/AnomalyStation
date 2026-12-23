@@ -184,6 +184,9 @@ public class ExplosionGameplayTests
 
         double worst = 0;
         int lastArrival = 0, lastBehind = 0;
+        Dictionary<(int x, int y), string> ServerTypes() => In(w, () => Enumerable.Range(99, 29).SelectMany(x => Enumerable.Range(120, 29).Select(y => (x, y)))
+            .ToDictionary(c => c, c => DmTypes.PathOf(At(c.x, c.y).GetType())));
+        var typesBefore = ServerTypes();
         for (int t = 1; t <= 10 * Second; t++)
         {
             int had = changed.Count;
@@ -192,9 +195,12 @@ public class ExplosionGameplayTests
             worst = Math.Max(worst, sw.Elapsed.TotalMilliseconds);
             if (changed.Count > had)
                 lastArrival = t;
-            // the client behind the server: a turf type of the square that the replica does not have yet after this tick's Delta
-            if (In(w, () => Enumerable.Range(99, 29).SelectMany(x => Enumerable.Range(120, 29).Select(y => (x, y))).Any(c => DmTypes.PathOf(At(c.x, c.y).GetType()) != replica.TurfTypeAt(c.x, c.y, 1))))
+            // the client behind the server: a turf type the server already had a tick ago that the replica still lacks. A change of this very tick
+            // (a hull weakpoint's cracks break the floor ticks after the blast) reaches the client with the next one
+            var types = ServerTypes();
+            if (types.Any(c => c.Value == typesBefore[c.Key] && c.Value != replica.TurfTypeAt(c.Key.x, c.Key.y, 1)))
                 lastBehind = t;
+            typesBefore = types;
         }
         // M5x slice 2: the later cell changes are the server's own (fires, the walls' smoothing), not a replication lag
         _output.WriteLine($"the client's turf types last differed from the server's {lastBehind} ticks after the fire tick");

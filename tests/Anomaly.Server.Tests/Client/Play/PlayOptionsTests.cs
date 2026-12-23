@@ -939,7 +939,7 @@ public class PlayOptionsTests
         // every action of the time, the give key among them: today's actions less slice E's three menu keys, section 10's ten hotbar keys and six slot
         // keys, slice 4B-2's quick transfer, slice 4E's twelve keys, section 15's actions menu key, DV722's point key and DV918's ten blob keys, and the
         // give, analyzer, ceiling, names, flashlight and chat window keys
-        Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 6 - 1 - 12 - 1 - 1 - 10 + 6 - 2 - 3 - 1 - 3 - 11 - 1, lines); // less the two ability page keys, three escape menu keys, stat panel, chat command, channel cycle and anatomical focus, action buttons 10 to 20 and swap held items
+        Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 6 - 1 - 12 - 1 - 1 - 10 + 6 - 2 - 3 - 1 - 3 - 11 - 1 - 1, lines); // less the two ability page keys, three escape menu keys, stat panel, chat command, channel cycle and anatomical focus, action buttons 10 to 20, swap held items and the channel wheel
         // quick equip stays on E there, and world interact has its own Ctrl+E
         Assert.Equal(new[] { "E" }, options.Bindings.KeysOf(PlayAction.QuickEquip));
         Assert.Equal(new[] { "Ctrl_E" }, options.Bindings.KeysOf(PlayAction.WorldInteract));
