@@ -106,12 +106,13 @@ public partial class client : datum
         ////////////////////////////////////
         //things that require the database//
         ////////////////////////////////////
+    // The account's first login and the ages counted from it come from the real calendar, not the round: out of the state hash.
     ///Used to determine how old the account is - in days.
     // tg: code/modules/client/client_defines.dm:88
-    public float player_age = -1;
+    [NotHashed] public float player_age = -1;
     ///Date that this account was first seen in the server
     // tg: code/modules/client/client_defines.dm:90
-    public object player_join_date = null;
+    [NotHashed] public object player_join_date = null;
     ///So admins know why it isn't working - Used to determine what other accounts previously logged in from this ip
     // tg: code/modules/client/client_defines.dm:92
     public string related_accounts_ip = "Requires database";
@@ -123,7 +124,7 @@ public partial class client : datum
     public object account_join_date = null;
     ///Age of byond account in days
     // tg: code/modules/client/client_defines.dm:98
-    public float account_age = -1;
+    [NotHashed] public float account_age = -1;
 
     // (preload_rsc = PRELOAD_RSC, client_defines.dm:100: an override of a builtin var, in dm_tg_vars above)
 
