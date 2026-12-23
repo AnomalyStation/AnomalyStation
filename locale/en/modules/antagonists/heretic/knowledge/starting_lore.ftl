@@ -1,0 +1,15 @@
+snaps-fingers-next-to-covering-it-in = { $a1 } snaps { $a2 } fingers next to { $a3 }, covering it in a burst of purple flames!
+as-your-species-does-not-have-a = As your species does not have a heart, your Living Heart is located in your { $a1 }.
+grants-you-a-living-heart-tied-to = Grants you a Living Heart, tied to your { $a1 }, allowing you to track sacrifice targets.
+should-you-lose-your-you-can-transmute = Should you lose your { $a1 }, you can transmute a poppy and a pool of blood to awaken your { $a2 } into a Living Heart. Cybernetic { $a3 }\s will block the ritual!
+you-dont-have-a-heart-or-any = You don't have a heart, or any chest organs for that matter. You didn't get a Living Heart because of it.
+ritual-failed-no = ritual failed, no { $a1 }!
+ritual-failed-already-have-a-living-hear = ritual failed, already have a living heart!
+ritual-failed-cant-be-awakened = ritual failed, { $a1 } can't be awakened!
+you-feel-your-begin-pulse-faster-and = You feel your { $a1 } begin pulse faster and faster as it awakens!
+do-you-really-want-to-forsake-your = Do you really want to forsake your ascension? This action cannot be reverted.
+feast-of-owls = Feast of Owls
+yes-im-sure = Yes I'm sure
+no = No
+you-feel-something-invisible-tearing-awa = You feel something invisible tearing away at your very essence!
+your-ambition-is-ravaged-but-something-p = Your ambition is ravaged, but something powerful remains in its wake...

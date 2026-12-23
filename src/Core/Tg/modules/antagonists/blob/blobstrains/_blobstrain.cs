@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blob_blobstrains__blobstrain;
 
 namespace Anomaly.Core.Tg;
 
@@ -82,8 +83,8 @@ public partial class datum_blobstrain : datum
             blob_mob.maxHealth *= max_mob_health_multiplier;
             blob_mob.health *= max_mob_health_multiplier;
             await blob_mob.update_icons(); //If it's getting a new strain, tell it what it does!
-            to_chat(blob_mob, I18n.T("Your overmind's blob strain is now: <b><font color=\"[]\">[]</b></font>!", color, name));
-            to_chat(blob_mob, I18n.T("The <b><font color=\"[]\">[]</b></font> strain []", color, name, Dm.truthy(shortdesc) ? I18n.T("[]", shortdesc) : I18n.T("[]", description)));
+            to_chat(blob_mob, I18n.T(Tx.your_overminds_blob_strain_is_now, color, name));
+            to_chat(blob_mob, I18n.T(Tx.the_strain, color, name, Dm.truthy(shortdesc) ? I18n.T(Tx.text, shortdesc) : I18n.T(Tx.text, description)));
         }
     }
 
@@ -132,7 +133,7 @@ public partial class datum_blobstrain : datum
         if (Dm.truthy(message_living) && !issilicon(M))
             totalmessage = (string)Dm.add(totalmessage, message_living);
         totalmessage += "!";
-        to_chat(M, span_userdanger(I18n.T("[]", totalmessage)));
+        to_chat(M, span_userdanger(I18n.T(Tx.text, totalmessage)));
     }
 
     // tg: code/modules/antagonists/blob/blobstrains/_blobstrain.dm:138
@@ -205,7 +206,7 @@ public partial class datum_blobstrain : datum
     // tg: code/modules/antagonists/blob/blobstrains/_blobstrain.dm:170
     public virtual object examine(mob user = null)
     {
-        return Dm.list(I18n.T("<b>Progress to Critical Mass:</b> []", span_notice(I18n.T("[]/[].", overmind.blobs_legit.len, overmind.blobwincount))));
+        return Dm.list(I18n.T(Tx.progress_to_critical_mass, span_notice(I18n.T(Tx.text_2, overmind.blobs_legit.len, overmind.blobwincount))));
     }
 
     // tg: code/modules/antagonists/blob/blobstrains/_blobstrain.dm:173

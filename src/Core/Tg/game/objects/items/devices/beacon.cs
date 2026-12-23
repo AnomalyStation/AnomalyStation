@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_beacon;
 
 namespace Anomaly.Core.Tg;
 
@@ -65,7 +66,7 @@ public partial class obj_item_beacon : obj_item
         }
         else
             turn_off();
-        to_chat(user, span_notice(I18n.T("You [] the beacon.", Dm.truthy(enabled) ? I18n.T("enable") : I18n.T("disable"))));
+        to_chat(user, span_notice(I18n.T(Tx.you_the_beacon, Dm.truthy(enabled) ? I18n.T(Tx.enable) : I18n.T(Tx.disable))));
         return null;
     }
 

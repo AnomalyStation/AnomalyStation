@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_ai_robot_customer_robot_customer_controller;
 
 namespace Anomaly.Core.Tg;
 
@@ -58,7 +59,7 @@ public partial class datum_ai_controller_robot_customer : datum_ai_controller
         datum_venue attending_venue = blackboard[BB_CUSTOMER_ATTENDING_VENUE] as datum_venue;
         if (Dm.truthy(attending_venue.is_correct_order(I, blackboard[BB_CUSTOMER_CURRENT_ORDER])))
         {
-            to_chat(user, span_notice(I18n.T("You hand [] to [].", I, pawn)));
+            to_chat(user, span_notice(I18n.T(Tx.you_hand_to, I, pawn)));
             Waiting.NoSleep(eat_order(I, attending_venue));
             return COMPONENT_NO_AFTERATTACK;
         }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_buildmode_submodes_proccall;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,8 +20,8 @@ public partial class datum_buildmode_mode_proccall : datum_buildmode_mode
     public override void show_help(client builder = null)
     {
         to_chat(builder, span_purple(boxed_message(
-            I18n.T("[] -> Right Mouse Button on buildmode button\n[] -> Left Mouse Button on machinery",
-                span_bold(I18n.T("Choose procedure and arguments")), span_bold(I18n.T("Apply procedure on object"))))));
+            I18n.T(Tx.right_mouse_button_on_buildmode_button_l,
+                span_bold(I18n.T(Tx.choose_procedure_and_arguments)), span_bold(I18n.T(Tx.apply_procedure_on_object))))));
     }
 
     // tg: code/modules/buildmode/submodes/proccall.dm:14
@@ -29,7 +30,7 @@ public partial class datum_buildmode_mode_proccall : datum_buildmode_mode
         if (!Dm.truthy(check_rights_for(target_client, R_DEBUG)))
             return;
 
-        proc_name = await tgui_input_text(target_client, I18n.T("Proc name, eg: fake_blood"), I18n.T("Proc:"), encode: FALSE, max_length: AdminProcs.MaxProcNameLength);
+        proc_name = await tgui_input_text(target_client, I18n.T(Tx.proc_name_eg_fake_blood), I18n.T(Tx.proc), encode: FALSE, max_length: AdminProcs.MaxProcNameLength);
         if (bm_stale() || !Dm.truthy(proc_name) || !Dm.truthy(check_rights_for(target_client, R_DEBUG)))
             return;
         if (!AdminProcs.IsValidName(Dm.str(proc_name)))
@@ -52,7 +53,7 @@ public partial class datum_buildmode_mode_proccall : datum_buildmode_mode
             return null;
         if (!Dm.truthy(proc_name) || proc_args == null)
         {
-            await tgui_alert(target_client, I18n.T("Undefined ProcCall or arguments."));
+            await tgui_alert(target_client, I18n.T(Tx.undefined_proccall_or_arguments));
             return null;
         }
         if (bm_stale() || !Dm.truthy(check_rights_for(target_client, R_DEBUG)))

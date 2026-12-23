@@ -1,0 +1,93 @@
+# machine draft
+it-is-open-but-could-be-pried = Он открыт, но его можно <b>закрыть</b> ломом.
+# machine draft
+it-is-closed-but-could-be-pried = Он закрыт, но его можно <b>вскрыть</b> ломом.
+# machine draft
+hold-the-firelock-temporarily-open-by-pr = Удерживайте пожарный шлюз временно открытым, вскрыв его <i>левым кликом</i> и оставаясь рядом.
+# machine draft
+prying-by-right-clicking-the-firelock-wi = Вскрытие <i>правым кликом</i> по пожарному шлюзу откроет его навсегда.
+# machine draft
+deconstruction-would-require-it-to-be-we = Для разборки его нужно <b>заварить</b>.
+# machine draft
+the-bolt-locks-have-been-unscrewed-but = Замки болтов <i>откручены</i>, но сами болты всё ещё <b>затянуты</b> ключом в полу.
+# machine draft
+there-are-screws-locking-the-bolts-in = Болты удерживаются на месте винтами!
+# machine draft
+starts-undoing-s-bolts = { CAPITALIZE(CASE($a1, "nom")) } начинает откручивать болты { CASE($a2, "gen") }...
+# machine draft
+you-start-unfastening-s-floor-bolts = Вы начинаете откручивать болты крепления { CASE($a1, "gen") } к полу...
+# machine draft
+unfastens-s-bolts = { CAPITALIZE(CASE($a1, "nom")) } откручивает болты { CASE($a2, "gen") }.
+# machine draft
+you-undo-s-floor-bolts = Вы отпускаете болты пола { CASE($a1, "gen") }.
+# machine draft
+s-bolts = { $a1 } { $a2 } болты { CASE($a3, "gen") }.
+# machine draft
+you-s-floor-bolts = Вы { $a1 } болты пола { CASE($a2, "gen") }.
+# machine draft
+it-is-unbolted-from-the-floor-the = Он <i>отвинчен</i> от пола. Плату можно вынуть <b>ломом</b>.
+# machine draft
+it-could-be-reinforced-with-plasteel = Его можно усилить пласталью.
+# machine draft
+there-are-no-firelock-electronics-in-the = В раме нет <i>электроники пожарного шлюза</i>. Раму можно <b>разварить</b> на части .
+# machine draft
+can-not-be-reinforced = { CAPITALIZE(CASE($a1, "nom")) } нельзя укрепить.
+# machine draft
+is-already-reinforced = { CAPITALIZE(CASE($a1, "nom")) } уже укреплён{ GENDER($a1) ->
+       *[male] {""}
+        [female] а
+        [neuter] о
+        [plural] ы
+    }.
+# machine draft
+you-need-more-plasteel-to-reinforce = Вам нужно больше пластали, чтобы укрепить { CASE($a1, "acc") }.
+# machine draft
+begins-reinforcing = { CAPITALIZE(CASE($a1, "nom")) } начинает укреплять { CASE($a2, "acc") }...
+# machine draft
+you-begin-reinforcing = Вы начинаете укреплять { CASE($a1, "acc") }...
+# machine draft
+reinforces = { CAPITALIZE(CASE($a1, "nom")) } укрепляет { CASE($a2, "acc") }.
+# machine draft
+you-reinforce = Вы укрепляете { CASE($a1, "acc") }.
+# machine draft
+starts-adding-to = { CAPITALIZE(CASE($a1, "nom")) } начинает добавлять { CASE($a2, "acc") } в { CASE($a3, "acc") }...
+# machine draft
+you-begin-adding-a-circuit-board-to = Вы начинаете добавлять плату в { CASE($a1, "acc") }...
+# machine draft
+adds-a-circuit-to = { CAPITALIZE(CASE($a1, "nom")) } добавляет схему в { CASE($a2, "acc") }.
+# machine draft
+you-insert-and-secure = Вы вставляете и закрепляете { CASE($a1, "acc") }.
+# BandaStation: code/modules/power/apc/apc_tool_act.dm
+fabricates-a-circuit-and-places-it-into = { $a1 } создаёт плату и помещает в { CASE($a2, "acc") }.
+# machine draft
+you-adapt-a-firelock-circuit-and-slot = Вы подгоняете схему пожарного шлюза и вставляете её в сборку.
+# machine draft
+begins-removing-the-circuit-board-from = { CAPITALIZE(CASE($a1, "nom")) } начинает вынимать печатную плату из { CASE($a2, "gen") }...
+# machine draft
+you-begin-prying-out-the-circuit-board = Вы начинаете выковыривать плату из { CASE($a1, "gen") }...
+# machine draft
+removes-s-circuit-board = { CAPITALIZE(CASE($a1, "nom")) } извлекает плату из { CASE($a2, "gen") }.
+# machine draft
+you-remove-the-circuit-board-from = Вы вынимаете плату из { CASE($a1, "gen") }.
+# machine draft
+theres-already-a-firelock-there = Там уже есть противопожарный шлюз.
+# machine draft
+starts-bolting-down = { CAPITALIZE(CASE($a1, "nom")) } начинает привинчивать { CASE($a2, "acc") }...
+# machine draft
+you-begin-bolting = Вы начинаете закреплять болтами { CASE($a1, "acc") }...
+# machine draft
+finishes-the-firelock = { CAPITALIZE(CASE($a1, "nom")) } заканчивает сборку пожарного шлюза.
+# machine draft
+you-finish-the-firelock = Вы заканчиваете сборку пожарного шлюза.
+# machine draft
+begins-cutting-apart-s-frame = { CAPITALIZE(CASE($a1, "nom")) } начинает разрезать каркас { CASE($a2, "gen") }...
+# machine draft
+you-begin-slicing-apart = Вы начинаете разрезать { CASE($a1, "acc") }...
+# machine draft
+cuts-apart = { CAPITALIZE(CASE($a1, "nom")) } разрезает { CASE($a2, "acc") } на части!
+# machine draft
+you-cut-into-metal = Вы вырезаете { CASE($a1, "acc") } из металла.
+# machine draft
+circuit-installed = схема установлена
+# machine draft
+refuses-to-budge = отказывается поддаваться!

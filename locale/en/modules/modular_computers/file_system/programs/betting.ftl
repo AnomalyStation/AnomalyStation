@@ -1,0 +1,16 @@
+flashes-an-rfid-error-unable-to-scan = \The { $a1 } flashes an "RFID Error - Unable to scan ID" warning.
+n2-options-minimum-required-to-start-a = 2 options minimum required to start a bet.
+you-cant-bet-on-your-own-poll = You can't bet on your own poll!
+the-bet-has-started-place-your-bets = The bet { $a1 } has started, place your bets now!
+the-bet-has-ended-the-winner-was = The bet { $a1 } has ended, the winner was { $a2 }!
+refund-gamble-cancelled = Refund: { $a1 } gamble cancelled.
+won-gamble = Won gamble: { $a1 }
+you-won-from-having-a-correct-guess = You won { $a1 }{ $a2 } from having a correct guess on { $a3 }!
+refunded-changed-bet-for = Refunded: changed bet for { $a1 }.
+gambling-on = Gambling on { $a1 }.
+additional-deducted-for-your-bet-on = Additional { $a1 }{ $a2 } deducted for your bet on { $a3 }.
+refunded-for-taking-money-out-of-your = Refunded { $a1 }{ $a2 } for taking money out of your bet on { $a3 }.
+refund-from-gambling-on = Refund from gambling on { $a1 }.
+gambling-on-2 = Gambling on { $a1 }
+deducted-for-your-bet-on = Deducted { $a1 }{ $a2 } for your bet on { $a3 }.
+refunded-for-cancelling-your-bet-on = Refunded { $a1 }{ $a2 } for cancelling your bet on { $a3 }.

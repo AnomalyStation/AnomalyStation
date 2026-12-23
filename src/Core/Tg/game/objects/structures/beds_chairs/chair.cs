@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_beds_chairs_chair;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,16 +53,16 @@ public partial class obj_structure_chair : obj_structure
         if (being_buckled == buckler)
         {
             being_buckled.visible_message(
-                span_notice(I18n.T("[] sits down on [].", buckler, this)),
-                span_notice(I18n.T("You sit down on [].", this)),
+                span_notice(I18n.T(Tx.sits_down_on, buckler, this)),
+                span_notice(I18n.T(Tx.you_sit_down_on, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
             );
         }
         else
         {
             being_buckled.visible_message(
-                span_notice(I18n.T("[] sits [] down on [].", buckler, being_buckled, this)),
-                span_notice(I18n.T("[] sits you down on [].", buckler, this)),
+                span_notice(I18n.T(Tx.sits_down_on_2, buckler, being_buckled, this)),
+                span_notice(I18n.T(Tx.sits_you_down_on, buckler, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
             );
         }
@@ -80,16 +81,16 @@ public partial class obj_structure_chair : obj_structure
         if (being_unbuckled == unbuckler)
         {
             being_unbuckled.visible_message(
-                span_notice(I18n.T("[] stands up from [].", unbuckler, this)),
-                span_notice(I18n.T("You stand up from [].", this)),
+                span_notice(I18n.T(Tx.stands_up_from, unbuckler, this)),
+                span_notice(I18n.T(Tx.you_stand_up_from, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
             );
         }
         else
         {
             being_unbuckled.visible_message(
-                span_notice(I18n.T("[] stands [] up from [].", unbuckler, being_unbuckled, this)),
-                span_notice(I18n.T("[] stands you up from [].", unbuckler, this)),
+                span_notice(I18n.T(Tx.stands_up_from_2, unbuckler, being_unbuckled, this)),
+                span_notice(I18n.T(Tx.stands_you_up_from, unbuckler, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
             );
         }
@@ -99,9 +100,9 @@ public partial class obj_structure_chair : obj_structure
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("It's held together by a couple of <b>bolts</b>.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_held_together_by_a_couple_of)));
         if (!Dm.truthy(has_buckled_mobs()) && Dm.truthy(can_buckle))
-            Dm.append(ref dot, span_notice(I18n.T("While standing on [], drag and drop your sprite onto [] to buckle to it.", this, this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.while_standing_on_drag_and_drop_your, this, this)));
         return dot;
     }
 
@@ -198,11 +199,11 @@ public partial class obj_structure_chair : obj_structure
             await AddComponent(typeof(datum_component_electrified_buckle), Dm.bitor(Dm.bitor(SHOCK_REQUIREMENT_ITEM, SHOCK_REQUIREMENT_LIVE_CABLE), SHOCK_REQUIREMENT_SIGNAL_RECEIVED_TOGGLE), input_shock_kit, overlays_from_child_procs, FALSE);
 
         if (HAS_TRAIT(this, TRAIT_ELECTRIFIED_BUCKLE))
-            to_chat(user, span_notice(I18n.T("You connect the shock kit to \\the [], electrifying it ", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_connect_the_shock_kit_to_electrifyin, this)));
         else
         {
             await user.put_in_active_hand(input_shock_kit);
-            to_chat(user, span_notice(I18n.T("You cannot fit the shock kit onto \\the []!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_cannot_fit_the_shock_kit_onto, this)));
         }
     }
 
@@ -274,12 +275,12 @@ public partial class obj_structure_chair : obj_structure
             return null;
         if (Dm.truthy(Dm.bitand(flags_1, HOLOGRAM_1)))
         {
-            to_chat(user, span_notice(I18n.T("You try to pick up \\the [], but it fades away!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_try_to_pick_up_but_it, this)));
             qdel(this);
             return null;
         }
 
-        user.visible_message(span_notice(I18n.T("[] grabs \\the [].", user, name)), span_notice(I18n.T("You grab \\the [].", name)));
+        user.visible_message(span_notice(I18n.T(Tx.grabs, user, name)), span_notice(I18n.T(Tx.you_grab, name)));
         obj_item chair_item = Dm.@new(item_chair, loc) as obj_item;
         await chair_item.set_custom_materials(custom_materials);
         await TransferComponents(chair_item);
@@ -337,16 +338,16 @@ public partial class obj_structure_chair_comfy_shuttle : obj_structure_chair_com
         if (being_buckled == buckler)
         {
             being_buckled.visible_message(
-                span_notice(I18n.T("[] sits down on [], pulling the overhead restraint down to secure []self.", buckler, this, buckler.p_them())),
-                span_notice(I18n.T("You sit down on [], pulling the overhead restraint down to secure yourself.", this)),
+                span_notice(I18n.T(Tx.sits_down_on_pulling_the_overhead_restra, buckler, this, buckler.p_them())),
+                span_notice(I18n.T(Tx.you_sit_down_on_pulling_the_overhead, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
             );
         }
         else
         {
             being_buckled.visible_message(
-                span_notice(I18n.T("[] sits [] down on [], pulling the overhead restraint down to secure [].", buckler, being_buckled, this, buckler.p_them())),
-                span_notice(I18n.T("[] sits you down on [], pulling the overhead restraint down to secure you.", buckler, this)),
+                span_notice(I18n.T(Tx.sits_down_on_pulling_the_overhead_restra_2, buckler, being_buckled, this, buckler.p_them())),
+                span_notice(I18n.T(Tx.sits_you_down_on_pulling_the_overhead, buckler, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
             );
         }
@@ -359,16 +360,16 @@ public partial class obj_structure_chair_comfy_shuttle : obj_structure_chair_com
         if (being_unbuckled == unbuckler)
         {
             being_unbuckled.visible_message(
-                span_notice(I18n.T("[] flips the overhead restraint up, standing up from [].", unbuckler, this)),
-                span_notice(I18n.T("You flip the overhead restraint up, standing up from [].", this)),
+                span_notice(I18n.T(Tx.flips_the_overhead_restraint_up_standing, unbuckler, this)),
+                span_notice(I18n.T(Tx.you_flip_the_overhead_restraint_up_stand, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
             );
         }
         else
         {
             being_unbuckled.visible_message(
-                span_notice(I18n.T("[] flips the overhead restraint up, standing [] up from [].", unbuckler, being_unbuckled, this)),
-                span_notice(I18n.T("[] flips the overhead restraint up, standing you up from [].", unbuckler, this)),
+                span_notice(I18n.T(Tx.flips_the_overhead_restraint_up_standing_2, unbuckler, being_unbuckled, this)),
+                span_notice(I18n.T(Tx.flips_the_overhead_restraint_up_standing_3, unbuckler, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
             );
         }
@@ -468,7 +469,7 @@ public partial class obj_item_chair : obj_item
     // tg: code/game/objects/structures/beds_chairs/chair.dm:421  (gaps ST5)
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins hitting []self with \\the []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_hitting_self_with_it_looks_like, user, user.p_them(), this, user.p_theyre())));
         playsound(this, hitsound, 50, TRUE);
         await DmTask.CompletedTask;
         return BRUTELOSS;
@@ -496,17 +497,17 @@ public partial class obj_item_chair : obj_item
         turf turf = user.loc as turf;
         if (!(user.loc is turf) || isgroundlessturf(turf))
         {
-            to_chat(user, span_warning(I18n.T("You need ground to plant this on!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_ground_to_plant_this_on)));
             return;
         }
         if (!Dm.truthy(await user.dropItemToGround(this)))
         {
-            to_chat(user, span_warning(I18n.T("[] is stuck to your hand!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand, this)));
             return;
         }
         if (Dm.truthy(Dm.bitand(flags_1, HOLOGRAM_1)))
         {
-            to_chat(user, span_notice(I18n.T("You try to place down \\the [], but it fades away!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_try_to_place_down_but_it, this)));
             qdel(this);
             return;
         }
@@ -515,17 +516,17 @@ public partial class obj_item_chair : obj_item
         {
             if (@object is obj_structure_chair)
             {
-                to_chat(user, span_warning(I18n.T("There is already a chair here!")));
+                to_chat(user, span_warning(I18n.T(Tx.there_is_already_a_chair_here)));
                 return;
             }
             if (Dm.truthy(@object.density) && !Dm.truthy(Dm.bitand(@object.flags_1, ON_BORDER_1)))
             {
-                to_chat(user, span_warning(I18n.T("There is already something here!")));
+                to_chat(user, span_warning(I18n.T(Tx.there_is_already_something_here)));
                 return;
             }
         }
 
-        user.visible_message(span_notice(I18n.T("[] rights \\the [].", user, name)), span_notice(I18n.T("You right \\the [].", name)));
+        user.visible_message(span_notice(I18n.T(Tx.rights, user, name)), span_notice(I18n.T(Tx.you_right, name)));
         obj_structure_chair chair = Dm.@new(origin_type, turf) as obj_structure_chair;
         await chair.set_custom_materials(custom_materials);
         await TransferComponents(chair);
@@ -562,7 +563,7 @@ public partial class obj_item_chair : obj_item
         damage_type ??= BRUTE;
         if ((Dm.eq(attack_type, UNARMED_ATTACK) && prob(hit_reaction_chance)) || (Dm.eq(attack_type, LEAP_ATTACK) && prob(hit_reaction_chance)))
         {
-            owner.visible_message(span_danger(I18n.T("[] fends off [] with []!", owner, attack_text, this)));
+            owner.visible_message(span_danger(I18n.T(Tx.fends_off_with, owner, attack_text, this)));
             if (Dm.truthy(await take_chair_damage(damage, damage_type, MELEE))) // Our chair takes our incoming damage for us, which can result in it smashing.
                 await smash(owner);
             return TRUE;
@@ -587,7 +588,7 @@ public partial class obj_item_chair : obj_item
         if (!Dm.truthy(await take_chair_damage(damage_to_inflict, damtype, MELEE))) // If we would do enough damage to bring our chair's integrity to 0, we instead go past the check to smash it against our target
             return;
 
-        user.visible_message(span_danger(I18n.T("[] smashes [] to pieces against []", user, this, give_this_fucker_the_chair)));
+        user.visible_message(span_danger(I18n.T(Tx.smashes_to_pieces_against, user, this, give_this_fucker_the_chair)));
         if (!HAS_TRAIT(give_this_fucker_the_chair, TRAIT_BRAWLING_KNOCKDOWN_BLOCKED))
         {
             if (vulnerable_hit || Dm.truthy(give_this_fucker_the_chair.get_timed_status_effect_duration(typeof(datum_status_effect_staggered))))
@@ -736,14 +737,14 @@ public partial class obj_structure_chair_bronze : obj_structure_chair
         turns = 0;
         if (!Dm.truthy(Dm.bitand(datum_flags, DF_ISPROCESSING)))
         {
-            user.visible_message(span_notice(I18n.T("[] spins [] around, and the last vestiges of Ratvarian technology keeps it spinning FOREVER.", user, this)),
-                span_notice(I18n.T("Automated spinny chairs. The pinnacle of ancient Ratvarian technology.")));
+            user.visible_message(span_notice(I18n.T(Tx.spins_around_and_the_last_vestiges_of, user, this)),
+                span_notice(I18n.T(Tx.automated_spinny_chairs_the_pinnacle_of)));
             START_PROCESSING(SSfastprocess, this);
         }
         else
         {
-            user.visible_message(span_notice(I18n.T("[] stops []'s uncontrollable spinning.", user, this)),
-                span_notice(I18n.T("You grab [] and stop its wild spinning.", this)));
+            user.visible_message(span_notice(I18n.T(Tx.stops_s_uncontrollable_spinning, user, this)),
+                span_notice(I18n.T(Tx.you_grab_and_stop_its_wild_spinning, this)));
             STOP_PROCESSING(SSfastprocess, this);
         }
         await DmTask.CompletedTask;
@@ -777,10 +778,10 @@ public partial class obj_structure_chair_plastic : obj_structure_chair
     {
         if (Dm.num(Mob.nutrition) >= NUTRITION_LEVEL_FAT)
         {
-            to_chat(Mob, span_warning(I18n.T("The chair begins to pop and crack, you're too heavy!")));
+            to_chat(Mob, span_warning(I18n.T(Tx.the_chair_begins_to_pop_and_crack)));
             if (Dm.truthy(await do_after(Mob, 6 * SECONDS, show_progress: FALSE)))
             {
-                Mob.visible_message(span_notice(I18n.T("The plastic chair snaps under []'s weight!", Mob)));
+                Mob.visible_message(span_notice(I18n.T(Tx.the_plastic_chair_snaps_under_s_weight, Mob)));
                 Dm.@new<obj_effect_decal_cleanable_plastic>(loc);
                 qdel(this);
             }
@@ -842,8 +843,8 @@ public partial class obj_structure_handrail : obj_structure
     public virtual void stop_buckle(mob_living source = null, params object[] __extra)
     {
         source.visible_message(
-            span_warning(I18n.T("[] loses [] grip on []!", source, source.p_their(), this)),
-            span_warning(I18n.T("You lose your grip on []!", this)),
+            span_warning(I18n.T(Tx.loses_grip_on, source, source.p_their(), this)),
+            span_warning(I18n.T(Tx.you_lose_your_grip_on, this)),
             visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE,
             vision_distance: COMBAT_MESSAGE_RANGE);
         Waiting.NoSleep(unbuckle_mob(source, TRUE, TRUE));
@@ -853,8 +854,8 @@ public partial class obj_structure_handrail : obj_structure
     public override void buckle_feedback(mob_living being_buckled = null, mob buckler = null)
     {
         buckler.visible_message(
-            span_notice(I18n.T("[] grabs [] tight, keeping []self upright.", buckler, this, buckler.p_them())),
-            span_notice(I18n.T("You grab [] tight, keeping yourself upright.", this)),
+            span_notice(I18n.T(Tx.grabs_tight_keeping_self_upright, buckler, this, buckler.p_them())),
+            span_notice(I18n.T(Tx.you_grab_tight_keeping_yourself_upright, this)),
             visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE,
             vision_distance: COMBAT_MESSAGE_RANGE);
     }
@@ -866,16 +867,16 @@ public partial class obj_structure_handrail : obj_structure
         if (being_unbuckled == unbuckler)
         {
             being_unbuckled.visible_message(
-                span_notice(I18n.T("[] lets go of [].", unbuckler, this)),
-                span_notice(I18n.T("You let go of [].", this)),
+                span_notice(I18n.T(Tx.lets_go_of, unbuckler, this)),
+                span_notice(I18n.T(Tx.you_let_go_of, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE,
                 vision_distance: COMBAT_MESSAGE_RANGE);
         }
         else
         {
             being_unbuckled.visible_message(
-                span_warning(I18n.T("[] forces [] to let go of []!", unbuckler, being_unbuckled, this)),
-                span_warning(I18n.T("[] forces you to let go of []!", unbuckler, this)),
+                span_warning(I18n.T(Tx.forces_to_let_go_of, unbuckler, being_unbuckled, this)),
+                span_warning(I18n.T(Tx.forces_you_to_let_go_of, unbuckler, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE,
                 vision_distance: COMBAT_MESSAGE_RANGE);
         }

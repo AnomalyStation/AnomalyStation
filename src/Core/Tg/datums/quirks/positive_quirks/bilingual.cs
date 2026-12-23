@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_positive_quirks_bilingual;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,10 +29,10 @@ public partial class datum_quirk_bilingual : datum_quirk
             language_type = typeof(datum_language_uncommon);
             if (Dm.truthy(quirk_holder.has_language(language_type)))
             {
-                to_chat(quirk_holder, span_boldnotice(I18n.T("You are already familiar with the quirk in your preferences, so you did not learn one.")));
+                to_chat(quirk_holder, span_boldnotice(I18n.T(Tx.you_are_already_familiar_with_the_quirk)));
                 return DmTask.CompletedTask;
             }
-            to_chat(quirk_holder, span_boldnotice(I18n.T("You are already familiar with the quirk in your preferences, so you learned Galactic Uncommon instead.")));
+            to_chat(quirk_holder, span_boldnotice(I18n.T(Tx.you_are_already_familiar_with_the_quirk_2)));
         }
         object speakable = client_source?.prefs.read_preference(typeof(datum_preference_toggle_language_speakable));
         object language_skill = client_source?.prefs.read_preference(typeof(datum_preference_choiced_language_skill)) is var skill && Dm.truthy(skill) ? skill : "100%";

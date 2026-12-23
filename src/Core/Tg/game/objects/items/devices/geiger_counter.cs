@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_geiger_counter;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,18 +32,18 @@ public partial class obj_item_geiger_counter : obj_item
         object dot = await base.examine(user, __extra);
         if (!Dm.truthy(scanning))
             return dot;
-        Dm.append(ref dot, span_info(I18n.T("Alt-click it to clear stored radiation levels.")));
+        Dm.append(ref dot, span_info(I18n.T(Tx.alt_click_it_to_clear_stored_radiation)));
         object sw__1 = last_perceived_radiation_danger;
         if (Dm.eq(sw__1, null))
-            Dm.append(ref dot, span_notice(I18n.T("Ambient radiation level count reports that all is well.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.ambient_radiation_level_count_reports_th)));
         else if (Dm.eq(sw__1, PERCEIVED_RADIATION_DANGER_LOW))
-            Dm.append(ref dot, span_alert(I18n.T("Ambient radiation levels slightly above average.")));
+            Dm.append(ref dot, span_alert(I18n.T(Tx.ambient_radiation_levels_slightly_above)));
         else if (Dm.eq(sw__1, PERCEIVED_RADIATION_DANGER_MEDIUM))
-            Dm.append(ref dot, span_warning(I18n.T("Ambient radiation levels above average.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.ambient_radiation_levels_above_average)));
         else if (Dm.eq(sw__1, PERCEIVED_RADIATION_DANGER_HIGH))
-            Dm.append(ref dot, span_danger(I18n.T("Ambient radiation levels highly above average.")));
+            Dm.append(ref dot, span_danger(I18n.T(Tx.ambient_radiation_levels_highly_above_av)));
         else if (Dm.eq(sw__1, PERCEIVED_RADIATION_DANGER_EXTREME))
-            Dm.append(ref dot, span_suicide(I18n.T("Ambient radiation levels reaching critical level!")));
+            Dm.append(ref dot, span_suicide(I18n.T(Tx.ambient_radiation_levels_reaching_critic)));
         return dot;
     }
 
@@ -80,7 +81,7 @@ public partial class obj_item_geiger_counter : obj_item
             qdel(GetComponent(typeof(datum_component_geiger_sound)));
 
         update_appearance(UPDATE_ICON);
-        balloon_alert(user, I18n.T("switch []", Dm.truthy(scanning) ? I18n.T("on") : I18n.T("off")));
+        balloon_alert(user, I18n.T(Tx.@switch, Dm.truthy(scanning) ? I18n.T(Tx.on) : I18n.T(Tx.off)));
         return null;
     }
 
@@ -98,7 +99,7 @@ public partial class obj_item_geiger_counter : obj_item
         if (!CAN_IRRADIATE(interacting_with))
             return NONE;
 
-        user.visible_message(span_notice(I18n.T("[] scans [] with [].", user, interacting_with, this)), span_notice(I18n.T("You scan []'s radiation levels with []...", interacting_with, this)));
+        user.visible_message(span_notice(I18n.T(Tx.scans_with, user, interacting_with, this)), span_notice(I18n.T(Tx.you_scan_s_radiation_levels_with, interacting_with, this)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(scan), interacting_with, user), 20, TIMER_UNIQUE, file: "code/game/objects/items/devices/geiger_counter.dm", line: 80); // Let's not have spamming GetAllContents
         return ITEM_INTERACT_SUCCESS;
     }
@@ -150,7 +151,7 @@ public partial class obj_item_geiger_counter : obj_item
         if (Dm.truthy(Dm.bitand(result, COMSIG_GEIGER_COUNTER_SCAN_SUCCESSFUL)))
             return;
 
-        to_chat(user, span_notice(I18n.T("[] [] is free of radioactive contamination.", icon2html(this, user), isliving(target) ? I18n.T("Subject") : I18n.T("Target"))));
+        to_chat(user, span_notice(I18n.T(Tx.is_free_of_radioactive_contamination, icon2html(this, user), isliving(target) ? I18n.T(Tx.subject) : I18n.T(Tx.target))));
     }
 
     // tg: code/game/objects/items/devices/geiger_counter.dm:113
@@ -158,10 +159,10 @@ public partial class obj_item_geiger_counter : obj_item
     {
         if (!Dm.truthy(scanning))
         {
-            to_chat(user, span_warning(I18n.T("[] must be on to reset its radiation level!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.must_be_on_to_reset_its_radiation, this)));
             return CLICK_ACTION_BLOCKING;
         }
-        to_chat(user, span_notice(I18n.T("You flush []'s radiation counts, resetting it to normal.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_flush_s_radiation_counts_resetting_i, this)));
         last_perceived_radiation_danger = null;
         update_appearance(UPDATE_ICON);
         return CLICK_ACTION_SUCCESS;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_satellite_satellite_control;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,7 +56,7 @@ public partial class obj_machinery_computer_sat_control : obj_machinery_computer
                 continue;
             if (Dm.truthy(Dm.bitand(satellite.obj_flags, EMAGGED)))
             {
-                to_chat(usr, span_warning(I18n.T("The satellite doesn't seem to respond...?")));
+                to_chat(usr, span_warning(I18n.T(Tx.the_satellite_doesnt_seem_to_respond)));
                 return;
             }
             if (Dm.truthy(is_valid_z_level(get_turf(satellite), current_turf)))

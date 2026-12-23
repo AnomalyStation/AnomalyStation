@@ -1,0 +1,12 @@
+out-of-range = out of range!
+record-expunged = record expunged
+logged-out = logged out
+purging-records = purging records...
+records-purged = records purged
+interrupted = interrupted!
+access-denied = access denied
+photo-too-large = photo too large!
+enter-the-name-of-the-new-record = Enter the name of the new record.
+new-record = New Record
+record-created = record created
+logged-in = logged in

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_machinery_processor;
 
 namespace Anomaly.Core.Tg;
 
@@ -71,7 +72,7 @@ public partial class obj_machinery_processor : obj_machinery
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(in_range(user, this)) || isobserver(user))
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads: Outputting <b>[]</b> item(s) at <b>[]%</b> speed.", rating_amount, rating_speed * 100)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_outputting_item, rating_amount, rating_speed * 100)));
         return dot;
     }
 
@@ -124,7 +125,7 @@ public partial class obj_machinery_processor : obj_machinery
     {
         if (Dm.truthy(processing))
         {
-            to_chat(user, span_warning(I18n.T("[] is in the process of processing!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_in_the_process_of_processing, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -137,7 +138,7 @@ public partial class obj_machinery_processor : obj_machinery
     {
         if (Dm.truthy(processing))
         {
-            to_chat(user, span_warning(I18n.T("[] is in the process of processing!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_in_the_process_of_processing, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -149,7 +150,7 @@ public partial class obj_machinery_processor : obj_machinery
     {
         if (Dm.truthy(processing))
         {
-            to_chat(user, span_warning(I18n.T("[] is in the process of processing!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_in_the_process_of_processing, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -164,7 +165,7 @@ public partial class obj_machinery_processor : obj_machinery
 
         if (Dm.truthy(processing))
         {
-            to_chat(user, span_warning(I18n.T("[] is in the process of processing!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_in_the_process_of_processing, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -185,7 +186,7 @@ public partial class obj_machinery_processor : obj_machinery
             }
             if (Dm.truthy(loaded))
             {
-                to_chat(user, span_notice(I18n.T("You insert [] items into [].", loaded, this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_insert_items_into, loaded, this)));
                 return ITEM_INTERACT_SUCCESS;
             }
             return ITEM_INTERACT_BLOCKING;
@@ -195,14 +196,14 @@ public partial class obj_machinery_processor : obj_machinery
         if (recipe != null && Dm.truthy(await user.transferItemToLoc(tool, this)))
         {
             user.visible_message(
-                span_notice(I18n.T("[] put [] into [].", user, tool, this)),
-                span_notice(I18n.T("You put [] into [].", tool, this))
+                span_notice(I18n.T(Tx.put_into, user, tool, this)),
+                span_notice(I18n.T(Tx.you_put_into, tool, this))
             );
             LAZYADD(ref processor_contents, tool);
             return ITEM_INTERACT_SUCCESS;
         }
 
-        to_chat(user, span_warning(I18n.T("That probably won't blend!")));
+        to_chat(user, span_warning(I18n.T(Tx.that_probably_wont_blend)));
         return ITEM_INTERACT_BLOCKING;
     }
 
@@ -219,18 +220,18 @@ public partial class obj_machinery_processor : obj_machinery
     {
         if (Dm.truthy(processing))
         {
-            to_chat(user, span_warning(I18n.T("[] is in the process of processing!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_in_the_process_of_processing, this)));
             return TRUE;
         }
         if (ismob(user.pulling) && PROCESSOR_SELECT_RECIPE(user.pulling) != null)
         {
             if (user.grab_state < GRAB_AGGRESSIVE)
             {
-                to_chat(user, span_warning(I18n.T("You need a better grip to do that!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_a_better_grip_to_do)));
                 return null;
             }
             mob_living pushed_mob = user.pulling as mob_living;
-            visible_message(span_warning(I18n.T("[] stuffs [] into []!", user, pushed_mob, this)));
+            visible_message(span_warning(I18n.T(Tx.stuffs_into, user, pushed_mob, this)));
             await pushed_mob.forceMove(this);
             LAZYADD(ref processor_contents, pushed_mob);
             await user.stop_pulling();
@@ -238,12 +239,12 @@ public partial class obj_machinery_processor : obj_machinery
         }
         if (!Dm.truthy(LAZYLEN(processor_contents)))
         {
-            to_chat(user, span_warning(I18n.T("[] is empty!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_empty, this)));
             return TRUE;
         }
-        user.visible_message(span_notice(I18n.T("[] turns on [].", user, this)),
-            span_notice(I18n.T("You turn on [].", this)),
-            span_hear(I18n.T("You hear a food processor.")));
+        user.visible_message(span_notice(I18n.T(Tx.turns_on, user, this)),
+            span_notice(I18n.T(Tx.you_turn_on, this)),
+            span_hear(I18n.T(Tx.you_hear_a_food_processor)));
         await processing__proc();
         return null;
     }
@@ -291,7 +292,7 @@ public partial class obj_machinery_processor : obj_machinery
             await process_food(recipe, content_item);
         }
         processing = FALSE;
-        visible_message(span_notice(I18n.T("\\The [] finishes processing.", this)));
+        visible_message(span_notice(I18n.T(Tx.finishes_processing, this)));
     }
 
     // tg: code/modules/food_and_drinks/machinery/processor.dm:201  GAME_VERB_SRC(/obj/machinery/processor, eject, oview(1), "Eject Contents", null)
@@ -326,7 +327,7 @@ public partial class obj_machinery_processor : obj_machinery
     public override async DmTask<object> container_resist_act(mob_living user = null, params object[] __extra)
     {
         await user.forceMove(drop_location() as atom);
-        user.visible_message(span_notice(I18n.T("[] crawls free of the processor!", user)));
+        user.visible_message(span_notice(I18n.T(Tx.crawls_free_of_the_processor, user)));
         return null;
     }
 }
@@ -389,7 +390,7 @@ public partial class obj_machinery_processor_slime : obj_machinery_processor
         }
         if (!Dm.truthy(LAZYLEN(picked_slimes)))
             return null;
-        visible_message(span_notice(I18n.T("[] [] sucked into [].", Dm.jointext(picked_slimes, ", "), LAZYLEN(picked_slimes) > 1 ? I18n.T("are") : I18n.T("is"), this)));
+        visible_message(span_notice(I18n.T(Tx.sucked_into, Dm.jointext(picked_slimes, ", "), LAZYLEN(picked_slimes) > 1 ? I18n.T(Tx.are) : I18n.T(Tx.@is), this)));
         foreach (mob_living_basic_slime slime_to_add in Dm.each<mob_living_basic_slime>(picked_slimes))
         {
             LAZYADD(ref processor_contents, slime_to_add);
@@ -408,7 +409,7 @@ public partial class obj_machinery_processor_slime : obj_machinery_processor
         if (processed_slime.stat != DEAD)
         {
             await processed_slime.forceMove(drop_location() as atom);
-            processed_slime.balloon_alert_to_viewers(I18n.T("crawls free"));
+            processed_slime.balloon_alert_to_viewers(I18n.T(Tx.crawls_free));
             return;
         }
 

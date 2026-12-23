@@ -10,6 +10,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_items_hunter_rifle;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,7 +54,7 @@ public partial class obj_item_ammo_casing_strilka310_lionhunter : obj_item_ammo_
 
         if (Dm.truthy(currently_aiming))
         {
-            user.balloon_alert(user, I18n.T("already aiming!"));
+            user.balloon_alert(user, I18n.T(Tx.already_aiming));
             return FALSE;
         }
 
@@ -66,7 +67,7 @@ public partial class obj_item_ammo_casing_strilka310_lionhunter : obj_item_ammo_
         if (distance <= min_distance || !isliving(target))
             return TRUE;
 
-        user.balloon_alert(user, I18n.T("taking aim..."));
+        user.balloon_alert(user, I18n.T(Tx.taking_aim));
         user.playsound_local(get_turf(user), Dm.resource("sound/items/weapons/gun/general/chunkyrack.ogg"), 100, TRUE);
 
         image reticle = image(
@@ -103,7 +104,7 @@ public partial class obj_item_ammo_casing_strilka310_lionhunter : obj_item_ammo_
         }
 
         if (!Dm.truthy(dot))
-            user.balloon_alert(user, I18n.T("interrupted!"));
+            user.balloon_alert(user, I18n.T(Tx.interrupted));
 
         return dot;
     }

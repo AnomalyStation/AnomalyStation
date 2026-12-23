@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_pipes_layermanifold;
 
 namespace Anomaly.Core.Tg;
 
@@ -203,7 +204,7 @@ public partial class obj_machinery_atmospherics_pipe_layer_manifold : obj_machin
             user.ventcrawl_layer = clamp(user.ventcrawl_layer + 1, PIPING_LAYER_MIN, PIPING_LAYER_MAX);
         if (Dm.truthy(Dm.bitand(Dm.bitor(SOUTH, WEST), direction)))
             user.ventcrawl_layer = clamp(user.ventcrawl_layer - 1, PIPING_LAYER_MIN, PIPING_LAYER_MAX);
-        to_chat(user, I18n.T("You align yourself with the []\\th output.", user.ventcrawl_layer));
+        to_chat(user, I18n.T(Tx.you_align_yourself_with_the_output, user.ventcrawl_layer));
         return null;
     }
 }

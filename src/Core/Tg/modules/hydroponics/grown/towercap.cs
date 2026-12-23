@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_grown_towercap;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,13 +35,13 @@ public partial class obj_item_grown_log : obj_item_grown
         if (Dm.truthy(held_item.get_sharpness()))
         {
             // May be a little long, but I think "cut into planks" for steel caps may be confusing.
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Cut into []", plank_name);
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.cut_into, plank_name);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.truthy(CheckAccepted(held_item)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Make torch");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.make_torch);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -52,7 +53,7 @@ public partial class obj_item_grown_log : obj_item_grown
     {
         if (Dm.truthy(tool.get_sharpness()))
         {
-            user.balloon_alert(user, I18n.T("made [] []", plank_count, plank_name));
+            user.balloon_alert(user, I18n.T(Tx.made, plank_count, plank_name));
             Dm.@new(plank_type, user.loc, plank_count);
             qdel(this);
             return ITEM_INTERACT_SUCCESS;
@@ -63,11 +64,11 @@ public partial class obj_item_grown_log : obj_item_grown
             obj_item_food_grown leaf = tool as obj_item_food_grown;
             if (!HAS_TRAIT(leaf, TRAIT_DRIED))
             {
-                balloon_alert(user, I18n.T("dry it first!"));
+                balloon_alert(user, I18n.T(Tx.dry_it_first));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            user.balloon_alert(user, I18n.T("torch crafted"));
+            user.balloon_alert(user, I18n.T(Tx.torch_crafted));
             obj_item_flashlight_flare_torch new_torch = Dm.@new<obj_item_flashlight_flare_torch>(user.loc);
             await user.dropItemToGround(tool);
             await user.put_in_active_hand(new_torch);
@@ -161,7 +162,7 @@ public partial class obj_structure_punji_sticks : obj_structure
                 return dot;
             if (Dm.truthy(await buckle_mob(fallen_mob, TRUE)))
             {
-                to_chat(fallen_mob, span_userdanger(I18n.T("You are impaled by []!", this)));
+                to_chat(fallen_mob, span_userdanger(I18n.T(Tx.you_are_impaled_by, this)));
                 await fallen_mob.apply_damage(25 * Dm.num(levels), BRUTE, sharpness: SHARP_POINTY);
                 if (fallen_mob is mob_living_carbon fallen_carbon)
                 {
@@ -179,11 +180,11 @@ public partial class obj_structure_punji_sticks : obj_structure
     {
         if (Dm.truthy(force))
             return await base.unbuckle_mob(buckled_mob, force, can_fall);
-        to_chat(buckled_mob, span_warning(I18n.T("You begin climbing out of [].", this)));
+        to_chat(buckled_mob, span_warning(I18n.T(Tx.you_begin_climbing_out_of, this)));
         await buckled_mob.apply_damage(5, BRUTE, sharpness: SHARP_POINTY);
         if (!Dm.truthy(await do_after(buckled_mob, 5 * SECONDS, target: this)))
         {
-            to_chat(buckled_mob, span_userdanger(I18n.T("You fail to detach yourself from [].", this)));
+            to_chat(buckled_mob, span_userdanger(I18n.T(Tx.you_fail_to_detach_yourself_from, this)));
             return null;
         }
         return await base.unbuckle_mob(buckled_mob, force, can_fall);

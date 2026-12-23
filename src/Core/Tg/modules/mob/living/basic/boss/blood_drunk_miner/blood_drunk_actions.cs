@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_boss_blood_drunk_miner_blood_drunk_actions;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,7 +54,7 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_rapid_
     // tg: code/modules/mob/living/basic/boss/blood_drunk_miner/blood_drunk_actions.dm:62
     public override async DmTask<object> Activate(atom target_atom = null)
     {
-        owner.visible_message(span_danger(I18n.T("[] fires the proto-kinetic accelerator!", owner)));
+        owner.visible_message(span_danger(I18n.T(Tx.fires_the_proto_kinetic_accelerator, owner)));
         owner.face_atom(target_atom);
         owner.do_alert_animation(alert_delay + (shot_count - 1) * shot_delay);
         disable_cooldown_actions();

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_components_fusion_hfr_procs;
 
 namespace Anomaly.Core.Tg;
 
@@ -127,10 +128,10 @@ public partial class obj_machinery_atmospherics_components_unary_hypertorus_core
     {
         if (Dm.truthy(active))
         {
-            to_chat(user, span_notice(I18n.T("You already activated the machine.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_already_activated_the_machine)));
             return;
         }
-        to_chat(user, span_notice(I18n.T("You link all parts toghether.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_link_all_parts_toghether)));
         active = TRUE;
         update_appearance(UPDATE_ICON);
         linked_interface.active = TRUE;
@@ -466,7 +467,7 @@ public partial class obj_machinery_atmospherics_components_unary_hypertorus_core
 
             if (critical_threshold_proximity > emergency_point)
             {
-                radio.talk_into(this, I18n.T("[] Integrity: []%", emergency_alert, get_integrity_percent()), common_channel);
+                radio.talk_into(this, I18n.T(Tx.integrity, emergency_alert, get_integrity_percent()), common_channel);
                 lastwarning = REALTIMEOFDAY();
                 if (!Dm.truthy(has_reached_emergency))
                 {
@@ -478,13 +479,13 @@ public partial class obj_machinery_atmospherics_components_unary_hypertorus_core
             }
             else if (critical_threshold_proximity >= critical_threshold_proximity_archived) // The damage is still going up
             {
-                radio.talk_into(this, I18n.T("[] Integrity: []%", warning_alert, get_integrity_percent()), engineering_channel);
+                radio.talk_into(this, I18n.T(Tx.integrity, warning_alert, get_integrity_percent()), engineering_channel);
                 lastwarning = REALTIMEOFDAY() - (WARNING_TIME_DELAY * 5);
                 send_radio_explanation();
             }
             else // Phew, we're safe
             {
-                radio.talk_into(this, I18n.T("[] Integrity: []%", safe_alert, get_integrity_percent()), engineering_channel);
+                radio.talk_into(this, I18n.T(Tx.integrity, safe_alert, get_integrity_percent()), engineering_channel);
                 lastwarning = REALTIMEOFDAY();
             }
         }
@@ -525,13 +526,13 @@ public partial class obj_machinery_atmospherics_components_unary_hypertorus_core
         }
 
         if (Dm.truthy(Dm.bitand(warning_damage_flags, HYPERTORUS_FLAG_HIGH_POWER_DAMAGE)))
-            radio.talk_into(this, I18n.T("Warning! Shield destabilizing due to excessive power!"), engineering_channel);
+            radio.talk_into(this, I18n.T(Tx.warning_shield_destabilizing_due_to_exce), engineering_channel);
         if (Dm.truthy(Dm.bitand(warning_damage_flags, HYPERTORUS_FLAG_IRON_CONTENT_DAMAGE)))
-            radio.talk_into(this, I18n.T("Warning! Iron shards are damaging the internal core shielding!"), engineering_channel);
+            radio.talk_into(this, I18n.T(Tx.warning_iron_shards_are_damaging_the_int), engineering_channel);
         if (Dm.truthy(Dm.bitand(warning_damage_flags, HYPERTORUS_FLAG_HIGH_FUEL_MIX_MOLE)))
-            radio.talk_into(this, I18n.T("Warning! Fuel mix moles reaching critical levels!"), engineering_channel);
+            radio.talk_into(this, I18n.T(Tx.warning_fuel_mix_moles_reaching_critical), engineering_channel);
         if (Dm.truthy(Dm.bitand(warning_damage_flags, HYPERTORUS_FLAG_IRON_CONTENT_INCREASE)))
-            radio.talk_into(this, I18n.T("Warning! Iron amount inside the core is increasing!"), engineering_channel);
+            radio.talk_into(this, I18n.T(Tx.warning_iron_amount_inside_the_core_is), engineering_channel);
     }
 
     /**
@@ -552,14 +553,14 @@ public partial class obj_machinery_atmospherics_components_unary_hypertorus_core
 
         float critical = Dm.bitand(selected_fuel.meltdown_flags, HYPERTORUS_FLAG_CRITICAL_MELTDOWN);
         if (Dm.truthy(critical))
-            priority_announce(I18n.T("WARNING - The explosion will likely cover a big part of the station and the coming EMP will wipe out most of the electronics. Get as far away as possible from the reactor or find a way to shut it down."), I18n.T("Alert"), Dm.resource("sound/announcer/notice/notice3.ogg"));
-        string speaking = I18n.T("[] The Hypertorus fusion reactor has reached critical integrity failure. Emergency magnetic dampeners online.", emergency_alert);
+            priority_announce(I18n.T(Tx.warning_the_explosion_will_likely_cover), I18n.T(Tx.alert), Dm.resource("sound/announcer/notice/notice3.ogg"));
+        string speaking = I18n.T(Tx.the_hypertorus_fusion_reactor_has_reache, emergency_alert);
         radio.talk_into(this, speaking, common_channel);
 
         notify_ghosts(
-            I18n.T("The [] has begun melting down!", this),
+            I18n.T(Tx.the_has_begun_melting_down, this),
             source: this,
-            header: I18n.T("Meltdown Incoming"),
+            header: I18n.T(Tx.meltdown_incoming),
             ghost_sound: "sound/machines/warning-buzzer.ogg",
             notify_volume: 75);
 
@@ -567,7 +568,7 @@ public partial class obj_machinery_atmospherics_components_unary_hypertorus_core
         {
             if (critical_threshold_proximity < melting_point) // Cutting it a bit close there engineers
             {
-                radio.talk_into(this, I18n.T("[] Failsafe has been disengaged.", safe_alert), common_channel);
+                radio.talk_into(this, I18n.T(Tx.failsafe_has_been_disengaged, safe_alert), common_channel);
                 final_countdown = FALSE;
                 return;
             }
@@ -580,10 +581,10 @@ public partial class obj_machinery_atmospherics_components_unary_hypertorus_core
             {
                 if (i == 10 * SECONDS && Dm.truthy(critical))
                     sound_to_playing_players(Dm.resource("sound/machines/hypertorus/HFR_critical_explosion.ogg"));
-                speaking = I18n.T("[] remain before total integrity failure.", DisplayTimeText(i, TRUE));
+                speaking = I18n.T(Tx.remain_before_total_integrity_failure, DisplayTimeText(i, TRUE));
             }
             else
-                speaking = I18n.T("[]...", i * 0.1f);
+                speaking = I18n.T(Tx.text, i * 0.1f);
             radio.talk_into(this, speaking, common_channel);
             await sleep(1 * SECONDS);
         }

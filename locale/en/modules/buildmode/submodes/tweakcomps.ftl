@@ -1,0 +1,9 @@
+right-mouse-button-on-buildmode-button-l = { $a1 } -> Right Mouse Button on buildmode button{"\u000A"}{ $a2 } -> Left Mouse Button on machinery
+choose-the-rating-of-the-components = Choose the rating of the components
+sets-the-chosen-rating-of-the-components = Sets the chosen rating of the components on the machinery
+enter-number-of-rating = Enter number of rating
+number = Number
+input-a-number = Input a number.
+this-isnt-machinery = This isn't machinery!
+this-machinery-doesnt-have-components = This machinery doesn't have components!
+choose-a-rating-first = Choose a rating first.

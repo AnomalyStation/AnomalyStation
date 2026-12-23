@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_maintenance_phys_scanner;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class datum_computer_file_program_maintenance_phys_scanner : datu
         if (!Dm.truthy(iscarbon(tapped_atom)))
             return dot;
         mob_living_carbon carbon = tapped_atom as mob_living_carbon;
-        carbon.visible_message(span_notice(I18n.T("[] analyzes []'s vitals.", user, tapped_atom)));
+        carbon.visible_message(span_notice(I18n.T(Tx.analyzes_s_vitals, user, tapped_atom)));
         last_record = healthscan(user, carbon, SCANNER_VERBOSE, tochat: FALSE) as string;
         datum_tgui active_ui = SStgui.get_open_ui(user, computer) as datum_tgui;
         if (active_ui != null)

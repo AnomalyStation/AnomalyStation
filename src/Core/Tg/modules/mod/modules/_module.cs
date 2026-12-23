@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mod_modules__module;
 
 namespace Anomaly.Core.Tg;
 
@@ -63,12 +64,12 @@ public partial class obj_item_mod_module : obj_item_mod
             foreach (object slot in Dm.each(required_slots))
             {
                 DmList slot_list = parse_slot_flags(slot) as DmList;
-                Dm.append(ref slot_strings, Dm.text("[][]", Dm.eq(length(slot_list), 1) ? "" : I18n.T("one of "), english_list(slot_list, and_text: I18n.T(" or "))));
+                Dm.append(ref slot_strings, Dm.text("[][]", Dm.eq(length(slot_list), 1) ? "" : I18n.T(Tx.one_of), english_list(slot_list, and_text: I18n.T(Tx.or))));
             }
-            Dm.append(ref dot, span_notice(I18n.T("Requires the MOD unit to have the following slots: []", english_list(slot_strings))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.requires_the_mod_unit_to_have_the, english_list(slot_strings))));
         }
         if (HAS_TRAIT(user, TRAIT_DIAGNOSTIC_HUD))
-            Dm.append(ref dot, span_notice(I18n.T("Complexity level: []", complexity)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.complexity_level, complexity)));
         return dot;
     }
 
@@ -113,24 +114,24 @@ public partial class obj_item_mod_module : obj_item_mod
     {
         if (mod.wearer == null && !Dm.truthy(Dm.bitand(allow_flags, MODULE_ALLOW_UNWORN))) //No wearer and cannot be used unworn
         {
-            balloon_alert(activator, I18n.T("not equipped!"));
+            balloon_alert(activator, I18n.T(Tx.not_equipped));
             return;
         }
         if (((!Dm.truthy(mod.active) || Dm.truthy(mod.activating)) && !Dm.truthy(Dm.bitand(allow_flags, Dm.bitor(MODULE_ALLOW_INACTIVE, MODULE_ALLOW_UNWORN)))) || Dm.eq(module_type, MODULE_PASSIVE)) // not active
         {
-            balloon_alert(activator, I18n.T("not active!"));
+            balloon_alert(activator, I18n.T(Tx.not_active));
             return;
         }
         if (!Dm.truthy(has_required_parts(mod.mod_parts, need_active: TRUE)) && !Dm.truthy(Dm.bitand(allow_flags, MODULE_ALLOW_UNWORN))) // Doesn't have parts
         {
-            balloon_alert(activator, I18n.T("required parts inactive!"));
+            balloon_alert(activator, I18n.T(Tx.required_parts_inactive));
             DmList slot_strings = Dm.list();
             foreach (object slot in Dm.each(required_slots))
             {
                 DmList slot_list = parse_slot_flags(slot) as DmList;
-                Dm.append(ref slot_strings, Dm.text("[][]", Dm.eq(length(slot_list), 1) ? "" : I18n.T("one of "), english_list(slot_list, and_text: I18n.T(" or "))));
+                Dm.append(ref slot_strings, Dm.text("[][]", Dm.eq(length(slot_list), 1) ? "" : I18n.T(Tx.one_of), english_list(slot_list, and_text: I18n.T(Tx.or))));
             }
-            to_chat(activator, span_warning(I18n.T("[] requires these slots to be deployed: []", this, english_list(slot_strings))));
+            to_chat(activator, span_warning(I18n.T(Tx.requires_these_slots_to_be_deployed, this, english_list(slot_strings))));
             playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
             return;
         }
@@ -162,18 +163,18 @@ public partial class obj_item_mod_module : obj_item_mod
     {
         if (!(cooldown_timer <= world.time)) // !COOLDOWN_FINISHED(src, cooldown_timer)
         {
-            balloon_alert(activator, I18n.T("on cooldown!"));
+            balloon_alert(activator, I18n.T(Tx.on_cooldown));
             return FALSE;
         }
         if (!Dm.truthy(mod.active) || Dm.truthy(mod.activating) || !Dm.truthy(mod.get_charge()))
         {
-            balloon_alert(activator, I18n.T("unpowered!"));
+            balloon_alert(activator, I18n.T(Tx.unpowered));
             return FALSE;
         }
         if (!Dm.truthy(Dm.bitand(allow_flags, MODULE_ALLOW_PHASEOUT)) && istype(mod.wearer.loc, typeof(obj_effect_dummy_phased_mob)))
         {
             //specifically a to_chat because the user is phased out.
-            to_chat(activator, span_warning(I18n.T("You cannot activate this right now.")));
+            to_chat(activator, span_warning(I18n.T(Tx.you_cannot_activate_this_right_now)));
             return FALSE;
         }
         if (Dm.truthy(Dm.bitand(SEND_SIGNAL(COMSIG_MODULE_TRIGGERED, Dm.list(this, mod.wearer)), MOD_ABORT_USE)))
@@ -187,13 +188,13 @@ public partial class obj_item_mod_module : obj_item_mod
             {
                 if (Dm.truthy(await mod.wearer.put_in_hands(device as obj_item)))
                 {
-                    balloon_alert(activator, I18n.T("[] extended", device));
+                    balloon_alert(activator, I18n.T(Tx.extended, device));
                     RegisterSignal(mod.wearer, COMSIG_ATOM_EXITED, nameof(on_exit));
                     RegisterSignal(mod.wearer, COMSIG_KB_MOB_DROPITEM_DOWN, nameof(dropkey));
                 }
                 else
                 {
-                    balloon_alert(activator, I18n.T("can't extend []!", device));
+                    balloon_alert(activator, I18n.T(Tx.cant_extend, device));
                     await mod.wearer.transferItemToLoc(device as obj_item, this, force: TRUE);
                     return FALSE;
                 }
@@ -202,7 +203,7 @@ public partial class obj_item_mod_module : obj_item_mod
             {
                 object used_button = mod.wearer.client?.prefs.read_preference(typeof(datum_preference_choiced_mod_select)) is var or__1 && Dm.truthy(or__1) ? or__1 : MIDDLE_CLICK;
                 update_signal(used_button);
-                balloon_alert(mod.wearer, I18n.T("[] activated, []-click to use", this, used_button)); // As of now, only wearers can "use" mods
+                balloon_alert(mod.wearer, I18n.T(Tx.activated_click_to_use, this, used_button)); // As of now, only wearers can "use" mods
             }
         }
         active = TRUE;
@@ -224,7 +225,7 @@ public partial class obj_item_mod_module : obj_item_mod
         {
             mod.selected_module = null;
             if (Dm.truthy(display_message))
-                balloon_alert(mod.wearer, device != null ? I18n.T("[] retracted", device) : I18n.T("[] deactivated", this));
+                balloon_alert(mod.wearer, device != null ? I18n.T(Tx.retracted, device) : I18n.T(Tx.deactivated, this));
             if (device != null)
             {
                 await mod.wearer.transferItemToLoc(device as obj_item, this, force: TRUE);
@@ -271,18 +272,18 @@ public partial class obj_item_mod_module : obj_item_mod
     {
         if (!(cooldown_timer <= world.time)) // !COOLDOWN_FINISHED(src, cooldown_timer)
         {
-            balloon_alert(activator, I18n.T("on cooldown!"));
+            balloon_alert(activator, I18n.T(Tx.on_cooldown));
             return FALSE;
         }
         if (!Dm.truthy(check_power(use_energy_cost)))
         {
-            balloon_alert(activator, I18n.T("not enough charge!"));
+            balloon_alert(activator, I18n.T(Tx.not_enough_charge));
             return FALSE;
         }
         if (!Dm.truthy(Dm.bitand(allow_flags, MODULE_ALLOW_PHASEOUT)) && istype(mod.wearer.loc, typeof(obj_effect_dummy_phased_mob)))
         {
             //specifically a to_chat because the user is phased out.
-            to_chat(activator, span_warning(I18n.T("You cannot activate this right now.")));
+            to_chat(activator, span_warning(I18n.T(Tx.you_cannot_activate_this_right_now)));
             return FALSE;
         }
         if (Dm.truthy(Dm.bitand(SEND_SIGNAL(COMSIG_MODULE_TRIGGERED, Dm.list(this, mod.wearer)), MOD_ABORT_USE)))

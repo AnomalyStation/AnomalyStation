@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_tanks_jetpack;
 
 namespace Anomaly.Core.Tg;
 
@@ -108,7 +109,7 @@ public partial class obj_item_tank_jetpack : obj_item_tank
             if (Dm.truthy(on))
             {
                 await configure_jetpack(Dm.truthy(stabilize) ? FALSE : TRUE, user);
-                to_chat(user, span_notice(I18n.T("You turn the jetpack stabilization [].", Dm.truthy(stabilize) ? I18n.T("on") : I18n.T("off"))));
+                to_chat(user, span_notice(I18n.T(Tx.you_turn_the_jetpack_stabilization, Dm.truthy(stabilize) ? I18n.T(Tx.on) : I18n.T(Tx.off))));
             }
         }
         else
@@ -128,18 +129,18 @@ public partial class obj_item_tank_jetpack : obj_item_tank
         {
             if (Dm.truthy(await turn_on(user)))
             {
-                to_chat(user, span_notice(I18n.T("You turn the jetpack on.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_turn_the_jetpack_on)));
             }
             else
             {
-                to_chat(user, span_notice(I18n.T("You fail to turn the jetpack on.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_fail_to_turn_the_jetpack_on)));
                 return;
             }
         }
         else
         {
             turn_off(user);
-            to_chat(user, span_notice(I18n.T("You turn the jetpack off.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_turn_the_jetpack_off)));
         }
 
         await update_item_action_buttons();
@@ -220,8 +221,8 @@ public partial class obj_item_tank_jetpack : obj_item_tank
         if (!ishuman(user))
             return null;
         mob_living_carbon_human suffocater = (mob_living_carbon_human)user;
-        await suffocater.say(I18n.T("WHAT THE FUCK IS CARBON DIOXIDE?"));
-        suffocater.visible_message(span_suicide(I18n.T("[] is suffocating []self with []! It looks like [] didn't read what that jetpack says!", user, user.p_them(), this, user.p_they())));
+        await suffocater.say(I18n.T(Tx.what_the_fuck_is_carbon_dioxide));
+        suffocater.visible_message(span_suicide(I18n.T(Tx.is_suffocating_self_with_it_looks_like, user, user.p_them(), this, user.p_they())));
         return OXYLOSS;
     }
 
@@ -279,7 +280,7 @@ public partial class obj_item_tank_jetpack_improvised : obj_item_tank_jetpack
         mob user = loc as mob;
         if (rand(0, 250) == 0)
         {
-            to_chat(user, span_notice(I18n.T("You feel your jetpack's engines cut out.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_feel_your_jetpacks_engines_cut_out)));
             turn_off(user);
             return null;
         }

@@ -1,0 +1,13 @@
+danger-hyperstructure-oscillation-freque = DANGER: HYPERSTRUCTURE OSCILLATION FREQUENCY OUT OF BOUNDS.
+space-seems-to-be-shifting-around-you = Space seems to be shifting around you...
+you-hear-a-high-pitched-ringing-sound = You hear a high-pitched ringing sound.
+you-feel-tingling-going-down-your-back = You feel tingling going down your back.
+something-feels-very-off = Something feels very off.
+a-drowning-sense-of-dread-washes-over = A drowning sense of dread washes over you.
+a-type-c-resonance-shift-event-has = A Type-C resonance shift event has occurred in your sector. Scans indicate local oscillation flux affecting spatial and gravitational substructure. Multiple resonance hotspots have formed. Please standby.
+nanotrasen-star-observation-association = Nanotrasen Star Observation Association
+the-crystal-is-vibrating-at-immense-spee = The crystal is vibrating at immense speeds, warping space around it!
+crystal-delamination-imminent-the-superm = CRYSTAL DELAMINATION IMMINENT. The supermatter has reached critical integrity failure. Harmonic frequency limits exceeded. Causality destabilization field could not be engaged.
+crystalline-hyperstructure-returning-to = Crystalline hyperstructure returning to safe operating parameters. Harmonic frequency restored within emergency bounds. Anti-resonance filter initiated.
+remain-before-resonance-induced-stabiliz = remain before resonance-induced stabilization.
+attention-long-range-anomaly-scans-indic = Attention: Long range anomaly scans indicate abnormal quantities of harmonic flux originating from a subject within { $a1 }, a resonance collapse may occur.

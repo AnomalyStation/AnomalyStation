@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_table_smash;
 
 namespace Anomaly.Core.Tg;
 
@@ -68,8 +69,8 @@ public partial class datum_element_table_smash : datum_element
 
             if (user.pulling.loc == source_obj.loc)
             {
-                user.visible_message(span_notice(I18n.T("[] places [] onto [].", user, user.pulling, source_obj)),
-                    span_notice(I18n.T("You place [] onto [].", user.pulling, source_obj)));
+                user.visible_message(span_notice(I18n.T(Tx.places_onto, user, user.pulling, source_obj)),
+                    span_notice(I18n.T(Tx.you_place_onto, user.pulling, source_obj)));
                 Waiting.NoSleep(user.stop_pulling());
             }
 
@@ -85,7 +86,7 @@ public partial class datum_element_table_smash : datum_element
                 return null;
             }
 
-            to_chat(user, span_warning(I18n.T("[] is buckled to []!", pushed_mob, pushed_mob.buckled)));
+            to_chat(user, span_warning(I18n.T(Tx.is_buckled_to, pushed_mob, pushed_mob.buckled)));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
 
@@ -103,7 +104,7 @@ public partial class datum_element_table_smash : datum_element
             float grab = Dm.num(user.grab_state);
             if (grab == GRAB_PASSIVE)
             {
-                to_chat(user, span_warning(I18n.T("You need a better grip to do that!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_a_better_grip_to_do)));
                 return;
             }
             else if (grab == GRAB_AGGRESSIVE)
@@ -118,8 +119,8 @@ public partial class datum_element_table_smash : datum_element
         }
         else
         {
-            pushed_mob.visible_message(span_notice(I18n.T("[] begins to place [] onto []...", user, pushed_mob, table)),
-                span_userdanger(I18n.T("[] begins to place [] onto []...", user, pushed_mob, table)));
+            pushed_mob.visible_message(span_notice(I18n.T(Tx.begins_to_place_onto, user, pushed_mob, table)),
+                span_userdanger(I18n.T(Tx.begins_to_place_onto, user, pushed_mob, table)));
             if (Dm.truthy(await do_after(user, 3.5f * SECONDS, target: pushed_mob)))
                 await tableplace(user, pushed_mob, table);
             else
@@ -162,19 +163,19 @@ public partial class datum_element_table_smash : datum_element
         if (HAS_TRAIT(user, TRAIT_QUICKER_CARRY))
         {
             tableplace_delay = 2 * SECONDS;
-            skills_space = I18n.T(" expertly");
+            skills_space = I18n.T(Tx.expertly);
         }
         else if (HAS_TRAIT(user, TRAIT_QUICK_CARRY))
         {
             tableplace_delay = 2.75f * SECONDS;
-            skills_space = I18n.T(" quickly");
+            skills_space = I18n.T(Tx.quickly);
         }
 
         if (user.get_organ_slot(ORGAN_SLOT_SPINE) is obj_item_organ_cyberimp_chest_spine potential_spine)
             tableplace_delay *= Dm.num(potential_spine.athletics_boost_multiplier);
 
-        carried_mob.visible_message(span_notice(I18n.T("[] begins to[] place [] onto []...", user, skills_space, carried_mob, table)),
-            span_userdanger(I18n.T("[] begins to[] place [] onto []...", user, skills_space, carried_mob, table)));
+        carried_mob.visible_message(span_notice(I18n.T(Tx.begins_to_place_onto_2, user, skills_space, carried_mob, table)),
+            span_userdanger(I18n.T(Tx.begins_to_place_onto_2, user, skills_space, carried_mob, table)));
         if (!Dm.truthy(await do_after(user, tableplace_delay, target: carried_mob)))
             return ITEM_INTERACT_BLOCKING;
         await user.unbuckle_mob(carried_mob);
@@ -188,8 +189,8 @@ public partial class datum_element_table_smash : datum_element
     {
         await pushed_mob.forceMove(table.loc);
         await pushed_mob.set_resting(TRUE, TRUE);
-        pushed_mob.visible_message(span_notice(I18n.T("[] places [] onto [].", user, pushed_mob, table)),
-            span_notice(I18n.T("[] places [] onto [].", user, pushed_mob, table)));
+        pushed_mob.visible_message(span_notice(I18n.T(Tx.places_onto, user, pushed_mob, table)),
+            span_notice(I18n.T(Tx.places_onto, user, pushed_mob, table)));
         log_combat(user, pushed_mob, "placed", null, Dm.text("onto []", table));
     }
 
@@ -199,7 +200,7 @@ public partial class datum_element_table_smash : datum_element
     {
         if (HAS_TRAIT(user, TRAIT_PACIFISM))
         {
-            to_chat(user, span_danger(I18n.T("Throwing [] onto the table might hurt them!", pushed_mob)));
+            to_chat(user, span_danger(I18n.T(Tx.throwing_onto_the_table_might_hurt_them, pushed_mob)));
             return;
         }
 
@@ -217,8 +218,8 @@ public partial class datum_element_table_smash : datum_element
             return;
 
         playsound(pushed_mob, Dm.resource("sound/effects/tableslam.ogg"), 90, TRUE);
-        pushed_mob.visible_message(span_danger(I18n.T("[] slams [] onto \\the []!", user, pushed_mob, table)),
-            span_userdanger(I18n.T("[] slams you onto \\the []!", user, table)));
+        pushed_mob.visible_message(span_danger(I18n.T(Tx.slams_onto, user, pushed_mob, table)),
+            span_userdanger(I18n.T(Tx.slams_you_onto, user, table)));
         log_combat(user, pushed_mob, "tabled", null, Dm.text("onto []", table));
         await pushed_mob.add_mood_event("table", typeof(datum_mood_event_table));
         if (Dm.truthy(user._listen_lookup?[COMSIG_LIVING_TABLE_SLAMMING]))
@@ -237,8 +238,8 @@ public partial class datum_element_table_smash : datum_element
     {
         var banged_limb = (pushed_mob.get_bodypart(user.zone_selected) ?? pushed_mob.get_bodypart(BODY_ZONE_HEAD)) as obj_item_bodypart;
         playsound(pushed_mob, Dm.resource("sound/effects/bang.ogg"), 90, TRUE);
-        pushed_mob.visible_message(span_danger(I18n.T("[] smashes []'s [] against \\the []!", user, pushed_mob, banged_limb.plaintext_zone, table)),
-            span_userdanger(I18n.T("[] smashes your [] against \\the []", user, banged_limb.plaintext_zone, table)));
+        pushed_mob.visible_message(span_danger(I18n.T(Tx.smashes_s_against, user, pushed_mob, banged_limb.plaintext_zone, table)),
+            span_userdanger(I18n.T(Tx.smashes_your_against, user, banged_limb.plaintext_zone, table)));
         log_combat(user, pushed_mob, "head slammed", null, Dm.text("against []", table));
         await pushed_mob.add_mood_event("table", typeof(datum_mood_event_table_limbsmash), banged_limb);
         await table.take_damage(50);
@@ -264,9 +265,9 @@ public partial class obj_structure : obj
         if (Dm.truthy(Dm.bitand(shove_flags, SHOVE_KNOCKDOWN_BLOCKED)) || !Dm.truthy(Dm.bitand(shove_flags, SHOVE_BLOCKED)))
             return null;
         Waiting.NoSleep(target.Knockdown(SHOVE_KNOCKDOWN_TABLE, daze_amount: 3 * SECONDS));
-        target.visible_message(span_danger(I18n.T("[] shoves [] onto \\the []!", shover.name, target.name, this)),
-            span_userdanger(I18n.T("You're shoved onto \\the [] by []!", this, shover.name)), span_hear(I18n.T("You hear aggressive shuffling followed by a loud thud!")), COMBAT_MESSAGE_RANGE, shover);
-        to_chat(shover, span_danger(I18n.T("You shove [] onto \\the []!", target.name, this)));
+        target.visible_message(span_danger(I18n.T(Tx.shoves_onto, shover.name, target.name, this)),
+            span_userdanger(I18n.T(Tx.youre_shoved_onto_by, this, shover.name)), span_hear(I18n.T(Tx.you_hear_aggressive_shuffling_followed_b)), COMBAT_MESSAGE_RANGE, shover);
+        to_chat(shover, span_danger(I18n.T(Tx.you_shove_onto, target.name, this)));
         Waiting.Detach(target.throw_at(this, 1, 1, null, FALSE)); //1 speed throws with no spin are basically just forcemoves with a hard collision check
         log_combat(shover, target, "shoved", Dm.text("onto [] (table)[]", this, weapon != null ? Dm.text(" with []", weapon) : ""));
         Waiting.Detach(after_smash(target));

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_amputation;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,10 +47,10 @@ public partial class datum_surgery_operation_limb_amputate : datum_surgery_opera
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to sever []'s []...", limb.owner, limb.plaintext_zone)),
-            span_notice(I18n.T("[] begins to sever []'s [].", surgeon, limb.owner, limb.plaintext_zone)),
-            span_notice(I18n.T("[] begins to sever []'s [] with [].", surgeon, limb.owner, limb.plaintext_zone, tool)));
-        await display_pain(limb.owner, I18n.T("You feel a gruesome pain in your []'s joint!", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_begin_to_sever_s, limb.owner, limb.plaintext_zone)),
+            span_notice(I18n.T(Tx.begins_to_sever_s, surgeon, limb.owner, limb.plaintext_zone)),
+            span_notice(I18n.T(Tx.begins_to_sever_s_with, surgeon, limb.owner, limb.plaintext_zone, tool)));
+        await display_pain(limb.owner, I18n.T(Tx.you_feel_a_gruesome_pain_in_your, limb.plaintext_zone));
     }
 
     // tg: code/modules/surgery/operations/operation_amputation.dm:52
@@ -59,10 +60,10 @@ public partial class datum_surgery_operation_limb_amputate : datum_surgery_opera
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You successfully amputate []'s []!", limb.owner, limb.plaintext_zone)),
-            span_notice(I18n.T("[] successfully amputates []'s []!", surgeon, limb.owner, limb.plaintext_zone)),
-            span_notice(I18n.T("[] finishes severing []'s [].", surgeon, limb.owner, limb.plaintext_zone)));
-        await display_pain(limb.owner, I18n.T("You can no longer feel your []!", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_successfully_amputate_s, limb.owner, limb.plaintext_zone)),
+            span_notice(I18n.T(Tx.successfully_amputates_s, surgeon, limb.owner, limb.plaintext_zone)),
+            span_notice(I18n.T(Tx.finishes_severing_s, surgeon, limb.owner, limb.plaintext_zone)));
+        await display_pain(limb.owner, I18n.T(Tx.you_can_no_longer_feel_your, limb.plaintext_zone));
         if (HAS_MIND_TRAIT(surgeon, TRAIT_MORBID))
             await surgeon.add_mood_event("morbid_dissection_success", typeof(datum_mood_event_morbid_dissection_success));
         await limb.drop_limb();
@@ -85,8 +86,8 @@ public partial class datum_surgery_operation_limb_amputate_mechanic : datum_surg
     public override object any_required_strings()
     {
         return Dm.add(base.any_required_strings(), Dm.list(
-            I18n.T("if operating on the head, the bone MUST be sawed"),
-            I18n.T("otherwise, the state of the bone doesn't matter")));
+            I18n.T(Tx.if_operating_on_the_head_the_bone),
+            I18n.T(Tx.otherwise_the_state_of_the_bone_doesnt)));
     }
 
     // tg: code/modules/surgery/operations/operation_amputation.dm:93
@@ -103,7 +104,7 @@ public partial class datum_surgery_operation_limb_amputate_pegleg : datum_surger
     public override object all_required_strings()
     {
         object dot = base.all_required_strings();
-        Dm.append(ref dot, I18n.T("the limb must be wooden"));
+        Dm.append(ref dot, I18n.T(Tx.the_limb_must_be_wooden));
         return dot;
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_kirby_plants_kirbyplants;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,7 +51,7 @@ public partial class obj_item_kirbyplants : obj_item
             object rustle = Dm.truthy(atom_storage.remove_rustle_sound) ? atom_storage.remove_rustle_sound : atom_storage.rustle_sound;
             if (Dm.truthy(atom_storage.do_rustle) && Dm.truthy(rustle))
                 playsound(this, rustle, 50, TRUE, -5);
-            to_chat(user, span_notice(I18n.T("You draw [] from [].", hidden, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_draw_from, hidden, this)));
             return TRUE;
         }
         return await base.attack_hand(user, modifiers, __extra);
@@ -62,7 +63,7 @@ public partial class obj_item_kirbyplants : obj_item
         object dot = base.update_name(updates);
         if (Dm.truthy(custom_plant_name))
             return dot;
-        name = I18n.T("[][]", Dm.truthy(dead) ? I18n.T("dead ") : null, Dm.initial(this, (atom p) => p.name));
+        name = I18n.T(Tx.text, Dm.truthy(dead) ? I18n.T(Tx.dead) : null, Dm.initial(this, (atom p) => p.name));
         return dot;
     }
 
@@ -70,7 +71,7 @@ public partial class obj_item_kirbyplants : obj_item
     public override object update_desc(float? updates = null)
     {
         object dot = base.update_desc(updates);
-        desc = Dm.truthy(dead) ? I18n.T("The unidentifiable plant remnants make you feel like planting something new in the pot.") : Dm.initial(this, (atom p) => p.desc);
+        desc = Dm.truthy(dead) ? I18n.T(Tx.the_unidentifiable_plant_remnants_make_y) : Dm.initial(this, (atom p) => p.desc);
         return dot;
     }
 
@@ -96,10 +97,10 @@ public partial class obj_item_kirbyplants : obj_item
     {
         if (!Dm.truthy(dead) && Dm.truthy(trimmable) && HAS_TRAIT(user, TRAIT_BONSAI) && isturf(loc) && Dm.truthy(tool.get_sharpness()))
         {
-            to_chat(user, span_notice(I18n.T("You start trimming [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_start_trimming, this)));
             if (!Dm.truthy(await do_after(user, 3 * SECONDS, target: this)))
                 return ITEM_INTERACT_BLOCKING;
-            to_chat(user, span_notice(I18n.T("You finish trimming [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_finish_trimming, this)));
             change_visual();
             // DEVIATION(DV1087): finishing a trim must leave the tool in hand.
             return ITEM_INTERACT_SUCCESS;
@@ -107,7 +108,7 @@ public partial class obj_item_kirbyplants : obj_item
 
         if (Dm.truthy(dead) && tool is obj_item_seeds)
         {
-            to_chat(user, span_notice(I18n.T("You start planting a new seed into the pot.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_start_planting_a_new_seed_into)));
             if (!Dm.truthy(await do_after(user, 3 * SECONDS, target: this)))
                 return ITEM_INTERACT_BLOCKING;
             qdel(tool);
@@ -182,7 +183,7 @@ public partial class obj_item_kirbyplants_random_dead : obj_item_kirbyplants_ran
     public override object update_desc(float? updates = null)
     {
         object dot = base.update_desc(updates);
-        desc = I18n.T("A gift from the botanical staff, presented after the RD's reassignment. There's a tag on it that says \"Y'all come back now, y'hear?\"[]", Dm.truthy(dead) ? I18n.T("\nIt doesn't look very healthy...") : null);
+        desc = I18n.T(Tx.a_gift_from_the_botanical_staff_presente, Dm.truthy(dead) ? I18n.T(Tx.it_doesnt_look_very_healthy) : null);
         return dot;
     }
 }

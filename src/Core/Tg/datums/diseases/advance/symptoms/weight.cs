@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_weight;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,11 +47,11 @@ public partial class datum_symptom_weight_loss : datum_symptom
         if (A.stage == 1 || A.stage == 2 || A.stage == 3 || A.stage == 4)
         {
             if (prob(base_message_chance))
-                to_chat(M, span_warning(I18n.T(Dm.str(pick(Dm.list("You feel hungry.", "You crave for food."))))));
+                to_chat(M, span_warning(Dm.str(pick(Dm.list(I18n.T(Tx.you_feel_hungry), I18n.T(Tx.you_crave_for_food))))));
         }
         else
         {
-            to_chat(M, span_warning(Dm.text("<i>[]</i>", I18n.T(Dm.str(pick(Dm.list("So hungry...", "You'd kill someone for a bite of food...", "Hunger cramps seize you...")))))));
+            to_chat(M, span_warning(Dm.text("<i>[]</i>", Dm.str(pick(Dm.list(I18n.T(Tx.so_hungry), I18n.T(Tx.youd_kill_someone_for_a_bite_of), I18n.T(Tx.hunger_cramps_seize_you)))))));
             M.overeatduration = max(M.overeatduration - 200 * SECONDS, 0);
             await M.adjust_nutrition(-100);
         }

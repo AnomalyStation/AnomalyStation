@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_experisci_experiment_types_random_scanning;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,7 +47,7 @@ public partial class datum_experiment_scanning_random_mecha_damage_scan : datum_
         await base.New(__extra);
         damage_percent = rand(15, 95);
         //updating the description with the damage_percent var set
-        description = I18n.T("Your exosuit fabricators allow for rapid production on a small scale, but the structural integrity of created parts is inferior to those made with more traditional means. Damage a few exosuits to around []% integrity and scan them to help us determine how the armor fails under stress.", damage_percent);
+        description = I18n.T(Tx.your_exosuit_fabricators_allow_for_rapid, damage_percent);
     }
 
     // tg: code/modules/experisci/experiment/types/random_scanning.dm:29
@@ -68,12 +69,12 @@ public partial class datum_experiment_scanning_random_mecha_equipped_scan : datu
             return FALSE; //Not a mech
         if (!HAS_TRAIT(stompy, TRAIT_MECHA_CREATED_NORMALLY))
         {
-            await experiment_handler.announce_message(I18n.T("Scanned mech was not made by crew. There is nothing to learn here."));
+            await experiment_handler.announce_message(I18n.T(Tx.scanned_mech_was_not_made_by_crew));
             return FALSE; //Not hand-crafted
         }
         if (!(Dm.truthy(stompy.equip_by_category[MECHA_L_ARM]) && Dm.truthy(stompy.equip_by_category[MECHA_R_ARM])))
         {
-            await experiment_handler.announce_message(I18n.T("Scanned mech is missing equipment on their arms to proceed this experiment."));
+            await experiment_handler.announce_message(I18n.T(Tx.scanned_mech_is_missing_equipment_on_the));
             return FALSE; //Both arms need be filled
         }
         return await base.final_contributing_index_checks(experiment_handler, target, typepath);

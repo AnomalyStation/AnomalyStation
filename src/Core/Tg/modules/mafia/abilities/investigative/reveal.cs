@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mafia_abilities_investigative_reveal;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,7 +28,7 @@ public partial class datum_mafia_ability_reveal_role : datum_mafia_ability
         if (!Dm.truthy(dot))
             return FALSE;
 
-        host_role.send_message_to_player(span_warning(I18n.T("You have revealed the true nature of the []!", target_role)));
+        host_role.send_message_to_player(span_warning(I18n.T(Tx.you_have_revealed_the_true_nature_of, target_role)));
         await target_role.reveal_role(game, verbose: TRUE);
         return TRUE;
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_food_donuts;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,7 +43,7 @@ public partial class obj_item_food_donut : obj_item_food
         if (Dm.truthy(is_decorated) || !Dm.truthy(decorated_icon))
             return null;
         is_decorated = TRUE;
-        name = I18n.T("[] []", decorated_adjective, name);
+        name = I18n.T(Tx.text, decorated_adjective, name);
         icon_state = decorated_icon; //delish~!
         inhand_icon_state = "donut2";
         await ((datum_reagents)reagents).add_reagent(typeof(datum_reagent_consumable_sprinkles), 1);

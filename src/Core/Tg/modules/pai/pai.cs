@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_pai_pai;
 
 namespace Anomaly.Core.Tg;
 
@@ -79,7 +80,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
         float flags = Dm.num(action_bitflags);
         if (!Dm.truthy(Dm.bitand(flags, ALLOW_PAI)))
         {
-            to_chat(this, span_warning(I18n.T("Your holochasis does not allow you to do this!")));
+            to_chat(this, span_warning(I18n.T(Tx.your_holochasis_does_not_allow_you_to)));
             return FALSE;
         }
         flags = Dm.bitor(flags, ALLOW_RESTING); // Resting is just an aesthetic feature for them
@@ -112,10 +113,10 @@ public partial class mob_living_silicon_pai : mob_living_silicon
 
     // tg: code/modules/pai/pai.dm:158
     public override object get_visible_suicide_message()
-        => I18n.T("[] flashes a message across its screen, \"Wiping core files. Please acquire a new personality to continue using pAI device functions.\"", this);
+        => I18n.T(Tx.flashes_a_message_across_its_screen_wipi, this);
 
     // tg: code/modules/pai/pai.dm:161
-    public override object get_blind_suicide_message() => I18n.T("[] bleeps electronically.", this);
+    public override object get_blind_suicide_message() => I18n.T(Tx.bleeps_electronically, this);
 
     // tg: code/modules/pai/pai.dm:164
     public override async DmTask<object> emag_act(mob user = null, obj_item_card_emag emag_card = null, params object[] __extra)
@@ -128,7 +129,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         var dot = await base.examine(user, __extra) as DmList;
-        dot.Add(I18n.T("Its master ID string seems to be [].", !Dm.truthy(master_name) || Dm.truthy(emagged) ? "empty" : master_name));
+        dot.Add(I18n.T(Tx.its_master_id_string_seems_to_be, !Dm.truthy(master_name) || Dm.truthy(emagged) ? "empty" : master_name));
         return dot;
     }
 
@@ -263,7 +264,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
     // tg: code/modules/pai/pai.dm:261
     public override object update_desc(float? updates = null)
     {
-        desc = I18n.T("A hard-light holographic avatar representing a pAI. This one appears in the form of a [].", chassis);
+        desc = I18n.T(Tx.a_hard_light_holographic_avatar_represen, chassis);
         return base.update_desc(updates);
     }
 
@@ -347,7 +348,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
         laws.clear_inherent_laws();
         laws.add_inherent_law("Do not interfere with the operations of the Syndicate.");
         log_law_change(attacker, Dm.text("emagged pai []", key_name(this)));
-        to_chat(this, span_danger(I18n.T("ALERT: Foreign software detected.")));
+        to_chat(this, span_danger(I18n.T(Tx.alert_foreign_software_detected)));
         return TRUE;
     }
 
@@ -404,7 +405,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
         master_ref = WEAKREF(master) as datum_weakref;
         master_name = master.real_name;
         master_dna = master.dna.unique_enzymes;
-        to_chat(this, span_bolddanger(I18n.T("You have been bound to a new master: []!", user.real_name)));
+        to_chat(this, span_bolddanger(I18n.T(Tx.you_have_been_bound_to_a_new, user.real_name)));
         holochassis_ready = TRUE;
         return TRUE;
     }
@@ -484,10 +485,10 @@ public partial class mob_living_silicon_pai : mob_living_silicon
     {
         if (!Dm.eq(await tgui_alert(user, "Are you certain you wish to delete the current personality? This action cannot be undone.", "Personality Wipe", Dm.list("Yes", "No")), "Yes"))
             return FALSE;
-        to_chat(this, span_warning(I18n.T("You feel yourself slipping away from reality.")));
-        to_chat(this, span_danger(I18n.T("Byte by byte you lose your sense of self.")));
-        to_chat(this, span_userdanger(I18n.T("Your mental faculties leave you.")));
-        to_chat(this, span_rose(I18n.T("oblivion... ")));
+        to_chat(this, span_warning(I18n.T(Tx.you_feel_yourself_slipping_away_from_rea)));
+        to_chat(this, span_danger(I18n.T(Tx.byte_by_byte_you_lose_your_sense)));
+        to_chat(this, span_userdanger(I18n.T(Tx.your_mental_faculties_leave_you)));
+        to_chat(this, span_rose(I18n.T(Tx.oblivion)));
         balloon_alert(user, "personality wiped");
         playsound(this, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 30, TRUE);
         qdel(this);
@@ -499,7 +500,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
     public virtual object on_cult_sacrificed(datum source = null, DmList invokers = null)
     {
         foreach (mob_living cultist in Dm.each_cast<mob_living>(invokers))
-            to_chat(cultist, span_cult_italic(I18n.T("You don't think this is what Nar'Sie had in mind when She asked for blood sacrifices...")));
+            to_chat(cultist, span_cult_italic(I18n.T(Tx.you_dont_think_this_is_what_narsie)));
         return Dm.bitor(STOP_SACRIFICE, SILENCE_SACRIFICE_MESSAGE);
     }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_computer_file;
 
 namespace Anomaly.Core.Tg;
 
@@ -135,9 +136,9 @@ public partial class datum_computer_file_program : datum_computer_file
     {
         kill_program();
         if (Dm.truthy(background))
-            computer.visible_message(span_danger(I18n.T("\\The []'s screen displays a \"Process [].[] (PID []) terminated - Network Error\" error", computer, filename, filetype, Dm.rand(100, 999))));
+            computer.visible_message(span_danger(I18n.T(Tx.s_screen_displays_a_process_pid_terminat, computer, filename, filetype, Dm.rand(100, 999))));
         else
-            computer.visible_message(span_danger(I18n.T("\\The []'s screen briefly freezes and then shows \"NETWORK ERROR - NTNet connection lost. Please retry. If problem persists contact your system administrator.\" error.", computer)));
+            computer.visible_message(span_danger(I18n.T(Tx.s_screen_briefly_freezes_and_then_shows, computer)));
     }
 }
 

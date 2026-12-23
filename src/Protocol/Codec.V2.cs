@@ -170,6 +170,8 @@ public static partial class Codec
             throw Bad("a radial menu or element on an action that is not a radial pick");
         if (message.Kind != ActionKind.ObjectRange && message.ObjectChunks != 0)
             throw Bad("an object range on another action");
+        if (message.Kind != ActionKind.Language && message.Localized)
+            throw Bad("a language choice on another action");
         if (message.Kind != ActionKind.UiAct && message.Kind != ActionKind.UiClose && (message.UiWindow != 0 || message.UiAction != null || message.UiParams != null))
             throw Bad("a UI window, action or params on an action that is not a UI act or close");
         if (message.Kind != ActionKind.HotbarPress && message.HotbarCell != 0)
@@ -331,6 +333,10 @@ public static partial class Codec
                     throw Bad("an object range out of range");
                 w.WriteByte((byte)message.ObjectChunks);
                 break;
+            case ActionKind.Language:
+                // version 125: one byte, 1 for a language other than English
+                w.WriteByte(message.Localized ? (byte)1 : (byte)0);
+                break;
             case ActionKind.KeyCombo:
                 // version 109: the key with its modifiers in tg's form
                 if (!KeybindingNames.IsValidKeyCombo(message.Text))
@@ -382,6 +388,7 @@ public static partial class Codec
             long radialMenu = 0;
             int radialElement = 0;
             int objectChunks = 0;
+            bool localized = false;
             var overKind = TargetKind.None;
             long overTarget = 0;
             int overX = 0, overY = 0, overZ = 0;
@@ -553,6 +560,12 @@ public static partial class Codec
                     if (!ObjectRange.IsValid(objectChunks))
                         throw Bad("an object range out of range");
                     break;
+                case ActionKind.Language:
+                    byte language = r.ReadByte(); // version 125
+                    if (language > 1)
+                        throw Bad("a language choice that is not 0 or 1");
+                    localized = language == 1;
+                    break;
                 case ActionKind.KeyCombo:
                     text = r.ReadString(Limits.MaxKeyComboBytes); // version 109
                     if (!KeybindingNames.IsValidKeyCombo(text))
@@ -577,6 +590,7 @@ public static partial class Codec
                 RadialMenu = radialMenu,
                 RadialElement = radialElement,
                 ObjectChunks = objectChunks,
+                Localized = localized,
                 OverKind = overKind,
                 OverTarget = overTarget,
                 OverX = overX,

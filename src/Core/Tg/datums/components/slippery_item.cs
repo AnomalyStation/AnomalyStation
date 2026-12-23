@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_slippery_item;
 
 namespace Anomaly.Core.Tg;
 
@@ -169,12 +170,12 @@ public partial class datum_component_slippery_item : datum_component
                 if (Dm.eq(empty_hand, user.active_hand_index))
                     continue;
                 if (Dm.truthy(await user.putItemFromInventoryInHandIfPossible(source, empty_hand)))
-                    to_chat(user, span_notice(I18n.T("[] slips out of your hands - but you manage to catch it, just in time.", source)));
+                    to_chat(user, span_notice(I18n.T(Tx.slips_out_of_your_hands_but_you, source)));
                 return TRUE;
             }
         }
 
-        to_chat(user, span_warning(I18n.T("[] slips out of your hands!", source)));
+        to_chat(user, span_warning(I18n.T(Tx.slips_out_of_your_hands, source)));
         return TRUE;
     }
 }

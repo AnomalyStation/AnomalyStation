@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_jungle_venus_human_trap;
 
 namespace Anomaly.Core.Tg;
 
@@ -107,7 +108,7 @@ public partial class obj_structure_alien_resin_flower_bud : obj_structure_alien_
     // tg: code/modules/mob/living/basic/jungle/venus_human_trap.dm:81
     public virtual void bear_fruit()
     {
-        visible_message(span_danger(I18n.T("The plant has borne fruit!")));
+        visible_message(span_danger(I18n.T(Tx.the_plant_has_borne_fruit)));
         if (spawner != null)
             spawner.bear_fruit();
     }
@@ -154,7 +155,7 @@ public partial class obj_effect_ebeam_vine : obj_effect_ebeam
             if (!Dm.truthy(isvineimmune(L)))
             {
                 Waiting.NoSleep(L.adjust_brute_loss(5));
-                to_chat(L, span_alert(I18n.T("You cut yourself on the thorny vines.")));
+                to_chat(L, span_alert(I18n.T(Tx.you_cut_yourself_on_the_thorny_vines)));
             }
         }
     }
@@ -217,7 +218,7 @@ public partial class mob_living_basic_venus_human_trap : mob_living_basic
         if (!Dm.truthy(vines_in_range) && !Dm.truthy(alert_shown))
         {
             alert_shown = TRUE;
-            balloon_alert(this, I18n.T("do not leave vines!"));
+            balloon_alert(this, I18n.T(Tx.do_not_leave_vines));
         }
         else if (Dm.truthy(vines_in_range))
             alert_shown = FALSE;
@@ -245,12 +246,12 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_vine_t
         atom_movable target_movable = target_atom as atom_movable;
         if (Dm.truthy(target_movable.anchored))
         {
-            owner.balloon_alert(owner, I18n.T("can't pull!"));
+            owner.balloon_alert(owner, I18n.T(Tx.cant_pull));
             return null;
         }
         if (get_dist(owner, target_atom) > vine_grab_distance)
         {
-            owner.balloon_alert(owner, I18n.T("too far!"));
+            owner.balloon_alert(owner, I18n.T(Tx.too_far));
             return null;
         }
         DmList target_turfs = Dm.sub(get_line(owner, target_atom), Dm.list(get_turf(owner), get_turf(target_atom))) as DmList;
@@ -258,7 +259,7 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_vine_t
         {
             if (Dm.truthy(await blockage.is_blocked_turf(exclude_mobs: TRUE)))
             {
-                owner.balloon_alert(owner, I18n.T("path blocked!"));
+                owner.balloon_alert(owner, I18n.T(Tx.path_blocked));
                 return null;
             }
         }

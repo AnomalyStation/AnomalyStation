@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_shell_implant;
 
 namespace Anomaly.Core.Tg;
 
@@ -54,7 +55,7 @@ public partial class obj_item_implant_circuit : obj_item_implant
         object force = arguments[4];
         if (!Dm.truthy(force))
         {
-            source.balloon_alert(user, I18n.T("duplicate implant present!"));
+            source.balloon_alert(user, I18n.T(Tx.duplicate_implant_present));
             return COMPONENT_STOP_IMPLANTING;
         }
         return null;
@@ -187,7 +188,7 @@ public partial class obj_item_circuit_component_implant_core : obj_item_circuit_
         if (implant.imp_in.stat == DEAD)
             return null;
 
-        to_chat(implant.imp_in, I18n.T("<i>You hear a strange, robotic voice in your head...</i> \"[]\"", span_robot(Dm.text("[]", html_encode(sent_message)))));
+        to_chat(implant.imp_in, I18n.T(Tx.you_hear_a_strange_robotic_voice_in, span_robot(Dm.text("[]", html_encode(sent_message)))));
         return null;
     }
 
@@ -212,7 +213,7 @@ public partial class obj_item_circuit_component_implant_core : obj_item_circuit_
             return;
 
         Waiting.NoSleep(parent.cell.give(Dm.num(shock_damage) * 2));
-        to_chat(source, span_notice(I18n.T("You absorb some of the shock into your []!", parent.name)));
+        to_chat(source, span_notice(I18n.T(Tx.you_absorb_some_of_the_shock_into, parent.name)));
     }
 
     // tg: code/modules/wiremod/shell/implant.dm:171
@@ -222,7 +223,7 @@ public partial class obj_item_circuit_component_implant_core : obj_item_circuit_
         if (isobserver(mob))
         {
             atom source_atom = source as atom;
-            Dm.append(examine_text, span_notice(I18n.T("[] [] <a href='byond://?src=[];open_implant=1'>\\a [] implanted in []</a>.", source_atom.p_They(), source_atom.p_have(), REF(this), parent, source_atom.p_them())));
+            Dm.append(examine_text, span_notice(I18n.T(Tx.implanted_in, source_atom.p_They(), source_atom.p_have(), REF(this), parent, source_atom.p_them())));
         }
     }
 
@@ -285,11 +286,11 @@ public partial class datum_action_innate_implant_charge_action : datum_action_in
         obj_item_stock_parts_power_store cell = circuit_component.parent.cell;
 
         if (cell == null)
-            to_chat(owner, span_boldwarning(I18n.T("[] has no power cell.", circuit_component.parent)));
+            to_chat(owner, span_boldwarning(I18n.T(Tx.has_no_power_cell, circuit_component.parent)));
         else
         {
-            to_chat(owner, span_info(I18n.T("[]'s [] has <b>[]%</b> charge left.", circuit_component.parent, cell.name, cell.percent())));
-            to_chat(owner, span_info(I18n.T("You can recharge it by using a cyborg recharging station.")));
+            to_chat(owner, span_info(I18n.T(Tx.s_has_charge_left, circuit_component.parent, cell.name, cell.percent())));
+            to_chat(owner, span_info(I18n.T(Tx.you_can_recharge_it_by_using_a)));
         }
         return null;
     }

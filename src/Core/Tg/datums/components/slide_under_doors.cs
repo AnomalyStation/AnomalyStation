@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_slide_under_doors;
 
 namespace Anomaly.Core.Tg;
 
@@ -63,7 +64,7 @@ public partial class datum_component_slide_under_doors : datum_component
     // tg: code/datums/components/slide_under_doors.dm:44
     public virtual void notify_user()
     {
-        to_chat(parent, span_notice(I18n.T("You can slide under doors! <b>Right-click on a door to slide under it.</b>")));
+        to_chat(parent, span_notice(I18n.T(Tx.you_can_slide_under_doors_right_click)));
     }
 
     // tg: code/datums/components/slide_under_doors.dm:47
@@ -86,9 +87,9 @@ public partial class datum_component_slide_under_doors : datum_component
             return;
 
         user.visible_message(
-            message: span_danger(I18n.T("\\The [] start[] sliding under \\the []!", user, user.p_s(), door)),
-            self_message: span_notice(I18n.T("You start sliding under \\the [].", door)),
-            blind_message: span_hear(I18n.T("You hear squeezing.")));
+            message: span_danger(I18n.T(Tx.start_sliding_under, user, user.p_s(), door)),
+            self_message: span_notice(I18n.T(Tx.you_start_sliding_under, door)),
+            blind_message: span_hear(I18n.T(Tx.you_hear_squeezing)));
 
         playsound(user, Dm.resource("sound/effects/footstep/gib_step.ogg"), 50, TRUE, ignore_walls: FALSE);
 
@@ -107,27 +108,27 @@ public partial class datum_component_slide_under_doors : datum_component
             return FALSE;
         if (!isturf(user.loc))
         {
-            user.balloon_alert(user, I18n.T("not on the ground!"));
+            user.balloon_alert(user, I18n.T(Tx.not_on_the_ground));
             return FALSE;
         }
         if (!Dm.truthy(await door.IsReachableBy(user)))
         {
-            user.balloon_alert(user, I18n.T("can't reach!"));
+            user.balloon_alert(user, I18n.T(Tx.cant_reach));
             return FALSE;
         }
         if (HAS_TRAIT(user, TRAIT_INCAPACITATED))
         {
-            user.balloon_alert(user, I18n.T("incapacitated!"));
+            user.balloon_alert(user, I18n.T(Tx.incapacitated));
             return FALSE;
         }
         if (!Dm.truthy(Dm.bitand(door.pass_flags_self, PASSDOORS)))
         {
-            door.balloon_alert(user, I18n.T("impassable!"));
+            door.balloon_alert(user, I18n.T(Tx.impassable));
             return FALSE;
         }
         if (!Dm.truthy(door.density))
         {
-            door.balloon_alert(user, I18n.T("already open!"));
+            door.balloon_alert(user, I18n.T(Tx.already_open));
             return FALSE;
         }
         return TRUE;
@@ -137,9 +138,9 @@ public partial class datum_component_slide_under_doors : datum_component
     public virtual async DmTask slide_under_door(mob_living user = null, obj_machinery_door door = null)
     {
         user.visible_message(
-            message: span_danger(I18n.T("\\The [] slide[] under \\the [] with a pop!", user, user.p_s(), door)),
-            self_message: span_notice(I18n.T("You slide under \\the [] with a pop!", door)),
-            blind_message: span_hear(I18n.T("You hear a pop.")));
+            message: span_danger(I18n.T(Tx.slide_under_with_a_pop, user, user.p_s(), door)),
+            self_message: span_notice(I18n.T(Tx.you_slide_under_with_a_pop, door)),
+            blind_message: span_hear(I18n.T(Tx.you_hear_a_pop)));
 
         playsound(user, Dm.resource("sound/effects/meatslap.ogg"), 50, TRUE, ignore_walls: FALSE);
 
@@ -159,14 +160,14 @@ public partial class datum_component_slide_under_doors : datum_component
         if (visible_turf != null)
         {
             visible_turf.visible_message(
-                message: span_danger(I18n.T("Something starts sliding out from under \\the []!", current_door)),
-                blind_message: span_hear(I18n.T("You hear squeezing.")),
+                message: span_danger(I18n.T(Tx.something_starts_sliding_out_from_under, current_door)),
+                blind_message: span_hear(I18n.T(Tx.you_hear_squeezing)),
                 ignored_mobs: current_user);
 
             playsound(visible_turf, Dm.resource("sound/effects/footstep/gib_step.ogg"), 50, TRUE, ignore_walls: FALSE);
         }
 
-        to_chat(current_user, span_notice(I18n.T("You start sliding out from under \\the [].", current_door)));
+        to_chat(current_user, span_notice(I18n.T(Tx.you_start_sliding_out_from_under, current_door)));
 
         if (!Dm.truthy(await do_after(current_user, slide_out_delay, current_door, timed_action_flags: IGNORE_INCAPACITATED)))
             return;
@@ -189,9 +190,9 @@ public partial class datum_component_slide_under_doors : datum_component
             await user.Move(get_step(user, Dm.num(move_dir)), move_dir);
 
         user.visible_message(
-            message: span_danger(I18n.T("\\The [] slide[] out from under \\the [] with a pop!", user, user.p_s(), door)),
-            self_message: span_notice(I18n.T("You slide out from under \\the [] with a pop!", door)),
-            blind_message: span_hear(I18n.T("You hear a pop.")));
+            message: span_danger(I18n.T(Tx.slide_out_from_under_with_a_pop, user, user.p_s(), door)),
+            self_message: span_notice(I18n.T(Tx.you_slide_out_from_under_with_a, door)),
+            blind_message: span_hear(I18n.T(Tx.you_hear_a_pop)));
 
         playsound(user, Dm.resource("sound/effects/meatslap.ogg"), 50, TRUE, ignore_walls: FALSE);
     }

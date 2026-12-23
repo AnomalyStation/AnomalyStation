@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_knowledge_starting_lore;
 
 namespace Anomaly.Core.Tg;
 
@@ -84,7 +85,7 @@ public partial class datum_heretic_knowledge_spell_basic : datum_heretic_knowled
 
         Waiting.Detach(cast_on.say(message: "R'CH T'H F'SH!", forced: "fishing rod infusion invocation"));
         playsound(cast_on, Dm.initial(typeof(datum_action_cooldown_spell_touch_mansus_grasp), (datum_action_cooldown_spell p) => p.sound), 15);
-        cast_on.visible_message(span_notice(I18n.T("[] snaps [] fingers next to [], covering it in a burst of purple flames!", cast_on, cast_on.p_their(), held_rod)));
+        cast_on.visible_message(span_notice(I18n.T(Tx.snaps_fingers_next_to_covering_it_in, cast_on, cast_on.p_their(), held_rod)));
 
         ADD_TRAIT(held_rod, TRAIT_ROD_MANSUS_INFUSED, REF(held_rod));
         held_rod.difficulty_modifier -= 20;
@@ -155,7 +156,7 @@ public partial class datum_heretic_knowledge_living_heart : datum_heretic_knowle
                 // We found a replacement place to put our heart
                 where_to_put_our_heart = look_for_backup;
                 our_heretic.living_heart_organ_slot = backup_slot;
-                to_chat(user, span_boldnotice(I18n.T("As your species does not have a heart, your Living Heart is located in your [].", look_for_backup.name)));
+                to_chat(user, span_boldnotice(I18n.T(Tx.as_your_species_does_not_have_a, look_for_backup.name)));
                 break;
             }
         }
@@ -163,13 +164,13 @@ public partial class datum_heretic_knowledge_living_heart : datum_heretic_knowle
         if (where_to_put_our_heart != null)
         {
             await where_to_put_our_heart.AddComponent(typeof(datum_component_living_heart));
-            desc = I18n.T("Grants you a Living Heart, tied to your [], allowing you to track sacrifice targets.", where_to_put_our_heart.name);
-            transmute_text = I18n.T("Should you lose your [], you can transmute a poppy and a pool of blood to awaken your [] into a Living Heart. Cybernetic []\\s will block the ritual!",
+            desc = I18n.T(Tx.grants_you_a_living_heart_tied_to, where_to_put_our_heart.name);
+            transmute_text = I18n.T(Tx.should_you_lose_your_you_can_transmute,
                 where_to_put_our_heart.name, where_to_put_our_heart.name, where_to_put_our_heart.name);
         }
         else
         {
-            to_chat(user, span_boldnotice(I18n.T("You don't have a heart, or any chest organs for that matter. You didn't get a Living Heart because of it.")));
+            to_chat(user, span_boldnotice(I18n.T(Tx.you_dont_have_a_heart_or_any)));
         }
     }
 
@@ -198,7 +199,7 @@ public partial class datum_heretic_knowledge_living_heart : datum_heretic_knowle
         // No heart, nothing to give living heart to
         if (QDELETED(our_living_heart))
         {
-            loc.balloon_alert(user, I18n.T("ritual failed, no []!", our_heretic.living_heart_organ_slot));
+            loc.balloon_alert(user, I18n.T(Tx.ritual_failed_no, our_heretic.living_heart_organ_slot));
             return DmTask<object>.FromResult(FALSE);
         }
 
@@ -207,7 +208,7 @@ public partial class datum_heretic_knowledge_living_heart : datum_heretic_knowle
         // they may have gained one unexpectantly in between now and then
         if (HAS_TRAIT(our_living_heart, TRAIT_LIVING_HEART))
         {
-            loc.balloon_alert(user, I18n.T("ritual failed, already have a living heart!"));
+            loc.balloon_alert(user, I18n.T(Tx.ritual_failed_already_have_a_living_hear));
             return DmTask<object>.FromResult(FALSE);
         }
 
@@ -216,7 +217,7 @@ public partial class datum_heretic_knowledge_living_heart : datum_heretic_knowle
         if (Dm.truthy(is_valid_heart(our_living_heart)))
             return DmTask<object>.FromResult(TRUE);
 
-        loc.balloon_alert(user, I18n.T("ritual failed, [] can't be awakened!", our_heretic.living_heart_organ_slot)); // "heart can't be awakened!"
+        loc.balloon_alert(user, I18n.T(Tx.ritual_failed_cant_be_awakened, our_heretic.living_heart_organ_slot)); // "heart can't be awakened!"
         return DmTask<object>.FromResult(FALSE);
     }
 
@@ -229,7 +230,7 @@ public partial class datum_heretic_knowledge_living_heart : datum_heretic_knowle
         Dm.remove(selected_atoms, our_new_heart);
         // Make it the living heart
         await our_new_heart.AddComponent(typeof(datum_component_living_heart));
-        to_chat(user, span_warning(I18n.T("You feel your [] begin pulse faster and faster as it awakens!", our_new_heart.name)));
+        to_chat(user, span_warning(I18n.T(Tx.you_feel_your_begin_pulse_faster_and, our_new_heart.name)));
         playsound(user, Dm.resource("sound/effects/magic/demon_consume.ogg"), 50, TRUE);
         return TRUE;
     }
@@ -256,8 +257,8 @@ public partial class datum_heretic_knowledge_feast_of_owls : datum_heretic_knowl
     // tg: code/modules/antagonists/heretic/knowledge/starting_lore.dm:206
     public override async DmTask<object> on_finished_recipe(mob_living user = null, DmList selected_atoms = null, turf loc = null)
     {
-        object alert = await tgui_alert(user, I18n.T("Do you really want to forsake your ascension? This action cannot be reverted."), I18n.T("Feast of Owls"), Dm.list(I18n.T("Yes I'm sure"), I18n.T("No")), 30 * SECONDS);
-        if (!Dm.eq(alert, I18n.T("Yes I'm sure")) || QDELETED(user) || QDELETED(this) || get_dist(user, loc) > 2)
+        object alert = await tgui_alert(user, I18n.T(Tx.do_you_really_want_to_forsake_your), I18n.T(Tx.feast_of_owls), Dm.list(I18n.T(Tx.yes_im_sure), I18n.T(Tx.no)), 30 * SECONDS);
+        if (!Dm.eq(alert, I18n.T(Tx.yes_im_sure)) || QDELETED(user) || QDELETED(this) || get_dist(user, loc) > 2)
             return FALSE;
         var heretic_datum = GET_HERETIC(user);
         if (QDELETED(heretic_datum) || Dm.truthy(heretic_datum.feast_of_owls))
@@ -274,14 +275,14 @@ public partial class datum_heretic_knowledge_feast_of_owls : datum_heretic_knowl
             playsound(loc, Dm.resource("sound/items/eatfood.ogg"), 100, TRUE);
             await heretic_datum.adjust_knowledge_points(1);
 
-            to_chat(user, span_danger(I18n.T("You feel something invisible tearing away at your very essence!")));
+            to_chat(user, span_danger(I18n.T(Tx.you_feel_something_invisible_tearing_awa)));
             user.do_jitter_animation();
             await sleep(1 * SECONDS);
             if (QDELETED(user) || QDELETED(heretic_datum))
                 return FALSE;
         }
 
-        to_chat(user, span_danger(span_big(I18n.T("Your ambition is ravaged, but something powerful remains in its wake..."))));
+        to_chat(user, span_danger(span_big(I18n.T(Tx.your_ambition_is_ravaged_but_something_p))));
         object drain_message = pick_list(HERETIC_INFLUENCE_FILE, "drain_message");
         to_chat(user, span_hypnophrase(span_big(Dm.text("[]", drain_message))));
         return TRUE;

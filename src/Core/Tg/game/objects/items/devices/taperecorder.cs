@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_taperecorder;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,16 +46,16 @@ public partial class obj_item_taperecorder : obj_item
         if (mytape != null)
         {
             if (Dm.truthy(playing))
-                return span_notice(I18n.T("<b>PLAYING</b>"));
+                return span_notice(I18n.T(Tx.playing));
             else
             {
                 float time = mytape.used_capacity / 10; //deciseconds / 10 = seconds
                 float mins = round(time / 60);
                 float secs = time - mins * 60;
-                return span_notice(I18n.T("<b>[]</b>m <b>[]</b>s", mins, secs));
+                return span_notice(I18n.T(Tx.m_s, mins, secs));
             }
         }
-        return span_notice(I18n.T("<b>NO TAPE INSERTED</b>"));
+        return span_notice(I18n.T(Tx.no_tape_inserted));
     }
 
     // tg: code/game/objects/items/devices/taperecorder.dm:56
@@ -63,7 +64,7 @@ public partial class obj_item_taperecorder : obj_item
         object dot = await base.examine(user, __extra);
         if (in_range(this, user) || isobserver(user))
         {
-            Dm.append(ref dot, span_notice(I18n.T("The display reads:")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_display_reads)));
             Dm.append(ref dot, Dm.text("[]", readout()));
         }
         return dot;
@@ -112,13 +113,13 @@ public partial class obj_item_taperecorder : obj_item
             return NONE;
         if (tool is obj_item_music_tape)
         {
-            balloon_alert(user, I18n.T("won't fit!"));
+            balloon_alert(user, I18n.T(Tx.wont_fit));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             return ITEM_INTERACT_BLOCKING;
         mytape = tool as obj_item_tape;
-        balloon_alert(user, I18n.T("inserted []", mytape));
+        balloon_alert(user, I18n.T(Tx.inserted, mytape));
         playsound(this, Dm.resource("sound/items/taperecorder/taperecorder_close.ogg"), 50, FALSE);
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
@@ -129,16 +130,16 @@ public partial class obj_item_taperecorder : obj_item
     {
         if (mytape == null)
         {
-            balloon_alert(user, I18n.T("no tape!"));
+            balloon_alert(user, I18n.T(Tx.no_tape));
             return;
         }
         if (Dm.truthy(playing))
         {
-            balloon_alert(user, I18n.T("stop the tape first!"));
+            balloon_alert(user, I18n.T(Tx.stop_the_tape_first));
             return;
         }
         playsound(this, Dm.resource("sound/items/taperecorder/taperecorder_open.ogg"), 50, FALSE);
-        balloon_alert(user, I18n.T("ejected []", mytape));
+        balloon_alert(user, I18n.T(Tx.ejected, mytape));
         stop();
         await user.put_in_hands(mytape);
         mytape = null;
@@ -187,12 +188,12 @@ public partial class obj_item_taperecorder : obj_item
     {
         if (!Dm.truthy(can_use(usr)))
         {
-            balloon_alert(usr, I18n.T("can't use!"));
+            balloon_alert(usr, I18n.T(Tx.cant_use));
             return;
         }
         if (mytape == null)
         {
-            balloon_alert(usr, I18n.T("no tape!"));
+            balloon_alert(usr, I18n.T(Tx.no_tape));
             return;
         }
         await eject(usr);
@@ -247,22 +248,22 @@ public partial class obj_item_taperecorder : obj_item
     {
         if (!Dm.truthy(can_use(usr)))
         {
-            balloon_alert(usr, I18n.T("can't use!"));
+            balloon_alert(usr, I18n.T(Tx.cant_use));
             return;
         }
         if (mytape == null || Dm.truthy(mytape.unspooled))
         {
-            balloon_alert(usr, I18n.T("no spooled tape!"));
+            balloon_alert(usr, I18n.T(Tx.no_spooled_tape));
             return;
         }
         if (Dm.truthy(recording))
         {
-            balloon_alert(usr, I18n.T("stop recording first!"));
+            balloon_alert(usr, I18n.T(Tx.stop_recording_first));
             return;
         }
         if (Dm.truthy(playing))
         {
-            balloon_alert(usr, I18n.T("already playing!"));
+            balloon_alert(usr, I18n.T(Tx.already_playing));
             return;
         }
 
@@ -272,7 +273,7 @@ public partial class obj_item_taperecorder : obj_item
         {
             recording = TRUE;
             become_hearing_sensitive();
-            balloon_alert(usr, I18n.T("started recording"));
+            balloon_alert(usr, I18n.T(Tx.started_recording));
             update_sound();
             update_appearance();
             float used = mytape.used_capacity; //to stop runtimes when you eject the tape
@@ -284,20 +285,20 @@ public partial class obj_item_taperecorder : obj_item
                 if (max - used < time_left_warning && !Dm.truthy(time_warned))
                 {
                     time_warned = TRUE;
-                    balloon_alert(usr, I18n.T("[] second\\s left", (max - used) / 10));
+                    balloon_alert(usr, I18n.T(Tx.second_left, (max - used) / 10));
                 }
                 await sleep(1 * SECONDS);
             }
             if (used >= max)
             {
-                balloon_alert(usr, I18n.T("tape full!"));
+                balloon_alert(usr, I18n.T(Tx.tape_full));
                 await sleep(1 * SECONDS); //prevent balloon alerts layering over the top of each other
             }
             stop();
         }
         else
         {
-            balloon_alert(usr, I18n.T("tape full!"));
+            balloon_alert(usr, I18n.T(Tx.tape_full));
             playsound(this, Dm.resource("sound/items/taperecorder/taperecorder_stop.ogg"), 50, FALSE);
         }
     }
@@ -316,21 +317,21 @@ public partial class obj_item_taperecorder : obj_item
     {
         if (!Dm.truthy(can_use(usr)))
         {
-            balloon_alert(usr, I18n.T("can't use!"));
+            balloon_alert(usr, I18n.T(Tx.cant_use));
             return;
         }
 
         if (Dm.truthy(recording))
         {
             playsound(this, Dm.resource("sound/items/taperecorder/taperecorder_stop.ogg"), 50, FALSE);
-            balloon_alert(usr, I18n.T("stopped recording"));
+            balloon_alert(usr, I18n.T(Tx.stopped_recording));
             recording = FALSE;
             lose_hearing_sensitivity();
         }
         else if (Dm.truthy(playing))
         {
             playsound(this, Dm.resource("sound/items/taperecorder/taperecorder_stop.ogg"), 50, FALSE);
-            balloon_alert(usr, I18n.T("stopped playing"));
+            balloon_alert(usr, I18n.T(Tx.stopped_playing));
             playing = FALSE;
         }
         time_warned = FALSE;
@@ -352,34 +353,34 @@ public partial class obj_item_taperecorder : obj_item
     {
         if (!Dm.truthy(can_use(usr)))
         {
-            balloon_alert(usr, I18n.T("can't use!"));
+            balloon_alert(usr, I18n.T(Tx.cant_use));
             return;
         }
         if (mytape == null || Dm.truthy(mytape.unspooled))
         {
-            balloon_alert(usr, I18n.T("no spooled tape!"));
+            balloon_alert(usr, I18n.T(Tx.no_spooled_tape));
             return;
         }
         if (Dm.truthy(recording))
         {
-            balloon_alert(usr, I18n.T("stop recording first!"));
+            balloon_alert(usr, I18n.T(Tx.stop_recording_first));
             return;
         }
         if (Dm.truthy(playing))
         {
-            balloon_alert(usr, I18n.T("already playing!"));
+            balloon_alert(usr, I18n.T(Tx.already_playing));
             return;
         }
         if ((mytape.storedinfo?.len ?? 0) <= 0)
         {
-            balloon_alert(usr, I18n.T("[] is empty!", mytape));
+            balloon_alert(usr, I18n.T(Tx.is_empty, mytape));
             return;
         }
 
         playing = TRUE;
         update_appearance();
         update_sound();
-        balloon_alert(usr, I18n.T("started playing"));
+        balloon_alert(usr, I18n.T(Tx.started_playing));
         playsound(this, Dm.resource("sound/items/taperecorder/taperecorder_play.ogg"), 50, FALSE);
         float used = mytape.used_capacity; //to stop runtimes when you eject the tape
         float max = mytape.max_capacity;
@@ -393,7 +394,7 @@ public partial class obj_item_taperecorder : obj_item
                 break;
             if (mytape.storedinfo.len < i)
             {
-                balloon_alert(usr, I18n.T("recording ended"));
+                balloon_alert(usr, I18n.T(Tx.recording_ended));
                 await stoplag(1 * SECONDS); //prevents multiple balloon alerts covering each other
                 break;
             }
@@ -408,7 +409,7 @@ public partial class obj_item_taperecorder : obj_item
             if (playsleepseconds > 14 * SECONDS)
             {
                 await sleep(1 * SECONDS);
-                await say(I18n.T("Skipping [] seconds of silence.", playsleepseconds / 10), message_mods: Dm.list(Dm.kv(MODE_SEQUENTIAL, TRUE)));
+                await say(I18n.T(Tx.skipping_seconds_of_silence, playsleepseconds / 10), message_mods: Dm.list(Dm.kv(MODE_SEQUENTIAL, TRUE)));
                 playsleepseconds = 1 * SECONDS;
             }
             i++;
@@ -423,7 +424,7 @@ public partial class obj_item_taperecorder : obj_item
     {
         if (mytape == null)
         {
-            balloon_alert(user, I18n.T("it's empty!"));
+            balloon_alert(user, I18n.T(Tx.its_empty));
             return null;
         }
 
@@ -463,41 +464,41 @@ public partial class obj_item_taperecorder : obj_item
         DmList transcribed_info = mytape.storedinfo;
         if (!Dm.truthy(length(transcribed_info)))
         {
-            balloon_alert(usr, I18n.T("tape is empty!"));
+            balloon_alert(usr, I18n.T(Tx.tape_is_empty));
             return;
         }
         if (!Dm.truthy(canprint))
         {
-            balloon_alert(usr, I18n.T("can't print that fast!"));
+            balloon_alert(usr, I18n.T(Tx.cant_print_that_fast));
             return;
         }
         if (!Dm.truthy(can_use(usr)))
         {
-            balloon_alert(usr, I18n.T("can't use!"));
+            balloon_alert(usr, I18n.T(Tx.cant_use));
             return;
         }
         if (mytape == null || Dm.truthy(mytape.unspooled))
         {
-            balloon_alert(usr, I18n.T("no spooled tape!"));
+            balloon_alert(usr, I18n.T(Tx.no_spooled_tape));
             return;
         }
         if (Dm.truthy(recording))
         {
-            balloon_alert(usr, I18n.T("stop recording first!"));
+            balloon_alert(usr, I18n.T(Tx.stop_recording_first));
             return;
         }
         if (Dm.truthy(playing))
         {
-            balloon_alert(usr, I18n.T("already playing!"));
+            balloon_alert(usr, I18n.T(Tx.already_playing));
             return;
         }
 
-        string transcribed_text = I18n.T("<b>Transcript:</b><br><br>");
+        string transcribed_text = I18n.T(Tx.transcript);
         float page_count = 1;
 
         string tape_name = mytape.name;
         string initial_tape_name = Dm.initial(mytape, (atom p) => p.name);
-        string paper_name = I18n.T("paper- '[] Transcript'", tape_name == initial_tape_name ? I18n.T("Tape") : Dm.text("[]", tape_name));
+        string paper_name = I18n.T(Tx.paper_transcript, tape_name == initial_tape_name ? I18n.T(Tx.tape) : Dm.text("[]", tape_name));
 
         foreach (object transcript_excerpt in Dm.each(transcribed_info))
         {
@@ -506,7 +507,7 @@ public partial class obj_item_taperecorder : obj_item
             // Very unexpected. Better abort non-gracefully.
             if (excerpt_length > MAX_PAPER_LENGTH)
             {
-                balloon_alert(usr, I18n.T("data corrupted, can't print!"));
+                balloon_alert(usr, I18n.T(Tx.data_corrupted_cant_print));
                 throw Dm.CRASH(Dm.text("Transcript entry has more than [] chars: [] chars", MAX_PAPER_LENGTH, excerpt_length), "code/game/objects/items/devices/taperecorder.dm", 332);
             }
 
@@ -516,7 +517,7 @@ public partial class obj_item_taperecorder : obj_item
             {
                 obj_item_paper transcript_paper__1 = Dm.@new<obj_item_paper>(get_turf(this));
                 transcript_paper__1.add_raw_text(transcribed_text);
-                transcript_paper__1.name = I18n.T("[] page []", paper_name, page_count);
+                transcript_paper__1.name = I18n.T(Tx.page, paper_name, page_count);
                 transcript_paper__1.update_appearance();
                 transcribed_text = "";
                 page_count++;
@@ -527,10 +528,10 @@ public partial class obj_item_taperecorder : obj_item
 
         obj_item_paper transcript_paper = Dm.@new<obj_item_paper>(get_turf(this));
         transcript_paper.add_raw_text(transcribed_text);
-        transcript_paper.name = I18n.T("[] page []", paper_name, page_count);
+        transcript_paper.name = I18n.T(Tx.page, paper_name, page_count);
         transcript_paper.update_appearance();
 
-        balloon_alert(usr, I18n.T("transcript printed\n[] page\\s", page_count));
+        balloon_alert(usr, I18n.T(Tx.transcript_printed_page, page_count));
         playsound(this, Dm.resource("sound/items/taperecorder/taperecorder_print.ogg"), 50, FALSE);
 
         // Can't put the entire stack into their hands if there's multple pages, but hey we can at least put one page in.
@@ -572,7 +573,7 @@ public partial class obj_item_tape : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(unspooled))
-            Dm.append(ref dot, span_notice(I18n.T("It looks like the tape is unspooled. A screwdriver might fix this.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_looks_like_the_tape_is_unspooled)));
         return dot;
     }
 
@@ -609,7 +610,7 @@ public partial class obj_item_tape : obj_item
                 if (loc != user)
                     return null;
                 tapeflip();
-                balloon_alert(user, I18n.T("flipped tape"));
+                balloon_alert(user, I18n.T(Tx.flipped_tape));
                 playsound(this, Dm.resource("sound/items/taperecorder/tape_flip.ogg"), 70, FALSE);
             }
             else if (Dm.eq(sw__1, "Unwind tape"))
@@ -617,7 +618,7 @@ public partial class obj_item_tape : obj_item
                 if (loc != user)
                     return null;
                 unspool();
-                balloon_alert(user, I18n.T("unspooled tape"));
+                balloon_alert(user, I18n.T(Tx.unspooled_tape));
             }
         }
         return null;
@@ -675,13 +676,13 @@ public partial class obj_item_tape : obj_item
     {
         if (!Dm.truthy(unspooled))
             return FALSE;
-        balloon_alert(user, I18n.T("respooling tape..."));
+        balloon_alert(user, I18n.T(Tx.respooling_tape));
         if (!Dm.truthy(await tool.use_tool(this, user, 12 * SECONDS)))
         {
-            balloon_alert(user, I18n.T("respooling failed!"));
+            balloon_alert(user, I18n.T(Tx.respooling_failed));
             return FALSE;
         }
-        balloon_alert(user, I18n.T("tape respooled"));
+        balloon_alert(user, I18n.T(Tx.tape_respooled));
         respool();
         return null;
     }

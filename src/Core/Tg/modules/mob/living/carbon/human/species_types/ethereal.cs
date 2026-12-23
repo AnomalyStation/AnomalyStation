@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_species_types_ethereal;
 
 namespace Anomaly.Core.Tg;
 
@@ -56,20 +57,20 @@ public partial class datum_species_ethereal : datum_species
     // tg: code/modules/mob/living/carbon/human/species_types/ethereal.dm:64
     public override object get_physical_attributes()
     {
-        return I18n.T("Ethereals process electricity as their power supply, not food, and are somewhat resistant to it. They do so via their crystal core, their equivalent of a human heart, which will also encase them in a reviving crystal if they die. However, their skin is very thin and easy to pierce with brute weaponry.");
+        return I18n.T(Tx.ethereals_process_electricity_as_their_p);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/ethereal.dm:69
     public override object get_species_description()
     {
-        return I18n.T("Coming from the planet of Sprout, the theocratic ethereals are separated socially by caste, and espouse a dogma of aiding the weak and downtrodden.");
+        return I18n.T(Tx.coming_from_the_planet_of_sprout_the);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/ethereal.dm:74
     public override object get_species_lore()
     {
         return Dm.list(
-            I18n.T("Ethereals are a species native to the planet Sprout. When they were originally discovered, they were at a medieval level of technological progression, but due to their natural acclimation with electricity, they felt easy among the large Nanotrasen installations."));
+            I18n.T(Tx.ethereals_are_a_species_native_to_the));
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/ethereal.dm:81
@@ -81,28 +82,28 @@ public partial class datum_species_ethereal : datum_species
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "bolt"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Shockingly Tasty")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Ethereals can feed on electricity from APCs, and do not otherwise need to eat."))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.shockingly_tasty)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.ethereals_can_feed_on_electricity_from_a))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "lightbulb"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Disco Ball")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Ethereals passively generate their own light."))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.disco_ball)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.ethereals_passively_generate_their_own_l))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEUTRAL_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "gem"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Crystal Core")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("The Ethereal's heart will encase them in crystal should they die, returning them to life after a time - at the cost of a permanent brain trauma."))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.crystal_core)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.the_ethereals_heart_will_encase_them_in))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEUTRAL_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "fist-raised"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Elemental Attacker")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Ethereals deal burn damage with their punches instead of brute."))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.elemental_attacker)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.ethereals_deal_burn_damage_with_their_pu))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "biohazard"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Starving Artist")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Ethereals take toxin damage while starving.")))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.starving_artist)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.ethereals_take_toxin_damage_while_starvi)))));
 
         return to_add;
     }
@@ -115,7 +116,7 @@ public partial class datum_species_ethereal_lustrous : datum_species_ethereal
     // tg: code/modules/mob/living/carbon/human/species_types/ethereal.dm:145
     public override object get_physical_attributes()
     {
-        return I18n.T("Lustrous are what remains of an Ethereal after freebasing esoteric drugs. They are pressure immune, virus immune, can see bluespace tears in reality, and have a really weird scream. They remain vulnerable to physical damage.");
+        return I18n.T(Tx.lustrous_are_what_remains_of_an_ethereal);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/ethereal.dm:149

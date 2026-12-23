@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_under_accessories_medals;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class obj_item_clothing_accessory_medal : obj_item_clothing_acces
     // tg: code/modules/clothing/under/accessories/medals.dm:21
     public virtual async DmTask<object> provide_reason(mob_living_carbon_human distinguished = null, mob user = null)
     {
-        commendation_message = await tgui_input_text(user, I18n.T("Reason for this commendation? It will be recorded by Nanotrasen."), I18n.T("Commendation"), max_length: 140);
+        commendation_message = await tgui_input_text(user, I18n.T(Tx.reason_for_this_commendation_it_will_be), I18n.T(Tx.commendation), max_length: 140);
         return Dm.truthy(commendation_message) ? TRUE : FALSE;
     }
 
@@ -62,7 +63,7 @@ public partial class obj_item_clothing_accessory_medal : obj_item_clothing_acces
         updates ??= ALL;
         object dot = base.update_desc(updates);
         if (Dm.truthy(commendation_message) && Dm.truthy(awarded_to) && Dm.truthy(awarder))
-            desc += span_info(I18n.T("<br>The inscription reads: [] - Awarded to [] by []", commendation_message, awarded_to, awarder));
+            desc += span_info(I18n.T(Tx.the_inscription_reads_awarded_to_by, commendation_message, awarded_to, awarder));
         return dot;
     }
 }

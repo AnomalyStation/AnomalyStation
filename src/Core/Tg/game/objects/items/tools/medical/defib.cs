@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_tools_medical_defib;
 
 namespace Anomaly.Core.Tg;
 
@@ -75,9 +76,9 @@ public partial class obj_item_defibrillator : obj_item
         if (!Dm.truthy(cell_removable))
             return dot;
         if (cell != null)
-            Dm.append(ref dot, span_notice(I18n.T("Use a screwdriver to remove the cell.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.use_a_screwdriver_to_remove_the_cell)));
         else
-            Dm.append(ref dot, span_warning(I18n.T("It has no power cell!")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.it_has_no_power_cell)));
         return dot;
     }
 
@@ -166,7 +167,7 @@ public partial class obj_item_defibrillator : obj_item
             if (Dm.truthy(Dm.bitand(user.get_slot_by_item(this), slot_flags)))
                 await ui_action_click(user, modifiers);
             else
-                balloon_alert(user, I18n.T("equip the unit first!"));
+                balloon_alert(user, I18n.T(Tx.equip_the_unit_first));
             return null;
         }
         else if (istype(loc, typeof(obj_machinery_defibrillator_mount)))
@@ -183,7 +184,7 @@ public partial class obj_item_defibrillator : obj_item
             return FALSE;
 
         await cell.forceMove(get_turf(this));
-        balloon_alert(user, I18n.T("removed []", cell));
+        balloon_alert(user, I18n.T(Tx.removed, cell));
         cell = null;
         tool.play_tool_sound(this, 50);
         update_power();
@@ -204,19 +205,19 @@ public partial class obj_item_defibrillator : obj_item
         obj_item_stock_parts_power_store_cell new_cell = tool as obj_item_stock_parts_power_store_cell;
         if (cell != null)
         {
-            to_chat(user, span_warning(I18n.T("[] already has a cell!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.already_has_a_cell, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (new_cell.maxcharge < paddles.revivecost)
         {
-            to_chat(user, span_notice(I18n.T("[] requires a higher capacity cell.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.requires_a_higher_capacity_cell, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(new_cell, this)))
             return NONE;
         cell = new_cell;
-        to_chat(user, span_notice(I18n.T("You install a cell in [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_install_a_cell_in, this)));
         update_power();
         return ITEM_INTERACT_SUCCESS;
     }
@@ -257,7 +258,7 @@ public partial class obj_item_defibrillator : obj_item
 
         string enabled_or_disabled = Dm.truthy(safety) ? "enabled" : "disabled";
         if (user != null)
-            balloon_alert(user, I18n.T("safety protocols []", enabled_or_disabled));
+            balloon_alert(user, I18n.T(Tx.safety_protocols, enabled_or_disabled));
 
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return;
@@ -285,7 +286,7 @@ public partial class obj_item_defibrillator : obj_item
             if (!Dm.truthy(await user.put_in_hands(paddles)))
             {
                 on = FALSE;
-                to_chat(user, span_warning(I18n.T("You need a free hand to hold the paddles!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_a_free_hand_to_hold)));
                 update_power();
                 return;
             }
@@ -361,12 +362,12 @@ public partial class obj_item_defibrillator : obj_item
         {
             if (cell.charge >= paddles.revivecost)
             {
-                visible_message(span_notice(I18n.T("[] beeps: Unit ready.", this)));
+                visible_message(span_notice(I18n.T(Tx.beeps_unit_ready, this)));
                 playsound(this, Dm.resource("sound/machines/defib/defib_ready.ogg"), 50, FALSE);
             }
             else
             {
-                visible_message(span_notice(I18n.T("[] beeps: Charge depleted.", this)));
+                visible_message(span_notice(I18n.T(Tx.beeps_charge_depleted, this)));
                 playsound(this, Dm.resource("sound/machines/defib/defib_failed.ogg"), 50, FALSE);
             }
         }
@@ -488,11 +489,11 @@ public partial class obj_item_shockpaddles : obj_item
             if (isliving(loc))
             {
                 mob_living user = loc as mob_living;
-                to_chat(user, span_warning(I18n.T("[]'s paddles overextend and come out of your hands!", defib)));
+                to_chat(user, span_warning(I18n.T(Tx.s_paddles_overextend_and_come_out_of, defib)));
             }
             else
             {
-                visible_message(span_notice(I18n.T("[] snap back into [].", this, defib)));
+                visible_message(span_notice(I18n.T(Tx.snap_back_into, this, defib)));
             }
             snap_back();
         }
@@ -513,7 +514,7 @@ public partial class obj_item_shockpaddles : obj_item
     public virtual void finish_recharge()
     {
         turf current_turf = get_turf(this);
-        current_turf.audible_message(span_notice(I18n.T("[] beeps: Unit is recharged.", this)));
+        current_turf.audible_message(span_notice(I18n.T(Tx.beeps_unit_is_recharged, this)));
         playsound(this, Dm.resource("sound/machines/defib/defib_ready.ogg"), 50, FALSE);
         cooldown = FALSE;
         update_appearance();
@@ -537,7 +538,7 @@ public partial class obj_item_shockpaddles : obj_item
     // tg: code/game/objects/items/tools/medical/defib.dm:428
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_danger(I18n.T("[] is putting the live paddles on [] chest! It looks like [] trying to commit suicide!", user, user.p_their(), user.p_theyre())));
+        user.visible_message(span_danger(I18n.T(Tx.is_putting_the_live_paddles_on_chest, user, user.p_their(), user.p_theyre())));
         if (Dm.truthy(req_defib))
             await defib.deductcharge(revivecost);
         playsound(this, Dm.resource("sound/machines/defib/defib_zap.ogg"), 50, TRUE, -1);
@@ -563,7 +564,7 @@ public partial class obj_item_shockpaddles : obj_item
         if (user != null)
         {
             UnregisterSignal(user, COMSIG_MOVABLE_MOVED);
-            to_chat(user, span_notice(I18n.T("The paddles snap back into the main unit.")));
+            to_chat(user, span_notice(I18n.T(Tx.the_paddles_snap_back_into_the_main)));
         }
         snap_back();
         return await base.dropped(user, silent, __extra);
@@ -588,24 +589,24 @@ public partial class obj_item_shockpaddles : obj_item
         defib?.update_power();
         if (Dm.truthy(req_defib) && !Dm.truthy(defib.powered))
         {
-            user.visible_message(span_warning(I18n.T("[] beeps: Not enough charge!", defib)));
+            user.visible_message(span_warning(I18n.T(Tx.beeps_not_enough_charge, defib)));
             playsound(this, Dm.resource("sound/machines/defib/defib_failed.ogg"), 50, FALSE);
             return null;
         }
         if (!HAS_TRAIT(this, TRAIT_WIELDED))
         {
             if (iscyborg(user))
-                to_chat(user, span_warning(I18n.T("You must activate the paddles in your active module before you can use them on someone!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_must_activate_the_paddles_in_your)));
             else
-                to_chat(user, span_warning(I18n.T("You need to wield the paddles in both hands before you can use them on someone!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_to_wield_the_paddles_in)));
             return null;
         }
         if (Dm.truthy(cooldown))
         {
             if (Dm.truthy(req_defib))
-                to_chat(user, span_warning(I18n.T("[] is recharging!", defib)));
+                to_chat(user, span_warning(I18n.T(Tx.is_recharging, defib)));
             else
-                to_chat(user, span_warning(I18n.T("[] are recharging!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.are_recharging, this)));
             return null;
         }
 
@@ -618,16 +619,16 @@ public partial class obj_item_shockpaddles : obj_item
         if (!iscarbon(M))
         {
             if (Dm.truthy(req_defib))
-                to_chat(user, span_warning(I18n.T("The instructions on [] don't mention how to revive that...", defib)));
+                to_chat(user, span_warning(I18n.T(Tx.the_instructions_on_dont_mention_how_to, defib)));
             else
-                to_chat(user, span_warning(I18n.T("You aren't sure how to revive that...")));
+                to_chat(user, span_warning(I18n.T(Tx.you_arent_sure_how_to_revive_that)));
             return null;
         }
         mob_living_carbon H = M as mob_living_carbon;
 
         if (!Dm.eq(user.zone_selected, BODY_ZONE_CHEST))
         {
-            to_chat(user, span_warning(I18n.T("You need to target your patient's chest with []!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_target_your_patients_chest, this)));
             return null;
         }
 
@@ -639,7 +640,7 @@ public partial class obj_item_shockpaddles : obj_item
 
         if (Dm.eq(H.can_defib(), DEFIB_POSSIBLE))
         {
-            H.notify_revival(I18n.T("Your heart is being defibrillated!"));
+            H.notify_revival(I18n.T(Tx.your_heart_is_being_defibrillated));
             H.grab_ghost(); // Shove them back in their body.
         }
 
@@ -678,7 +679,7 @@ public partial class obj_item_shockpaddles : obj_item
             mob_living M = H.pulledby as mob_living;
             if (Dm.truthy(await M.electrocute_act(dmg, H)))
             {
-                M.visible_message(span_danger(I18n.T("[] is electrocuted by [] contact with []!", M, M.p_their(), H)));
+                M.visible_message(span_danger(I18n.T(Tx.is_electrocuted_by_contact_with, M, M.p_their(), H)));
                 await M.emote("scream");
             }
         }
@@ -690,8 +691,8 @@ public partial class obj_item_shockpaddles : obj_item
         if (!DEFIB_CAN_HURT(this))
             return;
         busy = TRUE;
-        M.visible_message(span_danger(I18n.T("[] touches [] with []!", user, M, this)),
-            span_userdanger(I18n.T("[] touches [] with []!", user, M, this)));
+        M.visible_message(span_danger(I18n.T(Tx.touches_with, user, M, this)),
+            span_userdanger(I18n.T(Tx.touches_with, user, M, this)));
         await M.adjust_stamina_loss(60);
         await M.Knockdown(75);
         await M.set_jitter_if_lower(100 * SECONDS);
@@ -710,20 +711,20 @@ public partial class obj_item_shockpaddles : obj_item
     {
         if (!DEFIB_CAN_HURT(this))
             return;
-        user.visible_message(span_warning(I18n.T("[] begins to place [] on []'s chest.", user, this, H)),
-            span_warning(I18n.T("You overcharge the paddles and begin to place them onto []'s chest...", H)));
+        user.visible_message(span_warning(I18n.T(Tx.begins_to_place_on_s_chest, user, this, H)),
+            span_warning(I18n.T(Tx.you_overcharge_the_paddles_and_begin_to, H)));
         busy = TRUE;
         update_appearance();
         if (Dm.truthy(await do_after(user, 1.5f * SECONDS, H, extra_checks: Dm.@new<datum_callback>(this, nameof(is_wielded)))))
         {
-            user.visible_message(span_notice(I18n.T("[] places [] on []'s chest.", user, this, H)),
-                span_warning(I18n.T("You place [] on []'s chest and begin to charge them.", this, H)));
+            user.visible_message(span_notice(I18n.T(Tx.places_on_s_chest, user, this, H)),
+                span_warning(I18n.T(Tx.you_place_on_s_chest_and_begin, this, H)));
             turf T = get_turf(defib);
             playsound(this, Dm.resource("sound/machines/defib/defib_charge.ogg"), 50, FALSE);
             if (Dm.truthy(req_defib))
-                T.audible_message(span_warning(I18n.T("\\The [] lets out an urgent beep and lets out a steadily rising hum...", defib)));
+                T.audible_message(span_warning(I18n.T(Tx.lets_out_an_urgent_beep_and_lets, defib)));
             else
-                user.audible_message(span_warning(I18n.T("[] let out an urgent beep.", this)));
+                user.audible_message(span_warning(I18n.T(Tx.let_out_an_urgent_beep, this)));
             if (Dm.truthy(await do_after(user, 1.5f * SECONDS, H, extra_checks: Dm.@new<datum_callback>(this, nameof(is_wielded))))) //Takes longer due to overcharging
             {
                 if (H == null)
@@ -733,12 +734,12 @@ public partial class obj_item_shockpaddles : obj_item
                 }
                 if (H != null && H.stat == DEAD)
                 {
-                    to_chat(user, span_warning(I18n.T("[] is dead.", H)));
+                    to_chat(user, span_warning(I18n.T(Tx.is_dead, H)));
                     playsound(this, Dm.resource("sound/machines/defib/defib_failed.ogg"), 50, FALSE);
                     do_cancel();
                     return;
                 }
-                user.visible_message(span_bolddanger(I18n.T("<i>[] shocks [] with \\the []!", user, H, this)), span_warning(I18n.T("You shock [] with \\the []!", H, this)));
+                user.visible_message(span_bolddanger(I18n.T(Tx.shocks_with, user, H, this)), span_warning(I18n.T(Tx.you_shock_with, H, this)));
                 playsound(this, Dm.resource("sound/machines/defib/defib_zap.ogg"), 100, TRUE, -1);
                 playsound(this, Dm.resource("sound/items/weapons/egloves.ogg"), 100, TRUE, -1);
                 await H.emote("scream");
@@ -747,8 +748,8 @@ public partial class obj_item_shockpaddles : obj_item
                 {
                     if (!IS_UNCONSCIOUS_OR_CRIT(H))
                     {
-                        H.visible_message(span_warning(I18n.T("[] thrashes wildly, clutching at [] chest!", H, H.p_their())),
-                            span_userdanger(I18n.T("You feel a horrible agony in your chest!")));
+                        H.visible_message(span_warning(I18n.T(Tx.thrashes_wildly_clutching_at_chest, H, H.p_their())),
+                            span_userdanger(I18n.T(Tx.you_feel_a_horrible_agony_in_your)));
                     }
                     H.set_heartattack(TRUE);
                 }
@@ -766,13 +767,13 @@ public partial class obj_item_shockpaddles : obj_item
     // tg: code/game/objects/items/tools/medical/defib.dm:589
     public virtual async DmTask do_help(mob_living_carbon H = null, mob_living user = null)
     {
-        user.visible_message(span_warning(I18n.T("[] begins to place [] on []'s chest.", user, this, H)), span_warning(I18n.T("You begin to place [] on []'s chest...", this, H)));
+        user.visible_message(span_warning(I18n.T(Tx.begins_to_place_on_s_chest, user, this, H)), span_warning(I18n.T(Tx.you_begin_to_place_on_s_chest, this, H)));
         busy = TRUE;
         update_appearance();
         object speaker = Dm.truthy(req_defib) ? defib : this; // [req_defib ? "[defib]" : "[src]"]
         if (Dm.truthy(await do_after(user, 3 * SECONDS, H, extra_checks: Dm.@new<datum_callback>(this, nameof(is_wielded))))) //beginning to place the paddles on patient's chest to allow some time for people to move away to stop the process
         {
-            user.visible_message(span_notice(I18n.T("[] places [] on []'s chest.", user, this, H)), span_warning(I18n.T("You place [] on []'s chest.", this, H)));
+            user.visible_message(span_notice(I18n.T(Tx.places_on_s_chest, user, this, H)), span_warning(I18n.T(Tx.you_place_on_s_chest, this, H)));
             playsound(this, Dm.resource("sound/machines/defib/defib_charge.ogg"), 75, FALSE);
             obj_item_organ heart = H.get_organ_by_type(typeof(obj_item_organ_heart)) as obj_item_organ;
             if (Dm.truthy(await do_after(user, 2 * SECONDS, H, extra_checks: Dm.@new<datum_callback>(this, nameof(is_wielded))))) //placed on chest and short delay to shock for dramatic effect, revive time is 5sec total
@@ -783,7 +784,7 @@ public partial class obj_item_shockpaddles : obj_item
                     {
                         if (Dm.truthy(Dm.bitand(C.body_parts_covered, CHEST)) && Dm.truthy(Dm.bitand(C.clothing_flags, THICKMATERIAL))) //check to see if something is obscuring their chest.
                         {
-                            user.audible_message(span_warning(I18n.T("[] buzzes: Patient's chest is obscured. Operation aborted.", speaker)));
+                            user.audible_message(span_warning(I18n.T(Tx.buzzes_patients_chest_is_obscured_operat, speaker)));
                             playsound(this, Dm.resource("sound/machines/defib/defib_failed.ogg"), 50, FALSE);
                             do_cancel();
                             return;
@@ -797,7 +798,7 @@ public partial class obj_item_shockpaddles : obj_item
                 }
                 if (H.stat == DEAD)
                 {
-                    H.visible_message(span_warning(I18n.T("[]'s body convulses a bit.", H)));
+                    H.visible_message(span_warning(I18n.T(Tx.s_body_convulses_a_bit, H)));
                     playsound(this, SFX_BODYFALL, 50, TRUE);
                     playsound(this, Dm.resource("sound/machines/defib/defib_zap.ogg"), 75, TRUE, -1);
                     await shock_pulling(30, H);
@@ -808,40 +809,40 @@ public partial class obj_item_shockpaddles : obj_item
                     switch (Dm.num(defib_result))
                     {
                         case DEFIB_FAIL_SUICIDE:
-                            fail_reason = I18n.T("Recovery of patient impossible. Further attempts futile.");
+                            fail_reason = I18n.T(Tx.recovery_of_patient_impossible_further_a);
                             break;
                         case DEFIB_FAIL_NO_HEART:
-                            fail_reason = I18n.T("Patient's heart is missing.");
+                            fail_reason = I18n.T(Tx.patients_heart_is_missing);
                             break;
                         case DEFIB_FAIL_FAILING_HEART:
-                            fail_reason = I18n.T("Patient's heart too damaged, replace or repair and try again.");
+                            fail_reason = I18n.T(Tx.patients_heart_too_damaged_replace_or_re);
                             break;
                         case DEFIB_FAIL_TISSUE_DAMAGE:
-                            fail_reason = I18n.T("Tissue damage too severe, repair and try again.");
+                            fail_reason = I18n.T(Tx.tissue_damage_too_severe_repair_and_try);
                             break;
                         case DEFIB_FAIL_HUSK:
-                            fail_reason = I18n.T("Patient's body is a mere husk, repair and try again.");
+                            fail_reason = I18n.T(Tx.patients_body_is_a_mere_husk_repair);
                             break;
                         case DEFIB_FAIL_FAILING_BRAIN:
-                            fail_reason = I18n.T("Patient's brain is too damaged, repair and try again.");
+                            fail_reason = I18n.T(Tx.patients_brain_is_too_damaged_repair_and);
                             break;
                         case DEFIB_FAIL_NO_INTELLIGENCE:
-                            fail_reason = I18n.T("No intelligence pattern can be detected in patient's brain. Further attempts futile.");
+                            fail_reason = I18n.T(Tx.no_intelligence_pattern_can_be_detected);
                             break;
                         case DEFIB_FAIL_NO_BRAIN:
-                            fail_reason = I18n.T("Patient's brain is missing. Further attempts futile.");
+                            fail_reason = I18n.T(Tx.patients_brain_is_missing_further_attemp);
                             break;
                         case DEFIB_FAIL_BLACKLISTED:
-                            fail_reason = I18n.T("Patient has been blacklisted from revival. Further attempts futile.");
+                            fail_reason = I18n.T(Tx.patient_has_been_blacklisted_from_reviva);
                             break;
                         case DEFIB_FAIL_GOLEM:
-                            fail_reason = I18n.T("Patient is constructed from inorganic materials. Further attempts futile, though manual reconstruction is possible.");
+                            fail_reason = I18n.T(Tx.patient_is_constructed_from_inorganic_ma);
                             break;
                     }
 
                     if (Dm.truthy(fail_reason))
                     {
-                        user.visible_message(span_warning(I18n.T("[] buzzes: Resuscitation failed - []", speaker, fail_reason)));
+                        user.visible_message(span_warning(I18n.T(Tx.buzzes_resuscitation_failed, speaker, fail_reason)));
                         playsound(this, Dm.resource("sound/machines/defib/defib_failed.ogg"), 50, FALSE);
                     }
                     else
@@ -866,7 +867,7 @@ public partial class obj_item_shockpaddles : obj_item
                         }
                         if (Dm.truthy(need_mob_update))
                             await H.updatehealth(); // Previous "adjust" procs don't update health, so we do it manually.
-                        user.visible_message(span_notice(I18n.T("[] pings: Resuscitation successful.", speaker)));
+                        user.visible_message(span_notice(I18n.T(Tx.pings_resuscitation_successful, speaker)));
                         playsound(this, Dm.resource("sound/machines/defib/defib_success.ogg"), 50, FALSE);
                         H.set_heartattack(FALSE);
                         if (Dm.eq(defib_result, DEFIB_POSSIBLE))
@@ -887,7 +888,7 @@ public partial class obj_item_shockpaddles : obj_item
                 }
                 else if (!Dm.truthy(H.get_organ_by_type(typeof(obj_item_organ_heart))))
                 {
-                    user.visible_message(span_warning(I18n.T("[] buzzes: Patient's heart is missing. Operation aborted.", speaker)));
+                    user.visible_message(span_warning(I18n.T(Tx.buzzes_patients_heart_is_missing_operati, speaker)));
                     playsound(this, Dm.resource("sound/machines/defib/defib_failed.ogg"), 50, FALSE);
                 }
                 else if (Dm.truthy(H.undergoing_cardiac_arrest()))
@@ -897,16 +898,16 @@ public partial class obj_item_shockpaddles : obj_item
                     {
                         H.set_heartattack(FALSE);
                         do_success();
-                        user.visible_message(span_notice(I18n.T("[] pings: Patient's heart is now beating again.", speaker)));
+                        user.visible_message(span_notice(I18n.T(Tx.pings_patients_heart_is_now_beating_agai, speaker)));
                     }
                     else
                     {
-                        user.visible_message(span_warning(I18n.T("[] buzzes: Resuscitation failed, heart damage detected.", speaker)));
+                        user.visible_message(span_warning(I18n.T(Tx.buzzes_resuscitation_failed_heart_damage, speaker)));
                     }
                 }
                 else if (Dm.truthy(H.has_status_effect(typeof(datum_status_effect_heart_attack))))
                 {
-                    user.visible_message(span_notice(I18n.T("[] pings: Patient's heart has stabilized, further applications may be necessary.", speaker)));
+                    user.visible_message(span_notice(I18n.T(Tx.pings_patients_heart_has_stabilized_furt, speaker)));
                     if (Dm.truthy(H._listen_lookup?[COMSIG_HEARTATTACK_DEFIB]))
                         H._SendSignal(COMSIG_HEARTATTACK_DEFIB, Dm.list(H));
                     playsound(this, Dm.resource("sound/machines/defib/defib_zap.ogg"), 50, TRUE, -1);
@@ -914,7 +915,7 @@ public partial class obj_item_shockpaddles : obj_item
                 }
                 else
                 {
-                    user.visible_message(span_warning(I18n.T("[] buzzes: Patient is not in a valid state. Operation aborted.", speaker)));
+                    user.visible_message(span_warning(I18n.T(Tx.buzzes_patient_is_not_in_a_valid, speaker)));
                     playsound(this, Dm.resource("sound/machines/defib/defib_failed.ogg"), 50, FALSE);
                 }
             }

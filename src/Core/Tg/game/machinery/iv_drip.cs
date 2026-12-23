@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_iv_drip;
 
 namespace Anomaly.Core.Tg;
 
@@ -219,26 +220,26 @@ public partial class obj_machinery_iv_drip : obj_machinery
     {
         if (!isliving(user))
         {
-            to_chat(user, span_warning(I18n.T("You can't do that!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_do_that)));
             return null;
         }
         if (get_reagents() == null)
         {
-            to_chat(user, span_warning(I18n.T("There's nothing attached to the IV drip!")));
+            to_chat(user, span_warning(I18n.T(Tx.theres_nothing_attached_to_the_iv_drip)));
             return null;
         }
         if (!Dm.truthy(target.is_injectable(user)))
         {
-            to_chat(user, span_warning(I18n.T("Can't inject into this!")));
+            to_chat(user, span_warning(I18n.T(Tx.cant_inject_into_this)));
             return null;
         }
         if (attachment != null)
         {
-            visible_message(span_warning(I18n.T("[] is detached from [].", attachment.attached_to, this)));
+            visible_message(span_warning(I18n.T(Tx.is_detached_from, attachment.attached_to, this)));
             QDEL_NULL(ref attachment);
             update_appearance(UPDATE_ICON);
         }
-        user.visible_message(span_warning(I18n.T("[] attaches [] to [].", user, this, target)), span_notice(I18n.T("You attach [] to [].", this, target)));
+        user.visible_message(span_warning(I18n.T(Tx.attaches_to, user, this, target)), span_notice(I18n.T(Tx.you_attach_to, this, target)));
         await attach_iv(target, user);
         return null;
     }
@@ -254,7 +255,7 @@ public partial class obj_machinery_iv_drip : obj_machinery
 
         if (reagent_container != null)
         {
-            balloon_alert(user, I18n.T("not empty!"));
+            balloon_alert(user, I18n.T(Tx.not_empty));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -262,7 +263,7 @@ public partial class obj_machinery_iv_drip : obj_machinery
             return ITEM_INTERACT_BLOCKING;
 
         reagent_container = tool;
-        balloon_alert(user, I18n.T("attached"));
+        balloon_alert(user, I18n.T(Tx.attached));
         user.log_message(Dm.text("attached a [] to [] at [] containing ([])", tool, this, AREACOORD(this), ((datum_reagents)reagent_container.reagents).get_reagent_log_string()), LOG_ATTACK);
         add_fingerprint(user);
         update_appearance(UPDATE_ICON);
@@ -274,12 +275,12 @@ public partial class obj_machinery_iv_drip : obj_machinery
     {
         if (transfer_rate > MIN_IV_TRANSFER_RATE)
         {
-            balloon_alert(user, I18n.T("flow minimized"));
+            balloon_alert(user, I18n.T(Tx.flow_minimized));
             set_transfer_rate(MIN_IV_TRANSFER_RATE);
         }
         else
         {
-            balloon_alert(user, I18n.T("flow maximized"));
+            balloon_alert(user, I18n.T(Tx.flow_maximized));
             set_transfer_rate(MAX_IV_TRANSFER_RATE);
         }
         playsound(this, Dm.resource("sound/machines/click.ogg"), 50, TRUE);
@@ -306,14 +307,14 @@ public partial class obj_machinery_iv_drip : obj_machinery
             if (isliving(attached_to))
             {
                 mob_living_carbon attached_mob = attached_to as mob_living_carbon;
-                to_chat(attached_to, span_userdanger(I18n.T("The IV drip needle is ripped out of you, leaving an open bleeding wound!")));
+                to_chat(attached_to, span_userdanger(I18n.T(Tx.the_iv_drip_needle_is_ripped_out)));
                 DmList arm_zones = shuffle(Dm.list(BODY_ZONE_R_ARM, BODY_ZONE_L_ARM)) as DmList;
                 obj_item_bodypart chosen_limb = (attached_mob.get_bodypart(arm_zones[1] as string) is var l1 && Dm.truthy(l1) ? l1 : attached_mob.get_bodypart(arm_zones[2] as string) is var l2 && Dm.truthy(l2) ? l2 : attached_mob.get_bodypart(BODY_ZONE_CHEST)) as obj_item_bodypart;
                 Waiting.NoSleep(attached_mob.apply_damage(3, BRUTE, chosen_limb, wound_bonus: CANT_WOUND));
                 Waiting.NoSleep(attached_mob.cause_wound_of_type_and_severity(WOUND_PIERCE, chosen_limb, WOUND_SEVERITY_MODERATE, wound_source: "IV needle"));
             }
             else
-                visible_message(span_warning(I18n.T("[] is detached from [].", attached_to, this)));
+                visible_message(span_warning(I18n.T(Tx.is_detached_from, attached_to, this)));
 
             detach_iv();
             return PROCESS_KILL;
@@ -344,14 +345,14 @@ public partial class obj_machinery_iv_drip : obj_machinery
             if (!Dm.truthy(amount))
             {
                 set_transfer_rate(MIN_IV_TRANSFER_RATE);
-                audible_message(span_hear(I18n.T("[] pings.", this)));
+                audible_message(span_hear(I18n.T(Tx.pings, this)));
                 return null;
             }
 
             // If the human is losing too much blood, beep.
             if (Dm.num(attached_mob.get_blood_volume(apply_modifiers: TRUE)) < BLOOD_VOLUME_SAFE && prob(5))
             {
-                audible_message(span_hear(I18n.T("[] beeps loudly.", this)));
+                audible_message(span_hear(I18n.T(Tx.beeps_loudly, this)));
                 playsound(loc, Dm.resource("sound/machines/beep/twobeep_high.ogg"), 50, TRUE);
             }
             atom_movable target = Dm.truthy(use_internal_storage) ? this : reagent_container;
@@ -377,7 +378,7 @@ public partial class obj_machinery_iv_drip : obj_machinery
     {
         if (attachment != null)
         {
-            visible_message(span_notice(I18n.T("[] is detached from [].", attachment.attached_to, this)));
+            visible_message(span_notice(I18n.T(Tx.is_detached_from, attachment.attached_to, this)));
             detach_iv();
         }
         else if (reagent_container != null)
@@ -393,13 +394,13 @@ public partial class obj_machinery_iv_drip : obj_machinery
     {
         if (isliving(target))
         {
-            user.visible_message(span_warning(I18n.T("[] begins attaching [] to []...", usr, this, target)), span_warning(I18n.T("You begin attaching [] to [].", this, target)));
+            user.visible_message(span_warning(I18n.T(Tx.begins_attaching_to, usr, this, target)), span_warning(I18n.T(Tx.you_begin_attaching_to, this, target)));
             if (!Dm.truthy(await do_after(usr, 1 * SECONDS, target)))
                 return;
         }
         else
             mode = IV_INJECTING;
-        usr.visible_message(span_warning(I18n.T("[] attaches [] to [].", usr, this, target)), span_notice(I18n.T("You attach [] to [].", this, target)));
+        usr.visible_message(span_warning(I18n.T(Tx.attaches_to, usr, this, target)), span_notice(I18n.T(Tx.you_attach_to, this, target)));
         datum_reagents container = (datum_reagents)get_reagents();
         log_combat(usr, target, "attached", this, Dm.text("containing: ([])", container.get_reagent_log_string()));
         add_fingerprint(usr);
@@ -423,7 +424,7 @@ public partial class obj_machinery_iv_drip : obj_machinery
     {
         if (attachment != null)
         {
-            visible_message(span_notice(I18n.T("[] is detached from [].", attachment.attached_to, this)));
+            visible_message(span_notice(I18n.T(Tx.is_detached_from, attachment.attached_to, this)));
             if (isliving(attachment.attached_to))
             {
                 mob_living attached_mob = (mob_living)attachment.attached_to;
@@ -459,7 +460,7 @@ public partial class obj_machinery_iv_drip : obj_machinery
     {
         if (!isliving(usr))
         {
-            to_chat(usr, span_warning(I18n.T("You can't do that!")));
+            to_chat(usr, span_warning(I18n.T(Tx.you_cant_do_that)));
             return;
         }
         if (!Dm.truthy(await usr.can_perform_action(this)))
@@ -470,7 +471,7 @@ public partial class obj_machinery_iv_drip : obj_machinery
         {
             if (attachment != null)
             {
-                visible_message(span_warning(I18n.T("[] is detached from [].", attachment?.attached_to, this)));
+                visible_message(span_warning(I18n.T(Tx.is_detached_from, attachment?.attached_to, this)));
                 detach_iv();
             }
             await reagent_container.forceMove((atom)drop_location());
@@ -493,7 +494,7 @@ public partial class obj_machinery_iv_drip : obj_machinery
     {
         if (!isliving(usr))
         {
-            to_chat(usr, span_warning(I18n.T("You can't do that!")));
+            to_chat(usr, span_warning(I18n.T(Tx.you_cant_do_that)));
             return;
         }
         if (!Dm.truthy(await usr.can_perform_action(this)) || Dm.truthy(usr.incapacitated))
@@ -511,7 +512,7 @@ public partial class obj_machinery_iv_drip : obj_machinery
         }
         mode = Dm.not(mode);
         update_appearance(UPDATE_ICON);
-        to_chat(usr, span_notice(I18n.T("The IV drip is now [].", Dm.truthy(mode) ? I18n.T("injecting") : I18n.T("taking blood"))));
+        to_chat(usr, span_notice(I18n.T(Tx.the_iv_drip_is_now, Dm.truthy(mode) ? I18n.T(Tx.injecting) : I18n.T(Tx.taking_blood))));
     }
 
     // tg: code/game/machinery/iv_drip.dm:361
@@ -521,22 +522,22 @@ public partial class obj_machinery_iv_drip : obj_machinery
         if (Dm.num(get_dist(user, this)) > 2)
             return dot;
 
-        Dm.append(ref dot, I18n.T("[] is [].", this, Dm.truthy(mode) ? I18n.T("injecting") : I18n.T("taking blood")));
+        Dm.append(ref dot, I18n.T(Tx.@is, this, Dm.truthy(mode) ? I18n.T(Tx.injecting) : I18n.T(Tx.taking_blood)));
 
         if (reagent_container != null)
         {
             datum_reagents container_reagents = reagent_container.reagents as datum_reagents;
             if (container_reagents != null && Dm.truthy(container_reagents.reagent_list.len))
-                Dm.append(ref dot, span_notice(I18n.T("Attached is \\a [] with [] units of liquid.", reagent_container, container_reagents.total_volume)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.attached_is_with_units_of_liquid, reagent_container, container_reagents.total_volume)));
             else
-                Dm.append(ref dot, span_notice(I18n.T("Attached is an empty [].", reagent_container.name)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.attached_is_an_empty, reagent_container.name)));
         }
         else if (Dm.truthy(use_internal_storage))
-            Dm.append(ref dot, span_notice(I18n.T("It has an internal chemical storage.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_an_internal_chemical_storage)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("No chemicals are attached.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.no_chemicals_are_attached)));
 
-        Dm.append(ref dot, span_notice(I18n.T("[] is connected.", attachment != null ? attachment.attached_to : I18n.T("Nothing"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.is_connected, attachment != null ? attachment.attached_to : I18n.T(Tx.nothing))));
         return dot;
     }
 }

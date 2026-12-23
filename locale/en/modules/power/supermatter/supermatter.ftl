@@ -1,0 +1,9 @@
+you-get-headaches-just-from-looking-at = You get headaches just from looking at it.
+the-taste-is-overwhelming-and-indescriba = The taste is overwhelming and indescribable!
+it-could-use-a-little-more-sodium = It could use a little more Sodium Chloride...
+radiating-both-festive-cheer-and-actual = Radiating both festive cheer and actual radiation, it has a dazzling spectacle lights wrapped lovingly around the base transforming it from a potential doomsday device into a cosmic yuletide centerpiece.
+melts-through = { $a1 } melts through { $a2 }!
+has-begun-the-delamination-process = { $a1 } has begun the delamination process!
+meltdown-incoming = Meltdown Incoming
+warning-projected-time-until-full-crysta = WARNING: Projected time until full crystal delamination significantly lower than expected. Please inspect crystal for structural abnormalities or sabotage!
+theres-a-santa-hat-placed-atop-it = There's a santa hat placed atop it. How it got there without being dusted is a mystery.

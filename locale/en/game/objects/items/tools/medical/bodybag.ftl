@@ -1,0 +1,10 @@
+is-crawling-into-it-looks-like-trying = { $a1 } is crawling into { $a2 }! It looks like { $a3 } trying to commit suicide!
+you-can-make-out-the-shape-of = You can make out the shape{ $a1 } of { $a2 } object{ $a3 } through the fabric.
+you-suddenly-feel-the-space-around-you = You suddenly feel the space around you torn apart! You're free!
+you-suddenly-feel-air-around-you-youre = You suddenly feel air around you! You're free!
+you-cant-get-out-while-youre-restrained = You can't get out while you're restrained like this!
+you-claw-at-the-fabric-of-trying = You claw at the fabric of { $a1 }, trying to tear it open...
+someone-starts-trying-to-break-free-of = Someone starts trying to break free of { $a1 }!
+the-pressure-subsides-it-seems-that-they = The pressure subsides. It seems that they've stopped resisting...
+suddenly-appears-in-front-of = { $a1 } suddenly appears in front of { $a2 }!
+breaks-free-of = { $a1 } breaks free of { $a2 }!

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.__HELPERS_names;
 
 namespace Anomaly.Core.Tg;
 
@@ -555,46 +556,46 @@ public static partial class GlobalProcs
     {
         object sw__1 = tool_behaviour;
         if (Dm.eq(sw__1, TOOL_CROWBAR))
-            return I18n.T("a crowbar");
+            return I18n.T(Tx.a_crowbar);
         else if (Dm.eq(sw__1, TOOL_MULTITOOL))
-            return I18n.T("a multitool");
+            return I18n.T(Tx.a_multitool);
         else if (Dm.eq(sw__1, TOOL_SCREWDRIVER))
-            return I18n.T("a screwdriver");
+            return I18n.T(Tx.a_screwdriver);
         else if (Dm.eq(sw__1, TOOL_WIRECUTTER))
-            return I18n.T("a pair of wirecutters");
+            return I18n.T(Tx.a_pair_of_wirecutters);
         else if (Dm.eq(sw__1, TOOL_WRENCH))
-            return I18n.T("a wrench");
+            return I18n.T(Tx.a_wrench);
         else if (Dm.eq(sw__1, TOOL_WELDER))
-            return I18n.T("a welder");
+            return I18n.T(Tx.a_welder);
         else if (Dm.eq(sw__1, TOOL_ANALYZER))
-            return I18n.T("an analyzer tool");
+            return I18n.T(Tx.an_analyzer_tool);
         else if (Dm.eq(sw__1, TOOL_MINING))
-            return I18n.T("a mining implement");
+            return I18n.T(Tx.a_mining_implement);
         else if (Dm.eq(sw__1, TOOL_SHOVEL))
-            return I18n.T("a digging tool");
+            return I18n.T(Tx.a_digging_tool);
         else if (Dm.eq(sw__1, TOOL_RETRACTOR))
-            return I18n.T("a retractor");
+            return I18n.T(Tx.a_retractor);
         else if (Dm.eq(sw__1, TOOL_HEMOSTAT))
-            return I18n.T("something to clamp bleeding");
+            return I18n.T(Tx.something_to_clamp_bleeding);
         else if (Dm.eq(sw__1, TOOL_CAUTERY))
-            return I18n.T("a cautery");
+            return I18n.T(Tx.a_cautery);
         else if (Dm.eq(sw__1, TOOL_DRILL))
-            return I18n.T("a drilling tool");
+            return I18n.T(Tx.a_drilling_tool);
         else if (Dm.eq(sw__1, TOOL_SCALPEL))
-            return I18n.T("a fine cutting tool");
+            return I18n.T(Tx.a_fine_cutting_tool);
         else if (Dm.eq(sw__1, TOOL_SAW))
-            return I18n.T("a saw");
+            return I18n.T(Tx.a_saw);
         else if (Dm.eq(sw__1, TOOL_BONESET))
-            return I18n.T("a bone setter");
+            return I18n.T(Tx.a_bone_setter);
         else if (Dm.eq(sw__1, TOOL_KNIFE))
-            return I18n.T("a cutting tool");
+            return I18n.T(Tx.a_cutting_tool);
         else if (Dm.eq(sw__1, TOOL_BLOODFILTER))
-            return I18n.T("a blood filter");
+            return I18n.T(Tx.a_blood_filter);
         else if (Dm.eq(sw__1, TOOL_ROLLINGPIN))
-            return I18n.T("a rolling pin");
+            return I18n.T(Tx.a_rolling_pin);
         else if (Dm.eq(sw__1, TOOL_RUSTSCRAPER))
-            return I18n.T("a rust scraper");
+            return I18n.T(Tx.a_rust_scraper);
         else
-            return I18n.T("something... but the gods didn't set this up right (Please report this bug)");
+            return I18n.T(Tx.something_but_the_gods_didnt_set_this);
     }
 }

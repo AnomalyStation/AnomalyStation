@@ -1,0 +1,12 @@
+start-to-melt-from-the-heat = { $a1 } start\s to melt from the heat!
+melt-away-into-plastic-goo = { $a1 } melt\s away into plastic goo!
+are-screwed-to-the-floor = { $a1 } are <b>screwed</b> to the floor.
+are-no-longer-screwed-to-the-floor = { $a1 } are no longer <i>screwed</i> to the floor, and the flaps can be <b>cut</b> apart.
+the-floor = { $a1 } { $a2 } the floor.
+you-start-to-the-floor = You start to { $a1 } the floor...
+you-hear-rustling-noises = You hear rustling noises.
+you-the-floor = You { $a1 } the floor.
+cuts-apart = { $a1 } cuts apart { $a2 }.
+you-start-to-cut-apart = You start to cut apart { $a1 }.
+you-hear-cutting = You hear cutting.
+you-cut-apart = You cut apart { $a1 }.

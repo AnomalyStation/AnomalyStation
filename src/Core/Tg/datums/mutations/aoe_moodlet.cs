@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_mutations_aoe_moodlet;
 
 namespace Anomaly.Core.Tg;
 
@@ -123,7 +124,7 @@ public partial class datum_mood_event_seen_ugly_mutation : datum_mood_event
     public override async DmTask add_effects(params object[] __extra)
     {
         mob mutant = Dm.arg<mob>(__extra, 0);
-        description = I18n.T("Something is seriously wrong with []!", Dm.truthy(mutant) ? mutant : I18n.T("that guy"));
+        description = I18n.T(Tx.something_is_seriously_wrong_with, Dm.truthy(mutant) ? mutant : I18n.T(Tx.that_guy));
     }
 }
 
@@ -135,7 +136,7 @@ public partial class datum_mood_event_seen_ugly_mutation_weak : datum_mood_event
     public override async DmTask add_effects(params object[] __extra)
     {
         mob mutant = Dm.arg<mob>(__extra, 0);
-        description = I18n.T("Something looks wrong about [].", Dm.truthy(mutant) ? mutant : I18n.T("that guy"));
+        description = I18n.T(Tx.something_looks_wrong_about, Dm.truthy(mutant) ? mutant : I18n.T(Tx.that_guy));
     }
 }
 
@@ -157,7 +158,7 @@ public partial class datum_mood_event_seen_pretty_mutation : datum_mood_event
     public override async DmTask add_effects(params object[] __extra)
     {
         mob mutant = Dm.arg<mob>(__extra, 0);
-        description = I18n.T("[] looks pretty good - must be a new haircut or something.", Dm.truthy(mutant) ? mutant : I18n.T("That person"));
+        description = I18n.T(Tx.looks_pretty_good_must_be_a_new, Dm.truthy(mutant) ? mutant : I18n.T(Tx.that_person));
     }
 }
 
@@ -169,6 +170,6 @@ public partial class datum_mood_event_seen_pretty_mutation_weak : datum_mood_eve
     public override async DmTask add_effects(params object[] __extra)
     {
         mob mutant = Dm.arg<mob>(__extra, 0);
-        description = I18n.T("[] looks alright - it must be the lighting in here.", Dm.truthy(mutant) ? mutant : I18n.T("That person"));
+        description = I18n.T(Tx.looks_alright_it_must_be_the_lighting, Dm.truthy(mutant) ? mutant : I18n.T(Tx.that_person));
     }
 }

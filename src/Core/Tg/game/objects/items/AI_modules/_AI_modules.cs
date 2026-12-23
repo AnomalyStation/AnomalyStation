@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_AI_modules__AI_modules;
 
 namespace Anomaly.Core.Tg;
 
@@ -121,7 +122,7 @@ public partial class obj_item_ai_module_law : obj_item_ai_module
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(ioned))
-            Dm.append(ref dot, I18n.T("This module has been damaged and should be repaired with a [].", EXAMINE_HINT("multitool")));
+            Dm.append(ref dot, I18n.T(Tx.this_module_has_been_damaged_and_should, EXAMINE_HINT("multitool")));
 
         object examine_laws = display_laws();
         if (Dm.truthy(examine_laws))
@@ -134,10 +135,10 @@ public partial class obj_item_ai_module_law : obj_item_ai_module
     {
         if (!Dm.truthy(ioned))
             return NONE;
-        balloon_alert(user, I18n.T("repairing ion damage..."));
+        balloon_alert(user, I18n.T(Tx.repairing_ion_damage));
         if (!Dm.truthy(await tool.use_tool(ismachinery(loc) ? loc : this, user, 4 * SECONDS, volume: 25, extra_checks: Dm.@new<datum_callback>(this, nameof(multitool_cb), loc, user, tool))))
             return ITEM_INTERACT_BLOCKING;
-        balloon_alert(user, I18n.T("module repaired"));
+        balloon_alert(user, I18n.T(Tx.module_repaired));
         await set_ioned(FALSE);
         set_laws(saved_laws);
         saved_laws = null;
@@ -300,7 +301,7 @@ public partial class obj_item_ai_module_law_core : obj_item_ai_module_law
             // removing core laws temporarily stuns the silicon to let people swap cores without immediately getting blasted
             if (!Dm.truthy(await parent_rack.rack_stun(bot)))
                 continue;
-            to_chat(bot, span_userdanger(I18n.T("Core module removed. Recalculating directives...")));
+            to_chat(bot, span_userdanger(I18n.T(Tx.core_module_removed_recalculating_direct)));
         }
     }
 }

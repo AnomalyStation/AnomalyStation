@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_decals_turfdecal_weakpoint;
 
 namespace Anomaly.Core.Tg;
 
@@ -62,7 +63,7 @@ public partial class obj_effect_weakpoint : obj_effect
         object dot = base.ex_act(severity, target, __extra);
         if (Dm.num(severity) < required_strength)
         {
-            balloon_alert_to_hearers(I18n.T("*crack*"));
+            balloon_alert_to_hearers(I18n.T(Tx.crack));
             playsound(source: this, soundin: SFX_HULL_CREAKING, vol: 50, vary: TRUE, pressure_affected: FALSE, ignore_walls: TRUE);
             return dot; //return ominous sounds when we're under the threshold.
         }
@@ -96,10 +97,10 @@ public partial class obj_effect_weakpoint : obj_effect
     // tg: code/game/objects/effects/decals/turfdecal/weakpoint.dm:71
     public override async DmTask<object> welder_act(mob_living user = null, obj_item tool = null)
     {
-        to_chat(user, span_notice(I18n.T("You begin to strengthen []...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_to_strengthen, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, amount: 1, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
-        to_chat(user, span_notice(I18n.T("\\The [] is fully sealed, eliminating the risk of the weakpoint growing.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.is_fully_sealed_eliminating_the_risk_of, this)));
         qdel(this);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -112,7 +113,7 @@ public partial class obj_effect_weakpoint : obj_effect
             obj_item_stack_medical_wrap_sticky_tape duct_tape = (obj_item_stack_medical_wrap_sticky_tape)tool;
             if (!Dm.truthy(await duct_tape.use(1)))
                 return ITEM_INTERACT_BLOCKING;
-            to_chat(user, span_notice(I18n.T("\\The [] is sealed with a little elbow grease and a mound of [].", this, duct_tape)));
+            to_chat(user, span_notice(I18n.T(Tx.is_sealed_with_a_little_elbow_grease, this, duct_tape)));
             qdel(this);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -135,8 +136,8 @@ public partial class obj_effect_weakpoint : obj_effect
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        dot.Add(span_notice(I18n.T("\\The [] could be repaired with a welder.", this)));
-        dot.Add(span_warning(I18n.T("A strong enough explosion will cause [] to expand.", this)));
+        dot.Add(span_notice(I18n.T(Tx.could_be_repaired_with_a_welder, this)));
+        dot.Add(span_warning(I18n.T(Tx.a_strong_enough_explosion_will_cause_to, this)));
         return dot;
     }
 
@@ -260,9 +261,9 @@ public partial class turf : atom
         }
 
         notify_ghosts(
-            I18n.T("A new crack has been spawned in [].", get_area(this)),
+            I18n.T(Tx.a_new_crack_has_been_spawned_in, get_area(this)),
             source: pick(new_cracks) as atom,
-            header: I18n.T("Weakpoint created"),
+            header: I18n.T(Tx.weakpoint_created),
             ghost_sound: "sound/effects/hit_kick.ogg");
     }
 }

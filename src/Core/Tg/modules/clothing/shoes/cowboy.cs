@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_shoes_cowboy;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,7 +44,7 @@ public partial class obj_item_clothing_shoes_cowboy : obj_item_clothing_shoes
                 if (!Dm.truthy(target_zone)) //we broke their legs right on off!
                     break;
                 await occupant.forceMove(user.drop_location() as atom);
-                user.visible_message(span_warning(I18n.T("[] recoils as something slithers out of [].", user, this)), span_userdanger(I18n.T("You feel a sudden stabbing pain in your []!", pick(I18n.T("foot"), I18n.T("toe"), I18n.T("ankle")))));
+                user.visible_message(span_warning(I18n.T(Tx.recoils_as_something_slithers_out_of, user, this)), span_userdanger(I18n.T(Tx.you_feel_a_sudden_stabbing_pain_in, pick(I18n.T(Tx.foot), I18n.T(Tx.toe), I18n.T(Tx.ankle)))));
                 await ((mob_living)user).Knockdown(20); //Is one second paralyze better here? I feel you would fall on your ass in some fashion.
                 await occupant.UnarmedAttack(user, proximity_flag: TRUE);
             }
@@ -83,13 +84,13 @@ public partial class obj_item_clothing_shoes_cowboy : obj_item_clothing_shoes
             return dot;
         if (contents.len >= max_occupants)
         {
-            to_chat(user, span_warning(I18n.T("[] are full!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.are_full, this)));
             return dot;
         }
         if (istype(target, typeof(mob_living_basic_snake)) || istype(target, typeof(mob_living_basic_headslug)) || islarva(target))
         {
             await target.forceMove(this);
-            to_chat(user, span_notice(I18n.T("[] slithers into [].", target, this)));
+            to_chat(user, span_notice(I18n.T(Tx.slithers_into, target, this)));
         }
         return dot;
     }

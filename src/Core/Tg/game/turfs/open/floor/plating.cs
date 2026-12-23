@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_turfs_open_floor_plating;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,15 +45,15 @@ public partial class turf_open_floor_plating : turf_open_floor
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(broken) || Dm.truthy(burnt))
         {
-            Dm.append(ref dot, span_notice(I18n.T("It looks like the dents could be <i>welded</i> smooth.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_looks_like_the_dents_could_be)));
             return dot;
         }
         if (Dm.truthy(attachment_holes))
-            Dm.append(ref dot, span_notice(I18n.T("There are a few attachment holes for a new <i>tile</i> or reinforcement <i>rods</i>.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_are_a_few_attachment_holes_for)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("You might be able to build ontop of it with some <i>tiles</i>...")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_might_be_able_to_build_ontop)));
         if (Dm.truthy(upgradable))
-            Dm.append(ref dot, span_notice(I18n.T("You could probably make this plating more resilient with some plasteel.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_probably_make_this_plating_mor)));
         return dot;
     }
 
@@ -68,18 +69,18 @@ public partial class turf_open_floor_plating : turf_open_floor
         {
             if (Dm.truthy(broken) || Dm.truthy(burnt))
             {
-                to_chat(user, span_warning(I18n.T("Repair the plating first! Use a welding tool[] to fix the damage.", iscyborg(user) ? " or a plating repair tool" : "")));
+                to_chat(user, span_warning(I18n.T(Tx.repair_the_plating_first_use_a_welding, iscyborg(user) ? " or a plating repair tool" : "")));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             obj_item_stack_rods material = tool as obj_item_stack_rods;
             if (Dm.num(material.get_amount()) < 2)
             {
-                to_chat(user, span_warning(I18n.T("You need two rods to make a reinforced floor!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_two_rods_to_make_a)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            to_chat(user, span_notice(I18n.T("You begin reinforcing the floor...")));
+            to_chat(user, span_notice(I18n.T(Tx.you_begin_reinforcing_the_floor)));
             if (!Dm.truthy(await do_after(user, 3 * SECONDS, target: this)))
                 return ITEM_INTERACT_BLOCKING;
 
@@ -91,7 +92,7 @@ public partial class turf_open_floor_plating : turf_open_floor
             object placed = await place_on_top(typeof(turf_open_floor_engine), flags: CHANGETURF_INHERIT_AIR);
             playsound((placed ?? this) as atom, Dm.resource("sound/items/deconstruct.ogg"), 80, TRUE); // TURF-IDENTITY: src is the new floor
             await material.use(2);
-            to_chat(user, span_notice(I18n.T("You reinforce the floor.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_reinforce_the_floor)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -99,7 +100,7 @@ public partial class turf_open_floor_plating : turf_open_floor
         {
             if (Dm.truthy(broken) || Dm.truthy(burnt))
             {
-                balloon_alert(user, I18n.T("too damaged, use a welding[] tool!", iscyborg(user) ? "or plating repair " : ""));
+                balloon_alert(user, I18n.T(Tx.too_damaged_use_a_welding_tool, iscyborg(user) ? "or plating repair " : ""));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -107,7 +108,7 @@ public partial class turf_open_floor_plating : turf_open_floor
             {
                 foreach (mob sitter in Dm.each<mob>(blocker.buckled_mobs))
                 {
-                    to_chat(user, span_warning(I18n.T("Someone is buckled to \\the []! Unbuckle [] to move [] out of the way.", blocker, sitter, sitter.p_them())));
+                    to_chat(user, span_warning(I18n.T(Tx.someone_is_buckled_to_unbuckle_to_move, blocker, sitter, sitter.p_them())));
                     return ITEM_INTERACT_BLOCKING;
                 }
             }
@@ -122,7 +123,7 @@ public partial class turf_open_floor_plating : turf_open_floor
             if ((!Dm.truthy(broken) && !Dm.truthy(burnt)) || !Dm.truthy(await tool.use_tool(this, user, 0, volume: 80)))
                 return ITEM_INTERACT_BLOCKING;
 
-            to_chat(user, span_danger(I18n.T("You fix some dents on the broken plating.")));
+            to_chat(user, span_danger(I18n.T(Tx.you_fix_some_dents_on_the_broken)));
             icon_state = (string)base_icon_state;
             burnt = FALSE;
             broken = FALSE;
@@ -134,7 +135,7 @@ public partial class turf_open_floor_plating : turf_open_floor
         {
             if (Dm.truthy(broken) || Dm.truthy(burnt))
             {
-                balloon_alert(user, I18n.T("too damaged, use a welding[] tool!", iscyborg(user) ? "or plating repair " : ""));
+                balloon_alert(user, I18n.T(Tx.too_damaged_use_a_welding_tool, iscyborg(user) ? "or plating repair " : ""));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -142,7 +143,7 @@ public partial class turf_open_floor_plating : turf_open_floor
             if (Dm.num(sheets.get_amount()) < PLATE_REINFORCE_COST)
                 return ITEM_INTERACT_BLOCKING;
 
-            balloon_alert(user, I18n.T("reinforcing plating..."));
+            balloon_alert(user, I18n.T(Tx.reinforcing_plating));
             if (!Dm.truthy(await do_after(user, 12 * SECONDS, target: this)))
                 return ITEM_INTERACT_BLOCKING;
             // TURF-IDENTITY: as above
@@ -158,18 +159,18 @@ public partial class turf_open_floor_plating : turf_open_floor
         {
             if (Dm.truthy(broken) || Dm.truthy(burnt))
             {
-                to_chat(user, span_warning(I18n.T("Repair the plating first! Use a welding tool[] to fix the damage.", iscyborg(user) ? " or a plating repair tool" : "")));
+                to_chat(user, span_warning(I18n.T(Tx.repair_the_plating_first_use_a_welding, iscyborg(user) ? " or a plating repair tool" : "")));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             obj_item_stack_sheet_mineral_plastitanium sheet = tool as obj_item_stack_sheet_mineral_plastitanium;
             if (Dm.num(sheet.get_amount()) < 1)
             {
-                to_chat(user, span_warning(I18n.T("You are literally holding nothing."))); // finally a reasonable message
+                to_chat(user, span_warning(I18n.T(Tx.you_are_literally_holding_nothing))); // finally a reasonable message
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            balloon_alert(user, I18n.T("insulating flooring..."));
+            balloon_alert(user, I18n.T(Tx.insulating_flooring));
             if (!Dm.truthy(await do_after(user, 1.5f * SECONDS, target: this)))
                 return ITEM_INTERACT_BLOCKING;
 
@@ -180,8 +181,8 @@ public partial class turf_open_floor_plating : turf_open_floor
             object placed = await place_on_top(typeof(turf_open_floor_engine_insulation), flags: CHANGETURF_INHERIT_AIR);
             playsound((placed ?? this) as atom, Dm.resource("sound/items/deconstruct.ogg"), 80, TRUE); // TURF-IDENTITY: src is the new floor
             await sheet.use(1);
-            to_chat(user, span_notice(I18n.T("You insulate the floor.")));
-            balloon_alert(user, I18n.T("insulated!"));
+            to_chat(user, span_notice(I18n.T(Tx.you_insulate_the_floor)));
+            balloon_alert(user, I18n.T(Tx.insulated));
             return ITEM_INTERACT_SUCCESS;
         }
         return dot;
@@ -192,7 +193,7 @@ public partial class turf_open_floor_plating : turf_open_floor
     {
         if ((!Dm.truthy(broken) && !Dm.truthy(burnt)) || !Dm.truthy(await tool.use_tool(this, user, 0, volume: 80)))
             return NONE;
-        to_chat(user, span_danger(I18n.T("You fix some dents on the broken plating.")));
+        to_chat(user, span_danger(I18n.T(Tx.you_fix_some_dents_on_the_broken)));
         icon_state = (string)base_icon_state;
         burnt = FALSE;
         broken = FALSE;
@@ -245,7 +246,7 @@ public partial class turf_open_floor_plating_foam : turf_open_floor_plating
         obj lattice = Dm.locate<obj_structure_lattice>(this);
         if (Dm.truthy(lattice))
             qdel(lattice);
-        to_chat(user, span_notice(I18n.T("You reinforce the foamed plating with tiling.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_reinforce_the_foamed_plating_with_ti)));
         playsound(this, Dm.resource("sound/items/weapons/Genhit.ogg"), 50, TRUE);
         await ChangeTurf(typeof(turf_open_floor_plating), flags: CHANGETURF_INHERIT_AIR);
         return ITEM_INTERACT_SUCCESS;
@@ -259,12 +260,12 @@ public partial class turf_open_floor_plating_foam : turf_open_floor_plating
         await user.do_attack_animation(this);
         if (prob(Dm.num(attacking_item.force) * 20 - 25))
         {
-            user.visible_message(span_danger(Dm.text(I18n.T("[] smashes through []!"), user, this)),
-                span_danger(Dm.text(I18n.T("You smash through [] with []!"), this, attacking_item)));
+            user.visible_message(span_danger(Dm.text(I18n.T(Tx.smashes_through), user, this)),
+                span_danger(Dm.text(I18n.T(Tx.you_smash_through_with), this, attacking_item)));
             await ScrapeAway(flags: CHANGETURF_INHERIT_AIR);
         }
         else
-            to_chat(user, span_danger(Dm.text(I18n.T("You hit [], to no effect!"), this)));
+            to_chat(user, span_danger(Dm.text(I18n.T(Tx.you_hit_to_no_effect), this)));
         return null;
     }
 
@@ -328,11 +329,11 @@ public partial class turf_open_floor_plating_reinforced : turf_open_floor_platin
         switch (Dm.num(deconstruction_state))
         {
             case PLATE_INTACT:
-                return span_notice(I18n.T("The plating reinforcements are securely <b>bolted</b> in place."));
+                return span_notice(I18n.T(Tx.the_plating_reinforcements_are_securely));
             case PLATE_BOLTS_LOOSENED:
-                return span_notice(I18n.T("The plating reinforcement is <i>unscrewed</i> but <b>welded</b> firmly to the plating."));
+                return span_notice(I18n.T(Tx.the_plating_reinforcement_is_unscrewed_b));
             case PLATE_CUT:
-                return span_notice(I18n.T("The plating reinforcements have been <i>sliced through</i> but are still <b>loosely</b> held in place."));
+                return span_notice(I18n.T(Tx.the_plating_reinforcements_have_been_sli));
         }
         return null;
     }
@@ -350,7 +351,7 @@ public partial class turf_open_floor_plating_reinforced : turf_open_floor_platin
         user.changeNext_move(CLICK_CD_MELEE);
         if (!ISADVANCEDTOOLUSER(user))
         {
-            to_chat(user, span_warning(I18n.T("You don't have the dexterity to do this!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_have_the_dexterity_to_do)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -376,7 +377,7 @@ public partial class turf_open_floor_plating_reinforced : turf_open_floor_platin
             case PLATE_INTACT:
                 if (Dm.eq(tool_used.tool_behaviour, TOOL_WRENCH))
                 {
-                    balloon_alert(user, I18n.T("loosening bolts..."));
+                    balloon_alert(user, I18n.T(Tx.loosening_bolts));
                     if (Dm.truthy(await tool_used.use_tool(this, user as mob_living, 10 * SECONDS, volume: 100)))
                     {
                         turf_open_floor_plating_reinforced src = locate(cell_x, cell_y, cell_z) as turf_open_floor_plating_reinforced;
@@ -385,7 +386,7 @@ public partial class turf_open_floor_plating_reinforced : turf_open_floor_platin
                         src.deconstruction_state = PLATE_BOLTS_LOOSENED;
                         src.update_appearance(UPDATE_ICON);
                         src.drop_screws();
-                        src.balloon_alert(user, I18n.T("removed bolts"));
+                        src.balloon_alert(user, I18n.T(Tx.removed_bolts));
                     }
                     return TRUE;
                 }
@@ -398,7 +399,7 @@ public partial class turf_open_floor_plating_reinforced : turf_open_floor_platin
                 {
                     if (!Dm.truthy(tool_used.tool_start_check(user as mob_living, amount: 3)))
                         return null;
-                    balloon_alert(user, I18n.T("slicing..."));
+                    balloon_alert(user, I18n.T(Tx.slicing));
                     if (Dm.truthy(await tool_used.use_tool(this, user as mob_living, 15 * SECONDS, volume: 100)))
                     {
                         turf_open_floor_plating_reinforced src = locate(cell_x, cell_y, cell_z) as turf_open_floor_plating_reinforced;
@@ -406,13 +407,13 @@ public partial class turf_open_floor_plating_reinforced : turf_open_floor_platin
                             return TRUE;
                         src.deconstruction_state = PLATE_CUT;
                         src.update_appearance(UPDATE_ICON);
-                        src.balloon_alert(user, I18n.T("sliced through"));
+                        src.balloon_alert(user, I18n.T(Tx.sliced_through));
                     }
                     return TRUE;
                 }
                 if (Dm.eq(sw__1, TOOL_SCREWDRIVER))
                 {
-                    balloon_alert(user, I18n.T("securing bolts..."));
+                    balloon_alert(user, I18n.T(Tx.securing_bolts));
                     if (Dm.truthy(await tool_used.use_tool(this, user as mob_living, 15 * SECONDS, volume: 100)))
                     {
                         turf_open_floor_plating_reinforced src = locate(cell_x, cell_y, cell_z) as turf_open_floor_plating_reinforced;
@@ -420,7 +421,7 @@ public partial class turf_open_floor_plating_reinforced : turf_open_floor_platin
                             return TRUE;
                         src.deconstruction_state = PLATE_INTACT;
                         src.update_appearance(UPDATE_ICON);
-                        src.balloon_alert(user, I18n.T("secured"));
+                        src.balloon_alert(user, I18n.T(Tx.secured));
                     }
                     return TRUE;
                 }
@@ -432,13 +433,13 @@ public partial class turf_open_floor_plating_reinforced : turf_open_floor_platin
                 object sw__2 = tool_used.tool_behaviour;
                 if (Dm.eq(sw__2, TOOL_CROWBAR))
                 {
-                    balloon_alert(user, I18n.T("prying off..."));
+                    balloon_alert(user, I18n.T(Tx.prying_off));
                     if (Dm.truthy(await tool_used.use_tool(this, user as mob_living, 20 * SECONDS, volume: 100)))
                     {
                         turf_open_floor_plating_reinforced src = locate(cell_x, cell_y, cell_z) as turf_open_floor_plating_reinforced;
                         if (src == null || !Dm.eq(src.deconstruction_state, PLATE_CUT))
                             return TRUE;
-                        src.balloon_alert(user, I18n.T("pried off"));
+                        src.balloon_alert(user, I18n.T(Tx.pried_off));
                         Dm.@new<obj_item_stack_sheet_plasteel>(src, 2);
                         await src.ScrapeAway(flags: CHANGETURF_INHERIT_AIR);
                     }
@@ -448,7 +449,7 @@ public partial class turf_open_floor_plating_reinforced : turf_open_floor_platin
                 {
                     if (!Dm.truthy(tool_used.tool_start_check(user as mob_living, amount: 3)))
                         return null;
-                    balloon_alert(user, I18n.T("welding back on..."));
+                    balloon_alert(user, I18n.T(Tx.welding_back_on));
                     if (Dm.truthy(await tool_used.use_tool(this, user as mob_living, 15 * SECONDS, volume: 100)))
                     {
                         turf_open_floor_plating_reinforced src = locate(cell_x, cell_y, cell_z) as turf_open_floor_plating_reinforced;
@@ -456,7 +457,7 @@ public partial class turf_open_floor_plating_reinforced : turf_open_floor_platin
                             return TRUE;
                         src.deconstruction_state = PLATE_BOLTS_LOOSENED;
                         src.update_appearance(UPDATE_ICON);
-                        src.balloon_alert(user, I18n.T("welded back on"));
+                        src.balloon_alert(user, I18n.T(Tx.welded_back_on));
                     }
                     return TRUE;
                 }

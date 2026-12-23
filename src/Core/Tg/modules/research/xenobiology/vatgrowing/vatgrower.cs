@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_xenobiology_vatgrowing_vatgrower;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,7 +29,7 @@ public partial class obj_machinery_vatgrower : obj_machinery
         }
 
         Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_item_typechecks), TgState.Current.obj_machinery_vatgrower__Initialize__hovering_item_typechecks));
-        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_bare_hands), Dm.named("lmb_text", I18n.T("Toggle Resampler")), Dm.named("rmb_text", I18n.T("Flush Soup"))));
+        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_bare_hands), Dm.named("lmb_text", I18n.T(Tx.toggle_resampler)), Dm.named("rmb_text", I18n.T(Tx.flush_soup))));
         return dot;
     }
 
@@ -55,7 +56,7 @@ public partial class obj_machinery_vatgrower : obj_machinery
             if (!prob(10))
                 return null;
             playsound(loc, "sound/effects/slosh.ogg", 25, TRUE);
-            audible_message(pick(Dm.list(span_notice(I18n.T("[] grumbles!", this)), span_notice(I18n.T("[] makes a splashing noise!", this)), span_notice(I18n.T("[] sloshes!", this)))));
+            audible_message(pick(Dm.list(span_notice(I18n.T(Tx.grumbles, this)), span_notice(I18n.T(Tx.makes_a_splashing_noise, this)), span_notice(I18n.T(Tx.sloshes, this)))));
         }
         Waiting.NoSleep(use_energy(active_power_usage * Dm.num(seconds_per_tick)));
         return null;
@@ -99,7 +100,7 @@ public partial class obj_machinery_vatgrower : obj_machinery
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return dot;
         resampler_active = Dm.truthy(resampler_active) ? FALSE : TRUE;
-        balloon_alert(user, I18n.T("resampler []", Dm.truthy(resampler_active) ? I18n.T("activated") : I18n.T("deactivated")));
+        balloon_alert(user, I18n.T(Tx.resampler, Dm.truthy(resampler_active) ? I18n.T(Tx.activated) : I18n.T(Tx.deactivated)));
         update_appearance();
         return dot;
     }
@@ -112,13 +113,13 @@ public partial class obj_machinery_vatgrower : obj_machinery
             return dot;
         if (!Dm.truthy(anchored))
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
-        object warning = await tgui_alert(user, I18n.T("Are you sure you want to empty the soup container?"), I18n.T("Flush soup container?"), Dm.list(I18n.T("Flush"), I18n.T("Cancel")));
-        if (Dm.eq(warning, I18n.T("Flush")) && Dm.truthy(await user.can_perform_action(this)))
+        object warning = await tgui_alert(user, I18n.T(Tx.are_you_sure_you_want_to_empty), I18n.T(Tx.flush_soup_container), Dm.list(I18n.T(Tx.flush), I18n.T(Tx.cancel)));
+        if (Dm.eq(warning, I18n.T(Tx.flush)) && Dm.truthy(await user.can_perform_action(this)))
         {
             await (reagents as datum_reagents).clear_reagents();
             if (biological_sample != null)
                 QDEL_NULL(ref biological_sample);
-            balloon_alert(user, I18n.T("container empty"));
+            balloon_alert(user, I18n.T(Tx.container_empty));
         }
         update_appearance();
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
@@ -130,12 +131,12 @@ public partial class obj_machinery_vatgrower : obj_machinery
     {
         if (petri.sample == null)
         {
-            balloon_alert(user, I18n.T("dish empty"));
+            balloon_alert(user, I18n.T(Tx.dish_empty));
             return ITEM_INTERACT_FAILURE;
         }
         if (biological_sample != null)
         {
-            balloon_alert(user, I18n.T("already has a sample"));
+            balloon_alert(user, I18n.T(Tx.already_has_a_sample));
             return ITEM_INTERACT_FAILURE;
         }
         biological_sample = Dm.@new<datum_biological_sample>();
@@ -143,7 +144,7 @@ public partial class obj_machinery_vatgrower : obj_machinery
             Dm.append(ref biological_sample.micro_organisms, Waiting.NoSleep(Dm.new_async(m.type)));
         biological_sample.sample_layers = petri.sample.sample_layers;
         biological_sample.sample_color = petri.sample.sample_color;
-        balloon_alert(user, I18n.T("added sample"));
+        balloon_alert(user, I18n.T(Tx.added_sample));
         playsound(this, "sound/effects/bubbles/bubbles.ogg", 50, TRUE);
         update_appearance();
         RegisterSignal(biological_sample, COMSIG_SAMPLE_GROWTH_COMPLETED, nameof(on_sample_growth_completed));
@@ -157,7 +158,7 @@ public partial class obj_machinery_vatgrower : obj_machinery
         DmList dot = await base.examine(user, __extra) as DmList;
         if (biological_sample == null)
             return dot;
-        Dm.append(ref dot, span_notice(I18n.T("It seems to have a sample in it!")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_seems_to_have_a_sample_in)));
         foreach (object i in Dm.each(biological_sample.micro_organisms))
         {
             datum_micro_organism MO = i as datum_micro_organism;
@@ -219,7 +220,7 @@ public partial class obj_machinery_vatgrower : obj_machinery
             return FALSE;
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         playsound(this, SFX_SPARKS, 100, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
-        balloon_alert(user, I18n.T("resampling circuit overloaded"));
+        balloon_alert(user, I18n.T(Tx.resampling_circuit_overloaded));
         flick("growing_vat_emagged", this);
         return TRUE;
     }

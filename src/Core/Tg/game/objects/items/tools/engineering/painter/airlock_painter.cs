@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_tools_engineering_painter_airlock_painter;
 
 namespace Anomaly.Core.Tg;
 
@@ -54,12 +55,12 @@ public partial class obj_item_airlock_painter : obj_item
     {
         if (ink == null)
         {
-            balloon_alert(user, I18n.T("no cartridge!"));
+            balloon_alert(user, I18n.T(Tx.no_cartridge));
             return FALSE;
         }
         else if (ink.charges < 1)
         {
-            balloon_alert(user, I18n.T("out of ink!"));
+            balloon_alert(user, I18n.T(Tx.out_of_ink));
             return FALSE;
         }
         else
@@ -73,7 +74,7 @@ public partial class obj_item_airlock_painter : obj_item
 
         if (Dm.truthy(can_use(user)) && L != null)
         {
-            user.visible_message(span_suicide(I18n.T("[] is inhaling toner from []! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_inhaling_toner_from_it_looks_like, user, this, user.p_theyre())));
             // tg calls the item's generic use() here, not use_paint(): the toner is not spent; kept as tg has it.
             await use(user);
 
@@ -100,7 +101,7 @@ public partial class obj_item_airlock_painter : obj_item
 
             // TODO maybe add some colorful vomit?
 
-            user.visible_message(span_suicide(I18n.T("[] vomits out [] []!", user, user.p_their(), L)));
+            user.visible_message(span_suicide(I18n.T(Tx.vomits_out, user, user.p_their(), L)));
             playsound(user.loc, Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
 
             await L.forceMove(T);
@@ -109,14 +110,14 @@ public partial class obj_item_airlock_painter : obj_item
         }
         else if (Dm.truthy(can_use(user)) && L == null)
         {
-            user.visible_message(span_suicide(I18n.T("[] is spraying toner on []self from []! It looks like [] trying to commit suicide.", user, user.p_them(), this, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_spraying_toner_on_self_from_it, user, user.p_them(), this, user.p_theyre())));
             await ((datum_reagents)user.reagents).add_reagent(typeof(datum_reagent_colorful_reagent), 1);
             await ((datum_reagents)user.reagents).expose(user, TOUCH, 1);
             return TOXLOSS;
         }
         else
         {
-            user.visible_message(span_suicide(I18n.T("[] is trying to inhale toner from []! It might be a suicide attempt if [] had any toner.", user, this, this)));
+            user.visible_message(span_suicide(I18n.T(Tx.is_trying_to_inhale_toner_from_it, user, this, this)));
             return SHAME;
         }
     }
@@ -127,17 +128,17 @@ public partial class obj_item_airlock_painter : obj_item
         object dot = await base.examine(user, __extra);
         if (ink == null)
         {
-            Dm.append(ref dot, span_notice(I18n.T("It doesn't have a toner cartridge installed.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_doesnt_have_a_toner_cartridge_install)));
             return dot;
         }
-        string ink_level = I18n.T("high");
+        string ink_level = I18n.T(Tx.high);
         if (ink.charges < 1)
-            ink_level = I18n.T("empty");
+            ink_level = I18n.T(Tx.empty);
         else if ((ink.charges / ink.max_charges) <= 0.25f) //25%
-            ink_level = I18n.T("low");
+            ink_level = I18n.T(Tx.low);
         else if ((ink.charges / ink.max_charges) > 1) //Over 100% (admin var edit)
-            ink_level = I18n.T("dangerously high");
-        Dm.append(ref dot, span_notice(I18n.T("Its ink levels look [].", ink_level)));
+            ink_level = I18n.T(Tx.dangerously_high);
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_ink_levels_look, ink_level)));
         return dot;
     }
 
@@ -149,14 +150,14 @@ public partial class obj_item_airlock_painter : obj_item
 
         if (ink != null)
         {
-            to_chat(user, span_warning(I18n.T("[] already contains \\a []!", this, ink)));
+            to_chat(user, span_warning(I18n.T(Tx.already_contains, this, ink)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             return ITEM_INTERACT_BLOCKING;
 
-        to_chat(user, span_notice(I18n.T("You install [] into [].", tool, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_install_into, tool, this)));
         ink = tool as obj_item_toner;
         playsound(loc as atom, Dm.resource("sound/machines/click.ogg"), 50, TRUE);
         return ITEM_INTERACT_SUCCESS;
@@ -171,7 +172,7 @@ public partial class obj_item_airlock_painter : obj_item
         playsound(loc as atom, Dm.resource("sound/machines/click.ogg"), 50, TRUE);
         await ink.forceMove(user.drop_location() as atom);
         await user.put_in_hands(ink);
-        to_chat(user, span_notice(I18n.T("You remove [] from [].", ink, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_remove_from, ink, this)));
         ink = null;
         return CLICK_ACTION_SUCCESS;
     }

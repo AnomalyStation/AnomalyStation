@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_shell_assembly;
 
 namespace Anomaly.Core.Tg;
 
@@ -131,7 +132,7 @@ public partial class obj_item_assembly_wiremod : obj_item_assembly
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(dot, span_notice(I18n.T("You can also []secure [] by right-clicking it with a screwdriver, even if an integrated circuit is attached.", Dm.truthy(secured) ? "un" : "", this)));
+        Dm.append(dot, span_notice(I18n.T(Tx.you_can_also_secure_by_right_clicking, Dm.truthy(secured) ? "un" : "", this)));
         return dot;
     }
 

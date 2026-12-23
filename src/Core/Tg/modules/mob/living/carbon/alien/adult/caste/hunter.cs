@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_alien_adult_caste_hunter;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class mob_living_carbon_alien_adult_hunter : mob_living_carbon_al
             leap_icon.icon_state = Dm.text("leap_[]", Dm.truthy(leap_on_click) ? "on" : "off");
         await update_icons();
         if (Dm.truthy(message))
-            to_chat(this, span_noticealien(I18n.T("You will now [] enemies!", Dm.truthy(leap_on_click) ? I18n.T("leap at") : I18n.T("slash at"))));
+            to_chat(this, span_noticealien(I18n.T(Tx.you_will_now_enemies, Dm.truthy(leap_on_click) ? I18n.T(Tx.leap_at) : I18n.T(Tx.slash_at))));
         else
             return;
     }
@@ -53,13 +54,13 @@ public partial class mob_living_carbon_alien_adult_hunter : mob_living_carbon_al
 
         if (pounce_cooldown > world.time)
         {
-            to_chat(this, span_alertalien(I18n.T("You are too fatigued to pounce right now!")));
+            to_chat(this, span_alertalien(I18n.T(Tx.you_are_too_fatigued_to_pounce_right)));
             return;
         }
 
         if (!Dm.truthy(has_gravity()) || !Dm.truthy(A.has_gravity()))
         {
-            to_chat(this, span_alertalien(I18n.T("It is unsafe to leap without gravity!")));
+            to_chat(this, span_alertalien(I18n.T(Tx.it_is_unsafe_to_leap_without_gravity)));
             //It's also extremely buggy visually, so it's balance+bugfix
             return;
         }
@@ -107,12 +108,12 @@ public partial class mob_living_carbon_alien_adult_hunter : mob_living_carbon_al
                 if (ishuman(hit_atom))
                 {
                     mob_living_carbon_human H = hit_atom as mob_living_carbon_human;
-                    if (Dm.truthy(await H.check_block(this, 0, I18n.T("\\the []", this), attack_type: LEAP_ATTACK)))
+                    if (Dm.truthy(await H.check_block(this, 0, I18n.T(Tx.text, this), attack_type: LEAP_ATTACK)))
                         blocked = TRUE;
                 }
                 if (!Dm.truthy(blocked))
                 {
-                    L.visible_message(span_danger(I18n.T("[] pounces on []!", this, L)), span_userdanger(I18n.T("[] pounces on you!", this)));
+                    L.visible_message(span_danger(I18n.T(Tx.pounces_on, this, L)), span_userdanger(I18n.T(Tx.pounces_on_you, this)));
                     await L.Paralyze(5 * SECONDS);
                     await sleep(0.2f * SECONDS);//Runtime prevention (infinite bump() calls on hulks)
                     await step_towards(this, L);
@@ -124,7 +125,7 @@ public partial class mob_living_carbon_alien_adult_hunter : mob_living_carbon_al
             }
             else if (Dm.truthy(hit_atom.density) && !Dm.truthy(await hit_atom.CanPass(this, get_dir(hit_atom, this))))
             {
-                visible_message(span_danger(I18n.T("[] smashes into []!", this, hit_atom)), span_alertalien(I18n.T("[] smashes into []!", this, hit_atom)));
+                visible_message(span_danger(I18n.T(Tx.smashes_into, this, hit_atom)), span_alertalien(I18n.T(Tx.smashes_into, this, hit_atom)));
                 await Paralyze(40, ignore_canstun: TRUE);
             }
         }

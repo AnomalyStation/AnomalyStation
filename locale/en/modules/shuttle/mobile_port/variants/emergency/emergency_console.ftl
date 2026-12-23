@@ -1,0 +1,13 @@
+alt-click-on-this-to-attempt-to = Alt click on this to attempt to hijack the shuttle. This will take multiple tries (current: stage { $a1 }/{ $a2 }).
+it-will-take-you-seconds-to-reprogram = It will take you { $a1 } seconds to reprogram a stage of the shuttle's navigational firmware, and the console will undergo automated timed lockout for { $a2 } seconds after each stage.
+it-is-probably-best-to-fortify-your = It is probably best to fortify your position as to be uninterrupted during the attempt, given the automatic announcements..
+you-need-your-hands-free-before-you = You need your hands free before you can manipulate { $a1 }.
+you-manage-to-open-a-user-mode = You manage to open a user-mode shell on { $a1 }, and hundreds of lines of debugging output fly through your vision. It is probably best to leave this alone.
+the-flight-plans-for-the-shuttle-havent = The flight plans for the shuttle haven't been loaded yet, you can't hack this right now.
+the-emergency-shuttle-is-already-loaded = The emergency shuttle is already loaded with a corrupt navigational payload. What more do you want from it?
+you-to-override-s-navigational-protocols = You { $a1 } to override { $a2 }'s navigational protocols.
+begin = begin
+continue = continue
+you-reprogram-some-of-s-programming-putt = You reprogram some of { $a1 }'s programming, putting it on timeout for { $a2 } seconds.
+appears-to-be-tampering-with = { $a1 } appears to be tampering with { $a2 }.
+you-hear-someone-tapping-computer-keys = You hear someone tapping computer keys.

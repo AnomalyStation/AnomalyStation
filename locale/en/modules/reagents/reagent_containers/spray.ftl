@@ -1,0 +1,15 @@
+is-empty = { $a1 } is empty.
+is-full = { $a1 } is full.
+you-fill-with-units-of-the-contents = You fill \the { $a1 } with { $a2 } units of the contents of \the { $a3 }.
+not-enough-left = Not enough left!
+you-switch-the-nozzle-setting-to = You switch the nozzle setting to { $a1 }.
+are-you-sure-you-want-to-empty = Are you sure you want to empty that?
+empty-bottle = Empty Bottle:
+you-empty-onto-the-floor = You empty \the { $a1 } onto the floor.
+as-you-open-a-mist-spritzes-out = As you open { $a1 }, a mist spritzes out from inside!
+is-putting-the-nozzle-of-in-mouth = { $a1 } is putting the nozzle of \the { $a2 } in { $a3 } mouth. It looks like { $a4 } trying to commit suicide!
+pulls-the-trigger = { $a1 } pulls the trigger!
+pulls-the-trigger-but-is-empty = { $a1 } pulls the trigger...but \the { $a2 } is empty!
+decided-life-was-worth-living = { $a1 } decided life was worth living.
+begins-huffing-it-looks-like-getting-a = { $a1 } begins huffing \the { $a2 }! It looks like { $a3 } getting a dirty high!
+you-can-not-empty-this = You can not empty this!

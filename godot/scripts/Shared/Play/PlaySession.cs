@@ -149,7 +149,15 @@ public sealed class PlaySession : IDisposable
         if (_feed.Phase != FeedPhase.Playing)
         {
             _objectChunksSent = 0; // a new join's session starts at the server's own distance
+            _localizedSent = false; // and in English
             return;
+        }
+        // version 125: the server is told when this client shows another language, and again when that changes
+        bool localized = ShowsAnotherLanguage();
+        if (localized != _localizedSent)
+        {
+            _localizedSent = localized;
+            Send(Make(ActionKind.Language) with { Localized = localized });
         }
         if (_objectChunks != 0 && _objectChunks != _objectChunksSent)
         {
@@ -529,7 +537,7 @@ public sealed class PlaySession : IDisposable
     {
         if (!SayTypes.IsKnown(message.Type))
             return;
-        Send(new ActionMessage(Prediction.NewestSeq, ActionKind.Say, 0, ClickButton.None, ClickModifiers.None, message.Entry)
+        Send(new ActionMessage(Prediction.NewestSeq, ActionKind.Say, 0, ClickButton.None, ClickModifiers.None, Loc.SayKeys(message.Entry))
         {
             SayType = message.Type,
             SayChannel = message.Channel,
@@ -944,6 +952,10 @@ public sealed class PlaySession : IDisposable
     public int DropsSent { get; private set; }
 
     private int _objectChunks, _objectChunksSent;
+    private bool _localizedSent; // what the server was last told about this client's language
+
+    /// <summary>Whether this client shows a language other than English: the server is told, and then sends text records with its lines.</summary>
+    public Func<bool> ShowsAnotherLanguage = () => Loc.Current != null;
 
     /// <summary>
     /// Protocol version 117: the object distance in chunks of 8 tiles (the Graphics page's setting): how far the server sends the rooms the view sees,

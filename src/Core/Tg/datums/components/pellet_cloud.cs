@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_pellet_cloud;
 
 namespace Anomaly.Core.Tg;
 
@@ -351,7 +352,7 @@ public partial class datum_component_pellet_cloud : datum_component
 
         if (punishable_triggerer != null && prob(60))
         {
-            to_chat(punishable_triggerer, span_userdanger(I18n.T("Your plan to whack someone with a grenade on a stick backfires on you, literally!")));
+            to_chat(punishable_triggerer, span_userdanger(I18n.T(Tx.your_plan_to_whack_someone_with_a)));
             self_harm_radius_mult = 1; // we'll still give the guy who got hit some extra shredding, but not 3*radius
             pellet_delta += Dm.num(radius);
             for (float i = 1; i <= Dm.num(radius); i++)
@@ -378,17 +379,17 @@ public partial class datum_component_pellet_cloud : datum_component
             float r = Dm.num(radius);
             if (r > 4)
             {
-                martyr.visible_message(Dm.text("<b>[]</b>", span_danger(I18n.T("[] heroically covers \\the [] with [] body, absorbing a load of the shrapnel!", martyr, parent, martyr.p_their()))), span_userdanger(I18n.T("You heroically cover \\the [] with your body, absorbing a load of the shrapnel!", parent)));
+                martyr.visible_message(Dm.text("<b>[]</b>", span_danger(I18n.T(Tx.heroically_covers_with_body_absorbing_a, martyr, parent, martyr.p_their()))), span_userdanger(I18n.T(Tx.you_heroically_cover_with_your_body_abso, parent)));
                 magnitude_absorbed += round(r * 0.5f);
             }
             else if (r >= 2)
             {
-                martyr.visible_message(Dm.text("<b>[]</b>", span_danger(I18n.T("[] heroically covers \\the [] with [] body, absorbing some of the shrapnel!", martyr, parent, martyr.p_their()))), span_userdanger(I18n.T("You heroically cover \\the [] with your body, absorbing some of the shrapnel!", parent)));
+                martyr.visible_message(Dm.text("<b>[]</b>", span_danger(I18n.T(Tx.heroically_covers_with_body_absorbing_so, martyr, parent, martyr.p_their()))), span_userdanger(I18n.T(Tx.you_heroically_cover_with_your_body_abso_2, parent)));
                 magnitude_absorbed += 2;
             }
             else
             {
-                martyr.visible_message(Dm.text("<b>[]</b>", span_danger(I18n.T("[] heroically covers \\the [] with [] body, snuffing out the shrapnel!", martyr, parent, martyr.p_their()))), span_userdanger(I18n.T("You heroically cover \\the [] with your body, snuffing out the shrapnel!", parent)));
+                martyr.visible_message(Dm.text("<b>[]</b>", span_danger(I18n.T(Tx.heroically_covers_with_body_snuffing_out, martyr, parent, martyr.p_their()))), span_userdanger(I18n.T(Tx.you_heroically_cover_with_your_body_snuf, parent)));
                 magnitude_absorbed = r;
             }
 

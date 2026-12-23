@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_human_suicide;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,21 +42,21 @@ public partial class mob_living_carbon_human : mob_living_carbon
         switch (message_type)
         {
             case HUMAN_BRAIN_DAMAGE_SUICIDE_MESSAGE: // god damn this message is fucking stupid
-                suicide_message = I18n.T("[] pulls both arms outwards in front of [] chest and pumps them behind [] back, repeats this motion in a smaller range of motion down to [] hips two times once more all while sliding [] legs in a faux walking motion, claps [] hands together in front of [] while both [] knees knock together, pumps [] arms downward, pronating [] wrists and abducting [] fingers outward while crossing [] legs back and forth, repeats this motion again two times while keeping [] shoulders low and hunching over, does finger guns with right hand and left hand bent on [] hip while looking directly forward and putting [] left leg forward then crossing [] arms and leaning back a little while bending [] knees at an angle! It looks like [] trying to commit suicide.",
+                suicide_message = I18n.T(Tx.pulls_both_arms_outwards_in_front_of,
                     this, their, their, their, their, their, them, their, their, their, their, their, their, their, their, their, their, theyre);
                 break;
             case HUMAN_COMBAT_MODE_SUICIDE_MESSAGE:
                 suicide_message = pick(
-                    I18n.T("[] is attempting to bite [] tongue off! It looks like [] trying to commit suicide.", this, their, theyre),
-                    I18n.T("[] is holding [] breath! It looks like [] trying to commit suicide.", this, their, theyre),
-                    I18n.T("[] is jamming [] thumbs into [] eye sockets! It looks like [] trying to commit suicide.", this, their, their, theyre),
-                    I18n.T("[] is twisting [] own neck! It looks like [] trying to commit suicide.", this, their, theyre));
+                    I18n.T(Tx.is_attempting_to_bite_tongue_off_it, this, their, theyre),
+                    I18n.T(Tx.is_holding_breath_it_looks_like_trying, this, their, theyre),
+                    I18n.T(Tx.is_jamming_thumbs_into_eye_sockets_it, this, their, their, theyre),
+                    I18n.T(Tx.is_twisting_own_neck_it_looks_like, this, their, theyre));
                 break;
             case HUMAN_DEFAULT_MODE_SUICIDE_MESSAGE:
                 suicide_message = pick(
-                    I18n.T("[] is getting too high on life! It looks like [] trying to commit suicide.", this, theyre),
-                    I18n.T("[] is high-fiving []self to death! It looks like [] trying to commit suicide.", this, them, theyre),
-                    I18n.T("[] is hugging []self to death! It looks like [] trying to commit suicide.", this, them, theyre));
+                    I18n.T(Tx.is_getting_too_high_on_life_it, this, theyre),
+                    I18n.T(Tx.is_high_fiving_self_to_death_it, this, them, theyre),
+                    I18n.T(Tx.is_hugging_self_to_death_it_looks, this, them, theyre));
                 break;
         }
 

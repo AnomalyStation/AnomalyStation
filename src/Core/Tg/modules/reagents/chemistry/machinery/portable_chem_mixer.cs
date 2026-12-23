@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_machinery_portable_chem_mixer;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,9 +36,9 @@ public partial class obj_item_storage_portable_chem_mixer : obj_item_storage
     // tg: code/modules/reagents/chemistry/machinery/portable_chem_mixer.dm:34
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
-        context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T("[]Lock storage", Dm.truthy(atom_storage.locked) ? I18n.T("Un") : "");
+        context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.lock_storage, Dm.truthy(atom_storage.locked) ? I18n.T(Tx.un) : "");
         if (Dm.truthy(atom_storage.locked) && !QDELETED(beaker))
-            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Eject beaker");
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.eject_beaker);
 
         if (held_item != null)
         {
@@ -47,7 +48,7 @@ public partial class obj_item_storage_portable_chem_mixer : obj_item_storage
                 || !Dm.truthy(is_reagent_container(held_item))
                 || !Dm.truthy(held_item.is_open_container()))
                 return CONTEXTUAL_SCREENTIP_SET;
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Insert beaker");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_beaker);
         }
 
         return CONTEXTUAL_SCREENTIP_SET;
@@ -58,15 +59,15 @@ public partial class obj_item_storage_portable_chem_mixer : obj_item_storage
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (!Dm.truthy(atom_storage.locked))
-            Dm.append(dot, span_notice(I18n.T("Use [] to lock in order to use its interface.", EXAMINE_HINT("Ctrl Click"))));
+            Dm.append(dot, span_notice(I18n.T(Tx.use_to_lock_in_order_to_use, EXAMINE_HINT("Ctrl Click"))));
         else
-            Dm.append(dot, span_notice(I18n.T("Its storage is locked, use [] to unlock it.", EXAMINE_HINT("Ctrl Click"))));
+            Dm.append(dot, span_notice(I18n.T(Tx.its_storage_is_locked_use_to_unlock, EXAMINE_HINT("Ctrl Click"))));
         if (QDELETED(beaker))
-            Dm.append(dot, span_notice(I18n.T("A beaker can be inserted to dispense reagents after it is locked.")));
+            Dm.append(dot, span_notice(I18n.T(Tx.a_beaker_can_be_inserted_to_dispense)));
         else
         {
-            Dm.append(dot, span_notice(I18n.T("A beaker of []u capacity is inserted.", (beaker.reagents as datum_reagents).maximum_volume)));
-            Dm.append(dot, span_notice(I18n.T("It can be ejected with [].", EXAMINE_HINT("Alt Click"))));
+            Dm.append(dot, span_notice(I18n.T(Tx.a_beaker_of_u_capacity_is_inserted, (beaker.reagents as datum_reagents).maximum_volume)));
+            Dm.append(dot, span_notice(I18n.T(Tx.it_can_be_ejected_with, EXAMINE_HINT("Alt Click"))));
         }
         return dot;
     }

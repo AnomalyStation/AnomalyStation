@@ -1,0 +1,22 @@
+# machine draft
+drone-network-connected = СЕТЬ ДРОНОВ: { CASE($a1, "nom") } подключён.
+# machine draft
+drone-network-is-not-responding = СЕТЬ ДРОНОВ: { CAPITALIZE(CASE($a1, "nom")) } не отвечает.
+# machine draft
+it-has-in-its = Внутри { CASE($a1, "gen") } { CASE($a2, "gen") }.
+# machine draft
+it-is-holding-in-its-internal-storage = Хранит { CASE($a1, "acc") } во внутреннем хранилище.
+# machine draft
+it-is-wearing-on-its-head = Оно носит { CASE($a1, "acc") } на голове.
+# machine draft
+its-status-led-is-blinking-at-a = Его светодиодный индикатор мигает ровным ритмом.
+# machine draft
+its-display-is-glowing-red = Его дисплей светится красным!
+# machine draft
+its-screws-are-slightly-loose = Его винты слегка ослаблены.
+# machine draft
+its-screws-are-very-loose = Его винты сильно разболтаны!
+# machine draft
+a-message-repeatedly-flashes-on-its-disp = На дисплее непрерывно мигает сообщение: "ПЕРЕЗАГРУЗКА -- ТРЕБУЕТСЯ".
+# machine draft
+a-message-repeatedly-flashes-on-its-disp-2 = На дисплее непрерывно мигает сообщение: "ОШИБКА -- НЕ В СЕТИ".

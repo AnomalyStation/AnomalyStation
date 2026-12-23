@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_mutations_fire_breath;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,7 +54,7 @@ public partial class datum_action_cooldown_spell_cone_staggered_fire_breath : da
 
         await our_lizard.adjust_fire_stacks(cone_levels);
         our_lizard.ignite_mob();
-        to_chat(our_lizard, span_warning(I18n.T("Something in front of your mouth catches fire!")));
+        to_chat(our_lizard, span_warning(I18n.T(Tx.something_in_front_of_your_mouth_catches)));
         return dot;
     }
 

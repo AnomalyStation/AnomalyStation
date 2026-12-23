@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_station_traits_admin_panel;
 
 namespace Anomaly.Core.Tg;
 
@@ -113,7 +114,7 @@ public partial class datum_station_traits_panel : datum
 
                 if (Dm.truthy(too_late_to_revert()))
                 {
-                    to_chat(usr, span_warning(I18n.T("It's too late to revert station traits, the round has already started!")));
+                    to_chat(usr, span_warning(I18n.T(Tx.its_too_late_to_revert_station_traits)));
                     return TRUE;
                 }
 
@@ -135,7 +136,7 @@ public partial class datum_station_traits_panel : datum
             {
                 if (Dm.truthy(too_late_for_future_traits()))
                 {
-                    to_chat(usr, span_warning(I18n.T("It's too late to add future station traits, the round is already over!")));
+                    to_chat(usr, span_warning(I18n.T(Tx.its_too_late_to_add_future_station)));
                     return TRUE;
                 }
 
@@ -148,7 +149,7 @@ public partial class datum_station_traits_panel : datum
                     if (!ispath(station_trait_path, typeof(datum_station_trait)) || station_trait_path == typeof(datum_station_trait))
                     {
                         log_admin(Dm.text("[] tried to set an invalid future station trait: []", key_name(usr), station_trait_text));
-                        to_chat(usr, span_warning(I18n.T("Invalid future station trait: []", station_trait_text)));
+                        to_chat(usr, span_warning(I18n.T(Tx.invalid_future_station_trait, station_trait_text)));
                         return TRUE;
                     }
 
@@ -173,7 +174,7 @@ public partial class datum_station_traits_panel : datum
             {
                 if (future_traits == null)
                 {
-                    to_chat(usr, span_warning(I18n.T("There are no future station traits.")));
+                    to_chat(usr, span_warning(I18n.T(Tx.there_are_no_future_station_traits)));
                     return TRUE;
                 }
 

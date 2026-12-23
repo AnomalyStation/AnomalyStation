@@ -1,0 +1,17 @@
+there-is-a-hypernoblium-crystal-inside-i = There is a hypernoblium crystal inside it that allows for reactions inside to be suppressed.
+the-hypernoblium-crystal-inside-is-glowi = The hypernoblium crystal inside is glowing with a faint blue colour, indicating reactions inside are currently being suppressed.
+repairing = repairing...
+repaired = repaired
+partially-repaired = partially repaired...
+you-remove-from = You remove { $a1 } from { $a2 }.
+contains-alt-click-to-remove-it = \The { $a1 } contains { $a2 }. Alt-click { $a3 } to remove it.
+click-with-another-gas-tank-to-hot = Click { $a1 } with another gas tank to hot swap { $a2 }.
+in-one-smooth-motion-you-pop-out = In one smooth motion you pop { $a1 } out of { $a2 }'s connector and replace it with { $a3 }.
+you-insert-into = You insert { $a1 } into { $a2 }.
+disconnects = { $a1 } disconnects { $a2 }.
+you-unfasten-from-the-port = You unfasten { $a1 } from the port.
+you-hear-a-ratchet = You hear a ratchet.
+nothing-happens = Nothing happens.
+failed-to-connect-to-the-port = { $a1 } failed to connect to the port.
+connects = { $a1 } connects { $a2 }.
+you-fasten-to-the-port = You fasten { $a1 } to the port.

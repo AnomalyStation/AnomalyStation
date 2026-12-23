@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_powers_defib_grasp;
 
 namespace Anomaly.Core.Tg;
 
@@ -67,7 +68,7 @@ public partial class datum_action_changeling_defib_grasp : datum_action_changeli
         if (iscyborg(defibber))
         {
             if (Dm.truthy(await defibber.flash_act(affect_silicon: TRUE)))
-                to_chat(defibber, span_userdanger(I18n.T("[] awakens suddenly, overloading your sensors!", changeling)));
+                to_chat(defibber, span_userdanger(I18n.T(Tx.awakens_suddenly_overloading_your_sensor, changeling)));
             // run default visible message regardless, no overt indication of the cyborg being overloaded to watchers
         }
         else
@@ -97,20 +98,20 @@ public partial class datum_action_changeling_defib_grasp : datum_action_changeli
                     await defibber.emote("scream");
 
                     changeling.visible_message(
-                        span_bolddanger(I18n.T("[] awakens suddenly, snatching [] out of []'s hands while ripping off [][] arms!", changeling, defib, defibber, removed_arms >= 2 ? "" : I18n.T("one of "), defibber.p_their())),
+                        span_bolddanger(I18n.T(Tx.awakens_suddenly_snatching_out_of_s_hand, changeling, defib, defibber, removed_arms >= 2 ? "" : I18n.T(Tx.one_of), defibber.p_their())),
                         vision_distance: COMBAT_MESSAGE_RANGE,
                         ignored_mobs: Dm.list(changeling, defibber));
-                    to_chat(changeling, span_changeling(I18n.T("The power of [] course through us, reviving us from our stasis! With this newfound energy, we snap [][]'s arms off!", defib, removed_arms >= 2 ? "" : I18n.T("one of "), defibber)));
-                    to_chat(defibber, span_userdanger(I18n.T("[] awakens suddenly, snapping []your arms off!", changeling, removed_arms >= 2 ? "" : I18n.T("one of "))));
+                    to_chat(changeling, span_changeling(I18n.T(Tx.the_power_of_course_through_us_reviving, defib, removed_arms >= 2 ? "" : I18n.T(Tx.one_of), defibber)));
+                    to_chat(defibber, span_userdanger(I18n.T(Tx.awakens_suddenly_snapping_your_arms_off, changeling, removed_arms >= 2 ? "" : I18n.T(Tx.one_of))));
                     return; // no default message if we got an arm
                 }
             }
         }
 
         changeling.visible_message(
-            span_bolddanger(I18n.T("[] awakens suddenly!", changeling)),
+            span_bolddanger(I18n.T(Tx.awakens_suddenly, changeling)),
             vision_distance: COMBAT_MESSAGE_RANGE,
             ignored_mobs: changeling);
-        to_chat(changeling, span_changeling(I18n.T("The power of [] course through us, reviving us from our stasis!", defib)));
+        to_chat(changeling, span_changeling(I18n.T(Tx.the_power_of_course_through_us_reviving_2, defib)));
     }
 }

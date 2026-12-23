@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_materials_market;
 
 namespace Anomaly.Core.Tg;
 
@@ -62,34 +63,34 @@ public partial class obj_machinery_materials_market : obj_machinery
 
         if (!Dm.truthy(is_operational))
         {
-            balloon_alert(user, I18n.T("no power!"));
+            balloon_alert(user, I18n.T(Tx.no_power));
             return ITEM_INTERACT_FAILURE;
         }
 
         DmList materials = exportable.custom_materials;
         if (materials.len != 1)
         {
-            balloon_alert(user, I18n.T("alloy stacks not allowed"));
+            balloon_alert(user, I18n.T(Tx.alloy_stacks_not_allowed));
             return ITEM_INTERACT_FAILURE;
         }
 
         object price = SSstock_market.materials_prices[((datum)materials[1]).GetType()];
         if (!Dm.truthy(price))
         {
-            balloon_alert(user, I18n.T("materials in stack are worthless"));
+            balloon_alert(user, I18n.T(Tx.materials_in_stack_are_worthless));
             return ITEM_INTERACT_FAILURE;
         }
 
         if (!Dm.truthy(await user.transferItemToLoc(exportable, this)))
         {
-            to_chat(user, span_warning(I18n.T("[] is stuck in hand!", exportable)));
+            to_chat(user, span_warning(I18n.T(Tx.is_stuck_in_hand, exportable)));
             return ITEM_INTERACT_FAILURE;
         }
 
         var new_block = Dm.@new<obj_item_stock_block>(drop_location());
         new_block.export_value = Dm.num(price);
         await new_block.set_custom_materials(materials);
-        to_chat(user, span_notice(I18n.T("You have created a stock block worth [] []! Sell it before it becomes liquid!", new_block.export_value * Dm.num(exportable.amount), MONEY_SYMBOL)));
+        to_chat(user, span_notice(I18n.T(Tx.you_have_created_a_stock_block_worth, new_block.export_value * Dm.num(exportable.amount), MONEY_SYMBOL)));
         playsound(this, Dm.resource("sound/machines/synth/synth_yes.ogg"), 50, FALSE);
         qdel(exportable);
         await use_energy(active_power_usage);
@@ -286,7 +287,7 @@ public partial class obj_machinery_materials_market : obj_machinery
         var used_id_card = living_user.get_idcard(TRUE) as obj_item_card_id;
         if (used_id_card == null)
         {
-            await say(I18n.T("No ID Found"));
+            await say(I18n.T(Tx.no_id_found));
             return dot;
         }
         bool can_buy_via_budget = Dm.@in(ACCESS_CARGO, used_id_card?.GetAccess() as DmList);
@@ -327,14 +328,14 @@ public partial class obj_machinery_materials_market : obj_machinery
                     account_payable = SSeconomy.get_dep_account(ACCOUNT_CAR);
                 if (account_payable == null)
                 {
-                    await say(I18n.T("No bank account detected!"));
+                    await say(I18n.T(Tx.no_bank_account_detected));
                     return dot;
                 }
 
                 //sanity checks for available quantity & budget
                 if (quantity > Dm.num(SSstock_market.materials_quantity[material_bought]))
                 {
-                    await say(I18n.T("Not enough materials on the market to purchase!"));
+                    await say(I18n.T(Tx.not_enough_materials_on_the_market_to));
                     return dot;
                 }
 
@@ -352,7 +353,7 @@ public partial class obj_machinery_materials_market : obj_machinery
                     float prior_sheets = Dm.num(current_order.pack.contains[sheet_to_buy]);
                     if (prior_sheets + quantity > Dm.num(SSstock_market.materials_quantity[material_bought]))
                     {
-                        await say(I18n.T("There aren't enough sheets on the market! Please wait for more sheets to be traded before adding more."));
+                        await say(I18n.T(Tx.there_arent_enough_sheets_on_the_market));
                         playsound(living_user, Dm.resource("sound/machines/synth/synth_no.ogg"), 35, FALSE);
                         return dot;
                     }
@@ -361,7 +362,7 @@ public partial class obj_machinery_materials_market : obj_machinery
                     float prior_stacks = ROUND_UP(prior_sheets / MAX_STACK_SIZE);
                     if (prior_stacks >= MAX_STACK_LIMIT)
                     {
-                        await say(I18n.T("There are already 10 stacks of sheets on order! Please wait for them to arrive before ordering more."));
+                        await say(I18n.T(Tx.there_are_already_10_stacks_of_sheets));
                         playsound(living_user, Dm.resource("sound/machines/synth/synth_no.ogg"), 35, FALSE);
                         return dot;
                     }
@@ -372,7 +373,7 @@ public partial class obj_machinery_materials_market : obj_machinery
                         paying_account = current_order.paying_account;
                     if (current_order.get_final_cost() + cost > paying_account.account_balance)
                     {
-                        await say(I18n.T("Order exceeds available budget! Please send it before purchasing more."));
+                        await say(I18n.T(Tx.order_exceeds_available_budget_please_se));
                         return dot;
                     }
 
@@ -388,12 +389,12 @@ public partial class obj_machinery_materials_market : obj_machinery
                 //first time order compute the correct cost and compare
                 if (new_order.get_final_cost() > account_payable.account_balance)
                 {
-                    await say(I18n.T("Not enough money to start purchase!"));
+                    await say(I18n.T(Tx.not_enough_money_to_start_purchase));
                     qdel(new_order);
                     return dot;
                 }
 
-                await say(I18n.T("Thank you for your purchase! It will arrive on the next cargo shuttle!"));
+                await say(I18n.T(Tx.thank_you_for_your_purchase_it_will));
                 Dm.append(ref SSshuttle.shopping_list, new_order);
                 return TRUE;
             }
@@ -440,13 +441,13 @@ public partial class obj_item_stock_block : obj_item
 
         if (Dm.truthy(fluid))
         {
-            Dm.append(ref dot, span_warning(I18n.T("\\The [] is currently liquid! Its value is based on the market price.", this)));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.is_currently_liquid_its_value_is_based, this)));
             update_value();
         }
         else
-            Dm.append(ref dot, span_notice(I18n.T("\\The []'s value is still []. [] before its value becomes liquid!", this, span_boldnotice(I18n.T("locked in")), span_boldnotice(I18n.T("Sell it")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.s_value_is_still_before_its_value, this, span_boldnotice(I18n.T(Tx.locked_in)), span_boldnotice(I18n.T(Tx.sell_it)))));
 
-        Dm.append(ref dot, span_notice(I18n.T("\\The [] is worth [] [], from selling [] sheets of [].", this, quantity * export_value, MONEY_SYMBOL, quantity, export_mat.name)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.is_worth_from_selling_sheets_of, this, quantity * export_value, MONEY_SYMBOL, quantity, export_mat.name)));
         return dot;
     }
 
@@ -454,7 +455,7 @@ public partial class obj_item_stock_block : obj_item
     // tg: code/modules/cargo/materials_market.dm:375
     public virtual void value_warning()
     {
-        visible_message(span_warning(I18n.T("\\The [] is starting to become liquid!", this)));
+        visible_message(span_warning(I18n.T(Tx.is_starting_to_become_liquid, this)));
         icon_state = "stock_block_fluid";
         update_appearance(UPDATE_ICON_STATE);
     }
@@ -466,7 +467,7 @@ public partial class obj_item_stock_block : obj_item
         update_value();
         icon_state = "stock_block_liquid";
         update_appearance(UPDATE_ICON_STATE);
-        visible_message(span_warning(I18n.T("\\The [] becomes liquid!", this)));
+        visible_message(span_warning(I18n.T(Tx.becomes_liquid, this)));
         fluid = TRUE;
     }
 

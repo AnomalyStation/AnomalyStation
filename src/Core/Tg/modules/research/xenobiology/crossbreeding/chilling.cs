@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_xenobiology_crossbreeding_chilling;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,11 +36,11 @@ public partial class obj_item_slimecross_chilling : obj_item_slimecross
         datum_reagents holder = (datum_reagents)reagents;
         if (!Dm.truthy(holder.has_reagent(typeof(datum_reagent_toxin_plasma), 10)))
         {
-            to_chat(user, span_warning(I18n.T("This extract needs to be full of plasma to activate!")));
+            to_chat(user, span_warning(I18n.T(Tx.this_extract_needs_to_be_full_of)));
             return null;
         }
         await holder.remove_reagent(typeof(datum_reagent_toxin_plasma), 10);
-        to_chat(user, span_notice(I18n.T("You squeeze the extract, and it absorbs the plasma!")));
+        to_chat(user, span_notice(I18n.T(Tx.you_squeeze_the_extract_and_it_absorbs)));
         playsound(this, "sound/effects/bubbles/bubbles.ogg", 50, TRUE);
         playsound(this, "sound/effects/glass/glassbr1.ogg", 50, TRUE);
         await do_effect(user);
@@ -60,7 +61,7 @@ public partial class obj_item_slimecross_chilling_grey : obj_item_slimecross_chi
     // tg: code/modules/research/xenobiology/crossbreeding/chilling.dm:34
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_notice(I18n.T("[] produces a few small, grey cubes", this)));
+        user.visible_message(span_notice(I18n.T(Tx.produces_a_few_small_grey_cubes, this)));
         for (int i = 1; i <= 3; i++)
             Dm.@new<obj_item_barriercube>(get_turf(user));
         await base.do_effect(user);
@@ -73,7 +74,7 @@ public partial class obj_item_slimecross_chilling_orange : obj_item_slimecross_c
     // tg: code/modules/research/xenobiology/crossbreeding/chilling.dm:44
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_danger(I18n.T("[] shatters, and lets out a jet of heat!", this)));
+        user.visible_message(span_danger(I18n.T(Tx.shatters_and_lets_out_a_jet_of, this)));
         foreach (turf T in Dm.each<turf>(orange(get_turf(user), 2)))
         {
             if (get_dist(get_turf(user), T) > 1)
@@ -92,10 +93,10 @@ public partial class obj_item_slimecross_chilling_purple : obj_item_slimecross_c
         area user_area = get_area(user) as area;
         if (Dm.truthy(user_area.outdoors))
         {
-            to_chat(user, span_warning(I18n.T("[] can't affect such a large area.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.cant_affect_such_a_large_area, this)));
             return;
         }
-        user.visible_message(span_notice(I18n.T("[] shatters, and a healing aura fills the room briefly.", this)));
+        user.visible_message(span_notice(I18n.T(Tx.shatters_and_a_healing_aura_fills_the, this)));
         foreach (DmList zlevel_turfs in Dm.each_cast<DmList>(user_area.get_zlevel_turf_lists()))
         {
             foreach (turf area_turf in Dm.each_cast<turf>(zlevel_turfs))
@@ -117,7 +118,7 @@ public partial class obj_item_slimecross_chilling_blue : obj_item_slimecross_chi
     // tg: code/modules/research/xenobiology/crossbreeding/chilling.dm:71
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_notice(I18n.T("[] cracks, and spills out a liquid goo, which reforms into a mask!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.cracks_and_spills_out_a_liquid_goo, this)));
         Dm.@new<obj_item_clothing_mask_nobreath>(get_turf(user));
         await base.do_effect(user);
     }
@@ -129,7 +130,7 @@ public partial class obj_item_slimecross_chilling_metal : obj_item_slimecross_ch
     // tg: code/modules/research/xenobiology/crossbreeding/chilling.dm:80
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_danger(I18n.T("[] melts like quicksilver, and surrounds [] in a wall!", this, user)));
+        user.visible_message(span_danger(I18n.T(Tx.melts_like_quicksilver_and_surrounds_in, this, user)));
         foreach (turf T in Dm.each<turf>(orange(get_turf(user), 1)))
         {
             if (get_dist(get_turf(user), T) > 0)
@@ -148,13 +149,13 @@ public partial class obj_item_slimecross_chilling_yellow : obj_item_slimecross_c
         area user_area = get_area(user) as area;
         if (user_area.apc?.cell == null)
         {
-            user.visible_message(span_notice(I18n.T("[] shatters, yet the air around you feels normal.", this)));
+            user.visible_message(span_notice(I18n.T(Tx.shatters_yet_the_air_around_you_feels, this)));
             return;
         }
 
         obj_machinery_power_apc area_apc = user_area.apc;
         area_apc.cell.charge = Math.Min(Dm.num(area_apc.cell.charge) + Dm.num(area_apc.cell.maxcharge) / 2, Dm.num(area_apc.cell.maxcharge));
-        user.visible_message(span_notice(I18n.T("[] shatters, and the air suddenly feels charged for a moment.", this)));
+        user.visible_message(span_notice(I18n.T(Tx.shatters_and_the_air_suddenly_feels_char, this)));
         await base.do_effect(user);
     }
 }
@@ -168,7 +169,7 @@ public partial class obj_item_slimecross_chilling_darkpurple : obj_item_slimecro
         area A = get_area(get_turf(user)) as area;
         if (Dm.truthy(A.outdoors))
         {
-            to_chat(user, span_warning(I18n.T("[] can't affect such a large area.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.cant_affect_such_a_large_area, this)));
             return;
         }
         bool filtered = false;
@@ -185,9 +186,9 @@ public partial class obj_item_slimecross_chilling_darkpurple : obj_item_slimecro
             }
         }
         if (filtered)
-            user.visible_message(span_notice(I18n.T("Cracks spread throughout [], and some air is sucked in!", this)));
+            user.visible_message(span_notice(I18n.T(Tx.cracks_spread_throughout_and_some_air_is, this)));
         else
-            user.visible_message(span_notice(I18n.T("[] cracks, but nothing happens.", this)));
+            user.visible_message(span_notice(I18n.T(Tx.cracks_but_nothing_happens, this)));
         await base.do_effect(user);
     }
 }
@@ -200,7 +201,7 @@ public partial class obj_item_slimecross_chilling_darkblue : obj_item_slimecross
     {
         if (isliving(user))
         {
-            user.visible_message(span_notice(I18n.T("[] freezes over []'s entire body!", this, user)));
+            user.visible_message(span_notice(I18n.T(Tx.freezes_over_s_entire_body, this, user)));
             mob_living M = (mob_living)user;
             await M.apply_status_effect(typeof(datum_status_effect_frozenstasis));
         }
@@ -214,7 +215,7 @@ public partial class obj_item_slimecross_chilling_silver : obj_item_slimecross_c
     // tg: code/modules/research/xenobiology/crossbreeding/chilling.dm:141
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_notice(I18n.T("[] crumbles into icy powder, leaving behind several emergency food supplies!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.crumbles_into_icy_powder_leaving_behind, this)));
         float amount = rand(5, 10);
         for (int i = 1; i <= amount; i++)
             Dm.@new<obj_item_food_rationpack>(get_turf(user));
@@ -233,18 +234,18 @@ public partial class obj_item_slimecross_chilling_bluespace : obj_item_slimecros
         await user.do_attack_animation(interacting_with);
         if (HAS_TRAIT(interacting_with, TRAIT_NO_TELEPORT))
         {
-            to_chat(user, span_warning(I18n.T("[] resists being linked with []!", interacting_with, this)));
+            to_chat(user, span_warning(I18n.T(Tx.resists_being_linked_with, interacting_with, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.@in(interacting_with, slimepals))
         {
             Dm.remove(ref slimepals, interacting_with);
-            to_chat(user, span_notice(I18n.T("You unlink [] with [].", this, interacting_with)));
+            to_chat(user, span_notice(I18n.T(Tx.you_unlink_with, this, interacting_with)));
         }
         else
         {
             Dm.append(ref slimepals, interacting_with);
-            to_chat(user, span_notice(I18n.T("You link [] with [].", this, interacting_with)));
+            to_chat(user, span_notice(I18n.T(Tx.you_link_with, this, interacting_with)));
         }
         return ITEM_INTERACT_SUCCESS;
     }
@@ -254,10 +255,10 @@ public partial class obj_item_slimecross_chilling_bluespace : obj_item_slimecros
     {
         if (slimepals.len <= 0)
         {
-            to_chat(user, span_warning(I18n.T("[] is not linked to anyone!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_not_linked_to_anyone, this)));
             return;
         }
-        to_chat(user, span_notice(I18n.T("You feel [] pulse as it begins charging bluespace energies...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_feel_pulse_as_it_begins_charging, this)));
         active = TRUE;
         foreach (mob_living M in Dm.each<mob_living>(slimepals))
         {
@@ -266,7 +267,7 @@ public partial class obj_item_slimecross_chilling_bluespace : obj_item_slimecros
         }
         if (Dm.truthy(await do_after(user, 10 * SECONDS, target: this)))
         {
-            to_chat(user, span_notice(I18n.T("[] shatters as it tears a hole in reality, snatching the linked individuals from the void!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.shatters_as_it_tears_a_hole_in, this)));
             foreach (mob_living M in Dm.each<mob_living>(slimepals))
             {
                 datum_status_effect_slimerecall S = M.has_status_effect(typeof(datum_status_effect_slimerecall)) as datum_status_effect_slimerecall;
@@ -275,7 +276,7 @@ public partial class obj_item_slimecross_chilling_bluespace : obj_item_slimecros
         }
         else
         {
-            to_chat(user, span_warning(I18n.T("[] falls dark, dissolving into nothing as the energies fade away.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.falls_dark_dissolving_into_nothing_as_th, this)));
             foreach (mob_living M in Dm.each<mob_living>(slimepals))
             {
                 datum_status_effect_slimerecall S = M.has_status_effect(typeof(datum_status_effect_slimerecall)) as datum_status_effect_slimerecall;
@@ -302,12 +303,12 @@ public partial class obj_item_slimecross_chilling_sepia : obj_item_slimecross_ch
         if (Dm.@in(interacting_with, slimepals))
         {
             Dm.remove(ref slimepals, interacting_with);
-            to_chat(user, span_notice(I18n.T("You unlink [] with [].", this, interacting_with)));
+            to_chat(user, span_notice(I18n.T(Tx.you_unlink_with, this, interacting_with)));
         }
         else
         {
             Dm.append(ref slimepals, interacting_with);
-            to_chat(user, span_notice(I18n.T("You link [] with [].", this, interacting_with)));
+            to_chat(user, span_notice(I18n.T(Tx.you_link_with, this, interacting_with)));
         }
         return ITEM_INTERACT_SUCCESS;
     }
@@ -315,7 +316,7 @@ public partial class obj_item_slimecross_chilling_sepia : obj_item_slimecross_ch
     // tg: code/modules/research/xenobiology/crossbreeding/chilling.dm:209
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_warning(I18n.T("[] shatters, freezing time itself!", this)));
+        user.visible_message(span_warning(I18n.T(Tx.shatters_freezing_time_itself, this)));
         Dm.remove(ref slimepals, user); //support class
         Dm.@new<obj_effect_timestop>(get_turf(user), 2, 300, slimepals);
         await base.do_effect(user);
@@ -330,7 +331,7 @@ public partial class obj_item_slimecross_chilling_cerulean : obj_item_slimecross
     {
         if (isliving(user))
         {
-            user.visible_message(span_warning(I18n.T("[] creaks and shifts into a clone of []!", this, user)));
+            user.visible_message(span_warning(I18n.T(Tx.creaks_and_shifts_into_a_clone_of, this, user)));
             mob_living M = (mob_living)user;
             await M.apply_status_effect(typeof(datum_status_effect_slime_clone));
         }
@@ -344,7 +345,7 @@ public partial class obj_item_slimecross_chilling_pyrite : obj_item_slimecross_c
     // tg: code/modules/research/xenobiology/crossbreeding/chilling.dm:230
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_notice(I18n.T("[] crystallizes into a pair of spectacles!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.crystallizes_into_a_pair_of_spectacles, this)));
         Dm.@new<obj_item_clothing_glasses_prism_glasses>(get_turf(user));
         await base.do_effect(user);
     }
@@ -363,9 +364,9 @@ public partial class obj_item_slimecross_chilling_red : obj_item_slimecross_chil
             slime_in_view.set_pacified_behaviour();
         }
         if (slimesfound)
-            user.visible_message(span_notice(I18n.T("[] lets out a peaceful ring as it shatters, and nearby slimes seem calm.", this)));
+            user.visible_message(span_notice(I18n.T(Tx.lets_out_a_peaceful_ring_as_it, this)));
         else
-            user.visible_message(span_notice(I18n.T("[] lets out a peaceful ring as it shatters, but nothing happens...", this)));
+            user.visible_message(span_notice(I18n.T(Tx.lets_out_a_peaceful_ring_as_it_2, this)));
         await base.do_effect(user);
     }
 }
@@ -385,10 +386,10 @@ public partial class obj_item_slimecross_chilling_green : obj_item_slimecross_ch
         if (!Dm.truthy(await L.put_in_hands(gun)))
         {
             qdel(gun);
-            user.visible_message(span_warning(I18n.T("[] flash-freezes []'s arm, cracking the flesh horribly!", this, user)));
+            user.visible_message(span_warning(I18n.T(Tx.flash_freezes_s_arm_cracking_the_flesh, this, user)));
         }
         else
-            user.visible_message(span_danger(I18n.T("[] chills and snaps off the front of the bone on []'s arm, leaving behind a strange, gun-like structure!", this, user)));
+            user.visible_message(span_danger(I18n.T(Tx.chills_and_snaps_off_the_front_of, this, user)));
         await user.emote("scream");
         await L.apply_damage(30, BURN, L.get_active_hand());
         await base.do_effect(user);
@@ -401,7 +402,7 @@ public partial class obj_item_slimecross_chilling_pink : obj_item_slimecross_chi
     // tg: code/modules/research/xenobiology/crossbreeding/chilling.dm:274
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_notice(I18n.T("[] cracks like an egg, and an adorable puppy comes tumbling out!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.cracks_like_an_egg_and_an_adorable, this)));
         Dm.@new<mob_living_basic_pet_dog_corgi_puppy_slime>(get_turf(user));
         await base.do_effect(user);
     }
@@ -413,7 +414,7 @@ public partial class obj_item_slimecross_chilling_gold : obj_item_slimecross_chi
     // tg: code/modules/research/xenobiology/crossbreeding/chilling.dm:283
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_notice(I18n.T("[] lets off golden light as it melts and reforms into an egg-like device!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.lets_off_golden_light_as_it_melts, this)));
         Dm.@new<obj_item_capturedevice>(get_turf(user));
         await base.do_effect(user);
     }
@@ -426,7 +427,7 @@ public partial class obj_item_slimecross_chilling_oil : obj_item_slimecross_chil
     public override async DmTask do_effect(mob user = null)
     {
         await DmTask.CompletedTask;
-        user.visible_message(span_danger(I18n.T("[] begins to shake with muted intensity!", this)));
+        user.visible_message(span_danger(I18n.T(Tx.begins_to_shake_with_muted_intensity, this)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(boom)), 5 * SECONDS, file: "code/modules/research/xenobiology/crossbreeding/chilling.dm", line: 294);
     }
 
@@ -446,7 +447,7 @@ public partial class obj_item_slimecross_chilling_black : obj_item_slimecross_ch
     {
         if (ishuman(user))
         {
-            user.visible_message(span_notice(I18n.T("[] crystallizes along []'s skin, turning into solid stone!", this, user)));
+            user.visible_message(span_notice(I18n.T(Tx.crystallizes_along_s_skin_turning_into_s, this, user)));
             mob_living_carbon_human H = (mob_living_carbon_human)user;
             // GAP(SP3): the golems are inert (not-translated.md section 243): tg turns the user into one, the port leaves the body as it
             // is until the golems are ported.
@@ -463,7 +464,7 @@ public partial class obj_item_slimecross_chilling_lightpink : obj_item_slimecros
     // tg: code/modules/research/xenobiology/crossbreeding/chilling.dm:315
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_notice(I18n.T("[] blooms into a beautiful flower!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.blooms_into_a_beautiful_flower, this)));
         Dm.@new<obj_item_clothing_head_peaceflower>(get_turf(user));
         await base.do_effect(user);
     }
@@ -475,7 +476,7 @@ public partial class obj_item_slimecross_chilling_adamantine : obj_item_slimecro
     // tg: code/modules/research/xenobiology/crossbreeding/chilling.dm:324
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_notice(I18n.T("[] creaks and breaks as it shifts into a heavy set of armor!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.creaks_and_breaks_as_it_shifts_into, this)));
         Dm.@new<obj_item_clothing_suit_armor_heavy_adamantine>(get_turf(user));
         await base.do_effect(user);
     }
@@ -490,10 +491,10 @@ public partial class obj_item_slimecross_chilling_rainbow : obj_item_slimecross_
         area area = get_area(user) as area;
         if (Dm.truthy(area.outdoors))
         {
-            to_chat(user, span_warning(I18n.T("[] can't affect such a large area.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.cant_affect_such_a_large_area, this)));
             return;
         }
-        user.visible_message(span_warning(I18n.T("[] reflects an array of dazzling colors and light, energy rushing to nearby doors!", this)));
+        user.visible_message(span_warning(I18n.T(Tx.reflects_an_array_of_dazzling_colors_and, this)));
         foreach (DmList zlevel_turfs in Dm.each_cast<DmList>(area.get_zlevel_turf_lists()))
         {
             foreach (turf area_turf in Dm.each_cast<turf>(zlevel_turfs))

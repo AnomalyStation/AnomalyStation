@@ -1,0 +1,12 @@
+the-patient-must-be-deceased = the patient must be deceased
+the-patient-must-not-have-been-dissected = the patient must not have been dissected prior
+you-begin-to-dissect = You begin to dissect { $a1 }...
+begins-to-dissect = { $a1 } begins to dissect { $a2 }.
+you-dissect-but-dont-find-anything-parti = You dissect { $a1 }, but don't find anything particularly interesting.
+dissects = { $a1 } dissects { $a2 }.
+you-dissect-discovering-point-of-data = You dissect { $a1 }, discovering { $a2 } point{ $a3 } of data!
+it-is-worth-research-points = It is worth { $a1 } research points.
+revolutionary-discovery-in-the-field-of = revolutionary discovery in the field of { $a1 }
+essay-about = essay about { $a1 }
+notes-of = notes of { $a1 }
+fragmentary-data-of = fragmentary data of { $a1 }

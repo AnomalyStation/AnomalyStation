@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha_combat_phazon;
 
 namespace Anomaly.Core.Tg;
 
@@ -54,7 +55,7 @@ public partial class obj_vehicle_sealed_mecha_phazon : obj_vehicle_sealed_mecha
     {
         if (Dm.truthy(phasing)) // Theres only one cause for phasing canpass fails
         {
-            to_chat(occupants, Dm.text("[][]", icon2html(this, occupants), span_warning(I18n.T("A dull, universal force is preventing you from phasing here!"))));
+            to_chat(occupants, Dm.text("[][]", icon2html(this, occupants), span_warning(I18n.T(Tx.a_dull_universal_force_is_preventing_you))));
             await spark_system.start();
             return;
         }
@@ -77,7 +78,7 @@ public partial class obj_vehicle_sealed_mecha_phazon : obj_vehicle_sealed_mecha
         bool dot = base.can_interact_with(target, user, modifiers);
         if (!dot || !Dm.truthy(phasing))
             return dot;
-        balloon_alert(user, I18n.T("not while phasing!"));
+        balloon_alert(user, I18n.T(Tx.not_while_phasing));
         return false;
     }
 }
@@ -97,17 +98,17 @@ public partial class datum_action_vehicle_sealed_mecha_mech_switch_damtype : dat
         if (Dm.eq(chassis.damtype, TOX))
         {
             new_damtype = BRUTE;
-            chassis.balloon_alert(owner, I18n.T("your punches will now deal brute damage"));
+            chassis.balloon_alert(owner, I18n.T(Tx.your_punches_will_now_deal_brute_damage));
         }
         else if (Dm.eq(chassis.damtype, BRUTE))
         {
             new_damtype = BURN;
-            chassis.balloon_alert(owner, I18n.T("your punches will now deal burn damage"));
+            chassis.balloon_alert(owner, I18n.T(Tx.your_punches_will_now_deal_burn_damage));
         }
         else if (Dm.eq(chassis.damtype, BURN))
         {
             new_damtype = TOX;
-            chassis.balloon_alert(owner, I18n.T("your punches will now deal toxin damage"));
+            chassis.balloon_alert(owner, I18n.T(Tx.your_punches_will_now_deal_toxin_damage));
         }
         chassis.damtype = new_damtype;
         button_icon_state = Dm.text("mech_damtype_[]", new_damtype);
@@ -131,7 +132,7 @@ public partial class datum_action_vehicle_sealed_mecha_mech_toggle_phasing : dat
         obj_vehicle_sealed_mecha_phazon phazon = chassis as obj_vehicle_sealed_mecha_phazon;
         phazon.phasing = Dm.truthy(phazon.phasing) ? 0 : 1;
         button_icon_state = Dm.text("mech_phasing_[]", Dm.truthy(phazon.phasing) ? "on" : "off");
-        phazon.balloon_alert(owner, I18n.T("[] phasing", Dm.truthy(phazon.phasing) ? "enabled" : "disabled"));
+        phazon.balloon_alert(owner, I18n.T(Tx.phasing, Dm.truthy(phazon.phasing) ? "enabled" : "disabled"));
         await build_all_button_icons();
         return dot;
     }

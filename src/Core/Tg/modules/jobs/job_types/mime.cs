@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_jobs_job_types_mime;
 
 namespace Anomaly.Core.Tg;
 
@@ -79,7 +80,7 @@ public partial class obj_item_book_granter_action_spell_mime_mimery : obj_item_b
         }
         datum_action new_action = await Dm.new_async(granted_action, (object)user.mind ?? user) as datum_action;
         await new_action.Grant(user);
-        to_chat(user, span_warning(I18n.T("The book disappears into thin air.")));
+        to_chat(user, span_warning(I18n.T(Tx.the_book_disappears_into_thin_air)));
         qdel(this);
     }
 
@@ -91,7 +92,7 @@ public partial class obj_item_book_granter_action_spell_mime_mimery : obj_item_b
             if (Dm.locate_type(type, user.actions) == null)
                 return TRUE;
         }
-        to_chat(user, span_warning(I18n.T("You already know the secrets of mimery!")));
+        to_chat(user, span_warning(I18n.T(Tx.you_already_know_the_secrets_of_mimery)));
         return FALSE;
     }
 

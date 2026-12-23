@@ -5,6 +5,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.Infrastructure_UrcFlourPaste;
 
 [assembly: DmPortType(typeof(Anomaly.Core.Tg.datum_reagent_flour_paste))]
 [assembly: DmPortType(typeof(Anomaly.Core.Tg.datum_chemical_reaction_flour_paste))]
@@ -41,7 +42,7 @@ public partial class datum_reagent_flour_paste : datum_reagent
         else
             await item.AddComponent(typeof(datum_component_urc_paste_coat));
         FloorPuddle.NoteSpent(this, units);
-        item.visible_message(span_notice(I18n.T("[] is smeared with flour paste.", item)));
+        item.visible_message(span_notice(I18n.T(Tx.is_smeared_with_flour_paste, item)));
         return dot;
     }
 }
@@ -89,7 +90,7 @@ public partial class datum_component_urc_paste_coat : datum_component
         old_name = item.name;
         item.set_embed(typeof(datum_embedding_sticky_tape));
         coat_embed = item.embed_data;
-        item.name = I18n.T("sticky []", item.name);
+        item.name = I18n.T(Tx.sticky, item.name);
         if (item is obj_item_grenade grenade)
         {
             old_sticky = grenade.sticky;

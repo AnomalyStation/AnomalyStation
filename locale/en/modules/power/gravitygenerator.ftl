@@ -1,0 +1,9 @@
+the-entire-frame-is-barely-holding-toget = The entire frame is barely holding together, the <b>screws</b> need to be refastened.
+theres-lots-of-broken-seals-on-the = There's lots of broken seals on the framework, it could use some <b>welding</b>.
+some-of-this-damaged-plating-needs-full = Some of this damaged plating needs full replacement. <b>10 plasteel</> should be enough.
+the-new-plating-just-needs-to-be = The new plating just needs to be <b>bolted</b> into place now.
+you-need-10-sheets-of-plasteel = You need 10 sheets of plasteel!
+you-add-the-plating-to-the-framework = You add the plating to the framework.
+you-mend-the-damaged-framework = You mend the damaged framework.
+you-secure-the-plating-to-the-framework = You secure the plating to the framework.
+you-secure-the-screws-of-the-framework = You secure the screws of the framework.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_mafia_ntos;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,7 +33,7 @@ public partial class datum_computer_file_program_mafia : datum_computer_file_pro
         datum_mafia_role pda_role = game.get_role_player(computer) as datum_mafia_role;
         if (pda_role == null)
             return base.Destroy(force);
-        game.send_message(span_notice(I18n.T("[] has deleted the game from their PDA, and therefore has left the game.", pda_role.body)));
+        game.send_message(span_notice(I18n.T(Tx.has_deleted_the_game_from_their_pda, pda_role.body)));
         Waiting.NoSleep(pda_role.kill(game));
         return base.Destroy(force);
     }
@@ -86,7 +87,7 @@ public partial class datum_computer_file_program_mafia : datum_computer_file_pro
         if (Dm.truthy(game.get_role_player(computer)))
         {
             alert_pending = TRUE;
-            computer.alert_call(this, I18n.T("Mafia game started!"));
+            computer.alert_call(this, I18n.T(Tx.mafia_game_started));
         }
     }
 

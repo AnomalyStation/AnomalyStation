@@ -1,0 +1,11 @@
+total-carvings-have-been-drawn = <b>{ $a1 } / { $a2 }</b> total carvings have been drawn.
+the-following-runes-can-be-carved = The following runes can be carved:
+the = {"\u0009"}The { $a1 } - { $a2 }
+already-carving = already carving!
+to-close-to-another-carving = to close to another carving!
+too-many-carvings = too many carvings!
+carving = carving { $a1 }...
+interrupted = interrupted!
+carved = { $a1 } carved
+carving-dispelled = carving dispelled
+has-stepped-foot-on-the-alert-rune = { $a1 } has stepped foot on the alert rune in { $a2 }!

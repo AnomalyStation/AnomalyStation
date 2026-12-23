@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_machine_wand;
 
 namespace Anomaly.Core.Tg;
 
@@ -70,7 +71,7 @@ public partial class obj_item_machine_remote : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(controlling_machine_or_bot))
-            Dm.append(ref dot, span_notice(I18n.T("It is currently controlling []. Use in-hand to interact with it.", controlling_machine_or_bot)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_currently_controlling_use_in_hand, controlling_machine_or_bot)));
         return dot;
     }
 
@@ -79,8 +80,8 @@ public partial class obj_item_machine_remote : obj_item
     {
         if (Dm.truthy(controlling_machine_or_bot))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Use []", controlling_machine_or_bot);
-            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Flush Control");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.use, controlling_machine_or_bot);
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.flush_control);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return NONE;
@@ -99,7 +100,7 @@ public partial class obj_item_machine_remote : obj_item
         if (!(timeout_time <= world.time)) // !COOLDOWN_FINISHED(src, timeout_time), inline (rules 11.1 (a))
         {
             playsound(this, Dm.resource("sound/machines/synth/synth_no.ogg"), 30, TRUE);
-            await say(I18n.T("Remote control disabled temporarily. Please try again soon."));
+            await say(I18n.T(Tx.remote_control_disabled_temporarily_plea));
             return FALSE;
         }
         if (!Dm.truthy(controlling_machine_or_bot))
@@ -129,7 +130,7 @@ public partial class obj_item_machine_remote : obj_item
         }
         if (!Dm.truthy(controlling_machine_or_bot))
             return CLICK_ACTION_BLOCKING;
-        await say(I18n.T("Remote control over [] stopped.", controlling_machine_or_bot));
+        await say(I18n.T(Tx.remote_control_over_stopped, controlling_machine_or_bot));
         remove_old_machine();
         return CLICK_ACTION_SUCCESS;
     }
@@ -148,7 +149,7 @@ public partial class obj_item_machine_remote : obj_item
         if (!(timeout_time <= world.time)) // !COOLDOWN_FINISHED(src, timeout_time), inline (rules 11.1 (a))
         {
             playsound(this, Dm.resource("sound/machines/synth/synth_no.ogg"), 30, TRUE);
-            await say(I18n.T("Remote control disabled temporarily. Please try again soon."));
+            await say(I18n.T(Tx.remote_control_disabled_temporarily_plea));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!ismachinery(interacting_with) && !isbot(interacting_with))
@@ -172,7 +173,7 @@ public partial class obj_item_machine_remote : obj_item
         {
             if (Dm.truthy(new_apc.aidisabled))
             {
-                await say(I18n.T("AI wire cut, machine uncontrollable."));
+                await say(I18n.T(Tx.ai_wire_cut_machine_uncontrollable));
                 return;
             }
         }
@@ -180,7 +181,7 @@ public partial class obj_item_machine_remote : obj_item
         {
             if (!Dm.truthy(new_airlock.canAIControl()))
             {
-                await say(I18n.T("AI wire cut, machine uncontrollable."));
+                await say(I18n.T(Tx.ai_wire_cut_machine_uncontrollable));
                 return;
             }
         }

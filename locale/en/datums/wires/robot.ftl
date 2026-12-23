@@ -1,0 +1,11 @@
+the-law-sync-module-is = The law sync module is { $a1 }.
+the-intelligence-link-display-shows = The intelligence link display shows { $a1 }.
+the-camera-light-is = The camera light is { $a1 }.
+the-lockdown-indicator-is = The lockdown indicator is { $a1 }.
+there-is-a-star-symbol-above-the = There is a star symbol above the { $a1 } wire.
+s-camera-lens-focuses-loudly = { $a1 }'s camera lens focuses loudly.
+your-camera-lens-focuses-loudly = Your camera lens focuses loudly.
+gently-chimes = { $a1 } gently chimes.
+lawsync-protocol-engaged = LawSync protocol engaged.
+s-model-servos-twitch = { $a1 }'s model servos twitch.
+your-model-display-flickers = Your model display flickers.

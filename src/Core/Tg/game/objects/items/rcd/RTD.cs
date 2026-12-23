@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_rcd_RTD;
 
 namespace Anomaly.Core.Tg;
 
@@ -244,7 +245,7 @@ public partial class obj_item_construction_rtd : obj_item_construction
                         design_category = Dm.str(sub_category);
                         selected_design = design_info["datum"] as datum_tile_info;
                         selected_direction = Dm.num(floor.dir);
-                        balloon_alert(user, I18n.T("tile changed to []", selected_design.name));
+                        balloon_alert(user, I18n.T(Tx.tile_changed_to, selected_design.name));
 
                         return ITEM_INTERACT_SUCCESS;
                     }
@@ -252,7 +253,7 @@ public partial class obj_item_construction_rtd : obj_item_construction
             }
 
             //can't infer floor type!
-            balloon_alert(user, I18n.T("design not supported!"));
+            balloon_alert(user, I18n.T(Tx.design_not_supported));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -287,7 +288,7 @@ public partial class obj_item_construction_rtd : obj_item_construction
         if (QDELETED(final_tile)) //if you were standing on a stack of tiles this newly spawned tile could get merged with it cause its spawned on your location
         {
             qdel(rcd_effect);
-            balloon_alert(user, I18n.T("tile got merged with the stack beneath you!"));
+            balloon_alert(user, I18n.T(Tx.tile_got_merged_with_the_stack_beneath));
             return ITEM_INTERACT_BLOCKING;
         }
         //step 2 lay tile
@@ -320,7 +321,7 @@ public partial class obj_item_construction_rtd : obj_item_construction
 
         if (istype(floor, typeof(turf_open_floor_plating))) //cant deconstruct normal plating thats the RCD's job
         {
-            balloon_alert(user, I18n.T("nothing to deconstruct!"));
+            balloon_alert(user, I18n.T(Tx.nothing_to_deconstruct));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -349,7 +350,7 @@ public partial class obj_item_construction_rtd : obj_item_construction
         }
         if (!Dm.truthy(cost))
         {
-            balloon_alert(user, I18n.T("can't deconstruct this type!"));
+            balloon_alert(user, I18n.T(Tx.cant_deconstruct_this_type));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -519,12 +520,12 @@ public partial class obj_item_construction_rtd_borg : obj_item_construction_rtd
             return FALSE;
         if (borgy.cell__obj == null)
         {
-            balloon_alert(user, I18n.T("no cell found!"));
+            balloon_alert(user, I18n.T(Tx.no_cell_found));
             return FALSE;
         }
         if (Dm.num(borgy.cell__obj.charge) < (Dm.num(amount) * RTD_BORG_ENERGY_FACTOR))
         {
-            balloon_alert(user, I18n.T("insufficient charge!"));
+            balloon_alert(user, I18n.T(Tx.insufficient_charge));
             return FALSE;
         }
         if (!Dm.truthy(dry_run))

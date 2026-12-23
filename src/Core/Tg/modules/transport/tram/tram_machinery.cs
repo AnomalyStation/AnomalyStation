@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_transport_tram_tram_machinery;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class obj_item_assembly_control_transport : obj_item_assembly_con
         foreach (obj_effect_landmark_transport_nav_beacon_tram_platform platform in Dm.each<obj_effect_landmark_transport_nav_beacon_tram_platform>(SStransport.nav_beacons[specific_transport_id]))
             LAZYADD(ref available_platforms, platform.name);
 
-        object selected_platform = await tgui_input_list(user, I18n.T("Set the platform ID"), I18n.T("Platform"), available_platforms);
+        object selected_platform = await tgui_input_list(user, I18n.T(Tx.set_the_platform_id), I18n.T(Tx.platform), available_platforms);
         obj_effect_landmark_transport_nav_beacon_tram_platform change_platform = null;
         foreach (obj_effect_landmark_transport_nav_beacon_tram_platform destination in Dm.each<obj_effect_landmark_transport_nav_beacon_tram_platform>(SStransport.nav_beacons[specific_transport_id]))
         {
@@ -37,13 +38,13 @@ public partial class obj_item_assembly_control_transport : obj_item_assembly_con
 
         if (Dm.num(get_dist(change_platform, this)) > 15)
         {
-            balloon_alert(user, I18n.T("out of range!"));
+            balloon_alert(user, I18n.T(Tx.out_of_range));
             return null;
         }
 
         id = change_platform.platform_code;
-        balloon_alert(user, I18n.T("platform changed"));
-        to_chat(user, span_notice(I18n.T("You change the platform ID to [].", change_platform.name)));
+        balloon_alert(user, I18n.T(Tx.platform_changed));
+        to_chat(user, span_notice(I18n.T(Tx.you_change_the_platform_id_to, change_platform.name)));
         return null;
     }
 
@@ -56,24 +57,24 @@ public partial class obj_item_assembly_control_transport : obj_item_assembly_con
             voice = SStts.tram_voice;
         if (Dm.eq(response_code, REQUEST_SUCCESS))
         {
-            Waiting.Detach(say(I18n.T("The tram has been called to the platform.")));
+            Waiting.Detach(say(I18n.T(Tx.the_tram_has_been_called_to_the)));
         }
         else if (Dm.eq(response_code, REQUEST_FAIL))
         {
             if (Dm.eq(response_info, BROKEN_BEYOND_REPAIR))
-                Waiting.Detach(say(I18n.T("The tram has suffered a catastrophic failure. Please seek alternate modes of travel.")));
+                Waiting.Detach(say(I18n.T(Tx.the_tram_has_suffered_a_catastrophic_fai)));
             else if (Dm.eq(response_info, NOT_IN_SERVICE)) //tram has no power or other fault, but it's not broken forever
-                Waiting.Detach(say(I18n.T("The tram is not in service due to loss of power or system problems. Please contact the nearest engineer to check power and controller.")));
+                Waiting.Detach(say(I18n.T(Tx.the_tram_is_not_in_service_due)));
             else if (Dm.eq(response_info, INVALID_PLATFORM)) //engineer needs to fix button
-                Waiting.Detach(say(I18n.T("Button configuration error. Please contact the nearest engineer.")));
+                Waiting.Detach(say(I18n.T(Tx.button_configuration_error_please_contac)));
             else if (Dm.eq(response_info, TRANSPORT_IN_USE))
-                Waiting.Detach(say(I18n.T("The tram is tramversing the station, please wait.")));
+                Waiting.Detach(say(I18n.T(Tx.the_tram_is_tramversing_the_station_plea)));
             else if (Dm.eq(response_info, INTERNAL_ERROR))
-                Waiting.Detach(say(I18n.T("Tram controller error. Please contact the nearest engineer or crew member with telecommunications access to reset the controller.")));
+                Waiting.Detach(say(I18n.T(Tx.tram_controller_error_please_contact_the)));
             else if (Dm.eq(response_info, NO_CALL_REQUIRED)) //already here
-                Waiting.Detach(say(I18n.T("The tram is already here. Please board the tram and select a destination.")));
+                Waiting.Detach(say(I18n.T(Tx.the_tram_is_already_here_please_board)));
             else
-                Waiting.Detach(say(I18n.T("Tram controller error. Please contact the nearest engineer or crew member with telecommunications access to reset the controller.")));
+                Waiting.Detach(say(I18n.T(Tx.tram_controller_error_please_contact_the)));
         }
     }
 }
@@ -144,8 +145,8 @@ public partial class obj_machinery_button_transport_tram : obj_machinery_button_
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("There's a small inscription on the button...")));
-        Dm.append(ref dot, span_notice(I18n.T("THIS CALLS THE TRAM! IT DOES NOT OPERATE IT! The console on the tram tells it where to go!")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.theres_a_small_inscription_on_the_button)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.this_calls_the_tram_it_does_not)));
         return dot;
     }
 }

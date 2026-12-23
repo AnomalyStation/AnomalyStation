@@ -9,6 +9,7 @@ using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.DwarfDefines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_species_types_dwarf;
 
 [assembly: DmPortType(typeof(Anomaly.Core.Tg.datum_species_dwarf))]
 [assembly: DmPortType(typeof(Anomaly.Core.Tg.obj_item_organ_tongue_dwarf))]
@@ -153,22 +154,22 @@ public partial class datum_species_dwarf : datum_species
 
     public override object get_physical_attributes()
     {
-        return I18n.T("Dwarves are short, broad humans: a head shorter and a little wider than most, with heavy bones, thick skin and a stomach that takes anything. They walk slower, climb slower and tire faster, but they shrug off blows, poisons and hard work.");
+        return I18n.T(Tx.dwarves_are_short_broad_humans_a_head);
     }
 
     public override object get_species_description()
     {
-        return I18n.T("Dwarves are a stout offshoot of humanity, bred short and broad by generations of deep mining. Tough, hardy and good with their hands, they are short of breath and short of leg.");
+        return I18n.T(Tx.dwarves_are_a_stout_offshoot_of_humanity);
     }
 
     public override object get_species_lore()
     {
         return Dm.list(
-            I18n.T("The dwarves trace their line to the first delvers of the Ferric Belt, a ring of iron-rich asteroids worked by hand long before the corporations brought drills. Generations in low tunnels and thin air made the delvers short, broad and stubborn, and the gene-clinics of the mining colonies made sure their children stayed that way."),
+            I18n.T(Tx.the_dwarves_trace_their_line_to_the),
 
-            I18n.T("A delver colony lives by its seams. Its families keep long records of every vein they opened and every debt they are owed, and a delver who forgets a grudge is thought to have forgotten his family. Beards are worn by all, and kept long; losing one is a disgrace."),
+            I18n.T(Tx.a_delver_colony_lives_by_its_seams),
 
-            I18n.T("Nanotrasen hires dwarves gladly: they dig faster, eat what they are given and complain only to each other. Station crews learn quickly that a dwarf works best with a mug of ale in reach, and worst when sober."));
+            I18n.T(Tx.nanotrasen_hires_dwarves_gladly_they_dig));
     }
 
     public override object create_pref_unique_perks()
@@ -177,33 +178,33 @@ public partial class datum_species_dwarf : datum_species
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, FA_ICON_SHIELD_HALVED),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Stout Frame")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Dwarves take 10% less brute and burn damage after armour, half as much toxin damage, and stay knocked down a quarter less."))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.stout_frame)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.dwarves_take_10_less_brute_and_burn))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, FA_ICON_HAMMER),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Delver's Hands")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Dwarves work 15% faster with tools: welders, wrenches, crowbars, pickaxes and drills."))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.delvers_hands)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.dwarves_work_15_faster_with_tools_welder))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, FA_ICON_DRUMSTICK_BITE),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Subterranean Diet")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Dwarves have strong stomachs: food off the floor makes them neither sick nor disgusted, and raw or gross food tastes fine."))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.subterranean_diet)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.dwarves_have_strong_stomachs_food_off_th))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEUTRAL_PERK),
                 Dm.kv(SPECIES_PERK_ICON, FA_ICON_TABLE),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Short")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Dwarves are short enough to walk under tables, but take half as long again to climb onto anything else."))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.@short)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.dwarves_are_short_enough_to_walk_under))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, FA_ICON_PERSON_WALKING),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Short Legs")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Dwarves move 10% slower, and push off 40% slower when floating in zero gravity."))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.short_legs)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.dwarves_move_10_slower_and_push_off))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, FA_ICON_LUNGS),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Short of Breath")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Dwarves take 35% more suffocation damage, 12% more stamina damage while sober, and get hungry 20% faster."))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.short_of_breath)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.dwarves_take_35_more_suffocation_damage))));
     }
 }
 

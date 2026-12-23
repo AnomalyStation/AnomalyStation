@@ -1,0 +1,17 @@
+a-holotags-been-attached-projecting = A holotag's been attached, projecting "<b>{ $a1 }</b>".
+it-looks-like-you-could-probably-scan = It looks like you could probably scan and tag it with a <b>{ $a1 }</b>.
+already-has-a-holotag-attached = { $a1 } already has a holotag attached!
+you-affix-a-holotag-to = You affix a holotag to { $a1 }.
+a-direct-link-to-another-dimension-full = A direct link to another dimension full of creatures not very happy to see you. { $a1 }
+entering-the-link-would-be-a-very = Entering the link would be a very bad idea.
+is-violently-pulled-into-the-link = { $a1 } is violently pulled into the link!
+touching-the-portal-you-are-quickly-pull = Touching the portal, you are quickly pulled through into a world of unimaginable horror!
+its-but-flesh-has-an-ashy-texture = It's { $a1 }, but { $a2 } flesh has an ashy texture, and { $a3 } face is featureless save an eerie smile.
+reemerges-from-the-link = { $a1 } reemerges from the link!
+a-has-been-created-in = A { $a1 } has been created in \the { $a2 }!
+its-at-stability = It's at <b>{ $a1 }%</b> stability.
+the-voices-of-the-damned-echo-relentless = The voices of the damned echo relentlessly in your mind, continously rebounding on the walls of your self the more you focus on { $a1 }. Your head pounds, better keep away...
+the-gateway-will-create-one-weak-proteon = The gateway will create one weak proteon construct every { $a1 } seconds, up to a total of { $a2 }, that may be controlled by the spirits of the dead.
+awakens-glowing-an-eerie-red-as-it = { $a1 } awakens, glowing an eerie red as it stirs from its stupor!
+awoken = awoken!
+completely-falls-apart-the-screams-of-th = { $a1 } completely falls apart, the screams of the damned reaching a feverous pitch before slowly fading away into nothing.

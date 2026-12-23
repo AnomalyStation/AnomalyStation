@@ -1,0 +1,25 @@
+x = { $a1 } x{ $a2 }
+the-selected-map-is = <b>The selected map is { $a1 }!</b></br> { $a2 }
+day-started-there-is-no-voting-on = <b>Day { $a1 } started! There is no voting on the first day. Say hello to everybody!</b>
+with-only-living-players-left-the-game = <span class='bold notice'>With only { $a1 } living players left, the game timers have been sped up.</span>
+day-started-voting-will-start-in-1 = <b>Day { $a1 } started! Voting will start in 1 minute.</b>
+voting-started-vote-for-who-you-want = <b>Voting started! Vote for who you want to see on trial today.</b>
+wins-the-day-vote-listen-to-their = { $a1 } wins the day vote, Listen to their defense and vote INNOCENT or GUILTY!
+not-enough-people-have-voted-to-put = <b>Not enough people have voted to put someone on trial, nobody will be lynched today.</b>
+abstained = { $a1 } abstained.
+voted-innocent = { $a1 } voted innocent.
+voted-guilty = { $a1 } voted guilty.
+guilty-wins-majority-has-been-lynched = <b>Guilty wins majority, { $a1 } has been lynched.</b>
+innocent-wins-majority-has-been-spared = <b>Innocent wins majority, { $a1 } has been spared.</b>
+draw = Draw!</span>
+victory = { $a1 } VICTORY!</span>
+town-victory = TOWN VICTORY!</span>
+mafia-victory = MAFIA VICTORY!</span>
+night-started-lockdown-will-end-in-40 = <b>Night { $a1 } started! Lockdown will end in 40 seconds.</b>
+retracts-their-vote-for = { $a1 } retracts their vote for { $a2 }!
+voted-for = { $a1 } voted for { $a2 }!
+wait-for-the-round-to-start = Wait for the round to start.
+you-unregister-from-mafia = You unregister from Mafia.
+you-sign-up-for-mafia = You sign up for Mafia.
+sorry-the-starting-mafia-game-has-too = Sorry, the starting mafia game has too many players and you were not picked.
+youre-still-signed-up-getting-messages-f = You're still signed up, getting messages from the current round, and have another chance to join when the one starting now finishes.

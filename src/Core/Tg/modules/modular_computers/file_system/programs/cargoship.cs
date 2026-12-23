@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_cargoship;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class datum_computer_file_program_shipping : datum_computer_file_
 
         data["has_id_slot"] = computer.stored_id != null ? TRUE : FALSE;
         data["paperamt"] = Dm.text("[] / []", computer.stored_paper, computer.max_paper);
-        data["card_owner"] = (object)computer.stored_id ?? I18n.T("No Card Inserted.");
+        data["card_owner"] = (object)computer.stored_id ?? I18n.T(Tx.no_card_inserted);
         data["current_user"] = payments_acc != null ? payments_acc.account_holder : null;
         data["barcode_split"] = cut_multiplier * 100;
         return data;
@@ -55,7 +56,7 @@ public partial class datum_computer_file_program_shipping : datum_computer_file_
             case "setsplit":
             {
                 // DEVIATION(DV419): tg's input() as num|null is tgui's number prompt (as DV217)
-                object potential_cut = await tgui_input_number(usr, I18n.T("How much would you like to pay out to the registered card?"), I18n.T("Percentage Profit ([]% - []%)", round(cut_min * 100), round(cut_max * 100)), cut_multiplier * 100, cut_max * 100, cut_min * 100);
+                object potential_cut = await tgui_input_number(usr, I18n.T(Tx.how_much_would_you_like_to_pay), I18n.T(Tx.percentage_profit, round(cut_min * 100), round(cut_max * 100)), cut_multiplier * 100, cut_max * 100, cut_min * 100);
                 cut_multiplier = Dm.truthy(potential_cut) ? clamp(round(Dm.num(potential_cut) / 100, cut_min), cut_min, cut_max) : Dm.num(Dm.initial(this, nameof(cut_multiplier)));
                 break;
             }
@@ -63,19 +64,19 @@ public partial class datum_computer_file_program_shipping : datum_computer_file_
             {
                 if (computer.stored_paper <= 0)
                 {
-                    to_chat(usr, span_notice(I18n.T("Printer is out of paper.")));
+                    to_chat(usr, span_notice(I18n.T(Tx.printer_is_out_of_paper)));
                     return TRUE;
                 }
                 if (payments_acc == null)
                 {
-                    to_chat(usr, span_notice(I18n.T("Software error: Please set a current user first.")));
+                    to_chat(usr, span_notice(I18n.T(Tx.software_error_please_set_a_current_user)));
                     return TRUE;
                 }
                 var barcode = Dm.@new<obj_item_barcode>(get_turf(computer.ui_host() as atom));
                 barcode.payments_acc = payments_acc;
                 barcode.cut_multiplier = cut_multiplier;
                 computer.stored_paper--;
-                to_chat(usr, span_notice(I18n.T("The computer prints out a barcode.")));
+                to_chat(usr, span_notice(I18n.T(Tx.the_computer_prints_out_a_barcode)));
                 break;
             }
         }

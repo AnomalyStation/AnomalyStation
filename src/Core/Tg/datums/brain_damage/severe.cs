@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_brain_damage_severe;
 
 namespace Anomaly.Core.Tg;
 
@@ -98,45 +99,45 @@ public partial class datum_brain_trauma_severe_paralysis : datum_brain_trauma_se
         switch (Dm.str(paralysis_type))
         {
             case "full":
-                subject = I18n.T("your body");
+                subject = I18n.T(Tx.your_body);
                 paralysis_traits = Dm.list(TRAIT_PARALYSIS_L_ARM, TRAIT_PARALYSIS_R_ARM, TRAIT_PARALYSIS_L_LEG, TRAIT_PARALYSIS_R_LEG);
                 break;
             case "left":
-                subject = I18n.T("the left side of your body");
+                subject = I18n.T(Tx.the_left_side_of_your_body);
                 paralysis_traits = Dm.list(TRAIT_PARALYSIS_L_ARM, TRAIT_PARALYSIS_L_LEG);
                 break;
             case "right":
-                subject = I18n.T("the right side of your body");
+                subject = I18n.T(Tx.the_right_side_of_your_body);
                 paralysis_traits = Dm.list(TRAIT_PARALYSIS_R_ARM, TRAIT_PARALYSIS_R_LEG);
                 break;
             case "arms":
-                subject = I18n.T("your arms");
+                subject = I18n.T(Tx.your_arms);
                 paralysis_traits = Dm.list(TRAIT_PARALYSIS_L_ARM, TRAIT_PARALYSIS_R_ARM);
                 break;
             case "legs":
-                subject = I18n.T("your legs");
+                subject = I18n.T(Tx.your_legs);
                 paralysis_traits = Dm.list(TRAIT_PARALYSIS_L_LEG, TRAIT_PARALYSIS_R_LEG);
                 break;
             case "r_arm":
-                subject = I18n.T("your right arm");
+                subject = I18n.T(Tx.your_right_arm);
                 paralysis_traits = Dm.list(TRAIT_PARALYSIS_R_ARM);
                 break;
             case "l_arm":
-                subject = I18n.T("your left arm");
+                subject = I18n.T(Tx.your_left_arm);
                 paralysis_traits = Dm.list(TRAIT_PARALYSIS_L_ARM);
                 break;
             case "r_leg":
-                subject = I18n.T("your right leg");
+                subject = I18n.T(Tx.your_right_leg);
                 paralysis_traits = Dm.list(TRAIT_PARALYSIS_R_LEG);
                 break;
             case "l_leg":
-                subject = I18n.T("your left leg");
+                subject = I18n.T(Tx.your_left_leg);
                 paralysis_traits = Dm.list(TRAIT_PARALYSIS_L_LEG);
                 break;
         }
 
-        gain_text = span_warning(I18n.T("You can't feel [] anymore!", subject));
-        lose_text = span_notice(I18n.T("You can feel [] again!", subject));
+        gain_text = span_warning(I18n.T(Tx.you_cant_feel_anymore, subject));
+        lose_text = span_notice(I18n.T(Tx.you_can_feel_again, subject));
         await DmTask.CompletedTask;
     }
 
@@ -194,17 +195,17 @@ public partial class datum_brain_trauma_severe_narcolepsy : datum_brain_trauma_s
         //if not drowsy, don't fall asleep but make them drowsy
         if (!drowsy)
         {
-            to_chat(owner, span_warning(I18n.T("You feel tired...")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_feel_tired)));
             await owner.adjust_drowsiness(rand(drowsy_time_minimum, drowsy_time_maximum));
             if (prob(50))
                 await owner.emote("yawn");
             else if (prob(33)) //rarest message is a custom emote
-                owner.visible_message(I18n.T("rubs [] eyes.", owner.p_their()), visible_message_flags: EMOTE_MESSAGE);
+                owner.visible_message(I18n.T(Tx.rubs_eyes, owner.p_their()), visible_message_flags: EMOTE_MESSAGE);
         }
         //drowsy, so fall asleep. you've had your chance to remedy it
         else
         {
-            to_chat(owner, span_warning(I18n.T("You fall asleep.")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_fall_asleep)));
             await owner.Sleeping(rand(sleep_time_minimum, sleep_time_maximum));
             if (prob(50) && Dm.truthy(owner.IsSleeping()))
                 await owner.emote("snore");
@@ -325,7 +326,7 @@ public partial class datum_brain_trauma_severe_hypnotic_trigger : datum_brain_tr
     // tg: code/datums/brain_damage/severe.dm:306
     public virtual async DmTask hypnotrigger()
     {
-        to_chat(owner, span_warning(I18n.T("The words trigger something deep within you, and you feel your consciousness slipping away...")));
+        to_chat(owner, span_warning(I18n.T(Tx.the_words_trigger_something_deep_within)));
         await owner.apply_status_effect(typeof(datum_status_effect_trance), rand(100, 300), FALSE);
     }
 }

@@ -1,0 +1,13 @@
+recharging = recharging!
+no-frog-linked = no frog linked!
+there-are-currently-no-frogs-linked-to = There are currently no frogs linked to this statue!
+using-it-will-the-beast = Using it will { $a1 } the beast!
+release = release
+recall = recall
+choose-your-frogs-name = Choose your frog's name!
+name-pet-toad = Name pet toad
+please-enter-a-valid-name = Please enter a valid name.
+select-your-frogs-color = Select your frog's color!
+pet-toad-color = Pet toad color
+please-choose-a-valid-color = Please choose a valid color.
+this-color-is-too-dark = This color is too dark!

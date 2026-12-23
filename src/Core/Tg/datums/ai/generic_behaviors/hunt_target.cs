@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_ai_generic_behaviors_hunt_target;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,7 +40,7 @@ public partial class datum_bt_node_ai_behavior_hunt_target : datum_bt_node_ai_be
         if (isliving(hunted))
         {
             mob_living living_target = (mob_living)hunted;
-            hunter.manual_emote(I18n.T("chomps []!", living_target));
+            hunter.manual_emote(I18n.T(Tx.chomps, living_target));
             living_target.investigate_log(Dm.text("has been killed by [].", key_name(hunter)), INVESTIGATE_DEATHS);
             await living_target.death();
         }
@@ -47,7 +48,7 @@ public partial class datum_bt_node_ai_behavior_hunt_target : datum_bt_node_ai_be
             await hunted.attack_animal(hunter);
         else
         {
-            hunter.manual_emote(I18n.T("chomps []!", hunted));
+            hunter.manual_emote(I18n.T(Tx.chomps, hunted));
             qdel(hunted);
         }
         return null;
@@ -159,7 +160,7 @@ public partial class datum_bt_node_ai_behavior_hunt_target_snail_people : datum_
     // tg: code/datums/ai/generic_behaviors/hunt_target.dm:117
     public override async DmTask<object> target_caught(mob_living hunter = null, atom hunted = null)
     {
-        hunter.manual_emote(I18n.T("Celebrates around []!", hunted));
+        hunter.manual_emote(I18n.T(Tx.celebrates_around, hunted));
         hunter.SpinAnimation(speed: 1, loops: 3);
         return null;
     }
@@ -208,7 +209,7 @@ public partial class datum_bt_node_ai_behavior_hunt_target_sniff_flora : datum_b
     // tg: code/datums/ai/generic_behaviors/hunt_target.dm:150
     public override async DmTask<object> target_caught(mob_living hunter = null, atom hunted = null)
     {
-        hunter.manual_emote(I18n.T("Enjoys the sweet scent eminating from []!", Dm.initial(hunted, (atom a) => a.name)));
+        hunter.manual_emote(I18n.T(Tx.enjoys_the_sweet_scent_eminating_from, Dm.initial(hunted, (atom a) => a.name)));
         return null;
     }
 }
@@ -220,7 +221,7 @@ public partial class datum_bt_node_ai_behavior_hunt_target_headbutt_leg : datum_
     // tg: code/datums/ai/generic_behaviors/hunt_target.dm:157
     public override async DmTask<object> target_caught(mob_living hunter = null, atom hunted = null)
     {
-        hunter.manual_emote(I18n.T("playfully headbutts []'s legs!", hunted));
+        hunter.manual_emote(I18n.T(Tx.playfully_headbutts_s_legs, hunted));
         return null;
     }
 }
@@ -245,7 +246,7 @@ public partial class datum_bt_node_ai_behavior_hunt_target_latch_onto : datum_bt
             return FALSE;
         if (!Dm.truthy(await ((atom_movable)hunted).buckle_mob(hunter, force: TRUE)))
             return FALSE;
-        hunted.visible_message(span_notice(I18n.T("[] has been latched onto by []!", hunted, hunter)));
+        hunted.visible_message(span_notice(I18n.T(Tx.has_been_latched_onto_by, hunted, hunter)));
         return TRUE;
     }
 }

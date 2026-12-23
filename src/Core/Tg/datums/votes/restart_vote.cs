@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_votes_restart_vote;
 
 namespace Anomaly.Core.Tg;
 
@@ -87,7 +88,7 @@ public partial class datum_vote_restart_vote : datum_vote
         {
             if (Dm.truthy(admins_present()))
             {
-                to_chat(world, span_boldannounce(I18n.T("Notice: A restart vote will not restart the server automatically because there are active admins on.")));
+                to_chat(world, span_boldannounce(I18n.T(Tx.notice_a_restart_vote_will_not_restart)));
                 message_admins("A restart vote has passed, but there are active admins on with +SERVER, so it has been canceled. If you wish, you may restart the server.");
                 return;
             }
@@ -96,7 +97,7 @@ public partial class datum_vote_restart_vote : datum_vote
             if (SSmap_vote.next_map_config != null)
             {
                 log_game("The next map has been reset due to successful restart vote.");
-                send_to_playing_players(span_boldannounce(I18n.T("The next map has been reset due to successful restart vote.")));
+                send_to_playing_players(span_boldannounce(I18n.T(Tx.the_next_map_has_been_reset_due)));
                 SSmap_vote.revert_next_map();
             }
 

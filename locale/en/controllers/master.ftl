@@ -1,0 +1,9 @@
+initializing-subsystems = Initializing subsystems...
+critical-failed-to-initialize = CRITICAL: Failed to initialize { $a1 }
+initializations-complete-within-second = Initializations complete within { $a1 } second{ $a2 }!
+s = s
+text = { $a1 }
+failed-to-initialize-subsystem-after = Failed to initialize { $a1 } subsystem after
+initialized-subsystem-within = Initialized { $a1 } subsystem within
+initialized-subsystem-with-errors-within = Initialized { $a1 } subsystem with errors within
+second = { $a1 } { $a2 } second{ $a3 }!

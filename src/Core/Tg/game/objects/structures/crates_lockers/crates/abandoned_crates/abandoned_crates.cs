@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_crates_lockers_crates_abandoned_crates_abandoned_crates;
 
 namespace Anomaly.Core.Tg;
 
@@ -54,7 +55,7 @@ public partial class obj_structure_closet_crate_secure_loot : obj_structure_clos
         if (!Dm.truthy(await user.can_perform_action(this)))
             return null;
 
-        object input = await tgui_input_text(user, title: I18n.T("Deca-code lock"), message: I18n.T("Enter [] digits. All digits must be unique.", code_length), max_length: code_length);
+        object input = await tgui_input_text(user, title: I18n.T(Tx.deca_code_lock), message: I18n.T(Tx.enter_digits_all_digits_must_be_unique, code_length), max_length: code_length);
 
         if (Dm.eq(input, code))
         {
@@ -68,11 +69,11 @@ public partial class obj_structure_closet_crate_secure_loot : obj_structure_clos
 
         if (!validate_input(input))
         {
-            to_chat(user, span_notice(I18n.T("You leave the crate alone.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_leave_the_crate_alone)));
             return null;
         }
 
-        to_chat(user, span_warning(I18n.T("A red light flashes.")));
+        to_chat(user, span_warning(I18n.T(Tx.a_red_light_flashes)));
         Dm.append(previous_attempts, Dm.list(bulls_and_cows((string)input)));
         attempts--;
 

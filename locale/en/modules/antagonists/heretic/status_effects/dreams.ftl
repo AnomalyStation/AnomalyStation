@@ -1,0 +1,16 @@
+you-wander-through-the-forest-of-mansus = you wander through the forest of Mansus
+there-is-a = there is a{" "}
+pond = pond
+well = well
+lake = lake
+puddle = puddle
+stream = stream
+spring = spring
+brook = brook
+marsh = marsh
+its-waters-reflect = its waters reflect
+its-pitch-black = it's pitch black
+ihe-reflections-are-vague = ihe reflections are vague
+you-stroll-aimlessly = you stroll aimlessly
+the-images-fade-in-the-ripples = the images fade in the ripples
+you-feel-exhausted = you feel exhausted

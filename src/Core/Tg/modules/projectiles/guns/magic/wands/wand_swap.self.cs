@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_magic_wands_wand_swap_self;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,7 +17,7 @@ public partial class obj_item_gun_magic_wand_swap : obj_item_gun_magic_wand
     public override async DmTask zap_self(mob_living user = null, float? suicide = null)
     {
         await base.zap_self(user, suicide);
-        to_chat(user, span_notice(I18n.T("You swap places with yourself! Amazing!")));
+        to_chat(user, span_notice(I18n.T(Tx.you_swap_places_with_yourself_amazing)));
         Dm.@new<obj_effect_particle_effect_fluid_smoke>(get_turf(user)).lifetime = 5;
         charges--;
     }
@@ -25,7 +26,7 @@ public partial class obj_item_gun_magic_wand_swap : obj_item_gun_magic_wand
     public override async DmTask<object> do_suicide(mob_living user = null)
     {
         await base.do_suicide(user);
-        user.visible_message(span_suicide(I18n.T("As the smoke clears, [] is lying completely alive on [].", user, get_turf(user))));
+        user.visible_message(span_suicide(I18n.T(Tx.as_the_smoke_clears_is_lying_completely, user, get_turf(user))));
         return SHAME;
     }
 }

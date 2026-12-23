@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_ordnance_tank_compressor;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,8 +41,8 @@ public partial class obj_machinery_atmospherics_components_binary_tank_compresso
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("This one is rated for up to [] kPa.", TANK_COMPRESSOR_PRESSURE_LIMIT));
-        Dm.append(ref dot, I18n.T("Can be opened with a screwdriver and rotated with a wrench. The green port is the input, the red one is the output."));
+        Dm.append(ref dot, I18n.T(Tx.this_one_is_rated_for_up_to, TANK_COMPRESSOR_PRESSURE_LIMIT));
+        Dm.append(ref dot, I18n.T(Tx.can_be_opened_with_a_screwdriver_and));
         return dot;
     }
 
@@ -56,7 +57,7 @@ public partial class obj_machinery_atmospherics_components_binary_tank_compresso
             await eject_disk(user);
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             {
-                balloon_alert(user, I18n.T("it's stuck to your hand!"));
+                balloon_alert(user, I18n.T(Tx.its_stuck_to_your_hand));
                 return ITEM_INTERACT_BLOCKING;
             }
             inserted_disk = tool as obj_item_disk_computer;
@@ -70,14 +71,14 @@ public partial class obj_machinery_atmospherics_components_binary_tank_compresso
         {
             if (!Dm.truthy(await eject_tank(user)))
             {
-                balloon_alert(user, I18n.T("it's stuck inside!"));
+                balloon_alert(user, I18n.T(Tx.its_stuck_inside));
                 return ITEM_INTERACT_BLOCKING;
             }
         }
 
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
         {
-            balloon_alert(user, I18n.T("it's stuck to your hand!"));
+            balloon_alert(user, I18n.T(Tx.its_stuck_to_your_hand));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -193,7 +194,7 @@ public partial class obj_machinery_atmospherics_components_binary_tank_compresso
     [SignalHandler]
     public virtual object explosion_handle(atom source = null, DmList arguments = null)
     {
-        Waiting.NoSleep(say(I18n.T("Internal explosion detected and absorbed.")));
+        Waiting.NoSleep(say(I18n.T(Tx.internal_explosion_detected_and_absorbed)));
         SSexplosions.shake_the_room(get_turf(this), 1, 8, 0.5f, 0.25f, FALSE);
         return COMSIG_CANCEL_EXPLOSION;
     }
@@ -210,10 +211,10 @@ public partial class obj_machinery_atmospherics_components_binary_tank_compresso
         if (Dm.num(leaked_gas_buffer.total_moles()) > SIGNIFICANT_AMOUNT_OF_MOLES)
             await record_data();
         else
-            await say(I18n.T("Buffer data discarded. Required moles for storage: [] moles.", SIGNIFICANT_AMOUNT_OF_MOLES));
+            await say(I18n.T(Tx.buffer_data_discarded_required_moles_for, SIGNIFICANT_AMOUNT_OF_MOLES));
         datum_gas_mixture removed = leaked_gas_buffer.remove_ratio(1) as datum_gas_mixture;
         (airs[1] as datum_gas_mixture).merge(removed);
-        await say(I18n.T("Gas stored in buffer flushed to output port. Compressor ready to start the next experiment."));
+        await say(I18n.T(Tx.gas_stored_in_buffer_flushed_to_output));
     }
 
     /// This proc should be called whenever we want to store our buffer data.
@@ -221,7 +222,7 @@ public partial class obj_machinery_atmospherics_components_binary_tank_compresso
     public virtual async DmTask record_data()
     {
         datum_data_compressor_record new_record = Dm.@new<datum_data_compressor_record>();
-        new_record.name = I18n.T("Log Recording #[]", record_number);
+        new_record.name = I18n.T(Tx.log_recording, record_number);
         new_record.experiment_source = inserted_tank.name;
         new_record.timestamp = Dm.text("[] (PT: [])", server_timestamp(ic_time: TRUE), round_timestamp());
         foreach ((object gas_path, object amount) in Dm.pairs(leaked_gas_buffer.moles))
@@ -229,7 +230,7 @@ public partial class obj_machinery_atmospherics_components_binary_tank_compresso
 
         Dm.append(ref compressor_record, new_record);
         record_number += 1;
-        await say(I18n.T("Buffer data stored."));
+        await say(I18n.T(Tx.buffer_data_stored));
     }
 
     // tg: code/modules/research/ordnance/tank_compressor.dm:180

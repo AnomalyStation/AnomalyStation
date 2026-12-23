@@ -9,6 +9,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_items_heretic_armor;
 
 namespace Anomaly.Core.Tg;
 
@@ -165,7 +166,7 @@ public partial class obj_item_clothing_suit_hooded_cultrobes_eldritch_ash : obj_
             STOP_PROCESSING(SSobj, this);
         }
 
-        user.balloon_alert(user, Dm.truthy(flame_generation) ? I18n.T("enabled") : I18n.T("disabled"));
+        user.balloon_alert(user, Dm.truthy(flame_generation) ? I18n.T(Tx.enabled) : I18n.T(Tx.disabled));
         user.fire_stack_decay_rate = Dm.truthy(flame_generation) ? 0 : Dm.initial(user, (mob_living p) => p.fire_stack_decay_rate);
         // Extinguishes the wearer after they disable the flames
     }
@@ -554,8 +555,8 @@ public partial class obj_item_clothing_suit_hooded_cultrobes_void : obj_item_clo
             return dot;
 
         // Let examiners know this works as a focus only if the hood is down
-        Dm.append(ref dot, span_notice(I18n.T("Allows you to cast heretic spells while the hood is down.")));
-        Dm.append(ref dot, span_notice(I18n.T("Is space worthy as long as the hood is down.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.allows_you_to_cast_heretic_spells_while)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.is_space_worthy_as_long_as_the)));
         return dot;
     }
 
@@ -568,7 +569,7 @@ public partial class obj_item_clothing_suit_hooded_cultrobes_void : obj_item_clo
         if (IS_HERETIC_OR_MONSTER(wearer))
             return TRUE;
 
-        loc.balloon_alert(loc as mob, I18n.T("can't get the hood up!"));
+        loc.balloon_alert(loc as mob, I18n.T(Tx.cant_get_the_hood_up));
         return FALSE;
     }
 
@@ -589,8 +590,8 @@ public partial class obj_item_clothing_suit_hooded_cultrobes_void : obj_item_clo
         if (isliving(loc))
         {
             loc.remove_traits(Dm.list(TRAIT_RESISTLOWPRESSURE, TRAIT_RESISTCOLD), REF(this));
-            loc.balloon_alert(loc as mob, I18n.T("cloak hidden"));
-            loc.visible_message(span_notice(I18n.T("Light shifts around [], making the cloak around them invisible!", loc)));
+            loc.balloon_alert(loc as mob, I18n.T(Tx.cloak_hidden));
+            loc.visible_message(span_notice(I18n.T(Tx.light_shifts_around_making_the_cloak_aro, loc)));
         }
     }
 
@@ -604,8 +605,8 @@ public partial class obj_item_clothing_suit_hooded_cultrobes_void : obj_item_clo
         if (isliving(loc))
         {
             loc.add_traits(Dm.list(TRAIT_RESISTLOWPRESSURE, TRAIT_RESISTCOLD), REF(this));
-            loc.balloon_alert(loc as mob, I18n.T("cloak revealed"));
-            loc.visible_message(span_notice(I18n.T("A kaleidoscope of colours collapses around [], a cloak appearing suddenly around their person!", loc)));
+            loc.balloon_alert(loc as mob, I18n.T(Tx.cloak_revealed));
+            loc.visible_message(span_notice(I18n.T(Tx.a_kaleidoscope_of_colours_collapses_arou, loc)));
         }
     }
 }
@@ -826,12 +827,12 @@ public partial class obj_item_clothing_suit_hooded_cultrobes_eldritch_cosmic : o
         if (!Dm.truthy(weightless_enabled))
         {
             user.add_traits(Dm.list(TRAIT_NEGATES_GRAVITY, TRAIT_MOVE_FLYING, TRAIT_FREE_HYPERSPACE_MOVEMENT), REF(this));
-            user.balloon_alert(user, I18n.T("enabled"));
+            user.balloon_alert(user, I18n.T(Tx.enabled));
         }
         else
         {
             user.remove_traits(Dm.list(TRAIT_NEGATES_GRAVITY, TRAIT_MOVE_FLYING, TRAIT_FREE_HYPERSPACE_MOVEMENT), REF(this));
-            user.balloon_alert(user, I18n.T("disabled"));
+            user.balloon_alert(user, I18n.T(Tx.disabled));
         }
         weightless_enabled = Dm.truthy(weightless_enabled) ? 0 : 1;
     }
@@ -1091,7 +1092,7 @@ public partial class obj_item_clothing_suit_hooded_cultrobes_eldritch_moon : obj
             return base.can_mob_unequip(user);
         if (Dm.num(wearer.get_organ_loss(ORGAN_SLOT_BRAIN)) > 0)
         {
-            wearer.balloon_alert(user, I18n.T("can't strip, brain damaged!"));
+            wearer.balloon_alert(user, I18n.T(Tx.cant_strip_brain_damaged));
             return FALSE;
         }
         return base.can_mob_unequip(user);
@@ -1139,7 +1140,7 @@ public partial class obj_item_clothing_suit_hooded_cultrobes_eldritch_moon : obj
         var to_explode = human_wearer.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart_head;
         if (to_explode == null)
             return;
-        human_wearer.visible_message(span_warning(I18n.T("[]'s head splatters with a sickening crunch!", human_wearer)), ignored_mobs: Dm.list(human_wearer));
+        human_wearer.visible_message(span_warning(I18n.T(Tx.s_head_splatters_with_a_sickening_crunch, human_wearer)), ignored_mobs: Dm.list(human_wearer));
         Dm.@new<obj_effect_gibspawner_generic>(get_turf(human_wearer), human_wearer);
         Waiting.NoSleep(blow_up_head(to_explode));
     }
@@ -1211,7 +1212,7 @@ public partial class obj_item_clothing_suit_hooded_cultrobes_eldritch_moon : obj
         braindead = TRUE;
         Waiting.NoSleep(wearer.set_organ_loss(ORGAN_SLOT_BRAIN, INFINITY));
         playsound(wearer, Dm.resource("sound/effects/pope_entry.ogg"), 50);
-        to_chat(wearer, span_bold(span_hypnophrase(I18n.T("A terrible fate has befallen you."))));
+        to_chat(wearer, span_bold(span_hypnophrase(I18n.T(Tx.a_terrible_fate_has_befallen_you))));
         _addtimer(Dm.@new<datum_callback>(this, nameof(kill_wearer), wearer), 5 * SECONDS, file: "code/modules/antagonists/heretic/items/heretic_armor.dm", line: 784);
     }
 }

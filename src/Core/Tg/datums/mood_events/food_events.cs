@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_mood_events_food_events;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public partial class datum_mood_event_food : datum_mood_event
         timeout_mod ??= 1f;
         mood_change = Dm.num(calculate_mood_change(quality));
         timeout = Dm.num(Dm.mul(timeout, timeout_mod));
-        description = I18n.T("That food was [].", GLOB.food_quality_description[quality]);
+        description = I18n.T(Tx.that_food_was, GLOB.food_quality_description[quality]);
     }
 
     // tg: code/datums/mood_events/food_events.dm:40
@@ -39,7 +40,7 @@ public partial class datum_mood_event_food : datum_mood_event
         mood_change = max(mood_change, Dm.num(calculate_mood_change(quality)));
         // if mood_change is the same, we don't need to update the description
         if (old_mood != mood_change)
-            description = I18n.T("That food was [].", GLOB.food_quality_description[quality]);
+            description = I18n.T(Tx.that_food_was, GLOB.food_quality_description[quality]);
         return base.be_refreshed(home, Dm.forward(__extra, quality, timeout_mod));
     }
 

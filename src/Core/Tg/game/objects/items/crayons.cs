@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_crayons;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,7 +56,7 @@ public partial class obj_item_toy_crayon : obj_item_toy
     // tg: code/game/objects/items/crayons.dm:204
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is jamming [] up [] nose and into [] brain. It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_jamming_up_nose_and_into_brain, user, this, user.p_their(), user.p_their(), user.p_theyre())));
         await user.add_atom_colour(color_transition_filter(paint_color, SATURATION_OVERRIDE), ADMIN_COLOUR_PRIORITY);
         return Dm.bitor(BRUTELOSS, OXYLOSS);
     }
@@ -192,12 +193,12 @@ public partial class obj_item_toy_crayon : obj_item_toy
             if (Dm.truthy(self_contained))
                 qdel(this);
             else
-                balloon_alert(user, I18n.T("empty!"));
+                balloon_alert(user, I18n.T(Tx.empty));
             return TRUE;
         }
         if (Dm.num(charges_left) < amount && Dm.truthy(requires_full))
         {
-            balloon_alert(user, I18n.T("not enough left!"));
+            balloon_alert(user, I18n.T(Tx.not_enough_left));
             return TRUE;
         }
 
@@ -328,7 +329,7 @@ public partial class obj_item_toy_crayon : obj_item_toy
                 break;
             case "enter_text":
             {
-                object txt = await tgui_input_text(usr, I18n.T("Choose what to write"), I18n.T("Scribbles"), text_buffer, max_length: MAX_MESSAGE_LEN);
+                object txt = await tgui_input_text(usr, I18n.T(Tx.choose_what_to_write), I18n.T(Tx.scribbles), text_buffer, max_length: MAX_MESSAGE_LEN);
                 if (txt == null)
                     return null;
                 txt = crayon_text_strip(txt);
@@ -374,7 +375,7 @@ public partial class obj_item_toy_crayon : obj_item_toy
 
         if (!Dm.truthy(isValidSurface(target)))
         {
-            target.balloon_alert(user, I18n.T("can't use there!"));
+            target.balloon_alert(user, I18n.T(Tx.cant_use_there));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -472,11 +473,11 @@ public partial class obj_item_toy_crayon : obj_item_toy
         }
 
         if (!Dm.truthy(instant))
-            to_chat(user, span_notice(I18n.T("You start drawing a [] on \\the []...", temp, target)));
+            to_chat(user, span_notice(I18n.T(Tx.you_start_drawing_a_on, temp, target)));
 
         if (Dm.truthy(pre_noise))
         {
-            audible_message(span_notice(I18n.T("You hear spraying.")));
+            audible_message(span_notice(I18n.T(Tx.you_hear_spraying)));
             playsound(user.loc, Dm.resource("sound/effects/spray.ogg"), 5, TRUE, 5);
         }
 
@@ -519,7 +520,7 @@ public partial class obj_item_toy_crayon : obj_item_toy
                     }
                     else
                     {
-                        balloon_alert(user, I18n.T("no room!"));
+                        balloon_alert(user, I18n.T(Tx.no_room));
                         return ITEM_INTERACT_BLOCKING;
                     }
                     break;
@@ -533,9 +534,9 @@ public partial class obj_item_toy_crayon : obj_item_toy
         }
 
         if (!Dm.truthy(instant))
-            to_chat(user, span_notice(I18n.T("You finish drawing \\the [].", temp)));
+            to_chat(user, span_notice(I18n.T(Tx.you_finish_drawing, temp)));
         else
-            to_chat(user, span_notice(I18n.T("You spray a [] on \\the []", temp, target.name)));
+            to_chat(user, span_notice(I18n.T(Tx.you_spray_a_on, temp, target.name)));
 
         if (Dm.length(text_buffer) > 1)
         {
@@ -545,7 +546,7 @@ public partial class obj_item_toy_crayon : obj_item_toy
 
         if (Dm.truthy(post_noise))
         {
-            audible_message(span_hear(I18n.T("You hear spraying.")));
+            audible_message(span_hear(I18n.T(Tx.you_hear_spraying)));
             playsound(user.loc, Dm.resource("sound/effects/spray.ogg"), 5, TRUE, 5);
         }
 
@@ -565,7 +566,7 @@ public partial class obj_item_toy_crayon : obj_item_toy
     {
         if (!Dm.truthy(await user.Adjacent(target)))
         {
-            user.balloon_alert(user, I18n.T("moved too far away!"));
+            user.balloon_alert(user, I18n.T(Tx.moved_too_far_away));
             return FALSE;
         }
         return TRUE;
@@ -587,14 +588,14 @@ public partial class obj_item_toy_crayon : obj_item_toy
         if (!IS_DEAD_OR_FAKING(pwned_human))
             return NONE;
 
-        interacting_with.balloon_alert(user, I18n.T("drawing outline..."));
+        interacting_with.balloon_alert(user, I18n.T(Tx.drawing_outline));
         if (!Dm.truthy(await do_after(user, DRAW_TIME, target: pwned_human)))
             return ITEM_INTERACT_FAILURE;
         if (!Dm.truthy(await use_charges(user, 1)))
             return ITEM_INTERACT_FAILURE;
 
-        to_chat(user, span_notice(I18n.T("You draw a chalk outline around [].", pwned_human)));
-        obj_effect_decal_cleanable_crayon chalk_line = await Dm.new_async<obj_effect_decal_cleanable_crayon>(get_turf(pwned_human), paint_color, "body", "chalk outline", null, null, I18n.T("A vaguely [] shaped body outline.", pwned_human), outline_strength);
+        to_chat(user, span_notice(I18n.T(Tx.you_draw_a_chalk_outline_around, pwned_human)));
+        obj_effect_decal_cleanable_crayon chalk_line = await Dm.new_async<obj_effect_decal_cleanable_crayon>(get_turf(pwned_human), paint_color, "body", "chalk outline", null, null, I18n.T(Tx.a_vaguely_shaped_body_outline, pwned_human), outline_strength);
         chalk_line.pixel_y = pwned_human.pixel_y + pwned_human.pixel_z;
         chalk_line.pixel_x = pwned_human.pixel_x + pwned_human.pixel_w;
         chalk_line.create_outline(pwned_human, add_mouse_opacity: TRUE);
@@ -657,14 +658,14 @@ public partial class obj_item_storage_crayons : obj_item_storage
         object dot = await base.attack_self(user, modifiers, __extra);
         if (Dm.length(contents) > 0)
         {
-            balloon_alert(user, I18n.T("too full to fold!"));
+            balloon_alert(user, I18n.T(Tx.too_full_to_fold));
             return dot;
         }
         if (Dm.truthy(Dm.bitand(flags_1, HOLOGRAM_1)))
             return dot;
 
         obj_item_stack_sheet_cardboard cardboard = Dm.@new<obj_item_stack_sheet_cardboard>(user.drop_location());
-        to_chat(user, span_notice(I18n.T("You fold the [] into cardboard.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_fold_the_into_cardboard, this)));
         await user.put_in_active_hand(cardboard);
         qdel(this);
         return dot;
@@ -708,7 +709,7 @@ public partial class obj_item_toy_crayon_spraycan : obj_item_toy_crayon
             return dot;
 
         if (Dm.truthy(has_cap))
-            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Toggle cap");
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.toggle_cap);
 
         return CONTEXTUAL_SCREENTIP_SET;
     }
@@ -721,14 +722,14 @@ public partial class obj_item_toy_crayon_spraycan : obj_item_toy_crayon
         if (!Dm.truthy(Waiting.NoSleep(user.can_perform_action(this, NEED_DEXTERITY | NEED_HANDS | SILENT_ADJACENCY))))
             return dot;
 
-        context[SCREENTIP_CONTEXT_LMB] = I18n.T("Paint");
-        context[SCREENTIP_CONTEXT_RMB] = I18n.T("Coat with paint");
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.paint);
+        context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.coat_with_paint);
 
         if (isbodypart(target))
         {
             obj_item_bodypart limb = (obj_item_bodypart)target;
             if (Dm.truthy(IS_ROBOTIC_LIMB(limb)))
-                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Restyle robotic limb");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.restyle_robotic_limb);
         }
 
         return CONTEXTUAL_SCREENTIP_SET;
@@ -746,12 +747,12 @@ public partial class obj_item_toy_crayon_spraycan : obj_item_toy_crayon
         float used = min(Dm.num(charges_left), 10);
         if (Dm.truthy(is_capped) || !Dm.truthy(actually_paints) || !Dm.truthy(await use_charges(user, 10, FALSE)))
         {
-            user.visible_message(span_suicide(I18n.T("[] shakes up [] with a rattle and lifts it to [] mouth, but nothing happens!", user, this, user.p_their())));
+            user.visible_message(span_suicide(I18n.T(Tx.shakes_up_with_a_rattle_and_lifts, user, this, user.p_their())));
             await user.say("MEDIOCRE!!", forced: "spraycan suicide");
             return SHAME;
         }
 
-        user.visible_message(span_suicide(I18n.T("[] shakes up [] with a rattle and lifts it to [] mouth, spraying paint across [] teeth!", user, this, user.p_their(), user.p_their())));
+        user.visible_message(span_suicide(I18n.T(Tx.shakes_up_with_a_rattle_and_lifts_2, user, this, user.p_their(), user.p_their())));
         await user.say("WITNESS ME!!", forced: "spraycan suicide");
         if (Dm.truthy(pre_noise) || Dm.truthy(post_noise))
             playsound(this, Dm.resource("sound/effects/spray.ogg"), 5, TRUE, 5);
@@ -771,11 +772,11 @@ public partial class obj_item_toy_crayon_spraycan : obj_item_toy_crayon
         if (charges != INFINITE_CHARGES)
         {
             if (Dm.truthy(charges_left))
-                dot.Add(I18n.T("It's roughly []% full.", round(Dm.num(charges_left) / charges * 100, 0.1f)));
+                dot.Add(I18n.T(Tx.its_roughly_full, round(Dm.num(charges_left) / charges * 100, 0.1f)));
             else
-                dot.Add(I18n.T("It is empty."));
+                dot.Add(I18n.T(Tx.it_is_empty));
         }
-        dot.Add(span_notice(I18n.T("Alt-click [] to [].", this, Dm.truthy(is_capped) ? I18n.T("take the cap off") : I18n.T("put the cap on"))));
+        dot.Add(span_notice(I18n.T(Tx.alt_click_to, this, Dm.truthy(is_capped) ? I18n.T(Tx.take_the_cap_off) : I18n.T(Tx.put_the_cap_on))));
         return dot;
     }
 
@@ -799,7 +800,7 @@ public partial class obj_item_toy_crayon_spraycan : obj_item_toy_crayon
     {
         if (Dm.truthy(is_capped))
         {
-            balloon_alert(user, I18n.T("take the cap off first!"));
+            balloon_alert(user, I18n.T(Tx.take_the_cap_off_first));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -822,8 +823,8 @@ public partial class obj_item_toy_crayon_spraycan : obj_item_toy_crayon
                 return ITEM_INTERACT_BLOCKING;
 
             mob_living_carbon carbon_target = (mob_living_carbon)target;
-            user.visible_message(span_danger(I18n.T("[] sprays [] into the face of []!", user, this, target)));
-            to_chat(target, span_userdanger(I18n.T("[] sprays [] into your face!", user, this)));
+            user.visible_message(span_danger(I18n.T(Tx.sprays_into_the_face_of, user, this, target)));
+            to_chat(target, span_userdanger(I18n.T(Tx.sprays_into_your_face, user, this)));
 
             if (carbon_target.client != null)
             {
@@ -847,7 +848,7 @@ public partial class obj_item_toy_crayon_spraycan : obj_item_toy_crayon
         }
         else if (Dm.truthy(actually_paints) && Dm.truthy(target.is_atom_colour(paint_color, min_priority_index: WASHABLE_COLOUR_PRIORITY)))
         {
-            balloon_alert(user, I18n.T("[] already that color!", target.p_theyre()));
+            balloon_alert(user, I18n.T(Tx.already_that_color, target.p_theyre()));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -868,7 +869,7 @@ public partial class obj_item_toy_crayon_spraycan : obj_item_toy_crayon
 
             if (Dm.truthy(pre_noise) || Dm.truthy(post_noise))
                 playsound(user.loc, Dm.resource("sound/effects/spray.ogg"), 5, TRUE, 5);
-            user.visible_message(span_notice(I18n.T("[] coats [] with spray paint!", user, target)), span_notice(I18n.T("You coat [] with spray paint.", target)));
+            user.visible_message(span_notice(I18n.T(Tx.coats_with_spray_paint, user, target)), span_notice(I18n.T(Tx.you_coat_with_spray_paint, target)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -885,13 +886,13 @@ public partial class obj_item_toy_crayon_spraycan : obj_item_toy_crayon
 
             if (Dm.truthy(pre_noise) || Dm.truthy(post_noise))
                 playsound(user.loc, Dm.resource("sound/effects/spray.ogg"), 5, TRUE, 5);
-            user.visible_message(span_notice(I18n.T("[] coats [] with spray paint!", user, target)), span_notice(I18n.T("You coat [] with spray paint.", target)));
+            user.visible_message(span_notice(I18n.T(Tx.coats_with_spray_paint, user, target)), span_notice(I18n.T(Tx.you_coat_with_spray_paint, target)));
             return ITEM_INTERACT_SUCCESS;
         }
 
         if (color_is_dark && Dm.eq(saturation_mode, SATURATION_OVERRIDE) && !Dm.truthy(Dm.bitand(target.flags_1, ALLOW_DARK_PAINTS_1)))
         {
-            to_chat(user, span_warning(I18n.T("A color that dark on an object like this? Surely not...")));
+            to_chat(user, span_warning(I18n.T(Tx.a_color_that_dark_on_an_object)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -899,24 +900,24 @@ public partial class obj_item_toy_crayon_spraycan : obj_item_toy_crayon
         {
             if (!Dm.truthy(GLOB.pipe_color_name.Find(paint_color)))
             {
-                balloon_alert(user, I18n.T("invalid pipe color!"));
+                balloon_alert(user, I18n.T(Tx.invalid_pipe_color));
                 return ITEM_INTERACT_BLOCKING;
             }
             obj_item_pipe target_pipe = (obj_item_pipe)target;
             target_pipe.pipe_color = paint_color;
             await target.add_atom_colour(paint_color, FIXED_COLOUR_PRIORITY);
-            balloon_alert(user, I18n.T("painted in [] color", GLOB.pipe_color_name[paint_color]));
+            balloon_alert(user, I18n.T(Tx.painted_in_color, GLOB.pipe_color_name[paint_color]));
         }
         else if (istype(target, typeof(obj_machinery_atmospherics)))
         {
             if (!Dm.truthy(GLOB.pipe_color_name.Find(paint_color)))
             {
-                balloon_alert(user, I18n.T("invalid pipe color!"));
+                balloon_alert(user, I18n.T(Tx.invalid_pipe_color));
                 return ITEM_INTERACT_BLOCKING;
             }
             obj_machinery_atmospherics target_pipe = (obj_machinery_atmospherics)target;
             await target_pipe.paint(paint_color);
-            balloon_alert(user, I18n.T("painted in [] color", GLOB.pipe_color_name[paint_color]));
+            balloon_alert(user, I18n.T(Tx.painted_in_color, GLOB.pipe_color_name[paint_color]));
         }
         else if (Dm.truthy(is_type_in_typecache(target, direct_color_types)))
             await target.add_atom_colour(paint_color, WASHABLE_COLOUR_PRIORITY);
@@ -940,7 +941,7 @@ public partial class obj_item_toy_crayon_spraycan : obj_item_toy_crayon
 
         if (Dm.truthy(pre_noise) || Dm.truthy(post_noise))
             playsound(user.loc, Dm.resource("sound/effects/spray.ogg"), 5, TRUE, 5);
-        user.visible_message(span_notice(I18n.T("[] coats [] with spray paint!", user, target)), span_notice(I18n.T("You coat [] with spray paint.", target)));
+        user.visible_message(span_notice(I18n.T(Tx.coats_with_spray_paint, user, target)), span_notice(I18n.T(Tx.you_coat_with_spray_paint, target)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -981,7 +982,7 @@ public partial class obj_item_toy_crayon_spraycan : obj_item_toy_crayon
         if (!Dm.truthy(has_cap))
             return CLICK_ACTION_BLOCKING;
         is_capped = Dm.truthy(is_capped) ? FALSE : TRUE;
-        balloon_alert(user, Dm.truthy(is_capped) ? I18n.T("capped") : I18n.T("cap removed"));
+        balloon_alert(user, Dm.truthy(is_capped) ? I18n.T(Tx.capped) : I18n.T(Tx.cap_removed));
         update_appearance();
         return CLICK_ACTION_SUCCESS;
     }
@@ -1060,7 +1061,7 @@ public partial class obj_item_toy_crayon_spraycan_borg : obj_item_toy_crayon_spr
         override_infinity ??= FALSE;
         if (!iscyborg(user))
         {
-            to_chat(user, span_notice(I18n.T("How did you get this?")));
+            to_chat(user, span_notice(I18n.T(Tx.how_did_you_get_this)));
             qdel(this);
             return FALSE;
         }

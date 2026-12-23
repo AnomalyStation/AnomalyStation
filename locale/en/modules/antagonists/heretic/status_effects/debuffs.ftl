@@ -1,0 +1,16 @@
+your-body-starts-to-break-apart = Your body starts to break apart!
+you-cant-stop-thinking-about-raw-meat = You can't stop thinking about raw meat...
+you-need-to-eat-someone = You <b>NEED</b> to eat someone.
+the-hunger-pangs-are-back = The hunger pangs are back...
+you-hunger-for-flesh = You hunger for flesh.
+you-are-starving = You are starving!
+you-scratch-furiously-at-your-clothed = You scratch furiously at your clothed { $a1 }!
+you-feel-the-decay = You feel the decay...
+the-moon-shows-you-the-truth-and = THE MOON SHOWS YOU THE TRUTH AND THE LIARS WISH TO COVER IT, SLAY THEM ALL!!!
+they-lie-they-all-lie = they lie..THEY ALL LIE!!!
+your-mind-is-cleared-from-the-effect = Your mind is cleared from the effect of the mansus, your alligiences are as they were before
+sleep-resisted = sleep resisted!
+the-moon-shows-you-the-truth-and-2 = THE MOON SHOWS YOU THE TRUTH AND THE LIARS WISH TO COVER IT, w-wait no that's not right
+they-lie-wait-what-are-they-lying = they lie..wait-what are they lying about?
+you-feel-unable-to-move-away-from = you feel unable to move away from the { $a1 }!
+you-are-free = you are free!

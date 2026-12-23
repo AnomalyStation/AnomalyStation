@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_negative_quirks_allergic;
 
 namespace Anomaly.Core.Tg;
 
@@ -64,8 +65,8 @@ public partial class datum_quirk_item_quirk_allergic : datum_quirk_item_quirk
         }
 
         allergy_string = jointext(allergy_chem_names, ", ");
-        name = I18n.T("Extreme [] Allergies", allergy_string);
-        medical_record_text = I18n.T("Patient's immune system responds violently to []", allergy_string);
+        name = I18n.T(Tx.extreme_allergies, allergy_string);
+        medical_record_text = I18n.T(Tx.patients_immune_system_responds_violentl, allergy_string);
         RegisterSignal(quirk_holder, COMSIG_MOB_REAGENT_TICK, nameof(block_metab));
         return DmTask.CompletedTask;
     }
@@ -76,7 +77,7 @@ public partial class datum_quirk_item_quirk_allergic : datum_quirk_item_quirk
         var human_holder = quirk_holder as mob_living_carbon_human;
         var dogtag = Dm.@new<obj_item_clothing_accessory_dogtag_allergy>(get_turf(human_holder), allergy_string);
 
-        await give_item_to_holder(dogtag, Dm.list(LOCATION_BACKPACK, LOCATION_HANDS), flavour_text: I18n.T("Make sure medical staff can see this..."), notify_player: TRUE);
+        await give_item_to_holder(dogtag, Dm.list(LOCATION_BACKPACK, LOCATION_HANDS), flavour_text: I18n.T(Tx.make_sure_medical_staff_can_see_this), notify_player: TRUE);
     }
 
     // tg: code/datums/quirks/negative_quirks/allergic.dm:61
@@ -90,7 +91,7 @@ public partial class datum_quirk_item_quirk_allergic : datum_quirk_item_quirk
     public override async DmTask post_add()
     {
         quirk_holder.add_mob_memory(typeof(datum_memory_key_quirk_allergy), Dm.named("allergy_string", allergy_string));
-        to_chat(quirk_holder, span_boldnotice(I18n.T("You are allergic to <i>[]</i> - make sure not to consume any of these!", allergy_string)));
+        to_chat(quirk_holder, span_boldnotice(I18n.T(Tx.you_are_allergic_to_make_sure_not, allergy_string)));
         await DmTask.CompletedTask;
     }
 

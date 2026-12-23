@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_robotact;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class datum_computer_file_program_robotact : datum_computer_file_
     {
         if (computer is not obj_item_modular_computer_pda_silicon)
         {
-            to_chat(user, span_warning(I18n.T("A warning flashes across \\the []: Device Incompatible.", computer)));
+            to_chat(user, span_warning(I18n.T(Tx.a_warning_flashes_across_device_incompat, computer)));
             return FALSE;
         }
         object dot = await base.on_start(user);
@@ -182,8 +183,8 @@ public partial class datum_computer_file_program_robotact : datum_computer_file_
                 {
                     if (cyborg.cell is not obj_item_stock_parts_power_store power_cell || !Dm.truthy(power_cell.charge))
                     {
-                        cyborg.visible_message(span_notice(I18n.T("The power warning light on [] flashes urgently.", span_name(Dm.text("[]", cyborg)))),
-                            I18n.T("You announce you are operating in low power mode."));
+                        cyborg.visible_message(span_notice(I18n.T(Tx.the_power_warning_light_on_flashes_urgen, span_name(Dm.text("[]", cyborg)))),
+                            I18n.T(Tx.you_announce_you_are_operating_in_low));
                         playsound(cyborg, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 50, FALSE);
                     }
                 }

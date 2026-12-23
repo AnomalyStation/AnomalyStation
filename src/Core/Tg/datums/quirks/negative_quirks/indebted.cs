@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_negative_quirks_indebted;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public partial class datum_quirk_indebted : datum_quirk
         float debt = PAYCHECK_CREW * rand(275, 325);
         account.account_debt += debt;
         RegisterSignal(account, COMSIG_BANK_ACCOUNT_DEBT_PAID, nameof(on_debt_paid));
-        to_chat(client_source.mob, span_warning(I18n.T("You remember, you've a hefty, [] [] debt to pay...", debt, MONEY_NAME_SINGULAR)));
+        to_chat(client_source.mob, span_warning(I18n.T(Tx.you_remember_youve_a_hefty_debt_to, debt, MONEY_NAME_SINGULAR)));
         return DmTask.CompletedTask;
     }
 

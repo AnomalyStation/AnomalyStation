@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_ai_basic_mobs_basic_subtrees_enrage;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,9 +33,9 @@ public partial class datum_bt_node_ai_behavior_enrage : datum_bt_node_ai_behavio
             basic_pawn.melee_attack_cooldown = current_cooldown / 2;
 
             if (Dm.truthy(controller.blackboard_key_exists(BB_CURRENT_TARGET)))
-                basic_pawn.visible_message(span_danger(I18n.T("\\The [] gets an enraged look at []!", basic_pawn, controller.blackboard[BB_CURRENT_TARGET])));
+                basic_pawn.visible_message(span_danger(I18n.T(Tx.gets_an_enraged_look_at, basic_pawn, controller.blackboard[BB_CURRENT_TARGET])));
             else
-                basic_pawn.visible_message(span_danger(I18n.T("\\The [] gets an enraged look!", basic_pawn)));
+                basic_pawn.visible_message(span_danger(I18n.T(Tx.gets_an_enraged_look, basic_pawn)));
             return AI_BEHAVIOR_SUCCEEDED;
         }
 

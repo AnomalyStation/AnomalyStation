@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_stacks_wall_filling;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,24 +22,24 @@ public partial class obj_item_stack_wall_filling : obj_item_stack
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Use while in your hand to change what type of [] you want.", this)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.use_while_in_your_hand_to_change, this)));
         if (Dm.truthy(throwforce) && !Dm.truthy(is_cyborg)) //do not want to divide by zero or show the message to borgs who can't throw
         {
             string damage_value = null;
             float throws = MathF.Ceiling(MAX_LIVING_HEALTH / Dm.num(throwforce)); //throws to crit a human
             if (throws >= 1 && throws <= 3)
-                damage_value = I18n.T("superb");
+                damage_value = I18n.T(Tx.superb);
             else if (throws >= 4 && throws <= 6)
-                damage_value = I18n.T("great");
+                damage_value = I18n.T(Tx.great);
             else if (throws >= 7 && throws <= 9)
-                damage_value = I18n.T("good");
+                damage_value = I18n.T(Tx.good);
             else if (throws >= 10 && throws <= 12)
-                damage_value = I18n.T("fairly decent");
+                damage_value = I18n.T(Tx.fairly_decent);
             else if (throws >= 13 && throws <= 15)
-                damage_value = I18n.T("mediocre");
+                damage_value = I18n.T(Tx.mediocre);
             if (damage_value == null)
                 return dot;
-            Dm.append(ref dot, span_notice(I18n.T("Those could work as a [] throwing weapon.", damage_value)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.those_could_work_as_a_throwing_weapon, damage_value)));
         }
         return dot;
     }
@@ -50,16 +51,16 @@ public partial class obj_item_stack_wall_filling : obj_item_stack
             return await base.item_interaction(user, tool, modifiers, __extra);
         if (made_from == null)
         {
-            to_chat(user, span_warning(I18n.T("You can not reform this!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_can_not_reform_this)));
             stack_trace(Dm.text("A wall filling of type [] doesn't have its made_from set.", type), "code/game/objects/items/stacks/wall_filling.dm", 51);
             return null;
         }
         if (!Dm.truthy(await tool.use_tool(this, user, 0, volume: 40)))
             return null;
         var new_item = Dm.@new(made_from, user.drop_location(), 2) as obj_item;
-        user.visible_message(span_notice(I18n.T("[] shaped [] into [] with [].", user, this, new_item, tool)),
-            span_notice(I18n.T("You shaped [] into [] with [].", this, new_item, tool)),
-            span_hear(I18n.T("You hear welding.")));
+        user.visible_message(span_notice(I18n.T(Tx.shaped_into_with, user, this, new_item, tool)),
+            span_notice(I18n.T(Tx.you_shaped_into_with, this, new_item, tool)),
+            span_hear(I18n.T(Tx.you_hear_welding)));
         object holding = user.is_holding(this);
         await use(1);
         if (Dm.truthy(holding) && QDELETED(this))

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_mine_items;
 
 namespace Anomaly.Core.Tg;
 
@@ -106,14 +107,14 @@ public partial class obj_machinery_computer_shuttle_mining : obj_machinery_compu
         // IS_HEAD_REVOLUTIONARY(user) (__DEFINES/antagonists.dm:326), expanded inline
         if (Dm.truthy(is_station_level(user.z)) && user.mind != null && Dm.truthy(user.mind.has_antag_datum(typeof(datum_antagonist_rev_head))) && !Dm.@in(user.mind, dumb_rev_heads))
         {
-            to_chat(user, span_warning(I18n.T("You get a feeling that leaving the station might be a REALLY dumb idea...")));
+            to_chat(user, span_warning(I18n.T(Tx.you_get_a_feeling_that_leaving_the)));
             Dm.append(ref dumb_rev_heads, user.mind);
             return null;
         }
 
         if (HAS_TRAIT(user, TRAIT_FORBID_MINING_SHUTTLE_CONSOLE_OUTSIDE_STATION) && !Dm.truthy(is_station_level(user.z)))
         {
-            to_chat(user, span_warning(I18n.T("You get the feeling you shouldn't mess with this.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_get_the_feeling_you_shouldnt_mess)));
             return null;
         }
 
@@ -121,7 +122,7 @@ public partial class obj_machinery_computer_shuttle_mining : obj_machinery_compu
         {
             foreach (obj_item_implant_exile exile_implant in Dm.each<obj_item_implant_exile>(living_user.implants))
             {
-                to_chat(living_user, span_warning(I18n.T("A warning flashes across the screen, and the shuttle controls lock in response to your exile implant.")));
+                to_chat(living_user, span_warning(I18n.T(Tx.a_warning_flashes_across_the_screen_and)));
                 return null;
             }
         }
@@ -148,9 +149,9 @@ public partial class obj_structure_closet_crate_miningcar : obj_structure_closet
     {
         var dot = (DmList)await base.examine(user, __extra);
         if (Dm.truthy(on_rails))
-            Dm.append(ref dot, span_notice(I18n.T("You can give this a bump to send it on its way, or drag it off the rails to drag it around.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_give_this_a_bump_to)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("Drag this onto a mine cart rail to set it on its way.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.drag_this_onto_a_mine_cart_rail)));
         return dot;
     }
 
@@ -256,16 +257,16 @@ public partial class obj_structure_closet_crate_miningcar : obj_structure_closet
         if (Dm.num(get_integrity()) <= max_integrity * 0.05f)
         {
             smacked.visible_message(
-                span_danger(I18n.T("[] smashes into [], breaking into pieces!", this, smacked)),
-                span_userdanger(I18n.T("You are smacked by [] as it breaks into pieces!", this)));
+                span_danger(I18n.T(Tx.smashes_into_breaking_into_pieces, this, smacked)),
+                span_userdanger(I18n.T(Tx.you_are_smacked_by_as_it_breaks, this)));
             playsound(this, Dm.resource("sound/effects/break_stone.ogg"), 50, vary: TRUE);
             momentum = 0;
         }
         else
         {
             smacked.visible_message(
-                span_danger(I18n.T("[] smashes into []!", this, smacked)),
-                span_userdanger(I18n.T("You are smacked by []!", this)));
+                span_danger(I18n.T(Tx.smashes_into, this, smacked)),
+                span_userdanger(I18n.T(Tx.you_are_smacked_by, this)));
         }
         playsound(this, Dm.resource("sound/effects/bang.ogg"), 50, vary: TRUE);
         await take_damage(max_integrity * 0.05f);
@@ -502,12 +503,12 @@ public partial class obj_structure_closet_crate_miningcar : obj_structure_closet
         GLOB.move_manager.stop_looping(this, SSconveyors);
         if (momentum >= 8)
         {
-            visible_message(span_warning(I18n.T("[] comes to a halt!", this)));
+            visible_message(span_warning(I18n.T(Tx.comes_to_a_halt, this)));
             Waiting.NoSleep(throw_contents());
         }
         else
         {
-            visible_message(span_notice(I18n.T("[] comes to a slow stop.", this)));
+            visible_message(span_notice(I18n.T(Tx.comes_to_a_slow_stop, this)));
         }
         momentum = 0;
         return MOVELOOP_SKIP_STEP;
@@ -525,9 +526,9 @@ public partial class obj_structure_closet_crate_miningcar : obj_structure_closet
             if (stop_break != null && Dm.truthy(cable?.avail(10 * KILO * JOULES)))
             {
                 if (momentum >= 8)
-                    visible_message(span_notice(I18n.T("[] comes to a sudden stop.", this)));
+                    visible_message(span_notice(I18n.T(Tx.comes_to_a_sudden_stop, this)));
                 else
-                    visible_message(span_notice(I18n.T("[] comes to a stop.", this)));
+                    visible_message(span_notice(I18n.T(Tx.comes_to_a_stop, this)));
                 momentum = 0;
                 GLOB.move_manager.stop_looping(this, SSconveyors);
                 cable.add_delayedload(10 * KILO * JOULES);
@@ -557,7 +558,7 @@ public partial class obj_structure_closet_crate_miningcar : obj_structure_closet
         if (momentum <= 0)
         {
             GLOB.move_manager.stop_looping(this, SSconveyors);
-            visible_message(span_notice(I18n.T("[] comes to a slow stop.", this)));
+            visible_message(span_notice(I18n.T(Tx.comes_to_a_slow_stop, this)));
             return;
         }
 
@@ -607,7 +608,7 @@ public partial class obj_structure_closet_crate_miningcar : obj_structure_closet
         if (!Dm.truthy(length(to_yeet)))
         {
             if (!Dm.truthy(was_open))
-                visible_message(span_warning(I18n.T("[] breaks open!", this)));
+                visible_message(span_warning(I18n.T(Tx.breaks_open, this)));
             return;
         }
 
@@ -617,10 +618,10 @@ public partial class obj_structure_closet_crate_miningcar : obj_structure_closet
             await yeeten.throw_at(some_distant_turf, throw_distance, 3, quickstart: TRUE);
 
         if (Dm.truthy(was_open))
-            visible_message(span_warning(I18n.T("[] spills its contents!", this)));
+            visible_message(span_warning(I18n.T(Tx.spills_its_contents, this)));
         else
             // Update this message if someone allows multiple people to ride one minecart
-            visible_message(span_warning(I18n.T("[] breaks open, spilling its contents[]!", this, yeet_rider ? I18n.T(" and throwing its rider") : "")));
+            visible_message(span_warning(I18n.T(Tx.breaks_open_spilling_its_contents, this, yeet_rider ? I18n.T(Tx.and_throwing_its_rider) : "")));
     }
 }
 
@@ -649,7 +650,7 @@ public partial class obj_structure_minecart_rail : obj_structure
     // tg: code/modules/mining/mine_items.dm:551
     public virtual object rail_examine()
     {
-        return span_notice(I18n.T("Run a powered cable underneath it to power carts as they travel, maintaining their speed."));
+        return span_notice(I18n.T(Tx.run_a_powered_cable_underneath_it_to));
     }
 }
 
@@ -659,6 +660,6 @@ public partial class obj_structure_minecart_rail_railbreak : obj_structure_minec
     // tg: code/modules/mining/mine_items.dm:562
     public override object rail_examine()
     {
-        return span_notice(I18n.T("Run a powered cable underneath it to stop carts that pass over it."));
+        return span_notice(I18n.T(Tx.run_a_powered_cable_underneath_it_to_2));
     }
 }

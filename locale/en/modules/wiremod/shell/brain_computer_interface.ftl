@@ -1,0 +1,20 @@
+you-hear-a-strange-robotic-voice-in = <i>You hear a strange, robotic voice in your head...</i> "{ $a1 }"
+you-absorb-some-of-the-shock-into = You absorb some of the shock into your { $a1 }!
+implanted-in = { $a1 } { $a2 } <a href='byond://?src={ $a3 };open_bci=1'>\a { $a4 } implanted in { $a5 }</a>.
+has-no-power-cell = { $a1 } has no power cell.
+s-has-charge-left = { $a1 }'s { $a2 } has <b>{ $a3 }%</b> charge left.
+you-can-recharge-it-by-using-a = You can recharge it by using a cyborg recharging station.
+there-is-no-bci-inserted = There is no BCI inserted.
+right-click-to-remove-current-bci = Right-click to remove current BCI.
+its-locked = it's locked!
+no-bci-inserted = no bci inserted!
+ejected-bci = ejected bci
+bci-has-no-circuit = bci has no circuit!
+inserted-bci = inserted bci
+swapped-bci = swapped bci
+occupants-previous-brain-computer-interf = Occupant's previous brain-computer interface has been transferred to internal storage unit.
+occupants-previous-brain-computer-interf-2 = Occupant's previous brain-computer interface has been ejected.
+occupant-has-been-injected-with = Occupant has been injected with { $a1 }.
+no-brain-computer-interface-inserted-and = No brain-computer interface inserted, and occupant does not have one. Insert a BCI to implant one.
+it-wont-budge = it won't budge!
+you-dont-have-the-energy = you don't have the energy!

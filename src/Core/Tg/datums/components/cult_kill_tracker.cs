@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_cult_kill_tracker;
 
 namespace Anomaly.Core.Tg;
 
@@ -75,7 +76,7 @@ public partial class datum_component_cult_kill_tracker : datum_component
             return;
 
         float num_slain = Dm.length(cultists_slain);
-        Dm.append(ref examine_list, span_cult_italic(I18n.T("It has the blood of [] fallen cultist[] on it. <b>Offering</b> it to Nar'sie will transform it into a [] cult weapon.",
+        Dm.append(ref examine_list, span_cult_italic(I18n.T(Tx.it_has_the_blood_of_fallen_cultist,
             num_slain, num_slain == 1 ? "" : "s", num_slain >= 3 ? "powerful" : "standard")));
     }
 

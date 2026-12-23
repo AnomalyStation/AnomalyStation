@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_martial_kaza_ruk;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,8 +22,8 @@ public partial class datum_martial_art_kaza_ruk : datum_martial_art
     {
         await base.activate_style(new_holder);
         RegisterSignal(new_holder, COMSIG_HUMAN_PUNCHED, nameof(blow_followup));
-        to_chat(new_holder, span_userdanger(I18n.T("You know the arts of []!", name)));
-        to_chat(new_holder, span_danger(I18n.T("Place your cursor over a move at the top of the screen to see what it does.")));
+        to_chat(new_holder, span_userdanger(I18n.T(Tx.you_know_the_arts_of, name)));
+        to_chat(new_holder, span_danger(I18n.T(Tx.place_your_cursor_over_a_move_at)));
         await neckchop.Grant(new_holder);
         await lowsweep.Grant(new_holder);
         await lungpunch.Grant(new_holder);
@@ -32,7 +33,7 @@ public partial class datum_martial_art_kaza_ruk : datum_martial_art
     // the earlier one (the base, then the follow-up's signal).
     public override async DmTask deactivate_style(mob_living remove_from = null)
     {
-        to_chat(remove_from, span_userdanger(I18n.T("You suddenly forget the arts of []...", name)));
+        to_chat(remove_from, span_userdanger(I18n.T(Tx.you_suddenly_forget_the_arts_of, name)));
         if (neckchop != null)
             await neckchop.Remove(remove_from);
         if (lowsweep != null)
@@ -103,12 +104,12 @@ public partial class datum_martial_art_kaza_ruk : datum_martial_art
         }
 
         defender.visible_message(
-            span_warning(I18n.T("[] [] sweeps []!", attacker, sweeping_language, defender)),
-            span_userdanger(I18n.T("Your legs are sweeped by []!", attacker)),
-            span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")),
+            span_warning(I18n.T(Tx.sweeps, attacker, sweeping_language, defender)),
+            span_userdanger(I18n.T(Tx.your_legs_are_sweeped_by, attacker)),
+            span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)),
             null,
             attacker);
-        to_chat(attacker, span_danger(I18n.T("You [] sweep []!", sweeping_language, defender)));
+        to_chat(attacker, span_danger(I18n.T(Tx.you_sweep, sweeping_language, defender)));
         playsound(attacker, "sound/effects/hit_kick.ogg", 50, TRUE, -1);
 
         if (tail_sweeping)
@@ -125,12 +126,12 @@ public partial class datum_martial_art_kaza_ruk : datum_martial_art
     {
         await attacker.do_attack_animation(defender);
         defender.visible_message(
-            span_warning(I18n.T("[] pounds [] on the chest!", attacker, defender)),
-            span_userdanger(I18n.T("Your chest is slammed by []! You can't breathe!", attacker)),
-            span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")),
+            span_warning(I18n.T(Tx.pounds_on_the_chest, attacker, defender)),
+            span_userdanger(I18n.T(Tx.your_chest_is_slammed_by_you_cant, attacker)),
+            span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)),
             COMBAT_MESSAGE_RANGE,
             attacker);
-        to_chat(attacker, span_danger(I18n.T("You pound [] on the chest!", defender)));
+        to_chat(attacker, span_danger(I18n.T(Tx.you_pound_on_the_chest, defender)));
         playsound(attacker, "sound/effects/hit_punch.ogg", 50, TRUE, -1);
         if (Dm.num(defender.losebreath) <= 10)
             defender.losebreath = clamp(Dm.num(defender.losebreath) + 5, 0, 10);
@@ -146,12 +147,12 @@ public partial class datum_martial_art_kaza_ruk : datum_martial_art
             return MARTIAL_ATTACK_INVALID; // Does 10 damage, so we can't let pacifists neck chop.
         await attacker.do_attack_animation(defender);
         defender.visible_message(
-            span_warning(I18n.T("[] karate chops []'s neck!", attacker, defender)),
-            span_userdanger(I18n.T("Your neck is karate chopped by [], rendering you unable to speak!", attacker)),
-            span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")),
+            span_warning(I18n.T(Tx.karate_chops_s_neck, attacker, defender)),
+            span_userdanger(I18n.T(Tx.your_neck_is_karate_chopped_by_rendering, attacker)),
+            span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)),
             COMBAT_MESSAGE_RANGE,
             attacker);
-        to_chat(attacker, span_danger(I18n.T("You karate chop []'s neck, rendering [] unable to speak!", defender, defender.p_them())));
+        to_chat(attacker, span_danger(I18n.T(Tx.you_karate_chop_s_neck_rendering_unable, defender, defender.p_them())));
         playsound(attacker, "sound/effects/hit_punch.ogg", 50, TRUE, -1);
         await defender.apply_damage(10, Dm.str(attacker.get_attack_type()), BODY_ZONE_HEAD);
         await defender.adjust_silence_up_to(20 * SECONDS, 20 * SECONDS);
@@ -183,12 +184,12 @@ public partial class datum_martial_art_kaza_ruk : datum_martial_art
         {
             await attacker.put_in_hands(stuff_in_hand);
             defender.visible_message(
-                span_danger(I18n.T("[] disarms []!", attacker, defender)),
-                span_userdanger(I18n.T("You're disarmed by []!", attacker)),
-                span_hear(I18n.T("You hear aggressive shuffling!")),
+                span_danger(I18n.T(Tx.disarms, attacker, defender)),
+                span_userdanger(I18n.T(Tx.youre_disarmed_by, attacker)),
+                span_hear(I18n.T(Tx.you_hear_aggressive_shuffling)),
                 COMBAT_MESSAGE_RANGE,
                 attacker);
-            to_chat(attacker, span_danger(I18n.T("You disarm []!", defender)));
+            to_chat(attacker, span_danger(I18n.T(Tx.you_disarm, defender)));
             playsound(defender, "sound/items/weapons/thudswoosh.ogg", 50, TRUE, -1);
             log_combat(attacker, defender, "disarmed (Kaza Ruk)", addition: Dm.text("(disarmed of [])", stuff_in_hand));
         }
@@ -232,9 +233,9 @@ public partial class datum_martial_art_kaza_ruk : datum_martial_art
         }
 
         source.visible_message(
-            span_warning(I18n.T("[] follows up with [] against []!", source, kicking ? kick_language : strike_language, target)),
-            span_notice(I18n.T("You deliver [] against []!", kicking ? kick_language : strike_language, target)),
-            span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")));
+            span_warning(I18n.T(Tx.follows_up_with_against, source, kicking ? kick_language : strike_language, target)),
+            span_notice(I18n.T(Tx.you_deliver_against, kicking ? kick_language : strike_language, target)),
+            span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)));
         if (tail_usage)
             await source.emote(kicking ? "flip" : "spin");
         playsound(source, "sound/effects/hit_punch.ogg", 50, TRUE, -1);
@@ -256,13 +257,13 @@ public partial class datum_action_neck_chop : datum_action
         var source = (datum_martial_art)target;
         if (source.streak == "neck_chop")
         {
-            owner.visible_message(span_danger(I18n.T("[] assumes a neutral stance.", owner)), I18n.T("<b><i>Your next attack is cleared.</i></b>"));
+            owner.visible_message(span_danger(I18n.T(Tx.assumes_a_neutral_stance, owner)), I18n.T(Tx.your_next_attack_is_cleared));
             owner.balloon_alert(owner, "cleared");
             source.streak = "";
         }
         else
         {
-            owner.visible_message(span_danger(I18n.T("[] assumes the Neck Chop stance!", owner)), I18n.T("<b><i>Your next attack will be a Neck Chop.</i></b>"));
+            owner.visible_message(span_danger(I18n.T(Tx.assumes_the_neck_chop_stance, owner)), I18n.T(Tx.your_next_attack_will_be_a_neck));
             owner.balloon_alert(owner, "neck chop");
             source.streak = "neck_chop";
         }
@@ -282,13 +283,13 @@ public partial class datum_action_low_sweep : datum_action
         var source = (datum_martial_art)target;
         if (source.streak == "low_sweep")
         {
-            owner.visible_message(span_danger(I18n.T("[] assumes a neutral stance.", owner)), I18n.T("<b><i>Your next attack is cleared.</i></b>"));
+            owner.visible_message(span_danger(I18n.T(Tx.assumes_a_neutral_stance, owner)), I18n.T(Tx.your_next_attack_is_cleared));
             owner.balloon_alert(owner, "cleared");
             source.streak = "";
         }
         else
         {
-            owner.visible_message(span_danger(I18n.T("[] assumes the Low Sweep stance!", owner)), I18n.T("<b><i>Your next attack will be a Low Sweep.</i></b>"));
+            owner.visible_message(span_danger(I18n.T(Tx.assumes_the_low_sweep_stance, owner)), I18n.T(Tx.your_next_attack_will_be_a_low));
             owner.balloon_alert(owner, "low sweep");
             source.streak = "low_sweep";
         }
@@ -308,13 +309,13 @@ public partial class datum_action_lung_punch : datum_action //referred to intern
         var source = (datum_martial_art)target;
         if (source.streak == "quick_choke")
         {
-            owner.visible_message(span_danger(I18n.T("[] assumes a neutral stance.", owner)), I18n.T("<b><i>Your next attack is cleared.</i></b>"));
+            owner.visible_message(span_danger(I18n.T(Tx.assumes_a_neutral_stance, owner)), I18n.T(Tx.your_next_attack_is_cleared));
             owner.balloon_alert(owner, "cleared");
             source.streak = "";
         }
         else
         {
-            owner.visible_message(span_danger(I18n.T("[] assumes the Lung Punch stance!", owner)), I18n.T("<b><i>Your next attack will be a Lung Punch.</i></b>"));
+            owner.visible_message(span_danger(I18n.T(Tx.assumes_the_lung_punch_stance, owner)), I18n.T(Tx.your_next_attack_will_be_a_lung));
             owner.balloon_alert(owner, "lung punch");
             source.streak = "quick_choke"; //internal name for lung punch
         }

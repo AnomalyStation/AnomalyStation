@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mod_modules_modules_medical;
 
 namespace Anomaly.Core.Tg;
 
@@ -72,7 +73,7 @@ public partial class obj_item_mod_module_health_analyzer : obj_item_mod_module
     public override object get_configuration(mob user = null)
     {
         DmList dot = base.get_configuration(user) as DmList;
-        dot["mode"] = add_ui_configuration(I18n.T("Scan Mode"), "list", mode, modes);
+        dot["mode"] = add_ui_configuration(I18n.T(Tx.scan_mode), "list", mode, modes);
         return dot;
     }
 
@@ -145,12 +146,12 @@ public partial class obj_item_mod_module_organizer : obj_item_mod_module
             atom_movable organ = target as atom_movable;
             if (length(organ_list) >= max_organs)
             {
-                balloon_alert(mod.wearer, I18n.T("too many organs!"));
+                balloon_alert(mod.wearer, I18n.T(Tx.too_many_organs));
                 return dot;
             }
             Dm.append(ref organ_list, organ);
             await organ.forceMove(this);
-            balloon_alert(mod.wearer, I18n.T("picked up []", organ));
+            balloon_alert(mod.wearer, I18n.T(Tx.picked_up, organ));
             playsound(this, Dm.resource("sound/vehicles/mecha/hydraulic.ogg"), 25, TRUE);
             await drain_power(use_energy_cost);
             return dot;
@@ -260,20 +261,20 @@ public partial class obj_item_mod_module_thread_ripper : obj_item_mod_module
             return dot;
         if (!Dm.truthy(await mod.wearer.Adjacent(target)) || !iscarbon(target) || target == mod.wearer)
         {
-            balloon_alert(mod.wearer, I18n.T("invalid target!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.invalid_target));
             return dot;
         }
         mob_living_carbon carbon_target = target as mob_living_carbon;
         if (Dm.truthy(length(ripped_clothing)))
         {
-            balloon_alert(mod.wearer, I18n.T("already ripped!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.already_ripped));
             return dot;
         }
-        balloon_alert(mod.wearer, I18n.T("ripping clothing..."));
+        balloon_alert(mod.wearer, I18n.T(Tx.ripping_clothing));
         playsound(this, Dm.resource("sound/items/zip/zip.ogg"), 25, TRUE, frequency: -1);
         if (!Dm.truthy(await do_after(mod.wearer, 1.5f * SECONDS, target: carbon_target)))
         {
-            balloon_alert(mod.wearer, I18n.T("interrupted!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.interrupted));
             return dot;
         }
         object target_zones = body_zone2cover_flags(mod.wearer.zone_selected);
@@ -317,7 +318,7 @@ public partial class obj_item_mod_module_thread_ripper : obj_item_mod_module
         if (Dm.truthy(zipped))
         {
             playsound(this, Dm.resource("sound/items/zip/zip.ogg"), 25, TRUE);
-            balloon_alert(mod.wearer, I18n.T("clothing mended"));
+            balloon_alert(mod.wearer, I18n.T(Tx.clothing_mended));
         }
         return dot;
     }

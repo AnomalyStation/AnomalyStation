@@ -9,6 +9,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_knowledge_side_knowledge_tier_three;
 
 namespace Anomaly.Core.Tg;
 
@@ -56,17 +57,17 @@ public partial class datum_heretic_knowledge_limited_amount_risen_corpse : datum
                 continue;
             if (!IS_VALID_GHOUL_MOB(body) || HAS_TRAIT(body, TRAIT_HUSK))
             {
-                to_chat(user, span_hierophant_warning(I18n.T("[] is not in a valid state to be made into a ghoul.", body)));
+                to_chat(user, span_hierophant_warning(I18n.T(Tx.is_not_in_a_valid_state_to, body)));
                 continue;
             }
             if (body.mind == null)
             {
-                to_chat(user, span_hierophant_warning(I18n.T("[] is mindless and cannot be made into a ghoul.", body)));
+                to_chat(user, span_hierophant_warning(I18n.T(Tx.is_mindless_and_cannot_be_made_into, body)));
                 continue;
             }
             if (body.client == null && !Dm.truthy(body.mind.get_ghost(ghosts_with_clients: TRUE)))
             {
-                to_chat(user, span_hierophant_warning(I18n.T("[] is soulless and cannot be made into a ghoul.", body)));
+                to_chat(user, span_hierophant_warning(I18n.T(Tx.is_soulless_and_cannot_be_made_into, body)));
                 continue;
             }
 
@@ -75,7 +76,7 @@ public partial class datum_heretic_knowledge_limited_amount_risen_corpse : datum
             return TRUE;
         }
 
-        loc.balloon_alert(user, I18n.T("ritual failed, no valid body!"));
+        loc.balloon_alert(user, I18n.T(Tx.ritual_failed_no_valid_body));
         return FALSE;
     }
 
@@ -86,7 +87,7 @@ public partial class datum_heretic_knowledge_limited_amount_risen_corpse : datum
         if (QDELETED(soon_to_be_ghoul)) // No body? No ritual
         {
             stack_trace(Dm.text("[] reached on_finished_recipe without a human in selected_atoms to make a ghoul out of.", type), "code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm", 111);
-            loc.balloon_alert(user, I18n.T("ritual failed, no valid body!"));
+            loc.balloon_alert(user, I18n.T(Tx.ritual_failed_no_valid_body));
             return FALSE;
         }
 
@@ -94,7 +95,7 @@ public partial class datum_heretic_knowledge_limited_amount_risen_corpse : datum
         if (soon_to_be_ghoul.mind == null || soon_to_be_ghoul.client == null)
         {
             stack_trace(Dm.text("[] reached on_finished_recipe without a minded / cliented human in selected_atoms to make a ghoul out of.", type), "code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm", 117);
-            loc.balloon_alert(user, I18n.T("ritual failed, no valid body!"));
+            loc.balloon_alert(user, I18n.T(Tx.ritual_failed_no_valid_body));
             return FALSE;
         }
 
@@ -202,7 +203,7 @@ public partial class datum_heretic_knowledge_mansus_gate : datum_heretic_knowled
 
         if (isliving(sending_through) && !consents_to_entry((mob_living)sending_through))
         {
-            locker.balloon_alert(sending_through as mob, I18n.T("the door refuses you!"));
+            locker.balloon_alert(sending_through as mob, I18n.T(Tx.the_door_refuses_you));
             return CLOSET_TELEPORT_BLOCKED;
         }
 
@@ -211,7 +212,7 @@ public partial class datum_heretic_knowledge_mansus_gate : datum_heretic_knowled
             if (!consents_to_entry(entering))
             {
                 if (isliving(sending_through))
-                    locker.balloon_alert(sending_through as mob, I18n.T("the door refuses you!"));
+                    locker.balloon_alert(sending_through as mob, I18n.T(Tx.the_door_refuses_you));
                 return CLOSET_TELEPORT_BLOCKED;
             }
         }
@@ -271,6 +272,6 @@ public partial class area_centcom_heretic_backdoor : area_centcom
     {
         if (QDELETED(arrived_mob) || get_area(arrived_mob) != this)
             return;
-        to_chat(arrived_mob, span_mansus(I18n.T("A hollow sun shines down from above.")));
+        to_chat(arrived_mob, span_mansus(I18n.T(Tx.a_hollow_sun_shines_down_from_above)));
     }
 }

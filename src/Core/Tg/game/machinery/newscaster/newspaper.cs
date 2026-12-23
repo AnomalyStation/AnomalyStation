@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_newscaster_newspaper;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,13 +28,13 @@ public partial class obj_item_newspaper : obj_item
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
         user.visible_message(span_suicide(
-            I18n.T("[] is focusing intently on []! It looks like [] trying to commit sudoku... until [] eyes light up with realization!", user, this, user.p_theyre(), user.p_their())
+            I18n.T(Tx.is_focusing_intently_on_it_looks_like, user, this, user.p_theyre(), user.p_their())
         ));
-        await user.say(I18n.T(";JOURNALISM IS MY CALLING! EVERYBODY APPRECIATES UNBIASED REPORTI-GLORF"), forced: "newspaper suicide");
+        await user.say(I18n.T(Tx.journalism_is_my_calling_everybody_appre), forced: "newspaper suicide");
         obj_item_reagent_containers_cup_glass_bottle_whiskey last_drink = Dm.@new<obj_item_reagent_containers_cup_glass_bottle_whiskey>(user.loc);
         playsound(user, Dm.resource("sound/items/drink.ogg"), vol: rand(10, 50), vary: TRUE);
         await ((datum_reagents)last_drink.reagents).trans_to(user, Dm.num(((datum_reagents)last_drink.reagents).total_volume), transferred_by: user);
-        user.visible_message(span_suicide(I18n.T("[] downs the contents of [] in one gulp! Shoulda stuck to sudoku!", user, last_drink.name)));
+        user.visible_message(span_suicide(I18n.T(Tx.downs_the_contents_of_in_one_gulp, user, last_drink.name)));
         return TOXLOSS;
     }
 
@@ -67,12 +68,12 @@ public partial class obj_item_newspaper : obj_item
         {
             if (IS_WRITING_UTENSIL(held_item))
             {
-                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Scribble");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.scribble);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             if (Dm.num(held_item.get_temperature()) >= FIRE_MINIMUM_TEMPERATURE_TO_EXIST)
             {
-                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Burn");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.burn);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }
@@ -93,18 +94,18 @@ public partial class obj_item_newspaper : obj_item
         {
             if (Dm.truthy(punctured))
             {
-                balloon_alert(user, I18n.T("already has holes!"));
+                balloon_alert(user, I18n.T(Tx.already_has_holes));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            string used_verb = I18n.T("cutting out");
+            string used_verb = I18n.T(Tx.cutting_out);
             if (!Dm.eq(tool.sharpness, SHARP_EDGED) || Dm.eq(tool.tool_behaviour, TOOL_SCREWDRIVER))
-                used_verb = I18n.T("puncturing");
+                used_verb = I18n.T(Tx.puncturing);
 
-            balloon_alert(user, I18n.T("[] peekholes...", used_verb));
+            balloon_alert(user, I18n.T(Tx.peekholes, used_verb));
             if (!Dm.truthy(await do_after(user, 3 * SECONDS, this)))
             {
-                balloon_alert(user, I18n.T("interrupted!"));
+                balloon_alert(user, I18n.T(Tx.interrupted));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -124,24 +125,24 @@ public partial class obj_item_newspaper : obj_item
 
         if (Dm.eq(scribble_page, current_page))
         {
-            user.balloon_alert(user, I18n.T("already scribbled!"));
+            user.balloon_alert(user, I18n.T(Tx.already_scribbled));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        object new_scribble_text = await tgui_input_text(user, I18n.T("What do you want to scribble?"), I18n.T("Write something"), max_length: MAX_MESSAGE_LEN);
+        object new_scribble_text = await tgui_input_text(user, I18n.T(Tx.what_do_you_want_to_scribble), I18n.T(Tx.write_something), max_length: MAX_MESSAGE_LEN);
         if (new_scribble_text == null)
             return ITEM_INTERACT_BLOCKING;
 
         add_fingerprint(user);
-        user.balloon_alert(user, I18n.T("scribbling..."));
+        user.balloon_alert(user, I18n.T(Tx.scribbling));
         playsound(this, SFX_WRITING_PEN, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE, SOUND_FALLOFF_EXPONENT + 3, ignore_walls: FALSE);
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, this)))
         {
-            balloon_alert(user, I18n.T("interrupted!"));
+            balloon_alert(user, I18n.T(Tx.interrupted));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        user.balloon_alert(user, I18n.T("scribbled!"));
+        user.balloon_alert(user, I18n.T(Tx.scribbled));
         scribble_page = current_page;
         scribble_text = new_scribble_text;
         return ITEM_INTERACT_SUCCESS;
@@ -208,9 +209,9 @@ public partial class obj_item_newspaper : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(punctured))
-            Dm.append(ref dot, span_notice(I18n.T("It has a pair of small peek holes punctured near the top.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_a_pair_of_small_peek)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("You can cut out some peek holes using something [] or []...", span_bolditalic(I18n.T("sharp")), span_bolditalic(I18n.T("pointy")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_cut_out_some_peek_holes, span_bolditalic(I18n.T(Tx.sharp)), span_bolditalic(I18n.T(Tx.pointy)))));
         return dot;
     }
 

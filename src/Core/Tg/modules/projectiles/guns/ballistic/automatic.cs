@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_ballistic_automatic;
 
 namespace Anomaly.Core.Tg;
 
@@ -167,9 +168,9 @@ public partial class obj_item_gun_ballistic_automatic_l6_saw : obj_item_gun_ball
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("<b>alt + click</b> to [] the dust cover.", Dm.truthy(cover_open) ? I18n.T("close") : I18n.T("open")));
+        Dm.append(ref dot, I18n.T(Tx.alt_click_to_the_dust_cover, Dm.truthy(cover_open) ? I18n.T(Tx.close) : I18n.T(Tx.open)));
         if (Dm.truthy(cover_open) && magazine != null)
-            Dm.append(ref dot, span_notice(I18n.T("It seems like you could use an <b>empty hand</b> to remove the magazine.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_seems_like_you_could_use_an)));
         return dot;
     }
 
@@ -177,7 +178,7 @@ public partial class obj_item_gun_ballistic_automatic_l6_saw : obj_item_gun_ball
     public override async DmTask<object> click_alt(mob user = null, params object[] __extra)
     {
         cover_open = Dm.truthy(cover_open) ? FALSE : TRUE;
-        balloon_alert(user, I18n.T("cover []", Dm.truthy(cover_open) ? I18n.T("opened") : I18n.T("closed")));
+        balloon_alert(user, I18n.T(Tx.cover, Dm.truthy(cover_open) ? I18n.T(Tx.opened) : I18n.T(Tx.closed)));
         playsound(this, "sound/items/weapons/gun/l6/l6_door.ogg", 60, TRUE);
         update_appearance();
         return CLICK_ACTION_SUCCESS;
@@ -204,7 +205,7 @@ public partial class obj_item_gun_ballistic_automatic_l6_saw : obj_item_gun_ball
     {
         if (Dm.truthy(cover_open))
         {
-            balloon_alert(user, I18n.T("close the cover!"));
+            balloon_alert(user, I18n.T(Tx.close_the_cover));
             return FALSE;
         }
 
@@ -225,7 +226,7 @@ public partial class obj_item_gun_ballistic_automatic_l6_saw : obj_item_gun_ball
         }
         if (!Dm.truthy(cover_open))
         {
-            balloon_alert(user, I18n.T("open the cover!"));
+            balloon_alert(user, I18n.T(Tx.open_the_cover));
             return null;
         }
         await base.attack_hand(user, modifiers, __extra);
@@ -237,7 +238,7 @@ public partial class obj_item_gun_ballistic_automatic_l6_saw : obj_item_gun_ball
     {
         if (!Dm.truthy(cover_open) && istype(tool, accepted_magazine_type))
         {
-            balloon_alert(user, I18n.T("open the cover!"));
+            balloon_alert(user, I18n.T(Tx.open_the_cover));
             return ITEM_INTERACT_BLOCKING;
         }
         return await base.item_interaction(user, tool, modifiers, __extra);
@@ -252,7 +253,7 @@ public partial class obj_item_gun_ballistic_automatic_battle_rifle : obj_item_gu
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddComponent(typeof(datum_component_scope), Dm.named("range_modifier", 2)));
-        Waiting.NoSleep(AddElement(typeof(datum_element_examine_lore), Dm.named("lore", I18n.T("The BR-38 is Nanotrasen's latest foray into entirely in-house, standard-issue-ready, accelerator-assisted ballistic firearms.<br><br>The acceleration rail built into the barrel assembly boosts fired projectiles to higher velocities than unassisted bullets, allowing even less powerful cartridges, such as the venerable .38 Special, to have improved ballistic performance and stopping power. Even though the chambering makes this more of a pistol-caliber carbine than a battle rifle, countless arguments in both the marketing office and the corporate boardroom about the name meant that something had to give; in this case, the slightly misleading designation.<br><br>It's hard to cover up everything about its troubled development, though.<br><br>In a sour twist of irony for Nanotrasen's historical issues with ballistics-based security weapons, the BR-38 has one significant flaw. It is possible for the weapons system to suffer from unintended discombulations due to closed heat distribution systems, should the weapon be tampered with. Nanotrasen's weapons R&D teams are still working on this issue, while also trying to work out why the weapon's onboard computation systems suffer from so many calculation errors, before moving onto a full commercial rollout."))));
+        Waiting.NoSleep(AddElement(typeof(datum_element_examine_lore), Dm.named("lore", I18n.T(Tx.the_br_38_is_nanotrasens_latest_foray))));
         register_context();
         return dot;
     }

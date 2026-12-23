@@ -1,0 +1,10 @@
+panel = { $a1 } Panel
+restock-vending-machine = Restock vending machine{ $a1 }
+and-collect = {" "}and collect { $a1 }
+its-maintenance-panel-can-be = Its maintenance panel can be { $a1 } { $a2 }.
+the-machine-may-be-apart = The machine may be { $a1 } apart.
+can-be-restocked-with-with-the-panel = \The { $a1 } can be restocked with { $a2 } with the panel open.
+text = \a { $a1 } { $a2 }
+is-fully-stocked = \The { $a1 } is fully stocked.
+it-should-have-a-handfull-of-stored = It should have a handfull of { $a1 } stored based on the missing items.
+it-should-have-at-least-a-full = It should have at least a full paycheck worth of { $a1 } inside!

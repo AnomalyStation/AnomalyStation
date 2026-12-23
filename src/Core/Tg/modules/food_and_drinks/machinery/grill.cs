@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_machinery_grill;
 
 namespace Anomaly.Core.Tg;
 
@@ -117,16 +118,16 @@ public partial class obj_machinery_grill : obj_machinery
     {
         object dot = await base.examine(user, __extra);
 
-        Dm.append(ref dot, span_notice(I18n.T("Add fuel via wood/coal stacks or any open container having a good fuel source")));
-        Dm.append(ref dot, span_notice(I18n.T("Monkey energy > Oil > Welding fuel > Ethanol. Others cause bad effects")));
-        Dm.append(ref dot, span_notice(I18n.T("Place any food item on top via hand to start grilling")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.add_fuel_via_wood_coal_stacks_or)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.monkey_energy_oil_welding_fuel_ethanol_o)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.place_any_food_item_on_top_via)));
 
         if (!Dm.truthy(anchored))
-            Dm.append(ref dot, span_notice(I18n.T("It can be [] apart.", EXAMINE_HINT(I18n.T("pried")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_apart, EXAMINE_HINT(I18n.T(Tx.pried)))));
         if (Dm.truthy(anchored))
-            Dm.append(ref dot, span_notice(I18n.T("Its [] in place.", EXAMINE_HINT(I18n.T("anchored")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_in_place, EXAMINE_HINT(I18n.T(Tx.anchored)))));
         else
-            Dm.append(ref dot, span_warning(I18n.T("It needs to be [] to work.", EXAMINE_HINT(I18n.T("anchored")))));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.it_needs_to_be_to_work, EXAMINE_HINT(I18n.T(Tx.anchored)))));
         return dot;
     }
 
@@ -165,7 +166,7 @@ public partial class obj_machinery_grill : obj_machinery
     {
         if (!QDELETED(grilled_item))
         {
-            balloon_alert(user, I18n.T("item removed"));
+            balloon_alert(user, I18n.T(Tx.item_removed));
             await grilled_item.forceMove(drop_location() as atom);
             update_appearance(UPDATE_ICON_STATE);
             return TRUE;
@@ -210,7 +211,7 @@ public partial class obj_machinery_grill : obj_machinery
                 return NONE;
             if (!Dm.truthy(anchored))
             {
-                balloon_alert(user, I18n.T("anchor it first!"));
+                balloon_alert(user, I18n.T(Tx.anchor_it_first));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -230,7 +231,7 @@ public partial class obj_machinery_grill : obj_machinery
                     continue;
                 if (stored.amount == MAX_STACK_SIZE)
                 {
-                    balloon_alert(user, I18n.T("no space!"));
+                    balloon_alert(user, I18n.T(Tx.no_space));
                     return ITEM_INTERACT_BLOCKING;
                 }
                 await target.merge(stored);
@@ -240,7 +241,7 @@ public partial class obj_machinery_grill : obj_machinery
             if (!Dm.truthy(merged))
                 await weapon.forceMove(this);
 
-            to_chat(user, span_notice(I18n.T("You add [] to the fuel stack.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_add_to_the_fuel_stack, this)));
             if (!Dm.truthy(grill_fuel))
             {
                 await burn_stack();
@@ -256,7 +257,7 @@ public partial class obj_machinery_grill : obj_machinery
                 return NONE;
             if (!Dm.truthy(anchored))
             {
-                balloon_alert(user, I18n.T("anchor it first!"));
+                balloon_alert(user, I18n.T(Tx.anchor_it_first));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -288,11 +289,11 @@ public partial class obj_machinery_grill : obj_machinery
                 update_appearance(UPDATE_ICON_STATE);
 
                 //feedback
-                to_chat(user, span_notice(I18n.T("You transfer []u to the fuel source.", transfered_amount)));
+                to_chat(user, span_notice(I18n.T(Tx.you_transfer_u_to_the_fuel_source, transfered_amount)));
                 return ITEM_INTERACT_SUCCESS;
             }
 
-            balloon_alert(user, I18n.T("no fuel transfered!"));
+            balloon_alert(user, I18n.T(Tx.no_fuel_transfered));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -301,24 +302,24 @@ public partial class obj_machinery_grill : obj_machinery
             //sanity checks
             if (!Dm.truthy(anchored))
             {
-                balloon_alert(user, I18n.T("anchor first!"));
+                balloon_alert(user, I18n.T(Tx.anchor_first));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (HAS_TRAIT(weapon, TRAIT_NODROP))
                 return await base.item_interaction(user, weapon, modifiers, __extra);
             if (!QDELETED(grilled_item))
             {
-                balloon_alert(user, I18n.T("remove item first!"));
+                balloon_alert(user, I18n.T(Tx.remove_item_first));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (grill_fuel <= 0)
             {
-                balloon_alert(user, I18n.T("no fuel!"));
+                balloon_alert(user, I18n.T(Tx.no_fuel));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(weapon, this)))
             {
-                balloon_alert(user, I18n.T("[] is stuck in your hand!", weapon));
+                balloon_alert(user, I18n.T(Tx.is_stuck_in_your_hand, weapon));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -328,7 +329,7 @@ public partial class obj_machinery_grill : obj_machinery
             datum_component_sizzle sizzle = grilled_item.GetComponent(typeof(datum_component_sizzle)) as datum_component_sizzle;
             if (sizzle != null)
                 grill_time = Dm.num(sizzle.time_elapsed());
-            to_chat(user, span_notice(I18n.T("You put the [] on [].", grilled_item, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_put_the_on, grilled_item, this)));
             update_appearance(UPDATE_ICON_STATE);
             grill_loop.start();
             return ITEM_INTERACT_SUCCESS;
@@ -359,7 +360,7 @@ public partial class obj_machinery_grill : obj_machinery
     {
         if (Dm.truthy(anchored))
         {
-            balloon_alert(user, I18n.T("unanchor first!"));
+            balloon_alert(user, I18n.T(Tx.unanchor_first));
             return ITEM_INTERACT_BLOCKING;
         }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_anti_magic;
 
 namespace Anomaly.Core.Tg;
 
@@ -103,16 +104,16 @@ public partial class datum_component_anti_magic : datum_component
     {
         if (Dm.eq(antimagic_flags, ALL_MAGIC_RESISTANCE))
         {
-            examine_list["magic-proof"] = I18n.T("It is thoroughly shielded against all known forms of magic.");
+            examine_list["magic-proof"] = I18n.T(Tx.it_is_thoroughly_shielded_against_all_kn);
             return;
         }
 
         if (Dm.truthy(Dm.bitand(antimagic_flags, MAGIC_RESISTANCE)))
-            examine_list["warded"] = I18n.T("It possesses a general resistance to regular spells and magic.");
+            examine_list["warded"] = I18n.T(Tx.it_possesses_a_general_resistance_to_reg);
         if (Dm.truthy(Dm.bitand(antimagic_flags, MAGIC_RESISTANCE_MIND)))
-            examine_list["telepathy-proof"] = I18n.T("It appears to be insulated against telepathic or mental influence.");
+            examine_list["telepathy-proof"] = I18n.T(Tx.it_appears_to_be_insulated_against_telep);
         if (Dm.truthy(Dm.bitand(antimagic_flags, MAGIC_RESISTANCE_HOLY)))
-            examine_list["blessed"] = I18n.T("It is protected by a divine shield against unholy and dark forms of magic.");
+            examine_list["blessed"] = I18n.T(Tx.it_is_protected_by_a_divine_shield);
     }
 
     // tg: code/datums/components/anti_magic.dm:112
@@ -138,7 +139,7 @@ public partial class datum_component_anti_magic : datum_component
             if (!Dm.truthy(Dm.bitand(antimagic_flags, magic_spell.antimagic_flags)))
                 continue;
 
-            to_chat(equipper, span_warning(I18n.T("[] is interfering with your ability to cast magic!", parent)));
+            to_chat(equipper, span_warning(I18n.T(Tx.is_interfering_with_your_ability_to_cast, parent)));
             alert_caster_on_equip = FALSE;
             break;
         }

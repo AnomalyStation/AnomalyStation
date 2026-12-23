@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_limbgrower;
 
 namespace Anomaly.Core.Tg;
 
@@ -67,7 +68,7 @@ public partial class obj_machinery_limbgrower : obj_machinery
             return FALSE;
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         await update_static_data(user);
-        balloon_alert(user, I18n.T("illegal limb production enabled"));
+        balloon_alert(user, I18n.T(Tx.illegal_limb_production_enabled));
         return TRUE;
     }
 
@@ -188,9 +189,9 @@ public partial class obj_machinery_limbgrower : obj_machinery
 
         if (istype(tool, typeof(obj_item_disk_design_disk_limbs)))
         {
-            user.visible_message(span_notice(I18n.T("[] begins to load \\the [] in \\the []...", user, tool, this)),
-                span_notice(I18n.T("You begin to load designs from \\the []...", tool)),
-                span_hear(I18n.T("You hear the clatter of a floppy drive.")));
+            user.visible_message(span_notice(I18n.T(Tx.begins_to_load_in, user, tool, this)),
+                span_notice(I18n.T(Tx.you_begin_to_load_designs_from, tool)),
+                span_hear(I18n.T(Tx.you_hear_the_clatter_of_a_floppy)));
             busy = TRUE;
             var limb_design_disk = (obj_item_disk_design_disk_limbs)tool;
             if (Dm.truthy(await do_after(user, 2 * SECONDS, target: this)))
@@ -290,7 +291,7 @@ public partial class obj_machinery_limbgrower : obj_machinery
                 consumed_reagents_list[required_reagent] = Dm.num(consumed_reagents_list[required_reagent]) * production_coefficient;
                 if (!Dm.truthy((reagents as datum_reagents).has_reagent(required_reagent, Dm.num(required_amount))))
                 {
-                    audible_message(span_notice(I18n.T("[] buzzes.", this)));
+                    audible_message(span_notice(I18n.T(Tx.buzzes, this)));
                     playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, FALSE);
                     return dot;
                 }
@@ -326,7 +327,7 @@ public partial class obj_machinery_limbgrower : obj_machinery
         {
             if (!Dm.truthy(holder.has_reagent(required_reagent, Dm.num(required_amount))))
             {
-                audible_message(span_notice(I18n.T("The [] buzzes.", this)));
+                audible_message(span_notice(I18n.T(Tx.the_buzzes, this)));
                 playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, FALSE);
                 break;
             }
@@ -362,7 +363,7 @@ public partial class obj_machinery_limbgrower : obj_machinery
         /// The limb we're making with our buildpath, so we can edit it.
         //i need to create a body part manually using a set icon (otherwise it doesn't appear)
         var limb = (obj_item_bodypart)Dm.@new(buildpath, loc);
-        limb.name = I18n.T("\\improper synthetic [] []", selected_category, limb.plaintext_zone);
+        limb.name = I18n.T(Tx.synthetic, selected_category, limb.plaintext_zone);
         limb.limb_id = selected_category;
         limb.species_color = "#62A262";
         await limb.update_icon_dropped();
@@ -401,7 +402,7 @@ public partial class obj_machinery_limbgrower : obj_machinery
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(in_range(user, this)) || isobserver(user))
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads: Storing up to <b>[]u</b> of reagents.<br>Reagent consumption rate at <b>[]%</b>.", (reagents as datum_reagents).maximum_volume, production_coefficient * 100)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_storing_up_to, (reagents as datum_reagents).maximum_volume, production_coefficient * 100)));
         return dot;
     }
 
@@ -417,7 +418,7 @@ public partial class obj_machinery_limbgrower : obj_machinery
     {
         bool dot = Dm.truthy(busy);
         if (dot)
-            to_chat(user, span_warning(I18n.T("The limb grower is busy. Please wait for completion of previous operation.")));
+            to_chat(user, span_warning(I18n.T(Tx.the_limb_grower_is_busy_please_wait)));
         return dot;
     }
 

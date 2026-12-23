@@ -1,0 +1,15 @@
+what-do-you-wish-to-say = What do you wish to say?
+mirror-talk = Mirror Talk
+suddenly-flares-brightly-and-begins-to-s = { $a1 } suddenly flares brightly and begins to spark!
+medipen = medipen
+a-rapid-and-safe-way-to-inject = A rapid and safe way to inject reagents into patients for personnel without advanced medical knowledge.
+you-feel = You feel { $a1 }.
+your-sense-of-direction-flicker-out = your sense of direction flicker out
+a-stabbing-pain-in-your-head = a stabbing pain in your head
+your-mind-fill-with-static = your mind fill with static
+the-spell-had-no-effect-on = The spell had no effect on { $a1 }!
+suddenly-sick = suddenly sick
+a-surge-of-nausea = a surge of nausea
+like-your-skin-is-wrong = like your skin is <i>wrong</i>
+begins-to-float-and-twirl-into-the = { $a1 } begins to float and twirl into the air as it glows a ghastly purple!
+falls-back-to-the-ground-stationary-once = { $a1 } falls back to the ground, stationary once more.

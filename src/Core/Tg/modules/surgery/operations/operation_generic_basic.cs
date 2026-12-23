@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_generic_basic;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,13 +20,13 @@ public partial class datum_surgery_operation_basic_incise_skin : datum_surgery_o
     // tg: code/modules/surgery/operations/operation_generic_basic.dm:24
     public override object get_any_tool()
     {
-        return I18n.T("Any sharp edged item");
+        return I18n.T(Tx.any_sharp_edged_item);
     }
 
     // tg: code/modules/surgery/operations/operation_generic_basic.dm:27
     public override object all_blocked_strings()
     {
-        return Dm.add(base.all_blocked_strings(), Dm.list(I18n.T("The patient must not have complex anatomy")));
+        return Dm.add(base.all_blocked_strings(), Dm.list(I18n.T(Tx.the_patient_must_not_have_complex_anatom)));
     }
 
     // tg: code/modules/surgery/operations/operation_generic_basic.dm:30
@@ -60,10 +61,10 @@ public partial class datum_surgery_operation_basic_incise_skin : datum_surgery_o
         display_results(
             surgeon,
             patient,
-            span_notice(I18n.T("You begin to make an incision in []...", patient)),
-            span_notice(I18n.T("[] begins to make an incision in [].", surgeon, patient)),
-            span_notice(I18n.T("[] begins to make an incision in [].", surgeon, patient)));
-        await display_pain(patient, I18n.T("You feel a sharp stabbing sensation!"));
+            span_notice(I18n.T(Tx.you_begin_to_make_an_incision_in, patient)),
+            span_notice(I18n.T(Tx.begins_to_make_an_incision_in, surgeon, patient)),
+            span_notice(I18n.T(Tx.begins_to_make_an_incision_in, surgeon, patient)));
+        await display_pain(patient, I18n.T(Tx.you_feel_a_sharp_stabbing_sensation));
     }
 
     // tg: code/modules/surgery/operations/operation_generic_basic.dm:55
@@ -82,13 +83,13 @@ public partial class datum_surgery_operation_basic_saw_bone : datum_surgery_oper
     // tg: code/modules/surgery/operations/operation_generic_basic.dm:87
     public override object get_any_tool()
     {
-        return I18n.T("Any sharp edged item with decent force");
+        return I18n.T(Tx.any_sharp_edged_item_with_decent_force);
     }
 
     // tg: code/modules/surgery/operations/operation_generic_basic.dm:90
     public override object all_blocked_strings()
     {
-        return Dm.add(base.all_blocked_strings(), Dm.list(I18n.T("The patient must not have complex anatomy")));
+        return Dm.add(base.all_blocked_strings(), Dm.list(I18n.T(Tx.the_patient_must_not_have_complex_anatom)));
     }
 
     // tg: code/modules/surgery/operations/operation_generic_basic.dm:93
@@ -118,10 +119,10 @@ public partial class datum_surgery_operation_basic_saw_bone : datum_surgery_oper
         display_results(
             surgeon,
             patient,
-            span_notice(I18n.T("You begin to saw through []'s bones...", patient)),
-            span_notice(I18n.T("[] begins to saw through []'s bones.", surgeon, patient)),
-            span_notice(I18n.T("[] begins to saw through []'s bones.", surgeon, patient)));
-        await display_pain(patient, I18n.T("You feel a horrid ache spread through your insides!"));
+            span_notice(I18n.T(Tx.you_begin_to_saw_through_s_bones, patient)),
+            span_notice(I18n.T(Tx.begins_to_saw_through_s_bones, surgeon, patient)),
+            span_notice(I18n.T(Tx.begins_to_saw_through_s_bones, surgeon, patient)));
+        await display_pain(patient, I18n.T(Tx.you_feel_a_horrid_ache_spread_through));
     }
 
     // tg: code/modules/surgery/operations/operation_generic_basic.dm:113
@@ -134,10 +135,10 @@ public partial class datum_surgery_operation_basic_saw_bone : datum_surgery_oper
         display_results(
             surgeon,
             patient,
-            span_notice(I18n.T("You saw [] open.", patient)),
-            span_notice(I18n.T("[] saws [] open!", surgeon, patient)),
-            span_notice(I18n.T("[] saws [] open!", surgeon, patient)));
-        await display_pain(patient, I18n.T("It feels like something just broke!"));
+            span_notice(I18n.T(Tx.you_saw_open, patient)),
+            span_notice(I18n.T(Tx.saws_open, surgeon, patient)),
+            span_notice(I18n.T(Tx.saws_open, surgeon, patient)));
+        await display_pain(patient, I18n.T(Tx.it_feels_like_something_just_broke));
         return dot;
     }
 }
@@ -149,13 +150,13 @@ public partial class datum_surgery_operation_basic_close_skin : datum_surgery_op
     // tg: code/modules/surgery/operations/operation_generic_basic.dm:150
     public override object get_any_tool()
     {
-        return I18n.T("Any heat source");
+        return I18n.T(Tx.any_heat_source);
     }
 
     // tg: code/modules/surgery/operations/operation_generic_basic.dm:153
     public override object all_blocked_strings()
     {
-        return Dm.add(base.all_blocked_strings(), Dm.list(I18n.T("The patient must not have complex anatomy")));
+        return Dm.add(base.all_blocked_strings(), Dm.list(I18n.T(Tx.the_patient_must_not_have_complex_anatom)));
     }
 
     // tg: code/modules/surgery/operations/operation_generic_basic.dm:156
@@ -193,10 +194,10 @@ public partial class datum_surgery_operation_basic_close_skin : datum_surgery_op
         display_results(
             surgeon,
             patient,
-            span_notice(I18n.T("You begin to mend the incision in []...", patient)),
-            span_notice(I18n.T("[] begins to mend the incision in [].", surgeon, patient)),
-            span_notice(I18n.T("[] begins to mend the incision in [].", surgeon, patient)));
-        await display_pain(patient, I18n.T("You are being []!", istype(tool, typeof(obj_item_stack_medical_suture)) ? I18n.T("pinched") : I18n.T("burned")));
+            span_notice(I18n.T(Tx.you_begin_to_mend_the_incision_in, patient)),
+            span_notice(I18n.T(Tx.begins_to_mend_the_incision_in, surgeon, patient)),
+            span_notice(I18n.T(Tx.begins_to_mend_the_incision_in, surgeon, patient)));
+        await display_pain(patient, I18n.T(Tx.you_are_being, istype(tool, typeof(obj_item_stack_medical_suture)) ? I18n.T(Tx.pinched) : I18n.T(Tx.burned)));
     }
 
     // tg: code/modules/surgery/operations/operation_generic_basic.dm:182

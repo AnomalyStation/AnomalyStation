@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_recycler;
 
 namespace Anomaly.Core.Tg;
 
@@ -76,11 +77,11 @@ public partial class obj_machinery_recycler : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("Reclaiming <b>[]%</b> of materials salvaged.", amount_produced)));
-        Dm.append(ref dot, I18n.T("The power light is [].\n\tThe safety-mode light is [].\n\tThe safety-sensors status light is [].",
-            Dm.truthy(Dm.bitand(machine_stat, NOPOWER)) ? I18n.T("off") : I18n.T("on"),
-            Dm.truthy(safety_mode) ? I18n.T("on") : I18n.T("off"),
-            Dm.truthy(Dm.bitand(obj_flags, EMAGGED)) ? I18n.T("off") : I18n.T("on")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.reclaiming_of_materials_salvaged, amount_produced)));
+        Dm.append(ref dot, I18n.T(Tx.the_power_light_is_the_safety_mode,
+            Dm.truthy(Dm.bitand(machine_stat, NOPOWER)) ? I18n.T(Tx.off) : I18n.T(Tx.on),
+            Dm.truthy(safety_mode) ? I18n.T(Tx.on) : I18n.T(Tx.off),
+            Dm.truthy(Dm.bitand(obj_flags, EMAGGED)) ? I18n.T(Tx.off) : I18n.T(Tx.on)));
         return dot;
     }
 
@@ -214,7 +215,7 @@ public partial class obj_machinery_recycler : obj_machinery
             {
                 foreach (atom_movable hologram_content in Dm.each<atom_movable>(thing.contents.Copy()))
                     await hologram_content.forceMove(loc); // we shouldn't qdel() the non-holographic content of the hologram.
-                visible_message(span_notice(I18n.T("[] fades away!", thing)));
+                visible_message(span_notice(I18n.T(Tx.fades_away, thing)));
                 qdel(thing);
                 continue;
             }

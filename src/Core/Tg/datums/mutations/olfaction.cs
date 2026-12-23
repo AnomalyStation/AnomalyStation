@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_mutations_olfaction;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,13 +40,13 @@ public partial class datum_action_cooldown_spell_olfaction : datum_action_cooldo
         mob_living living_cast_on = cast_on as mob_living;
         if (ishuman(living_cast_on) && living_cast_on.get_bodypart(BODY_ZONE_HEAD) == null)
         {
-            to_chat(owner, span_warning(I18n.T("You have no nose!")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_have_no_nose)));
             return FALSE;
         }
 
         if (HAS_TRAIT(living_cast_on, TRAIT_ANOSMIA)) //Anosmia quirk holders can't smell anything
         {
-            to_chat(owner, span_warning(I18n.T("You can't smell!")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_cant_smell)));
             return FALSE;
         }
 
@@ -63,7 +64,7 @@ public partial class datum_action_cooldown_spell_olfaction : datum_action_cooldo
         if (Dm.truthy(air.moles[typeof(datum_gas_miasma)]))
         {
             cast_on.adjust_disgust(sensitivity * 45);
-            to_chat(cast_on, span_warning(I18n.T("With your overly sensitive nose, you get a whiff of stench and feel sick! Try moving to a cleaner area!")));
+            to_chat(cast_on, span_warning(I18n.T(Tx.with_your_overly_sensitive_nose_you_get)));
             return dot;
         }
 
@@ -94,11 +95,11 @@ public partial class datum_action_cooldown_spell_olfaction : datum_action_cooldo
         // There are no finger prints on the atom, so nothing to track
         if (!Dm.truthy(length(possibles)))
         {
-            to_chat(caster, span_warning(I18n.T("Despite your best efforts, there are no scents to be found on []...", sniffed)));
+            to_chat(caster, span_warning(I18n.T(Tx.despite_your_best_efforts_there_are_no, sniffed)));
             return;
         }
 
-        mob_living_carbon new_target = await tgui_input_list(caster, I18n.T("Scent to remember"), I18n.T("Scent Tracking"), sort_names(possibles) as DmList) as mob_living_carbon;
+        mob_living_carbon new_target = await tgui_input_list(caster, I18n.T(Tx.scent_to_remember), I18n.T(Tx.scent_tracking), sort_names(possibles) as DmList) as mob_living_carbon;
         if (QDELETED(this) || QDELETED(caster))
             return;
 
@@ -107,20 +108,20 @@ public partial class datum_action_cooldown_spell_olfaction : datum_action_cooldo
             // We don't have a new target OR an old target
             if (QDELETED(old_target))
             {
-                to_chat(caster, span_warning(I18n.T("You decide against remembering any scents. Instead, you notice your own nose in your peripheral vision. This goes on to remind you of that one time you started breathing manually and couldn't stop. What an awful day that was.")));
+                to_chat(caster, span_warning(I18n.T(Tx.you_decide_against_remembering_any_scent)));
                 tracking_ref = null;
             }
             // We don't have a new target, but we have an old target to fall back on
             else
             {
-                to_chat(caster, span_notice(I18n.T("You return to tracking []. The hunt continues.", old_target)));
+                to_chat(caster, span_notice(I18n.T(Tx.you_return_to_tracking_the_hunt_continue, old_target)));
                 on_the_trail(caster);
             }
             return;
         }
 
         // We have a new target to track
-        to_chat(caster, span_notice(I18n.T("You pick up the scent of []. The hunt begins.", new_target)));
+        to_chat(caster, span_notice(I18n.T(Tx.you_pick_up_the_scent_of_the, new_target)));
         tracking_ref = WEAKREF(new_target) as datum_weakref;
         on_the_trail(caster);
     }
@@ -134,7 +135,7 @@ public partial class datum_action_cooldown_spell_olfaction : datum_action_cooldo
         // or we never had a target in the first place
         if (QDELETED(current_target))
         {
-            to_chat(caster, span_warning(I18n.T("You're not holding anything to smell, and you haven't smelled anything you can track. You smell your skin instead; it's kinda salty.")));
+            to_chat(caster, span_warning(I18n.T(Tx.youre_not_holding_anything_to_smell_and)));
             tracking_ref = null;
             return;
         }
@@ -152,7 +153,7 @@ public partial class datum_action_cooldown_spell_olfaction : datum_action_cooldo
         turf caster_turf = get_turf(caster);
         if (current_target == null)
         {
-            to_chat(caster, span_warning(I18n.T("You're not tracking a scent, but the game thought you were. Something's gone wrong! Report this as a bug.")));
+            to_chat(caster, span_warning(I18n.T(Tx.youre_not_tracking_a_scent_but_the)));
             stack_trace(Dm.text("[] - on_the_trail was called when no tracking target was set.", type), "code/datums/mutations/olfaction.dm", 128);
             tracking_ref = null;
             return;
@@ -160,23 +161,23 @@ public partial class datum_action_cooldown_spell_olfaction : datum_action_cooldo
 
         if (current_target == caster)
         {
-            to_chat(caster, span_warning(I18n.T("You smell out the trail to yourself. Yep, it's you.")));
+            to_chat(caster, span_warning(I18n.T(Tx.you_smell_out_the_trail_to_yourself)));
             return;
         }
 
         if (caster_turf.z < current_target_turf.z)
         {
-            to_chat(caster, span_warning(I18n.T("The trail leads... way up above you? Huh. They must be really, really far away.")));
+            to_chat(caster, span_warning(I18n.T(Tx.the_trail_leads_way_up_above_you)));
             return;
         }
         else if (caster_turf.z > current_target_turf.z)
         {
-            to_chat(caster, span_warning(I18n.T("The trail leads... way down below you? Huh. They must be really, really far away.")));
+            to_chat(caster, span_warning(I18n.T(Tx.the_trail_leads_way_down_below_you)));
             return;
         }
 
         string direction_text = span_bold(Dm.text("[]", dir2text(get_dir(caster_turf, current_target_turf))));
         if (Dm.truthy(direction_text))
-            to_chat(caster, span_notice(I18n.T("You consider []'s scent. The trail leads [].", current_target, direction_text)));
+            to_chat(caster, span_notice(I18n.T(Tx.you_consider_s_scent_the_trail_leads, current_target, direction_text)));
     }
 }

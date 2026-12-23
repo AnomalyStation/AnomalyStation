@@ -1,0 +1,13 @@
+is-holding-no-grudges-to-forgive = { $a1 } is holding no grudges to forgive.
+choose-one-of-s-guilty-to-forgive = Choose one of { $a1 }'s guilty to forgive
+forgive = Forgive
+you-need-to-place-blank-paper-on = You need to place blank paper on { $a1 } to do this!
+your-target-left-the-altar = Your target left the altar!
+words-magically-form-on = Words magically form on { $a1 }!
+s-honorbound-rules = { $a1 }'s honorbound rules
+s-honorbound-rules-1-thou-shalt-not = { $a1 }'s honorbound rules:{"\u000A"}{"\u0009"}<br>{"\u000A"}{"\u0009"}1.) Thou shalt not attack the unready!<br>{"\u000A"}{"\u0009"}Those who are not ready for battle should not be wrought low. The evil of this world must lose{"\u000A"}{"\u0009"}in a fair battle if you are to conquer them completely. Lesser creatures are given the benefit of{"\u000A"}{"\u0009"}being unready, keep that in mind.{"\u000A"}{"\u0009"}<br>{"\u000A"}{"\u0009"}<br>{"\u000A"}{"\u0009"}2.) Thou shalt not attack the just!<br>{"\u000A"}{"\u0009"}Those who fight for justice and good must not be harmed. Security is uncorruptable and must{"\u000A"}{"\u0009"}be respected. Healers are mostly uncorruptable, and if you are truly sure medical has fallen{"\u000A"}{"\u0009"}to the scourge of evil, use a declaration of evil.{"\u000A"}{"\u0009"}<br>{"\u000A"}{"\u0009"}<br>{"\u000A"}{"\u0009"}3.) Thou shalt not attack the innocent!<br>{"\u000A"}{"\u0009"}There is no honor on a pre-emptive strike, unless they are truly evil vermin.{"\u000A"}{"\u0009"}Those who are guilty will either lay a hand on you first, or you may declare their evil. Mindless, lesser{"\u000A"}{"\u0009"}creatures cannot be considered innocent, nor evil. They are beings of passion and function, and{"\u000A"}{"\u0009"}may be dispatched as such if their passions misalign with the pursuits of a better world.{"\u000A"}{"\u0009"}<br>{"\u000A"}{"\u0009"}<br>{"\u000A"}{"\u0009"}4.) Thou shalt not use profane magicks!<br>{"\u000A"}{"\u0009"}You are not a warlock, you are an honorable warrior. There is nothing more corruptive than{"\u000A"}{"\u0009"}the vile magicks used by witches, warlocks, and necromancers. There are exceptions to this rule.<br>{"\u000A"}{"\u0009"}You may use holy magic, and (if you recruit one) a mime may use holy mimery. Restoration has also{"\u000A"}{"\u0009"}been allowed as it is a school focused on the light and mending of this world.{"\u000A"}{"\u0009"}
+this-species-disgusts-they-would-never-b = This species disgusts { $a1 }! They would never be allowed to join the crusade!
+join-you-will-be-bound-to-a = Join { $a1 }? You will be bound to a code of honor.
+invitation = Invitation
+yes = Yes
+no = No

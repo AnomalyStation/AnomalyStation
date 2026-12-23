@@ -1,0 +1,10 @@
+it-has-installed = It has \a { $a1 } installed.
+must-be-unanchored-first = must be unanchored first!
+disassembling = disassembling...
+begins-disassembling = { $a1 } begins disassembling { $a2 }.
+you-start-to-disassemble = You start to disassemble { $a1 }...
+you-hear-banging-and-clanking = You hear banging and clanking.
+invalid-board = invalid board!
+circuit-installed = circuit installed
+select-circuitboard-to-install = Select Circuitboard To Install
+available-boards = {" "}Available Boards

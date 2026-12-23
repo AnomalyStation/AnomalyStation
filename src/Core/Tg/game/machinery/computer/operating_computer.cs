@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_operating_computer;
 
 namespace Anomaly.Core.Tg;
 
@@ -81,16 +82,16 @@ public partial class obj_machinery_computer_operating : obj_machinery_computer
         if (istype(tool, typeof(obj_item_disk_surgery)))
         {
             user.visible_message(
-                span_notice(I18n.T("[] begins to load [] in []...", user, tool, this)),
-                span_notice(I18n.T("You begin to load a surgery protocol from []...", tool)),
-                span_hear(I18n.T("You hear the chatter of a floppy drive.")));
+                span_notice(I18n.T(Tx.begins_to_load_in, user, tool, this)),
+                span_notice(I18n.T(Tx.you_begin_to_load_a_surgery_protocol, tool)),
+                span_hear(I18n.T(Tx.you_hear_the_chatter_of_a_floppy)));
             obj_item_disk_surgery disky = (obj_item_disk_surgery)tool;
             if (!Dm.truthy(await do_after(user, 1 * SECONDS, this)))
                 return ITEM_INTERACT_BLOCKING;
             Dm.combine(ref advanced_surgeries, disky.surgeries);
             await update_static_data_for_all_viewers();
             playsound(this, Dm.resource("sound/machines/compiler/compiler-stage2.ogg"), 50, FALSE, SILENCED_SOUND_EXTRARANGE);
-            balloon_alert(user, I18n.T("surgeries loaded"));
+            balloon_alert(user, I18n.T(Tx.surgeries_loaded));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -303,8 +304,8 @@ public partial class obj_machinery_computer_operating : obj_machinery_computer
         if (!any_recommended && table?.patient != null && !HAS_TRAIT(table.patient, TRAIT_READY_TO_OPERATE))
         {
             Dm.append((DmList)data["surgeries"], Dm.list(Dm.list(
-                Dm.kv("name", I18n.T("Prepare for surgery")),
-                Dm.kv("desc", I18n.T("Begin surgery by applying surgical drapes to the patient or by buckling the patient to the surgical table.")),
+                Dm.kv("name", I18n.T(Tx.prepare_for_surgery)),
+                Dm.kv("desc", I18n.T(Tx.begin_surgery_by_applying_surgical_drape)),
                 Dm.kv("tool_rec", Dm.initial(typeof(obj_item_surgical_drapes), (obj_item o) => o.name)),
                 Dm.kv("show_as_next", TRUE),
                 Dm.kv("show_in_list", FALSE))));

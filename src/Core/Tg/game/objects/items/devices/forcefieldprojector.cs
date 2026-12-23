@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_forcefieldprojector;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,7 +33,7 @@ public partial class obj_item_forcefield_projector : obj_item
         {
             if (F__1.generator == this)
             {
-                to_chat(user, span_notice(I18n.T("You deactivate [].", F__1)));
+                to_chat(user, span_notice(I18n.T(Tx.you_deactivate, F__1)));
                 qdel(F__1);
                 return ITEM_INTERACT_BLOCKING;
             }
@@ -41,7 +42,7 @@ public partial class obj_item_forcefield_projector : obj_item
         obj_structure_projected_forcefield found_field = Dm.locate_type(typeof(obj_structure_projected_forcefield), T) as obj_structure_projected_forcefield;
         if (Dm.truthy(found_field))
         {
-            to_chat(user, span_warning(I18n.T("There is already a forcefield in that location!")));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_already_a_forcefield_in_that)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(T.density))
@@ -50,17 +51,17 @@ public partial class obj_item_forcefield_projector : obj_item
             return ITEM_INTERACT_BLOCKING;
         if (get_turf(this) == T)
         {
-            to_chat(user, span_warning(I18n.T("Target is too close, aborting!")));
+            to_chat(user, span_warning(I18n.T(Tx.target_is_too_close_aborting)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (LAZYLEN(current_fields) >= max_fields)
         {
-            to_chat(user, span_warning(I18n.T("[] cannot sustain any more forcefields!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.cannot_sustain_any_more_forcefields, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(force_proj_busy))
         {
-            to_chat(user, span_notice(I18n.T("[] is busy creating a forcefield.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.is_busy_creating_a_forcefield, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         playsound(loc, Dm.resource("sound/machines/click.ogg"), 20, TRUE);
@@ -76,7 +77,7 @@ public partial class obj_item_forcefield_projector : obj_item
         }
 
         playsound(this, Dm.resource("sound/items/weapons/resonator_fire.ogg"), 50, TRUE);
-        user.visible_message(span_warning(I18n.T("[] projects a forcefield!", user)), span_notice(I18n.T("You project a forcefield.")));
+        user.visible_message(span_warning(I18n.T(Tx.projects_a_forcefield, user)), span_notice(I18n.T(Tx.you_project_a_forcefield)));
         obj_structure_projected_forcefield F = Dm.@new<obj_structure_projected_forcefield>(T, this);
         Dm.append(ref current_fields, F);
         user.changeNext_move(CLICK_CD_MELEE);
@@ -88,7 +89,7 @@ public partial class obj_item_forcefield_projector : obj_item
     {
         if (Dm.truthy(LAZYLEN(current_fields)))
         {
-            to_chat(user, span_notice(I18n.T("You deactivate [], disabling all active forcefields.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_deactivate_disabling_all_active_forc, this)));
             foreach (obj_structure_projected_forcefield F in Dm.each<obj_structure_projected_forcefield>(current_fields.Copy()))
                 qdel(F);
         }
@@ -99,7 +100,7 @@ public partial class obj_item_forcefield_projector : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("It is currently sustaining []/[] fields, and it's []% charged.", LAZYLEN(current_fields), max_fields, round((shield_integrity / max_shield_integrity) * 100))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_currently_sustaining_fields_and_it, LAZYLEN(current_fields), max_fields, round((shield_integrity / max_shield_integrity) * 100))));
         return dot;
     }
 
@@ -151,7 +152,7 @@ public partial class obj_structure_projected_forcefield : obj_structure
     // tg: code/game/objects/items/devices/forcefieldprojector.dm:125
     public override object Destroy(float? force = null)
     {
-        visible_message(span_warning(I18n.T("[] flickers and disappears!", this)));
+        visible_message(span_warning(I18n.T(Tx.flickers_and_disappears, this)));
         playsound(this, Dm.resource("sound/items/weapons/resonator_blast.ogg"), 25, TRUE);
         if (Dm.truthy(generator))
         {

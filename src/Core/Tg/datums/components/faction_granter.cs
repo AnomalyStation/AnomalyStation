@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_faction_granter;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class datum_component_faction_granter : datum_component
         if (!isitem(parent))
             return COMPONENT_INCOMPATIBLE;
         if (!Dm.truthy(grant_message)) //Yes we could do this in the init call with default args, but it scares people
-            grant_message = I18n.T("You have become friends with []", faction_to_grant);
+            grant_message = I18n.T(Tx.you_have_become_friends_with, faction_to_grant);
         this.faction_to_grant = faction_to_grant;
         this.holy_role_required = holy_role_required;
         this.grant_message = grant_message;
@@ -57,9 +58,9 @@ public partial class datum_component_faction_granter : datum_component
     public virtual void on_examine(datum source = null, mob user = null, DmList examine_list = null)
     {
         if (Dm.truthy(used))
-            Dm.append(ref examine_list, span_notice(I18n.T("[]'s favor granting power has been used up.", parent)));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.s_favor_granting_power_has_been_used, parent)));
         else
-            Dm.append(ref examine_list, span_notice(I18n.T("Using [] in your hand will grant you favor with []\\s", parent, faction_to_grant)));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.using_in_your_hand_will_grant_you, parent, faction_to_grant)));
     }
 
     ///signal called on parent being interacted with in hand
@@ -69,12 +70,12 @@ public partial class datum_component_faction_granter : datum_component
     {
         if (Dm.truthy(used))
         {
-            to_chat(user, span_warning(I18n.T("The power of [] has been used up!", parent)));
+            to_chat(user, span_warning(I18n.T(Tx.the_power_of_has_been_used_up, parent)));
             return;
         }
         if (Dm.num(user.mind?.holy_role) < Dm.num(holy_role_required))
         {
-            to_chat(user, span_warning(I18n.T("You are not holy enough to invoke the power of []!", parent)));
+            to_chat(user, span_warning(I18n.T(Tx.you_are_not_holy_enough_to_invoke, parent)));
             return;
         }
 

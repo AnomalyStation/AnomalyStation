@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_suits_ethereal;
 
 namespace Anomaly.Core.Tg;
 
@@ -61,7 +62,7 @@ public partial class obj_item_clothing_suit_hooded_ethereal_raincoat_trailwarden
         if (isethereal(user) && Dm.truthy(Dm.bitand(slot, ITEM_SLOT_OCLOTHING)))
         {
             mob_living_carbon_human ethereal = user as mob_living_carbon_human;
-            to_chat(ethereal, span_notice(I18n.T("[] gently quivers for a moment as you put it on.", this)));
+            to_chat(ethereal, span_notice(I18n.T(Tx.gently_quivers_for_a_moment_as_you, this)));
             await set_greyscale((ethereal.dna.species as datum_species).fixed_mut_color);
             await ethereal.update_worn_oversuit();
         }

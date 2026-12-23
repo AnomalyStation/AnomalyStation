@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_jaunt_shadow_walk;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class datum_action_cooldown_spell_jaunt_shadow_walk : datum_actio
         if (!Dm.truthy(cast_turf.check_lumcount_below(light_threshold)))
         {
             if (Dm.truthy(feedback))
-                to_chat(owner, span_warning(I18n.T("It isn't dark enough here!")));
+                to_chat(owner, span_warning(I18n.T(Tx.it_isnt_dark_enough_here)));
             return FALSE;
         }
         return TRUE;
@@ -70,7 +71,7 @@ public partial class datum_action_cooldown_spell_jaunt_shadow_walk : datum_actio
         }
 
         playsound(get_turf(owner), Dm.resource("sound/effects/nightmare_poof.ogg"), 50, TRUE, -1, ignore_walls: FALSE);
-        cast_on.visible_message(span_boldwarning(I18n.T("[] melts into the shadows!", cast_on)));
+        cast_on.visible_message(span_boldwarning(I18n.T(Tx.melts_into_the_shadows, cast_on)));
         await cast_on.SetAllImmobility(0);
         await cast_on.set_stamina_loss(0, FALSE);
         await enter_jaunt(cast_on);
@@ -136,7 +137,7 @@ public partial class obj_effect_dummy_phased_mob_shadow : obj_effect_dummy_phase
         object dot = await base.phased_check(user, direction);
         if (Dm.truthy(dot) && isspaceturf(dot))
         {
-            to_chat(user, span_warning(I18n.T("It really would not be wise to go into space.")));
+            to_chat(user, span_warning(I18n.T(Tx.it_really_would_not_be_wise_to)));
             return FALSE;
         }
         if (Dm.truthy(check_light_level(dot as atom)))
@@ -156,9 +157,9 @@ public partial class obj_effect_dummy_phased_mob_shadow : obj_effect_dummy_phase
         if (reveal_turf != null)
         {
             if (Dm.truthy(forced_out))
-                reveal_turf.visible_message(span_boldwarning(I18n.T("[] is revealed by the light!", jaunter)));
+                reveal_turf.visible_message(span_boldwarning(I18n.T(Tx.is_revealed_by_the_light, jaunter)));
             else
-                reveal_turf.visible_message(span_boldwarning(I18n.T("[] emerges from the darkness!", jaunter)));
+                reveal_turf.visible_message(span_boldwarning(I18n.T(Tx.emerges_from_the_darkness, jaunter)));
             playsound(reveal_turf, Dm.resource("sound/effects/nightmare_reappear.ogg"), 50, TRUE, -1, ignore_walls: FALSE);
         }
 
@@ -191,7 +192,7 @@ public partial class obj_effect_dummy_phased_mob_shadow : obj_effect_dummy_phase
     {
         if (!Dm.truthy(light_alert_given)) //Give the user a warning that they're leaving the darkness
         {
-            ((atom)this).balloon_alert((mob)jaunter, I18n.T("leaving the shadows..."));
+            ((atom)this).balloon_alert((mob)jaunter, I18n.T(Tx.leaving_the_shadows));
             light_alert_given = TRUE;
             light_step_cooldown = world.time + 0.75f * SECONDS; // COOLDOWN_START
             _addtimer(Dm.@new<datum_callback>(this, nameof(reactivate_light_alert)), 1 * SECONDS, file: "code/modules/spells/spell_types/jaunt/shadow_walk.dm", line: 143); //You get a .5 second window to bypass the warning before it comes back

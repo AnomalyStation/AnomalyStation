@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_gloves__gloves;
 
 namespace Anomaly.Core.Tg;
 
@@ -108,12 +109,12 @@ public partial class obj_item_clothing_gloves : obj_item_clothing
         if (!Dm.truthy(can_cut_with(tool)))
             return ITEM_INTERACT_BLOCKING;
 
-        balloon_alert(user, I18n.T("cutting off fingertips..."));
+        balloon_alert(user, I18n.T(Tx.cutting_off_fingertips));
 
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, target: this, extra_checks: Dm.@new<datum_callback>(this, nameof(can_cut_with), tool))))
             return ITEM_INTERACT_BLOCKING;
 
-        balloon_alert(user, I18n.T("cut fingertips off"));
+        balloon_alert(user, I18n.T(Tx.cut_fingertips_off));
         qdel(this);
         await user.put_in_hands(Dm.@new(cut_type) as obj_item);
         return ITEM_INTERACT_SUCCESS;
@@ -122,7 +123,7 @@ public partial class obj_item_clothing_gloves : obj_item_clothing
     // tg: code/modules/clothing/gloves/_gloves.dm:44
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("\\the [] are forcing []'s hands around [] neck! It looks like the gloves are possessed!", this, user, user.p_their())));
+        user.visible_message(span_suicide(I18n.T(Tx.are_forcing_s_hands_around_neck_it, this, user, user.p_their())));
         return OXYLOSS;
     }
 }

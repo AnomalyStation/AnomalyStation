@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_list_target__list_target;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class datum_action_cooldown_spell_list_target : datum_action_cool
         DmList list_targets = get_list_targets(caster, target_radius);
         if (Dm.length(list_targets) == 0)
         {
-            caster.balloon_alert(caster as mob, I18n.T("no targets nearby!"));
+            caster.balloon_alert(caster as mob, I18n.T(Tx.no_targets_nearby));
             return FALSE;
         }
 
@@ -31,7 +32,7 @@ public partial class datum_action_cooldown_spell_list_target : datum_action_cool
 
         if (get_dist(chosen, caster) > target_radius)
         {
-            caster.balloon_alert(caster as mob, I18n.T("they're too far!"));
+            caster.balloon_alert(caster as mob, I18n.T(Tx.theyre_too_far));
             return FALSE;
         }
 

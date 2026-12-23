@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_autopsy;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,10 +26,10 @@ public partial class datum_surgery_operation_limb_autopsy : datum_surgery_operat
     public override object all_required_strings()
     {
         object dot = Dm.list();
-        Dm.append(ref dot, I18n.T("operate on chest (target chest)"));
+        Dm.append(ref dot, I18n.T(Tx.operate_on_chest_target_chest));
         Dm.append(ref dot, base.all_required_strings());
-        Dm.append(ref dot, I18n.T("the patient must be deceased"));
-        Dm.append(ref dot, I18n.T("the patient must not have been autopsied prior"));
+        Dm.append(ref dot, I18n.T(Tx.the_patient_must_be_deceased));
+        Dm.append(ref dot, I18n.T(Tx.the_patient_must_not_have_been_autopsied));
         return dot;
     }
 
@@ -52,9 +53,9 @@ public partial class datum_surgery_operation_limb_autopsy : datum_surgery_operat
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin performing an autopsy on []...", limb.owner)),
-            span_notice(I18n.T("[] uses [] to perform an autopsy on [].", surgeon, tool, limb.owner)),
-            span_notice(I18n.T("[] uses [] on []'s chest.", surgeon, tool, limb.owner)));
+            span_notice(I18n.T(Tx.you_begin_performing_an_autopsy_on, limb.owner)),
+            span_notice(I18n.T(Tx.uses_to_perform_an_autopsy_on, surgeon, tool, limb.owner)),
+            span_notice(I18n.T(Tx.uses_on_s_chest, surgeon, tool, limb.owner)));
     }
 
     // tg: code/modules/surgery/operations/operation_autopsy.dm:40

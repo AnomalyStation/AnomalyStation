@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_lavaland_geyser;
 
 namespace Anomaly.Core.Tg;
 
@@ -77,11 +78,11 @@ public partial class obj_structure_geyser : obj_structure
 
         if (Dm.truthy(discovered))
         {
-            to_chat(user, span_warning(I18n.T("This geyser has already been discovered!")));
+            to_chat(user, span_warning(I18n.T(Tx.this_geyser_has_already_been_discovered)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        to_chat(user, span_notice(I18n.T("You discovered the geyser and mark it on the GPS system!")));
+        to_chat(user, span_notice(I18n.T(Tx.you_discovered_the_geyser_and_mark_it)));
         playsound(this, Dm.resource("sound/machines/beep/twobeep_high.ogg"), 30);
         user.SEND_SIGNAL(COMSIG_LIVING_DISCOVERED_GEYSER, Dm.list(user, this));
         if (Dm.truthy(discovery_message))
@@ -95,7 +96,7 @@ public partial class obj_structure_geyser : obj_structure
 
         if (user.get_idcard() is obj_item_card_id card)
         {
-            to_chat(user, span_notice(I18n.T("[] mining points have been paid out!", point_value)));
+            to_chat(user, span_notice(I18n.T(Tx.mining_points_have_been_paid_out, point_value)));
             card.registered_account.mining_points = Dm.num(card.registered_account.mining_points) + Dm.num(point_value);
         }
         return ITEM_INTERACT_SUCCESS;
@@ -150,7 +151,7 @@ public partial class obj_item_plunger : obj_item
         {
             var victim = (mob_living_carbon)hit_atom;
             if (Dm.truthy(Waiting.NoSleep(victim.equip_to_slot_if_possible(this, ITEM_SLOT_MASK, disable_warning: TRUE))))
-                victim.visible_message(span_warning(I18n.T("The plunger slams into []'s face!", victim)), span_warning(I18n.T("The plunger suctions to your face!")));
+                victim.visible_message(span_warning(I18n.T(Tx.the_plunger_slams_into_s_face, victim)), span_warning(I18n.T(Tx.the_plunger_suctions_to_your_face)));
         }
         return dot;
     }
@@ -165,12 +166,12 @@ public partial class obj_item_plunger : obj_item
         if (!Dm.truthy(layer_mode))
         {
             icon_state = Dm.initial(this, (obj_item_plunger p) => p.icon_state);
-            to_chat(user, span_notice(I18n.T("You set the plunger to 'Plunger Mode'.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_set_the_plunger_to_plunger_mode)));
         }
         else
         {
             icon_state = layer_mode_sprite;
-            to_chat(user, span_notice(I18n.T("You set the plunger to 'Layer Mode'.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_set_the_plunger_to_layer_mode)));
         }
 
         playsound(this, "sound/machines/click.ogg", 10, TRUE);
@@ -180,7 +181,7 @@ public partial class obj_item_plunger : obj_item
     // tg: code/game/objects/structures/lavaland/geyser.dm:183
     public override async DmTask<object> click_alt(mob user = null, params object[] __extra)
     {
-        object new_layer = await tgui_input_list(user, I18n.T("Select a layer"), I18n.T("Layer"), GLOB.plumbing_layers);
+        object new_layer = await tgui_input_list(user, I18n.T(Tx.select_a_layer), I18n.T(Tx.layer), GLOB.plumbing_layers);
         if (new_layer == null || !Dm.truthy(await user.can_perform_action(this)))
             return CLICK_ACTION_BLOCKING;
         target_layer = Dm.num(GLOB.plumbing_layers[new_layer]);

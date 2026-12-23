@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_adrenal_crisis;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class datum_disease_adrenal_crisis : datum_disease
         if (stage == 1)
         {
             if (SPT_PROB(2.5f, seconds_per_tick))
-                to_chat(affected_mob, span_warning(I18n.T(Dm.str(pick(Dm.list("You feel lightheaded.", "You feel lethargic."))))));
+                to_chat(affected_mob, span_warning(Dm.str(pick(Dm.list(I18n.T(Tx.you_feel_lightheaded), I18n.T(Tx.you_feel_lethargic))))));
         }
         else if (stage == 2)
         {
@@ -40,7 +41,7 @@ public partial class datum_disease_adrenal_crisis : datum_disease
                 await affected_mob.set_dizzy_if_lower(20 * SECONDS);
 
             if (SPT_PROB(2.5f, seconds_per_tick))
-                to_chat(affected_mob, span_warning(I18n.T(Dm.str(pick(Dm.list("You feel pain shoot down your legs!", "You feel like you are going to pass out at any moment.", "You feel really dizzy."))))));
+                to_chat(affected_mob, span_warning(Dm.str(pick(Dm.list(I18n.T(Tx.you_feel_pain_shoot_down_your_legs), I18n.T(Tx.you_feel_like_you_are_going_to), I18n.T(Tx.you_feel_really_dizzy))))));
         }
         return dot;
     }

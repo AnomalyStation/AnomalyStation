@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_head_cakehat;
 
 namespace Anomaly.Core.Tg;
 
@@ -79,7 +80,7 @@ public partial class obj_item_clothing_head_utility_hardhat_cakehat_energycake :
     public override async DmTask turn_on(mob user = null)
     {
         playsound(this, Dm.resource("sound/items/weapons/saberon.ogg"), 5, TRUE);
-        to_chat(user, span_warning(I18n.T("You turn on \\the [].", this)));
+        to_chat(user, span_warning(I18n.T(Tx.you_turn_on, this)));
         await base.turn_on(user);
     }
 
@@ -87,7 +88,7 @@ public partial class obj_item_clothing_head_utility_hardhat_cakehat_energycake :
     public override async DmTask turn_off(mob user = null)
     {
         playsound(this, Dm.resource("sound/items/weapons/saberoff.ogg"), 5, TRUE);
-        to_chat(user, span_warning(I18n.T("You turn off \\the [].", this)));
+        to_chat(user, span_warning(I18n.T(Tx.you_turn_off, this)));
         await base.turn_off(user);
     }
 }

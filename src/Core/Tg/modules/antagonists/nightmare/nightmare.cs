@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_nightmare_nightmare;
 
 namespace Anomaly.Core.Tg;
 
@@ -78,13 +79,13 @@ public partial class datum_objective_nightmare_fluff : datum_objective
     public override async DmTask New(params object[] __extra)
     {
         DmList explanation_texts = Dm.list(
-            I18n.T("Consume the last glimmer of light from the space station."),
-            I18n.T("Bring judgment upon the daywalkers."),
-            I18n.T("Extinguish the flame of this hellscape."),
-            I18n.T("Reveal the true nature of the shadows."),
-            I18n.T("From the shadows, all shall perish."),
-            I18n.T("Conjure nightfall by blade or by flame."),
-            I18n.T("Bring the darkness to the light."));
+            I18n.T(Tx.consume_the_last_glimmer_of_light_from),
+            I18n.T(Tx.bring_judgment_upon_the_daywalkers),
+            I18n.T(Tx.extinguish_the_flame_of_this_hellscape),
+            I18n.T(Tx.reveal_the_true_nature_of_the_shadows),
+            I18n.T(Tx.from_the_shadows_all_shall_perish),
+            I18n.T(Tx.conjure_nightfall_by_blade_or_by_flame),
+            I18n.T(Tx.bring_the_darkness_to_the_light));
         explanation_text = Dm.str(pick(explanation_texts));
         await base.New(__extra);
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_unique_plant_genes;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,14 +41,14 @@ public partial class datum_plant_gene_trait_anti_magic : datum_plant_gene_trait
     // tg: code/modules/hydroponics/unique_plant_genes.dm:29
     public virtual void drain_antimagic(mob user = null, obj_item our_plant = null)
     {
-        to_chat(user, span_warning(I18n.T("[] hums slightly, and seems to decay a bit.", our_plant)));
+        to_chat(user, span_warning(I18n.T(Tx.hums_slightly_and_seems_to_decay_a, our_plant)));
     }
 
     /// When the plant our gene is hosted in is drained of all of its anti-magic charges.
     // tg: code/modules/hydroponics/unique_plant_genes.dm:33
     public virtual void expire(mob user = null, obj_item our_plant = null)
     {
-        to_chat(user, span_warning(I18n.T("[] rapidly turns into ash!", our_plant)));
+        to_chat(user, span_warning(I18n.T(Tx.rapidly_turns_into_ash, our_plant)));
         Dm.@new<obj_effect_decal_cleanable_ash>(our_plant.drop_location());
         qdel(our_plant);
     }
@@ -126,7 +127,7 @@ public partial class datum_plant_gene_trait_attack : datum_plant_gene_trait
         }
 
         // When our force degrades to zero or below, we're all done
-        to_chat(user, span_warning(I18n.T("All the [] have fallen off [] from violent whacking!", degradation_noun, our_plant)));
+        to_chat(user, span_warning(I18n.T(Tx.all_the_have_fallen_off_from_violent, degradation_noun, our_plant)));
         qdel(our_plant);
     }
 }
@@ -142,7 +143,7 @@ public partial class datum_plant_gene_trait_attack_novaflower_attack : datum_pla
             return;
 
         obj_item_seeds our_seed = our_plant.get_plant_seed() as obj_item_seeds;
-        to_chat(target, span_danger(I18n.T("You are lit on fire from the intense heat of []!", our_plant)));
+        to_chat(target, span_danger(I18n.T(Tx.you_are_lit_on_fire_from_the, our_plant)));
         await target.adjust_fire_stacks(Dm.round(Dm.num(our_seed.potency) / 20));
         if (Dm.truthy(target.ignite_mob()))
         {
@@ -221,11 +222,11 @@ public partial class datum_plant_gene_trait_backfire_rose_thorns : datum_plant_g
         obj_item_seeds our_seed = our_plant.get_plant_seed() as obj_item_seeds;
         if (our_seed.get_gene(typeof(datum_plant_gene_trait_sticky)) == null && prob(66))
         {
-            to_chat(user, span_danger(I18n.T("[]'s thorns nearly prick your hand. Best be careful.", our_plant)));
+            to_chat(user, span_danger(I18n.T(Tx.s_thorns_nearly_prick_your_hand_best, our_plant)));
             return;
         }
 
-        to_chat(user, span_danger(I18n.T("[]'s thorns prick your hand. Ouch.", our_plant)));
+        to_chat(user, span_danger(I18n.T(Tx.s_thorns_prick_your_hand_ouch, our_plant)));
         our_plant.investigate_log(Dm.text("rose-pricked [] at []", key_name(user), AREACOORD(user)), INVESTIGATE_BOTANY);
         await user.apply_damage(2, BRUTE, user.get_active_hand());
     }
@@ -238,7 +239,7 @@ public partial class datum_plant_gene_trait_backfire_novaflower_heat : datum_pla
     // tg: code/modules/hydroponics/unique_plant_genes.dm:214
     public override async DmTask backfire_effect(obj_item our_plant = null, mob_living_carbon user = null)
     {
-        to_chat(user, span_danger(I18n.T("[] singes your bare hand!", our_plant)));
+        to_chat(user, span_danger(I18n.T(Tx.singes_your_bare_hand, our_plant)));
         our_plant.investigate_log(Dm.text("self-burned [] for [] at []", key_name(user), our_plant.force, AREACOORD(user)), INVESTIGATE_BOTANY);
         await user.apply_damage(Dm.num(our_plant.force), our_plant.damtype as string, user.get_active_hand(), wound_bonus: CANT_WOUND);
     }
@@ -251,7 +252,7 @@ public partial class datum_plant_gene_trait_backfire_nettle_burn : datum_plant_g
     // tg: code/modules/hydroponics/unique_plant_genes.dm:225
     public override async DmTask backfire_effect(obj_item our_plant = null, mob_living_carbon user = null)
     {
-        to_chat(user, span_danger(I18n.T("[] burns your bare hand!", our_plant)));
+        to_chat(user, span_danger(I18n.T(Tx.burns_your_bare_hand, our_plant)));
         our_plant.investigate_log(Dm.text("self-burned [] for [] at []", key_name(user), our_plant.force, AREACOORD(user)), INVESTIGATE_BOTANY);
         await user.apply_damage(Dm.num(our_plant.force), our_plant.damtype as string, user.get_active_hand(), wound_bonus: CANT_WOUND);
     }
@@ -271,7 +272,7 @@ public partial class datum_plant_gene_trait_backfire_nettle_burn_death : datum_p
             return;
 
         await user.Paralyze(10 * SECONDS);
-        to_chat(user, span_userdanger(I18n.T("You are stunned by the powerful acids of []!", our_plant)));
+        to_chat(user, span_userdanger(I18n.T(Tx.you_are_stunned_by_the_powerful_acids, our_plant)));
     }
 }
 
@@ -337,7 +338,7 @@ public partial class datum_plant_gene_trait_backfire_chili_heat : datum_plant_ge
 
         our_mob.adjust_bodytemperature(7.5f * TEMPERATURE_DAMAGE_COEFFICIENT * Dm.num(seconds_per_tick));
         if (SPT_PROB(5, seconds_per_tick))
-            to_chat(our_mob, span_warning(I18n.T("Your hand holding [] burns!", our_plant)));
+            to_chat(our_mob, span_warning(I18n.T(Tx.your_hand_holding_burns, our_plant)));
         return null;
     }
 }
@@ -352,7 +353,7 @@ public partial class datum_plant_gene_trait_backfire_bluespace : datum_plant_gen
         if (prob(50))
             return DmTask.CompletedTask;
 
-        to_chat(user, span_danger(I18n.T("[] slips out of your hand!", our_plant)));
+        to_chat(user, span_danger(I18n.T(Tx.slips_out_of_your_hand, our_plant)));
 
         obj_item_seeds our_seed = our_plant.get_plant_seed() as obj_item_seeds;
         datum_plant_gene_trait_squash squash_gene = our_seed.get_gene(typeof(datum_plant_gene_trait_squash)) as datum_plant_gene_trait_squash;
@@ -400,8 +401,8 @@ public partial class datum_plant_gene_trait_mob_transformation : datum_plant_gen
             return null;
 
         if (target != user)
-            to_chat(user, span_warning(I18n.T("[] is twitching and shaking, preventing you from feeding it to [].", our_plant, target)));
-        to_chat(target, span_warning(I18n.T("[] is twitching and shaking, preventing you from eating it.", our_plant)));
+            to_chat(user, span_warning(I18n.T(Tx.is_twitching_and_shaking_preventing_you, our_plant, target)));
+        to_chat(target, span_warning(I18n.T(Tx.is_twitching_and_shaking_preventing_you_2, our_plant)));
         return COMPONENT_CANCEL_ATTACK_CHAIN;
     }
 
@@ -421,11 +422,11 @@ public partial class datum_plant_gene_trait_mob_transformation : datum_plant_gen
 
         if (Dm.truthy(dangerous) && HAS_TRAIT(user, TRAIT_PACIFISM))
         {
-            to_chat(user, span_notice(I18n.T("You decide not to awaken []. It may be very dangerous!", our_plant)));
+            to_chat(user, span_notice(I18n.T(Tx.you_decide_not_to_awaken_it_may, our_plant)));
             return;
         }
 
-        to_chat(user, span_notice(I18n.T("You begin to awaken []...", our_plant)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_to_awaken, our_plant)));
         begin_awaken(our_plant, 3 * SECONDS);
         our_plant.investigate_log(Dm.text("was awakened by [] at [].", key_name(user), AREACOORD(user)), INVESTIGATE_BOTANY);
     }
@@ -442,7 +443,7 @@ public partial class datum_plant_gene_trait_mob_transformation : datum_plant_gen
     {
         if (!Dm.truthy(awakening) && !isspaceturf(user.loc) && prob(25))
         {
-            our_plant.visible_message(span_danger(I18n.T("[] begins to growl and shake!", our_plant)));
+            our_plant.visible_message(span_danger(I18n.T(Tx.begins_to_growl_and_shake, our_plant)));
             begin_awaken(our_plant, 1 * SECONDS);
             our_plant.investigate_log(Dm.text("was awakened (via plant backfire) by [] at [].", key_name(user), AREACOORD(user)), INVESTIGATE_BOTANY);
         }
@@ -496,7 +497,7 @@ public partial class datum_plant_gene_trait_mob_transformation : datum_plant_gen
         }
 
         await our_plant.forceMove(our_plant.drop_location() as atom);
-        spawned_mob.visible_message(span_notice(I18n.T("[] growls as it suddenly awakens!", our_plant)));
+        spawned_mob.visible_message(span_notice(I18n.T(Tx.growls_as_it_suddenly_awakens, our_plant)));
         qdel(our_plant);
     }
 }
@@ -573,8 +574,8 @@ public partial class datum_plant_gene_trait_bomb_plant : datum_plant_gene_trait
 
         playsound(our_plant, Dm.resource("sound/effects/fuse.ogg"), our_seed.potency, FALSE);
         user.visible_message(
-            span_warning(I18n.T("[] plucks the stem from []!", user, our_plant)),
-            span_userdanger(I18n.T("You pluck the stem from [], which begins to hiss loudly!", our_plant)));
+            span_warning(I18n.T(Tx.plucks_the_stem_from, user, our_plant)),
+            span_userdanger(I18n.T(Tx.you_pluck_the_stem_from_which_begins, our_plant)));
         log_bomber(user, "primed a", our_plant, "for detonation");
         Waiting.NoSleep(detonate(our_plant));
     }
@@ -633,8 +634,8 @@ public partial class datum_plant_gene_trait_bomb_plant_potency_based : datum_pla
     public override void trigger_detonation(obj_item our_plant = null, mob_living user = null)
     {
         user.visible_message(
-            span_warning(I18n.T("[] primes []!", user, our_plant)),
-            span_userdanger(I18n.T("You prime []!", our_plant)));
+            span_warning(I18n.T(Tx.primes, user, our_plant)),
+            span_userdanger(I18n.T(Tx.you_prime, our_plant)));
         log_bomber(user, "primed a", our_plant, "for detonation");
 
         obj_item_food_grown grown_plant = our_plant as obj_item_food_grown;
@@ -776,17 +777,17 @@ public partial class datum_plant_gene_trait_opium_production : datum_plant_gene_
 
         if (Dm.num(source.age) < 10)
         {
-            to_chat(user, span_warning(I18n.T("The [] are too young to extract sap from!", LOWER_TEXT(source.myseed.plantname))));
+            to_chat(user, span_warning(I18n.T(Tx.the_are_too_young_to_extract_sap, LOWER_TEXT(source.myseed.plantname))));
             return ITEM_INTERACT_FAILURE;
         }
         if (Dm.num(source.age) > 19)
         {
-            to_chat(user, span_warning(I18n.T("The [] are too old to extract sap from!", LOWER_TEXT(source.myseed.plantname))));
+            to_chat(user, span_warning(I18n.T(Tx.the_are_too_old_to_extract_sap, LOWER_TEXT(source.myseed.plantname))));
             return ITEM_INTERACT_FAILURE;
         }
         if (Dm.truthy(extracted))
         {
-            to_chat(user, span_warning(I18n.T("The [] have already been harvested for sap!", LOWER_TEXT(source.myseed.plantname))));
+            to_chat(user, span_warning(I18n.T(Tx.the_have_already_been_harvested_for_sap, LOWER_TEXT(source.myseed.plantname))));
             return ITEM_INTERACT_FAILURE;
         }
 
@@ -795,8 +796,8 @@ public partial class datum_plant_gene_trait_opium_production : datum_plant_gene_
         // playsound(src, 'sound/effects/bubbles/bubbles.ogg', 30, TRUE): src is the gene datum, which has no turf, so playsound returns at once
         playsound(tool, Dm.resource("sound/items/weapons/bladeslice.ogg"), 30, TRUE);
         user.visible_message(
-            span_notice(I18n.T("[] carefully slices open a [] pod, extracting a sap.", user, source.myseed.species)),
-            span_notice(I18n.T("You carefully slice the []'s pod, collecting the fragrant, alluring sap.", source.myseed.species)),
+            span_notice(I18n.T(Tx.carefully_slices_open_a_pod_extracting_a, user, source.myseed.species)),
+            span_notice(I18n.T(Tx.you_carefully_slice_the_s_pod_collecting, source.myseed.species)),
             visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
         return ITEM_INTERACT_SUCCESS;
     }

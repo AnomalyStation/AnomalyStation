@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_equipment_spellbook_entries_perks;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class datum_spellbook_entry_perks : datum_spellbook_entry
         RegisterSignal(user, COMSIG_MOB_HUD_CREATED, nameof(on_hud_created));
         if (user.hud_used != null)
             on_hud_created(user);
-        to_chat(user, span_notice(I18n.T("You got a new perk: [].", name)));
+        to_chat(user, span_notice(I18n.T(Tx.you_got_a_new_perk, name)));
         log_purchase(user.key);
         return DmTask<object>.FromResult(TRUE);
     }

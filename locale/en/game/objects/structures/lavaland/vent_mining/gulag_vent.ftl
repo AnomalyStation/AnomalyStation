@@ -1,0 +1,3 @@
+occupied = occupied!
+hauling = hauling...
+hauls-a-boulder-out-of = { $a1 } hauls a boulder out of { $a2 }.

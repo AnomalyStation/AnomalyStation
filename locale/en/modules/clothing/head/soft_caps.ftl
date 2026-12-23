@@ -1,0 +1,9 @@
+you-flip-the-hat-backwards = You flip the hat backwards.
+you-flip-the-hat-back-in-normal = You flip the hat back in normal position.
+alt-click-the-cap-to-flip-it = Alt-click the cap to flip it { $a1 }.
+forwards = forwards
+backwards = backwards
+started-propeller = started propeller
+stopped-propeller = stopped propeller
+starts-spinning-as-fast-as-possible-it = { $a1 } starts spinning { $a2 } as fast as possible! It looks like { $a3 } trying to fly off into the sunset... yet the sky is out of reach for { $a4 }...
+starts-spinning-as-fast-as-possible-it-2 = { $a1 } starts spinning { $a2 } as fast as possible! It looks like { $a3 } trying to fly off into the sunset!

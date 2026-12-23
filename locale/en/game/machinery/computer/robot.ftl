@@ -1,0 +1,11 @@
+cyborg-locked-by-an-user-with-superior = Cyborg locked by an user with superior permissions.
+the-cyborg-was-locked-by-a-different = The cyborg was locked by a different console.
+you-can-lock-down-only-one-cyborg = You can lock down only one cyborg at a time.
+access-denied = Access Denied.
+error-is-not-responding-to-external-comm = ERROR: { $a1 } is not responding to external commands.
+self-destructs = \the { $a1 } self-destructs!
+your-lockdown-has-been-lifted = Your lockdown has been lifted!
+you-have-been-locked-down = You have been locked down!
+the-approximate-location-of-the-console = The approximate location of the console that is keeping you locked down is { $a1 }
+notice-cyborg-lockdown-lifted = NOTICE - Cyborg lockdown lifted
+alert-cyborg-lockdown-detected = ALERT - Cyborg lockdown detected

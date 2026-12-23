@@ -1,0 +1,11 @@
+its-buffer = Its buffer { $a1 }
+contains = contains { $a1 }.
+is-empty = is empty.
+couldnt-find-apc = couldn't find apc!
+found-apc = found apc!
+puts-the-to-chest-it-looks-like = { $a1 } puts the { $a2 } to { $a3 } chest. It looks like { $a4 } trying to pulse { $a5 } heart off!
+you-can-right-click-to-scan-for = You can right-click to scan for nearby unseen spots. They will be shown for exactly 8 seconds due to battery limitations.
+no-ai-should-be-currently-looking-at = No AI should be currently looking at you. Keep on your clandestine activities.
+an-ai-is-getting-uncomfortably-close-may = An AI is getting uncomfortably close. Maybe time to drop what youre doing.
+an-ai-is-probably-looking-at-you = An AI is (probably) looking at you. You should probably hide this.
+you-toggle-the-ai-detection-feature-on = You toggle the ai detection feature on { $a1 } { $a2 }.

@@ -1,0 +1,71 @@
+using Anomaly.Protocol;
+
+namespace Anomaly.Server.Tests.Protocol;
+
+/// <summary>Protocol version 125 (docs/ai/specs/protocol.md section 129): the Language action and KeyedText.</summary>
+public class ProtocolV125Tests
+{
+    private static ActionMessage Language(bool localized) => new(7, ActionKind.Language, 0, ClickButton.None, ClickModifiers.None, null) { Localized = localized };
+
+    [Fact]
+    public void TheLanguageActionHasItsBytesAndRoundTrips()
+    {
+        Assert.True(ProtocolVersion.Current >= 125);
+        Assert.Equal(35, (int)ActionKind.Language);
+        Assert.Equal(ActionKind.Language, ActionKinds.Last);
+        Assert.Equal(new byte[] { 10, 7, 35, 1 }, Codec.Encode(Language(true))); // id 10, seq 7, kind 35, another language
+        Assert.Equal(new byte[] { 10, 7, 35, 0 }, Codec.Encode(Language(false)));
+        Assert.True(Codec.TryDecode(Codec.Encode(Language(true)), out ActionMessage back, out ProtocolError error), error.ToString());
+        Assert.Equal((ActionKind.Language, true), (back.Kind, back.Localized));
+        Assert.False(Codec.TryDecode(new byte[] { 10, 7, 35, 2 }, out ActionMessage _, out _));
+        Assert.Throws<ProtocolException>(() => Codec.Encode(new ActionMessage(7, ActionKind.Emote, 0, ClickButton.None, ClickModifiers.None, "wave") { Localized = true }));
+    }
+
+    [Fact]
+    public void AKeyedTextRoundTripsWithItsRecords()
+    {
+        var inner = new TextRecord(Anomaly.Core.DmShim.TextKey.HashOf("test/broken"), new[] { new TextArg(TextArgKind.Name, "airlock", Gender: "neuter") });
+        var record = new TextRecord(Anomaly.Core.DmShim.TextKey.HashOf("test/hits"), new[]
+        {
+            new TextArg(TextArgKind.Name, "Alice", Gender: "female"),
+            new TextArg(TextArgKind.Nested, "broken airlock", Gender: "neuter", Nested: inner),
+            new TextArg(TextArgKind.Number, "3", 3f),
+            new TextArg(TextArgKind.Raw, "what a player wrote"),
+        });
+        var message = new KeyedText("combat", "<span class='danger'>Alice hits ...</span>", new[] { new TextRun(2, record) });
+        Assert.True(Codec.TryDecode(Codec.Encode(message), out KeyedText back, out ProtocolError error), error.ToString());
+        Assert.Equal((message.Type, message.Html), (back.Type, back.Html));
+        TextRun run = Assert.Single(back.Runs);
+        Assert.Equal(2, run.Part);
+        Assert.Equal(record.Key, run.Record.Key);
+        Assert.Equal(record.Args.Select(a => (a.Kind, a.Text, a.Number, a.Gender)), run.Record.Args.Select(a => (a.Kind, a.Text, a.Number, a.Gender)));
+        Assert.Equal(inner.Key, run.Record.Args[1].Nested.Key);
+        Assert.Equal("neuter", Assert.Single(run.Record.Args[1].Nested.Args).Gender);
+    }
+
+    [Fact]
+    public void AKeysHashIsTheSameEverywhere()
+    {
+        // FNV-1a, 64 bits, over the id's UTF-16 units as two bytes each: pinned, since the server and the client must agree
+        Assert.Equal(14695981039346656037UL, Anomaly.Core.DmShim.TextKey.HashOf(""));
+        Assert.Equal(0x089BE207B544F1E4UL, Anomaly.Core.DmShim.TextKey.HashOf("a"));
+        Assert.NotEqual(Anomaly.Core.DmShim.TextKey.HashOf("game/a/kicks"), Anomaly.Core.DmShim.TextKey.HashOf("game/a/kicks-2"));
+    }
+
+    [Fact]
+    public void AKeyedTextKeepsWithinItsBounds()
+    {
+        TextRecord Deep(int depth) => new(1, new[] { depth <= 1 ? new TextArg(TextArgKind.Raw, "x") : new TextArg(TextArgKind.Nested, "x", Nested: Deep(depth - 1)) });
+        KeyedText With(TextRecord record, int part = 0) => new(null, "x", new[] { new TextRun(part, record) });
+        Codec.Encode(With(Deep(TextRecords.MaxDepth)));
+        Assert.Throws<ProtocolException>(() => Codec.Encode(With(Deep(TextRecords.MaxDepth + 1))));
+        Assert.Throws<ProtocolException>(() => Codec.Encode(With(null)));
+        Assert.Throws<ProtocolException>(() => Codec.Encode(With(new TextRecord(1, new TextArg[TextRecords.MaxArgs + 1]))));
+        Assert.Throws<ProtocolException>(() => Codec.Encode(With(Deep(1), TextRecords.MaxParts)));
+        Assert.Throws<ProtocolException>(() => Codec.Encode(With(Deep(1), -1)));
+        Assert.Throws<ProtocolException>(() => Codec.Encode(new KeyedText(null, "x", new TextRun[TextRecords.MaxRuns + 1])));
+        // a line with no records is still a valid message
+        Assert.True(Codec.TryDecode(Codec.Encode(new KeyedText("t", "x", null)), out KeyedText empty, out _));
+        Assert.Empty(empty.Runs);
+    }
+}

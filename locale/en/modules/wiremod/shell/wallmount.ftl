@@ -1,0 +1,3 @@
+locked = locked!
+you-start-unsecuring-the-circuit-box = You start unsecuring the circuit box...
+you-unsecure-the-circuit-box = You unsecure the circuit box.

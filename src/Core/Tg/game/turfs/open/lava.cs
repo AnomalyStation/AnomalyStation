@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_turfs_open_lava;
 
 namespace Anomaly.Core.Tg;
 
@@ -644,8 +645,8 @@ public partial class turf_open_lava_plasma : turf_open_lava
             Waiting.NoSleep(burn_human.del_and_replace_bodypart(plasmalimb, special: TRUE));
             Waiting.NoSleep(burn_human.update_body_parts());
             Waiting.NoSleep(burn_human.emote("scream"));
-            burn_human.visible_message(span_warning(I18n.T("[]'s [] melts down to the bone!", burn_human, burn_limb.plaintext_zone)),
-                span_userdanger(I18n.T("You scream out in pain as your [] melts down to the bone, held together only by strands of purple fungus!", burn_limb.plaintext_zone)));
+            burn_human.visible_message(span_warning(I18n.T(Tx.s_melts_down_to_the_bone, burn_human, burn_limb.plaintext_zone)),
+                span_userdanger(I18n.T(Tx.you_scream_out_in_pain_as_your, burn_limb.plaintext_zone)));
         }
 
         // If all of your limbs are plasma then congrats: you are plasma man
@@ -653,8 +654,8 @@ public partial class turf_open_lava_plasma : turf_open_lava
             return true;
         burn_human.ignite_mob();
         burn_human.set_species(typeof(datum_species_plasmaman));
-        burn_human.visible_message(span_warning(I18n.T("[] bursts into flame as the last of [] body is coated in fungus!", burn_human, burn_human.p_their())),
-            span_userdanger(I18n.T("Your senses numb as what remains of your flesh sloughs off, revealing the plasma-encrusted bone beneath!")));
+        burn_human.visible_message(span_warning(I18n.T(Tx.bursts_into_flame_as_the_last_of, burn_human, burn_human.p_their())),
+            span_userdanger(I18n.T(Tx.your_senses_numb_as_what_remains_of)));
         return true;
     }
 }

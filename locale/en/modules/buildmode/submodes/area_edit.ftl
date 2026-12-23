@@ -1,0 +1,12 @@
+left-mouse-button-on-obj-turf-mob = { $a1 } -> Left Mouse Button on obj/turf/mob{"\u000A"}{ $a2 } -> Left Mouse Button + Alt on turf/obj/mob{"\u000A"}{ $a3 } -> Right Mouse Button on obj/turf/mob{"\u000A"}{ $a4 } -> Right Mouse Button on buildmode button
+select-corner = Select corner
+paint-area = Paint area
+select-area-to-paint = Select area to paint
+create-new-area = Create new area
+enter-typepath = Enter typepath:
+typepath = Typepath
+enter-area-name = Enter area name:
+area-name = Area name
+configure-or-select-the-area-you-want = Configure or select the area you want to paint first!
+are-you-sure-you-want-to-fill = Are you sure you want to fill area?
+area-fill-confirmation = Area Fill Confirmation

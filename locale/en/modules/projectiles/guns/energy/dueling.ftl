@@ -1,0 +1,15 @@
+to-begin-the-duel-both-participants-need = To begin the duel, both participants need to be holding paired dueling pistols.
+set-your-gun-setting-and-move-steps = Set your gun setting and move { $a1 } steps away from your opponent.
+duel-finished-re-engaging-safety = Duel finished. Re-engaging safety.
+positions-invalid-please-move-to-valid-p = Positions invalid. Please move to valid positions exactly { $a1 } steps away from each other to continue.
+position-confirmed-confirm-readiness-by = Position confirmed. Confirm readiness by pulling the trigger once.
+readiness-confirmed-starting-countdown-c = Readiness confirmed. Starting countdown. Commence firing at zero mark.
+fire = Fire!
+text = { $a1 }!
+pairing-established-pairing-code = Pairing established. Pairing code: { $a1 }
+the-pairing-code-is = The pairing code is: { $a1 }
+is-currently-unpaired = { $a1 } is currently unpaired.
+you-switch-setting-to-mode = You switch { $a1 } setting to { $a2 } mode.
+is-locked-wait-for-fire-signal-before = { $a1 } is locked. Wait for FIRE signal before shooting.
+you-confirm-your-readiness = You confirm your readiness.
+safety-system-prevents-shooting-anyone-b = { $a1 } safety system prevents shooting anyone but your designated opponent.

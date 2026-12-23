@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_railings;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,9 +50,9 @@ public partial class obj_structure_railing : obj_structure
     {
         object dot = await base.examine(user, __extra);
         if (Dm.eq(anchored, TRUE))
-            Dm.append(ref dot, span_notice(I18n.T("The railing is <b>bolted</b> to the floor.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_railing_is_bolted_to_the_floor)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("The railing is <i>unbolted</i> from the floor and can be deconstructed with <b>wirecutters</b>.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_railing_is_unbolted_from_the_floor)));
         return dot;
     }
 
@@ -73,19 +74,19 @@ public partial class obj_structure_railing : obj_structure
         add_fingerprint(user);
         if (Dm.eq(atom_integrity, max_integrity))
         {
-            to_chat(user, span_warning(I18n.T("[] is already in good condition!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_in_good_condition, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(tool.tool_start_check(user, amount: 1)))
             return ITEM_INTERACT_BLOCKING;
 
-        to_chat(user, span_notice(I18n.T("You begin repairing []...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_repairing, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 40, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
 
         atom_integrity = max_integrity;
-        to_chat(user, span_notice(I18n.T("You repair [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_repair, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -94,11 +95,11 @@ public partial class obj_structure_railing : obj_structure
     {
         if (Dm.truthy(Dm.bitand(resistance_flags, INDESTRUCTIBLE)))
         {
-            to_chat(user, span_warning(I18n.T("You try to cut apart the railing, but it's too hard!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_try_to_cut_apart_the_railing)));
             I.play_tool_sound(this, 100);
             return ITEM_INTERACT_BLOCKING;
         }
-        to_chat(user, span_warning(I18n.T("You cut apart the railing.")));
+        to_chat(user, span_warning(I18n.T(Tx.you_cut_apart_the_railing)));
         I.play_tool_sound(this, 100);
         await deconstruct();
         return ITEM_INTERACT_SUCCESS;
@@ -119,11 +120,11 @@ public partial class obj_structure_railing : obj_structure
     public override async DmTask<object> wrench_act(mob_living user = null, obj_item I = null)
     {
         object dot = await base.wrench_act(user, I);
-        to_chat(user, span_notice(I18n.T("You begin to [] the floor...", Dm.truthy(anchored) ? "unfasten the railing from" : "fasten the railing to")));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_to_the_floor, Dm.truthy(anchored) ? "unfasten the railing from" : "fasten the railing to")));
         if (Dm.truthy(await I.use_tool(this, user, volume: 75, extra_checks: Dm.@new<datum_callback>(this, nameof(check_anchored), anchored))))
         {
             await set_anchored(Dm.truthy(anchored) ? FALSE : TRUE);
-            to_chat(user, span_notice(I18n.T("You [] the floor.", Dm.truthy(anchored) ? "fasten the railing to" : "unfasten the railing from")));
+            to_chat(user, span_notice(I18n.T(Tx.you_the_floor, Dm.truthy(anchored) ? "fasten the railing to" : "unfasten the railing from")));
         }
         _ = dot;
         return TRUE;

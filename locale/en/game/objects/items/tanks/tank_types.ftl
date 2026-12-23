@@ -1,0 +1,3 @@
+alt-click-the-tank-to-toggle-the = Alt-click the tank to toggle the valve.
+a-warning-is-etched-into = A warning is etched into { $a1 }...
+there-is-no-process-in-the-body = There is no process in the body that uses N2O, so patients will exhale the N2O... exposing you to it. Make sure to work in a well-ventilated space to avoid sleepy mishaps.

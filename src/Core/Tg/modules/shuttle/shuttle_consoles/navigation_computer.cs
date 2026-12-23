@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_shuttle_shuttle_consoles_navigation_computer;
 
 namespace Anomaly.Core.Tg;
 
@@ -119,12 +120,12 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker : obj
     {
         if (Dm.truthy(jammed))
         {
-            to_chat(user, span_warning(I18n.T("The Syndicate is jamming the console!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_syndicate_is_jamming_the_console)));
             return null;
         }
         if (shuttle_port == null && SSshuttle.getShuttle(shuttleId) == null)
         {
-            to_chat(user, span_warning(I18n.T("Warning: Shuttle connection severed!")));
+            to_chat(user, span_warning(I18n.T(Tx.warning_shuttle_connection_severed)));
             return null;
         }
         return await base.attack_hand(user, modifiers, __extra);
@@ -279,7 +280,7 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker : obj
         object landing_clear = checkLandingSpot();
         if (Dm.truthy(designate_time) && !Dm.eq(landing_clear, SHUTTLE_DOCKER_BLOCKED))
         {
-            to_chat(current_user, span_warning(I18n.T("Targeting transit location, please wait []...", DisplayTimeText(designate_time))));
+            to_chat(current_user, span_warning(I18n.T(Tx.targeting_transit_location_please_wait, DisplayTimeText(designate_time))));
             designating_target_loc = the_eye.loc as turf;
             object wait_completed = await do_after(current_user, designate_time, designating_target_loc, timed_action_flags: IGNORE_HELD_ITEM,
                 extra_checks: Dm.@new<datum_callback>(this, nameof(canDesignateTarget)));
@@ -288,7 +289,7 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker : obj
                 return null;
             if (!Dm.truthy(wait_completed))
             {
-                to_chat(current_user, span_warning(I18n.T("Operation aborted.")));
+                to_chat(current_user, span_warning(I18n.T(Tx.operation_aborted)));
                 return null;
             }
             landing_clear = checkLandingSpot();
@@ -299,10 +300,10 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker : obj
             switch (Dm.num(landing_clear))
             {
                 case SHUTTLE_DOCKER_BLOCKED:
-                    to_chat(current_user, span_warning(I18n.T("Invalid transit location.")));
+                    to_chat(current_user, span_warning(I18n.T(Tx.invalid_transit_location)));
                     break;
                 case SHUTTLE_DOCKER_BLOCKED_BY_HIDDEN_PORT:
-                    to_chat(current_user, span_warning(I18n.T("Unknown object detected in landing zone. Please designate another location.")));
+                    to_chat(current_user, span_warning(I18n.T(Tx.unknown_object_detected_in_landing_zone)));
                     break;
             }
             return null;
@@ -352,7 +353,7 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker : obj
         if (current_user.client != null)
         {
             Dm.append(current_user.client.images, the_eye.placed_images);
-            to_chat(current_user, span_notice(I18n.T("Transit location designated.")));
+            to_chat(current_user, span_notice(I18n.T(Tx.transit_location_designated)));
         }
         return TRUE;
     }
@@ -627,7 +628,7 @@ public partial class datum_action_innate_camera_jump_shuttle_docker : datum_acti
             return null;
         playsound(console, "sound/machines/terminal/terminal_prompt_confirm.ogg", 25, FALSE);
         remote_eye.setLoc(T);
-        to_chat(owner, span_notice(I18n.T("Jumped to [].", selected)));
+        to_chat(owner, span_notice(I18n.T(Tx.jumped_to, selected)));
         owner.overlay_fullscreen("flash", typeof(atom_movable_screen_fullscreen_flash_static));
         owner.clear_fullscreen("flash", 3);
         return null;

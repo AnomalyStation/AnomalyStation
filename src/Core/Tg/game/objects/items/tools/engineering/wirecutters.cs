@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_tools_engineering_wirecutters;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,7 +42,7 @@ public partial class obj_item_wirecutters : obj_item
     // tg: code/game/objects/items/tools/engineering/wirecutters.dm:62
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is cutting at [] arteries with []! It looks like [] trying to commit suicide!", user, user.p_their(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_cutting_at_arteries_with_it_looks, user, user.p_their(), this, user.p_theyre())));
         playsound(loc, usesound, 50, TRUE, -1);
         return BRUTELOSS;
     }

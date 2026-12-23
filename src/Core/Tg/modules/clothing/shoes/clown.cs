@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_shoes_clown;
 
 namespace Anomaly.Core.Tg;
 
@@ -58,17 +59,17 @@ public partial class obj_item_clothing_shoes_clown_shoes : obj_item_clothing_sho
             return CLICK_ACTION_BLOCKING;
         if (user.get_active_held_item() != this)
         {
-            to_chat(user, span_warning(I18n.T("You must hold the [] in your hand to do this!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_must_hold_the_in_your_hand, this)));
             return CLICK_ACTION_BLOCKING;
         }
         if (!Dm.truthy(enabled_waddle))
         {
-            to_chat(user, span_notice(I18n.T("You switch off the waddle dampeners!")));
+            to_chat(user, span_notice(I18n.T(Tx.you_switch_off_the_waddle_dampeners)));
             enabled_waddle = TRUE;
         }
         else
         {
-            to_chat(user, span_notice(I18n.T("You switch on the waddle dampeners!")));
+            to_chat(user, span_notice(I18n.T(Tx.you_switch_on_the_waddle_dampeners)));
             enabled_waddle = FALSE;
         }
         return CLICK_ACTION_SUCCESS;

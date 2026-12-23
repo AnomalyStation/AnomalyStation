@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_core_component_printer;
 
 namespace Anomaly.Core.Tg;
 
@@ -112,9 +113,9 @@ public partial class obj_machinery_component_printer : obj_machinery
             object amount_inserted = await materials.insert_item(tool, user_data: ID_DATA(user));
 
             if (Dm.truthy(amount_inserted))
-                to_chat(user, span_notice(I18n.T("[] worth [] sheets of material was consumed by []", tool, Dm.num(amount_inserted) / SHEET_MATERIAL_AMOUNT, this)));
+                to_chat(user, span_notice(I18n.T(Tx.worth_sheets_of_material_was_consumed_by, tool, Dm.num(amount_inserted) / SHEET_MATERIAL_AMOUNT, this)));
             else
-                to_chat(user, span_warning(I18n.T("[] was rejected by []", tool, this)));
+                to_chat(user, span_warning(I18n.T(Tx.was_rejected_by, tool, this)));
 
             return Dm.num(amount_inserted) > 0 ? ITEM_INTERACT_SUCCESS : ITEM_INTERACT_FAILURE;
         }
@@ -229,11 +230,11 @@ public partial class obj_machinery_component_printer : obj_machinery
 
                 if (!await materials.mat_container.has_materials(design.materials, efficiency_coeff))
                 {
-                    await say(I18n.T("Not enough materials."));
+                    await say(I18n.T(Tx.not_enough_materials));
                     return null;
                 }
 
-                balloon_alert_to_viewers(I18n.T("printed []", design.name));
+                balloon_alert_to_viewers(I18n.T(Tx.printed, design.name));
 
                 await materials.use_materials(design.materials, efficiency_coeff, 1, "processed", Dm.text("[]", design.name), user_data);
                 atom printed_design = await design.create_result(drop_location() as atom) as atom;
@@ -324,7 +325,7 @@ public partial class obj_machinery_component_printer : obj_machinery
 
         circuit.linked_component_printer = WEAKREF(this) as datum_weakref;
         await circuit.update_static_data_for_all_viewers();
-        balloon_alert(user, I18n.T("successfully linked to the integrated circuit"));
+        balloon_alert(user, I18n.T(Tx.successfully_linked_to_the_integrated_ci));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -441,7 +442,7 @@ public partial class obj_machinery_debug_component_printer : obj_machinery
                 if (!Dm.truthy(design))
                     return null;
 
-                balloon_alert_to_viewers(I18n.T("printed []", design["name"]));
+                balloon_alert_to_viewers(I18n.T(Tx.printed, design["name"]));
                 atom printed_design = await Dm.new_async((Type)build_path, drop_location()) as atom;
                 printed_design.pixel_x = printed_design.base_pixel_x + rand(-5, 5);
                 printed_design.pixel_y = printed_design.base_pixel_y + rand(-5, 5);
@@ -559,14 +560,14 @@ public partial class obj_machinery_module_duplicator : obj_machinery
 
                 if (!await materials.mat_container.has_materials(design["materials"] as DmList, efficiency_coeff))
                 {
-                    await say(I18n.T("Not enough materials."));
+                    await say(I18n.T(Tx.not_enough_materials));
                     return TRUE;
                 }
 
                 // tg passes the design's materials as the log's name (component_printer.dm:430)
                 await materials.use_materials(design["materials"] as DmList, efficiency_coeff, 1, Dm.str(design["name"]), Dm.text("[]", design["materials"]), user_data: user_data);
                 print_module(design);
-                balloon_alert_to_viewers(I18n.T("printed []", design["name"]));
+                balloon_alert_to_viewers(I18n.T(Tx.printed, design["name"]));
                 break;
             }
             case "remove_mat":
@@ -622,7 +623,7 @@ public partial class obj_machinery_module_duplicator : obj_machinery
             obj_item_circuit_component_module module = tool as obj_item_circuit_component_module;
             if (HAS_TRAIT(module, TRAIT_CIRCUIT_UNDUPABLE))
             {
-                balloon_alert(user, I18n.T("integrated circuit cannot be saved!"));
+                balloon_alert(user, I18n.T(Tx.integrated_circuit_cannot_be_saved));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -631,7 +632,7 @@ public partial class obj_machinery_module_duplicator : obj_machinery
             module.save_data_to_list(dupe_data);
 
             data["name"] = module.display_name;
-            data["desc"] = I18n.T("A module that has been loaded in by [].", user);
+            data["desc"] = I18n.T(Tx.a_module_that_has_been_loaded_in, user);
             data["materials"] = Dm.list(Dm.kv(await SSmaterials.get_material(typeof(datum_material_glass)), module.circuit_size * cost_per_component));
         }
         else if (istype(tool, typeof(obj_item_integrated_circuit)))
@@ -639,14 +640,14 @@ public partial class obj_machinery_module_duplicator : obj_machinery
             obj_item_integrated_circuit integrated_circuit = tool as obj_item_integrated_circuit;
             if (HAS_TRAIT(integrated_circuit, TRAIT_CIRCUIT_UNDUPABLE))
             {
-                balloon_alert(user, I18n.T("integrated circuit cannot be saved!"));
+                balloon_alert(user, I18n.T(Tx.integrated_circuit_cannot_be_saved));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             data["dupe_data"] = integrated_circuit.convert_to_json();
 
             data["name"] = integrated_circuit.display_name;
-            data["desc"] = I18n.T("An integrated circuit that has been loaded in by [].", user);
+            data["desc"] = I18n.T(Tx.an_integrated_circuit_that_has_been_load, user);
 
             datum_design_integrated_circuit circuit_design = SSresearch.techweb_designs[typeof(datum_design_integrated_circuit)] as datum_design_integrated_circuit;
             DmList materials = Dm.list(Dm.kv(await SSmaterials.get_material(typeof(datum_material_glass)), integrated_circuit.current_size * cost_per_component));
@@ -662,7 +663,7 @@ public partial class obj_machinery_module_duplicator : obj_machinery
 
         if (!Dm.truthy(data["name"]))
         {
-            balloon_alert(user, I18n.T("it needs a name!"));
+            balloon_alert(user, I18n.T(Tx.it_needs_a_name));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -670,7 +671,7 @@ public partial class obj_machinery_module_duplicator : obj_machinery
         {
             if (Dm.eq(component_data["name"], data["name"]))
             {
-                balloon_alert(user, I18n.T("name already exists!"));
+                balloon_alert(user, I18n.T(Tx.name_already_exists));
                 return ITEM_INTERACT_BLOCKING;
             }
         }
@@ -685,7 +686,7 @@ public partial class obj_machinery_module_duplicator : obj_machinery
     {
         Dm.append(scanned_designs, Dm.list(data));
 
-        balloon_alert(user, I18n.T("module has been saved."));
+        balloon_alert(user, I18n.T(Tx.module_has_been_saved));
         playsound(this, "sound/machines/ping.ogg", 50);
 
         await update_static_data_for_all_viewers();

@@ -1,0 +1,13 @@
+primes-then-eats-it-it-looks-like = { $a1 } primes { $a2 }, then eats it! It looks like { $a3 } trying to commit suicide!
+what-the-is-stuck-to-your-hand = What the... { $a1 } is stuck to your hand!
+huh-how-does-this-thing-work = Huh? How does this thing work?
+you-pull-the-pin-on-attached-to = You pull the pin on { $a1 }. Attached to it is a pink ribbon that says, "{ $a2 }"
+the-timer-is-set-to = The timer is set to { $a1 }.
+is-set-for-instant-detonation = \The { $a1 } is set for instant detonation.
+it-looks-like-already-been-used = It looks like { $a1 } already been used.
+you-try-prying-off-your-hand = You try prying { $a1 } off your hand...
+you-manage-to-remove-from-your-hand = You manage to remove { $a1 } from your hand.
+you-prime = You prime { $a1 }! { $a2 }!
+you-modify-the-time-delay-its-set = You modify the time delay. It's set to be instantaneous.
+you-modify-the-time-delay-its-set-2 = You modify the time delay. It's set for { $a1 }.
+hits-s-setting-it-off-what-a = { $a1 } hits { $a2 }'s { $a3 }, setting it off! What a shot!

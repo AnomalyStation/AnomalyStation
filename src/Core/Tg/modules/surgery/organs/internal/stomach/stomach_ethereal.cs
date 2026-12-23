@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_internal_stomach_stomach_ethereal;
 
 namespace Anomaly.Core.Tg;
 
@@ -97,7 +98,7 @@ public partial class obj_item_organ_stomach_ethereal : obj_item_organ_stomach
         if (Dm.truthy(Dm.bitand(flags, SHOCK_ILLUSION)))
             return;
         Waiting.NoSleep(adjust_charge(Dm.num(shock_damage) * siemens_coeff * 2));
-        to_chat(owner, span_notice(I18n.T("You absorb some of the shock into your body!")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_absorb_some_of_the_shock_into)));
     }
 
     // tg: code/modules/surgery/organs/internal/stomach/stomach_ethereal.dm:51
@@ -126,9 +127,9 @@ public partial class obj_item_organ_stomach_ethereal : obj_item_organ_stomach
         // It's as if the multitool is mistaking the ethereal/biological battery for a cable.
         string power_info;
         if (cell.charge > 0)
-            power_info = span_danger(I18n.T("Total power: []\nLoad: []\nExcess power: []", display_power(cell.charge), (owner != null && !Dm.eq(owner.stat, DEAD)) ? display_power(ETHEREAL_DISCHARGE_RATE) : 0, display_power(max(0, cell.charge - ETHEREAL_CHARGE_FULL))));
+            power_info = span_danger(I18n.T(Tx.total_power_load_excess_power, display_power(cell.charge), (owner != null && !Dm.eq(owner.stat, DEAD)) ? display_power(ETHEREAL_DISCHARGE_RATE) : 0, display_power(max(0, cell.charge - ETHEREAL_CHARGE_FULL))));
         else
-            power_info = span_danger(I18n.T("The [] is not powered.", owner != null ? owner.name : name));
+            power_info = span_danger(I18n.T(Tx.the_is_not_powered, owner != null ? owner.name : name));
 
         to_chat(user, power_info);
         return ITEM_INTERACT_SUCCESS;
@@ -197,8 +198,8 @@ public partial class obj_item_organ_stomach_ethereal : obj_item_organ_stomach
     // tg: code/modules/surgery/organs/internal/stomach/stomach_ethereal.dm:124
     public virtual async DmTask discharge_process(mob_living_carbon carbon = null)
     {
-        to_chat(carbon, span_warning(I18n.T("You begin to lose control over your charge!")));
-        carbon.visible_message(span_danger(I18n.T("[] begins to spark violently!", carbon)));
+        to_chat(carbon, span_warning(I18n.T(Tx.you_begin_to_lose_control_over_your)));
+        carbon.visible_message(span_danger(I18n.T(Tx.begins_to_spark_violently, carbon)));
 
         mutable_appearance overcharge = (mutable_appearance)mutable_appearance(Dm.resource("icons/effects/effects.dmi"), "electricity", EFFECTS_LAYER); //shameless copycode from lightning spell
         carbon.add_overlay(overcharge);
@@ -220,12 +221,12 @@ public partial class obj_item_organ_stomach_ethereal : obj_item_organ_stomach
             // Only a small amount of the energy gets discharged as the zap. The rest dissipates as heat. Keeps the damage and energy from the zap the same regardless of what STANDARD_CELL_CHARGE is.
             float discharged_energy = -Dm.num(await adjust_charge(ETHEREAL_CHARGE_FULL - Dm.num(cell.charge__proc()))) * min(7500 / STANDARD_CELL_CHARGE, 1);
             await tesla_zap(source: carbon, zap_range: 2, power: discharged_energy, cutoff: 1 * KILO * JOULES, zap_flags: Dm.bitor(ZAP_OBJ_DAMAGE, Dm.bitor(ZAP_LOW_POWER_GEN, ZAP_ALLOW_DUPLICATES)));
-            carbon.visible_message(span_danger(I18n.T("[] violently discharges energy!", carbon)), span_warning(I18n.T("You violently discharge energy!")));
+            carbon.visible_message(span_danger(I18n.T(Tx.violently_discharges_energy, carbon)), span_warning(I18n.T(Tx.you_violently_discharge_energy)));
 
             if (prob(10)) //chance of developing heart disease to dissuade overcharging oneself
             {
                 await carbon.apply_status_effect(typeof(datum_status_effect_heart_attack));
-                to_chat(carbon, span_userdanger(I18n.T("You're pretty sure you just felt your heart stop for a second there..")));
+                to_chat(carbon, span_userdanger(I18n.T(Tx.youre_pretty_sure_you_just_felt_your)));
                 carbon.playsound_local(carbon, Dm.resource("sound/effects/singlebeat.ogg"), 100, 0);
             }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts._onclick_hud_screen_objects_alert;
 
 namespace Anomaly.Core.Tg;
 
@@ -652,7 +653,7 @@ public partial class atom_movable_screen_alert_succumb : atom_movable_screen_ale
         object title = pick(death_titles);
 
         //Succumbing with a message
-        object last_whisper = await tgui_input_text(usr, I18n.T("Do you have any last words?"), title, max_length: CHAT_MESSAGE_MAX_LENGTH, encode: FALSE); // saycode already handles sanitization
+        object last_whisper = await tgui_input_text(usr, I18n.T(Tx.do_you_have_any_last_words), title, max_length: CHAT_MESSAGE_MAX_LENGTH, encode: FALSE); // saycode already handles sanitization
         if (last_whisper == null)
             return dot;
         if (Dm.truthy(length(last_whisper)))
@@ -798,8 +799,8 @@ public partial class atom_movable_screen_alert_give : atom_movable_screen_alert
         mob_living offerer = offer.owner;
         obj_item receiving = offer.offered_item;
         object receiving_name = get_receiving_name(taker, offerer, receiving);
-        name = I18n.T("[] is offering []", offerer, receiving_name);
-        desc = I18n.T("[] is offering []. []", offerer, receiving_name, additional_desc_text);
+        name = I18n.T(Tx.is_offering, offerer, receiving_name);
+        desc = I18n.T(Tx.is_offering_2, offerer, receiving_name, additional_desc_text);
         icon_state = "template";
         cut_overlays();
         add_overlay(receiving);
@@ -848,7 +849,7 @@ public partial class atom_movable_screen_alert_give : atom_movable_screen_alert
 
         return Dm.list(
             span_boldnotice(name),
-            span_info(I18n.T("[] is offering you the following item (click the alert to take it!):", offer.owner)),
+            span_info(I18n.T(Tx.is_offering_you_the_following_item_click, offer.owner)),
             Dm.text("<hr>[]", jointext(await offer.offered_item.examine(user), "\n")));
     }
 
@@ -871,7 +872,7 @@ public partial class atom_movable_screen_alert_give_highfive : atom_movable_scre
     // tg: code/_onclick/hud/screen_objects/alert.dm:507
     public override object get_receiving_name(mob_living taker = null, mob_living offerer = null, obj_item receiving = null)
     {
-        return I18n.T("a high-five");
+        return I18n.T(Tx.a_high_five);
     }
 
     // tg: code/_onclick/hud/screen_objects/alert.dm:510
@@ -912,8 +913,8 @@ public partial class atom_movable_screen_alert_give_highfive : atom_movable_scre
         }
 
         too_slowing_this_guy = TRUE;
-        offerer.visible_message(span_notice(I18n.T("[] rushes in to high-five [], but-", rube, offerer)), span_nicegreen(I18n.T("[] falls for your trick just as planned, lunging for a high-five that no longer exists! Classic!", rube)), ignored_mobs: rube);
-        to_chat(rube, span_nicegreen(I18n.T("You go in for []'s high-five, but-", offerer)));
+        offerer.visible_message(span_notice(I18n.T(Tx.rushes_in_to_high_five_but, rube, offerer)), span_nicegreen(I18n.T(Tx.falls_for_your_trick_just_as_planned, rube)), ignored_mobs: rube);
+        to_chat(rube, span_nicegreen(I18n.T(Tx.you_go_in_for_s_high_five, offerer)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(too_slow_p2), offerer, rube), 0.5f * SECONDS, file: "code/_onclick/hud/screen_objects/alert.dm", line: 540);
     }
 
@@ -925,8 +926,8 @@ public partial class atom_movable_screen_alert_give_highfive : atom_movable_scre
         mob_living offerer = offer?.owner;
         if (!QDELETED(rube) && !QDELETED(offerer))
         {
-            offerer.visible_message(span_danger(I18n.T("[] pulls away from []'s slap at the last second, dodging the high-five entirely!", offerer, rube)), span_nicegreen(I18n.T("[] fails to make contact with your hand, making an utter fool of []self!", rube, rube.p_them())), span_hear(I18n.T("You hear a disappointing sound of flesh not hitting flesh!")), ignored_mobs: rube);
-            to_chat(rube, span_userdanger(uppertext(I18n.T("NO! [] PULLS [] HAND AWAY FROM YOURS! YOU'RE TOO SLOW!", offerer, offerer.p_their()))));
+            offerer.visible_message(span_danger(I18n.T(Tx.pulls_away_from_s_slap_at_the, offerer, rube)), span_nicegreen(I18n.T(Tx.fails_to_make_contact_with_your_hand, rube, rube.p_them())), span_hear(I18n.T(Tx.you_hear_a_disappointing_sound_of_flesh)), ignored_mobs: rube);
+            to_chat(rube, span_userdanger(uppertext(I18n.T(Tx.no_pulls_hand_away_from_yours_youre, offerer, offerer.p_their()))));
             playsound(offerer, Dm.resource("sound/items/weapons/thudswoosh.ogg"), 100, TRUE, 1);
             await rube.Knockdown(1 * SECONDS);
             await offerer.add_mood_event("high_five", typeof(datum_mood_event_down_low));
@@ -944,7 +945,7 @@ public partial class atom_movable_screen_alert_give_highfive : atom_movable_scre
     public virtual void check_fake_out(mob source = null, mob user = null, DmList examine_list = null)
     {
         if (QDELETED(offer.offered_item))
-            Dm.append(ref examine_list, span_warning(I18n.T("[]'s arm appears tensed up, as if [] plan[] on pulling it back suddenly...", source, source.p_they(), source.p_s())));
+            Dm.append(ref examine_list, span_warning(I18n.T(Tx.s_arm_appears_tensed_up_as_if, source, source.p_they(), source.p_s())));
     }
 }
 
@@ -954,8 +955,8 @@ public partial class atom_movable_screen_alert_give_hand : atom_movable_screen_a
     // tg: code/_onclick/hud/screen_objects/alert.dm:567
     public override object get_receiving_name(mob_living taker = null, mob_living offerer = null, obj_item receiving = null)
     {
-        additional_desc_text = I18n.T("Click this alert to take it and let [] pull you around!", offerer.p_them());
-        return I18n.T("[] []", offerer.p_their(), receiving.name);
+        additional_desc_text = I18n.T(Tx.click_this_alert_to_take_it_and, offerer.p_them());
+        return I18n.T(Tx.text, offerer.p_their(), receiving.name);
     }
 }
 
@@ -966,7 +967,7 @@ public partial class atom_movable_screen_alert_give_hand_helping : atom_movable_
     public override object get_receiving_name(mob_living taker = null, mob_living offerer = null, obj_item receiving = null)
     {
         object dot = base.get_receiving_name(taker, offerer, receiving);
-        additional_desc_text = I18n.T("Click this alert to let them help you up!");
+        additional_desc_text = I18n.T(Tx.click_this_alert_to_let_them_help);
         return dot;
     }
 }
@@ -1023,13 +1024,13 @@ public partial class atom_movable_screen_alert_poll_alert : atom_movable_screen_
                 left_click_text = "Leave";
             else
                 left_click_text = "Enter";
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] Poll", left_click_text);
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.poll, left_click_text);
             if (Dm.truthy(poll.ignoring_category))
             {
                 bool selected_never = false;
                 if (Dm.@in(owner.ckey, GLOB.poll_ignore[poll.ignoring_category]))
                     selected_never = true;
-                context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("[]Never For This Round", selected_never ? "Cancel " : "");
+                context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.never_for_this_round, selected_never ? "Cancel " : "");
             }
             if (poll.jump_to_me != null && isobserver(owner))
                 context[SCREENTIP_CONTEXT_CTRL_LMB] = "Jump To";
@@ -1231,7 +1232,7 @@ public partial class atom_movable_screen_alert_emptycell : atom_movable_screen_a
         object dot = base.update_desc(updates);
         desc = Dm.initial(this, (atom_movable_screen_alert_emptycell p) => p.desc);
         if (Dm.truthy(length(GLOB.roundstart_station_borgcharger_areas)))
-            desc += I18n.T(" Recharging stations are available in [].", english_list(GLOB.roundstart_station_borgcharger_areas));
+            desc += I18n.T(Tx.recharging_stations_are_available_in, english_list(GLOB.roundstart_station_borgcharger_areas));
         return dot;
     }
 }
@@ -1253,7 +1254,7 @@ public partial class atom_movable_screen_alert_lowcell : atom_movable_screen_ale
         object dot = base.update_desc(updates);
         desc = Dm.initial(this, (atom_movable_screen_alert_lowcell p) => p.desc);
         if (Dm.truthy(length(GLOB.roundstart_station_borgcharger_areas)))
-            desc += I18n.T(" Recharging stations are available in [].", english_list(GLOB.roundstart_station_borgcharger_areas));
+            desc += I18n.T(Tx.recharging_stations_are_available_in, english_list(GLOB.roundstart_station_borgcharger_areas));
         return dot;
     }
 }
@@ -1269,7 +1270,7 @@ public partial class atom_movable_screen_alert_lowcell_mech : atom_movable_scree
         object dot = base.update_desc(updates);
         desc = Dm.initial(this, (atom_movable_screen_alert_lowcell_mech p) => p.desc);
         if (Dm.truthy(length(GLOB.roundstart_station_mechcharger_areas)))
-            desc += I18n.T(" Power ports are available in [].", english_list(GLOB.roundstart_station_mechcharger_areas));
+            desc += I18n.T(Tx.power_ports_are_available_in, english_list(GLOB.roundstart_station_mechcharger_areas));
         return dot;
     }
 }
@@ -1283,7 +1284,7 @@ public partial class atom_movable_screen_alert_emptycell_mech : atom_movable_scr
         object dot = base.update_desc(updates);
         desc = Dm.initial(this, (atom_movable_screen_alert_emptycell_mech p) => p.desc);
         if (Dm.truthy(length(GLOB.roundstart_station_mechcharger_areas)))
-            desc += I18n.T(" Power ports are available in [].", english_list(GLOB.roundstart_station_mechcharger_areas));
+            desc += I18n.T(Tx.power_ports_are_available_in, english_list(GLOB.roundstart_station_mechcharger_areas));
         return dot;
     }
 }

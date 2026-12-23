@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_abductor_machinery_camera;
 
 namespace Anomaly.Core.Tg;
 
@@ -78,7 +79,7 @@ public partial class datum_action_innate_teleport_in : datum_action_innate
             return null;
         if (world.time < Dm.num(use_delay))
         {
-            to_chat(owner, span_warning(I18n.T("You must wait [] to use the [] again!", DisplayTimeText(Dm.num(use_delay) - world.time), target)));
+            to_chat(owner, span_warning(I18n.T(Tx.you_must_wait_to_use_the_again, DisplayTimeText(Dm.num(use_delay) - world.time), target)));
             return null;
         }
         var C = owner as mob_living_carbon_human;
@@ -88,13 +89,13 @@ public partial class datum_action_innate_teleport_in : datum_action_innate
         var target_area = get_area(remote_eye) as area;
         if (Dm.truthy(Dm.bitand(target_area.area_flags, NOTELEPORT)) && target_area is not area_centcom_abductor_ship)
         {
-            to_chat(owner, span_warning(I18n.T("This area is too heavily shielded to safely transport to.")));
+            to_chat(owner, span_warning(I18n.T(Tx.this_area_is_too_heavily_shielded_to)));
             return null;
         }
 
         if (Dm.truthy(target_area.motion_monitored))
         {
-            to_chat(owner, span_warning(I18n.T("This area is too heavily shielded to safely transport to.")));
+            to_chat(owner, span_warning(I18n.T(Tx.this_area_is_too_heavily_shielded_to)));
             return null;
         }
 
@@ -131,7 +132,7 @@ public partial class datum_action_innate_teleport_self : datum_action_innate
             return null;
         if (world.time < Dm.num(use_delay))
         {
-            to_chat(owner, span_warning(I18n.T("You can only teleport to one place at a time!")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_can_only_teleport_to_one_place)));
             return null;
         }
         var C = owner as mob_living_carbon_human;
@@ -141,13 +142,13 @@ public partial class datum_action_innate_teleport_self : datum_action_innate
         var target_area = get_area(remote_eye) as area;
         if (Dm.truthy(Dm.bitand(target_area.area_flags, NOTELEPORT)) && target_area is not area_centcom_abductor_ship)
         {
-            to_chat(owner, span_warning(I18n.T("This area is too heavily shielded to safely transport to.")));
+            to_chat(owner, span_warning(I18n.T(Tx.this_area_is_too_heavily_shielded_to)));
             return null;
         }
 
         if (Dm.truthy(target_area.motion_monitored))
         {
-            to_chat(owner, span_warning(I18n.T("This area is too heavily shielded to safely transport to.")));
+            to_chat(owner, span_warning(I18n.T(Tx.this_area_is_too_heavily_shielded_to)));
             return null;
         }
 

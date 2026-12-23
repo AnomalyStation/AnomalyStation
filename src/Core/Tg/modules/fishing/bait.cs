@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_fishing_bait;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class obj_item_bait_can : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_info(I18n.T("It[].", uses_left != 0 ? I18n.T(" has got [] [] left", uses_left, Dm.initial(bait_type, (atom p) => p.name)) : I18n.T("'s empty"))));
+        Dm.append(ref dot, span_info(I18n.T(Tx.it, uses_left != 0 ? I18n.T(Tx.has_got_left, uses_left, Dm.initial(bait_type, (atom p) => p.name)) : I18n.T(Tx.s_empty))));
         return dot;
     }
 
@@ -53,13 +54,13 @@ public partial class obj_item_bait_can : obj_item
     {
         if (uses_left == 0)
         {
-            user.balloon_alert(user, I18n.T("empty"));
+            user.balloon_alert(user, I18n.T(Tx.empty));
             return null;
         }
         // COOLDOWN_FINISHED(src, bait_removal_cooldown) (__DEFINES/cooldowns.dm:113), inline (rules 11.1)
         if (!(bait_removal_cooldown < world.time))
         {
-            user.balloon_alert(user, I18n.T("wait a bit"));
+            user.balloon_alert(user, I18n.T(Tx.wait_a_bit));
             return null;
         }
         bait_removal_cooldown = world.time + Dm.num(cooldown_time); // COOLDOWN_START(src, bait_removal_cooldown, cooldown_time), inline
@@ -107,9 +108,9 @@ public partial class obj_item_fishing_lure : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_info(I18n.T("It has to be spun with a frequency of [] to [] seconds while fishing.", Dm.num(spin_frequency[1]) * 0.1f, Dm.num(spin_frequency[2]) * 0.1f)));
+        Dm.append(ref dot, span_info(I18n.T(Tx.it_has_to_be_spun_with_a, Dm.num(spin_frequency[1]) * 0.1f, Dm.num(spin_frequency[2]) * 0.1f)));
         if (HAS_MIND_TRAIT(user, TRAIT_EXAMINE_FISHING_SPOT))
-            Dm.append(ref dot, span_tinynotice(I18n.T("Thanks to your experience, you can examine it again to get a list of fish you can catch with it.")));
+            Dm.append(ref dot, span_tinynotice(I18n.T(Tx.thanks_to_your_experience_you_can_examin)));
         return dot;
     }
 
@@ -130,7 +131,7 @@ public partial class obj_item_fishing_lure : obj_item
         if (!Dm.truthy(length(known_fishes)))
             return dot;
 
-        Dm.append(ref dot, span_info(I18n.T("You can catch the following fish with this lure: [].", english_list(known_fishes))));
+        Dm.append(ref dot, span_info(I18n.T(Tx.you_can_catch_the_following_fish_with, english_list(known_fishes))));
         return dot;
     }
 

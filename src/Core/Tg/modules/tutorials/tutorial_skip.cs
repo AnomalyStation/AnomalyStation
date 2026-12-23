@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_tutorials_tutorial_skip;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class atom_movable_screen_tutorial_skip : atom_movable_screen
         transform = Dm.matrix(transform).Scale(9, 1);
         skip_text = Dm.@new<atom_movable_screen_tutorial_skip_text>(null, hud_owner);
         Dm.append(vis_contents, skip_text);
-        maptext = MAPTEXT_VCR_OSD_MONO(Dm.text("<span style='font-size: 10px; text-align: left'>[]</span>", I18n.T("Remind me later")));
+        maptext = MAPTEXT_VCR_OSD_MONO(Dm.text("<span style='font-size: 10px; text-align: left'>[]</span>", I18n.T(Tx.remind_me_later)));
         animate(this, Dm.named("alpha", 245), Dm.named("time", 0.8f * SECONDS), Dm.named("easing", SINE_EASING));
         return dot;
     }
@@ -44,7 +45,7 @@ public partial class atom_movable_screen_tutorial_skip_text : atom_movable_scree
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        object newtext = MAPTEXT_VCR_OSD_MONO(Dm.text("<span style='font-size: 10px; text-align: left'>[]</span>", I18n.T("Remind me later")));
+        object newtext = MAPTEXT_VCR_OSD_MONO(Dm.text("<span style='font-size: 10px; text-align: left'>[]</span>", I18n.T(Tx.remind_me_later)));
         animate(this, Dm.named("alpha", 255), Dm.named("time", 0.5f * SECONDS), Dm.named("maptext", newtext));
         return dot;
     }

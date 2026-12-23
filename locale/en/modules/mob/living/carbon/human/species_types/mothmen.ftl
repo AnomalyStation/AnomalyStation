@@ -1,0 +1,13 @@
+moths-have-large-and-fluffy-wings-which = Moths have large and fluffy wings, which help them navigate the station if gravity is offline by pushing the air around them. Due to that, it isn't of much use out in space. Their eyes are very sensitive.
+hailing-from-a-planet-that-was-lost = Hailing from a planet that was lost long ago, the moths travel the galaxy as a nomadic people aboard a colossal fleet of ships, seeking a new homeland.
+their-homeworld-lost-to-the-ages-the = Their homeworld lost to the ages, the moths live aboard the Grand Nomad Fleet. Made up of what could be found, bartered, repaired, or stolen the armada is a colossal patchwork built on a history of politely flagging travelers down and taking their things. Occasionally a moth will decide to leave the fleet, usually to strike out for fortunes to send back home.
+nomadic-life-produces-a-tight-knit-cultu = Nomadic life produces a tight-knit culture, with moths valuing their friends, family, and vessels highly. Moths are gregarious by nature and do best in communal spaces. This has served them well on the galactic stage, maintaining a friendly and personable reputation even in the face of hostile encounters. It seems that the galaxy has come to accept these former pirates.
+surprisingly-living-together-in-a-giant = Surprisingly, living together in a giant fleet hasn't flattened variance in dialect and culture. These differences are welcomed and encouraged within the fleet for the variety that they bring.
+precious-wings = Precious Wings
+moths-can-fly-in-pressurized-zero-g = Moths can fly in pressurized, zero-g environments and safely land short falls using their wings.
+meal-plan = Meal Plan
+moths-can-eat-clothes-for-temporary-nour = Moths can eat clothes for temporary nourishment.
+ablazed-wings = Ablazed Wings
+moth-wings-are-fragile-and-can-be = Moth wings are fragile, and can be easily burnt off.
+bright-lights = Bright Lights
+moths-need-an-extra-layer-of-flash = Moths need an extra layer of flash protection to protect themselves, such as against security officers or when welding. Welding masks will work.

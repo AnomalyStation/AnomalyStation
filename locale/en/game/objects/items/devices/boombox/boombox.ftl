@@ -1,0 +1,14 @@
+the-boombox-can-be-worn-in-hand = The boombox can be worn in hand or on your shoulder. Alt-Right-click to toggle.
+it-has-inside = It has { $a1 } inside.
+it-has-no-tapedeck-inside = It has no tapedeck inside.
+wearing = wearing { $a1 }
+on-shoulder = on shoulder
+in-hand = in hand
+eject-first = eject first!
+tape-inserted = tape inserted
+wont-fit = won't fit!
+control-boombox = Control boombox
+pick-up-drag = Pick up (Drag)
+change-worn-style = Change worn style
+no-tape = no tape!
+nothing-playing = nothing playing!

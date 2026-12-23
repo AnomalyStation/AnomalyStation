@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_goldgrub_goldgrub_abilities;
 
 namespace Anomaly.Core.Tg;
 
@@ -76,13 +77,13 @@ public partial class datum_action_cooldown_mob_cooldown_burrow : datum_action_co
 
         if (get_turf(owner) != current_loc)
         {
-            to_chat(owner, span_warning(I18n.T("Action cancelled, as you moved while reappearing.")));
+            to_chat(owner, span_warning(I18n.T(Tx.action_cancelled_as_you_moved_while_reap)));
             return null;
         }
 
         if (!is_jaunting(owner))
         {
-            owner.visible_message(span_danger(I18n.T("[] buries into the ground, vanishing from sight!", owner)));
+            owner.visible_message(span_danger(I18n.T(Tx.buries_into_the_ground_vanishing_from_si, owner)));
             playsound(get_turf(owner), Dm.resource("sound/effects/break_stone.ogg"), 50, TRUE, -1);
             holder = Dm.@new<obj_effect_dummy_phased_mob_grub_burrow>(current_loc, owner);
             return TRUE;
@@ -91,7 +92,7 @@ public partial class datum_action_cooldown_mob_cooldown_burrow : datum_action_co
         holder = owner.loc as obj_effect_dummy_phased_mob_grub_burrow;
         await holder.eject_jaunter();
         holder = null;
-        owner.visible_message(span_danger(I18n.T("[] emerges from the ground!", owner)));
+        owner.visible_message(span_danger(I18n.T(Tx.emerges_from_the_ground, owner)));
 
         if (ismineralturf(current_loc))
         {
@@ -125,7 +126,7 @@ public partial class obj_effect_dummy_phased_mob_grub_burrow : obj_effect_dummy_
 
         if (!ismineralturf(dot) && !isasteroidturf(dot))
         {
-            to_chat(user, span_warning(I18n.T("You cannot dig through this floor!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_cannot_dig_through_this_floor)));
             return null;
         }
         return dot;

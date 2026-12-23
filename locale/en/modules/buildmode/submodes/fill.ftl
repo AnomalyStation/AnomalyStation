@@ -1,0 +1,12 @@
+left-mouse-button-on-turf-obj-mob = { $a1 } -> Left Mouse Button on turf/obj/mob{"\u000A"}{ $a2 } -> Left Mouse Button + Alt on turf/obj/mob{"\u000A"}{ $a3 } -> Right Mouse Button on buildmode button
+select-corner = Select corner
+delete-region = Delete region
+select-object-type = Select object type
+enter-typepath = Enter typepath:
+typepath = Typepath
+no-path-has-been-selected = No path has been selected.
+area-paths-are-not-supported-for-this = Area paths are not supported for this mode, use the area edit mode instead.
+that-path-is-not-allowed = That path is not allowed.
+select-an-object-type-first = Select an object type first.
+your-selected-area-is-tiles-continue = Your selected area is { $a1 } tiles! Continue?
+large-fill-confirmation = Large Fill Confirmation

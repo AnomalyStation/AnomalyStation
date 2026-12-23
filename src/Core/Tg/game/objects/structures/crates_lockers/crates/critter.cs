@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_crates_lockers_crates_critter;
 
 namespace Anomaly.Core.Tg;
 
@@ -131,7 +132,7 @@ public partial class obj_structure_closet_crate_critter_stasis : obj_structure_c
             return;
         stasis_sealed = FALSE;
         do_sparks(3, FALSE, this);
-        to_chat(user, span_warning(I18n.T("[] one-use stasis mechanism has been triggered! It will not work again.", this)));
+        to_chat(user, span_warning(I18n.T(Tx.one_use_stasis_mechanism_has_been_trigge, this)));
         paint_jobs = null;
     }
 }

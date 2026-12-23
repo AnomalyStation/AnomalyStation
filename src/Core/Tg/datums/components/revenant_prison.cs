@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_revenant_prison;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,7 +54,7 @@ public partial class datum_component_revenant_prison : datum_component
     [SignalHandler]
     public virtual void on_parent_break(obj source = null, object damage_flags = null)
     {
-        source.visible_message(span_revenwarning(I18n.T("The revenant cackles as it escapes from []!", source)));
+        source.visible_message(span_revenwarning(I18n.T(Tx.the_revenant_cackles_as_it_escapes_from, source)));
         playsound(source.loc, Dm.resource("sound/effects/chemistry/ahaha.ogg"), 100, TRUE);
         // tg calls release_revenant(source, cause = ...): the named cause wins over the positional source
         Waiting.Detach(release_revenant(cause: Dm.text("[] breaking", parent)));
@@ -69,7 +70,7 @@ public partial class datum_component_revenant_prison : datum_component
                 continue;
             REMOVE_TRAIT(new_home, TRAIT_COZY_REVENANT_HOME, INNATE_TRAIT);
             Waiting.NoSleep(new_home.TakeComponent(this));
-            new_home.visible_message(span_revenwarning(I18n.T("A dismal moan echoes as particles of [] fall onto []!", parent, new_home)));
+            new_home.visible_message(span_revenwarning(I18n.T(Tx.a_dismal_moan_echoes_as_particles_of, parent, new_home)));
             log_game(Dm.text("A revenant was trapped inside []", new_home));
             message_admins(Dm.text("A revenant was trapped inside [] []", new_home, ADMIN_JMP(new_home)));
             return;
@@ -120,7 +121,7 @@ public partial class datum_component_revenant_prison : datum_component
     public virtual void on_parent_examine(datum source = null, mob user = null, DmList examine_list = null)
     {
         if (istype(parent, typeof(obj_structure_mirror)))
-            examine_list.Add(span_revenwarning(I18n.T("The reflection is shifting and distorted.")));
+            examine_list.Add(span_revenwarning(I18n.T(Tx.the_reflection_is_shifting_and_distorted)));
     }
 
     // tg: code/datums/components/revenant_prison.dm:79

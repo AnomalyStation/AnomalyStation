@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_eyestab;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,12 +70,12 @@ public partial class datum_element_eyestab : datum_element
         await user.do_attack_animation(target);
         if (target == user)
             user.visible_message(
-                span_danger(I18n.T("[] stabs []self in the eye with []!", user, user.p_them(), item)),
-                span_userdanger(I18n.T("You stab yourself in the eye with []!", item)));
+                span_danger(I18n.T(Tx.stabs_self_in_the_eye_with, user, user.p_them(), item)),
+                span_userdanger(I18n.T(Tx.you_stab_yourself_in_the_eye_with, item)));
         else
             target.visible_message(
-                span_danger(I18n.T("[] stabs [] in the eye with []!", user, target, item)),
-                span_userdanger(I18n.T("[] stabs you in the eye with []!", user, item)));
+                span_danger(I18n.T(Tx.stabs_in_the_eye_with, user, target, item)),
+                span_userdanger(I18n.T(Tx.stabs_you_in_the_eye_with, user, item)));
 
         if (target_limb != null)
             await target.apply_damage(damage, BRUTE, target_limb, attacking_item: item);
@@ -97,7 +98,7 @@ public partial class datum_element_eyestab : datum_element
         // At over 10 damage we apply a lot of eye blur
         await target.adjust_eye_blur_up_to(30 * SECONDS, EYESTAB_MAX_BLUR);
         if (!Dm.eq(target.stat, DEAD) && started_bleeding)
-            to_chat(target, span_danger(I18n.T("Your eyes start to bleed profusely!")));
+            to_chat(target, span_danger(I18n.T(Tx.your_eyes_start_to_bleed_profusely)));
 
         // At over 10 damage, we cause at least enough eye damage to force nearsightedness
         if (!Dm.truthy(target.is_nearsighted_from(EYE_DAMAGE)) && Dm.num(eyes.damage) <= Dm.num(eyes.low_threshold))
@@ -108,7 +109,7 @@ public partial class datum_element_eyestab : datum_element
         {
             DmList dropped = await target.drop_all_held_items() as DmList;
             if (Dm.truthy(length(dropped)))
-                to_chat(target, span_danger(I18n.T("You drop what you're holding and clutch at your eyes!")));
+                to_chat(target, span_danger(I18n.T(Tx.you_drop_what_youre_holding_and_clutch)));
             await target.adjust_eye_blur_up_to(20 * SECONDS, EYESTAB_MAX_BLUR);
             await target.Unconscious(2 * SECONDS);
             await target.Paralyze(4 * SECONDS);
@@ -125,7 +126,7 @@ public partial class datum_element_eyestab : datum_element
             if (Dm.truthy(length(valid_sides)))
             {
                 object picked_side = pick(valid_sides);
-                to_chat(target, span_userdanger(I18n.T("You feel searing pain shoot though your [] eye!", Dm.eq(picked_side, RIGHT_EYE_SCAR) ? "right" : "left")));
+                to_chat(target, span_userdanger(I18n.T(Tx.you_feel_searing_pain_shoot_though_your, Dm.eq(picked_side, RIGHT_EYE_SCAR) ? "right" : "left")));
                 // oof ouch my eyes
                 datum_wound_pierce_bleed_severe_eye eye_puncture = Dm.@new<datum_wound_pierce_bleed_severe_eye>();
                 await eye_puncture.apply_wound(eyes.bodypart_owner, wound_source: "eye stab", __extra: new object[] { picked_side });

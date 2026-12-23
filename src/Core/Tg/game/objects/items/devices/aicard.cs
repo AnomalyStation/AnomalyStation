@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_aicard;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,7 +40,7 @@ public partial class obj_item_aicard : obj_item
     // tg: code/game/objects/items/devices/aicard.dm:47
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is trying to upload []self into []! That's not going to work out well!", user, user.p_them(), this)));
+        user.visible_message(span_suicide(I18n.T(Tx.is_trying_to_upload_self_into_thats, user, user.p_them(), this)));
         await DmTask.CompletedTask;
         return BRUTELOSS;
     }
@@ -238,12 +239,12 @@ public partial class obj_item_aicard : obj_item
                 break;
             case "wireless":
                 AI.set_control_disabled(Dm.truthy(AI.control_disabled) ? FALSE : TRUE);
-                to_chat(AI, span_warning(I18n.T("[]'s wireless port has been []!", this, Dm.truthy(AI.control_disabled) ? "disabled" : "enabled")));
+                to_chat(AI, span_warning(I18n.T(Tx.s_wireless_port_has_been, this, Dm.truthy(AI.control_disabled) ? "disabled" : "enabled")));
                 dot = TRUE;
                 break;
             case "radio":
                 AI.radio_enabled = Dm.truthy(AI.radio_enabled) ? FALSE : TRUE;
-                to_chat(AI, span_warning(I18n.T("Your Subspace Transceiver has been []!", Dm.truthy(AI.radio_enabled) ? "enabled" : "disabled")));
+                to_chat(AI, span_warning(I18n.T(Tx.your_subspace_transceiver_has_been, Dm.truthy(AI.radio_enabled) ? "enabled" : "disabled")));
                 dot = TRUE;
                 break;
         }
@@ -256,7 +257,7 @@ public partial class obj_item_aicard : obj_item
     {
         if (AI != null && AI.loc == this)
         {
-            to_chat(AI, span_userdanger(I18n.T("YOUR SYSTEM FILES ARE BEING WIPED!")));
+            to_chat(AI, span_userdanger(I18n.T(Tx.your_system_files_are_being_wiped)));
             while (AI != null && !Dm.eq(AI.stat, DEAD) && Dm.truthy(flush))
             {
                 await AI.adjust_oxy_loss(5);

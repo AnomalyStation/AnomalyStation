@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_soft_landing;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,9 +51,9 @@ public partial class datum_element_soft_landing : datum_element
         foreach (mob_living falling_victim in Dm.each<mob_living>(falling_movables))
         {
             if (soft_object == falling_victim)
-                to_chat(falling_victim, span_notice(I18n.T("Your fall is cushioned by your body to provide a soft landing!")));
+                to_chat(falling_victim, span_notice(I18n.T(Tx.your_fall_is_cushioned_by_your_body)));
             else
-                to_chat(falling_victim, span_notice(I18n.T("[] provides a soft landing for you!", soft_object)));
+                to_chat(falling_victim, span_notice(I18n.T(Tx.provides_a_soft_landing_for_you, soft_object)));
         }
         return Dm.bitor(FALL_INTERCEPTED, FALL_NO_MESSAGE);
     }

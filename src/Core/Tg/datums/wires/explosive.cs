@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_wires_explosive;
 
 namespace Anomaly.Core.Tg;
 
@@ -189,8 +190,8 @@ public partial class datum_wires_explosive_pizza : datum_wires_explosive
     {
         obj_item_pizzabox pizza_bomb = (obj_item_pizzabox)holder;
         DmList status = Dm.list();
-        status.Add(I18n.T("The red light is [].", Dm.truthy(pizza_bomb.bomb_active) ? I18n.T("on") : I18n.T("off")));
-        status.Add(I18n.T("The green light is [].", Dm.truthy(pizza_bomb.bomb_defused) ? I18n.T("on") : I18n.T("off")));
+        status.Add(I18n.T(Tx.the_red_light_is, Dm.truthy(pizza_bomb.bomb_active) ? I18n.T(Tx.on) : I18n.T(Tx.off)));
+        status.Add(I18n.T(Tx.the_green_light_is, Dm.truthy(pizza_bomb.bomb_defused) ? I18n.T(Tx.on) : I18n.T(Tx.off)));
         return status;
     }
 

@@ -1,0 +1,21 @@
+beaker = { $a1 } beaker
+fuel = { $a1 } fuel
+the-distilation-flask-reads-u = The distilation flask reads <b>{ $a1 }/{ $a2 }u</b>.
+the-distilation-beaker-reads-u = The distilation beaker reads <b>{ $a1 }/{ $a2 }u</b>.
+remove-beaker-with = Remove beaker with { $a1 }.
+its-missing-a-distilation-container-inse = Its missing a distilation container, insert with { $a1 }
+the-burner-fuel-container-reads-u = The burner fuel container reads <b>{ $a1 }/{ $a2 }u</b>.
+remove-fuel-with = Remove fuel with { $a1 }.
+its-missing-a-beaker-containing-fuel-for = Its missing a beaker containing fuel for the burner, insert with { $a1 }
+off-burner-with = Off burner with { $a1 }.
+you-can-start-a-flame-with-a = You can start a flame with a combustible device.
+the-in-built-condenser-can-facilitate-fa = The in-built condenser can facilitate faster cooling but consumes fuel.
+you-could-install-a-for-faster-cooling = You could install a { $a1 } for faster cooling.
+you-can-to-see-reagent-boiling-points = You can { $a1 } to see reagent boiling points & fuel properties.
+the-whole-aparatus-can-be-apart = The whole aparatus can be { $a1 } apart.
+for-burner-fuel-plasma-oil-welding-fuel = For burner fuel Plasma > Oil > Welding Fuel = Oxygen > Ethanol > Monkey Energy
+upon-cross-examining-the-flasks-reagents = Upon cross examining the flasks reagents contents with its chart you see the boiling points of each reagent present.
+k = { $a1 } { $a2 }K
+is-stuck-in-your-hand = { $a1 } is stuck in your hand.
+you-take-out-the-output-flask = you take out the output flask.
+you-take-out-the-burner-fuel-container = you take out the burner fuel container

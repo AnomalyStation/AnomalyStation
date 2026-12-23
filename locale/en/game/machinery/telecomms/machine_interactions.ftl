@@ -1,0 +1,9 @@
+error-machine-id-too-long = Error: Machine ID too long!
+error-network-name-too-long = Error: Network name too long!
+error-interference-preventing-filtering = Error: Interference preventing filtering frequency: "{ $a1 } kHz"
+please-enter-new-frequency-name = Please enter new frequency name
+modifying-frequency-information = Modifying Frequency Information
+choose-color-for-frequency = Choose color for frequency
+please-enter-frequency = Please enter frequency
+adding-frequency-information = Adding Frequency Information
+please-enter-frequency-name = Please enter frequency name

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha_mecha_diagnostic;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class obj_item_mecha_diagnostic : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (mech_data != null)
-            Dm.append(ref dot, I18n.T("This holodata sheet consists of data from a <b>[]</b>.", Dm.initial(mech_data, "name")));
+            Dm.append(ref dot, I18n.T(Tx.this_holodata_sheet_consists_of_data_fro, Dm.initial(mech_data, "name")));
         return dot;
     }
 }

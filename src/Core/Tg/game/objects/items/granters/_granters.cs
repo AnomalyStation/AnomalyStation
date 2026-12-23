@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_granters__granters;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,12 +24,12 @@ public partial class obj_item_book_granter : obj_item_book
         mob_living user = user_mob as mob_living;
         if (Dm.truthy(reading))
         {
-            to_chat(user_mob, span_warning(I18n.T("You're already reading this!")));
+            to_chat(user_mob, span_warning(I18n.T(Tx.youre_already_reading_this)));
             return FALSE;
         }
         if (Dm.truthy(user_mob.is_blind()))
         {
-            to_chat(user_mob, span_warning(I18n.T("You are blind and can't read anything!")));
+            to_chat(user_mob, span_warning(I18n.T(Tx.you_are_blind_and_cant_read_anything)));
             return FALSE;
         }
         if (user == null || !Dm.truthy(user.can_read(this)))
@@ -68,7 +69,7 @@ public partial class obj_item_book_granter : obj_item_book
     // tg: code/game/objects/items/granters/_granters.dm:58
     public virtual async DmTask<object> on_reading_start(mob_living user = null)
     {
-        to_chat(user, span_notice(I18n.T("You start reading []...", name)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_reading, name)));
         return TRUE;
     }
 
@@ -76,14 +77,14 @@ public partial class obj_item_book_granter : obj_item_book
     // tg: code/game/objects/items/granters/_granters.dm:63
     public virtual async DmTask on_reading_stopped(mob_living user = null)
     {
-        to_chat(user, span_notice(I18n.T("You stop reading...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_stop_reading)));
     }
 
     /// Called when the reading is completely finished. This is where the actual granting should happen.
     // tg: code/game/objects/items/granters/_granters.dm:67
     public virtual async DmTask on_reading_finished(mob_living user = null)
     {
-        to_chat(user, span_notice(I18n.T("You finish reading []!", name)));
+        to_chat(user, span_notice(I18n.T(Tx.you_finish_reading, name)));
     }
 
     /// The actual "turning over of the page" flavor bit that happens while someone is reading the granter.
@@ -95,7 +96,7 @@ public partial class obj_item_book_granter : obj_item_book
         if (!Dm.truthy(await do_after(user, reading_time, this)))
             return FALSE;
 
-        to_chat(user, span_notice(Dm.text("[]", Dm.truthy(length(remarks)) ? pick(remarks) : I18n.T("You keep reading..."))));
+        to_chat(user, span_notice(Dm.text("[]", Dm.truthy(length(remarks)) ? pick(remarks) : I18n.T(Tx.you_keep_reading))));
         return TRUE;
     }
 
@@ -125,7 +126,7 @@ public partial class obj_item_book_granter_action : obj_item_book_granter
             throw Dm.CRASH(Dm.text("Someone attempted to learn [], which did not have an action set.", type), "code/game/objects/items/granters/_granters.dm", 96);
         if (Dm.locate_type(granted_action, user.actions) != null)
         {
-            to_chat(user, span_warning(I18n.T("You already know all about []!", action_name)));
+            to_chat(user, span_warning(I18n.T(Tx.you_already_know_all_about, action_name)));
             return FALSE;
         }
         return TRUE;
@@ -134,14 +135,14 @@ public partial class obj_item_book_granter_action : obj_item_book_granter
     // tg: code/game/objects/items/granters/_granters.dm:102
     public override async DmTask<object> on_reading_start(mob_living user = null)
     {
-        to_chat(user, span_notice(I18n.T("You start reading about []...", action_name)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_reading_about, action_name)));
         return TRUE;
     }
 
     // tg: code/game/objects/items/granters/_granters.dm:106
     public override async DmTask on_reading_finished(mob_living user = null)
     {
-        to_chat(user, span_notice(I18n.T("You feel like you've got a good handle on []!", action_name)));
+        to_chat(user, span_notice(I18n.T(Tx.you_feel_like_youve_got_a_good, action_name)));
         // Action goes on the mind as the user actually learns the thing in your brain
         datum_action new_action = await Dm.new_async(granted_action, (object)user.mind ?? user) as datum_action;
         await new_action.Grant(user);

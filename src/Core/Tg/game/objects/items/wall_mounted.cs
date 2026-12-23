@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_wall_mounted;
 
 namespace Anomaly.Core.Tg;
 
@@ -60,7 +61,7 @@ public partial class obj_item_wallframe : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("It can be [] apart.", EXAMINE_HINT(I18n.T("wrenched")))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_apart, EXAMINE_HINT(I18n.T(Tx.wrenched)))));
         return dot;
     }
 
@@ -80,9 +81,9 @@ public partial class obj_item_wallframe : obj_item
             return ITEM_INTERACT_FAILURE;
 
         playsound(loc, Dm.resource("sound/machines/click.ogg"), 75, TRUE); // tg: code/game/objects/items/wall_mounted.dm:55
-        user.visible_message(span_notice(I18n.T("[] attaches [] to the wall.", user.name, this)),
-            span_notice(I18n.T("You attach [] to the wall.", this)),
-            span_hear(I18n.T("You hear clicking.")));
+        user.visible_message(span_notice(I18n.T(Tx.attaches_to_the_wall, user.name, this)),
+            span_notice(I18n.T(Tx.you_attach_to_the_wall, this)),
+            span_hear(I18n.T(Tx.you_hear_clicking)));
 
         object floor_to_support = get_dir(user, support_structure);
         obj hanging_object = Dm.@new(result_path as Type, get_turf(user)) as obj;
@@ -118,24 +119,24 @@ public partial class obj_item_wallframe : obj_item
     {
         if (Dm.num(get_dist(support, user)) > 1)
         {
-            balloon_alert(user, I18n.T("you are too far!"));
+            balloon_alert(user, I18n.T(Tx.you_are_too_far));
             return FALSE;
         }
         object floor_to_support = get_dir(user, support);
         if (!Dm.@in(floor_to_support, GLOB.cardinals))
         {
-            balloon_alert(user, I18n.T("stand in line with wall!"));
+            balloon_alert(user, I18n.T(Tx.stand_in_line_with_wall));
             return FALSE;
         }
         turf T = get_turf(user) as turf;
         if (!isfloorturf(T))
         {
-            balloon_alert(user, I18n.T("cannot place here!"));
+            balloon_alert(user, I18n.T(Tx.cannot_place_here));
             return FALSE;
         }
         if (Dm.truthy(check_wall_item(T, floor_to_support, wall_external)))
         {
-            balloon_alert(user, I18n.T("already something here!"));
+            balloon_alert(user, I18n.T(Tx.already_something_here));
             return FALSE;
         }
 
@@ -164,7 +165,7 @@ public partial class obj_item_wallframe : obj_item
     // tg: code/game/objects/items/wall_mounted.dm:116
     public override async DmTask<object> wrench_act(mob_living user = null, obj_item tool = null)
     {
-        to_chat(user, span_notice(I18n.T("You dismantle [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_dismantle, this)));
         await deconstruct(TRUE);
         return ITEM_INTERACT_SUCCESS;
     }

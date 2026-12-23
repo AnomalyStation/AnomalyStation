@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_paperwork_filingcabinet;
 
 namespace Anomaly.Core.Tg;
 
@@ -56,7 +57,7 @@ public partial class obj_structure_filingcabinet : obj_structure
         {
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 return ITEM_INTERACT_BLOCKING;
-            to_chat(user, span_notice(I18n.T("You put [] in [].", tool, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_put_in, tool, this)));
             icon_state = Dm.text("[]-open", Dm.initial(this, nameof(icon_state)));
             await sleep(0.5f * SECONDS);
             icon_state = (string)Dm.initial(this, nameof(icon_state));
@@ -64,7 +65,7 @@ public partial class obj_structure_filingcabinet : obj_structure
         }
         if (!Dm.truthy(user.combat_mode) || Dm.truthy(Dm.bitand(tool.item_flags, NOBLUDGEON)))
         {
-            to_chat(user, span_warning(I18n.T("You can't put [] in []!", tool, this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_put_in, tool, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         return NONE;
@@ -73,10 +74,10 @@ public partial class obj_structure_filingcabinet : obj_structure
     // tg: code/modules/paperwork/filingcabinet.dm:61
     public override async DmTask<object> wrench_act_secondary(mob_living user = null, obj_item tool = null)
     {
-        to_chat(user, span_notice(I18n.T("You begin to [] [].", Dm.truthy(anchored) ? I18n.T("unwrench") : I18n.T("wrench"), this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_to, Dm.truthy(anchored) ? I18n.T(Tx.unwrench) : I18n.T(Tx.wrench), this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 20, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
-        to_chat(user, span_notice(I18n.T("You successfully [] [].", Dm.truthy(anchored) ? I18n.T("unwrench") : I18n.T("wrench"), this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_successfully, Dm.truthy(anchored) ? I18n.T(Tx.unwrench) : I18n.T(Tx.wrench), this)));
         await set_anchored(Dm.truthy(anchored) ? FALSE : TRUE);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -165,11 +166,11 @@ public partial class obj_structure_filingcabinet : obj_structure
                 await I.forceMove(loc);
                 if (prob(25))
                     await step_rand(I);
-                to_chat(user, span_notice(I18n.T("You pull \\a [] out of [] at random.", I, this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_pull_out_of_at_random, I, this)));
                 return dot;
             }
         }
-        to_chat(user, span_notice(I18n.T("You find nothing in [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_find_nothing_in, this)));
         return dot;
     }
 
@@ -239,7 +240,7 @@ public partial class obj_structure_filingcabinet_medical : obj_structure_filingc
                 record.blood_type, record.dna_string, record.physical_status, record.mental_status, record.minor_disabilities, record.minor_disabilities_desc, record.major_disabilities, record.major_disabilities_desc, jointext(note_texts, "<BR>\n\t"));
             med_record_text += "</TT>";
             med_record_paper.add_raw_text(med_record_text);
-            med_record_paper.name = I18n.T("paper - '[]'", record.name);
+            med_record_paper.name = I18n.T(Tx.paper, record.name);
             med_record_paper.update_appearance();
             virgin = FALSE; //tabbing here is correct- it's possible for people to try and use it
                             //before the records have been generated, so we do this inside the loop.

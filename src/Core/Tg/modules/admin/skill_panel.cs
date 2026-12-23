@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_admin_skill_panel;
 
 namespace Anomaly.Core.Tg;
 
@@ -86,7 +87,7 @@ public partial class datum_skill_panel : datum
         {
             Type skill = text2path(Dm.str(@params["skill"]));
             // DEVIATION(DV537): input("...") as num|null is tgui's number prompt, between -10000 and 10000 (any number in BYOND's)
-            object number = await tgui_input_number(usr, I18n.T("Please insert the amount of experience you'd like to add/subtract:"), I18n.T("Adjust Exp"), max_value: 10000, min_value: -10000, round_value: FALSE);
+            object number = await tgui_input_number(usr, I18n.T(Tx.please_insert_the_amount_of_experience_y), I18n.T(Tx.adjust_exp), max_value: 10000, min_value: -10000, round_value: FALSE);
             if (Dm.truthy(number))
                 targetmind.adjust_experience(skill, number);
         }
@@ -94,7 +95,7 @@ public partial class datum_skill_panel : datum
         {
             Type skill = text2path(Dm.str(@params["skill"]));
             // DEVIATION(DV537): as above, between 0 and 10000
-            object number = await tgui_input_number(usr, I18n.T("Please insert the number you want to set the player's exp to:"), I18n.T("Set Exp"), max_value: 10000, min_value: 0, round_value: FALSE);
+            object number = await tgui_input_number(usr, I18n.T(Tx.please_insert_the_number_you_want_to), I18n.T(Tx.set_exp), max_value: 10000, min_value: 0, round_value: FALSE);
             if (Dm.truthy(number))
                 targetmind.set_experience(skill, number);
         }
@@ -103,7 +104,7 @@ public partial class datum_skill_panel : datum
             Type skill = text2path(Dm.str(@params["skill"]));
             float max_skill = length(SKILL_EXP_LIST());
             // DEVIATION(DV537): as above, a whole number between 1 and max_skill
-            object number = await tgui_input_number(usr, I18n.T("Please insert a whole number between 1 (NONE) and [] (LEGENDARY) corresponding to the level you'd like to set the player to.", max_skill), I18n.T("Set Level"), max_value: max_skill, min_value: 1);
+            object number = await tgui_input_number(usr, I18n.T(Tx.please_insert_a_whole_number_between_1, max_skill), I18n.T(Tx.set_level), max_value: max_skill, min_value: 1);
             if (Dm.gt(number, 0) && Dm.le(number, max_skill))
                 targetmind.set_level(skill, number);
         }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_species_types_cerulean;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,26 +20,26 @@ public partial class datum_species_human_cerulean : datum_species_human
     // tg: code/modules/mob/living/carbon/human/species_types/cerulean.dm:30
     public override object get_physical_attributes()
     {
-        return I18n.T("Ceruleans struggle with the pull of gravity yet are otherwise similar to humans. They are slightly more durable, and adore Martian culinary culture, though not much else...");
+        return I18n.T(Tx.ceruleans_struggle_with_the_pull_of_grav);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/cerulean.dm:34
     public override object get_species_description()
     {
-        return I18n.T("Ceruleans are descendants of humans and vastly altered \"Animalids\" who originated from a populace of fanatic body modders devoted to perfecting biomechanics. Not much of these origins remain, par for their insatiable drive to endlessly chase scientific advancement.");
+        return I18n.T(Tx.ceruleans_are_descendants_of_humans_and);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/cerulean.dm:39
     public override object get_species_lore()
     {
         return Dm.list(
-            I18n.T("Ceruleans are a scarcely common \"Animalid\" variant, sought mostly for their labor in vacuum environments. They are descendant of radically spliced humans, of which a society inhabits two tidal locked hycean worlds: planets Marina and Moryana. Largely, the Cerulean society still reside there today."),
+            I18n.T(Tx.ceruleans_are_a_scarcely_common_animalid),
 
-            I18n.T("Most of the scientific development of early Cerulean kind, directly post migration from humans, are left in obscurity or destroyed. In part due to the self-centered nature of the problems they were designed to solve, like the \"hydro-vaporizer\", a device which respirates gills in dry atmosphere. Or, their arrogant and inexorable attitude in favor for their inventions and the pursuit for improvement."),
+            I18n.T(Tx.most_of_the_scientific_development_of_ea),
 
-            I18n.T("There is one category of technology the Ceruleans have managed to stand out with: they are pioneers of gravity manipulation technology. Not many decades ago, Ceruleans of planet Marina, known as the Marinians, built grav-gen megastructures onto their sea beds to cast its planet's ocean currents upward past atmosphere,\tbuilding an aquatic bridge flowing towards Moryana into a connection between the two worlds."),
+            I18n.T(Tx.there_is_one_category_of_technology_the),
 
-            I18n.T("Outwardly, this was done to show-boat their planetary technology as well as their unity portraying to be two kindred planets, but to the Moryan it was an obvious attempt of the mightier celestial body to seize control over a new, peculiar society. Taking shape deep in the perpetually lightless region behind Moryana, known around space as Moryana's \"Abyss\" region."));
+            I18n.T(Tx.outwardly_this_was_done_to_show_boat));
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/cerulean.dm:58
@@ -50,28 +51,28 @@ public partial class datum_species_human_cerulean : datum_species_human
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "fish-fins"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Flip-Flap")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Ceruleans are hard to keep ahold of, becoming slippery and tough to grab if soaked in water."))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.flip_flap)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.ceruleans_are_hard_to_keep_ahold_of))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "shield"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Scaled Up")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Ceruleans have slightly higher damage and pressure resistance."))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.scaled_up)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.ceruleans_have_slightly_higher_damage_an))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEUTRAL_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "dragon"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Little Space Dragon")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Ceruleans and their dexterity are tied to gravity, turning lethally agile if its taken out the question."))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.little_space_dragon)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.ceruleans_and_their_dexterity_are_tied_t))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "wheelchair-move"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("No Leg to Stand On")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Ceruleans do not have legs, requiring a brutal surgery to opt for a pair."))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.no_leg_to_stand_on)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.ceruleans_do_not_have_legs_requiring_a))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "shrimp"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Fried Shrimp")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Ceruleans gain more damage from burn damage and heat sources.")))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.fried_shrimp)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.ceruleans_gain_more_damage_from_burn_dam)))));
 
         return to_add;
     }
@@ -190,7 +191,7 @@ public partial class obj_item_organ_tail_fish_cerulean : obj_item_organ_tail_fis
             await organ_owner.emote("scream"); //owowowowowow
             await organ_owner.set_jitter_if_lower(1 * SECONDS);
             shake_camera(organ_owner, 1 * SECONDS, 2);
-            to_chat(organ_owner, span_userdanger(I18n.T("You wince and scream as your [] is grotesquely torn from your []!", tail_name, limb_name)));
+            to_chat(organ_owner, span_userdanger(I18n.T(Tx.you_wince_and_scream_as_your_is, tail_name, limb_name)));
         }
         if (!Dm.truthy(splatter_check(organ_owner)))
             // if you have no blood or are missing half of it, its a clean cut
@@ -198,7 +199,7 @@ public partial class obj_item_organ_tail_fish_cerulean : obj_item_organ_tail_fis
         organ_owner.blood_volume -= organ_owner.blood_volume / 3;
         await organ_owner.add_splatter_floor(get_turf(this));
         await organ_owner.spray_blood(REVERSE_DIR(organ_owner.dir), 2);
-        organ_owner.visible_message(span_danger(I18n.T("[] detaches from []'s [], spilling out liters of []!", this, organ_owner, limb_name, LOWER_TEXT((organ_owner.get_bloodtype() as datum_blood_type)?.get_blood_name()))));
+        organ_owner.visible_message(span_danger(I18n.T(Tx.detaches_from_s_spilling_out_liters_of, this, organ_owner, limb_name, LOWER_TEXT((organ_owner.get_bloodtype() as datum_blood_type)?.get_blood_name()))));
         REMOVE_TRAIT(this, TRAIT_NODROP, ORGAN_INSIDE_BODY_TRAIT); //do this early so we can fling it
         if (QDELETED(this))
             return; // DEVIATION(DV593): a tail deleted off a living cerulean is not flung (tg's throw_at CRASHes on a qdeleted thing)

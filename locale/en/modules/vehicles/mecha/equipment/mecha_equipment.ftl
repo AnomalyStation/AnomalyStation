@@ -1,0 +1,14 @@
+is-destroyed = { $a1 } is destroyed!
+attaches-to = { $a1 } attaches { $a2 } to { $a3 }.
+you-attach-to = You attach { $a1 } to { $a2 }.
+starting-repair = starting repair
+repair-complete = repair complete
+error-equipment-control-unit-is-unrespon = Error -- Equipment control unit is unresponsive.
+error-equipment-critically-damaged = Error -- Equipment critically damaged.
+is-incompatible-with = \The { $a1 } is incompatible with { $a2 }!
+s-right-arm-is-full = \The { $a1 }'s right arm is full!{ $a2 }
+try-left-arm = {" "}Try left arm!
+s-left-arm-is-full = \The { $a1 }'s left arm is full!{ $a2 }
+try-right-arm = {" "}Try right arm!
+you-cant-stack-more-of-this-item = You can't stack more of this item ontop itself!
+this-equipment-slot-is-already-full = This equipment slot is already full!

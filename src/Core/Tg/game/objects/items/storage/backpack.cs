@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_storage_backpack;
 
 namespace Anomaly.Core.Tg;
 
@@ -68,7 +69,7 @@ public partial class obj_item_storage_backpack_santabag : obj_item_storage_backp
     // tg: code/game/objects/items/storage/backpack.dm:102
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] places [] over [] head and pulls it tight! It looks like [] []n't in the Christmas spirit...", user, this, user.p_their(), user.p_they(), user.p_are())));
+        user.visible_message(span_suicide(I18n.T(Tx.places_over_head_and_pulls_it_tight, user, this, user.p_their(), user.p_they(), user.p_are())));
         await DmTask.CompletedTask;
         return OXYLOSS;
     }
@@ -185,7 +186,7 @@ public partial class obj_item_storage_backpack_holding : obj_item_storage_backpa
     // tg: code/game/objects/items/storage/backpack.dm:80
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is jumping into []! It looks like [] trying to commit suicide.", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_jumping_into_it_looks_like_trying, user, this, user.p_theyre())));
         await user.dropItemToGround(this, TRUE);
         await user.Stun(100, ignore_canstun: TRUE);
         await sleep(2 * SECONDS);

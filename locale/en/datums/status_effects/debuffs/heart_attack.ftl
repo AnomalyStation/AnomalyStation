@@ -1,0 +1,14 @@
+relaxes-body-and-stops-clutching-at-ches = { $a1 } relaxes { $a2 } body and stops clutching at { $a3 } chest!
+the-pain-in-your-chest-has-subsided = The pain in your chest has subsided. You're cured!
+you-feel-a-sharp-pain-in-your = You feel a sharp pain in your chest!
+you-feel-very-weak-and-dizzy = You feel very weak and dizzy...
+it-feels-like-youre-shutting-down = It feels like you're shutting down...
+you-cough-everything-goes-dark-youre-goi = You cough. Everything goes dark. You're going to die soon.
+as-you-cough-your-chest-surges-in = As you cough, your chest surges in pain and darkness closes in around your sight.
+you-feel-a-terrible-pain-in-your = You feel a terrible pain in your chest, as if your heart has stopped!
+in-pain = {" "}in pain!
+clutching-chest-in-pain = , clutching { $a1 } chest in pain!
+something-about-being-shocked-makes-the = Something about being shocked makes the pain in your chest ease up!
+seems-to-be-relieved-of-their-pain = { $a1 } seems to be relieved of their pain as they're shocked by the { $a2 }!
+the-shocks-your-heart-awake-and-you = The { $a1 } shocks your heart awake, and you feel the pain in your chest ease up!
+something-about-being-electrocuted-makes = Something about being electrocuted makes the pain in your chest ease up!

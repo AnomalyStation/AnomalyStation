@@ -267,6 +267,13 @@ public partial class App : Node
         foreach (string error in Args.Errors)
             GD.PrintErr($"[anomaly] argument error: {error}");
 
+        // The interface language, before any screen is built. A scripted run shows English unless it names a language,
+        // so the same run looks the same on every machine.
+        if (Args.LocaleMisses != null)
+            Shared.Loc.Missed = new HashSet<string>();
+        string language = global::Anomaly.Client.GameScene.LoadOptions(Args).Language;
+        LocaleSetup.Apply(language.Length == 0 && Args.Automated ? "en" : language);
+
         // The build this run is (docs/versioning.md): in the log and in the window title, so a report names its build.
         GD.Print("[anomaly] Anomaly Station Development Build, client " + Anomaly.Protocol.BuildInfo.Display + ", protocol " + Anomaly.Protocol.ProtocolVersion.Current);
         DisplayServer.WindowSetTitle((StartsAsEditor ? ClientArgs.EditorName : "Anomaly Station") + " " + Anomaly.Protocol.BuildInfo.Display);
@@ -487,6 +494,7 @@ public partial class App : Node
 
     public override void _ExitTree()
     {
+        LocaleSetup.SaveMisses(Args?.LocaleMisses);
         if (_frameHooked)
             RenderingServer.FramePostDraw -= OnFramePostDraw;
 #if ANOMALY_EDITOR

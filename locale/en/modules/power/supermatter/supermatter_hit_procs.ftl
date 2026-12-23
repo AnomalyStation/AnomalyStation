@@ -1,0 +1,13 @@
+compresses-under-stress-resisting-furthe = { $a1 } compresses under stress, resisting further impacts!
+is-consumed-by-the-singularity = { $a1 } is consumed by the singularity!
+a-horrible-screeching-fills-your-ears-an = A horrible screeching fills your ears, and a wave of dread washes over you...
+that-was-a-really-dense-idea = That was a really dense idea.
+you-carefully-begin-to-scrape-with = You carefully begin to scrape \the { $a1 } with \the { $a2 }...
+you-fail-to-extract-a-sliver-from = You fail to extract a sliver from \the { $a1 }! \The { $a2 } isn't sharp enough anymore.
+you-extract-a-sliver-from-begins-to = You extract a sliver from \the { $a1 }. \The { $a2 } begins to react violently!
+a-tiny-piece-of-falls-off-rendering = A tiny piece of \the { $a1 } falls off, rendering it useless!
+you-poke-with-s-hyper-noblium-tips = You poke { $a1 } with { $a2 }'s hyper-noblium tips. Nothing happens.
+you-cant-use-on = You can't use \the { $a1 } on \a { $a2 }.
+you-can-only-apply-to-that-is = You can only apply \the { $a1 } to \a { $a2 } that is at least { $a3 }% intact.
+you-begin-to-attach-to = You begin to attach \the { $a1 } to \the { $a2 }...
+snaps-onto = \The { $a1 } snaps onto \the { $a2 }.

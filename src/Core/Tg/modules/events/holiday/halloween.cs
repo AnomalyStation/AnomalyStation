@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_holiday_halloween;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,7 +41,7 @@ public partial class datum_round_event_spooky : datum_round_event
     // tg: code/modules/events/holiday/halloween.dm:25
     public override async DmTask announce__proc(object fake = null)
     {
-        priority_announce(pick(I18n.T("RATTLE ME BONES!"), I18n.T("THE RIDE NEVER ENDS!"), I18n.T("A SKELETON POPS OUT!"), I18n.T("SPOOKY SCARY SKELETONS!"), I18n.T("CREWMEMBERS BEWARE, YOU'RE IN FOR A SCARE!")), I18n.T("THE CALL IS COMING FROM INSIDE THE HOUSE"));
+        priority_announce(pick(I18n.T(Tx.rattle_me_bones), I18n.T(Tx.the_ride_never_ends), I18n.T(Tx.a_skeleton_pops_out), I18n.T(Tx.spooky_scary_skeletons), I18n.T(Tx.crewmembers_beware_youre_in_for_a_scare)), I18n.T(Tx.the_call_is_coming_from_inside_the));
         await DmTask.CompletedTask;
     }
 }

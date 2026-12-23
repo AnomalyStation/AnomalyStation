@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cards_cards;
 
 namespace Anomaly.Core.Tg;
 
@@ -143,7 +144,7 @@ public partial class obj_item_toy_cards : obj_item_toy
 
         if (count_cards() == 0)
         {
-            to_chat(user, span_warning(I18n.T("There are no more cards to draw!")));
+            to_chat(user, span_warning(I18n.T(Tx.there_are_no_more_cards_to_draw)));
             return null;
         }
 

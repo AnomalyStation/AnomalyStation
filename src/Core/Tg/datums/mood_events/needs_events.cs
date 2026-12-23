@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_mood_events_needs_events;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,12 +21,12 @@ public partial class datum_mood_event_disgust_dirty_food : datum_mood_event_disg
         if (Dm.truthy(LAZYACCESS(owner.personalities, typeof(datum_personality_ascetic)))) // HAS_PERSONALITY (__DEFINES/mood.dm:109)
         {
             mood_change *= 0.25f;
-            description = I18n.T("That food was dirty, but edible.");
+            description = I18n.T(Tx.that_food_was_dirty_but_edible);
         }
         if (Dm.truthy(LAZYACCESS(owner.personalities, typeof(datum_personality_gourmand))))
         {
             mood_change *= 1.5f;
-            description = I18n.T("That food was filthy, was it made in a dumpster?!");
+            description = I18n.T(Tx.that_food_was_filthy_was_it_made);
         }
     }
 }
@@ -43,12 +44,12 @@ public partial class datum_mood_event_shower : datum_mood_event
         {
             if (HAS_TRAIT(owner, TRAIT_MORBID) || HAS_TRAIT(owner, TRAIT_EVIL) || Dm.truthy(Dm.bitand(owner.mob_biotypes, MOB_UNDEAD)))
             {
-                description = I18n.T("The sensation of a lovely blood shower felt good.");
+                description = I18n.T(Tx.the_sensation_of_a_lovely_blood_shower);
                 mood_change = 6; // you sicko
             }
             else
             {
-                description = I18n.T("I have recently had a horrible shower raining blood!");
+                description = I18n.T(Tx.i_have_recently_had_a_horrible_shower);
                 mood_change = -4;
                 timeout = 3 * MINUTES;
             }
@@ -57,7 +58,7 @@ public partial class datum_mood_event_shower : datum_mood_event
         {
             if (HAS_TRAIT(owner, TRAIT_WATER_HATER) && !HAS_TRAIT(owner, TRAIT_WATER_ADAPTATION))
             {
-                description = I18n.T("I hate being wet!");
+                description = I18n.T(Tx.i_hate_being_wet);
                 mood_change = -2;
                 timeout = 3 * MINUTES;
             }
@@ -66,7 +67,7 @@ public partial class datum_mood_event_shower : datum_mood_event
         }
         else // it's dirty ass water
         {
-            description = I18n.T("I have recently had a dirty shower!");
+            description = I18n.T(Tx.i_have_recently_had_a_dirty_shower);
             mood_change = -3;
             timeout = 3 * MINUTES;
         }

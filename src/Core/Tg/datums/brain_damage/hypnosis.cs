@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_brain_damage_hypnosis;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,12 +47,12 @@ public partial class datum_brain_trauma_hypnosis : datum_brain_trauma
         owner.log_message(Dm.text("was hypnotized with the phrase '[]'.", hypnotic_phrase), LOG_GAME);
         to_chat(owner, span_reallybig(span_hypnophrase(Dm.text("[]", hypnotic_phrase))));
         to_chat(owner, span_notice(Dm.text("[]", pick(Dm.list(
-            I18n.T("Something about this sounds... right, for some reason. You feel like you should follow these words."),
-            I18n.T("These words keep echoing in your mind. You find yourself completely fascinated by them."),
-            I18n.T("You feel a part of your mind repeating this over and over. You need to follow these words."),
-            I18n.T("You feel your thoughts focusing on this phrase... you can't seem to get it out of your head."),
-            I18n.T("Your head hurts, but this is all you can think of. It must be vitally important."))))));
-        to_chat(owner, span_boldwarning(I18n.T("You've been hypnotized by this sentence. You must follow these words. If it isn't a clear order, you can freely interpret how to do so, as long as you act like the words are your highest priority.")));
+            I18n.T(Tx.something_about_this_sounds_right_for_so),
+            I18n.T(Tx.these_words_keep_echoing_in_your_mind),
+            I18n.T(Tx.you_feel_a_part_of_your_mind),
+            I18n.T(Tx.you_feel_your_thoughts_focusing_on_this),
+            I18n.T(Tx.your_head_hurts_but_this_is_all))))));
+        to_chat(owner, span_boldwarning(I18n.T(Tx.youve_been_hypnotized_by_this_sentence_y)));
         atom_movable_screen_alert_hypnosis hypno_alert = owner.throw_alert(ALERT_HYPNOSIS, typeof(atom_movable_screen_alert_hypnosis)) as atom_movable_screen_alert_hypnosis;
         await owner.mind.add_antag_datum(typeof(datum_antagonist_hypnotized));
         antagonist = owner.mind.has_antag_datum(typeof(datum_antagonist_hypnotized)) as datum_antagonist_hypnotized;
@@ -64,7 +65,7 @@ public partial class datum_brain_trauma_hypnosis : datum_brain_trauma
         antagonist.objectives = Dm.list(fixation);
 
         if (hypno_alert != null) // throw_alert gives null for a mob that refuses the alert (tg would runtime here)
-            hypno_alert.desc = I18n.T("\"[]\"... your mind seems to be fixated on this concept.", hypnotic_phrase);
+            hypno_alert.desc = I18n.T(Tx.your_mind_seems_to_be_fixated_on, hypnotic_phrase);
         return await base.on_gain();
     }
 
@@ -73,7 +74,7 @@ public partial class datum_brain_trauma_hypnosis : datum_brain_trauma
     {
         message_admins(Dm.text("[] is no longer hypnotized with the phrase '[]'.", ADMIN_LOOKUPFLW(owner), hypnotic_phrase));
         owner.log_message(Dm.text("is no longer hypnotized with the phrase '[]'.", hypnotic_phrase), LOG_GAME);
-        to_chat(owner, span_userdanger(I18n.T("You suddenly snap out of your hypnosis. The phrase '[]' no longer feels important to you.", hypnotic_phrase)));
+        to_chat(owner, span_userdanger(I18n.T(Tx.you_suddenly_snap_out_of_your_hypnosis, hypnotic_phrase)));
         owner.clear_alert(ALERT_HYPNOSIS);
         await base.on_lose(silent);
         if (antagonist != null)

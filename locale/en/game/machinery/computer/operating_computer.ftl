@@ -1,0 +1,6 @@
+begins-to-load-in = { $a1 } begins to load { $a2 } in { $a3 }...
+you-begin-to-load-a-surgery-protocol = You begin to load a surgery protocol from { $a1 }...
+you-hear-the-chatter-of-a-floppy = You hear the chatter of a floppy drive.
+surgeries-loaded = surgeries loaded
+prepare-for-surgery = Prepare for surgery
+begin-surgery-by-applying-surgical-drape = Begin surgery by applying surgical drapes to the patient or by buckling the patient to the surgical table.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_projectile_magic_wizard_items;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,9 +26,9 @@ public partial class obj_projectile_magic_resurrection : obj_projectile_magic
                 return result;
             }
             if (Dm.truthy(await victim.revive(ADMIN_HEAL_ALL & ~HEAL_REFRESH_ORGANS, force_grab_ghost: TRUE)))
-                to_chat(victim, span_notice(I18n.T("You rise with a start, you're alive!!!")));
+                to_chat(victim, span_notice(I18n.T(Tx.you_rise_with_a_start_youre_alive)));
             else if (!Dm.eq(victim.stat, DEAD))
-                to_chat(victim, span_notice(I18n.T("You feel great!")));
+                to_chat(victim, span_notice(I18n.T(Tx.you_feel_great)));
         }
         if (target is obj_machinery_hydroponics tray && tray.myseed != null)
             tray.set_plant_health(tray.myseed.endurance, forced: TRUE);

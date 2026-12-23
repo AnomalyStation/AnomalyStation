@@ -11,6 +11,7 @@ using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.DwarfDefines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_internal_liver_liver_dwarf;
 
 [assembly: DmPortType(typeof(Anomaly.Core.Tg.obj_item_organ_liver_dwarf))]
 [assembly: DmPortType(typeof(Anomaly.Core.Tg.datum_mood_event_dwarf_dry_throat))]
@@ -288,7 +289,7 @@ public partial class obj_item_organ_liver_dwarf : obj_item_organ_liver
             {
                 in_coma = true;
                 bacchus_spent |= blessed;
-                to_chat(who, span_warning(I18n.T("The ale takes you down to sleep with your ancestors...")));
+                to_chat(who, span_warning(I18n.T(Tx.the_ale_takes_you_down_to_sleep)));
             }
         }
 

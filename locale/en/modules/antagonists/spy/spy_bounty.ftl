@@ -1,0 +1,14 @@
+theft = { $a1 } { $a2 }Theft
+grand = Grand{" "}
+steal = Steal { $a1 }{ $a2 }
+burglary = { $a1 } Burglary
+steal-found-in = Steal \a { $a1 } found in { $a2 }.
+you-feel-something-missing-where-your-on = You feel something missing where your { $a1 } once was.
+s = { $a1 }'s { $a2 }
+steal-from-you-can-accomplish-this-via = Steal { $a1 } from { $a2 }. You can accomplish this via brute force, or by scanning them with your uplink while they are incapacitated.
+s-id-card = { $a1 }'s ID Card
+s-pda = { $a1 }'s PDA
+s-heirloom = { $a1 }'s heirloom
+youve-been-stolen-you-are-shipped-off = You've been stolen! You are shipped off to the black market and taken apart for spare parts...
+abduction = { $a1 } Abduction
+abduct-the-stations-robot-assistant = Abduct the station's robot assistant { $a1 }.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_equipment_kinetic_crusher_kinetic_crusher_trophies;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class obj_item_crusher_trophy : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("Causes [] when attached to a kinetic crusher.", effect_desc())));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.causes_when_attached_to_a_kinetic_crushe, effect_desc())));
         return dot;
     }
 
@@ -28,7 +29,7 @@ public partial class obj_item_crusher_trophy : obj_item
     // tg: code/modules/mining/equipment/kinetic_crusher/kinetic_crusher_trophies.dm:25
     public virtual string effect_desc()
     {
-        return I18n.T("errors");
+        return I18n.T(Tx.errors);
     }
 
     /// Tries to add the trophy to our crusher
@@ -39,14 +40,14 @@ public partial class obj_item_crusher_trophy : obj_item
         {
             if (istype(trophy, denied_type) || istype(this, trophy.denied_type))
             {
-                to_chat(user, span_warning(I18n.T("You can't seem to attach [] to []. Maybe remove a few trophies?", this, crusher)));
+                to_chat(user, span_warning(I18n.T(Tx.you_cant_seem_to_attach_to_maybe, this, crusher)));
                 return FALSE;
             }
         }
         if (!Dm.truthy(await user.transferItemToLoc(this, crusher)))
             return FALSE;
         Dm.append(ref crusher.trophies, this);
-        to_chat(user, span_notice(I18n.T("You attach [] to [].", this, crusher)));
+        to_chat(user, span_notice(I18n.T(Tx.you_attach_to, this, crusher)));
         return TRUE;
     }
 

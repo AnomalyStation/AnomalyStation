@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_emags;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,7 +29,7 @@ public partial class obj_item_card_emag : obj_item_card
     {
         if (Dm.truthy(await Adjacent(user)))
         {
-            user.visible_message(span_notice(I18n.T("[] shows you: [] [].", user, icon2html(this, viewers(user)), name)), span_notice(I18n.T("You show [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.shows_you, user, icon2html(this, viewers(user)), name)), span_notice(I18n.T(Tx.you_show, this)));
         }
         add_fingerprint(user);
         return null;
@@ -50,8 +51,8 @@ public partial class obj_item_card_emag : obj_item_card
             return FALSE;
 
         user.visible_message(
-            span_notice(I18n.T("[] holds [] to [], getting the two cards stuck together!", user, emag_card, this)),
-            span_notice(I18n.T("As you hold [] to [], their magnets attract to one another, and they become stuck together!", emag_card, this)),
+            span_notice(I18n.T(Tx.holds_to_getting_the_two_cards_stuck, user, emag_card, this)),
+            span_notice(I18n.T(Tx.as_you_hold_to_their_magnets_attract, emag_card, this)),
             visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
         playsound(this, "sound/effects/bang.ogg", 33, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
         _addtimer(Dm.@new<datum_callback>(this, nameof(contemplation_period), user), 2 * SECONDS, TIMER_DELETE_ME, file: "code/game/objects/items/emags.dm", line: 45);
@@ -78,9 +79,9 @@ public partial class obj_item_card_emag : obj_item_card
         if (QDELETED(user))
             return;
         if (QDELETED(this))
-            to_chat(user, span_notice(I18n.T("Oh, well.")));
+            to_chat(user, span_notice(I18n.T(Tx.oh_well)));
         else
-            to_chat(user, span_warning(I18n.T("Well, shit. Those are never coming apart now.")));
+            to_chat(user, span_warning(I18n.T(Tx.well_shit_those_are_never_coming_apart)));
     }
 
     // tg: code/game/objects/items/emags.dm:71
@@ -138,7 +139,7 @@ public partial class obj_item_card_emag : obj_item_card
         {
             if (Dm.@in(target.type, subtypelist))
             {
-                to_chat(user, span_warning(I18n.T("The [] cannot be affected by the []! A more specialized hacking device is required.", target, this)));
+                to_chat(user, span_warning(I18n.T(Tx.the_cannot_be_affected_by_the_a, target, this)));
                 return FALSE;
             }
         }
@@ -158,7 +159,7 @@ public partial class obj_item_card_emagfake : obj_item_card
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra) //for assistants with balls of plasteel
     {
         if (Dm.truthy(await Adjacent(user)))
-            user.visible_message(span_notice(I18n.T("[] shows you: [] [].", user, icon2html(this, viewers(user)), name)), span_notice(I18n.T("You show [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.shows_you, user, icon2html(this, viewers(user)), name)), span_notice(I18n.T(Tx.you_show, this)));
         add_fingerprint(user);
         return null;
     }
@@ -171,7 +172,7 @@ public partial class obj_item_card_emagfake : obj_item_card
         else if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
             log_bomber(user, "triggered", this, "(rigged/emagged)");
-            visible_message(span_boldwarning(I18n.T("[] begins to heat up!", this)));
+            visible_message(span_boldwarning(I18n.T(Tx.begins_to_heat_up, this)));
             playsound(this, "sound/items/bikehorn.ogg", 100, TRUE, frequency: 0.25f);
             _addtimer(Dm.@new<datum_callback>(this, nameof(blow_up)), 1 * SECONDS, TIMER_DELETE_ME, file: "code/game/objects/items/emags.dm", line: 122);
             exploding = TRUE;
@@ -184,7 +185,7 @@ public partial class obj_item_card_emagfake : obj_item_card
     // tg: code/game/objects/items/emags.dm:128
     public virtual async DmTask blow_up()
     {
-        visible_message(span_boldwarning(I18n.T("[] explodes!", this)));
+        visible_message(span_boldwarning(I18n.T(Tx.explodes, this)));
         await explosion(this, light_impact_range: 1, explosion_cause: this);
         qdel(this);
     }
@@ -232,7 +233,7 @@ public partial class obj_item_card_emag_doorjack : obj_item_card_emag
     public virtual void use_charge(mob user = null)
     {
         charges--;
-        to_chat(user, span_notice(I18n.T("You use []. It now has [] charge[] remaining.", this, charges, charges == 1 ? "" : "s")));
+        to_chat(user, span_notice(I18n.T(Tx.you_use_it_now_has_charge_remaining, this, charges, charges == 1 ? "" : "s")));
         charge_timers.Add(_addtimer(Dm.@new<datum_callback>(this, nameof(recharge)), charge_time, TIMER_STOPPABLE, file: "code/game/objects/items/emags.dm", line: 196));
     }
 
@@ -248,9 +249,9 @@ public partial class obj_item_card_emag_doorjack : obj_item_card_emag
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(dot, span_notice(I18n.T("It has [] charges remaining.", charges)));
+        Dm.append(dot, span_notice(I18n.T(Tx.it_has_charges_remaining, charges)));
         if (Dm.length(charge_timers) > 0)
-            Dm.append(dot, Dm.text("[]</b>", span_notice(I18n.T("<b>A small display on the back reads:"))));
+            Dm.append(dot, Dm.text("[]</b>", span_notice(I18n.T(Tx.a_small_display_on_the_back_reads))));
         for (int i = 1; i <= Dm.length(charge_timers); i++)
         {
             float timeleft = Dm.num(GlobalProcs.timeleft(charge_timers[i]));
@@ -265,7 +266,7 @@ public partial class obj_item_card_emag_doorjack : obj_item_card_emag
     {
         if (charges <= 0)
         {
-            to_chat(user, span_warning(I18n.T("[] is recharging!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_recharging, this)));
             return FALSE;
         }
         foreach (DmList subtypelist in Dm.each<DmList>(type_whitelist))
@@ -273,7 +274,7 @@ public partial class obj_item_card_emag_doorjack : obj_item_card_emag
             if (Dm.@in(target.type, subtypelist))
                 return TRUE;
         }
-        to_chat(user, span_warning(I18n.T("[] is unable to interface with this. It only seems to fit into airlock electronics.", this)));
+        to_chat(user, span_warning(I18n.T(Tx.is_unable_to_interface_with_this_it, this)));
         return FALSE;
     }
 }
@@ -288,14 +289,14 @@ public partial class obj_item_card_emag_battlecruiser : obj_item_card_emag
     public virtual void use_charge(mob user = null)
     {
         used = TRUE;
-        to_chat(user, span_boldwarning(I18n.T("You use [], and it interfaces with the communication console. No going back...", this)));
+        to_chat(user, span_boldwarning(I18n.T(Tx.you_use_and_it_interfaces_with_the, this)));
     }
 
     // tg: code/game/objects/items/emags.dm:241
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(dot, span_notice(I18n.T("It can only be used on the communications console.")));
+        Dm.append(dot, span_notice(I18n.T(Tx.it_can_only_be_used_on_the)));
         return dot;
     }
 
@@ -304,12 +305,12 @@ public partial class obj_item_card_emag_battlecruiser : obj_item_card_emag
     {
         if (Dm.truthy(used))
         {
-            to_chat(user, span_warning(I18n.T("[] is used up.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_used_up, this)));
             return FALSE;
         }
         if (target is not obj_machinery_computer_communications)
         {
-            to_chat(user, span_warning(I18n.T("[] is unable to interface with this. It only seems to interface with the communication console.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_unable_to_interface_with_this_it_2, this)));
             return FALSE;
         }
         return TRUE;

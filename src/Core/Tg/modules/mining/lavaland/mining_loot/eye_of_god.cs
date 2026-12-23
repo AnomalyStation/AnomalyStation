@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_lavaland_mining_loot_eye_of_god;
 
 namespace Anomaly.Core.Tg;
 
@@ -58,7 +59,7 @@ public partial class obj_item_clothing_glasses_godeye : obj_item_clothing_glasse
     // tg: code/modules/mining/lavaland/mining_loot/eye_of_god.dm:37
     public virtual async DmTask pain(mob_living victim = null)
     {
-        to_chat(victim, span_userdanger(I18n.T("You experience blinding pain, as [] burrows into your skull.", this)));
+        to_chat(victim, span_userdanger(I18n.T(Tx.you_experience_blinding_pain_as_burrows, this)));
         await victim.emote("scream");
         await victim.flash_act();
     }
@@ -94,13 +95,13 @@ public partial class datum_action_cooldown_spell_pointed_scan : datum_action_coo
         mob_living cast_on_living = cast_on as mob_living;
         if (Dm.truthy(cast_on_living.can_block_magic(MAGIC_RESISTANCE_MIND, charge_cost: 0)))
         {
-            to_chat(owner, span_warning(I18n.T("As we apply our dissecting vision, we are abruptly cut short. They have some kind of enigmatic mental defense. It seems we've been foiled.")));
+            to_chat(owner, span_warning(I18n.T(Tx.as_we_apply_our_dissecting_vision_we)));
             return dot;
         }
 
         if (cast_on == owner)
         {
-            to_chat(owner, span_warning(I18n.T("The last time a god stared too closely into their own reflection, they became transfixed for all of time. Do not let us become like them.")));
+            to_chat(owner, span_warning(I18n.T(Tx.the_last_time_a_god_stared_too)));
             return dot;
         }
 
@@ -110,7 +111,7 @@ public partial class datum_action_cooldown_spell_pointed_scan : datum_action_coo
         datum_status_effect_agent_pinpointer scan_pinpointer = await living_owner.apply_status_effect(typeof(datum_status_effect_agent_pinpointer_scan)) as datum_status_effect_agent_pinpointer;
         scan_pinpointer.scan_target = living_scanned;
 
-        to_chat(living_scanned, span_warning(I18n.T("You briefly see a flash of []'s face before being knocked off-balance by an unseen force!", living_owner)));
+        to_chat(living_scanned, span_warning(I18n.T(Tx.you_briefly_see_a_flash_of_s, living_owner)));
         living_scanned.add_filter("scan", 2, Dm.list(Dm.kv("type", "outline"), Dm.kv("color", COLOR_RED), Dm.kv("size", 1)));
         _addtimer(Dm.@new<datum_callback>(living_scanned, nameof(datum.remove_filter), "scan"), 30 * SECONDS, file: "code/modules/mining/lavaland/mining_loot/eye_of_god.dm", line: 89);
 

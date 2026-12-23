@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_spy_spy_bounty;
 
 namespace Anomaly.Core.Tg;
 
@@ -358,8 +359,8 @@ public partial class datum_spy_bounty_objective_item : datum_spy_bounty
             return FALSE;
 
         desired_item = pick(valid_possible_items) as datum_objective_item;
-        name = I18n.T("[] []Theft", desired_item.name, difficulty == SPY_DIFFICULTY_HARD ? I18n.T("Grand ") : "");
-        help = I18n.T("Steal [][]", desired_item.name, Dm.truthy(desired_item.steal_hint) ? Dm.text(": []", desired_item.steal_hint) : ".");
+        name = I18n.T(Tx.theft, desired_item.name, difficulty == SPY_DIFFICULTY_HARD ? I18n.T(Tx.grand) : "");
+        help = I18n.T(Tx.steal, desired_item.name, Dm.truthy(desired_item.steal_hint) ? Dm.text(": []", desired_item.steal_hint) : ".");
         return TRUE;
     }
 
@@ -471,8 +472,8 @@ public partial class datum_spy_bounty_machine : datum_spy_bounty
         }
 
         location_type = machine_area.GetType();
-        if (!Dm.truthy(name)) name = I18n.T("[] Burglary", machine.name);
-        if (!Dm.truthy(help)) help = I18n.T("Steal \\a [] found in [].", machine, machine_area);
+        if (!Dm.truthy(name)) name = I18n.T(Tx.burglary, machine.name);
+        if (!Dm.truthy(help)) help = I18n.T(Tx.steal_found_in, machine, machine_area);
         return TRUE;
     }
 
@@ -654,7 +655,7 @@ public partial class datum_spy_bounty_targets_person_some_item : datum_spy_bount
         mob_living_carbon_human stolen_from = stealing as mob_living_carbon_human;
         obj_item real_stolen_item = find_desired_thing(stolen_from) as obj_item;
         await stolen_from.Unconscious(10 * SECONDS);
-        to_chat(stolen_from, span_warning(I18n.T("You feel something missing where your [] once was.", real_stolen_item.name)));
+        to_chat(stolen_from, span_warning(I18n.T(Tx.you_feel_something_missing_where_your_on, real_stolen_item.name)));
         await base.clean_up_stolen_item(real_stolen_item, spy);
     }
 
@@ -663,8 +664,8 @@ public partial class datum_spy_bounty_targets_person_some_item : datum_spy_bount
     {
         obj_item desired_thing = find_desired_thing(crewmember as mob_living_carbon_human) as obj_item;
         target_original_desired_ref = WEAKREF(desired_thing) as datum_weakref;
-        name = I18n.T("[]'s []", crewmember.real_name, desired_thing.name);
-        help = I18n.T("Steal [] from []. You can accomplish this via brute force, or by scanning them with your uplink while they are incapacitated.", desired_thing, crewmember.real_name);
+        name = I18n.T(Tx.s, crewmember.real_name, desired_thing.name);
+        help = I18n.T(Tx.steal_from_you_can_accomplish_this_via, desired_thing, crewmember.real_name);
         return TRUE;
     }
 
@@ -696,7 +697,7 @@ public partial class datum_spy_bounty_targets_person_some_item_id : datum_spy_bo
     public override object target_found(mob crewmember = null)
     {
         object dot = base.target_found(crewmember);
-        name = I18n.T("[]'s ID Card", crewmember.real_name);
+        name = I18n.T(Tx.s_id_card, crewmember.real_name);
         return dot;
     }
 }
@@ -721,7 +722,7 @@ public partial class datum_spy_bounty_targets_person_some_item_pda : datum_spy_b
     public override object target_found(mob crewmember = null)
     {
         object dot = base.target_found(crewmember);
-        name = I18n.T("[]'s PDA", crewmember.real_name);
+        name = I18n.T(Tx.s_pda, crewmember.real_name);
         return dot;
     }
 }
@@ -741,7 +742,7 @@ public partial class datum_spy_bounty_targets_person_some_item_heirloom : datum_
     public override object target_found(mob crewmember = null)
     {
         object dot = base.target_found(crewmember);
-        name = I18n.T("[]'s heirloom", crewmember.real_name);
+        name = I18n.T(Tx.s_heirloom, crewmember.real_name);
         return dot;
     }
 }
@@ -791,7 +792,7 @@ public partial class datum_spy_bounty_some_bot : datum_spy_bounty
         mob_living_basic_bot bot = stealing as mob_living_basic_bot;
         if (bot.client != null)
         {
-            to_chat(bot, span_deadsay(I18n.T("You've been stolen! You are shipped off to the black market and taken apart for spare parts...")));
+            to_chat(bot, span_deadsay(I18n.T(Tx.youve_been_stolen_you_are_shipped_off)));
             bot.investigate_log("was stolen by a spy (and deleted)", INVESTIGATE_DEATHS);
             bot.ghostize();
         }
@@ -825,8 +826,8 @@ public partial class datum_spy_bounty_some_bot : datum_spy_bounty
 
         mob_living picked = pick(possible_bots) as mob_living;
         target_bot_ref = WEAKREF(picked) as datum_weakref;
-        if (!Dm.truthy(name)) name = I18n.T("[] Abduction", picked.name);
-        if (!Dm.truthy(help)) help = I18n.T("Abduct the station's robot assistant [].", picked.name);
+        if (!Dm.truthy(name)) name = I18n.T(Tx.abduction, picked.name);
+        if (!Dm.truthy(help)) help = I18n.T(Tx.abduct_the_stations_robot_assistant, picked.name);
         return TRUE;
     }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_bodyparts__bodyparts;
 
 namespace Anomaly.Core.Tg;
 
@@ -548,9 +549,9 @@ public partial class obj_item_bodypart : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (brute_dam > DAMAGE_PRECISION)
-            Dm.append(ref dot, span_warning(I18n.T("This limb has [] bruising.", brute_dam > 30 ? I18n.T("severe") : I18n.T("minor"))));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.this_limb_has_bruising, brute_dam > 30 ? I18n.T(Tx.severe) : I18n.T(Tx.minor))));
         if (burn_dam > DAMAGE_PRECISION)
-            Dm.append(ref dot, span_warning(I18n.T("This limb has [] burns.", burn_dam > 30 ? I18n.T("severe") : I18n.T("minor"))));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.this_limb_has_burns, burn_dam > 30 ? I18n.T(Tx.severe) : I18n.T(Tx.minor))));
 
         foreach (datum_wound wound in Dm.each_cast<datum_wound>(wounds))
         {
@@ -589,9 +590,9 @@ public partial class obj_item_bodypart : obj_item
         if (self_aware)
         {
             if (!Dm.truthy(shown_brute) && !Dm.truthy(shown_burn))
-                status = I18n.T("no damage");
+                status = I18n.T(Tx.no_damage);
             else
-                status = I18n.T("[] brute damage and [] burn damage", shown_brute, shown_burn);
+                status = I18n.T(Tx.brute_damage_and_burn_damage, shown_brute, shown_burn);
         }
 
         else
@@ -604,7 +605,7 @@ public partial class obj_item_bodypart : obj_item
                 status += light_brute_msg;
 
             if (shown_brute > DAMAGE_PRECISION && shown_burn > DAMAGE_PRECISION)
-                status += I18n.T(" and ");
+                status += I18n.T(Tx.and);
 
             if (shown_burn > (max_damage * 0.8f))
                 status += heavy_burn_msg;
@@ -614,24 +615,24 @@ public partial class obj_item_bodypart : obj_item
                 status += light_burn_msg;
 
             if (status == "")
-                status = I18n.T("OK");
+                status = I18n.T(Tx.ok);
         }
 
         bool no_damage = false;
-        if (status == I18n.T("OK") || status == I18n.T("no damage"))
+        if (status == I18n.T(Tx.ok) || status == I18n.T(Tx.no_damage))
             no_damage = true;
 
         string is_disabled = "";
         if (Dm.truthy(bodypart_disabled))
         {
-            is_disabled = I18n.T(" is disabled");
+            is_disabled = I18n.T(Tx.is_disabled);
             if (no_damage)
-                is_disabled += I18n.T(" but otherwise");
+                is_disabled += I18n.T(Tx.but_otherwise);
             else
-                is_disabled += I18n.T(" and");
+                is_disabled += I18n.T(Tx.and_2);
         }
 
-        Dm.append(ref check_list, I18n.T("<span class='[]'>Your [][][][].</span>", no_damage ? "notice" : "warning", plaintext_zone, is_disabled, self_aware ? I18n.T(" has ") : I18n.T(" looks "), status));
+        Dm.append(ref check_list, I18n.T(Tx.your, no_damage ? "notice" : "warning", plaintext_zone, is_disabled, self_aware ? I18n.T(Tx.has) : I18n.T(Tx.looks), status));
 
         bool adept_organ_feeler = owner == examiner && HAS_TRAIT(examiner, TRAIT_SELF_AWARE);
         foreach (obj_item_organ organ in Dm.each<obj_item_organ>(this))
@@ -640,19 +641,19 @@ public partial class obj_item_bodypart : obj_item
                 continue;
             object feeling = organ.feel_for_damage(adept_organ_feeler ? TRUE : FALSE);
             if (Dm.truthy(feeling))
-                Dm.append(ref check_list, I18n.T("\t[]", feeling));
+                Dm.append(ref check_list, I18n.T(Tx.text, feeling));
         }
 
         foreach (datum_wound wound in Dm.each_cast<datum_wound>(wounds))
         {
             object wound_desc = wound.get_self_check_description(adept_organ_feeler ? TRUE : FALSE);
             if (Dm.truthy(wound_desc))
-                Dm.append(ref check_list, I18n.T("\t[]", wound_desc));
+                Dm.append(ref check_list, I18n.T(Tx.text, wound_desc));
         }
 
         object surgery_check = get_surgery_self_check();
         if (Dm.truthy(surgery_check))
-            Dm.append(ref check_list, I18n.T("\t[]", surgery_check));
+            Dm.append(ref check_list, I18n.T(Tx.text, surgery_check));
 
         foreach (obj_item embedded_thing in Dm.each_cast<obj_item>(embedded_objects))
         {
@@ -660,8 +661,8 @@ public partial class obj_item_bodypart : obj_item
             if (Dm.truthy(thing_embed.stealthy_embed))
                 continue;
             bool harmless = Dm.truthy(thing_embed.is_harmless());
-            string stuck_wordage = harmless ? I18n.T("stuck to") : I18n.T("embedded in");
-            string embed_text = I18n.T("\t<a href='byond://?src=[];embedded_object=[];embedded_limb=[]'>There is [] \\a [] [] your []!</a>", REF(examiner), REF(embedded_thing), REF(this), icon2html(embedded_thing, examiner), embedded_thing, stuck_wordage, plaintext_zone);
+            string stuck_wordage = harmless ? I18n.T(Tx.stuck_to) : I18n.T(Tx.embedded_in);
+            string embed_text = I18n.T(Tx.there_is_your, REF(examiner), REF(embedded_thing), REF(this), icon2html(embedded_thing, examiner), embedded_thing, stuck_wordage, plaintext_zone);
             if (harmless)
                 Dm.append(ref check_list, span_italics(span_notice(embed_text)));
             else
@@ -672,8 +673,8 @@ public partial class obj_item_bodypart : obj_item
         obj_item_tourniquet current_tourniquet = LAZYACCESS(applied_items, LIMB_ITEM_TOURNIQUET) as obj_item_tourniquet;
         if (current_tourniquet != null)
         {
-            string tourniquet_href = I18n.T("<a href='byond://?src=[];remove_tourniquet=[]'>[] \\a []</a>", REF(owner), REF(this), icon2html(current_tourniquet, examiner), current_tourniquet);
-            string tourniquet_text = I18n.T("\tThere is [] tightly secured around []", tourniquet_href, Dm.eq(body_zone, BODY_ZONE_HEAD) ? I18n.T("your neck!") : I18n.T("it."));
+            string tourniquet_href = I18n.T(Tx.text_2, REF(owner), REF(this), icon2html(current_tourniquet, examiner), current_tourniquet);
+            string tourniquet_text = I18n.T(Tx.there_is_tightly_secured_around, tourniquet_href, Dm.eq(body_zone, BODY_ZONE_HEAD) ? I18n.T(Tx.your_neck) : I18n.T(Tx.it));
             if (Dm.eq(body_zone, BODY_ZONE_HEAD))
                 Dm.append(ref check_list, span_boldwarning(tourniquet_text));
             else
@@ -681,8 +682,8 @@ public partial class obj_item_bodypart : obj_item
         }
         if (current_gauze != null)
         {
-            string gauze_href = I18n.T("<a href='byond://?src=[];gauze_limb=[]'>[] \\a []</a>", REF(examiner), REF(this), icon2html(current_gauze, examiner), current_gauze);
-            string gauze_text = I18n.T("\tThere is [] wrapped around your [].", gauze_href, name);
+            string gauze_href = I18n.T(Tx.text_3, REF(examiner), REF(this), icon2html(current_gauze, examiner), current_gauze);
+            string gauze_text = I18n.T(Tx.there_is_wrapped_around_your, gauze_href, name);
             Dm.append(ref check_list, span_notice(gauze_text));
         }
 
@@ -691,16 +692,16 @@ public partial class obj_item_bodypart : obj_item
             string bleed_text = "";
             float sw__1 = cached_bleed_rate;
             if (0.2f <= sw__1 && sw__1 <= 1)
-                bleed_text = span_warning(I18n.T("It's lightly bleeding."));
+                bleed_text = span_warning(I18n.T(Tx.its_lightly_bleeding));
             else if (1 <= sw__1 && sw__1 <= 2)
-                bleed_text = span_warning(I18n.T("It's bleeding."));
+                bleed_text = span_warning(I18n.T(Tx.its_bleeding));
             else if (3 <= sw__1 && sw__1 <= 4)
-                bleed_text = span_warning(I18n.T("It's bleeding heavily!"));
+                bleed_text = span_warning(I18n.T(Tx.its_bleeding_heavily));
             else if (4 <= sw__1)
-                bleed_text = span_warning(I18n.T("It's bleeding profusely!"));
+                bleed_text = span_warning(I18n.T(Tx.its_bleeding_profusely));
 
             if (Dm.truthy(bleed_text))
-                Dm.append(ref check_list, I18n.T("\t[]", span_tooltip(I18n.T("You are loosing blood. You should wrap your limb in gauze or apply pressure to it by grabbing yourself (while targeting the limb) to stem the flow."), bleed_text)));
+                Dm.append(ref check_list, I18n.T(Tx.text, span_tooltip(I18n.T(Tx.you_are_loosing_blood_you_should_wrap), bleed_text)));
         }
 
         return jointext(check_list, "<br>");
@@ -736,35 +737,35 @@ public partial class obj_item_bodypart : obj_item
         float reported_state = Dm.num(get_reported_surgery_state());
 
         if (HAS_SURGERY_STATE(reported_state, SURGERY_SKIN_CUT))
-            Dm.append(ref surgery_message, I18n.T("skin has been incised"));
+            Dm.append(ref surgery_message, I18n.T(Tx.skin_has_been_incised));
         if (HAS_SURGERY_STATE(reported_state, SURGERY_SKIN_OPEN))
-            Dm.append(ref surgery_message, I18n.T("skin is opened"));
+            Dm.append(ref surgery_message, I18n.T(Tx.skin_is_opened));
 
         // We can only see these if the skin is open
         // And we check the real state rather than reported_state
         if (Dm.truthy(LIMB_HAS_ANY_SURGERY_STATE(this, ALL_SURGERY_SKIN_STATES)))
         {
             if (HAS_SURGERY_STATE(reported_state, SURGERY_VESSELS_UNCLAMPED))
-                Dm.append(ref surgery_message, I18n.T("blood vessels are unclamped and bleeding"));
+                Dm.append(ref surgery_message, I18n.T(Tx.blood_vessels_are_unclamped_and_bleeding));
             if (HAS_SURGERY_STATE(reported_state, SURGERY_VESSELS_CLAMPED))
-                Dm.append(ref surgery_message, I18n.T("blood vessels are clamped shut"));
+                Dm.append(ref surgery_message, I18n.T(Tx.blood_vessels_are_clamped_shut));
             if (HAS_SURGERY_STATE(reported_state, SURGERY_ORGANS_CUT))
-                Dm.append(ref surgery_message, I18n.T("organs have been incised"));
+                Dm.append(ref surgery_message, I18n.T(Tx.organs_have_been_incised));
             if (HAS_SURGERY_STATE(reported_state, SURGERY_BONE_SAWED))
-                Dm.append(ref surgery_message, I18n.T("bones have been sawed apart"));
+                Dm.append(ref surgery_message, I18n.T(Tx.bones_have_been_sawed_apart));
             if (HAS_SURGERY_STATE(reported_state, SURGERY_BONE_DRILLED))
-                Dm.append(ref surgery_message, I18n.T("bones have been drilled through"));
+                Dm.append(ref surgery_message, I18n.T(Tx.bones_have_been_drilled_through));
         }
 
         if (HAS_SURGERY_STATE(reported_state, SURGERY_PROSTHETIC_UNSECURED))
-            Dm.append(ref surgery_message, I18n.T("prosthetic item is unsecured"));
+            Dm.append(ref surgery_message, I18n.T(Tx.prosthetic_item_is_unsecured));
         if (HAS_SURGERY_STATE(reported_state, SURGERY_PLASTIC_APPLIED))
-            Dm.append(ref surgery_message, I18n.T("got a layer of plastic applied to it"));
+            Dm.append(ref surgery_message, I18n.T(Tx.got_a_layer_of_plastic_applied_to));
         if (HAS_SURGERY_STATE(reported_state, SURGERY_CAVITY_WIDENED))
-            Dm.append(ref surgery_message, I18n.T("chest cavity is wide open"));
+            Dm.append(ref surgery_message, I18n.T(Tx.chest_cavity_is_wide_open));
 
         if (Dm.truthy(length(surgery_message)))
-            return span_tooltip(I18n.T("Your limb is undergoing surgery. If no doctors are around, you could suture or cauterize yourself to cancel it."), span_smalldanger(I18n.T("Its []!", english_list(surgery_message))));
+            return span_tooltip(I18n.T(Tx.your_limb_is_undergoing_surgery_if_no), span_smalldanger(I18n.T(Tx.its, english_list(surgery_message))));
         return "";
     }
 
@@ -779,13 +780,13 @@ public partial class obj_item_bodypart : obj_item
 
         if (HAS_SURGERY_STATE(reported_state, SURGERY_SKIN_CUT))
         {
-            Dm.append(ref sub_messages, I18n.T("skin has been incised"));
-            single_message = I18n.T("The skin on [] has been incised.", lowercase_zone);
+            Dm.append(ref sub_messages, I18n.T(Tx.skin_has_been_incised));
+            single_message = I18n.T(Tx.the_skin_on_has_been_incised, lowercase_zone);
         }
         if (HAS_SURGERY_STATE(reported_state, SURGERY_SKIN_OPEN))
         {
-            Dm.append(ref sub_messages, I18n.T("skin is opened"));
-            single_message = I18n.T("The skin on [] is opened.", lowercase_zone);
+            Dm.append(ref sub_messages, I18n.T(Tx.skin_is_opened));
+            single_message = I18n.T(Tx.the_skin_on_is_opened, lowercase_zone);
         }
 
         // We can only see these if the skin is open
@@ -794,49 +795,49 @@ public partial class obj_item_bodypart : obj_item
         {
             if (HAS_SURGERY_STATE(reported_state, SURGERY_VESSELS_UNCLAMPED))
             {
-                Dm.append(ref sub_messages, I18n.T("blood vessels are unclamped[]", Dm.truthy(cached_bleed_rate) ? I18n.T(" and bleeding") : ""));
-                single_message = I18n.T("The blood vessels in [] are unclamped[]", lowercase_zone, Dm.truthy(cached_bleed_rate) ? I18n.T(" and bleeding!") : ".");
+                Dm.append(ref sub_messages, I18n.T(Tx.blood_vessels_are_unclamped, Dm.truthy(cached_bleed_rate) ? I18n.T(Tx.and_bleeding) : ""));
+                single_message = I18n.T(Tx.the_blood_vessels_in_are_unclamped, lowercase_zone, Dm.truthy(cached_bleed_rate) ? I18n.T(Tx.and_bleeding_2) : ".");
             }
             if (HAS_SURGERY_STATE(reported_state, SURGERY_VESSELS_CLAMPED))
             {
-                Dm.append(ref sub_messages, I18n.T("blood vessels are clamped shut"));
-                single_message = I18n.T("The blood vessels in [] are clamped shut.", lowercase_zone);
+                Dm.append(ref sub_messages, I18n.T(Tx.blood_vessels_are_clamped_shut));
+                single_message = I18n.T(Tx.the_blood_vessels_in_are_clamped_shut, lowercase_zone);
             }
             if (HAS_SURGERY_STATE(reported_state, SURGERY_ORGANS_CUT))
             {
-                Dm.append(ref sub_messages, I18n.T("the organs within have been incised"));
-                single_message = I18n.T("The organs in [] have been incised.", lowercase_zone);
+                Dm.append(ref sub_messages, I18n.T(Tx.the_organs_within_have_been_incised));
+                single_message = I18n.T(Tx.the_organs_in_have_been_incised, lowercase_zone);
             }
             if (HAS_SURGERY_STATE(reported_state, SURGERY_BONE_SAWED))
             {
-                Dm.append(ref sub_messages, I18n.T("the bones within have been sawed apart"));
-                single_message = I18n.T("The bones in [] have been sawed apart.", lowercase_zone);
+                Dm.append(ref sub_messages, I18n.T(Tx.the_bones_within_have_been_sawed_apart));
+                single_message = I18n.T(Tx.the_bones_in_have_been_sawed_apart, lowercase_zone);
             }
             if (HAS_SURGERY_STATE(reported_state, SURGERY_BONE_DRILLED))
             {
-                Dm.append(ref sub_messages, I18n.T("the bones within have been drilled through"));
-                single_message = I18n.T("The bones in [] have been drilled through.", lowercase_zone);
+                Dm.append(ref sub_messages, I18n.T(Tx.the_bones_within_have_been_drilled_throu));
+                single_message = I18n.T(Tx.the_bones_in_have_been_drilled_through, lowercase_zone);
             }
         }
 
         if (HAS_SURGERY_STATE(reported_state, SURGERY_PROSTHETIC_UNSECURED))
         {
-            Dm.append(ref sub_messages, I18n.T("prosthetic item is unsecured"));
-            single_message = I18n.T("[] is unsecured and loose!", capital_zone);
+            Dm.append(ref sub_messages, I18n.T(Tx.prosthetic_item_is_unsecured));
+            single_message = I18n.T(Tx.is_unsecured_and_loose, capital_zone);
         }
         if (HAS_SURGERY_STATE(reported_state, SURGERY_PLASTIC_APPLIED))
         {
-            Dm.append(ref sub_messages, I18n.T("got a layer of plastic applied to it"));
-            single_message = I18n.T("A layer of plastic has been applied to [].", lowercase_zone);
+            Dm.append(ref sub_messages, I18n.T(Tx.got_a_layer_of_plastic_applied_to));
+            single_message = I18n.T(Tx.a_layer_of_plastic_has_been_applied, lowercase_zone);
         }
         if (HAS_SURGERY_STATE(reported_state, SURGERY_CAVITY_WIDENED))
         {
-            Dm.append(ref sub_messages, I18n.T("the chest cavity is wide open"));
-            single_message = I18n.T("[] chest cavity is wide open!", owner != null ? owner.p_Their() : "The");
+            Dm.append(ref sub_messages, I18n.T(Tx.the_chest_cavity_is_wide_open));
+            single_message = I18n.T(Tx.chest_cavity_is_wide_open_2, owner != null ? owner.p_Their() : "The");
         }
 
         if (Dm.length(sub_messages) >= 2)
-            return span_smalldanger(I18n.T("[]'s [].", capital_zone, english_list(sub_messages)));
+            return span_smalldanger(I18n.T(Tx.s, capital_zone, english_list(sub_messages)));
         if (Dm.truthy(single_message))
             return span_smalldanger(single_message);
         return "";
@@ -857,18 +858,18 @@ public partial class obj_item_bodypart : obj_item
                     await user.temporarilyRemoveItemFromInventory(this, TRUE);
                     if (!Dm.truthy(await try_attach_limb(victim)))
                     {
-                        to_chat(user, span_warning(I18n.T("[]'s body rejects []!", human_victim, this)));
+                        to_chat(user, span_warning(I18n.T(Tx.s_body_rejects, human_victim, this)));
                         await forceMove(human_victim.loc);
                         return null;
                     }
                     if (Dm.truthy(check_for_frankenstein(victim as mob_living_carbon_human)))
                         Dm.combine(ref bodypart_flags, BODYPART_IMPLANTED);
                     if (human_victim == user)
-                        human_victim.visible_message(span_warning(I18n.T("[] jams [] into [] empty socket!", human_victim, this, human_victim.p_their())),
-                            span_notice(I18n.T("You force [] into your empty socket, and it locks into place!", this)));
+                        human_victim.visible_message(span_warning(I18n.T(Tx.jams_into_empty_socket, human_victim, this, human_victim.p_their())),
+                            span_notice(I18n.T(Tx.you_force_into_your_empty_socket_and, this)));
                     else
-                        human_victim.visible_message(span_warning(I18n.T("[] jams [] into []'s empty socket!", user, this, human_victim)),
-                            span_notice(I18n.T("[] forces [] into your empty socket, and it locks into place!", user, this)));
+                        human_victim.visible_message(span_warning(I18n.T(Tx.jams_into_s_empty_socket, user, this, human_victim)),
+                            span_notice(I18n.T(Tx.forces_into_your_empty_socket_and_it, user, this)));
                     return null;
                 }
             }
@@ -911,7 +912,7 @@ public partial class obj_item_bodypart : obj_item
         foreach (datum_surgery_operation operation in Dm.each_cast<datum_surgery_operation>(operations))
         {
             if (Dm.truthy(Dm.bitand(operation.operation_flags, OPERATION_NO_PATIENT_REQUIRED)) && Dm.truthy(operation.show_as_next_step(this, operation_zone)))
-                Dm.append(ref dot, span_notice(I18n.T("You could perform [] on [] with \\a []...", operation, this, operation.get_recommended_tool())));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_perform_on_with, operation, this, operation.get_recommended_tool())));
         }
         return dot;
     }
@@ -1786,7 +1787,7 @@ public partial class obj_item_bodypart : obj_item
         {
             ADD_TRAIT(this, TRAIT_PARALYSIS, EMP_TRAIT);
             _addtimer(TRAIT_CALLBACK_REMOVE(this, TRAIT_PARALYSIS, EMP_TRAIT), time_needed, file: "code/modules/surgery/bodyparts/_bodyparts.dm", line: 1886);
-            owner?.visible_message(span_danger(I18n.T("[]'s [] seems to malfunction!", owner, plaintext_zone)));
+            owner?.visible_message(span_danger(I18n.T(Tx.s_seems_to_malfunction, owner, plaintext_zone)));
         }
 
         return TRUE;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_quantum_keycard;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,26 +38,26 @@ public partial class obj_item_quantum_keycard : obj_item
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(qpad))
         {
-            Dm.append(ref dot, I18n.T("It's currently linked to a quantum pad."));
+            Dm.append(ref dot, I18n.T(Tx.its_currently_linked_to_a_quantum_pad));
 
             object area_name = get_area_name(qpad);
             if (Dm.truthy(area_name))
-                Dm.append(ref dot, span_notice(I18n.T("The pad is located in \\the []", area_name)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.the_pad_is_located_in, area_name)));
 
-            Dm.append(ref dot, span_notice(I18n.T("Alt-click to unlink the keycard.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_unlink_the_keycard)));
         }
         else
-            Dm.append(ref dot, span_notice(I18n.T("Insert [] into an active quantum pad to link it.", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.insert_into_an_active_quantum_pad_to, this)));
         return dot;
     }
 
     // tg: code/game/objects/items/devices/quantum_keycard.dm:47
     public override async DmTask<object> click_alt(mob user = null, params object[] __extra)
     {
-        to_chat(user, span_notice(I18n.T("You start pressing []'s unlink button...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_pressing_s_unlink_button, this)));
         if (!Dm.truthy(await do_after(user, 4 * SECONDS, target: this)))
             return CLICK_ACTION_BLOCKING;
-        to_chat(user, span_notice(I18n.T("The keycard beeps twice and disconnects the quantum link.")));
+        to_chat(user, span_notice(I18n.T(Tx.the_keycard_beeps_twice_and_disconnects)));
         await set_pad();
         return CLICK_ACTION_SUCCESS;
     }

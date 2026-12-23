@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_objects_host_monitor;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,18 +23,18 @@ public partial class obj_item_bitrunning_host_monitor : obj_item
         datum_component_avatar_connection connection = user.GetComponent(typeof(datum_component_avatar_connection)) as datum_component_avatar_connection;
         if (connection == null)
         {
-            balloon_alert(user, I18n.T("data not recognized"));
+            balloon_alert(user, I18n.T(Tx.data_not_recognized));
             return dot;
         }
 
         mob_living pilot = connection.old_body_ref?.resolve() as mob_living;
         if (pilot == null)
         {
-            balloon_alert(user, I18n.T("host not recognized"));
+            balloon_alert(user, I18n.T(Tx.host_not_recognized));
             return dot;
         }
 
-        to_chat(user, span_notice(I18n.T("Current host health: []%", pilot.health / pilot.maxHealth * 100)));
+        to_chat(user, span_notice(I18n.T(Tx.current_host_health, pilot.health / pilot.maxHealth * 100)));
         return dot;
     }
 }

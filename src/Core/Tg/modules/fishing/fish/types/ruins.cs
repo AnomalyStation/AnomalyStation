@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_fishing_fish_types_ruins;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,14 +49,14 @@ public partial class obj_item_fish_mastodon : obj_item_fish
     public override async DmTask<object> get_health_warnings(mob user = null, float? always_deep = null)
     {
         await DmTask.CompletedTask;
-        return Dm.list(span_deadsay(I18n.T("It's bones.")));
+        return Dm.list(span_deadsay(I18n.T(Tx.its_bones)));
     }
 
     // tg: code/modules/fishing/fish/types/ruins.dm:45
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
         // Kept as tg has it: the message misses a bracket, so it prints "user.p_theyre()]" literally.
-        user.visible_message(span_suicide(I18n.T("[] swallows [] whole (somehow)! It looks like user.p_theyre()] trying to commit suicide!", user, this)));
+        user.visible_message(span_suicide(I18n.T(Tx.swallows_whole_somehow_it_looks_like_use, user, this)));
         await forceMove(user);
         await user.update_transform(1.25f); // become BIG from eating BIG fish
         _addtimer(Dm.@new<datum_callback>(this, nameof(skeleton_appears), user), 2 * SECONDS, file: "code/modules/fishing/fish/types/ruins.dm", line: 49);
@@ -65,7 +66,7 @@ public partial class obj_item_fish_mastodon : obj_item_fish
     // tg: code/modules/fishing/fish/types/ruins.dm:52
     public virtual async DmTask skeleton_appears(mob_living user = null)
     {
-        user.visible_message(span_warning(I18n.T("[]'s skin melts off!", user)), span_boldwarning(I18n.T("Your skin melts off!")));
+        user.visible_message(span_warning(I18n.T(Tx.s_skin_melts_off, user)), span_boldwarning(I18n.T(Tx.your_skin_melts_off)));
         await user.spawn_gibs();
         await user.drop_everything(del_on_drop: FALSE, force: FALSE, del_if_nodrop: FALSE);
         user.set_species(typeof(datum_species_skeleton));
@@ -105,7 +106,7 @@ public partial class obj_item_fish_soul : obj_item_fish
     // tg: code/modules/fishing/fish/types/ruins.dm:98
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] swallows [] whole! It looks like [] trying to commit soulcide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.swallows_whole_it_looks_like_trying_to, user, this, user.p_theyre())));
         await forceMove(user);
         _addtimer(Dm.@new<datum_callback>(this, nameof(good_ending), user), 2.5f * SECONDS, file: "code/modules/fishing/fish/types/ruins.dm", line: 101);
         for (int i = 1; i <= 7; i++)
@@ -118,12 +119,12 @@ public partial class obj_item_fish_soul : obj_item_fish
     {
         mob_living_basic_spaceman soulman = Dm.@new<mob_living_basic_spaceman>(get_turf(user));
         await soulman.fully_replace_character_name(user.real_name);
-        _addtimer(Dm.@new<datum_callback>(soulman, nameof(atom.visible_message), span_notice(I18n.T("[] was too pure for this world...", soulman))), 5 * SECONDS, TIMER_DELETE_ME, file: "code/modules/fishing/fish/types/ruins.dm", line: 109);
+        _addtimer(Dm.@new<datum_callback>(soulman, nameof(atom.visible_message), span_notice(I18n.T(Tx.was_too_pure_for_this_world, soulman))), 5 * SECONDS, TIMER_DELETE_ME, file: "code/modules/fishing/fish/types/ruins.dm", line: 109);
         _addtimer(Dm.@new<datum_callback>(soulman, nameof(mob_living.death)), 5 * SECONDS, TIMER_DELETE_ME, file: "code/modules/fishing/fish/types/ruins.dm", line: 110);
         if (prob(80)) // the percentage is important.
         {
             soulman.PossessByPlayer(user.ckey);
-            to_chat(soulman, span_notice(I18n.T("You finally feel at peace.")));
+            to_chat(soulman, span_notice(I18n.T(Tx.you_finally_feel_at_peace)));
         }
         await user.gib();
         qdel(this);
@@ -168,20 +169,20 @@ public partial class obj_item_fish_skin_crab : obj_item_fish
     // tg: code/modules/fishing/fish/types/ruins.dm:159
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] puts [] hand on [] and focuses intently! It looks like [] trying to transfer [] skin to []!", user, user.p_their(), this, user.p_theyre(), user.p_their(), this)));
+        user.visible_message(span_suicide(I18n.T(Tx.puts_hand_on_and_focuses_intently_it, user, user.p_their(), this, user.p_theyre(), user.p_their(), this)));
         if (HAS_TRAIT(user, TRAIT_UNHUSKABLE))
         {
-            user.visible_message(span_suicide(I18n.T("[] has no skin! How embarrassing!", user)));
+            user.visible_message(span_suicide(I18n.T(Tx.has_no_skin_how_embarrassing, user)));
             return SHAME;
         }
         if (!ishuman(user))
         {
-            user.visible_message(span_suicide(I18n.T("[] doesn't want []'s skin! How embarrassing!", this, user)));
+            user.visible_message(span_suicide(I18n.T(Tx.doesnt_want_s_skin_how_embarrassing, this, user)));
             return SHAME;
         }
         if (status == FISH_DEAD)
         {
-            user.visible_message(span_suicide(I18n.T("[] is dead! [] just looks like a doofus!", this, user)));
+            user.visible_message(span_suicide(I18n.T(Tx.is_dead_just_looks_like_a_doofus, this, user)));
             return SHAME;
         }
 
@@ -200,7 +201,7 @@ public partial class obj_item_fish_skin_crab : obj_item_fish
 
         // skin crab grows powerful
         color = skin_tone; //skintone2hex(skin_tone) //wait til smartkar's recolorwork
-        visible_message(span_danger(I18n.T("[] starts glowing eerily...", user)));
+        visible_message(span_danger(I18n.T(Tx.starts_glowing_eerily, user)));
         await AddElement(typeof(datum_element_haunted), Dm.named("haunt_color", skin_tone));
 
         return BRUTELOSS;

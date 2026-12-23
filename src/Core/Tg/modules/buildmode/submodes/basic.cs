@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_buildmode_submodes_basic;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,8 +19,8 @@ public partial class datum_buildmode_mode_basic : datum_buildmode_mode
     public override void show_help(client builder = null)
     {
         to_chat(builder, span_purple(boxed_message(
-            I18n.T("[] -> Left Mouse Button\n[] -> Right Mouse Button\n[] -> Left Mouse Button + Ctrl\n[] -> Left Mouse Button + Alt \n\nUse the button in the upper left corner to change the direction of built objects.",
-                span_bold(I18n.T("Construct / Upgrade")), span_bold(I18n.T("Deconstruct / Delete / Downgrade")), span_bold(I18n.T("R-Window")), span_bold(I18n.T("Airlock"))))));
+            I18n.T(Tx.left_mouse_button_right_mouse_button_lef,
+                span_bold(I18n.T(Tx.construct_upgrade)), span_bold(I18n.T(Tx.deconstruct_delete_downgrade)), span_bold(I18n.T(Tx.r_window)), span_bold(I18n.T(Tx.airlock))))));
     }
 
     // tg: code/modules/buildmode/submodes/basic.dm:15

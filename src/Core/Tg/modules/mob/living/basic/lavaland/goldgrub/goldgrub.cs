@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_goldgrub_goldgrub;
 
 namespace Anomaly.Core.Tg;
 
@@ -78,7 +79,7 @@ public partial class mob_living_basic_mining_goldgrub : mob_living_basic_mining
         if (prob(Dm.num(hitting_projectile.armour_penetration)) || (!Dm.eq(hitting_projectile.armor_flag, BOMB) && !Dm.eq(hitting_projectile.armor_flag, ENERGY)))
             return NONE;
 
-        visible_message(span_danger(I18n.T("[] is repelled by []'s girth!", hitting_projectile, source)));
+        visible_message(span_danger(I18n.T(Tx.is_repelled_by_s_girth, hitting_projectile, source)));
         return COMPONENT_BULLET_BLOCKED;
     }
 
@@ -90,7 +91,7 @@ public partial class mob_living_basic_mining_goldgrub : mob_living_basic_mining
             Waiting.NoSleep(ore.forceMove(loc));
 
         if (!Dm.truthy(gibbed))
-            visible_message(span_danger(I18n.T("[] spits out its consumed ores!", this)));
+            visible_message(span_danger(I18n.T(Tx.spits_out_its_consumed_ores, this)));
     }
 
     // tg: code/modules/mob/living/basic/lavaland/goldgrub/goldgrub.dm:114

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_imp_antag;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class datum_antagonist_imp : datum_antagonist
     public virtual void give_objectives()
     {
         var newobjective = Dm.@new<datum_objective>();
-        newobjective.explanation_text = I18n.T("Try to get a promotion to a higher devilish rank.");
+        newobjective.explanation_text = I18n.T(Tx.try_to_get_a_promotion_to_a);
         newobjective.owner = owner;
         objectives.Add(newobjective);
     }
@@ -38,6 +39,6 @@ public partial class datum_antagonist_imp : datum_antagonist
     // tg: code/modules/antagonists/wizard/imp_antag.dm:25
     public override DmTask<object> ui_static_data(mob user = null) => DmTask<object>.FromResult(
         Dm.list(
-            Dm.kv("fluff", I18n.T("You're an Imp, a lesser being of congealed sin summoned to serve the hierarchy of hell.")),
+            Dm.kv("fluff", I18n.T(Tx.youre_an_imp_a_lesser_being_of)),
             Dm.kv("objectives", get_objectives())));
 }

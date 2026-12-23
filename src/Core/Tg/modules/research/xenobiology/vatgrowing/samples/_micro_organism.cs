@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_xenobiology_vatgrowing_samples__micro_organism;
 
 namespace Anomaly.Core.Tg;
 
@@ -109,7 +110,7 @@ public partial class datum_micro_organism_cell_line : datum_micro_organism
         {
             atom thing = await Dm.new_async(resulting_atom, get_turf(vat)) as atom;
             ADD_TRAIT(thing, TRAIT_VATGROWN, "vatgrowing");
-            vat.visible_message(span_nicegreen(I18n.T("[] pops out of []!", thing, vat)));
+            vat.visible_message(span_nicegreen(I18n.T(Tx.pops_out_of, thing, vat)));
             //We maybe add some color. the chance is static for now, but idewally we would be able to manipulate it in the future.
             if (prob(CYTO_SHINY_CHANCE))
             {
@@ -129,12 +130,12 @@ public partial class datum_micro_organism_cell_line : datum_micro_organism
     public override object get_details(object show_details = null)
     {
         object dot = null;
-        dot = Dm.add(dot, Dm.text("[]", span_notice(I18n.T("[] - growth progress: []%", desc, growth))));
+        dot = Dm.add(dot, Dm.text("[]", span_notice(I18n.T(Tx.growth_progress, desc, growth))));
         if (Dm.truthy(show_details))
         {
-            dot = Dm.add(dot, "\n- " + Dm.str(return_reagent_text(I18n.T("Requires:"), required_reagents)));
-            dot = Dm.add(dot, "\n- " + Dm.str(return_reagent_text(I18n.T("Likes:"), supplementary_reagents)));
-            dot = Dm.add(dot, "\n- " + Dm.str(return_reagent_text(I18n.T("Hates:"), suppressive_reagents)));
+            dot = Dm.add(dot, "\n- " + Dm.str(return_reagent_text(I18n.T(Tx.requires), required_reagents)));
+            dot = Dm.add(dot, "\n- " + Dm.str(return_reagent_text(I18n.T(Tx.likes), supplementary_reagents)));
+            dot = Dm.add(dot, "\n- " + Dm.str(return_reagent_text(I18n.T(Tx.hates), suppressive_reagents)));
         }
         return dot;
     }

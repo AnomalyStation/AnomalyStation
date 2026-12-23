@@ -1,0 +1,10 @@
+i-should-get-a-formalized-assignment = I should get a formalized assignment!
+do-not-remove-brain = DO NOT REMOVE BRAIN
+body-swapping-is-not-covered-by-medical = Body swapping is not covered by medical insurance for unhusked bodies. Chemical brain explosives have been administered to enforce stipend.
+bodyswapping-permitted = BODYSWAPPING PERMITTED
+body-swapping-is-covered-by-medical-insu = Body swapping is covered by medical insurance in case of husking and a lack of skill in the practictioner.
+given-to-as-starting-fund = { $a1 }{ $a2 } given to { $a3 } as starting fund.
+my-account-number-was = My account number was { $a1 }.
+access-denied = access denied!
+unlocked = unlocked
+use-in-hand-to-unlock = Use in-hand to unlock

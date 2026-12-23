@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_ruin_defender_mimic_mimic;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,8 +38,8 @@ public partial class mob_living_basic_mimic : mob_living_basic
         if (!Dm.truthy(dot) || !Dm.truthy(knockdown_people) || !prob(15) || target is not mob_living_carbon carbon_target)
             return dot;
         await carbon_target.Paralyze(4 * SECONDS);
-        carbon_target.visible_message(span_danger(I18n.T("\\The [] knocks down \\the []!", this, carbon_target)),
-            span_userdanger(I18n.T("\\The [] knocks you down!", this)));
+        carbon_target.visible_message(span_danger(I18n.T(Tx.knocks_down, this, carbon_target)),
+            span_userdanger(I18n.T(Tx.knocks_you_down, this)));
         return dot;
     }
 }
@@ -94,7 +95,7 @@ public partial class mob_living_basic_mimic_crate : mob_living_basic_mimic
             return await base.attack_hand(user, modifiers, __extra);
         if (Dm.truthy(trigger()))
         {
-            to_chat(user, span_danger(I18n.T("As you try to open [] it []nearly clamps down on your fingers!", this, Dm.truthy(length(contents)) ? I18n.T("stiffens up and ") : "")));
+            to_chat(user, span_danger(I18n.T(Tx.as_you_try_to_open_it_nearly, this, Dm.truthy(length(contents)) ? I18n.T(Tx.stiffens_up_and) : "")));
             return TRUE;
         }
         toggle_open(user);
@@ -117,7 +118,7 @@ public partial class mob_living_basic_mimic_crate : mob_living_basic_mimic
             return FALSE;
         if (!Dm.eq(brain.ai_status, AI_STATUS_OFF))
             return FALSE;
-        visible_message(span_danger(I18n.T("[] starts to move!", this)));
+        visible_message(span_danger(I18n.T(Tx.starts_to_move, this)));
         REMOVE_TRAIT(this, TRAIT_AI_PAUSED, INNATE_TRAIT);
         Waiting.NoSleep(brain.clear_forced_off());
         if (Dm.truthy(length(contents)))
@@ -186,7 +187,7 @@ public partial class mob_living_basic_mimic_crate : mob_living_basic_mimic
         if (Dm.truthy(locked))
         {
             if (user != null)
-                balloon_alert(user, I18n.T("too stiff!"));
+                balloon_alert(user, I18n.T(Tx.too_stiff));
             return;
         }
         if (!Dm.truthy(opened))
@@ -291,9 +292,9 @@ public partial class datum_action_innate_mimic_lock : datum_action_innate_mimic
         mob_living_basic_mimic_crate mimic = owner as mob_living_basic_mimic_crate;
         mimic.locked = Dm.not(mimic.locked);
         if (!Dm.truthy(mimic.locked))
-            to_chat(mimic, span_warning(I18n.T("You loosen up, allowing yourself to be opened and closed.")));
+            to_chat(mimic, span_warning(I18n.T(Tx.you_loosen_up_allowing_yourself_to_be)));
         else
-            to_chat(mimic, span_warning(I18n.T("You stiffen up, preventing anyone from opening or closing you.")));
+            to_chat(mimic, span_warning(I18n.T(Tx.you_stiffen_up_preventing_anyone_from_op)));
         await DmTask.CompletedTask;
         return null;
     }
@@ -359,7 +360,7 @@ public partial class mob_living_basic_mimic_copy : mob_living_basic_mimic
     // tg: code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:301
     public override async DmTask<object> wabbajack(object what_to_randomize = null, float? change_flags = null)
     {
-        visible_message(span_warning(I18n.T("[] resists polymorphing into a new creature!", this)));
+        visible_message(span_warning(I18n.T(Tx.resists_polymorphing_into_a_new_creature, this)));
         return null;
     }
 

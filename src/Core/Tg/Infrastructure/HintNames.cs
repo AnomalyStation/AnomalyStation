@@ -3,6 +3,7 @@ using System.Collections.Immutable;
 using System.Linq;
 using Anomaly.Core.DmShim;
 using static Anomaly.Core.Tg.Defines;
+using Tx = Anomaly.Core.Tg.Texts.Infrastructure_HintNames;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,38 +25,38 @@ public static partial class HintNames
     [
         // tg: code/modules/projectiles/guns/ballistic/revolver.dm:230 (click_alt_secondary: only while held; off the hands only the refusal at :232)
         (typeof(obj_item_gun_ballistic_revolver_russian), "click_alt_secondary", Chord(RIGHT_CLICK, alt: true),
-            (user, gun) => gun.loc == user ? I18n.T("Set trigger pause") : null, true),
+            (user, gun) => gun.loc == user ? I18n.T(Tx.set_trigger_pause) : null, true),
         // tg: code/modules/projectiles/guns/ballistic/revolver.dm:43, :63 (spin_chamber: in range; its spin_delay cooldown is not checked)
-        (typeof(obj_item_gun_ballistic_revolver), "click_alt", AltClick, (_, _) => I18n.T("Spin chamber"), false),
+        (typeof(obj_item_gun_ballistic_revolver), "click_alt", AltClick, (_, _) => I18n.T(Tx.spin_chamber), false),
         // tg: code/modules/projectiles/guns/ballistic.dm:666 (click_alt: a removable suppressor, the gun held; else CLICK_ACTION_BLOCKING at :668
         // and :670 with nothing done, which also keeps the loot panel shut, _onclick/click_alt.dm:23)
         (typeof(obj_item_gun_ballistic), "click_alt", AltClick, (user, target) => target is obj_item_gun_ballistic gun && Dm.truthy(gun.suppressed)
-            && Dm.truthy(gun.can_unsuppress) && Dm.truthy(user.is_holding(gun)) ? I18n.T("Remove suppressor") : null, true),
+            && Dm.truthy(gun.can_unsuppress) && Dm.truthy(user.is_holding(gun)) ? I18n.T(Tx.remove_suppressor) : null, true),
         // tg: code/modules/projectiles/guns/ballistic.dm:700 (attack_hand: a detachable magazine, the gun in the other hand, this one empty; else
         // the parent's attack_hand at :704, the pickup)
         (typeof(obj_item_gun_ballistic), "attack_hand", Chord(LEFT_CLICK), (user, target) => target is obj_item_gun_ballistic gun && !Dm.truthy(gun.internal_magazine)
-            && gun.magazine != null && gun.loc == user && Dm.truthy(user.is_holding(gun)) && user.get_active_held_item() == null ? I18n.T("Eject magazine") : null, false),
+            && gun.magazine != null && gun.loc == user && Dm.truthy(user.is_holding(gun)) && user.get_active_held_item() == null ? I18n.T(Tx.eject_magazine) : null, false),
         // tg: code/modules/projectiles/guns/ballistic.dm:549 item_interaction, the held tool's left click; refusals (a magazine that does not fit,
         // already loaded, not in hand, already suppressed) stay unnamed. :575-:594, "[name] attached": a suppressor on a held gun that takes one
         (typeof(obj_item_gun_ballistic), "item_interaction", Chord(LEFT_CLICK), (user, target) => target is obj_item_gun_ballistic gun
             && user.get_active_held_item() is obj_item_suppressor && Dm.truthy(gun.can_suppress) && Dm.truthy(user.is_holding(gun)) && !Dm.truthy(gun.suppressed)
-            ? I18n.T("Attach suppressor") : null, false),
+            ? I18n.T(Tx.attach_suppressor) : null, false),
         // :554-:557, insert_magazine :507-:514, "[magazine_wording] loaded": a magazine of the gun's type into an empty detachable well
         (typeof(obj_item_gun_ballistic), "item_interaction", Chord(LEFT_CLICK), (user, target) => target is obj_item_gun_ballistic gun && !Dm.truthy(gun.internal_magazine)
             && user.get_active_held_item() is obj_item_ammo_box_magazine mag && gun.magazine == null && gun.accepted_magazine_type.IsInstanceOfType(mag)
-            ? I18n.T("Load []", gun.magazine_wording) : null, false),
+            ? I18n.T(Tx.load, gun.magazine_wording) : null, false),
         // :559-:561, eject_magazine :537-:539, "[magazine_wording] swapped": a tactical reload with one of the gun's type
         (typeof(obj_item_gun_ballistic), "item_interaction", Chord(LEFT_CLICK), (user, target) => target is obj_item_gun_ballistic gun && !Dm.truthy(gun.internal_magazine)
             && user.get_active_held_item() is obj_item_ammo_box_magazine mag && gun.magazine != null && Dm.truthy(gun.tac_reloads) && gun.accepted_magazine_type.IsInstanceOfType(mag)
-            ? I18n.T("Swap []", gun.magazine_wording) : null, false),
+            ? I18n.T(Tx.swap, gun.magazine_wording) : null, false),
         // :566-:573, load_gun :599-:610, "[n] [cartridge_wording]s loaded": a round, or a box's first round, that fits an internal magazine (or a
         // gun with no bolt) with room for it; must_hold_to_load in the other hand (check_if_held, :618)
         (typeof(obj_item_gun_ballistic), "item_interaction", Chord(LEFT_CLICK), (user, target) => target is obj_item_gun_ballistic gun && Loads(user, gun)
-            ? I18n.T("Load []s", gun.cartridge_wording) : null, false),
+            ? I18n.T(Tx.load_s, gun.cartridge_wording) : null, false),
         // tg: code/modules/vending/vendor/ui_data.dm:9 (ui_interact, the vend window: an empty hand on an upright, working machine; tilted,
         // tg's own context names "Right machine")
         (typeof(obj_machinery_vending), "ui_interact", Chord(LEFT_CLICK), (user, target) => target is obj_machinery_vending vendor && user.get_active_held_item() == null
-            && !Dm.truthy(vendor.tilted) && !Dm.truthy(Dm.bitand(vendor.machine_stat, NOPOWER | BROKEN)) ? I18n.T("Browse") : null, false),
+            && !Dm.truthy(vendor.tilted) && !Dm.truthy(Dm.bitand(vendor.machine_stat, NOPOWER | BROKEN)) ? I18n.T(Tx.browse) : null, false),
         .. AltClicks(),
     ];
 

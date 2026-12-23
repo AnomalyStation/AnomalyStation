@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_anomaly_releaser;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,7 +44,7 @@ public partial class obj_item_anomaly_releaser : obj_item
         {
             icon_state = used_icon_state;
             used = TRUE;
-            name = I18n.T("used []", name);
+            name = I18n.T(Tx.used, name);
             qdel(core);
         }
         return ITEM_INTERACT_SUCCESS;

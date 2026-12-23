@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_transport_tram_tram_displays;
 
 namespace Anomaly.Core.Tg;
 
@@ -167,7 +168,7 @@ public partial class obj_machinery_transport_destination_sign_indicator : obj_ma
         object dot = await base.examine(user, __extra);
 
         if (Dm.truthy(panel_open))
-            Dm.append(ref dot, span_notice(I18n.T("It is secured to the tram wall with []", EXAMINE_HINT("bolts."))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_secured_to_the_tram_wall, EXAMINE_HINT("bolts."))));
         return dot;
     }
 
@@ -175,12 +176,12 @@ public partial class obj_machinery_transport_destination_sign_indicator : obj_ma
     public override async DmTask<object> wrench_act_secondary(mob_living user = null, obj_item tool = null)
     {
         object dot = await base.wrench_act_secondary(user, tool);
-        balloon_alert(user, I18n.T("[]securing...", Dm.truthy(anchored) ? "un" : ""));
+        balloon_alert(user, I18n.T(Tx.securing, Dm.truthy(anchored) ? "un" : ""));
         tool.play_tool_sound(this);
         if (Dm.truthy(await tool.use_tool(this, user, 6 * SECONDS)))
         {
             playsound(loc, Dm.resource("sound/items/deconstruct.ogg"), 50, vary: TRUE);
-            balloon_alert(user, I18n.T("[]secured", Dm.truthy(anchored) ? "un" : ""));
+            balloon_alert(user, I18n.T(Tx.secured, Dm.truthy(anchored) ? "un" : ""));
             await deconstruct();
             return TRUE;
         }

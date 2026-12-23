@@ -1,0 +1,3 @@
+you-cannot-wrench-any-more-transit-tubes = You cannot wrench any more transit tubes!
+you-start-attaching = You start attaching \the { $a1 }...
+you-attach = You attach \the { $a1 }.

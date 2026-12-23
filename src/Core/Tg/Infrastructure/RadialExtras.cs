@@ -4,6 +4,7 @@ using Anomaly.Core.Motion;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.Infrastructure_RadialExtras;
 
 namespace Anomaly.Core.Tg;
 
@@ -104,7 +105,7 @@ public enum RadialExtra : byte
 public static class RadialExtras
 {
     /// <summary>The label of <see cref="RadialExtra.Offer"/>: the words of tg's own screentip for it (carbon_context.dm), which the host leaves out of tg's entries.</summary>
-    public static string OfferLabel => I18n.T("Offer item");
+    public static string OfferLabel => I18n.T(Tx.offer_item);
 
     /// <summary>
     /// The entries of D230 and D238 that <paramref name="user"/> can use on <paramref name="target"/> now, with their labels, in this order: Buckle
@@ -133,16 +134,16 @@ public static class RadialExtras
             entries.AddRange(OntoSelf.Of(dragger, dragged));
         // DEVIATION(DV1735): tg's drag of the carrier onto the floor
         if (user is mob_living keeper && target is obj_item_pet_carrier pets && pets.CanUnload(keeper))
-            entries.Add((RadialExtra.Release, I18n.T("Release pet")));
+            entries.Add((RadialExtra.Release, I18n.T(Tx.release_pet)));
         if (user is not mob_living living || target is not atom_movable thing || thing == user || QDELETED(thing) || QDELETED(user)
             || !isturf(thing.loc) || !Dm.truthy(Waiting.NoSleep(thing.Adjacent(user))))
             return entries;
         if (Dm.truthy(thing.can_buckle) && thing is not mob)
         {
             if (living.buckled != thing && Dm.truthy(Waiting.NoSleep(thing.is_user_buckle_possible(living, user, check_loc: Dm.FALSE))))
-                entries.Add((RadialExtra.Buckle, I18n.T("Buckle")));
+                entries.Add((RadialExtra.Buckle, I18n.T(Tx.buckle)));
             if (Dm.truthy(thing.has_buckled_mobs()) && user.get_active_held_item() == null)
-                entries.Add((RadialExtra.Unbuckle, I18n.T("Unbuckle")));
+                entries.Add((RadialExtra.Unbuckle, I18n.T(Tx.unbuckle)));
         }
         // DEVIATION(DV639): the thing's own receiver would take him (asked quietly; it speaks on the choice), and tg's drag reaches it;
         // a type whose receiver is not ported keeps none (the drag would be refused, D132)
@@ -154,30 +155,30 @@ public static class RadialExtras
                 entries.Add((RadialExtra.Enter, climb_in));
         }
         if (CanClimb(living, thing))
-            entries.Add((RadialExtra.Climb, I18n.T("Climb")));
+            entries.Add((RadialExtra.Climb, I18n.T(Tx.climb)));
         if (thing is obj_structure_table table && Dm.truthy(table.can_flip))
-            entries.Add((RadialExtra.Flip, Dm.truthy(table.is_flipped) ? I18n.T("Flip upright") : I18n.T("Flip")));
+            entries.Add((RadialExtra.Flip, Dm.truthy(table.is_flipped) ? I18n.T(Tx.flip_upright) : I18n.T(Tx.flip)));
         if (living.pulling == thing)
         {
-            entries.Add((RadialExtra.StopPulling, I18n.T("Stop pulling")));
+            entries.Add((RadialExtra.StopPulling, I18n.T(Tx.stop_pulling)));
             if (thing is mob_living gripped && GripLabel(living, gripped) is string grip) // DEVIATION(DV1340)
                 entries.Add((RadialExtra.Grip, grip));
         }
         else if (Dm.truthy(Dm.bitand(living.mobility_flags, MOBILITY_PULL)) && Dm.truthy(thing.can_be_pulled(user, living.pull_force)))
-            entries.Add((RadialExtra.Pull, I18n.T("Pull")));
+            entries.Add((RadialExtra.Pull, I18n.T(Tx.pull)));
         // DEVIATION(DV703): tg's 2D sprite shows a body's front from any side; in 3D its back hides it until it is turned to face the user (a lying
         // body has Turn over instead)
         // Turn around and Strip ask tg's same check of the same thing: asked once, so a refusal is said once (tg's line, muted on a hover)
         bool? canAct = null;
         bool CanAct() => canAct ??= Dm.truthy(Waiting.NoSleep(user.can_perform_action(thing, Dm.bitor(FORBID_TELEKINESIS_REACH, ALLOW_RESTING))));
         if (thing is mob_living body && body.body_position == STANDING_UP && CanAct())
-            entries.Add((RadialExtra.TurnAround, I18n.T("Turn around")));
+            entries.Add((RadialExtra.TurnAround, I18n.T(Tx.turn_around)));
         if (thing is mob_living_carbon_human victim && Dm.truthy(victim.should_strip(user)) && CanAct())
-            entries.Add((RadialExtra.Strip, I18n.T("Strip")));
+            entries.Add((RadialExtra.Strip, I18n.T(Tx.strip)));
         if (thing is mob_living taker && CanOffer(living, taker)) // DEVIATION(DV139): slice E's Offer item, the give key's
             entries.Add((RadialExtra.Offer, OfferLabel));
         if (thing is mob_living lying && lying.dm_can_be_turned_over) // DEVIATION(DV690)
-            entries.Add((RadialExtra.TurnOver, I18n.T("Turn over")));
+            entries.Add((RadialExtra.TurnOver, I18n.T(Tx.turn_over)));
         // DEVIATION(DV891): the drags tg starts the carries with go onto the own sprite, which first person never shows
         if (living is mob_living_carbon_human holder && thing is mob_living_carbon carried && CanCarry(holder, carried))
             entries.Add((RadialExtra.Carry, CarryLabel));
@@ -200,18 +201,18 @@ public static class RadialExtras
             return null;
         return puller.grab_state switch
         {
-            GRAB_PASSIVE => I18n.T("Grip"),
-            GRAB_AGGRESSIVE => I18n.T("Choke"),
-            GRAB_NECK => I18n.T("Strangle"),
+            GRAB_PASSIVE => I18n.T(Tx.grip),
+            GRAB_AGGRESSIVE => I18n.T(Tx.choke),
+            GRAB_NECK => I18n.T(Tx.strangle),
             _ => null,
         };
     }
 
     /// <summary>The label of <see cref="RadialExtra.Carry"/>.</summary>
-    public static string CarryLabel => I18n.T("Carry");
+    public static string CarryLabel => I18n.T(Tx.carry);
 
     /// <summary>The label of <see cref="RadialExtra.Piggyback"/>.</summary>
-    public static string PiggybackLabel => I18n.T("Piggyback");
+    public static string PiggybackLabel => I18n.T(Tx.piggyback);
 
     /// <summary>
     /// DV891: whether <paramref name="holder"/>'s drag of <paramref name="body"/> onto himself would start tg's fireman carry now, asked quietly:

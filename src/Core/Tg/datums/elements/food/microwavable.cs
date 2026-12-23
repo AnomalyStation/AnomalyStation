@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_food_microwavable;
 
 namespace Anomaly.Core.Tg;
 
@@ -153,8 +154,8 @@ public partial class datum_element_microwavable : datum_element
     public virtual void on_examine(atom source = null, mob user = null, DmList examine_list = null)
     {
         if (Dm.eq(Dm.initial(result_typepath, (atom a) => a.gender), PLURAL))
-            Dm.append(ref examine_list, span_notice(I18n.T("[] can be [] into some [].", source, span_bold(I18n.T("microwaved")), Dm.initial(result_typepath, (atom a) => a.name))));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.can_be_into_some, source, span_bold(I18n.T(Tx.microwaved)), Dm.initial(result_typepath, (atom a) => a.name))));
         else
-            Dm.append(ref examine_list, span_notice(I18n.T("[] can be [] into \\a [].", source, span_bold(I18n.T("microwaved")), Dm.initial(result_typepath, (atom a) => a.name))));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.can_be_into, source, span_bold(I18n.T(Tx.microwaved)), Dm.initial(result_typepath, (atom a) => a.name))));
     }
 }

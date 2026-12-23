@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_verminous_plague;
 
 namespace Anomaly.Core.Tg;
 
@@ -78,13 +79,13 @@ public partial class datum_disease_verminous_plague : datum_disease
         obj_item_organ lungs = affected_mob.get_organ_slot(ORGAN_SLOT_LUNGS) as obj_item_organ;
         if (lungs != null && Dm.truthy(await affected_mob.emote("cough")))
         {
-            affected_mob.visible_message(span_warning(I18n.T("[] coughs out []!", affected_mob, created)));
+            affected_mob.visible_message(span_warning(I18n.T(Tx.coughs_out, affected_mob, created)));
             await lungs.apply_organ_damage(stage * 2);
         }
         else
         {
             await affected_mob.vomit(VOMIT_CATEGORY_BLOOD_STUNLESS | MOB_VOMIT_FORCE);
-            affected_mob.visible_message(span_warning(I18n.T("[] vomits out []!", affected_mob, created)));
+            affected_mob.visible_message(span_warning(I18n.T(Tx.vomits_out, affected_mob, created)));
         }
 
         if (stage == 1 || created.ai_controller == null)

@@ -1,0 +1,13 @@
+is-buckled-to = { $a1 } is buckled to { $a2 }!
+you-try-to-coax-onto = You try to coax { $a1 } onto { $a2 }...
+you-examine-closer-and-note-the-followin = <i>You examine { $a1 } closer, and note the following...</i>
+deity = Deity: { $a1 }.
+religion = Religion: { $a1 }.
+bible = Bible: { $a1 }.
+sect = Sect: { $a1 }.
+favor = Favor: { $a1 }.
+chaplains = Chaplains: { $a1 }.
+consumes-the-magic-within-itself-and-qui = { $a1 } consumes the magic within itself and quickly decays into rot!
+can-only-be-moved-by-important-followers = { $a1 } can only be moved by important followers of { $a2 }.
+try-as-you-may-youre-seemingly-unable = Try as you may, you're seemingly unable to pick { $a1 } up!
+you-cannot-pick-up-it-seems-you = You cannot pick { $a1 } up. It seems you aren't important enough to { $a2 } to do that.

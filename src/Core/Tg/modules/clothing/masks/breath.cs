@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_masks_breath;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,14 +41,14 @@ public partial class obj_item_clothing_mask_breath : obj_item_clothing_mask
         object dot = null;
         dot = await base.examine(user, __extra);
         if (Dm.truthy(adjustable))
-            Dm.append(ref dot, span_notice(I18n.T("Alt-click [] to adjust it.", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_adjust_it, this)));
         return dot;
     }
 
     // tg: code/modules/clothing/masks/breath.dm:22
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is wrapping \\the []'s tube around [] neck! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_wrapping_s_tube_around_neck_it, user, this, user.p_their(), user.p_theyre())));
         return OXYLOSS;
     }
 }
@@ -68,7 +69,7 @@ public partial class obj_item_clothing_mask_breath_muzzle : obj_item_clothing_ma
     {
         if (user.get_item_by_slot(ITEM_SLOT_MASK) == this)
         {
-            to_chat(user, span_warning(I18n.T("You need help taking this off!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_help_taking_this_off)));
             return null;
         }
         return await base.attack_paw(user, modifiers);
@@ -79,7 +80,7 @@ public partial class obj_item_clothing_mask_breath_muzzle : obj_item_clothing_ma
     {
         DmList dot = null;
         dot = base.examine_tags(user) as DmList;
-        dot["surgical"] = I18n.T("Does not block surgery on covered bodyparts.");
+        dot["surgical"] = I18n.T(Tx.does_not_block_surgery_on_covered_bodypa);
         return dot;
     }
 }

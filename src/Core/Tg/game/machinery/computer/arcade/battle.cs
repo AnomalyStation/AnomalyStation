@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_arcade_battle;
 
 namespace Anomaly.Core.Tg;
 
@@ -77,10 +78,10 @@ public partial class obj_machinery_computer_arcade_battle : obj_machinery_comput
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
-        balloon_alert(user, I18n.T("hard mode enabled"));
-        to_chat(user, span_warning(I18n.T("A mesmerizing Rhumba beat starts playing from the arcade machine's speakers!")));
+        balloon_alert(user, I18n.T(Tx.hard_mode_enabled));
+        to_chat(user, span_warning(I18n.T(Tx.a_mesmerizing_rhumba_beat_starts_playing)));
         await setup_new_opponent(user as mob_living);
-        feedback_message = I18n.T("If you die in the game, you die for real!");
+        feedback_message = I18n.T(Tx.if_you_die_in_the_game_you);
         SStgui.update_uis(this);
         return TRUE;
     }
@@ -115,7 +116,7 @@ public partial class obj_machinery_computer_arcade_battle : obj_machinery_comput
         else
             boss_verb = Dm.truthy(boss_verb) ? boss_verb : pick_list(ARCADE_FILE, "rpg_action");
 
-        return I18n.T("[] []", boss_verb, make_boss_name());
+        return I18n.T(Tx.text, boss_verb, make_boss_name());
     }
 
     // tg: code/game/machinery/computer/arcade/battle.dm:162
@@ -142,7 +143,7 @@ public partial class obj_machinery_computer_arcade_battle : obj_machinery_comput
             boss_name = Dm.truthy(boss_name) ? boss_name : pick_list(ARCADE_FILE, "rpg_enemy");
         }
 
-        return I18n.T("The [] []", boss_adjective, boss_name);
+        return I18n.T(Tx.the, boss_adjective, boss_name);
     }
 
     ///Sets up a new opponent depending on what stage they are at.
@@ -164,12 +165,12 @@ public partial class obj_machinery_computer_arcade_battle : obj_machinery_comput
         }
 
         enemy_icon_id = rand(1, 6);
-        enemy_name = make_boss_name(boss_adjective: boss ? I18n.T("Big Boss") : null);
-        feedback_message = I18n.T("New game started against []", enemy_name);
+        enemy_name = make_boss_name(boss_adjective: boss ? I18n.T(Tx.big_boss) : null);
+        feedback_message = I18n.T(Tx.new_game_started_against, enemy_name);
 
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            enemy_name = I18n.T("Cuban Pete");
+            enemy_name = I18n.T(Tx.cuban_pete);
             enemy_hp = Dm.num(enemy_hp) + 100; //extra HP just to make cuban pete even more bullshit
         }
 
@@ -206,7 +207,7 @@ public partial class obj_machinery_computer_arcade_battle : obj_machinery_comput
                     float current_world = all_worlds.Find(latest_unlocked_world);
                     latest_unlocked_world = Dm.str(all_worlds[current_world + 1]);
                     ui_panel = UI_PANEL_WORLD_MAP;
-                    await say(I18n.T("New world unlocked, []!", latest_unlocked_world));
+                    await say(I18n.T(Tx.new_world_unlocked, latest_unlocked_world));
                 }
             }
             enemies_defeated = Dm.num(enemies_defeated) + 1;
@@ -261,14 +262,14 @@ public partial class obj_machinery_computer_arcade_battle : obj_machinery_comput
         if (player_current_hp <= 0)
         {
             ui_panel = UI_PANEL_GAMEOVER;
-            feedback_message = I18n.T("GAME OVER.");
-            await say(I18n.T("You have been crushed! GAME OVER."));
+            feedback_message = I18n.T(Tx.game_over);
+            await say(I18n.T(Tx.you_have_been_crushed_game_over));
             playsound(loc as atom, Dm.resource("sound/machines/arcade/lose.ogg"), 40, TRUE);
             await lose_game(user as mob_living);
             return;
         }
 
-        feedback_message = I18n.T("User took [] damage!", damage_taken);
+        feedback_message = I18n.T(Tx.user_took_damage, damage_taken);
         playsound(loc as atom, Dm.resource("sound/machines/arcade/hit.ogg"), 40, TRUE, extrarange: -3);
         SStgui.update_uis(this);
     }
@@ -293,12 +294,12 @@ public partial class obj_machinery_computer_arcade_battle : obj_machinery_comput
                 break;
             }
             case BATTLE_ARCADE_PLAYER_COUNTERATTACK:
-                feedback_message = I18n.T("User prepares to counterattack!");
+                feedback_message = I18n.T(Tx.user_prepares_to_counterattack);
                 await process_enemy_turn(user, defending_flags: BATTLE_ATTACK_FLAG_COUNTERATTACK);
                 playsound(loc as atom, Dm.resource("sound/machines/arcade/mana.ogg"), 40, TRUE, extrarange: -3);
                 break;
             case BATTLE_ARCADE_PLAYER_DEFEND:
-                feedback_message = I18n.T("User pulls up their shield!");
+                feedback_message = I18n.T(Tx.user_pulls_up_their_shield);
                 await process_enemy_turn(user, defending_flags: BATTLE_ATTACK_FLAG_DEFEND);
                 playsound(loc as atom, Dm.resource("sound/machines/arcade/mana.ogg"), 40, TRUE, extrarange: -3);
                 break;
@@ -307,7 +308,7 @@ public partial class obj_machinery_computer_arcade_battle : obj_machinery_comput
         if (!Dm.truthy(damage_dealt))
             return;
         enemy_hp = Dm.num(enemy_hp) - round(max(0, damage_dealt), 1);
-        feedback_message = I18n.T("[] took [] damage!", enemy_name, damage_dealt);
+        feedback_message = I18n.T(Tx.took_damage, enemy_name, damage_dealt);
         playsound(loc as atom, Dm.resource("sound/machines/arcade/hit.ogg"), 40, TRUE, extrarange: -3);
         await process_enemy_turn(user);
     }
@@ -319,7 +320,7 @@ public partial class obj_machinery_computer_arcade_battle : obj_machinery_comput
         var weapon = equipped_gear[WEAPON_SLOT] as datum_battle_arcade_gear;
         float damage_dealt = (rand(20, 30) * (weapon != null ? Dm.num(weapon.bonus_modifier) : 1));
         enemy_hp = Dm.num(enemy_hp) - round(max(0, damage_dealt), 1);
-        feedback_message = I18n.T("User counterattacked for [] damage!", damage_dealt);
+        feedback_message = I18n.T(Tx.user_counterattacked_for_damage, damage_dealt);
         playsound(loc as atom, Dm.resource("sound/machines/arcade/boom.ogg"), 40, TRUE, extrarange: -3);
         if (Dm.num(enemy_hp) <= 0)
             await on_battle_win(user as mob_living);
@@ -344,19 +345,19 @@ public partial class obj_machinery_computer_arcade_battle : obj_machinery_comput
             switch (bomb_cooldown)
             {
                 case 18:
-                    feedback_message = I18n.T("[] takes two valve tank and links them together, what's he planning?", enemy_name);
+                    feedback_message = I18n.T(Tx.takes_two_valve_tank_and_links_them, enemy_name);
                     break;
                 case 15:
-                    feedback_message = I18n.T("[] adds a remote control to the tan- ho god is that a bomb?", enemy_name);
+                    feedback_message = I18n.T(Tx.adds_a_remote_control_to_the_tan, enemy_name);
                     break;
                 case 12:
-                    feedback_message = I18n.T("[] throws the bomb next to you, you'r too scared to pick it up.", enemy_name);
+                    feedback_message = I18n.T(Tx.throws_the_bomb_next_to_you_your, enemy_name);
                     break;
                 case 6:
-                    feedback_message = I18n.T("[]'s hand brushes the remote linked to the bomb, your heart skipped a beat.", enemy_name);
+                    feedback_message = I18n.T(Tx.s_hand_brushes_the_remote_linked_to, enemy_name);
                     break;
                 case 2:
-                    feedback_message = I18n.T("[] is going to press the button! It's now or never!", enemy_name);
+                    feedback_message = I18n.T(Tx.is_going_to_press_the_button_its, enemy_name);
                     break;
                 case 0:
                     player_current_hp = 0; //instant death
@@ -388,7 +389,7 @@ public partial class obj_machinery_computer_arcade_battle : obj_machinery_comput
                 float healed_amount = rand(10, 20);
                 enemy_hp = round(min(Dm.num(enemy_max_hp), Dm.num(enemy_hp) + healed_amount), 1);
                 enemy_mp = Dm.num(enemy_mp) - round(max(0, 10), 1);
-                feedback_message = I18n.T("[] healed for [] health points!", enemy_name, healed_amount);
+                feedback_message = I18n.T(Tx.healed_for_health_points, enemy_name, healed_amount);
                 playsound(loc as atom, Dm.resource("sound/machines/arcade/heal.ogg"), 40, TRUE, extrarange: -3);
                 SStgui.update_uis(this);
                 return null;
@@ -398,7 +399,7 @@ public partial class obj_machinery_computer_arcade_battle : obj_machinery_comput
                 float healed_amount = rand(5, 10);
                 player_current_mp -= round(max(0, healed_amount), 1);
                 enemy_mp = Dm.num(enemy_mp) + healed_amount;
-                feedback_message = I18n.T("[] stole [] MP from you!", enemy_name, healed_amount);
+                feedback_message = I18n.T(Tx.stole_mp_from_you, enemy_name, healed_amount);
                 playsound(loc as atom, Dm.resource("sound/machines/arcade/steal.ogg"), 40, TRUE);
                 SStgui.update_uis(this);
                 return null;
@@ -528,7 +529,7 @@ public partial class obj_machinery_computer_arcade_battle : obj_machinery_comput
                     case "sleep":
                         if (player_gold < DEFAULT_ITEM_PRICE / 2)
                         {
-                            await say(I18n.T("You don't have enough gold to rest!"));
+                            await say(I18n.T(Tx.you_dont_have_enough_gold_to_rest));
                             return TRUE;
                         }
                         player_gold -= DEFAULT_ITEM_PRICE / 2;
@@ -541,12 +542,12 @@ public partial class obj_machinery_computer_arcade_battle : obj_machinery_comput
                         var gear = battle_arcade_gear_list[@params["purchasing_item"]] as datum_battle_arcade_gear;
                         if (!Dm.eq(latest_unlocked_world, gear.world_available) || equipped_gear[gear.slot] == gear)
                         {
-                            await say(I18n.T("That item is not in stock."));
+                            await say(I18n.T(Tx.that_item_is_not_in_stock));
                             return TRUE;
                         }
                         if (player_gold < (DEFAULT_ITEM_PRICE * Dm.num(all_worlds[latest_unlocked_world])))
                         {
-                            await say(I18n.T("You don't have enough gold to buy that!"));
+                            await say(I18n.T(Tx.you_dont_have_enough_gold_to_buy));
                             return TRUE;
                         }
                         player_gold -= DEFAULT_ITEM_PRICE * Dm.num(all_worlds[latest_unlocked_world]);
@@ -567,7 +568,7 @@ public partial class obj_machinery_computer_arcade_battle : obj_machinery_comput
                         float max_unlocked_worlds = all_worlds.Find(latest_unlocked_world);
                         if (world_travelling > max_unlocked_worlds)
                         {
-                            await say(I18n.T("That world is not unlocked yet!"));
+                            await say(I18n.T(Tx.that_world_is_not_unlocked_yet));
                             return TRUE;
                         }
                         player_current_world = Dm.str(all_worlds[world_travelling]);
@@ -628,7 +629,7 @@ public partial class obj_machinery_computer_arcade_battle : obj_machinery_comput
                     case BATTLE_ARCADE_PLAYER_HEAVY_ATTACK:
                         if (player_current_mp < SPELL_MP_COST)
                         {
-                            await say(I18n.T("You don't have enough MP to heavy attack!"));
+                            await say(I18n.T(Tx.you_dont_have_enough_mp_to_heavy));
                             player_turn = TRUE;
                             return TRUE;
                         }
@@ -638,7 +639,7 @@ public partial class obj_machinery_computer_arcade_battle : obj_machinery_comput
                     case BATTLE_ARCADE_PLAYER_COUNTERATTACK:
                         if (player_current_mp < SPELL_MP_COST)
                         {
-                            await say(I18n.T("You don't have enough MP to counterattack!"));
+                            await say(I18n.T(Tx.you_dont_have_enough_mp_to_counterattack));
                             player_turn = TRUE;
                             return TRUE;
                         }

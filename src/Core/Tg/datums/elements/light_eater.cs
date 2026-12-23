@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_light_eater;
 
 namespace Anomaly.Core.Tg;
 
@@ -101,9 +102,9 @@ public partial class datum_element_light_eater : datum_element
             return dot;
 
         food.visible_message(
-            span_danger(I18n.T("Something dark in [] lashes out at [] and [] light goes out in an instant!", eater, food, food.p_their())),
-            span_userdanger(I18n.T("You feel something dark in [] lash out and gnaw through your light in an instant! It recedes just as fast, but you can feel that [] left something hungry behind.", eater, eater.p_theyve())),
-            span_danger(I18n.T("You feel a gnawing pulse eat at your sight.")));
+            span_danger(I18n.T(Tx.something_dark_in_lashes_out_at_and, eater, food, food.p_their())),
+            span_userdanger(I18n.T(Tx.you_feel_something_dark_in_lash_out, eater, eater.p_theyve())),
+            span_danger(I18n.T(Tx.you_feel_a_gnawing_pulse_eat_at)));
         return dot;
     }
 

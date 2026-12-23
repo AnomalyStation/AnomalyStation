@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_burn_when_item_ignition;
 
 namespace Anomaly.Core.Tg;
 
@@ -61,13 +62,13 @@ public partial class datum_element_burn_on_item_ignition : datum_element
             user.ignite_mob();
             if (Dm.truthy(user.on_fire))
                 user.visible_message(
-                    span_warning(I18n.T("[] accidentally ignites []self!", user, user.p_them())),
-                    span_userdanger(I18n.T("You miss [] and accidentally light yourself on fire!", this)),
+                    span_warning(I18n.T(Tx.accidentally_ignites_self, user, user.p_them())),
+                    span_userdanger(I18n.T(Tx.you_miss_and_accidentally_light_yourself, this)),
                     visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
             else
                 user.visible_message(
-                    span_warning(I18n.T("[] accidentally burns []self!", user, user.p_them())),
-                    span_userdanger(I18n.T("You miss [] and accidentally burn yourself!", this)),
+                    span_warning(I18n.T(Tx.accidentally_burns_self, user, user.p_them())),
+                    span_userdanger(I18n.T(Tx.you_miss_and_accidentally_burn_yourself, this)),
                     visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
             return ITEM_INTERACT_SUCCESS;
         }

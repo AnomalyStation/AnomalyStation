@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_experimentor_experimentor;
 
 namespace Anomaly.Core.Tg;
 
@@ -196,9 +197,9 @@ public partial class obj_machinery_rnd_experimentor : obj_machinery_rnd
         DmList dot = await base.examine(user, __extra) as DmList;
         if (in_range(user, this) || isobserver(user))
         {
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads:<br>")));
-            Dm.append(ref dot, span_notice(I18n.T("Malfunction probability reduced by [].", span_bold(Dm.text("[]", malfunction_probability_coeff)))));
-            Dm.append(ref dot, span_notice(I18n.T("Cooldown interval between experiments at [] seconds.", span_bold(Dm.text("[]", cooldown)))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.malfunction_probability_reduced_by, span_bold(Dm.text("[]", malfunction_probability_coeff)))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.cooldown_interval_between_experiments_at, span_bold(Dm.text("[]", cooldown)))));
         }
         return dot;
     }
@@ -325,7 +326,7 @@ public partial class obj_machinery_rnd_experimentor : obj_machinery_rnd
         atom drop_atom = (atom)get_step(this, EAST) ?? drop_location() as atom;
         if (Dm.truthy(should_clone))
         {
-            visible_message(span_notice(I18n.T("A duplicate of \\the [] pops out!", loaded_item)));
+            visible_message(span_notice(I18n.T(Tx.a_duplicate_of_pops_out, loaded_item)));
             Dm.@new(loaded_item.type, drop_atom);
             return;
         }
@@ -382,13 +383,13 @@ public partial class obj_machinery_rnd_experimentor : obj_machinery_rnd
         float malf_coefficient = rand(1, 100);
         if (malf_coefficient >= 1 && malf_coefficient <= 15)
         {
-            visible_message(span_warning(I18n.T("[]'s onboard detection system has malfunctioned!", this)));
+            visible_message(span_warning(I18n.T(Tx.s_onboard_detection_system_has_malfuncti, this)));
             item_reactions[Dm.text("[]", loaded_item.type)] = pick(get_available_reactions());
             item_eject();
         }
         else if (malf_coefficient >= 16 && malf_coefficient <= 35)
         {
-            visible_message(span_warning(I18n.T("[] melts [], ian-izing the air around it!", this, loaded_item)));
+            visible_message(span_warning(I18n.T(Tx.melts_ian_izing_the_air_around_it, this, loaded_item)));
             await do_smoke(1, this, this);
             var tracked_ian = tracked_ian_ref?.resolve() as mob_living;
             if (tracked_ian != null)
@@ -405,10 +406,10 @@ public partial class obj_machinery_rnd_experimentor : obj_machinery_rnd
         }
         else if (malf_coefficient >= 36 && malf_coefficient <= 50)
         {
-            visible_message(span_warning(I18n.T("Experimentor draws the life essence of those nearby!")));
+            visible_message(span_warning(I18n.T(Tx.experimentor_draws_the_life_essence_of_t)));
             foreach (mob_living m in Dm.each<mob_living>(view(4, this)))
             {
-                to_chat(m, span_danger(I18n.T("You feel your flesh being torn from you, mists of blood drifting to []!", this)));
+                to_chat(m, span_danger(I18n.T(Tx.you_feel_your_flesh_being_torn_from, this)));
                 playsound(this, pick(Dm.resource("sound/effects/curse/curse1.ogg"), Dm.resource("sound/effects/curse/curse2.ogg"), Dm.resource("sound/effects/curse/curse3.ogg")), 30);
                 await m.apply_damage(50, BRUTE, BODY_ZONE_CHEST);
                 investigate_log(Dm.text("Experimentor has taken 50 brute a blood sacrifice from []", m), INVESTIGATE_EXPERIMENTOR);
@@ -416,7 +417,7 @@ public partial class obj_machinery_rnd_experimentor : obj_machinery_rnd
         }
         else if (malf_coefficient >= 51 && malf_coefficient <= 75)
         {
-            visible_message(span_warning(I18n.T("[] encounters a run-time error!", this)));
+            visible_message(span_warning(I18n.T(Tx.encounters_a_run_time_error, this)));
             await do_smoke(1, this, this);
             var tracked_runtime = tracked_runtime_ref?.resolve() as mob_living;
             if (tracked_runtime != null)
@@ -433,19 +434,19 @@ public partial class obj_machinery_rnd_experimentor : obj_machinery_rnd
         }
         else if (malf_coefficient >= 76 && malf_coefficient <= 98)
         {
-            visible_message(span_warning(I18n.T("[] emits a low hum.", this)));
+            visible_message(span_warning(I18n.T(Tx.emits_a_low_hum, this)));
             do_sparks(3, FALSE, this, this);
             await use_energy(500 * KILO * JOULES);
             investigate_log("Experimentor has drained power from its APC", INVESTIGATE_EXPERIMENTOR);
         }
         else if (malf_coefficient == 99)
         {
-            visible_message(span_warning(I18n.T("[] begins to glow and vibrate. It's going to blow!", this)));
+            visible_message(span_warning(I18n.T(Tx.begins_to_glow_and_vibrate_its_going, this)));
             _addtimer(Dm.@new<datum_callback>(this, nameof(boom)), 5 * SECONDS, file: "code/modules/research/experimentor/experimentor.dm", line: 318);
         }
         else if (malf_coefficient == 100)
         {
-            visible_message(span_warning(I18n.T("[] begins to glow and vibrate. It's going to blow!", this)));
+            visible_message(span_warning(I18n.T(Tx.begins_to_glow_and_vibrate_its_going, this)));
             _addtimer(Dm.@new<datum_callback>(this, nameof(honk)), 5 * SECONDS, file: "code/modules/research/experimentor/experimentor.dm", line: 321);
         }
     }
@@ -481,12 +482,12 @@ public partial class obj_machinery_rnd_experimentor : obj_machinery_rnd
 
         if (!Dm.truthy(await user.transferItemToLoc(weapon, this)))
         {
-            to_chat(user, span_warning(I18n.T("\\The [] is stuck to your hand!", weapon)));
+            to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand, weapon)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         loaded_item = weapon;
-        to_chat(user, span_notice(I18n.T("You put [] in the chamber.", weapon)));
+        to_chat(user, span_notice(I18n.T(Tx.you_put_in_the_chamber, weapon)));
         flick("h_lathe_load", this);
         try_generate_reaction_for_item(loaded_item);
         return ITEM_INTERACT_SUCCESS;

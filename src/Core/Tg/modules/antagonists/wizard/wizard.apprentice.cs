@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_wizard_apprentice;
 
 namespace Anomaly.Core.Tg;
 
@@ -14,7 +15,7 @@ public partial class datum_antagonist_wizard_apprentice : datum_antagonist_wizar
 {
     public override async DmTask greet()
     {
-        to_chat(owner, I18n.T("<B>You are []'s apprentice! You are bound by magic contract to follow [] orders and help [] in accomplishing [] goals.",
+        to_chat(owner, I18n.T(Tx.you_are_s_apprentice_you_are_bound,
             master.current.real_name, master.p_their(), master.p_them(), master.p_their()));
         await owner.announce_objectives();
     }
@@ -30,19 +31,19 @@ public partial class datum_antagonist_wizard_apprentice : datum_antagonist_wizar
         {
             case APPRENTICE_DESTRUCTION:
                 spells = new[] { typeof(datum_action_cooldown_spell_aoe_magic_missile), typeof(datum_action_cooldown_spell_pointed_projectile_fireball) };
-                to_chat(owner, span_bold(I18n.T("Your service has not gone unrewarded, however. Studying under [], you have learned powerful, destructive spells. You are able to cast magic missile and fireball.", master.current.real_name)));
+                to_chat(owner, span_bold(I18n.T(Tx.your_service_has_not_gone_unrewarded_how, master.current.real_name)));
                 break;
             case APPRENTICE_BLUESPACE:
                 spells = new[] { typeof(datum_action_cooldown_spell_teleport_area_teleport_wizard), typeof(datum_action_cooldown_spell_jaunt_ethereal_jaunt) };
-                to_chat(owner, span_bold(I18n.T("Your service has not gone unrewarded, however. Studying under [], you have learned reality-bending mobility spells. You are able to cast teleport and ethereal jaunt.", master.current.real_name)));
+                to_chat(owner, span_bold(I18n.T(Tx.your_service_has_not_gone_unrewarded_how_2, master.current.real_name)));
                 break;
             case APPRENTICE_HEALING:
                 spells = new[] { typeof(datum_action_cooldown_spell_charge), typeof(datum_action_cooldown_spell_forcewall) };
-                to_chat(owner, span_bold(I18n.T("Your service has not gone unrewarded, however. Studying under [], you have learned life-saving survival spells. You are able to cast charge and forcewall, and have a staff of healing.", master.current.real_name)));
+                to_chat(owner, span_bold(I18n.T(Tx.your_service_has_not_gone_unrewarded_how_3, master.current.real_name)));
                 break;
             case APPRENTICE_ROBELESS:
                 spells = new[] { typeof(datum_action_cooldown_spell_aoe_knock), typeof(datum_action_cooldown_spell_pointed_mind_transfer) };
-                to_chat(owner, span_bold(I18n.T("Your service has not gone unrewarded, however. Studying under [], you have learned stealthy, robeless spells. You are able to cast knock and mindswap.", master.current.real_name)));
+                to_chat(owner, span_bold(I18n.T(Tx.your_service_has_not_gone_unrewarded_how_4, master.current.real_name)));
                 break;
             default:
                 return;
@@ -59,7 +60,7 @@ public partial class datum_antagonist_wizard_apprentice : datum_antagonist_wizar
         var protect = Dm.@new<datum_objective_protect>();
         protect.owner = owner;
         protect.target = master;
-        protect.explanation_text = I18n.T("Protect [], the wizard.", master.current.real_name);
+        protect.explanation_text = I18n.T(Tx.protect_the_wizard, master.current.real_name);
         objectives.Add(protect);
         return DmTask.CompletedTask;
     }

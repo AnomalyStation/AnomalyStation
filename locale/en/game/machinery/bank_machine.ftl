@@ -1,0 +1,9 @@
+deposited-the-is-now = { $a1 } deposited! The { $a2 } is now { $a3 } { $a4 }.
+insufficient-power-halting-siphon = Insufficient power. Halting siphon.
+depleted-halting-siphon = { $a1 } depleted. Halting siphon.
+redit-withdrawal-underway-in = { $a1 }redit withdrawal underway in { $a2 }{ $a3 }
+unauthorized-c = Unauthorized c
+siphon-of-station-has-begun = Siphon of station { $a1 } has begun!
+error-console-not-in-reach-of-station = Error: Console not in reach of station, withdrawal cannot begin.
+station-withdrawal-halted = Station { $a1 } withdrawal halted.
+error-console-not-in-reach-of-station-2 = Error: Console not in reach of station. Siphon halted.

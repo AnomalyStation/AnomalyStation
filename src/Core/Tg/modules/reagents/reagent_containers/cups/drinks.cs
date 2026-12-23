@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_reagent_containers_cups_drinks;
 
 namespace Anomaly.Core.Tg;
 
@@ -124,7 +125,7 @@ public partial class obj_item_reagent_containers_cup_glass_coffee : obj_item_rea
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("Alt-click to toggle cup lid.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_toggle_cup_lid)));
         return dot;
     }
 
@@ -197,11 +198,11 @@ public partial class obj_item_reagent_containers_cup_glass_waterbottle : obj_ite
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(cap_lost))
-            Dm.append(ref dot, span_notice(I18n.T("The cap seems to be missing.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_cap_seems_to_be_missing)));
         else if (!Dm.truthy(is_open_container()))
-            Dm.append(ref dot, span_notice(I18n.T("The cap is firmly on to prevent spilling. Alt-click to remove the cap.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_cap_is_firmly_on_to_prevent)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("The cap has been taken off. Alt-click to put a cap on.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_cap_has_been_taken_off_alt)));
         return dot;
     }
 
@@ -211,7 +212,7 @@ public partial class obj_item_reagent_containers_cup_glass_waterbottle : obj_ite
         await DmTask.CompletedTask;
         if (Dm.truthy(cap_lost))
         {
-            to_chat(user, span_warning(I18n.T("The cap seems to be missing! Where did it go?")));
+            to_chat(user, span_warning(I18n.T(Tx.the_cap_seems_to_be_missing_where)));
             return CLICK_ACTION_BLOCKING;
         }
 
@@ -222,19 +223,19 @@ public partial class obj_item_reagent_containers_cup_glass_waterbottle : obj_ite
             Dm.animate(this, Dm.named("transform", null), Dm.named("time", 2), Dm.named("loop", 0));
             if (fumbled)
             {
-                to_chat(user, span_warning(I18n.T("You fumble with []'s cap! The cap falls onto the ground and simply vanishes. Where the hell did it go?", this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_fumble_with_s_cap_the_cap, this)));
                 cap_lost = TRUE;
             }
             else
             {
-                to_chat(user, span_notice(I18n.T("You remove the cap from [].", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_remove_the_cap_from, this)));
                 playsound(loc, Dm.resource("sound/items/handling/reagent_containers/plastic_bottle/bottle_cap_open.ogg"), 50, TRUE);
             }
         }
         else
         {
             update_container_flags(Dm.bitor(SEALED_CONTAINER, TRANSPARENT));
-            to_chat(user, span_notice(I18n.T("You put the cap on [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_put_the_cap_on, this)));
             playsound(loc, Dm.resource("sound/items/handling/reagent_containers/plastic_bottle/bottle_cap_close.ogg"), 50, TRUE);
         }
         update_appearance();
@@ -252,7 +253,7 @@ public partial class obj_item_reagent_containers_cup_glass_waterbottle : obj_ite
             return dot;
         if (prob(flip_chance)) // landed upright
         {
-            visible_message(span_notice(I18n.T("[] lands upright!", this)));
+            visible_message(span_notice(I18n.T(Tx.lands_upright, this)));
             if (throwingdatum?.get_thrower() is mob_living thrower)
                 Waiting.Detach(thrower.add_mood_event("bottle_flip", typeof(datum_mood_event_bottle_flip)));
         }
@@ -281,7 +282,7 @@ public partial class obj_item_reagent_containers_cup_glass_waterbottle_relic : o
         var random_reagent = (datum_reagent)Dm.@new(reagent_id);
         list_reagents = Dm.list(Dm.kv(random_reagent.GetType(), 50));
         object dot = base.Initialize(mapload, __extra);
-        desc += span_notice(I18n.T("The writing reads '[]'.", random_reagent.name));
+        desc += span_notice(I18n.T(Tx.the_writing_reads, random_reagent.name));
         update_appearance();
         return dot;
     }
@@ -362,11 +363,11 @@ public partial class obj_item_reagent_containers_cup_glass_shaker : obj_item_rea
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(Dm.truthy(using_custom_drinks) ? I18n.T("Alt-click to disable custom drink naming") : I18n.T("Alt-click to enable custom drink naming")));
+        Dm.append(ref dot, span_notice(Dm.truthy(using_custom_drinks) ? I18n.T(Tx.alt_click_to_disable_custom_drink_naming) : I18n.T(Tx.alt_click_to_enable_custom_drink_naming)));
         if (Dm.truthy(using_custom_drinks))
         {
-            Dm.append(ref dot, span_notice(I18n.T("Drinks poured from this shaker will have the following name: []", custom_drink_name)));
-            Dm.append(ref dot, span_notice(I18n.T("Drinks poured from this shaker will have the following description: []", custom_drink_desc)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.drinks_poured_from_this_shaker_will_have, custom_drink_name)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.drinks_poured_from_this_shaker_will_have_2, custom_drink_desc)));
         }
         return dot;
     }
@@ -382,7 +383,7 @@ public partial class obj_item_reagent_containers_cup_glass_shaker : obj_item_rea
             return CLICK_ACTION_BLOCKING;
         }
 
-        object new_name = reject_bad_text(await tgui_input_text(user, I18n.T("Drink name"), I18n.T("Set drink name"), custom_drink_name, 45, FALSE), 64);
+        object new_name = reject_bad_text(await tgui_input_text(user, I18n.T(Tx.drink_name), I18n.T(Tx.set_drink_name), custom_drink_name, 45, FALSE), 64);
         if (!Dm.truthy(new_name))
         {
             balloon_alert(user, "invalid drink name!");
@@ -391,7 +392,7 @@ public partial class obj_item_reagent_containers_cup_glass_shaker : obj_item_rea
         }
         if (!Dm.truthy(await user.can_perform_action(this, Dm.bitor(NEED_HANDS, FORBID_TELEKINESIS_REACH))))
             return CLICK_ACTION_BLOCKING;
-        object new_desc = reject_bad_text(await tgui_input_text(user, I18n.T("Drink description"), I18n.T("Set drink description"), custom_drink_desc, 64, TRUE), 128);
+        object new_desc = reject_bad_text(await tgui_input_text(user, I18n.T(Tx.drink_description), I18n.T(Tx.set_drink_description), custom_drink_desc, 64, TRUE), 128);
         if (!Dm.truthy(new_desc))
         {
             balloon_alert(user, "invalid drink description!");

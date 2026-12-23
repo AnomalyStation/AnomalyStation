@@ -1,0 +1,1 @@
+all-your-limbs-have-been-replaced-with = All your limbs have been replaced with surplus prosthetics. They are fragile and will easily come apart under duress. Additionally, you need to use a welding tool and cables to repair them, instead of sutures and regenerative mesh.

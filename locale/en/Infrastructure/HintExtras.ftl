@@ -1,0 +1,11 @@
+eat = Eat
+drink = Drink
+use = Use
+alt-use = Alt use
+operate = Operate
+left-click = Left click
+right-click = Right click
+ctrl-click = Ctrl-click
+alt-click = Alt-click
+alt-right-click = Alt+right click
+ctrl-shift-click = Ctrl+Shift-click

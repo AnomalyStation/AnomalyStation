@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_storage_toolboxes__toolbox;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,7 +70,7 @@ public partial class obj_item_storage_toolbox : obj_item_storage
         }
         if (Dm.truthy(user.get_inactive_held_item()))
         {
-            user.balloon_alert(user, I18n.T("hands busy!"));
+            user.balloon_alert(user, I18n.T(Tx.hands_busy));
             return ITEM_INTERACT_BLOCKING;
         }
         DmList item_radial = Dm.list();
@@ -136,7 +137,7 @@ public partial class obj_item_storage_toolbox : obj_item_storage
     // tg: code/game/objects/items/storage/toolboxes/_toolbox.dm:122
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] robusts []self with []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.robusts_self_with_it_looks_like_trying, user, user.p_them(), this, user.p_theyre())));
         return BRUTELOSS;
     }
 
@@ -158,7 +159,7 @@ public partial class obj_item_storage_toolbox : obj_item_storage
             return ITEM_INTERACT_BLOCKING;
         if (contents.len >= 1)
         {
-            balloon_alert(user, I18n.T("not empty!"));
+            balloon_alert(user, I18n.T(Tx.not_empty));
             return ITEM_INTERACT_BLOCKING;
         }
         DmList toolbox_colors = TgState.Current.obj_item_storage_toolbox__toolbox_colors ??= Dm.list(

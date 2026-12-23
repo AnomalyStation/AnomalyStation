@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_ordnance__scipaper;
 
 namespace Anomaly.Core.Tg;
 
@@ -224,14 +225,14 @@ public partial class datum_scientific_paper : datum
     public virtual void autofill()
     {
         if (!Dm.truthy(title))
-            title = I18n.T("On [] - []", Dm.initial(experiment_path, (datum_experiment_ordnance p) => p.name), tier);
+            title = I18n.T(Tx.on, Dm.initial(experiment_path, (datum_experiment_ordnance p) => p.name), tier);
         if (!Dm.truthy(author))
         {
-            author = I18n.T("Unknown");
+            author = I18n.T(Tx.unknown);
             et_alia = FALSE;
         }
         if (!Dm.truthy(@abstract))
-            @abstract = I18n.T("Published on [] (PT: [])", server_timestamp(ic_time: TRUE), round_timestamp());
+            @abstract = I18n.T(Tx.published_on_pt, server_timestamp(ic_time: TRUE), round_timestamp());
     }
 }
 

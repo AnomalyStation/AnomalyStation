@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_special_blastcannon;
 
 namespace Anomaly.Core.Tg;
 
@@ -71,7 +72,7 @@ public partial class obj_item_gun_blastcannon : obj_item_gun
     {
         object dot = await base.examine(user, __extra);
         if (bomb != null)
-            Dm.append(ref dot, span_notice(I18n.T("A bomb is loaded inside.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.a_bomb_is_loaded_inside)));
         return dot;
     }
 
@@ -82,7 +83,7 @@ public partial class obj_item_gun_blastcannon : obj_item_gun
         {
             await bomb.forceMove(user.loc);
             await user.put_in_hands(bomb);
-            user.visible_message(span_warning(I18n.T("[] detaches [] from [].", user, bomb, this)));
+            user.visible_message(span_warning(I18n.T(Tx.detaches_from, user, bomb, this)));
             bomb = null;
         }
         update_appearance();
@@ -104,22 +105,22 @@ public partial class obj_item_gun_blastcannon : obj_item_gun
             return NONE;
         if (bomb != null)
         {
-            to_chat(user, span_warning(I18n.T("[] is already attached to []!", bomb, this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_attached_to, bomb, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(bomb_to_attach.ready()))
         {
-            to_chat(user, span_warning(I18n.T("What good would an incomplete bomb do?")));
+            to_chat(user, span_warning(I18n.T(Tx.what_good_would_an_incomplete_bomb_do)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(bomb_to_attach, this)))
         {
-            to_chat(user, span_warning(I18n.T("[] seems to be stuck to your hand!", bomb_to_attach)));
+            to_chat(user, span_warning(I18n.T(Tx.seems_to_be_stuck_to_your_hand, bomb_to_attach)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        user.visible_message(span_warning(I18n.T("[] attaches [] to []!", user, bomb_to_attach, this)),
-            span_notice(I18n.T("You attach bomb_to_attach to [].", this)));
+        user.visible_message(span_warning(I18n.T(Tx.attaches_to, user, bomb_to_attach, this)),
+            span_notice(I18n.T(Tx.you_attach_bomb_to_attach_to, this)));
         bomb = bomb_to_attach;
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
@@ -136,8 +137,8 @@ public partial class obj_item_gun_blastcannon : obj_item_gun
         if (bomb != null && Dm.truthy(bomb.valve_open))
         {
             user.visible_message(
-                span_danger(I18n.T("[] points [] at []!", user, this, target)),
-                span_danger(I18n.T("You point [] at []!", this, target)));
+                span_danger(I18n.T(Tx.points_at, user, this, target)),
+                span_danger(I18n.T(Tx.you_point_at, this, target)));
             return FALSE;
         }
 
@@ -150,8 +151,8 @@ public partial class obj_item_gun_blastcannon : obj_item_gun
 
         playsound(this, dry_fire_sound, 30, TRUE); // *click
         user.visible_message(
-            span_danger(I18n.T("[] opens [] on [] [] and points [] at []!", user, bomb, user.p_their(), this, p_them(), target)),
-            span_danger(I18n.T("You open [] on your [] and point [] at []!", bomb, this, p_them(), target)));
+            span_danger(I18n.T(Tx.opens_on_and_points_at, user, bomb, user.p_their(), this, p_them(), target)),
+            span_danger(I18n.T(Tx.you_open_on_your_and_point_at, bomb, this, p_them(), target)));
         var current_turf = get_turf(this) as turf;
         var target_turf = get_turf(target) as turf;
         message_admins(Dm.text("Blastcannon transfer valve opened by [] at [] while aiming at [] (target).", ADMIN_LOOKUPFLW(user), ADMIN_VERBOSEJMP(current_turf), ADMIN_VERBOSEJMP(target_turf)));
@@ -179,7 +180,7 @@ public partial class obj_item_gun_blastcannon : obj_item_gun
         float range = max(heavy, medium, light, 0);
         if (!Dm.truthy(range))
         {
-            visible_message(span_warning(I18n.T("[] lets out a little \"phut\".", this)));
+            visible_message(span_warning(I18n.T(Tx.lets_out_a_little_phut, this)));
             return dot;
         }
 
@@ -244,8 +245,8 @@ public partial class obj_item_gun_blastcannon : obj_item_gun
     public virtual async DmTask fire_intentionally(atom target = null, mob firer = null, float heavy = 0, float medium = 0, float light = 0, object modifiers = null)
     {
         firer.visible_message(
-            span_danger(I18n.T("[] fires a blast wave at []!", firer, target)),
-            span_danger(I18n.T("You fire a blast wave at []!", target)));
+            span_danger(I18n.T(Tx.fires_a_blast_wave_at, firer, target)),
+            span_danger(I18n.T(Tx.you_fire_a_blast_wave_at, target)));
         var start_turf = get_turf(this) as turf;
         var target_turf = get_turf(target) as turf;
         message_admins(Dm.text("Blast wave fired from [] at [] ([]) by [] with power []/[]/[].", ADMIN_VERBOSEJMP(start_turf), ADMIN_VERBOSEJMP(target_turf), target, ADMIN_LOOKUPFLW(firer), heavy, medium, light));
@@ -280,8 +281,8 @@ public partial class obj_item_gun_blastcannon : obj_item_gun
         }
 
         holder.visible_message(
-            span_danger(I18n.T("[] suddenly goes off[]!", this, holding ? I18n.T(" in []'s hands", holder) : null)),
-            span_danger(I18n.T("[] suddenly goes off[]!", this, holding ? I18n.T(" in your hands") : null)));
+            span_danger(I18n.T(Tx.suddenly_goes_off, this, holding ? I18n.T(Tx.in_s_hands, holder) : null)),
+            span_danger(I18n.T(Tx.suddenly_goes_off, this, holding ? I18n.T(Tx.in_your_hands) : null)));
         var firer = cached_firer?.resolve() as mob;
         var start_turf = get_turf(this) as turf;
         message_admins(Dm.text("Blast wave primed by [] fired from [] roughly towards [] while being held by [] with power []/[]/[].", ADMIN_LOOKUPFLW(firer), ADMIN_VERBOSEJMP(start_turf), ADMIN_VERBOSEJMP(target), ADMIN_LOOKUPFLW(holder), heavy, medium, light));
@@ -300,7 +301,7 @@ public partial class obj_item_gun_blastcannon : obj_item_gun
     // tg: code/modules/projectiles/guns/special/blastcannon.dm:264
     public virtual async DmTask fire_dropped(float heavy = 0, float medium = 0, float light = 0)
     {
-        this.visible_message(span_danger(I18n.T("[] suddenly goes off!", this)));
+        this.visible_message(span_danger(I18n.T(Tx.suddenly_goes_off_2, this)));
         turf target = get_edge_target_turf(this, dir) as turf;
         var firer = cached_firer?.resolve() as mob;
         var start_turf = get_turf(this) as turf;

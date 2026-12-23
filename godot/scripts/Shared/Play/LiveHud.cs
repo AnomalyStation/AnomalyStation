@@ -998,6 +998,7 @@ public static class LiveHud
     {
         if (string.IsNullOrWhiteSpace(name))
             return null;
+        name = global::Anomaly.Client.Shared.Loc.T(name); // the name in the interface language, cut as it is shown
         return Cut(char.ToUpperInvariant(name[0]) + name[1..], width, measure);
     }
 

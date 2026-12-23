@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_space_ninja_equipment_energy_katana;
 
 namespace Anomaly.Core.Tg;
 
@@ -92,6 +93,6 @@ public partial class datum_action_innate_dash_ninja : datum_action_innate_dash
             return;
         await sword.melee_attack_chain(user, stabbing);
         if (prob(5) && Dm.truthy(check_holidays(APRIL_FOOLS)))
-            await user.say(I18n.T("Heh, nothin' personnel kid!"), forced: "*teleports behind you**");
+            await user.say(I18n.T(Tx.heh_nothin_personnel_kid), forced: "*teleports behind you**");
     }
 }

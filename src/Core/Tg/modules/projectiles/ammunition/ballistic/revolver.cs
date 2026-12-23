@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_ammunition_ballistic_revolver;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,7 +54,7 @@ public partial class obj_item_ammo_casing_pea : obj_item_ammo_casing
             return dot;
         var peas = Dm.@new<obj_item_food_grown_peas>(user.drop_location());
         await user.put_in_hands(peas);
-        to_chat(user, span_notice(I18n.T("You separate [] from [].", peas, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_separate_from, peas, this)));
         loaded_projectile = null;
         update_appearance();
         return dot;

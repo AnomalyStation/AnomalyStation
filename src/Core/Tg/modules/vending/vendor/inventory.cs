@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vending_vendor_inventory;
 
 namespace Anomaly.Core.Tg;
 
@@ -226,7 +227,7 @@ public partial class obj_machinery_vending
         }
         if (Dm.num(item_record.amount) <= 0)
         {
-            await speak(I18n.T("Sold out of [].", item_record.name));
+            await speak(I18n.T(Tx.sold_out_of, item_record.name));
             flick(icon_deny, this);
             return dot;
         }
@@ -242,13 +243,13 @@ public partial class obj_machinery_vending
             }
             if (QDELETED(card_used))
             {
-                await speak(I18n.T("You do not possess an ID to purchase [].", item_record.name));
+                await speak(I18n.T(Tx.you_do_not_possess_an_id_to, item_record.name));
                 return dot;
             }
 
             if (Dm.truthy(age_restrictions) && Dm.truthy(item_record.age_restricted) && (!Dm.truthy(card_used.registered_age) || Dm.num(card_used.registered_age) < AGE_MINOR))
             {
-                await speak(I18n.T("You are not of legal age to purchase [].", item_record.name));
+                await speak(I18n.T(Tx.you_are_not_of_legal_age_to, item_record.name));
                 if (!Dm.@in(user, GLOB.narcd_underages))
                 {
                     await aas_config_announce(typeof(datum_aas_config_entry_vendomat_age_control), Dm.list(
@@ -269,7 +270,7 @@ public partial class obj_machinery_vending
 
         if (!Dm.eq(last_shopper, REF(user)) || Dm.num(purchase_message_cooldown) < world.time)
         {
-            object vend_response = Dm.truthy(vend_reply) ? vend_reply : I18n.T("Thank you for shopping with []!", this);
+            object vend_response = Dm.truthy(vend_reply) ? vend_reply : I18n.T(Tx.thank_you_for_shopping_with, this);
             await speak(vend_response);
             purchase_message_cooldown = world.time + 5 * SECONDS;
             //This is not the best practice, but it's safe enough here since the chances of two people using a machine with the same ref in 5 seconds is fuck low
@@ -290,11 +291,11 @@ public partial class obj_machinery_vending
         object sigreturn = Dm.truthy(user._listen_lookup?[COMSIG_MOB_VENDING_PURCHASE]) ? user._SendSignal(COMSIG_MOB_VENDING_PURCHASE, Dm.list(user, this, vended_item)) : NONE;
         if (!Dm.truthy(Dm.bitand(sigreturn, VENDING_NO_PICKUP)) && Dm.truthy(await IsReachableBy(user)) && Dm.truthy(await user.put_in_hands(vended_item)))
         {
-            to_chat(user, span_notice(I18n.T("You take [] out of the slot.", item_record.name)));
+            to_chat(user, span_notice(I18n.T(Tx.you_take_out_of_the_slot, item_record.name)));
             vended_item.do_pickup_animation(user, get_turf(this)); // tg passes src as the source; the animation starts from its turf
         }
         else
-            to_chat(user, span_warning(I18n.T("[] falls onto the floor!", capitalize(format_text(item_record.name)))));
+            to_chat(user, span_warning(I18n.T(Tx.falls_onto_the_floor, capitalize(format_text(item_record.name)))));
 
         SSblackbox.record_feedback("nested tally", "vending_machine_usage", 1, Dm.list(Dm.text("[]", GetType()), Dm.text("[]", item_record.product_path)));
         return dot;
@@ -381,7 +382,7 @@ public partial class obj_machinery_vending
             price_to_use = max(round(Dm.num(price_to_use) * DEPARTMENT_DISCOUNT), 1); //No longer free, but signifigantly cheaper.
         if (Dm.truthy(Dm.bitand(attempt_charge(this, mob_paying, Dm.num(price_to_use)), COMPONENT_OBJ_CANCEL_CHARGE)))
         {
-            await speak(I18n.T("You do not possess the funds to purchase [].", product_to_vend.name));
+            await speak(I18n.T(Tx.you_do_not_possess_the_funds_to, product_to_vend.name));
             flick(icon_deny, this);
             return FALSE;
         }

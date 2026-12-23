@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_weapon_description;
 
 namespace Anomaly.Core.Tg;
 
@@ -60,7 +61,7 @@ public partial class datum_element_weapon_description : datum_element
     public virtual void warning_label(obj_item item = null, mob user = null, DmList examine_texts = null)
     {
         if (item.force >= 5 || Dm.num(item.throwforce) >= 5 || Dm.truthy(item.override_notes) || Dm.truthy(item.offensive_notes) || Dm.truthy(attached_proc)) /// Only show this tag for items that could feasibly be weapons, shields, or those that have special notes
-            Dm.append(ref examine_texts, span_notice(I18n.T("<a href='byond://?src=[];examine=1'>See combat information.</a>", REF(item))));
+            Dm.append(ref examine_texts, span_notice(I18n.T(Tx.see_combat_information, REF(item))));
     }
 
     /**
@@ -100,21 +101,21 @@ public partial class datum_element_weapon_description : datum_element
         if (!Dm.truthy(source.override_notes))
         {
             if (Dm.truthy(Dm.bitand(source.get_sharpness(), SHARP_EDGED)))
-                Dm.append(ref readout, I18n.T("It's sharp and could cause bleeding wounds."));
+                Dm.append(ref readout, I18n.T(Tx.its_sharp_and_could_cause_bleeding_wound));
             if (Dm.truthy(Dm.bitand(source.get_sharpness(), SHARP_POINTY)))
-                Dm.append(ref readout, I18n.T("It's pointy and could cause piercing wounds."));
+                Dm.append(ref readout, I18n.T(Tx.its_pointy_and_could_cause_piercing_woun));
             // Make sure not to divide by 0 on accident
             if (source.force > 0)
-                Dm.append(ref readout, I18n.T("It takes about [] to take down an enemy.", span_warning(I18n.T("[] melee hit\\s", HITS_TO_CRIT(source.force)))));
+                Dm.append(ref readout, I18n.T(Tx.it_takes_about_to_take_down_an, span_warning(I18n.T(Tx.melee_hit, HITS_TO_CRIT(source.force)))));
             else
-                Dm.append(ref readout, I18n.T("It does not deal noticeable melee damage."));
+                Dm.append(ref readout, I18n.T(Tx.it_does_not_deal_noticeable_melee_damage));
 
             if (Dm.num(source.throwforce) > 0)
-                Dm.append(ref readout, I18n.T("It takes about [] to take down an enemy.", span_warning(I18n.T("[] throwing hit\\s", HITS_TO_CRIT(Dm.num(source.throwforce))))));
+                Dm.append(ref readout, I18n.T(Tx.it_takes_about_to_take_down_an, span_warning(I18n.T(Tx.throwing_hit, HITS_TO_CRIT(Dm.num(source.throwforce))))));
             else
-                Dm.append(ref readout, I18n.T("It does not deal noticeable throwing damage."));
+                Dm.append(ref readout, I18n.T(Tx.it_does_not_deal_noticeable_throwing_dam));
             if (source.armour_penetration > 0 || source.block_chance > 0)
-                Dm.append(ref readout, I18n.T("It has [] armor-piercing capability and [] blocking capability.", span_warning(weapon_tag_convert(source.armour_penetration)), span_warning(weapon_tag_convert(source.block_chance))));
+                Dm.append(ref readout, I18n.T(Tx.it_has_armor_piercing_capability_and_blo, span_warning(weapon_tag_convert(source.armour_penetration)), span_warning(weapon_tag_convert(source.block_chance))));
         }
         // Custom manual notes
         if (Dm.truthy(source.offensive_notes))
@@ -144,15 +145,15 @@ public partial class datum_element_weapon_description : datum_element
     {
         float v = Dm.num(tag_val);
         if (v == 0)
-            return I18n.T("NO");
+            return I18n.T(Tx.no);
         if (v >= 1 && v <= 25)
-            return I18n.T("LITTLE");
+            return I18n.T(Tx.little);
         if (v >= 26 && v <= 50)
-            return I18n.T("AVERAGE");
+            return I18n.T(Tx.average);
         if (v >= 51 && v <= 75)
-            return I18n.T("ABOVE-AVERAGE");
+            return I18n.T(Tx.above_average);
         if (v >= 76 && v <= INFINITY)
-            return I18n.T("EXCELLENT");
-        return I18n.T("WEIRD");
+            return I18n.T(Tx.excellent);
+        return I18n.T(Tx.weird);
     }
 }

@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_fantasy__fantasy;
 
 namespace Anomaly.Core.Tg;
 
@@ -188,7 +189,7 @@ public partial class datum_component_fantasy : datum_component
         if (Dm.truthy(canFail) && prob(Dm.num(Dm.mul(Dm.sub(quality, 9), 10))))
         {
             turf place = get_turf(parent);
-            place.visible_message(span_danger(I18n.T("[] [] for a while, then evaporates.", parent, span_blue(I18n.T("violently glows blue")))));
+            place.visible_message(span_danger(I18n.T(Tx.for_a_while_then_evaporates, parent, span_blue(I18n.T(Tx.violently_glows_blue)))));
             await master.burn__proc();
             return;
         }
@@ -218,11 +219,11 @@ public partial class datum_component_fantasy : datum_component
         string effect_description;
         bool good = Dm.ge(quality, 0);
         if (good)
-            effect_description = "<span class='heavy_brass'>" + I18n.T("shimmering golden glow") + "</span>";
+            effect_description = "<span class='heavy_brass'>" + I18n.T(Tx.shimmering_golden_glow) + "</span>";
         else
-            effect_description = span_bold(I18n.T("mottled black glow"));
+            effect_description = span_bold(I18n.T(Tx.mottled_black_glow));
 
-        string text = I18n.T("The [] is covered by a [] and then transforms into []!", originalName, effect_description, parent);
+        string text = I18n.T(Tx.the_is_covered_by_a_and_then, originalName, effect_description, parent);
         location.visible_message(good ? span_notice(text) : span_danger(text));
     }
 }

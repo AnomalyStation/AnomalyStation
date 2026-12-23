@@ -1,0 +1,14 @@
+you-phase-through-reality-nothing-is-out = You phase through reality, nothing is out of bounds!
+you-regain-your-physicality-returning-yo = You regain your physicality, returning you to your original location...
+nt-seem-to-be-all-here = { $a1 } { $a2 }n't seem to be all here.
+the-mansus-has-given-you-new-limbs = The mansus has given you new limbs.
+you-wont-give-up-that-easily = You won't give up that easily!
+orbiting-snaps-in-front-of-blocking-it = { $a1 } orbiting { $a2 } snaps in front of { $a3 }, blocking it before vanishing!
+orbiting-you-snaps-in-front-of-blocking = { $a1 } orbiting you snaps in front of { $a2 }, blocking it before vanishing!
+you-hear-a-clink = You hear a clink.
+the-haze-around-disappears-leaving-them = The haze around { $a1 } disappears, leaving them materialized!
+you-exit-the-refuge = You exit the refuge.
+re-enveloped-in-an-unholy-haze = { $a1 }'re enveloped in an unholy haze!
+repels-the-haze-around = { $a1 } repels the haze around { $a2 }!
+you-fail-to-put-anything-on-as = You fail to put anything on { $a1 } as they are incorporeal!
+may-not-cast-spells-in-refuge = may not cast spells in refuge!

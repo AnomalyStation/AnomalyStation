@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_negative_quirks_prosopagnosia;
 
 namespace Anomaly.Core.Tg;
 
@@ -58,7 +59,7 @@ public partial class datum_status_effect_grouped_see_no_names : datum_status_eff
             return NONE;
 
         object id_name = Dm.truthy(see_ids) ? ((mob_living_carbon_human)examined).get_id_name("", honorifics: TRUE) : see_ids;
-        name_override[1] = Dm.truthy(id_name) ? Dm.text("[]?", id_name) : I18n.T("Unknown");
+        name_override[1] = Dm.truthy(id_name) ? Dm.text("[]?", id_name) : I18n.T(Tx.unknown);
         return COMPONENT_EXAMINE_NAME_OVERRIDEN;
     }
 
@@ -70,7 +71,7 @@ public partial class datum_status_effect_grouped_see_no_names : datum_status_eff
             return NONE;
 
         object id_name = Dm.truthy(see_ids) ? ((mob_living_carbon_human)hovered).get_id_name("", honorifics: TRUE) : see_ids;
-        returned_name[1] = Dm.truthy(id_name) ? Dm.text("[]?", id_name) : I18n.T("Unknown");
+        returned_name[1] = Dm.truthy(id_name) ? Dm.text("[]?", id_name) : I18n.T(Tx.unknown);
         return SCREENTIP_NAME_SET;
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_aifixer;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,9 +21,9 @@ public partial class obj_machinery_computer_aifixer : obj_machinery_computer
         if (occupier != null)
         {
             if (Dm.truthy(Dm.bitand(machine_stat, Dm.bitor(NOPOWER, BROKEN))))
-                to_chat(user, span_warning(I18n.T("The screws on []'s screen won't budge.", name)));
+                to_chat(user, span_warning(I18n.T(Tx.the_screws_on_s_screen_wont_budge, name)));
             else
-                to_chat(user, span_warning(I18n.T("The screws on []'s screen won't budge and it emits a warning beep.", name)));
+                to_chat(user, span_warning(I18n.T(Tx.the_screws_on_s_screen_wont_budge_2, name)));
             return null;
         }
         else
@@ -81,7 +82,7 @@ public partial class obj_machinery_computer_aifixer : obj_machinery_computer
             case "PRG_beginReconstruction":
                 if (occupier != null && Dm.num(occupier.health) < 100)
                 {
-                    to_chat(usr, span_notice(I18n.T("Reconstruction in progress. This will take several minutes.")));
+                    to_chat(usr, span_notice(I18n.T(Tx.reconstruction_in_progress_this_will_tak)));
                     playsound(this, Dm.resource("sound/machines/terminal/terminal_prompt_confirm.ogg"), 25, FALSE);
                     restoring = TRUE;
                     occupier.notify_revival("Your core files are being restored!", source: this);
@@ -112,7 +113,7 @@ public partial class obj_machinery_computer_aifixer : obj_machinery_computer
             if (!Dm.truthy(occupier.radio_enabled))
             {
                 occupier.radio_enabled = TRUE;
-                to_chat(occupier, span_warning(I18n.T("Your Subspace Transceiver has been enabled!")));
+                to_chat(occupier, span_warning(I18n.T(Tx.your_subspace_transceiver_has_been_enabl)));
             }
         }
         return Dm.num(occupier.health) < 100;
@@ -167,15 +168,15 @@ public partial class obj_machinery_computer_aifixer : obj_machinery_computer
         {
             if (Dm.truthy(Dm.bitand(machine_stat, Dm.bitor(NOPOWER, BROKEN))))
             {
-                to_chat(user, span_alert(I18n.T("[] is offline and cannot take an AI at this time.", this)));
+                to_chat(user, span_alert(I18n.T(Tx.is_offline_and_cannot_take_an_ai, this)));
                 return null;
             }
             await AI.forceMove(this);
             occupier = AI;
             AI.set_control_disabled(TRUE);
             AI.radio_enabled = FALSE;
-            to_chat(AI, span_alert(I18n.T("You have been uploaded to a stationary terminal. Sadly, there is no remote access from here.")));
-            to_chat(user, Dm.text("[]: ", span_notice(I18n.T("Transfer successful"))) + I18n.T("[] ([].exe) installed and executed successfully. Local copy has been removed.", AI.name, rand(1000, 9999)));
+            to_chat(AI, span_alert(I18n.T(Tx.you_have_been_uploaded_to_a_stationary)));
+            to_chat(user, Dm.text("[]: ", span_notice(I18n.T(Tx.transfer_successful))) + I18n.T(Tx.exe_installed_and_executed_successfully, AI.name, rand(1000, 9999)));
             card.AI = null;
             update_appearance();
         }
@@ -183,17 +184,17 @@ public partial class obj_machinery_computer_aifixer : obj_machinery_computer
         {
             if (occupier != null && !Dm.truthy(restoring))
             {
-                to_chat(occupier, span_notice(I18n.T("You have been downloaded to a mobile storage device. Still no remote access.")));
-                to_chat(user, Dm.text("[]: ", span_notice(I18n.T("Transfer successful"))) + I18n.T("[] ([].exe) removed from host terminal and stored within local memory.", occupier.name, rand(1000, 9999)));
+                to_chat(occupier, span_notice(I18n.T(Tx.you_have_been_downloaded_to_a_mobile)));
+                to_chat(user, Dm.text("[]: ", span_notice(I18n.T(Tx.transfer_successful))) + I18n.T(Tx.exe_removed_from_host_terminal_and_store, occupier.name, rand(1000, 9999)));
                 await occupier.forceMove(card);
                 card.AI = occupier;
                 occupier = null;
                 update_appearance();
             }
             else if (Dm.truthy(restoring))
-                to_chat(user, span_alert(I18n.T("ERROR: Reconstruction in progress.")));
+                to_chat(user, span_alert(I18n.T(Tx.error_reconstruction_in_progress)));
             else if (occupier == null)
-                to_chat(user, span_alert(I18n.T("ERROR: Unable to locate artificial intelligence.")));
+                to_chat(user, span_alert(I18n.T(Tx.error_unable_to_locate_artificial_intell)));
         }
         return null;
     }

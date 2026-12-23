@@ -1,0 +1,13 @@
+what-cruel-fate-your-master-is-gone = what cruel fate, your master is gone...
+is-dead-weep-for-the-lie-has = { $a1 } is dead. Weep for the lie has struck out.
+theyre-dead = they're dead,{" "}
+very-near = very near, { $a1 }!
+near = near, { $a1 }!
+far = far, { $a1 }!
+very-far = very far!
+on-lavaland = on lavaland!
+beyond-the-gateway = beyond the gateway!
+on-another-plane = on another plane!
+on-station = on station!
+below-you = below you!
+above-you = above you!

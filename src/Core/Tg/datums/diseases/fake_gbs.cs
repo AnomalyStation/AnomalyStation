@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_fake_gbs;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class datum_disease_fake_gbs : datum_disease
             else if (SPT_PROB(2.5f, seconds_per_tick))
                 await affected_mob.emote("gasp");
             if (SPT_PROB(5, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("You're starting to feel very weak...")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.youre_starting_to_feel_very_weak)));
         }
         else if (stage == 4)
         {

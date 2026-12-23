@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_weaponry_melee_baseball_bat;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,14 +40,14 @@ public partial class obj_item_melee_baseball_bat : obj_item_melee
             return await base.attack_self(user, modifiers, __extra);
         if (Dm.truthy(homerun_ready))
         {
-            to_chat(user, span_warning(I18n.T("You're already ready to do a home run!")));
+            to_chat(user, span_warning(I18n.T(Tx.youre_already_ready_to_do_a_home)));
             return await base.attack_self(user, modifiers, __extra);
         }
-        to_chat(user, span_warning(I18n.T("You begin gathering strength...")));
+        to_chat(user, span_warning(I18n.T(Tx.you_begin_gathering_strength)));
         playsound(get_turf(this), Dm.resource("sound/effects/magic/lightning_chargeup.ogg"), 65, TRUE);
         if (Dm.truthy(await do_after(user, 9 * SECONDS, target: this)))
         {
-            to_chat(user, span_userdanger(I18n.T("You gather power! Time for a home run!")));
+            to_chat(user, span_userdanger(I18n.T(Tx.you_gather_power_time_for_a_home)));
             homerun_ready = TRUE;
         }
         return await base.attack_self(user, modifiers, __extra);
@@ -63,7 +64,7 @@ public partial class obj_item_melee_baseball_bat : obj_item_melee
             return dot;
         if (Dm.truthy(homerun_ready))
         {
-            user.visible_message(span_userdanger(I18n.T("It's a home run!")));
+            user.visible_message(span_userdanger(I18n.T(Tx.its_a_home_run)));
             if (!QDELETED(target_mob))
                 Waiting.Detach(target_mob.throw_at(throw_target, rand(8, 10), 14, user));
             Dm.append(SSexplosions.medturf, throw_target);
@@ -152,10 +153,10 @@ public partial class obj_item_melee_baseball_bat : obj_item_melee
     // tg: code/game/objects/items/weaponry/melee/baseball_bat.dm:125
     public virtual void make_silly()
     {
-        name = I18n.T("cricket bat");
+        name = I18n.T(Tx.cricket_bat);
         icon_state = "baseball_bat_brit";
         inhand_icon_state = "baseball_bat_brit";
-        desc = pick(I18n.T("You've got red on you."), I18n.T("You gotta know what a crumpet is to understand cricket.")) as string;
+        desc = pick(I18n.T(Tx.youve_got_red_on_you), I18n.T(Tx.you_gotta_know_what_a_crumpet_is)) as string;
     }
 
     // tg: code/game/objects/items/weaponry/melee/baseball_bat.dm:131

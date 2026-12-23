@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_shell_module;
 
 namespace Anomaly.Core.Tg;
 
@@ -175,7 +176,7 @@ public partial class datum_action_item_action_mod_pinnable_circuit : datum_actio
         if (!Dm.truthy(mod.active) || Dm.truthy(mod.activating))
         {
             if (mod.wearer != null)
-                module.balloon_alert(mod.wearer, I18n.T("not active!"));
+                module.balloon_alert(mod.wearer, I18n.T(Tx.not_active));
             return FALSE;
         }
         circuit_component.user.set_output(owner);

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_card;
 
 namespace Anomaly.Core.Tg;
 
@@ -153,13 +154,13 @@ public partial class datum_computer_file_program_card_mod : datum_computer_file_
 
                 if (!Dm.truthy(computer.print_text(contents, Dm.text("access report - []", Dm.truthy(modified_id.registered_name) ? modified_id.registered_name : "Unregistered"))))
                 {
-                    to_chat(usr, span_notice(I18n.T("Printer is out of paper.")));
+                    to_chat(usr, span_notice(I18n.T(Tx.printer_is_out_of_paper)));
                     return TRUE;
                 }
                 else
                 {
                     playsound(computer, Dm.resource("sound/machines/terminal/terminal_on.ogg"), 50, FALSE);
-                    computer.visible_message(span_notice(I18n.T("\\The [] prints out a paper.", computer)));
+                    computer.visible_message(span_notice(I18n.T(Tx.prints_out_a_paper, computer)));
                 }
                 return TRUE;
             }
@@ -171,7 +172,7 @@ public partial class datum_computer_file_program_card_mod : datum_computer_file_
                 {
                     if (!Dm.@in(modified_id.trim?.GetType(), job_templates))
                     {
-                        to_chat(usr, span_notice(I18n.T("Software error: You do not have the necessary permissions to demote this card.")));
+                        to_chat(usr, span_notice(I18n.T(Tx.software_error_you_do_not_have_the)));
                         return TRUE;
                     }
                 }
@@ -210,7 +211,7 @@ public partial class datum_computer_file_program_card_mod : datum_computer_file_
 
                 if (!Dm.truthy(new_name))
                 {
-                    to_chat(usr, span_notice(I18n.T("Software error: The ID card rejected the new name as it contains prohibited characters.")));
+                    to_chat(usr, span_notice(I18n.T(Tx.software_error_the_id_card_rejected_the)));
                     return TRUE;
                 }
 
@@ -273,7 +274,7 @@ public partial class datum_computer_file_program_card_mod : datum_computer_file_
 
                 if (!Dm.truthy(modified_id.add_access(Dm.list(access_type), try_wildcard)))
                 {
-                    to_chat(usr, span_notice(I18n.T("ID error: ID card rejected your attempted access modification.")));
+                    to_chat(usr, span_notice(I18n.T(Tx.id_error_id_card_rejected_your_attempted)));
                     LOG_ID_ACCESS_CHANGE(user, modified_id, Dm.text("failed to add [][]", SSid_access.get_access_desc(access_type), Dm.truthy(try_wildcard) ? Dm.text(" with wildcard []", try_wildcard) : ""));
                     return TRUE;
                 }
@@ -326,7 +327,7 @@ public partial class datum_computer_file_program_card_mod : datum_computer_file_
                 obj_item_card_id alt_id = user.get_active_held_item() as obj_item_card_id;
                 if (!Dm.truthy(isidcard(alt_id)))
                 {
-                    to_chat(user, span_notice(I18n.T("You must hold an ID card to insert it into the secondary slot.")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_must_hold_an_id_card_to)));
                     return TRUE;
                 }
                 await computer.insert_secondary_id(alt_id, user);

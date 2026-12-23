@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_client_preferences_middleware_quirks;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,12 +45,12 @@ public partial class datum_preferences : datum
         }
         if (!Dm.truthy(LAZYLEN(incompatible_quirks)))
             return null;
-        DmList message = Dm.list(I18n.T("The following quirks are incompatible with your selected species and will be removed: [].", incompatible_quirks.Join(", ")));
+        DmList message = Dm.list(I18n.T(Tx.the_following_quirks_are_incompatible_wi, incompatible_quirks.Join(", ")));
         if (!Dm.truthy(SSquirks.points_enabled))
-            Dm.append(ref message, I18n.T("Would you like to continue?"));
+            Dm.append(ref message, I18n.T(Tx.would_you_like_to_continue));
         else
-            Dm.append(ref message, I18n.T("If you do not have enough points to cover the removed quirks, your quirks will be reset. Would you like to continue?"));
-        object response = await tgui_alert(user, message.Join(" "), I18n.T("Quirks Incompatible"), Dm.list("Yes", "No"));
+            Dm.append(ref message, I18n.T(Tx.if_you_do_not_have_enough_points));
+        object response = await tgui_alert(user, message.Join(" "), I18n.T(Tx.quirks_incompatible), Dm.list("Yes", "No"));
         if (!Dm.eq(response, "Yes"))
             return TRUE;
         return null;

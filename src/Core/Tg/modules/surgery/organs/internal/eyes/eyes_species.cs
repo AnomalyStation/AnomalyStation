@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_internal_eyes_eyes_species;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class obj_item_organ_eyes_zombie : obj_item_organ_eyes
     public override async DmTask<object> penlight_examine(mob_living viewer = null, params object[] __extra)
     {
         await DmTask.CompletedTask;
-        return span_danger(I18n.T("[] eyes []", owner.p_Their(), penlight_message));
+        return span_danger(I18n.T(Tx.eyes, owner.p_Their(), penlight_message));
     }
 }
 

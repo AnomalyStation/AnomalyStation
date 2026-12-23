@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_mutations_tongue_spike;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,14 +30,14 @@ public partial class datum_action_cooldown_spell_tongue_spike : datum_action_coo
         object dot = await base.cast(target);
         if (HAS_TRAIT(cast_on, TRAIT_NODISMEMBER))
         {
-            to_chat(cast_on, span_notice(I18n.T("You concentrate really hard, but nothing happens.")));
+            to_chat(cast_on, span_notice(I18n.T(Tx.you_concentrate_really_hard_but_nothing)));
             return dot;
         }
 
         obj_item_organ_tongue to_fire = Dm.locate_type(typeof(obj_item_organ_tongue), cast_on.organs) as obj_item_organ_tongue;
         if (to_fire == null)
         {
-            to_chat(cast_on, span_notice(I18n.T("You don't have a tongue to shoot!")));
+            to_chat(cast_on, span_notice(I18n.T(Tx.you_dont_have_a_tongue_to_shoot)));
             return dot;
         }
 
@@ -73,7 +74,7 @@ public partial class obj_item_hardened_spike : obj_item
     // tg: code/datums/mutations/tongue_spike.dm:71
     public virtual async DmTask morph_back()
     {
-        visible_message(span_warning(I18n.T("[] cracks and twists, changing shape!", this)));
+        visible_message(span_warning(I18n.T(Tx.cracks_and_twists_changing_shape, this)));
         foreach (obj tongue in Dm.each_cast<obj>(contents))
             await tongue.forceMove(get_turf(this));
         qdel(this);
@@ -109,7 +110,7 @@ public partial class datum_embedding_tongue_spike_chem : datum_embedding_tongue_
         chem_action.transferred_ref = WEAKREF(victim) as datum_weakref;
         await chem_action.Grant(fired_by);
 
-        to_chat(fired_by, span_notice(I18n.T("Link established! Use the \"Transfer Chemicals\" ability to send your chemicals to the linked target!")));
+        to_chat(fired_by, span_notice(I18n.T(Tx.link_established_use_the_transfer_chemic)));
     }
 
     // tg: code/datums/mutations/tongue_spike.dm:135
@@ -121,7 +122,7 @@ public partial class datum_embedding_tongue_spike_chem : datum_embedding_tongue_
         if (fired_by == null)
             return dot;
 
-        to_chat(fired_by, span_warning(I18n.T("Link lost!")));
+        to_chat(fired_by, span_warning(I18n.T(Tx.link_lost)));
         datum_action_send_chems chem_action = Dm.locate_type(typeof(datum_action_send_chems), fired_by.actions) as datum_action_send_chems;
         qdel(chem_action);
         return dot;
@@ -153,7 +154,7 @@ public partial class datum_action_send_chems : datum_action
         if (!ishuman(transferred))
             return FALSE;
 
-        to_chat(transferred, span_warning(I18n.T("You feel a tiny prick!")));
+        to_chat(transferred, span_warning(I18n.T(Tx.you_feel_a_tiny_prick)));
         datum_reagents reagents = transferer.reagents as datum_reagents;
         await reagents.trans_to(transferred, reagents.total_volume, transferred_by: transferer);
 
@@ -163,7 +164,7 @@ public partial class datum_action_send_chems : datum_action
         mob_living_carbon spike_owner = (chem_spike.get_embed() as datum_embedding)?.owner;
         // Message first because it'll shift back into a tongue right after moving
         if (spike_owner != null)
-            spike_owner.visible_message(span_notice(I18n.T("[] falls out of []!", chem_spike, spike_owner)));
+            spike_owner.visible_message(span_notice(I18n.T(Tx.falls_out_of, chem_spike, spike_owner)));
         await chem_spike.forceMove(get_turf(chem_spike));
         return TRUE;
     }

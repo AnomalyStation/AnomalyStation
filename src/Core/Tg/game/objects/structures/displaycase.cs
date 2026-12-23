@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_displaycase;
 
 namespace Anomaly.Core.Tg;
 
@@ -70,9 +71,9 @@ public partial class obj_structure_displaycase : obj_structure
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(alert))
-            Dm.append(ref dot, span_notice(I18n.T("Hooked up with an anti-theft system.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.hooked_up_with_an_anti_theft_system)));
         if (showpiece != null)
-            Dm.append(ref dot, span_notice(I18n.T("There's \\a [] inside.", showpiece)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.theres_inside, showpiece)));
         return dot;
     }
 
@@ -173,11 +174,11 @@ public partial class obj_structure_displaycase : obj_structure
         {
             if (!Dm.truthy(await allowed__proc(user)))
             {
-                to_chat(user, span_alert(I18n.T("Access denied.")));
+                to_chat(user, span_alert(I18n.T(Tx.access_denied)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            to_chat(user, span_notice(Dm.truthy(open) ? I18n.T("You close [].", this) : I18n.T("You open [].", this)));
+            to_chat(user, span_notice(Dm.truthy(open) ? I18n.T(Tx.you_close, this) : I18n.T(Tx.you_open, this)));
             toggle_lock(user);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -193,11 +194,11 @@ public partial class obj_structure_displaycase : obj_structure
             obj_item_stack_sheet_glass glass_sheet = (obj_item_stack_sheet_glass)tool;
             if (Dm.lt(glass_sheet.get_amount(), 2))
             {
-                to_chat(user, span_warning(I18n.T("You need two glass sheets to fix the case!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_two_glass_sheets_to_fix)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            to_chat(user, span_notice(I18n.T("You start fixing []...", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_start_fixing, this)));
             if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: this)))
                 return ITEM_INTERACT_BLOCKING;
 
@@ -219,20 +220,20 @@ public partial class obj_structure_displaycase : obj_structure
 
         if (Dm.eq(atom_integrity, max_integrity))
         {
-            to_chat(user, span_warning(I18n.T("[] is already in good condition!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_in_good_condition, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(tool.tool_start_check(user, amount: 1)))
             return ITEM_INTERACT_BLOCKING;
 
-        to_chat(user, span_notice(I18n.T("You begin repairing []...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_repairing, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 40, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
 
         atom_integrity = max_integrity;
         update_appearance();
-        to_chat(user, span_notice(I18n.T("You repair [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_repair, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -246,20 +247,20 @@ public partial class obj_structure_displaycase : obj_structure
         {
             if (showpiece != null)
             {
-                to_chat(user, span_warning(I18n.T("Remove the displayed object first!")));
+                to_chat(user, span_warning(I18n.T(Tx.remove_the_displayed_object_first)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            to_chat(user, span_notice(I18n.T("You remove the destroyed case.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_remove_the_destroyed_case)));
             qdel(this);
             return ITEM_INTERACT_SUCCESS;
         }
 
-        to_chat(user, span_notice(Dm.truthy(open) ? I18n.T("You start to close []...", this) : I18n.T("You start to open []...", this)));
+        to_chat(user, span_notice(Dm.truthy(open) ? I18n.T(Tx.you_start_to_close, this) : I18n.T(Tx.you_start_to_open, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 20)))
             return ITEM_INTERACT_BLOCKING;
 
-        to_chat(user, span_notice(Dm.truthy(open) ? I18n.T("You close [].", this) : I18n.T("You open [].", this)));
+        to_chat(user, span_notice(Dm.truthy(open) ? I18n.T(Tx.you_close, this) : I18n.T(Tx.you_open, this)));
         toggle_lock(user);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -270,13 +271,13 @@ public partial class obj_structure_displaycase : obj_structure
     {
         if (showpiece_type != null && !istype(new_showpiece, showpiece_type.GetType()))
         {
-            to_chat(user, span_notice(I18n.T("This doesn't belong in this kind of display.")));
+            to_chat(user, span_notice(I18n.T(Tx.this_doesnt_belong_in_this_kind_of)));
             return TRUE;
         }
         if (Dm.truthy(await user.transferItemToLoc(new_showpiece, this)))
         {
             showpiece = new_showpiece;
-            to_chat(user, span_notice(I18n.T("You put [] on display.", new_showpiece)));
+            to_chat(user, span_notice(I18n.T(Tx.you_put_on_display, new_showpiece)));
             update_appearance();
         }
         return null;
@@ -307,7 +308,7 @@ public partial class obj_structure_displaycase : obj_structure
         living_user.changeNext_move(CLICK_CD_MELEE);
         if (showpiece != null && (Dm.truthy(broken) || Dm.truthy(open)))
         {
-            to_chat(living_user, span_notice(I18n.T("You deactivate the hover field built into the case.")));
+            to_chat(living_user, span_notice(I18n.T(Tx.you_deactivate_the_hover_field_built_int)));
             log_combat(living_user, this, "deactivates the hover field of");
             await dump();
             add_fingerprint(living_user);
@@ -326,7 +327,7 @@ public partial class obj_structure_displaycase : obj_structure
                     living_user.examinate(this);
                 return dot;
             }
-            living_user.visible_message(span_danger(I18n.T("[] kicks the display case.", living_user)), null, null, COMBAT_MESSAGE_RANGE);
+            living_user.visible_message(span_danger(I18n.T(Tx.kicks_the_display_case, living_user)), null, null, COMBAT_MESSAGE_RANGE);
             log_combat(living_user, this, "kicks");
             await living_user.do_attack_animation(this, ATTACK_EFFECT_KICK);
             await take_damage(2);
@@ -381,8 +382,8 @@ public partial class obj_structure_displaycase_chassis : obj_structure
     {
         object dot = await base.examine(user, __extra);
         if (electronics == null)
-            Dm.append(ref dot, span_notice(I18n.T("You can attach [] to give it access restrictions.", EXAMINE_HINT(I18n.T("airlock electronics")))));
-        Dm.append(ref dot, span_notice(I18n.T("[] can be finalized using [], or turned into a Vend-A-Tray using a [].", this, EXAMINE_HINT(I18n.T("10 glass sheets")), EXAMINE_HINT(I18n.T("card reader")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_attach_to_give_it_access, EXAMINE_HINT(I18n.T(Tx.airlock_electronics)))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.can_be_finalized_using_or_turned_into, this, EXAMINE_HINT(I18n.T(Tx.n10_glass_sheets)), EXAMINE_HINT(I18n.T(Tx.card_reader)))));
         return dot;
     }
 
@@ -390,7 +391,7 @@ public partial class obj_structure_displaycase_chassis : obj_structure
     public override async DmTask<object> wrench_act(mob_living user = null, obj_item tool = null)
     {
         await base.wrench_act(user, tool);
-        balloon_alert(user, I18n.T("disassembling..."));
+        balloon_alert(user, I18n.T(Tx.disassembling));
         tool.play_tool_sound(this);
         if (Dm.truthy(await tool.use_tool(this, user, 3 * SECONDS)))
         {
@@ -411,18 +412,18 @@ public partial class obj_structure_displaycase_chassis : obj_structure
     {
         if (istype(tool, typeof(obj_item_electronics_airlock)))
         {
-            balloon_alert(user, I18n.T("installing electronics..."));
+            balloon_alert(user, I18n.T(Tx.installing_electronics));
             if (!Dm.truthy(await do_after(user, 3 * SECONDS, target: this)) || !Dm.truthy(await user.transferItemToLoc(tool, this)))
                 return ITEM_INTERACT_BLOCKING;
 
             electronics = (obj_item_electronics_airlock)tool;
-            balloon_alert(user, I18n.T("electronics installed"));
+            balloon_alert(user, I18n.T(Tx.electronics_installed));
             return ITEM_INTERACT_SUCCESS;
         }
 
         if (istype(tool, typeof(obj_item_stock_parts_card_reader)))
         {
-            balloon_alert(user, I18n.T("adding []...", tool));
+            balloon_alert(user, I18n.T(Tx.adding, tool));
             if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: this)))
                 return ITEM_INTERACT_BLOCKING;
 
@@ -436,11 +437,11 @@ public partial class obj_structure_displaycase_chassis : obj_structure
             obj_item_stack_sheet_glass glass_sheets = (obj_item_stack_sheet_glass)tool;
             if (Dm.lt(glass_sheets.get_amount(), 10))
             {
-                balloon_alert(user, I18n.T("need 10 sheets!"));
+                balloon_alert(user, I18n.T(Tx.need_10_sheets));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            balloon_alert(user, I18n.T("adding glass..."));
+            balloon_alert(user, I18n.T(Tx.adding_glass));
             if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: this)))
                 return ITEM_INTERACT_BLOCKING;
 
@@ -517,7 +518,7 @@ public partial class obj_structure_displaycase_trophy : obj_structure_displaycas
         {
             if (Dm.truthy(holographic_showpiece))
             {
-                visible_message(span_danger(I18n.T("[] fizzles and vanishes!", showpiece)));
+                visible_message(span_danger(I18n.T(Tx.fizzles_and_vanishes, showpiece)));
                 do_sparks(number: 1, cardinal_only: FALSE, source: this);
                 QDEL_NULL(ref showpiece);
                 holographic_showpiece = FALSE;
@@ -544,7 +545,7 @@ public partial class obj_structure_displaycase_trophy : obj_structure_displaycas
     public virtual void toggle_historian_mode(mob user = null)
     {
         historian_mode = Dm.not(historian_mode);
-        balloon_alert(user, Dm.truthy(historian_mode) ? I18n.T("enabled historian mode.") : I18n.T("disabled historian mode."));
+        balloon_alert(user, Dm.truthy(historian_mode) ? I18n.T(Tx.enabled_historian_mode) : I18n.T(Tx.disabled_historian_mode));
         playsound(this, Dm.resource("sound/machines/beep/twobeep.ogg"), 10, vary: 50);
         SStgui.update_uis(this);
     }
@@ -611,7 +612,7 @@ public partial class obj_structure_displaycase_trophy : obj_structure_displaycas
             {
                 if (showpiece != null && !Dm.truthy(holographic_showpiece))
                 {
-                    object new_trophy_message = await tgui_input_text(usr, I18n.T("Let's make history!"), I18n.T("Trophy Message"), trophy_message, max_length: MAX_PLAQUE_LEN);
+                    object new_trophy_message = await tgui_input_text(usr, I18n.T(Tx.lets_make_history), I18n.T(Tx.trophy_message), trophy_message, max_length: MAX_PLAQUE_LEN);
                     if (!Dm.truthy(new_trophy_message))
                         return dot;
                     trophy_message = Dm.str(new_trophy_message);
@@ -771,35 +772,35 @@ public partial class obj_structure_displaycase_forsale : obj_structure_displayca
             {
                 if (showpiece == null)
                 {
-                    to_chat(usr, span_notice(I18n.T("There's nothing for sale.")));
+                    to_chat(usr, span_notice(I18n.T(Tx.theres_nothing_for_sale)));
                     return TRUE;
                 }
                 if (Dm.truthy(broken))
                 {
-                    to_chat(usr, span_notice(I18n.T("[] appears to be broken.", this)));
+                    to_chat(usr, span_notice(I18n.T(Tx.appears_to_be_broken, this)));
                     return TRUE;
                 }
                 if (payments_acc == null)
                 {
-                    to_chat(usr, span_notice(I18n.T("[] hasn't been registered yet.", this)));
+                    to_chat(usr, span_notice(I18n.T(Tx.hasnt_been_registered_yet, this)));
                     return TRUE;
                 }
                 if (!Dm.truthy(await usr.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
                     return TRUE;
                 if (potential_acc == null)
                 {
-                    to_chat(usr, span_notice(I18n.T("No ID card detected.")));
+                    to_chat(usr, span_notice(I18n.T(Tx.no_id_card_detected)));
                     return dot;
                 }
                 datum_bank_account account = potential_acc.registered_account;
                 if (account == null)
                 {
-                    to_chat(usr, span_notice(I18n.T("[] has no account registered!", potential_acc)));
+                    to_chat(usr, span_notice(I18n.T(Tx.has_no_account_registered, potential_acc)));
                     return dot;
                 }
                 if (!account.has_money(sale_price))
                 {
-                    to_chat(usr, span_notice(I18n.T("You do not possess the funds to purchase this.")));
+                    to_chat(usr, span_notice(I18n.T(Tx.you_do_not_possess_the_funds_to)));
                     return TRUE;
                 }
                 else
@@ -808,7 +809,7 @@ public partial class obj_structure_displaycase_forsale : obj_structure_displayca
                     if (payments_acc != null)
                         payments_acc.adjust_money(sale_price, Dm.text("Display Case: []", capitalize(showpiece.name)));
                     await usr.put_in_hands(showpiece);
-                    to_chat(usr, span_notice(I18n.T("You purchase [] for [] [].", showpiece, sale_price, MONEY_NAME)));
+                    to_chat(usr, span_notice(I18n.T(Tx.you_purchase_for, showpiece, sale_price, MONEY_NAME)));
                     playsound(this, Dm.resource("sound/effects/cashregister.ogg"), 40, TRUE);
                     flick(Dm.text("[]_vend", Dm.initial(this, nameof(icon_state))), this);
                     showpiece = null;
@@ -821,7 +822,7 @@ public partial class obj_structure_displaycase_forsale : obj_structure_displayca
             {
                 if (payments_acc == null)
                 {
-                    to_chat(usr, span_notice(I18n.T("[] hasn't been registered yet.", this)));
+                    to_chat(usr, span_notice(I18n.T(Tx.hasnt_been_registered_yet, this)));
                     return TRUE;
                 }
                 if (potential_acc == null || potential_acc.registered_account == null)
@@ -857,21 +858,21 @@ public partial class obj_structure_displaycase_forsale : obj_structure_displayca
                     return dot;
                 }
 
-                object new_price_input = await tgui_input_number(usr, I18n.T("Sale price for this vend-a-tray"), I18n.T("New Price"), 10, 1000);
+                object new_price_input = await tgui_input_number(usr, I18n.T(Tx.sale_price_for_this_vend_a_tray), I18n.T(Tx.new_price), 10, 1000);
                 if (!Dm.truthy(new_price_input) || QDELETED(usr) || QDELETED(this))
                     return dot;
                 if (payments_acc != potential_acc.registered_account)
                 {
-                    to_chat(usr, span_warning(I18n.T("[] rejects your new price.", this)));
+                    to_chat(usr, span_warning(I18n.T(Tx.rejects_your_new_price, this)));
                     return dot;
                 }
                 if (!Dm.truthy(await usr.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
                 {
-                    to_chat(usr, span_warning(I18n.T("You need to get closer!")));
+                    to_chat(usr, span_warning(I18n.T(Tx.you_need_to_get_closer)));
                     return dot;
                 }
                 sale_price = Dm.num(new_price_input);
-                to_chat(usr, span_notice(I18n.T("The cost is now set to [].", sale_price)));
+                to_chat(usr, span_notice(I18n.T(Tx.the_cost_is_now_set_to, sale_price)));
                 SStgui.update_uis(this);
                 return TRUE;
             }
@@ -889,7 +890,7 @@ public partial class obj_structure_displaycase_forsale : obj_structure_displayca
             obj_item_card_id potential_acc = (obj_item_card_id)tool;
             if (potential_acc.registered_account == null)
             {
-                to_chat(user, span_warning(I18n.T("This ID card has no account registered!")));
+                to_chat(user, span_warning(I18n.T(Tx.this_id_card_has_no_account_registered)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -918,7 +919,7 @@ public partial class obj_structure_displaycase_forsale : obj_structure_displayca
         object dot = await base.multitool_act(user, tool);
         if (Dm.num(atom_integrity) <= integrity_failure * Dm.num(max_integrity))
         {
-            to_chat(user, span_notice(I18n.T("You start recalibrating []'s hover field...", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_start_recalibrating_s_hover_field, this)));
             if (Dm.truthy(await do_after(user, 2 * SECONDS, target: this)))
             {
                 broken = FALSE;
@@ -937,24 +938,24 @@ public partial class obj_structure_displaycase_forsale : obj_structure_displayca
         if (Dm.truthy(open) && !Dm.truthy(user.combat_mode))
         {
             if (Dm.truthy(anchored))
-                to_chat(user, span_notice(I18n.T("You start unsecuring []...", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_start_unsecuring, this)));
             else
-                to_chat(user, span_notice(I18n.T("You start securing []...", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_start_securing, this)));
             if (Dm.truthy(await tool.use_tool(this, user, 16, volume: 50)))
             {
                 if (QDELETED(tool))
                     return dot;
                 if (Dm.truthy(anchored))
-                    to_chat(user, span_notice(I18n.T("You unsecure [].", this)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_unsecure, this)));
                 else
-                    to_chat(user, span_notice(I18n.T("You secure [].", this)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_secure, this)));
                 await set_anchored(!Dm.truthy(anchored) ? TRUE : FALSE);
                 return TRUE;
             }
         }
         else if (!Dm.truthy(open) && !Dm.truthy(user.combat_mode))
         {
-            to_chat(user, span_notice(I18n.T("[] must be open to move it.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.must_be_open_to_move_it, this)));
             return dot;
         }
         return dot;
@@ -966,8 +967,8 @@ public partial class obj_structure_displaycase_forsale : obj_structure_displayca
         await base.emag_act(user, emag_card, __extra);
         payments_acc = null;
         req_access = Dm.list();
-        balloon_alert(user, I18n.T("account owner reset"));
-        to_chat(user, span_warning(I18n.T("[]'s card reader fizzles and smokes.", this)));
+        balloon_alert(user, I18n.T(Tx.account_owner_reset));
+        to_chat(user, span_warning(I18n.T(Tx.s_card_reader_fizzles_and_smokes, this)));
         return TRUE;
     }
 
@@ -976,9 +977,9 @@ public partial class obj_structure_displaycase_forsale : obj_structure_displayca
     {
         object dot = await base.examine(user, __extra);
         if (showpiece != null && !Dm.truthy(open))
-            Dm.append(ref dot, span_notice(I18n.T("[] is for sale for [] [].", showpiece, sale_price, MONEY_NAME)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.is_for_sale_for, showpiece, sale_price, MONEY_NAME)));
         if (Dm.truthy(broken))
-            Dm.append(ref dot, span_notice(I18n.T("[] is sparking and the hover field generator seems to be overloaded. Use a multitool to fix it.", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.is_sparking_and_the_hover_field_generato, this)));
         return dot;
     }
 

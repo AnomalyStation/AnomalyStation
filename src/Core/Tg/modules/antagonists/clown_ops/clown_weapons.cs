@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_clown_ops_clown_weapons;
 
 namespace Anomaly.Core.Tg;
 
@@ -100,7 +101,7 @@ public partial class obj_item_melee_energy_sword_bananium : obj_item_melee_energ
             return ITEM_INTERACT_BLOCKING;
 
         next_trombone_allowed = world.time + 5 * SECONDS; // COOLDOWN_START(src, next_trombone_allowed, 5 SECONDS)
-        to_chat(user, span_warning(I18n.T("You slap the two swords together. Sadly, they do not seem to fit!")));
+        to_chat(user, span_warning(I18n.T(Tx.you_slap_the_two_swords_together_sadly)));
         playsound(this, Dm.resource("sound/misc/sadtrombone.ogg"), 50);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -110,8 +111,8 @@ public partial class obj_item_melee_energy_sword_bananium : obj_item_melee_energ
     {
         if (!HAS_TRAIT(this, TRAIT_TRANSFORM_ACTIVE))
             await attack_self(user);
-        user.visible_message(span_suicide(I18n.T("[] is [] []! It looks like [] trying to commit seppuku, but the blade slips off of [] harmlessly!",
-            user, pick(I18n.T("slitting [] stomach open with", user.p_their()), I18n.T("falling on")), this, user.p_theyre(), user.p_them())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_it_looks_like_trying_to_commit,
+            user, pick(I18n.T(Tx.slitting_stomach_open_with, user.p_their()), I18n.T(Tx.falling_on)), this, user.p_theyre(), user.p_them())));
         await user.attackby(this, user);
         return SHAME;
     }
@@ -212,7 +213,7 @@ public partial class obj_item_grown_bananapeel_bombanana : obj_item_grown_banana
         mob potential_user = null;
         if (iscarbon(loc))
         {
-            to_chat(loc, span_danger(I18n.T("[] begins to beep.", this)));
+            to_chat(loc, span_danger(I18n.T(Tx.begins_to_beep, this)));
             potential_user = loc as mob; // just for fingerprint diagnosis in explosion logging, the on_consumed proc will have provided the necessary context already
         }
 
@@ -231,7 +232,7 @@ public partial class obj_item_grown_bananapeel_bombanana : obj_item_grown_banana
     // tg: code/modules/antagonists/clown_ops/clown_weapons.dm:208
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is deliberately slipping on \\the []! It looks like \\he's trying to commit suicide.", user, this)));
+        user.visible_message(span_suicide(I18n.T(Tx.is_deliberately_slipping_on_it_looks_lik, user, this)));
         playsound(loc, Dm.resource("sound/misc/slip.ogg"), 50, TRUE, -1);
         await bomb.arm_grenade(user, 0, FALSE);
         return BRUTELOSS;

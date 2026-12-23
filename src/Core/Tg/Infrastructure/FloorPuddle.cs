@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.Infrastructure_FloorPuddle;
 
 [assembly: DmPortType(typeof(Anomaly.Core.Tg.obj_effect_decal_cleanable_mixed_spill))]
 [assembly: DmPortType(typeof(Anomaly.Core.Tg.obj_structure_fluff_shower_drain_custodial))]
@@ -141,8 +142,8 @@ public static class FloorPuddle
         float washed = round(removed, CHEMICAL_VOLUME_ROUNDING);
         float remaining = round(holder.total_volume, CHEMICAL_VOLUME_ROUNDING);
         bot.visible_message(span_notice(target is obj_effect_decal_cleanable_powder_pile
-            ? I18n.T("[] washes away [] units from the powder pile. [] units remain.", bot, washed, remaining)
-            : I18n.T("[] washes away [] units from the puddle. [] units remain.", bot, washed, remaining)));
+            ? I18n.T(Tx.washes_away_units_from_the_powder_pile, bot, washed, remaining)
+            : I18n.T(Tx.washes_away_units_from_the_puddle_units, bot, washed, remaining)));
         return COMPONENT_CLEANED | COMPONENT_CLEANED_GAIN_XP;
     }
 
@@ -260,31 +261,31 @@ public static class FloorPuddle
         var pool = (datum_reagents)puddle.reagents;
         if (!Dm.truthy(pool.total_volume))
         {
-            to_chat(drinker, span_warning(I18n.T("[] is empty!", puddle)));
+            to_chat(drinker, span_warning(I18n.T(Tx.is_empty, puddle)));
             return;
         }
         // DEVIATION(DV963): a frozen puddle cannot be drunk.
         if (pool.total_volume - Dm.num(pool.get_reagent_amount(typeof(datum_reagent_consumable_ice))) <= CHEMICAL_VOLUME_ROUNDING)
         {
-            to_chat(drinker, span_warning(I18n.T("[] is frozen solid.", puddle)));
+            to_chat(drinker, span_warning(I18n.T(Tx.is_frozen_solid, puddle)));
             return;
         }
         string covered = Dm.truthy(drinker.is_mouth_covered(ITEM_SLOT_HEAD)) ? "headgear" : Dm.truthy(drinker.is_mouth_covered(ITEM_SLOT_MASK)) ? "mask" : null;
         if (covered != null)
         {
-            to_chat(drinker, span_warning(I18n.T("You have to remove your [] first!", covered)));
+            to_chat(drinker, span_warning(I18n.T(Tx.you_have_to_remove_your_first, covered)));
             return;
         }
         if (Dm.truthy(DOING_INTERACTION_WITH_TARGET(drinker, puddle)))
             return;
-        drinker.visible_message(span_notice(I18n.T("[] kneels down to drink from [].", drinker, puddle)), ignored_mobs: Dm.list(drinker));
-        to_chat(drinker, span_notice(I18n.T("You kneel down to drink from [].", puddle)));
+        drinker.visible_message(span_notice(I18n.T(Tx.kneels_down_to_drink_from, drinker, puddle)), ignored_mobs: Dm.list(drinker));
+        to_chat(drinker, span_notice(I18n.T(Tx.you_kneel_down_to_drink_from, puddle)));
         if (!Dm.truthy(await do_after(drinker, UrcTunables.PuddleDrinkSeconds.Value * SECONDS, puddle)))
             return;
         if (QDELETED(puddle) || !Dm.truthy(pool.total_volume))
             return;
-        drinker.visible_message(span_notice(I18n.T("[] drinks from [].", drinker, puddle)), ignored_mobs: Dm.list(drinker));
-        to_chat(drinker, span_notice(I18n.T("You swallow a gulp of [].", puddle)));
+        drinker.visible_message(span_notice(I18n.T(Tx.drinks_from, drinker, puddle)), ignored_mobs: Dm.list(drinker));
+        to_chat(drinker, span_notice(I18n.T(Tx.you_swallow_a_gulp_of, puddle)));
         await pool.trans_to(drinker, Gulp, transferred_by: drinker, methods: INGEST);
         playsound(drinker, Dm.resource("sound/items/drink.ogg"), rand(10, 50), TRUE);
     }
@@ -302,7 +303,7 @@ public static class FloorPuddle
         float least = round(UrcTunables.PuddleFlickMinUnits.Value);
         float units = min(rand(least, max(least, round(UrcTunables.PuddleFlickMaxUnits.Value))), pool.total_volume);
         user.changeNext_move(CLICK_CD_MELEE);
-        user.visible_message(span_notice(I18n.T("[] flicks [] about.", user, puddle)));
+        user.visible_message(span_notice(I18n.T(Tx.flicks_about, user, puddle)));
         playsound(puddle, Dm.resource("sound/effects/slosh.ogg"), 25, TRUE);
         if (units <= 0)
             return;
@@ -331,7 +332,7 @@ public static class FloorPuddle
             {
                 var target = people[(int)rand(0, people.Count - 1)];
                 object flicked = pool.get_reagent_log_string();
-                target.visible_message(span_danger(I18n.T("[] flicks some of [] at []!", user, puddle, target)));
+                target.visible_message(span_danger(I18n.T(Tx.flicks_some_of_at, user, puddle, target)));
                 await pool.trans_to(target, share, transferred_by: user, methods: TOUCH);
                 log_combat(user, target, "flicked", puddle, flicked);
                 continue;
@@ -724,7 +725,7 @@ public partial class obj_effect_decal_cleanable_mixed_spill : obj_effect_decal_c
             return dot;
         await touch_hand(drinker);
         if (Dm.truthy(drinker.combat_mode))
-            to_chat(drinker, span_notice(I18n.T("You dip your hand in [].", this)));
+            to_chat(drinker, span_notice(I18n.T(Tx.you_dip_your_hand_in, this)));
         else
             await FloorPuddle.Drink(this, drinker);
         return TRUE;
@@ -737,7 +738,7 @@ public partial class obj_effect_decal_cleanable_mixed_spill : obj_effect_decal_c
         if (Dm.eq(dot, SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN) || user is not mob_living_carbon toucher || toucher.get_active_held_item() != null)
             return dot;
         await touch_hand(toucher);
-        to_chat(toucher, span_notice(I18n.T("You dip your hand in [].", this)));
+        to_chat(toucher, span_notice(I18n.T(Tx.you_dip_your_hand_in, this)));
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
     }
 
@@ -749,7 +750,7 @@ public partial class obj_effect_decal_cleanable_mixed_spill : obj_effect_decal_c
             return await base.click_alt(user, __extra);
         if (flicker.get_active_held_item() != null)
         {
-            balloon_alert(flicker, I18n.T("your hand is full"));
+            balloon_alert(flicker, I18n.T(Tx.your_hand_is_full));
             return CLICK_ACTION_BLOCKING;
         }
         await touch_hand(flicker);
@@ -817,7 +818,7 @@ public partial class obj_effect_decal_cleanable_mixed_spill : obj_effect_decal_c
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("It holds [] units.", ((datum_reagents)reagents).total_volume)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_holds_units, ((datum_reagents)reagents).total_volume)));
         return dot;
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_chameleonproj;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class obj_item_chameleon : obj_item
         if (isturf(user.loc) || user.loc is obj_structure || active_dummy != null)
             await toggle(user);
         else
-            to_chat(user, span_warning(I18n.T("You can't use [] while inside something!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_use_while_inside_something, this)));
         return null;
     }
 
@@ -96,7 +97,7 @@ public partial class obj_item_chameleon : obj_item
     public virtual void make_copy(atom target = null, mob user = null)
     {
         playsound(get_turf(this), "sound/items/weapons/flash.ogg", 100, TRUE, -6);
-        to_chat(user, span_notice(I18n.T("Scanned [].", target)));
+        to_chat(user, span_notice(I18n.T(Tx.scanned, target)));
         var temp = Dm.@new<obj>();
         temp.appearance = target.appearance;
         temp.layer = Dm.num(Dm.initial(target, "layer")); // scanning things in your inventory
@@ -124,7 +125,7 @@ public partial class obj_item_chameleon : obj_item
             playsound(get_turf(this), "sound/effects/pop.ogg", 100, TRUE, -6);
             qdel(active_dummy);
             active_dummy = null;
-            to_chat(user, span_notice(I18n.T("You deactivate \\the [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_deactivate, this)));
             Dm.@new<obj_effect_temp_visual_emp_pulse>(get_turf(this));
         }
         else
@@ -132,7 +133,7 @@ public partial class obj_item_chameleon : obj_item
             playsound(get_turf(this), "sound/effects/pop.ogg", 100, TRUE, -6);
             var C = Dm.@new<obj_effect_dummy_chameleon>(user.drop_location());
             await C.activate(user, saved_appearance, this);
-            to_chat(user, span_notice(I18n.T("You activate \\the [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_activate, this)));
             Dm.@new<obj_effect_temp_visual_emp_pulse>(get_turf(this));
         }
         await user.cancel_camera();
@@ -144,7 +145,7 @@ public partial class obj_item_chameleon : obj_item
         if (active_dummy == null)
             return;
         foreach (mob M in Dm.each<mob>(active_dummy.contents))
-            to_chat(M, span_danger(I18n.T("Your chameleon projector deactivates.")));
+            to_chat(M, span_danger(I18n.T(Tx.your_chameleon_projector_deactivates)));
         do_sparks(5, FALSE, this, this);
         await eject_all();
         if (Dm.truthy(delete_dummy))

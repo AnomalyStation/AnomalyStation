@@ -1,0 +1,12 @@
+the-status-display-reads-current-tempera = The status display reads: Current temperature: <b>{ $a1 }K</b> Current Charge:{ $a2 }.
+no-cell-found = No cell found
+the-battery-case-is-open = The battery case is open.
+ctrl-click-to-toggle-the-power = <b>Ctrl+Click</b> to toggle the power.
+the-mauna-mug-lets-out-a-happy = The Mauna Mug lets out a happy beep and turns off!
+you-screw-the-battery-case-on-open = You screw the battery case on { $a1 } open .
+you-screw-the-battery-case-on-closed = You screw the battery case on { $a1 } closed .
+the-battery-case-must-be-open-to = The battery case must be open to insert a power cell!
+there-is-already-a-power-cell-inside = There is already a power cell inside!
+inserts-a-power-cell-into = { $a1 } inserts a power cell into { $a2 }.
+you-insert-the-power-cell-into = You insert the power cell into { $a1 }.
+you-remove-the-power-cell-from = You remove the power cell from { $a1 }.

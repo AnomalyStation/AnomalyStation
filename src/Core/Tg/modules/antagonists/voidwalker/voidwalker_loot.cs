@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_voidwalker_voidwalker_loot;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,14 +24,14 @@ public partial class obj_item_clothing_head_helmet_skull_cosmic : obj_item_cloth
 
         if (istype(user, typeof(mob_living_basic_voidwalker)))
         {
-            to_chat(user, span_bolddanger(I18n.T("OH GOD NOO!!!! WHYYYYYYYYY??!!! WHO WOULD DO THIS?!!")));
+            to_chat(user, span_bolddanger(I18n.T(Tx.oh_god_noo_whyyyyyyyyy_who_would_do)));
             return dot;
         }
 
         if (!Dm.truthy(uses) || !ishuman(user))
             return dot;
 
-        to_chat(user, span_purple(I18n.T("You begin staring into []...", this)));
+        to_chat(user, span_purple(I18n.T(Tx.you_begin_staring_into, this)));
 
         if (!Dm.truthy(await do_after(user, 10 * SECONDS, this)))
             return dot;
@@ -55,7 +56,7 @@ public partial class obj_item_clothing_head_helmet_skull_cosmic : obj_item_cloth
             await starer.gain_trauma(typeof(datum_brain_trauma_voided_stable));
         }
 
-        to_chat(user, span_purple(I18n.T("And a whole world opens up to you.")));
+        to_chat(user, span_purple(I18n.T(Tx.and_a_whole_world_opens_up_to)));
         playsound(get_turf(user), Dm.resource("sound/effects/curse/curse5.ogg"), 60);
         return dot;
     }

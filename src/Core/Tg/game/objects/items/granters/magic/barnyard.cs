@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_granters_magic_barnyard;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class obj_item_book_granter_action_spell_barnyard : obj_item_book
     {
         if (ishuman(user))
         {
-            to_chat(user, I18n.T("<font size='15' color='red'><b>HORSIE HAS RISEN</b></font>"));
+            to_chat(user, I18n.T(Tx.horsie_has_risen));
             var magic_mask = Dm.@new<obj_item_clothing_mask_animal_horsehead_cursed>(user.drop_location());
             var human_user = (mob_living_carbon_human)user;
             if (!Dm.truthy(await user.dropItemToGround(human_user.wear_mask)))
@@ -29,7 +30,7 @@ public partial class obj_item_book_granter_action_spell_barnyard : obj_item_book
         }
         else
         {
-            to_chat(user, span_notice(I18n.T("I say thee neigh"))); //It still lives here
+            to_chat(user, span_notice(I18n.T(Tx.i_say_thee_neigh))); //It still lives here
         }
     }
 }

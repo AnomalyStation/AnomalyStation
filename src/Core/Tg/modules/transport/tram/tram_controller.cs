@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_transport_tram_tram_controller;
 
 namespace Anomaly.Core.Tg;
 
@@ -125,7 +126,7 @@ public partial class datum_transport_controller_linear_tram : datum_transport_co
     public virtual void gracefully_break(atom bumped_atom = null)
     {
         travel_remaining = 0;
-        bumped_atom.visible_message(span_userdanger(I18n.T("[] crashes into the field violently!", bumped_atom)));
+        bumped_atom.visible_message(span_userdanger(I18n.T(Tx.crashes_into_the_field_violently, bumped_atom)));
         foreach (obj_structure_transport_linear_tram transport_module in Dm.each<obj_structure_transport_linear_tram>(transport_modules))
         {
             transport_module.set_travelling(FALSE);
@@ -188,7 +189,7 @@ public partial class datum_transport_controller_linear_tram : datum_transport_co
         {
             set_status_code(EMERGENCY_STOP, FALSE);
             playsound(paired_cabinet, Dm.resource("sound/machines/synth/synth_yes.ogg"), 40, vary: FALSE, extrarange: SHORT_RANGE_SOUND_EXTRARANGE);
-            Waiting.Detach(paired_cabinet.say(I18n.T("Controller reset.")));
+            Waiting.Detach(paired_cabinet.say(I18n.T(Tx.controller_reset)));
         }
         nav_beacon.tram_loop.start();
         foreach (obj_structure_transport_linear_tram transport_module in Dm.each<obj_structure_transport_linear_tram>(transport_modules)) //only thing everyone needs to know is the new location.
@@ -296,7 +297,7 @@ public partial class datum_transport_controller_linear_tram : datum_transport_co
 
             if (travel_remaining < 39 && announce_cooldown <= world.time) // COOLDOWN_FINISHED(src, announce_cooldown)
             {
-                make_announcement(I18n.T("The next station is: [].", destination_platform));
+                make_announcement(I18n.T(Tx.the_next_station_is, destination_platform));
                 announce_cooldown = world.time + 4 * SECONDS; // COOLDOWN_START(src, announce_cooldown, 4 SECONDS)
             }
 
@@ -338,7 +339,7 @@ public partial class datum_transport_controller_linear_tram : datum_transport_co
         {
             set_status_code(SYSTEM_FAULT, FALSE);
             playsound(paired_cabinet, Dm.resource("sound/machines/synth/synth_yes.ogg"), 40, vary: FALSE, extrarange: SHORT_RANGE_SOUND_EXTRARANGE);
-            Waiting.Detach(paired_cabinet.say(I18n.T("Controller reset.")));
+            Waiting.Detach(paired_cabinet.say(I18n.T(Tx.controller_reset)));
             log_transport(Dm.text("TC: [] position data successfully reset.", specific_transport_id));
         }
         idle_platform = destination_platform;
@@ -365,7 +366,7 @@ public partial class datum_transport_controller_linear_tram : datum_transport_co
         {
             set_status_code(SYSTEM_FAULT, FALSE);
             playsound(paired_cabinet, Dm.resource("sound/machines/synth/synth_yes.ogg"), 40, vary: FALSE, extrarange: SHORT_RANGE_SOUND_EXTRARANGE);
-            Waiting.Detach(paired_cabinet.say(I18n.T("Controller reset.")));
+            Waiting.Detach(paired_cabinet.say(I18n.T(Tx.controller_reset)));
             log_transport(Dm.text("TC: [] position data successfully reset. ", specific_transport_id));
         }
         if (Dm.eq(malf_active, TRANSPORT_LOCAL_FAULT))
@@ -375,7 +376,7 @@ public partial class datum_transport_controller_linear_tram : datum_transport_co
             malf_active = TRANSPORT_SYSTEM_NORMAL;
             throw_chance = Dm.num(Dm.initial(this, (datum_transport_controller_linear p) => p.throw_chance));
             playsound(paired_cabinet, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 60, vary: FALSE, extrarange: SHORT_RANGE_SOUND_EXTRARANGE);
-            Waiting.Detach(paired_cabinet.say(I18n.T("Controller error. Please contact your engineering department.")));
+            Waiting.Detach(paired_cabinet.say(I18n.T(Tx.controller_error_please_contact_your_eng)));
         }
         idle_platform = destination_platform;
         tram_registration.distance_travelled += (travel_trip_length - travel_remaining);
@@ -400,7 +401,7 @@ public partial class datum_transport_controller_linear_tram : datum_transport_co
             if (paired_cabinet != null)
             {
                 playsound(paired_cabinet, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 60, vary: FALSE, extrarange: SHORT_RANGE_SOUND_EXTRARANGE);
-                Waiting.Detach(paired_cabinet.say(I18n.T("Controller error. Please contact your engineering department.")));
+                Waiting.Detach(paired_cabinet.say(I18n.T(Tx.controller_error_please_contact_your_eng)));
             }
             log_transport(Dm.text("TC: [] Transport Controller failed!", specific_transport_id));
         }
@@ -438,7 +439,7 @@ public partial class datum_transport_controller_linear_tram : datum_transport_co
                 set_status_code(SYSTEM_FAULT, FALSE);
                 set_status_code(EMERGENCY_STOP, FALSE);
                 playsound(paired_cabinet, Dm.resource("sound/machines/synth/synth_yes.ogg"), 40, vary: FALSE, extrarange: SHORT_RANGE_SOUND_EXTRARANGE);
-                Waiting.Detach(paired_cabinet.say(I18n.T("Controller reset.")));
+                Waiting.Detach(paired_cabinet.say(I18n.T(Tx.controller_reset)));
                 log_transport(Dm.text("TC: [] Transport Controller reset was requested, but the tram nav data seems correct. Info: nav_pos ([], [], []) idle_pos ([], [], []).", specific_transport_id, nav_beacon.x, nav_beacon.y, nav_beacon.z, idle_platform.x, idle_platform.y, idle_platform.z));
                 return;
             }
@@ -456,7 +457,7 @@ public partial class datum_transport_controller_linear_tram : datum_transport_co
         if (reset_beacon == null)
         {
             playsound(paired_cabinet, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 60, vary: FALSE, extrarange: SHORT_RANGE_SOUND_EXTRARANGE);
-            Waiting.Detach(paired_cabinet.say(I18n.T("Controller reset failed. Contact manufacturer."))); // If you screwed up the tram this bad, I don't even
+            Waiting.Detach(paired_cabinet.say(I18n.T(Tx.controller_reset_failed_contact_manufact))); // If you screwed up the tram this bad, I don't even
             log_transport(Dm.text("TC: [] non-recoverable error! Tram is at ([], [], [] []) and can't find a reset beacon.", specific_transport_id, nav_beacon.x, nav_beacon.y, nav_beacon.z, Dm.truthy(tram_velocity_sign) ? "OUTBOUND" : "INBOUND"));
             message_admins(Dm.text("Tram ID [] is in a non-recoverable error state at ([], [], []). If it's causing problems, delete the controller datum from the 'Reset Tram' proc in the Debug tab.", specific_transport_id, nav_beacon.x, nav_beacon.y, nav_beacon.z));
             return;
@@ -468,7 +469,7 @@ public partial class datum_transport_controller_linear_tram : datum_transport_co
         destination_platform = reset_beacon as obj_effect_landmark_transport_nav_beacon_tram_platform;
         internal_movement_delay = 1.5f;
         playsound(paired_cabinet, Dm.resource("sound/machines/ping.ogg"), 40, vary: FALSE, extrarange: SHORT_RANGE_SOUND_EXTRARANGE);
-        Waiting.Detach(paired_cabinet.say(I18n.T("Peforming controller reset... Navigating to reset point.")));
+        Waiting.Detach(paired_cabinet.say(I18n.T(Tx.peforming_controller_reset_navigating_to)));
         log_transport(Dm.text("TC: [] trip calculation: src: [], [], [] dst: [] [], [], [] = Dir [] Dist [].", specific_transport_id, nav_beacon.x, nav_beacon.y, nav_beacon.z, destination_platform, reset_beacon.x, reset_beacon.y, reset_beacon.z, travel_direction, travel_remaining));
         cycle_doors(CYCLE_CLOSED);
         set_active(TRUE);
@@ -481,7 +482,7 @@ public partial class datum_transport_controller_linear_tram : datum_transport_co
     public virtual void estop()
     {
         playsound(paired_cabinet, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 60, vary: FALSE, extrarange: SHORT_RANGE_SOUND_EXTRARANGE);
-        Waiting.Detach(paired_cabinet.say(I18n.T("Emergency stop activated!")));
+        Waiting.Detach(paired_cabinet.say(I18n.T(Tx.emergency_stop_activated)));
         set_status_code(EMERGENCY_STOP, TRUE);
         log_transport(Dm.text("TC: [] requested emergency stop.", specific_transport_id));
     }
@@ -493,7 +494,7 @@ public partial class datum_transport_controller_linear_tram : datum_transport_co
     public virtual void crash_fx()
     {
         playsound(source: nav_beacon, soundin: Dm.resource("sound/vehicles/car_crash.ogg"), vol: 100, vary: FALSE, falloff_distance: DEFAULT_TRAM_LENGTH);
-        nav_beacon.audible_message(span_userdanger(I18n.T("You hear metal grinding as the tram comes to a sudden, complete stop!")));
+        nav_beacon.audible_message(span_userdanger(I18n.T(Tx.you_hear_metal_grinding_as_the_tram)));
         foreach (mob_living tram_passenger in Dm.each<mob_living>(range(DEFAULT_TRAM_LENGTH - 2, nav_beacon)))
         {
             if (IS_UNCONSCIOUS_OR_CRIT(tram_passenger))
@@ -688,7 +689,7 @@ public partial class datum_transport_controller_linear_tram : datum_transport_co
     // tg: code/modules/transport/tram/tram_controller.dm:663
     public virtual void announce_malf_event()
     {
-        priority_announce(I18n.T("Our automated control system has lost contact with the tram's onboard computer. Please stand by, engineering has been dispatched to the tram to perform a reset."), Dm.text("[] Engineering Division", command_name()));
+        priority_announce(I18n.T(Tx.our_automated_control_system_has_lost_co), Dm.text("[] Engineering Division", command_name()));
     }
 
     // tg: code/modules/transport/tram/tram_controller.dm:666
@@ -829,7 +830,7 @@ public partial class datum_transport_controller_linear_tram : datum_transport_co
         destination_platform = null; // tg assigns the nav beacon to its platform-typed var: the push has no platform to stop at
         log_transport(Dm.text("TC: [] collided at ([], [], []) towards [] ([], [], []) Dir [] Dist [].", specific_transport_id, nav_beacon.x, nav_beacon.y, nav_beacon.z, push_destination, push_destination.x, push_destination.y, push_destination.z, travel_direction, travel_remaining));
         // Don't bother processing crossing signals, where this tram's going there are no signals
-        priority_announce(I18n.T("In a turn of rather peculiar events, it appears that [] has struck an immovable rod. (Don't ask us where it came from.) This has led to a station brakes failure on one of the tram platforms.\n\nOur diligent team of engineers have been informed and they're rushing over - although not quite at the speed of our recently flying tram.\n\nSo while we all look in awe at the universe's mysterious sense of humour, please stand clear of the tracks and remember to stand behind the yellow line.", GLOB.station_name), "Braking News");
+        priority_announce(I18n.T(Tx.in_a_turn_of_rather_peculiar_events, GLOB.station_name), "Braking News");
         set_active(TRUE);
         set_status_code(CONTROLS_LOCKED, TRUE);
         dispatch_transport(destination_platform: push_destination);
@@ -963,27 +964,27 @@ public partial class obj_machinery_transport_tram_controller : obj_machinery_tra
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(has_cover))
         {
-            Dm.append(ref dot, span_notice(I18n.T("The door appears to be [].", Dm.truthy(cover_locked) ? I18n.T("locked. Swipe an ID card to unlock") : I18n.T("unlocked. Swipe an ID card to lock"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_door_appears_to_be, Dm.truthy(cover_locked) ? I18n.T(Tx.locked_swipe_an_id_card_to_unlock) : I18n.T(Tx.unlocked_swipe_an_id_card_to_lock))));
             if (Dm.truthy(panel_open))
             {
-                Dm.append(ref dot, span_notice(I18n.T("It is secured to the tram wall with []", EXAMINE_HINT("bolts."))));
-                Dm.append(ref dot, span_notice(I18n.T("The maintenance panel can be closed with a []", EXAMINE_HINT("screwdriver."))));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_secured_to_the_tram_wall, EXAMINE_HINT("bolts."))));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.the_maintenance_panel_can_be_closed_with, EXAMINE_HINT("screwdriver."))));
             }
             else
             {
-                Dm.append(ref dot, span_notice(I18n.T("The maintenance panel can be opened with a []", EXAMINE_HINT("screwdriver."))));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.the_maintenance_panel_can_be_opened_with, EXAMINE_HINT("screwdriver."))));
             }
         }
 
         if (Dm.truthy(cover_open) || !Dm.truthy(has_cover))
         {
-            Dm.append(ref dot, span_notice(I18n.T("The [] resets the tram controller if a problem occurs or needs to be restarted.", EXAMINE_HINT("yellow reset button"))));
-            Dm.append(ref dot, span_notice(I18n.T("The [] immediately stops the tram, requiring a reset afterwards.", EXAMINE_HINT("red stop button"))));
-            Dm.append(ref dot, span_notice(I18n.T("The cabinet can be closed with a []", EXAMINE_HINT("Right-click."))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_resets_the_tram_controller_if_a, EXAMINE_HINT("yellow reset button"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_immediately_stops_the_tram_requiring, EXAMINE_HINT("red stop button"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_cabinet_can_be_closed_with_a, EXAMINE_HINT("Right-click."))));
         }
         else
         {
-            Dm.append(ref dot, span_notice(I18n.T("The cabinet can be opened with a []", EXAMINE_HINT("Left-click."))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_cabinet_can_be_opened_with_a, EXAMINE_HINT("Left-click."))));
         }
         return dot;
     }
@@ -1012,7 +1013,7 @@ public partial class obj_machinery_transport_tram_controller : obj_machinery_tra
             obj_item_card_id id_card = (user as mob_living)?.get_idcard(TRUE) as obj_item_card_id;
             if (id_card == null)
             {
-                balloon_alert(user, I18n.T("access denied!"));
+                balloon_alert(user, I18n.T(Tx.access_denied));
                 return dot;
             }
 
@@ -1036,7 +1037,7 @@ public partial class obj_machinery_transport_tram_controller : obj_machinery_tra
             obj_item_card_id id_card = (user as mob_living)?.get_idcard(TRUE) as obj_item_card_id;
             if (id_card == null)
             {
-                balloon_alert(user, I18n.T("access denied!"));
+                balloon_alert(user, I18n.T(Tx.access_denied));
                 return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
             }
 
@@ -1066,19 +1067,19 @@ public partial class obj_machinery_transport_tram_controller : obj_machinery_tra
             id_card = user.get_idcard(TRUE) as obj_item_card;
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            balloon_alert(user, I18n.T("access controller damaged!"));
+            balloon_alert(user, I18n.T(Tx.access_controller_damaged));
             return FALSE;
         }
 
         if (Dm.truthy(check_access(id_card)))
         {
             cover_locked = Dm.num(!Dm.truthy(cover_locked));
-            balloon_alert(user, I18n.T("controls []", Dm.truthy(cover_locked) ? I18n.T("locked") : I18n.T("unlocked")));
+            balloon_alert(user, I18n.T(Tx.controls, Dm.truthy(cover_locked) ? I18n.T(Tx.locked) : I18n.T(Tx.unlocked)));
             update_appearance();
             return TRUE;
         }
 
-        balloon_alert(user, I18n.T("access denied!"));
+        balloon_alert(user, I18n.T(Tx.access_denied));
         return FALSE;
     }
 
@@ -1091,12 +1092,12 @@ public partial class obj_machinery_transport_tram_controller : obj_machinery_tra
 
         if (Dm.truthy(panel_open) && Dm.truthy(cover_open))
         {
-            balloon_alert(user, I18n.T("unsecuring..."));
+            balloon_alert(user, I18n.T(Tx.unsecuring));
             tool.play_tool_sound(this);
             if (!Dm.truthy(await tool.use_tool(this, user, 6 * SECONDS)))
                 return dot;
             playsound(loc, Dm.resource("sound/items/deconstruct.ogg"), 50, vary: TRUE);
-            balloon_alert(user, I18n.T("unsecured"));
+            balloon_alert(user, I18n.T(Tx.unsecured));
             await deconstruct(TRUE);
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
@@ -1112,7 +1113,7 @@ public partial class obj_machinery_transport_tram_controller : obj_machinery_tra
 
         tool.play_tool_sound(this);
         panel_open = Dm.num(!Dm.truthy(panel_open));
-        balloon_alert(user, Dm.truthy(panel_open) ? I18n.T("mounting bolts exposed") : I18n.T("mounting bolts hidden"));
+        balloon_alert(user, Dm.truthy(panel_open) ? I18n.T(Tx.mounting_bolts_exposed) : I18n.T(Tx.mounting_bolts_hidden));
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
     }
 
@@ -1248,13 +1249,13 @@ public partial class obj_machinery_transport_tram_controller : obj_machinery_tra
     {
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            balloon_alert(user, I18n.T("already fried!"));
+            balloon_alert(user, I18n.T(Tx.already_fried));
             return FALSE;
         }
         obj_flags = Dm.num(Dm.bitor(obj_flags, EMAGGED));
         cover_locked = FALSE;
         playsound(this, SFX_SPARKS, 100, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
-        balloon_alert(user, I18n.T("access controller shorted"));
+        balloon_alert(user, I18n.T(Tx.access_controller_shorted));
         return TRUE;
     }
 
@@ -1263,7 +1264,7 @@ public partial class obj_machinery_transport_tram_controller : obj_machinery_tra
     {
         if (HAS_SILICON_ACCESS(user) && ((controller_datum.status_bits & SYSTEM_FAULT) != 0 || (controller_datum.status_bits & COMM_ERROR) != 0 || !Dm.truthy(is_operational)))
         {
-            to_chat(user, span_warning(I18n.T("An error code flashes: Communications fault! The [] is not responding to remote inputs!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.an_error_code_flashes_communications_fau, this)));
             return UI_CLOSE;
         }
 
@@ -1336,7 +1337,7 @@ public partial class obj_machinery_transport_tram_controller : obj_machinery_tra
 
         if (Dm.truthy(Dm.bitand(machine_stat, NOPOWER)))
         {
-            visible_message(span_warning(I18n.T("The button doesn't appear to do anything, the []'s power failure status is flashing!", this)), vision_distance: COMBAT_MESSAGE_RANGE);
+            visible_message(span_warning(I18n.T(Tx.the_button_doesnt_appear_to_do_anything, this)), vision_distance: COMBAT_MESSAGE_RANGE);
             return dot;
         }
 
@@ -1473,7 +1474,7 @@ public partial class obj_item_wallframe_tram : obj_item_wallframe
         obj_structure_thermoplastic tram_floor = Dm.locate<obj_structure_thermoplastic>(tram_turf);
         if (tram_floor == null)
         {
-            balloon_alert(user, I18n.T("needs tram!"));
+            balloon_alert(user, I18n.T(Tx.needs_tram));
             return FALSE;
         }
 

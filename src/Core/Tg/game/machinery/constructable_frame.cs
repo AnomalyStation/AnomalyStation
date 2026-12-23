@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_constructable_frame;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class obj_structure_frame : obj_structure
     {
         object dot = await base.examine(user, __extra);
         if (circuit_value != null)
-            Dm.append(ref dot, I18n.T("It has \\a [] installed.", circuit_value));
+            Dm.append(ref dot, I18n.T(Tx.it_has_installed, circuit_value));
         return dot;
     }
 
@@ -109,17 +110,17 @@ public partial class obj_structure_frame : obj_structure
             return NONE;
         if (Dm.truthy(anchored) && Dm.eq(state, FRAME_STATE_EMPTY)) //when using a screwdriver on an incomplete frame(missing components) no point checking for this
         {
-            balloon_alert(user, I18n.T("must be unanchored first!"));
+            balloon_alert(user, I18n.T(Tx.must_be_unanchored_first));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(tool.tool_start_check(user, amount: Dm.eq(tool.tool_behaviour, TOOL_WELDER) ? 1 : 0)))
             return ITEM_INTERACT_BLOCKING;
 
-        balloon_alert(user, I18n.T("disassembling..."));
+        balloon_alert(user, I18n.T(Tx.disassembling));
         user.visible_message(
-            span_warning(I18n.T("[] begins disassembling [].", user, this)),
-            span_notice(I18n.T("You start to disassemble []...", this)),
-            span_hear(I18n.T("You hear banging and clanking.")));
+            span_warning(I18n.T(Tx.begins_disassembling, user, this)),
+            span_notice(I18n.T(Tx.you_start_to_disassemble, this)),
+            span_hear(I18n.T(Tx.you_hear_banging_and_clanking)));
         if (!Dm.truthy(await tool.use_tool(this, user, disassemble_time, amount: Dm.eq(tool.tool_behaviour, TOOL_WELDER) ? 1 : 0, volume: 50)) || !Dm.eq(state, FRAME_STATE_EMPTY))
             return ITEM_INTERACT_BLOCKING;
 
@@ -211,7 +212,7 @@ public partial class obj_structure_frame : obj_structure
         by_hand ??= FALSE;
         if (!istype(board, board_type) || board.build_path == null)
         {
-            balloon_alert(user, I18n.T("invalid board!"));
+            balloon_alert(user, I18n.T(Tx.invalid_board));
             return FALSE;
         }
         if (Dm.truthy(by_hand) && !Dm.truthy(await user.transferItemToLoc(board, this)))
@@ -220,7 +221,7 @@ public partial class obj_structure_frame : obj_structure
             return FALSE;
 
         playsound(this, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE); // tg: code/game/machinery/constructable_frame.dm:151
-        balloon_alert(user, I18n.T("circuit installed"));
+        balloon_alert(user, I18n.T(Tx.circuit_installed));
         circuit_value = board;
         if (Dm.truthy(by_hand))
             // tg: code/game/machinery/constructable_frame.dm:155
@@ -264,7 +265,7 @@ public partial class obj_structure_frame : obj_structure
         }
         else
         {
-            object option = await tgui_input_list(user, I18n.T("Select Circuitboard To Install"), I18n.T(" Available Boards"), circuit_boards);
+            object option = await tgui_input_list(user, I18n.T(Tx.select_circuitboard_to_install), I18n.T(Tx.available_boards), circuit_boards);
             target_board = option == null ? null : circuit_boards[option] as obj_item_circuitboard;
             // Everything still where it should be after the UI closed?
             if (QDELETED(target_board) || QDELETED(this) || QDELETED(user) || !Dm.@in(target_board, replacer.contents) || !Dm.truthy(user.is_holding(replacer)))

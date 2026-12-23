@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mapfluff_ruins_spaceruin_code_meatderelict;
 
 namespace Anomaly.Core.Tg;
 
@@ -74,7 +75,7 @@ public partial class obj_machinery_puzzle_button_meatderelict : obj_machinery_pu
     {
         base.on_puzzle_complete();
         playsound(this, Dm.resource("sound/effects/alert.ogg"), 100, TRUE);
-        visible_message(span_warning(I18n.T("[] lets out an alarm as the lockdown is lifted!", this)));
+        visible_message(span_warning(I18n.T(Tx.lets_out_an_alarm_as_the_lockdown, this)));
     }
 }
 

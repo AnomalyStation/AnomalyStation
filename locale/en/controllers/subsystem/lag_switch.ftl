@@ -1,0 +1,9 @@
+slowmode-timer-has-been-changed-to-secon = Slowmode timer has been changed to { $a1 } seconds by an admin.
+to-increase-performance-observer-freeloo = To increase performance Observer freelook is now disabled. Please use Orbit, Teleport, and Jump to look around.
+observer-freelook-has-been-re-enabled-en = Observer freelook has been re-enabled. Enjoy your wooshing.
+slowmode-for-ic-dead-chat-has-been = Slowmode for IC/dead chat has been enabled with { $a1 } seconds between messages.
+slowmode-for-ic-dead-chat-has-been-2 = Slowmode for IC/dead chat has been disabled by an admin.
+parallax-has-been-disabled-for-performan = Parallax has been disabled for performance concerns.
+parallax-has-been-re-enabled = Parallax has been re-enabled.
+footstep-sounds-have-been-disabled-for-p = Footstep sounds have been disabled for performance concerns.
+footstep-sounds-have-been-re-enabled = Footstep sounds have been re-enabled.

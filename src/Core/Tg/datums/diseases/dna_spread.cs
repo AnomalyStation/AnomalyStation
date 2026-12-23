@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_dna_spread;
 
 namespace Anomaly.Core.Tg;
 
@@ -54,13 +55,13 @@ public partial class datum_disease_dnaspread : datum_disease
                 await affected_mob.emote("cough");
             if (SPT_PROB(0.5f, seconds_per_tick))
             {
-                to_chat(affected_mob, span_danger(I18n.T("Your muscles ache.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_muscles_ache)));
                 if (prob(20))
                     await affected_mob.take_bodypart_damage(1, updating_health: FALSE);
             }
             if (SPT_PROB(0.5f, seconds_per_tick))
             {
-                to_chat(affected_mob, span_danger(I18n.T("Your stomach hurts.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_stomach_hurts)));
                 if (prob(20))
                     await affected_mob.adjust_tox_loss(2, FALSE);
             }
@@ -73,7 +74,7 @@ public partial class datum_disease_dnaspread : datum_disease
                 original_dna = Dm.@new(affected_mob.dna.type) as datum_dna;
                 await affected_mob.dna.copy_dna(original_dna);
 
-                to_chat(affected_mob, span_danger(I18n.T("You don't feel like yourself..")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_dont_feel_like_yourself)));
                 datum_dna transform_dna = (datum_dna)strain_data["dna"];
 
                 await transform_dna.copy_dna(affected_mob.dna, COPY_DNA_SE | COPY_DNA_SPECIES);
@@ -99,7 +100,7 @@ public partial class datum_disease_dnaspread : datum_disease
             Waiting.NoSleep(affected_mob.updateappearance(mutcolor_update: 1));
             Waiting.NoSleep(affected_mob.domutcheck());
 
-            to_chat(affected_mob, span_notice(I18n.T("You feel more like yourself.")));
+            to_chat(affected_mob, span_notice(I18n.T(Tx.you_feel_more_like_yourself)));
         }
         return base.Destroy(force);
     }

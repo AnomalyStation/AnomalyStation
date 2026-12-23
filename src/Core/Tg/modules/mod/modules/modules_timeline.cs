@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mod_modules_modules_timeline;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,7 +43,7 @@ public partial class obj_item_mod_module_eradication_lock : obj_item_mod_module
     public override async DmTask<object> on_use(mob activator = null)
     {
         true_owner_ckey = mod.wearer.ckey;
-        balloon_alert(activator, I18n.T("user remembered"));
+        balloon_alert(activator, I18n.T(Tx.user_remembered));
         playsound(this, Dm.resource("sound/items/pshoom/pshoom.ogg"), 25, TRUE);
         await drain_power(use_energy_cost);
         return null;
@@ -57,7 +58,7 @@ public partial class obj_item_mod_module_eradication_lock : obj_item_mod_module
             return NONE;
         if (user == mod.wearer)
         {
-            to_chat(mod.wearer, span_userdanger(I18n.T("\"MODsuit compromised by timeline inhabitant! Eradicating...\"")));
+            to_chat(mod.wearer, span_userdanger(I18n.T(Tx.modsuit_compromised_by_timeline_inhabita)));
             Dm.@new<obj_structure_chrono_field>(user.loc, user);
         }
         return MOD_CANCEL_ACTIVATE;
@@ -70,7 +71,7 @@ public partial class obj_item_mod_module_eradication_lock : obj_item_mod_module
     {
         if (Dm.truthy(true_owner_ckey) && !Dm.eq(user.ckey, true_owner_ckey))
         {
-            to_chat(mod.wearer, span_userdanger(I18n.T("\"Timeline inhabitant tampering detected! Eradicating...\"")));
+            to_chat(mod.wearer, span_userdanger(I18n.T(Tx.timeline_inhabitant_tampering_detected_e)));
             Dm.@new<obj_structure_chrono_field>(user.loc, user);
             return MOD_CANCEL_REMOVAL;
         }
@@ -85,7 +86,7 @@ public partial class obj_item_mod_module_rewinder : obj_item_mod_module
     // tg: code/modules/mod/modules/modules_timeline.dm:72
     public override async DmTask<object> on_use(mob activator = null)
     {
-        balloon_alert(activator, I18n.T("anchor point set"));
+        balloon_alert(activator, I18n.T(Tx.anchor_point_set));
         playsound(this, Dm.resource("sound/items/modsuit/time_anchor_set.ogg"), 50, TRUE);
         //stops all mods from triggering during rewinding
         foreach (obj_item_mod_module module in Dm.each_cast<obj_item_mod_module>(mod.modules))
@@ -110,7 +111,7 @@ public partial class obj_item_mod_module_rewinder : obj_item_mod_module
     [SignalHandler]
     public virtual object on_activate_block(datum source = null, object user = null)
     {
-        balloon_alert(user as mob, I18n.T("not while rewinding!"));
+        balloon_alert(user as mob, I18n.T(Tx.not_while_rewinding));
         return MOD_CANCEL_ACTIVATE;
     }
 
@@ -119,7 +120,7 @@ public partial class obj_item_mod_module_rewinder : obj_item_mod_module
     [SignalHandler]
     public virtual object on_module_triggered(datum source = null, mob user = null)
     {
-        balloon_alert(user, I18n.T("not while rewinding!"));
+        balloon_alert(user, I18n.T(Tx.not_while_rewinding));
         return MOD_ABORT_USE;
     }
 }
@@ -133,7 +134,7 @@ public partial class obj_item_mod_module_timestopper : obj_item_mod_module
     {
         if (timestop != null)
         {
-            mod.balloon_alert(activator, I18n.T("already freezing time!"));
+            mod.balloon_alert(activator, I18n.T(Tx.already_freezing_time));
             return FALSE;
         }
         return await base.used(activator);
@@ -167,7 +168,7 @@ public partial class obj_item_mod_module_timestopper : obj_item_mod_module
     [SignalHandler]
     public virtual object on_module_triggered(datum source = null)
     {
-        balloon_alert(mod.wearer, I18n.T("not while stopping time!"));
+        balloon_alert(mod.wearer, I18n.T(Tx.not_while_stopping_time));
         return MOD_ABORT_USE;
     }
 
@@ -176,7 +177,7 @@ public partial class obj_item_mod_module_timestopper : obj_item_mod_module
     [SignalHandler]
     public virtual object on_activate_block(datum source = null, object user = null)
     {
-        balloon_alert(user as mob, I18n.T("not while stopping time!"));
+        balloon_alert(user as mob, I18n.T(Tx.not_while_stopping_time));
         return MOD_CANCEL_ACTIVATE;
     }
 }
@@ -191,7 +192,7 @@ public partial class obj_item_mod_module_timeline_jumper : obj_item_mod_module
         area noteleport_check = get_area(mod.wearer) as area;
         if (noteleport_check != null && !Dm.truthy(check_teleport_valid(mod.wearer, get_turf(mod.wearer))))
         {
-            to_chat(activator, span_danger(I18n.T("Some dull, universal force is between you and the [].", phased_mob != null ? I18n.T("current timeline") : I18n.T("stream between timelines"))));
+            to_chat(activator, span_danger(I18n.T(Tx.some_dull_universal_force_is_between_you, phased_mob != null ? I18n.T(Tx.current_timeline) : I18n.T(Tx.stream_between_timelines))));
             return FALSE;
         }
         return await base.used(activator);
@@ -203,7 +204,7 @@ public partial class obj_item_mod_module_timeline_jumper : obj_item_mod_module
         if (phased_mob == null)
         {
             //phasing out
-            mod.visible_message(span_warning(I18n.T("[] leaps out of the timeline!", mod.wearer)));
+            mod.visible_message(span_warning(I18n.T(Tx.leaps_out_of_the_timeline, mod.wearer)));
             await mod.wearer.SetAllImmobility(0);
             await mod.wearer.set_stamina_loss(0);
             phased_mob = Dm.@new<obj_effect_dummy_phased_mob_chrono>(get_turf(mod.wearer.loc), mod.wearer);
@@ -215,7 +216,7 @@ public partial class obj_item_mod_module_timeline_jumper : obj_item_mod_module
             await phased_mob.eject_jaunter();
             phased_mob = null;
             UnregisterSignal(mod, COMSIG_MOD_ACTIVATE);
-            mod.visible_message(span_warning(I18n.T("[] drops into the timeline!", mod.wearer)));
+            mod.visible_message(span_warning(I18n.T(Tx.drops_into_the_timeline, mod.wearer)));
         }
 
         //probably justifies its own sound but whatever
@@ -229,7 +230,7 @@ public partial class obj_item_mod_module_timeline_jumper : obj_item_mod_module
     public virtual object on_activate_block(datum source = null, object user = null)
     {
         //has to be a to_chat because you're phased out.
-        to_chat(user, span_warning(I18n.T("Deactivating your suit while inbetween timelines would be a very bad idea.")));
+        to_chat(user, span_warning(I18n.T(Tx.deactivating_your_suit_while_inbetween_t)));
         return MOD_CANCEL_ACTIVATE;
     }
 }
@@ -285,7 +286,7 @@ public partial class obj_item_mod_module_tem : obj_item_mod_module
         if (field.tem != null)
         {
             if (field.captured != null)
-                balloon_alert(mod.wearer, I18n.T("already has connection!"));
+                balloon_alert(mod.wearer, I18n.T(Tx.already_has_connection));
             field_disconnect(field);
             return;
         }
@@ -293,7 +294,7 @@ public partial class obj_item_mod_module_tem : obj_item_mod_module
         this.field = field;
         field.tem = this;
         if (field.captured != null)
-            balloon_alert(mod.wearer, I18n.T("connection estabilished"));
+            balloon_alert(mod.wearer, I18n.T(Tx.connection_estabilished));
     }
 
     /**
@@ -312,7 +313,7 @@ public partial class obj_item_mod_module_tem : obj_item_mod_module
             if (field.tem == this)
                 field.tem = null;
             if (field.captured != null)
-                balloon_alert(mod.wearer, I18n.T("connection lost!"));
+                balloon_alert(mod.wearer, I18n.T(Tx.connection_lost));
         }
         this.field = null;
         startpos = null;
@@ -384,7 +385,7 @@ public partial class obj_structure_chrono_field : obj_structure
             mob_underlay.layer = FLOAT_LAYER;
             update_appearance();
 
-            desc = Dm.text("[]<br>[]", Dm.initial(this, (obj_structure_chrono_field p) => p.desc), span_info(I18n.T("It appears to contain [].", target.name)));
+            desc = Dm.text("[]<br>[]", Dm.initial(this, (obj_structure_chrono_field p) => p.desc), span_info(I18n.T(Tx.it_appears_to_contain, target.name)));
         }
 
         START_PROCESSING(SSobj, this);
@@ -434,7 +435,7 @@ public partial class obj_structure_chrono_field : obj_structure
         }
         else if (timetokill <= 0)
         {
-            to_chat(captured, span_notice(I18n.T("As the last essence of your being is erased from time, you are taken back to your most enjoyable memory. You feel happy...")));
+            to_chat(captured, span_notice(I18n.T(Tx.as_the_last_essence_of_your_being)));
             mob_dead_observer ghost = captured.ghostize(can_reenter_corpse: TRUE) as mob_dead_observer;
             if (captured.mind != null)
             {

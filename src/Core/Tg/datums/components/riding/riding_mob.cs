@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_riding_riding_mob;
 
 namespace Anomaly.Core.Tg;
 
@@ -373,13 +374,13 @@ public partial class datum_component_riding_creature_human : datum_component_rid
             Waiting.NoSleep(rider.Paralyze(1 * SECONDS));
             Waiting.NoSleep(rider.Knockdown(4 * SECONDS));
             human_parent.visible_message(
-                span_danger(I18n.T("[] topples off of [] as they both fall to the ground!", rider, human_parent)),
-                span_warning(I18n.T("You fall to the ground, bringing [] with you!", rider)),
+                span_danger(I18n.T(Tx.topples_off_of_as_they_both_fall, rider, human_parent)),
+                span_warning(I18n.T(Tx.you_fall_to_the_ground_bringing_with, rider)),
                 span_hear("You hear two consecutive thuds."),
                 COMBAT_MESSAGE_RANGE,
                 ignored_mobs: rider,
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
-            to_chat(rider, span_danger(I18n.T("[] falls to the ground, bringing you with []!", human_parent, human_parent.p_them())));
+            to_chat(rider, span_danger(I18n.T(Tx.falls_to_the_ground_bringing_you_with, human_parent, human_parent.p_them())));
         }
     }
 
@@ -420,8 +421,8 @@ public partial class datum_component_riding_creature_human : datum_component_rid
         Waiting.NoSleep(rider.Paralyze(1 * SECONDS));
         Waiting.NoSleep(rider.Knockdown(4 * SECONDS));
         rider.visible_message(
-            span_warning(I18n.T("[] pushes [] off of []!", seat, rider, seat.p_them())),
-            span_warning(I18n.T("[] pushes you off of []!", seat, seat.p_them())));
+            span_warning(I18n.T(Tx.pushes_off_of, seat, rider, seat.p_them())),
+            span_warning(I18n.T(Tx.pushes_you_off_of, seat, seat.p_them())));
     }
 }
 
@@ -440,7 +441,7 @@ public partial class datum_component_riding_creature_cyborg : datum_component_ri
         if (!Dm.truthy(dot) && Dm.truthy(consequences))
         {
             Unbuckle(rider);
-            to_chat(rider, span_warning(I18n.T("You can't grab onto [] with no hands!", robot_parent)));
+            to_chat(rider, span_warning(I18n.T(Tx.you_cant_grab_onto_with_no_hands, robot_parent)));
         }
         return dot;
     }

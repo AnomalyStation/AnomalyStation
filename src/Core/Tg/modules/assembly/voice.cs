@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_assembly_voice;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,7 +40,7 @@ public partial class obj_item_assembly_voice : obj_item_assembly
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Use a multitool to swap between \"inclusive\", \"exclusive\", \"recognizer\", and \"voice sensor\" mode.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.use_a_multitool_to_swap_between_inclusiv)));
         return dot;
     }
 
@@ -74,19 +75,19 @@ public partial class obj_item_assembly_voice : obj_item_assembly
         {
             recorded = Dm.str(raw_message);
             listening = FALSE;
-            await say(I18n.T("Activation message is '[]'.", recorded), sanitize: FALSE, language: message_language);
+            await say(I18n.T(Tx.activation_message_is, recorded), sanitize: FALSE, language: message_language);
         }
         else if (mode == EXCLUSIVE_MODE)
         {
             recorded = Dm.str(raw_message);
             listening = FALSE;
-            await say(I18n.T("Activation message is '[]'.", recorded), sanitize: FALSE, language: message_language);
+            await say(I18n.T(Tx.activation_message_is, recorded), sanitize: FALSE, language: message_language);
         }
         else if (mode == RECOGNIZER_MODE)
         {
             recorded = Dm.str(speaker.get_voice());
             listening = FALSE;
-            await say(I18n.T("Your voice pattern is saved."), language: message_language);
+            await say(I18n.T(Tx.your_voice_pattern_is_saved), language: message_language);
         }
         else if (mode == VOICE_SENSOR_MODE)
         {
@@ -128,7 +129,7 @@ public partial class obj_item_assembly_voice : obj_item_assembly
     // tg: code/modules/assembly/voice.dm:92
     public virtual void send_pulse()
     {
-        visible_message(I18n.T("clicks."), visible_message_flags: EMOTE_MESSAGE);
+        visible_message(I18n.T(Tx.clicks), visible_message_flags: EMOTE_MESSAGE);
         playsound(this, Dm.resource("sound/effects/whirthunk.ogg"), 30);
         _addtimer(Dm.@new<datum_callback>(this, nameof(pulse)), 2 * SECONDS, file: "code/modules/assembly/voice.dm", line: 95);
     }
@@ -139,7 +140,7 @@ public partial class obj_item_assembly_voice : obj_item_assembly
         await base.multitool_act(user, tool);
         mode = Dm.mod(Dm.num(mode), modes.Count);
         mode++;
-        to_chat(user, span_notice(I18n.T("You set [] into [] mode.", this, modes[Dm.num(mode)])));
+        to_chat(user, span_notice(I18n.T(Tx.you_set_into_mode, this, modes[Dm.num(mode)])));
         listening = FALSE;
         recorded = "";
         return TRUE;
@@ -151,7 +152,7 @@ public partial class obj_item_assembly_voice : obj_item_assembly
         if (!Dm.truthy(secured) || holder != null)
             return FALSE;
         listening = Dm.num(!Dm.truthy(listening));
-        await say(I18n.T("[] recording input.", Dm.truthy(listening) ? I18n.T("Now") : I18n.T("No longer")));
+        await say(I18n.T(Tx.recording_input, Dm.truthy(listening) ? I18n.T(Tx.now) : I18n.T(Tx.no_longer)));
         return TRUE;
     }
 

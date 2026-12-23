@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_debuffs_choke;
 
 namespace Anomaly.Core.Tg;
 
@@ -70,8 +71,8 @@ public partial class datum_status_effect_choke : datum_status_effect
         choke_loop = Dm.@new<datum_looping_sound_choking>(owner);
         check_audio_state();
 
-        owner.visible_message(span_bolddanger(I18n.T("[] tries to speak, but can't! They're choking!", owner)),
-            span_userdanger(I18n.T("You try to breathe, but there's a block! You're choking!")));
+        owner.visible_message(span_bolddanger(I18n.T(Tx.tries_to_speak_but_cant_theyre_choking, owner)),
+            span_userdanger(I18n.T(Tx.you_try_to_breathe_but_theres_a)));
 
         //barticles
         if (Dm.truthy(flaming))
@@ -168,7 +169,7 @@ public partial class datum_status_effect_choke : datum_status_effect
     // tg: code/datums/status_effects/debuffs/choke.dm:124
     public override object get_examine_text(mob examiner = null)
     {
-        return span_boldwarning(I18n.T("[] [] choking!", owner.p_They(), owner.p_are()));
+        return span_boldwarning(I18n.T(Tx.choking, owner.p_They(), owner.p_are()));
     }
 
     // tg: code/datums/status_effects/debuffs/choke.dm:127
@@ -232,7 +233,7 @@ public partial class datum_status_effect_choke : datum_status_effect
     [SignalHandler]
     public virtual object attempt_eat(mob source = null, atom eating = null)
     {
-        source.balloon_alert(source, I18n.T("can't get it down!"));
+        source.balloon_alert(source, I18n.T(Tx.cant_get_it_down));
         return BLOCK_EAT_ATTEMPT;
     }
 
@@ -259,12 +260,12 @@ public partial class datum_status_effect_choke : datum_status_effect
             return;
         if (Dm.truthy(DOING_INTERACTION_WITH_TARGET(aggressor, victim)))
         {
-            victim.balloon_alert(aggressor, I18n.T("already helping!"));
+            victim.balloon_alert(aggressor, I18n.T(Tx.already_helping));
             return;
         }
         if (Dm.truthy(DOING_INTERACTION(aggressor, "heimlich")))
         {
-            victim.balloon_alert(aggressor, I18n.T("already helping someone!"));
+            victim.balloon_alert(aggressor, I18n.T(Tx.already_helping_someone));
             return;
         }
 
@@ -274,20 +275,20 @@ public partial class datum_status_effect_choke : datum_status_effect
         // I want the thing to look vaugely like the heimlich. Sue me
         await victim.setDir(aggressor.dir);
 
-        string hand_name = I18n.T("hand");
+        string hand_name = I18n.T(Tx.hand);
         if (!iscarbon(aggressor))
-            hand_name = I18n.T("paw"); // Fuck you
+            hand_name = I18n.T(Tx.paw); // Fuck you
 
         mob_living livin_victim = (mob_living)victim;
         if (iscarbon(aggressor) && Dm.eq(livin_victim.body_position, STANDING_UP))
         {
-            owner.visible_message(span_warning(I18n.T("[] wraps [] arms around []'s stomach, and begins thrusting [] fists towards themselves!", aggressor, aggressor.p_their(), victim, aggressor.p_their())),
-                span_boldwarning(I18n.T("[] wraps [] arms around you, and begins thrusting their hands into your chest. [] that hurts!", aggressor, aggressor.p_their(), capitalize(GLOB.deity))));
+            owner.visible_message(span_warning(I18n.T(Tx.wraps_arms_around_s_stomach_and_begins, aggressor, aggressor.p_their(), victim, aggressor.p_their())),
+                span_boldwarning(I18n.T(Tx.wraps_arms_around_you_and_begins_thrusti, aggressor, aggressor.p_their(), capitalize(GLOB.deity))));
         }
         else
         {
-            owner.visible_message(span_warning(I18n.T("[] places [] []s on []'s back, and begins forcefully striking it!", aggressor, aggressor.p_their(), hand_name, victim)),
-                span_boldwarning(I18n.T("You feel []'s []s on your back, and then repeated striking!", aggressor, hand_name)));
+            owner.visible_message(span_warning(I18n.T(Tx.places_s_on_s_back_and_begins, aggressor, aggressor.p_their(), hand_name, victim)),
+                span_boldwarning(I18n.T(Tx.you_feel_s_s_on_your_back, aggressor, hand_name)));
         }
 
         if (!Dm.truthy(await do_after(aggressor, 7 * SECONDS, victim, extra_checks: Dm.@new<datum_callback>(this, nameof(thrusting_continues), victim, aggressor), interaction_key: "heimlich")))
@@ -298,8 +299,8 @@ public partial class datum_status_effect_choke : datum_status_effect
         await aggressor.stop_pulling();
 
         atom_movable choking_on = choking_on_ref?.resolve() as atom_movable;
-        owner.visible_message(span_green(I18n.T("[] vomits up []. [] gonna make it!", victim, choking_on, victim.p_Theyre())),
-            span_green(I18n.T("You vomit up that accursed blockage. YOU CAN BREATHE! The broken chest is a hell of a price to pay.")));
+        owner.visible_message(span_green(I18n.T(Tx.vomits_up_gonna_make_it, victim, choking_on, victim.p_Theyre())),
+            span_green(I18n.T(Tx.you_vomit_up_that_accursed_blockage_you)));
         if (iscarbon(victim))
         {
             mob_living_carbon carbon_victim = (mob_living_carbon)victim;
@@ -336,7 +337,7 @@ public partial class datum_status_effect_choke : datum_status_effect
             }
             if (free_hands < 2)
             {
-                victim.balloon_alert(aggressor, I18n.T("need 2 free hands!"));
+                victim.balloon_alert(aggressor, I18n.T(Tx.need_2_free_hands));
                 return FALSE;
             }
         }
@@ -346,7 +347,7 @@ public partial class datum_status_effect_choke : datum_status_effect
             mob_living_carbon carbon_victim = (mob_living_carbon)victim;
             if (carbon_victim.stat == DEAD || HAS_TRAIT(carbon_victim, TRAIT_FAKEDEATH))
             {
-                victim.balloon_alert(aggressor, I18n.T("too late..."));
+                victim.balloon_alert(aggressor, I18n.T(Tx.too_late));
                 return FALSE;
             }
         }
@@ -359,21 +360,21 @@ public partial class datum_status_effect_choke : datum_status_effect
             // This check isn't valid at first because it looks dumb if other things fail
             if (victim.pulledby != aggressor)
             {
-                victim.balloon_alert(aggressor, I18n.T("must be able to move them!"));
+                victim.balloon_alert(aggressor, I18n.T(Tx.must_be_able_to_move_them));
                 return FALSE;
             }
 
             // Similarly, but also this is a burden of knowhow that's cringe
             if (!Dm.eq(aggressor.dir, get_dir(aggressor, victim)))
             {
-                victim.balloon_alert(aggressor, I18n.T("must be facing them!"));
+                victim.balloon_alert(aggressor, I18n.T(Tx.must_be_facing_them));
                 return FALSE;
             }
 
             // See above
             if (!Dm.eq(victim.dir, aggressor.dir))
             {
-                victim.balloon_alert(aggressor, I18n.T("must be facing the same way!"));
+                victim.balloon_alert(aggressor, I18n.T(Tx.must_be_facing_the_same_way));
                 return FALSE;
             }
         }

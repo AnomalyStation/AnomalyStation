@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_dice;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,7 +47,7 @@ public partial class obj_item_storage_dice : obj_item_storage
     // tg: code/game/objects/items/dice.dm:33
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is gambling with death! It looks like [] trying to commit suicide!", user, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_gambling_with_death_it_looks_like, user, user.p_theyre())));
         return OXYLOSS;
     }
 }
@@ -125,9 +126,9 @@ public partial class obj_item_dice : obj_item
         float fake_result = roll(sides); //Daredevil isn't as good as he used to be
         object comment = "";
         if (sides > MIN_SIDES_ALERT && Dm.eq(result, 1))  // less comment spam
-            comment = I18n.T("Ouch, bad luck.");
+            comment = I18n.T(Tx.ouch_bad_luck);
         if (sides == 20 && Dm.eq(result, 20))
-            comment = I18n.T("NAT 20!");
+            comment = I18n.T(Tx.nat_20);
         update_appearance();
         result = manipulate_result(result);
         if (special_faces.len == sides)
@@ -141,12 +142,12 @@ public partial class obj_item_dice : obj_item
         if (Dm.truthy(in_hand)) //Dice was rolled in someone's hand
         {
             user.visible_message(
-                span_notice(I18n.T("[] rolls []. It lands on []. []", user, this, result, comment)),
-                span_notice(I18n.T("You roll []. It lands on []. []", this, result, comment)),
-                span_hear(I18n.T("You hear [] rolling, it sounds like a [].", this, fake_result)));
+                span_notice(I18n.T(Tx.rolls_it_lands_on, user, this, result, comment)),
+                span_notice(I18n.T(Tx.you_roll_it_lands_on, this, result, comment)),
+                span_hear(I18n.T(Tx.you_hear_rolling_it_sounds_like_a, this, fake_result)));
         }
         else
-            visible_message(span_notice(I18n.T("[] rolls to a stop, landing on []. []", this, result, comment)));
+            visible_message(span_notice(I18n.T(Tx.rolls_to_a_stop_landing_on, this, result, comment)));
 
         return dot;
     }
@@ -181,7 +182,7 @@ public partial class obj_item_dice : obj_item
     // tg: code/game/objects/items/dice.dm:129
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is gambling with death! It looks like [] trying to commit suicide!", user, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_gambling_with_death_it_looks_like, user, user.p_theyre())));
         return OXYLOSS;
     }
 }
@@ -207,7 +208,7 @@ public partial class obj_item_dice_d6_space : obj_item_dice_d6
     {
         object dot = base.Initialize(mapload, __extra);
         if (prob(10))
-            name = I18n.T("spess cube");
+            name = I18n.T(Tx.spess_cube);
         return dot;
     }
 }
@@ -265,7 +266,7 @@ public partial class obj_item_dice_d20_fate : obj_item_dice_d20
         in_hand ??= FALSE;
         if (!(roll_cd <= world.time)) // COOLDOWN_FINISHED(src, roll_cd), inline
         {
-            to_chat(user, span_warning(I18n.T("Hold on, [] isn't caught up with your last roll!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.hold_on_isnt_caught_up_with_your, this)));
             return null;
         }
 
@@ -275,7 +276,7 @@ public partial class obj_item_dice_d20_fate : obj_item_dice_d20
 
         if (!ishuman(user) || user.mind == null || Dm.truthy(IS_WIZARD(user)))
         {
-            to_chat(user, span_warning(I18n.T("You feel the magic of the dice is restricted to ordinary humans!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_feel_the_magic_of_the_dice)));
             return dot;
         }
 
@@ -283,7 +284,7 @@ public partial class obj_item_dice_d20_fate : obj_item_dice_d20
             used = TRUE;
 
         var selected_turf = get_turf(this) as turf;
-        selected_turf.visible_message(span_userdanger(I18n.T("[] flares briefly.", this)));
+        selected_turf.visible_message(span_userdanger(I18n.T(Tx.flares_briefly, this)));
 
         _addtimer(Dm.@new<datum_callback>(this, nameof(effect), user, dot), 1 * SECONDS, file: "code/game/objects/items/dice.dm", line: 325);
         roll_cd = world.time + 2.5f * SECONDS; // COOLDOWN_START(src, roll_cd, 2.5 SECONDS), inline
@@ -296,7 +297,7 @@ public partial class obj_item_dice_d20_fate : obj_item_dice_d20
         await base.equipped__proc(user, slot, initial);
         if (!ishuman(user) || user.mind == null || Dm.truthy(IS_WIZARD(user)))
         {
-            to_chat(user, span_warning(I18n.T("You feel the magic of the dice is restricted to ordinary humans! You should leave it alone.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_feel_the_magic_of_the_dice_2)));
             await user.dropItemToGround(this);
         }
     }
@@ -309,19 +310,19 @@ public partial class obj_item_dice_d20_fate : obj_item_dice_d20
         {
             case 1:
                 //Dust
-                selected_turf.visible_message(span_userdanger(I18n.T("[] turns to dust!", user)));
+                selected_turf.visible_message(span_userdanger(I18n.T(Tx.turns_to_dust, user)));
                 user.investigate_log("has been dusted by a die of fate.", INVESTIGATE_DEATHS);
                 await user.dust();
                 break;
             case 2:
                 //Death
-                selected_turf.visible_message(span_userdanger(I18n.T("[] suddenly dies!", user)));
+                selected_turf.visible_message(span_userdanger(I18n.T(Tx.suddenly_dies, user)));
                 user.investigate_log("has been killed by a die of fate.", INVESTIGATE_DEATHS);
                 await user.death();
                 break;
             case 3:
                 //Swarm of creatures
-                selected_turf.visible_message(span_userdanger(I18n.T("A swarm of creatures surrounds []!", user)));
+                selected_turf.visible_message(span_userdanger(I18n.T(Tx.a_swarm_of_creatures_surrounds, user)));
                 foreach (object direction in Dm.each(GLOB.alldirs))
                 {
                     var stepped_turf = get_step(get_turf(user), Dm.num(direction)) as turf;
@@ -331,24 +332,24 @@ public partial class obj_item_dice_d20_fate : obj_item_dice_d20
                 break;
             case 4:
                 //Destroy Equipment
-                selected_turf.visible_message(span_userdanger(I18n.T("Everything [] is holding and wearing disappears!", user)));
+                selected_turf.visible_message(span_userdanger(I18n.T(Tx.everything_is_holding_and_wearing_disapp, user)));
                 object belongings = user.get_all_gear(NONE); //don't delete prosthetics or abstract items.
                 QDEL_LIST(belongings);
                 break;
             case 5:
                 //Monkeying
-                selected_turf.visible_message(span_userdanger(I18n.T("[] transforms into a monkey!", user)));
+                selected_turf.visible_message(span_userdanger(I18n.T(Tx.transforms_into_a_monkey, user)));
                 user.monkeyize();
                 break;
             case 6:
                 //Cut speed
-                selected_turf.visible_message(span_userdanger(I18n.T("[] starts moving slower!", user)));
+                selected_turf.visible_message(span_userdanger(I18n.T(Tx.starts_moving_slower, user)));
                 await user.add_movespeed_modifier(typeof(datum_movespeed_modifier_die_of_fate));
                 break;
             case 7:
             {
                 //Throw
-                selected_turf.visible_message(span_userdanger(I18n.T("Unseen forces throw []!", user)));
+                selected_turf.visible_message(span_userdanger(I18n.T(Tx.unseen_forces_throw, user)));
                 await user.Stun(60);
                 await user.adjust_brute_loss(50);
                 object throw_dir = pick(GLOB.cardinals);
@@ -358,39 +359,39 @@ public partial class obj_item_dice_d20_fate : obj_item_dice_d20
             }
             case 8:
                 //Fuel tank Explosion
-                selected_turf.visible_message(span_userdanger(I18n.T("An explosion bursts into existence around []!", user)));
+                selected_turf.visible_message(span_userdanger(I18n.T(Tx.an_explosion_bursts_into_existence_aroun, user)));
                 await explosion(get_turf(user) as atom, devastation_range: -1, light_impact_range: 2, flame_range: 2, explosion_cause: this);
                 break;
             case 9:
             {
                 //Cold
                 var cold = Dm.@new<datum_disease_cold>();
-                selected_turf.visible_message(span_userdanger(I18n.T("[] looks a little under the weather!", user)));
+                selected_turf.visible_message(span_userdanger(I18n.T(Tx.looks_a_little_under_the_weather, user)));
                 await user.ForceContractDisease(cold, FALSE, TRUE);
                 break;
             }
             case 10:
                 //Nothing
-                selected_turf.visible_message(span_userdanger(I18n.T("Nothing seems to happen.")));
+                selected_turf.visible_message(span_userdanger(I18n.T(Tx.nothing_seems_to_happen)));
                 break;
             case 11:
             {
                 //Cookie
-                selected_turf.visible_message(span_userdanger(I18n.T("A cookie appears out of thin air!")));
+                selected_turf.visible_message(span_userdanger(I18n.T(Tx.a_cookie_appears_out_of_thin_air)));
                 var ooh_a_cookie = Dm.@new<obj_item_food_cookie>(drop_location());
                 await do_smoke(0, this, drop_location());
-                ooh_a_cookie.name = I18n.T("Cookie of Fate");
+                ooh_a_cookie.name = I18n.T(Tx.cookie_of_fate);
                 break;
             }
             case 12:
                 //Healing
-                selected_turf.visible_message(span_userdanger(I18n.T("[] looks very healthy!", user)));
+                selected_turf.visible_message(span_userdanger(I18n.T(Tx.looks_very_healthy, user)));
                 await user.revive(ADMIN_HEAL_ALL);
                 break;
             case 13:
             {
                 //Mad Dosh
-                selected_turf.visible_message(span_userdanger(I18n.T("Mad dosh shoots out of []!", this)));
+                selected_turf.visible_message(span_userdanger(I18n.T(Tx.mad_dosh_shoots_out_of, this)));
                 var Start = get_turf(this);
                 foreach (object direction in Dm.each(GLOB.alldirs))
                 {
@@ -409,45 +410,45 @@ public partial class obj_item_dice_d20_fate : obj_item_dice_d20
             }
             case 14:
                 //Free Gun
-                selected_turf.visible_message(span_userdanger(I18n.T("An impressive gun appears!")));
+                selected_turf.visible_message(span_userdanger(I18n.T(Tx.an_impressive_gun_appears)));
                 await do_smoke(0, this, drop_location());
                 Dm.@new<obj_item_gun_ballistic_revolver_mateba>(drop_location());
                 break;
             case 15:
                 //Random One-use spellbook
-                selected_turf.visible_message(span_userdanger(I18n.T("A magical looking book drops to the floor!")));
+                selected_turf.visible_message(span_userdanger(I18n.T(Tx.a_magical_looking_book_drops_to_the)));
                 await do_smoke(0, this, drop_location());
                 Dm.@new<obj_item_book_granter_action_spell_random>(drop_location());
                 break;
             case 16:
             {
                 //Servant & Servant Summon
-                selected_turf.visible_message(span_userdanger(I18n.T("[] ripples with newfound magical power!", user)));
+                selected_turf.visible_message(span_userdanger(I18n.T(Tx.ripples_with_newfound_magical_power, user)));
                 var summon_servant = await Dm.new_async(typeof(datum_action_cooldown_spell_summon_mob_dice), (object)user.mind ?? user) as datum_action_cooldown_spell_summon_mob_dice;
                 await summon_servant.Grant(user);
                 break;
             }
             case 17:
                 //Tator Kit
-                selected_turf.visible_message(span_userdanger(I18n.T("A suspicious box appears!")));
+                selected_turf.visible_message(span_userdanger(I18n.T(Tx.a_suspicious_box_appears)));
                 Dm.@new<obj_item_storage_box_syndicate_bundle_a>(drop_location());
                 await do_smoke(0, this, drop_location());
                 break;
             case 18:
                 //Captain ID
-                selected_turf.visible_message(span_userdanger(I18n.T("A golden identification card appears!")));
+                selected_turf.visible_message(span_userdanger(I18n.T(Tx.a_golden_identification_card_appears)));
                 Dm.@new<obj_item_card_id_advanced_gold_captains_spare>(drop_location());
                 await do_smoke(0, this, drop_location());
                 break;
             case 19:
                 //Instrinct Resistance
-                selected_turf.visible_message(span_userdanger(I18n.T("[] looks very robust!", user)));
+                selected_turf.visible_message(span_userdanger(I18n.T(Tx.looks_very_robust, user)));
                 MODIFY_PHYSIOLOGY(user, BRUTE, 0.5f);
                 MODIFY_PHYSIOLOGY(user, BURN, 0.5f);
                 break;
             case 20:
                 //Free wizard!
-                selected_turf.visible_message(span_userdanger(I18n.T("Magic flows out of [] and into []!", this, user)));
+                selected_turf.visible_message(span_userdanger(I18n.T(Tx.magic_flows_out_of_and_into, this, user)));
                 await user.mind.make_wizard();
                 break;
         }

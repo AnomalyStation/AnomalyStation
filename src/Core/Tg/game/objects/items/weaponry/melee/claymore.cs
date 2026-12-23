@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_weaponry_melee_claymore;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,7 +41,7 @@ public partial class obj_item_claymore : obj_item
     // tg: code/game/objects/items/weaponry/melee/claymore.dm:45
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is falling on []! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_falling_on_it_looks_like_trying, user, this, user.p_theyre())));
         return BRUTELOSS;
     }
 
@@ -89,7 +90,7 @@ public partial class obj_item_claymore_highlander : obj_item_claymore
         if (nuke_disk != null)
         {
             Waiting.NoSleep(nuke_disk.forceMove(get_turf(this)));
-            nuke_disk.visible_message(span_warning(I18n.T("The nuke disk is vulnerable!")));
+            nuke_disk.visible_message(span_warning(I18n.T(Tx.the_nuke_disk_is_vulnerable)));
             nuke_disk = null;
         }
         STOP_PROCESSING(SSobj, this);
@@ -113,14 +114,14 @@ public partial class obj_item_claymore_highlander : obj_item_claymore
     public override async DmTask<object> pickup(mob user = null)
     {
         object dot = await base.pickup(user);
-        to_chat(user, span_notice(I18n.T("The power of Scotland protects you! You are shielded from all stuns and knockdowns.")));
+        to_chat(user, span_notice(I18n.T(Tx.the_power_of_scotland_protects_you_you)));
         var living = user as mob_living;
         living.ignore_slowdown(HIGHLANDER_TRAIT);
         await living.add_stun_absorption(
             source: HIGHLANDER_TRAIT,
-            message: span_warning(I18n.T("%EFFECT_OWNER is protected by the power of Scotland!")),
-            self_message: span_boldwarning(I18n.T("The power of Scotland absorbs the stun!")),
-            examine_message: span_warning(I18n.T("%EFFECT_OWNER_THEYRE protected by the power of Scotland!")));
+            message: span_warning(I18n.T(Tx.effect_owner_is_protected_by_the_power)),
+            self_message: span_boldwarning(I18n.T(Tx.the_power_of_scotland_absorbs_the_stun)),
+            examine_message: span_warning(I18n.T(Tx.effect_owner_theyre_protected_by_the_pow)));
         return dot;
     }
 
@@ -138,9 +139,9 @@ public partial class obj_item_claymore_highlander : obj_item_claymore
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        dot.Add(I18n.T("It has [] scratched into the blade.", notches == 0 ? "nothing" : I18n.T("[] notches", notches)));
+        dot.Add(I18n.T(Tx.it_has_scratched_into_the_blade, notches == 0 ? "nothing" : I18n.T(Tx.notches, notches)));
         if (nuke_disk != null)
-            dot.Add(span_boldwarning(I18n.T("It's holding the nuke disk!")));
+            dot.Add(span_boldwarning(I18n.T(Tx.its_holding_the_nuke_disk)));
         return dot;
     }
 
@@ -152,7 +153,7 @@ public partial class obj_item_claymore_highlander : obj_item_claymore
         {
             await user.fully_heal(); //STEAL THE LIFE OF OUR FALLEN FOES
             await add_notch(user);
-            target.visible_message(span_warning(I18n.T("[] crumbles to dust beneath []'s blows!", target, user)), span_userdanger(I18n.T("As you fall, your body crumbles to dust!")));
+            target.visible_message(span_warning(I18n.T(Tx.crumbles_to_dust_beneath_s_blows, target, user)), span_userdanger(I18n.T(Tx.as_you_fall_your_body_crumbles_to)));
             target.investigate_log("has been dusted by a highlander claymore.", INVESTIGATE_DEATHS);
             await target.dust();
         }
@@ -181,10 +182,10 @@ public partial class obj_item_claymore_highlander : obj_item_claymore
 
         if (closest_victim == null)
         {
-            to_chat(user, span_warning(I18n.T("[] thrums for a moment and falls dark. Perhaps there's nobody nearby.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.thrums_for_a_moment_and_falls_dark, this)));
             return null;
         }
-        to_chat(user, span_danger(I18n.T("[] thrums and points to the [].", this, dir2text(get_dir(user, closest_victim)))));
+        to_chat(user, span_danger(I18n.T(Tx.thrums_and_points_to_the, this, dir2text(get_dir(user, closest_victim)))));
         return null;
     }
 
@@ -204,53 +205,53 @@ public partial class obj_item_claymore_highlander : obj_item_claymore
         switch ((int)notches)
         {
             case 1:
-                to_chat(user, span_notice(I18n.T("Your first kill - hopefully one of many. You scratch a notch into []'s blade.", this)));
-                to_chat(user, span_warning(I18n.T("You feel your fallen foe's soul entering your blade, restoring your wounds!")));
+                to_chat(user, span_notice(I18n.T(Tx.your_first_kill_hopefully_one_of_many, this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_feel_your_fallen_foes_soul_entering)));
                 new_name = "notched claymore";
                 break;
             case 2:
-                to_chat(user, span_notice(I18n.T("Another falls before you. Another soul fuses with your own. Another notch in the blade.")));
+                to_chat(user, span_notice(I18n.T(Tx.another_falls_before_you_another_soul_fu)));
                 new_name = "double-notched claymore";
                 await add_atom_colour(rgb(255, 235, 235), ADMIN_COLOUR_PRIORITY);
                 break;
             case 3:
-                to_chat(user, span_notice(I18n.T("You're beginning to</span> <span class='danger'><b>relish</b> the <b>thrill</b> of <b>battle.</b>")));
+                to_chat(user, span_notice(I18n.T(Tx.youre_beginning_to_relish_the_thrill_of)));
                 new_name = "triple-notched claymore";
                 await add_atom_colour(rgb(255, 215, 215), ADMIN_COLOUR_PRIORITY);
                 break;
             case 4:
-                to_chat(user, span_notice(I18n.T("You've lost count of</span> <span class='bolddanger'>how many you've killed.")));
+                to_chat(user, span_notice(I18n.T(Tx.youve_lost_count_of_how_many_youve)));
                 new_name = "many-notched claymore";
                 await add_atom_colour(rgb(255, 195, 195), ADMIN_COLOUR_PRIORITY);
                 break;
             case 5:
-                to_chat(user, span_bolddanger(I18n.T("Five voices now echo in your mind, cheering the slaughter.")));
+                to_chat(user, span_bolddanger(I18n.T(Tx.five_voices_now_echo_in_your_mind)));
                 new_name = "battle-tested claymore";
                 await add_atom_colour(rgb(255, 175, 175), ADMIN_COLOUR_PRIORITY);
                 break;
             case 6:
-                to_chat(user, span_bolddanger(I18n.T("Is this what the vikings felt like? Visions of glory fill your head as you slay your sixth foe.")));
+                to_chat(user, span_bolddanger(I18n.T(Tx.is_this_what_the_vikings_felt_like)));
                 new_name = "battle-scarred claymore";
                 await add_atom_colour(rgb(255, 155, 155), ADMIN_COLOUR_PRIORITY);
                 break;
             case 7:
-                to_chat(user, span_bolddanger(I18n.T("Kill. Butcher. <i>Conquer.</i>")));
+                to_chat(user, span_bolddanger(I18n.T(Tx.kill_butcher_conquer)));
                 new_name = "vicious claymore";
                 await add_atom_colour(rgb(255, 135, 135), ADMIN_COLOUR_PRIORITY);
                 break;
             case 8:
-                to_chat(user, span_userdanger(I18n.T("IT NEVER GETS OLD. THE <i>SCREAMING</i>. THE <i>BLOOD</i> AS IT <i>SPRAYS</i> ACROSS YOUR <i>FACE.</i>")));
+                to_chat(user, span_userdanger(I18n.T(Tx.it_never_gets_old_the_screaming_the)));
                 new_name = "bloodthirsty claymore";
                 await add_atom_colour(rgb(255, 115, 115), ADMIN_COLOUR_PRIORITY);
                 break;
             case 9:
-                to_chat(user, span_userdanger(I18n.T("ANOTHER ONE FALLS TO YOUR BLOWS. ANOTHER WEAKLING UNFIT TO LIVE.")));
+                to_chat(user, span_userdanger(I18n.T(Tx.another_one_falls_to_your_blows_another)));
                 new_name = "gore-stained claymore";
                 await add_atom_colour(rgb(255, 95, 95), ADMIN_COLOUR_PRIORITY);
                 break;
             case 10:
-                user.visible_message(span_warning(I18n.T("[]'s eyes light up with a vengeful fire!", user)),
-                    span_userdanger(I18n.T("YOU FEEL THE POWER OF VALHALLA FLOWING THROUGH YOU! <i>THERE CAN BE ONLY ONE!!!</i>")));
+                user.visible_message(span_warning(I18n.T(Tx.s_eyes_light_up_with_a_vengeful, user)),
+                    span_userdanger(I18n.T(Tx.you_feel_the_power_of_valhalla_flowing)));
                 new_name = Dm.text("GORE-DRENCHED CLAYMORE OF []", Dm.pick("THE WHIMSICAL SLAUGHTER", "A THOUSAND SLAUGHTERED CATTLE", "GLORY AND VALHALLA", "ANNIHILATION", "OBLITERATION"));
                 icon_state = "claymore_gold";
                 inhand_icon_state = "cultblade";

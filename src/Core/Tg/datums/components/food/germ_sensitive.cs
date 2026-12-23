@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_food_germ_sensitive;
 
 namespace Anomaly.Core.Tg;
 
@@ -166,7 +167,7 @@ public partial class datum_component_germ_sensitive : datum_component
     {
         // SIGNAL_HANDLER
         if (Dm.truthy(infective))
-            Dm.append(examine_list, span_warning(I18n.T("[] looks dirty and not safe to consume.", parent)));
+            Dm.append(examine_list, span_warning(I18n.T(Tx.looks_dirty_and_not_safe_to_consume, parent)));
     }
 
     // tg: code/datums/components/food/germ_sensitive.dm:108

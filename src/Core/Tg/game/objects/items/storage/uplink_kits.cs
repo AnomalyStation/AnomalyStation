@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_storage_uplink_kits;
 
 namespace Anomaly.Core.Tg;
 
@@ -1001,7 +1002,7 @@ public partial class obj_item_storage_box_syndie_kit_imp_deathrattle : obj_item_
 
         foreach (object i in Dm.each(implants))
             group.register(i as obj_item_implant_deathrattle);
-        desc += I18n.T(" The implants are registered to the \"[]\" group.", group.name);
+        desc += I18n.T(Tx.the_implants_are_registered_to_the_group, group.name);
     }
 }
 
@@ -1202,15 +1203,15 @@ public partial class obj_item_implant_nuclear_operative : obj_item_implant
         {
             if (human_target == user)
             {
-                to_chat(user, span_userdanger(I18n.T("You're already a nuclear operative, dumbass! The implant disintegrates within you! You feel sick...")));
+                to_chat(user, span_userdanger(I18n.T(Tx.youre_already_a_nuclear_operative_dumbas)));
                 await human_target.Stun(10 * SECONDS);
                 await ((datum_reagents)human_target.reagents).add_reagent(typeof(datum_reagent_toxin), 10);
                 return FALSE;
             }
             else
             {
-                to_chat(user, span_notice(I18n.T("You finish implanting [], but you don't really notice a difference. Huh.", human_target)));
-                to_chat(human_target, span_userdanger(I18n.T("Nothing seems to really happen, but you start to feel a little ill..")));
+                to_chat(user, span_notice(I18n.T(Tx.you_finish_implanting_but_you_dont_reall, human_target)));
+                to_chat(human_target, span_userdanger(I18n.T(Tx.nothing_seems_to_really_happen_but_you)));
                 await ((datum_reagents)human_target.reagents).add_reagent(typeof(datum_reagent_toxin), 2);
                 return FALSE;
             }
@@ -1218,7 +1219,7 @@ public partial class obj_item_implant_nuclear_operative : obj_item_implant
 
         if (Dm.truthy(is_valid_inductee(target))) // GTFO. Technically not foolproof but making a heartbreaker or a paradox clone a nuke op sounds hilarious
         {
-            to_chat(human_target, span_notice(I18n.T("Huh? Nothing happened? But you're starting to feel a little ill...")));
+            to_chat(human_target, span_notice(I18n.T(Tx.huh_nothing_happened_but_youre_starting)));
             await ((datum_reagents)human_target.reagents).add_reagent(typeof(datum_reagent_toxin), 15);
             return FALSE;
         }
@@ -1230,8 +1231,8 @@ public partial class obj_item_implant_nuclear_operative : obj_item_implant
         if (human_target.mind != null)
             await human_target.mind.add_antag_datum(nuke_datum);
         human_target.add_faction(ROLE_SYNDICATE);
-        to_chat(human_target, span_warning(I18n.T("You are now a nuclear operative. Your main objective, if you were an antagonist and willing, is presumably to assist the nuclear operative team and secure the disk.")));
-        to_chat(human_target, span_userdanger(I18n.T("This implant does NOT, in any way, brainwash you. If you were a normal crew member beforehand, forcibly implanted or otherwise, you are still one and cannot assist the nuclear operatives.")));
+        to_chat(human_target, span_warning(I18n.T(Tx.you_are_now_a_nuclear_operative_your)));
+        to_chat(human_target, span_userdanger(I18n.T(Tx.this_implant_does_not_in_any_way)));
         return TRUE;
     }
 
@@ -1246,8 +1247,8 @@ public partial class obj_item_implant_nuclear_operative : obj_item_implant
         mob_living living_target = target;
         await living_target.mind.remove_antag_datum(typeof(datum_antagonist_nukeop));
         living_target.remove_faction(ROLE_SYNDICATE);
-        to_chat(target, span_notice(I18n.T("You feel a little less nuclear.")));
-        to_chat(target, span_userdanger(I18n.T("You're no longer identified as a nuclear operative! You are free to follow any valid goals you wish, even continuing to secure the disk. Just make sure neither any turrets nor operatives kill you on sight.")));
+        to_chat(target, span_notice(I18n.T(Tx.you_feel_a_little_less_nuclear)));
+        to_chat(target, span_userdanger(I18n.T(Tx.youre_no_longer_identified_as_a_nuclear)));
         return TRUE;
     }
 

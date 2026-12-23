@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_shell_shell_items;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,11 +23,11 @@ public partial class obj_item_shell : obj_item
     // tg: code/modules/wiremod/shell/shell_items.dm:14
     public override async DmTask<object> screwdriver_act(mob_living user = null, obj_item tool = null)
     {
-        user.visible_message(span_notice(I18n.T("[] begins finishing [].", user, this)), span_notice(I18n.T("You begin finishing [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.begins_finishing, user, this)), span_notice(I18n.T(Tx.you_begin_finishing, this)));
         tool.play_tool_sound(this);
         if (!Dm.truthy(await do_after(user, screw_delay, this)))
             return null;
-        user.visible_message(span_notice(I18n.T("[] finishes [].", user, this)), span_notice(I18n.T("You finish [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.finishes, user, this)), span_notice(I18n.T(Tx.you_finish, this)));
 
         atom drop_loc = drop_location() as atom;
 

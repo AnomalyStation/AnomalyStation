@@ -1,0 +1,11 @@
+was-there-another-character-you-noticed = Was there another character you noticed being kind this round that you would like to anonymously thank?
+yes = Yes
+no = No
+what-was-their-name-just-a-first = What was their name? Just a first or last name may be enough.
+try-again-what-was-their-name-just = Try again, what was their name? Just a first or last name may be enough.
+one-more-try-what-was-their-name = One more try, what was their name? Just a first or last name may be enough.
+is-this-the-person = Is this the person: { $a1 }?
+yes-2 = Yes!
+nope = Nope
+cancel = Cancel
+commendation-sent = Commendation sent!

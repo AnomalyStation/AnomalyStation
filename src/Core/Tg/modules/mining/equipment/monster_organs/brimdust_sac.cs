@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_equipment_monster_organs_brimdust_sac;
 
 namespace Anomaly.Core.Tg;
 
@@ -209,7 +210,7 @@ public partial class datum_status_effect_stacking_brimdust_coating : datum_statu
             return;
         if (!(explosion_cooldown <= world.time)) // COOLDOWN_FINISHED(src, explosion_cooldown)
             return;
-        owner.visible_message(span_boldwarning(I18n.T("The brimstone dust surrounding [] ignites!", owner)));
+        owner.visible_message(span_boldwarning(I18n.T(Tx.the_brimstone_dust_surrounding_ignites, owner)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(explode)), 0.25f * SECONDS, file: "code/modules/mining/equipment/monster_organs/brimdust_sac.dm", line: 208);
         explosion_cooldown = world.time + delay_between_explosions; // COOLDOWN_START(src, explosion_cooldown, delay_between_explosions)
     }
@@ -282,7 +283,7 @@ public partial class atom_movable_screen_alert_status_effect_brimdust_coating : 
         mob_living living_owner = owner as mob_living;
         if (living_owner == null || !Dm.truthy(living_owner.can_resist()))
             return dot;
-        owner.balloon_alert(owner, I18n.T("shaking off the dust..."));
+        owner.balloon_alert(owner, I18n.T(Tx.shaking_off_the_dust));
         datum_status_effect_stacking_brimdust_coating dust = attached_effect as datum_status_effect_stacking_brimdust_coating;
         if (!Dm.truthy(await do_after(owner, dust.stacks * 1.5f * SECONDS, owner)))
             return dot;
@@ -303,7 +304,7 @@ public partial class datum_status_effect_brimdust_concussion : datum_status_effe
     {
         object dot = await base.on_apply(__extra);
         await owner.add_movespeed_modifier(typeof(datum_movespeed_modifier_status_effect_brimdust_concussion));
-        to_chat(owner, span_warning(I18n.T("You are knocked off balance by the explosion!")));
+        to_chat(owner, span_warning(I18n.T(Tx.you_are_knocked_off_balance_by_the)));
         return dot;
     }
 
@@ -312,7 +313,7 @@ public partial class datum_status_effect_brimdust_concussion : datum_status_effe
     {
         object dot = await base.on_remove();
         owner.remove_movespeed_modifier(typeof(datum_movespeed_modifier_status_effect_brimdust_concussion));
-        to_chat(owner, span_notice(I18n.T("You find your balance.")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_find_your_balance)));
         return dot;
     }
 }

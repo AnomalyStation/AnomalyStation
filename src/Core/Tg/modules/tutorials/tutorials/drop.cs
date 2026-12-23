@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_tutorials_tutorials_drop;
 
 namespace Anomaly.Core.Tg;
 
@@ -78,11 +79,11 @@ public partial class datum_tutorial_drop : datum_tutorial
             case STAGE_DROP_ITEM:
                 show_instruction(keybinding_message(
                     typeof(datum_keybinding_mob_drop_item),
-                    I18n.T("Press '%KEY%' to drop your current item"),
-                    I18n.T("Click '<b>DROP</b>' to drop your current item")));
+                    I18n.T(Tx.press_key_to_drop_your_current_item),
+                    I18n.T(Tx.click_drop_to_drop_your_current_item)));
                 break;
             case STAGE_PICK_SOMETHING_UP:
-                show_instruction(I18n.T("Pick something up!"));
+                show_instruction(I18n.T(Tx.pick_something_up));
                 break;
         }
     }

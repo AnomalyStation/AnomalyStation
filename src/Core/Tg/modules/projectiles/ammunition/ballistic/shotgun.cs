@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_ammunition_ballistic_shotgun;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,8 +37,8 @@ public partial class obj_item_ammo_casing_shotgun_scatterlaser : obj_item_ammo_c
         object dot = await base.emp_act(severity, __extra);
         if (loaded_projectile == null || !prob(40 / Dm.num(severity)))
             return dot;
-        name = I18n.T("malfunctioning laser shell");
-        desc = I18n.T("An advanced shotgun shell that uses a micro laser to replicate the effects of a scatter laser weapon in a ballistic package. The capacitor powering this assembly appears to be smoking.");
+        name = I18n.T(Tx.malfunctioning_laser_shell);
+        desc = I18n.T(Tx.an_advanced_shotgun_shell_that_uses_a);
         projectile_type = typeof(obj_projectile_beam_scatter_pathetic);
         loaded_projectile = Dm.@new(projectile_type, this) as obj_projectile;
         return dot;

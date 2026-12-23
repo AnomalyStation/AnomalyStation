@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_food_pancakes;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class obj_item_food_pancakes : obj_item_food
     // tg: code/modules/food_and_drinks/food/pancakes.dm:91
     public override object update_name(float? updates = null)
     {
-        name = Dm.truthy(contents.len) ? I18n.T("stack of pancakes") : Dm.initial(this, (atom a) => a.name);
+        name = Dm.truthy(contents.len) ? I18n.T(Tx.stack_of_pancakes) : Dm.initial(this, (atom a) => a.name);
         return base.update_name(updates);
     }
 
@@ -58,19 +59,19 @@ public partial class obj_item_food_pancakes : obj_item_food
         if (sw__1 == 0)
             desc = Dm.initial(this, (atom a) => a.desc);
         else if (Dm.in_to(sw__1, 1, 2))
-            desc = I18n.T("A stack of fluffy pancakes.");
+            desc = I18n.T(Tx.a_stack_of_fluffy_pancakes);
         else if (Dm.in_to(sw__1, 3, 6))
-            desc = I18n.T("A fat stack of fluffy pancakes!");
+            desc = I18n.T(Tx.a_fat_stack_of_fluffy_pancakes);
         else if (Dm.in_to(sw__1, 7, 9))
-            desc = I18n.T("A grand tower of fluffy, delicious pancakes!");
+            desc = I18n.T(Tx.a_grand_tower_of_fluffy_delicious_pancak);
         else if (Dm.in_to(sw__1, PANCAKE_MAX_STACK, INFINITY))
-            desc = I18n.T("A massive towering spire of fluffy, delicious pancakes. It looks like it could tumble over!");
+            desc = I18n.T(Tx.a_massive_towering_spire_of_fluffy_delic);
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(pancakeCount))
         {
             foreach (obj_item_food_pancakes ING in Dm.each<obj_item_food_pancakes>(contents))
                 ingredients_listed += Dm.text("[], ", ING.name);
-            Dm.append(ref dot, I18n.T("It contains []on top of a [].", Dm.truthy(contents.len) ? Dm.text("[]", ingredients_listed) : I18n.T("no ingredient, "), Dm.initial(this, (atom a) => a.name)));
+            Dm.append(ref dot, I18n.T(Tx.it_contains_on_top_of_a, Dm.truthy(contents.len) ? Dm.text("[]", ingredients_listed) : I18n.T(Tx.no_ingredient), Dm.initial(this, (atom a) => a.name)));
         }
         return dot;
     }
@@ -83,14 +84,14 @@ public partial class obj_item_food_pancakes : obj_item_food
             obj_item_food_pancakes pancake = (obj_item_food_pancakes)tool;
             if ((contents.len >= PANCAKE_MAX_STACK) || ((pancake.contents.len + contents.len) > PANCAKE_MAX_STACK))
             {
-                to_chat(user, span_warning(I18n.T("You can't add that many pancakes to []!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_cant_add_that_many_pancakes_to, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (!Dm.truthy(await user.transferItemToLoc(pancake, this)))
                 return ITEM_INTERACT_BLOCKING;
 
-            to_chat(user, span_notice(I18n.T("You add the [] to the [].", pancake, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_add_the_to_the, pancake, this)));
             pancake.name = Dm.initial(pancake, (atom a) => a.name);
             Dm.append(contents, pancake);
             update_snack_overlays(pancake);
@@ -165,14 +166,14 @@ public partial class obj_item_food_pancakes_raw : obj_item_food_pancakes
         if (tool is obj_item_food_grown_berries)
         {
             newresult = typeof(obj_item_food_pancakes_blueberry);
-            name = I18n.T("raw blueberry pancake");
+            name = I18n.T(Tx.raw_blueberry_pancake);
             icon_state = "rawbbpancakes_1";
             stack_name = "rawbbpancakes";
         }
         else if (tool is obj_item_food_chocolatebar)
         {
             newresult = typeof(obj_item_food_pancakes_chocolatechip);
-            name = I18n.T("raw chocolate chip pancake");
+            name = I18n.T(Tx.raw_chocolate_chip_pancake);
             icon_state = "rawccpancakes_1";
             stack_name = "rawccpancakes";
         }
@@ -180,7 +181,7 @@ public partial class obj_item_food_pancakes_raw : obj_item_food_pancakes
             return await base.item_interaction(user, tool, modifiers, __extra);
 
         qdel(tool);
-        to_chat(user, span_notice(I18n.T("You add [] to [].", tool, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_add_to, tool, this)));
         await AddComponent(typeof(datum_component_grillable), Dm.named("cook_result", newresult));
         return ITEM_INTERACT_SUCCESS;
     }
@@ -190,7 +191,7 @@ public partial class obj_item_food_pancakes_raw : obj_item_food_pancakes
     {
         object dot = await base.examine(user, __extra);
         if (Dm.eq(name, Dm.initial(this, (atom a) => a.name)))
-            Dm.append(ref dot, span_notice(I18n.T("You can modify the pancake by adding <b>blueberries</b> or <b>chocolate</b> before finishing the griddle.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_modify_the_pancake_by_adding)));
         return dot;
     }
 }

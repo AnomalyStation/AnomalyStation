@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.controllers_master;
 
 namespace Anomaly.Core.Tg;
 
@@ -407,7 +408,7 @@ public partial class datum_controller_master : datum_controller
         init_stage_completed = 0;
         float mc_started = FALSE;
 
-        to_chat(world, span_boldannounce(I18n.T("Initializing subsystems...")), MESSAGE_TYPE_DEBUG);
+        to_chat(world, span_boldannounce(I18n.T(Tx.initializing_subsystems)), MESSAGE_TYPE_DEBUG);
 
         DmList stage_sorted_subsystems = Dm.list_n(INITSTAGE_MAX);
         for (float i = 1, i__end = INITSTAGE_MAX; i <= i__end; i++)
@@ -522,7 +523,7 @@ public partial class datum_controller_master : datum_controller
 
             // Can't initialize them if they have circular dependencies, there's no real failsafe here.
             stack_trace(Dm.text("ERROR: CRITICAL: MC: The following subsystems have circular dependencies: []", jointext(debug_msg, " -> ")), "code/controllers/master.dm", 421);
-            to_chat(world, span_bolddanger(I18n.T("CRITICAL: Failed to initialize []", jointext(usr_msg, ", "))), MESSAGE_TYPE_DEBUG);
+            to_chat(world, span_bolddanger(I18n.T(Tx.critical_failed_to_initialize, jointext(usr_msg, ", "))), MESSAGE_TYPE_DEBUG);
         }
 
         foreach (datum_controller_subsystem subsystem in Dm.each_cast<datum_controller_subsystem>(sorted_subsystems))
@@ -573,8 +574,8 @@ public partial class datum_controller_master : datum_controller
 
 
 
-        string msg = I18n.T("Initializations complete within [] second[]!", time, time == 1 ? "" : I18n.T("s"));
-        to_chat(world, span_boldannounce(I18n.T("[]", msg)), MESSAGE_TYPE_DEBUG);
+        string msg = I18n.T(Tx.initializations_complete_within_second, time, time == 1 ? "" : I18n.T(Tx.s));
+        to_chat(world, span_boldannounce(I18n.T(Tx.text, msg)), MESSAGE_TYPE_DEBUG);
         log_world(msg);
         SSticker.timeLeft = SSticker.start_at;
 
@@ -664,11 +665,11 @@ public partial class datum_controller_master : datum_controller
         object sw__1 = result;
         if (Dm.eq(sw__1, SS_INIT_FAILURE))
         {
-            message_prefix = I18n.T("Failed to initialize [] subsystem after", subsystem.name);
+            message_prefix = I18n.T(Tx.failed_to_initialize_subsystem_after, subsystem.name);
             chat_warning = TRUE;
         }
         else if (Dm.eq(sw__1, SS_INIT_SUCCESS) || Dm.eq(sw__1, SS_INIT_NO_MESSAGE))
-            message_prefix = I18n.T("Initialized [] subsystem within", subsystem.name);
+            message_prefix = I18n.T(Tx.initialized_subsystem_within, subsystem.name);
         else if (Dm.eq(sw__1, SS_INIT_NO_NEED))
         {
             // This SS is disabled or is otherwise shy.
@@ -677,11 +678,11 @@ public partial class datum_controller_master : datum_controller
         else
         {
             // SS_INIT_NONE or an invalid value.
-            message_prefix = I18n.T("Initialized [] subsystem with errors within", subsystem.name);
+            message_prefix = I18n.T(Tx.initialized_subsystem_with_errors_within, subsystem.name);
             chat_warning = TRUE;
         }
 
-        string message = I18n.T("[] [] second[]!", message_prefix, seconds, seconds == 1 ? "" : I18n.T("s"));
+        string message = I18n.T(Tx.second, message_prefix, seconds, seconds == 1 ? "" : I18n.T(Tx.s));
         string chat_message = (Dm.truthy(chat_warning) ? span_boldwarning(message) : span_boldannounce(message));
 
         if (!Dm.eq(result, SS_INIT_NO_MESSAGE))

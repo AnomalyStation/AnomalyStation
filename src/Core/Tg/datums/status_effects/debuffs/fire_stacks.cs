@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_debuffs_fire_stacks;
 
 namespace Anomaly.Core.Tg;
 
@@ -234,7 +235,7 @@ public partial class datum_status_effect_fire_handler_fire_stacks : datum_status
         if (Dm.truthy(owner.on_fire))
             return null;
 
-        return I18n.T("[] [] covered in something flammable.", owner.p_They(), owner.p_are());
+        return I18n.T(Tx.covered_in_something_flammable, owner.p_They(), owner.p_are());
     }
 
     // tg: code/datums/status_effects/debuffs/fire_stacks.dm:149
@@ -373,7 +374,7 @@ public partial class datum_status_effect_fire_handler_fire_stacks : datum_status
 
         on_fire = TRUE;
         if (!Dm.truthy(silent))
-            owner.visible_message(span_warning(I18n.T("[] catches fire!", owner)), span_userdanger(I18n.T("You're set on fire!")));
+            owner.visible_message(span_warning(I18n.T(Tx.catches_fire, owner)), span_userdanger(I18n.T(Tx.youre_set_on_fire)));
 
         if (moblight_type != null)
         {
@@ -518,11 +519,11 @@ public partial class datum_status_effect_fire_handler_wet_stacks : datum_status_
     public override object get_examine_text(mob examiner = null)
     {
         if (Dm.num(stacks) <= WET_STACKS_DAMP)
-            return I18n.T("[] seem[] damp.", owner.p_They(), owner.p_s());
+            return I18n.T(Tx.seem_damp, owner.p_They(), owner.p_s());
         else if (Dm.num(stacks) >= WET_STACKS_SOAKED)
-            return I18n.T("[] look[] completely soaked.", owner.p_They(), owner.p_s());
+            return I18n.T(Tx.look_completely_soaked, owner.p_They(), owner.p_s());
         else
-            return I18n.T("[] appear[] to be dripping wet.", owner.p_They(), owner.p_s());
+            return I18n.T(Tx.appear_to_be_dripping_wet, owner.p_They(), owner.p_s());
     }
 
     // tg: code/datums/status_effects/debuffs/fire_stacks.dm:352

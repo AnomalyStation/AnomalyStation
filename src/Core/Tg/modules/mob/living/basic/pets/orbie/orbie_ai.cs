@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_pets_orbie_orbie_ai;
 
 namespace Anomaly.Core.Tg;
 
@@ -85,7 +86,7 @@ public partial class datum_bt_node_ai_behavior_interact_with_playmate : datum_bt
         if (QDELETED(target))
             return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED;
 
-        living_pawn.manual_emote(I18n.T("plays with []!", target));
+        living_pawn.manual_emote(I18n.T(Tx.plays_with, target));
         living_pawn.spin(spintime: 4, speed: 1);
         Waiting.Detach(living_pawn.ClickOn(target));
         return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED;
@@ -169,7 +170,7 @@ public partial class datum_pet_command_use_ability_take_photo : datum_pet_comman
     // tg: code/modules/mob/living/basic/pets/orbie/orbie_ai.dm:130
     public override object retrieve_command_text(atom living_pet = null, atom target = null)
     {
-        return target == null ? null : I18n.T("signals [] to take a photo of []!", living_pet, target);
+        return target == null ? null : I18n.T(Tx.signals_to_take_a_photo_of, living_pet, target);
     }
 
     // tg: code/modules/mob/living/basic/pets/orbie/orbie_ai.dm:134
@@ -217,7 +218,7 @@ public partial class datum_pet_command_use_ability_pet_lights : datum_pet_comman
     // tg: code/modules/mob/living/basic/pets/orbie/orbie_ai.dm:117
     public override object retrieve_command_text(atom living_pet = null, atom target = null)
     {
-        return I18n.T("signals [] to toggle its lights!", living_pet);
+        return I18n.T(Tx.signals_to_toggle_its_lights, living_pet);
     }
 }
 
@@ -227,6 +228,6 @@ public partial class datum_pet_command_perform_trick_sequence_light : datum_pet_
     // tg: code/modules/mob/living/basic/pets/orbie/orbie_ai.dm:153
     public override object retrieve_command_text(atom living_pet = null, atom target = null)
     {
-        return I18n.T("signals [] to dance!", living_pet);
+        return I18n.T(Tx.signals_to_dance, living_pet);
     }
 }

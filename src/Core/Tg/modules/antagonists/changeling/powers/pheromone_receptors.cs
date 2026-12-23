@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_powers_pheromone_receptors;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,18 +37,18 @@ public partial class datum_action_changeling_pheromone_receptors : datum_action_
         datum_antagonist_changeling changeling = IS_CHANGELING(user) as datum_antagonist_changeling;
         if (HAS_TRAIT(user, TRAIT_ANOSMIA)) //Anosmia quirk holders can't smell anything
         {
-            to_chat(user, span_warning(I18n.T("We can't smell!")));
+            to_chat(user, span_warning(I18n.T(Tx.we_cant_smell)));
             return null;
         }
         if (!Dm.truthy(receptors_active))
         {
-            to_chat(user, span_warning(I18n.T("We search for the scent of any nearby changelings.")));
+            to_chat(user, span_warning(I18n.T(Tx.we_search_for_the_scent_of_any)));
             changeling.chem_recharge_slowdown += 0.25f;
             await user.apply_status_effect(typeof(datum_status_effect_agent_pinpointer_changeling));
         }
         else
         {
-            to_chat(user, span_notice(I18n.T("We stop searching for now.")));
+            to_chat(user, span_notice(I18n.T(Tx.we_stop_searching_for_now)));
             changeling.chem_recharge_slowdown -= 0.25f;
             user.remove_status_effect(typeof(datum_status_effect_agent_pinpointer_changeling));
         }

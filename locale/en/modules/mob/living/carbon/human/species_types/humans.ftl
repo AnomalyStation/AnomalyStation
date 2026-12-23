@@ -1,0 +1,9 @@
+humans-are-the-dominant-species-in-the = Humans are the dominant species in the known galaxy. Their kind extend from old Earth to the edges of known space.
+these-primate-descended-creatures-origin = These primate-descended creatures, originating from the mostly harmless Earth, have long-since outgrown their home and semi-benign designation. The space age has taken humans out of their solar system and into the galaxy-at-large.
+in-traditional-human-fashion-this-near-r = In traditional human fashion, this near-record pace from terra firma to the final frontier spat in the face of other races they now shared a stage with. This included the lizards - if anyone was offended by these upstarts, it was certainly lizardkind.
+humanity-never-managed-to-find-the-kind = Humanity never managed to find the kind of peace to fully unite under one banner like other species. The pencil and paper pushing of the UN bureaucrat lives on in the mosaic that is TerraGov; a composite of the nation-states that still live on in human society.
+the-human-spirit-of-opportunity-and-ente = The human spirit of opportunity and enterprise continues on in its peak form: the hypercorporation. Acting outside of TerraGov's influence, literally and figuratively, hypercorporations buy the senate votes they need and establish territory far past the Earth Government's reach. In hypercorporation territory company policy is law, giving new meaning to "employee termination".
+asimov-superiority = Asimov Superiority
+the-ai-and-their-cyborgs-are-by = The AI and their cyborgs are, by default, subservient only to humans. As a human, silicons are required to both protect and obey you.
+chain-of-command = Chain of Command
+nanotrasen-only-recognizes-humans-for-co = Nanotrasen only recognizes humans for command roles, such as Captain.

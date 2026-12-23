@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_xenobiology_crossbreeding_selfsustaining;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public partial class obj_item_slimecross_selfsustaining : obj_item_slimecross
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         base.Initialize(mapload, __extra);
-        visible_message(span_warning(I18n.T("The [] shudders, and splits into four smaller extracts.", this)));
+        visible_message(span_warning(I18n.T(Tx.the_shudders_and_splits_into_four_smalle, this)));
         for (int i = 1; i <= 4; i++)
         {
             obj_item_autoslime A = Dm.@new<obj_item_autoslime>(loc);
@@ -65,7 +66,7 @@ public partial class obj_item_autoslime : obj_item
             choices[choice] = recipe;
         }
 
-        object selectName = await tgui_input_list(user, I18n.T("Reagent(s) the extract will produce."), I18n.T("Self-sustaining Reaction"), choices);
+        object selectName = await tgui_input_list(user, I18n.T(Tx.reagent_s_the_extract_will_produce), I18n.T(Tx.self_sustaining_reaction), choices);
         if (selectName == null)
             return null;
 

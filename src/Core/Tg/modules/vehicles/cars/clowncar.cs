@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_cars_clowncar;
 
 namespace Anomaly.Core.Tg;
 
@@ -76,7 +77,7 @@ public partial class obj_vehicle_sealed_car_clowncar : obj_vehicle_sealed_car
                 {
                     message_admins(Dm.text("[] was forced into a clown car with [] unit(s) of Irish Car Bomb, causing an explosion.", ADMIN_LOOKUPFLW(forced_mob), reagent_amount));
                     forced_mob.log_message(Dm.text("was forced into a clown car with [] unit(s) of Irish Car Bomb, causing an explosion.", reagent_amount), LOG_GAME);
-                    audible_message(span_userdanger(I18n.T("You hear a rattling sound coming from the engine. That can't be good...")), null, 1);
+                    audible_message(span_userdanger(I18n.T(Tx.you_hear_a_rattling_sound_coming_from)), null, 1);
                     _addtimer(Dm.@new<datum_callback>(this, nameof(irish_car_bomb)), 5 * SECONDS, file: "code/modules/vehicles/cars/clowncar.dm", line: 69);
                 }
             }
@@ -123,7 +124,7 @@ public partial class obj_vehicle_sealed_car_clowncar : obj_vehicle_sealed_car
         object dot = await base.take_damage(damage_amount, damage_type ?? BRUTE, damage_flag ?? 0, sound_effect ?? 1, attack_dir, armour_penetration);
         if (prob(33))
         {
-            visible_message(span_danger(I18n.T("[] spews out a ton of space lube!", this)));
+            visible_message(span_danger(I18n.T(Tx.spews_out_a_ton_of_space_lube, this)));
             await do_foam(4, this, loc as turf, typeof(datum_reagent_lube), 25);
         }
         return dot;
@@ -135,7 +136,7 @@ public partial class obj_vehicle_sealed_car_clowncar : obj_vehicle_sealed_car
         if (tool is not obj_item_food_grown_banana banana)
             return await base.item_interaction(user, tool, modifiers, __extra);
         await repair_damage(((obj_item_seeds)banana.seed).potency);
-        to_chat(user, span_danger(I18n.T("You use [] to repair []!", banana, this)));
+        to_chat(user, span_danger(I18n.T(Tx.you_use_to_repair, banana, this)));
         qdel(banana);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -146,7 +147,7 @@ public partial class obj_vehicle_sealed_car_clowncar : obj_vehicle_sealed_car
         object dot = await base.Bump(bumped);
         if (isclosedturf(bumped))
         {
-            visible_message(span_warning(I18n.T("[] rams into [] and crashes!", this, bumped)));
+            visible_message(span_warning(I18n.T(Tx.rams_into_and_crashes, this, bumped)));
             playsound(this, pick(Dm.resource("sound/vehicles/clown_car/clowncar_crash1.ogg"), Dm.resource("sound/vehicles/clown_car/clowncar_crash2.ogg")), 75);
             playsound(this, Dm.resource("sound/vehicles/clown_car/clowncar_crashpins.ogg"), 75);
             await dump_mobs(TRUE);
@@ -165,14 +166,14 @@ public partial class obj_vehicle_sealed_car_clowncar : obj_vehicle_sealed_car
                 await carb.Paralyze(4 * SECONDS); //I play to make sprites go horizontal
             }
 
-            hittarget_living.visible_message(span_warning(I18n.T("[] rams into [] and sucks [] up!", this, hittarget_living, hittarget_living.p_them()))); //fuck off shezza this isn't ERP.
+            hittarget_living.visible_message(span_warning(I18n.T(Tx.rams_into_and_sucks_up, this, hittarget_living, hittarget_living.p_them()))); //fuck off shezza this isn't ERP.
             await mob_forced_enter(hittarget_living);
             playsound(this, pick(Dm.resource("sound/vehicles/clown_car/clowncar_ram1.ogg"), Dm.resource("sound/vehicles/clown_car/clowncar_ram2.ogg"), Dm.resource("sound/vehicles/clown_car/clowncar_ram3.ogg")), 75);
             log_combat(this, hittarget_living, "sucked up");
             return dot;
         }
 
-        visible_message(span_warning(I18n.T("[] careens into []! Oh the humanity!", this, hittarget_living)));
+        visible_message(span_warning(I18n.T(Tx.careens_into_oh_the_humanity, this, hittarget_living)));
         foreach (mob_living_carbon carbon_occupant in Dm.each<mob_living_carbon>(occupants?.Copy()))
         {
             if (prob(35)) //Note: The randomstep on dump_mobs throws occupants into each other and often causes wounds regardless.
@@ -206,7 +207,7 @@ public partial class obj_vehicle_sealed_car_clowncar : obj_vehicle_sealed_car
             return null;
         if (HAS_TRAIT(target_pancake, TRAIT_INCAPACITATED))
             return null;
-        target_pancake.visible_message(span_warning(I18n.T("[] runs over [], flattening [] like a pancake!", this, target_pancake, target_pancake.p_them())));
+        target_pancake.visible_message(span_warning(I18n.T(Tx.runs_over_flattening_like_a_pancake, this, target_pancake, target_pancake.p_them())));
         await target_pancake.AddElement(typeof(datum_element_squish), 5 * SECONDS);
         await target_pancake.Paralyze(2 * SECONDS);
         playsound(target_pancake, Dm.resource("sound/effects/cartoon_sfx/cartoon_splat.ogg"), 75);
@@ -220,8 +221,8 @@ public partial class obj_vehicle_sealed_car_clowncar : obj_vehicle_sealed_car
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
-        balloon_alert(user, I18n.T("fun mode engaged"));
-        to_chat(user, span_danger(I18n.T("You scramble []'s child safety lock, and a panel with six colorful buttons appears!", this)));
+        balloon_alert(user, I18n.T(Tx.fun_mode_engaged));
+        to_chat(user, span_danger(I18n.T(Tx.you_scramble_s_child_safety_lock_and, this)));
         initialize_controller_action_type(typeof(datum_action_vehicle_sealed_roll_the_dice), VEHICLE_CONTROL_DRIVE);
         initialize_controller_action_type(typeof(datum_action_vehicle_sealed_cannon), VEHICLE_CONTROL_DRIVE);
         await AddElementTrait(TRAIT_WADDLING, INNATE_TRAIT, typeof(datum_element_waddling));
@@ -244,7 +245,7 @@ public partial class obj_vehicle_sealed_car_clowncar : obj_vehicle_sealed_car
         playsound(this, Dm.resource("sound/vehicles/clown_car/button_press.ogg"), 50, TRUE, MEDIUM_RANGE_SOUND_EXTRARANGE);
         if (Dm.truthy(TIMER_COOLDOWN_RUNNING(this, COOLDOWN_CLOWNCAR_RANDOMNESS)))
         {
-            to_chat(user, span_notice(I18n.T("The button panel is currently recharging.")));
+            to_chat(user, span_notice(I18n.T(Tx.the_button_panel_is_currently_recharging)));
             return;
         }
         // TIMER_COOLDOWN_START(src, COOLDOWN_CLOWNCAR_RANDOMNESS, dice_cooldown_time) (inline, rules 11.1 (f))
@@ -252,30 +253,30 @@ public partial class obj_vehicle_sealed_car_clowncar : obj_vehicle_sealed_car
         switch (rand(1, 6))
         {
             case 1:
-                visible_message(span_danger(I18n.T("[] presses one of the colorful buttons on [], and a special banana peel drops out of it.", user, this)));
+                visible_message(span_danger(I18n.T(Tx.presses_one_of_the_colorful_buttons_on, user, this)));
                 Dm.@new<obj_item_grown_bananapeel_specialpeel>(loc);
                 break;
             case 2:
-                visible_message(span_danger(I18n.T("[] presses one of the colorful buttons on [], and unknown chemicals flood out of it.", user, this)));
+                visible_message(span_danger(I18n.T(Tx.presses_one_of_the_colorful_buttons_on_2, user, this)));
                 await do_foam(200, this, loc as turf, get_random_reagent_id(), 100, log: TRUE);
                 break;
             case 3:
-                visible_message(span_danger(I18n.T("[] presses one of the colorful buttons on [], and the clown car turns on its singularity disguise system.", user, this)));
+                visible_message(span_danger(I18n.T(Tx.presses_one_of_the_colorful_buttons_on_3, user, this)));
                 icon = Dm.resource("icons/obj/machines/engine/singularity.dmi");
                 icon_state = "singularity_s1";
                 _addtimer(Dm.@new<datum_callback>(this, nameof(reset_icon)), 10 * SECONDS, file: "code/modules/vehicles/cars/clowncar.dm", line: 214);
                 break;
             case 4:
-                visible_message(span_danger(I18n.T("[] presses one of the colorful buttons on [], and the clown car spews out a cloud of laughing gas.", user, this)));
+                visible_message(span_danger(I18n.T(Tx.presses_one_of_the_colorful_buttons_on_4, user, this)));
                 await do_chem_smoke(4, this, this, typeof(datum_reagent_consumable_superlaughter), 50, log: TRUE);
                 break;
             case 5:
-                visible_message(span_danger(I18n.T("[] presses one of the colorful buttons on [], and the clown car starts dropping an oil trail.", user, this)));
+                visible_message(span_danger(I18n.T(Tx.presses_one_of_the_colorful_buttons_on_5, user, this)));
                 RegisterSignal(this, COMSIG_MOVABLE_MOVED, nameof(cover_in_oil));
                 _addtimer(Dm.@new<datum_callback>(this, nameof(stop_dropping_oil)), 3 * SECONDS, file: "code/modules/vehicles/cars/clowncar.dm", line: 224);
                 break;
             case 6:
-                visible_message(span_danger(I18n.T("[] presses one of the colorful buttons on [], and the clown car lets out a comedic toot.", user, this)));
+                visible_message(span_danger(I18n.T(Tx.presses_one_of_the_colorful_buttons_on_6, user, this)));
                 playsound(this, Dm.resource("sound/vehicles/clown_car/clowncar_fart.ogg"), 100);
                 foreach (mob_living L in Dm.each<mob_living>(orange(6, loc)))
                     await L.emote("laugh");
@@ -311,7 +312,7 @@ public partial class obj_vehicle_sealed_car_clowncar : obj_vehicle_sealed_car
     {
         if (Dm.eq(cannonmode, CLOWN_CANNON_BUSY))
         {
-            to_chat(user, span_notice(I18n.T("Please wait for the vehicle to finish its current action first.")));
+            to_chat(user, span_notice(I18n.T(Tx.please_wait_for_the_vehicle_to_finish)));
             return;
         }
         if (Dm.truthy(cannonmode)) //canon active, deactivate
@@ -320,14 +321,14 @@ public partial class obj_vehicle_sealed_car_clowncar : obj_vehicle_sealed_car
             icon_state = "clowncar";
             _addtimer(Dm.@new<datum_callback>(this, nameof(deactivate_cannon)), 2 * SECONDS, file: "code/modules/vehicles/cars/clowncar.dm", line: 259);
             playsound(this, Dm.resource("sound/vehicles/clown_car/clowncar_cannonmode2.ogg"), 75);
-            visible_message(span_danger(I18n.T("[] starts going back into mobile mode.", this)));
+            visible_message(span_danger(I18n.T(Tx.starts_going_back_into_mobile_mode, this)));
         }
         else
         {
             canmove = 0; //anchor and activate canon
             flick("clowncar_tofire", this);
             icon_state = "clowncar_fire";
-            visible_message(span_danger(I18n.T("[] opens up and reveals a large cannon.", this)));
+            visible_message(span_danger(I18n.T(Tx.opens_up_and_reveals_a_large_cannon, this)));
             _addtimer(Dm.@new<datum_callback>(this, nameof(activate_cannon)), 2 * SECONDS, file: "code/modules/vehicles/cars/clowncar.dm", line: 266);
             playsound(this, Dm.resource("sound/vehicles/clown_car/clowncar_cannonmode1.ogg"), 75);
         }

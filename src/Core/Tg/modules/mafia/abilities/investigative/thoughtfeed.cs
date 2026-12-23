@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mafia_abilities_investigative_thoughtfeed;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,9 +28,9 @@ public partial class datum_mafia_ability_thoughtfeeder : datum_mafia_ability
             return FALSE;
 
         if (Dm.truthy(Dm.bitand(target_role.role_flags, ROLE_UNDETECTABLE)))
-            host_role.send_message_to_player(span_warning(I18n.T("[]'s memories reveal that they are the [].", target_role.body.real_name, pick(Dm.sub(game.all_roles, target_role) as DmList))));
+            host_role.send_message_to_player(span_warning(I18n.T(Tx.s_memories_reveal_that_they_are_the, target_role.body.real_name, pick(Dm.sub(game.all_roles, target_role) as DmList))));
         else
-            host_role.send_message_to_player(span_warning(I18n.T("[]'s memories reveal that they are the [].", target_role.body.real_name, target_role.name)));
+            host_role.send_message_to_player(span_warning(I18n.T(Tx.s_memories_reveal_that_they_are_the, target_role.body.real_name, target_role.name)));
         return TRUE;
     }
 }

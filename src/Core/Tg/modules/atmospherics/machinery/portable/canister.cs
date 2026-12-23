@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_portable_canister;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,7 +70,7 @@ public partial class obj_machinery_portable_atmospherics_canister : obj_machiner
         object dot = await base.interact(user, __extra);
         if (!Dm.truthy(await allowed__proc(user)))
         {
-            to_chat(user, span_alert(I18n.T("Error - Unauthorized User.")));
+            to_chat(user, span_alert(I18n.T(Tx.error_unauthorized_user)));
             playsound(this, Dm.resource("sound/machines/compiler/compiler-failure.ogg"), 50, TRUE);
             return dot;
         }
@@ -88,7 +89,7 @@ public partial class obj_machinery_portable_atmospherics_canister : obj_machiner
             context[SCREENTIP_CONTEXT_LMB] = "Insert cell";
         object sw = held_item.tool_behaviour;
         if (Dm.eq(sw, TOOL_SCREWDRIVER))
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] hatch", Dm.truthy(panel_open) ? "Close" : "Open");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.hatch, Dm.truthy(panel_open) ? "Close" : "Open");
         else if (Dm.eq(sw, TOOL_CROWBAR))
         {
             if (Dm.truthy(panel_open) && Dm.truthy(internal_cell))
@@ -108,15 +109,15 @@ public partial class obj_machinery_portable_atmospherics_canister : obj_machiner
     {
         object dot = await base.examine(user, __extra);
         if (Dm.num(atom_integrity) < Dm.num(max_integrity))
-            Dm.append(ref dot, span_notice(I18n.T("Integrity compromised, repair hull with a welding tool.")));
-        Dm.append(ref dot, span_notice(I18n.T("A sticker on its side says <b>MAX SAFE PRESSURE: []; MAX SAFE TEMPERATURE: []</b>.", siunit_pressure(Dm.initial(this, (obj_machinery_portable_atmospherics_canister p) => p.pressure_limit), 0), siunit(temp_limit, "K", 0))));
-        Dm.append(ref dot, span_notice(I18n.T("The hull is <b>welded</b> together and can be cut apart.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.integrity_compromised_repair_hull_with_a)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.a_sticker_on_its_side_says_max, siunit_pressure(Dm.initial(this, (obj_machinery_portable_atmospherics_canister p) => p.pressure_limit), 0), siunit(temp_limit, "K", 0))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_hull_is_welded_together_and_can)));
         if (internal_cell != null)
-            Dm.append(ref dot, span_notice(I18n.T("The internal cell has []% of its total charge.", internal_cell.percent())));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_internal_cell_has_of_its_total, internal_cell.percent())));
         else
-            Dm.append(ref dot, span_notice(I18n.T("Warning, no cell installed, use a screwdriver to open the hatch and insert one.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.warning_no_cell_installed_use_a_screwdri)));
         if (Dm.truthy(panel_open))
-            Dm.append(ref dot, span_notice(I18n.T("Hatch open, close it with a screwdriver.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.hatch_open_close_it_with_a_screwdriver)));
         return dot;
     }
 
@@ -421,7 +422,7 @@ public partial class obj_machinery_portable_atmospherics_canister : obj_machiner
         {
             case "relabel":
             {
-                object label = await tgui_input_list(usr, I18n.T("New canister label"), I18n.T("Canister"), GLOB.gas_id_to_canister);
+                object label = await tgui_input_list(usr, I18n.T(Tx.new_canister_label), I18n.T(Tx.canister), GLOB.gas_id_to_canister);
                 if (label == null)
                     return dot;
                 var newtype = GLOB.gas_id_to_canister[label] as Type;
@@ -656,7 +657,7 @@ public partial class obj_machinery_portable_atmospherics_canister : obj_machiner
         obj_item_stock_parts_power_store_cell active_cell = (obj_item_stock_parts_power_store_cell)tool;
         if (!Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("open hatch first!"));
+            balloon_alert(user, I18n.T(Tx.open_hatch_first));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -666,10 +667,10 @@ public partial class obj_machinery_portable_atmospherics_canister : obj_machiner
         if (internal_cell != null)
         {
             await user.put_in_hands(internal_cell);
-            balloon_alert(user, I18n.T("you replace the cell"));
+            balloon_alert(user, I18n.T(Tx.you_replace_the_cell));
         }
         else
-            balloon_alert(user, I18n.T("you install the cell"));
+            balloon_alert(user, I18n.T(Tx.you_install_the_cell));
         internal_cell = active_cell;
         return ITEM_INTERACT_SUCCESS;
     }
@@ -749,7 +750,7 @@ public partial class obj_machinery_portable_atmospherics_canister : obj_machiner
             return ITEM_INTERACT_BLOCKING;
 
         await internal_cell.forceMove(drop_location() as atom);
-        balloon_alert(user, I18n.T("cell removed"));
+        balloon_alert(user, I18n.T(Tx.cell_removed));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -762,14 +763,14 @@ public partial class obj_machinery_portable_atmospherics_canister : obj_machiner
         float pressure = Dm.num(air_contents.return_pressure());
         if (pressure > 300)
         {
-            to_chat(user, span_alert(I18n.T("The pressure gauge on [] indicates a high pressure inside... maybe you want to reconsider?", this)));
+            to_chat(user, span_alert(I18n.T(Tx.the_pressure_gauge_on_indicates_a_high, this)));
             message_admins(Dm.text("[] deconstructed by []", this, ADMIN_LOOKUPFLW(user)));
             user.log_message(Dm.text("deconstructed [] with a welder.", this), LOG_GAME);
         }
-        to_chat(user, span_notice(I18n.T("You begin cutting [] apart...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_cutting_apart, this)));
         if (Dm.truthy(await I.use_tool(this, user, 3 * SECONDS, volume: 50)))
         {
-            to_chat(user, span_notice(I18n.T("You cut [] apart.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_cut_apart, this)));
             await deconstruct(TRUE);
         }
 

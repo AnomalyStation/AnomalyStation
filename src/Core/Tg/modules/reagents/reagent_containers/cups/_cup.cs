@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_reagent_containers_cups__cup;
 
 namespace Anomaly.Core.Tg;
 
@@ -76,14 +77,14 @@ public partial class obj_item_reagent_containers_cup : obj_item_reagent_containe
         if (Dm.truthy(drink_type))
         {
             DmList types = bitfield_to_list(drink_type, FOOD_FLAGS) as DmList;
-            Dm.append(ref dot, span_notice(I18n.T("The label says it contains [] ingredients.", LOWER_TEXT(english_list(types)))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_label_says_it_contains_ingredients, LOWER_TEXT(english_list(types)))));
         }
         if (Dm.truthy(can_lid))
         {
             if (Dm.truthy(has_lid))
-                Dm.append(ref dot, span_notice(I18n.T("Its sealed with a bright orange rubber lid[].", lid_assembly != null ? I18n.T("with an assembly attached ontop of it") : "")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.its_sealed_with_a_bright_orange_rubber, lid_assembly != null ? I18n.T(Tx.with_an_assembly_attached_ontop_of_it) : "")));
             else
-                Dm.append(ref dot, span_notice(I18n.T("It can be sealed with a lid using [].", EXAMINE_HINT("Alt-Click"))));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_sealed_with_a_lid, EXAMINE_HINT("Alt-Click"))));
         }
         return dot;
     }
@@ -109,19 +110,19 @@ public partial class obj_item_reagent_containers_cup : obj_item_reagent_containe
         // switch(food_taste_reaction)
         if (Dm.eq(food_taste_reaction, FOOD_TOXIC))
         {
-            to_chat(gourmand, span_warning(I18n.T("What the hell was that thing?!")));
+            to_chat(gourmand, span_warning(I18n.T(Tx.what_the_hell_was_that_thing)));
             gourmand.adjust_disgust(25 + 30 * Dm.num(fraction));
             await gourmand.add_mood_event("toxic_food", typeof(datum_mood_event_disgusting_food));
         }
         else if (Dm.eq(food_taste_reaction, FOOD_DISLIKED))
         {
-            to_chat(gourmand, span_notice(I18n.T("That didn't taste very good...")));
+            to_chat(gourmand, span_notice(I18n.T(Tx.that_didnt_taste_very_good)));
             gourmand.adjust_disgust(11 + 15 * Dm.num(fraction));
             await gourmand.add_mood_event("gross_food", typeof(datum_mood_event_gross_food));
         }
         else if (Dm.eq(food_taste_reaction, FOOD_LIKED))
         {
-            to_chat(gourmand, span_notice(I18n.T("I love this taste!")));
+            to_chat(gourmand, span_notice(I18n.T(Tx.i_love_this_taste)));
             gourmand.adjust_disgust(-5 + -2.5f * Dm.num(fraction));
             await gourmand.add_mood_event("fav_food", typeof(datum_mood_event_favorite_food));
         }
@@ -141,19 +142,19 @@ public partial class obj_item_reagent_containers_cup : obj_item_reagent_containe
             if (Dm.truthy(DOING_INTERACTION_WITH_TARGET(user, target_mob)))
                 return ITEM_INTERACT_BLOCKING;
             target_mob.visible_message(
-                span_danger(I18n.T("[] attempts to feed [] something from [].", user, target_mob, this)),
-                span_userdanger(I18n.T("[] attempts to feed you something from [].", user, this))
+                span_danger(I18n.T(Tx.attempts_to_feed_something_from, user, target_mob, this)),
+                span_userdanger(I18n.T(Tx.attempts_to_feed_you_something_from, user, this))
             );
             if (!Dm.truthy(await do_after(user, 3 * SECONDS, target_mob)))
                 return ITEM_INTERACT_BLOCKING;
             if (reagents == null || !Dm.truthy(((datum_reagents)reagents).total_volume))
                 return ITEM_INTERACT_BLOCKING; // The drink might be empty after the delay, such as by spam-feeding
             target_mob.visible_message(
-                span_danger(I18n.T("[] feeds [] something from [].", user, target_mob, this)),
-                span_userdanger(I18n.T("[] feeds you something from [].", user, this))
+                span_danger(I18n.T(Tx.feeds_something_from, user, target_mob, this)),
+                span_userdanger(I18n.T(Tx.feeds_you_something_from, user, this))
             );
             if (Dm.truthy(target_mob.is_blind()))
-                to_chat(target_mob, span_notice(I18n.T("You feel someone feed you something.")));
+                to_chat(target_mob, span_notice(I18n.T(Tx.you_feel_someone_feed_you_something)));
             log_combat(user, target_mob, "fed", ((datum_reagents)reagents).get_reagent_log_string());
         }
         else
@@ -163,20 +164,20 @@ public partial class obj_item_reagent_containers_cup : obj_item_reagent_containe
                 if (Dm.truthy(DOING_INTERACTION_WITH_TARGET(user, user)))
                     return ITEM_INTERACT_BLOCKING;
                 user.visible_message(
-                    span_notice(I18n.T("[] attempts to drink from [].", user, this)),
+                    span_notice(I18n.T(Tx.attempts_to_drink_from, user, this)),
                     ignored_mobs: Dm.list(user)
                 );
-                to_chat(user, span_notice(I18n.T("You attempt to drink from [].", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_attempt_to_drink_from, this)));
                 if (!Dm.truthy(await do_after(user, 1.25f * SECONDS, user)))
                     return ITEM_INTERACT_BLOCKING;
                 if (reagents == null || !Dm.truthy(((datum_reagents)reagents).total_volume))
                     return ITEM_INTERACT_BLOCKING;
                 user.visible_message(
-                    span_notice(I18n.T("[] drinks from [].", user, this)),
+                    span_notice(I18n.T(Tx.drinks_from, user, this)),
                     ignored_mobs: Dm.list(user)
                 );
             }
-            to_chat(user, span_notice(I18n.T("You swallow a gulp of [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_swallow_a_gulp_of, this)));
         }
 
         if (Dm.truthy(_listen_lookup?[COMSIG_GLASS_DRANK]))
@@ -237,21 +238,21 @@ public partial class obj_item_reagent_containers_cup : obj_item_reagent_containe
             return NONE;
         if (concrete.volume < pour_amount)
         {
-            user.balloon_alert(user, I18n.T("not enough to pour"));
+            user.balloon_alert(user, I18n.T(Tx.not_enough_to_pour));
             return ITEM_INTERACT_FAILURE;
         }
-        user.balloon_alert(user, I18n.T("pouring..."));
+        user.balloon_alert(user, I18n.T(Tx.pouring));
         user.visible_message(
-            span_notice(I18n.T("[] starts pouring concrete onto \\a [].", user, target)),
-            span_notice(I18n.T("You start pouring concrete onto \\a []...", target)));
+            span_notice(I18n.T(Tx.starts_pouring_concrete_onto, user, target)),
+            span_notice(I18n.T(Tx.you_start_pouring_concrete_onto, target)));
         if (!Dm.truthy(await do_after(user, 1 * SECONDS, target: target)))
         {
-            user.balloon_alert(user, I18n.T("interrupted"));
+            user.balloon_alert(user, I18n.T(Tx.interrupted));
             return ITEM_INTERACT_FAILURE;
         }
         if (concrete.volume < pour_amount) // check if volume has changed during do_after
         {
-            user.balloon_alert(user, I18n.T("not enough to pour"));
+            user.balloon_alert(user, I18n.T(Tx.not_enough_to_pour));
             return ITEM_INTERACT_FAILURE;
         }
         playsound(this, Dm.resource("sound/effects/slosh.ogg"), 25, TRUE);
@@ -280,7 +281,7 @@ public partial class obj_item_reagent_containers_cup : obj_item_reagent_containe
         {
             if (lid_assembly != null)
             {
-                to_chat(user, span_warning(I18n.T("[]'s lid already has an assembly attached to it!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.s_lid_already_has_an_assembly_attached, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.truthy(await attach_assembly((obj_item_assembly_holder)tool, user)))
@@ -295,20 +296,20 @@ public partial class obj_item_reagent_containers_cup : obj_item_reagent_containe
         {
             if (attached_cell != null)
             {
-                to_chat(user, span_warning(I18n.T("[] already has \\a [] attached to it!", this, attached_cell)));
+                to_chat(user, span_warning(I18n.T(Tx.already_has_attached_to_it, this, attached_cell)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.locate<obj_item_assembly_igniter>(lid_assembly) == null)
             {
-                to_chat(user, span_warning(I18n.T("[] doesn't have an igniter to connect [] to!", lid_assembly, this)));
+                to_chat(user, span_warning(I18n.T(Tx.doesnt_have_an_igniter_to_connect_to, lid_assembly, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             {
-                to_chat(user, span_warning(I18n.T("[] is stuck to your hand!", tool)));
+                to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand, tool)));
                 return ITEM_INTERACT_BLOCKING;
             }
-            to_chat(user, span_notice(I18n.T("You attach [] underneath []'s lid.", tool, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_attach_underneath_s_lid, tool, this)));
             add_fingerprint(user);
             log_bomber(user, Dm.text("attached [] to", tool.name), this);
             attached_cell = (obj_item_stock_parts_power_store_cell)tool;
@@ -323,16 +324,16 @@ public partial class obj_item_reagent_containers_cup : obj_item_reagent_containe
         {
             if (Dm.truthy(cell_wired))
             {
-                to_chat(user, span_warning(I18n.T("[] is already wired to []!", attached_cell, lid_assembly)));
+                to_chat(user, span_warning(I18n.T(Tx.is_already_wired_to, attached_cell, lid_assembly)));
                 return ITEM_INTERACT_BLOCKING;
             }
             obj_item_stack_cable_coil cable = (obj_item_stack_cable_coil)tool;
             if (!Dm.truthy(await cable.use(5)))
             {
-                to_chat(user, span_warning(I18n.T("You need at least 5 cable pieces to wire []!", attached_cell)));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_at_least_5_cable_pieces, attached_cell)));
                 return ITEM_INTERACT_BLOCKING;
             }
-            to_chat(user, span_notice(I18n.T("You wire [] to [].", attached_cell, lid_assembly)));
+            to_chat(user, span_notice(I18n.T(Tx.you_wire_to, attached_cell, lid_assembly)));
             add_fingerprint(user);
             cell_wired = TRUE;
             update_appearance();
@@ -346,10 +347,10 @@ public partial class obj_item_reagent_containers_cup : obj_item_reagent_containe
         {
             if (Dm.truthy(((datum_reagents)reagents).holder_full()))
             {
-                to_chat(user, span_notice(I18n.T("[] is full.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.is_full, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
-            to_chat(user, span_notice(I18n.T("You break [] in [].", tool, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_break_in, tool, this)));
             await ((datum_reagents)tool.reagents).trans_to(this, ((datum_reagents)tool.reagents).total_volume, transferred_by: user);
             qdel(tool);
             return ITEM_INTERACT_SUCCESS;
@@ -439,7 +440,7 @@ public partial class obj_item_reagent_containers_cup : obj_item_reagent_containe
 
         if (Dm.truthy(cell_wired))
         {
-            balloon_alert(user, I18n.T("cut the wiring first!"));
+            balloon_alert(user, I18n.T(Tx.cut_the_wiring_first));
             return CLICK_ACTION_BLOCKING;
         }
 
@@ -449,7 +450,7 @@ public partial class obj_item_reagent_containers_cup : obj_item_reagent_containe
             // Exited() automatically clears it
             await our_cell.forceMove((atom)drop_location());
             await user.put_in_hands(our_cell);
-            balloon_alert(user, I18n.T("cell detached"));
+            balloon_alert(user, I18n.T(Tx.cell_detached));
             update_appearance();
             return CLICK_ACTION_SUCCESS;
         }
@@ -459,14 +460,14 @@ public partial class obj_item_reagent_containers_cup : obj_item_reagent_containe
             obj_item our_assembly = lid_assembly;
             await our_assembly.forceMove((atom)drop_location());
             await user.put_in_hands(our_assembly);
-            balloon_alert(user, I18n.T("assembly detached"));
+            balloon_alert(user, I18n.T(Tx.assembly_detached));
             update_appearance();
             return CLICK_ACTION_SUCCESS;
         }
 
         has_lid = Dm.not(has_lid);
         update_appearance();
-        balloon_alert(user, I18n.T("lid []", Dm.truthy(has_lid) ? I18n.T("sealed") : I18n.T("unsealed")));
+        balloon_alert(user, I18n.T(Tx.lid, Dm.truthy(has_lid) ? I18n.T(Tx.@sealed) : I18n.T(Tx.unsealed)));
         if (Dm.truthy(has_lid))
             add_container_flags(SEALED_CONTAINER);
         else
@@ -482,7 +483,7 @@ public partial class obj_item_reagent_containers_cup : obj_item_reagent_containe
         Dm.@new<obj_item_stack_cable_coil>(drop_location(), 5);
         cell_wired = FALSE;
         update_appearance();
-        balloon_alert(user, I18n.T("wiring cut"));
+        balloon_alert(user, I18n.T(Tx.wiring_cut));
         tool.play_tool_sound(this, 50);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -492,11 +493,11 @@ public partial class obj_item_reagent_containers_cup : obj_item_reagent_containe
     {
         if (!Dm.truthy(await user.transferItemToLoc(assembly, this)))
         {
-            to_chat(user, span_warning(I18n.T("[] is stuck to your hand!", assembly)));
+            to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand, assembly)));
             return FALSE;
         }
 
-        to_chat(user, span_notice(I18n.T("You attach [] to []'s lid.", assembly, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_attach_to_s_lid, assembly, this)));
         add_fingerprint(user);
         lid_assembly = assembly;
         lid_assembly.master = this;
@@ -686,12 +687,12 @@ public partial class obj_item_reagent_containers_cup_mortar : obj_item_reagent_c
         {
             if (grinded == null)
             {
-                to_chat(user, span_warning(I18n.T("There is nothing to grind!")));
+                to_chat(user, span_warning(I18n.T(Tx.there_is_nothing_to_grind)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.num(user.get_stamina_loss()) > 50)
             {
-                to_chat(user, span_warning(I18n.T("You are too tired to work!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_are_too_tired_to_work)));
                 return ITEM_INTERACT_BLOCKING;
             }
             DmList choose_options = Dm.list(
@@ -700,7 +701,7 @@ public partial class obj_item_reagent_containers_cup_mortar : obj_item_reagent_c
             object picked_option = await show_radial_menu(user, this, choose_options, radius: 38, require_near: TRUE);
             if (grinded == null || !Dm.truthy(in_range(this, user)) || !Dm.truthy(user.is_holding(tool)) || !Dm.truthy(picked_option))
                 return ITEM_INTERACT_BLOCKING;
-            to_chat(user, span_notice(I18n.T("You start grinding...")));
+            to_chat(user, span_notice(I18n.T(Tx.you_start_grinding)));
             if (!Dm.truthy(await do_after(user, 2.5f * SECONDS, target: this)))
                 return ITEM_INTERACT_BLOCKING;
             await user.adjust_stamina_loss(40);
@@ -713,12 +714,12 @@ public partial class obj_item_reagent_containers_cup_mortar : obj_item_reagent_c
                     await grind_item(grinded, user as mob_living_carbon_human);
                     return ITEM_INTERACT_BLOCKING; // grind_item returns null: tg's ternary always takes ITEM_INTERACT_BLOCKING here
             }
-            to_chat(user, span_notice(I18n.T("You try to grind the mortar itself instead of []. You failed.", grinded)));
+            to_chat(user, span_notice(I18n.T(Tx.you_try_to_grind_the_mortar_itself, grinded)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (grinded != null)
         {
-            to_chat(user, span_warning(I18n.T("There is something inside already!")));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_something_inside_already)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(tool.blend_requirements(this, user)))
@@ -744,7 +745,7 @@ public partial class obj_item_reagent_containers_cup_mortar : obj_item_reagent_c
     {
         if (Dm.truthy(Dm.bitand(item.flags_1, HOLOGRAM_1)))
         {
-            to_chat(user, span_notice(I18n.T("You try to grind [], but it fades away!", item)));
+            to_chat(user, span_notice(I18n.T(Tx.you_try_to_grind_but_it_fades, item)));
             qdel(item);
             return;
         }
@@ -752,13 +753,13 @@ public partial class obj_item_reagent_containers_cup_mortar : obj_item_reagent_c
         if (!Dm.truthy(await item.grind(reagents as datum_reagents, user)))
         {
             if (isstack(item))
-                to_chat(user, span_notice(I18n.T("[] attempts to grind as many pieces of [] as possible.", this, item)));
+                to_chat(user, span_notice(I18n.T(Tx.attempts_to_grind_as_many_pieces_of, this, item)));
             else
-                to_chat(user, span_danger(I18n.T("You fail to grind [].", item)));
+                to_chat(user, span_danger(I18n.T(Tx.you_fail_to_grind, item)));
             return;
         }
 
-        to_chat(user, span_notice(I18n.T("You grind [] into a nice powder.", item)));
+        to_chat(user, span_notice(I18n.T(Tx.you_grind_into_a_nice_powder, item)));
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/_cup.dm:766
@@ -766,18 +767,18 @@ public partial class obj_item_reagent_containers_cup_mortar : obj_item_reagent_c
     {
         if (Dm.truthy(Dm.bitand(item.flags_1, HOLOGRAM_1)))
         {
-            to_chat(user, span_notice(I18n.T("You try to juice [], but it fades away!", item)));
+            to_chat(user, span_notice(I18n.T(Tx.you_try_to_juice_but_it_fades, item)));
             qdel(item);
             return;
         }
 
         if (!Dm.truthy(await item.juice(reagents as datum_reagents, user)))
         {
-            to_chat(user, span_notice(I18n.T("You fail to juice [].", item)));
+            to_chat(user, span_notice(I18n.T(Tx.you_fail_to_juice, item)));
             return;
         }
 
-        to_chat(user, span_notice(I18n.T("You juice [] into a fine liquid.", item)));
+        to_chat(user, span_notice(I18n.T(Tx.you_juice_into_a_fine_liquid, item)));
     }
 }
 
@@ -788,7 +789,7 @@ public partial class obj_item_reagent_containers_cup_tube : obj_item_reagent_con
     // tg: code/modules/reagents/reagent_containers/cups/_cup.dm:809
     public override async DmTask<object> attach_assembly(obj_item_assembly_holder assembly = null, mob_living user = null)
     {
-        to_chat(user, span_warning(I18n.T("[]'s lid is too small to fit []!", this, assembly)));
+        to_chat(user, span_warning(I18n.T(Tx.s_lid_is_too_small_to_fit, this, assembly)));
         await DmTask.CompletedTask;
         return FALSE;
     }

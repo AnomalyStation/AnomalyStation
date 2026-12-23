@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_positive_quirks_chipped;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,8 +26,8 @@ public partial class datum_quirk_chipped : datum_quirk
         if (chip_pref == null)
             return await base.add_to_holder(new_holder, quirk_transfer, client_source, unique, announce);
         installed_chip_path = (GLOB.quirk_chipped_choice[chip_pref] is var chosen && Dm.truthy(chosen) ? chosen : GLOB.quirk_chipped_choice[pick(GLOB.quirk_chipped_choice)]) as Type;
-        gain_text = span_notice(I18n.T("The [] in your head buzzes with knowledge.", Dm.initial(installed_chip_path, (obj_item_skillchip p) => p.name)));
-        lose_text = span_notice(I18n.T("You stop feeling the chip inside your head."));
+        gain_text = span_notice(I18n.T(Tx.the_in_your_head_buzzes_with_knowledge, Dm.initial(installed_chip_path, (obj_item_skillchip p) => p.name)));
+        lose_text = span_notice(I18n.T(Tx.you_stop_feeling_the_chip_inside_your));
         return await base.add_to_holder(new_holder, quirk_transfer, client_source, unique, announce);
     }
 

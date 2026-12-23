@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_jungle_seedling_seedling_ai;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class datum_pet_command_use_ability_solarbeam : datum_pet_command
     // tg: code/modules/mob/living/basic/jungle/seedling/seedling_ai.dm:28
     public override object retrieve_command_text(atom living_pet = null, atom target = null)
     {
-        return target == null ? null : I18n.T("signals [] to use a solar beam on []!", living_pet, target);
+        return target == null ? null : I18n.T(Tx.signals_to_use_a_solar_beam_on, living_pet, target);
     }
 }
 
@@ -29,6 +30,6 @@ public partial class datum_pet_command_use_ability_rapidseeds : datum_pet_comman
     // tg: code/modules/mob/living/basic/jungle/seedling/seedling_ai.dm:40
     public override object retrieve_command_text(atom living_pet = null, atom target = null)
     {
-        return target == null ? null : I18n.T("signals [] to unleash a volley of seeds on []!", living_pet, target);
+        return target == null ? null : I18n.T(Tx.signals_to_unleash_a_volley_of_seeds, living_pet, target);
     }
 }

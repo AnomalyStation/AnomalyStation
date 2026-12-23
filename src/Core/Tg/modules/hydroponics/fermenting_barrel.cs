@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_fermenting_barrel;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,14 +49,14 @@ public partial class obj_structure_fermenting_barrel : obj_structure
             float fruit_count = contents.len;
             if (Dm.truthy(fruit_count))
             {
-                Dm.append(ref dot, span_notice(I18n.T("It contains [] fruit[] ready to be fermented.", fruit_count, fruit_count == 1 ? "" : "s")));
-                Dm.append(ref dot, span_notice(I18n.T("[] to take them out of [].", EXAMINE_HINT("Right-click"), this)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.it_contains_fruit_ready_to_be_fermented, fruit_count, fruit_count == 1 ? "" : "s")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.to_take_them_out_of, EXAMINE_HINT("Right-click"), this)));
             }
-            Dm.append(ref dot, span_notice(I18n.T("It is currently open, letting you fill it with fruits or reagents.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_currently_open_letting_you_fill)));
         }
         else
         {
-            Dm.append(ref dot, span_notice(I18n.T("It is currently closed, letting it ferment fruits or draw reagents from its tap.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_currently_closed_letting_it_fermen)));
         }
         return dot;
     }
@@ -67,7 +68,7 @@ public partial class obj_structure_fermenting_barrel : obj_structure
         {
             if (tool is obj_item_food_grown grown_tool && Dm.truthy(await insert_fruit(user, grown_tool)))
             {
-                balloon_alert(user, I18n.T("added fruit"));
+                balloon_alert(user, I18n.T(Tx.added_fruit));
                 return ITEM_INTERACT_SUCCESS;
             }
 
@@ -83,7 +84,7 @@ public partial class obj_structure_fermenting_barrel : obj_structure
                 if (!Dm.truthy(inserted_fruits))
                     return ITEM_INTERACT_BLOCKING;
 
-                balloon_alert(user, I18n.T("added [] fruit[]", inserted_fruits, inserted_fruits == 1 ? "" : "s"));
+                balloon_alert(user, I18n.T(Tx.added_fruit_2, inserted_fruits, inserted_fruits == 1 ? "" : "s"));
                 return ITEM_INTERACT_SUCCESS;
             }
         }
@@ -129,12 +130,12 @@ public partial class obj_structure_fermenting_barrel : obj_structure
 
         if (!Dm.truthy(length(contents)))
         {
-            balloon_alert(user, I18n.T("empty!"));
+            balloon_alert(user, I18n.T(Tx.empty));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
 
         await dump_contents();
-        balloon_alert(user, I18n.T("emptied []", this));
+        balloon_alert(user, I18n.T(Tx.emptied, this));
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
     }
 
@@ -206,22 +207,22 @@ public partial class obj_structure_fermenting_barrel : obj_structure
         datum_reagents holder = reagents as datum_reagents;
         if (Dm.num(holder.total_volume) + potential_volume > Dm.num(holder.maximum_volume))
         {
-            balloon_alert(user, I18n.T("it's full!"));
+            balloon_alert(user, I18n.T(Tx.its_full));
             return FALSE;
         }
         if (!Dm.truthy(fruit.can_distill))
         {
-            balloon_alert(user, I18n.T("can't ferment this!"));
+            balloon_alert(user, I18n.T(Tx.cant_ferment_this));
             return FALSE;
         }
         if (bag != null && !Dm.truthy(bag.atom_storage.attempt_remove(fruit, this)))
         {
-            balloon_alert(user, I18n.T("can't take from bag!"));
+            balloon_alert(user, I18n.T(Tx.cant_take_from_bag));
             return FALSE;
         }
         else if (!Dm.truthy(await user.transferItemToLoc(fruit, this)))
         {
-            balloon_alert(user, I18n.T("can't take fruit!"));
+            balloon_alert(user, I18n.T(Tx.cant_take_fruit));
             return FALSE;
         }
         potential_volume += Dm.num((fruit.reagents as datum_reagents)?.total_volume);

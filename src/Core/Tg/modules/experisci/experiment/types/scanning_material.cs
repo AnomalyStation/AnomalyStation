@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_experisci_experiment_types_scanning_material;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,7 +39,7 @@ public partial class datum_experiment_scanning_random_material : datum_experimen
     public override async DmTask<object> serialize_progress_stage(Type target = null, DmList seen_instances = null)
     {
         datum_material required_material = await SSmaterials.get_material(required_materials[target]) as datum_material;
-        return EXPERIMENT_PROG_INT(I18n.T("Scan samples of \\a [] []", required_material.name, Dm.initial(target, (atom p) => p.name)),
+        return EXPERIMENT_PROG_INT(I18n.T(Tx.scan_samples_of, required_material.name, Dm.initial(target, (atom p) => p.name)),
             Dm.truthy(Dm.bitand(traits, EXPERIMENT_TRAIT_DESTRUCTIVE)) ? scanned[target] : seen_instances.len, required_atoms[target]);
     }
 }

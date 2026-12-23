@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_special_hand_of_midas;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,9 +23,9 @@ public partial class obj_item_gun_magic_midas_hand : obj_item_gun_magic
     {
         object dot = await base.examine(user, __extra);
         float gold_time_converted = gold_time_convert();
-        Dm.append(ref dot, span_notice(I18n.T("Your next shot will inflict [] second[] of Midas Blight.", gold_time_converted, gold_time_converted == 1 ? "" : "s")));
-        Dm.append(ref dot, span_notice(I18n.T("Right-Click on enemies to drain gold from their bloodstreams to reload [].", this)));
-        Dm.append(ref dot, span_notice(I18n.T("[] can be reloaded using gold coins in a pinch.", this)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.your_next_shot_will_inflict_second_of, gold_time_converted, gold_time_converted == 1 ? "" : "s")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.right_click_on_enemies_to_drain_gold, this)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.can_be_reloaded_using_gold_coins_in, this)));
         return dot;
     }
 
@@ -32,7 +33,7 @@ public partial class obj_item_gun_magic_midas_hand : obj_item_gun_magic
     public override async DmTask shoot_with_empty_chamber(mob_living user = null)
     {
         await base.shoot_with_empty_chamber(user);
-        balloon_alert(user, I18n.T("not enough gold"));
+        balloon_alert(user, I18n.T(Tx.not_enough_gold));
     }
 
     // Siphon gold from a victim, recharging our gun & removing their Midas Blight debuff in the process.
@@ -57,7 +58,7 @@ public partial class obj_item_gun_magic_midas_hand : obj_item_gun_magic
     {
         if (victim == user)
         {
-            balloon_alert(user, I18n.T("can't siphon from self!"));
+            balloon_alert(user, I18n.T(Tx.cant_siphon_from_self));
             return ITEM_INTERACT_BLOCKING;
         }
         if (victim.reagents == null)
@@ -65,7 +66,7 @@ public partial class obj_item_gun_magic_midas_hand : obj_item_gun_magic
         float gold_amount = Dm.num(((datum_reagents)victim.reagents).get_reagent_amount(typeof(datum_reagent_gold), type_check: REAGENT_SUB_TYPE));
         if (!Dm.truthy(gold_amount))
         {
-            balloon_alert(user, I18n.T("no gold in bloodstream!"));
+            balloon_alert(user, I18n.T(Tx.no_gold_in_bloodstream));
             return ITEM_INTERACT_BLOCKING;
         }
         object gold_beam = user.Beam(victim, icon_state: "drain_gold");
@@ -77,7 +78,7 @@ public partial class obj_item_gun_magic_midas_hand : obj_item_gun_magic
             extra_checks: Dm.@new<datum_callback>(this, nameof(check_gold_range), user, victim))))
         {
             qdel(gold_beam);
-            balloon_alert(user, I18n.T("link broken!"));
+            balloon_alert(user, I18n.T(Tx.link_broken));
             return ITEM_INTERACT_BLOCKING;
         }
         handle_gold_charges(user, gold_amount);
@@ -95,7 +96,7 @@ public partial class obj_item_gun_magic_midas_hand : obj_item_gun_magic
             return NONE;
         if (Dm.truthy(charges) || Dm.truthy(gold_timer))
         {
-            balloon_alert(user, I18n.T("already loaded"));
+            balloon_alert(user, I18n.T(Tx.already_loaded));
             return ITEM_INTERACT_BLOCKING;
         }
         handle_gold_charges(user, 1.5f * SECONDS);
@@ -109,7 +110,7 @@ public partial class obj_item_gun_magic_midas_hand : obj_item_gun_magic
     {
         gold_timer += gold_amount;
         float gold_time_converted = gold_time_convert();
-        balloon_alert(user as mob, I18n.T("[] second[]", gold_time_converted, gold_time_converted == 1 ? "" : "s"));
+        balloon_alert(user as mob, I18n.T(Tx.second, gold_time_converted, gold_time_converted == 1 ? "" : "s"));
         if (!Dm.truthy(charges))
             instant_recharge();
     }
@@ -135,11 +136,11 @@ public partial class obj_item_gun_magic_midas_hand : obj_item_gun_magic
             return null;
 
         var victim = (mob_living_carbon_human)user;
-        victim.visible_message(span_suicide(I18n.T("[] holds the barrel of [] to [] head, lighting the fuse. It looks like [] trying to commit suicide!", victim, this, victim.p_their(), user.p_theyre())));
+        victim.visible_message(span_suicide(I18n.T(Tx.holds_the_barrel_of_to_head_lighting, victim, this, victim.p_their(), user.p_theyre())));
         if (!Dm.truthy(await do_after(victim, 1.5f * SECONDS)))
             return SHAME;
         playsound(this, Dm.resource("sound/items/weapons/gun/rifle/shot.ogg"), 75, TRUE);
-        to_chat(victim, span_danger(I18n.T("You don't even have the time to register the gunshot by the time your body has completely converted into a golden statue.")));
+        to_chat(victim, span_danger(I18n.T(Tx.you_dont_even_have_the_time_to)));
         DmList newcolors = Dm.list(rgb(206, 164, 50), rgb(146, 146, 139), rgb(28, 28, 28), rgb(0, 0, 0));
         await victim.petrify(INFINITY, FALSE, newcolors);
         playsound(victim, Dm.resource("sound/effects/coin2.ogg"), 75, TRUE);

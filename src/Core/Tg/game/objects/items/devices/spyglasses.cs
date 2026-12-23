@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_spyglasses;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public partial class obj_item_clothing_glasses_sunglasses_spy : obj_item_clothin
             return;
         if (linked_bug == null)
         {
-            user.audible_message(span_warning(I18n.T("[] lets off a shrill beep!", this)));
+            user.audible_message(span_warning(I18n.T(Tx.lets_off_a_shrill_beep, this)));
             return;
         }
         if (Dm.truthy(cool_guy.screen_maps["spypopup_map"])) //alright, the popup this object uses is already IN use, so the window is open. no point in doing any other work here, so we're good.

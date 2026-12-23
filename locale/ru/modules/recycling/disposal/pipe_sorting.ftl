@@ -1,0 +1,10 @@
+# machine draft
+it-is-tagged-with-the-following-tags = Помечено следующими метками:
+# machine draft
+text = {"\u0009"}{ $a1 }.
+# machine draft
+it-has-no-sorting-tags-set = Теги сортировки не заданы.
+# machine draft
+removed-filter = Фильтр "{ $a1 }" удалён.
+# machine draft
+added-filter = Добавлен фильтр «{ $a1 }».

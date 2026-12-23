@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_wave_of_desperation;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class datum_action_cooldown_spell_aoe_wave_of_desperation : datum
         var caster = (mob_living_carbon)cast_on;
         foreach (obj_item restraint in Dm.each<obj_item>(caster.get_all_attached_restraints()))
         {
-            caster.visible_message(span_danger(I18n.T("[] on [] shatter!", restraint, caster)));
+            caster.visible_message(span_danger(I18n.T(Tx.on_shatter, restraint, caster)));
             qdel(restraint);
         }
 

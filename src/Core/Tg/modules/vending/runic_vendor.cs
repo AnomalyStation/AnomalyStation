@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vending_runic_vendor;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,8 +38,8 @@ public partial class obj_machinery_vending_runic_vendor : obj_machinery_vending
         {
             if (istype(held_item, typeof(obj_item_runic_vendor_scepter)))
             {
-                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Detonate");
-                context[SCREENTIP_CONTEXT_RMB] = I18n.T("Force push");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.detonate);
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.force_push);
             }
             return CONTEXTUAL_SCREENTIP_SET;
         }
@@ -48,7 +49,7 @@ public partial class obj_machinery_vending_runic_vendor : obj_machinery_vending
     // tg: code/modules/vending/runic_vendor.dm:64
     public override async DmTask handle_deconstruct(float? disassembled = null)
     {
-        visible_message(span_warning(I18n.T("[] flickers and disappears!", this)));
+        visible_message(span_warning(I18n.T(Tx.flickers_and_disappears, this)));
         playsound(this, Dm.resource("sound/items/weapons/resonator_blast.ogg"), 25, TRUE);
         await base.handle_deconstruct(disassembled);
     }
@@ -67,7 +68,7 @@ public partial class obj_machinery_vending_runic_vendor : obj_machinery_vending
             foreach (var victim in Dm.each<mob_living>(tile.contents.Copy()))
             {
                 var target = get_edge_target_turf(victim, get_dir(this, get_step_away(victim, this))) as atom;
-                to_chat(victim, span_userdanger(I18n.T("The field repels you with tremendous force!")));
+                to_chat(victim, span_userdanger(I18n.T(Tx.the_field_repels_you_with_tremendous_for)));
                 playsound(this, Dm.resource("sound/effects/gravhit.ogg"), 50, TRUE);
                 await victim.throw_at(target, 4, 4);
             }

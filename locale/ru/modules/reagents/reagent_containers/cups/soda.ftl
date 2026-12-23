@@ -1,0 +1,58 @@
+# machine draft
+is-trying-to-take-a-big-sip = { CAPITALIZE(CASE($a1, "nom")) } пытается сделать большой глоток из { CASE($a2, "gen") }... Банка пуста!
+# machine draft
+crushes-the-can-of-on-forehead = { CAPITALIZE(CASE($a1, "nom")) } сминает банку { CASE($a2, "gen") } о свой лоб!
+# machine draft
+you-crush-the-can-of-on-your = Вы сминаете банку { CASE($a1, "gen") } о свой лоб.
+# machine draft
+crushes-the-can-of-on-s-forehead = { CAPITALIZE(CASE($a1, "nom")) } сминает банку { CASE($a2, "gen") } о лоб { CASE($a3, "gen") }!
+# machine draft
+you-crush-the-can-of-on-s = Вы давите банку { CASE($a1, "gen") } о лоб { CASE($a2, "gen") }.
+# machine draft
+you-rip-off-the-tape-covering-s = Вы срываете ленту, закрывающую отверстие { CASE($a1, "gen") }.
+# machine draft
+opens-and-is-suddenly-sprayed-by-the = { CAPITALIZE(CASE($a1, "nom")) } открывает { CASE($a2, "acc") } и внезапно обрызган{ GENDER($a1) ->
+       *[male] {""}
+        [female] а
+        [neuter] о
+        [plural] ы
+    } шипящим содержимым!
+# machine draft
+you-pull-back-the-tab-of-and = Вы отдёргиваете язычок { CASE($a1, "gen") }, и вас внезапно обдаёт потоком жидкости! Ааа!!
+# machine draft
+you-pull-back-the-tab-of-with = Вы оттягиваете язычок { CASE($a1, "gen") } с приятным щелчком.
+# machine draft
+spills-over-fizzing-its-contents-all-ove = { CAPITALIZE(CASE($a1, "nom")) } переливается через край, шипя содержимым на { CASE($a2, "acc") }!
+# machine draft
+you-snip-s-fuse-off = Вы отрезаете запал { CASE($a1, "gen") }.
+# machine draft
+already-has-a-fuse-attached-to-it = К { CASE($a1, "dat") } уже прикреплён фитиль!
+# machine draft
+s-hole-is-covered-up-with-tape = Отверстие { CASE($a1, "gen") } заклеено скотчем!
+# machine draft
+hasnt-been-opened-yet = { CAPITALIZE(CASE($a1, "nom")) } ещё не открыт{ GENDER($a1) ->
+       *[male] {""}
+        [female] а
+        [neuter] о
+        [plural] ы
+    }!
+# machine draft
+you-attach-a-fuse-to = Вы прикрепляете запал к { CASE($a1, "dat") }.
+# machine draft
+s-hole-is-already-covered-up-with = Отверстие { CASE($a1, "gen") } уже заклеено лентой!
+# machine draft
+you-wrap-up-in = Вы заворачиваете { CASE($a1, "acc") } в { CASE($a2, "acc") }.
+# machine draft
+is-already-lit = { CAPITALIZE(CASE($a1, "nom")) } уже горит!
+# machine draft
+you-light-s-fuse = Вы поджигаете фитиль { CASE($a1, "gen") }!
+# machine draft
+s-impact-with-causes-it-to-rupture = Удар { CASE($a1, "gen") } о { CASE($a2, "acc") } приводит к разрыву, и всё разливается повсюду!
+# machine draft
+shakes = { CAPITALIZE(CASE($a1, "nom")) } трясёт { CASE($a2, "acc") }!
+# machine draft
+you-shake-up = Вы встряхиваете { CASE($a1, "acc") }!
+# BandaStation: code/game/objects/items/cards_ids.dm
+you-examine-closer-and-note-the-followin = <i>Вы рассматриваете { CASE($a1, "acc") } ближе, и подмечаете...</i>
+# machine draft
+you-get-a-menacing-aura-of-fizziness = От него исходит угрожающая аура шипучести...

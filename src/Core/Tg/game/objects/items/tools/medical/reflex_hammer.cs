@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_tools_medical_reflex_hammer;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class obj_item_reflexhammer : obj_item
     // tg: code/game/objects/items/tools/medical/reflex_hammer.dm:19
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is beating []self to death with []! Unfortunately, it's not a real hammer! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_beating_self_to_death_with_unfortunat, user, user.p_them(), this, user.p_theyre())));
         playsound(loc, Dm.resource("sound/items/gavel.ogg"), 50, TRUE, -1);
         return Dm.bitor(STAMINALOSS, SHAME);
     }

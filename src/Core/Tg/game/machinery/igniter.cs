@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_igniter;
 
 namespace Anomaly.Core.Tg;
 
@@ -54,8 +55,8 @@ public partial class obj_machinery_igniter : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Use a [] to set its ID to match your ignition controller's ID.", EXAMINE_HINT("multitool"))));
-        Dm.append(ref dot, span_notice(I18n.T("It could be [] apart.", EXAMINE_HINT("welded"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.use_a_to_set_its_id_to, EXAMINE_HINT("multitool"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_could_be_apart, EXAMINE_HINT("welded"))));
         return dot;
     }
 
@@ -67,14 +68,14 @@ public partial class obj_machinery_igniter : obj_machinery
 
         if (!Dm.truthy(tool.tool_start_check(user, amount: 2)))
         {
-            balloon_alert(user, I18n.T("not enough fuel!"));
+            balloon_alert(user, I18n.T(Tx.not_enough_fuel));
             return null;
         }
 
-        ((atom)loc).balloon_alert(user, I18n.T("dismantling []", this));
+        ((atom)loc).balloon_alert(user, I18n.T(Tx.dismantling, this));
         if (!Dm.truthy(await tool.use_tool(this, user, delay: 2.5f * SECONDS, amount: 2, volume: 50)))
             return null;
-        ((atom)loc).balloon_alert(user, I18n.T("[] dismantled", this));
+        ((atom)loc).balloon_alert(user, I18n.T(Tx.dismantled, this));
 
         await deconstruct(TRUE);
         return ITEM_INTERACT_SUCCESS;
@@ -91,12 +92,12 @@ public partial class obj_machinery_igniter : obj_machinery
     // tg: code/game/machinery/igniter.dm:64
     public override async DmTask<object> multitool_act(mob_living user = null, obj_item tool = null)
     {
-        object change_id = await tgui_input_number(user, I18n.T("Set the igniter controller's ID"), I18n.T("Igniter ID"), id, 100);
+        object change_id = await tgui_input_number(user, I18n.T(Tx.set_the_igniter_controllers_id), I18n.T(Tx.igniter_id), id, 100);
         if (!Dm.truthy(change_id) || QDELETED(user) || QDELETED(this) || !Dm.truthy(await user.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
             return null;
         id = change_id;
-        balloon_alert(user, I18n.T("id set to []", id));
-        to_chat(user, span_notice(I18n.T("You change the ID to [].", id)));
+        balloon_alert(user, I18n.T(Tx.id_set_to, id));
+        to_chat(user, span_notice(I18n.T(Tx.you_change_the_id_to, id)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -211,8 +212,8 @@ public partial class obj_machinery_sparker : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Use a [] to set its ID to match your ignition controller's ID.", EXAMINE_HINT("multitool"))));
-        Dm.append(ref dot, span_notice(I18n.T("It could be [] apart.", EXAMINE_HINT("welded"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.use_a_to_set_its_id_to, EXAMINE_HINT("multitool"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_could_be_apart, EXAMINE_HINT("welded"))));
         return dot;
     }
 
@@ -221,14 +222,14 @@ public partial class obj_machinery_sparker : obj_machinery
     {
         if (!Dm.truthy(tool.tool_start_check(user, amount: 1)))
         {
-            balloon_alert(user, I18n.T("not enough fuel!"));
+            balloon_alert(user, I18n.T(Tx.not_enough_fuel));
             return TRUE;
         }
 
-        ((atom)loc).balloon_alert(user, I18n.T("dismantling []", this));
+        ((atom)loc).balloon_alert(user, I18n.T(Tx.dismantling, this));
         if (!Dm.truthy(await tool.use_tool(this, user, delay: 1.5f * SECONDS, amount: 1, volume: 50)))
             return null;
-        ((atom)loc).balloon_alert(user, I18n.T("[] dismantled", this));
+        ((atom)loc).balloon_alert(user, I18n.T(Tx.dismantled, this));
 
         await deconstruct(TRUE);
         return ITEM_INTERACT_SUCCESS;
@@ -244,12 +245,12 @@ public partial class obj_machinery_sparker : obj_machinery
     // tg: code/game/machinery/igniter.dm:208
     public override async DmTask<object> multitool_act(mob_living user = null, obj_item tool = null)
     {
-        object change_id = await tgui_input_number(user, I18n.T("Set the sparker controller's ID"), I18n.T("Sparker ID"), id, 100);
+        object change_id = await tgui_input_number(user, I18n.T(Tx.set_the_sparker_controllers_id), I18n.T(Tx.sparker_id), id, 100);
         if (!Dm.truthy(change_id) || QDELETED(user) || QDELETED(this) || !Dm.truthy(await user.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
             return null;
         id = change_id;
-        balloon_alert(user, I18n.T("id set to []", id));
-        to_chat(user, span_notice(I18n.T("You change the ID to [].", id)));
+        balloon_alert(user, I18n.T(Tx.id_set_to, id));
+        to_chat(user, span_notice(I18n.T(Tx.you_change_the_id_to, id)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -280,9 +281,9 @@ public partial class obj_machinery_sparker : obj_machinery
         tool.play_tool_sound(this, 50);
         disable = Dm.num(!Dm.truthy(disable));
         if (Dm.truthy(disable))
-            user.visible_message(span_notice(I18n.T("[] disables \\the []!", user, this)), span_notice(I18n.T("You disable the connection to \\the [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.disables, user, this)), span_notice(I18n.T(Tx.you_disable_the_connection_to, this)));
         if (!Dm.truthy(disable))
-            user.visible_message(span_notice(I18n.T("[] reconnects \\the []!", user, this)), span_notice(I18n.T("You fix the connection to \\the [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.reconnects, user, this)), span_notice(I18n.T(Tx.you_fix_the_connection_to, this)));
         update_appearance();
         return TRUE;
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_dna_infuser_organ_sets_fly_organs;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,7 +52,7 @@ public partial class datum_status_effect_organ_set_bonus_fly : datum_status_effe
         // needs to be done before the species is set
         UnregisterSignal(source, COMSIG_ORGAN_BODYPART_INSERTED);
         // okay you NEED to be a fly
-        to_chat(new_fly, span_danger(I18n.T("Too much fly DNA! Your skin begins to discolor into a horrible black as you become more fly than person!")));
+        to_chat(new_fly, span_danger(I18n.T(Tx.too_much_fly_dna_your_skin_begins)));
         new_fly.set_species(typeof(datum_species_fly));
     }
 }
@@ -160,8 +161,8 @@ public partial class obj_item_organ_stomach_fly : obj_item_organ_stomach
         await body.vomit(vomit_flags: MOB_VOMIT_MESSAGE | MOB_VOMIT_FORCE | MOB_VOMIT_HARM, lost_nutrition: 0, distance: 2, purge_ratio: 0.67f);
         playsound(get_turf(owner), "sound/effects/splat.ogg", 50, TRUE);
         body.visible_message(
-            span_danger(I18n.T("[] vomits on the floor!", body)),
-            span_userdanger(I18n.T("You throw up on the floor!")));
+            span_danger(I18n.T(Tx.vomits_on_the_floor, body)),
+            span_userdanger(I18n.T(Tx.you_throw_up_on_the_floor)));
         await base.after_eat(edible);
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_mind__mind;
 
 namespace Anomaly.Core.Tg;
 
@@ -617,8 +618,8 @@ public partial class datum_mind : datum
                         {
                             object crystals = await tgui_input_number(
                                 user: usr,
-                                message: I18n.T("Amount of telecrystals for []", key),
-                                title: I18n.T("Syndicate uplink"),
+                                message: I18n.T(Tx.amount_of_telecrystals_for, key),
+                                title: I18n.T(Tx.syndicate_uplink),
                                 @default: U.uplink_handler.telecrystals);
                             if (isnum(crystals))
                             {
@@ -634,7 +635,7 @@ public partial class datum_mind : datum
                     datum_antagonist_traitor traitor_datum = has_antag_datum(typeof(datum_antagonist_traitor)) as datum_antagonist_traitor;
                     if (!Dm.truthy(await give_uplink(antag_datum: traitor_datum)))
                     {
-                        to_chat(usr, span_danger(I18n.T("Equipping a syndicate failed!")));
+                        to_chat(usr, span_danger(I18n.T(Tx.equipping_a_syndicate_failed)));
                         log_admin(Dm.text("[] tried and failed to give [] an uplink.", key_name(usr), current));
                     }
                     else

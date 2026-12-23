@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_stickers;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,7 +28,7 @@ public partial class obj_item_sticker : obj_item
     public override async DmTask<object> Bump(atom bumped_atom = null)
     {
         if (prob(50) && Dm.truthy(await attempt_attach(bumped_atom)))
-            bumped_atom.balloon_alert_to_viewers(I18n.T("sticker landed on sticky side!"));
+            bumped_atom.balloon_alert_to_viewers(I18n.T(Tx.sticker_landed_on_sticky_side));
         return null;
     }
 
@@ -57,7 +58,7 @@ public partial class obj_item_sticker : obj_item
     {
         if (Dm.num(COUNT_TRAIT_SOURCES(target, TRAIT_STICKERED)) >= MAX_STICKER_COUNT)
         {
-            balloon_alert_to_viewers(I18n.T("sticker won't stick!"));
+            balloon_alert_to_viewers(I18n.T(Tx.sticker_wont_stick));
             return FALSE;
         }
 
@@ -70,7 +71,7 @@ public partial class obj_item_sticker : obj_item
         if (user != null)
         {
             await user.do_attack_animation(target, used_item: this);
-            target.balloon_alert(user, I18n.T("sticker sticked"));
+            target.balloon_alert(user, I18n.T(Tx.sticker_sticked));
             mob_living victim = target as mob_living;
             if (victim != null && victim.client != null)
             {

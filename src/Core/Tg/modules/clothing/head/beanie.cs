@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_head_beanie;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class obj_item_clothing_head_beanie_black_dboy : obj_item_clothin
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (IS_WEAKREF_OF(user, beanie_owner))
-            dot.Add(span_purple(I18n.T("It's covered in otherworldly debris only your eyes have been ruined enough to see.")));
+            dot.Add(span_purple(I18n.T(Tx.its_covered_in_otherworldly_debris_only)));
         return dot;
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_floor_diseases_gastritium;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,21 +32,21 @@ public partial class datum_disease_gastritium : datum_disease
         else if (stage == 3)
         {
             if (SPT_PROB(1, seconds_per_tick) && !IS_UNCONSCIOUS_OR_CRIT(affected_mob))
-                to_chat(affected_mob, span_warning(I18n.T("Your stomach makes turbine noises...")));
+                to_chat(affected_mob, span_warning(I18n.T(Tx.your_stomach_makes_turbine_noises)));
             else if (SPT_PROB(1, seconds_per_tick))
                 await affected_mob.emote("burp");
         }
         else if (stage == 4)
         {
             if (SPT_PROB(1, seconds_per_tick) && !IS_UNCONSCIOUS_OR_CRIT(affected_mob))
-                to_chat(affected_mob, span_warning(I18n.T("You're starting to feel like a burn chamber...")));
+                to_chat(affected_mob, span_warning(I18n.T(Tx.youre_starting_to_feel_like_a_burn)));
             else if (SPT_PROB(1, seconds_per_tick))
                 await tritium_burp();
         }
         else if (stage == 5)
         {
             if (SPT_PROB(1, seconds_per_tick) && !IS_UNCONSCIOUS_OR_CRIT(affected_mob))
-                to_chat(affected_mob, span_warning(I18n.T("You feel like you're about to delam...")));
+                to_chat(affected_mob, span_warning(I18n.T(Tx.you_feel_like_youre_about_to_delam)));
             else if (SPT_PROB(1, seconds_per_tick))
                 await tritium_burp(hot_chance: TRUE);
         }
@@ -65,9 +66,9 @@ public partial class datum_disease_gastritium : datum_disease
         {
             burp.set_temperature(TRITIUM_MINIMUM_BURN_TEMPERATURE);
             if (!IS_UNCONSCIOUS_OR_CRIT(affected_mob))
-                to_chat(affected_mob, span_warning(I18n.T("Your throat feels hot!")));
+                to_chat(affected_mob, span_warning(I18n.T(Tx.your_throat_feels_hot)));
         }
-        affected_mob.visible_message(I18n.T("burps out green gas."), visible_message_flags: EMOTE_MESSAGE);
+        affected_mob.visible_message(I18n.T(Tx.burps_out_green_gas), visible_message_flags: EMOTE_MESSAGE);
         await ((atom)affected_mob.loc).assume_air(burp);
     }
 }

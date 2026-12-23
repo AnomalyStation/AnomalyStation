@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_paperwork_clipboard;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class obj_item_clipboard : obj_item
     // tg: code/modules/paperwork/clipboard.dm:47
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins putting [] head into the clip of \\the []! It looks like [] trying to commit suicide!", user, user.p_their(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_putting_head_into_the_clip_of, user, user.p_their(), this, user.p_theyre())));
         return BRUTELOSS; //The clipboard's clip is very strong. Industrial duty. Can kill a man easily.
     }
 
@@ -50,9 +51,9 @@ public partial class obj_item_clipboard : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (!Dm.truthy(integrated_pen) && pen != null)
-            Dm.append(ref dot, span_notice(I18n.T("Right-click to remove [].", pen)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.right_click_to_remove, pen)));
         else if (top_paper != null)
-            Dm.append(ref dot, span_notice(I18n.T("Right-click to remove [].", top_paper)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.right_click_to_remove, top_paper)));
         return dot;
     }
 
@@ -64,7 +65,7 @@ public partial class obj_item_clipboard : obj_item
             return;
         await paper.forceMove(user.loc as atom);
         await user.put_in_hands(paper);
-        to_chat(user, span_notice(I18n.T("You remove [] from [].", paper, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_remove_from, paper, this)));
     }
 
     // tg: code/modules/paperwork/clipboard.dm:77
@@ -73,7 +74,7 @@ public partial class obj_item_clipboard : obj_item
         obj_item_pen pen = this.pen;
         await pen.forceMove(user.loc as atom);
         await user.put_in_hands(pen);
-        to_chat(user, span_notice(I18n.T("You remove [] from [].", pen, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_remove_from, pen, this)));
     }
 
     // tg: code/modules/paperwork/clipboard.dm:83
@@ -147,7 +148,7 @@ public partial class obj_item_clipboard : obj_item
                 UnregisterSignal(top_paper, COMSIG_ATOM_UPDATED_ICON);
             RegisterSignal(tool, COMSIG_ATOM_UPDATED_ICON, nameof(on_top_paper_change));
             top_paper = (obj_item_paper)tool;
-            to_chat(user, span_notice(I18n.T("You clip [] onto [].", tool, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_clip_onto, tool, this)));
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
         }
@@ -158,7 +159,7 @@ public partial class obj_item_clipboard : obj_item
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 return ITEM_INTERACT_BLOCKING;
             pen = (obj_item_pen)tool;
-            to_chat(user, span_notice(I18n.T("You slot [] into [].", tool, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_slot_into, tool, this)));
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
         }
@@ -243,7 +244,7 @@ public partial class obj_item_clipboard : obj_item
                     if (!Dm.truthy(integrated_pen))
                         await remove_pen(usr);
                     else
-                        to_chat(usr, span_warning(I18n.T("You can't seem to find a way to remove []'s [].", this, pen)));
+                        to_chat(usr, span_warning(I18n.T(Tx.you_cant_seem_to_find_a_way, this, pen)));
                     dot = TRUE;
                 }
                 break;
@@ -277,7 +278,7 @@ public partial class obj_item_clipboard : obj_item
                 if (paper != null)
                 {
                     top_paper = paper;
-                    to_chat(usr, span_notice(I18n.T("You move [] to the top.", paper)));
+                    to_chat(usr, span_notice(I18n.T(Tx.you_move_to_the_top, paper)));
                     await update_icon();
                     dot = TRUE;
                 }

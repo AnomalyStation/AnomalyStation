@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_autosurgeon;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,13 +44,13 @@ public partial class obj_item_autosurgeon : obj_item
         {
             if (stored_organ != null)
             {
-                to_chat(user, span_alert(I18n.T("[] already has an implant stored.", this)));
+                to_chat(user, span_alert(I18n.T(Tx.already_has_an_implant_stored, this)));
                 return;
             }
 
             if (Dm.num(uses) <= 0)
             {
-                to_chat(user, span_alert(I18n.T("[] is used up and cannot be loaded with more implants.", this)));
+                to_chat(user, span_alert(I18n.T(Tx.is_used_up_and_cannot_be_loaded, this)));
                 return;
             }
 
@@ -66,14 +67,14 @@ public partial class obj_item_autosurgeon : obj_item
                 }
                 if (!organ_whitelisted)
                 {
-                    to_chat(user, span_alert(I18n.T("[] is not compatible with [].", this, loaded_organ)));
+                    to_chat(user, span_alert(I18n.T(Tx.is_not_compatible_with, this, loaded_organ)));
                     return;
                 }
             }
 
             if (!Dm.truthy(await user.transferItemToLoc(loaded_organ, this)))
             {
-                to_chat(user, span_alert(I18n.T("[] is stuck to your hand!", loaded_organ)));
+                to_chat(user, span_alert(I18n.T(Tx.is_stuck_to_your_hand, loaded_organ)));
                 return;
             }
         }
@@ -90,21 +91,21 @@ public partial class obj_item_autosurgeon : obj_item
     {
         if (stored_organ == null)
         {
-            to_chat(user, span_alert(I18n.T("[] currently has no implant stored.", this)));
+            to_chat(user, span_alert(I18n.T(Tx.currently_has_no_implant_stored, this)));
             return;
         }
 
         if (Dm.num(uses) <= 0)
         {
-            to_chat(user, span_alert(I18n.T("[] has already been used. The tools are dull and won't reactivate.", this)));
+            to_chat(user, span_alert(I18n.T(Tx.has_already_been_used_the_tools_are, this)));
             return;
         }
 
         if (Dm.truthy(implant_time))
         {
             user.visible_message(
-                span_notice(I18n.T("[] prepares to use [] on [].", user, this, target)),
-                span_notice(I18n.T("You prepare to use [] on [].", this, target)));
+                span_notice(I18n.T(Tx.prepares_to_use_on, user, this, target)),
+                span_notice(I18n.T(Tx.you_prepare_to_use_on, this, target)));
             if (!Dm.truthy(await do_after(user, Dm.num(implant_time) * Dm.num(surgery_speed), target)))
                 return;
         }
@@ -112,13 +113,13 @@ public partial class obj_item_autosurgeon : obj_item
         if (target != user)
         {
             log_combat(user, target, Dm.text("autosurgeon implanted [] into", stored_organ), this.name, Dm.text("in []", AREACOORD(target)));
-            user.visible_message(span_notice(I18n.T("[] presses a button on [] as it plunges into []'s body.", user, this, target)), span_notice(I18n.T("You press a button on [] as it plunges into []'s body.", this, target)));
+            user.visible_message(span_notice(I18n.T(Tx.presses_a_button_on_as_it_plunges, user, this, target)), span_notice(I18n.T(Tx.you_press_a_button_on_as_it, this, target)));
         }
         else
         {
             user.visible_message(
-                span_notice(I18n.T("[] presses a button on [] as it plunges into [] body.", user, this, user.p_their())),
-                span_notice(I18n.T("You press a button on [] as it plunges into your body.", this)));
+                span_notice(I18n.T(Tx.presses_a_button_on_as_it_plunges_2, user, this, user.p_their())),
+                span_notice(I18n.T(Tx.you_press_a_button_on_as_it_2, this)));
         }
 
         if (stored_organ.valid_zones != null && Dm.truthy(user.get_held_index_of_item(this)))
@@ -141,7 +142,7 @@ public partial class obj_item_autosurgeon : obj_item
 
         if (!Dm.truthy(await stored_organ.Insert(target as mob_living_carbon))) // insert stored organ into the user
         {
-            balloon_alert(user, I18n.T("insertion failed!"));
+            balloon_alert(user, I18n.T(Tx.insertion_failed));
             return;
         }
 
@@ -187,14 +188,14 @@ public partial class obj_item_autosurgeon : obj_item
         if (Dm.truthy(await base.screwdriver_act(user, screwtool)))
             return TRUE;
         if (stored_organ == null)
-            to_chat(user, span_warning(I18n.T("There's no implant in [] for you to remove!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.theres_no_implant_in_for_you_to, this)));
         else
         {
             atom drop_loc = user.drop_location() as atom;
             foreach (atom_movable stored_implant in Dm.each<atom_movable>(contents.Copy()))
             {
                 await stored_implant.forceMove(drop_loc);
-                to_chat(user, span_notice(I18n.T("You remove the [] from [].", stored_organ, this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_remove_the_from, stored_organ, this)));
                 stored_organ = null;
             }
 

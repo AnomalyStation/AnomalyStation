@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_magic_wands_wand_booze;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public partial class obj_item_gun_magic_wand_booze : obj_item_gun_magic_wand
         if (!Dm.truthy(suicide))
         {
             user.log_message(Dm.text("zapped []self with a <b>[]</b>", user.p_them(), this), LOG_ATTACK);
-            user.visible_message(span_notice(I18n.T("[] puts the [] up to [] mouth and starts chugging!", user, this, user.p_their())));
+            user.visible_message(span_notice(I18n.T(Tx.puts_the_up_to_mouth_and_starts, user, this, user.p_their())));
         }
         var splash = Dm.@new<obj_projectile_magic_booze>(user.drop_location());
         splash.firer = user;
@@ -37,7 +38,7 @@ public partial class obj_item_gun_magic_wand_booze : obj_item_gun_magic_wand
     public override async DmTask<object> do_suicide(mob_living user = null)
     {
         await base.do_suicide(user);
-        user.visible_message(span_suicide(I18n.T("[] pours a constant stream of booze into [] mouth, [] about to pop!", user, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.pours_a_constant_stream_of_booze_into, user, user.p_their(), user.p_theyre())));
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, target: this)))
             return SHAME;
         await user.Stun(5 * SECONDS, ignore_canstun: TRUE);

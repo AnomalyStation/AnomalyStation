@@ -1,0 +1,16 @@
+cant-pick-both-sides = can't pick both sides!
+not-compatible = not compatible!
+a-dogtag-is-hanging-around-neck = A dogtag is hanging around { $a1 } neck: { $a2 }
+a-dogtag-is-attached-to = A dogtag is attached to { $a1 }: { $a2 }
+the-dogtag-has-a-listing-of-allergies = The dogtag has a listing of allergies: { $a1 }
+the-dogtag-is-all-scratched-up = The dogtag is all scratched up.
+use-it-in-hand-to-input-information = Use it in hand to input information
+it-belongs-to = It belongs to <b>{ $a1 }</b>, <b>{ $a2 }</b>
+what-is-your-name = What is your name?
+journalist-name = Journalist Name
+for-what-organization-you-work = For what organization you work?
+press-name = Press Name
+shoves-the-up-your-face = { $a1 } shoves the { $a2 } up your face!
+have-shoved-a-into-face = { $a1 } have shoved a { $a2 } into { $a3 } face.
+shows-the-to-you = { $a1 } shows the { $a2 } to you.
+shows-a-to = { $a1 } shows a { $a2 } to { $a3 }.

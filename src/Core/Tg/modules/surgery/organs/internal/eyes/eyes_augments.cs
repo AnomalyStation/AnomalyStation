@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_internal_eyes_eyes_augments;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class obj_item_organ_eyes_robotic : obj_item_organ_eyes
             return dot;
         if (prob(100 / Dm.num(severity)))
             return dot;
-        to_chat(owner, span_warning(I18n.T("Static obfuscates your vision!")));
+        to_chat(owner, span_warning(I18n.T(Tx.static_obfuscates_your_vision)));
         await owner.flash_act(visual: 1);
         return dot;
     }
@@ -41,7 +42,7 @@ public partial class obj_item_organ_eyes_robotic_basic : obj_item_organ_eyes_rob
         if (prob(10 * Dm.num(severity)))
         {
             await apply_organ_damage(20 * Dm.num(severity));
-            to_chat(owner, span_warning(I18n.T("Your eyes start to fizzle in their sockets!")));
+            to_chat(owner, span_warning(I18n.T(Tx.your_eyes_start_to_fizzle_in_their)));
             do_sparks(2, TRUE, owner);
             await owner.emote("scream");
         }
@@ -234,8 +235,8 @@ public partial class obj_item_organ_eyes_robotic_glow : obj_item_organ_eyes_robo
             {
                 object new_color = await tgui_color_picker(
                     usr,
-                    I18n.T("Choose eye color color:"),
-                    I18n.T("High Luminosity Eyes Menu"),
+                    I18n.T(Tx.choose_eye_color_color),
+                    I18n.T(Tx.high_luminosity_eyes_menu),
                     light_color_string);
                 if (Dm.truthy(new_color))
                 {
@@ -470,10 +471,10 @@ public partial class obj_item_organ_eyes_night_vision_maintenance_adapted : obj_
         obj_item examtool = Dm.arg(__extra, 0) as obj_item;
         if (!Dm.truthy(owner.is_blind()))
         {
-            to_chat(owner, span_danger(I18n.T("Your eyes sizzle agonizingly as light is shone on them!")));
+            to_chat(owner, span_danger(I18n.T(Tx.your_eyes_sizzle_agonizingly_as_light_is)));
             await apply_organ_damage(20 * Dm.num(examtool.light_power)); //that's 0.5 lightpower for a penlight, so one penlight shining is equivalent to two seconds in a lit area
         }
-        return span_danger(I18n.T("[] eyes []", owner.p_Their(), penlight_message));
+        return span_danger(I18n.T(Tx.eyes, owner.p_Their(), penlight_message));
     }
 
     // tg: code/modules/surgery/organs/internal/eyes/eyes_augments.dm:486
@@ -481,7 +482,7 @@ public partial class obj_item_organ_eyes_night_vision_maintenance_adapted : obj_
     {
         if (Dm.num(owner.get_eye_protection()) <= FLASH_PROTECTION_SENSITIVE && !Dm.truthy(owner.is_blind()) && isturf(owner.loc) && Dm.truthy(owner.has_light_nearby(light_amount: 0.5f))) //we allow a little more than usual so we can produce light from the adapted eyes
         {
-            to_chat(owner, span_danger(I18n.T("Your eyes! They burn in the light!")));
+            to_chat(owner, span_danger(I18n.T(Tx.your_eyes_they_burn_in_the_light)));
             await apply_organ_damage(10); //blind quickly
             playsound(owner, Dm.resource("sound/machines/grill/grillsizzle.ogg"), 50);
         }
@@ -571,7 +572,7 @@ public partial class obj_item_organ_eyes_robotic_tacvisor : obj_item_organ_eyes_
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
-        balloon_alert(user, I18n.T("perceptual scanners overriden"));
+        balloon_alert(user, I18n.T(Tx.perceptual_scanners_overriden));
         return TRUE;
     }
 
@@ -812,7 +813,7 @@ public partial class obj_item_organ_eyes_robotic_tacvisor : obj_item_organ_eyes_
         if (target == owner || !iscarbon(target) && !(isliving(target) && Dm.truthy(Dm.bitand(obj_flags, EMAGGED))))
             return;
 
-        DmList override_strings = Dm.list(span_warning(I18n.T("You're struggling to make out any details...")));
+        DmList override_strings = Dm.list(span_warning(I18n.T(Tx.youre_struggling_to_make_out_any_details)));
 
         if (!Dm.truthy(threat_flags) && !Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
@@ -825,13 +826,13 @@ public partial class obj_item_organ_eyes_robotic_tacvisor : obj_item_organ_eyes_
 
         float threat_level = Dm.num(victim.assess_threat(threat_flags, lasercolor));
         if (threat_level >= THREAT_ASSESS_MAXIMUM)
-            Dm.append(override_strings, span_boldwarning(I18n.T("Assessed threat level of []! Extreme danger of criminal activity!", threat_level)));
+            Dm.append(override_strings, span_boldwarning(I18n.T(Tx.assessed_threat_level_of_extreme_danger, threat_level)));
         else if (threat_level >= THREAT_ASSESS_DANGEROUS)
-            Dm.append(override_strings, span_warning(I18n.T("Assessed threat level of []. Criminal scum detected!", threat_level)));
+            Dm.append(override_strings, span_warning(I18n.T(Tx.assessed_threat_level_of_criminal_scum_d, threat_level)));
         else if (threat_level >= 1)
-            Dm.append(override_strings, span_notice(I18n.T("Assessed threat level of []. Probably not dangerous... yet.", threat_level)));
+            Dm.append(override_strings, span_notice(I18n.T(Tx.assessed_threat_level_of_probably_not_da, threat_level)));
         else
-            Dm.append(override_strings, span_notice(I18n.T("Seems to be a trustworthy individual.")));
+            Dm.append(override_strings, span_notice(I18n.T(Tx.seems_to_be_a_trustworthy_individual)));
 
         examine_overrides[EXAMINE_OVERRIDE_PRIORITY_IFF] = override_strings;
     }
@@ -962,7 +963,7 @@ public partial class obj_item_organ_eyes_robotic_tacvisor : obj_item_organ_eyes_
     public override async DmTask<object> screwdriver_act(mob_living user = null, obj_item tool = null)
     {
         user_controls = Dm.num(!Dm.truthy(user_controls));
-        balloon_alert(user, I18n.T("user controls []", Dm.truthy(user_controls) ? I18n.T("enabled") : I18n.T("disabled")));
+        balloon_alert(user, I18n.T(Tx.user_controls, Dm.truthy(user_controls) ? I18n.T(Tx.enabled) : I18n.T(Tx.disabled)));
         if (Dm.truthy(user_controls))
             await add_item_action(typeof(datum_action_item_action_organ_action_use));
         else
@@ -977,8 +978,8 @@ public partial class obj_item_organ_eyes_robotic_tacvisor : obj_item_organ_eyes_
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Its settings can be changed with a [].", EXAMINE_HINT(I18n.T("multitool")))));
-        Dm.append(ref dot, span_notice(I18n.T("User configuration switch is currently in the [] position, and could be flipped wtih a [].", Dm.truthy(user_controls) ? I18n.T("on") : I18n.T("off"), EXAMINE_HINT(I18n.T("screwdriver")))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_settings_can_be_changed_with_a, EXAMINE_HINT(I18n.T(Tx.multitool)))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.user_configuration_switch_is_currently_i, Dm.truthy(user_controls) ? I18n.T(Tx.on) : I18n.T(Tx.off), EXAMINE_HINT(I18n.T(Tx.screwdriver)))));
         return dot;
     }
 
@@ -1097,9 +1098,9 @@ public partial class obj_item_organ_eyes_robotic_tacvisor_deathsquad : obj_item_
             return;
 
         if (Dm.num(get_iff_signature(target as mob_living)) == IFF_FRIENDLY)
-            examine_overrides[EXAMINE_OVERRIDE_PRIORITY_IFF] = span_notice(I18n.T("CentCom personnel. Do not attack."));
+            examine_overrides[EXAMINE_OVERRIDE_PRIORITY_IFF] = span_notice(I18n.T(Tx.centcom_personnel_do_not_attack));
         else
-            examine_overrides[EXAMINE_OVERRIDE_PRIORITY_IFF] = span_boldwarning(I18n.T("KILL KILL KILL KILL KILL KILL!!!"));
+            examine_overrides[EXAMINE_OVERRIDE_PRIORITY_IFF] = span_boldwarning(I18n.T(Tx.kill_kill_kill_kill_kill_kill));
     }
 
     // tg: code/modules/surgery/organs/internal/eyes/eyes_augments.dm:968

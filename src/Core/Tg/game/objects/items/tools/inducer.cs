@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_tools_inducer;
 
 namespace Anomaly.Core.Tg;
 
@@ -113,17 +114,17 @@ public partial class obj_item_inducer : obj_item
         obj_item_stock_parts_power_store our_cell = get_cell(this, user) as obj_item_stock_parts_power_store;
         if (!QDELETED(our_cell))
         {
-            Dm.append(ref dot, span_notice(I18n.T("Its display shows: [].", display_energy(our_cell.charge))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_display_shows, display_energy(our_cell.charge))));
             if (Dm.truthy(opened))
             {
-                Dm.append(ref dot, span_notice(I18n.T("The cell can be removed with an empty hand.")));
-                Dm.append(ref dot, span_notice(I18n.T("Plasma sheets can be used to recharge the cell.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.the_cell_can_be_removed_with_an)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.plasma_sheets_can_be_used_to_recharge)));
             }
         }
         else
-            Dm.append(ref dot, span_warning(I18n.T("It's missing a power cell.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.its_missing_a_power_cell)));
 
-        Dm.append(ref dot, span_notice(I18n.T("Its battery compartment can be [] [].", EXAMINE_HINT(I18n.T("screwed")), Dm.truthy(opened) ? I18n.T("shut") : I18n.T("open"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_battery_compartment_can_be, EXAMINE_HINT(I18n.T(Tx.screwed)), Dm.truthy(opened) ? I18n.T(Tx.shut) : I18n.T(Tx.open))));
         return dot;
     }
 
@@ -159,7 +160,7 @@ public partial class obj_item_inducer : obj_item
             return NONE;
 
         opened = Dm.num(!Dm.truthy(opened));
-        to_chat(user, span_notice(I18n.T("You [] the battery compartment.", Dm.truthy(opened) ? I18n.T("open") : I18n.T("close"))));
+        to_chat(user, span_notice(I18n.T(Tx.you_the_battery_compartment, Dm.truthy(opened) ? I18n.T(Tx.open) : I18n.T(Tx.close))));
         update_appearance(UPDATE_OVERLAYS);
 
         return ITEM_INTERACT_SUCCESS;
@@ -175,19 +176,19 @@ public partial class obj_item_inducer : obj_item
         {
             if (!Dm.truthy(opened))
             {
-                balloon_alert(user, I18n.T("open first!"));
+                balloon_alert(user, I18n.T(Tx.open_first));
                 return ITEM_INTERACT_FAILURE;
             }
 
             if (!QDELETED(powerdevice_value))
             {
-                balloon_alert(user, I18n.T("cell already installed!"));
+                balloon_alert(user, I18n.T(Tx.cell_already_installed));
                 return ITEM_INTERACT_FAILURE;
             }
 
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             {
-                balloon_alert(user, I18n.T("stuck in hand!"));
+                balloon_alert(user, I18n.T(Tx.stuck_in_hand));
                 return ITEM_INTERACT_FAILURE;
             }
 
@@ -198,13 +199,13 @@ public partial class obj_item_inducer : obj_item
         {
             if (!Dm.truthy(powerdevice_value.used_charge()))
             {
-                balloon_alert(user, I18n.T("fully charged!"));
+                balloon_alert(user, I18n.T(Tx.fully_charged));
                 return ITEM_INTERACT_FAILURE;
             }
 
             await ((obj_item_stack)tool).use(1);
             await powerdevice_value.give(1.5f * STANDARD_CELL_CHARGE);
-            balloon_alert(user, I18n.T("cell recharged"));
+            balloon_alert(user, I18n.T(Tx.cell_recharged));
 
             return ITEM_INTERACT_SUCCESS;
         }
@@ -224,7 +225,7 @@ public partial class obj_item_inducer : obj_item
         //basic checks
         if (Dm.truthy(opened))
         {
-            balloon_alert(user, I18n.T("close first!"));
+            balloon_alert(user, I18n.T(Tx.close_first));
             return ITEM_INTERACT_FAILURE;
         }
 
@@ -233,7 +234,7 @@ public partial class obj_item_inducer : obj_item
 
         if (!ISADVANCEDTOOLUSER(user))
         {
-            to_chat(user, span_warning(I18n.T("You don't have the dexterity to use []!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_have_the_dexterity_to_use, this)));
             return ITEM_INTERACT_FAILURE;
         }
 
@@ -241,13 +242,13 @@ public partial class obj_item_inducer : obj_item
 
         if (QDELETED(our_cell))
         {
-            balloon_alert(user, I18n.T("no cell installed!"));
+            balloon_alert(user, I18n.T(Tx.no_cell_installed));
             return ITEM_INTERACT_FAILURE;
         }
 
         if (!Dm.truthy(our_cell.charge))
         {
-            balloon_alert(user, I18n.T("no charge!"));
+            balloon_alert(user, I18n.T(Tx.no_charge));
             return ITEM_INTERACT_FAILURE;
         }
 
@@ -258,13 +259,13 @@ public partial class obj_item_inducer : obj_item
 
         if (!Dm.truthy(target_cell.used_charge()))
         {
-            balloon_alert(user, I18n.T("fully charged!"));
+            balloon_alert(user, I18n.T(Tx.fully_charged));
             return ITEM_INTERACT_FAILURE;
         }
 
         //begin recharging
         recharging = TRUE;
-        user.visible_message(span_notice(I18n.T("[] starts recharging [] with [].", user, interacting_with, this)), span_notice(I18n.T("You start recharging [] with [].", interacting_with, this)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_recharging_with, user, interacting_with, this)), span_notice(I18n.T(Tx.you_start_recharging_with, interacting_with, this)));
 
         float done_any = FALSE;
         while (Dm.truthy(target_cell.used_charge()))
@@ -292,7 +293,7 @@ public partial class obj_item_inducer : obj_item
 
         // Only show a message if we succeeded at least once
         if (Dm.truthy(done_any))
-            user.visible_message(span_notice(I18n.T("[] recharges []!", user, interacting_with)), span_notice(I18n.T("You recharge []!", interacting_with)));
+            user.visible_message(span_notice(I18n.T(Tx.recharges, user, interacting_with)), span_notice(I18n.T(Tx.you_recharge, interacting_with)));
 
         return ITEM_INTERACT_SUCCESS;
     }
@@ -302,7 +303,7 @@ public partial class obj_item_inducer : obj_item
     {
         if (Dm.truthy(opened) && !QDELETED(powerdevice_value))
         {
-            user.visible_message(span_notice(I18n.T("[] removes [] from []!", user, powerdevice_value, this)), span_notice(I18n.T("You remove [].", powerdevice_value)));
+            user.visible_message(span_notice(I18n.T(Tx.removes_from, user, powerdevice_value, this)), span_notice(I18n.T(Tx.you_remove, powerdevice_value)));
             powerdevice_value.update_appearance();
             await user.put_in_hands(powerdevice_value);
             update_appearance(UPDATE_OVERLAYS);
@@ -322,13 +323,13 @@ public partial class obj_item_inducer_cyborg : obj_item_inducer
         obj_item_stock_parts_power_store our_cell = get_cell(this, user) as obj_item_stock_parts_power_store;
         if (!QDELETED(our_cell))
         {
-            Dm.append(ref dot, span_notice(I18n.T("Its display shows: [].", display_energy(our_cell.charge))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_display_shows, display_energy(our_cell.charge))));
             if (Dm.truthy(opened))
-                Dm.append(ref dot, span_notice(I18n.T("Plasma sheets can be used to recharge the cell.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.plasma_sheets_can_be_used_to_recharge)));
         }
         else
-            Dm.append(ref dot, span_warning(I18n.T("It's missing a power cell.")));
-        Dm.append(ref dot, span_notice(I18n.T("Its battery compartment can be [] [].", EXAMINE_HINT(I18n.T("screwed")), Dm.truthy(opened) ? I18n.T("shut") : I18n.T("open"))));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.its_missing_a_power_cell)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_battery_compartment_can_be, EXAMINE_HINT(I18n.T(Tx.screwed)), Dm.truthy(opened) ? I18n.T(Tx.shut) : I18n.T(Tx.open))));
         return dot;
     }
 
@@ -343,7 +344,7 @@ public partial class obj_item_inducer_cyborg : obj_item_inducer
     {
         if (iscyborg(user) && iscyborg(interacting_with))
         {
-            balloon_alert(user, I18n.T("can't charge this!"));
+            balloon_alert(user, I18n.T(Tx.cant_charge_this));
             return ITEM_INTERACT_FAILURE;
         }
         return await base.interact_with_atom(interacting_with, user, modifiers);

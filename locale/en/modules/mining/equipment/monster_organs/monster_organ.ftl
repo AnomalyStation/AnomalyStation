@@ -1,0 +1,14 @@
+invalid-target = invalid target!
+organ-decayed = organ decayed!
+organ-stabilized = organ stabilized
+its-fresh-and-still-pulsating-with-the = It's fresh and still pulsating with the last vestiges of life.
+it-still-looks-pretty-fresh = It still looks pretty fresh.
+its-not-as-fresh-as-could-be = It's not as fresh as could be.
+signs-of-decay-are-starting-to-set = Signs of decay are starting to set in. It might not be good for much longer.
+signs-of-decay-have-set-in-but = Signs of decay have set in, but it still looks alive. It's probably about to become unusable really quickly.
+breaks-down-as-you-try-to-insert = { $a1 } breaks down as you try to insert it.
+stabilizes-as-its-inserted = { $a1 } stabilizes as it's inserted.
+rapidly-decays-as-its-removed = { $a1 } rapidly decays as it's removed.
+decayed = decayed { $a1 }
+theyre-dead = they're dead!
+applied-organ = applied organ

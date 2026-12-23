@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha_mecha_mob_interaction;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
             return null;
         if (HAS_TRAIT(M, TRAIT_PRIMITIVE)) //no lavalizards either.
         {
-            to_chat(M, span_warning(I18n.T("The knowledge to use this device eludes you!")));
+            to_chat(M, span_warning(I18n.T(Tx.the_knowledge_to_use_this_device_eludes)));
             return null;
         }
         log_message(Dm.text("[] tried to move into [].", M, this), LOG_MECHA);
@@ -28,14 +29,14 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
             mob_living_carbon entering_carbon = M as mob_living_carbon;
             if (!Dm.eq(entering_carbon.dna.unique_enzymes, dna_lock))
             {
-                to_chat(M, span_warning(I18n.T("Access denied. [] is secured with a DNA lock.", name)));
+                to_chat(M, span_warning(I18n.T(Tx.access_denied_is_secured_with_a_dna, name)));
                 log_message("Permission denied (DNA LOCK).", LOG_MECHA);
                 return null;
             }
         }
         if (Dm.truthy(Dm.bitand(mecha_flags, ID_LOCK_ON)) && !Dm.truthy(await allowed__proc(M)))
         {
-            to_chat(M, span_warning(I18n.T("Access denied. Insufficient operation keycodes.")));
+            to_chat(M, span_warning(I18n.T(Tx.access_denied_insufficient_operation_key)));
             log_message("Permission denied (No keycode).", LOG_MECHA);
             return null;
         }
@@ -52,18 +53,18 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
             return FALSE;
         if (Dm.num(atom_integrity) <= 0)
         {
-            to_chat(M, span_warning(I18n.T("You cannot get in the [], it has been destroyed!", this)));
+            to_chat(M, span_warning(I18n.T(Tx.you_cannot_get_in_the_it_has, this)));
             return FALSE;
         }
         if (Dm.truthy(M.buckled))
         {
-            to_chat(M, span_warning(I18n.T("You can't enter the exosuit while buckled.")));
+            to_chat(M, span_warning(I18n.T(Tx.you_cant_enter_the_exosuit_while_buckled)));
             log_message("Permission denied (Buckled).", LOG_MECHA);
             return FALSE;
         }
         if (Dm.truthy(M.has_buckled_mobs()))
         {
-            to_chat(M, span_warning(I18n.T("You can't enter the exosuit with other creatures attached to you!")));
+            to_chat(M, span_warning(I18n.T(Tx.you_cant_enter_the_exosuit_with_other)));
             log_message("Permission denied (Attached mobs).", LOG_MECHA);
             return FALSE;
         }
@@ -72,7 +73,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
         {
             if (!Dm.truthy(Dm.bitand(thing.item_flags, Dm.bitor(ABSTRACT, HAND_ITEM))))
             {
-                to_chat(M, span_warning(I18n.T("You can't enter the exosuit while your hands are occupied!")));
+                to_chat(M, span_warning(I18n.T(Tx.you_cant_enter_the_exosuit_while_your)));
                 return FALSE;
             }
         }
@@ -107,7 +108,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
     {
         if (!Dm.truthy(Dm.bitand(mecha_flags, MMI_COMPATIBLE)))
         {
-            to_chat(user, span_warning(I18n.T("This mecha is not compatible with MMIs!")));
+            to_chat(user, span_warning(I18n.T(Tx.this_mecha_is_not_compatible_with_mmis)));
             return FALSE;
         }
         if (!Dm.truthy(brain_obj.brain_check(user)))
@@ -115,25 +116,25 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
         mob_living_brain brain_mob = brain_obj.brainmob;
         if (Dm.num(LAZYLEN(occupants)) >= max_occupants)
         {
-            to_chat(user, span_warning(I18n.T("It's full!")));
+            to_chat(user, span_warning(I18n.T(Tx.its_full)));
             return FALSE;
         }
         if (Dm.truthy(dna_lock) && (brain_mob.stored_dna == null || !Dm.eq(dna_lock, brain_mob.stored_dna.unique_enzymes)))
         {
-            to_chat(user, span_warning(I18n.T("Access denied. [] is secured with a DNA lock.", name)));
+            to_chat(user, span_warning(I18n.T(Tx.access_denied_is_secured_with_a_dna, name)));
             return FALSE;
         }
 
-        visible_message(span_notice(I18n.T("[] starts to insert an MMI into [].", user, name)));
+        visible_message(span_notice(I18n.T(Tx.starts_to_insert_an_mmi_into, user, name)));
 
         if (!Dm.truthy(await do_after(user, 4 * SECONDS, target: this)))
         {
-            to_chat(user, span_notice(I18n.T("You stop inserting the MMI.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_stop_inserting_the_mmi)));
             return FALSE;
         }
         if (Dm.num(LAZYLEN(occupants)) < max_occupants)
             return await mmi_moved_inside(brain_obj, user);
-        to_chat(user, span_warning(I18n.T("Maximum occupants exceeded!")));
+        to_chat(user, span_warning(I18n.T(Tx.maximum_occupants_exceeded)));
         return FALSE;
     }
 
@@ -149,7 +150,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
         mob_living_brain brain_mob = brain_obj.brainmob;
         if (!Dm.truthy(await user.transferItemToLoc(brain_obj, this)))
         {
-            to_chat(user, span_warning(I18n.T("[] is stuck to your hand, you cannot put it in []!", brain_obj, this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand_you_cannot, brain_obj, this)));
             return FALSE;
         }
 
@@ -204,7 +205,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
                 {
                     if (!Dm.truthy(AI.can_shunt) || !Dm.truthy(length(AI.hacked_apcs)))
                     {
-                        AI.investigate_log(I18n.T("has been gibbed by being forced out of their mech."), INVESTIGATE_DEATHS);
+                        AI.investigate_log(I18n.T(Tx.has_been_gibbed_by_being_forced_out), INVESTIGATE_DEATHS);
                         // If an AI with no core (and no shunting abilities) gets forced out of their mech
                         // (in a way that isn't handled by the normal handling of their mech being destroyed)
                         // we gib 'em here, too.
@@ -224,12 +225,12 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
                 }
             }
             if (!Dm.truthy(forced) && !Dm.truthy(silent))
-                to_chat(AI, span_notice(I18n.T("Returning to core...")));
+                to_chat(AI, span_notice(I18n.T(Tx.returning_to_core)));
             Dm.mask(ref mecha_flags, Dm.bitnot(SILICON_PILOT));
             await AI.resolve_core_link();
             if (Dm.truthy(forced))
             {
-                to_chat(AI, span_danger(I18n.T("ZZUZULU.ERR--ERRR-NEUROLOG-- PERCEP--- DIST-B**@")));
+                to_chat(AI, span_danger(I18n.T(Tx.zzuzulu_err_errr_neurolog_percep_dist_b)));
                 for (int count = 1; count <= 5; count++)
                     _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(do_sparks), rand(10, 20), FALSE, AI), count * SECONDS, file: "code/modules/vehicles/mecha/mecha_mob_interaction.dm", line: 156);
                 _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(empulse), get_turf(AI), /*heavy_range = */10, /*light_range = */20, AI), 10 * SECONDS, file: "code/modules/vehicles/mecha/mecha_mob_interaction.dm", line: 157);
@@ -306,13 +307,13 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
             mob_living_silicon_ai AI = user as mob_living_silicon_ai;
             if (AI.linked_core == null)
             {
-                to_chat(AI, span_userdanger(I18n.T("Inactive core destroyed. Unable to return.")));
+                to_chat(AI, span_userdanger(I18n.T(Tx.inactive_core_destroyed_unable_to_return)));
                 if (!Dm.truthy(AI.can_shunt) || !Dm.truthy(length(AI.hacked_apcs)))
                 {
-                    to_chat(AI, span_warning(Dm.truthy(AI.can_shunt) ? I18n.T("No hacked APCs available.") : I18n.T("No shunting capabilities.")));
+                    to_chat(AI, span_warning(Dm.truthy(AI.can_shunt) ? I18n.T(Tx.no_hacked_apcs_available) : I18n.T(Tx.no_shunting_capabilities)));
                     return null;
                 }
-                object confirm = await tgui_alert(AI, I18n.T("Shunt to a random APC? You won't have anywhere else to go!"), I18n.T("Confirm Emergency Shunt"), Dm.list("Yes", "No"));
+                object confirm = await tgui_alert(AI, I18n.T(Tx.shunt_to_a_random_apc_you_wont), I18n.T(Tx.confirm_emergency_shunt), Dm.list("Yes", "No"));
                 if (Dm.eq(confirm, "Yes"))
                 {
                     // Mechs with open cockpits can have the pilot shot by projectiles, or EMPs may destroy the AI inside
@@ -325,17 +326,17 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
                 return null;
             }
         }
-        to_chat(user, span_notice(I18n.T("You begin the ejection procedure. Equipment is disabled during this process. Hold still to finish ejecting.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_the_ejection_procedure_equipme)));
         is_currently_ejecting = TRUE;
         if (Dm.truthy(await do_after(user, Dm.truthy(has_gravity()) ? exit_delay : 0, this)))
         {
-            to_chat(user, span_notice(I18n.T("You exit the mech.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_exit_the_mech)));
             if (Dm.truthy(cabin_sealed))
                 await set_cabin_seal(user, FALSE);
             await mob_exit(user, silent: TRUE);
         }
         else
-            to_chat(user, span_notice(I18n.T("You stop exiting the mech. Weapons are enabled again.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_stop_exiting_the_mech_weapons_are)));
         is_currently_ejecting = FALSE;
         return null;
     }

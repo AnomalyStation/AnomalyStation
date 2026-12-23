@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_grown_corn;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,7 +43,7 @@ public partial class obj_item_grown_corncob : obj_item_grown
         if (!Dm.truthy(tool.get_sharpness()))
             return NONE;
 
-        to_chat(user, span_notice(I18n.T("You use [] to fashion a pipe out of the corn cob!", tool)));
+        to_chat(user, span_notice(I18n.T(Tx.you_use_to_fashion_a_pipe_out, tool)));
         Dm.@new<obj_item_cigarette_pipe_cobpipe>(user.loc);
         qdel(this);
         return ITEM_INTERACT_SUCCESS;
@@ -64,7 +65,7 @@ public partial class obj_item_grown_snapcorn : obj_item_grown
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
         await base.attack_self(user, modifiers, __extra);
-        to_chat(user, span_notice(I18n.T("You pick a snap pop from the cob.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_pick_a_snap_pop_from_the)));
         obj_item_toy_snappop S = Dm.@new<obj_item_toy_snappop>(user.loc);
         if (ishuman(user))
             await user.put_in_hands(S);

@@ -1,0 +1,14 @@
+already-free = already free!
+we-cannot-use-bio-acid-to-destroy = We cannot use bio-acid to destroy { $a1 }!
+bubbling-acid-start-spewing-out-of = Bubbling acid start spewing out of { $a1 }...
+spews-torrents-of-acid-onto-melting-them = { $a1 } spews torrents of acid onto { $a2 }, melting them with horrifying ease.
+melting-restraints = melting restraints...
+you-hear-retching-then-the-sizzling-of = You hear retching, then the sizzling of powerful acid, closer to the sound of hissing steam.
+spews-a-mist-of-sizzling-acid-onto = { $a1 } spews a mist of sizzling acid onto { $a2 }... but nothing happens!
+we-prepare-our-escape-spraying-bio-acid = We prepare our escape, spraying bio-acid on our captor... { $a1 }
+but-nothing-happened = But nothing happened?!
+you-hear-retching-then-a-sizzling-that = You hear retching, then a sizzling that terminates quite abruptly.
+our-prey-attempts-to-dissuade-us-with = Our prey attempts to dissuade us with one of our biology's simplest adaptions. Quaint.
+spews-a-mist-of-sizzling-acid-onto-2 = { $a1 } spews a mist of sizzling acid onto { $a2 }, using the opportunity to wrestle away.
+dissuading-captor = dissuading captor...
+you-hear-retching-then-sizzling-quickly = You hear retching, then sizzling, quickly muffled by a loud keening of pain.

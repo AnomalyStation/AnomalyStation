@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_food_burgers;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public partial class obj_item_food_burger_plain : obj_item_food_burger
             return dot;
         Dm.@new<obj_effect_particle_effect_fluid_smoke>(get_turf(this));
         playsound(this, Dm.resource("sound/effects/smoke.ogg"), 50, TRUE);
-        visible_message(span_warning(I18n.T("Oh, ye gods! [] is ruined! But what if...?", this)));
+        visible_message(span_warning(I18n.T(Tx.oh_ye_gods_is_ruined_but_what, this)));
         name = "steamed ham";
         desc = Dm.str(pick("Ahh, Head of Personnel, welcome. I hope you're prepared for an unforgettable luncheon!",
             "And you call these steamed hams despite the fact that they are obviously microwaved?",
@@ -78,7 +79,7 @@ public partial class obj_item_food_burger_ghost : obj_item_food_burger
         float paranormal_activity = rand(100);
         if (paranormal_activity >= 97 && paranormal_activity <= 100)
         {
-            audible_message(I18n.T("[] rattles a length of chain.", this));
+            audible_message(I18n.T(Tx.rattles_a_length_of_chain, this));
             playsound(loc, Dm.resource("sound/misc/chain_rattling.ogg"), 300, TRUE);
         }
         else if (paranormal_activity >= 91 && paranormal_activity <= 96)
@@ -99,7 +100,7 @@ public partial class obj_item_food_burger_ghost : obj_item_food_burger
             playsound(loc, SFX_HALLUCINATION_I_SEE_YOU, 50, TRUE, ignore_walls: FALSE);
         else if (paranormal_activity == 61)
         {
-            visible_message(I18n.T("[] spews out a glob of ectoplasm!", this));
+            visible_message(I18n.T(Tx.spews_out_a_glob_of_ectoplasm, this));
             Dm.@new<obj_effect_decal_cleanable_greenglow_ecto>(loc);
             playsound(loc, Dm.resource("sound/effects/splat.ogg"), 200, TRUE);
         }
@@ -120,7 +121,7 @@ public partial class obj_item_food_burger_superbite : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:474
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] starts to eat [] in one bite, it looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.starts_to_eat_in_one_bite_it, user, this, user.p_theyre())));
         datum_component_edible component = GetComponent(typeof(datum_component_edible)) as datum_component_edible;
         if (component != null)
             await component.TakeBite(user, user);

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.controllers_subsystem_networks_modular_computers;
 
 namespace Anomaly.Core.Tg;
 
@@ -120,7 +121,7 @@ public partial class datum_controller_subsystem_modular_computers : datum_contro
         var signal = Dm.@new<datum_signal_subspace_messaging_tablet_message>(announcement_system, Dm.list(
             Dm.kv("fakename", "Coupon Master"),
             Dm.kv("fakejob", "Goodies Promotion"),
-            Dm.kv("message", Dm.text("[] []: [][].", chosen_promo_message, I18n.T(Dm.str(pick(code_messages))), coupon_code, expires_in > 0 ? I18n.T(" (EXPIRES IN [])", uppertext(DisplayTimeText(expires_in))) : "")),
+            Dm.kv("message", Dm.text("[] []: [][].", chosen_promo_message, I18n.T(Dm.str(pick(code_messages))), coupon_code, expires_in > 0 ? I18n.T(Tx.expires_in, uppertext(DisplayTimeText(expires_in))) : "")),
             Dm.kv("targets", targets),
             Dm.kv("automated", TRUE)));
 

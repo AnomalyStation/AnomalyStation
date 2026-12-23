@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.__HELPERS_areas;
 
 namespace Anomaly.Core.Tg;
 
@@ -139,9 +140,9 @@ public static partial class GlobalProcs
         DmList turfs = await detect_room(get_turf(creator) as turf, create_area__area_or_turf_fail_types, BP_MAX_ROOM_SIZE * 2) as DmList;
         float turf_count = Dm.length(turfs);
         if (!Dm.truthy(turf_count))
-            error = I18n.T("The new area must be completely airtight and not a part of a shuttle.");
+            error = I18n.T(Tx.the_new_area_must_be_completely_airtight);
         else if (turf_count > BP_MAX_ROOM_SIZE)
-            error = I18n.T("The room you're in is too big. It is []% larger than allowed.", turf_count >= BP_MAX_ROOM_SIZE * 2 ? I18n.T("more than 100") : (object)(((turf_count / BP_MAX_ROOM_SIZE) - 1) * 100));
+            error = I18n.T(Tx.the_room_youre_in_is_too_big, turf_count >= BP_MAX_ROOM_SIZE * 2 ? I18n.T(Tx.more_than_100) : (object)(((turf_count / BP_MAX_ROOM_SIZE) - 1) * 100));
         if (Dm.truthy(error))
         {
             to_chat(creator, span_warning(error));
@@ -164,16 +165,16 @@ public static partial class GlobalProcs
                 apc_map[place.name] = place.apc;
             if (Dm.length(apc_map) > 1) // When merging 2 or more areas make sure we arent merging their apc into 1 area
             {
-                to_chat(creator, span_warning(I18n.T("Multiple APC's detected in the vicinity. only 1 is allowed.")));
+                to_chat(creator, span_warning(I18n.T(Tx.multiple_apcs_detected_in_the_vicinity_o)));
                 return null;
             }
             areas[place.name] = place;
         }
 
-        object area_choice = await tgui_input_list(creator, I18n.T("Choose an area to expand or make a new area"), I18n.T("Area Expansion"), areas);
+        object area_choice = await tgui_input_list(creator, I18n.T(Tx.choose_an_area_to_expand_or_make), I18n.T(Tx.area_expansion), areas);
         if (area_choice == null)
         {
-            to_chat(creator, span_warning(I18n.T("No choice selected. The area remains undefined.")));
+            to_chat(creator, span_warning(I18n.T(Tx.no_choice_selected_the_area_remains_unde)));
             return null;
         }
         area_choice = areas[area_choice];
@@ -182,7 +183,7 @@ public static partial class GlobalProcs
         area oldA = get_area(get_turf(creator)) as area;
         if (!isarea(area_choice))
         {
-            object str = await tgui_input_text(creator, I18n.T("New area name"), I18n.T("Blueprint Editing"), max_length: MAX_NAME_LEN);
+            object str = await tgui_input_text(creator, I18n.T(Tx.new_area_name), I18n.T(Tx.blueprint_editing), max_length: MAX_NAME_LEN);
             if (!Dm.truthy(str))
                 return null;
             newA = Dm.@new((Type)area_choice) as area;
@@ -198,7 +199,7 @@ public static partial class GlobalProcs
         //we haven't done anything. let's get outta here
         if (newA == oldA)
         {
-            to_chat(creator, span_warning(I18n.T("Selected choice is same as the area your standing in. No area changes were requested.")));
+            to_chat(creator, span_warning(I18n.T(Tx.selected_choice_is_same_as_the_area)));
             return null;
         }
 
@@ -221,7 +222,7 @@ public static partial class GlobalProcs
         // SEND_GLOBAL_SIGNAL(COMSIG_AREA_CREATED, newA, area_list, creator) (__DEFINES/dcs/helpers.dm:7), expanded inline (rules 11.1 (e))
         if (Dm.truthy(SSdcs._listen_lookup?[COMSIG_AREA_CREATED]))
             SSdcs._SendSignal(COMSIG_AREA_CREATED, Dm.list(SSdcs, newA, area_list, creator));
-        to_chat(creator, span_notice(I18n.T("You have created a new area, named []. It is now weather proof, and constructing an APC will allow it to be powered.", newA.name)));
+        to_chat(creator, span_notice(I18n.T(Tx.you_have_created_a_new_area_named, newA.name)));
         creator.log_message(Dm.text("created a new area: [] (previously \"[]\")", AREACOORD(creator), oldA.name), LOG_GAME);
 
         //purge old areas that had all their turfs merged into the new one i.e. old empty areas. also recompute fire doors

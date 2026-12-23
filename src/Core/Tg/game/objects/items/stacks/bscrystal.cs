@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_stacks_bscrystal;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class obj_item_stack_ore_bluespace_crystal : obj_item_stack_ore
     {
         if (Dm.truthy(user._listen_lookup?[COMSIG_MOB_CRUSHED_BLUESPACE_CRYSTAL]))
             user._SendSignal(COMSIG_MOB_CRUSHED_BLUESPACE_CRYSTAL, Dm.list(user, this));
-        user.visible_message(span_warning(I18n.T("[] crushes []!", user, this)), span_danger(I18n.T("You crush []!", this)));
+        user.visible_message(span_warning(I18n.T(Tx.crushes, user, this)), span_danger(I18n.T(Tx.you_crush, this)));
         Dm.@new<obj_effect_particle_effect_sparks>(loc);
         playsound(loc, SFX_PORTAL_ENTER, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
         blink_mob(user as mob_living);
@@ -52,7 +53,7 @@ public partial class obj_item_stack_ore_bluespace_crystal : obj_item_stack_ore
     {
         if (!Dm.truthy(base.throw_impact(hit_atom, throwingdatum, __extra))) // not caught in mid-air
         {
-            visible_message(span_notice(I18n.T("[] fizzles and disappears upon impact!", this)));
+            visible_message(span_notice(I18n.T(Tx.fizzles_and_disappears_upon_impact, this)));
             turf T = get_turf(hit_atom);
             Dm.@new<obj_effect_particle_effect_sparks>(T);
             playsound(loc, SFX_PORTAL_ENTER, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
@@ -88,9 +89,9 @@ public partial class obj_item_stack_sheet_bluespace_crystal : obj_item_stack_she
         await user.put_in_hands(BC);
         await use(1);
         if (!Dm.truthy(amount))
-            to_chat(user, span_notice(I18n.T("You break the final crystal off.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_break_the_final_crystal_off)));
         else
-            to_chat(user, span_notice(I18n.T("You break off a crystal.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_break_off_a_crystal)));
         return null;
     }
 

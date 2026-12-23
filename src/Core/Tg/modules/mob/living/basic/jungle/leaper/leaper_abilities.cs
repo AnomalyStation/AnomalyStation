@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_jungle_leaper_leaper_abilities;
 
 namespace Anomaly.Core.Tg;
 
@@ -185,7 +186,7 @@ public partial class datum_action_cooldown_mob_cooldown_belly_flop : datum_actio
         var target_turf = get_turf(target_atom);
         if (isclosedturf(target_turf) || isspaceturf(target_turf))
         {
-            owner.balloon_alert(owner, I18n.T("base not suitable!"));
+            owner.balloon_alert(owner, I18n.T(Tx.base_not_suitable));
             return FALSE;
         }
         Dm.@new<obj_effect_temp_visual_leaper_crush>(target_turf);
@@ -209,7 +210,7 @@ public partial class datum_action_cooldown_mob_cooldown_belly_flop : datum_actio
             var throw_dir = victim.loc == owner.loc ? get_dir(owner, victim) : pick(GLOB.alldirs);
             var throwtarget = get_edge_target_turf(victim, throw_dir) as atom;
             await victim.throw_at(target: throwtarget, range: 3, speed: 1);
-            victim.visible_message(span_warning(I18n.T("[] is thrown clear of []!", victim, owner)));
+            victim.visible_message(span_warning(I18n.T(Tx.is_thrown_clear_of, victim, owner)));
         }
     }
 }

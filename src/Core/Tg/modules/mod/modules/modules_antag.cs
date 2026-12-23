@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mod_modules_modules_antag;
 
 namespace Anomaly.Core.Tg;
 
@@ -186,10 +187,10 @@ public partial class obj_item_mod_module_power_kick : obj_item_mod_module
         object dot = await base.on_select_use(target);
         if (!Dm.truthy(dot))
             return dot;
-        mod.wearer.visible_message(span_warning(I18n.T("[] starts charging a kick!", mod.wearer)),
-            blind_message: span_hear(I18n.T("You hear a charging sound.")));
+        mod.wearer.visible_message(span_warning(I18n.T(Tx.starts_charging_a_kick, mod.wearer)),
+            blind_message: span_hear(I18n.T(Tx.you_hear_a_charging_sound)));
         playsound(this, Dm.resource("sound/items/modsuit/loader_charge.ogg"), 75, TRUE);
-        balloon_alert(mod.wearer, I18n.T("you start charging..."));
+        balloon_alert(mod.wearer, I18n.T(Tx.you_start_charging));
         animate(mod.wearer, 0.3f * SECONDS, Dm.named("pixel_z", 16), Dm.named("flags", ANIMATION_RELATIVE), Dm.named("easing", Dm.bitor(SINE_EASING, EASE_OUT)));
         _addtimer(Dm.@new<datum_callback>(mod.wearer, nameof(atom.SpinAnimation), 3, 2), 0.3f * SECONDS, file: "code/modules/mod/modules/modules_antag.dm", line: 255);
         if (!Dm.truthy(await do_after(mod.wearer, 1 * SECONDS, target: mod)))
@@ -297,7 +298,7 @@ public partial class obj_item_mod_module_chameleon : obj_item_mod_module
     {
         if (Dm.truthy(mod.active) || Dm.truthy(mod.activating))
         {
-            balloon_alert(activator, I18n.T("unit active!"));
+            balloon_alert(activator, I18n.T(Tx.unit_active));
             return FALSE;
         }
         return await base.used(activator);
@@ -311,7 +312,7 @@ public partial class obj_item_mod_module_chameleon : obj_item_mod_module
             await return_look();
             return null;
         }
-        object picked_name = await tgui_input_list(activator, I18n.T("Select look to change into"), I18n.T("Chameleon Settings"), possible_disguises);
+        object picked_name = await tgui_input_list(activator, I18n.T(Tx.select_look_to_change_into), I18n.T(Tx.chameleon_settings), possible_disguises);
         if (!Dm.truthy(possible_disguises[picked_name]) || Dm.truthy(mod.active) || Dm.truthy(mod.activating))
             return null;
         current_disguise = possible_disguises[picked_name] as Type;
@@ -468,12 +469,12 @@ public partial class obj_item_mod_module_stealth_wraith : obj_item_mod_module_st
             return dot;
         if (get_dist(mod.wearer, target) > 6)
         {
-            balloon_alert(mod.wearer, I18n.T("can't reach that!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.cant_reach_that));
             return dot;
         }
         if (istype(target, typeof(obj_machinery_power_apc))) //Bit too strong for a module so this is blacklisted
         {
-            balloon_alert(mod.wearer, I18n.T("can't disable apc!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.cant_disable_apc));
             return dot;
         }
 
@@ -543,7 +544,7 @@ public partial class obj_item_mod_module_stealth_wraith : obj_item_mod_module_st
     {
         if (!Dm.truthy(stealth_active))
             return;
-        to_chat(mod.wearer, span_warning(I18n.T("[] gets discharged from contact!", this)));
+        to_chat(mod.wearer, span_warning(I18n.T(Tx.gets_discharged_from_contact, this)));
         do_sparks(2, TRUE, this);
         Waiting.NoSleep(drain_power(use_energy_cost));
         // Don't deactivate() directly as the module may not be active in the first place when stealthing
@@ -559,7 +560,7 @@ public partial class obj_item_mod_module_stealth_wraith : obj_item_mod_module_st
     public override async DmTask<object> examine_more(mob user = null)
     {
         DmList dot = await base.examine_more(user) as DmList;
-        Dm.append(ref dot, span_info(I18n.T("The Wraith Module does not simply bend light around the user to obscure their visual pattern, but actively attacks and overloads surrounding light emitting objects, repurposing this energy to power the suit. It is possible that this technology has its origins in Spider Clan advancements, but the exact source of the Wraith Module is highly disputed. No group has stepped forward to claim it as their handiwork due to the political consequences of having stolen Spider Clan tech and their inevitable retaliation for such transgressions. Most point fingers at Cybersun Industries, but murmurs suggest it could even be even more clandestine organizations amongst the Syndicate branches. Whatever the case, if you are looking at one of these right now, don't show it to a space ninja.")));
+        Dm.append(ref dot, span_info(I18n.T(Tx.the_wraith_module_does_not_simply_bend)));
         return dot;
     }
 }

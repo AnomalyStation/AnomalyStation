@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_manufactorio_machines_crafter;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,10 +44,10 @@ public partial class obj_machinery_power_manufacturing_crafter : obj_machinery_p
     {
         object dot = await base.examine(user, __extra);
         datum_crafting_recipe recipe = this.recipe as datum_crafting_recipe;
-        Dm.append(ref dot, span_notice(I18n.T("It is currently manufacturing <b>[]</b>.", recipe == null ? I18n.T("nothing. Use a multitool to set it") : recipe.name)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_currently_manufacturing, recipe == null ? I18n.T(Tx.nothing_use_a_multitool_to_set_it) : recipe.name)));
         if (recipe == null)
             return dot;
-        Dm.append(ref dot, span_notice(I18n.T("It needs:")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_needs)));
         foreach (object valid_type in Dm.each(recipe.reqs))
         {
             // Check if they're datums, specifically reagents.
@@ -54,12 +55,12 @@ public partial class obj_machinery_power_manufacturing_crafter : obj_machinery_p
             if (Dm.istype(valid_type, typeof(datum_reagent)))
             {
                 object reagent_amount = recipe.reqs[valid_type];
-                Dm.append(ref dot, I18n.T("[] unit[] of []", reagent_amount, Dm.num(reagent_amount) > 1 ? "s" : "", Dm.initial(valid_type, "name")));
+                Dm.append(ref dot, I18n.T(Tx.unit_of, reagent_amount, Dm.num(reagent_amount) > 1 ? "s" : "", Dm.initial(valid_type, "name")));
             }
 
             object amount = recipe.reqs[valid_type];
 
-            Dm.append(ref dot, I18n.T("[] []", Dm.num(amount) > 1 ? I18n.T("[] of", amount) : I18n.T("a"), Dm.initial(valid_type, "name")));
+            Dm.append(ref dot, I18n.T(Tx.text, Dm.num(amount) > 1 ? I18n.T(Tx.of, amount) : I18n.T(Tx.a), Dm.initial(valid_type, "name")));
         }
         return dot;
     }

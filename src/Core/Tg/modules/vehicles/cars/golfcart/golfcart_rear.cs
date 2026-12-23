@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_cars_golfcart_golfcart_rear;
 
 namespace Anomaly.Core.Tg;
 
@@ -130,8 +131,8 @@ public partial class obj_golfcart_rear : obj
     public virtual async DmTask after_escape(obj container = null, mob_living user = null)
     {
         user?.visible_message(
-            span_danger(I18n.T("The [] falls off of the []!", container, this)),
-            span_userdanger(I18n.T("You knock the crate off the []!", this)));
+            span_danger(I18n.T(Tx.the_falls_off_of_the, container, this)),
+            span_userdanger(I18n.T(Tx.you_knock_the_crate_off_the, this)));
         container.SpinAnimation(5, 1);
         if (user != null && container is obj_structure_closet closet)
         {
@@ -169,15 +170,15 @@ public partial class obj_golfcart_rear : obj
     public override async DmTask<object> relay_container_resist_act(mob_living user = null, obj container = null)
     {
         user.visible_message(
-            span_danger(I18n.T("[] tries to escape the []!", user, container)),
-            span_userdanger(I18n.T("You try to escape the []!", container)));
+            span_danger(I18n.T(Tx.tries_to_escape_the, user, container)),
+            span_userdanger(I18n.T(Tx.you_try_to_escape_the, container)));
         if (Dm.truthy(parent.has_buckled_mobs()))
         {
             foreach (mob driver in Dm.each<mob>(parent.buckled_mobs))
             {
                 if (!parent.is_driver(driver))
                     continue;
-                driver.show_message(span_userdanger(I18n.T("The [] shakes violently!", container)));
+                driver.show_message(span_userdanger(I18n.T(Tx.the_shakes_violently, container)));
             }
         }
         if (container is obj_structure_closet closet)
@@ -239,7 +240,7 @@ public partial class obj_golfcart_rear : obj
         {
             if (!isliving(dropped) || (Dm.truthy(has_buckled_mobs()) && Dm.length(buckled_mobs) >= max_buckled_mobs))
             {
-                balloon_alert_to_viewers(I18n.T("blocked!"));
+                balloon_alert_to_viewers(I18n.T(Tx.blocked));
                 return null;
             }
             //Allow either 2 standing mobs or 1 lying down mob
@@ -250,7 +251,7 @@ public partial class obj_golfcart_rear : obj
                 {
                     if (Dm.eq(carbon_sitter.body_position, LYING_DOWN))
                     {
-                        balloon_alert_to_viewers(I18n.T("blocked!"));
+                        balloon_alert_to_viewers(I18n.T(Tx.blocked));
                         return null;
                     }
                 }
@@ -259,14 +260,14 @@ public partial class obj_golfcart_rear : obj
             if (Dm.truthy(dropped_liver.has_buckled_mobs()))
             {
                 //This sucks
-                balloon_alert_to_viewers(I18n.T("blocked!"));
+                balloon_alert_to_viewers(I18n.T(Tx.blocked));
                 return null;
             }
             if (dropped_liver is mob_living_carbon dropped_carbon)
             {
                 if (Dm.eq(dropped_carbon.body_position, LYING_DOWN) && Dm.truthy(has_buckled_mobs()))
                 {
-                    balloon_alert_to_viewers(I18n.T("stand up!"));
+                    balloon_alert_to_viewers(I18n.T(Tx.stand_up));
                     return null;
                 }
             }
@@ -282,7 +283,7 @@ public partial class obj_golfcart_rear : obj
         if (parent == null)
         {
             DmList dot = await base.examine(user, __extra) as DmList;
-            Dm.append(ref dot, span_warning(I18n.T("A lone golf cart bed must be a bad omen...")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.a_lone_golf_cart_bed_must_be)));
             return dot;
         }
         return await parent.examine(user);
@@ -499,14 +500,14 @@ public partial class obj_golfcart_rear : obj
         // these are to_viewers because you can buckle someone on their behalf
         if (cargo != null)
         {
-            balloon_alert_to_viewers(I18n.T("blocked!"));
+            balloon_alert_to_viewers(I18n.T(Tx.blocked));
             return FALSE;
         }
         if (!Dm.eq(target.body_position, STANDING_UP))
         {
             if (Dm.truthy(has_buckled_mobs()))
             {
-                balloon_alert_to_viewers(I18n.T("stand up!"));
+                balloon_alert_to_viewers(I18n.T(Tx.stand_up));
                 return FALSE;
             }
             return await base.is_buckle_possible(target, force, check_loc);
@@ -515,13 +516,13 @@ public partial class obj_golfcart_rear : obj
         {
             if (!isliving(blocker))
             {
-                balloon_alert_to_viewers(I18n.T("blocked!"));
+                balloon_alert_to_viewers(I18n.T(Tx.blocked));
                 return FALSE;
             }
             mob_living living_blocker = (mob_living)blocker;
             if (!Dm.eq(living_blocker.body_position, STANDING_UP))
             {
-                balloon_alert_to_viewers(I18n.T("blocked!"));
+                balloon_alert_to_viewers(I18n.T(Tx.blocked));
                 return FALSE;
             }
         }

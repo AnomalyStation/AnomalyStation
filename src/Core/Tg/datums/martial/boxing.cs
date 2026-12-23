@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_martial_boxing;
 
 namespace Anomaly.Core.Tg;
 
@@ -199,9 +200,9 @@ public partial class datum_martial_art_boxing : datum_martial_art
         if (lower_force == 0)
         {
             playsound(defender.loc, Dm.str(active_arm.unarmed_miss_sound), 25, TRUE, -1);
-            defender.visible_message(span_warning(I18n.T("[]'s punch misses []!", attacker, defender)),
-                span_danger(I18n.T("You avoid []'s punch!", attacker)), span_hear(I18n.T("You hear a swoosh!")), COMBAT_MESSAGE_RANGE, attacker);
-            to_chat(attacker, span_warning(I18n.T("Your punch misses []!", defender)));
+            defender.visible_message(span_warning(I18n.T(Tx.s_punch_misses, attacker, defender)),
+                span_danger(I18n.T(Tx.you_avoid_s_punch, attacker)), span_hear(I18n.T(Tx.you_hear_a_swoosh)), COMBAT_MESSAGE_RANGE, attacker);
+            to_chat(attacker, span_warning(I18n.T(Tx.your_punch_misses, defender)));
             log_combat(attacker, defender, "attempted to hit", "punch (boxing) ");
             return FALSE;
         }
@@ -298,13 +299,13 @@ public partial class datum_martial_art_boxing : datum_martial_art
         playsound(defender, Dm.str(attack_sound), 25, TRUE, -1);
 
         defender.visible_message(
-            span_danger(I18n.T("[] [] []!", attacker, current_atk_verb, defender)),
-            span_userdanger(I18n.T("You're [] by []!", current_atk_verbed, attacker)),
-            span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")),
+            span_danger(I18n.T(Tx.text, attacker, current_atk_verb, defender)),
+            span_userdanger(I18n.T(Tx.youre_by, current_atk_verbed, attacker)),
+            span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)),
             COMBAT_MESSAGE_RANGE,
             attacker);
 
-        to_chat(attacker, span_danger(I18n.T("You [] []!", current_atk_verbed, defender)));
+        to_chat(attacker, span_danger(I18n.T(Tx.you, current_atk_verbed, defender)));
 
         // Determines the total amount of experience earned per punch
         float experience_earned = round(damage / 4, 1);
@@ -349,12 +350,12 @@ public partial class datum_martial_art_boxing : datum_martial_art
         if (Dm.truthy(defender.get_timed_status_effect_duration(typeof(datum_status_effect_staggered))))
         {
             defender.visible_message(
-                span_danger(I18n.T("[] knocks [] out with a haymaker!", attacker, defender)),
-                span_userdanger(I18n.T("You're knocked unconscious by []!", attacker)),
-                span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")),
+                span_danger(I18n.T(Tx.knocks_out_with_a_haymaker, attacker, defender)),
+                span_userdanger(I18n.T(Tx.youre_knocked_unconscious_by, attacker)),
+                span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)),
                 COMBAT_MESSAGE_RANGE,
                 attacker);
-            to_chat(attacker, span_danger(I18n.T("You knock [] out with a haymaker!", defender)));
+            to_chat(attacker, span_danger(I18n.T(Tx.you_knock_out_with_a_haymaker, defender)));
             await defender.apply_effect(20 * SECONDS, EFFECT_KNOCKDOWN, armor_block);
             await defender.SetSleeping(10 * SECONDS);
             log_combat(attacker, defender, "knocked out (boxing) ");
@@ -362,13 +363,13 @@ public partial class datum_martial_art_boxing : datum_martial_art
         else
         {
             defender.visible_message(
-                span_danger(I18n.T("[] staggers [] with a haymaker!", attacker, defender)),
-                span_userdanger(I18n.T("You're nearly knocked off your feet by []!", attacker)),
-                span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")),
+                span_danger(I18n.T(Tx.staggers_with_a_haymaker, attacker, defender)),
+                span_userdanger(I18n.T(Tx.youre_nearly_knocked_off_your_feet_by, attacker)),
+                span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)),
                 COMBAT_MESSAGE_RANGE,
                 attacker);
             await defender.adjust_staggered_up_to(STAGGERED_SLOWDOWN_LENGTH, 10 * SECONDS);
-            to_chat(attacker, span_danger(I18n.T("You stagger [] with a haymaker!", defender)));
+            to_chat(attacker, span_danger(I18n.T(Tx.you_stagger_with_a_haymaker, defender)));
             log_combat(attacker, defender, "staggered (boxing) ");
         }
 
@@ -450,8 +451,8 @@ public partial class datum_martial_art_boxing : datum_martial_art
         }
 
         boxer.visible_message(
-            span_danger(I18n.T("[] []s []!", boxer, block_text, attack_text)),
-            span_userdanger(I18n.T("You [] []!", block_text, attack_text)));
+            span_danger(I18n.T(Tx.s, boxer, block_text, attack_text)),
+            span_userdanger(I18n.T(Tx.you, block_text, attack_text)));
         if (block_text == "evade")
             playsound(boxer.loc, Dm.str(active_arm.unarmed_miss_sound), 25, TRUE, -1);
 
@@ -471,16 +472,16 @@ public partial class datum_martial_art_boxing : datum_martial_art
     {
         DmList dot = Dm.list();
 
-        Dm.append(dot, I18n.T("<b><i>You focus on your form, visualizing how best to throw a punch.</i></b>"));
-        Dm.append(dot, I18n.T("<b><i>What moves you perform depend on what mouse buttons you click, and whether the last button clicked matches which hand you have selected when you throw the last punch.</i></b>"));
+        Dm.append(dot, I18n.T(Tx.you_focus_on_your_form_visualizing_how));
+        Dm.append(dot, I18n.T(Tx.what_moves_you_perform_depend_on_what));
 
-        Dm.append(dot, I18n.T("[]: Left Left/Right Right with the matching hand. Regular damage.", span_notice("Straight Punch")));
-        Dm.append(dot, I18n.T("[]: Left Left/Right Right with the opposite hand. Regular damage. If you're blind, you'll make a blind jab instead.", span_notice("Jab")));
-        Dm.append(dot, I18n.T("[]: Left Right/Right Left with the matching hand. Does extra damage, but slows your next hit.", span_notice("Left/Right Hook")));
-        Dm.append(dot, I18n.T("[]: Left Right/Right Left with the opposite hand. Has a higher probability to knock out the target, but slows your next hit.</b>", span_notice("Uppercut")));
+        Dm.append(dot, I18n.T(Tx.left_left_right_right_with_the_matching, span_notice("Straight Punch")));
+        Dm.append(dot, I18n.T(Tx.left_left_right_right_with_the_opposite, span_notice("Jab")));
+        Dm.append(dot, I18n.T(Tx.left_right_right_left_with_the_matching, span_notice("Left/Right Hook")));
+        Dm.append(dot, I18n.T(Tx.left_right_right_left_with_the_opposite, span_notice("Uppercut")));
 
-        Dm.append(dot, I18n.T("<b><i>While in Throw Mode, you can block incoming punches and return a bit of damage back to an attacker. Blocking attacks this way causes you to lose some stamina damage.</i></b>"));
-        Dm.append(dot, I18n.T("<b><i>Your boxing abilities are only able to be used on other boxers.</i></b>"));
+        Dm.append(dot, I18n.T(Tx.while_in_throw_mode_you_can_block));
+        Dm.append(dot, I18n.T(Tx.your_boxing_abilities_are_only_able_to));
         return dot;
     }
 }
@@ -495,16 +496,16 @@ public partial class datum_martial_art_boxing_evil : datum_martial_art_boxing
     {
         DmList dot = Dm.list();
 
-        Dm.append(dot, I18n.T("<b><i>You contemplate on the violence ahead, visualizing how best to throw a punch.</i></b>"));
-        Dm.append(dot, I18n.T("<b><i>What moves you perform depend on what mouse buttons you click, and whether the last button clicked matches which hand you have selected when you throw the last punch.</i></b>"));
+        Dm.append(dot, I18n.T(Tx.you_contemplate_on_the_violence_ahead_vi));
+        Dm.append(dot, I18n.T(Tx.what_moves_you_perform_depend_on_what));
 
-        Dm.append(dot, I18n.T("[]: Left Left/Right Right with the matching hand. Regular damage.", span_notice("Straight Punch")));
-        Dm.append(dot, I18n.T("[]: Left Left/Right Right with the opposite hand. Regular damage. If you're blind, you'll make a blind jab instead.", span_notice("Jab")));
-        Dm.append(dot, I18n.T("[]: Left Right/Right Left with the matching hand. Does extra damage, but slows your next hit.", span_notice("Left/Right Hook")));
-        Dm.append(dot, I18n.T("[]: Left Right/Right Left with the opposite hand. Has a higher probability to knock out the target, but slows your next hit.", span_notice("Uppercut")));
-        Dm.append(dot, I18n.T("[]: Any combination done to a vulnerable target becomes a sucker punch. This could knock them out in one!.</b>", span_notice("Sucker Punch")));
+        Dm.append(dot, I18n.T(Tx.left_left_right_right_with_the_matching, span_notice("Straight Punch")));
+        Dm.append(dot, I18n.T(Tx.left_left_right_right_with_the_opposite, span_notice("Jab")));
+        Dm.append(dot, I18n.T(Tx.left_right_right_left_with_the_matching, span_notice("Left/Right Hook")));
+        Dm.append(dot, I18n.T(Tx.left_right_right_left_with_the_opposite_2, span_notice("Uppercut")));
+        Dm.append(dot, I18n.T(Tx.any_combination_done_to_a_vulnerable_tar, span_notice("Sucker Punch")));
 
-        Dm.append(dot, I18n.T("<b><i>While in Throw Mode, you can block incoming punches and return a bit of damage back to an attacker. Blocking attacks this way causes you to lose some stamina damage.</i></b>"));
+        Dm.append(dot, I18n.T(Tx.while_in_throw_mode_you_can_block));
         return dot;
     }
 }
@@ -520,18 +521,18 @@ public partial class datum_martial_art_boxing_hunter : datum_martial_art_boxing
     {
         DmList dot = Dm.list();
 
-        Dm.append(dot, I18n.T("<b><i>You focus on your Fists. You focus on Adventure. You focus on the Hunt.</i></b>"));
-        Dm.append(dot, I18n.T("<b><i>What moves you perform depend on what mouse buttons you click, and whether the last button clicked matches which hand you have selected when you throw the last punch.</i></b>"));
+        Dm.append(dot, I18n.T(Tx.you_focus_on_your_fists_you_focus));
+        Dm.append(dot, I18n.T(Tx.what_moves_you_perform_depend_on_what));
 
-        Dm.append(dot, I18n.T("[]: Left Left/Right Right with the matching hand. Regular damage.", span_notice("Straight Punch")));
-        Dm.append(dot, I18n.T("[]: Left Left/Right Right with the opposite hand. Regular damage. If you're blind, you'll make a blind jab instead.", span_notice("Jab")));
-        Dm.append(dot, I18n.T("[]: Left Right/Right Left with the matching hand. Does extra damage, but slows your next hit.", span_notice("Left/Right Hook")));
-        Dm.append(dot, I18n.T("[]: Left Right/Right Left with the opposite hand. Has a higher probability to critically hit the target, but slows your next hit.</b>", span_notice("Uppercut")));
+        Dm.append(dot, I18n.T(Tx.left_left_right_right_with_the_matching, span_notice("Straight Punch")));
+        Dm.append(dot, I18n.T(Tx.left_left_right_right_with_the_opposite, span_notice("Jab")));
+        Dm.append(dot, I18n.T(Tx.left_right_right_left_with_the_matching, span_notice("Left/Right Hook")));
+        Dm.append(dot, I18n.T(Tx.left_right_right_left_with_the_opposite_3, span_notice("Uppercut")));
 
-        Dm.append(dot, I18n.T("<b><i>While in Throw Mode, you can block incoming punches and return a bit of damage back to an attacker. Blocking attacks this way causes you to lose some stamina damage.</i></b>"));
-        Dm.append(dot, I18n.T("<b><i>Stringing together effective combos restores some of your health and deals even more damage.</i></b>"));
+        Dm.append(dot, I18n.T(Tx.while_in_throw_mode_you_can_block));
+        Dm.append(dot, I18n.T(Tx.stringing_together_effective_combos_rest));
 
-        Dm.append(dot, I18n.T("<b><i>Your hunter boxing abilities are only able to be used on the various flora, fauna and unnatural creatures that reside in this universe. Against normal humanoids, you are just a boxer.</i></b>"));
+        Dm.append(dot, I18n.T(Tx.your_hunter_boxing_abilities_are_only_ab));
         return dot;
     }
 
@@ -564,12 +565,12 @@ public partial class datum_martial_art_boxing_hunter : datum_martial_art_boxing
         object second_word_pick = pick(second_word_strike);
 
         defender.visible_message(
-            span_danger(I18n.T("[] knocks the absolute bajeezus out of [] utilizing the terrifying [][]!!!", attacker, defender, first_word_pick, second_word_pick)),
-            span_userdanger(I18n.T("You have the absolute bajeezus knocked out of you by []!!!", attacker)),
-            span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")),
+            span_danger(I18n.T(Tx.knocks_the_absolute_bajeezus_out_of_util, attacker, defender, first_word_pick, second_word_pick)),
+            span_userdanger(I18n.T(Tx.you_have_the_absolute_bajeezus_knocked_o, attacker)),
+            span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)),
             COMBAT_MESSAGE_RANGE,
             attacker);
-        to_chat(attacker, span_danger(I18n.T("You knock the absolute bajeezus out of [] out with the terrifying [][]!!!", defender, first_word_pick, second_word_pick)));
+        to_chat(attacker, span_danger(I18n.T(Tx.you_knock_the_absolute_bajeezus_out_of, defender, first_word_pick, second_word_pick)));
         if (attacker is mob_living_carbon_human human_attacker)
         {
             human_attacker.force_say();

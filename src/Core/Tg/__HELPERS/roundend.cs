@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.__HELPERS_roundend;
 
 namespace Anomaly.Core.Tg;
 
@@ -310,14 +311,14 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         //Set news report and mode result
         SSdynamic.set_round_result();
 
-        to_chat(Dm.world, span_infoplain(span_big(span_bold(I18n.T("<BR><BR><BR>The round has ended.")))));
+        to_chat(Dm.world, span_infoplain(span_big(span_bold(I18n.T(Tx.the_round_has_ended)))));
         log_game("The round has ended.");
         // tg: :252-258  the TGS chat announcements and the cross-server news report (not ported)
 
         CHECK_TICK();
 
         handle_hearts(); // gaps R5
-        set_observer_default_invisibility(0, span_warning(I18n.T("The round is over! You are now visible to the living.")));
+        set_observer_default_invisibility(0, span_warning(I18n.T(Tx.the_round_is_over_you_are_now)));
 
         CHECK_TICK();
 
@@ -386,22 +387,22 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
             datum_mind aiMind = aiPlayer.deployed_shell?.mind ?? aiPlayer.mind;
             if (aiMind != null)
             {
-                parts.Add(I18n.T("<b>[]</b> (Played by: <b>[]</b>)'s laws [] were:", aiPlayer.name, aiMind.key,
-                    !Dm.eq(aiPlayer.stat, DEAD) ? I18n.T("at the end of the round") : I18n.T("when it was []", span_redtext(I18n.T("deactivated")))));
+                parts.Add(I18n.T(Tx.played_by_s_laws_were, aiPlayer.name, aiMind.key,
+                    !Dm.eq(aiPlayer.stat, DEAD) ? I18n.T(Tx.at_the_end_of_the_round) : I18n.T(Tx.when_it_was, span_redtext(I18n.T(Tx.deactivated)))));
                 parts.Add(aiPlayer.laws.get_law_list(include_zeroth: TRUE));
             }
 
-            parts.Add(I18n.T("<b>Total law changes: []</b>", aiPlayer.law_change_counter));
+            parts.Add(I18n.T(Tx.total_law_changes, aiPlayer.law_change_counter));
 
             if (Dm.truthy(Dm.length(aiPlayer.connected_robots)))
             {
                 float borg_num = Dm.length(aiPlayer.connected_robots);
-                parts.Add(I18n.T("<br><b>[]</b>'s minions were:", aiPlayer.real_name));
+                parts.Add(I18n.T(Tx.s_minions_were, aiPlayer.real_name));
                 foreach (mob_living_silicon_robot robo in Dm.each<mob_living_silicon_robot>(aiPlayer.connected_robots))
                 {
                     borg_num--;
                     if (robo.mind != null)
-                        parts.Add(I18n.T("<b>[]</b> (Played by: <b>[]</b>)[][]", robo.name, robo.mind.key, Dm.eq(robo.stat, DEAD) ? " " + span_redtext(I18n.T("(Deactivated)")) : "", borg_num != 0 ? ", " : ""));
+                        parts.Add(I18n.T(Tx.played_by, robo.name, robo.mind.key, Dm.eq(robo.stat, DEAD) ? " " + span_redtext(I18n.T(Tx.deactivated_2)) : "", borg_num != 0 ? ", " : ""));
                 }
             }
             if (!borg_spacer)
@@ -412,8 +413,8 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         {
             if (robo.connected_ai == null && robo.mind != null)
             {
-                parts.Add(I18n.T("[]<b>[]</b> (Played by: <b>[]</b>) [] Its laws were:", borg_spacer ? "<br>" : "", robo.name, robo.mind.key,
-                    !Dm.eq(robo.stat, DEAD) ? I18n.T("[] as an AI-less borg!", span_greentext(I18n.T("survived"))) : I18n.T("was [] the rigors of being a cyborg without an AI.", span_redtext(I18n.T("unable to survive")))));
+                parts.Add(I18n.T(Tx.played_by_its_laws_were, borg_spacer ? "<br>" : "", robo.name, robo.mind.key,
+                    !Dm.eq(robo.stat, DEAD) ? I18n.T(Tx.as_an_ai_less_borg, span_greentext(I18n.T(Tx.survived))) : I18n.T(Tx.was_the_rigors_of_being_a_cyborg, span_redtext(I18n.T(Tx.unable_to_survive)))));
 
                 if (robo != null) //How the hell do we lose robo between here and the world messages directly above this?
                     parts.Add(robo.laws.get_law_list(include_zeroth: TRUE));
@@ -498,10 +499,10 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         }
         if (!Dm.truthy(length(hardcores)))
             return null;
-        dot.Add(I18n.T("<div class='panel stationborder'><span class='header'>The following people made it out as a random hardcore character:</span>"));
+        dot.Add(I18n.T(Tx.the_following_people_made_it_out_as));
         dot.Add("<ul class='playerlist'>");
         foreach (mob_living_carbon_human human_player in Dm.each<mob_living_carbon_human>(hardcores))
-            dot.Add(I18n.T("<li>[] with a hardcore random score of []</li>", printplayer(human_player.mind), round(human_player.hardcore_survival_score)));
+            dot.Add(I18n.T(Tx.with_a_hardcore_random_score_of, printplayer(human_player.mind), round(human_player.hardcore_survival_score)));
         dot.Add("</ul></div>");
         return dot;
     }
@@ -512,11 +513,11 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         DmList parts = Dm.list();
         if (Dm.truthy(length(GLOB.achievements_unlocked)))
         {
-            parts.Add(I18n.T("<span class='header'>Achievement Get!</span><BR>"));
-            parts.Add(I18n.T("<span class='infoplain'>Total Achievements Earned: <B>[]!</B></span><BR>", length(GLOB.achievements_unlocked)));
+            parts.Add(I18n.T(Tx.achievement_get));
+            parts.Add(I18n.T(Tx.total_achievements_earned, length(GLOB.achievements_unlocked)));
             parts.Add("<ul class='playerlist'>");
             foreach (datum_achievement_report cheevo_report in Dm.each<datum_achievement_report>(GLOB.achievements_unlocked))
-                parts.Add(I18n.T("<BR>[] was <b>[]</b>, who earned the [] achievement at []!<BR>", cheevo_report.winner_key, cheevo_report.winner, span_greentext(Dm.text("'[]'", cheevo_report.cheevo)), cheevo_report.award_location));
+                parts.Add(I18n.T(Tx.was_who_earned_the_achievement_at, cheevo_report.winner_key, cheevo_report.winner, span_greentext(Dm.text("'[]'", cheevo_report.cheevo)), cheevo_report.award_location));
             parts.Add("</ul>");
             return Dm.text("<div class='panel greenborder'><ul>[]</ul></div>", parts.Join(""));
         }
@@ -529,7 +530,7 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         if (Dm.truthy(GLOB.commendations.len))
         {
             DmList parts = Dm.list();
-            Dm.append(ref parts, span_header(I18n.T("Medal Commendations:")));
+            Dm.append(ref parts, span_header(I18n.T(Tx.medal_commendations)));
             foreach (object com in Dm.each(GLOB.commendations))
                 Dm.append(ref parts, com);
             return Dm.text("<div class='panel stationborder'>[]</div>", parts.Join("<br>"));
@@ -574,15 +575,15 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
             if (mr_moneybags == null || mr_moneybags.account_balance < current_acc.account_balance)
                 mr_moneybags = current_acc;
         }
-        Dm.append(ref parts, I18n.T("<div class='panel stationborder'><span class='header'>Station Economic Summary:</span><br>"));
-        Dm.append(ref parts, I18n.T("<span class='service'>Service Statistics:</span><br>"));
+        Dm.append(ref parts, I18n.T(Tx.station_economic_summary));
+        Dm.append(ref parts, I18n.T(Tx.service_statistics));
         foreach (object venue_path in Dm.each(SSrestaurant?.all_venues))
         {
             datum_venue venue = SSrestaurant.all_venues[venue_path] as datum_venue;
             tourist_income += venue.total_income;
-            Dm.append(ref parts, I18n.T("The [] served [] customer\\s and made [] [].<br>", venue, venue.customers_served, venue.total_income, MONEY_NAME));
+            Dm.append(ref parts, I18n.T(Tx.the_served_customer_and_made, venue, venue.customers_served, venue.total_income, MONEY_NAME));
         }
-        Dm.append(ref parts, I18n.T("In total, they earned [] [][]<br>", tourist_income, MONEY_NAME, tourist_income != 0 ? "!" : "..."));
+        Dm.append(ref parts, I18n.T(Tx.in_total_they_earned, tourist_income, MONEY_NAME, tourist_income != 0 ? "!" : "..."));
         log_econ(Dm.text("Roundend service income: [] [].", tourist_income, MONEY_NAME));
 
         // Award service achievements based on tourist income
@@ -594,27 +595,27 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
             award_service(typeof(datum_award_achievement_jobs_service_good));
 
         if (tourist_income == 0)
-            Dm.append(ref parts, Dm.text("[]<br>", span_redtext(I18n.T("Service did not earn any []...", MONEY_NAME))));
+            Dm.append(ref parts, Dm.text("[]<br>", span_redtext(I18n.T(Tx.service_did_not_earn_any, MONEY_NAME))));
         else if (tourist_income <= 2000)
-            Dm.append(ref parts, Dm.text("[]<br>", span_redtext(I18n.T("Centcom is displeased. Come on service, surely you can do better than that."))));
+            Dm.append(ref parts, Dm.text("[]<br>", span_redtext(I18n.T(Tx.centcom_is_displeased_come_on_service_su))));
         else if (tourist_income <= 4999)
-            Dm.append(ref parts, Dm.text("[]<br>", span_greentext(I18n.T("Centcom is satisfied with service's job today."))));
+            Dm.append(ref parts, Dm.text("[]<br>", span_greentext(I18n.T(Tx.centcom_is_satisfied_with_services_job_t))));
         else
-            Dm.append(ref parts, I18n.T("<span class='reallybig greentext'>Centcom is incredibly impressed with service today! What a team!</span><br>"));
+            Dm.append(ref parts, I18n.T(Tx.centcom_is_incredibly_impressed_with_ser));
 
-        Dm.append(ref parts, I18n.T("<b>General Statistics:</b><br>"));
-        Dm.append(ref parts, I18n.T("There were [] [] collected by crew this shift.<br>", station_vault, MONEY_NAME));
+        Dm.append(ref parts, I18n.T(Tx.general_statistics));
+        Dm.append(ref parts, I18n.T(Tx.there_were_collected_by_crew_this_shift, station_vault, MONEY_NAME));
         if (total_players > 0)
         {
-            Dm.append(ref parts, I18n.T("An average of [] [] were collected.<br>", station_vault / total_players, MONEY_NAME));
+            Dm.append(ref parts, I18n.T(Tx.an_average_of_were_collected, station_vault / total_players, MONEY_NAME));
             log_econ(Dm.text("Roundend [] total: [] []. Average []: []", MONEY_NAME_SINGULAR, station_vault, MONEY_NAME, MONEY_NAME_CAPITALIZED, station_vault / total_players));
         }
         if (mr_moneybags != null)
-            Dm.append(ref parts, I18n.T("The most affluent crew member at shift end was <b>[] with []</b> []!</div>", mr_moneybags.account_holder, mr_moneybags.account_balance, MONEY_SYMBOL));
+            Dm.append(ref parts, I18n.T(Tx.the_most_affluent_crew_member_at_shift, mr_moneybags.account_holder, mr_moneybags.account_balance, MONEY_SYMBOL));
         else
-            Dm.append(ref parts, I18n.T("Somehow, nobody made any money this shift! This'll result in some budget cuts...</div>"));
+            Dm.append(ref parts, I18n.T(Tx.somehow_nobody_made_any_money_this_shift));
         SSblackbox.record_feedback("amount", "mail_opened", SSeconomy.mail_opened);
-        Dm.append(ref parts, I18n.T("The crew delivered and opened [] pieces of mail[]<br>", SSeconomy.mail_opened, Dm.num(SSeconomy.mail_opened) > 1 ? "!" : "..."));
+        Dm.append(ref parts, I18n.T(Tx.the_crew_delivered_and_opened_pieces_of, SSeconomy.mail_opened, Dm.num(SSeconomy.mail_opened) > 1 ? "!" : "..."));
         return parts.Join("");
     }
 
@@ -855,7 +856,7 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         datum_action_report R = Dm.@new<datum_action_report>();
         Dm.append(ref C.persistent_client.player_actions, R);
         await R.Grant(C.mob);
-        to_chat(C, span_infoplain(I18n.T("<a href='byond://?src=[];report=1'>Show roundend report again</a>", REF(R))));
+        to_chat(C, span_infoplain(I18n.T(Tx.show_roundend_report_again, REF(R))));
     }
 }
 

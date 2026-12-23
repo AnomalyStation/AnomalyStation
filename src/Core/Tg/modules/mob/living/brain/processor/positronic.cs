@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_brain_processor_positronic;
 
 namespace Anomaly.Core.Tg;
 
@@ -67,39 +68,39 @@ public partial class obj_item_brain_processor_positronic : obj_item_brain_proces
         if (Dm.truthy(brainmob.key))
         {
             if (brainmob.stat >= DEAD)
-                Dm.append(ref dot, span_deadsay(I18n.T("It appears to be completely inactive.")));
+                Dm.append(ref dot, span_deadsay(I18n.T(Tx.it_appears_to_be_completely_inactive)));
             else if (brainmob.client == null)
-                Dm.append(ref dot, I18n.T("It appears to be in stand-by mode.")); //afk
+                Dm.append(ref dot, I18n.T(Tx.it_appears_to_be_in_stand_by)); //afk
             return dot;
         }
 
         if (Dm.truthy(is_searching()))
-            Dm.append(ref dot, span_info(I18n.T("It's emitting light in a steady pulse.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.its_emitting_light_in_a_steady_pulse)));
         else
-            Dm.append(ref dot, span_deadsay(I18n.T("It appears to be completely inactive. The reset light is blinking.")));
+            Dm.append(ref dot, span_deadsay(I18n.T(Tx.it_appears_to_be_completely_inactive_the)));
 
         if (Dm.truthy(requested_personality) && (isobserver(user) || Dm.truthy(user.is_holding(this))))
-            Dm.append(ref dot, span_notice(I18n.T("Current consciousness seed: \"[]\"", requested_personality)));
-        Dm.append(ref dot, span_boldnotice(I18n.T("Alt-click to set a consciousness seed, specifying what [] will be used for. This can help generate a personality interested in that role.", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.current_consciousness_seed, requested_personality)));
+        Dm.append(ref dot, span_boldnotice(I18n.T(Tx.alt_click_to_set_a_consciousness_seed, this)));
         return dot;
     }
 
     // tg: code/modules/mob/living/brain/processor/positronic.dm:70
     public override async DmTask<object> click_alt(mob user = null, params object[] __extra)
     {
-        object input_seed = await tgui_input_text(user, I18n.T("Enter a personality seed:"), I18n.T("Enter seed"), html_decode(requested_personality), max_length: MAX_NAME_LEN);
+        object input_seed = await tgui_input_text(user, I18n.T(Tx.enter_a_personality_seed), I18n.T(Tx.enter_seed), html_decode(requested_personality), max_length: MAX_NAME_LEN);
 
         if (!Dm.truthy(await user.can_perform_action(this)) || input_seed == null)
             return CLICK_ACTION_BLOCKING;
 
         if (!Dm.truthy(input_seed))
         {
-            to_chat(user, span_notice(I18n.T("You clear the personality seed.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_clear_the_personality_seed)));
             requested_personality = null;
         }
         else
         {
-            to_chat(user, span_notice(I18n.T("You set the personality seed to \"[]\".", input_seed)));
+            to_chat(user, span_notice(I18n.T(Tx.you_set_the_personality_seed_to, input_seed)));
             requested_personality = input_seed;
         }
 
@@ -116,21 +117,21 @@ public partial class obj_item_brain_processor_positronic : obj_item_brain_proces
 
         if (Dm.truthy(is_occupied()))
         {
-            balloon_alert(user, I18n.T("already active!"));
+            balloon_alert(user, I18n.T(Tx.already_active));
             return dot;
         }
         if (Dm.truthy(is_searching()))
         {
-            balloon_alert(user, I18n.T("already searching!"));
+            balloon_alert(user, I18n.T(Tx.already_searching));
             return dot;
         }
         if (!Dm.truthy(Dm.bitand(GLOB.ghost_role_flags, GHOSTROLE_SILICONS)))
         {
-            to_chat(user, span_warning(I18n.T("Central Command has outlawed posibrain sentience in this sector.")));
+            to_chat(user, span_warning(I18n.T(Tx.central_command_has_outlawed_posibrain_s)));
             return dot;
         }
 
-        to_chat(user, span_notice(I18n.T("You press the manual activation button and start []'s boot process.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_press_the_manual_activation_button_a, this)));
         start_requesting_ghost();
         return dot;
     }
@@ -142,24 +143,24 @@ public partial class obj_item_brain_processor_positronic : obj_item_brain_proces
             return null;
         if (Dm.truthy(LAZYACCESS(ckeys_entered, user.ckey)))
         {
-            to_chat(user, span_warning(I18n.T("You cannot re-enter [] a second time!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cannot_re_enter_a_second_time, this)));
             return null;
         }
 
         if (Dm.truthy(is_banned_from(user.ckey, ROLE_POSIBRAIN)))
         {
-            to_chat(user, span_warning(I18n.T("You are currently [] from playing as []!", span_bold(I18n.T("BANNED")), ROLE_POSIBRAIN)));
+            to_chat(user, span_warning(I18n.T(Tx.you_are_currently_from_playing_as, span_bold(I18n.T(Tx.banned)), ROLE_POSIBRAIN)));
             return null;
         }
         if (QDELETED(this) || QDELETED(user)) // is_banned_from is a sleeping proc
             return null;
 
-        object posi_ask = await tgui_alert(user, I18n.T("Become \\a []?\nYou will longer be revivable and all past lives will be forgotten!", Dm.initial(this, "name")), I18n.T("Confirm"), Dm.list("Yes", "No"));
+        object posi_ask = await tgui_alert(user, I18n.T(Tx.become_you_will_longer_be_revivable_and, Dm.initial(this, "name")), I18n.T(Tx.confirm), Dm.list("Yes", "No"));
         if (!Dm.eq(posi_ask, "Yes") || QDELETED(this) || QDELETED(user))
             return null;
         if (Dm.truthy(is_occupied())) // check one more time...
         {
-            Waiting.Detach(tgui_alert(user, I18n.T("[] was possessed before you could confirm.", this), I18n.T("Too late"), Dm.list(pick("Dang", "Aw shucks", "Aww", ":(")))); // INVOKE_ASYNC(GLOBAL_PROC, tgui_alert, ...)
+            Waiting.Detach(tgui_alert(user, I18n.T(Tx.was_possessed_before_you_could_confirm, this), I18n.T(Tx.too_late), Dm.list(pick("Dang", "Aw shucks", "Aww", ":(")))); // INVOKE_ASYNC(GLOBAL_PROC, tgui_alert, ...)
             return null;
         }
 
@@ -170,7 +171,7 @@ public partial class obj_item_brain_processor_positronic : obj_item_brain_proces
             to_chat(brainmob, policy);
 
         stop_requesting_ghost();
-        visible_message(span_notice(I18n.T("[] pings as [] lights start flashing!", this, p_their())), null, span_hear(I18n.T("You hear something make a \"ping\" sound.")));
+        visible_message(span_notice(I18n.T(Tx.pings_as_lights_start_flashing, this, p_their())), null, span_hear(I18n.T(Tx.you_hear_something_make_a_ping_sound)));
         playsound(this, Dm.resource("sound/machines/ping.ogg"), 15, TRUE);
         return null;
     }
@@ -182,7 +183,7 @@ public partial class obj_item_brain_processor_positronic : obj_item_brain_proces
         bool should_nag = !Dm.truthy(forced) && ghost_nag_cooldown <= world.time; // COOLDOWN_FINISHED (__DEFINES/cooldowns.dm), inline
 
         notify_ghosts(
-            I18n.T("[] [] in []! []", name, msg, get_area(this), Dm.truthy(requested_personality) ? I18n.T("Personality requested: \\[[]\\]", requested_personality) : ""),
+            I18n.T(Tx.@in, name, msg, get_area(this), Dm.truthy(requested_personality) ? I18n.T(Tx.personality_requested, requested_personality) : ""),
             source: this,
             header: "Ghost in the Machine",
             click_interact: TRUE,
@@ -214,7 +215,7 @@ public partial class obj_item_brain_processor_positronic : obj_item_brain_proces
         update_appearance(UPDATE_ICON);
 
         if (!Dm.truthy(brainmob.ckey)) // not an ideal spot for this but it works...
-            visible_message(span_notice(I18n.T("[]'s lights fade away as [] slowly turn[] dormant...", this, p_they(), p_s())));
+            visible_message(span_notice(I18n.T(Tx.s_lights_fade_away_as_slowly_turn, this, p_they(), p_s())));
     }
 
     /// Forces a ghost into the posibrain.
@@ -334,9 +335,9 @@ public partial class obj_item_brain_processor_positronic_sphere : obj_item_brain
             return dot;
 
         visible_message(
-            span_danger(I18n.T("[] punts [] hard, sending [] flying!", user, this, p_them())),
-            span_userdanger(I18n.T("[] punts you like a football!", user)),
-            span_danger(I18n.T("You hear something get hit!")));
+            span_danger(I18n.T(Tx.punts_hard_sending_flying, user, this, p_them())),
+            span_userdanger(I18n.T(Tx.punts_you_like_a_football, user)),
+            span_danger(I18n.T(Tx.you_hear_something_get_hit)));
         await user.do_attack_animation(this);
         playsound(this, SFX_PUNCH, 40, TRUE);
 

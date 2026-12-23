@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_library_admin_only;
 
 namespace Anomaly.Core.Tg;
 
@@ -185,7 +186,7 @@ public partial class obj_machinery_computer_libraryconsole_admin_only_do_not_map
         if (!Dm.truthy(library_archive_connect()))
         {
             can_connect = FALSE;
-            message_admins(I18n.T("Failed to establish database connection."));
+            message_admins(I18n.T(Tx.failed_to_establish_database_connection));
             return;
         }
 
@@ -243,7 +244,7 @@ public partial class obj_machinery_computer_libraryconsole_admin_only_do_not_map
         if (!Dm.truthy(library_archive_connect()))
         {
             can_connect = FALSE;
-            to_chat(admin, span_danger(I18n.T("Failed to establish database connection.")));
+            to_chat(admin, span_danger(I18n.T(Tx.failed_to_establish_database_connection)));
             return;
         }
         if (!Dm.truthy(check_rights_for(admin, R_BAN)))
@@ -270,7 +271,7 @@ public partial class obj_machinery_computer_libraryconsole_admin_only_do_not_map
         if (!Dm.truthy(library_archive_connect()))
         {
             can_connect = FALSE;
-            to_chat(admin, span_danger(I18n.T("Failed to establish database connection.")));
+            to_chat(admin, span_danger(I18n.T(Tx.failed_to_establish_database_connection)));
             return;
         }
         if (!Dm.truthy(check_rights_for(admin, R_BAN)))

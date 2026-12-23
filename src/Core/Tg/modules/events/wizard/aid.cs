@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_wizard_aid;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,7 +29,7 @@ public partial class datum_round_event_wizard_robelesscasting : datum_round_even
                 spell_improved = TRUE;
             }
             if (Dm.truthy(spell_improved))
-                to_chat(caster, span_notice(I18n.T("You suddenly feel like you never needed those garish robes in the first place...")));
+                to_chat(caster, span_notice(I18n.T(Tx.you_suddenly_feel_like_you_never_needed)));
         }
         return null;
     }
@@ -52,7 +53,7 @@ public partial class datum_round_event_wizard_improvedcasting : datum_round_even
                 upgraded_a_spell = await spell.level_spell(TRUE);
             }
             if (Dm.truthy(upgraded_a_spell))
-                to_chat(caster, span_notice(I18n.T("You suddenly feel more competent with your casting!")));
+                to_chat(caster, span_notice(I18n.T(Tx.you_suddenly_feel_more_competent_with_yo)));
         }
         return null;
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_implants_implant_freedom;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class obj_item_implant_freedom : obj_item_implant
             return FALSE;
         if (!iscarbon(target)) //This is pretty much useless for anyone else since they can't be cuffed
         {
-            balloon_alert(user, I18n.T("that would be a waste!"));
+            balloon_alert(user, I18n.T(Tx.that_would_be_a_waste));
             return FALSE;
         }
         return TRUE;
@@ -36,7 +37,7 @@ public partial class obj_item_implant_freedom : obj_item_implant
         mob_living_carbon carbon_imp_in = imp_in as mob_living_carbon;
         if (!Dm.truthy(can_trigger(carbon_imp_in)))
         {
-            balloon_alert(carbon_imp_in, I18n.T("no restraints!"));
+            balloon_alert(carbon_imp_in, I18n.T(Tx.no_restraints));
             return dot;
         }
 
@@ -49,7 +50,7 @@ public partial class obj_item_implant_freedom : obj_item_implant
 
         if (!Dm.truthy(uses))
         {
-            _addtimer(Dm.@new<datum_callback>(carbon_imp_in, nameof(balloon_alert), carbon_imp_in, I18n.T("implant degraded!")), 1 * SECONDS, file: "code/game/objects/items/implants/implant_freedom.dm", line: 44);
+            _addtimer(Dm.@new<datum_callback>(carbon_imp_in, nameof(balloon_alert), carbon_imp_in, I18n.T(Tx.implant_degraded)), 1 * SECONDS, file: "code/game/objects/items/implants/implant_freedom.dm", line: 44);
             qdel(this);
         }
         return dot;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_plundering_attacks;
 
 namespace Anomaly.Core.Tg;
 
@@ -64,7 +65,7 @@ public partial class datum_component_plundering_attacks : datum_component
             amount_to_steal = Dm.num(account_to_rob.account_balance);
         plunder_stored += amount_to_steal;
         account_to_rob.adjust_money(-amount_to_steal);
-        Waiting.Detach(account_to_rob.bank_card_talk(I18n.T("Transaction confirmed! Transferred [] [] to <NULL_ACCOUNT>!", amount_to_steal, MONEY_NAME)));
+        Waiting.Detach(account_to_rob.bank_card_talk(I18n.T(Tx.transaction_confirmed_transferred_to, amount_to_steal, MONEY_NAME)));
     }
 
     // tg: code/datums/components/plundering_attacks.dm:50

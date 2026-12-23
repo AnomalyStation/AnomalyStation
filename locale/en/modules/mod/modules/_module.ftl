@@ -1,0 +1,17 @@
+one-of = one of{" "}
+or = {" "}or{" "}
+requires-the-mod-unit-to-have-the = Requires the MOD unit to have the following slots: { $a1 }
+complexity-level = Complexity level: { $a1 }
+not-equipped = not equipped!
+not-active = not active!
+required-parts-inactive = required parts inactive!
+requires-these-slots-to-be-deployed = { $a1 } requires these slots to be deployed: { $a2 }
+on-cooldown = on cooldown!
+unpowered = unpowered!
+you-cannot-activate-this-right-now = You cannot activate this right now.
+extended = { $a1 } extended
+cant-extend = can't extend { $a1 }!
+activated-click-to-use = { $a1 } activated, { $a2 }-click to use
+retracted = { $a1 } retracted
+deactivated = { $a1 } deactivated
+not-enough-charge = not enough charge!

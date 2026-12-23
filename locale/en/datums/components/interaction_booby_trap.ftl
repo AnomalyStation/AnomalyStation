@@ -1,0 +1,3 @@
+beep = *beep*
+perhaps-could-help = Perhaps { $a1 } could help...
+theres-a-light-flashing-red-inside-the = There's a light flashing red inside the maintenance panel. { $a1 }

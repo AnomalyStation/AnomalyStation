@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_boss_thing_thing;
 
 namespace Anomaly.Core.Tg;
 
@@ -102,8 +103,8 @@ public partial class mob_living_basic_boss_thing : mob_living_basic_boss
             return;
         }
         add_traits(Dm.list(TRAIT_GODMODE, TRAIT_IMMOBILIZED), MEGAFAUNA_TRAIT);
-        balloon_alert_to_viewers(I18n.T("invulnerable! overload the machines!"));
-        visible_message(span_danger(I18n.T("[] drops to the ground staggered, unable to keep up with injuries!", this)));
+        balloon_alert_to_viewers(I18n.T(Tx.invulnerable_overload_the_machines));
+        visible_message(span_danger(I18n.T(Tx.drops_to_the_ground_staggered_unable_to, this)));
         phase_invulnerability_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(phase_too_slow)), phase_invul_time, Dm.bitor(TIMER_STOPPABLE, TIMER_UNIQUE), file: "code/modules/mob/living/basic/boss/thing/thing.dm", line: 118);
         add_filter(PHASEREGEN_FILTER, 2, Dm.list(Dm.kv("type", "outline"), Dm.kv("color", COLOR_PALE_GREEN), Dm.kv("alpha", 0), Dm.kv("size", 1)));
         object filter = get_filter(PHASEREGEN_FILTER);
@@ -150,7 +151,7 @@ public partial class mob_living_basic_boss_thing : mob_living_basic_boss
         foreach (turf_open target in Dm.each<turf_open>(RANGE_TURFS(1, loc)))
             Dm.@new<obj_effect_temp_visual_mook_dust>(target);
         playsound(loc, Dm.resource("sound/effects/meteorimpact.ogg"), 40, TRUE);
-        visible_message(span_danger(I18n.T("[] retreats through the ground back to where it came from!", this)));
+        visible_message(span_danger(I18n.T(Tx.retreats_through_the_ground_back_to_wher, this)));
         await forceMove(spawn_loc);
     }
 
@@ -184,8 +185,8 @@ public partial class mob_living_basic_boss_thing : mob_living_basic_boss
     {
         phase_invulnerability_timer = null;
         remove_traits(Dm.list(TRAIT_GODMODE, TRAIT_IMMOBILIZED), MEGAFAUNA_TRAIT);
-        balloon_alert_to_viewers(I18n.T("recovers!"));
-        visible_message(span_danger(I18n.T("[] recovers from the damage! Too slow!", this)));
+        balloon_alert_to_viewers(I18n.T(Tx.recovers));
+        visible_message(span_danger(I18n.T(Tx.recovers_from_the_damage_too_slow, this)));
         await adjust_brute_loss(-(Dm.num(maxHealth) / 3) * 0.5f); //half of a phase (which is a third of maxhealth)
         object filter = get_filter(PHASEREGEN_FILTER);
         if (filter != null)
@@ -284,7 +285,7 @@ public partial class obj_structure_thing_boss_phase_depleter : obj_structure
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, Dm.truthy(density) ? span_boldnotice(I18n.T("It may be possible to overload this and destroy that things defenses...")) : span_bolddanger(I18n.T("The machine is currently being restrained by tendrils.")));
+        Dm.append(ref dot, Dm.truthy(density) ? span_boldnotice(I18n.T(Tx.it_may_be_possible_to_overload_this)) : span_bolddanger(I18n.T(Tx.the_machine_is_currently_being_restraine)));
         return dot;
     }
 
@@ -331,7 +332,7 @@ public partial class obj_structure_thing_boss_phase_depleter : obj_structure
             return null;
         if (!Dm.truthy(await user.can_perform_action(this)) || !Dm.truthy(await user.can_interact_with(this)))
             return null;
-        balloon_alert_to_viewers(I18n.T("overloading..."));
+        balloon_alert_to_viewers(I18n.T(Tx.overloading));
         icon_state = "thingdepleter_overriding";
         if (!Dm.truthy(await do_after(user, 1 * SECONDS, this)))
         {

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_ghostrole_on_revive;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,11 +22,11 @@ public partial class datum_component_ghostrole_on_revive : datum_component
     {
         object refuse_revival_if_failed = Dm.arg(__extra, 0) ?? FALSE;
         datum_callback on_successful_revive = Dm.arg(__extra, 1) as datum_callback;
-        object revive_title = Dm.arg(__extra, 2) ?? I18n.T("a recovered crewmember");
-        object spawn_text = Dm.arg(__extra, 3) ?? I18n.T("Recovered Crew");
-        object you_are_text = Dm.arg(__extra, 4) ?? I18n.T("You are a long dead crewmember, but are soon to be revived to rejoin the crew!");
-        object flavor_text = Dm.arg(__extra, 5) ?? I18n.T("Get a job and get back to work!");
-        object important_text = Dm.arg(__extra, 6) ?? I18n.T("Do your best to help the station. You still roll for midround antagonists.");
+        object revive_title = Dm.arg(__extra, 2) ?? I18n.T(Tx.a_recovered_crewmember);
+        object spawn_text = Dm.arg(__extra, 3) ?? I18n.T(Tx.recovered_crew);
+        object you_are_text = Dm.arg(__extra, 4) ?? I18n.T(Tx.you_are_a_long_dead_crewmember_but);
+        object flavor_text = Dm.arg(__extra, 5) ?? I18n.T(Tx.get_a_job_and_get_back_to);
+        object important_text = Dm.arg(__extra, 6) ?? I18n.T(Tx.do_your_best_to_help_the_station);
         object dot = await base.Initialize(__extra);
         this.refuse_revival_if_failed = refuse_revival_if_failed;
         this.on_successful_revive = on_successful_revive;
@@ -128,7 +129,7 @@ public partial class datum_component_ghostrole_on_revive : datum_component
     [SignalHandler]
     public virtual void brain_examine(datum source = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(examine_list, span_info(I18n.T("Another soul may take [] place if put in a body...", ((atom)source).p_their())));
+        Dm.append(examine_list, span_info(I18n.T(Tx.another_soul_may_take_place_if_put, ((atom)source).p_their())));
     }
 
     // tg: code/datums/components/ghostrole_on_revive.dm:106
@@ -166,7 +167,7 @@ public partial class datum_component_ghostrole_on_revive : datum_component
         }
 
         mob_dead_observer chosen_one = await SSpolling.poll_ghosts_for_target(
-            question: I18n.T("Would you like to play as []?", revive_title),
+            question: I18n.T(Tx.would_you_like_to_play_as, revive_title),
             check_jobban: jobbans,
             poll_time: 15 * SECONDS,
             checked_target: reviving,
@@ -189,7 +190,7 @@ public partial class datum_component_ghostrole_on_revive : datum_component
         else if (Dm.truthy(refuse_revival_if_failed))
         {
             await reviving.death();
-            reviving.visible_message(span_deadsay(I18n.T("[]'s soul is struggling to return!", reviving)));
+            reviving.visible_message(span_deadsay(I18n.T(Tx.s_soul_is_struggling_to_return, reviving)));
         }
     }
 

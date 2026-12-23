@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_ai_cursed_cursed_controller;
 
 namespace Anomaly.Core.Tg;
 
@@ -80,7 +81,7 @@ public partial class datum_ai_controller_cursed : datum_ai_controller
             await curse_victim.drop_all_held_items();
             if (Dm.truthy(await curse_victim.put_in_hands(item_pawn, del_on_fail: FALSE)))
             {
-                to_chat(curse_victim, span_danger(I18n.T("[] leaps into your hands!", item_pawn)));
+                to_chat(curse_victim, span_danger(I18n.T(Tx.leaps_into_your_hands, item_pawn)));
                 what_a_horrible_night_to_have_a_curse();
             }
             return;
@@ -89,7 +90,7 @@ public partial class datum_ai_controller_cursed : datum_ai_controller
         if (!Dm.truthy(await curse_victim.dropItemToGround(blocking, silent: TRUE)))
             return; //cannot equip to this person so whatever just keep whacking them until they die or fugg off
         await curse_victim.equip_to_slot_if_possible(item_pawn, attempted_slot, qdel_on_fail: FALSE, disable_warning: FALSE);
-        to_chat(curse_victim, span_danger(I18n.T("[] equips []self onto you!", item_pawn, item_pawn.p_them())));
+        to_chat(curse_victim, span_danger(I18n.T(Tx.equips_self_onto_you, item_pawn, item_pawn.p_them())));
         what_a_horrible_night_to_have_a_curse();
     }
 

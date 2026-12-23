@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mafia_abilities_voting_changeling_kill;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,8 +54,8 @@ public partial class datum_mafia_ability_changeling_kill : datum_mafia_ability
 
         ling_sent = TRUE;
         if (Dm.truthy(await target_role.kill(game, host_role, FALSE)))
-            target_role.send_message_to_player(span_userdanger(I18n.T("You have been killed by a Changeling!")));
-        game.send_message(span_danger(I18n.T("[] was selected to attack [] tonight!", host_role.body.real_name, target_role.body.real_name)), MAFIA_TEAM_MAFIA);
+            target_role.send_message_to_player(span_userdanger(I18n.T(Tx.you_have_been_killed_by_a_changeling)));
+        game.send_message(span_danger(I18n.T(Tx.was_selected_to_attack_tonight, host_role.body.real_name, target_role.body.real_name)), MAFIA_TEAM_MAFIA);
         return TRUE;
     }
 
@@ -83,7 +84,7 @@ public partial class datum_mafia_ability_changeling_kill : datum_mafia_ability
         if (host_role.mafia_game_controller.phase != MAFIA_PHASE_NIGHT)
             return FALSE;
 
-        string message = span_changeling(I18n.T("<b>\\[CHANGELING CHAT\\] []</b>: []", source, html_decode(speech_args[SPEECH_MESSAGE])));
+        string message = span_changeling(I18n.T(Tx.changeling_chat, source, html_decode(speech_args[SPEECH_MESSAGE])));
         host_role.mafia_game_controller.send_message(message, MAFIA_TEAM_MAFIA);
         speech_args[SPEECH_MESSAGE] = "";
         return TRUE;

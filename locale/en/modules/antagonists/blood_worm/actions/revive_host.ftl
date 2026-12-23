@@ -1,0 +1,11 @@
+you-begin-restarting-s-blood-circulation = You begin restarting \the { $a1 }'s blood circulation...
+shake-violently = \The { $a1 } shake{ $a2 } violently!
+revival-failed = revival failed!
+rise-from-the-dead = \The { $a1 } rise{ $a2 } from the dead!
+you-successfully-revive = You successfully revive \the { $a1 }!
+not-dead = not dead!
+husked = husked!
+no-brain = no brain!
+brain-too-damaged = brain too damaged!
+body-too-damaged = body too damaged!
+unable-to-revive = unable to revive!

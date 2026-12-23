@@ -1,0 +1,9 @@
+you-begin-to-wind-up-an-attack = You begin to wind up an attack...
+your-attack-was-interrupted = <b>Your attack was interrupted!</b>
+ed-with-such-inhuman-strength-that-it = { $a1 } { $a2 }ed { $a3 } with such inhuman strength that it sends { $a4 } flying backwards!
+youre-ed-by-with-such-inhuman-strength = You're { $a1 }ed by { $a2 } with such inhuman strength that it sends you flying backwards!
+you-hear-a-sickening-sound-of-flesh = You hear a sickening sound of flesh hitting flesh!
+you-with-such-inhuman-strength-that-it = You { $a1 } { $a2 } with such inhuman strength that it sends { $a3 } flying backwards!
+you-devour-and-a-confluence-of-skill = You devour { $a1 }, and a confluence of skill and power from the mushroom enhances your punches! You do need a short moment to charge these powerful punches.
+devours = { $a1 } devours { $a2 }.
+you-devour = You devour { $a1 }.

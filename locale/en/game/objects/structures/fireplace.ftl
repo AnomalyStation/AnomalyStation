@@ -1,0 +1,9 @@
+its-already-lit = It's already lit!
+needs-some-fuel-to-burn = { $a1 } needs some fuel to burn!
+you-cant-fit-any-more-of-in = You can't fit any more of { $a1 } in { $a2 }!
+tosses-some-wood-into = { $a1 } tosses some wood into { $a2 }.
+you-add-some-fuel-to = You add some fuel to { $a1 }.
+throws-into = { $a1 } throws { $a2 } into { $a3 }.
+you-add-to = You add { $a1 } to { $a2 }.
+you-throw-into = You throw { $a1 } into { $a2 }.
+a-large-stone-brick-fireplace-warm-and = A large stone brick fireplace, warm and cozy.

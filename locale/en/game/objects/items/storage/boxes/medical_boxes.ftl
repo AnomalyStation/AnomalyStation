@@ -1,0 +1,12 @@
+text = "{ $a1 }" { $a2 }
+this-card-indicates-that-the-patient-is = This card indicates that the patient is deceased or is not expected to survive.
+this-card-indicates-that-the-patient-is-2 = This card indicates that the patient is in a critical condition and requires immediate attention.
+this-card-indicates-that-the-patient-is-3 = This card indicates that the patient is seriously injured, but not in immediate danger.
+this-card-indicates-that-the-patient-is-4 = This card indicates that the patient is only slightly injured.
+there-is-a-guide-to-triage-on = There is a guide to triage on the back of the card, if you <i>look closer</i>.
+the-back-of-has-a-guide-to = <i>The back of { $a1 } has a guide to performing triage:</i>
+is-the-victim-walking-and-can-respond = &bull; "Is the victim walking and can respond to simple orders?" If so, mark as <b>minimal</b>.
+has-the-victim-stopped-breathing-entirel = &bull; "Has the victim stopped breathing entirely (without even gasping for air)?" If so, mark as <b>expectant / deceased</b>.
+is-the-victim-bleeding-failing-to-follow = &bull; "Is the victim bleeding, failing to follow simple commands, lacking a pulse, having difficulties breathing?" If so, mark as <b>immediate</b>.
+otherwise-mark-as-delayed = &bull; Otherwise, mark as <b>delayed</b>.
+card-attached = card attached

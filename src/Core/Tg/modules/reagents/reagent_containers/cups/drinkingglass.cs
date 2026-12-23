@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_reagent_containers_cups_drinkingglass;
 
 namespace Anomaly.Core.Tg;
 
@@ -61,7 +62,7 @@ public partial class obj_item_reagent_containers_cup_glass_drinkingglass : obj_i
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (HAS_TRAIT(this, TRAIT_WAS_RENAMED))
-            Dm.append(ref dot, span_notice(I18n.T("This glass has been given a custom name. It can be removed by washing it.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.this_glass_has_been_given_a_custom)));
         return dot;
     }
 

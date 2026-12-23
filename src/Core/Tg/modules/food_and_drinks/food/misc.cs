@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_food_misc;
 
 namespace Anomaly.Core.Tg;
 
@@ -85,7 +86,7 @@ public partial class obj_item_food_butter : obj_item_food
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(can_stick))
-            dot.Add(span_notice(I18n.T("If you had a rod you could make <b>butter on a stick</b>.")));
+            dot.Add(span_notice(I18n.T(Tx.if_you_had_a_rod_you_could)));
         return dot;
     }
 
@@ -98,11 +99,11 @@ public partial class obj_item_food_butter : obj_item_food
         obj_item_stack_rods rods = tool as obj_item_stack_rods;
         if (!Dm.truthy(await rods.use(1)))//borgs can still fail this if they have no metal
         {
-            to_chat(user, span_warning(I18n.T("You do not have enough iron to put [] on a stick!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_do_not_have_enough_iron_to, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        to_chat(user, span_notice(I18n.T("You stick the rod into the stick of butter.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_stick_the_rod_into_the_stick)));
         await user.temporarilyRemoveItemFromInventory(this);
         obj_item_food_butter_on_a_stick new_item = Dm.@new<obj_item_food_butter_on_a_stick>(drop_location());
         if (Dm.truthy(await new_item.IsReachableBy(user)))
@@ -321,7 +322,7 @@ public partial class obj_item_food_ink_sac : obj_item_food
             await victim.adjust_temp_blindness_up_to(2.5f * SECONDS, 3 * SECONDS);
             await victim.adjust_confusion_up_to(2.5f * SECONDS, 3 * SECONDS);
         }
-        victim.visible_message(span_warning(I18n.T("[] is inked by []!", victim, this)), span_userdanger(I18n.T("You've been inked by []!", this)));
+        victim.visible_message(span_warning(I18n.T(Tx.is_inked_by, victim, this)), span_userdanger(I18n.T(Tx.youve_been_inked_by, this)));
         playsound(victim, SFX_DESECRATION, 50, TRUE);
     }
 }

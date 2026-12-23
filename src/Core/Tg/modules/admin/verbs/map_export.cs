@@ -8,6 +8,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_admin_verbs_map_export;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,19 +27,19 @@ public partial class datum_admin_verb_map_export : datum_admin_verb
         float user_x = user.mob.x;
         float user_y = user.mob.y;
         float user_z = user.mob.z;
-        object z_level = await tgui_input_number(user, I18n.T("Export Which Z-Level?"), I18n.T("Map Exporter"), user_z != 0 ? user_z : 2);
-        object start_x = await tgui_input_number(user, I18n.T("Start X?"), I18n.T("Map Exporter"), user_x != 0 ? user_x : 1, Dm.world.maxx, 1);
-        object start_y = await tgui_input_number(user, I18n.T("Start Y?"), I18n.T("Map Exporter"), user_y != 0 ? user_y : 1, Dm.world.maxy, 1);
-        object end_x = await tgui_input_number(user, I18n.T("End X?"), I18n.T("Map Exporter"), user_x != 0 ? user_x : 1, Dm.world.maxx, 1);
-        object end_y = await tgui_input_number(user, I18n.T("End Y?"), I18n.T("Map Exporter"), user_y != 0 ? user_y : 1, Dm.world.maxy, 1);
+        object z_level = await tgui_input_number(user, I18n.T(Tx.export_which_z_level), I18n.T(Tx.map_exporter), user_z != 0 ? user_z : 2);
+        object start_x = await tgui_input_number(user, I18n.T(Tx.start_x), I18n.T(Tx.map_exporter), user_x != 0 ? user_x : 1, Dm.world.maxx, 1);
+        object start_y = await tgui_input_number(user, I18n.T(Tx.start_y), I18n.T(Tx.map_exporter), user_y != 0 ? user_y : 1, Dm.world.maxy, 1);
+        object end_x = await tgui_input_number(user, I18n.T(Tx.end_x), I18n.T(Tx.map_exporter), user_x != 0 ? user_x : 1, Dm.world.maxx, 1);
+        object end_y = await tgui_input_number(user, I18n.T(Tx.end_y), I18n.T(Tx.map_exporter), user_y != 0 ? user_y : 1, Dm.world.maxy, 1);
         if (z_level == null || start_x == null || start_y == null || end_x == null || end_y == null)
             return;
         string date = Dm.str(time2text(Dm.world.timeofday, "YYYY-MM-DD_hh-mm-ss", TIMEZONE_UTC));
-        object typed_name = await tgui_input_text(user, I18n.T("Filename?"), I18n.T("Map Exporter"), Dm.text("exported_map_[]", date));
+        object typed_name = await tgui_input_text(user, I18n.T(Tx.filename), I18n.T(Tx.map_exporter), Dm.text("exported_map_[]", date));
         if (typed_name == null)
             return;
         string file_name = sanitize_filename(Dm.str(typed_name));
-        object confirm = await tgui_alert(user, I18n.T("Are you sure you want to do this? This will cause extreme lag!"), I18n.T("Map Exporter"), Dm.list("Yes", "No"));
+        object confirm = await tgui_alert(user, I18n.T(Tx.are_you_sure_you_want_to_do), I18n.T(Tx.map_exporter), Dm.list("Yes", "No"));
 
         if (!Dm.eq(confirm, "Yes") || !AdminVerbGuard.still_allowed(user, R_DEBUG))
             return;
@@ -49,7 +50,7 @@ public partial class datum_admin_verb_map_export : datum_admin_verb
         MapDocument map = write_map(x1, y1, z, x2, y2, z);
         if (map == null)
         {
-            to_chat(user, span_warning(I18n.T("That area is outside the map.")), confidential: TRUE);
+            to_chat(user, span_warning(I18n.T(Tx.that_area_is_outside_the_map)), confidential: TRUE);
             return;
         }
         log_admin(Dm.text("Build Mode: [] is exporting the map area from ([], [], []) through ([], [], [])", key_name(user), x1, y1, z, x2, y2, z));
@@ -578,20 +579,20 @@ public partial class datum_buildmode_mode_map_export : datum_buildmode_mode
     // tg: code/modules/buildmode/submodes/map_export.dm:10
     public override async DmTask change_settings(client builder = null)
     {
-        object what_to_change = await tgui_input_list(builder, I18n.T("What export setting would you like to toggle?"), I18n.T("Map Exporter"), Dm.list(export_options.Select(o => (object)o.Name).ToArray()));
+        object what_to_change = await tgui_input_list(builder, I18n.T(Tx.what_export_setting_would_you_like_to), I18n.T(Tx.map_exporter), Dm.list(export_options.Select(o => (object)o.Name).ToArray()));
         if (!Dm.truthy(what_to_change) || bm_stale())
             return;
         int flag = export_options.First(o => o.Name == Dm.str(what_to_change)).Flag;
         save_flag = (int)save_flag ^ flag;
-        to_chat(builder, span_notice(I18n.T("[] is now [].", what_to_change, ((int)save_flag & flag) != 0 ? "ENABLED" : "DISABLED")));
+        to_chat(builder, span_notice(I18n.T(Tx.is_now, what_to_change, ((int)save_flag & flag) != 0 ? "ENABLED" : "DISABLED")));
     }
 
     // tg: code/modules/buildmode/submodes/map_export.dm:26
     public override void show_help(client builder = null)
     {
         to_chat(builder, span_purple(boxed_message(
-            I18n.T("[] -> Left Mouse Button on obj/turf/mob\n[] -> Right Mouse Button on buildmode button",
-                span_bold(I18n.T("Select corner")), span_bold(I18n.T("Set export options"))))));
+            I18n.T(Tx.left_mouse_button_on_obj_turf_mob,
+                span_bold(I18n.T(Tx.select_corner)), span_bold(I18n.T(Tx.set_export_options))))));
     }
 
     // tg: code/modules/buildmode/submodes/map_export.dm:32
@@ -602,7 +603,7 @@ public partial class datum_buildmode_mode_map_export : datum_buildmode_mode
         //Ensure the selection is actually done
         if (!Dm.truthy(LAZYACCESS(listed_params, LEFT_CLICK)))
         {
-            to_chat(builder, span_warning(I18n.T("Invalid selection.")));
+            to_chat(builder, span_warning(I18n.T(Tx.invalid_selection)));
             return;
         }
 
@@ -610,13 +611,13 @@ public partial class datum_buildmode_mode_map_export : datum_buildmode_mode
         if (!Dm.truthy(check_rights(R_DEBUG)))
         {
             message_admins(Dm.text("[] tried to run the map save generator but was rejected due to insufficient perms.", builder?.ckey));
-            to_chat(builder, span_warning(I18n.T("You must have +ADMIN rights to use this.")));
+            to_chat(builder, span_warning(I18n.T(Tx.you_must_have_admin_rights_to_use)));
             return;
         }
         //Emergency check
         if (get_dist(cornerA, cornerB) > 60 || cornerA.z != cornerB.z)
         {
-            object confirm = await tgui_alert(builder, I18n.T("Are you sure about this? Exporting large maps may take quite a while."), I18n.T("Map Exporter"), Dm.list("Yes", "No"));
+            object confirm = await tgui_alert(builder, I18n.T(Tx.are_you_sure_about_this_exporting_large), I18n.T(Tx.map_exporter), Dm.list("Yes", "No"));
             if (!Dm.eq(confirm, "Yes") || bm_stale())
                 return;
         }
@@ -633,16 +634,16 @@ public partial class datum_buildmode_mode_map_export : datum_buildmode_mode
         if (!Dm.truthy(check_rights(R_DEBUG)))
         {
             message_admins(Dm.text("[] tried to run the map save generator but was rejected due to insufficient perms.", builder?.ckey));
-            to_chat(builder, span_warning(I18n.T("You must have +ADMIN rights to use this.")));
+            to_chat(builder, span_warning(I18n.T(Tx.you_must_have_admin_rights_to_use)));
             return;
         }
         if (Dm.truthy(GLOB.map_writing_running))
         {
-            to_chat(builder, span_warning(I18n.T("Someone is already running the generator! Try again in a little bit.")));
+            to_chat(builder, span_warning(I18n.T(Tx.someone_is_already_running_the_generator)));
             return;
         }
 
-        to_chat(builder, span_warning(I18n.T("Saving, please wait...")));
+        to_chat(builder, span_warning(I18n.T(Tx.saving_please_wait)));
         GLOB.map_writing_running = TRUE;
         try
         {
@@ -654,17 +655,17 @@ public partial class datum_buildmode_mode_map_export : datum_buildmode_mode
                 MathF.Max(cornerA.x, cornerB.x), MathF.Max(cornerA.y, cornerB.y), MathF.Max(cornerA.z, cornerB.z), save_flag, shuttle_flag);
             if (dat == null)
             {
-                to_chat(builder, span_warning(I18n.T("That area is outside the map.")));
+                to_chat(builder, span_warning(I18n.T(Tx.that_area_is_outside_the_map)));
                 return;
             }
 
             //Step 2: Write the data to a file and give map to client
             string date = Dm.str(time2text(Dm.world.timeofday, "YYYY-MM-DD_hh-mm-ss", TIMEZONE_UTC));
-            object typed_name = await tgui_input_text(builder, I18n.T("Filename?"), I18n.T("Map Exporter"), Dm.text("exported_map_[]", date));
+            object typed_name = await tgui_input_text(builder, I18n.T(Tx.filename), I18n.T(Tx.map_exporter), Dm.text("exported_map_[]", date));
             if (typed_name == null)
                 return;
             send_exported_map(builder, sanitize_filename(Dm.str(typed_name)), dat);
-            to_chat(builder, span_green(I18n.T("The map was successfully saved!")));
+            to_chat(builder, span_green(I18n.T(Tx.the_map_was_successfully_saved)));
         }
         finally
         {

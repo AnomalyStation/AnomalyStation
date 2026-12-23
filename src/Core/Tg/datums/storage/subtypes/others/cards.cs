@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_storage_subtypes_others_cards;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,8 +39,8 @@ public partial class datum_storage_tcg : datum_storage
         if (!was_already_seeing)
         {
             to_show.visible_message(
-                span_notice(I18n.T("[] starts to look through the contents of []!", to_show, parent)),
-                span_notice(I18n.T("You begin looking into the contents of [].", parent)));
+                span_notice(I18n.T(Tx.starts_to_look_through_the_contents_of, to_show, parent)),
+                span_notice(I18n.T(Tx.you_begin_looking_into_the_contents_of, parent)));
         }
         return dot;
     }
@@ -56,7 +57,7 @@ public partial class datum_storage_tcg : datum_storage
             return dot;
         if (was_actually_seeing)
         {
-            real_location.visible_message(span_notice(I18n.T("[] is shuffled after looking through it.", parent)));
+            real_location.visible_message(span_notice(I18n.T(Tx.is_shuffled_after_looking_through_it, parent)));
             real_location.contents = shuffle(real_location.contents) as DmList;
         }
         return dot;

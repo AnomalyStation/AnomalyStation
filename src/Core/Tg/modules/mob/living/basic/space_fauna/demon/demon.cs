@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_demon_demon;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,6 +37,6 @@ public partial class mob_living_basic_demon : mob_living_basic
         mind.set_assigned_role(SSjob.get_job_type(typeof(datum_job_slaughter_demon)) as datum_job);
         await mind.add_antag_datum(antag_type);
         Dm.output_to(this, Dm.resource("sound/effects/magic/demon_dies.ogg"));
-        to_chat(this, span_bold(I18n.T("You are currently not currently in the same plane of existence as the station. Use your Blood Crawl ability near a pool of blood to manifest and wreak havoc.")));
+        to_chat(this, span_bold(I18n.T(Tx.you_are_currently_not_currently_in_the)));
     }
 }

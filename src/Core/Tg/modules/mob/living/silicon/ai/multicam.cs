@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_silicon_ai_multicam;
 
 namespace Anomaly.Core.Tg;
 
@@ -309,7 +310,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         if (!Dm.truthy(config.Get(typeof(datum_config_entry_flag_allow_ai_multicam)))) /* CONFIG_GET(flag/allow_ai_multicam) */
         {
             if (!Dm.truthy(silent))
-                to_chat(this, span_warning(I18n.T("This action is currently disabled. Contact an administrator to enable this feature.")));
+                to_chat(this, span_warning(I18n.T(Tx.this_action_is_currently_disabled_contac)));
             return null;
         }
         if (eyeobj == null)
@@ -317,7 +318,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         if (multicam_screens.len >= max_multicams)
         {
             if (!Dm.truthy(silent))
-                to_chat(this, span_warning(I18n.T("Cannot place more than [] multicamera windows.", max_multicams)));
+                to_chat(this, span_warning(I18n.T(Tx.cannot_place_more_than_multicamera_windo, max_multicams)));
             return null;
         }
         atom_movable_screen_movable_pic_in_pic_ai C = Dm.@new<atom_movable_screen_movable_pic_in_pic_ai>();
@@ -326,7 +327,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         C.set_ai(this);
         C.aiEye.name = Dm.text("[] (Secondary AI Eye)", name);
         if (!Dm.truthy(silent))
-            to_chat(this, span_notice(I18n.T("Added new multicamera window.")));
+            to_chat(this, span_notice(I18n.T(Tx.added_new_multicamera_window)));
         return C;
     }
 
@@ -335,7 +336,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
     {
         if (!Dm.truthy(config.Get(typeof(datum_config_entry_flag_allow_ai_multicam)))) /* CONFIG_GET(flag/allow_ai_multicam) */
         {
-            to_chat(this, span_warning(I18n.T("This action is currently disabled. Contact an administrator to enable this feature.")));
+            to_chat(this, span_warning(I18n.T(Tx.this_action_is_currently_disabled_contac)));
             return;
         }
         if (Dm.truthy(multicam_on))
@@ -351,12 +352,12 @@ public partial class mob_living_silicon_ai : mob_living_silicon
             return;
         if (GLOB.ai_camera_room_landmark == null)
         {
-            to_chat(this, span_warning(I18n.T("This function is not available at this time.")));
+            to_chat(this, span_warning(I18n.T(Tx.this_function_is_not_available_at_this)));
             return;
         }
         multicam_on = TRUE;
         refresh_multicam();
-        to_chat(this, span_notice(I18n.T("Multiple-camera viewing mode activated.")));
+        to_chat(this, span_notice(I18n.T(Tx.multiple_camera_viewing_mode_activated)));
     }
 
     // tg: code/modules/mob/living/silicon/ai/multicam.dm:252
@@ -385,7 +386,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
                 P.unshow_to(client);
         }
         Waiting.NoSleep(reset_perspective());
-        to_chat(this, span_notice(I18n.T("Multiple-camera viewing mode deactivated.")));
+        to_chat(this, span_notice(I18n.T(Tx.multiple_camera_viewing_mode_deactivated)));
     }
 
     // tg: code/modules/mob/living/silicon/ai/multicam.dm:272

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_atmos_alert;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public partial class obj_machinery_computer_atmos_alert : obj_machinery_computer
         object dot = await base.examine(user, __extra);
         // GAP(types): the board instance is circuit_value (_machinery.cs, M5 slice 7)
         obj_item_circuitboard_computer_atmos_alert my_circuit = circuit_value as obj_item_circuitboard_computer_atmos_alert;
-        Dm.append(ref dot, span_info(I18n.T("The console is set to [].", Dm.truthy(my_circuit.station_only) ? I18n.T("track all station and mining alarms") : I18n.T("track alarms on the same z-level"))));
+        Dm.append(ref dot, span_info(I18n.T(Tx.the_console_is_set_to, Dm.truthy(my_circuit.station_only) ? I18n.T(Tx.track_all_station_and_mining_alarms) : I18n.T(Tx.track_alarms_on_the_same_z_level))));
         return dot;
     }
 
@@ -70,13 +71,13 @@ public partial class obj_machinery_computer_atmos_alert : obj_machinery_computer
             object zone = @params?["zone"];
             if (Dm.@in(zone, priority_alarms))
             {
-                to_chat(usr, span_notice(I18n.T("Priority alarm for [] cleared.", zone)));
+                to_chat(usr, span_notice(I18n.T(Tx.priority_alarm_for_cleared, zone)));
                 Dm.remove(ref priority_alarms, zone);
                 dot = TRUE;
             }
             if (Dm.@in(zone, minor_alarms))
             {
-                to_chat(usr, span_notice(I18n.T("Minor alarm for [] cleared.", zone)));
+                to_chat(usr, span_notice(I18n.T(Tx.minor_alarm_for_cleared, zone)));
                 Dm.remove(ref minor_alarms, zone);
                 dot = TRUE;
             }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_uses_girder_wall_recipes;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,7 +43,7 @@ public partial class datum_element_uses_girder_wall_recipes : datum_element
             return NONE;
         if (!Dm.truthy(stack.usable_for_construction))
         {
-            structure.balloon_alert(user, I18n.T("unusable material!"));
+            structure.balloon_alert(user, I18n.T(Tx.unusable_material));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -56,7 +57,7 @@ public partial class datum_element_uses_girder_wall_recipes : datum_element
 
         if (Dm.truthy(stack.has_unique_girder))
         {
-            structure.balloon_alert(user, I18n.T("needs a different girder!"));
+            structure.balloon_alert(user, I18n.T(Tx.needs_a_different_girder));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -125,9 +126,9 @@ public partial class datum_element_uses_girder_wall_recipes : datum_element
             return;
 
         user.visible_message(
-            message: span_notice(I18n.T("\\The [] start[] building a wall on \\the [].", user, user.p_s(), structure)),
-            self_message: span_notice(I18n.T("You start building a wall on \\the [].", structure)),
-            blind_message: span_hear(I18n.T("You hear a series of clangs."))
+            message: span_notice(I18n.T(Tx.start_building_a_wall_on, user, user.p_s(), structure)),
+            self_message: span_notice(I18n.T(Tx.you_start_building_a_wall_on, structure)),
+            blind_message: span_hear(I18n.T(Tx.you_hear_a_series_of_clangs))
         );
 
         // tg: code/datums/elements/uses_girder_wall_recipes.dm:84
@@ -162,8 +163,8 @@ public partial class datum_element_uses_girder_wall_recipes : datum_element
         }
 
         user.visible_message(
-            message: span_notice(I18n.T("\\The [] finish[] building \\a [] on \\the [].", user, user.p_es(), wall, structure)),
-            self_message: span_notice(I18n.T("You finish building \\a [] on \\the [].", wall, structure))
+            message: span_notice(I18n.T(Tx.finish_building_on, user, user.p_es(), wall, structure)),
+            self_message: span_notice(I18n.T(Tx.you_finish_building_on, wall, structure))
         );
 
         // tg: code/datums/elements/uses_girder_wall_recipes.dm:112
@@ -180,20 +181,20 @@ public partial class datum_element_uses_girder_wall_recipes : datum_element
     {
         if (iswallturf(structure.loc) || Dm.truthy(Dm.locate<obj_structure_falsewall>(((atom)structure.loc).contents)))
         {
-            structure.balloon_alert(user, I18n.T("wall already present!"));
+            structure.balloon_alert(user, I18n.T(Tx.wall_already_present));
             return FALSE;
         }
         if (!ispath(recipe.wall_type, typeof(obj_structure_tram)))
         {
             if (!isfloorturf(structure.loc))
             {
-                structure.balloon_alert(user, I18n.T("need floor!"));
+                structure.balloon_alert(user, I18n.T(Tx.need_floor));
                 return FALSE;
             }
         }
         else if (!Dm.truthy(locate_transport<obj_structure_transport_linear_tram>(structure.loc)))
         {
-            structure.balloon_alert(user, I18n.T("need tram floor!"));
+            structure.balloon_alert(user, I18n.T(Tx.need_tram_floor));
             return FALSE;
         }
         if (!Dm.truthy(check_girder_state(structure, recipe)))

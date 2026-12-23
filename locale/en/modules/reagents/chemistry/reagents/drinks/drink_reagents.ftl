@@ -1,0 +1,13 @@
+bursts-out-into-a-fit-of-uncontrollable = { $a1 } bursts out into a fit of uncontrollable laughter!
+you-burst-out-in-a-fit-of = You burst out in a fit of uncontrollable laughter!
+a-calm-relaxed-feeling-suffuses-you-your = A calm, relaxed feeling suffuses you. Your wounds feel a little healthier.
+you-remember-to-square-your-shoulders = You remember to square your shoulders.
+you-remember-to-keep-your-head-down = You remember to keep your head down.
+you-cant-decide-between-squaring-your-sh = You can't decide between squaring your shoulders and keeping your head down.
+you-remember-to-relax = You remember to relax.
+you-think-about-how-someday-youll-get = You think about how someday you'll get two strokes off your golf game.
+you-feel-kinda-tired-as-your-sugar = You feel kinda tired as your sugar rush wears off...
+you-feel-your-trigger-finger-getting-itc = You feel your trigger finger getting itchy...
+as-you-imbibe-the-pwr-game-your = As you imbibe the Pwr Game, your gamer third eye opens... You feel as though a great secret of the universe has been made known to you...
+antioxidants-are-weakening-your-radical = Antioxidants are weakening your radical spirit!
+the-overwhelming-sweetness-of-the-fruit = The overwhelming sweetness of the fruit punch disorients and confounds you!

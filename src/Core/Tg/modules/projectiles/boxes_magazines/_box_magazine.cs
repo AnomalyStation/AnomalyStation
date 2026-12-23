@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_boxes_magazines__box_magazine;
 
 namespace Anomaly.Core.Tg;
 
@@ -85,7 +86,7 @@ public partial class obj_item_ammo_box : obj_item
         DmList readout = Dm.list();
         if (caliber != null && Dm.truthy(max_ammo)) // Text references a 'magazine' as only magazines generally have the caliber variable initialized
         {
-            Dm.append(ref readout, I18n.T("Up to [] can be found within this magazine. \nAccidentally discharging any of these projectiles may void your insurance contract.", span_warning(Dm.text("[] [] []s", max_ammo, caliber, casing_phrasing))));
+            Dm.append(ref readout, I18n.T(Tx.up_to_can_be_found_within_this, span_warning(Dm.text("[] [] []s", max_ammo, caliber, casing_phrasing))));
         }
         obj_item_ammo_casing mag_ammo = get_and_shuffle_round();
         if (mag_ammo != null)
@@ -243,12 +244,12 @@ public partial class obj_item_ammo_box : obj_item
         {
             if (!Dm.truthy(ammo_band_icon))
             {
-                balloon_alert(user, I18n.T("no indicator support!"));
+                balloon_alert(user, I18n.T(Tx.no_indicator_support));
                 return null;
             }
-            object new_color = await tgui_color_picker(user, I18n.T("Set a new ammo band color, cancel to remove indicator"), I18n.T("Ammo Box Indicator Color"), ammo_band_color);
+            object new_color = await tgui_color_picker(user, I18n.T(Tx.set_a_new_ammo_band_color_cancel), I18n.T(Tx.ammo_box_indicator_color), ammo_band_color);
             ammo_band_color = new_color as string;
-            balloon_alert(user, I18n.T("indicator updated"));
+            balloon_alert(user, I18n.T(Tx.indicator_updated));
             update_appearance();
             return null;
         }
@@ -312,7 +313,7 @@ public partial class obj_item_ammo_box : obj_item
         {
             if (!Dm.truthy(silent))
             {
-                to_chat(user, span_notice(I18n.T("You load [] into \\the []!", num_loaded > 1 ? Dm.text("[] []s", num_loaded, casing_phrasing) : Dm.text("a []", casing_phrasing), this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_load_into, num_loaded > 1 ? Dm.text("[] []s", num_loaded, casing_phrasing) : Dm.text("a []", casing_phrasing), this)));
                 playsound(this, Dm.resource("sound/items/weapons/gun/general/mag_bullet_insert.ogg"), 60, TRUE);
             }
             update_appearance();
@@ -332,7 +333,7 @@ public partial class obj_item_ammo_box : obj_item
             A.bounce_away(FALSE, NONE);
 
         playsound(this, Dm.resource("sound/items/weapons/gun/general/mag_bullet_insert.ogg"), 60, TRUE);
-        to_chat(user, span_notice(I18n.T("You remove a [] from []!", casing_phrasing, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_remove_a_from, casing_phrasing, this)));
         update_appearance();
         return null;
     }

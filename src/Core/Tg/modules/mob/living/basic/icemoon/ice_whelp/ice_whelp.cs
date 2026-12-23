@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_icemoon_ice_whelp_ice_whelp;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,8 +60,8 @@ public partial class mob_living_basic_mining_ice_whelp : mob_living_basic_mining
             return;
         obj_structure_statue_custom dragon_statue = Dm.@new<obj_structure_statue_custom>(get_turf(target));
         dragon_statue.set_visuals(this);
-        dragon_statue.name = I18n.T("statue of []", this);
-        dragon_statue.desc = I18n.T("Let this serve as a warning.");
+        dragon_statue.name = I18n.T(Tx.statue_of, this);
+        dragon_statue.desc = I18n.T(Tx.let_this_serve_as_a_warning);
         await dragon_statue.set_anchored(TRUE);
         qdel(target);
     }

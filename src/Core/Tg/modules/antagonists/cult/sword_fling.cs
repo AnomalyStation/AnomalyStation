@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_cult_sword_fling;
 
 namespace Anomaly.Core.Tg;
 
@@ -90,7 +91,7 @@ public partial class datum_action_cooldown_spell_pointed_sword_fling : datum_act
             if (Dm.truthy(prob(resist_chance)))
             {
                 await flinged_sword.forceMove(get_turf(loccer));
-                flinged_sword.visible_message(span_alert(I18n.T("\\the [] yanks itself out of []'s grip!", flinged_sword, loccer)));
+                flinged_sword.visible_message(span_alert(I18n.T(Tx.yanks_itself_out_of_s_grip, flinged_sword, loccer)));
                 // flung by later code
             }
             else
@@ -103,7 +104,7 @@ public partial class datum_action_cooldown_spell_pointed_sword_fling : datum_act
         if (isitem(sword_loc))
         {
             await flinged_sword.forceMove(get_turf(sword_loc));
-            flinged_sword.visible_message(span_alert(I18n.T("\\the [] yanks itself out of []!", flinged_sword, sword_loc)));
+            flinged_sword.visible_message(span_alert(I18n.T(Tx.yanks_itself_out_of, flinged_sword, sword_loc)));
             // flung by later code
         }
 
@@ -112,7 +113,7 @@ public partial class datum_action_cooldown_spell_pointed_sword_fling : datum_act
             var sword_closet = (obj_structure_closet)sword_loc;
             if (!Dm.truthy(await sword_closet.open(owner as mob_living, Dm.truthy(prob(5)) ? TRUE : FALSE, TRUE)))
                 await sword_closet.container_resist_act(owner as mob_living, FALSE);
-            flinged_sword.visible_message(span_alert(I18n.T("\\the [] yanks itself out of []!", flinged_sword, sword_closet)));
+            flinged_sword.visible_message(span_alert(I18n.T(Tx.yanks_itself_out_of, flinged_sword, sword_closet)));
         }
 
         // no general struct/machinery check. imagine if someone put the sword in a vendor
@@ -121,7 +122,7 @@ public partial class datum_action_cooldown_spell_pointed_sword_fling : datum_act
         {
             Dm.@new<obj_effect_temp_visual_sword_sparks>(sword_loc);
             await flinged_sword.throw_at(cast_on, cast_range, flinged_sword.throw_speed, owner);
-            flinged_sword.visible_message(span_warning(I18n.T("\\the [] lunges at \\the []!", flinged_sword, cast_on)));
+            flinged_sword.visible_message(span_warning(I18n.T(Tx.lunges_at, flinged_sword, cast_on)));
             playsound(flinged_sword, "sound/items/haunted/ghostitemattack.ogg", 100, TRUE);
             flinged_sword.add_filter("cool_glow", 2, Dm.list(Dm.kv("type", "outline"), Dm.kv("color", COLOR_HERETIC_GREEN), Dm.kv("size", 0.7f)));
             _addtimer(Dm.@new<datum_callback>(flinged_sword, nameof(remove_filter), "cool_glow"), 0.7f * SECONDS, file: "code/modules/antagonists/cult/sword_fling.dm", line: 98);

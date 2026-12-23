@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_mob_helpers;
 
 namespace Anomaly.Core.Tg;
 
@@ -93,11 +94,11 @@ public static partial class GlobalProcs
     {
         if (isdead(M))
         {
-            to_chat(usr, I18n.T("You can't give ghosts control of a ghost. They're already ghosts."));
+            to_chat(usr, I18n.T(Tx.you_cant_give_ghosts_control_of_a));
             return FALSE;
         }
 
-        to_chat(M, I18n.T("Control of your mob has been offered to dead players."));
+        to_chat(M, I18n.T(Tx.control_of_your_mob_has_been_offered));
         if (usr != null)
         {
             log_admin(Dm.text("[] has offered control of ([]) to ghosts.", key_name(usr), key_name(M)));
@@ -105,14 +106,14 @@ public static partial class GlobalProcs
         }
         string whomst = span_danger(Dm.str(M.real_name));
         if (M.mind != null && !is_unassigned_job(M.mind?.assigned_role))
-            whomst += I18n.T("Job: [].", span_notice(M.mind.assigned_role.title));
+            whomst += I18n.T(Tx.job, span_notice(M.mind.assigned_role.title));
         if (length(M.mind?.get_special_roles()) > 0)
-            whomst += I18n.T("Status: [].", span_boldnotice(Dm.str(english_list(M.mind?.get_special_roles() as DmList))));
-        mob chosen_one = await SSpolling.poll_ghosts_for_target(I18n.T("Do you want to play as []?", whomst), check_jobban: ROLE_PAI, poll_time: 10 * SECONDS, checked_target: M, alert_pic: M, role_name_text: "ghost control") as mob;
+            whomst += I18n.T(Tx.status, span_boldnotice(Dm.str(english_list(M.mind?.get_special_roles() as DmList))));
+        mob chosen_one = await SSpolling.poll_ghosts_for_target(I18n.T(Tx.do_you_want_to_play_as, whomst), check_jobban: ROLE_PAI, poll_time: 10 * SECONDS, checked_target: M, alert_pic: M, role_name_text: "ghost control") as mob;
 
         if (chosen_one != null)
         {
-            to_chat(M, I18n.T("Your mob has been taken over by a ghost!"));
+            to_chat(M, I18n.T(Tx.your_mob_has_been_taken_over_by));
             message_admins(Dm.text("[] has taken control of ([])", key_name_admin(chosen_one), ADMIN_LOOKUPFLW(M)));
             M.ghostize(FALSE);
             M.PossessByPlayer(chosen_one.key);
@@ -121,7 +122,7 @@ public static partial class GlobalProcs
         }
         else
         {
-            to_chat(M, I18n.T("There were no ghosts willing to take control."));
+            to_chat(M, I18n.T(Tx.there_were_no_ghosts_willing_to_take));
             message_admins(Dm.text("No ghosts were willing to take control of [])", ADMIN_LOOKUPFLW(M)));
             return FALSE;
         }
@@ -329,7 +330,7 @@ public static partial class GlobalProcs
         object zone = check_zone(user.zone_selected);
         if (Dm.truthy(carbon.get_bodypart(Dm.str(zone))))
             return false;
-        carbon.balloon_alert(user, I18n.T("no []!", parse_zone(zone)));
+        carbon.balloon_alert(user, I18n.T(Tx.no, parse_zone(zone)));
         return true;
     }
 }
@@ -656,8 +657,8 @@ public static partial class GlobalProcs
                 continue;
             }
 
-            string interact_link = Dm.truthy(click_interact) ? Dm.text(" <a href='byond://?src=[];play=[]'>([])</a>", REF(ghost), REF(source), I18n.T("Play")) : "";
-            string view_link = Dm.text(" <a href='byond://?src=[];view=[]'>([])</a>", REF(ghost), REF(source), I18n.T("View"));
+            string interact_link = Dm.truthy(click_interact) ? Dm.text(" <a href='byond://?src=[];play=[]'>([])</a>", REF(ghost), REF(source), I18n.T(Tx.play)) : "";
+            string view_link = Dm.text(" <a href='byond://?src=[];view=[]'>([])</a>", REF(ghost), REF(source), I18n.T(Tx.view));
 
             to_chat(ghost, span_ghostalert(Dm.text("[][][][]", message, custom_link, interact_link, view_link)));
 
@@ -667,7 +668,7 @@ public static partial class GlobalProcs
             ) as atom_movable_screen_alert_notify_action;
             toast.add_overlay(alert_overlay);
             toast.click_interact = Dm.num(click_interact);
-            toast.desc = Dm.truthy(click_interact) ? I18n.T("Click to play.") : I18n.T("Click to view.");
+            toast.desc = Dm.truthy(click_interact) ? I18n.T(Tx.click_to_play) : I18n.T(Tx.click_to_view);
             toast.name = header;
             toast.target_ref = WEAKREF(source) as datum_weakref;
         }

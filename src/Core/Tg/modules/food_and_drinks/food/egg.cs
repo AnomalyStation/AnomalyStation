@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_food_egg;
 
 namespace Anomaly.Core.Tg;
 
@@ -110,7 +111,7 @@ public partial class obj_item_food_egg : obj_item_food
         obj_machinery_griddle hit_griddle = (obj_machinery_griddle)interacting_with;
         if (Dm.length(hit_griddle.griddled_objects) >= hit_griddle.max_items)
         {
-            interacting_with.balloon_alert(user, I18n.T("no room!"));
+            interacting_with.balloon_alert(user, I18n.T(Tx.no_room));
             return ITEM_INTERACT_BLOCKING;
         }
         atom broken_egg = Dm.@new<obj_item_food_rawegg>(interacting_with.loc);
@@ -122,7 +123,7 @@ public partial class obj_item_food_egg : obj_item_food
         await ((datum_reagents)reagents).trans_to(broken_egg, ((datum_reagents)reagents).total_volume, copy_only: TRUE);
 
         hit_griddle.AddToGrill(broken_egg as obj_item, user);
-        interacting_with.balloon_alert(user, I18n.T("cracks [] open", this));
+        interacting_with.balloon_alert(user, I18n.T(Tx.cracks_open, this));
 
         qdel(this);
         return ITEM_INTERACT_BLOCKING;
@@ -237,13 +238,13 @@ public partial class obj_item_food_omelette : obj_item_food
         obj_item_kitchen_fork fork = (obj_item_kitchen_fork)tool;
         if (fork.forkload != null)
         {
-            to_chat(user, span_warning(I18n.T("You already have omelette on your fork!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_already_have_omelette_on_your_fork)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         fork.icon_state = "forkloaded";
-        user.visible_message(span_notice(I18n.T("[] takes a piece of omelette with [] fork!", user, user.p_their())),
-            span_notice(I18n.T("You take a piece of omelette with your fork.")));
+        user.visible_message(span_notice(I18n.T(Tx.takes_a_piece_of_omelette_with_fork, user, user.p_their())),
+            span_notice(I18n.T(Tx.you_take_a_piece_of_omelette_with)));
 
         datum_reagents reagents = (datum_reagents)this.reagents;
         datum_reagent reagent = pick(reagents.reagent_list) as datum_reagent;
@@ -278,7 +279,7 @@ public partial class obj_item_food_spore_sack : obj_item_food
         obj_machinery_griddle hit_griddle = (obj_machinery_griddle)interacting_with;
         if (Dm.length(hit_griddle.griddled_objects) >= hit_griddle.max_items)
         {
-            interacting_with.balloon_alert(user, I18n.T("no room!"));
+            interacting_with.balloon_alert(user, I18n.T(Tx.no_room));
             return ITEM_INTERACT_BLOCKING;
         }
         atom broken_egg = Dm.@new<obj_item_food_rawegg_spore>(interacting_with.loc);
@@ -290,7 +291,7 @@ public partial class obj_item_food_spore_sack : obj_item_food
         await ((datum_reagents)reagents).trans_to(broken_egg, ((datum_reagents)reagents).total_volume, copy_only: TRUE);
 
         hit_griddle.AddToGrill(broken_egg as obj_item, user);
-        interacting_with.balloon_alert(user, I18n.T("cracks [] open", this));
+        interacting_with.balloon_alert(user, I18n.T(Tx.cracks_open, this));
 
         qdel(this);
         return ITEM_INTERACT_BLOCKING;

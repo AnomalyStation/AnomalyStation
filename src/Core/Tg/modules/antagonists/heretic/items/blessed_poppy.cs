@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_items_blessed_poppy;
 
 namespace Anomaly.Core.Tg;
 
@@ -91,7 +92,7 @@ public partial class obj_item_food_grown_flower_poppy_blessed : obj_item_food_gr
             save_count += 1;
             if (prob(25 * save_count))
             {
-                to_chat(wearer, span_mansus(I18n.T("[] withers away.", this)));
+                to_chat(wearer, span_mansus(I18n.T(Tx.withers_away, this)));
                 await burn__proc();
             }
         }
@@ -99,7 +100,7 @@ public partial class obj_item_food_grown_flower_poppy_blessed : obj_item_food_gr
         {
             Dm.@new<obj_effect_temp_visual_heal>(get_turf(this), pick(COLOR_PINK, COLOR_YELLOW));
             if (prob(20))
-                wearer.visible_message(span_mansus(I18n.T("The petals of []'s [] glow faintly.", wearer, name)));
+                wearer.visible_message(span_mansus(I18n.T(Tx.the_petals_of_s_glow_faintly, wearer, name)));
         }
     }
 
@@ -109,7 +110,7 @@ public partial class obj_item_food_grown_flower_poppy_blessed : obj_item_food_gr
         var limb = (obj_item_bodypart)loc;
         if (Dm.length(limb.wounds) == 0)
         {
-            to_chat(limb.owner, span_mansus(I18n.T("[] withers away.", this)));
+            to_chat(limb.owner, span_mansus(I18n.T(Tx.withers_away, this)));
             await burn__proc();
             return;
         }
@@ -143,7 +144,7 @@ public partial class obj_item_food_grown_flower_poppy_blessed : obj_item_food_gr
         {
             Dm.@new<obj_effect_temp_visual_heal>(get_turf(this), pick(COLOR_PINK, COLOR_YELLOW));
             if (prob(20))
-                limb.owner.visible_message(span_mansus(I18n.T("The petals of [] on []'s [] glow faintly.", this, limb.owner, limb.plaintext_zone)));
+                limb.owner.visible_message(span_mansus(I18n.T(Tx.the_petals_of_on_s_glow_faintly, this, limb.owner, limb.plaintext_zone)));
         }
     }
 
@@ -156,30 +157,30 @@ public partial class obj_item_food_grown_flower_poppy_blessed : obj_item_food_gr
         var target_limb = carbon_target.get_bodypart(user.zone_selected) as obj_item_bodypart;
         if (target_limb == null)
         {
-            carbon_target.balloon_alert(user, I18n.T("no limb there!"));
+            carbon_target.balloon_alert(user, I18n.T(Tx.no_limb_there));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (Dm.length(target_limb.wounds) == 0)
         {
-            carbon_target.balloon_alert(user, I18n.T("no wounds to heal!"));
+            carbon_target.balloon_alert(user, I18n.T(Tx.no_wounds_to_heal));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (Dm.truthy(LAZYACCESS(target_limb.applied_items, LIMB_CATEGORY_POPPY)))
         {
-            carbon_target.balloon_alert(user, I18n.T("already healing!"));
+            carbon_target.balloon_alert(user, I18n.T(Tx.already_healing));
             return ITEM_INTERACT_BLOCKING;
         }
 
         bool self = carbon_target == user;
         user.visible_message(
             span_notice(self
-                ? I18n.T("[] lays [] over [] own [].", user, this, user.p_their(), target_limb.plaintext_zone)
-                : I18n.T("[] lays [] over []'s [].", user, this, carbon_target, target_limb.plaintext_zone)),
+                ? I18n.T(Tx.lays_over_own, user, this, user.p_their(), target_limb.plaintext_zone)
+                : I18n.T(Tx.lays_over_s, user, this, carbon_target, target_limb.plaintext_zone)),
             span_notice(self
-                ? I18n.T("You lay [] over your [].", this, target_limb.plaintext_zone)
-                : I18n.T("You lay [] over []'s [].", this, carbon_target, target_limb.plaintext_zone)),
+                ? I18n.T(Tx.you_lay_over_your, this, target_limb.plaintext_zone)
+                : I18n.T(Tx.you_lay_over_s, this, carbon_target, target_limb.plaintext_zone)),
             visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE,
             vision_distance: 5);
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, carbon_target)))
@@ -187,11 +188,11 @@ public partial class obj_item_food_grown_flower_poppy_blessed : obj_item_food_gr
 
         user.visible_message(
             span_mansus(self
-                ? I18n.T("[] lays [] over [] own []. The petals begin to glow, as vines begin to wrap the limb.", user, this, user.p_their(), target_limb.plaintext_zone)
-                : I18n.T("[] lays [] over []'s []. The petals begin to glow, as vines begin to wrap the limb.", user, this, carbon_target, target_limb.plaintext_zone)),
+                ? I18n.T(Tx.lays_over_own_the_petals_begin_to, user, this, user.p_their(), target_limb.plaintext_zone)
+                : I18n.T(Tx.lays_over_s_the_petals_begin_to, user, this, carbon_target, target_limb.plaintext_zone)),
             span_mansus(self
-                ? I18n.T("You lay [] over your []. The petals begin to glow, as vines begin to wrap the limb.", this, target_limb.plaintext_zone)
-                : I18n.T("You lay [] over []'s []. The petals begin to glow, as vines begin to wrap the limb.", this, carbon_target, target_limb.plaintext_zone)),
+                ? I18n.T(Tx.you_lay_over_your_the_petals_begin, this, target_limb.plaintext_zone)
+                : I18n.T(Tx.you_lay_over_s_the_petals_begin, this, carbon_target, target_limb.plaintext_zone)),
             visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE,
             vision_distance: 5);
         await target_limb.apply_item(this, LIMB_CATEGORY_POPPY);

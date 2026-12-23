@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_grand_ritual_finales_clown;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class datum_mood_event_clown_world : datum_mood_event
     [DmParams("param")]
     public override async DmTask add_effects(params object[] __extra)
     {
-        description = I18n.T("I LOVE working at Clown Research Station []!!", station_name());
+        description = I18n.T(Tx.i_love_working_at_clown_research_station, station_name());
     }
 }
 
@@ -50,8 +51,8 @@ public partial class datum_grand_finale_clown : datum_grand_finale
                 continue;
             if (HAS_TRAIT(human, TRAIT_CLOWN_ENJOYER))
                 await human.add_mood_event("clown_world", typeof(datum_mood_event_clown_world));
-            to_chat(human, span_notice(I18n.T("The world spins and dissolves. Your past flashes before your eyes, backwards.\nLife strolls back into the ocean and shrinks into nothingness, planets explode into storms of solar dust, the stars rush back to greet each other at the beginning of things and then... you snap back to the present. \nEverything is just as it was and always has been. \n\nA stray thought sticks in the forefront of your mind. \n[] \nIs... that right?",
-                span_hypnophrase(I18n.T("I'm so glad that I work at Clown Research Station []!", station_name())))));
+            to_chat(human, span_notice(I18n.T(Tx.the_world_spins_and_dissolves_your_past,
+                span_hypnophrase(I18n.T(Tx.im_so_glad_that_i_work_at, station_name())))));
             if (is_clown_job(human.mind.assigned_role))
             {
                 await Dm.@new<datum_action_cooldown_spell_conjure_item_clown_pockets>(human).Grant(human);

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mapfluff_ruins_icemoonruin_code_cursed_spring;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,7 +54,7 @@ public partial class turf_open_water_hot_spring_cursed : turf_open_water_hot_spr
         {
             // Wabbajack failed, maybe the mob had godmode or something.
             if (!QDELETED(living))
-                to_chat(living, span_notice(I18n.T("The water seems to have no effect on you.")));
+                to_chat(living, span_notice(I18n.T(Tx.the_water_seems_to_have_no_effect)));
             // because it failed, let's allow them to try again in a lil' bit
             _addtimer(TRAIT_CALLBACK_REMOVE(living.mind, TRAIT_HOT_SPRING_CURSED, TRAIT_GENERIC), 10 * SECONDS, file: "code/modules/mapfluff/ruins/icemoonruin_code/cursed_spring.dm", line: 35);
             base.dip_in(movable, __extra);
@@ -62,6 +63,6 @@ public partial class turf_open_water_hot_spring_cursed : turf_open_water_hot_spr
 
         turf return_turf = find_safe_turf(extended_safety_checks: TRUE, dense_atoms: FALSE) as turf;
         Waiting.NoSleep(transformed_mob.forceMove(return_turf));
-        to_chat(transformed_mob, span_notice(I18n.T("You blink and find yourself in [].", get_area_name(return_turf))));
+        to_chat(transformed_mob, span_notice(I18n.T(Tx.you_blink_and_find_yourself_in, get_area_name(return_turf))));
     }
 }

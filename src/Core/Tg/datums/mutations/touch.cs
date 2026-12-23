@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_mutations_touch;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,8 +54,8 @@ public partial class datum_action_cooldown_spell_touch_shock : datum_action_cool
                 await carbon_victim.dropItemToGround(carbon_victim.get_inactive_held_item() as obj_item);
                 await carbon_victim.adjust_confusion(15 * SECONDS);
                 carbon_victim.visible_message(
-                    span_danger(I18n.T("[] electrocutes []!", caster, victim)),
-                    span_userdanger(I18n.T("[] electrocutes you!", caster)));
+                    span_danger(I18n.T(Tx.electrocutes, caster, victim)),
+                    span_userdanger(I18n.T(Tx.electrocutes_you, caster)));
                 if (Dm.truthy(stagger))
                     await carbon_victim.adjust_staggered_up_to(STAGGERED_SLOWDOWN_LENGTH * 2, 10 * SECONDS);
                 return TRUE;
@@ -66,15 +67,15 @@ public partial class datum_action_cooldown_spell_touch_shock : datum_action_cool
             if (Dm.truthy(await living_victim.electrocute_act(15, caster, 1, SHOCK_NOSTUN))) //We do damage here because non-carbon mobs typically ignore stamina damage.
             {
                 living_victim.visible_message(
-                    span_danger(I18n.T("[] electrocutes []!", caster, victim)),
-                    span_userdanger(I18n.T("[] electrocutes you!", caster)));
+                    span_danger(I18n.T(Tx.electrocutes, caster, victim)),
+                    span_userdanger(I18n.T(Tx.electrocutes_you, caster)));
                 if (Dm.truthy(stagger))
                     await living_victim.adjust_staggered_up_to(STAGGERED_SLOWDOWN_LENGTH * 2, 10 * SECONDS);
                 return TRUE;
             }
         }
 
-        to_chat(caster, span_warning(I18n.T("The electricity doesn't seem to affect []...", victim)));
+        to_chat(caster, span_warning(I18n.T(Tx.the_electricity_doesnt_seem_to_affect, victim)));
         return TRUE;
     }
 }
@@ -109,7 +110,7 @@ public partial class datum_action_cooldown_spell_touch_lay_on_hands : datum_acti
         obj_item_bodypart transfer_limb = cast_on.get_active_hand() as obj_item_bodypart;
         if (!Dm.truthy(IS_ORGANIC_LIMB(transfer_limb)))
         {
-            to_chat(cast_on, span_notice(I18n.T("You fail to channel your mending powers through your inorganic hand.")));
+            to_chat(cast_on, span_notice(I18n.T(Tx.you_fail_to_channel_your_mending_powers)));
             return FALSE;
         }
 
@@ -133,7 +134,7 @@ public partial class datum_action_cooldown_spell_touch_lay_on_hands : datum_acti
 
         if (Dm.truthy(hurt_this_guy) && (HAS_TRAIT(mendicant, TRAIT_PACIFISM) || !Dm.truthy(mendicant.combat_mode))) //Returns if we're a pacifist and we'd hurt them, or we're not in combat mode and we'll hurt them
         {
-            mendicant.balloon_alert(mendicant, I18n.T("[] would be hurt!", hurtguy));
+            mendicant.balloon_alert(mendicant, I18n.T(Tx.would_be_hurt, hurtguy));
             return FALSE;
         }
 
@@ -147,7 +148,7 @@ public partial class datum_action_cooldown_spell_touch_lay_on_hands : datum_acti
         {
             heal_multiplier *= 2;
             pain_multiplier *= 0.5f;
-            peaceful_message = span_boldnotice(I18n.T("You can feel the magic of the Rod of Aesculapius aiding your efforts!"));
+            peaceful_message = span_boldnotice(I18n.T(Tx.you_can_feel_the_magic_of_the));
             beam_icon = "sendbeam";
             obj_item_rod_of_asclepius rod = Dm.locate_type(typeof(obj_item_rod_of_asclepius), mendicant.contents) as obj_item_rod_of_asclepius;
             if (rod != null)
@@ -160,7 +161,7 @@ public partial class datum_action_cooldown_spell_touch_lay_on_hands : datum_acti
         else if (HAS_TRAIT(mendicant, TRAIT_PACIFISM))
         {
             heal_multiplier *= 1.75f;
-            peaceful_message = span_boldnotice(I18n.T("Your peaceful nature helps you guide all the pain to yourself."));
+            peaceful_message = span_boldnotice(I18n.T(Tx.your_peaceful_nature_helps_you_guide_all));
         }
 
         if (iscarbon(hurtguy))
@@ -192,8 +193,8 @@ public partial class datum_action_cooldown_spell_touch_lay_on_hands : datum_acti
         await hurtguy.update_damage_overlays();
         await mendicant.update_damage_overlays();
 
-        hurtguy.visible_message(span_notice(I18n.T("[] lays hands on []!", mendicant, hurtguy)));
-        to_chat(hurtguy, span_boldnotice(I18n.T("[] lays hands on you, healing you!", mendicant)));
+        hurtguy.visible_message(span_notice(I18n.T(Tx.lays_hands_on, mendicant, hurtguy)));
+        to_chat(hurtguy, span_boldnotice(I18n.T(Tx.lays_hands_on_you_healing_you, mendicant)));
         Dm.@new<obj_effect_temp_visual_heal>(get_turf(hurtguy), COLOR_VERY_PALE_LIME_GREEN);
         return success;
     }
@@ -219,7 +220,7 @@ public partial class datum_action_cooldown_spell_touch_lay_on_hands : datum_acti
         // None? Gtfo
         if (!Dm.truthy(length(mendicant_organic_limbs)))
         {
-            mendicant.balloon_alert(mendicant, I18n.T("no organic limbs!"));
+            mendicant.balloon_alert(mendicant, I18n.T(Tx.no_organic_limbs));
             return dot;
         }
 
@@ -244,7 +245,7 @@ public partial class datum_action_cooldown_spell_touch_lay_on_hands : datum_acti
         }
 
         if (!Dm.truthy(dot))
-            hurtguy.balloon_alert(mendicant, I18n.T("unhurt!"));
+            hurtguy.balloon_alert(mendicant, I18n.T(Tx.unhurt));
         return dot;
     }
 
@@ -345,16 +346,16 @@ public partial class datum_action_cooldown_spell_touch_lay_on_hands : datum_acti
             if (!Dm.truthy(blood_transferred))
                 return dot; // a bare return gives .
 
-            to_chat(mendicant, span_notice(I18n.T("Your veins (and brain) feel a bit lighter.")));
+            to_chat(mendicant, span_notice(I18n.T(Tx.your_veins_and_brain_feel_a_bit)));
             dot = TRUE;
             // Because we do our own spin on it!
             if (Dm.eq(hurtguy.get_blood_compatibility(mendicant), FALSE))
             {
                 await hurtguy.adjust_tox_loss((Dm.num(blood_transferred) * 0.1f) * pain_multiplier); // 1 dmg per 10 blood
-                to_chat(hurtguy, span_notice(I18n.T("Your veins feel thicker, but they itch a bit.")));
+                to_chat(hurtguy, span_notice(I18n.T(Tx.your_veins_feel_thicker_but_they_itch)));
             }
             else
-                to_chat(hurtguy, span_notice(I18n.T("Your veins feel thicker!")));
+                to_chat(hurtguy, span_notice(I18n.T(Tx.your_veins_feel_thicker)));
             return dot; // a bare return gives .
         }
 
@@ -368,18 +369,18 @@ public partial class datum_action_cooldown_spell_touch_lay_on_hands : datum_acti
         if (!Dm.truthy(blood_received))
             return dot; // a bare return gives .
 
-        to_chat(hurtguy, span_notice(I18n.T("Your veins don't feel quite so swollen anymore.")));
+        to_chat(hurtguy, span_notice(I18n.T(Tx.your_veins_dont_feel_quite_so_swollen)));
         dot = TRUE;
         // Because we do our own spin on it!
         if (Dm.eq(mendicant.get_blood_compatibility(hurtguy), FALSE))
         {
             await mendicant.adjust_tox_loss((Dm.num(blood_received) * 0.1f) * pain_multiplier); // 1 dmg per 10 blood
-            to_chat(mendicant, span_notice(I18n.T("Your veins swell and itch!")));
+            to_chat(mendicant, span_notice(I18n.T(Tx.your_veins_swell_and_itch)));
         }
         else
-            to_chat(mendicant, span_notice(I18n.T("Your veins swell!")));
+            to_chat(mendicant, span_notice(I18n.T(Tx.your_veins_swell)));
         if (!Dm.truthy(dot))
-            mendicant.balloon_alert(hurtguy, I18n.T("no damaged organic limbs!"));
+            mendicant.balloon_alert(hurtguy, I18n.T(Tx.no_damaged_organic_limbs));
         return dot;
     }
 
@@ -409,7 +410,7 @@ public partial class datum_action_cooldown_spell_touch_lay_on_hands : datum_acti
         float our_smite_multiplier = smite_multiplier;
         bool evil_smite = HAS_TRAIT(smiter, TRAIT_EVIL);
         bool divine_champion = Dm.num(smiter.mind?.holy_role) >= HOLY_ROLE_PRIEST;
-        string smite_text_to_target = I18n.T("lays hands on you");
+        string smite_text_to_target = I18n.T(Tx.lays_hands_on_you);
 
         if (divine_champion || HAS_TRAIT(smiter, TRAIT_SPIRITUAL))
         {
@@ -430,24 +431,24 @@ public partial class datum_action_cooldown_spell_touch_lay_on_hands : datum_acti
             {
                 human_smiter.force_say();
                 if (evil_smite)
-                    await human_smiter.say(I18n.T("in []'s dark name, I COMMAND YOU TO PERISH!!!", possible_deity), forced: "compelled by the power of their deity");
+                    await human_smiter.say(I18n.T(Tx.in_s_dark_name_i_command_you, possible_deity), forced: "compelled by the power of their deity");
                 else
-                    await human_smiter.say(I18n.T("By []'s might, I SMITE YOU!!!", possible_deity), forced: "compelled by the power of their deity");
+                    await human_smiter.say(I18n.T(Tx.by_s_might_i_smite_you, possible_deity), forced: "compelled by the power of their deity");
             }
             our_smite_multiplier *= divine_champion ? 5 : 1; //good luck surviving this if they're a chap
         }
 
         if (evil_smite)
         {
-            motherfucker_to_hurt.visible_message(span_warning(I18n.T("[] snaps [] fingers in front of []'s face, and []'s body twists violently from an unseen force!", smiter, smiter.p_their(), motherfucker_to_hurt, motherfucker_to_hurt)));
+            motherfucker_to_hurt.visible_message(span_warning(I18n.T(Tx.snaps_fingers_in_front_of_s_face, smiter, smiter.p_their(), motherfucker_to_hurt, motherfucker_to_hurt)));
             await motherfucker_to_hurt.apply_damage(10 * our_smite_multiplier, BRUTE, spread_damage: TRUE, wound_bonus: 5 * our_smite_multiplier);
             await motherfucker_to_hurt.adjust_staggered_up_to(STAGGERED_SLOWDOWN_LENGTH * our_smite_multiplier, 25 * SECONDS);
             await smiter.emote("snap");
-            smite_text_to_target = I18n.T("crushes you psychically with a snap of [] fingers", smiter.p_their());
+            smite_text_to_target = I18n.T(Tx.crushes_you_psychically_with_a_snap_of, smiter.p_their());
         }
         else
         {
-            motherfucker_to_hurt.visible_message(span_warning(I18n.T("[] lays hands on [], but it shears [] with a brilliant energy!", smiter, motherfucker_to_hurt, motherfucker_to_hurt.p_them())));
+            motherfucker_to_hurt.visible_message(span_warning(I18n.T(Tx.lays_hands_on_but_it_shears_with, smiter, motherfucker_to_hurt, motherfucker_to_hurt.p_them())));
             await motherfucker_to_hurt.apply_damage(10 * our_smite_multiplier, BURN, spread_damage: TRUE, wound_bonus: 5 * our_smite_multiplier);
             await motherfucker_to_hurt.adjust_fire_stacks(3 * our_smite_multiplier);
             motherfucker_to_hurt.ignite_mob();
@@ -455,7 +456,7 @@ public partial class datum_action_cooldown_spell_touch_lay_on_hands : datum_acti
 
         await motherfucker_to_hurt.update_damage_overlays();
 
-        to_chat(motherfucker_to_hurt, span_bolddanger(I18n.T("[] [], hurting you!", smiter, smite_text_to_target)));
+        to_chat(motherfucker_to_hurt, span_bolddanger(I18n.T(Tx.hurting_you, smiter, smite_text_to_target)));
         await motherfucker_to_hurt.emote("scream");
         Dm.@new<obj_effect_temp_visual_explosion>(get_turf(motherfucker_to_hurt), evil_smite ? LIGHT_COLOR_BLOOD_MAGIC : LIGHT_COLOR_HOLY_MAGIC);
         return TRUE;

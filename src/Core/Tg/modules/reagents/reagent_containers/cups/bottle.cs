@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_reagent_containers_cups_bottle;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,14 +49,14 @@ public partial class obj_item_reagent_containers_cup_bottle_random_buffer : obj_
         object dot = base.Initialize(mapload, __extra);
         if (prob(50))
         {
-            name = I18n.T("Acidic buffer bottle");
-            desc = I18n.T("A small bottle of acidic buffer.");
+            name = I18n.T(Tx.acidic_buffer_bottle);
+            desc = I18n.T(Tx.a_small_bottle_of_acidic_buffer);
             Waiting.NoSleep(((datum_reagents)reagents).add_reagent(typeof(datum_reagent_reaction_agent_acidic_buffer), 30));
         }
         else
         {
-            name = I18n.T("Basic buffer bottle");
-            desc = I18n.T("A small bottle of basic buffer.");
+            name = I18n.T(Tx.basic_buffer_bottle);
+            desc = I18n.T(Tx.a_small_bottle_of_basic_buffer);
             Waiting.NoSleep(((datum_reagents)reagents).add_reagent(typeof(datum_reagent_reaction_agent_basic_buffer), 30));
         }
         return dot;
@@ -81,8 +82,8 @@ public partial class obj_item_reagent_containers_cup_bottle_syrup_bottle : obj_i
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Alt-click to toggle the pump cap.")));
-        Dm.append(ref dot, span_notice(I18n.T("Use a pen on it to rename it.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_toggle_the_pump_cap)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.use_a_pen_on_it_to_rename)));
         return dot;
     }
 
@@ -122,19 +123,19 @@ public partial class obj_item_reagent_containers_cup_bottle_syrup_bottle : obj_i
         datum_reagents holder = (datum_reagents)reagents;
         if (!Dm.truthy(holder.total_volume))
         {
-            balloon_alert(user, I18n.T("bottle empty!"));
+            balloon_alert(user, I18n.T(Tx.bottle_empty));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (Dm.truthy(((datum_reagents)tool.reagents).holder_full()))
         {
-            balloon_alert(user, I18n.T("container full!"));
+            balloon_alert(user, I18n.T(Tx.container_full));
             return ITEM_INTERACT_BLOCKING;
         }
 
         float transfer_amount = round(Dm.num(await holder.trans_to(tool, amount_per_transfer_from_this, transferred_by: user)), CHEMICAL_VOLUME_ROUNDING);
         if (Dm.truthy(transfer_amount))
-            balloon_alert(user, I18n.T("transferred [] unit\\s", transfer_amount));
+            balloon_alert(user, I18n.T(Tx.transferred_unit, transfer_amount));
         flick("syrup_anim", this);
         tool.update_appearance();
         update_appearance();
@@ -157,12 +158,12 @@ public partial class obj_item_reagent_containers_cup_bottle_syrup_bottle : obj_i
     {
         if (Dm.truthy(is_open_container()))
         {
-            balloon_alert(user, I18n.T("put pump cap on"));
+            balloon_alert(user, I18n.T(Tx.put_pump_cap_on));
             update_container_flags(Dm.bitor(SEALED_CONTAINER, TRANSPARENT));
         }
         else
         {
-            balloon_alert(user, I18n.T("removed pump cap"));
+            balloon_alert(user, I18n.T(Tx.removed_pump_cap));
             reset_container_flags();
         }
 

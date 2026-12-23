@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_turfs_open_floor_catwalk_plating;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,11 +37,11 @@ public partial class turf_open_floor_catwalk_floor : turf_open_floor
         object dot = await base.examine(user, __extra);
 
         if (Dm.truthy(covered))
-            Dm.append(ref dot, span_notice(I18n.T("You can <b>unscrew</b> it to reveal the contents beneath.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_unscrew_it_to_reveal_the)));
         else
         {
-            Dm.append(ref dot, span_notice(I18n.T("You can <b>screw</b> it to hide the contents beneath.")));
-            Dm.append(ref dot, span_notice(I18n.T("There's a <b>small crack</b> on the edge of it.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_screw_it_to_hide_the)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.theres_a_small_crack_on_the_edge)));
         }
         return dot;
     }
@@ -66,7 +67,7 @@ public partial class turf_open_floor_catwalk_floor : turf_open_floor
         }
 
         levelupdate();
-        user.balloon_alert(user, !Dm.truthy(covered) ? I18n.T("cover removed") : I18n.T("cover added"));
+        user.balloon_alert(user, !Dm.truthy(covered) ? I18n.T(Tx.cover_removed) : I18n.T(Tx.cover_added));
         tool.play_tool_sound(this);
         update_appearance();
         return dot;
@@ -86,7 +87,7 @@ public partial class turf_open_floor_catwalk_floor : turf_open_floor
     {
         if (Dm.truthy(covered))
         {
-            user.balloon_alert(user, I18n.T("remove cover first!"));
+            user.balloon_alert(user, I18n.T(Tx.remove_cover_first));
             return FALSE;
         }
         return await base.crowbar_act(user, tool);

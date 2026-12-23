@@ -1,0 +1,16 @@
+you-can-make-out-in-the-oil = You can make out \a { $a1 } in the oil.
+the-status-display-reads-frying-at-speed = The status display reads: Frying at <b>{ $a1 }%</b> speed.<br>Using <b>{ $a2 }</b> units of oil per second.
+theres-nothing-to-dissolve-in = There's nothing to dissolve { $a1 } in!
+drops-into = { $a1 } drops { $a2 } into { $a3 }.
+you-dissolve-in = You dissolve { $a1 } in { $a2 }.
+has-no-fat-or-oil-to-fry = { $a1 } has no fat or oil to fry with!
+you-dont-feel-it-would-be-wise = You don't feel it would be wise to fry { $a1 }...
+dings = { $a1 } dings!
+emits-an-acrid-smell = { $a1 } emits an acrid smell!
+you-put-into = You put { $a1 } into { $a2 }.
+starts-glowing-oh-no = { $a1 } starts glowing... Oh no...
+blows-up-from-the-entropic-reaction = { $a1 } blows up from the entropic reaction!
+you-eject-from = You eject { $a1 } from { $a2 }.
+you-need-a-better-grip-to-do = You need a better grip to do that!
+dunks-s-face-in = { $a1 } dunks { $a2 }'s face in { $a3 }!
+explodes-from-the-entropic-difference-ho = { $a1 } explodes from the entropic difference! Holy fuck!

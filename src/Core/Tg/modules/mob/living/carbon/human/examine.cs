@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_examine;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
         {
             object sensor_text = undershirt.get_sensor_text();
             if (Dm.truthy(sensor_text))
-                Dm.append(ref dot, I18n.T("Sensor Status: []", sensor_text));
+                Dm.append(ref dot, I18n.T(Tx.sensor_status, sensor_text));
         }
         return dot;
     }

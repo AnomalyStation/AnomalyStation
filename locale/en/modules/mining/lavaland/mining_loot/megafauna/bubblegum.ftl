@@ -1,0 +1,10 @@
+breaking-the-bottle-will-cause-nearby-cr = Breaking the bottle will cause nearby crewmembers to go into a murderous frenzy. Be sure you know what you are doing...
+break-the-bottle = Break the bottle?
+you-shatter-the-bottle = You shatter the bottle!
+you-hear-faint-whispers = You hear faint whispers.
+you-feel-hot = You feel hot.
+you-hear-a-roar-in-the-distance = You hear a roar in the distance.
+you-smell-ash = You smell ash.
+you-feel-a-bloodlust-you-can-now = You feel a bloodlust. You can now butcher corpses with your bare arms.
+you-lose-your-bloodlust = You lose your bloodlust.
+you-heal-from-the-corpse-of = You heal from the corpse of { $a1 }.

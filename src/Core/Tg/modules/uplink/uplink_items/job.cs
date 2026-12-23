@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_uplink_uplink_items_job;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,7 +43,7 @@ public partial class datum_uplink_item_role_restricted_clowncar : datum_uplink_i
         obj_vehicle_sealed_car_clowncar car = await base.spawn_item_for_generic_use(user) as obj_vehicle_sealed_car_clowncar;
         car.enforce_clown_role = FALSE;
         obj_item key = await Dm.new_async(car.key_type, user.loc) as obj_item;
-        car.visible_message(span_notice(I18n.T("[] drops out of [] onto the floor.", key, car)));
+        car.visible_message(span_notice(I18n.T(Tx.drops_out_of_onto_the_floor, key, car)));
         return car;
     }
 }

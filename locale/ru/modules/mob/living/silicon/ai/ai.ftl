@@ -1,0 +1,96 @@
+# machine draft
+you-have-been-installed-as-an-ai = Вы установлены как ИИ!{" "}
+# machine draft
+you-must-obey-your-silicon-laws-above = Вы должны подчиняться своим законам синтетиков превыше всего. Ваши цели будут считать вас мёртвым.
+# machine draft
+you-are-playing-the-stations-ai-the = Вы играете за ИИ станции. ИИ не может двигаться, но может взаимодействовать со многими объектами, видя их (через камеры).
+# machine draft
+while-observing-through-a-camera-you-can = Наблюдая через камеру, вы можете использовать большинство (сетевых) устройств, которые видите: компьютеры, ЛКП, интеркомы, двери и т. д.
+# machine draft
+to-use-something-simply-click-on-it = Чтобы что-то использовать, просто нажмите на него.
+# machine draft
+for-department-channels-use-the-followin = Для каналов отделов используйте следующие команды речи:
+# machine draft
+o-ai-private-c-command-s-security = :o - Личный канал ИИ, :c - Командование, :s - Безопасность, :e - Инженерия, :u - Снабжение, :v - Сервис, :m - Медицина, :n - Наука, :h - Голопад.
+# machine draft
+these-laws-may-be-changed-by-other = Эти законы могут быть изменены другими игроками, случайными событиями или вашей неисправностью.
+# machine draft
+location-saved-to-camera-group = Местоположение сохранено в группе камер { $a1 }.
+# machine draft
+you-cannot-access-the-core-display-contr = В вашем нынешнем состоянии вы не можете получить доступ к управлению дисплеем ядра.
+# machine draft
+you-cannot-access-the-status-display-con = Вы не можете получить доступ к управлению дисплеем состояния в вашем нынешнем состоянии.
+# machine draft
+wireless-control-is-disabled = Беспроводное управление отключено!
+# machine draft
+insufficient-backup-power = Недостаточно резервной энергии!
+# machine draft
+you-route-power-from-your-backup-battery = Вы направляете питание от резервной батареи, чтобы сдвинуть болты.
+# machine draft
+you-are-now-anchored = <b>Теперь вы { $a1 }закреплены.</b>
+# machine draft
+apc-backdoor-is-no-longer-available = Бэкдор ЛКП больше недоступен.
+# machine draft
+unable-to-locate-the-holopad = Не удаётся найти голопад.
+# machine draft
+unable-to-project-to-the-holopad = Невозможно проецироваться на голопад.
+# machine draft
+you-are-already-loaded-into-an-onboard = Вы уже загружены в бортовой компьютер!
+# machine draft
+exosuit-is-no-longer-near-active-cameras = Экзокостюм больше не находится рядом с активными камерами.
+# machine draft
+you-arent-in-your-core = Вы не в своём ядре!
+# machine draft
+selected-location-is-not-visible = Выбранное место не видно.
+# machine draft
+switched-to-the-camera-network = Выбрана сеть камер "{ $a1 }".
+# machine draft
+camera-lights-deactivated = Освещение камеры отключено.
+# machine draft
+camera-lights-activated = Освещение камеры включено.
+# machine draft
+accessing-subspace-transceiver-control = Доступ к управлению субпространственным трансивером...
+# machine draft
+transfer-failed = перенос не удался!
+# machine draft
+no-intelligence-detected = разум не обнаружен!
+# machine draft
+you-have-been-downloaded-to-a-mobile = Вы загружены на мобильное запоминающее устройство. Удалённое подключение разорвано.
+# machine draft
+transfer-successful = Перевод выполнен
+# machine draft
+you-cant-do-that-right-now = Сейчас вы не можете этого сделать!
+# machine draft
+in-the-top-left-corner-of-the = В левом верхнем углу экрана находится кнопка модулей неисправности, где можно купить разные способности - от улучшенного наблюдения до устройств судного дня, способных уничтожить станцию.
+# machine draft
+you-are-also-capable-of-hacking-apcs = Вы также можете взламывать ЛКП, что даёт больше очков для способностей неисправности. Недостаток: взломанный ЛКП выдаст вас, если его заметит экипаж. Взлом ЛКП занимает 60 секунд.
+# machine draft
+hack-aborted-is-no-longer-responding-to = Взлом прерван. { CAPITALIZE(CASE($a1, "nom")) } больше не отвечает нашим системам.
+# machine draft
+an-adversarial-subroutine-has-counter-ha = Враждебная подпрограмма контр-взломала { CASE($a1, "acc") }!
+# BandaStation: code/modules/mob/living/silicon/ai/ai.dm
+hack-complete-is-now-under-your-exclusiv = Взлом завершен. Теперь { $a1 } под вашим контролем.
+# machine draft
+wireless-networking-module-is-offline = Модуль беспроводной сети отключён.
+# machine draft
+no-usable-ai-shell-beacons-detected = Пригодные маяки оболочек ИИ не обнаружены.
+# machine draft
+your-remote-connection-has-been-reset = Ваше удалённое подключение сброшено!
+# BandaStation: code/modules/mob/mob_movement.dm
+you-move-upwards = Вы двигаетесь вверх.
+# BandaStation: code/modules/mob/mob_movement.dm
+you-move-down = Вы двигаетесь вниз.
+# machine draft
+look-through-a-camera = Посмотреть через камеру…
+# machine draft
+return-to-free-eye = Вернуться к свободной камере
+# machine draft
+core-tampering-detected = ОБНАРУЖЕНО ВМЕШАТЕЛЬСТВО В ЯДРО!
+# machine draft
+core-damage-detected = ОБНАРУЖЕНО ПОВРЕЖДЕНИЕ ЯДРА!
+# machine draft
+your-core-has-been-destroyed = Ваше ядро уничтожено!
+# machine draft
+you-are-already-in-your-main-core = Вы уже в своём главном ядре.
+# machine draft
+linked-core-not-detected = Связанное ядро не обнаружено!

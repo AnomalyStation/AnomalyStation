@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_death;
 
 namespace Anomaly.Core.Tg;
 
@@ -294,11 +295,11 @@ public partial class mob_living : mob
         {
             if (Dm.truthy(valid_area_check))
             {
-                deadchat_broadcast(I18n.T(" has died at <b>[]</b>.", get_area_name(death_turf)), Dm.text("<b>[]</b>", mind.name), follow_target: this, turf_target: death_turf, message_type: DEADCHAT_DEATHRATTLE);
+                deadchat_broadcast(I18n.T(Tx.has_died_at, get_area_name(death_turf)), Dm.text("<b>[]</b>", mind.name), follow_target: this, turf_target: death_turf, message_type: DEADCHAT_DEATHRATTLE);
             }
             if (lag_switch_measure(DISABLE_DEAD_KEYLOOP) && client?.holder == null)
             {
-                to_chat(this, span_deadsay(span_big(I18n.T("Observer freelook is disabled.\nPlease use Orbit, Teleport, and Jump to look around."))));
+                to_chat(this, span_deadsay(span_big(I18n.T(Tx.observer_freelook_is_disabled_please_use))));
                 ghostize(TRUE);
             }
         }

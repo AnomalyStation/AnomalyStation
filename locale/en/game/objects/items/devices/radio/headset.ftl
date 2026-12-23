@@ -1,0 +1,13 @@
+begins-putting-s-antenna-up-nose-it = { $a1 } begins putting \the { $a2 }'s antenna up { $a3 } nose! It looks like { $a4 } trying to give { $a5 }self cancer!
+a-small-screen-on-the-headset-flashes = A small screen on the headset flashes, it's too small to read without holding or wearing the headset.
+for-the-currently-tuned-frequency = <li><b>{ $a1 }</b> for the currently tuned frequency</li>
+for = <li><b>{ $a1 } for { $a2 }</b></li>
+or-for = <li><b>{ $a1 }</b> or <b>{ $a2 }</b> for <b>{ $a3 }</b></li>
+for-2 = <li><b>{ $a1 }</b> for <b>{ $a2 }</b></li>
+a-small-screen-on-the-headset-displays = A small screen on the headset displays the following available frequencies:
+alt-click-to-toggle-the-high-volume = <b>Alt-click</b> to toggle the high-volume mode.
+cannot-hold-a-third-key = cannot hold a third key!
+cannot-install = cannot install!
+encryption-key-installed = encryption key installed
+you-toggle-high-volume-mode = You toggle high-volume mode { $a1 }.
+use-ctrl-click-to-enable-or-disable = Use ctrl-click to enable or disable callouts.

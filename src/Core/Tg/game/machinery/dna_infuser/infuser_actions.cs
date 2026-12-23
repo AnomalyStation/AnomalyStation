@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_dna_infuser_infuser_actions;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class datum_action_cooldown_ink_spit : datum_action_cooldown
         if (!Dm.truthy(dot))
             return dot;
 
-        to_chat(on_who, span_notice(I18n.T("You prepare your ink glands. <B>Right-click to fire at a target!</B>")));
+        to_chat(on_who, span_notice(I18n.T(Tx.you_prepare_your_ink_glands_right_click)));
         await build_all_button_icons();
         return dot;
     }
@@ -64,8 +65,8 @@ public partial class datum_action_cooldown_ink_spit : datum_action_cooldown
 
         DmList modifiers = params2list(@params) as DmList;
         clicker.visible_message(
-            span_danger(I18n.T("[] spits ink!", clicker)),
-            span_bold(I18n.T("You spit ink.")));
+            span_danger(I18n.T(Tx.spits_ink, clicker)),
+            span_bold(I18n.T(Tx.you_spit_ink)));
         obj_projectile_ink_spit ink = Dm.@new<obj_projectile_ink_spit>(clicker.loc);
         await ink.aim_projectile(target, clicker, modifiers);
         ink.firer = clicker;

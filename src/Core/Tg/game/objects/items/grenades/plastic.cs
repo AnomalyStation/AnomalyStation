@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_grenades_plastic;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,7 +56,7 @@ public partial class obj_item_grenade_c4 : obj_item_grenade
     // tg: code/game/objects/items/grenades/plastic.dm:57
     public override async DmTask<object> screwdriver_act(mob_living user = null, obj_item tool = null)
     {
-        to_chat(user, span_notice(I18n.T("The wire panel can be accessed without a screwdriver.")));
+        to_chat(user, span_notice(I18n.T(Tx.the_wire_panel_can_be_accessed_without)));
         return TRUE;
     }
 
@@ -136,7 +137,7 @@ public partial class obj_item_grenade_c4 : obj_item_grenade
         if (!Dm.truthy(newtime) || QDELETED(user) || QDELETED(this) || !Dm.truthy(await ((mob)World.Current.usr).can_perform_action(this, FORBID_TELEKINESIS_REACH)))
             return null;
         det_time = Dm.num(newtime);
-        to_chat(user, I18n.T("Timer set for [] seconds.", det_time));
+        to_chat(user, I18n.T(Tx.timer_set_for_seconds, det_time));
         return null;
     }
 
@@ -164,11 +165,11 @@ public partial class obj_item_grenade_c4 : obj_item_grenade
     {
         if (bomb_target != user && HAS_TRAIT(user, TRAIT_PACIFISM) && isliving(bomb_target))
         {
-            to_chat(user, span_warning(I18n.T("You don't want to harm other living beings!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_want_to_harm_other_living)));
             return FALSE;
         }
 
-        to_chat(user, span_notice(I18n.T("You start planting []. The timer is set to []...", this, det_time)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_planting_the_timer_is_set, this, det_time)));
 
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, target: bomb_target)))
             return FALSE;
@@ -184,9 +185,9 @@ public partial class obj_item_grenade_c4 : obj_item_grenade
         var bomb_target_image = (mutable_appearance)mutable_appearance(bomb_target.icon, Dm.str(bomb_target.icon_state));
         Dm.append(ref bomb_target_image.overlays, mutable_appearance(icon, Dm.str(icon_state)));
         notify_ghosts(
-            I18n.T("[] has planted \\a [] on [] with a [] second fuse!", user.real_name, this, target, det_time),
+            I18n.T(Tx.has_planted_on_with_a_second_fuse, user.real_name, this, target, det_time),
             source: bomb_target,
-            header: I18n.T("Explosive Planted"),
+            header: I18n.T(Tx.explosive_planted),
             alert_overlay: bomb_target_image,
             notify_flags: NOTIFY_CATEGORY_NOFLASH);
 
@@ -212,7 +213,7 @@ public partial class obj_item_grenade_c4 : obj_item_grenade
         else if (Dm.truthy(aim_dir))
             plastic_overlay.dir = REVERSE_DIR(aim_dir);
         target.add_overlay(plastic_overlay);
-        to_chat(user, span_notice(I18n.T("You plant the bomb. Timer counting down from [].", det_time)));
+        to_chat(user, span_notice(I18n.T(Tx.you_plant_the_bomb_timer_counting_down, det_time)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(detonate)), det_time * 10, file: "code/game/objects/items/grenades/plastic.dm", line: 154);
         return TRUE;
     }
@@ -247,7 +248,7 @@ public partial class obj_item_grenade_c4 : obj_item_grenade
         message_admins(Dm.text("[] suicided with [] at []", ADMIN_LOOKUPFLW(user), this, ADMIN_VERBOSEJMP(user)));
         user.log_message(Dm.text("suicided with [].", this), LOG_ATTACK);
         log_game(Dm.text("[] suicided with [] at []", key_name(user), this, AREACOORD(user)));
-        user.visible_message(span_suicide(I18n.T("[] activates [] and holds it above [] head! It looks like [] going out with a bang!", user, this, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.activates_and_holds_it_above_head_it, user, this, user.p_their(), user.p_theyre())));
         await shout_syndicate_crap(user);
         await explosion(user, heavy_impact_range: 2, explosion_cause: this); //Cheap explosion imitation because putting detonate() here causes runtimes
         await user.gib(DROP_BODYPARTS);

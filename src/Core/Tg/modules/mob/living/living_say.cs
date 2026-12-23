@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_living_say;
 
 namespace Anomaly.Core.Tg;
 
@@ -218,7 +219,7 @@ public partial class mob_living : mob
         {
             if (!(client.say_slowmode <= Dm.world.time)) // COOLDOWN_FINISHED(client, say_slowmode)
             {
-                to_chat(this, span_warning(I18n.T("Message not sent due to slowmode. Please wait [] seconds between messages.\n\"[]\"", SSlag_switch.slowmode_cooldown / 10, message)));
+                to_chat(this, span_warning(I18n.T(Tx.message_not_sent_due_to_slowmode_please, SSlag_switch.slowmode_cooldown / 10, message)));
                 return null;
             }
             client.say_slowmode = Dm.num(Dm.world.time) + SSlag_switch.slowmode_cooldown; // COOLDOWN_START(client, say_slowmode, SSlag_switch.slowmode_cooldown)
@@ -430,7 +431,7 @@ public partial class mob_living : mob
 
                 // But we can still see them speak
                 if (speaker_is_signing)
-                    deaf_message = I18n.T("[] [] something, but the motions are too subtle to make out from afar.", speaker_name, speaker.get_default_say_verb());
+                    deaf_message = I18n.T(Tx.something_but_the_motions_are_too_subtle, speaker_name, speaker.get_default_say_verb());
                 // If we can't hear we want to continue to the default deaf message
                 else if (!HAS_TRAIT(this, TRAIT_DEAF))
                 {
@@ -442,7 +443,7 @@ public partial class mob_living : mob
                             return FALSE;
                     }
 
-                    deaf_message = I18n.T("[] [] something, but you are too far away to hear [].", speaker_name, speaker.verb_whisper, speaker.p_them());
+                    deaf_message = I18n.T(Tx.something_but_you_are_too_far_away, speaker_name, speaker.verb_whisper, speaker.p_them());
                 }
 
                 if (Dm.truthy(deaf_message))
@@ -507,13 +508,13 @@ public partial class mob_living : mob
         {
             if (!Dm.truthy(radio_freq)) //These checks have to be separate, else people talking on the radio will make "You can't hear yourself!" appear when hearing people over the radio while deaf.
             {
-                deaf_message = I18n.T("[] [] something but you cannot hear [].", speaker_name, speaker.get_default_say_verb(), speaker.p_them());
+                deaf_message = I18n.T(Tx.something_but_you_cannot_hear, speaker_name, speaker.get_default_say_verb(), speaker.p_them());
                 deaf_type = MSG_VISUAL;
             }
         }
         else
         {
-            deaf_message = span_notice(I18n.T("You can't hear yourself!"));
+            deaf_message = span_notice(I18n.T(Tx.you_cant_hear_yourself));
             deaf_type = MSG_AUDIBLE; // Since you should be able to hear yourself without looking
         }
 
@@ -739,30 +740,30 @@ public partial class mob_living : mob
         if (Dm.eq(message_mods[WHISPER_MODE], MODE_WHISPER))
             dot = verb_whisper;
         else if (Dm.eq(message_mods[WHISPER_MODE], MODE_WHISPER_CRIT) && !HAS_TRAIT(this, TRAIT_SUCCUMB_OVERRIDE))
-            dot = I18n.T("[] in [] last breath", verb_whisper, p_their());
+            dot = I18n.T(Tx.in_last_breath, verb_whisper, p_their());
         else if (Dm.truthy(message_mods[MODE_SING]))
             dot = verb_sing;
         // Any subtype of slurring in our status effects make us "slur"
         else if (Dm.truthy(Dm.locate_type(typeof(datum_status_effect_speech_slurring), status_effects)))
         {
             if (HAS_TRAIT(this, TRAIT_SIGN_LANG))
-                dot = I18n.T("loosely signs");
+                dot = I18n.T(Tx.loosely_signs);
             else
-                dot = I18n.T("slurs");
+                dot = I18n.T(Tx.slurs);
         }
         else if (Dm.truthy(has_status_effect(typeof(datum_status_effect_speech_stutter))))
         {
             if (HAS_TRAIT(this, TRAIT_SIGN_LANG))
-                dot = I18n.T("shakily signs");
+                dot = I18n.T(Tx.shakily_signs);
             else
-                dot = I18n.T("stammers");
+                dot = I18n.T(Tx.stammers);
         }
         else if (Dm.truthy(has_status_effect(typeof(datum_status_effect_speech_stutter_derpspeech))))
         {
             if (HAS_TRAIT(this, TRAIT_SIGN_LANG))
-                dot = I18n.T("incoherently signs");
+                dot = I18n.T(Tx.incoherently_signs);
             else
-                dot = I18n.T("gibbers");
+                dot = I18n.T(Tx.gibbers);
         }
         else
             dot = base.say_mod__proc(input, message_mods);

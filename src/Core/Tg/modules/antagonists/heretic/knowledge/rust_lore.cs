@@ -9,6 +9,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_knowledge_rust_lore;
 
 namespace Anomaly.Core.Tg;
 
@@ -118,7 +119,7 @@ public partial class datum_heretic_knowledge_ultimate_rust_final : datum_heretic
             var our_area = get_area(loc);
             if (!istype(our_area, ritual_location))
             {
-                loc.balloon_alert(user, I18n.T("ritual failed, must be in []!", Dm.initial(ritual_location, (area a) => a.name))); // "must be in bridge"
+                loc.balloon_alert(user, I18n.T(Tx.ritual_failed_must_be_in, Dm.initial(ritual_location, (area a) => a.name))); // "must be in bridge"
                 return FALSE;
             }
         }

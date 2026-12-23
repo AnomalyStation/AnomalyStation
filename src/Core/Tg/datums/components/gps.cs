@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_gps;
 
 namespace Anomaly.Core.Tg;
 
@@ -164,7 +165,7 @@ public partial class datum_component_gps_item : datum_component_gps
     [SignalHandler]
     public virtual void on_examine(datum source = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(ref examine_list, span_notice(I18n.T("Alt-click to switch it [].", Dm.truthy(tracking) ? "off" : "on")));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.alt_click_to_switch_it, Dm.truthy(tracking) ? "off" : "on")));
     }
 
     ///Called on COMSIG_ATOM_EMP_ACT
@@ -209,20 +210,20 @@ public partial class datum_component_gps_item : datum_component_gps
             return; //user not valid to use gps
         if (Dm.truthy(emped))
         {
-            to_chat(user, span_warning(I18n.T("It's busted!")));
+            to_chat(user, span_warning(I18n.T(Tx.its_busted)));
             return;
         }
         atom A = (atom)parent;
         if (Dm.truthy(tracking))
         {
             A.cut_overlay("working");
-            to_chat(user, span_notice(I18n.T("[] is no longer tracking, or visible to other GPS devices.", parent)));
+            to_chat(user, span_notice(I18n.T(Tx.is_no_longer_tracking_or_visible_to, parent)));
             tracking = FALSE;
         }
         else
         {
             A.add_overlay("working");
-            to_chat(user, span_notice(I18n.T("[] is now tracking, and visible to other GPS devices.", parent)));
+            to_chat(user, span_notice(I18n.T(Tx.is_now_tracking_and_visible_to_other, parent)));
             tracking = TRUE;
         }
 
@@ -243,7 +244,7 @@ public partial class datum_component_gps_item : datum_component_gps
     {
         if (Dm.truthy(emped))
         {
-            to_chat(user, span_hear(I18n.T("[] fizzles weakly.", parent)));
+            to_chat(user, span_hear(I18n.T(Tx.fizzles_weakly, parent)));
             return null;
         }
         ui = await SStgui.try_update_ui(user, this, ui) as datum_tgui;
@@ -318,7 +319,7 @@ public partial class datum_component_gps_item : datum_component_gps
         if (Dm.eq(action, "rename"))
         {
             atom parentasatom = (atom)parent;
-            object a = await tgui_input_text(usr, I18n.T("Enter the desired tag"), I18n.T("GPS Tag"), gpstag, max_length: 20);
+            object a = await tgui_input_text(usr, I18n.T(Tx.enter_the_desired_tag), I18n.T(Tx.gps_tag), gpstag, max_length: 20);
             if (QDELETED(ui) || !Dm.eq(ui.status, UI_INTERACTIVE))
                 return dot;
             if (!Dm.truthy(a))

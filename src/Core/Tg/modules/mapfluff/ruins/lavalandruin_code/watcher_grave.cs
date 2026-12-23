@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mapfluff_ruins_lavalandruin_code_watcher_grave;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,7 +46,7 @@ public partial class obj_item_food_egg_watcher : obj_item_food_egg
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/watcher_grave.dm:43
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
-        return Dm.add(await base.examine(user, __extra), span_notice(I18n.T("<i>Watch it more closely to see how it is doing...</i>")));
+        return Dm.add(await base.examine(user, __extra), span_notice(I18n.T(Tx.watch_it_more_closely_to_see_how)));
     }
 
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/watcher_grave.dm:46
@@ -53,10 +54,10 @@ public partial class obj_item_food_egg_watcher : obj_item_food_egg
     {
         object dot = await base.examine_more(user);
         if (steps_travelled < (steps_to_hatch * WATCHER_EGG_ACTIVE_MOD))
-            return Dm.add(dot, span_notice(I18n.T("Something stirs listlessly inside.")));
+            return Dm.add(dot, span_notice(I18n.T(Tx.something_stirs_listlessly_inside)));
         if (steps_travelled < steps_to_hatch * WATCHER_EGG_LIVELY_MOD)
-            return Dm.add(dot, span_notice(I18n.T("Something is moving actively inside.")));
-        return Dm.add(dot, span_boldnotice(I18n.T("It's jiggling wildly, it's about to hatch!")));
+            return Dm.add(dot, span_notice(I18n.T(Tx.something_is_moving_actively_inside)));
+        return Dm.add(dot, span_boldnotice(I18n.T(Tx.its_jiggling_wildly_its_about_to_hatch)));
     }
 
     /// Called when we are moved, whether inside an inventory or by ourself somehow
@@ -74,7 +75,7 @@ public partial class obj_item_food_egg_watcher : obj_item_food_egg
         }
         if (steps_travelled < steps_to_hatch)
             return;
-        visible_message(span_boldnotice(I18n.T("[] splits and unfurls into a baby Watcher!", this)));
+        visible_message(span_boldnotice(I18n.T(Tx.splits_and_unfurls_into_a_baby_watcher, this)));
         playsound(new_loc, Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
         Dm.@new<obj_effect_decal_cleanable_greenglow>(new_loc);
         Dm.@new<obj_item_watcher_hatchling>(new_loc);
@@ -293,7 +294,7 @@ public partial class obj_effect_watcher_orbiter : obj_effect
     public virtual void on_parent_died(mob_living parent = null)
     {
         // SIGNAL_HANDLER
-        visible_message(span_notice(I18n.T("[] emits a piteous keening in mourning of []!", this, parent)));
+        visible_message(span_notice(I18n.T(Tx.emits_a_piteous_keening_in_mourning_of, this, parent)));
         fire_delay /= on_death_multiplier;
     }
 
@@ -302,7 +303,7 @@ public partial class obj_effect_watcher_orbiter : obj_effect
     public virtual void on_parent_revived(mob_living parent = null)
     {
         // SIGNAL_HANDLER
-        visible_message(span_notice(I18n.T("[] chirps happily as [] suddenly gasps for breath!", this, parent)));
+        visible_message(span_notice(I18n.T(Tx.chirps_happily_as_suddenly_gasps_for_bre, this, parent)));
         fire_delay *= on_death_multiplier;
     }
 }

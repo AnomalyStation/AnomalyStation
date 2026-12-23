@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_art;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,26 +44,26 @@ public partial class datum_element_art : datum_element
         if (impression >= GREAT_ART)
         {
             Waiting.NoSleep(user.add_mood_event("artgreat", typeof(datum_mood_event_artgreat)));
-            msg = I18n.T("What \\a []. So []!", pick(Dm.list("masterpiece", "chef-d'oeuvre")), pick(Dm.list("trascended", "awe-inspiring", "bewitching", "impeccable")));
+            msg = I18n.T(Tx.what_so, pick(Dm.list("masterpiece", "chef-d'oeuvre")), pick(Dm.list("trascended", "awe-inspiring", "bewitching", "impeccable")));
         }
         else if (impression >= GOOD_ART)
         {
             Waiting.NoSleep(user.add_mood_event("artgood", typeof(datum_mood_event_artgood)));
-            msg = I18n.T("[] a [] art piece, easy on the keen eye.", source.p_Theyre(), pick(Dm.list("respectable", "commendable", "laudable")));
+            msg = I18n.T(Tx.a_art_piece_easy_on_the_keen, source.p_Theyre(), pick(Dm.list("respectable", "commendable", "laudable")));
         }
         else if (impression >= BAD_ART)
         {
             Waiting.NoSleep(user.add_mood_event("artok", typeof(datum_mood_event_artok)));
-            msg = I18n.T("[] fair to middling, enough to be called an \"art object\".", source.p_Theyre());
+            msg = I18n.T(Tx.fair_to_middling_enough_to_be_called, source.p_Theyre());
         }
         else if (impression >= 0)
         {
             Waiting.NoSleep(user.add_mood_event("artbad", typeof(datum_mood_event_artbad)));
-            msg = I18n.T("Wow, [] suck[].", source.p_they(), source.p_s());
+            msg = I18n.T(Tx.wow_suck, source.p_they(), source.p_s());
         }
 
-        user.visible_message(span_notice(I18n.T("[] stops and looks intently at [].", user, source)),
-            span_notice(I18n.T("You appraise []... []", source, msg)));
+        user.visible_message(span_notice(I18n.T(Tx.stops_and_looks_intently_at, user, source)),
+            span_notice(I18n.T(Tx.you_appraise, source, msg)));
     }
 
     // tg: code/datums/elements/art.dm:39
@@ -78,7 +79,7 @@ public partial class datum_element_art : datum_element
     // tg: code/datums/elements/art.dm:46
     public virtual async DmTask appraise(atom source = null, mob user = null)
     {
-        to_chat(user, span_notice(I18n.T("You start appraising []...", source)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_appraising, source)));
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: source)))
             return;
         float mult = 1;
@@ -98,16 +99,16 @@ public partial class datum_element_art_rev : datum_element_art
         if (Dm.truthy(user.mind?.has_antag_datum(typeof(datum_antagonist_rev))))
         {
             Waiting.NoSleep(user.add_mood_event("artgreat", typeof(datum_mood_event_artgreat)));
-            msg = I18n.T("What \\a [] []. So []!", pick(I18n.T("masterpiece"), I18n.T("chef-d'oeuvre")), source.p_theyre(), pick(I18n.T("subversive"), I18n.T("revolutionary"), I18n.T("unitizing"), I18n.T("egalitarian")));
+            msg = I18n.T(Tx.what_so_2, pick(I18n.T(Tx.masterpiece), I18n.T(Tx.chef_doeuvre)), source.p_theyre(), pick(I18n.T(Tx.subversive), I18n.T(Tx.revolutionary), I18n.T(Tx.unitizing), I18n.T(Tx.egalitarian)));
         }
         else
         {
             Waiting.NoSleep(user.add_mood_event("artbad", typeof(datum_mood_event_artbad)));
-            msg = I18n.T("Wow, [] suck[].", source.p_they(), source.p_s());
+            msg = I18n.T(Tx.wow_suck, source.p_they(), source.p_s());
         }
 
-        user.visible_message(span_notice(I18n.T("[] stops to inspect [].", user, source)),
-            span_notice(I18n.T("You appraise [], inspecting the fine craftsmanship of the proletariat... []", source, msg)));
+        user.visible_message(span_notice(I18n.T(Tx.stops_to_inspect, user, source)),
+            span_notice(I18n.T(Tx.you_appraise_inspecting_the_fine_craftsm, source, msg)));
     }
 }
 
@@ -133,15 +134,15 @@ public partial class datum_element_art_commoner : datum_element_art
         if (!Dm.@in(user.mind.assigned_role.title, haters))
         {
             Waiting.NoSleep(user.add_mood_event("artgreat", typeof(datum_mood_event_artgreat)));
-            msg = I18n.T("What \\a [] []. So []!", pick(I18n.T("masterpiece"), I18n.T("chef-d'oeuvre")), source.p_theyre(), pick(I18n.T("relatable"), I18n.T("down to earth"), I18n.T("true"), I18n.T("real")));
+            msg = I18n.T(Tx.what_so_2, pick(I18n.T(Tx.masterpiece), I18n.T(Tx.chef_doeuvre)), source.p_theyre(), pick(I18n.T(Tx.relatable), I18n.T(Tx.down_to_earth), I18n.T(Tx.@true), I18n.T(Tx.real)));
         }
         else
         {
             Waiting.NoSleep(user.add_mood_event("artbad", typeof(datum_mood_event_artbad)));
-            msg = I18n.T("Wow, [] suck[].", source.p_they(), source.p_s());
+            msg = I18n.T(Tx.wow_suck, source.p_they(), source.p_s());
         }
 
-        user.visible_message(span_notice(I18n.T("[] stops to inspect [].", user, source)),
-            span_notice(I18n.T("You appraise [], inspecting the fine craftsmanship of the proletariat... []", source, msg)));
+        user.visible_message(span_notice(I18n.T(Tx.stops_to_inspect, user, source)),
+            span_notice(I18n.T(Tx.you_appraise_inspecting_the_fine_craftsm, source, msg)));
     }
 }

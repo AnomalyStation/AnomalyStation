@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_turfs_open_asteroid;
 
 namespace Anomaly.Core.Tg;
 
@@ -101,7 +102,7 @@ public partial class turf_open_misc_asteroid : turf_open_misc
         if (!isturf(user.loc))
             return ITEM_INTERACT_BLOCKING;
 
-        balloon_alert(user, I18n.T("digging..."));
+        balloon_alert(user, I18n.T(Tx.digging));
 
         // TURF-IDENTITY: tg's src after the wait is the turf at this cell
         float cell_x = x, cell_y = y, cell_z = z;
@@ -136,7 +137,7 @@ public partial class turf_open_misc_asteroid : turf_open_misc
         if (!Dm.truthy(dug) && !Dm.truthy(broken))
             return TRUE;
         if (Dm.truthy(user))
-            balloon_alert(user, I18n.T("already excavated!"));
+            balloon_alert(user, I18n.T(Tx.already_excavated));
         return FALSE;
     }
 
@@ -277,7 +278,7 @@ public partial class turf_open_misc_asteroid_snow : turf_open_misc_asteroid
     {
         if (!Dm.truthy(burnt))
         {
-            visible_message(span_danger(I18n.T("[] melts away!.", this)));
+            visible_message(span_danger(I18n.T(Tx.melts_away, this)));
             slowdown = 0;
             burnt = TRUE;
             update_appearance();
@@ -340,14 +341,14 @@ public partial class turf_open_misc_asteroid_snow : turf_open_misc_asteroid
             if (Dm.truthy(await tool.use(DIG_SHEET_AMOUNT)))
             {
                 user.visible_message(
-                    span_notice(I18n.T("[] packs [] back in.", user, this)),
-                    span_notice(I18n.T("You pack [] back in.", this)),
+                    span_notice(I18n.T(Tx.packs_back_in, user, this)),
+                    span_notice(I18n.T(Tx.you_pack_back_in, this)),
                     vision_distance: COMBAT_MESSAGE_RANGE);
                 await refill_dug();
                 return ITEM_INTERACT_SUCCESS;
             }
 
-            to_chat(user, I18n.T("You don't have enough [] to fill the hole.", tool.name));
+            to_chat(user, I18n.T(Tx.you_dont_have_enough_to_fill_the, tool.name));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -356,8 +357,8 @@ public partial class turf_open_misc_asteroid_snow : turf_open_misc_asteroid
             if (Dm.truthy(await tool.use(1)))
             {
                 user.visible_message(
-                    span_notice(I18n.T("[] fills in the footprints in [].", user, this)),
-                    span_notice(I18n.T("You fill in the footprints in [].", this)),
+                    span_notice(I18n.T(Tx.fills_in_the_footprints_in, user, this)),
+                    span_notice(I18n.T(Tx.you_fill_in_the_footprints_in, this)),
                     vision_distance: COMBAT_MESSAGE_RANGE);
                 clear_footprints();
                 return ITEM_INTERACT_SUCCESS;

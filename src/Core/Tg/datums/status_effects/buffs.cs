@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_buffs;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,7 +51,7 @@ public partial class datum_status_effect_his_grace : datum_status_effect
         await owner.add_stun_absorption(
             source: id,
             priority: 3,
-            self_message: span_boldwarning(I18n.T("[] Grace protects you from the stun!", word)));
+            self_message: span_boldwarning(I18n.T(Tx.grace_protects_you_from_the_stun, word)));
         return await base.on_apply(__extra);
     }
 
@@ -119,7 +120,7 @@ public partial class datum_status_effect_wish_granters_gift : datum_status_effec
     // tg: code/datums/status_effects/buffs.dm:81
     public override async DmTask<object> on_apply(params object[] __extra)
     {
-        to_chat(owner, span_notice(I18n.T("Death is not your end! The Wish Granter's energy suffuses you, and you begin to rise...")));
+        to_chat(owner, span_notice(I18n.T(Tx.death_is_not_your_end_the_wish)));
         return await base.on_apply(__extra);
     }
 
@@ -127,7 +128,7 @@ public partial class datum_status_effect_wish_granters_gift : datum_status_effec
     public override async DmTask<object> on_remove()
     {
         await owner.revive(ADMIN_HEAL_ALL);
-        owner.visible_message(span_warning(I18n.T("[] appears to wake from the dead, having healed all wounds!", owner)), span_notice(I18n.T("You have regenerated.")));
+        owner.visible_message(span_warning(I18n.T(Tx.appears_to_wake_from_the_dead_having, owner)), span_notice(I18n.T(Tx.you_have_regenerated)));
         return null;
     }
 }
@@ -179,7 +180,7 @@ public partial class datum_status_effect_exercised : datum_status_effect
         if (Dm.ge(Dm.add(duration, bonus_time), exhaustion_limit))
         {
             duration = Dm.num_or_null(exhaustion_limit);
-            to_chat(new_owner, span_userdanger(I18n.T("Your muscles are exhausted! Might be a good idea to sleep...")));
+            to_chat(new_owner, span_userdanger(I18n.T(Tx.your_muscles_are_exhausted_might_be_a)));
             Waiting.Detach(new_owner.emote("scream"));
             return null; // exhaustion_limit
         }
@@ -320,7 +321,7 @@ public partial class datum_status_effect_rev_resilience : datum_status_effect
     // tg: code/datums/status_effects/buffs.dm:712
     public override async DmTask<object> on_apply(params object[] __extra)
     {
-        to_chat(owner, span_warning(I18n.T("You feel your revolutionary spirit surging! You feel like nothing the oppressors could throw at you could wound your pride!")));
+        to_chat(owner, span_warning(I18n.T(Tx.you_feel_your_revolutionary_spirit_surgi)));
         owner.add_traits(Dm.list(TRAIT_HARDLY_WOUNDED, TRAIT_ANALGESIA, TRAIT_FEARLESS), TRAIT_STATUS_EFFECT(id));
         return TRUE;
     }
@@ -328,7 +329,7 @@ public partial class datum_status_effect_rev_resilience : datum_status_effect
     // tg: code/datums/status_effects/buffs.dm:717
     public override async DmTask<object> on_remove()
     {
-        to_chat(owner, span_notice(I18n.T("You feel your surge of revolutionary zeal fade. You hope you don't get shot in the foot...")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_feel_your_surge_of_revolutionary_zea)));
         owner.remove_traits(Dm.list(TRAIT_HARDLY_WOUNDED, TRAIT_ANALGESIA, TRAIT_FEARLESS), TRAIT_STATUS_EFFECT(id));
         return null;
     }
@@ -642,7 +643,7 @@ public partial class datum_status_effect_mayhem : datum_status_effect
     public override async DmTask<object> on_apply(params object[] __extra)
     {
         await base.on_apply(__extra);
-        to_chat(owner, Dm.text("<span class='reallybig redtext'>[]</span>", I18n.T("RIP AND TEAR")));
+        to_chat(owner, Dm.text("<span class='reallybig redtext'>[]</span>", I18n.T(Tx.rip_and_tear)));
         Dm.output_to(owner, sound(Dm.resource("sound/effects/hallucinations/veryfar_noise.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
         await owner.cause_hallucination(
             typeof(datum_hallucination_delusion_preset_demon),
@@ -665,7 +666,7 @@ public partial class datum_status_effect_mayhem : datum_status_effect
         }
 
         owner.log_message("entered a blood frenzy", LOG_ATTACK);
-        to_chat(owner, span_narsiesmall(I18n.T("KILL, KILL, KILL! YOU HAVE NO ALLIES ANYMORE, NO TEAM MATES OR ALLEGIANCES! KILL THEM ALL!")));
+        to_chat(owner, span_narsiesmall(I18n.T(Tx.kill_kill_kill_you_have_no_allies)));
 
         object colour = owner.add_client_colour(typeof(datum_client_colour_bloodlust), REF(this));
         _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.qdel), 1.1f * SECONDS > GC_FILTER_QUEUE ? WEAKREF(colour as datum) : colour), 1.1f * SECONDS, file: "code/datums/status_effects/buffs.dm", line: 456); // QDEL_IN(colour, 1.1 SECONDS)
@@ -676,7 +677,7 @@ public partial class datum_status_effect_mayhem : datum_status_effect
     public override async DmTask<object> on_remove()
     {
         await base.on_remove();
-        to_chat(owner, span_notice(I18n.T("Your bloodlust seeps back into the bog of your subconscious and you regain self control.")));
+        to_chat(owner, span_notice(I18n.T(Tx.your_bloodlust_seeps_back_into_the_bog)));
         owner.log_message("exited a blood frenzy", LOG_ATTACK);
         QDEL_NULL(ref chainsaw);
         return null;
@@ -724,7 +725,7 @@ public partial class datum_status_effect_hippocratic_oath : datum_status_effect
     // tg: code/datums/status_effects/buffs.dm:305
     public override object get_examine_text(mob examiner = null)
     {
-        return span_notice(I18n.T("[] seem[] to have an aura of healing and helpfulness about [].", owner.p_They(), owner.p_s(), owner.p_them()));
+        return span_notice(I18n.T(Tx.seem_to_have_an_aura_of_healing, owner.p_They(), owner.p_s(), owner.p_them()));
     }
 
     // tg: code/datums/status_effects/buffs.dm:308
@@ -759,13 +760,13 @@ public partial class datum_status_effect_hippocratic_oath : datum_status_effect
                             await consume_owner(); //we can't regrow, abort abort
                             return null;
                         }
-                        to_chat(itemUser, span_notice(I18n.T("Your arm suddenly grows back with the Rod of Asclepius still attached!")));
+                        to_chat(itemUser, span_notice(I18n.T(Tx.your_arm_suddenly_grows_back_with_the)));
                     }
                     else
                     {
                         //Otherwise get rid of whatever else is in their hand and return the rod to said hand
                         await itemUser.put_in_hand(newRod, hand, forced: TRUE);
-                        to_chat(itemUser, span_notice(I18n.T("The Rod of Asclepius suddenly grows back out of your arm!")));
+                        to_chat(itemUser, span_notice(I18n.T(Tx.the_rod_of_asclepius_suddenly_grows_back)));
                     }
                 }
                 //Because a servant of medicines stops at nothing to help others, lets keep them on their toes and give them an additional boost.
@@ -788,12 +789,12 @@ public partial class datum_status_effect_hippocratic_oath : datum_status_effect
     // tg: code/datums/status_effects/buffs.dm:347
     public virtual async DmTask consume_owner()
     {
-        owner.visible_message(span_notice(I18n.T("[]'s soul is absorbed into the rod, relieving the previous snake of its duty.", owner)));
+        owner.visible_message(span_notice(I18n.T(Tx.s_soul_is_absorbed_into_the_rod, owner)));
         DmList chems = Dm.list(typeof(datum_reagent_medicine_sal_acid), typeof(datum_reagent_medicine_c2_convermol), typeof(datum_reagent_medicine_oxandrolone));
         mob_living_basic_snake spawned = Dm.@new<mob_living_basic_snake>(owner.loc, pick(chems));
-        spawned.name = I18n.T("Asclepius's Snake");
-        spawned.real_name = I18n.T("Asclepius's Snake");
-        spawned.desc = I18n.T("A mystical snake previously trapped upon the Rod of Asclepius, now freed of its burden. Unlike the average snake, its bites contain chemicals with minor healing properties.");
+        spawned.name = I18n.T(Tx.asclepiuss_snake);
+        spawned.real_name = I18n.T(Tx.asclepiuss_snake);
+        spawned.desc = I18n.T(Tx.a_mystical_snake_previously_trapped_upon);
         Dm.@new<obj_effect_decal_cleanable_ash>(owner.loc);
         Dm.@new<obj_item_rod_of_asclepius>(owner.loc);
         owner.investigate_log("has been consumed by the Rod of Asclepius.", INVESTIGATE_DEATHS);
@@ -824,8 +825,8 @@ public partial class datum_status_effect_limited_buff_health_buff : datum_status
         object dot = await base.on_apply(__extra);
         float health_increase = round(max(fragile_mob_health_buff, Dm.num(historic_max_health) * health_buff_modifier));
         owner.maxHealth += health_increase;
-        owner.balloon_alert_to_viewers(I18n.T("health buffed"));
-        to_chat(owner, span_nicegreen(I18n.T("You feel healthy, like if your body is little stronger than it was a moment ago.")));
+        owner.balloon_alert_to_viewers(I18n.T(Tx.health_buffed));
+        to_chat(owner, span_nicegreen(I18n.T(Tx.you_feel_healthy_like_if_your_body)));
 
         await owner.adjust_brute_loss(-(health_increase * healing_modifier));
         return dot;
@@ -835,7 +836,7 @@ public partial class datum_status_effect_limited_buff_health_buff : datum_status
     public override void maxed_out()
     {
         base.maxed_out();
-        to_chat(owner, span_warning(I18n.T("You don't feel any healthier.")));
+        to_chat(owner, span_warning(I18n.T(Tx.you_dont_feel_any_healthier)));
     }
 }
 
@@ -847,7 +848,7 @@ public partial class datum_status_effect_lightningorb : datum_status_effect
     {
         object dot = await base.on_apply(__extra);
         await owner.add_movespeed_modifier(typeof(datum_movespeed_modifier_status_effect_yellow_orb));
-        to_chat(owner, span_notice(I18n.T("You feel fast!")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_feel_fast)));
         return dot;
     }
 
@@ -856,7 +857,7 @@ public partial class datum_status_effect_lightningorb : datum_status_effect
     {
         object dot = await base.on_remove();
         owner.remove_movespeed_modifier(typeof(datum_movespeed_modifier_status_effect_yellow_orb));
-        to_chat(owner, span_notice(I18n.T("You slow down.")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_slow_down)));
         return dot;
     }
 }

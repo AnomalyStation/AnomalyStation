@@ -1,0 +1,9 @@
+you-get-a-headache = You get a headache.
+you-hear-a-faint-hum-fill-your = You hear a faint hum fill your ears, which quickly dies down.
+you-hear-a-loud-buzz-in-your = You hear a loud buzz in your head, silencing your thoughts!
+you-hear-an-annoying-buzz-in-your = You hear an annoying buzz in your head.
+you-hear-a-low-drone-as-something = You hear a low drone as something foreign attempts to enter your mind, but the noise fades after a few moments.
+you-suddenly-feel-an-irresistible-compul = You suddenly feel an irresistible compulsion to follow an order...
+you-feel-the-compulsion-fade-and-you = You feel the compulsion fade, and you <i>completely forget</i> about your previous orders.
+you-suddenly-find-yourself-somewhere-els = You suddenly find yourself somewhere else!
+you-feel-the-compulsion-fade-and-you-2 = You feel the compulsion fade, and you completely forget about your previous orders.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_changeling;
 
 namespace Anomaly.Core.Tg;
 
@@ -122,7 +123,7 @@ public partial class datum_antagonist_changeling : datum_antagonist
             return null;
 
         mob_living living_mob = mob_to_tweak as mob_living;
-        await handle_clown_mutation(living_mob, I18n.T("You have evolved beyond your clownish nature, allowing you to wield weapons without harming yourself."));
+        await handle_clown_mutation(living_mob, I18n.T(Tx.you_have_evolved_beyond_your_clownish_na));
         RegisterSignal(living_mob, COMSIG_MOB_LOGIN, nameof(on_login));
         RegisterSignal(living_mob, COMSIG_LIVING_LIFE, nameof(on_life));
         RegisterSignal(living_mob, COMSIG_LIVING_POST_FULLY_HEAL, nameof(on_fullhealed));
@@ -229,7 +230,7 @@ public partial class datum_antagonist_changeling : datum_antagonist
     public override async DmTask farewell()
     {
         if (owner.current != null)
-            to_chat(owner.current, span_userdanger(I18n.T("You grow weak and lose your powers! You are no longer a changeling and are stuck in your current form!")));
+            to_chat(owner.current, span_userdanger(I18n.T(Tx.you_grow_weak_and_lose_your_powers)));
         await DmTask.CompletedTask;
     }
 
@@ -427,38 +428,38 @@ public partial class datum_antagonist_changeling : datum_antagonist
         Type sting_type = sting_path as Type;
         if (Dm.truthy(purchased_powers[sting_path]))
         {
-            to_chat(owner.current, span_warning(I18n.T("We have already evolved this ability!")));
+            to_chat(owner.current, span_warning(I18n.T(Tx.we_have_already_evolved_this_ability)));
             return FALSE;
         }
 
         if (genetic_points < Dm.initial(sting_type, (datum_action_changeling p) => p.dna_cost))
         {
-            to_chat(owner.current, span_warning(I18n.T("We have reached our capacity for abilities!")));
+            to_chat(owner.current, span_warning(I18n.T(Tx.we_have_reached_our_capacity_for_abiliti)));
             return FALSE;
         }
 
         if (absorbed_count < Dm.initial(sting_type, (datum_action_changeling p) => p.req_dna))
         {
-            to_chat(owner.current, span_warning(I18n.T("We lack the DNA to evolve this ability!")));
+            to_chat(owner.current, span_warning(I18n.T(Tx.we_lack_the_dna_to_evolve_this)));
             return FALSE;
         }
 
         if (true_absorbs < Dm.initial(sting_type, (datum_action_changeling p) => p.req_absorbs))
         {
-            to_chat(owner.current, span_warning(I18n.T("We lack the absorbed DNA to evolve this ability!")));
+            to_chat(owner.current, span_warning(I18n.T(Tx.we_lack_the_absorbed_dna_to_evolve)));
             return FALSE;
         }
 
         if (Dm.initial(sting_type, (datum_action_changeling p) => p.dna_cost) < 0)
         {
-            to_chat(owner.current, span_warning(I18n.T("We cannot evolve this ability!")));
+            to_chat(owner.current, span_warning(I18n.T(Tx.we_cannot_evolve_this_ability)));
             return FALSE;
         }
 
         //To avoid potential exploits by buying new powers while in stasis, which clears your verblist. // Probably not a problem anymore, but whatever.
         if (HAS_TRAIT(owner.current, TRAIT_DEATHCOMA))
         {
-            to_chat(owner.current, span_warning(I18n.T("We lack the energy to evolve new abilities right now!")));
+            to_chat(owner.current, span_warning(I18n.T(Tx.we_lack_the_energy_to_evolve_new)));
             return FALSE;
         }
 
@@ -484,7 +485,7 @@ public partial class datum_antagonist_changeling : datum_antagonist
 
         if (new_action == null)
         {
-            to_chat(owner.current, I18n.T("This is awkward. Changeling power purchase failed, please report this bug to a coder!"));
+            to_chat(owner.current, I18n.T(Tx.this_is_awkward_changeling_power_purchas));
             throw Dm.CRASH(Dm.text("Changeling give_power was unable to grant a new changeling action for path []!", power_path), "code/modules/antagonists/changeling/changeling.dm", 428);
         }
 
@@ -504,23 +505,23 @@ public partial class datum_antagonist_changeling : datum_antagonist
     {
         if (!ishuman(owner.current) || HAS_TRAIT(owner.current, TRAIT_LESSER_HUMANOID))
         {
-            to_chat(owner.current, span_warning(I18n.T("We can't remove our evolutions in this form!")));
+            to_chat(owner.current, span_warning(I18n.T(Tx.we_cant_remove_our_evolutions_in_this)));
             return FALSE;
         }
 
         if (HAS_TRAIT_FROM(owner.current, TRAIT_DEATHCOMA, CHANGELING_TRAIT))
         {
-            to_chat(owner.current, span_warning(I18n.T("We are too busy reforming ourselves to readapt right now!")));
+            to_chat(owner.current, span_warning(I18n.T(Tx.we_are_too_busy_reforming_ourselves_to)));
             return FALSE;
         }
 
         if (!Dm.truthy(can_respec))
         {
-            to_chat(owner.current, span_warning(I18n.T("You lack the power to readapt your evolutions!")));
+            to_chat(owner.current, span_warning(I18n.T(Tx.you_lack_the_power_to_readapt_your)));
             return FALSE;
         }
 
-        to_chat(owner.current, span_notice(I18n.T("We have removed our evolutions from this form, and are now ready to readapt.")));
+        to_chat(owner.current, span_notice(I18n.T(Tx.we_have_removed_our_evolutions_from_this)));
         remove_changeling_powers();
         can_respec -= 1;
         SSblackbox.record_feedback("tally", "changeling_power_purchase", 1, "Readapt");
@@ -577,7 +578,7 @@ public partial class datum_antagonist_changeling : datum_antagonist
             if (Dm.truthy(top_profile.dna.is_same_as(user.dna)) && stored_profiles.len > dna_max)
             {
                 if (Dm.truthy(verbose))
-                    to_chat(user, span_warning(I18n.T("We have reached our capacity to store genetic information! We must transform before absorbing more.")));
+                    to_chat(user, span_warning(I18n.T(Tx.we_have_reached_our_capacity_to_store)));
                 return FALSE;
             }
         }
@@ -585,37 +586,37 @@ public partial class datum_antagonist_changeling : datum_antagonist
         if (!Dm.truthy(target.has_dna()))
         {
             if (Dm.truthy(verbose))
-                to_chat(user, span_warning(I18n.T("[] is not compatible with our biology.", target)));
+                to_chat(user, span_warning(I18n.T(Tx.is_not_compatible_with_our_biology, target)));
             return FALSE;
         }
         if (Dm.truthy(has_profile_with_dna(target.dna)))
         {
             if (Dm.truthy(verbose))
-                to_chat(user, span_warning(I18n.T("We already have this DNA in storage!")));
+                to_chat(user, span_warning(I18n.T(Tx.we_already_have_this_dna_in_storage)));
             return FALSE;
         }
         if (HAS_TRAIT(target, TRAIT_NO_DNA_COPY))
         {
             if (Dm.truthy(verbose))
-                to_chat(user, span_warning(I18n.T("[] is not compatible with our biology.", target)));
+                to_chat(user, span_warning(I18n.T(Tx.is_not_compatible_with_our_biology, target)));
             return FALSE;
         }
         if (HAS_TRAIT(target, TRAIT_BADDNA))
         {
             if (Dm.truthy(verbose))
-                to_chat(user, span_warning(I18n.T("[]'s DNA is ruined beyond usability!", target)));
+                to_chat(user, span_warning(I18n.T(Tx.s_dna_is_ruined_beyond_usability, target)));
             return FALSE;
         }
         if (HAS_TRAIT(target, TRAIT_HUSK))
         {
             if (Dm.truthy(verbose))
-                to_chat(user, span_warning(I18n.T("[]'s body is ruined beyond usability!", target)));
+                to_chat(user, span_warning(I18n.T(Tx.s_body_is_ruined_beyond_usability, target)));
             return FALSE;
         }
         if (!ishuman(target) || HAS_TRAIT(target, TRAIT_LESSER_HUMANOID))//Absorbing monkeys is entirely possible, but it can cause issues with transforming. That's what lesser form is for anyway!
         {
             if (Dm.truthy(verbose))
-                to_chat(user, span_warning(I18n.T("We could gain no benefit from absorbing a lesser creature.")));
+                to_chat(user, span_warning(I18n.T(Tx.we_could_gain_no_benefit_from_absorbing)));
             return FALSE;
         }
 
@@ -923,7 +924,7 @@ public partial class datum_antagonist_changeling : datum_antagonist
     {
         if (!Dm.truthy(stored_profiles.len) || !iscarbon(owner.current))
         {
-            to_chat(admin, span_danger(I18n.T("Resetting DNA failed!")));
+            to_chat(admin, span_danger(I18n.T(Tx.resetting_dna_failed)));
             return;
         }
 
@@ -1087,7 +1088,7 @@ public partial class datum_antagonist_changeling : datum_antagonist
             changeling_win = FALSE;
 
         Dm.append(ref parts, printplayer(owner));
-        Dm.append(ref parts, I18n.T("<b>Genomes Extracted:</b> []<br>", absorbed_count));
+        Dm.append(ref parts, I18n.T(Tx.genomes_extracted, absorbed_count));
 
         if (Dm.truthy(objectives.len))
         {
@@ -1096,15 +1097,15 @@ public partial class datum_antagonist_changeling : datum_antagonist
             {
                 if (!Dm.truthy(objective.check_completion()))
                     changeling_win = FALSE;
-                Dm.append(ref parts, I18n.T("<b>Objective #[]</b>: [] []", count, objective.explanation_text, objective.get_roundend_success_suffix()));
+                Dm.append(ref parts, I18n.T(Tx.objective, count, objective.explanation_text, objective.get_roundend_success_suffix()));
                 count++;
             }
         }
 
         if (Dm.truthy(changeling_win))
-            Dm.append(ref parts, span_greentext(I18n.T("The changeling was successful!")));
+            Dm.append(ref parts, span_greentext(I18n.T(Tx.the_changeling_was_successful)));
         else
-            Dm.append(ref parts, span_redtext(I18n.T("The changeling has failed.")));
+            Dm.append(ref parts, span_redtext(I18n.T(Tx.the_changeling_has_failed)));
 
         return parts.Join("<br>");
     }
@@ -1204,7 +1205,7 @@ public partial class datum_antagonist_changeling_headslug : datum_antagonist_cha
     public override async DmTask greet()
     {
         play_stinger();
-        to_chat(owner, span_bolddanger(I18n.T("You are a fresh changeling birthed from a headslug! You aren't as strong as a normal changeling, as you are newly born.")));
+        to_chat(owner, span_bolddanger(I18n.T(Tx.you_are_a_fresh_changeling_birthed_from)));
         await DmTask.CompletedTask;
     }
 }
@@ -1225,7 +1226,7 @@ public partial class datum_antagonist_changeling_space : datum_antagonist_change
         play_stinger();
         // DEVIATION(DV450): tg sends the greeting to the antagonist datum itself (to_chat(src, ...)), which reaches no client; the
         // port sends it to the changeling's mind, as every other antagonist greeting does.
-        to_chat(owner, span_changeling(I18n.T("Our mind stirs to life, from the depths of an endless slumber...")));
+        to_chat(owner, span_changeling(I18n.T(Tx.our_mind_stirs_to_life_from_the)));
         await DmTask.CompletedTask;
     }
 }

@@ -1,0 +1,37 @@
+# machine draft
+you-the-interface = Вы { $a1 } интерфейс.
+# machine draft
+lock = замок
+# machine draft
+unlock = отпереть
+# machine draft
+already-upgraded = уже улучшено!
+# machine draft
+is-already-linked-to = { CAPITALIZE(CASE($a1, "nom")) } уже связан{ GENDER($a1) ->
+       *[male] {""}
+        [female] а
+        [neuter] о
+        [plural] ы
+    } с { CASE($a2, "ins") }.
+# machine draft
+swipes-through = { CAPITALIZE(CASE($a1, "nom")) } проводит { CASE($a2, "ins") } через { CASE($a3, "acc") }!
+# machine draft
+you-change-the-routing-protocols-allowin = Вы меняете протоколы маршрутизации, позволяя грузовой капсуле приземляться в любом месте станции.
+# machine draft
+no-beacon-found = Маяк не найден
+# machine draft
+print-beacon-for = Напечатать маяк для { CASE($a1, "gen") } { CASE($a2, "gen") }
+# machine draft
+print-beacon-for-2 = Напечатать маяк для { $a1 } { $a2 } ({ $a3 })
+# machine draft
+sales-are-near-instantaneous-please-choo = Продажи происходят почти мгновенно, выбирайте внимательно.
+# machine draft
+beacon-error-beacon-missing = ОШИБКА МАЯКА: МАЯК ОТСУТСТВУЕТ
+# machine draft
+beacon-error-must-be-exposed = ОШИБКА МАЯКА: ДОЛЖЕН БЫТЬ ОТКРЫТ
+# machine draft
+supply-pod-beacon = Маяк грузового стручка №{ $a1 }
+# machine draft
+railgun-recalibrating-stand-by = Рельсотрон перекалибруется. Ожидайте.
+# machine draft
+error-small-crates-may-only-be-purchased = ОШИБКА: Малые ящики могут приобретать только частные счета.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_abductor_machinery_console;
 
 namespace Anomaly.Core.Tg;
 
@@ -86,7 +87,7 @@ public partial class obj_machinery_abductor_console : obj_machinery_abductor
             return dot;
         if (!HAS_MIND_TRAIT(user, TRAIT_ABDUCTOR_TRAINING))
         {
-            to_chat(user, span_warning(I18n.T("You start mashing alien buttons at random!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_start_mashing_alien_buttons_at_rando)));
             if (Dm.truthy(await do_after(user, 100, target: this)))
                 await TeleporterSend();
         }
@@ -278,14 +279,14 @@ public partial class obj_machinery_abductor_console : obj_machinery_abductor
     {
         if (location is not turf_open)
         {
-            to_chat(user, span_warning(I18n.T("That place is not safe for the specimen.")));
+            to_chat(user, span_warning(I18n.T(Tx.that_place_is_not_safe_for_the)));
             return;
         }
 
         if (pad != null)
         {
             pad.teleport_target = location as turf;
-            to_chat(user, span_notice(I18n.T("Location marked as test subject release point.")));
+            to_chat(user, span_notice(I18n.T(Tx.location_marked_as_test_subject_release)));
         }
     }
 
@@ -330,7 +331,7 @@ public partial class obj_machinery_abductor_console : obj_machinery_abductor
     {
         if (Dm.truthy(target.can_block_magic(MAGIC_RESISTANCE_MIND, charge_cost: 0)))
         {
-            await say(I18n.T("Unable to get a proper scan of subject! Something is shielding []'s mind!", target));
+            await say(I18n.T(Tx.unable_to_get_a_proper_scan_of, target));
             return;
         }
         var entry = Dm.@new<datum_icon_snapshot>();
@@ -380,13 +381,13 @@ public partial class obj_machinery_abductor_console : obj_machinery_abductor
     {
         if (tool is obj_item_abductor_gizmo gizmo_tool && AddGizmo(gizmo_tool))
         {
-            to_chat(user, span_notice(I18n.T("You link the tool to the console.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_link_the_tool_to_the_console)));
             return ITEM_INTERACT_SUCCESS;
         }
 
         if (tool is obj_item_clothing_suit_armor_abductor_vest vest_tool && AddVest(vest_tool))
         {
-            to_chat(user, span_notice(I18n.T("You link the vest to the console.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_link_the_vest_to_the_console)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -400,7 +401,7 @@ public partial class obj_machinery_abductor_console : obj_machinery_abductor
         if (experiment != null && experiment.credits >= cost)
         {
             experiment.credits -= cost;
-            await say(I18n.T("Incoming supply!"));
+            await say(I18n.T(Tx.incoming_supply));
             object drop_location = loc;
             if (pad != null)
             {
@@ -415,6 +416,6 @@ public partial class obj_machinery_abductor_console : obj_machinery_abductor
             }
         }
         else
-            await say(I18n.T("Insufficent data!"));
+            await say(I18n.T(Tx.insufficent_data));
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_server;
 
 namespace Anomaly.Core.Tg;
 
@@ -137,13 +138,13 @@ public partial class obj_machinery_rnd_server : obj_machinery_rnd
         if (Dm.truthy(Dm.bitand(machine_stat, EMPED)))
             return "O&F@I*$ - R3*&O$T R@U!R%D";
         else if (Dm.truthy(Dm.bitand(machine_stat, NOPOWER)))
-            return I18n.T("Offline - Server Unpowered");
+            return I18n.T(Tx.offline_server_unpowered);
         else if (Dm.truthy(research_disabled))
-            return I18n.T("Offline - Server Control Disabled");
+            return I18n.T(Tx.offline_server_control_disabled);
         else if (!Dm.truthy(working))
             // If, for some reason, working is FALSE even though we're not emp'd or powerless,
             // We need something to update our working state - such as rebooting the server
-            return I18n.T("Offline - Reboot Required");
+            return I18n.T(Tx.offline_reboot_required);
 
         return SERVER_NOMINAL_TEXT;
     }
@@ -169,7 +170,7 @@ public partial class obj_machinery_rnd_server_master : obj_machinery_rnd_server
     {
         object dot = base.Initialize(mapload, __extra);
         name = Dm.text("\\improper Master ") + name;
-        desc = Dm.text("[]\n[]", desc, I18n.T("It looks incredibly resistant to damage!"));
+        desc = Dm.text("[]\n[]", desc, I18n.T(Tx.it_looks_incredibly_resistant_to_damage));
         source_code_hdd = Dm.@new<obj_item_disk_computer_hdd_theft>(this);
 
         add_overlay("RD-server-objective-stripes");
@@ -190,7 +191,7 @@ public partial class obj_machinery_rnd_server_master : obj_machinery_rnd_server
         object dot = base.get_status_text();
         // Give us a special message if we're nominal, but our hard drive is gone
         if (Dm.eq(dot, SERVER_NOMINAL_TEXT) && source_code_hdd == null)
-            return Dm.text("<font color=orange>[]</font>", I18n.T("Nominal - Hard Drive Missing"));
+            return Dm.text("<font color=orange>[]</font>", I18n.T(Tx.nominal_hard_drive_missing));
         return dot;
     }
 
@@ -200,15 +201,15 @@ public partial class obj_machinery_rnd_server_master : obj_machinery_rnd_server
         DmList dot = await base.examine(user, __extra) as DmList;
 
         if (Dm.eq(deconstruction_state, HDD_PANEL_CLOSED))
-            Dm.append(ref dot, I18n.T("The front panel is closed. You can see some recesses which may have <b>screws</b>."));
+            Dm.append(ref dot, I18n.T(Tx.the_front_panel_is_closed_you_can));
         else if (Dm.eq(deconstruction_state, HDD_PANEL_OPEN))
-            Dm.append(ref dot, I18n.T("The front panel is dangling open. The HDD is in a secure housing. Looks like you'll have to <b>pry</b> it loose."));
+            Dm.append(ref dot, I18n.T(Tx.the_front_panel_is_dangling_open_the));
         else if (Dm.eq(deconstruction_state, HDD_PRIED))
-            Dm.append(ref dot, I18n.T("The front panel is dangling open. The HDD has been pried from its housing. It is still connected by <b>wires</b>."));
+            Dm.append(ref dot, I18n.T(Tx.the_front_panel_is_dangling_open_the_2));
         else if (Dm.eq(deconstruction_state, HDD_CUT_LOOSE))
-            Dm.append(ref dot, I18n.T("The front panel is dangling open. All you can see inside are cut wires and mangled metal."));
+            Dm.append(ref dot, I18n.T(Tx.the_front_panel_is_dangling_open_all));
         else if (Dm.eq(deconstruction_state, HDD_OVERLOADED))
-            Dm.append(ref dot, I18n.T("The front panel is dangling open. The HDD inside is destroyed and the wires are all burned."));
+            Dm.append(ref dot, I18n.T(Tx.the_front_panel_is_dangling_open_the_3));
         return dot;
     }
 
@@ -253,17 +254,17 @@ public partial class obj_machinery_rnd_server_master : obj_machinery_rnd_server
         if (!Dm.eq(deconstruction_state, HDD_PANEL_CLOSED) || Dm.truthy(user.combat_mode))
             return NONE;
 
-        to_chat(user, span_notice(I18n.T("You can see [] screw\\s. You start unscrewing []...", front_panel_screws, Dm.eq(front_panel_screws, 1) ? "it" : "them")));
+        to_chat(user, span_notice(I18n.T(Tx.you_can_see_screw_you_start_unscrewing, front_panel_screws, Dm.eq(front_panel_screws, 1) ? "it" : "them")));
         while (Dm.truthy(await tool.use_tool(this, user, 7.5f * SECONDS, volume: 100)))
         {
             front_panel_screws--;
             if (front_panel_screws > 0)
             {
-                to_chat(user, span_notice(I18n.T("The screw breaks as you remove it. Only [] left...", front_panel_screws)));
+                to_chat(user, span_notice(I18n.T(Tx.the_screw_breaks_as_you_remove_it, front_panel_screws)));
                 continue;
             }
             deconstruction_state = HDD_PANEL_OPEN;
-            to_chat(user, span_notice(I18n.T("You remove the last screw from []'s front panel.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_remove_the_last_screw_from_s, this)));
             add_overlay("RD-server-hdd-panel-open");
             break;
         }
@@ -276,10 +277,10 @@ public partial class obj_machinery_rnd_server_master : obj_machinery_rnd_server
         if (!Dm.eq(deconstruction_state, HDD_PANEL_OPEN) || Dm.truthy(user.combat_mode))
             return FALSE;
 
-        to_chat(user, span_notice(I18n.T("You can see [] in a secure housing behind the front panel. You begin to pry it loose...", source_code_hdd)));
+        to_chat(user, span_notice(I18n.T(Tx.you_can_see_in_a_secure_housing, source_code_hdd)));
         if (Dm.truthy(await tool.use_tool(this, user, 15 * SECONDS, volume: 100)))
         {
-            to_chat(user, span_notice(I18n.T("You destroy the housing, prying [] free.", source_code_hdd)));
+            to_chat(user, span_notice(I18n.T(Tx.you_destroy_the_housing_prying_free, source_code_hdd)));
             deconstruction_state = HDD_PRIED;
         }
         return TRUE;
@@ -291,7 +292,7 @@ public partial class obj_machinery_rnd_server_master : obj_machinery_rnd_server
         if (!Dm.eq(deconstruction_state, HDD_PRIED) || Dm.truthy(user.combat_mode))
             return FALSE;
 
-        to_chat(user, span_notice(I18n.T("There are [] wire\\s connected to []. You start cutting []...", hdd_wires, source_code_hdd, Dm.eq(hdd_wires, 1) ? "it" : "them")));
+        to_chat(user, span_notice(I18n.T(Tx.there_are_wire_connected_to_you_start, hdd_wires, source_code_hdd, Dm.eq(hdd_wires, 1) ? "it" : "them")));
         while (Dm.truthy(await tool.use_tool(this, user, 7.5f * SECONDS, volume: 100)))
         {
             hdd_wires--;
@@ -299,13 +300,13 @@ public partial class obj_machinery_rnd_server_master : obj_machinery_rnd_server
             if (hdd_wires <= 0)
             {
                 deconstruction_state = HDD_CUT_LOOSE;
-                to_chat(user, span_notice(I18n.T("You cut the final wire and remove [].", source_code_hdd)));
+                to_chat(user, span_notice(I18n.T(Tx.you_cut_the_final_wire_and_remove, source_code_hdd)));
                 await try_put_in_hand(source_code_hdd, user);
                 source_code_hdd = null;
                 stored_research.income_modifier *= 0.5f;
                 return TRUE;
             }
-            to_chat(user, span_notice(I18n.T("You delicately cut the wire. [] wire\\s left...", hdd_wires)));
+            to_chat(user, span_notice(I18n.T(Tx.you_delicately_cut_the_wire_wire_left, hdd_wires)));
         }
         return TRUE;
     }

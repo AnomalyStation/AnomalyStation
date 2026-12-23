@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_exports;
 
 namespace Anomaly.Core.Tg;
 
@@ -276,7 +277,7 @@ public partial class datum_export : datum
         object total_value = ex.total_value[this];
         object total_amount = ex.total_amount[this];
 
-        string msg = I18n.T("[] []: Received [] ", total_value, MONEY_NAME, total_amount);
+        string msg = I18n.T(Tx.received, total_value, MONEY_NAME, total_amount);
         if (Dm.num(total_value) > 0)
             msg = "+" + msg;
 

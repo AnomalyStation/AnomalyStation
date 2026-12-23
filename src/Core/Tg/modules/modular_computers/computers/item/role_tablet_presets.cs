@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_computers_item_role_tablet_presets;
 
 namespace Anomaly.Core.Tg;
 
@@ -113,7 +114,7 @@ public partial class obj_item_modular_computer_pda_crew_clown : obj_item_modular
             return TRUE;
         if (!(slipper.get_item_by_slot(ITEM_SLOT_FEET) is obj_item_clothing_shoes_clown_shoes))
         {
-            to_chat(slipper, span_warning(I18n.T("[] failed to slip anyone. Perhaps I shouldn't have abandoned my legacy...", this)));
+            to_chat(slipper, span_warning(I18n.T(Tx.failed_to_slip_anyone_perhaps_i_shouldnt, this)));
             return FALSE;
         }
         return TRUE;
@@ -143,7 +144,7 @@ public partial class obj_item_modular_computer_pda_crew_clown : obj_item_modular
     // tg: code/modules/modular_computers/computers/item/role_tablet_presets.dm:420
     public virtual void after_sitcom_laugh(mob victim = null)
     {
-        victim.visible_message(I18n.T("[] lets out a burst of laughter!", this));
+        victim.visible_message(I18n.T(Tx.lets_out_a_burst_of_laughter, this));
     }
 }
 

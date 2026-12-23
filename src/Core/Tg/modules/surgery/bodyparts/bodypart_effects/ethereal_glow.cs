@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_bodyparts_bodypart_effects_ethereal_glow;
 
 namespace Anomaly.Core.Tg;
 
@@ -146,7 +147,7 @@ public partial class datum_status_effect_grouped_bodypart_effect_ethereal_glow :
             return;
         disrupted = TRUE;
         refresh_light_color();
-        to_chat(source, span_notice(I18n.T("You feel the light of your body leave you.")));
+        to_chat(source, span_notice(I18n.T(Tx.you_feel_the_light_of_your_body)));
         object sw__1 = severity;
         if (Dm.eq(sw__1, EMP_LIGHT))
             _addtimer(Dm.@new<datum_callback>(this, nameof(stop_emp), source), 10 * SECONDS, Dm.bitor(TIMER_UNIQUE, TIMER_OVERRIDE), file: "code/modules/surgery/bodyparts/bodypart_effects/ethereal_glow.dm", line: 121); // We're out for 10 seconds
@@ -160,7 +161,7 @@ public partial class datum_status_effect_grouped_bodypart_effect_ethereal_glow :
     {
         disrupted = TRUE;
         refresh_light_color();
-        to_chat(source, span_warning(I18n.T("Something inside of you crackles in a bad way.")));
+        to_chat(source, span_warning(I18n.T(Tx.something_inside_of_you_crackles_in_a)));
         Waiting.NoSleep(source.take_bodypart_damage(burn: 3, wound_bonus: CANT_WOUND));
         _addtimer(Dm.@new<datum_callback>(this, nameof(stop_emp), source), Dm.num(disrupt_duration), Dm.bitor(TIMER_UNIQUE, TIMER_OVERRIDE), file: "code/modules/surgery/bodyparts/bodypart_effects/ethereal_glow.dm", line: 131);
         return TRUE;
@@ -174,8 +175,8 @@ public partial class datum_status_effect_grouped_bodypart_effect_ethereal_glow :
             return FALSE;
         emageffect = TRUE;
         if (user != null)
-            to_chat(user, span_notice(I18n.T("You tap [] on the back with your card.", source)));
-        source.visible_message(span_danger(I18n.T("[] starts flickering in an array of colors!", source)));
+            to_chat(user, span_notice(I18n.T(Tx.you_tap_on_the_back_with_your, source)));
+        source.visible_message(span_danger(I18n.T(Tx.starts_flickering_in_an_array_of_colors, source)));
         handle_emag();
         // Disco mode for 2 minutes! This doesn't affect the ethereal at all besides either annoying some players, or making someone look badass.
         _addtimer(Dm.@new<datum_callback>(this, nameof(stop_emag), source), 2 * MINUTES, file: "code/modules/surgery/bodyparts/bodypart_effects/ethereal_glow.dm", line: 144);
@@ -196,7 +197,7 @@ public partial class datum_status_effect_grouped_bodypart_effect_ethereal_glow :
     {
         disrupted = FALSE;
         refresh_light_color();
-        to_chat(ethereal, span_notice(I18n.T("You feel more energized as your shine comes back.")));
+        to_chat(ethereal, span_notice(I18n.T(Tx.you_feel_more_energized_as_your_shine)));
     }
 
     // tg: code/modules/surgery/bodyparts/bodypart_effects/ethereal_glow.dm:159
@@ -214,7 +215,7 @@ public partial class datum_status_effect_grouped_bodypart_effect_ethereal_glow :
     {
         emageffect = FALSE;
         refresh_light_color();
-        ethereal.visible_message(span_danger(I18n.T("[] stops flickering and goes back to their normal state!", ethereal)));
+        ethereal.visible_message(span_danger(I18n.T(Tx.stops_flickering_and_goes_back_to_their, ethereal)));
     }
 
     // tg: code/modules/surgery/bodyparts/bodypart_effects/ethereal_glow.dm:171
@@ -249,7 +250,7 @@ public partial class datum_status_effect_grouped_bodypart_effect_ethereal_glow :
         powermult = 1;
         rangemult = 1;
         disrupted = TRUE;
-        to_chat(ethereal, span_warning(I18n.T("Your shine flickers and fades.")));
+        to_chat(ethereal, span_warning(I18n.T(Tx.your_shine_flickers_and_fades)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(stop_emp), ethereal), Dm.num(flare_time), Dm.bitor(TIMER_UNIQUE, TIMER_OVERRIDE), file: "code/modules/surgery/bodyparts/bodypart_effects/ethereal_glow.dm", line: 193);
     }
 

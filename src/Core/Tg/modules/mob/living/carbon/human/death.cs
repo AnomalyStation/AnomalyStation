@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_death;
 
 namespace Anomaly.Core.Tg;
 
@@ -87,9 +88,9 @@ public partial class mob_living_carbon_human : mob_living_carbon
                     Dm.round(blood_volume / BLOOD_VOLUME_NORMAL * 100, 0.1f), reagents_readout()), INVESTIGATE_DEATHS);
             }
         }
-        to_chat(this, span_warning(I18n.T("You have died. Barring complete bodyloss, you can in most cases be revived by other players. If you do not wish to be brought back, use the \"Do Not Resuscitate\" button at the bottom of your screen.")));
+        to_chat(this, span_warning(I18n.T(Tx.you_have_died_barring_complete_bodyloss)));
         if (lag_switch_measure(DISABLE_DEAD_KEYLOOP) && client?.holder == null)
-            to_chat(this, span_warning(I18n.T("Ghost movement is currently disabled by admins. To leave your body use the Ghost verb.")));
+            to_chat(this, span_warning(I18n.T(Tx.ghost_movement_is_currently_disabled_by)));
         return dot;
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_syndicate_monkey_syndicate_monkey;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,7 +45,7 @@ public partial class datum_antagonist_syndicate_monkey : datum_antagonist
         mob monky_master = Dm.arg(__extra, 0) as mob;
         datum_objective_syndicate_monkey objective = Dm.@new<datum_objective_syndicate_monkey>();
         objective.monky_master = monky_master as mob_living;
-        objective.explanation_text = I18n.T("You are a badass monkey syndicate agent. Protect and obey all of your master []'s orders!", monky_master);
+        objective.explanation_text = I18n.T(Tx.you_are_a_badass_monkey_syndicate_agent, monky_master);
         objective.owner = owner;
         objectives.Add(objective);
     }

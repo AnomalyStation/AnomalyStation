@@ -1,0 +1,11 @@
+need-2-tickets = need 2 tickets!
+prize-claimed = prize claimed
+cabinet-reset = cabinet reset
+inputs-an-intense-cheat-code = { $a1 } inputs an intense cheat code!
+you-hear-a-flurry-of-buttons-being = You hear a flurry of buttons being pressed.
+code-activated-extra-prizes = CODE ACTIVATED: EXTRA PRIZES.
+dispenses-woah-a-gun-way-past-cool = { $a1 } dispenses.. woah, a gun! Way past cool.
+you-hear-a-chime-and-a-shot = You hear a chime and a shot.
+dispenses = { $a1 } dispenses { $a2 }!
+you-hear-a-chime-and-a-clunk = You hear a chime and a clunk.
+dispenses-ticket = { $a1 } dispenses { $a2 } ticket\s!

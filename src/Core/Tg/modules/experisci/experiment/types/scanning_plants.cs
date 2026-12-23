@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_experisci_experiment_types_scanning_plants;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class datum_experiment_scanning_random_plants : datum_experiment_
     // tg: code/modules/experisci/experiment/types/scanning_plants.dm:20
     public override async DmTask<object> serialize_progress_stage(Type target = null, DmList seen_instances = null)
     {
-        return EXPERIMENT_PROG_INT(I18n.T("Scan samples of a harvested plant."),
+        return EXPERIMENT_PROG_INT(I18n.T(Tx.scan_samples_of_a_harvested_plant),
             Dm.truthy(Dm.bitand(traits, EXPERIMENT_TRAIT_DESTRUCTIVE)) ? scanned[target] : seen_instances.len, required_atoms[target]);
     }
 }
@@ -50,7 +51,7 @@ public partial class datum_experiment_scanning_random_plants_traits : datum_expe
         if (Dm.truthy(possible_plant_genes.len))
         {
             if (((obj_item_seeds)crop.seed).get_gene(required_genes[typepath]) == null)
-                await experiment_handler.announce_message(I18n.T("Scanned plant is missing required genetics. Please scan a plant with the proper genetics."));
+                await experiment_handler.announce_message(I18n.T(Tx.scanned_plant_is_missing_required_geneti));
             return (await base.final_contributing_index_checks(experiment_handler, target, typepath) is var and__1 && !Dm.truthy(and__1) ? and__1 : Dm.num(((obj_item_seeds)crop.seed).get_gene(required_genes[typepath]) != null));
         }
         return await base.final_contributing_index_checks(experiment_handler, target, typepath);
@@ -62,7 +63,7 @@ public partial class datum_experiment_scanning_random_plants_traits : datum_expe
         if (Dm.truthy(possible_plant_genes.len))
         {
             Type gene = required_genes[target] as Type;
-            return EXPERIMENT_PROG_INT(I18n.T("Scan samples of harvested plants with the trait: [].", Dm.initial(gene, (datum_plant_gene p) => p.name)),
+            return EXPERIMENT_PROG_INT(I18n.T(Tx.scan_samples_of_harvested_plants_with_th, Dm.initial(gene, (datum_plant_gene p) => p.name)),
                 Dm.truthy(Dm.bitand(traits, EXPERIMENT_TRAIT_DESTRUCTIVE)) ? scanned[target] : seen_instances.len, required_atoms[target]);
         }
         return null;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_meteor_heart_chasing_spikes;
 
 namespace Anomaly.Core.Tg;
 
@@ -95,7 +96,7 @@ public partial class obj_effect_temp_visual_emerging_ground_spike : obj_effect_t
 
         object target_zone = Dm.truthy(victim.resting) ? BODY_ZONE_CHEST : pick_weight(standing_damage_zones);
         await victim.apply_damage(impale_damage, damagetype: BRUTE, def_zone: target_zone, wound_bonus: impale_wound_bonus, sharpness: SHARP_POINTY);
-        to_chat(victim, span_userdanger(I18n.T("You've been impaled by \\a []!", this)));
+        to_chat(victim, span_userdanger(I18n.T(Tx.youve_been_impaled_by, this)));
         return TRUE;
     }
 }

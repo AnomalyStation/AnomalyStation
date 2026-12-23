@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_AI_modules_supplied;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class obj_item_ai_module_law_supplied_safeguard : obj_item_ai_mod
     {
         if (!Dm.truthy(targetName))
         {
-            to_chat(user, span_warning(I18n.T("No name detected on module, please enter one.")));
+            to_chat(user, span_warning(I18n.T(Tx.no_name_detected_on_module_please_enter)));
             return FALSE;
         }
         return TRUE;

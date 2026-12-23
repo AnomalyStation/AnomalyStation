@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_weightlessness;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,13 +29,13 @@ public partial class datum_disease_weightlessness : datum_disease
         if (stage == 1)
         {
             if (SPT_PROB(1, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("You almost lose your balance for a second.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_almost_lose_your_balance_for_a)));
         }
         else if (stage == 2)
         {
             if (SPT_PROB(3, seconds_per_tick) && !HAS_TRAIT_FROM(affected_mob, TRAIT_MOVE_FLOATING, NO_GRAVITY_TRAIT))
             {
-                to_chat(affected_mob, span_danger(I18n.T("You feel yourself lift off the ground.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_feel_yourself_lift_off_the_ground)));
                 await ((datum_reagents)affected_mob.reagents).add_reagent(typeof(datum_reagent_gravitum), 1);
             }
         }
@@ -43,12 +44,12 @@ public partial class datum_disease_weightlessness : datum_disease
         {
             if (SPT_PROB(3, seconds_per_tick) && !Dm.truthy(affected_mob.has_quirk(typeof(datum_quirk_spacer_born))))
             {
-                to_chat(affected_mob, span_danger(I18n.T("You feel sick as the world starts moving around you.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_feel_sick_as_the_world_starts)));
                 await affected_mob.adjust_confusion(3 * SECONDS);
             }
             if (SPT_PROB(8, seconds_per_tick) && !HAS_TRAIT_FROM(affected_mob, TRAIT_MOVE_FLOATING, NO_GRAVITY_TRAIT))
             {
-                to_chat(affected_mob, span_danger(I18n.T("You suddenly lift off the ground.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_suddenly_lift_off_the_ground)));
                 await ((datum_reagents)affected_mob.reagents).add_reagent(typeof(datum_reagent_gravitum), 5);
             }
         }
@@ -61,6 +62,6 @@ public partial class datum_disease_weightlessness : datum_disease
         mob_living_carbon affected_mob__cure = affected_mob; // the parent's qdel clears affected_mob before tg's lines below read it (DV559)
         await base.cure(add_resistance);
         await affected_mob__cure.vomit(VOMIT_CATEGORY_DEFAULT, lost_nutrition: 95, purge_ratio: 0.4f);
-        to_chat(affected_mob__cure, span_danger(I18n.T("You fall to the floor as your body stops rejecting gravity.")));
+        to_chat(affected_mob__cure, span_danger(I18n.T(Tx.you_fall_to_the_floor_as_your)));
     }
 }

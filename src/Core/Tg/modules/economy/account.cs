@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_economy_account;
 
 namespace Anomaly.Core.Tg;
 
@@ -126,7 +127,7 @@ public partial class datum_bank_account : datum
             }
         }
         else if (Dm.eq(var_name, nameof(account_balance)))
-            add_log_to_history(Dm.num(var_value) - old_balance, I18n.T("Nanotrasen: Moderator Action"));
+            add_log_to_history(Dm.num(var_value) - old_balance, I18n.T(Tx.nanotrasen_moderator_action));
         return dot;
     }
 
@@ -204,11 +205,11 @@ public partial class datum_bank_account : datum
         float amount_to_pay = min(Dm.num(amount), account_debt);
         if (Dm.truthy(is_payment))
         {
-            if (!Dm.truthy(adjust_money(-Dm.num(amount), I18n.T("Other: Debt Payment"))))
+            if (!Dm.truthy(adjust_money(-Dm.num(amount), I18n.T(Tx.other_debt_payment))))
                 return 0;
         }
         else
-            add_log_to_history(-Dm.num(amount), I18n.T("Other: Debt Collection"));
+            add_log_to_history(-Dm.num(amount), I18n.T(Tx.other_debt_collection));
         log_econ(Dm.text("[] [] were removed from []'s bank account to pay a debt of []", amount_to_pay, MONEY_NAME, account_holder, account_debt));
         account_debt -= amount_to_pay;
         SEND_SIGNAL(COMSIG_BANK_ACCOUNT_DEBT_PAID, Dm.list(this));
@@ -227,12 +228,12 @@ public partial class datum_bank_account : datum
     {
         if (from.has_money(amount))
         {
-            string reason_to = I18n.T("Transfer: From []", from.account_holder);
-            string reason_from = I18n.T("Transfer: To []", account_holder);
+            string reason_to = I18n.T(Tx.transfer_from, from.account_holder);
+            string reason_from = I18n.T(Tx.transfer_to, account_holder);
 
             if (Dm.@in(from, SSeconomy.departmental_accounts)) // IS_DEPARTMENTAL_ACCOUNT (__DEFINES/economy.dm:49), inline (rules 11.1)
             {
-                reason_to = I18n.T("Nanotrasen: Salary");
+                reason_to = I18n.T(Tx.nanotrasen_salary);
                 reason_from = "";
             }
 
@@ -265,7 +266,7 @@ public partial class datum_bank_account : datum
     {
         free ??= FALSE;
         skippable ??= FALSE;
-        @event ??= I18n.T("Payday");
+        @event ??= I18n.T(Tx.payday);
         if (account_job == null)
             return FALSE;
 
@@ -287,7 +288,7 @@ public partial class datum_bank_account : datum
             money_to_transfer = clamp(money_to_transfer, 0, PAYCHECK_CREW); //We want to limit single, passive paychecks to regular crew income.
         if (Dm.truthy(free))
         {
-            adjust_money(money_to_transfer, I18n.T("Nanotrasen: Shift Payment"));
+            adjust_money(money_to_transfer, I18n.T(Tx.nanotrasen_shift_payment));
             SSblackbox.record_feedback("amount", "free_income", money_to_transfer);
             SSeconomy.station_target += money_to_transfer;
             log_econ(Dm.text("[] [] were given to []'s account from income.", money_to_transfer, MONEY_NAME, this.account_holder));
@@ -296,15 +297,15 @@ public partial class datum_bank_account : datum
         datum_bank_account department_account = SSeconomy.get_dep_account(account_job.paycheck_department);
         if (department_account == null)
         {
-            await bank_card_talk(I18n.T("ERROR: [] aborted, unable to contact departmental account.", @event));
+            await bank_card_talk(I18n.T(Tx.error_aborted_unable_to_contact_departme, @event));
             return FALSE;
         }
         if (!Dm.truthy(transfer_money(department_account, money_to_transfer)))
         {
-            await bank_card_talk(I18n.T("ERROR: [] aborted, departmental funds insufficient.", @event));
+            await bank_card_talk(I18n.T(Tx.error_aborted_departmental_funds_insuffi, @event));
             return FALSE;
         }
-        await bank_card_talk(I18n.T("[] processed, account now holds [] [].", @event, account_balance, MONEY_SYMBOL));
+        await bank_card_talk(I18n.T(Tx.processed_account_now_holds, @event, account_balance, MONEY_SYMBOL));
         return TRUE;
     }
 

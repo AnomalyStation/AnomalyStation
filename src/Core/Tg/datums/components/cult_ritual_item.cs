@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_cult_ritual_item;
 
 namespace Anomaly.Core.Tg;
 
@@ -99,7 +100,7 @@ public partial class datum_component_cult_ritual_item : datum_component
 
         if (Dm.truthy(drawing_a_rune))
         {
-            to_chat(user, span_warning(I18n.T("You are already drawing a rune.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_are_already_drawing_a_rune)));
             return null;
         }
 
@@ -164,7 +165,7 @@ public partial class datum_component_cult_ritual_item : datum_component
     // tg: code/datums/components/cult_ritual_item.dm:156
     public virtual async DmTask do_purge_holywater(mob_living target = null, mob_living cultist = null)
     {
-        to_chat(cultist, span_cult(I18n.T("You remove the taint from [] using [].", target, parent)));
+        to_chat(cultist, span_cult(I18n.T(Tx.you_remove_the_taint_from_using, target, parent)));
         object holy_to_unholy = ((datum_reagents)target.reagents).get_reagent_amount(typeof(datum_reagent_water_holywater));
         await ((datum_reagents)target.reagents).del_reagent(typeof(datum_reagent_water_holywater));
         // For carbonss we also want to clear out the stomach of any holywater
@@ -187,8 +188,8 @@ public partial class datum_component_cult_ritual_item : datum_component
     {
         playsound(cult_girder, "sound/items/weapons/resonator_blast.ogg", 40, TRUE, ignore_walls: FALSE);
         cultist.visible_message(
-            span_warning(I18n.T("[] strikes [] with []!", cultist, cult_girder, parent)),
-            span_notice(I18n.T("You demolish [].", cult_girder)));
+            span_warning(I18n.T(Tx.strikes_with, cultist, cult_girder, parent)),
+            span_notice(I18n.T(Tx.you_demolish, cult_girder)));
         Dm.@new<obj_item_stack_sheet_runed_metal>(cult_girder.drop_location());
         qdel(cult_girder);
         await DmTask.CompletedTask;
@@ -200,7 +201,7 @@ public partial class datum_component_cult_ritual_item : datum_component
     {
         playsound(cult_structure, "sound/items/deconstruct.ogg", 30, TRUE, ignore_walls: FALSE);
         await cult_structure.set_anchored(!Dm.truthy(cult_structure.anchored));
-        to_chat(cultist, span_notice(I18n.T("You [] [] [] the floor.", Dm.truthy(cult_structure.anchored) ? "secure" : "unsecure", cult_structure,
+        to_chat(cultist, span_notice(I18n.T(Tx.you_the_floor, Dm.truthy(cult_structure.anchored) ? "secure" : "unsecure", cult_structure,
             Dm.truthy(cult_structure.anchored) ? "to" : "from")));
     }
 
@@ -233,7 +234,7 @@ public partial class datum_component_cult_ritual_item : datum_component
             message_admins(Dm.text("[] erased a [] rune with [].", ADMIN_LOOKUPFLW(cultist), rune.cultist_name, parent));
         }
 
-        to_chat(cultist, span_notice(I18n.T("You carefully erase the [] rune.", LOWER_TEXT(rune.cultist_name))));
+        to_chat(cultist, span_notice(I18n.T(Tx.you_carefully_erase_the_rune, LOWER_TEXT(rune.cultist_name))));
         qdel(rune);
     }
 
@@ -265,7 +266,7 @@ public partial class datum_component_cult_ritual_item : datum_component
 
         if (Dm.length(GLOB.rune_types) == 0)
         {
-            to_chat(cultist, span_cult(I18n.T("There appears to be no runes to scribe. Contact your god about this!")));
+            to_chat(cultist, span_cult(I18n.T(Tx.there_appears_to_be_no_runes_to)));
             _stack_trace(Dm.text("[] - [] attempted to scribe a rune, but the global rune list is empty!", type, cultist), "code/datums/components/cult_ritual_item.dm", 260);
             return FALSE;
         }
@@ -301,7 +302,7 @@ public partial class datum_component_cult_ritual_item : datum_component
 
         if (typeof(obj_effect_rune_summon).IsAssignableFrom(rune_to_scribe) && (!Dm.truthy(is_station_level(our_turf.z)) || get_area(cultist) is area_space))
         {
-            to_chat(cultist, span_cult_italic(I18n.T("The veil is not weak enough here to summon a cultist, you must be on station!")));
+            to_chat(cultist, span_cult_italic(I18n.T(Tx.the_veil_is_not_weak_enough_here)));
             return null;
         }
 
@@ -310,7 +311,7 @@ public partial class datum_component_cult_ritual_item : datum_component
             if (Dm.num(world.time) - Dm.num(SSticker.round_start_time) <= 6000)
             {
                 float wait = 6000 - (Dm.num(world.time) - Dm.num(SSticker.round_start_time));
-                to_chat(cultist, span_cult_italic(I18n.T("The veil is not yet weak enough for this rune - it will be available in [].", DisplayTimeText(wait))));
+                to_chat(cultist, span_cult_italic(I18n.T(Tx.the_veil_is_not_yet_weak_enough, DisplayTimeText(wait))));
                 return null;
             }
             if (!check_if_in_ritual_site(cultist, user_team, true))
@@ -327,10 +328,10 @@ public partial class datum_component_cult_ritual_item : datum_component
         bool can_have_blood = Dm.truthy(CAN_HAVE_BLOOD(cultist));
 
         cultist.visible_message(
-            span_warning(I18n.T("[] []!", cultist, can_have_blood
+            span_warning(I18n.T(Tx.text, cultist, can_have_blood
                 ? Dm.text("cuts open [] arm and begins writing in [] own blood", cultist.p_their(), cultist.p_their())
                 : "begins sketching out a strange design")),
-            span_cult(I18n.T("You [] begin drawing a sigil of the Geometer.", can_have_blood ? "slice open your arm and " : "")));
+            span_cult(I18n.T(Tx.you_begin_drawing_a_sigil_of_the, can_have_blood ? "slice open your arm and " : "")));
 
         if (can_have_blood)
             await cultist.apply_damage(Dm.num(Dm.initial(rune_to_scribe, (obj_effect_rune p) => p.scribe_damage)), BRUTE, pick(GLOB.arm_zones), wound_bonus: CANT_WOUND); // *cuts arm* *bone explodes* ever have one of those days?
@@ -364,14 +365,14 @@ public partial class datum_component_cult_ritual_item : datum_component
         }
 
         cultist.visible_message(
-            span_warning(I18n.T("[] creates a strange circle[].", cultist, can_have_blood ? Dm.text(" in [] own blood", cultist.p_their()) : "")),
-            span_cult(I18n.T("You finish drawing the arcane markings of the Geometer.")));
+            span_warning(I18n.T(Tx.creates_a_strange_circle, cultist, can_have_blood ? Dm.text(" in [] own blood", cultist.p_their()) : "")),
+            span_cult(I18n.T(Tx.you_finish_drawing_the_arcane_markings_o)));
 
         cleanup_shields();
         var made_rune = Dm.@new(rune_to_scribe, our_turf, chosen_keyword) as obj_effect_rune;
         await made_rune.add_mob_blood(cultist);
 
-        to_chat(cultist, span_cult(I18n.T("The [] rune []", LOWER_TEXT(made_rune.cultist_name), made_rune.cultist_desc)));
+        to_chat(cultist, span_cult(I18n.T(Tx.the_rune, LOWER_TEXT(made_rune.cultist_name), made_rune.cultist_desc)));
         cultist.log_message(Dm.text("scribed \\a [] rune using [] ([])", LOWER_TEXT(made_rune.cultist_name), parent, parent.GetType()), LOG_GAME);
         SSblackbox.record_feedback("tally", "cult_runes_scribed", 1, made_rune.cultist_name);
 
@@ -388,18 +389,18 @@ public partial class datum_component_cult_ritual_item : datum_component
             return FALSE;
         if (sac_objective != null && !Dm.truthy(sac_objective.check_completion()))
         {
-            to_chat(cultist, span_warning(I18n.T("The sacrifice is not complete. The portal would lack the power to open if you tried!")));
+            to_chat(cultist, span_warning(I18n.T(Tx.the_sacrifice_is_not_complete_the_portal)));
             return FALSE;
         }
         if (Dm.truthy(summon_objective.check_completion()))
         {
-            to_chat(cultist, span_cult_large(I18n.T("\"I am already here. There is no need to try to summon me now.\"")));
+            to_chat(cultist, span_cult_large(I18n.T(Tx.i_am_already_here_there_is_no)));
             return FALSE;
         }
         object confirm_final = await tgui_alert(cultist, "This is the FINAL step to summon Nar'Sie; it is a long, painful ritual and the crew will be alerted to your presence.", "Are you prepared for the final battle?", Dm.list("My life for Nar'Sie!", "No"));
         if (Dm.eq(confirm_final, "No"))
         {
-            to_chat(cultist, span_cult(I18n.T("You decide to prepare further before scribing the rune.")));
+            to_chat(cultist, span_cult(I18n.T(Tx.you_decide_to_prepare_further_before_scr)));
             return null;
         }
         if (!check_if_in_ritual_site(cultist, cult_team))
@@ -452,7 +453,7 @@ public partial class datum_component_cult_ritual_item : datum_component
     {
         if (!Dm.truthy(IS_CULTIST(cultist)))
         {
-            to_chat(cultist, span_warning(I18n.T("[] is covered in unintelligible shapes and markings.", tool)));
+            to_chat(cultist, span_warning(I18n.T(Tx.is_covered_in_unintelligible_shapes_and, tool)));
             return false;
         }
 
@@ -461,7 +462,7 @@ public partial class datum_component_cult_ritual_item : datum_component
 
         if (Dm.truthy(cultist.incapacitated) || cultist.stat == DEAD)
         {
-            to_chat(cultist, span_warning(I18n.T("You can't draw a rune right now.")));
+            to_chat(cultist, span_warning(I18n.T(Tx.you_cant_draw_a_rune_right_now)));
             return false;
         }
 
@@ -477,20 +478,20 @@ public partial class datum_component_cult_ritual_item : datum_component
     {
         if (isspaceturf(target))
         {
-            to_chat(cultist, span_warning(I18n.T("You cannot scribe runes in space!")));
+            to_chat(cultist, span_warning(I18n.T(Tx.you_cannot_scribe_runes_in_space)));
             return false;
         }
 
         if (Dm.locate<obj_effect_rune>(target) != null)
         {
-            to_chat(cultist, span_cult(I18n.T("There is already a rune here.")));
+            to_chat(cultist, span_cult(I18n.T(Tx.there_is_already_a_rune_here)));
             return false;
         }
 
         area our_area = get_area(target) as area;
         if ((!Dm.truthy(is_station_level(target.z)) && !Dm.truthy(is_mining_level(target.z))) || (our_area != null && ((int)Dm.num(our_area.area_flags) & CULT_PERMITTED) == 0))
         {
-            to_chat(cultist, span_warning(I18n.T("The veil is not weak enough here.")));
+            to_chat(cultist, span_warning(I18n.T(Tx.the_veil_is_not_weak_enough_here_2)));
             return false;
         }
 
@@ -505,19 +506,19 @@ public partial class datum_component_cult_ritual_item : datum_component
         area our_area = get_area(cultist) as area;
         if (summon_objective == null)
         {
-            to_chat(cultist, span_warning(I18n.T("There are no ritual sites on this station to scribe this rune!")));
+            to_chat(cultist, span_warning(I18n.T(Tx.there_are_no_ritual_sites_on_this)));
             return false;
         }
 
         if (!Dm.@in(our_area, summon_objective.summon_spots))
         {
-            to_chat(cultist, span_warning(I18n.T("This veil is not weak enough here - it can only be scribed in []!", english_list(summon_objective.summon_spots))));
+            to_chat(cultist, span_warning(I18n.T(Tx.this_veil_is_not_weak_enough_here, english_list(summon_objective.summon_spots))));
             return false;
         }
 
         if (fail_if_last_site && Dm.length(summon_objective.summon_spots) <= 1)
         {
-            to_chat(cultist, span_warning(I18n.T("This rune cannot be scribed here - the ritual site must be reserved for the final summoning!")));
+            to_chat(cultist, span_warning(I18n.T(Tx.this_rune_cannot_be_scribed_here_the)));
             return false;
         }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_components_binary_devices_volume_pump;
 
 namespace Anomaly.Core.Tg;
 
@@ -153,9 +154,9 @@ public partial class obj_machinery_atmospherics_components_binary_volume_pump : 
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Its pressure limits could be []abled with a <b>multitool</b>.", Dm.truthy(overclocked) ? I18n.T("en") : I18n.T("dis"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_pressure_limits_could_be_abled_with, Dm.truthy(overclocked) ? I18n.T(Tx.en) : I18n.T(Tx.dis))));
         if (Dm.truthy(overclocked))
-            Dm.append(ref dot, I18n.T("Its warning light is on[]", Dm.truthy(on) ? I18n.T(" and it's spewing gas!") : "."));
+            Dm.append(ref dot, I18n.T(Tx.its_warning_light_is_on, Dm.truthy(on) ? I18n.T(Tx.and_its_spewing_gas) : "."));
         return dot;
     }
 
@@ -222,12 +223,12 @@ public partial class obj_machinery_atmospherics_components_binary_volume_pump : 
         if (!Dm.truthy(overclocked))
         {
             overclocked = TRUE;
-            to_chat(user, I18n.T("The pump makes a grinding noise and air starts to hiss out as you disable its pressure limits."));
+            to_chat(user, I18n.T(Tx.the_pump_makes_a_grinding_noise_and));
         }
         else
         {
             overclocked = FALSE;
-            to_chat(user, I18n.T("The pump quiets down as you turn its limiters back on."));
+            to_chat(user, I18n.T(Tx.the_pump_quiets_down_as_you_turn));
         }
         update_appearance(UPDATE_ICON);
         return TRUE;

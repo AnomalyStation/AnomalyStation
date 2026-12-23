@@ -1,0 +1,11 @@
+nanotrasen-moderator-action = Nanotrasen: Moderator Action
+other-debt-payment = Other: Debt Payment
+other-debt-collection = Other: Debt Collection
+transfer-from = Transfer: From { $a1 }
+transfer-to = Transfer: To { $a1 }
+nanotrasen-salary = Nanotrasen: Salary
+payday = Payday
+nanotrasen-shift-payment = Nanotrasen: Shift Payment
+error-aborted-unable-to-contact-departme = ERROR: { $a1 } aborted, unable to contact departmental account.
+error-aborted-departmental-funds-insuffi = ERROR: { $a1 } aborted, departmental funds insufficient.
+processed-account-now-holds = { $a1 } processed, account now holds { $a2 } { $a3 }.

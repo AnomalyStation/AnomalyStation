@@ -1,0 +1,17 @@
+is-empty = { $a1 } is empty!
+you-take-out-of = You take { $a1 } out of \the { $a2 }.
+has-already-been-used = { $a1 } has already been used!
+you-switch-the-chemical-analyzer-to-prov = You switch the chemical analyzer to provide a detailed description of each reagent.
+you-switch-the-chemical-analyzer-to-not = You switch the chemical analyzer to not include reagent descriptions in its report.
+lights-up-the = { $a1 } lights up the { $a2 }.
+you-heat-up-the-with-the = You heat up the { $a1 } with the { $a2 }.
+is-empty-and-cant-be-poured = { $a1 } is empty and can't be poured!
+is-full = { $a1 } is full.
+you-fill-with-unit-of-the-contents = You fill { $a1 } with { $a2 } unit{ $a3 } of the contents of { $a4 }.
+heats-up = { $a1 } heats up { $a2 }.
+you-heat-up = You heat up { $a1 }.
+lights-up = { $a1 } lights up { $a2 }.
+you-light-up = You light up { $a1 }.
+snuffs-out-s-flame = { $a1 } snuffs out { $a2 }'s flame.
+you-add-the-to = You add the { $a1 } to { $a2 }.
+you-remove-the-from = You remove the { $a1 } from { $a2 }.

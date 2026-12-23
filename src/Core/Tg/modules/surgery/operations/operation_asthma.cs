@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_asthma;
 
 namespace Anomaly.Core.Tg;
 
@@ -17,7 +18,7 @@ public partial class datum_surgery_operation_organ_asthmatic_bypass : datum_surg
     // tg: code/modules/surgery/operations/operation_asthma.dm:20
     public override object all_required_strings()
     {
-        return Dm.add(Dm.list(I18n.T("the patient must be asthmatic")), base.all_required_strings());
+        return Dm.add(Dm.list(I18n.T(Tx.the_patient_must_be_asthmatic)), base.all_required_strings());
     }
 
     // tg: code/modules/surgery/operations/operation_asthma.dm:23
@@ -36,10 +37,10 @@ public partial class datum_surgery_operation_organ_asthmatic_bypass : datum_surg
         display_results(
             surgeon,
             organ.owner,
-            span_notice(I18n.T("You begin to stretch []'s windpipe, trying your best to avoid nearby blood vessels...", organ.owner)),
-            span_notice(I18n.T("[] begins to stretch []'s windpipe, taking care to avoid any nearby blood vessels.", surgeon, organ.owner)),
-            span_notice(I18n.T("[] begins to stretch []'s windpipe.", surgeon, organ.owner)));
-        await display_pain(organ.owner, I18n.T("You feel an agonizing stretching sensation in your neck!"));
+            span_notice(I18n.T(Tx.you_begin_to_stretch_s_windpipe_trying, organ.owner)),
+            span_notice(I18n.T(Tx.begins_to_stretch_s_windpipe_taking_care, surgeon, organ.owner)),
+            span_notice(I18n.T(Tx.begins_to_stretch_s_windpipe, surgeon, organ.owner)));
+        await display_pain(organ.owner, I18n.T(Tx.you_feel_an_agonizing_stretching_sensati));
     }
 
     // tg: code/modules/surgery/operations/operation_asthma.dm:38
@@ -55,9 +56,9 @@ public partial class datum_surgery_operation_organ_asthmatic_bypass : datum_surg
         display_results(
             surgeon,
             organ.owner,
-            span_notice(I18n.T("You stretch []'s windpipe with [], managing to avoid the nearby blood vessels.", organ.owner, tool)),
-            span_notice(I18n.T("[] succeeds at stretching []'s windpipe with [], avoiding the nearby blood vessels.", surgeon, organ.owner, tool)),
-            span_notice(I18n.T("[] finishes stretching []'s windpipe.", surgeon, organ.owner)));
+            span_notice(I18n.T(Tx.you_stretch_s_windpipe_with_managing_to, organ.owner, tool)),
+            span_notice(I18n.T(Tx.succeeds_at_stretching_s_windpipe_with_a, surgeon, organ.owner, tool)),
+            span_notice(I18n.T(Tx.finishes_stretching_s_windpipe, surgeon, organ.owner)));
         return null;
     }
 
@@ -74,9 +75,9 @@ public partial class datum_surgery_operation_organ_asthmatic_bypass : datum_surg
         display_results(
             surgeon,
             organ.owner,
-            span_warning(I18n.T("You stretch []'s windpipe with [], but accidentally clip a few arteries!", organ.owner, tool)),
-            span_warning(I18n.T("[] succeeds at stretching []'s windpipe with [], but accidentally clips a few arteries!", surgeon, organ.owner, tool)),
-            span_warning(I18n.T("[] finishes stretching []'s windpipe, but screws up!", surgeon, organ.owner)));
+            span_warning(I18n.T(Tx.you_stretch_s_windpipe_with_but_accident, organ.owner, tool)),
+            span_warning(I18n.T(Tx.succeeds_at_stretching_s_windpipe_with_b, surgeon, organ.owner, tool)),
+            span_warning(I18n.T(Tx.finishes_stretching_s_windpipe_but_screw, surgeon, organ.owner)));
 
         organ.owner.losebreath++;
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_projectile_magic;
 
 namespace Anomaly.Core.Tg;
 
@@ -54,7 +55,7 @@ public partial class obj_projectile_magic : obj_projectile
             var victim = (mob_living)target;
             if (Dm.truthy(victim.can_block_magic(antimagic_flags, antimagic_charge_cost)))
             {
-                visible_message(span_warning(I18n.T("[] fizzles on contact with []!", this, victim)));
+                visible_message(span_warning(I18n.T(Tx.fizzles_on_contact_with, this, victim)));
                 return PROJECTILE_DELETE_WITHOUT_HITTING;
             }
         }
@@ -66,7 +67,7 @@ public partial class obj_projectile_magic : obj_projectile
                 return dot;
             if (Dm.truthy(plant_tray.myseed.get_gene(typeof(datum_plant_gene_trait_anti_magic))))
             {
-                visible_message(span_warning(I18n.T("[] fizzles on contact with []!", this, plant_tray)));
+                visible_message(span_warning(I18n.T(Tx.fizzles_on_contact_with, this, plant_tray)));
                 return PROJECTILE_DELETE_WITHOUT_HITTING;
             }
         }

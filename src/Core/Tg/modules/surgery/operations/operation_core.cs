@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_core;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class datum_surgery_operation_basic_core_removal : datum_surgery_
     // tg: code/modules/surgery/operations/operation_core.dm:18
     public override object all_required_strings()
     {
-        return Dm.add(Dm.list(I18n.T("operate on a deceased slime")), base.all_required_strings());
+        return Dm.add(Dm.list(I18n.T(Tx.operate_on_a_deceased_slime)), base.all_required_strings());
     }
 
     // tg: code/modules/surgery/operations/operation_core.dm:21
@@ -40,9 +41,9 @@ public partial class datum_surgery_operation_basic_core_removal : datum_surgery_
         display_results(
             surgeon,
             patient,
-            span_notice(I18n.T("You begin to extract []'s core...", patient)),
-            span_notice(I18n.T("[] begins to extract []'s core.", surgeon, patient)),
-            span_notice(I18n.T("[] begins to extract []'s core.", surgeon, patient)));
+            span_notice(I18n.T(Tx.you_begin_to_extract_s_core, patient)),
+            span_notice(I18n.T(Tx.begins_to_extract_s_core, surgeon, patient)),
+            span_notice(I18n.T(Tx.begins_to_extract_s_core, surgeon, patient)));
     }
 
     // tg: code/modules/surgery/operations/operation_core.dm:32
@@ -55,12 +56,12 @@ public partial class datum_surgery_operation_basic_core_removal : datum_surgery_
             display_results(
                 surgeon,
                 patient,
-                span_notice(I18n.T("You successfully extract [] core[] from [].", core_count, core_count == 1 ? "" : "s", patient)),
-                span_notice(I18n.T("[] successfully extracts [] core[] from []!", surgeon, core_count, core_count == 1 ? "" : "s", patient)),
-                span_notice(I18n.T("[] successfully extracts [] core[] from []!", surgeon, core_count, core_count == 1 ? "" : "s", patient)));
+                span_notice(I18n.T(Tx.you_successfully_extract_core_from, core_count, core_count == 1 ? "" : "s", patient)),
+                span_notice(I18n.T(Tx.successfully_extracts_core_from, surgeon, core_count, core_count == 1 ? "" : "s", patient)),
+                span_notice(I18n.T(Tx.successfully_extracts_core_from, surgeon, core_count, core_count == 1 ? "" : "s", patient)));
         }
         else
-            to_chat(surgeon, span_warning(I18n.T("There aren't any cores left in []!", patient)));
+            to_chat(surgeon, span_warning(I18n.T(Tx.there_arent_any_cores_left_in, patient)));
         return null;
     }
 }

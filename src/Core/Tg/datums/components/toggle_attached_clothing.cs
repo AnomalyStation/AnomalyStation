@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_toggle_attached_clothing;
 
 namespace Anomaly.Core.Tg;
 
@@ -143,12 +144,12 @@ public partial class datum_component_toggle_attached_clothing : datum_component
         mob_living_carbon_human wearer = parent_gear.loc as mob_living_carbon_human;
         if (Dm.truthy(wearer.is_holding(parent_gear)))
         {
-            parent_gear.balloon_alert(wearer, I18n.T("wear it first!"));
+            parent_gear.balloon_alert(wearer, I18n.T(Tx.wear_it_first));
             return;
         }
         if (Dm.truthy(wearer.get_item_by_slot(equipped_slot)))
         {
-            parent_gear.balloon_alert(wearer, I18n.T("slot occupied!"));
+            parent_gear.balloon_alert(wearer, I18n.T(Tx.slot_occupied));
             return;
         }
         if (deployable == null && !Dm.truthy(create_deployable()))

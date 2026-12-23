@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blob_blobstrains_pressurized_slime;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class datum_blobstrain_reagent_pressurized_slime : datum_blobstra
     {
         if (Dm.eq(damage_flag, MELEE) || Dm.eq(damage_flag, BULLET) || Dm.eq(damage_flag, LASER))
         {
-            B.visible_message(span_boldwarning(I18n.T("The blob ruptures, spraying the area with liquid!")));
+            B.visible_message(span_boldwarning(I18n.T(Tx.the_blob_ruptures_spraying_the_area_with)));
             await extinguisharea(B, 50);
         }
         return null;

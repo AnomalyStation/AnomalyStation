@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_awaymissions_mission_code_Cabin;
 
 namespace Anomaly.Core.Tg;
 
@@ -140,7 +141,7 @@ public partial class obj_structure_ladder_unbreakable_rune : obj_structure_ladde
     // tg: code/modules/awaymissions/mission_code/Cabin.dm:127
     public override void show_final_fluff_message(mob user = null, obj_structure_ladder destination = null, object going_up = null)
     {
-        visible_message(span_notice(I18n.T("[] activates [] and teleports away.", user, this)));
+        visible_message(span_notice(I18n.T(Tx.activates_and_teleports_away, user, this)));
         user.balloon_alert_to_viewers("warped in");
     }
 

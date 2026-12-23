@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_powers_headcrab;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,12 +42,12 @@ public partial class datum_action_changeling_headcrab : datum_action_changeling
     // The body of the set waitfor = FALSE wrapper above (waiting-model.md 5.4).
     private async DmTask<object> sting_action__body(mob_living user, mob_living target, DotBox<object> dot)
     {
-        object confirm = await tgui_alert(user, I18n.T("Are we sure we wish to destroy our body and create a headslug?"), I18n.T("Last Resort"), Dm.list(I18n.T("Yes"), I18n.T("No")));
-        if (Dm.truthy(active) || !Dm.eq(confirm, I18n.T("Yes")))
+        object confirm = await tgui_alert(user, I18n.T(Tx.are_we_sure_we_wish_to_destroy), I18n.T(Tx.last_resort), Dm.list(I18n.T(Tx.yes), I18n.T(Tx.no)));
+        if (Dm.truthy(active) || !Dm.eq(confirm, I18n.T(Tx.yes)))
             return null;
         active = TRUE;
         await base.sting_action(user, target);
-        user.visible_message(span_boldwarning(I18n.T("[]'s body begins to pulsate and swell unnaturally!", user)));
+        user.visible_message(span_boldwarning(I18n.T(Tx.s_body_begins_to_pulsate_and_swell, user)));
         playsound(user, Dm.resource("sound/effects/wounds/crack1.ogg"), 100, TRUE);
         animate(user, Dm.named("transform", Dm.mul(user.transform, 1.5f)), Dm.named("color", COLOR_RED), Dm.named("time", 1 * SECONDS));
         if (Dm.truthy(await is_walled(user)))
@@ -84,7 +85,7 @@ public partial class datum_action_changeling_headcrab : datum_action_changeling
     public virtual async DmTask gore_explosion(mob_living user = null)
     {
         DmList user_DNA = user.get_blood_dna_list() as DmList;
-        user.visible_message(span_boldwarning(I18n.T("[]'s body ruptures in a violent explosion of biomass!", user)));
+        user.visible_message(span_boldwarning(I18n.T(Tx.s_body_ruptures_in_a_violent_explosion, user)));
         playsound(user, Dm.resource("sound/effects/goresplat.ogg"), 100, TRUE); //yuck!!
         // explosion_cause = src: the port's explosion() takes an atom cause (its log names it), and the changeling power is a datum
         await explosion(user, light_impact_range: LAST_RESORT_EXPLOSION_RANGE, flame_range: 0, flash_range: 0, adminlog: TRUE, silent: TRUE, explosion_cause: null);
@@ -100,7 +101,7 @@ public partial class datum_action_changeling_headcrab : datum_action_changeling
         {
             if (blinded == user)
                 continue;
-            blinded.visible_message(span_danger(I18n.T("[] is splattered with blood!", blinded)), span_userdanger(I18n.T("You're splattered with blood!")));
+            blinded.visible_message(span_danger(I18n.T(Tx.is_splattered_with_blood, blinded)), span_userdanger(I18n.T(Tx.youre_splattered_with_blood)));
             await blinded.add_blood_DNA(user_DNA);
             await blinded.add_mood_event("splattered_with_blood", typeof(datum_mood_event_splattered_with_blood));
             playsound(blinded, Dm.resource("sound/effects/splat.ogg"), 50, TRUE, extrarange: SILENCED_SOUND_EXTRARANGE);
@@ -111,7 +112,7 @@ public partial class datum_action_changeling_headcrab : datum_action_changeling
                 obj_item_organ_eyes eyes = blinded_human.get_organ_slot(ORGAN_SLOT_EYES) as obj_item_organ_eyes;
                 if (eyes == null || Dm.truthy(blinded_human.is_blind()))
                     continue;
-                to_chat(blinded_human, span_userdanger(I18n.T("You are blinded by a shower of blood!")));
+                to_chat(blinded_human, span_userdanger(I18n.T(Tx.you_are_blinded_by_a_shower_of)));
                 await blinded_human.Stun(4 * SECONDS);
                 await blinded_human.set_eye_blur_if_lower(40 * SECONDS);
                 await blinded_human.adjust_confusion(12 * SECONDS);
@@ -119,7 +120,7 @@ public partial class datum_action_changeling_headcrab : datum_action_changeling
             if (issilicon(blinded))
             {
                 mob_living_silicon blinded_silicon = blinded as mob_living_silicon;
-                to_chat(blinded_silicon, span_userdanger(I18n.T("Your sensors are disabled by a shower of blood!")));
+                to_chat(blinded_silicon, span_userdanger(I18n.T(Tx.your_sensors_are_disabled_by_a_shower)));
                 await blinded_silicon.Paralyze(6 * SECONDS);
             }
         }
@@ -135,7 +136,7 @@ public partial class datum_action_changeling_headcrab : datum_action_changeling
 
         await stored_mind.transfer_to(crab, force_key_move: TRUE);
         await spawn_location.transfer_observers_to(crab);
-        to_chat(crab, span_warning(I18n.T("We burst out of the remains of our former body in a shower of gore!")));
+        to_chat(crab, span_warning(I18n.T(Tx.we_burst_out_of_the_remains_of)));
         active = FALSE;
     }
 
@@ -143,7 +144,7 @@ public partial class datum_action_changeling_headcrab : datum_action_changeling
     // tg: code/modules/antagonists/changeling/powers/headcrab.dm:100
     public virtual async DmTask escaping_prison(mob_living user = null)
     {
-        user.visible_message(span_boldwarning(I18n.T("[]'s expanding form begins crushing the surrounding obstacles!", user)));
+        user.visible_message(span_boldwarning(I18n.T(Tx.s_expanding_form_begins_crushing_the_sur, user)));
         DmList walls_to_destroy = Dm.list();
 
         foreach (turf nearby_turf in Dm.each<turf>(range(1, user)))

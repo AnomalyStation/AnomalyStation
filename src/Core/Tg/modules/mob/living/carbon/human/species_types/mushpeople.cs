@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_species_types_mushpeople;
 
 namespace Anomaly.Core.Tg;
 
@@ -68,7 +69,7 @@ public partial class obj_item_organ_mushroom_cap : obj_item_organ
         if (QDELETED(victim))
             return; //can't leave spores if there's no shroom to spore
 
-        victim.visible_message(span_notice(I18n.T("Spores start growing around [].", victim)), ignored_mobs: Dm.list(victim));
+        victim.visible_message(span_notice(I18n.T(Tx.spores_start_growing_around, victim)), ignored_mobs: Dm.list(victim));
         atom particle_holder = victim.add_shared_particles(typeof(particles_pollen_mushroom)) as atom;
         particle_holder.appearance_flags = Dm.bitor(particle_holder.appearance_flags, RESET_TRANSFORM);
         _addtimer(Dm.@new<datum_callback>(this, nameof(create_spores), victim), MUSHROOM_SPORE_COOLDOWN, file: "code/modules/mob/living/carbon/human/species_types/mushpeople.dm", line: 86);
@@ -84,7 +85,7 @@ public partial class obj_item_organ_mushroom_cap : obj_item_organ
             return; //can't leave more spores if there's no spores to spore
 
         victim.remove_shared_particles(typeof(particles_pollen_mushroom));
-        victim.visible_message(span_notice(I18n.T("Mushrooms sprout up around [].", victim)), ignored_mobs: Dm.list(victim));
+        victim.visible_message(span_notice(I18n.T(Tx.mushrooms_sprout_up_around, victim)), ignored_mobs: Dm.list(victim));
         Dm.@new<obj_structure_glowshroom_brownshroom>(get_turf(victim));
     }
 }

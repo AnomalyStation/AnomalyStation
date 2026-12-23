@@ -9,6 +9,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_stepladder;
 
 [assembly: DmPortType(typeof(Anomaly.Core.Tg.obj_item_stepladder))]
 [assembly: DmPortType(typeof(Anomaly.Core.Tg.obj_structure_stepladder))]
@@ -154,7 +155,7 @@ public partial class obj_structure_stepladder : obj_structure
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_info(I18n.T("[] it from a step side to climb up into open space above; [] it to fold it.", EXAMINE_HINT(I18n.T("Left-click")), EXAMINE_HINT(I18n.T("Right-click")))));
+        Dm.append(ref dot, span_info(I18n.T(Tx.it_from_a_step_side_to_climb, EXAMINE_HINT(I18n.T(Tx.left_click)), EXAMINE_HINT(I18n.T(Tx.right_click)))));
         return dot;
     }
 
@@ -183,14 +184,14 @@ public partial class obj_structure_stepladder : obj_structure
     {
         if (busy)
         {
-            balloon_alert(user, I18n.T("not unfolded!"));
+            balloon_alert(user, I18n.T(Tx.not_unfolded));
             return false;
         }
         if (Dm.truthy(DOING_INTERACTION(user, DOAFTER_SOURCE_CLIMBING_LADDER)) || Dm.truthy(user.incapacitated))
             return false;
         if (user.buckled != null)
         {
-            balloon_alert(user, I18n.T("buckled to something!"));
+            balloon_alert(user, I18n.T(Tx.buckled_to_something));
             return false;
         }
         return true;
@@ -202,25 +203,25 @@ public partial class obj_structure_stepladder : obj_structure
             return;
         if (!at_step_side(user))
         {
-            balloon_alert(user, I18n.T("climb it from a step side!"));
+            balloon_alert(user, I18n.T(Tx.climb_it_from_a_step_side));
             return;
         }
         if (!await side_open(get_turf(user)))
         {
-            balloon_alert(user, I18n.T("something's in the way!"));
+            balloon_alert(user, I18n.T(Tx.somethings_in_the_way));
             return;
         }
         if (!await room_above(user))
             return;
         playsound(this, Dm.resource("sound/effects/footstep/catwalk1.ogg"), 50, TRUE);
-        user.balloon_alert_to_viewers(I18n.T("climbing up..."));
+        user.balloon_alert_to_viewers(I18n.T(Tx.climbing_up));
         if (!await timed_climb(user, 1))
             return;
         if (!await room_above(user) || QDELETED(this))
             return;
         playsound(this, Dm.resource("sound/effects/footstep/catwalk3.ogg"), 50, TRUE);
         await user.zMove(UP, top_turf(), ZMOVE_CHECK_PULLEDBY);
-        visible_message(span_notice(I18n.T("[] climbs up [].", user, this)));
+        visible_message(span_notice(I18n.T(Tx.climbs_up, user, this)));
     }
 
     public virtual async DmTask climb_down(mob user)
@@ -230,11 +231,11 @@ public partial class obj_structure_stepladder : obj_structure
         turf landing = await landing_turf(user);
         if (landing == null)
         {
-            balloon_alert(user, I18n.T("no room to climb down!"));
+            balloon_alert(user, I18n.T(Tx.no_room_to_climb_down));
             return;
         }
         playsound(this, Dm.resource("sound/effects/footstep/catwalk2.ogg"), 50, TRUE);
-        user.balloon_alert_to_viewers(I18n.T("climbing down..."));
+        user.balloon_alert_to_viewers(I18n.T(Tx.climbing_down));
         if (!await timed_climb(user, -1))
             return;
         landing = await landing_turf(user);
@@ -242,7 +243,7 @@ public partial class obj_structure_stepladder : obj_structure
             return;
         playsound(this, Dm.resource("sound/effects/footstep/catwalk4.ogg"), 50, TRUE);
         await user.zMove(DOWN, landing, ZMOVE_CHECK_PULLEDBY | ZMOVE_IGNORE_OBSTACLES);
-        visible_message(span_notice(I18n.T("[] climbs down [].", user, this)));
+        visible_message(span_notice(I18n.T(Tx.climbs_down, user, this)));
     }
 
     // The climb's wait, announced to the clients as a ladder's (DV371); false when it was given up
@@ -267,12 +268,12 @@ public partial class obj_structure_stepladder : obj_structure
         turf top = top_turf();
         if (top == null || !isopenspaceturf(top))
         {
-            balloon_alert(user, I18n.T("no opening above!"));
+            balloon_alert(user, I18n.T(Tx.no_opening_above));
             return false;
         }
         if (Dm.truthy(await top.is_blocked_turf(TRUE)))
         {
-            balloon_alert(user, I18n.T("something's in the way above!"));
+            balloon_alert(user, I18n.T(Tx.somethings_in_the_way_above));
             return false;
         }
         return true;
@@ -306,7 +307,7 @@ public partial class obj_structure_stepladder : obj_structure
         busy = true;
         icon_state = state_folding;
         playsound(this, Dm.resource("sound/items/tools/ratchet.ogg"), 50, TRUE);
-        user.visible_message(span_notice(I18n.T("[] folds [].", user, this)), span_notice(I18n.T("You fold [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.folds, user, this)), span_notice(I18n.T(Tx.you_fold, this)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(finish_fold)), fold_time, file: "stepladder.cs", line: 0);
     }
 

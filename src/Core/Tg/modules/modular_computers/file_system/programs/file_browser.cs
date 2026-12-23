@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_file_browser;
 
 namespace Anomaly.Core.Tg;
 
@@ -73,12 +74,12 @@ public static partial class GlobalProcs
     {
         if (!Dm.truthy(Dm.bitand(computer.hardware_flag, PROGRAM_CONSOLE)))
         {
-            to_chat(user, span_notice(I18n.T("Printing error: Canvas printing is only supported on stationary consoles.")));
+            to_chat(user, span_notice(I18n.T(Tx.printing_error_canvas_printing_is_only_s)));
             return FALSE;
         }
         if (Dm.num(computer.stored_paper) < CANVAS_PAPER_COST)
         {
-            to_chat(user, span_notice(I18n.T("Printing error: Your printer needs at least [] paper to print a canvas.", CANVAS_PAPER_COST)));
+            to_chat(user, span_notice(I18n.T(Tx.printing_error_your_printer_needs_at_lea, CANVAS_PAPER_COST)));
             return FALSE;
         }
         return TRUE;
@@ -108,7 +109,7 @@ public static partial class GlobalProcs
     {
         if (Dm.num(computer.stored_paper) < PHOTO_PAPER_COST)
         {
-            to_chat(user, span_notice(I18n.T("Printing error: Your printer needs at least [] paper to print a photo.", PHOTO_PAPER_COST)));
+            to_chat(user, span_notice(I18n.T(Tx.printing_error_your_printer_needs_at_lea_2, PHOTO_PAPER_COST)));
             return FALSE;
         }
         return TRUE;
@@ -127,7 +128,7 @@ public static partial class GlobalProcs
             return;
         }
         // DV842: the picture's size is in tg's 32 pixels a tile, the paper's in the photos' 64
-        var new_photo = Dm.@new<datum_picture>(image_file.filename, Dm.named("desc", I18n.T("A printout of a digital image.")), Dm.named("image", dm_print_icon(photo_image, width, height, x, y)),
+        var new_photo = Dm.@new<datum_picture>(image_file.filename, Dm.named("desc", I18n.T(Tx.a_printout_of_a_digital_image)), Dm.named("image", dm_print_icon(photo_image, width, height, x, y)),
             Dm.named("size_x", Dm.num(width) * ICON_SIZE_X / PhotoSeam.PixelsPerTile), Dm.named("size_y", Dm.num(height) * ICON_SIZE_Y / PhotoSeam.PixelsPerTile), Dm.named("autogenerate_icon", TRUE), Dm.named("author_ckey_", image_file.author_ckey));
         image_file.source_photo_or_painting = new_photo;
         await photo.set_picture(new_photo, TRUE, TRUE);
@@ -342,7 +343,7 @@ public partial class datum_computer_file_program_filemanager : datum_computer_fi
         if (Dm.truthy(error))
             data["error"] = error;
         if (computer == null)
-            data["error"] = I18n.T("I/O ERROR: Unable to access hard drive.");
+            data["error"] = I18n.T(Tx.i_o_error_unable_to_access_hard);
         else
         {
             DmList files = Dm.list();

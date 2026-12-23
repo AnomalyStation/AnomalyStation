@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_holiday_holidays;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,7 +43,7 @@ public partial class datum_holiday : datum
 
     // When the round starts, this proc is ran to get a text message to display to everyone to wish them a happy holiday
     // tg: code/modules/holiday/holidays.dm:47
-    public virtual object greet() => I18n.T("Have a happy []!", name);
+    public virtual object greet() => I18n.T(Tx.have_a_happy, name);
 
     /// Returns special prefix station name on certain days. (See new_station_name())
     /// Turns "Experimental Research City" into "Christmas Research City"
@@ -112,7 +113,7 @@ public partial class datum_holiday : datum
 public partial class datum_holiday_fleet_day : datum_holiday
 {
     // tg: code/modules/holiday/holidays.dm:113
-    public override object greet() => I18n.T("This day commemorates another year of successful survival aboard the Mothic Grand Nomad Fleet. Moths galaxywide are encouraged to eat, drink, and be merry.");
+    public override object greet() => I18n.T(Tx.this_day_commemorates_another_year_of_su);
 
     // tg: code/modules/holiday/holidays.dm:116
     public override object get_station_name() => pick("Moth", "Fleet", "Nomadic");
@@ -139,7 +140,7 @@ public partial class datum_holiday_valentines : datum_holiday
 public partial class datum_holiday_random_kindness : datum_holiday
 {
     // tg: code/modules/holiday/holidays.dm:215
-    public override object greet() => I18n.T("Go do some random acts of kindness for a stranger!");
+    public override object greet() => I18n.T(Tx.go_do_some_random_acts_of_kindness);
 }
 
 public partial class datum_holiday_pi : datum_holiday
@@ -154,13 +155,13 @@ public partial class datum_holiday_no_this_is_patrick : datum_holiday
     public override object get_station_name() => pick("Blarney", "Green", "Leprechaun", "Booze");
 
     // tg: code/modules/holiday/holidays.dm:269
-    public override object greet() => I18n.T("Happy National Inebriation Day!");
+    public override object greet() => I18n.T(Tx.happy_national_inebriation_day);
 }
 
 public partial class datum_holiday_spess : datum_holiday
 {
     // tg: code/modules/holiday/holidays.dm:299
-    public override object greet() => I18n.T("On this day over 600 years ago, Comrade Yuri Gagarin first ventured into space!");
+    public override object greet() => I18n.T(Tx.on_this_day_over_600_years_ago);
 }
 
 public partial class datum_holiday_fourtwenty : datum_holiday
@@ -184,13 +185,13 @@ public partial class datum_holiday_anz : datum_holiday
 public partial class datum_holiday_chernobyl : datum_holiday
 {
     // tg: code/modules/holiday/holidays.dm:353
-    public override object greet() => I18n.T("On this day in 1986, the Chernobyl nuclear power plant melted down, causing one of the worst nuclear disasters in human history. Today serves as a reminder to the lives lost and to the rigorous safety standards our engineers must adhere to when providing power to the station.");
+    public override object greet() => I18n.T(Tx.on_this_day_in_1986_the_chernobyl);
 }
 
 public partial class datum_holiday_draconic_day : datum_holiday
 {
     // tg: code/modules/holiday/holidays.dm:376
-    public override object greet() => I18n.T("On this day, Lizardkind celebrates their language with literature and other cultural works.");
+    public override object greet() => I18n.T(Tx.on_this_day_lizardkind_celebrates_their);
 
     // tg: code/modules/holiday/holidays.dm:379
     public override object get_station_name() => pick("Draconic", "Literature", "Reading");
@@ -217,7 +218,7 @@ public partial class datum_holiday_goth : datum_holiday
 public partial class datum_holiday_atrakor_festival : datum_holiday
 {
     // tg: code/modules/holiday/holidays.dm:436
-    public override object greet() => I18n.T("On this day, the Lizards traditionally celebrate the Festival of Atrakor's Might, where they honour the moon god with lavishly adorned clothing, large portions of food, and a massive celebration into the night.");
+    public override object greet() => I18n.T(Tx.on_this_day_the_lizards_traditionally_ce);
 
     // tg: code/modules/holiday/holidays.dm:439
     public override object get_station_name() => pick("Moon", "Night Sky", "Celebration");
@@ -241,13 +242,13 @@ public partial class datum_holiday_france : datum_holiday
     public override object get_station_name() => pick("Francais", "Fromage", "Zut", "Merde", "Sacrebleu");
 
     // tg: code/modules/holiday/holidays.dm:568
-    public override object greet() => I18n.T("Do you hear the people sing?");
+    public override object greet() => I18n.T(Tx.do_you_hear_the_people_sing);
 }
 
 public partial class datum_holiday_hotdogday : datum_holiday
 {
     // tg: code/modules/holiday/holidays.dm:577
-    public override object greet() => I18n.T("Happy National Hot Dog Day!");
+    public override object greet() => I18n.T(Tx.happy_national_hot_dog_day);
 }
 
 public partial class datum_holiday_wizards_day : datum_holiday
@@ -271,7 +272,7 @@ public partial class datum_holiday_ukraine : datum_holiday
 public partial class datum_holiday_tiziran_unification : datum_holiday
 {
     // tg: code/modules/holiday/holidays.dm:630
-    public override object greet() => I18n.T("On this day over 400 years ago, Lizardkind first united under a single banner, ready to face the stars as one unified people.");
+    public override object greet() => I18n.T(Tx.on_this_day_over_400_years_ago);
 
     // tg: code/modules/holiday/holidays.dm:633
     public override object get_station_name() => pick("Tizira", "Lizard", "Imperial");
@@ -280,7 +281,7 @@ public partial class datum_holiday_tiziran_unification : datum_holiday
 public partial class datum_holiday_ianbirthday : datum_holiday
 {
     // tg: code/modules/holiday/holidays.dm:652
-    public override object greet() => I18n.T("Happy birthday, Ian!");
+    public override object greet() => I18n.T(Tx.happy_birthday_ian);
 
     // tg: code/modules/holiday/holidays.dm:655
     public override object get_station_name() => pick("Ian", "Corgi", "Erro");
@@ -289,7 +290,7 @@ public partial class datum_holiday_ianbirthday : datum_holiday
 public partial class datum_holiday_pirate : datum_holiday
 {
     // tg: code/modules/holiday/holidays.dm:668
-    public override object greet() => I18n.T("Ye be talkin' like a pirate today or else ye'r walkin' tha plank, matey!");
+    public override object greet() => I18n.T(Tx.ye_be_talkin_like_a_pirate_today);
 
     // tg: code/modules/holiday/holidays.dm:671
     public override object get_station_name() => pick("Yarr", "Scurvy", "Yo-ho-ho");
@@ -304,7 +305,7 @@ public partial class datum_holiday_animal : datum_holiday
 public partial class datum_holiday_un_day : datum_holiday
 {
     // tg: code/modules/holiday/holidays.dm:710
-    public override object greet() => I18n.T("On this day in 1945, the United Nations was founded, laying the foundation for humanity's united government!");
+    public override object greet() => I18n.T(Tx.on_this_day_in_1945_the_united);
 
     // tg: code/modules/holiday/holidays.dm:713
     public override object get_station_name() => pick("United", "Cooperation", "Humanitarian");
@@ -313,7 +314,7 @@ public partial class datum_holiday_un_day : datum_holiday
 public partial class datum_holiday_halloween : datum_holiday
 {
     // tg: code/modules/holiday/holidays.dm:728
-    public override object greet() => I18n.T("Have a spooky Halloween!");
+    public override object greet() => I18n.T(Tx.have_a_spooky_halloween);
 
     // tg: code/modules/holiday/holidays.dm:731
     public override object get_station_name() => pick("Bone-Rattling", "Mr. Bones' Own", "2SPOOKY", "Spooky", "Scary", "Skeletons");
@@ -334,7 +335,7 @@ public partial class datum_holiday_october_revolution : datum_holiday
 public partial class datum_holiday_remembrance_day : datum_holiday
 {
     // tg: code/modules/holiday/holidays.dm:770
-    public override object greet() => I18n.T("Lest we forget.");
+    public override object greet() => I18n.T(Tx.lest_we_forget);
 
     // tg: code/modules/holiday/holidays.dm:773
     public override object get_station_name() => pick("Peace", "Armistice", "Poppy");
@@ -349,7 +350,7 @@ public partial class datum_holiday_lifeday : datum_holiday
 public partial class datum_holiday_holy_lights : datum_holiday
 {
     // tg: code/modules/holiday/holidays.dm:826
-    public override object greet() => I18n.T("The Festival of Holy Lights is the final day of the Ethereal calendar. It is typically a day of prayer followed by celebration to close out the year in style.");
+    public override object greet() => I18n.T(Tx.the_festival_of_holy_lights_is_the);
 
     // tg: code/modules/holiday/holidays.dm:829
     public override object get_station_name() => pick("Ethereal", "Lantern", "Holy");
@@ -358,13 +359,13 @@ public partial class datum_holiday_holy_lights : datum_holiday
 public partial class datum_holiday_festive_season : datum_holiday
 {
     // tg: code/modules/holiday/holidays.dm:841
-    public override object greet() => I18n.T("Have a nice festive season!");
+    public override object greet() => I18n.T(Tx.have_a_nice_festive_season);
 }
 
 public partial class datum_holiday_xmas : datum_holiday
 {
     // tg: code/modules/holiday/holidays.dm:902
-    public override object greet() => I18n.T("Have a merry Christmas!");
+    public override object greet() => I18n.T(Tx.have_a_merry_christmas);
 }
 
 public partial class datum_holiday_new_year : datum_holiday
@@ -406,7 +407,7 @@ public partial class datum_holiday_hebrew_passover : datum_holiday_hebrew
 public partial class datum_holiday_easter : datum_holiday
 {
     // tg: code/modules/holiday/holidays.dm:1088
-    public override object greet() => I18n.T("Greetings! Have a Happy Easter and keep an eye out for Easter Bunnies!");
+    public override object greet() => I18n.T(Tx.greetings_have_a_happy_easter_and_keep);
 
     // tg: code/modules/holiday/holidays.dm:1091
     public override object get_station_name() => pick("Fluffy", "Bunny", "Easter", "Egg");
@@ -420,7 +421,7 @@ public partial class datum_holiday_nz : datum_holiday
     public override object greet()
     {
         float nz_age = Dm.num(text2num(time2text(world.timeofday, "YYYY", TIMEZONE_NZST))) - 1840;
-        return I18n.T("On this day [] years ago, New Zealand's Treaty of Waitangi, the founding document of the nation, was signed!", nz_age);
+        return I18n.T(Tx.on_this_day_years_ago_new_zealands, nz_age);
     }
 }
 
@@ -433,20 +434,20 @@ public partial class datum_holiday_birthday : datum_holiday
         string Fact = null;
         switch ((int)game_age)
         {
-            case 16: Fact = I18n.T(" SS13 is now old enough to drive!"); break;
-            case 18: Fact = I18n.T(" SS13 is now legal!"); break;
-            case 21: Fact = I18n.T(" SS13 can now drink!"); break;
-            case 26: Fact = I18n.T(" SS13 can now rent a car!"); break;
-            case 30: Fact = I18n.T(" SS13 can now go home and be a family man!"); break;
-            case 35: Fact = I18n.T(" SS13 can now run for President of the United States!"); break;
-            case 40: Fact = I18n.T(" SS13 can now suffer a midlife crisis!"); break;
-            case 50: Fact = I18n.T(" Happy golden anniversary!"); break;
-            case 65: Fact = I18n.T(" SS13 can now start thinking about retirement!"); break;
+            case 16: Fact = I18n.T(Tx.ss13_is_now_old_enough_to_drive); break;
+            case 18: Fact = I18n.T(Tx.ss13_is_now_legal); break;
+            case 21: Fact = I18n.T(Tx.ss13_can_now_drink); break;
+            case 26: Fact = I18n.T(Tx.ss13_can_now_rent_a_car); break;
+            case 30: Fact = I18n.T(Tx.ss13_can_now_go_home_and_be); break;
+            case 35: Fact = I18n.T(Tx.ss13_can_now_run_for_president_of); break;
+            case 40: Fact = I18n.T(Tx.ss13_can_now_suffer_a_midlife_crisis); break;
+            case 50: Fact = I18n.T(Tx.happy_golden_anniversary); break;
+            case 65: Fact = I18n.T(Tx.ss13_can_now_start_thinking_about_retire); break;
         }
         if (!Dm.truthy(Fact))
-            Fact = I18n.T(" SS13 is now [] years old!", game_age);
+            Fact = I18n.T(Tx.ss13_is_now_years_old, game_age);
 
-        return I18n.T("Say 'Happy Birthday' to Space Station 13, first publicly playable on February 16th, 2003![]", Fact);
+        return I18n.T(Tx.say_happy_birthday_to_space_station_13, Fact);
     }
 }
 
@@ -502,20 +503,20 @@ public partial class datum_holiday_pride_week : datum_holiday
 // tg: code/modules/holiday/holidays.dm:596
 public partial class datum_holiday_friendship : datum_holiday
 {
-    public override object greet() => I18n.T("Have a magical []!", name);
+    public override object greet() => I18n.T(Tx.have_a_magical, name);
 }
 
 // tg: code/modules/holiday/holidays.dm:679
 public partial class datum_holiday_questions : datum_holiday
 {
-    public override object greet() => I18n.T("Are you having a happy []?", name);
+    public override object greet() => I18n.T(Tx.are_you_having_a_happy, name);
 }
 
 // tg: code/modules/holiday/holidays.dm:812
 public partial class datum_holiday_hello : datum_holiday
 {
-    public override object greet() => I18n.T("[]! []", pick(Dm.list(I18n.T("Aloha"), I18n.T("Bonjour"), I18n.T("Hello"), I18n.T("Hi"), I18n.T("Greetings"), I18n.T("Salutations"),
-        I18n.T("Bienvenidos"), I18n.T("Hola"), I18n.T("Howdy"), I18n.T("Ni hao"), I18n.T("Guten Tag"), I18n.T("Konnichiwa"), I18n.T("G'day cunt"))), base.greet());
+    public override object greet() => I18n.T(Tx.text, pick(Dm.list(I18n.T(Tx.aloha), I18n.T(Tx.bonjour), I18n.T(Tx.hello), I18n.T(Tx.hi), I18n.T(Tx.greetings), I18n.T(Tx.salutations),
+        I18n.T(Tx.bienvenidos), I18n.T(Tx.hola), I18n.T(Tx.howdy), I18n.T(Tx.ni_hao), I18n.T(Tx.guten_tag), I18n.T(Tx.konnichiwa), I18n.T(Tx.gday_cunt))), base.greet());
 }
 
 // tg: code/modules/holiday/holidays.dm:855
@@ -643,7 +644,7 @@ public partial class datum_holiday_hebrew : datum_holiday
 // tg: code/modules/holiday/holidays.dm:1019
 public partial class datum_holiday_hebrew_hanukkah : datum_holiday_hebrew
 {
-    public override object greet() => I18n.T("Happy []!", pick(I18n.T("Hanukkah"), I18n.T("Chanukah")));
+    public override object greet() => I18n.T(Tx.happy, pick(I18n.T(Tx.hanukkah), I18n.T(Tx.chanukah)));
 }
 
 // EASTER (this having its own spot should be understandable)

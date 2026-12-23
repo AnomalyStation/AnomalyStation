@@ -548,6 +548,13 @@ public enum ActionKind : byte
     /// chunks of 8 tiles): how far the server's interest sends it the rooms it sees, the lights and the doors. Sent after the join and when the setting changes.
     /// </summary>
     ObjectRange = 34,
+
+    /// <summary>
+    /// Version 125: whether the client shows a language other than English (<see cref="ActionMessage.Localized"/>).
+    /// The server then sends it the templates and arguments behind its chat lines (<see cref="KeyedText"/>).
+    /// Sent after the join and when the setting changes.
+    /// </summary>
+    Language = 35,
 }
 
 /// <summary>The mouse button of a click (tg's <c>params</c>: <c>button=left</c>, <c>right</c>, <c>middle</c>).</summary>
@@ -644,6 +651,9 @@ public readonly record struct ActionMessage(uint FrameSeq, ActionKind Kind, long
 
     /// <summary>Version 117: the object distance of an <see cref="ActionKind.ObjectRange"/> in chunks of 8 tiles, else 0.</summary>
     public int ObjectChunks { get; init; }
+
+    /// <summary>Version 125, <see cref="ActionKind.Language"/>: true when the client shows a language other than English.</summary>
+    public bool Localized { get; init; }
 
     /// <summary>Version 16: the tgui window of a <see cref="ActionKind.UiAct"/> or <see cref="ActionKind.UiClose"/> (its pool index, 1 to <see cref="Limits.MaxUiWindows"/>), else 0.</summary>
     public int UiWindow { get; init; }

@@ -1,0 +1,9 @@
+you-slot-into-and-charge-its-internal = You slot { $a1 } into { $a2 } and charge its internal uplink.
+contains-your-hidden-uplink = { $a1 } contains your hidden uplink{ $a2 }.
+the-code-to-unlock-it-is = , the code to unlock it is { $a1 }
+the-failsafe-code-is = The failsafe code is { $a1 }.
+how-many-raw-telecrystals-to-buy = How many raw telecrystals to buy?
+buy-raw-tc = Buy Raw TC
+the-computer-softly-beeps = The computer softly beeps.
+as-you-whisper-the-code-into-your = As you whisper the code into your headset, a soft chime fills your ears.
+your-pen-makes-a-clicking-noise-before = Your pen makes a clicking noise, before quickly rotating back to 0 degrees!

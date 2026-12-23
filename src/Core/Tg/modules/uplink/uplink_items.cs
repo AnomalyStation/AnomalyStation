@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_uplink_uplink_items;
 
 namespace Anomaly.Core.Tg;
 
@@ -189,9 +190,9 @@ public partial class datum_uplink_item : datum
         }
         mob_living_carbon_human human_user = user as mob_living_carbon_human;
         if (human_user != null && isitem(spawned_item) && Dm.truthy(await human_user.put_in_hands(spawned_item as obj_item)))
-            to_chat(human_user, span_boldnotice(I18n.T("[] materializes into your hands!", spawned_item)));
+            to_chat(human_user, span_boldnotice(I18n.T(Tx.materializes_into_your_hands, spawned_item)));
         else
-            to_chat(user, span_boldnotice(I18n.T("[] materializes onto the floor!", spawned_item)));
+            to_chat(user, span_boldnotice(I18n.T(Tx.materializes_onto_the_floor, spawned_item)));
         if (Dm.truthy(uplink_handler._listen_lookup?[COMSIG_ON_UPLINK_PURCHASE]))
             uplink_handler._SendSignal(COMSIG_ON_UPLINK_PURCHASE, Dm.list(uplink_handler, spawned_item, user));
         return spawned_item;

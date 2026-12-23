@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_fearful_sources_phobia;
 
 namespace Anomaly.Core.Tg;
 
@@ -169,7 +170,7 @@ public partial class datum_terror_handler_phobia_source : datum_terror_handler
             speech_args[SPEECH_SPANS] = Dm.bitor(speech_args[SPEECH_SPANS], SPAN_SMALL_VOICE);
         if (stutter)
             Waiting.NoSleep(owner.set_stutter_if_lower(4 * SECONDS));
-        to_chat(owner, span_warning(I18n.T("You struggle to say the word \"[]\"!", span_phobia(Dm.text("[]", trigger_regex.group[2])))));
+        to_chat(owner, span_warning(I18n.T(Tx.you_struggle_to_say_the_word, span_phobia(Dm.text("[]", trigger_regex.group[2])))));
     }
 
     // tg: code/datums/components/fearful/sources/phobia.dm:133
@@ -179,7 +180,7 @@ public partial class datum_terror_handler_phobia_source : datum_terror_handler
         string message = Dm.str(pick("spooks you to the bone", "shakes you up", "terrifies you", "sends you into a panic", "sends chills down your spine"));
         if (istext(reason))
         {
-            to_chat(owner, span_bolddanger(I18n.T("Hearing [] []!", span_phobia(reason as string), message)));
+            to_chat(owner, span_bolddanger(I18n.T(Tx.hearing, span_phobia(reason as string), message)));
             Waiting.NoSleep(owner.add_mood_event("phobia_minor", typeof(datum_mood_event_startled)));
             // Because this is called from a signal and not the main process, we need to add the buildup by hand
             if (component.terror_buildup < TERROR_BUILDUP_PASSIVE_MAXIMUM)
@@ -193,10 +194,10 @@ public partial class datum_terror_handler_phobia_source : datum_terror_handler
         if (isatom(reason))
         {
             var as_atom = (atom)reason;
-            to_chat(owner, span_bolddanger(I18n.T("Seeing [] []!", span_phobia(Dm.text("[]", as_atom.name)), message)));
+            to_chat(owner, span_bolddanger(I18n.T(Tx.seeing, span_phobia(Dm.text("[]", as_atom.name)), message)));
         }
         else
-            to_chat(owner, span_bolddanger(I18n.T("Something []!", message)));
+            to_chat(owner, span_bolddanger(I18n.T(Tx.something, message)));
         return PHOBIA_FREAKOUT_TERROR_BUILDUP;
     }
 

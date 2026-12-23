@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.__HELPERS_clients;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,7 +36,7 @@ public static partial class GlobalProcs
     // tg: code/__HELPERS/clients.dm:16
     public static void unvalidated_client_error(client target = null)
     {
-        to_chat(target, span_warning(I18n.T("You are not fully initialized yet! Please wait a moment.")));
+        to_chat(target, span_warning(I18n.T(Tx.you_are_not_fully_initialized_yet_please)));
         log_access(Dm.text("Client [] attempted to execute a verb before being fully initialized.", key_name(target)));
     }
 }

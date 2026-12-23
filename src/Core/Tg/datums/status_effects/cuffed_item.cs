@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_cuffed_item;
 
 namespace Anomaly.Core.Tg;
 
@@ -142,7 +143,7 @@ public partial class datum_status_effect_cuffed_item : datum_status_effect
         if (isliving(examiner) && get_dist(examiner, get_turf(cuffed)) <= 2)
             handcuff_text = Dm.text("<a href='byond://?src=[];remove_cuffs_item=1'>[]</a>", REF(cuffed), handcuff_text);
 
-        return span_notice(I18n.T("There is [] bound to [] [] by [].", cuffed.examine_title(examiner), owner.p_their(), cuffed_to.plaintext_zone, handcuff_text));
+        return span_notice(I18n.T(Tx.there_is_bound_to_by, cuffed.examine_title(examiner), owner.p_their(), cuffed_to.plaintext_zone, handcuff_text));
     }
 
     /// What happens if the limb we're cuffed to is removed?
@@ -278,7 +279,7 @@ public partial class datum_status_effect_cuffed_item : datum_status_effect
             qdel(this);
             return null;
         }
-        to_chat(leash_to_mob, span_warning(I18n.T("[] binding [] to [] tugs it out of your grasp!", cuffs, cuffed, owner)));
+        to_chat(leash_to_mob, span_warning(I18n.T(Tx.binding_to_tugs_it_out_of_your, cuffs, cuffed, owner)));
         return null;
     }
 
@@ -288,7 +289,7 @@ public partial class datum_status_effect_cuffed_item : datum_status_effect
     public virtual object block_storage_insert(obj_item source = null, atom target_storage = null, mob user = null, object force = null, object messages = null)
     {
         if (Dm.truthy(messages))
-            target_storage.balloon_alert(user, I18n.T("can't store [] while cuffed!", source.name));
+            target_storage.balloon_alert(user, I18n.T(Tx.cant_store_while_cuffed, source.name));
         return BLOCK_STORAGE_INSERT;
     }
 
@@ -297,7 +298,7 @@ public partial class datum_status_effect_cuffed_item : datum_status_effect
     [SignalHandler]
     public virtual object block_item_cuff(obj_item source = null, mob cuffer = null, obj_item cuffs = null)
     {
-        source.balloon_alert(cuffer, I18n.T("cuffed to someone else!"));
+        source.balloon_alert(cuffer, I18n.T(Tx.cuffed_to_someone_else));
         return BLOCK_ITEM_CUFF;
     }
 
@@ -318,7 +319,7 @@ public partial class datum_status_effect_cuffed_item : datum_status_effect
         if (isliving(user) && get_dist(user, get_turf(cuffed)) <= CARBON_EXAMINE_EMBEDDING_MAX_DIST + 1)
             cuff_text = Dm.text("<a href='byond://?src=[];remove_cuffs_item=1'>[]</a>", REF(item), cuff_text);
 
-        Dm.append(ref examine_texts, span_notice(I18n.T("[] cuffed to [] [] by [].", item.p_Theyre(), user == owner ? I18n.T("your") : I18n.T("[]'s", owner), cuffed_to.plaintext_zone, cuff_text)));
+        Dm.append(ref examine_texts, span_notice(I18n.T(Tx.cuffed_to_by, item.p_Theyre(), user == owner ? I18n.T(Tx.your) : I18n.T(Tx.s, owner), cuffed_to.plaintext_zone, cuff_text)));
     }
 
     /// This mainly exists as a fallback in the rare case the alert icon is not reachable (too many alerts?). You should be somewhat able to examine items while blind so all good.
@@ -360,51 +361,51 @@ public partial class datum_status_effect_cuffed_item : datum_status_effect
 
         if (!Dm.truthy(Dm.bitand(user.mobility_flags, MOBILITY_USE)))
         {
-            owner.balloon_alert(user, I18n.T("can't do it right now!"));
+            owner.balloon_alert(user, I18n.T(Tx.cant_do_it_right_now));
             return FALSE;
         }
 
         if (!Dm.truthy(await cuffed.IsReachableBy(user)))
         {
-            owner.balloon_alert(user, I18n.T("can't reach []!", cuffed));
+            owner.balloon_alert(user, I18n.T(Tx.cant_reach, cuffed));
             return FALSE;
         }
 
         if (user == owner)
         {
             owner.visible_message(
-                span_notice(I18n.T("[] tries to remove [] binding [] to []", user, cuffs, cuffed, owner.p_themselves())),
-                span_notice(I18n.T("You try to remove [] binding [] to yourself...", cuffs, cuffed))
+                span_notice(I18n.T(Tx.tries_to_remove_binding_to, user, cuffs, cuffed, owner.p_themselves())),
+                span_notice(I18n.T(Tx.you_try_to_remove_binding_to_yourself, cuffs, cuffed))
             );
         }
         else
         {
             owner.visible_message(
-                span_notice(I18n.T("[] tries to remove [] binding [] to []...", user, cuffs, cuffed, owner)),
-                span_warning(I18n.T("[] tries to remove [] binding [] to you...", user, cuffs, cuffed))
+                span_notice(I18n.T(Tx.tries_to_remove_binding_to_2, user, cuffs, cuffed, owner)),
+                span_warning(I18n.T(Tx.tries_to_remove_binding_to_you, user, cuffs, cuffed))
             );
         }
 
-        owner.balloon_alert(user, I18n.T("removing cuffs..."));
+        owner.balloon_alert(user, I18n.T(Tx.removing_cuffs));
         playsound(owner, cuffs.cuffsound, 30, TRUE, -2);
         if (!Dm.truthy(await do_after(user, cuffs.get_handcuff_time(user) * 1.5f * (owner == user ? 1 : 2), owner, interaction_key: interaction_key)) || QDELETED(this))
         {
-            owner.balloon_alert(user, I18n.T("interrupted!"));
+            owner.balloon_alert(user, I18n.T(Tx.interrupted));
             return FALSE;
         }
 
         if (user == owner)
         {
             owner.visible_message(
-                span_notice(I18n.T("[] removes [] binding [] to [].", user, cuffs, cuffed, owner.p_themselves())),
-                span_notice(I18n.T("You remove [] binding [] to yourself.", cuffs, cuffed))
+                span_notice(I18n.T(Tx.removes_binding_to, user, cuffs, cuffed, owner.p_themselves())),
+                span_notice(I18n.T(Tx.you_remove_binding_to_yourself, cuffs, cuffed))
             );
         }
         else
         {
             owner.visible_message(
-                span_notice(I18n.T("[] removes [] binding [] to [].", user, cuffs, cuffed, owner)),
-                span_warning(I18n.T("[] removes [] binding [] to you.", user, cuffs, cuffed))
+                span_notice(I18n.T(Tx.removes_binding_to, user, cuffs, cuffed, owner)),
+                span_warning(I18n.T(Tx.removes_binding_to_you, user, cuffs, cuffed))
             );
         }
 
@@ -414,7 +415,7 @@ public partial class datum_status_effect_cuffed_item : datum_status_effect
         mob_living ref_owner = owner;
         await ref_cuffs.forceMove(owner.drop_location() as atom); //This will cause the status effect to delete itself, which unsets the 'cuffs' var
         await user.put_in_hands(ref_cuffs);
-        ref_owner.balloon_alert(user, I18n.T("cuffs removed from item"));
+        ref_owner.balloon_alert(user, I18n.T(Tx.cuffs_removed_from_item));
 
         return TRUE;
     }

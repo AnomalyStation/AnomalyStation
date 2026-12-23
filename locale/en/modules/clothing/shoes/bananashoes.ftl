@@ -1,0 +1,10 @@
+you-ran-out-of-bananium = You ran out of bananium!
+you-retrieve-sheets-of-bananium-from-the = You retrieve { $a1 } sheets of bananium from the prototype shoes.
+you-cannot-retrieve-any-bananium-from-th = You cannot retrieve any bananium from the prototype shoes!
+the-shoes-are = The shoes are { $a1 }.
+enabled = enabled
+disabled = disabled
+you-the-prototype-shoes = You { $a1 } the prototype shoes.
+activate = activate
+deactivate = deactivate
+you-need-bananium-to-turn-the-prototype = You need bananium to turn the prototype shoes on!

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_magic_wands_wand_tentacle;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,8 +39,8 @@ public partial class obj_effect_wizard_tentacle : obj_effect
         Dm.flick("goliath_tentacle_spawn", this);
         if (!Dm.eq(victim.stat, DEAD) && !HAS_TRAIT(victim, TRAIT_TENTACLE_IMMUNE))
         {
-            balloon_alert(victim, I18n.T("grabbed"));
-            visible_message(span_danger(I18n.T("[] grabs hold of []!", this, victim)));
+            balloon_alert(victim, I18n.T(Tx.grabbed));
+            visible_message(span_danger(I18n.T(Tx.grabs_hold_of, this, victim)));
             Waiting.NoSleep(victim.apply_damage(15, BRUTE));
             if (Dm.truthy(Waiting.NoSleep(victim.apply_status_effect(status_applied, grab_time, this))))
                 Waiting.NoSleep(buckle_mob(victim, TRUE));
@@ -56,7 +57,7 @@ public partial class obj_effect_wizard_tentacle : obj_effect
     {
         if (buckled_mob != user)
             return base.user_unbuckle_mob(buckled_mob, user);
-        balloon_alert(user, I18n.T("can't reach!"));
+        balloon_alert(user, I18n.T(Tx.cant_reach));
         return DmTask<object>.FromResult(null);
     }
 
@@ -115,10 +116,10 @@ public partial class datum_status_effect_incapacitating_immobilized_wizard_tenta
     {
         if (helping == owner)
         {
-            owner.balloon_alert(owner, I18n.T("can't reach!"));
+            owner.balloon_alert(owner, I18n.T(Tx.cant_reach));
             return NONE;
         }
-        source.visible_message(span_notice(I18n.T("[] rips [] from the tentacle's grasp!", helping, source)));
+        source.visible_message(span_notice(I18n.T(Tx.rips_from_the_tentacles_grasp, helping, source)));
         release();
         return COMPONENT_BLOCK_MISC_HELP;
     }
@@ -159,7 +160,7 @@ public partial class datum_status_effect_incapacitating_immobilized_wizard_tenta
         object dot = await base.on_remove();
         if (owner == null || !had_tentacle)
             return dot;
-        owner.visible_message(span_suicide(I18n.T("The tentacle drags [] directly to hell!", owner)));
+        owner.visible_message(span_suicide(I18n.T(Tx.the_tentacle_drags_directly_to_hell, owner)));
         await owner.unequip_everything();
         Dm.animate(owner, Dm.named("transform", new matrix().Scale(0)), Dm.named("time", RETRACT_TIME));
         Dm.animate(owner, Dm.named("pixel_y", -12), Dm.named("time", RETRACT_TIME), Dm.named("flags", ANIMATION_PARALLEL));

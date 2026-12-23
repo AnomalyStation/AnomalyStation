@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_butchering;
 
 namespace Anomaly.Core.Tg;
 
@@ -155,7 +156,7 @@ public partial class datum_component_butchering : datum_component
         target.add_fingerprint(user);
         if (Dm.truthy(LIMB_HAS_SKIN(target)) && !Dm.truthy(HAS_ANY_SURGERY_STATE(target.surgery_state, Dm.bitor(SURGERY_SKIN_CUT, SURGERY_SKIN_OPEN))))
         {
-            to_chat(user, span_warning(I18n.T("[]'s skin is still intact!", target)));
+            to_chat(user, span_warning(I18n.T(Tx.s_skin_is_still_intact, target)));
             return;
         }
 
@@ -164,7 +165,7 @@ public partial class datum_component_butchering : datum_component
             // We need to gut the limb before turning it into meat, otherwise just cut around the bone I guess
             if (Dm.truthy(length(target.contents)))
             {
-                to_chat(user, span_warning(I18n.T("[]'s bones are still intact!", target)));
+                to_chat(user, span_warning(I18n.T(Tx.s_bones_are_still_intact, target)));
                 return;
             }
         }
@@ -175,7 +176,7 @@ public partial class datum_component_butchering : datum_component
         else if (!IS_UNCONSCIOUS(target)) // tg checks the limb, which never carries the trait, so an attached limb is always the slow case
             speed_modifier = 1.5f; // yeowch
 
-        object limb_descriptor = target.owner != null ? I18n.T("[]'s []", target.owner, target.plaintext_zone) : target;
+        object limb_descriptor = target.owner != null ? I18n.T(Tx.s, target.owner, target.plaintext_zone) : target;
         // Okay *hopefully* they're already dead at this point
         if (Dm.eq(target.body_zone, BODY_ZONE_CHEST) && target.owner != null)
         {
@@ -188,9 +189,9 @@ public partial class datum_component_butchering : datum_component
 
         if (Dm.truthy(length(target.contents)))
         {
-            user.visible_message(span_warning(I18n.T("[] begins to gut []!", user, limb_descriptor)), span_notice(I18n.T("You begin to gut []...", limb_descriptor)), ignored_mobs: target.owner);
+            user.visible_message(span_warning(I18n.T(Tx.begins_to_gut, user, limb_descriptor)), span_notice(I18n.T(Tx.you_begin_to_gut, limb_descriptor)), ignored_mobs: target.owner);
             if (target.owner != null)
-                to_chat(target.owner, span_warning(I18n.T("[] begins to gut your []!", user, target.plaintext_zone)));
+                to_chat(target.owner, span_warning(I18n.T(Tx.begins_to_gut_your, user, target.plaintext_zone)));
 
             playsound(target.loc, butcher_sound, 50, TRUE, -1);
             if (!Dm.truthy(await do_after(user, speed * speed_modifier, (atom)target.owner ?? target)))
@@ -202,7 +203,7 @@ public partial class datum_component_butchering : datum_component
         DmList target_butcher_drops = target.get_butcher_drops() as DmList;
         if (!Dm.truthy(LAZYLEN(target_butcher_drops)))
         {
-            to_chat(user, span_warning(I18n.T("There is nothing left inside []!", limb_descriptor)));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_nothing_left_inside, limb_descriptor)));
             return;
         }
 
@@ -215,15 +216,15 @@ public partial class datum_component_butchering : datum_component
                     continue;
                 if (Dm.truthy(LAZYLEN(limb.get_butcher_drops() as DmList)) && limb.butcher_replacement != null)
                 {
-                    to_chat(user, span_warning(I18n.T("You need to butcher all other limbs first!")));
+                    to_chat(user, span_warning(I18n.T(Tx.you_need_to_butcher_all_other_limbs)));
                     return;
                 }
             }
         }
 
-        user.visible_message(span_warning(I18n.T("[] begins to cut [] apart!", user, limb_descriptor)), span_notice(I18n.T("You begin to cut [] apart...", limb_descriptor)), ignored_mobs: target.owner);
+        user.visible_message(span_warning(I18n.T(Tx.begins_to_cut_apart, user, limb_descriptor)), span_notice(I18n.T(Tx.you_begin_to_cut_apart, limb_descriptor)), ignored_mobs: target.owner);
         if (target.owner != null)
-            to_chat(target.owner, span_warning(I18n.T("[] begins to cut your [] apart!", user, target.plaintext_zone)));
+            to_chat(target.owner, span_warning(I18n.T(Tx.begins_to_cut_your_apart, user, target.plaintext_zone)));
 
         playsound(target.loc, butcher_sound, 50, TRUE, -1);
         if (!Dm.truthy(await do_after(user, speed * speed_modifier, (atom)target.owner ?? target)))
@@ -342,14 +343,14 @@ public partial class datum_component_butchering : datum_component
 
             foreach (obj_item_food_meat meat in Dm.each<obj_item_food_meat>(results))
             {
-                meat.name = I18n.T("[]'s []", target.owner.real_name, meat.name);
+                meat.name = I18n.T(Tx.s, target.owner.real_name, meat.name);
                 await meat.set_custom_materials(Dm.list(Dm.kv(await SSmaterials.get_material(typeof(datum_material_meat_mob_meat), target.owner), 4 * SHEET_MATERIAL_AMOUNT)));
                 meat.subjectname = Dm.str(target.owner.real_name);
                 meat.subjectjob = target.owner.job;
             }
         }
 
-        user.visible_message(span_warning(I18n.T("[] butchers []!", user, limb_descriptor)), span_notice(I18n.T("You butcher [].", limb_descriptor)), ignored_mobs: target.owner);
+        user.visible_message(span_warning(I18n.T(Tx.butchers, user, limb_descriptor)), span_notice(I18n.T(Tx.you_butcher, limb_descriptor)), ignored_mobs: target.owner);
         if (target.owner == null)
         {
             await target.drop_organs(violent_removal: TRUE); // Should not happen, but just in case
@@ -372,7 +373,7 @@ public partial class datum_component_butchering : datum_component
                 wound_type = WOUND_BLUNT;
         }
 
-        to_chat(target.owner, span_userdanger(I18n.T("[] hacks the meat off your []!", user, target.plaintext_zone)));
+        to_chat(target.owner, span_userdanger(I18n.T(Tx.hacks_the_meat_off_your, user, target.plaintext_zone)));
         mob_living_carbon victim = target.owner;
 
         // tg passes wound_type in dismember()'s silent slot (dam_type, silent, wounding_type): the limb comes off silently,
@@ -466,15 +467,15 @@ public partial class datum_component_butchering : datum_component
     {
         if (Dm.truthy(DOING_INTERACTION_WITH_TARGET(user, victim)))
         {
-            to_chat(user, span_warning(I18n.T("You're already interacting with []!", victim)));
+            to_chat(user, span_warning(I18n.T(Tx.youre_already_interacting_with, victim)));
             return;
         }
 
-        user.visible_message(span_danger(I18n.T("[] is slitting []'s throat!", user, victim)),
-            span_danger(I18n.T("You start slicing []'s throat!", victim)),
-            span_hear(I18n.T("You hear a cutting noise!")), ignored_mobs: victim);
-        victim.show_message(span_userdanger(I18n.T("Your throat is being slit by []!", user)), MSG_VISUAL,
-            span_userdanger(I18n.T("Something is cutting into your neck!")), NONE);
+        user.visible_message(span_danger(I18n.T(Tx.is_slitting_s_throat, user, victim)),
+            span_danger(I18n.T(Tx.you_start_slicing_s_throat, victim)),
+            span_hear(I18n.T(Tx.you_hear_a_cutting_noise)), ignored_mobs: victim);
+        victim.show_message(span_userdanger(I18n.T(Tx.your_throat_is_being_slit_by, user)), MSG_VISUAL,
+            span_userdanger(I18n.T(Tx.something_is_cutting_into_your_neck)), NONE);
         log_combat(user, victim, "attempted throat slitting", source);
 
         playsound(victim.loc, butcher_sound, 50, TRUE, -1);
@@ -484,13 +485,13 @@ public partial class datum_component_butchering : datum_component
 
         if (Dm.truthy(victim.has_status_effect(typeof(datum_status_effect_neck_slice))))
         {
-            user.show_message(span_warning(I18n.T("[]'s neck has already been already cut, you can't make the bleeding any worse!", victim)), MSG_VISUAL,
-                span_warning(I18n.T("Their neck has already been already cut, you can't make the bleeding any worse!")));
+            user.show_message(span_warning(I18n.T(Tx.s_neck_has_already_been_already_cut, victim)), MSG_VISUAL,
+                span_warning(I18n.T(Tx.their_neck_has_already_been_already_cut)));
             return;
         }
 
-        victim.visible_message(span_danger(I18n.T("[] slits []'s throat!", user, victim)),
-            span_userdanger(I18n.T("[] slits your throat...", user)));
+        victim.visible_message(span_danger(I18n.T(Tx.slits_s_throat, user, victim)),
+            span_userdanger(I18n.T(Tx.slits_your_throat, user)));
         log_combat(user, victim, "wounded via throat slitting", source);
         await victim.apply_damage(source.force, BRUTE, BODY_ZONE_HEAD, wound_bonus: CANT_WOUND); // easy tiger, we'll get to that in a sec
         obj_item_bodypart slit_throat = victim.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart;

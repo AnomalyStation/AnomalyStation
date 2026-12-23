@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_solar;
 
 namespace Anomaly.Core.Tg;
 
@@ -142,7 +143,7 @@ public partial class obj_machinery_power_solar : obj_machinery_power
         if (Dm.truthy(await tool.use_tool(this, user, 0)))
         {
             playsound(this.loc, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
-            user.visible_message(span_notice(I18n.T("[] takes the glass off [].", user, this)), span_notice(I18n.T("You take the glass off [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.takes_the_glass_off, user, this)), span_notice(I18n.T(Tx.you_take_the_glass_off, this)));
             await deconstruct(TRUE);
         }
         return TRUE;
@@ -421,22 +422,22 @@ public partial class obj_item_solar_assembly : obj_item
             //prevent construction if something dense's on our tile
             if (Dm.truthy(await solarturf.is_blocked_turf(TRUE, source_atom: this)))
             {
-                balloon_alert(user, I18n.T("something in the way!"));
+                balloon_alert(user, I18n.T(Tx.something_in_the_way));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!istype(tool, typeof(obj_item_stack_sheet_glass)))
             {
-                to_chat(user, span_warning(I18n.T("The tracker only accepts standard, un-reinforced glass.")));
+                to_chat(user, span_warning(I18n.T(Tx.the_tracker_only_accepts_standard_un_rei)));
                 return ITEM_INTERACT_BLOCKING;
             }
             obj_item_stack_sheet my_sheet = tool as obj_item_stack_sheet;
             if (!Dm.truthy(await my_sheet.use(2)))
             {
-                to_chat(user, span_warning(I18n.T("You don't have enough glass to complete the tracker.")));
+                to_chat(user, span_warning(I18n.T(Tx.you_dont_have_enough_glass_to_complete)));
                 return ITEM_INTERACT_BLOCKING;
             }
             playsound(this.loc, Dm.resource("sound/machines/click.ogg"), 50, TRUE);
-            user.visible_message(span_notice(I18n.T("[] places the glass on the solar assembly.", user)), span_notice(I18n.T("You place the glass on the solar assembly.")));
+            user.visible_message(span_notice(I18n.T(Tx.places_the_glass_on_the_solar_assembly, user)), span_notice(I18n.T(Tx.you_place_the_glass_on_the_solar)));
             Dm.@new<obj_machinery_power_tracker>(get_turf(this), this);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -448,7 +449,7 @@ public partial class obj_item_solar_assembly : obj_item
             tracker = TRUE;
             update_appearance();
             qdel(tool);
-            user.visible_message(span_notice(I18n.T("[] inserts the electronics into the solar assembly.", user)), span_notice(I18n.T("You insert the electronics into the solar assembly.")));
+            user.visible_message(span_notice(I18n.T(Tx.inserts_the_electronics_into_the_solar_a, user)), span_notice(I18n.T(Tx.you_insert_the_electronics_into_the_sola)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -459,7 +460,7 @@ public partial class obj_item_solar_assembly : obj_item
             //items that arent used above, or arent usable glass will make it here.
             //so we check if its reinfocred glass, or some other item
             if (istype(tool, typeof(obj_item_stack_sheet_rglass)) || istype(tool, typeof(obj_item_stack_sheet_plasmarglass)))
-                to_chat(user, span_warning(I18n.T("The solar array will only accept glass or glass alloys that have not been reinforced.")));
+                to_chat(user, span_warning(I18n.T(Tx.the_solar_array_will_only_accept_glass)));
             //an else statement can be put here if you want something to happen to all the misc items that make it this far
             return ITEM_INTERACT_BLOCKING;
         }
@@ -467,7 +468,7 @@ public partial class obj_item_solar_assembly : obj_item
         //prevent construction if something dense's on our tile
         if (Dm.truthy(await solarturf.is_blocked_turf(TRUE, source_atom: this)))
         {
-            balloon_alert(user, I18n.T("something in the way!"));
+            balloon_alert(user, I18n.T(Tx.something_in_the_way));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -475,7 +476,7 @@ public partial class obj_item_solar_assembly : obj_item
         {
             if (!Dm.truthy(anchored))
             {
-                to_chat(user, span_warning(I18n.T("You need to secure the assembly before you can add glass.")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_to_secure_the_assembly_before)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -488,13 +489,13 @@ public partial class obj_item_solar_assembly : obj_item
             obj_item_stack_sheet my_sheet = tool as obj_item_stack_sheet;
             if (!Dm.truthy(await my_sheet.use(2)))
             {
-                to_chat(user, span_warning(I18n.T("You need at least two sheets of glass to complete a solar panel!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_at_least_two_sheets_of)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             Type glass_material = my_sheet.material_type;
             playsound(this.loc, Dm.resource("sound/machines/click.ogg"), 50, TRUE);
-            user.visible_message(span_notice(I18n.T("[] places the glass on the solar assembly.", user)), span_notice(I18n.T("You place the glass on the solar assembly.")));
+            user.visible_message(span_notice(I18n.T(Tx.places_the_glass_on_the_solar_assembly, user)), span_notice(I18n.T(Tx.you_place_the_glass_on_the_solar)));
             obj_machinery_power_solar mySolar = Dm.@new<obj_machinery_power_solar>(get_turf(this), this);
             mySolar.power_tier = Dm.num(glass_material_to_tier[glass_material]);
             mySolar.material_type = glass_material;
@@ -515,7 +516,7 @@ public partial class obj_item_solar_assembly : obj_item
             return NONE;
         if (!Dm.truthy(solarturf.can_have_cabling())) //allows catwalks
         {
-            balloon_alert(user, I18n.T("can't secure in space!"));
+            balloon_alert(user, I18n.T(Tx.cant_secure_in_space));
             return ITEM_INTERACT_BLOCKING;
         }
         foreach (obj stuff_in_the_way in Dm.each<obj>(solarturf)) //prevent anchoring on other machinery or solar assemblies
@@ -524,19 +525,19 @@ public partial class obj_item_solar_assembly : obj_item
                 continue;
             if (stuff_in_the_way is obj_item_solar_assembly && Dm.truthy(stuff_in_the_way.anchored))
             {
-                balloon_alert(user, I18n.T("secured assembly in the way!"));
+                balloon_alert(user, I18n.T(Tx.secured_assembly_in_the_way));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.truthy(stuff_in_the_way.density) && !Dm.truthy(Dm.bitand(stuff_in_the_way.flags_1, ON_BORDER_1)))
             {
-                balloon_alert(user, I18n.T("something in the way!"));
+                balloon_alert(user, I18n.T(Tx.something_in_the_way));
                 return ITEM_INTERACT_BLOCKING;
             }
         }
         await set_anchored(Dm.truthy(anchored) ? FALSE : TRUE);
         user.visible_message(
-            span_notice(I18n.T("[] []wrenches the solar assembly[].", user, Dm.truthy(anchored) ? null : I18n.T("un"), Dm.truthy(anchored) ? I18n.T(" into place") : null)),
-            span_notice(I18n.T("You []wrench the solar assembly[].", Dm.truthy(anchored) ? null : I18n.T("un"), Dm.truthy(anchored) ? I18n.T(" into place") : null)));
+            span_notice(I18n.T(Tx.wrenches_the_solar_assembly, user, Dm.truthy(anchored) ? null : I18n.T(Tx.un), Dm.truthy(anchored) ? I18n.T(Tx.into_place) : null)),
+            span_notice(I18n.T(Tx.you_wrench_the_solar_assembly, Dm.truthy(anchored) ? null : I18n.T(Tx.un), Dm.truthy(anchored) ? I18n.T(Tx.into_place) : null)));
         tool.play_tool_sound(this, 75);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -549,8 +550,8 @@ public partial class obj_item_solar_assembly : obj_item
         Dm.@new<obj_item_electronics_tracker>(this.loc);
         tracker = FALSE;
         update_appearance();
-        user.visible_message(span_notice(I18n.T("[] takes out the electronics from the solar assembly.", user)),
-                            span_notice(I18n.T("You take out the electronics from the solar assembly.")));
+        user.visible_message(span_notice(I18n.T(Tx.takes_out_the_electronics_from_the_solar, user)),
+                            span_notice(I18n.T(Tx.you_take_out_the_electronics_from_the)));
         return ITEM_INTERACT_SUCCESS;
     }
 }
@@ -764,14 +765,14 @@ public partial class obj_machinery_power_solar_control : obj_machinery_power
         obj_structure_frame_computer new_computer = Dm.@new<obj_structure_frame_computer>(this.loc);
         if (Dm.truthy(Dm.bitand(this.machine_stat, BROKEN)))
         {
-            to_chat(user, span_notice(I18n.T("The broken glass falls out.")));
+            to_chat(user, span_notice(I18n.T(Tx.the_broken_glass_falls_out)));
             Dm.@new<obj_item_shard>(this.loc);
             new_computer.state = 3;
             new_computer.icon_state = "3";
         }
         else
         {
-            to_chat(user, span_notice(I18n.T("You disconnect the monitor.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_disconnect_the_monitor)));
             new_computer.state = 4;
             new_computer.icon_state = "4";
         }

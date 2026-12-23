@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_glass_pacifist;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class datum_element_glass_pacifist : datum_element
     {
         if (istype(hit, typeof(obj_structure_window)))
         {
-            owner.visible_message(span_notice(I18n.T("[] nuzzles []!", owner, hit)));
+            owner.visible_message(span_notice(I18n.T(Tx.nuzzles, owner, hit)));
             Dm.@new<obj_effect_temp_visual_heart>(hit.loc);
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }

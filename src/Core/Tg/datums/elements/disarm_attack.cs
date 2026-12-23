@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_disarm_attack;
 
 namespace Anomaly.Core.Tg;
 
@@ -74,6 +75,6 @@ public partial class datum_element_disarm_attack : datum_element
     public virtual void examine(obj_item source = null, mob user = null, DmList examine_list = null)
     {
         if (Dm.truthy(can_disarm_attack(source, user as mob_living, user as mob_living, FALSE)))
-            examine_list.Add(span_notice(I18n.T("You can use it to <b>shove</b> people with <b>right-click</b>.")));
+            examine_list.Add(span_notice(I18n.T(Tx.you_can_use_it_to_shove_people)));
     }
 }

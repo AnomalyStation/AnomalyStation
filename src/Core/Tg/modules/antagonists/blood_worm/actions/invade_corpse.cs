@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blood_worm_actions_invade_corpse;
 
 namespace Anomaly.Core.Tg;
 
@@ -61,12 +62,12 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_invade : datu
 
         if (!Dm.truthy(await worm.Adjacent(victim)))
         {
-            victim.balloon_alert(worm, I18n.T("too far away!"));
+            victim.balloon_alert(worm, I18n.T(Tx.too_far_away));
             return FALSE;
         }
         if (!Dm.truthy(await victim.IsReachableBy(worm)))
         {
-            victim.balloon_alert(worm, I18n.T("can't reach!"));
+            victim.balloon_alert(worm, I18n.T(Tx.cant_reach));
             return FALSE;
         }
 
@@ -76,9 +77,9 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_invade : datu
             return TRUE; // Don't bite the victim.
 
         worm.visible_message(
-            message: span_danger(I18n.T("\\The [] starts entering \\the []!", worm, victim)),
-            self_message: span_notice(I18n.T("You start entering \\the [].", victim)),
-            blind_message: span_hear(I18n.T("You hear squeezing.")));
+            message: span_danger(I18n.T(Tx.starts_entering, worm, victim)),
+            self_message: span_notice(I18n.T(Tx.you_start_entering, victim)),
+            blind_message: span_hear(I18n.T(Tx.you_hear_squeezing)));
 
         if (!Dm.truthy(await do_after(worm, 5 * SECONDS, victim, extra_checks: Dm.@new<datum_callback>(this, nameof(invade_check), worm, victim))))
             return TRUE; // Don't bite the victim.
@@ -95,25 +96,25 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_invade : datu
         if (HAS_TRAIT(victim, TRAIT_BLOOD_WORM_HOST))
         {
             if (Dm.truthy(feedback))
-                victim.balloon_alert(worm, I18n.T("already a host!"));
+                victim.balloon_alert(worm, I18n.T(Tx.already_a_host));
             return false;
         }
         if (victim.stat != DEAD)
         {
             if (Dm.truthy(feedback))
-                victim.balloon_alert(worm, I18n.T("still alive!"));
+                victim.balloon_alert(worm, I18n.T(Tx.still_alive));
             return false;
         }
         if (!Dm.truthy(CAN_HAVE_BLOOD(victim)))
         {
             if (Dm.truthy(feedback))
-                victim.balloon_alert(worm, I18n.T("no blood!"));
+                victim.balloon_alert(worm, I18n.T(Tx.no_blood));
             return false;
         }
         if (Dm.num(victim.get_blood_volume()) + worm.health * BLOOD_WORM_HEALTH_TO_BLOOD <= worm.get_eject_volume_threshold())
         {
             if (Dm.truthy(feedback))
-                victim.balloon_alert(worm, I18n.T("not enough blood for control!"));
+                victim.balloon_alert(worm, I18n.T(Tx.not_enough_blood_for_control));
             return false;
         }
         return true;

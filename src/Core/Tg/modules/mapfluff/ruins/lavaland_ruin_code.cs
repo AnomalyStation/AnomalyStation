@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mapfluff_ruins_lavaland_ruin_code;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,13 +27,13 @@ public partial class obj_item_golem_shell : obj_item
         Type stack_type = stack_food.merge_type;
         if (!Dm.truthy(is_path_in_list(stack_type, GLOB.golem_stack_food_directory)))
         {
-            balloon_alert(user, I18n.T("incompatible mineral!"));
+            balloon_alert(user, I18n.T(Tx.incompatible_mineral));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (Dm.num(stack_food.amount) < Dm.num(required_stacks))
         {
-            balloon_alert(user, I18n.T("not enough minerals!"));
+            balloon_alert(user, I18n.T(Tx.not_enough_minerals));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -41,7 +42,7 @@ public partial class obj_item_golem_shell : obj_item
 
         if (!Dm.truthy(await stack_food.use(required_stacks)))
         {
-            balloon_alert(user, I18n.T("not enough minerals!"));
+            balloon_alert(user, I18n.T(Tx.not_enough_minerals));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -55,14 +56,14 @@ public partial class obj_item_golem_shell : obj_item
     {
         object dot = await base.crowbar_act(user, tool);
 
-        to_chat(user, span_notice(I18n.T("You begin dislodging structurally integral chunks.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_dislodging_structurally_integr)));
         playsound(this, Dm.resource("sound/items/tools/crowbar.ogg"), 70);
         if (!Dm.truthy(await do_after(user, delay: 1 * SECONDS, target: this)))
             return dot;
         if (QDELETED(this))
             return dot;
         Dm.@new<obj_item_stack_sheet_mineral_adamantine>(get_turf(this), 1); //Return less than was used to construct the shell
-        to_chat(user, span_notice(I18n.T("The shell collapses in on itself!")));
+        to_chat(user, span_notice(I18n.T(Tx.the_shell_collapses_in_on_itself)));
         playsound(this, Dm.resource("sound/effects/rock/rock_break.ogg"), 40);
         qdel(this);
         return dot;

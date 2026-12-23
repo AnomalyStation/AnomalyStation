@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_inventory;
 
 namespace Anomaly.Core.Tg;
 
@@ -215,7 +216,7 @@ public partial class mob : atom_movable
             if (Dm.truthy(qdel_on_fail))
                 qdel(W);
             else if (!Dm.truthy(disable_warning))
-                to_chat(this, span_warning(I18n.T("You are unable to equip that!")));
+                to_chat(this, span_warning(I18n.T(Tx.you_are_unable_to_equip_that)));
             return FALSE;
         }
         await equip_to_slot(W, slot, initial, redraw_mob, indirect_action: indirect_action); //This proc should not ever fail.
@@ -573,7 +574,7 @@ public partial class mob : atom_movable
                 {
                     if (Dm.truthy(await item_stack.merge(active_stack)))
                     {
-                        to_chat(usr, span_notice(I18n.T("Your [] stack now contains [] []\\s.", active_stack.name, active_stack.get_amount(), active_stack.singular_name)));
+                        to_chat(usr, span_notice(I18n.T(Tx.your_stack_now_contains, active_stack.name, active_stack.get_amount(), active_stack.singular_name)));
                         return TRUE;
                     }
                 }
@@ -584,7 +585,7 @@ public partial class mob : atom_movable
                     {
                         if (Dm.truthy(await item_stack.merge(inactive_stack)))
                         {
-                            to_chat(usr, span_notice(I18n.T("Your [] stack now contains [] []\\s.", inactive_stack.name, inactive_stack.get_amount(), inactive_stack.singular_name)));
+                            to_chat(usr, span_notice(I18n.T(Tx.your_stack_now_contains, inactive_stack.name, inactive_stack.get_amount(), inactive_stack.singular_name)));
                             return TRUE;
                         }
                     }
@@ -981,7 +982,7 @@ public partial class obj_item : obj
                 return TRUE;
         }
 
-        to_chat(user, span_warning(I18n.T("You are unable to equip that!")));
+        to_chat(user, span_warning(I18n.T(Tx.you_are_unable_to_equip_that)));
         return FALSE;
     }
 }
@@ -1034,7 +1035,7 @@ public partial class mob : atom_movable
         obj_item I = get_active_held_item() as obj_item;
         if (!Dm.truthy(I))
         {
-            to_chat(this, span_warning(I18n.T("You are not holding anything to equip!")));
+            to_chat(this, span_warning(I18n.T(Tx.you_are_not_holding_anything_to_equip)));
             return;
         }
         if (!QDELETED(I))

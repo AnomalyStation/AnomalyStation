@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_stationloving;
 
 namespace Anomaly.Core.Tg;
 
@@ -95,7 +96,7 @@ public partial class datum_component_stationloving : datum_component
         var holder = get(movable_parent, typeof(mob)) as mob;
         if (holder != null)
         {
-            to_chat(holder, span_danger(I18n.T("You can't help but feel that you just lost something back there...")));
+            to_chat(holder, span_danger(I18n.T(Tx.you_cant_help_but_feel_that_you)));
             await holder.temporarilyRemoveItemFromInventory(parent as obj_item, TRUE); // prevents ghost diskie
         }
 

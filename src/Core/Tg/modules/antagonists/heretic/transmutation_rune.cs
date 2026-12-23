@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_transmutation_rune;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,8 +33,8 @@ public partial class obj_effect_heretic_rune : obj_effect
         if (!IS_HERETIC(user))
             return result;
 
-        Dm.append(result, span_notice(I18n.T("Allows you to transmute objects by invoking the rune after collecting the prerequisites overhead.")));
-        Dm.append(result, span_notice(I18n.T("You can use your <i>Mansus Grasp</i> on the rune to remove it.")));
+        Dm.append(result, span_notice(I18n.T(Tx.allows_you_to_transmute_objects_by_invok)));
+        Dm.append(result, span_notice(I18n.T(Tx.you_can_use_your_mansus_grasp_on)));
         return result;
     }
 
@@ -75,7 +76,7 @@ public partial class obj_effect_heretic_rune : obj_effect
         var rituals = heretic_datum.get_rituals() as DmList;
         if (Dm.length(rituals) == 0)
         {
-            loc.balloon_alert(user, I18n.T("no rituals available!"));
+            loc.balloon_alert(user, I18n.T(Tx.no_rituals_available));
             is_in_use = FALSE;
             return;
         }
@@ -241,9 +242,9 @@ public partial class obj_effect_heretic_rune : obj_effect
         if (Dm.length(what_are_we_missing) > 0)
         {
             // Let them know it screwed up
-            loc.balloon_alert(user, I18n.T("ritual failed, missing components!"));
+            loc.balloon_alert(user, I18n.T(Tx.ritual_failed_missing_components));
             // Then let them know what they're missing
-            to_chat(user, span_mansus(I18n.T("You are missing [] in order to complete the ritual \"[]\".", english_list(what_are_we_missing), ritual.name)));
+            to_chat(user, span_mansus(I18n.T(Tx.you_are_missing_in_order_to_complete, english_list(what_are_we_missing), ritual.name)));
             return FALSE;
         }
 
@@ -309,7 +310,7 @@ public partial class obj_effect_heretic_rune : obj_effect
         // No feedback is given on failure here -
         // the ritual itself should handle it (providing specifics as to why it failed)
         if (Dm.truthy(ritual_result))
-            loc.balloon_alert(user, I18n.T("ritual complete"));
+            loc.balloon_alert(user, I18n.T(Tx.ritual_complete));
 
         return ritual_result;
     }

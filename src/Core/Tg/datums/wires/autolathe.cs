@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_wires_autolathe;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,8 +45,8 @@ public partial class datum_wires_autolathe : datum_wires
     {
         var A = (obj_machinery_autolathe)holder;
         DmList status = Dm.list();
-        Dm.append(ref status, I18n.T("The red light is [].", Dm.truthy(A.disabled) ? "on" : "off"));
-        Dm.append(ref status, I18n.T("The blue light is [].", Dm.truthy(A.hacked) ? "on" : "off"));
+        Dm.append(ref status, I18n.T(Tx.the_red_light_is, Dm.truthy(A.disabled) ? "on" : "off"));
+        Dm.append(ref status, I18n.T(Tx.the_blue_light_is, Dm.truthy(A.hacked) ? "on" : "off"));
         return status;
     }
 

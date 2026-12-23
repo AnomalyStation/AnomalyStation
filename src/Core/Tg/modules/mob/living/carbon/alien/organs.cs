@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_alien_organs;
 
 namespace Anomaly.Core.Tg;
 
@@ -123,15 +124,15 @@ public partial class obj_item_organ_alien_hivenode : obj_item_organ_alien
             return;
         if (isalien(owner)) //Different effects for aliens than humans
         {
-            to_chat(owner, span_userdanger(I18n.T("Your Queen has been struck down!")));
-            to_chat(owner, span_danger(I18n.T("You are struck with overwhelming agony! You feel confused, and your connection to the hivemind is severed.")));
+            to_chat(owner, span_userdanger(I18n.T(Tx.your_queen_has_been_struck_down)));
+            to_chat(owner, span_danger(I18n.T(Tx.you_are_struck_with_overwhelming_agony_y)));
             await owner.emote("roar");
             await owner.Stun(200); //Actually just slows them down a bit.
         }
 
         else if (ishuman(owner)) //Humans, being more fragile, are more overwhelmed by the mental backlash.
         {
-            to_chat(owner, span_danger(I18n.T("You feel a splitting pain in your head, and are struck with a wave of nausea. You cannot hear the hivemind anymore!")));
+            to_chat(owner, span_danger(I18n.T(Tx.you_feel_a_splitting_pain_in_your)));
             await owner.emote("scream");
             await owner.Paralyze(100);
         }
@@ -153,7 +154,7 @@ public partial class obj_item_organ_alien_hivenode : obj_item_organ_alien
         recent_queen_death = FALSE;
         if (owner == null) //In case the xeno is butchered or subjected to surgery after death.
             return;
-        to_chat(owner, span_noticealien(I18n.T("The pain of the queen's death is easing. You begin to hear the hivemind again.")));
+        to_chat(owner, span_noticealien(I18n.T(Tx.the_pain_of_the_queens_death_is)));
         owner.clear_alert(ALERT_XENO_NOQUEEN);
     }
 }
@@ -229,12 +230,12 @@ public partial class obj_item_organ_stomach_alien : obj_item_organ_stomach
         if (!prob(40))
             return null;
         atom play_from = (atom)owner ?? this;
-        string stomach_text = owner != null ? I18n.T("\\the []'s stomach", owner) : I18n.T("\\the []", this);
+        string stomach_text = owner != null ? I18n.T(Tx.s_stomach, owner) : I18n.T(Tx.text, this);
         if (prob(25))
         {
-            play_from.audible_message(span_warning(I18n.T("You hear something rumbling inside []...", stomach_text)),
-                span_warning(I18n.T("You hear something rumbling.")), 4,
-                self_message: span_userdanger(I18n.T("Something is rumbling inside your stomach!")));
+            play_from.audible_message(span_warning(I18n.T(Tx.you_hear_something_rumbling_inside, stomach_text)),
+                span_warning(I18n.T(Tx.you_hear_something_rumbling)), 4,
+                self_message: span_userdanger(I18n.T(Tx.something_is_rumbling_inside_your_stomac)));
         }
 
         if (user.client != null)
@@ -250,7 +251,7 @@ public partial class obj_item_organ_stomach_alien : obj_item_organ_stomach
             DmList attack_verbs = pokie.attack_verb_continuous;
             impact = rand(round(dmg / 4), dmg);
             attack_name = pokie.name;
-            attack_verb = Dm.truthy(Dm.length(attack_verbs)) ? Dm.text("[]", pick(attack_verbs)) : I18n.T("attacks");
+            attack_verb = Dm.truthy(Dm.length(attack_verbs)) ? Dm.text("[]", pick(attack_verbs)) : I18n.T(Tx.attacks);
         }
 
         if (!Dm.truthy(impact))
@@ -270,8 +271,8 @@ public partial class obj_item_organ_stomach_alien : obj_item_organ_stomach
                 damage_ratio = part_dam_ratio;
         }
 
-        play_from.visible_message(span_danger(I18n.T("[] [] [] wall with the []!", user, attack_verb, stomach_text, attack_name)),
-                span_userdanger(I18n.T("[] [] your stomach wall with the []!", user, attack_verb, attack_name)));
+        play_from.visible_message(span_danger(I18n.T(Tx.wall_with_the, user, attack_verb, stomach_text, attack_name)),
+                span_userdanger(I18n.T(Tx.your_stomach_wall_with_the, user, attack_verb, attack_name)));
 
         // At 100% damage, the stomach burts
         // Otherwise, we give them a -50% -> 50% chance scaling with damage dealt
@@ -301,13 +302,13 @@ public partial class obj_item_organ_stomach_alien : obj_item_organ_stomach
         // Failure condition
         if (isalienadult(user))
         {
-            play_from.visible_message(span_danger(I18n.T("[] blows a hole in [] and escapes!", user, stomach_text)),
-                span_userdanger(I18n.T("As your hive's food bursts out of your stomach, one thought fills your mind. \"Oh, so this is how the other side feels\"")));
+            play_from.visible_message(span_danger(I18n.T(Tx.blows_a_hole_in_and_escapes, user, stomach_text)),
+                span_userdanger(I18n.T(Tx.as_your_hives_food_bursts_out_of)));
         }
         else // Just to be safe ya know?
         {
-            play_from.visible_message(span_danger(I18n.T("[] blows a hole in [] and escapes!", user, stomach_text)),
-                span_userdanger(I18n.T("[] escapes from your []. Hell, that hurts.", user, stomach_text)));
+            play_from.visible_message(span_danger(I18n.T(Tx.blows_a_hole_in_and_escapes, user, stomach_text)),
+                span_userdanger(I18n.T(Tx.escapes_from_your_hell_that_hurts, user, stomach_text)));
         }
 
         playsound(get_turf(play_from), Dm.resource("sound/mobs/non-humanoids/alien/alien_explode.ogg"), 100, extrarange: 4);
@@ -316,7 +317,7 @@ public partial class obj_item_organ_stomach_alien : obj_item_organ_stomach
         if (owner != null)
         {
             shake_camera(owner, 2, 5);
-            owner.investigate_log(I18n.T("has been gibbed by something inside [] stomach.", owner.p_their()), INVESTIGATE_DEATHS);
+            owner.investigate_log(I18n.T(Tx.has_been_gibbed_by_something_inside_stom, owner.p_their()), INVESTIGATE_DEATHS);
             await owner.gib(DROP_ALL_REMAINS);
         }
         qdel(this);

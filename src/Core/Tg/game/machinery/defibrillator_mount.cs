@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_defibrillator_mount;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,11 +56,11 @@ public partial class obj_machinery_defibrillator_mount : obj_machinery
         object dot = await base.examine(user, __extra);
         if (defib != null)
         {
-            Dm.append(ref dot, span_notice(I18n.T("There is a defib unit hooked up. Alt-click to remove it.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_is_a_defib_unit_hooked_up)));
             if (Dm.num(SSsecurity_level.get_current_level_as_number()) >= SEC_LEVEL_RED)
-                Dm.append(ref dot, span_notice(I18n.T("Due to a security situation, its locking clamps can be toggled by swiping any ID.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.due_to_a_security_situation_its_locking)));
             else
-                Dm.append(ref dot, span_notice(I18n.T("Its locking clamps can be []engaged by swiping an ID with access.", Dm.truthy(clamps_locked) ? "dis" : "")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.its_locking_clamps_can_be_engaged_by, Dm.truthy(clamps_locked) ? "dis" : "")));
         }
         return dot;
     }
@@ -99,17 +100,17 @@ public partial class obj_machinery_defibrillator_mount : obj_machinery
         object dot = await base.attack_hand(user, modifiers, __extra);
         if (defib == null)
         {
-            to_chat(user, span_warning(I18n.T("There's no defibrillator unit loaded!")));
+            to_chat(user, span_warning(I18n.T(Tx.theres_no_defibrillator_unit_loaded)));
             return dot;
         }
         if (defib.paddles.loc != defib)
         {
-            to_chat(user, span_warning(I18n.T("[] holding []'s paddles!", defib.paddles.loc == user ? "You are already" : "Someone else is", defib)));
+            to_chat(user, span_warning(I18n.T(Tx.holding_s_paddles, defib.paddles.loc == user ? "You are already" : "Someone else is", defib)));
             return dot;
         }
         if (!in_range(this, user))
         {
-            to_chat(user, span_warning(I18n.T("[]'s paddles overextend and come out of your hands!", defib)));
+            to_chat(user, span_warning(I18n.T(Tx.s_paddles_overextend_and_come_out_of, defib)));
             return dot;
         }
         await user.put_in_hands(defib.paddles);
@@ -123,22 +124,22 @@ public partial class obj_machinery_defibrillator_mount : obj_machinery
         {
             if (defib != null)
             {
-                to_chat(user, span_warning(I18n.T("There's already a defibrillator in []!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.theres_already_a_defibrillator_in, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             obj_item_defibrillator new_defib = tool as obj_item_defibrillator;
             if (!Dm.truthy(new_defib.get_cell()))
             {
-                to_chat(user, span_warning(I18n.T("Only defibrilators containing a cell can be hooked up to []!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.only_defibrilators_containing_a_cell_can, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (HAS_TRAIT(new_defib, TRAIT_NODROP) || !Dm.truthy(await user.transferItemToLoc(new_defib, this)))
             {
-                to_chat(user, span_warning(I18n.T("[] is stuck to your hand!", new_defib)));
+                to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand, new_defib)));
                 return ITEM_INTERACT_BLOCKING;
             }
-            user.visible_message(span_notice(I18n.T("[] hooks up [] to []!", user, new_defib, this)),
-                span_notice(I18n.T("You press [] into the mount, and it clicks into place.", new_defib)));
+            user.visible_message(span_notice(I18n.T(Tx.hooks_up_to, user, new_defib, this)),
+                span_notice(I18n.T(Tx.you_press_into_the_mount_and_it, new_defib)));
             playsound(this, Dm.resource("sound/machines/click.ogg"), 50, TRUE);
             // Make sure the defib is set before processing begins.
             defib = new_defib;
@@ -158,18 +159,18 @@ public partial class obj_machinery_defibrillator_mount : obj_machinery
 
         if ((!Dm.truthy(await allowed__proc(user)) && Dm.num(SSsecurity_level.get_current_level_as_number()) < SEC_LEVEL_RED)) //anyone can toggle the clamps in red alert!
         {
-            to_chat(user, span_warning(I18n.T("Insufficient access.")));
+            to_chat(user, span_warning(I18n.T(Tx.insufficient_access)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (defib == null)
         {
-            to_chat(user, span_warning(I18n.T("You can't engage the clamps on a defibrillator that isn't there.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_engage_the_clamps_on_a)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         clamps_locked = Dm.truthy(clamps_locked) ? FALSE : TRUE;
-        to_chat(user, span_notice(I18n.T("Clamps []engaged.", Dm.truthy(clamps_locked) ? "" : "dis")));
+        to_chat(user, span_notice(I18n.T(Tx.clamps_engaged, Dm.truthy(clamps_locked) ? "" : "dis")));
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
     }
@@ -180,21 +181,21 @@ public partial class obj_machinery_defibrillator_mount : obj_machinery
         await base.multitool_act(user, tool);
         if (defib == null)
         {
-            to_chat(user, span_warning(I18n.T("There isn't any defibrillator to clamp in!")));
+            to_chat(user, span_warning(I18n.T(Tx.there_isnt_any_defibrillator_to_clamp_in)));
             return TRUE;
         }
         if (!Dm.truthy(clamps_locked))
         {
-            to_chat(user, span_warning(I18n.T("[]'s clamps are disengaged!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.s_clamps_are_disengaged, this)));
             return TRUE;
         }
-        user.visible_message(span_notice(I18n.T("[] presses [] into []'s ID slot...", user, tool, this)),
-            span_notice(I18n.T("You begin overriding the clamps on []...", this)));
+        user.visible_message(span_notice(I18n.T(Tx.presses_into_s_id_slot, user, tool, this)),
+            span_notice(I18n.T(Tx.you_begin_overriding_the_clamps_on, this)));
         playsound(this, Dm.resource("sound/machines/click.ogg"), 50, TRUE);
         if (!Dm.truthy(await do_after(user, 10 * SECONDS, target: this)) || !Dm.truthy(clamps_locked))
             return null;
-        user.visible_message(span_notice(I18n.T("[] pulses [], and []'s clamps slide up.", user, tool, this)),
-            span_notice(I18n.T("You override the locking clamps on []!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.pulses_and_s_clamps_slide_up, user, tool, this)),
+            span_notice(I18n.T(Tx.you_override_the_locking_clamps_on, this)));
         playsound(this, Dm.resource("sound/machines/locktoggle.ogg"), 50, TRUE);
         clamps_locked = FALSE;
         update_appearance();
@@ -210,14 +211,14 @@ public partial class obj_machinery_defibrillator_mount : obj_machinery
             return await base.wrench_act_secondary(user, tool);
         if (defib != null)
         {
-            to_chat(user, span_warning(I18n.T("The mount can't be deconstructed while a defibrillator unit is loaded!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_mount_cant_be_deconstructed_while_a)));
             await base.wrench_act_secondary(user, tool);
             return TRUE;
         }
         Dm.@new(wallframe_type, get_turf(this));
         qdel(this);
         tool.play_tool_sound(user);
-        to_chat(user, span_notice(I18n.T("You remove [] from the wall.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_remove_from_the_wall, this)));
         return TRUE;
     }
 
@@ -226,24 +227,24 @@ public partial class obj_machinery_defibrillator_mount : obj_machinery
     {
         if (defib == null)
         {
-            to_chat(user, span_warning(I18n.T("It'd be hard to remove a defib unit from a mount that has none.")));
+            to_chat(user, span_warning(I18n.T(Tx.itd_be_hard_to_remove_a_defib)));
             return CLICK_ACTION_BLOCKING;
         }
         if (Dm.truthy(clamps_locked))
         {
-            to_chat(user, span_warning(I18n.T("You try to tug out [], but the mount's clamps are locked tight!", defib)));
+            to_chat(user, span_warning(I18n.T(Tx.you_try_to_tug_out_but_the, defib)));
             return CLICK_ACTION_BLOCKING;
         }
         if (!Dm.truthy(await user.put_in_hands(defib)))
         {
-            to_chat(user, span_warning(I18n.T("You need a free hand!")));
-            user.visible_message(span_notice(I18n.T("[] unhooks [] from [], dropping it on the floor.", user, defib, this)),
-                span_notice(I18n.T("You slide out [] from [] and unhook the charging cables, dropping it on the floor.", defib, this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_a_free_hand)));
+            user.visible_message(span_notice(I18n.T(Tx.unhooks_from_dropping_it_on_the_floor, user, defib, this)),
+                span_notice(I18n.T(Tx.you_slide_out_from_and_unhook_the, defib, this)));
         }
         else
         {
-            user.visible_message(span_notice(I18n.T("[] unhooks [] from [].", user, defib, this)),
-                span_notice(I18n.T("You slide out [] from [] and unhook the charging cables.", defib, this)));
+            user.visible_message(span_notice(I18n.T(Tx.unhooks_from, user, defib, this)),
+                span_notice(I18n.T(Tx.you_slide_out_from_and_unhook_the_2, defib, this)));
         }
         playsound(this, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
         return CLICK_ACTION_SUCCESS;
@@ -329,11 +330,11 @@ public partial class obj_machinery_defibrillator_mount_mobile : obj_machinery_de
             return await base.wrench_act_secondary(user, tool);
         if (defib != null)
         {
-            to_chat(user, span_warning(I18n.T("The mount can't be deconstructed while a defibrillator unit is loaded!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_mount_cant_be_deconstructed_while_a)));
             await base.wrench_act_secondary(user, tool);
             return TRUE;
         }
-        balloon_alert(user, I18n.T("deconstructing..."));
+        balloon_alert(user, I18n.T(Tx.deconstructing));
         tool.play_tool_sound(this);
         if (Dm.truthy(await tool.use_tool(this, user, 5 * SECONDS)))
         {

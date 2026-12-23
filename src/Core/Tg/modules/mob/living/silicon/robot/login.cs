@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_silicon_robot_login;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,7 +48,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         // Unless forced is set, as that's probably stating laws or something.
         if (!Dm.truthy(forced) && Dm.truthy(config.Get(typeof(datum_config_entry_flag_silent_borg))))
         {
-            to_chat(this, span_danger(I18n.T("The ability for cyborgs to speak is currently disabled via server config.")));
+            to_chat(this, span_danger(I18n.T(Tx.the_ability_for_cyborgs_to_speak_is)));
             return FALSE;
         }
 

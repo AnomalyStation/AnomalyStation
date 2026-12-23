@@ -1,0 +1,52 @@
+# machine draft
+holocall = голозвонок ({ $a1 })
+# machine draft
+no-targets-on-freq = нет целей на частоте { $a1 }!
+# machine draft
+choose-id-to-call-from-frequency = Выберите ID для вызова с частоты { CASE($a1, "gen") }
+# machine draft
+frequency-set = частота задана
+# machine draft
+frequency-copied = частота скопирована
+# machine draft
+would-you-like-to-copy-or-imprint = Хотите скопировать или запечатлеть частоту?
+# machine draft
+modlink-frequency = Частота MODlink
+# machine draft
+copy = Копировать
+# machine draft
+imprint = Запечатлеть
+# machine draft
+the-modlink-id-is-frequency-is-right = ID МОД-линка: { $a1 }, частота: { $a2 }. <b>Щёлкните правой кнопкой</b> мультитулом, чтобы скопировать или записать частоту.
+# machine draft
+unset = не задано
+# machine draft
+use-in-hand-to-set-name = Используйте в руке, чтобы задать имя.
+# machine draft
+change-the-visible-name = Изменить видимое имя
+# machine draft
+set-name = Задать имя
+# machine draft
+invalid-name = неверное имя!
+# machine draft
+name-set = имя задано
+# machine draft
+cell-installed = батарея установлена
+# BandaStation: code/modules/modular_computers/computers/item/computer.dm
+cell-removed = батарея извлечена
+# machine draft
+no-cell-installed = батарея не установлена!
+# BandaStation: code/modules/mod/modules/modules_ninja.dm
+no-charge = нет заряда!
+# machine draft
+invalid-target = неверная цель!
+# machine draft
+already-calling = уже звоните!
+# machine draft
+target-already-in-call = цель уже в вызове!
+# machine draft
+cant-call = не вызвать!
+# machine draft
+call-denied = вызов отклонён!
+# machine draft
+call-accepted = вызов принят

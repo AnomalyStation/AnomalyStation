@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_stacks_wrap;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,8 +33,8 @@ public partial class obj_item_stack_wrapping_paper : obj_item_stack
     {
         object dot = await base.attack__proc(target_mob, user, modifiers, attack_modifiers, __extra);
         user.visible_message(
-            span_warning(I18n.T("[] baps [] on the head with []!", user, target_mob, this)),
-            span_warning(I18n.T("You bap [] on the head with []!", target_mob, this)));
+            span_warning(I18n.T(Tx.baps_on_the_head_with, user, target_mob, this)),
+            span_warning(I18n.T(Tx.you_bap_on_the_head_with, target_mob, this)));
         await target_mob.add_mood_event("roll", typeof(datum_mood_event_bapped));
         return dot;
     }
@@ -105,7 +106,7 @@ public partial class obj_item_stack_package_wrap : obj_item_stack
     // tg: code/game/objects/items/stacks/wrap.dm:102
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins wrapping []self in \\the []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_wrapping_self_in_it_looks_like, user, user.p_them(), this, user.p_theyre())));
         if (Dm.truthy(await use(3)))
         {
             obj_item_delivery_big parcel = Dm.@new<obj_item_delivery_big>(get_turf(user.loc));
@@ -117,7 +118,7 @@ public partial class obj_item_stack_package_wrap : obj_item_stack
         }
         else
         {
-            balloon_alert(user, I18n.T("not enough paper!"));
+            balloon_alert(user, I18n.T(Tx.not_enough_paper));
             return SHAME;
         }
     }
@@ -137,7 +138,7 @@ public partial class obj_item_stack_package_wrap : obj_item_stack
             {
                 if (HAS_TRAIT(interacting_with, TRAIT_COMBAT_MODE_SKIP_INTERACTION) && Dm.truthy(user.combat_mode)) // SHOULD_SKIP_INTERACTION (__DEFINES/tools.dm:62)
                     return NONE; // put it in the bag instead of yelling
-                balloon_alert(user, I18n.T("can't be wrapped!"));
+                balloon_alert(user, I18n.T(Tx.cant_be_wrapped));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.truthy(user.is_holding(item)))
@@ -180,12 +181,12 @@ public partial class obj_item_stack_package_wrap : obj_item_stack
             obj_structure_closet closet = interacting_with as obj_structure_closet;
             if (Dm.truthy(closet.opened))
             {
-                balloon_alert(user, I18n.T("can't wrap while open!"));
+                balloon_alert(user, I18n.T(Tx.cant_wrap_while_open));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(closet.delivery_icon)) //no delivery icon means unwrappable closet (e.g. body bags)
             {
-                balloon_alert(user, I18n.T("can't wrap!"));
+                balloon_alert(user, I18n.T(Tx.cant_wrap));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.truthy(await use(3)))
@@ -203,7 +204,7 @@ public partial class obj_item_stack_package_wrap : obj_item_stack
             }
             else
             {
-                balloon_alert(user, I18n.T("not enough paper!"));
+                balloon_alert(user, I18n.T(Tx.not_enough_paper));
                 return ITEM_INTERACT_BLOCKING;
             }
         }
@@ -212,7 +213,7 @@ public partial class obj_item_stack_package_wrap : obj_item_stack
             obj_machinery_portable_atmospherics portable_atmospherics = interacting_with as obj_machinery_portable_atmospherics;
             if (Dm.truthy(portable_atmospherics.anchored))
             {
-                balloon_alert(user, I18n.T("can't wrap while anchored!"));
+                balloon_alert(user, I18n.T(Tx.cant_wrap_while_anchored));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.truthy(await use(3)))
@@ -227,17 +228,17 @@ public partial class obj_item_stack_package_wrap : obj_item_stack
             }
             else
             {
-                balloon_alert(user, I18n.T("not enough paper!"));
+                balloon_alert(user, I18n.T(Tx.not_enough_paper));
                 return ITEM_INTERACT_BLOCKING;
             }
         }
         else
         {
-            balloon_alert(user, I18n.T("can't wrap!"));
+            balloon_alert(user, I18n.T(Tx.cant_wrap));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        user.visible_message(span_notice(I18n.T("[] wraps [].", user, interacting_with)));
+        user.visible_message(span_notice(I18n.T(Tx.wraps, user, interacting_with)));
         user.log_message(Dm.text("has used [] on []", name, key_name(interacting_with)), LOG_ATTACK, color: "blue");
         return ITEM_INTERACT_SUCCESS;
     }
@@ -311,8 +312,8 @@ public partial class obj_item_c_tube : obj_item
     {
         object dot = await base.attack__proc(target_mob, user, modifiers, attack_modifiers, __extra);
         user.visible_message(
-            span_warning(I18n.T("[] baps [] on the head with []!", user, target_mob, this)),
-            span_warning(I18n.T("You bap [] on the head with []!", target_mob, this)));
+            span_warning(I18n.T(Tx.baps_on_the_head_with, user, target_mob, this)),
+            span_warning(I18n.T(Tx.you_bap_on_the_head_with, target_mob, this)));
         await target_mob.add_mood_event("roll", typeof(datum_mood_event_bapped));
         return dot;
     }

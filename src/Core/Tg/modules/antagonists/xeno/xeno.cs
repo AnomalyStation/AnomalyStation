@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_xeno_xeno;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class datum_team_xeno : datum_team
     public override object roundend_report()
     {
         DmList parts = Dm.list();
-        Dm.append(parts, span_header(I18n.T("The [] were:", name)));
+        Dm.append(parts, span_header(I18n.T(Tx.the_were, name)));
         Dm.append(parts, printplayerlist(members));
         return Dm.text("<div class='panel redborder'>[]</div>", parts.Join("<br>"));
     }
@@ -144,7 +145,7 @@ public partial class datum_objective_escape_captivity : datum_objective
     [DmParams()]
     public override async DmTask New(params object[] __extra)
     {
-        explanation_text = I18n.T("Escape from captivity.");
+        explanation_text = I18n.T(Tx.escape_from_captivity);
     }
 
     // tg: code/modules/antagonists/xeno/xeno.dm:88  (tg reads get_area of the objective's mind, which is no atom: the area is null,
@@ -172,7 +173,7 @@ public partial class datum_objective_advance_hive : datum_objective
     [DmParams()]
     public override async DmTask New(params object[] __extra)
     {
-        explanation_text = I18n.T("Survive and advance the Hive.");
+        explanation_text = I18n.T(Tx.survive_and_advance_the_hive);
     }
 
     // tg: code/modules/antagonists/xeno/xeno.dm:97
@@ -193,12 +194,12 @@ public partial class datum_team_xeno_captive : datum_team_xeno
         float escape_count = 0; //counts the number of xenomorphs that were born in captivity who ended the round outside of it
         float captive_count = 0; //counts the number of xenomorphs born in captivity who remained there until the end of the round (losers)
 
-        Dm.append(parts, span_header(I18n.T("The [] were: <br>", name)));
+        Dm.append(parts, span_header(I18n.T(Tx.the_were_2, name)));
 
         if (Dm.eq(check_captivity(progenitor.current as mob_living), CAPTIVE_XENO_PASS))
-            Dm.append(parts, span_greentext(I18n.T("The progenitor of this hive was [], as [], who successfully escaped captivity!", progenitor.key, progenitor)) + "<br>");
+            Dm.append(parts, span_greentext(I18n.T(Tx.the_progenitor_of_this_hive_was_as, progenitor.key, progenitor)) + "<br>");
         else
-            Dm.append(parts, span_redtext(I18n.T("The progenitor of this hive was [], as [], who failed to escape captivity", progenitor.key, progenitor)) + "<br>");
+            Dm.append(parts, span_redtext(I18n.T(Tx.the_progenitor_of_this_hive_was_as_2, progenitor.key, progenitor)) + "<br>");
 
         foreach (datum_mind alien_mind in Dm.each<datum_mind>(members))
         {
@@ -208,28 +209,28 @@ public partial class datum_team_xeno_captive : datum_team_xeno
             switch (Dm.str(check_captivity(alien_mind.current as mob_living)))
             {
                 case CAPTIVE_XENO_DEAD:
-                    Dm.append(parts, I18n.T("[] while trying to escape captivity!", printplayer(alien_mind, fleecheck: FALSE)));
+                    Dm.append(parts, I18n.T(Tx.while_trying_to_escape_captivity, printplayer(alien_mind, fleecheck: FALSE)));
                     break;
                 case CAPTIVE_XENO_FAIL:
-                    Dm.append(parts, I18n.T("[] in captivity!", printplayer(alien_mind, fleecheck: FALSE)));
+                    Dm.append(parts, I18n.T(Tx.in_captivity, printplayer(alien_mind, fleecheck: FALSE)));
                     captive_count++;
                     break;
                 case CAPTIVE_XENO_PASS:
-                    Dm.append(parts, I18n.T("[] and managed to []", printplayer(alien_mind, fleecheck: FALSE), span_greentext(I18n.T("escape captivity!"))));
+                    Dm.append(parts, I18n.T(Tx.and_managed_to, printplayer(alien_mind, fleecheck: FALSE), span_greentext(I18n.T(Tx.escape_captivity))));
                     escape_count++;
                     break;
             }
         }
 
-        Dm.append(parts, I18n.T("<br> <span class='neutraltext big'> Overall, [] xenomorphs remained alive and in captivity, and [] managed to escape!</span> <br>", captive_count, escape_count));
+        Dm.append(parts, I18n.T(Tx.overall_xenomorphs_remained_alive_and_in, captive_count, escape_count));
 
         string thank_you_message = null;
         if (captive_count > escape_count)
-            thank_you_message = I18n.T("xenobiological containment architecture");
+            thank_you_message = I18n.T(Tx.xenobiological_containment_architecture);
         else
-            thank_you_message = I18n.T("xenofauna combat effectiveness");
+            thank_you_message = I18n.T(Tx.xenofauna_combat_effectiveness);
 
-        Dm.append(parts, I18n.T("<span class='neutraltext'>Nanotrasen thanks the crew of [] for providing much needed research data on <b>[]</b>.</span>", station_name(), thank_you_message));
+        Dm.append(parts, I18n.T(Tx.nanotrasen_thanks_the_crew_of_for_provid, station_name(), thank_you_message));
 
         return Dm.text("<div class='panel redborder'>[]</div> <br>", parts.Join("<br>"));
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_wind_turbine;
 
 namespace Anomaly.Core.Tg;
 
@@ -150,7 +151,7 @@ public partial class obj_item_portable_wind_turbine : obj_item
             return NONE;
 
         playsound(user, Dm.resource("sound/items/weapons/bladeslice.ogg"), 50);
-        user.visible_message(span_suicide(I18n.T("[] moves [] head in the way of []'s blades! It looks like [] trying to commit suicide!",
+        user.visible_message(span_suicide(I18n.T(Tx.moves_head_in_the_way_of_s,
             user, user.p_their(), this, user.p_theyre())));
         user.set_suicide(TRUE);
         await user.apply_damage(75, BRUTE, BODY_ZONE_HEAD, wound_bonus: 100, forced: TRUE, sharpness: SHARP_EDGED, attacking_item: this);
@@ -160,7 +161,7 @@ public partial class obj_item_portable_wind_turbine : obj_item
             return MANUAL_SUICIDE;
         }
 
-        user.visible_message(span_suicide(I18n.T("...but fails to separate [] head from [] body! Ouch!", user.p_their(), user.p_their())));
+        user.visible_message(span_suicide(I18n.T(Tx.but_fails_to_separate_head_from_body, user.p_their(), user.p_their())));
         return SHAME;
     }
 
@@ -243,7 +244,7 @@ public partial class obj_item_portable_wind_turbine : obj_item
             return;
         Waiting.NoSleep(user.Paralyze(5));
         Waiting.NoSleep(user.Knockdown(10));
-        user.visible_message(span_danger(I18n.T("[] gets whacked in the head by the []'s spinning blades!", user, this)), span_userdanger(I18n.T("You get hit in the head by the [] and fall over!", this)));
+        user.visible_message(span_danger(I18n.T(Tx.gets_whacked_in_the_head_by_the, user, this)), span_userdanger(I18n.T(Tx.you_get_hit_in_the_head_by, this)));
         // imaginary friends call sleep in their emotes
         // even though imaginary friends can't put on a wind turbine I still have to do this
         Waiting.Detach(user.emote("scream")); // INVOKE_ASYNC
@@ -270,18 +271,18 @@ public partial class obj_item_portable_wind_turbine : obj_item
 
         if (!in_range(user, this) && !issilicon(user) && !isobserver(user))
         {
-            Dm.append(ref dot, span_warning(I18n.T("You're too far away to examine []'s contents! You can still watch it spin so wonderfully though...", this)));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.youre_too_far_away_to_examine_s, this)));
             if (Dm.truthy(charging) && charging is obj_item_melee_baton_security)
-                Dm.append(ref dot, span_info(I18n.T("You can see the [] hanging precariously off the charging port...", charging)));
+                Dm.append(ref dot, span_info(I18n.T(Tx.you_can_see_the_hanging_precariously_off, charging)));
             return dot;
         }
 
         if (Dm.truthy(cap))
-            Dm.append(ref dot, span_info(I18n.T("Click it with a screwdriver to eject the [].", cap)));
-        Dm.append(ref dot, span_info(I18n.T("Wrench it on a tile to anchor it and harness space wind.")));
-        Dm.append(ref dot, span_info(I18n.T("The wind turbine is currently storing []kJ.", floor(available_power / 100) / 10)));
+            Dm.append(ref dot, span_info(I18n.T(Tx.click_it_with_a_screwdriver_to_eject, cap)));
+        Dm.append(ref dot, span_info(I18n.T(Tx.wrench_it_on_a_tile_to_anchor)));
+        Dm.append(ref dot, span_info(I18n.T(Tx.the_wind_turbine_is_currently_storing_kj, floor(available_power / 100) / 10)));
         if (Dm.truthy(charging))
-            Dm.append(ref dot, Dm.text("[]\n[]", span_notice(I18n.T("\\The [] contains:", this)), span_notice(I18n.T("- \\A [].", charging))));
+            Dm.append(ref dot, Dm.text("[]\n[]", span_notice(I18n.T(Tx.contains, this)), span_notice(I18n.T(Tx.text, charging))));
         return dot;
     }
 
@@ -291,13 +292,13 @@ public partial class obj_item_portable_wind_turbine : obj_item
         object dot = await base.screwdriver_act(user, tool);
         if (Dm.truthy(charging))
         {
-            user.balloon_alert(user, I18n.T("remove the [] first!", charging));
+            user.balloon_alert(user, I18n.T(Tx.remove_the_first, charging));
             return FALSE;
         }
         if (Dm.truthy(cap))
         {
             tool.play_tool_sound(this, 50);
-            user.balloon_alert(user, I18n.T("capacitor removed"));
+            user.balloon_alert(user, I18n.T(Tx.capacitor_removed));
             await cap.forceMove(drop_location() as atom);
             available_power = 0;
             cap = null;
@@ -305,7 +306,7 @@ public partial class obj_item_portable_wind_turbine : obj_item
         }
         else
         {
-            user.balloon_alert(user, I18n.T("no capacitor!"));
+            user.balloon_alert(user, I18n.T(Tx.no_capacitor));
             return FALSE;
         }
     }
@@ -344,12 +345,12 @@ public partial class obj_item_portable_wind_turbine : obj_item
         {
             if (Dm.truthy(cap))
             {
-                balloon_alert(user, I18n.T("already has a capacitor!"));
+                balloon_alert(user, I18n.T(Tx.already_has_a_capacitor));
                 return ITEM_INTERACT_BLOCKING;
             }
             await user.transferItemToLoc(tool, this);
             cap = (obj_item_stock_parts_capacitor)tool;
-            balloon_alert(user, I18n.T("inserted the []", tool));
+            balloon_alert(user, I18n.T(Tx.inserted_the, tool));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -358,19 +359,19 @@ public partial class obj_item_portable_wind_turbine : obj_item
 
         if (cap == null)
         {
-            balloon_alert(user, I18n.T("no capacitor inserted!"));
+            balloon_alert(user, I18n.T(Tx.no_capacitor_inserted));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(charging))
         {
-            balloon_alert(user, I18n.T("already charging something!"));
+            balloon_alert(user, I18n.T(Tx.already_charging_something));
             return ITEM_INTERACT_BLOCKING;
         }
         if (tool is obj_item_gun_energy energy_gun)
         {
             if (!Dm.truthy(energy_gun.can_charge))
             {
-                balloon_alert(user, I18n.T("not rechargable!"));
+                balloon_alert(user, I18n.T(Tx.not_rechargable));
                 return ITEM_INTERACT_BLOCKING;
             }
         }
@@ -453,7 +454,7 @@ public partial class obj_item_portable_wind_turbine : obj_item
                     if (charging_cell.charge == charging_cell.maxcharge)
                     {
                         playsound(this, Dm.resource("sound/machines/ping.ogg"), 30, TRUE);
-                        Waiting.NoSleep(say(I18n.T("[] has finished recharging!", charging)));
+                        Waiting.NoSleep(say(I18n.T(Tx.has_finished_recharging, charging)));
                     }
                     else
                         using_power = TRUE;

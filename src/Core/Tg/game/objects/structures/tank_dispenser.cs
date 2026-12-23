@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_tank_dispenser;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class obj_structure_tank_dispenser : obj_structure
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_bare_hands), Dm.named("lmb_text", I18n.T("Take Plasma Tank")), Dm.named("rmb_text", I18n.T("Take Oxygen Tank"))));
+        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_bare_hands), Dm.named("lmb_text", I18n.T(Tx.take_plasma_tank)), Dm.named("rmb_text", I18n.T(Tx.take_oxygen_tank))));
         update_appearance();
         return dot;
     }
@@ -50,7 +51,7 @@ public partial class obj_structure_tank_dispenser : obj_structure
         dot = await base.attack_hand(user, modifiers, __extra);
         if (!Dm.truthy(plasmatanks))
         {
-            balloon_alert(user, I18n.T("no plasma tanks!"));
+            balloon_alert(user, I18n.T(Tx.no_plasma_tanks));
             return dot;
         }
         await dispense(typeof(obj_item_tank_internals_plasma), user);
@@ -65,7 +66,7 @@ public partial class obj_structure_tank_dispenser : obj_structure
         await base.attack_hand_secondary(user, modifiers);
         if (!Dm.truthy(oxygentanks))
         {
-            balloon_alert(user, I18n.T("no oxygen tanks!"));
+            balloon_alert(user, I18n.T(Tx.no_oxygen_tanks));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
         await dispense(typeof(obj_item_tank_internals_oxygen), user);
@@ -89,7 +90,7 @@ public partial class obj_structure_tank_dispenser : obj_structure
         {
             if (plasmatanks == TANK_DISPENSER_CAPACITY)
             {
-                balloon_alert(user, I18n.T("it is full!"));
+                balloon_alert(user, I18n.T(Tx.it_is_full));
                 return ITEM_INTERACT_BLOCKING;
             }
             plasmatanks++;
@@ -98,7 +99,7 @@ public partial class obj_structure_tank_dispenser : obj_structure
         {
             if (oxygentanks == TANK_DISPENSER_CAPACITY)
             {
-                balloon_alert(user, I18n.T("it is full!"));
+                balloon_alert(user, I18n.T(Tx.it_is_full));
                 return ITEM_INTERACT_BLOCKING;
             }
             oxygentanks++;
@@ -107,7 +108,7 @@ public partial class obj_structure_tank_dispenser : obj_structure
         {
             if (!Dm.truthy(user.combat_mode) || Dm.truthy(Dm.bitand(tool.item_flags, NOBLUDGEON)))
             {
-                balloon_alert(user, I18n.T("can't insert!"));
+                balloon_alert(user, I18n.T(Tx.cant_insert));
                 return ITEM_INTERACT_BLOCKING;
             }
             return NONE;
@@ -116,7 +117,7 @@ public partial class obj_structure_tank_dispenser : obj_structure
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             return ITEM_INTERACT_BLOCKING;
 
-        balloon_alert(user, I18n.T("tank inserted"));
+        balloon_alert(user, I18n.T(Tx.tank_inserted));
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
     }
@@ -139,9 +140,9 @@ public partial class obj_structure_tank_dispenser : obj_structure
         object dot = null;
         dot = await base.examine(user, __extra);
         if (Dm.truthy(plasmatanks) && Dm.truthy(oxygentanks))
-            Dm.append(ref dot, span_notice(I18n.T("It has <b>[]</b> plasma tank\\s and <b>[]</b> oxygen tank\\s left.", plasmatanks, oxygentanks)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_plasma_tank_and_oxygen_tank, plasmatanks, oxygentanks)));
         else if (Dm.truthy(plasmatanks) || Dm.truthy(oxygentanks))
-            Dm.append(ref dot, span_notice(I18n.T("It has <b>[] tank\\s left.", Dm.truthy(plasmatanks) ? Dm.text("[]</b> plasma", plasmatanks) : Dm.text("[]</b> oxygen", oxygentanks))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_tank_left, Dm.truthy(plasmatanks) ? Dm.text("[]</b> plasma", plasmatanks) : Dm.text("[]</b> oxygen", oxygentanks))));
         return dot;
     }
 
@@ -152,6 +153,6 @@ public partial class obj_structure_tank_dispenser : obj_structure
         if (existing_tank == null)
             existing_tank = Dm.@new(tank_type as Type);
         await receiver.put_in_hands(existing_tank as obj_item);
-        balloon_alert(receiver, I18n.T("tank received"));
+        balloon_alert(receiver, I18n.T(Tx.tank_received));
     }
 }

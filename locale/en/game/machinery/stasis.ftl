@@ -1,0 +1,9 @@
+alt-click-to-the-machine = Alt-click to { $a1 } the machine.
+turn-off = turn off
+turn-on = turn on
+powers-on = \The { $a1 } powers on.
+shuts-down = \The { $a1 } shuts down.
+you-power-on = You power on \the { $a1 }.
+you-shut-down = You shut down \the { $a1 }.
+you-hear-a-nearby-machine-power-on = You hear a nearby machine power on.
+you-hear-a-nearby-machine-shut-down = You hear a nearby machine shut down.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_transit_tubes_transit_tube_construction;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,7 +39,7 @@ public partial class obj_structure_c_transit_tube : obj_structure
             existing_tubes += 1;
             if (existing_tubes >= 2)
             {
-                to_chat(user, Dm.text("[] ", span_warning(I18n.T("You cannot wrench any more transit tubes!"))));
+                to_chat(user, Dm.text("[] ", span_warning(I18n.T(Tx.you_cannot_wrench_any_more_transit_tubes))));
                 return FALSE;
             }
         }
@@ -67,11 +68,11 @@ public partial class obj_structure_c_transit_tube : obj_structure
         await base.wrench_act(user, I);
         if (!Dm.truthy(can_wrench_in_loc(user)))
             return null;
-        to_chat(user, span_notice(I18n.T("You start attaching \\the []...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_attaching, this)));
         add_fingerprint(user);
         if (Dm.truthy(await I.use_tool(this, user, 2 * SECONDS, volume: 50, extra_checks: Dm.@new<datum_callback>(this, nameof(can_wrench_in_loc), user))))
         {
-            to_chat(user, span_notice(I18n.T("You attach \\the [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_attach, this)));
             obj_structure_transit_tube R = Dm.@new(build_type, loc, dir) as obj_structure_transit_tube;
             transfer_fingerprints_to(R);
             qdel(this);

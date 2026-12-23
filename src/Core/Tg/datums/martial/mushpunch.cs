@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_martial_mushpunch;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,10 +26,10 @@ public partial class datum_martial_art_mushpunch : datum_martial_art
     // tg: code/datums/martial/mushpunch.dm:9
     public virtual async DmTask charge_up_attack(mob_living attacker = null, mob_living defender = null)
     {
-        to_chat(attacker, span_spiderbroodmother(I18n.T("You begin to wind up an attack...")));
+        to_chat(attacker, span_spiderbroodmother(I18n.T(Tx.you_begin_to_wind_up_an_attack)));
         if (!Dm.truthy(await do_after(attacker, 2.5f * SECONDS, defender)))
         {
-            to_chat(attacker, span_spiderbroodmother(I18n.T("<b>Your attack was interrupted!</b>")));
+            to_chat(attacker, span_spiderbroodmother(I18n.T(Tx.your_attack_was_interrupted)));
             return;
         }
 
@@ -39,12 +40,12 @@ public partial class datum_martial_art_mushpunch : datum_martial_art
 
         await attacker.do_attack_animation(defender, ATTACK_EFFECT_PUNCH);
         defender.visible_message(
-            span_danger(I18n.T("[] []ed [] with such inhuman strength that it sends [] flying backwards!", attacker, atk_verb, defender, defender.p_them())),
-            span_userdanger(I18n.T("You're []ed by [] with such inhuman strength that it sends you flying backwards!", atk_verb, attacker)),
-            span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")),
+            span_danger(I18n.T(Tx.ed_with_such_inhuman_strength_that_it, attacker, atk_verb, defender, defender.p_them())),
+            span_userdanger(I18n.T(Tx.youre_ed_by_with_such_inhuman_strength, atk_verb, attacker)),
+            span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)),
             null,
             attacker);
-        to_chat(attacker, span_danger(I18n.T("You [] [] with such inhuman strength that it sends [] flying backwards!", atk_verb, defender, defender.p_them())));
+        to_chat(attacker, span_danger(I18n.T(Tx.you_with_such_inhuman_strength_that_it, atk_verb, defender, defender.p_them())));
         await defender.apply_damage(final_damage, Dm.str(attacker.get_attack_type()));
         playsound(defender, "sound/effects/meteorimpact.ogg", 25, TRUE, -1);
         var throwtarget = get_edge_target_turf(attacker, get_dir(attacker, get_step_away(defender, attacker))) as atom;
@@ -62,12 +63,12 @@ public partial class obj_item_mushpunch : obj_item
     {
         if (user is not mob_living living_user)
             return null;
-        to_chat(user, span_spiderbroodmother(I18n.T("You devour [], and a confluence of skill and power from the mushroom enhances your punches! You do need a short moment to charge these powerful punches.", this)));
+        to_chat(user, span_spiderbroodmother(I18n.T(Tx.you_devour_and_a_confluence_of_skill, this)));
         var mush = Dm.@new<datum_martial_art_mushpunch>(user);
         await mush.teach(living_user);
         visible_message(
-            span_warning(I18n.T("[] devours [].", user, this)),
-            span_notice(I18n.T("You devour [].", this)));
+            span_warning(I18n.T(Tx.devours, user, this)),
+            span_notice(I18n.T(Tx.you_devour, this)));
 
         qdel(this);
         return null;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_holiday_xmas;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,19 +21,19 @@ public partial class obj_item_toy_xmas_cracker : obj_item_toy
     {
         if (!Dm.truthy(cracked) && ishuman(target) && !IS_UNCONSCIOUS_OR_CRIT(target) && target.get_active_held_item() == null)
         {
-            target.visible_message(span_notice(I18n.T("[] and [] pop \\an []! *pop*", user, target, this)), span_notice(I18n.T("You pull \\an [] with []! *pop*", this, target)), span_hear(I18n.T("You hear a pop.")));
+            target.visible_message(span_notice(I18n.T(Tx.and_pop_pop, user, target, this)), span_notice(I18n.T(Tx.you_pull_with_pop, this, target)), span_hear(I18n.T(Tx.you_hear_a_pop)));
             var joke_paper = Dm.@new<obj_item_paper>(user.loc);
-            joke_paper.name = I18n.T("[] joke", pick(I18n.T("awful"), I18n.T("terrible"), I18n.T("unfunny")));
-            joke_paper.add_raw_text(pick(I18n.T("What did one snowman say to the other?\n\n<i>'Is it me or can you smell carrots?'</i>"),
-                I18n.T("Why couldn't the snowman get laid?\n\n<i>He was frigid!</i>"),
-                I18n.T("Where are Santa's helpers educated?\n\n<i>Nowhere, they're ELF-taught.</i>"),
-                I18n.T("What happened to the man who stole advent calanders?\n\n<i>He got 25 days.</i>"),
-                I18n.T("What does Santa get when he gets stuck in a chimney?\n\n<i>Claus-trophobia.</i>"),
-                I18n.T("Where do you find chili beans?\n\n<i>The north pole.</i>"),
-                I18n.T("What do you get from eating tree decorations?\n\n<i>Tinsilitis!</i>"),
-                I18n.T("What do snowmen wear on their heads?\n\n<i>Ice caps!</i>"),
-                I18n.T("Why is Christmas just like life on ss13?\n\n<i>You do all the work and the fat guy gets all the credit.</i>"),
-                I18n.T("Why doesn't Santa have any children?\n\n<i>Because he only comes down the chimney.</i>")));
+            joke_paper.name = I18n.T(Tx.joke, pick(I18n.T(Tx.awful), I18n.T(Tx.terrible), I18n.T(Tx.unfunny)));
+            joke_paper.add_raw_text(pick(I18n.T(Tx.what_did_one_snowman_say_to_the),
+                I18n.T(Tx.why_couldnt_the_snowman_get_laid_he),
+                I18n.T(Tx.where_are_santas_helpers_educated_nowher),
+                I18n.T(Tx.what_happened_to_the_man_who_stole),
+                I18n.T(Tx.what_does_santa_get_when_he_gets),
+                I18n.T(Tx.where_do_you_find_chili_beans_the),
+                I18n.T(Tx.what_do_you_get_from_eating_tree),
+                I18n.T(Tx.what_do_snowmen_wear_on_their_heads),
+                I18n.T(Tx.why_is_christmas_just_like_life_on),
+                I18n.T(Tx.why_doesnt_santa_have_any_children_becau)));
             joke_paper.update_appearance();
             Dm.@new<obj_item_clothing_head_costume_festive>(target.loc);
             await user.update_icons();
@@ -70,14 +71,14 @@ public partial class datum_round_event_ghost_role_santa : datum_round_event_ghos
     // tg: code/modules/events/holiday/xmas.dm:84
     public override async DmTask announce__proc(object fake = null)
     {
-        priority_announce(I18n.T("Santa is coming to town!"), I18n.T("Unknown Transmission"));
+        priority_announce(I18n.T(Tx.santa_is_coming_to_town), I18n.T(Tx.unknown_transmission));
         await DmTask.CompletedTask;
     }
 
     // tg: code/modules/events/holiday/xmas.dm:87
     public override async DmTask<object> start()
     {
-        var chosen_one = await SSpolling.poll_ghost_candidates(I18n.T("Santa is coming to town! Do you want to be []?", span_notice(I18n.T("Santa"))), poll_time: 15 * SECONDS, alert_pic: typeof(obj_item_clothing_head_costume_santa), role_name_text: I18n.T("Santa"), amount_to_pick: 1) as mob;
+        var chosen_one = await SSpolling.poll_ghost_candidates(I18n.T(Tx.santa_is_coming_to_town_do_you, span_notice(I18n.T(Tx.santa))), poll_time: 15 * SECONDS, alert_pic: typeof(obj_item_clothing_head_costume_santa), role_name_text: I18n.T(Tx.santa), amount_to_pick: 1) as mob;
         if (chosen_one == null)
             return NOT_ENOUGH_PLAYERS;
         santa = Dm.@new<mob_living_carbon_human>(pick(GLOB.blobstart));

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.interface_interface;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,7 +41,7 @@ public partial class client : datum
     {
         if (!isliving(mob))
         {
-            to_chat(mob, span_notice(I18n.T("You can only use this while you're alive!")));
+            to_chat(mob, span_notice(I18n.T(Tx.you_can_only_use_this_while_youre)));
             return;
         }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_paperwork_paperbin;
 
 namespace Anomaly.Core.Tg;
 
@@ -74,7 +75,7 @@ public partial class obj_item_paper_bin : obj_item
         if (droppoint == null)
             droppoint = drop_location() as atom;
         if (Dm.truthy(collapse))
-            visible_message(span_warning(I18n.T("The stack of paper collapses!")));
+            visible_message(span_warning(I18n.T(Tx.the_stack_of_paper_collapses)));
         foreach (obj_item_paper stacked_paper in Dm.each<obj_item_paper>(paper_stack)) //first, dump all of the paper that already exists
         {
             await stacked_paper.forceMove(droppoint);
@@ -145,7 +146,7 @@ public partial class obj_item_paper_bin : obj_item
             pen.add_fingerprint(user);
             await pen.forceMove(user.loc as atom);
             await user.put_in_hands(pen);
-            to_chat(user, span_notice(I18n.T("You take [] out of [].", pen, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_take_out_of, pen, this)));
             bin_pen = null;
             update_appearance();
         }
@@ -156,11 +157,11 @@ public partial class obj_item_paper_bin : obj_item
             top_paper.add_fingerprint(user);
             await top_paper.forceMove(user.loc as atom);
             await user.put_in_hands(top_paper);
-            to_chat(user, span_notice(I18n.T("You take [] out of [].", top_paper, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_take_out_of, top_paper, this)));
             update_appearance();
         }
         else
-            to_chat(user, span_warning(I18n.T("[] is empty!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_empty, this)));
         add_fingerprint(user);
         return await base.attack_hand(user, modifiers, __extra);
     }
@@ -178,7 +179,7 @@ public partial class obj_item_paper_bin : obj_item
         {
             if (!Dm.truthy(await user.transferItemToLoc(tool, this, silent: FALSE)))
                 return ITEM_INTERACT_BLOCKING;
-            to_chat(user, span_notice(I18n.T("You put [] in [].", tool, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_put_in, tool, this)));
             Dm.append(paper_stack, tool);
             total_paper += 1;
             update_appearance();
@@ -189,7 +190,7 @@ public partial class obj_item_paper_bin : obj_item
         {
             if (!Dm.truthy(await user.transferItemToLoc(tool, this, silent: FALSE)))
                 return ITEM_INTERACT_BLOCKING;
-            to_chat(user, span_notice(I18n.T("You put [] in [].", tool, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_put_in, tool, this)));
             bin_pen = (obj_item_pen)tool;
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
@@ -219,9 +220,9 @@ public partial class obj_item_paper_bin : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(total_paper))
-            Dm.append(ref dot, I18n.T("It contains [].", total_paper > 1 ? I18n.T("[] papers", total_paper) : I18n.T("one paper")));
+            Dm.append(ref dot, I18n.T(Tx.it_contains, total_paper > 1 ? I18n.T(Tx.papers, total_paper) : I18n.T(Tx.one_paper)));
         else
-            Dm.append(ref dot, I18n.T("It doesn't contain anything."));
+            Dm.append(ref dot, I18n.T(Tx.it_doesnt_contain_anything));
         return dot;
     }
 
@@ -353,7 +354,7 @@ public partial class obj_item_paper_bin_bundlenatural : obj_item_paper_bin
     {
         if (istype(tool, typeof(obj_item_paper_carbon)))
         {
-            to_chat(user, span_warning(I18n.T("[] won't fit into [].", tool, this)));
+            to_chat(user, span_warning(I18n.T(Tx.wont_fit_into, tool, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -361,7 +362,7 @@ public partial class obj_item_paper_bin_bundlenatural : obj_item_paper_bin
         {
             if (!Dm.truthy(await tool.use_tool(this, user, 1 * SECONDS)))
                 return ITEM_INTERACT_BLOCKING;
-            to_chat(user, span_notice(I18n.T("You slice the cable from [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_slice_the_cable_from, this)));
             await deconstruct(TRUE);
             return ITEM_INTERACT_SUCCESS;
         }

@@ -1,0 +1,11 @@
+momentarily-flickers-before-the-hardligh = { $a1 } momentarily flickers before the hardlight barrier loses cohesion and dissipates into thin air!
+whirrs-back-to-life-as-its-hardlight = { $a1 } whirrs back to life as its hardlight barrier fills the space between it.
+stowaway-detected-in-internal-contents-a = Stowaway detected in internal contents. Access denied.
+brig-clearance-detected-access-granted = Brig clearance detected. Access granted.
+brig-escort-detected-access-granted = Brig escort detected. Access granted.
+you-try-to-push-through-the-hardlight = You try to push through the hardlight barrier with little effect.
+prison-id-with-active-sentence-detected = Prison ID with active sentence detected. Please enjoy your stay in our corporate rehabilitation center, { $a1 }!
+prison-id-with-served-sentence-detected = Prison ID with served sentence detected. Access granted.
+prison-id-with-ongoing-sentence-detected = Prison ID with ongoing sentence detected. Access denied.
+all-points-served-access-granted = All points served. Access granted.
+point-remaining-on-sentence-access-denie = { $a1 } point\s remaining on sentence. Access denied.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_assembly_mousetrap;
 
 namespace Anomaly.Core.Tg;
 
@@ -113,7 +114,7 @@ public partial class obj_item_assembly_mousetrap : obj_item_assembly
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("The pressure plate is [].", Dm.truthy(armed) ? I18n.T("primed") : I18n.T("safe"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_pressure_plate_is, Dm.truthy(armed) ? I18n.T(Tx.primed) : I18n.T(Tx.safe))));
         return dot;
     }
 
@@ -130,7 +131,7 @@ public partial class obj_item_assembly_mousetrap : obj_item_assembly
                     mob_living_carbon_human user = (mob_living_carbon_human)usr;
                     if ((HAS_TRAIT(user, TRAIT_DUMB) || HAS_TRAIT(user, TRAIT_CLUMSY)) && prob(50))
                     {
-                        to_chat(user, span_warning(I18n.T("Your hand slips, setting off the trigger!")));
+                        to_chat(user, span_warning(I18n.T(Tx.your_hand_slips_setting_off_the_trigger)));
                         await pulse();
                     }
                 }
@@ -199,7 +200,7 @@ public partial class obj_item_assembly_mousetrap : obj_item_assembly
                     await victim.Paralyze(6 * SECONDS);
                 }
                 else
-                    to_chat(victim, span_notice(I18n.T("Your [] protects you from [].", victim.shoes.name, this)));
+                    to_chat(victim, span_notice(I18n.T(Tx.your_protects_you_from, victim.shoes.name, this)));
             }
             else if (type == BODY_ZONE_PRECISE_L_HAND || type == BODY_ZONE_PRECISE_R_HAND)
             {
@@ -209,7 +210,7 @@ public partial class obj_item_assembly_mousetrap : obj_item_assembly
                     await victim.Stun(6 * SECONDS);
                 }
                 else
-                    to_chat(victim, span_notice(I18n.T("Your [] protects you from [].", victim.gloves.name, this)));
+                    to_chat(victim, span_notice(I18n.T(Tx.your_protects_you_from, victim.gloves.name, this)));
             }
             if (affecting != null)
                 await victim.apply_damage(1, BRUTE, affecting, wound_bonus: CANT_WOUND);
@@ -217,11 +218,11 @@ public partial class obj_item_assembly_mousetrap : obj_item_assembly
         else if (ismouse(target))
         {
             mob_living_basic_mouse splatted = (mob_living_basic_mouse)target;
-            visible_message(span_bolddanger(I18n.T("SPLAT!")));
+            visible_message(span_bolddanger(I18n.T(Tx.splat)));
             splatted.splat(); // mousetraps are instadeath for mice
         }
         else if (isregalrat(target))
-            visible_message(span_bolddanger(I18n.T("Skreeeee!"))); //He's simply too large to be affected by a tiny mouse trap.
+            visible_message(span_bolddanger(I18n.T(Tx.skreeeee))); //He's simply too large to be affected by a tiny mouse trap.
 
         playsound(this, Dm.resource("sound/effects/snap.ogg"), 50, TRUE);
         await pulse();
@@ -245,8 +246,8 @@ public partial class obj_item_assembly_mousetrap : obj_item_assembly
             if (IS_RIGHT_INDEX(user.active_hand_index))
                 which_hand = BODY_ZONE_PRECISE_R_HAND;
             await triggered(user, which_hand);
-            user.visible_message(span_warning(I18n.T("[] accidentally sets off [], breaking their fingers.", user, this)),
-                span_warning(I18n.T("You accidentally trigger []!", this)));
+            user.visible_message(span_warning(I18n.T(Tx.accidentally_sets_off_breaking_their_fin, user, this)),
+                span_warning(I18n.T(Tx.you_accidentally_trigger, this)));
             return TRUE;
         }
         return FALSE;
@@ -256,12 +257,12 @@ public partial class obj_item_assembly_mousetrap : obj_item_assembly
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
         if (!Dm.truthy(armed))
-            to_chat(user, span_notice(I18n.T("You arm [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_arm, this)));
         else
         {
             if (Dm.truthy(await clumsy_check(user)))
                 return null;
-            to_chat(user, span_notice(I18n.T("You disarm [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_disarm, this)));
         }
         armed = Dm.num(!Dm.truthy(armed));
         update_appearance();
@@ -295,8 +296,8 @@ public partial class obj_item_assembly_mousetrap : obj_item_assembly
                         if (Dm.eq(H.move_intent, MOVE_INTENT_RUN))
                         {
                             Waiting.Detach(triggered(H));
-                            H.visible_message(span_warning(I18n.T("[] accidentally steps on [].", H, this)),
-                                span_warning(I18n.T("You accidentally step on [].", this)));
+                            H.visible_message(span_warning(I18n.T(Tx.accidentally_steps_on, H, this)),
+                                span_warning(I18n.T(Tx.you_accidentally_step_on, this)));
                         }
                     }
                     else if (ismouse(MM) || isregalrat(MM))
@@ -315,14 +316,14 @@ public partial class obj_item_assembly_mousetrap : obj_item_assembly
         {
             if (finder != null)
             {
-                finder.visible_message(span_warning(I18n.T("[] accidentally sets off [], breaking their fingers.", finder, this)),
-                    span_warning(I18n.T("You accidentally trigger []!", this)));
+                finder.visible_message(span_warning(I18n.T(Tx.accidentally_sets_off_breaking_their_fin, finder, this)),
+                    span_warning(I18n.T(Tx.you_accidentally_trigger, this)));
                 await triggered(finder, IS_RIGHT_INDEX(finder.active_hand_index) ? BODY_ZONE_PRECISE_R_HAND : BODY_ZONE_PRECISE_L_HAND);
                 return TRUE; //end the search!
             }
             else
             {
-                visible_message(span_warning(I18n.T("[] snaps shut!", this)));
+                visible_message(span_warning(I18n.T(Tx.snaps_shut, this)));
                 await triggered(loc);
                 return FALSE;
             }
@@ -335,7 +336,7 @@ public partial class obj_item_assembly_mousetrap : obj_item_assembly
     {
         if (!Dm.truthy(armed))
             return await base.hitby(AM, skipcatch, hitpush, blocked, throwingdatum);
-        visible_message(span_warning(I18n.T("[] is triggered by [].", this, AM)));
+        visible_message(span_warning(I18n.T(Tx.is_triggered_by, this, AM)));
         await triggered(null);
         return null;
     }

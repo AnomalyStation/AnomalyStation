@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_stacks_tiles_tile_mineral;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,12 +21,12 @@ public partial class obj_item_stack_tile_mineral : obj_item_stack_tile
     {
         if (Dm.num(get_amount()) < 4)
         {
-            to_chat(user, span_warning(I18n.T("You need at least four tiles to do this!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_at_least_four_tiles_to)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(mineralType))
         {
-            to_chat(user, span_warning(I18n.T("You can not reform this!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_can_not_reform_this)));
             stack_trace(Dm.text("A mineral tile of type [] doesn't have its mineralType set.", type), "code/game/objects/items/stacks/tiles/tile_mineral.dm", 12);
             return ITEM_INTERACT_BLOCKING;
         }
@@ -33,9 +34,9 @@ public partial class obj_item_stack_tile_mineral : obj_item_stack_tile
             return ITEM_INTERACT_BLOCKING;
         Type sheet_type = text2path(Dm.text("/obj/item/stack/sheet/mineral/[]", mineralType)) as Type;
         var new_item = Dm.@new(sheet_type, user.drop_location()) as obj_item_stack_sheet_mineral;
-        user.visible_message(span_notice(I18n.T("[] shaped [] into [] with [].", user, this, new_item, tool)),
-            span_notice(I18n.T("You shaped [] into [] with [].", this, new_item, tool)),
-            span_hear(I18n.T("You hear welding.")));
+        user.visible_message(span_notice(I18n.T(Tx.shaped_into_with, user, this, new_item, tool)),
+            span_notice(I18n.T(Tx.you_shaped_into_with, this, new_item, tool)),
+            span_hear(I18n.T(Tx.you_hear_welding)));
         object holding = user.is_holding(this);
         await use(4);
         if (Dm.truthy(holding) && QDELETED(this))

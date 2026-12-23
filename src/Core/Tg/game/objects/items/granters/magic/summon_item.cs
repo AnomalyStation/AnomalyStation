@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_granters_magic_summon_item;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class obj_item_book_granter_action_spell_summonitem : obj_item_bo
     public override async DmTask recoil(mob_living user = null)
     {
         await base.recoil(user);
-        to_chat(user, span_warning(I18n.T("[] suddenly vanishes!", this)));
+        to_chat(user, span_warning(I18n.T(Tx.suddenly_vanishes, this)));
         qdel(this);
     }
 }

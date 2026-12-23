@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_crates_lockers_crates_syndicrate;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class obj_structure_closet_crate_secure_syndicrate : obj_structur
 
         if (!Dm.truthy(broken) && !Dm.truthy(force) && !Dm.truthy(created_items))
         {
-            balloon_alert(user, I18n.T("locked!"));
+            balloon_alert(user, I18n.T(Tx.locked));
             return FALSE;
         }
 
@@ -40,7 +41,7 @@ public partial class obj_structure_closet_crate_secure_syndicrate : obj_structur
             return await base.take_damage(damage_amount, damage_type, damage_flag, sound_effect, attack_dir, armour_penetration);
         if (prob(75))
             return await base.take_damage(damage_amount, damage_type, damage_flag, sound_effect, attack_dir, armour_penetration);
-        visible_message(span_danger(I18n.T("The syndicrate's anti-tamper system activates!")));
+        visible_message(span_danger(I18n.T(Tx.the_syndicrates_anti_tamper_system_activ)));
         await explosion(this, heavy_impact_range: 1, light_impact_range: 2, flash_range: 2);
         qdel(this);
         return null;
@@ -57,7 +58,7 @@ public partial class obj_structure_closet_crate_secure_syndicrate : obj_structur
             Dm.@new((Type)item_path, this);
         unlock_contents = Dm.list();
         qdel(tool);
-        to_chat(user, span_notice(I18n.T("You twist the key into both locks at once, opening the crate.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_twist_the_key_into_both_locks)));
         playsound(this, Dm.resource("sound/machines/airlock/boltsup.ogg"), 50, vary: FALSE);
         await togglelock(user);
         return ITEM_INTERACT_SUCCESS;
@@ -72,8 +73,8 @@ public partial class obj_structure_closet_crate_secure_syndicrate : obj_structur
             add_fingerprint(user);
         locked = Dm.truthy(locked) ? FALSE : TRUE;
         user.visible_message(
-            span_notice(I18n.T("[] [] [].", user, Dm.truthy(locked) ? "locks" : "unlocks", this)),
-            span_notice(I18n.T("You [] [].", Dm.truthy(locked) ? "locked" : "unlocked", this)));
+            span_notice(I18n.T(Tx.text, user, Dm.truthy(locked) ? "locks" : "unlocks", this)),
+            span_notice(I18n.T(Tx.you, Dm.truthy(locked) ? "locked" : "unlocked", this)));
         update_appearance();
         return null;
     }
@@ -105,7 +106,7 @@ public partial class obj_item_syndicrate_key : obj_item
             return NONE;
         if (Dm.truthy(target_structure.created_items))
             return NONE;
-        context[SCREENTIP_CONTEXT_LMB] = I18n.T("Unlock Syndicrate");
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.unlock_syndicrate);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 }

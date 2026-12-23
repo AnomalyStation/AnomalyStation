@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_special_syringe_gun;
 
 namespace Anomaly.Core.Tg;
 
@@ -75,12 +76,12 @@ public partial class obj_item_gun_syringe : obj_item_gun
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Can hold [] syringe\\s. Has [] syringe\\s remaining.", max_syringes, syringes.len)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.can_hold_syringe_has_syringe_remaining, max_syringes, syringes.len)));
         if (Dm.truthy(low_power))
-            Dm.append(ref dot, span_notice(I18n.T("Its pressure regulator is set to low power mode, making sure that syringes shot will embed and slowly bleed their reagents into their target.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_pressure_regulator_is_set_to_low)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("Its pressure regulator is cranked to the max, instantly injecting the reagents at the cost of breaking the syringes fired.")));
-        Dm.append(ref dot, span_notice(I18n.T("Right-click [] in-hand to switch it to [] power.", this, Dm.truthy(low_power) ? I18n.T("full") : I18n.T("low"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_pressure_regulator_is_cranked_to_the)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.right_click_in_hand_to_switch_it, this, Dm.truthy(low_power) ? I18n.T(Tx.full) : I18n.T(Tx.low))));
         return dot;
     }
 
@@ -89,7 +90,7 @@ public partial class obj_item_gun_syringe : obj_item_gun
     {
         if (!Dm.truthy(syringes.len))
         {
-            balloon_alert(user, I18n.T("it's empty!"));
+            balloon_alert(user, I18n.T(Tx.its_empty));
             return FALSE;
         }
 
@@ -100,7 +101,7 @@ public partial class obj_item_gun_syringe : obj_item_gun
         await user.put_in_hands(syringe);
 
         syringes.Remove(syringe);
-        balloon_alert(user, I18n.T("[] unloaded", syringe.name));
+        balloon_alert(user, I18n.T(Tx.unloaded, syringe.name));
         update_appearance();
         return TRUE;
     }
@@ -115,13 +116,13 @@ public partial class obj_item_gun_syringe : obj_item_gun
         low_power = Dm.not(low_power);
         if (Dm.truthy(low_power))
         {
-            balloon_alert(user, I18n.T("enabled low power mode"));
-            to_chat(user, span_notice(I18n.T("You carefully lower the pressure regulator setting, ensuring that fired syringes embed in your target.")));
+            balloon_alert(user, I18n.T(Tx.enabled_low_power_mode));
+            to_chat(user, span_notice(I18n.T(Tx.you_carefully_lower_the_pressure_regulat)));
         }
         else
         {
-            balloon_alert(user, I18n.T("enabled high power mode"));
-            to_chat(user, span_notice(I18n.T("You crank the pressure regulator to the max, making sure that fired syringes inject their contents instantly.")));
+            balloon_alert(user, I18n.T(Tx.enabled_high_power_mode));
+            to_chat(user, span_notice(I18n.T(Tx.you_crank_the_pressure_regulator_to_the)));
         }
         playsound(user, Dm.resource("sound/machines/click.ogg"), 75, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
@@ -140,18 +141,18 @@ public partial class obj_item_gun_syringe : obj_item_gun
     {
         if (istype(syringe, typeof(obj_item_reagent_containers_syringe_bluespace)))
         {
-            balloon_alert(user, I18n.T("[] is too big!", syringe.name));
+            balloon_alert(user, I18n.T(Tx.is_too_big, syringe.name));
             return ITEM_INTERACT_BLOCKING;
         }
         if (syringes.len >= max_syringes)
         {
-            balloon_alert(user, I18n.T("it's full!"));
+            balloon_alert(user, I18n.T(Tx.its_full));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(syringe, this)))
             return ITEM_INTERACT_BLOCKING;
 
-        balloon_alert(user, I18n.T("[] loaded", syringe.name));
+        balloon_alert(user, I18n.T(Tx.loaded, syringe.name));
         Dm.append(ref syringes, syringe);
         await recharge_newshot();
         update_appearance();
@@ -180,7 +181,7 @@ public partial class obj_item_gun_syringe_blowgun : obj_item_gun_syringe
         object dot = await base.process_fire(target, user, message, @params, zone_override, bonus_spread);
         if (!Dm.truthy(dot))
             return dot;
-        visible_message(span_danger(I18n.T("[] shoots the blowgun!", user)));
+        visible_message(span_danger(I18n.T(Tx.shoots_the_blowgun, user)));
 
         await user.adjust_stamina_loss(20, updating_stamina: FALSE);
         await user.adjust_oxy_loss(20);
@@ -206,21 +207,21 @@ public partial class obj_item_gun_syringe_dna : obj_item_gun_syringe
         {
             if (Dm.truthy(D.used))
             {
-                balloon_alert(user, I18n.T("[] is used up!", D.name));
+                balloon_alert(user, I18n.T(Tx.is_used_up, D.name));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (syringes.len < max_syringes)
             {
                 if (!Dm.truthy(await user.transferItemToLoc(D, this)))
                     return ITEM_INTERACT_BLOCKING;
-                balloon_alert(user, I18n.T("[] loaded", D.name));
+                balloon_alert(user, I18n.T(Tx.loaded, D.name));
                 Dm.append(ref syringes, D);
                 await recharge_newshot();
                 update_appearance();
                 playsound(loc, load_sound, 40);
                 return ITEM_INTERACT_SUCCESS;
             }
-            balloon_alert(user, I18n.T("it's already full!"));
+            balloon_alert(user, I18n.T(Tx.its_already_full));
             return ITEM_INTERACT_BLOCKING;
         }
         return NONE;

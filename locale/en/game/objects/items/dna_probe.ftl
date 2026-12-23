@@ -1,0 +1,14 @@
+vault-linked = vault linked
+new-datapoints-uploaded = { $a1 } new datapoints uploaded.
+need-database = need database!
+data-already-in-vault = data already in vault!
+data-already-in-scanner = data already in scanner!
+plant-is-not-harvestable = plant is not harvestable!
+data-added = data added
+no-compatible-dna = no compatible dna!
+using-this-on-a-space-carp-will = Using this on a Space Carp will harvest its DNA. Use it in-hand once complete to mutate it with yourself.
+dna-scanned = dna scanned
+space-carp-dna-is-required-to-use = Space carp DNA is required to use the self-mutation mechanism!
+you-pull-out-the-needle-from-and = You pull out the needle from { $a1 } and flip the switch, and start injecting yourself with it.
+a-large-organic-energy-flux-has-been = A large organic energy flux has been recorded near of { $a1 }, please stand-by.
+lifesign-alert = Lifesign Alert

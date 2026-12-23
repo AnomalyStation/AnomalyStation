@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_trapdoor;
 
 namespace Anomaly.Core.Tg;
 
@@ -84,7 +85,7 @@ public partial class datum_component_trapdoor : datum_component
             if (isatom(new_parent))
             {
                 atom new_parent_atom = (atom)new_parent;
-                new_parent_atom.visible_message(span_warning(I18n.T("The trapdoor mechanism under [] is broken!", new_parent_atom)));
+                new_parent_atom.visible_message(span_warning(I18n.T(Tx.the_trapdoor_mechanism_under_is_broken, new_parent_atom)));
             }
             return COMPONENT_NOTRANSFER;
         }
@@ -179,10 +180,10 @@ public partial class datum_component_trapdoor : datum_component
             return null;
         if (IS_OPEN(parent))
         {
-            source.balloon_alert(user, I18n.T("can't unlink trapdoor when its open"));
+            source.balloon_alert(user, I18n.T(Tx.cant_unlink_trapdoor_when_its_open));
             return null;
         }
-        source.balloon_alert(user, I18n.T("unlinking trapdoor"));
+        source.balloon_alert(user, I18n.T(Tx.unlinking_trapdoor));
         Waiting.Detach(async_try_unlink(source, user, tool)); // INVOKE_ASYNC(src, PROC_REF(async_try_unlink), source, user, tool)
         return null;
     }
@@ -197,20 +198,20 @@ public partial class datum_component_trapdoor : datum_component
             return null;
         if (remote.internals == null)
         {
-            source.balloon_alert(user, I18n.T("missing internals"));
+            source.balloon_alert(user, I18n.T(Tx.missing_internals));
             return null;
         }
         if (IS_OPEN(parent))
         {
-            source.balloon_alert(user, I18n.T("can't link trapdoor when its open"));
+            source.balloon_alert(user, I18n.T(Tx.cant_link_trapdoor_when_its_open));
             return null;
         }
         if (assembly != null)
         {
-            source.balloon_alert(user, I18n.T("already linked"));
+            source.balloon_alert(user, I18n.T(Tx.already_linked));
             return null;
         }
-        source.balloon_alert(user, I18n.T("linking trapdoor"));
+        source.balloon_alert(user, I18n.T(Tx.linking_trapdoor));
         Waiting.Detach(async_try_link(source, user, remote)); // INVOKE_ASYNC(src, PROC_REF(async_try_link), source, user, tool)
         return null;
     }
@@ -224,12 +225,12 @@ public partial class datum_component_trapdoor : datum_component
             return;
         if (IS_OPEN(parent))
         {
-            source.balloon_alert(user, I18n.T("can't link trapdoor when its open"));
+            source.balloon_alert(user, I18n.T(Tx.cant_link_trapdoor_when_its_open));
             return;
         }
         this.assembly = remote.internals;
         assembly.linked = Dm.num(assembly.linked) + 1;
-        source.balloon_alert(user, I18n.T("trapdoor linked"));
+        source.balloon_alert(user, I18n.T(Tx.trapdoor_linked));
         UnregisterSignal(SSdcs, COMSIG_GLOB_TRAPDOOR_LINK);
         RegisterSignal(assembly, COMSIG_ASSEMBLY_PULSED, nameof(toggle_trapdoor));
         RegisterSignal(parent, COMSIG_ATOM_TOOL_ACT(TOOL_MULTITOOL), nameof(try_unlink));
@@ -244,7 +245,7 @@ public partial class datum_component_trapdoor : datum_component
             return;
         if (IS_OPEN(parent))
         {
-            source.balloon_alert(user, I18n.T("can't unlink trapdoor when its open"));
+            source.balloon_alert(user, I18n.T(Tx.cant_unlink_trapdoor_when_its_open));
             return;
         }
         assembly.linked = Math.Max(Dm.num(assembly.linked) - 1, 0);
@@ -253,7 +254,7 @@ public partial class datum_component_trapdoor : datum_component
         UnregisterSignal(parent, COMSIG_ATOM_TOOL_ACT(TOOL_MULTITOOL));
         RegisterSignal(SSdcs, COMSIG_GLOB_TRAPDOOR_LINK, nameof(on_link_requested));
         assembly = null;
-        source.balloon_alert(user, I18n.T("trapdoor unlinked"));
+        source.balloon_alert(user, I18n.T(Tx.trapdoor_unlinked));
     }
 
     // tg: code/datums/components/trapdoor.dm:193
@@ -329,7 +330,7 @@ public partial class datum_component_trapdoor : datum_component
                 return;
             }
             // otherwise, break trapdoor
-            ((atom)parent).visible_message(span_warning(I18n.T("The trapdoor mechanism in [] is broken!", dying_trapdoor ?? parent)));
+            ((atom)parent).visible_message(span_warning(I18n.T(Tx.the_trapdoor_mechanism_in_is_broken, dying_trapdoor ?? parent)));
             if (assembly != null)
             {
                 assembly.linked = Math.Max(Dm.num(assembly.linked) - 1, 0);
@@ -365,7 +366,7 @@ public partial class datum_component_trapdoor : datum_component
         if (is_under_shuttle())
             return;
         if (Dm.truthy(conspicuous))
-            examine_text.Add(I18n.T("There seems to be a tiny gap around this tile with some wires that you might be able to pulse with a <b>multitool</b>."));
+            examine_text.Add(I18n.T(Tx.there_seems_to_be_a_tiny_gap));
     }
 
     /**
@@ -391,7 +392,7 @@ public partial class datum_component_trapdoor : datum_component
             RegisterSignal(parent, COMSIG_TURF_DECAL_DETACHED, nameof(decal_detached));
         playsound(trapdoor_turf, Dm.resource("sound/machines/trapdoor/trapdoor_open.ogg"), 50);
         trapdoor_baseturfs = trapdoor_turf.get_baseturfs_to_depth(opening_depth) as DmList;
-        trapdoor_turf.visible_message(span_warning(I18n.T("[] swings open!", trapdoor_turf)));
+        trapdoor_turf.visible_message(span_warning(I18n.T(Tx.swings_open, trapdoor_turf)));
         await trapdoor_turf.ScrapeAway(Dm.num(opening_depth), flags: Dm.bitor(CHANGETURF_INHERIT_AIR, CHANGETURF_TRAPDOOR_INDUCED));
     }
 
@@ -408,11 +409,11 @@ public partial class datum_component_trapdoor : datum_component
         obj_structure_lattice blocking = Dm.locate<obj_structure_lattice>(trapdoor_turf);
         if (blocking != null)
         {
-            trapdoor_turf.visible_message(span_warning(I18n.T("The trapdoor mechanism in [] tries to shut, but is jammed by []!", trapdoor_turf, blocking)));
+            trapdoor_turf.visible_message(span_warning(I18n.T(Tx.the_trapdoor_mechanism_in_tries_to_shut, trapdoor_turf, blocking)));
             return;
         }
         playsound(trapdoor_turf, Dm.resource("sound/machines/trapdoor/trapdoor_shut.ogg"), 50);
-        trapdoor_turf.visible_message(span_warning(I18n.T("The trapdoor mechanism in [] swings shut!", trapdoor_turf)));
+        trapdoor_turf.visible_message(span_warning(I18n.T(Tx.the_trapdoor_mechanism_in_swings_shut, trapdoor_turf)));
         DmList new_baseturfs = Dm.list();
         Dm.append(ref new_baseturfs, trapdoor_turf.baseturfs);
         Dm.append(ref new_baseturfs, trapdoor_turf.type);
@@ -451,7 +452,7 @@ public partial class obj_item_assembly_trapdoor : obj_item_assembly
         if (!(search_cooldown <= world.time)) // COOLDOWN_FINISHED(src, search_cooldown), inline
         {
             if (loc != null && pulser != null)
-                loc.balloon_alert(pulser, I18n.T("linking on cooldown!"));
+                loc.balloon_alert(pulser, I18n.T(Tx.linking_on_cooldown));
             return dot;
         }
         attempt_link_up();
@@ -466,19 +467,19 @@ public partial class obj_item_assembly_trapdoor : obj_item_assembly
         if (!(search_cooldown <= world.time)) // COOLDOWN_FINISHED(src, search_cooldown), inline
         {
             string timeleft = DisplayTimeText(Math.Max(0, search_cooldown - world.time)); // COOLDOWN_TIMELEFT(src, search_cooldown)
-            assembly_turf.visible_message(span_warning(I18n.T("[] is on cooldown! Please wait [].", this, timeleft)), vision_distance: SAMETILE_MESSAGE_RANGE);
+            assembly_turf.visible_message(span_warning(I18n.T(Tx.is_on_cooldown_please_wait, this, timeleft)), vision_distance: SAMETILE_MESSAGE_RANGE);
             return;
         }
         // SEND_GLOBAL_SIGNAL(COMSIG_GLOB_TRAPDOOR_LINK, src)
         if (Dm.truthy(Dm.bitand(SSdcs.SEND_SIGNAL(COMSIG_GLOB_TRAPDOOR_LINK, Dm.list(SSdcs, this)), LINKED_UP)))
         {
             playsound(assembly_turf, Dm.resource("sound/machines/chime.ogg"), 50, TRUE);
-            assembly_turf.visible_message(span_notice(I18n.T("[] has linked up to a nearby trapdoor! You may now use it to check where the trapdoor is... be careful!", this)), vision_distance: SAMETILE_MESSAGE_RANGE);
+            assembly_turf.visible_message(span_notice(I18n.T(Tx.has_linked_up_to_a_nearby_trapdoor, this)), vision_distance: SAMETILE_MESSAGE_RANGE);
         }
         else
         {
             playsound(assembly_turf, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, FALSE);
-            assembly_turf.visible_message(span_warning(I18n.T("[] has failed to find a trapdoor nearby to link to.", this)), vision_distance: SAMETILE_MESSAGE_RANGE);
+            assembly_turf.visible_message(span_warning(I18n.T(Tx.has_failed_to_find_a_trapdoor_nearby, this)), vision_distance: SAMETILE_MESSAGE_RANGE);
         }
     }
 }
@@ -498,22 +499,22 @@ public partial class obj_item_trapdoor_remote : obj_item
         object dot = await base.examine(user, __extra);
         if (internals == null)
         {
-            Dm.append(ref dot, span_warning(I18n.T("[] has no internals! It needs a trapdoor controller to function.", this)));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.has_no_internals_it_needs_a_trapdoor, this)));
             return dot;
         }
-        Dm.append(ref dot, span_notice(I18n.T("The internals can be removed with a screwdriver.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_internals_can_be_removed_with_a)));
         if (!Dm.truthy(internals.linked))
         {
-            Dm.append(ref dot, span_warning(I18n.T("[] is not linked to a trapdoor.", this)));
-            Dm.append(ref dot, span_notice(I18n.T("[] will link to nearby trapdoors when used.", this)));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.is_not_linked_to_a_trapdoor, this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.will_link_to_nearby_trapdoors_when_used, this)));
             return dot;
         }
-        Dm.append(ref dot, span_notice(I18n.T("[] is linked to [] trapdoor(s).", this, internals.linked)));
-        Dm.append(ref dot, span_notice(I18n.T("It can be linked to additional trapdoor(s) by using it on a trapdoor.")));
-        Dm.append(ref dot, span_notice(I18n.T("Trapdoor can be unlinked with multitool.")));
-        Dm.append(ref dot, span_notice(Dm.truthy(internals.autoclose) ? I18n.T("Autoclose is enabled, ctrl-click to toggle.") : I18n.T("Autoclose is disabled, ctrl-click to toggle.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.is_linked_to_trapdoor_s, this, internals.linked)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_linked_to_additional_trapdoor)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.trapdoor_can_be_unlinked_with_multitool)));
+        Dm.append(ref dot, span_notice(Dm.truthy(internals.autoclose) ? I18n.T(Tx.autoclose_is_enabled_ctrl_click_to_toggl) : I18n.T(Tx.autoclose_is_disabled_ctrl_click_to_togg)));
         if (!(trapdoor_cooldown <= world.time)) // COOLDOWN_FINISHED(src, trapdoor_cooldown), inline
-            Dm.append(ref dot, span_warning(I18n.T("It is on a short cooldown.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.it_is_on_a_short_cooldown)));
         return dot;
     }
 
@@ -523,10 +524,10 @@ public partial class obj_item_trapdoor_remote : obj_item
         object dot = await base.screwdriver_act(user, tool);
         if (internals == null)
         {
-            to_chat(user, span_warning(I18n.T("[] has no internals!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.has_no_internals, this)));
             return dot;
         }
-        to_chat(user, span_notice(I18n.T("You pop [] out of [].", internals, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_pop_out_of, internals, this)));
         await internals.forceMove(get_turf(this));
         internals = null;
         return dot;
@@ -539,10 +540,10 @@ public partial class obj_item_trapdoor_remote : obj_item
             return NONE;
         if (internals != null)
         {
-            balloon_alert(user, I18n.T("doesn't fit!"));
+            balloon_alert(user, I18n.T(Tx.doesnt_fit));
             return ITEM_INTERACT_BLOCKING;
         }
-        balloon_alert(user, I18n.T("added"));
+        balloon_alert(user, I18n.T(Tx.added));
         internals = assembly;
         await user.transferItemToLoc(assembly, this);
         return ITEM_INTERACT_SUCCESS;
@@ -557,7 +558,7 @@ public partial class obj_item_trapdoor_remote : obj_item
 
         if (internals == null)
         {
-            user.balloon_alert(user, I18n.T("no device!"));
+            user.balloon_alert(user, I18n.T(Tx.no_device));
             return TRUE;
         }
 
@@ -566,20 +567,20 @@ public partial class obj_item_trapdoor_remote : obj_item
             internals.pulsed(user);
             // The pulse linked successfully
             if (Dm.truthy(internals.linked))
-                user.balloon_alert(user, I18n.T("linked [] trapdoors", internals.linked));
+                user.balloon_alert(user, I18n.T(Tx.linked_trapdoors, internals.linked));
             // The pulse failed to link
             else
-                user.balloon_alert(user, I18n.T("link failed!"));
+                user.balloon_alert(user, I18n.T(Tx.link_failed));
             return TRUE;
         }
 
         if (!(trapdoor_cooldown <= world.time)) // COOLDOWN_FINISHED(src, trapdoor_cooldown), inline
         {
-            user.balloon_alert(user, I18n.T("on cooldown!"));
+            user.balloon_alert(user, I18n.T(Tx.on_cooldown));
             return TRUE;
         }
 
-        user.balloon_alert(user, I18n.T("trapdoor triggered"));
+        user.balloon_alert(user, I18n.T(Tx.trapdoor_triggered));
         playsound(this, Dm.resource("sound/machines/terminal/terminal_prompt_confirm.ogg"), 50, FALSE);
         icon_state = "trapdoor_pressed";
         update_appearance();
@@ -606,12 +607,12 @@ public partial class obj_item_trapdoor_remote : obj_item
             return CLICK_ACTION_BLOCKING;
         if (internals == null)
         {
-            user.balloon_alert(user, I18n.T("no device!"));
+            user.balloon_alert(user, I18n.T(Tx.no_device));
             return CLICK_ACTION_BLOCKING;
         }
 
         internals.autoclose = Dm.truthy(internals.autoclose) ? FALSE : TRUE;
-        user.balloon_alert(user, Dm.truthy(internals.autoclose) ? I18n.T("autoclose enabled") : I18n.T("autoclose disabled"));
+        user.balloon_alert(user, Dm.truthy(internals.autoclose) ? I18n.T(Tx.autoclose_enabled) : I18n.T(Tx.autoclose_disabled));
         return CLICK_ACTION_SUCCESS;
     }
 }
@@ -654,7 +655,7 @@ public partial class obj_item_trapdoor_kit : obj_item
         if (!isopenspaceturf(target_turf))
             return NONE;
         in_use = TRUE;
-        balloon_alert(user, I18n.T("constructing trapdoor"));
+        balloon_alert(user, I18n.T(Tx.constructing_trapdoor));
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, interacting_with)))
         {
             in_use = FALSE;
@@ -665,7 +666,7 @@ public partial class obj_item_trapdoor_kit : obj_item
             return ITEM_INTERACT_BLOCKING;
         turf new_turf = await target_turf.place_on_top(typeof(turf_open_floor_plating), flags: CHANGETURF_INHERIT_AIR) as turf;
         await new_turf.AddComponent(typeof(datum_component_trapdoor), Dm.named("starts_open", FALSE), Dm.named("conspicuous", TRUE));
-        balloon_alert(user, I18n.T("trapdoor constructed"));
+        balloon_alert(user, I18n.T(Tx.trapdoor_constructed));
         qdel(this);
         return ITEM_INTERACT_SUCCESS;
     }

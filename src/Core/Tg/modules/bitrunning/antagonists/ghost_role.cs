@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_antagonists_ghost_role;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,7 +40,7 @@ public partial class datum_objective_bitrunner_ghost_fluff : datum_objective
     // tg: code/modules/bitrunning/antagonists/ghost_role.dm:21
     public override async DmTask New(params object[] __extra)
     {
-        explanation_text = I18n.T("Defend your domain from the intruders!");
+        explanation_text = I18n.T(Tx.defend_your_domain_from_the_intruders);
         await DmTask.CompletedTask;
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_grenades_atmos_grenades;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class obj_item_grenade_gas_crystal : obj_item_grenade
         {
             add_fingerprint(user);
             if (Dm.truthy(msg))
-                to_chat(user, span_warning(I18n.T("You crush the []! []!", this, capitalize(DisplayTimeText(det_time)))));
+                to_chat(user, span_warning(I18n.T(Tx.you_crush_the, this, capitalize(DisplayTimeText(det_time)))));
         }
         if (shrapnel_type != null && Dm.truthy(shrapnel_radius))
         {

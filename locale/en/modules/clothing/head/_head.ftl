@@ -1,0 +1,12 @@
+bounces-off-s = { $a1 } bounces off { $a2 }'s { $a3 }!
+bounces-off-your-falling-to-the-floor = { $a1 } bounces off your { $a2 }, falling to the floor.
+knocks-off-s-head = { $a1 } knocks { $a2 } off { $a3 }'s head!
+is-suddenly-knocked-off-your-head-by = { $a1 } is suddenly knocked off your head by { $a2 }!
+lands-neatly-on-s-head = { $a1 } lands neatly on { $a2 }'s head!
+lands-perfectly-onto-your-head = { $a1 } lands perfectly onto your head!
+bounces-off-without-an-effect = { $a1 } bounces off { $a2 }, without an effect!
+bounces-off-your-mighty-falling-to-the = { $a1 } bounces off your mighty { $a2 }, falling to the floor in defeat.
+bounces-off = { $a1 } bounces off { $a2 }!
+bounces-off-you-falling-to-the-floor = { $a1 } bounces off you, falling to the floor.
+lands-neatly-on-top-of = { $a1 } lands neatly on top of { $a2 }!
+lands-perfectly-on-top-of-you = { $a1 } lands perfectly on top of you.

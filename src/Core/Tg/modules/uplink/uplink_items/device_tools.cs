@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_uplink_uplink_items_device_tools;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class datum_uplink_item_device_tools_failsafe : datum_uplink_item
             return null;
         if (!Dm.truthy(uplink.unlock_note)) //no note means it can't be locked (typically due to being an implant.)
         {
-            to_chat(user, span_warning(I18n.T("This device doesn't support code entry!")));
+            to_chat(user, span_warning(I18n.T(Tx.this_device_doesnt_support_code_entry)));
             return null;
         }
 
@@ -34,7 +35,7 @@ public partial class datum_uplink_item_device_tools_failsafe : datum_uplink_item
             traitor_datum.antag_memory += Dm.text("<b>Uplink Failsafe Code:</b> []", code) + "<br>";
             await traitor_datum.update_static_data_for_all_viewers();
         }
-        to_chat(user, span_warning(I18n.T("The new failsafe code for this uplink is now: [].[]", code, traitor_datum != null ? I18n.T(" You may check your antagonist info to recall this.") : null)));
+        to_chat(user, span_warning(I18n.T(Tx.the_new_failsafe_code_for_this_uplink, code, traitor_datum != null ? I18n.T(Tx.you_may_check_your_antagonist_info_to) : null)));
         return source; //For log icon
     }
 }

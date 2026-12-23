@@ -1,0 +1,25 @@
+you-need-to-lie-down-to-reach = You need to lie down to reach into { $a1 }.
+you-reach-down-into-the-cold-water = You reach down into the cold water of the basin.
+as-you-poke-around-inside-you-feel = As you poke around inside { $a1 } you feel the contours of something hidden below the murky waters.</span>{"\u000A"}<span class='nicegreen'>You retrieve { $a2 } from { $a3 }.
+you-feel-a-sharp-pain-as-an = You feel a sharp pain as an unseen creature sinks its { $a1 } into your { $a2 }!
+fangs = fangs
+beak = beak
+proboscis = proboscis
+you-find-nothing-of-value = You find nothing of value...
+you-fill-from = You fill { $a1 } from { $a2 }.
+there-is-already-something-inside = There is already something inside { $a1 }.
+is-stuck-to-your-hand-you-cannot = \The { $a1 } is stuck to your hand, you cannot put it in { $a2 }!
+you-hide-inside-the-basin = You hide { $a1 } inside the basin.
+is-creating-something-you-cant-move-it = { $a1 } is creating something, you can't move it!
+change-color = Change Color
+create-artefact = Create Artefact
+choose-color = Choose Color
+is-not-ready-to-create-something-new = { $a1 } is not ready to create something new yet...
+starts-creating-something = { $a1 } starts creating something...
+you-start-feeling-nauseous = You start feeling nauseous...
+you-start-feeling-horrible = You start feeling horrible...
+emits-a-flash-of-light-and-creates = { $a1 } emits a flash of light and creates... pants?
+not-ready-to-adjust = not ready to adjust!
+vent-on = vent on
+vent-off = vent off
+must-be-off = must be off!

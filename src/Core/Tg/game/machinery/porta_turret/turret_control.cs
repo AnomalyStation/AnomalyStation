@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_porta_turret_turret_control;
 
 namespace Anomaly.Core.Tg;
 
@@ -108,8 +109,8 @@ public partial class obj_machinery_turretid : obj_machinery
         Dm.append(dot, await base.examine(user, __extra));
         if (issilicon(user) && !Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
         {
-            Dm.append(dot, span_notice(I18n.T("Ctrl-click [] to [] turrets.", this, Dm.truthy(enabled) ? "disable" : "enable")));
-            Dm.append(dot, span_notice(I18n.T("Alt-click [] to set turrets to [].", this, Dm.truthy(lethal) ? "stun" : "kill")));
+            Dm.append(dot, span_notice(I18n.T(Tx.ctrl_click_to_turrets, this, Dm.truthy(enabled) ? "disable" : "enable")));
+            Dm.append(dot, span_notice(I18n.T(Tx.alt_click_to_set_turrets_to, this, Dm.truthy(lethal) ? "stun" : "kill")));
         }
         return dot;
     }
@@ -125,7 +126,7 @@ public partial class obj_machinery_turretid : obj_machinery
         if (Dm.truthy(multi_tool.buffer) && istype(multi_tool.buffer, typeof(obj_machinery_porta_turret)))
         {
             Dm.combine(ref turrets, WEAKREF(multi_tool.buffer as datum));
-            to_chat(user, span_notice(I18n.T("You link \\the [] with \\the [].", multi_tool.buffer, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_link_with, multi_tool.buffer, this)));
             return ITEM_INTERACT_SUCCESS;
         }
         return dot;
@@ -147,18 +148,18 @@ public partial class obj_machinery_turretid : obj_machinery
 
         if (!Dm.truthy(check_access(card as obj_item)))
         {
-            to_chat(user, span_alert(I18n.T("Access denied.")));
+            to_chat(user, span_alert(I18n.T(Tx.access_denied)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            to_chat(user, span_warning(I18n.T("The turret control is unresponsive!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_turret_control_is_unresponsive)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         locked = Dm.truthy(locked) ? FALSE : TRUE;
-        to_chat(user, span_notice(I18n.T("You [] the panel.", Dm.truthy(locked) ? "lock" : "unlock")));
+        to_chat(user, span_notice(I18n.T(Tx.you_the_panel, Dm.truthy(locked) ? "lock" : "unlock")));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -167,7 +168,7 @@ public partial class obj_machinery_turretid : obj_machinery
     {
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
-        balloon_alert(user, I18n.T("access analysis module shorted"));
+        balloon_alert(user, I18n.T(Tx.access_analysis_module_shorted));
         Dm.combine(ref obj_flags, EMAGGED);
         locked = FALSE;
         return TRUE;
@@ -188,7 +189,7 @@ public partial class obj_machinery_turretid : obj_machinery
     {
         if (Dm.truthy(is_ai_locked(user)))
         {
-            to_chat(user, span_warning(I18n.T("There seems to be a firewall preventing you from accessing this device!")));
+            to_chat(user, span_warning(I18n.T(Tx.there_seems_to_be_a_firewall_preventing)));
             return null;
         }
 
@@ -237,7 +238,7 @@ public partial class obj_machinery_turretid : obj_machinery
                     return dot;
                 if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)) || Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
                 {
-                    to_chat(user, span_warning(I18n.T("The turret control is unresponsive!")));
+                    to_chat(user, span_warning(I18n.T(Tx.the_turret_control_is_unresponsive)));
                     return dot;
                 }
                 locked = Dm.truthy(locked) ? FALSE : TRUE;
@@ -262,7 +263,7 @@ public partial class obj_machinery_turretid : obj_machinery
         if (Dm.truthy(user))
         {
             string enabled_or_disabled = Dm.truthy(lethal) ? "disabled" : "enabled";
-            balloon_alert(user, I18n.T("safeties []", enabled_or_disabled));
+            balloon_alert(user, I18n.T(Tx.safeties, enabled_or_disabled));
             add_hiddenprint(user);
             log_combat(user, this, Dm.text("[] lethals on", enabled_or_disabled));
         }
@@ -276,7 +277,7 @@ public partial class obj_machinery_turretid : obj_machinery
         if (Dm.truthy(user))
         {
             string enabled_or_disabled = Dm.truthy(enabled) ? "enabled" : "disabled";
-            balloon_alert(user, I18n.T("[]", enabled_or_disabled));
+            balloon_alert(user, I18n.T(Tx.text, enabled_or_disabled));
             add_hiddenprint(user);
             log_combat(user, this, Dm.text("[]", Dm.truthy(enabled) ? "enabled" : "disabled"));
         }

@@ -9,6 +9,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_knowledge_ash_lore;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class datum_heretic_knowledge_limited_amount_starting_base_ash : 
         if (target.get_organ_slot(ORGAN_SLOT_EYES) == null)
             return dot;
 
-        to_chat(target, span_danger(I18n.T("A bright green light burns your eyes horrifically!")));
+        to_chat(target, span_danger(I18n.T(Tx.a_bright_green_light_burns_your_eyes)));
         Waiting.NoSleep(target.adjust_organ_loss(ORGAN_SLOT_EYES, 15));
         Waiting.NoSleep(target.set_eye_blur_if_lower(20 * SECONDS));
         return dot;

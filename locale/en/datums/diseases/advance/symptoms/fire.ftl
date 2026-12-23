@@ -1,0 +1,10 @@
+catches-fire = { $a1 } catches fire!
+your-skin-erupts-into-an-inferno = Your skin erupts into an inferno!
+your-skin-bursts-into-flames = Your skin bursts into flames!
+you-hear-a-crackling-noise = You hear a crackling noise.
+you-feel-hot = You feel hot.
+s-sweat-sizzles-and-pops-on-contact = { $a1 }'s sweat sizzles and pops on contact with water!
+your-sweat-bursts-into-flames = Your sweat bursts into flames!
+you-smell-smoke = You smell smoke.
+your-veins-boil = Your veins boil.
+you-smell-meat-cooking = You smell meat cooking.

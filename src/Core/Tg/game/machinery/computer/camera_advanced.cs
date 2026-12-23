@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_camera_advanced;
 
 namespace Anomaly.Core.Tg;
 
@@ -181,7 +182,7 @@ public partial class obj_machinery_computer_camera_advanced : obj_machinery_comp
             return dot;
         if (!QDELETED(current_user))
         {
-            to_chat(user, span_warning(I18n.T("The console is already in use!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_console_is_already_in_use)));
             return dot;
         }
 
@@ -195,7 +196,7 @@ public partial class obj_machinery_computer_camera_advanced : obj_machinery_comp
 
         if (!Dm.truthy(await CreateEye()))
         {
-            to_chat(user, span_warning(I18n.T("\\The [] flashes a bunch of never-ending errors on the display. Something is really wrong.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.flashes_a_bunch_of_never_ending_errors, this)));
             return dot;
         }
 
@@ -324,9 +325,9 @@ public partial class datum_action_innate_camera_multiz_up : datum_action_innate
             return null;
         var remote_eye = owner.remote_control as mob_eye_camera_remote;
         if (Dm.truthy(await remote_eye.zMove(UP)))
-            to_chat(owner, span_notice(I18n.T("You move upwards.")));
+            to_chat(owner, span_notice(I18n.T(Tx.you_move_upwards)));
         else
-            to_chat(owner, span_notice(I18n.T("You can't move upwards!")));
+            to_chat(owner, span_notice(I18n.T(Tx.you_cant_move_upwards)));
         return null;
     }
 }
@@ -341,9 +342,9 @@ public partial class datum_action_innate_camera_multiz_down : datum_action_innat
             return null;
         var remote_eye = owner.remote_control as mob_eye_camera_remote;
         if (Dm.truthy(await remote_eye.zMove(DOWN)))
-            to_chat(owner, span_notice(I18n.T("You move downwards.")));
+            to_chat(owner, span_notice(I18n.T(Tx.you_move_downwards)));
         else
-            to_chat(owner, span_notice(I18n.T("You can't move downwards!")));
+            to_chat(owner, span_notice(I18n.T(Tx.you_cant_move_downwards)));
         return null;
     }
 }
@@ -356,7 +357,7 @@ public partial class obj_machinery_computer_camera_advanced_human_ai : obj_machi
     // tg: code/game/machinery/computer/camera_advanced.dm:282
     public override async DmTask<object> screwdriver_act(mob_living user = null, obj_item tool = null)
     {
-        balloon_alert(user, I18n.T("repackaging..."));
+        balloon_alert(user, I18n.T(Tx.repackaging));
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, this)))
             return ITEM_INTERACT_BLOCKING;
         tool.play_tool_sound(this, 40);

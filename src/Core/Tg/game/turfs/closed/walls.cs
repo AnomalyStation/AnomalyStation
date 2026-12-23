@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_turfs_closed_walls;
 
 namespace Anomaly.Core.Tg;
 
@@ -100,7 +101,7 @@ public partial class turf_closed_wall : turf_closed
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(Dm.bitand(Dm.initial(this, (atom p) => p.smoothing_flags), SMOOTH_DIAGONAL_CORNERS)))
-            Dm.append(ref dot, span_notice(I18n.T("You could adjust its corners with a <b>wrench</b>.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_adjust_its_corners_with_a)));
         Dm.append(ref dot, deconstruction_hints(user));
         return dot;
     }
@@ -108,7 +109,7 @@ public partial class turf_closed_wall : turf_closed
     // tg: code/game/turfs/closed/walls.dm:92
     public virtual object deconstruction_hints(mob user = null)
     {
-        return span_notice(I18n.T("The outer plating is <b>welded</b> firmly in place."));
+        return span_notice(I18n.T(Tx.the_outer_plating_is_welded_firmly_in));
     }
 
     // A telekinetic click on a wall does nothing: no unarmed attack at range.
@@ -241,9 +242,9 @@ public partial class turf_closed_wall : turf_closed
         {
             playsound(this, Dm.resource("sound/effects/bang.ogg"), 50, TRUE);
             add_dent(WALL_DENT_HIT);
-            user.visible_message(span_danger(I18n.T("[] smashes \\the []!", user, this)),
-                        span_danger(I18n.T("You smash \\the []!", this)),
-                        span_hear(I18n.T("You hear a booming smash!")));
+            user.visible_message(span_danger(I18n.T(Tx.smashes, user, this)),
+                        span_danger(I18n.T(Tx.you_smash, this)),
+                        span_hear(I18n.T(Tx.you_hear_a_booming_smash)));
         }
         return TRUE;
     }
@@ -272,7 +273,7 @@ public partial class turf_closed_wall : turf_closed
         if (Dm.truthy(dot))
             return dot;
         user.changeNext_move(CLICK_CD_MELEE);
-        to_chat(user, span_notice(I18n.T("You push the wall but nothing happens!")));
+        to_chat(user, span_notice(I18n.T(Tx.you_push_the_wall_but_nothing_happens)));
         playsound(this, "sound/items/weapons/genhit.ogg", 25, TRUE);
         // tg: code/game/turfs/closed/walls.dm:200
         add_fingerprint(user);
@@ -284,7 +285,7 @@ public partial class turf_closed_wall : turf_closed
     {
         if (!ISADVANCEDTOOLUSER(user))
         {
-            to_chat(user, span_warning(I18n.T("You don't have the dexterity to do this!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_have_the_dexterity_to_do)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -309,13 +310,13 @@ public partial class turf_closed_wall : turf_closed
             if (!Dm.truthy(W.tool_start_check(user, amount: 1)))
                 return FALSE;
 
-            to_chat(user, span_notice(I18n.T("You begin fixing dents on the wall...")));
+            to_chat(user, span_notice(I18n.T(Tx.you_begin_fixing_dents_on_the_wall)));
             if (Dm.truthy(await W.use_tool(this, user, 0, volume: 100)))
             {
                 // TURF-IDENTITY: a replaced src is not this wall (its dents went with it)
                 if (!QDELETED(this) && iswallturf(this) && Dm.truthy(LAZYLEN(dent_decals)))
                 {
-                    to_chat(user, span_notice(I18n.T("You fix some dents on the wall.")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_fix_some_dents_on_the_wall)));
                     cut_overlay(dent_decals);
                     dent_decals.Cut();
                 }
@@ -334,14 +335,14 @@ public partial class turf_closed_wall : turf_closed
             if (!Dm.truthy(I.tool_start_check(user as mob_living, amount: Dm.round(slicing_duration / 50), heat_required: HIGH_TEMPERATURE_REQUIRED)))
                 return FALSE;
 
-            to_chat(user, span_notice(I18n.T("You begin slicing through the outer plating...")));
+            to_chat(user, span_notice(I18n.T(Tx.you_begin_slicing_through_the_outer_plat)));
             if (Dm.truthy(await I.use_tool(this, user as mob_living, slicing_duration, volume: 100)))
             {
                 // TURF-IDENTITY: tg's iswallturf(src) asks whether the turf here is still a wall; a replaced src is no longer
                 // this wall (the port's old turf is deleted and off the map)
                 if (!QDELETED(this) && iswallturf(this))
                 {
-                    to_chat(user, span_notice(I18n.T("You remove the outer plating.")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_remove_the_outer_plating)));
                     await dismantle_wall();
                 }
                 return TRUE;
@@ -362,17 +363,17 @@ public partial class turf_closed_wall : turf_closed
         float amount_needed = Dm.initial(typeof(obj_structure_wall_support), (obj_structure_wall_support p) => p.rods_amount);
         if (Dm.num(rods.get_amount()) < Dm.num(amount_needed))
         {
-            to_chat(user, span_warning(I18n.T("You need at least [] rods for that!", amount_needed)));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_at_least_rods_for_that, amount_needed)));
             return FALSE;
         }
-        to_chat(user, span_notice(I18n.T("You start constructing wall support...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_constructing_wall_support)));
         if (Dm.truthy(await do_after(user, 2 * SECONDS, target: this)))
         {
             obj_structure_wall_support WS = Dm.@new<obj_structure_wall_support>(this);
             await rods.use(Dm.num(amount_needed));
             // tg: code/game/turfs/closed/walls.dm:262
             rods.transfer_fingerprints_to(WS);
-            to_chat(user, span_notice(I18n.T("You place [] on [].", WS, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_place_on, WS, this)));
             return TRUE;
         }
         return FALSE;
@@ -463,7 +464,7 @@ public partial class turf_closed_wall : turf_closed
         else
             smoothing_flags = Dm.num(Dm.bitor(smoothing_flags, SMOOTH_DIAGONAL_CORNERS));
         QUEUE_SMOOTH(this);
-        to_chat(user, span_notice(I18n.T("You adjust [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_adjust, this)));
         tool.play_tool_sound(this);
         return ITEM_INTERACT_SUCCESS;
     }

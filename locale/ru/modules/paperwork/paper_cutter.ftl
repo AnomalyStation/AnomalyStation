@@ -1,0 +1,38 @@
+# machine draft
+blade = лезвие { CASE($a1, "gen") }
+# BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
+unsecure = От
+# machine draft
+secure = Закрепить
+# machine draft
+insert-paper = Вставить бумагу
+# machine draft
+insert-blade = Вставить лезвие
+# machine draft
+remove-paper = Извлечь бумагу
+# machine draft
+cut-paper = Резать бумагу
+# machine draft
+remove-blade = Извлечь лезвие
+# machine draft
+no-blade = нет лезвия!
+# machine draft
+secured = { $a1 }закреплено
+# machine draft
+wont-fit = не влезет!
+# machine draft
+already-paper-inside = внутри уже есть бумага!
+# machine draft
+paper-inserted = бумага вставлена
+# machine draft
+already-a-blade-inside = внутри уже есть клинок!
+# machine draft
+blade-inserted = лезвие вставлено
+# machine draft
+blade-unsecured = лезвие откреплено!
+# machine draft
+nothing-to-cut = нечего резать!
+# machine draft
+you-neatly-cut = Вы аккуратно разрезаете { $a1 }{ $a2 }
+# machine draft
+and-your-finger-in-the-process = ... и заодно в вашем пальце!

@@ -5,6 +5,7 @@ using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_conjure_item_lighting_packet;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,7 +44,7 @@ public partial class obj_item_spellpacket_lightningbolt : obj_item_spellpacket
     {
         var result = await base.throw_at(target, range, speed, thrower, spin, diagonals_first, callback, force, gentle, quickstart, throw_datum_typepath, __extra);
         if (thrower is mob_living_carbon_human human_thrower)
-            await human_thrower.say(I18n.T("LIGHTNINGBOLT!!"), forced: "spell");
+            await human_thrower.say(I18n.T(Tx.lightningbolt), forced: "spell");
         return result;
     }
 }

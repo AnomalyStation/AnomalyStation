@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_powers_darkness_adaptation;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,8 +49,8 @@ public partial class datum_action_changeling_darkness_adaptation : datum_action_
             return;
 
         cling.visible_message(
-            span_warning(I18n.T("[]'s skin suddenly starts shifting and shimmering!", cling)),
-            span_notice(I18n.T("We shift our skin to adapt to the darkness.")));
+            span_warning(I18n.T(Tx.s_skin_suddenly_starts_shifting_and_shim, cling)),
+            span_notice(I18n.T(Tx.we_shift_our_skin_to_adapt_to)));
         datum_antagonist_changeling changeling_data = cling.mind?.has_antag_datum(typeof(datum_antagonist_changeling)) as datum_antagonist_changeling;
         changeling_data?.chem_recharge_slowdown -= recharge_slowdown; //Slows down chem regeneration
     }
@@ -61,8 +62,8 @@ public partial class datum_action_changeling_darkness_adaptation : datum_action_
             return;
 
         cling.visible_message(
-            span_warning(I18n.T("[]'s skin goes from shimmering to normal.", cling)),
-            span_notice(I18n.T("We stop adapting our skin to the darkness.")));
+            span_warning(I18n.T(Tx.s_skin_goes_from_shimmering_to_normal, cling)),
+            span_notice(I18n.T(Tx.we_stop_adapting_our_skin_to_the)));
         datum_antagonist_changeling changeling_data = cling.mind?.has_antag_datum(typeof(datum_antagonist_changeling)) as datum_antagonist_changeling;
         changeling_data?.chem_recharge_slowdown += recharge_slowdown;
     }
@@ -104,7 +105,7 @@ public partial class datum_status_effect_darkness_adapted : datum_status_effect
     public virtual void examine_mob(datum source = null, mob user = null, DmList examine_list = null)
     {
         if (last_alpha > dark_color_threshold)
-            Dm.append(ref examine_list, span_warning(I18n.T("[] skin is shimmering unnaturally in the light.", owner.p_Their())));
+            Dm.append(ref examine_list, span_warning(I18n.T(Tx.skin_is_shimmering_unnaturally_in_the_li, owner.p_Their())));
     }
 
     // tg: code/modules/antagonists/changeling/powers/darkness_adaptation.dm:93

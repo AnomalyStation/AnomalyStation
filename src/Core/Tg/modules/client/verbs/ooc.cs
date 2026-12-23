@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_client_verbs_ooc;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class client : datum
         object msg = structured_args["msg"];
         if (Dm.truthy(GLOB.say_disabled)) //This is here to try to identify lag problems
         {
-            to_chat(usr, span_danger(I18n.T("Speech is currently admin-disabled.")));
+            to_chat(usr, span_danger(I18n.T(Tx.speech_is_currently_admin_disabled)));
             return;
         }
 
@@ -58,7 +59,7 @@ public partial class client : datum
             if (!Dm.truthy(client_initalized))
                 unvalidated_client_error(this); // we only want to throw this warning message when it's directly related to client failure.
 
-            to_chat(usr, span_warning(I18n.T("Failed to send your OOC message. You attempted to send the following message:\n[]", span_big(Dm.str(msg)))));
+            to_chat(usr, span_warning(I18n.T(Tx.failed_to_send_your_ooc_message_you, span_big(Dm.str(msg)))));
             return;
         }
 
@@ -66,24 +67,24 @@ public partial class client : datum
         {
             if (!Dm.truthy(GLOB.ooc_allowed))
             {
-                to_chat(this, span_danger(I18n.T("OOC is globally muted.")));
+                to_chat(this, span_danger(I18n.T(Tx.ooc_is_globally_muted)));
                 return;
             }
             if (!Dm.truthy(GLOB.dooc_allowed) && Dm.eq(mob.stat, DEAD))
             {
-                to_chat(usr, span_danger(I18n.T("OOC for dead mobs has been turned off.")));
+                to_chat(usr, span_danger(I18n.T(Tx.ooc_for_dead_mobs_has_been_turned)));
                 return;
             }
             // tg: :26
             if (Dm.truthy(Dm.bitand(prefs.muted, MUTE_OOC)))
             {
-                to_chat(this, span_danger(I18n.T("You cannot use OOC (muted).")));
+                to_chat(this, span_danger(I18n.T(Tx.you_cannot_use_ooc_muted)));
                 return;
             }
         }
         if (Dm.truthy(is_banned_from(ckey, "OOC")))
         {
-            to_chat(this, span_danger(I18n.T("You have been banned from OOC.")));
+            to_chat(this, span_danger(I18n.T(Tx.you_have_been_banned_from_ooc)));
             return;
         }
         if (QDELETED(this))
@@ -106,7 +107,7 @@ public partial class client : datum
 
         if (soft_filter_result != null)
         {
-            if (!Dm.eq(await tgui_alert(usr, I18n.T("Your message contains \"[]\". \"[]\", Are you sure you want to say it?", soft_filter_result[CHAT_FILTER_INDEX_WORD], soft_filter_result[CHAT_FILTER_INDEX_REASON]), I18n.T("Soft Blocked Word"), Dm.list("Yes", "No")), "Yes"))
+            if (!Dm.eq(await tgui_alert(usr, I18n.T(Tx.your_message_contains_are_you_sure_you, soft_filter_result[CHAT_FILTER_INDEX_WORD], soft_filter_result[CHAT_FILTER_INDEX_REASON]), I18n.T(Tx.soft_blocked_word), Dm.list("Yes", "No")), "Yes"))
                 return;
             message_admins(Dm.text("[] has passed the soft filter for \"[]\" they may be using a disallowed term. Message: \"[]\"", ADMIN_LOOKUPFLW(usr), soft_filter_result[CHAT_FILTER_INDEX_WORD], html_encode(msg)));
             log_admin_private(Dm.text("[] has passed the soft filter for \"[]\" they may be using a disallowed term. Message: \"[]\"", key_name(usr), soft_filter_result[CHAT_FILTER_INDEX_WORD], msg));
@@ -120,7 +121,7 @@ public partial class client : datum
 
         if (Dm.truthy(SSticker.HasRoundStarted()) && (Dm.@in(Dm.textchar(msg, 1), Dm.list(".", ";", ":", "#")) || Dm.truthy(findtext_char(msg, "say", 1, 5))))
         {
-            if (!Dm.eq(await tgui_alert(usr, I18n.T("Your message \"[]\" looks like it was meant for in game communication, say it in OOC?", raw_msg), I18n.T("Meant for OOC?"), Dm.list(I18n.T("Yes"), I18n.T("No"))), I18n.T("Yes")))
+            if (!Dm.eq(await tgui_alert(usr, I18n.T(Tx.your_message_looks_like_it_was_meant, raw_msg), I18n.T(Tx.meant_for_ooc), Dm.list(I18n.T(Tx.yes), I18n.T(Tx.no))), I18n.T(Tx.yes)))
                 return;
         }
 
@@ -130,7 +131,7 @@ public partial class client : datum
                 return;
             if (Dm.truthy(findtext(msg, "byond://")))
             {
-                to_chat(this, span_boldannounce(I18n.T("Advertising other servers is not allowed.")));
+                to_chat(this, span_boldannounce(I18n.T(Tx.advertising_other_servers_is_not_allowed)));
                 log_admin(Dm.text("[] has attempted to advertise in OOC: []", key_name(this), msg));
                 message_admins(Dm.text("[] has attempted to advertise in OOC: []", key_name_admin(this), msg));
                 return;
@@ -139,7 +140,7 @@ public partial class client : datum
 
         if (!Dm.truthy(Dm.bitand(get_chat_toggles(this), CHAT_OOC)))
         {
-            to_chat(this, span_danger(I18n.T("You have OOC muted.")));
+            to_chat(this, span_danger(I18n.T(Tx.you_have_ooc_muted)));
             return;
         }
 
@@ -172,27 +173,27 @@ public partial class client : datum
                     if (Dm.truthy(check_rights_for(this, R_ADMIN)))
                     {
                         object ooc_color = Dm.truthy(ooc_colour) ? ooc_colour : prefs.read_preference(typeof(datum_preference_color_ooc_color));
-                        to_chat(receiver, span_adminooc(Dm.text("[][] <EM>[][]:</EM> <span class='message linkify'>[]</span>", Dm.truthy(config.Get(typeof(datum_config_entry_flag_allow_admin_ooccolor))) && Dm.truthy(ooc_color) ? Dm.text("<font color=[]>", ooc_color) : "", span_prefix(I18n.T("OOC:")), keyname, Dm.truthy(holder.fakekey) ? Dm.text("/([])", holder.fakekey) : "", msg)), avoid_highlighting: avoid_highlight);
+                        to_chat(receiver, span_adminooc(Dm.text("[][] <EM>[][]:</EM> <span class='message linkify'>[]</span>", Dm.truthy(config.Get(typeof(datum_config_entry_flag_allow_admin_ooccolor))) && Dm.truthy(ooc_color) ? Dm.text("<font color=[]>", ooc_color) : "", span_prefix(I18n.T(Tx.ooc)), keyname, Dm.truthy(holder.fakekey) ? Dm.text("/([])", holder.fakekey) : "", msg)), avoid_highlighting: avoid_highlight);
                     }
                     else
-                        to_chat(receiver, span_adminobserverooc(span_prefix(I18n.T("OOC:</span> <EM>[][]:</EM> <span class='message linkify'>[]", keyname, Dm.truthy(holder.fakekey) ? Dm.text("/([])", holder.fakekey) : "", msg))), avoid_highlighting: avoid_highlight);
+                        to_chat(receiver, span_adminobserverooc(span_prefix(I18n.T(Tx.ooc_2, keyname, Dm.truthy(holder.fakekey) ? Dm.text("/([])", holder.fakekey) : "", msg))), avoid_highlighting: avoid_highlight);
                 }
                 else
                 {
                     if (Dm.truthy(GLOB.OOC_COLOR))
-                        to_chat(receiver, Dm.text("<span class='oocplain'><font color='[]'><b>[] <EM>[]:</EM> <span class='message linkify'>[]</span></b></font></span>", GLOB.OOC_COLOR, span_prefix(I18n.T("OOC:")), Dm.truthy(holder.fakekey) ? holder.fakekey : key, msg), avoid_highlighting: avoid_highlight);
+                        to_chat(receiver, Dm.text("<span class='oocplain'><font color='[]'><b>[] <EM>[]:</EM> <span class='message linkify'>[]</span></b></font></span>", GLOB.OOC_COLOR, span_prefix(I18n.T(Tx.ooc)), Dm.truthy(holder.fakekey) ? holder.fakekey : key, msg), avoid_highlighting: avoid_highlight);
                     else
-                        to_chat(receiver, span_ooc(span_prefix(I18n.T("OOC:</span> <EM>[]:</EM> <span class='message linkify'>[]", Dm.truthy(holder.fakekey) ? holder.fakekey : key, msg))), avoid_highlighting: avoid_highlight);
+                        to_chat(receiver, span_ooc(span_prefix(I18n.T(Tx.ooc_3, Dm.truthy(holder.fakekey) ? holder.fakekey : key, msg))), avoid_highlighting: avoid_highlight);
                 }
             }
             else if (!Dm.@in(key, receiver.prefs.ignoring))
             {
                 if (Dm.truthy(ooc_colour))
-                    to_chat(receiver, Dm.text("<span class='oocplain'><font color='[]'><b>[] <EM>[]:</EM> <span class='message linkify'>[]</span></b></font></span>", ooc_colour, span_prefix(I18n.T("OOC:")), keyname, msg), avoid_highlighting: avoid_highlight);
+                    to_chat(receiver, Dm.text("<span class='oocplain'><font color='[]'><b>[] <EM>[]:</EM> <span class='message linkify'>[]</span></b></font></span>", ooc_colour, span_prefix(I18n.T(Tx.ooc)), keyname, msg), avoid_highlighting: avoid_highlight);
                 else if (Dm.truthy(GLOB.OOC_COLOR))
-                    to_chat(receiver, Dm.text("<span class='oocplain'><font color='[]'><b>[] <EM>[]:</EM> <span class='message linkify'>[]</span></b></font></span>", GLOB.OOC_COLOR, span_prefix(I18n.T("OOC:")), keyname, msg), avoid_highlighting: avoid_highlight);
+                    to_chat(receiver, Dm.text("<span class='oocplain'><font color='[]'><b>[] <EM>[]:</EM> <span class='message linkify'>[]</span></b></font></span>", GLOB.OOC_COLOR, span_prefix(I18n.T(Tx.ooc)), keyname, msg), avoid_highlighting: avoid_highlight);
                 else
-                    to_chat(receiver, span_ooc(span_prefix(I18n.T("OOC:</span> <EM>[]:</EM> <span class='message linkify'>[]", keyname, msg))), avoid_highlighting: avoid_highlight);
+                    to_chat(receiver, span_ooc(span_prefix(I18n.T(Tx.ooc_3, keyname, msg))), avoid_highlighting: avoid_highlight);
             }
         }
     }
@@ -211,7 +212,7 @@ public partial class client : datum
         if (Dm.truthy(motd))
             to_chat(this, Dm.text("<span class='infoplain'><div class=\"motd\">[]</div></span>", motd), handle_whitespace: FALSE);
         else
-            to_chat(this, span_notice(I18n.T("The Message of the Day has not been set.")));
+            to_chat(this, span_notice(I18n.T(Tx.the_message_of_the_day_has_not)));
         await DmTask.CompletedTask;
     }
 
@@ -264,7 +265,7 @@ public partial class client : datum
         if (Dm.length(players) == 0)
         {
             // Express that there are no players we can ignore in chat
-            to_chat(this, span_infoplain(I18n.T("There are no other players you can ignore!")));
+            to_chat(this, span_infoplain(I18n.T(Tx.there_are_no_other_players_you_can)));
             return;
         }
 
@@ -284,7 +285,7 @@ public partial class client : datum
         // Check if the selected player is on our ignore list
         if (Dm.@in(selection, prefs.ignoring))
         {
-            to_chat(this, span_infoplain(I18n.T("You are already ignoring []!", selection)));
+            to_chat(this, span_infoplain(I18n.T(Tx.you_are_already_ignoring, selection)));
             return;
         }
 
@@ -294,7 +295,7 @@ public partial class client : datum
         // Save our preferences
         prefs.save_preferences();
 
-        to_chat(this, span_infoplain(I18n.T("You are now ignoring [] on the OOC channel.", selection)));
+        to_chat(this, span_infoplain(I18n.T(Tx.you_are_now_ignoring_on_the_ooc, selection)));
     }
 
     // tg: code/modules/client/verbs/ooc.dm:197  the verb proc
@@ -309,7 +310,7 @@ public partial class client : datum
         // Check if we've ignored any players
         if (Dm.length(prefs.ignoring) == 0)
         {
-            to_chat(this, span_infoplain(I18n.T("You haven't ignored any players!")));
+            to_chat(this, span_infoplain(I18n.T(Tx.you_havent_ignored_any_players)));
             return;
         }
 
@@ -323,7 +324,7 @@ public partial class client : datum
         // Check if the selected player is not on our ignore list
         if (!Dm.@in(selection, prefs.ignoring))
         {
-            to_chat(this, span_infoplain(I18n.T("You are not ignoring []!", selection)));
+            to_chat(this, span_infoplain(I18n.T(Tx.you_are_not_ignoring, selection)));
             return;
         }
 
@@ -333,7 +334,7 @@ public partial class client : datum
         // Save our preferences
         prefs.save_preferences();
 
-        to_chat(this, span_infoplain(I18n.T("You are no longer ignoring [] on the OOC channel.", selection)));
+        to_chat(this, span_infoplain(I18n.T(Tx.you_are_no_longer_ignoring_on_the, selection)));
     }
 
     // tg: code/modules/client/verbs/ooc.dm:262  the verb proc
@@ -514,8 +515,8 @@ public partial class client
     public virtual void admin_notice()
     {
         if (Dm.truthy(GLOB.admin_notice))
-            to_chat(this, I18n.T("[]\n \t []", span_boldnotice("Admin Notice:"), GLOB.admin_notice));
+            to_chat(this, I18n.T(Tx.text, span_boldnotice("Admin Notice:"), GLOB.admin_notice));
         else
-            to_chat(this, span_notice(I18n.T("There are no admin notices at the moment.")));
+            to_chat(this, span_notice(I18n.T(Tx.there_are_no_admin_notices_at_the)));
     }
 }

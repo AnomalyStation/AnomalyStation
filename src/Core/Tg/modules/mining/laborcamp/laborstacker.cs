@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_laborcamp_laborstacker;
 
 namespace Anomaly.Core.Tg;
 
@@ -264,7 +265,7 @@ public partial class obj_machinery_mineral_labor_claim_console : obj_machinery_m
 
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         balloon_alert(user, "id authenticator short-circuited");
-        visible_message(span_warning(I18n.T("[] lets out a few sparks!", this)));
+        visible_message(span_warning(I18n.T(Tx.lets_out_a_few_sparks, this)));
         do_sparks(2, TRUE, this);
         await DmTask.CompletedTask;
         return TRUE;

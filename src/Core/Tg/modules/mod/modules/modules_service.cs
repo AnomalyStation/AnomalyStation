@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mod_modules_modules_service;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,7 +41,7 @@ public partial class obj_item_mod_module_microwave_beam : obj_item_mod_module
             return dot;
         if (!isturf(target.loc))
         {
-            balloon_alert(mod.wearer, I18n.T("not in storage!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.not_in_storage));
             return dot;
         }
         obj_item microwave_target = target as obj_item;
@@ -49,7 +50,7 @@ public partial class obj_item_mod_module_microwave_beam : obj_item_mod_module
         if (Dm.truthy(Dm.bitand(microwave_target.microwave_act(microwaver: mod.wearer), COMPONENT_MICROWAVE_SUCCESS)))
             playsound(this, Dm.resource("sound/machines/microwave/microwave-end.ogg"), 50, FALSE);
         else
-            balloon_alert(mod.wearer, I18n.T("can't be microwaved!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.cant_be_microwaved));
         do_sparks(2, TRUE, microwave_target);
         await drain_power(use_energy_cost);
         return dot;

@@ -1,0 +1,9 @@
+you-feel-your-genes-resisting-something = You feel your genes resisting something.
+you-shiver = You shiver.
+you-feel-cold = You feel cold.
+you-feel-sick = You feel sick.
+it-feels-like-your-skin-is-moving = It feels like your skin is moving.
+you-can-feel-your-cells-burning = You can feel your cells burning.
+you-can-feel-your-dna-exploding-we = You can feel your DNA exploding, we need to do something fast!
+looks-up-and-their-eyes-melt-away = { $a1 } looks up and their eyes melt away!
+i-understand-now = I understand now.

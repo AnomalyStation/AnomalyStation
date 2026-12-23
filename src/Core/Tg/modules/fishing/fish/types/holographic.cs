@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_fishing_fish_types_holographic;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,7 +54,7 @@ public partial class obj_item_fish_holo : obj_item_fish
     // tg: code/modules/fishing/fish/types/holographic.dm:39
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        visible_message(span_suicide(I18n.T("[] swallows [] whole! It looks like [] trying to derez []!", user, this, user.p_theyre(), user.p_themselves())));
+        visible_message(span_suicide(I18n.T(Tx.swallows_whole_it_looks_like_trying_to, user, this, user.p_theyre(), user.p_themselves())));
         area_station_holodeck holo_area = get_area(this) as area_station_holodeck;
         if (holo_area == null)
         {
@@ -74,7 +75,7 @@ public partial class obj_item_fish_holo_checkered : obj_item_fish_holo
         if (!iscarbon(user))
             return await base.suicide_act(user);
 
-        visible_message(span_suicide(I18n.T("[] slaps the [] to their skin, causing it to slide under and meld in! It looks like [] trying to 0xF800F8 0x000000 []!", user, name, user.p_theyre(), user.p_themselves())));
+        visible_message(span_suicide(I18n.T(Tx.slaps_the_to_their_skin_causing_it, user, name, user.p_theyre(), user.p_themselves())));
         foreach (obj_item_bodypart limb in Dm.each<obj_item_bodypart>(user.get_bodyparts()))
             await limb.add_bodypart_texture(typeof(datum_bodypart_texture_checkered), update: FALSE);
 

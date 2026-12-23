@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_library_skill_learning_generic_skillchips_misc;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class obj_item_skillchip_brainwashing : obj_item_skillchip
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_warning(I18n.T("It seems to have been corroded over time, putting this in your head may not be the best idea...")));
+        Dm.append(ref dot, span_warning(I18n.T(Tx.it_seems_to_have_been_corroded_over)));
         return dot;
     }
 
@@ -27,7 +28,7 @@ public partial class obj_item_skillchip_brainwashing : obj_item_skillchip
     public override async DmTask on_activate(mob_living_carbon user = null, float? silent = null)
     {
         silent ??= FALSE;
-        to_chat(user, span_danger(I18n.T("You get a pounding headache as the chip sends corrupt memories into your head!")));
+        to_chat(user, span_danger(I18n.T(Tx.you_get_a_pounding_headache_as_the)));
         await user.adjust_organ_loss(ORGAN_SLOT_BRAIN, 20);
         await base.on_activate(user, silent);
     }
@@ -40,7 +41,7 @@ public partial class datum_action_cooldown_fishing_tip : datum_action_cooldown
     public override async DmTask<object> Activate(atom target = null)
     {
         object dot = await base.Activate(target);
-        send_tip_of_the_round(owner, pick(GLOB.fishing_tips), source: I18n.T("Ancient fishing wisdom"));
+        send_tip_of_the_round(owner, pick(GLOB.fishing_tips), source: I18n.T(Tx.ancient_fishing_wisdom));
         return dot;
     }
 }

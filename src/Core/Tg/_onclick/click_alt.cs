@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts._onclick_click_alt;
 
 namespace Anomaly.Core.Tg;
 
@@ -196,7 +197,7 @@ public partial class mob_living : mob
         /// No loot panel if it's on our person
         if (isobj(target) && Dm.@in(target, get_all_gear(Dm.bitor(Dm.bitor(INCLUDE_PROSTHETICS, INCLUDE_ABSTRACT), INCLUDE_ACCESSORIES))))
         {
-            to_chat(this, span_warning(I18n.T("You can't search for this item, it's already in your inventory![]", !Dm.truthy(HAS_TRAIT(target, TRAIT_NODROP)) ? I18n.T(" Take it off first.") : null)));
+            to_chat(this, span_warning(I18n.T(Tx.you_cant_search_for_this_item_its, !Dm.truthy(HAS_TRAIT(target, TRAIT_NODROP)) ? I18n.T(Tx.take_it_off_first) : null)));
             return FALSE;
         }
 

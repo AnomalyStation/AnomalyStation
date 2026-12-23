@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_storage_dufflebags;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class obj_item_storage_backpack_duffelbag : obj_item_storage_back
     {
         object dot = null;
         dot = await base.examine(user, __extra);
-        Dm.append(ref dot, Dm.text("[]", Dm.truthy(zipped_up) ? I18n.T("It's zipped up, preventing you from accessing its contents.") : I18n.T("It's unzipped, and harder to move in.")));
+        Dm.append(ref dot, Dm.text("[]", Dm.truthy(zipped_up) ? I18n.T(Tx.its_zipped_up_preventing_you_from_access) : I18n.T(Tx.its_unzipped_and_harder_to_move_in)));
         return dot;
     }
 
@@ -72,15 +73,15 @@ public partial class obj_item_storage_backpack_duffelbag : obj_item_storage_back
         if (!Dm.truthy(zipped_up))
             return await base.attack_hand(user, modifiers, __extra);
 
-        balloon_alert(user, I18n.T("unzipping..."));
+        balloon_alert(user, I18n.T(Tx.unzipping));
         playsound(this, unzip_sfx, 100, FALSE);
         datum_callback can_unzip = Dm.@new<datum_callback>(this, nameof(zipper_matches), TRUE);
         if (!Dm.truthy(await do_after(user, unzip_duration, this, extra_checks: can_unzip)))
         {
-            user.balloon_alert(user, I18n.T("unzip failed!"));
+            user.balloon_alert(user, I18n.T(Tx.unzip_failed));
             return null;
         }
-        balloon_alert(user, I18n.T("unzipped"));
+        balloon_alert(user, I18n.T(Tx.unzipped));
         await set_zipper(FALSE);
         return TRUE;
     }
@@ -94,15 +95,15 @@ public partial class obj_item_storage_backpack_duffelbag : obj_item_storage_back
         if (Dm.truthy(zipped_up))
             return SECONDARY_ATTACK_CALL_NORMAL;
 
-        balloon_alert(user, I18n.T("zipping..."));
+        balloon_alert(user, I18n.T(Tx.zipping));
         playsound(this, zip_up_sfx, 100, FALSE);
         datum_callback can_zip = Dm.@new<datum_callback>(this, nameof(zipper_matches), FALSE);
         if (!Dm.truthy(await do_after(user, zip_up_duration, this, extra_checks: can_zip)))
         {
-            user.balloon_alert(user, I18n.T("zip failed!"));
+            user.balloon_alert(user, I18n.T(Tx.zip_failed));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
-        balloon_alert(user, I18n.T("zipped"));
+        balloon_alert(user, I18n.T(Tx.zipped));
         await set_zipper(TRUE);
         return SECONDARY_ATTACK_CONTINUE_CHAIN;
     }

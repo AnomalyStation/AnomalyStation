@@ -5,6 +5,7 @@ using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
+using Tx = Anomaly.Core.Tg.Texts.modules_shuttle_mobile_port_variants_battlecruiser_starfury;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public static partial class GlobalProcs
     // tg: code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:136
     public static async DmTask summon_battlecruiser(datum_team_battlecruiser team = null)
     {
-        DmList candidates = await SSpolling.poll_ghost_candidates(I18n.T("Do you wish to be considered for []?", span_notice(I18n.T("battlecruiser crew"))), check_jobban: ROLE_TRAITOR, alert_pic: typeof(obj_machinery_sleeper_syndie), role_name_text: I18n.T("battlecruiser crew")) as DmList ?? Dm.list();
+        DmList candidates = await SSpolling.poll_ghost_candidates(I18n.T(Tx.do_you_wish_to_be_considered_for, span_notice(I18n.T(Tx.battlecruiser_crew))), check_jobban: ROLE_TRAITOR, alert_pic: typeof(obj_machinery_sleeper_syndie), role_name_text: I18n.T(Tx.battlecruiser_crew)) as DmList ?? Dm.list();
         shuffle_inplace(candidates);
 
         var ship = SSmapping.map_templates["battlecruiser_starfury.dmm"] as datum_map_template;
@@ -59,18 +60,18 @@ public static partial class GlobalProcs
                     Dm.append(ref spawner.antag_team.players_spawned, our_candidate.ckey);
                     candidates.Remove(our_candidate);
                     notify_ghosts(
-                        I18n.T("The battlecruiser has an object of interest: []!", our_candidate),
+                        I18n.T(Tx.the_battlecruiser_has_an_object_of_inter, our_candidate),
                         source: our_candidate);
                 }
                 else
                 {
                     notify_ghosts(
-                        I18n.T("The battlecruiser has an object of interest: []!", spawner),
+                        I18n.T(Tx.the_battlecruiser_has_an_object_of_inter, spawner),
                         source: spawner);
                 }
             }
         }
 
-        priority_announce(I18n.T("Unidentified armed ship detected near the station."));
+        priority_announce(I18n.T(Tx.unidentified_armed_ship_detected_near_th));
     }
 }

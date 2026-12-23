@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_lavaland_mining_loot_megafauna_colossus;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public partial class obj_item_organ_vocal_cords_colossus : obj_item_organ_vocal_
 
         if (world.time < next_command)
         {
-            to_chat(owner, span_notice(I18n.T("You must wait [] before Speaking again.", DisplayTimeText(next_command - world.time))));
+            to_chat(owner, span_notice(I18n.T(Tx.you_must_wait_before_speaking_again, DisplayTimeText(next_command - world.time))));
             return FALSE;
         }
 
@@ -140,7 +141,7 @@ public partial class obj_machinery_anomalous_crystal : obj_machinery
         if (isobserver(user))
         {
             Dm.append(ref dot, observer_desc);
-            Dm.append(ref dot, I18n.T("It is activated by [].", activation_method));
+            Dm.append(ref dot, I18n.T(Tx.it_is_activated_by, activation_method));
         }
         return dot;
     }
@@ -293,7 +294,7 @@ public partial class obj_machinery_anomalous_crystal_theme_warp : obj_machinery_
     {
         object dot = base.Initialize(mapload, __extra);
         terrain_theme = SSmaterials.dimensional_themes[pick(subtypesof(typeof(datum_dimension_theme)))] as datum_dimension_theme;
-        observer_desc = I18n.T("This crystal changes the area around it to match the theme of \"[]\".", terrain_theme.name);
+        observer_desc = I18n.T(Tx.this_crystal_changes_the_area_around_it, terrain_theme.name);
         return dot;
     }
 
@@ -327,7 +328,7 @@ public partial class obj_machinery_anomalous_crystal_emitter : obj_machinery_ano
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        observer_desc = I18n.T("This crystal generates a [] when activated.", Dm.initial(generated_projectile, (atom p) => p.name));
+        observer_desc = I18n.T(Tx.this_crystal_generates_a_when_activated, Dm.initial(generated_projectile, (atom p) => p.name));
         return dot;
     }
 
@@ -393,7 +394,7 @@ public partial class obj_machinery_anomalous_crystal_helpers : obj_machinery_ano
             Waiting.NoSleep(SSpoints_of_interest.make_point_of_interest(this));
             ready_to_deploy = TRUE;
             notify_ghosts(
-                I18n.T("An anomalous crystal has been activated in []! This crystal can always be used by ghosts hereafter.", get_area(this)),
+                I18n.T(Tx.an_anomalous_crystal_has_been_activated, get_area(this)),
                 source: this,
                 header: "Anomalous crystal activated",
                 click_interact: TRUE,
@@ -411,7 +412,7 @@ public partial class obj_machinery_anomalous_crystal_helpers : obj_machinery_ano
             return dot;
         if (Dm.truthy(ready_to_deploy))
         {
-            object be_helper = await tgui_alert(usr, I18n.T("Become a Lightgeist? (Warning, You can no longer be revived!)"), I18n.T("Lightgeist Deployment"), Dm.list("Yes", "No"));
+            object be_helper = await tgui_alert(usr, I18n.T(Tx.become_a_lightgeist_warning_you_can_no), I18n.T(Tx.lightgeist_deployment), Dm.list("Yes", "No"));
             if (Dm.eq(be_helper, "Yes") && !QDELETED(this) && isobserver(user))
             {
                 mob_living_basic_lightgeist deployable = Dm.@new<mob_living_basic_lightgeist>(get_turf(loc));

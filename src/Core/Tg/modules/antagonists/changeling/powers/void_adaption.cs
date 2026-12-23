@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_powers_void_adaption;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class datum_action_changeling_void_adaption : datum_action_change
         remove_from.remove_traits(gain_traits, REF(this));
         UnregisterSignal(remove_from, COMSIG_LIVING_LIFE);
         if (Dm.truthy(currently_active))
-            on_removed_adaption(remove_from as mob_living, I18n.T("Our cells relax, despite the danger!"));
+            on_removed_adaption(remove_from as mob_living, I18n.T(Tx.our_cells_relax_despite_the_danger));
         await base.Remove(remove_from);
     }
 
@@ -70,11 +71,11 @@ public partial class datum_action_changeling_void_adaption : datum_action_change
 
         if (!Dm.truthy(should_be_active))
         {
-            on_removed_adaption(void_adapted, I18n.T("Our cells relax in safer air."));
+            on_removed_adaption(void_adapted, I18n.T(Tx.our_cells_relax_in_safer_air));
             return;
         }
         datum_antagonist_changeling changeling_data = IS_CHANGELING(void_adapted) as datum_antagonist_changeling;
-        to_chat(void_adapted, span_changeling(I18n.T("Our cells harden themselves against the [].", pick(active_reasons))));
+        to_chat(void_adapted, span_changeling(I18n.T(Tx.our_cells_harden_themselves_against_the, pick(active_reasons))));
         changeling_data?.chem_recharge_slowdown -= recharge_slowdown;
         currently_active = TRUE;
     }

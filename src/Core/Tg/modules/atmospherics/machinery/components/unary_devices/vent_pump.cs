@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_components_unary_devices_vent_pump;
 
 namespace Anomaly.Core.Tg;
 
@@ -340,17 +341,17 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump : obj
         await base.welder_act(user, tool);
         if (!Dm.truthy(welder.tool_start_check(user, amount: 1)))
             return TRUE;
-        to_chat(user, span_notice(I18n.T("You begin welding the vent...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_welding_the_vent)));
         if (Dm.truthy(await welder.use_tool(this, user, 20, volume: 50)))
         {
             if (!Dm.truthy(welded))
             {
-                user.visible_message(span_notice(I18n.T("[] welds the vent shut.", user)), span_notice(I18n.T("You weld the vent shut.")), span_hear(I18n.T("You hear welding.")));
+                user.visible_message(span_notice(I18n.T(Tx.welds_the_vent_shut, user)), span_notice(I18n.T(Tx.you_weld_the_vent_shut)), span_hear(I18n.T(Tx.you_hear_welding)));
                 welded = TRUE;
             }
             else
             {
-                user.visible_message(span_notice(I18n.T("[] unwelded the vent.", user)), span_notice(I18n.T("You unweld the vent.")), span_hear(I18n.T("You hear welding.")));
+                user.visible_message(span_notice(I18n.T(Tx.unwelded_the_vent, user)), span_notice(I18n.T(Tx.you_unweld_the_vent)), span_hear(I18n.T(Tx.you_hear_welding)));
                 welded = FALSE;
             }
             update_appearance(UPDATE_ICON);
@@ -367,15 +368,15 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump : obj
     public async DmTask<object> examine__d0(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("You can link it with an air sensor using a multitool.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_link_it_with_an_air)));
 
         if (Dm.truthy(fan_overclocked))
-            Dm.append(ref dot, span_warning(I18n.T("It is currently overclocked causing it to take damage over time.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.it_is_currently_overclocked_causing_it_t)));
 
         if (Dm.num(get_integrity()) > 0)
             Dm.append(ref dot, span_notice(Dm.str(examine_condition)));
         else
-            Dm.append(ref dot, span_warning(I18n.T("The fan is broken.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.the_fan_is_broken)));
         return dot;
     }
 
@@ -384,7 +385,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump : obj
     {
         object dot = await examine__d0(user, __extra);
         if (Dm.truthy(welded))
-            Dm.append(ref dot, I18n.T("It seems welded shut."));
+            Dm.append(ref dot, I18n.T(Tx.it_seems_welded_shut));
         return dot;
     }
 
@@ -399,7 +400,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump : obj
             return ITEM_INTERACT_SUCCESS;
         }
 
-        balloon_alert(user, I18n.T("vent saved in buffer"));
+        balloon_alert(user, I18n.T(Tx.vent_saved_in_buffer));
         multi_tool.set_buffer(this);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -411,14 +412,14 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump : obj
         if (time_to_repair == 0)
             return FALSE;
 
-        balloon_alert(user, I18n.T("repairing vent..."));
+        balloon_alert(user, I18n.T(Tx.repairing_vent));
         if (Dm.truthy(await do_after(user, time_to_repair, this)))
         {
-            balloon_alert(user, I18n.T("vent repaired"));
+            balloon_alert(user, I18n.T(Tx.vent_repaired));
             await repair_damage(max_integrity);
         }
         else
-            balloon_alert(user, I18n.T("interrupted!"));
+            balloon_alert(user, I18n.T(Tx.interrupted));
         return ITEM_INTERACT_SUCCESS;
     }
 }
@@ -448,16 +449,16 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump : obj
         string condition_string;
         float sw__1 = Dm.num(get_integrity_percentage());
         if (sw__1 == 1)
-            condition_string = I18n.T("perfect");
+            condition_string = I18n.T(Tx.perfect);
         else if (sw__1 >= 0.75f && sw__1 <= 0.99f)
-            condition_string = I18n.T("good");
+            condition_string = I18n.T(Tx.good);
         else if (sw__1 >= 0.50f && sw__1 <= 0.74f)
-            condition_string = I18n.T("okay");
+            condition_string = I18n.T(Tx.okay);
         else if (sw__1 >= 0.25f && sw__1 <= 0.49f)
-            condition_string = I18n.T("bad");
+            condition_string = I18n.T(Tx.bad);
         else
-            condition_string = I18n.T("terrible");
-        examine_condition = I18n.T("The fan is in [] condition.", condition_string);
+            condition_string = I18n.T(Tx.terrible);
+        examine_condition = I18n.T(Tx.the_fan_is_in_condition, condition_string);
     }
 
     // tg: code/modules/atmospherics/machinery/components/unary_devices/vent_pump.dm:121
@@ -485,7 +486,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump : obj
     {
         if (!Dm.truthy(welded) || !Dm.truthy(await do_after(user, 2 * SECONDS, target: this)))
             return null;
-        user.visible_message(span_warning(I18n.T("[] furiously claws at []!", user, this)), span_notice(I18n.T("You manage to clear away the stuff blocking the vent.")), span_hear(I18n.T("You hear loud scraping noises.")));
+        user.visible_message(span_warning(I18n.T(Tx.furiously_claws_at, user, this)), span_notice(I18n.T(Tx.you_manage_to_clear_away_the_stuff)), span_hear(I18n.T(Tx.you_hear_loud_scraping_noises)));
         welded = FALSE;
         update_appearance(UPDATE_ICON);
         pipe_vision_img = Dm.image(this, loc, dir: dir);

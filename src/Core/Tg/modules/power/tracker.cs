@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_tracker;
 
 namespace Anomaly.Core.Tg;
 
@@ -160,7 +161,7 @@ public partial class obj_machinery_power_tracker : obj_machinery_power
         if (Dm.truthy(await tool.use_tool(this, user, 0)))
         {
             playsound(this.loc, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
-            user.visible_message(span_notice(I18n.T("[] takes the glass off [].", user, this)), span_notice(I18n.T("You take the glass off [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.takes_the_glass_off, user, this)), span_notice(I18n.T(Tx.you_take_the_glass_off, this)));
             await deconstruct(TRUE);
         }
         return TRUE;

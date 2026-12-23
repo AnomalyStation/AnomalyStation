@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_tools_engineering_crowbar;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class obj_item_crowbar : obj_item
     // tg: code/game/objects/items/tools/engineering/crowbar.dm:37
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is beating []self to death with []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_beating_self_to_death_with_it, user, user.p_them(), this, user.p_theyre())));
         playsound(loc, Dm.resource("sound/items/weapons/genhit.ogg"), 50, TRUE, -1);
         return BRUTELOSS;
     }
@@ -85,7 +86,7 @@ public partial class obj_item_crowbar_power : obj_item_crowbar
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        dot.Add(I18n.T("It's fitted with a [] head.", Dm.eq(tool_behaviour, first_tool_behavior) ? inactive_text : active_text));
+        dot.Add(I18n.T(Tx.its_fitted_with_a_head, Dm.eq(tool_behaviour, first_tool_behavior) ? inactive_text : active_text));
         return dot;
     }
 
@@ -100,7 +101,7 @@ public partial class obj_item_crowbar_power : obj_item_crowbar
     {
         tool_behaviour = Dm.truthy(active) ? second_tool_behavior : first_tool_behavior;
         if (user != null)
-            balloon_alert(user, I18n.T("attached []", Dm.eq(tool_behaviour, first_tool_behavior) ? inactive_text : active_text));
+            balloon_alert(user, I18n.T(Tx.attached, Dm.eq(tool_behaviour, first_tool_behavior) ? inactive_text : active_text));
         playsound(this, Dm.resource("sound/items/tools/change_jaws.ogg"), 50, TRUE);
         if (!Dm.eq(tool_behaviour, TOOL_WIRECUTTER))
             RemoveElement(typeof(datum_element_cuffsnapping), snap_time_weak_handcuffs, snap_time_strong_handcuffs);
@@ -130,7 +131,7 @@ public partial class obj_item_crowbar_power : obj_item_crowbar
                 if (Dm.@in(possible_blacklisted_access, blacklisted_access))
                 {
                     playsound(loc, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, FALSE);
-                    user.balloon_alert(user, I18n.T("cannot pry open!"));
+                    user.balloon_alert(user, I18n.T(Tx.cannot_pry_open));
                     return COMPONENT_TOOL_DO_NOT_ALLOW_FORCE_OPEN;
                 }
             }
@@ -166,12 +167,12 @@ public partial class obj_item_crowbar_power : obj_item_crowbar
     {
         if (Dm.eq(tool_behaviour, TOOL_CROWBAR))
         {
-            user.visible_message(span_suicide(I18n.T("[] is putting [] head in [], it looks like [] trying to commit suicide!", user, user.p_their(), this, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_putting_head_in_it_looks_like, user, user.p_their(), this, user.p_theyre())));
             playsound(loc, Dm.resource("sound/items/tools/jaws_pry.ogg"), 50, TRUE, -1);
         }
         else
         {
-            user.visible_message(span_suicide(I18n.T("[] is wrapping \\the [] around [] neck. It looks like [] trying to rip [] head off!", user, this, user.p_their(), user.p_theyre(), user.p_their())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_wrapping_around_neck_it_looks_like, user, this, user.p_their(), user.p_theyre(), user.p_their())));
             playsound(loc, Dm.resource("sound/items/tools/jaws_cut.ogg"), 50, TRUE, -1);
             if (iscarbon(user))
             {
@@ -237,13 +238,13 @@ public partial class obj_item_crowbar_mechremoval : obj_item_crowbar
     {
         if (!HAS_TRAIT(this, TRAIT_WIELDED))
         {
-            mech.balloon_alert(user, I18n.T("not wielded!"));
+            mech.balloon_alert(user, I18n.T(Tx.not_wielded));
             return;
         }
         obj_item_mecha_parts_mecha_equipment_sleeper mech_sleeper = Dm.locate<obj_item_mecha_parts_mecha_equipment_sleeper>(mech);
         if ((!Dm.truthy(LAZYLEN(mech.occupants)) || (Dm.num(LAZYLEN(mech.occupants)) == 1 && Dm.truthy(Dm.bitand(mech.mecha_flags, SILICON_PILOT)))) && (mech_sleeper == null || mech_sleeper.patient == null)) //if no occupants, or only an ai
         {
-            mech.balloon_alert(user, I18n.T("it's empty!"));
+            mech.balloon_alert(user, I18n.T(Tx.its_empty));
             return;
         }
         DmList log_list_before = LAZYCOPY(mech.occupants);
@@ -251,11 +252,11 @@ public partial class obj_item_crowbar_mechremoval : obj_item_crowbar
             Dm.append(ref log_list_before, mech_sleeper.patient);
         user.log_message(Dm.text("tried to pry open [], located at [], which is occupied by [].", mech, loc_name(mech), log_list_before.Join(", ")), LOG_ATTACK);
         object mech_dir = mech.dir;
-        mech.balloon_alert(user, I18n.T("prying open..."));
+        mech.balloon_alert(user, I18n.T(Tx.prying_open));
         playsound(mech, Dm.resource("sound/machines/airlock/airlock_alien_prying.ogg"), 100, TRUE);
         if (!Dm.truthy(await use_tool(mech, user as mob_living, Dm.truthy(Dm.bitand(mech.mecha_flags, IS_ENCLOSED)) ? 5 * SECONDS : 3 * SECONDS, volume: 0, extra_checks: Dm.@new<datum_callback>(this, nameof(extra_checks), mech, mech_dir, mech_sleeper))))
         {
-            mech.balloon_alert(user, I18n.T("interrupted!"));
+            mech.balloon_alert(user, I18n.T(Tx.interrupted));
             return;
         }
         DmList log_list_after = LAZYCOPY(mech.occupants);

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_tgui_input_text;
 
 namespace Anomaly.Core.Tg;
 
@@ -192,7 +193,7 @@ public partial class datum_tgui_input_text : datum
                     if (length_char(@params["entry"]) > Dm.num(max_length))
                         throw Dm.CRASH(Dm.text("[] typed a text string longer than the max length", World.Current.usr), "code/modules/tgui_input/text.dm", 146);
                     if (Dm.truthy(encode) && length_char(html_encode(@params["entry"])) > Dm.num(max_length))
-                        to_chat(World.Current.usr, span_notice(I18n.T("Your message was clipped due to special character usage.")));
+                        to_chat(World.Current.usr, span_notice(I18n.T(Tx.your_message_was_clipped_due_to_special)));
                 }
                 set_entry(@params["entry"]);
                 closed = TRUE;

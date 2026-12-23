@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_shuttle_construction_lattice;
 
 namespace Anomaly.Core.Tg;
 
@@ -54,7 +55,7 @@ public partial class datum_element_shuttle_construction_lattice : datum_element
     [SignalHandler]
     public virtual void on_examined(obj source = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(ref examine_list, span_notice(I18n.T("Cutting this [] will <i>ruin the treatment that makes it suitable for shuttle construction</i>.", source.name)));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.cutting_this_will_ruin_the_treatment_tha, source.name)));
     }
 
     // tg: code/datums/elements/shuttle_construction_lattice.dm:33

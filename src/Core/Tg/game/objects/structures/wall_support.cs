@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_wall_support;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,9 +38,9 @@ public partial class obj_structure_wall_support : obj_structure
         if (Dm.truthy(Dm.bitand(resistance_flags, INDESTRUCTIBLE)))
             return dot;
         if (Dm.truthy(anchored))
-            Dm.append(ref dot, span_notice(I18n.T("It's secured in place with []. The rods look like they could be [] through.", EXAMINE_HINT(I18n.T("screws")), EXAMINE_HINT(I18n.T("cut")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_secured_in_place_with_the_rods, EXAMINE_HINT(I18n.T(Tx.screws)), EXAMINE_HINT(I18n.T(Tx.cut)))));
         else
-            Dm.append(ref dot, span_notice(I18n.T("The anchoring screws are []. The rods look like they could be [] through.", EXAMINE_HINT(I18n.T("unscrewed")), EXAMINE_HINT(I18n.T("cut")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_anchoring_screws_are_the_rods_look, EXAMINE_HINT(I18n.T(Tx.unscrewed)), EXAMINE_HINT(I18n.T(Tx.cut)))));
         return dot;
     }
 
@@ -80,8 +81,8 @@ public partial class obj_structure_wall_support : obj_structure
         if (!Dm.truthy(await tool.use_tool(this, user, 0, volume: 100)))
             return FALSE;
         await set_anchored(Dm.not(anchored));
-        user.visible_message(span_notice(I18n.T("[] [] [].", user, Dm.truthy(anchored) ? "fastens" : "unfastens", this)),
-            span_notice(Dm.truthy(anchored) ? I18n.T("You fasten [] to the floor.", this) : I18n.T("You unfasten [] from the floor.", this)));
+        user.visible_message(span_notice(I18n.T(Tx.text, user, Dm.truthy(anchored) ? "fastens" : "unfastens", this)),
+            span_notice(Dm.truthy(anchored) ? I18n.T(Tx.you_fasten_to_the_floor, this) : I18n.T(Tx.you_unfasten_from_the_floor, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 

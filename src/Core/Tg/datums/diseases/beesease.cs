@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_beesease;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,15 +27,15 @@ public partial class datum_disease_beesease : datum_disease
         if (stage == 2) //also changes say, see say.dm
         {
             if (SPT_PROB(1, seconds_per_tick))
-                to_chat(affected_mob, span_notice(I18n.T("You taste honey in your mouth.")));
+                to_chat(affected_mob, span_notice(I18n.T(Tx.you_taste_honey_in_your_mouth)));
         }
         else if (stage == 3)
         {
             if (SPT_PROB(5, seconds_per_tick))
-                to_chat(affected_mob, span_notice(I18n.T("Your stomach rumbles.")));
+                to_chat(affected_mob, span_notice(I18n.T(Tx.your_stomach_rumbles)));
             if (SPT_PROB(1, seconds_per_tick))
             {
-                to_chat(affected_mob, span_danger(I18n.T("Your stomach stings painfully.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_stomach_stings_painfully)));
                 if (prob(20))
                     await affected_mob.adjust_tox_loss(2);
             }
@@ -42,14 +43,14 @@ public partial class datum_disease_beesease : datum_disease
         else if (stage == 4)
         {
             if (SPT_PROB(5, seconds_per_tick))
-                affected_mob.visible_message(span_danger(I18n.T("[] buzzes.", affected_mob)),
-                                                span_userdanger(I18n.T("Your stomach buzzes violently!")));
+                affected_mob.visible_message(span_danger(I18n.T(Tx.buzzes, affected_mob)),
+                                                span_userdanger(I18n.T(Tx.your_stomach_buzzes_violently)));
             if (SPT_PROB(2.5f, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("You feel something moving in your throat.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_feel_something_moving_in_your_throat)));
             if (SPT_PROB(0.5f, seconds_per_tick))
             {
-                affected_mob.visible_message(span_danger(I18n.T("[] coughs up a swarm of bees!", affected_mob)),
-                                                    span_userdanger(I18n.T("You cough up a swarm of bees!")));
+                affected_mob.visible_message(span_danger(I18n.T(Tx.coughs_up_a_swarm_of_bees, affected_mob)),
+                                                    span_userdanger(I18n.T(Tx.you_cough_up_a_swarm_of_bees)));
                 Dm.@new<mob_living_basic_bee>(affected_mob.loc);
             }
         }

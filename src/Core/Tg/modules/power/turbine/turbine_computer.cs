@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_turbine_turbine_computer;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,17 +40,17 @@ public partial class obj_machinery_computer_turbine_computer : obj_machinery_com
         object dot = ITEM_INTERACT_FAILURE;
         if (!(multitool.buffer is obj_machinery_power_turbine_core_rotor))
         {
-            to_chat(user, span_notice(I18n.T("Wrong machine type in [] buffer...", multitool)));
+            to_chat(user, span_notice(I18n.T(Tx.wrong_machine_type_in_buffer, multitool)));
             return dot;
         }
         if (Dm.truthy(turbine_core))
-            to_chat(user, span_notice(I18n.T("Changing [] bluespace network...", this)));
+            to_chat(user, span_notice(I18n.T(Tx.changing_bluespace_network, this)));
         if (!Dm.truthy(await do_after(user, 0.2f * SECONDS, this)))
             return dot;
 
         playsound(get_turf(user), Dm.resource("sound/machines/click.ogg"), 10, TRUE);
         register_machine(multitool.buffer as obj_machinery_power_turbine_core_rotor);
-        to_chat(user, span_notice(I18n.T("You link [] to the console in []'s buffer.", this, multitool)));
+        to_chat(user, span_notice(I18n.T(Tx.you_link_to_the_console_in_s, this, multitool)));
         return ITEM_INTERACT_SUCCESS;
     }
 

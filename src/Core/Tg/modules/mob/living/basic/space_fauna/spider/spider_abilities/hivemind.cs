@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_spider_spider_abilities_hivemind;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class datum_action_cooldown_mob_cooldown_set_spider_directive : d
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:20
     public override async DmTask<object> Activate(atom target = null)
     {
-        object new_directive = await tgui_input_text(owner, I18n.T("Enter the new directive"), I18n.T("Create directive"), Dm.text("[]", current_directive), max_length: MAX_MESSAGE_LEN);
+        object new_directive = await tgui_input_text(owner, I18n.T(Tx.enter_the_new_directive), I18n.T(Tx.create_directive), Dm.text("[]", current_directive), max_length: MAX_MESSAGE_LEN);
         if (new_directive == null || QDELETED(this) || QDELETED(owner) || !Dm.truthy(await IsAvailable(feedback: TRUE)))
             return null;
 
@@ -40,7 +41,7 @@ public partial class datum_action_cooldown_mob_cooldown_command_spiders : datum_
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:46
     public override async DmTask<object> Activate(atom trigger_flags = null)
     {
-        object input = await tgui_input_text(owner, I18n.T("Input a command for your legions to follow."), I18n.T("Command"), max_length: MAX_MESSAGE_LEN);
+        object input = await tgui_input_text(owner, I18n.T(Tx.input_a_command_for_your_legions_to), I18n.T(Tx.command), max_length: MAX_MESSAGE_LEN);
         if (!Dm.truthy(input) || QDELETED(this) || QDELETED(owner) || !Dm.truthy(await IsAvailable(feedback: TRUE)))
             return null;
         spider_command(owner as mob_living, input);
@@ -76,7 +77,7 @@ public partial class datum_action_cooldown_mob_cooldown_command_spiders : datum_
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:73
     public virtual string format_message(mob_living user = null, object message = null)
     {
-        return span_spiderbroodmother(I18n.T("<b>Command from []:</b> []", user, message));
+        return span_spiderbroodmother(I18n.T(Tx.command_from, user, message));
     }
 }
 
@@ -89,7 +90,7 @@ public partial class datum_action_cooldown_mob_cooldown_command_spiders_communic
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:85
     public override string format_message(mob_living user = null, object message = null)
     {
-        return span_spiderscout(I18n.T("<b>Report from []:</b> []", user, message));
+        return span_spiderscout(I18n.T(Tx.report_from, user, message));
     }
 }
 
@@ -102,6 +103,6 @@ public partial class datum_action_cooldown_mob_cooldown_command_spiders_warning_
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:97
     public override string format_message(mob_living user = null, object message = null)
     {
-        return span_spiderbreacher(I18n.T("<b>Warning from []:</b> []", user, message));
+        return span_spiderbreacher(I18n.T(Tx.warning_from, user, message));
     }
 }

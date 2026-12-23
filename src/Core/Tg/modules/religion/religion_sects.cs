@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_religion_religion_sects;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,8 +50,8 @@ public partial class datum_religion_sect : datum
     [ShouldCallParent]
     public virtual async DmTask<object> on_conversion(mob_living chap = null)
     {
-        to_chat(chap, span_boldnotice(I18n.T("\"[]\"", quote)));
-        to_chat(chap, span_notice(I18n.T("[]", desc)));
+        to_chat(chap, span_boldnotice(I18n.T(Tx.text, quote)));
+        to_chat(chap, span_notice(I18n.T(Tx.text_2, desc)));
         chap.add_faction(FACTION_HOLY);
         await DmTask.CompletedTask;
         return null;
@@ -61,9 +62,9 @@ public partial class datum_religion_sect : datum
     [ShouldCallParent]
     public virtual void on_deconversion(mob_living chap = null)
     {
-        to_chat(chap, span_boldnotice(I18n.T("You have lost the approval of \\the [].", name)));
+        to_chat(chap, span_boldnotice(I18n.T(Tx.you_have_lost_the_approval_of, name)));
         if (Dm.eq(chap.mind.holy_role, HOLY_ROLE_HIGHPRIEST))
-            to_chat(chap, span_notice(I18n.T("Return to an altar to reform your sect.")));
+            to_chat(chap, span_notice(I18n.T(Tx.return_to_an_altar_to_reform_your)));
         chap.remove_faction(FACTION_HOLY);
     }
 
@@ -75,7 +76,7 @@ public partial class datum_religion_sect : datum
         dot = TRUE;
         if (Dm.eq(chap.mind.holy_role, HOLY_ROLE_DEACON))
         {
-            to_chat(chap, span_warning(I18n.T("You are merely a deacon of [], and therefore cannot perform rites.", GLOB.deity)));
+            to_chat(chap, span_warning(I18n.T(Tx.you_are_merely_a_deacon_of_and, GLOB.deity)));
             return dot;
         }
         if (!Dm.truthy(is_type_in_typecache(sacrifice, desired_items_typecache)))
@@ -95,7 +96,7 @@ public partial class datum_religion_sect : datum
     // tg: code/modules/religion/religion_sects.dm:90
     public virtual object tool_examine(mob_living holy_creature = null)
     {
-        return I18n.T("You are currently at [] favor with [].", round(favor), GLOB.deity);
+        return I18n.T(Tx.you_are_currently_at_favor_with, round(favor), GLOB.deity);
     }
 
     /// Adjust Favor by a certain amount. Can provide optional features based on a user. Returns actual amount added/removed
@@ -140,7 +141,7 @@ public partial class datum_religion_sect : datum
         {
             if (Dm.truthy(IS_ROBOTIC_LIMB(bodypart)))
             {
-                to_chat(chap, span_warning(I18n.T("[] refuses to heal this metallic taint!", GLOB.deity)));
+                to_chat(chap, span_warning(I18n.T(Tx.refuses_to_heal_this_metallic_taint, GLOB.deity)));
                 return BLESSING_IGNORED;
             }
         }
@@ -171,8 +172,8 @@ public partial class datum_religion_sect : datum
                 await blessed_human.update_damage_overlays();
         }
 
-        blessed_human.visible_message(span_notice(I18n.T("[] heals [] with the power of []!", chap, blessed_human, GLOB.deity)));
-        to_chat(blessed_human, span_boldnotice(I18n.T("May the power of [] compel you to be healed!", GLOB.deity)));
+        blessed_human.visible_message(span_notice(I18n.T(Tx.heals_with_the_power_of, chap, blessed_human, GLOB.deity)));
+        to_chat(blessed_human, span_boldnotice(I18n.T(Tx.may_the_power_of_compel_you_to, GLOB.deity)));
         playsound(chap, SFX_PUNCH, 25, TRUE, -1);
         await blessed_human.add_mood_event("blessing", typeof(datum_mood_event_blessing));
         return BLESSING_SUCCESS;
@@ -203,8 +204,8 @@ public partial class datum_religion_sect_mechanical : datum_religion_sect
                 charge_amount *= 2;
             if (R.cell != null)
                 ((obj_item_stock_parts_power_store)R.cell).charge += charge_amount;
-            R.visible_message(span_notice(I18n.T("[] charges [] with the power of []!", chap, R, GLOB.deity)));
-            to_chat(R, span_boldnotice(I18n.T("You are charged by the power of []!", GLOB.deity)));
+            R.visible_message(span_notice(I18n.T(Tx.charges_with_the_power_of, chap, R, GLOB.deity)));
+            to_chat(R, span_boldnotice(I18n.T(Tx.you_are_charged_by_the_power_of, GLOB.deity)));
             await R.add_mood_event("blessing", typeof(datum_mood_event_blessing));
             playsound(chap, Dm.resource("sound/effects/bang.ogg"), 25, TRUE, -1);
             return BLESSING_SUCCESS;
@@ -230,12 +231,12 @@ public partial class datum_religion_sect_mechanical : datum_religion_sect
         {
             if (!Dm.truthy(did_we_charge))
             {
-                to_chat(chap, span_warning(I18n.T("[] scoffs at the idea of healing such fleshy matter!", GLOB.deity)));
+                to_chat(chap, span_warning(I18n.T(Tx.scoffs_at_the_idea_of_healing_such, GLOB.deity)));
                 return BLESSING_IGNORED;
             }
 
-            blessed.visible_message(span_notice(I18n.T("[] charges [] with the power of []!", chap, blessed, GLOB.deity)));
-            to_chat(blessed, span_boldnotice(I18n.T("You feel charged by the power of []!", GLOB.deity)));
+            blessed.visible_message(span_notice(I18n.T(Tx.charges_with_the_power_of, chap, blessed, GLOB.deity)));
+            to_chat(blessed, span_boldnotice(I18n.T(Tx.you_feel_charged_by_the_power_of, GLOB.deity)));
             await blessed.add_mood_event("blessing", typeof(datum_mood_event_blessing));
             playsound(chap, Dm.resource("sound/machines/synth/synth_yes.ogg"), 25, TRUE, -1);
             return BLESSING_SUCCESS;
@@ -245,8 +246,8 @@ public partial class datum_religion_sect_mechanical : datum_religion_sect
         if (Dm.truthy(await bodypart.heal_damage(5, 5, BODYTYPE_ROBOTIC)))
             await blessed.update_damage_overlays();
 
-        blessed.visible_message(span_notice(I18n.T("[] [] [] with the power of []!", chap, Dm.truthy(did_we_charge) ? I18n.T("repairs and charges") : I18n.T("repairs"), blessed, GLOB.deity)));
-        to_chat(blessed, span_boldnotice(I18n.T("The inner machinations of [] [] you!", GLOB.deity, Dm.truthy(did_we_charge) ? I18n.T("repairs and charges") : I18n.T("repairs"))));
+        blessed.visible_message(span_notice(I18n.T(Tx.with_the_power_of, chap, Dm.truthy(did_we_charge) ? I18n.T(Tx.repairs_and_charges) : I18n.T(Tx.repairs), blessed, GLOB.deity)));
+        to_chat(blessed, span_boldnotice(I18n.T(Tx.the_inner_machinations_of_you, GLOB.deity, Dm.truthy(did_we_charge) ? I18n.T(Tx.repairs_and_charges) : I18n.T(Tx.repairs))));
         playsound(chap, Dm.resource("sound/effects/bang.ogg"), 25, TRUE, -1);
         await blessed.add_mood_event("blessing", typeof(datum_mood_event_blessing));
         return BLESSING_SUCCESS;
@@ -261,12 +262,12 @@ public partial class datum_religion_sect_mechanical : datum_religion_sect
 
         if (Dm.num(power_cell.charge__proc()) < 0.3f * STANDARD_CELL_CHARGE)
         {
-            to_chat(chap, span_notice(I18n.T("[] does not accept pity amounts of power.", GLOB.deity)));
+            to_chat(chap, span_notice(I18n.T(Tx.does_not_accept_pity_amounts_of_power, GLOB.deity)));
             return null;
         }
 
         adjust_favor(round(Dm.num(power_cell.charge__proc()) / (0.3f * STANDARD_CELL_CHARGE)), chap);
-        to_chat(chap, span_notice(I18n.T("You offer []'s power to [], pleasing them.", power_cell, GLOB.deity)));
+        to_chat(chap, span_notice(I18n.T(Tx.you_offer_s_power_to_pleasing_them, power_cell, GLOB.deity)));
         qdel(power_cell);
         await DmTask.CompletedTask;
         return TRUE;
@@ -295,10 +296,10 @@ public partial class datum_religion_sect_pyre : datum_religion_sect
             return null;
         if (!Dm.truthy(offering.light_on))
         {
-            to_chat(chap, span_notice(I18n.T("The candle needs to be lit to be offered!")));
+            to_chat(chap, span_notice(I18n.T(Tx.the_candle_needs_to_be_lit_to)));
             return null;
         }
-        to_chat(chap, span_notice(I18n.T("[] is pleased with your sacrifice.", GLOB.deity)));
+        to_chat(chap, span_notice(I18n.T(Tx.is_pleased_with_your_sacrifice, GLOB.deity)));
         adjust_favor(40, chap); //it's not a lot but hey there's a pacifist favor option at least
         qdel(offering);
         await DmTask.CompletedTask;
@@ -315,7 +316,7 @@ public partial class datum_religion_sect_greed : datum_religion_sect
     // tg: code/modules/religion/religion_sects.dm:275
     public override object tool_examine(mob_living holy_creature = null) //display money policy
     {
-        return I18n.T("In the eyes of [], your wealth is your favor.", GLOB.deity);
+        return I18n.T(Tx.in_the_eyes_of_your_wealth_is, GLOB.deity);
     }
 
     // tg: code/modules/religion/religion_sects.dm:278
@@ -328,13 +329,13 @@ public partial class datum_religion_sect_greed : datum_religion_sect
         datum_bank_account account = chap.get_bank_account() as datum_bank_account;
         if (account == null)
         {
-            to_chat(chap, span_warning(I18n.T("You need a way to pay for the heal!")));
+            to_chat(chap, span_warning(I18n.T(Tx.you_need_a_way_to_pay_for)));
             return BLESSING_IGNORED;
         }
 
         if (Dm.num(account.account_balance) < GREEDY_HEAL_COST)
         {
-            to_chat(chap, span_warning(I18n.T("Healing from [] costs [] [] for 30 health!", GLOB.deity, GREEDY_HEAL_COST, MONEY_NAME)));
+            to_chat(chap, span_warning(I18n.T(Tx.healing_from_costs_for_30_health, GLOB.deity, GREEDY_HEAL_COST, MONEY_NAME)));
             return BLESSING_IGNORED;
         }
 
@@ -343,7 +344,7 @@ public partial class datum_religion_sect_greed : datum_religion_sect
         {
             if (Dm.truthy(IS_ROBOTIC_LIMB(robolimb)))
             {
-                to_chat(chap, span_warning(I18n.T("[] refuses to heal this metallic taint!", GLOB.deity)));
+                to_chat(chap, span_warning(I18n.T(Tx.refuses_to_heal_this_metallic_taint, GLOB.deity)));
                 return BLESSING_IGNORED;
             }
         }
@@ -360,8 +361,8 @@ public partial class datum_religion_sect_greed : datum_religion_sect
                 await blessed.update_damage_overlays();
         }
 
-        blessed.visible_message(span_notice(I18n.T("[] barters a heal for [] from []!", chap, blessed, GLOB.deity)));
-        to_chat(blessed, span_boldnotice(I18n.T("May the power of [] compel you to be healed! Thank you for choosing []!", GLOB.deity, GLOB.deity)));
+        blessed.visible_message(span_notice(I18n.T(Tx.barters_a_heal_for_from, chap, blessed, GLOB.deity)));
+        to_chat(blessed, span_boldnotice(I18n.T(Tx.may_the_power_of_compel_you_to_2, GLOB.deity, GLOB.deity)));
         playsound(chap, Dm.resource("sound/effects/cashregister.ogg"), 60, TRUE);
         await blessed.add_mood_event("blessing", typeof(datum_mood_event_blessing));
         return BLESSING_SUCCESS;
@@ -378,7 +379,7 @@ public partial class datum_religion_sect_burden : datum_religion_sect
         await base.on_conversion(chap);
         if (!ishuman(new_convert))
         {
-            to_chat(new_convert, span_warning(I18n.T("[] needs higher level creatures to fully comprehend the suffering. You are not burdened.", GLOB.deity)));
+            to_chat(new_convert, span_warning(I18n.T(Tx.needs_higher_level_creatures_to_fully_co, GLOB.deity)));
             return null;
         }
         await ((mob_living_carbon_human)new_convert).gain_trauma(typeof(datum_brain_trauma_special_burdened), TRAUMA_RESILIENCE_ABSOLUTE);
@@ -402,9 +403,9 @@ public partial class datum_religion_sect_burden : datum_religion_sect
         {
             datum_brain_trauma_special_burdened burden = ((mob_living_carbon_human)burdened).has_trauma_type(typeof(datum_brain_trauma_special_burdened)) as datum_brain_trauma_special_burdened;
             if (burden != null)
-                return I18n.T("You are at burden level []/9.", burden.burden_level);
+                return I18n.T(Tx.you_are_at_burden_level_9, burden.burden_level);
         }
-        return I18n.T("You are not burdened.");
+        return I18n.T(Tx.you_are_not_burdened);
     }
 
     // tg: code/modules/religion/religion_sects.dm:346
@@ -492,12 +493,12 @@ public partial class datum_religion_sect_burden : datum_religion_sect
         await chaplain.update_damage_overlays();
         if (!Dm.truthy(transferred))
         {
-            to_chat(chaplain, span_warning(I18n.T("They hold no burden!")));
+            to_chat(chaplain, span_warning(I18n.T(Tx.they_hold_no_burden)));
             return BLESSING_IGNORED;
         }
 
-        target_carbon.visible_message(span_notice(I18n.T("[] takes on []'s burden!", chaplain, target_carbon)));
-        to_chat(target_carbon, span_boldnotice(I18n.T("May the power of [] compel you to be healed!", GLOB.deity)));
+        target_carbon.visible_message(span_notice(I18n.T(Tx.takes_on_s_burden, chaplain, target_carbon)));
+        to_chat(target_carbon, span_boldnotice(I18n.T(Tx.may_the_power_of_compel_you_to, GLOB.deity)));
         playsound(chaplain, SFX_PUNCH, 25, vary: TRUE, extrarange: -1);
         await target_carbon.add_mood_event("blessing", typeof(datum_mood_event_blessing));
         return BLESSING_SUCCESS;
@@ -520,7 +521,7 @@ public partial class datum_religion_sect_honorbound : datum_religion_sect
         await base.on_conversion(chap);
         if (!ishuman(new_convert))
         {
-            to_chat(new_convert, span_warning(I18n.T("[] has no respect for lower creatures, and refuses to make you honorbound.", GLOB.deity)));
+            to_chat(new_convert, span_warning(I18n.T(Tx.has_no_respect_for_lower_creatures_and, GLOB.deity)));
             return FALSE;
         }
         await ((mob_living_carbon)new_convert).gain_trauma(typeof(datum_brain_trauma_special_honorbound), TRAUMA_RESILIENCE_MAGIC);
@@ -553,13 +554,13 @@ public partial class datum_religion_sect_maintenance : datum_religion_sect
         mob_living_carbon_human blessed = blessed_living as mob_living_carbon_human;
         if (Dm.truthy(((datum_reagents)blessed.reagents).has_reagent(typeof(datum_reagent_drug_maint_sludge))))
         {
-            to_chat(blessed, span_warning(I18n.T("[] has already empowered them.", GLOB.deity)));
+            to_chat(blessed, span_warning(I18n.T(Tx.has_already_empowered_them, GLOB.deity)));
             return BLESSING_IGNORED;
         }
 
         await ((datum_reagents)blessed.reagents).add_reagent(typeof(datum_reagent_drug_maint_sludge), 5);
-        blessed.visible_message(span_notice(I18n.T("[] empowers [] with the power of []!", chap, blessed, GLOB.deity)));
-        to_chat(blessed, span_boldnotice(I18n.T("The power of [] has made you harder to wound for a while!", GLOB.deity)));
+        blessed.visible_message(span_notice(I18n.T(Tx.empowers_with_the_power_of, chap, blessed, GLOB.deity)));
+        to_chat(blessed, span_boldnotice(I18n.T(Tx.the_power_of_has_made_you_harder, GLOB.deity)));
         playsound(chap, SFX_PUNCH, 25, TRUE, -1);
         await blessed.add_mood_event("blessing", typeof(datum_mood_event_blessing));
         return BLESSING_SUCCESS; //trust me, you'll be feeling the pain from the maint drugs all well enough
@@ -576,10 +577,10 @@ public partial class datum_religion_sect_maintenance : datum_religion_sect
         object favor_earned = ((datum_reagents)offering.reagents).get_reagent_amount(typeof(datum_reagent_yuck));
         if (!Dm.truthy(wanted_yuck))
         {
-            to_chat(user, span_warning(I18n.T("[] does not have enough organic slurry for [] to enjoy.", offering, GLOB.deity)));
+            to_chat(user, span_warning(I18n.T(Tx.does_not_have_enough_organic_slurry_for, offering, GLOB.deity)));
             return null;
         }
-        to_chat(user, span_notice(I18n.T("[] loves organic slurry.", GLOB.deity)));
+        to_chat(user, span_notice(I18n.T(Tx.loves_organic_slurry, GLOB.deity)));
         adjust_favor(Dm.num(favor_earned), user);
         playsound(get_turf(offering), Dm.resource("sound/items/drink.ogg"), 50, TRUE);
         await ((datum_reagents)offering.reagents).clear_reagents();
@@ -593,7 +594,7 @@ public partial class datum_religion_sect_spar : datum_religion_sect
     // tg: code/modules/religion/religion_sects.dm:510
     public override object tool_examine(mob_living holy_creature = null)
     {
-        return I18n.T("You have [] sparring matches won in []'s name to redeem. You have lost [] holy matches. You will be excommunicated after losing three matches.", round(favor), GLOB.deity, matches_lost);
+        return I18n.T(Tx.you_have_sparring_matches_won_in_s, round(favor), GLOB.deity, matches_lost);
     }
 }
 
@@ -665,7 +666,7 @@ public partial class datum_religion_sect_dreams : datum_religion_sect
             dream_favor *= 1.5f;
         }
 
-        to_chat(chap, span_cyan(I18n.T("[] approves of your slumber.", GLOB.deity)));
+        to_chat(chap, span_cyan(I18n.T(Tx.approves_of_your_slumber, GLOB.deity)));
         adjust_favor(dream_favor, chap);
     }
 
@@ -688,7 +689,7 @@ public partial class datum_religion_sect_dreams : datum_religion_sect
             }
 
             if (Dm.eq(result, BLESSING_SUCCESS))
-                to_chat(chap, span_cyan(I18n.T("[] approves of []'s slumber.", GLOB.deity, target)));
+                to_chat(chap, span_cyan(I18n.T(Tx.approves_of_s_slumber, GLOB.deity, target)));
             return result;
         }
 
@@ -700,17 +701,17 @@ public partial class datum_religion_sect_dreams : datum_religion_sect
                 sleeper.dream();
             }
 
-            to_chat(chap, span_cyan(I18n.T("[] blesses []'s slumber.", GLOB.deity, target)));
+            to_chat(chap, span_cyan(I18n.T(Tx.blesses_s_slumber, GLOB.deity, target)));
             object result = await standard_bless_healing(target, chap);
             if (Dm.truthy(dream_protection) && target.mind != null && Dm.truthy(await target.apply_status_effect(typeof(datum_status_effect_dream_protection_temporary))))
                 result = BLESSING_SUCCESS;
 
             if (Dm.eq(result, BLESSING_SUCCESS))
-                to_chat(chap, span_cyan(I18n.T("[] blesses []'s slumber.", GLOB.deity, target)));
+                to_chat(chap, span_cyan(I18n.T(Tx.blesses_s_slumber, GLOB.deity, target)));
             return result;
         }
 
-        to_chat(chap, span_warning(I18n.T("[] has no interest in blessing the waking.", GLOB.deity)));
+        to_chat(chap, span_warning(I18n.T(Tx.has_no_interest_in_blessing_the_waking, GLOB.deity)));
         return BLESSING_IGNORED;
     }
 
@@ -721,7 +722,7 @@ public partial class datum_religion_sect_dreams : datum_religion_sect
         if (Dm.truthy(LAZYFIND(recent_bless_refs, tarref)))
             return BLESSING_IGNORED;
 
-        to_chat(chap, span_cyan(I18n.T("[] watches over []'s eternal rest.", GLOB.deity, target)));
+        to_chat(chap, span_cyan(I18n.T(Tx.watches_over_s_eternal_rest, GLOB.deity, target)));
         if (Dm.truthy(dream_protection) && target.mind != null)
             await target.apply_status_effect(typeof(datum_status_effect_dream_protection_deceased));
         adjust_favor(10 * (target.mind != null ? 1 : 0.5f), chap);

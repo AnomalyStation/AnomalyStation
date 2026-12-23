@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_weaponry_shields;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,11 +60,11 @@ public partial class obj_item_shield : obj_item
         DmList dot = await base.examine(user, __extra) as DmList;
         float healthpercent = round((Dm.num(atom_integrity) / Dm.num(max_integrity)) * 100, 1);
         if (healthpercent >= 50 && healthpercent <= 99)
-            dot.Add(span_info(I18n.T("It looks slightly damaged.")));
+            dot.Add(span_info(I18n.T(Tx.it_looks_slightly_damaged)));
         else if (healthpercent >= 25 && healthpercent <= 50)
-            dot.Add(span_info(I18n.T("It appears heavily damaged.")));
+            dot.Add(span_info(I18n.T(Tx.it_appears_heavily_damaged)));
         else if (healthpercent >= 0 && healthpercent <= 25)
-            dot.Add(span_warning(I18n.T("It's falling apart!")));
+            dot.Add(span_warning(I18n.T(Tx.its_falling_apart)));
         return dot;
     }
 
@@ -78,7 +79,7 @@ public partial class obj_item_shield : obj_item
         if (weapon_bash > Dm.num(world.time)) // COOLDOWN_FINISHED, inline
             return ITEM_INTERACT_BLOCKING;
         playsound(this, shield_bash_sound, 50, TRUE);
-        user.manual_emote(I18n.T("bashes [] with []!", this, tool));
+        user.manual_emote(I18n.T(Tx.bashes_with, this, tool));
         weapon_bash = Dm.num(world.time) + WEAPON_BASH_COOLDOWN; // COOLDOWN_START, inline
         user.Shake(3, 3, 0.5f * SECONDS);
         return ITEM_INTERACT_SUCCESS;
@@ -114,7 +115,7 @@ public partial class obj_item_shield : obj_item
         playsound(this, shield_break_sound, 50);
         Dm.@new((Type)shield_break_leftover, get_turf(this));
         if (isliving(loc))
-            loc.balloon_alert(loc as mob, I18n.T("shield broken!"));
+            loc.balloon_alert(loc as mob, I18n.T(Tx.shield_broken));
         await base.atom_destruction(damage_flag);
     }
 }
@@ -138,14 +139,14 @@ public partial class obj_item_shield_riot : obj_item_shield
 
         if (Dm.num(atom_integrity) >= Dm.num(max_integrity))
         {
-            to_chat(user, span_warning(I18n.T("[] is already in perfect condition.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_in_perfect_condition, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         obj_item_stack_sheet_mineral_titanium titanium_sheet = tool as obj_item_stack_sheet_mineral_titanium;
         await titanium_sheet.use(1);
         atom_integrity = max_integrity;
-        to_chat(user, span_notice(I18n.T("You repair [] with [].", this, titanium_sheet)));
+        to_chat(user, span_notice(I18n.T(Tx.you_repair_with, this, titanium_sheet)));
         return ITEM_INTERACT_SUCCESS;
     }
 }
@@ -190,7 +191,7 @@ public partial class obj_item_shield_riot_tele : obj_item_shield_riot
     {
         slot_flags = Dm.truthy(active) ? ITEM_SLOT_BACK : 0;
         if (user != null)
-            balloon_alert(user, Dm.truthy(active) ? I18n.T("extended") : I18n.T("collapsed"));
+            balloon_alert(user, Dm.truthy(active) ? I18n.T(Tx.extended) : I18n.T(Tx.collapsed));
         playsound(this, Dm.resource("sound/items/weapons/batonextend.ogg"), 50, TRUE);
         return COMPONENT_NO_DEFAULT_MESSAGE;
     }
@@ -203,7 +204,7 @@ public partial class obj_item_shield_riot_tele : obj_item_shield_riot
         if (!HAS_TRAIT(this, TRAIT_TRANSFORM_ACTIVE))
         {
             if (Dm.truthy(send_message))
-                balloon_alert(user, I18n.T("extend it first!"));
+                balloon_alert(user, I18n.T(Tx.extend_it_first));
             return COMPONENT_BLOCK_ITEM_DISARM_ATTACK;
         }
         return null;
@@ -339,11 +340,11 @@ public partial class obj_item_shield_riot_flash : obj_item_shield_riot
 
         if (Dm.truthy(flash.burnt_out))
         {
-            to_chat(user, span_warning(I18n.T("No sense replacing it with a broken bulb!")));
+            to_chat(user, span_warning(I18n.T(Tx.no_sense_replacing_it_with_a_broken)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        to_chat(user, span_notice(I18n.T("You begin to replace the bulb...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_to_replace_the_bulb)));
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: user)))
             return ITEM_INTERACT_BLOCKING;
 
@@ -389,7 +390,7 @@ public partial class obj_item_shield_riot_flash : obj_item_shield_riot
     {
         DmList dot = await base.examine(user, __extra) as DmList ?? Dm.list();
         if (Dm.truthy(flash_bulb?.burnt_out))
-            Dm.append(dot, span_info(I18n.T("The mounted bulb has burnt out. You can try replacing it with a new <b>flash</b>.")));
+            Dm.append(dot, span_info(I18n.T(Tx.the_mounted_bulb_has_burnt_out_you)));
         return dot;
     }
 }
@@ -452,7 +453,7 @@ public partial class obj_item_shield_energy : obj_item_shield
     public virtual object on_transform(obj_item source = null, mob user = null, object active = null)
     {
         if (user != null)
-            balloon_alert(user, Dm.truthy(active) ? I18n.T("activated") : I18n.T("deactivated"));
+            balloon_alert(user, Dm.truthy(active) ? I18n.T(Tx.activated) : I18n.T(Tx.deactivated));
         playsound(this, Dm.truthy(active) ? "sound/items/weapons/saberon.ogg" : "sound/items/weapons/saberoff.ogg", 35, TRUE);
         is_bashable = Dm.truthy(is_bashable) ? FALSE : TRUE;
         return COMPONENT_NO_DEFAULT_MESSAGE;
@@ -466,7 +467,7 @@ public partial class obj_item_shield_energy : obj_item_shield
         if (!HAS_TRAIT(this, TRAIT_TRANSFORM_ACTIVE))
         {
             if (Dm.truthy(send_message))
-                balloon_alert(user, I18n.T("activate it first!"));
+                balloon_alert(user, I18n.T(Tx.activate_it_first));
             return COMPONENT_BLOCK_ITEM_DISARM_ATTACK;
         }
         return null;
@@ -484,14 +485,14 @@ public partial class obj_item_shield_ballistic : obj_item_shield
 
         if (Dm.num(atom_integrity) >= Dm.num(max_integrity))
         {
-            to_chat(user, span_warning(I18n.T("[] is already in perfect condition.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_in_perfect_condition, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         obj_item_stack_sheet_mineral_titanium titanium_sheet = tool as obj_item_stack_sheet_mineral_titanium;
         await titanium_sheet.use(1);
         atom_integrity = max_integrity;
-        to_chat(user, span_notice(I18n.T("You repair [] with [].", this, titanium_sheet)));
+        to_chat(user, span_notice(I18n.T(Tx.you_repair_with, this, titanium_sheet)));
         return ITEM_INTERACT_SUCCESS;
     }
 }

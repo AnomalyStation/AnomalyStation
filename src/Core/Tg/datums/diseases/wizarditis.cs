@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_wizarditis;
 
 namespace Anomaly.Core.Tg;
 
@@ -64,7 +65,7 @@ public partial class datum_disease_wizarditis : datum_disease
             datum_action_cooldown_spell picked = (datum_action_cooldown_spell)pick(random_spells);
             if (!Dm.truthy(await picked.try_invoke(affected_mob, feedback: FALSE)))
             {
-                to_chat(affected_mob, span_danger(I18n.T("You feel something building up inside... but the feeling passes.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_feel_something_building_up_inside_bu)));
                 return dot;
             }
 
@@ -73,19 +74,19 @@ public partial class datum_disease_wizarditis : datum_disease
         }
 
         if (stage <= 3 && SPT_PROB(0.33f * stage, seconds_per_tick))
-            affected_mob.manual_emote(I18n.T("sniffles."));
+            affected_mob.manual_emote(I18n.T(Tx.sniffles));
 
         if (stage == 2)
         {
             if (SPT_PROB(1, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("You feel [].", I18n.T(Dm.str(pick(Dm.list("that you don't have enough mana", "that the winds of magic are gone", "an urge to summon familiar")))))));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_feel, Dm.str(pick(Dm.list(I18n.T(Tx.that_you_dont_have_enough_mana), I18n.T(Tx.that_the_winds_of_magic_are_gone), I18n.T(Tx.an_urge_to_summon_familiar)))))));
         }
 
         else if (stage == 3)
         {
             if (SPT_PROB(1, seconds_per_tick))
             {
-                to_chat(affected_mob, span_danger(I18n.T("You feel [].", I18n.T(Dm.str(pick(Dm.list("the magic bubbling in your veins", "that this location gives you a +1 to INT", "an urge to summon familiar")))))));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_feel, Dm.str(pick(Dm.list(I18n.T(Tx.the_magic_bubbling_in_your_veins), I18n.T(Tx.that_this_location_gives_you_a_1), I18n.T(Tx.an_urge_to_summon_familiar)))))));
                 await spawn_wizard_clothes(10);
             }
         }
@@ -94,7 +95,7 @@ public partial class datum_disease_wizarditis : datum_disease
         {
             if (SPT_PROB(1, seconds_per_tick))
             {
-                to_chat(affected_mob, span_danger(I18n.T("You feel [].", I18n.T(Dm.str(pick(Dm.list("the tidal wave of raw power building inside", "that this location gives you a +2 to INT and +1 to WIS", "an urge to teleport")))))));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_feel, Dm.str(pick(Dm.list(I18n.T(Tx.the_tidal_wave_of_raw_power_building), I18n.T(Tx.that_this_location_gives_you_a_2), I18n.T(Tx.an_urge_to_teleport)))))));
                 await spawn_wizard_clothes(50);
             }
 

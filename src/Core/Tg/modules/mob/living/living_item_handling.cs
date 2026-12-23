@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_living_item_handling;
 
 namespace Anomaly.Core.Tg;
 
@@ -119,7 +120,7 @@ public partial class mob_living : mob
                     await stop_pulling();
                     if (HAS_TRAIT(this, TRAIT_PACIFISM) || HAS_TRAIT(this, TRAIT_NO_THROWING))
                     {
-                        to_chat(this, span_notice(I18n.T("You gently let go of [].", throwable_mob)));
+                        to_chat(this, span_notice(I18n.T(Tx.you_gently_let_go_of, throwable_mob)));
                         return FALSE;
                     }
                 }
@@ -180,8 +181,8 @@ public partial class mob_living : mob
         frequency_number = frequency_number + (rand(-5, 5) / 100); //Adds a bit of randomness in the frequency to not sound exactly the same.
         //The volume of the sound takes the minimum between the distance thrown or the max range an item, but no more than 50. Short throws are quieter. A fast throwing speed also makes the noise sharper.
         playsound(this, throwsound, clamp(8 * min(get_dist(loc, target), thrown_thing.throw_range), 10, 50), vary: TRUE, extrarange: -1, frequency: frequency_number); // tg: code/modules/mob/living/living_item_handling.dm:109
-        visible_message(span_danger(I18n.T("[] [][] [][]", this, verb_text, plural_s__local(verb_text), thrown_thing, power_throw_text)),
-                        span_danger(I18n.T("You [] [][]", verb_text, thrown_thing, power_throw_text)));
+        visible_message(span_danger(I18n.T(Tx.text, this, verb_text, plural_s__local(verb_text), thrown_thing, power_throw_text)),
+                        span_danger(I18n.T(Tx.you, verb_text, thrown_thing, power_throw_text)));
         log_message(Dm.text("has thrown [] []", thrown_thing, power_throw_text), LOG_ATTACK);
 
         float drift_force = max(0.5f * NEWTONS, 1 * NEWTONS + power_throw);
@@ -228,13 +229,13 @@ public partial class mob_living : mob
     {
         if (Dm.truthy(has_status_effect(typeof(datum_status_effect_offering))))
         {
-            to_chat(this, span_warning(I18n.T("You're already offering something!")));
+            to_chat(this, span_warning(I18n.T(Tx.youre_already_offering_something)));
             return;
         }
 
         if (Dm.truthy(this.incapacitated))
         {
-            to_chat(this, span_warning(I18n.T("You're unable to offer anything in your current state!")));
+            to_chat(this, span_warning(I18n.T(Tx.youre_unable_to_offer_anything_in_your)));
             return;
         }
 
@@ -242,7 +243,7 @@ public partial class mob_living : mob
         // if it's an abstract item, should consider it to be non-existent (unless it's a HAND_ITEM, which means it's an obj/item that is just a representation of our hand)
         if (offered_item == null || ((Dm.truthy(Dm.bitand(offered_item.item_flags, ABSTRACT)) && !HAS_TRAIT(offered_item, TRAIT_BORG_GIVE)) && !HAS_TRAIT(offered_item, TRAIT_OFFERED_WHEN_PULLED) && !Dm.truthy(Dm.bitand(offered_item.item_flags, HAND_ITEM))))
         {
-            to_chat(this, span_warning(I18n.T("You're not holding anything to offer!")));
+            to_chat(this, span_warning(I18n.T(Tx.youre_not_holding_anything_to_offer)));
             return;
         }
 
@@ -252,51 +253,51 @@ public partial class mob_living : mob
             {
                 if (!Dm.truthy(swap_hand(get_inactive_hand_index()))) //have to swap hands first to take something
                 {
-                    to_chat(this, span_warning(I18n.T("You try to take [] from yourself, but fail.", offered_item)));
+                    to_chat(this, span_warning(I18n.T(Tx.you_try_to_take_from_yourself_but, offered_item)));
                     return;
                 }
                 if (!Dm.truthy(await put_in_active_hand(offered_item)))
                 {
-                    to_chat(this, span_warning(I18n.T("You try to take [] from yourself, but fail.", offered_item)));
+                    to_chat(this, span_warning(I18n.T(Tx.you_try_to_take_from_yourself_but, offered_item)));
                     return;
                 }
                 else
                 {
-                    to_chat(this, span_notice(I18n.T("You take [] from yourself.", offered_item)));
+                    to_chat(this, span_notice(I18n.T(Tx.you_take_from_yourself, offered_item)));
                     return;
                 }
             }
 
             if (Dm.truthy(offered.incapacitated))
             {
-                to_chat(this, span_warning(I18n.T("[] unable to take anything in [] current state!", offered.p_Theyre(), offered.p_their())));
+                to_chat(this, span_warning(I18n.T(Tx.unable_to_take_anything_in_current_state, offered.p_Theyre(), offered.p_their())));
                 return;
             }
 
             if (!Dm.truthy(await offered.IsReachableBy(this)))
             {
-                to_chat(this, span_warning(I18n.T("You have to be beside []!", offered.p_them())));
+                to_chat(this, span_warning(I18n.T(Tx.you_have_to_be_beside, offered.p_them())));
                 return;
             }
 
             if (!HAS_TRAIT(offered, TRAIT_CAN_HOLD_ITEMS))
             {
-                to_chat(this, span_warning(I18n.T("[] can't hold anything you offer!", offered.p_They())));
+                to_chat(this, span_warning(I18n.T(Tx.cant_hold_anything_you_offer, offered.p_They())));
                 return;
             }
         }
         else if (Dm.locate<mob_living>(orange(1, this)) == null)
         {
-            to_chat(this, span_warning(I18n.T("There's nobody beside you to take it!")));
+            to_chat(this, span_warning(I18n.T(Tx.theres_nobody_beside_you_to_take_it)));
             return;
         }
 
         if (Dm.truthy(await offered_item.on_offered(this, offered))) // see if the item interrupts with its own behavior
             return;
 
-        balloon_alert_to_viewers(I18n.T("offers something"));
-        visible_message(span_notice(I18n.T("[] is offering [][].", this, offered != null ? Dm.text("[] ", offered) : "", offered_item)),
-                        span_notice(I18n.T("You offer [][].", offered != null ? Dm.text("[] ", offered) : "", offered_item)), null, 2);
+        balloon_alert_to_viewers(I18n.T(Tx.offers_something));
+        visible_message(span_notice(I18n.T(Tx.is_offering, this, offered != null ? Dm.text("[] ", offered) : "", offered_item)),
+                        span_notice(I18n.T(Tx.you_offer, offered != null ? Dm.text("[] ", offered) : "", offered_item)), null, 2);
 
         await apply_status_effect(typeof(datum_status_effect_offering), offered_item, null, offered);
     }
@@ -316,22 +317,22 @@ public partial class mob_living : mob
         clear_alert(Dm.text("[]", offerer));
         if (Dm.truthy(this.incapacitated))
         {
-            to_chat(this, span_warning(I18n.T("You're unable to take anything in your current state!")));
+            to_chat(this, span_warning(I18n.T(Tx.youre_unable_to_take_anything_in_your)));
             return;
         }
         if (get_dist(this, offerer) > 1)
         {
-            to_chat(this, span_warning(I18n.T("[] is out of range!", offerer)));
+            to_chat(this, span_warning(I18n.T(Tx.is_out_of_range, offerer)));
             return;
         }
         if (offered_item == null || offerer.get_active_held_item() != offered_item && !Dm.truthy(bypass))
         {
-            to_chat(this, span_warning(I18n.T("[] is no longer holding the item they were offering!", offerer)));
+            to_chat(this, span_warning(I18n.T(Tx.is_no_longer_holding_the_item_they, offerer)));
             return;
         }
         if (!Dm.truthy(get_empty_held_indexes()))
         {
-            to_chat(this, span_warning(I18n.T("You have no empty hands!")));
+            to_chat(this, span_warning(I18n.T(Tx.you_have_no_empty_hands)));
             return;
         }
 
@@ -340,12 +341,12 @@ public partial class mob_living : mob
 
         if (!Dm.truthy(await offerer.temporarilyRemoveItemFromInventory(offered_item)))
         {
-            visible_message(span_notice(I18n.T("[] tries to hand over [] but it's stuck to them....", offerer, offered_item)));
+            visible_message(span_notice(I18n.T(Tx.tries_to_hand_over_but_its_stuck, offerer, offered_item)));
             return;
         }
 
-        visible_message(span_notice(I18n.T("[] takes [] from [].", this, offered_item, offerer)),
-                        span_notice(I18n.T("You take [] from [].", offered_item, offerer)));
+        visible_message(span_notice(I18n.T(Tx.takes_from, this, offered_item, offerer)),
+                        span_notice(I18n.T(Tx.you_take_from, offered_item, offerer)));
         // do_pickup_animation(src, offerer): tg passes the offerer as its turf/source, whose x and y are the offerer's tile
         offered_item.do_pickup_animation(this, get_turf(offerer));
         await put_in_hands(offered_item);

@@ -1,0 +1,11 @@
+make-sure-no-member-of-nation-escapes = Make sure no member of { $a1 } ({ $a2 }) nation escapes alive!
+free-objective = Free Objective
+the-rest-of-the-station-must-be = The rest of the station must be taxed for their use of { $a1 }'s services.
+make-statues-everywhere-of-your-glorious = Make statues everywhere of your glorious leader of { $a1 }. If you have nobody, crown one amongst yourselves!
+must-be-absolutely-blinged-out = { $a1 } must be absolutely blinged out.
+damage-as-much-of-the-station-as = Damage as much of the station as you can, keep it in disrepair. { $a1 } must be the untouched paragon!
+heavily-reinforce-against-the-dangers-of = Heavily reinforce { $a1 } against the dangers of the outside world.
+make-sure-is-fully-off-the-grid = Make sure { $a1 } is fully off the grid, not requiring power or any other services from other departments!
+use-a-misaligned-teleporter-to-make-you = Use a misaligned teleporter to make you and your fellow citizens of { $a1 } flypeople. Bring toxin medication!
+save-the-station-when-it-needs-you = Save the station when it needs you most. { $a1 } will be remembered as the protectors.
+arm-up-the-citizens-of-have-a = Arm up. The citizens of { $a1 } have a right to bear arms.

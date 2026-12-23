@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_ai_basic_mobs_basic_ai_behaviors_find_parent;
 
 namespace Anomaly.Core.Tg;
 
@@ -62,9 +63,9 @@ public partial class datum_bt_node_ai_behavior_look_to_parent : datum_bt_node_ai
             return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED;
         mob_living baby = controller.pawn as mob_living;
         if (parent.stat == DEAD)
-            baby.manual_emote(I18n.T("cries for their parent!"));
+            baby.manual_emote(I18n.T(Tx.cries_for_their_parent));
         else
-            baby.manual_emote(I18n.T("dances around their parent!"));
+            baby.manual_emote(I18n.T(Tx.dances_around_their_parent));
         return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED;
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_records_records;
 
 namespace Anomaly.Core.Tg;
 
@@ -82,12 +83,12 @@ public partial class obj_machinery_computer_records : obj_machinery_computer
             // Don't let people off station futz with the station network.
             if (!Dm.truthy(is_station_level(z)))
             {
-                balloon_alert(user, I18n.T("out of range!"));
+                balloon_alert(user, I18n.T(Tx.out_of_range));
                 return TRUE;
             }
 
             expunge_record_info(target);
-            balloon_alert(user, I18n.T("record expunged"));
+            balloon_alert(user, I18n.T(Tx.record_expunged));
             playsound(this, Dm.resource("sound/machines/terminal/terminal_eject.ogg"), 70, TRUE);
             investigate_log(Dm.text("[] expunged the record of [].", key_name(user), target.name), INVESTIGATE_RECORDS);
 
@@ -101,7 +102,7 @@ public partial class obj_machinery_computer_records : obj_machinery_computer
         }
         else if (Dm.eq(sw__1, "logout"))
         {
-            balloon_alert(user, I18n.T("logged out"));
+            balloon_alert(user, I18n.T(Tx.logged_out));
             playsound(this, Dm.resource("sound/machines/terminal/terminal_off.ogg"), 70, TRUE);
             authenticated = FALSE;
 
@@ -112,12 +113,12 @@ public partial class obj_machinery_computer_records : obj_machinery_computer
             // Don't let people off station futz with the station network.
             if (!Dm.truthy(is_station_level(z)))
             {
-                balloon_alert(user, I18n.T("out of range!"));
+                balloon_alert(user, I18n.T(Tx.out_of_range));
                 return TRUE;
             }
 
             ui.close();
-            balloon_alert(user, I18n.T("purging records..."));
+            balloon_alert(user, I18n.T(Tx.purging_records));
             playsound(this, Dm.resource("sound/machines/terminal/terminal_alert.ogg"), 70, TRUE);
 
             if (Dm.truthy(await do_after(user, 5 * SECONDS)))
@@ -125,12 +126,12 @@ public partial class obj_machinery_computer_records : obj_machinery_computer
                 foreach (datum_record_crew entry in Dm.each<datum_record_crew>(GLOB.manifest.general))
                     expunge_record_info(entry);
 
-                balloon_alert(user, I18n.T("records purged"));
+                balloon_alert(user, I18n.T(Tx.records_purged));
                 playsound(this, Dm.resource("sound/machines/terminal/terminal_off.ogg"), 70, TRUE);
                 investigate_log(Dm.text("[] purged all records.", key_name(user)), INVESTIGATE_RECORDS);
             }
             else
-                balloon_alert(user, I18n.T("interrupted!"));
+                balloon_alert(user, I18n.T(Tx.interrupted));
 
             return TRUE;
         }
@@ -211,26 +212,26 @@ public partial class obj_machinery_computer_records : obj_machinery_computer
 
         if (!Dm.truthy(authenticated) && !Dm.truthy(await allowed__proc(user)))
         {
-            balloon_alert(user, I18n.T("access denied"));
+            balloon_alert(user, I18n.T(Tx.access_denied));
             playsound(this, Dm.resource("sound/machines/terminal/terminal_error.ogg"), 70, TRUE);
             return FALSE;
         }
 
         if (Dm.num(mugshot.picture.psize_x) > ICON_SIZE_X || Dm.num(mugshot.picture.psize_y) > ICON_SIZE_Y)
         {
-            balloon_alert(user, I18n.T("photo too large!"));
+            balloon_alert(user, I18n.T(Tx.photo_too_large));
             playsound(this, Dm.resource("sound/machines/terminal/terminal_error.ogg"), 70, TRUE);
             return FALSE;
         }
 
         string trimmed = copytext(mugshot.name, 9, MAX_NAME_LEN); // Remove "photo - "
-        object name = await tgui_input_text(user, I18n.T("Enter the name of the new record."), I18n.T("New Record"), trimmed, max_length: MAX_NAME_LEN);
+        object name = await tgui_input_text(user, I18n.T(Tx.enter_the_name_of_the_new_record), I18n.T(Tx.new_record), trimmed, max_length: MAX_NAME_LEN);
         if (!Dm.truthy(name) || !Dm.truthy(is_operational) || !Dm.truthy(await user.can_perform_action(this, ALLOW_SILICON_REACH)) || mugshot == null || QDELETED(mugshot) || QDELETED(this))
             return FALSE;
 
         Dm.@new<datum_record_crew>(Dm.named("name", name), Dm.named("character_appearance", mugshot.picture.picture_image));
 
-        balloon_alert(user, I18n.T("record created"));
+        balloon_alert(user, I18n.T(Tx.record_created));
         playsound(this, Dm.resource("sound/machines/terminal/terminal_insert_disc.ogg"), 70, TRUE);
 
         qdel(mugshot);
@@ -247,12 +248,12 @@ public partial class obj_machinery_computer_records : obj_machinery_computer
 
         if (!Dm.truthy(await allowed__proc(user)))
         {
-            balloon_alert(user, I18n.T("access denied"));
+            balloon_alert(user, I18n.T(Tx.access_denied));
             playsound(this, Dm.resource("sound/machines/terminal/terminal_error.ogg"), 70, TRUE);
             return FALSE;
         }
 
-        balloon_alert(user, I18n.T("logged in"));
+        balloon_alert(user, I18n.T(Tx.logged_in));
         playsound(this, Dm.resource("sound/machines/terminal/terminal_on.ogg"), 70, TRUE);
 
         return TRUE;

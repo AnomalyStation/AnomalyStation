@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_bleeding;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,9 +45,9 @@ public partial class datum_symptom_bleeding : datum_symptom
             {
                 // tg's chained comparison: (4 > stage) >= 2, kept as it is (never true)
                 if (Dm.num(4 > A.stage) >= 2)
-                    to_chat(carbon_host, span_warning(I18n.T("Your bleeding wounds start to itch.")));
+                    to_chat(carbon_host, span_warning(I18n.T(Tx.your_bleeding_wounds_start_to_itch)));
                 if (A.stage >= 4)
-                    to_chat(carbon_host, span_warning(I18n.T("Your bleeding wounds itch like crazy as more blood leaves your body.")));
+                    to_chat(carbon_host, span_warning(I18n.T(Tx.your_bleeding_wounds_itch_like_crazy_as)));
                 return dot;
             }
         }
@@ -145,7 +146,7 @@ public partial class datum_symptom_hypertension : datum_symptom
             return dot; // full borg or borg with organic stumps
         obj_item_bodypart victim_limb = (obj_item_bodypart)pick(bleeding_bodyparts);
         object wound_severity = WOUND_SEVERITY_MODERATE;
-        string warning = I18n.T("Your [] tears itself open!", victim_limb.name);
+        string warning = I18n.T(Tx.your_tears_itself_open, victim_limb.name);
         if (our_disease.stage >= 4)
         {
             wound_severity = WOUND_SEVERITY_SEVERE;
@@ -159,7 +160,7 @@ public partial class datum_symptom_hypertension : datum_symptom
                 if (prob(chance))
                 {
                     wound_severity = WOUND_SEVERITY_CRITICAL;
-                    warning = I18n.T("The blood vessels in your [] suddenly rip open!", victim_limb.name);
+                    warning = I18n.T(Tx.the_blood_vessels_in_your_suddenly_rip, victim_limb.name);
                     if (Dm.truthy(adding_chems))
                         await add_reagents(carbon_host); // Crit slashes add twice as many chems
                 }

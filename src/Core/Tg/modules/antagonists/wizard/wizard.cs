@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_wizard;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,7 +60,7 @@ public partial class datum_antagonist_wizard : datum_antagonist
     {
         var success = Dm.@new<datum_objective_custom>();
         success.owner = owner;
-        success.explanation_text = I18n.T("Complete the Grand Ritual at least seven times.");
+        success.explanation_text = I18n.T(Tx.complete_the_grand_ritual_at_least_seven);
         success.completed = TRUE;
         objectives = Dm.list(success);
         UnregisterSignal(ritual, COMSIG_GRAND_RITUAL_FINAL_COMPLETE);
@@ -74,7 +75,7 @@ public partial class datum_antagonist_wizard : datum_antagonist
         if (GLOB.wizardstart.len == 0)
         {
             SSjob.send_to_late_join(owner.current);
-            to_chat(owner, I18n.T("HOT INSERTION, GO GO GO"));
+            to_chat(owner, I18n.T(Tx.hot_insertion_go_go_go));
         }
         await owner.current.forceMove(Dm.pick(GLOB.wizardstart) as atom);
     }
@@ -142,10 +143,10 @@ public partial class datum_antagonist_wizard : datum_antagonist
 
     private async DmTask rename_wizard__body()
     {
-        var randomname = I18n.T("[] []", pick(GLOB.wizard_first), pick(GLOB.wizard_second));
+        var randomname = I18n.T(Tx.text, pick(GLOB.wizard_first), pick(GLOB.wizard_second));
         var wiz_mob = owner.current;
         var newname = await sanitize_name(reject_bad_text(await tgui_input_text(wiz_mob,
-            I18n.T("You are the []. Would you like to change your name to something else?", name), I18n.T("Name change"), randomname, MAX_NAME_LEN)));
+            I18n.T(Tx.you_are_the_would_you_like_to, name), I18n.T(Tx.name_change), randomname, MAX_NAME_LEN)));
         if (!Dm.truthy(newname))
             newname = randomname;
         await wiz_mob.fully_replace_character_name(wiz_mob.real_name, newname);
@@ -168,16 +169,16 @@ public partial class datum_antagonist_wizard : datum_antagonist
     {
         var parts = Dm.list(printplayer(owner));
         if (ritual != null)
-            parts.Add(I18n.T("<br><B>Grand Rituals completed:</B> []<br>", ritual.times_completed));
+            parts.Add(I18n.T(Tx.grand_rituals_completed, ritual.times_completed));
         int count = 1;
         var success = TRUE;
         foreach (var goal in Dm.each<datum_objective>(objectives))
         {
             if (!Dm.truthy(goal.check_completion()))
                 success = FALSE;
-            parts.Add(I18n.T("<B>Objective #[]</B>: [] []", count++, goal.explanation_text, goal.get_roundend_success_suffix()));
+            parts.Add(I18n.T(Tx.objective, count++, goal.explanation_text, goal.get_roundend_success_suffix()));
         }
-        parts.Add(Dm.truthy(success) ? span_greentext(I18n.T("The wizard was successful!")) : span_redtext(I18n.T("The wizard has failed!")));
+        parts.Add(Dm.truthy(success) ? span_greentext(I18n.T(Tx.the_wizard_was_successful)) : span_redtext(I18n.T(Tx.the_wizard_has_failed)));
         var purchases = Dm.list();
         foreach (var log in Dm.each<DmList>(GLOB.wizard_spellbook_purchases_by_key[owner.key] as DmList))
         {
@@ -187,11 +188,11 @@ public partial class datum_antagonist_wizard : datum_antagonist
         }
         if (purchases.len > 0)
         {
-            parts.Add(span_bold(I18n.T("[] used the following spells:", owner.name)));
+            parts.Add(span_bold(I18n.T(Tx.used_the_following_spells, owner.name)));
             parts.Add(purchases.Join(", "));
         }
         else
-            parts.Add(span_bold(I18n.T("[] didn't buy any spells!", owner.name)));
+            parts.Add(span_bold(I18n.T(Tx.didnt_buy_any_spells, owner.name)));
         return parts.Join("<br>");
     }
 
@@ -271,7 +272,7 @@ public partial class datum_antagonist_wizard_academy : datum_antagonist_wizard
     // tg: code/modules/antagonists/wizard/wizard.dm:409
     public override DmTask create_objectives()
     {
-        var new_objective = Dm.@new<datum_objective>(I18n.T("Protect Wizard Academy from the intruders"));
+        var new_objective = Dm.@new<datum_objective>(I18n.T(Tx.protect_wizard_academy_from_the_intruder));
         new_objective.owner = owner;
         objectives.Add(new_objective);
         return DmTask.CompletedTask;

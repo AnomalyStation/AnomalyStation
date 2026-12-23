@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_paperwork_paperplane;
 
 namespace Anomaly.Core.Tg;
 
@@ -71,7 +72,7 @@ public partial class obj_item_paperplane : obj_item
     {
         obj_item_organ_eyes eyes = user.get_organ_slot(ORGAN_SLOT_EYES) as obj_item_organ_eyes;
         await user.Stun(20 * SECONDS);
-        user.visible_message(span_suicide(I18n.T("[] jams [] in [] nose. It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.jams_in_nose_it_looks_like_trying, user, this, user.p_their(), user.p_theyre())));
         await user.adjust_eye_blur(12 * SECONDS);
         if (eyes != null)
             await eyes.apply_organ_damage(rand(6, 8));
@@ -91,7 +92,7 @@ public partial class obj_item_paperplane : obj_item
     // tg: code/modules/paperwork/paperplane.dm:71
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        balloon_alert(user, I18n.T("unfolded"));
+        balloon_alert(user, I18n.T(Tx.unfolded));
 
         atom location = drop_location() as atom;
         // Need to keep a reference to the internal paper
@@ -109,7 +110,7 @@ public partial class obj_item_paperplane : obj_item
     {
         if (IS_WRITING_UTENSIL(tool))
         {
-            to_chat(user, span_warning(I18n.T("You should unfold [] before changing it!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_should_unfold_before_changing_it, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (istype(tool, typeof(obj_item_stamp))) //we don't randomize stamps on a paperplane
@@ -141,7 +142,7 @@ public partial class obj_item_paperplane : obj_item
             return dot;
         if (Dm.truthy(hit_human.is_eyes_covered()))
             return dot;
-        visible_message(span_danger(I18n.T("\\The [] hits [] in the eye[]!", this, hit_human, eyes != null ? "" : I18n.T(" socket"))));
+        visible_message(span_danger(I18n.T(Tx.hits_in_the_eye, this, hit_human, eyes != null ? "" : I18n.T(Tx.socket))));
         Waiting.NoSleep(hit_human.adjust_eye_blur(12 * SECONDS));
         if (eyes != null)
             Waiting.NoSleep(eyes.apply_organ_damage(rand(6, 8)));

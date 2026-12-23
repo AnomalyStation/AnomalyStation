@@ -1,0 +1,10 @@
+the-planchette-is-currently-at-the-lette = The planchette is currently at the letter "{ $a1 }".
+the-planchette-is-in-the-middle-of = The planchette is in the middle of the board on no particular letter.
+someone-has-begun-playing-with-in = Someone has begun playing with \a { $a1 } in { $a2 }!
+choose-the-letter = Choose the letter.
+seance = Seance!
+the-planchette-slowly-moves-and-stops-at = The planchette slowly moves... and stops at the letter "{ $a1 }".
+you-hear-a-scraping-sound = You hear a scraping sound...
+its-too-bright-here-to-use = It's too bright here to use { $a1 }!
+doesnt-seem-to-be-paying-attention = { $a1 } doesn't seem to be paying attention...
+there-arent-enough-people-around-to-use = There aren't enough people around to use { $a1 }!

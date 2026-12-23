@@ -4,6 +4,7 @@ using Anomaly.Core.Kernel;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.Infrastructure_OntoSelf;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,13 +22,13 @@ namespace Anomaly.Core.Tg;
 public static class OntoSelf
 {
     /// <summary>The label of a drag that opens the thing's storage.</summary>
-    public static string OpenLabel => I18n.T("Open");
+    public static string OpenLabel => I18n.T(Tx.open);
 
     /// <summary>The label of a drag that puts the thing (or what it folds into) in the hand.</summary>
-    public static string PickUpLabel => I18n.T("Pick up");
+    public static string PickUpLabel => I18n.T(Tx.pick_up);
 
     /// <summary>The label of a drag that uses the thing in hand (tg's <c>attack_self</c>).</summary>
-    public static string UseLabel => I18n.T("Use in hand");
+    public static string UseLabel => I18n.T(Tx.use_in_hand);
 
     /// <summary>
     /// The radial's entries for <paramref name="user"/>'s drag of <paramref name="thing"/> onto his own mob, as tg's receivers of that drag
@@ -126,7 +127,7 @@ public static class OntoSelf
             return false;
         if (strippable.should_strip_proc_path != null && !Dm.truthy(Waiting.NoSleep(Dm.Call(thing, strippable.should_strip_proc_path as string, user))))
             return false;
-        answer = (RadialExtra.Strip, I18n.T("Strip"));
+        answer = (RadialExtra.Strip, I18n.T(Tx.strip));
         return true;
     }
 
@@ -161,13 +162,13 @@ public static class OntoSelf
                 // wheelchair.dm:100: a foldable chair no one sits in, folded into a human's hand
                 if (chair.foldabletype == null || !ishuman(user) || Dm.truthy(chair.has_buckled_mobs()))
                     return null;
-                return (RadialExtra.OntoSelf, I18n.T("Fold up"));
+                return (RadialExtra.OntoSelf, I18n.T(Tx.fold_up));
             case obj_structure_desk_bell:
                 // desk_bell.dm:117: the bell taken into the hand
                 return (RadialExtra.OntoSelf, PickUpLabel);
             case obj_item_ph_booklet booklet:
                 // chemistry/items.dm:47: a page torn out into the active hand
-                return Dm.truthy(booklet.number_of_pages) ? (RadialExtra.OntoSelf, I18n.T("Take a page")) : null;
+                return Dm.truthy(booklet.number_of_pages) ? (RadialExtra.OntoSelf, I18n.T(Tx.take_a_page)) : null;
             default:
                 return null;
         }
@@ -180,7 +181,7 @@ public static class OntoSelf
         {
             case mob_living_carbon_alien_adult alien when thing is mob_living:
                 // alien adult.dm:108 devour_lad: the grabbed prey it faces (can_consume)
-                return Dm.truthy(alien.can_consume(thing)) ? (RadialExtra.OntoSelf, I18n.T("Devour")) : null;
+                return Dm.truthy(alien.can_consume(thing)) ? (RadialExtra.OntoSelf, I18n.T(Tx.devour)) : null;
             case mob_living_basic_bot_mulebot mule:
                 // mulebot_delivery.dm:22 load (mulebot_delivery.dm:46): nothing loaded yet, a crate on the floor (anything when its load check
                 // wire is cut) with no one on it or in it
@@ -190,7 +191,7 @@ public static class OntoSelf
                     return null;
                 if (thing is obj && (Dm.truthy(thing.has_buckled_mobs()) || HoldsMob(thing)))
                     return null;
-                return (RadialExtra.OntoSelf, I18n.T("Load"));
+                return (RadialExtra.OntoSelf, I18n.T(Tx.load));
             case mob_living_silicon_robot borg when thing is mob_living rider:
                 // buckling.dm:49 mouse_drop_receive, robot.dm:926 mouse_buckle_handling: out of combat mode, the rider buckled to him; robot.dm:931
                 // is_buckle_possible's refusals are asked first, as they speak to the room, and so are the lockdown and the low power its
@@ -198,7 +199,7 @@ public static class OntoSelf
                 if (Dm.truthy(borg.lockcharge) || Dm.truthy(borg.low_power_mode) || !Dm.truthy(borg.can_buckle) || Dm.truthy(borg.combat_mode) || Dm.@in(rider, borg.buckled_mobs) || Dm.truthy(borg.incapacitated)
                     || !HAS_TRAIT(rider, TRAIT_CAN_MOUNT_CYBORGS) || borg.model != null && !Dm.truthy(borg.model.allow_riding))
                     return null;
-                return Dm.truthy(Waiting.NoSleep(borg.is_user_buckle_possible(rider, user, check_loc: Dm.FALSE))) ? (RadialExtra.OntoSelf, I18n.T("Give a ride")) : null;
+                return Dm.truthy(Waiting.NoSleep(borg.is_user_buckle_possible(rider, user, check_loc: Dm.FALSE))) ? (RadialExtra.OntoSelf, I18n.T(Tx.give_a_ride)) : null;
             default:
                 // a human's buckle handling starts the carries (RadialExtras' Carry and Piggyback)
                 return null;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_bedsheet_bin;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,9 +42,9 @@ public partial class obj_item_bedsheet : obj_item
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         if (held_item != null && (Dm.eq(held_item.tool_behaviour, TOOL_WIRECUTTER) || Dm.truthy(held_item.get_sharpness())))
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Shred into cloth");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.shred_into_cloth);
 
-        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Rotate");
+        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.rotate);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -52,7 +53,7 @@ public partial class obj_item_bedsheet : obj_item
     {
         if (isliving(target) && Dm.eq(((mob_living)target).body_position, LYING_DOWN))
         {
-            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Cover");
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.cover);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -70,7 +71,7 @@ public partial class obj_item_bedsheet : obj_item
         if (!Dm.truthy(await user.transfer_item_to_turf(this, get_turf(to_cover))))
             return ITEM_INTERACT_BLOCKING;
 
-        balloon_alert(user, I18n.T("covered"));
+        balloon_alert(user, I18n.T(Tx.covered));
         coverup(to_cover);
         add_fingerprint(user);
 
@@ -94,7 +95,7 @@ public partial class obj_item_bedsheet : obj_item
             transfer_fingerprints_to(shreds);
             shreds.add_fingerprint(user);
         }
-        to_chat(user, span_notice(I18n.T("You tear [] up.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_tear_up, this)));
         qdel(this);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -128,7 +129,7 @@ public partial class obj_item_bedsheet : obj_item
         pixel_x = 0;
         pixel_y = 0;
         pixel_z = sleeper.pixel_z; // Account for possible mob elevation
-        balloon_alert(sleeper, I18n.T("covered"));
+        balloon_alert(sleeper, I18n.T(Tx.covered));
         float angle = sleeper.lying_prev;
         dir = Dm.num(angle2dir(angle + 180)); // 180 flips it to be the same direction as the mob
 
@@ -147,7 +148,7 @@ public partial class obj_item_bedsheet : obj_item
         UnregisterSignal(sleeper, COMSIG_MOVABLE_MOVED);
         UnregisterSignal(sleeper, COMSIG_LIVING_SET_BODY_POSITION);
         UnregisterSignal(sleeper, COMSIG_QDELETING);
-        balloon_alert(sleeper, I18n.T("smoothed sheets"));
+        balloon_alert(sleeper, I18n.T(Tx.smoothed_sheets));
         layer = Dm.initial(this, (obj_item_bedsheet b) => b.layer);
         SET_PLANE_IMPLICIT(this, Dm.initial(this, (obj_item_bedsheet b) => b.plane));
         pixel_z = 0;
@@ -213,11 +214,11 @@ public partial class obj_structure_bedsheetbin : obj_structure
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (amount < 1)
-            Dm.append(ref dot, I18n.T("There are no bed sheets in the bin."));
+            Dm.append(ref dot, I18n.T(Tx.there_are_no_bed_sheets_in_the));
         else if (amount == 1)
-            Dm.append(ref dot, I18n.T("There is one bed sheet in the bin."));
+            Dm.append(ref dot, I18n.T(Tx.there_is_one_bed_sheet_in_the));
         else
-            Dm.append(ref dot, I18n.T("There are [] bed sheets in the bin.", amount));
+            Dm.append(ref dot, I18n.T(Tx.there_are_bed_sheets_in_the_bin, amount));
         return dot;
     }
 
@@ -248,7 +249,7 @@ public partial class obj_structure_bedsheetbin : obj_structure
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_RMB] = I18n.T("[]nchor", Dm.truthy(anchored) ? "Una" : "A");
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.nchor, Dm.truthy(anchored) ? "Una" : "A");
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -290,12 +291,12 @@ public partial class obj_structure_bedsheetbin : obj_structure
     {
         if (Dm.truthy(amount))
         {
-            to_chat(user, span_warning(I18n.T("The [] must be empty first!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.the_must_be_empty_first, this)));
             return ITEM_INTERACT_SUCCESS;
         }
         if (Dm.truthy(await tool.use_tool(this, user, 0.5f * SECONDS, volume: 50)))
         {
-            to_chat(user, span_notice(I18n.T("You disassemble the [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_disassemble_the, this)));
             await Dm.new_async<obj_item_stack_rods>(loc, 2);
             qdel(this);
             return ITEM_INTERACT_SUCCESS;
@@ -328,7 +329,7 @@ public partial class obj_structure_bedsheetbin : obj_structure
             return ITEM_INTERACT_BLOCKING;
         sheets.Add(tool);
         amount++;
-        to_chat(user, span_notice(I18n.T("You put [] in [].", tool, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_put_in, tool, this)));
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
     }
@@ -340,26 +341,26 @@ public partial class obj_structure_bedsheetbin : obj_structure
             return NONE;
         if (tool.w_class >= WEIGHT_CLASS_BULKY)
         {
-            balloon_alert(user, I18n.T("too big!"));
+            balloon_alert(user, I18n.T(Tx.too_big));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(amount))
         {
-            balloon_alert(user, I18n.T("nothing to hide under!"));
+            balloon_alert(user, I18n.T(Tx.nothing_to_hide_under));
             return ITEM_INTERACT_BLOCKING;
         }
         if (hidden != null)
         {
-            balloon_alert(user, I18n.T("already something there!"));
+            balloon_alert(user, I18n.T(Tx.already_something_there));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(tool, this, silent: FALSE)))
         {
-            to_chat(user, span_warning(I18n.T("\\The [] is stuck to your hand, you cannot hide it among the sheets!", tool)));
+            to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand_you_cannot, tool)));
             return ITEM_INTERACT_BLOCKING;
         }
         hidden = tool;
-        to_chat(user, span_notice(I18n.T("You hide [] among the sheets.", tool)));
+        to_chat(user, span_notice(I18n.T(Tx.you_hide_among_the_sheets, tool)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -389,13 +390,13 @@ public partial class obj_structure_bedsheetbin : obj_structure
 
             await B.forceMove(drop_location() as atom);
             await user.put_in_hands(B);
-            to_chat(user, span_notice(I18n.T("You take [] out of [].", B, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_take_out_of, B, this)));
             update_appearance();
 
             if (hidden != null)
             {
                 await hidden.forceMove(drop_location() as atom);
-                to_chat(user, span_notice(I18n.T("[] falls out of []!", hidden, B)));
+                to_chat(user, span_notice(I18n.T(Tx.falls_out_of, hidden, B)));
                 hidden = null;
             }
         }
@@ -421,7 +422,7 @@ public partial class obj_structure_bedsheetbin : obj_structure
                 B = Dm.@new<obj_item_bedsheet>(loc);
 
             await B.forceMove(drop_location() as atom);
-            to_chat(user, span_notice(I18n.T("You telekinetically remove [] from [].", B, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_telekinetically_remove_from, B, this)));
             update_appearance();
 
             if (hidden != null)

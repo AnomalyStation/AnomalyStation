@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_weather_weather;
 
 namespace Anomaly.Core.Tg;
 
@@ -524,7 +525,7 @@ public partial class datum_weather : datum
 
         foreach (mob_living hit_mob in Dm.each<mob_living>(weather_turf.contents.Copy()))
         {
-            to_chat(hit_mob, span_userdanger(I18n.T("You've been struck by lightning!")));
+            to_chat(hit_mob, span_userdanger(I18n.T(Tx.youve_been_struck_by_lightning)));
             await hit_mob.electrocute_act(50, "thunder", flags: Dm.bitor(SHOCK_TESLA, SHOCK_NOGLOVES));
         }
 
@@ -538,7 +539,7 @@ public partial class datum_weather : datum
         }
 
         playsound(weather_turf, Dm.resource("sound/effects/magic/lightningbolt.ogg"), 100, extrarange: 10, falloff_distance: 10);
-        weather_turf.visible_message(span_danger(I18n.T("A thunderbolt strikes []!", weather_turf)));
+        weather_turf.visible_message(span_danger(I18n.T(Tx.a_thunderbolt_strikes, weather_turf)));
         Dm.@new<obj_effect_hotspot>(weather_turf);
     }
 

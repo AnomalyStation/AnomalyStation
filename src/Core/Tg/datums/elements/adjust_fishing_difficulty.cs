@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_adjust_fishing_difficulty;
 
 namespace Anomaly.Core.Tg;
 
@@ -86,8 +87,8 @@ public partial class datum_element_adjust_fishing_difficulty : datum_element
         if (!HAS_MIND_TRAIT(user, TRAIT_EXAMINE_FISH))
             return;
         object method = Dm.truthy(Dm.bitand(Dm.truthy(slots) ? slots : item.slot_flags, ITEM_SLOT_HANDS))
-            ? I18n.T("Holding []", item.p_them())
-            : I18n.T("Wearing []", item.p_them());
+            ? I18n.T(Tx.holding, item.p_them())
+            : I18n.T(Tx.wearing, item.p_them());
         add_examine_line(user, examine_text, method);
     }
 
@@ -97,7 +98,7 @@ public partial class datum_element_adjust_fishing_difficulty : datum_element
     {
         if (!HAS_MIND_TRAIT(user, TRAIT_EXAMINE_FISH))
             return;
-        add_examine_line(user, examine_text, I18n.T("Buckling to []", source.p_them()));
+        add_examine_line(user, examine_text, I18n.T(Tx.buckling_to, source.p_them()));
     }
 
     // tg: code/datums/elements/adjust_fishing_difficulty.dm:69
@@ -105,8 +106,8 @@ public partial class datum_element_adjust_fishing_difficulty : datum_element
     {
         string percent = HAS_MIND_TRAIT(user, TRAIT_EXAMINE_DEEPER_FISH) ? Dm.text("[]% ", abs(Dm.num(modifier))) : "";
         string text = Dm.num(modifier) < 0
-            ? I18n.T("[] will make fishing []easier.", method, percent)
-            : I18n.T("[] will make fishing []harder.", method, percent);
+            ? I18n.T(Tx.will_make_fishing_easier, method, percent)
+            : I18n.T(Tx.will_make_fishing_harder, method, percent);
         if (Dm.num(modifier) < 0)
             Dm.append(examine_text, span_nicegreen(text));
         else

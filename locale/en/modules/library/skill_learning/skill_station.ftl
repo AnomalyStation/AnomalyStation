@@ -1,0 +1,13 @@
+theres-already-a-skillchip-inside = There's already a skillchip inside.
+operation-failed = Operation failed! { $a1 }
+operation-complete = Operation complete!
+danger-operation-cannot-be-completed-rem = DANGER! Operation cannot be completed, removal is unsafe.
+safety-mechanisms-activated-skillchip-ca = Safety mechanisms activated! Skillchip cannot be safely removed.
+occupant-does-not-appear-to-be-a = Occupant does not appear to be a carbon-based lifeform!
+failed-to-remove-skillchip = Failed to remove skillchip!
+safety-mechanisms-activated-skillchip-ca-2 = Safety mechanisms activated! Skillchip cannot be safely modified.
+failed-to-deactivate-skillchip = Failed to deactivate skillchip! { $a1 }
+failed-to-activate-skillchip = Failed to activate skillchip! { $a1 }
+no-valid-occupant-detected-please-consul = No valid occupant detected. Please consult nearest medical practitioner.
+brain-not-detected-please-consult-neares = Brain not detected. Please consult nearest medical practitioner.
+you-eject-the-skillchip = You eject the skillchip.

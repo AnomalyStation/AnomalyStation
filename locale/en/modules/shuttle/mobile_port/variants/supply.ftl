@@ -1,0 +1,12 @@
+kitchen-produce-freezer = kitchen produce freezer
+produce-order-for-the-kitchen-deliver-to = Produce order for the Kitchen, deliver to the chef ASAP.
+order-was-cancelled-due-to-insufficient = Order #{ $a1 } ({ $a2 }) was cancelled due to insufficient materials in the market!.
+order-had-the-following-orders-adjusted = Order #{ $a1 } ({ $a2 }) had the following orders adjusted<br>{ $a3 }<br>.
+goody-order-size-exceeds-free-shipping-l = Goody order size exceeds free shipping limit: Assessing { $a1 } { $a2 } S&H fee.
+cargo = Cargo: { $a1 }
+cargo-order-rejected-due-to-lack-of = Cargo order #{ $a1 } rejected due to lack of funds. { $a2 } required: { $a3 }
+cargo-order-has-shipped = Cargo order #{ $a1 } has shipped.
+have-been-charged-to-your-bank-account = {" "}{ $a1 } { $a2 } have been charged to your bank account
+nobody-department-order = nobody (department order)
+goody-crate-purchased-by = goody crate - purchased by { $a1 }
+goody-case-purchased-by = goody case - purchased by { $a1 }

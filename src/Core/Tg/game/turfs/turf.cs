@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_turfs_turf;
 
 namespace Anomaly.Core.Tg;
 
@@ -634,7 +635,7 @@ public partial class turf : atom
         if (Dm.truthy(prev_turf) && !Dm.truthy(Dm.bitand(flags, FALL_NO_MESSAGE)))
         {
             foreach (object mov_name in Dm.each(falling_mov_names))
-                prev_turf.visible_message(span_danger(I18n.T("[] falls through []!", mov_name, prev_turf)));
+                prev_turf.visible_message(span_danger(I18n.T(Tx.falls_through, mov_name, prev_turf)));
         }
         if (!Dm.truthy(Dm.bitand(flags, FALL_INTERCEPTED)) && Dm.truthy(await zFall(falling, Dm.num(levels) + 1)))
             return FALSE;
@@ -1394,7 +1395,7 @@ public partial class turf : atom
             return dot;
         if (!Dm.truthy(((datum_fish_source)GLOB.preset_fish_sources[fish_source]).has_known_fishes(this)))
             return dot;
-        Dm.append(ref dot, span_tinynoticeital(I18n.T("This is a fishing spot. You can look again to list its fishes...")));
+        Dm.append(ref dot, span_tinynoticeital(I18n.T(Tx.this_is_a_fishing_spot_you_can)));
         return dot;
     }
 

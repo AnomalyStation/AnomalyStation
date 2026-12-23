@@ -1,0 +1,10 @@
+is-beating-self-to-death-with-it = { $a1 } is beating { $a2 }self to death with { $a3 }! It looks like { $a4 } trying to commit suicide!
+its-fitted-with-a-head = It's fitted with a { $a1 } head.
+attached = attached { $a1 }
+cannot-pry-open = cannot pry open!
+is-putting-head-in-it-looks-like = { $a1 } is putting { $a2 } head in { $a3 }, it looks like { $a4 } trying to commit suicide!
+is-wrapping-around-neck-it-looks-like = { $a1 } is wrapping \the { $a2 } around { $a3 } neck. It looks like { $a4 } trying to rip { $a5 } head off!
+not-wielded = not wielded!
+its-empty = it's empty!
+prying-open = prying open...
+interrupted = interrupted!

@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_nukeop_equipment_nuclear_challenge;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,7 +54,7 @@ public partial class obj_item_nuclear_challenge : obj_item
 
         if (!Dm.eq(are_you_sure, "Yes"))
         {
-            to_chat(user, span_notice(I18n.T("On second thought, the element of surprise isn't so bad after all.")));
+            to_chat(user, span_notice(I18n.T(Tx.on_second_thought_the_element_of_surpris)));
             return null;
         }
 
@@ -126,7 +127,7 @@ public partial class obj_item_nuclear_challenge : obj_item
             sender_override: "Nuclear Operative Outpost",
             color_override: "red");
         if (user != null)
-            to_chat(user, I18n.T("You've attracted the attention of powerful forces within the syndicate. A bonus bundle of telecrystals has been granted to your team. Great things await you if you complete the mission."));
+            to_chat(user, I18n.T(Tx.youve_attracted_the_attention_of_powerfu));
 
         await distribute_tc();
         // CONFIG_SET(number/shuttle_refuel_delay, max(CONFIG_GET(number/shuttle_refuel_delay), CHALLENGE_SHUTTLE_DELAY))
@@ -183,7 +184,7 @@ public partial class obj_item_nuclear_challenge : obj_item
         foreach (mob_living L in Dm.each<mob_living>(orphans))
         {
             var TC = Dm.@new<obj_item_stack_telecrystal>(L.drop_location(), tc_per_nukie);
-            to_chat(L, span_warning(I18n.T("Your uplink could not be found so your share of the team's bonus telecrystals has been bluespaced to your [].",
+            to_chat(L, span_warning(I18n.T(Tx.your_uplink_could_not_be_found_so,
                 Dm.truthy(await L.put_in_hands(TC)) ? "hands" : "feet")));
             tc_to_distribute -= tc_per_nukie;
         }
@@ -196,7 +197,7 @@ public partial class obj_item_nuclear_challenge : obj_item
                 {
                     var TC = Dm.@new<obj_item_stack_telecrystal>(C.drop_location(), tc_to_distribute);
                     Waiting.Detach(TC.throw_at(get_step(C, C.dir) as atom, 3, 3));
-                    C.visible_message(span_notice(I18n.T("[] coughs up a half-digested telecrystal", C)), span_notice(I18n.T("You cough up a half-digested telecrystal!")));
+                    C.visible_message(span_notice(I18n.T(Tx.coughs_up_a_half_digested_telecrystal, C)), span_notice(I18n.T(Tx.you_cough_up_a_half_digested_telecrystal)));
                     break;
                 }
             }
@@ -208,34 +209,34 @@ public partial class obj_item_nuclear_challenge : obj_item
     {
         if (Dm.truthy(declaring_war))
         {
-            to_chat(user, span_boldwarning(I18n.T("You are already in the process of declaring war! Make your mind up.")));
+            to_chat(user, span_boldwarning(I18n.T(Tx.you_are_already_in_the_process_of)));
             return FALSE;
         }
         if (GLOB.player_list.len < CHALLENGE_MIN_PLAYERS)
         {
-            to_chat(user, span_boldwarning(I18n.T("The enemy crew is too small to be worth declaring war on.")));
+            to_chat(user, span_boldwarning(I18n.T(Tx.the_enemy_crew_is_too_small_to)));
             return FALSE;
         }
         if (!Dm.truthy(user.onSyndieBase()))
         {
-            to_chat(user, span_boldwarning(I18n.T("You have to be at your base to use this.")));
+            to_chat(user, span_boldwarning(I18n.T(Tx.you_have_to_be_at_your_base)));
             return FALSE;
         }
         if (world.time - Dm.num(SSticker.round_start_time) > CHALLENGE_TIME_LIMIT)
         {
-            to_chat(user, span_boldwarning(I18n.T("It's too late to declare hostilities. Your benefactors are already busy with other schemes. You'll have to make do with what you have on hand.")));
+            to_chat(user, span_boldwarning(I18n.T(Tx.its_too_late_to_declare_hostilities_your)));
             return FALSE;
         }
         foreach (obj_item_circuitboard_computer_syndicate_shuttle board in Dm.each<obj_item_circuitboard_computer_syndicate_shuttle>(GLOB.syndicate_shuttle_boards))
         {
             if (Dm.truthy(board.moved))
             {
-                to_chat(user, span_boldwarning(I18n.T("The shuttle has already been moved! You have forfeit the right to declare war.")));
+                to_chat(user, span_boldwarning(I18n.T(Tx.the_shuttle_has_already_been_moved_you)));
                 return FALSE;
             }
             if (Dm.truthy(board.challenge_start_time))
             {
-                to_chat(user, span_boldwarning(I18n.T("War has already been declared!")));
+                to_chat(user, span_boldwarning(I18n.T(Tx.war_has_already_been_declared)));
                 return FALSE;
             }
         }
@@ -252,7 +253,7 @@ public partial class obj_item_nuclear_challenge_literally_just_does_the_message 
     {
         if (Dm.truthy(admin_only) && !Dm.truthy(check_rights_for(user.client, R_SPAWN | R_FUN | R_DEBUG)))
         {
-            to_chat(user, span_hypnophrase(I18n.T("You shouldn't have this!")));
+            to_chat(user, span_hypnophrase(I18n.T(Tx.you_shouldnt_have_this)));
             return FALSE;
         }
 

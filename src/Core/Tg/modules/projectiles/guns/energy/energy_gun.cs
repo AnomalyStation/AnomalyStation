@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_energy_energy_gun;
 
 namespace Anomaly.Core.Tg;
 
@@ -64,7 +65,7 @@ public partial class obj_item_gun_energy_e_gun_dragnet : obj_item_gun_energy_e_g
         {
             if (our_beacon == linked_beacon)
             {
-                balloon_alert(user, I18n.T("already synced!"));
+                balloon_alert(user, I18n.T(Tx.already_synced));
                 return;
             }
             else
@@ -72,7 +73,7 @@ public partial class obj_item_gun_energy_e_gun_dragnet : obj_item_gun_energy_e_g
         }
 
         linked_beacon = our_beacon;
-        balloon_alert(user, I18n.T("beacon synced"));
+        balloon_alert(user, I18n.T(Tx.beacon_synced));
         RegisterSignal(our_beacon, COMSIG_QDELETING, nameof(handle_beacon_disable));
     }
 
@@ -81,7 +82,7 @@ public partial class obj_item_gun_energy_e_gun_dragnet : obj_item_gun_energy_e_g
     [SignalHandler]
     public virtual void handle_beacon_disable(datum source = null)
     {
-        visible_message(span_warning(I18n.T("A light on the [] flashes, indicating that it is no longer linked with a DRAGnet beacon!", this)));
+        visible_message(span_warning(I18n.T(Tx.a_light_on_the_flashes_indicating_that, this)));
         linked_beacon = null;
     }
 }
@@ -154,13 +155,13 @@ public partial class obj_item_gun_energy_e_gun_nuclear : obj_item_gun_energy_e_g
                 case >= 0 and <= 200:
                     fail_tick += 2 * fail_chance;
                     await M.adjust_fire_loss(3);
-                    to_chat(M, span_userdanger(I18n.T("Your [] feels warmer.", name)));
+                    to_chat(M, span_userdanger(I18n.T(Tx.your_feels_warmer, name)));
                     break;
                 case >= 201 and <= INFINITY:
                     SSobj.processing.Remove(this);
                     await M.adjust_fire_loss(10);
                     reactor_overloaded = TRUE;
-                    to_chat(M, span_userdanger(I18n.T("Your []'s reactor overloads!", name)));
+                    to_chat(M, span_userdanger(I18n.T(Tx.your_s_reactor_overloads, name)));
                     break;
             }
         }

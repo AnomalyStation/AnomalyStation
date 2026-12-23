@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_powers_fakedeath;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,9 +39,9 @@ public partial class datum_action_changeling_fakedeath : datum_action_changeling
         if (!Dm.truthy(await enable_fakedeath(user, duration_modifier: death_duration_mod)))
             throw Dm.CRASH("Changeling revive failed to enter fakedeath when it should have been in a valid state to.", "code/modules/antagonists/changeling/powers/fakedeath.dm", 30);
 
-        to_chat(user, span_changeling(I18n.T("We begin our stasis, preparing energy to arise once more.")));
+        to_chat(user, span_changeling(I18n.T(Tx.we_begin_our_stasis_preparing_energy_to)));
         if (death_duration_mod > 1)
-            to_chat(user, span_changeling(span_bold(I18n.T("Our body has sustained severe damage, and will take []longer to regenerate.", death_duration_mod >= 5 ? I18n.T("far ") : ""))));
+            to_chat(user, span_changeling(span_bold(I18n.T(Tx.our_body_has_sustained_severe_damage_and, death_duration_mod >= 5 ? I18n.T(Tx.far) : ""))));
         return TRUE;
     }
 
@@ -114,7 +115,7 @@ public partial class datum_action_changeling_fakedeath : datum_action_changeling
             return;
 
         source.cure_fakedeath(CHANGELING_TRAIT);
-        to_chat(source, span_changeling(I18n.T("We exit our stasis early.")));
+        to_chat(source, span_changeling(I18n.T(Tx.we_exit_our_stasis_early)));
         Waiting.NoSleep(reset_chemical_cost());
     }
 
@@ -131,7 +132,7 @@ public partial class datum_action_changeling_fakedeath : datum_action_changeling
         float flags_to_heal = Dm.bitor(Dm.bitor(Dm.bitor(HEAL_DAMAGE, HEAL_BODY), HEAL_STATUS), HEAL_CC_STATUS);
         // but leave out limbs so we can do it specially
         await user.revive(Dm.bitand(flags_to_heal, Dm.bitnot(HEAL_LIMBS)));
-        to_chat(user, span_changeling(I18n.T("We have revived ourselves.")));
+        to_chat(user, span_changeling(I18n.T(Tx.we_have_revived_ourselves)));
 
         // headless changelings are funny
         if (!Dm.truthy(length(Dm.sub(user.get_missing_limbs(), revive__dont_regenerate))))
@@ -139,9 +140,9 @@ public partial class datum_action_changeling_fakedeath : datum_action_changeling
 
         playsound(user, Dm.resource("sound/effects/magic/demon_consume.ogg"), 50, TRUE);
         user.visible_message(
-            span_warning(I18n.T("[]'s missing limbs reform, making a loud, grotesque sound!", user)),
-            span_userdanger(I18n.T("Your limbs regrow, making a loud, crunchy sound and giving you great pain!")),
-            span_hear(I18n.T("You hear organic matter ripping and tearing!")));
+            span_warning(I18n.T(Tx.s_missing_limbs_reform_making_a_loud, user)),
+            span_userdanger(I18n.T(Tx.your_limbs_regrow_making_a_loud_crunchy)),
+            span_hear(I18n.T(Tx.you_hear_organic_matter_ripping_and_tear)));
         await user.emote("scream");
         // Manually call this (outside of revive/fullheal) so we can pass our blacklist
         await user.regenerate_limbs(revive__dont_regenerate);
@@ -159,7 +160,7 @@ public partial class datum_action_changeling_fakedeath : datum_action_changeling
         if (!HAS_TRAIT_FROM(user, TRAIT_DEATHCOMA, CHANGELING_TRAIT))
             return;
 
-        to_chat(user, span_changeling(I18n.T("We are ready to revive.")));
+        to_chat(user, span_changeling(I18n.T(Tx.we_are_ready_to_revive)));
         await enable_revive(user as mob_living);
     }
 
@@ -175,7 +176,7 @@ public partial class datum_action_changeling_fakedeath : datum_action_changeling
         //Confirmation for living changelings if they want to fake their death
         if (user.stat != DEAD)
         {
-            if (!Dm.eq(await tgui_alert(user, I18n.T("Are we sure we wish to fake our own death?"), I18n.T("Feign Death"), Dm.list(I18n.T("Yes"), I18n.T("No"))), I18n.T("Yes")))
+            if (!Dm.eq(await tgui_alert(user, I18n.T(Tx.are_we_sure_we_wish_to_fake), I18n.T(Tx.feign_death), Dm.list(I18n.T(Tx.yes), I18n.T(Tx.no))), I18n.T(Tx.yes)))
                 return null;
             if (QDELETED(user) || QDELETED(this) || !Dm.truthy(can_enter_stasis(user)))
                 return null;
@@ -203,7 +204,7 @@ public partial class datum_action_changeling_fakedeath : datum_action_changeling
     {
         if (HAS_TRAIT_FROM(user, TRAIT_DEATHCOMA, CHANGELING_TRAIT))
         {
-            user.balloon_alert(user, I18n.T("already reviving!"));
+            user.balloon_alert(user, I18n.T(Tx.already_reviving));
             return FALSE;
         }
         return TRUE;

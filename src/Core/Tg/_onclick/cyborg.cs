@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts._onclick_cyborg;
 
 namespace Anomaly.Core.Tg;
 
@@ -105,7 +106,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
             //while buckled, you can still connect to and control things like doors, but you can't use your modules
             if (buckled != null)
             {
-                to_chat(this, span_warning(I18n.T("You can't use modules while buckled to []!", buckled)));
+                to_chat(this, span_warning(I18n.T(Tx.you_cant_use_modules_while_buckled_to, buckled)));
                 return;
             }
 

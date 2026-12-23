@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_implants_implantpad;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,15 +30,15 @@ public partial class obj_item_implantpad : obj_item
         object dot = await base.examine(user, __extra);
         if (!Dm.truthy(inserted_case))
         {
-            Dm.append(ref dot, span_info(I18n.T("It is currently empty.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_is_currently_empty)));
             return dot;
         }
 
         if (Dm.truthy(await Adjacent(user)))
-            Dm.append(ref dot, span_info(I18n.T("It contains \\a [].", inserted_case)));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_contains, inserted_case)));
         else
-            Dm.append(ref dot, span_warning(I18n.T("There seems to be something inside it, but you can't quite tell what from here...")));
-        Dm.append(ref dot, span_info(I18n.T("Alt-click to remove [].", inserted_case)));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.there_seems_to_be_something_inside_it)));
+        Dm.append(ref dot, span_info(I18n.T(Tx.alt_click_to_remove, inserted_case)));
         return dot;
     }
 
@@ -60,7 +61,7 @@ public partial class obj_item_implantpad : obj_item
             return NONE;
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             return ITEM_INTERACT_BLOCKING;
-        user.balloon_alert(user, I18n.T("case inserted"));
+        user.balloon_alert(user, I18n.T(Tx.case_inserted));
         inserted_case = (obj_item_implantcase)tool;
         await update_static_data_for_all_viewers();
         update_appearance(UPDATE_ICON);
@@ -134,13 +135,13 @@ public partial class obj_item_implantpad : obj_item
     {
         if (!Dm.truthy(inserted_case))
         {
-            user.balloon_alert(user, I18n.T("no case inside!"));
+            user.balloon_alert(user, I18n.T(Tx.no_case_inside));
             return FALSE;
         }
         add_fingerprint(user);
         inserted_case.add_fingerprint(user);
         await user.put_in_hands(inserted_case);
-        user.balloon_alert(user, I18n.T("case removed"));
+        user.balloon_alert(user, I18n.T(Tx.case_removed));
         update_appearance(UPDATE_ICON);
         await update_static_data_for_all_viewers();
         return TRUE;
@@ -152,23 +153,23 @@ public partial class obj_item_implantpad : obj_item
     {
         if (!Dm.truthy(inserted_case))
         {
-            user.balloon_alert(user, I18n.T("no case inside!"));
+            user.balloon_alert(user, I18n.T(Tx.no_case_inside));
             return FALSE;
         }
         if (inserted_case.imp is not obj_item_implant_deathrattle)
         {
-            user.balloon_alert(user, I18n.T("incompatible implant!"));
+            user.balloon_alert(user, I18n.T(Tx.incompatible_implant));
             return FALSE;
         }
         obj_item_implant_deathrattle inserted_implant = (obj_item_implant_deathrattle)inserted_case.imp;
         datum_deathrattle_group current_group = inserted_implant.current_group;
         if (!Dm.truthy(current_group))
         {
-            user.balloon_alert(user, I18n.T("no active group!"));
+            user.balloon_alert(user, I18n.T(Tx.no_active_group));
             return FALSE;
         }
         saved_deathrattle_group = current_group;
-        user.balloon_alert(user, I18n.T("saved group []", current_group.name));
+        user.balloon_alert(user, I18n.T(Tx.saved_group, current_group.name));
         await update_static_data_for_all_viewers();
         return TRUE;
     }
@@ -179,27 +180,27 @@ public partial class obj_item_implantpad : obj_item
     {
         if (!Dm.truthy(inserted_case))
         {
-            user.balloon_alert(user, I18n.T("no case inside!"));
+            user.balloon_alert(user, I18n.T(Tx.no_case_inside));
             return FALSE;
         }
         if (!Dm.truthy(saved_deathrattle_group))
         {
-            user.balloon_alert(user, I18n.T("no saved deathrattle group!"));
+            user.balloon_alert(user, I18n.T(Tx.no_saved_deathrattle_group));
             return FALSE;
         }
         if (inserted_case.imp is not obj_item_implant_deathrattle)
         {
-            user.balloon_alert(user, I18n.T("incompatible implant!"));
+            user.balloon_alert(user, I18n.T(Tx.incompatible_implant));
             return FALSE;
         }
         obj_item_implant_deathrattle inserted_implant = (obj_item_implant_deathrattle)inserted_case.imp;
         if (!istype(saved_deathrattle_group, inserted_implant.deathrattle_group_type))
         {
-            user.balloon_alert(user, I18n.T("incompatible deathrattle group!"));
+            user.balloon_alert(user, I18n.T(Tx.incompatible_deathrattle_group));
             return FALSE;
         }
         saved_deathrattle_group.register(inserted_implant);
-        user.balloon_alert(user, I18n.T("registered to group []", saved_deathrattle_group.name));
+        user.balloon_alert(user, I18n.T(Tx.registered_to_group, saved_deathrattle_group.name));
         inserted_case.name = Dm.text("[] - []", Dm.initial(inserted_case, (obj_item_implantcase p) => p.name), saved_deathrattle_group.name);
         await update_static_data_for_all_viewers();
         return TRUE;
@@ -211,25 +212,25 @@ public partial class obj_item_implantpad : obj_item
     {
         if (!Dm.truthy(inserted_case))
         {
-            user.balloon_alert(user, I18n.T("no case inside!"));
+            user.balloon_alert(user, I18n.T(Tx.no_case_inside));
             return FALSE;
         }
         if (inserted_case.imp is not obj_item_implant_deathrattle)
         {
-            user.balloon_alert(user, I18n.T("incompatible implant!"));
+            user.balloon_alert(user, I18n.T(Tx.incompatible_implant));
             return FALSE;
         }
         obj_item_implant_deathrattle inserted_implant = (obj_item_implant_deathrattle)inserted_case.imp;
         if (Dm.truthy(inserted_implant.current_group))
         {
-            user.balloon_alert(user, I18n.T("group already set!"));
+            user.balloon_alert(user, I18n.T(Tx.group_already_set));
             return FALSE;
         }
         // init and save new group
         saved_deathrattle_group = Dm.@new(inserted_implant.deathrattle_group_type) as datum_deathrattle_group;
         // register current implant
         saved_deathrattle_group.register(inserted_implant);
-        user.balloon_alert(user, I18n.T("registered to new group []", saved_deathrattle_group.name));
+        user.balloon_alert(user, I18n.T(Tx.registered_to_new_group, saved_deathrattle_group.name));
         inserted_case.name += Dm.text(" - []", saved_deathrattle_group.name);
         await update_static_data_for_all_viewers();
         return TRUE;

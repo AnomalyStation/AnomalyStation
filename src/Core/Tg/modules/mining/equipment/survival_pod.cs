@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_equipment_survival_pod;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,7 +48,7 @@ public partial class obj_item_survivalcapsule : obj_item
     {
         var dot = (DmList)await base.examine(user, __extra);
         get_template();
-        Dm.append(ref dot, I18n.T("This capsule has the [] stored.", template.name));
+        Dm.append(ref dot, I18n.T(Tx.this_capsule_has_the_stored, template.name));
         Dm.append(ref dot, template.description);
         return dot;
     }
@@ -64,7 +65,7 @@ public partial class obj_item_survivalcapsule : obj_item
         if (Dm.truthy(used))
             return FALSE;
 
-        loc.visible_message(span_warning(I18n.T("[] begins to shake. Stand back!", this)));
+        loc.visible_message(span_warning(I18n.T(Tx.begins_to_shake_stand_back, this)));
         used = TRUE;
         _addtimer(Dm.@new<datum_callback>(this, nameof(expand), user), 5 * SECONDS, file: "code/modules/mining/equipment/survival_pod.dm", line: 57);
         if (iscarbon(user))
@@ -115,13 +116,13 @@ public partial class obj_item_survivalcapsule : obj_item
         switch (Dm.str(status))
         {
             case SHELTER_DEPLOY_BAD_AREA:
-                loc.visible_message(span_warning(I18n.T("[] will not function in this area.", this)));
+                loc.visible_message(span_warning(I18n.T(Tx.will_not_function_in_this_area, this)));
                 break;
             case SHELTER_DEPLOY_BAD_TURFS:
             case SHELTER_DEPLOY_ANCHORED_OBJECTS:
             case SHELTER_DEPLOY_OUTSIDE_MAP:
             case SHELTER_DEPLOY_BANNED_OBJECTS:
-                loc.visible_message(span_warning(I18n.T("[] doesn't have room to deploy! You need to clear a []x[] area!", this, template.width, template.height)));
+                loc.visible_message(span_warning(I18n.T(Tx.doesnt_have_room_to_deploy_you_need, this, template.width, template.height)));
                 break;
         }
         await DmTask.CompletedTask;
@@ -200,8 +201,8 @@ public partial class obj_item_gps_computer : obj_item_gps
         obj_item I = tool;
         await base.wrench_act(user, tool);
 
-        user.visible_message(span_warning(I18n.T("[] disassembles [].", user, this)),
-            span_notice(I18n.T("You start to disassemble []...", this)), span_hear(I18n.T("You hear clanking and banging noises.")));
+        user.visible_message(span_warning(I18n.T(Tx.disassembles, user, this)),
+            span_notice(I18n.T(Tx.you_start_to_disassemble, this)), span_hear(I18n.T(Tx.you_hear_clanking_and_banging_noises)));
         if (Dm.truthy(await I.use_tool(this, user, 20, volume: 50)))
         {
             Dm.@new<obj_item_gps>(loc);

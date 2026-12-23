@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_equipment_resonator;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,12 +21,12 @@ public partial class obj_item_resonator : obj_item
     {
         if (Dm.eq(mode, RESONATOR_MODE_AUTO))
         {
-            to_chat(user, span_info(I18n.T("You set the resonator's fields to detonate only after you hit one with it.")));
+            to_chat(user, span_info(I18n.T(Tx.you_set_the_resonators_fields_to_detonat)));
             mode = RESONATOR_MODE_MANUAL;
         }
         else
         {
-            to_chat(user, span_info(I18n.T("You set the resonator's fields to automatically detonate after 2 seconds.")));
+            to_chat(user, span_info(I18n.T(Tx.you_set_the_resonators_fields_to_automat)));
             mode = RESONATOR_MODE_AUTO;
         }
         return null;
@@ -149,7 +150,7 @@ public partial class obj_effect_temp_visual_resonance : obj_effect_temp_visual
                 if (Dm.truthy(creator._listen_lookup?[COMSIG_LIVING_RESONATOR_BURST]))
                     creator._SendSignal(COMSIG_LIVING_RESONATOR_BURST, Dm.list(creator, creator, attacked_living));
             }
-            to_chat(attacked_living, span_userdanger(I18n.T("[] ruptured with you in it!", this)));
+            to_chat(attacked_living, span_userdanger(I18n.T(Tx.ruptured_with_you_in_it, this)));
             Waiting.Detach(attacked_living.apply_damage(resonance_damage, BRUTE));
             if (!QDELETED(attacked_living))
             {
@@ -198,17 +199,17 @@ public partial class obj_item_resonator_upgraded : obj_item_resonator
     {
         if (Dm.eq(mode, RESONATOR_MODE_AUTO))
         {
-            to_chat(user, span_info(I18n.T("You set the resonator's fields to detonate only after you hit one with it.")));
+            to_chat(user, span_info(I18n.T(Tx.you_set_the_resonators_fields_to_detonat)));
             mode = RESONATOR_MODE_MANUAL;
         }
         else if (Dm.eq(mode, RESONATOR_MODE_MANUAL))
         {
-            to_chat(user, span_info(I18n.T("You set the resonator's fields to work as matrix traps.")));
+            to_chat(user, span_info(I18n.T(Tx.you_set_the_resonators_fields_to_work)));
             mode = RESONATOR_MODE_MATRIX;
         }
         else
         {
-            to_chat(user, span_info(I18n.T("You set the resonator's fields to automatically detonate after 2 seconds.")));
+            to_chat(user, span_info(I18n.T(Tx.you_set_the_resonators_fields_to_automat)));
             mode = RESONATOR_MODE_AUTO;
         }
         return null;

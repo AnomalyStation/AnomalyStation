@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_cleaning;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,7 +60,7 @@ public partial class datum_element_cleaning : datum_element
             {
                 Waiting.NoSleep(cleaned_human.wash(CLEAN_SCRUB));
                 Waiting.NoSleep(cleaned_human.regenerate_icons());
-                to_chat(cleaned_human, span_danger(I18n.T("[] cleans your face!", atom_movable)));
+                to_chat(cleaned_human, span_danger(I18n.T(Tx.cleans_your_face, atom_movable)));
             }
         }
     }

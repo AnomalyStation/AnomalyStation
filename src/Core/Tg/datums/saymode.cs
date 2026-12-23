@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_saymode;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,14 +53,14 @@ public partial class datum_saymode_changeling : datum_saymode
         if (Dm.truthy(user.mind?.has_antag_datum(typeof(datum_antagonist_fallen_changeling))))
         {
             // special message for you
-            to_chat(user, span_changeling(I18n.T("<b>We're cut off from the hivemind! We've lost everything! EVERYTHING!!</b>")));
+            to_chat(user, span_changeling(I18n.T(Tx.were_cut_off_from_the_hivemind_weve)));
             return FALSE;
         }
         if (!HAS_TRAIT(user, TRAIT_CHANGELING_HIVEMIND))
             return FALSE;
         if (Dm.truthy(is_muted(user)))
         {
-            to_chat(user, span_warning(I18n.T("The poison in the air hinders our ability to interact with the hivemind.")));
+            to_chat(user, span_warning(I18n.T(Tx.the_poison_in_the_air_hinders_our)));
             return FALSE;
         }
         return TRUE;
@@ -100,7 +101,7 @@ public partial class datum_saymode_changeling : datum_saymode
         object id = (ling_sender?.changelingID is var or__1 && Dm.truthy(or__1) ? (object)or__1 : user.real_name);
 
         user.log_talk(message, LOG_SAY, tag: Dm.text("[]", id));
-        string msg = span_changeling(I18n.T("<b>[]:</b> []", id, message));
+        string msg = span_changeling(I18n.T(Tx.text, id, message));
 
         // Send the message to our other changelings.
         foreach (mob ling_mob in Dm.each_cast<mob>(get_lings()))

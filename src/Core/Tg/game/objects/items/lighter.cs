@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_lighter;
 
 namespace Anomaly.Core.Tg;
 
@@ -57,9 +58,9 @@ public partial class obj_item_lighter : obj_item
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.num(get_fuel()) <= 0)
-            dot.Add(span_warning(I18n.T("It is out of lighter fluid! Refill it with welder fuel.")));
+            dot.Add(span_warning(I18n.T(Tx.it_is_out_of_lighter_fluid_refill)));
         else
-            dot.Add(span_notice(I18n.T("It contains [] units of fuel out of [].", get_fuel(), maximum_fuel)));
+            dot.Add(span_notice(I18n.T(Tx.it_contains_units_of_fuel_out_of, get_fuel(), maximum_fuel)));
         return dot;
     }
 
@@ -74,7 +75,7 @@ public partial class obj_item_lighter : obj_item
     // tg: code/game/objects/items/lighter.dm:83
     public virtual async DmTask on_intercepted_bullet(mob_living victim = null, obj_projectile bullet = null)
     {
-        victim.visible_message(span_warning(I18n.T("\\The [] shatters on []'s lighter!", bullet, victim)));
+        victim.visible_message(span_warning(I18n.T(Tx.shatters_on_s_lighter, bullet, victim)));
         playsound(victim, SFX_RICOCHET, 100, TRUE);
         Dm.@new<obj_effect_decal_cleanable_blood_oil>(get_turf(this));
         do_sparks(1, TRUE, this);
@@ -95,11 +96,11 @@ public partial class obj_item_lighter : obj_item
     {
         if (Dm.truthy(lit))
         {
-            user.visible_message(span_suicide(I18n.T("[] begins holding \\the []'s flame up to [] face! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.begins_holding_s_flame_up_to_face, user, this, user.p_their(), user.p_theyre())));
             playsound(this, Dm.resource("sound/items/tools/welder.ogg"), 50, TRUE);
             return FIRELOSS;
         }
-        user.visible_message(span_suicide(I18n.T("[] begins whacking []self with \\the []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_whacking_self_with_it_looks_like, user, user.p_them(), this, user.p_theyre())));
         return BRUTELOSS;
     }
 
@@ -129,7 +130,7 @@ public partial class obj_item_lighter : obj_item
     public override async DmTask<object> ignition_effect(atom A = null, mob user = null)
     {
         if (Dm.truthy(get_temperature()))
-            return span_infoplain(span_rose(I18n.T("With a single flick of [] wrist, [] smoothly lights [] with []. Damn [] cool.", user.p_their(), user, A, this, user.p_theyre())));
+            return span_infoplain(span_rose(I18n.T(Tx.with_a_single_flick_of_wrist_smoothly, user.p_their(), user, A, this, user.p_theyre())));
         return null;
     }
 
@@ -196,14 +197,14 @@ public partial class obj_item_lighter : obj_item
             if (Dm.truthy(fancy))
             {
                 user.visible_message(
-                    span_notice(I18n.T("You hear a quiet click, as [] shuts off [] without even looking at what [] doing. Wow.", user, this, user.p_theyre())),
-                    span_notice(I18n.T("You quietly shut off [] without even looking at what you're doing. Wow.", this)));
+                    span_notice(I18n.T(Tx.you_hear_a_quiet_click_as_shuts, user, this, user.p_theyre())),
+                    span_notice(I18n.T(Tx.you_quietly_shut_off_without_even_lookin, this)));
             }
             else
             {
                 user.visible_message(
-                    span_notice(I18n.T("[] quietly shuts off [].", user, this)),
-                    span_notice(I18n.T("You quietly shut off [].", this)));
+                    span_notice(I18n.T(Tx.quietly_shuts_off, user, this)),
+                    span_notice(I18n.T(Tx.you_quietly_shut_off, this)));
             }
             return null;
         }
@@ -216,8 +217,8 @@ public partial class obj_item_lighter : obj_item
         if (Dm.truthy(fancy))
         {
             user.visible_message(
-                span_notice(I18n.T("Without even breaking stride, [] flips open and lights [] in one smooth movement.", user, this)),
-                span_notice(I18n.T("Without even breaking stride, you flip open and light [] in one smooth movement.", this)));
+                span_notice(I18n.T(Tx.without_even_breaking_stride_flips_open, user, this)),
+                span_notice(I18n.T(Tx.without_even_breaking_stride_you_flip_op, this)));
             return null;
         }
 
@@ -237,16 +238,16 @@ public partial class obj_item_lighter : obj_item
         if (hand_protected || prob(75))
         {
             user.visible_message(
-                span_notice(I18n.T("After a few attempts, [] manages to light [].", user, this)),
-                span_notice(I18n.T("After a few attempts, you manage to light [].", this)));
+                span_notice(I18n.T(Tx.after_a_few_attempts_manages_to_light, user, this)),
+                span_notice(I18n.T(Tx.after_a_few_attempts_you_manage_to, this)));
             return null;
         }
 
         object hitzone = Dm.eq(user.held_index_to_dir(user.active_hand_index), "r") ? BODY_ZONE_PRECISE_R_HAND : BODY_ZONE_PRECISE_L_HAND;
         await ((mob_living)user).apply_damage(5, BURN, hitzone);
         user.visible_message(
-            span_warning(I18n.T("After a few attempts, [] manages to light [] - however, [] burn[] [] finger in the process.", user, this, user.p_they(), user.p_s(), user.p_their())),
-            span_warning(I18n.T("You burn yourself while lighting the lighter!")));
+            span_warning(I18n.T(Tx.after_a_few_attempts_manages_to_light_2, user, this, user.p_they(), user.p_s(), user.p_their())),
+            span_warning(I18n.T(Tx.you_burn_yourself_while_lighting_the_lig)));
         await ((mob_living)user).add_mood_event("burnt_thumb", typeof(datum_mood_event_burnt_thumb));
         return null;
     }
@@ -268,7 +269,7 @@ public partial class obj_item_lighter : obj_item
             return await base.attack__proc(target_mob, user, modifiers, attack_modifiers, __extra);
 
         if (Dm.truthy(cig.lit))
-            to_chat(user, span_warning(I18n.T("\\The [] is already lit!", cig)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_lit, cig)));
         if (target_mob == user)
         {
             await cig.attempt_light(user, this);
@@ -276,9 +277,9 @@ public partial class obj_item_lighter : obj_item
         }
 
         if (Dm.truthy(fancy))
-            await cig.attempt_light(user, this, span_rose(I18n.T("[] whips \\the [] out and holds it for []. [] arm is as steady as the unflickering flame [] light[] \\the [] with.", user, this, target_mob, user.p_Their(), user.p_they(), user.p_s(), cig)));
+            await cig.attempt_light(user, this, span_rose(I18n.T(Tx.whips_out_and_holds_it_for_arm, user, this, target_mob, user.p_Their(), user.p_they(), user.p_s(), cig)));
         else
-            await cig.attempt_light(user, this, span_notice(I18n.T("[] holds \\the [] out for [], and lights [] [].", user, this, target_mob, target_mob.p_their(), cig.name)));
+            await cig.attempt_light(user, this, span_notice(I18n.T(Tx.holds_out_for_and_lights, user, this, target_mob, target_mob.p_their(), cig.name)));
         return null;
     }
 
@@ -288,12 +289,12 @@ public partial class obj_item_lighter : obj_item
     {
         if (!Dm.truthy(lit))
         {
-            to_chat(user, span_warning(I18n.T("[] has to be on to complete this task!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.has_to_be_on_to_complete_this, this)));
             return FALSE;
         }
         if (Dm.lt(get_fuel(), amount))
         {
-            to_chat(user, span_warning(I18n.T("You need more welding fuel to complete this task!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_more_welding_fuel_to_complete)));
             return FALSE;
         }
         if (heat < Dm.num(heat_required))
@@ -401,7 +402,7 @@ public partial class obj_item_lighter_greyscale : obj_item_lighter
     public override async DmTask<object> ignition_effect(atom A = null, mob user = null)
     {
         if (Dm.truthy(get_temperature()))
-            return span_notice(I18n.T("After some fiddling, [] manages to light [] with [].", user, A, this));
+            return span_notice(I18n.T(Tx.after_some_fiddling_manages_to_light_wit, user, A, this));
         return null;
     }
 }
@@ -428,7 +429,7 @@ public partial class obj_item_lighter_mime : obj_item_lighter
     // tg: code/game/objects/items/lighter.dm:362
     public override async DmTask<object> ignition_effect(atom A = null, mob user = null)
     {
-        return span_infoplain(I18n.T("[] lifts \\the [] to the [], which miraculously lights!", user, this, A));
+        return span_infoplain(I18n.T(Tx.lifts_to_the_which_miraculously_lights, user, this, A));
     }
 }
 
@@ -459,7 +460,7 @@ public partial class obj_item_lighter_bright : obj_item_lighter
     {
         if (Dm.truthy(get_temperature()))
         {
-            object dot = span_infoplain(span_rose(I18n.T("[] lifts the [] to the [], igniting it with a brilliant flash of light!", user, this, A)));
+            object dot = span_infoplain(span_rose(I18n.T(Tx.lifts_the_to_the_igniting_it_with, user, this, A)));
             mob_living current_viewer = (mob_living)user;
             await current_viewer.flash_act(4);
             return dot;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_assembly_doorcontrol;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,16 +51,16 @@ public partial class obj_item_assembly_control : obj_item_assembly
         object dot = null;
         dot = await base.examine(user, __extra);
         if (Dm.truthy(generically_adjustable))
-            Dm.append(ref dot, span_notice(I18n.T("You can use a [] to adjust its ID.", EXAMINE_HINT(I18n.T("multitool")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_use_a_to_adjust_its, EXAMINE_HINT(I18n.T(Tx.multitool)))));
 
         if (Dm.truthy(copyable))
-            Dm.append(ref dot, span_notice(I18n.T("You can interact with another controller to copy its ID.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_interact_with_another_controller)));
 
         if (!Dm.truthy(id))
             return dot;
 
         if (!Dm.eq(id, -1))
-            Dm.append(ref dot, span_notice(I18n.T("Its channel ID is '[]'.", id)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_channel_id_is, id)));
         return dot;
     }
 
@@ -69,11 +70,11 @@ public partial class obj_item_assembly_control : obj_item_assembly
         if (!Dm.truthy(generically_adjustable))
             return null;
 
-        object change_id = await tgui_input_number(user, I18n.T("Set the []'s ID", name), I18n.T("Controller ID"), id, 100);
+        object change_id = await tgui_input_number(user, I18n.T(Tx.set_the_s_id, name), I18n.T(Tx.controller_id), id, 100);
         if (!Dm.truthy(change_id) || QDELETED(user) || QDELETED(this) || !Dm.truthy(await usr.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
             return null;
         id = change_id;
-        to_chat(user, span_notice(I18n.T("You change the ID to [].", id)));
+        to_chat(user, span_notice(I18n.T(Tx.you_change_the_id_to, id)));
         return null;
     }
 
@@ -87,7 +88,7 @@ public partial class obj_item_assembly_control : obj_item_assembly
         if (interacting_with is obj_item_assembly_control other)
         {
             id = other.id;
-            balloon_alert(user, I18n.T("id changed"));
+            balloon_alert(user, I18n.T(Tx.id_changed));
             return ITEM_INTERACT_SUCCESS;
         }
         return dot;
@@ -112,7 +113,7 @@ public partial class obj_item_assembly_control_blast_door : obj_item_assembly_co
         object dot = null;
         dot = await base.examine(user, __extra);
         if (Dm.truthy(id) && Dm.eq(id, -1))
-            Dm.append(ref dot, span_notice(I18n.T("Interact with a blast door or shutter to generate a new ID")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.interact_with_a_blast_door_or_shutter)));
         return dot;
     }
 
@@ -132,7 +133,7 @@ public partial class obj_item_assembly_control_blast_door : obj_item_assembly_co
             Dm.append(display_ids, Dm.str(door_area.name) + "(" + Dm.str(M.id) + ")");
         }
 
-        object change_id = await tgui_input_list(user, I18n.T("Set Controller ID"), I18n.T("Controller ID"), display_ids);
+        object change_id = await tgui_input_list(user, I18n.T(Tx.set_controller_id), I18n.T(Tx.controller_id), display_ids);
         if (!Dm.truthy(change_id) || QDELETED(user) || QDELETED(this) || !Dm.truthy(await user.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
             return null;
 
@@ -147,11 +148,11 @@ public partial class obj_item_assembly_control_blast_door : obj_item_assembly_co
             else
                 id = Dm.copytext(change_id, start, end);
         }
-        balloon_alert(user, I18n.T("id changed"));
+        balloon_alert(user, I18n.T(Tx.id_changed));
         if (!Dm.eq(id, -1))
-            to_chat(user, span_notice(I18n.T("You change the ID to [].", id)));
+            to_chat(user, span_notice(I18n.T(Tx.you_change_the_id_to, id)));
         else
-            to_chat(user, span_notice(I18n.T("You now must interact with a pod door to generate a unique ID.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_now_must_interact_with_a_pod)));
         return null;
     }
 

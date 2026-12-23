@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_moon_lunatic;
 
 namespace Anomaly.Core.Tg;
 
@@ -54,14 +55,14 @@ public partial class datum_antagonist_lunatic : datum_antagonist
         lunatic_obj.master = heretic_master;
         lunatic_obj.update_explanation_text();
 
-        to_chat(owner, span_boldnotice(I18n.T("Ruin the lie, save the truth through obeying [] the ringleader!", heretic_master)));
+        to_chat(owner, span_boldnotice(I18n.T(Tx.ruin_the_lie_save_the_truth_through, heretic_master)));
     }
 
     // tg: code/modules/antagonists/heretic/moon_lunatic.dm:60
     public override async DmTask<object> apply_innate_effects(mob_living mob_override = null)
     {
         mob_living our_mob = mob_override ?? owner.current as mob_living;
-        await handle_clown_mutation(our_mob, I18n.T("Ancient knowledge from the moon has allowed you to overcome your clownish nature, allowing you to wield weapons without harming yourself."));
+        await handle_clown_mutation(our_mob, I18n.T(Tx.ancient_knowledge_from_the_moon_has_allo));
         our_mob.add_faction(FACTION_HERETIC);
         add_team_hud(our_mob, typeof(datum_antagonist_lunatic));
         ADD_TRAIT(our_mob, TRAIT_MADNESS_IMMUNE, REF(this));
@@ -87,10 +88,10 @@ public partial class datum_objective_lunatic : datum_objective
         base.update_explanation_text();
         if (Dm.truthy(is_master))
         {
-            explanation_text = I18n.T("Lead your lunatics to further your own goals!");
+            explanation_text = I18n.T(Tx.lead_your_lunatics_to_further_your_own);
             return;
         }
-        explanation_text = I18n.T("Assist your ringleader [], do not harm fellow lunatics", master);
+        explanation_text = I18n.T(Tx.assist_your_ringleader_do_not_harm_fello, master);
     }
 }
 

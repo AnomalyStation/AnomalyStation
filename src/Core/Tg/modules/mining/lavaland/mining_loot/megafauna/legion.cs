@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_lavaland_mining_loot_megafauna_legion;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,10 +24,10 @@ public partial class obj_item_storm_staff : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("It has [] charges remaining.", thunder_charges)));
-        Dm.append(ref dot, span_notice(I18n.T("Use it in hand to dispel storms.")));
-        Dm.append(ref dot, span_notice(I18n.T("Use it on targets to summon thunderbolts from the sky.")));
-        Dm.append(ref dot, span_notice(I18n.T("The thunderbolts are boosted if in an area with weather effects.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_charges_remaining, thunder_charges)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.use_it_in_hand_to_dispel_storms)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.use_it_on_targets_to_summon_thunderbolts)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_thunderbolts_are_boosted_if_in_an)));
         return dot;
     }
 
@@ -37,7 +38,7 @@ public partial class obj_item_storm_staff : obj_item
         turf user_turf = get_turf(user);
         if (user_area == null || user_turf == null || Dm.truthy(is_type_in_list(user_area, excluded_areas)))
         {
-            to_chat(user, span_warning(I18n.T("Something is preventing you from using the staff here.")));
+            to_chat(user, span_warning(I18n.T(Tx.something_is_preventing_you_from_using_t)));
             return null;
         }
         datum_weather affected_weather = null;
@@ -53,22 +54,22 @@ public partial class obj_item_storm_staff : obj_item
             return null;
         if (affected_weather.stage == END_STAGE)
         {
-            balloon_alert(user, I18n.T("already ended!"));
+            balloon_alert(user, I18n.T(Tx.already_ended));
             return null;
         }
         if (affected_weather.stage == WIND_DOWN_STAGE)
         {
-            balloon_alert(user, I18n.T("already ending!"));
+            balloon_alert(user, I18n.T(Tx.already_ending));
             return null;
         }
-        balloon_alert(user, I18n.T("you hold the staff up..."));
+        balloon_alert(user, I18n.T(Tx.you_hold_the_staff_up));
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, this)))
         {
-            balloon_alert(user, I18n.T("interrupted!"));
+            balloon_alert(user, I18n.T(Tx.interrupted));
             return null;
         }
-        user.visible_message(span_warning(I18n.T("[] holds [] skywards as an orange beam travels into the sky!", user, this)),
-            span_notice(I18n.T("You hold [] skyward, dispelling the storm!", this)));
+        user.visible_message(span_warning(I18n.T(Tx.holds_skywards_as_an_orange_beam_travels, user, this)),
+            span_notice(I18n.T(Tx.you_hold_skyward_dispelling_the_storm, this)));
         playsound(user, Dm.resource("sound/effects/magic/staff_change.ogg"), 200, FALSE);
         object old_color = user.color;
         user.color = Dm.list(340f / 255, 240f / 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0);
@@ -99,24 +100,24 @@ public partial class obj_item_storm_staff : obj_item
     {
         if (!Dm.truthy(thunder_charges))
         {
-            balloon_alert(user, I18n.T("needs to charge!"));
+            balloon_alert(user, I18n.T(Tx.needs_to_charge));
             return FALSE;
         }
         turf target_turf = get_turf(target);
         area target_area = get_area(target) as area;
         if (target_turf == null || target_area == null || Dm.truthy(is_type_in_list(target_area, excluded_areas)))
         {
-            balloon_alert(user, I18n.T("can't bolt here!"));
+            balloon_alert(user, I18n.T(Tx.cant_bolt_here));
             return FALSE;
         }
         if (Dm.@in(target_turf, targeted_turfs))
         {
-            balloon_alert(user, I18n.T("already targeted!"));
+            balloon_alert(user, I18n.T(Tx.already_targeted));
             return FALSE;
         }
         if (HAS_TRAIT(user, TRAIT_PACIFISM))
         {
-            balloon_alert(user, I18n.T("you don't want to harm!"));
+            balloon_alert(user, I18n.T(Tx.you_dont_want_to_harm));
             return FALSE;
         }
         bool power_boosted = false;
@@ -132,7 +133,7 @@ public partial class obj_item_storm_staff : obj_item
         }
         playsound(this, Dm.resource("sound/effects/magic/lightningshock.ogg"), 10, TRUE, extrarange: SILENCED_SOUND_EXTRARANGE, falloff_distance: 0);
         Dm.append(ref targeted_turfs, target_turf);
-        balloon_alert(user, I18n.T("you aim at []...", target_turf));
+        balloon_alert(user, I18n.T(Tx.you_aim_at, target_turf));
         Dm.@new<obj_effect_temp_visual_telegraphing_circle>(target_turf);
         _addtimer(Dm.@new<datum_callback>(this, nameof(throw_thunderbolt), target_turf, power_boosted ? TRUE : FALSE), 1.5f * SECONDS, file: "code/modules/mining/lavaland/mining_loot/megafauna/legion.dm", line: 99);
         thunder_charges--;
@@ -169,7 +170,7 @@ public partial class obj_item_storm_staff : obj_item
             Dm.@new<obj_effect_temp_visual_electricity>(turf);
             foreach (mob_living hit_mob in Dm.each<mob_living>(turf))
             {
-                to_chat(hit_mob, span_userdanger(I18n.T("You've been struck by lightning!")));
+                to_chat(hit_mob, span_userdanger(I18n.T(Tx.youve_been_struck_by_lightning)));
                 await hit_mob.electrocute_act(15 * (isanimal_or_basicmob(hit_mob) ? 3 : 1) * (turf == target ? 2 : 1) * (Dm.truthy(boosted) ? 2 : 1), this, flags: Dm.bitor(SHOCK_TESLA, SHOCK_NOSTUN));
             }
 
@@ -177,7 +178,7 @@ public partial class obj_item_storm_staff : obj_item
                 await hit_thing.take_damage(20, BURN, ENERGY, FALSE);
         }
         playsound(target, Dm.resource("sound/effects/magic/lightningbolt.ogg"), 100, TRUE);
-        target.visible_message(span_danger(I18n.T("A thunderbolt strikes []!", target)));
+        target.visible_message(span_danger(I18n.T(Tx.a_thunderbolt_strikes, target)));
         await explosion(target, light_impact_range: Dm.truthy(boosted) ? 1 : 0, flame_range: Dm.truthy(boosted) ? 2 : 1, silent: TRUE);
     }
 }

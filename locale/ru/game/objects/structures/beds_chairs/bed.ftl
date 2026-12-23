@@ -1,0 +1,64 @@
+# BandaStation: code/game/objects/structures/tables_racks.dm
+lays-down-on = { $a1 } ложится на { CASE($a2, "acc") }.
+# BandaStation: code/game/objects/structures/tables_racks.dm
+you-lay-down-on = Вы ложитесь на { CASE($a1, "acc") }.
+# BandaStation: code/game/objects/structures/tables_racks.dm
+lays-down-on-2 = { $a1 } кладёт { CASE($a2, "acc") } на { CASE($a3, "acc") }.
+# BandaStation: code/game/objects/structures/tables_racks.dm
+lays-you-down-on = { $a1 } кладёт вас на { CASE($a2, "acc") }.
+# BandaStation: code/game/objects/structures/tables_racks.dm
+gets-up-from = { $a1 } встаёт с { CASE($a2, "gen") }.
+# BandaStation: code/game/objects/structures/tables_racks.dm
+you-get-up-from = Вы встаёте с { CASE($a1, "gen") }.
+# BandaStation: code/game/objects/structures/tables_racks.dm
+pulls-up-from = { $a1 } отстёгивает { CASE($a2, "acc") } с { CASE($a3, "gen") }.
+# BandaStation: code/game/objects/structures/tables_racks.dm
+pulls-you-up-from = { $a1 } отстёгивает вас с { CASE($a2, "gen") }.
+# BandaStation: code/game/objects/structures/tables_racks.dm
+its-held-together-by-a-couple-of = Он скрепляется парой <b>болтов</b>.
+# machine draft
+the-brakes-are-applied-they-can-be = Тормоза включены. Их можно отпустить Alt-кликом.
+# machine draft
+the-brakes-can-be-applied-with-an = Тормоза можно включить Alt-кликом.
+# machine draft
+you-can-fold-it-up-with-a = Это можно сложить щелчком правой кнопки.
+# machine draft
+brakes = тормоза { CASE($a1, "gen") }
+# machine draft
+applied = применено
+# machine draft
+released = отпущено
+# machine draft
+you-already-have-a-medical-bed-docked = У вас уже пристыкована медицинская кровать!
+# machine draft
+unbuckles-all-creatures-from = { CAPITALIZE(CASE($a1, "nom")) } отстёгивает всех существ от { CASE($a2, "gen") }.
+# machine draft
+collects = { CAPITALIZE(CASE($a1, "nom")) } собирает { CASE($a2, "acc") }.
+# machine draft
+you-collect = Вы собираете { CASE($a1, "acc") }.
+# machine draft
+collapses = { CAPITALIZE(CASE($a1, "nom")) } складывает { CASE($a2, "acc") }.
+# machine draft
+you-collapse = Вы складываете { CASE($a1, "acc") }.
+# machine draft
+already-has-a-roller-bed-loaded = В { CASE($a1, "acc") } уже загружена каталка!
+# machine draft
+loads = { CAPITALIZE(CASE($a1, "nom")) } заряжает { CASE($a2, "acc") }.
+# machine draft
+you-load-into = Вы загружаете { CASE($a1, "acc") } в { CASE($a2, "acc") }.
+# machine draft
+the-dock-is = Док { $a1 }.
+# machine draft
+loaded = заряжено
+# machine draft
+empty = пусто
+# machine draft
+deploys = { CAPITALIZE(CASE($a1, "nom")) } разворачивает { CASE($a2, "acc") }.
+# machine draft
+you-deploy = Вы разворачиваете { CASE($a1, "acc") }.
+# machine draft
+the-dock-is-empty = Док пуст!
+# machine draft
+s-bed = кровать { CASE($a1, "gen") }
+# machine draft
+s-bed-looks-comfy = Кровать { CASE($a1, "gen") }! Выглядит удобно.

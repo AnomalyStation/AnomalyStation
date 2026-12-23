@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_radio_headset;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,7 +48,7 @@ public partial class obj_item_radio_headset : obj_item_radio
     // tg: code/game/objects/items/devices/radio/headset.dm:44
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins putting \\the []'s antenna up [] nose! It looks like [] trying to give []self cancer!", user, this, user.p_their(), user.p_theyre(), user.p_them())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_putting_s_antenna_up_nose_it, user, this, user.p_their(), user.p_theyre(), user.p_them())));
         return TOXLOSS;
     }
 
@@ -58,15 +59,15 @@ public partial class obj_item_radio_headset : obj_item_radio
 
         if (!Dm.truthy(Dm.bitand(item_flags, IN_INVENTORY)) || loc != user)
         {
-            Dm.append(ref dot, span_notice(I18n.T("A small screen on the headset flashes, it's too small to read without holding or wearing the headset.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.a_small_screen_on_the_headset_flashes)));
             return dot;
         }
 
         // construction of frequency description
         DmList available_channels = Dm.list();
-        Dm.append(ref available_channels, I18n.T("<li><b>[]</b> for the currently tuned frequency</li>", span_radio(RADIO_KEY_COMMON)));
+        Dm.append(ref available_channels, I18n.T(Tx.for_the_currently_tuned_frequency, span_radio(RADIO_KEY_COMMON)));
         if (Dm.truthy(Dm.bitand(special_channels, RADIO_SPECIAL_BINARY)))
-            Dm.append(ref available_channels, I18n.T("<li><b>[] for []</b></li>", span_binarysay(MODE_TOKEN_BINARY), span_binarysay(Dm.str(capitalize(MODE_BINARY)))));
+            Dm.append(ref available_channels, I18n.T(Tx.@for, span_binarysay(MODE_TOKEN_BINARY), span_binarysay(Dm.str(capitalize(MODE_BINARY)))));
 
         for (float i = 1, i__end = Dm.num(length(channels)); i <= i__end; i++)
         {
@@ -75,16 +76,16 @@ public partial class obj_item_radio_headset : obj_item_radio
             object channel_span_class = get_radio_span(GLOB.default_radio_channels[channel_name]);
 
             if (i == 1)
-                Dm.append(ref available_channels, I18n.T("<li><b>[]</b> or <b>[]</b> for <b>[]</b></li>", span_class(channel_span_class, MODE_TOKEN_DEPARTMENT), span_class(channel_span_class, channel_token), span_class(channel_span_class, channel_name)));
+                Dm.append(ref available_channels, I18n.T(Tx.or_for, span_class(channel_span_class, MODE_TOKEN_DEPARTMENT), span_class(channel_span_class, channel_token), span_class(channel_span_class, channel_name)));
             else
-                Dm.append(ref available_channels, I18n.T("<li><b>[]</b> for <b>[]</b></li>", span_class(channel_span_class, channel_token), span_class(channel_span_class, channel_name)));
+                Dm.append(ref available_channels, I18n.T(Tx.for_2, span_class(channel_span_class, channel_token), span_class(channel_span_class, channel_name)));
         }
 
-        Dm.append(ref dot, span_notice(I18n.T("A small screen on the headset displays the following available frequencies:")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.a_small_screen_on_the_headset_displays)));
         Dm.append(ref dot, span_notice(Dm.text("<ul style='display:inline-block; margin: 0; list-style: square;'>[]</ul>", available_channels.Join("", 1, 0))));
 
         if (Dm.truthy(command))
-            Dm.append(ref dot, span_info(I18n.T("<b>Alt-click</b> to toggle the high-volume mode.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.alt_click_to_toggle_the_high_volume)));
         return dot;
     }
 
@@ -265,20 +266,20 @@ public partial class obj_item_radio_headset : obj_item_radio
 
         if (Dm.truthy(keyslot2))
         {
-            loc.balloon_alert(user, I18n.T("cannot hold a third key!"));
+            loc.balloon_alert(user, I18n.T(Tx.cannot_hold_a_third_key));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(await user.transferItemToLoc(key, this)))
         {
-            loc.balloon_alert(user, I18n.T("cannot install!"));
+            loc.balloon_alert(user, I18n.T(Tx.cannot_install));
             return ITEM_INTERACT_BLOCKING;
         }
 
         keyslot2 = key;
         recalculateChannels();
         playsound(this, Dm.resource("sound/machines/click.ogg"), 50, TRUE);
-        loc.balloon_alert(user, I18n.T("encryption key installed"));
+        loc.balloon_alert(user, I18n.T(Tx.encryption_key_installed));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -338,7 +339,7 @@ public partial class obj_item_radio_headset : obj_item_radio
         if (!(user is mob_living) || !Dm.truthy(command))
             return CLICK_ACTION_BLOCKING;
         use_command = Dm.num(!Dm.truthy(use_command));
-        to_chat(user, span_notice(I18n.T("You toggle high-volume mode [].", Dm.truthy(use_command) ? "on" : "off")));
+        to_chat(user, span_notice(I18n.T(Tx.you_toggle_high_volume_mode, Dm.truthy(use_command) ? "on" : "off")));
         return CLICK_ACTION_SUCCESS;
     }
 }
@@ -410,7 +411,7 @@ public partial class obj_item_radio_headset_headset_cargo_mining : obj_item_radi
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Waiting.NoSleep(AddComponent(typeof(datum_component_callouts), ITEM_SLOT_EARS, Dm.named("examine_text", span_info(I18n.T("Use ctrl-click to enable or disable callouts."))), Dm.named("active", FALSE)));
+        Waiting.NoSleep(AddComponent(typeof(datum_component_callouts), ITEM_SLOT_EARS, Dm.named("examine_text", span_info(I18n.T(Tx.use_ctrl_click_to_enable_or_disable))), Dm.named("active", FALSE)));
         return dot;
     }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_equipment_monster_organs_rush_gland;
 
 namespace Anomaly.Core.Tg;
 
@@ -76,7 +77,7 @@ public partial class datum_status_effect_lobster_rush : datum_status_effect
         ADD_TRAIT(owner, TRAIT_TENTACLE_IMMUNE, TRAIT_STATUS_EFFECT(id));
         owner.add_movespeed_mod_immunities(id, typeof(datum_movespeed_modifier_damage_slowdown));
         await owner.add_movespeed_modifier(typeof(datum_movespeed_modifier_status_effect_lobster_rush));
-        to_chat(owner, span_notice(I18n.T("You feel your blood pumping!")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_feel_your_blood_pumping)));
         return dot;
     }
 
@@ -88,7 +89,7 @@ public partial class datum_status_effect_lobster_rush : datum_status_effect
         REMOVE_TRAIT(owner, TRAIT_TENTACLE_IMMUNE, TRAIT_STATUS_EFFECT(id));
         owner.remove_movespeed_modifier(typeof(datum_movespeed_modifier_status_effect_lobster_rush));
         owner.remove_movespeed_mod_immunities(id, typeof(datum_movespeed_modifier_damage_slowdown));
-        to_chat(owner, span_notice(I18n.T("Your pulse returns to normal.")));
+        to_chat(owner, span_notice(I18n.T(Tx.your_pulse_returns_to_normal)));
         return dot;
     }
 
@@ -113,7 +114,7 @@ public partial class datum_status_effect_lobster_rush : datum_status_effect
         if (Dm.truthy(lavaland_equipment_pressure_check(get_turf(source))))
             return;
         smack_into(source);
-        source.visible_message(span_warning(I18n.T("[] crashes into []!", source, target)));
+        source.visible_message(span_warning(I18n.T(Tx.crashes_into, source, target)));
         if (isliving(target))
             smack_into(target as mob_living);
         qdel(this);

@@ -1,0 +1,16 @@
+likely-dog = Likely Dog...
+praise-the-dog = Praise the Dog!
+dog-ahead = Dog ahead.
+could-this-be-a-dog = Could this be a Dog?
+its-tree-seems-to-be-all-withered = Its tree seems to be all withered...
+pest-killing = pest killing
+plant-healing = plant healing
+plant-mutating = plant mutating
+its-tree-seems-to-be-exuding-properties = Its tree seems to be exuding { $a1 } properties... which { $a2 }.
+seems-to-be-fully-grown = seems to be fully grown
+is-yet-to-develop = is yet to develop
+empty = empty!
+its-dead = its dead!
+refuses-to-drink = refuses to drink!
+drinks-happily = drinks happily
+spits-out-some-food = spits out some food

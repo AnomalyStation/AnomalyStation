@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_grafts;
 
 namespace Anomaly.Core.Tg;
 
@@ -82,5 +83,5 @@ public sealed partial class TgState
     // tg: code/modules/hydroponics/grafts.dm:37  Initialize's var/static/list/hovering_item_typechecks
     internal DmList obj_item_graft__Initialize__hovering_item_typechecks = Dm.list(
         Dm.kv(typeof(obj_item_plant_analyzer), Dm.list(
-            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T("Scan graft")))));
+            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.scan_graft)))));
 }

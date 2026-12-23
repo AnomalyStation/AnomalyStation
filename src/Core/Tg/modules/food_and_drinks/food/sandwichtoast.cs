@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_food_sandwichtoast;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,7 +46,7 @@ public partial class obj_item_food_sandwich_death : obj_item_food_sandwich
             return dot;
         if (Dm.eq(check_liked(user as mob_living_carbon_human), FOOD_LIKED))
             return dot;
-        to_chat(user, span_warning(I18n.T("You imagine yourself eating []. You feel a sudden sour taste in your mouth, and a horrible feeling that you've done something wrong.", this)));
+        to_chat(user, span_warning(I18n.T(Tx.you_imagine_yourself_eating_you_feel_a, this)));
         ((mob_living)user).adjust_disgust(33);
         return dot;
     }
@@ -73,14 +74,14 @@ public partial class obj_item_food_sandwich_death : obj_item_food_sandwich
         if (Dm.eq(check_liked(consumer), FOOD_LIKED))
             return;
         // I thought it didn't make sense for it to instantly kill you, so instead enjoy shitloads of toxin damage per bite.
-        balloon_alert(consumer, I18n.T("ate it wrong!"));
+        balloon_alert(consumer, I18n.T(Tx.ate_it_wrong));
         await consumer.ForceContractDisease(Dm.@new<datum_disease_death_sandwich_poisoning>());
     }
 
     // tg: code/modules/food_and_drinks/food/sandwichtoast.dm:320
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] starts to shove [] down [] throat the wrong way. It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.starts_to_shove_down_throat_the_wrong, user, this, user.p_their(), user.p_theyre())));
         qdel(this);
         await user.gib();
         return MANUAL_SUICIDE;

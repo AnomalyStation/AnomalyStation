@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_turfs_closed_minerals;
 
 namespace Anomaly.Core.Tg;
 
@@ -156,7 +157,7 @@ public partial class turf_closed_mineral : turf_closed
         exp_multiplier ??= 1;
         if (!ISADVANCEDTOOLUSER(user))
         {
-            to_chat(user, span_warning(I18n.T("You don't have the dexterity to do this!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_have_the_dexterity_to_do)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -249,7 +250,7 @@ public partial class turf_closed_mineral : turf_closed
         // TIMER_COOLDOWN_START(src, REF(user), mining_speed) (inline, rules 11.1 (f))
         LAZYSET(ref dm_datum_cold.cooldowns, REF(user), _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, REF(user)), mining_speed, file: "code/game/turfs/closed/minerals.dm", line: 264));
         object skill_modifier = (user.mind?.get_skill_modifier(typeof(datum_skill_mining), SKILL_SPEED_MODIFIER) is var or__1 && Dm.truthy(or__1) ? or__1 : 1);
-        balloon_alert(user, I18n.T("pulling out pieces..."));
+        balloon_alert(user, I18n.T(Tx.pulling_out_pieces));
         // TURF-IDENTITY: tg's src after the wait is the turf at this cell
         float cell_x = x, cell_y = y, cell_z = z;
         if (!Dm.truthy(await do_after(user, Dm.mul(mining_speed, skill_modifier), target: this)))
@@ -386,12 +387,12 @@ public partial class turf_closed_mineral_gibtonite : turf_closed_mineral
         float previous_stage = stage;
         if (istype(tool, typeof(obj_item_goliath_infuser_hammer)) && Dm.eq(stage, GIBTONITE_ACTIVE))
         {
-            user.visible_message(span_notice(I18n.T("[] digs [] to []...", user, tool, this)), span_notice(I18n.T("Your tendril hammer instictively digs and wraps around [] to stop it...", this)));
+            user.visible_message(span_notice(I18n.T(Tx.digs_to, user, tool, this)), span_notice(I18n.T(Tx.your_tendril_hammer_instictively_digs_an, this)));
             defuse(user);
         }
         else if (istype(tool, typeof(obj_item_mining_scanner)) || istype(tool, typeof(obj_item_t_scanner_adv_mining_scanner)) && Dm.eq(stage, GIBTONITE_ACTIVE))
         {
-            user.visible_message(span_notice(I18n.T("[] holds [] to []...", user, tool, this)), span_notice(I18n.T("You use [] to locate where to cut off the chain reaction and attempt to stop it...", tool)));
+            user.visible_message(span_notice(I18n.T(Tx.holds_to, user, tool, this)), span_notice(I18n.T(Tx.you_use_to_locate_where_to_cut, tool)));
             defuse(user);
         }
         // TURF-IDENTITY: the drill may replace this turf (cell read before)
@@ -400,7 +401,7 @@ public partial class turf_closed_mineral_gibtonite : turf_closed_mineral
         {
             await user.Immobilize(0.5f * SECONDS);
             await user.throw_at(get_ranged_target_turf(this, get_dir(this, user), 5) as atom, range: 5, speed: 3, spin: FALSE);
-            user.visible_message(span_danger(I18n.T("[] hit gibtonite with [], launching [] back!", user, tool.name, user.p_them())), span_danger(I18n.T("You've struck gibtonite! Your [] launched you back!", tool.name)));
+            user.visible_message(span_danger(I18n.T(Tx.hit_gibtonite_with_launching_back, user, tool.name, user.p_them())), span_danger(I18n.T(Tx.youve_struck_gibtonite_your_launched_you, tool.name)));
         }
         return dot;
     }
@@ -418,7 +419,7 @@ public partial class turf_closed_mineral_gibtonite : turf_closed_mineral
         name = "gibtonite deposit";
         desc = "An active gibtonite reserve. Run!";
         stage = GIBTONITE_ACTIVE;
-        visible_message(span_danger(I18n.T("There's gibtonite inside! It's going to explode!")));
+        visible_message(span_danger(I18n.T(Tx.theres_gibtonite_inside_its_going_to_exp)));
 
         object notify_admins = Dm.truthy(is_mining_level(z)) ? FALSE : TRUE;
 
@@ -468,7 +469,7 @@ public partial class turf_closed_mineral_gibtonite : turf_closed_mineral
         stage = GIBTONITE_STABLE;
         if (det_time < 0)
             det_time = 0;
-        visible_message(span_notice(I18n.T("The chain reaction stopped! The gibtonite had [] reactions left till the explosion!", det_time)));
+        visible_message(span_notice(I18n.T(Tx.the_chain_reaction_stopped_the_gibtonite, det_time)));
         if (defuser != null && Dm.truthy(defuser._listen_lookup?[COMSIG_LIVING_DEFUSED_GIBTONITE]))
             defuser._SendSignal(COMSIG_LIVING_DEFUSED_GIBTONITE, Dm.list(defuser, det_time));
     }
@@ -1177,7 +1178,7 @@ public partial class turf_closed_mineral_strong : turf_closed_mineral
     {
         if (!ishuman(user))
         {
-            to_chat(usr, span_warning(I18n.T("Only a more advanced species could break a rock such as this one!")));
+            to_chat(usr, span_warning(I18n.T(Tx.only_a_more_advanced_species_could_break)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -1185,7 +1186,7 @@ public partial class turf_closed_mineral_strong : turf_closed_mineral
         // (0 or 1) >= SKILL_LEVEL_MASTER and never true; kept as tg's (D86): gets_drilled turns an apprentice away instead
         if (Dm.not(user.mind?.get_skill_level(typeof(datum_skill_mining))) >= SKILL_LEVEL_MASTER)
         {
-            to_chat(usr, span_warning(I18n.T("The rock seems to be too strong to destroy. Maybe I can break it once I become a master miner.")));
+            to_chat(usr, span_warning(I18n.T(Tx.the_rock_seems_to_be_too_strong)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -1262,7 +1263,7 @@ public partial class turf_closed_mineral : turf_closed
     // tg: code/game/turfs/closed/minerals.dm:316
     public override async DmTask<object> attack_alien(mob_living_carbon user = null, DmList modifiers = null)
     {
-        balloon_alert(user, I18n.T("digging..."));
+        balloon_alert(user, I18n.T(Tx.digging));
         playsound(this, Dm.resource("sound/effects/break_stone.ogg"), 50, TRUE);
         if (Dm.truthy(await do_after(user, tool_mine_speed, target: this)))
             await gets_drilled(user);

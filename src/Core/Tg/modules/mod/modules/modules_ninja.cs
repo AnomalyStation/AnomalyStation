@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mod_modules_modules_ninja;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,7 +46,7 @@ public partial class obj_item_mod_module_stealth : obj_item_mod_module
     [SignalHandler]
     public virtual void unstealth(datum source = null)
     {
-        to_chat(mod.wearer, span_warning(I18n.T("[] gets discharged from contact!", this)));
+        to_chat(mod.wearer, span_warning(I18n.T(Tx.gets_discharged_from_contact, this)));
         do_sparks(2, TRUE, this);
         Waiting.NoSleep(drain_power(use_energy_cost));
         Waiting.NoSleep(deactivate());
@@ -230,9 +231,9 @@ public partial class obj_item_mod_module_hacker : obj_item_mod_module
     public virtual void charge_message(atom drained_atom = null, object drain_amount = null)
     {
         if (Dm.truthy(drain_amount))
-            to_chat(mod.wearer, span_notice(I18n.T("Gained <B>[]</B> units of energy from [].", drain_amount, drained_atom)));
+            to_chat(mod.wearer, span_notice(I18n.T(Tx.gained_units_of_energy_from, drain_amount, drained_atom)));
         else
-            to_chat(mod.wearer, span_warning(I18n.T("[] has run dry of energy, you must find another source!", drained_atom)));
+            to_chat(mod.wearer, span_warning(I18n.T(Tx.has_run_dry_of_energy_you_must, drained_atom)));
     }
 }
 
@@ -260,30 +261,30 @@ public partial class obj_item_mod_module_weapon_recall : obj_item_mod_module
             var weapon_to_link = mod.wearer.is_holding_item_of_type(accepted_type) as obj_item;
             if (weapon_to_link == null)
             {
-                balloon_alert(mod.wearer, I18n.T("no linked weapon!"));
+                balloon_alert(mod.wearer, I18n.T(Tx.no_linked_weapon));
                 return null;
             }
             set_weapon(weapon_to_link);
-            balloon_alert(mod.wearer, I18n.T("[] linked", linked_weapon.name));
+            balloon_alert(mod.wearer, I18n.T(Tx.linked, linked_weapon.name));
             return null;
         }
         if (Dm.@in(linked_weapon, mod.wearer.get_all_contents()))
         {
-            balloon_alert(mod.wearer, I18n.T("already on self!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.already_on_self));
             return null;
         }
         float distance = get_dist(mod.wearer, linked_weapon);
         bool in_view = Dm.@in(linked_weapon, view(mod.wearer)) && !Dm.@in(linked_weapon, get_turf(mod.wearer));
         if (!in_view && !Dm.truthy(await drain_power(Dm.num(use_energy_cost) * distance)))
         {
-            balloon_alert(mod.wearer, I18n.T("not enough charge!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.not_enough_charge));
             return null;
         }
         await linked_weapon.forceMove(linked_weapon.drop_location() as atom);
         if (in_view)
         {
             do_sparks(5, FALSE, linked_weapon);
-            mod.wearer.visible_message(span_danger(I18n.T("[] flies towards []!", linked_weapon, mod.wearer)), span_warning(I18n.T("You hold out your hand and [] flies towards you!", linked_weapon)));
+            mod.wearer.visible_message(span_danger(I18n.T(Tx.flies_towards, linked_weapon, mod.wearer)), span_warning(I18n.T(Tx.you_hold_out_your_hand_and_flies, linked_weapon)));
             await linked_weapon.throw_at(mod.wearer, distance + 1, linked_weapon.throw_speed, mod.wearer);
         }
         else
@@ -356,11 +357,11 @@ public partial class obj_item_mod_module_dna_lock_reinforced : obj_item_mod_modu
             return dot;
         if (mod.ai_assistant == user)
         {
-            to_chat(mod.ai_assistant, span_danger(I18n.T("<B>fATaL EERRoR</B>: 381200-*#00CODE <B>BLUE</B>\nAI INTErFERenCE DEtECted\nACTi0N DISrEGArdED")));
+            to_chat(mod.ai_assistant, span_danger(I18n.T(Tx.fatal_eerror_381200_00code_blue_ai_inter)));
             return dot;
         }
         var living_user = user as mob_living;
-        to_chat(living_user, span_danger(I18n.T("<B>fATaL EERRoR</B>: 382200-*#00CODE <B>RED</B>\nUNAUTHORIZED USE DETECteD\nCoMMENCING SUB-R0UTIN3 13...\nTERMInATING U-U-USER...")));
+        to_chat(living_user, span_danger(I18n.T(Tx.fatal_eerror_382200_00code_red_unauthori)));
         living_user.investigate_log(Dm.text("has been gibbed by using a MODsuit equipped with []", this), INVESTIGATE_DEATHS);
         Waiting.NoSleep(living_user.gib(DROP_ALL_REMAINS));
         return dot;
@@ -404,7 +405,7 @@ public partial class obj_item_mod_module_energy_net : obj_item_mod_module
         if (!Dm.truthy(dot))
             return dot;
         if (Dm.truthy(IS_SPACE_NINJA(mod.wearer)) && isliving(target))
-            await mod.wearer.say(I18n.T("Get over here!"), forced: GetType());
+            await mod.wearer.say(I18n.T(Tx.get_over_here), forced: GetType());
         var net = Dm.@new<obj_projectile_energy_net>(mod.wearer.loc, this);
         await net.aim_projectile(target, mod.wearer);
         net.firer = mod.wearer;
@@ -463,7 +464,7 @@ public partial class obj_projectile_energy_net : obj_projectile
         var module = net_module?.resolve() as obj_item_mod_module_energy_net;
         if (module != null)
             module.add_net(net);
-        firer?.visible_message(span_danger(I18n.T("[] caught [] with an energy net!", firer, living_target)), span_notice(I18n.T("You caught [] with an energy net!", living_target)));
+        firer?.visible_message(span_danger(I18n.T(Tx.caught_with_an_energy_net, firer, living_target)), span_notice(I18n.T(Tx.you_caught_with_an_energy_net, living_target)));
         if (living_target.buckled != null)
             await living_target.buckled.unbuckle_mob(living_target, force: TRUE);
         await net.buckle_mob(living_target, force: TRUE);
@@ -505,7 +506,7 @@ public partial class obj_structure_energy_net : obj_structure
     public override async DmTask atom_destruction(object damage_flag = null)
     {
         foreach (mob recovered_mob in Dm.each<mob>(buckled_mobs))
-            recovered_mob.visible_message(span_notice(I18n.T("[] is recovered from the energy net!", recovered_mob)), span_notice(I18n.T("You are recovered from the energy net!")), span_hear(I18n.T("You hear a grunt.")));
+            recovered_mob.visible_message(span_notice(I18n.T(Tx.is_recovered_from_the_energy_net, recovered_mob)), span_notice(I18n.T(Tx.you_are_recovered_from_the_energy_net)), span_hear(I18n.T(Tx.you_hear_a_grunt)));
         await base.atom_destruction(damage_flag);
     }
 
@@ -550,7 +551,7 @@ public partial class obj_item_mod_module_adrenaline_boost : obj_item_mod_module
     {
         if (!Dm.truthy(holder.has_reagent(reagent_required, reagent_required_amount)))
         {
-            balloon_alert(mod.wearer, I18n.T("no charge!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.no_charge));
             return FALSE;
         }
         return await base.used(activator);
@@ -561,7 +562,7 @@ public partial class obj_item_mod_module_adrenaline_boost : obj_item_mod_module
     {
         if (Dm.truthy(IS_SPACE_NINJA(mod.wearer)))
             await mod.wearer.say(pick_list_replacements(NINJA_FILE, "lines"), forced: GetType());
-        to_chat(mod.wearer, span_notice(I18n.T("You have used the adrenaline boost.")));
+        to_chat(mod.wearer, span_notice(I18n.T(Tx.you_have_used_the_adrenaline_boost)));
         await mod.wearer.SetAllImmobility(0);
         await mod.wearer.adjust_stamina_loss(-200);
         mod.wearer.remove_status_effect(typeof(datum_status_effect_speech_stutter));
@@ -602,12 +603,12 @@ public partial class obj_item_mod_module_adrenaline_boost : obj_item_mod_module
             return FALSE;
         if (Dm.truthy(holder.has_reagent(reagent_required, reagent_required_amount)))
         {
-            balloon_alert(mod.wearer, I18n.T("already charged!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.already_charged));
             return FALSE;
         }
         if (!Dm.truthy(await ((datum_reagents)attacking_item.reagents).trans_to(this, reagent_required_amount, target_id: reagent_required)))
             return FALSE;
-        balloon_alert(mod.wearer, I18n.T("charge [] reloaded", Dm.truthy(holder.has_reagent(reagent_required, reagent_required_amount)) ? "fully" : "partially"));
+        balloon_alert(mod.wearer, I18n.T(Tx.charge_reloaded, Dm.truthy(holder.has_reagent(reagent_required, reagent_required_amount)) ? "fully" : "partially"));
         return TRUE;
     }
 
@@ -617,7 +618,7 @@ public partial class obj_item_mod_module_adrenaline_boost : obj_item_mod_module
         if (affected_mob == null)
             return;
         await holder.trans_to(affected_mob, holder.total_volume);
-        to_chat(affected_mob, span_danger(I18n.T("You are beginning to feel the after-effect of the injection.")));
+        to_chat(affected_mob, span_danger(I18n.T(Tx.you_are_beginning_to_feel_the_after)));
     }
 }
 

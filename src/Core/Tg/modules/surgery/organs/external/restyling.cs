@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_external_restyling;
 
 namespace Anomaly.Core.Tg;
 
@@ -91,7 +92,7 @@ public partial class obj_item_bodypart : obj_item
         }
         else
         {
-            to_chat(trimmer, span_warning(I18n.T("There are no restylable features there!")));
+            to_chat(trimmer, span_warning(I18n.T(Tx.there_are_no_restylable_features_there)));
             return;
         }
 
@@ -110,7 +111,7 @@ public partial class obj_item_organ : obj_item
         if (Dm.truthy(Dm.bitand(restyle_flags, restyle_type)))
             Waiting.Detach(attempt_feature_restyle(source, trimmer, original_target, body_zone, restyle_type, style_speed)); // INVOKE_ASYNC
         else
-            to_chat(trimmer, span_warning(I18n.T("This tool is incompatible with the []!", this)));
+            to_chat(trimmer, span_warning(I18n.T(Tx.this_tool_is_incompatible_with_the, this)));
     }
 
     ///Restyles the external organ from a list of valid options
@@ -118,16 +119,16 @@ public partial class obj_item_organ : obj_item
     public virtual async DmTask attempt_feature_restyle(atom source = null, mob_living trimmer = null, atom_movable original_target = null, object body_zone = null, object restyle_type = null, object style_speed = null)
     {
         DmList restyles = get_valid_restyles() as DmList;
-        object new_style = await tgui_input_list(trimmer, I18n.T("Select a new style"), I18n.T("Grooming"), restyles);
+        object new_style = await tgui_input_list(trimmer, I18n.T(Tx.select_a_new_style), I18n.T(Tx.grooming), restyles);
 
         trimmer.visible_message(
-            span_notice(I18n.T("[] tries to change [] [].", trimmer, original_target == trimmer ? trimmer.p_their() : original_target.name + "'s", name)),
-            span_notice(I18n.T("You try to change [] [].", original_target == trimmer ? I18n.T("your") : original_target.name + "'s", name)));
+            span_notice(I18n.T(Tx.tries_to_change, trimmer, original_target == trimmer ? trimmer.p_their() : original_target.name + "'s", name)),
+            span_notice(I18n.T(Tx.you_try_to_change, original_target == trimmer ? I18n.T(Tx.your) : original_target.name + "'s", name)));
         if (Dm.truthy(new_style) && Dm.truthy(await do_after(trimmer, style_speed, target: original_target)))
         {
             trimmer.visible_message(
-                span_notice(I18n.T("[] successfully changes [] [].", trimmer, original_target == trimmer ? trimmer.p_their() : original_target.name + "'s", name)),
-                span_notice(I18n.T("You successfully change [] [].", original_target == trimmer ? I18n.T("your") : original_target.name + "'s", name)));
+                span_notice(I18n.T(Tx.successfully_changes, trimmer, original_target == trimmer ? trimmer.p_their() : original_target.name + "'s", name)),
+                span_notice(I18n.T(Tx.you_successfully_change, original_target == trimmer ? I18n.T(Tx.your) : original_target.name + "'s", name)));
 
             await simple_change_sprite(restyles[new_style]); //turn name to type and pass it on
         }

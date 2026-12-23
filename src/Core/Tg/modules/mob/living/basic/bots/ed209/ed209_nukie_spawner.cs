@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_bots_ed209_ed209_nukie_spawner;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class obj_item_antag_spawner_nuke_ops_ed209_nukie : obj_item_anta
         if (!Dm.truthy(check_usability(user)))
             return null;
 
-        to_chat(user, span_notice(I18n.T("You activate [] and wait for confirmation.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_activate_and_wait_for_confirmation, this)));
         await drop_bot();
         do_sparks(4, TRUE, this);
         qdel(this);

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_manse_link;
 
 namespace Anomaly.Core.Tg;
 
@@ -57,17 +58,17 @@ public partial class datum_action_cooldown_spell_pointed_manse_link : datum_acti
         var linker = target as datum_component_mind_linker;
         if (linkee.stat == DEAD)
         {
-            to_chat(owner, span_warning(I18n.T("They're dead!")));
+            to_chat(owner, span_warning(I18n.T(Tx.theyre_dead)));
             return FALSE;
         }
 
-        to_chat(owner, span_notice(I18n.T("You begin linking []'s mind to yours...", linkee)));
-        to_chat(linkee, span_warning(I18n.T("You feel your mind being pulled somewhere... connected... intertwined with the very fabric of reality...")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_begin_linking_s_mind_to_yours, linkee)));
+        to_chat(linkee, span_warning(I18n.T(Tx.you_feel_your_mind_being_pulled_somewher)));
 
         if (!Dm.truthy(await do_after(owner as atom_movable, link_time, linkee, cog_icon: null)))
         {
-            to_chat(owner, span_warning(I18n.T("You fail to link to []'s mind.", linkee)));
-            to_chat(linkee, span_warning(I18n.T("The foreign presence leaves your mind.")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_fail_to_link_to_s_mind, linkee)));
+            to_chat(linkee, span_warning(I18n.T(Tx.the_foreign_presence_leaves_your_mind)));
             return FALSE;
         }
 
@@ -76,8 +77,8 @@ public partial class datum_action_cooldown_spell_pointed_manse_link : datum_acti
 
         if (!Dm.truthy(linker.link_mob(linkee)))
         {
-            to_chat(owner, span_warning(I18n.T("You can't seem to link to []'s mind.", linkee)));
-            to_chat(linkee, span_warning(I18n.T("The foreign presence leaves your mind.")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_cant_seem_to_link_to_s, linkee)));
+            to_chat(linkee, span_warning(I18n.T(Tx.the_foreign_presence_leaves_your_mind)));
             return FALSE;
         }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_palette;
 
 namespace Anomaly.Core.Tg;
 
@@ -58,8 +59,8 @@ public partial class datum_component_palette : datum_component
     // tg: code/datums/components/palette.dm:46
     public virtual void on_examine(datum source = null, mob user = null, DmList examine_list = null)
     {
-        examine_list.Add(span_notice(I18n.T("<b>Right-Click</b> this item while it's in your active hand to open/close its color picker menu.")));
-        examine_list.Add(span_notice(I18n.T("In the color picker, <b>Left-Click</b> a color button to pick it or <b>Right-Click</b> to remove it.")));
+        examine_list.Add(span_notice(I18n.T(Tx.right_click_this_item_while_its_in)));
+        examine_list.Add(span_notice(I18n.T(Tx.in_the_color_picker_left_click_a)));
     }
 
     // tg: code/datums/components/palette.dm:52

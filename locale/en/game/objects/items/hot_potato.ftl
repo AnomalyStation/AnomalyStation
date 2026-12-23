@@ -1,0 +1,17 @@
+text = { $a1 } { $a2 }!
+activates-youve-ran-out-of-time = { $a1 } activates! You've ran out of time!
+squeezes-which-promptly-starts-to-flash = { $a1 } squeezes { $a2 }, which promptly starts to flash red-hot colors!
+you-squeeze-activating-its-countdown-and = You squeeze { $a1 }, activating its countdown and attachment mechanism!
+you-hear-a-mechanical-click-and-a = You hear a mechanical click and a loud beeping!
+is-flashing-red-hot-you-should-probably = { $a1 } is flashing red-hot! You should probably get rid of it!
+s-timer-looks-to-be-at = { $a1 }'s timer looks to be at { $a2 }!
+you-have-a-really-bad-feeling-about = You have a really bad feeling about { $a1 }!
+refuses-to-attach-to-a-non-sapient = { $a1 } refuses to attach to a non-sapient creature!
+refuses-to-attach-to-someone-incapable-o = { $a1 } refuses to attach to someone incapable of using it!
+forces-onto = { $a1 } forces { $a2 } onto { $a3 }!
+you-force-onto = You force { $a1 } onto { $a2 }!
+you-hear-a-mechanical-click-and-a-2 = You hear a mechanical click and a beep.
+tried-to-force-onto-but-it-could = { $a1 } tried to force { $a2 } onto { $a3 }, but it could not attach!
+you-try-to-force-onto-but-it = You try to force { $a1 } onto { $a2 }, but it is unable to attach!
+you-hear-a-mechanical-click-and-two = You hear a mechanical click and two buzzes.
+has-primed-a-hot-potato = { $a1 } has primed a Hot Potato!

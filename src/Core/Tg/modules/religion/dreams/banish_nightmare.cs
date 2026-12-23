@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_religion_dreams_banish_nightmare;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,10 +21,10 @@ public partial class datum_religion_rites_banish_nightmare : datum_religion_rite
     {
         await base.New(__extra);
         ritual_invocations = Dm.list(
-            I18n.T("We have bested a terrible Nightmare, a plague upon our station!.."),
-            I18n.T("With the power of [], we cast it out!..", GLOB.deity),
-            I18n.T("This invader of dreams has no place here..."),
-            I18n.T("May it trouble our flock no longer."));
+            I18n.T(Tx.we_have_bested_a_terrible_nightmare_a),
+            I18n.T(Tx.with_the_power_of_we_cast_it, GLOB.deity),
+            I18n.T(Tx.this_invader_of_dreams_has_no_place),
+            I18n.T(Tx.may_it_trouble_our_flock_no_longer));
     }
 
     // tg: code/modules/religion/dreams/banish_nightmare.dm:17
@@ -50,7 +51,7 @@ public partial class datum_religion_rites_banish_nightmare : datum_religion_rite
 
         if (!has_nightmare)
         {
-            to_chat(user, span_warning(I18n.T("There is no Nightmare corpse or heart to banish!")));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_no_nightmare_corpse_or_heart)));
             return FALSE;
         }
 
@@ -97,11 +98,11 @@ public partial class datum_religion_rites_banish_nightmare : datum_religion_rite
             for (float i = 1; i <= give_heart; i++)
                 Dm.@new<obj_item_organ_heart_evolved_sacred_dreamer>(get_turf(religious_tool));
             playsound(religious_tool, Dm.resource("sound/effects/pray.ogg"), 50, TRUE, frequency: 0.5f);
-            to_chat(user, span_hypnophrase(I18n.T("[] blesses you.", GLOB.deity)));
+            to_chat(user, span_hypnophrase(I18n.T(Tx.blesses_you, GLOB.deity)));
         }
         else
         {
-            to_chat(user, span_hypnophrase(I18n.T("[] smiles upon you.", GLOB.deity)));
+            to_chat(user, span_hypnophrase(I18n.T(Tx.smiles_upon_you, GLOB.deity)));
         }
         await user.add_mood_event("banish_nightmare", typeof(datum_mood_event_banish_nightmare));
     }

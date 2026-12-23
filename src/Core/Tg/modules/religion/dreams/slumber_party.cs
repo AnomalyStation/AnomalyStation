@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_religion_dreams_slumber_party;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,9 +21,9 @@ public partial class datum_religion_rites_slumber_party : datum_religion_rites
     {
         await base.New(__extra);
         ritual_invocations = Dm.list(
-            I18n.T("Sleep now, flock of [], and share in each other's dreams...", GLOB.deity),
-            I18n.T("Our slumber shall rejuvenate us for the trials ahead..."),
-            I18n.T("May we all wake up refreshed and renewed!"));
+            I18n.T(Tx.sleep_now_flock_of_and_share_in, GLOB.deity),
+            I18n.T(Tx.our_slumber_shall_rejuvenate_us_for_the),
+            I18n.T(Tx.may_we_all_wake_up_refreshed_and));
     }
 
     // tg: code/modules/religion/dreams/slumber_party.dm:18

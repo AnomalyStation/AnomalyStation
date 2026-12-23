@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_pai_card;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class obj_item_pai_card : obj_item
             return NONE;
         if (!Dm.truthy(pai.encrypt_mod))
         {
-            to_chat(user, span_alert(I18n.T("Encryption Key ports not configured.")));
+            to_chat(user, span_alert(I18n.T(Tx.encryption_key_ports_not_configured)));
             return ITEM_INTERACT_BLOCKING;
         }
         return await ((obj_item_radio)pai.radio).install_key(user, (obj_item_encryptionkey)tool);
@@ -96,7 +97,7 @@ public partial class obj_item_pai_card : obj_item
     // tg: code/modules/pai/card.dm:82
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is staring sadly at []! [] can't keep living without real human intimacy!", user, this, user.p_They())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_staring_sadly_at_cant_keep_living, user, this, user.p_They())));
         await DmTask.CompletedTask;
         return OXYLOSS;
     }
@@ -252,7 +253,7 @@ public partial class obj_item_pai_card : obj_item
         add_alert();
         _addtimer(Dm.@new<datum_callback>(this, nameof(remove_alert)), 5 * SECONDS, file: "code/modules/pai/card.dm", line: 202);
         playsound(this, Dm.resource("sound/machines/ping.ogg"), 30, TRUE);
-        visible_message(span_notice(I18n.T("[] flashes a message across its screen: New personalities available for download!", this)), blind_message: span_notice(I18n.T("[] vibrates with an alert.", this)));
+        visible_message(span_notice(I18n.T(Tx.flashes_a_message_across_its_screen_new, this)), blind_message: span_notice(I18n.T(Tx.vibrates_with_an_alert, this)));
     }
 
     /**
@@ -310,7 +311,7 @@ public partial class obj_item_pai_card : obj_item
         var alert_overlay = (mutable_appearance)mutable_appearance(Dm.resource("icons/obj/aicards.dmi"), "pai");
 
         notify_ghosts(
-            I18n.T("[] is requesting a pAI companion! Use the pAI button to submit yourself as one.", user.real_name),
+            I18n.T(Tx.is_requesting_a_pai_companion_use_the, user.real_name),
             source: user,
             header: "pAI Request!",
             alert_overlay: alert_overlay,
@@ -367,7 +368,7 @@ public partial class obj_item_pai_card : obj_item
         screen_image = typeof(datum_pai_screen_image_neutral);
         update_appearance();
         playsound(this, Dm.resource("sound/effects/pai_boot.ogg"), 50, TRUE, -1);
-        audible_message(I18n.T("[] plays a cheerful startup noise!", this));
+        audible_message(I18n.T(Tx.plays_a_cheerful_startup_noise, this));
         return TRUE;
     }
 }

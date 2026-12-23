@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_experimental_cloner_experimental_cloner_computer;
 
 namespace Anomaly.Core.Tg;
 
@@ -67,16 +68,16 @@ public partial class obj_machinery_computer_experimental_cloner : obj_machinery_
         {
             unlink_scanner();
             link_scanner(multi_tool.buffer as obj_machinery_experimental_cloner_scanner);
-            balloon_alert(user, I18n.T("scanner linked"));
-            to_chat(user, span_notice(I18n.T("You link \\the [] with \\the [].", multi_tool.buffer, this)));
+            balloon_alert(user, I18n.T(Tx.scanner_linked));
+            to_chat(user, span_notice(I18n.T(Tx.you_link_with, multi_tool.buffer, this)));
             return ITEM_INTERACT_SUCCESS;
         }
         if (istype(multi_tool.buffer, typeof(obj_machinery_experimental_cloner)))
         {
             unlink_pod();
             link_pod(multi_tool.buffer as obj_machinery_experimental_cloner);
-            balloon_alert(user, I18n.T("pod linked"));
-            to_chat(user, span_notice(I18n.T("You link \\the [] with \\the [].", multi_tool.buffer, this)));
+            balloon_alert(user, I18n.T(Tx.pod_linked));
+            to_chat(user, span_notice(I18n.T(Tx.you_link_with, multi_tool.buffer, this)));
             return ITEM_INTERACT_SUCCESS;
         }
         return NONE;
@@ -185,32 +186,32 @@ public partial class obj_machinery_computer_experimental_cloner : obj_machinery_
                 {
                     if (input == null)
                     {
-                        balloon_alert(ui.user, I18n.T("no linked scanner!"));
+                        balloon_alert(ui.user, I18n.T(Tx.no_linked_scanner));
                         playsound(this, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 50, TRUE);
                         return TRUE;
                     }
                     if (input.occupant == null)
                     {
-                        balloon_alert(ui.user, I18n.T("scanner empty!"));
+                        balloon_alert(ui.user, I18n.T(Tx.scanner_empty));
                         playsound(this, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 50, TRUE);
                         return TRUE;
                     }
                     if (!iscarbon(input.occupant))
                     {
-                        balloon_alert(ui.user, I18n.T("invalid subject!"));
+                        balloon_alert(ui.user, I18n.T(Tx.invalid_subject));
                         playsound(this, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 50, TRUE);
                         return TRUE;
                     }
                     mob_living_carbon carbon_occupant = input.occupant as mob_living_carbon;
                     if (!Dm.truthy(carbon_occupant.has_dna()))
                     {
-                        balloon_alert(ui.user, I18n.T("invalid subject!"));
+                        balloon_alert(ui.user, I18n.T(Tx.invalid_subject));
                         playsound(this, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 50, TRUE);
                         return TRUE;
                     }
                     if (Dm.truthy(input.scanning))
                     {
-                        balloon_alert(ui.user, I18n.T("scanner busy!"));
+                        balloon_alert(ui.user, I18n.T(Tx.scanner_busy));
                         playsound(this, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 50, TRUE);
                         return TRUE;
                     }
@@ -223,19 +224,19 @@ public partial class obj_machinery_computer_experimental_cloner : obj_machinery_
                 {
                     if (output == null)
                     {
-                        balloon_alert(ui.user, I18n.T("no linked pod!"));
+                        balloon_alert(ui.user, I18n.T(Tx.no_linked_pod));
                         playsound(this, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 50, TRUE);
                         return TRUE;
                     }
                     if (Dm.truthy(output.running))
                     {
-                        balloon_alert(ui.user, I18n.T("pod busy!"));
+                        balloon_alert(ui.user, I18n.T(Tx.pod_busy));
                         playsound(this, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 50, TRUE);
                         return TRUE;
                     }
                     if (stored_record == null)
                     {
-                        balloon_alert(ui.user, I18n.T("no stored DNA!"));
+                        balloon_alert(ui.user, I18n.T(Tx.no_stored_dna));
                         playsound(this, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 50, TRUE);
                         return TRUE;
                     }

@@ -1,0 +1,3 @@
+digging-up-soil = digging up soil...
+bagged = bagged
+there-is-already-a-bed-of-soil = There is already a bed of soil there!

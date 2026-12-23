@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_negative_quirks_prosthetic_limb;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,14 +27,14 @@ public partial class datum_quirk_prosthetic_limb : datum_quirk
         var surplus = Dm.@new((System.Type)limb_type) as obj_item_bodypart;
         slot_string = Dm.str(surplus.plaintext_zone);
 
-        medical_record_text = I18n.T("Patient uses a low-budget prosthetic on the [].", slot_string);
+        medical_record_text = I18n.T(Tx.patient_uses_a_low_budget_prosthetic_on, slot_string);
         await human_holder.del_and_replace_bodypart(surplus, special: TRUE);
     }
 
     // tg: code/datums/quirks/negative_quirks/prosthetic_limb.dm:32
     public override DmTask post_add()
     {
-        to_chat(quirk_holder, span_bolddanger(I18n.T("Your [] has been replaced with a surplus prosthetic. It has almost no muscle force, and makes you unhealthier by just having it. Additionally, you need to use a welding tool and cables to repair it, instead of sutures and regenerative meshes.", slot_string)));
+        to_chat(quirk_holder, span_bolddanger(I18n.T(Tx.your_has_been_replaced_with_a_surplus, slot_string)));
         return DmTask.CompletedTask;
     }
 

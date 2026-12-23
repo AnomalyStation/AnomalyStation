@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_shoes_wheelys;
 
 namespace Anomaly.Core.Tg;
 
@@ -70,7 +71,7 @@ public partial class obj_item_clothing_shoes_wheelys : obj_item_clothing_shoes
             return null;
         if (!(user.get_item_by_slot(ITEM_SLOT_FEET) is obj_item_clothing_shoes_wheelys))
         {
-            balloon_alert(user, I18n.T("must be worn!"));
+            balloon_alert(user, I18n.T(Tx.must_be_worn));
             return null;
         }
         if (!wheels_vehicle.is_occupant(user))

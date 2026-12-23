@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_surgery_tray;
 
 namespace Anomaly.Core.Tg;
 
@@ -67,7 +68,7 @@ public partial class obj_item_surgery_tray : obj_item
     {
         object dot = base.update_desc(updates);
         if (Dm.truthy(is_portable))
-            desc = I18n.T("The wheels and bottom storage of this medical cart have been stowed away, leaving a cumbersome tray in its place.");
+            desc = I18n.T(Tx.the_wheels_and_bottom_storage_of_this);
         else
             desc = (string)Dm.initial(this, (obj_item_surgery_tray o) => o.desc);
         return dot;
@@ -78,9 +79,9 @@ public partial class obj_item_surgery_tray : obj_item
     {
         object dot = await base.examine(user, __extra);
         Dm.append(ref dot, Dm.truthy(is_portable)
-            ? span_notice(I18n.T("You can click and drag it to yourself to pick it up, then use it in your hand to make it a cart!"))
-            : span_notice(I18n.T("You can click and drag it to yourself to turn it into a tray!")));
-        Dm.append(ref dot, span_notice(I18n.T("The top is <b>screwed</b> on.")));
+            ? span_notice(I18n.T(Tx.you_can_click_and_drag_it_to))
+            : span_notice(I18n.T(Tx.you_can_click_and_drag_it_to_2)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_top_is_screwed_on)));
         return dot;
     }
 
@@ -136,7 +137,7 @@ public partial class obj_item_surgery_tray : obj_item
         is_portable = Dm.num(new_mode);
         density = Dm.num(!Dm.truthy(is_portable));
         if (user != null)
-            user.visible_message(span_notice(I18n.T("[] [] []'s wheels.", user, Dm.truthy(is_portable) ? I18n.T("retracts") : I18n.T("extends"), this)), span_notice(I18n.T("You [] []'s wheels.", Dm.truthy(is_portable) ? I18n.T("retract") : I18n.T("extend"), this)));
+            user.visible_message(span_notice(I18n.T(Tx.s_wheels, user, Dm.truthy(is_portable) ? I18n.T(Tx.retracts) : I18n.T(Tx.extends), this)), span_notice(I18n.T(Tx.you_s_wheels, Dm.truthy(is_portable) ? I18n.T(Tx.retract) : I18n.T(Tx.extend), this)));
 
         if (Dm.truthy(is_portable))
         {
@@ -171,12 +172,12 @@ public partial class obj_item_surgery_tray : obj_item
         turf placement_turf = get_turf(user);
         if (isgroundlessturf(placement_turf) || isclosedturf(placement_turf))
         {
-            balloon_alert(user, I18n.T("can't deploy!"));
+            balloon_alert(user, I18n.T(Tx.cant_deploy));
             return TRUE;
         }
         if (!Dm.truthy(await user.transferItemToLoc(this, placement_turf)))
         {
-            balloon_alert(user, I18n.T("tray stuck!"));
+            balloon_alert(user, I18n.T(Tx.tray_stuck));
             return TRUE;
         }
         await set_tray_mode(FALSE, user);
@@ -190,7 +191,7 @@ public partial class obj_item_surgery_tray : obj_item
         if (!Dm.truthy(await living_user.can_perform_action(this, NEED_HANDS)))
             return await base.attack_hand(user, modifiers, __extra);
         if (!Dm.truthy(length(contents)))
-            balloon_alert(user, I18n.T("empty!"));
+            balloon_alert(user, I18n.T(Tx.empty));
         else
         {
             obj_item grabbies = pick(contents) as obj_item;
@@ -205,11 +206,11 @@ public partial class obj_item_surgery_tray : obj_item
     {
         object dot = await base.screwdriver_act_secondary(user, tool);
         tool.play_tool_sound(this);
-        to_chat(user, span_notice(I18n.T("You begin taking apart [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_taking_apart, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 1 * SECONDS)))
             return dot;
         await deconstruct(TRUE);
-        to_chat(user, span_notice(I18n.T("[] has been taken apart.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.has_been_taken_apart, this)));
         return dot;
     }
 

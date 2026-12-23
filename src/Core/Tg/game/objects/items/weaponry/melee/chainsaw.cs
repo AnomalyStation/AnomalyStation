@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_weaponry_melee_chainsaw;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,7 +52,7 @@ public partial class obj_item_chainsaw : obj_item
     [SignalHandler]
     public virtual object on_transform(obj_item source = null, mob user = null, object active = null)
     {
-        to_chat(user, span_notice(I18n.T("As you pull the starting cord dangling from [], [].", this, Dm.truthy(active) ? I18n.T("it begins to whirr") : I18n.T("the chain stops moving"))));
+        to_chat(user, span_notice(I18n.T(Tx.as_you_pull_the_starting_cord_dangling, this, Dm.truthy(active) ? I18n.T(Tx.it_begins_to_whirr) : I18n.T(Tx.the_chain_stops_moving))));
         datum_component_butchering butchering = GetComponent(typeof(datum_component_butchering)) as datum_component_butchering;
         butchering.butchering_enabled = Dm.num(active);
         if (Dm.truthy(active))
@@ -90,22 +91,22 @@ public partial class obj_item_chainsaw : obj_item
     {
         if (!HAS_TRAIT(this, TRAIT_TRANSFORM_ACTIVE))
         {
-            user.visible_message(span_suicide(I18n.T("[] smashes [] into [] neck, destroying [] esophagus! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_their(), user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.smashes_into_neck_destroying_esophagus_i, user, this, user.p_their(), user.p_their(), user.p_theyre())));
             playsound(this, Dm.resource("sound/items/weapons/genhit1.ogg"), 100, TRUE);
             return BRUTELOSS;
         }
 
         if (!iscarbon(user))
         {
-            user.visible_message(span_suicide(I18n.T("[] begins to shred [] with []! It looks like [] trying to commit suicide!", user, user.p_themselves(), this, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.begins_to_shred_with_it_looks_like, user, user.p_themselves(), this, user.p_theyre())));
             return BRUTELOSS;
         }
 
-        user.visible_message(span_suicide(I18n.T("[] begins to tear [] head off with []! It looks like [] trying to commit suicide!", user, user.p_their(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_to_tear_head_off_with_it, user, user.p_their(), this, user.p_theyre())));
         obj_item_bodypart_head myhead = user.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart_head;
         if (myhead == null)
         {
-            visible_message(span_suicide(I18n.T("[] realises that [] cannot cut off [] head because [] []n't have one!", user, user.p_they(), user.p_their(), user.p_they(), user.p_do())));
+            visible_message(span_suicide(I18n.T(Tx.realises_that_cannot_cut_off_head_becaus, user, user.p_they(), user.p_their(), user.p_they(), user.p_do())));
             return SHAME;
         }
 
@@ -115,7 +116,7 @@ public partial class obj_item_chainsaw : obj_item
 
         datum_wound_slash crit_wound = Dm.@new<datum_wound_slash>();
         await crit_wound.apply_wound(myhead);
-        visible_message(span_suicide(I18n.T("[] tries in vain to cut off [] head but perishes in the attempt!", user, user.p_their())));
+        visible_message(span_suicide(I18n.T(Tx.tries_in_vain_to_cut_off_head, user, user.p_their())));
         return BRUTELOSS;
     }
 
@@ -136,7 +137,7 @@ public partial class obj_item_chainsaw : obj_item
             return await base.attack__proc(target_mob, user, modifiers, attack_modifiers, __extra);
 
         playsound(this, Dm.resource("sound/items/weapons/chainsawhit.ogg"), vol: 100, vary: TRUE);
-        target_mob.balloon_alert(user, I18n.T("cutting off head..."));
+        target_mob.balloon_alert(user, I18n.T(Tx.cutting_off_head));
 
         if (!Dm.truthy(await do_after(user, behead_time, target_mob, extra_checks: Dm.@new<datum_callback>(this, nameof(has_same_head), target_mob, head))))
             return TRUE;
@@ -144,7 +145,7 @@ public partial class obj_item_chainsaw : obj_item
         if (Dm.truthy(await head.dismember(silent: FALSE)))
             playsound(this, Dm.resource("sound/items/weapons/chainsawhit.ogg"), vol: 100, vary: TRUE);
         else
-            to_chat(user, span_warning(I18n.T("[]'s head is attached too firmly to cut off!", target_mob)));
+            to_chat(user, span_warning(I18n.T(Tx.s_head_is_attached_too_firmly_to, target_mob)));
 
         return TRUE;
     }
@@ -172,7 +173,7 @@ public partial class obj_item_chainsaw_doomslayer : obj_item_chainsaw
         attack_type ??= MELEE_ATTACK;
         if (attack_type == PROJECTILE_ATTACK)
         {
-            owner.visible_message(span_danger(I18n.T("Ranged attacks just make [] angrier!", owner)));
+            owner.visible_message(span_danger(I18n.T(Tx.ranged_attacks_just_make_angrier, owner)));
             playsound(this, SFX_BULLET_MISS, 75, TRUE);
             return TRUE;
         }
@@ -190,7 +191,7 @@ public partial class obj_item_chainsaw_dual : obj_item_chainsaw
         object dot = await base.pre_attack(target, user, modifiers, attack_modifiers);
         if (HAS_TRAIT(user, TRAIT_HULK))
         {
-            to_chat(user, span_warning(I18n.T("You grip the weapon too hard and accidentally drop it!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_grip_the_weapon_too_hard_and)));
             await user.dropItemToGround(this, force: TRUE);
             return TRUE;
         }
@@ -229,7 +230,7 @@ public partial class obj_item_chainsaw_dual : obj_item_chainsaw
     // tg: code/game/objects/items/weaponry/melee/chainsaw.dm:211
     public virtual async DmTask impale(mob_living user = null)
     {
-        to_chat(user, span_warning(I18n.T("You horrifically tear yourself with []!", this)));
+        to_chat(user, span_warning(I18n.T(Tx.you_horrifically_tear_yourself_with, this)));
         await user.take_bodypart_damage(45, check_armor: TRUE, wound_bonus: 20, sharpness: SHARP_EDGED);
         await user.do_attack_animation(user);
         await user.Stun(1 * SECONDS);
@@ -263,7 +264,7 @@ public partial class obj_item_chainsaw_dual : obj_item_chainsaw
         Dm.@new<obj_item_chainsaw>(drop_location());
         Dm.@new<obj_item_restraints_handcuffs_cable>(drop_location());
         if (isliving(loc))
-            ((atom)loc).balloon_alert(loc as mob, I18n.T("weapon broken!"));
+            ((atom)loc).balloon_alert(loc as mob, I18n.T(Tx.weapon_broken));
         await base.atom_destruction(damage_flag);
     }
 }

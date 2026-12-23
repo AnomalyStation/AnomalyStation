@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mod_mod_paint;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,8 +42,8 @@ public partial class obj_item_mod_paint : obj_item_mod
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("<b>Left-click</b> a MODsuit to change skin.")));
-        Dm.append(ref dot, span_notice(I18n.T("<b>Right-click</b> a MODsuit to recolor.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.left_click_a_modsuit_to_change_skin)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.right_click_a_modsuit_to_recolor)));
         return dot;
     }
 
@@ -129,32 +130,32 @@ public partial class obj_item_mod_paint : obj_item_mod
             float blue_value = Dm.num(current_color[3]) + Dm.num(current_color[7]) + Dm.num(current_color[11]); //rb + gb + bb
             if (red_value > MODPAINT_MAX_SECTION_COLORS)
             {
-                balloon_alert(usr, I18n.T("total red too high! ([]%/[]%)", red_value * 100, MODPAINT_MAX_SECTION_COLORS * 100));
+                balloon_alert(usr, I18n.T(Tx.total_red_too_high, red_value * 100, MODPAINT_MAX_SECTION_COLORS * 100));
                 return dot;
             }
             else if (red_value < MODPAINT_MIN_SECTION_COLORS)
             {
-                balloon_alert(usr, I18n.T("total red too low! ([]%/[]%)", red_value * 100, MODPAINT_MIN_SECTION_COLORS * 100));
+                balloon_alert(usr, I18n.T(Tx.total_red_too_low, red_value * 100, MODPAINT_MIN_SECTION_COLORS * 100));
                 return dot;
             }
             if (green_value > MODPAINT_MAX_SECTION_COLORS)
             {
-                balloon_alert(usr, I18n.T("total green too high! ([]%/[]%)", green_value * 100, MODPAINT_MAX_SECTION_COLORS * 100));
+                balloon_alert(usr, I18n.T(Tx.total_green_too_high, green_value * 100, MODPAINT_MAX_SECTION_COLORS * 100));
                 return dot;
             }
             else if (green_value < MODPAINT_MIN_SECTION_COLORS)
             {
-                balloon_alert(usr, I18n.T("total green too low! ([]%/[]%)", green_value * 100, MODPAINT_MIN_SECTION_COLORS * 100));
+                balloon_alert(usr, I18n.T(Tx.total_green_too_low, green_value * 100, MODPAINT_MIN_SECTION_COLORS * 100));
                 return dot;
             }
             if (blue_value > MODPAINT_MAX_SECTION_COLORS)
             {
-                balloon_alert(usr, I18n.T("total blue too high! ([]%/[]%)", blue_value * 100, MODPAINT_MAX_SECTION_COLORS * 100));
+                balloon_alert(usr, I18n.T(Tx.total_blue_too_high, blue_value * 100, MODPAINT_MAX_SECTION_COLORS * 100));
                 return dot;
             }
             else if (blue_value < MODPAINT_MIN_SECTION_COLORS)
             {
-                balloon_alert(usr, I18n.T("total blue too low! ([]%/[]%)", blue_value * 100, MODPAINT_MIN_SECTION_COLORS * 100));
+                balloon_alert(usr, I18n.T(Tx.total_blue_too_low, blue_value * 100, MODPAINT_MIN_SECTION_COLORS * 100));
                 return dot;
             }
             foreach (object color_value in Dm.each(total_colors))
@@ -162,23 +163,23 @@ public partial class obj_item_mod_paint : obj_item_mod
                 total_color_value += Dm.num(color_value);
                 if (Dm.num(color_value) > MODPAINT_MAX_COLOR_VALUE)
                 {
-                    balloon_alert(usr, I18n.T("one of colors too high! ([]%/[]%", Dm.num(color_value) * 100, MODPAINT_MAX_COLOR_VALUE * 100));
+                    balloon_alert(usr, I18n.T(Tx.one_of_colors_too_high, Dm.num(color_value) * 100, MODPAINT_MAX_COLOR_VALUE * 100));
                     return dot;
                 }
                 else if (Dm.num(color_value) < MODPAINT_MIN_COLOR_VALUE)
                 {
-                    balloon_alert(usr, I18n.T("one of colors too low! ([]%/[]%", Dm.num(color_value) * 100, MODPAINT_MIN_COLOR_VALUE * 100));
+                    balloon_alert(usr, I18n.T(Tx.one_of_colors_too_low, Dm.num(color_value) * 100, MODPAINT_MIN_COLOR_VALUE * 100));
                     return dot;
                 }
             }
             if (total_color_value > MODPAINT_MAX_OVERALL_COLORS)
             {
-                balloon_alert(usr, I18n.T("total colors too high! ([]%/[]%)", total_color_value * 100, MODPAINT_MAX_OVERALL_COLORS * 100));
+                balloon_alert(usr, I18n.T(Tx.total_colors_too_high, total_color_value * 100, MODPAINT_MAX_OVERALL_COLORS * 100));
                 return dot;
             }
             else if (total_color_value < MODPAINT_MIN_OVERALL_COLORS)
             {
-                balloon_alert(usr, I18n.T("total colors too low! ([]%/[]%)", total_color_value * 100, MODPAINT_MIN_OVERALL_COLORS * 100));
+                balloon_alert(usr, I18n.T(Tx.total_colors_too_low, total_color_value * 100, MODPAINT_MIN_OVERALL_COLORS * 100));
                 return dot;
             }
             await editing_mod.set_mod_color(current_color);
@@ -193,7 +194,7 @@ public partial class obj_item_mod_paint : obj_item_mod
         datum_mod_theme theme = mod.theme as datum_mod_theme;
         if (Dm.num(length(theme.variants)) <= 1)
         {
-            balloon_alert(user, I18n.T("no alternate skins!"));
+            balloon_alert(user, I18n.T(Tx.no_alternate_skins));
             return;
         }
         DmList skins = Dm.list();
@@ -205,7 +206,7 @@ public partial class obj_item_mod_paint : obj_item_mod
         object pick = await show_radial_menu(user, mod, skins, custom_check: Dm.@new<datum_callback>(this, nameof(check_menu), mod, user), require_near: TRUE);
         if (!Dm.truthy(pick))
         {
-            balloon_alert(user, I18n.T("no skin picked!"));
+            balloon_alert(user, I18n.T(Tx.no_skin_picked));
             return;
         }
         await theme.set_skin(mod, pick);
@@ -227,7 +228,7 @@ public partial class obj_item_mod_skin_applier : obj_item_mod
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = I18n.T("\\improper MOD [] skin applier", skin);
+        name = I18n.T(Tx.mod_skin_applier, skin);
         return dot;
     }
 
@@ -240,17 +241,17 @@ public partial class obj_item_mod_skin_applier : obj_item_mod
         obj_item_mod_control mod = attacked_atom as obj_item_mod_control;
         if (Dm.truthy(mod.active) || Dm.truthy(mod.activating))
         {
-            balloon_alert(user, I18n.T("unit active!"));
+            balloon_alert(user, I18n.T(Tx.unit_active));
             return ITEM_INTERACT_BLOCKING;
         }
         datum_mod_theme theme = mod.theme as datum_mod_theme;
         if (!Dm.@in(skin, theme.variants))
         {
-            balloon_alert(user, I18n.T("wrong theme for skin!"));
+            balloon_alert(user, I18n.T(Tx.wrong_theme_for_skin));
             return ITEM_INTERACT_BLOCKING;
         }
         await theme.set_skin(mod, skin);
-        balloon_alert(user, I18n.T("skin applied"));
+        balloon_alert(user, I18n.T(Tx.skin_applied));
         qdel(this);
         return ITEM_INTERACT_SUCCESS;
     }

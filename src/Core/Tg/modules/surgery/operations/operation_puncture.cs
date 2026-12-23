@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_puncture;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,7 +37,7 @@ public partial class datum_surgery_operation_limb_repair_puncture : datum_surger
     // tg: code/modules/surgery/operations/operation_puncture.dm:23
     public override object all_required_strings()
     {
-        return Dm.add(Dm.list(I18n.T("the limb must have an unoperated puncture wound")), base.all_required_strings());
+        return Dm.add(Dm.list(I18n.T(Tx.the_limb_must_have_an_unoperated_punctur)), base.all_required_strings());
     }
 
     // tg: code/modules/surgery/operations/operation_puncture.dm:26
@@ -56,10 +57,10 @@ public partial class datum_surgery_operation_limb_repair_puncture : datum_surger
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to realign the torn blood vessels in []...", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to realign the torn blood vessels in [] with [].", surgeon, FORMAT_LIMB_OWNER(limb), tool)),
-            span_notice(I18n.T("[] begins to realign the torn blood vessels in [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("You feel a horrible stabbing pain in your []!", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_begin_to_realign_the_torn_blood, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_realign_the_torn_blood_vessels, surgeon, FORMAT_LIMB_OWNER(limb), tool)),
+            span_notice(I18n.T(Tx.begins_to_realign_the_torn_blood_vessels_2, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.you_feel_a_horrible_stabbing_pain_in, limb.plaintext_zone));
     }
 
     // tg: code/modules/surgery/operations/operation_puncture.dm:42
@@ -76,9 +77,9 @@ public partial class datum_surgery_operation_limb_repair_puncture : datum_surger
             display_results(
                 surgeon,
                 limb.owner,
-                span_notice(I18n.T("You successfully realign the last of the torn blood vessels in [].", FORMAT_LIMB_OWNER(limb))),
-                span_notice(I18n.T("[] successfully realigns the last of the torn blood vessels in [] with []!", surgeon, FORMAT_LIMB_OWNER(limb), tool)),
-                span_notice(I18n.T("[] successfully realigns the last of the torn blood vessels in  []!", surgeon, FORMAT_LIMB_OWNER(limb))));
+                span_notice(I18n.T(Tx.you_successfully_realign_the_last_of_the, FORMAT_LIMB_OWNER(limb))),
+                span_notice(I18n.T(Tx.successfully_realigns_the_last_of_the_to, surgeon, FORMAT_LIMB_OWNER(limb), tool)),
+                span_notice(I18n.T(Tx.successfully_realigns_the_last_of_the_to_2, surgeon, FORMAT_LIMB_OWNER(limb))));
             return null;
         }
 
@@ -87,9 +88,9 @@ public partial class datum_surgery_operation_limb_repair_puncture : datum_surger
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You successfully realign some of the blood vessels in [].", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] successfully realigns some of the blood vessels in [] with []!", surgeon, FORMAT_LIMB_OWNER(limb), tool)),
-            span_notice(I18n.T("[] successfully realigns some of the blood vessels in  []!", surgeon, FORMAT_LIMB_OWNER(limb))));
+            span_notice(I18n.T(Tx.you_successfully_realign_some_of_the_blo, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.successfully_realigns_some_of_the_blood, surgeon, FORMAT_LIMB_OWNER(limb), tool)),
+            span_notice(I18n.T(Tx.successfully_realigns_some_of_the_blood_2, surgeon, FORMAT_LIMB_OWNER(limb))));
         return null;
     }
 
@@ -100,9 +101,9 @@ public partial class datum_surgery_operation_limb_repair_puncture : datum_surger
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You jerk apart some of the blood vessels in [].", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] jerks apart some of the blood vessels in [] with []!", surgeon, FORMAT_LIMB_OWNER(limb), tool)),
-            span_notice(I18n.T("[] jerks apart some of the blood vessels in [].", surgeon, FORMAT_LIMB_OWNER(limb))));
+            span_notice(I18n.T(Tx.you_jerk_apart_some_of_the_blood, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.jerks_apart_some_of_the_blood_vessels, surgeon, FORMAT_LIMB_OWNER(limb), tool)),
+            span_notice(I18n.T(Tx.jerks_apart_some_of_the_blood_vessels_2, surgeon, FORMAT_LIMB_OWNER(limb))));
         await limb.receive_damage(rand(4, 8), wound_bonus: 10, sharpness: SHARP_EDGED, damage_source: tool);
     }
 }
@@ -132,13 +133,13 @@ public partial class datum_surgery_operation_limb_seal_veins : datum_surgery_ope
     // tg: code/modules/surgery/operations/operation_puncture.dm:99
     public override object get_any_tool()
     {
-        return I18n.T("Any heat source");
+        return I18n.T(Tx.any_heat_source);
     }
 
     // tg: code/modules/surgery/operations/operation_puncture.dm:102
     public override object all_required_strings()
     {
-        return Dm.add(Dm.list(I18n.T("the limb must have an operated puncture wound")), base.all_required_strings());
+        return Dm.add(Dm.list(I18n.T(Tx.the_limb_must_have_an_operated_puncture)), base.all_required_strings());
     }
 
     // tg: code/modules/surgery/operations/operation_puncture.dm:105
@@ -170,10 +171,10 @@ public partial class datum_surgery_operation_limb_seal_veins : datum_surgery_ope
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to seal the realigned blood vessels in []...", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to seal the realigned blood vessels in [] with [].", surgeon, FORMAT_LIMB_OWNER(limb), tool)),
-            span_notice(I18n.T("[] begins to seal the realigned blood vessels in [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("You feel a burning sensation in your []!", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_begin_to_seal_the_realigned_blood, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_seal_the_realigned_blood_vesse, surgeon, FORMAT_LIMB_OWNER(limb), tool)),
+            span_notice(I18n.T(Tx.begins_to_seal_the_realigned_blood_vesse_2, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.you_feel_a_burning_sensation_in_your, limb.plaintext_zone));
     }
 
     // tg: code/modules/surgery/operations/operation_puncture.dm:128
@@ -189,9 +190,9 @@ public partial class datum_surgery_operation_limb_seal_veins : datum_surgery_ope
             display_results(
                 surgeon,
                 limb.owner,
-                span_notice(I18n.T("You successfully seal the last of the ruptured blood vessels in [].", FORMAT_LIMB_OWNER(limb))),
-                span_notice(I18n.T("[] successfully seals the last of the ruptured blood vessels in [] with []!", surgeon, FORMAT_LIMB_OWNER(limb), tool)),
-                span_notice(I18n.T("[] successfully seals the last of the ruptured blood vessels in  []!", surgeon, FORMAT_LIMB_OWNER(limb))));
+                span_notice(I18n.T(Tx.you_successfully_seal_the_last_of_the, FORMAT_LIMB_OWNER(limb))),
+                span_notice(I18n.T(Tx.successfully_seals_the_last_of_the_ruptu, surgeon, FORMAT_LIMB_OWNER(limb), tool)),
+                span_notice(I18n.T(Tx.successfully_seals_the_last_of_the_ruptu_2, surgeon, FORMAT_LIMB_OWNER(limb))));
             return null;
         }
 
@@ -200,9 +201,9 @@ public partial class datum_surgery_operation_limb_seal_veins : datum_surgery_ope
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You successfully seal some of the blood vessels in [].", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] successfully seals some of the blood vessels in [] with []!", surgeon, FORMAT_LIMB_OWNER(limb), tool)),
-            span_notice(I18n.T("[] successfully seals some of the blood vessels in  []!", surgeon, FORMAT_LIMB_OWNER(limb))));
+            span_notice(I18n.T(Tx.you_successfully_seal_some_of_the_blood, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.successfully_seals_some_of_the_blood_ves, surgeon, FORMAT_LIMB_OWNER(limb), tool)),
+            span_notice(I18n.T(Tx.successfully_seals_some_of_the_blood_ves_2, surgeon, FORMAT_LIMB_OWNER(limb))));
         return null;
     }
 }

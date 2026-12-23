@@ -1,0 +1,14 @@
+message-sent = Message sent.
+name = Name:
+integrity = Integrity:
+cell-charge = Cell Charge:
+not-found = Not Found
+cabin-pressure = Cabin Pressure:
+not-sealed = Not Sealed
+pilot = Pilot:
+none = None
+current-location = Current Location:
+unknown = Unknown
+used-cargo-space = Used Cargo Space:
+is-incompatible-with = { $a1 } is incompatible with { $a2 }.
+there-already-exists-a-version-of-attach = There already exists a version of { $a1 } attached to { $a2 }.

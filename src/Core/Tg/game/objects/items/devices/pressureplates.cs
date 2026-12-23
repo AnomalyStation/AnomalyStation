@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_pressureplates;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,7 +54,7 @@ public partial class obj_item_pressure_plate : obj_item
         if (Dm.truthy(trigger_mob) && isliving(AM))
         {
             mob_living L = (mob_living)AM;
-            to_chat(L, span_warning(I18n.T("You feel something click beneath you!")));
+            to_chat(L, span_warning(I18n.T(Tx.you_feel_something_click_beneath_you)));
         }
         else if (!Dm.truthy(trigger_item))
             return;
@@ -77,14 +78,14 @@ public partial class obj_item_pressure_plate : obj_item
         obj_item_assembly new_assembly = (obj_item_assembly)tool;
         if (!Dm.truthy(Dm.bitand(new_assembly.assembly_behavior, ASSEMBLY_FUNCTIONAL_OUTPUT)))
         {
-            to_chat(user, span_warning(I18n.T("\\The [] doesn't seem like it would do much of anything inside of []...", tool, this)));
+            to_chat(user, span_warning(I18n.T(Tx.doesnt_seem_like_it_would_do_much, tool, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             return ITEM_INTERACT_BLOCKING;
         assembly = (obj_item_assembly)tool;
         tool.SEND_SIGNAL(COMSIG_ASSEMBLY_ADDED_TO_PRESSURE_PLATE, Dm.list(tool, this, user));
-        to_chat(user, span_notice(I18n.T("You attach [] to []!", tool, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_attach_to, tool, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -94,7 +95,7 @@ public partial class obj_item_pressure_plate : obj_item
         mob_living L = user as mob_living;
         if (Dm.truthy(removable_assembly) && assembly is obj_item_assembly)
         {
-            to_chat(L, span_notice(I18n.T("You remove [] from [].", assembly, this)));
+            to_chat(L, span_notice(I18n.T(Tx.you_remove_from, assembly, this)));
             assembly.SEND_SIGNAL(COMSIG_ASSEMBLY_REMOVED_FROM_PRESSURE_PLATE, Dm.list(assembly, this, L));
             if (!Dm.truthy(await L.put_in_hands(assembly)))
                 await assembly.forceMove(get_turf(this));
@@ -108,14 +109,14 @@ public partial class obj_item_pressure_plate : obj_item
     {
         if (Dm.truthy(@protected))
         {
-            to_chat(user, span_warning(I18n.T("You can't quite seem to turn this pressure plate off...")));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_quite_seem_to_turn_this)));
             return CLICK_ACTION_BLOCKING;
         }
         active = Dm.truthy(active) ? FALSE : TRUE;
         if (Dm.truthy(active))
-            to_chat(user, span_notice(I18n.T("You turn [] on.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_turn_on, this)));
         else
-            to_chat(user, span_notice(I18n.T("You turn [] off.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_turn_off, this)));
         return CLICK_ACTION_SUCCESS;
     }
 

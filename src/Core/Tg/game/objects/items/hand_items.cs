@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_hand_items;
 
 namespace Anomaly.Core.Tg;
 
@@ -87,12 +88,12 @@ public partial class obj_item_hand_item_circlegame : obj_item_hand_item
 
         if (owner == sucker) // big mood
         {
-            to_chat(owner, span_danger(I18n.T("Wait a second... you just looked at your own []!", this.name)));
+            to_chat(owner, span_danger(I18n.T(Tx.wait_a_second_you_just_looked_at, this.name)));
             _addtimer(Dm.@new<datum_callback>(this, nameof(selfGottem), owner), 1 * SECONDS, file: "code/game/objects/items/hand_items.dm", line: 57);
         }
         else
         {
-            to_chat(sucker, span_danger(I18n.T("Wait a second... was that a-")));
+            to_chat(sucker, span_danger(I18n.T(Tx.wait_a_second_was_that_a)));
             _addtimer(Dm.@new<datum_callback>(this, nameof(GOTTEM), owner, sucker), 0.6f * SECONDS, file: "code/game/objects/items/hand_items.dm", line: 60);
         }
     }
@@ -105,8 +106,8 @@ public partial class obj_item_hand_item_circlegame : obj_item_hand_item
             return;
 
         playsound(get_turf(owner), Dm.resource("sound/effects/hit_punch.ogg"), 50, TRUE, -1);
-        owner.visible_message(span_danger(I18n.T("[] shamefully bops []self with [] [].", owner, owner.p_them(), owner.p_their(), this.name)), span_userdanger(I18n.T("You shamefully bop yourself with your [].", this.name)),
-            span_hear(I18n.T("You hear a dull thud!")));
+        owner.visible_message(span_danger(I18n.T(Tx.shamefully_bops_self_with, owner, owner.p_them(), owner.p_their(), this.name)), span_userdanger(I18n.T(Tx.you_shamefully_bop_yourself_with_your, this.name)),
+            span_hear(I18n.T(Tx.you_hear_a_dull_thud)));
         log_combat(owner, owner, "bopped", this.name, "(self)");
         await owner.do_attack_animation(owner);
         await owner.apply_damage(100, STAMINA);
@@ -123,18 +124,18 @@ public partial class obj_item_hand_item_circlegame : obj_item_hand_item
 
         if (QDELETED(this) || QDELETED(owner))
         {
-            to_chat(sucker, span_warning(I18n.T("Nevermind... must've been your imagination...")));
+            to_chat(sucker, span_warning(I18n.T(Tx.nevermind_mustve_been_your_imagination)));
             return;
         }
 
         if (!in_range(owner, sucker) || !Dm.truthy(Dm.bitand(owner.mobility_flags, MOBILITY_USE)))
         {
-            to_chat(sucker, span_notice(I18n.T("Phew... you moved away before [] noticed you saw [] []...", owner, owner.p_their(), this.name)));
+            to_chat(sucker, span_notice(I18n.T(Tx.phew_you_moved_away_before_noticed_you, owner, owner.p_their(), this.name)));
             return;
         }
 
-        to_chat(owner, span_warning(I18n.T("[] looks down at your [] before trying to avert [] eyes, but it's too late!", sucker, this.name, sucker.p_their())));
-        to_chat(sucker, span_danger(I18n.T("<b>[] sees the fear in your eyes as you try to look away from [] []!</b>", owner, owner.p_their(), this.name)));
+        to_chat(owner, span_warning(I18n.T(Tx.looks_down_at_your_before_trying_to, sucker, this.name, sucker.p_their())));
+        to_chat(sucker, span_danger(I18n.T(Tx.sees_the_fear_in_your_eyes_as, owner, owner.p_their(), this.name)));
 
         owner.face_atom(sucker);
         if (owner.client != null)
@@ -145,9 +146,9 @@ public partial class obj_item_hand_item_circlegame : obj_item_hand_item
 
         if (HAS_TRAIT(owner, TRAIT_HULK))
         {
-            owner.visible_message(span_danger(I18n.T("[] bops [] with [] [] much harder than intended, sending [] flying!", owner, sucker, owner.p_their(), this.name, sucker.p_them())),
-                span_danger(I18n.T("You bop [] with your [] much harder than intended, sending [] flying!", sucker, this.name, sucker.p_them())), span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")), ignored_mobs: Dm.list(sucker));
-            to_chat(sucker, span_userdanger(I18n.T("[] bops you incredibly hard with [] [], sending you flying!", owner, owner.p_their(), this.name)));
+            owner.visible_message(span_danger(I18n.T(Tx.bops_with_much_harder_than_intended_send, owner, sucker, owner.p_their(), this.name, sucker.p_them())),
+                span_danger(I18n.T(Tx.you_bop_with_your_much_harder_than, sucker, this.name, sucker.p_them())), span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)), ignored_mobs: Dm.list(sucker));
+            to_chat(sucker, span_userdanger(I18n.T(Tx.bops_you_incredibly_hard_with_sending_yo, owner, owner.p_their(), this.name)));
             await sucker.apply_damage(50, STAMINA);
             await sucker.Knockdown(50);
             log_combat(owner, sucker, "bopped", this.name, "(setup- Hulk)");
@@ -156,11 +157,11 @@ public partial class obj_item_hand_item_circlegame : obj_item_hand_item
         }
         else
         {
-            owner.visible_message(span_danger(I18n.T("[] bops [] with [] []!", owner, sucker, owner.p_their(), this.name)), span_danger(I18n.T("You bop [] with your []!", sucker, this.name)),
-                span_hear(I18n.T("You hear a dull thud!")), ignored_mobs: Dm.list(sucker));
+            owner.visible_message(span_danger(I18n.T(Tx.bops_with, owner, sucker, owner.p_their(), this.name)), span_danger(I18n.T(Tx.you_bop_with_your, sucker, this.name)),
+                span_hear(I18n.T(Tx.you_hear_a_dull_thud)), ignored_mobs: Dm.list(sucker));
             await sucker.apply_damage(15, STAMINA);
             log_combat(owner, sucker, "bopped", this.name, "(setup)");
-            to_chat(sucker, span_userdanger(I18n.T("[] bops you with [] []!", owner, owner.p_their(), this.name)));
+            to_chat(sucker, span_userdanger(I18n.T(Tx.bops_you_with, owner, owner.p_their(), this.name)));
         }
         qdel(this);
     }
@@ -177,13 +178,13 @@ public partial class obj_item_hand_item_noogie : obj_item_hand_item
         mob_living_carbon_human user = user_mob as mob_living_carbon_human;
         if (!(target_mob is mob_living_carbon))
         {
-            to_chat(user_mob, span_warning(I18n.T("You don't think you can give this a noogie!")));
+            to_chat(user_mob, span_warning(I18n.T(Tx.you_dont_think_you_can_give_this)));
             return null;
         }
 
         if (HAS_TRAIT(user_mob, TRAIT_PACIFISM))
         {
-            to_chat(user_mob, span_warning(I18n.T("You can't bring yourself to noogie []! You don't want to risk harming anyone...", target)));
+            to_chat(user_mob, span_warning(I18n.T(Tx.you_cant_bring_yourself_to_noogie_you, target)));
             return null;
         }
 
@@ -193,7 +194,7 @@ public partial class obj_item_hand_item_noogie : obj_item_hand_item
         obj_item_bodypart_head the_head = target.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart_head;
         if (!Dm.truthy(Dm.bitand(the_head.biological_state, Dm.bitor(BIO_FLESH, BIO_CHITIN))))
         {
-            to_chat(user_mob, span_warning(I18n.T("You can't noogie [], [] [] no skin on [] head!", target, target.p_they(), target.p_have(), target.p_their())));
+            to_chat(user_mob, span_warning(I18n.T(Tx.you_cant_noogie_no_skin_on_head, target, target.p_they(), target.p_have(), target.p_their())));
             return null;
         }
 
@@ -206,8 +207,8 @@ public partial class obj_item_hand_item_noogie : obj_item_hand_item
         if (HAS_TRAIT(target, TRAIT_ANTENNAE))
         {
             prefix_desc = "violent";
-            affix_desc = I18n.T("on [] sensitive antennae", target.p_their());
-            affix_desc_target = I18n.T("on your highly sensitive antennae");
+            affix_desc = I18n.T(Tx.on_sensitive_antennae, target.p_their());
+            affix_desc_target = I18n.T(Tx.on_your_highly_sensitive_antennae);
             brutal_noogie = TRUE;
         }
         if (HAS_TRAIT(user_mob, TRAIT_HULK))
@@ -219,13 +220,13 @@ public partial class obj_item_hand_item_noogie : obj_item_hand_item
         string message_others = Dm.text("[] noogie[]", prefix_desc, affix_desc);
         string message_target = Dm.text("[] noogie[]", prefix_desc, affix_desc_target);
 
-        user_mob.visible_message(span_danger(I18n.T("[] begins giving [] a []!", user_mob, target, message_others)), span_warning(I18n.T("You start giving [] a []!", target, message_others)), vision_distance: COMBAT_MESSAGE_RANGE, ignored_mobs: target);
-        to_chat(target, span_userdanger(I18n.T("[] starts giving you a []!", user_mob, message_target)));
+        user_mob.visible_message(span_danger(I18n.T(Tx.begins_giving_a, user_mob, target, message_others)), span_warning(I18n.T(Tx.you_start_giving_a, target, message_others)), vision_distance: COMBAT_MESSAGE_RANGE, ignored_mobs: target);
+        to_chat(target, span_userdanger(I18n.T(Tx.starts_giving_you_a, user_mob, message_target)));
 
         if (!Dm.truthy(await do_after(user_mob, 1.5f * SECONDS, target)))
         {
-            to_chat(user_mob, span_warning(I18n.T("You fail to give [] a noogie!", target)));
-            to_chat(target, span_danger(I18n.T("[] fails to give you a noogie!", user_mob)));
+            to_chat(user_mob, span_warning(I18n.T(Tx.you_fail_to_give_a_noogie, target)));
+            to_chat(target, span_danger(I18n.T(Tx.fails_to_give_you_a_noogie, user_mob)));
             return null;
         }
 
@@ -247,8 +248,8 @@ public partial class obj_item_hand_item_noogie : obj_item_hand_item
 
         if (Dm.num(user.get_stamina_loss()) > 80)
         {
-            to_chat(user, span_warning(I18n.T("You're too tired to continue giving [] a noogie!", target)));
-            to_chat(target, span_danger(I18n.T("[] is too tired to continue giving you a noogie!", user)));
+            to_chat(user, span_warning(I18n.T(Tx.youre_too_tired_to_continue_giving_a, target)));
+            to_chat(target, span_danger(I18n.T(Tx.is_too_tired_to_continue_giving_you, user)));
             return null;
         }
 
@@ -268,14 +269,14 @@ public partial class obj_item_hand_item_noogie : obj_item_hand_item
 
         if (prob(33))
         {
-            user.visible_message(span_danger(I18n.T("[] continues noogie'ing []!", user, target)), span_warning(I18n.T("You continue giving [] a noogie!", target)), vision_distance: COMBAT_MESSAGE_RANGE, ignored_mobs: target);
-            to_chat(target, span_userdanger(I18n.T("[] continues giving you a noogie!", user)));
+            user.visible_message(span_danger(I18n.T(Tx.continues_noogieing, user, target)), span_warning(I18n.T(Tx.you_continue_giving_a_noogie, target)), vision_distance: COMBAT_MESSAGE_RANGE, ignored_mobs: target);
+            to_chat(target, span_userdanger(I18n.T(Tx.continues_giving_you_a_noogie, user)));
         }
 
         if (!Dm.truthy(await do_after(user, 1 * SECONDS + (iteration * 2), target)))
         {
-            to_chat(user, span_warning(I18n.T("You fail to give [] a noogie!", target)));
-            to_chat(target, span_danger(I18n.T("[] fails to give you a noogie!", user)));
+            to_chat(user, span_warning(I18n.T(Tx.you_fail_to_give_a_noogie, target)));
+            to_chat(target, span_danger(I18n.T(Tx.fails_to_give_you_a_noogie, user)));
             return null;
         }
 
@@ -319,11 +320,11 @@ public partial class obj_item_hand_item_slapper : obj_item_hand_item
         if (kiss_check != null && kiss_check.offered_item is obj_item_hand_item_kisser && Dm.@in(user_mob, kiss_check.possible_takers))
         {
             user_mob.visible_message(
-                span_danger(I18n.T("[] scoffs at []'s advance, winds up, and smacks [] hard to the ground!", user_mob, slapped, slapped.p_them())),
-                span_notice(I18n.T("The nerve! You wind back your hand and smack [] hard enough to knock [] over!", slapped, slapped.p_them())),
-                span_hear(I18n.T("You hear someone get the everloving shit smacked out of them!")),
+                span_danger(I18n.T(Tx.scoffs_at_s_advance_winds_up_and, user_mob, slapped, slapped.p_them())),
+                span_notice(I18n.T(Tx.the_nerve_you_wind_back_your_hand, slapped, slapped.p_them())),
+                span_hear(I18n.T(Tx.you_hear_someone_get_the_everloving_shit)),
                 ignored_mobs: slapped);
-            to_chat(slapped, span_userdanger(I18n.T("You see [] scoff and pull back [] arm, then suddenly you're on the ground with an ungodly ringing in your ears!", user_mob, user_mob.p_their())));
+            to_chat(slapped, span_userdanger(I18n.T(Tx.you_see_scoff_and_pull_back_arm, user_mob, user_mob.p_their())));
             slap_volume = 120;
             Dm.output_to(slapped, sound(Dm.resource("sound/items/weapons/flash_ring.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
             shake_camera(slapped, 2, 2);
@@ -336,18 +337,18 @@ public partial class obj_item_hand_item_slapper : obj_item_hand_item
             if (user_mob == slapped)
             {
                 user_mob.visible_message(
-                    span_notice(I18n.T("[] facepalms!", user_mob)),
-                    span_notice(I18n.T("You facepalm.")),
-                    span_hear(I18n.T("You hear a slap.")));
+                    span_notice(I18n.T(Tx.facepalms, user_mob)),
+                    span_notice(I18n.T(Tx.you_facepalm)),
+                    span_hear(I18n.T(Tx.you_hear_a_slap)));
             }
             else
             {
                 if (IS_UNCONSCIOUS(slapped))
                 {
                     user_mob.visible_message(
-                        span_notice(I18n.T("[] slaps [] in the face, trying to wake [] up!", user_mob, slapped, slapped.p_them())),
-                        span_notice(I18n.T("You slap [] in the face, trying to wake [] up!", slapped, slapped.p_them())),
-                        span_hear(I18n.T("You hear a slap.")));
+                        span_notice(I18n.T(Tx.slaps_in_the_face_trying_to_wake, user_mob, slapped, slapped.p_them())),
+                        span_notice(I18n.T(Tx.you_slap_in_the_face_trying_to, slapped, slapped.p_them())),
+                        span_hear(I18n.T(Tx.you_hear_a_slap)));
 
                     // Worse than just help intenting people.
                     await slapped.AdjustSleeping(-7.5f * SECONDS);
@@ -356,25 +357,25 @@ public partial class obj_item_hand_item_slapper : obj_item_hand_item
                 else
                 {
                     user_mob.visible_message(
-                        span_danger(I18n.T("[] slaps [] in the face!", user_mob, slapped)),
-                        span_notice(I18n.T("You slap [] in the face!", slapped)),
-                        span_hear(I18n.T("You hear a slap.")));
+                        span_danger(I18n.T(Tx.slaps_in_the_face, user_mob, slapped)),
+                        span_notice(I18n.T(Tx.you_slap_in_the_face, slapped)),
+                        span_hear(I18n.T(Tx.you_hear_a_slap)));
                 }
             }
         }
         else if (user_mob.zone_selected == BODY_ZONE_L_ARM || user_mob.zone_selected == BODY_ZONE_R_ARM)
         {
             user_mob.visible_message(
-                span_danger(I18n.T("[] gives [] a slap on the wrist!", user_mob, slapped)),
-                span_notice(I18n.T("You give [] a slap on the wrist!", slapped)),
-                span_hear(I18n.T("You hear a slap.")));
+                span_danger(I18n.T(Tx.gives_a_slap_on_the_wrist, user_mob, slapped)),
+                span_notice(I18n.T(Tx.you_give_a_slap_on_the_wrist, slapped)),
+                span_hear(I18n.T(Tx.you_hear_a_slap)));
         }
         else
         {
             user_mob.visible_message(
-                span_danger(I18n.T("[] slaps []!", user_mob, slapped)),
-                span_notice(I18n.T("You slap []!", slapped)),
-                span_hear(I18n.T("You hear a slap.")));
+                span_danger(I18n.T(Tx.slaps, user_mob, slapped)),
+                span_notice(I18n.T(Tx.you_slap, slapped)),
+                span_hear(I18n.T(Tx.you_hear_a_slap)));
         }
         playsound(slapped, Dm.resource("sound/items/weapons/slap.ogg"), slap_volume, TRUE, -1);
         return null;
@@ -406,7 +407,7 @@ public partial class obj_item_hand_item_slapper : obj_item_hand_item
     {
         await user.do_attack_animation(table);
         playsound(get_turf(table), Dm.resource("sound/effects/tableslam.ogg"), 40, TRUE);
-        user.visible_message(span_notice(I18n.T("[] slaps [] hand on [].", user, user.p_their(), table)), span_notice(I18n.T("You slap your hand on [].", table)), vision_distance: COMBAT_MESSAGE_RANGE);
+        user.visible_message(span_notice(I18n.T(Tx.slaps_hand_on, user, user.p_their(), table)), span_notice(I18n.T(Tx.you_slap_your_hand_on, table)), vision_distance: COMBAT_MESSAGE_RANGE);
 
         table_smacks_left--;
         if (table_smacks_left <= 0)
@@ -437,7 +438,7 @@ public partial class obj_item_hand_item_slapper : obj_item_hand_item
             table._SendSignal(COMSIG_TABLE_SLAMMED, Dm.list(table, user));
 
         playsound(get_turf(table), Dm.resource("sound/effects/tableslam.ogg"), 110, TRUE);
-        user.visible_message(Dm.text("<b>[]</b>", span_danger(I18n.T("[] slams [] fist down on []!", user, user.p_their(), table))), Dm.text("<b>[]</b>", span_danger(I18n.T("You slam your fist down on []!", table))));
+        user.visible_message(Dm.text("<b>[]</b>", span_danger(I18n.T(Tx.slams_fist_down_on, user, user.p_their(), table))), Dm.text("<b>[]</b>", span_danger(I18n.T(Tx.you_slam_your_fist_down_on, table))));
         qdel(this);
     }
 
@@ -465,7 +466,7 @@ public partial class obj_item_hand_item_hand : obj_item_hand_item
 
         if (Dm.truthy(helper.resting))
         {
-            to_chat(helper, span_warning(I18n.T("You can't act gentlemanly when you're lying down!")));
+            to_chat(helper, span_warning(I18n.T(Tx.you_cant_act_gentlemanly_when_youre_lyin)));
             return TRUE;
         }
         return null;
@@ -479,7 +480,7 @@ public partial class obj_item_hand_item_hand : obj_item_hand_item
 
         if (Dm.truthy(helper.resting))
         {
-            to_chat(helper, span_warning(I18n.T("You can't act gentlemanly when you're lying down!")));
+            to_chat(helper, span_warning(I18n.T(Tx.you_cant_act_gentlemanly_when_youre_lyin)));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
 
@@ -506,7 +507,7 @@ public partial class obj_item_hand_item_hand : obj_item_hand_item
 
         if (Dm.eq(offerer.body_position, LYING_DOWN))
         {
-            to_chat(offerer, span_warning(I18n.T("You can't act gentlemanly when you're lying down!")));
+            to_chat(offerer, span_warning(I18n.T(Tx.you_cant_act_gentlemanly_when_youre_lyin)));
             return dot;
         }
 
@@ -516,15 +517,15 @@ public partial class obj_item_hand_item_hand : obj_item_hand_item
 
         if (offered != null && Dm.eq(offered.body_position, LYING_DOWN))
         {
-            offerer.visible_message(span_notice(I18n.T("[] offers [] hand to [], looking to help them up!", offerer, offerer.p_their(), offered)),
-                span_notice(I18n.T("You offer [] your hand, to try to help them up!", offered)), null, 2);
+            offerer.visible_message(span_notice(I18n.T(Tx.offers_hand_to_looking_to_help_them, offerer, offerer.p_their(), offered)),
+                span_notice(I18n.T(Tx.you_offer_your_hand_to_try_to, offered)), null, 2);
 
             await offerer.apply_status_effect(typeof(datum_status_effect_offering_no_item_received_needs_resting), this, typeof(atom_movable_screen_alert_give_hand_helping), offered);
             return dot;
         }
 
-        offerer.visible_message(span_notice(I18n.T("[] extends out [] hand.", offerer, offerer.p_their())),
-            span_notice(I18n.T("You extend out your hand.")), null, 2);
+        offerer.visible_message(span_notice(I18n.T(Tx.extends_out_hand, offerer, offerer.p_their())),
+            span_notice(I18n.T(Tx.you_extend_out_your_hand)), null, 2);
 
         await offerer.apply_status_effect(typeof(datum_status_effect_offering_no_item_received), this, typeof(atom_movable_screen_alert_give_hand));
         return dot;
@@ -548,8 +549,8 @@ public partial class obj_item_hand_item_hand : obj_item_hand_item
             if (Dm.eq(taker.body_position, LYING_DOWN))
                 return dot; // That didn't help them. Awkwaaaaard.
 
-            offerer.visible_message(span_notice(I18n.T("[] helps [] up!", offerer, taker)), span_nicegreen(I18n.T("You help [] up!", taker)), span_hear(I18n.T("You hear someone helping someone else up!")), ignored_mobs: taker);
-            to_chat(taker, span_nicegreen(I18n.T("You take []'s hand, letting [] help your up! How nice of them!", offerer, offerer.p_them())));
+            offerer.visible_message(span_notice(I18n.T(Tx.helps_up, offerer, taker)), span_nicegreen(I18n.T(Tx.you_help_up, taker)), span_hear(I18n.T(Tx.you_hear_someone_helping_someone_else_up)), ignored_mobs: taker);
+            to_chat(taker, span_nicegreen(I18n.T(Tx.you_take_s_hand_letting_help_your, offerer, offerer.p_them())));
 
             offerer.add_mob_memory(typeof(datum_memory_helped_up), Dm.named("protagonist", offerer), Dm.named("deuteragonist", taker));
             taker.add_mob_memory(typeof(datum_memory_helped_up), Dm.named("protagonist", offerer), Dm.named("deuteragonist", taker));
@@ -574,8 +575,8 @@ public partial class obj_item_hand_item_hand : obj_item_hand_item
         if (did_we_pull != null && Dm.eq(did_we_pull, FALSE))
             return dot; // That didn't work for one reason or the other. No need to display anything.
 
-        to_chat(offerer, span_notice(I18n.T("[] takes your hand, allowing you to pull [] along.", taker, taker.p_them())));
-        to_chat(taker, span_notice(I18n.T("You take []'s hand, which allows [] to pull you along. How polite!", offerer, offerer.p_them())));
+        to_chat(offerer, span_notice(I18n.T(Tx.takes_your_hand_allowing_you_to_pull, taker, taker.p_them())));
+        to_chat(taker, span_notice(I18n.T(Tx.you_take_s_hand_which_allows_to, offerer, offerer.p_them())));
 
         qdel(this);
         return dot;
@@ -594,7 +595,7 @@ public partial class obj_item_hand_item_stealer : obj_item_hand_item
         mob_living_carbon_human target_human = (mob_living_carbon_human)target_mob;
         if (target_human == user)
         {
-            to_chat(user, span_notice(I18n.T("Why would you try stealing your own shoes?")));
+            to_chat(user, span_notice(I18n.T(Tx.why_would_you_try_stealing_your_own)));
             return dot;
         }
         if (!Dm.truthy(target_human.shoes))
@@ -602,17 +603,17 @@ public partial class obj_item_hand_item_stealer : obj_item_hand_item
         if (!Dm.eq(user.body_position, LYING_DOWN))
             return dot;
         obj_item item_to_strip = target_human.shoes as obj_item;
-        user.visible_message(span_warning(I18n.T("[] starts stealing []'s []!", user, target_human, item_to_strip.name)),
-            span_danger(I18n.T("You start stealing []'s []...", target_human, item_to_strip.name)));
-        to_chat(target_human, span_userdanger(I18n.T("[] starts stealing your []!", user, item_to_strip.name)));
+        user.visible_message(span_warning(I18n.T(Tx.starts_stealing_s, user, target_human, item_to_strip.name)),
+            span_danger(I18n.T(Tx.you_start_stealing_s, target_human, item_to_strip.name)));
+        to_chat(target_human, span_userdanger(I18n.T(Tx.starts_stealing_your, user, item_to_strip.name)));
         if (!Dm.truthy(await do_after(user, item_to_strip.strip_delay, target_human)))
             return dot;
         if (!Dm.truthy(await target_human.dropItemToGround(item_to_strip)))
             return dot;
         await user.put_in_hands(item_to_strip);
-        user.visible_message(span_warning(I18n.T("[] stole []'s []!", user, target_human, item_to_strip.name)),
-            span_notice(I18n.T("You stole []'s []!", target_human, item_to_strip.name)));
-        to_chat(target_human, span_userdanger(I18n.T("[] stole your []!", user, item_to_strip.name)));
+        user.visible_message(span_warning(I18n.T(Tx.stole_s, user, target_human, item_to_strip.name)),
+            span_notice(I18n.T(Tx.you_stole_s, target_human, item_to_strip.name)));
+        to_chat(target_human, span_userdanger(I18n.T(Tx.stole_your, user, item_to_strip.name)));
         return dot;
     }
 }
@@ -631,7 +632,7 @@ public partial class obj_item_hand_item_kisser : obj_item_hand_item
     {
         atom target = interacting_with;
         obj_projectile blown_kiss = Dm.@new(kiss_type, get_turf(user)) as obj_projectile;
-        user.visible_message(Dm.text("<b>[]</b> blows \\a [] at []!", user, blown_kiss, target), span_notice(I18n.T("You blow \\a [] at []!", blown_kiss, target)));
+        user.visible_message(Dm.text("<b>[]</b> blows \\a [] at []!", user, blown_kiss, target), span_notice(I18n.T(Tx.you_blow_at, blown_kiss, target)));
 
         //Shooting Code:
         blown_kiss.original = target;
@@ -652,8 +653,8 @@ public partial class obj_item_hand_item_kisser : obj_item_hand_item
             return TRUE;
 
         cheek_kiss = Dm.num(offerer.zone_selected != BODY_ZONE_PRECISE_MOUTH);
-        offerer.visible_message(span_notice(I18n.T("[] leans in slightly, offering a kiss[]!", offerer, Dm.truthy(cheek_kiss) ? " on the cheek" : "")),
-            span_notice(I18n.T("You lean in slightly, indicating you'd like to offer a kiss[]!", Dm.truthy(cheek_kiss) ? " on the cheek" : "")), null, 2);
+        offerer.visible_message(span_notice(I18n.T(Tx.leans_in_slightly_offering_a_kiss, offerer, Dm.truthy(cheek_kiss) ? " on the cheek" : "")),
+            span_notice(I18n.T(Tx.you_lean_in_slightly_indicating_youd_lik, Dm.truthy(cheek_kiss) ? " on the cheek" : "")), null, 2);
         await offerer.apply_status_effect(typeof(datum_status_effect_offering_no_item_received), this);
         return TRUE;
     }
@@ -667,8 +668,8 @@ public partial class obj_item_hand_item_kisser : obj_item_hand_item
 
         obj_projectile blown_kiss = Dm.@new(kiss_type, get_turf(offerer)) as obj_projectile;
         string cheek = Dm.truthy(cheek_kiss) ? " on the cheek" : "";
-        offerer.visible_message(Dm.text("<b>[]</b> gives [] \\a [][]!!", offerer, taker, blown_kiss, cheek), span_notice(I18n.T("You give [] \\a [][]!", taker, blown_kiss, cheek)), ignored_mobs: taker);
-        to_chat(taker, span_nicegreen(I18n.T("[] gives you \\a [][]!", offerer, blown_kiss, cheek)));
+        offerer.visible_message(Dm.text("<b>[]</b> gives [] \\a [][]!!", offerer, taker, blown_kiss, cheek), span_notice(I18n.T(Tx.you_give, taker, blown_kiss, cheek)), ignored_mobs: taker);
+        to_chat(taker, span_nicegreen(I18n.T(Tx.gives_you, offerer, blown_kiss, cheek)));
         offerer.face_atom(taker);
         taker.face_atom(offerer);
         offerer.do_item_attack_animation(taker, used_item: this, animation_type: ATTACK_ANIMATION_BLUNT);
@@ -729,7 +730,7 @@ public partial class obj_projectile_kiss : obj_projectile
     {
         playsound(get_turf(living_target), hitsound, 100, TRUE);
         if (!Dm.truthy(suppressed)) // direct
-            living_target.visible_message(span_danger(I18n.T("[] is hit by \\a [].", living_target, this)), span_userdanger(I18n.T("You're hit by \\a []!", this)), vision_distance: COMBAT_MESSAGE_RANGE);
+            living_target.visible_message(span_danger(I18n.T(Tx.is_hit_by, living_target, this)), span_userdanger(I18n.T(Tx.youre_hit_by, this)), vision_distance: COMBAT_MESSAGE_RANGE);
 
         living_target.add_mob_memory(typeof(datum_memory_kissed), Dm.named("deuteragonist", firer));
         await living_target.add_mood_event("kiss", typeof(datum_mood_event_kiss), firer, suppressed);
@@ -756,25 +757,25 @@ public partial class obj_projectile_kiss : obj_projectile
         switch (roll)
         {
             case 1:
-                other_msg = I18n.T("stumbles slightly, turning a bright red!");
-                self_msg = I18n.T("You lose control of your limbs for a moment as your blood rushes to your face, turning it bright red!");
+                other_msg = I18n.T(Tx.stumbles_slightly_turning_a_bright_red);
+                self_msg = I18n.T(Tx.you_lose_control_of_your_limbs_for);
                 await living_target.adjust_confusion(rand(5 * SECONDS, 10 * SECONDS));
                 break;
             case 2:
-                other_msg = I18n.T("stammers softly for a moment before choking on something!");
-                self_msg = I18n.T("You feel your tongue disappear down your throat as you fight to remember how to make words!");
+                other_msg = I18n.T(Tx.stammers_softly_for_a_moment_before_chok);
+                self_msg = I18n.T(Tx.you_feel_your_tongue_disappear_down_your);
                 _addtimer(Dm.@new<datum_callback>(living_target, nameof(atom_movable.say), pick("Uhhh...", "O-oh, uhm...", "I- uhhhhh??", "You too!!", "What?")), rand(0.5f * SECONDS, 1.5f * SECONDS), file: "code/game/objects/items/hand_items.dm", line: 634);
                 await living_target.adjust_stutter(rand(10 * SECONDS, 30 * SECONDS));
                 break;
             case 3:
-                other_msg = I18n.T("locks up with a stunned look on [] face, staring at []!", living_target.p_their(), firer != null ? firer : I18n.T("the ceiling"));
-                self_msg = I18n.T("Your brain completely fails to process what just happened, leaving you rooted in place staring at [] for what feels like an eternity!", firer != null ? Dm.text("[]", firer) : I18n.T("the ceiling"));
+                other_msg = I18n.T(Tx.locks_up_with_a_stunned_look_on, living_target.p_their(), firer != null ? firer : I18n.T(Tx.the_ceiling));
+                self_msg = I18n.T(Tx.your_brain_completely_fails_to_process_w, firer != null ? Dm.text("[]", firer) : I18n.T(Tx.the_ceiling));
                 living_target.face_atom(firer);
                 await living_target.Stun(rand(3 * SECONDS, 8 * SECONDS));
                 break;
         }
 
-        living_target.visible_message(Dm.text("<b>[]</b> []", living_target, other_msg), span_userdanger(I18n.T("Whoa! []", self_msg)));
+        living_target.visible_message(Dm.text("<b>[]</b> []", living_target, other_msg), span_userdanger(I18n.T(Tx.whoa, self_msg)));
     }
 
     // tg: code/game/objects/items/hand_items.dm:645
@@ -837,7 +838,7 @@ public partial class obj_projectile_kiss_french : obj_projectile_kiss
             //Phwoar
             await ((datum_reagents)living_target.reagents).add_reagent(typeof(datum_reagent_consumable_garlic), 1);
         }
-        living_target.visible_message(I18n.T("[] has a funny look on [] face.", living_target, living_target.p_their()), I18n.T("Wow, that is a strong after taste of garlic!"), vision_distance: COMBAT_MESSAGE_RANGE);
+        living_target.visible_message(I18n.T(Tx.has_a_funny_look_on_face, living_target, living_target.p_their()), I18n.T(Tx.wow_that_is_a_strong_after_taste), vision_distance: COMBAT_MESSAGE_RANGE);
     }
 }
 
@@ -860,25 +861,25 @@ public partial class obj_projectile_kiss_chef : obj_projectile_kiss
         suppressed = SUPPRESSED_VERY;
         if (!(kisser.mind != null && HAS_TRAIT_FROM(target, TRAIT_HANDMADE, REF(kisser.mind))))
         {
-            to_chat(firer, span_warning(I18n.T("Wait a second, you didn't make this []. How can you claim it as your own?", target.name)));
+            to_chat(firer, span_warning(I18n.T(Tx.wait_a_second_you_didnt_make_this, target.name)));
             return dot;
         }
         datum_reagents target_reagents = (datum_reagents)target.reagents;
         if (Dm.truthy(target_reagents.has_reagent(typeof(datum_reagent_love))))
         {
-            to_chat(firer, span_warning(I18n.T("You've already blessed [] with your heart and soul.", target.name)));
+            to_chat(firer, span_warning(I18n.T(Tx.youve_already_blessed_with_your_heart_an, target.name)));
             return dot;
         }
 
         float amount_nutriment = Dm.num(target_reagents.get_reagent_amount(typeof(datum_reagent_consumable_nutriment), type_check: REAGENT_PARENT_TYPE));
         if (amount_nutriment <= 0)
         {
-            to_chat(firer, span_warning(I18n.T("There's not enough nutrition in [] for it to be a proper meal.", target.name)));
+            to_chat(firer, span_warning(I18n.T(Tx.theres_not_enough_nutrition_in_for_it, target.name)));
             return dot;
         }
 
-        to_chat(firer, span_green(I18n.T("You deliver a chef's kiss over [], declaring it perfect.", target)));
-        target.visible_message(span_notice(I18n.T("[] delivers a chef's kiss over [].", firer, target)), ignored_mobs: firer);
+        to_chat(firer, span_green(I18n.T(Tx.you_deliver_a_chefs_kiss_over_declaring, target)));
+        target.visible_message(span_notice(I18n.T(Tx.delivers_a_chefs_kiss_over, firer, target)), ignored_mobs: firer);
         await target_reagents.add_reagent(typeof(datum_reagent_love), clamp(amount_nutriment / 4, 1, 10)); // clamped to about half of the most dense food I think we have (super bite burger)
         return dot;
     }

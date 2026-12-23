@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_silicon_examine;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class mob_living_silicon : mob_living
         object dot = await base.examine(user, __extra);
         if (laws != null && isobserver(user))
         {
-            Dm.append(ref dot, I18n.T("<b>[] has the following laws:</b>", this));
+            Dm.append(ref dot, I18n.T(Tx.has_the_following_laws, this));
             foreach (object law in Dm.each(laws.get_law_list(include_zeroth: TRUE)))
                 Dm.append(ref dot, law);
         }

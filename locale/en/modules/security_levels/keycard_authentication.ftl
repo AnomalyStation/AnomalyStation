@@ -1,0 +1,11 @@
+no-hands = no hands!
+on-cooldown = on cooldown!
+key-access-sent = key access sent
+access-restrictions-on-maintenance-and-e = Access restrictions on maintenance and external airlocks have been lifted.
+attention-station-wide-emergency-declare = Attention! Station-wide emergency declared!
+access-restrictions-in-maintenance-areas = Access restrictions in maintenance areas have been restored.
+attention-station-wide-emergency-rescind = Attention! Station-wide emergency rescinded:
+bluespace-artillery-firing-protocols-hav = Bluespace Artillery firing protocols have been { $a1 }
+unlocked = unlocked
+locked = locked
+weapons-systems-update = Weapons Systems Update:

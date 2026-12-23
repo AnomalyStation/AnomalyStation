@@ -1,0 +1,11 @@
+snailpeople-emit-a-viscous-slippery-ooze = Snailpeople emit a viscous, slippery ooze when crawling along the ground, which they are somewhat faster at than other species. They are almost purely made of water, making them extremely susceptible to shocks, and salt will scour them heavily.
+snailpeople-are-viscous-slimy-beings-wit = Snailpeople are viscous, slimy beings with a shell on their back.
+normally-snailpeople-are-a-result-of-a = Normally, Snailpeople are a result of a genetic experiment gone wrong, but they have since become recognized species in their own right, similar to the Felinid.
+turbo = Turbo
+snailpeople-walk-and-run-very-slow-but = Snailpeople walk and run very slow, but crawl around very fast. While crawling, they leave a trail of slippery slime behind them.
+shelled = Shelled
+the-back-of-a-snailperson-is-covered = The back of a Snailperson is covered in an armored shell, which is effectively an unremovable backpack. Good for keeping your things from being stolen, but bad for needing to wear a MODsuit, or disguising.
+salty = Salty
+being-evolved-from-snails-snailpeople-ar = Being evolved from Snails, Snailpeople are extremely susceptible to salt, which burns them.
+squishy = Squishy
+snailpeople-are-squishy-and-slimy-making = Snailpeople are squishy and slimy, making their punches and kicks far less effective than other species.

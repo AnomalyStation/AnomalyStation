@@ -1,0 +1,37 @@
+# BandaStation: code/game/machinery/recharger.dm
+the-status-display-reads = Статус дисплей показывает:
+# machine draft
+capable-of-packing-up-to-tier = Способно упаковать детали вплоть до <b>уровня { $a1 }</b>.
+# machine draft
+storing-up-to-material-units = Вмещает до <b>{ $a1 }</b> единиц материала.
+# machine draft
+material-consumption-at = Расход материалов: <b>{ $a1 }%</b>.
+# machine draft
+its-maintenance-panel-can-be = Его техническую панель можно { $a1 } { $a2 }.
+# machine draft
+it-can-be-apart = Можно { $a1 } по частям.
+# machine draft
+the-board-can-be-ejected-via = Доску можно извлечь с помощью { CASE($a1, "gen") }.
+# machine draft
+the-following-components-must-be-inserte = Следующие компоненты нужно вставить вручную перед упаковкой:
+# machine draft
+text = { $a1 }: { $a2 }.
+# BandaStation: code/datums/elements/wall_tearer.dm
+busy = заняты!
+# machine draft
+max-count-reached = достигнут максимум!
+# machine draft
+is-stuck-in-hand = { CAPITALIZE(CASE($a1, "nom")) } застрял{ GENDER($a1) ->
+       *[male] {""}
+        [female] а
+        [neuter] о
+        [plural] и
+    } в руке!
+# machine draft
+design-too-complex = Слишком сложный чертёж.
+# machine draft
+not-enough = Недостаточно { CASE($a1, "gen") }.
+# machine draft
+not-enough-materials-to-begin-production = Недостаточно материалов для начала производства.
+# machine draft
+no-power-to-dispense-sheets = Нет питания для выдачи листов

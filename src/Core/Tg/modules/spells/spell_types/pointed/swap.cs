@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_pointed_swap;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class datum_action_cooldown_spell_pointed_swap : datum_action_coo
             return FALSE;
         if (!isliving(cast_on))
         {
-            to_chat(owner, span_warning(I18n.T("You can only swap locations with living beings!")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_can_only_swap_locations_with_living)));
             return FALSE;
         }
         return TRUE;
@@ -43,22 +44,22 @@ public partial class datum_action_cooldown_spell_pointed_swap : datum_action_coo
         var living_target = target as mob_living ?? Dm.locate<mob_living>(target);
         if (living_target == null)
         {
-            to_chat(owner, span_warning(I18n.T("You can only select living beings as secondary target!")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_can_only_select_living_beings_as)));
             return FALSE;
         }
         if (living_target == owner)
         {
             if (second_target != null)
             {
-                to_chat(owner, span_notice(I18n.T("You cancel your secondary swap target!")));
+                to_chat(owner, span_notice(I18n.T(Tx.you_cancel_your_secondary_swap_target)));
                 second_target = null;
             }
             else
-                to_chat(owner, span_warning(I18n.T("You have no secondary swap target!")));
+                to_chat(owner, span_warning(I18n.T(Tx.you_have_no_secondary_swap_target)));
             return FALSE;
         }
         second_target = living_target;
-        to_chat(owner, span_notice(I18n.T("You select [] as a secondary swap target!", living_target.name)));
+        to_chat(owner, span_notice(I18n.T(Tx.you_select_as_a_secondary_swap_target, living_target.name)));
         return FALSE;
     }
 
@@ -69,12 +70,12 @@ public partial class datum_action_cooldown_spell_pointed_swap : datum_action_coo
         var primary = (mob_living)cast_on;
         if (Dm.truthy(primary.can_block_magic(antimagic_flags)))
         {
-            to_chat(owner, span_warning(I18n.T("The spell had no effect!")));
-            to_chat(primary, span_warning(I18n.T("You feel space bending, but it rapidly dissipates.")));
+            to_chat(owner, span_warning(I18n.T(Tx.the_spell_had_no_effect)));
+            to_chat(primary, span_warning(I18n.T(Tx.you_feel_space_bending_but_it_rapidly)));
             return FALSE;
         }
 
-        to_chat(primary, span_userdanger(I18n.T("You feel space bending.")));
+        to_chat(primary, span_userdanger(I18n.T(Tx.you_feel_space_bending)));
         if (ispath(smoke_type, typeof(datum_effect_system_fluid_spread_smoke)))
             await do_smoke(smoke_amt, owner, get_turf(owner), smoke_type: smoke_type);
 
@@ -83,7 +84,7 @@ public partial class datum_action_cooldown_spell_pointed_swap : datum_action_coo
         if (!QDELETED(second_target) && get_dist(owner, second_target) <= cast_range && primary != second_target)
         {
             var secondary = second_target;
-            to_chat(secondary, span_userdanger(I18n.T("You feel space bending.")));
+            to_chat(secondary, span_userdanger(I18n.T(Tx.you_feel_space_bending)));
             if (ispath(smoke_type, typeof(datum_effect_system_fluid_spread_smoke)))
                 await do_smoke(smoke_amt, owner, get_turf(secondary));
             var second_location = get_turf(secondary);

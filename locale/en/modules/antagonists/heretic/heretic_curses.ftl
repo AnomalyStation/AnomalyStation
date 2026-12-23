@@ -1,0 +1,17 @@
+select-the-victim-you-wish-to-curse = Select the victim you wish to curse.
+ritual-failed-invalid-choice = ritual failed, invalid choice!
+are-you-sure-you-want-to-curse = Are you sure you want to curse yourself?
+ritual-failed-too-far = ritual failed, too far!
+ties-to-the-mansus-are-too-strong = { $a1 } ties to the Mansus are too strong. You are unable to curse { $a2 }.
+a-ghastly-chill-envelops-you-for-a = A ghastly chill envelops you for a moment, but then it passes.
+you-cast-a-upon = You cast a { $a1 } upon { $a2 }.
+you-feel-a-slight-pain-for-a = You feel a slight pain for a moment, but it passes shortly. Odd.
+you-suddenly-lose-feeling-in-your-leg = You suddenly lose feeling in your leg!
+you-suddenly-lose-feeling-in-your-legs = You suddenly lose feeling in your legs!
+you-regain-feeling-in-your-legs = You regain feeling in your legs!
+you-feel-very-ill = You feel very ill...
+you-start-to-feel-better = You start to feel better.
+choose-a-race = Choose a race
+choose-a-race-to-turn-your-victim = Choose a race to turn your victim into
+you-feel-your-body-morph-into-itself = You feel your body morph into... itself?
+you-feel-your-body-morph-into-a = You feel your body morph into a new shape

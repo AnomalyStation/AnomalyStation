@@ -1,0 +1,9 @@
+set-trigger-pause = Set trigger pause
+spin-chamber = Spin chamber
+remove-suppressor = Remove suppressor
+eject-magazine = Eject magazine
+attach-suppressor = Attach suppressor
+load = Load { $a1 }
+swap = Swap { $a1 }
+load-s = Load { $a1 }s
+browse = Browse

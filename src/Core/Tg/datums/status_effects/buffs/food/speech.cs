@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_buffs_food_speech;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,10 +24,10 @@ public partial class datum_status_effect_food_speech_italian : datum_status_effe
             typeof(datum_component_speechmod),
             Dm.named("replacements", strings("italian_replacement.json", "italian")),
             Dm.named("end_string", Dm.list(
-                I18n.T(" Ravioli, ravioli, give me the formuoli!"),
-                I18n.T(" Mamma-mia!"),
-                I18n.T(" Mamma-mia! That's a spicy meat-ball!"),
-                I18n.T(" La la la la la funiculi funicula!")
+                I18n.T(Tx.ravioli_ravioli_give_me_the_formuoli),
+                I18n.T(Tx.mamma_mia),
+                I18n.T(Tx.mamma_mia_thats_a_spicy_meat_ball),
+                I18n.T(Tx.la_la_la_la_la_funiculi_funicula)
                 )),
             Dm.named("end_string_chance", 3)
             ) as datum_component;
@@ -53,9 +54,9 @@ public partial class datum_status_effect_food_speech_french : datum_status_effec
             typeof(datum_component_speechmod),
             Dm.named("replacements", strings("french_replacement.json", "french")),
             Dm.named("end_string", Dm.list(
-                I18n.T(" Honh honh honh!"),
-                I18n.T(" Honh!"),
-                I18n.T(" Zut Alors!")
+                I18n.T(Tx.honh_honh_honh),
+                I18n.T(Tx.honh),
+                I18n.T(Tx.zut_alors)
                 )),
             Dm.named("end_string_chance", 3)
             ) as datum_component;

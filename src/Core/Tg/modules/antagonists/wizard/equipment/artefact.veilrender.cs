@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_equipment_artefact_veilrender;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,11 +23,11 @@ public partial class obj_item_veilrender : obj_item
         {
             Dm.@new<obj_effect_rend>(get_turf(user), spawn_type, spawn_amt, rend_desc, spawn_fast);
             charges--;
-            user.visible_message(span_bolddanger(I18n.T("[] hums with power as [] deals a blow to [] itself!", this, user, activate_descriptor)));
+            user.visible_message(span_bolddanger(I18n.T(Tx.hums_with_power_as_deals_a_blow, this, user, activate_descriptor)));
         }
         else
         {
-            to_chat(user, span_danger(I18n.T("The unearthly energies that powered the blade are now dormant.")));
+            to_chat(user, span_danger(I18n.T(Tx.the_unearthly_energies_that_powered_the)));
         }
         await DmTask.CompletedTask;
         return null;
@@ -77,7 +78,7 @@ public partial class obj_effect_rend : obj_effect
         if (!HAS_TRAIT(tool, TRAIT_NULLROD_ITEM))
             return NONE;
 
-        user.visible_message(span_danger(I18n.T("[] seals \\the [] with \\the [].", user, this, tool)));
+        user.visible_message(span_danger(I18n.T(Tx.seals_with, user, this, tool)));
         qdel(this);
         await DmTask.CompletedTask;
         return ITEM_INTERACT_SUCCESS;
@@ -131,7 +132,7 @@ public partial class obj_tear_in_reality : obj
         var jedi = (mob_living_carbon)user;
         if (jedi.mob_mood.sanity < 15)
             return dot; //they've already seen it and are about to die, or are just too insane to care
-        to_chat(jedi, span_userdanger(I18n.T("OH GOD! NONE OF IT IS REAL! NONE OF IT IS REEEEEEEEEEEEEEEEEEEEEEEEAL!")));
+        to_chat(jedi, span_userdanger(I18n.T(Tx.oh_god_none_of_it_is_real)));
         jedi.mob_mood.sanity = 0;
         foreach (System.Type lore in Dm.each_cast<System.Type>(typesof(typeof(datum_brain_trauma_severe))))
             await jedi.gain_trauma(lore);

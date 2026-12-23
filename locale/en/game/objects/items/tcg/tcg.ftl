@@ -1,0 +1,16 @@
+faction = Faction: { $a1 }
+cost = Cost: { $a1 }
+type = Type: { $a1 } - { $a2 }
+power-resolve = Power/Resolve: { $a1 }/{ $a2 }
+ruleset = Ruleset: { $a1 }
+trading-card = Trading Card
+its-the-back-of-a-trading-card = It's the back of a trading card... no peeking!
+this-pile-has-too-many-cards-for = This pile has too many cards for a regular deck!
+you-turn-the-card-over = You turn the card over.
+has-cards-inside = \The { $a1 } has { $a2 } cards inside.
+draws-a-card-from = { $a1 } draws a card from \the { $a2 }!
+you-draw-a-card-from = You draw a card from \the { $a1 }!
+shuffles = { $a1 } shuffles \the { $a2 }!
+you-shuffle = You shuffle \the { $a1 }!
+wow-check-out-these-cards = Wow! Check out these cards!
+and-it-came-with-a-flipper-too = ...and it came with a flipper, too!

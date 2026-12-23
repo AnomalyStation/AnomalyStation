@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_turfs_closed_wall_material_walls;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,6 +43,6 @@ public partial class turf_closed_wall_material : turf_closed_wall
     public override async DmTask finalize_material_effects(DmList materials = null)
     {
         await base.finalize_material_effects(materials);
-        desc = I18n.T("A huge chunk of [] used to separate rooms.", get_material_english_list(materials));
+        desc = I18n.T(Tx.a_huge_chunk_of_used_to_separate, get_material_english_list(materials));
     }
 }

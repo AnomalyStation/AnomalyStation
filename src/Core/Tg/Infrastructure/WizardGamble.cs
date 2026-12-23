@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.Infrastructure_WizardGamble;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,7 +44,7 @@ public partial class datum_spellbook_entry_perks_gamble
         if (candidates.len < 1)
         {
             if (book != null)
-                to_chat(user, span_warning(I18n.T("Gamble cannot give 2 perks, so points are returned")));
+                to_chat(user, span_warning(I18n.T(Tx.gamble_cannot_give_2_perks_so_points)));
             return FALSE;
         }
         // DEVIATION(DV1009): sample the eligible pool without replacement; a taught Gamble has no book and grants fresh entries.

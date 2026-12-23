@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_transport_tram_tram_doors;
 
 namespace Anomaly.Core.Tg;
 
@@ -124,7 +125,7 @@ public partial class obj_machinery_door_airlock_tram : obj_machinery_door_airloc
                 {
                     if (Dm.truthy(blocker.density) && blocker != this) //something is blocking the door
                     {
-                        Waiting.Detach(say(I18n.T("Please stand clear of the doors!")));
+                        Waiting.Detach(say(I18n.T(Tx.please_stand_clear_of_the_doors)));
                         playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 60, vary: FALSE, extrarange: SHORT_RANGE_SOUND_EXTRARANGE);
                         layer = OPEN_DOOR_LAYER;
                         await set_airlock_state(AIRLOCK_OPEN, animated: FALSE, force_type: forced);
@@ -192,7 +193,7 @@ public partial class obj_machinery_door_airlock_tram : obj_machinery_door_airloc
         {
             foreach (mob_living future_pancake in Dm.each<mob_living>(checked_turf))
             {
-                future_pancake.visible_message(span_warning(I18n.T("[] beeps angrily and closes on []!", this, future_pancake)), span_userdanger(I18n.T("[] beeps angrily and closes on you!", this)));
+                future_pancake.visible_message(span_warning(I18n.T(Tx.beeps_angrily_and_closes_on, this, future_pancake)), span_userdanger(I18n.T(Tx.beeps_angrily_and_closes_on_you, this)));
                 object sig_return = future_pancake.SEND_SIGNAL(COMSIG_LIVING_DOORCRUSHED, Dm.list(future_pancake, this));
                 await future_pancake.add_splatter_floor(loc as turf);
                 log_combat(this, future_pancake, "crushed");
@@ -230,7 +231,7 @@ public partial class obj_machinery_door_airlock_tram : obj_machinery_door_airloc
         }
 
         playsound(this, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 60, vary: FALSE, extrarange: SHORT_RANGE_SOUND_EXTRARANGE);
-        Waiting.Detach(say(I18n.T("YOU'RE HOLDING UP THE TRAM, ASSHOLE!")));
+        Waiting.Detach(say(I18n.T(Tx.youre_holding_up_the_tram_asshole)));
         await close(forced: BYPASS_DOOR_CHECKS);
     }
 
@@ -270,7 +271,7 @@ public partial class obj_machinery_door_airlock_tram : obj_machinery_door_airloc
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("It has an emergency mechanism to open using [] in the event of an emergency.", EXAMINE_HINT("just your hands"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_an_emergency_mechanism_to_open, EXAMINE_HINT("just your hands"))));
         return dot;
     }
 
@@ -287,7 +288,7 @@ public partial class obj_machinery_door_airlock_tram : obj_machinery_door_airloc
         {
             release_cooldown = world.time + 1.2f * SECONDS; // COOLDOWN_START(src, release_cooldown, 1.2 SECONDS)
             playsound(this, soundin: Dm.resource("sound/machines/airlock/airlockforced.ogg"), vol: 40, vary: FALSE);
-            balloon_alert_to_viewers(I18n.T("pulling emergency exit!"), vision_distance: COMBAT_MESSAGE_RANGE);
+            balloon_alert_to_viewers(I18n.T(Tx.pulling_emergency_exit), vision_distance: COMBAT_MESSAGE_RANGE);
             if (Dm.truthy(await do_after(user, 1.2f * SECONDS, target: this)))
                 await open(forced: BYPASS_DOOR_CHECKS);
         }
@@ -320,7 +321,7 @@ public partial class obj_machinery_door_airlock_tram : obj_machinery_door_airloc
             return; // we're already animating, don't reset that
         release_cooldown = world.time + 1.2f * SECONDS; // COOLDOWN_START(src, release_cooldown, 1.2 SECONDS)
         playsound(this, soundin: Dm.resource("sound/machines/airlock/airlockforced.ogg"), vol: 40, vary: FALSE);
-        balloon_alert_to_viewers(I18n.T("pulling emergency exit!"), vision_distance: COMBAT_MESSAGE_RANGE);
+        balloon_alert_to_viewers(I18n.T(Tx.pulling_emergency_exit), vision_distance: COMBAT_MESSAGE_RANGE);
         if (Dm.truthy(await do_after(user, delay: 0.6f * SECONDS, timed_action_flags: IGNORE_USER_LOC_CHANGE | IGNORE_SLOWDOWNS)))
             await open(forced: BYPASS_DOOR_CHECKS);
     }

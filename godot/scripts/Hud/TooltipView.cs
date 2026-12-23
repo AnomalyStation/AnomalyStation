@@ -21,7 +21,7 @@ public partial class TooltipView : Control
     private TooltipMessage _shown;
     private float _scale = 1f;
     private TooltipBox _box;
-    private string _laidText, _laidTheme;
+    private string _laidText, _laidTheme, _laidLanguage;
     private float _laidScale;
     private int _laidFonts;
 
@@ -50,11 +50,12 @@ public partial class TooltipView : Control
 
         scale = Mathf.Max(0.5f, scale);
         string theme = HudArt.TooltipTheme(tooltip.Theme); // DV741: the interface theme's style, while it is one of tg's
-        if (_box == null || tooltip.Text != _laidText || theme != _laidTheme || !Mathf.IsEqualApprox(scale, _laidScale) || _laidFonts != MenuStyle.FontsVersion)
+        if (_box == null || tooltip.Text != _laidText || Loc.Code != _laidLanguage || theme != _laidTheme || !Mathf.IsEqualApprox(scale, _laidScale) || _laidFonts != MenuStyle.FontsVersion)
         {
             _laidFonts = MenuStyle.FontsVersion;
-            _box = TooltipLayout.Place(tooltip.Text, theme, new ScaledMetrics(_fonts, scale));
+            _box = TooltipLayout.Place(Loc.Html(tooltip.Text), theme, new ScaledMetrics(_fonts, scale));
             _laidText = tooltip.Text;
+            _laidLanguage = Loc.Code;
             _laidTheme = theme;
             _laidScale = scale;
             QueueRedraw();

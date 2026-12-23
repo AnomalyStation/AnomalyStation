@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_silicon_laws;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class mob_living_silicon : mob_living
     // tg: code/modules/mob/living/silicon/laws.dm:6
     public virtual async DmTask show_laws(mob show_to = null)
     {
-        DmList law_box = Dm.list(span_bold(I18n.T("Obey these laws:")));
+        DmList law_box = Dm.list(span_bold(I18n.T(Tx.obey_these_laws)));
         Dm.append(law_box, laws.get_law_list(include_zeroth: TRUE));
         to_chat(show_to ?? this, boxed_message(jointext(law_box, "\n")));
     }
@@ -62,7 +63,7 @@ public partial class mob_living_silicon : mob_living
         throw_alert(ALERT_NEW_LAW, typeof(atom_movable_screen_alert_newlaw));
         if (Dm.truthy(announce) && last_lawchange_announce != world.time)
         {
-            to_chat(this, span_bolddanger(I18n.T("Your laws have been changed.")));
+            to_chat(this, span_bolddanger(I18n.T(Tx.your_laws_have_been_changed)));
             Dm.output_to(this, sound(Dm.resource("sound/machines/cryo_warning.ogg"))); // SEND_SOUND (__DEFINES/logging.dm, rules 12)
             // lawset modules cause this function to be executed multiple times in a tick, so we wait for the next tick in order to be able to see the entire lawset
             _addtimer(Dm.@new<datum_callback>(this, nameof(show_laws)), 0, Dm.bitor(TIMER_UNIQUE, TIMER_OVERRIDE), file: "code/modules/mob/living/silicon/laws.dm", line: 41);

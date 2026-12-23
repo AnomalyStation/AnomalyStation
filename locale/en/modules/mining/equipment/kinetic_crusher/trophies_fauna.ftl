@@ -1,0 +1,13 @@
+mark-detonation-to-prevent-certain-creat = mark detonation to prevent certain creatures from using certain attacks for <b>{ $a1 }</b> second\s
+attacks-of-marked-enemies-to-cause-mark = attacks of marked enemies to cause mark detonation
+user-to-backstep-tile-when-detonating-a = user to backstep { $a1 } tile\s when detonating a mark
+a-kinetic-crusher-to-recharge-second-fas = a kinetic crusher to recharge <b>{ $a1 }</b> second\s faster
+mark-detonation-to-do-more-damage-for = mark detonation to do <b>{ $a1 }</b> more damage for every <b>{ $a2 }</b> health you are missing
+mark-detonation-to-briefly-rebuke-the-ta = mark detonation to briefly rebuke the target for { $a1 } second{ $a2 }
+mark-detonation-to-create-visual-and-aud = mark detonation to create visual and audiosensory effects at the target
+text = { $a1 }!
+mark-detonation-launches-projectiles-in = mark detonation launches projectiles in cardinal directions on a 10 second cooldown. Also gives you an AOE when mining minerals
+mark-detonation-to-unleash-demonic-ice-c = mark detonation to unleash demonic ice clones upon the target
+mark-detonation-to-gain-a-slight-speed = mark detonation to gain a slight speed boost temporarily
+mark-detonation-to-attack-twice-if-you = mark detonation to attack twice if you are below half your life
+your-shots-to-go-through-your-allies = your shots to go through your allies

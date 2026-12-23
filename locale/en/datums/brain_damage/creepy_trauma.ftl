@@ -1,0 +1,6 @@
+you-hear-a-sickening-raspy-voice-in = You hear a sickening, raspy voice in your head. It wants one small task of you...
+you-feel-a-bit-nervous = You feel a bit nervous.
+you-clear-your-throat = You clear your throat.
+you-chuckle-nervously = You chuckle nervously.
+you-forget-to-blink-for-a-moment = You forget to blink for a moment.
+you-catch-staring-at-you = You catch { $a1 } staring at you...

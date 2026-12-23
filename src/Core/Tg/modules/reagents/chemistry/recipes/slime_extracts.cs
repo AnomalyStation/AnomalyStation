@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_recipes_slime_extracts;
 
 namespace Anomaly.Core.Tg;
 
@@ -57,7 +58,7 @@ public partial class datum_chemical_reaction_slime_slimespawn : datum_chemical_r
     public override async DmTask<object> on_reaction(datum_reagents holder = null, datum_equilibrium reaction = null, object created_volume = null, params object[] __extra)
     {
         mob_living_basic_slime spawning_slime = Dm.@new<mob_living_basic_slime>(get_turf(holder.my_atom), typeof(datum_slime_type_grey));
-        spawning_slime.visible_message(span_danger(I18n.T("Infused with plasma, the core begins to quiver and grow, and a new baby slime emerges from it!")));
+        spawning_slime.visible_message(span_danger(I18n.T(Tx.infused_with_plasma_the_core_begins_to)));
         return await base.on_reaction(holder, reaction, created_volume, __extra);
     }
 }
@@ -120,7 +121,7 @@ public partial class datum_chemical_reaction_slime_slimemobspawn : datum_chemica
     // tg: code/modules/reagents/chemistry/recipes/slime_extracts.dm:118
     public virtual void summon_mobs(datum_reagents holder = null, turf T = null)
     {
-        T.visible_message(span_danger(I18n.T("The slime extract begins to vibrate violently!")));
+        T.visible_message(span_danger(I18n.T(Tx.the_slime_extract_begins_to_vibrate_viol)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(chemical_mob_spawn), holder, 4, "Gold Slime", HOSTILE_SPAWN), 5 * SECONDS, file: "code/modules/reagents/chemistry/recipes/slime_extracts.dm", line: 120);
     }
 }
@@ -131,7 +132,7 @@ public partial class datum_chemical_reaction_slime_slimemobspawn_lesser : datum_
     // tg: code/modules/reagents/chemistry/recipes/slime_extracts.dm:125
     public override void summon_mobs(datum_reagents holder = null, turf T = null)
     {
-        T.visible_message(span_danger(I18n.T("The slime extract begins to vibrate violently!")));
+        T.visible_message(span_danger(I18n.T(Tx.the_slime_extract_begins_to_vibrate_viol)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(chemical_mob_spawn), holder, 3, "Lesser Gold Slime", HOSTILE_SPAWN, FACTION_NEUTRAL), 5 * SECONDS, file: "code/modules/reagents/chemistry/recipes/slime_extracts.dm", line: 127);
     }
 }
@@ -142,7 +143,7 @@ public partial class datum_chemical_reaction_slime_slimemobspawn_friendly : datu
     // tg: code/modules/reagents/chemistry/recipes/slime_extracts.dm:132
     public override void summon_mobs(datum_reagents holder = null, turf T = null)
     {
-        T.visible_message(span_danger(I18n.T("The slime extract begins to vibrate adorably!")));
+        T.visible_message(span_danger(I18n.T(Tx.the_slime_extract_begins_to_vibrate_ador)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(chemical_mob_spawn), holder, 1, "Friendly Gold Slime", FRIENDLY_SPAWN, FACTION_NEUTRAL), 5 * SECONDS, file: "code/modules/reagents/chemistry/recipes/slime_extracts.dm", line: 134);
     }
 }
@@ -153,7 +154,7 @@ public partial class datum_chemical_reaction_slime_slimemobspawn_spider : datum_
     // tg: code/modules/reagents/chemistry/recipes/slime_extracts.dm:140
     public override void summon_mobs(datum_reagents holder = null, turf T = null)
     {
-        T.visible_message(span_danger(I18n.T("The slime extract begins to vibrate crikey-ingly!")));
+        T.visible_message(span_danger(I18n.T(Tx.the_slime_extract_begins_to_vibrate_crik)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(chemical_mob_spawn), holder, 3, "Traitor Spider Slime", typeof(mob_living_basic_spider_giant_midwife), FACTION_NEUTRAL, FALSE), 5 * SECONDS, file: "code/modules/reagents/chemistry/recipes/slime_extracts.dm", line: 142);
     }
 }
@@ -242,7 +243,7 @@ public partial class datum_chemical_reaction_slime_slimefreeze : datum_chemical_
     public override async DmTask<object> on_reaction(datum_reagents holder = null, datum_equilibrium reaction = null, object created_volume = null, params object[] __extra)
     {
         turf T = get_turf(holder.my_atom);
-        T.visible_message(span_danger(I18n.T("The slime extract starts to feel extremely cold!")));
+        T.visible_message(span_danger(I18n.T(Tx.the_slime_extract_starts_to_feel_extreme)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(freeze), holder), 5 * SECONDS, file: "code/modules/reagents/chemistry/recipes/slime_extracts.dm", line: 211);
         obj_item_slime_extract M = holder.my_atom as obj_item_slime_extract;
         deltimer(M.qdel_timer);
@@ -285,7 +286,7 @@ public partial class datum_chemical_reaction_slime_slimefire : datum_chemical_re
     public override async DmTask<object> on_reaction(datum_reagents holder = null, datum_equilibrium reaction = null, object created_volume = null, params object[] __extra)
     {
         turf T = get_turf(holder.my_atom);
-        T.visible_message(span_danger(I18n.T("The slime extract begins to vibrate adorably!")));
+        T.visible_message(span_danger(I18n.T(Tx.the_slime_extract_begins_to_vibrate_ador)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(slime_burn), holder), 5 * SECONDS, file: "code/modules/reagents/chemistry/recipes/slime_extracts.dm", line: 246);
         obj_item_slime_extract M = holder.my_atom as obj_item_slime_extract;
         deltimer(M.qdel_timer);
@@ -344,7 +345,7 @@ public partial class datum_chemical_reaction_slime_slimeglow : datum_chemical_re
     public override async DmTask<object> on_reaction(datum_reagents holder = null, datum_equilibrium reaction = null, object created_volume = null, params object[] __extra)
     {
         turf T = get_turf(holder.my_atom);
-        T.visible_message(span_danger(I18n.T("The slime begins to emit a soft light. Squeezing it will cause it to grow brightly.")));
+        T.visible_message(span_danger(I18n.T(Tx.the_slime_begins_to_emit_a_soft)));
         Dm.@new<obj_item_flashlight_slime>(T);
         return await base.on_reaction(holder, reaction, created_volume, __extra);
     }
@@ -396,13 +397,13 @@ public partial class datum_chemical_reaction_slime_slimebloodlust : datum_chemic
         {
             if (Dm.truthy(slime.hunger_disabled)) //Undoes docility, but doesn't make rabid.
             {
-                slime.visible_message(span_danger(I18n.T("[] forgets its training, becoming wild once again!", slime)));
+                slime.visible_message(span_danger(I18n.T(Tx.forgets_its_training_becoming_wild_once, slime)));
                 slime.set_default_behaviour();
                 slime.update_name();
                 continue;
             }
             slime.set_enraged_behaviour();
-            slime.visible_message(span_danger(I18n.T("The [] is driven into a frenzy!", slime)));
+            slime.visible_message(span_danger(I18n.T(Tx.the_is_driven_into_a_frenzy, slime)));
         }
         return await base.on_reaction(holder, reaction, created_volume, __extra);
     }
@@ -460,7 +461,7 @@ public partial class datum_chemical_reaction_slime_slimeexplosion : datum_chemic
         }
         message_admins(Dm.text("Slime Explosion reaction started at []. Last Fingerprint: []", ADMIN_VERBOSEJMP(T), touch_msg));
         log_game(Dm.text("Slime Explosion reaction started at []. Last Fingerprint: [].", AREACOORD(T), Dm.truthy(lastkey) ? lastkey : "N/A"));
-        T.visible_message(span_danger(I18n.T("The slime extract begins to vibrate violently !")));
+        T.visible_message(span_danger(I18n.T(Tx.the_slime_extract_begins_to_vibrate_viol_2)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(boom), holder), 5 * SECONDS, file: "code/modules/reagents/chemistry/recipes/slime_extracts.dm", line: 394);
         obj_item_slime_extract M = holder.my_atom as obj_item_slime_extract;
         deltimer(M.qdel_timer);
@@ -531,7 +532,7 @@ public partial class datum_chemical_reaction_slime_slimecrystal : datum_chemical
     public override async DmTask<object> on_reaction(datum_reagents holder = null, datum_equilibrium reaction = null, object created_volume = null, params object[] __extra)
     {
         obj_item_stack_ore_bluespace_crystal BC = Dm.@new<obj_item_stack_ore_bluespace_crystal>(get_turf(holder.my_atom));
-        BC.visible_message(span_notice(I18n.T("\\The [] appears out of thin air!", BC)));
+        BC.visible_message(span_notice(I18n.T(Tx.appears_out_of_thin_air, BC)));
         return await base.on_reaction(holder, reaction, created_volume, __extra);
     }
 }
@@ -658,7 +659,7 @@ public partial class datum_chemical_reaction_slime_slime_rng : datum_chemical_re
         if (Dm.num(created_volume) >= 5)
         {
             obj_item_grenade_clusterbuster_slime S = Dm.@new<obj_item_grenade_clusterbuster_slime>(get_turf(holder.my_atom));
-            S.visible_message(span_danger(I18n.T("Infused with plasma, the core begins to expand uncontrollably!")));
+            S.visible_message(span_danger(I18n.T(Tx.infused_with_plasma_the_core_begins_to_2)));
             S.icon_state = Dm.text("[]_active", S.base_state);
             S.active = TRUE;
             _addtimer(Dm.@new<datum_callback>(S, nameof(obj_item_grenade.detonate)), rand(1.5f * SECONDS, 6 * SECONDS), file: "code/modules/reagents/chemistry/recipes/slime_extracts.dm", line: 547);
@@ -666,7 +667,7 @@ public partial class datum_chemical_reaction_slime_slime_rng : datum_chemical_re
         else
         {
             mob_living_basic_slime_random random_slime = Dm.@new<mob_living_basic_slime_random>(get_turf(holder.my_atom));
-            random_slime.visible_message(span_danger(I18n.T("Infused with plasma, the core begins to quiver and grow, and a new baby slime emerges from it!")));
+            random_slime.visible_message(span_danger(I18n.T(Tx.infused_with_plasma_the_core_begins_to)));
         }
         return await base.on_reaction(holder, reaction, created_volume, __extra);
     }
@@ -680,7 +681,7 @@ public partial class datum_chemical_reaction_slime_slimebomb : datum_chemical_re
     {
         turf T = get_turf(holder.my_atom);
         obj_item_grenade_clusterbuster_slime_volatile S = Dm.@new<obj_item_grenade_clusterbuster_slime_volatile>(T);
-        S.visible_message(span_danger(I18n.T("Infused with slime jelly, the core begins to expand uncontrollably!")));
+        S.visible_message(span_danger(I18n.T(Tx.infused_with_slime_jelly_the_core_begins)));
         S.icon_state = Dm.text("[]_active", S.base_state);
         S.active = TRUE;
         _addtimer(Dm.@new<datum_callback>(S, nameof(obj_item_grenade.detonate)), rand(1.5f * SECONDS, 6 * SECONDS), file: "code/modules/reagents/chemistry/recipes/slime_extracts.dm", line: 563);

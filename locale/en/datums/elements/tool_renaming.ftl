@@ -1,0 +1,12 @@
+what-would-you-like-to-edit = What would you like to edit?
+customization = Customization
+what-do-you-want-to-name = What do you want to name { $a1 }?
+object-name = Object Name
+you-changed-to-well = You changed { $a1 } to... well... { $a2 }.
+you-have-successfully-renamed-to = You have successfully renamed \the { $a1 } to { $a2 }.
+describe = Describe { $a1 }
+description = Description
+you-decide-against-changing-s-descriptio = You decide against changing { $a1 }'s description.
+you-have-successfully-changed-s-descript = You have successfully changed { $a1 }'s description.
+you-have-successfully-reset-s-name = You have successfully reset { $a1 }'s name{ $a2 }
+and-description = {" "}and description.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_nukeop_datums_operative_support;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,8 +19,8 @@ public partial class datum_antagonist_nukeop_support : datum_antagonist_nukeop
     public override async DmTask greet()
     {
         owner.current.playsound_local(get_turf(owner.current), Dm.resource("sound/machines/printer.ogg"), 100, 0, use_reverb: FALSE);
-        to_chat(owner, span_big(I18n.T("You are a []! You've been temporarily assigned to provide camera overwatch and manage communications for a nuclear operative team!", name)));
-        to_chat(owner, span_red(I18n.T("Use your tools to set up your equipment however you like, but do NOT attempt to leave your outpost.")));
+        to_chat(owner, span_big(I18n.T(Tx.you_are_a_youve_been_temporarily_assigne, name)));
+        to_chat(owner, span_red(I18n.T(Tx.use_your_tools_to_set_up_your)));
         await owner.announce_objectives();
     }
 
@@ -40,7 +41,7 @@ public partial class datum_antagonist_nukeop_support : datum_antagonist_nukeop
                 Dm.named("network", OPERATIVE_CAMERA_NET),
                 Dm.named("emp_proof", FALSE));
             our_teammate.playsound_local(get_turf(owner.current), Dm.resource("sound/items/weapons/egloves.ogg"), 100, 0);
-            to_chat(our_teammate, span_notice(I18n.T("A Syndicate Overwatch Intelligence Agent has been assigned to your team. Smile, you're on camera!")));
+            to_chat(our_teammate, span_notice(I18n.T(Tx.a_syndicate_overwatch_intelligence_agent)));
         }
 
         RegisterSignal(nuke_team, COMSIG_NUKE_TEAM_ADDITION, nameof(late_bodycam));
@@ -73,7 +74,7 @@ public partial class datum_antagonist_nukeop_support : datum_antagonist_nukeop
             Dm.named("c_tag", Dm.text("[]", new_teammate.real_name)),
             Dm.named("network", OPERATIVE_CAMERA_NET),
             Dm.named("emp_proof", FALSE)));
-        to_chat(new_teammate, span_notice(I18n.T("You have been equipped with a bodycam, viewable by your Overwatch Intelligence Agent. Make sure to show them a good performance!")));
+        to_chat(new_teammate, span_notice(I18n.T(Tx.you_have_been_equipped_with_a_bodycam)));
     }
 }
 

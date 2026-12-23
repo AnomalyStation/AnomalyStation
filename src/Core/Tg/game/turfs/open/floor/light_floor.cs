@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_turfs_open_floor_light_floor;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,11 +37,11 @@ public partial class turf_open_floor_light : turf_open_floor
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("There's a <b>small crack</b> on the edge of it.")));
-        Dm.append(ref dot, span_notice(I18n.T("Use a multitool on it to change colors.")));
-        Dm.append(ref dot, span_notice(I18n.T("Use a screwdriver to turn it off or on.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.theres_a_small_crack_on_the_edge)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.use_a_multitool_on_it_to_change)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.use_a_screwdriver_to_turn_it_off)));
         if (Dm.truthy(state)) ///check if broken
-            Dm.append(ref dot, span_danger(I18n.T("The light bulb seems fried!")));
+            Dm.append(ref dot, span_danger(I18n.T(Tx.the_light_bulb_seems_fried)));
         return dot;
     }
 
@@ -195,13 +196,13 @@ public partial class turf_open_floor_light : turf_open_floor
 
         if (Dm.truthy(((obj_item_light_bulb)tool).status)) /// check if broken
         {
-            to_chat(user, span_danger(I18n.T("The light bulb is broken!")));
+            to_chat(user, span_danger(I18n.T(Tx.the_light_bulb_is_broken)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(state))
         {
-            to_chat(user, span_notice(I18n.T("The light bulb seems fine, no need to replace it.")));
+            to_chat(user, span_notice(I18n.T(Tx.the_light_bulb_seems_fine_no_need)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -211,7 +212,7 @@ public partial class turf_open_floor_light : turf_open_floor
         qdel(tool);
         state = LIGHTFLOOR_FINE; //fixing it by bashing it with a light bulb, fun eh?
         update_appearance();
-        to_chat(user, span_notice(I18n.T("You replace the light bulb.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_replace_the_light_bulb)));
         return ITEM_INTERACT_SUCCESS;
     }
 

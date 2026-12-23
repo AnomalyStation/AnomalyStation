@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_wires_syndicatebomb;
 
 namespace Anomaly.Core.Tg;
 
@@ -89,11 +90,11 @@ public partial class datum_wires_syndicatebomb : datum_wires
         {
             if (!Dm.truthy(bomb.active))
             {
-                holder.visible_message(span_notice(Dm.text("[] []", icon2html(bomb, viewers(holder)), I18n.T("Nothing happens."))));
+                holder.visible_message(span_notice(Dm.text("[] []", icon2html(bomb, viewers(holder)), I18n.T(Tx.nothing_happens))));
                 return;
             }
 
-            holder.visible_message(span_danger(Dm.text("[] []", icon2html(bomb, viewers(holder)), I18n.T("An alarm sounds! It's go-"))));
+            holder.visible_message(span_danger(Dm.text("[] []", icon2html(bomb, viewers(holder)), I18n.T(Tx.an_alarm_sounds_its_go))));
             bomb.explode_now = TRUE;
             if (Dm.truthy(is_dangerous()))
             {
@@ -104,17 +105,17 @@ public partial class datum_wires_syndicatebomb : datum_wires
         }
         else if (Dm.eq(sw__1, WIRE_UNBOLT))
         {
-            holder.visible_message(span_notice(Dm.text("[] []", icon2html(bomb, viewers(holder)), I18n.T("The bolts spin in place for a moment."))));
+            holder.visible_message(span_notice(Dm.text("[] []", icon2html(bomb, viewers(holder)), I18n.T(Tx.the_bolts_spin_in_place_for_a))));
         }
         else if (Dm.eq(sw__1, WIRE_DELAY))
         {
             if (Dm.truthy(bomb.delayedbig))
             {
-                holder.visible_message(span_notice(Dm.text("[] []", icon2html(bomb, viewers(holder)), I18n.T("Nothing happens."))));
+                holder.visible_message(span_notice(Dm.text("[] []", icon2html(bomb, viewers(holder)), I18n.T(Tx.nothing_happens))));
                 return;
             }
 
-            holder.visible_message(span_notice(Dm.text("[] []", icon2html(bomb, viewers(holder)), I18n.T("The bomb chirps."))));
+            holder.visible_message(span_notice(Dm.text("[] []", icon2html(bomb, viewers(holder)), I18n.T(Tx.the_bomb_chirps))));
             playsound(bomb, Dm.resource("sound/machines/chime.ogg"), 30, TRUE);
             bomb.detonation_timer = Dm.num(bomb.detonation_timer) + 30 * SECONDS;
             if (Dm.truthy(bomb.active))
@@ -122,7 +123,7 @@ public partial class datum_wires_syndicatebomb : datum_wires
         }
         else if (Dm.eq(sw__1, WIRE_PROCEED))
         {
-            holder.visible_message(span_danger(Dm.text("[] []", icon2html(bomb, viewers(holder)), I18n.T("The bomb buzzes ominously!"))));
+            holder.visible_message(span_danger(Dm.text("[] []", icon2html(bomb, viewers(holder)), I18n.T(Tx.the_bomb_buzzes_ominously))));
             playsound(bomb, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 30, TRUE);
             float seconds = Dm.num(bomb.seconds_remaining());
             if (seconds >= 61) // Long fuse bombs can suddenly become more dangerous if you tinker with them.
@@ -136,17 +137,17 @@ public partial class datum_wires_syndicatebomb : datum_wires
         {
             if (!Dm.truthy(bomb.active))
             {
-                holder.visible_message(span_danger(Dm.text("[] []", icon2html(bomb, viewers(holder)), I18n.T("You hear the bomb start ticking!"))));
+                holder.visible_message(span_danger(Dm.text("[] []", icon2html(bomb, viewers(holder)), I18n.T(Tx.you_hear_the_bomb_start_ticking))));
                 bomb.activate();
                 bomb.update_appearance();
             }
             else if (Dm.truthy(bomb.delayedlittle))
             {
-                holder.visible_message(span_notice(Dm.text("[] []", icon2html(bomb, viewers(holder)), I18n.T("Nothing happens."))));
+                holder.visible_message(span_notice(Dm.text("[] []", icon2html(bomb, viewers(holder)), I18n.T(Tx.nothing_happens))));
             }
             else
             {
-                holder.visible_message(span_notice(Dm.text("[] []", icon2html(bomb, viewers(holder)), I18n.T("The bomb seems to hesitate for a moment."))));
+                holder.visible_message(span_notice(Dm.text("[] []", icon2html(bomb, viewers(holder)), I18n.T(Tx.the_bomb_seems_to_hesitate_for_a))));
                 bomb.detonation_timer = Dm.num(bomb.detonation_timer) + 100;
                 bomb.delayedlittle = TRUE;
             }
@@ -162,7 +163,7 @@ public partial class datum_wires_syndicatebomb : datum_wires
         {
             if (Dm.truthy(mend) || !Dm.truthy(bomb.active))
                 return;
-            holder.visible_message(span_danger(Dm.text("[] []", icon2html(bomb, viewers(holder)), I18n.T("An alarm sounds! It's go-"))));
+            holder.visible_message(span_danger(Dm.text("[] []", icon2html(bomb, viewers(holder)), I18n.T(Tx.an_alarm_sounds_its_go))));
             bomb.explode_now = TRUE;
             if (Dm.truthy(is_dangerous()))
             {
@@ -175,7 +176,7 @@ public partial class datum_wires_syndicatebomb : datum_wires
         {
             if (Dm.truthy(mend) || !Dm.truthy(bomb.anchored))
                 return;
-            holder.visible_message(span_notice(Dm.text("[] []", icon2html(bomb, viewers(holder)), I18n.T("The bolts lift out of the ground!"))));
+            holder.visible_message(span_notice(Dm.text("[] []", icon2html(bomb, viewers(holder)), I18n.T(Tx.the_bolts_lift_out_of_the_ground))));
             playsound(bomb, Dm.resource("sound/effects/stealthoff.ogg"), 30, TRUE);
             await bomb.set_anchored(FALSE);
         }
@@ -183,7 +184,7 @@ public partial class datum_wires_syndicatebomb : datum_wires
         {
             if (Dm.truthy(mend) || !Dm.truthy(bomb.active))
                 return;
-            holder.visible_message(span_danger(Dm.text("[] []", icon2html(bomb, viewers(holder)), I18n.T("The digital display on the device deactivates."))));
+            holder.visible_message(span_danger(Dm.text("[] []", icon2html(bomb, viewers(holder)), I18n.T(Tx.the_digital_display_on_the_device_deacti))));
             bomb.examinable_countdown = FALSE;
         }
         else if (Dm.eq(sw__1, WIRE_ACTIVATE))
@@ -191,7 +192,7 @@ public partial class datum_wires_syndicatebomb : datum_wires
             if (Dm.truthy(mend) || !Dm.truthy(bomb.active))
                 return;
             object bomb_time_left = bomb.seconds_remaining();
-            holder.visible_message(span_notice(Dm.text("[] []", icon2html(bomb, viewers(holder)), I18n.T("The timer stops! The bomb has been defused!"))));
+            holder.visible_message(span_notice(Dm.text("[] []", icon2html(bomb, viewers(holder)), I18n.T(Tx.the_timer_stops_the_bomb_has_been))));
             bomb.defuse();
             if (Dm.truthy(is_dangerous()))
             {

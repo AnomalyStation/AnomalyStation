@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_reagent_containers_blood_pack;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,7 +41,7 @@ public partial class obj_item_reagent_containers_blood : obj_item_reagent_contai
     {
         object dot = base.update_name(updates);
         if (!Dm.truthy(labeled))
-            name = I18n.T("blood pack[]", blood_type != null ? Dm.text(" - []", Dm.initial(blood_type, (datum_blood_type p) => p.name)) : "");
+            name = I18n.T(Tx.blood_pack, blood_type != null ? Dm.text(" - []", Dm.initial(blood_type, (datum_blood_type p) => p.name)) : "");
         return dot;
     }
 
@@ -72,7 +73,7 @@ public partial class obj_item_reagent_containers_blood_snail : obj_item_reagent_
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("It's a bit slimy... The label indicates that this is meant for snails.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_a_bit_slimy_the_label_indicates)));
         return dot;
     }
 }
@@ -84,7 +85,7 @@ public partial class obj_item_reagent_containers_blood_podperson : obj_item_reag
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("This appears to be some very overpriced water.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.this_appears_to_be_some_very_overpriced)));
         return dot;
     }
 }
@@ -97,7 +98,7 @@ public partial class obj_item_reagent_containers_blood_toxin : obj_item_reagent_
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("There is a toxin warning on the label. This is for slimepeople.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.there_is_a_toxin_warning_on_the)));
         return dot;
     }
 }

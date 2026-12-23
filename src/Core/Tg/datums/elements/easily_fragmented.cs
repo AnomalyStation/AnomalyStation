@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_easily_fragmented;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,7 +56,7 @@ public partial class datum_element_easily_fragmented : datum_element
     {
         if (prob(Dm.num(break_chance)))
         {
-            user.visible_message(span_danger(I18n.T("[]'s [] snap[] into tiny pieces in [] hand.", user, source.name, source.p_s(), user.p_their())));
+            user.visible_message(span_danger(I18n.T(Tx.s_snap_into_tiny_pieces_in_hand, user, source.name, source.p_s(), user.p_their())));
             await source.deconstruct(disassembled: FALSE);
         }
     }

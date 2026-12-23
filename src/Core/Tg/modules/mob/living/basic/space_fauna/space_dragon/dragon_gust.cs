@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_space_dragon_dragon_gust;
 
 namespace Anomaly.Core.Tg;
 
@@ -80,8 +81,8 @@ public partial class datum_action_cooldown_mob_cooldown_wing_buffet : datum_acti
         {
             if (candidate == owner || Dm.truthy(candidate.faction_check_atom(owner)))
                 continue;
-            owner.visible_message(span_boldwarning(I18n.T("[] is knocked back by the gust!", candidate)));
-            to_chat(candidate, span_userdanger(I18n.T("You're knocked back by the gust!")));
+            owner.visible_message(span_boldwarning(I18n.T(Tx.is_knocked_back_by_the_gust, candidate)));
+            to_chat(candidate, span_userdanger(I18n.T(Tx.youre_knocked_back_by_the_gust)));
             float dir_to_target = get_dir(get_turf(owner), get_turf(candidate));
             turf throwtarget = get_edge_target_turf(target as atom, dir_to_target) as turf; // tg's `target` here is the action's own: the dragon
             await candidate.safe_throw_at(throwtarget, range: 10, speed: 1, thrower: owner);

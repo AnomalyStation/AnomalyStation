@@ -1,0 +1,9 @@
+you-feel-anxious = You feel anxious.
+your-stomach-flutters = Your stomach flutters.
+you-feel-panicky = You feel panicky.
+youre-overtaken-with-panic = You're overtaken with panic!
+you-feel-butterflies-in-your-stomach = You feel butterflies in your stomach.
+stumbles-around-in-a-panic = { $a1 } stumbles around in a panic.
+you-have-a-panic-attack = You have a panic attack!
+coughs-up-butterflies = { $a1 } coughs up butterflies!
+you-cough-up-butterflies = You cough up butterflies!

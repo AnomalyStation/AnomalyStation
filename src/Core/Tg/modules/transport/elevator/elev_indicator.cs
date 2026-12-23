@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_transport_elevator_elev_indicator;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,7 +40,7 @@ public partial class obj_machinery_lift_indicator : obj_machinery
 
         if (!Dm.truthy(is_operational))
         {
-            Dm.append(ref dot, span_notice(I18n.T("The display is dark.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_display_is_dark)));
             return dot;
         }
 
@@ -51,7 +52,7 @@ public partial class obj_machinery_lift_indicator : obj_machinery
         else
             dirtext = "stopped";
 
-        Dm.append(ref dot, span_notice(I18n.T("The elevator is at floor [], [].", current_lift_floor, dirtext)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_elevator_is_at_floor, current_lift_floor, dirtext)));
         return dot;
     }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_can_barricade;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,11 +54,11 @@ public partial class datum_element_can_barricade : datum_element
 
         if (Dm.num(wood.get_amount()) < PLANK_BARRICADE_AMOUNT)
         {
-            source.balloon_alert(user, I18n.T("need [] [] sheets!", PLANK_BARRICADE_AMOUNT, wood));
+            source.balloon_alert(user, I18n.T(Tx.need_sheets, PLANK_BARRICADE_AMOUNT, wood));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
 
-        source.balloon_alert(user, I18n.T("constructing barricade..."));
+        source.balloon_alert(user, I18n.T(Tx.constructing_barricade));
         playsound(source, Dm.resource("sound/items/hammering_wood.ogg"), 50, vary: TRUE);
         Waiting.Detach(barricade(source, wood, living, @params)); //signal handlers can't have do_afters inside of them
         return COMPONENT_CANCEL_ATTACK_CHAIN;
@@ -70,7 +71,7 @@ public partial class datum_element_can_barricade : datum_element
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, target: source)) || !Dm.truthy(await plank.use(2)) || Dm.truthy(Dm.locate<obj_structure_barricade_wooden_crude>(source.loc)))
             return;
 
-        source.balloon_alert(user, I18n.T("barricade constructed"));
+        source.balloon_alert(user, I18n.T(Tx.barricade_constructed));
         obj_structure_barricade_wooden_crude barricade = Dm.@new<obj_structure_barricade_wooden_crude>(source.loc);
         // tg: code/datums/elements/can_barricade.dm:48
         barricade.add_fingerprint(user);

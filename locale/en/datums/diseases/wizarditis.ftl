@@ -1,0 +1,11 @@
+you-feel-something-building-up-inside-bu = You feel something building up inside... but the feeling passes.
+sniffles = sniffles.
+you-feel = You feel { $a1 }.
+that-you-dont-have-enough-mana = that you don't have enough mana
+that-the-winds-of-magic-are-gone = that the winds of magic are gone
+an-urge-to-summon-familiar = an urge to summon familiar
+the-magic-bubbling-in-your-veins = the magic bubbling in your veins
+that-this-location-gives-you-a-1 = that this location gives you a +1 to INT
+the-tidal-wave-of-raw-power-building = the tidal wave of raw power building inside
+that-this-location-gives-you-a-2 = that this location gives you a +2 to INT and +1 to WIS
+an-urge-to-teleport = an urge to teleport

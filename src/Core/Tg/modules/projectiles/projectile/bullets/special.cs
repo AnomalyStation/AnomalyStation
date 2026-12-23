@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_projectile_bullets_special;
 
 namespace Anomaly.Core.Tg;
 
@@ -174,7 +175,7 @@ public partial class obj_projectile_bullet_coin : obj_projectile_bullet
 
         used = TRUE;
         turf cur_tur = get_turf(this);
-        cur_tur.visible_message(span_nicegreen(I18n.T("[] impacts [] and splits!", incoming_shot, this)));
+        cur_tur.visible_message(span_nicegreen(I18n.T(Tx.impacts_and_splits, incoming_shot, this)));
         await iterate_splitshots(shooter, incoming_shot);
         _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.qdel), 0.25f * SECONDS > GC_FILTER_QUEUE ? (object)WEAKREF(this) : this), 0.25f * SECONDS, file: "code/modules/projectiles/projectile/bullets/special.dm", line: 143); // QDEL_IN(src, 0.25 SECONDS), inline (rules 11.1 (f)); may not be needed
         return null;

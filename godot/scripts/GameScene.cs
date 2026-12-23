@@ -2029,6 +2029,8 @@ public partial class GameScene : Node3D
     {
         if (TakeMobInfo(text))
             return; // D140: the dev menu's Player tab
+        // the text inside the line in the interface language, where the language has it; what follows sees the line as it is shown
+        text = text with { Html = Loc.Html(text.Html, text.Runs), Runs = null };
         if (text.Type == BalloonModel.TextType)
         {
             // tg's balloon_alert: under the crosshair (D128), not in the chat.

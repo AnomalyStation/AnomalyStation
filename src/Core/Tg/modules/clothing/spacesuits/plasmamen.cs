@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_spacesuits_plasmamen;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class obj_item_clothing_suit_space_eva_plasmaman : obj_item_cloth
     {
         object dot = await base.examine(user, __extra);
         // the \s of DM (the plural after the number) is written out
-        Dm.append(ref dot, span_notice(I18n.T("There [] [] extinguisher charge[] left in this suit.", extinguishes_left == 1 ? "is" : "are", extinguishes_left, extinguishes_left == 1 ? "" : "s")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.there_extinguisher_charge_left_in_this_s, extinguishes_left == 1 ? "is" : "are", extinguishes_left, extinguishes_left == 1 ? "" : "s")));
         return dot;
     }
 
@@ -66,7 +67,7 @@ public partial class obj_item_clothing_suit_space_eva_plasmaman : obj_item_cloth
         extinguish_timer = world.time + extinguish_cooldown; // COOLDOWN_START (__DEFINES/cooldowns.dm:111), inline (rules 11.1 (a))
         // Check if our (possibly other) wearer is on fire once the cooldown ends
         _addtimer(Dm.@new<datum_callback>(this, nameof(check_fire_state)), extinguish_cooldown, file: "code/modules/clothing/spacesuits/plasmamen.dm", line: 52);
-        owner.visible_message(span_warning(I18n.T("[]'s suit automatically extinguishes []!", owner, owner.p_them())), span_warning(I18n.T("Your suit automatically extinguishes you.")));
+        owner.visible_message(span_warning(I18n.T(Tx.s_suit_automatically_extinguishes, owner, owner.p_them())), span_warning(I18n.T(Tx.your_suit_automatically_extinguishes_you)));
         owner.extinguish_mob();
         Dm.@new<obj_effect_particle_effect_water>(get_turf(owner));
     }
@@ -79,12 +80,12 @@ public partial class obj_item_clothing_suit_space_eva_plasmaman : obj_item_cloth
 
         if (extinguishes_left == Dm.initial(this, (obj_item_clothing_suit_space_eva_plasmaman p) => p.extinguishes_left))
         {
-            to_chat(user, span_notice(I18n.T("The inbuilt extinguisher is full.")));
+            to_chat(user, span_notice(I18n.T(Tx.the_inbuilt_extinguisher_is_full)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         extinguishes_left = Dm.initial(this, (obj_item_clothing_suit_space_eva_plasmaman p) => p.extinguishes_left);
-        to_chat(user, span_notice(I18n.T("You refill the suit's built-in extinguisher, using up the cartridge.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_refill_the_suits_built_in_extinguish)));
         check_fire_state();
         qdel(tool);
         return ITEM_INTERACT_SUCCESS;
@@ -116,9 +117,9 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman : obj_item_cl
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:118
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
-        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Toggle Welding Screen");
+        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.toggle_welding_screen);
         if (held_item is obj_item_toy_crayon)
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Vandalize");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.vandalize);
 
         return CONTEXTUAL_SCREENTIP_SET;
     }
@@ -150,7 +151,7 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman : obj_item_cl
             return dot;
         if (Dm.truthy(helmet_on))
         {
-            to_chat(user, span_notice(I18n.T("Your helmet's torch can't pass through your welding visor!")));
+            to_chat(user, span_notice(I18n.T(Tx.your_helmets_torch_cant_pass_through_you)));
             await set_light_on(FALSE);
             helmet_on = FALSE;
         }
@@ -190,18 +191,18 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman : obj_item_cl
 
         if (Dm.truthy(smile))
         {
-            to_chat(user, span_warning(I18n.T("Seems like someone already drew something on []'s visor!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.seems_like_someone_already_drew_somethin, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         obj_item_toy_crayon crayon = tool as obj_item_toy_crayon;
-        to_chat(user, span_notice(I18n.T("You start drawing a smiley face on []'s visor...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_drawing_a_smiley_face_on, this)));
         if (!Dm.truthy(await do_after(user, 2.5f * SECONDS, target: this)))
             return ITEM_INTERACT_BLOCKING;
 
         smile = TRUE;
         smile_color = crayon.paint_color;
-        to_chat(user, I18n.T("You draw a smiley on [] visor.", this));
+        to_chat(user, I18n.T(Tx.you_draw_a_smiley_on_visor, this));
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
     }
@@ -258,7 +259,7 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman : obj_item_cl
         {
             if (!Dm.truthy(up))
             {
-                to_chat(user, span_notice(I18n.T("Your helmet's torch can't pass through your welding visor!")));
+                to_chat(user, span_notice(I18n.T(Tx.your_helmets_torch_cant_pass_through_you)));
                 await set_light_on(FALSE);
             }
             else

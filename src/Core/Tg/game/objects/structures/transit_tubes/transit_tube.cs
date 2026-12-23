@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_transit_tubes_transit_tube;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,16 +56,16 @@ public partial class obj_structure_transit_tube : obj_structure
 
         foreach (obj_structure_transit_tube_pod pod in Dm.each<obj_structure_transit_tube_pod>(loc))
         {
-            to_chat(user, span_warning(I18n.T("Remove the pod first!")));
+            to_chat(user, span_warning(I18n.T(Tx.remove_the_pod_first)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        user.visible_message(span_notice(I18n.T("[] starts to detach \\the [].", user, this)),
-            span_notice(I18n.T("You start to detach \\the []...", this)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_to_detach, user, this)),
+            span_notice(I18n.T(Tx.you_start_to_detach, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 2 * SECONDS, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
 
-        to_chat(user, span_notice(I18n.T("You detach \\the [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_detach, this)));
         obj_structure_c_transit_tube husk = Dm.@new(tube_construction, loc) as obj_structure_c_transit_tube;
         await husk.setDir(dir);
         transfer_fingerprints_to(husk);

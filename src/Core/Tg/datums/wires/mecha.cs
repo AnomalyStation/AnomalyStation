@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_wires_mecha;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,12 +39,12 @@ public partial class datum_wires_mecha : datum_wires
     {
         obj_vehicle_sealed_mecha mecha = holder as obj_vehicle_sealed_mecha;
         DmList status = Dm.list();
-        status.Add(I18n.T("The orange light is [].", Dm.truthy(Dm.bitand(mecha.internal_damage, MECHA_INT_SHORT_CIRCUIT)) ? "on" : "off"));
-        status.Add(I18n.T("The red light is [].", Dm.truthy(mecha.overclock_mode) ? "blinking" : "off"));
-        status.Add(I18n.T("The green light is [].", Dm.truthy(Dm.bitand(mecha.mecha_flags, ID_LOCK_ON)) || Dm.truthy(mecha.dna_lock) ? "on" : "off"));
+        status.Add(I18n.T(Tx.the_orange_light_is, Dm.truthy(Dm.bitand(mecha.internal_damage, MECHA_INT_SHORT_CIRCUIT)) ? "on" : "off"));
+        status.Add(I18n.T(Tx.the_red_light_is, Dm.truthy(mecha.overclock_mode) ? "blinking" : "off"));
+        status.Add(I18n.T(Tx.the_green_light_is, Dm.truthy(Dm.bitand(mecha.mecha_flags, ID_LOCK_ON)) || Dm.truthy(mecha.dna_lock) ? "on" : "off"));
         if (Dm.truthy(Dm.bitand(mecha.mecha_flags, HAS_LIGHTS)))
-            status.Add(I18n.T("The yellow light is [].", Dm.truthy(mecha.light_on) ? "on" : "off"));
-        status.Add(I18n.T("The blue light is [].", Dm.truthy(mecha.equipment_disabled) ? "on" : "off"));
+            status.Add(I18n.T(Tx.the_yellow_light_is, Dm.truthy(mecha.light_on) ? "on" : "off"));
+        status.Add(I18n.T(Tx.the_blue_light_is, Dm.truthy(mecha.equipment_disabled) ? "on" : "off"));
         return status;
     }
 

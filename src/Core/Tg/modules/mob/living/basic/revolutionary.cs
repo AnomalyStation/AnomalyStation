@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_revolutionary;
 
 namespace Anomaly.Core.Tg;
 
@@ -117,7 +118,7 @@ public partial class mob_living_basic_revolutionary : mob_living_basic
         }
 
         Waiting.NoSleep(fully_replace_character_name(name, Dm.text("[] []", first_name, pick(GLOB.last_names))));
-        desc += span_infoplain(I18n.T("\nToday, that cause is: "));
+        desc += span_infoplain(I18n.T(Tx.today_that_cause_is));
         shuffle_inplace(causes);
         desc += span_notice(Dm.text("#[].", pick(causes)));
         return dot;

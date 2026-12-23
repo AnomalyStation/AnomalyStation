@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_door_assembly;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,22 +36,22 @@ public partial class obj_structure_door_assembly : obj_structure
         if (Dm.eq(state, AIRLOCK_ASSEMBLY_NEEDS_WIRES))
         {
             if (Dm.truthy(anchored))
-                Dm.append(ref dot, span_notice(I18n.T("The anchoring bolts are <b>wrenched</b> in place, but the maintenance panel lacks <i>wiring</i>.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.the_anchoring_bolts_are_wrenched_in_plac)));
             else
-                Dm.append(ref dot, span_notice(I18n.T("The assembly is <b>welded together</b>, but the anchoring bolts are <i>unwrenched</i>.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.the_assembly_is_welded_together_but_the)));
         }
         else if (Dm.eq(state, AIRLOCK_ASSEMBLY_NEEDS_ELECTRONICS))
-            Dm.append(ref dot, span_notice(I18n.T("The maintenance panel is <b>wired</b>, but the circuit slot is <i>empty</i>.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_maintenance_panel_is_wired_but_the)));
         else if (Dm.eq(state, AIRLOCK_ASSEMBLY_NEEDS_SCREWDRIVER))
-            Dm.append(ref dot, span_notice(I18n.T("The circuit is <b>connected loosely</b> to its slot, but the maintenance panel is <i>unscrewed and open</i>.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_circuit_is_connected_loosely_to_its)));
         if (!Dm.truthy(mineral) && !Dm.truthy(nomineral) && !Dm.truthy(glass) && !Dm.truthy(noglass))
-            Dm.append(ref dot, span_notice(I18n.T("There are <i>empty</i> slots for glass windows and mineral covers.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_are_empty_slots_for_glass_windows)));
         else if (!Dm.truthy(mineral) && !Dm.truthy(nomineral) && Dm.truthy(glass) && !Dm.truthy(noglass))
-            Dm.append(ref dot, span_notice(I18n.T("There are <i>empty</i> slots for mineral covers.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_are_empty_slots_for_mineral_covers)));
         else if (!Dm.truthy(glass) && !Dm.truthy(noglass))
-            Dm.append(ref dot, span_notice(I18n.T("There are <i>empty</i> slots for glass windows.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_are_empty_slots_for_glass_windows_2)));
         if (Dm.truthy(created_name))
-            Dm.append(ref dot, span_notice(I18n.T("There is a small <i>paper</i> placard on the assembly, written on it is '[]'.", created_name)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_is_a_small_paper_placard_on, created_name)));
         return dot;
     }
 
@@ -62,8 +63,8 @@ public partial class obj_structure_door_assembly : obj_structure
             if (!Dm.truthy(tool.tool_start_check(user, amount: 1)))
                 return ITEM_INTERACT_BLOCKING;
 
-            user.visible_message(span_notice(I18n.T("[] wires the airlock assembly.", user)),
-                span_notice(I18n.T("You start to wire the airlock assembly...")));
+            user.visible_message(span_notice(I18n.T(Tx.wires_the_airlock_assembly, user)),
+                span_notice(I18n.T(Tx.you_start_to_wire_the_airlock_assembly)));
             if (!Dm.truthy(await tool.use_tool(this, user, 40, amount: 1)))
                 return ITEM_INTERACT_BLOCKING;
 
@@ -71,7 +72,7 @@ public partial class obj_structure_door_assembly : obj_structure
                 return ITEM_INTERACT_BLOCKING;
 
             state = AIRLOCK_ASSEMBLY_NEEDS_ELECTRONICS;
-            to_chat(user, span_notice(I18n.T("You wire the airlock assembly.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_wire_the_airlock_assembly)));
             name = "wired airlock assembly";
             update_name();
             update_appearance();
@@ -81,8 +82,8 @@ public partial class obj_structure_door_assembly : obj_structure
         if (Dm.eq(state, AIRLOCK_ASSEMBLY_NEEDS_ELECTRONICS) && istype(tool, typeof(obj_item_electronics_airlock)))
         {
             tool.play_tool_sound(this, 100);
-            user.visible_message(span_notice(I18n.T("[] installs the electronics into the airlock assembly.", user)),
-                span_notice(I18n.T("You start to install electronics into the airlock assembly...")));
+            user.visible_message(span_notice(I18n.T(Tx.installs_the_electronics_into_the_airloc, user)),
+                span_notice(I18n.T(Tx.you_start_to_install_electronics_into_th)));
             if (!Dm.truthy(await do_after(user, 4 * SECONDS, target: this)))
                 return ITEM_INTERACT_BLOCKING;
 
@@ -92,7 +93,7 @@ public partial class obj_structure_door_assembly : obj_structure
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 return ITEM_INTERACT_BLOCKING;
 
-            to_chat(user, span_notice(I18n.T("You install the airlock electronics.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_install_the_airlock_electronics)));
             state = AIRLOCK_ASSEMBLY_NEEDS_SCREWDRIVER;
             name = "near finished airlock assembly";
             electronics = (obj_item_electronics_airlock)tool;
@@ -108,25 +109,25 @@ public partial class obj_structure_door_assembly : obj_structure
             {
                 if (Dm.truthy(noglass))
                 {
-                    to_chat(user, span_warning(I18n.T("You cannot add [] to []!", sheet, this)));
+                    to_chat(user, span_warning(I18n.T(Tx.you_cannot_add_to, sheet, this)));
                     return ITEM_INTERACT_BLOCKING;
                 }
                 playsound(this, Dm.resource("sound/items/tools/crowbar.ogg"), 100, TRUE);
-                user.visible_message(span_notice(I18n.T("[] adds [] to the airlock assembly.", user, sheet.name)),
-                    span_notice(I18n.T("You start to install [] into the airlock assembly...", sheet.name)));
+                user.visible_message(span_notice(I18n.T(Tx.adds_to_the_airlock_assembly, user, sheet.name)),
+                    span_notice(I18n.T(Tx.you_start_to_install_into_the_airlock, sheet.name)));
                 if (!Dm.truthy(await do_after(user, 4 * SECONDS, target: this)))
                     return ITEM_INTERACT_BLOCKING;
                 if (Dm.num(sheet.get_amount()) < 1 || Dm.truthy(glass))
                     return ITEM_INTERACT_BLOCKING;
                 if (sheet.GetType() == typeof(obj_item_stack_sheet_rglass))
                 {
-                    to_chat(user, span_notice(I18n.T("You install [] windows into the airlock assembly.", sheet.name)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_install_windows_into_the_airlock_ass, sheet.name)));
                     heat_proof_finished = TRUE; //reinforced glass makes the airlock heat-proof
                     name = "near finished heat-proofed window airlock assembly";
                 }
                 else
                 {
-                    to_chat(user, span_notice(I18n.T("You install regular glass windows into the airlock assembly.")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_install_regular_glass_windows_into_t)));
                     name = "near finished window airlock assembly";
                 }
                 await sheet.use(1);
@@ -140,7 +141,7 @@ public partial class obj_structure_door_assembly : obj_structure
             {
                 if (Dm.truthy(nomineral) || Dm.truthy(mineral))
                 {
-                    to_chat(user, span_warning(I18n.T("You cannot add [] to []!", sheet, this)));
+                    to_chat(user, span_warning(I18n.T(Tx.you_cannot_add_to, sheet, this)));
                     return ITEM_INTERACT_BLOCKING;
                 }
 
@@ -148,23 +149,23 @@ public partial class obj_structure_door_assembly : obj_structure
                 Type mineralassembly = text2path(Dm.text("/obj/structure/door_assembly/door_assembly_[]", type_path_extension));
                 if (!ispath(mineralassembly))
                 {
-                    to_chat(user, span_warning(I18n.T("You cannot add [] to []!", sheet, this)));
+                    to_chat(user, span_warning(I18n.T(Tx.you_cannot_add_to, sheet, this)));
                     return ITEM_INTERACT_BLOCKING;
                 }
 
                 if (Dm.num(sheet.get_amount()) < 2)
                 {
-                    to_chat(user, span_warning(I18n.T("You need at least two sheets add a mineral cover!")));
+                    to_chat(user, span_warning(I18n.T(Tx.you_need_at_least_two_sheets_add)));
                     return ITEM_INTERACT_BLOCKING;
                 }
 
                 playsound(this, Dm.resource("sound/items/tools/crowbar.ogg"), 100, TRUE);
-                user.visible_message(span_notice(I18n.T("[] adds [] to the airlock assembly.", user, sheet.name)),
-                    span_notice(I18n.T("You start to install [] into the airlock assembly...", sheet.name)));
+                user.visible_message(span_notice(I18n.T(Tx.adds_to_the_airlock_assembly, user, sheet.name)),
+                    span_notice(I18n.T(Tx.you_start_to_install_into_the_airlock, sheet.name)));
                 if (!Dm.truthy(await do_after(user, 4 * SECONDS, target: this)) || Dm.num(sheet.get_amount()) < 2 || Dm.truthy(mineral))
                     return ITEM_INTERACT_BLOCKING;
 
-                to_chat(user, span_notice(I18n.T("You install [] plating into the airlock assembly.", type_path_extension)));
+                to_chat(user, span_notice(I18n.T(Tx.you_install_plating_into_the_airlock_ass, type_path_extension)));
                 await sheet.use(2);
                 obj_structure_door_assembly replacement_assembly = (obj_structure_door_assembly)Dm.@new(mineralassembly, loc);
 
@@ -179,7 +180,7 @@ public partial class obj_structure_door_assembly : obj_structure
                     else
                         dropped_glass = Dm.@new<obj_item_stack_sheet_glass>(drop_location());
                     glass = FALSE;
-                    to_chat(user, span_notice(I18n.T("As you finish, a [] falls out of []'s frame.", dropped_glass.singular_name, replacement_assembly)));
+                    to_chat(user, span_notice(I18n.T(Tx.as_you_finish_a_falls_out_of, dropped_glass.singular_name, replacement_assembly)));
                 }
 
                 await transfer_assembly_vars(this, replacement_assembly, TRUE);
@@ -202,10 +203,10 @@ public partial class obj_structure_door_assembly : obj_structure
         if (Dm.truthy(mineral))
         {
             Type mineral_path = text2path(Dm.text("/obj/item/stack/sheet/mineral/[]", mineral));
-            user.visible_message(span_notice(I18n.T("[] welds the [] plating off the airlock assembly.", user, mineral)), span_notice(I18n.T("You start to weld the [] plating off the airlock assembly...", mineral)));
+            user.visible_message(span_notice(I18n.T(Tx.welds_the_plating_off_the_airlock_assemb, user, mineral)), span_notice(I18n.T(Tx.you_start_to_weld_the_plating_off, mineral)));
             if (!Dm.truthy(await tool.use_tool(this, user, 40, volume: 50)))
                 return ITEM_INTERACT_BLOCKING;
-            to_chat(user, span_notice(I18n.T("You weld the [] plating off.", mineral)));
+            to_chat(user, span_notice(I18n.T(Tx.you_weld_the_plating_off, mineral)));
             Dm.@new(mineral_path, loc, 2);
             obj_structure_door_assembly PA = (obj_structure_door_assembly)Dm.@new(previous_assembly, loc);
             await transfer_assembly_vars(this, PA);
@@ -216,12 +217,12 @@ public partial class obj_structure_door_assembly : obj_structure
 
         if (Dm.truthy(glass))
         {
-            user.visible_message(span_notice(I18n.T("[] welds the glass panel out of the airlock assembly.", user)),
-                span_notice(I18n.T("You start to weld the glass panel out of the airlock assembly...")));
+            user.visible_message(span_notice(I18n.T(Tx.welds_the_glass_panel_out_of_the, user)),
+                span_notice(I18n.T(Tx.you_start_to_weld_the_glass_panel)));
             if (!Dm.truthy(await tool.use_tool(this, user, 40, volume: 50)))
                 return ITEM_INTERACT_BLOCKING;
 
-            to_chat(user, span_notice(I18n.T("You weld the glass panel out.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_weld_the_glass_panel_out)));
             if (Dm.truthy(heat_proof_finished))
             {
                 Dm.@new<obj_item_stack_sheet_rglass>(get_turf(this));
@@ -237,11 +238,11 @@ public partial class obj_structure_door_assembly : obj_structure
 
         if (!Dm.truthy(anchored))
         {
-            user.visible_message(span_warning(I18n.T("[] disassembles the airlock assembly.", user)),
-                span_notice(I18n.T("You start to disassemble the airlock assembly...")));
+            user.visible_message(span_warning(I18n.T(Tx.disassembles_the_airlock_assembly, user)),
+                span_notice(I18n.T(Tx.you_start_to_disassemble_the_airlock_ass)));
             if (!Dm.truthy(await tool.use_tool(this, user, 40, volume: 50)))
                 return ITEM_INTERACT_BLOCKING;
-            to_chat(user, span_notice(I18n.T("You disassemble the airlock assembly.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_disassemble_the_airlock_assembly)));
             await deconstruct(TRUE);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -254,16 +255,16 @@ public partial class obj_structure_door_assembly : obj_structure
     {
         if (Dm.truthy(anchored))
         {
-            user.visible_message(span_notice(I18n.T("[] unsecures the airlock assembly from the floor.", user)),
-                span_notice(I18n.T("You start to unsecure the airlock assembly from the floor...")),
-                span_hear(I18n.T("You hear wrenching.")));
+            user.visible_message(span_notice(I18n.T(Tx.unsecures_the_airlock_assembly_from_the, user)),
+                span_notice(I18n.T(Tx.you_start_to_unsecure_the_airlock_assemb)),
+                span_hear(I18n.T(Tx.you_hear_wrenching)));
             if (!Dm.truthy(await tool.use_tool(this, user, 40, volume: 100)))
                 return ITEM_INTERACT_BLOCKING;
 
             if (!Dm.truthy(anchored))
                 return ITEM_INTERACT_BLOCKING;
 
-            to_chat(user, span_notice(I18n.T("You unsecure the airlock assembly.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_unsecure_the_airlock_assembly)));
             name = "airlock assembly";
             await set_anchored(FALSE);
             update_name();
@@ -283,13 +284,13 @@ public partial class obj_structure_door_assembly : obj_structure
 
         if (Dm.truthy(door_check))
         {
-            to_chat(user, I18n.T("There is another door here!"));
+            to_chat(user, I18n.T(Tx.there_is_another_door_here));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        user.visible_message(span_notice(I18n.T("[] secures the airlock assembly to the floor.", user)),
-            span_notice(I18n.T("You start to secure the airlock assembly to the floor...")),
-            span_hear(I18n.T("You hear wrenching.")));
+        user.visible_message(span_notice(I18n.T(Tx.secures_the_airlock_assembly_to_the_floo, user)),
+            span_notice(I18n.T(Tx.you_start_to_secure_the_airlock_assembly)),
+            span_hear(I18n.T(Tx.you_hear_wrenching)));
 
         if (!Dm.truthy(await tool.use_tool(this, user, 40, volume: 100)))
             return ITEM_INTERACT_BLOCKING;
@@ -297,7 +298,7 @@ public partial class obj_structure_door_assembly : obj_structure
         if (Dm.truthy(anchored))
             return ITEM_INTERACT_BLOCKING;
 
-        to_chat(user, span_notice(I18n.T("You secure the airlock assembly.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_secure_the_airlock_assembly)));
         name = "secured airlock assembly";
         await set_anchored(TRUE);
         update_name();
@@ -310,14 +311,14 @@ public partial class obj_structure_door_assembly : obj_structure
     {
         if (!Dm.eq(state, AIRLOCK_ASSEMBLY_NEEDS_ELECTRONICS))
             return ITEM_INTERACT_SKIP_TO_ATTACK;
-        user.visible_message(span_notice(I18n.T("[] cuts the wires from the airlock assembly.", user)),
-            span_notice(I18n.T("You start to cut the wires from the airlock assembly...")));
+        user.visible_message(span_notice(I18n.T(Tx.cuts_the_wires_from_the_airlock_assembly, user)),
+            span_notice(I18n.T(Tx.you_start_to_cut_the_wires_from)));
 
         if (!Dm.truthy(await tool.use_tool(this, user, 40, volume: 100)))
             return ITEM_INTERACT_BLOCKING;
         if (!Dm.eq(state, AIRLOCK_ASSEMBLY_NEEDS_ELECTRONICS))
             return ITEM_INTERACT_BLOCKING;
-        to_chat(user, span_notice(I18n.T("You cut the wires from the airlock assembly.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_cut_the_wires_from_the_airlock)));
         Dm.@new<obj_item_stack_cable_coil>(get_turf(user), 1);
         state = AIRLOCK_ASSEMBLY_NEEDS_WIRES;
         name = "secured airlock assembly";
@@ -331,8 +332,8 @@ public partial class obj_structure_door_assembly : obj_structure
     {
         if (!Dm.eq(state, AIRLOCK_ASSEMBLY_NEEDS_SCREWDRIVER))
             return ITEM_INTERACT_SKIP_TO_ATTACK;
-        user.visible_message(span_notice(I18n.T("[] removes the electronics from the airlock assembly.", user)),
-            span_notice(I18n.T("You start to remove electronics from the airlock assembly...")));
+        user.visible_message(span_notice(I18n.T(Tx.removes_the_electronics_from_the_airlock, user)),
+            span_notice(I18n.T(Tx.you_start_to_remove_electronics_from_the)));
 
         if (!Dm.truthy(await tool.use_tool(this, user, 40, volume: 100)))
             return ITEM_INTERACT_BLOCKING;
@@ -340,7 +341,7 @@ public partial class obj_structure_door_assembly : obj_structure
         if (!Dm.eq(state, AIRLOCK_ASSEMBLY_NEEDS_SCREWDRIVER))
             return ITEM_INTERACT_BLOCKING;
 
-        to_chat(user, span_notice(I18n.T("You remove the airlock electronics.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_remove_the_airlock_electronics)));
         state = AIRLOCK_ASSEMBLY_NEEDS_ELECTRONICS;
         name = "wired airlock assembly";
         obj_item_electronics_airlock ae;
@@ -363,14 +364,14 @@ public partial class obj_structure_door_assembly : obj_structure
         if (!Dm.eq(state, AIRLOCK_ASSEMBLY_NEEDS_SCREWDRIVER))
             return ITEM_INTERACT_SKIP_TO_ATTACK;
 
-        user.visible_message(span_notice(I18n.T("[] finishes the airlock.", user)),
-            span_notice(I18n.T("You start finishing the airlock...")));
+        user.visible_message(span_notice(I18n.T(Tx.finishes_the_airlock, user)),
+            span_notice(I18n.T(Tx.you_start_finishing_the_airlock)));
         if (!Dm.truthy(await tool.use_tool(this, user, 40, volume: 100)))
             return ITEM_INTERACT_BLOCKING;
 
         if (loc == null || !Dm.eq(state, AIRLOCK_ASSEMBLY_NEEDS_SCREWDRIVER))
             return ITEM_INTERACT_BLOCKING;
-        to_chat(user, span_notice(I18n.T("You finish the airlock.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_finish_the_airlock)));
         await finish_door();
         return ITEM_INTERACT_SUCCESS;
     }

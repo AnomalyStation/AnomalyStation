@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_floodlight;
 
 namespace Anomaly.Core.Tg;
 
@@ -64,18 +65,18 @@ public partial class obj_structure_floodlight_frame : obj_structure
         object dot = await base.examine(user, __extra);
         if (Dm.eq(state, FLOODLIGHT_NEEDS_WIRES))
         {
-            Dm.append(ref dot, span_notice(I18n.T("It can be wired with [].", EXAMINE_HINT(I18n.T("5 cable pieces")))));
-            Dm.append(ref dot, span_notice(I18n.T("The frame can be deconstructed by [].", EXAMINE_HINT(I18n.T("unwrenching")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_wired_with, EXAMINE_HINT(I18n.T(Tx.n5_cable_pieces)))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_frame_can_be_deconstructed_by, EXAMINE_HINT(I18n.T(Tx.unwrenching)))));
         }
         else if (Dm.eq(state, FLOODLIGHT_NEEDS_SECURING))
         {
-            Dm.append(ref dot, span_notice(I18n.T("The cable needs to be [] on to the frame.", EXAMINE_HINT(I18n.T("screwed")))));
-            Dm.append(ref dot, span_notice(I18n.T("The hanging cable could be [] apart.", EXAMINE_HINT(I18n.T("cut")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_cable_needs_to_be_on_to, EXAMINE_HINT(I18n.T(Tx.screwed)))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_hanging_cable_could_be_apart, EXAMINE_HINT(I18n.T(Tx.cut)))));
         }
         else if (Dm.eq(state, FLOODLIGHT_NEEDS_LIGHTS))
         {
-            Dm.append(ref dot, span_notice(I18n.T("It needs a [] to finish it.", EXAMINE_HINT(I18n.T("light tube")))));
-            Dm.append(ref dot, span_notice(I18n.T("The cable could be [] from the frame.", EXAMINE_HINT(I18n.T("unscrewed")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_needs_a_to_finish_it, EXAMINE_HINT(I18n.T(Tx.light_tube)))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_cable_could_be_from_the_frame, EXAMINE_HINT(I18n.T(Tx.unscrewed)))));
         }
         return dot;
     }
@@ -105,7 +106,7 @@ public partial class obj_structure_floodlight_frame : obj_structure
         if (!Dm.eq(state, FLOODLIGHT_NEEDS_WIRES))
             return ITEM_INTERACT_BLOCKING;
 
-        balloon_alert(user, I18n.T("deconstructing..."));
+        balloon_alert(user, I18n.T(Tx.deconstructing));
         if (!Dm.truthy(await tool.use_tool(this, user, 30, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
         Dm.@new<obj_item_stack_sheet_iron>(loc, 5);
@@ -135,7 +136,7 @@ public partial class obj_structure_floodlight_frame : obj_structure
             obj_item_stack coil = tool as obj_item_stack;
             if (!Dm.truthy(await coil.use(5)))
             {
-                balloon_alert(user, I18n.T("need 5 cable pieces!"));
+                balloon_alert(user, I18n.T(Tx.need_5_cable_pieces));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -148,13 +149,13 @@ public partial class obj_structure_floodlight_frame : obj_structure
         {
             if (!Dm.eq(state, FLOODLIGHT_NEEDS_LIGHTS))
             {
-                balloon_alert(user, I18n.T("construction not completed!"));
+                balloon_alert(user, I18n.T(Tx.construction_not_completed));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (Dm.eq((tool as obj_item_light_tube).status, LIGHT_BROKEN)) // light tube broken.
             {
-                balloon_alert(user, I18n.T("light tube is broken!"));
+                balloon_alert(user, I18n.T(Tx.light_tube_is_broken));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -254,16 +255,16 @@ public partial class obj_machinery_power_floodlight : obj_machinery_power
     {
         object dot = await base.examine(user, __extra);
         if (!Dm.truthy(anchored))
-            Dm.append(ref dot, span_notice(I18n.T("It needs to be wrenched on top of a wire.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_needs_to_be_wrenched_on_top)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("It's at power level [].", setting)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_at_power_level, setting)));
         if (Dm.truthy(panel_open))
         {
-            Dm.append(ref dot, span_notice(I18n.T("Its maintenance hatch is open but can be [] closed.", EXAMINE_HINT(I18n.T("screwed")))));
-            Dm.append(ref dot, span_notice(I18n.T("You can remove the light tube by [].", EXAMINE_HINT(I18n.T("hand")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_maintenance_hatch_is_open_but_can, EXAMINE_HINT(I18n.T(Tx.screwed)))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_remove_the_light_tube_by, EXAMINE_HINT(I18n.T(Tx.hand)))));
         }
         else
-            Dm.append(ref dot, span_notice(I18n.T("Its maintenance hatch can be [] open.", EXAMINE_HINT(I18n.T("screwed")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_maintenance_hatch_can_be_open, EXAMINE_HINT(I18n.T(Tx.screwed)))));
         return dot;
     }
 
@@ -309,15 +310,15 @@ public partial class obj_machinery_power_floodlight : obj_machinery_power
             icon_state = Dm.initial(this, (obj_machinery_power_floodlight p) => p.icon_state);
         object sw__1 = setting;
         if (Dm.eq(sw__1, FLOODLIGHT_OFF))
-            setting_text = I18n.T("OFF");
+            setting_text = I18n.T(Tx.off);
         else if (Dm.eq(sw__1, FLOODLIGHT_LOW))
-            setting_text = I18n.T("low power");
+            setting_text = I18n.T(Tx.low_power);
         else if (Dm.eq(sw__1, FLOODLIGHT_MED))
-            setting_text = I18n.T("standard lighting");
+            setting_text = I18n.T(Tx.standard_lighting);
         else if (Dm.eq(sw__1, FLOODLIGHT_HIGH))
-            setting_text = I18n.T("high power");
+            setting_text = I18n.T(Tx.high_power);
         if (Dm.truthy(user))
-            to_chat(user, span_notice(I18n.T("You set [] to [].", this, setting_text)));
+            to_chat(user, span_notice(I18n.T(Tx.you_set_to, this, setting_text)));
         return null;
     }
 
@@ -326,7 +327,7 @@ public partial class obj_machinery_power_floodlight : obj_machinery_power
     {
         if (Dm.truthy(anchored))
         {
-            balloon_alert(user, I18n.T("unanchor first!"));
+            balloon_alert(user, I18n.T(Tx.unanchor_first));
             return ITEM_INTERACT_BLOCKING;
         }
         return await base.cable_layer_act(user, tool);
@@ -350,12 +351,12 @@ public partial class obj_machinery_power_floodlight : obj_machinery_power
         if (Dm.truthy(panel_open))
         {
             panel_open = FALSE;
-            balloon_alert(user, I18n.T("closed panel"));
+            balloon_alert(user, I18n.T(Tx.closed_panel));
             return ITEM_INTERACT_SUCCESS;
         }
         await change_setting(FLOODLIGHT_OFF);
         panel_open = TRUE;
-        balloon_alert(user, I18n.T("opened panel"));
+        balloon_alert(user, I18n.T(Tx.opened_panel));
         return ITEM_INTERACT_SUCCESS;
     }
 

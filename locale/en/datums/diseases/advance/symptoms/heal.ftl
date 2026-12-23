@@ -1,0 +1,12 @@
+your-skin-tingles-as-the-starlight-seems = Your skin tingles as the starlight seems to heal you.
+you-feel-a-mild-warmth-as-your = You feel a mild warmth as your blood purifies itself.
+you-feel-an-odd-gurgle-in-your = You feel an odd gurgle in your stomach, as if it was working much faster than normal.
+the-darkness-soothes-and-mends-your-woun = The darkness soothes and mends your wounds.
+you-feel-yourself-slip-into-a-regenerati = You feel yourself slip into a regenerative coma...
+you-feel-yourself-absorbing-the-water-ar = You feel yourself absorbing the water around you to soothe your damaged skin.
+you-feel-yourself-absorbing-plasma-insid = You feel yourself absorbing plasma inside and around you...
+you-feel-warmer = You feel warmer.
+you-feel-less-hot = You feel less hot.
+the-pain-from-your-wounds-fades-rapidly = The pain from your wounds fades rapidly.
+your-skin-glows-faintly-and-you-feel = Your skin glows faintly, and you feel your wounds mending themselves.
+you-feel-your-injuries-slowly-fading-awa = You feel your injuries slowly fading away.

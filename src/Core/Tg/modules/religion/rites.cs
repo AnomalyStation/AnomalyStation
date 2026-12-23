@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_religion_rites;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,7 +38,7 @@ public partial class datum_religion_rites : datum
     {
         if (Dm.num(GLOB.religious_sect?.favor) < favor_cost)
         {
-            to_chat(user, span_warning(I18n.T("This rite requires more favor!")));
+            to_chat(user, span_warning(I18n.T(Tx.this_rite_requires_more_favor)));
             return FALSE;
         }
         return TRUE;
@@ -49,7 +50,7 @@ public partial class datum_religion_rites : datum
     {
         if (!Dm.truthy(can_afford(user)))
             return FALSE;
-        to_chat(user, span_notice(I18n.T("You begin to perform the rite of []...", name)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_to_perform_the_rite_of, name)));
         if (!Dm.truthy(ritual_invocations))
         {
             if (Dm.truthy(await do_after(user, ritual_length)))
@@ -117,27 +118,27 @@ public partial class datum_religion_rites_synthconversion : datum_religion_rites
     {
         if (!ismovable(religious_tool))
         {
-            to_chat(user, span_warning(I18n.T("This rite requires a religious device that individuals can be buckled to.")));
+            to_chat(user, span_warning(I18n.T(Tx.this_rite_requires_a_religious_device_th)));
             return FALSE;
         }
         atom_movable movable_reltool = religious_tool as atom_movable;
         if (movable_reltool == null)
             return FALSE;
         if (Dm.truthy(LAZYLEN(movable_reltool.buckled_mobs)))
-            to_chat(user, span_warning(I18n.T("You're going to convert the one buckled on [].", movable_reltool)));
+            to_chat(user, span_warning(I18n.T(Tx.youre_going_to_convert_the_one_buckled, movable_reltool)));
         else
         {
             if (!Dm.truthy(movable_reltool.can_buckle)) //yes, if you have somehow managed to have someone buckled to something that now cannot buckle, we will still let you perform the rite!
             {
-                to_chat(user, span_warning(I18n.T("This rite requires a religious device that individuals can be buckled to.")));
+                to_chat(user, span_warning(I18n.T(Tx.this_rite_requires_a_religious_device_th)));
                 return FALSE;
             }
             if (isandroid(user))
             {
-                to_chat(user, span_warning(I18n.T("You've already converted yourself. To convert others, they must be buckled to [].", movable_reltool)));
+                to_chat(user, span_warning(I18n.T(Tx.youve_already_converted_yourself_to_conv, movable_reltool)));
                 return FALSE;
             }
-            to_chat(user, span_warning(I18n.T("You're going to convert yourself with this ritual.")));
+            to_chat(user, span_warning(I18n.T(Tx.youre_going_to_convert_yourself_with_thi)));
         }
         return await base.perform_rite(user, religious_tool);
     }
@@ -166,7 +167,7 @@ public partial class datum_religion_rites_synthconversion : datum_religion_rites
         if (rite_target == null)
             return FALSE;
         rite_target.set_species(typeof(datum_species_android));
-        rite_target.visible_message(span_notice(I18n.T("[] has been converted by the rite of []!", rite_target, name)));
+        rite_target.visible_message(span_notice(I18n.T(Tx.has_been_converted_by_the_rite_of, rite_target, name)));
         return TRUE;
     }
 }
@@ -221,12 +222,12 @@ public partial class datum_religion_rites_greed : datum_religion_rites
         datum_bank_account account = user.get_bank_account() as datum_bank_account;
         if (account == null)
         {
-            to_chat(user, span_warning(I18n.T("You need a way to pay for the rite!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_a_way_to_pay_for)));
             return FALSE;
         }
         if (Dm.num(account.account_balance) < money_cost)
         {
-            to_chat(user, span_warning(I18n.T("This rite requires more money!")));
+            to_chat(user, span_warning(I18n.T(Tx.this_rite_requires_more_money)));
             return FALSE;
         }
         return TRUE;
@@ -239,7 +240,7 @@ public partial class datum_religion_rites_greed : datum_religion_rites
         datum_bank_account account = user.get_bank_account() as datum_bank_account;
         if (account == null || Dm.num(account.account_balance) < money_cost)
         {
-            to_chat(user, span_warning(I18n.T("This rite requires more money!")));
+            to_chat(user, span_warning(I18n.T(Tx.this_rite_requires_more_money)));
             return FALSE;
         }
         account.adjust_money(-money_cost, "Church Donation: Rite");
@@ -289,7 +290,7 @@ public partial class datum_religion_rites_maint_adaptation : datum_religion_rite
         //uses HAS_TRAIT_FROM because junkies are also hopelessly addicted
         if (HAS_TRAIT_FROM(user, TRAIT_HOPELESSLY_ADDICTED, "maint_adaptation"))
         {
-            to_chat(user, span_warning(I18n.T("You've already adapted.")));
+            to_chat(user, span_warning(I18n.T(Tx.youve_already_adapted)));
             return FALSE;
         }
         return await base.perform_rite(user, religious_tool);
@@ -299,7 +300,7 @@ public partial class datum_religion_rites_maint_adaptation : datum_religion_rite
     public override async DmTask<object> invoke_effect(mob_living user = null, atom religious_tool = null)
     {
         await base.invoke_effect(user, religious_tool);
-        to_chat(user, span_warning(I18n.T("You feel your genes rattled and reshaped. <b>You're becoming something new.</b>")));
+        to_chat(user, span_warning(I18n.T(Tx.you_feel_your_genes_rattled_and_reshaped)));
         await user.emote("laugh");
         ADD_TRAIT(user, TRAIT_HOPELESSLY_ADDICTED, "maint_adaptation");
         //addiction sends some nasty mood effects but we want the maint adaption to be enjoyed like a fine wine
@@ -329,13 +330,13 @@ public partial class datum_religion_rites_adapted_eyes : datum_religion_rites
             return FALSE;
         if (!HAS_TRAIT_FROM(user, TRAIT_HOPELESSLY_ADDICTED, "maint_adaptation"))
         {
-            to_chat(user, span_warning(I18n.T("You need to adapt to maintenance first.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_adapt_to_maintenance_first)));
             return FALSE;
         }
         obj_item_organ_eyes_night_vision_maintenance_adapted adapted = ((mob_living_carbon_human)user).get_organ_slot(ORGAN_SLOT_EYES) as obj_item_organ_eyes_night_vision_maintenance_adapted;
         if (adapted != null && adapted is obj_item_organ_eyes_night_vision_maintenance_adapted)
         {
-            to_chat(user, span_warning(I18n.T("Your eyes are already adapted!")));
+            to_chat(user, span_warning(I18n.T(Tx.your_eyes_are_already_adapted)));
             return FALSE;
         }
         return await base.perform_rite(user, religious_tool);
@@ -347,7 +348,7 @@ public partial class datum_religion_rites_adapted_eyes : datum_religion_rites
         await base.invoke_effect(user, religious_tool);
         mob_living_carbon_human human_user = (mob_living_carbon_human)user;
         obj_item_organ_eyes oldeyes = human_user.get_organ_slot(ORGAN_SLOT_EYES) as obj_item_organ_eyes;
-        to_chat(user, span_warning(I18n.T("You feel your eyes adapt to the darkness!")));
+        to_chat(user, span_warning(I18n.T(Tx.you_feel_your_eyes_adapt_to_the)));
         if (oldeyes != null)
         {
             await oldeyes.Remove(human_user, special: TRUE);
@@ -372,7 +373,7 @@ public partial class datum_religion_rites_adapted_food : datum_religion_rites
             mold_target = could_mold; //moldify this o great one
             return await base.perform_rite(user, religious_tool);
         }
-        to_chat(user, span_warning(I18n.T("You need to place food on [] to do this!", religious_tool)));
+        to_chat(user, span_warning(I18n.T(Tx.you_need_to_place_food_on_to, religious_tool)));
         return FALSE;
     }
 
@@ -384,10 +385,10 @@ public partial class datum_religion_rites_adapted_food : datum_religion_rites
         mold_target = null;
         if (QDELETED(moldify) || !(get_turf(religious_tool) == moldify.loc)) //check if the same food is still there
         {
-            to_chat(user, span_warning(I18n.T("Your target left the altar!")));
+            to_chat(user, span_warning(I18n.T(Tx.your_target_left_the_altar)));
             return FALSE;
         }
-        to_chat(user, span_warning(I18n.T("[] becomes rancid!", moldify)));
+        to_chat(user, span_warning(I18n.T(Tx.becomes_rancid, moldify)));
         await user.emote("laugh");
         Dm.@new<obj_item_food_badrecipe_moldy>(get_turf(religious_tool));
         qdel(moldify);
@@ -406,7 +407,7 @@ public partial class datum_religion_rites_ritual_totem : datum_religion_rites
             converted = could_totem; //totemify this o great one
             return await base.perform_rite(user, religious_tool);
         }
-        to_chat(user, span_warning(I18n.T("You need a piece of wood to do this!")));
+        to_chat(user, span_warning(I18n.T(Tx.you_need_a_piece_of_wood_to)));
         return FALSE;
     }
 
@@ -419,10 +420,10 @@ public partial class datum_religion_rites_ritual_totem : datum_religion_rites
         converted = null;
         if (QDELETED(padala) || !(get_turf(religious_tool) == padala.loc)) //check if the same food is still there
         {
-            to_chat(user, span_warning(I18n.T("Your target left the altar!")));
+            to_chat(user, span_warning(I18n.T(Tx.your_target_left_the_altar)));
             return FALSE;
         }
-        to_chat(user, span_warning(I18n.T("[] reshapes into a totem!", padala)));
+        to_chat(user, span_warning(I18n.T(Tx.reshapes_into_a_totem, padala)));
         if (!Dm.truthy(await padala.use(1)))//use one wood
             return null;
         await user.emote("laugh");
@@ -446,7 +447,7 @@ public partial class datum_religion_rites_sparring_contract : datum_religion_rit
             contract_target = could_contract;
             return await base.perform_rite(user, religious_tool);
         }
-        to_chat(user, span_warning(I18n.T("You need to place blank paper on [] to do this!", religious_tool)));
+        to_chat(user, span_warning(I18n.T(Tx.you_need_to_place_blank_paper_on, religious_tool)));
         return FALSE;
     }
 
@@ -459,15 +460,15 @@ public partial class datum_religion_rites_sparring_contract : datum_religion_rit
         contract_target = null;
         if (QDELETED(blank_paper) || !(tool_turf == blank_paper.loc)) //check if the same paper is still there
         {
-            to_chat(user, span_warning(I18n.T("Your target left the altar!")));
+            to_chat(user, span_warning(I18n.T(Tx.your_target_left_the_altar)));
             return FALSE;
         }
-        blank_paper.visible_message(span_notice(I18n.T("words magically form on []!", blank_paper)));
+        blank_paper.visible_message(span_notice(I18n.T(Tx.words_magically_form_on, blank_paper)));
         playsound(tool_turf, Dm.resource("sound/effects/pray.ogg"), 50, TRUE);
         datum_religion_sect_spar sect = GLOB.religious_sect as datum_religion_sect_spar;
         if (sect.existing_contract != null)
         {
-            sect.existing_contract.visible_message(span_warning(I18n.T("[] fizzles into nothing!", this)));
+            sect.existing_contract.visible_message(span_warning(I18n.T(Tx.fizzles_into_nothing, this)));
             qdel(sect.existing_contract);
         }
         sect.existing_contract = Dm.@new<obj_item_sparring_contract>(tool_turf);
@@ -491,7 +492,7 @@ public partial class datum_religion_rites_declare_arena : datum_religion_rites
             if (!Dm.truthy(Dm.bitand(unfiltered_area.area_flags, HIDDEN_AREA)))
                 Dm.append(ref filtered, unfiltered_area);
         }
-        area_instance = await tgui_input_list(user, I18n.T("Choose an area to mark as an arena!"), I18n.T("Arena Declaration"), filtered) as area;
+        area_instance = await tgui_input_list(user, I18n.T(Tx.choose_an_area_to_mark_as_an), I18n.T(Tx.arena_declaration), filtered) as area;
         if (area_instance == null)
             return FALSE;
         dot = await base.perform_rite(user, religious_tool);
@@ -505,7 +506,7 @@ public partial class datum_religion_rites_declare_arena : datum_religion_rites
         dot = await base.invoke_effect(user, religious_tool);
         datum_religion_sect_spar sect = GLOB.religious_sect as datum_religion_sect_spar;
         sect.arenas[area_instance.name] = area_instance.type;
-        to_chat(user, span_warning(I18n.T("[] is a now an option to select on sparring contracts.", area_instance)));
+        to_chat(user, span_warning(I18n.T(Tx.is_a_now_an_option_to_select, area_instance)));
         return dot;
     }
 }
@@ -535,9 +536,9 @@ public partial class datum_religion_rites_ceremonial_weapon : datum_religion_rit
         }
         // We've found a material but it wasn't solid enough.
         if (Dm.truthy(not_rigid))
-            to_chat(user, span_warning(I18n.T("[] is not suitable for being made into gear!", not_rigid)));
+            to_chat(user, span_warning(I18n.T(Tx.is_not_suitable_for_being_made_into, not_rigid)));
         else
-            to_chat(user, span_warning(I18n.T("You need at least five sheets of a rigid material to make gear!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_at_least_five_sheets_of)));
         return FALSE;
     }
 
@@ -550,11 +551,11 @@ public partial class datum_religion_rites_ceremonial_weapon : datum_religion_rit
         converted = null;
         if (QDELETED(used_for_blade) || !(get_turf(religious_tool) == used_for_blade.loc) || used_for_blade.amount < 5) //check if the same food is still there
         {
-            to_chat(user, span_warning(I18n.T("Your target left the altar!")));
+            to_chat(user, span_warning(I18n.T(Tx.your_target_left_the_altar)));
             return FALSE;
         }
         object material_used = used_for_blade.material_type;
-        to_chat(user, span_warning(I18n.T("[] reshapes into a ceremonial blade!", used_for_blade)));
+        to_chat(user, span_warning(I18n.T(Tx.reshapes_into_a_ceremonial_blade, used_for_blade)));
         if (!Dm.truthy(await used_for_blade.use(5)))//use 5 of the material
             return null;
         obj_item_ceremonial_blade blade = Dm.@new<obj_item_ceremonial_blade>(altar_turf);
@@ -573,7 +574,7 @@ public partial class datum_religion_rites_unbreakable : datum_religion_rites
             return FALSE;
         if (HAS_TRAIT_FROM(user, TRAIT_UNBREAKABLE, INNATE_TRAIT))
         {
-            to_chat(user, span_warning(I18n.T("Your spirit is already unbreakable!")));
+            to_chat(user, span_warning(I18n.T(Tx.your_spirit_is_already_unbreakable)));
             return FALSE;
         }
         return await base.perform_rite(user, religious_tool);
@@ -583,7 +584,7 @@ public partial class datum_religion_rites_unbreakable : datum_religion_rites
     public override async DmTask<object> invoke_effect(mob_living user = null, atom religious_tool = null)
     {
         await base.invoke_effect(user, religious_tool);
-        to_chat(user, span_nicegreen(I18n.T("You feel []'s will to keep fighting pouring into you!", GLOB.deity)));
+        to_chat(user, span_nicegreen(I18n.T(Tx.you_feel_s_will_to_keep_fighting, GLOB.deity)));
         await user.AddComponent(typeof(datum_component_unbreakable));
         return null;
     }
@@ -599,7 +600,7 @@ public partial class datum_religion_rites_tenacious : datum_religion_rites
             return FALSE;
         if (HAS_TRAIT_FROM(user, TRAIT_TENACIOUS, INNATE_TRAIT))
         {
-            to_chat(user, span_warning(I18n.T("Your spirit is already tenacious!")));
+            to_chat(user, span_warning(I18n.T(Tx.your_spirit_is_already_tenacious)));
             return FALSE;
         }
         return await base.perform_rite(user, religious_tool);
@@ -609,7 +610,7 @@ public partial class datum_religion_rites_tenacious : datum_religion_rites
     public override async DmTask<object> invoke_effect(mob_living user = null, atom religious_tool = null)
     {
         await base.invoke_effect(user, religious_tool);
-        to_chat(user, span_nicegreen(I18n.T("You feel []'s tenacity pouring into you!", GLOB.deity)));
+        to_chat(user, span_nicegreen(I18n.T(Tx.you_feel_s_tenacity_pouring_into_you, GLOB.deity)));
         await user.AddElement(typeof(datum_element_tenacious));
         return null;
     }

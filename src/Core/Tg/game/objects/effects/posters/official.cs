@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_posters_official;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class obj_structure_sign_poster_official_no_erp : obj_structure_s
             return;
         }
 
-        visible_message(span_notice(I18n.T("[] rips [] in a single, decisive motion... revealing another poster?", user, this)));
+        visible_message(span_notice(I18n.T(Tx.rips_in_a_single_decisive_motion_reveali, user, this)));
         playsound(this, Dm.resource("sound/items/poster/poster_ripped.ogg"), 100, TRUE);
         if (Dm.truthy(corrupted))
         {
@@ -51,14 +52,14 @@ public partial class obj_structure_sign_poster_official_plasma_effects : obj_str
     public override async DmTask<object> examine_more(mob user = null)
     {
         DmList dot = await base.examine_more(user) as DmList ?? Dm.list();
-        Dm.append(ref dot, span_notice(I18n.T("<i>You browse some of the poster's information...</i>")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("Plasma (scientific name Amenthium) is classified by TerraGov as a Grade 1 Health Hazard, and has significant risks to health associated with chronic exposure.")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("Plasma is known to cross the blood/brain barrier and bioaccumulate in brain tissue, where it begins to result in degradation of brain function. The mechanism for attack is not yet fully known, and as such no concrete preventative advice is available barring proper use of PPE (gloves + protective jumpsuit + respirator).")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("In small doses, plasma induces confusion, short-term amnesia, and heightened aggression. These effects persist with continual exposure.")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("In individuals with chronic exposure, severe effects have been noted. Further heightened aggression, long-term amnesia, Alzheimer's symptoms, schizophrenia, macular degeneration, aneurysms, heightened risk of stroke, and Parkinsons symptoms have all been noted.")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("It is recommended that all individuals in unprotected contact with raw plasma regularly check with company health officials.")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("For more information, please check with TerraGov's extranet site on Amenthium: www.terra.gov/health_and_safety/amenthium/, or our internal risk-assessment documents (document numbers #47582-b (Plasma safety data sheets) and #64210 through #64225 (PPE regulations for working with Plasma), available via NanoDoc to all employees).")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("Nanotrasen: Always looking after your health.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_browse_some_of_the_posters_informati)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.plasma_scientific_name_amenthium_is_clas)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.plasma_is_known_to_cross_the_blood)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.in_small_doses_plasma_induces_confusion)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.in_individuals_with_chronic_exposure_sev)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.it_is_recommended_that_all_individuals_i)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.for_more_information_please_check_with_t)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.nanotrasen_always_looking_after_your_hea)));
         return dot;
     }
 }
@@ -69,10 +70,10 @@ public partial class obj_structure_sign_poster_official_jim_nortons : obj_struct
     public override async DmTask<object> examine_more(mob user = null)
     {
         DmList dot = await base.examine_more(user) as DmList ?? Dm.list();
-        Dm.append(ref dot, span_notice(I18n.T("<i>You browse some of the poster's information...</i>")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("From our roots in Trois-Rivières, we've worked to bring you the best coffee money can buy since 1965.")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("So stop by Jim's today- have a hot cup of coffee and a donut, and live like the Québécois do.")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("Jim Norton's Québécois Coffee: Toujours Le Bienvenu.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_browse_some_of_the_posters_informati)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.from_our_roots_in_trois_rivi_res)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.so_stop_by_jims_today_have_a)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.jim_nortons_qu_b_cois_coffee_toujours)));
         return dot;
     }
 }

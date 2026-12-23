@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_generic_mechanic;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class datum_surgery_operation_limb_mechanical_incision : datum_su
     // tg: code/modules/surgery/operations/operation_generic_mechanic.dm:21
     public override object get_any_tool()
     {
-        return I18n.T("Any sharp item");
+        return I18n.T(Tx.any_sharp_item);
     }
 
     // tg: code/modules/surgery/operations/operation_generic_mechanic.dm:24
@@ -42,10 +43,10 @@ public partial class datum_surgery_operation_limb_mechanical_incision : datum_su
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to unscrew the shell of []...", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to unscrew the shell of [].", surgeon, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to unscrew the shell of [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("You feel your [] grow numb as the shell is unscrewed.", limb.plaintext_zone), TRUE);
+            span_notice(I18n.T(Tx.you_begin_to_unscrew_the_shell_of, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_unscrew_the_shell_of, surgeon, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_unscrew_the_shell_of, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.you_feel_your_grow_numb_as_the, limb.plaintext_zone), TRUE);
     }
 
     // tg: code/modules/surgery/operations/operation_generic_mechanic.dm:41
@@ -75,10 +76,10 @@ public partial class datum_surgery_operation_limb_mechanical_open : datum_surger
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to open the hatch holders in []...", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to open the hatch holders in [].", surgeon, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to open the hatch holders in [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("The last faint pricks of tactile sensation fade from your [] as the hatch is opened.", limb.plaintext_zone), TRUE);
+            span_notice(I18n.T(Tx.you_begin_to_open_the_hatch_holders, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_open_the_hatch_holders_in, surgeon, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_open_the_hatch_holders_in, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.the_last_faint_pricks_of_tactile_sensati, limb.plaintext_zone), TRUE);
     }
 
     // tg: code/modules/surgery/operations/operation_generic_mechanic.dm:75
@@ -100,7 +101,7 @@ public partial class datum_surgery_operation_limb_mechanical_close : datum_surge
     // tg: code/modules/surgery/operations/operation_generic_mechanic.dm:100
     public override object get_any_tool()
     {
-        return I18n.T("Any sharp item");
+        return I18n.T(Tx.any_sharp_item);
     }
 
     // tg: code/modules/surgery/operations/operation_generic_mechanic.dm:103
@@ -129,10 +130,10 @@ public partial class datum_surgery_operation_limb_mechanical_close : datum_surge
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to screw the shell of []...", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to screw the shell of [].", surgeon, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to screw the shell of [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("You feel the faint pricks of sensation return as your []'s shell is screwed in.", limb.plaintext_zone), TRUE);
+            span_notice(I18n.T(Tx.you_begin_to_screw_the_shell_of, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_screw_the_shell_of, surgeon, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_screw_the_shell_of, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.you_feel_the_faint_pricks_of_sensation, limb.plaintext_zone), TRUE);
     }
 
     // tg: code/modules/surgery/operations/operation_generic_mechanic.dm:123
@@ -162,10 +163,10 @@ public partial class datum_surgery_operation_limb_prepare_electronics : datum_su
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to prepare electronics in []...", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to prepare electronics in [].", surgeon, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to prepare electronics in [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("You can feel a faint buzz in your [] as the electronics reboot.", limb.plaintext_zone), TRUE);
+            span_notice(I18n.T(Tx.you_begin_to_prepare_electronics_in, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_prepare_electronics_in, surgeon, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_prepare_electronics_in, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.you_can_feel_a_faint_buzz_in, limb.plaintext_zone), TRUE);
     }
 
     // tg: code/modules/surgery/operations/operation_generic_mechanic.dm:158
@@ -195,10 +196,10 @@ public partial class datum_surgery_operation_limb_mechanic_unwrench : datum_surg
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to unwrench some bolts in []...", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to unwrench some bolts in [].", surgeon, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to unwrench some bolts in [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("You feel a jostle in your [] as the bolts begin to loosen.", limb.plaintext_zone), TRUE);
+            span_notice(I18n.T(Tx.you_begin_to_unwrench_some_bolts_in, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_unwrench_some_bolts_in, surgeon, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_unwrench_some_bolts_in, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.you_feel_a_jostle_in_your_as, limb.plaintext_zone), TRUE);
     }
 
     // tg: code/modules/surgery/operations/operation_generic_mechanic.dm:192
@@ -224,7 +225,7 @@ public partial class datum_surgery_operation_limb_mechanic_wrench : datum_surger
     // tg: code/modules/surgery/operations/operation_generic_mechanic.dm:215
     public override object all_required_strings()
     {
-        return Dm.add(base.all_required_strings(), Dm.list(I18n.T("the limb must have bones")));
+        return Dm.add(base.all_required_strings(), Dm.list(I18n.T(Tx.the_limb_must_have_bones)));
     }
 
     // tg: code/modules/surgery/operations/operation_generic_mechanic.dm:218
@@ -240,10 +241,10 @@ public partial class datum_surgery_operation_limb_mechanic_wrench : datum_surger
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to wrench some bolts in []...", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to wrench some bolts in [].", surgeon, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to wrench some bolts in [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("You feel a jostle in your [] as the bolts begin to tighten.", limb.plaintext_zone), TRUE);
+            span_notice(I18n.T(Tx.you_begin_to_wrench_some_bolts_in, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_wrench_some_bolts_in, surgeon, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_wrench_some_bolts_in, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.you_feel_a_jostle_in_your_as_2, limb.plaintext_zone), TRUE);
     }
 
     // tg: code/modules/surgery/operations/operation_generic_mechanic.dm:231

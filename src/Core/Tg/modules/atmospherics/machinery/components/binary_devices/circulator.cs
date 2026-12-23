@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_components_binary_devices_circulator;
 
 namespace Anomaly.Core.Tg;
 
@@ -110,14 +111,14 @@ public partial class obj_machinery_atmospherics_components_binary_circulator : o
     {
         if (!Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("open the panel!"));
+            balloon_alert(user, I18n.T(Tx.open_the_panel));
             return null;
         }
         await set_anchored(Dm.truthy(anchored) ? FALSE : TRUE);
         tool.play_tool_sound(this);
         if (generator != null)
             disconnectFromGenerator();
-        balloon_alert(user, Dm.truthy(anchored) ? I18n.T("secure") : I18n.T("unsecure"));
+        balloon_alert(user, Dm.truthy(anchored) ? I18n.T(Tx.secure) : I18n.T(Tx.unsecure));
 
         obj_machinery_atmospherics node1 = nodes[1] as obj_machinery_atmospherics;
         obj_machinery_atmospherics node2 = nodes[2] as obj_machinery_atmospherics;
@@ -193,7 +194,7 @@ public partial class obj_machinery_atmospherics_components_binary_circulator : o
         if (generator != null)
             disconnectFromGenerator();
         mode = Dm.truthy(mode) ? FALSE : TRUE;
-        balloon_alert(user, I18n.T("set to []", Dm.truthy(mode) ? I18n.T("cold") : I18n.T("hot")));
+        balloon_alert(user, I18n.T(Tx.set_to, Dm.truthy(mode) ? I18n.T(Tx.cold) : I18n.T(Tx.hot)));
         return TRUE;
     }
 
@@ -202,12 +203,12 @@ public partial class obj_machinery_atmospherics_components_binary_circulator : o
     {
         if (!Dm.truthy(anchored))
         {
-            balloon_alert(user, I18n.T("anchor it down!"));
+            balloon_alert(user, I18n.T(Tx.anchor_it_down));
             return null;
         }
         toggle_panel_open();
         tool.play_tool_sound(this);
-        balloon_alert(user, I18n.T("panel []", Dm.truthy(panel_open) ? I18n.T("open") : I18n.T("closed")));
+        balloon_alert(user, I18n.T(Tx.panel, Dm.truthy(panel_open) ? I18n.T(Tx.open) : I18n.T(Tx.closed)));
         return TRUE;
     }
 

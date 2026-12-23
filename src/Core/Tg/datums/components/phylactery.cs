@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_phylactery;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class datum_component_phylactery : datum_component
 
         RegisterSignal(lich_mind, COMSIG_QDELETING, nameof(on_lich_mind_lost));
         RegisterSignal(SSdcs, COMSIG_GLOB_MOB_DEATH, nameof(check_if_lich_died));
-        obj_parent.name = I18n.T("ensouled []", obj_parent.name);
+        obj_parent.name = I18n.T(Tx.ensouled, obj_parent.name);
         await obj_parent.add_atom_colour(phylactery_color, ADMIN_COLOUR_PRIORITY);
         await obj_parent.AddComponent(typeof(datum_component_stationloving), FALSE, TRUE);
         RegisterSignal(obj_parent, COMSIG_ATOM_EXAMINE, nameof(on_examine));
@@ -69,15 +70,15 @@ public partial class datum_component_phylactery : datum_component
             if (user.mind == lich_mind)
             {
                 var minutes = (base_respawn_time + num_resurrections * time_per_resurrection) / MINUTES;
-                examine_list.Add(span_green(I18n.T("Your phylactery. The next time you meet an untimely demise, you will revive at this object in <b>[] minutes</b>.", minutes)));
+                examine_list.Add(span_green(I18n.T(Tx.your_phylactery_the_next_time_you_meet, minutes)));
             }
             else
-                examine_list.Add(span_green(I18n.T("A lich's phylactery. This one belongs to [].", lich_mind)));
+                examine_list.Add(span_green(I18n.T(Tx.a_lichs_phylactery_this_one_belongs_to, lich_mind)));
             if (num_resurrections > 0)
-                examine_list.Add(span_green(I18n.T("<i>There's [] notches in the side of it.</i>", num_resurrections)));
+                examine_list.Add(span_green(I18n.T(Tx.theres_notches_in_the_side_of_it, num_resurrections)));
         }
         else
-            examine_list.Add(span_green(I18n.T("A terrible aura surrounds this item. Its very existence is offensive to life itself...")));
+            examine_list.Add(span_green(I18n.T(Tx.a_terrible_aura_surrounds_this_item_its)));
     }
 
     // tg: code/datums/components/phylactery.dm:102
@@ -96,7 +97,7 @@ public partial class datum_component_phylactery : datum_component
         var time_to_revive = base_respawn_time + num_resurrections * time_per_resurrection;
         revive_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(revive_lich), died), time_to_revive,
             Dm.num(Dm.bitor(TIMER_UNIQUE, TIMER_STOPPABLE)));
-        to_chat(died, span_green(I18n.T("You feel your soul being dragged back to this world... <b>you will revive at your phylactery in [] minutes.</b>", time_to_revive / MINUTES)));
+        to_chat(died, span_green(I18n.T(Tx.you_feel_your_soul_being_dragged_back, time_to_revive / MINUTES)));
     }
 
     // tg: code/datums/components/phylactery.dm:144
@@ -135,7 +136,7 @@ public partial class datum_component_phylactery : datum_component
         lich_mind.grab_ghost(force: TRUE);
         lich.set_species(typeof(datum_species_skeleton));
         lich.dna.generate_unique_enzymes();
-        to_chat(lich, span_green(I18n.T("Your bones clatter and shudder as you are pulled back into this world!")));
+        to_chat(lich, span_green(I18n.T(Tx.your_bones_clatter_and_shudder_as_you)));
         num_resurrections++;
         await lich.Paralyze(stun_per_resurrection * num_resurrections);
 
@@ -156,7 +157,7 @@ public partial class datum_component_phylactery : datum_component
             var direction = dir2text(get_dir(body_turf, parent_turf));
             if (Dm.truthy(direction))
             {
-                corpse.visible_message(span_warning(I18n.T("Suddenly, []'s corpse falls to pieces! You see a strange energy rise from the remains, and speed off towards the []!", corpse.name, direction)));
+                corpse.visible_message(span_warning(I18n.T(Tx.suddenly_s_corpse_falls_to_pieces_you, corpse.name, direction)));
                 body_turf?.Beam(parent_turf, icon_state: "lichbeam", time: 1 * SECONDS * (num_resurrections + 1));
             }
             await corpse.dust(drop_items: TRUE);

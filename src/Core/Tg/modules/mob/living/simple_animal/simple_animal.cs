@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_simple_animal_simple_animal;
 
 namespace Anomaly.Core.Tg;
 
@@ -100,9 +101,9 @@ public partial class mob_living_simple_animal : mob_living
         if (stat == DEAD)
         {
             if (HAS_MIND_TRAIT(user, TRAIT_NAIVE))
-                Dm.append(ref dot, span_deadsay(I18n.T("Upon closer examination, [] appear[] to be asleep.", p_they(), p_s())));
+                Dm.append(ref dot, span_deadsay(I18n.T(Tx.upon_closer_examination_appear_to_be_asl, p_they(), p_s())));
             else
-                Dm.append(ref dot, span_deadsay(I18n.T("Upon closer examination, [] appear[] to be dead.", p_they(), p_s())));
+                Dm.append(ref dot, span_deadsay(I18n.T(Tx.upon_closer_examination_appear_to_be_dea, p_they(), p_s())));
         }
         return dot;
     }
@@ -301,8 +302,8 @@ public partial class mob_living_simple_animal : mob_living
     public override object get_status_tab_items()
     {
         object dot = base.get_status_tab_items();
-        Dm.append(ref dot, I18n.T("Health: []%", round((health / maxHealth) * 100)));
-        Dm.append(ref dot, I18n.T("Combat Mode: []", Dm.truthy(combat_mode) ? "On" : "Off"));
+        Dm.append(ref dot, I18n.T(Tx.health, round((health / maxHealth) * 100)));
+        Dm.append(ref dot, I18n.T(Tx.combat_mode, Dm.truthy(combat_mode) ? "On" : "Off"));
         return dot;
     }
 
@@ -554,14 +555,14 @@ public partial class mob_living_simple_animal : mob_living
             mob_living prey = hunted as mob_living;
             if (Dm.truthy(inept_hunter)) // Make your hunter inept to have them unable to catch their prey.
             {
-                visible_message(span_warning(I18n.T("[] chases [] around, to no avail!", this, prey)));
+                visible_message(span_warning(I18n.T(Tx.chases_around_to_no_avail, this, prey)));
                 await step(prey, Dm.num(pick(GLOB.cardinals)));
                 emote_cooldown = world.time + 1 * MINUTES; // COOLDOWN_START(src, emote_cooldown, 1 MINUTES)
                 return;
             }
             if (!IS_UNCONSCIOUS_OR_CRIT(prey))
             {
-                manual_emote(I18n.T("chomps []!", prey));
+                manual_emote(I18n.T(Tx.chomps, prey));
                 await prey.death();
                 prey = null;
                 emote_cooldown = world.time + 1 * MINUTES; // COOLDOWN_START(src, emote_cooldown, 1 MINUTES)
@@ -570,7 +571,7 @@ public partial class mob_living_simple_animal : mob_living
         }
         else // We're hunting an object, and should delete it instead of killing it. Mostly useful for decal bugs like ants or spider webs.
         {
-            manual_emote(I18n.T("chomps []!", hunted));
+            manual_emote(I18n.T(Tx.chomps, hunted));
             qdel(hunted);
             hunted = null;
             emote_cooldown = world.time + 1 * MINUTES; // COOLDOWN_START(src, emote_cooldown, 1 MINUTES)

@@ -1,0 +1,11 @@
+s-brain-spills-right-out-of-head = { $a1 }'s brain spills right out of { $a2 } head!
+your-brain-spills-right-out-of-your = Your brain spills right out of your head!
+no-eyes-to-take = no eyes to take!
+pulling-out-eyes = pulling out eyes...
+reaches-inside-s-skull = { $a1 } reaches inside { $a2 }'s skull...
+starts-to-pull-out-your-eyes = { $a1 } starts to pull out your eyes!
+an-arm-reaches-inside-your-brain-and = An arm reaches inside your brain, and starts pulling on your eyes!
+rips-out-s-eyes = { $a1 } rips out { $a2 }'s eyes!
+you-rip-out-s-eyes = You rip out { $a1 }'s eyes!
+rips-out-your-eyes = { $a1 } rips out your eyes!
+you-feel-an-arm-yank-from-inside = You feel an arm yank from inside your head, as you feel something very important is missing!

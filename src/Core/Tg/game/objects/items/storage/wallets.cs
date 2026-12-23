@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_storage_wallets;
 
 namespace Anomaly.Core.Tg;
 
@@ -126,7 +127,7 @@ public partial class obj_item_storage_wallet : obj_item_storage
     public virtual void update_label()
     {
         if (front_id != null)
-            name = I18n.T("[] displaying []", Dm.initial(this, (obj_item_storage_wallet p) => p.name), front_id);
+            name = I18n.T(Tx.displaying, Dm.initial(this, (obj_item_storage_wallet p) => p.name), front_id);
         else
             name = Dm.initial(this, (obj_item_storage_wallet p) => p.name);
     }
@@ -136,7 +137,7 @@ public partial class obj_item_storage_wallet : obj_item_storage
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (front_id != null)
-            Dm.append(ref dot, span_notice(I18n.T("Alt-click to remove the id.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_remove_the_id)));
         return dot;
     }
 

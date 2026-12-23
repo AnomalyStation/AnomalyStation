@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_signboards_holosign;
 
 namespace Anomaly.Core.Tg;
 
@@ -68,9 +69,9 @@ public partial class obj_structure_signboard_holosign : obj_structure_signboard
     {
         DmList dot = await base.examine(user, __extra) as DmList ?? Dm.list();
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
-            Dm.append(ref dot, span_warning(I18n.T("<br>Its locking mechanisms appear to be shorted out!")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.its_locking_mechanisms_appear_to_be_shor)));
         else if (Dm.truthy(registered_owner))
-            Dm.append(ref dot, span_info(I18n.T("<br>It is locked to the ID of [].", span_name(Dm.str(registered_owner)))));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_is_locked_to_the_id_of, span_name(Dm.str(registered_owner)))));
         return dot;
     }
 
@@ -106,12 +107,12 @@ public partial class obj_structure_signboard_holosign : obj_structure_signboard
         string trimmed_id_name = trimtext(id.registered_name);
         if (!Dm.truthy(trimmed_id_name))
         {
-            balloon_alert(user, I18n.T("no name on id!"));
+            balloon_alert(user, I18n.T(Tx.no_name_on_id));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            balloon_alert(user, I18n.T("lock shorted out!"));
+            balloon_alert(user, I18n.T(Tx.lock_shorted_out));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(registered_owner))
@@ -119,14 +120,14 @@ public partial class obj_structure_signboard_holosign : obj_structure_signboard
             if (!Dm.truthy(check_locked(user)))
             {
                 registered_owner = null;
-                balloon_alert(user, I18n.T("id lock removed"));
+                balloon_alert(user, I18n.T(Tx.id_lock_removed));
                 investigate_log(Dm.text("([]) removed id lock", key_name(user)), obj_structure_signboard.INVESTIGATE_SIGNBOARD);
             }
         }
         else
         {
             registered_owner = trimmed_id_name;
-            balloon_alert(user, I18n.T("locked to id"));
+            balloon_alert(user, I18n.T(Tx.locked_to_id));
             investigate_log(Dm.text("([]) added id lock for \"[]\"", key_name(user), registered_owner), obj_structure_signboard.INVESTIGATE_SIGNBOARD);
         }
         update_appearance();
@@ -176,10 +177,10 @@ public partial class obj_structure_signboard_holosign : obj_structure_signboard
             return FALSE;
         if (Dm.truthy(check_locked(user)))
             return dot;
-        object new_color = sanitize_color(await tgui_color_picker(user, I18n.T("Set Sign Color"), full_capitalize(name), current_color));
+        object new_color = sanitize_color(await tgui_color_picker(user, I18n.T(Tx.set_sign_color), full_capitalize(name), current_color));
         if (Dm.truthy(new_color) && Dm.truthy(is_color_dark_with_saturation(new_color, 25)))
         {
-            balloon_alert(user, I18n.T("color too dark!"));
+            balloon_alert(user, I18n.T(Tx.color_too_dark));
             return dot;
         }
         if (Dm.truthy(check_locked(user)))
@@ -187,12 +188,12 @@ public partial class obj_structure_signboard_holosign : obj_structure_signboard
         Waiting.Detach(set_color(new_color));
         if (Dm.truthy(new_color))
         {
-            balloon_alert(user, I18n.T("set color to []", new_color));
+            balloon_alert(user, I18n.T(Tx.set_color_to, new_color));
             investigate_log(Dm.text("([]) set the color to []", key_name(user), Dm.truthy(new_color) ? new_color : "(none)"), obj_structure_signboard.INVESTIGATE_SIGNBOARD);
         }
         else
         {
-            balloon_alert(user, I18n.T("unset color"));
+            balloon_alert(user, I18n.T(Tx.unset_color));
             investigate_log(Dm.text("([]) cleared the color", key_name(user)), obj_structure_signboard.INVESTIGATE_SIGNBOARD);
         }
         return dot;
@@ -205,7 +206,7 @@ public partial class obj_structure_signboard_holosign : obj_structure_signboard
             return FALSE;
         playsound(this, SFX_SPARKS, vol: 100, vary: TRUE, extrarange: SHORT_RANGE_SOUND_EXTRARANGE);
         do_sparks(3, cardinal_only: FALSE, source: this);
-        balloon_alert(user, I18n.T("lock broken"));
+        balloon_alert(user, I18n.T(Tx.lock_broken));
         investigate_log(Dm.text("was emagged by [] (previous owner: [])", key_name(user), Dm.truthy(registered_owner) ? registered_owner : "(none)"), obj_structure_signboard.INVESTIGATE_SIGNBOARD);
         registered_owner = null;
         obj_flags = Dm.num(Dm.bitor(obj_flags, EMAGGED));

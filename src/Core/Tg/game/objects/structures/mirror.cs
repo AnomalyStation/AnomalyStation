@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_mirror;
 
 namespace Anomaly.Core.Tg;
 
@@ -113,11 +114,11 @@ public partial class obj_structure_mirror : obj_structure
             balloon_alert(user, "magic prevents detaching!");
             return NONE;
         }
-        user.visible_message(span_notice(I18n.T("[] starts detaching []...", user, this)), span_notice(I18n.T("You start detaching []...", this)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_detaching, user, this)), span_notice(I18n.T(Tx.you_start_detaching, this)));
         tool.play_tool_sound(this);
         if (Dm.truthy(await tool.use_tool(this, user, 3 * SECONDS)))
         {
-            user.visible_message(span_notice(I18n.T("[] detaches []!", user, this)), span_notice(I18n.T("You detach [] from the wall.", this)));
+            user.visible_message(span_notice(I18n.T(Tx.detaches, user, this)), span_notice(I18n.T(Tx.you_detach_from_the_wall, this)));
             playsound(loc, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
             await deconstruct();
             return ITEM_INTERACT_SUCCESS;
@@ -188,20 +189,20 @@ public partial class obj_structure_mirror : obj_structure
                 balloon_alert(beard_dresser, "nothing to shave!");
                 return;
             }
-            object shave_beard = await tgui_alert(beard_dresser, I18n.T("Shave your beard?"), I18n.T("Grooming"), Dm.list("Yes", "No"));
+            object shave_beard = await tgui_alert(beard_dresser, I18n.T(Tx.shave_your_beard), I18n.T(Tx.grooming), Dm.list("Yes", "No"));
             if (Dm.eq(shave_beard, "Yes") && Dm.truthy(await can_use_mirror(beard_dresser)))
                 beard_dresser.set_facial_hairstyle("Shaved", update: TRUE);
             return;
         }
 
-        object new_style = await tgui_input_list(beard_dresser, I18n.T("Select a facial hairstyle"), I18n.T("Grooming"), SSaccessories.facial_hairstyles_list);
+        object new_style = await tgui_input_list(beard_dresser, I18n.T(Tx.select_a_facial_hairstyle), I18n.T(Tx.grooming), SSaccessories.facial_hairstyles_list);
 
         if (new_style == null || !Dm.truthy(await can_use_mirror(beard_dresser)))
             return;
 
         if (HAS_TRAIT(beard_dresser, TRAIT_SHAVED))
         {
-            to_chat(beard_dresser, span_notice(I18n.T("If only growing back facial hair were that easy for you... The reminder makes you feel terrible.")));
+            to_chat(beard_dresser, span_notice(I18n.T(Tx.if_only_growing_back_facial_hair_were)));
             await beard_dresser.add_mood_event("bald_hair_day", typeof(datum_mood_event_bald_reminder));
             return;
         }
@@ -212,12 +213,12 @@ public partial class obj_structure_mirror : obj_structure
     // tg: code/game/objects/structures/mirror.dm:177
     public virtual async DmTask change_hair(mob_living_carbon_human hairdresser = null)
     {
-        object new_style = await tgui_input_list(hairdresser, I18n.T("Select a hairstyle"), I18n.T("Grooming"), SSaccessories.hairstyles_list);
+        object new_style = await tgui_input_list(hairdresser, I18n.T(Tx.select_a_hairstyle), I18n.T(Tx.grooming), SSaccessories.hairstyles_list);
         if (new_style == null || !Dm.truthy(await can_use_mirror(hairdresser)))
             return;
         if (HAS_TRAIT(hairdresser, TRAIT_BALD))
         {
-            to_chat(hairdresser, span_notice(I18n.T("If only growing back hair were that easy for you... The reminder makes you feel terrible.")));
+            to_chat(hairdresser, span_notice(I18n.T(Tx.if_only_growing_back_hair_were_that)));
             await hairdresser.add_mood_event("bald_hair_day", typeof(datum_mood_event_bald_reminder));
             return;
         }
@@ -228,7 +229,7 @@ public partial class obj_structure_mirror : obj_structure
     // tg: code/game/objects/structures/mirror.dm:188
     public virtual async DmTask change_name(mob_living_carbon_human user = null)
     {
-        object newname = await sanitize_name(await tgui_input_text(user, I18n.T("Who are we again?"), I18n.T("Name change"), user.name, MAX_NAME_LEN), allow_numbers: TRUE); //It's magic so whatever.
+        object newname = await sanitize_name(await tgui_input_text(user, I18n.T(Tx.who_are_we_again), I18n.T(Tx.name_change), user.name, MAX_NAME_LEN), allow_numbers: TRUE); //It's magic so whatever.
         if (!Dm.truthy(newname) || !Dm.truthy(await can_use_mirror(user)))
             return;
         user.real_name = Dm.str(newname);
@@ -245,7 +246,7 @@ public partial class obj_structure_mirror : obj_structure
     {
         while (true)
         {
-            object racechoice = await tgui_input_list(race_changer, I18n.T("What are we again?"), I18n.T("Race change"), selectable_races);
+            object racechoice = await tgui_input_list(race_changer, I18n.T(Tx.what_are_we_again), I18n.T(Tx.race_change), selectable_races);
             if (racechoice == null || !Dm.truthy(await can_use_mirror(race_changer)))
                 return;
 
@@ -256,7 +257,7 @@ public partial class obj_structure_mirror : obj_structure
             var newrace = GLOB.species_prototypes[new_race_path] as datum_species;
             object attributes_desc = newrace.get_physical_attributes();
 
-            object answer = await tgui_alert(race_changer, attributes_desc, I18n.T("Become a []?", newrace), Dm.list("Yes", "No"));
+            object answer = await tgui_alert(race_changer, attributes_desc, I18n.T(Tx.become_a, newrace), Dm.list("Yes", "No"));
             if (!Dm.truthy(answer) || !Dm.truthy(await can_use_mirror(race_changer)))
                 return;
             if (!Dm.eq(answer, "Yes"))
@@ -266,7 +267,7 @@ public partial class obj_structure_mirror : obj_structure
             race_changer.set_species(new_race_path, icon_update: FALSE);
             if (HAS_TRAIT(race_changer, TRAIT_USES_SKINTONES))
             {
-                object new_s_tone = await tgui_input_list(race_changer, I18n.T("Choose your skin tone"), I18n.T("Race change"), GLOB.skin_tones);
+                object new_s_tone = await tgui_input_list(race_changer, I18n.T(Tx.choose_your_skin_tone), I18n.T(Tx.race_change), GLOB.skin_tones);
                 if (Dm.truthy(new_s_tone) && Dm.truthy(await can_use_mirror(race_changer)))
                 {
                     race_changer.skin_tone = Dm.str(new_s_tone);
@@ -275,7 +276,7 @@ public partial class obj_structure_mirror : obj_structure
             }
             else if (HAS_TRAIT(race_changer, TRAIT_MUTANT_COLORS) && !HAS_TRAIT(race_changer, TRAIT_FIXED_MUTANT_COLORS))
             {
-                object new_mutantcolor = await tgui_color_picker(race_changer, I18n.T("Choose your skin color:"), I18n.T("Race change"), race_changer.dna.features[FEATURE_MUTANT_COLOR]);
+                object new_mutantcolor = await tgui_color_picker(race_changer, I18n.T(Tx.choose_your_skin_color), I18n.T(Tx.race_change), race_changer.dna.features[FEATURE_MUTANT_COLOR]);
                 if (Dm.truthy(new_mutantcolor) && Dm.truthy(await can_use_mirror(race_changer)))
                 {
                     DmList mutant_hsv = rgb2hsv(new_mutantcolor);
@@ -285,7 +286,7 @@ public partial class obj_structure_mirror : obj_structure
                         race_changer.dna.update_uf_block(typeof(datum_dna_block_feature_mutant_color));
                     }
                     else
-                        to_chat(race_changer, span_notice(I18n.T("Invalid color. Your color is not bright enough.")));
+                        to_chat(race_changer, span_notice(I18n.T(Tx.invalid_color_your_color_is_not_bright)));
                 }
             }
 
@@ -307,7 +308,7 @@ public partial class obj_structure_mirror : obj_structure
     // tg: code/game/objects/structures/mirror.dm:245
     public virtual async DmTask change_sex(mob_living_carbon_human sexy = null)
     {
-        object chosen_sex = await tgui_input_list(sexy, I18n.T("Become a.."), I18n.T("Confirmation"), Dm.list("Warlock", "Witch", "Wizard", "Itzard")); // YOU try coming up with the 'it' version of wizard
+        object chosen_sex = await tgui_input_list(sexy, I18n.T(Tx.become_a_2), I18n.T(Tx.confirmation), Dm.list("Warlock", "Witch", "Wizard", "Itzard")); // YOU try coming up with the 'it' version of wizard
         if (!Dm.truthy(chosen_sex) || !Dm.truthy(await can_use_mirror(sexy)))
             return;
 
@@ -315,23 +316,23 @@ public partial class obj_structure_mirror : obj_structure
         {
             case "Warlock":
                 sexy.gender = MALE;
-                to_chat(sexy, span_notice(I18n.T("Man, you feel like a man!")));
+                to_chat(sexy, span_notice(I18n.T(Tx.man_you_feel_like_a_man)));
                 break;
             case "Witch":
                 sexy.gender = FEMALE;
-                to_chat(sexy, span_notice(I18n.T("Man, you feel like a woman!")));
+                to_chat(sexy, span_notice(I18n.T(Tx.man_you_feel_like_a_woman)));
                 break;
             case "Wizard":
                 sexy.gender = PLURAL;
-                to_chat(sexy, span_notice(I18n.T("Woah dude, you feel like a dude!")));
+                to_chat(sexy, span_notice(I18n.T(Tx.woah_dude_you_feel_like_a_dude)));
                 break;
             case "Itzard":
                 sexy.gender = NEUTER;
-                to_chat(sexy, span_notice(I18n.T("Woah dude, you feel like something else!")));
+                to_chat(sexy, span_notice(I18n.T(Tx.woah_dude_you_feel_like_something_else)));
                 break;
         }
 
-        object chosen_physique = await tgui_input_list(sexy, I18n.T("Alter your physique as well?"), I18n.T("Confirmation"), Dm.list("Warlock Physique", "Witch Physique", "Wizards Don't Need Gender"));
+        object chosen_physique = await tgui_input_list(sexy, I18n.T(Tx.alter_your_physique_as_well), I18n.T(Tx.confirmation), Dm.list("Warlock Physique", "Witch Physique", "Wizards Don't Need Gender"));
 
         if (Dm.truthy(chosen_physique) && !Dm.eq(chosen_physique, "Wizards Don't Need Gender") && Dm.truthy(await can_use_mirror(sexy)))
             sexy.physique = Dm.eq(chosen_physique, "Warlock Physique") ? MALE : FEMALE;
@@ -344,13 +345,13 @@ public partial class obj_structure_mirror : obj_structure
     // tg: code/game/objects/structures/mirror.dm:274
     public virtual async DmTask change_eyes(mob_living_carbon_human user = null)
     {
-        object new_eye_color = await tgui_color_picker(user, I18n.T("Choose your eye color"), I18n.T("Eye Color"), user.eye_color_left);
+        object new_eye_color = await tgui_color_picker(user, I18n.T(Tx.choose_your_eye_color), I18n.T(Tx.eye_color), user.eye_color_left);
         if (new_eye_color == null || !Dm.truthy(await can_use_mirror(user)))
             return;
         await user.set_eye_color(sanitize_hexcolor(new_eye_color));
         user.dna.update_ui_block(typeof(datum_dna_block_identity_eye_colors));
         await user.update_eyes();
-        to_chat(user, span_notice(I18n.T("You gaze at your new eyes with your new eyes. Perfect!")));
+        to_chat(user, span_notice(I18n.T(Tx.you_gaze_at_your_new_eyes_with)));
     }
 
     // tg: code/game/objects/structures/mirror.dm:283
@@ -358,7 +359,7 @@ public partial class obj_structure_mirror : obj_structure
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(deconstructable))
-            Dm.append(ref dot, span_notice(I18n.T("It's mounted to the wall with a couple of <b>bolts</b>.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_mounted_to_the_wall_with_a)));
         return dot;
     }
 
@@ -395,7 +396,7 @@ public partial class obj_structure_mirror : obj_structure
         object dot = await base.attacked_by(attacking_item, user, modifiers, attack_modifiers);
         if (!Dm.truthy(broken) || Dm.num(dot) <= 0) // breaking a mirror truly gets you bad luck!
             return dot;
-        to_chat(user, span_warning(I18n.T("A chill runs down your spine as [] shatters...", this)));
+        to_chat(user, span_warning(I18n.T(Tx.a_chill_runs_down_your_spine_as, this)));
         await user.AddComponent(typeof(datum_component_omen), Dm.named("incidents_left", 7));
         return dot;
     }
@@ -411,7 +412,7 @@ public partial class obj_structure_mirror : obj_structure
         if (Dm.truthy(broken)) // breaking a mirror truly gets you bad luck!
         {
             var unlucky_dude = (mob_living)proj.firer;
-            to_chat(unlucky_dude, span_warning(I18n.T("A chill runs down your spine as [] shatters...", this)));
+            to_chat(unlucky_dude, span_warning(I18n.T(Tx.a_chill_runs_down_your_spine_as, this)));
             await unlucky_dude.AddComponent(typeof(datum_component_omen), Dm.named("incidents_left", 7));
         }
         return dot;
@@ -500,7 +501,7 @@ public partial class obj_structure_mirror_magic : obj_structure_mirror
     // tg: code/game/objects/structures/mirror.dm:397
     public override async DmTask change_beard(mob_living_carbon_human beard_dresser = null)
     {
-        object new_style = await tgui_input_list(beard_dresser, I18n.T("Select a facial hairstyle"), I18n.T("Grooming"), SSaccessories.facial_hairstyles_list);
+        object new_style = await tgui_input_list(beard_dresser, I18n.T(Tx.select_a_facial_hairstyle), I18n.T(Tx.grooming), SSaccessories.facial_hairstyles_list);
         if (new_style == null || !Dm.truthy(await can_use_mirror(beard_dresser)))
             return;
 
@@ -511,7 +512,7 @@ public partial class obj_structure_mirror_magic : obj_structure_mirror
     // tg: code/game/objects/structures/mirror.dm:405
     public override async DmTask change_hair(mob_living_carbon_human user = null)
     {
-        object hairchoice = await tgui_alert(user, I18n.T("Hairstyle or hair color?"), I18n.T("Change Hair"), Dm.list("Style", "Color"));
+        object hairchoice = await tgui_alert(user, I18n.T(Tx.hairstyle_or_hair_color), I18n.T(Tx.change_hair), Dm.list("Style", "Color"));
         if (!Dm.truthy(await can_use_mirror(user)))
             return;
         if (Dm.eq(hairchoice, "Style")) //So you just want to use a mirror then?
@@ -520,7 +521,7 @@ public partial class obj_structure_mirror_magic : obj_structure_mirror
             return;
         }
 
-        object new_hair_color = await tgui_color_picker(user, I18n.T("Choose your hair color"), I18n.T("Hair Color"), user.hair_color);
+        object new_hair_color = await tgui_color_picker(user, I18n.T(Tx.choose_your_hair_color), I18n.T(Tx.hair_color), user.hair_color);
         if (!Dm.truthy(new_hair_color) || !Dm.truthy(await can_use_mirror(user)))
             return;
         if (Dm.truthy(new_hair_color))
@@ -530,7 +531,7 @@ public partial class obj_structure_mirror_magic : obj_structure_mirror
         }
         if (Dm.eq(user.physique, MALE))
         {
-            object new_face_color = await tgui_color_picker(user, I18n.T("Choose your facial hair color"), I18n.T("Hair Color"), user.facial_hair_color);
+            object new_face_color = await tgui_color_picker(user, I18n.T(Tx.choose_your_facial_hair_color), I18n.T(Tx.hair_color), user.facial_hair_color);
             if (Dm.truthy(new_face_color) && Dm.truthy(await can_use_mirror(user)))
             {
                 user.set_facial_haircolor(sanitize_hexcolor(new_face_color));
@@ -547,7 +548,7 @@ public partial class obj_structure_mirror_magic : obj_structure_mirror
         if (HAS_TRAIT(race_changer, TRAIT_ADVANCEDTOOLUSER) && HAS_TRAIT(race_changer, TRAIT_LITERATE))
             return;
 
-        to_chat(race_changer, span_alert(I18n.T("You feel quite intelligent.")));
+        to_chat(race_changer, span_alert(I18n.T(Tx.you_feel_quite_intelligent)));
         // Prevents wizards from being soft locked out of everything
         // If this stays after the species was changed once more, well, the magic mirror did it. It's magic i aint gotta explain shit
         race_changer.add_traits(Dm.list(TRAIT_LITERATE, TRAIT_ADVANCEDTOOLUSER), SPECIES_TRAIT);
@@ -589,7 +590,7 @@ public partial class obj_structure_mirror_magic_lesser_heretic : obj_structure_m
     // tg: code/game/objects/structures/mirror.dm:457
     public override async DmTask<object> welder_act(mob_living user = null, obj_item tool = null)
     {
-        to_chat(user, span_alert(I18n.T("Trying to find where to start fixing [] proves nigh impossible.", this)));
+        to_chat(user, span_alert(I18n.T(Tx.trying_to_find_where_to_start_fixing, this)));
         await DmTask.CompletedTask;
         return ITEM_INTERACT_BLOCKING;
     }
@@ -601,7 +602,7 @@ public partial class obj_structure_mirror_magic_lesser_heretic : obj_structure_m
         if (Dm.truthy(user.mind?.has_antag_datum(typeof(datum_antagonist_heretic))) || HAS_TRAIT(user, TRAIT_ACT_AS_HERETIC))
             return TRUE;
 
-        to_chat(user, span_hypnophrase(I18n.T("You find yourself gazing at [], unable to look away...", this)));
+        to_chat(user, span_hypnophrase(I18n.T(Tx.you_find_yourself_gazing_at_unable_to, this)));
         await user.Immobilize(5 * SECONDS);
         _addtimer(Dm.@new<datum_callback>(this, nameof(change_something), user, picked), 5 * SECONDS, file: "code/game/objects/structures/mirror.dm", line: 467);
         return FALSE;
@@ -615,12 +616,12 @@ public partial class obj_structure_mirror_magic_lesser_heretic : obj_structure_m
 
         if (!Dm.truthy(await user.Adjacent(this)))
         {
-            to_chat(user, span_warning(I18n.T("Pulled away from [], you snap out of your trance.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.pulled_away_from_you_snap_out_of, this)));
             return;
         }
         if (Dm.truthy(broken))
         {
-            to_chat(user, span_warning(I18n.T("With the shattering of [], you snap out of your trance.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.with_the_shattering_of_you_snap_out, this)));
             return;
         }
 
@@ -629,13 +630,13 @@ public partial class obj_structure_mirror_magic_lesser_heretic : obj_structure_m
         {
             case CHANGE_HAIR:
             case CHANGE_BEARD:
-                to_chat(user, span_hypnophrase(I18n.T("The hair - yes, the hair is wrong - []...", I18n.T(Dm.str(pick("it can be improved", "it needs to be changed", "it must be different"))))));
+                to_chat(user, span_hypnophrase(I18n.T(Tx.the_hair_yes_the_hair_is_wrong, I18n.T(Dm.str(pick("it can be improved", "it needs to be changed", "it must be different"))))));
                 user.set_hairstyle(random_hairstyle(user.gender));
                 user.set_facial_hairstyle(random_facial_hairstyle(user.gender));
                 break;
             case CHANGE_RACE:
             {
-                to_chat(user, span_hypnophrase(I18n.T("The body - no, the body is all wrong - []...", I18n.T(Dm.str(pick("I must become anew", "I need to be different", "I want to be something else"))))));
+                to_chat(user, span_hypnophrase(I18n.T(Tx.the_body_no_the_body_is_all, I18n.T(Dm.str(pick("I must become anew", "I need to be different", "I want to be something else"))))));
                 DmList options = Dm.sub(assoc_to_values(selectable_races), (user.dna.species as datum_species).GetType()) as DmList;
                 var newrace = GLOB.species_prototypes[pick(options)] as datum_species;
                 await on_species_change(user, newrace);
@@ -644,18 +645,18 @@ public partial class obj_structure_mirror_magic_lesser_heretic : obj_structure_m
             }
             case CHANGE_SEX:
             {
-                to_chat(user, span_hypnophrase(I18n.T("My form - yes, the form is all wrong - I  need to change it..."))); // the wording used here needs to be very deliberate...
+                to_chat(user, span_hypnophrase(I18n.T(Tx.my_form_yes_the_form_is_all))); // the wording used here needs to be very deliberate...
                 DmList options = Dm.sub(Dm.list(MALE, FEMALE, PLURAL, NEUTER), user.gender) as DmList;
                 user.gender = Dm.str(pick(options));
                 user.physique = user.gender;
                 break;
             }
             case CHANGE_EYES:
-                to_chat(user, span_hypnophrase(I18n.T("My eyes - I cannot see clearly - []...", I18n.T(Dm.str(pick("They're simply not right", "they must be replaced", "they are both wrong"))))));
+                to_chat(user, span_hypnophrase(I18n.T(Tx.my_eyes_i_cannot_see_clearly, I18n.T(Dm.str(pick("They're simply not right", "they must be replaced", "they are both wrong"))))));
                 await user.set_eye_color(random_eye_color());
                 break;
             case CHANGE_NAME: // not enabled by default but for badmin support
-                to_chat(user, span_hypnophrase(I18n.T("My name - it doesn't fit me - []...", I18n.T(Dm.str(pick("Something else would be better", "it must be changed", "Something more appropriate would be good"))))));
+                to_chat(user, span_hypnophrase(I18n.T(Tx.my_name_it_doesnt_fit_me, I18n.T(Dm.str(pick("Something else would be better", "it must be changed", "Something more appropriate would be good"))))));
                 user.real_name = Dm.str(user.generate_random_mob_name());
                 user.update_visible_name();
                 break;
@@ -682,8 +683,8 @@ public partial class obj_structure_mirror_magic_pride : obj_structure_mirror_mag
         if (!Dm.truthy(changed) || QDELETED(user) || !IN_GIVEN_RANGE(user, this, 3)) // 3 range gives a tiny bit of leeway if you try to run away after using it
             return dot;
         user.visible_message(
-            span_bolddanger(I18n.T("The ground splits beneath [] as [] hand leaves the mirror!", user, user.p_their())),
-            span_notice(I18n.T("Perfect. Much better! Now <i>nobody</i> will be able to resist yo-")));
+            span_bolddanger(I18n.T(Tx.the_ground_splits_beneath_as_hand_leaves, user, user.p_their())),
+            span_notice(I18n.T(Tx.perfect_much_better_now_nobody_will_be)));
 
         turf user_turf = get_turf(user);
         var new_chasm = await user_turf.ChangeTurf(typeof(turf_open_chasm_pride), flags: CHANGETURF_INHERIT_AIR) as turf_open_chasm_pride;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_lavaland_mining_loot_clothing;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,11 +43,11 @@ public partial class obj_item_clothing_neck_necklace_memento_mori : obj_item_clo
     // tg: code/modules/mining/lavaland/mining_loot/clothing.dm:26
     public virtual async DmTask memento(mob_living_carbon_human user = null)
     {
-        to_chat(user, span_warning(I18n.T("You feel your life being drained by the pendant...")));
+        to_chat(user, span_warning(I18n.T(Tx.you_feel_your_life_being_drained_by)));
         if (!Dm.truthy(await do_after(user, 4 * SECONDS, target: user)))
             return;
 
-        to_chat(user, span_notice(I18n.T("Your lifeforce is now linked to the pendant! You feel like removing it would kill you, and yet you instinctively know that until then, you won't die.")));
+        to_chat(user, span_notice(I18n.T(Tx.your_lifeforce_is_now_linked_to_the)));
         user.add_traits(Dm.list(TRAIT_NODEATH, TRAIT_NOHARDCRIT, TRAIT_NOCRITDAMAGE), CLOTHING_TRAIT);
         RegisterSignal(user, COMSIG_LIVING_HEALTH_UPDATE, nameof(check_health));
         icon_state = "memento_mori_active";
@@ -63,7 +64,7 @@ public partial class obj_item_clothing_neck_necklace_memento_mori : obj_item_clo
         UnregisterSignal(active_owner, COMSIG_LIVING_HEALTH_UPDATE);
         mob_living_carbon_human stored_owner = active_owner; //to avoid infinite looping when dust unequips the pendant
         active_owner = null;
-        to_chat(stored_owner, span_userdanger(I18n.T("You feel your life rapidly slipping away from you!")));
+        to_chat(stored_owner, span_userdanger(I18n.T(Tx.you_feel_your_life_rapidly_slipping_away)));
         await stored_owner.dust(just_ash: TRUE, drop_items: TRUE);
         REMOVE_TRAIT(this, TRAIT_DANGEROUS_UNEQUIP, TRAIT_GENERIC);
     }
@@ -101,7 +102,7 @@ public partial class obj_item_clothing_neck_necklace_memento_mori : obj_item_clo
         Dm.@new<obj_effect_temp_visual_guardian_phase_out>(get_turf(guardian));
         guardian.locked = TRUE;
         Waiting.NoSleep(guardian.forceMove(this));
-        to_chat(guardian, span_userdanger(I18n.T("You have been locked away in your summoner's pendant!")));
+        to_chat(guardian, span_userdanger(I18n.T(Tx.you_have_been_locked_away_in_your)));
         guardian.playsound_local(get_turf(guardian), Dm.resource("sound/effects/magic/summonitems_generic.ogg"), 50, TRUE);
     }
 
@@ -110,7 +111,7 @@ public partial class obj_item_clothing_neck_necklace_memento_mori : obj_item_clo
     {
         guardian.locked = FALSE;
         await guardian.recall(forced: TRUE);
-        to_chat(guardian, span_notice(I18n.T("You have been returned back from your summoner's pendant!")));
+        to_chat(guardian, span_notice(I18n.T(Tx.you_have_been_returned_back_from_your)));
         guardian.playsound_local(get_turf(guardian), Dm.resource("sound/effects/magic/repulse.ogg"), 50, TRUE);
     }
 }

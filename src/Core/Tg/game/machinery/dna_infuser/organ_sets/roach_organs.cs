@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_dna_infuser_organ_sets_roach_organs;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,7 +46,7 @@ public partial class obj_item_organ_heart_roach : obj_item_organ_heart
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("%PRONOUN_They %PRONOUN_have hardened, somewhat translucent skin.")));
+        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.pronoun_they_pronoun_have_hardened_somew)));
         Waiting.NoSleep(AddElement(typeof(datum_element_organ_set_bonus), typeof(datum_status_effect_organ_set_bonus_roach)));
         Waiting.NoSleep(AddElement(typeof(datum_element_update_icon_blocker)));
         roach_shell = Dm.@new<datum_bodypart_overlay_simple_roach_shell>();
@@ -130,7 +131,7 @@ public partial class obj_item_organ_heart_roach : obj_item_organ_heart
 
         if (harden_effect_cd <= world.time) // COOLDOWN_FINISHED, inline (rules 11.1 (a))
         {
-            source.visible_message(span_warning(I18n.T("[]'s back hardens against the blow!", source)));
+            source.visible_message(span_warning(I18n.T(Tx.s_back_hardens_against_the_blow, source)));
             playsound(source, "sound/effects/constructform.ogg", 25, vary: TRUE, extrarange: SHORT_RANGE_SOUND_EXTRARANGE);
         }
 

@@ -1,0 +1,11 @@
+worth-sheets-of-material-was-consumed-by = { $a1 } worth { $a2 } sheets of material was consumed by { $a3 }
+was-rejected-by = { $a1 } was rejected by { $a2 }
+not-enough-materials = Not enough materials.
+printed = printed { $a1 }
+successfully-linked-to-the-integrated-ci = successfully linked to the integrated circuit
+integrated-circuit-cannot-be-saved = integrated circuit cannot be saved!
+a-module-that-has-been-loaded-in = A module that has been loaded in by { $a1 }.
+an-integrated-circuit-that-has-been-load = An integrated circuit that has been loaded in by { $a1 }.
+it-needs-a-name = it needs a name!
+name-already-exists = name already exists!
+module-has-been-saved = module has been saved.

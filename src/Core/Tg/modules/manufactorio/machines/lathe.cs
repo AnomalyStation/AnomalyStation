@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_manufactorio_machines_lathe;
 
 namespace Anomaly.Core.Tg;
 
@@ -75,13 +76,13 @@ public partial class obj_machinery_power_manufacturing_lathe : obj_machinery_pow
     {
         object dot = await base.examine(user, __extra);
         datum_design design = SSresearch.techweb_designs[chosen_design_path] as datum_design;
-        Dm.append(ref dot, span_notice(I18n.T("It is set to print [].", design != null ? design.name : I18n.T("nothing, set with a multitool"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_set_to_print, design != null ? design.name : I18n.T(Tx.nothing_set_with_a_multitool))));
         if (design == null)
             return dot;
-        Dm.append(ref dot, span_notice(I18n.T("It needs:")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_needs)));
         foreach ((object valid_type, object amount) in Dm.pairs(design.materials))
         {
-            Dm.append(ref dot, I18n.T("[] sheets of []", Dm.div(amount, SHEET_MATERIAL_AMOUNT), Dm.initial(valid_type, "name")));
+            Dm.append(ref dot, I18n.T(Tx.sheets_of, Dm.div(amount, SHEET_MATERIAL_AMOUNT), Dm.initial(valid_type, "name")));
         }
         return dot;
     }

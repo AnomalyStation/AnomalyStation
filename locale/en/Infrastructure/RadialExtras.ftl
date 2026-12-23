@@ -1,0 +1,17 @@
+offer-item = Offer item
+release-pet = Release pet
+buckle = Buckle
+unbuckle = Unbuckle
+climb = Climb
+flip-upright = Flip upright
+flip = Flip
+stop-pulling = Stop pulling
+pull = Pull
+turn-around = Turn around
+strip = Strip
+turn-over = Turn over
+grip = Grip
+choke = Choke
+strangle = Strangle
+carry = Carry
+piggyback = Piggyback

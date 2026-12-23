@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_species_types_jellypeople;
 
 namespace Anomaly.Core.Tg;
 
@@ -67,7 +68,7 @@ public partial class datum_species_jelly : datum_species
         {
             slime.adjust_blood_volume(JELLY_REGEN_RATE_EMPTY * Dm.num(GET_PHYSIOLOGY(slime, PHYS_COEFF_BLOOD_REGEN)) * Dm.num(seconds_per_tick));
             Waiting.NoSleep(slime.adjust_brute_loss(2.5f * Dm.num(seconds_per_tick)));
-            to_chat(slime, span_danger(I18n.T("You feel empty!")));
+            to_chat(slime, span_danger(I18n.T(Tx.you_feel_empty)));
         }
 
         // Same logic applies here.
@@ -85,7 +86,7 @@ public partial class datum_species_jelly : datum_species
         if (Dm.num(slime.get_blood_volume(apply_modifiers: TRUE)) < BLOOD_VOLUME_OKAY)
         {
             if (SPT_PROB(2.5f, seconds_per_tick))
-                to_chat(slime, span_danger(I18n.T("You feel drained!")));
+                to_chat(slime, span_danger(I18n.T(Tx.you_feel_drained)));
         }
 
         // Saline can prevent you from cannibalizing yourself.
@@ -129,7 +130,7 @@ public partial class datum_species_jelly : datum_species
         obj_item_bodypart consumed_limb = target.get_bodypart(Dm.str(pick(limbs_to_consume))) as obj_item_bodypart;
         Waiting.NoSleep(consumed_limb.drop_limb());
 
-        to_chat(target, span_userdanger(I18n.T("Your [] is drawn back into your body, unable to maintain its shape!", consumed_limb.name)));
+        to_chat(target, span_userdanger(I18n.T(Tx.your_is_drawn_back_into_your_body, consumed_limb.name)));
         qdel(consumed_limb);
 
         target.adjust_blood_volume(20 * Dm.num(GET_PHYSIOLOGY(target, PHYS_COEFF_BLOOD_REGEN)));
@@ -138,14 +139,14 @@ public partial class datum_species_jelly : datum_species
     // tg: code/modules/mob/living/carbon/human/species_types/jellypeople.dm:125
     public override object get_species_description()
     {
-        return I18n.T("Jellypeople are a strange and alien species with three eyes, made entirely out of gel.");
+        return I18n.T(Tx.jellypeople_are_a_strange_and_alien_spec);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/jellypeople.dm:128
     public override object get_species_lore()
     {
         return Dm.list(
-            I18n.T("Jellypeople are actively being experimented on my Nanotrasen scientists, who are trying to unlock the secrets of their unique biology."));
+            I18n.T(Tx.jellypeople_are_actively_being_experimen));
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/jellypeople.dm:133
@@ -168,8 +169,8 @@ public partial class datum_species_jelly : datum_species
         Dm.append(ref to_add, Dm.list(Dm.list(
             Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEUTRAL_PERK),
             Dm.kv(SPECIES_PERK_ICON, "tint"),
-            Dm.kv(SPECIES_PERK_NAME, I18n.T("Jelly Blood")),
-            Dm.kv(SPECIES_PERK_DESC, I18n.T("[] don't have blood, but instead have toxic []! Jelly is extremely important, as losing it will cause you to lose limbs. Having low jelly will make medical treatment very difficult.", plural_form, Dm.initial(blood_type.reagent_type, "name"))))));
+            Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.jelly_blood)),
+            Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.dont_have_blood_but_instead_have_toxic, plural_form, Dm.initial(blood_type.reagent_type, "name"))))));
 
         return to_add;
     }
@@ -182,8 +183,8 @@ public partial class datum_species_jelly : datum_species
         Dm.append(ref to_add, Dm.list(Dm.list(
             Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
             Dm.kv(SPECIES_PERK_ICON, FA_ICON_PERSON_RUNNING),
-            Dm.kv(SPECIES_PERK_NAME, I18n.T("Jelly Body")),
-            Dm.kv(SPECIES_PERK_DESC, I18n.T("[] have bodies of malleable Jelly. You can squeeze through small cracks like grilles, provided you're not wearing clothes.", plural_form)))));
+            Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.jelly_body)),
+            Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.have_bodies_of_malleable_jelly_you_can, plural_form)))));
 
         return to_add;
     }
@@ -214,15 +215,15 @@ public partial class datum_action_innate_regenerate_limbs : datum_action_innate
         DmList limbs_to_heal = H.get_missing_limbs() as DmList;
         if (length(limbs_to_heal) == 0)
         {
-            to_chat(H, span_notice(I18n.T("You feel intact enough as it is.")));
+            to_chat(H, span_notice(I18n.T(Tx.you_feel_intact_enough_as_it_is)));
             return null;
         }
-        to_chat(H, span_notice(I18n.T("You focus intently on your missing []...", length(limbs_to_heal) >= 2 ? I18n.T("limbs") : I18n.T("limb"))));
+        to_chat(H, span_notice(I18n.T(Tx.you_focus_intently_on_your_missing, length(limbs_to_heal) >= 2 ? I18n.T(Tx.limbs) : I18n.T(Tx.limb))));
         if (Dm.num(H.get_blood_volume()) >= blood_per_limb * length(limbs_to_heal) + BLOOD_VOLUME_OKAY)
         {
             await H.regenerate_limbs();
             H.adjust_blood_volume(-blood_per_limb * length(limbs_to_heal));
-            to_chat(H, span_notice(I18n.T("...and after a moment you finish reforming!")));
+            to_chat(H, span_notice(I18n.T(Tx.and_after_a_moment_you_finish_reforming)));
             return null;
         }
         else if (Dm.num(H.get_blood_volume()) >= blood_per_limb)//We can partially heal some limbs
@@ -234,10 +235,10 @@ public partial class datum_action_innate_regenerate_limbs : datum_action_innate
                 Dm.remove(ref limbs_to_heal, healed_limb);
                 H.adjust_blood_volume(-blood_per_limb);
             }
-            to_chat(H, span_warning(I18n.T("...but there is not enough of you to fix everything! You must attain more mass to heal completely!")));
+            to_chat(H, span_warning(I18n.T(Tx.but_there_is_not_enough_of_you)));
             return null;
         }
-        to_chat(H, span_warning(I18n.T("...but there is not enough of you to go around! You must attain more mass to heal!")));
+        to_chat(H, span_warning(I18n.T(Tx.but_there_is_not_enough_of_you_2)));
         return null;
     }
 }
@@ -252,7 +253,7 @@ public partial class datum_species_jelly_slime : datum_species_jelly
     // tg: code/modules/mob/living/carbon/human/species_types/jellypeople.dm:234
     public override object get_physical_attributes()
     {
-        return I18n.T("Slimepeople have jelly for blood and their vacuoles can extremely quickly convert plasma to it if they're breathing it in. They can then use the excess blood to split off an excess body, which their consciousness can transfer to at will or on death. Most things that are toxic heal them, but most things that prevent toxicity damage them!");
+        return I18n.T(Tx.slimepeople_have_jelly_for_blood_and_the);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/jellypeople.dm:239
@@ -331,7 +332,7 @@ public partial class datum_species_jelly_slime : datum_species_jelly
         if (Dm.num(source.get_blood_volume()) >= BLOOD_VOLUME_SLIME_SPLIT)
         {
             if (SPT_PROB(2.5f, seconds_per_tick))
-                to_chat(source, span_notice(I18n.T("You feel very bloated!")));
+                to_chat(source, span_notice(I18n.T(Tx.you_feel_very_bloated)));
         }
 
         else if (Dm.num(source.nutrition) >= NUTRITION_LEVEL_WELL_FED)
@@ -368,8 +369,8 @@ public partial class datum_action_innate_split_body : datum_action_innate
         if (!Dm.truthy(H.dna?.species))
             return null;
         H.visible_message(
-            span_notice(I18n.T("[] gains a look of concentration while standing perfectly still.", owner)),
-            span_notice(I18n.T("You focus intently on moving your body while standing perfectly still...")));
+            span_notice(I18n.T(Tx.gains_a_look_of_concentration_while_stan, owner)),
+            span_notice(I18n.T(Tx.you_focus_intently_on_moving_your_body)));
 
         ADD_TRAIT(this, TRAIT_NO_TRANSFORM, REF(this));
 
@@ -378,10 +379,10 @@ public partial class datum_action_innate_split_body : datum_action_innate
             if (Dm.num(H.get_blood_volume()) >= BLOOD_VOLUME_SLIME_SPLIT)
                 await make_dupe();
             else
-                to_chat(H, span_warning(I18n.T("...but there is not enough of you to go around! You must attain more mass to split!")));
+                to_chat(H, span_warning(I18n.T(Tx.but_there_is_not_enough_of_you_3)));
         }
         else
-            to_chat(H, span_warning(I18n.T("...but fail to stand perfectly still!")));
+            to_chat(H, span_warning(I18n.T(Tx.but_fail_to_stand_perfectly_still)));
 
         REMOVE_TRAIT(this, TRAIT_NO_TRANSFORM, REF(this));
         return null;
@@ -418,8 +419,8 @@ public partial class datum_action_innate_split_body : datum_action_innate
         await H.transfer_quirk_datums(spare);
         await H.mind.transfer_to(spare);
         spare.visible_message(
-            span_warning(I18n.T("[] distorts as a new body \"steps out\" of [].", H, H.p_them())),
-            span_notice(I18n.T("...and after a moment of disorentation, you're besides yourself!")));
+            span_warning(I18n.T(Tx.distorts_as_a_new_body_steps_out, H, H.p_them())),
+            span_notice(I18n.T(Tx.and_after_a_moment_of_disorentation_your)));
     }
 }
 
@@ -431,7 +432,7 @@ public partial class datum_action_innate_swap_body : datum_action_innate
     {
         if (!Dm.truthy(is_species(owner, typeof(datum_species_jelly_slime))))
         {
-            to_chat(owner, span_warning(I18n.T("You are not a slimeperson.")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_are_not_a_slimeperson)));
             await Remove(owner);
         }
         else
@@ -489,11 +490,11 @@ public partial class datum_action_innate_swap_body : datum_action_innate
             string stat = "error";
             object sw__1 = body.stat;
             if (Dm.eq(sw__1, STABLE))
-                stat = I18n.T("Stable");
+                stat = I18n.T(Tx.stable);
             else if (Dm.eq(sw__1, SOFT_CRIT) || Dm.eq(sw__1, HARD_CRIT))
-                stat = I18n.T("Critical");
+                stat = I18n.T(Tx.critical);
             else if (Dm.eq(sw__1, DEAD))
-                stat = I18n.T("Dead");
+                stat = I18n.T(Tx.dead);
             string occupied;
             if (body == H)
                 occupied = "owner";
@@ -593,14 +594,14 @@ public partial class datum_action_innate_swap_body : datum_action_innate
             return;
         if (!IS_UNCONSCIOUS_OR_CRIT(M.current))
         {
-            M.current.visible_message(span_notice(I18n.T("[] stops moving and starts staring vacantly into space.", M.current)),
-                span_notice(I18n.T("You stop moving this body...")));
+            M.current.visible_message(span_notice(I18n.T(Tx.stops_moving_and_starts_staring_vacantly, M.current)),
+                span_notice(I18n.T(Tx.you_stop_moving_this_body)));
         }
         else
-            to_chat(M.current, span_notice(I18n.T("You abandon this body...")));
+            to_chat(M.current, span_notice(I18n.T(Tx.you_abandon_this_body)));
         await (M.current as mob_living).transfer_quirk_datums(dupe);
         await M.transfer_to(dupe);
-        dupe.visible_message(span_notice(I18n.T("[] blinks and looks around.", dupe)), span_notice(I18n.T("...and move this one instead.")));
+        dupe.visible_message(span_notice(I18n.T(Tx.blinks_and_looks_around, dupe)), span_notice(I18n.T(Tx.and_move_this_one_instead)));
     }
 }
 
@@ -614,7 +615,7 @@ public partial class datum_species_jelly_luminescent : datum_species_jelly
     // tg: code/modules/mob/living/carbon/human/species_types/jellypeople.dm:545
     public override object get_physical_attributes()
     {
-        return I18n.T("Luminescent are able to integrate slime extracts into themselves for wondrous effects. Most things that are toxic heal them, but most things that prevent toxicity damage them!");
+        return I18n.T(Tx.luminescent_are_able_to_integrate_slime);
     }
 
     //Species datums don't normally implement destroy, but JELLIES SUCK ASS OUT OF A STEEL STRAW and have to i guess
@@ -701,13 +702,13 @@ public partial class datum_action_innate_integrate_extract : datum_action_innate
         datum_species_jelly_luminescent species = target as datum_species_jelly_luminescent;
         if (species == null || species.current_extract == null)
         {
-            name = I18n.T("Integrate Extract");
-            desc = I18n.T("Eat a slime extract to use its properties.");
+            name = I18n.T(Tx.integrate_extract);
+            desc = I18n.T(Tx.eat_a_slime_extract_to_use_its);
         }
         else
         {
-            name = I18n.T("Eject Extract");
-            desc = I18n.T("Eject your current slime extract.");
+            name = I18n.T(Tx.eject_extract);
+            desc = I18n.T(Tx.eject_your_current_slime_extract);
         }
 
         base.update_button_name(button, force, __extra);
@@ -740,7 +741,7 @@ public partial class datum_action_innate_integrate_extract : datum_action_innate
                 await to_remove.forceMove(human_owner.drop_location() as atom);
 
             species.current_extract = null;
-            human_owner.balloon_alert(human_owner, I18n.T("[] ejected", to_remove.name));
+            human_owner.balloon_alert(human_owner, I18n.T(Tx.ejected, to_remove.name));
         }
 
         else
@@ -748,14 +749,14 @@ public partial class datum_action_innate_integrate_extract : datum_action_innate
             obj_item_slime_extract to_integrate = human_owner.get_active_held_item() as obj_item_slime_extract;
             if (to_integrate == null || to_integrate.extract_uses <= 0)
             {
-                human_owner.balloon_alert(human_owner, I18n.T("need an unused slime extract!"));
+                human_owner.balloon_alert(human_owner, I18n.T(Tx.need_an_unused_slime_extract));
                 return null;
             }
             if (!Dm.truthy(await human_owner.temporarilyRemoveItemFromInventory(to_integrate)))
                 return null;
             await to_integrate.forceMove(human_owner);
             species.current_extract = to_integrate;
-            human_owner.balloon_alert(human_owner, I18n.T("[] consumed", to_integrate.name));
+            human_owner.balloon_alert(human_owner, I18n.T(Tx.consumed, to_integrate.name));
         }
 
         foreach (datum_action to_update in Dm.each_cast<datum_action>(species.luminescent_actions))
@@ -824,7 +825,7 @@ public partial class datum_species_jelly_stargazer : datum_species_jelly
     // tg: code/modules/mob/living/carbon/human/species_types/jellypeople.dm:718
     public override object get_physical_attributes()
     {
-        return I18n.T("Stargazers can link others' minds with their own, creating a private communication channel. Most things that are toxic heal them, but most things that prevent toxicity damage them!");
+        return I18n.T(Tx.stargazers_can_link_others_minds_with_th);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/jellypeople.dm:722
@@ -836,7 +837,7 @@ public partial class datum_species_jelly_stargazer : datum_species_jelly
 
         await grant_to.AddComponent(
             typeof(datum_component_mind_linker_active_linking),
-            Dm.named("network_name", I18n.T("Slime Link")),
+            Dm.named("network_name", I18n.T(Tx.slime_link)),
             Dm.named("signals_which_destroy_us", Dm.list(COMSIG_SPECIES_LOSS)),
             Dm.named("show_balloon_alert", TRUE),
             Dm.named("linker_action_path", typeof(datum_action_innate_link_minds)));
@@ -875,35 +876,35 @@ public partial class datum_action_innate_project_thought : datum_action_innate
             Dm.append(ref recipient_options, recipient__1);
         if (length(recipient_options) == 0)
         {
-            to_chat(telepath, span_warning(I18n.T("You don't see anyone to send your thought to.")));
+            to_chat(telepath, span_warning(I18n.T(Tx.you_dont_see_anyone_to_send_your)));
             return null;
         }
-        mob_living recipient = await tgui_input_list(telepath, I18n.T("Choose a telepathic message recipient"), I18n.T("Telepathy"), sort_names(recipient_options) as DmList) as mob_living;
+        mob_living recipient = await tgui_input_list(telepath, I18n.T(Tx.choose_a_telepathic_message_recipient), I18n.T(Tx.telepathy), sort_names(recipient_options) as DmList) as mob_living;
         if (recipient == null || telepath.stat == DEAD || !Dm.truthy(is_species(telepath, typeof(datum_species_jelly_stargazer))))
             return null;
-        object msg = await tgui_input_text(telepath, title: I18n.T("Telepathy"), max_length: MAX_MESSAGE_LEN);
+        object msg = await tgui_input_text(telepath, title: I18n.T(Tx.telepathy), max_length: MAX_MESSAGE_LEN);
         if (msg == null || telepath.stat == DEAD || !Dm.truthy(is_species(telepath, typeof(datum_species_jelly_stargazer))))
             return null;
         if (!Dm.@in(recipient, oview(telepath)))
         {
-            to_chat(telepath, span_warning(I18n.T("You can't see [] anymore!", recipient)));
+            to_chat(telepath, span_warning(I18n.T(Tx.you_cant_see_anymore, recipient)));
             return null;
         }
         if (Dm.truthy(recipient.can_block_magic(MAGIC_RESISTANCE_MIND, charge_cost: 0)))
         {
-            to_chat(telepath, span_warning(I18n.T("As you reach into []'s mind, you are stopped by a mental blockage. It seems you've been foiled.", recipient)));
+            to_chat(telepath, span_warning(I18n.T(Tx.as_you_reach_into_s_mind_you, recipient)));
             return null;
         }
         log_directed_talk(telepath, recipient, msg, LOG_SAY, "slime telepathy");
-        to_chat(recipient, Dm.text("[]<font color=#008CA2>[]</font>", span_notice(I18n.T("You hear an alien voice in your head... ")), msg));
-        to_chat(telepath, span_notice(I18n.T("You telepathically said: \"[]\" to []", msg, recipient)));
+        to_chat(recipient, Dm.text("[]<font color=#008CA2>[]</font>", span_notice(I18n.T(Tx.you_hear_an_alien_voice_in_your)), msg));
+        to_chat(telepath, span_notice(I18n.T(Tx.you_telepathically_said_to, msg, recipient)));
         foreach (object dead in Dm.each(GLOB.dead_mob_list))
         {
             if (!isobserver(dead))
                 continue;
             string follow_link_user = FOLLOW_LINK(dead, telepath);
             string follow_link_target = FOLLOW_LINK(dead, recipient);
-            to_chat(dead, Dm.text("[] [] [] [] [] []", follow_link_user, span_name(Dm.text("[]", telepath)), span_alertalien(I18n.T("Slime Telepathy --> ")), follow_link_target, span_name(Dm.text("[]", recipient)), span_noticealien(Dm.text("[]", msg))));
+            to_chat(dead, Dm.text("[] [] [] [] [] []", follow_link_user, span_name(Dm.text("[]", telepath)), span_alertalien(I18n.T(Tx.slime_telepathy)), follow_link_target, span_name(Dm.text("[]", recipient)), span_noticealien(Dm.text("[]", msg))));
         }
         return null;
     }
@@ -944,25 +945,25 @@ public partial class datum_action_innate_link_minds : datum_action_innate
     {
         if (!isliving(owner.pulling) || owner.grab_state < GRAB_AGGRESSIVE)
         {
-            to_chat(owner, span_warning(I18n.T("You need to aggressively grab someone to link minds!")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_need_to_aggressively_grab_someone_to)));
             return null;
         }
 
         mob_living living_target = owner.pulling as mob_living;
         if (living_target.stat == DEAD)
         {
-            to_chat(owner, span_warning(I18n.T("They're dead!")));
+            to_chat(owner, span_warning(I18n.T(Tx.theyre_dead)));
             return null;
         }
 
-        to_chat(owner, span_notice(I18n.T("You begin linking []'s mind to yours...", living_target)));
-        to_chat(living_target, span_warning(I18n.T("You feel a foreign presence within your mind...")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_begin_linking_s_mind_to_yours, living_target)));
+        to_chat(living_target, span_warning(I18n.T(Tx.you_feel_a_foreign_presence_within_your)));
         currently_linking = TRUE;
 
         if (!Dm.truthy(await do_after(owner, 6 * SECONDS, target: living_target, extra_checks: Dm.@new<datum_callback>(this, nameof(while_link_callback), living_target))))
         {
-            to_chat(owner, span_warning(I18n.T("You can't seem to link []'s mind.", living_target)));
-            to_chat(living_target, span_warning(I18n.T("The foreign presence leaves your mind.")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_cant_seem_to_link_s_mind, living_target)));
+            to_chat(living_target, span_warning(I18n.T(Tx.the_foreign_presence_leaves_your_mind)));
             currently_linking = FALSE;
             return null;
         }
@@ -974,8 +975,8 @@ public partial class datum_action_innate_link_minds : datum_action_innate
         datum_component_mind_linker linker = target as datum_component_mind_linker;
         if (!Dm.truthy(linker.link_mob(living_target)))
         {
-            to_chat(owner, span_warning(I18n.T("You can't seem to link []'s mind.", living_target)));
-            to_chat(living_target, span_warning(I18n.T("The foreign presence leaves your mind.")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_cant_seem_to_link_s_mind, living_target)));
+            to_chat(living_target, span_warning(I18n.T(Tx.the_foreign_presence_leaves_your_mind)));
         }
         return null;
     }

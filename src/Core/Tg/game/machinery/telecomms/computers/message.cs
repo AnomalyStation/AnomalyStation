@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_telecomms_computers_message;
 
 namespace Anomaly.Core.Tg;
 
@@ -76,7 +77,7 @@ public partial class obj_machinery_computer_message_monitor : obj_machinery_comp
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
             //Stops people from just unscrewing the monitor and putting it back to get the console working again.
-            to_chat(user, span_warning(I18n.T("It is too hot to mess with!")));
+            to_chat(user, span_warning(I18n.T(Tx.it_is_too_hot_to_mess_with)));
             return TRUE;
         }
         return await base.screwdriver_act(user, I);
@@ -89,7 +90,7 @@ public partial class obj_machinery_computer_message_monitor : obj_machinery_comp
             return FALSE;
         if (linked_server == null)
         {
-            to_chat(user, span_notice(I18n.T("A no server error appears on the screen.")));
+            to_chat(user, span_notice(I18n.T(Tx.a_no_server_error_appears_on_the)));
             return FALSE;
         }
 
@@ -193,12 +194,12 @@ public partial class obj_machinery_computer_message_monitor : obj_machinery_comp
 
             if (!Dm.eq(linked_server.decryptkey, authPass))
             {
-                error_message = I18n.T("ALERT: Incorrect decryption key!");
+                error_message = I18n.T(Tx.alert_incorrect_decryption_key);
                 return TRUE;
             }
 
             authenticated = TRUE;
-            success_message = I18n.T("YOU SUCCESSFULLY LOGGED IN!");
+            success_message = I18n.T(Tx.you_successfully_logged_in);
 
             return TRUE;
         }
@@ -210,7 +211,7 @@ public partial class obj_machinery_computer_message_monitor : obj_machinery_comp
 
             if (message_servers.len > 1)
             {
-                object selected_server = await tgui_input_list(usr, I18n.T("Please select a server"), I18n.T("Server Selection"), message_servers);
+                object selected_server = await tgui_input_list(usr, I18n.T(Tx.please_select_a_server), I18n.T(Tx.server_selection), message_servers);
                 if (QDELETED(this) || !Dm.truthy(is_operational) || !Dm.truthy(await usr.can_interact_with(this)))
                 {
                     screen = MSG_MON_SCREEN_MAIN;
@@ -218,15 +219,15 @@ public partial class obj_machinery_computer_message_monitor : obj_machinery_comp
                 }
                 set_linked_server(selected_server as obj_machinery_telecomms_message_server);
                 if (linked_server != null)
-                    notice_message = I18n.T("NOTICE: Server selected.");
+                    notice_message = I18n.T(Tx.notice_server_selected);
             }
             else if (message_servers.len == 1)
             {
                 set_linked_server(message_servers[1] as obj_machinery_telecomms_message_server);
-                notice_message = I18n.T("NOTICE: Only Single Server Detected - Server selected.");
+                notice_message = I18n.T(Tx.notice_only_single_server_detected_serve);
             }
             else
-                error_message = I18n.T("ALERT: No server detected.");
+                error_message = I18n.T(Tx.alert_no_server_detected);
             screen = MSG_MON_SCREEN_MAIN;
             return TRUE;
         }
@@ -234,7 +235,7 @@ public partial class obj_machinery_computer_message_monitor : obj_machinery_comp
         {
             if (!is_server_responsive())
             {
-                error_message = I18n.T("ALERT: No server detected.");
+                error_message = I18n.T(Tx.alert_no_server_detected);
                 return TRUE;
             }
 
@@ -254,13 +255,13 @@ public partial class obj_machinery_computer_message_monitor : obj_machinery_comp
         if (Dm.eq(action, "clear_message_logs"))
         {
             linked_server.pda_msgs = Dm.list();
-            notice_message = I18n.T("NOTICE: Logs cleared.");
+            notice_message = I18n.T(Tx.notice_logs_cleared);
             return TRUE;
         }
         if (Dm.eq(action, "clear_request_logs"))
         {
             linked_server.rc_msgs = Dm.list();
-            notice_message = I18n.T("NOTICE: Logs cleared.");
+            notice_message = I18n.T(Tx.notice_logs_cleared);
             return TRUE;
         }
         if (Dm.eq(action, "set_key"))
@@ -268,24 +269,24 @@ public partial class obj_machinery_computer_message_monitor : obj_machinery_comp
             if (!is_on_station())
                 return TRUE;
 
-            object dkey = await tgui_input_text(usr, I18n.T("Please enter the decryption key"), I18n.T("Telecomms Decryption"), max_length: 16);
+            object dkey = await tgui_input_text(usr, I18n.T(Tx.please_enter_the_decryption_key), I18n.T(Tx.telecomms_decryption), max_length: 16);
             if (QDELETED(this) || !Dm.truthy(is_operational) || !Dm.truthy(await usr.can_interact_with(this)))
                 return TRUE;
             if (Dm.truthy(dkey) && !Dm.eq(dkey, ""))
             {
                 if (Dm.eq(linked_server.decryptkey, dkey))
                 {
-                    object newkey = await tgui_input_text(usr, I18n.T("Please enter the new key (3 - 16 characters max)"), I18n.T("New Key"), max_length: 16);
+                    object newkey = await tgui_input_text(usr, I18n.T(Tx.please_enter_the_new_key_3_16), I18n.T(Tx.new_key), max_length: 16);
                     if (QDELETED(this) || !Dm.truthy(is_operational) || !Dm.truthy(await usr.can_interact_with(this)))
                         return TRUE;
                     if (Dm.length(newkey) <= 3)
-                        notice_message = I18n.T("NOTICE: Decryption key too short!");
+                        notice_message = I18n.T(Tx.notice_decryption_key_too_short);
                     else if (Dm.truthy(newkey) && !Dm.eq(newkey, ""))
                         linked_server.decryptkey = Dm.str(newkey);
-                    notice_message = I18n.T("NOTICE: Decryption key set.");
+                    notice_message = I18n.T(Tx.notice_decryption_key_set);
                 }
                 else
-                    error_message = I18n.T("ALERT: Incorrect decryption key!");
+                    error_message = I18n.T(Tx.alert_incorrect_decryption_key);
             }
             return TRUE;
         }
@@ -298,14 +299,14 @@ public partial class obj_machinery_computer_message_monitor : obj_machinery_comp
         {
             object found = Dm.locate_ref(@params["ref"]);
             Dm.remove(ref linked_server.pda_msgs, Dm.@in(found, linked_server.pda_msgs) ? found : null);
-            success_message = I18n.T("Log Deleted!");
+            success_message = I18n.T(Tx.log_deleted);
             return TRUE;
         }
         if (Dm.eq(action, "delete_request"))
         {
             object found = Dm.locate_ref(@params["ref"]);
             Dm.remove(ref linked_server.rc_msgs, Dm.@in(found, linked_server.rc_msgs) ? found : null);
-            success_message = I18n.T("Log Deleted!");
+            success_message = I18n.T(Tx.log_deleted);
             return TRUE;
         }
         if (Dm.eq(action, "connect_server"))
@@ -321,8 +322,8 @@ public partial class obj_machinery_computer_message_monitor : obj_machinery_comp
         }
         if (Dm.eq(action, "send_fake_message"))
         {
-            object sender = await tgui_input_text(usr, I18n.T("What is the sender's name?"), I18n.T("Sender"), max_length: MAX_NAME_LEN);
-            object job = await tgui_input_text(usr, I18n.T("What is the sender's job?"), I18n.T("Job"), max_length: 60);
+            object sender = await tgui_input_text(usr, I18n.T(Tx.what_is_the_senders_name), I18n.T(Tx.sender), max_length: MAX_NAME_LEN);
+            object job = await tgui_input_text(usr, I18n.T(Tx.what_is_the_senders_job), I18n.T(Tx.job), max_length: 60);
 
             object recipient;
             DmList tablet_to_messenger = Dm.list();
@@ -338,22 +339,22 @@ public partial class obj_machinery_computer_message_monitor : obj_machinery_comp
                 tablet_to_messenger[message_app.computer] = message_app;
             }
             if (viewable_tablets.len > 0)
-                recipient = await tgui_input_list(usr, I18n.T("Select a tablet from the list"), I18n.T("Tablet Selection"), viewable_tablets);
+                recipient = await tgui_input_list(usr, I18n.T(Tx.select_a_tablet_from_the_list), I18n.T(Tx.tablet_selection), viewable_tablets);
             else
                 recipient = null;
 
-            object message = await tgui_input_text(usr, I18n.T("Please enter your message"), I18n.T("Message"), max_length: MAX_MESSAGE_LEN);
+            object message = await tgui_input_text(usr, I18n.T(Tx.please_enter_your_message), I18n.T(Tx.message), max_length: MAX_MESSAGE_LEN);
             if (sender == null || Dm.eq(sender, ""))
                 sender = "UNKNOWN";
 
             if (recipient == null)
             {
-                notice_message = I18n.T("NOTICE: No recipient selected!");
+                notice_message = I18n.T(Tx.notice_no_recipient_selected);
                 return TRUE;
             }
             if (message == null || Dm.eq(message, ""))
             {
-                notice_message = I18n.T("NOTICE: No message entered!");
+                notice_message = I18n.T(Tx.notice_no_message_entered);
                 return TRUE;
             }
             if (QDELETED(this) || !Dm.truthy(is_operational) || !Dm.truthy(await usr.can_interact_with(this)))

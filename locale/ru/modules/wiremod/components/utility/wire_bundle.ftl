@@ -1,0 +1,2 @@
+# machine draft
+locked = заперто!

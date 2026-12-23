@@ -1,0 +1,14 @@
+it-looks-like-the-thermostat-has-an = It looks like the thermostat has an adjustment screw.
+a-water-recycler-is-installed-it-looks = A water recycler is installed. It looks like you could pry it out.
+the-auto-shut-off-is-programmed-to = The auto shut-off is programmed to { $a1 }.
+liquids-remaining = { $a1 }/{ $a2 } liquids remaining.
+the-water-temperature-seems-to-be = The water temperature seems to be { $a1 }.
+there-is-already-has-a-water-recycler = There is already has a water recycler installed.
+you-change-the-showers-auto-shut-off = You change the shower's auto shut-off mode to { $a1 }.
+there-isnt-a-water-recycler-to-remove = There isn't a water recycler to remove.
+you-remove-the-water-reclaimer-from = You remove the water reclaimer from { $a1 }
+you-begin-to-adjust-the-temperature-valv = You begin to adjust the temperature valve with \the { $a1 }...
+adjusts-the-shower-with = { $a1 } adjusts the shower with \the { $a2 }.
+you-adjust-the-shower-with-to-temperatur = You adjust the shower with \the { $a1 } to { $a2 } temperature.
+is-freezing = { $a1 } is freezing!
+is-searing = { $a1 } is searing!

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_robot_items_tools;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,7 +48,7 @@ public partial class obj_item_borg_projectile_dampen : obj_item_borg
     {
         if (!(cycle_cooldown <= world.time)) // COOLDOWN_FINISHED, inline
         {
-            to_chat(user, span_boldwarning(I18n.T("[] is still recycling its projectors!", this)));
+            to_chat(user, span_boldwarning(I18n.T(Tx.is_still_recycling_its_projectors, this)));
             return null;
         }
         cycle_cooldown = world.time + PKBORG_DAMPEN_CYCLE_DELAY; // COOLDOWN_START, inline
@@ -56,12 +57,12 @@ public partial class obj_item_borg_projectile_dampen : obj_item_borg
             if (!Dm.truthy(user.has_buckled_mobs()))
                 await activate_field();
             else
-                to_chat(user, span_warning(I18n.T("[]'s safety cutoff prevents you from activating it due to living beings being ontop of you!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.s_safety_cutoff_prevents_you_from_activa, this)));
         }
         else
             deactivate_field();
         update_appearance();
-        to_chat(user, span_boldnotice(Dm.truthy(active) ? I18n.T("You activate [].", this) : I18n.T("You deactivate [].", this)));
+        to_chat(user, span_boldnotice(Dm.truthy(active) ? I18n.T(Tx.you_activate, this) : I18n.T(Tx.you_deactivate, this)));
         return null;
     }
 
@@ -90,7 +91,7 @@ public partial class obj_item_borg_projectile_dampen : obj_item_borg
     public virtual void deactivate_field()
     {
         QDEL_NULL(ref dampening_field);
-        visible_message(span_warning(I18n.T("\\The [] shuts off!", this)));
+        visible_message(span_warning(I18n.T(Tx.shuts_off, this)));
         tracked_bullet_cost.Cut();
         active = FALSE;
 
@@ -154,7 +155,7 @@ public partial class obj_item_borg_projectile_dampen : obj_item_borg
         if (energy <= 0)
         {
             deactivate_field();
-            visible_message(span_warning(I18n.T("[] blinks \"ENERGY DEPLETED\".", this)));
+            visible_message(span_warning(I18n.T(Tx.blinks_energy_depleted, this)));
         }
     }
 
@@ -233,7 +234,7 @@ public partial class obj_item_borg_cyborg_omnitool : obj_item_borg
         if (!issilicon(user))
             return NONE;
 
-        context[SCREENTIP_CONTEXT_RMB] = I18n.T("Select Tool");
+        context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.select_tool);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -377,7 +378,7 @@ public partial class obj_item_borg_cyborg_omnitool_engineering : obj_item_borg_c
         {
             obj_item_multitool tool = atoms[typeof(obj_item_multitool_cyborg)] as obj_item_multitool;
             if (tool?.buffer != null)
-                Dm.append(ref dot, span_notice(I18n.T("Multitool buffer contains [].", tool.buffer)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.multitool_buffer_contains, tool.buffer)));
         }
         return dot;
     }

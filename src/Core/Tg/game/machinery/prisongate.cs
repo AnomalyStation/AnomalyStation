@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_prisongate;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,7 +28,7 @@ public partial class obj_machinery_prisongate : obj_machinery
         object dot = base.power_change();
         if (!Dm.truthy(get_area(this) is area powered_area ? powered_area.powered(power_channel) : null))
         {
-            visible_message(span_notice(I18n.T("[] momentarily flickers before the hardlight barrier loses cohesion and dissipates into thin air!", this)));
+            visible_message(span_notice(I18n.T(Tx.momentarily_flickers_before_the_hardligh, this)));
             gate_active = FALSE;
             flick("prisongate_turningoff", this);
             icon_state = "prisongate_off";
@@ -36,7 +37,7 @@ public partial class obj_machinery_prisongate : obj_machinery
         else
         {
             gate_active = TRUE;
-            visible_message(span_notice(I18n.T("[] whirrs back to life as its hardlight barrier fills the space between it.", this)));
+            visible_message(span_notice(I18n.T(Tx.whirrs_back_to_life_as_its_hardlight, this)));
             flick("prisongate_turningon", this);
             icon_state = "prisongate_on";
             update_use_power(ACTIVE_POWER_USE);
@@ -56,7 +57,7 @@ public partial class obj_machinery_prisongate : obj_machinery
             {
                 if (SpamFinished())
                 {
-                    await say(I18n.T("Stowaway detected in internal contents. Access denied."));
+                    await say(I18n.T(Tx.stowaway_detected_in_internal_contents_a));
                     playsound(this, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 50, FALSE);
                     SpamStart();
                 }
@@ -71,7 +72,7 @@ public partial class obj_machinery_prisongate : obj_machinery
         {
             if (SpamFinished())
             {
-                await say(I18n.T("Brig clearance detected. Access granted."));
+                await say(I18n.T(Tx.brig_clearance_detected_access_granted));
                 playsound(this, Dm.resource("sound/machines/chime.ogg"), 50, FALSE);
                 SpamStart();
             }
@@ -81,7 +82,7 @@ public partial class obj_machinery_prisongate : obj_machinery
         {
             if (SpamFinished())
             {
-                await say(I18n.T("Brig escort detected. Access granted."));
+                await say(I18n.T(Tx.brig_escort_detected_access_granted));
                 playsound(this, Dm.resource("sound/machines/chime.ogg"), 50, FALSE);
                 SpamStart();
             }
@@ -104,7 +105,7 @@ public partial class obj_machinery_prisongate : obj_machinery
 
         if (SpamFinished())
         {
-            to_chat(the_toucher, span_warning(I18n.T("You try to push through the hardlight barrier with little effect.")));
+            to_chat(the_toucher, span_warning(I18n.T(Tx.you_try_to_push_through_the_hardlight)));
             SpamStart();
         }
         return FALSE;
@@ -117,7 +118,7 @@ public partial class obj_machinery_prisongate : obj_machinery
             return null;
         if (Dm.truthy(prison_id.time_to_assign))
         {
-            await say(I18n.T("Prison ID with active sentence detected. Please enjoy your stay in our corporate rehabilitation center, []!", prison_id.registered_name));
+            await say(I18n.T(Tx.prison_id_with_active_sentence_detected, prison_id.registered_name));
             playsound(this, Dm.resource("sound/machines/chime.ogg"), 50, FALSE);
             prison_id.time_left = Dm.num(prison_id.time_to_assign);
             prison_id.time_to_assign = null;
@@ -126,14 +127,14 @@ public partial class obj_machinery_prisongate : obj_machinery
         }
         if (Dm.num(prison_id.time_left) <= 0)
         {
-            await say(I18n.T("Prison ID with served sentence detected. Access granted."));
+            await say(I18n.T(Tx.prison_id_with_served_sentence_detected));
             prison_id.timed = FALSE; //disables the id check from earlier so you can't just throw it back into perma for mass escapes
             playsound(this, Dm.resource("sound/machines/chime.ogg"), 50, FALSE);
             return ALLOW_EXIT;
         }
         if (SpamFinished())
         {
-            await say(I18n.T("Prison ID with ongoing sentence detected. Access denied."));
+            await say(I18n.T(Tx.prison_id_with_ongoing_sentence_detected));
             playsound(this, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 50, FALSE);
             SpamStart();
         }
@@ -153,7 +154,7 @@ public partial class obj_machinery_prisongate_labour : obj_machinery_prisongate
         {
             if (spam_cooldown_time <= Dm.num(world.time))
             {
-                await say(I18n.T("All points served. Access granted."));
+                await say(I18n.T(Tx.all_points_served_access_granted));
                 playsound(this, Dm.resource("sound/machines/chime.ogg"), 50, FALSE);
                 spam_cooldown_time = Dm.num(world.time) + 3 * SECONDS;
             }
@@ -161,7 +162,7 @@ public partial class obj_machinery_prisongate_labour : obj_machinery_prisongate
         }
         if (spam_cooldown_time <= Dm.num(world.time))
         {
-            await say(I18n.T("[] point\\s remaining on sentence. Access denied.", Dm.num(prison_id.goal) - Dm.num(prison_id.points)));
+            await say(I18n.T(Tx.point_remaining_on_sentence_access_denie, Dm.num(prison_id.goal) - Dm.num(prison_id.points)));
             playsound(this, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 50, FALSE);
             spam_cooldown_time = Dm.num(world.time) + 3 * SECONDS;
         }

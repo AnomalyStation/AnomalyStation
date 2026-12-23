@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mapfluff_ruins_objects_and_mobs_necropolis_gate;
 
 namespace Anomaly.Core.Tg;
 
@@ -106,7 +107,7 @@ public partial class obj_structure_necropolis_gate : obj_structure
     {
         if (Dm.truthy(locked))
         {
-            to_chat(user, span_bolddanger(Dm.truthy(open) ? I18n.T("It's stuck open.") : I18n.T("It's locked.")));
+            to_chat(user, span_bolddanger(Dm.truthy(open) ? I18n.T(Tx.its_stuck_open) : I18n.T(Tx.its_locked)));
             return null;
         }
         await toggle_the_gate(user);
@@ -123,7 +124,7 @@ public partial class obj_structure_necropolis_gate : obj_structure
         if (Dm.truthy(open))
         {
             Dm.@new<obj_effect_temp_visual_necropolis>(T);
-            visible_message(span_boldwarning(I18n.T("The door slams closed!")));
+            visible_message(span_boldwarning(I18n.T(Tx.the_door_slams_closed)));
             await sleep(0.1f * SECONDS);
             playsound(T, Dm.resource("sound/effects/stonedoor_openclose.ogg"), 300, TRUE, frequency: 80000);
             await sleep(0.1f * SECONDS);
@@ -154,7 +155,7 @@ public partial class obj_structure_necropolis_gate : obj_structure
             cut_overlay(door_overlay);
             Dm.@new<obj_effect_temp_visual_necropolis_open>(T);
             await sleep(0.2f * SECONDS);
-            visible_message(span_warning(I18n.T("The door starts to grind open...")));
+            visible_message(span_warning(I18n.T(Tx.the_door_starts_to_grind_open)));
             playsound(T, Dm.resource("sound/effects/stonedoor_openclose.ogg"), 300, TRUE, frequency: 20000);
             await sleep(2.2f * SECONDS);
             await sight_blocker.forceMove(this);
@@ -204,10 +205,10 @@ public partial class obj_structure_necropolis_gate_legion_gate : obj_structure_n
     {
         if (!Dm.truthy(open) && !Dm.truthy(changing_openness))
         {
-            object safety = await tgui_alert(user, I18n.T("You think this might be a bad idea..."), I18n.T("Knock on the door?"), Dm.list("Proceed", "Abort"));
+            object safety = await tgui_alert(user, I18n.T(Tx.you_think_this_might_be_a_bad), I18n.T(Tx.knock_on_the_door), Dm.list("Proceed", "Abort"));
             if (Dm.eq(safety, "Abort") || !in_range(this, user) || QDELETED(this) || Dm.truthy(open) || Dm.truthy(changing_openness) || Dm.truthy(user.incapacitated))
                 return null;
-            user.visible_message(span_warning(I18n.T("[] knocks on []...", user, this)), span_bolddanger(I18n.T("You tentatively knock on []...", this)));
+            user.visible_message(span_warning(I18n.T(Tx.knocks_on, user, this)), span_bolddanger(I18n.T(Tx.you_tentatively_knock_on, this)));
             playsound(user.loc, Dm.resource("sound/effects/shieldbash.ogg"), 100, TRUE);
             await sleep(5 * SECONDS);
         }
@@ -224,7 +225,7 @@ public partial class obj_structure_necropolis_gate_legion_gate : obj_structure_n
         {
             locked = TRUE;
             turf T = get_turf(this);
-            visible_message(span_userdanger(I18n.T("Something horrible emerges from the Necropolis!")));
+            visible_message(span_userdanger(I18n.T(Tx.something_horrible_emerges_from_the_necr)));
             if (Dm.truthy(legion_damaged))
             {
                 message_admins("Legion took damage while the necropolis gate was closed, and has released itself!");
@@ -241,14 +242,14 @@ public partial class obj_structure_necropolis_gate_legion_gate : obj_structure_n
             {
                 if (Dm.truthy(is_valid_z_level(get_turf(M), T)))
                 {
-                    to_chat(M, span_userdanger(I18n.T("Discordant whispers flood your mind in a thousand voices. Each one speaks your name, over and over. Something horrible has been released.")));
+                    to_chat(M, span_userdanger(I18n.T(Tx.discordant_whispers_flood_your_mind_in_a)));
                     M.playsound_local(T, null, 100, FALSE, 0, FALSE, pressure_affected: FALSE, sound_to_use: legion_sound);
                     flash_color(M, "#FF0000", 50);
                 }
             }
             mutable_appearance release_overlay = mutable_appearance(Dm.resource("icons/effects/effects.dmi"), "legiondoor") as mutable_appearance;
             notify_ghosts(
-                I18n.T("Legion has been released in the []!", get_area(this)),
+                I18n.T(Tx.legion_has_been_released_in_the, get_area(this)),
                 source: this,
                 alert_overlay: release_overlay,
                 notify_flags: NOTIFY_CATEGORY_NOFLASH);

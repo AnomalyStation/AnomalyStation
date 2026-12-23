@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_stacks_sheets_sheet_types;
 
 namespace Anomaly.Core.Tg;
 
@@ -207,9 +208,9 @@ public partial class obj_item_stack_sheet_iron : obj_item_stack_sheet
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("Right click on floor to build:")));
-        Dm.append(ref dot, span_notice(I18n.T("- Unanchored wall girder")));
-        Dm.append(ref dot, span_notice(I18n.T("- Computer or Machine frame (with circuitboard)")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.right_click_on_floor_to_build)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.unanchored_wall_girder)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.computer_or_machine_frame_with_circuitbo)));
         return dot;
     }
 
@@ -224,7 +225,7 @@ public partial class obj_item_stack_sheet_iron : obj_item_stack_sheet
     // tg: code/game/objects/items/stacks/sheets/sheet_types.dm:214
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins whacking []self over the head with \the []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_whacking_self_over_the_head_with, user, user.p_them(), this, user.p_theyre())));
         return BRUTELOSS;
     }
 
@@ -235,8 +236,8 @@ public partial class obj_item_stack_sheet_iron : obj_item_stack_sheet
         {
             obj_item_stack_rods_two new_item = Dm.@new<obj_item_stack_rods_two>(user.loc);
             user.visible_message(
-                span_notice(I18n.T("[] shaped [] into floor rods with [].", user.name, this, tool)),
-                blind_message: span_hear(I18n.T("You hear welding.")),
+                span_notice(I18n.T(Tx.shaped_into_floor_rods_with, user.name, this, tool)),
+                blind_message: span_hear(I18n.T(Tx.you_hear_welding)),
                 vision_distance: COMBAT_MESSAGE_RANGE,
                 ignored_mobs: user
             );
@@ -254,8 +255,8 @@ public partial class obj_item_stack_sheet_iron : obj_item_stack_sheet
         {
             obj_item_stack_tile_iron_four new_item = Dm.@new<obj_item_stack_tile_iron_four>(user.loc);
             user.visible_message(
-                span_notice(I18n.T("[] shaped [] into floor tiles with [].", user.name, this, tool)),
-                blind_message: span_hear(I18n.T("You hear welding.")),
+                span_notice(I18n.T(Tx.shaped_into_floor_tiles_with, user.name, this, tool)),
+                blind_message: span_hear(I18n.T(Tx.you_hear_welding)),
                 vision_distance: COMBAT_MESSAGE_RANGE,
                 ignored_mobs: user
             );
@@ -276,12 +277,12 @@ public partial class obj_item_stack_sheet_iron : obj_item_stack_sheet
             return ITEM_INTERACT_BLOCKING;
         if (isgroundlessturf(build_on))
         {
-            user.balloon_alert(user, I18n.T("can't place it here!"));
+            user.balloon_alert(user, I18n.T(Tx.cant_place_it_here));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(await build_on.is_blocked_turf()))
         {
-            user.balloon_alert(user, I18n.T("something is blocking the tile!"));
+            user.balloon_alert(user, I18n.T(Tx.something_is_blocking_the_tile));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -307,31 +308,31 @@ public partial class obj_item_stack_sheet_iron : obj_item_stack_sheet
         }
         if (Dm.num(get_amount()) < cost)
         {
-            user.balloon_alert(user, I18n.T("need [] metal sheets!", cost));
+            user.balloon_alert(user, I18n.T(Tx.need_metal_sheets, cost));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await do_after(user, time, build_on)))
             return ITEM_INTERACT_BLOCKING;
         if (Dm.truthy(await build_on.is_blocked_turf()))
         {
-            user.balloon_alert(user, I18n.T("something is blocking the tile!"));
+            user.balloon_alert(user, I18n.T(Tx.something_is_blocking_the_tile));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await use(cost)))
         {
-            user.balloon_alert(user, I18n.T("not enough material!"));
+            user.balloon_alert(user, I18n.T(Tx.not_enough_material));
             return ITEM_INTERACT_BLOCKING;
         }
         if (frame_path != null)
         {
             obj_structure_frame constructed_frame = Dm.@new(frame_path, build_on) as obj_structure_frame;
             await constructed_frame.setDir(REVERSE_DIR(user.dir)); //to align computer frame with player direction
-            user.balloon_alert(user, I18n.T("frame created"));
+            user.balloon_alert(user, I18n.T(Tx.frame_created));
         }
         else
         {
             Dm.@new<obj_structure_girder_displaced>(build_on);
-            user.balloon_alert(user, I18n.T("girder created"));
+            user.balloon_alert(user, I18n.T(Tx.girder_created));
         }
         return ITEM_INTERACT_SUCCESS;
     }
@@ -477,7 +478,7 @@ public partial class obj_item_stack_sheet_mineral_wood : obj_item_stack_sheet_mi
         {
             if (ReferenceEquals(user, target))
             {
-                user.visible_message(span_notice(I18n.T("[] starts to fix their [].", user, affecting.name)), span_notice(I18n.T("You start fixing [] [].", ReferenceEquals(target, user) ? "your" : Dm.str(target) + "'s", affecting.name)));
+                user.visible_message(span_notice(I18n.T(Tx.starts_to_fix_their, user, affecting.name)), span_notice(I18n.T(Tx.you_start_fixing, ReferenceEquals(target, user) ? "your" : Dm.str(target) + "'s", affecting.name)));
                 if (!Dm.truthy(await do_after(user, 5 * SECONDS, target)))
                     return ITEM_INTERACT_FAILURE;
             }
@@ -884,7 +885,7 @@ public partial class obj_item_stack_sheet_cardboard : obj_item_stack_sheet
             if (!Dm.truthy(await use(1)))
                 return ITEM_INTERACT_BLOCKING;
             playsound(tool, Dm.resource("sound/items/bikehorn.ogg"), 50, TRUE, -1);
-            to_chat(user, span_notice(I18n.T("You stamp the cardboard! It's a clown box! Honk!")));
+            to_chat(user, span_notice(I18n.T(Tx.you_stamp_the_cardboard_its_a_clown)));
             Dm.@new<obj_item_storage_box_clown>(droploc); //bugfix
             return ITEM_INTERACT_SUCCESS;
         }
@@ -893,7 +894,7 @@ public partial class obj_item_stack_sheet_cardboard : obj_item_stack_sheet
             object droploc = drop_location();
             if (!Dm.truthy(await use(1)))
                 return ITEM_INTERACT_BLOCKING;
-            to_chat(user, span_notice(I18n.T("You stamp the cardboard in a sinister way.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_stamp_the_cardboard_in_a_sinister)));
             Dm.@new<obj_item_storage_box_syndie_kit>(droploc);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -970,8 +971,8 @@ public sealed partial class TgState
     // tg: code/game/objects/items/stacks/sheets/sheet_types.dm:184  the iron sheet's Initialize's var/static/list/tool_behaviors
     internal DmList obj_item_stack_sheet_iron__tool_behaviors = Dm.list(
         Dm.kv(TOOL_WELDER, Dm.list(
-            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T("Craft iron rods")),
-            Dm.kv(SCREENTIP_CONTEXT_RMB, I18n.T("Craft floor tiles")))));
+            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.craft_iron_rods)),
+            Dm.kv(SCREENTIP_CONTEXT_RMB, I18n.T(Tx.craft_floor_tiles)))));
 
     // tg: code/game/objects/items/stacks/sheets/sheet_types.dm:594  var/static/list/slapcraft_recipe_list = list(/datum/crafting_recipe/durathread_helmet, /datum/crafting_recipe/durathread_vest)
     internal DmList obj_item_stack_sheet_durathread__Initialize__slapcraft_recipe_list = Dm.list(typeof(datum_crafting_recipe_durathread_helmet), typeof(datum_crafting_recipe_durathread_vest));

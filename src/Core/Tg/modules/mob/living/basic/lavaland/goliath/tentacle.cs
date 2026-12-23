@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_goliath_tentacle;
 
 namespace Anomaly.Core.Tg;
 
@@ -88,7 +89,7 @@ public partial class obj_effect_goliath_tentacle : obj_effect
             if (QDELETED(trap))
                 continue;
             balloon_alert(victim, "grabbed");
-            visible_message(span_danger(I18n.T("[] grabs hold of []!", this, victim)));
+            visible_message(span_danger(I18n.T(Tx.grabs_hold_of, this, victim)));
             await victim.apply_damage(rand(min_damage, max_damage), BRUTE, pick(BODY_ZONE_L_LEG, BODY_ZONE_R_LEG), wound_bonus: CANT_WOUND);
             trapped_mobs = TRUE;
         }

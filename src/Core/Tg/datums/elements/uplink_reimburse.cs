@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_uplink_reimburse;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,11 +54,11 @@ public partial class datum_element_uplink_reimburse : datum_element
     {
         if (!Dm.truthy(IS_TRAITOR(user)) && !Dm.truthy(IS_NUKE_OP(user)))
         {
-            Dm.append(ref examine_list, span_warning(I18n.T("There's a label on the side, but it's written in indecipherable gibberish. You have no idea what it means!")));
+            Dm.append(ref examine_list, span_warning(I18n.T(Tx.theres_a_label_on_the_side_but)));
             return;
         }
 
-        Dm.append(ref examine_list, span_notice(I18n.T("There's a label written in codespeak on the side, saying that this item can be refunded for [] by applying it onto an uplink.", refundable_tc)));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.theres_a_label_written_in_codespeak_on, refundable_tc)));
     }
 
     // tg: code/datums/elements/uplink_reimburse.dm:43
@@ -67,7 +68,7 @@ public partial class datum_element_uplink_reimburse : datum_element
         if (uplink_comp == null)
             throw Dm.CRASH("No uplink component in arguments detected", "code/datums/elements/uplink_reimburse.dm", 47);
 
-        to_chat(user, span_notice(I18n.T("You tap [] with [], and a moment after [] disappears in a puff of red smoke!", uplink_comp.parent, refund_item, refund_item)));
+        to_chat(user, span_notice(I18n.T(Tx.you_tap_with_and_a_moment_after, uplink_comp.parent, refund_item, refund_item)));
         do_sparks(2, source: uplink_comp.parent as atom);
         uplink_comp.uplink_handler.add_telecrystals(refundable_tc);
         if (Dm.truthy(refund_item._listen_lookup?[COMSIG_ITEM_TC_REIMBURSED]))

@@ -1,0 +1,11 @@
+there-extinguisher-charge-left-in-this-s = There { $a1 } { $a2 } extinguisher charge{ $a3 } left in this suit.
+s-suit-automatically-extinguishes = { $a1 }'s suit automatically extinguishes { $a2 }!
+your-suit-automatically-extinguishes-you = Your suit automatically extinguishes you.
+the-inbuilt-extinguisher-is-full = The inbuilt extinguisher is full.
+you-refill-the-suits-built-in-extinguish = You refill the suit's built-in extinguisher, using up the cartridge.
+toggle-welding-screen = Toggle Welding Screen
+vandalize = Vandalize
+your-helmets-torch-cant-pass-through-you = Your helmet's torch can't pass through your welding visor!
+seems-like-someone-already-drew-somethin = Seems like someone already drew something on { $a1 }'s visor!
+you-start-drawing-a-smiley-face-on = You start drawing a smiley face on { $a1 }'s visor...
+you-draw-a-smiley-on-visor = You draw a smiley on { $a1 } visor.

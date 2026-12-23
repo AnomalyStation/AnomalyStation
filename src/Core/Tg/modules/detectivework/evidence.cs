@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_detectivework_evidence;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,7 +37,7 @@ public partial class obj_item_evidencebag : obj_item
             return dot;
         }
         obj_item inserted = Dm.locate_type(typeof(obj_item), atom_storage.real_location) as obj_item;
-        desc = I18n.T("An evidence bag containing []. []", inserted, inserted?.desc);
+        desc = I18n.T(Tx.an_evidence_bag_containing, inserted, inserted?.desc);
         return dot;
     }
 
@@ -90,10 +91,10 @@ public partial class obj_item_evidencebag : obj_item
     {
         if (!Dm.truthy(atom_storage.get_total_weight()))
         {
-            to_chat(user, span_notice(I18n.T("[] is empty.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.is_empty, this)));
             return null;
         }
-        user.visible_message(span_notice(I18n.T("[] empties [].", user, this)), span_notice(I18n.T("You empty [].", this)), span_hear(I18n.T("You hear someone rustle around in a plastic bag, and remove something.")));
+        user.visible_message(span_notice(I18n.T(Tx.empties, user, this)), span_notice(I18n.T(Tx.you_empty, this)), span_hear(I18n.T(Tx.you_hear_someone_rustle_around_in_a)));
         playsound(this, Dm.resource("sound/items/evidence_bag/evidence_bag_unzip.ogg"), 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE, ignore_walls: FALSE);
         await atom_storage.remove_all();
         return null;

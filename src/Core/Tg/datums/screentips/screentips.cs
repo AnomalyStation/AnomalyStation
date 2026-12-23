@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_screentips_screentips;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,6 +53,6 @@ public static partial class GlobalProcs
             Dm.Deferred("code/datums/screentips/screentips.dm:30", "build_context: the \\icon of the mouse button's cursor hint (GLOB.screentip_context_icons is not declared; presentation: the 3D client draws the buttons, DV28)");
         }
         // Voilá, final result
-        return I18n.T("[][][] []", key_combo, button, Dm.truthy(allow_image) ? "" : ":", context[key]);
+        return I18n.T(Tx.text, key_combo, button, Dm.truthy(allow_image) ? "" : ":", context[key]);
     }
 }

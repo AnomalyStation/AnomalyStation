@@ -9,6 +9,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_items_heretic_blades;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class obj_item_melee_sickly_blade : obj_item_melee
         if (!Dm.truthy(check_usability(user as mob_living)))
             return result;
 
-        Dm.append(ref result, span_notice(I18n.T("You can shatter the blade to teleport to a random, (mostly) safe location by <b>activating it in-hand</b>.")));
+        Dm.append(ref result, span_notice(I18n.T(Tx.you_can_shatter_the_blade_to_teleport)));
         return result;
     }
 
@@ -38,7 +39,7 @@ public partial class obj_item_melee_sickly_blade : obj_item_melee
             return dot;
         if (!Dm.truthy(check_usability(user)))
         {
-            to_chat(user, span_danger(I18n.T("You feel a pulse of alien intellect lash out at your mind!")));
+            to_chat(user, span_danger(I18n.T(Tx.you_feel_a_pulse_of_alien_intellect)));
             var human_user = (mob_living_carbon_human)user;
             await human_user.AdjustParalyzed(5 * SECONDS);
             return TRUE;
@@ -57,10 +58,10 @@ public partial class obj_item_melee_sickly_blade : obj_item_melee
             return null;
         if (HAS_TRAIT(user, TRAIT_ELDRITCH_ARENA_PARTICIPANT))
         {
-            user.balloon_alert(user, I18n.T("can't escape!"));
+            user.balloon_alert(user, I18n.T(Tx.cant_escape));
             if (escape_attempts > 2)
             {
-                to_chat(user, span_hypnophrase(span_big(I18n.T("Cowardly sheep will be slaughtered!"))));
+                to_chat(user, span_hypnophrase(span_big(I18n.T(Tx.cowardly_sheep_will_be_slaughtered))));
                 playsound(this, SFX_SHATTER, 70, TRUE);
                 var to_remove = ((mob_living_carbon)user).get_active_hand() as obj_item_bodypart;
                 await to_remove.dismember();
@@ -74,7 +75,7 @@ public partial class obj_item_melee_sickly_blade : obj_item_melee
         }
         if (HAS_TRAIT(user, TRAIT_NO_TELEPORT))
         {
-            user.balloon_alert(user, I18n.T("can't break!"));
+            user.balloon_alert(user, I18n.T(Tx.cant_break));
             return null;
         }
         await seek_safety(user as mob_living);
@@ -96,12 +97,12 @@ public partial class obj_item_melee_sickly_blade : obj_item_melee
         if (Dm.truthy(check_usability(user)))
         {
             if (Dm.truthy(await do_teleport(user, safe_turf, channel: TELEPORT_CHANNEL_MAGIC)))
-                to_chat(user, span_warning(I18n.T("As you shatter [], you feel a gust of energy flow through your body. []", this, after_use_message)));
+                to_chat(user, span_warning(I18n.T(Tx.as_you_shatter_you_feel_a_gust, this, after_use_message)));
             else
-                to_chat(user, span_warning(I18n.T("You shatter [], but your plea goes unanswered.", this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_shatter_but_your_plea_goes_unanswere, this)));
         }
         else
-            to_chat(user, span_warning(I18n.T("You shatter [].", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_shatter, this)));
         playsound(this, SFX_SHATTER, 70, TRUE); //copied from the code for smashing a glass sheet onto the ground to turn it into a shard
         qdel(this);
     }
@@ -212,7 +213,7 @@ public partial class obj_item_melee_sickly_blade_cursed : obj_item_melee_sickly_
     {
         object dot = base.Initialize(mapload, __extra);
 
-        string examine_text = I18n.T("Allows the scribing of blood runes of the cult of Nar'Sie.\nThe combination of eldritch power and Nar'Sie's might allows for vastly increased rune drawing speed,\nalongside the vicious strength of the blade being more powerful than usual.\n\n<b>It can also be shattered in-hand by cultists (via right-click), teleporting them to relative safety.<b>");
+        string examine_text = I18n.T(Tx.allows_the_scribing_of_blood_runes_of);
 
         Waiting.NoSleep(AddComponent(typeof(datum_component_cult_ritual_item), span_cult(examine_text), Dm.named("turfs_that_boost_us", typeof(turf)))); // Always fast to draw!
         return dot;
@@ -243,16 +244,16 @@ public partial class obj_item_melee_sickly_blade_cursed : obj_item_melee_sickly_
             return TRUE;
         if (Dm.truthy(prob(15)))
         {
-            to_chat(user, span_cult_large((string)pick(I18n.T("\"An untouched mind? Amusing.\""), I18n.T("\" I suppose it isn't worth the effort to stop you.\""), I18n.T("\"Go ahead. I don't care.\""), I18n.T("\"You'll be mine soon enough.\""))));
+            to_chat(user, span_cult_large((string)pick(I18n.T(Tx.an_untouched_mind_amusing), I18n.T(Tx.i_suppose_it_isnt_worth_the_effort), I18n.T(Tx.go_ahead_i_dont_care), I18n.T(Tx.youll_be_mine_soon_enough))));
             var human_user = user;
             Waiting.NoSleep(human_user.apply_damage(5, BURN, ((mob_living_carbon)user).get_active_hand()));
             playsound(this, SFX_SEAR, 25, TRUE);
-            to_chat(user, span_danger(I18n.T("Your hand sizzles."))); // Nar nar might not care but their essence still doesn't like you
+            to_chat(user, span_danger(I18n.T(Tx.your_hand_sizzles))); // Nar nar might not care but their essence still doesn't like you
         }
         else if (Dm.truthy(prob(15)))
         {
-            to_chat(user, span_big(span_hypnophrase(I18n.T("LW'NAFH'NAHOR UH'ENAH'YMG EPGOKA AH NAFL MGEMPGAH'EHYE"))));
-            to_chat(user, span_danger(I18n.T("Horrible, unintelligible utterances flood your mind!")));
+            to_chat(user, span_big(span_hypnophrase(I18n.T(Tx.lwnafhnahor_uhenahymg_epgoka_ah_nafl_mge))));
+            to_chat(user, span_danger(I18n.T(Tx.horrible_unintelligible_utterances_flood)));
             Waiting.NoSleep(user.adjust_organ_loss(ORGAN_SLOT_BRAIN, 15)); // This can kill you if you ignore it
         }
         return TRUE;

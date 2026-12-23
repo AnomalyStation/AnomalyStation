@@ -1,0 +1,12 @@
+the-stands-griddle-is-completely-broken = The stand's <b>griddle</b> is completely broken!
+the-stands-griddle-is-intact = The stand's <b>griddle</b> is intact.
+the-stands-fridge-seems-fine = The stand's <b>fridge</b> seems fine.
+the-stands-table-seems-fine = The stand's <b>table</b> seems fine.
+retracts-all-of-its-unpacked-components = { $a1 } retracts all of it's unpacked components.
+there-isnt-enough-room-to-unpack-here = There isn't enough room to unpack here! Bad spaces were marked in red.
+expands-into-a-full-stand = { $a1 } expands into a full stand.
+is-completely-busted = { $a1 } is completely busted.
+you-attempt-to = You attempt to { $a1 } { $a2 }...
+pack-up = pack up
+unpack = unpack
+your-packing-of-was-interrupted = Your { $a1 }packing of { $a2 } was interrupted!

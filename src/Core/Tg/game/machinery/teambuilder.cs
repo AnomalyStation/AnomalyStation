@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_teambuilder;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class obj_machinery_teambuilder : obj_machinery
     public override async DmTask<object> examine_more(mob user = null)
     {
         DmList dot = await base.examine_more(user) as DmList ?? Dm.list();
-        Dm.append(ref dot, span_notice(I18n.T("You see a hastily written note on the side, it says '1215-1217, PICK A SIDE'.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_see_a_hastily_written_note_on)));
         return dot;
     }
 

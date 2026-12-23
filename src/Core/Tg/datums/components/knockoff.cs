@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_knockoff;
 
 namespace Anomaly.Core.Tg;
 
@@ -71,8 +72,8 @@ public partial class datum_component_knockoff : datum_component
             return;
 
         source.visible_message(
-            span_warning(I18n.T("[] knocks off []'s []!", attacker, source, item_parent.name)),
-            span_userdanger(I18n.T("[] knocks off your []!", attacker, item_parent.name)));
+            span_warning(I18n.T(Tx.knocks_off_s, attacker, source, item_parent.name)),
+            span_userdanger(I18n.T(Tx.knocks_off_your, attacker, item_parent.name)));
     }
 
     /// Signal proc for [COMSIG_LIVING_STATUS_KNOCKDOWN] on the mob who's equipped our parent
@@ -95,8 +96,8 @@ public partial class datum_component_knockoff : datum_component
             return;
 
         source.visible_message(
-            span_warning(I18n.T("[]'s [] get[] knocked off!", source, item_parent.name, item_parent.p_s())),
-            span_userdanger(I18n.T("Your [] [] knocked off!", item_parent.name, item_parent.p_were())));
+            span_warning(I18n.T(Tx.s_get_knocked_off, source, item_parent.name, item_parent.p_s())),
+            span_userdanger(I18n.T(Tx.your_knocked_off, item_parent.name, item_parent.p_were())));
     }
 
     /// Signal proc for [COMSIG_ITEM_EQUIPPED]

@@ -469,7 +469,15 @@ public sealed partial class Delta
 /// </summary>
 /// <param name="Type">tg's message type (the <c>"type"</c> key of tg's message list, a <c>MESSAGE_TYPE_*</c> text), at most <see cref="Limits.MaxServerTextTypeBytes"/> bytes; may be null.</param>
 /// <param name="Html">tg's message text with its HTML spans (the <c>"html"</c> key, else <c>"text"</c>), at most <see cref="Limits.MaxServerTextBytes"/> bytes.</param>
-public readonly record struct ServerText(string Type, string Html);
+public readonly record struct ServerText(string Type, string Html)
+{
+    /// <summary>
+    /// Version 125: the templates and arguments behind parts of <see cref="Html"/>, when the server recorded them
+    /// (docs/ai/specs/localization.md 4.4). Not part of this message on the wire: a client that asked for another
+    /// language is sent the line as a <see cref="KeyedText"/>.
+    /// </summary>
+    public TextRun[] Runs { get; init; }
+}
 
 /// <summary>The direction bits of <see cref="InputFrame.HeldDirs"/>: BYOND's NORTH, SOUTH, EAST and WEST.</summary>
 [Flags]

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_crates_lockers_closets_syndicate;
 
 namespace Anomaly.Core.Tg;
 
@@ -89,7 +90,7 @@ public partial class obj_structure_closet_syndicate_resources : obj_structure_cl
         {
             var paper = Dm.@new<obj_item_paper>(this);
             paper.name = "\\improper IOU";
-            paper.add_raw_text(I18n.T("Sorry man, we needed the money so we sold your stash. It's ok, we'll double our money for sure this time!"));
+            paper.add_raw_text(I18n.T(Tx.sorry_man_we_needed_the_money_so));
             paper.update_appearance();
         }
 

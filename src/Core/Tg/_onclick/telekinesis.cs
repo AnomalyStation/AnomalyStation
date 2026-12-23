@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts._onclick_telekinesis;
 
 namespace Anomaly.Core.Tg;
 
@@ -356,7 +357,7 @@ public partial class obj_item_tk_grab : obj_item
     // tg: code/_onclick/telekinesis.dm:253
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is using [] telekinesis to choke []self! It looks like [] trying to commit suicide!", user, user.p_their(), user.p_them(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_using_telekinesis_to_choke_self_it, user, user.p_their(), user.p_them(), user.p_theyre())));
         return OXYLOSS;
     }
 }
@@ -372,7 +373,7 @@ public static partial class GlobalProcs
         float d = get_dist(user, target);
         if (d > TK_MAXRANGE)
         {
-            user.balloon_alert(user, I18n.T("can't TK, too far!"));
+            user.balloon_alert(user, I18n.T(Tx.cant_tk_too_far));
             return null;
         }
         return TRUE;

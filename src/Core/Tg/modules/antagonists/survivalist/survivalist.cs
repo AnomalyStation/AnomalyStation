@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_survivalist_survivalist;
 
 namespace Anomaly.Core.Tg;
 
@@ -66,7 +67,7 @@ public partial class datum_antagonist_survivalist_magic
     public override async DmTask greet()
     {
         await base.greet();
-        to_chat(owner, span_notice(I18n.T("As a wonderful magician, you should remember that spellbooks don't mean anything if they are used up.")));
+        to_chat(owner, span_notice(I18n.T(Tx.as_a_wonderful_magician_you_should_remem)));
     }
 
     // tg: code/modules/antagonists/survivalist/survivalist.dm:51

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blood_worm_actions_cocoon;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,13 +70,13 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon : datu
         if (HAS_TRAIT(owner, TRAIT_SHAPESHIFTED))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, I18n.T("not while shapeshifted!"));
+                owner.balloon_alert(owner, I18n.T(Tx.not_while_shapeshifted));
             return FALSE;
         }
         if (!isturf(owner.loc))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, I18n.T("get on the ground!"));
+                owner.balloon_alert(owner, I18n.T(Tx.get_on_the_ground));
             return FALSE;
         }
         if (!check_consumed_blood(feedback))
@@ -89,17 +90,17 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon : datu
     public override async DmTask<object> Activate(atom target = null)
     {
         owner.visible_message(
-            message: span_danger(I18n.T("\\The [] start[] growing a cocoon!", owner, owner.p_s())),
-            self_message: span_notice(I18n.T("You start growing a cocoon.")),
-            blind_message: span_hear(I18n.T("You start hearing fleshy knitting!")));
+            message: span_danger(I18n.T(Tx.start_growing_a_cocoon, owner, owner.p_s())),
+            self_message: span_notice(I18n.T(Tx.you_start_growing_a_cocoon)),
+            blind_message: span_hear(I18n.T(Tx.you_start_hearing_fleshy_knitting)));
 
         if (!Dm.truthy(await do_after(owner, 5 * SECONDS, extra_checks: Dm.@new<datum_callback>(this, nameof(check_consumed_blood)))))
             return FALSE;
 
         owner.visible_message(
-            message: span_danger(I18n.T("\\The [] enter[] a cocoon!", owner, owner.p_s())),
-            self_message: span_green(I18n.T("You enter your freshly grown cocoon!")),
-            blind_message: span_hear(I18n.T("You stop hearing fleshy knitting!")));
+            message: span_danger(I18n.T(Tx.enter_a_cocoon, owner, owner.p_s())),
+            self_message: span_green(I18n.T(Tx.you_enter_your_freshly_grown_cocoon)),
+            blind_message: span_hear(I18n.T(Tx.you_stop_hearing_fleshy_knitting)));
 
         cocoon = Dm.@new(cocoon_type, get_turf(owner)) as obj_structure_blood_worm_cocoon;
 
@@ -141,9 +142,9 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon : datu
                 continue; // Harms potential hosts.
 
             unfortunate_observer.visible_message(
-                message: span_danger(I18n.T("\\The [] is splashed with a wave of corrosive blood!", unfortunate_observer)),
-                self_message: span_userdanger(I18n.T("You're splashed with a wave of corrosive blood! YEOWCH!")),
-                blind_message: span_hear(I18n.T("You hear sizzling!")));
+                message: span_danger(I18n.T(Tx.is_splashed_with_a_wave_of_corrosive, unfortunate_observer)),
+                self_message: span_userdanger(I18n.T(Tx.youre_splashed_with_a_wave_of_corrosive)),
+                blind_message: span_hear(I18n.T(Tx.you_hear_sizzling)));
 
             await unfortunate_observer.Knockdown(3 * SECONDS);
             await unfortunate_observer.adjust_fire_loss(rand(30, 50));
@@ -207,12 +208,12 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon : datu
     public virtual async DmTask cancel()
     {
         cocoon.visible_message(
-            message: span_danger(I18n.T("\\The [] fall[] apart, expelling \\the [] within.", cocoon, cocoon.p_s(), owner)),
-            blind_message: span_danger(I18n.T("You hear a splat!")),
+            message: span_danger(I18n.T(Tx.fall_apart_expelling_within, cocoon, cocoon.p_s(), owner)),
+            blind_message: span_danger(I18n.T(Tx.you_hear_a_splat)),
             ignored_mobs: owner);
 
         if (!QDELETED(owner) && owner.stat != DEAD)
-            to_chat(owner, span_userdanger(I18n.T("Your cocoon falls apart!")));
+            to_chat(owner, span_userdanger(I18n.T(Tx.your_cocoon_falls_apart)));
 
         playsound(cocoon, Dm.resource("sound/effects/splat.ogg"), 60, TRUE, ignore_walls: FALSE);
 
@@ -279,7 +280,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon : datu
         if (total_consumed_blood < total_blood_required)
         {
             if (Dm.truthy(feedback))
-                worm.balloon_alert(worm, I18n.T("only at []% of required growth!", Dm.floor(total_consumed_blood / total_blood_required * 100)));
+                worm.balloon_alert(worm, I18n.T(Tx.only_at_of_required_growth, Dm.floor(total_consumed_blood / total_blood_required * 100)));
             return false;
         }
         return true;
@@ -292,7 +293,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon_hatchl
     // tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:241
     public override async DmTask<object> Activate(atom target = null)
     {
-        if (!Dm.eq(await tgui_alert(owner, I18n.T("Are you sure? After [] seconds, you will become a juvenile, gaining stat increases and the ability to spit corrosive blood, but losing the ability to ventcrawl.", cocoon_time / 10), "Mature", Dm.list("Yes", "No"), 30 * SECONDS), "Yes"))
+        if (!Dm.eq(await tgui_alert(owner, I18n.T(Tx.are_you_sure_after_seconds_you_will, cocoon_time / 10), "Mature", Dm.list("Yes", "No"), 30 * SECONDS), "Yes"))
             return null;
         if (!Dm.truthy(await IsAvailable(feedback: TRUE)))
             return null;
@@ -316,7 +317,7 @@ public partial class obj_structure_blood_worm_cocoon_hatchling : obj_structure_b
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_warning(I18n.T("It can be broken to prevent the blood worm from maturing.")));
+        Dm.append(ref dot, span_warning(I18n.T(Tx.it_can_be_broken_to_prevent_the)));
         return dot;
     }
 }
@@ -327,7 +328,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon_juveni
     // tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:277
     public override async DmTask<object> Activate(atom target = null)
     {
-        if (!Dm.eq(await tgui_alert(owner, I18n.T("Are you sure? After [] seconds, you will become an adult, gaining stat increases and the ability to spit bursts of corrosive blood by right-clicking with Spit Blood while outside of a host.", cocoon_time / 10), "Mature", Dm.list("Yes", "No"), 30 * SECONDS), "Yes"))
+        if (!Dm.eq(await tgui_alert(owner, I18n.T(Tx.are_you_sure_after_seconds_you_will_2, cocoon_time / 10), "Mature", Dm.list("Yes", "No"), 30 * SECONDS), "Yes"))
             return null;
         if (!Dm.truthy(await IsAvailable(feedback: TRUE)))
             return null;
@@ -351,7 +352,7 @@ public partial class obj_structure_blood_worm_cocoon_juvenile : obj_structure_bl
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_warning(I18n.T("It can be broken to prevent the blood worm from maturing, but it looks rather tough.")));
+        Dm.append(ref dot, span_warning(I18n.T(Tx.it_can_be_broken_to_prevent_the_2)));
         return dot;
     }
 }
@@ -381,7 +382,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon_adult 
     // tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:329
     public override async DmTask<object> Activate(atom target = null)
     {
-        if (!Dm.eq(await tgui_alert(owner, I18n.T("Are you sure? After [] seconds, you will create [] new hatchlings, including yourself.", cocoon_time / 10, num_hatchlings + 1), "Reproduce", Dm.list("Yes", "No"), 30 * SECONDS), "Yes"))
+        if (!Dm.eq(await tgui_alert(owner, I18n.T(Tx.are_you_sure_after_seconds_you_will_3, cocoon_time / 10, num_hatchlings + 1), "Reproduce", Dm.list("Yes", "No"), 30 * SECONDS), "Yes"))
             return null;
         if (!Dm.truthy(await IsAvailable(feedback: TRUE)))
             return null;
@@ -392,17 +393,17 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon_adult 
     // tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:337
     public override async DmTask handle_timer()
     {
-        cocoon.balloon_alert(owner, I18n.T("polling ghosts"));
+        cocoon.balloon_alert(owner, I18n.T(Tx.polling_ghosts));
 
         object polled = await SSpolling.poll_ghost_candidates(
-            question: I18n.T("Would you like to become a newly hatched blood worm? (x[])", num_hatchlings),
+            question: I18n.T(Tx.would_you_like_to_become_a_newly, num_hatchlings),
             role: ROLE_BLOOD_WORM_INFESTATION,
             check_jobban: ROLE_BLOOD_WORM,
             poll_time: cocoon_time,
             ignore_category: POLL_IGNORE_BLOOD_WORM,
             alert_pic: cocoon_type, // The hatchling icon is too small, and a well-cropped juvenile icon is already used for the main spawn event.
             jump_target: cocoon,
-            role_name_text: I18n.T("blood worm"),
+            role_name_text: I18n.T(Tx.blood_worm),
             amount_to_pick: num_hatchlings);
 
         // poll_ghost_candidates returns a single mob instead of a list when exactly 1 candidate signs up, even with amount_to_pick > 1.
@@ -420,10 +421,10 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon_adult 
         if (num_candidates <= 0)
         {
             await cancel();
-            owner.balloon_alert(owner, I18n.T("no candidates!")); // We can't host this balloon alert on a deleted cocoon.
+            owner.balloon_alert(owner, I18n.T(Tx.no_candidates)); // We can't host this balloon alert on a deleted cocoon.
             return;
         }
-        if (num_candidates < num_hatchlings && !Dm.eq(await tgui_alert(owner, I18n.T("There are only []/[] candidates for hatchlings, want to proceed anyway?", num_candidates, num_hatchlings), "Ghost Shortage", Dm.list("Yes", "No"), 10 * SECONDS), "Yes"))
+        if (num_candidates < num_hatchlings && !Dm.eq(await tgui_alert(owner, I18n.T(Tx.there_are_only_candidates_for_hatchlings, num_candidates, num_hatchlings), "Ghost Shortage", Dm.list("Yes", "No"), 10 * SECONDS), "Yes"))
         {
             await cancel();
             return;
@@ -488,7 +489,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon_adult 
                 continue;
 
             // Sucks, but that's just how it is sometimes.
-            to_chat(candidate, span_warning(I18n.T("The blood worm cocoon you rolled a hatchling spot for was canceled. Sorry.")));
+            to_chat(candidate, span_warning(I18n.T(Tx.the_blood_worm_cocoon_you_rolled_a)));
         }
     }
 }
@@ -500,7 +501,7 @@ public partial class obj_structure_blood_worm_cocoon_adult : obj_structure_blood
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_warning(I18n.T("It can be broken to prevent the blood worm from reproducing, but it looks extremely tough.")));
+        Dm.append(ref dot, span_warning(I18n.T(Tx.it_can_be_broken_to_prevent_the_3)));
         return dot;
     }
 }

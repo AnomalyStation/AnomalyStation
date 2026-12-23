@@ -1,0 +1,9 @@
+warning-feedback-loop-detected-in-speech = Warning: Feedback loop detected in speech module.
+warning-audio-synthesizer-cpu-stuck = Warning: Audio synthesizer CPU stuck.
+warning-vocabulary-databank-corrupted = Warning: Vocabulary databank corrupted.
+gently-pats-on-the-head-eliciting-an = { $a1 } gently pats { $a2 } on the head, eliciting an off-putting buzzing from its holographic field.
+stomps-on = { $a1 } stomps on { $a2 }!.
+responding-to-its-masters-touch-disengag = Responding to its master's touch, { $a1 } disengages its holochassis emitter, rapidly losing coherence.
+promptly-scoops-up-pais-card = { $a1 } promptly scoops up { $a2 } pAI's card.
+the-electrically-charged-projectile-disr = The electrically-charged projectile disrupts { $a1 }'s holomatrix, forcing { $a2 } to fold in!
+the-impact-degrades-your-holochassis = The impact degrades your holochassis!

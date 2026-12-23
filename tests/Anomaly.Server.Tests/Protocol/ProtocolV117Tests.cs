@@ -12,7 +12,7 @@ public class ProtocolV117Tests
     {
         Assert.True(ProtocolVersion.Current >= 117);
         Assert.Equal(34, (int)ActionKind.ObjectRange);
-        Assert.Equal(ActionKind.ObjectRange, ActionKinds.Last);
+        Assert.True(ActionKinds.Last >= ActionKind.ObjectRange); // version 125: Language follows it
         Assert.Equal(new byte[] { 10, 7, 34, 6 }, Codec.Encode(Range(6))); // id 10, seq 7, kind 34, six chunks
         Assert.True(Codec.TryDecode(Codec.Encode(Range(ObjectRange.MaxChunks)), out ActionMessage back, out ProtocolError error), error.ToString());
         Assert.Equal((ActionKind.ObjectRange, ObjectRange.MaxChunks), (back.Kind, back.ObjectChunks));

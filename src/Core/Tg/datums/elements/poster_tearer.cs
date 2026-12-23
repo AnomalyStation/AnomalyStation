@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_poster_tearer;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,7 +50,7 @@ public partial class datum_element_poster_tearer : datum_element
 
         if (Dm.truthy(DOING_INTERACTION_WITH_TARGET(user, target)) || (interaction_key != null && Dm.truthy(DOING_INTERACTION(user, interaction_key))))
         {
-            user.balloon_alert(user, I18n.T("busy!")); // tg names the poster as the viewer, who sees nothing; the busy mob sees it here, as in wall_tearer.cs
+            user.balloon_alert(user, I18n.T(Tx.busy)); // tg names the poster as the viewer, who sees nothing; the busy mob sees it here, as in wall_tearer.cs
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
 
@@ -64,7 +65,7 @@ public partial class datum_element_poster_tearer : datum_element
         if (!Dm.truthy(target.check_tearability(user))) // this proc will handle user feedback
             return;
 
-        target.balloon_alert(user, I18n.T("tearing down the poster..."));
+        target.balloon_alert(user, I18n.T(Tx.tearing_down_the_poster));
         if (!Dm.truthy(await do_after(user, tear_time, target, interaction_key: interaction_key))) // just in case the user actually enjoys art
             return;
         await target.tear_poster(user);

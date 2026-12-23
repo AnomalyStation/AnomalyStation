@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mapfluff_ruins_lavalandruin_code_elephantgraveyard;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,7 +45,7 @@ public partial class obj_structure_closet_crate_grave : obj_structure_closet_cra
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("It can be [] with a shovel.", EXAMINE_HINT(Dm.truthy(opened) ? "closed" : "dug open"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_with_a_shovel, EXAMINE_HINT(Dm.truthy(opened) ? "closed" : "dug open"))));
         return dot;
     }
 
@@ -60,7 +61,7 @@ public partial class obj_structure_closet_crate_grave : obj_structure_closet_cra
 
         if (!Dm.truthy(force))
         {
-            to_chat(user, span_notice(I18n.T("The ground here is too hard to dig up with your bare hands. You'll need a shovel.")));
+            to_chat(user, span_notice(I18n.T(Tx.the_ground_here_is_too_hard_to)));
             return FALSE;
         }
 
@@ -76,7 +77,7 @@ public partial class obj_structure_closet_crate_grave : obj_structure_closet_cra
 
         if (!Dm.truthy(dug_closed))
         {
-            to_chat(user, span_notice(I18n.T("You'll need a shovel to cover it up.")));
+            to_chat(user, span_notice(I18n.T(Tx.youll_need_a_shovel_to_cover_it)));
             return FALSE;
         }
 
@@ -98,12 +99,12 @@ public partial class obj_structure_closet_crate_grave : obj_structure_closet_cra
                 return ITEM_INTERACT_BLOCKING;
 
             user.visible_message(
-                span_notice(I18n.T("[] Is attempting to remove [].", user, this)),
-                span_notice(I18n.T("You start removing [].", this)));
+                span_notice(I18n.T(Tx.is_attempting_to_remove, user, this)),
+                span_notice(I18n.T(Tx.you_start_removing, this)));
             if (!Dm.truthy(await tool.use_tool(this, user, delay: 1.5f * SECONDS, volume: 40)) || !Dm.truthy(opened))
                 return ITEM_INTERACT_BLOCKING;
 
-            to_chat(user, span_notice(I18n.T("You remove \\the [] completely.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_remove_completely, this)));
             await user.add_mood_event("graverobbing", typeof(datum_mood_event_graverobbing));
             await deconstruct(TRUE);
             return ITEM_INTERACT_SUCCESS;
@@ -111,8 +112,8 @@ public partial class obj_structure_closet_crate_grave : obj_structure_closet_cra
 
         //player is attempting to open/close the grave with a shovel
         user.visible_message(
-            span_notice(I18n.T("[] Is attempting to [] [].", user, Dm.truthy(opened) ? "close" : "dig open", this)),
-            span_notice(I18n.T("You start [] [].", Dm.truthy(opened) ? "closing" : "digging open", this)));
+            span_notice(I18n.T(Tx.is_attempting_to, user, Dm.truthy(opened) ? "close" : "dig open", this)),
+            span_notice(I18n.T(Tx.you_start, Dm.truthy(opened) ? "closing" : "digging open", this)));
         if (!Dm.truthy(await tool.use_tool(this, user, delay: 1.5f * SECONDS, volume: 40)))
             return ITEM_INTERACT_BLOCKING;
 
@@ -131,9 +132,9 @@ public partial class obj_structure_closet_crate_grave : obj_structure_closet_cra
         if (Dm.truthy(lead_tomb) && Dm.truthy(first_open))
         {
             if (is_chill_with_robbing || !Dm.truthy(user is mob_living_carbon carbon_user ? await carbon_user.gain_trauma(typeof(datum_brain_trauma_magic_stalker)) : null))
-                to_chat(user, span_notice(I18n.T("Did someone say something? I'm sure it was nothing.")));
+                to_chat(user, span_notice(I18n.T(Tx.did_someone_say_something_im_sure_it)));
             else
-                to_chat(user, span_boldwarning(I18n.T("Oh no, no no no, THEY'RE EVERYWHERE! EVERY ONE OF THEM IS EVERYWHERE!")));
+                to_chat(user, span_boldwarning(I18n.T(Tx.oh_no_no_no_no_theyre_everywhere)));
             first_open = FALSE;
         }
 
@@ -148,22 +149,22 @@ public partial class obj_structure_closet_crate_grave : obj_structure_closet_cra
         // The player is trying to dig themselves out of an early grave
         user.change_next_special_move(CLICK_CD_BREAKOUT);
         user.visible_message(
-            span_warning(I18n.T("[]'s dirt begins to shift and rumble!", this)),
-            span_notice(I18n.T("You desperately begin to claw at the dirt around you, trying to force yourself upwards through the soil... (this will take about [].)", DisplayTimeText(breakout_time))),
-            span_hear(I18n.T("You hear the sound of shifting dirt from [].", this)));
+            span_warning(I18n.T(Tx.s_dirt_begins_to_shift_and_rumble, this)),
+            span_notice(I18n.T(Tx.you_desperately_begin_to_claw_at_the, DisplayTimeText(breakout_time))),
+            span_hear(I18n.T(Tx.you_hear_the_sound_of_shifting_dirt, this)));
         if (Dm.truthy(await do_after(user, breakout_time, target: this)))
         {
             if (Dm.truthy(opened))
                 return null;
             user.visible_message(
-                span_danger(I18n.T("[] emerges from [], scattering dirt everywhere!", user, this)),
-                span_notice(I18n.T("You triumphantly surface out of [], scattering dirt all around the grave!", this)));
+                span_danger(I18n.T(Tx.emerges_from_scattering_dirt_everywhere, user, this)),
+                span_notice(I18n.T(Tx.you_triumphantly_surface_out_of_scatteri, this)));
             bust_open();
         }
         else
         {
             if (user.loc == this)
-                to_chat(user, span_warning(I18n.T("You fail to dig yourself out of []!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_fail_to_dig_yourself_out_of, this)));
         }
         return null;
     }
@@ -250,7 +251,7 @@ public partial class obj_structure_sink_oil_well : obj_structure_sink
     {
         flick("puddle-oil-splash", this);
         await ((datum_reagents)reagents).expose(user, TOUCH, 20); //Covers target in 20u of oil.
-        to_chat(user, span_notice(I18n.T("You touch the pool of oil, only to get oil all over yourself. It would be wise to wash this off with water.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_touch_the_pool_of_oil_only)));
         return null;
     }
 
@@ -268,7 +269,7 @@ public partial class obj_structure_sink_oil_well : obj_structure_sink
         flick("puddle-oil-splash", this);
         if (Dm.eq(tool.tool_behaviour, TOOL_SHOVEL)) //attempt to deconstruct the puddle with a shovel
         {
-            to_chat(user, I18n.T("You fill in the oil well with soil."));
+            to_chat(user, I18n.T(Tx.you_fill_in_the_oil_well_with));
             tool.play_tool_sound(this);
             await deconstruct(TRUE);
             return ITEM_INTERACT_SUCCESS;

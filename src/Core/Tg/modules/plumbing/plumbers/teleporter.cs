@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_plumbing_plumbers_teleporter;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,7 +33,7 @@ public partial class obj_machinery_plumbing_sender : obj_machinery_plumbing
         obj_item_multitool multitool = (obj_item_multitool)M;
         if (!istype(multitool.buffer, typeof(obj_machinery_plumbing_receiver)))
         {
-            to_chat(user, span_warning(I18n.T("Invalid buffer.")));
+            to_chat(user, span_warning(I18n.T(Tx.invalid_buffer)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -41,7 +42,7 @@ public partial class obj_machinery_plumbing_sender : obj_machinery_plumbing
 
         set_teleport_target(multitool.buffer);
 
-        to_chat(user, span_green(I18n.T("You successfully link [] to the [].", this, multitool.buffer)));
+        to_chat(user, span_green(I18n.T(Tx.you_successfully_link_to_the, this, multitool.buffer)));
         return ITEM_INTERACT_SUCCESS;
     }
 

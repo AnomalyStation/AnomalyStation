@@ -1,0 +1,17 @@
+welds-every-orifice-closed-it-looks-like = { $a1 } welds { $a2 } every orifice closed! It looks like { $a3 } trying to commit suicide!
+you-empty-s-fuel-tank-into = You empty { $a1 }'s fuel tank into { $a2 }.
+limb-not-damaged = limb not damaged
+starts-to-fix-some-of-the-dents = { $a1 } starts to fix some of the dents on { $a2 } { $a3 }.
+you-start-fixing-some-of-the-dents = You start fixing some of the dents on { $a1 } { $a2 }.
+unsecured = unsecured!
+no-fuel = no fuel!
+it-contains-unit-of-fuel-out-of = It contains { $a1 } unit\s of fuel out of { $a2 }.
+has-to-be-on-to-complete-this = { $a1 } has to be on to complete this task!
+you-need-more-welding-fuel-to-complete = You need more welding fuel to complete this task!
+is-not-hot-enough-to-complete-this = { $a1 } is not hot enough to complete this task!
+turn-it-off-first = Turn it off first!
+you-resecure-and-close-the-fuel-tank = You resecure { $a1 } and close the fuel tank.
+can-now-be-attached-modified-and-refuell = { $a1 } can now be attached, modified, and refuelled.
+you-add-a-rod-to-a-welder = You add a rod to a welder, starting to build a flamethrower.
+you-need-one-rod-to-start-building = You need one rod to start building a flamethrower!
+casually-lights-with-what-a-badass = { $a1 } casually lights { $a2 } with { $a3 }, what a badass.

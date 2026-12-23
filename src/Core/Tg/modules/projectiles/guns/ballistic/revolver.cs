@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_ballistic_revolver;
 
 namespace Anomaly.Core.Tg;
 
@@ -114,8 +115,8 @@ public partial class obj_item_gun_ballistic_revolver : obj_item_gun_ballistic
         if (Dm.truthy(do_spin()))
         {
             playsound(usr, SFX_REVOLVER_SPIN, 30, FALSE);
-            visible_message(span_notice(I18n.T("[] spins []'s chamber.", user, this)), span_notice(I18n.T("You spin []'s chamber.", this)));
-            balloon_alert(user, I18n.T("chamber spun"));
+            visible_message(span_notice(I18n.T(Tx.spins_s_chamber, user, this)), span_notice(I18n.T(Tx.you_spin_s_chamber, this)));
+            balloon_alert(user, I18n.T(Tx.chamber_spun));
         }
         else
             verbs.Remove("/obj/item/gun/ballistic/revolver/verb/spin");
@@ -199,14 +200,14 @@ public partial class obj_item_gun_ballistic_revolver_russian : obj_item_gun_ball
     {
         if (loc != user)
         {
-            to_chat(user, span_warning(I18n.T("You need to be holding the gun to determine how long you are going to pause!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_be_holding_the_gun)));
             return CLICK_ACTION_BLOCKING;
         }
-        object new_aim_time = await tgui_input_number(user, I18n.T("How long will you pause before pulling the trigger (seconds)?"), I18n.T("Do you feel lucky?"), aim_time / (1 * SECONDS), 10, 0);
+        object new_aim_time = await tgui_input_number(user, I18n.T(Tx.how_long_will_you_pause_before_pulling), I18n.T(Tx.do_you_feel_lucky), aim_time / (1 * SECONDS), 10, 0);
         if (loc != user || Dm.truthy(user.incapacitated))
             return CLICK_ACTION_BLOCKING;
         aim_time = Dm.num(new_aim_time) * (1 * SECONDS);
-        to_chat(user, span_warning(I18n.T("You're going to pause [] second\\s before pulling the trigger[].", aim_time, aim_time == 0 ? "... Good luck" : "")));
+        to_chat(user, span_warning(I18n.T(Tx.youre_going_to_pause_second_before_pulli, aim_time, aim_time == 0 ? "... Good luck" : "")));
         return CLICK_ACTION_SUCCESS;
     }
 
@@ -288,26 +289,26 @@ public partial class obj_item_gun_ballistic_revolver_russian : obj_item_gun_ball
             await shoot_with_empty_chamber(user);
             spun = FALSE;
             user.visible_message(
-                span_danger(I18n.T("[] tries to fire \\the [] aimed at something else, but only succeeds at looking like an idiot.", user, this)),
-                span_danger(I18n.T("\\The []'s anti-combat mechanism prevents you from firing it at anyone but yourself!", this)));
+                span_danger(I18n.T(Tx.tries_to_fire_aimed_at_something_else, user, this)),
+                span_danger(I18n.T(Tx.s_anti_combat_mechanism_prevents_you_fro, this)));
             return TRUE; // no melee attack
         }
         if (!Dm.truthy(spun))
         {
-            to_chat(user, span_warning(I18n.T("You need to spin \\the []'s chamber first!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_spin_s_chamber_first, this)));
             return TRUE; // no melee attack
         }
         if (HAS_TRAIT(user, TRAIT_CURSED)) // I cannot live, I cannot die, trapped in myself, body my holding cell.
         {
-            to_chat(user, span_warning(I18n.T("What a horrible night... To have a curse!")));
+            to_chat(user, span_warning(I18n.T(Tx.what_a_horrible_night_to_have_a)));
             return TRUE; // no melee attack
         }
         if (loc != user)
         {
             if (Dm.truthy(tk_firing(user)))
-                to_chat(user, span_warning(I18n.T("Russian roulette is stressful enough without trying to focus on telekinesis!")));
+                to_chat(user, span_warning(I18n.T(Tx.russian_roulette_is_stressful_enough_wit)));
             else
-                to_chat(user, span_warning(I18n.T("You need to be holding the gun to fire it!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_to_be_holding_the_gun_2)));
             return TRUE; // no melee attack
         }
         return await base.try_fire_gun(target, user, @params); // try to shoot the gun
@@ -320,8 +321,8 @@ public partial class obj_item_gun_ballistic_revolver_russian : obj_item_gun_ball
         if (aim_time <= 0)
             return FALSE;
         user.visible_message(
-            span_danger(I18n.T("[] aims \\the [] at [] []...", user, this, user.p_their(), parse_zone(user.zone_selected))),
-            span_userdanger(I18n.T("You aim \\the [] at your []...", this, parse_zone(user.zone_selected))),
+            span_danger(I18n.T(Tx.aims_at, user, this, user.p_their(), parse_zone(user.zone_selected))),
+            span_userdanger(I18n.T(Tx.you_aim_at_your, this, parse_zone(user.zone_selected))),
             visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
         if (prob(10) && !HAS_TRAIT(user, TRAIT_FEARLESS))
             await user.adjust_jitter(aim_time);
@@ -330,8 +331,8 @@ public partial class obj_item_gun_ballistic_revolver_russian : obj_item_gun_ball
             if (!Dm.truthy(user.incapacitated))
             {
                 user.visible_message(
-                    span_danger(I18n.T("[] loses [] nerve and puts \\the [] down.", user, user.p_their(), this)),
-                    span_userdanger(I18n.T("You lose your nerve and put \\the [] down.", this)),
+                    span_danger(I18n.T(Tx.loses_nerve_and_puts_down, user, user.p_their(), this)),
+                    span_userdanger(I18n.T(Tx.you_lose_your_nerve_and_put_down, this)),
                     visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
             }
             return TRUE;
@@ -389,18 +390,18 @@ public partial class obj_item_gun_ballistic_revolver_russian : obj_item_gun_ball
             if (loaded_rounds != 0 && is_target_face)
                 await shooter.add_mood_event("russian_roulette_win", typeof(datum_mood_event_russian_roulette_win), loaded_rounds);
             shooter.visible_message(
-                span_danger(I18n.T("[][] points \\the [] at [] [], pulls the trigger, and... nothing happens!", shooter, is_target_face ? "" : " cowardly", this, shooter.p_their(), aimed_at_readable)),
-                span_danger(I18n.T("You[] point \\the [] at your [], pull the trigger, and... nothing happens!", is_target_face ? "" : " cowardly", this, aimed_at_readable)),
-                span_hear(I18n.T("You hear a click!")),
+                span_danger(I18n.T(Tx.points_at_pulls_the_trigger_and_nothing, shooter, is_target_face ? "" : " cowardly", this, shooter.p_their(), aimed_at_readable)),
+                span_danger(I18n.T(Tx.you_point_at_your_pull_the_trigger, is_target_face ? "" : " cowardly", this, aimed_at_readable)),
+                span_hear(I18n.T(Tx.you_hear_a_click)),
                 vision_distance: COMBAT_MESSAGE_RANGE,
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
             return TRUE; // so they don't hit themselves in the forehead. because returning FALSE translates to "do melee attack" for whatever reason
         }
 
         shooter.visible_message(
-            span_danger(I18n.T("[][] aims \\the [] at [] [] as it goes off!", shooter, is_target_face ? "" : " cowardly", this, shooter.p_their(), aimed_at_readable)),
-            span_danger(I18n.T("You[] aim \\the [] at your [] as it goes off![]", is_target_face ? "" : " cowardly", this, aimed_at_readable, shooter.stat >= HARD_CRIT ? " <b>Everything suddenly goes black.</b>" : "")),
-            span_hear(I18n.T("You hear a grunt[]!", !IS_UNCONSCIOUS_OR_CRIT(shooter) ? "" : ", followed by a thud")),
+            span_danger(I18n.T(Tx.aims_at_as_it_goes_off, shooter, is_target_face ? "" : " cowardly", this, shooter.p_their(), aimed_at_readable)),
+            span_danger(I18n.T(Tx.you_aim_at_your_as_it_goes, is_target_face ? "" : " cowardly", this, aimed_at_readable, shooter.stat >= HARD_CRIT ? " <b>Everything suddenly goes black.</b>" : "")),
+            span_hear(I18n.T(Tx.you_hear_a_grunt, !IS_UNCONSCIOUS_OR_CRIT(shooter) ? "" : ", followed by a thud")),
             vision_distance: COMBAT_MESSAGE_RANGE,
             visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
         await shoot_self(shooter as mob_living_carbon_human, check_zone(shooter.zone_selected));
@@ -435,15 +436,15 @@ public partial class obj_item_gun_ballistic_revolver_russian_soul : obj_item_gun
                 return;
             }
             user.visible_message(
-                span_danger(I18n.T("[]'s soul is captured by \\the []!", user, this)),
-                span_userdanger(I18n.T("You've lost the gamble! Your soul is forfeit!")),
+                span_danger(I18n.T(Tx.s_soul_is_captured_by, user, this)),
+                span_userdanger(I18n.T(Tx.youve_lost_the_gamble_your_soul_is)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
             return;
         }
 
         user.visible_message(
-            span_danger(I18n.T("[] is punished for trying to cheat the game!", user)),
-            span_userdanger(I18n.T("You've lost the gamble! Not only is your soul forfeit, but it is whisked away for attempting to cheat death!")),
+            span_danger(I18n.T(Tx.is_punished_for_trying_to_cheat_the, user)),
+            span_userdanger(I18n.T(Tx.youve_lost_the_gamble_not_only_is)),
             visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
         await user.dust(drop_items: TRUE);
     }
@@ -462,7 +463,7 @@ public partial class obj_item_gun_ballistic_revolver_reverse : obj_item_gun_ball
             return await base.can_trigger_gun(user, akimbo_usage);
         if (Dm.truthy(await process_fire(user, user, FALSE, null, BODY_ZONE_HEAD)))
         {
-            user.visible_message(span_warning(I18n.T("[] somehow manages to shoot []self in the face!", user, user.p_them())), span_userdanger(I18n.T("You somehow shoot yourself in the face! How the hell?!")));
+            user.visible_message(span_warning(I18n.T(Tx.somehow_manages_to_shoot_self_in_the, user, user.p_them())), span_userdanger(I18n.T(Tx.you_somehow_shoot_yourself_in_the_face)));
             await user.emote("scream");
             await user.drop_all_held_items();
             await user.Paralyze(80);

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_wires_robot;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,11 +45,11 @@ public partial class datum_wires_robot : datum_wires
     {
         mob_living_silicon_robot R = (mob_living_silicon_robot)holder;
         DmList status = Dm.list();
-        Dm.append(ref status, I18n.T("The law sync module is [].", Dm.truthy(R.lawupdate) ? "on" : "off"));
-        Dm.append(ref status, I18n.T("The intelligence link display shows [].", R.connected_ai != null ? R.connected_ai.name : "NULL"));
-        Dm.append(ref status, I18n.T("The camera light is [].", R.builtInCamera != null && Dm.truthy(R.builtInCamera.camera_enabled) ? "on" : "off"));
-        Dm.append(ref status, I18n.T("The lockdown indicator is [].", Dm.truthy(R.lockcharge) ? "on" : "off"));
-        Dm.append(ref status, I18n.T("There is a star symbol above the [] wire.", get_color_of_wire(WIRE_RESET_MODEL)));
+        Dm.append(ref status, I18n.T(Tx.the_law_sync_module_is, Dm.truthy(R.lawupdate) ? "on" : "off"));
+        Dm.append(ref status, I18n.T(Tx.the_intelligence_link_display_shows, R.connected_ai != null ? R.connected_ai.name : "NULL"));
+        Dm.append(ref status, I18n.T(Tx.the_camera_light_is, R.builtInCamera != null && Dm.truthy(R.builtInCamera.camera_enabled) ? "on" : "off"));
+        Dm.append(ref status, I18n.T(Tx.the_lockdown_indicator_is, Dm.truthy(R.lockcharge) ? "on" : "off"));
+        Dm.append(ref status, I18n.T(Tx.there_is_a_star_symbol_above_the, get_color_of_wire(WIRE_RESET_MODEL)));
         return status;
     }
 
@@ -86,7 +87,7 @@ public partial class datum_wires_robot : datum_wires
             if (!QDELETED(R.builtInCamera) && !Dm.truthy(R.scrambledcodes))
             {
                 R.builtInCamera.toggle_cam(usr, FALSE);
-                R.visible_message(span_notice(I18n.T("[]'s camera lens focuses loudly.", R)), span_notice(I18n.T("Your camera lens focuses loudly.")));
+                R.visible_message(span_notice(I18n.T(Tx.s_camera_lens_focuses_loudly, R)), span_notice(I18n.T(Tx.your_camera_lens_focuses_loudly)));
                 log_silicon(Dm.text("[] toggled []'s camera to [] via pulse", key_name(usr), key_name(R), Dm.truthy(R.builtInCamera.camera_enabled) ? "on" : "off"));
             }
         }
@@ -94,7 +95,7 @@ public partial class datum_wires_robot : datum_wires
         {
             if (Dm.truthy(R.lawupdate))
             {
-                R.visible_message(span_notice(I18n.T("[] gently chimes.", R)), span_notice(I18n.T("LawSync protocol engaged.")));
+                R.visible_message(span_notice(I18n.T(Tx.gently_chimes, R)), span_notice(I18n.T(Tx.lawsync_protocol_engaged)));
                 log_silicon(Dm.text("[] forcibly synced []'s laws via pulse", key_name(usr), key_name(R)));
                 // TODO, log the laws they gained here
                 await R.lawsync();
@@ -109,7 +110,7 @@ public partial class datum_wires_robot : datum_wires
         else if (Dm.eq(wire, WIRE_RESET_MODEL))
         {
             if (Dm.truthy(R.has_model()))
-                R.visible_message(span_notice(I18n.T("[]'s model servos twitch.", R)), span_notice(I18n.T("Your model display flickers.")));
+                R.visible_message(span_notice(I18n.T(Tx.s_model_servos_twitch, R)), span_notice(I18n.T(Tx.your_model_display_flickers)));
         }
     }
 
@@ -153,7 +154,7 @@ public partial class datum_wires_robot : datum_wires
                 float fixing_camera = !Dm.truthy(mend) ? TRUE : FALSE;
                 R.builtInCamera.camera_enabled = fixing_camera;
                 R.builtInCamera.toggle_cam(usr, 0);
-                R.visible_message(span_notice(I18n.T("[]'s camera lens focuses loudly.", R)), span_notice(I18n.T("Your camera lens focuses loudly.")));
+                R.visible_message(span_notice(I18n.T(Tx.s_camera_lens_focuses_loudly, R)), span_notice(I18n.T(Tx.your_camera_lens_focuses_loudly)));
                 await R.logevent(Dm.text("Camera Module fault []", Dm.truthy(fixing_camera) ? "cleared" : "detected"));
                 log_silicon(Dm.text("[] [] []'s camera via wire", key_name(usr), Dm.truthy(fixing_camera) ? "enabled" : "disabled", key_name(R)));
             }

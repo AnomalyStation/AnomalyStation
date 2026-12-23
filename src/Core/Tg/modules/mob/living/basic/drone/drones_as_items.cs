@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_drone_drones_as_items;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,7 +28,7 @@ public partial class obj_effect_mob_spawn_ghost_role_drone : obj_effect_mob_spaw
         if (area != null)
         {
             notify_ghosts(
-                I18n.T("A drone shell has been created in [].", area.name),
+                I18n.T(Tx.a_drone_shell_has_been_created_in, area.name),
                 source: this,
                 header: "Drone Shell Created",
                 click_interact: TRUE,

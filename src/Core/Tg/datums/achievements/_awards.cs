@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_achievements__awards;
 
 namespace Anomaly.Core.Tg;
 
@@ -108,7 +109,7 @@ public partial class datum_award_achievement : datum_award
             return;
         holder.data[type] = TRUE;
 
-        to_chat(user, span_greenannounce(I18n.T("<B>Achievement unlocked: []!</B>", name)));
+        to_chat(user, span_greenannounce(I18n.T(Tx.achievement_unlocked, name)));
         var sound_to_send = LAZYACCESS(GLOB.achievement_sounds, user.client.prefs.read_preference(typeof(datum_preference_choiced_sound_achievement))) as sound;
         if (sound_to_send != null)
             Dm.output_to(user, sound_to_send); // SEND_SOUND(user, sound_to_send) (DIRECT_OUTPUT, rules 12)
@@ -143,20 +144,20 @@ public partial class datum_award_achievement : datum_award
     public override async DmTask<object> get_ui_data(DmList award_data = null, datum_achievement_data holder = null)
     {
         var dot = await base.get_ui_data(award_data, holder) as DmList;
-        dot["achieve_info"] = I18n.T("Unlocked by [] players so far", times_achieved);
+        dot["achieve_info"] = I18n.T(Tx.unlocked_by_players_so_far, times_achieved);
         datum_award_achievement most = SSachievements.most_unlocked_achievement;
         if (most == null)
         {
-            dot["achieve_tooltip"] = I18n.T("No achievement has been unlocked yet. Be the first today!");
+            dot["achieve_tooltip"] = I18n.T(Tx.no_achievement_has_been_unlocked_yet_be);
             return dot;
         }
         if (most == this)
         {
-            dot["achieve_tooltip"] = I18n.T("This is the most unlocked achievement");
+            dot["achieve_tooltip"] = I18n.T(Tx.this_is_the_most_unlocked_achievement);
             return dot;
         }
         float percent = FLOOR(times_achieved / most.times_achieved * 100, 0.01f);
-        dot["achieve_tooltip"] = I18n.T("[]% compared to the achievement unlocked by the most players: \"[])\"",
+        dot["achieve_tooltip"] = I18n.T(Tx.compared_to_the_achievement_unlocked_by,
             Dm.truthy(times_achieved) && !Dm.truthy(percent) ? "Less than 0.01" : percent, most.name);
         return dot;
     }
@@ -322,7 +323,7 @@ public partial class datum_award_score_progress : datum_award_score
     /// Compose the string to send to the user's chat when the progress is made. This one here is generic, but you should override it really.
     // tg: code/datums/achievements/_awards.dm:288
     public virtual object get_progress_string(object progress_string = null)
-        => span_greenannounce(I18n.T("New progress made for []: <B>[]!</B>", name, progress_string));
+        => span_greenannounce(I18n.T(Tx.new_progress_made_for, name, progress_string));
 
     // tg: code/datums/achievements/_awards.dm:291
     public override async DmTask<object> load(datum_achievement_data holder = null)

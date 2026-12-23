@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_weaponry_melee_powerfist;
 
 namespace Anomaly.Core.Tg;
 
@@ -78,16 +79,16 @@ public partial class obj_item_melee_powerfist : obj_item_melee
         DmList dot = await base.examine(user, __extra) as DmList;
         if (!in_range(user, this))
         {
-            dot.Add(span_notice(I18n.T("You'll need to get closer to see any more.")));
+            dot.Add(span_notice(I18n.T(Tx.youll_need_to_get_closer_to_see)));
             return dot;
         }
         if (tank != null)
         {
-            dot.Add(span_notice(Dm.text("[] []", icon2html(tank, user), I18n.T("It has \\a [] mounted onto it.", tank))));
-            dot.Add(span_notice(I18n.T("Can be removed with a <b>screwdriver</b>.")));
+            dot.Add(span_notice(Dm.text("[] []", icon2html(tank, user), I18n.T(Tx.it_has_mounted_onto_it, tank))));
+            dot.Add(span_notice(I18n.T(Tx.can_be_removed_with_a_screwdriver)));
         }
 
-        dot.Add(span_notice(I18n.T("Use a <b>wrench</b> to change the valve strength. Current strength is at <b>[]</b> level.", pressure_setting_to_text(fist_pressure_setting))));
+        dot.Add(span_notice(I18n.T(Tx.use_a_wrench_to_change_the_valve, pressure_setting_to_text(fist_pressure_setting))));
         return dot;
     }
 
@@ -96,7 +97,7 @@ public partial class obj_item_melee_powerfist : obj_item_melee
     {
         fist_pressure_setting = fist_pressure_setting >= HIGH_PRESSURE ? LOW_PRESSURE : fist_pressure_setting + 1;
         tool.play_tool_sound(this);
-        balloon_alert(user, I18n.T("piston strength set to []", pressure_setting_to_text(fist_pressure_setting)));
+        balloon_alert(user, I18n.T(Tx.piston_strength_set_to, pressure_setting_to_text(fist_pressure_setting)));
         return TRUE;
     }
 
@@ -105,7 +106,7 @@ public partial class obj_item_melee_powerfist : obj_item_melee
     {
         if (tank == null)
         {
-            balloon_alert(user, I18n.T("no tank present"));
+            balloon_alert(user, I18n.T(Tx.no_tank_present));
             return null;
         }
         await update_tank(tank, TANK_REMOVING, user as mob_living_carbon_human);
@@ -120,13 +121,13 @@ public partial class obj_item_melee_powerfist : obj_item_melee
 
         if (tank != null)
         {
-            to_chat(user, span_notice(I18n.T("A tank is already present, remove it with a screwdriver first.")));
+            to_chat(user, span_notice(I18n.T(Tx.a_tank_is_already_present_remove_it)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (Dm.num(((obj_item_tank_internals)tool).volume) <= 3)
         {
-            to_chat(user, span_warning(I18n.T("\\The [] is too small for \\the [].", tool, this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_too_small_for, tool, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -142,10 +143,10 @@ public partial class obj_item_melee_powerfist : obj_item_melee
         {
             if (tank == null)
             {
-                to_chat(user, span_notice(I18n.T("\\The [] currently has no tank attached to it.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.currently_has_no_tank_attached_to_it, this)));
                 return;
             }
-            to_chat(user, span_notice(I18n.T("You detach \\the [] from \\the [].", the_tank, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_detach_from, the_tank, this)));
             await tank.forceMove(get_turf(user));
             await user.put_in_hands(tank);
             tank = null;
@@ -154,12 +155,12 @@ public partial class obj_item_melee_powerfist : obj_item_melee
 
         if (tank != null)
         {
-            to_chat(user, span_warning(I18n.T("\\The [] already has a tank.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.already_has_a_tank, this)));
             return;
         }
         if (!Dm.truthy(await user.transferItemToLoc(the_tank, this)))
             return;
-        to_chat(user, span_notice(I18n.T("You hook \\the [] up to \\the [].", the_tank, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_hook_up_to, the_tank, this)));
         tank = the_tank;
     }
 
@@ -169,12 +170,12 @@ public partial class obj_item_melee_powerfist : obj_item_melee
         mob_living target = target_mob;
         if (tank == null)
         {
-            to_chat(user, span_warning(I18n.T("\\The [] can't operate without a source of gas!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.cant_operate_without_a_source_of_gas, this)));
             return null;
         }
         if (HAS_TRAIT(user, TRAIT_PACIFISM))
         {
-            to_chat(user, span_warning(I18n.T("You don't want to harm other living beings!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_want_to_harm_other_living)));
             return null;
         }
         turf our_turf = get_turf(this) as turf;
@@ -184,27 +185,27 @@ public partial class obj_item_melee_powerfist : obj_item_melee
         datum_gas_mixture gas_used = tank.remove_air(gas_per_fist * fist_pressure_setting) as datum_gas_mixture;
         if (gas_used == null)
         {
-            to_chat(user, span_warning(I18n.T("\\The []'s tank is empty!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.s_tank_is_empty, this)));
             await target.apply_damage(force / 5, BRUTE);
             playsound(loc, Dm.resource("sound/items/weapons/punch1.ogg"), 50, TRUE);
-            target.visible_message(span_danger(I18n.T("[]'s powerfist lets out a dull thunk as [] punch[] []!", user, user.p_they(), user.p_es(), target.name)),
-                span_userdanger(I18n.T("[]'s punches you!", user)));
+            target.visible_message(span_danger(I18n.T(Tx.s_powerfist_lets_out_a_dull_thunk, user, user.p_they(), user.p_es(), target.name)),
+                span_userdanger(I18n.T(Tx.s_punches_you, user)));
             return null;
         }
 
         if (!Dm.truthy(molar_cmp_equals(gas_used.total_moles(), gas_per_fist * fist_pressure_setting)))
         {
             await our_turf.assume_air(gas_used);
-            to_chat(user, span_warning(I18n.T("\\The []'s piston-ram lets out a weak hiss, it needs more gas!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.s_piston_ram_lets_out_a_weak, this)));
             playsound(loc, Dm.resource("sound/items/weapons/punch4.ogg"), 50, TRUE);
             await target.apply_damage(force / 2, BRUTE);
-            target.visible_message(span_danger(I18n.T("[]'s powerfist lets out a weak hiss as [] punch[] []!", user, user.p_they(), user.p_es(), target.name)),
-                span_userdanger(I18n.T("[]'s punch strikes with force!", user)));
+            target.visible_message(span_danger(I18n.T(Tx.s_powerfist_lets_out_a_weak_hiss, user, user.p_they(), user.p_es(), target.name)),
+                span_userdanger(I18n.T(Tx.s_punch_strikes_with_force, user)));
             return null;
         }
 
-        target.visible_message(span_danger(I18n.T("[]'s powerfist lets out a loud hiss as [] punch[] []!", user, user.p_they(), user.p_es(), target.name)),
-            span_userdanger(I18n.T("You cry out in pain as []'s punch flings you backwards!", user)));
+        target.visible_message(span_danger(I18n.T(Tx.s_powerfist_lets_out_a_loud_hiss, user, user.p_they(), user.p_es(), target.name)),
+            span_userdanger(I18n.T(Tx.you_cry_out_in_pain_as_s, user)));
         Dm.@new<obj_effect_temp_visual_kinetic_blast>(target.loc);
         await target.apply_damage(force * fist_pressure_setting, BRUTE, wound_bonus: CANT_WOUND);
         playsound(this, Dm.resource("sound/items/weapons/resonator_blast.ogg"), 50, TRUE);

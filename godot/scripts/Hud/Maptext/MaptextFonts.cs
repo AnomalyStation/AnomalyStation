@@ -59,7 +59,7 @@ public sealed class MaptextFonts : IMaptextMetrics
 
     /// <summary>A fresh copy of a pixel face's file with its own settings (the menus' and the HUD's sizes snap apart); null when it is not there.</summary>
     public FontFile Copy(MaptextFont font) => Face(font) is FontFile shared
-        ? new FontFile { Data = shared.Data, Antialiasing = shared.Antialiasing, SubpixelPositioning = shared.SubpixelPositioning, Hinting = shared.Hinting, GenerateMipmaps = false }
+        ? new FontFile { Data = shared.Data, Antialiasing = shared.Antialiasing, SubpixelPositioning = shared.SubpixelPositioning, Hinting = shared.Hinting, GenerateMipmaps = false, Fallbacks = shared.Fallbacks }
         : null;
 
     private Font Face(MaptextFont font)
@@ -82,6 +82,18 @@ public sealed class MaptextFonts : IMaptextMetrics
                     Hinting = TextServer.Hinting.None,
                     GenerateMipmaps = false,
                 };
+                // tg's pixel fonts are Latin only: letters they lack come from the fallback files, drawn the same way
+                var fallbacks = new Godot.Collections.Array<Font>();
+                foreach (string fallback in LocaleSetup.FontFallbacks(Files[index]))
+                    fallbacks.Add(new FontFile
+                    {
+                        Data = File.ReadAllBytes(fallback),
+                        Antialiasing = TextServer.FontAntialiasing.None,
+                        SubpixelPositioning = TextServer.SubpixelPositioning.Disabled,
+                        Hinting = TextServer.Hinting.None,
+                        GenerateMipmaps = false,
+                    });
+                file.Fallbacks = fallbacks;
                 face = file;
                 Loaded++;
             }

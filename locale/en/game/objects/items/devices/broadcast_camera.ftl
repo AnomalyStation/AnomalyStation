@@ -1,0 +1,11 @@
+broadcast-name = Broadcast Name
+what-will-be-the-name-of-your = What will be the name of your broadcast?
+broadcast-name-is = Broadcast name is <b>{ $a1 }</b>
+the-microphone-is = The microphone is <b>{ $a1 }</b>
+on = On
+off = Off
+is-now-live = { $a1 } is now LIVE!
+live = live!
+offline = offline
+microphone-activated = microphone activated
+microphone-deactivated = microphone deactivated

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_materials_properties_optional;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,21 +29,21 @@ public partial class datum_material_property_flammability : datum_material_prope
     {
         object sw__1 = value;
         if (Dm.eq(sw__1, 0))
-            return I18n.T("fireproof");
+            return I18n.T(Tx.fireproof);
         else if (Dm.in_to(sw__1, 0, 1))
-            return I18n.T("nonflammable");
+            return I18n.T(Tx.nonflammable);
         else if (Dm.in_to(sw__1, 1, 2))
-            return I18n.T("mostly nonflammable");
+            return I18n.T(Tx.mostly_nonflammable);
         else if (Dm.in_to(sw__1, 2, 3))
-            return I18n.T("slightly fire-resistant");
+            return I18n.T(Tx.slightly_fire_resistant);
         else if (Dm.in_to(sw__1, 3, 4))
-            return I18n.T("flammable");
+            return I18n.T(Tx.flammable);
         else if (Dm.in_to(sw__1, 4, 6))
-            return I18n.T("highly flammable");
+            return I18n.T(Tx.highly_flammable);
         else if (Dm.in_to(sw__1, 6, 8))
-            return I18n.T("extremely flammable");
+            return I18n.T(Tx.extremely_flammable);
         else if (Dm.in_to(sw__1, 8, INFINITY))
-            return I18n.T("insanely flammable");
+            return I18n.T(Tx.insanely_flammable);
         return null;
     }
 
@@ -85,15 +86,15 @@ public partial class datum_material_property_radioactivity : datum_material_prop
         if (Dm.eq(sw__1, 0))
             return null;
         else if (Dm.in_to(sw__1, 0, 2))
-            return I18n.T("slightly radioactive");
+            return I18n.T(Tx.slightly_radioactive);
         else if (Dm.in_to(sw__1, 2, 4))
-            return I18n.T("radioactive");
+            return I18n.T(Tx.radioactive);
         else if (Dm.in_to(sw__1, 4, 6))
-            return I18n.T("highly radioactive");
+            return I18n.T(Tx.highly_radioactive);
         else if (Dm.in_to(sw__1, 6, 8))
-            return I18n.T("extremely radioactive");
+            return I18n.T(Tx.extremely_radioactive);
         else if (Dm.in_to(sw__1, 8, INFINITY))
-            return I18n.T("insanely radioactive");
+            return I18n.T(Tx.insanely_radioactive);
         return null;
     }
 
@@ -130,13 +131,13 @@ public partial class datum_material_property_firestacker : datum_material_proper
     // tg: code/datums/materials/properties/optional.dm:96
     public override object get_descriptor(object value = null)
     {
-        return I18n.T("igniting");
+        return I18n.T(Tx.igniting);
     }
 
     // tg: code/datums/materials/properties/optional.dm:99
     public override object get_tooltip(object value = null)
     {
-        return I18n.T("Applies [] firestacks to affected mobs", value);
+        return I18n.T(Tx.applies_firestacks_to_affected_mobs, value);
     }
 
     // tg: code/datums/materials/properties/optional.dm:102
@@ -176,13 +177,13 @@ public partial class datum_material_property_unholy_bane : datum_material_proper
     // tg: code/datums/materials/properties/optional.dm:128
     public override object get_descriptor(object value = null)
     {
-        return I18n.T("unholy creatures' bane");
+        return I18n.T(Tx.unholy_creatures_bane);
     }
 
     // tg: code/datums/materials/properties/optional.dm:131
     public override object get_tooltip(object value = null)
     {
-        return I18n.T("Deals [] to [] additional burn damage to unholy creatures such as vampires (based on material volume) on contact", Dm.num(value) * 0.5f, Dm.num(value) * 2);
+        return I18n.T(Tx.deals_to_additional_burn_damage_to_unhol, Dm.num(value) * 0.5f, Dm.num(value) * 2);
     }
 
     // tg: code/datums/materials/properties/optional.dm:134
@@ -220,7 +221,7 @@ public partial class datum_material_property_unholy_bane : datum_material_proper
         if (armor_block > 50)
             return;
 
-        to_chat(target, span_userdanger(I18n.T("Contact with [] sears your undead flesh!", @object)));
+        to_chat(target, span_userdanger(I18n.T(Tx.contact_with_sears_your_undead_flesh, @object)));
         playsound(target, SFX_SIZZLE, 33, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
         Waiting.NoSleep(target.apply_damage(burn_damage, BURN, def_zone, armor_block, wound_bonus: 10, attacking_item: @object, attack_direction: get_dir(user, target), wound_clothing: FALSE));
     }
@@ -233,13 +234,13 @@ public partial class datum_material_property_teleporting : datum_material_proper
     // tg: code/datums/materials/properties/optional.dm:168
     public override object get_descriptor(object value = null)
     {
-        return I18n.T("dimensionally unstable");
+        return I18n.T(Tx.dimensionally_unstable);
     }
 
     // tg: code/datums/materials/properties/optional.dm:171
     public override object get_tooltip(object value = null)
     {
-        return I18n.T("Randomly teleports whoever comes into contact with it in a [] tile radius", value);
+        return I18n.T(Tx.randomly_teleports_whoever_comes_into_co, value);
     }
 
     // tg: code/datums/materials/properties/optional.dm:174
@@ -291,13 +292,13 @@ public partial class datum_material_property_penetrating : datum_material_proper
     // tg: code/datums/materials/properties/optional.dm:213
     public override object get_descriptor(object value = null)
     {
-        return I18n.T("dimensionally penetrating");
+        return I18n.T(Tx.dimensionally_penetrating);
     }
 
     // tg: code/datums/materials/properties/optional.dm:216
     public override object get_tooltip(object value = null)
     {
-        return I18n.T("Ignores all means of skin protection when triggering other material effects");
+        return I18n.T(Tx.ignores_all_means_of_skin_protection_whe);
     }
 }
 

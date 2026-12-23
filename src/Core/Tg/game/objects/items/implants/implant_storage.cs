@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_implants_implant_storage;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,7 +36,7 @@ public partial class obj_item_implant_storage : obj_item_implant
         foreach (obj_item stored in Dm.each<obj_item>(contents))
             await stored.add_mob_blood(implantee);
         await atom_storage.remove_all();
-        implantee.visible_message(span_warning(I18n.T("A bluespace pocket opens around [] as it exits [], spewing out its contents and rupturing the surrounding tissue!", this, implantee)));
+        implantee.visible_message(span_warning(I18n.T(Tx.a_bluespace_pocket_opens_around_as_it, this, implantee)));
         await implantee.apply_damage(20, BRUTE, BODY_ZONE_CHEST);
         QDEL_NULL(ref dm_atom_cold.atom_storage);
         return await base.removed(source, silent, special);

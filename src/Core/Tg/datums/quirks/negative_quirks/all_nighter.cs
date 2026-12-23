@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_negative_quirks_all_nighter;
 
 namespace Anomaly.Core.Tg;
 
@@ -131,7 +132,7 @@ public partial class datum_quirk_all_nighter : datum_quirk
         if (!Dm.truthy(all_nighter) && !happy_camper)
         {
             Waiting.NoSleep(quirk_holder.add_mood_event("all_nighter", typeof(datum_mood_event_all_nighter)));
-            to_chat(quirk_holder, span_danger(I18n.T("You start feeling tired again.")));
+            to_chat(quirk_holder, span_danger(I18n.T(Tx.you_start_feeling_tired_again)));
         }
 
         //adjusts bag overlay accordingly

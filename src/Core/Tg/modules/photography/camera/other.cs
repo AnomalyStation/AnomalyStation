@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_photography_camera_other;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,8 +31,8 @@ public partial class obj_item_camera_spooky : obj_item_camera
             }
 
             target.visible_message(
-                span_warning(I18n.T("[] violently flinches!", target)),
-                span_revendanger(I18n.T("You feel your essence draining away from having your picture taken!")));
+                span_warning(I18n.T(Tx.violently_flinches, target)),
+                span_revendanger(I18n.T(Tx.you_feel_your_essence_draining_away_from)));
             await target.apply_damage(rand(10, 15));
         }
     }

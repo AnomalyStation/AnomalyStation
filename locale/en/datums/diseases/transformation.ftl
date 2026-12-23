@@ -1,0 +1,10 @@
+your-mob-has-been-taken-over-by = Your mob has been taken over by a ghost! Appeal your job ban if you want to avoid this in the future!
+your-mob-has-been-claimed-by-death = Your mob has been claimed by death! Appeal your job ban if you want to avoid this in the future!
+your-itches = Your { $a1 } itches.
+you-feel-a-stabbing-pain-in-your = You feel a stabbing pain in your head.
+you-let-go-of-what-you-were = You let go of what you were holding.
+arm = arm
+back = back
+elbow = elbow
+head = head
+leg = leg

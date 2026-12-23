@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_portrait_printer;
 
 namespace Anomaly.Core.Tg;
 
@@ -92,7 +93,7 @@ public partial class datum_computer_file_program_portrait_printer : datum_comput
             return;
         if (Dm.num(computer.stored_paper) < CANVAS_PAPER_COST)
         {
-            to_chat(usr, span_notice(I18n.T("Printing error: Your printer needs at least [] paper to print a canvas.", CANVAS_PAPER_COST)));
+            to_chat(usr, span_notice(I18n.T(Tx.printing_error_your_printer_needs_at_lea, CANVAS_PAPER_COST)));
             return;
         }
 
@@ -104,11 +105,11 @@ public partial class datum_computer_file_program_portrait_printer : datum_comput
         obj_item_canvas new_canvas = chosen_portrait?.spawn_canvas(get_turf(computer.physical));
         if (new_canvas == null)
         {
-            to_chat(usr, span_notice(I18n.T("Printing error: An unknown error has occurred.")));
+            to_chat(usr, span_notice(I18n.T(Tx.printing_error_an_unknown_error_has_occu)));
             return;
         }
         computer.stored_paper = Dm.num(computer.stored_paper) - CANVAS_PAPER_COST;
-        to_chat(usr, span_notice(I18n.T("You have printed [] onto a new canvas.", chosen_portrait.title)));
+        to_chat(usr, span_notice(I18n.T(Tx.you_have_printed_onto_a_new_canvas, chosen_portrait.title)));
         playsound(computer.physical, Dm.resource("sound/machines/printer.ogg"), 100, TRUE);
     }
 
@@ -122,9 +123,9 @@ public partial class datum_computer_file_program_portrait_printer : datum_comput
         var image_file = Dm.@new<datum_computer_file_image>(portrait_icon, Dm.named("display_name", chosen_portrait.title), Dm.named("source_photo_or_painting", chosen_portrait));
         if (!Dm.truthy(computer.store_file(image_file, usr)))
         {
-            to_chat(usr, span_notice(I18n.T("Unable to download [].[].", chosen_portrait.title, image_file.filetype)));
+            to_chat(usr, span_notice(I18n.T(Tx.unable_to_download, chosen_portrait.title, image_file.filetype)));
             return;
         }
-        to_chat(usr, span_notice(I18n.T("Downloaded [].[].", chosen_portrait.title, image_file.filetype)));
+        to_chat(usr, span_notice(I18n.T(Tx.downloaded, chosen_portrait.title, image_file.filetype)));
     }
 }

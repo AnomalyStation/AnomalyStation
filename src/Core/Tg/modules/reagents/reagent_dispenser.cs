@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_reagent_dispenser;
 
 namespace Anomaly.Core.Tg;
 
@@ -76,20 +77,20 @@ public partial class obj_structure_reagent_dispensers : obj_structure
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(can_be_tanked))
-            Dm.append(ref dot, span_notice(I18n.T("Use a sheet of iron to convert this into a plumbing-compatible tank.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.use_a_sheet_of_iron_to_convert)));
         if (Dm.truthy(openable))
         {
             if (!Dm.truthy(leaking))
-                Dm.append(ref dot, span_notice(I18n.T("Its tap looks like it could be <b>wrenched</b> open.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.its_tap_looks_like_it_could_be)));
             else
-                Dm.append(ref dot, span_warning(I18n.T("Its tap is <b>wrenched</b> open!")));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.its_tap_is_wrenched_open)));
         }
         if (Dm.truthy(accepts_rig) && get_dist(user, this) <= 2)
         {
             if (rig != null)
-                Dm.append(ref dot, span_warning(I18n.T("There is some kind of device <b>rigged</b> to the tank!")));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.there_is_some_kind_of_device_rigged)));
             else
-                Dm.append(ref dot, span_notice(I18n.T("It looks like you could <b>rig</b> a device to the tank.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.it_looks_like_you_could_rig_a)));
         }
         return dot;
     }
@@ -116,14 +117,14 @@ public partial class obj_structure_reagent_dispensers : obj_structure
         {
             if (rig != null)
             {
-                balloon_alert(user, I18n.T("another device is in the way!"));
+                balloon_alert(user, I18n.T(Tx.another_device_is_in_the_way));
                 return ITEM_INTERACT_BLOCKING;
             }
             obj_item_assembly_holder holder = (obj_item_assembly_holder)tool;
             if (Dm.locate<obj_item_assembly_igniter>(holder.assemblies) == null)
                 return ITEM_INTERACT_BLOCKING;
 
-            user.balloon_alert_to_viewers(I18n.T("attaching rig..."));
+            user.balloon_alert_to_viewers(I18n.T(Tx.attaching_rig));
             add_fingerprint(user);
             if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: this)) || !Dm.truthy(await user.transferItemToLoc(holder, this)))
                 return ITEM_INTERACT_BLOCKING;
@@ -140,7 +141,7 @@ public partial class obj_structure_reagent_dispensers : obj_structure
             RegisterSignal(this, COMSIG_IGNITER_ACTIVATE, nameof(rig_boom));
             log_bomber(user, Dm.text("attached [] to ", holder.name), this);
             last_rigger = Dm.str(key_name(user)); // GAP(types): tg keeps the mob (see rig_boom)
-            user.balloon_alert_to_viewers(I18n.T("attached rig"));
+            user.balloon_alert_to_viewers(I18n.T(Tx.attached_rig));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -181,10 +182,10 @@ public partial class obj_structure_reagent_dispensers : obj_structure
         await rig.on_found();
         if (QDELETED(this))
             return dot;
-        user.balloon_alert_to_viewers(I18n.T("detaching rig..."));
+        user.balloon_alert_to_viewers(I18n.T(Tx.detaching_rig));
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: this)))
             return dot;
-        user.balloon_alert_to_viewers(I18n.T("detached rig"));
+        user.balloon_alert_to_viewers(I18n.T(Tx.detached_rig));
         user.log_message(Dm.text("detached [] from [].", rig, this), LOG_GAME);
         if (!Dm.truthy(await user.put_in_hands(rig)))
             await rig.forceMove(get_turf(user));
@@ -228,14 +229,14 @@ public partial class obj_structure_reagent_dispensers : obj_structure
         if (Dm.truthy(holder.total_volume))
         {
             if (!Dm.truthy(fuel_amt))
-                visible_message(span_danger(I18n.T("\\The [] ruptures!", this)));
+                visible_message(span_danger(I18n.T(Tx.ruptures, this)));
             // Leave it up to future terrorists to figure out the best way to mix reagents with fuel for a useful boom here
             await chem_splash(loc, null, 2 + floor((holder.total_volume + fuel_amt) / 1000), Dm.list(holder), extra_heat: (fuel_amt / 50), adminlog: (fuel_amt < 25) ? TRUE : FALSE);
         }
 
         if (Dm.truthy(fuel_amt)) // with that done, actually explode
         {
-            visible_message(span_danger(I18n.T("\\The [] explodes!", this)));
+            visible_message(span_danger(I18n.T(Tx.explodes, this)));
             // old code for reference:
             // standard fuel tank = 1000 units = heavy_impact_range = 1, light_impact_range = 5, flame_range = 5
             // big fuel tank = 5000 units = devastation_range = 1, heavy_impact_range = 2, light_impact_range = 7, flame_range = 12
@@ -296,7 +297,7 @@ public partial class obj_structure_reagent_dispensers : obj_structure
         if (!Dm.truthy(openable))
             return FALSE;
         leaking = Dm.not(leaking);
-        balloon_alert(user, I18n.T("[] tap", Dm.truthy(leaking) ? I18n.T("opened") : I18n.T("closed")));
+        balloon_alert(user, I18n.T(Tx.tap, Dm.truthy(leaking) ? I18n.T(Tx.opened) : I18n.T(Tx.closed)));
         user.log_message(Dm.text("[] [].", Dm.truthy(leaking) ? "opened" : "closed", this), LOG_GAME);
         await tank_leak();
         return ITEM_INTERACT_SUCCESS;
@@ -390,11 +391,11 @@ public partial class obj_structure_reagent_dispensers_fueltank : obj_structure_r
         {
             if (Dm.truthy(((datum_reagents)refilling_welder.reagents).has_reagent(typeof(datum_reagent_fuel), refilling_welder.max_fuel)))
             {
-                to_chat(user, span_warning(I18n.T("Your [] is already full!", refilling_welder.name)));
+                to_chat(user, span_warning(I18n.T(Tx.your_is_already_full, refilling_welder.name)));
                 return ITEM_INTERACT_BLOCKING;
             }
             await holder.trans_to(refilling_welder, refilling_welder.max_fuel, transferred_by: user);
-            user.visible_message(span_notice(I18n.T("[] refills [] [].", user, user.p_their(), refilling_welder.name)), span_notice(I18n.T("You refill [].", refilling_welder)));
+            user.visible_message(span_notice(I18n.T(Tx.refills, user, user.p_their(), refilling_welder.name)), span_notice(I18n.T(Tx.you_refill, refilling_welder)));
             playsound(this, Dm.resource("sound/effects/refill.ogg"), 50, TRUE);
             refilling_welder.update_appearance();
             return ITEM_INTERACT_SUCCESS;
@@ -405,23 +406,23 @@ public partial class obj_structure_reagent_dispensers_fueltank : obj_structure_r
         {
             if (Dm.truthy(((datum_reagents)refilling_lighter.reagents).has_reagent(typeof(datum_reagent_fuel), refilling_lighter.maximum_fuel)))
             {
-                to_chat(user, span_warning(I18n.T("Your [] is already full!", refilling_lighter.name)));
+                to_chat(user, span_warning(I18n.T(Tx.your_is_already_full, refilling_lighter.name)));
                 return ITEM_INTERACT_BLOCKING;
             }
             await holder.trans_to(refilling_lighter, refilling_lighter.maximum_fuel, transferred_by: user);
-            user.visible_message(span_notice(I18n.T("[] refills [] [].", user, user.p_their(), refilling_lighter.name)), span_notice(I18n.T("You refill [].", refilling_lighter)));
+            user.visible_message(span_notice(I18n.T(Tx.refills, user, user.p_their(), refilling_lighter.name)), span_notice(I18n.T(Tx.you_refill, refilling_lighter)));
             playsound(this, Dm.resource("sound/effects/refill.ogg"), 25, TRUE);
             return ITEM_INTERACT_SUCCESS;
         }
 
         if (!Dm.truthy(holder.has_reagent(typeof(datum_reagent_fuel))))
         {
-            to_chat(user, span_warning(I18n.T("[] is out of fuel!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_out_of_fuel, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         user.visible_message(
-            span_danger(I18n.T("[] catastrophically fails at refilling [] []!", user, user.p_their(), tool.name)),
-            span_userdanger(I18n.T("That was stupid of you.")));
+            span_danger(I18n.T(Tx.catastrophically_fails_at_refilling, user, user.p_their(), tool.name)),
+            span_userdanger(I18n.T(Tx.that_was_stupid_of_you)));
         log_bomber(user, "detonated a", this, Dm.text("via []", tool.name));
         await boom();
         return ITEM_INTERACT_SUCCESS;
@@ -436,7 +437,7 @@ public partial class obj_structure_reagent_dispensers_wall_peppertank : obj_stru
     {
         object dot = base.Initialize(mapload, __extra);
         if (prob(1))
-            desc = I18n.T("IT'S PEPPER TIME, BITCH!");
+            desc = I18n.T(Tx.its_pepper_time_bitch);
         if (Dm.truthy(mapload))
             Waiting.NoSleep(find_and_mount_on_atom());
         return dot;
@@ -559,11 +560,11 @@ public partial class obj_structure_reagent_dispensers_water_cooler : obj_structu
     {
         object dot = await base.examine(user, __extra);
         if (paper_cups > 1)
-            Dm.append(ref dot, I18n.T("There are [] paper cups left.", paper_cups));
+            Dm.append(ref dot, I18n.T(Tx.there_are_paper_cups_left, paper_cups));
         else if (paper_cups == 1)
-            Dm.append(ref dot, I18n.T("There is one paper cup left."));
+            Dm.append(ref dot, I18n.T(Tx.there_is_one_paper_cup_left));
         else
-            Dm.append(ref dot, I18n.T("There are no paper cups left."));
+            Dm.append(ref dot, I18n.T(Tx.there_are_no_paper_cups_left));
         return dot;
     }
 
@@ -576,7 +577,7 @@ public partial class obj_structure_reagent_dispensers_water_cooler : obj_structu
 
         if (Dm.truthy(tipped))
         {
-            balloon_alert(user, I18n.T("un-tipping..."));
+            balloon_alert(user, I18n.T(Tx.un_tipping));
             if (!Dm.truthy(await do_after(user, 5 * SECONDS, this)))
                 return dot;
             tipped = FALSE;
@@ -586,7 +587,7 @@ public partial class obj_structure_reagent_dispensers_water_cooler : obj_structu
 
         if (Dm.truthy((user as mob_living)?.combat_mode) && our_jug != null)
         {
-            balloon_alert(user, I18n.T("removing jug..."));
+            balloon_alert(user, I18n.T(Tx.removing_jug));
             if (!Dm.truthy(await do_after(user, 8 * SECONDS, this))) // COOLER_JUG_EJECT_TIME
                 return dot;
             await eject_jug(user as mob_living);
@@ -595,10 +596,10 @@ public partial class obj_structure_reagent_dispensers_water_cooler : obj_structu
 
         if (!Dm.truthy(paper_cups))
         {
-            to_chat(user, span_warning(I18n.T("There aren't any cups left!")));
+            to_chat(user, span_warning(I18n.T(Tx.there_arent_any_cups_left)));
             return dot;
         }
-        user.visible_message(span_notice(I18n.T("[] takes a cup from [].", user, this)), span_notice(I18n.T("You take a paper cup from [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.takes_a_cup_from, user, this)), span_notice(I18n.T(Tx.you_take_a_paper_cup_from, this)));
         obj_item_reagent_containers_cup_glass_sillycup new_cup = Dm.@new<obj_item_reagent_containers_cup_glass_sillycup>(get_turf(this));
         await user.put_in_hands(new_cup);
         paper_cups--;
@@ -700,13 +701,13 @@ public partial class obj_structure_reagent_dispensers_water_cooler : obj_structu
     {
         if (Dm.truthy(tipped))
         {
-            balloon_alert(user, I18n.T("it's already tipped!"));
+            balloon_alert(user, I18n.T(Tx.its_already_tipped));
             return null;
         }
 
         if (Dm.truthy(anchored))
         {
-            balloon_alert(user, I18n.T("it's anchored!"));
+            balloon_alert(user, I18n.T(Tx.its_anchored));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
 
@@ -724,12 +725,12 @@ public partial class obj_structure_reagent_dispensers_water_cooler : obj_structu
 
         if (Dm.truthy(tipped))
         {
-            balloon_alert(user, I18n.T("it's tipped!"));
+            balloon_alert(user, I18n.T(Tx.its_tipped));
             return null;
         }
 
         obj_item_reagent_containers_cooler_jug new_jug = (obj_item_reagent_containers_cooler_jug)tool;
-        balloon_alert(user, I18n.T("replacing jug..."));
+        balloon_alert(user, I18n.T(Tx.replacing_jug));
         if (!Dm.truthy(await do_after(user, 8 * SECONDS, this))) // COOLER_JUG_EJECT_TIME
             return null;
 
@@ -741,7 +742,7 @@ public partial class obj_structure_reagent_dispensers_water_cooler : obj_structu
         await eject_jug(user, our_jug);
         our_jug = new_jug;
         await ((datum_reagents)our_jug.reagents).trans_to(reagents, tank_volume);
-        balloon_alert(user, I18n.T("attached"));
+        balloon_alert(user, I18n.T(Tx.attached));
         user.log_message(Dm.text("attached a [] to [] at [] containing ([])", new_jug, this, AREACOORD(this), ((datum_reagents)new_jug.reagents).get_reagent_log_string()), LOG_ATTACK);
         add_fingerprint(user);
         update_appearance();
@@ -756,7 +757,7 @@ public partial class obj_structure_reagent_dispensers_water_cooler : obj_structu
         datum_reagents holder = (datum_reagents)reagents;
         if (Dm.truthy(holder.total_volume))
         {
-            visible_message(span_danger(I18n.T("\\The [] flips on it's side and spills everywhere!", this)));
+            visible_message(span_danger(I18n.T(Tx.flips_on_its_side_and_spills_everywhere, this)));
             await chem_splash(get_turf(this), null, 2 + floor(Dm.num(holder.total_volume) / 1000), Dm.list(holder));
         }
         await eject_jug(throw_away: TRUE);

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_tree;
 
 namespace Anomaly.Core.Tg;
 
@@ -77,8 +78,8 @@ public partial class mob_living_basic_tree : mob_living_basic
         {
             await victim.Paralyze(paralyze_value + boost);
             victim.visible_message(
-                span_danger(I18n.T("[] knocks down []!", this, victim)),
-                span_userdanger(I18n.T("[] knocks you down!", this))
+                span_danger(I18n.T(Tx.knocks_down, this, victim)),
+                span_userdanger(I18n.T(Tx.knocks_you_down, this))
             );
         }
         return dot;

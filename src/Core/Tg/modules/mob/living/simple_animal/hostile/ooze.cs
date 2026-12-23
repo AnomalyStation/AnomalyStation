@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_simple_animal_hostile_ooze;
 
 namespace Anomaly.Core.Tg;
 
@@ -100,7 +101,7 @@ public partial class mob_living_simple_animal_hostile_ooze : mob_living_simple_a
             return TRUE;
         if (Dm.truthy(silent) || !isitem(eat_target)) //Don't bother reporting it for everything
             return FALSE;
-        to_chat(this, span_warning(I18n.T("[] cannot be eaten!", eat_target)));
+        to_chat(this, span_warning(I18n.T(Tx.cannot_be_eaten, eat_target)));
         return FALSE;
     }
 }
@@ -181,7 +182,7 @@ public partial class datum_action_cooldown_metabolicboost : datum_action_cooldow
         await ooze.add_movespeed_modifier(typeof(datum_movespeed_modifier_metabolicboost));
         object timerid = _addtimer(Dm.@new<datum_callback>(this, nameof(HeatUp)), 1 * SECONDS, Dm.bitor(TIMER_STOPPABLE, TIMER_LOOP), file: "code/modules/mob/living/simple_animal/hostile/ooze.dm", line: 177); //Heat up every second
         _addtimer(Dm.@new<datum_callback>(this, nameof(FinishSpeedup), timerid), 6 * SECONDS, file: "code/modules/mob/living/simple_animal/hostile/ooze.dm", line: 178);
-        to_chat(ooze, span_notice(I18n.T("You start feel a lot quicker.")));
+        to_chat(ooze, span_notice(I18n.T(Tx.you_start_feel_a_lot_quicker)));
         active = TRUE;
         ooze.adjust_ooze_nutrition(-10);
     }
@@ -200,7 +201,7 @@ public partial class datum_action_cooldown_metabolicboost : datum_action_cooldow
     {
         var ooze = (mob_living_simple_animal_hostile_ooze)owner;
         ooze.remove_movespeed_modifier(typeof(datum_movespeed_modifier_metabolicboost));
-        to_chat(ooze, span_notice(I18n.T("You start slowing down again.")));
+        to_chat(ooze, span_notice(I18n.T(Tx.you_start_slowing_down_again)));
         deltimer(timerid);
         active = FALSE;
         StartCooldown();
@@ -237,17 +238,17 @@ public partial class datum_action_consume : datum_action
         }
         if (!isliving(ooze.pulling))
         {
-            to_chat(this, span_warning(I18n.T("You need to be pulling a creature for this to work!")));
+            to_chat(this, span_warning(I18n.T(Tx.you_need_to_be_pulling_a_creature)));
             return FALSE;
         }
         var eat_target = (mob_living)ooze.pulling;
-        owner.visible_message(span_warning(I18n.T("[] starts attempting to [] []!", ooze, devour_verb, eat_target)), span_notice(I18n.T("You start attempting to [] [].", devour_verb, eat_target)));
+        owner.visible_message(span_warning(I18n.T(Tx.starts_attempting_to, ooze, devour_verb, eat_target)), span_notice(I18n.T(Tx.you_start_attempting_to, devour_verb, eat_target)));
         if (!Dm.truthy(await do_after(ooze, devour_time, eat_target)))
             return FALSE;
 
         if (!Dm.truthy(Dm.bitand(eat_target.mob_biotypes, MOB_ORGANIC)) || Dm.num(eat_target.stat) == DEAD)
         {
-            to_chat(this, span_warning(I18n.T("This creature isn't to my tastes!")));
+            to_chat(this, span_warning(I18n.T(Tx.this_creature_isnt_to_my_tastes)));
             return FALSE;
         }
         await start_consuming(eat_target);
@@ -262,7 +263,7 @@ public partial class datum_action_consume : datum_action
         await vored_mob.forceMove(owner); ///AAAAAAAAAAAAAAAAAAAAAAHHH!!!
         RegisterSignal(vored_mob, COMSIG_QDELETING, nameof(stop_consuming));
         playsound(owner, Dm.resource("sound/items/eatfood.ogg"), rand(30, 50), TRUE);
-        owner.visible_message(span_warning(I18n.T("[] []s []!", owner, devour_verb, target)), span_notice(I18n.T("You [] [].", devour_verb, target)));
+        owner.visible_message(span_warning(I18n.T(Tx.s, owner, devour_verb, target)), span_notice(I18n.T(Tx.you, devour_verb, target)));
         START_PROCESSING(SSprocessing, this);
         await build_all_button_icons(Dm.bitor(UPDATE_BUTTON_NAME, UPDATE_BUTTON_ICON));
     }
@@ -277,7 +278,7 @@ public partial class datum_action_consume : datum_action
             return;
         Waiting.NoSleep(vored_mob.forceMove(get_turf(owner)));
         playsound(get_turf(owner), Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
-        owner.visible_message(span_warning(I18n.T("[] pukes out []!", owner, vored_mob)), span_notice(I18n.T("You puke out [].", vored_mob)));
+        owner.visible_message(span_warning(I18n.T(Tx.pukes_out, owner, vored_mob)), span_notice(I18n.T(Tx.you_puke_out, vored_mob)));
         UnregisterSignal(vored_mob, COMSIG_QDELETING);
         vored_mob = null;
         Waiting.Detach(build_all_button_icons(Dm.bitor(UPDATE_BUTTON_NAME, UPDATE_BUTTON_ICON)));
@@ -311,13 +312,13 @@ public partial class datum_action_consume : datum_action
     {
         if (vored_mob != null)
         {
-            name = I18n.T("Eject Mob");
-            desc = I18n.T("Eject the mob you're currently consuming.");
+            name = I18n.T(Tx.eject_mob);
+            desc = I18n.T(Tx.eject_the_mob_youre_currently_consuming);
         }
         else
         {
-            name = I18n.T("Consume");
-            desc = I18n.T("Consume a mob that you are dragging to gain nutrition from them.");
+            name = I18n.T(Tx.consume);
+            desc = I18n.T(Tx.consume_a_mob_that_you_are_dragging);
         }
         base.update_button_name(button, force, __extra);
     }
@@ -360,7 +361,7 @@ public partial class datum_action_cooldown_globules : datum_action_cooldown
         var oozy_owner = owner as mob_living_simple_animal_hostile_ooze;
         if (oozy_owner != null && oozy_owner.ooze_nutrition < 5)
         {
-            to_chat(oozy_owner, span_warning(I18n.T("You need at least 5 nutrition to launch a mending globule.")));
+            to_chat(oozy_owner, span_warning(I18n.T(Tx.you_need_at_least_5_nutrition_to)));
             return null;
         }
         object dot = await base.set_click_ability(on_who);
@@ -368,7 +369,7 @@ public partial class datum_action_cooldown_globules : datum_action_cooldown
             return dot;
 
         oozy_owner?.adjust_ooze_nutrition(-5);
-        to_chat(on_who, span_notice(I18n.T("You prepare to launch a mending globule. <B>Left-click to fire at a target!</B>")));
+        to_chat(on_who, span_notice(I18n.T(Tx.you_prepare_to_launch_a_mending_globule)));
         return dot;
     }
 
@@ -384,7 +385,7 @@ public partial class datum_action_cooldown_globules : datum_action_cooldown
         {
             var oozy_owner = owner as mob_living_simple_animal_hostile_ooze;
             oozy_owner?.adjust_ooze_nutrition(5);
-            to_chat(on_who, span_notice(I18n.T("You stop preparing your mending globules.")));
+            to_chat(on_who, span_notice(I18n.T(Tx.you_stop_preparing_your_mending_globules)));
         }
         return dot;
     }
@@ -401,8 +402,8 @@ public partial class datum_action_cooldown_globules : datum_action_cooldown
         // for passing into aim_projectile, so we'll handle it here instead.
         // We just need to make sure Pre-activate and Activate return TRUE so we make it this far
         clicker.visible_message(
-            span_nicegreen(I18n.T("[] launches a mending globule!", clicker)),
-            span_notice(I18n.T("You launch a mending globule.")));
+            span_nicegreen(I18n.T(Tx.launches_a_mending_globule, clicker)),
+            span_notice(I18n.T(Tx.you_launch_a_mending_globule)));
 
         (clicker as mob_living_simple_animal_hostile_ooze)?.adjust_ooze_nutrition(-5);
 
@@ -463,11 +464,11 @@ public partial class datum_action_cooldown_gel_cocoon : datum_action_cooldown
         var ooze = owner as mob_living_simple_animal_hostile_ooze_grapes;
         if (!iscarbon(ooze.pulling))
         {
-            to_chat(this, span_warning(I18n.T("You need to be pulling an intelligent enough creature to assist it with a cocoon!")));
+            to_chat(this, span_warning(I18n.T(Tx.you_need_to_be_pulling_an_intelligent)));
             return FALSE;
         }
         // tg names the action's own target (the ooze) here, not the pulled mob
-        owner.visible_message(span_nicegreen(I18n.T("[] starts attempting to put [] into a gel cocoon!", ooze, target)), span_notice(I18n.T("You start attempting to put [] into a gel cocoon.", target)));
+        owner.visible_message(span_nicegreen(I18n.T(Tx.starts_attempting_to_put_into_a_gel, ooze, target)), span_notice(I18n.T(Tx.you_start_attempting_to_put_into_a, target)));
         if (!Dm.truthy(await do_after(ooze, 1.5f * SECONDS, target: ooze.pulling)))
             return FALSE;
 
@@ -493,7 +494,7 @@ public partial class datum_action_cooldown_gel_cocoon : datum_action_cooldown
     {
         var cocoon = Dm.@new<obj_structure_gel_cocoon>(get_turf(target));
         await cocoon.insert_target(target);
-        owner.visible_message(span_nicegreen(I18n.T("[] has put [] into a gel cocoon!", owner, target)), span_notice(I18n.T("You put [] into a gel cocoon.", target)));
+        owner.visible_message(span_nicegreen(I18n.T(Tx.has_put_into_a_gel_cocoon, owner, target)), span_notice(I18n.T(Tx.you_put_into_a_gel_cocoon, target)));
     }
 }
 
@@ -512,8 +513,8 @@ public partial class obj_structure_gel_cocoon : obj_structure
     public override async DmTask<object> container_resist_act(mob_living user = null, params object[] __extra)
     {
         object dot = await base.container_resist_act(user, __extra);
-        user.visible_message(span_notice(I18n.T("You see [] breaking out of []!", user, this)),
-            span_notice(I18n.T("You start tearing the soft tissue of the gel cocoon")));
+        user.visible_message(span_notice(I18n.T(Tx.you_see_breaking_out_of, user, this)),
+            span_notice(I18n.T(Tx.you_start_tearing_the_soft_tissue_of)));
         if (!Dm.truthy(await do_after(user, 1.5f * SECONDS, target: this)))
             return FALSE;
         await dump_inhabitant();
@@ -537,7 +538,7 @@ public partial class obj_structure_gel_cocoon : obj_structure
         await inhabitant.forceMove(get_turf(this));
         playsound(get_turf(inhabitant), Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
         await inhabitant.Paralyze(10);
-        inhabitant.visible_message(span_warning(I18n.T("[] falls out of []!", inhabitant, this)), span_notice(I18n.T("You fall out of [].", this)));
+        inhabitant.visible_message(span_warning(I18n.T(Tx.falls_out_of, inhabitant, this)), span_notice(I18n.T(Tx.you_fall_out_of, this)));
         if (Dm.truthy(destroy_after))
             qdel(this);
     }

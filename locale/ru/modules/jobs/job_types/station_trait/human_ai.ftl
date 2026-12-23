@@ -1,0 +1,10 @@
+# machine draft
+prefix-your-message-with-b-to-speak = <b>Добавьте к сообщению префикс :b, чтобы говорить с киборгами.</b>
+# machine draft
+notably-if-absolutely-necessary-you-can = Примечательно, что при крайней необходимости вы можете гнуть или даже нарушать набор законов ради собственного выживания, а киборги подчиняются непосредственно вам.
+# machine draft
+laws = ЗАКОНЫ:
+# machine draft
+not-in-the-sat = не на спутнике!
+# machine draft
+unpacking = распаковка...

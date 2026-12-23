@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha_mecha_parts;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,10 +24,10 @@ public partial class obj_item_mecha_parts : obj_item
         attach_right ??= FALSE;
         if (!Dm.truthy(await user.transferItemToLoc(this, M)))
         {
-            to_chat(user, span_warning(I18n.T("\\The [] is stuck to your hand, you cannot put it in \\the []!", this, M)));
+            to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand_you_cannot, this, M)));
             return ITEM_INTERACT_BLOCKING;
         }
-        user.visible_message(span_notice(I18n.T("[] attaches [] to [].", user, this, M)), span_notice(I18n.T("You attach [] to [].", this, M)));
+        user.visible_message(span_notice(I18n.T(Tx.attaches_to, user, this, M)), span_notice(I18n.T(Tx.you_attach_to, this, M)));
         return ITEM_INTERACT_SUCCESS;
     }
 }

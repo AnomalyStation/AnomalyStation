@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_machinery_monkeyrecycler;
 
 namespace Anomaly.Core.Tg;
 
@@ -62,7 +63,7 @@ public partial class obj_machinery_monkey_recycler : obj_machinery
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(in_range(user, this)) || isobserver(user))
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads: Producing <b>[]</b> cubes for every monkey inserted.", cube_production)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_producing_cubes, cube_production)));
         return dot;
     }
 
@@ -128,7 +129,7 @@ public partial class obj_machinery_monkey_recycler : obj_machinery
         await use_energy(active_power_usage);
         stored_matter += cube_production;
         _addtimer(Dm.@new<datum_callback>(this, nameof(pixel_x__varset), base_pixel_x), 0, file: "code/modules/food_and_drinks/machinery/monkeyrecycler.dm", line: 80);
-        _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.to_chat), user, span_notice(I18n.T("The machine now has [] monkey[] worth of material stored.", stored_matter, Dm.num(stored_matter) == 1 ? "" : "s"))), 0, file: "code/modules/food_and_drinks/machinery/monkeyrecycler.dm", line: 81);
+        _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.to_chat), user, span_notice(I18n.T(Tx.the_machine_now_has_monkey_worth_of, stored_matter, Dm.num(stored_matter) == 1 ? "" : "s"))), 0, file: "code/modules/food_and_drinks/machinery/monkeyrecycler.dm", line: 81);
     }
 
     /// VARSET_CALLBACK(src, pixel_x, base_pixel_x)'s target: ___callbackvarset's datum branch (varset_callback.dm:8-23) for this var.
@@ -151,10 +152,10 @@ public partial class obj_machinery_monkey_recycler : obj_machinery
                 Dm.@new<obj_item_food_monkeycube>(loc);
                 stored_matter--;
             }
-            to_chat(user, span_notice(I18n.T("The machine's display flashes that it has [] monkeys worth of material left.", stored_matter)));
+            to_chat(user, span_notice(I18n.T(Tx.the_machines_display_flashes_that_it_has, stored_matter)));
         }
         else
-            to_chat(user, span_danger(I18n.T("The machine needs at least 1 monkey worth of material to produce a monkey cube. It currently has [].", stored_matter)));
+            to_chat(user, span_danger(I18n.T(Tx.the_machine_needs_at_least_1_monkey, stored_matter)));
         return null;
     }
 

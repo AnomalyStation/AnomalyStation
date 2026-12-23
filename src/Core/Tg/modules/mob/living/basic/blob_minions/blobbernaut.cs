@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_blob_minions_blobbernaut;
 
 namespace Anomaly.Core.Tg;
 
@@ -199,10 +200,10 @@ public partial class mob_living_basic_blob_minion_blobbernaut_minion : mob_livin
         health = maxHealth / 2; // Start out injured to encourage not beelining away from the blob
         Dm.output_to(this, Dm.sound(Dm.resource("sound/effects/blob/blobattack.ogg")));
         Dm.output_to(this, Dm.sound(Dm.resource("sound/effects/blob/attackblob.ogg")));
-        to_chat(this, span_infoplain(I18n.T("You are powerful, hard to kill, and slowly regenerate near nodes and cores, [] or if the factory that made you is killed.", span_cult_large(I18n.T("but will slowly die if not near the blob")))));
-        to_chat(this, span_infoplain(I18n.T("You can communicate with other blobbernauts and overminds <b>telepathically</b> by attempting to speak normally")));
-        to_chat(this, span_infoplain(I18n.T("Your overmind's blob reagent is: <b><font color=\"[]\">[]</b></font>!", blobstrain.color, blobstrain.name)));
-        to_chat(this, span_infoplain(I18n.T("The <b><font color=\"[]\">[]</b></font> reagent []", blobstrain.color, blobstrain.name, Dm.truthy(blobstrain.shortdesc) ? Dm.str(blobstrain.shortdesc) : Dm.str(blobstrain.description))));
+        to_chat(this, span_infoplain(I18n.T(Tx.you_are_powerful_hard_to_kill_and, span_cult_large(I18n.T(Tx.but_will_slowly_die_if_not_near)))));
+        to_chat(this, span_infoplain(I18n.T(Tx.you_can_communicate_with_other_blobberna)));
+        to_chat(this, span_infoplain(I18n.T(Tx.your_overminds_blob_reagent_is, blobstrain.color, blobstrain.name)));
+        to_chat(this, span_infoplain(I18n.T(Tx.the_reagent, blobstrain.color, blobstrain.name, Dm.truthy(blobstrain.shortdesc) ? Dm.str(blobstrain.shortdesc) : Dm.str(blobstrain.description))));
     }
 
     /// Called by our factory to inform us that it's not going to support us financially any more

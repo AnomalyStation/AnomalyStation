@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_bakeable;
 
 namespace Anomaly.Core.Tg;
 
@@ -161,8 +162,8 @@ public partial class datum_component_bakeable : datum_component
         if (Dm.truthy(positive_result))
         {
             used_oven.visible_message(
-                span_notice(I18n.T("You smell something great coming from [].", used_oven)),
-                blind_message: span_notice(I18n.T("You smell something great...")),
+                span_notice(I18n.T(Tx.you_smell_something_great_coming_from, used_oven)),
+                blind_message: span_notice(I18n.T(Tx.you_smell_something_great)),
                 ignored_mobs: asomnia_hadders);
             // BLACKBOX_LOG_FOOD_MADE(baked_result.type): SSblackbox.record_feedback("tally", "food_made", 1, type) (__DEFINES/food.dm)
             SSblackbox.record_feedback("tally", "food_made", 1, baked_result.type);
@@ -170,8 +171,8 @@ public partial class datum_component_bakeable : datum_component
         else
         {
             used_oven.visible_message(
-                span_warning(I18n.T("You smell a burnt smell coming from [].", used_oven)),
-                blind_message: span_warning(I18n.T("You smell a burnt smell...")),
+                span_warning(I18n.T(Tx.you_smell_a_burnt_smell_coming_from, used_oven)),
+                blind_message: span_warning(I18n.T(Tx.you_smell_a_burnt_smell)),
                 ignored_mobs: asomnia_hadders);
         }
         if (Dm.truthy(parent._listen_lookup?[COMSIG_ITEM_BAKED]))
@@ -191,9 +192,9 @@ public partial class datum_component_bakeable : datum_component
             if (Dm.truthy(positive_result))
             {
                 if (Dm.eq(Dm.initial(bake_result, (atom a) => a.gender), PLURAL))
-                    Dm.append(ref examine_list, span_notice(I18n.T("[] can be [] into some [].", parent, span_bold(I18n.T("baked")), Dm.initial(bake_result, (atom a) => a.name))));
+                    Dm.append(ref examine_list, span_notice(I18n.T(Tx.can_be_into_some, parent, span_bold(I18n.T(Tx.baked)), Dm.initial(bake_result, (atom a) => a.name))));
                 else
-                    Dm.append(ref examine_list, span_notice(I18n.T("[] can be [] into \\a [].", parent, span_bold(I18n.T("baked")), Dm.initial(bake_result, (atom a) => a.name))));
+                    Dm.append(ref examine_list, span_notice(I18n.T(Tx.can_be_into, parent, span_bold(I18n.T(Tx.baked)), Dm.initial(bake_result, (atom a) => a.name))));
             }
             return;
         }
@@ -201,11 +202,11 @@ public partial class datum_component_bakeable : datum_component
         if (Dm.truthy(positive_result))
         {
             if (current_bake_time <= required_bake_time * 0.75f)
-                Dm.append(ref examine_list, span_notice(I18n.T("[] probably needs to be baked a bit longer!", parent)));
+                Dm.append(ref examine_list, span_notice(I18n.T(Tx.probably_needs_to_be_baked_a_bit, parent)));
             else if (current_bake_time <= required_bake_time)
-                Dm.append(ref examine_list, span_notice(I18n.T("[] seems to be almost finished baking!", parent)));
+                Dm.append(ref examine_list, span_notice(I18n.T(Tx.seems_to_be_almost_finished_baking, parent)));
         }
         else
-            Dm.append(ref examine_list, span_danger(I18n.T("[] should probably not be put in the oven.", parent)));
+            Dm.append(ref examine_list, span_danger(I18n.T(Tx.should_probably_not_be_put_in_the, parent)));
     }
 }

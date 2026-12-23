@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_area_based_godmode;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,9 +25,9 @@ public partial class datum_component_area_based_godmode : datum_component
     public const string MAP_ALLOW_AREA_SUBTYPES = "allow_area_subtypes";
 
     // tg: code/datums/components/area_based_godmode.dm:3
-    public static string DEFAULT_GAIN_MESSAGE => span_big(span_green(I18n.T("You are now invulnerable.")));
+    public static string DEFAULT_GAIN_MESSAGE => span_big(span_green(I18n.T(Tx.you_are_now_invulnerable)));
     // tg: code/datums/components/area_based_godmode.dm:4
-    public static string DEFAULT_LOSE_MESSAGE => span_big(span_red(I18n.T("You are no longer invulnerable.")));
+    public static string DEFAULT_LOSE_MESSAGE => span_big(span_red(I18n.T(Tx.you_are_no_longer_invulnerable)));
 
     // tg: code/datums/components/area_based_godmode.dm:28
     [DmParams("area_type", "allow_area_subtypes", "gain_message", "lose_message")]

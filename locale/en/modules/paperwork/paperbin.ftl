@@ -1,0 +1,10 @@
+the-stack-of-paper-collapses = The stack of paper collapses!
+you-take-out-of = You take { $a1 } out of { $a2 }.
+is-empty = { $a1 } is empty!
+you-put-in = You put { $a1 } in { $a2 }.
+it-contains = It contains { $a1 }.
+papers = { $a1 } papers
+one-paper = one paper
+it-doesnt-contain-anything = It doesn't contain anything.
+wont-fit-into = { $a1 } won't fit into { $a2 }.
+you-slice-the-cable-from = You slice the cable from { $a1 }.

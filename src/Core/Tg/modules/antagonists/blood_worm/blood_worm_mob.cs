@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blood_worm_blood_worm_mob;
 
 namespace Anomaly.Core.Tg;
 
@@ -246,12 +247,12 @@ public partial class mob_living_basic_blood_worm : mob_living_basic
         if (!already_ejecting && cached_blood_volume <= get_eject_volume_threshold())
         {
             // Sent before leave_host() for the correct message order in chat
-            to_chat_self(span_userdanger(I18n.T("You run out of blood to control your host with!")));
+            to_chat_self(span_userdanger(I18n.T(Tx.you_run_out_of_blood_to_control)));
 
             leave_host();
 
             // Has to be sent after the forceMove() in leave_host()
-            balloon_alert_self(I18n.T("out_of_blood!"));
+            balloon_alert_self(I18n.T(Tx.out_of_blood));
         }
     }
 
@@ -268,8 +269,8 @@ public partial class mob_living_basic_blood_worm : mob_living_basic
             return;
         }
         await revive(HEAL_ALL);
-        to_chat(reviver, span_userdanger(I18n.T("[] resists the control of the injector!", this)));
-        balloon_alert(reviver, I18n.T("can't control!"));
+        to_chat(reviver, span_userdanger(I18n.T(Tx.resists_the_control_of_the_injector, this)));
+        balloon_alert(reviver, I18n.T(Tx.cant_control));
     }
 }
 

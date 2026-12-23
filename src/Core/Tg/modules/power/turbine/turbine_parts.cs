@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_turbine_turbine_parts;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,16 +25,16 @@ public partial class obj_item_turbine_parts : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("This is a tier [] turbine part, rated for [] rpm and [] K.", current_tier, get_tier_value(TURBINE_MAX_RPM), get_tier_value(TURBINE_MAX_TEMP))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.this_is_a_tier_turbine_part_rated, current_tier, get_tier_value(TURBINE_MAX_RPM), get_tier_value(TURBINE_MAX_TEMP))));
 
         DmList required_parts = get_tier_upgrades() as DmList;
         if (Dm.truthy(length(required_parts)))
         {
             Type material = required_parts[TURBINE_UPGRADE_PART] as Type;
-            Dm.append(ref dot, span_notice(I18n.T("Can be upgraded with [] [] sheets.", required_parts[TURBINE_UPGRADE_AMOUNT], Dm.initial(material, (obj_item_stack p) => p.name))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.can_be_upgraded_with_sheets, required_parts[TURBINE_UPGRADE_AMOUNT], Dm.initial(material, (obj_item_stack p) => p.name))));
         }
         else
-            Dm.append(ref dot, span_notice(I18n.T("Is already at max tier.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.is_already_at_max_tier)));
         return dot;
     }
 
@@ -96,21 +97,21 @@ public partial class obj_item_turbine_parts : obj_item
         DmList required_parts = get_tier_upgrades() as DmList;
         if (!Dm.truthy(length(required_parts)))
         {
-            balloon_alert(user, I18n.T("already at max tier!"));
+            balloon_alert(user, I18n.T(Tx.already_at_max_tier));
             return ITEM_INTERACT_FAILURE;
         }
 
         obj_item_stack_sheet material = tool as obj_item_stack_sheet;
         if (!Dm.istype(material, required_parts[TURBINE_UPGRADE_PART] as Type))
         {
-            balloon_alert(user, I18n.T("incorrect part!"));
+            balloon_alert(user, I18n.T(Tx.incorrect_part));
             return ITEM_INTERACT_FAILURE;
         }
 
         object amount = required_parts[TURBINE_UPGRADE_AMOUNT];
         if (Dm.num(material.amount) < Dm.num(amount))
         {
-            balloon_alert(user, I18n.T("requires [] sheets!", amount));
+            balloon_alert(user, I18n.T(Tx.requires_sheets, amount));
             return ITEM_INTERACT_FAILURE;
         }
 

@@ -4083,3 +4083,38 @@ resource: a picture's recipe sent in a window's data (the preferences' Antagonis
 Tests: `Protocol/ProtocolV124Tests` (the bit and the flag round-trip), `Motion/BlobMotionTests` (the crew stop, a blob creature passes, a
 wall stays a wall), `Integration/MispredictReproTests.WalkingIntoABlobTileAndABlobCreaturePassingItArePredicted` (no correction walking
 into a blob tile, nor walking through it with `PASSBLOB`).
+
+## 129. Version 125 (D476: game text in the client's language)
+
+`ProtocolVersion.Current` is 125 (`MessagesV125.cs`, `Codec.V125.cs`). Two additions, both for localization
+(`docs/ai/specs/localization.md` 3.4).
+
+`ActionKind.Language` (35, client to server, Control) carries one byte, `ActionMessage.Localized`: 1 when the client shows
+a language other than English, else 0; any other value, or the flag on another action, is a protocol error. The client
+sends it once the game is playing and again whenever its language changes (`PlaySession.ShowsAnotherLanguage`).
+
+`MessageId.KeyedText` (50, server to client, Control) is a `ServerText` (its type and its HTML, unchanged English)
+followed by up to `TextRecords.MaxRuns` (32) runs. A run names a part of the line's HTML and gives the record behind
+it, without repeating any text the client already has:
+
+- the part, as a varuint: its place in the walk over the line. `LocaleHtml.Translate` with a lookup that answers
+  nothing asks about the parts of a line in a fixed order (the whole line, the inside of each element, each run of
+  text), and both sides walk with that same code, so the place identifies the part;
+- the text's key, 8 bytes: `TextKey.Hash`, a 64-bit FNV-1a hash of the key's id (`game/objects/items/tools/crowbar/you-start-prying-with`,
+  the group and the name of its entry in `locale/en`). The client hashes the same ids; a core test
+  (`TextKeyTests`) fails if two keys ever share a hash;
+- the arguments. An argument has a kind (`TextArgKind`: `Raw` never translated, `Name` an atom's bare name with
+  its gender, `Number` with its value as a single, `Nested` a text of the game with its own record, at most
+  `TextRecords.MaxDepth` (3) deep) and its English text.
+
+The server records while a connected client asks (`I18n.SetRecording` on the world, off again when the last one leaves); while it does, `I18n.T` remembers each text it
+makes by a key with that key and its arguments, found again by the text's value, so the code that wraps a text in spans needs no
+change. A line going to a session that asked is walked as HTML (`LocaleHtml.Translate` with a lookup that only observes) and each
+part that is a recorded text becomes a run. A session that did not ask is sent the plain `ServerText`, as before, so an
+English client pays nothing. Only chat lines, `Output` lines and balloon alerts carry records; replicated names,
+tooltips and runechat do not.
+
+The client (`Loc.Html`) renders its language's text of the key with the arguments, a name in the form
+the text asks for, and falls back to whole-text lookup and then to English for a part it has no translation of.
+
+Tests: `Protocol/ProtocolV125Tests`, `Integration/KeyedTextGameplayTests`, `Locale/I18nRecordTests` and `Locale/TextKeyTests` (core).

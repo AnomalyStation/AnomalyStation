@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_spiderwebs;
 
 namespace Anomaly.Core.Tg;
 
@@ -99,10 +100,10 @@ public partial class obj_structure_spider_stickyweb : obj_structure_spider
             return dot;
         if (!HAS_TRAIT(user, TRAIT_WEB_WEAVER))
             return dot;
-        loc.balloon_alert_to_viewers(I18n.T("weaving..."));
+        loc.balloon_alert_to_viewers(I18n.T(Tx.weaving));
         if (!Dm.truthy(await do_after(user, 2 * SECONDS)))
         {
-            loc.balloon_alert(user, I18n.T("interrupted!"));
+            loc.balloon_alert(user, I18n.T(Tx.interrupted));
             return dot;
         }
         qdel(this);
@@ -149,7 +150,7 @@ public partial class obj_structure_spider_stickyweb : obj_structure_spider
         if (Dm.num(victim.get_stamina_loss()) > 90)
         {
             if (victim.body_position != LYING_DOWN)
-                to_chat(victim, span_warning(I18n.T("You trip over \\the [] due to exhaustion!", this)));
+                to_chat(victim, span_warning(I18n.T(Tx.you_trip_over_due_to_exhaustion, this)));
 
             await victim.SetKnockdown(3 * SECONDS);
             return;
@@ -157,7 +158,7 @@ public partial class obj_structure_spider_stickyweb : obj_structure_spider
 
         if (prob(25))
         {
-            loc.balloon_alert(victim, I18n.T("stuck in web!"));
+            loc.balloon_alert(victim, I18n.T(Tx.stuck_in_web));
             victim.Shake(duration: 0.2f * SECONDS);
         }
 
@@ -240,8 +241,8 @@ public partial class obj_structure_spider_cocoon : obj_structure_spider
     {
         float breakout_time = 600;
         user.change_next_special_move(CLICK_CD_BREAKOUT);
-        to_chat(user, span_notice(I18n.T("You struggle against the tight bonds... (This will take about [].)", DisplayTimeText(breakout_time))));
-        visible_message(span_notice(I18n.T("You see something struggling and writhing in \\the []!", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_struggle_against_the_tight_bonds_thi, DisplayTimeText(breakout_time))));
+        visible_message(span_notice(I18n.T(Tx.you_see_something_struggling_and_writhin, this)));
         if (Dm.truthy(await do_after(user, breakout_time, target: this)))
         {
             if (user == null || IS_UNCONSCIOUS_OR_CRIT(user) || user.loc != this)
@@ -255,7 +256,7 @@ public partial class obj_structure_spider_cocoon : obj_structure_spider
     public override object Destroy(float? force = null)
     {
         turf T = get_turf(this);
-        visible_message(span_warning(I18n.T("\\The [] splits open.", this)));
+        visible_message(span_warning(I18n.T(Tx.splits_open, this)));
         foreach (atom_movable A in Dm.each<atom_movable>(contents.Copy()))
             Waiting.NoSleep(A.forceMove(T));
         return base.Destroy(force);

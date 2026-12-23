@@ -10,6 +10,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_internal_cyberimp_augments_internal;
 
 namespace Anomaly.Core.Tg;
 
@@ -121,7 +122,7 @@ public partial class obj_item_organ_cyberimp_brain : obj_item_organ_cyberimp
         if (emp_stun_duration > 0)
         {
             await owner.Stun(emp_stun_duration / Dm.num(severity));
-            to_chat(owner, span_warning(I18n.T("Your body seizes up!")));
+            to_chat(owner, span_warning(I18n.T(Tx.your_body_seizes_up)));
         }
         return dot;
     }
@@ -139,7 +140,7 @@ public partial class obj_item_organ_cyberimp_brain_anti_drop : obj_item_organ_cy
             DmList hold_list = owner.get_empty_held_indexes() as DmList;
             if (LAZYLEN(hold_list) == owner.held_items.len)
             {
-                to_chat(owner, span_notice(I18n.T("You are not holding any items, your hands relax...")));
+                to_chat(owner, span_notice(I18n.T(Tx.you_are_not_holding_any_items_your)));
                 active = FALSE;
                 return null;
             }
@@ -148,7 +149,7 @@ public partial class obj_item_organ_cyberimp_brain_anti_drop : obj_item_organ_cy
                 if (held_item == null)
                     continue;
                 stored_items.Add(held_item);
-                to_chat(owner, span_notice(I18n.T("Your []'s grip tightens.", owner.get_held_index_name(owner.get_held_index_of_item(held_item)))));
+                to_chat(owner, span_notice(I18n.T(Tx.your_s_grip_tightens, owner.get_held_index_name(owner.get_held_index_of_item(held_item)))));
                 ADD_TRAIT(held_item, TRAIT_NODROP, IMPLANT_TRAIT);
                 RegisterSignal(held_item, COMSIG_ITEM_DROPPED, nameof(on_held_item_dropped));
             }
@@ -156,7 +157,7 @@ public partial class obj_item_organ_cyberimp_brain_anti_drop : obj_item_organ_cy
         else
         {
             release_items();
-            to_chat(owner, span_notice(I18n.T("Your hands relax...")));
+            to_chat(owner, span_notice(I18n.T(Tx.your_hands_relax)));
         }
         return null;
     }
@@ -178,7 +179,7 @@ public partial class obj_item_organ_cyberimp_brain_anti_drop : obj_item_organ_cy
                 return dot; // a runtime in tg: pick() from an empty oview (no usr to see from) ends the proc
             throw_target = pick(seen) as atom;
             await stored_item.throw_at(throw_target, range, 2);
-            to_chat(owner, span_warning(I18n.T("Your [] spasms and throws \\the []!", owner.get_held_index_name(owner.get_held_index_of_item(stored_item)), stored_item)));
+            to_chat(owner, span_warning(I18n.T(Tx.your_spasms_and_throws, owner.get_held_index_name(owner.get_held_index_of_item(stored_item)), stored_item)));
         }
         stored_items = Dm.list();
         return dot;
@@ -280,7 +281,7 @@ public partial class obj_item_organ_cyberimp_brain_anti_stun : obj_item_organ_cy
     public virtual void implant_ready()
     {
         if (owner != null)
-            to_chat(owner, span_purple(I18n.T("Your rebooter implant is ready.")));
+            to_chat(owner, span_purple(I18n.T(Tx.your_rebooter_implant_is_ready)));
     }
 
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_internal.dm:229
@@ -333,12 +334,12 @@ public partial class obj_item_organ_cyberimp_brain_connector : obj_item_organ_cy
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_internal.dm:256
     public override async DmTask<object> ui_action_click(mob user = null, object actiontype = null)
     {
-        to_chat(owner, span_warning(I18n.T("You start fiddling around with []...", this)));
+        to_chat(owner, span_warning(I18n.T(Tx.you_start_fiddling_around_with, this)));
         playsound(owner, Dm.resource("sound/items/taperecorder/tape_flip.ogg"), 20, vary: TRUE); // asmr
 
         if (!Dm.truthy(await do_after(owner, 1.5f * SECONDS, owner))) // othwerwise it doesnt appear
         {
-            to_chat(owner, span_warning(I18n.T("You were interrupted!")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_were_interrupted)));
             return null;
         }
 
@@ -347,7 +348,7 @@ public partial class obj_item_organ_cyberimp_brain_connector : obj_item_organ_cy
             // tg passes the slot name ORGAN_SLOT_BRAIN to get_organ_by_type, which finds no organ: remove_brain gets null
             obj_item_organ_brain holy_shit_my_brain = await remove_brain(owner.get_organ_by_type(ORGAN_SLOT_BRAIN) as obj_item_organ_brain) as obj_item_organ_brain;
             if (holy_shit_my_brain != null)
-                to_chat(owner, span_warning(I18n.T("You take [] out of []. You stare at it for a moment in confusion.", holy_shit_my_brain, this)));
+                to_chat(owner, span_warning(I18n.T(Tx.you_take_out_of_you_stare_at, holy_shit_my_brain, this)));
             return null;
         }
 
@@ -357,7 +358,7 @@ public partial class obj_item_organ_cyberimp_brain_connector : obj_item_organ_cy
             if (held is obj_item_skillchip skillchip)
                 await insert_skillchip(skillchip);
             else
-                to_chat(owner, span_warning(I18n.T("You try to insert [] into [], but it won't fit!", owner.get_active_held_item(), this))); // make it kill you if you shove a crayon inside or something
+                to_chat(owner, span_warning(I18n.T(Tx.you_try_to_insert_into_but_it, owner.get_active_held_item(), this))); // make it kill you if you shove a crayon inside or something
         }
         else // no inhand item, assume removal
         {
@@ -402,11 +403,11 @@ public partial class obj_item_organ_cyberimp_brain_connector : obj_item_organ_cy
             await skillchip.forceMove(owner.drop_location() as atom);
             await owner.put_in_hands(skillchip, del_on_fail: FALSE);
             playsound(owner, Dm.resource("sound/machines/click.ogg"), 10, vary: TRUE);
-            to_chat(owner, span_warning(I18n.T("You take [] out of [].", skillchip, this)));
+            to_chat(owner, span_warning(I18n.T(Tx.you_take_out_of, skillchip, this)));
             return;
         }
 
-        to_chat(owner, span_warning(I18n.T("Your brain is empty!"))); // heh
+        to_chat(owner, span_warning(I18n.T(Tx.your_brain_is_empty))); // heh
     }
 
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_internal.dm:311
@@ -424,8 +425,8 @@ public partial class obj_item_organ_cyberimp_brain_connector : obj_item_organ_cy
         for (int i = 1; i <= loops; i++)
         {
             // you either lose a chip or a bit of your brain
-            owner.visible_message(span_warning(I18n.T("Something falls to the ground from behind []'s head.", owner)),
-                span_boldwarning(I18n.T("You feel something fall off from behind your head.")));
+            owner.visible_message(span_warning(I18n.T(Tx.something_falls_to_the_ground_from_behin, owner)),
+                span_boldwarning(I18n.T(Tx.you_feel_something_fall_off_from_behind)));
             // tg passes the slot name ORGAN_SLOT_BRAIN to get_organ_by_type, which finds no organ
             obj_item_organ_brain chippy_brain = owner.get_organ_by_type(ORGAN_SLOT_BRAIN) as obj_item_organ_brain;
             obj_item_skillchip skillchip = chippy_brain?.skillchips?[1] as obj_item_skillchip;
@@ -456,7 +457,7 @@ public partial class obj_item_organ_cyberimp_brain_connector : obj_item_organ_cy
         if (chippy_brain.damage >= chippy_brain.maxHealth)
         {
             await chippy_brain.forceMove(owner.drop_location() as atom);
-            owner.visible_message(span_userdanger(I18n.T("[]'s brain falls off the back of [] head!!!", owner, owner.p_their())), span_boldwarning(I18n.T("You feel like you're missing something.")));
+            owner.visible_message(span_userdanger(I18n.T(Tx.s_brain_falls_off_the_back_of, owner, owner.p_their())), span_boldwarning(I18n.T(Tx.you_feel_like_youre_missing_something)));
             return chippy_brain;
         }
 
@@ -483,7 +484,7 @@ public partial class obj_item_organ_cyberimp_brain_surgical_processor : obj_item
         object dot = await base.examine(user, __extra);
         if (Dm.length(loaded_surgeries) > 0)
         {
-            Dm.append(ref dot, span_info(I18n.T("Load surgeries from an operating compuer or a disk containing surgery data. Loaded surgeries:")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.load_surgeries_from_an_operating_compuer)));
             foreach (datum_surgery_operation downloaded_surgery in Dm.each_cast<datum_surgery_operation>(GLOB.operations.get_instances_from(loaded_surgeries)))
             {
                 if (!Dm.truthy(Dm.bitand(downloaded_surgery.operation_flags, OPERATION_LOCKED)))
@@ -491,13 +492,13 @@ public partial class obj_item_organ_cyberimp_brain_surgical_processor : obj_item
                 // for simplicitly, filters out mechanical subtypes of normal surgeries
                 if (Dm.truthy(Dm.bitand(downloaded_surgery.operation_flags, OPERATION_MECHANIC)) && Dm.@in(DmTypes.ParentOf(downloaded_surgery.type), loaded_surgeries))
                     continue;
-                Dm.append(ref dot, span_info(I18n.T("&bull; []", capitalize(Dm.truthy(downloaded_surgery.rnd_name) ? downloaded_surgery.rnd_name : downloaded_surgery.name))));
+                Dm.append(ref dot, span_info(I18n.T(Tx.text, capitalize(Dm.truthy(downloaded_surgery.rnd_name) ? downloaded_surgery.rnd_name : downloaded_surgery.name))));
             }
         }
         else
         {
-            Dm.append(ref dot, span_info(I18n.T("Load surgeries from an operating compuer or a disk containing surgery data.")));
-            Dm.append(ref dot, span_info(I18n.T("No surgeries loaded. Surgeries must be loaded <i>before</i> installation.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.load_surgeries_from_an_operating_compuer_2)));
+            Dm.append(ref dot, span_info(I18n.T(Tx.no_surgeries_loaded_surgeries_must_be_lo)));
         }
         return dot;
     }
@@ -505,7 +506,7 @@ public partial class obj_item_organ_cyberimp_brain_surgical_processor : obj_item
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_internal.dm:380
     public virtual async DmTask<object> load_surgeries(mob_living user = null, obj design_holder = null)
     {
-        balloon_alert(user, I18n.T("copying designs..."));
+        balloon_alert(user, I18n.T(Tx.copying_designs));
         playsound(this, Dm.resource("sound/machines/terminal/terminal_processing.ogg"), 25, TRUE);
         if (Dm.truthy(await do_after(user, 1 * SECONDS, target: design_holder)))
         {
@@ -586,7 +587,7 @@ public partial class obj_item_organ_cyberimp_brain_surgical_processor : obj_item
 
         // causes the surgeon to go crazy and start stabbing people
         await owner.apply_status_effect(typeof(datum_status_effect_forced_combat), duration, rand(8, 16) / Dm.num(severity));
-        to_chat(owner, span_boldwarning(I18n.T("Your surgical processor malfunctions, giving you an overwhelming urge to incise, saw, and stitch!")));
+        to_chat(owner, span_boldwarning(I18n.T(Tx.your_surgical_processor_malfunctions_giv)));
         return dot;
     }
 }
@@ -604,7 +605,7 @@ public partial class obj_item_organ_cyberimp_mouth_breathing_tube : obj_item_org
             return dot;
         if (prob(60 / Dm.num(severity)))
         {
-            to_chat(owner, span_warning(I18n.T("Your breathing tube suddenly closes!")));
+            to_chat(owner, span_warning(I18n.T(Tx.your_breathing_tube_suddenly_closes)));
             owner.losebreath += 2;
         }
         return dot;

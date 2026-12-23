@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_dyespray;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,7 +45,7 @@ public partial class obj_item_dyespray : obj_item
         if (!ishuman(target))
             return;
         mob_living_carbon_human human_target = target as mob_living_carbon_human;
-        DmList dyables = Dm.list(I18n.T("Hair"), I18n.T("Facial Hair"));
+        DmList dyables = Dm.list(I18n.T(Tx.hair), I18n.T(Tx.facial_hair));
         foreach (obj_item_organ organ in Dm.each_cast<obj_item_organ>(human_target.organs))
         {
             if (!(organ.bodypart_overlay is datum_bodypart_overlay_mutant))
@@ -52,49 +53,49 @@ public partial class obj_item_dyespray : obj_item
             datum_bodypart_overlay_mutant overlay = organ.bodypart_overlay as datum_bodypart_overlay_mutant;
             if (Dm.truthy(overlay.dyable) && Dm.truthy(overlay.sprite_datum.color_src))
             {
-                Dm.append(ref dyables, Dm.list(I18n.T("External Body Parts")));
+                Dm.append(ref dyables, Dm.list(I18n.T(Tx.external_body_parts)));
                 break;
             }
         }
         obj_item_bodypart_head head = human_target.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart_head;
         if (head == null || !Dm.truthy(Dm.bitand(head.head_flags, HEAD_HAIR)) || HAS_TRAIT(human_target, TRAIT_BALD))
-            Dm.remove(ref dyables, I18n.T("Hair"));
+            Dm.remove(ref dyables, I18n.T(Tx.hair));
         if (head == null || !Dm.truthy(Dm.bitand(head.head_flags, HEAD_FACIAL_HAIR)) || HAS_TRAIT(human_target, TRAIT_SHAVED))
-            Dm.remove(ref dyables, I18n.T("Facial Hair"));
+            Dm.remove(ref dyables, I18n.T(Tx.facial_hair));
         if (!Dm.truthy(length(dyables)))
         {
             if (target != user)
-                to_chat(user, span_warning(I18n.T("[] doesn't have anything that can be dyed.", human_target)));
+                to_chat(user, span_warning(I18n.T(Tx.doesnt_have_anything_that_can_be_dyed, human_target)));
             else
-                to_chat(user, span_warning(I18n.T("You have nothing to dye.")));
+                to_chat(user, span_warning(I18n.T(Tx.you_have_nothing_to_dye)));
             return;
         }
-        object what_to_dye = await tgui_alert(user, I18n.T("What do you want to dye?"), I18n.T("Character Preference"), dyables);
+        object what_to_dye = await tgui_alert(user, I18n.T(Tx.what_do_you_want_to_dye), I18n.T(Tx.character_preference), dyables);
         if (!Dm.truthy(what_to_dye) || !Dm.truthy(await user.can_perform_action(this, NEED_DEXTERITY)))
             return;
 
-        if (Dm.eq(what_to_dye, I18n.T("External Body Parts")))
+        if (Dm.eq(what_to_dye, I18n.T(Tx.external_body_parts)))
         {
             await dye_organ(target as mob_living_carbon_human, user);
             return;
         }
 
-        DmList choices = Dm.eq(what_to_dye, I18n.T("Hair")) ? SSaccessories.hair_gradients_list : SSaccessories.facial_hair_gradients_list;
-        object new_grad_style = await tgui_input_list(user, I18n.T("Choose a color pattern"), I18n.T("Character Preference"), choices);
+        DmList choices = Dm.eq(what_to_dye, I18n.T(Tx.hair)) ? SSaccessories.hair_gradients_list : SSaccessories.facial_hair_gradients_list;
+        object new_grad_style = await tgui_input_list(user, I18n.T(Tx.choose_a_color_pattern), I18n.T(Tx.character_preference), choices);
         if (new_grad_style == null)
             return;
         if (!Dm.truthy(await user.can_perform_action(this, NEED_DEXTERITY)))
             return;
 
-        string hair_key = Dm.eq(what_to_dye, I18n.T("Hair")) ? GRADIENT_HAIR_KEY : GRADIENT_FACIAL_HAIR_KEY;
-        object new_grad_color = await tgui_color_picker(user, I18n.T("Choose a secondary hair color:"), I18n.T("Character Preference"), human_target.get_hair_gradient_color(hair_key));
+        string hair_key = Dm.eq(what_to_dye, I18n.T(Tx.hair)) ? GRADIENT_HAIR_KEY : GRADIENT_FACIAL_HAIR_KEY;
+        object new_grad_color = await tgui_color_picker(user, I18n.T(Tx.choose_a_secondary_hair_color), I18n.T(Tx.character_preference), human_target.get_hair_gradient_color(hair_key));
         if (!Dm.truthy(new_grad_color) || !Dm.truthy(await user.can_perform_action(this, NEED_DEXTERITY)) || !Dm.truthy(await target.IsReachableBy(user)))
             return;
 
-        to_chat(user, span_notice(I18n.T("You start applying the hair dye...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_applying_the_hair_dye)));
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, target)))
             return;
-        if (Dm.eq(what_to_dye, I18n.T("Hair")))
+        if (Dm.eq(what_to_dye, I18n.T(Tx.hair)))
         {
             human_target.set_hair_gradient_style(new_grad_style, update: FALSE);
             human_target.set_hair_gradient_color(new_grad_color, update: TRUE);
@@ -126,7 +127,7 @@ public partial class obj_item_dyespray : obj_item
         }
         if (!Dm.truthy(length(choices)))
             return;
-        object what_to_dye = await tgui_alert(user, I18n.T("What do you want to dye?"), I18n.T("Character Preference"), choices);
+        object what_to_dye = await tgui_alert(user, I18n.T(Tx.what_do_you_want_to_dye), I18n.T(Tx.character_preference), choices);
         if (!Dm.truthy(what_to_dye) || !Dm.truthy(await user.can_perform_action(this, NEED_DEXTERITY)))
             return;
 
@@ -137,12 +138,12 @@ public partial class obj_item_dyespray : obj_item
         datum_bodypart_overlay_mutant overlay = selected.bodypart_overlay as datum_bodypart_overlay_mutant;
         if (Dm.truthy(overlay.dye_color))
         {
-            object remove_dye = await tgui_alert(user, I18n.T("Do you want to un-dye []?", selected), I18n.T("Character Preference"), Dm.list(I18n.T("Yes"), I18n.T("No")));
+            object remove_dye = await tgui_alert(user, I18n.T(Tx.do_you_want_to_un_dye, selected), I18n.T(Tx.character_preference), Dm.list(I18n.T(Tx.yes), I18n.T(Tx.no)));
             if (remove_dye == null || !Dm.truthy(await user.can_perform_action(this, NEED_DEXTERITY)))
                 return;
             if (QDELETED(selected) || !Dm.@in(selected, target.organs))
                 return;
-            if (Dm.eq(remove_dye, I18n.T("Yes")))
+            if (Dm.eq(remove_dye, I18n.T(Tx.yes)))
             {
                 await overlay.set_dye_color(null, selected);
                 return;
@@ -150,7 +151,7 @@ public partial class obj_item_dyespray : obj_item
         }
 
         object default_color = Dm.truthy(overlay.dye_color) ? overlay.dye_color : overlay.draw_color;
-        object new_color = await tgui_color_picker(user, I18n.T("Choose a color for []:", selected), I18n.T("Character Preference"), default_color);
+        object new_color = await tgui_color_picker(user, I18n.T(Tx.choose_a_color_for, selected), I18n.T(Tx.character_preference), default_color);
         if (new_color == null || Dm.eq(new_color, default_color) || !Dm.truthy(await user.can_perform_action(this, NEED_DEXTERITY)))
             return;
         if (QDELETED(selected) || !Dm.@in(selected, target.organs))

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_demon_demon_items;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,20 +32,20 @@ public partial class obj_item_organ_heart_demon : obj_item_organ_heart
             return await base.attack__proc(M, user_living, modifiers, attack_modifiers, __extra);
 
         user.visible_message(
-            span_warning(I18n.T("[] raises [] to [] mouth and tears into it with [] teeth!", user, this, user.p_their(), user.p_their())),
-            span_danger(I18n.T("An unnatural hunger consumes you. You raise [] your mouth and devour it!", this)));
+            span_warning(I18n.T(Tx.raises_to_mouth_and_tears_into_it, user, this, user.p_their(), user.p_their())),
+            span_danger(I18n.T(Tx.an_unnatural_hunger_consumes_you_you_rai, this)));
         playsound(user, Dm.resource("sound/effects/magic/demon_consume.ogg"), 50, TRUE);
 
         if (Dm.locate_type(typeof(datum_action_cooldown_spell_jaunt_bloodcrawl), user.actions) != null)
         {
-            to_chat(user, span_warning(I18n.T("...and you don't feel any different.")));
+            to_chat(user, span_warning(I18n.T(Tx.and_you_dont_feel_any_different)));
             qdel(this);
             return null;
         }
 
         user.visible_message(
-            span_warning(I18n.T("[]'s eyes flare a deep crimson!", user)),
-            span_userdanger(I18n.T("You feel a strange power seep into your body... you have absorbed the demon's blood-travelling powers!")));
+            span_warning(I18n.T(Tx.s_eyes_flare_a_deep_crimson, user)),
+            span_userdanger(I18n.T(Tx.you_feel_a_strange_power_seep_into)));
 
         await user.temporarilyRemoveItemFromInventory(this, TRUE);
         await Insert(user); //Consuming the heart literally replaces your heart with a demon heart. H A R D C O R E

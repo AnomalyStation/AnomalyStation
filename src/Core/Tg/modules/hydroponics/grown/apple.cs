@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_grown_apple;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,7 +47,7 @@ public partial class obj_item_food_grown_apple : obj_item_food_grown
         object dot = await base.examine(user, __extra);
         if (!Dm.truthy(found_worm) && !isobserver(user) && appleworm != null)
         {
-            balloon_alert(user, I18n.T("there is a hole in this []!", name));
+            balloon_alert(user, I18n.T(Tx.there_is_a_hole_in_this, name));
             found_worm = TRUE;
             desc = "It's a little piece of Eden. Serpent not included, contains a worm as a replacement.";
         }
@@ -58,7 +59,7 @@ public partial class obj_item_food_grown_apple : obj_item_food_grown
     {
         if (appleworm == null)
             return null;
-        balloon_alert(user, I18n.T("pulling out []...", appleworm.name));
+        balloon_alert(user, I18n.T(Tx.pulling_out, appleworm.name));
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, target: this)))
             return null;
         await appleworm.forceMove(drop_location() as atom);
@@ -77,7 +78,7 @@ public partial class obj_item_food_grown_apple : obj_item_food_grown
     {
         if (!ishuman(eater) && appleworm == null)
             return;
-        to_chat(eater, span_alert(I18n.T("That apple was wormy!")));
+        to_chat(eater, span_alert(I18n.T(Tx.that_apple_was_wormy)));
     }
 
     // tg: code/modules/hydroponics/grown/apple.dm:81

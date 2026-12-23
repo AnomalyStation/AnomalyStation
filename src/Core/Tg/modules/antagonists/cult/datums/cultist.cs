@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_cult_datums_cultist;
 
 namespace Anomaly.Core.Tg;
 
@@ -85,8 +86,8 @@ public partial class datum_antagonist_cult : datum_antagonist
 
         if (!Dm.truthy(silent))
         {
-            owner.current.visible_message(span_deconversion_message(I18n.T("[] looks like [] just reverted to [] old faith!", owner.current, owner.current.p_theyve(), owner.current.p_their())), ignored_mobs: Dm.list(owner.current));
-            to_chat(owner.current, span_userdanger(I18n.T("An unfamiliar white light flashes through your mind, cleansing the taint of the Geometer and all your memories as her servant.")));
+            owner.current.visible_message(span_deconversion_message(I18n.T(Tx.looks_like_just_reverted_to_old_faith, owner.current, owner.current.p_theyve(), owner.current.p_their())), ignored_mobs: Dm.list(owner.current));
+            to_chat(owner.current, span_userdanger(I18n.T(Tx.an_unfamiliar_white_light_flashes_throug)));
             owner.current.log_message("has renounced the cult of Nar'Sie!", LOG_ATTACK, color: COLOR_CULT_RED);
         }
 
@@ -101,7 +102,7 @@ public partial class datum_antagonist_cult : datum_antagonist
     {
         await base.apply_innate_effects(mob_override);
         var current = (owner.current ?? mob_override) as mob_living;
-        await handle_clown_mutation(current, mob_override != null ? null : I18n.T("Your training has allowed you to overcome your clownish nature, allowing you to wield weapons without harming yourself."));
+        await handle_clown_mutation(current, mob_override != null ? null : I18n.T(Tx.your_training_has_allowed_you_to_overcom));
         current.add_faction(FACTION_CULT);
         current.grant_language(typeof(datum_language_narsie), source: LANGUAGE_CULTIST);
 
@@ -143,7 +144,7 @@ public partial class datum_antagonist_cult : datum_antagonist
     public override object on_mindshield(mob implanter = null, mob_living mob_override = null)
     {
         if (!Dm.truthy(silent))
-            to_chat(owner.current, span_warning(I18n.T("You feel something interfering with your mental conditioning, but you resist it!")));
+            to_chat(owner.current, span_warning(I18n.T(Tx.you_feel_something_interfering_with_your)));
         return null;
     }
 
@@ -230,11 +231,11 @@ public partial class datum_antagonist_cult : datum_antagonist
         object where = await mob.equip_conspicuous_item(item);
         if (!Dm.truthy(where))
         {
-            to_chat(mob, span_userdanger(I18n.T("Unfortunately, you weren't able to get []. This is very bad and you should adminhelp immediately (press F1).", item)));
+            to_chat(mob, span_userdanger(I18n.T(Tx.unfortunately_you_werent_able_to_get_thi, item)));
             return FALSE;
         }
 
-        to_chat(mob, span_danger(I18n.T("You have [] in your [].", item, where)));
+        to_chat(mob, span_danger(I18n.T(Tx.you_have_in_your, item, where)));
         if (Dm.eq(where, "backpack"))
             if (mob.back?.atom_storage != null)
                 await mob.back.atom_storage.show_contents(mob);
@@ -301,10 +302,10 @@ public partial class datum_antagonist_cult : datum_antagonist
         foreach (datum_mind cult_mind in Dm.each<datum_mind>(cult_team.members))
         {
             if (cult_mind != owner)
-                to_chat(cult_mind.current, span_cult_large(I18n.T("[] is your cult's Master! Follow [] orders to the best of your ability!", owner.current, owner.current.p_their())));
+                to_chat(cult_mind.current, span_cult_large(I18n.T(Tx.is_your_cults_master_follow_orders_to, owner.current, owner.current.p_their())));
         }
 
-        to_chat(owner.current, span_cult_large(I18n.T("<span class='warningplain'>You are the cult's Master</span>. As the cult's Master, you have a unique title and loud voice when communicating, are capable of marking targets, such as a location or a noncultist, to direct the cult to them, and, finally, you are capable of summoning the entire living cult to your location <b><i>once</i></b>. Use these abilities to direct the cult to victory at any cost.")));
+        to_chat(owner.current, span_cult_large(I18n.T(Tx.you_are_the_cults_master_as_the)));
 
         return TRUE;
     }
@@ -329,7 +330,7 @@ public partial class datum_antagonist_cult : datum_antagonist
                 await found.Remove(owner.current);
         }
         await (owner.current as mob).update_mob_action_buttons();
-        to_chat(owner.current, span_cult_large(I18n.T("You have been demoted from being the cult's Master, you are now a mere acolyte!")));
+        to_chat(owner.current, span_cult_large(I18n.T(Tx.you_have_been_demoted_from_being_the)));
         return TRUE;
     }
 
@@ -348,7 +349,7 @@ public partial class datum_antagonist_cult : datum_antagonist
         foreach (datum_mind cult_mind in Dm.each<datum_mind>(cult_team.members))
         {
             Dm.output_to(cult_mind, sound(Dm.resource("sound/effects/hallucinations/veryfar_noise.ogg"))); // SEND_SOUND
-            to_chat(cult_mind, span_cult_large(I18n.T("The Cult's Master, [], has fallen in \\the []!", owner.current.name, current_area)));
+            to_chat(cult_mind, span_cult_large(I18n.T(Tx.the_cults_master_has_fallen_in, owner.current.name, current_area)));
         }
         return null;
     }

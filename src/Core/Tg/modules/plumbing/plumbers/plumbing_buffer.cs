@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_plumbing_plumbers_plumbing_buffer;
 
 namespace Anomaly.Core.Tg;
 
@@ -61,21 +62,21 @@ public partial class obj_machinery_plumbing_buffer : obj_machinery_plumbing
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("It activates at a threshold of []u of reagents", activation_volume)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_activates_at_a_threshold_of_u, activation_volume)));
         switch (mode)
         {
             case AB_UNREADY:
-                Dm.append(ref dot, span_notice(I18n.T("It is filling up on reagents.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_filling_up_on_reagents)));
                 break;
             case AB_IDLE:
-                Dm.append(ref dot, span_notice(I18n.T("It is waiting on other buffers to activate.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_waiting_on_other_buffers_to)));
                 break;
             case AB_READY:
-                Dm.append(ref dot, span_notice(I18n.T("It is sending reagents.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_sending_reagents)));
                 break;
         }
-        Dm.append(ref dot, span_notice(I18n.T("Its activation threshold can be changed with by [].", EXAMINE_HINT(I18n.T("hand")))));
-        Dm.append(ref dot, span_notice(I18n.T("Its connections can be changed with a [].", EXAMINE_HINT(I18n.T("screwdriver")))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_activation_threshold_can_be_changed, EXAMINE_HINT(I18n.T(Tx.hand)))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_connections_can_be_changed_with_a, EXAMINE_HINT(I18n.T(Tx.screwdriver)))));
         return dot;
     }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_transport_elevator_elev_controller;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class obj_machinery_button_elevator : obj_machinery_button
     {
         object dot = base.Initialize(mapload, __extra);
         // Kind of a cop-out
-        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_bare_hands), Dm.named("lmb_text", I18n.T("Call Elevator"))));
+        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_bare_hands), Dm.named("lmb_text", I18n.T(Tx.call_elevator))));
         return dot;
     }
 }
@@ -90,7 +91,7 @@ public partial class obj_item_assembly_control_elevator : obj_item_assembly_cont
         // Note that we can either be emagged by having the button we are inside swiped,
         // or by someone emagging the assembly directly after removing it (to be cheeky)
         atom balloon_alert_loc = (get(this, typeof(obj_machinery_button)) as atom) ?? this;
-        balloon_alert_loc.balloon_alert(user, I18n.T("safeties overridden"));
+        balloon_alert_loc.balloon_alert(user, I18n.T(Tx.safeties_overridden));
         return TRUE;
     }
 
@@ -123,7 +124,7 @@ public partial class obj_item_assembly_control_elevator : obj_item_assembly_cont
         }
 
         // We can only be multitooled directly so just throw up the balloon alert
-        balloon_alert(user, I18n.T("safeties reset"));
+        balloon_alert(user, I18n.T(Tx.safeties_reset));
         obj_flags = Dm.num(Dm.bitand(obj_flags, ~EMAGGED));
         return null;
     }
@@ -156,14 +157,14 @@ public partial class obj_item_assembly_control_elevator : obj_item_assembly_cont
         datum_transport_controller_linear lift = lift_weakref?.resolve() as datum_transport_controller_linear;
         if (lift == null)
         {
-            loc.balloon_alert(activator, I18n.T("no elevator connected!"));
+            loc.balloon_alert(activator, I18n.T(Tx.no_elevator_connected));
             return FALSE;
         }
 
         // We can't call an elevator that's moving. You may say "you totally can do that", but that's not modelled
         if (Dm.truthy(Dm.bitand(lift.controller_status, CONTROLS_LOCKED)))
         {
-            loc.balloon_alert(activator, I18n.T("elevator is moving!"));
+            loc.balloon_alert(activator, I18n.T(Tx.elevator_is_moving));
             return FALSE;
         }
 
@@ -172,7 +173,7 @@ public partial class obj_item_assembly_control_elevator : obj_item_assembly_cont
         if (Dm.eq(prime_lift.z, loc.z))
         {
             Waiting.DetachSync(() => lift.open_lift_doors_callback());
-            loc.balloon_alert(activator, I18n.T("elevator is here!"));
+            loc.balloon_alert(activator, I18n.T(Tx.elevator_is_here));
             return TRUE;
         }
 
@@ -180,12 +181,12 @@ public partial class obj_item_assembly_control_elevator : obj_item_assembly_cont
 
         // Give the user, if supplied, a balloon alert.
         if (activator != null)
-            loc.balloon_alert(activator, I18n.T("elevator called"));
+            loc.balloon_alert(activator, I18n.T(Tx.elevator_called));
 
         // Actually try to move the lift. This will sleep.
         if (!Dm.truthy(await lift.move_to_zlevel(loc.z, Dm.@new<datum_callback>(this, nameof(check_button)))))
         {
-            loc.balloon_alert(activator, I18n.T("elevator out of service!"));
+            loc.balloon_alert(activator, I18n.T(Tx.elevator_out_of_service));
             return FALSE;
         }
 
@@ -199,14 +200,14 @@ public partial class obj_item_assembly_control_elevator : obj_item_assembly_cont
         if (!QDELETED(prime_lift) && !Dm.eq(prime_lift.z, loc.z))
         {
             if (!QDELETED(activator))
-                loc.balloon_alert(activator, I18n.T("elevator out of service!"));
+                loc.balloon_alert(activator, I18n.T(Tx.elevator_out_of_service));
             playsound(loc, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, TRUE);
             return TRUE;
         }
 
         // Everything went according to plan
         if (!QDELETED(activator))
-            loc.balloon_alert(activator, I18n.T("elevator arrived"));
+            loc.balloon_alert(activator, I18n.T(Tx.elevator_arrived));
 
         return TRUE;
     }

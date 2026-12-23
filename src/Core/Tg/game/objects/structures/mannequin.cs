@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_mannequin;
 
 namespace Anomaly.Core.Tg;
 
@@ -142,28 +143,28 @@ public partial class obj_structure_mannequin : obj_structure
         object dot = await base.attack_hand_secondary(user, modifiers);
         if (Dm.eq(dot, SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN))
             return dot;
-        object choice = await tgui_input_list(user, I18n.T("Underwear, Undershirt, or Socks?"), I18n.T("Changing"), Dm.list("Underwear", "Undershirt", "Socks"));
+        object choice = await tgui_input_list(user, I18n.T(Tx.underwear_undershirt_or_socks), I18n.T(Tx.changing), Dm.list("Underwear", "Undershirt", "Socks"));
         if (!Dm.truthy(await Adjacent(user)))
             return dot;
         switch (Dm.str(choice))
         {
             case "Underwear":
             {
-                object new_undies = await tgui_input_list(user, I18n.T("Select the mannequin's underwear"), I18n.T("Changing"), SSaccessories.underwear_list);
+                object new_undies = await tgui_input_list(user, I18n.T(Tx.select_the_mannequins_underwear), I18n.T(Tx.changing), SSaccessories.underwear_list);
                 if (Dm.truthy(new_undies))
                     underwear_name = new_undies;
                 break;
             }
             case "Undershirt":
             {
-                object new_undershirt = await tgui_input_list(user, I18n.T("Select the mannequin's undershirt"), I18n.T("Changing"), SSaccessories.undershirt_list);
+                object new_undershirt = await tgui_input_list(user, I18n.T(Tx.select_the_mannequins_undershirt), I18n.T(Tx.changing), SSaccessories.undershirt_list);
                 if (Dm.truthy(new_undershirt))
                     undershirt_name = new_undershirt;
                 break;
             }
             case "Socks":
             {
-                object new_socks = await tgui_input_list(user, I18n.T("Select the mannequin's socks"), I18n.T("Changing"), SSaccessories.socks_list);
+                object new_socks = await tgui_input_list(user, I18n.T(Tx.select_the_mannequins_socks), I18n.T(Tx.changing), SSaccessories.socks_list);
                 if (Dm.truthy(new_socks))
                     socks_name = new_socks;
                 break;
@@ -235,7 +236,7 @@ public partial class datum_strippable_item_mannequin_slot : datum_strippable_ite
             return FALSE;
         if (!Dm.truthy(Dm.bitand(equipping.slot_flags, item_slot)))
         {
-            to_chat(user, span_warning(I18n.T("[] won't fit!", equipping)));
+            to_chat(user, span_warning(I18n.T(Tx.wont_fit, equipping)));
             return FALSE;
         }
         return TRUE;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_shapeshift__shapeshift;
 
 namespace Anomaly.Core.Tg;
 
@@ -64,7 +65,7 @@ public partial class datum_action_cooldown_spell_shapeshift : datum_action_coold
             // as it could cause bugs or unintended behavior. So we'll just stop them here.
             if (is_shifted(caster) && !Dm.truthy(is_type_in_list(caster, possible_shapes)))
             {
-                to_chat(caster, span_warning(I18n.T("This spell won't un-shapeshift you from this form!")));
+                to_chat(caster, span_warning(I18n.T(Tx.this_spell_wont_un_shapeshift_you_from)));
                 return Dm.bitor(dot, SPELL_CANCEL_CAST);
             }
 
@@ -156,7 +157,7 @@ public partial class datum_action_cooldown_spell_shapeshift : datum_action_coold
         else
             our_pipeline = pipenets;
 
-        to_chat(cast_on, span_userdanger(I18n.T("Casting [] inside of [] quickly turns you into a bloody mush!", this, pipe_you_die_in)));
+        to_chat(cast_on, span_userdanger(I18n.T(Tx.casting_inside_of_quickly_turns_you_into, this, pipe_you_die_in)));
         Type gib_type = cast_on.get_gibs_type() as Type;
 
         foreach (obj_machinery_atmospherics_components_unary possible_vent in Dm.each<obj_machinery_atmospherics_components_unary>(range(10, get_turf(cast_on))))
@@ -168,7 +169,7 @@ public partial class datum_action_cooldown_spell_shapeshift : datum_action_coold
             }
         }
 
-        priority_announce(I18n.T("We detected a pipe blockage around [], please dispatch someone to investigate.", get_area(get_turf(cast_on))), Dm.text("[]", command_name()));
+        priority_announce(I18n.T(Tx.we_detected_a_pipe_blockage_around_pleas, get_area(get_turf(cast_on))), Dm.text("[]", command_name()));
         // Gib our caster, and make sure to leave nothing behind
         // (If we leave something behind, it'll drop on the turf of the pipe, which is kinda wrong.)
         cast_on.investigate_log("has been gibbed by shapeshifting while ventcrawling.", INVESTIGATE_DEATHS);
@@ -197,7 +198,7 @@ public partial class datum_action_cooldown_spell_shapeshift : datum_action_coold
         {
             // We failed to shift, maybe because we were already shapeshifted?
             // Whatver the case, this shouldn't happen, so throw a stack trace.
-            to_chat(caster, span_warning(I18n.T("You can't shapeshift in this form!")));
+            to_chat(caster, span_warning(I18n.T(Tx.you_cant_shapeshift_in_this_form)));
             stack_trace(Dm.text("[] do_shapeshift was called when the mob was already shapeshifted (from a spell).", type), "code/modules/spells/spell_types/shapeshift/_shapeshift.dm", 158);
             return null;
         }
@@ -227,7 +228,7 @@ public partial class datum_action_cooldown_spell_shapeshift : datum_action_coold
         if (shapechange == null)
         {
             // We made it to do_unshapeshift without having a shapeshift status effect, this shouldn't happen.
-            to_chat(caster, span_warning(I18n.T("You can't un-shapeshift from this form!")));
+            to_chat(caster, span_warning(I18n.T(Tx.you_cant_un_shapeshift_from_this_form)));
             stack_trace(Dm.text("[] do_unshapeshift was called when the mob wasn't even shapeshifted (from a spell).", type), "code/modules/spells/spell_types/shapeshift/_shapeshift.dm", 182);
             return null;
         }

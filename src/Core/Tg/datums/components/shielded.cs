@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_shielded;
 
 namespace Anomaly.Core.Tg;
 
@@ -248,8 +249,8 @@ public partial class datum_component_shielded : datum_component
     public virtual void default_run_hit_callback(mob_living owner = null, object attack_text = null, object current_charges = null)
     {
         do_sparks(2, TRUE, owner);
-        owner.visible_message(span_danger(I18n.T("[]'s shields deflect [] in a shower of sparks!", owner, attack_text)));
+        owner.visible_message(span_danger(I18n.T(Tx.s_shields_deflect_in_a_shower_of, owner, attack_text)));
         if (Dm.num(current_charges) <= 0)
-            owner.visible_message(span_warning(I18n.T("[]'s shield overloads!", owner)));
+            owner.visible_message(span_warning(I18n.T(Tx.s_shield_overloads, owner)));
     }
 }

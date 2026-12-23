@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_plasticflaps;
 
 namespace Anomaly.Core.Tg;
 
@@ -86,7 +87,7 @@ public partial class obj_structure_plasticflaps : obj_structure
     public override async DmTask<object> atom_break(object damage_flag = null)
     {
         if (Dm.eq(damage_flag, FIRE))
-            visible_message(span_warning(I18n.T("[] start\\s to melt from the heat!", this)));
+            visible_message(span_warning(I18n.T(Tx.start_to_melt_from_the_heat, this)));
         return await base.atom_break(damage_flag);
     }
 
@@ -94,7 +95,7 @@ public partial class obj_structure_plasticflaps : obj_structure
     public override async DmTask atom_destruction(object damage_flag = null)
     {
         if (Dm.eq(damage_flag, FIRE))
-            visible_message(span_warning(I18n.T("[] melt\\s away into plastic goo!", this)));
+            visible_message(span_warning(I18n.T(Tx.melt_away_into_plastic_goo, this)));
         await base.atom_destruction(damage_flag);
     }
 
@@ -142,9 +143,9 @@ public partial class obj_structure_plasticflaps : obj_structure
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(anchored))
-            Dm.append(ref dot, span_notice(I18n.T("[] are <b>screwed</b> to the floor.", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.are_screwed_to_the_floor, this)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("[] are no longer <i>screwed</i> to the floor, and the flaps can be <b>cut</b> apart.", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.are_no_longer_screwed_to_the_floor, this)));
         return dot;
     }
 
@@ -157,13 +158,13 @@ public partial class obj_structure_plasticflaps : obj_structure
         add_fingerprint(user);
         string action = Dm.truthy(anchored) ? Dm.text("unscrews [] from", this) : Dm.text("screws [] to", this);
         string uraction = Dm.truthy(anchored) ? Dm.text("unscrew [] from", this) : Dm.text("screw [] to", this);
-        user.visible_message(span_warning(I18n.T("[] [] the floor.", user, action)), span_notice(I18n.T("You start to [] the floor...", uraction)), span_hear(I18n.T("You hear rustling noises.")));
+        user.visible_message(span_warning(I18n.T(Tx.the_floor, user, action)), span_notice(I18n.T(Tx.you_start_to_the_floor, uraction)), span_hear(I18n.T(Tx.you_hear_rustling_noises)));
         if (!Dm.truthy(await W.use_tool(this, user, 100, volume: 100, extra_checks: Dm.@new<datum_callback>(this, nameof(check_anchored_state), anchored))))
             return TRUE;
         await set_anchored(Dm.truthy(anchored) ? FALSE : TRUE);
         update_atmos_behaviour();
         air_update_turf(TRUE);
-        to_chat(user, span_notice(I18n.T("You [] the floor.", uraction)));
+        to_chat(user, span_notice(I18n.T(Tx.you_the_floor, uraction)));
         return TRUE;
     }
 
@@ -173,12 +174,12 @@ public partial class obj_structure_plasticflaps : obj_structure
         object dot = await base.wirecutter_act(user, W);
         if (!Dm.truthy(anchored))
         {
-            user.visible_message(span_warning(I18n.T("[] cuts apart [].", user, this)), span_notice(I18n.T("You start to cut apart [].", this)), span_hear(I18n.T("You hear cutting.")));
+            user.visible_message(span_warning(I18n.T(Tx.cuts_apart, user, this)), span_notice(I18n.T(Tx.you_start_to_cut_apart, this)), span_hear(I18n.T(Tx.you_hear_cutting)));
             if (Dm.truthy(await W.use_tool(this, user, 50, volume: 100)))
             {
                 if (Dm.truthy(anchored))
                     return TRUE;
-                to_chat(user, span_notice(I18n.T("You cut apart [].", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_cut_apart, this)));
                 obj_item_stack_sheet_plastic_five P = Dm.@new<obj_item_stack_sheet_plastic_five>(loc);
                 if (!QDELETED(P))
                     // tg: code/game/objects/structures/plasticflaps.dm:179

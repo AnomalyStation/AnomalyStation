@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_reskinnable_atom;
 
 namespace Anomaly.Core.Tg;
 
@@ -270,7 +271,7 @@ public partial class datum_component_reskinable_item : datum_component
     [SignalHandler]
     public virtual object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
-        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Reskin");
+        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.reskin);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -278,7 +279,7 @@ public partial class datum_component_reskinable_item : datum_component
     [SignalHandler]
     public virtual void add_tags(atom source = null, mob user = null, DmList tags = null)
     {
-        tags["reskinnable"] = I18n.T("This item is able to be reskinned! Alt-Click to do so!");
+        tags["reskinnable"] = I18n.T(Tx.this_item_is_able_to_be_reskinned);
     }
 
     /// Called when alt clicked and the item has unique reskin options
@@ -321,7 +322,7 @@ public partial class datum_component_reskinable_item : datum_component
             return;
 
         set_skin_by_name(pick, user);
-        to_chat(user, span_info(I18n.T("[] is now skinned as '[].'", parent, pick)));
+        to_chat(user, span_info(I18n.T(Tx.is_now_skinned_as, parent, pick)));
 
         if (!Dm.truthy(infinite_reskin))
             qdel(this);

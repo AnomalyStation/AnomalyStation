@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_shell_scanner;
 
 namespace Anomaly.Core.Tg;
 
@@ -60,7 +61,7 @@ public partial class obj_item_circuit_component_wiremod_scanner : obj_item_circu
     [SignalHandler]
     public virtual object handle_interaction(atom source = null, mob user = null, atom target = null, params object[] __extra)
     {
-        source.balloon_alert(user, I18n.T("scanned object"));
+        source.balloon_alert(user, I18n.T(Tx.scanned_object));
         playsound(source, SFX_TERMINAL_TYPE, 25, FALSE);
         attacker.set_output(user);
         attacking.set_output(target);

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_shrink;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,8 +31,8 @@ public partial class datum_component_shrink : datum_component
             if (living is mob_living_carbon carbon)
             {
                 await carbon.unequip_everything();
-                carbon.visible_message(span_warning(I18n.T("[]'s belongings fall off of [] as [] shrink down!", carbon, carbon.p_them(), carbon.p_they())),
-                    span_userdanger(I18n.T("Your belongings fall away as everything grows bigger!")));
+                carbon.visible_message(span_warning(I18n.T(Tx.s_belongings_fall_off_of_as_shrink, carbon, carbon.p_them(), carbon.p_they())),
+                    span_userdanger(I18n.T(Tx.your_belongings_fall_away_as_everything)));
             }
             if (living.GetComponent(typeof(datum_component_squashable)) == null)
                 newsquash = await living.AddComponent(typeof(datum_component_squashable), Dm.named("squash_chance", 75),
@@ -39,7 +40,7 @@ public partial class datum_component_shrink : datum_component
         }
         else
             affected.set_density(FALSE);
-        affected.visible_message(span_warning(I18n.T("[] shrinks down to a tiny size!", affected)), span_userdanger(I18n.T("Everything grows bigger!")));
+        affected.visible_message(span_warning(I18n.T(Tx.shrinks_down_to_a_tiny_size, affected)), span_userdanger(I18n.T(Tx.everything_grows_bigger)));
         var time = Dm.num(Dm.arg(__extra, 0));
         if (time >= 0)
             _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.qdel), time > GC_FILTER_QUEUE ? (object)WEAKREF(this) : this), time);

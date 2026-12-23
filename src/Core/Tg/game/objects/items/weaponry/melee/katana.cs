@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_weaponry_melee_katana;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,7 +43,7 @@ public partial class obj_item_katana : obj_item
     // tg: code/game/objects/items/weaponry/melee/katana.dm:42
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is slitting [] stomach open with []! It looks like [] trying to commit seppuku!", user, user.p_their(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_slitting_stomach_open_with_it_looks, user, user.p_their(), this, user.p_theyre())));
         await DmTask.CompletedTask;
         return BRUTELOSS;
     }

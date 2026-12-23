@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_transformation;
 
 namespace Anomaly.Core.Tg;
 
@@ -110,14 +111,14 @@ public partial class datum_disease_transformation : datum_disease
         mob chosen_one = await SSpolling.poll_ghosts_for_target(Dm.text("Do you want to play as []?", span_notice(Dm.str(affected_mob.real_name))), check_jobban: bantype, role: bantype, poll_time: 5 * SECONDS, checked_target: affected_mob, alert_pic: affected_mob, role_name_text: "transformation victim") as mob;
         if (chosen_one != null)
         {
-            to_chat(affected_mob, span_userdanger(I18n.T("Your mob has been taken over by a ghost! Appeal your job ban if you want to avoid this in the future!")));
+            to_chat(affected_mob, span_userdanger(I18n.T(Tx.your_mob_has_been_taken_over_by)));
             message_admins(Dm.text("[] has taken control of ([]) to replace a jobbanned player.", key_name_admin(chosen_one), key_name_admin(affected_mob)));
             affected_mob.ghostize(FALSE);
             affected_mob.PossessByPlayer(chosen_one.ckey);
         }
         else
         {
-            to_chat(new_mob, span_userdanger(I18n.T("Your mob has been claimed by death! Appeal your job ban if you want to avoid this in the future!")));
+            to_chat(new_mob, span_userdanger(I18n.T(Tx.your_mob_has_been_claimed_by_death)));
             new_mob.investigate_log("has been killed because there was no one to replace them as a job-banned player.", INVESTIGATE_DEATHS);
             await new_mob.death();
             if (!QDELETED(new_mob))
@@ -147,13 +148,13 @@ public partial class datum_disease_transformation_jungle_flu : datum_disease_tra
         if (stage == 2)
         {
             if (SPT_PROB(1, seconds_per_tick))
-                to_chat(affected_mob, span_notice(I18n.T("Your [] itches.", I18n.T(Dm.str(pick(Dm.list("arm", "back", "elbow", "head", "leg")))))));
+                to_chat(affected_mob, span_notice(I18n.T(Tx.your_itches, Dm.str(pick(Dm.list(I18n.T(Tx.arm), I18n.T(Tx.back), I18n.T(Tx.elbow), I18n.T(Tx.head), I18n.T(Tx.leg)))))));
         }
         else if (stage == 3)
         {
             if (SPT_PROB(2, seconds_per_tick))
             {
-                to_chat(affected_mob, span_danger(I18n.T("You feel a stabbing pain in your head.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_feel_a_stabbing_pain_in_your)));
                 await affected_mob.adjust_confusion(10 * SECONDS);
             }
         }
@@ -183,7 +184,7 @@ public partial class datum_disease_transformation_robot : datum_disease_transfor
                 await affected_mob.say(pick(Dm.list("beep, beep!", "Beep, boop", "Boop...bop")), forced: "robotic transformation");
             if (SPT_PROB(2, seconds_per_tick))
             {
-                to_chat(affected_mob, span_danger(I18n.T("You feel a stabbing pain in your head.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_feel_a_stabbing_pain_in_your)));
                 await affected_mob.Unconscious(40);
             }
         }
@@ -211,7 +212,7 @@ public partial class datum_disease_transformation_xeno : datum_disease_transform
         {
             if (SPT_PROB(2, seconds_per_tick))
             {
-                to_chat(affected_mob, span_danger(I18n.T("You feel a stabbing pain in your head.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_feel_a_stabbing_pain_in_your)));
                 await affected_mob.Unconscious(40);
             }
         }
@@ -325,7 +326,7 @@ public partial class datum_disease_transformation_gondola : datum_disease_transf
                 obj_item held_item = affected_mob.get_active_held_item() as obj_item;
                 if (held_item != null)
                 {
-                    to_chat(affected_mob, span_danger(I18n.T("You let go of what you were holding.")));
+                    to_chat(affected_mob, span_danger(I18n.T(Tx.you_let_go_of_what_you_were)));
                     await affected_mob.dropItemToGround(held_item);
                 }
             }

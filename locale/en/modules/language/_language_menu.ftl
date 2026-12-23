@@ -1,0 +1,10 @@
+only-spoken = Only Spoken
+only-understood = Only Understood
+both = Both
+how-do-you-want-to-add-this = How do you want to add this language?
+spoken = spoken
+do-you-want-to-lift-the-blockage = Do you want to lift the blockage that's also preventing the language to be { $a1 }?
+or = {" "}or{" "}
+yes = Yes
+no = No
+which-part-do-you-wish-to-remove = Which part do you wish to remove?

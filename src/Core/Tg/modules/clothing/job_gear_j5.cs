@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_job_gear_j5;
 
 namespace Anomaly.Core.Tg;
 
@@ -63,7 +64,7 @@ public partial class obj_item_clothing_glasses_regular : obj_item_clothing_glass
             if (!Dm.eq(crusher.move_intent, MOVE_INTENT_WALK) && (!Dm.truthy(Dm.bitand(crusher.movement_type, MOVETYPES_NOT_TOUCHING_GROUND)) || crusher.buckled != null))
             {
                 playsound(this, Dm.resource("sound/effects/footstep/glass_step.ogg"), 30, TRUE);
-                visible_message(span_warning(I18n.T("[] steps on [], damaging it!", crusher, this)));
+                visible_message(span_warning(I18n.T(Tx.steps_on_damaging_it, crusher, this)));
                 Waiting.Detach(take_damage(100, sound_effect: FALSE));
             }
         }
@@ -86,7 +87,7 @@ public partial class obj_item_clothing_glasses_regular : obj_item_clothing_glass
             return null;
         if (Dm.truthy(await I.use_tool(this, user, 10, volume: 30)))
         {
-            user.visible_message(span_notice(I18n.T("[] welds [] back together.", user, this)), span_notice(I18n.T("You weld [] back together.", this)));
+            user.visible_message(span_notice(I18n.T(Tx.welds_back_together, user, this)), span_notice(I18n.T(Tx.you_weld_back_together, this)));
             await repair(user);
             return TRUE;
         }
@@ -263,7 +264,7 @@ public partial class obj_item_clothing_neck_cloak : obj_item_clothing_neck
     // tg: code/modules/clothing/suits/cloaks.dm:19
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is strangling []self with []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_strangling_self_with_it_looks_like, user, user.p_them(), this, user.p_theyre())));
         return OXYLOSS;
     }
 }
@@ -369,7 +370,7 @@ public partial class obj_item_clothing_accessory_medal_plasma : obj_item_clothin
     public override async DmTask<object> atmos_expose(datum_gas_mixture air = null, object exposed_temperature = null)
     {
         atmos_spawn_air(Dm.text("[]=20;[]", GAS_PLASMA, TURF_TEMPERATURE(exposed_temperature)));
-        visible_message(span_danger(I18n.T("\\The [] bursts into flame!", this)), span_userdanger(I18n.T("Your [] bursts into flame!", this)));
+        visible_message(span_danger(I18n.T(Tx.bursts_into_flame, this)), span_userdanger(I18n.T(Tx.your_bursts_into_flame, this)));
         qdel(this);
         return null;
     }
@@ -397,15 +398,15 @@ public partial class obj_item_clothing_mask_bandana : obj_item_clothing_mask
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(up))
         {
-            dot.Add(I18n.T("Use in-hand to untie it to wear as a mask!"));
+            dot.Add(I18n.T(Tx.use_in_hand_to_untie_it_to));
             return dot;
         }
         if (Dm.truthy(Dm.bitand(slot_flags, ITEM_SLOT_NECK)))
-            dot.Add(I18n.T("Alt-click to untie it to wear as a mask!"));
+            dot.Add(I18n.T(Tx.alt_click_to_untie_it_to_wear));
         else
         {
-            dot.Add(I18n.T("Use in-hand to tie it up to wear as a hat!"));
-            dot.Add(I18n.T("Alt-click to tie it up to wear on your neck!"));
+            dot.Add(I18n.T(Tx.use_in_hand_to_tie_it_up));
+            dot.Add(I18n.T(Tx.alt_click_to_tie_it_up_to));
         }
         return dot;
     }
@@ -422,7 +423,7 @@ public partial class obj_item_clothing_mask_bandana : obj_item_clothing_mask
     {
         if (Dm.truthy(Dm.bitand(slot_flags, ITEM_SLOT_NECK)))
         {
-            to_chat(user, span_warning(I18n.T("You must undo [] in order to push it into a hat!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_must_undo_in_order_to_push, this)));
             return FALSE;
         }
         return await base.adjust_visor(user);
@@ -446,17 +447,17 @@ public partial class obj_item_clothing_mask_bandana : obj_item_clothing_mask
         mob_living_carbon char_mob = user as mob_living_carbon;
         if (char_mob.get_item_by_slot(ITEM_SLOT_NECK) == this || char_mob.get_item_by_slot(ITEM_SLOT_MASK) == this || char_mob.get_item_by_slot(ITEM_SLOT_HEAD) == this)
         {
-            to_chat(user, span_warning(I18n.T("You can't tie [] while wearing it!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_tie_while_wearing_it, this)));
             return CLICK_ACTION_BLOCKING;
         }
         else if (Dm.truthy(Dm.bitand(slot_flags, ITEM_SLOT_HEAD)))
         {
-            to_chat(user, span_warning(I18n.T("You must undo [] before you can tie it into a neckerchief!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_must_undo_before_you_can_tie, this)));
             return CLICK_ACTION_BLOCKING;
         }
         else if (!Dm.truthy(user.is_holding(this)))
         {
-            to_chat(user, span_warning(I18n.T("You must be holding [] in order to tie it!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_must_be_holding_in_order_to, this)));
             return CLICK_ACTION_BLOCKING;
         }
         if (Dm.truthy(Dm.bitand(slot_flags, ITEM_SLOT_MASK)))
@@ -465,7 +466,7 @@ public partial class obj_item_clothing_mask_bandana : obj_item_clothing_mask
             slot_flags = ITEM_SLOT_NECK;
             worn_y_offset = -3;
             // widen.Scale(1.25, 1), transform = widen: the worn sprite's width
-            user.visible_message(span_notice(I18n.T("[] ties [] up like a neckerchief.", user, this)), span_notice(I18n.T("You tie [] up like a neckerchief.", this)));
+            user.visible_message(span_notice(I18n.T(Tx.ties_up_like_a_neckerchief, user, this)), span_notice(I18n.T(Tx.you_tie_up_like_a_neckerchief, this)));
             flags_inv = NONE;
             flags_cover = NONE;
             return CLICK_ACTION_SUCCESS;
@@ -473,7 +474,7 @@ public partial class obj_item_clothing_mask_bandana : obj_item_clothing_mask
         undyeable = Dm.num(Dm.initial(this, nameof(undyeable)));
         slot_flags = Dm.num(Dm.initial(this, nameof(slot_flags)));
         worn_y_offset = Dm.num(Dm.initial(this, nameof(worn_y_offset)));
-        user.visible_message(span_notice(I18n.T("[] unties the neckerchief.", user)), span_notice(I18n.T("You untie the neckerchief.")));
+        user.visible_message(span_notice(I18n.T(Tx.unties_the_neckerchief, user)), span_notice(I18n.T(Tx.you_untie_the_neckerchief)));
         flags_inv = Dm.num(Dm.initial(this, nameof(flags_inv)));
         flags_cover = Dm.num(Dm.initial(this, nameof(flags_cover)));
         return CLICK_ACTION_SUCCESS;

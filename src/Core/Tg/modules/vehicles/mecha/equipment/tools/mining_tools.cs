@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha_equipment_tools_mining_tools;
 
 namespace Anomaly.Core.Tg;
 
@@ -118,7 +119,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_drill : obj_item_mecha
                 if (!Dm.eq(giberal_turf.stage, GIBTONITE_UNSTRUCK))
                 {
                     playsound(chassis, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
-                    to_chat(source, Dm.text("[][]", icon2html(this, source), span_warning(I18n.T("Active gibtonite ore deposit detected! Safety protocols preventing continued drilling."))));
+                    to_chat(source, Dm.text("[][]", icon2html(this, source), span_warning(I18n.T(Tx.active_gibtonite_ore_deposit_detected_sa))));
                     return null;
                 }
             }
@@ -147,9 +148,9 @@ public partial class obj_item_mecha_parts_mecha_equipment_drill : obj_item_mecha
         if (Dm.truthy(DOING_INTERACTION_WITH_TARGET(source, target)) && Dm.truthy(await do_after_cooldown(target, source, DOAFTER_SOURCE_MECHADRILL)))
             return null;
 
-        target.visible_message(span_warning(I18n.T("[] starts to drill [].", chassis, target)),
-            span_userdanger(I18n.T("[] starts to drill you!", chassis)),
-            span_hear(I18n.T("You hear drilling.")));
+        target.visible_message(span_warning(I18n.T(Tx.starts_to_drill, chassis, target)),
+            span_userdanger(I18n.T(Tx.starts_to_drill_you, chassis)),
+            span_hear(I18n.T(Tx.you_hear_drilling)));
 
         log_message(Dm.text("Started drilling []", target), LOG_MECHA);
 
@@ -203,8 +204,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_drill : obj_item_mecha
     // tg: code/modules/vehicles/mecha/equipment/tools/mining_tools.dm:195
     public virtual async DmTask drill_mob(mob_living target = null, mob_living user = null)
     {
-        target.visible_message(span_danger(I18n.T("[] is drilling [] with []!", chassis, target, this)),
-            span_userdanger(I18n.T("[] is drilling you with []!", chassis, this)));
+        target.visible_message(span_danger(I18n.T(Tx.is_drilling_with, chassis, target, this)),
+            span_userdanger(I18n.T(Tx.is_drilling_you_with, chassis, this)));
         log_combat(user, target, "drilled", Dm.text("[]", name), Dm.text("Combat mode: [])(DAMTYPE: [])", Dm.truthy(user.combat_mode) ? "On" : "Off", uppertext(damtype)));
         if (Dm.eq(target.stat, DEAD) && Dm.num(target.get_brute_loss()) >= Dm.num(target.maxHealth) * 2)
         {
@@ -274,7 +275,7 @@ public partial class turf_closed_wall_r_wall
             }
         }
         else
-            to_chat(user, Dm.text("[][]", icon2html(this, user), span_danger(I18n.T("[] is too durable to drill through.", this))));
+            to_chat(user, Dm.text("[][]", icon2html(this, user), span_danger(I18n.T(Tx.is_too_durable_to_drill_through, this))));
     }
 }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_heretic_maid_in_the_mirror;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,8 +70,8 @@ public partial class mob_living_basic_heretic_summon_maid_in_the_mirror : mob_li
         if (health > (maxHealth * 0.02f))
         {
             visible_message(
-                span_warning(I18n.T("[] seems to fade in and out slightly.", this)),
-                span_userdanger(I18n.T("[]'s gaze pierces your every being!", user)));
+                span_warning(I18n.T(Tx.seems_to_fade_in_and_out_slightly, this)),
+                span_userdanger(I18n.T(Tx.s_gaze_pierces_your_every_being, user)));
 
             Dm.append(ref recent_examiner_refs, user_ref);
             await apply_damage(maxHealth * 0.02f); // 2% of health for being examined
@@ -83,8 +84,8 @@ public partial class mob_living_basic_heretic_summon_maid_in_the_mirror : mob_li
         else
         {
             visible_message(
-                span_danger(I18n.T("[] vanishes from existence!", this)),
-                span_userdanger(I18n.T("[]'s gaze shatters your form, destroying you!", user)));
+                span_danger(I18n.T(Tx.vanishes_from_existence, this)),
+                span_userdanger(I18n.T(Tx.s_gaze_shatters_your_form_destroying_you, user)));
             await death();
         }
         return dot;

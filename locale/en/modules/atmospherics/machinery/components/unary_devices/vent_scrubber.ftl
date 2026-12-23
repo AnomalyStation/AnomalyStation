@@ -1,0 +1,10 @@
+it-seems-welded-shut = It seems welded shut.
+now-welding-the-scrubber = Now welding the scrubber.
+welds-the-scrubber-shut = { $a1 } welds the scrubber shut.
+you-weld-the-scrubber-shut = You weld the scrubber shut.
+you-hear-welding = You hear welding.
+unwelds-the-scrubber = { $a1 } unwelds the scrubber.
+you-unweld-the-scrubber = You unweld the scrubber.
+furiously-claws-at = { $a1 } furiously claws at { $a2 }!
+you-manage-to-clear-away-the-stuff = You manage to clear away the stuff blocking the scrubber.
+you-hear-loud-scraping-noises = You hear loud scraping noises.

@@ -1,0 +1,25 @@
+# machine draft
+is-now-deadchat-controllable = { CAPITALIZE(CASE($a1, "nom")) } теперь управляем дедчатом!
+# machine draft
+ghost-possession = Одержимость призрака!
+# machine draft
+input-accepted-you-are-now-on-cooldown = Ввод "{ $a1 }" принят. Вы на перезарядке { $a2 } { $a2 ->
+        [one] секунду
+       *[few] секунды
+        [many] секунд
+    }.
+# machine draft
+you-have-voted-for = Вы проголосовали за «{ $a1 }».
+# machine draft
+has-done-action-new-vote-started-it = <span class='deadsay italics bold'>{ CAPITALIZE(CASE($a1, "nom")) } выполнил{ GENDER($a1) ->
+       *[male] {""}
+        [female] а
+        [neuter] о
+        [plural] и
+    } действие { $a2 }!<br>Начато новое голосование. Оно закончится через { $a3 } { $a3 ->
+        [one] секунду
+       *[few] секунды
+        [many] секунд
+    }.</span>
+# machine draft
+currently-under-deadchat-control-using-t = { CAPITALIZE(CASE($a1, "nom")) } сейчас управляется мёртвым чатом по набору правил { $a2 }!

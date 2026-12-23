@@ -1,0 +1,26 @@
+# machine draft
+using-it-off-hand-allows-you-to = Использование во второй руке позволяет настроить сборку, если это возможно.
+# machine draft
+it-seems-to-have-something-stuffed-in = Похоже, внутри что-то застряло.
+# machine draft
+you-shouldnt-be-seeing-this = вы не должны этого видеть
+# BandaStation: code/modules/station_goals/meteor_shield.dm
+on-cooldown = на перезарядке!
+# machine draft
+arming = взведение!
+# machine draft
+afterwards-add-some-cable = Затем добавьте немного кабеля.
+# machine draft
+the-wires-are-just-dangling-from-it = Провода просто свисают, вам нужен какой-нибудь <i>активирующий узел</i>.
+# machine draft
+stuffed-in = засунуто в
+# machine draft
+add-more-fuel = добавьте топлива!
+# machine draft
+need-15-length = нужно 15 длины!
+# machine draft
+wires-attached = провода подключены
+# machine draft
+unsecure-assembly-first = сначала расшифруйте сборку!
+# BandaStation: code/datums/components/bayonet_attachable.dm
+attached = прикрепление

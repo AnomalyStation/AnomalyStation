@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_grown_replicapod;
 
 namespace Anomaly.Core.Tg;
 
@@ -66,7 +67,7 @@ public partial class obj_item_seeds_replicapod : obj_item_seeds
         DmList data = blood.data as DmList;
         if (!Dm.truthy(data?["mind"]) || !Dm.truthy(data?["cloneable"]))
         {
-            visible_message(span_warning(I18n.T("The [] rejects the sample!", this)));
+            visible_message(span_warning(I18n.T(Tx.the_rejects_the_sample, this)));
             return;
         }
 
@@ -80,7 +81,7 @@ public partial class obj_item_seeds_replicapod : obj_item_seeds
         quirks = data["quirks"] as DmList;
         sampleDNA = data[BLOOD_DATA_DNA];
         contains_sample = TRUE;
-        visible_message(span_notice(I18n.T("The [] is injected with a fresh blood sample.", this)));
+        visible_message(span_notice(I18n.T(Tx.the_is_injected_with_a_fresh_blood, this)));
         investigate_log(Dm.text("[]'s cloning record was added to []", key_name(mind), this), INVESTIGATE_BOTANY);
     }
 

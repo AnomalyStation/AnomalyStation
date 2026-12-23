@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_anti_self_harm;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,7 +43,7 @@ public partial class datum_element_anti_self_harm : datum_element
             return null;
 
         // A balloon alert would be too distracting mid-combat.
-        to_chat(parent_mob, span_warning(I18n.T("You decide against attacking yourself. <b>You can still do so with right-click.</b>")));
+        to_chat(parent_mob, span_warning(I18n.T(Tx.you_decide_against_attacking_yourself_yo)));
         return COMPONENT_HOSTILE_NO_ATTACK;
     }
 }

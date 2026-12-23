@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_actions_mobs_blood_warp;
 
 namespace Anomaly.Core.Tg;
 
@@ -75,11 +76,11 @@ public partial class datum_action_cooldown_mob_cooldown_blood_warp : datum_actio
         }
         if (found_bloodpool != null)
         {
-            owner.visible_message(span_danger(I18n.T("[] sinks into the blood...", owner)));
+            owner.visible_message(span_danger(I18n.T(Tx.sinks_into_the_blood, owner)));
             playsound(owner_turf, Dm.resource("sound/effects/magic/enter_blood.ogg"), 100, TRUE, -1);
             await owner.forceMove(get_turf(found_bloodpool));
             playsound(get_turf(owner), Dm.resource("sound/effects/magic/exit_blood.ogg"), 100, TRUE, -1);
-            owner.visible_message(span_danger(I18n.T("And springs back out!")));
+            owner.visible_message(span_danger(I18n.T(Tx.and_springs_back_out)));
             owner.SEND_SIGNAL(COMSIG_BLOOD_WARP, Dm.list(owner));
             return TRUE;
         }

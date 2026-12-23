@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_debuffs_slime_slime_food;
 
 namespace Anomaly.Core.Tg;
 
@@ -68,9 +69,9 @@ public partial class datum_status_effect_slime_food : datum_status_effect
         if (get_dist(user, owner) > 1 && !Dm.truthy((user as mob_living_carbon)?.dna.get_mutation(typeof(datum_mutation_olfaction))))
             return;
         if (user == feeder)
-            Dm.append(ref examine_list, span_boldnotice(I18n.T("Their smell reminds you of serenity and yourself.")));
+            Dm.append(ref examine_list, span_boldnotice(I18n.T(Tx.their_smell_reminds_you_of_serenity_and)));
         else
-            Dm.append(ref examine_list, span_boldnotice(I18n.T("Their smell reminds you of serenity and [].", feeder)));
+            Dm.append(ref examine_list, span_boldnotice(I18n.T(Tx.their_smell_reminds_you_of_serenity_and_2, feeder)));
     }
 
     ///Handles a slime completely draining someone

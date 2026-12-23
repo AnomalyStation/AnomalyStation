@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_shell_scanner_gate;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,7 +38,7 @@ public partial class obj_structure_scanner_gate_shell : obj_structure
             return null;
         await set_anchored(Dm.not(anchored));
         tool.play_tool_sound(this);
-        balloon_alert(user, Dm.truthy(anchored) ? I18n.T("secured") : I18n.T("unsecured"));
+        balloon_alert(user, Dm.truthy(anchored) ? I18n.T(Tx.secured) : I18n.T(Tx.unsecured));
         return TRUE;
     }
 

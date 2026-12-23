@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_turfs_open_floor_iron_floor;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,7 +33,7 @@ public partial class turf_open_floor_iron : turf_open_floor
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("There's a <b>small crack</b> on the edge of it.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.theres_a_small_crack_on_the_edge)));
         return dot;
     }
 

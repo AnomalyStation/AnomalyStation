@@ -1,0 +1,14 @@
+set-the-platform-id = Set the platform ID
+platform = Platform
+out-of-range = out of range!
+platform-changed = platform changed
+you-change-the-platform-id-to = You change the platform ID to { $a1 }.
+the-tram-has-been-called-to-the = The tram has been called to the platform.
+the-tram-has-suffered-a-catastrophic-fai = The tram has suffered a catastrophic failure. Please seek alternate modes of travel.
+the-tram-is-not-in-service-due = The tram is not in service due to loss of power or system problems. Please contact the nearest engineer to check power and controller.
+button-configuration-error-please-contac = Button configuration error. Please contact the nearest engineer.
+the-tram-is-tramversing-the-station-plea = The tram is tramversing the station, please wait.
+tram-controller-error-please-contact-the = Tram controller error. Please contact the nearest engineer or crew member with telecommunications access to reset the controller.
+the-tram-is-already-here-please-board = The tram is already here. Please board the tram and select a destination.
+theres-a-small-inscription-on-the-button = There's a small inscription on the button...
+this-calls-the-tram-it-does-not = THIS CALLS THE TRAM! IT DOES NOT OPERATE IT! The console on the tram tells it where to go!

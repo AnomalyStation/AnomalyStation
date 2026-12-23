@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mod_modules_modules_ninja_drain;
 
 namespace Anomaly.Core.Tg;
 
@@ -72,14 +73,14 @@ public partial class obj_machinery_computer_records_security
         if (Dm.truthy(Dm.bitand(machine_stat, Dm.bitor(NOPOWER, BROKEN))))
         {
             if (Dm.truthy(feedback) && hacker != null)
-                balloon_alert(hacker, I18n.T("can't hack!"));
+                balloon_alert(hacker, I18n.T(Tx.cant_hack));
             return FALSE;
         }
         var console_area = get_area(this) as area;
         if (console_area == null || !Dm.truthy(Dm.bitand(console_area.area_flags, VALID_TERRITORY)))
         {
             if (Dm.truthy(feedback) && hacker != null)
-                balloon_alert(hacker, I18n.T("signal too weak!"));
+                balloon_alert(hacker, I18n.T(Tx.signal_too_weak));
             return FALSE;
         }
         return TRUE;
@@ -234,9 +235,9 @@ public partial class obj_machinery_rnd_server_master
         // If the traitor theft objective is still present, this will destroy it...
         if (source_code_hdd == null)
             return await base.ninjadrain_act(ninja, hacking_module);
-        to_chat(ninja, span_notice(I18n.T("Hacking [src]...", this)));
+        to_chat(ninja, span_notice(I18n.T(Tx.hacking_src, this)));
         AI_notify_hack();
-        to_chat(ninja, span_notice(I18n.T("Encrypted source code detected. Overloading storage device...")));
+        to_chat(ninja, span_notice(I18n.T(Tx.encrypted_source_code_detected_overloadi)));
         Waiting.Detach(ninjadrain_charge(ninja, hacking_module)); // INVOKE_ASYNC
         return COMPONENT_CANCEL_ATTACK_CHAIN;
     }
@@ -247,7 +248,7 @@ public partial class obj_machinery_rnd_server_master
         if (!Dm.truthy(await do_after(ninja, 30 * SECONDS, target: this, cog_icon: null)))
             return;
         overload_source_code_hdd();
-        to_chat(ninja, span_notice(I18n.T("Sabotage complete. Storage device overloaded.")));
+        to_chat(ninja, span_notice(I18n.T(Tx.sabotage_complete_storage_device_overloa)));
         var objective = NinjaDrain.objective<datum_objective_research_secrets>(ninja);
         if (objective != null)
             objective.completed = TRUE;
@@ -262,7 +263,7 @@ public partial class obj_machinery_rnd_server
     {
         if (ninja == null || hacking_module == null)
             return NONE;
-        to_chat(ninja, span_notice(I18n.T("Research notes detected. Corrupting data...")));
+        to_chat(ninja, span_notice(I18n.T(Tx.research_notes_detected_corrupting_data)));
         Waiting.Detach(ninjadrain_charge(ninja, hacking_module)); // INVOKE_ASYNC
         return COMPONENT_CANCEL_ATTACK_CHAIN;
     }
@@ -273,7 +274,7 @@ public partial class obj_machinery_rnd_server
         if (!Dm.truthy(await do_after(ninja, 30 * SECONDS, target: this, cog_icon: null)))
             return;
         stored_research.adjust_all_points(float.NegativeInfinity);
-        to_chat(ninja, span_notice(I18n.T("Sabotage complete. Research notes corrupted.")));
+        to_chat(ninja, span_notice(I18n.T(Tx.sabotage_complete_research_notes_corrupt)));
         var objective = NinjaDrain.objective<datum_objective_research_secrets>(ninja);
         if (objective != null)
             objective.completed = TRUE;
@@ -325,7 +326,7 @@ public partial class obj_machinery_door_airlock
             if (objective == null)
                 return NONE;
             if (objective.doors_required == hacking_module.door_hack_counter)
-                ninja.balloon_alert(ninja, I18n.T("all doors hacked"));
+                ninja.balloon_alert(ninja, I18n.T(Tx.all_doors_hacked));
             if (objective.doors_required <= hacking_module.door_hack_counter)
                 objective.completed = TRUE;
         }
@@ -400,7 +401,7 @@ public partial class obj_vehicle_sealed_mecha
     {
         if (ninja == null || hacking_module == null)
             return NONE;
-        to_chat(occupants, Dm.text("[][]", icon2html(this, occupants), span_danger(I18n.T("Warning: Unauthorized access through sub-route 4, block H, detected."))));
+        to_chat(occupants, Dm.text("[][]", icon2html(this, occupants), span_danger(I18n.T(Tx.warning_unauthorized_access_through_sub))));
         Waiting.Detach(ninjadrain_charge(ninja, hacking_module)); // INVOKE_ASYNC
         return COMPONENT_CANCEL_ATTACK_CHAIN;
     }
@@ -449,7 +450,7 @@ public partial class mob_living_silicon_robot
         if (ninja == null || hacking_module == null || Dm.truthy(has_faction(ROLE_NINJA)))
             return NONE;
 
-        to_chat(this, span_danger(I18n.T("Warni-***BZZZZZZZZZRT*** UPLOADING SPYDERPATCHER VERSION 9.5.2...")));
+        to_chat(this, span_danger(I18n.T(Tx.warni_bzzzzzzzzzrt_uploading_spyderpatch)));
         Waiting.Detach(ninjadrain_charge(ninja, hacking_module)); // INVOKE_ASYNC
         return COMPONENT_CANCEL_ATTACK_CHAIN;
     }
@@ -461,7 +462,7 @@ public partial class mob_living_silicon_robot
             return;
         await spark_system.start();
         playsound(loc as atom, SFX_SPARKS, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
-        to_chat(this, span_danger(I18n.T("UPLOAD COMPLETE. NEW CYBORG MODEL DETECTED.  INSTALLING...")));
+        to_chat(this, span_danger(I18n.T(Tx.upload_complete_new_cyborg_model_detecte)));
         faction = Dm.list(ROLE_NINJA);
         bubble_icon = "syndibot";
         await UnlinkSelf();
@@ -489,7 +490,7 @@ public partial class mob_living_carbon
         {
             //Got that electric touch
             do_sparks(5, FALSE, loc as atom);
-            visible_message(span_danger(I18n.T("[] electrocutes [] with [] touch!", ninja, this, ninja.p_their())), span_userdanger(I18n.T("[] electrocutes you with [] touch!", ninja, ninja.p_their())));
+            visible_message(span_danger(I18n.T(Tx.electrocutes_with_touch, ninja, this, ninja.p_their())), span_userdanger(I18n.T(Tx.electrocutes_you_with_touch, ninja, ninja.p_their())));
             _addtimer(Dm.@new<datum_callback>(this, nameof(ninja_knockdown)), 0.3f * SECONDS, file: "code/modules/mod/modules/modules_ninja.dm", line: 531);
         }
         return NONE;
@@ -512,7 +513,7 @@ public partial class obj_machinery_camera
     {
         if (Dm.truthy(isEmpProof(TRUE)))
         {
-            balloon_alert(ninja, I18n.T("camera is shielded!"));
+            balloon_alert(ninja, I18n.T(Tx.camera_is_shielded));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
 
@@ -531,7 +532,7 @@ public partial class mob_living_basic_bot
     // tg: code/modules/mod/modules/modules_ninja.dm:551
     public override async DmTask<object> ninjadrain_act(mob_living_carbon_human ninja = null, obj_item_mod_module_hacker hacking_module = null)
     {
-        to_chat(this, span_boldwarning(I18n.T("Your circutry suddenly begins heating up!")));
+        to_chat(this, span_boldwarning(I18n.T(Tx.your_circutry_suddenly_begins_heating_up)));
         if (!Dm.truthy(await do_after(ninja, 1.5f * SECONDS, target: this, cog_icon: null)))
             return COMPONENT_CANCEL_ATTACK_CHAIN;
 
@@ -540,7 +541,7 @@ public partial class mob_living_basic_bot
 
         do_sparks(number: 3, cardinal_only: FALSE, source: this);
         playsound(get_turf(this), Dm.resource("sound/machines/warning-buzzer.ogg"), 35, TRUE);
-        balloon_alert(ninja, I18n.T("stand back!"));
+        balloon_alert(ninja, I18n.T(Tx.stand_back));
         _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.explosion), this, 0, 1, 2, 3), 2.5f * SECONDS, file: "code/modules/mod/modules/modules_ninja.dm", line: 562);
         return COMPONENT_CANCEL_ATTACK_CHAIN;
     }
@@ -566,7 +567,7 @@ public partial class obj_item_gun_energy
     {
         if (cell.charge == 0)
         {
-            balloon_alert(ninja, I18n.T("no energy!"));
+            balloon_alert(ninja, I18n.T(Tx.no_energy));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
 
@@ -577,7 +578,7 @@ public partial class obj_item_gun_energy
         hacking_module.charge_message(this, cell.charge);
         cell.charge = 0;
         update_appearance();
-        visible_message(span_warning(I18n.T("[] drains the energy from the []!", ninja, this)));
+        visible_message(span_warning(I18n.T(Tx.drains_the_energy_from_the, ninja, this)));
         do_sparks(number: 3, cardinal_only: FALSE, source: this);
         return COMPONENT_CANCEL_ATTACK_CHAIN;
     }
@@ -592,7 +593,7 @@ public partial class obj_machinery_vending
     {
         if (Dm.truthy(shoot_inventory))
         {
-            balloon_alert(ninja, I18n.T("already hacked!"));
+            balloon_alert(ninja, I18n.T(Tx.already_hacked));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
 
@@ -603,7 +604,7 @@ public partial class obj_machinery_vending
             return COMPONENT_CANCEL_ATTACK_CHAIN;
 
         do_sparks(number: 3, cardinal_only: FALSE, source: this);
-        balloon_alert(ninja, I18n.T("system overloaded!"));
+        balloon_alert(ninja, I18n.T(Tx.system_overloaded));
         await wires.on_pulse(WIRE_THROW);
         return COMPONENT_CANCEL_ATTACK_CHAIN;
     }
@@ -618,7 +619,7 @@ public partial class obj_machinery_recycler
     {
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            balloon_alert(ninja, I18n.T("already hacked!"));
+            balloon_alert(ninja, I18n.T(Tx.already_hacked));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
 
@@ -642,7 +643,7 @@ public partial class obj_machinery_elevator_control_panel
     {
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            balloon_alert(ninja, I18n.T("already hacked!"));
+            balloon_alert(ninja, I18n.T(Tx.already_hacked));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
 
@@ -671,13 +672,13 @@ public partial class obj_machinery_computer_tram_controls
         }
         if (malfunction_event != null)
         {
-            balloon_alert(ninja, I18n.T("tram is already malfunctioning!"));
+            balloon_alert(ninja, I18n.T(Tx.tram_is_already_malfunctioning));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
 
         if (!Dm.eq(specific_transport_id, TRAMSTATION_LINE_1))
         {
-            balloon_alert(ninja, I18n.T("cannot hack this tram!"));
+            balloon_alert(ninja, I18n.T(Tx.cannot_hack_this_tram));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
 

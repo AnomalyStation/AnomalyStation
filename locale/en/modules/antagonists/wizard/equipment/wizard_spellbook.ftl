@@ -1,0 +1,14 @@
+glowing-red-letters-appear-on-the-front = Glowing red letters appear on the front cover...
+nice-try-but-no = NICE TRY BUT NO!
+clever-but-not-clever-enough = CLEVER BUT NOT CLEVER ENOUGH!
+such-flagrant-cheesing-is-why-we-accepte = SUCH FLAGRANT CHEESING IS WHY WE ACCEPTED YOUR APPLICATION!
+cute-very-cute = CUTE! VERY CUTE!
+you-didnt-think-itd-be-that-easy = YOU DIDN'T THINK IT'D BE THAT EASY, DID YOU?
+there-is-a-small-signature-on-the = There is a small signature on the front cover: "{ $a1 }".
+it-appears-to-have-no-author = It appears to have no author.
+you-bind-to-yourself = You bind { $a1 } to yourself.
+if-you-got-caught-sneaking-a-peek = If you got caught sneaking a peek from your teacher's spellbook, you'd likely be expelled from the Wizard Academy. Better not.
+does-not-recognize-you-as-its-owner = { $a1 } does not recognize you as its owner and refuses to open!
+the-book-doesnt-seem-to-listen-to = The book doesn't seem to listen to lower life forms.
+you-need-to-have-all-your-spell = You need to have all your spell points to do this!
+this-spell-was-given-to-you-for = This spell was given to you for free!

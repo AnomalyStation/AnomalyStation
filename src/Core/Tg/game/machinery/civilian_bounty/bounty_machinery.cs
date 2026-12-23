@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_civilian_bounty_bounty_machinery;
 
 namespace Anomaly.Core.Tg;
 
@@ -85,17 +86,17 @@ public partial class obj_machinery_computer_piratepad_control_civilian : obj_mac
             return FALSE;
         if (inserted_scan_id == null)
         {
-            status_report = I18n.T("Please insert your ID first.");
+            status_report = I18n.T(Tx.please_insert_your_id_first);
             playsound(loc, Dm.resource("sound/machines/synth/synth_no.ogg"), 30, TRUE);
             return FALSE;
         }
         if (inserted_scan_id.registered_account.civilian_bounty == null)
         {
-            status_report = I18n.T("Please accept a new civilian bounty first.");
+            status_report = I18n.T(Tx.please_accept_a_new_civilian_bounty_firs);
             playsound(loc, Dm.resource("sound/machines/synth/synth_no.ogg"), 30, TRUE);
             return FALSE;
         }
-        status_report = I18n.T("Civilian Bounty: ");
+        status_report = I18n.T(Tx.civilian_bounty);
         var pad = pad_ref?.resolve() as obj_machinery_piratepad_civilian;
         foreach (atom_movable possible_shippable in Dm.each<atom_movable>(get_turf(pad).contents.Copy()))
         {
@@ -107,12 +108,12 @@ public partial class obj_machinery_computer_piratepad_control_civilian : obj_mac
                 continue;
             if (Dm.truthy(inserted_scan_id.registered_account.civilian_bounty.applies_to(possible_shippable as obj)))
             {
-                status_report += I18n.T("Target Applicable.");
+                status_report += I18n.T(Tx.target_applicable);
                 playsound(loc, Dm.resource("sound/machines/synth/synth_yes.ogg"), 30, TRUE);
                 return null;
             }
         }
-        status_report += I18n.T("Not Applicable.");
+        status_report += I18n.T(Tx.not_applicable);
         playsound(loc, Dm.resource("sound/machines/synth/synth_no.ogg"), 30, TRUE);
         return null;
     }
@@ -170,13 +171,13 @@ public partial class obj_machinery_computer_piratepad_control_civilian : obj_mac
 
         if (active_count >= 1)
         {
-            status_report += I18n.T("Bounty Target[] Found x[]. ", active_count > 1 ? "s" : "", active_count);
+            status_report += I18n.T(Tx.bounty_target_found_x, active_count > 1 ? "s" : "", active_count);
 
             SStgui.update_uis(this); //update Ui data to display how much of the bounty remains
         }
         else
         {
-            status_report = I18n.T("No applicable target found. Aborting. ");
+            status_report = I18n.T(Tx.no_applicable_target_found_aborting);
             stop_sending();
         }
 
@@ -200,7 +201,7 @@ public partial class obj_machinery_computer_piratepad_control_civilian : obj_mac
                         if (helper?.civilian_bounty != null && helper.civilian_bounty.GetType().IsAssignableTo(stack_item.GetType()))
                         {
                             helper.reset_bounty(inserted_scan_id);
-                            await helper.bank_card_talk(I18n.T("Your [] bounty has been completed for matching the completed station bounty!", stack_item.name));
+                            await helper.bank_card_talk(I18n.T(Tx.your_bounty_has_been_completed_for_match, stack_item.name));
                         }
                     }
                 }
@@ -213,13 +214,13 @@ public partial class obj_machinery_computer_piratepad_control_civilian : obj_mac
         }
         if (active_count >= 1)
         {
-            status_report += I18n.T("x[] Bount[] completed! Please give your bounty cube[] to cargo for your automated payout shortly. ", active_count, active_count > 1 ? "ies" : "y", active_count > 1 ? "s" : "");
+            status_report += I18n.T(Tx.x_bount_completed_please_give_your_bount, active_count, active_count > 1 ? "ies" : "y", active_count > 1 ? "s" : "");
         }
 
         if (Dm.truthy(check_global))
             update_global_bounty_list(round(CIV_BOUNTY_BASELINE + (SSeconomy.civ_bounty_tracker / 3)), FALSE);
 
-        pad.visible_message(span_notice(I18n.T("[] activates!", pad)));
+        pad.visible_message(span_notice(I18n.T(Tx.activates, pad)));
         pad.finish_sending();
         playsound(loc, Dm.resource("sound/machines/synth/synth_yes.ogg"), 30, TRUE);
         sending = FALSE;
@@ -236,12 +237,12 @@ public partial class obj_machinery_computer_piratepad_control_civilian : obj_mac
         if ((id_account.civilian_bounty != null || Dm.truthy(id_account.bounties)) && !(world.time >= id_account.bounty_timer)) // COOLDOWN_FINISHED
         {
             string time_left = DisplayTimeText(id_account.bounty_timer - world.time, round_seconds_to: 1); // COOLDOWN_TIMELEFT
-            balloon_alert(user, I18n.T("try again in []!", time_left));
+            balloon_alert(user, I18n.T(Tx.try_again_in, time_left));
             return FALSE;
         }
         if (inserted_scan_id.trim == null)
         {
-            await say(I18n.T("Requesting ID card has no job assignment registered!"));
+            await say(I18n.T(Tx.requesting_id_card_has_no_job_assignment));
             return FALSE;
         }
 
@@ -405,8 +406,8 @@ public partial class obj_machinery_computer_piratepad_control_civilian : obj_mac
                 await id_eject(user, target);
         }
 
-        user.visible_message(span_notice(I18n.T("[] inserts \\the [] into \\the [].", user, card_to_insert, this)),
-            span_notice(I18n.T("You insert \\the [] into \\the [].", card_to_insert, this)));
+        user.visible_message(span_notice(I18n.T(Tx.inserts_into, user, card_to_insert, this)),
+            span_notice(I18n.T(Tx.you_insert_into, card_to_insert, this)));
         playsound(this, Dm.resource("sound/machines/terminal/terminal_insert_disc.ogg"), 50, FALSE);
         await ui_interact(user);
         return TRUE;
@@ -418,14 +419,14 @@ public partial class obj_machinery_computer_piratepad_control_civilian : obj_mac
     {
         if (target == null)
         {
-            to_chat(user, span_warning(I18n.T("That slot is empty!")));
+            to_chat(user, span_warning(I18n.T(Tx.that_slot_is_empty)));
             return FALSE;
         }
         else
         {
             await try_put_in_hand(target, user as mob_living);
-            user.visible_message(span_notice(I18n.T("[] gets \\the [] from \\the [].", user, target, this)),
-                span_notice(I18n.T("You get \\the [] from \\the [].", target, this)));
+            user.visible_message(span_notice(I18n.T(Tx.gets_from, user, target, this)),
+                span_notice(I18n.T(Tx.you_get_from, target, this)));
             playsound(this, Dm.resource("sound/machines/terminal/terminal_insert_disc.ogg"), 50, FALSE);
             inserted_scan_id = null;
             return TRUE;
@@ -470,7 +471,7 @@ public partial class obj_machinery_computer_piratepad_control_civilian : obj_mac
             if (Dm.truthy(enable_high_priority) && prob(HIGH_PRIORITY_BOUNTY_ODDS))
             {
                 new_bounty.high_priority = TRUE;
-                new_bounty.description = Dm.text("[][]", new_bounty.description, I18n.T("</br>This bounty is marked as <b>high priority</b>, and will reward <b>1.5x</b> the normal payout!"));
+                new_bounty.description = Dm.text("[][]", new_bounty.description, I18n.T(Tx.this_bounty_is_marked_as_high_priority));
             }
         }
         return jobs_picked;
@@ -509,21 +510,21 @@ public partial class obj_machinery_computer_piratepad_control_civilian : obj_mac
     {
         if (!(world.time >= sheet_printer_cooldown)) // COOLDOWN_FINISHED
         {
-            balloon_alert(user, I18n.T("printer spooling!"));
+            balloon_alert(user, I18n.T(Tx.printer_spooling));
             return false;
         }
 
         var paper = Dm.@new<obj_item_paper>(loc);
-        paper.name = I18n.T("paper - Bounties");
+        paper.name = I18n.T(Tx.paper_bounties);
 
         DmList printout_text = Dm.list();
-        Dm.append(ref printout_text, I18n.T("<center><h2>Nanotrasen Cargo Bounties</h2></center>"));
+        Dm.append(ref printout_text, I18n.T(Tx.nanotrasen_cargo_bounties));
 
         foreach (datum_bounty current_bounty in Dm.each<datum_bounty>(GLOB.shared_crew_bounties))
         {
             if (Dm.truthy(current_bounty.claimed))
                 continue;
-            Dm.append(ref printout_text, I18n.T("<h3>[]</h3>\n\t\t\t<ul>\n\t\t\t<li>Quantity requested: <i>[]</i>\n\t\t\t<li>Reward: <b>[]</b> cr.</li>\n\t\t\t<li>Cut: <b>[]</b> cr.</li>\n\t\t\t</ul>",
+            Dm.append(ref printout_text, I18n.T(Tx.quantity_requested_reward_cr_cut_cr,
                 current_bounty.name, current_bounty.print_required(), current_bounty.get_bounty_reward(), round(BOUNTY_CUT_STANDARD * Dm.num(current_bounty.get_bounty_reward()))));
         }
         paper.add_raw_text(printout_text.Join(""));
@@ -543,7 +544,7 @@ public partial class obj_machinery_computer_piratepad_control
     {
         if (tool is obj_item_multitool I && I.buffer is obj_machinery_piratepad_civilian)
         {
-            to_chat(user, span_notice(I18n.T("You link [] with [] in [] buffer.", this, I.buffer, I)));
+            to_chat(user, span_notice(I18n.T(Tx.you_link_with_in_buffer, this, I.buffer, I)));
             pad_ref = WEAKREF(I.buffer) as datum_weakref;
             return TRUE;
         }
@@ -558,7 +559,7 @@ public partial class obj_item_civ_bounty_beacon : obj_item
     // tg: code/game/machinery/civilian_bounty/bounty_machinery.dm:429
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        loc.visible_message(span_warning(I18n.T("\\The [] begins to beep loudly!", this)));
+        loc.visible_message(span_warning(I18n.T(Tx.begins_to_beep_loudly, this)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(launch_payload)), 1 * SECONDS, file: "code/game/machinery/civilian_bounty/bounty_machinery.dm", line: 431);
         return null;
     }

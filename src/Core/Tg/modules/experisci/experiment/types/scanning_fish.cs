@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_experisci_experiment_types_scanning_fish;
 
 namespace Anomaly.Core.Tg;
 
@@ -85,14 +86,14 @@ public partial class datum_experiment_scanning_fish : datum_experiment_scanning
     [SignalHandler]
     public virtual void on_handler_examine(datum source = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(ref examine_list, span_notice(I18n.T("Examine again to review all the species of fish scanned so far.")));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.examine_again_to_review_all_the_species)));
     }
 
     // tg: code/modules/experisci/experiment/types/scanning_fish.dm:55
     [SignalHandler]
     public virtual void on_handler_examine_more(datum source = null, mob user = null, DmList examine_list = null)
     {
-        string message = span_notice(I18n.T("Fish species scanned hitherto, if any:"));
+        string message = span_notice(I18n.T(Tx.fish_species_scanned_hitherto_if_any));
         message += "<span class='info ml-1'>";
         foreach (object atom_type in Dm.each(required_atoms))
         {

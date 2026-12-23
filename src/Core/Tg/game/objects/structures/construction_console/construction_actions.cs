@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_construction_console_construction_actions;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,12 +46,12 @@ public partial class datum_action_innate_construction : datum_action_innate
         string constraint_name = Dm.initial(area_constraint, (area a) => a.name);
         if (!istype(build_area, area_constraint))
         {
-            to_chat(owner, span_warning(I18n.T("You can only build within []!", constraint_name)));
+            to_chat(owner, span_warning(I18n.T(Tx.you_can_only_build_within, constraint_name)));
             return false;
         }
         if (Dm.truthy(only_station_z) && !Dm.truthy(is_station_level(build_target.z)))
         {
-            to_chat(owner, span_warning(I18n.T("[] has launched and can no longer be modified.", constraint_name)));
+            to_chat(owner, span_warning(I18n.T(Tx.has_launched_and_can_no_longer_be, constraint_name)));
             return false;
         }
         return true;
@@ -110,7 +111,7 @@ public partial class datum_action_innate_construction_place_structure : datum_ac
         turf place_turf = get_turf(remote_eye);
         if (!Dm.truthy(base_console.structures[structure_name]))
         {
-            to_chat(owner, span_warning(I18n.T("[] is out of []!", base_console, structure_name)));
+            to_chat(owner, span_warning(I18n.T(Tx.is_out_of, base_console, structure_name)));
             return null;
         }
         if (!check_spot())
@@ -118,13 +119,13 @@ public partial class datum_action_innate_construction_place_structure : datum_ac
         //Can't place inside a closed turf
         if (Dm.truthy(place_turf.density))
         {
-            to_chat(owner, span_warning(I18n.T("[] may only be placed on a floor.", structure_name)));
+            to_chat(owner, span_warning(I18n.T(Tx.may_only_be_placed_on_a_floor, structure_name)));
             return null;
         }
         //Can't place two dense objects inside each other
         if (Dm.truthy(Dm.initial(structure_path, (atom a) => a.density)) && Dm.truthy(await place_turf.is_blocked_turf()))
         {
-            to_chat(owner, span_warning(I18n.T("Location is obstructed by something. Please clear the location and try again.")));
+            to_chat(owner, span_warning(I18n.T(Tx.location_is_obstructed_by_something_plea)));
             return null;
         }
         var placed_structure = Dm.@new(structure_path, place_turf) as obj;
@@ -148,7 +149,7 @@ public partial class datum_action_innate_construction_place_structure_fan : datu
     // tg: code/game/objects/structures/construction_console/construction_actions.dm:116
     public override void after_place(obj placed_structure = null, float? remaining = null)
     {
-        to_chat(owner, span_notice(I18n.T("Tiny fan placed. [] fans remaining.", remaining)));
+        to_chat(owner, span_notice(I18n.T(Tx.tiny_fan_placed_fans_remaining, remaining)));
     }
 }
 
@@ -166,11 +167,11 @@ public partial class datum_action_innate_construction_place_structure_turret : d
         }
         if (turret_controller == null)
         {
-            to_chat(owner, span_notice(I18n.T("<b>Warning:</b> Aux base controller not found. Turrets might not work properly.")));
+            to_chat(owner, span_notice(I18n.T(Tx.warning_aux_base_controller_not_found_tu)));
             return;
         }
 
         LAZYADD(ref turret_controller.turrets, WEAKREF(placed_structure));
-        to_chat(owner, span_notice(I18n.T("You've constructed an additional turret. [] turrets remaining.", remaining)));
+        to_chat(owner, span_notice(I18n.T(Tx.youve_constructed_an_additional_turret_t, remaining)));
     }
 }

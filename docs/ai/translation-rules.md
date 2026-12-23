@@ -34,7 +34,7 @@ These choices are made by the assistant under D94 and need the owner's confirmat
 2. **Direct object references plus world ids** instead of D45's handles (int + generation): C# references, `dm_id` from `World.AllocateId()` for replication and `REF()` (`docs/ai/specs/object-model.md`).
 3. **Type defaults are generated C# (constructors and a pre-New hook)**, not D45/D19 YAML/JSON prototypes. Data-only content packs (D19) can later override prototype values; they never add code.
 4. **Suspended procs are not serializable** (D31 waived for sleeping procs; `docs/ai/specs/waiting-model.md`).
-5. **Localization model**: core text stays English; player-visible text is marked with `I18n.T(template, args)` (section 5.3); the client localizes from (template, args). The transport of keys to the client is designed in M9.
+5. **Localization model**: core text stays English; player-visible text is `I18n.T(key, args)` (section 5.3), the key naming an English text of `locale/en`; the client localizes from (key, args) (`docs/ai/specs/localization.md`).
 6. **Text length in UTF-16 code units** instead of UTF-8 bytes (DV4).
 
 ### 0.4 Status of the names used here
@@ -624,7 +624,9 @@ DM:  text("[] is []", a, b)                       C#: Dm.text("[] is []", a, b)
 
 Player-visible text is any text that reaches a player as words: an argument (directly, through `span_*`, or through a local that only collects message text) of `to_chat`, `visible_message`, `audible_message`, `balloon_alert`, `balloon_alert_to_viewers`, `say`/`emote` message arguments, `examine`/`examine_more` return lists, `alert`/`tgui_*` texts, and runtime assignments to `name`, `desc`, `real_name` and the other player-facing vars of an **atom** listed in `docs/ai/specs/presentation-seam.md` (a non-atom datum's `name`, such as the typepath label of `/datum/qdel_item`, `controllers/subsystem/garbage.dm:341`, is not player-visible: `name = Dm.text("[]", mytype);`). Log lines, admin messages, keys, ids, `REF()`s, file paths, icon states, signal names and trait names are not player-visible.
 
-Rule: every player-visible DM text, literal or interpolated, becomes `I18n.T(template, args...)` with the template built exactly as in 5.2. A nested player-visible literal inside an embedded expression is itself wrapped. `I18n.T` returns the same English `string` that `Dm.text` would (core logic keeps comparing, concatenating and storing plain English text); its template is the localization key (D17, D75) and the arguments are the parameters.
+Rule: every player-visible DM text, literal or interpolated, becomes `I18n.T(template, args...)` with the template built exactly as in 5.2. A nested player-visible literal inside an embedded expression is itself wrapped. `I18n.T` returns the same English `string` that `Dm.text` would (core logic keeps comparing, concatenating and storing plain English text).
+
+**The committed form names a key, not the text (D478).** After the code is written as above, `dotnet run --project tools/Anomaly.Tools.Locale -- assign-keys` moves each template into `locale/en/<the code file's path under src/Core/Tg>.ftl` and rewrites the call to `I18n.T(Tx.<name>, args...)`, with `using Tx = Anomaly.Core.Tg.Texts.<the file's class>;` at the top of the file. The key's name is made from the text's first words and never changes afterwards; the English text is then edited in the `.ftl` file, with no rebuild. `Tx.<name>` is a `TextKey` field made by a source generator from the `en` files, so a key with no English text does not compile. In the `.ftl` file the arguments are `{ $a1 }`, `{ $a2 }`... in the order the code passes them, and the text macros (5.4) stay as written. A call whose text is made at run time (`I18n.T(Dm.str(pick(...)))`) keeps the text form and has no key; the tool lists such calls (`--list`).
 
 ```
 DM:  to_chat(user, span_notice("You start prying [src] with [I]..."))
@@ -635,9 +637,13 @@ DM:  balloon_alert(user, "can't reach!")
 C#:  balloon_alert(user, I18n.T("can't reach!"));
 DM:  name = "broken [initial(name)]"
 C#:  name = I18n.T("broken []", Dm.initial(this, (atom p) => p.name));
+
+committed, after assign-keys (code file game/objects/items/tools/crowbar.cs):
+C#:  to_chat(user, span_notice(I18n.T(Tx.you_start_prying_with, this, I)));
+ftl: you-start-prying-with = You start prying { $a1 } with { $a2 }...
 ```
 
-Type-level defaults of `name`, `desc` and similar vars are **not** wrapped: they are data, written as plain literals (or `Dm.text(...)` when they contain a text macro) and extracted by the type-tree converter as keys `(type, var)`. How the template and arguments travel to the client (a provenance table keyed by the returned string that the presentation seam reads, or a structured text value) is decided with the client localization in M9; the call form above does not change with that decision.
+Type-level defaults of `name`, `desc` and similar vars are **not** wrapped: they are data, written as plain literals (or `Dm.text(...)` when they contain a text macro) and extracted by the type-tree converter as keys `(type, var)`. The key and arguments travel to a client that asked for them beside the English line (`docs/ai/specs/localization.md` 3.4).
 
 The default separator and filler words of tg's text helpers that join pieces (`english_list(list/input, nothing_text = "nothing", and_text = " and ", comma_text = ", ", final_comma_text = "")`, `__HELPERS/_lists.dm:243`, and `type_english_list`, `:265`) are plain literals too: they are data that reaches a player only through a caller's message, which the caller wraps. How a joined list is localized (word order, conjunctions) is an open item of `docs/ai/specs/presentation-seam.md`.
 
@@ -1623,6 +1629,8 @@ Status: **exists** means implemented and tested; **exists (skeleton)** means the
 | `Dm.@in`, `Dm.in_to` (rule 4.7; v1 named it `in_range`, a tg `#define`), `Dm.each`, `Dm.each<T>`, `Dm.each<T>()` (the loop without `in`, 6.5), `Dm.each_cast<T>`, `Dm.each_as`, `DmAs` (the input types of `as`: `anything`, `area`, `turf`, `mob`, `obj`, `text`, `num`, `null`, `icon`, `sound`, `file`, `message`, `key`, `password`, `color`, `command_text`), `Dm.pairs`, `Dm.pairs<T>` (the loop sources `DmEach<T>`, `DmPairs<T>`) | exists |
 | `DmList` (indexer, `len`, `Add`, `Remove`, `RemoveAll`, `Cut`, `Copy`, `Find`, `Insert`, `Join`, `Swap`, `Splice`; `dm_owner`, the engine owner of a builtin list, told after every write through `IDmListOwner` (`ListChanged`); `dm_unique`, an engine list that holds an item once, BYOND's `client.screen`, M2 integration; `IsAlist`, DM's `istype(L, /alist)`, silicons SI4), `Dm.list`, `Dm.alist`, `Dm.kv` (`DmKeyValue`: `Key`, `Value`), `Dm.list_n`, `Dm.pick_weighted` | exists |
 | `Dm.str`, `Dm.text`, `I18n.T` (class `I18n` in `Anomaly.Core.DmShim`) | exists |
+| `TextKey` (`Id`, `Hash`, `Template`, `HashOf`, `All`) and `TextGroup` (`Load`, `Key`, `Parse`): a text of the game by its key and the English file of one group of keys; the fields of the generated `Anomaly.Core.Tg.Texts.<group>` classes (`docs/ai/specs/localization.md` 3.3) | exists |
+| `I18n.SetRecording`, `I18n.IsRecording`, `I18n.Find`, `I18n.Record` (`Key`, `Args`), `I18n.Arg` (`Kind`, `Text`, `Number`, `Gender`, `Nested`), `I18n.ArgKind` (`Raw`, `Name`, `Number`, `Nested`): the key and arguments behind a text, kept per world while a client asked for them (`docs/ai/specs/localization.md` 3.4) | exists |
 | `Dm.textchar` (DM 515's `T[i]` on a text: the character at a UTF-16 position, rules 5.6; M9) | exists |
 | `[DmParams]` (`Names`), `[DmPath]` (`Path`), `[NotHashed]`, `[DmGlobalProcs]` (`Type`), `[DmTypeOrder]` (`TypeOrder`, `ProcOrder`: the assembly attribute that names the generated order classes, object-model.md section 9), `[DmPortType]` (`Type`: the assembly attribute that registers a class of the port's own whose path the generated order does not list, DV584), `[DmCallable]` (a public method of the Tg assembly that the port itself calls by name, as a signal listener, timer or callback target, and that tg does not define as a proc: the binder binds a method of that assembly only under a name tg defines (the generated `DmProcNames`) or with this attribute, DV1056) | exists |
 | `[DmInert]` (the inert mark of a generated DM type, D112: written only by the types converter, `docs/ai/specs/types-converter.md` 4.3; M3 P1) | exists |

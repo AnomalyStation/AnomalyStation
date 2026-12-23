@@ -1,0 +1,9 @@
+if-youre-looking-for-a-recently-stolen = If you're looking for a recently stolen { $a1 }, you've come to the right place.
+weve-recently-acquired-a-fine-from-a = We've recently acquired a fine { $a1 } from a station around here, eheh...
+for-a-limited-time-were-offering-this = For a limited time, we're offering this { $a1 } for you to buy (back).
+disclaimer-the-offer-will-expire-once-th = {" "}DISCLAIMER: The offer will expire once the creature is returned to the station.
+may-be-delivered-handcuffed-for-safety-o = { $a1 } may be delivered handcuffed, for safety of course.
+a-appears = A { $a1 } appears { $a2 }!
+in-your-hands = in your hands
+at-your-feet = at your feet
+you-have-been-bought-back-to-the = You have been <u>bought</u> back to the station. Be grateful to whoever got you out of the holding facility early.

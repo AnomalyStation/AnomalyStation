@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_grown_pumpkin;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class obj_item_food_grown_pumpkin : obj_item_food_grown
         if (!Dm.truthy(tool.get_sharpness()))
             return NONE;
 
-        to_chat(user, span_notice(I18n.T("You carve a face into []!", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_carve_a_face_into, this)));
         Dm.@new(carved_type, user.loc);
         qdel(this);
         return ITEM_INTERACT_SUCCESS;

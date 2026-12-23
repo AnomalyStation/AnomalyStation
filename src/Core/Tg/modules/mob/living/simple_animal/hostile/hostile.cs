@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_simple_animal_hostile_hostile;
 
 namespace Anomaly.Core.Tg;
 
@@ -492,7 +493,7 @@ public partial class mob_living_simple_animal_hostile : mob_living_simple_animal
         vision_range = aggro_vision_range;
         if (target != null && Dm.truthy(emote_taunt.len) && prob(taunt_chance))
         {
-            manual_emote(I18n.T("[] at [].", pick(emote_taunt), target));
+            manual_emote(I18n.T(Tx.at, pick(emote_taunt), target));
             taunt_chance = max(taunt_chance - 7, 2);
         }
     }
@@ -567,7 +568,7 @@ public partial class mob_living_simple_animal_hostile : mob_living_simple_animal
         if (Dm.truthy(CheckFriendlyFire(A)))
             return;
         if (!Dm.truthy(Dm.bitand(simple_mob_flags, SILENCE_RANGED_MESSAGE)))
-            visible_message(span_danger(I18n.T("<b>[]</b> [] at []!", this, ranged_message, A)));
+            visible_message(span_danger(I18n.T(Tx.at_2, this, ranged_message, A)));
 
         if (rapid > 1)
         {

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_morgue;
 
 namespace Anomaly.Core.Tg;
 
@@ -115,7 +116,7 @@ public partial class obj_structure_bodycontainer : obj_structure
             if (breakout_message_cooldown <= world.time) // COOLDOWN_FINISHED
             {
                 breakout_message_cooldown = world.time + BREAKOUT_COOLDOWN; // COOLDOWN_START
-                to_chat(user, span_warning(I18n.T("[]'s door won't budge!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.s_door_wont_budge, this)));
             }
             return null;
         }
@@ -131,12 +132,12 @@ public partial class obj_structure_bodycontainer : obj_structure
             return dot;
         if (Dm.truthy(locked))
         {
-            to_chat(user, span_danger(I18n.T("It's locked.")));
+            to_chat(user, span_danger(I18n.T(Tx.its_locked)));
             return dot;
         }
         if (connected_value == null)
         {
-            to_chat(user, I18n.T("That doesn't appear to have a tray."));
+            to_chat(user, I18n.T(Tx.that_doesnt_appear_to_have_a_tray));
             return dot;
         }
         if (ReferenceEquals(connected_value.loc, this))
@@ -176,15 +177,15 @@ public partial class obj_structure_bodycontainer : obj_structure
         }
         user.change_next_special_move(CLICK_CD_BREAKOUT);
         user.visible_message(null,
-            span_notice(I18n.T("You lean on the back of [] and start pushing the tray open... (this will take about [].)", this, DisplayTimeText(BREAKDOWN_TIME))),
-            span_hear(I18n.T("You hear a metallic creaking from [].", this)));
+            span_notice(I18n.T(Tx.you_lean_on_the_back_of_and, this, DisplayTimeText(BREAKDOWN_TIME))),
+            span_hear(I18n.T(Tx.you_hear_a_metallic_creaking_from, this)));
         if (!Dm.truthy(await do_after(user, BREAKDOWN_TIME, target: this)))
             return null;
         if (user == null || IS_UNCONSCIOUS_OR_CRIT(user) || !ReferenceEquals(user.loc, this))
             return null;
         user.visible_message(
-            span_warning(I18n.T("[] successfully broke out of []!", user, this)),
-            span_notice(I18n.T("You successfully break out of []!", this)));
+            span_warning(I18n.T(Tx.successfully_broke_out_of, user, this)),
+            span_notice(I18n.T(Tx.you_successfully_break_out_of, this)));
         await open();
         return null;
     }
@@ -506,7 +507,7 @@ public partial class obj_structure_bodycontainer_morgue : obj_structure_bodycont
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("The speaker is []. Alt-click to toggle it.", Dm.truthy(beeper) ? I18n.T("enabled") : I18n.T("disabled"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_speaker_is_alt_click_to_toggle, Dm.truthy(beeper) ? I18n.T(Tx.enabled) : I18n.T(Tx.disabled))));
         return dot;
     }
 
@@ -515,7 +516,7 @@ public partial class obj_structure_bodycontainer_morgue : obj_structure_bodycont
     {
         await DmTask.CompletedTask;
         beeper = Dm.truthy(beeper) ? FALSE : TRUE;
-        to_chat(user, span_notice(I18n.T("You turn the speaker function [].", Dm.truthy(beeper) ? I18n.T("on") : I18n.T("off"))));
+        to_chat(user, span_notice(I18n.T(Tx.you_turn_the_speaker_function, Dm.truthy(beeper) ? I18n.T(Tx.on) : I18n.T(Tx.off))));
         return CLICK_ACTION_SUCCESS;
     }
 
@@ -524,7 +525,7 @@ public partial class obj_structure_bodycontainer_morgue : obj_structure_bodycont
     {
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
-        balloon_alert(user, I18n.T("alert system overloaded"));
+        balloon_alert(user, I18n.T(Tx.alert_system_overloaded));
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         update_appearance(UPDATE_ICON);
         return TRUE;
@@ -606,7 +607,7 @@ public partial class obj_structure_bodycontainer_crematorium : obj_structure_bod
     public override async DmTask<object> attack_robot(mob user = null, object modifiers = null)
     {
         await DmTask.CompletedTask;
-        to_chat(user, span_warning(I18n.T("[] is locked against you.", this)));
+        to_chat(user, span_warning(I18n.T(Tx.is_locked_against_you, this)));
         return null;
     }
 
@@ -647,11 +648,11 @@ public partial class obj_structure_bodycontainer_crematorium : obj_structure_bod
         Dm.remove(ref conts, connected_value);
         if (Dm.length(conts) == 0)
         {
-            audible_message(span_hear(I18n.T("You hear a hollow crackle.")));
+            audible_message(span_hear(I18n.T(Tx.you_hear_a_hollow_crackle)));
             return null;
         }
 
-        audible_message(span_hear(I18n.T("You hear a roar as the crematorium activates.")));
+        audible_message(span_hear(I18n.T(Tx.you_hear_a_roar_as_the_crematorium)));
         locked = TRUE;
         update_appearance();
 
@@ -784,7 +785,7 @@ public partial class obj_structure_tray : obj_structure
         if (connected != null)
             await connected.close();
         else
-            to_chat(user, span_warning(I18n.T("That's not connected to anything!")));
+            to_chat(user, span_warning(I18n.T(Tx.thats_not_connected_to_anything)));
         add_fingerprint(user);
         return dot;
     }
@@ -821,7 +822,7 @@ public partial class obj_structure_tray : obj_structure
         }
         await O.forceMove(loc);
         if (!ReferenceEquals(user, O))
-            visible_message(span_warning(I18n.T("[] stuffs [] into [].", user, O, this)));
+            visible_message(span_warning(I18n.T(Tx.stuffs_into, user, O, this)));
         return null;
     }
 }

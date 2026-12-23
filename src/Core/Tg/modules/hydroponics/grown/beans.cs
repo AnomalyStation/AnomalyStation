@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_grown_beans;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,7 +28,7 @@ public partial class obj_item_food_grown_koibeans : obj_item_food_grown
     // tg: code/modules/hydroponics/grown/beans.dm:56
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        user.visible_message(span_notice(I18n.T("[] crushes [] into a slab of carplike meat.", user, this)), span_notice(I18n.T("You crush [] into something that resembles a slab of carplike meat.", this)));
+        user.visible_message(span_notice(I18n.T(Tx.crushes_into_a_slab_of_carplike_meat, user, this)), span_notice(I18n.T(Tx.you_crush_into_something_that_resembles, this)));
         playsound(user, Dm.resource("sound/effects/blob/blobattack.ogg"), 50, TRUE);
         obj_item_food_fishmeat_carp_imitation fishie = Dm.@new<obj_item_food_fishmeat_carp_imitation>((object)null);
         (fishie.reagents as datum_reagents)?.set_all_reagents_purity(Dm.num(((obj_item_seeds)seed).get_reagent_purity()));
@@ -43,7 +44,7 @@ public partial class obj_item_food_grown_butterbeans : obj_item_food_grown
     // tg: code/modules/hydroponics/grown/beans.dm:88
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        user.visible_message(span_notice(I18n.T("[] crushes [] into a pat of butter.", user, this)), span_notice(I18n.T("You crush [] into something that resembles butter.", this)));
+        user.visible_message(span_notice(I18n.T(Tx.crushes_into_a_pat_of_butter, user, this)), span_notice(I18n.T(Tx.you_crush_into_something_that_resembles_2, this)));
         playsound(user, Dm.resource("sound/effects/blob/blobattack.ogg"), 50, TRUE);
         obj_item_food_butterslice butties = Dm.@new<obj_item_food_butterslice>((object)null);
         (butties.reagents as datum_reagents)?.set_all_reagents_purity(Dm.num(((obj_item_seeds)seed).get_reagent_purity()));

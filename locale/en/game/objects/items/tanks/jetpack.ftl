@@ -1,0 +1,9 @@
+you-turn-the-jetpack-stabilization = You turn the jetpack stabilization { $a1 }.
+on = on
+off = off
+you-turn-the-jetpack-on = You turn the jetpack on.
+you-fail-to-turn-the-jetpack-on = You fail to turn the jetpack on.
+you-turn-the-jetpack-off = You turn the jetpack off.
+what-the-fuck-is-carbon-dioxide = WHAT THE FUCK IS CARBON DIOXIDE?
+is-suffocating-self-with-it-looks-like = { $a1 } is suffocating { $a2 }self with { $a3 }! It looks like { $a4 } didn't read what that jetpack says!
+you-feel-your-jetpacks-engines-cut-out = You feel your jetpack's engines cut out.

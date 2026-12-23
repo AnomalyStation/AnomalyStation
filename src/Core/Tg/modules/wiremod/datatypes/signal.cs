@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_datatypes_signal;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class datum_circuit_datatype_signal : datum_circuit_datatype
     {
         atom parent = port.connected_component;
         if (parent != null)
-            parent.balloon_alert(user, I18n.T("triggered []", port.name));
+            parent.balloon_alert(user, I18n.T(Tx.triggered, port.name));
         return COMPONENT_SIGNAL;
     }
 }

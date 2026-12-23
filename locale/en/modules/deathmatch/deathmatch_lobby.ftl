@@ -1,0 +1,9 @@
+this-map-is-currently-loading-for-anothe = This map is currently loading for another lobby. Please wait until that other map finishes loading. It would be a disaster if these two mixed up.
+couldnt-reserve-load-a-map-location-all = Couldn't reserve/load a map location (all locations used?), try again later, or contact a coder.
+go = GO!
+this-match-modifiers = THIS MATCH MODIFIERS: { $a1 }.
+the-players-have-took-too-long-game = The players have took too long! Game ending!
+lobby-was-closed-due-to-not-starting = Lobby ({ $a1 }) was closed due to not starting after 5 minutes, being potentially AFK. Please be faster next time.
+the-game-has-ended-the-winner-is = THE GAME HAS ENDED.<BR>THE WINNER IS: { $a1 }.
+has-died-remain = { $a1 } HAS DIED.<br>{ $a2 } REMAIN.
+not-enough-players-to-start-yet = Not enough players to start yet.

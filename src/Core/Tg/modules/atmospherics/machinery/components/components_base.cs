@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_components_components_base;
 
 namespace Anomaly.Core.Tg;
 
@@ -377,7 +378,7 @@ public partial class obj_machinery_atmospherics_components : obj_machinery_atmos
     {
         if (Dm.truthy(await allowed__proc(user)))
             return await base.ui_status(user, state);
-        to_chat(user, span_danger(I18n.T("Access denied.")));
+        to_chat(user, span_danger(I18n.T(Tx.access_denied)));
         return UI_CLOSE;
     }
 
@@ -398,7 +399,7 @@ public partial class obj_machinery_atmospherics_components : obj_machinery_atmos
         internal_pressure ??= 0;
         if (!Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("open panel!"));
+            balloon_alert(user, I18n.T(Tx.open_panel));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -421,13 +422,13 @@ public partial class obj_machinery_atmospherics_components : obj_machinery_atmos
         if (!Dm.truthy(filled_pipe))
             return await default_deconstruction_crowbar(user, tool);
 
-        to_chat(user, span_notice(I18n.T("You begin to unfasten \\the []...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_to_unfasten, this)));
 
         internal_pressure -= Dm.num(environment_air.return_pressure());
 
         if (internal_pressure > 2 * ONE_ATMOSPHERE)
         {
-            to_chat(user, span_warning(I18n.T("As you begin deconstructing \\the [] a gush of air blows in your face... maybe you should reconsider?", this)));
+            to_chat(user, span_warning(I18n.T(Tx.as_you_begin_deconstructing_a_gush_of, this)));
             unsafe_wrenching = TRUE;
         }
 

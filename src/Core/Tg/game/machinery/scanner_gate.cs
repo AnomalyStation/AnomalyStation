@@ -11,6 +11,7 @@ using Anomaly.Core.Kernel;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_scanner_gate;
 
 namespace Anomaly.Core.Tg;
 
@@ -113,11 +114,11 @@ public partial class obj_machinery_scanner_gate : obj_machinery
     {
         object dot = await base.examine(user, __extra);
 
-        Dm.append(ref dot, span_notice(I18n.T("It's set to scan for [].", span_boldnotice(scangate_mode))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_set_to_scan_for, span_boldnotice(scangate_mode))));
         if (Dm.truthy(locked))
-            Dm.append(ref dot, span_notice(I18n.T("The control panel is ID-locked. Swipe a valid ID to unlock it.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_control_panel_is_id_locked_swipe)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("The control panel is unlocked. Swipe an ID to lock it.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_control_panel_is_unlocked_swipe_an)));
         return dot;
     }
 
@@ -193,17 +194,17 @@ public partial class obj_machinery_scanner_gate : obj_machinery
 
             locked = FALSE;
             req_access = Dm.list();
-            balloon_alert(user, I18n.T("unlocked"));
+            balloon_alert(user, I18n.T(Tx.unlocked));
             return ITEM_INTERACT_SUCCESS;
         }
 
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            balloon_alert(user, I18n.T("nothing happens!"));
+            balloon_alert(user, I18n.T(Tx.nothing_happens));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        balloon_alert(user, I18n.T("locked"));
+        balloon_alert(user, I18n.T(Tx.locked));
         req_access = tool.GetAccess() as DmList; // returns a copy so this is chill
         locked = TRUE;
         return ITEM_INTERACT_SUCCESS;
@@ -231,7 +232,7 @@ public partial class obj_machinery_scanner_gate : obj_machinery
         locked = FALSE;
         req_access = Dm.list();
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
-        balloon_alert(user, I18n.T("id checker disabled"));
+        balloon_alert(user, I18n.T(Tx.id_checker_disabled));
         return TRUE;
     }
 
@@ -250,7 +251,7 @@ public partial class obj_machinery_scanner_gate : obj_machinery
             case SCANGATE_WANTED:
                 if (thing is mob_living_carbon_human wanted_human)
                 {
-                    detected_thing = I18n.T("Warrant");
+                    detected_thing = I18n.T(Tx.warrant);
                     object perpname = wanted_human.get_face_name(Dm.str(wanted_human.get_id_name()));
                     var target = find_record(perpname) as datum_record_crew;
                     if (target == null || Dm.eq(target.wanted_status, WANTED_ARREST))
@@ -258,7 +259,7 @@ public partial class obj_machinery_scanner_gate : obj_machinery
                 }
                 break;
             case SCANGATE_MINDSHIELD:
-                detected_thing = I18n.T("Mindshield");
+                detected_thing = I18n.T(Tx.mindshield);
                 if (thing is mob_living_carbon_human shielded_human)
                 {
                     if (HAS_TRAIT(shielded_human, TRAIT_MINDSHIELD))
@@ -266,7 +267,7 @@ public partial class obj_machinery_scanner_gate : obj_machinery
                 }
                 break;
             case SCANGATE_DISEASE:
-                detected_thing = I18n.T("[] infection", disease_threshold);
+                detected_thing = I18n.T(Tx.infection, disease_threshold);
                 if (thing is mob_living_carbon scanned_carbon)
                 {
                     if (Dm.num(get_disease_severity_value(scanned_carbon.check_virus())) >= Dm.num(get_disease_severity_value(disease_threshold)))
@@ -287,14 +288,14 @@ public partial class obj_machinery_scanner_gate : obj_machinery
                         beep = true;
                     if (Dm.eq(detect_species_id, SPECIES_ZOMBIE)) //Can detect dormant zombies
                     {
-                        detected_thing = I18n.T("Romerol infection");
+                        detected_thing = I18n.T(Tx.romerol_infection);
                         if (Dm.truthy(species_human.get_organ_slot(ORGAN_SLOT_ZOMBIE)))
                             beep = true;
                     }
                 }
                 break;
             case SCANGATE_GUNS:
-                detected_thing = I18n.T("Weapons");
+                detected_thing = I18n.T(Tx.weapons);
                 if (isgun(thing))
                     beep = true;
                 else if (thing is mob_living_carbon_human armed_human)
@@ -332,12 +333,12 @@ public partial class obj_machinery_scanner_gate : obj_machinery
                     if (fed_human.nutrition <= detect_nutrition && detect_nutrition == NUTRITION_LEVEL_STARVING)
                     {
                         beep = true;
-                        detected_thing = I18n.T("Starvation");
+                        detected_thing = I18n.T(Tx.starvation);
                     }
                     if (fed_human.nutrition >= detect_nutrition && detect_nutrition == NUTRITION_LEVEL_FAT)
                     {
                         beep = true;
-                        detected_thing = I18n.T("Obesity");
+                        detected_thing = I18n.T(Tx.obesity);
                     }
                 }
                 break;
@@ -367,7 +368,7 @@ public partial class obj_machinery_scanner_gate : obj_machinery
             if (Dm.truthy(this._listen_lookup?[COMSIG_SCANGATE_PASS_NO_TRIGGER]))
                 this._SendSignal(COMSIG_SCANGATE_PASS_NO_TRIGGER, Dm.list(this, thing));
             if (bypassed)
-                await say(I18n.T("[] detection bypassed.", detected_thing));
+                await say(I18n.T(Tx.detection_bypassed, detected_thing));
             if (!Dm.truthy(ignore_signals))
             {
                 color = wires.get_color_of_wire(WIRE_DENY);
@@ -388,7 +389,7 @@ public partial class obj_machinery_scanner_gate : obj_machinery
             return;
 
         if (Dm.truthy(detected_thing))
-            await say(Dm.truthy(reverse) ? I18n.T("[] not detected!!", detected_thing) : I18n.T("[] detected!!", detected_thing));
+            await say(Dm.truthy(reverse) ? I18n.T(Tx.not_detected, detected_thing) : I18n.T(Tx.detected, detected_thing));
 
         next_beep = world.time + 2 * SECONDS; // COOLDOWN_START(src, next_beep, 2 SECONDS)
         playsound(source: this, soundin: Dm.resource("sound/machines/scanner/scanbuzz.ogg"), vol: 30, vary: FALSE, extrarange: MEDIUM_RANGE_SOUND_EXTRARANGE, falloff_distance: 4);

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_external_wings_wings;
 
 namespace Anomaly.Core.Tg;
 
@@ -196,7 +197,7 @@ public partial class obj_item_organ_wings : obj_item_organ
         var wing_overlay = bodypart_overlay as datum_bodypart_overlay_mutant_wings;
         if (!Dm.truthy(cant_hide) && wing_overlay != null && Dm.truthy(Dm.bitand(human.obscured_slots, wing_overlay.slot_blocker)))
         {
-            to_chat(human, span_warning(I18n.T("Your clothing blocks your wings from extending!")));
+            to_chat(human, span_warning(I18n.T(Tx.your_clothing_blocks_your_wings_from_ext)));
             return FALSE;
         }
         turf location = get_turf(human);
@@ -207,7 +208,7 @@ public partial class obj_item_organ_wings : obj_item_organ
             datum_gas_mixture environment = Waiting.NoSleep(location.return_air()) as datum_gas_mixture;
             if (environment != null && Dm.num(environment.return_pressure()) < HAZARD_LOW_PRESSURE + 10)
             {
-                to_chat(human, span_warning(I18n.T("The atmosphere is too thin for you to fly!")));
+                to_chat(human, span_warning(I18n.T(Tx.the_atmosphere_is_too_thin_for_you)));
                 return FALSE;
             }
         }
@@ -239,7 +240,7 @@ public partial class obj_item_organ_wings : obj_item_organ
         if (human.buckled != null)
             buckled_obj = human.buckled as obj;
 
-        to_chat(human, span_notice(I18n.T("Your wings spazz out and launch you!")));
+        to_chat(human, span_notice(I18n.T(Tx.your_wings_spazz_out_and_launch_you)));
 
         playsound(human.loc as atom, "sound/misc/slip.ogg", 50, TRUE, -3);
 
@@ -271,7 +272,7 @@ public partial class obj_item_organ_wings : obj_item_organ
             await human.AddElement(typeof(datum_element_forced_gravity), 0);
             ADD_TRAIT(human, TRAIT_PASSTABLE, SPECIES_FLIGHT_TRAIT);
             await open_wings();
-            to_chat(human, span_notice(I18n.T("You beat your wings and begin to hover gently above the ground...")));
+            to_chat(human, span_notice(I18n.T(Tx.you_beat_your_wings_and_begin_to)));
             await human.set_resting(FALSE, TRUE);
             await human.refresh_gravity();
             RegisterSignal(human, COMSIG_HUMAN_SPEC_STUN, nameof(on_spec_stun));
@@ -283,7 +284,7 @@ public partial class obj_item_organ_wings : obj_item_organ
         human.remove_movespeed_modifier(typeof(datum_movespeed_modifier_jetpack_wings));
         human.RemoveElement(typeof(datum_element_forced_gravity), 0);
         REMOVE_TRAIT(human, TRAIT_PASSTABLE, SPECIES_FLIGHT_TRAIT);
-        to_chat(human, span_notice(I18n.T("You settle gently back onto the ground...")));
+        to_chat(human, span_notice(I18n.T(Tx.you_settle_gently_back_onto_the_ground)));
         await close_wings();
         await human.refresh_gravity();
         UnregisterSignal(human, COMSIG_HUMAN_SPEC_STUN);

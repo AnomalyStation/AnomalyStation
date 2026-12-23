@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_callouts;
 
 namespace Anomaly.Core.Tg;
 
@@ -96,7 +97,7 @@ public partial class datum_component_callouts : datum_component
 
         obj_item item_parent = (obj_item)parent;
         active = Dm.num(!Dm.truthy(active));
-        item_parent.balloon_alert(user, Dm.truthy(active) ? I18n.T("callouts enabled") : I18n.T("callouts disabled"));
+        item_parent.balloon_alert(user, Dm.truthy(active) ? I18n.T(Tx.callouts_enabled) : I18n.T(Tx.callouts_disabled));
     }
 
     // tg: code/datums/components/callouts.dm:75
@@ -149,7 +150,7 @@ public partial class datum_component_callouts : datum_component
 
         if (!(callout_cooldown <= world.time)) // COOLDOWN_FINISHED (__DEFINES/cooldowns.dm:113), inline
         {
-            clicked_atom.balloon_alert(user, I18n.T("callout is on cooldown!"));
+            clicked_atom.balloon_alert(user, I18n.T(Tx.callout_is_on_cooldown));
             return COMSIG_MOB_CANCEL_CLICKON;
         }
 

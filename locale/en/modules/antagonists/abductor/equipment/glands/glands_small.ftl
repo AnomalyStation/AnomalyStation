@@ -1,0 +1,11 @@
+you-feel-like-a-vip-for-some = You feel like a VIP for some reason.
+you-feel-your-blood-heat-up-for = You feel your blood heat up for a moment.
+you-feel-electric-energy-building-up-ins = You feel electric energy building up inside you!
+you-feel-bloated = You feel bloated.
+a-massive-stomachache-overcomes-you = A massive stomachache overcomes you.
+you-feel-nauseated = You feel nauseated!
+you-feel-something-crawling-in-your-skin = You feel something crawling in your skin.
+you-feel-unlike-yourself = You feel unlike yourself.
+you-feel-a-spike-of-pain-in = You feel a spike of pain in your head.
+you-feel-very-stretchy = You feel very stretchy.
+you-feel-sick = You feel sick.

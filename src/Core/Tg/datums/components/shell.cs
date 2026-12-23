@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_shell;
 
 namespace Anomaly.Core.Tg;
 
@@ -167,23 +168,23 @@ public partial class datum_component_shell : datum_component
 
         if (attached_circuit == null)
         {
-            Dm.append(examine_text, span_notice(I18n.T("There is no integrated circuit attached.")));
+            Dm.append(examine_text, span_notice(I18n.T(Tx.there_is_no_integrated_circuit_attached)));
             return;
         }
 
-        Dm.append(examine_text, span_notice(I18n.T("There is an integrated circuit attached. Use a multitool to access the wiring. Use a screwdriver to remove it from [].", source)));
-        Dm.append(examine_text, span_notice(Dm.truthy(locked) ? I18n.T("The cover panel to the integrated circuit is locked.") : I18n.T("The cover panel to the integrated circuit is unlocked.")));
+        Dm.append(examine_text, span_notice(I18n.T(Tx.there_is_an_integrated_circuit_attached, source)));
+        Dm.append(examine_text, span_notice(Dm.truthy(locked) ? I18n.T(Tx.the_cover_panel_to_the_integrated_circui) : I18n.T(Tx.the_cover_panel_to_the_integrated_circui_2)));
         obj_item_stock_parts_power_store cell = attached_circuit.cell;
-        Dm.append(examine_text, span_notice(I18n.T("The charge meter reads []%.", cell != null ? round(Dm.num(cell.percent()), 1) : 0)));
+        Dm.append(examine_text, span_notice(I18n.T(Tx.the_charge_meter_reads, cell != null ? round(Dm.num(cell.percent()), 1) : 0)));
 
         if (Dm.truthy(Dm.bitand(shell_flags, SHELL_FLAG_USB_PORT)))
-            Dm.append(examine_text, span_notice(I18n.T("There is a <b>USB port</b> on the front.")));
+            Dm.append(examine_text, span_notice(I18n.T(Tx.there_is_a_usb_port_on_the)));
 
         if (Dm.truthy(Dm.bitand(shell_flags, SHELL_FLAG_REQUIRE_ANCHOR)))
         {
-            Dm.append(examine_text, span_notice(I18n.T("The shell does not require a battery to function and will draw from the area's APC whenever possible.")));
+            Dm.append(examine_text, span_notice(I18n.T(Tx.the_shell_does_not_require_a_battery)));
             if (!Dm.truthy(source.anchored))
-                Dm.append(examine_text, span_danger(I18n.T("<b>The integrated circuit is non-functional whilst the shell is unanchored.</b>")));
+                Dm.append(examine_text, span_danger(I18n.T(Tx.the_integrated_circuit_is_non_functional)));
         }
     }
 
@@ -212,7 +213,7 @@ public partial class datum_component_shell : datum_component
 
         if (istype(item, typeof(obj_item_stock_parts_power_store_cell)))
         {
-            source.balloon_alert(user, I18n.T("can't put cell in directly!"));
+            source.balloon_alert(user, I18n.T(Tx.cant_put_cell_in_directly));
             return null;
         }
 
@@ -228,13 +229,13 @@ public partial class datum_component_shell : datum_component
             if (attached_circuit.owner_id != null && item == attached_circuit.owner_id.resolve())
             {
                 set_locked(Dm.num(!Dm.truthy(locked)));
-                source.balloon_alert(user, Dm.truthy(locked) ? I18n.T("locked []", source) : I18n.T("unlocked []", source));
+                source.balloon_alert(user, Dm.truthy(locked) ? I18n.T(Tx.locked, source) : I18n.T(Tx.unlocked, source));
                 return ITEM_INTERACT_SUCCESS;
             }
 
             if (attached_circuit.owner_id == null && isidcard(item))
             {
-                source.balloon_alert(user, I18n.T("owner id set for []", item));
+                source.balloon_alert(user, I18n.T(Tx.owner_id_set_for, item));
                 attached_circuit.owner_id = WEAKREF(item) as datum_weakref;
                 return ITEM_INTERACT_SUCCESS;
             }
@@ -256,13 +257,13 @@ public partial class datum_component_shell : datum_component
 
         if (attached_circuit != null)
         {
-            source.balloon_alert(user, I18n.T("there is already a circuitboard inside!"));
+            source.balloon_alert(user, I18n.T(Tx.there_is_already_a_circuitboard_inside));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (logic_board.current_size > capacity)
         {
-            source.balloon_alert(user, I18n.T("this is too large to fit into []!", parent));
+            source.balloon_alert(user, I18n.T(Tx.this_is_too_large_to_fit_into, parent));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -293,7 +294,7 @@ public partial class datum_component_shell : datum_component
         {
             if (Dm.truthy(Dm.bitand(shell_flags, SHELL_FLAG_ALLOW_FAILURE_ACTION)))
                 return null;
-            source.balloon_alert(user, I18n.T("it's locked!"));
+            source.balloon_alert(user, I18n.T(Tx.its_locked));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -318,12 +319,12 @@ public partial class datum_component_shell : datum_component
         {
             if (Dm.truthy(Dm.bitand(shell_flags, SHELL_FLAG_ALLOW_FAILURE_ACTION)))
                 return null;
-            source.balloon_alert(user, I18n.T("it's locked!"));
+            source.balloon_alert(user, I18n.T(Tx.its_locked));
             return ITEM_INTERACT_BLOCKING;
         }
 
         tool.play_tool_sound(parent as atom);
-        source.balloon_alert(user, I18n.T("you unscrew [] from [].", attached_circuit, parent));
+        source.balloon_alert(user, I18n.T(Tx.you_unscrew_from, attached_circuit, parent));
         Waiting.NoSleep(remove_circuit());
         return ITEM_INTERACT_BLOCKING;
     }
@@ -355,13 +356,13 @@ public partial class datum_component_shell : datum_component
     {
         if (Dm.truthy(locked))
         {
-            source.balloon_alert(user, I18n.T("it's locked!"));
+            source.balloon_alert(user, I18n.T(Tx.its_locked));
             return COMPONENT_CANCEL_ADD_COMPONENT;
         }
 
         if (attached_circuit.current_size + added_comp.circuit_size > capacity)
         {
-            source.balloon_alert(user, I18n.T("it won't fit!"));
+            source.balloon_alert(user, I18n.T(Tx.it_wont_fit));
             return COMPONENT_CANCEL_ADD_COMPONENT;
         }
         return null;
@@ -475,19 +476,19 @@ public partial class datum_component_shell : datum_component
 
         if (!Dm.truthy(Dm.bitand(shell_flags, SHELL_FLAG_USB_PORT)))
         {
-            source.balloon_alert(user, I18n.T("this shell has no usb ports"));
+            source.balloon_alert(user, I18n.T(Tx.this_shell_has_no_usb_ports));
             return COMSIG_CANCEL_USB_CABLE_ATTACK;
         }
 
         if (attached_circuit == null)
         {
-            source.balloon_alert(user, I18n.T("no circuit inside"));
+            source.balloon_alert(user, I18n.T(Tx.no_circuit_inside));
             return COMSIG_CANCEL_USB_CABLE_ATTACK;
         }
 
         if (Dm.truthy(attached_circuit.locked))
         {
-            source.balloon_alert(user, I18n.T("circuit is locked!"));
+            source.balloon_alert(user, I18n.T(Tx.circuit_is_locked));
             return COMSIG_CANCEL_USB_CABLE_ATTACK;
         }
 

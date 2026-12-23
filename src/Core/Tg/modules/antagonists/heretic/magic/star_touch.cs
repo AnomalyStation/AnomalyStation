@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_star_touch;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class datum_action_cooldown_spell_touch_star_touch : datum_action
     // tg: code/modules/antagonists/heretic/magic/star_touch.dm:29
     public override DmTask on_antimagic_triggered(obj_item_melee_touch_attack hand = null, atom victim = null, mob_living_carbon caster = null)
     {
-        victim.visible_message(span_danger(I18n.T("The spell bounces off of you!")));
+        victim.visible_message(span_danger(I18n.T(Tx.the_spell_bounces_off_of_you)));
         return DmTask.CompletedTask;
     }
 
@@ -129,7 +130,7 @@ public partial class obj_item_melee_touch_attack_star_touch : obj_item_melee_tou
     // tg: code/modules/antagonists/heretic/magic/star_touch.dm:112
     public override async DmTask<object> ignition_effect(atom to_light = null, mob user = null)
     {
-        object result = span_rose(I18n.T("[] effortlessly snaps [] fingers near [], igniting it with cosmic energies. Fucking badass!", user, user.p_their(), to_light));
+        object result = span_rose(I18n.T(Tx.effortlessly_snaps_fingers_near_igniting, user, user.p_their(), to_light));
         await remove_hand_with_no_refund(user);
         return result;
     }
@@ -141,7 +142,7 @@ public partial class obj_item_melee_touch_attack_star_touch : obj_item_melee_tou
         var star_gazer_mob = star_touch_spell?.get_star_gazer() as mob_living_basic_heretic_summon_star_gazer;
         if (star_gazer_mob == null)
         {
-            user.balloon_alert(user, I18n.T("no linked star gazer!"));
+            user.balloon_alert(user, I18n.T(Tx.no_linked_star_gazer));
             return await base.attack_self(user, modifiers, __extra);
         }
         Dm.@new<obj_effect_temp_visual_cosmic_explosion>(get_turf(user));
@@ -231,7 +232,7 @@ public partial class datum_status_effect_cosmic_beam : datum_status_effect
     {
         if (Dm.truthy(successful_teleport))
             return;
-        to_chat(owner, span_warning(I18n.T("Your cosmic tether to [] has been broken!", current_target)));
+        to_chat(owner, span_warning(I18n.T(Tx.your_cosmic_tether_to_has_been_broken, current_target)));
         active = FALSE;
         lose_target();
         duration = 0;

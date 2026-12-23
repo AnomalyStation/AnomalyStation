@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_storage_subtypes_others_rped;
 
 namespace Anomaly.Core.Tg;
 
@@ -139,7 +140,7 @@ public partial class datum_storage_rped : datum_storage
         parts_list = reverse_range(sortTim(parts_list, "/proc/" + nameof(GlobalProcs.cmp_rped_sort)) as DmList) as DmList;
         current_lowest_tier = Dm.num(((obj_item)parts_list[1]).get_part_rating());
         if (ismob(parent.loc))
-            parent.balloon_alert(parent.loc as mob, I18n.T("dropping lowest rated parts..."));
+            parent.balloon_alert(parent.loc as mob, I18n.T(Tx.dropping_lowest_rated_parts));
 
         atom dump_loc = user.drop_location() as atom;
         foreach (object o in Dm.each(parts_list))

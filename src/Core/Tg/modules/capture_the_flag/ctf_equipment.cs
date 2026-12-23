@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_capture_the_flag_ctf_equipment;
 
 namespace Anomaly.Core.Tg;
 
@@ -155,7 +156,7 @@ public partial class obj_projectile_beam_instakill : obj_projectile_beam
         if (iscarbon(target))
         {
             mob_living_carbon target_mob = target as mob_living_carbon;
-            target_mob.visible_message(span_danger(I18n.T("[] explodes into a shower of gibs!", target_mob)));
+            target_mob.visible_message(span_danger(I18n.T(Tx.explodes_into_a_shower_of_gibs, target_mob)));
             await target_mob.gib();
         }
         return dot;

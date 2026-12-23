@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_buffs_stop_drop_roll;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,7 +33,7 @@ public partial class datum_status_effect_stop_drop_roll : datum_status_effect
 
         if (!Dm.truthy(await owner.Knockdown(tick_interval * 2, ignore_canstun: TRUE)) || owner.body_position != LYING_DOWN)
         {
-            to_chat(owner, span_warning(I18n.T("You try to stop, drop, and roll - but you can't get on the ground!")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_try_to_stop_drop_and_roll)));
             return FALSE;
         }
 
@@ -69,8 +70,8 @@ public partial class datum_status_effect_stop_drop_roll : datum_status_effect
     public virtual async DmTask start_rolling()
     {
         owner.visible_message(
-            span_danger(I18n.T("[] rolls on the floor, trying to put []self out!", owner, owner.p_them())),
-            span_notice(I18n.T("You stop, drop, and roll!"))
+            span_danger(I18n.T(Tx.rolls_on_the_floor_trying_to_put, owner, owner.p_them())),
+            span_notice(I18n.T(Tx.you_stop_drop_and_roll))
         );
         // Start with one weaker roll
         await reduce_firestacks(0.25f);
@@ -117,7 +118,7 @@ public partial class datum_status_effect_stop_drop_roll : datum_status_effect
         // SIGNAL_HANDLER
 
         if (!QDELING(owner))
-            to_chat(owner, span_notice(I18n.T("You stop rolling around.")));
+            to_chat(owner, span_notice(I18n.T(Tx.you_stop_rolling_around)));
         qdel(this);
     }
 
@@ -126,8 +127,8 @@ public partial class datum_status_effect_stop_drop_roll : datum_status_effect
     public virtual void stop_rolling_successful()
     {
         owner.visible_message(
-            span_danger(I18n.T("[] successfully extinguishes []self!", owner, owner.p_them())),
-            span_notice(I18n.T("You extinguish yourself."))
+            span_danger(I18n.T(Tx.successfully_extinguishes_self, owner, owner.p_them())),
+            span_notice(I18n.T(Tx.you_extinguish_yourself))
         );
         qdel(this);
     }
@@ -167,8 +168,8 @@ public partial class datum_status_effect_stop_drop_roll_hallucinating : datum_st
     public override async DmTask start_rolling()
     {
         owner.visible_message(
-            span_danger(I18n.T("[] starts rolling around on the floor, flailing about!", owner)),
-            span_notice(I18n.T("You stop, drop, and roll!")));
+            span_danger(I18n.T(Tx.starts_rolling_around_on_the_floor_flail, owner)),
+            span_notice(I18n.T(Tx.you_stop_drop_and_roll)));
         await reduce_firestacks(1); // more effective cause it's not real
     }
 
@@ -196,8 +197,8 @@ public partial class datum_status_effect_stop_drop_roll_hallucinating : datum_st
         (hallucination_weakref?.resolve() as datum_hallucination_fire)?.clear_fire();
 
         owner.visible_message(
-            span_danger(I18n.T("[] stops flailing around on the ground.", owner)),
-            span_notice(I18n.T("You extinguish yourself.")));
+            span_danger(I18n.T(Tx.stops_flailing_around_on_the_ground, owner)),
+            span_notice(I18n.T(Tx.you_extinguish_yourself)));
         qdel(this);
     }
 }

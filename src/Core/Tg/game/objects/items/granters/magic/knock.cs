@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_granters_magic_knock;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class obj_item_book_granter_action_spell_knock : obj_item_book_gr
     public override async DmTask recoil(mob_living user = null)
     {
         await base.recoil(user);
-        to_chat(user, span_warning(I18n.T("You're knocked down!")));
+        to_chat(user, span_warning(I18n.T(Tx.youre_knocked_down)));
         await user.Paralyze(4 * SECONDS);
     }
 }

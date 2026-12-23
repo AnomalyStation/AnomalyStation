@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_weather_weather_types_rain_storm;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class datum_weather_particle_rain_storm : datum_weather_particle
         {
             if (Dm.truthy(is_station_level(z)))
             {
-                telegraph_message = span_warning(I18n.T("Thunder rumbles from above. You hear droplets hitting the floor around you."));
+                telegraph_message = span_warning(I18n.T(Tx.thunder_rumbles_from_above_you_hear_drop));
                 break;
             }
         }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_netpod_utils;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,7 +38,7 @@ public partial class obj_machinery_netpod : obj_machinery
 
         mob player = occupant as mob;
         player.playsound_local(this, Dm.resource("sound/effects/splash.ogg"), 60, TRUE);
-        to_chat(player, span_notice(I18n.T("The machine disconnects itself and begins to drain.")));
+        to_chat(player, span_notice(I18n.T(Tx.the_machine_disconnects_itself_and_begin)));
         await open_machine();
     }
 
@@ -77,7 +78,7 @@ public partial class obj_machinery_netpod : obj_machinery
         await mob_occupant.flash_act(override_blindness_check: TRUE, visual: TRUE);
         await mob_occupant.adjust_organ_loss(ORGAN_SLOT_BRAIN, disconnect_damage);
         Waiting.Detach(mob_occupant.emote("scream"));
-        to_chat(mob_occupant, span_danger(I18n.T("You've been forcefully disconnected from your avatar! Your thoughts feel scrambled!")));
+        to_chat(mob_occupant, span_danger(I18n.T(Tx.youve_been_forcefully_disconnected_from)));
     }
 
     /**
@@ -94,25 +95,25 @@ public partial class obj_machinery_netpod : obj_machinery
         mob_living_carbon_human neo = occupant as mob_living_carbon_human;
         if (!ishuman(neo) || neo.stat == DEAD || neo.mind == null)
         {
-            balloon_alert(neo, I18n.T("invalid occupant."));
+            balloon_alert(neo, I18n.T(Tx.invalid_occupant));
             return;
         }
 
         obj_machinery_quantum_server server = find_server() as obj_machinery_quantum_server;
         if (server == null)
         {
-            balloon_alert(neo, I18n.T("no server connected!"));
+            balloon_alert(neo, I18n.T(Tx.no_server_connected));
             return;
         }
 
         datum_lazy_template_virtual_domain generated_domain = server.generated_domain;
         if (generated_domain == null || !Dm.truthy(server.is_ready))
         {
-            balloon_alert(neo, I18n.T("nothing loaded!"));
+            balloon_alert(neo, I18n.T(Tx.nothing_loaded));
             return;
         }
 
-        balloon_alert(neo, I18n.T("establishing connection..."));
+        balloon_alert(neo, I18n.T(Tx.establishing_connection));
 
         // Prevent hand interactions during loading to stop smuggling exploits into virtual domain
         ADD_TRAIT(neo, TRAIT_HANDS_BLOCKED, TRAIT_GENERIC);
@@ -134,7 +135,7 @@ public partial class obj_machinery_netpod : obj_machinery
             current_avatar = await server.start_new_connection(neo, netsuit) as mob_living_carbon;
             if (current_avatar == null)
             {
-                balloon_alert(neo, I18n.T("out of bandwidth!"));
+                balloon_alert(neo, I18n.T(Tx.out_of_bandwidth));
                 return;
             }
         }

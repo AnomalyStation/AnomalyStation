@@ -1,0 +1,6 @@
+# machine draft
+wrong-machine-type-in-buffer = Неверный тип машины в буфере { CASE($a1, "gen") }...
+# machine draft
+changing-bluespace-network = Изменение блюспейс-сети { CASE($a1, "gen") }...
+# machine draft
+you-link-to-the-console-in-s = Вы подключаете { CASE($a1, "acc") } к консоли в буфере { CASE($a2, "gen") }.

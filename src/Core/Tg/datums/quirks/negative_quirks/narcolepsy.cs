@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_negative_quirks_narcolepsy;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class datum_quirk_item_quirk_narcolepsy : datum_quirk_item_quirk
                 LOCATION_LPOCKET,
                 LOCATION_RPOCKET,
                 LOCATION_HANDS),
-            flavour_text: I18n.T("Given to you to aid in staying awake this shift..."),
+            flavour_text: I18n.T(Tx.given_to_you_to_aid_in_staying),
             notify_player: TRUE);
     }
 

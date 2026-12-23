@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_paperwork_photocopier;
 
 namespace Anomaly.Core.Tg;
 
@@ -190,8 +191,8 @@ public partial class obj_machinery_photocopier : obj_machinery
     {
         object dot = await base.examine(user, __extra);
         if (object_copy != null)
-            Dm.append(ref dot, span_notice(I18n.T("There is something inside the scanner tray.")));
-        Dm.append(ref dot, span_notice(I18n.T("You can put any type of blank paper inside to print a form onto it or to copy something onto it.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_is_something_inside_the_scanner_tr)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_put_any_type_of_blank)));
         return dot;
     }
 
@@ -307,9 +308,9 @@ public partial class obj_machinery_photocopier : obj_machinery
                     if (ishuman(ass) && (Dm.truthy(ass.get_item_by_slot(ITEM_SLOT_ICLOTHING)) || Dm.truthy(ass.get_item_by_slot(ITEM_SLOT_OCLOTHING))))
                     {
                         if (ass == usr)
-                            to_chat(usr, span_notice(I18n.T("You feel kind of silly, copying your ass with your clothes on.")));
+                            to_chat(usr, span_notice(I18n.T(Tx.you_feel_kind_of_silly_copying_your)));
                         else
-                            to_chat(usr, span_notice(I18n.T("You feel kind of silly, copying []'s ass with [] clothes on.", ass, ass.p_their())));
+                            to_chat(usr, span_notice(I18n.T(Tx.you_feel_kind_of_silly_copying_s, ass, ass.p_their())));
                         return FALSE;
                     }
                     do_copies(Dm.@new<datum_callback>(this, nameof(make_ass_copy)), usr, ASS_PAPER_USE, ASS_TONER_USE, num_copies);
@@ -353,7 +354,7 @@ public partial class obj_machinery_photocopier : obj_machinery
                     object_copy = null;
                 }
                 else if (Dm.truthy(check_ass()))
-                    to_chat(ass, span_notice(I18n.T("You feel a slight pressure on your ass.")));
+                    to_chat(ass, span_notice(I18n.T(Tx.you_feel_a_slight_pressure_on_your)));
                 return TRUE;
 
             // AI printing photos from their saved images.
@@ -452,8 +453,8 @@ public partial class obj_machinery_photocopier : obj_machinery
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
 
         playsound(this, SFX_SPARKS, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
-        visible_message(span_warning(I18n.T("Sparks fly out of []!", this)));
-        balloon_alert(user, I18n.T("payment system shorted"));
+        visible_message(span_warning(I18n.T(Tx.sparks_fly_out_of, this)));
+        balloon_alert(user, I18n.T(Tx.payment_system_shorted));
         return TRUE;
     }
 
@@ -476,17 +477,17 @@ public partial class obj_machinery_photocopier : obj_machinery
         if (toner_cartridge == null)
         {
             amount = 0;
-            error_message = span_warning(I18n.T("An error message flashes across \\the []'s screen: \"No toner cartridge found. Aborting.\"", this));
+            error_message = span_warning(I18n.T(Tx.an_error_message_flashes_across_s_screen, this));
         }
         else if (toner_cartridge.charges < toner_per_copy * amount)
         {
             amount = FLOOR(toner_cartridge.charges / toner_per_copy, 1);
-            error_message = span_warning(I18n.T("An error message flashes across \\the []'s screen: \"Not enough toner to perform []operation.\"", this, amount >= 1 ? "full " : ""));
+            error_message = span_warning(I18n.T(Tx.an_error_message_flashes_across_s_screen_2, this, amount >= 1 ? "full " : ""));
         }
         if (Dm.num(get_paper_count(created_paper)) < Dm.num(paper_use) * amount)
         {
             amount = FLOOR(Dm.num(get_paper_count(created_paper)) / Dm.num(paper_use), 1);
-            error_message = span_warning(I18n.T("An error message flashes across \\the []'s screen: \"Not enough paper to perform []operation.\"", this, amount >= 1 ? "full " : ""));
+            error_message = span_warning(I18n.T(Tx.an_error_message_flashes_across_s_screen_3, this, amount >= 1 ? "full " : ""));
         }
 
         copies_left = amount;
@@ -534,13 +535,13 @@ public partial class obj_machinery_photocopier : obj_machinery
             if (!Dm.truthy(Dm.bitand(obj_flags, EMAGGED)) && Dm.truthy(Dm.bitand(attempt_charge(this, user, (length(copies_made) - 1) * usage_cost), COMPONENT_OBJ_CANCEL_CHARGE)))
             {
                 visible_message(
-                    span_warning(I18n.T("An error message flashes across \\the []'s screen.", this)),
-                    span_warning(I18n.T("Failed to charge bank account. Scrapping copies.")));
+                    span_warning(I18n.T(Tx.an_error_message_flashes_across_s_screen_4, this)),
+                    span_warning(I18n.T(Tx.failed_to_charge_bank_account_scrapping)));
                 QDEL_LIST(copies_made);
             }
         }
         else
-            to_chat(user, span_warning(I18n.T("Failed to copy object!")));
+            to_chat(user, span_warning(I18n.T(Tx.failed_to_copy_object)));
 
         copies_left = 0;
         reset_busy();
@@ -560,7 +561,7 @@ public partial class obj_machinery_photocopier : obj_machinery
     {
         if (Dm.truthy(busy))
         {
-            balloon_alert(user, I18n.T("printer is busy!"));
+            balloon_alert(user, I18n.T(Tx.printer_is_busy));
             return TRUE;
         }
         return FALSE;
@@ -727,7 +728,7 @@ public partial class obj_machinery_photocopier : obj_machinery
         foreach (object infoline in Dm.each(blank["info"]))
             Dm.append(ref printinfo, infoline);
 
-        printblank.name = I18n.T("paper - '[]'", printname);
+        printblank.name = I18n.T(Tx.paper, printname);
         printblank.add_raw_text(printinfo, color: copy_colour);
         printblank.update_appearance();
         use_toner(PAPER_TONER_USE);
@@ -749,7 +750,7 @@ public partial class obj_machinery_photocopier : obj_machinery
         if (temp_img == null)
             return null;
         obj_item_photo copied_ass = Dm.@new<obj_item_photo>(this);
-        datum_picture toEmbed = Dm.@new<datum_picture>(I18n.T("[]'s Ass", ass), I18n.T("You see []'s ass on the photo.", ass), null, null, null, temp_img);
+        datum_picture toEmbed = Dm.@new<datum_picture>(I18n.T(Tx.s_ass, ass), I18n.T(Tx.you_see_s_ass_on_the_photo, ass), null, null, null, temp_img);
         toEmbed.psize_x = 128;
         toEmbed.psize_y = 128;
         await copied_ass.set_picture(toEmbed, TRUE, TRUE);
@@ -780,7 +781,7 @@ public partial class obj_machinery_photocopier : obj_machinery
         await @object.forceMove(user.loc as atom);
         await user.put_in_hands(@object);
 
-        to_chat(user, span_notice(I18n.T("You take [] out of []. []", @object, this, Dm.truthy(busy) ? I18n.T("The [] comes to a halt.", this) : "")));
+        to_chat(user, span_notice(I18n.T(Tx.you_take_out_of, @object, this, Dm.truthy(busy) ? I18n.T(Tx.the_comes_to_a_halt, this) : "")));
     }
 
     // tg: code/modules/paperwork/photocopier.dm:654
@@ -817,21 +818,21 @@ public partial class obj_machinery_photocopier : obj_machinery
         // No infinite paper chain. You need the original paperwork to make more copies.
         if (istype(tool, typeof(obj_item_paperwork_photocopy)))
         {
-            balloon_alert(user, I18n.T("too blurry!"));
-            to_chat(user, span_warning(I18n.T("The [] is far too messy to produce a good copy!", tool)));
+            balloon_alert(user, I18n.T(Tx.too_blurry));
+            to_chat(user, span_warning(I18n.T(Tx.the_is_far_too_messy_to_produce, tool)));
             return ITEM_INTERACT_FAILURE;
         }
 
         if (istype(tool, typeof(obj_item_paper_paperslip)))
         {
-            balloon_alert(user, I18n.T("too small!"));
+            balloon_alert(user, I18n.T(Tx.too_small));
             return ITEM_INTERACT_FAILURE;
         }
 
         if (istype(tool, typeof(obj_item_blueprints)))
         {
-            balloon_alert(user, I18n.T("too large!"));
-            to_chat(user, span_warning(I18n.T("\\The [] is too large to put into the copier. You need to find something else to record the document.", tool)));
+            balloon_alert(user, I18n.T(Tx.too_large));
+            to_chat(user, span_warning(I18n.T(Tx.is_too_large_to_put_into_the, tool)));
             return ITEM_INTERACT_FAILURE;
         }
 
@@ -839,19 +840,19 @@ public partial class obj_machinery_photocopier : obj_machinery
         {
             if (toner_cartridge != null)
             {
-                balloon_alert(user, I18n.T("another cartridge inside!"));
+                balloon_alert(user, I18n.T(Tx.another_cartridge_inside));
                 return ITEM_INTERACT_FAILURE;
             }
 
             await tool.forceMove(this);
             toner_cartridge = (obj_item_toner)tool;
-            balloon_alert(user, I18n.T("cartridge inserted"));
+            balloon_alert(user, I18n.T(Tx.cartridge_inserted));
             return ITEM_INTERACT_SUCCESS;
         }
 
         if (istype(tool, typeof(obj_item_paperplane)))
         {
-            balloon_alert(user, I18n.T("flatten paper first!"));
+            balloon_alert(user, I18n.T(Tx.flatten_paper_first));
             return ITEM_INTERACT_FAILURE;
         }
 
@@ -861,7 +862,7 @@ public partial class obj_machinery_photocopier : obj_machinery
 
             if (Dm.truthy(Dm.bitand(paper.resistance_flags, ON_FIRE)))
             {
-                balloon_alert(user, I18n.T("paper on fire!"));
+                balloon_alert(user, I18n.T(Tx.paper_on_fire));
                 return ITEM_INTERACT_FAILURE;
             }
 
@@ -869,7 +870,7 @@ public partial class obj_machinery_photocopier : obj_machinery
             {
                 if (!Dm.truthy(has_room_for_paper()))
                 {
-                    balloon_alert(user, I18n.T("cannot hold more paper!"));
+                    balloon_alert(user, I18n.T(Tx.cannot_hold_more_paper));
                     return ITEM_INTERACT_FAILURE;
                 }
 
@@ -885,7 +886,7 @@ public partial class obj_machinery_photocopier : obj_machinery
 
             if (!Dm.truthy(paper_bin.total_paper))
             {
-                balloon_alert(user, I18n.T("paper bin empty!"));
+                balloon_alert(user, I18n.T(Tx.paper_bin_empty));
                 return ITEM_INTERACT_FAILURE;
             }
 
@@ -918,13 +919,13 @@ public partial class obj_machinery_photocopier : obj_machinery
 
             if (paper_inserted == 0 && !Dm.truthy(has_room_for_paper())) // no paper was inserted because it was full
             {
-                balloon_alert(user, I18n.T("cannot hold more paper!"));
+                balloon_alert(user, I18n.T(Tx.cannot_hold_more_paper));
                 return ITEM_INTERACT_FAILURE;
             }
 
             paper_bin.update_appearance();
             // we use silent for insert_empty_paper() so that we don't spam balloon_alerts and instead condense them into one alert here
-            balloon_alert(user, I18n.T("[] paper inserted", paper_inserted));
+            balloon_alert(user, I18n.T(Tx.paper_inserted, paper_inserted));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -954,7 +955,7 @@ public partial class obj_machinery_photocopier : obj_machinery
             paper_stack[paper_type] = 0;
         paper_stack[paper_type] = Dm.num(paper_stack[paper_type]) + amount.Value;
         if (!Dm.truthy(silent))
-            balloon_alert(user, I18n.T("paper inserted"));
+            balloon_alert(user, I18n.T(Tx.paper_inserted_2));
     }
 
     // tg: code/modules/paperwork/photocopier.dm:781
@@ -962,14 +963,14 @@ public partial class obj_machinery_photocopier : obj_machinery
     {
         if (!Dm.truthy(copier_empty()))
         {
-            balloon_alert(user, I18n.T("scanner tray occupied!"));
+            balloon_alert(user, I18n.T(Tx.scanner_tray_occupied));
             return;
         }
         if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(@object)))
             return;
         object_copy = @object;
         await @object.forceMove(this);
-        balloon_alert(user, I18n.T("copy object inserted"));
+        balloon_alert(user, I18n.T(Tx.copy_object_inserted));
         flick("photocopier1", this);
     }
 
@@ -993,9 +994,9 @@ public partial class obj_machinery_photocopier : obj_machinery
             return null;
         add_fingerprint(user);
         if (target == user)
-            user.visible_message(span_notice(I18n.T("[] starts climbing onto the photocopier!", user)), span_notice(I18n.T("You start climbing onto the photocopier...")));
+            user.visible_message(span_notice(I18n.T(Tx.starts_climbing_onto_the_photocopier, user)), span_notice(I18n.T(Tx.you_start_climbing_onto_the_photocopier)));
         else
-            user.visible_message(span_warning(I18n.T("[] starts putting [] onto the photocopier!", user, target)), span_notice(I18n.T("You start putting [] onto the photocopier...", target)));
+            user.visible_message(span_warning(I18n.T(Tx.starts_putting_onto_the_photocopier, user, target)), span_notice(I18n.T(Tx.you_start_putting_onto_the_photocopier, target)));
 
         if (Dm.truthy(await do_after(user, 2 * SECONDS, target: this)))
         {
@@ -1003,9 +1004,9 @@ public partial class obj_machinery_photocopier : obj_machinery
                 return null;
 
             if (target == user)
-                user.visible_message(span_notice(I18n.T("[] climbs onto the photocopier!", user)), span_notice(I18n.T("You climb onto the photocopier.")));
+                user.visible_message(span_notice(I18n.T(Tx.climbs_onto_the_photocopier, user)), span_notice(I18n.T(Tx.you_climb_onto_the_photocopier)));
             else
-                user.visible_message(span_warning(I18n.T("[] puts [] onto the photocopier!", user, target)), span_notice(I18n.T("You put [] onto the photocopier.", target)));
+                user.visible_message(span_warning(I18n.T(Tx.puts_onto_the_photocopier, user, target)), span_notice(I18n.T(Tx.you_put_onto_the_photocopier, target)));
 
             await target.forceMove(drop_location() as atom);
             ass = target as mob_living;
@@ -1013,7 +1014,7 @@ public partial class obj_machinery_photocopier : obj_machinery
             if (object_copy != null)
             {
                 await object_copy.forceMove(drop_location() as atom);
-                visible_message(span_warning(I18n.T("[] is shoved out of the way by []!", object_copy, ass)));
+                visible_message(span_warning(I18n.T(Tx.is_shoved_out_of_the_way_by, object_copy, ass)));
                 object_copy = null;
             }
         }
@@ -1115,7 +1116,7 @@ public partial class obj_item_toner : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("The ink level gauge on the side reads []%", round(charges / max_charges * 100))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_ink_level_gauge_on_the_side, round(charges / max_charges * 100))));
         return dot;
     }
 }

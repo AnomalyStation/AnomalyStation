@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_stacks_stack;
 
 namespace Anomaly.Core.Tg;
 
@@ -198,7 +199,7 @@ public partial class obj_item_stack : obj_item
         if (!Dm.truthy(is_cyborg))
             return TRUE;
         if (Dm.truthy(user))
-            to_chat(user, span_warning(I18n.T("[] is too integrated into your chassis and can't be ground up!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_too_integrated_into_your_chassis_and, this)));
         return FALSE;
     }
 
@@ -292,15 +293,15 @@ public partial class obj_item_stack : obj_item
         if (Dm.truthy(singular_name))
         {
             if (Dm.num(get_amount()) > 1)
-                Dm.append(ref dot, I18n.T("There are [] []\\s in the stack.", get_amount(), singular_name));
+                Dm.append(ref dot, I18n.T(Tx.there_are_in_the_stack, get_amount(), singular_name));
             else
-                Dm.append(ref dot, I18n.T("There is [] [] in the stack.", get_amount(), singular_name));
+                Dm.append(ref dot, I18n.T(Tx.there_is_in_the_stack, get_amount(), singular_name));
         }
         else if (Dm.num(get_amount()) > 1)
-            Dm.append(ref dot, I18n.T("There are [] in the stack.", get_amount()));
+            Dm.append(ref dot, I18n.T(Tx.there_are_in_the_stack_2, get_amount()));
         else
-            Dm.append(ref dot, I18n.T("There is [] in the stack.", get_amount()));
-        Dm.append(ref dot, span_notice(I18n.T("<b>Right-click</b> with an empty hand to take a custom amount.")));
+            Dm.append(ref dot, I18n.T(Tx.there_is_in_the_stack_2, get_amount()));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.right_click_with_an_empty_hand_to)));
         return dot;
     }
 
@@ -552,10 +553,10 @@ public partial class obj_item_stack : obj_item
         if (Dm.truthy(recipe.time))
         {
             float adjusted_time = 0;
-            builder.balloon_alert(builder, I18n.T("building..."));
+            builder.balloon_alert(builder, I18n.T(Tx.building));
             builder.visible_message(
-                span_notice(I18n.T("[] starts building \\a [].", builder, recipe.title)),
-                span_notice(I18n.T("You start building \\a []...", recipe.title))
+                span_notice(I18n.T(Tx.starts_building, builder, recipe.title)),
+                span_notice(I18n.T(Tx.you_start_building, recipe.title))
             );
             if (HAS_TRAIT(builder, recipe.trait_booster))
                 adjusted_time = (Dm.num(recipe.time) * recipe.trait_modifier);
@@ -563,7 +564,7 @@ public partial class obj_item_stack : obj_item
                 adjusted_time = Dm.num(recipe.time);
             if (!Dm.truthy(await do_after(builder, adjusted_time, target: builder)))
             {
-                builder.balloon_alert(builder, I18n.T("interrupted!"));
+                builder.balloon_alert(builder, I18n.T(Tx.interrupted));
                 return null;
             }
             if (!Dm.truthy(building_checks(builder, recipe, multiplier)))
@@ -574,7 +575,7 @@ public partial class obj_item_stack : obj_item
         if (recipe.max_res_amount > 1) // Is it a stack?
         {
             created = Dm.@new(recipe.result_type, build_location(builder), recipe.res_amount * Dm.num(multiplier)) as atom;
-            builder.balloon_alert(builder, I18n.T("built items"));
+            builder.balloon_alert(builder, I18n.T(Tx.built_items));
         }
 
         else if (ispath(recipe.result_type, typeof(turf)))
@@ -583,13 +584,13 @@ public partial class obj_item_stack : obj_item
             if (!isturf(covered_turf))
                 return null;
             created = await covered_turf.place_on_top(recipe.result_type, flags: CHANGETURF_INHERIT_AIR) as atom;
-            builder.balloon_alert(builder, I18n.T("placed []", ispath(recipe.result_type, typeof(turf_open)) ? I18n.T("floor") : I18n.T("wall")));
+            builder.balloon_alert(builder, I18n.T(Tx.placed, ispath(recipe.result_type, typeof(turf_open)) ? I18n.T(Tx.floor) : I18n.T(Tx.wall)));
         }
 
         else
         {
             created = Dm.@new(recipe.result_type, build_location(builder)) as atom;
-            builder.balloon_alert(builder, I18n.T("built item"));
+            builder.balloon_alert(builder, I18n.T(Tx.built_item));
         }
 
         // split the material and use it for the craft
@@ -700,7 +701,7 @@ public partial class obj_item_stack : obj_item
     {
         if (Dm.num(get_amount()) < recipe.req_amount * Dm.num(multiplier))
         {
-            builder.balloon_alert(builder, I18n.T("not enough material!"));
+            builder.balloon_alert(builder, I18n.T(Tx.not_enough_material));
             return FALSE;
         }
         turf dest_turf = get_turf(build_location(builder)); // DEVIATION(DV65): where the builder aims, else tg's own turf
@@ -710,13 +711,13 @@ public partial class obj_item_stack : obj_item
         // directional window), which closes one side of its tile only.
         if (dest_turf != null && dest_turf == get_turf(builder) && dense_result(recipe))
         {
-            builder.balloon_alert(builder, I18n.T("not where you stand!"));
+            builder.balloon_alert(builder, I18n.T(Tx.not_where_you_stand));
             return FALSE;
         }
 
         if (Dm.truthy(Dm.bitand(recipe.crafting_flags, CRAFT_ONE_PER_TURF)) && Dm.truthy(locate_type(recipe.result_type, dest_turf)))
         {
-            builder.balloon_alert(builder, I18n.T("already one here!"));
+            builder.balloon_alert(builder, I18n.T(Tx.already_one_here));
             return FALSE;
         }
 
@@ -724,7 +725,7 @@ public partial class obj_item_stack : obj_item
         {
             if (!Dm.truthy(valid_build_direction(dest_turf, builder.dir, is_fulltile: Dm.bitand(recipe.crafting_flags, CRAFT_IS_FULLTILE))))
             {
-                builder.balloon_alert(builder, I18n.T("won't fit here!"));
+                builder.balloon_alert(builder, I18n.T(Tx.wont_fit_here));
                 return FALSE;
             }
         }
@@ -733,7 +734,7 @@ public partial class obj_item_stack : obj_item
         {
             if (isclosedturf(dest_turf))
             {
-                builder.balloon_alert(builder, I18n.T("cannot be made on a wall!"));
+                builder.balloon_alert(builder, I18n.T(Tx.cannot_be_made_on_a_wall));
                 return FALSE;
             }
 
@@ -741,7 +742,7 @@ public partial class obj_item_stack : obj_item
             {
                 if (!Dm.truthy(locate_type(typeof(obj_structure_thermoplastic), dest_turf))) // for tram construction
                 {
-                    builder.balloon_alert(builder, I18n.T("must be made on solid ground!"));
+                    builder.balloon_alert(builder, I18n.T(Tx.must_be_made_on_solid_ground));
                     return FALSE;
                 }
             }
@@ -753,7 +754,7 @@ public partial class obj_item_stack : obj_item
             {
                 if (Dm.truthy(@object.density) && !Dm.truthy(Dm.bitand(@object.obj_flags, IGNORE_DENSITY)) || Dm.truthy(Dm.bitand(@object.obj_flags, BLOCKS_CONSTRUCTION)))
                 {
-                    builder.balloon_alert(builder, I18n.T("something is in the way!"));
+                    builder.balloon_alert(builder, I18n.T(Tx.something_is_in_the_way));
                     return FALSE;
                 }
             }
@@ -767,8 +768,8 @@ public partial class obj_item_stack : obj_item
                 nearby_turf = get_step(dest_turf, Dm.num(direction));
                 if (Dm.truthy(locate_type(recipe.result_type, nearby_turf)))
                 {
-                    to_chat(builder, span_warning(I18n.T("\\The [] must not be built directly adjacent to another!", recipe.title)));
-                    builder.balloon_alert(builder, I18n.T("can't be adjacent to another!"));
+                    to_chat(builder, span_warning(I18n.T(Tx.must_not_be_built_directly_adjacent_to, recipe.title)));
+                    builder.balloon_alert(builder, I18n.T(Tx.cant_be_adjacent_to_another));
                     return FALSE;
                 }
             }
@@ -778,7 +779,7 @@ public partial class obj_item_stack : obj_item
         {
             if (Dm.truthy(locate_type(recipe.result_type, Builtins.range(1, dest_turf))))
             {
-                builder.balloon_alert(builder, I18n.T("can't be near another!"));
+                builder.balloon_alert(builder, I18n.T(Tx.cant_be_near_another));
                 return FALSE;
             }
         }
@@ -787,7 +788,7 @@ public partial class obj_item_stack : obj_item
         {
             if (Dm.truthy(locate_transport<obj_structure_transport_linear_tram>(dest_turf)) || Dm.truthy(locate_type(typeof(obj_structure_thermoplastic), dest_turf)))
             {
-                builder.balloon_alert(builder, I18n.T("can't be on tram!"));
+                builder.balloon_alert(builder, I18n.T(Tx.cant_be_on_tram));
                 return FALSE;
             }
         }
@@ -796,7 +797,7 @@ public partial class obj_item_stack : obj_item
         {
             if (!Dm.truthy(locate_transport<obj_structure_transport_linear_tram>(dest_turf)))
             {
-                builder.balloon_alert(builder, I18n.T("must be made on a tram!"));
+                builder.balloon_alert(builder, I18n.T(Tx.must_be_made_on_a_tram));
                 return FALSE;
             }
         }
@@ -844,17 +845,17 @@ public partial class obj_item_stack : obj_item
         if (Dm.num(get_amount()) < Dm.num(amount))
         {
             // general balloon alert that says they don't have enough
-            user.balloon_alert(user, I18n.T("not enough material!"));
+            user.balloon_alert(user, I18n.T(Tx.not_enough_material));
             // then a more specific message about how much they need and what they need specifically
             if (Dm.truthy(singular_name))
             {
                 if (Dm.num(amount) > 1)
-                    to_chat(user, span_warning(I18n.T("You need at least [] []\\s to do this!", amount, singular_name)));
+                    to_chat(user, span_warning(I18n.T(Tx.you_need_at_least_to_do_this, amount, singular_name)));
                 else
-                    to_chat(user, span_warning(I18n.T("You need at least [] [] to do this!", amount, singular_name)));
+                    to_chat(user, span_warning(I18n.T(Tx.you_need_at_least_to_do_this_2, amount, singular_name)));
             }
             else
-                to_chat(user, span_warning(I18n.T("You need at least [] to do this!", amount)));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_at_least_to_do_this_3, amount)));
 
             return FALSE;
         }
@@ -1069,11 +1070,11 @@ public partial class obj_item_stack : obj_item
         if (Dm.truthy(is_zero_amount(delete_if_zero: TRUE)))
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         object max = get_amount();
-        object stackmaterial = await tgui_input_number(user, I18n.T("How many sheets do you wish to take out of this stack?"), I18n.T("Stack Split"), max_value: max);
+        object stackmaterial = await tgui_input_number(user, I18n.T(Tx.how_many_sheets_do_you_wish_to), I18n.T(Tx.stack_split), max_value: max);
         if (!Dm.truthy(stackmaterial) || QDELETED(user) || QDELETED(this) || !Dm.truthy(await usr.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         await split_n_take(user, stackmaterial);
-        to_chat(user, span_notice(I18n.T("You take [] sheets out of the stack.", stackmaterial)));
+        to_chat(user, span_notice(I18n.T(Tx.you_take_sheets_out_of_the_stack, stackmaterial)));
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
     }
 
@@ -1143,7 +1144,7 @@ public partial class obj_item_stack : obj_item
         obj_item_stack overtaking_stack = tool as obj_item_stack;
         if (!Dm.truthy(await merge(overtaking_stack)))
             return ITEM_INTERACT_BLOCKING;
-        to_chat(user, span_notice(I18n.T("Your [] stack now contains [] []\\s.", overtaking_stack.name, overtaking_stack.get_amount(), overtaking_stack.singular_name)));
+        to_chat(user, span_notice(I18n.T(Tx.your_stack_now_contains, overtaking_stack.name, overtaking_stack.get_amount(), overtaking_stack.singular_name)));
         return ITEM_INTERACT_SUCCESS;
     }
 

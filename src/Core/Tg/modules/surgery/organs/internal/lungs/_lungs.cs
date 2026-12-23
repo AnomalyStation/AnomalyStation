@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_internal_lungs__lungs;
 
 namespace Anomaly.Core.Tg;
 
@@ -439,7 +440,7 @@ public partial class obj_item_organ_lungs : obj_item_organ
 
         await breather.adjust_organ_loss(ORGAN_SLOT_LUNGS, clamp(Dm.num(o2_pp) * 0.5f, MIN_TOXIC_GAS_LUNG_DAMAGE, MAX_TOXIC_GAS_LUNG_DAMAGE));
         if (prob(Dm.num(o2_pp)))
-            to_chat(breather, span_alert(I18n.T("You feel a burning sensation in your chest")));
+            to_chat(breather, span_alert(I18n.T(Tx.you_feel_a_burning_sensation_in_your)));
         return null;
     }
 
@@ -582,7 +583,7 @@ public partial class obj_item_organ_lungs : obj_item_organ
         await breather.apply_damage(clamp(ratio, plas_breath_dam_min, plas_breath_dam_max), plas_damage_type, spread_damage: TRUE);
         await breather.adjust_organ_loss(ORGAN_SLOT_LUNGS, clamp(Dm.num(plasma_pp) * 0.5f, MIN_TOXIC_GAS_LUNG_DAMAGE, MAX_TOXIC_GAS_LUNG_DAMAGE));
         if (prob(Dm.num(plasma_pp)))
-            to_chat(breather, span_alert(I18n.T("You feel a burning sensation in your chest")));
+            to_chat(breather, span_alert(I18n.T(Tx.you_feel_a_burning_sensation_in_your)));
         return null;
     }
 
@@ -618,7 +619,7 @@ public partial class obj_item_organ_lungs : obj_item_organ
             await breather.adjust_fire_loss(15);
             if (prob(Dm.num(freon_pp) / 2))
             {
-                to_chat(breather, span_alert(I18n.T("Your throat closes up!")));
+                to_chat(breather, span_alert(I18n.T(Tx.your_throat_closes_up)));
                 await breather.set_timed_status_effect(6 * SECONDS, typeof(datum_status_effect_silenced), TRUE); // set_silence_if_lower (__DEFINES/status_effects.dm:179), inline
             }
         }
@@ -626,7 +627,7 @@ public partial class obj_item_organ_lungs : obj_item_organ
             await breather.adjust_fire_loss(Dm.num(freon_pp) / 4);
         await breather.adjust_organ_loss(ORGAN_SLOT_LUNGS, clamp(Dm.num(freon_pp) * 0.5f, MIN_TOXIC_GAS_LUNG_DAMAGE, MAX_TOXIC_GAS_LUNG_DAMAGE));
         if (prob(Dm.num(freon_pp)))
-            to_chat(breather, span_alert(I18n.T("You feel a burning sensation in your chest")));
+            to_chat(breather, span_alert(I18n.T(Tx.you_feel_a_burning_sensation_in_your)));
     }
 
     // tg: code/modules/surgery/organs/internal/lungs/_lungs.dm:416
@@ -651,7 +652,7 @@ public partial class obj_item_organ_lungs : obj_item_organ
         {
             if (prob(15))
             {
-                to_chat(breather, span_alert(I18n.T("Your head starts spinning and your lungs burn!")));
+                to_chat(breather, span_alert(I18n.T(Tx.your_head_starts_spinning_and_your_lungs)));
                 healium_euphoria = EUPHORIA_ACTIVE;
                 await breather.emote("gasp");
             }
@@ -739,14 +740,14 @@ public partial class obj_item_organ_lungs : obj_item_organ
             // At lower pp, give out a little warning
             breather.clear_mood_event("smell");
             if (prob(5))
-                to_chat(breather, span_notice(I18n.T("There is an unpleasant smell in the air.")));
+                to_chat(breather, span_notice(I18n.T(Tx.there_is_an_unpleasant_smell_in_the)));
         }
         else if (sw >= 5 && sw <= 15) // 5 to 15
         {
             //At somewhat higher pp, warning becomes more obvious
             if (prob(15))
             {
-                to_chat(breather, span_warning(I18n.T("You smell something horribly decayed inside this room.")));
+                to_chat(breather, span_warning(I18n.T(Tx.you_smell_something_horribly_decayed_ins)));
                 await breather.add_mood_event("smell", typeof(datum_mood_event_disgust_bad_smell));
             }
         }
@@ -755,7 +756,7 @@ public partial class obj_item_organ_lungs : obj_item_organ
             //Small chance to vomit. By now, people have internals on anyway
             if (prob(5))
             {
-                to_chat(breather, span_warning(I18n.T("The stench of rotting carcasses is unbearable!")));
+                to_chat(breather, span_warning(I18n.T(Tx.the_stench_of_rotting_carcasses_is_unbea)));
                 await breather.add_mood_event("smell", typeof(datum_mood_event_disgust_nauseating_stench));
                 await breather.vomit(VOMIT_CATEGORY_DEFAULT);
             }
@@ -765,7 +766,7 @@ public partial class obj_item_organ_lungs : obj_item_organ
             //Higher chance to vomit. Let the horror start
             if (prob(15))
             {
-                to_chat(breather, span_warning(I18n.T("The stench of rotting carcasses is unbearable!")));
+                to_chat(breather, span_warning(I18n.T(Tx.the_stench_of_rotting_carcasses_is_unbea)));
                 await breather.add_mood_event("smell", typeof(datum_mood_event_disgust_nauseating_stench));
                 await breather.vomit(VOMIT_CATEGORY_DEFAULT);
             }
@@ -850,7 +851,7 @@ public partial class obj_item_organ_lungs : obj_item_organ
         {
             // Nitrium side-effect.
             await breather.adjust_organ_loss(ORGAN_SLOT_LUNGS, clamp(Dm.num(nitrium_pp) * 0.1f, MIN_TOXIC_GAS_LUNG_DAMAGE, MAX_TOXIC_GAS_LUNG_DAMAGE));
-            to_chat(breather, span_alert(I18n.T("You feel a burning sensation in your chest")));
+            to_chat(breather, span_alert(I18n.T(Tx.you_feel_a_burning_sensation_in_your)));
         }
         // Metabolize to reagents.
         if (Dm.num(nitrium_pp) > 5)
@@ -887,7 +888,7 @@ public partial class obj_item_organ_lungs : obj_item_organ
         }
         await breather.adjust_organ_loss(ORGAN_SLOT_LUNGS, clamp(Dm.num(trit_pp) * 1, MIN_TOXIC_GAS_LUNG_DAMAGE, MAX_TOXIC_GAS_LUNG_DAMAGE));
         if (prob(Dm.num(trit_pp)))
-            to_chat(breather, span_alert(I18n.T("You feel a burning sensation in your chest")));
+            to_chat(breather, span_alert(I18n.T(Tx.you_feel_a_burning_sensation_in_your)));
     }
 
     // tg: code/modules/surgery/organs/internal/lungs/_lungs.dm:597
@@ -913,7 +914,7 @@ public partial class obj_item_organ_lungs : obj_item_organ
 
         await breather.adjust_organ_loss(ORGAN_SLOT_LUNGS, clamp(Dm.num(antinoblium_pp) * 1, MIN_TOXIC_GAS_LUNG_DAMAGE, MAX_TOXIC_GAS_LUNG_DAMAGE));
         if (prob(Dm.num(antinoblium_pp)))
-            to_chat(breather, span_alert(I18n.T("You feel a burning sensation in your chest")));
+            to_chat(breather, span_alert(I18n.T(Tx.you_feel_a_burning_sensation_in_your)));
     }
 
     // tg: code/modules/surgery/organs/internal/lungs/_lungs.dm:616
@@ -929,7 +930,7 @@ public partial class obj_item_organ_lungs : obj_item_organ
 
         await breather.adjust_organ_loss(ORGAN_SLOT_LUNGS, clamp(Dm.num(zauker_pp) * 2, MIN_TOXIC_GAS_LUNG_DAMAGE, MAX_TOXIC_GAS_LUNG_DAMAGE));
         if (prob(Dm.num(zauker_pp)))
-            to_chat(breather, span_alert(I18n.T("You feel a burning sensation in your chest")));
+            to_chat(breather, span_alert(I18n.T(Tx.you_feel_a_burning_sensation_in_your)));
     }
 
     // tg: code/modules/surgery/organs/internal/lungs/_lungs.dm:639
@@ -1165,7 +1166,7 @@ public partial class obj_item_organ_lungs : obj_item_organ
             {
                 if (prob(sqrt(breath_effect_prob) * 4))
                 {
-                    to_chat(breather, span_warning(I18n.T("You feel [] in your []!", cold_message, name)));
+                    to_chat(breather, span_warning(I18n.T(Tx.you_feel_in_your, cold_message, name)));
                     if (prob(50))
                     {
                         await breather.emote("shiver");
@@ -1207,7 +1208,7 @@ public partial class obj_item_organ_lungs : obj_item_organ
             if (breath_temperature >= heat_level_1_threshold)
             {
                 if (prob(sqrt(heat_message_prob) * 4))
-                    to_chat(breather, span_warning(I18n.T("You feel [] in your []!", hot_message, name)));
+                    to_chat(breather, span_warning(I18n.T(Tx.you_feel_in_your, hot_message, name)));
             }
         }
     }
@@ -1280,7 +1281,7 @@ public partial class obj_item_organ_lungs : obj_item_organ
         }
         if (Dm.truthy(Dm.bitand(organ_flags, ORGAN_FAILING)) && !IS_UNCONSCIOUS_OR_CRIT(owner))
         {
-            owner.visible_message(span_danger(I18n.T("[] grabs [] throat, struggling for breath!", owner, owner.p_their())), span_userdanger(I18n.T("You suddenly feel like you can't breathe!")));
+            owner.visible_message(span_danger(I18n.T(Tx.grabs_throat_struggling_for_breath, owner, owner.p_their())), span_userdanger(I18n.T(Tx.you_suddenly_feel_like_you_cant_breathe)));
             failed = TRUE;
         }
     }
@@ -1294,7 +1295,7 @@ public partial class obj_item_organ_lungs : obj_item_organ
     // tg: code/modules/surgery/organs/internal/lungs/_lungs.dm:943
     public virtual async DmTask<object> hear_breath_noise(mob_living hearer = null)
     {
-        return span_notice(I18n.T("[] lungs emit [].", owner.p_Their(), breath_noise));
+        return span_notice(I18n.T(Tx.lungs_emit, owner.p_Their(), breath_noise));
     }
 
     // tg: code/modules/surgery/organs/internal/lungs/_lungs.dm:1119
@@ -1357,20 +1358,20 @@ public partial class obj_item_organ_lungs : obj_item_organ
         if (Dm.truthy(Dm.bitand(organ_flags, ORGAN_FAILING)))
         {
             if (Dm.truthy(self_aware))
-                return span_boldwarning(I18n.T("Your lungs hurt madly[]!", HAS_TRAIT(owner, TRAIT_NOBREATH) ? "" : I18n.T(", and you can't breathe")));
-            return span_boldwarning(I18n.T("It hurts madly[]!", HAS_TRAIT(owner, TRAIT_NOBREATH) ? "" : I18n.T(", and you can't breathe")));
+                return span_boldwarning(I18n.T(Tx.your_lungs_hurt_madly, HAS_TRAIT(owner, TRAIT_NOBREATH) ? "" : I18n.T(Tx.and_you_cant_breathe)));
+            return span_boldwarning(I18n.T(Tx.it_hurts_madly, HAS_TRAIT(owner, TRAIT_NOBREATH) ? "" : I18n.T(Tx.and_you_cant_breathe)));
         }
         if (Dm.num(damage) < low_threshold)
             return "";
         if (Dm.num(damage) < high_threshold)
         {
             if (Dm.truthy(self_aware))
-                return span_warning(I18n.T("Your lungs feel tight[].", HAS_TRAIT(owner, TRAIT_NOBREATH) ? "" : I18n.T(", and breathing is harder")));
-            return span_warning(I18n.T("It feels tight[].", HAS_TRAIT(owner, TRAIT_NOBREATH) ? "" : I18n.T(", and breathing is harder")));
+                return span_warning(I18n.T(Tx.your_lungs_feel_tight, HAS_TRAIT(owner, TRAIT_NOBREATH) ? "" : I18n.T(Tx.and_breathing_is_harder)));
+            return span_warning(I18n.T(Tx.it_feels_tight, HAS_TRAIT(owner, TRAIT_NOBREATH) ? "" : I18n.T(Tx.and_breathing_is_harder)));
         }
         if (Dm.truthy(self_aware))
-            return span_boldwarning(I18n.T("Your lungs feel extremely tight[].", HAS_TRAIT(owner, TRAIT_NOBREATH) ? "" : I18n.T(", and every breath is a struggle")));
-        return span_boldwarning(I18n.T("It feels extremely tight[].", HAS_TRAIT(owner, TRAIT_NOBREATH) ? "" : I18n.T(", and every breath is a struggle")));
+            return span_boldwarning(I18n.T(Tx.your_lungs_feel_extremely_tight, HAS_TRAIT(owner, TRAIT_NOBREATH) ? "" : I18n.T(Tx.and_every_breath_is_a_struggle)));
+        return span_boldwarning(I18n.T(Tx.it_feels_extremely_tight, HAS_TRAIT(owner, TRAIT_NOBREATH) ? "" : I18n.T(Tx.and_every_breath_is_a_struggle)));
     }
 }
 
@@ -1466,12 +1467,12 @@ public partial class obj_item_organ_lungs : obj_item_organ
 
         string tooltip = null;
         string dilation_text = null;
-        string beginning_text = I18n.T("Lung Dilation: ");
+        string beginning_text = I18n.T(Tx.lung_dilation);
         if (received_pressure_mult > initial_pressure_mult) // higher than usual
         {
             beginning_text = span_blue(Dm.text("<b>[]</b>", beginning_text));
             dilation_text = span_blue(Dm.text("[]%", (received_pressure_mult * 100) - 100));
-            tooltip = I18n.T("Subject's lungs are dilated and breathing more air than usual. Increases the effectiveness of healium and other gases.");
+            tooltip = I18n.T(Tx.subjects_lungs_are_dilated_and_breathing);
         }
         else
         {
@@ -1479,12 +1480,12 @@ public partial class obj_item_organ_lungs : obj_item_organ
             if (received_pressure_mult <= 0) // lethal
             {
                 dilation_text = span_alert(Dm.text("<b>[]%</b>", received_pressure_mult * 100));
-                tooltip = I18n.T("Subject's lungs are completely shut. Subject is unable to breathe and requires emergency surgery. If asthmatic, perform asthmatic bypass surgery and adminster albuterol inhalant. Otherwise, replace lungs.");
+                tooltip = I18n.T(Tx.subjects_lungs_are_completely_shut_subje);
             }
             else
             {
                 dilation_text = span_alert(Dm.text("[]%", received_pressure_mult * 100));
-                tooltip = I18n.T("Subject's lungs are partially shut. If unable to breathe, administer a high-pressure internals tank or replace lungs. If asthmatic, inhaled albuterol or bypass surgery will likely help.");
+                tooltip = I18n.T(Tx.subjects_lungs_are_partially_shut_if_una);
             }
         }
 
@@ -1525,7 +1526,7 @@ public partial class obj_item_organ_lungs_cybernetic_surplus : obj_item_organ_lu
     public override async DmTask<object> hear_breath_noise(mob_living hearer = null)
     {
         await DmTask.CompletedTask;
-        return span_danger(I18n.T("[] lungs emit [].", owner.p_Their(), breath_noise));
+        return span_danger(I18n.T(Tx.lungs_emit, owner.p_Their(), breath_noise));
     }
 }
 

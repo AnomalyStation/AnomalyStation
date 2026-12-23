@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_mood;
 
 namespace Anomaly.Core.Tg;
 
@@ -514,93 +515,93 @@ public partial class datum_mood : datum
     // tg: code/datums/mood.dm:394
     public virtual void print_mood(mob user = null)
     {
-        string msg = I18n.T("[]<br>", span_info(I18n.T("<EM>My current mental status:</EM>")));
+        string msg = I18n.T(Tx.text, span_info(I18n.T(Tx.my_current_mental_status)));
 
         if (!HAS_TRAIT(this, TRAIT_NOHUNGER)) // tg reads the trait off the mood datum, never off its mob (kept)
         {
-            msg += span_notice(I18n.T("My hunger: "));
+            msg += span_notice(I18n.T(Tx.my_hunger));
             float nutrition = mob_parent.nutrition;
             if (nutrition >= NUTRITION_LEVEL_FULL)
-                msg += I18n.T("[]<br>", span_info(I18n.T("I'm completely stuffed!")));
+                msg += I18n.T(Tx.text, span_info(I18n.T(Tx.im_completely_stuffed)));
             else if (nutrition >= NUTRITION_LEVEL_WELL_FED && nutrition <= NUTRITION_LEVEL_FULL)
-                msg += I18n.T("[]<br>", span_info(I18n.T("I'm well fed!")));
+                msg += I18n.T(Tx.text, span_info(I18n.T(Tx.im_well_fed)));
             else if (nutrition >= NUTRITION_LEVEL_FED && nutrition <= NUTRITION_LEVEL_WELL_FED)
-                msg += I18n.T("[]<br>", span_info(I18n.T("I'm not hungry.")));
+                msg += I18n.T(Tx.text, span_info(I18n.T(Tx.im_not_hungry)));
             else if (nutrition >= NUTRITION_LEVEL_HUNGRY && nutrition <= NUTRITION_LEVEL_FED)
-                msg += I18n.T("[]<br>", span_info(I18n.T("I could use a bite to eat.")));
+                msg += I18n.T(Tx.text, span_info(I18n.T(Tx.i_could_use_a_bite_to_eat)));
             else if (nutrition >= NUTRITION_LEVEL_VERY_HUNGRY && nutrition <= NUTRITION_LEVEL_HUNGRY)
-                msg += I18n.T("[]<br>", span_warning(I18n.T("I'm feeling hungry.")));
+                msg += I18n.T(Tx.text, span_warning(I18n.T(Tx.im_feeling_hungry)));
             else if (nutrition >= NUTRITION_LEVEL_STARVING && nutrition <= NUTRITION_LEVEL_VERY_HUNGRY)
-                msg += I18n.T("[]<br>", span_warning(I18n.T("I feel quite hungry.")));
+                msg += I18n.T(Tx.text, span_warning(I18n.T(Tx.i_feel_quite_hungry)));
             else if (nutrition >= 0 && nutrition <= NUTRITION_LEVEL_STARVING)
-                msg += I18n.T("[]<br>", span_boldwarning(I18n.T("I'm starving!")));
+                msg += I18n.T(Tx.text, span_boldwarning(I18n.T(Tx.im_starving)));
         }
 
         float drunkness = Dm.num(mob_parent.get_drunk_amount());
         if (drunkness >= 1)
         {
-            msg += span_notice(I18n.T("My current drunkenness: "));
+            msg += span_notice(I18n.T(Tx.my_current_drunkenness));
             if (drunkness >= 1 && drunkness <= 10)
-                msg += I18n.T("[]<br>", span_info(I18n.T("I'm feeling a little tipsy.")));
+                msg += I18n.T(Tx.text, span_info(I18n.T(Tx.im_feeling_a_little_tipsy)));
             else if (drunkness >= 11 && drunkness <= 21)
-                msg += I18n.T("[]<br>", span_info(I18n.T("I'm feeling a bit drunk.")));
+                msg += I18n.T(Tx.text, span_info(I18n.T(Tx.im_feeling_a_bit_drunk)));
             else if (drunkness >= 21 && drunkness <= 41)
-                msg += I18n.T("[]<br>", span_info(I18n.T("I'm feeling quite drunk.")));
+                msg += I18n.T(Tx.text, span_info(I18n.T(Tx.im_feeling_quite_drunk)));
             else if (drunkness >= 41 && drunkness <= 61)
-                msg += I18n.T("[]<br>", span_info(I18n.T("I'm feeling very drunk.")));
+                msg += I18n.T(Tx.text, span_info(I18n.T(Tx.im_feeling_very_drunk)));
             else if (drunkness >= 61 && drunkness <= 81)
-                msg += I18n.T("[]<br>", span_warning(I18n.T("I'm feeling like a mess.")));
+                msg += I18n.T(Tx.text, span_warning(I18n.T(Tx.im_feeling_like_a_mess)));
             else if (drunkness >= 81)
-                msg += I18n.T("[]<br>", span_boldwarning(I18n.T("I'm completely wasted.")));
+                msg += I18n.T(Tx.text, span_boldwarning(I18n.T(Tx.im_completely_wasted)));
         }
 
         if (HAS_TRAIT(mob_parent, TRAIT_APATHETIC))
-            msg += span_notice(I18n.T("My mood: []<br>", span_grey(I18n.T("I don't feel anything."))));
+            msg += span_notice(I18n.T(Tx.my_mood, span_grey(I18n.T(Tx.i_dont_feel_anything))));
         else
         {
-            msg += span_notice(I18n.T("My current sanity: ")); //Long term
+            msg += span_notice(I18n.T(Tx.my_current_sanity)); //Long term
             if (sanity >= SANITY_GREAT)
-                msg += I18n.T("[]<br>", span_boldnicegreen(I18n.T("My mind feels like a temple!")));
+                msg += I18n.T(Tx.text, span_boldnicegreen(I18n.T(Tx.my_mind_feels_like_a_temple)));
             else if (sanity >= SANITY_NEUTRAL && sanity <= SANITY_GREAT)
-                msg += I18n.T("[]<br>", span_nicegreen(I18n.T("I have been feeling great lately!")));
+                msg += I18n.T(Tx.text, span_nicegreen(I18n.T(Tx.i_have_been_feeling_great_lately)));
             else if (sanity >= SANITY_DISTURBED && sanity <= SANITY_NEUTRAL)
-                msg += I18n.T("[]<br>", span_nicegreen(I18n.T("I have felt quite decent lately.")));
+                msg += I18n.T(Tx.text, span_nicegreen(I18n.T(Tx.i_have_felt_quite_decent_lately)));
             else if (sanity >= SANITY_UNSTABLE && sanity <= SANITY_DISTURBED)
-                msg += I18n.T("[]<br>", span_warning(I18n.T("I'm feeling a little bit unhinged...")));
+                msg += I18n.T(Tx.text, span_warning(I18n.T(Tx.im_feeling_a_little_bit_unhinged)));
             else if (sanity >= SANITY_CRAZY && sanity <= SANITY_UNSTABLE)
-                msg += I18n.T("[]<br>", span_warning(I18n.T("I'm freaking out!!")));
+                msg += I18n.T(Tx.text, span_warning(I18n.T(Tx.im_freaking_out)));
             else if (sanity >= SANITY_INSANE && sanity <= SANITY_CRAZY)
-                msg += I18n.T("[]<br>", span_boldwarning(I18n.T("AHAHAHAHAHAHAHAHAHAH!!")));
+                msg += I18n.T(Tx.text, span_boldwarning(I18n.T(Tx.ahahahahahahahahahah)));
 
-            msg += span_notice(I18n.T("My current mood: ")); //Short term
+            msg += span_notice(I18n.T(Tx.my_current_mood)); //Short term
             switch (mood_level)
             {
                 case MOOD_LEVEL_SAD4:
-                    msg += I18n.T("[]<br>", span_boldwarning(I18n.T("I wish I was dead!")));
+                    msg += I18n.T(Tx.text, span_boldwarning(I18n.T(Tx.i_wish_i_was_dead)));
                     break;
                 case MOOD_LEVEL_SAD3:
-                    msg += I18n.T("[]<br>", span_boldwarning(I18n.T("I feel terrible...")));
+                    msg += I18n.T(Tx.text, span_boldwarning(I18n.T(Tx.i_feel_terrible)));
                     break;
                 case MOOD_LEVEL_SAD2:
-                    msg += I18n.T("[]<br>", span_boldwarning(I18n.T("I feel very upset.")));
+                    msg += I18n.T(Tx.text, span_boldwarning(I18n.T(Tx.i_feel_very_upset)));
                     break;
                 case MOOD_LEVEL_SAD1:
-                    msg += I18n.T("[]<br>", span_warning(I18n.T("I'm a bit sad.")));
+                    msg += I18n.T(Tx.text, span_warning(I18n.T(Tx.im_a_bit_sad)));
                     break;
                 case MOOD_LEVEL_NEUTRAL:
-                    msg += I18n.T("[]<br>", span_grey(I18n.T("I'm alright.")));
+                    msg += I18n.T(Tx.text, span_grey(I18n.T(Tx.im_alright)));
                     break;
                 case MOOD_LEVEL_HAPPY1:
-                    msg += I18n.T("[]<br>", span_nicegreen(I18n.T("I feel pretty okay.")));
+                    msg += I18n.T(Tx.text, span_nicegreen(I18n.T(Tx.i_feel_pretty_okay)));
                     break;
                 case MOOD_LEVEL_HAPPY2:
-                    msg += I18n.T("[]<br>", span_boldnicegreen(I18n.T("I feel pretty good.")));
+                    msg += I18n.T(Tx.text, span_boldnicegreen(I18n.T(Tx.i_feel_pretty_good)));
                     break;
                 case MOOD_LEVEL_HAPPY3:
-                    msg += I18n.T("[]<br>", span_boldnicegreen(I18n.T("I feel amazing!")));
+                    msg += I18n.T(Tx.text, span_boldnicegreen(I18n.T(Tx.i_feel_amazing)));
                     break;
                 case MOOD_LEVEL_HAPPY4:
-                    msg += I18n.T("[]<br>", span_boldnicegreen(I18n.T("I love life!")));
+                    msg += I18n.T(Tx.text, span_boldnicegreen(I18n.T(Tx.i_love_life)));
                     break;
             }
         }
@@ -608,9 +609,9 @@ public partial class datum_mood : datum
         DmList additional_lines = Dm.list();
         user.SEND_SIGNAL(COMSIG_CARBON_MOOD_CHECK, Dm.list(user, additional_lines));
         if (Dm.truthy(length(additional_lines)))
-            msg += I18n.T("[]<br>", additional_lines.Join("<br>"));
+            msg += I18n.T(Tx.text, additional_lines.Join("<br>"));
 
-        msg += I18n.T("[]<br>", span_notice(I18n.T("Moodlets:"))); //All moodlets
+        msg += I18n.T(Tx.text, span_notice(I18n.T(Tx.moodlets))); //All moodlets
         if (Dm.truthy(mood_events.len))
         {
             foreach (object category in Dm.each(mood_events))
@@ -620,27 +621,27 @@ public partial class datum_mood : datum
                 string description = Dm.str(@event.description);
                 float sw__1 = @event.mood_change;
                 if (sw__1 <= MOOD_SAD2)
-                    msg += I18n.T("[]<br>", span_boldwarning(description));
+                    msg += I18n.T(Tx.text, span_boldwarning(description));
                 else if (sw__1 >= MOOD_SAD2 && sw__1 <= MOOD_SAD1)
-                    msg += I18n.T("[]<br>", span_warning(description));
+                    msg += I18n.T(Tx.text, span_warning(description));
                 else if (sw__1 >= MOOD_SAD1 && sw__1 <= MOOD_NEUTRAL)
-                    msg += I18n.T("[]<br>", span_grey(description));
+                    msg += I18n.T(Tx.text, span_grey(description));
                 else if (sw__1 >= MOOD_NEUTRAL && sw__1 <= MOOD_HAPPY1)
-                    msg += I18n.T("[]<br>", span_info(description));
+                    msg += I18n.T(Tx.text, span_info(description));
                 else if (sw__1 >= MOOD_HAPPY1 && sw__1 <= MOOD_HAPPY2)
-                    msg += I18n.T("[]<br>", span_nicegreen(description));
+                    msg += I18n.T(Tx.text, span_nicegreen(description));
                 else if (sw__1 >= MOOD_HAPPY2)
-                    msg += I18n.T("[]<br>", span_boldnicegreen(description));
+                    msg += I18n.T(Tx.text, span_boldnicegreen(description));
             }
         }
         else
-            msg += I18n.T("&bull; []<br>", span_grey(I18n.T("I don't have much of a reaction to anything right now.")));
+            msg += I18n.T(Tx.text_2, span_grey(I18n.T(Tx.i_dont_have_much_of_a_reaction)));
 
         if (Dm.truthy(LAZYLEN(mob_parent.personalities)))
-            msg += span_notice(I18n.T("You know yourself to be [].<br>", mob_parent.get_parsonality_string()));
+            msg += span_notice(I18n.T(Tx.you_know_yourself_to_be, mob_parent.get_parsonality_string()));
 
         if (Dm.truthy(LAZYLEN(mob_parent.quirks)))
-            msg += span_notice(I18n.T("You have these quirks: [].", mob_parent.get_quirk_string(FALSE, CAT_QUIRK_ALL)));
+            msg += span_notice(I18n.T(Tx.you_have_these_quirks, mob_parent.get_quirk_string(FALSE, CAT_QUIRK_ALL)));
 
         to_chat(user, boxed_message(msg));
     }

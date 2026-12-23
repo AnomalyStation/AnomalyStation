@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_messenger_messenger_program;
 
 namespace Anomaly.Core.Tg;
 
@@ -187,10 +188,10 @@ public partial class datum_computer_file_program_messenger : datum_computer_file
         if (Dm.eq(action, "PDA_ringSet"))
         {
             mob_living user = usr as mob_living;
-            object new_ringtone = await tgui_input_text(user, I18n.T("Enter a new ringtone"), I18n.T("Ringtone"), ringtone, max_length: MAX_MESSAGE_LEN, encode: FALSE);
+            object new_ringtone = await tgui_input_text(user, I18n.T(Tx.enter_a_new_ringtone), I18n.T(Tx.ringtone), ringtone, max_length: MAX_MESSAGE_LEN, encode: FALSE);
             if (!Dm.truthy(await computer.can_interact(user)))
             {
-                computer.balloon_alert(user, I18n.T("can't reach!"));
+                computer.balloon_alert(user, I18n.T(Tx.cant_reach));
                 return FALSE;
             }
             return set_ringtone(new_ringtone, user);
@@ -265,13 +266,13 @@ public partial class datum_computer_file_program_messenger : datum_computer_file
         {
             if (!Dm.truthy(sending_and_receiving))
             {
-                to_chat(usr, span_notice(I18n.T("ERROR: This device has sending disabled.")));
+                to_chat(usr, span_notice(I18n.T(Tx.error_this_device_has_sending_disabled)));
                 return FALSE;
             }
 
             if (!Dm.truthy(spam_mode))
             {
-                to_chat(usr, span_notice(I18n.T("ERROR: This device does not have mass-messaging perms.")));
+                to_chat(usr, span_notice(I18n.T(Tx.error_this_device_does_not_have_mass)));
                 return FALSE;
             }
 
@@ -313,7 +314,7 @@ public partial class datum_computer_file_program_messenger : datum_computer_file
         {
             if (!Dm.truthy(sending_and_receiving))
             {
-                to_chat(usr, span_notice(I18n.T("ERROR: This device has sending disabled.")));
+                to_chat(usr, span_notice(I18n.T(Tx.error_this_device_has_sending_disabled)));
                 return FALSE;
             }
 
@@ -342,7 +343,7 @@ public partial class datum_computer_file_program_messenger : datum_computer_file
                     target_messenger = target_chat.recipient?.resolve() as datum_computer_file_program_messenger;
                     if (target_messenger == null)
                     {
-                        to_chat(usr, span_notice(I18n.T("ERROR: Recipient no longer exists.")));
+                        to_chat(usr, span_notice(I18n.T(Tx.error_recipient_no_longer_exists)));
                         return FALSE;
                     }
                 }
@@ -481,13 +482,13 @@ public partial class datum_computer_file_program_messenger : datum_computer_file
         datum_computer_file_program_messenger target = chat.recipient?.resolve() as datum_computer_file_program_messenger;
         if (target == null || target.computer == null)
         {
-            to_chat(user, span_notice(I18n.T("ERROR: Recipient no longer exists.")));
+            to_chat(user, span_notice(I18n.T(Tx.error_recipient_no_longer_exists)));
             chat.recipient = null;
             chat.can_reply = FALSE;
             return;
         }
         object target_name = target.computer.saved_identification;
-        object input_message = await tgui_input_text(user, I18n.T("Enter []", Dm.truthy(mime_mode) ? "emojis" : "a message"), Dm.text("NT Messaging[]", Dm.truthy(target_name) ? Dm.text(" ([])", target_name) : ""), max_length: MAX_MESSAGE_LEN, encode: FALSE);
+        object input_message = await tgui_input_text(user, I18n.T(Tx.enter, Dm.truthy(mime_mode) ? "emojis" : "a message"), Dm.text("NT Messaging[]", Dm.truthy(target_name) ? Dm.text(" ([])", target_name) : ""), max_length: MAX_MESSAGE_LEN, encode: FALSE);
         await send_message(user, input_message, Dm.list(chat));
     }
 
@@ -612,7 +613,7 @@ public partial class datum_computer_file_program_messenger : datum_computer_file
                 if (!Dm.truthy(target_chat.can_reply))
                 {
                     if (should_alert)
-                        to_chat(sender, span_notice(I18n.T("ERROR: Recipient has receiving disabled.")));
+                        to_chat(sender, span_notice(I18n.T(Tx.error_recipient_has_receiving_disabled)));
                     continue;
                 }
 
@@ -621,7 +622,7 @@ public partial class datum_computer_file_program_messenger : datum_computer_file
                 if (target_messenger == null)
                 {
                     if (should_alert)
-                        to_chat(sender, span_notice(I18n.T("ERROR: Recipient no longer exists.")));
+                        to_chat(sender, span_notice(I18n.T(Tx.error_recipient_no_longer_exists)));
                     target_chat.can_reply = FALSE;
                     target_chat.recipient = null;
                     continue;
@@ -630,7 +631,7 @@ public partial class datum_computer_file_program_messenger : datum_computer_file
                 if (!Dm.truthy(target_messenger.sending_and_receiving))
                 {
                     if (should_alert)
-                        to_chat(sender, span_notice(I18n.T("ERROR: Recipient has receiving disabled.")));
+                        to_chat(sender, span_notice(I18n.T(Tx.error_recipient_has_receiving_disabled)));
                     continue;
                 }
             }
@@ -641,7 +642,7 @@ public partial class datum_computer_file_program_messenger : datum_computer_file
                 if (!Dm.truthy(target_messenger.sending_and_receiving))
                 {
                     if (should_alert)
-                        to_chat(sender, span_notice(I18n.T("ERROR: Recipient has receiving disabled.")));
+                        to_chat(sender, span_notice(I18n.T(Tx.error_recipient_has_receiving_disabled)));
                     continue;
                 }
 
@@ -720,7 +721,7 @@ public partial class datum_computer_file_program_messenger : datum_computer_file
         {
             // different message so people know it's a radio jammer
             if (sender != null)
-                to_chat(sender, span_notice(I18n.T("ERROR: Network unavailable, please try again later.")));
+                to_chat(sender, span_notice(I18n.T(Tx.error_network_unavailable_please_try_aga)));
             if (Dm.truthy(alert_able) && !Dm.truthy(alert_silenced))
                 playsound(computer, Dm.resource("sound/machines/terminal/terminal_error.ogg"), 15, TRUE);
             return FALSE;
@@ -760,7 +761,7 @@ public partial class datum_computer_file_program_messenger : datum_computer_file
         if (!Dm.truthy(signal.data["done"]))
         {
             if (sender != null)
-                to_chat(sender, span_notice(I18n.T("ERROR: Server is not responding.")));
+                to_chat(sender, span_notice(I18n.T(Tx.error_server_is_not_responding)));
             if (Dm.truthy(alert_able) && !Dm.truthy(alert_silenced))
                 playsound(computer, Dm.resource("sound/machines/terminal/terminal_error.ogg"), 15, TRUE);
             return FALSE;
@@ -786,7 +787,7 @@ public partial class datum_computer_file_program_messenger : datum_computer_file
         }
 
         if (sender != null)
-            to_chat(sender, span_info(I18n.T("PDA message sent to []: \"[]\"", signal.format_target(), message)), type: MESSAGE_TYPE_PDA);
+            to_chat(sender, span_info(I18n.T(Tx.pda_message_sent_to, signal.format_target(), message)), type: MESSAGE_TYPE_PDA);
 
         if (Dm.truthy(alert_able) && !Dm.truthy(alert_silenced))
             computer.send_sound();
@@ -862,7 +863,7 @@ public partial class datum_computer_file_program_messenger : datum_computer_file
             string inbound_message = Dm.text("[]", signal.format_message());
 
             string photo_message = Dm.truthy(signal.data["photo"]) ? Dm.text(" (<a href='byond://?src=[];choice=[];skiprefresh=1;target=[]'>Photo Attached</a>)", REF(this), photo_href, REF(chat)) : "";
-            to_chat(messaged_mob, span_infoplain(Dm.text("[] []", icon2html(computer, messaged_mob), I18n.T("<b>PDA message from [], </b>\"[]\"[] []", sender_title, inbound_message, photo_message, reply))), type: MESSAGE_TYPE_PDA);
+            to_chat(messaged_mob, span_infoplain(Dm.text("[] []", icon2html(computer, messaged_mob), I18n.T(Tx.pda_message_from, sender_title, inbound_message, photo_message, reply))), type: MESSAGE_TYPE_PDA);
 
             if (Dm.truthy(computer._listen_lookup?[COMSIG_COMPUTER_RECEIVED_MESSAGE]))
                 computer._SendSignal(COMSIG_COMPUTER_RECEIVED_MESSAGE, Dm.list(computer, sender_title, inbound_message, photo_message));

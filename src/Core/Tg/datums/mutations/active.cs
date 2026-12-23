@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_mutations_active;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,7 +36,7 @@ public partial class datum_action_cooldown_adrenaline : datum_action_cooldown
     {
         mob_living_carbon cast_on = target as mob_living_carbon;
         await base.Activate(target);
-        to_chat(cast_on, span_userdanger(I18n.T("You feel pumped up! It's time to GO!")));
+        to_chat(cast_on, span_userdanger(I18n.T(Tx.you_feel_pumped_up_its_time_to)));
         await ((datum_reagents)cast_on.reagents).add_reagent(typeof(datum_reagent_drug_pumpup), adrenaline_amount);
         await ((datum_reagents)cast_on.reagents).add_reagent(typeof(datum_reagent_medicine_synaptizine), adrenaline_amount);
         await ((datum_reagents)cast_on.reagents).add_reagent(typeof(datum_reagent_determination), adrenaline_amount);
@@ -46,7 +47,7 @@ public partial class datum_action_cooldown_adrenaline : datum_action_cooldown
     // tg: code/datums/mutations/active.dm:45
     public virtual async DmTask get_tired(mob_living_carbon cast_on = null)
     {
-        to_chat(cast_on, span_danger(I18n.T("Your adrenaline rush makes way for a bout of nausea and a deep feeling of exhaustion in your muscles.")));
+        to_chat(cast_on, span_danger(I18n.T(Tx.your_adrenaline_rush_makes_way_for_a)));
         await ((datum_reagents)cast_on.reagents).add_reagent(typeof(datum_reagent_peaceborg_tire), comedown_amount);
         await ((datum_reagents)cast_on.reagents).add_reagent(typeof(datum_reagent_peaceborg_confuse), comedown_amount);
         await cast_on.set_dizzy_if_lower(10 * SECONDS);

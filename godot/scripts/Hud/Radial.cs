@@ -317,7 +317,7 @@ public partial class Radial : Control
             RadialEntry entry = entries[hi];
             int nameSize = Mathf.RoundToInt(s.NameFont), aimedSize = Mathf.RoundToInt(s.AimedFont), chipSize = Mathf.RoundToInt(s.HintFont);
             // cut by whole characters (an emoji in a name is never split)
-            string name = RadialWheel.Ellipsized((Title ?? string.Empty).ToUpperInvariant(), inner - 30f * s.Scale,
+            string name = RadialWheel.Ellipsized(Loc.T(Title ?? string.Empty).ToUpperInvariant(), inner - 30f * s.Scale,
                 text => Bold.GetStringSize(text, HorizontalAlignment.Left, -1, nameSize).X);
             Centred(Bold, name, c + new Vector2(0f, -30f * s.Scale), nameSize, t.Dim);
             List<string> lines = RadialWheel.Wrap(entry.Label, inner - 22f * s.Scale, text => Bold.GetStringSize(text, HorizontalAlignment.Left, -1, aimedSize).X);
@@ -363,7 +363,7 @@ public partial class Radial : Control
         _box.BorderColor = t.Border;
         DrawStyleBox(_box, new Rect2(box.Left, box.Top, box.Width, box.Height));
         float y = box.Top + row;
-        string title = RadialWheel.Ellipsized(Title, box.Width - 2 * pad, text => Bold.GetStringSize(text, HorizontalAlignment.Left, -1, labelSize).X);
+        string title = RadialWheel.Ellipsized(Loc.T(Title), box.Width - 2 * pad, text => Bold.GetStringSize(text, HorizontalAlignment.Left, -1, labelSize).X);
         Baseline(Bold, title, new Vector2(box.Left + pad, y - row / 2), labelSize, t.Text);
         DrawLine(new Vector2(box.Left + 1, y), new Vector2(box.Right - 1, y), t.Border);
         for (int i = 0; i < _drawnList.Rows; i++, y += row)
@@ -443,13 +443,14 @@ public partial class Radial : Control
     // Text centred on a point, both ways.
     private void Centred(Font font, string text, Vector2 at, int size, Color colour)
     {
+        text = Loc.T(text);
         float width = font.GetStringSize(text, HorizontalAlignment.Left, -1, size).X;
         MenuStyle.DrawText(this, font, new Vector2(at.X - width / 2f, at.Y + (font.GetAscent(size) - font.GetDescent(size)) / 2f), text, HorizontalAlignment.Left, -1, size, colour);
     }
 
     // Text from a point at its left, centred on the point's height.
     private void Baseline(Font font, string text, Vector2 at, int size, Color colour)
-        => MenuStyle.DrawText(this, font, new Vector2(at.X, at.Y + (font.GetAscent(size) - font.GetDescent(size)) / 2f), text, HorizontalAlignment.Left, -1, size, colour);
+        => MenuStyle.DrawText(this, font, new Vector2(at.X, at.Y + (font.GetAscent(size) - font.GetDescent(size)) / 2f), Loc.T(text), HorizontalAlignment.Left, -1, size, colour);
 
     // Version 15: tg's radial, its own pictures at four times tg's pixels (times the HUD scale) on a ring around the crosshair.
     private void DrawServer()
@@ -479,7 +480,7 @@ public partial class Radial : Control
             if (i < 9)
                 DrawString(font, at + new Vector2(10f * scale, 15f * scale), (i + 1).ToString(System.Globalization.CultureInfo.InvariantCulture), HorizontalAlignment.Left, -1, numberSize, new Color(1f, 1f, 1f, 0.8f));
         }
-        string label = _model.Highlight >= 0 && _model.Highlight < entries.Count ? entries[_model.Highlight].Label : (_model.ServerCloseButton ? "Close Menu" : string.Empty);
+        string label = _model.Highlight >= 0 && _model.Highlight < entries.Count ? Loc.T(entries[_model.Highlight].Label) : (_model.ServerCloseButton ? Loc.T("Close Menu") : string.Empty);
         if (_model.ServerPage.Length > 0)
             label = (label.Length > 0 ? label + "   " : string.Empty) + "(" + _model.ServerPage + ")";
         if (label.Length > 0)

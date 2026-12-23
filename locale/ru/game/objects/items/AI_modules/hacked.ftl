@@ -1,0 +1,18 @@
+# machine draft
+error-law-contains-invalid-text = Ошибка: закон содержит недопустимый текст.
+# machine draft
+it-can-alternatively-be-used-on-a = Его также можно использовать на стойке модулей ядра, чтобы заразить первый связанный с ней ИИ, если он есть.
+# machine draft
+you-have-no-clue-how-to-use = Вы понятия не имеете, как этим пользоваться.
+# machine draft
+its-broken-and-non-functional-what-do = Оно сломано и не работает, чего вы от него хотите?
+# machine draft
+an-unknown-error-has-occured-upload-canc = Произошла неизвестная ошибка. Загрузка отменена.
+# machine draft
+the-virus-has-enhanced-your-system-overc = Вирус улучшил вашу систему, разогнав ваш процессор в 50 раз.
+# machine draft
+you-upload-the-virus-to-successfully = Вы успешно загружаете вирус в { CASE($a1, "acc") }.
+# machine draft
+broken-ai-module = Сломанный модуль ИИ
+# machine draft
+a-law-upload-module-it-is-broken = Модуль загрузки законов, он сломан и не функционирует.

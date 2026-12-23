@@ -1,0 +1,12 @@
+inserts = { $a1 } inserts { $a2 }.
+you-insert = You insert { $a1 }.
+is-attached-to-something = { $a1 } is attached to something!
+starts-putting-into-the = { $a1 } starts putting { $a2 } into the { $a3 }!
+starts-emptying-s-contents-onto-the-floo = { $a1 } starts emptying { $a2 }'s contents onto the floor.
+you-start-emptying-s-contents-onto-the = You start emptying { $a1 }'s contents onto the floor...
+you-empty = You empty \the { $a1 }.
+is-already-empty = \The { $a1 } is already empty!
+this-station-will-create-a-pod-for = This station will create a pod for you to ride, no need to wait for one.
+freight-pod-dispenser-is-recharging-plea = Freight pod dispenser is recharging. Please wait.
+forms-around = { $a1 } forms around { $a2 }.
+materializes-around-you = { $a1 } materializes around you.

@@ -1,0 +1,10 @@
+detach-trophy = Detach trophy
+detach-all-trophies = Detach all trophies
+mark-a-large-creature-with-a-destabilizi = Mark a large creature with a destabilizing force with right-click, then hit them in melee to do <b>{ $a1 }</b> damage.
+does-damage-if-the-target-is-backstabbed = Does <b>{ $a1 }</b> damage if the target is backstabbed, instead of <b>{ $a2 }</b>.
+it-has-attached-which-causes = It has \a { $a1 } attached, which causes { $a2 }.
+no-trophies = no trophies!
+trophies-removed = trophies removed
+must-be-wielded = must be wielded!
+wield-it-first = wield it first!
+cant-aim-at-yourself = can't aim at yourself!

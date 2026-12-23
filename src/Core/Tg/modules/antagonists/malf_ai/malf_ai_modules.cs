@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_malf_ai_malf_ai_modules;
 
 namespace Anomaly.Core.Tg;
 
@@ -135,11 +136,11 @@ public partial class datum_action_innate_ai : datum_action_innate
     {
         uses += amt;
         if (!Dm.truthy(silent) && Dm.truthy(uses))
-            to_chat(owner, span_notice(I18n.T("[] now has <b>[]</b> use[] remaining.", name, uses, uses > 1 ? "s" : "")));
+            to_chat(owner, span_notice(I18n.T(Tx.now_has_use_remaining, name, uses, uses > 1 ? "s" : "")));
         if (uses <= 0)
         {
             if (Dm.initial(GetType(), (datum_action_innate_ai a) => a.uses) > 1) //no need to tell 'em if it was one-use anyway!
-                to_chat(owner, span_warning(I18n.T("[] has run out of uses!", name)));
+                to_chat(owner, span_warning(I18n.T(Tx.has_run_out_of_uses, name)));
             qdel(this);
         }
     }
@@ -157,11 +158,11 @@ public partial class datum_action_innate_ai_ranged : datum_action_innate_ai
     {
         uses += amt;
         if (!Dm.truthy(silent) && Dm.truthy(uses))
-            to_chat(owner, span_notice(I18n.T("[] now has <b>[]</b> use[] remaining.", name, uses, uses == 1 ? "" : "s")));
+            to_chat(owner, span_notice(I18n.T(Tx.now_has_use_remaining, name, uses, uses == 1 ? "" : "s")));
         if (!Dm.truthy(uses))
         {
             if (Dm.initial(GetType(), (datum_action_innate_ai a) => a.uses) > 1) //no need to tell 'em if it was one-use anyway!
-                to_chat(owner, span_warning(I18n.T("[] has run out of uses!", name)));
+                to_chat(owner, span_warning(I18n.T(Tx.has_run_out_of_uses, name)));
             Waiting.Detach(Remove(owner));
             _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.qdel), 10 * SECONDS > GC_FILTER_QUEUE ? WEAKREF(this) : this), 10 * SECONDS, file: "code/modules/antagonists/malf_ai/malf_ai_modules.dm", line: 119); // QDEL_IN(src, 10 SECONDS): let any active timers on us finish up
         }
@@ -190,7 +191,7 @@ public partial class datum_action_innate_ai_nuke_station : datum_action_innate_a
         turf T = get_turf(owner);
         if (T == null || !Dm.truthy(is_station_level(T.z)))
         {
-            to_chat(owner, span_warning(I18n.T("You cannot activate the doomsday device while off-station!")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_cannot_activate_the_doomsday_device)));
             return null;
         }
         if (!Dm.eq(await tgui_alert(owner, "Send arming signal? (true = arm, false = cancel)", "purge_all_life()", Dm.list("confirm = TRUE;", "confirm = FALSE;")), "confirm = TRUE;"))
@@ -230,14 +231,14 @@ public partial class datum_action_innate_ai_nuke_station : datum_action_innate_a
         if (lost_link(owner))
             return;
         owner.playsound_local(owner, Dm.resource("sound/announcer/alarm/bloblarm.ogg"), 50, 0, use_reverb: FALSE);
-        to_chat(owner, span_userdanger(I18n.T("!!! UNAUTHORIZED SELF-DESTRUCT ACCESS !!!")));
-        to_chat(owner, span_bolddanger(I18n.T("This is a class-3 security violation. This incident will be reported to Central Command.")));
+        to_chat(owner, span_userdanger(I18n.T(Tx.unauthorized_self_destruct_access)));
+        to_chat(owner, span_bolddanger(I18n.T(Tx.this_is_a_class_3_security_violation)));
         for (int i = 1; i <= 3; i++)
         {
             await sleep(2 * SECONDS);
             if (lost_link(owner))
                 return;
-            to_chat(owner, span_bolddanger(I18n.T("Sending security report to Central Command.....[]%", rand(0, 9) + (rand(20, 30) * i))));
+            to_chat(owner, span_bolddanger(I18n.T(Tx.sending_security_report_to_central_comma, rand(0, 9) + (rand(20, 30) * i))));
         }
         await sleep(0.3f * SECONDS);
         if (lost_link(owner))
@@ -247,12 +248,12 @@ public partial class datum_action_innate_ai_nuke_station : datum_action_innate_a
         await sleep(3 * SECONDS);
         if (lost_link(owner))
             return;
-        to_chat(owner, span_boldnotice(I18n.T("Credentials accepted. Welcome, akjv9c88asdf12nb.")));
+        to_chat(owner, span_boldnotice(I18n.T(Tx.credentials_accepted_welcome_akjv9c88asd)));
         owner.playsound_local(owner, Dm.resource("sound/misc/server-ready.ogg"), 50, 0, use_reverb: FALSE);
         await sleep(0.5f * SECONDS);
         if (lost_link(owner))
             return;
-        to_chat(owner, span_boldnotice(I18n.T("Arm self-destruct device? (Y/N)")));
+        to_chat(owner, span_boldnotice(I18n.T(Tx.arm_self_destruct_device_y_n)));
         owner.playsound_local(owner, Dm.resource("sound/machines/compiler/compiler-stage1.ogg"), 50, 0, use_reverb: FALSE);
         await sleep(2 * SECONDS);
         if (lost_link(owner))
@@ -261,7 +262,7 @@ public partial class datum_action_innate_ai_nuke_station : datum_action_innate_a
         await sleep(1.5f * SECONDS);
         if (lost_link(owner))
             return;
-        to_chat(owner, span_boldnotice(I18n.T("Confirm arming of self-destruct device? (Y/N)")));
+        to_chat(owner, span_boldnotice(I18n.T(Tx.confirm_arming_of_self_destruct_device_y)));
         owner.playsound_local(owner, Dm.resource("sound/machines/compiler/compiler-stage2.ogg"), 50, 0, use_reverb: FALSE);
         await sleep(1 * SECONDS);
         if (lost_link(owner))
@@ -270,7 +271,7 @@ public partial class datum_action_innate_ai_nuke_station : datum_action_innate_a
         await sleep(rand(15, 25));
         if (lost_link(owner))
             return;
-        to_chat(owner, span_boldnotice(I18n.T("Please repeat password to confirm.")));
+        to_chat(owner, span_boldnotice(I18n.T(Tx.please_repeat_password_to_confirm)));
         owner.playsound_local(owner, Dm.resource("sound/machines/compiler/compiler-stage2.ogg"), 50, 0, use_reverb: FALSE);
         await sleep(1.4f * SECONDS);
         if (lost_link(owner))
@@ -279,14 +280,14 @@ public partial class datum_action_innate_ai_nuke_station : datum_action_innate_a
         await sleep(4 * SECONDS);
         if (lost_link(owner))
             return;
-        to_chat(owner, span_boldnotice(I18n.T("Credentials accepted. Transmitting arming signal...")));
+        to_chat(owner, span_boldnotice(I18n.T(Tx.credentials_accepted_transmitting_arming)));
         owner.playsound_local(owner, Dm.resource("sound/misc/server-ready.ogg"), 50, 0, use_reverb: FALSE);
         await sleep(3 * SECONDS);
         if (lost_link(owner))
             return;
         if (owner_AI.stat != DEAD)
         {
-            priority_announce(I18n.T("Hostile runtimes detected in all station systems, please deactivate your AI to prevent possible damage to its morality core."), I18n.T("Anomaly Alert"), ANNOUNCER_AIMALF);
+            priority_announce(I18n.T(Tx.hostile_runtimes_detected_in_all_station), I18n.T(Tx.anomaly_alert), ANNOUNCER_AIMALF);
             SSsecurity_level.set_level(SEC_LEVEL_DELTA);
             var DOOM = Dm.@new<obj_machinery_doomsday_device>(owner_AI);
             owner_AI.nuking = TRUE;
@@ -376,7 +377,7 @@ public partial class obj_machinery_doomsday_device : obj_machinery
         turf T = get_turf(this);
         if (T == null || !Dm.truthy(is_station_level(T.z)))
         {
-            minor_announce(I18n.T("DOOMSDAY DEVICE OUT OF STATION RANGE, ABORTING"), "ERROR ER0RR $R0RRO$!R41.%%!!(%$^^__+ @#F0E4", TRUE);
+            minor_announce(I18n.T(Tx.doomsday_device_out_of_station_range_abo), "ERROR ER0RR $R0RRO$!R41.%%!!(%$^^__+ @#F0E4", TRUE);
             owner.ShutOffDoomsdayDevice();
             return null;
         }
@@ -394,7 +395,7 @@ public partial class obj_machinery_doomsday_device : obj_machinery
         }
         else if (world.time >= Dm.num(next_announce))
         {
-            minor_announce(I18n.T("[] SECONDS UNTIL DOOMSDAY DEVICE ACTIVATION!", sec_left), "ERROR ER0RR $R0RRO$!R41.%%!!(%$^^__+ @#F0E4", TRUE);
+            minor_announce(I18n.T(Tx.seconds_until_doomsday_device_activation, sec_left), "ERROR ER0RR $R0RRO$!R41.%%!!(%$^^__+ @#F0E4", TRUE);
             next_announce = Dm.num(next_announce) + MalfDefines.DOOMSDAY_ANNOUNCE_INTERVAL;
         }
         return null;
@@ -404,7 +405,7 @@ public partial class obj_machinery_doomsday_device : obj_machinery
     public virtual async DmTask trigger_doomsday()
     {
         await callback_on_everyone_on_z(SSmapping.levels_by_trait(ZTRAIT_STATION) as DmList, Dm.@new<datum_callback>(GLOBAL_PROC, nameof(bring_doomsday)), this);
-        to_chat(Dm.world, span_bold(I18n.T("The AI cleansed the station of life with []!", this)));
+        to_chat(Dm.world, span_bold(I18n.T(Tx.the_ai_cleansed_the_station_of_life, this)));
         SSticker.force_ending = FORCE_END_ROUND;
     }
 }
@@ -417,7 +418,7 @@ public static partial class GlobalProcs
         if (issilicon(victim))
             return FALSE;
 
-        to_chat(victim, span_userdanger(I18n.T("The blast wave from [] tears you atom from atom!", source)));
+        to_chat(victim, span_userdanger(I18n.T(Tx.the_blast_wave_from_tears_you_atom, source)));
         victim.investigate_log("has been dusted by a doomsday device.", INVESTIGATE_DEATHS);
         Waiting.Detach(victim.dust());
         return TRUE;
@@ -463,11 +464,11 @@ public partial class datum_action_innate_ai_lockdown : datum_action_innate_ai
         // Set status displays to lockdown alert
         send_status_display_lockdown_alert();
 
-        minor_announce(I18n.T("Hostile runtime detected in door controllers. Isolation lockdown protocols are now in effect. Please remain calm."), I18n.T("Network Alert:"), TRUE);
-        to_chat(owner, span_danger(I18n.T("Lockdown initiated. Network reset in 90 seconds.")));
+        minor_announce(I18n.T(Tx.hostile_runtime_detected_in_door_control), I18n.T(Tx.network_alert), TRUE);
+        to_chat(owner, span_danger(I18n.T(Tx.lockdown_initiated_network_reset_in_90_s)));
         _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, nameof(minor_announce),
-            I18n.T("Automatic system reboot complete. Have a secure day."),
-            I18n.T("Network reset:")), 90 * SECONDS, file: "code/modules/antagonists/malf_ai/malf_ai_modules.dm", line: 422);
+            I18n.T(Tx.automatic_system_reboot_complete_have_a),
+            I18n.T(Tx.network_reset)), 90 * SECONDS, file: "code/modules/antagonists/malf_ai/malf_ai_modules.dm", line: 422);
         hack_in_progress = FALSE;
         await DmTask.CompletedTask;
         return null;
@@ -495,7 +496,7 @@ public partial class datum_action_innate_ai_ranged_override_machine : datum_acti
         }
         if (!ismachinery(clicked_on))
         {
-            to_chat(clicker, span_warning(I18n.T("You can only animate machines!")));
+            to_chat(clicker, span_warning(I18n.T(Tx.you_can_only_animate_machines)));
             return FALSE;
         }
         obj_machinery clicked_machine = (obj_machinery)clicked_on;
@@ -505,15 +506,15 @@ public partial class datum_action_innate_ai_ranged_override_machine : datum_acti
 
         if (Dm.truthy(Dm.bitand(clicked_machine.resistance_flags, INDESTRUCTIBLE)) || Dm.truthy(is_type_in_typecache(clicked_machine, GLOB.blacklisted_malf_machines)))
         {
-            to_chat(clicker, span_warning(I18n.T("That machine can't be overridden!")));
+            to_chat(clicker, span_warning(I18n.T(Tx.that_machine_cant_be_overridden)));
             return FALSE;
         }
 
         clicker.playsound_local(clicker, Dm.resource("sound/misc/interference.ogg"), 50, FALSE, use_reverb: FALSE);
 
-        clicked_machine.audible_message(span_userdanger(I18n.T("You hear a loud electrical buzzing sound coming from []!", clicked_machine)));
+        clicked_machine.audible_message(span_userdanger(I18n.T(Tx.you_hear_a_loud_electrical_buzzing_sound, clicked_machine)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(animate_machine), clicker, clicked_machine), 5 * SECONDS, file: "code/modules/antagonists/malf_ai/malf_ai_modules.dm", line: 480); //kabeep!
-        unset_ranged_ability(clicker, span_danger(I18n.T("Sending override signal...")));
+        unset_ranged_ability(clicker, span_danger(I18n.T(Tx.sending_override_signal)));
         adjust_uses(-1); //adjust after we unset the active ability since we may run out of charges, thus deleting the ability
 
         if (Dm.truthy(uses))
@@ -548,7 +549,7 @@ public partial class datum_action_innate_ai_destroy_rcds : datum_action_innate_a
             var definite_rcd = (obj_item_construction_rcd)potential_rcd;
             definite_rcd.detonate_pulse();
         }
-        to_chat(owner, span_danger(I18n.T("RCD detonation pulse emitted.")));
+        to_chat(owner, span_danger(I18n.T(Tx.rcd_detonation_pulse_emitted)));
         owner.playsound_local(owner, Dm.resource("sound/machines/beep/twobeep.ogg"), 50, 0);
         await DmTask.CompletedTask;
         return null;
@@ -590,7 +591,7 @@ public partial class datum_action_innate_ai_ranged_overload_machine : datum_acti
         }
         if (!ismachinery(clicked_on))
         {
-            to_chat(clicker, span_warning(I18n.T("You can only overload machines!")));
+            to_chat(clicker, span_warning(I18n.T(Tx.you_can_only_overload_machines)));
             return FALSE;
         }
         obj_machinery clicked_machine = (obj_machinery)clicked_on;
@@ -600,7 +601,7 @@ public partial class datum_action_innate_ai_ranged_overload_machine : datum_acti
 
         if (Dm.truthy(Dm.bitand(clicked_machine.resistance_flags, INDESTRUCTIBLE)) || Dm.truthy(is_type_in_typecache(clicked_machine, GLOB.blacklisted_malf_machines)))
         {
-            to_chat(clicker, span_warning(I18n.T("You cannot overload that device!")));
+            to_chat(clicker, span_warning(I18n.T(Tx.you_cannot_overload_that_device)));
             return FALSE;
         }
 
@@ -612,9 +613,9 @@ public partial class datum_action_innate_ai_ranged_overload_machine : datum_acti
             await build_all_button_icons();
         }
 
-        clicked_machine.audible_message(span_userdanger(I18n.T("You hear a loud electrical buzzing sound coming from []!", clicked_machine)));
+        clicked_machine.audible_message(span_userdanger(I18n.T(Tx.you_hear_a_loud_electrical_buzzing_sound, clicked_machine)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(detonate_machine), clicker, clicked_machine), 5 * SECONDS, file: "code/modules/antagonists/malf_ai/malf_ai_modules.dm", line: 578); //kaboom!
-        unset_ranged_ability(clicker, span_danger(I18n.T("Overcharging machine...")));
+        unset_ranged_ability(clicker, span_danger(I18n.T(Tx.overcharging_machine)));
         return TRUE;
     }
 }
@@ -640,7 +641,7 @@ public partial class datum_action_innate_ai_blackout : datum_action_innate_ai
             else
                 apc.overload++;
         }
-        to_chat(owner, span_notice(I18n.T("Overcurrent applied to the powernet.")));
+        to_chat(owner, span_notice(I18n.T(Tx.overcurrent_applied_to_the_powernet)));
         owner.playsound_local(owner, SFX_SPARKS, 50, 0);
         adjust_uses(-1);
         if (QDELETED(this) || Dm.truthy(uses)) //Not sure if not having src here would cause a runtime, so it's here to be safe
@@ -658,7 +659,7 @@ public partial class datum_action_innate_ai_honk : datum_action_innate_ai
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:633
     public override async DmTask<object> Activate()
     {
-        to_chat(owner, span_clown(I18n.T("The intercom system plays your prepared file as commanded.")));
+        to_chat(owner, span_clown(I18n.T(Tx.the_intercom_system_plays_your_prepared)));
         foreach (obj_item_radio_intercom found_intercom in Dm.each<obj_item_radio_intercom>(GLOB.intercoms_list))
         {
             if (!Dm.truthy(found_intercom.is_on()) || !Dm.truthy(found_intercom.get_listening()) || Dm.truthy(found_intercom.wires.is_cut(WIRE_RX))) //Only operating intercoms play the honk
@@ -675,7 +676,7 @@ public partial class datum_action_innate_ai_honk : datum_action_innate_ai
                 if (Dm.truthy(await honk_victim.soundbang_act(SOUNDBANG_NORMAL, stun_pwr: 20, damage_pwr: 30, deafen_pwr: 60))) //Ear protection will prevent these effects
                 {
                     await honk_victim.set_jitter_if_lower(120 * SECONDS);
-                    to_chat(honk_victim, span_clown(I18n.T("HOOOOONK!")));
+                    to_chat(honk_victim, span_clown(I18n.T(Tx.hooooonk)));
                 }
             }
         }
@@ -703,7 +704,7 @@ public partial class datum_action_innate_ai_place_transformer : datum_action_inn
         if (!Dm.truthy(owner_AI.can_place_transformer(this)))
             return null;
         active = TRUE;
-        if (Dm.eq(await tgui_alert(owner, I18n.T("Are you sure you want to place the machine here?"), I18n.T("Are you sure?"), Dm.list(I18n.T("Yes"), I18n.T("No"))), I18n.T("No")))
+        if (Dm.eq(await tgui_alert(owner, I18n.T(Tx.are_you_sure_you_want_to_place), I18n.T(Tx.are_you_sure), Dm.list(I18n.T(Tx.yes), I18n.T(Tx.no))), I18n.T(Tx.no)))
         {
             active = FALSE;
             return null;
@@ -720,7 +721,7 @@ public partial class datum_action_innate_ai_place_transformer : datum_action_inn
         if (Dm.truthy(owner_AI.can_shunt)) //prevent repeated messages
         {
             owner_AI.can_shunt = FALSE;
-            to_chat(owner, span_warning(I18n.T("You are no longer able to shunt your core to APCs.")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_are_no_longer_able_to_shunt)));
         }
         adjust_uses(-1);
         active = FALSE;
@@ -744,7 +745,7 @@ public partial class mob_living_silicon_ai
             return null;
         turf middle = get_turf(eyeobj);
         DmList turfs = Dm.list(middle, locate(middle.x - 1, middle.y, middle.z), locate(middle.x + 1, middle.y, middle.z));
-        string alert_msg = I18n.T("There isn't enough room! Make sure you are placing the machine in a clear area and on a floor.");
+        string alert_msg = I18n.T(Tx.there_isnt_enough_room_make_sure_you);
         bool success = true;
         for (int n = 1; n <= 3; n++) //We have to do this instead of iterating normally because of how overlay images are handled
         {
@@ -753,14 +754,14 @@ public partial class mob_living_silicon_ai
                 success = false;
             if (!SScameras.is_visible_by_cameras(T))
             {
-                alert_msg = I18n.T("You don't have camera vision of this location!");
+                alert_msg = I18n.T(Tx.you_dont_have_camera_vision_of_this);
                 success = false;
             }
             foreach (atom_movable AM in Dm.each<atom_movable>(T?.contents))
             {
                 if (Dm.truthy(AM.density))
                 {
-                    alert_msg = I18n.T("That area must be clear of objects!");
+                    alert_msg = I18n.T(Tx.that_area_must_be_clear_of_objects);
                     success = false;
                 }
             }
@@ -788,7 +789,7 @@ public partial class datum_action_innate_ai_break_air_alarms : datum_action_inna
                 continue;
             AA.obj_flags = Dm.bitor(AA.obj_flags, EMAGGED);
         }
-        to_chat(owner, span_notice(I18n.T("All air alarm safeties on the station have been overridden. Air alarms may now use extremely dangerous environmental modes.")));
+        to_chat(owner, span_notice(I18n.T(Tx.all_air_alarm_safeties_on_the_station)));
         owner.playsound_local(owner, Dm.resource("sound/machines/terminal/terminal_off.ogg"), 50, 0);
         await DmTask.CompletedTask;
         return null;
@@ -814,7 +815,7 @@ public partial class datum_action_innate_ai_break_fire_alarms : datum_action_inn
                 continue;
             await firelock.emag_act(owner_AI, null); // tg passes the action as emag_card; the firelock reads no card
         }
-        to_chat(owner, span_notice(I18n.T("All thermal sensors on the station have been disabled. Fire alerts will no longer be recognized.")));
+        to_chat(owner, span_notice(I18n.T(Tx.all_thermal_sensors_on_the_station_have)));
         owner.playsound_local(owner, Dm.resource("sound/machines/terminal/terminal_off.ogg"), 50, 0);
         return null;
     }
@@ -834,7 +835,7 @@ public partial class datum_action_innate_ai_emergency_lights : datum_action_inna
                 Waiting.Detach(L.update(FALSE)); // INVOKE_ASYNC
             }
         }
-        to_chat(owner, span_notice(I18n.T("Emergency light connections severed.")));
+        to_chat(owner, span_notice(I18n.T(Tx.emergency_light_connections_severed)));
         owner.playsound_local(owner, Dm.resource("sound/effects/light_flicker.ogg"), 50, FALSE);
         await DmTask.CompletedTask;
         return null;
@@ -868,7 +869,7 @@ public partial class datum_action_innate_ai_reactivate_cameras : datum_action_in
                 uses--; //Not adjust_uses() so it doesn't automatically delete or show a message
             }
         }
-        to_chat(owner, span_notice(I18n.T("Diagnostic complete! Cameras reactivated: <b>[]</b>. Reactivations remaining: <b>[]</b>.", fixed_cameras, uses)));
+        to_chat(owner, span_notice(I18n.T(Tx.diagnostic_complete_cameras_reactivated, fixed_cameras, uses)));
         owner.playsound_local(owner, Dm.resource("sound/items/tools/wirecutter.ogg"), 50, 0);
         adjust_uses(0, TRUE); //Checks the uses remaining
         if (QDELETED(this) || !Dm.truthy(uses)) //Not sure if not having src here would cause a runtime, so it's here to be safe
@@ -1102,7 +1103,7 @@ public partial class obj_machinery_ai_voicechanger : obj_machinery
                 say_span = selection;
                 if (Dm.truthy(changing_voice))
                     owner.speech_span = Dm.str(say_span);
-                to_chat(usr, span_notice(I18n.T("Voice set to [].", selection)));
+                to_chat(usr, span_notice(I18n.T(Tx.voice_set_to, selection)));
                 break;
             }
             case "verb":
@@ -1201,11 +1202,11 @@ public partial class datum_action_innate_ai_ranged_emag : datum_action_innate_ai
 
         if (!Dm.truthy(await clicked_on.emag_act(ai_clicker)))
         {
-            to_chat(ai_clicker, span_warning(I18n.T("Hostile software insertion failed!"))); // lets not overlap balloon alerts
+            to_chat(ai_clicker, span_warning(I18n.T(Tx.hostile_software_insertion_failed))); // lets not overlap balloon alerts
             return FALSE;
         }
 
-        to_chat(ai_clicker, span_notice(I18n.T("Software package successfully injected.")));
+        to_chat(ai_clicker, span_notice(I18n.T(Tx.software_package_successfully_injected)));
 
         adjust_uses(-1);
         if (Dm.truthy(uses))
@@ -1214,7 +1215,7 @@ public partial class datum_action_innate_ai_ranged_emag : datum_action_innate_ai
             await build_all_button_icons();
         }
         else
-            unset_ranged_ability(ai_clicker, span_warning(I18n.T("Out of uses!")));
+            unset_ranged_ability(ai_clicker, span_warning(I18n.T(Tx.out_of_uses)));
 
         return TRUE;
     }
@@ -1374,12 +1375,12 @@ public partial class datum_action_innate_ai_ranged_remote_vendor_tilt : datum_ac
         turf target = get_step(clicked_vendor, picked_dir);
         if (!Dm.truthy(ai_clicker.can_see(target)))
         {
-            to_chat(ai_clicker, span_warning(I18n.T("You can't see the target tile!")));
+            to_chat(ai_clicker, span_warning(I18n.T(Tx.you_cant_see_the_target_tile)));
             return FALSE;
         }
 
         Dm.@new<obj_effect_temp_visual_telegraphing_vending_machine_tilt>(target, time_to_tilt);
-        clicked_vendor.visible_message(span_warning(I18n.T("[] starts falling over...", clicked_vendor)));
+        clicked_vendor.visible_message(span_warning(I18n.T(Tx.starts_falling_over, clicked_vendor)));
         clicked_vendor.balloon_alert_to_viewers("falling over...");
         _addtimer(Dm.@new<datum_callback>(this, nameof(do_vendor_tilt), clicked_vendor, target), time_to_tilt, file: "code/modules/antagonists/malf_ai/malf_ai_modules.dm", line: 1342);
 
@@ -1390,7 +1391,7 @@ public partial class datum_action_innate_ai_ranged_remote_vendor_tilt : datum_ac
             await build_all_button_icons();
         }
 
-        unset_ranged_ability(clicker, span_danger(I18n.T("Tilting...")));
+        unset_ranged_ability(clicker, span_danger(I18n.T(Tx.tilting)));
         return TRUE;
     }
 
@@ -1421,7 +1422,7 @@ public partial class datum_action_innate_ai_ranged_remote_vendor_tilt : datum_ac
 
         if (!Dm.truthy(clicker.can_see(clicked_vendor)))
         {
-            to_chat(clicker, span_warning(I18n.T("Lost sight of []!", clicked_vendor)));
+            to_chat(clicker, span_warning(I18n.T(Tx.lost_sight_of, clicked_vendor)));
             return FALSE;
         }
 

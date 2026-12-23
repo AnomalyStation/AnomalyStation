@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_gun;
 
 namespace Anomaly.Core.Tg;
 
@@ -153,25 +154,25 @@ public partial class obj_item_gun : obj_item
             if (Dm.truthy(pin))
             {
                 obj_item_firing_pin pin_item = pin as obj_item_firing_pin;
-                Dm.append(ref dot, I18n.T("It has \\a [] installed.", pin_item));
+                Dm.append(ref dot, I18n.T(Tx.it_has_installed, pin_item));
                 if (Dm.truthy(pin_item.pin_removable))
-                    Dm.append(ref dot, span_info(I18n.T("[] looks like [] could be removed with some <b>tools</b>.", pin_item, pin_item.p_they())));
+                    Dm.append(ref dot, span_info(I18n.T(Tx.looks_like_could_be_removed_with_some, pin_item, pin_item.p_they())));
                 else
-                    Dm.append(ref dot, span_info(I18n.T("[] looks like [] firmly locked in, [] look[] impossible to remove.", pin_item, pin_item.p_theyre(), pin_item.p_they(), pin_item.p_s())));
+                    Dm.append(ref dot, span_info(I18n.T(Tx.looks_like_firmly_locked_in_look_impossi, pin_item, pin_item.p_theyre(), pin_item.p_they(), pin_item.p_s())));
             }
             else
             {
-                Dm.append(ref dot, I18n.T("It doesn't have a <b>firing pin</b> installed, and won't fire."));
+                Dm.append(ref dot, I18n.T(Tx.it_doesnt_have_a_firing_pin_installed));
             }
         }
 
         float healthpercent = (Dm.num(atom_integrity) / Dm.num(max_integrity)) * 100;
         if (healthpercent >= 60 && healthpercent <= 95)
-            Dm.append(ref dot, span_info(I18n.T("It looks slightly damaged.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_looks_slightly_damaged)));
         else if (healthpercent >= 25 && healthpercent <= 60)
-            Dm.append(ref dot, span_warning(I18n.T("It appears heavily damaged.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.it_appears_heavily_damaged)));
         else if (healthpercent >= 0 && healthpercent <= 25)
-            Dm.append(ref dot, span_boldwarning(I18n.T("It's falling apart!")));
+            Dm.append(ref dot, span_boldwarning(I18n.T(Tx.its_falling_apart)));
         return dot;
     }
 
@@ -213,7 +214,7 @@ public partial class obj_item_gun : obj_item
     // tg: code/modules/projectiles/gun.dm:231
     public virtual async DmTask shoot_with_empty_chamber(mob_living user = null)
     {
-        balloon_alert_to_hearers(I18n.T("*click*"));
+        balloon_alert_to_hearers(I18n.T(Tx.click));
         playsound(this, dry_fire_sound, dry_fire_sound_volume, TRUE);
     }
 
@@ -263,8 +264,8 @@ public partial class obj_item_gun : obj_item
         if (Dm.truthy(tk_firing(user)))
         {
             visible_message(
-                span_danger(I18n.T("[] fires itself[]", this, Dm.truthy(pointblank) ? Dm.text(" point blank at []!", pbtarget) : "!")),
-                blind_message: span_hear(I18n.T("You hear a gunshot!")),
+                span_danger(I18n.T(Tx.fires_itself, this, Dm.truthy(pointblank) ? Dm.text(" point blank at []!", pbtarget) : "!")),
+                blind_message: span_hear(I18n.T(Tx.you_hear_a_gunshot)),
                 vision_distance: COMBAT_MESSAGE_RANGE
             );
         }
@@ -273,9 +274,9 @@ public partial class obj_item_gun : obj_item
             if (user == pbtarget)
             {
                 user.visible_message(
-                    span_danger(I18n.T("[] fires [] point blank at []self!", user, this, user.p_them())),
-                    span_userdanger(I18n.T("You fire [] point blank at yourself!", this)),
-                    span_hear(I18n.T("You hear a gunshot!")),
+                    span_danger(I18n.T(Tx.fires_point_blank_at_self, user, this, user.p_them())),
+                    span_userdanger(I18n.T(Tx.you_fire_point_blank_at_yourself, this)),
+                    span_hear(I18n.T(Tx.you_hear_a_gunshot)),
                     vision_distance: COMBAT_MESSAGE_RANGE,
                     visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
                 );
@@ -283,14 +284,14 @@ public partial class obj_item_gun : obj_item
             else
             {
                 user.visible_message(
-                    span_danger(I18n.T("[] fires [] point blank at []!", user, this, pbtarget)),
-                    span_danger(I18n.T("You fire [] point blank at []!", this, pbtarget)),
-                    span_hear(I18n.T("You hear a gunshot!")),
+                    span_danger(I18n.T(Tx.fires_point_blank_at, user, this, pbtarget)),
+                    span_danger(I18n.T(Tx.you_fire_point_blank_at, this, pbtarget)),
+                    span_hear(I18n.T(Tx.you_hear_a_gunshot)),
                     vision_distance: COMBAT_MESSAGE_RANGE,
                     ignored_mobs: pbtarget,
                     visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
                 );
-                to_chat(pbtarget, span_userdanger(I18n.T("[] fires [] point blank at you!", user, this)));
+                to_chat(pbtarget, span_userdanger(I18n.T(Tx.fires_point_blank_at_you, user, this)));
             }
             if (pb_knockback > 0 && ismob(pbtarget))
             {
@@ -302,9 +303,9 @@ public partial class obj_item_gun : obj_item
         else if (!Dm.truthy(tk_firing(user)))
         {
             user.visible_message(
-                span_danger(I18n.T("[] fires []!", user, this)),
-                span_danger(I18n.T("You fire []!", this)),
-                span_hear(I18n.T("You hear a gunshot!")),
+                span_danger(I18n.T(Tx.fires, user, this)),
+                span_danger(I18n.T(Tx.you_fire, this)),
+                span_hear(I18n.T(Tx.you_hear_a_gunshot)),
                 vision_distance: COMBAT_MESSAGE_RANGE,
                 ignored_mobs: user,
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
@@ -327,7 +328,7 @@ public partial class obj_item_gun : obj_item
         mob_living holder = loc as mob_living;
         if (Dm.truthy(holder.is_holding(this)) && !IS_UNCONSCIOUS(holder))
         {
-            to_chat(holder, span_boldwarning(I18n.T("[] breaks down!", this)));
+            to_chat(holder, span_boldwarning(I18n.T(Tx.breaks_down, this)));
             holder.playsound_local(get_turf(this), Dm.resource("sound/items/weapons/smash.ogg"), 50, TRUE);
         }
         await base.atom_destruction(damage_flag);
@@ -368,8 +369,8 @@ public partial class obj_item_gun : obj_item
         {
             // yes this will sound silly for bows and wands, but that's a "gun" moment for you
             user.visible_message(
-                span_danger(I18n.T("While trying to flip [] [] pulls the trigger accidentally!", this, user)),
-                span_userdanger(I18n.T("While trying to flip [] you pull the trigger accidentally!", this))
+                span_danger(I18n.T(Tx.while_trying_to_flip_pulls_the_trigger, this, user)),
+                span_userdanger(I18n.T(Tx.while_trying_to_flip_you_pull_the, this))
             );
             await process_fire(user, user as mob_living, FALSE, null, (user as mob_living).get_random_valid_zone(even_weights: TRUE) as string);
             await user.dropItemToGround(this, TRUE);
@@ -377,8 +378,8 @@ public partial class obj_item_gun : obj_item
         else
         {
             user.visible_message(
-                span_notice(I18n.T("[] spins [] around [] finger by the trigger. That's pretty badass.", user, this, user.p_their())),
-                span_notice(I18n.T("You spin [] around your finger by the trigger. That's pretty badass.", this))
+                span_notice(I18n.T(Tx.spins_around_finger_by_the_trigger_thats, user, this, user.p_their())),
+                span_notice(I18n.T(Tx.you_spin_around_your_finger_by_the, this))
             );
             playsound(this, Dm.resource("sound/items/handling/ammobox_pickup.ogg"), 20, FALSE);
         }
@@ -407,12 +408,12 @@ public partial class obj_item_gun : obj_item
         datum_component_gunpoint gunpoint_component = user.GetComponent(typeof(datum_component_gunpoint)) as datum_component_gunpoint;
         if (gunpoint_component != null)
         {
-            balloon_alert(user, I18n.T("already holding [] up!", gunpoint_component.target == interacting_with ? "them" : "someone"));
+            balloon_alert(user, I18n.T(Tx.already_holding_up, gunpoint_component.target == interacting_with ? "them" : "someone"));
             return ITEM_INTERACT_BLOCKING;
         }
         if (user == interacting_with)
         {
-            balloon_alert(user, I18n.T("can't hold yourself up!"));
+            balloon_alert(user, I18n.T(Tx.cant_hold_yourself_up));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -499,7 +500,7 @@ public partial class obj_item_gun : obj_item
         object other_hand = shooter.has_hand_for_held_index(shooter.get_inactive_hand_index()); //returns non-disabled inactive hands
         if (weapon_weight == WEAPON_HEAVY && (Dm.truthy(shooter.get_inactive_held_item()) || !Dm.truthy(other_hand)))
         {
-            balloon_alert(shooter, I18n.T("use both hands!"));
+            balloon_alert(shooter, I18n.T(Tx.use_both_hands));
             return ITEM_INTERACT_BLOCKING;
         }
         //DUAL (or more!) WIELDING
@@ -538,7 +539,7 @@ public partial class obj_item_gun : obj_item
         object other_hand = shooter.has_hand_for_held_index(shooter.get_inactive_hand_index());
         if (weapon_weight == WEAPON_HEAVY && (Dm.truthy(shooter.get_inactive_held_item()) || !Dm.truthy(other_hand)))
         {
-            balloon_alert(shooter, I18n.T("use both hands!"));
+            balloon_alert(shooter, I18n.T(Tx.use_both_hands));
             return FALSE;
         }
         return TRUE;
@@ -601,7 +602,7 @@ public partial class obj_item_gun : obj_item
                     object target_zone = user.get_random_valid_zone(blacklisted_parts: Dm.list(BODY_ZONE_CHEST, BODY_ZONE_HEAD, BODY_ZONE_L_ARM, BODY_ZONE_R_ARM), even_weights: TRUE, bypass_warning: TRUE);
                     if (!Dm.truthy(target_zone))
                         return null;
-                    to_chat(user, span_userdanger(I18n.T("You shoot yourself in the foot with []!", this)));
+                    to_chat(user, span_userdanger(I18n.T(Tx.you_shoot_yourself_in_the_foot_with, this)));
                     await process_fire(user, user, FALSE, null, target_zone as string);
                     if (Dm.truthy(user._listen_lookup?[COMSIG_MOB_CLUMSY_SHOOT_FOOT]))
                         user._SendSignal(COMSIG_MOB_CLUMSY_SHOOT_FOOT, Dm.list(user));
@@ -646,8 +647,8 @@ public partial class obj_item_gun : obj_item
         }
         else
         {
-            to_chat(user, span_warning(I18n.T("[]'s trigger is locked. This weapon doesn't have a firing pin installed!", this)));
-            balloon_alert(user, I18n.T("trigger locked, firing pin needed!"));
+            to_chat(user, span_warning(I18n.T(Tx.s_trigger_is_locked_this_weapon_doesnt, this)));
+            balloon_alert(user, I18n.T(Tx.trigger_locked_firing_pin_needed));
         }
         return FALSE;
     }
@@ -690,7 +691,7 @@ public partial class obj_item_gun : obj_item
 
         if (HAS_TRAIT(user, TRAIT_PACIFISM) && Dm.truthy(chambered.harmful)) // Is the bullet chambered harmful?
         {
-            to_chat(user, span_warning(I18n.T("[] is lethally chambered! You don't want to risk harming anyone...", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_lethally_chambered_you_dont_want_to, this)));
             firing_burst = FALSE;
             return FALSE;
         }
@@ -818,7 +819,7 @@ public partial class obj_item_gun : obj_item
             }
             if (HAS_TRAIT(user, TRAIT_PACIFISM) && Dm.truthy(chambered.harmful)) // If the user has the pacifist trait, then they won't be able to fire [src] if the round chambered inside of [src] is lethal.
             {
-                to_chat(user, span_warning(I18n.T("[] is lethally chambered! You don't want to risk harming anyone...", this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_lethally_chambered_you_dont_want_to, this)));
                 return NONE;
             }
             float sprd = round((rand(0, 1) - 0.5f) * DUALWIELD_PENALTY_EXTRA_MULTIPLIER * total_random_spread);
@@ -863,14 +864,14 @@ public partial class obj_item_gun : obj_item
         obj_item_firing_pin pin_item = pin as obj_item_firing_pin;
         if (Dm.truthy(pin_item?.pin_removable) && Dm.truthy(user.is_holding(this)))
         {
-            user.visible_message(span_warning(I18n.T("[] attempts to remove [] from [] with [].", user, pin_item, this, I)),
-            span_notice(I18n.T("You attempt to remove [] from []. (It will take [].)", pin_item, this, DisplayTimeText(FIRING_PIN_REMOVAL_DELAY))), null, 3);
+            user.visible_message(span_warning(I18n.T(Tx.attempts_to_remove_from_with, user, pin_item, this, I)),
+            span_notice(I18n.T(Tx.you_attempt_to_remove_from_it_will, pin_item, this, DisplayTimeText(FIRING_PIN_REMOVAL_DELAY))), null, 3);
             if (Dm.truthy(await I.use_tool(this, user, FIRING_PIN_REMOVAL_DELAY, volume: 50)))
             {
                 if (pin == null) //check to see if the pin is still there, or we can spam messages by clicking multiple times during the tool delay
                     return null;
-                user.visible_message(span_notice(I18n.T("[] is pried out of [] by [], destroying the pin in the process.", pin_item, this, user)),
-                                    span_warning(I18n.T("You pry [] out with [], destroying the pin in the process.", pin_item, I)), null, 3);
+                user.visible_message(span_notice(I18n.T(Tx.is_pried_out_of_by_destroying_the, pin_item, this, user)),
+                                    span_warning(I18n.T(Tx.you_pry_out_with_destroying_the_pin, pin_item, I)), null, 3);
                 QDEL_NULL(ref pin);
                 return ITEM_INTERACT_SUCCESS;
             }
@@ -889,14 +890,14 @@ public partial class obj_item_gun : obj_item
         obj_item_firing_pin pin_item = pin as obj_item_firing_pin;
         if (Dm.truthy(pin_item?.pin_removable) && Dm.truthy(user.is_holding(this)))
         {
-            user.visible_message(span_warning(I18n.T("[] attempts to remove [] from [] with [].", user, pin_item, this, I)),
-            span_notice(I18n.T("You attempt to remove [] from []. (It will take [].)", pin_item, this, DisplayTimeText(FIRING_PIN_REMOVAL_DELAY))), null, 3);
+            user.visible_message(span_warning(I18n.T(Tx.attempts_to_remove_from_with, user, pin_item, this, I)),
+            span_notice(I18n.T(Tx.you_attempt_to_remove_from_it_will, pin_item, this, DisplayTimeText(FIRING_PIN_REMOVAL_DELAY))), null, 3);
             if (Dm.truthy(await I.use_tool(this, user, FIRING_PIN_REMOVAL_DELAY, 5, volume: 50)))
             {
                 if (pin == null) //check to see if the pin is still there, or we can spam messages by clicking multiple times during the tool delay
                     return null;
-                user.visible_message(span_notice(I18n.T("[] is spliced out of [] by [], melting part of the pin in the process.", pin_item, this, user)),
-                                    span_warning(I18n.T("You splice [] out of [] with [], melting part of the pin in the process.", pin_item, this, I)), null, 3);
+                user.visible_message(span_notice(I18n.T(Tx.is_spliced_out_of_by_melting_part, pin_item, this, user)),
+                                    span_warning(I18n.T(Tx.you_splice_out_of_with_melting_part, pin_item, this, I)), null, 3);
                 QDEL_NULL(ref pin);
                 return TRUE;
             }
@@ -915,14 +916,14 @@ public partial class obj_item_gun : obj_item
         obj_item_firing_pin pin_item = pin as obj_item_firing_pin;
         if (Dm.truthy(pin_item?.pin_removable) && Dm.truthy(user.is_holding(this)))
         {
-            user.visible_message(span_warning(I18n.T("[] attempts to remove [] from [] with [].", user, pin_item, this, I)),
-            span_notice(I18n.T("You attempt to remove [] from []. (It will take [].)", pin_item, this, DisplayTimeText(FIRING_PIN_REMOVAL_DELAY))), null, 3);
+            user.visible_message(span_warning(I18n.T(Tx.attempts_to_remove_from_with, user, pin_item, this, I)),
+            span_notice(I18n.T(Tx.you_attempt_to_remove_from_it_will, pin_item, this, DisplayTimeText(FIRING_PIN_REMOVAL_DELAY))), null, 3);
             if (Dm.truthy(await I.use_tool(this, user, FIRING_PIN_REMOVAL_DELAY, volume: 50)))
             {
                 if (pin == null) //check to see if the pin is still there, or we can spam messages by clicking multiple times during the tool delay
                     return null;
-                user.visible_message(span_notice(I18n.T("[] is ripped out of [] by [], mangling the pin in the process.", pin_item, this, user)),
-                                    span_warning(I18n.T("You rip [] out of [] with [], mangling the pin in the process.", pin_item, this, I)), null, 3);
+                user.visible_message(span_notice(I18n.T(Tx.is_ripped_out_of_by_mangling_the, pin_item, this, user)),
+                                    span_warning(I18n.T(Tx.you_rip_out_of_with_mangling_the, pin_item, this, I)), null, 3);
                 QDEL_NULL(ref pin);
                 return TRUE;
             }
@@ -948,11 +949,11 @@ public partial class obj_item_gun : obj_item
             return NONE;
 
         if (user == target)
-            target.visible_message(span_warning(I18n.T("[] sticks [] in [] mouth, ready to pull the trigger...", user, this, user.p_their())),
-                span_userdanger(I18n.T("You stick [] in your mouth, ready to pull the trigger...", this)));
+            target.visible_message(span_warning(I18n.T(Tx.sticks_in_mouth_ready_to_pull_the, user, this, user.p_their())),
+                span_userdanger(I18n.T(Tx.you_stick_in_your_mouth_ready_to, this)));
         else
-            target.visible_message(span_warning(I18n.T("[] points [] at []'s head, ready to pull the trigger...", user, this, target)),
-                span_userdanger(I18n.T("[] points [] at your head, ready to pull the trigger...", user, this)));
+            target.visible_message(span_warning(I18n.T(Tx.points_at_s_head_ready_to_pull, user, this, target)),
+                span_userdanger(I18n.T(Tx.points_at_your_head_ready_to_pull, user, this)));
 
         fire_cd = TRUE;
 
@@ -961,9 +962,9 @@ public partial class obj_item_gun : obj_item
             if (user != null)
             {
                 if (user == target)
-                    user.visible_message(span_notice(I18n.T("[] decided not to shoot.", user)));
+                    user.visible_message(span_notice(I18n.T(Tx.decided_not_to_shoot, user)));
                 else if (target != null && Dm.truthy(await target.Adjacent(user)))
-                    target.visible_message(span_notice(I18n.T("[] has decided to spare []", user, target)), span_notice(I18n.T("[] has decided to spare your life!", user)));
+                    target.visible_message(span_notice(I18n.T(Tx.has_decided_to_spare, user, target)), span_notice(I18n.T(Tx.has_decided_to_spare_your_life, user)));
             }
             fire_cd = FALSE;
             return ITEM_INTERACT_BLOCKING;
@@ -971,7 +972,7 @@ public partial class obj_item_gun : obj_item
 
         fire_cd = FALSE;
 
-        target.visible_message(span_warning(I18n.T("[] pulls the trigger!", user)), span_userdanger(user == target ? I18n.T("You pull the trigger!") : I18n.T("[] pulls the trigger!", user)));
+        target.visible_message(span_warning(I18n.T(Tx.pulls_the_trigger, user)), span_userdanger(user == target ? I18n.T(Tx.you_pull_the_trigger) : I18n.T(Tx.pulls_the_trigger, user)));
 
         if (chambered?.loaded_projectile == null)
         {
@@ -1023,7 +1024,7 @@ public partial class obj_item_gun : obj_item
     {
         if (!Dm.truthy(await user.put_in_hands(this))) //this won't ever fail under normal circumstances, but will happen with the admin versions
             await forceMove(user.loc);
-        to_chat(user, span_danger(I18n.T("As you open [], you see [] inside! []", letter, this, about_to_shoot_inside_mail_text)));
+        to_chat(user, span_danger(I18n.T(Tx.as_you_open_you_see_inside, letter, this, about_to_shoot_inside_mail_text)));
         if (!Dm.truthy(can_shoot()))
         {
             await shoot_with_empty_chamber(user as mob_living);

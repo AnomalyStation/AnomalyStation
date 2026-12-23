@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_profound_fisher;
 
 namespace Anomaly.Core.Tg;
 
@@ -62,7 +63,7 @@ public partial class datum_component_profound_fisher : datum_component
     {
         if (held_item == null && Dm.truthy(user.contains(parent as atom)))
         {
-            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Open rod UI");
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.open_rod_ui);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return null;
@@ -72,8 +73,8 @@ public partial class datum_component_profound_fisher : datum_component
     [SignalHandler]
     public virtual void on_examine(datum source = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(examine_list, span_info(I18n.T("When [] or [], [] with a empty hand to open the integrated fishing rod interface.", EXAMINE_HINT(I18n.T("held")), EXAMINE_HINT(I18n.T("equipped")), EXAMINE_HINT(I18n.T("right-click")))));
-        Dm.append(examine_list, span_tinynoticeital(I18n.T("To fish, you need to turn combat mode off.")));
+        Dm.append(examine_list, span_info(I18n.T(Tx.when_or_with_a_empty_hand_to, EXAMINE_HINT(I18n.T(Tx.held)), EXAMINE_HINT(I18n.T(Tx.equipped)), EXAMINE_HINT(I18n.T(Tx.right_click)))));
+        Dm.append(examine_list, span_tinynoticeital(I18n.T(Tx.to_fish_you_need_to_turn_combat)));
     }
 
     ///Handles replacing the fishing rod if somehow removed from the parent movable if delete_rod_when_deleted is TRUE, otherwise delete the component.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_special_grenade_launcher;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class obj_item_gun_grenadelauncher : obj_item_gun
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("[] / [] grenades loaded.", grenades.len, max_grenades));
+        Dm.append(ref dot, I18n.T(Tx.grenades_loaded, grenades.len, max_grenades));
         return dot;
     }
 
@@ -46,13 +47,13 @@ public partial class obj_item_gun_grenadelauncher : obj_item_gun
             return NONE;
         if (grenades.len == max_grenades)
         {
-            balloon_alert(user, I18n.T("it's already full!"));
+            balloon_alert(user, I18n.T(Tx.its_already_full));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             return ITEM_INTERACT_BLOCKING;
         Dm.append(ref grenades, tool);
-        balloon_alert(user, I18n.T("[] / [] grenades loaded", grenades.len, max_grenades));
+        balloon_alert(user, I18n.T(Tx.grenades_loaded_2, grenades.len, max_grenades));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -65,8 +66,8 @@ public partial class obj_item_gun_grenadelauncher : obj_item_gun
     // tg: code/modules/projectiles/guns/special/grenade_launcher.dm:45
     public override async DmTask<object> process_fire(atom target = null, mob_living user = null, float? message = null, object @params = null, string zone_override = null, float? bonus_spread = null)
     {
-        user.visible_message(span_danger(I18n.T("[] fired a grenade!", user)),
-            span_danger(I18n.T("You fire the grenade launcher!")));
+        user.visible_message(span_danger(I18n.T(Tx.fired_a_grenade, user)),
+            span_danger(I18n.T(Tx.you_fire_the_grenade_launcher)));
         var F = grenades[1] as obj_item_grenade; //Now with less copypasta!
         grenades.Remove(F);
         await F.forceMove(user.loc);

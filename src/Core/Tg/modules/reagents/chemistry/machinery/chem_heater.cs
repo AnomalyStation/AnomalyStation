@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_machinery_chem_heater;
 
 namespace Anomaly.Core.Tg;
 
@@ -93,22 +94,22 @@ public partial class obj_machinery_chem_heater : obj_machinery
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(in_range(user, this)) || isobserver(user))
         {
-            Dm.append(dot, span_notice(I18n.T("The status display reads: Heating reagents at <b>[]%</b> speed.", heater_coefficient * 1000)));
+            Dm.append(dot, span_notice(I18n.T(Tx.the_status_display_reads_heating_reagent, heater_coefficient * 1000)));
             if (!QDELETED(beaker))
             {
                 datum_reagents beaker_reagents = beaker.reagents as datum_reagents;
-                Dm.append(dot, span_notice(I18n.T("It has a beaker of [] units capacity.", beaker_reagents.total_volume)));
+                Dm.append(dot, span_notice(I18n.T(Tx.it_has_a_beaker_of_units_capacity, beaker_reagents.total_volume)));
                 if (Dm.truthy(beaker_reagents.is_reacting))
-                    Dm.append(dot, span_notice(I18n.T("Its contents are currently reacting.")));
+                    Dm.append(dot, span_notice(I18n.T(Tx.its_contents_are_currently_reacting)));
             }
             else
-                Dm.append(dot, span_warning(I18n.T("There is no beaker inserted.")));
-            Dm.append(dot, span_notice(I18n.T("Its heating is turned [].", Dm.truthy(on) ? "On" : "Off")));
-            Dm.append(dot, span_notice(I18n.T("The status display reads: Heating reagents at <b>[]%</b> speed.", heater_coefficient * 1000)));
+                Dm.append(dot, span_warning(I18n.T(Tx.there_is_no_beaker_inserted)));
+            Dm.append(dot, span_notice(I18n.T(Tx.its_heating_is_turned, Dm.truthy(on) ? "On" : "Off")));
+            Dm.append(dot, span_notice(I18n.T(Tx.the_status_display_reads_heating_reagent, heater_coefficient * 1000)));
             if (Dm.truthy(panel_open))
-                Dm.append(dot, span_notice(I18n.T("Its panel is open and can now be [] apart.", EXAMINE_HINT("pried"))));
+                Dm.append(dot, span_notice(I18n.T(Tx.its_panel_is_open_and_can_now, EXAMINE_HINT("pried"))));
             else
-                Dm.append(dot, span_notice(I18n.T("Its panel can be [] open", EXAMINE_HINT("pried"))));
+                Dm.append(dot, span_notice(I18n.T(Tx.its_panel_can_be_open, EXAMINE_HINT("pried"))));
         }
         return dot;
     }

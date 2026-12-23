@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_bear_armor;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class obj_item_bear_armor : obj_item
             return NONE;
         if (Dm.truthy(bear.armored))
         {
-            to_chat(user, span_warning(I18n.T("[] has already been armored up!", bear)));
+            to_chat(user, span_warning(I18n.T(Tx.has_already_been_armored_up, bear)));
             return ITEM_INTERACT_BLOCKING;
         }
         bear.armored = TRUE;
@@ -33,7 +34,7 @@ public partial class obj_item_bear_armor : obj_item
         bear.melee_damage_upper += 5;
         bear.wound_bonus += 5;
         await bear.update_icons();
-        to_chat(user, span_info(I18n.T("You strap the armor plating to [] and sharpen [] claws with the nail filer. This was a great idea.", bear, bear.p_their())));
+        to_chat(user, span_info(I18n.T(Tx.you_strap_the_armor_plating_to_and, bear, bear.p_their())));
         qdel(this);
         return ITEM_INTERACT_SUCCESS;
     }

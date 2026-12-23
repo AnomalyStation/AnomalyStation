@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_machine_stacking;
 
 namespace Anomaly.Core.Tg;
 
@@ -193,7 +194,7 @@ public partial class obj_machinery_mineral_stacking_machine : obj_machinery_mine
 
         console = (obj_machinery_mineral_stacking_unit_console)multi_tool.buffer;
         console.machine = this;
-        to_chat(user, span_notice(I18n.T("You link [] to the console in []'s buffer.", this, multi_tool)));
+        to_chat(user, span_notice(I18n.T(Tx.you_link_to_the_console_in_s, this, multi_tool)));
         return ITEM_INTERACT_SUCCESS;
     }
 

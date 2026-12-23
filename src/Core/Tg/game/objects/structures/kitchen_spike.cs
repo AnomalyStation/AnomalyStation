@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_kitchen_spike;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,8 +30,8 @@ public partial class obj_structure_kitchenspike_frame : obj_structure
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("It can be <b>welded</b> apart."));
-        Dm.append(ref dot, I18n.T("You could attach <b>[]</b> iron rods to it to create a <b>Meat Spike</b>.", MEATSPIKE_IRONROD_REQUIREMENT));
+        Dm.append(ref dot, I18n.T(Tx.it_can_be_welded_apart));
+        Dm.append(ref dot, I18n.T(Tx.you_could_attach_iron_rods_to_it, MEATSPIKE_IRONROD_REQUIREMENT));
         return dot;
     }
 
@@ -57,12 +58,12 @@ public partial class obj_structure_kitchenspike_frame : obj_structure
     {
         if (!Dm.truthy(tool.tool_start_check(user, amount: 0, heat_required: HIGH_TEMPERATURE_REQUIRED)))
             return FALSE;
-        to_chat(user, span_notice(I18n.T("You begin cutting \\the [] apart...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_cutting_apart, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 5 * SECONDS, volume: 50)))
             return TRUE;
-        visible_message(span_notice(I18n.T("[] slices apart \\the [].", user, this)),
-            span_notice(I18n.T("You cut \\the [] apart with \\the [].", this, tool)),
-            span_hear(I18n.T("You hear welding.")));
+        visible_message(span_notice(I18n.T(Tx.slices_apart, user, this)),
+            span_notice(I18n.T(Tx.you_cut_apart_with, this, tool)),
+            span_hear(I18n.T(Tx.you_hear_welding)));
         Dm.@new<obj_item_stack_sheet_iron>(loc, MEATSPIKE_IRONROD_REQUIREMENT);
         qdel(this);
         return TRUE;
@@ -85,13 +86,13 @@ public partial class obj_structure_kitchenspike_frame : obj_structure
         obj_item_stack_rods used_rods = (obj_item_stack_rods)tool;
         if (Dm.num(used_rods.get_amount()) < MEATSPIKE_IRONROD_REQUIREMENT)
         {
-            balloon_alert(user, I18n.T("[] rods needed!", MEATSPIKE_IRONROD_REQUIREMENT));
+            balloon_alert(user, I18n.T(Tx.rods_needed, MEATSPIKE_IRONROD_REQUIREMENT));
             return ITEM_INTERACT_BLOCKING;
         }
 
         await used_rods.use(MEATSPIKE_IRONROD_REQUIREMENT);
         obj_structure new_meatspike = Dm.@new<obj_structure_kitchenspike>(loc);
-        new_meatspike.balloon_alert(user, I18n.T("meatspike built"));
+        new_meatspike.balloon_alert(user, I18n.T(Tx.meatspike_built));
         transfer_fingerprints_to(new_meatspike);
         qdel(this);
         return ITEM_INTERACT_SUCCESS;
@@ -114,8 +115,8 @@ public partial class obj_structure_kitchenspike : obj_structure
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("<b>Drag a mob</b> onto it to hook it in place."));
-        Dm.append(ref dot, I18n.T("A <b>crowbar</b> could remove those spikes."));
+        Dm.append(ref dot, I18n.T(Tx.drag_a_mob_onto_it_to_hook));
+        Dm.append(ref dot, I18n.T(Tx.a_crowbar_could_remove_those_spikes));
         return dot;
     }
 
@@ -145,13 +146,13 @@ public partial class obj_structure_kitchenspike : obj_structure
     {
         if (Dm.truthy(has_buckled_mobs()))
         {
-            to_chat(user, span_warning(I18n.T("You can't do that while something's on the spike!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_do_that_while_somethings_on)));
             return TRUE;
         }
 
         if (Dm.truthy(await tool.use_tool(this, user, 2 * SECONDS, volume: 100)))
         {
-            to_chat(user, span_notice(I18n.T("You pry the spikes out of the frame.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_pry_the_spikes_out_of_the)));
             await deconstruct(TRUE);
             return TRUE;
         }
@@ -192,27 +193,27 @@ public partial class obj_structure_kitchenspike : obj_structure
     {
         if (buckled_mob != user)
         {
-            buckled_mob.visible_message(span_notice(I18n.T("[] tries to pull [] free of []!", user, buckled_mob, this)),
-                span_notice(I18n.T("[] is trying to pull you off [], opening up fresh wounds!", user, this)),
-                span_hear(I18n.T("You hear a squishy wet noise.")));
+            buckled_mob.visible_message(span_notice(I18n.T(Tx.tries_to_pull_free_of, user, buckled_mob, this)),
+                span_notice(I18n.T(Tx.is_trying_to_pull_you_off_opening, user, this)),
+                span_hear(I18n.T(Tx.you_hear_a_squishy_wet_noise)));
             if (!Dm.truthy(await do_after(user, 30 * SECONDS, target: this)))
             {
                 if (buckled_mob?.buckled != null)
-                    buckled_mob.visible_message(span_notice(I18n.T("[] fails to free []!", user, buckled_mob)),
-                        span_notice(I18n.T("[] fails to pull you off of [].", user, this)));
+                    buckled_mob.visible_message(span_notice(I18n.T(Tx.fails_to_free, user, buckled_mob)),
+                        span_notice(I18n.T(Tx.fails_to_pull_you_off_of, user, this)));
                 return null;
             }
         }
         else
         {
-            buckled_mob.visible_message(span_warning(I18n.T("[] struggles to break free from []!", buckled_mob, this)),
-                span_notice(I18n.T("You struggle to break free from [], exacerbating your wounds! (Stay still for two minutes.)", this)),
-                span_hear(I18n.T("You hear a wet squishing noise..")));
+            buckled_mob.visible_message(span_warning(I18n.T(Tx.struggles_to_break_free_from, buckled_mob, this)),
+                span_notice(I18n.T(Tx.you_struggle_to_break_free_from_exacerba, this)),
+                span_hear(I18n.T(Tx.you_hear_a_wet_squishing_noise)));
             await buckled_mob.adjust_brute_loss(30);
             if (!Dm.truthy(await do_after(buckled_mob, 2 * MINUTES, target: this, cog_icon: null)))
             {
                 if (buckled_mob?.buckled != null)
-                    to_chat(buckled_mob, span_warning(I18n.T("You fail to free yourself!")));
+                    to_chat(buckled_mob, span_warning(I18n.T(Tx.you_fail_to_free_yourself)));
                 return null;
             }
         }

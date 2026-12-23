@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_simple_animal_hostile_mining_mobs_elites_pandora;
 
 namespace Anomaly.Core.Tg;
 
@@ -135,7 +136,7 @@ public partial class mob_living_simple_animal_hostile_asteroid_elite_pandora : m
         foreach (object t in Dm.each(RANGE_TURFS(1, source)))
             Dm.@new<obj_effect_temp_visual_hierophant_blast_damaging_pandora>(t, this);
         animate(this, Dm.named("alpha", 0), Dm.named("time", 2), Dm.named("easing", Dm.bitor(SINE_EASING, EASE_OUT))); //fade out
-        visible_message(span_hierophant_warning(I18n.T("[] fades out!", this)));
+        visible_message(span_hierophant_warning(I18n.T(Tx.fades_out, this)));
         ADD_TRAIT(this, TRAIT_UNDENSE, VANISHING_TRAIT);
         _addtimer(Dm.@new<datum_callback>(this, nameof(pandora_teleport_3), T), 0.2f * SECONDS, file: "code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/pandora.dm", line: 153);
     }
@@ -146,7 +147,7 @@ public partial class mob_living_simple_animal_hostile_asteroid_elite_pandora : m
         await forceMove(T);
         animate(this, Dm.named("alpha", 255), Dm.named("time", 2), Dm.named("easing", Dm.bitor(CIRCULAR_EASING, EASE_IN))); //fade IN
         REMOVE_TRAIT(this, TRAIT_UNDENSE, VANISHING_TRAIT);
-        visible_message(span_hierophant_warning(I18n.T("[] fades in!", this)));
+        visible_message(span_hierophant_warning(I18n.T(Tx.fades_in, this)));
     }
 
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/pandora.dm:160

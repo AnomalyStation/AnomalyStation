@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_self_spacetime_distortion;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class datum_action_cooldown_spell_spacetime_dist : datum_action_c
         var to_switcharoo = get_targets_to_scramble(cast_on) as DmList;
         if (!Dm.truthy(length(to_switcharoo)))
         {
-            to_chat(cast_on, span_warning(I18n.T("For whatever reason, the strings nearby aren't keen on being tangled.")));
+            to_chat(cast_on, span_warning(I18n.T(Tx.for_whatever_reason_the_strings_nearby_a)));
             await reset_spell_cooldown();
             return result;
         }

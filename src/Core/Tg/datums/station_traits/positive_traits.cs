@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_station_traits_positive_traits;
 
 namespace Anomaly.Core.Tg;
 
@@ -167,7 +168,7 @@ public partial class datum_station_trait_deathrattle_department : datum_station_
         await base.New(__extra);
         deathrattle_group = Dm.@new<datum_deathrattle_group>(Dm.text("[] group", department_name));
         Dm.append(ref blacklist, Dm.sub(subtypesof(typeof(datum_station_trait_deathrattle_department)), type)); //All but ourselves
-        report_message = I18n.T("All members of [] have received an implant to notify each other if one of them dies. This should help improve job-safety!", department_name);
+        report_message = I18n.T(Tx.all_members_of_have_received_an_implant, department_name);
         RegisterSignal(SSdcs, COMSIG_GLOB_JOB_AFTER_SPAWN, nameof(on_job_after_spawn));
     }
 
@@ -292,8 +293,8 @@ public partial class datum_station_trait_random_event_weight_modifier_wise_cows 
     // tg: code/datums/station_traits/positive_traits.dm:356
     public override object get_pulsar_message()
     {
-        object advisory_string = I18n.T("Advisory Level: <b>Cow Planet</b></center><BR>"); //We're gonna go fast and we're gonna go far.
-        advisory_string = Dm.add(advisory_string, I18n.T("Your sector's advisory level is Cow Planet. We don't really know what this one means -- the model we use to create these threat reports hasn't produced this result before. Watch out for cows, I guess? Good luck!"));
+        object advisory_string = I18n.T(Tx.advisory_level_cow_planet); //We're gonna go fast and we're gonna go far.
+        advisory_string = Dm.add(advisory_string, I18n.T(Tx.your_sectors_advisory_level_is_cow_plane));
         return advisory_string;
     }
 }
@@ -318,7 +319,7 @@ public partial class datum_station_trait_missing_wallet : datum_station_trait
         new_wallet.refreshID();
 
         if (prob(35))
-            report_message = Dm.add(report_message, I18n.T(" The technician reports they last remember having their wallet around [].", get_area_name(new_wallet)));
+            report_message = Dm.add(report_message, I18n.T(Tx.the_technician_reports_they_last_remembe, get_area_name(new_wallet)));
 
         message_admins(Dm.text("A missing wallet has been placed in the [] locker, in the [] area.", locker_to_fill, get_area_name(locker_to_fill)));
     }
@@ -330,8 +331,8 @@ public partial class datum_station_trait_random_event_weight_modifier_assistant_
     // tg: code/datums/station_traits/positive_traits.dm:428
     public override object get_pulsar_message()
     {
-        object advisory_string = I18n.T("Advisory Level: <b>Grey Sky</b></center><BR>");
-        advisory_string = Dm.add(advisory_string, I18n.T("Your sector's advisory level is Grey Sky. Our sensors detect abnormal activity among the assistants assigned to your station. We advise you to closely monitor the Tool Storage, Bridge, Tech Storage, and Brig for gathering crowds or petty thievery."));
+        object advisory_string = I18n.T(Tx.advisory_level_grey_sky);
+        advisory_string = Dm.add(advisory_string, I18n.T(Tx.your_sectors_advisory_level_is_grey_sky));
         return advisory_string;
     }
 }

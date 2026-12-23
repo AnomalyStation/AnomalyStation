@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_wall_healer;
 
 namespace Anomaly.Core.Tg;
 
@@ -93,7 +94,7 @@ public partial class obj_machinery_wall_healer : obj_machinery
         if (!Dm.truthy(await find_and_mount_on_atom()))
         {
             stack_trace(Dm.text("Got to on_construction for [], but failed to mount on a wall! This should be asserted from construction requirements.", GetType()), "code/game/machinery/wall_healer.dm", 115);
-            loc.balloon_alert(user, I18n.T("no wall to install on!"));
+            loc.balloon_alert(user, I18n.T(Tx.no_wall_to_install_on));
             await deconstruct(TRUE);
         }
     }
@@ -136,7 +137,7 @@ public partial class obj_machinery_wall_healer : obj_machinery
         // Cost depends on service (so just use 0 here)
         // SSeconomy?: a test harness world that makes machines without Master has none (rules 10.6, as the payment component)
         await AddComponent(typeof(datum_component_payment), 0, SSeconomy?.get_dep_account(ACCOUNT_MED), PAYMENT_FRIENDLY);
-        desc = Dm.text("[] []", desc, I18n.T("Charges by the second, though all costs are waived on red alert."));
+        desc = Dm.text("[] []", desc, I18n.T(Tx.charges_by_the_second_though_all_costs));
     }
 
     // tg: code/game/machinery/wall_healer.dm:148
@@ -145,14 +146,14 @@ public partial class obj_machinery_wall_healer : obj_machinery
         object dot = await base.examine(user, __extra);
         float total_bandages = num_bandages + LAZYLEN(stocked_bandages);
         string retrieve = total_bandages > 0
-            ? I18n.T(" [] a bandage with [].", is_free(user as mob_living) ? I18n.T("Purchase") : I18n.T("Retrieve"), EXAMINE_HINT(I18n.T("right-click")))
+            ? I18n.T(Tx.a_bandage_with, is_free(user as mob_living) ? I18n.T(Tx.purchase) : I18n.T(Tx.retrieve), EXAMINE_HINT(I18n.T(Tx.right_click)))
             : "";
-        Dm.append(ref dot, span_notice(I18n.T("It has [] bandage\\s stocked.[]", total_bandages, retrieve)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_bandage_stocked, total_bandages, retrieve)));
         if (current_user != null)
         {
             Dm.append(ref dot, span_notice(current_hand != null
-                ? I18n.T("[] currently has [] [] in it.", current_user, current_user.p_their(), current_hand.plaintext_zone)
-                : I18n.T("[] currently is using it.", current_user)));
+                ? I18n.T(Tx.currently_has_in_it, current_user, current_user.p_their(), current_hand.plaintext_zone)
+                : I18n.T(Tx.currently_is_using_it, current_user)));
         }
         return dot;
     }
@@ -202,8 +203,8 @@ public partial class obj_machinery_wall_healer : obj_machinery
             return FALSE;
 
         playsound(this, SFX_SPARKS, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
-        visible_message(span_warning(I18n.T("Sparks fly out of []!", this)));
-        balloon_alert(user, I18n.T("safeties disabled"));
+        visible_message(span_warning(I18n.T(Tx.sparks_fly_out_of, this)));
+        balloon_alert(user, I18n.T(Tx.safeties_disabled));
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         if (circuit_value is obj_item_circuitboard board)
             board.obj_flags = Dm.bitor(board.obj_flags, EMAGGED);
@@ -250,14 +251,14 @@ public partial class obj_machinery_wall_healer : obj_machinery
             return dot;
         if (!isliving(user) || !ishuman(dropped))
         {
-            balloon_alert(user, I18n.T("incompatible!"));
+            balloon_alert(user, I18n.T(Tx.incompatible));
             return FALSE;
         }
         var who_put_user_in = (mob_living)user;
         var new_user = (mob_living)dropped;
         if (!Dm.truthy(await loc_check(new_user)))
         {
-            balloon_alert(who_put_user_in, ReferenceEquals(new_user, who_put_user_in) ? I18n.T("get closer!") : I18n.T("bring [] closer!", new_user.p_them()));
+            balloon_alert(who_put_user_in, ReferenceEquals(new_user, who_put_user_in) ? I18n.T(Tx.get_closer) : I18n.T(Tx.bring_closer, new_user.p_them()));
             return FALSE;
         }
 
@@ -274,12 +275,12 @@ public partial class obj_machinery_wall_healer : obj_machinery
             return dot;
         if (!ishuman(user))
         {
-            balloon_alert(user, I18n.T("incompatible!"));
+            balloon_alert(user, I18n.T(Tx.incompatible));
             return FALSE;
         }
         if (!Dm.truthy(await loc_check(user)))
         {
-            balloon_alert(user, I18n.T("get closer!"));
+            balloon_alert(user, I18n.T(Tx.get_closer));
             return FALSE;
         }
         if (Dm.truthy(await do_after(user, 0.5f * SECONDS, this)))
@@ -296,9 +297,9 @@ public partial class obj_machinery_wall_healer : obj_machinery
             if (ReferenceEquals(user.get_active_hand(), current_hand))
             {
                 user.visible_message(
-                    span_notice(I18n.T("[] removes [] hand from [].", user, user.p_their(), this)),
-                    span_notice(I18n.T("You remove your hand from [].", this)),
-                    span_hear(I18n.T("You hear a click.")),
+                    span_notice(I18n.T(Tx.removes_hand_from, user, user.p_their(), this)),
+                    span_notice(I18n.T(Tx.you_remove_your_hand_from, this)),
+                    span_hear(I18n.T(Tx.you_hear_a_click)),
                     visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE,
                     vision_distance: 5);
             }
@@ -306,9 +307,9 @@ public partial class obj_machinery_wall_healer : obj_machinery
             {
                 add_fingerprint(user);
                 user.visible_message(
-                    span_notice(I18n.T("[] removes [] hand from [] and puts it in [] other hand.", user, user.p_their(), this, user.p_their())),
-                    span_notice(I18n.T("You remove your hand from [] and put it in your other hand.", this)),
-                    span_hear(I18n.T("You hear a click.")),
+                    span_notice(I18n.T(Tx.removes_hand_from_and_puts_it_in, user, user.p_their(), this, user.p_their())),
+                    span_notice(I18n.T(Tx.you_remove_your_hand_from_and_put, this)),
+                    span_hear(I18n.T(Tx.you_hear_a_click)),
                     visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE,
                     vision_distance: 5);
                 set_using_mob(user);
@@ -318,8 +319,8 @@ public partial class obj_machinery_wall_healer : obj_machinery
         else if (current_user != null)
         {
             user.visible_message(
-                span_notice(I18n.T("[] tries to put [] hand in [], but [] is already using it.", user, user.p_their(), this, current_user)),
-                span_notice(I18n.T("You try to put your hand in [], but [] is already using it.", this, current_user)),
+                span_notice(I18n.T(Tx.tries_to_put_hand_in_but_is, user, user.p_their(), this, current_user)),
+                span_notice(I18n.T(Tx.you_try_to_put_your_hand_in, this, current_user)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE,
                 vision_distance: 5);
             return;
@@ -329,17 +330,17 @@ public partial class obj_machinery_wall_healer : obj_machinery
         if (Dm.truthy(is_operational))
         {
             user.visible_message(
-                span_notice(I18n.T("[] puts [] hand in [], and immediately some kind of sensor scans [] arm.", user, user.p_their(), this, user.p_their())),
-                span_notice(I18n.T("You put your hand in [], and immediately some kind of sensor scans your arm.", this)),
-                span_hear(I18n.T("You hear a click.")),
+                span_notice(I18n.T(Tx.puts_hand_in_and_immediately_some_kind, user, user.p_their(), this, user.p_their())),
+                span_notice(I18n.T(Tx.you_put_your_hand_in_and_immediately, this)),
+                span_hear(I18n.T(Tx.you_hear_a_click)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE,
                 vision_distance: 5);
         }
         else
         {
             user.visible_message(
-                span_notice(I18n.T("[] puts [] hand in [], but it doesn't respond. Seems to be out of order.", user, user.p_their(), this)),
-                span_notice(I18n.T("You put your hand in [], but it doesn't respond.", this)),
+                span_notice(I18n.T(Tx.puts_hand_in_but_it_doesnt_respond, user, user.p_their(), this)),
+                span_notice(I18n.T(Tx.you_put_your_hand_in_but_it, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE,
                 vision_distance: 5);
         }
@@ -360,22 +361,22 @@ public partial class obj_machinery_wall_healer : obj_machinery
             clear_using_mob();
             if (ReferenceEquals(user.get_active_hand(), current_hand))
             {
-                to_chat(who_put_user_in, span_notice(I18n.T("You remove []'s hand from [].", user, this)));
+                to_chat(who_put_user_in, span_notice(I18n.T(Tx.you_remove_s_hand_from, user, this)));
                 user.visible_message(
-                    span_notice(I18n.T("[] removes []'s hand from [].", who_put_user_in, user, this)),
-                    span_notice(I18n.T("[] remove your hand from [].", who_put_user_in, this)),
-                    span_hear(I18n.T("You hear a click.")),
+                    span_notice(I18n.T(Tx.removes_s_hand_from, who_put_user_in, user, this)),
+                    span_notice(I18n.T(Tx.remove_your_hand_from, who_put_user_in, this)),
+                    span_hear(I18n.T(Tx.you_hear_a_click)),
                     visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE,
                     vision_distance: 5,
                     ignored_mobs: who_put_user_in);
             }
             else
             {
-                to_chat(who_put_user_in, span_notice(I18n.T("You remove []'s hand from [] and put it in [] other hand.", user, this, user.p_their())));
+                to_chat(who_put_user_in, span_notice(I18n.T(Tx.you_remove_s_hand_from_and_put, user, this, user.p_their())));
                 user.visible_message(
-                    span_notice(I18n.T("[] removes [] hand from [] and puts it in [] other hand.", who_put_user_in, user.p_their(), this, user.p_their())),
-                    span_notice(I18n.T("[] removes your hand from [] and puts it in your other hand.", who_put_user_in, this)),
-                    span_hear(I18n.T("You hear a click.")),
+                    span_notice(I18n.T(Tx.removes_hand_from_and_puts_it_in, who_put_user_in, user.p_their(), this, user.p_their())),
+                    span_notice(I18n.T(Tx.removes_your_hand_from_and_puts_it, who_put_user_in, this)),
+                    span_hear(I18n.T(Tx.you_hear_a_click)),
                     visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE,
                     vision_distance: 5,
                     ignored_mobs: who_put_user_in);
@@ -387,10 +388,10 @@ public partial class obj_machinery_wall_healer : obj_machinery
 
         if (current_user != null)
         {
-            to_chat(who_put_user_in, span_notice(I18n.T("You try to put []'s hand in [], but [] is already using it.", user, this, current_user)));
+            to_chat(who_put_user_in, span_notice(I18n.T(Tx.you_try_to_put_s_hand_in, user, this, current_user)));
             user.visible_message(
-                span_notice(I18n.T("[] tries to put []'s hand in [], but [] is already using it.", who_put_user_in, user, this, current_user)),
-                span_notice(I18n.T("[] tries to put your hand in [], but [] is already using it.", who_put_user_in, this, current_user)),
+                span_notice(I18n.T(Tx.tries_to_put_s_hand_in_but, who_put_user_in, user, this, current_user)),
+                span_notice(I18n.T(Tx.tries_to_put_your_hand_in_but, who_put_user_in, this, current_user)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE,
                 vision_distance: 5,
                 ignored_mobs: who_put_user_in);
@@ -400,21 +401,21 @@ public partial class obj_machinery_wall_healer : obj_machinery
         add_fingerprint(who_put_user_in);
         if (Dm.truthy(is_operational))
         {
-            to_chat(who_put_user_in, span_notice(I18n.T("You put []'s hand in [], and immediately some kind of sensor scans [] arm.", user, this, user.p_their())));
+            to_chat(who_put_user_in, span_notice(I18n.T(Tx.you_put_s_hand_in_and_immediately, user, this, user.p_their())));
             user.visible_message(
-                span_notice(I18n.T("[] puts [] hand in [], and immediately some kind of sensor scans [] arm.", who_put_user_in, user.p_their(), this, user.p_their())),
-                span_notice(I18n.T("[] puts your hand in [], and immediately some kind of sensor scans your arm.", who_put_user_in, this)),
-                span_hear(I18n.T("You hear a click.")),
+                span_notice(I18n.T(Tx.puts_hand_in_and_immediately_some_kind, who_put_user_in, user.p_their(), this, user.p_their())),
+                span_notice(I18n.T(Tx.puts_your_hand_in_and_immediately_some, who_put_user_in, this)),
+                span_hear(I18n.T(Tx.you_hear_a_click)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE,
                 vision_distance: 5,
                 ignored_mobs: who_put_user_in);
         }
         else
         {
-            to_chat(who_put_user_in, span_notice(I18n.T("You put []'s hand in [], but it doesn't respond. Seems to be out of order.", user, this)));
+            to_chat(who_put_user_in, span_notice(I18n.T(Tx.you_put_s_hand_in_but_it, user, this)));
             user.visible_message(
-                span_notice(I18n.T("[] puts [] hand in [], but it doesn't respond. Seems to be out of order.", who_put_user_in, user.p_their(), this)),
-                span_notice(I18n.T("[] puts your hand in [], but it doesn't respond.", who_put_user_in, this)),
+                span_notice(I18n.T(Tx.puts_hand_in_but_it_doesnt_respond, who_put_user_in, user.p_their(), this)),
+                span_notice(I18n.T(Tx.puts_your_hand_in_but_it_doesnt, who_put_user_in, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE,
                 vision_distance: 5,
                 ignored_mobs: who_put_user_in);
@@ -431,23 +432,23 @@ public partial class obj_machinery_wall_healer : obj_machinery
         var living_user = (mob_living)user;
         if (!Dm.truthy(is_operational))
         {
-            to_chat(user, span_warning(I18n.T("You try to retrieve some gauze, but [] doesn't respond.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_try_to_retrieve_some_gauze_but, this)));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
         if (num_bandages + LAZYLEN(stocked_bandages) <= 0)
         {
-            to_chat(user, span_warning(I18n.T("You try to retrieve some gauze, but [] seems to be out of stock.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_try_to_retrieve_some_gauze_but_2, this)));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
         if (Dm.truthy(Dm.bitand(attempt_charge(this, user, extra_fees: (float)Math.Floor(per_bandage_cost)), COMPONENT_OBJ_CANCEL_CHARGE)))
         {
             if (!Dm.truthy(living_user.get_idcard()))
-                to_chat(user, span_warning(I18n.T("No ID card found. Aborting.")));
+                to_chat(user, span_warning(I18n.T(Tx.no_id_card_found_aborting)));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)) && prob(99))
         {
-            to_chat(user, span_warning(I18n.T("You try to retrieve some gauze, but it gets all jammed up in the access port.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_try_to_retrieve_some_gauze_but_3)));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
 
@@ -459,9 +460,9 @@ public partial class obj_machinery_wall_healer : obj_machinery
         }
         await user.put_in_hands(bandage);
         user.visible_message(
-            span_notice(I18n.T("[] retrieves [] from [].", user, bandage, this)),
-            span_notice(I18n.T("You retrieve [] from [].", bandage, this)),
-            span_hear(I18n.T("You hear a click.")),
+            span_notice(I18n.T(Tx.retrieves_from, user, bandage, this)),
+            span_notice(I18n.T(Tx.you_retrieve_from, bandage, this)),
+            span_hear(I18n.T(Tx.you_hear_a_click)),
             visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE,
             vision_distance: 5);
         playsound(this, Dm.resource("sound/machines/machine_vend.ogg"), 50, TRUE, extrarange: SHORT_RANGE_SOUND_EXTRARANGE);
@@ -486,13 +487,13 @@ public partial class obj_machinery_wall_healer : obj_machinery
             return NONE;
         if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(tool)))
         {
-            to_chat(user, span_warning(I18n.T("You try to restock [] with [], but it seems stuck to your hand.", this, tool)));
+            to_chat(user, span_warning(I18n.T(Tx.you_try_to_restock_with_but_it, this, tool)));
             return ITEM_INTERACT_BLOCKING;
         }
         user.visible_message(
-            span_notice(I18n.T("[] restocks [] with [].", user, this, tool)),
-            span_notice(I18n.T("You restock [] with [].", this, tool)),
-            span_hear(I18n.T("You hear a click.")),
+            span_notice(I18n.T(Tx.restocks_with, user, this, tool)),
+            span_notice(I18n.T(Tx.you_restock_with, this, tool)),
+            span_hear(I18n.T(Tx.you_hear_a_click)),
             visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE,
             vision_distance: 5);
         while (Dm.num(bandage.amount) > 1)
@@ -557,9 +558,9 @@ public partial class obj_machinery_wall_healer : obj_machinery
         if (!QDELING(current_user))
         {
             current_user.visible_message(
-                span_notice(I18n.T("[] removes [] hand from [].", current_user, current_user.p_their(), this)),
-                span_notice(I18n.T("You remove your hand from [].", this)),
-                span_hear(I18n.T("You hear a click.")),
+                span_notice(I18n.T(Tx.removes_hand_from, current_user, current_user.p_their(), this)),
+                span_notice(I18n.T(Tx.you_remove_your_hand_from, this)),
+                span_hear(I18n.T(Tx.you_hear_a_click)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE,
                 vision_distance: 5);
         }
@@ -643,7 +644,7 @@ public partial class obj_machinery_wall_healer : obj_machinery
         {
             playsound(this, Dm.resource("sound/machines/defib/defib_saftyOff.ogg"), 50, FALSE, SHORT_RANGE_SOUND_EXTRARANGE);
             if (antispam_counter % 3 == 1)
-                to_chat(current_user, span_notice(I18n.T("Nothing happens. Seems [] doesn't recognize non-organic [].", this, current_hand != null ? I18n.T("limbs") : I18n.T("beings"))));
+                to_chat(current_user, span_notice(I18n.T(Tx.nothing_happens_seems_doesnt_recognize_n, this, current_hand != null ? I18n.T(Tx.limbs) : I18n.T(Tx.beings))));
             return dot.Value;
         }
 
@@ -651,7 +652,7 @@ public partial class obj_machinery_wall_healer : obj_machinery
         {
             playsound(this, Dm.resource("sound/machines/defib/defib_saftyOff.ogg"), 50, FALSE, SHORT_RANGE_SOUND_EXTRARANGE);
             if (antispam_counter % 3 == 1)
-                to_chat(current_user, span_notice(I18n.T("Nothing happens. Seems [] can't find any exposed flesh to work on.", this)));
+                to_chat(current_user, span_notice(I18n.T(Tx.nothing_happens_seems_cant_find_any_expo, this)));
             return dot.Value;
         }
 
@@ -660,7 +661,7 @@ public partial class obj_machinery_wall_healer : obj_machinery
             await current_user.apply_damage(33, BRUTE, current_hand, sharpness: SHARP_POINTY);
             playsound(this, Dm.resource("sound/machines/defib/defib_failed.ogg"), 50, FALSE, SHORT_RANGE_SOUND_EXTRARANGE);
             if (antispam_counter % 2 == 1)
-                to_chat(current_user, span_warning(I18n.T("You feel a sharp pain as the machine malfunctions, stabbing you with several instruments and needles!")));
+                to_chat(current_user, span_warning(I18n.T(Tx.you_feel_a_sharp_pain_as_the)));
             await use_energy(500 * JOULES);
             await add_mob_blood(current_user);
             return dot.Value;
@@ -677,7 +678,7 @@ public partial class obj_machinery_wall_healer : obj_machinery
             playsound(this, Dm.resource("sound/machines/defib/defib_saftyOff.ogg"), 50, FALSE, SHORT_RANGE_SOUND_EXTRARANGE);
             // attempt charge sends a chat message on fail, except if the user has no ID card
             if (antispam_counter % 3 == 1 && !Dm.truthy(current_user.get_idcard()))
-                to_chat(current_user, span_warning(I18n.T("No ID card found. Aborting.")));
+                to_chat(current_user, span_warning(I18n.T(Tx.no_id_card_found_aborting)));
             return dot.Value;
         }
 
@@ -709,7 +710,7 @@ public partial class obj_machinery_wall_healer : obj_machinery
         {
             playsound(this, Dm.resource("sound/machines/defib/defib_SaftyOn.ogg"), 50, FALSE, SHORT_RANGE_SOUND_EXTRARANGE);
             if (antispam_counter % 2 == 1)
-                to_chat(current_user, span_notice(I18n.T("Several instruments and syringes work on your []. You feel a bit better.", current_hand?.plaintext_zone ?? I18n.T("body"))));
+                to_chat(current_user, span_notice(I18n.T(Tx.several_instruments_and_syringes_work_on, current_hand?.plaintext_zone ?? I18n.T(Tx.body))));
             update_appearance();
             await use_energy(200 * JOULES); // just some background power drain. we don't really care about whether this is actually successful
             return dot.Value;
@@ -724,10 +725,10 @@ public partial class obj_machinery_wall_healer : obj_machinery
         bool missed_blood_healing = blood_healing_now > 0 && Dm.num(current_user.get_blood_volume()) >= BLOOD_VOLUME_OKAY;
         if (missed_brute_healing || missed_burn_healing || missed_tox_healing || missed_blood_healing)
         {
-            to_chat(current_user, span_notice(I18n.T("Nothing happens. Seems like [] needs to recharge.", this)));
+            to_chat(current_user, span_notice(I18n.T(Tx.nothing_happens_seems_like_needs_to_rech, this)));
             return dot.Value;
         }
-        to_chat(current_user, span_notice(I18n.T("Nothing happens. Seems like you're in good enough shape.")));
+        to_chat(current_user, span_notice(I18n.T(Tx.nothing_happens_seems_like_youre_in_good)));
         return dot.Value;
     }
 }

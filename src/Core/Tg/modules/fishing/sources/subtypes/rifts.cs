@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_fishing_sources_subtypes_rifts;
 
 namespace Anomaly.Core.Tg;
 
@@ -82,7 +83,7 @@ public partial class datum_fish_source_dimensional_rift : datum_fish_source
     // tg: code/modules/fishing/sources/subtypes/rifts.dm:110
     public virtual async DmTask on_epic_fail(mob user = null, datum_fishing_challenge challenge = null, object success = null)
     {
-        challenge.location.visible_message(span_danger(I18n.T("[]'s tendrils lash out and pull on []'s [], ripping it clean off and throwing it towards itself!", challenge.location, user, user.get_active_hand())));
+        challenge.location.visible_message(span_danger(I18n.T(Tx.s_tendrils_lash_out_and_pull_on, challenge.location, user, user.get_active_hand())));
         obj_item_bodypart random_arm = user.get_active_hand() as obj_item_bodypart;
         if (Dm.truthy(await random_arm.dismember(BRUTE, FALSE)))
         {
@@ -108,7 +109,7 @@ public partial class datum_fish_source_dimensional_rift : datum_fish_source
             if (!Dm.truthy(is_type_in_list(thingy, Dm.list(typeof(obj_item_bodypart), typeof(obj_item_fishing_rod)))) && thingy != used_rod)
                 continue;
             await thingy.forceMove(location);
-            location.visible_message(span_danger(I18n.T("Tendrils lash out from [] and greedily drag [] inwards. You're probably never seeing [] again.", location, thingy, thingy)));
+            location.visible_message(span_danger(I18n.T(Tx.tendrils_lash_out_from_and_greedily_drag, location, thingy, thingy)));
         }
     }
 
@@ -117,7 +118,7 @@ public partial class datum_fish_source_dimensional_rift : datum_fish_source
     {
         Type random_arm_path = pick(subtypesof(typeof(obj_item_bodypart_arm))) as Type;
         obj_item_bodypart_arm random_arm = Dm.@new(random_arm_path, spawn_location) as obj_item_bodypart_arm;
-        spawn_location.visible_message(span_notice(I18n.T("A [] is snatched up from beneath the eldritch depths of []!", random_arm, spawn_location)));
+        spawn_location.visible_message(span_notice(I18n.T(Tx.a_is_snatched_up_from_beneath_the, random_arm, spawn_location)));
         return random_arm;
     }
 
@@ -130,7 +131,7 @@ public partial class datum_fish_source_dimensional_rift : datum_fish_source
         if (ishuman(user))
             human_user = (mob_living_carbon_human)user;
 
-        user.visible_message(span_danger(I18n.T("[] reels [] [] in, catching a glimpse into the world beyond!", user, user.p_their(), challenge.used_rod)), span_notice(I18n.T("You catch.. a glimpse into the workings of the Mansus itself!")));
+        user.visible_message(span_danger(I18n.T(Tx.reels_in_catching_a_glimpse_into_the, user, user.p_their(), challenge.used_rod)), span_notice(I18n.T(Tx.you_catch_a_glimpse_into_the_workings)));
         // Heretics that fish in the rift gain knowledge.
         if (IS_HERETIC(user))
         {
@@ -140,7 +141,7 @@ public partial class datum_fish_source_dimensional_rift : datum_fish_source
             // But only if it's an open rift
             if (fishfluence == null)
             {
-                to_chat(user, span_notice(I18n.T("You glimpse something fairly uninteresting.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_glimpse_something_fairly_uninteresti)));
                 return;
             }
             // GAP(heretic): /obj/effect/heretic_influence/proc/after_drain and /datum/antagonist/heretic/proc/adjust_knowledge_points
@@ -149,8 +150,8 @@ public partial class datum_fish_source_dimensional_rift : datum_fish_source
             datum_antagonist_heretic heretic_datum = GET_HERETIC(user);
             if (heretic_datum != null)
             {
-                to_chat(user, I18n.T("[] []", span_hear(I18n.T("You hear a whisper...")), span_mansus(I18n.T("THE HIGHER I RISE, THE MORE I FISH."))));
-                to_chat(user, span_boldnotice(I18n.T("Your infused rod improves your knowledge gain!")));
+                to_chat(user, I18n.T(Tx.text, span_hear(I18n.T(Tx.you_hear_a_whisper)), span_mansus(I18n.T(Tx.the_higher_i_rise_the_more_i))));
+                to_chat(user, span_boldnotice(I18n.T(Tx.your_infused_rod_improves_your_knowledge)));
             }
             return;
         }

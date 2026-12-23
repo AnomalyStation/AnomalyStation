@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_admin_smites_immerse;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,6 +20,6 @@ public partial class datum_smite_immerse : datum_smite
         await base.effect(user, target);
         await immerse_player(target as mob_living_carbon);
         Dm.output_to(target, sound("sound/misc/roleplay.ogg")); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
-        to_chat(target, span_boldnotice(I18n.T("Please roleplay appropriately, okay?")));
+        to_chat(target, span_boldnotice(I18n.T(Tx.please_roleplay_appropriately_okay)));
     }
 }

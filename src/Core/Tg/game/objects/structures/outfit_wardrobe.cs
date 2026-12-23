@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_outfit_wardrobe;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,7 +33,7 @@ public partial class obj_structure_outfit_wardrobe : obj_structure
 
         if (Dm.truthy(one_use) && HAS_TRAIT_FROM(human_user, TRAIT_WARDROBE_USED, wardrobe_id))
         {
-            to_chat(human_user, span_notice(I18n.T("You already picked an outfit!")));
+            to_chat(human_user, span_notice(I18n.T(Tx.you_already_picked_an_outfit)));
             return dot;
         }
 
@@ -58,7 +59,7 @@ public partial class obj_structure_outfit_wardrobe : obj_structure
 
         if (!Dm.truthy(Dm.length(display_classes)))
         {
-            to_chat(human_user, span_warning(I18n.T("There are no available outfits!")));
+            to_chat(human_user, span_warning(I18n.T(Tx.there_are_no_available_outfits)));
             return dot;
         }
 

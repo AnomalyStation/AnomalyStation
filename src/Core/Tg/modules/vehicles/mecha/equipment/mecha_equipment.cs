@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha_equipment_mecha_equipment;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class obj_item_mecha_parts_mecha_equipment : obj_item_mecha_parts
         {
             if (Dm.truthy(LAZYLEN(chassis.occupants)))
             {
-                to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_danger(I18n.T("[] is destroyed!", this))));
+                to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_danger(I18n.T(Tx.is_destroyed, this))));
                 playsound(chassis, destroy_sound, 50);
             }
             Waiting.NoSleep(detach(get_turf(this) as atom));
@@ -44,7 +45,7 @@ public partial class obj_item_mecha_parts_mecha_equipment : obj_item_mecha_parts
             if (Dm.truthy(await special_attaching_interaction(attach_right, M, user)))
                 return ITEM_INTERACT_SUCCESS; //The rest is handled in the special interactions proc
             await attach(M, attach_right);
-            user.visible_message(span_notice(I18n.T("[] attaches [] to [].", user, this, M)), span_notice(I18n.T("You attach [] to [].", this, M)));
+            user.visible_message(span_notice(I18n.T(Tx.attaches_to, user, this, M)), span_notice(I18n.T(Tx.you_attach_to, this, M)));
             return ITEM_INTERACT_SUCCESS;
         }
         return ITEM_INTERACT_BLOCKING;
@@ -74,11 +75,11 @@ public partial class obj_item_mecha_parts_mecha_equipment : obj_item_mecha_parts
         else if (Dm.eq(action, "repair"))
         {
             ui.close(); // allow watching for baddies and the ingame effects
-            chassis.balloon_alert(usr, I18n.T("starting repair"));
+            chassis.balloon_alert(usr, I18n.T(Tx.starting_repair));
             while (Dm.truthy(await do_after(usr, 1 * SECONDS, chassis)) && Dm.num(get_integrity()) < Dm.num(max_integrity))
                 await repair_damage(30);
             if (Dm.eq(get_integrity(), max_integrity))
-                balloon_alert(usr, I18n.T("repair complete"));
+                balloon_alert(usr, I18n.T(Tx.repair_complete));
             dot = FALSE;
         }
         object result = await handle_ui_act(action, @params, ui, state);
@@ -115,12 +116,12 @@ public partial class obj_item_mecha_parts_mecha_equipment : obj_item_mecha_parts
             return FALSE;
         if (Dm.truthy(chassis.equipment_disabled))
         {
-            to_chat(chassis.occupants, span_warning(I18n.T("Error -- Equipment control unit is unresponsive.")));
+            to_chat(chassis.occupants, span_warning(I18n.T(Tx.error_equipment_control_unit_is_unrespon)));
             return FALSE;
         }
         if (Dm.num(get_integrity()) <= 1)
         {
-            to_chat(chassis.occupants, span_warning(I18n.T("Error -- Equipment critically damaged.")));
+            to_chat(chassis.occupants, span_warning(I18n.T(Tx.error_equipment_critically_damaged)));
             return FALSE;
         }
         if (Dm.truthy(TIMER_COOLDOWN_RUNNING(chassis, COOLDOWN_MECHA_EQUIPMENT(type))))
@@ -185,7 +186,7 @@ public partial class obj_item_mecha_parts_mecha_equipment : obj_item_mecha_parts
         attach_right ??= FALSE;
         if (!Dm.truthy(Dm.bitand(mech_flags, mech.mech_type)))
         {
-            to_chat(user, span_warning(I18n.T("\\The [] is incompatible with []!", this, mech)));
+            to_chat(user, span_warning(I18n.T(Tx.is_incompatible_with, this, mech)));
             return FALSE;
         }
         if (Dm.eq(equipment_slot, MECHA_WEAPON))
@@ -195,7 +196,7 @@ public partial class obj_item_mecha_parts_mecha_equipment : obj_item_mecha_parts
                 // We need to check for length in case a mech doesn't support any arm attachments at all
                 if ((mech.equip_by_category[MECHA_R_ARM] != null || !Dm.truthy(mech.max_equip_by_category[MECHA_R_ARM])) && !Dm.truthy(Waiting.NoSleep(special_attaching_interaction(attach_right, mech, user, TRUE))))
                 {
-                    to_chat(user, span_warning(I18n.T("\\The []'s right arm is full![]", mech, Dm.truthy(mech.equip_by_category[MECHA_L_ARM]) || !Dm.truthy(mech.max_equip_by_category[MECHA_L_ARM]) ? "" : I18n.T(" Try left arm!"))));
+                    to_chat(user, span_warning(I18n.T(Tx.s_right_arm_is_full, mech, Dm.truthy(mech.equip_by_category[MECHA_L_ARM]) || !Dm.truthy(mech.max_equip_by_category[MECHA_L_ARM]) ? "" : I18n.T(Tx.try_left_arm))));
                     return FALSE;
                 }
             }
@@ -203,7 +204,7 @@ public partial class obj_item_mecha_parts_mecha_equipment : obj_item_mecha_parts
             {
                 if ((mech.equip_by_category[MECHA_L_ARM] != null || !Dm.truthy(mech.max_equip_by_category[MECHA_L_ARM])) && !Dm.truthy(Waiting.NoSleep(special_attaching_interaction(attach_right, mech, user, TRUE))))
                 {
-                    to_chat(user, span_warning(I18n.T("\\The []'s left arm is full![]", mech, Dm.truthy(mech.equip_by_category[MECHA_R_ARM]) || !Dm.truthy(mech.max_equip_by_category[MECHA_R_ARM]) ? "" : I18n.T(" Try right arm!"))));
+                    to_chat(user, span_warning(I18n.T(Tx.s_left_arm_is_full, mech, Dm.truthy(mech.equip_by_category[MECHA_R_ARM]) || !Dm.truthy(mech.max_equip_by_category[MECHA_R_ARM]) ? "" : I18n.T(Tx.try_right_arm))));
                     return FALSE;
                 }
             }
@@ -216,7 +217,7 @@ public partial class obj_item_mecha_parts_mecha_equipment : obj_item_mecha_parts
             {
                 if (type == equipment.type)
                 {
-                    to_chat(user, span_warning(I18n.T("You can't stack more of this item ontop itself!")));
+                    to_chat(user, span_warning(I18n.T(Tx.you_cant_stack_more_of_this_item)));
                     return FALSE;
                 }
             }
@@ -224,7 +225,7 @@ public partial class obj_item_mecha_parts_mecha_equipment : obj_item_mecha_parts
 
         if (Dm.eq(length(mech.equip_by_category[equipment_slot]), mech.max_equip_by_category[equipment_slot]))
         {
-            to_chat(user, span_warning(I18n.T("This equipment slot is already full!")));
+            to_chat(user, span_warning(I18n.T(Tx.this_equipment_slot_is_already_full)));
             return FALSE;
         }
         return TRUE;

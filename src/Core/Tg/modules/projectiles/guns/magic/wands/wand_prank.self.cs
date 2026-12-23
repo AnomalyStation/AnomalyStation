@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_magic_wands_wand_prank_self;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class obj_item_gun_magic_wand_prank : obj_item_gun_magic_wand
     {
         charges--;
         playsound(user, fire_sound, 50, TRUE);
-        user.visible_message(I18n.T("[] covers [] with magical lube!", user, user.p_themselves()));
+        user.visible_message(I18n.T(Tx.covers_with_magical_lube, user, user.p_themselves()));
         var lube = Dm.@new<datum_reagents>(40);
         await lube.add_reagent(typeof(datum_reagent_lube), 40);
         lube.my_atom = get_turf(user);

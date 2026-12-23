@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_nukeop_outfits;
 
 namespace Anomaly.Core.Tg;
 
@@ -65,7 +66,7 @@ public partial class datum_outfit_syndicate_reinforcement : datum_outfit_syndica
         await base.post_equip(H, visuals_only);
         if (Dm.truthy(visuals_only))
             return;
-        to_chat(H, span_notice(I18n.T("You're an agent of [], sent to accompany the nuclear squad on their mission. Support your allies, and remember: Down with Nanotrasen.", faction)));
+        to_chat(H, span_notice(I18n.T(Tx.youre_an_agent_of_sent_to_accompany, faction)));
     }
 }
 

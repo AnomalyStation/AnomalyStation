@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_effect_remover;
 
 namespace Anomaly.Core.Tg;
 
@@ -87,7 +88,7 @@ public partial class datum_component_effect_remover : datum_component
 
         if (HAS_TRAIT(target, TRAIT_ILLUSORY_EFFECT))
         {
-            to_chat(user, span_notice(I18n.T("You pass [] through the [], but nothing seems to happen. Is it really even there?", parent, target)));
+            to_chat(user, span_notice(I18n.T(Tx.you_pass_through_the_but_nothing_seems, parent, target)));
             return NONE;
         }
 

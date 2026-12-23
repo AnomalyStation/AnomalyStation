@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_holiday_nth_week;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,7 +48,7 @@ public partial class datum_holiday_nth_week : datum_holiday
 public partial class datum_holiday_nth_week_mother : datum_holiday_nth_week
 {
     // tg: code/modules/holiday/nth_week.dm:52
-    public override object greet() => I18n.T("Happy Mother's Day in most of the Americas, Asia, and Oceania!");
+    public override object greet() => I18n.T(Tx.happy_mothers_day_in_most_of_the);
 }
 
 // tg: code/modules/holiday/nth_week.dm:67  (a /datum/holiday/beer of its own beside /datum/holiday/nth_week/beer, as tg writes it)

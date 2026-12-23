@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_shuttle_mobile_port_variants_emergency_emergency_console;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,10 +45,10 @@ public partial class obj_machinery_computer_emergency_shuttle : obj_machinery_co
             Dm.append(ref dot, span_danger("Security systems present on console. Any unauthorized tampering will result in an emergency announcement."));
         if (Dm.truthy(user?.mind?.get_hijack_speed()))
         {
-            Dm.append(ref dot, span_danger(I18n.T("Alt click on this to attempt to hijack the shuttle. This will take multiple tries (current: stage []/[]).", (SSshuttle.emergency as obj_docking_port_mobile_emergency).hijack_status, HIJACK_COMPLETED)));
-            Dm.append(ref dot, span_notice(I18n.T("It will take you [] seconds to reprogram a stage of the shuttle's navigational firmware, and the console will undergo automated timed lockout for [] seconds after each stage.", hijack_stage_time * Dm.num(user.mind.get_hijack_speed()) / 10, hijack_stage_cooldown / 10)));
+            Dm.append(ref dot, span_danger(I18n.T(Tx.alt_click_on_this_to_attempt_to, (SSshuttle.emergency as obj_docking_port_mobile_emergency).hijack_status, HIJACK_COMPLETED)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_will_take_you_seconds_to_reprogram, hijack_stage_time * Dm.num(user.mind.get_hijack_speed()) / 10, hijack_stage_cooldown / 10)));
             if (Dm.truthy(hijack_announce))
-                Dm.append(ref dot, span_warning(I18n.T("It is probably best to fortify your position as to be uninterrupted during the attempt, given the automatic announcements..")));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.it_is_probably_best_to_fortify_your)));
         }
         return dot;
     }
@@ -295,7 +296,7 @@ public partial class obj_machinery_computer_emergency_shuttle : obj_machinery_co
             return null;
         if (HAS_TRAIT(user, TRAIT_HANDS_BLOCKED))
         {
-            to_chat(user, span_warning(I18n.T("You need your hands free before you can manipulate [].", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_your_hands_free_before_you, this)));
             return null;
         }
         area my_area = get_area(this) as area;
@@ -306,12 +307,12 @@ public partial class obj_machinery_computer_emergency_shuttle : obj_machinery_co
         }
         if (!Dm.truthy(user?.mind?.get_hijack_speed()))
         {
-            to_chat(user, span_warning(I18n.T("You manage to open a user-mode shell on [], and hundreds of lines of debugging output fly through your vision. It is probably best to leave this alone.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_manage_to_open_a_user_mode, this)));
             return null;
         }
         if (!datum_controller_subsystem_shuttle.EMERGENCY_AT_LEAST_DOCKED()) // prevent advancing hijack stages on BYOS shuttles until the shuttle has "docked"
         {
-            to_chat(user, span_warning(I18n.T("The flight plans for the shuttle haven't been loaded yet, you can't hack this right now.")));
+            to_chat(user, span_warning(I18n.T(Tx.the_flight_plans_for_the_shuttle_havent)));
             return null;
         }
         if (hijack_hacking == TRUE)
@@ -319,7 +320,7 @@ public partial class obj_machinery_computer_emergency_shuttle : obj_machinery_co
         obj_docking_port_mobile_emergency emergency = SSshuttle.emergency as obj_docking_port_mobile_emergency;
         if (emergency.hijack_status >= HIJACK_COMPLETED)
         {
-            to_chat(user, span_warning(I18n.T("The emergency shuttle is already loaded with a corrupt navigational payload. What more do you want from it?")));
+            to_chat(user, span_warning(I18n.T(Tx.the_emergency_shuttle_is_already_loaded)));
             return null;
         }
         if (hijack_last_stage_increase >= Dm.num(world.time) - hijack_stage_cooldown)
@@ -328,7 +329,7 @@ public partial class obj_machinery_computer_emergency_shuttle : obj_machinery_co
             return null;
         }
         hijack_hacking = TRUE;
-        to_chat(user, span_boldwarning(I18n.T("You [] to override []'s navigational protocols.", emergency.hijack_status == HIJACK_NOT_BEGUN ? I18n.T("begin") : I18n.T("continue"), this)));
+        to_chat(user, span_boldwarning(I18n.T(Tx.you_to_override_s_navigational_protocols, emergency.hijack_status == HIJACK_NOT_BEGUN ? I18n.T(Tx.begin) : I18n.T(Tx.@continue), this)));
         await say("Software override initiated.");
         turf console_hijack_turf = get_turf(this);
 
@@ -342,10 +343,10 @@ public partial class obj_machinery_computer_emergency_shuttle : obj_machinery_co
             message_admins(Dm.text("[] has hijacked [] in [].  Hijack stage increased to stage [] out of [].", ADMIN_LOOKUPFLW(user), this, ADMIN_VERBOSEJMP(console_hijack_turf), (SSshuttle.emergency as obj_docking_port_mobile_emergency)?.hijack_status, HIJACK_COMPLETED));
             user.log_message(Dm.text("has hijacked []. Hijack stage increased to stage [] out of [].", this, (SSshuttle.emergency as obj_docking_port_mobile_emergency)?.hijack_status, HIJACK_COMPLETED), LOG_GAME);
             dot = TRUE;
-            to_chat(user, span_notice(I18n.T("You reprogram some of []'s programming, putting it on timeout for [] seconds.", this, hijack_stage_cooldown / 10)));
+            to_chat(user, span_notice(I18n.T(Tx.you_reprogram_some_of_s_programming_putt, this, hijack_stage_cooldown / 10)));
             visible_message(
-                span_warning(I18n.T("[] appears to be tampering with [].", user.name, this)),
-                blind_message: span_hear(I18n.T("You hear someone tapping computer keys.")),
+                span_warning(I18n.T(Tx.appears_to_be_tampering_with, user.name, this)),
+                blind_message: span_hear(I18n.T(Tx.you_hear_someone_tapping_computer_keys)),
                 vision_distance: COMBAT_MESSAGE_RANGE,
                 ignored_mobs: user);
         }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mod_modules_modules_general;
 
 namespace Anomaly.Core.Tg;
 
@@ -72,11 +73,11 @@ public partial class obj_item_mod_module_storage : obj_item_mod_module
             return;
         if (!Dm.truthy(atom_storage?.attempt_insert(mod.wearer.s_store, mod.wearer, @override: TRUE)))
         {
-            balloon_alert(mod.wearer, I18n.T("storage failed!"));
-            to_chat(mod.wearer, span_warning(I18n.T("[] fails to store [] inside itself!", this, mod.wearer.s_store)));
+            balloon_alert(mod.wearer, I18n.T(Tx.storage_failed));
+            to_chat(mod.wearer, span_warning(I18n.T(Tx.fails_to_store_inside_itself, this, mod.wearer.s_store)));
             return;
         }
-        to_chat(mod.wearer, span_notice(I18n.T("[] stores [] inside itself.", this, mod.wearer.s_store)));
+        to_chat(mod.wearer, span_notice(I18n.T(Tx.stores_inside_itself, this, mod.wearer.s_store)));
         await mod.wearer.temporarilyRemoveItemFromInventory(mod.wearer.s_store);
     }
 }
@@ -132,7 +133,7 @@ public partial class obj_item_mod_module_jetpack : obj_item_mod_module
     public override object get_configuration(mob user = null)
     {
         DmList dot = base.get_configuration(user) as DmList;
-        dot["stabilizers"] = add_ui_configuration(I18n.T("Stabilizers"), "bool", stabilize);
+        dot["stabilizers"] = add_ui_configuration(I18n.T(Tx.stabilizers), "bool", stabilize);
         return dot;
     }
 
@@ -186,10 +187,10 @@ public partial class obj_item_mod_module_jump_jet : obj_item_mod_module
     {
         if (Dm.truthy(DOING_INTERACTION(mod.wearer, mod.wearer)))
         {
-            balloon_alert(activator, I18n.T("busy!"));
+            balloon_alert(activator, I18n.T(Tx.busy));
             return null;
         }
-        balloon_alert(mod.wearer, I18n.T("launching..."));
+        balloon_alert(mod.wearer, I18n.T(Tx.launching));
         mod.wearer.Shake(duration: 1 * SECONDS);
         if (!Dm.truthy(await do_after(mod.wearer, 1 * SECONDS, target: mod.wearer)))
         {
@@ -200,7 +201,7 @@ public partial class obj_item_mod_module_jump_jet : obj_item_mod_module
         await mod.wearer.apply_status_effect(typeof(datum_status_effect_jump_jet));
         turf launch_from = get_turf(mod.wearer);
         if (Dm.truthy(await mod.wearer.zMove(UP, z_move_flags: ZMOVE_CHECK_PULLS)))
-            launch_from.visible_message(span_warning(I18n.T("[] rockets into the air!", mod.wearer)));
+            launch_from.visible_message(span_warning(I18n.T(Tx.rockets_into_the_air, mod.wearer)));
         Dm.@new<obj_effect_temp_visual_jet_plume>(launch_from);
 
         obj_item_mod_module_jetpack linked_jetpack = Dm.locate<obj_item_mod_module_jetpack>(mod.modules);
@@ -260,9 +261,9 @@ public partial class obj_item_mod_module_status_readout : obj_item_mod_module
     public override object get_configuration(mob user = null)
     {
         DmList dot = base.get_configuration(user) as DmList;
-        dot["display_detailed_vitals"] = add_ui_configuration(I18n.T("Detailed Vitals"), "bool", display_detailed_vitals);
-        dot["display_dna"] = add_ui_configuration(I18n.T("DNA Information"), "bool", display_dna);
-        dot["sensor_boost"] = add_ui_configuration(I18n.T("Suit Sensor Booster"), "bool", sensor_boost);
+        dot["display_detailed_vitals"] = add_ui_configuration(I18n.T(Tx.detailed_vitals), "bool", display_detailed_vitals);
+        dot["display_dna"] = add_ui_configuration(I18n.T(Tx.dna_information), "bool", display_dna);
+        dot["sensor_boost"] = add_ui_configuration(I18n.T(Tx.suit_sensor_booster), "bool", sensor_boost);
         return dot;
     }
 
@@ -468,8 +469,8 @@ public partial class obj_item_mod_module_flashlight : obj_item_mod_module
     public override object get_configuration(mob user = null)
     {
         DmList dot = base.get_configuration(user) as DmList;
-        dot["light_color"] = add_ui_configuration(I18n.T("Light Color"), "color", light_color);
-        dot["light_range"] = add_ui_configuration(I18n.T("Light Range"), "number", light_range);
+        dot["light_color"] = add_ui_configuration(I18n.T(Tx.light_color), "color", light_color);
+        dot["light_range"] = add_ui_configuration(I18n.T(Tx.light_range), "number", light_range);
         return dot;
     }
 
@@ -478,12 +479,12 @@ public partial class obj_item_mod_module_flashlight : obj_item_mod_module
     {
         if (Dm.eq(key, "light_color"))
         {
-            value = await tgui_color_picker(usr, I18n.T("Pick new light color"), I18n.T("Flashlight Color"));
+            value = await tgui_color_picker(usr, I18n.T(Tx.pick_new_light_color), I18n.T(Tx.flashlight_color));
             if (!Dm.truthy(value))
                 return;
             if (Dm.truthy(is_color_dark(value, 50)))
             {
-                balloon_alert(mod.wearer, I18n.T("too dark!"));
+                balloon_alert(mod.wearer, I18n.T(Tx.too_dark));
                 return;
             }
             set_light_color(value);
@@ -516,12 +517,12 @@ public partial class obj_item_mod_module_dispenser : obj_item_mod_module
     {
         if (Dm.truthy(dispense_time) && !Dm.truthy(await do_after(mod.wearer, dispense_time, target: mod)))
         {
-            balloon_alert(mod.wearer, I18n.T("interrupted!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.interrupted));
             return FALSE;
         }
         obj_item dispensed = Dm.@new(dispense_type, mod.wearer.loc) as obj_item;
         await mod.wearer.put_in_hands(dispensed);
-        balloon_alert(activator, I18n.T("[] dispensed", dispensed));
+        balloon_alert(activator, I18n.T(Tx.dispensed, dispensed));
         playsound(this, Dm.resource("sound/machines/click.ogg"), 100, TRUE);
         await drain_power(use_energy_cost);
         return dispensed;
@@ -563,9 +564,9 @@ public partial class obj_item_mod_module_longfall : obj_item_mod_module
 
         mod.wearer.visible_message(
             span_notice(extreme_fall
-                ? I18n.T("[] lands on [] safely, but barely manages to stay on [] feet.", mod.wearer, fell_on, p_their())
-                : I18n.T("[] lands on [] safely, and quite stylishly on [] feet.", mod.wearer, fell_on, p_their())),
-            span_notice(I18n.T("[] protects you from the damage!", this))
+                ? I18n.T(Tx.lands_on_safely_but_barely_manages_to, mod.wearer, fell_on, p_their())
+                : I18n.T(Tx.lands_on_safely_and_quite_stylishly_on, mod.wearer, fell_on, p_their())),
+            span_notice(I18n.T(Tx.protects_you_from_the_damage, this))
         );
         return Dm.bitor(Dm.bitor(ZIMPACT_CANCEL_DAMAGE, ZIMPACT_NO_MESSAGE), ZIMPACT_NO_SPIN);
     }
@@ -579,7 +580,7 @@ public partial class obj_item_mod_module_thermal_regulator : obj_item_mod_module
     public override object get_configuration(mob user = null)
     {
         DmList dot = base.get_configuration(user) as DmList;
-        dot["temperature_setting"] = add_ui_configuration(I18n.T("Temperature"), "number", temperature_setting - T0C);
+        dot["temperature_setting"] = add_ui_configuration(I18n.T(Tx.temperature), "number", temperature_setting - T0C);
         return dot;
     }
 
@@ -626,7 +627,7 @@ public partial class obj_item_mod_module_dna_lock : obj_item_mod_module
     public override async DmTask<object> on_use(mob activator = null)
     {
         dna = mod.wearer.dna.unique_enzymes;
-        balloon_alert(activator, I18n.T("dna updated"));
+        balloon_alert(activator, I18n.T(Tx.dna_updated));
         await drain_power(use_energy_cost);
         return null;
     }
@@ -654,7 +655,7 @@ public partial class obj_item_mod_module_dna_lock : obj_item_mod_module
         mob_living_carbon carbon_user = user as mob_living_carbon;
         if (!Dm.truthy(dna) || (Dm.truthy(carbon_user.has_dna()) && Dm.eq(carbon_user.dna.unique_enzymes, dna)))
             return TRUE;
-        balloon_alert(user, I18n.T("dna locked!"));
+        balloon_alert(user, I18n.T(Tx.dna_locked));
         return FALSE;
     }
 
@@ -933,11 +934,11 @@ public partial class obj_item_mod_module_recycler : obj_item_mod_module
     {
         if (Dm.truthy(await container.retrieve_all(target)))
         {
-            balloon_alert(mod.wearer, I18n.T("material dispensed"));
+            balloon_alert(mod.wearer, I18n.T(Tx.material_dispensed));
             playsound(this, Dm.resource("sound/machines/microwave/microwave-end.ogg"), 50, TRUE);
             return;
         }
-        balloon_alert(mod.wearer, I18n.T("not enough material"));
+        balloon_alert(mod.wearer, I18n.T(Tx.not_enough_material));
         playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, TRUE);
     }
 
@@ -965,13 +966,13 @@ public partial class obj_item_mod_module_recycler_donk : obj_item_mod_module_rec
     {
         if (!Dm.truthy(await container.use_amount_mat(required_amount, typeof(datum_material_iron))))
         {
-            balloon_alert(mod.wearer, I18n.T("not enough material"));
+            balloon_alert(mod.wearer, I18n.T(Tx.not_enough_material));
             playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, TRUE);
             return;
         }
         obj_item_ammo_box product = Dm.@new(ammobox_type, target) as obj_item_ammo_box;
         await attempt_insert_storage(product);
-        balloon_alert(mod.wearer, I18n.T("ammo box dispensed."));
+        balloon_alert(mod.wearer, I18n.T(Tx.ammo_box_dispensed));
         playsound(this, Dm.resource("sound/machines/microwave/microwave-end.ogg"), 50, TRUE);
     }
 }
@@ -992,12 +993,12 @@ public partial class obj_item_mod_module_fishing_glove : obj_item_mod_module
     {
         if (held_item == null && equipped != null)
         {
-            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Remove rod");
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.remove_rod);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (istype(held_item, typeof(obj_item_fishing_rod)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Insert rod");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_rod);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return null;
@@ -1007,9 +1008,9 @@ public partial class obj_item_mod_module_fishing_glove : obj_item_mod_module
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_info(I18n.T("You can [] the modsuit gloves to open the fishing rod interface once attached and activated.", EXAMINE_HINT(I18n.T("right-click")))));
+        Dm.append(ref dot, span_info(I18n.T(Tx.you_can_the_modsuit_gloves_to_open, EXAMINE_HINT(I18n.T(Tx.right_click)))));
         if (equipped != null)
-            Dm.append(ref dot, span_info(I18n.T("it has a [] installed. [] to remove it.", icon2html(equipped, user), EXAMINE_HINT(I18n.T("Right-Click")))));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_has_a_installed_to_remove_it, icon2html(equipped, user), EXAMINE_HINT(I18n.T(Tx.right_click_2)))));
         return dot;
     }
 
@@ -1020,11 +1021,11 @@ public partial class obj_item_mod_module_fishing_glove : obj_item_mod_module
             return await base.item_interaction(user, tool, modifiers, __extra);
         // tg's own: neither failure returns, so the rod is still taken in after the first and its alert after the second
         if (equipped != null)
-            balloon_alert(user, I18n.T("already has rod!"));
+            balloon_alert(user, I18n.T(Tx.already_has_rod));
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
-            user.balloon_alert(user, I18n.T("it's stuck!"));
+            user.balloon_alert(user, I18n.T(Tx.its_stuck));
         equipped = tool as obj_item_fishing_rod;
-        balloon_alert(user, I18n.T("rod inserted"));
+        balloon_alert(user, I18n.T(Tx.rod_inserted));
         playsound(this, Dm.resource("sound/items/click.ogg"), 50, TRUE);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -1038,7 +1039,7 @@ public partial class obj_item_mod_module_fishing_glove : obj_item_mod_module
         if (equipped == null)
             return dot;
         await user.put_in_hands(equipped);
-        balloon_alert(user, I18n.T("rod removed"));
+        balloon_alert(user, I18n.T(Tx.rod_removed));
         playsound(this, Dm.resource("sound/items/click.ogg"), 50, TRUE);
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
     }

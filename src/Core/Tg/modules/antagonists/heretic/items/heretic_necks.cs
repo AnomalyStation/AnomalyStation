@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_items_heretic_necks;
 
 namespace Anomaly.Core.Tg;
 
@@ -82,7 +83,7 @@ public partial class obj_item_clothing_neck_heretic_focus_crimson_medallion : ob
             team_color = (string)pick(COLOR_CULT_RED, COLOR_GREEN);
 
         user.add_traits(Dm.list(TRAIT_MANSUS_TOUCHED, TRAIT_BLOOD_FOUNTAIN), REF(this));
-        to_chat(user, span_alert(I18n.T("Your heart takes on a strange yet soothing irregular rhythm, and your blood feels significantly less viscous than it used to be. You're not sure if that's a good thing.")));
+        to_chat(user, span_alert(I18n.T(Tx.your_heart_takes_on_a_strange_yet)));
         component = await user.AddComponent(
             typeof(datum_component_aura_healing),
             3, FALSE, 1, 1, null, 5, null, 2, null, null, 0.6f, TRAIT_MANSUS_TOUCHED, team_color) as datum_component;
@@ -98,7 +99,7 @@ public partial class obj_item_clothing_neck_heretic_focus_crimson_medallion : ob
             return dot;
 
         if (HAS_TRAIT_FROM(user, TRAIT_MANSUS_TOUCHED, REF(this)))
-            to_chat(user, span_notice(I18n.T("Your heart and blood return to their regular old rhythm and flow.")));
+            to_chat(user, span_notice(I18n.T(Tx.your_heart_and_blood_return_to_their)));
 
         if (Dm.truthy(IS_HERETIC_OR_MONSTER(user)) && Dm.truthy(active))
         {
@@ -128,10 +129,10 @@ public partial class obj_item_clothing_neck_heretic_focus_crimson_medallion : ob
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
         object dot = await base.attack_self(user, modifiers, __extra);
-        to_chat(user, span_danger(I18n.T("You start tightly squeezing []...", this)));
+        to_chat(user, span_danger(I18n.T(Tx.you_start_tightly_squeezing, this)));
         if (!Dm.truthy(await do_after(user, 1.25f * SECONDS, this)))
             return dot;
-        to_chat(user, span_danger(I18n.T("[] explodes into a shower of gore and blood, drenching your arm. You can feel the blood seeping into your skin. You inmediately feel better, but soon, the feeling turns hollow as your veins itch.", this)));
+        to_chat(user, span_danger(I18n.T(Tx.explodes_into_a_shower_of_gore_and, this)));
         Dm.@new<obj_effect_gibspawner_generic>(get_turf(this));
         var living = (mob_living)user;
         float heal_amt = Dm.num(await living.adjust_brute_loss(-50));
@@ -156,14 +157,14 @@ public partial class obj_item_clothing_neck_heretic_focus_crimson_medallion : ob
         bool magic_dude = false;
         if (Dm.truthy(IS_CULTIST(user)))
         {
-            Dm.append(ref dot, span_cult_bold(I18n.T("This focus will allow you to store one extra spell and halve the empowering time, alongside providing a small regenerative effect.")));
+            Dm.append(ref dot, span_cult_bold(I18n.T(Tx.this_focus_will_allow_you_to_store)));
             magic_dude = true;
         }
         if (Dm.truthy(IS_HERETIC_OR_MONSTER(user)))
             magic_dude = true;
 
         if (magic_dude)
-            Dm.append(ref dot, span_red(I18n.T("You can also squeeze it to recover a large amount of health quickly, at a cost...")));
+            Dm.append(ref dot, span_red(I18n.T(Tx.you_can_also_squeeze_it_to_recover)));
         return dot;
     }
 }
@@ -203,7 +204,7 @@ public partial class obj_item_clothing_neck_moon_amulet : obj_item_clothing_neck
     {
         object dot = await base.examine(user, __extra);
         if (IS_HERETIC(user))
-            Dm.append(ref dot, span_notice(I18n.T("Wearing this amulet increases your healing speed by 50%.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.wearing_this_amulet_increases_your_heali)));
         return dot;
     }
 
@@ -287,7 +288,7 @@ public partial class obj_item_clothing_neck_moon_amulet : obj_item_clothing_neck
         var living_user = (mob_living)user;
         if (!IS_HERETIC_OR_MONSTER(living_user))
         {
-            living_user.balloon_alert(living_user, I18n.T("you feel a presence watching you"));
+            living_user.balloon_alert(living_user, I18n.T(Tx.you_feel_a_presence_watching_you));
             await living_user.add_mood_event("Moon Amulet Insanity", typeof(datum_mood_event_amulet_insanity));
             await living_user.mob_mood.adjust_sanity(-50);
             return FALSE;
@@ -304,12 +305,12 @@ public partial class obj_item_clothing_neck_moon_amulet : obj_item_clothing_neck
         var human_target = (mob_living_carbon_human)target;
         if (IS_HERETIC_OR_MONSTER(human_target))
         {
-            living_user.balloon_alert(living_user, I18n.T("resists effects!"));
+            living_user.balloon_alert(living_user, I18n.T(Tx.resists_effects));
             return FALSE;
         }
         if (human_target.has_status_effect(typeof(datum_status_effect_moon_slept)) != null || human_target.has_status_effect(typeof(datum_status_effect_moon_converted)) != null)
         {
-            human_target.balloon_alert(living_user, I18n.T("causing damage!"));
+            human_target.balloon_alert(living_user, I18n.T(Tx.causing_damage));
             await human_target.adjust_organ_loss(ORGAN_SLOT_BRAIN, 25);
             return FALSE;
         }
@@ -319,7 +320,7 @@ public partial class obj_item_clothing_neck_moon_amulet : obj_item_clothing_neck
             return FALSE;
         if (Dm.num(human_target.mob_mood.sanity_level) < sanity_threshold)
         {
-            human_target.balloon_alert(living_user, I18n.T("their mind is too strong!"));
+            human_target.balloon_alert(living_user, I18n.T(Tx.their_mind_is_too_strong));
             await human_target.add_mood_event("Moon Amulet Insanity", typeof(datum_mood_event_amulet_insanity));
             await human_target.mob_mood.adjust_sanity(-sanity_damage);
         }
@@ -327,12 +328,12 @@ public partial class obj_item_clothing_neck_moon_amulet : obj_item_clothing_neck
         {
             if (HAS_TRAIT(target, TRAIT_MINDSHIELD))
             {
-                human_target.balloon_alert(living_user, I18n.T("their mind almost bends but something protects it!"));
+                human_target.balloon_alert(living_user, I18n.T(Tx.their_mind_almost_bends_but_something_pr));
                 await human_target.apply_status_effect(typeof(datum_status_effect_moon_slept));
                 return TRUE;
             }
             user.SEND_SIGNAL(COMSIG_MOB_APPLIED_MOONLIGHT_AMULET, Dm.list(user, target));
-            human_target.balloon_alert(living_user, I18n.T("their mind bends to see the truth!"));
+            human_target.balloon_alert(living_user, I18n.T(Tx.their_mind_bends_to_see_the_truth));
             await human_target.apply_status_effect(typeof(datum_status_effect_moon_converted));
             living_user.log_message(Dm.text("made [] insane.", human_target), LOG_GAME);
             human_target.log_message(Dm.text("was driven insane by []", living_user), LOG_GAME);
@@ -374,15 +375,15 @@ public partial class obj_item_clothing_neck_moon_amulet : obj_item_clothing_neck
     public virtual object modify_attack_message(obj_item weapon = null, mob_living victim = null, mob_living attacker = null)
     {
         DmList attack_list = Dm.list(
-            I18n.T("You sweep [] towards [], splitting [] image in two.", weapon, victim, victim.p_Their()),
-            I18n.T("You strike [] with [], spilling forth a cascade from within. Immaculate.", victim, weapon),
-            I18n.T("As it bite deep, your [] unburdens [] of unneeded thought.", weapon, victim));
+            I18n.T(Tx.you_sweep_towards_splitting_image_in_two, weapon, victim, victim.p_Their()),
+            I18n.T(Tx.you_strike_with_spilling_forth_a_cascade, victim, weapon),
+            I18n.T(Tx.as_it_bite_deep_your_unburdens_of, weapon, victim));
         to_chat(attacker, span_danger(Dm.str(pick(attack_list))));
 
         DmList victim_list = Dm.list(
-            I18n.T("You are struck by [], but the [] tears away something more than parts of your body.", attacker, weapon),
-            I18n.T("You see an arch of light as []'s [] twists towards you, and you see the world briefly in tetrachrome.", attacker, weapon),
-            I18n.T("As [] carves into you with [], you lose something deep within. The agony is worse than any wound.", attacker, weapon));
+            I18n.T(Tx.you_are_struck_by_but_the_tears, attacker, weapon),
+            I18n.T(Tx.you_see_an_arch_of_light_as, attacker, weapon),
+            I18n.T(Tx.as_carves_into_you_with_you_lose, attacker, weapon));
         to_chat(victim, span_userdanger(Dm.str(pick(victim_list))));
         playsound(attacker, pick(possible_sounds), 40, TRUE);
         return SIGNAL_MESSAGE_MODIFIED;

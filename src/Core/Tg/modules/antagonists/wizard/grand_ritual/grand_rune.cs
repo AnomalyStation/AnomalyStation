@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.GlobalProcs;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_grand_ritual_grand_rune;
 
 namespace Anomaly.Core.Tg;
 
@@ -58,9 +59,9 @@ public partial class obj_effect_grand_rune : obj_effect
     {
         var areaName = (get_area(this) as area)?.name;
         if (potency >= GRAND_RITUAL_IMMINENT_FINALE_POTENCY)
-            priority_announce(I18n.T("Major anomalous fluctuations to local spacetime detected in: [].", areaName), I18n.T("Anomaly Alert"));
+            priority_announce(I18n.T(Tx.major_anomalous_fluctuations_to_local_sp, areaName), I18n.T(Tx.anomaly_alert));
         else if (potency >= GRAND_RITUAL_RUNES_WARNING_POTENCY)
-            priority_announce(I18n.T("Unusual anomalous energy fluctuations detected in: [].", areaName), I18n.T("Anomaly Alert"));
+            priority_announce(I18n.T(Tx.unusual_anomalous_energy_fluctuations_de, areaName), I18n.T(Tx.anomaly_alert));
     }
 
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_rune.dm:94
@@ -68,9 +69,9 @@ public partial class obj_effect_grand_rune : obj_effect
     {
         var lines = await base.examine(user, __extra) as DmList;
         if (times_invoked >= 3)
-            lines.Add(span_notice(I18n.T("Its power seems to have been expended.")));
+            lines.Add(span_notice(I18n.T(Tx.its_power_seems_to_have_been_expended)));
         else if (Dm.truthy(user?.mind?.has_antag_datum(typeof(datum_antagonist_wizard))))
-            lines.Add(span_notice(I18n.T("Invoke this rune [] more times to complete the ritual.", 3 - times_invoked)));
+            lines.Add(span_notice(I18n.T(Tx.invoke_this_rune_more_times_to_complete, 3 - times_invoked)));
         return lines;
     }
 
@@ -104,10 +105,10 @@ public partial class obj_effect_grand_rune : obj_effect
         try
         {
             await add_channel_effect(user);
-            user.balloon_alert(user, I18n.T("invoking rune..."));
+            user.balloon_alert(user, I18n.T(Tx.invoking_rune));
             if (!Dm.truthy(await do_after(user, invoke_time, this)))
             {
-                user.balloon_alert(user, I18n.T("interrupted!"));
+                user.balloon_alert(user, I18n.T(Tx.interrupted));
                 return;
             }
             times_invoked++;
@@ -120,7 +121,7 @@ public partial class obj_effect_grand_rune : obj_effect
             foreach (var wheel in Dm.each<obj_item_food_cheese_wheel>(sacrificed))
             {
                 await wheel.AddComponent(typeof(datum_component_haunted_item), spell_colour, 10 * SECONDS, 0,
-                    span_revenwarning(I18n.T("[] begins to float and twirl into the air as it becomes enveloped in otherworldly energies...", wheel)));
+                    span_revenwarning(I18n.T(Tx.begins_to_float_and_twirl_into_the, wheel)));
                 _addtimer(Dm.@new<datum_callback>(wheel, nameof(wheel.consume_cheese)), 10 * SECONDS);
             }
             cheese_sacrificed += sacrificed.len;
@@ -236,12 +237,12 @@ public partial class obj_effect_grand_rune : obj_effect
         var candidates = eligible_events(get_active_player_count(TRUE, TRUE, TRUE));
         if (candidates.len == 0)
         {
-            visible_message(span_notice(I18n.T("[] makes a sad whizzing noise.", this)));
+            visible_message(span_notice(I18n.T(Tx.makes_a_sad_whizzing_noise, this)));
             return;
         }
         var selected = (datum_round_event_control)Dm.pick(candidates);
         await selected.run_event(event_cause: "a Grand Ritual Rune");
-        to_chat(user, span_notice(I18n.T("Your released magic afflicts the crew: []!", selected.name)));
+        to_chat(user, span_notice(I18n.T(Tx.your_released_magic_afflicts_the_crew, selected.name)));
     }
 
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_rune.dm:180
@@ -265,11 +266,11 @@ public partial class obj_effect_grand_rune_finale : obj_effect_grand_rune
         var areaName = (get_area(this) as area)?.name;
         var message = dire_warnings_given switch
         {
-            0 => I18n.T("Large anomalous energy spike detected in: [].", areaName),
-            1 => I18n.T("Automatic causality stabilisation failed, recommend urgent intervention in: [].", areaName),
-            _ => I18n.T("Imminent local reality failure in: []. All crew please prepare to evacuate.", areaName),
+            0 => I18n.T(Tx.large_anomalous_energy_spike_detected_in, areaName),
+            1 => I18n.T(Tx.automatic_causality_stabilisation_failed, areaName),
+            _ => I18n.T(Tx.imminent_local_reality_failure_in_all_cr, areaName),
         };
-        priority_announce(message, I18n.T("Anomaly Alert"));
+        priority_announce(message, I18n.T(Tx.anomaly_alert));
         dire_warnings_given++;
     }
 
@@ -286,7 +287,7 @@ public partial class obj_effect_grand_rune_finale : obj_effect_grand_rune
         // DEVIATION(DV1019): after "Continuation" there is no finale_effect, and the rune invokes as a plain one.
         if (finale_effect != null && !Dm.truthy(finale_effect.available_after(STATION_TIME_PASSED())))
         {
-            to_chat(user, span_warning(I18n.T("The chosen grand finale will only be available in <b>[]</b>!", DisplayTimeText(finale_effect.minimum_time - STATION_TIME_PASSED()))));
+            to_chat(user, span_warning(I18n.T(Tx.the_chosen_grand_finale_will_only_be, DisplayTimeText(finale_effect.minimum_time - STATION_TIME_PASSED()))));
             return null;
         }
         return await base.interact(user, __extra);
@@ -309,7 +310,7 @@ public partial class obj_effect_grand_rune_finale : obj_effect_grand_rune
         var continuation = Dm.@new<datum_radial_menu_choice>();
         continuation.name = "Continuation";
         continuation.image = Dm.image(icon: "icons/mob/actions/actions_cult.dmi", icon_state: "draw");
-        continuation.info = I18n.T("The ultimate use of your gathered power! They will never expect you to continue to do exactly the same kind of thing you've been doing this whole time!");
+        continuation.info = I18n.T(Tx.the_ultimate_use_of_your_gathered_power);
         options[continuation.name] = continuation;
         var choiceName = await show_radial_menu(user, user, options, require_near: TRUE, tooltips: TRUE);
         if (!Dm.truthy(choiceName) || Dm.truthy(chosen_effect) || !Dm.truthy(await can_interact(user)))
@@ -317,8 +318,8 @@ public partial class obj_effect_grand_rune_finale : obj_effect_grand_rune
         var effectChosen = effects[choiceName] as datum_grand_finale;
         if (effectChosen != null && !Dm.truthy(effectChosen.available_after(STATION_TIME_PASSED())))
         {
-            to_chat(user, span_warning(I18n.T("The chosen grand finale will only be available in <b>[]</b>!", DisplayTimeText(effectChosen.minimum_time - STATION_TIME_PASSED()))));
-            to_chat(user, span_warning(I18n.T("Be patient, or select another option.")));
+            to_chat(user, span_warning(I18n.T(Tx.the_chosen_grand_finale_will_only_be, DisplayTimeText(effectChosen.minimum_time - STATION_TIME_PASSED()))));
+            to_chat(user, span_warning(I18n.T(Tx.be_patient_or_select_another_option)));
             return;
         }
         if (effectChosen == null && !Dm.eq(choiceName, continuation.name))

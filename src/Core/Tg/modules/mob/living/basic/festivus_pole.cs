@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_festivus_pole;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class mob_living_basic_festivus : mob_living_basic
         object dot = await base.attack_hand(user, modifiers, __extra);
         if (user is mob_living living_user && Dm.truthy(living_user.combat_mode))
             return dot;
-        visible_message(span_warning(I18n.T("[] crackles with static electricity!", this)));
+        visible_message(span_warning(I18n.T(Tx.crackles_with_static_electricity, this)));
         foreach (atom affected in Dm.each<atom>(range(2, get_turf(this))))
         {
             if (affected is obj_item_stock_parts_power_store_cell cell)

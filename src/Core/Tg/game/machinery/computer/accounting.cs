@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_accounting;
 
 namespace Anomaly.Core.Tg;
 
@@ -93,7 +94,7 @@ public partial class obj_machinery_computer_accounting : obj_machinery_computer
             case "paycheck_advance":
                 if (bank_account.paydays_to_skip < MAX_ADVANCES)
                 {
-                    await bank_account.payday(1, @event: I18n.T("Paycheck advance"));
+                    await bank_account.payday(1, @event: I18n.T(Tx.paycheck_advance));
                     bank_account.paydays_to_skip += 1;
                 }
                 return TRUE;
@@ -102,9 +103,9 @@ public partial class obj_machinery_computer_accounting : obj_machinery_computer
                 object old_modifier = bank_account.payday_modifier;
                 bank_account.payday_modifier = clamp(round(Dm.num(text2num(@params["pay_mod"])), 0.05f), MIN_PAY_MOD, MAX_PAY_MOD);
                 float new_check_total = Dm.num(bank_account.payday_modifier) * Dm.num(bank_account.account_job.paycheck);
-                string raise_or_cut = new_check_total > Dm.num(old_modifier) * Dm.num(bank_account.account_job.paycheck) ? I18n.T("raised") : I18n.T("cut");
-                await bank_account.bank_card_talk(I18n.T("Paycheck [] to [][].", raise_or_cut, new_check_total, MONEY_SYMBOL), force: TRUE);
-                SSeconomy.add_audit_entry(bank_account, new_check_total, I18n.T("Paycheck []", raise_or_cut));
+                string raise_or_cut = new_check_total > Dm.num(old_modifier) * Dm.num(bank_account.account_job.paycheck) ? I18n.T(Tx.raised) : I18n.T(Tx.cut);
+                await bank_account.bank_card_talk(I18n.T(Tx.paycheck_to, raise_or_cut, new_check_total, MONEY_SYMBOL), force: TRUE);
+                SSeconomy.add_audit_entry(bank_account, new_check_total, I18n.T(Tx.paycheck, raise_or_cut));
                 return TRUE;
             }
         }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_gizmo_gizmo_machines;
 
 namespace Anomaly.Core.Tg;
 
@@ -164,7 +165,7 @@ public partial class obj_machinery_gizmo_toggle : obj_machinery_gizmo
     {
         on_state = TRUE;
         update_appearance(UPDATE_ICON);
-        visible_message(span_smallnoticeital(I18n.T("[] hums to life.", this)));
+        visible_message(span_smallnoticeital(I18n.T(Tx.hums_to_life, this)));
     }
 
     // tg: code/modules/research/gizmo/gizmo_machines.dm:127
@@ -173,7 +174,7 @@ public partial class obj_machinery_gizmo_toggle : obj_machinery_gizmo
     {
         on_state = FALSE;
         update_appearance(UPDATE_ICON);
-        visible_message(span_smallnoticeital(I18n.T("[] powers down.", this)));
+        visible_message(span_smallnoticeital(I18n.T(Tx.powers_down, this)));
     }
 }
 

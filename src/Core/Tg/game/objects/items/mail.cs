@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_mail;
 
 namespace Anomaly.Core.Tg;
 
@@ -101,10 +102,10 @@ public partial class obj_item_mail : obj_item
     {
         if (user.get_inactive_held_item() == this)
         {
-            balloon_alert(user, I18n.T("nothing to disable!"));
+            balloon_alert(user, I18n.T(Tx.nothing_to_disable));
             return TRUE;
         }
-        balloon_alert(user, I18n.T("hold it!"));
+        balloon_alert(user, I18n.T(Tx.hold_it));
         return FALSE;
     }
 
@@ -127,12 +128,12 @@ public partial class obj_item_mail : obj_item
             // whether a mind can actually be qdel'd is an exercise for the reader
             if (recipient != null && recipient != user?.mind)
             {
-                to_chat(user, span_notice(I18n.T("You can't open somebody else's mail! That's <em>illegal</em>!")));
+                to_chat(user, span_notice(I18n.T(Tx.you_cant_open_somebody_elses_mail_thats)));
                 return FALSE;
             }
         }
 
-        balloon_alert(user, I18n.T("unwrapping..."));
+        balloon_alert(user, I18n.T(Tx.unwrapping));
         if (!Dm.truthy(await do_after(user, 1.5f * SECONDS, target: user)))
             return FALSE;
         return TRUE;
@@ -162,17 +163,17 @@ public partial class obj_item_mail : obj_item
     {
         DmList dot = await base.examine_more(user) as DmList;
         if (!Dm.truthy(postmarked))
-            dot.Add(span_info(I18n.T("This mail has no postmarking of any sort...")));
+            dot.Add(span_info(I18n.T(Tx.this_mail_has_no_postmarking_of_any)));
         else
-            dot.Add(span_notice(I18n.T("<i>You notice the postmarking on the front of the mail...</i>")));
+            dot.Add(span_notice(I18n.T(Tx.you_notice_the_postmarking_on_the_front)));
         datum_mind recipient = recipient_ref?.resolve() as datum_mind;
         if (recipient != null)
-            dot.Add(span_info(I18n.T("[] mail for [].", Dm.truthy(postmarked) ? "Certified NT" : "Uncertfieid", recipient)));
+            dot.Add(span_info(I18n.T(Tx.mail_for, Dm.truthy(postmarked) ? "Certified NT" : "Uncertfieid", recipient)));
         else if (Dm.truthy(postmarked))
-            dot.Add(span_info(I18n.T("Certified mail for [].", GLOB.station_name)));
+            dot.Add(span_info(I18n.T(Tx.certified_mail_for, GLOB.station_name)));
         else
-            dot.Add(span_info(I18n.T("This is a dead letter mail with no recipient.")));
-        dot.Add(span_info(I18n.T("Distribute by hand or via destination tagger using the certified NT disposal system.")));
+            dot.Add(span_info(I18n.T(Tx.this_is_a_dead_letter_mail_with)));
+        dot.Add(span_info(I18n.T(Tx.distribute_by_hand_or_via_destination_ta)));
         return dot;
     }
 
@@ -473,15 +474,15 @@ public partial class obj_item_mail_traitor : obj_item_mail
             return await base.multitool_act(user, tool);
         if (IS_WEAKREF_OF(user.mind, made_by_ref))
         {
-            balloon_alert(user, I18n.T("disarming trap..."));
+            balloon_alert(user, I18n.T(Tx.disarming_trap));
             if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: this)))
                 return FALSE;
-            balloon_alert(user, I18n.T("disarmed"));
+            balloon_alert(user, I18n.T(Tx.disarmed));
             playsound(this, Dm.resource("sound/machines/defib/defib_ready.ogg"), vol: 100, vary: TRUE);
             armed = FALSE;
             return TRUE;
         }
-        balloon_alert(user, I18n.T("tinkering with something..."));
+        balloon_alert(user, I18n.T(Tx.tinkering_with_something));
 
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: this)))
         {
@@ -490,7 +491,7 @@ public partial class obj_item_mail_traitor : obj_item_mail
         }
         if (prob(50))
         {
-            balloon_alert(user, I18n.T("disarmed something...?"));
+            balloon_alert(user, I18n.T(Tx.disarmed_something));
             playsound(this, Dm.resource("sound/machines/defib/defib_ready.ogg"), vol: 100, vary: TRUE);
             armed = FALSE;
             return TRUE;
@@ -559,23 +560,23 @@ public partial class obj_item_storage_mail_counterfeit_device : obj_item_storage
     public override async DmTask<object> examine_more(mob user = null)
     {
         DmList dot = await base.examine_more(user) as DmList;
-        dot.Add(span_notice(I18n.T("<i>You notice the manufacturer information on the side of the device...</i>")));
-        dot.Add(Dm.text("\t[]", span_info(I18n.T("Guerilla Letter Assembler"))));
-        dot.Add(Dm.text("\t[]", span_info(I18n.T("GLA Postal Service, right on schedule."))));
+        dot.Add(span_notice(I18n.T(Tx.you_notice_the_manufacturer_information)));
+        dot.Add(Dm.text("\t[]", span_info(I18n.T(Tx.guerilla_letter_assembler))));
+        dot.Add(Dm.text("\t[]", span_info(I18n.T(Tx.gla_postal_service_right_on_schedule))));
         return dot;
     }
 
     // tg: code/game/objects/items/mail.dm:511
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        object mail_type = await tgui_alert(user, I18n.T("Make it look like an envelope or like normal mail?"), I18n.T("Mail Counterfeiting"), Dm.list("Mail", "Envelope"));
+        object mail_type = await tgui_alert(user, I18n.T(Tx.make_it_look_like_an_envelope_or), I18n.T(Tx.mail_counterfeiting), Dm.list("Mail", "Envelope"));
         if (mail_type == null)
             return FALSE;
         if (loc != user)
             return FALSE;
         mail_type = LOWER_TEXT(mail_type);
 
-        object mail_armed = Dm.eq(await tgui_alert(user, I18n.T("Arm it?"), I18n.T("Mail Counterfeiting"), Dm.list("Yes", "No")), "Yes") ? TRUE : FALSE;
+        object mail_armed = Dm.eq(await tgui_alert(user, I18n.T(Tx.arm_it), I18n.T(Tx.mail_counterfeiting), Dm.list("Yes", "No")), "Yes") ? TRUE : FALSE;
         if (mail_armed == null)
             return FALSE;
         if (loc != user)
@@ -593,7 +594,7 @@ public partial class obj_item_storage_mail_counterfeit_device : obj_item_storage
             mail_recipients_for_input.Add(avoid_assoc_duplicate_keys(person.name, used_names));
         }
 
-        object recipient = await tgui_input_list(user, I18n.T("Choose a recipient"), I18n.T("Mail Counterfeiting"), mail_recipients_for_input);
+        object recipient = await tgui_input_list(user, I18n.T(Tx.choose_a_recipient), I18n.T(Tx.mail_counterfeiting), mail_recipients_for_input);
         if (recipient == null)
             return FALSE;
         if (!Dm.@in(this, user.contents))
@@ -612,7 +613,7 @@ public partial class obj_item_storage_mail_counterfeit_device : obj_item_storage
 
         if (index == 1)
         {
-            object mail_name = await tgui_input_text(user, I18n.T("Enter mail title, or leave it blank"), I18n.T("Mail Counterfeiting"), max_length: MAX_LABEL_LEN);
+            object mail_name = await tgui_input_text(user, I18n.T(Tx.enter_mail_title_or_leave_it_blank), I18n.T(Tx.mail_counterfeiting), max_length: MAX_LABEL_LEN);
             if (!Dm.@in(this, user.contents))
                 return FALSE;
             if (Dm.truthy(reject_bad_text(mail_name, max_length: MAX_LABEL_LEN, ascii_only: FALSE)))

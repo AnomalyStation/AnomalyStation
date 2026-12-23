@@ -4,6 +4,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.Infrastructure_ClientSeam_UseHeldEquips;
 
 namespace Anomaly.Core.Tg;
 
@@ -102,7 +103,7 @@ public static partial class ClientSeam
             }
             return;
         }
-        to_chat(user, span_warning(I18n.T("You are unable to swap those clothes!")));
+        to_chat(user, span_warning(I18n.T(Tx.you_are_unable_to_swap_those_clothes)));
     }
 
     private static bool CanExchange(client player, mob_living_carbon_human user, int hand, obj_item_clothing held, int slot, obj_item_clothing worn)

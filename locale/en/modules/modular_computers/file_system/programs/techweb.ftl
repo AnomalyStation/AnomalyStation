@@ -1,0 +1,12 @@
+console-is-locked-cannot-perform-further = Console is locked, cannot perform further actions.
+security-protocol-error-unable-to-access = Security protocol error: Unable to access locking protocols.
+unauthorized-access-please-insert-resear = Unauthorized Access. Please insert research ID card.
+node-enqueue-failed-either-no-techweb-is = Node enqueue failed: Either no techweb is found, node is already researched or is not available!
+node-dequeue-failed-either-no-techweb-is = Node dequeue failed: Either no techweb is found, node is already researched or is not available!
+node-unlock-failed-no-techweb-found = Node unlock failed: No techweb found!
+node-unlock-failed-node-is-not-available = Node unlock failed: Node is not available!
+node-unlock-failed-node-is-already-resea = Node unlock failed: Node is already researched!
+node-unlock-failed-unknown-error = Node unlock failed: Unknown error.
+not-enough-research-points = Not enough research points...
+failed-to-research-node-internal-databas = Failed to research node: Internal database error!
+successfully-researched = Successfully researched { $a1 }.

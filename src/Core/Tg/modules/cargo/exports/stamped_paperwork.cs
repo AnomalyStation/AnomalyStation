@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_exports_stamped_paperwork;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class datum_export_photocopy : datum_export
         if (Dm.truthy(backfired))
         {
             backfired = FALSE;
-            dot = Dm.add(dot, I18n.T(" Counterfeit paperwork was detected in this shipment. A fine has been taken from your budget as a result."));
+            dot = Dm.add(dot, I18n.T(Tx.counterfeit_paperwork_was_detected_in_th));
         }
         return dot;
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_radio_electropack;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class obj_item_electropack : obj_item
     // tg: code/game/objects/items/devices/radio/electropack.dm:30
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] hooks []self to the electropack and spams the trigger! It looks like [] trying to commit suicide!", user, user.p_them(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.hooks_self_to_the_electropack_and_spams, user, user.p_them(), user.p_theyre())));
         return FIRELOSS;
     }
 
@@ -40,7 +41,7 @@ public partial class obj_item_electropack : obj_item
     {
         if (user.get_item_by_slot(ITEM_SLOT_BACK) == this)
         {
-            to_chat(user, span_warning(I18n.T("You need help taking this off!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_help_taking_this_off)));
             return null;
         }
         return await base.attack_hand(user, modifiers, __extra);
@@ -53,7 +54,7 @@ public partial class obj_item_electropack : obj_item
             return NONE;
         if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(tool)))
         {
-            to_chat(user, span_warning(I18n.T("[] is stuck to your hand, you cannot attach it to []!", tool, this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand_you_cannot, tool, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         obj_item_assembly_shock_kit torture_device = Dm.@new<obj_item_assembly_shock_kit>(user);
@@ -88,7 +89,7 @@ public partial class obj_item_electropack : obj_item
             mob_living L = loc as mob_living;
             Waiting.Detach(step(L, Dm.num(pick(GLOB.cardinals))));
 
-            to_chat(L, span_danger(I18n.T("You feel a sharp shock!")));
+            to_chat(L, span_danger(I18n.T(Tx.you_feel_a_sharp_shock)));
             do_sparks(3, TRUE, L);
             Waiting.Detach(L.Paralyze(100));
         }
@@ -237,7 +238,7 @@ public partial class obj_item_assembly_shock_kit : obj_item_assembly
     public override async DmTask<object> wrench_act(mob_living user = null, obj_item I = null)
     {
         await base.wrench_act(user, I);
-        to_chat(user, span_notice(I18n.T("You disassemble [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_disassemble, this)));
         if (helmet_part != null)
         {
             await helmet_part.forceMove(drop_location() as atom);

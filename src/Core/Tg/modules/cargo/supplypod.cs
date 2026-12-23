@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_supplypod;
 
 namespace Anomaly.Core.Tg;
 
@@ -193,14 +194,14 @@ public partial class obj_structure_closet_supplypod : obj_structure_closet
         destination ??= find_safe_turf(extended_safety_checks: TRUE, dense_atoms: FALSE) as turf;
         if (destination == null) //Uuuuh, something went wrong. This is gonna hurt.
         {
-            to_chat(victim, span_hypnophrase(I18n.T("A million voices echo in your head... \"Seems where you got sent won't be able to handle our pod... as if we wanted the occupant to survive. Brace yourself, corporate dog.\"")));
+            to_chat(victim, span_hypnophrase(I18n.T(Tx.a_million_voices_echo_in_your_head)));
             flags_1 = Dm.num(Dm.bitand(flags_1, Dm.bitnot(PREVENT_CONTENTS_EXPLOSION_1)));
             explosionSize = Dm.list(0, 1, 1, 1);
             destination = get_random_station_turf() as turf;
         }
 
         do_sparks(8, FALSE, victim);
-        victim.visible_message(span_notice(I18n.T("[] vanishes...", victim)));
+        victim.visible_message(span_notice(I18n.T(Tx.vanishes, victim)));
 
         await victim.forceMove(this);
 
@@ -218,7 +219,7 @@ public partial class obj_structure_closet_supplypod : obj_structure_closet
         bluespace = TRUE; //Make it so that the pod doesn't stay in centcom forever
         pod_flags = Dm.num(Dm.bitand(pod_flags, Dm.bitnot(FIRST_SOUNDS))); //Make it so we play sounds now
         if (!Dm.truthy(effectQuiet) && !ispath(style, typeof(datum_pod_style_seethrough)))
-            audible_message(span_notice(I18n.T("The pod hisses, closing and launching itself away from the station.")), span_notice(I18n.T("The ground vibrates, and you hear the sound of engines firing.")));
+            audible_message(span_notice(I18n.T(Tx.the_pod_hisses_closing_and_launching_its)), span_notice(I18n.T(Tx.the_ground_vibrates_and_you_hear_the)));
         stay_after_drop = FALSE;
         holder.pixel_z = Dm.initial(holder, (atom_movable p) => p.pixel_z);
         holder.alpha = Dm.initial(holder, (atom_movable p) => p.alpha);

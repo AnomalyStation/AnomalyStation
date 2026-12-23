@@ -8,6 +8,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_status_effects_buffs;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class datum_status_effect_crucible_soul : datum_status_effect
     // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:13
     public override async DmTask<object> on_apply(params object[] __extra)
     {
-        to_chat(owner, span_notice(I18n.T("You phase through reality, nothing is out of bounds!")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_phase_through_reality_nothing_is_out)));
         owner.alpha = 180;
         owner.pass_flags = Dm.bitor(owner.pass_flags, crucible_soul_passes);
         location = get_turf(owner);
@@ -45,7 +46,7 @@ public partial class datum_status_effect_crucible_soul : datum_status_effect
     // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:22
     public override async DmTask<object> on_remove()
     {
-        to_chat(owner, span_notice(I18n.T("You regain your physicality, returning you to your original location...")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_regain_your_physicality_returning_yo)));
         owner.alpha = Dm.initial(owner, (mob_living p) => p.alpha);
         owner.pass_flags = Dm.bitand(owner.pass_flags, ~crucible_soul_passes);
         await owner.forceMove(location);
@@ -56,7 +57,7 @@ public partial class datum_status_effect_crucible_soul : datum_status_effect
 
     // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:30
     public override object get_examine_text(mob examiner = null)
-        => span_notice(I18n.T("[] []n't seem to be all here.", owner.p_They(), owner.p_do()));
+        => span_notice(I18n.T(Tx.nt_seem_to_be_all_here, owner.p_They(), owner.p_do()));
 }
 
 // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:33
@@ -119,7 +120,7 @@ public partial class datum_status_effect_marshal : datum_status_effect
         if (Dm.length(drinker.get_missing_limbs()) > 0)
         {
             await drinker.regenerate_limbs();
-            to_chat(drinker, span_hypnophrase(I18n.T("The mansus has given you new limbs.")));
+            to_chat(drinker, span_hypnophrase(I18n.T(Tx.the_mansus_has_given_you_new_limbs)));
         }
         playsound(drinker, Dm.resource("sound/effects/chemistry/ahaha.ogg"), 50, TRUE, extrarange: SILENCED_SOUND_EXTRARANGE, frequency: 0.5f);
         return null;
@@ -176,7 +177,7 @@ public partial class datum_status_effect_heretic_lastresort : datum_status_effec
     public override DmTask<object> on_apply(params object[] __extra)
     {
         ADD_TRAIT(owner, TRAIT_IGNORESLOWDOWN, TRAIT_STATUS_EFFECT(id));
-        to_chat(owner, span_userdanger(I18n.T("You won't give up that easily!")));
+        to_chat(owner, span_userdanger(I18n.T(Tx.you_wont_give_up_that_easily)));
         return DmTask<object>.FromResult(TRUE);
     }
 
@@ -268,9 +269,9 @@ public partial class datum_status_effect_protective_blades : datum_status_effect
 
         playsound(get_turf(source), "sound/items/weapons/parry.ogg", 100, TRUE);
         source.visible_message(
-            span_warning(I18n.T("[] orbiting [] snaps in front of [], blocking it before vanishing!", to_remove, source, attack_text)),
-            span_warning(I18n.T("[] orbiting you snaps in front of [], blocking it before vanishing!", to_remove, attack_text)),
-            span_hear(I18n.T("You hear a clink.")));
+            span_warning(I18n.T(Tx.orbiting_snaps_in_front_of_blocking_it, to_remove, source, attack_text)),
+            span_warning(I18n.T(Tx.orbiting_you_snaps_in_front_of_blocking, to_remove, attack_text)),
+            span_hear(I18n.T(Tx.you_hear_a_clink)));
 
         qdel(to_remove);
 
@@ -353,22 +354,22 @@ public partial class datum_status_effect_caretaker_refuge : datum_status_effect
         UnregisterSignal(owner, COMSIG_CARBON_CUFF_ATTEMPTED);
         UnregisterSignal(owner, COMSIG_BEING_STRIPPED);
         owner.visible_message(
-            span_warning(I18n.T("The haze around [] disappears, leaving them materialized!", owner)),
-            span_notice(I18n.T("You exit the refuge.")));
+            span_warning(I18n.T(Tx.the_haze_around_disappears_leaving_them, owner)),
+            span_notice(I18n.T(Tx.you_exit_the_refuge)));
         await DmTask.CompletedTask;
         return null;
     }
 
     // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:320
     public override object get_examine_text(mob examiner = null)
-        => span_warning(I18n.T("[]'re enveloped in an unholy haze!", owner.p_Theyre()));
+        => span_warning(I18n.T(Tx.re_enveloped_in_an_unholy_haze, owner.p_Theyre()));
 
     // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:323
     [SignalHandler]
     public virtual object nullrod_handler(datum source = null, obj_item weapon = null)
     {
         playsound(get_turf(owner), Dm.resource("sound/effects/curse/curse1.ogg"), 80, TRUE);
-        owner.visible_message(span_warning(I18n.T("[] repels the haze around []!", weapon, owner)));
+        owner.visible_message(span_warning(I18n.T(Tx.repels_the_haze_around, weapon, owner)));
         owner.remove_status_effect(type);
         return null;
     }
@@ -377,7 +378,7 @@ public partial class datum_status_effect_caretaker_refuge : datum_status_effect
     [SignalHandler]
     public virtual object no_strip(atom source = null, mob user = null, obj_item equipping = null)
     {
-        to_chat(user, span_warning(I18n.T("You fail to put anything on [] as they are incorporeal!", source)));
+        to_chat(user, span_warning(I18n.T(Tx.you_fail_to_put_anything_on_as, source)));
         return COMPONENT_CANT_STRIP;
     }
 
@@ -387,7 +388,7 @@ public partial class datum_status_effect_caretaker_refuge : datum_status_effect
     {
         if (spell is not datum_action_cooldown_spell_caretaker)
         {
-            owner.balloon_alert(owner, I18n.T("may not cast spells in refuge!"));
+            owner.balloon_alert(owner, I18n.T(Tx.may_not_cast_spells_in_refuge));
             return SPELL_CANCEL_CAST;
         }
         return null;

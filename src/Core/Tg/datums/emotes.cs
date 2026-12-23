@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_emotes;
 
 namespace Anomaly.Core.Tg;
 
@@ -74,7 +75,7 @@ public partial class datum_emote : datum
                 if (Dm.truthy(TIMER_COOLDOWN_RUNNING(user, MANUAL_GENERAL_EMOTE_AUDIO_COOLDOWN)) || Dm.truthy(TIMER_COOLDOWN_RUNNING(user, MANUAL_SPECIFIC_EMOTE_AUDIO_COOLDOWN(type)))
                     || Dm.truthy(TIMER_COOLDOWN_RUNNING(user, FORCED_GENERAL_EMOTE_AUDIO_COOLDOWN)) || Dm.truthy(TIMER_COOLDOWN_RUNNING(user, FORCED_SPECIFIC_EMOTE_AUDIO_COOLDOWN(type))))
                 {
-                    user.balloon_alert(user, I18n.T("emote on cooldown!")); // DEVIATION(DV164): so is a sound emote inside the sounds' cooldowns
+                    user.balloon_alert(user, I18n.T(Tx.emote_on_cooldown)); // DEVIATION(DV164): so is a sound emote inside the sounds' cooldowns
                     return FALSE;
                 }
             }
@@ -128,17 +129,17 @@ public partial class datum_emote : datum
                         runechat_flags: EMOTE_MESSAGE);
                 }
                 else if (Dm.truthy(is_important))
-                    to_chat(viewer, span_emote(I18n.T("<b>[]</b> []", user, msg)));
+                    to_chat(viewer, span_emote(I18n.T(Tx.text, user, msg)));
                 else if (Dm.truthy(is_audible) && Dm.truthy(is_visual))
                 {
                     viewer.show_message(
-                        span_emote(I18n.T("<b>[]</b> []", user, msg)), MSG_AUDIBLE,
-                        span_emote(I18n.T("You see how <b>[]</b> []", user, msg)), MSG_VISUAL);
+                        span_emote(I18n.T(Tx.text, user, msg)), MSG_AUDIBLE,
+                        span_emote(I18n.T(Tx.you_see_how, user, msg)), MSG_VISUAL);
                 }
                 else if (Dm.truthy(is_audible))
-                    viewer.show_message(span_emote(I18n.T("<b>[]</b> []", user, msg)), MSG_AUDIBLE);
+                    viewer.show_message(span_emote(I18n.T(Tx.text, user, msg)), MSG_AUDIBLE);
                 else if (Dm.truthy(is_visual))
-                    viewer.show_message(span_emote(I18n.T("<b>[]</b> []", user, msg)), MSG_VISUAL);
+                    viewer.show_message(span_emote(I18n.T(Tx.text, user, msg)), MSG_VISUAL);
             }
 
             // AI-eye emotes
@@ -153,7 +154,7 @@ public partial class datum_emote : datum
         {
             foreach (mob viewer in Dm.each<mob>(viewers(user)))
             {
-                to_chat(viewer, span_emote(I18n.T("<b>[]</b> []", user, msg)));
+                to_chat(viewer, span_emote(I18n.T(Tx.text, user, msg)));
                 if (Dm.truthy(user.runechat_prefs_check(viewer, EMOTE_MESSAGE)))
                 {
                     viewer.create_chat_message(
@@ -169,7 +170,7 @@ public partial class datum_emote : datum
         {
             user.audible_message(
                 message: msg,
-                deaf_message: span_emote(I18n.T("You see how <b>[]</b> []", user, msg)),
+                deaf_message: span_emote(I18n.T(Tx.you_see_how, user, msg)),
                 self_message: msg,
                 audible_message_flags: Dm.num(Dm.bitor(EMOTE_MESSAGE | ALWAYS_SHOW_SELF_MESSAGE, additional_message_flags)));
         }
@@ -197,7 +198,7 @@ public partial class datum_emote : datum
 
         if (user.client != null)
         {
-            object dchatmsg = I18n.T("<b>[]</b> []", user, msg);
+            object dchatmsg = I18n.T(Tx.text, user, msg);
             foreach (mob ghost in Dm.each<mob>(Dm.sub(GLOB.dead_mob_list, viewers(get_turf(user)))))
             {
                 if (ghost.client == null || isnewplayer(ghost))
@@ -234,8 +235,8 @@ public partial class datum_emote : datum
         if (Dm.truthy(user.emotes_used) && Dm.num(user.emotes_used[this]) + cooldown > Dm.num(world.time))
         {
             if (cooldown > Dm.initial(typeof(datum_emote), (datum_emote default_emote) => default_emote.cooldown)) // only worry about longer-than-normal emotes
-                to_chat(user, span_danger(I18n.T("You must wait another [] before using that emote.", DisplayTimeText(Dm.num(user.emotes_used[this]) - Dm.num(world.time) + cooldown))));
-            user.balloon_alert(user, I18n.T("emote on cooldown!")); // DEVIATION(DV164): the player is told the emote is still on its cooldown
+                to_chat(user, span_danger(I18n.T(Tx.you_must_wait_another_before_using_that, DisplayTimeText(Dm.num(user.emotes_used[this]) - Dm.num(world.time) + cooldown))));
+            user.balloon_alert(user, I18n.T(Tx.emote_on_cooldown)); // DEVIATION(DV164): the player is told the emote is still on its cooldown
             return FALSE;
         }
         if (!Dm.truthy(user.emotes_used))
@@ -396,13 +397,13 @@ public partial class datum_emote : datum
             if (IS_UNCONSCIOUS(user) && !Dm.truthy(Dm.bitand(can_use_flags, EMOTE_CANUSE_UNCONSCIOUS)))
             {
                 if (Dm.truthy(intentional))
-                    to_chat(user, span_warning(I18n.T("You cannot [] while unconscious!", key)));
+                    to_chat(user, span_warning(I18n.T(Tx.you_cannot_while_unconscious, key)));
                 return FALSE;
             }
             if (HAS_TRAIT(user, TRAIT_HANDS_BLOCKED) && Dm.truthy(Dm.bitand(can_use_flags, EMOTE_CANUSE_REQUIRE_HANDS)))
             {
                 if (Dm.truthy(intentional))
-                    to_chat(user, span_warning(I18n.T("You cannot use your hands to [] right now!", key)));
+                    to_chat(user, span_warning(I18n.T(Tx.you_cannot_use_your_hands_to_right, key)));
                 return FALSE;
             }
 
@@ -412,7 +413,7 @@ public partial class datum_emote : datum
                     if (!Dm.truthy(Dm.bitand(can_use_flags, EMOTE_CANUSE_SOFTCRIT)))
                     {
                         if (Dm.truthy(intentional))
-                            to_chat(user, span_warning(I18n.T("You cannot [] while in a critical condition!", key)));
+                            to_chat(user, span_warning(I18n.T(Tx.you_cannot_while_in_a_critical_condition, key)));
                         return FALSE;
                     }
                     break;
@@ -420,7 +421,7 @@ public partial class datum_emote : datum
                     if (!Dm.truthy(Dm.bitand(can_use_flags, EMOTE_CANUSE_HARDCRIT)))
                     {
                         if (Dm.truthy(intentional))
-                            to_chat(user, span_warning(I18n.T("You cannot [] while in a critical condition!", key)));
+                            to_chat(user, span_warning(I18n.T(Tx.you_cannot_while_in_a_critical_condition, key)));
                         return FALSE;
                     }
                     break;
@@ -428,7 +429,7 @@ public partial class datum_emote : datum
                     if (!Dm.truthy(Dm.bitand(can_use_flags, EMOTE_CANUSE_DEAD)))
                     {
                         if (Dm.truthy(intentional))
-                            to_chat(user, span_warning(I18n.T("You cannot [] while dead!", key)));
+                            to_chat(user, span_warning(I18n.T(Tx.you_cannot_while_dead, key)));
                         return FALSE;
                     }
                     break;
@@ -512,7 +513,7 @@ public partial class mob : atom_movable
 
         if (client == null)
             return TRUE;
-        object ghost_text = I18n.T("<b>[]</b> []", this, text);
+        object ghost_text = I18n.T(Tx.text, this, text);
         object origin_turf = get_turf(this);
         foreach (mob ghost in Dm.each<mob>(GLOB.dead_mob_list))
         {

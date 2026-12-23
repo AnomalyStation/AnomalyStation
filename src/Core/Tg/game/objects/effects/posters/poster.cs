@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_posters_poster;
 
 namespace Anomaly.Core.Tg;
 
@@ -78,7 +79,7 @@ public partial class obj_item_poster : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("You can booby-trap the poster by using a glass shard on it before you put it up.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_booby_trap_the_poster_by)));
         return dot;
     }
 
@@ -90,14 +91,14 @@ public partial class obj_item_poster : obj_item
 
         if (Dm.locate<obj_item_shard>((object)poster_structure?.contents ?? contents) != null)
         {
-            user.balloon_alert(user, I18n.T("already trapped!"));
+            user.balloon_alert(user, I18n.T(Tx.already_trapped));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             return ITEM_INTERACT_BLOCKING;
 
-        to_chat(user, span_notice(I18n.T("You conceal \\the [] inside the rolled up poster.", tool)));
+        to_chat(user, span_notice(I18n.T(Tx.you_conceal_inside_the_rolled_up_poster, tool)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -112,7 +113,7 @@ public partial class obj_item_poster : obj_item
         float dir = Dm.num(get_dir(user_turf, wall_structure));
         if (!Dm.@in(dir, GLOB.cardinals))
         {
-            user.balloon_alert(user, I18n.T("stand in line with wall!"));
+            user.balloon_alert(user, I18n.T(Tx.stand_in_line_with_wall));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -123,7 +124,7 @@ public partial class obj_item_poster : obj_item
             {
                 if (overlay is image new_image && Dm.str(copytext(new_image.icon_state, 1, 3)) == "d-") //3 == length("d-") + 1
                 {
-                    to_chat(user, span_warning(I18n.T("Cannot place on diagonal wall!")));
+                    to_chat(user, span_warning(I18n.T(Tx.cannot_place_on_diagonal_wall)));
                     return ITEM_INTERACT_FAILURE;
                 }
             }
@@ -134,18 +135,18 @@ public partial class obj_item_poster : obj_item
         {
             if (contained_object is obj_structure_sign_poster)
             {
-                user.balloon_alert(user, I18n.T("no room!"));
+                user.balloon_alert(user, I18n.T(Tx.no_room));
                 return ITEM_INTERACT_FAILURE;
             }
             stuff_on_wall++;
             if (stuff_on_wall == 3)
             {
-                user.balloon_alert(user, I18n.T("no room!"));
+                user.balloon_alert(user, I18n.T(Tx.no_room));
                 return ITEM_INTERACT_FAILURE;
             }
         }
 
-        user.balloon_alert(user, I18n.T("hanging poster..."));
+        user.balloon_alert(user, I18n.T(Tx.hanging_poster));
         obj_structure_sign_poster placed_poster = poster_structure ?? Dm.@new(poster_type, this) as obj_structure_sign_poster;
         await placed_poster.forceMove(user_turf);
         await placed_poster.setDir(dir);
@@ -298,12 +299,12 @@ public partial class obj_structure_sign_poster : obj_structure_sign
         tool.play_tool_sound(this, 100);
         if (Dm.truthy(ruined))
         {
-            to_chat(user, span_notice(I18n.T("You remove the remnants of the poster.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_remove_the_remnants_of_the_poster)));
             qdel(this);
         }
         else
         {
-            to_chat(user, span_notice(I18n.T("You carefully remove the poster from the wall.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_carefully_remove_the_poster_from_the)));
             await roll_and_drop(Dm.truthy(await Adjacent(user)) ? get_turf(user) : loc as atom, user);
         }
         return ITEM_INTERACT_SUCCESS;
@@ -326,7 +327,7 @@ public partial class obj_structure_sign_poster : obj_structure_sign
         if (Dm.truthy(ruined))
         {
             // tg calls this without the user (attack_hand above), so the balloon goes to no one
-            user?.balloon_alert(user, I18n.T("already ruined!"));
+            user?.balloon_alert(user, I18n.T(Tx.already_ruined));
             return FALSE;
         }
         return TRUE;
@@ -340,10 +341,10 @@ public partial class obj_structure_sign_poster : obj_structure_sign
         if (payload == null)
             return;
 
-        to_chat(user, span_warning(I18n.T("There's something sharp behind this! What the hell?")));
+        to_chat(user, span_warning(I18n.T(Tx.theres_something_sharp_behind_this_what)));
         if (!Dm.truthy(can_embed_trap(user as mob_living_carbon_human)) || !Dm.truthy(await payload.force_embed(user as mob_living_carbon, user.get_active_hand())))
         {
-            visible_message(span_notice(I18n.T("A [] falls from behind the poster.", payload.name)));
+            visible_message(span_notice(I18n.T(Tx.a_falls_from_behind_the_poster, payload.name)));
             await payload.forceMove(user.drop_location() as atom);
         }
     }
@@ -384,14 +385,14 @@ public partial class obj_structure_sign_poster : obj_structure_sign
     // tg: code/game/objects/effects/posters/poster.dm:285
     public virtual DmTask on_placed_poster(mob user = null)
     {
-        to_chat(user, span_notice(I18n.T("You place the poster!")));
+        to_chat(user, span_notice(I18n.T(Tx.you_place_the_poster)));
         return DmTask.CompletedTask;
     }
 
     // tg: code/game/objects/effects/posters/poster.dm:288
     public virtual async DmTask tear_poster(mob user = null)
     {
-        visible_message(span_notice(I18n.T("[] rips [] in a single, decisive motion!", user, this)));
+        visible_message(span_notice(I18n.T(Tx.rips_in_a_single_decisive_motion, user, this)));
         playsound(loc, Dm.resource("sound/items/poster/poster_ripped.ogg"), 100, TRUE);
         await spring_trap(user);
 
@@ -446,5 +447,5 @@ public sealed partial class TgState
     // tg: code/game/objects/effects/posters/poster.dm:27  Initialize's var/static/list/hovering_item_typechecks
     internal DmList obj_item_poster__Initialize__hovering_item_typechecks = Dm.list(
         Dm.kv(typeof(obj_item_shard), Dm.list(
-            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T("Booby trap poster")))));
+            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.booby_trap_poster)))));
 }

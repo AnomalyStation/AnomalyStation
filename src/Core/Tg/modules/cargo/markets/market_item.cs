@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_markets_market_item;
 
 namespace Anomaly.Core.Tg;
 
@@ -126,7 +127,7 @@ public partial class datum_market_item : datum
         if (item is atom_movable return_item)
         {
             UnregisterSignal(return_item, COMSIG_QDELETING);
-            return_item.visible_message(span_notice(I18n.T("[] vanishes...", return_item)));
+            return_item.visible_message(span_notice(I18n.T(Tx.vanishes, return_item)));
             do_sparks(8, FALSE, return_item);
             if (loc == null)
                 await return_item.moveToNullspace();

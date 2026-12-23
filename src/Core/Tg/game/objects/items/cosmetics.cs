@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_cosmetics;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,17 +27,17 @@ public partial class obj_item_paper : obj_item
         mob_living_carbon_human target = (mob_living_carbon_human)target_mob;
         if (target == user)
         {
-            to_chat(user, span_notice(I18n.T("You wipe off the lipstick with [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_wipe_off_the_lipstick_with, this)));
             await target.update_lips(null);
             return null;
         }
 
-        user.visible_message(span_warning(I18n.T("[] begins to wipe []'s lipstick off with \\the [].", user, target, this)),
-            span_notice(I18n.T("You begin to wipe off []'s lipstick...", target)));
+        user.visible_message(span_warning(I18n.T(Tx.begins_to_wipe_s_lipstick_off_with, user, target, this)),
+            span_notice(I18n.T(Tx.you_begin_to_wipe_off_s_lipstick, target)));
         if (!Dm.truthy(await do_after(user, 1 * SECONDS, target: target)))
             return null;
-        user.visible_message(span_notice(I18n.T("[] wipes []'s lipstick off with \\the [].", user, target, this)),
-            span_notice(I18n.T("You wipe off []'s lipstick.", target)));
+        user.visible_message(span_notice(I18n.T(Tx.wipes_s_lipstick_off_with, user, target, this)),
+            span_notice(I18n.T(Tx.you_wipe_off_s_lipstick, target)));
         await target.update_lips(null);
         return null;
     }
@@ -58,7 +59,7 @@ public partial class obj_item_lipstick : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        dot.Add(I18n.T("Alt-click to change the style."));
+        dot.Add(I18n.T(Tx.alt_click_to_change_the_style));
         return dot;
     }
 
@@ -128,7 +129,7 @@ public partial class obj_item_lipstick : obj_item
     // tg: code/game/objects/items/cosmetics.dm:134
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        to_chat(user, span_notice(I18n.T("You twist [] [].", this, Dm.truthy(open) ? "closed" : "open")));
+        to_chat(user, span_notice(I18n.T(Tx.you_twist, this, Dm.truthy(open) ? "closed" : "open")));
         open = Dm.truthy(open) ? FALSE : TRUE;
         update_appearance(UPDATE_ICON);
         return null;
@@ -143,36 +144,36 @@ public partial class obj_item_lipstick : obj_item
 
         if (!ishuman(M))
         {
-            to_chat(user, span_warning(I18n.T("Where are the lips on that?")));
+            to_chat(user, span_warning(I18n.T(Tx.where_are_the_lips_on_that)));
             return null;
         }
 
         mob_living_carbon_human human_target = (mob_living_carbon_human)M;
         if (Dm.truthy(human_target.is_mouth_covered()))
         {
-            to_chat(user, span_warning(I18n.T("Remove [] mask!", human_target == user ? "your" : Dm.text("[]", human_target.p_their()))));
+            to_chat(user, span_warning(I18n.T(Tx.remove_mask, human_target == user ? "your" : Dm.text("[]", human_target.p_their()))));
             return null;
         }
         if (Dm.truthy(human_target.lip_style)) //if they already have lipstick on
         {
-            to_chat(user, span_warning(I18n.T("You need to wipe off the old lipstick first!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_wipe_off_the_old)));
             return null;
         }
 
         if (human_target == user)
         {
-            user.visible_message(span_notice(I18n.T("[] does [] lips with \\the [].", user, user.p_their(), this)),
-                span_notice(I18n.T("You take a moment to apply \\the []. Perfect!", this)));
+            user.visible_message(span_notice(I18n.T(Tx.does_lips_with, user, user.p_their(), this)),
+                span_notice(I18n.T(Tx.you_take_a_moment_to_apply_perfect, this)));
             await human_target.update_lips(style, lipstick_color, lipstick_trait);
             return null;
         }
 
-        user.visible_message(span_warning(I18n.T("[] begins to do []'s lips with \\the [].", user, human_target, this)),
-            span_notice(I18n.T("You begin to apply \\the [] on []'s lips...", this, human_target)));
+        user.visible_message(span_warning(I18n.T(Tx.begins_to_do_s_lips_with, user, human_target, this)),
+            span_notice(I18n.T(Tx.you_begin_to_apply_on_s_lips, this, human_target)));
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: human_target)))
             return null;
-        user.visible_message(span_notice(I18n.T("[] does []'s lips with \\the [].", user, human_target, this)),
-            span_notice(I18n.T("You apply \\the [] on []'s lips.", this, human_target)));
+        user.visible_message(span_notice(I18n.T(Tx.does_s_lips_with, user, human_target, this)),
+            span_notice(I18n.T(Tx.you_apply_on_s_lips, this, human_target)));
         await human_target.update_lips(style, lipstick_color, lipstick_trait);
         return null;
     }
@@ -216,7 +217,7 @@ public partial class obj_item_razor : obj_item
     // tg: code/game/objects/items/cosmetics.dm:202
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins shaving []self without the razor guard! It looks like [] trying to commit suicide!", user, user.p_them(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_shaving_self_without_the_razor_gu, user, user.p_them(), user.p_theyre())));
         if (ishuman(user))
         {
             shave((mob_living_carbon_human)user, BODY_ZONE_PRECISE_MOUTH);
@@ -246,7 +247,7 @@ public partial class obj_item_razor : obj_item
         object location = user.zone_selected;
         if (noggin == null && Dm.@in(location, TgState.Current.obj_item_razor__attack__head_zones))
         {
-            to_chat(user, span_warning(I18n.T("[] doesn't have a head!", human_target)));
+            to_chat(user, span_warning(I18n.T(Tx.doesnt_have_a_head, human_target)));
             return null;
         }
         if (Dm.eq(location, BODY_ZONE_PRECISE_MOUTH))
@@ -257,35 +258,35 @@ public partial class obj_item_razor : obj_item
                 {
                     if (human_target == user)
                     {
-                        to_chat(user, span_warning(I18n.T("You need a mirror to properly style your own facial hair!")));
+                        to_chat(user, span_warning(I18n.T(Tx.you_need_a_mirror_to_properly_style)));
                         return null;
                     }
                     if (!Dm.truthy(await user.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
                         return null;
-                    object new_style = await tgui_input_list(user, I18n.T("Select a facial hairstyle"), I18n.T("Grooming"), SSaccessories.facial_hairstyles_list);
+                    object new_style = await tgui_input_list(user, I18n.T(Tx.select_a_facial_hairstyle), I18n.T(Tx.grooming), SSaccessories.facial_hairstyles_list);
                     if (new_style == null)
                         return null;
                     object covering = human_target.is_mouth_covered();
                     if (Dm.truthy(covering))
                     {
-                        to_chat(user, span_warning(I18n.T("[] is in the way!", covering)));
+                        to_chat(user, span_warning(I18n.T(Tx.is_in_the_way, covering)));
                         return null;
                     }
                     if (!Dm.truthy(Dm.bitand(noggin.head_flags, HEAD_FACIAL_HAIR)))
                     {
-                        to_chat(user, span_warning(I18n.T("There is no facial hair to style!")));
+                        to_chat(user, span_warning(I18n.T(Tx.there_is_no_facial_hair_to_style)));
                         return null;
                     }
                     if (HAS_TRAIT(human_target, TRAIT_SHAVED))
                     {
-                        to_chat(user, span_warning(I18n.T("[] is just way too shaved. Like, really really shaved.", human_target)));
+                        to_chat(user, span_warning(I18n.T(Tx.is_just_way_too_shaved_like_really, human_target)));
                         return null;
                     }
-                    user.visible_message(span_notice(I18n.T("[] tries to change []'s facial hairstyle using [].", user, human_target, this)), span_notice(I18n.T("You try to change []'s facial hairstyle using [].", human_target, this)));
+                    user.visible_message(span_notice(I18n.T(Tx.tries_to_change_s_facial_hairstyle_using, user, human_target, this)), span_notice(I18n.T(Tx.you_try_to_change_s_facial_hairstyle, human_target, this)));
                     playsound(this, Dm.resource("sound/items/hair-clippers.ogg"), 50);
                     if (Dm.truthy(new_style) && Dm.truthy(await do_after(user, 6 * SECONDS, target: human_target)))
                     {
-                        user.visible_message(span_notice(I18n.T("[] successfully changes []'s facial hairstyle using [].", user, human_target, this)), span_notice(I18n.T("You successfully change []'s facial hairstyle using [].", human_target, this)));
+                        user.visible_message(span_notice(I18n.T(Tx.successfully_changes_s_facial_hairstyle, user, human_target, this)), span_notice(I18n.T(Tx.you_successfully_change_s_facial_hairsty, human_target, this)));
                         human_target.set_facial_hairstyle(new_style, update: TRUE);
                         return null;
                     }
@@ -298,42 +299,42 @@ public partial class obj_item_razor : obj_item
                 object covering = human_target.is_mouth_covered();
                 if (Dm.truthy(covering))
                 {
-                    to_chat(user, span_warning(I18n.T("[] is in the way!", covering)));
+                    to_chat(user, span_warning(I18n.T(Tx.is_in_the_way, covering)));
                     return null;
                 }
                 if (!Dm.truthy(Dm.bitand(noggin.head_flags, HEAD_FACIAL_HAIR)))
                 {
-                    to_chat(user, span_warning(I18n.T("There is no facial hair to shave!")));
+                    to_chat(user, span_warning(I18n.T(Tx.there_is_no_facial_hair_to_shave)));
                     return null;
                 }
                 if (Dm.eq(human_target.facial_hairstyle, "Shaved"))
                 {
-                    to_chat(user, span_warning(I18n.T("Already clean-shaven!")));
+                    to_chat(user, span_warning(I18n.T(Tx.already_clean_shaven)));
                     return null;
                 }
 
                 if (human_target == user) //shaving yourself
                 {
-                    user.visible_message(span_notice(I18n.T("[] starts to shave [] facial hair with [].", user, user.p_their(), this)),
-                        span_notice(I18n.T("You take a moment to shave your facial hair with []...", this)));
+                    user.visible_message(span_notice(I18n.T(Tx.starts_to_shave_facial_hair_with, user, user.p_their(), this)),
+                        span_notice(I18n.T(Tx.you_take_a_moment_to_shave_your, this)));
                     playsound(this, Dm.resource("sound/items/hair-clippers.ogg"), 50);
                     if (Dm.truthy(await do_after(user, 5 * SECONDS, target: user)))
                     {
-                        user.visible_message(span_notice(I18n.T("[] shaves [] facial hair clean with [].", user, user.p_their(), this)),
-                            span_notice(I18n.T("You finish shaving with []. Fast and clean!", this)));
+                        user.visible_message(span_notice(I18n.T(Tx.shaves_facial_hair_clean_with, user, user.p_their(), this)),
+                            span_notice(I18n.T(Tx.you_finish_shaving_with_fast_and_clean, this)));
                         shave((mob_living_carbon_human)user, location);
                     }
                     return null;
                 }
                 else
                 {
-                    user.visible_message(span_warning(I18n.T("[] tries to shave []'s facial hair with [].", user, human_target, this)),
-                        span_notice(I18n.T("You start shaving []'s facial hair...", human_target)));
+                    user.visible_message(span_warning(I18n.T(Tx.tries_to_shave_s_facial_hair_with, user, human_target, this)),
+                        span_notice(I18n.T(Tx.you_start_shaving_s_facial_hair, human_target)));
                     playsound(this, Dm.resource("sound/items/hair-clippers.ogg"), 50);
                     if (Dm.truthy(await do_after(user, 5 * SECONDS, target: human_target)))
                     {
-                        user.visible_message(span_warning(I18n.T("[] shaves off []'s facial hair with [].", user, human_target, this)),
-                            span_notice(I18n.T("You shave []'s facial hair clean off.", human_target)));
+                        user.visible_message(span_warning(I18n.T(Tx.shaves_off_s_facial_hair_with, user, human_target, this)),
+                            span_notice(I18n.T(Tx.you_shave_s_facial_hair_clean_off, human_target)));
                         shave(human_target, location);
                     }
                     return null;
@@ -346,34 +347,34 @@ public partial class obj_item_razor : obj_item
             {
                 if (human_target == user)
                 {
-                    to_chat(user, span_warning(I18n.T("You need a mirror to properly style your own hair!")));
+                    to_chat(user, span_warning(I18n.T(Tx.you_need_a_mirror_to_properly_style_2)));
                     return null;
                 }
                 if (!Dm.truthy(await user.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
                     return null;
-                object new_style = await tgui_input_list(user, I18n.T("Select a hairstyle"), I18n.T("Grooming"), SSaccessories.hairstyles_list);
+                object new_style = await tgui_input_list(user, I18n.T(Tx.select_a_hairstyle), I18n.T(Tx.grooming), SSaccessories.hairstyles_list);
                 if (new_style == null)
                     return null;
                 if (!Dm.truthy(human_target.is_location_accessible(location)))
                 {
-                    to_chat(user, span_warning(I18n.T("The headgear is in the way!")));
+                    to_chat(user, span_warning(I18n.T(Tx.the_headgear_is_in_the_way)));
                     return null;
                 }
                 if (!Dm.truthy(Dm.bitand(noggin.head_flags, HEAD_HAIR)))
                 {
-                    to_chat(user, span_warning(I18n.T("There is no hair to style!")));
+                    to_chat(user, span_warning(I18n.T(Tx.there_is_no_hair_to_style)));
                     return null;
                 }
                 if (HAS_TRAIT(human_target, TRAIT_BALD))
                 {
-                    to_chat(user, span_warning(I18n.T("[] is just way too bald. Like, really really bald.", human_target)));
+                    to_chat(user, span_warning(I18n.T(Tx.is_just_way_too_bald_like_really, human_target)));
                     return null;
                 }
-                user.visible_message(span_notice(I18n.T("[] tries to change []'s hairstyle using [].", user, human_target, this)), span_notice(I18n.T("You try to change []'s hairstyle using [].", human_target, this)));
+                user.visible_message(span_notice(I18n.T(Tx.tries_to_change_s_hairstyle_using, user, human_target, this)), span_notice(I18n.T(Tx.you_try_to_change_s_hairstyle_using, human_target, this)));
                 playsound(this, Dm.resource("sound/items/hair-clippers.ogg"), 50);
                 if (Dm.truthy(new_style) && Dm.truthy(await do_after(user, 6 * SECONDS, target: human_target)))
                 {
-                    user.visible_message(span_notice(I18n.T("[] successfully changes []'s hairstyle using [].", user, human_target, this)), span_notice(I18n.T("You successfully change []'s hairstyle using [].", human_target, this)));
+                    user.visible_message(span_notice(I18n.T(Tx.successfully_changes_s_hairstyle_using, user, human_target, this)), span_notice(I18n.T(Tx.you_successfully_change_s_hairstyle_usin, human_target, this)));
                     human_target.set_hairstyle(new_style, update: TRUE);
                     return null;
                 }
@@ -382,42 +383,42 @@ public partial class obj_item_razor : obj_item
             {
                 if (!Dm.truthy(human_target.is_location_accessible(location)))
                 {
-                    to_chat(user, span_warning(I18n.T("The headgear is in the way!")));
+                    to_chat(user, span_warning(I18n.T(Tx.the_headgear_is_in_the_way)));
                     return null;
                 }
                 if (!Dm.truthy(Dm.bitand(noggin.head_flags, HEAD_HAIR)))
                 {
-                    to_chat(user, span_warning(I18n.T("There is no hair to shave!")));
+                    to_chat(user, span_warning(I18n.T(Tx.there_is_no_hair_to_shave)));
                     return null;
                 }
                 if (Dm.eq(human_target.hairstyle, "Bald") || Dm.eq(human_target.hairstyle, "Balding Hair") || Dm.eq(human_target.hairstyle, "Skinhead"))
                 {
-                    to_chat(user, span_warning(I18n.T("There is not enough hair left to shave!")));
+                    to_chat(user, span_warning(I18n.T(Tx.there_is_not_enough_hair_left_to)));
                     return null;
                 }
 
                 if (human_target == user) //shaving yourself
                 {
-                    user.visible_message(span_notice(I18n.T("[] starts to shave [] head with [].", user, user.p_their(), this)),
-                        span_notice(I18n.T("You start to shave your head with []...", this)));
+                    user.visible_message(span_notice(I18n.T(Tx.starts_to_shave_head_with, user, user.p_their(), this)),
+                        span_notice(I18n.T(Tx.you_start_to_shave_your_head_with, this)));
                     playsound(this, Dm.resource("sound/items/hair-clippers.ogg"), 50);
                     if (Dm.truthy(await do_after(user, 5 * SECONDS, target: user)))
                     {
-                        user.visible_message(span_notice(I18n.T("[] shaves [] head with [].", user, user.p_their(), this)),
-                            span_notice(I18n.T("You finish shaving with [].", this)));
+                        user.visible_message(span_notice(I18n.T(Tx.shaves_head_with, user, user.p_their(), this)),
+                            span_notice(I18n.T(Tx.you_finish_shaving_with, this)));
                         shave((mob_living_carbon_human)user, location);
                     }
                     return null;
                 }
                 else
                 {
-                    user.visible_message(span_warning(I18n.T("[] tries to shave []'s head with []!", user, human_target, this)),
-                        span_notice(I18n.T("You start shaving []'s head...", human_target)));
+                    user.visible_message(span_warning(I18n.T(Tx.tries_to_shave_s_head_with, user, human_target, this)),
+                        span_notice(I18n.T(Tx.you_start_shaving_s_head, human_target)));
                     playsound(this, Dm.resource("sound/items/hair-clippers.ogg"), 50);
                     if (Dm.truthy(await do_after(user, 5 * SECONDS, target: human_target)))
                     {
-                        user.visible_message(span_warning(I18n.T("[] shaves []'s head bald with []!", user, human_target, this)),
-                            span_notice(I18n.T("You shave []'s head bald.", human_target)));
+                        user.visible_message(span_warning(I18n.T(Tx.shaves_s_head_bald_with, user, human_target, this)),
+                            span_notice(I18n.T(Tx.you_shave_s_head_bald, human_target)));
                         shave(human_target, location);
                     }
                     return null;

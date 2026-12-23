@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_touch_smite;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,9 +32,9 @@ public partial class datum_action_cooldown_spell_touch_smite : datum_action_cool
         var did_dismember = to_dismember == null ? null : await to_dismember.dismember();
         caster.visible_message(
             span_warning(Dm.truthy(did_dismember)
-                ? I18n.T("The feedback blows []'s arm off!", caster)
-                : I18n.T("The feedback releases a bright flash of light!")),
-            span_userdanger(I18n.T("The spell bounces from []'s skin back into your arm!", victim)));
+                ? I18n.T(Tx.the_feedback_blows_s_arm_off, caster)
+                : I18n.T(Tx.the_feedback_releases_a_bright_flash_of)),
+            span_userdanger(I18n.T(Tx.the_spell_bounces_from_s_skin_back, victim)));
         await caster.flash_act();
         await blind_everyone_nearby(caster, caster);
     }
@@ -46,7 +47,7 @@ public partial class datum_action_cooldown_spell_touch_smite : datum_action_cool
         if (victim is mob_living_carbon_human human_victim &&
             human_victim.wear_suit is obj_item_clothing_suit_hooded_bloated_human worn_suit)
         {
-            human_victim.visible_message(span_danger(I18n.T("[]'s [] explodes off of them into a puddle of gore!", victim, worn_suit)));
+            human_victim.visible_message(span_danger(I18n.T(Tx.s_explodes_off_of_them_into_a, victim, worn_suit)));
             await human_victim.dropItemToGround(worn_suit);
             qdel(worn_suit);
             Dm.@new<obj_effect_gibspawner>(get_turf(victim));
@@ -65,9 +66,9 @@ public partial class obj_item_melee_touch_attack_smite : obj_item_melee_touch_at
     // tg: code/modules/spells/spell_types/touch/smite.dm:61
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] spreads [] arms apart, lightning arcing between them! It looks like [] going out with a bang!",
+        user.visible_message(span_suicide(I18n.T(Tx.spreads_arms_apart_lightning_arcing_betw,
             user, user.p_their(), user.p_theyre())));
-        await user.say(I18n.T("SHIA KAZING!!"), forced: "smite suicide");
+        await user.say(I18n.T(Tx.shia_kazing), forced: "smite suicide");
         do_sparks(4, FALSE, get_turf(user));
         await explosion(user, heavy_impact_range: 2, explosion_cause: this);
         await user.gib(DROP_ALL_REMAINS);

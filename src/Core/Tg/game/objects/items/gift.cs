@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_gift;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,7 +54,7 @@ public partial class obj_item_gift : obj_item
     // tg: code/game/objects/items/gift.dm:27
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] peeks inside [] and cries []self to death! It looks like [] [] on the naughty list...", user, this, user.p_them(), user.p_they(), user.p_were())));
+        user.visible_message(span_suicide(I18n.T(Tx.peeks_inside_and_cries_self_to_death, user, this, user.p_them(), user.p_they(), user.p_were())));
         await DmTask.CompletedTask;
         return BRUTELOSS;
     }
@@ -63,7 +64,7 @@ public partial class obj_item_gift : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (HAS_MIND_TRAIT(user, TRAIT_PRESENT_VISION) || isobserver(user))
-            Dm.append(ref dot, span_notice(I18n.T("It contains \\a [].", Dm.initial(contains_type, (obj_item p) => p.name))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_contains, Dm.initial(contains_type, (obj_item p) => p.name))));
         return dot;
     }
 
@@ -72,7 +73,7 @@ public partial class obj_item_gift : obj_item
     {
         if (HAS_MIND_TRAIT(user, TRAIT_CANNOT_OPEN_PRESENTS))
         {
-            to_chat(user, span_warning(I18n.T("You're supposed to be spreading gifts, not opening them yourself!")));
+            to_chat(user, span_warning(I18n.T(Tx.youre_supposed_to_be_spreading_gifts_not)));
             return null;
         }
 
@@ -81,10 +82,10 @@ public partial class obj_item_gift : obj_item
         var thing = (obj_item)Dm.@new(contains_type, get_turf(user));
 
         if (QDELETED(thing)) //might contain something like metal rods that might merge with a stack on the ground
-            user.visible_message(span_danger(I18n.T("Oh no! The present that [] opened had nothing inside it!", user)));
+            user.visible_message(span_danger(I18n.T(Tx.oh_no_the_present_that_opened_had, user)));
         else
         {
-            user.visible_message(span_notice(I18n.T("[] unwraps \\the [], finding \\a [] inside!", user, this, thing)));
+            user.visible_message(span_notice(I18n.T(Tx.unwraps_finding_inside, user, this, thing)));
             user.investigate_log(Dm.text("has unwrapped a present containing [].", thing.GetType()), INVESTIGATE_PRESENTS);
             await user.put_in_hands(thing);
             thing.add_fingerprint(user);
@@ -178,7 +179,7 @@ public partial class obj_item_gift_anything : obj_item_gift
         var recipient = recipient_ref.resolve() as datum_mind;
         if (recipient != null && recipient != user?.mind)
         {
-            to_chat(user, span_notice(I18n.T("This gift isn't for you, and you don't want to get on Santa's bad side!")));
+            to_chat(user, span_notice(I18n.T(Tx.this_gift_isnt_for_you_and_you)));
             return FALSE;
         }
         return await base.attack_self(user, modifiers, __extra);
@@ -198,7 +199,7 @@ public partial class obj_item_gift_anything : obj_item_gift
             return;
 
         var recipient_mind = (datum_mind)recipient;
-        name = I18n.T("[] for [] ([])", Dm.initial(this, (obj_item p) => p.name), recipient_mind.name, recipient_mind.assigned_role.title);
+        name = I18n.T(Tx.@for, Dm.initial(this, (obj_item p) => p.name), recipient_mind.name, recipient_mind.assigned_role.title);
         recipient_ref = WEAKREF(recipient_mind) as datum_weakref;
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_taster;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,13 +20,13 @@ public partial class obj_item_taster : obj_item
     {
         datum_reagents holder = interacting_with.reagents as datum_reagents;
         if (holder == null)
-            to_chat(user, span_notice(I18n.T("[] cannot taste [], since [] [] have no reagents.", this, interacting_with, interacting_with.p_they(), interacting_with.p_have())));
+            to_chat(user, span_notice(I18n.T(Tx.cannot_taste_since_have_no_reagents, this, interacting_with, interacting_with.p_they(), interacting_with.p_have())));
         else if (holder.total_volume == 0)
-            to_chat(user, span_notice(I18n.T("[] cannot taste [], since [] [] empty.", this, interacting_with, interacting_with.p_they(), interacting_with.p_are())));
+            to_chat(user, span_notice(I18n.T(Tx.cannot_taste_since_empty, this, interacting_with, interacting_with.p_they(), interacting_with.p_are())));
         else
         {
             object message = holder.generate_taste_message(user, taste_sensitivity);
-            to_chat(user, span_notice(I18n.T("[] tastes <i>[]</i> in [].", this, message, interacting_with)));
+            to_chat(user, span_notice(I18n.T(Tx.tastes_in, this, message, interacting_with)));
         }
         return Dm.truthy(user.combat_mode) ? NONE : ITEM_INTERACT_SUCCESS;
     }

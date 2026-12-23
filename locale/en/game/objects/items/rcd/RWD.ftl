@@ -1,0 +1,11 @@
+dual-wield-walk-over-floors-to-lay = Dual wield & walk over floors to lay cable.
+it-has-pieces-remaining = It has { $a1 } pieces remaining.
+right-click-on-it-to-dispense-a = Right click on it to dispense a custom amount of cable.
+alt-click-to-change-cable-layer = Alt click to change cable layer.
+nothing-to-dispense = nothing to dispense!
+enter-amount-to-dispense = Enter amount to dispense
+custom-cable = Custom cable
+merged-with-stack-below = merged with stack below!
+you-dont-have-the-dexterity-to-do = You don't have the dexterity to do this!
+device-is-full = device is full!
+inserted-cable = inserted { $a1 } cable

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_dehy_carp;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,7 +28,7 @@ public partial class obj_item_toy_plush_carpplushie_dehy_carp : obj_item_toy_plu
         if (owner != null)
             return await base.attack_self(user, modifiers, __extra);
         add_fingerprint(user);
-        to_chat(user, span_notice(I18n.T("You pet []. You swear it looks up at you.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_pet_you_swear_it_looks_up, this)));
         owner = user;
         RegisterSignal(owner, COMSIG_QDELETING, nameof(owner_deleted));
         return null;
@@ -39,8 +40,8 @@ public partial class obj_item_toy_plush_carpplushie_dehy_carp : obj_item_toy_plu
         if (Dm.truthy(swelling))
             return;
         swelling = TRUE;
-        desc = I18n.T("It's growing!");
-        visible_message(span_notice(I18n.T("[] swells up!", this)));
+        desc = I18n.T(Tx.its_growing);
+        visible_message(span_notice(I18n.T(Tx.swells_up, this)));
 
         //Animation
         icon = Dm.resource("icons/mob/simple/carp.dmi");
@@ -52,7 +53,7 @@ public partial class obj_item_toy_plush_carpplushie_dehy_carp : obj_item_toy_plu
     // tg: code/game/objects/items/dehy_carp.dm:36
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] starts eating []. It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.starts_eating_it_looks_like_trying_to, user, this, user.p_theyre())));
         playsound(this, Dm.resource("sound/items/eatfood.ogg"), 50, TRUE);
         if (user == null)
             return BRUTELOSS;
@@ -88,7 +89,7 @@ public partial class obj_item_toy_plush_carpplushie_dehy_carp : obj_item_toy_plu
             spawned_mob.grant_language(typeof(datum_language_common), UNDERSTOOD_LANGUAGE, LANGUAGE_ATOM);
         }
         foreach (mob_living viewer in Dm.each<mob_living>(viewers(5, get_turf(this))))
-            to_chat(viewer, viewer == owner ? span_notice(I18n.T("The newly grown [] looks up at you with friendly eyes.", spawned_mob.name)) : span_warning(I18n.T("You have a bad feeling about this.")));
+            to_chat(viewer, viewer == owner ? span_notice(I18n.T(Tx.the_newly_grown_looks_up_at_you, spawned_mob.name)) : span_warning(I18n.T(Tx.you_have_a_bad_feeling_about_this)));
         qdel(this);
     }
 

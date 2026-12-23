@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_gravedigger;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,11 +43,11 @@ public partial class datum_element_gravedigger : datum_element
 
         if (Dm.locate<obj_structure_closet_crate_grave>(interacting_with) != null)
         {
-            user.balloon_alert(user, I18n.T("grave already present!"));
+            user.balloon_alert(user, I18n.T(Tx.grave_already_present));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        user.balloon_alert(user, I18n.T("digging grave..."));
+        user.balloon_alert(user, I18n.T(Tx.digging_grave));
         playsound(interacting_with, Dm.resource("sound/effects/shovel_dig.ogg"), 50, TRUE);
         Waiting.Detach(perform_digging(user, interacting_with, source as obj_item));
         return ITEM_INTERACT_BLOCKING;

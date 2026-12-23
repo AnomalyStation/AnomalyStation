@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_memory_tattoo_kit;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class obj_item_tattoo_kit : obj_item
         object dot = base.add_context(source, context, held_item, user);
         if (istype(held_item, typeof(obj_item_toner)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Refill");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.refill);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -40,10 +41,10 @@ public partial class obj_item_tattoo_kit : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (uses == 0)
-            Dm.append(ref dot, span_warning(I18n.T("This kit has no uses left!")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.this_kit_has_no_uses_left)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("This kit has enough ink for [] use\\s.", uses)));
-        Dm.append(ref dot, span_boldnotice(I18n.T("You can use a toner cartridge to refill this.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.this_kit_has_enough_ink_for_use, uses)));
+        Dm.append(ref dot, span_boldnotice(I18n.T(Tx.you_can_use_a_toner_cartridge_to)));
         return dot;
     }
 
@@ -55,12 +56,12 @@ public partial class obj_item_tattoo_kit : obj_item
         float added_amount = round(ink_cart.charges / 5);
         if (added_amount == 0)
         {
-            balloon_alert(user, I18n.T("none left!"));
+            balloon_alert(user, I18n.T(Tx.none_left));
             return ITEM_INTERACT_BLOCKING;
         }
         if (uses >= max_uses)
         {
-            balloon_alert(user, I18n.T("already full!"));
+            balloon_alert(user, I18n.T(Tx.already_full));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -68,7 +69,7 @@ public partial class obj_item_tattoo_kit : obj_item
         added_amount = min(uses + added_amount, max_uses);
         uses += min(max_uses, added_amount);
         qdel(ink_cart);
-        balloon_alert(user, I18n.T("added tattoo ink"));
+        balloon_alert(user, I18n.T(Tx.added_tattoo_ink));
         await DmTask.CompletedTask;
         return ITEM_INTERACT_SUCCESS;
     }
@@ -85,37 +86,37 @@ public partial class obj_item_tattoo_kit : obj_item
             return dot;
         if (uses == 0)
         {
-            balloon_alert(tattoo_artist, I18n.T("not enough ink!"));
+            balloon_alert(tattoo_artist, I18n.T(Tx.not_enough_ink));
             return dot;
         }
         datum_mind artist_mind = (datum_mind)tattoo_artist.mind;
         if (!Dm.truthy(length(artist_mind.memories)))
         {
-            balloon_alert(tattoo_artist, I18n.T("nothing memorable to engrave!"));
+            balloon_alert(tattoo_artist, I18n.T(Tx.nothing_memorable_to_engrave));
             return dot;
         }
         string selected_zone = tattoo_artist.zone_selected;
         obj_item_bodypart tattoo_target = tattoo_holder.get_bodypart(selected_zone) as obj_item_bodypart;
         if (tattoo_target == null)
         {
-            balloon_alert(tattoo_artist, I18n.T("no limb to tattoo!"));
+            balloon_alert(tattoo_artist, I18n.T(Tx.no_limb_to_tattoo));
             return dot;
         }
         if (HAS_TRAIT_FROM(tattoo_target, TRAIT_NOT_ENGRAVABLE, ENGRAVED_TRAIT))
         {
-            balloon_alert(tattoo_artist, I18n.T("bodypart already tattooed!"));
+            balloon_alert(tattoo_artist, I18n.T(Tx.bodypart_already_tattooed));
             return dot;
         }
         if (HAS_TRAIT(tattoo_target, TRAIT_NOT_ENGRAVABLE))
         {
-            balloon_alert(tattoo_artist, I18n.T("bodypart cannot be tattooed!"));
+            balloon_alert(tattoo_artist, I18n.T(Tx.bodypart_cannot_be_tattooed));
             return dot;
         }
         datum_memory memory_to_tattoo = await artist_mind.select_memory("tattoo") as datum_memory;
         if (memory_to_tattoo == null || !Dm.truthy(await tattoo_artist.Adjacent(tattoo_holder)) || tattoo_holder.get_bodypart(selected_zone) == null)
             return dot;
 
-        tattoo_artist.visible_message(span_notice(I18n.T("[] begins to tattoo something onto [] of []...", tattoo_artist, tattoo_target, tattoo_holder)));
+        tattoo_artist.visible_message(span_notice(I18n.T(Tx.begins_to_tattoo_something_onto_of, tattoo_artist, tattoo_target, tattoo_holder)));
         if (!Dm.truthy(await do_after(tattoo_artist, 5 * SECONDS, tattoo_holder)))
             return dot;
         if (tattoo_holder.get_bodypart(selected_zone) == null)

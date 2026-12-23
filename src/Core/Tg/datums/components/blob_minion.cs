@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_blob_minion;
 
 namespace Anomaly.Core.Tg;
 
@@ -146,7 +147,7 @@ public partial class datum_component_blob_minion : datum_component
     public void on_update_status_tab(mob_living minion, DmList status_items)
     {
         if (overmind != null)
-            status_items.Add(I18n.T("Blobs to Win: []/[]", length(overmind.blobs_legit), overmind.blobwincount));
+            status_items.Add(I18n.T(Tx.blobs_to_win, length(overmind.blobs_legit), overmind.blobwincount));
     }
 
     // tg: code/datums/components/blob_minion.dm:141

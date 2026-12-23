@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_emote_panel_emote_panel;
 
 namespace Anomaly.Core.Tg;
 
@@ -68,7 +69,7 @@ public partial class datum_emote_panel : datum
                 var emote = (GLOB.emote_list[emote_key] as DmList)[1] as datum_emote;
                 object emote_param = null;
                 if (Dm.truthy(emote.message_param) && Dm.truthy(use_params))
-                    emote_param = await tgui_input_text(ui.user, I18n.T("Add params to the emote..."), emote.message_param, max_length: MAX_MESSAGE_LEN);
+                    emote_param = await tgui_input_text(ui.user, I18n.T(Tx.add_params_to_the_emote), emote.message_param, max_length: MAX_MESSAGE_LEN);
                 await ui.user.emote(emote_key, message: emote_param, intentional: TRUE);
                 break;
             }
@@ -81,11 +82,11 @@ public partial class datum_emote_panel : datum
                 object emote_sound = get_sfx(emote.get_sound(ui.user as mob_living));
                 if (!Dm.truthy(emote_sound))
                 {
-                    to_chat(ui.user, span_warning(I18n.T("Couldn't get a preview sound for [].", emote.name)), type: MESSAGE_TYPE_INFO);
+                    to_chat(ui.user, span_warning(I18n.T(Tx.couldnt_get_a_preview_sound_for, emote.name)), type: MESSAGE_TYPE_INFO);
                     return null;
                 }
                 Dm.output_to(ui.user, sound(emote_sound, volume: 75)); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
-                to_chat(ui.user, span_warning(I18n.T("Previewed sound for [].", emote.name)), type: MESSAGE_TYPE_INFO);
+                to_chat(ui.user, span_warning(I18n.T(Tx.previewed_sound_for, emote.name)), type: MESSAGE_TYPE_INFO);
                 break;
             }
         }

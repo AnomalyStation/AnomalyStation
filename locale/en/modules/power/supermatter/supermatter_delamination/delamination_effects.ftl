@@ -1,0 +1,16 @@
+you-hear-a-lot-of-rattling-in = You hear a lot of rattling in the disposal pipes around you as reality itself distorts. Yet, you feel safe.
+you-hold-onto-as-hard-as-you = You hold onto \the { $a1 } as hard as you can, as reality distorts around you. You feel safe.
+you-feel-reality-distort-for-a-moment = You feel reality distort for a moment...
+fatal-error-occurred-in-emergency-shuttl = Fatal error occurred in emergency shuttle uplink during transit. Unable to reestablish connection.
+shuttle-failure = Shuttle Failure
+emergency-shuttle-uplink-alert = Emergency Shuttle Uplink Alert
+error-corruption-detected-in-navigation = ERROR: Corruption detected in navigation protocols. Connection with Transponder #XCC-P5831-ES13 lost. Backup exit route protocol decrypted. Calibrating route...
+emergency-shuttle = Emergency Shuttle
+everything-around-you-is-resonating-with = Everything around you is resonating with a powerful energy. This can't be good.
+we-have-been-hit-by-a-sector = We have been hit by a sector-wide electromagnetic pulse. All of our systems are heavily damaged, including those required for shuttle navigation. We can only reasonably conclude that a supermatter cascade is occurring on or near your station.{"\u000A"}{"\u000A"}Evacuation is no longer possible by conventional means; however, we managed to open a rift near the { $a1 }. All personnel are hereby required to enter the rift by any means available.{"\u000A"}{"\u000A"}{ $a2 } { $a3 }
+retrieval-of-survivors-will-be-conducted = Retrieval of survivors will be conducted upon recovery of necessary facilities.
+good-luck = Good luck--
+the-rift-has-been-destroyed-we-can = The rift has been destroyed, we can no longer help you.
+reports-indicate-formation-of-crystallin = Reports indicate formation of crystalline seeds following resonance shift event. Rapid expansion of crystal mass proportional to rising gravitational force. Matter collapse due to gravitational pull foreseeable.
+nanotrasen-star-observation-association = Nanotrasen Star Observation Association
+all-attempts-at-evacuation-have-now-ceas = All attempts at evacuation have now ceased, and all assets have been retrieved from your sector.{"\u000A"} To the remaining survivors of { $a1 }, farewell.

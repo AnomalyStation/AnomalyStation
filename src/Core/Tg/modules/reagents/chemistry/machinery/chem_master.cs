@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_machinery_chem_master;
 
 namespace Anomaly.Core.Tg;
 
@@ -93,12 +94,12 @@ public partial class obj_machinery_chem_master : obj_machinery
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] panel", Dm.truthy(panel_open) ? "Close" : "Open");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.panel, Dm.truthy(panel_open) ? "Close" : "Open");
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[]chor", Dm.truthy(anchored) ? "Unan" : "An");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.chor, Dm.truthy(anchored) ? "Unan" : "An");
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.truthy(panel_open) && Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
@@ -115,19 +116,19 @@ public partial class obj_machinery_chem_master : obj_machinery
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(in_range(user, this)) || isobserver(user))
         {
-            Dm.append(dot, span_notice(I18n.T("The status display reads:<br>Reagent buffer capacity: <b>[]</b> units.<br>Printing speed: <b>[]%</b>.", (reagents as datum_reagents).maximum_volume, 0.75f * SECONDS / printing_speed * 100)));
+            Dm.append(dot, span_notice(I18n.T(Tx.the_status_display_reads_reagent_buffer, (reagents as datum_reagents).maximum_volume, 0.75f * SECONDS / printing_speed * 100)));
             if (!QDELETED(beaker))
             {
-                Dm.append(dot, span_notice(I18n.T("[] of <b>[]u</b> capacity inserted.", beaker, (beaker.reagents as datum_reagents).maximum_volume)));
-                Dm.append(dot, span_notice(I18n.T("Right click with empty hand to remove beaker.")));
+                Dm.append(dot, span_notice(I18n.T(Tx.of_u_capacity_inserted, beaker, (beaker.reagents as datum_reagents).maximum_volume)));
+                Dm.append(dot, span_notice(I18n.T(Tx.right_click_with_empty_hand_to_remove)));
             }
             else
-                Dm.append(dot, span_warning(I18n.T("Missing input beaker.")));
+                Dm.append(dot, span_warning(I18n.T(Tx.missing_input_beaker)));
 
-            Dm.append(dot, span_notice(I18n.T("It can be [] [].", EXAMINE_HINT("wrenched"), Dm.truthy(anchored) ? "loose" : "in place")));
-            Dm.append(dot, span_notice(I18n.T("Its maintenance panel can be [] [].", EXAMINE_HINT("screwed"), Dm.truthy(panel_open) ? "close" : "open")));
+            Dm.append(dot, span_notice(I18n.T(Tx.it_can_be, EXAMINE_HINT("wrenched"), Dm.truthy(anchored) ? "loose" : "in place")));
+            Dm.append(dot, span_notice(I18n.T(Tx.its_maintenance_panel_can_be, EXAMINE_HINT("screwed"), Dm.truthy(panel_open) ? "close" : "open")));
             if (Dm.truthy(panel_open))
-                Dm.append(dot, span_notice(I18n.T("The machine can be [] apart.", EXAMINE_HINT("pried"))));
+                Dm.append(dot, span_notice(I18n.T(Tx.the_machine_can_be_apart, EXAMINE_HINT("pried"))));
         }
         return dot;
     }

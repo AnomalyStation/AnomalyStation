@@ -9,6 +9,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_knowledge_flesh_lore;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,7 +28,7 @@ public partial class datum_heretic_knowledge_limited_amount_starting_base_flesh 
         summon_objective.owner = our_heretic.owner;
         Dm.append(our_heretic.objectives, summon_objective);
 
-        to_chat(user, span_mansus(I18n.T("Undertaking the Path of Flesh, you are given another objective.")));
+        to_chat(user, span_mansus(I18n.T(Tx.undertaking_the_path_of_flesh_you_are)));
         await our_heretic.owner.announce_objectives();
     }
 
@@ -41,19 +42,19 @@ public partial class datum_heretic_knowledge_limited_amount_starting_base_flesh 
 
         if (created_items != null && created_items.Count >= Dm.num(limit))
         {
-            target.balloon_alert(source, I18n.T("at ghoul limit!"));
+            target.balloon_alert(source, I18n.T(Tx.at_ghoul_limit));
             return COMPONENT_BLOCK_HAND_USE;
         }
 
         if (HAS_TRAIT(target, TRAIT_HUSK))
         {
-            target.balloon_alert(source, I18n.T("husked!"));
+            target.balloon_alert(source, I18n.T(Tx.husked));
             return COMPONENT_BLOCK_HAND_USE;
         }
 
         if (!IS_VALID_GHOUL_MOB(target))
         {
-            target.balloon_alert(source, I18n.T("invalid body!"));
+            target.balloon_alert(source, I18n.T(Tx.invalid_body));
             return COMPONENT_BLOCK_HAND_USE;
         }
 
@@ -62,7 +63,7 @@ public partial class datum_heretic_knowledge_limited_amount_starting_base_flesh 
         // The grab failed, so they're mindless or playerless. We can't continue
         if (target.mind == null || target.client == null)
         {
-            target.balloon_alert(source, I18n.T("no soul!"));
+            target.balloon_alert(source, I18n.T(Tx.no_soul));
             return COMPONENT_BLOCK_HAND_USE;
         }
 
@@ -121,7 +122,7 @@ public partial class datum_heretic_knowledge_limited_amount_flesh_ghoul : datum_
                 continue;
             if (!IS_VALID_GHOUL_MOB(body) || HAS_TRAIT(body, TRAIT_HUSK))
             {
-                to_chat(user, span_hierophant_warning(I18n.T("[] is not in a valid state to be made into a ghoul.", body)));
+                to_chat(user, span_hierophant_warning(I18n.T(Tx.is_not_in_a_valid_state_to, body)));
                 continue;
             }
 
@@ -130,7 +131,7 @@ public partial class datum_heretic_knowledge_limited_amount_flesh_ghoul : datum_
             return TRUE;
         }
 
-        loc.balloon_alert(user, I18n.T("ritual failed, no valid body!"));
+        loc.balloon_alert(user, I18n.T(Tx.ritual_failed_no_valid_body));
         return FALSE;
     }
 
@@ -141,7 +142,7 @@ public partial class datum_heretic_knowledge_limited_amount_flesh_ghoul : datum_
         if (QDELETED(soon_to_be_ghoul)) // No body? No ritual
         {
             stack_trace(Dm.text("[] reached on_finished_recipe without a human in selected_atoms to make a ghoul out of.", type), "code/modules/antagonists/heretic/knowledge/flesh_lore.dm", 165);
-            loc.balloon_alert(user, I18n.T("ritual failed, no valid body!"));
+            loc.balloon_alert(user, I18n.T(Tx.ritual_failed_no_valid_body));
             return FALSE;
         }
 
@@ -151,7 +152,7 @@ public partial class datum_heretic_knowledge_limited_amount_flesh_ghoul : datum_
         {
             message_admins(Dm.text("[] is creating a voiceless dead of a body with no player.", ADMIN_LOOKUPFLW(user)));
             var chosen_one = await SSpolling.poll_ghosts_for_target(
-                question: I18n.T("Do you want to play as [], a []?", span_danger(Dm.text("[]", soon_to_be_ghoul.real_name)), span_notice(I18n.T("voiceless dead"))),
+                question: I18n.T(Tx.do_you_want_to_play_as_a, span_danger(Dm.text("[]", soon_to_be_ghoul.real_name)), span_notice(I18n.T(Tx.voiceless_dead))),
                 check_jobban: ROLE_HERETIC,
                 role: ROLE_HERETIC,
                 poll_time: 5 * SECONDS,
@@ -161,7 +162,7 @@ public partial class datum_heretic_knowledge_limited_amount_flesh_ghoul : datum_
                 role_name_text: "voiceless dead") as mob;
             if (chosen_one == null)
             {
-                loc.balloon_alert(user, I18n.T("ritual failed, no ghosts!"));
+                loc.balloon_alert(user, I18n.T(Tx.ritual_failed_no_ghosts));
                 return FALSE;
             }
             message_admins(Dm.text("[] has taken control of ([]) to replace an AFK player.", key_name_admin(chosen_one), key_name_admin(soon_to_be_ghoul)));

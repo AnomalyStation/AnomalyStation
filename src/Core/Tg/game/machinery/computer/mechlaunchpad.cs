@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_mechlaunchpad;
 
 namespace Anomaly.Core.Tg;
 
@@ -73,11 +74,11 @@ public partial class obj_machinery_computer_mechpad : obj_machinery_computer
         if (Dm.truthy(user.combat_mode) || Dm.truthy(Dm.bitand(machine_stat, Dm.bitor(NOPOWER, BROKEN))) || Dm.truthy(DOING_INTERACTION_WITH_TARGET(user, this)))
             return await base.mech_melee_attack(mecha_attacker, user);
         object mech_dir = mecha_attacker.dir;
-        balloon_alert(user, I18n.T("carefully starting launch process..."));
+        balloon_alert(user, I18n.T(Tx.carefully_starting_launch_process));
         Waiting.Detach(random_beeps(user, MECH_LAUNCH_TIME, 0.5f * SECONDS, 1.5f * SECONDS));
         if (!Dm.truthy(await do_after(user, MECH_LAUNCH_TIME, this, extra_checks: Dm.@new<datum_callback>(this, nameof(do_after_checks), mecha_attacker, mech_dir))))
         {
-            balloon_alert(user, I18n.T("interrupted!"));
+            balloon_alert(user, I18n.T(Tx.interrupted));
             return null;
         }
         obj_machinery_mechpad current_pad = mechpads[selected_id] as obj_machinery_mechpad;
@@ -139,13 +140,13 @@ public partial class obj_machinery_computer_mechpad : obj_machinery_computer
         obj_machinery_mechpad buffered_pad = multitool.buffer as obj_machinery_mechpad;
         if (!(Dm.num(mechpads.len) < maximum_pads))
         {
-            to_chat(user, span_warning(I18n.T("[] cannot handle any more connections!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.cannot_handle_any_more_connections, this)));
             return ITEM_INTERACT_SUCCESS;
         }
 
         if (buffered_pad == connected_mechpad)
         {
-            to_chat(user, span_warning(I18n.T("[] cannot connect to its own mechpad!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.cannot_connect_to_its_own_mechpad, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -155,13 +156,13 @@ public partial class obj_machinery_computer_mechpad : obj_machinery_computer
                 remove_pad(buffered_pad);
             connect_launchpad(buffered_pad);
             multitool.set_buffer(null);
-            to_chat(user, span_notice(I18n.T("You connect the console to the pad with data from \\the []'s buffer.", multitool)));
+            to_chat(user, span_notice(I18n.T(Tx.you_connect_the_console_to_the_pad, multitool)));
             return ITEM_INTERACT_SUCCESS;
         }
 
         add_pad(buffered_pad);
         multitool.set_buffer(null);
-        to_chat(user, span_notice(I18n.T("You upload the data from \\the []'s buffer.", multitool)));
+        to_chat(user, span_notice(I18n.T(Tx.you_upload_the_data_from_s_buffer, multitool)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -213,38 +214,38 @@ public partial class obj_machinery_computer_mechpad : obj_machinery_computer
         if (QDELETED(where))
         {
             if (!Dm.truthy(silent))
-                to_chat(user, span_warning(I18n.T("No destination!")));
+                to_chat(user, span_warning(I18n.T(Tx.no_destination)));
             return FALSE;
         }
         if (connected_mechpad == null)
         {
             if (!Dm.truthy(silent))
-                to_chat(user, span_warning(I18n.T("[] has no connected pad!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.has_no_connected_pad, this)));
             return FALSE;
         }
         if (Dm.truthy(Dm.bitand(connected_mechpad.machine_stat, Dm.bitor(BROKEN, NOPOWER))) || Dm.truthy(Dm.bitand(where.machine_stat, Dm.bitor(BROKEN, NOPOWER))))
         {
             if (!Dm.truthy(silent))
-                to_chat(user, span_warning(I18n.T("Pads are nonfunctional!")));
+                to_chat(user, span_warning(I18n.T(Tx.pads_are_nonfunctional)));
             return FALSE;
         }
         if (Dm.truthy(connected_mechpad.panel_open) || Dm.truthy(where.panel_open))
         {
             if (!Dm.truthy(silent))
-                to_chat(user, span_warning(I18n.T("Pads have open panels!")));
+                to_chat(user, span_warning(I18n.T(Tx.pads_have_open_panels)));
             return FALSE;
         }
         obj_vehicle_sealed_mecha mech = Dm.locate<obj_vehicle_sealed_mecha>(get_turf(connected_mechpad));
         if (mech == null)
         {
             if (!Dm.truthy(silent))
-                to_chat(user, span_warning(I18n.T("[] detects no mecha on the pad!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.detects_no_mecha_on_the_pad, this)));
             return FALSE;
         }
         if (Dm.truthy(where.mech_only) && Dm.truthy(Dm.locate<mob_living>(mech.get_all_contents())))
         {
             if (!Dm.truthy(silent))
-                to_chat(user, span_warning(I18n.T("The target pad does not allow lifeforms!")));
+                to_chat(user, span_warning(I18n.T(Tx.the_target_pad_does_not_allow_lifeforms)));
             return FALSE;
         }
         return TRUE;

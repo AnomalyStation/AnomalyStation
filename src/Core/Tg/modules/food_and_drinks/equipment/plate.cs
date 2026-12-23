@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_equipment_plate;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,12 +32,12 @@ public partial class obj_item_plate : obj_item
             return NONE;
         if (Dm.num(tool.w_class) > biggest_w_class)
         {
-            balloon_alert(user, I18n.T("too big!"));
+            balloon_alert(user, I18n.T(Tx.too_big));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.length(contents) >= max_items)
         {
-            balloon_alert(user, I18n.T("can't fit!"));
+            balloon_alert(user, I18n.T(Tx.cant_fit));
             return ITEM_INTERACT_BLOCKING;
         }
         //Center the icon where the user clicked.
@@ -46,7 +47,7 @@ public partial class obj_item_plate : obj_item
             return ITEM_INTERACT_BLOCKING;
         tool.pixel_x = clamp(Dm.num(text2num(LAZYACCESS(modifiers, ICON_X))) - 16, -max_x_offset, max_x_offset);
         tool.pixel_y = min(Dm.num(text2num(LAZYACCESS(modifiers, ICON_Y))) + placement_offset, max_height_offset);
-        to_chat(user, span_notice(I18n.T("You place [] on [].", tool, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_place_on, tool, this)));
         AddToPlate(tool); // tg passes the user too, which AddToPlate does not take
         return ITEM_INTERACT_SUCCESS;
     }

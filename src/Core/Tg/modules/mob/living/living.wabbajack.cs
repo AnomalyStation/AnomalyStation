@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_living_wabbajack;
 
 namespace Anomaly.Core.Tg;
 
@@ -216,7 +217,7 @@ public partial class mob_living
                 stack_trace(Dm.text("wabbajack() was called without an invalid randomization choice. ([])", kind), "code/modules/mob/living/living.dm", 1722);
                 return null;
         }
-        to_chat(this, span_hypnophrase(span_big(I18n.T("Your form morphs into that of a []!", kind))));
+        to_chat(this, span_hypnophrase(span_big(I18n.T(Tx.your_form_morphs_into_that_of_a, kind))));
         var policy = get_policy(POLICY_POLYMORPH);
         if (Dm.truthy(policy))
             to_chat(this, policy);
@@ -227,8 +228,8 @@ public partial class mob_living
         if (Dm.truthy(Dm.bitand(change_flags, WABBAJACK | MIRROR_MAGIC | MIRROR_PRIDE | RACE_SWAP)) &&
             !Dm.eq(SSshuttle.shuttle_purchase_requirements_met[SHUTTLE_UNLOCK_WABBAJACK], TRUE))
         {
-            to_chat(body, span_revennotice(I18n.T("You have the strangest feeling, for a moment. A fragile, dizzying memory wanders into your mind.. all you can make out is-")));
-            to_chat(body, span_hypnophrase(I18n.T("You sleep so it may wake. You wake so it may sleep. It wakes. Do not sleep.")));
+            to_chat(body, span_revennotice(I18n.T(Tx.you_have_the_strangest_feeling_for_a)));
+            to_chat(body, span_hypnophrase(I18n.T(Tx.you_sleep_so_it_may_wake_you)));
             SSshuttle.shuttle_purchase_requirements_met[SHUTTLE_UNLOCK_WABBAJACK] = TRUE;
         }
         qdel(this);

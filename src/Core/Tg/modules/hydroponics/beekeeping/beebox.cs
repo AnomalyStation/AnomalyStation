@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_beekeeping_beebox;
 
 namespace Anomaly.Core.Tg;
 
@@ -102,24 +103,24 @@ public partial class obj_structure_beebox : obj_structure
         object dot = await base.examine(user, __extra);
 
         if (queen_bee == null)
-            Dm.append(ref dot, span_warning(I18n.T("There is no queen bee! There won't bee any honeycomb without a queen!")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.there_is_no_queen_bee_there_wont)));
 
         float half_bee = Dm.num(get_max_bees()) * 0.5f;
         if (Dm.truthy(half_bee) && (bees.len >= half_bee))
-            Dm.append(ref dot, span_notice(I18n.T("This place is aBUZZ with activity... there are lots of bees!")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.this_place_is_abuzz_with_activity_there)));
 
-        Dm.append(ref dot, span_notice(I18n.T("[]/100 resource supply.", bee_resources)));
-        Dm.append(ref dot, span_notice(I18n.T("[]% towards a new honeycomb.", bee_resources)));
-        Dm.append(ref dot, span_notice(I18n.T("[]% towards a new bee.", bee_resources * 2)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.n100_resource_supply, bee_resources)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.towards_a_new_honeycomb, bee_resources)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.towards_a_new_bee, bee_resources * 2)));
 
         if (Dm.truthy(honeycombs.len))
         {
             bool plural = honeycombs.len > 1;
-            Dm.append(ref dot, span_notice(I18n.T("There [] [] uncollected honeycomb[] in the apiary.", plural ? "are" : "is", honeycombs.len, plural ? "s" : "")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_uncollected_honeycomb_in_the_apiar, plural ? "are" : "is", honeycombs.len, plural ? "s" : "")));
         }
 
         if (honeycombs.len >= Dm.num(get_max_honeycomb()))
-            Dm.append(ref dot, span_warning(I18n.T("There's no room for more honeycomb!")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.theres_no_room_for_more_honeycomb)));
         return dot;
     }
 
@@ -138,14 +139,14 @@ public partial class obj_structure_beebox : obj_structure
         {
             if (honey_frames.len == BEEBOX_MAX_FRAMES)
             {
-                to_chat(user, span_warning(I18n.T("There's no room for any more frames in the apiary!")));
+                to_chat(user, span_warning(I18n.T(Tx.theres_no_room_for_any_more_frames)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (!Dm.truthy(await user.transferItemToLoc(frame, this)))
                 return ITEM_INTERACT_BLOCKING;
 
-            visible_message(span_notice(I18n.T("[] adds a frame to the apiary.", user)));
+            visible_message(span_notice(I18n.T(Tx.adds_a_frame_to_the_apiary, user)));
             honey_frames.Add(frame);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -154,7 +155,7 @@ public partial class obj_structure_beebox : obj_structure
         {
             if (queen_bee != null)
             {
-                to_chat(user, span_warning(I18n.T("This hive already has a queen!")));
+                to_chat(user, span_warning(I18n.T(Tx.this_hive_already_has_a_queen)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -167,11 +168,11 @@ public partial class obj_structure_beebox : obj_structure
 
             if (queen_bee == null)
             {
-                to_chat(user, span_warning(I18n.T("The queen bee disappeared! Disappearing bees have been in the news lately...")));
+                to_chat(user, span_warning(I18n.T(Tx.the_queen_bee_disappeared_disappearing_b)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            visible_message(span_notice(I18n.T("[] sets [] down inside the apiary, making it their new home.", user, queen_bee)));
+            visible_message(span_notice(I18n.T(Tx.sets_down_inside_the_apiary_making_it, user, queen_bee)));
             float relocated = 0;
             foreach (mob_living_basic_bee relocating_bee in Dm.each_cast<mob_living_basic_bee>(bees))
             {
@@ -185,7 +186,7 @@ public partial class obj_structure_beebox : obj_structure
                 }
             }
             if (Dm.truthy(relocated))
-                to_chat(user, span_warning(I18n.T("This queen has a different reagent to some of the bees who live here, those bees will not return to this apiary!")));
+                to_chat(user, span_warning(I18n.T(Tx.this_queen_has_a_different_reagent_to)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -209,9 +210,9 @@ public partial class obj_structure_beebox : obj_structure
                 bees_attack = true;
             }
             if (bees_attack)
-                visible_message(span_danger(I18n.T("[] disturbs the bees!", user)));
+                visible_message(span_danger(I18n.T(Tx.disturbs_the_bees, user)));
             else
-                visible_message(span_danger(I18n.T("[] disturbs \\the [] to no effect!", user, this)));
+                visible_message(span_danger(I18n.T(Tx.disturbs_to_no_effect, user, this)));
         }
         else
         {
@@ -224,7 +225,7 @@ public partial class obj_structure_beebox : obj_structure
                 {
                     if (!Dm.truthy(honey_frames.len))
                     {
-                        to_chat(user, span_warning(I18n.T("There are no honey frames to remove!")));
+                        to_chat(user, span_warning(I18n.T(Tx.there_are_no_honey_frames_to_remove)));
                         return dot;
                     }
 
@@ -233,7 +234,7 @@ public partial class obj_structure_beebox : obj_structure
                     {
                         if (!Dm.truthy(await user.put_in_active_hand(frame)))
                             await frame.forceMove(drop_location() as atom);
-                        visible_message(span_notice(I18n.T("[] removes a frame from the apiary.", user)));
+                        visible_message(span_notice(I18n.T(Tx.removes_a_frame_from_the_apiary, user)));
 
                         float amtH = frame.honeycomb_capacity;
                         float fallen = 0;
@@ -250,7 +251,7 @@ public partial class obj_structure_beebox : obj_structure
                         if (Dm.truthy(fallen))
                         {
                             bool multiple = fallen > 1;
-                            visible_message(span_notice(I18n.T("[] scrapes [] honeycomb[] off of the frame.", user, multiple ? Dm.text("[]", fallen) : "a", multiple ? "s" : "")));
+                            visible_message(span_notice(I18n.T(Tx.scrapes_honeycomb_off_of_the_frame, user, multiple ? Dm.text("[]", fallen) : "a", multiple ? "s" : "")));
                         }
                     }
                     break;
@@ -259,7 +260,7 @@ public partial class obj_structure_beebox : obj_structure
                 {
                     if (queen_bee == null || queen_bee.loc != this)
                     {
-                        to_chat(user, span_warning(I18n.T("There is no queen bee to remove!")));
+                        to_chat(user, span_warning(I18n.T(Tx.there_is_no_queen_bee_to_remove)));
                         return dot;
                     }
                     obj_item_queen_bee queen = Dm.@new<obj_item_queen_bee>();
@@ -269,7 +270,7 @@ public partial class obj_structure_beebox : obj_structure
                     queen.name = queen_bee.name;
                     if (!Dm.truthy(await user.put_in_active_hand(queen)))
                         await queen.forceMove(drop_location() as atom);
-                    visible_message(span_notice(I18n.T("[] removes the queen from the apiary.", user)));
+                    visible_message(span_notice(I18n.T(Tx.removes_the_queen_from_the_apiary, user)));
                     queen_bee = null;
                     break;
                 }

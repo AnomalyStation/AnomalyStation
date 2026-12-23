@@ -1,0 +1,15 @@
+you-have-no-nose = You have no nose!
+you-cant-smell = You can't smell!
+with-your-overly-sensitive-nose-you-get = With your overly sensitive nose, you get a whiff of stench and feel sick! Try moving to a cleaner area!
+despite-your-best-efforts-there-are-no = Despite your best efforts, there are no scents to be found on { $a1 }...
+scent-to-remember = Scent to remember
+scent-tracking = Scent Tracking
+you-decide-against-remembering-any-scent = You decide against remembering any scents. Instead, you notice your own nose in your peripheral vision. This goes on to remind you of that one time you started breathing manually and couldn't stop. What an awful day that was.
+you-return-to-tracking-the-hunt-continue = You return to tracking { $a1 }. The hunt continues.
+you-pick-up-the-scent-of-the = You pick up the scent of { $a1 }. The hunt begins.
+youre-not-holding-anything-to-smell-and = You're not holding anything to smell, and you haven't smelled anything you can track. You smell your skin instead; it's kinda salty.
+youre-not-tracking-a-scent-but-the = You're not tracking a scent, but the game thought you were. Something's gone wrong! Report this as a bug.
+you-smell-out-the-trail-to-yourself = You smell out the trail to yourself. Yep, it's you.
+the-trail-leads-way-up-above-you = The trail leads... way up above you? Huh. They must be really, really far away.
+the-trail-leads-way-down-below-you = The trail leads... way down below you? Huh. They must be really, really far away.
+you-consider-s-scent-the-trail-leads = You consider { $a1 }'s scent. The trail leads { $a2 }.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_debuffs_tower_of_babel;
 
 namespace Anomaly.Core.Tg;
 
@@ -68,7 +69,7 @@ public partial class datum_status_effect_tower_of_babel_magical : datum_status_e
 
         await owner.emote("mumble");
         owner.playsound_local(get_turf(owner), Dm.resource("sound/effects/magic/magic_block_mind.ogg"), 75, vary: TRUE); // sound of creepy whispers
-        to_chat(owner, span_reallybig(span_hypnophrase(I18n.T("You feel a magical force affecting your speech patterns!"))));
+        to_chat(owner, span_reallybig(span_hypnophrase(I18n.T(Tx.you_feel_a_magical_force_affecting_your))));
         return dot;
     }
 
@@ -79,7 +80,7 @@ public partial class datum_status_effect_tower_of_babel_magical : datum_status_e
         if (!Dm.truthy(dot))
             return dot;
 
-        to_chat(owner, span_reallybig(span_hypnophrase(I18n.T("You feel the magical force affecting your speech patterns fade away..."))));
+        to_chat(owner, span_reallybig(span_hypnophrase(I18n.T(Tx.you_feel_the_magical_force_affecting_you))));
         return dot;
     }
 }

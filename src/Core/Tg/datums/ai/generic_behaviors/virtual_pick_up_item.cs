@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_ai_generic_behaviors_virtual_pick_up_item;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,11 +49,11 @@ public partial class datum_bt_node_ai_behavior_pick_up_item_virtual : datum_bt_n
         obj_item held = controller.blackboard[storage_key] as obj_item;
         if (held?.loc == pawn)
         {
-            pawn.visible_message(span_notice(I18n.T("[] drops [].", pawn, held)));
+            pawn.visible_message(span_notice(I18n.T(Tx.drops, pawn, held)));
             await held.forceMove(get_turf(pawn));
             controller.clear_blackboard_key(storage_key);
         }
-        pawn.visible_message(span_notice(I18n.T("[] picks up [].", pawn, target)));
+        pawn.visible_message(span_notice(I18n.T(Tx.picks_up, pawn, target)));
         await target.forceMove(pawn);
         controller.set_blackboard_key(storage_key, target);
     }
@@ -79,10 +80,10 @@ public partial class datum_bt_node_ai_behavior_pass_item_virtual : datum_bt_node
         obj_item item = controller.blackboard[storage_key] as obj_item;
         if (QDELETED(item) || item.loc != pawn)
         {
-            pawn.visible_message(span_notice(I18n.T("[] looks around as if [] [] lost something.", pawn, pawn.p_they(), pawn.p_have())));
+            pawn.visible_message(span_notice(I18n.T(Tx.looks_around_as_if_lost_something, pawn, pawn.p_they(), pawn.p_have())));
             return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED;
         }
-        pawn.visible_message(span_notice(I18n.T("[] delivers [] to [].", pawn, item, target)));
+        pawn.visible_message(span_notice(I18n.T(Tx.delivers_to, pawn, item, target)));
         Waiting.NoSleep(item.forceMove(get_turf(target)));
         controller.clear_blackboard_key(storage_key);
         return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED;

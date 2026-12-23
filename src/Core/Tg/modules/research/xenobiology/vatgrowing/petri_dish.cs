@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_xenobiology_vatgrowing_petri_dish;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,7 +39,7 @@ public partial class obj_item_petri_dish : obj_item
         DmList dot = await base.examine(user, __extra) as DmList;
         if (sample == null)
             return dot;
-        Dm.append(ref dot, span_notice(I18n.T("You can see the following micro-organisms:")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_see_the_following_micro_organism)));
         foreach (object i in Dm.each(sample.micro_organisms))
         {
             datum_micro_organism MO = i as datum_micro_organism;
@@ -75,7 +76,7 @@ public partial class obj_item_petri_dish : obj_item
     public virtual void deposit_sample(object user = null, datum_biological_sample deposited_sample = null)
     {
         sample = deposited_sample;
-        to_chat(user, span_notice(I18n.T("You deposit a sample into [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_deposit_a_sample_into, this)));
         update_appearance();
     }
 }

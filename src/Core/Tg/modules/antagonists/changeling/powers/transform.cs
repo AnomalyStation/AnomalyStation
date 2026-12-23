@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_powers_transform;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,7 +44,7 @@ public partial class obj_item_clothing_glasses_changeling : obj_item_clothing_gl
     {
         if (loc == user && Dm.truthy(IS_CHANGELING(user)))
         {
-            to_chat(user, span_notice(I18n.T("You reabsorb [] into your body.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_reabsorb_into_your_body, this)));
             qdel(this);
             return null;
         }
@@ -67,7 +68,7 @@ public partial class obj_item_clothing_under_changeling : obj_item_clothing_unde
     {
         if (loc == user && Dm.truthy(IS_CHANGELING(user)))
         {
-            to_chat(user, span_notice(I18n.T("You reabsorb [] into your body.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_reabsorb_into_your_body, this)));
             qdel(this);
             return null;
         }
@@ -91,7 +92,7 @@ public partial class obj_item_clothing_suit_changeling : obj_item_clothing_suit
     {
         if (loc == user && Dm.truthy(IS_CHANGELING(user)))
         {
-            to_chat(user, span_notice(I18n.T("You reabsorb [] into your body.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_reabsorb_into_your_body, this)));
             qdel(this);
             return null;
         }
@@ -115,7 +116,7 @@ public partial class obj_item_clothing_head_changeling : obj_item_clothing_head
     {
         if (loc == user && Dm.truthy(IS_CHANGELING(user)))
         {
-            to_chat(user, span_notice(I18n.T("You reabsorb [] into your body.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_reabsorb_into_your_body, this)));
             qdel(this);
             return null;
         }
@@ -139,7 +140,7 @@ public partial class obj_item_clothing_shoes_changeling : obj_item_clothing_shoe
     {
         if (loc == user && Dm.truthy(IS_CHANGELING(user)))
         {
-            to_chat(user, span_notice(I18n.T("You reabsorb [] into your body.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_reabsorb_into_your_body, this)));
             qdel(this);
             return null;
         }
@@ -163,7 +164,7 @@ public partial class obj_item_clothing_gloves_changeling : obj_item_clothing_glo
     {
         if (loc == user && Dm.truthy(IS_CHANGELING(user)))
         {
-            to_chat(user, span_notice(I18n.T("You reabsorb [] into your body.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_reabsorb_into_your_body, this)));
             qdel(this);
             return null;
         }
@@ -187,7 +188,7 @@ public partial class obj_item_clothing_mask_changeling : obj_item_clothing_mask
     {
         if (loc == user && Dm.truthy(IS_CHANGELING(user)))
         {
-            to_chat(user, span_notice(I18n.T("You reabsorb [] into your body.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_reabsorb_into_your_body, this)));
             qdel(this);
             return null;
         }
@@ -211,7 +212,7 @@ public partial class obj_item_changeling : obj_item
     {
         if (loc == user && Dm.truthy(IS_CHANGELING(user)))
         {
-            to_chat(user, span_notice(I18n.T("You reabsorb [] into your body.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_reabsorb_into_your_body, this)));
             qdel(this);
             return null;
         }
@@ -280,7 +281,7 @@ public partial class datum_antagonist_changeling : datum_antagonist
         if (user is not mob_living_carbon)
             return null;
 
-        DmList disguises = Dm.list(Dm.kv(I18n.T("Drop Flesh Disguise"), image(icon: Dm.resource("icons/hud/radial.dmi"), icon_state: "radial_drop")));
+        DmList disguises = Dm.list(Dm.kv(I18n.T(Tx.drop_flesh_disguise), image(icon: Dm.resource("icons/hud/radial.dmi"), icon_state: "radial_drop")));
         foreach (datum_changeling_profile current_profile in Dm.each_cast<datum_changeling_profile>(stored_profiles))
         {
             datum_icon_snapshot snap = current_profile.profile_snapshot;
@@ -293,7 +294,7 @@ public partial class datum_antagonist_changeling : datum_antagonist
         if (!Dm.truthy(chosen_name))
             return null;
 
-        if (Dm.eq(chosen_name, I18n.T("Drop Flesh Disguise")))
+        if (Dm.eq(chosen_name, I18n.T(Tx.drop_flesh_disguise)))
         {
             foreach (object slot in Dm.each(slot2type))
             {

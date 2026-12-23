@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_shuttle_misc_spaceship_navigation_beacon;
 
 namespace Anomaly.Core.Tg;
 
@@ -99,7 +100,7 @@ public partial class obj_machinery_spaceship_navigation_beacon : obj_machinery
     {
         await base.multitool_act(user, tool);
 
-        object chosen_tag = await tgui_input_text(user, I18n.T("Enter the custom name for this beacon"), I18n.T("Beacon Reclassification"), max_length: MAX_NAME_LEN);
+        object chosen_tag = await tgui_input_text(user, I18n.T(Tx.enter_the_custom_name_for_this_beacon), I18n.T(Tx.beacon_reclassification), max_length: MAX_NAME_LEN);
         if (!Dm.truthy(chosen_tag))
             return null;
 
@@ -107,7 +108,7 @@ public partial class obj_machinery_spaceship_navigation_beacon : obj_machinery
         if (Dm.truthy(new_name) && Dm.truthy(await Adjacent(user)))
         {
             name = new_name;
-            balloon_alert_to_viewers(I18n.T("beacon renamed"));
+            balloon_alert_to_viewers(I18n.T(Tx.beacon_renamed));
         }
 
         return TRUE;
@@ -120,7 +121,7 @@ public partial class obj_machinery_spaceship_navigation_beacon : obj_machinery
 
         locked = Dm.truthy(locked) ? FALSE : TRUE;
 
-        balloon_alert_to_viewers(!Dm.truthy(locked) ? I18n.T("unlocked") : I18n.T("locked"));
+        balloon_alert_to_viewers(!Dm.truthy(locked) ? I18n.T(Tx.unlocked) : I18n.T(Tx.locked));
         Waiting.NoSleep(update_icon_state());
 
         return TRUE;
@@ -130,11 +131,11 @@ public partial class obj_machinery_spaceship_navigation_beacon : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("'[] kHz' is printed on the side.", FREQ_RADIO_NAV_BEACON / 10f)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.khz_is_printed_on_the_side, FREQ_RADIO_NAV_BEACON / 10f)));
         if (Dm.truthy(locked))
-            Dm.append(ref dot, span_warning(I18n.T("The blinking red light on the front indicates that this beacon is LOCKED.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.the_blinking_red_light_on_the_front)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("The blinking green light on the front indicates that this beacon is operating normally.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_blinking_green_light_on_the_front)));
         return dot;
     }
 
@@ -170,8 +171,8 @@ public partial class obj_item_folded_navigation_gigabeacon : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("The backside has instructions in various galactic languages detailing how this can be deployed <b>in hand</b> without any special tools.")));
-        Dm.append(ref dot, span_notice(I18n.T("'[] kHz' is printed on the side.", FREQ_RADIO_NAV_BEACON / 10f)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_backside_has_instructions_in_various)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.khz_is_printed_on_the_side, FREQ_RADIO_NAV_BEACON / 10f)));
         return dot;
     }
 }

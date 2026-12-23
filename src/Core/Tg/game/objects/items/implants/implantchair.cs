@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_implants_implantchair;
 
 namespace Anomaly.Core.Tg;
 
@@ -124,7 +125,7 @@ public partial class obj_machinery_implantchair : obj_machinery
         {
             if (Dm.truthy(await P.implant(M)))
             {
-                visible_message(span_warning(I18n.T("[] is implanted by [].", M, this)));
+                visible_message(span_warning(I18n.T(Tx.is_implanted_by, M, this)));
                 return TRUE;
             }
         }
@@ -132,7 +133,7 @@ public partial class obj_machinery_implantchair : obj_machinery
         {
             obj_item_organ P__1 = (obj_item_organ)I;
             await P__1.Insert(M as mob_living_carbon, FALSE, FALSE);
-            visible_message(span_warning(I18n.T("[] is implanted by [].", M, this)));
+            visible_message(span_warning(I18n.T(Tx.is_implanted_by, M, this)));
             return TRUE;
         }
         return null;
@@ -180,15 +181,15 @@ public partial class obj_machinery_implantchair : obj_machinery
     public override async DmTask<object> container_resist_act(mob_living user = null, params object[] __extra)
     {
         user.change_next_special_move(CLICK_CD_BREAKOUT);
-        user.visible_message(span_notice(I18n.T("You see [] kicking against the door of []!", user, this)),
-            span_notice(I18n.T("You lean on the back of [] and start pushing the door open... (this will take about [].)", this, DisplayTimeText(breakout_time))),
-            span_hear(I18n.T("You hear a metallic creaking from [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.you_see_kicking_against_the_door_of, user, this)),
+            span_notice(I18n.T(Tx.you_lean_on_the_back_of_and, this, DisplayTimeText(breakout_time))),
+            span_hear(I18n.T(Tx.you_hear_a_metallic_creaking_from, this)));
         if (Dm.truthy(await do_after(user, breakout_time, target: this)))
         {
             if (user == null || IS_UNCONSCIOUS_OR_CRIT(user) || !ReferenceEquals(user.loc, this) || Dm.truthy(state_open))
                 return null;
-            user.visible_message(span_warning(I18n.T("[] successfully broke out of []!", user, this)),
-                span_notice(I18n.T("You successfully break out of []!", this)));
+            user.visible_message(span_warning(I18n.T(Tx.successfully_broke_out_of, user, this)),
+                span_notice(I18n.T(Tx.you_successfully_break_out_of, this)));
             await open_machine();
         }
         return null;
@@ -200,7 +201,7 @@ public partial class obj_machinery_implantchair : obj_machinery
         if (Dm.num(message_cooldown) <= world.time)
         {
             message_cooldown = world.time + 50;
-            to_chat(user, span_warning(I18n.T("[]'s door won't budge!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.s_door_wont_budge, this)));
         }
         return null;
     }
@@ -261,7 +262,7 @@ public partial class obj_machinery_implantchair_brainwash : obj_machinery_implan
         {
             if (!Dm.truthy(user) || !Dm.truthy(await user.Adjacent(this)))
                 return FALSE;
-            objective = await tgui_input_text(user, I18n.T("What order do you want to imprint on []?", C), I18n.T("Brainwashing"), max_length: 120) as string;
+            objective = await tgui_input_text(user, I18n.T(Tx.what_order_do_you_want_to_imprint, C), I18n.T(Tx.brainwashing), max_length: 120) as string;
             message_admins(Dm.text("[] set brainwash machine objective to '[]'.", ADMIN_LOOKUPFLW(user), objective));
             user.log_message(Dm.text("set brainwash machine objective to '[]'.", objective), LOG_GAME);
         }

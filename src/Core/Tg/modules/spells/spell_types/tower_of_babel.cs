@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_tower_of_babel;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,7 +40,7 @@ public partial class datum_tower_of_babel : datum
             {
                 target.grant_all_languages(source: LANGUAGE_BABEL);
                 ADD_TRAIT(target.mind, TRAIT_TOWER_OF_BABEL, MAGIC_TRAIT);
-                to_chat(target, span_reallybig(span_hypnophrase(I18n.T("You feel a magical force improving your speech patterns!"))));
+                to_chat(target, span_reallybig(span_hypnophrase(I18n.T(Tx.you_feel_a_magical_force_improving_your))));
                 continue;
             }
             if (target.stat == DEAD)

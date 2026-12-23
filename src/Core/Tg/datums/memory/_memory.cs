@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_memory__memory;
 
 namespace Anomaly.Core.Tg;
 
@@ -82,7 +83,7 @@ public partial class datum_memory : datum
         if (!Dm.truthy(length(potential_names)))
         {
             // Someone forgot to implement get_names - it will stack trace, so we just need to return
-            name = I18n.T("Erroneous memory - This is a bug");
+            name = I18n.T(Tx.erroneous_memory_this_is_a_bug);
             story_value = STORY_VALUE_SHIT;
             memory_flags = Dm.bitor(memory_flags, Dm.bitor(MEMORY_FLAG_NOPERSISTENCE, MEMORY_NO_STORY));
             return;
@@ -181,14 +182,14 @@ public partial class datum_memory : datum
     public virtual object get_happy_moods()
     {
         return Dm.list(
-            I18n.T("chuckles"),
-            I18n.T("has a huge grin"),
-            I18n.T("has a twisted grin like a maniac"),
-            I18n.T("is silently working away like a pro"),
-            I18n.T("looks determined"),
-            I18n.T("seems cheerful about it all"),
-            I18n.T("seems confident"),
-            I18n.T("whistles to themselves"));
+            I18n.T(Tx.chuckles),
+            I18n.T(Tx.has_a_huge_grin),
+            I18n.T(Tx.has_a_twisted_grin_like_a_maniac),
+            I18n.T(Tx.is_silently_working_away_like_a_pro),
+            I18n.T(Tx.looks_determined),
+            I18n.T(Tx.seems_cheerful_about_it_all),
+            I18n.T(Tx.seems_confident),
+            I18n.T(Tx.whistles_to_themselves));
     }
 
     /**
@@ -198,14 +199,14 @@ public partial class datum_memory : datum
     public virtual object get_neutral_moods()
     {
         return Dm.list(
-            I18n.T("appears clueless"),
-            I18n.T("is darting their eyes around"),
-            I18n.T("is impatient"),
-            I18n.T("is uninterested"),
-            I18n.T("looks around cautiously"),
-            I18n.T("seems a bit sleepy"),
-            I18n.T("seems okay"),
-            I18n.T("works diligently"));
+            I18n.T(Tx.appears_clueless),
+            I18n.T(Tx.is_darting_their_eyes_around),
+            I18n.T(Tx.is_impatient),
+            I18n.T(Tx.is_uninterested),
+            I18n.T(Tx.looks_around_cautiously),
+            I18n.T(Tx.seems_a_bit_sleepy),
+            I18n.T(Tx.seems_okay),
+            I18n.T(Tx.works_diligently));
     }
 
     /**
@@ -215,13 +216,13 @@ public partial class datum_memory : datum
     public virtual object get_sad_moods()
     {
         return Dm.list(
-            I18n.T("appears crushed"),
-            I18n.T("has dried tears on their face"),
-            I18n.T("is complaining loudly"),
-            I18n.T("is having a temper tantrum"),
-            I18n.T("is whiney about it all"),
-            I18n.T("looks angry"),
-            I18n.T("seems sad"));
+            I18n.T(Tx.appears_crushed),
+            I18n.T(Tx.has_dried_tears_on_their_face),
+            I18n.T(Tx.is_complaining_loudly),
+            I18n.T(Tx.is_having_a_temper_tantrum),
+            I18n.T(Tx.is_whiney_about_it_all),
+            I18n.T(Tx.looks_angry),
+            I18n.T(Tx.seems_sad));
     }
 
     /**
@@ -231,8 +232,8 @@ public partial class datum_memory : datum
     public virtual object get_locations()
     {
         return Dm.list(
-            I18n.T("in [].", where),
-            I18n.T("while in [].", where));
+            I18n.T(Tx.@in, where),
+            I18n.T(Tx.while_in, where));
     }
 
     /**
@@ -321,7 +322,7 @@ public partial class datum_memory : datum
                     Dm.append(ref crew_members, potential_crew_member);
             }
 
-            crew_member = Dm.truthy(length(crew_members)) ? pick(crew_members) : I18n.T("an unknown crewmember");
+            crew_member = Dm.truthy(length(crew_members)) ? pick(crew_members) : I18n.T(Tx.an_unknown_crewmember);
         }
 
         //storybuilding
@@ -377,9 +378,9 @@ public partial class datum_memory : datum
         if (Dm.truthy(Dm.bitand(story_flags, STORY_FLAG_DATED)))
         {
             if (Dm.truthy(Dm.bitand(memory_flags, MEMORY_FLAG_NOSTATIONNAME)))
-                parsed_story += I18n.T("This took place in [] of [].", time2text(world.realtime, "Month", NO_TIMEZONE), CURRENT_STATION_YEAR);
+                parsed_story += I18n.T(Tx.this_took_place_in_of, time2text(world.realtime, "Month", NO_TIMEZONE), CURRENT_STATION_YEAR);
             else
-                parsed_story += I18n.T("This took place in [] of [] on [].", time2text(world.realtime, "Month", NO_TIMEZONE), CURRENT_STATION_YEAR, station_name());
+                parsed_story += I18n.T(Tx.this_took_place_in_of_on, time2text(world.realtime, "Month", NO_TIMEZONE), CURRENT_STATION_YEAR, station_name());
         }
 
         parsed_story = Dm.str(trim_right(parsed_story));
@@ -412,14 +413,14 @@ public partial class datum_memory : datum
 
             else if (ishuman(character))
                 // This can slip into memories involving monkey humans.
-                return I18n.T("the unfamiliar person");
+                return I18n.T(Tx.the_unfamiliar_person);
         }
 
         if (character is datum_mind character_mind)
-            return I18n.T("\\the []", LOWER_TEXT(Dm.initial(character_mind.assigned_role, (datum_job job) => job.title)));
+            return I18n.T(Tx.text, LOWER_TEXT(Dm.initial(character_mind.assigned_role, (datum_job job) => job.title)));
 
         // Generic result - mobs get "the guy", objs / turfs get "a thing"
-        return ismob(character) ? I18n.T("\\the []", character) : I18n.T("\\a []", character);
+        return ismob(character) ? I18n.T(Tx.text, character) : I18n.T(Tx.text_2, character);
     }
 
     /**

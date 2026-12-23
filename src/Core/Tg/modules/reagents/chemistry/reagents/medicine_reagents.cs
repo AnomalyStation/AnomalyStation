@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_reagents_medicine_reagents;
 
 namespace Anomaly.Core.Tg;
 
@@ -207,7 +208,7 @@ public partial class datum_reagent_medicine_salglu_solution : datum_reagent_medi
         {
             if (holder != null)
             {
-                to_chat(affected_mob, span_warning(I18n.T("You feel salty.")));
+                to_chat(affected_mob, span_warning(I18n.T(Tx.you_feel_salty)));
                 await holder.add_reagent(typeof(datum_reagent_consumable_salt), 1);
                 await holder.remove_reagent(typeof(datum_reagent_medicine_salglu_solution), 0.5f);
             }
@@ -216,7 +217,7 @@ public partial class datum_reagent_medicine_salglu_solution : datum_reagent_medi
         {
             if (holder != null)
             {
-                to_chat(affected_mob, span_warning(I18n.T("You feel sweet.")));
+                to_chat(affected_mob, span_warning(I18n.T(Tx.you_feel_sweet)));
                 await holder.add_reagent(typeof(datum_reagent_consumable_sugar), 1);
                 await holder.remove_reagent(typeof(datum_reagent_medicine_salglu_solution), 0.5f);
             }
@@ -392,12 +393,12 @@ public partial class datum_reagent_medicine_albuterol : datum_reagent_medicine
             if (prob(60))
             {
                 carbon_mob.losebreath += 1;
-                to_chat(affected_mob, span_danger(I18n.T("Your diaphram spasms and you find yourself unable to breathe!")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_diaphram_spasms_and_you_find_yourse)));
             }
             else
             {
                 await carbon_mob.breathe(seconds_per_tick);
-                to_chat(affected_mob, span_danger(I18n.T("Your diaphram spasms and you unintentionally take a breath!")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_diaphram_spasms_and_you_unintention)));
             }
         }
 
@@ -459,7 +460,7 @@ public partial class datum_reagent_medicine_morphine : datum_reagent_medicine
         // switch(current_cycle): the first matching case runs
         if (current_cycle == 16) //~3u
         {
-            to_chat(mob, span_warning(I18n.T("You start to feel tired...")));
+            to_chat(mob, span_warning(I18n.T(Tx.you_start_to_feel_tired)));
             await mob.adjust_eye_blur(2 * SECONDS * ratio * spt);
             if (SPT_PROB(66, seconds_per_tick))
                 await mob.emote("yawn");
@@ -565,12 +566,12 @@ public partial class datum_reagent_medicine_oculine : datum_reagent_medicine
                 // While healing, gives some eye blur
                 if (Dm.truthy(mob.is_blind_from(EYE_DAMAGE)))
                 {
-                    to_chat(mob, span_warning(I18n.T("Your vision slowly returns...")));
+                    to_chat(mob, span_warning(I18n.T(Tx.your_vision_slowly_returns)));
                     await mob.adjust_eye_blur(20 * SECONDS);
                 }
                 else if (Dm.truthy(mob.is_nearsighted_from(EYE_DAMAGE)))
                 {
-                    to_chat(mob, span_warning(I18n.T("The blackness in your peripheral vision begins to fade.")));
+                    to_chat(mob, span_warning(I18n.T(Tx.the_blackness_in_your_peripheral_vision)));
                     await mob.adjust_eye_blur(5 * SECONDS);
                 }
             }
@@ -608,7 +609,7 @@ public partial class datum_reagent_medicine_inacusiate : datum_reagent_medicine
         {
             ADD_TRAIT(affected_mob, TRAIT_GOOD_HEARING, type);
             if (!HAS_TRAIT(affected_mob, TRAIT_DEAF))
-                to_chat(affected_mob, span_nicegreen(I18n.T("You can feel your hearing drastically improve!")));
+                to_chat(affected_mob, span_nicegreen(I18n.T(Tx.you_can_feel_your_hearing_drastically_im)));
         }
     }
 
@@ -631,7 +632,7 @@ public partial class datum_reagent_medicine_inacusiate : datum_reagent_medicine
         await base.on_mob_delete(affected_mob);
         REMOVE_TRAIT(affected_mob, TRAIT_GOOD_HEARING, type);
         if (!HAS_TRAIT(affected_mob, TRAIT_DEAF))
-            to_chat(affected_mob, span_notice(I18n.T("Your hearing returns to its normal acuity.")));
+            to_chat(affected_mob, span_notice(I18n.T(Tx.your_hearing_returns_to_its_normal_acuit)));
     }
 }
 
@@ -757,7 +758,7 @@ public partial class datum_reagent_medicine_mannitol : datum_reagent_medicine
     public override async DmTask overdose_start(mob_living affected_mob = null, object metabolization_ratio = null)
     {
         await base.overdose_start(affected_mob, metabolization_ratio);
-        to_chat(affected_mob, span_notice(I18n.T("You suddenly feel <span class='purple'>E N L I G H T E N E D!</span>")));
+        to_chat(affected_mob, span_notice(I18n.T(Tx.you_suddenly_feel_e_n_l_i)));
     }
 
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1225
@@ -814,7 +815,7 @@ public partial class datum_reagent_medicine_coagulant : datum_reagent_medicine
     {
         await base.on_mob_end_metabolize(affected_mob, metabolization_ratio);
         if (Dm.truthy(was_working))
-            to_chat(affected_mob, span_warning(I18n.T("The medicine thickening your blood loses its effect!")));
+            to_chat(affected_mob, span_warning(I18n.T(Tx.the_medicine_thickening_your_blood_loses)));
         MODIFY_PHYSIOLOGY(affected_mob, PHYS_COEFF_BLEED, 1 / passive_bleed_modifier);
     }
 
@@ -827,7 +828,7 @@ public partial class datum_reagent_medicine_coagulant : datum_reagent_medicine
         {
             if (!Dm.truthy(was_working))
             {
-                to_chat(mob, span_green(I18n.T("You can feel your flowing blood start thickening!")));
+                to_chat(mob, span_green(I18n.T(Tx.you_can_feel_your_flowing_blood_start)));
                 was_working = TRUE;
             }
         }
@@ -852,11 +853,11 @@ public partial class datum_reagent_medicine_coagulant : datum_reagent_medicine
             await affected_mob.adjust_oxy_loss(METABOLIZE_FREE_CONSTANT(1) * rand(1, 3) * ratio, updating_health: FALSE, required_biotype: affected_biotype);
             if (prob(30))
             {
-                to_chat(affected_mob, span_danger(I18n.T("You can feel your blood clotting up in your veins!")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_can_feel_your_blood_clotting_up)));
             }
             else if (prob(10))
             {
-                to_chat(affected_mob, span_userdanger(I18n.T("You feel like your blood has stopped moving!")));
+                to_chat(affected_mob, span_userdanger(I18n.T(Tx.you_feel_like_your_blood_has_stopped)));
                 await affected_mob.adjust_oxy_loss(METABOLIZE_FREE_CONSTANT(0.5f) * rand(3, 4) * ratio, updating_health: FALSE, required_biotype: affected_biotype);
             }
 
@@ -901,7 +902,7 @@ public partial class datum_reagent_medicine_adminordrazine : datum_reagent_medic
         else
         {
             if (prob(20))
-                mytray.visible_message(span_warning(I18n.T("Nothing happens...")));
+                mytray.visible_message(span_warning(I18n.T(Tx.nothing_happens)));
         }
     }
 }
@@ -1006,7 +1007,7 @@ public partial class datum_reagent_medicine_changelingadrenaline : datum_reagent
     {
         if (affected_mob != null)
             Waiting.NoSleep(affected_mob.set_stamina_loss(90, updating_stamina: TRUE));
-        to_chat(affected_mob, span_changeling(I18n.T("Our gene-stim flares! We are invigorated, but its potency wanes.")));
+        to_chat(affected_mob, span_changeling(I18n.T(Tx.our_gene_stim_flares_we_are_invigorated)));
         volume -= (min(Dm.num(volume), 1));
         return STAMCRIT_CANCELLED;
     }
@@ -1151,7 +1152,7 @@ public partial class datum_reagent_medicine_sansufentanyl : datum_reagent_medici
 
         if (SPT_PROB(10, seconds_per_tick))
         {
-            to_chat(mob, I18n.T("You feel confused and disoriented."));
+            to_chat(mob, I18n.T(Tx.you_feel_confused_and_disoriented));
             if (prob(30))
                 Dm.output_to(mob, sound(Dm.resource("sound/items/weapons/flash_ring.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
         }
@@ -1209,7 +1210,7 @@ public partial class datum_reagent_medicine_rezadone : datum_reagent_medicine
         if (functional_react_volume >= 5 && HAS_TRAIT_FROM(patient, TRAIT_HUSK, BURN) && Dm.num(patient.get_fire_loss()) < UNHUSK_DAMAGE_THRESHOLD) //One carp yields 12u rezadone.
         {
             await patient.cure_husk(BURN);
-            patient.visible_message(span_nicegreen(I18n.T("[]'s body rapidly absorbs moisture from the environment, taking on a more healthy appearance.", patient)));
+            patient.visible_message(span_nicegreen(I18n.T(Tx.s_body_rapidly_absorbs_moisture_from_the, patient)));
         }
     }
 }
@@ -1248,7 +1249,7 @@ public partial class datum_reagent_medicine_mine_salve : datum_reagent_medicine
             {
                 await exposed_mob.adjust_nutrition(-miner_cramps);
                 if (Dm.truthy(show_message))
-                    to_chat(exposed_mob, span_warning(I18n.T("Your stomach feels empty and cramps!")));
+                    to_chat(exposed_mob, span_warning(I18n.T(Tx.your_stomach_feels_empty_and_cramps)));
             }
         }
 
@@ -1256,7 +1257,7 @@ public partial class datum_reagent_medicine_mine_salve : datum_reagent_medicine
         {
             exposed_mob.add_surgery_speed_mod(type, 0.9f, min(Dm.num(reac_volume) * 1 * MINUTES, 5 * MINUTES));
             if (Dm.truthy(show_message))
-                to_chat(exposed_mob, span_danger(I18n.T("You feel your injuries fade away to nothing!")));
+                to_chat(exposed_mob, span_danger(I18n.T(Tx.you_feel_your_injuries_fade_away_to)));
         }
     }
 
@@ -1383,7 +1384,7 @@ public partial class datum_reagent_medicine_ephedrine : datum_reagent_medicine
         {
             if (active_held_item != null && Dm.truthy(await mob.dropItemToGround(active_held_item)))
             {
-                to_chat(mob, span_notice(I18n.T("Your hands spaz out and you drop what you were holding!")));
+                to_chat(mob, span_notice(I18n.T(Tx.your_hands_spaz_out_and_you_drop)));
                 await mob.set_jitter_if_lower(20 * SECONDS);
             }
         }
@@ -1401,7 +1402,7 @@ public partial class datum_reagent_medicine_ephedrine : datum_reagent_medicine
         if (SPT_PROB(1 * (1 + (1 - Dm.num(normalise_creation_purity()))), seconds_per_tick) && iscarbon(affected_mob))
         {
             await affected_mob.apply_status_effect(typeof(datum_status_effect_heart_attack));
-            to_chat(affected_mob, span_userdanger(I18n.T("You're pretty sure you just felt your heart stop for a second there..")));
+            to_chat(affected_mob, span_userdanger(I18n.T(Tx.youre_pretty_sure_you_just_felt_your)));
             affected_mob.playsound_local(affected_mob, Dm.resource("sound/effects/singlebeat.ogg"), 100, 0);
         }
 
@@ -1493,14 +1494,14 @@ public partial class datum_reagent_medicine_oculine_flumpuline : datum_reagent_m
         obj_item_organ_eyes new_eyes = await Dm.new_async(new_eyes_type, affected_mob) as obj_item_organ_eyes;
         await new_eyes.Insert(affected_mob as mob_living_carbon);
         playsound(affected_mob, Dm.resource("sound/effects/cartoon_sfx/cartoon_pop.ogg"), 50, TRUE);
-        affected_mob.visible_message(span_danger(I18n.T("[]'s [] suddenly sprout stalks and turn into []!", affected_mob, eyes != null ? eyes : I18n.T("eye holes"), new_eyes)));
+        affected_mob.visible_message(span_danger(I18n.T(Tx.s_suddenly_sprout_stalks_and_turn_into, affected_mob, eyes != null ? eyes : I18n.T(Tx.eye_holes), new_eyes)));
         spawn(-1, async () =>
         {
             await affected_mob.emote("scream");
             await sleep(5 * SECONDS);
             if (!QDELETED(eyes))
             {
-                eyes.visible_message(span_danger(I18n.T("[] rapidly turn to dust.", eyes)));
+                eyes.visible_message(span_danger(I18n.T(Tx.rapidly_turn_to_dust, eyes)));
                 await eyes.dust();
             }
         });
@@ -1569,7 +1570,7 @@ public partial class datum_reagent_medicine_strange_reagent : datum_reagent_medi
 
         if (HAS_TRAIT(exposed_mob, TRAIT_SUICIDED)) //they are never coming back
         {
-            exposed_mob.visible_message(span_warning(I18n.T("[]'s body does not react...", exposed_mob)));
+            exposed_mob.visible_message(span_warning(I18n.T(Tx.s_body_does_not_react, exposed_mob)));
             return;
         }
 
@@ -1581,33 +1582,33 @@ public partial class datum_reagent_medicine_strange_reagent : datum_reagent_medi
 
         if (HAS_TRAIT(exposed_mob, TRAIT_HUSK))
         {
-            exposed_mob.visible_message(span_warning(I18n.T("[]'s body lets off a puff of smoke...", exposed_mob)));
+            exposed_mob.visible_message(span_warning(I18n.T(Tx.s_body_lets_off_a_puff_of, exposed_mob)));
             return;
         }
 
         if ((Dm.num(exposed_mob.get_brute_loss()) + Dm.num(exposed_mob.get_fire_loss())) > (Dm.num(exposed_mob.getMaxHealth()) * max_revive_damage_ratio))
         {
-            exposed_mob.visible_message(span_warning(I18n.T("[]'s body convulses violently, before falling still...", exposed_mob)));
+            exposed_mob.visible_message(span_warning(I18n.T(Tx.s_body_convulses_violently_before_fallin, exposed_mob)));
             return;
         }
 
         float needed_to_revive = Dm.num(calculate_amount_needed_to_revive(exposed_mob));
         if (Dm.num(reac_volume) < needed_to_revive)
         {
-            exposed_mob.visible_message(span_warning(I18n.T("[]'s body convulses a bit, and then falls still once more.", exposed_mob)));
+            exposed_mob.visible_message(span_warning(I18n.T(Tx.s_body_convulses_a_bit_and_then, exposed_mob)));
             exposed_mob.do_jitter_animation(10);
             return;
         }
 
         if (!Dm.truthy(pre_rez_check(exposed_mob)))
         {
-            exposed_mob.visible_message(span_warning(I18n.T("[]'s body twitches slightly.", exposed_mob)));
+            exposed_mob.visible_message(span_warning(I18n.T(Tx.s_body_twitches_slightly, exposed_mob)));
             exposed_mob.do_jitter_animation(1);
             return;
         }
 
-        exposed_mob.visible_message(span_warning(I18n.T("[]'s body starts convulsing!", exposed_mob)));
-        exposed_mob.notify_revival(I18n.T("Your body is being revived with Strange Reagent!"));
+        exposed_mob.visible_message(span_warning(I18n.T(Tx.s_body_starts_convulsing, exposed_mob)));
+        exposed_mob.notify_revival(I18n.T(Tx.your_body_is_being_revived_with_strange));
         exposed_mob.do_jitter_animation(10);
 
         // we factor in healing needed when determing if we do anything
@@ -2081,7 +2082,7 @@ public partial class datum_reagent_medicine_modafinil : datum_reagent_medicine
     public override async DmTask overdose_start(mob_living affected_mob = null, object metabolization_ratio = null)
     {
         await base.overdose_start(affected_mob, metabolization_ratio);
-        to_chat(affected_mob, span_userdanger(I18n.T("You feel awfully out of breath and jittery!")));
+        to_chat(affected_mob, span_userdanger(I18n.T(Tx.you_feel_awfully_out_of_breath_and)));
         metabolization_rate = 0.025f * REAGENTS_METABOLISM; // sets metabolism to 0.005 per second on overdose
     }
 
@@ -2118,14 +2119,14 @@ public partial class datum_reagent_medicine_modafinil : datum_reagent_medicine
             }
             if (SPT_PROB(10, seconds_per_tick))
             {
-                to_chat(affected_mob, span_userdanger(I18n.T("You have a sudden fit!")));
+                to_chat(affected_mob, span_userdanger(I18n.T(Tx.you_have_a_sudden_fit)));
                 await affected_mob.emote("moan");
                 await affected_mob.Paralyze(20); // you should be in a bad spot at this point unless epipen has been used
             }
         }
         else if (sw__1 == 81)
         {
-            to_chat(affected_mob, span_userdanger(I18n.T("You feel too exhausted to continue!"))); // at this point you will eventually die unless you get charcoal
+            to_chat(affected_mob, span_userdanger(I18n.T(Tx.you_feel_too_exhausted_to_continue))); // at this point you will eventually die unless you get charcoal
             need_mob_update = Dm.num(await affected_mob.adjust_oxy_loss(2 * k, updating_health: FALSE, required_biotype: affected_biotype));
             need_mob_update += Dm.num(await affected_mob.adjust_stamina_loss(2 * k, updating_stamina: FALSE, required_biotype: affected_biotype));
         }

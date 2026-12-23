@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_weaponry_melee_misc;
 
 namespace Anomaly.Core.Tg;
 
@@ -76,7 +77,7 @@ public partial class obj_item_melee_beesword : obj_item_melee
     // tg: code/game/objects/items/weaponry/melee/misc.dm:69
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is stabbing []self in the throat with []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_stabbing_self_in_the_throat_with, user, user.p_them(), this, user.p_theyre())));
         playsound(get_turf(this), hitsound, 75, TRUE, -1);
         return TOXLOSS;
     }
@@ -92,7 +93,7 @@ public partial class obj_item_melee_curator_whip : obj_item_melee
         {
             mob_living_carbon_human human_target = (mob_living_carbon_human)target;
             await human_target.drop_all_held_items();
-            human_target.visible_message(span_danger(I18n.T("[] disarms []!", user, human_target)), span_userdanger(I18n.T("[] disarmed you!", user)));
+            human_target.visible_message(span_danger(I18n.T(Tx.disarms, user, human_target)), span_userdanger(I18n.T(Tx.disarmed_you, user)));
         }
     }
 }
@@ -135,7 +136,7 @@ public partial class obj_item_melee_roastingstick : obj_item_melee
     {
         if (held_sausage != null)
         {
-            to_chat(user, span_warning(I18n.T("You can't retract [] while [] is attached!", this, held_sausage)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_retract_while_is_attached, this, held_sausage)));
             return COMPONENT_BLOCK_TRANSFORM;
         }
         return null;
@@ -152,7 +153,7 @@ public partial class obj_item_melee_roastingstick : obj_item_melee
     {
         inhand_icon_state = Dm.truthy(active) ? "nullrod" : null;
         if (user != null)
-            balloon_alert(user, I18n.T("[] []", Dm.truthy(active) ? I18n.T("extended") : I18n.T("collapsed"), this));
+            balloon_alert(user, I18n.T(Tx.text, Dm.truthy(active) ? I18n.T(Tx.extended) : I18n.T(Tx.collapsed), this));
         playsound(this, Dm.resource("sound/items/weapons/batonextend.ogg"), 50, TRUE);
         return COMPONENT_NO_DEFAULT_MESSAGE;
     }
@@ -165,19 +166,19 @@ public partial class obj_item_melee_roastingstick : obj_item_melee
 
         if (!HAS_TRAIT(this, TRAIT_TRANSFORM_ACTIVE))
         {
-            to_chat(user, span_warning(I18n.T("You must extend [] to attach anything to it!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_must_extend_to_attach_anything_to, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (held_sausage != null)
         {
-            to_chat(user, span_warning(I18n.T("[] is already attached to []!", held_sausage, this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_attached_to, held_sausage, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
         {
-            to_chat(user, span_warning(I18n.T("[] doesn't seem to want to get on []!", tool, this)));
+            to_chat(user, span_warning(I18n.T(Tx.doesnt_seem_to_want_to_get_on, tool, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -225,7 +226,7 @@ public partial class obj_item_melee_roastingstick : obj_item_melee
             return NONE;
         if (interacting_with is obj_singularity || interacting_with is obj_energy_ball && Dm.num(get_dist(user, interacting_with)) < 10)
         {
-            to_chat(user, span_notice(I18n.T("You send [] towards [].", held_sausage, interacting_with)));
+            to_chat(user, span_notice(I18n.T(Tx.you_send_towards, held_sausage, interacting_with)));
             playsound(this, Dm.resource("sound/items/tools/rped.ogg"), 50, TRUE);
             beam = user.Beam(interacting_with, icon_state: "rped_upgrade", time: 10 * SECONDS) as datum_beam;
             await finish_roasting(user, interacting_with);
@@ -241,7 +242,7 @@ public partial class obj_item_melee_roastingstick : obj_item_melee
             return NONE;
         if (!Dm.truthy(is_type_in_typecache(interacting_with, ovens)))
             return NONE;
-        to_chat(user, span_notice(I18n.T("You extend [] towards [].", this, interacting_with)));
+        to_chat(user, span_notice(I18n.T(Tx.you_extend_towards, this, interacting_with)));
         playsound(this, Dm.resource("sound/items/weapons/batonextend.ogg"), 50, TRUE);
         await finish_roasting(user, interacting_with);
         return ITEM_INTERACT_SUCCESS;
@@ -252,18 +253,18 @@ public partial class obj_item_melee_roastingstick : obj_item_melee
     {
         if (Dm.truthy(await do_after(user as mob, 10 * SECONDS, target: user as atom)))
         {
-            to_chat(user, span_notice(I18n.T("You finish roasting [].", held_sausage)));
+            to_chat(user, span_notice(I18n.T(Tx.you_finish_roasting, held_sausage)));
             playsound(this, Dm.resource("sound/items/tools/welder2.ogg"), 50, TRUE);
             await held_sausage.add_atom_colour(rgb(103, 63, 24), FIXED_COLOUR_PRIORITY);
-            held_sausage.name = I18n.T("[]-roasted []", target.name, held_sausage.name);
-            held_sausage.desc = I18n.T("[] It has been cooked to perfection on \\a [].", held_sausage.desc, target);
+            held_sausage.name = I18n.T(Tx.roasted, target.name, held_sausage.name);
+            held_sausage.desc = I18n.T(Tx.it_has_been_cooked_to_perfection_on, held_sausage.desc, target);
             update_appearance();
         }
         else
         {
             QDEL_NULL(ref beam);
             playsound(this, Dm.resource("sound/items/weapons/batonextend.ogg"), 50, TRUE);
-            to_chat(user, span_notice(I18n.T("You put [] away.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_put_away, this)));
         }
     }
 }
@@ -285,7 +286,7 @@ public partial class obj_item_melee_cleric_mace : obj_item_melee
         await base.finalize_material_effects(materials);
         datum_material material = await get_material_from_slot(typeof(datum_material_slot_handle)) as datum_material;
         if (material != null)
-            desc = I18n.T("[] Its handle is made of [].", Dm.initial(this, (atom p) => p.desc), material.name);
+            desc = I18n.T(Tx.its_handle_is_made_of, Dm.initial(this, (atom p) => p.desc), material.name);
     }
 
     // tg: code/game/objects/items/weaponry/melee/misc.dm:272
@@ -310,8 +311,8 @@ public partial class obj_item_sord : obj_item
     // tg: code/game/objects/items/weaponry/melee/misc.dm:300
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is trying to impale []self with []! It might be a suicide attempt if it weren't so shitty.", user, user.p_them(), this)),
-            span_suicide(I18n.T("You try to impale yourself with [], but it's USELESS...", this)));
+        user.visible_message(span_suicide(I18n.T(Tx.is_trying_to_impale_self_with_it, user, user.p_them(), this)),
+            span_suicide(I18n.T(Tx.you_try_to_impale_yourself_with_but, this)));
         return SHAME;
     }
 }
@@ -337,13 +338,13 @@ public partial class obj_item_carpenter_hammer : obj_item
     {
         object dot = await base.examine(user, __extra);
         Dm.append(ref dot, "");
-        Dm.append(ref dot, I18n.T("Real World Tip:"));
+        Dm.append(ref dot, I18n.T(Tx.real_world_tip));
         Dm.append(ref dot, pick(
-            I18n.T("Every building, from hospitals to homes, has a room that serves as the heart of the building and carries blood and nutrients to its extremities. Try to find the heart of your home!"),
-            I18n.T("All the food you've tried is rotten. You've never eaten fresh food."),
-            I18n.T("Viruses do not exist. Illness is simply your body punishing you for what you have done wrong."),
-            I18n.T("Space stations must have at least 50 mammalian teeth embedded in the north walls for structural safety reasons."),
-            I18n.T("Queen dragonfly sleeps and smiles.")));
+            I18n.T(Tx.every_building_from_hospitals_to_homes_h),
+            I18n.T(Tx.all_the_food_youve_tried_is_rotten),
+            I18n.T(Tx.viruses_do_not_exist_illness_is_simply),
+            I18n.T(Tx.space_stations_must_have_at_least_50),
+            I18n.T(Tx.queen_dragonfly_sleeps_and_smiles)));
         return dot;
     }
 }
@@ -355,9 +356,9 @@ public partial class obj_item_phone : obj_item
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
         if (Dm.locate<obj_structure_chair_stool>(user.loc) != null)
-            user.visible_message(span_suicide(I18n.T("[] begins to tie a noose with []'s cord! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.begins_to_tie_a_noose_with_s, user, this, user.p_theyre())));
         else
-            user.visible_message(span_suicide(I18n.T("[] is strangling []self with []'s cord! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_strangling_self_with_s_cord_it, user, user.p_them(), this, user.p_theyre())));
         return OXYLOSS;
     }
 }
@@ -370,7 +371,7 @@ public partial class obj_item_bambostaff : obj_item
     {
         object dot = base.Initialize(mapload, __extra);
         // there are too many puns to choose from. ('Bo' is the 'real' name for this kind of weapon.)
-        name = (string)pick(I18n.T("bamboo staff"), I18n.T("bambo staff"), I18n.T("bam-Bo staff"), I18n.T("bam boo staff"), I18n.T("bam-boo staff"), I18n.T("bam Bo"), I18n.T("bambo"), I18n.T("bam-Bo"), I18n.T("bamboo-Bo"));
+        name = (string)pick(I18n.T(Tx.bamboo_staff), I18n.T(Tx.bambo_staff), I18n.T(Tx.bam_bo_staff), I18n.T(Tx.bam_boo_staff), I18n.T(Tx.bam_boo_staff_2), I18n.T(Tx.bam_bo), I18n.T(Tx.bambo), I18n.T(Tx.bam_bo_2), I18n.T(Tx.bamboo_bo));
         Waiting.NoSleep(AddComponent(typeof(datum_component_two_handed),
             Dm.named("force_unwielded", 10),
             Dm.named("force_wielded", 14)));
@@ -465,7 +466,7 @@ public partial class obj_item_melee_flyswatter : obj_item_melee
     {
         if (Dm.truthy(is_type_in_typecache(target, splattable)))
         {
-            to_chat(user, span_warning(I18n.T("You easily splat [].", target)));
+            to_chat(user, span_warning(I18n.T(Tx.you_easily_splat, target)));
             if (QDELETED(target))
                 return;
             if (isliving(target))

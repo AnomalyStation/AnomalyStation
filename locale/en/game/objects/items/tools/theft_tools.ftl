@@ -1,0 +1,16 @@
+is-rubbing-against-self-it-looks-like = { $a1 } is rubbing { $a2 } against { $a3 }self! It looks like { $a4 } trying to commit suicide!
+container-is-sealing = Container is sealing...
+is-sealed-s-radiation-is-contained = { $a1 } is sealed, { $a2 }'s radiation is contained.
+the-is-stuck-to-your-hand = The { $a1 } is stuck to your hand!
+is-already-holding-a-supermatter-sliver = \The { $a1 } is already holding a supermatter sliver!
+you-carefully-pick-up-with = You carefully pick up { $a1 } with { $a2 }.
+as-it-touches-both-and-burst-into = As it touches \the { $a1 }, both \the { $a2 } and \the { $a3 } burst into dust!
+as-is-hit-by-both-flash-into = As { $a1 } is hit by { $a2 }, both flash into dust and silence fills the room...
+youre-hit-by-and-everything-suddenly-goe = You're hit by { $a1 } and everything suddenly goes silent.{"\u000A"}{ $a2 } flashes into dust, and soon as you can register this, you do as well.
+everything-suddenly-goes-silent = Everything suddenly goes silent.
+reaches-out-and-tries-to-pick-up = { $a1 } reaches out and tries to pick up { $a2 }. { $a3 } body starts to glow and bursts into flames before flashing into dust!
+you-reach-for-with-your-hands-that = You reach for { $a1 } with your hands. That was dumb.
+is-permanently-sealed-is-safely-containe = { $a1 } is permanently sealed, { $a2 } is safely contained.
+falls-out-of-as-it-hits-the = \The { $a1 } falls out of \the { $a2 } as it hits the ground.
+as-touches-with-both-flash-into-dust = As { $a1 } touches { $a2 } with \the { $a3 }, both flash into dust and silence fills the room...
+you-touch-with-and-everything-suddenly-g = You touch { $a1 } with { $a2 }, and everything suddenly goes silent.{"\u000A"}{ $a3 } and { $a4 } flash into dust, and soon as you can register this, you do as well.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mapfluff_ruins_lavalandruin_code_biodome_winter;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class obj_item_freeze_cube : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("Throw this at objects or creatures to freeze them, it will boomerang back so be cautious!")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.throw_this_at_objects_or_creatures_to)));
         return dot;
     }
 
@@ -61,7 +62,7 @@ public partial class obj_item_freeze_cube : obj_item
         {
             object success = Waiting.NoSleep(hit_object.freeze());
             if (!Dm.truthy(success) && Dm.truthy(Dm.bitand(hit_object.resistance_flags, FREEZE_PROOF)))
-                hit_object.visible_message(span_warning(I18n.T("[] is freeze-proof!", hit_object)));
+                hit_object.visible_message(span_warning(I18n.T(Tx.is_freeze_proof, hit_object)));
         }
         else if (hit_atom is mob_living hit_mob)
         {

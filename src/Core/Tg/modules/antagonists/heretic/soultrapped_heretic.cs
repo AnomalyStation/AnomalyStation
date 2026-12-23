@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_soultrapped_heretic;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class datum_antagonist_soultrapped_heretic : datum_antagonist
         if (Dm.truthy(policy))
             to_chat(owner, policy);
         else
-            to_chat(owner, span_ghostalert(I18n.T("You are the trapped soul of the Heretic you once were. You may attempt to convince your wielders to unbind you, granting you some degree of freedom, and them access to some of your powers. You were enslaved by the cult, but are not a member of it, and retain what remains of your free will. Besides this, there is little to be done but commentary. Try not to get trapped in a locker.")));
+            to_chat(owner, span_ghostalert(I18n.T(Tx.you_are_the_trapped_soul_of_the)));
         owner.current.log_message("was sacrificed to Nar'sie as a Heretic, and sealed inside a longsword.", LOG_GAME);
         var epic_fail = Dm.@new<datum_objective_heretic_trapped>();
         epic_fail.completed = FALSE;

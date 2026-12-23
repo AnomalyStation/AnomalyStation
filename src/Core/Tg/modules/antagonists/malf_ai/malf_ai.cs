@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_malf_ai_malf_ai;
 
 namespace Anomaly.Core.Tg;
 
@@ -244,10 +245,10 @@ public partial class datum_antagonist_malf_ai : datum_antagonist
         string special_role_text = LOWER_TEXT(name);
 
         if (malf_ai_won)
-            Dm.append(result, span_greentext(I18n.T("The [] was successful!", special_role_text)));
+            Dm.append(result, span_greentext(I18n.T(Tx.the_was_successful, special_role_text)));
         else
         {
-            Dm.append(result, span_redtext(I18n.T("The [] has failed!", special_role_text)));
+            Dm.append(result, span_redtext(I18n.T(Tx.the_has_failed, special_role_text)));
             if (owner.current != null)
                 Dm.output_to(owner.current, Dm.sound("sound/ambience/misc/ambifailure.ogg")); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
         }
@@ -285,7 +286,7 @@ public partial class datum_antagonist_malf_ai : datum_antagonist
         malf_ai.set_syndie_radio();
         await malf_ai.try_sync_laws();
 
-        to_chat(malf_ai, I18n.T("Your radio has been upgraded! Use :t to speak on an encrypted channel with Syndicate Agents!"));
+        to_chat(malf_ai, I18n.T(Tx.your_radio_has_been_upgraded_use_t));
 
         if (malf_ai.malf_picker != null)
             return;
@@ -332,7 +333,7 @@ public partial class datum_antagonist_malf_ai_infected : datum_antagonist_malf_a
         malf_ai.laws.protected_zeroth = TRUE;
 
         malf_ai.set_syndie_radio();
-        to_chat(malf_ai, I18n.T("Your radio has been upgraded! Use :t to speak on an encrypted channel with Syndicate Agents!"));
+        to_chat(malf_ai, I18n.T(Tx.your_radio_has_been_upgraded_use_t));
 
         await malf_ai.add_malf_picker();
     }

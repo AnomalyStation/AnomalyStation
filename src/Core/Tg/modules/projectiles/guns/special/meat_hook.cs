@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_special_meat_hook;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class obj_item_gun_magic_hook : obj_item_gun_magic
     // tg: code/modules/projectiles/guns/special/meat_hook.dm:23
     public override async DmTask shoot_with_empty_chamber(mob_living user = null)
     {
-        balloon_alert(user, I18n.T("not ready yet!"));
+        balloon_alert(user, I18n.T(Tx.not_ready_yet));
     }
 
     // This isn't really a gun, so it shouldn't be checking for TRAIT_NOGUNS, a firing pin (pinless), or a trigger guard (guardless)
@@ -38,12 +39,12 @@ public partial class obj_item_gun_magic_hook : obj_item_gun_magic
         obj_item_bodypart_head removable = user.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart_head;
         if (removable == null)
         {
-            user.visible_message(span_suicide(I18n.T("[] stuffs the chain of the [] down the hole where their head should be! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.stuffs_the_chain_of_the_down_the, user, this, user.p_theyre())));
             return OXYLOSS;
         }
 
         playsound(get_turf(this), fire_sound, 50, TRUE, -1);
-        user.visible_message(span_suicide(I18n.T("[] is using the [] on their [] head! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_using_the_on_their_head_it, user, this, user.p_their(), user.p_theyre())));
         playsound(get_turf(this), Dm.resource("sound/items/weapons/bladeslice.ogg"), 70);
         await removable.dismember(silent: FALSE);
         return BRUTELOSS;
@@ -89,7 +90,7 @@ public partial class obj_projectile_hook : obj_projectile
         if (Dm.truthy(victim.anchored) || HAS_TRAIT_FROM(victim, TRAIT_HOOKED, REF(firer)))
             return dot;
 
-        victim.visible_message(span_danger(I18n.T("[] is snagged by []'s hook!", victim, firer)));
+        victim.visible_message(span_danger(I18n.T(Tx.is_snagged_by_s_hook, victim, firer)));
 
         datum_hook_and_move puller = Dm.@new<datum_hook_and_move>();
         await puller.begin_pulling(firer, victim, get_turf(firer));

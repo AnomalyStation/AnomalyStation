@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_library_skill_learning_generic_skillchips_acrobatics;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,16 +70,16 @@ public partial class obj_item_skillchip_acrobatics : obj_item_skillchip
         // CRIT FAIL
         if (sw__1 == 1)
         {
-            bozo.visible_message(span_userdanger(I18n.T("[]'s head suddenly explodes outwards!", bozo)));
+            bozo.visible_message(span_userdanger(I18n.T(Tx.s_head_suddenly_explodes_outwards, bozo)));
 
             Waiting.NoSleep(explosion(bozo, light_impact_range: 2, adminlog: TRUE, explosion_cause: this));
             // WITNESS THE GORE
             foreach (mob_living splashed in Dm.each<mob_living>(view(2, bozo)))
             {
                 if (Dm.truthy(bozo.has_status_effect(typeof(datum_status_effect_grouped_blindness))))
-                    to_chat(splashed, span_userdanger(I18n.T("You're splashed with something")));
+                    to_chat(splashed, span_userdanger(I18n.T(Tx.youre_splashed_with_something)));
                 else
-                    to_chat(splashed, span_userdanger(I18n.T("You are blinded by a shower of blood!")));
+                    to_chat(splashed, span_userdanger(I18n.T(Tx.you_are_blinded_by_a_shower_of)));
                 Waiting.NoSleep(splashed.Stun(1 * SECONDS));
                 Waiting.NoSleep(splashed.Knockdown(2 * SECONDS));
                 Waiting.NoSleep(splashed.set_eye_blur_if_lower(15 * SECONDS));
@@ -110,8 +111,8 @@ public partial class obj_item_skillchip_acrobatics : obj_item_skillchip
         else if (sw__1 >= 7 && sw__1 <= 9)
         {
             bozo.visible_message(
-                span_danger(I18n.T("[] seems to short circuit!", bozo)),
-                span_userdanger(I18n.T("Your brain short circuits!")));
+                span_danger(I18n.T(Tx.seems_to_short_circuit, bozo)),
+                span_userdanger(I18n.T(Tx.your_brain_short_circuits)));
             // if they're susceptible to electrocution, confuse them
             if (Dm.truthy(Waiting.NoSleep(bozo.electrocute_act(15, bozo, 1, Dm.bitor(SHOCK_NOGLOVES, SHOCK_NOSTUN)))))
             {
@@ -133,8 +134,8 @@ public partial class obj_item_skillchip_acrobatics : obj_item_skillchip
                 Waiting.NoSleep(bozo.adjust_fire_stacks(11 - Dm.num(get_integrity())));
                 bozo.ignite_mob();
                 bozo.visible_message(
-                    span_danger(I18n.T("[]'s head lights up!", bozo)),
-                    span_userdanger(I18n.T("Your head hurts so much, it feels like it's on fire!")));
+                    span_danger(I18n.T(Tx.s_head_lights_up, bozo)),
+                    span_userdanger(I18n.T(Tx.your_head_hurts_so_much_it_feels)));
                 Waiting.Detach(bozo.emote("scream")); // ASYNC
                 // the holder's type is never a particle type (tg compares the two; kept): this never returns
                 if (particle_effect?.GetType() == particle_path)
@@ -144,8 +145,8 @@ public partial class obj_item_skillchip_acrobatics : obj_item_skillchip
             else
             {
                 bozo.visible_message(
-                    span_danger(I18n.T("[]'s head starts smoking!", bozo)),
-                    span_userdanger(I18n.T("Your brain feels like it's on fire!")));
+                    span_danger(I18n.T(Tx.s_head_starts_smoking, bozo)),
+                    span_userdanger(I18n.T(Tx.your_brain_feels_like_its_on_fire)));
 
                 // increase smokiness if already smoking (as above, the holder's type is never a particle type: kept)
                 if (particle_effect?.GetType() == typeof(particles_smoke_steam_mild))
@@ -171,7 +172,7 @@ public partial class obj_item_skillchip_acrobatics : obj_item_skillchip
         else if (sw__1 >= 16 && sw__1 <= 50)
         {
             bozo.visible_message(
-                span_warning(I18n.T("[]'s head sparks.", bozo)));
+                span_warning(I18n.T(Tx.s_head_sparks, bozo)));
 
             sparks.amount = rand(1, 2);
             Waiting.NoSleep(sparks.start());

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_eigenstate;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,12 +47,12 @@ public partial class datum_closet_teleport_controller : datum
             if (length(eigen_targets[already_linked]) > 1) //Eigenstates are notorious for having cliques!
             {
                 if (!Dm.truthy(subtle))
-                    target.visible_message(I18n.T("[] fizzes, it's already linked to something else!", target));
+                    target.visible_message(I18n.T(Tx.fizzes_its_already_linked_to_something_e, target));
                 Dm.remove(ref target_list, target);
                 continue;
             }
             if (!Dm.truthy(subtle))
-                target.visible_message(I18n.T("[] fizzes, collapsing its unique wavefunction into the others!", target)); //If we're in a eigenlink all on our own and are open to new friends
+                target.visible_message(I18n.T(Tx.fizzes_collapsing_its_unique_wavefunctio, target)); //If we're in a eigenlink all on our own and are open to new friends
             remove_eigen_entry(target); //clearup for new stuff
         }
         //Do we still have targets?
@@ -61,7 +62,7 @@ public partial class datum_closet_teleport_controller : datum
         if (length(target_list) == 1)
         {
             if (!Dm.truthy(subtle))
-                visible_atom.visible_message(I18n.T("[] fizzes, there's nothing it can link to!", target_list[1]));
+                visible_atom.visible_message(I18n.T(Tx.fizzes_theres_nothing_it_can_link_to, target_list[1]));
             return FALSE;
         }
 
@@ -85,7 +86,7 @@ public partial class datum_closet_teleport_controller : datum
         }
 
         if (!Dm.truthy(subtle))
-            visible_atom.visible_message(I18n.T("The items shimmer and fizzle, turning a shade of violet blue."));
+            visible_atom.visible_message(I18n.T(Tx.the_items_shimmer_and_fizzle_turning_a));
         id_counter++;
         return TRUE;
     }
@@ -149,7 +150,7 @@ public partial class datum_closet_teleport_controller : datum
         else
         {
             if (!Dm.truthy(subtle))
-                object_sent_from.balloon_alert(thing_to_send as mob, I18n.T("nothing happens!"));
+                object_sent_from.balloon_alert(thing_to_send as mob, I18n.T(Tx.nothing_happens));
             return FALSE;
         }
         //Create ONE set of sparks for ALL times in iteration
@@ -167,7 +168,7 @@ public partial class datum_closet_teleport_controller : datum
     [SignalHandler]
     public virtual object tool_interact(atom source = null, mob user = null, obj_item item = null)
     {
-        to_chat(user, span_notice(I18n.T("The unstable nature of [] makes it impossible to use [] on []!", source, item, source.p_them())));
+        to_chat(user, span_notice(I18n.T(Tx.the_unstable_nature_of_makes_it_impossib, source, item, source.p_them())));
         return ITEM_INTERACT_BLOCKING;
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_self_sanguine_strike;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,13 +35,13 @@ public partial class datum_action_cooldown_spell_sanguine_strike : datum_action_
         if (to_enchant == null)
         {
             if (Dm.truthy(feedback))
-                to_chat(owner, span_warning(I18n.T("You need to hold something to empower it!")));
+                to_chat(owner, span_warning(I18n.T(Tx.you_need_to_hold_something_to_empower)));
             return FALSE;
         }
         if (!Dm.truthy(to_enchant.force))
         {
             if (Dm.truthy(feedback))
-                to_chat(owner, span_warning(I18n.T("[] is too weak to empower! Find something that'll hurt someone!", to_enchant)));
+                to_chat(owner, span_warning(I18n.T(Tx.is_too_weak_to_empower_find_something, to_enchant)));
             return FALSE;
         }
         return await base.can_cast_spell(feedback);
@@ -54,7 +55,7 @@ public partial class datum_action_cooldown_spell_sanguine_strike : datum_action_
         var to_enchant = (caster?.get_active_held_item() ?? caster?.get_inactive_held_item()) as obj_item;
         if (to_enchant == null)
             return result;
-        to_chat(caster, span_notice(I18n.T("[] begins to glow red...", to_enchant)));
+        to_chat(caster, span_notice(I18n.T(Tx.begins_to_glow_red, to_enchant)));
         await apply_enchantment(to_enchant);
         StartCooldown(INFINITY);
         return result;
@@ -100,7 +101,7 @@ public partial class datum_action_cooldown_spell_sanguine_strike : datum_action_
     [SignalHandler]
     public virtual void on_dropped(obj_item enchanted = null, mob dropper = null)
     {
-        to_chat(dropper, span_notice(I18n.T("[] seems to lose its red glow.", enchanted)));
+        to_chat(dropper, span_notice(I18n.T(Tx.seems_to_lose_its_red_glow, enchanted)));
         end_enchantment(enchanted);
     }
 

@@ -1,0 +1,14 @@
+falls-out-of-the-toilet = { $a1 } falls out of the toilet!
+attaches-the-flamethrower-to-the-repurpo = { $a1 } attaches the flamethrower to the repurposed toilet.
+you-attach-the-flamethrower-to-the-repur = You attach the flamethrower to the repurposed toilet.
+secure-it-first = secure it first!
+its-empty = it's empty!
+takes-a-huge-drag-on-the = { $a1 } takes a huge drag on the { $a2 }.
+is-blocking-the-pipes = { $a1 } is blocking the pipes!
+a-hidden-treat = a hidden treat!
+fishes-a-mouse-out-of-the-pipes = { $a1 } fishes a mouse out of the pipes.
+there-was-something-disgusting-in-the-pi = There was something disgusting in the pipes!
+spits-out-a-mouse = { $a1 } spits out a mouse.
+you-begin-taking-apart-the = You begin taking apart the { $a1 }.
+toilet-broke = toilet broke
+the-falls-into-the-toilet-you-fish = The { $a1 } falls into the toilet. You fish it back out. Looks like you broke the toilet.

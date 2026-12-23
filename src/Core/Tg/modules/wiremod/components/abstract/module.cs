@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_components_abstract_module;
 
 namespace Anomaly.Core.Tg;
 
@@ -372,7 +373,7 @@ public partial class obj_item_integrated_circuit_module : obj_item_integrated_ci
     {
         if (Dm.truthy(Dm.bitand(to_add.circuit_flags, CIRCUIT_FLAG_REFUSE_MODULE)))
         {
-            balloon_alert(user, I18n.T("doesn't fit into module!"));
+            balloon_alert(user, I18n.T(Tx.doesnt_fit_into_module));
             return null;
         }
         object dot = await base.add_component(to_add, user);

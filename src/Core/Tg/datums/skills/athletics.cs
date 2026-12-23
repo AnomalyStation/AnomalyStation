@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_skills_athletics;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class datum_skill_athletics : datum_skill
     public override async DmTask New(params object[] __extra)
     {
         await base.New(__extra);
-        levelUpMessages[SKILL_LEVEL_NOVICE] = span_nicegreen(I18n.T("I am just getting started on my [] journey! I think I should be able to identify other people who are working to improve their body by sight.", name));
+        levelUpMessages[SKILL_LEVEL_NOVICE] = span_nicegreen(I18n.T(Tx.i_am_just_getting_started_on_my, name));
     }
 
     // tg: code/datums/skills/athletics.dm:33

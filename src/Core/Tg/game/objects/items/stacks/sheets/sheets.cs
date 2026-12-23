@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_stacks_sheets_sheets;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,7 +47,7 @@ public partial class obj_item_stack_sheet : obj_item_stack
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(manufactured) && Dm.truthy(gulag_value))
-            Dm.append(ref dot, span_notice(I18n.T("It has been embossed with a manufacturer's mark of guaranteed quality.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_been_embossed_with_a_manufacturer)));
 
         datum_material material = await get_master_material() as datum_material;
         if (!HAS_TRAIT(user, TRAIT_RESEARCH_SCANNER) || !Dm.truthy(material))
@@ -62,11 +63,11 @@ public partial class obj_item_stack_sheet : obj_item_stack
             object descriptor = property?.get_descriptor(prop_value);
             object tooltip_hint = property?.get_tooltip(prop_value);
             if (Dm.truthy(descriptor)) // Overriden derivative property?
-                Dm.append(ref material_string, span_tooltip(I18n.T("[]: []", property, tooltip_hint), Dm.str(descriptor)));
+                Dm.append(ref material_string, span_tooltip(I18n.T(Tx.text, property, tooltip_hint), Dm.str(descriptor)));
         }
 
         if (Dm.truthy(length(material_string)))
-            Dm.append(ref dot, span_info(I18n.T("[] is [].", capitalize(material.name), english_list(material_string))));
+            Dm.append(ref dot, span_info(I18n.T(Tx.@is, capitalize(material.name), english_list(material_string))));
         return dot;
     }
 
@@ -118,7 +119,7 @@ public partial class obj_item_stack_sheet : obj_item_stack
             return FALSE;
         if (!Dm.truthy(await use(1)))
         {
-            to_chat(user, Dm.truthy(is_cyborg) ? span_warning(I18n.T("There is not enough material in the synthesizer to produce a shard!")) : span_warning(I18n.T("Somehow, there is not enough of [] to shatter!", this)));
+            to_chat(user, Dm.truthy(is_cyborg) ? span_warning(I18n.T(Tx.there_is_not_enough_material_in_the)) : span_warning(I18n.T(Tx.somehow_there_is_not_enough_of_to, this)));
             if (!Dm.truthy(is_cyborg))
                 stack_trace("A stack of sheet material was attempted to be shattered into shards while having less than 1 sheets remaining.", "code/game/objects/items/stacks/sheets/sheets.dm", 101);
             return FALSE;
@@ -133,8 +134,8 @@ public partial class obj_item_stack_sheet : obj_item_stack
             new_shard.add_fingerprint(user);
             Dm.append(ref shards_created, Dm.text("[]", new_shard.name));
         }
-        user.visible_message(span_notice(I18n.T("[] shatters the sheet of [] on [], leaving [].", user, name, target, english_list(shards_created))),
-            span_notice(I18n.T("You shatter the sheet of [] on [], leaving [].", name, target, english_list(shards_created))));
+        user.visible_message(span_notice(I18n.T(Tx.shatters_the_sheet_of_on_leaving, user, name, target, english_list(shards_created))),
+            span_notice(I18n.T(Tx.you_shatter_the_sheet_of_on_leaving, name, target, english_list(shards_created))));
         return TRUE;
     }
 }

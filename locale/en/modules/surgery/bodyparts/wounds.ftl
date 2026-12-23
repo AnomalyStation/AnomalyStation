@@ -1,0 +1,11 @@
+on-s-falls-away-in-rags = { $a1 } on { $a2 }'s { $a3 } falls away in rags.
+on-your-falls-away-in-rags = { $a1 } on your { $a2 } falls away in rags.
+starts-carefully-removing-from = { $a1 } starts carefully removing { $a2 } from { $a3 } { $a4 }.
+s = { $a1 }'s
+you-start-carefully-removing-from = You start carefully removing { $a1 } from { $a2 } { $a3 }...
+your = your
+removing-gauze = removing gauze...
+removing-your-gauze = removing your gauze...
+finishes-removing-from = { $a1 } finishes removing { $a2 } from { $a3 } { $a4 }.
+you-finish-removing-from = You finish removing { $a1 } from { $a2 } { $a3 }.
+gauze-removed = gauze removed

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_blob_minions_blob_spore;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,7 +40,7 @@ public partial class mob_living_basic_blob_minion_spore : mob_living_basic_blob_
     // tg: code/modules/mob/living/basic/blob_minions/blob_spore.dm:52
     public virtual async DmTask zombify(mob_living_carbon_human target)
     {
-        visible_message(span_warning(I18n.T("The corpse of [] suddenly rises!", target.name)));
+        visible_message(span_warning(I18n.T(Tx.the_corpse_of_suddenly_rises, target.name)));
         var zombie = await change_mob_type(zombie_type, loc as atom, Dm.initial(zombie_type, (mob m) => m.name)) as mob_living_basic_blob_minion_zombie;
         zombie.pass_flags = Dm.num(Dm.bitor(zombie.pass_flags, PASSBLOB));
         zombie.add_faction(get_faction());
@@ -109,7 +110,7 @@ public partial class mob_living_basic_blob_minion_spore_independent : mob_living
     // tg: code/modules/mob/living/basic/blob_minions/blob_spore.dm:141
     public virtual void on_assumed_control()
     {
-        to_chat(this, span_blobannounce(I18n.T("You are a spore born free from the shackles of an overmind.\n\nHowever this strange predicament has not muted the hostility you feel towards creatures that are not your kin, this base instinct appears to be a part of your true self.")));
+        to_chat(this, span_blobannounce(I18n.T(Tx.you_are_a_spore_born_free_from)));
         Dm.output_to(this, Dm.sound(Dm.resource("sound/music/antag/blobalert.ogg"), volume: 50)); // SEND_SOUND
     }
 }

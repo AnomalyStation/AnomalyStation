@@ -1,0 +1,17 @@
+what-the-hell-is-tell-an-admin = What the hell is { $a1 }? Tell an admin if you see this message.
+im-starting-to-figure-out-what-really = I'm starting to figure out what { $a1 } really is!
+im-getting-a-little-better-at = I'm getting a little better at { $a1 }!
+im-getting-much-better-at = I'm getting much better at { $a1 }!
+i-feel-like-ive-become-quite-proficient = I feel like I've become quite proficient at { $a1 }!
+after-lots-of-practice-ive-begun-to = After lots of practice, I've begun to truly understand the intricacies and surprising depth behind { $a1 }. I now consider myself a master { $a2 }.
+through-incredible-determination-and-eff = Through incredible determination and effort, I've reached the peak of my { $a1 } abiltities. I'm finally able to consider myself a legendary { $a2 }!
+i-have-somehow-completely-lost-all-under = I have somehow completely lost all understanding of { $a1 }. Please tell an admin if you see this.
+im-starting-to-forget-what-really-even = I'm starting to forget what { $a1 } really even is. I need more practice...
+im-getting-a-little-worse-at-ill = I'm getting a little worse at { $a1 }. I'll need to keep practicing to get better at it...
+im-getting-a-little-worse-at = I'm getting a little worse at { $a1 }...
+im-losing-my-expertise = I'm losing my { $a1 } expertise ....
+i-feel-like-im-losing-my-mastery = I feel like I'm losing my mastery of { $a1 }.
+i-feel-as-though-my-legendary-skills = I feel as though my legendary { $a1 } skills have deteriorated. I'll need more intense training to recover my lost skills.
+my-legendary-skill-is-quite-impressive-t = My legendary { $a1 } skill is quite impressive, though it seems the Professional { $a2 } Association doesn't have any status symbols to commemorate my abilities with. I should let Centcom know of this travesty, maybe they can do something about it.
+it-seems-the-professional-association-wo = It seems the Professional { $a1 } Association won't send me another status symbol.
+my-legendary-skill-has-attracted-the-att = My legendary skill has attracted the attention of the Professional { $a1 } Association. It seems they are sending me a status symbol to commemorate my abilities.

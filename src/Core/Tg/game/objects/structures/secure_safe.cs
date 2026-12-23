@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_secure_safe;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,7 +48,7 @@ public partial class obj_item_wallframe_secure_safe : obj_item_wallframe
             return FALSE;
 
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
-        visible_message(span_warning(I18n.T("Sparks fly from []!", this)), blind_message: span_hear(I18n.T("You hear a faint electrical spark.")));
+        visible_message(span_warning(I18n.T(Tx.sparks_fly_from, this)), blind_message: span_hear(I18n.T(Tx.you_hear_a_faint_electrical_spark)));
         balloon_alert(user, "lock destroyed");
         playsound(this, SFX_SPARKS, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
         stored_lock_code = null;

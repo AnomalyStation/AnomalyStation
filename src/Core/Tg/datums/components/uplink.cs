@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_uplink;
 
 namespace Anomaly.Core.Tg;
 
@@ -121,7 +122,7 @@ public partial class datum_component_uplink : datum_component
     {
         silent ??= FALSE;
         if (!Dm.truthy(silent))
-            to_chat(user, span_notice(I18n.T("You slot [] into [] and charge its internal uplink.", telecrystals, parent)));
+            to_chat(user, span_notice(I18n.T(Tx.you_slot_into_and_charge_its_internal, telecrystals, parent)));
         float amt = Dm.num(telecrystals.amount);
         uplink_handler.add_telecrystals(amt);
         await telecrystals.use(amt);
@@ -151,11 +152,11 @@ public partial class datum_component_uplink : datum_component
     {
         if (!Dm.eq(user, owner))
             return;
-        Dm.append(ref examine_list, span_warning(I18n.T("[] contains your hidden uplink[].", parent,
-            Dm.truthy(unlock_code) ? I18n.T(", the code to unlock it is []", span_boldwarning(Dm.text("[]", unlock_code))) : null)));
+        Dm.append(ref examine_list, span_warning(I18n.T(Tx.contains_your_hidden_uplink, parent,
+            Dm.truthy(unlock_code) ? I18n.T(Tx.the_code_to_unlock_it_is, span_boldwarning(Dm.text("[]", unlock_code))) : null)));
 
         if (Dm.truthy(failsafe_code))
-            Dm.append(ref examine_list, span_warning(I18n.T("The failsafe code is [].", span_boldwarning(Dm.text("[]", failsafe_code)))));
+            Dm.append(ref examine_list, span_warning(I18n.T(Tx.the_failsafe_code_is, span_boldwarning(Dm.text("[]", failsafe_code)))));
     }
 
     // tg: code/datums/components/uplink.dm:146
@@ -310,7 +311,7 @@ public partial class datum_component_uplink : datum_component
             {
                 if (uplink_handler.telecrystals <= 0)
                     return null;
-                object desired_amount = await tgui_input_number(ui.user, I18n.T("How many raw telecrystals to buy?"), I18n.T("Buy Raw TC"), @default: uplink_handler.telecrystals, max_value: uplink_handler.telecrystals);
+                object desired_amount = await tgui_input_number(ui.user, I18n.T(Tx.how_many_raw_telecrystals_to_buy), I18n.T(Tx.buy_raw_tc), @default: uplink_handler.telecrystals, max_value: uplink_handler.telecrystals);
                 if (!Dm.truthy(desired_amount) || Dm.num(desired_amount) < 1)
                     return null;
                 await uplink_handler.purchase_raw_tc(ui.user, desired_amount, parent as atom_movable);
@@ -399,7 +400,7 @@ public partial class datum_component_uplink : datum_component
         if (ismob(user))
         {
             interact(null, user);
-            to_chat(user, span_hear(I18n.T("The computer softly beeps.")));
+            to_chat(user, span_hear(I18n.T(Tx.the_computer_softly_beeps)));
         }
         return COMPONENT_STOP_RINGTONE_CHANGE;
     }
@@ -445,7 +446,7 @@ public partial class datum_component_uplink : datum_component
         }
         locked = FALSE;
         interact(null, user);
-        to_chat(user, I18n.T("As you whisper the code into your headset, a soft chime fills your ears."));
+        to_chat(user, I18n.T(Tx.as_you_whisper_the_code_into_your));
         return COMPONENT_CANNOT_USE_RADIO;
     }
 
@@ -466,7 +467,7 @@ public partial class datum_component_uplink : datum_component
             previous_attempts.Cut();
             master.degrees = 0;
             interact(null, user);
-            to_chat(user, span_warning(I18n.T("Your pen makes a clicking noise, before quickly rotating back to 0 degrees!")));
+            to_chat(user, span_warning(I18n.T(Tx.your_pen_makes_a_clicking_noise_before)));
         }
 
         else if (Dm.truthy(compare_list(previous_attempts, failsafe_code as DmList)))

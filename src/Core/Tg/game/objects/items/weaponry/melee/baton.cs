@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_weaponry_melee_baton;
 
 namespace Anomaly.Core.Tg;
 
@@ -107,7 +108,7 @@ public partial class obj_item_melee_baton : obj_item_melee
             if (Dm.truthy(human_user.check_chunky_fingers()) && Dm.truthy(user.is_holding(this)) && !HAS_MIND_TRAIT(user, TRAIT_CHUNKYFINGERS_IGNORE_BATON))
             {
                 if (!Dm.truthy(harmbatonning))
-                    balloon_alert(human_user, I18n.T("fingers are too big!"));
+                    balloon_alert(human_user, I18n.T(Tx.fingers_are_too_big));
                 return FALSE;
             }
         }
@@ -120,7 +121,7 @@ public partial class obj_item_melee_baton : obj_item_melee
         if (HAS_TRAIT_FROM(target, TRAIT_IWASBATONED, REF(user))) //no doublebaton abuse anon!
         {
             if (!Dm.truthy(harmbatonning))
-                target.balloon_alert(user, I18n.T("can't stun yet!"));
+                target.balloon_alert(user, I18n.T(Tx.cant_stun_yet));
             return FALSE;
         }
         return TRUE;
@@ -158,8 +159,8 @@ public partial class obj_item_melee_baton : obj_item_melee
         if (HAS_TRAIT(user, TRAIT_CLUMSY) && prob(50))
         {
             user.visible_message(
-                span_danger(I18n.T("[] accidentally hits []self over the head with []! What a doofus!", user, user.p_them(), this)),
-                span_userdanger(I18n.T("You accidentally hit yourself over the head with []!", this)),
+                span_danger(I18n.T(Tx.accidentally_hits_self_over_the_head_wit, user, user.p_them(), this)),
+                span_userdanger(I18n.T(Tx.you_accidentally_hit_yourself_over_the_h, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
             );
 
@@ -298,8 +299,8 @@ public partial class obj_item_melee_baton : obj_item_melee
     public virtual object get_stun_description(mob_living target = null, mob_living user = null)
     {
         DmList dot = Dm.list();
-        dot["visible"] = span_danger(I18n.T("[] knocks [] down with []!", user, target, this));
-        dot["local"] = span_userdanger(I18n.T("[] knocks you down with []!", user, this));
+        dot["visible"] = span_danger(I18n.T(Tx.knocks_down_with, user, target, this));
+        dot["local"] = span_userdanger(I18n.T(Tx.knocks_you_down_with, user, this));
         return dot;
     }
 
@@ -310,13 +311,13 @@ public partial class obj_item_melee_baton : obj_item_melee
         DmList dot = Dm.list();
         if (Dm.truthy(affect_cyborg))
         {
-            dot["visible"] = span_danger(I18n.T("[] pulses []'s sensors with the baton!", user, target));
-            dot["local"] = span_danger(I18n.T("You pulse []'s sensors with the baton!", target));
+            dot["visible"] = span_danger(I18n.T(Tx.pulses_s_sensors_with_the_baton, user, target));
+            dot["local"] = span_danger(I18n.T(Tx.you_pulse_s_sensors_with_the_baton, target));
         }
         else
         {
-            dot["visible"] = span_danger(I18n.T("[] tries to knock down [] with [], and predictably fails!", user, target, this)); //look at this duuuuuude
-            dot["local"] = span_userdanger(I18n.T("[] tries to... knock you down with []?", user, this)); //look at the top of his head!
+            dot["visible"] = span_danger(I18n.T(Tx.tries_to_knock_down_with_and_predictably, user, target, this)); //look at this duuuuuude
+            dot["local"] = span_userdanger(I18n.T(Tx.tries_to_knock_you_down_with, user, this)); //look at the top of his head!
         }
         return dot;
     }
@@ -379,7 +380,7 @@ public partial class obj_item_melee_baton_telescopic : obj_item_melee_baton
         mob_living_carbon_human human_user = user as mob_living_carbon_human;
         obj_item_organ_brain our_brain = human_user.get_organ_by_type(typeof(obj_item_organ_brain)) as obj_item_organ_brain;
 
-        user.visible_message(span_suicide(I18n.T("[] stuffs [] up [] nose and presses the 'extend' button! It looks like [] trying to clear [] mind.", user, this, user.p_their(), user.p_theyre(), user.p_their())));
+        user.visible_message(span_suicide(I18n.T(Tx.stuffs_up_nose_and_presses_the_extend, user, this, user.p_their(), user.p_theyre(), user.p_their())));
         if (Dm.truthy(active))
         {
             playsound(this, on_sound, 50, TRUE);
@@ -437,8 +438,8 @@ public partial class obj_item_melee_baton_telescopic_contractor_baton : obj_item
     public override async DmTask add_deep_lore()
     {
         await AddElement(typeof(datum_element_examine_lore),
-            Dm.named("lore_hint", span_notice(I18n.T("You can [] to learn a little more about [].", EXAMINE_HINT(I18n.T("look closer")), this))),
-            Dm.named("lore", I18n.T("The Contract Acquisition Device (sometimes referred to as the CAD in encrypted correspondence) is the most frequently encountered example of Cybersun Industries weaponry. Similar in purpose to Nanotrasen's own Secure Apprehension Device, the baton is capable of inducing rapid CNS disruption in a target to render them helpless. It also makes for an effective bludgeon, another quality it shares with the stun baton. To maximize ease of concealment, the baton is also able to be telescopically collapsed, to then be rapidly deployed at the pull of a trigger.<br><br>The contractor baton is famously associated with contractors, elite Cybersun field agents sent to kidnap and extract high value enemy personnel for interrogation. Anyone with the potential to possess classified or sensitive data about Nanotrasen could find themselves a target for Cybersun. The company relentlessly employs contractors to probe Nanotrasen for vulnerabilities, starting with their employees.")));
+            Dm.named("lore_hint", span_notice(I18n.T(Tx.you_can_to_learn_a_little_more, EXAMINE_HINT(I18n.T(Tx.look_closer)), this))),
+            Dm.named("lore", I18n.T(Tx.the_contract_acquisition_device_sometime)));
     }
 
     // tg: code/game/objects/items/weaponry/melee/baton.dm:452
@@ -473,8 +474,8 @@ public partial class obj_item_melee_baton_security : obj_item_melee_baton
     public override async DmTask add_deep_lore()
     {
         await AddElement(typeof(datum_element_examine_lore),
-            Dm.named("lore_hint", span_notice(I18n.T("You can [] to learn a little more about [].", EXAMINE_HINT(I18n.T("look closer")), this))),
-            Dm.named("lore", I18n.T("The Secure Apprehension Device (sometimes referred to as the SAD in the officer training manuals) is an unholy union of mace and cattleprod. Designed to stop criminals in their tracks, Nanotrasen security members are rarely without their trusty stun baton. Assuming they haven't lost it somewhere.<br><br>Trained to 'baton first, interrogate later', Nanotrasen security has long since earned itself a mixed reputation. The device is able to rapidly shut down the central nervous system of a criminal with only a few direct applications of the conductive striking head.<br><br>TerraGov law enforcement has avoided the adoption of stun batons due to various ethical dilemmas posed by their utilization. Studies of their usage have shown numerous longterm physical and mental ramifications caused by being struck by a human cattleprod. Citizens' rights advocacy groups protest against the proliferation of stun batons as a policing tool, arguing that they are 'inhumane' and 'authoritarian'. Nanotrasen, on the other hand, has had no such qualms when deploying stun batons as a compliance measure across all of their existing stations and facilities against their own unruly members of staff.")));
+            Dm.named("lore_hint", span_notice(I18n.T(Tx.you_can_to_learn_a_little_more, EXAMINE_HINT(I18n.T(Tx.look_closer)), this))),
+            Dm.named("lore", I18n.T(Tx.the_secure_apprehension_device_sometimes)));
     }
 
     // tg: code/game/objects/items/weaponry/melee/baton.dm:525
@@ -488,13 +489,13 @@ public partial class obj_item_melee_baton_security : obj_item_melee_baton
     {
         if (Dm.truthy(cell?.charge) && Dm.truthy(active))
         {
-            user.visible_message(span_suicide(I18n.T("[] is putting the live [] in [] mouth! It looks like [] trying to commit suicide!", user, name, user.p_their(), user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_putting_the_live_in_mouth_it, user, name, user.p_their(), user.p_theyre())));
             await finalize_baton_attack(user, user);
             return FIRELOSS;
         }
         else
         {
-            user.visible_message(span_suicide(I18n.T("[] is shoving \\the [] down their throat! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_shoving_down_their_throat_it_looks, user, this, user.p_theyre())));
             return OXYLOSS;
         }
     }
@@ -575,9 +576,9 @@ public partial class obj_item_melee_baton_security : obj_item_melee_baton
     {
         object dot = await base.examine(user, __extra);
         if (cell != null)
-            Dm.append(ref dot, span_notice(I18n.T("\\The [] is []% charged.", this, round(Dm.num(cell.percent())))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.is_charged, this, round(Dm.num(cell.percent())))));
         else
-            Dm.append(ref dot, span_warning(I18n.T("\\The [] does not have a power source installed.", this)));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.does_not_have_a_power_source_installed, this)));
         return dot;
     }
 
@@ -596,13 +597,13 @@ public partial class obj_item_melee_baton_security : obj_item_melee_baton
             return NONE;
         if (cell != null)
         {
-            to_chat(user, span_warning(I18n.T("[] already has a cell!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.already_has_a_cell, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if ((tool as obj_item_stock_parts_power_store_cell).maxcharge < cell_hit_cost)
         {
-            to_chat(user, span_notice(I18n.T("[] requires a higher capacity cell.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.requires_a_higher_capacity_cell, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -610,7 +611,7 @@ public partial class obj_item_melee_baton_security : obj_item_melee_baton
             return ITEM_INTERACT_BLOCKING;
 
         cell = tool as obj_item_stock_parts_power_store;
-        to_chat(user, span_notice(I18n.T("You install a cell in [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_install_a_cell_in, this)));
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
     }
@@ -621,7 +622,7 @@ public partial class obj_item_melee_baton_security : obj_item_melee_baton
         if (cell != null && Dm.truthy(can_remove_cell))
         {
             await cell.forceMove(drop_location() as atom);
-            to_chat(user, span_notice(I18n.T("You remove the cell from [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_remove_the_cell_from, this)));
             return TRUE;
         }
         return FALSE;
@@ -633,17 +634,17 @@ public partial class obj_item_melee_baton_security : obj_item_melee_baton
         if (Dm.truthy(cell?.charge >= cell_hit_cost) && !Dm.truthy(active))
         {
             turn_on(user);
-            balloon_alert(user, I18n.T("turned on"));
+            balloon_alert(user, I18n.T(Tx.turned_on));
         }
         else
         {
             turn_off();
             if (cell == null)
-                balloon_alert(user, I18n.T("no power source!"));
+                balloon_alert(user, I18n.T(Tx.no_power_source));
             else if (cell.charge < cell_hit_cost)
-                balloon_alert(user, I18n.T("out of charge!"));
+                balloon_alert(user, I18n.T(Tx.out_of_charge));
             else
-                balloon_alert(user, I18n.T("turned off"));
+                balloon_alert(user, I18n.T(Tx.turned_off));
         }
         add_fingerprint(user);
         return null;
@@ -699,8 +700,8 @@ public partial class obj_item_melee_baton_security : obj_item_melee_baton
         if (!Dm.truthy(active) && !Dm.truthy(harmbatonning) && !Dm.truthy(user.combat_mode))
         {
             target.visible_message(
-                span_warning(I18n.T("[] prods [] with []. Luckily it was off.", user, target, this)),
-                span_warning(I18n.T("[] prods you with []. Luckily it was off.", user, this)),
+                span_warning(I18n.T(Tx.prods_with_luckily_it_was_off, user, target, this)),
+                span_warning(I18n.T(Tx.prods_you_with_luckily_it_was_off, user, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
             );
             return FALSE;
@@ -748,7 +749,7 @@ public partial class obj_item_melee_baton_security : obj_item_melee_baton
     {
         bool trait_check = HAS_TRAIT(target, TRAIT_BATON_RESISTANCE); //var since we check it in out to_chat as well as determine stun duration
         if (!Dm.truthy(target.IsKnockdown()))
-            to_chat(target, span_warning(I18n.T("Your muscles seize, making you collapse[]", trait_check ? ", but your body quickly recovers..." : "!")));
+            to_chat(target, span_warning(I18n.T(Tx.your_muscles_seize_making_you_collapse, trait_check ? ", but your body quickly recovers..." : "!")));
 
         if (!trait_check)
             await target.Knockdown(knockdown_time);
@@ -759,8 +760,8 @@ public partial class obj_item_melee_baton_security : obj_item_melee_baton
     {
         DmList dot = Dm.list();
 
-        dot["visible"] = span_danger(I18n.T("[] stuns [] with []!", user, target, this));
-        dot["local"] = span_userdanger(I18n.T("[] stuns you with []!", user, this));
+        dot["visible"] = span_danger(I18n.T(Tx.stuns_with, user, target, this));
+        dot["local"] = span_userdanger(I18n.T(Tx.stuns_you_with, user, this));
         return dot;
     }
 
@@ -770,8 +771,8 @@ public partial class obj_item_melee_baton_security : obj_item_melee_baton
         DmList dot = base.get_cyborg_stun_description(target, user) as DmList;
         if (!Dm.truthy(affect_cyborg))
         {
-            dot["visible"] = span_danger(I18n.T("[] tries to stun [] with [], and predictably fails!", user, target, this));
-            dot["local"] = span_userdanger(I18n.T("[] tries to... stun you with []?", user, this));
+            dot["visible"] = span_danger(I18n.T(Tx.tries_to_stun_with_and_predictably_fails, user, target, this));
+            dot["local"] = span_userdanger(I18n.T(Tx.tries_to_stun_you_with, user, this));
         }
         return dot;
     }
@@ -847,13 +848,13 @@ public partial class obj_item_melee_baton_security_cattleprod : obj_item_melee_b
 
         if (!Dm.truthy(can_upgrade))
         {
-            user.visible_message(span_warning(I18n.T("This prod is already improved!")));
+            user.visible_message(span_warning(I18n.T(Tx.this_prod_is_already_improved)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (cell != null)
         {
-            user.visible_message(span_warning(I18n.T("You can't put the crystal onto the stunprod while it has a power cell installed!")));
+            user.visible_message(span_warning(I18n.T(Tx.you_cant_put_the_crystal_onto_the)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -872,11 +873,11 @@ public partial class obj_item_melee_baton_security_cattleprod : obj_item_melee_b
         }
         else
         {
-            to_chat(user, span_notice(I18n.T("You don't think \\the [] will do anything to improve \\the [].", tool, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_dont_think_will_do_anything_to, tool, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        to_chat(user, span_notice(I18n.T("You place \\the [] firmly into \\the [].", tool, sparkler)));
+        to_chat(user, span_notice(I18n.T(Tx.you_place_firmly_into, tool, sparkler)));
         await remove_item_from_storage(user);
         qdel(this);
         obj_item_melee_baton_security_cattleprod brand_new_prod = Dm.@new(our_prod, user.loc) as obj_item_melee_baton_security_cattleprod;
@@ -959,11 +960,11 @@ public partial class obj_item_melee_baton_security_cattleprod_telecrystalprod : 
         if (user == null || stuff_in_hand == null || !Dm.truthy(await target.temporarilyRemoveItemFromInventory(stuff_in_hand)))
             return dot;
         if (Dm.truthy(await user.put_in_inactive_hand(stuff_in_hand)))
-            ((atom)stuff_in_hand.loc).visible_message(span_warning(I18n.T("[] suddenly appears in []'s hand!", stuff_in_hand, user)));
+            ((atom)stuff_in_hand.loc).visible_message(span_warning(I18n.T(Tx.suddenly_appears_in_s_hand, stuff_in_hand, user)));
         else
         {
             await stuff_in_hand.forceMove(user.drop_location() as atom);
-            ((atom)stuff_in_hand.loc).visible_message(span_warning(I18n.T("[] suddenly appears!", stuff_in_hand)));
+            ((atom)stuff_in_hand.loc).visible_message(span_warning(I18n.T(Tx.suddenly_appears, stuff_in_hand)));
         }
 
         if (Dm.truthy(clumsy) && Dm.truthy(await user.dropItemToGround(this, force: TRUE, silent: TRUE)))

@@ -1,0 +1,15 @@
+signs = signs
+subtly-signs = subtly signs
+rythmically-signs = rythmically signs
+emphatically-signs = emphatically signs
+you-stop-yourself-from-signing-in-favor = You stop yourself from signing in favor of the artform of mimery!
+tries-to-sign-but-cant-with-hands = tries to sign, but can't with { $a1 } hands full!
+tries-to-sign-but-cant-with-hands-2 = tries to sign, but can't with { $a1 } hands bound!
+struggles-signing-slowly-with-hands-cuff = struggles, signing slowly with { $a1 } hands cuffed...
+you-cant-sign-with-no-hands = You can't sign with no hands!
+you-cant-sign-with-your-hands-right = You can't sign with your hands right now!
+you-cant-sign-at-the-moment = You can't sign at the moment!
+you-cant-sign-the-words-to-invoke = You can't sign the words to invoke { $a1 }!
+quirks-brows-quizzically = quirks { $a1 } brows quizzically.
+widens-eyes-emphatically = widens { $a1 } eyes emphatically!
+wears-an-intense-befuddled-expression = wears an intense, befuddled expression!

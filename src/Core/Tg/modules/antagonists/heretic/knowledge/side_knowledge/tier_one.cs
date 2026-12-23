@@ -9,6 +9,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_knowledge_side_knowledge_tier_one;
 
 namespace Anomaly.Core.Tg;
 
@@ -95,8 +96,8 @@ public partial class datum_heretic_knowledge_codex_cicatrix : datum_heretic_know
             stack_trace(Dm.text("Somehow, no book in codex cicatrix selected atoms! []", english_list(selected_atoms)), "code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm", 171);
         playsound(body, Dm.resource("sound/items/poster/poster_ripped.ogg"), 100, TRUE);
         body.do_jitter_animation();
-        body.visible_message(span_danger(I18n.T("An awful ripping sound is heard as []'s [] is ripped straight out, wrapping around [], turning into an eldritch shade of blue!",
-            ripped_thing, exterior_text == "skin" ? I18n.T("skin") : I18n.T("exterior"), (object)le_book ?? I18n.T("the book"))));
+        body.visible_message(span_danger(I18n.T(Tx.an_awful_ripping_sound_is_heard_as,
+            ripped_thing, exterior_text == "skin" ? I18n.T(Tx.skin) : I18n.T(Tx.exterior), (object)le_book ?? I18n.T(Tx.the_book))));
         await base.cleanup_atoms(selected_atoms);
     }
 }
@@ -175,7 +176,7 @@ public partial class datum_heretic_knowledge_spell_cloak_of_shadows : datum_here
             return base.spell_check(the_spell, feedback);
 
         if (Dm.truthy(feedback))
-            to_chat(the_spell.owner, span_mansus(I18n.T("You need a Living Heart to cast []!", the_spell)));
+            to_chat(the_spell.owner, span_mansus(I18n.T(Tx.you_need_a_living_heart_to_cast, the_spell)));
         return SPELL_CANCEL_CAST;
     }
 }
@@ -195,7 +196,7 @@ public partial class datum_heretic_knowledge_lodestone : datum_heretic_knowledge
 
         if (Dm.length(selected_atoms) == 0)
         {
-            loc.balloon_alert(user, I18n.T("no items to imbue!"));
+            loc.balloon_alert(user, I18n.T(Tx.no_items_to_imbue));
             return DmTask<object>.FromResult(FALSE);
         }
         return DmTask<object>.FromResult(TRUE);
@@ -236,7 +237,7 @@ public partial class datum_heretic_knowledge_lodestone : datum_heretic_knowledge
             // not resolve it, so the lodestone never showed; the weakref is what the heart's tracking reads.
             heretic_datum.tracked_items ??= Dm.list();
             Dm.append(heretic_datum.tracked_items, WEAKREF(new_trackable));
-            to_chat(user, span_mansus(I18n.T("You feel the new lodestone in [] start to beat in rhythm with your heart.", new_trackable)));
+            to_chat(user, span_mansus(I18n.T(Tx.you_feel_the_new_lodestone_in_start, new_trackable)));
             lodestones_created += 1;
             if (lodestones_created >= 3)
                 break;

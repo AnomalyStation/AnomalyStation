@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_magic_wands_wand_babel_self;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class obj_item_gun_magic_wand_babel : obj_item_gun_magic_wand
     public override async DmTask<object> do_suicide(mob_living user = null)
     {
         await base.do_suicide(user);
-        await user.say(I18n.T("Someone please kill me!"), forced: "failed babel wand suicide");
+        await user.say(I18n.T(Tx.someone_please_kill_me), forced: "failed babel wand suicide");
         return SHAME;
     }
 }

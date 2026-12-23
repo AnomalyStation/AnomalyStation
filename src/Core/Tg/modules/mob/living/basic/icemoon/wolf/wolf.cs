@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_icemoon_wolf_wolf;
 
 namespace Anomaly.Core.Tg;
 
@@ -73,7 +74,7 @@ public partial class mob_living_basic_mining_wolf : mob_living_basic_mining
         // SET_FACTION_AND_ALLIES_FROM(src, new_friend) (__DEFINES/mobfactions.dm:119), inline
         set_faction(new_friend.get_faction());
         set_allies(LAZYLISTDUPLICATE(new_friend.allies));
-        visible_message(span_notice(I18n.T("[] lowers [] snout at []'s offering and begins to wag [] tail.", this, p_their(), new_friend, p_their())));
+        visible_message(span_notice(I18n.T(Tx.lowers_snout_at_s_offering_and_begins, this, p_their(), new_friend, p_their())));
         return dot;
     }
 }

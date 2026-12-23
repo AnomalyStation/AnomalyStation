@@ -69,6 +69,7 @@ public partial class OptionsPanel : PanelContainer
 
         // the owner (2026-11-08): the tabs of most games, each setting in its own one
         VBoxContainer gameplay = Tab(tabs, "Gameplay");
+        gameplay.AddChild(LanguageRow(options));
         VBoxContainer camera = Group(gameplay, "gameplay.camera", I18n.T("Camera"), true);
         camera.AddChild(Slider("Field of view", PlayOptions.MinFov, PlayOptions.MaxFov, 1, options.FovDegrees, v => options.FovDegrees = (float)v, " deg"));
         camera.AddChild(Check("Head bob", options.HeadBob, v => options.HeadBob = v));
@@ -550,6 +551,28 @@ public partial class OptionsPanel : PanelContainer
         row.AddChild(control);
         Describe(row, text, Choices(control));
         return row;
+    }
+
+    // The interface language: the system's own, English, or any language folder the game has. It applies at once.
+    private Control LanguageRow(PlayOptions options)
+    {
+        var pick = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        var codes = new List<string> { "" };
+        pick.AddItem("System language");
+        foreach ((string code, string name) in LocaleSetup.Languages())
+        {
+            codes.Add(code);
+            pick.AddItem(name);
+            // a language's own name is not translated
+            pick.SetItemAutoTranslateMode(pick.ItemCount - 1, AutoTranslateModeEnum.Disabled);
+        }
+        pick.Selected = Math.Max(0, codes.IndexOf(options.Language));
+        pick.ItemSelected += index => Apply(() =>
+        {
+            options.Language = codes[(int)index];
+            LocaleSetup.Apply(options.Language);
+        });
+        return Row("Language", pick);
     }
 
     // a setting of a few named values on a row (D298)

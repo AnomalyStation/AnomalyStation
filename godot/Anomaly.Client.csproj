@@ -33,6 +33,8 @@
     <ProjectReference Include="..\src\Net\Anomaly.Net.csproj" />
     <!-- M2: the motion core (own-capsule prediction, D103; the predictor and the input clock). -->
     <ProjectReference Include="..\src\Core\Motion\Anomaly.Core.Motion.csproj" />
+    <!-- Localization data and rendering (docs/ai/specs/localization.md): shared with the locale tool. -->
+    <ProjectReference Include="..\src\Core\Locale\Anomaly.Core.Locale.csproj" />
   </ItemGroup>
   <!-- Anomaly Editor (docs/ai/specs/map-editor.md 5.13): built in only when AnomalyEditor is true, so the game's own build carries no
        server. Its default is on for a build in Godot's editor or by dotnet (Debug, Release) and off for an export; the editor's

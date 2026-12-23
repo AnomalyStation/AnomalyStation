@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_human;
 
 namespace Anomaly.Core.Tg;
 
@@ -151,24 +152,24 @@ public partial class mob_living_carbon_human : mob_living_carbon
             bool same_id = id != null && (Dm.eq(href_list["id_ref"], REF(id)) || Dm.eq(href_list["id_name"], id.registered_name));
             if (!same_id && can_see_still)
             {
-                to_chat(viewer, span_notice(I18n.T("[] [] no longer wearing that ID card.", p_They(), p_are())));
+                to_chat(viewer, span_notice(I18n.T(Tx.no_longer_wearing_that_id_card, p_They(), p_are())));
                 return null;
             }
 
             float viable_time = can_see_still ? 3 * MINUTES : 1 * MINUTES; // assuming 3min is the length of a hop line visit - give some leeway if they're still in sight
             if (!same_id || (Dm.num(Dm.text2num(href_list["examine_time"])) + viable_time) < world.time)
             {
-                to_chat(viewer, span_notice(I18n.T("You don't have that good of a memory. Examine [] again.", p_them())));
+                to_chat(viewer, span_notice(I18n.T(Tx.you_dont_have_that_good_of_a, p_them())));
                 return null;
             }
             if (!isobserver(viewer) && HAS_TRAIT(this, TRAIT_UNKNOWN_APPEARANCE))
             {
-                to_chat(viewer, span_notice(I18n.T("You can't make out that ID anymore.")));
+                to_chat(viewer, span_notice(I18n.T(Tx.you_cant_make_out_that_id_anymore)));
                 return null;
             }
             if (!isobserver(viewer) && get_dist(viewer, this) > ID_EXAMINE_DISTANCE + 1) // leeway, ignored if the viewer is a ghost
             {
-                to_chat(viewer, span_notice(I18n.T("You can't make out that ID from here.")));
+                to_chat(viewer, span_notice(I18n.T(Tx.you_cant_make_out_that_id_from)));
                 return null;
             }
 
@@ -194,17 +195,17 @@ public partial class mob_living_carbon_human : mob_living_carbon
             else if (id is obj_item_card_id_advanced advancedID)
                 id_job = Dm.truthy(advancedID.trim_assignment_override) ? advancedID.trim_assignment_override : id_job;
 
-            string id_examine = span_slightly_larger(separator_hr(I18n.T("This is <em>[]'s ID card</em>.", this)));
+            string id_examine = span_slightly_larger(separator_hr(I18n.T(Tx.this_is_s_id_card, this)));
             id_examine += "<div class='img_by_text_container'>";
             id_examine += Dm.str(id_icon);
             id_examine += "<div class='img_text'>";
             id_examine += Dm.str(jointext(Dm.list(
-                I18n.T("&bull; Name: []", Dm.truthy(id_name) ? id_name : "Unknown"),
-                I18n.T("&bull; Job: []", Dm.truthy(id_job) ? id_job : "Unassigned"),
-                I18n.T("&bull; Age: []", Dm.truthy(id_age) ? id_age : "Unknown"),
-                I18n.T("&bull; Gender: []", Dm.truthy(id_gender) ? id_gender : "Unknown"),
-                I18n.T("&bull; Blood Type: []", Dm.truthy(id_blood_type) ? id_blood_type : "?"),
-                I18n.T("&bull; Species: []", Dm.truthy(id_species) ? id_species : "Unknown")), "<br>"));
+                I18n.T(Tx.name, Dm.truthy(id_name) ? id_name : "Unknown"),
+                I18n.T(Tx.job, Dm.truthy(id_job) ? id_job : "Unassigned"),
+                I18n.T(Tx.age, Dm.truthy(id_age) ? id_age : "Unknown"),
+                I18n.T(Tx.gender, Dm.truthy(id_gender) ? id_gender : "Unknown"),
+                I18n.T(Tx.blood_type, Dm.truthy(id_blood_type) ? id_blood_type : "?"),
+                I18n.T(Tx.species, Dm.truthy(id_species) ? id_species : "Unknown")), "<br>"));
             id_examine += "</div>"; // container
             id_examine += "</div>"; // text
 
@@ -222,7 +223,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
                 return null;
             if ((Dm.num(Dm.text2num(href_list["examine_time"])) + 1 * MINUTES) < world.time)
             {
-                to_chat(human_or_ghost_user, span_notice(I18n.T("It's too late to use this now!")));
+                to_chat(human_or_ghost_user, span_notice(I18n.T(Tx.its_too_late_to_use_this_now)));
                 return null;
             }
             datum_record_crew target_record = find_record(perpname) as datum_record_crew;
@@ -254,80 +255,80 @@ public partial class mob_living_carbon_human : mob_living_carbon
                 {
                     if (!Dm.truthy(get_brute_loss()) && !Dm.truthy(get_fire_loss()) && !Dm.truthy(get_oxy_loss()) && Dm.num(get_tox_loss()) < 20)
                     {
-                        to_chat(med_user, Dm.text("[]<br>", span_notice(I18n.T("No external injuries detected."))));
+                        to_chat(med_user, Dm.text("[]<br>", span_notice(I18n.T(Tx.no_external_injuries_detected))));
                         return null;
                     }
                     string span = "notice";
                     string status = "";
                     if (Dm.truthy(get_brute_loss()))
                     {
-                        to_chat(med_user, I18n.T("<b>Physical trauma analysis:</b>"));
+                        to_chat(med_user, I18n.T(Tx.physical_trauma_analysis));
                         foreach (obj_item_bodypart BP in Dm.each_cast<obj_item_bodypart>(get_bodyparts()))
                         {
                             float brutedamage = BP.brute_dam;
                             if (brutedamage > 0)
                             {
-                                status = I18n.T("received minor physical injuries.");
+                                status = I18n.T(Tx.received_minor_physical_injuries);
                                 span = "notice";
                             }
                             if (brutedamage > 20)
                             {
-                                status = I18n.T("been seriously damaged.");
+                                status = I18n.T(Tx.been_seriously_damaged);
                                 span = "danger";
                             }
                             if (brutedamage > 40)
                             {
-                                status = I18n.T("sustained major trauma!");
+                                status = I18n.T(Tx.sustained_major_trauma);
                                 span = "userdanger";
                             }
                             if (Dm.truthy(brutedamage))
-                                to_chat(med_user, I18n.T("<span class='[]'>[] appears to have []</span>", span, BP, status));
+                                to_chat(med_user, I18n.T(Tx.appears_to_have, span, BP, status));
                         }
                     }
                     if (Dm.truthy(get_fire_loss()))
                     {
-                        to_chat(med_user, I18n.T("<b>Analysis of skin burns:</b>"));
+                        to_chat(med_user, I18n.T(Tx.analysis_of_skin_burns));
                         foreach (obj_item_bodypart BP in Dm.each_cast<obj_item_bodypart>(get_bodyparts()))
                         {
                             float burndamage = BP.burn_dam;
                             if (burndamage > 0)
                             {
-                                status = I18n.T("signs of minor burns.");
+                                status = I18n.T(Tx.signs_of_minor_burns);
                                 span = "notice";
                             }
                             if (burndamage > 20)
                             {
-                                status = I18n.T("serious burns.");
+                                status = I18n.T(Tx.serious_burns);
                                 span = "danger";
                             }
                             if (burndamage > 40)
                             {
-                                status = I18n.T("major burns!");
+                                status = I18n.T(Tx.major_burns);
                                 span = "userdanger";
                             }
                             if (Dm.truthy(burndamage))
-                                to_chat(med_user, I18n.T("<span class='[]'>[] appears to have []</span>", span, BP, status));
+                                to_chat(med_user, I18n.T(Tx.appears_to_have, span, BP, status));
                         }
                     }
                     if (Dm.truthy(get_oxy_loss()))
-                        to_chat(med_user, span_danger(I18n.T("Patient has signs of suffocation, emergency treatment may be required!")));
+                        to_chat(med_user, span_danger(I18n.T(Tx.patient_has_signs_of_suffocation_emergen)));
                     if (Dm.num(get_tox_loss()) > 20)
-                        to_chat(med_user, span_danger(I18n.T("Gathered data is inconsistent with the analysis, possible cause: poisoning.")));
+                        to_chat(med_user, span_danger(I18n.T(Tx.gathered_data_is_inconsistent_with_the_a)));
                 }
                 if (!Dm.truthy(med_user.wear_id)) //You require access from here on out.
                 {
-                    to_chat(med_user, span_warning(I18n.T("ERROR: Invalid access")));
+                    to_chat(med_user, span_warning(I18n.T(Tx.error_invalid_access)));
                     return null;
                 }
                 DmList access = ((obj_item)med_user.wear_id).GetAccess() as DmList;
                 if (!Dm.@in(ACCESS_MEDICAL, access))
                 {
-                    to_chat(med_user, span_warning(I18n.T("ERROR: Invalid access")));
+                    to_chat(med_user, span_warning(I18n.T(Tx.error_invalid_access)));
                     return null;
                 }
                 if (Dm.truthy(href_list["physical_status"]))
                 {
-                    object health_status = await tgui_input_list(med_user, I18n.T("Specify a new physical status for this person."), I18n.T("Medical HUD"), Dm.list(PHYSICAL_ACTIVE, PHYSICAL_DEBILITATED, PHYSICAL_UNCONSCIOUS, PHYSICAL_DECEASED), target_record?.physical_status);
+                    object health_status = await tgui_input_list(med_user, I18n.T(Tx.specify_a_new_physical_status_for_this), I18n.T(Tx.medical_hud), Dm.list(PHYSICAL_ACTIVE, PHYSICAL_DEBILITATED, PHYSICAL_UNCONSCIOUS, PHYSICAL_DECEASED), target_record?.physical_status);
                     if (!Dm.truthy(health_status) || target_record == null || !Dm.truthy(med_user.canUseHUD()) || !HAS_TRAIT(med_user, TRAIT_MEDICAL_HUD))
                         return null;
 
@@ -337,7 +338,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
 
                 if (Dm.truthy(href_list["mental_status"]))
                 {
-                    object health_status = await tgui_input_list(med_user, I18n.T("Specify a new mental status for this person."), I18n.T("Medical HUD"), Dm.list(MENTAL_STABLE, MENTAL_WATCH, MENTAL_UNSTABLE, MENTAL_INSANE), target_record?.mental_status);
+                    object health_status = await tgui_input_list(med_user, I18n.T(Tx.specify_a_new_mental_status_for_this), I18n.T(Tx.medical_hud), Dm.list(MENTAL_STABLE, MENTAL_WATCH, MENTAL_UNSTABLE, MENTAL_INSANE), target_record?.mental_status);
                     if (!Dm.truthy(health_status) || target_record == null || !Dm.truthy(med_user.canUseHUD()) || !HAS_TRAIT(med_user, TRAIT_MEDICAL_HUD))
                         return null;
 
@@ -349,9 +350,9 @@ public partial class mob_living_carbon_human : mob_living_carbon
                 {
                     object quirkstring = get_quirk_string(TRUE, CAT_QUIRK_ALL, from_scan: TRUE);
                     if (Dm.truthy(quirkstring))
-                        to_chat(med_user, I18n.T("<span class='notice ml-1'>Detected physiological traits:</span>\n<span class='notice ml-2'>[]</span>", quirkstring));
+                        to_chat(med_user, I18n.T(Tx.detected_physiological_traits, quirkstring));
                     else
-                        to_chat(med_user, I18n.T("<span class='notice ml-1'>No physiological traits found.</span>"));
+                        to_chat(med_user, I18n.T(Tx.no_physiological_traits_found));
                 }
                 return null; //Medical HUD ends here.
             }
@@ -380,25 +381,25 @@ public partial class mob_living_carbon_human : mob_living_carbon
 
                     if (!Dm.truthy(allowed_access))
                     {
-                        to_chat(sec_user, span_warning(I18n.T("ERROR: Invalid access.")));
+                        to_chat(sec_user, span_warning(I18n.T(Tx.error_invalid_access_2)));
                         return null;
                     }
                 }
 
                 if (!Dm.truthy(perpname))
                 {
-                    to_chat(human_or_ghost_user, span_warning(I18n.T("ERROR: Can not identify target.")));
+                    to_chat(human_or_ghost_user, span_warning(I18n.T(Tx.error_can_not_identify_target)));
                     return null;
                 }
                 target_record = find_record(perpname) as datum_record_crew;
                 if (target_record == null)
                 {
-                    to_chat(human_or_ghost_user, span_warning(I18n.T("ERROR: Unable to locate data core entry for target.")));
+                    to_chat(human_or_ghost_user, span_warning(I18n.T(Tx.error_unable_to_locate_data_core_entry)));
                     return null;
                 }
                 if (human_or_ghost_user is mob_living_carbon_human status_user && Dm.truthy(href_list["status"]))
                 {
-                    object new_status = await tgui_input_list(status_user, I18n.T("Specify a new criminal status for this person."), I18n.T("Security HUD"), WANTED_STATUSES(), target_record.wanted_status);
+                    object new_status = await tgui_input_list(status_user, I18n.T(Tx.specify_a_new_criminal_status_for_this), I18n.T(Tx.security_hud), WANTED_STATUSES(), target_record.wanted_status);
                     if (!Dm.truthy(new_status) || target_record == null || !Dm.truthy(status_user.canUseHUD()) || !HAS_TRAIT(status_user, TRAIT_SECURITY_HUD))
                         return null;
 
@@ -422,24 +423,24 @@ public partial class mob_living_carbon_human : mob_living_carbon
                     if (!HAS_TRAIT(human_or_ghost_user, TRAIT_SECURITY_HUD))
                         return null;
                     string sec_record_message = "";
-                    sec_record_message += I18n.T("<b>Name:</b> []", target_record.name);
-                    sec_record_message += I18n.T("\n<b>Criminal Status:</b> []", target_record.wanted_status);
-                    sec_record_message += I18n.T("\n<b>Citations:</b> []", Dm.length(target_record.citations));
-                    sec_record_message += I18n.T("\n<b>Note:</b> []", Dm.truthy(target_record.security_note) ? target_record.security_note : "None");
-                    sec_record_message += I18n.T("\n<b>Rapsheet:</b> [] incidents", Dm.length(target_record.crimes));
+                    sec_record_message += I18n.T(Tx.name_2, target_record.name);
+                    sec_record_message += I18n.T(Tx.criminal_status, target_record.wanted_status);
+                    sec_record_message += I18n.T(Tx.citations, Dm.length(target_record.citations));
+                    sec_record_message += I18n.T(Tx.note, Dm.truthy(target_record.security_note) ? target_record.security_note : "None");
+                    sec_record_message += I18n.T(Tx.rapsheet_incidents, Dm.length(target_record.crimes));
                     if (Dm.truthy(Dm.length(target_record.crimes)))
                     {
                         foreach (datum_crime crime in Dm.each<datum_crime>(target_record.crimes))
                         {
                             if (!Dm.truthy(crime.valid))
                             {
-                                sec_record_message += span_notice(I18n.T("\n-- REDACTED --"));
+                                sec_record_message += span_notice(I18n.T(Tx.redacted));
                                 continue;
                             }
 
-                            sec_record_message += I18n.T("\n<b>Crime:</b> []", crime.name);
-                            sec_record_message += I18n.T("\n<b>Details:</b> []", crime.details);
-                            sec_record_message += I18n.T("\nAdded by [] at []", crime.author, crime.time);
+                            sec_record_message += I18n.T(Tx.crime, crime.name);
+                            sec_record_message += I18n.T(Tx.details, crime.details);
+                            sec_record_message += I18n.T(Tx.added_by_at, crime.author, crime.time);
                         }
                     }
                     to_chat(human_or_ghost_user, boxed_message(sec_record_message));
@@ -450,15 +451,15 @@ public partial class mob_living_carbon_human : mob_living_carbon
                     if (Dm.truthy(href_list["add_citation"]))
                     {
                         object max_fine = config.Get(typeof(datum_config_entry_number_maxfine));
-                        object citation_name = await tgui_input_text(human_user, I18n.T("Citation crime"), I18n.T("Security HUD"), max_length: MAX_MESSAGE_LEN);
-                        object fine = await tgui_input_number(human_user, I18n.T("Citation fine"), I18n.T("Security HUD"), 50, max_fine, 5);
+                        object citation_name = await tgui_input_text(human_user, I18n.T(Tx.citation_crime), I18n.T(Tx.security_hud), max_length: MAX_MESSAGE_LEN);
+                        object fine = await tgui_input_number(human_user, I18n.T(Tx.citation_fine), I18n.T(Tx.security_hud), 50, max_fine, 5);
                         if (!Dm.truthy(fine) || target_record == null || !Dm.truthy(citation_name) || !Dm.truthy(allowed_access) || !isnum(fine) || Dm.num(fine) > Dm.num(max_fine) || Dm.num(fine) <= 0 || !Dm.truthy(human_user.canUseHUD()) || !HAS_TRAIT(human_user, TRAIT_SECURITY_HUD))
                             return null;
 
                         datum_crime_citation new_citation = Dm.@new<datum_crime_citation>(Dm.named("name", citation_name), Dm.named("author", allowed_access), Dm.named("fine", fine));
 
                         Dm.append(ref target_record.citations, new_citation);
-                        new_citation.alert_owner(usr as mob, this, target_record.name, I18n.T("You have been fined [] [] for '[]'. Fines may be paid at security.", fine, MONEY_NAME, citation_name));
+                        new_citation.alert_owner(usr as mob, this, target_record.name, I18n.T(Tx.you_have_been_fined_for_fines_may, fine, MONEY_NAME, citation_name));
                         investigate_log(Dm.text("New Citation: <strong>[]</strong> Fine: [] | Added to [] by []", citation_name, fine, target_record.name, key_name(human_user)), INVESTIGATE_RECORDS);
                         SSblackbox.ReportCitation(REF(new_citation), human_user.ckey, human_user.real_name, target_record.name, citation_name, null, fine);
 
@@ -467,7 +468,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
 
                     if (Dm.truthy(href_list["add_crime"]))
                     {
-                        object crime_name = await tgui_input_text(human_user, I18n.T("Crime name"), I18n.T("Security HUD"), max_length: MAX_MESSAGE_LEN);
+                        object crime_name = await tgui_input_text(human_user, I18n.T(Tx.crime_name), I18n.T(Tx.security_hud), max_length: MAX_MESSAGE_LEN);
                         if (target_record == null || !Dm.truthy(crime_name) || !Dm.truthy(allowed_access) || !Dm.truthy(human_user.canUseHUD()) || !HAS_TRAIT(human_user, TRAIT_SECURITY_HUD))
                             return null;
 
@@ -476,14 +477,14 @@ public partial class mob_living_carbon_human : mob_living_carbon
                         Dm.append(ref target_record.crimes, new_crime);
                         investigate_log(Dm.text("New Crime: <strong>[]</strong> | Added to [] by []", crime_name, target_record.name, key_name(human_user)), INVESTIGATE_RECORDS);
                         SSblackbox.ReportCitation(REF(new_crime), human_user.ckey, human_user.real_name, target_record.name, crime_name, null);
-                        to_chat(human_user, span_notice(I18n.T("Successfully added a crime.")));
+                        to_chat(human_user, span_notice(I18n.T(Tx.successfully_added_a_crime)));
 
                         return null;
                     }
 
                     if (Dm.truthy(href_list["add_note"]))
                     {
-                        object new_note = await tgui_input_text(human_user, I18n.T("Security note"), I18n.T("Security Records"), max_length: MAX_MESSAGE_LEN, multiline: TRUE);
+                        object new_note = await tgui_input_text(human_user, I18n.T(Tx.security_note), I18n.T(Tx.security_records), max_length: MAX_MESSAGE_LEN, multiline: TRUE);
                         if (target_record == null || !Dm.truthy(new_note) || !Dm.truthy(allowed_access) || !Dm.truthy(human_user.canUseHUD()) || !HAS_TRAIT(human_user, TRAIT_SECURITY_HUD))
                             return null;
 
@@ -546,7 +547,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
     {
         object dot = base.try_inject(user, target_zone, injection_flags);
         if (!Dm.truthy(dot) && Dm.truthy(Dm.bitand(injection_flags, INJECT_TRY_SHOW_ERROR_MESSAGE)) && user != null)
-            balloon_alert(user, I18n.T("no exposed skin on []!", parse_zone(Dm.truthy(target_zone) ? target_zone : check_zone(user.zone_selected))));
+            balloon_alert(user, I18n.T(Tx.no_exposed_skin_on, parse_zone(Dm.truthy(target_zone) ? target_zone : check_zone(user.zone_selected))));
         return dot;
     }
 
@@ -586,7 +587,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
 
             if (IS_DEAD_OR_FAKING(target))
             {
-                balloon_alert(this, I18n.T("[] [] dead!", target.p_they(), target.p_are()));
+                balloon_alert(this, I18n.T(Tx.dead, target.p_they(), target.p_are()));
                 return FALSE;
             }
 
@@ -598,7 +599,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
 
             if (Dm.truthy(target.is_mouth_covered()))
             {
-                balloon_alert(this, I18n.T("remove [] mask first!", target.p_their()));
+                balloon_alert(this, I18n.T(Tx.remove_mask_first, target.p_their()));
                 return FALSE;
             }
 
@@ -620,8 +621,8 @@ public partial class mob_living_carbon_human : mob_living_carbon
                 return FALSE;
             }
 
-            visible_message(span_notice(I18n.T("[] is trying to perform CPR on []!", this, target.name)),
-                            span_notice(I18n.T("You try to perform CPR on []... Hold still!", target.name)));
+            visible_message(span_notice(I18n.T(Tx.is_trying_to_perform_cpr_on, this, target.name)),
+                            span_notice(I18n.T(Tx.you_try_to_perform_cpr_on_hold, target.name)));
 
             if (!Dm.truthy(await do_after(this, delay: Dm.truthy(panicking) ? CPR_PANIC_SPEED : (3 * SECONDS), target: target)))
             {
@@ -632,7 +633,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
             if (target.health > target.crit_threshold)
                 return FALSE;
 
-            visible_message(span_notice(I18n.T("[] performs CPR on []!", this, target.name)), span_notice(I18n.T("You perform CPR on [].", target.name)));
+            visible_message(span_notice(I18n.T(Tx.performs_cpr_on, this, target.name)), span_notice(I18n.T(Tx.you_perform_cpr_on, target.name)));
             if (HAS_MIND_TRAIT(this, TRAIT_MORBID))
                 await add_mood_event("morbid_saved_life", typeof(datum_mood_event_morbid_saved_life));
             else
@@ -652,7 +653,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
             if (target.health <= target.crit_threshold)
             {
                 if (!Dm.truthy(panicking))
-                    to_chat(this, span_warning(I18n.T("[] still isn't up! You try harder!", target)));
+                    to_chat(this, span_warning(I18n.T(Tx.still_isnt_up_you_try_harder, target)));
                 panicking = TRUE;
             }
             else
@@ -971,7 +972,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
     {
         if (!Dm.truthy(can_be_firemanned(target)) || Dm.truthy(INCAPACITATED_IGNORING(this, INCAPABLE_GRAB)))
         {
-            to_chat(this, span_warning(I18n.T("You can't fireman carry [] while [] [] standing!", target, target.p_they(), target.p_are())));
+            to_chat(this, span_warning(I18n.T(Tx.you_cant_fireman_carry_while_standing, target, target.p_they(), target.p_are())));
             return null;
         }
 
@@ -1004,18 +1005,18 @@ public partial class mob_living_carbon_human : mob_living_carbon
         else if (carrydelay <= 4 * SECONDS)
             skills_space = " quickly";
 
-        visible_message(span_notice(I18n.T("[] starts[] lifting [] onto [] back...", this, skills_space, target, p_their())),
-            span_notice(I18n.T("You[] start to lift [] onto your back...", skills_space, target)));
+        visible_message(span_notice(I18n.T(Tx.starts_lifting_onto_back, this, skills_space, target, p_their())),
+            span_notice(I18n.T(Tx.you_start_to_lift_onto_your_back, skills_space, target)));
         if (!Dm.truthy(await do_after(this, carrydelay, target)))
         {
-            visible_message(span_warning(I18n.T("[] fails to fireman carry []!", this, target)));
+            visible_message(span_warning(I18n.T(Tx.fails_to_fireman_carry, this, target)));
             return null;
         }
 
         //Second check to make sure they're still valid to be carried
         if (!Dm.truthy(can_be_firemanned(target)) || Dm.truthy(INCAPACITATED_IGNORING(this, INCAPABLE_GRAB)) || target.buckled != null)
         {
-            visible_message(span_warning(I18n.T("[] fails to fireman carry []!", this, target)));
+            visible_message(span_warning(I18n.T(Tx.fails_to_fireman_carry, this, target)));
             return null;
         }
 
@@ -1029,20 +1030,20 @@ public partial class mob_living_carbon_human : mob_living_carbon
     {
         if (!Dm.truthy(can_piggyback(target)))
         {
-            to_chat(target, span_warning(I18n.T("You can't piggyback ride [] right now!", this)));
+            to_chat(target, span_warning(I18n.T(Tx.you_cant_piggyback_ride_right_now, this)));
             return null;
         }
 
-        visible_message(span_notice(I18n.T("[] starts to climb onto []...", target, this)));
+        visible_message(span_notice(I18n.T(Tx.starts_to_climb_onto, target, this)));
         if (!Dm.truthy(await do_after(target, 1.5f * SECONDS, target: this)) || !Dm.truthy(can_piggyback(target)))
         {
-            visible_message(span_warning(I18n.T("[] fails to climb onto []!", target, this)));
+            visible_message(span_warning(I18n.T(Tx.fails_to_climb_onto, target, this)));
             return null;
         }
 
         if (Dm.truthy(INCAPACITATED_IGNORING(target, INCAPABLE_GRAB)) || Dm.truthy(INCAPACITATED_IGNORING(this, INCAPABLE_GRAB)))
         {
-            target.visible_message(span_warning(I18n.T("[] can't hang onto []!", target, this)));
+            target.visible_message(span_warning(I18n.T(Tx.cant_hang_onto, target, this)));
             return null;
         }
 
@@ -1054,7 +1055,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
     {
         if (!HAS_TRAIT(target, TRAIT_CAN_MOUNT_HUMANS))
         {
-            target.visible_message(span_warning(I18n.T("[] really can't seem to mount []...", target, this)));
+            target.visible_message(span_warning(I18n.T(Tx.really_cant_seem_to_mount, target, this)));
             return FALSE;
         }
         // if you don't invoke it with forced, IE via piggyback / fireman, always fail
@@ -1287,7 +1288,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
                 if (prob(Dm.num(current_size) * 5) && hand.w_class >= ((11 - Dm.num(current_size)) / 2) && Dm.truthy(await dropItemToGround(hand)))
                 {
                     await step_towards(hand, this);
-                    to_chat(this, span_warning(I18n.T("\\The [] pulls \\the [] from your grip!", singularity, hand)));
+                    to_chat(this, span_warning(I18n.T(Tx.pulls_from_your_grip, singularity, hand)));
                 }
             }
         }
@@ -1517,8 +1518,8 @@ public partial class mob_living_carbon_human : mob_living_carbon
 
         if (Dm.truthy(Dm.bitand(flags, MOB_VOMIT_MESSAGE)))
             visible_message(
-                span_warning(I18n.T("[] dry heaves!", this)),
-                span_userdanger(I18n.T("You try to throw up, but there's nothing in your stomach!")));
+                span_warning(I18n.T(Tx.dry_heaves, this)),
+                span_userdanger(I18n.T(Tx.you_try_to_throw_up_but_theres)));
         if (Dm.truthy(Dm.bitand(flags, MOB_VOMIT_STUN)))
             await Stun(20 * SECONDS);
         if (Dm.truthy(Dm.bitand(flags, MOB_VOMIT_KNOCKDOWN)))

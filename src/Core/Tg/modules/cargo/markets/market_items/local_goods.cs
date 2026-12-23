@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_markets_market_items_local_goods;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class datum_market_item_local_good : datum_market_item
     {
         object dot = await base.buy(uplink, buyer, shipping_method, legal_status);
         if (Dm.truthy(dot) && seller != null)
-            seller.adjust_money(round(Dm.num(price) * (1 - MARKET_WITHHOLDING_TAX)), I18n.T("Market: Item Sold"));
+            seller.adjust_money(round(Dm.num(price) * (1 - MARKET_WITHHOLDING_TAX)), I18n.T(Tx.market_item_sold));
         // QDEL_IN(src, 10 MINUTES) (__DEFINES/qdel.dm), expanded inline: this category cannot hold more than 40 items at a time, so we need to clear sold items.
         _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.qdel), WEAKREF(this)), 10 * MINUTES, file: "code/modules/cargo/markets/market_items/local_goods.dm", line: 21);
         return dot;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_equipment_spellbook_entries_summons;
 
 namespace Anomaly.Core.Tg;
 
@@ -85,7 +86,7 @@ public partial class datum_spellbook_entry_summon_curse_of_madness
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/summons.dm:70
     public override async DmTask<object> buy_spell(mob_living_carbon_human user, obj_item_spellbook book, float? log_buy = null)
     {
-        var message = await tgui_input_text(user, I18n.T("Whisper a secret truth to drive your victims to madness"), I18n.T("Whispers of Madness"), max_length: MAX_MESSAGE_LEN);
+        var message = await tgui_input_text(user, I18n.T(Tx.whisper_a_secret_truth_to_drive_your), I18n.T(Tx.whispers_of_madness), max_length: MAX_MESSAGE_LEN);
         if (!Dm.truthy(message) || QDELETED(user) || QDELETED(book) || !Dm.truthy(can_buy(user, book))) return FALSE;
         await curse_of_madness(user, message);
         playsound(user, Dm.resource("sound/effects/magic/mandswap.ogg"), 50, TRUE);
@@ -106,17 +107,17 @@ public partial class datum_spellbook_entry_summon_specific_spell
         foreach (var entry in Dm.each<datum_spellbook_entry>(book.entries))
             if (entry is not datum_spellbook_entry_summon && Dm.truthy(entry.can_be_purchased())) options[entry.name] = entry;
         sortTim(options, nameof(cmp_text_asc));
-        var choice = await tgui_input_list(user, I18n.T("Choose a spell (or item) to grant to everyone..."), I18n.T("Wizardly Teaching"), options);
+        var choice = await tgui_input_list(user, I18n.T(Tx.choose_a_spell_or_item_to_grant), I18n.T(Tx.wizardly_teaching), options);
         if (choice == null || QDELETED(user) || QDELETED(book)) return FALSE;
         if (GLOB.mass_teaching != null)
         {
-            await tgui_alert(user, I18n.T("Someone's already cast []!", name), I18n.T("Wizardly Teaching"), Dm.list(I18n.T("Shame")));
+            await tgui_alert(user, I18n.T(Tx.someones_already_cast, name), I18n.T(Tx.wizardly_teaching), Dm.list(I18n.T(Tx.shame)));
             return FALSE;
         }
         if (options[choice] is not datum_spellbook_entry selected) return FALSE;
         if (book.uses < cost + selected.cost)
         {
-            await tgui_alert(user, I18n.T("You can't afford to grant everyone []! ([] points needed)", choice, cost), I18n.T("Wizardly Teaching"), Dm.list(I18n.T("Shame")));
+            await tgui_alert(user, I18n.T(Tx.you_cant_afford_to_grant_everyone_points, choice, cost), I18n.T(Tx.wizardly_teaching), Dm.list(I18n.T(Tx.shame)));
             return FALSE;
         }
         cost += selected.cost;
@@ -130,7 +131,7 @@ public partial class datum_spellbook_entry_summon_specific_spell
         if (taught is datum_spellbook_entry_perks_gamble gamble && !gamble.CaptureTeachingPerks(book))
         {
             cost -= selected.cost;
-            to_chat(user, span_warning(I18n.T("Gamble has no eligible perks to teach.")));
+            to_chat(user, span_warning(I18n.T(Tx.gamble_has_no_eligible_perks_to_teach)));
             return FALSE;
         }
         // tg: summons.dm:112  new(chosen_entry.type); the drawn instance then replaces the controller's own, for DV1009's perk capture.
@@ -138,7 +139,7 @@ public partial class datum_spellbook_entry_summon_specific_spell
         controller.used_entry = taught;
         controller.equip_all_affected();
         var item_entry = selected is datum_spellbook_entry_item;
-        to_chat(user, span_hypnophrase(item_entry ? I18n.T("You have granted everyone the power of []!", choice) : I18n.T("You have taught everyone the ways of []!", choice)));
+        to_chat(user, span_hypnophrase(item_entry ? I18n.T(Tx.you_have_granted_everyone_the_power_of, choice) : I18n.T(Tx.you_have_taught_everyone_the_ways_of, choice)));
         message_admins(Dm.text("[] gave everyone the [] \"[]\"!", ADMIN_LOOKUPFLW(user), item_entry ? "item" : "spell", choice));
         user.log_message(Dm.text("has gave everyone the [] \"[]\"!", item_entry ? "item" : "spell", choice), LOG_GAME);
         name = Dm.text("[]: []", name, choice);

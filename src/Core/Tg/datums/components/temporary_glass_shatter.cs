@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_temporary_glass_shatter;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,7 +37,7 @@ public partial class datum_component_temporary_glass_shatterer : datum_component
             var grille = Dm.locate_type(typeof(obj_structure_grille), get_turf(target)) as obj_structure_grille;
             if (grille != null && Dm.truthy(grille.is_shocked()))
             {
-                target.balloon_alert(tapper, I18n.T("is shocked!"));
+                target.balloon_alert(tapper, I18n.T(Tx.is_shocked));
                 return COMPONENT_CANCEL_ATTACK_CHAIN;
             }
 
@@ -48,7 +49,7 @@ public partial class datum_component_temporary_glass_shatterer : datum_component
             var grille = (obj_structure_grille)target;
             if (Dm.truthy(grille.is_shocked()))
             {
-                target.balloon_alert(tapper, I18n.T("is shocked!"));
+                target.balloon_alert(tapper, I18n.T(Tx.is_shocked));
                 return COMPONENT_CANCEL_ATTACK_CHAIN;
             }
 

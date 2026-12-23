@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_powers_augmented_eyesight;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,7 +29,7 @@ public partial class datum_action_changeling_augmented_eyesight : datum_action_c
         if (ling_eyes != null)
         {
             ling_eyes.flash_protect = FLASH_PROTECTION_WELDER; //Adjust the user's eyes' flash protection
-            to_chat(user, span_changeling(I18n.T("We adjust our eyes to protect them from bright lights.")));
+            to_chat(user, span_changeling(I18n.T(Tx.we_adjust_our_eyes_to_protect_them)));
         }
     }
 
@@ -42,7 +43,7 @@ public partial class datum_action_changeling_augmented_eyesight : datum_action_c
         obj_item_organ_eyes ling_eyes = user.get_organ_slot(ORGAN_SLOT_EYES) as obj_item_organ_eyes;
         if (ling_eyes == null)
         {
-            user.balloon_alert(user, I18n.T("no eyes!"));
+            user.balloon_alert(user, I18n.T(Tx.no_eyes));
             return FALSE;
         }
 
@@ -53,14 +54,14 @@ public partial class datum_action_changeling_augmented_eyesight : datum_action_c
             active = FALSE;
             REMOVE_TRAIT(user, TRAIT_XRAY_VISION, REF(this));
             ling_eyes.flash_protect = max(ling_eyes.flash_protect += 3, FLASH_PROTECTION_WELDER);
-            to_chat(user, span_changeling(I18n.T("We adjust our eyes to protect them from bright lights.")));
+            to_chat(user, span_changeling(I18n.T(Tx.we_adjust_our_eyes_to_protect_them)));
         }
         else
         {
             active = TRUE;
             ADD_TRAIT(user, TRAIT_XRAY_VISION, REF(this));
             ling_eyes.flash_protect = max(ling_eyes.flash_protect += -3, FLASH_PROTECTION_HYPER_SENSITIVE);
-            to_chat(user, span_changeling(I18n.T("We adjust our eyes to sense prey through walls.")));
+            to_chat(user, span_changeling(I18n.T(Tx.we_adjust_our_eyes_to_sense_prey)));
         }
 
         return TRUE;

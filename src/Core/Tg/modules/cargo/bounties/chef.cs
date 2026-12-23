@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_bounties_chef;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,6 +25,6 @@ public partial class datum_bounty_reagent_chef_soup : datum_bounty_reagent_chef
         reward = CARGO_CRATE_VALUE * round(required_volume / 3);
         // In the future there could be tiers of soup bounty corresponding to soup difficulty
         // (IE, stew is harder to make than tomato soup, so it should reward more)
-        description = Dm.text("[][]", description, I18n.T(" Send us [] units of [].", required_volume, Dm.initial((Type)wanted_reagent, (datum_reagent p) => p.name)));
+        description = Dm.text("[][]", description, I18n.T(Tx.send_us_units_of, required_volume, Dm.initial((Type)wanted_reagent, (datum_reagent p) => p.name)));
     }
 }

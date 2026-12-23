@@ -1,0 +1,3 @@
+you-are-unable-to-equip-that = You are unable to equip that!
+you-start-picking-up = You start picking up { $a1 }...
+closed = closed!

@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_chameleon_chameleon_scanner;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,8 +33,8 @@ public partial class obj_item_chameleon_scanner : obj_item
             // probably don't want to give out the context to any old crewmember -
             // even though anyone can use it, it kind of reveals the fact that it's disguised
             // (though it's trivial to find that out anyway)
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Scan target outfit");
-            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Scan target outfit and equip");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.scan_target_outfit);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.scan_target_outfit_and_equip);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -48,9 +49,9 @@ public partial class obj_item_chameleon_scanner : obj_item
             return dot;
         // similar to context, we don't want a bunch of text revealing "THIS IS A DISGUISED ITEM" to everyone on examine.
         // despite the fact that anyone can use it, we'll only show it to traitors, everyone else just has to figure it out.
-        Dm.append(dot, span_red(I18n.T("There's a small button on the bottom side of it. You recognize this as a hidden <i>Chameleon Scanner 6000</i>.")));
-        Dm.append(dot, span_red(I18n.T("<b>Left click</b> will stealthily scan a target up to [] meters away and upload their getup as a custom outfit for you to use.", scan_range)));
-        Dm.append(dot, span_red(I18n.T("<b>Right click</b> will do the same, but instantly equip the outfit you obtain.")));
+        Dm.append(dot, span_red(I18n.T(Tx.theres_a_small_button_on_the_bottom)));
+        Dm.append(dot, span_red(I18n.T(Tx.left_click_will_stealthily_scan_a_target, scan_range)));
+        Dm.append(dot, span_red(I18n.T(Tx.right_click_will_do_the_same_but)));
         return dot;
     }
 

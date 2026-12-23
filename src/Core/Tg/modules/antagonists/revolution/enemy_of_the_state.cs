@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_revolution_enemy_of_the_state;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,9 +48,9 @@ public partial class datum_antagonist_enemy_of_the_state : datum_antagonist
     public override async DmTask greet()
     {
         await base.greet();
-        to_chat(owner, span_userdanger(I18n.T("The revolution is dead.")));
-        to_chat(owner, span_bolddanger(I18n.T("You're an enemy of the state to Nanotrasen. You're a loose end to the Syndicate.")));
-        to_chat(owner, Dm.text("<b>[]</b>", I18n.T("It's time to live out your days as an exile... Or go out in one last big bang.")));
+        to_chat(owner, span_userdanger(I18n.T(Tx.the_revolution_is_dead)));
+        to_chat(owner, span_bolddanger(I18n.T(Tx.youre_an_enemy_of_the_state_to)));
+        to_chat(owner, Dm.text("<b>[]</b>", I18n.T(Tx.its_time_to_live_out_your_days)));
         await owner.announce_objectives();
     }
 
@@ -86,17 +87,17 @@ public partial class datum_antagonist_enemy_of_the_state : datum_antagonist
         {
             if (badass)
             {
-                Dm.append(ref report, Dm.text("<span class='greentext big'>[]</span>", I18n.T("Major [] Victory", name)));
-                Dm.append(ref report, Dm.text("<B>[]</B>", I18n.T("[] chose the badass option, and hijacked the shuttle!", name)));
+                Dm.append(ref report, Dm.text("<span class='greentext big'>[]</span>", I18n.T(Tx.major_victory, name)));
+                Dm.append(ref report, Dm.text("<B>[]</B>", I18n.T(Tx.chose_the_badass_option_and_hijacked_the, name)));
             }
             else
             {
-                Dm.append(ref report, Dm.text("<span class='greentext big'>[]</span>", I18n.T("Minor [] Victory", name)));
-                Dm.append(ref report, Dm.text("<B>[]</B>", I18n.T("[] has survived as an exile!", name)));
+                Dm.append(ref report, Dm.text("<span class='greentext big'>[]</span>", I18n.T(Tx.minor_victory, name)));
+                Dm.append(ref report, Dm.text("<B>[]</B>", I18n.T(Tx.has_survived_as_an_exile, name)));
             }
         }
         else
-            Dm.append(ref report, Dm.text("<span class='redtext big'>[]</span>", I18n.T("The [] has failed!", name)));
+            Dm.append(ref report, Dm.text("<span class='redtext big'>[]</span>", I18n.T(Tx.the_has_failed, name)));
 
         return report.Join("<br>");
     }

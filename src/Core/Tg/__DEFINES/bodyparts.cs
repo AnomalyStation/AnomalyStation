@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.__DEFINES_bodyparts;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,28 +52,28 @@ public static partial class GlobalProcs
     /// For use in translating bitfield to human readable strings. Keep in the correct order!
     // tg: code/__DEFINES/bodyparts.dm:110  #define SURGERY_STATE_READABLE list(...)
     public static DmList SURGERY_STATE_READABLE() => Dm.list(
-        Dm.kv(I18n.T("Skin is cut"), SURGERY_SKIN_CUT),
-        Dm.kv(I18n.T("Skin is open"), SURGERY_SKIN_OPEN),
-        Dm.kv(I18n.T("Blood vessels are unclamped"), SURGERY_VESSELS_UNCLAMPED),
-        Dm.kv(I18n.T("Blood vessels are clamped"), SURGERY_VESSELS_CLAMPED),
-        Dm.kv(I18n.T("Organs are cut"), SURGERY_ORGANS_CUT),
-        Dm.kv(I18n.T("Bone is drilled"), SURGERY_BONE_DRILLED),
-        Dm.kv(I18n.T("Bone is sawed"), SURGERY_BONE_SAWED),
-        Dm.kv(I18n.T("Plastic is applied"), SURGERY_PLASTIC_APPLIED),
-        Dm.kv(I18n.T("Prosthetic is unsecured"), SURGERY_PROSTHETIC_UNSECURED),
-        Dm.kv(I18n.T("Cavity is opened wide"), SURGERY_CAVITY_WIDENED));
+        Dm.kv(I18n.T(Tx.skin_is_cut), SURGERY_SKIN_CUT),
+        Dm.kv(I18n.T(Tx.skin_is_open), SURGERY_SKIN_OPEN),
+        Dm.kv(I18n.T(Tx.blood_vessels_are_unclamped), SURGERY_VESSELS_UNCLAMPED),
+        Dm.kv(I18n.T(Tx.blood_vessels_are_clamped), SURGERY_VESSELS_CLAMPED),
+        Dm.kv(I18n.T(Tx.organs_are_cut), SURGERY_ORGANS_CUT),
+        Dm.kv(I18n.T(Tx.bone_is_drilled), SURGERY_BONE_DRILLED),
+        Dm.kv(I18n.T(Tx.bone_is_sawed), SURGERY_BONE_SAWED),
+        Dm.kv(I18n.T(Tx.plastic_is_applied), SURGERY_PLASTIC_APPLIED),
+        Dm.kv(I18n.T(Tx.prosthetic_is_unsecured), SURGERY_PROSTHETIC_UNSECURED),
+        Dm.kv(I18n.T(Tx.cavity_is_opened_wide), SURGERY_CAVITY_WIDENED));
 
     /// For use in translating bitfield to steps required for surgery. Keep in the correct order!
     // tg: code/__DEFINES/bodyparts.dm:124  #define SURGERY_STATE_GUIDES(must_must_not) list(...)
     public static DmList SURGERY_STATE_GUIDES(object must_must_not) => Dm.list(
-        Dm.kv(I18n.T("the skin [] be cut", must_must_not), SURGERY_SKIN_CUT),
-        Dm.kv(I18n.T("the skin [] be open", must_must_not), SURGERY_SKIN_OPEN),
-        Dm.kv(I18n.T("the blood vessels [] be unclamped", must_must_not), SURGERY_VESSELS_UNCLAMPED),
-        Dm.kv(I18n.T("the blood vessels [] be clamped", must_must_not), SURGERY_VESSELS_CLAMPED),
-        Dm.kv(I18n.T("the organs [] be cut", must_must_not), SURGERY_ORGANS_CUT),
-        Dm.kv(I18n.T("the bone [] be drilled", must_must_not), SURGERY_BONE_DRILLED),
-        Dm.kv(I18n.T("the bone [] be sawed", must_must_not), SURGERY_BONE_SAWED),
-        Dm.kv(I18n.T("plastic [] be applied", must_must_not), SURGERY_PLASTIC_APPLIED),
-        Dm.kv(I18n.T("the prosthetic [] be unsecured", must_must_not), SURGERY_PROSTHETIC_UNSECURED),
-        Dm.kv(I18n.T("the chest cavity [] be opened wide", must_must_not), SURGERY_CAVITY_WIDENED));
+        Dm.kv(I18n.T(Tx.the_skin_be_cut, must_must_not), SURGERY_SKIN_CUT),
+        Dm.kv(I18n.T(Tx.the_skin_be_open, must_must_not), SURGERY_SKIN_OPEN),
+        Dm.kv(I18n.T(Tx.the_blood_vessels_be_unclamped, must_must_not), SURGERY_VESSELS_UNCLAMPED),
+        Dm.kv(I18n.T(Tx.the_blood_vessels_be_clamped, must_must_not), SURGERY_VESSELS_CLAMPED),
+        Dm.kv(I18n.T(Tx.the_organs_be_cut, must_must_not), SURGERY_ORGANS_CUT),
+        Dm.kv(I18n.T(Tx.the_bone_be_drilled, must_must_not), SURGERY_BONE_DRILLED),
+        Dm.kv(I18n.T(Tx.the_bone_be_sawed, must_must_not), SURGERY_BONE_SAWED),
+        Dm.kv(I18n.T(Tx.plastic_be_applied, must_must_not), SURGERY_PLASTIC_APPLIED),
+        Dm.kv(I18n.T(Tx.the_prosthetic_be_unsecured, must_must_not), SURGERY_PROSTHETIC_UNSECURED),
+        Dm.kv(I18n.T(Tx.the_chest_cavity_be_opened_wide, must_must_not), SURGERY_CAVITY_WIDENED));
 }

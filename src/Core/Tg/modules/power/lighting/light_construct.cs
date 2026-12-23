@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_lighting_light_construct;
 
 namespace Anomaly.Core.Tg;
 
@@ -85,20 +86,20 @@ public partial class obj_structure_light_construct : obj_structure
         object dot = await base.examine(user, __extra);
         float sw__1 = stage;
         if (sw__1 == LIGHT_CONSTRUCT_EMPTY)
-            Dm.append(ref dot, span_notice(I18n.T("It's an empty frame with no wires.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_an_empty_frame_with_no_wires)));
         else if (sw__1 == LIGHT_CONSTRUCT_WIRED)
-            Dm.append(ref dot, span_notice(I18n.T("It is wired, but the bolts are not screwed in.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_wired_but_the_bolts_are)));
         else if (sw__1 == LIGHT_CONSTRUCT_CLOSED)
-            Dm.append(ref dot, span_notice(I18n.T("The casing is closed.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_casing_is_closed)));
         if (Dm.truthy(cell_connectors))
         {
             if (cell != null)
-                Dm.append(ref dot, span_notice(I18n.T("You see [] inside the casing.", cell)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.you_see_inside_the_casing, cell)));
             else
-                Dm.append(ref dot, span_notice(I18n.T("The casing has no power cell for backup power.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.the_casing_has_no_power_cell_for)));
         }
         else
-            Dm.append(ref dot, span_danger(I18n.T("This casing doesn't support power cells for backup power.")));
+            Dm.append(ref dot, span_danger(I18n.T(Tx.this_casing_doesnt_support_power_cells_f)));
         return dot;
     }
 
@@ -107,7 +108,7 @@ public partial class obj_structure_light_construct : obj_structure
     {
         if (cell == null)
             return null;
-        user.visible_message(span_notice(I18n.T("[] removes [] from []!", user, cell, this)), span_notice(I18n.T("You remove [].", cell)));
+        user.visible_message(span_notice(I18n.T(Tx.removes_from, user, cell, this)), span_notice(I18n.T(Tx.you_remove, cell)));
         await user.put_in_hands(cell);
         cell = null;
         add_fingerprint(user);
@@ -124,24 +125,24 @@ public partial class obj_structure_light_construct : obj_structure
         {
             if (!Dm.truthy(cell_connectors))
             {
-                to_chat(user, span_warning(I18n.T("This [] can't support a power cell!", name)));
+                to_chat(user, span_warning(I18n.T(Tx.this_cant_support_a_power_cell, name)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(tool)))
             {
-                to_chat(user, span_warning(I18n.T("[] is stuck to your hand!", tool)));
+                to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand, tool)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (cell != null)
             {
-                to_chat(user, span_warning(I18n.T("There is a power cell already installed!")));
+                to_chat(user, span_warning(I18n.T(Tx.there_is_a_power_cell_already_installed)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            user.visible_message(span_notice(I18n.T("[] hooks up [] to [].", user, tool, this)),
-                span_notice(I18n.T("You add [] to [].", tool, this)));
+            user.visible_message(span_notice(I18n.T(Tx.hooks_up_to, user, tool, this)),
+                span_notice(I18n.T(Tx.you_add_to, tool, this)));
             playsound(this, Dm.resource("sound/machines/click.ogg"), 50, TRUE); // tg: code/modules/power/lighting/light_construct.dm:100
             await tool.forceMove(this);
             cell = tool as obj_item_stock_parts_power_store;
@@ -151,7 +152,7 @@ public partial class obj_structure_light_construct : obj_structure
 
         if (tool is obj_item_light)
         {
-            to_chat(user, span_warning(I18n.T("This [] isn't finished being setup!", name)));
+            to_chat(user, span_warning(I18n.T(Tx.this_isnt_finished_being_setup, name)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -159,13 +160,13 @@ public partial class obj_structure_light_construct : obj_structure
         {
             if (!Dm.truthy(await coil.use(1)))
             {
-                to_chat(user, span_warning(I18n.T("You need one length of cable to wire []!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_one_length_of_cable_to, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             icon_state = Dm.text("[]-construct-stage2", fixture_type);
             stage = LIGHT_CONSTRUCT_WIRED;
-            user.visible_message(span_notice(I18n.T("[] adds wires to [].", user.name, this)),
-                span_notice(I18n.T("You add wires to [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.adds_wires_to, user.name, this)),
+                span_notice(I18n.T(Tx.you_add_wires_to, this)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -180,22 +181,22 @@ public partial class obj_structure_light_construct : obj_structure
         {
             if (cell != null)
             {
-                to_chat(user, span_warning(I18n.T("You have to remove the cell first!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_have_to_remove_the_cell_first)));
                 return ITEM_INTERACT_BLOCKING;
             }
-            to_chat(user, span_notice(I18n.T("You begin deconstructing []...", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_begin_deconstructing, this)));
             if (!Dm.truthy(await tool.use_tool(this, user, 30, volume: 50)))
                 return ITEM_INTERACT_BLOCKING;
-            user.visible_message(span_notice(I18n.T("[] deconstructs [].", user.name, this)),
-                span_notice(I18n.T("You deconstruct [].", this)),
-                span_hear(I18n.T("You hear a ratchet.")));
+            user.visible_message(span_notice(I18n.T(Tx.deconstructs, user.name, this)),
+                span_notice(I18n.T(Tx.you_deconstruct, this)),
+                span_hear(I18n.T(Tx.you_hear_a_ratchet)));
             playsound(this, Dm.resource("sound/items/deconstruct.ogg"), 75, TRUE); // tg: code/modules/power/lighting/light_construct.dm:135
             await deconstruct();
             return ITEM_INTERACT_SUCCESS;
         }
         else if (sw__1 == LIGHT_CONSTRUCT_WIRED)
         {
-            to_chat(usr, span_warning(I18n.T("You have to remove the wires first!")));
+            to_chat(usr, span_warning(I18n.T(Tx.you_have_to_remove_the_wires_first)));
             return ITEM_INTERACT_BLOCKING;
         }
         return NONE;
@@ -206,9 +207,9 @@ public partial class obj_structure_light_construct : obj_structure
     {
         if (stage != LIGHT_CONSTRUCT_WIRED)
             return NONE;
-        user.visible_message(span_notice(I18n.T("[] closes []'s casing.", user.name, this)),
-            span_notice(I18n.T("You close []'s casing.", this)),
-            span_hear(I18n.T("You hear screwing.")));
+        user.visible_message(span_notice(I18n.T(Tx.closes_s_casing, user.name, this)),
+            span_notice(I18n.T(Tx.you_close_s_casing, this)),
+            span_hear(I18n.T(Tx.you_hear_screwing)));
         tool.play_tool_sound(this, 75);
         string sw__1 = fixture_type;
         if (sw__1 == "tube")
@@ -238,9 +239,9 @@ public partial class obj_structure_light_construct : obj_structure
         stage = LIGHT_CONSTRUCT_EMPTY;
         icon_state = Dm.text("[]-construct-stage1", fixture_type);
         Dm.@new<obj_item_stack_cable_coil>(drop_location(), 1, TRUE); // tg: 1, "red": the stale colour lands in `merge` (cable.dm:515), truthy
-        user.visible_message(span_notice(I18n.T("[] removes the wiring from [].", user.name, this)),
-            span_notice(I18n.T("You remove the wiring from [].", this)),
-            span_hear(I18n.T("You hear clicking.")));
+        user.visible_message(span_notice(I18n.T(Tx.removes_the_wiring_from, user.name, this)),
+            span_notice(I18n.T(Tx.you_remove_the_wiring_from, this)),
+            span_hear(I18n.T(Tx.you_hear_clicking)));
         tool.play_tool_sound(this, 100);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -268,7 +269,7 @@ public partial class obj_structure_light_construct : obj_structure
     {
         if (cell == null)
             return null;
-        to_chat(user, span_notice(I18n.T("You telekinetically remove [].", cell)));
+        to_chat(user, span_notice(I18n.T(Tx.you_telekinetically_remove, cell)));
         obj_item_stock_parts_power_store cell_reference = cell as obj_item_stock_parts_power_store;
         cell = null;
         await cell_reference.forceMove(drop_location() as atom);

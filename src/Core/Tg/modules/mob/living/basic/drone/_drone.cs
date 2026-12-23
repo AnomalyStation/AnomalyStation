@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_drone__drone;
 
 namespace Anomaly.Core.Tg;
 
@@ -120,7 +121,7 @@ public partial class mob_living_basic_drone : mob_living_basic
         }
 
         shy_update();
-        alert_drones(span_notice(I18n.T("DRONE NETWORK: [] connected.", name))); // DRONE_NET_CONNECT
+        alert_drones(span_notice(I18n.T(Tx.drone_network_connected, name))); // DRONE_NET_CONNECT
 
         var diag_hud = GLOB.huds[DATA_HUD_DIAGNOSTIC] as datum_atom_hud_data_diagnostic;
         diag_hud.add_atom_to_hud(this);
@@ -236,7 +237,7 @@ public partial class mob_living_basic_drone : mob_living_basic
         if (head != null)
             await dropItemToGround(head);
 
-        alert_drones(span_danger(I18n.T("DRONE NETWORK: [] is not responding.", name))); // DRONE_NET_DISCONNECT
+        alert_drones(span_danger(I18n.T(Tx.drone_network_is_not_responding, name))); // DRONE_NET_DISCONNECT
         return null;
     }
 
@@ -340,41 +341,41 @@ public partial class mob_living_basic_drone : mob_living_basic
         {
             if (Dm.truthy(Dm.bitand(held_thing.item_flags, ABSTRACT | HAND_ITEM)) || HAS_TRAIT(held_thing, TRAIT_EXAMINE_SKIP))
                 continue;
-            Dm.append(ref dot, I18n.T("It has [] in its [].", held_thing.examine_title(user), get_held_index_name(get_held_index_of_item(held_thing))));
+            Dm.append(ref dot, I18n.T(Tx.it_has_in_its, held_thing.examine_title(user), get_held_index_name(get_held_index_of_item(held_thing))));
         }
 
         //Internal storage
         if (internal_storage != null && !Dm.truthy(Dm.bitand(internal_storage.item_flags, ABSTRACT)))
-            Dm.append(ref dot, I18n.T("It is holding [] in its internal storage.", internal_storage.examine_title(user)));
+            Dm.append(ref dot, I18n.T(Tx.it_is_holding_in_its_internal_storage, internal_storage.examine_title(user)));
 
         //Cosmetic hat - provides no function other than looks
         if (head != null && !Dm.truthy(Dm.bitand(head.item_flags, ABSTRACT)))
-            Dm.append(ref dot, I18n.T("It is wearing [] on its head.", head.examine_title(user)));
+            Dm.append(ref dot, I18n.T(Tx.it_is_wearing_on_its_head, head.examine_title(user)));
 
         //Braindead
         if (client == null && stat != DEAD)
-            Dm.append(ref dot, I18n.T("Its status LED is blinking at a steady rate."));
+            Dm.append(ref dot, I18n.T(Tx.its_status_led_is_blinking_at_a));
 
         //Hacked
         if (Dm.truthy(hacked))
-            Dm.append(ref dot, span_warning(I18n.T("Its display is glowing red!")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.its_display_is_glowing_red)));
 
         //Damaged
         if (health != maxHealth)
         {
             if (health > maxHealth * 0.33f) //Between maxHealth and about a third of maxHealth, between 30 and 10 for normal drones
-                Dm.append(ref dot, span_warning(I18n.T("Its screws are slightly loose.")));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.its_screws_are_slightly_loose)));
             else //otherwise, below about 33%
-                Dm.append(ref dot, span_boldwarning(I18n.T("Its screws are very loose!")));
+                Dm.append(ref dot, span_boldwarning(I18n.T(Tx.its_screws_are_very_loose)));
         }
 
         //Dead
         if (stat == DEAD)
         {
             if (client != null)
-                Dm.append(ref dot, span_deadsay(I18n.T("A message repeatedly flashes on its display: \"REBOOT -- REQUIRED\".")));
+                Dm.append(ref dot, span_deadsay(I18n.T(Tx.a_message_repeatedly_flashes_on_its_disp)));
             else
-                Dm.append(ref dot, span_deadsay(I18n.T("A message repeatedly flashes on its display: \"ERROR -- OFFLINE\".")));
+                Dm.append(ref dot, span_deadsay(I18n.T(Tx.a_message_repeatedly_flashes_on_its_disp_2)));
         }
         return dot;
     }

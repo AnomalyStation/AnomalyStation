@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_station_goals_meteor_shield;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,10 +25,10 @@ public partial class datum_station_goal_station_shield : datum_station_goal
     public override object get_report()
     {
         return Dm.list(
-            I18n.T("The station is located in a zone full of space debris."),
-            I18n.T("We have a prototype shielding system you must deploy to reduce collision-related accidents."),
+            I18n.T(Tx.the_station_is_located_in_a_zone),
+            I18n.T(Tx.we_have_a_prototype_shielding_system_you),
             "",
-            I18n.T("You can order the satellites and control systems at cargo.")
+            I18n.T(Tx.you_can_order_the_satellites_and_control)
         ).Join("\n");
     }
 
@@ -121,17 +122,17 @@ public partial class obj_machinery_satellite_meteor_shield : obj_machinery_satel
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(active))
         {
-            Dm.append(ref dot, span_notice(I18n.T("It is currently active. You can interact with it to shut it down.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_currently_active_you_can_interact)));
             if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
-                Dm.append(ref dot, span_warning(I18n.T("Rather than the usual sounds of beeps and pings, it produces a weird and constant hiss of white noise…")));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.rather_than_the_usual_sounds_of_beeps)));
             else
-                Dm.append(ref dot, span_notice(I18n.T("It emits periodic beeps and pings as it communicates with the satellite network.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.it_emits_periodic_beeps_and_pings_as)));
         }
         else
         {
-            Dm.append(ref dot, span_notice(I18n.T("It is currently disabled. You can interact with it to set it up.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_currently_disabled_you_can_interac)));
             if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
-                Dm.append(ref dot, span_warning(I18n.T("But something seems off about it...?")));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.but_something_seems_off_about_it)));
         }
         return dot;
     }
@@ -176,7 +177,7 @@ public partial class obj_machinery_satellite_meteor_shield : obj_machinery_satel
     public override async DmTask<object> toggle(mob user = null)
     {
         if (user != null)
-            balloon_alert(user, I18n.T("looking for [] button", Dm.truthy(active) ? I18n.T("off") : I18n.T("on")));
+            balloon_alert(user, I18n.T(Tx.looking_for_button, Dm.truthy(active) ? I18n.T(Tx.off) : I18n.T(Tx.on)));
         if (user != null && !Dm.truthy(await do_after(user, 2 * SECONDS, this, timed_action_flags: IGNORE_HELD_ITEM)))
             return FALSE;
         if (!Dm.truthy(await base.toggle(user)))
@@ -210,24 +211,24 @@ public partial class obj_machinery_satellite_meteor_shield : obj_machinery_satel
     {
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            balloon_alert(user, I18n.T("already emagged!"));
+            balloon_alert(user, I18n.T(Tx.already_emagged));
             return FALSE;
         }
         // COOLDOWN_FINISHED(src, shared_emag_cooldown) (__DEFINES/cooldowns.dm:113), inline (rules 11.1 (a))
         if (!(shared_emag_cooldown <= world.time))
         {
-            balloon_alert(user, I18n.T("on cooldown!"));
+            balloon_alert(user, I18n.T(Tx.on_cooldown));
             // COOLDOWN_TIMELEFT(src, shared_emag_cooldown) (__DEFINES/cooldowns.dm:117), inline
-            to_chat(user, span_warning(I18n.T("The last satellite emagged needs [] to recalibrate first. Emagging another so soon could damage the satellite network.", DisplayTimeText(max(0, shared_emag_cooldown - world.time)))));
+            to_chat(user, span_warning(I18n.T(Tx.the_last_satellite_emagged_needs_to_reca, DisplayTimeText(max(0, shared_emag_cooldown - world.time)))));
             return FALSE;
         }
         float cooldown_applied = METEOR_SHIELD_EMAG_COOLDOWN;
         // COOLDOWN_START(src, shared_emag_cooldown, cooldown_applied) (__DEFINES/cooldowns.dm:110), inline
         shared_emag_cooldown = world.time + cooldown_applied;
         obj_flags = Dm.num(Dm.bitor(obj_flags, EMAGGED));
-        to_chat(user, span_notice(I18n.T("You access the satellite's debug mode and it begins emitting a strange signal, increasing the chance of meteor strikes.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_access_the_satellites_debug_mode_and)));
         await AddComponent(typeof(datum_component_gps), "Corrupted Meteor Shield Attraction Signal");
-        await say(I18n.T("Recalibrating... ETA:[].", DisplayTimeText(cooldown_applied)));
+        await say(I18n.T(Tx.recalibrating_eta, DisplayTimeText(cooldown_applied)));
         if (Dm.truthy(active)) //if we allowed inactive updates a sat could be worth -1 active meteor shields on first emag
             await update_emagged_meteor_sat(user);
         return TRUE;
@@ -241,13 +242,13 @@ public partial class obj_machinery_satellite_meteor_shield : obj_machinery_satel
             change_meteor_chance(0.5f);
             emagged_active_meteor_shields--;
             if (user != null)
-                balloon_alert(user, I18n.T("meteor probability halved"));
+                balloon_alert(user, I18n.T(Tx.meteor_probability_halved));
             return;
         }
         change_meteor_chance(2);
         emagged_active_meteor_shields++;
         if (user != null)
-            balloon_alert(user, I18n.T("meteor probability doubled"));
+            balloon_alert(user, I18n.T(Tx.meteor_probability_doubled));
         if (emagged_active_meteor_shields > highest_emagged_threshold_reached)
         {
             highest_emagged_threshold_reached = emagged_active_meteor_shields;
@@ -261,17 +262,17 @@ public partial class obj_machinery_satellite_meteor_shield : obj_machinery_satel
         switch (highest_emagged_threshold_reached)
         {
             case EMAGGED_METEOR_SHIELD_THRESHOLD_ONE:
-                await say(I18n.T("Warning. Meteor strike probability entering dangerous ranges for more exotic meteors."));
+                await say(I18n.T(Tx.warning_meteor_strike_probability_enteri));
                 break;
             case EMAGGED_METEOR_SHIELD_THRESHOLD_TWO:
-                await say(I18n.T("Warning. Risk of dark matter congealment entering existent ranges. Further tampering will be reported."));
+                await say(I18n.T(Tx.warning_risk_of_dark_matter_congealment));
                 break;
             case EMAGGED_METEOR_SHIELD_THRESHOLD_THREE:
-                await say(I18n.T("Warning. Further tampering has been reported."));
-                priority_announce(I18n.T("Warning. Tampering of meteor satellites puts the station at risk of exotic, deadly meteor collisions. Please intervene by checking your GPS devices for strange signals, and dismantling the tampered meteor shields."), I18n.T("Strange Meteor Signal Warning"));
+                await say(I18n.T(Tx.warning_further_tampering_has_been_repor));
+                priority_announce(I18n.T(Tx.warning_tampering_of_meteor_satellites_p), I18n.T(Tx.strange_meteor_signal_warning));
                 break;
             case EMAGGED_METEOR_SHIELD_THRESHOLD_FOUR:
-                await say(I18n.T("Warning. Warning. Dark Matt-eor on course for station."));
+                await say(I18n.T(Tx.warning_warning_dark_matt_eor_on_course));
                 force_event_async(typeof(datum_round_event_control_dark_matteor), "an array of tampered meteor satellites");
                 break;
         }

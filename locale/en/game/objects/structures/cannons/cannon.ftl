@@ -1,0 +1,14 @@
+accepts-gunpowder-or-welding-fuel = { $a1 } accepts gunpowder or welding fuel.
+using-welding-fuel-will-weaken-the-force = Using welding fuel will weaken the force of the projectile fired.
+its-gonna-fire = it's gonna fire!
+already-loaded = already loaded!
+loaded-a = loaded a { $a1 }
+needs-u-of-charge = needs { $a1 }u of charge!
+is-empty = { $a1 } is empty!
+is-full = { $a1 } is full!
+needs-15u-of-charge-to-load = { $a1 } needs 15u of charge to load!
+doesnt-have-at-least-15u-of-gunpowder = { $a1 } doesn't have at least 15u of gunpowder to fill { $a2 }!
+loaded-with-gunpowder = { $a1 } loaded with gunpowder
+loaded-with-welding-fuel = { $a1 } loaded with welding fuel
+explodes = { $a1 } explodes!
+falls-apart-from-operation = { $a1 } falls apart from operation!

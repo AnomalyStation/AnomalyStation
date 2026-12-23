@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.controllers_subsystem_augury;
 
 namespace Anomaly.Core.Tg;
 
@@ -129,7 +130,7 @@ public partial class datum_action_innate_augury : datum_action_innate
     public override async DmTask<object> Activate()
     {
         Dm.append(ref SSaugury.watchers, owner);
-        to_chat(owner, span_notice(I18n.T("You are now auto-following debris.")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_are_now_auto_following_debris)));
         active = TRUE;
         await DmTask.CompletedTask;
         return null;
@@ -139,7 +140,7 @@ public partial class datum_action_innate_augury : datum_action_innate
     public override async DmTask<object> Deactivate()
     {
         Dm.remove(ref SSaugury.watchers, owner);
-        to_chat(owner, span_notice(I18n.T("You are no longer auto-following debris.")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_are_no_longer_auto_following_debris)));
         active = FALSE;
         await DmTask.CompletedTask;
         return null;

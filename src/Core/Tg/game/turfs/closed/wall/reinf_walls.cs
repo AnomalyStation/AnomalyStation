@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_turfs_closed_wall_reinf_walls;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,13 +32,13 @@ public partial class turf_closed_wall_r_wall : turf_closed_wall
         switch (d_state)
         {
             case INTACT:
-                return span_notice(I18n.T("The outer <b>grille</b> is fully intact."));
+                return span_notice(I18n.T(Tx.the_outer_grille_is_fully_intact));
             case SUPPORT_LINES:
-                return span_notice(I18n.T("The outer <i>grille</i> has been cut, and the support lines are <b>screwed</b> securely to the outer cover."));
+                return span_notice(I18n.T(Tx.the_outer_grille_has_been_cut_and));
             case COVER:
-                return span_notice(I18n.T("The support lines have been <i>unscrewed</i>, and the metal cover is <b>welded</b> firmly in place."));
+                return span_notice(I18n.T(Tx.the_support_lines_have_been_unscrewed_an));
             case CUT_COVER:
-                return span_notice(I18n.T("The metal cover has been <i>sliced through</i>, and is <b>connected loosely</b> to the girder."));
+                return span_notice(I18n.T(Tx.the_metal_cover_has_been_sliced_through));
         }
         return null;
     }
@@ -67,7 +68,7 @@ public partial class turf_closed_wall_r_wall : turf_closed_wall
                     W.play_tool_sound(this, 100);
                     d_state = SUPPORT_LINES;
                     update_appearance();
-                    to_chat(user, span_notice(I18n.T("You cut the outer grille.")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_cut_the_outer_grille)));
                     return TRUE;
                 }
                 break;
@@ -75,14 +76,14 @@ public partial class turf_closed_wall_r_wall : turf_closed_wall
             case SUPPORT_LINES:
                 if (Dm.eq(W.tool_behaviour, TOOL_SCREWDRIVER))
                 {
-                    to_chat(user, span_notice(I18n.T("You begin unsecuring the support lines...")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_begin_unsecuring_the_support_lines)));
                     if (Dm.truthy(await W.use_tool(this, living, 40, volume: 100)))
                     {
                         if (!dm_r_wall_at(SUPPORT_LINES))
                             return TRUE;
                         d_state = COVER;
                         update_appearance();
-                        to_chat(user, span_notice(I18n.T("You unsecure the support lines.")));
+                        to_chat(user, span_notice(I18n.T(Tx.you_unsecure_the_support_lines)));
                     }
                     return TRUE;
                 }
@@ -91,7 +92,7 @@ public partial class turf_closed_wall_r_wall : turf_closed_wall
                     W.play_tool_sound(this, 100);
                     d_state = INTACT;
                     update_appearance();
-                    to_chat(user, span_notice(I18n.T("You repair the outer grille.")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_repair_the_outer_grille)));
                     return TRUE;
                 }
                 break;
@@ -101,28 +102,28 @@ public partial class turf_closed_wall_r_wall : turf_closed_wall
                 {
                     if (!Dm.truthy(W.tool_start_check(living, amount: 2, heat_required: HIGH_TEMPERATURE_REQUIRED)))
                         return null;
-                    to_chat(user, span_notice(I18n.T("You begin slicing through the metal cover...")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_begin_slicing_through_the_metal_cove)));
                     if (Dm.truthy(await W.use_tool(this, living, 60, volume: 100)))
                     {
                         if (!dm_r_wall_at(COVER))
                             return TRUE;
                         d_state = CUT_COVER;
                         update_appearance();
-                        to_chat(user, span_notice(I18n.T("You press firmly on the cover, dislodging it.")));
+                        to_chat(user, span_notice(I18n.T(Tx.you_press_firmly_on_the_cover_dislodging)));
                     }
                     return TRUE;
                 }
 
                 if (Dm.eq(W.tool_behaviour, TOOL_SCREWDRIVER))
                 {
-                    to_chat(user, span_notice(I18n.T("You begin securing the support lines...")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_begin_securing_the_support_lines)));
                     if (Dm.truthy(await W.use_tool(this, living, 40, volume: 100)))
                     {
                         if (!dm_r_wall_at(COVER))
                             return TRUE;
                         d_state = SUPPORT_LINES;
                         update_appearance();
-                        to_chat(user, span_notice(I18n.T("The support lines have been secured.")));
+                        to_chat(user, span_notice(I18n.T(Tx.the_support_lines_have_been_secured)));
                     }
                     return TRUE;
                 }
@@ -131,14 +132,14 @@ public partial class turf_closed_wall_r_wall : turf_closed_wall
             case CUT_COVER:
                 if (Dm.eq(W.tool_behaviour, TOOL_CROWBAR))
                 {
-                    to_chat(user, span_notice(I18n.T("You struggle to pry off the cover...")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_struggle_to_pry_off_the_cover)));
                     if (Dm.truthy(await W.use_tool(this, living, 100, volume: 100)))
                     {
                         if (!dm_r_wall_at(CUT_COVER))
                             return TRUE;
                         d_state = ANCHOR_BOLTS;
                         update_appearance();
-                        to_chat(user, span_notice(I18n.T("You pry off the cover.")));
+                        to_chat(user, span_notice(I18n.T(Tx.you_pry_off_the_cover)));
                     }
                     return TRUE;
                 }
@@ -147,14 +148,14 @@ public partial class turf_closed_wall_r_wall : turf_closed_wall
                 {
                     if (!Dm.truthy(W.tool_start_check(living, amount: 2, heat_required: HIGH_TEMPERATURE_REQUIRED)))
                         return null;
-                    to_chat(user, span_notice(I18n.T("You begin welding the metal cover back to the frame...")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_begin_welding_the_metal_cover_back)));
                     if (Dm.truthy(await W.use_tool(this, living, 60, volume: 100)))
                     {
                         if (!dm_r_wall_at(CUT_COVER))
                             return TRUE;
                         d_state = COVER;
                         update_appearance();
-                        to_chat(user, span_notice(I18n.T("The metal cover has been welded securely to the frame.")));
+                        to_chat(user, span_notice(I18n.T(Tx.the_metal_cover_has_been_welded_securely)));
                     }
                     return TRUE;
                 }
@@ -163,28 +164,28 @@ public partial class turf_closed_wall_r_wall : turf_closed_wall
             case ANCHOR_BOLTS:
                 if (Dm.eq(W.tool_behaviour, TOOL_WRENCH))
                 {
-                    to_chat(user, span_notice(I18n.T("You start loosening the anchoring bolts which secure the support rods to their frame...")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_start_loosening_the_anchoring_bolts)));
                     if (Dm.truthy(await W.use_tool(this, living, 40, volume: 100)))
                     {
                         if (!dm_r_wall_at(ANCHOR_BOLTS))
                             return TRUE;
                         d_state = SUPPORT_RODS;
                         update_appearance();
-                        to_chat(user, span_notice(I18n.T("You remove the bolts anchoring the support rods.")));
+                        to_chat(user, span_notice(I18n.T(Tx.you_remove_the_bolts_anchoring_the_suppo)));
                     }
                     return TRUE;
                 }
 
                 if (Dm.eq(W.tool_behaviour, TOOL_CROWBAR))
                 {
-                    to_chat(user, span_notice(I18n.T("You start to pry the cover back into place...")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_start_to_pry_the_cover_back)));
                     if (Dm.truthy(await W.use_tool(this, living, 20, volume: 100)))
                     {
                         if (!dm_r_wall_at(ANCHOR_BOLTS))
                             return TRUE;
                         d_state = CUT_COVER;
                         update_appearance();
-                        to_chat(user, span_notice(I18n.T("The metal cover has been pried back into place.")));
+                        to_chat(user, span_notice(I18n.T(Tx.the_metal_cover_has_been_pried_back)));
                     }
                     return TRUE;
                 }
@@ -195,21 +196,21 @@ public partial class turf_closed_wall_r_wall : turf_closed_wall
                 {
                     if (!Dm.truthy(W.tool_start_check(living, amount: 2, heat_required: HIGH_TEMPERATURE_REQUIRED)))
                         return null;
-                    to_chat(user, span_notice(I18n.T("You begin slicing through the support rods...")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_begin_slicing_through_the_support_ro)));
                     if (Dm.truthy(await W.use_tool(this, living, 100, volume: 100)))
                     {
                         if (!dm_r_wall_at(SUPPORT_RODS))
                             return TRUE;
                         d_state = SHEATH;
                         update_appearance();
-                        to_chat(user, span_notice(I18n.T("You slice through the support rods.")));
+                        to_chat(user, span_notice(I18n.T(Tx.you_slice_through_the_support_rods)));
                     }
                     return TRUE;
                 }
 
                 if (Dm.eq(W.tool_behaviour, TOOL_WRENCH))
                 {
-                    to_chat(user, span_notice(I18n.T("You start tightening the bolts which secure the support rods to their frame...")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_start_tightening_the_bolts_which_sec)));
                     W.play_tool_sound(this, 100);
                     if (Dm.truthy(await W.use_tool(this, living, 40)))
                     {
@@ -217,7 +218,7 @@ public partial class turf_closed_wall_r_wall : turf_closed_wall
                             return TRUE;
                         d_state = ANCHOR_BOLTS;
                         update_appearance();
-                        to_chat(user, span_notice(I18n.T("You tighten the bolts anchoring the support rods.")));
+                        to_chat(user, span_notice(I18n.T(Tx.you_tighten_the_bolts_anchoring_the_supp)));
                     }
                     return TRUE;
                 }
@@ -226,12 +227,12 @@ public partial class turf_closed_wall_r_wall : turf_closed_wall
             case SHEATH:
                 if (Dm.eq(W.tool_behaviour, TOOL_CROWBAR))
                 {
-                    to_chat(user, span_notice(I18n.T("You struggle to pry off the outer sheath...")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_struggle_to_pry_off_the_outer)));
                     if (Dm.truthy(await W.use_tool(this, living, 100, volume: 100)))
                     {
                         if (!dm_r_wall_at(SHEATH))
                             return TRUE;
-                        to_chat(user, span_notice(I18n.T("You pry off the outer sheath.")));
+                        to_chat(user, span_notice(I18n.T(Tx.you_pry_off_the_outer_sheath)));
                         await dismantle_wall();
                     }
                     return TRUE;
@@ -241,14 +242,14 @@ public partial class turf_closed_wall_r_wall : turf_closed_wall
                 {
                     if (!Dm.truthy(W.tool_start_check(living, amount: 0, heat_required: HIGH_TEMPERATURE_REQUIRED)))
                         return null;
-                    to_chat(user, span_notice(I18n.T("You begin welding the support rods back together...")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_begin_welding_the_support_rods_back)));
                     if (Dm.truthy(await W.use_tool(this, living, 100, volume: 100)))
                     {
                         if (!dm_r_wall_at(SHEATH))
                             return TRUE;
                         d_state = SUPPORT_RODS;
                         update_appearance();
-                        to_chat(user, span_notice(I18n.T("You weld the support rods back together.")));
+                        to_chat(user, span_notice(I18n.T(Tx.you_weld_the_support_rods_back_together)));
                     }
                     return TRUE;
                 }

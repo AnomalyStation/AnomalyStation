@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_assembly_signaler;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class obj_item_assembly_signaler : obj_item_assembly
     // tg: code/modules/assembly/signaler.dm:32
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] eats \\the []! If it is signaled, [] will die!", user, this, user.p_they())));
+        user.visible_message(span_suicide(I18n.T(Tx.eats_if_it_is_signaled_will_die, user, this, user.p_they())));
         playsound(this, Dm.resource("sound/items/eatfood.ogg"), 50, TRUE);
         await moveToNullspace();
         suicider = user.mind;
@@ -37,7 +38,7 @@ public partial class obj_item_assembly_signaler : obj_item_assembly
             return;
         if (!Dm.eq(suicide_mob, REF(user)))
             return;
-        user.visible_message(span_suicide(I18n.T("[]'s [] receives a signal, killing [] instantly!", user, this, user.p_them())));
+        user.visible_message(span_suicide(I18n.T(Tx.s_receives_a_signal_killing_instantly, user, this, user.p_them())));
         user.set_suicide(TRUE);
         await user.adjust_oxy_loss(200); //it sends an electrical pulse to their heart, killing them. or something.
         await user.death(FALSE);
@@ -125,14 +126,14 @@ public partial class obj_item_assembly_signaler : obj_item_assembly
             {
                 if (Dm.truthy(TIMER_COOLDOWN_RUNNING(this, COOLDOWN_SIGNALLER_SEND)))
                 {
-                    balloon_alert(ui.user, I18n.T("recharging!"));
+                    balloon_alert(ui.user, I18n.T(Tx.recharging));
                     return dot;
                 }
                 // TIMER_COOLDOWN_START(src, COOLDOWN_SIGNALLER_SEND, cooldown_length) (__DEFINES/cooldowns.dm:77, it expands addtimer: inline, rules 11.1 (f))
                 LAZYSET(ref dm_datum_cold.cooldowns, COOLDOWN_SIGNALLER_SEND, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, COOLDOWN_SIGNALLER_SEND), cooldown_length, file: "code/modules/assembly/signaler.dm", line: 104));
             }
             Waiting.Detach(signal()); // INVOKE_ASYNC
-            balloon_alert(ui.user, I18n.T("signaled"));
+            balloon_alert(ui.user, I18n.T(Tx.signaled));
             dot = TRUE;
         }
         else if (Dm.eq(sw__1, "freq"))
@@ -171,7 +172,7 @@ public partial class obj_item_assembly_signaler : obj_item_assembly
 
         code = sister_signaler.code;
         set_frequency(sister_signaler.frequency);
-        to_chat(user, I18n.T("You transfer the frequency and code of \\the [] to \\the []", sister_signaler.name, name));
+        to_chat(user, I18n.T(Tx.you_transfer_the_frequency_and_code_of, sister_signaler.name, name));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -185,7 +186,7 @@ public partial class obj_item_assembly_signaler : obj_item_assembly
             return dot;
         if (Dm.truthy(TIMER_COOLDOWN_RUNNING(this, COOLDOWN_SIGNALLER_SEND)))
         {
-            balloon_alert(user, I18n.T("still recharging..."));
+            balloon_alert(user, I18n.T(Tx.still_recharging));
             return dot;
         }
         // TIMER_COOLDOWN_START(src, COOLDOWN_SIGNALLER_SEND, 1 SECONDS) (inline, rules 11.1 (f))
@@ -234,7 +235,7 @@ public partial class obj_item_assembly_signaler : obj_item_assembly
         last_receive_signal_log = (object)holder is obj_item_transfer_valve ? signal.logging_data : null;
 
         await pulse();
-        audible_message(span_infoplain(Dm.text("[] []", icon2html(this, hearers(this)), I18n.T("*beep* *beep* *beep*"))), null, hearing_range);
+        audible_message(span_infoplain(Dm.text("[] []", icon2html(this, hearers(this)), I18n.T(Tx.beep_beep_beep))), null, hearing_range);
         foreach (mob hearing_mob in Dm.each<mob>(get_hearers_in_view(hearing_range, this)))
             hearing_mob.playsound_local(get_turf(this), Dm.resource("sound/machines/beep/triple_beep.ogg"), ASSEMBLY_BEEP_VOLUME, TRUE);
     }
@@ -251,7 +252,7 @@ public partial class obj_item_assembly_signaler : obj_item_assembly
     [SignalHandler]
     public virtual object on_mail_unwrap(atom source = null, mob user = null, obj_item_mail_traitor letter = null)
     {
-        to_chat(user, span_danger(I18n.T("As you open [], you accidentally press a button on []!", letter, this)));
+        to_chat(user, span_danger(I18n.T(Tx.as_you_open_you_accidentally_press_a, letter, this)));
         Waiting.Detach(signal()); // INVOKE_ASYNC. No need to check for cooldown, the cooldown is shorter than the do_after for opening mail
         return NONE; //don't return handled, we want in hands and open ui
     }

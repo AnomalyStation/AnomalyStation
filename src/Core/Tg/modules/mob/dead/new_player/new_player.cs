@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_dead_new_player_new_player;
 
 namespace Anomaly.Core.Tg;
 
@@ -95,11 +96,11 @@ public partial class mob_dead_new_player : mob_dead
 
         object less_input_message = "";
         if (lag_switch_measure(DISABLE_DEAD_KEYLOOP))
-            less_input_message = I18n.T(" - Notice: Observer freelook is currently disabled.");
+            less_input_message = I18n.T(Tx.notice_observer_freelook_is_currently_di);
         // Don't convert this to tgui please, it's way too important
         // DEVIATION(DV199): BYOND's alert() is tgui's alert window here (the client has no BYOND alert)
-        object this_is_like_playing_right = await tgui_alert(usr, I18n.T("Are you sure you wish to observe? You will not be able to play this round![]", less_input_message), I18n.T("Observe"), Dm.list(I18n.T("Yes"), I18n.T("No")));
-        if (QDELETED(this) || client == null || !Dm.eq(this_is_like_playing_right, I18n.T("Yes")))
+        object this_is_like_playing_right = await tgui_alert(usr, I18n.T(Tx.are_you_sure_you_wish_to_observe, less_input_message), I18n.T(Tx.observe), Dm.list(I18n.T(Tx.yes), I18n.T(Tx.no)));
+        if (QDELETED(this) || client == null || !Dm.eq(this_is_like_playing_right, I18n.T(Tx.yes)))
         {
             ready = PLAYER_NOT_READY;
             return FALSE;
@@ -110,12 +111,12 @@ public partial class mob_dead_new_player : mob_dead
 
         observer.started_as_observer = TRUE;
         obj_effect_landmark_observer_start O = locate<obj_effect_landmark_observer_start>(GLOB.landmarks_list);
-        to_chat(this, span_notice(I18n.T("Now teleporting.")));
+        to_chat(this, span_notice(I18n.T(Tx.now_teleporting)));
         if (O != null)
             await observer.forceMove(O.loc);
         else
         {
-            to_chat(this, span_notice(I18n.T("Teleporting failed. Ahelp an admin please")));
+            to_chat(this, span_notice(I18n.T(Tx.teleporting_failed_ahelp_an_admin_please)));
             stack_trace("There's no freaking observer landmark available on this map or you're making observers before the map is initialised", "code/modules/mob/dead/new_player/new_player.dm", 96);
         }
 
@@ -132,7 +133,7 @@ public partial class mob_dead_new_player : mob_dead
 
         observer.update_appearance();
         observer.stop_sound_channel(CHANNEL_LOBBYMUSIC);
-        deadchat_broadcast(I18n.T(" has observed."), Dm.text("<b>[]</b>", observer.real_name), follow_target: observer, turf_target: get_turf(observer), message_type: DEADCHAT_DEATHRATTLE);
+        deadchat_broadcast(I18n.T(Tx.has_observed), Dm.text("<b>[]</b>", observer.real_name), follow_target: observer, turf_target: get_turf(observer), message_type: DEADCHAT_DEATHRATTLE);
         QDEL_NULL(ref mind);
         qdel(this);
         return TRUE;

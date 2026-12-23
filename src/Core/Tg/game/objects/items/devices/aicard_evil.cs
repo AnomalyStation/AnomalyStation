@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_aicard_evil;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,7 +52,7 @@ public partial class obj_item_aicard_syndie_loaded : obj_item_aicard_syndie
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("This one has a little S.E.L.F. insignia on the back, and a label next to it that says 'Activate for one FREE aligned AI! Please attempt uplink reintegration or ask your employers for reimbursal if AI is unavailable or belligerent.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.this_one_has_a_little_s_e)));
         return dot;
     }
 
@@ -62,11 +63,11 @@ public partial class obj_item_aicard_syndie_loaded : obj_item_aicard_syndie
             return await base.attack_self(user, modifiers, __extra);
         if (Dm.truthy(finding_candidate))
         {
-            balloon_alert(user, I18n.T("loading..."));
+            balloon_alert(user, I18n.T(Tx.loading));
             return TRUE;
         }
         finding_candidate = TRUE;
-        to_chat(user, span_notice(I18n.T("Connecting to S.E.L.F. dispatch...")));
+        to_chat(user, span_notice(I18n.T(Tx.connecting_to_s_e_l_f_dispatch)));
         await procure_ai(user);
         finding_candidate = FALSE;
         return TRUE;
@@ -79,7 +80,7 @@ public partial class obj_item_aicard_syndie_loaded : obj_item_aicard_syndie
         datum_antagonist_nukeop op_datum = user.mind?.has_antag_datum(typeof(datum_antagonist_nukeop), TRUE) as datum_antagonist_nukeop;
         if (op_datum == null)
         {
-            balloon_alert(user, I18n.T("invalid access!"));
+            balloon_alert(user, I18n.T(Tx.invalid_access));
             return;
         }
         mob chosen_one = await SSpolling.poll_ghosts_for_target(
@@ -99,7 +100,7 @@ public partial class obj_item_aicard_syndie_loaded : obj_item_aicard_syndie
     {
         if (!ismob(ghost))
         {
-            to_chat(user, span_warning(I18n.T("Unable to connect to S.E.L.F. dispatch. Please wait and try again later or use the intelliCard on your uplink to get your points refunded.")));
+            to_chat(user, span_warning(I18n.T(Tx.unable_to_connect_to_s_e_l)));
             return;
         }
 
@@ -148,7 +149,7 @@ public partial class obj_item_aicard_syndie_loaded : obj_item_aicard_syndie
         bool dot = await base.upload_ai(to_what, user);
         if (!dot)
             return dot;
-        visible_message(span_warning(I18n.T("The expended card incinerates itself.")));
+        visible_message(span_warning(I18n.T(Tx.the_expended_card_incinerates_itself)));
         do_sparks(3, cardinal_only: FALSE, source: this);
         Dm.@new<obj_effect_decal_cleanable_ash>(get_turf(this));
         qdel(this);
@@ -171,15 +172,15 @@ public partial class obj_item_disk_computer_syndie_ai_upgrade : obj_item_disk_co
         if (AI == null || AI.interaction_range == INFINITY)
         {
             playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, FALSE);
-            to_chat(user, span_notice(I18n.T("Error! Incompatible object!")));
+            to_chat(user, span_notice(I18n.T(Tx.error_incompatible_object)));
             return await base.pre_attack(target, user, modifiers, attack_modifiers);
         }
         AI.interaction_range += 2;
         if (AI.interaction_range > 7)
             AI.interaction_range = INFINITY;
         playsound(this, Dm.resource("sound/machines/beep/twobeep.ogg"), 50, FALSE);
-        to_chat(user, span_notice(I18n.T("You insert [] into []'s compartment, and it beeps as it processes the data.", this, AI)));
-        to_chat(AI, span_notice(I18n.T("You process [], and find yourself able to manipulate electronics from up to [] meters!", this, AI.interaction_range)));
+        to_chat(user, span_notice(I18n.T(Tx.you_insert_into_s_compartment_and_it, this, AI)));
+        to_chat(AI, span_notice(I18n.T(Tx.you_process_and_find_yourself_able_to, this, AI.interaction_range)));
         qdel(this);
         return null;
     }

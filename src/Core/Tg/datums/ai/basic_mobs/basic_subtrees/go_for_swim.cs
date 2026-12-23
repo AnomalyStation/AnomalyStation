@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_ai_basic_mobs_basic_subtrees_go_for_swim;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class datum_bt_node_ai_behavior_swim_splash : datum_bt_node_ai_be
             return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_FAILED;
         if (!SPT_PROB(5, seconds_per_tick))
             return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_FAILED;
-        living_pawn.manual_emote(I18n.T("splashes water all around!"));
+        living_pawn.manual_emote(I18n.T(Tx.splashes_water_all_around));
         return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_SUCCEEDED;
     }
 }

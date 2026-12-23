@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_religion_dreams_dream_projection;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,9 +21,9 @@ public partial class datum_religion_rites_dream_projection : datum_religion_rite
     {
         await base.New(__extra);
         ritual_invocations = Dm.list(
-            I18n.T("A member of our flock has gone astray, lost in the waking world..."),
-            I18n.T("It is the duty of the shepherd to guide those who cannot find their way..."),
-            I18n.T("Let me walk through their waking dream, and show them the way back..."));
+            I18n.T(Tx.a_member_of_our_flock_has_gone),
+            I18n.T(Tx.it_is_the_duty_of_the_shepherd),
+            I18n.T(Tx.let_me_walk_through_their_waking_dream));
     }
 
     // tg: code/modules/religion/dreams/dream_projection.dm:19
@@ -37,7 +38,7 @@ public partial class datum_religion_rites_dream_projection : datum_religion_rite
 
         if (!Dm.truthy(Dm.length(followers)))
         {
-            to_chat(user, span_warning(I18n.T("You have no followers to project into!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_have_no_followers_to_project_into)));
             return FALSE;
         }
 
@@ -61,7 +62,7 @@ public partial class datum_religion_rites_dream_projection : datum_religion_rite
             return;
         }
 
-        mob_living_carbon_human target = await tgui_input_list(user, I18n.T("Choose a follower to project into:"), I18n.T("Dream Projection"), followers) as mob_living_carbon_human;
+        mob_living_carbon_human target = await tgui_input_list(user, I18n.T(Tx.choose_a_follower_to_project_into), I18n.T(Tx.dream_projection), followers) as mob_living_carbon_human;
         if (QDELETED(target) || target.stat == DEAD || target.mind?.holy_role == null)
         {
             refund(0.8f);
@@ -70,7 +71,7 @@ public partial class datum_religion_rites_dream_projection : datum_religion_rite
 
         if (!Dm.truthy(await user.apply_status_effect(typeof(datum_status_effect_dream_projection), target)))
         {
-            to_chat(user, span_warning(I18n.T("You fail to fall asleep.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_fail_to_fall_asleep)));
             refund(0.8f);
             return;
         }
@@ -98,7 +99,7 @@ public partial class datum_status_effect_dream_projection : datum_status_effect
     // tg: code/modules/religion/dreams/dream_projection.dm:72
     public override object get_examine_text(mob examiner = null)
     {
-        return I18n.T("[] [] in a deep slumber, yet [] eyes show a distant look, as if [] [] somewhere far away...", owner.p_They(), owner.p_are(), owner.p_their(), owner.p_they(), owner.p_are());
+        return I18n.T(Tx.in_a_deep_slumber_yet_eyes_show, owner.p_They(), owner.p_are(), owner.p_their(), owner.p_they(), owner.p_are());
     }
 
     // tg: code/modules/religion/dreams/dream_projection.dm:75
@@ -106,7 +107,7 @@ public partial class datum_status_effect_dream_projection : datum_status_effect
     {
         if (!Dm.truthy(await owner.SetSleeping(20 * SECONDS)))
         {
-            to_chat(owner, span_warning(I18n.T("You fail to fall asleep.")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_fail_to_fall_asleep)));
             return FALSE;
         }
 
@@ -184,7 +185,7 @@ public partial class datum_status_effect_dream_projection : datum_status_effect
     [SignalHandler]
     public virtual void end_projection()
     {
-        to_chat(owner, span_warning(I18n.T("Your dream projection ends as your target is no longer valid.")));
+        to_chat(owner, span_warning(I18n.T(Tx.your_dream_projection_ends_as_your_targe)));
         Waiting.NoSleep(owner.SetSleeping(10 * SECONDS));
         qdel(this);
     }
@@ -193,9 +194,9 @@ public partial class datum_status_effect_dream_projection : datum_status_effect
     [SignalHandler]
     public virtual void interrupt_projection()
     {
-        to_chat(owner, span_warning(I18n.T("Your dream projection is interrupted!")));
+        to_chat(owner, span_warning(I18n.T(Tx.your_dream_projection_is_interrupted)));
         Waiting.Detach(owner.emote("gasp"));
-        owner.visible_message(span_notice(I18n.T("[]'s eyes snap open as they are jolted awake!", owner)), vision_distance: COMBAT_MESSAGE_RANGE, ignored_mobs: owner);
+        owner.visible_message(span_notice(I18n.T(Tx.s_eyes_snap_open_as_they_are, owner)), vision_distance: COMBAT_MESSAGE_RANGE, ignored_mobs: owner);
         qdel(this);
     }
 
@@ -203,7 +204,7 @@ public partial class datum_status_effect_dream_projection : datum_status_effect
     [SignalHandler]
     public virtual void stop_projection()
     {
-        to_chat(owner, span_warning(I18n.T("You end your dream projection and return to your body.")));
+        to_chat(owner, span_warning(I18n.T(Tx.you_end_your_dream_projection_and_return)));
         Waiting.NoSleep(owner.SetSleeping(10 * SECONDS));
         qdel(this);
     }

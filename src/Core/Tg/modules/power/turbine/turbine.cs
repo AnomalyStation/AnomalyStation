@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_turbine_turbine;
 
 namespace Anomaly.Core.Tg;
 
@@ -89,18 +90,18 @@ public partial class obj_machinery_power_turbine : obj_machinery_power
         object dot = await base.examine(user, __extra);
         if (installed_part != null)
         {
-            Dm.append(ref dot, span_notice(I18n.T("Currently at tier [].", installed_part.current_tier)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.currently_at_tier, installed_part.current_tier)));
             if (installed_part.current_tier + 1 < TURBINE_PART_TIER_FOUR)
-                Dm.append(ref dot, span_notice(I18n.T("Can be upgraded by using a tier [] part.", installed_part.current_tier + 1)));
-            Dm.append(ref dot, span_notice(I18n.T("\\The [] can be [] out.", installed_part, EXAMINE_HINT(I18n.T("pried")))));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.can_be_upgraded_by_using_a_tier, installed_part.current_tier + 1)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.can_be_out, installed_part, EXAMINE_HINT(I18n.T(Tx.pried)))));
         }
         else
-            Dm.append(ref dot, span_warning(I18n.T("Is missing a [].", Dm.initial(part_path, (obj_item p) => p.name))));
-        Dm.append(ref dot, span_notice(I18n.T("Its maintenance panel can be [] [].", EXAMINE_HINT(I18n.T("screwed")), Dm.truthy(panel_open) ? I18n.T("closed") : I18n.T("open"))));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.is_missing_a, Dm.initial(part_path, (obj_item p) => p.name))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_maintenance_panel_can_be, EXAMINE_HINT(I18n.T(Tx.screwed)), Dm.truthy(panel_open) ? I18n.T(Tx.closed) : I18n.T(Tx.open))));
         if (Dm.truthy(panel_open))
         {
-            Dm.append(ref dot, span_notice(I18n.T("It can rotated with a []", EXAMINE_HINT(I18n.T("wrench")))));
-            Dm.append(ref dot, span_notice(I18n.T("The full machine can be [] apart", EXAMINE_HINT(I18n.T("pried")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_rotated_with_a, EXAMINE_HINT(I18n.T(Tx.wrench)))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_full_machine_can_be_apart, EXAMINE_HINT(I18n.T(Tx.pried)))));
         }
         return dot;
     }
@@ -188,12 +189,12 @@ public partial class obj_machinery_power_turbine : obj_machinery_power
         object dot = ITEM_INTERACT_BLOCKING;
         if (Dm.truthy(is_active()))
         {
-            balloon_alert(user, I18n.T("turn it off!"));
+            balloon_alert(user, I18n.T(Tx.turn_it_off));
             return dot;
         }
         if (!Dm.truthy(anchored))
         {
-            balloon_alert(user, I18n.T("anchor first!"));
+            balloon_alert(user, I18n.T(Tx.anchor_first));
             return dot;
         }
 
@@ -229,17 +230,17 @@ public partial class obj_machinery_power_turbine : obj_machinery_power
         object dot = ITEM_INTERACT_BLOCKING;
         if (!Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("panel is closed!"));
+            balloon_alert(user, I18n.T(Tx.panel_is_closed));
             return dot;
         }
         if (installed_part == null)
         {
-            balloon_alert(user, I18n.T("no rotor installed!"));
+            balloon_alert(user, I18n.T(Tx.no_rotor_installed));
             return dot;
         }
         if (Dm.truthy(is_active()))
         {
-            balloon_alert(user, I18n.T("[] is on!", this));
+            balloon_alert(user, I18n.T(Tx.is_on, this));
             return dot;
         }
 
@@ -313,12 +314,12 @@ public partial class obj_machinery_power_turbine : obj_machinery_power
         //not in a state to accept the part. block so we don't bash the machine and damage it
         if (Dm.truthy(is_active()))
         {
-            balloon_alert(user, I18n.T("turn off the machine first!"));
+            balloon_alert(user, I18n.T(Tx.turn_off_the_machine_first));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("open the maintenance hatch first!"));
+            balloon_alert(user, I18n.T(Tx.open_the_maintenance_hatch_first));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -328,10 +329,10 @@ public partial class obj_machinery_power_turbine : obj_machinery_power
         if (installed_part != null)
         {
             await user.put_in_hands(installed_part);
-            balloon_alert(user, I18n.T("replaced part with the one in hand"));
+            balloon_alert(user, I18n.T(Tx.replaced_part_with_the_one_in_hand));
         }
         else
-            balloon_alert(user, I18n.T("installed new part"));
+            balloon_alert(user, I18n.T(Tx.installed_new_part));
         await user.transferItemToLoc(tool, this);
         installed_part = tool as obj_item_turbine_parts;
         efficiency = Dm.num(installed_part.get_tier_value(TURBINE_MAX_EFFICIENCY));
@@ -517,9 +518,9 @@ public partial class obj_machinery_power_turbine_core_rotor : obj_machinery_powe
     {
         object dot = await base.examine(user, __extra);
         if (!Dm.truthy(panel_open))
-            Dm.append(ref dot, span_notice(I18n.T("[] open its panel to change cable layer.", EXAMINE_HINT(I18n.T("screw")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.open_its_panel_to_change_cable_layer, EXAMINE_HINT(I18n.T(Tx.screw)))));
         if (!Dm.truthy(all_parts_connected))
-            Dm.append(ref dot, span_warning(I18n.T("The parts need to be linked via a []", EXAMINE_HINT(I18n.T("multitool")))));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.the_parts_need_to_be_linked_via, EXAMINE_HINT(I18n.T(Tx.multitool)))));
         return dot;
     }
 
@@ -545,7 +546,7 @@ public partial class obj_machinery_power_turbine_core_rotor : obj_machinery_powe
     {
         if (!Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("open panel first!"));
+            balloon_alert(user, I18n.T(Tx.open_panel_first));
             return ITEM_INTERACT_BLOCKING;
         }
         return await base.cable_layer_act(user, tool);
@@ -563,10 +564,10 @@ public partial class obj_machinery_power_turbine_core_rotor : obj_machinery_powe
             return ITEM_INTERACT_SUCCESS;
 
         //log rotor to link later to computer
-        balloon_alert(user, I18n.T("all parts linked"));
+        balloon_alert(user, I18n.T(Tx.all_parts_linked));
         obj_item_multitool multitool = (obj_item_multitool)tool;
         multitool.set_buffer(this);
-        to_chat(user, span_notice(I18n.T("You store linkage information in []'s buffer.", tool)));
+        to_chat(user, span_notice(I18n.T(Tx.you_store_linkage_information_in_s_buffe, tool)));
 
         //success
         return ITEM_INTERACT_SUCCESS;
@@ -612,7 +613,7 @@ public partial class obj_machinery_power_turbine_core_rotor : obj_machinery_powe
         //are we broken
         if (Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
         {
-            feedback(user, I18n.T("rotor is broken!"));
+            feedback(user, I18n.T(Tx.rotor_is_broken));
             return all_parts_connected = FALSE;
         }
 
@@ -631,7 +632,7 @@ public partial class obj_machinery_power_turbine_core_rotor : obj_machinery_powe
                 //show corrective actions
                 if (!QDELETED(compressor) || !QDELETED(turbine))
                 {
-                    feedback(user, I18n.T("rotor is facing the wrong way!"));
+                    feedback(user, I18n.T(Tx.rotor_is_facing_the_wrong_way));
                     return all_parts_connected = FALSE;
                 }
             }
@@ -640,61 +641,61 @@ public partial class obj_machinery_power_turbine_core_rotor : obj_machinery_powe
         //sanity checks for compressor
         if (QDELETED(compressor))
         {
-            feedback(user, I18n.T("missing compressor!"));
+            feedback(user, I18n.T(Tx.missing_compressor));
             return all_parts_connected = FALSE;
         }
         if (compressor.dir != dir && compressor.dir != REVERSE_DIR(dir)) //make sure it's not perpendicular to the rotor
         {
-            feedback(user, I18n.T("compressor not aligned with rotor!"));
+            feedback(user, I18n.T(Tx.compressor_not_aligned_with_rotor));
             return all_parts_connected = FALSE;
         }
         if (Dm.truthy(Dm.bitand(compressor.machine_stat, MAINT)))
         {
-            feedback(user, I18n.T("close compressor panel!"));
+            feedback(user, I18n.T(Tx.close_compressor_panel));
             return all_parts_connected = FALSE;
         }
         if (Dm.truthy(Dm.bitand(compressor.machine_stat, BROKEN)))
         {
-            feedback(user, I18n.T("compressor is broken!"));
+            feedback(user, I18n.T(Tx.compressor_is_broken));
             return all_parts_connected = FALSE;
         }
         if (compressor.installed_part == null)
         {
-            feedback(user, I18n.T("compressor has a missing part!"));
+            feedback(user, I18n.T(Tx.compressor_has_a_missing_part));
             return all_parts_connected = FALSE;
         }
 
         //sanity checks for turbine
         if (QDELETED(turbine))
         {
-            feedback(user, I18n.T("missing turbine!"));
+            feedback(user, I18n.T(Tx.missing_turbine));
             return all_parts_connected = FALSE;
         }
         if (turbine.dir != dir && turbine.dir != REVERSE_DIR(dir)) //make sure it's not perpendicular to the rotor
         {
-            feedback(user, I18n.T("turbine not aligned with rotor!"));
+            feedback(user, I18n.T(Tx.turbine_not_aligned_with_rotor));
             return all_parts_connected = FALSE;
         }
         if (Dm.truthy(Dm.bitand(turbine.machine_stat, MAINT)))
         {
-            feedback(user, I18n.T("close turbine panel!"));
+            feedback(user, I18n.T(Tx.close_turbine_panel));
             return all_parts_connected = FALSE;
         }
         if (Dm.truthy(Dm.bitand(turbine.machine_stat, BROKEN)))
         {
-            feedback(user, I18n.T("turbine is broken!"));
+            feedback(user, I18n.T(Tx.turbine_is_broken));
             return all_parts_connected = FALSE;
         }
         if (turbine.installed_part == null)
         {
-            feedback(user, I18n.T("turbine is missing stator part!"));
+            feedback(user, I18n.T(Tx.turbine_is_missing_stator_part));
             return all_parts_connected = FALSE;
         }
 
         //sanity check to make sure turbine & compressor are facing the same direction. From an visual perspective they will appear facing away from each other actually. I know blame spriter's
         if (compressor.dir != turbine.dir)
         {
-            feedback(user, I18n.T("turbine & compressor are not facing away from each other!"));
+            feedback(user, I18n.T(Tx.turbine_compressor_are_not_facing_away_f));
             return all_parts_connected = FALSE;
         }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_atom__atom;
 
 namespace Anomaly.Core.Tg;
 
@@ -696,7 +697,7 @@ public partial class atom : datum
         if (buckle_message_cooldown <= world.time)
         {
             buckle_message_cooldown = world.time + 25;
-            balloon_alert(user, I18n.T("can't move while buckled!"));
+            balloon_alert(user, I18n.T(Tx.cant_move_while_buckled));
         }
         return null;
     }
@@ -960,7 +961,7 @@ public partial class atom : datum
     {
         object processing_time = chosen_option[TOOL_PROCESSING_TIME];
         object sound_to_play = chosen_option[TOOL_PROCESSING_SOUND];
-        to_chat(user, span_notice(I18n.T("You start working on [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_working_on, this)));
         if (Dm.truthy(sound_to_play))
             playsound(this, sound_to_play, 50, TRUE);
         if (!Dm.truthy(await process_item.use_tool(this, user, processing_time, volume: 50)))
@@ -983,7 +984,7 @@ public partial class atom : datum
             }
             Dm.append(ref created_atoms, created_atom);
         }
-        to_chat(user, span_notice(I18n.T("You manage to create [] [] from [].", amount_to_create, Dm.eq(Dm.initial(atom_to_create, (atom a) => a.gender), PLURAL) ? Dm.text("[]", Dm.initial(atom_to_create, (atom a) => a.name)) : Dm.text("[][]", Dm.initial(atom_to_create, (atom a) => a.name), plural_s(Dm.initial(atom_to_create, (atom a) => a.name))), this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_manage_to_create_from, amount_to_create, Dm.eq(Dm.initial(atom_to_create, (atom a) => a.gender), PLURAL) ? Dm.text("[]", Dm.initial(atom_to_create, (atom a) => a.name)) : Dm.text("[][]", Dm.initial(atom_to_create, (atom a) => a.name), plural_s(Dm.initial(atom_to_create, (atom a) => a.name))), this)));
         if (Dm.truthy(_listen_lookup?[COMSIG_ATOM_PROCESSED]))
             _SendSignal(COMSIG_ATOM_PROCESSED, Dm.list(this, user, process_item, created_atoms));
         await UsedforProcessing(user, process_item, chosen_option, created_atoms);

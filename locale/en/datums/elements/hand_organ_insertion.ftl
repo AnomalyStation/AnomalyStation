@@ -1,0 +1,12 @@
+begin-inserting-into = \The { $a1 } begin{ $a2 } inserting \the { $a3 } into { $a4 } { $a5 }!
+you-begin-inserting-into-your = You begin inserting \the { $a1 } into your { $a2 }!
+you-hear-squelching = You hear squelching!
+inserting = inserting...
+interrupted = interrupted!
+insert-into = \The { $a1 } insert{ $a2 } \the { $a3 } into { $a4 } { $a5 }!
+you-insert-into-your = You insert \the { $a1 } into your { $a2 }!
+you-hear-a-loud-final-squelch = You hear a loud, final squelch!
+inserted = inserted!
+you-dont-have-a = you don't have a { $a1 }!
+your-in-the-way = your { $a1 } { $a2 } in the way!
+unusable = unusable!

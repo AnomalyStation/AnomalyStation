@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_cannons_cannon;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,8 +36,8 @@ public partial class obj_structure_cannon : obj_structure
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("[] accepts gunpowder or welding fuel.", this)));
-        Dm.append(ref dot, span_warning(I18n.T("Using welding fuel will weaken the force of the projectile fired.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.accepts_gunpowder_or_welding_fuel, this)));
+        Dm.append(ref dot, span_warning(I18n.T(Tx.using_welding_fuel_will_weaken_the_force)));
         return dot;
     }
 
@@ -80,7 +81,7 @@ public partial class obj_structure_cannon : obj_structure
     {
         if (Dm.truthy(charge_ignited))
         {
-            balloon_alert(user, I18n.T("it's gonna fire!"));
+            balloon_alert(user, I18n.T(Tx.its_gonna_fire));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -88,13 +89,13 @@ public partial class obj_structure_cannon : obj_structure
         {
             if (loaded_cannonball != null)
             {
-                balloon_alert(user, I18n.T("already loaded!"));
+                balloon_alert(user, I18n.T(Tx.already_loaded));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             loaded_cannonball = (obj_item_stack_cannonball)Dm.@new(cannoneers_balls.type, this, 1);
             await loaded_cannonball.copy_evidences(cannoneers_balls);
-            balloon_alert(user, I18n.T("loaded a []", cannoneers_balls.singular_name));
+            balloon_alert(user, I18n.T(Tx.loaded_a, cannoneers_balls.singular_name));
             await cannoneers_balls.use(1, TRUE);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -105,7 +106,7 @@ public partial class obj_structure_cannon : obj_structure
         {
             if (!Dm.truthy(((datum_reagents)reagents).has_reagent(typeof(datum_reagent_gunpowder), charge_size)) && !Dm.truthy(((datum_reagents)reagents).has_reagent(typeof(datum_reagent_fuel), charge_size)))
             {
-                balloon_alert(user, I18n.T("needs []u of charge!", ((datum_reagents)reagents).maximum_volume));
+                balloon_alert(user, I18n.T(Tx.needs_u_of_charge, ((datum_reagents)reagents).maximum_volume));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -128,13 +129,13 @@ public partial class obj_structure_cannon : obj_structure
 
             if (!Dm.truthy(((datum_reagents)powder_keg.reagents).total_volume))
             {
-                balloon_alert(user, I18n.T("[] is empty!", powder_keg));
+                balloon_alert(user, I18n.T(Tx.is_empty, powder_keg));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (Dm.num(((datum_reagents)reagents).total_volume) == Dm.num(((datum_reagents)reagents).maximum_volume))
             {
-                balloon_alert(user, I18n.T("[] is full!", this));
+                balloon_alert(user, I18n.T(Tx.is_full, this));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -142,21 +143,21 @@ public partial class obj_structure_cannon : obj_structure
             bool has_enough_alt_fuel = Dm.truthy(((datum_reagents)powder_keg.reagents).has_reagent(typeof(datum_reagent_fuel), charge_size));
             if (!has_enough_gunpowder && !has_enough_alt_fuel)
             {
-                balloon_alert(user, I18n.T("[] needs 15u of charge to load!", powder_keg));
-                to_chat(user, span_warning(I18n.T("[] doesn't have at least 15u of gunpowder to fill []!", powder_keg, this)));
+                balloon_alert(user, I18n.T(Tx.needs_15u_of_charge_to_load, powder_keg));
+                to_chat(user, span_warning(I18n.T(Tx.doesnt_have_at_least_15u_of_gunpowder, powder_keg, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (has_enough_gunpowder)
             {
                 await ((datum_reagents)powder_keg.reagents).trans_to(this, charge_size, target_id: typeof(datum_reagent_gunpowder));
-                balloon_alert(user, I18n.T("[] loaded with gunpowder", this));
+                balloon_alert(user, I18n.T(Tx.loaded_with_gunpowder, this));
                 return ITEM_INTERACT_SUCCESS;
             }
 
             //if(has_enough_alt_fuel) but we already know it does if we're here
             await ((datum_reagents)powder_keg.reagents).trans_to(this, charge_size, target_id: typeof(datum_reagent_fuel));
-            balloon_alert(user, I18n.T("[] loaded with welding fuel", this));
+            balloon_alert(user, I18n.T(Tx.loaded_with_welding_fuel, this));
             return ITEM_INTERACT_SUCCESS;
         }
         return NONE;
@@ -179,13 +180,13 @@ public partial class obj_structure_cannon_trash : obj_structure_cannon
             fires_before_deconstruction--;
         if (prob(explode_chance))
         {
-            visible_message(span_userdanger(I18n.T("[] explodes!", this)));
+            visible_message(span_userdanger(I18n.T(Tx.explodes, this)));
             await explosion(this, heavy_impact_range: 1, light_impact_range: 5, flame_range: 5);
             return;
         }
         if (fires_before_deconstruction <= 0)
         {
-            visible_message(span_warning(I18n.T("[] falls apart from operation!", this)));
+            visible_message(span_warning(I18n.T(Tx.falls_apart_from_operation, this)));
             qdel(this);
         }
     }

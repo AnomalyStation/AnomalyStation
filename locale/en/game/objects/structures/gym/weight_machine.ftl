@@ -1,0 +1,14 @@
+lays-down-on = { $a1 } lays down on { $a2 }.
+you-lay-down-on = You lay down on { $a1 }.
+lays-down-on-2 = { $a1 } lays { $a2 } down on { $a3 }.
+lays-you-down-on = { $a1 } lays you down on { $a2 }.
+gets-up-from = { $a1 } gets up from { $a2 }.
+you-get-up-from = You get up from { $a1 }.
+pulls-up-from = { $a1 } pulls { $a2 } up from { $a3 }.
+pulls-you-up-from = { $a1 } pulls you up from { $a2 }.
+unsecured = unsecured
+secured = secured
+still-secured = still secured!
+deconstructing = deconstructing...
+too-hungry-to-workout = too hungry to workout!
+your-hand-slips-causing-to-smash-you = Your hand slips, causing \the { $a1 } to smash you!

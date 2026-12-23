@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_cult_cult_armor;
 
 namespace Anomaly.Core.Tg;
 
@@ -78,13 +79,13 @@ public partial class obj_item_clothing_suit_hooded_cultrobes_hardened : obj_item
     {
         if (Dm.truthy(IS_CULTIST(exorcist)))
             return;
-        balloon_alert(exorcist, I18n.T("exorcising..."));
+        balloon_alert(exorcist, I18n.T(Tx.exorcising));
         playsound(this, Dm.resource("sound/effects/hallucinations/veryfar_noise.ogg"), 40, TRUE);
         if (!Dm.truthy(await do_after(exorcist, 4 * SECONDS, target: this)))
             return;
         playsound(this, Dm.resource("sound/effects/pray_chaplain.ogg"), 60, TRUE);
 
-        exorcist.visible_message(span_notice(I18n.T("[] purifies []!", exorcist, this)));
+        exorcist.visible_message(span_notice(I18n.T(Tx.purifies, exorcist, this)));
         var new_item = Dm.@new((Type)(GLOB.holy_armor_type ?? pick(subtypesof(typeof(obj_item_storage_box_holy))))) as obj_item;
         //take everything out and delete the box.
         foreach (obj_item storage_items in Dm.each<obj_item>(new_item.contents))
@@ -121,7 +122,7 @@ public partial class obj_item_clothing_suit_hooded_cultrobes_hardened : obj_item
         Type wound_type = pick(Dm.list(typeof(datum_wound_blunt_bone_moderate), typeof(datum_wound_pierce_bleed_moderate))) as Type;
         var wound_of_choice = Dm.@new(wound_type) as datum_wound;
         Waiting.NoSleep(wound_of_choice.apply_wound(bone_to_wound, wound_source: "cultist robes"));
-        to_chat(wearer, span_alert(I18n.T("[] starts glowing and you suddenly notice injuries all over yourself!", this)));
+        to_chat(wearer, span_alert(I18n.T(Tx.starts_glowing_and_you_suddenly_notice_i, this)));
         return null;
     }
 }
@@ -160,8 +161,8 @@ public partial class obj_item_clothing_suit_hooded_cultrobes_cult_shield : obj_i
         await base.equipped__proc(user, slot, initial);
         if (!Dm.truthy(IS_CULTIST(user)))
         {
-            to_chat(user, span_cult_large(I18n.T("\"I wouldn't advise that.\"")));
-            to_chat(user, span_warning(I18n.T("An overwhelming sense of nausea overpowers you!")));
+            to_chat(user, span_cult_large(I18n.T(Tx.i_wouldnt_advise_that)));
+            to_chat(user, span_warning(I18n.T(Tx.an_overwhelming_sense_of_nausea_overpowe)));
             var living = user as mob_living;
             await living.dropItemToGround(this, TRUE);
             await living.set_dizzy_if_lower(1 * MINUTES);
@@ -173,10 +174,10 @@ public partial class obj_item_clothing_suit_hooded_cultrobes_cult_shield : obj_i
     // tg: code/modules/antagonists/cult/cult_armor.dm:269
     public virtual object shield_damaged(mob_living wearer = null, object attack_text = null, float? new_current_charges = null)
     {
-        wearer.visible_message(span_danger(I18n.T("[]'s robes neutralize [] in a burst of blood-red sparks!", wearer, attack_text)));
+        wearer.visible_message(span_danger(I18n.T(Tx.s_robes_neutralize_in_a_burst_of, wearer, attack_text)));
         Dm.@new<obj_effect_temp_visual_cult_sparks>(get_turf(wearer));
         if (new_current_charges == 0)
-            wearer.visible_message(span_danger(I18n.T("The runed shield around [] suddenly disappears!", wearer)));
+            wearer.visible_message(span_danger(I18n.T(Tx.the_runed_shield_around_suddenly_disappe, wearer)));
         return null;
     }
 }
@@ -212,7 +213,7 @@ public partial class obj_item_clothing_glasses_hud_health_night_cultblind : obj_
         if (!Dm.truthy(Waiting.NoSleep(eyes.apply_organ_damage(1))))
             return null;
         if (SPT_PROB(3, seconds_per_tick))
-            to_chat(wearer, span_danger(I18n.T("You feel [] digging into your eyes, burning [] up!", this, eyes.p_them())));
+            to_chat(wearer, span_danger(I18n.T(Tx.you_feel_digging_into_your_eyes_burning, this, eyes.p_them())));
         return null;
     }
 }

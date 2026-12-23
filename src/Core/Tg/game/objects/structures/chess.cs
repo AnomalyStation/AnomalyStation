@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_chess;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,10 +21,10 @@ public partial class obj_structure_chess : obj_structure
     {
         if (Dm.truthy(Dm.bitand(flags_1, HOLOGRAM_1)))
         {
-            balloon_alert(user, I18n.T("it goes right through!"));
+            balloon_alert(user, I18n.T(Tx.it_goes_right_through));
             return TRUE;
         }
-        to_chat(user, span_notice(I18n.T("You start to take apart the chess piece.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_to_take_apart_the_chess)));
         if (!Dm.truthy(await do_after(user, 0.5f * SECONDS, target: this)))
             return TRUE;
         obj_item_stack_sheet_iron metal_sheets = Dm.@new<obj_item_stack_sheet_iron>(drop_location(), 2);

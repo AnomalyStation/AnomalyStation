@@ -1,0 +1,11 @@
+your-next-shot-will-inflict-second-of = Your next shot will inflict { $a1 } second{ $a2 } of Midas Blight.
+right-click-on-enemies-to-drain-gold = Right-Click on enemies to drain gold from their bloodstreams to reload { $a1 }.
+can-be-reloaded-using-gold-coins-in = { $a1 } can be reloaded using gold coins in a pinch.
+not-enough-gold = not enough gold
+cant-siphon-from-self = can't siphon from self!
+no-gold-in-bloodstream = no gold in bloodstream!
+link-broken = link broken!
+already-loaded = already loaded
+second = { $a1 } second{ $a2 }
+holds-the-barrel-of-to-head-lighting = { $a1 } holds the barrel of { $a2 } to { $a3 } head, lighting the fuse. It looks like { $a4 } trying to commit suicide!
+you-dont-even-have-the-time-to = You don't even have the time to register the gunshot by the time your body has completely converted into a golden statue.

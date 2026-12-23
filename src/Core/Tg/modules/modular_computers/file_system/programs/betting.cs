@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_betting;
 
 namespace Anomaly.Core.Tg;
 
@@ -100,7 +101,7 @@ public partial class datum_computer_file_program_betting : datum_computer_file_p
         mob user = ui?.user ?? usr;
         if (computer.stored_id == null)
         {
-            to_chat(user, span_danger(I18n.T("\\The [] flashes an \"RFID Error - Unable to scan ID\" warning.", computer)));
+            to_chat(user, span_danger(I18n.T(Tx.flashes_an_rfid_error_unable_to_scan, computer)));
             return dot;
         }
         datum_bank_account account = computer.stored_id.registered_account;
@@ -122,7 +123,7 @@ public partial class datum_computer_file_program_betting : datum_computer_file_p
             }
             if (Dm.length(options) < 2)
             {
-                to_chat(user, span_danger(I18n.T("2 options minimum required to start a bet.")));
+                to_chat(user, span_danger(I18n.T(Tx.n2_options_minimum_required_to_start_a)));
                 return dot;
             }
             created_bet = Dm.@new<datum_active_bet>(user, title, description, options);
@@ -141,7 +142,7 @@ public partial class datum_computer_file_program_betting : datum_computer_file_p
                 return dot;
             if (bet_placed_on == created_bet)
             {
-                to_chat(user, span_danger(I18n.T("You can't bet on your own poll!")));
+                to_chat(user, span_danger(I18n.T(Tx.you_cant_bet_on_your_own_poll)));
                 return dot;
             }
             object money_betting = @params["money_betting"];
@@ -236,7 +237,7 @@ public partial class datum_active_bet : datum
             return;
         // We'll only advertise it on the first bet of the round, as to not make this overly annoying.
         bool should_alert = Dm.length(betting_channel.messages) == 0;
-        newscaster_message = GLOB.news_network.submit_article(I18n.T("The bet [] has started, place your bets now!", name), "NtOS Space Betting App", NEWSCASTER_SPACE_BETTING, null, update_alert: should_alert ? TRUE : FALSE);
+        newscaster_message = GLOB.news_network.submit_article(I18n.T(Tx.the_bet_has_started_place_your_bets, name), "NtOS Space Betting App", NEWSCASTER_SPACE_BETTING, null, update_alert: should_alert ? TRUE : FALSE);
     }
 
     /// Reply to our previously placed advertisement feed article.
@@ -246,7 +247,7 @@ public partial class datum_active_bet : datum
         if (newscaster_message == null)
             return;
         GLOB.news_network.submit_comment(
-            comment_text: I18n.T("The bet [] has ended, the winner was []!", name, winning_option),
+            comment_text: I18n.T(Tx.the_bet_has_ended_the_winner_was, name, winning_option),
             newscaster_username: "NtOS Betting Results",
             current_message: newscaster_message);
     }
@@ -285,7 +286,7 @@ public partial class datum_active_bet : datum
                 foreach (DmList existing_bets in Dm.each<DmList>(options[option]))
                 {
                     var refunded_account = existing_bets[1] as datum_bank_account;
-                    refunded_account?.adjust_money(text2num(existing_bets[2]), I18n.T("Refund: [] gamble cancelled.", name));
+                    refunded_account?.adjust_money(text2num(existing_bets[2]), I18n.T(Tx.refund_gamble_cancelled, name));
                 }
             }
             return;
@@ -304,11 +305,11 @@ public partial class datum_active_bet : datum
         {
             var winner_account = winner[1] as datum_bank_account;
             float money_won = Dm.num(text2num(winner[2])) + Dm.num(total_amount_bet) / Dm.length(winners);
-            winner_account.adjust_money(money_won, I18n.T("Won gamble: []", name)); //give them their money back & whatever they won.
+            winner_account.adjust_money(money_won, I18n.T(Tx.won_gamble, name)); //give them their money back & whatever they won.
             //they only made their money back, don't tell them they won anything.
             if (money_won - Dm.num(text2num(winner[2])) == 0)
                 continue;
-            await winner_account.bank_card_talk(I18n.T("You won [][] from having a correct guess on []!", money_won, MONEY_SYMBOL, name));
+            await winner_account.bank_card_talk(I18n.T(Tx.you_won_from_having_a_correct_guess, money_won, MONEY_SYMBOL, name));
         }
     }
 
@@ -329,7 +330,7 @@ public partial class datum_active_bet : datum
                 //We're already betting, but now we're betting on another one, clear our previous and we'll bet on the new.
                 if (!Dm.eq(option, option_betting))
                 {
-                    better.adjust_money(existing_amount, I18n.T("Refunded: changed bet for [].", name));
+                    better.adjust_money(existing_amount, I18n.T(Tx.refunded_changed_bet_for, name));
                     (options[option] as DmList).Remove(Dm.list(existing_bets)); // -= list(existing_bets): the bet itself, a list
                 }
                 //We're already betting on the same one, we'll add it together instead of making it a separate bet, or the user is taking money out.
@@ -339,10 +340,10 @@ public partial class datum_active_bet : datum
                     if (existing_amount < betting)
                     {
                         float money_adding_in = betting - existing_amount;
-                        if (!Dm.truthy(better.adjust_money(-money_adding_in, I18n.T("Gambling on [].", name))))
+                        if (!Dm.truthy(better.adjust_money(-money_adding_in, I18n.T(Tx.gambling_on, name))))
                             return;
                         total_amount_bet = Dm.num(total_amount_bet) + money_adding_in;
-                        await better.bank_card_talk(I18n.T("Additional [][] deducted for your bet on [].", money_adding_in, MONEY_SYMBOL, name));
+                        await better.bank_card_talk(I18n.T(Tx.additional_deducted_for_your_bet_on, money_adding_in, MONEY_SYMBOL, name));
                         existing_bets[2] = Dm.text("[]", money_betting);
                         return;
                     }
@@ -351,7 +352,7 @@ public partial class datum_active_bet : datum
                     {
                         float money_taking_out = existing_amount;
                         total_amount_bet = Dm.num(total_amount_bet) - money_taking_out;
-                        better.adjust_money(money_taking_out, I18n.T("Refunded: changed bet for [].", name));
+                        better.adjust_money(money_taking_out, I18n.T(Tx.refunded_changed_bet_for, name));
                         (options[option] as DmList).Remove(Dm.list(existing_bets)); // -= list(existing_bets): the bet itself, a list
                         return;
                     }
@@ -362,8 +363,8 @@ public partial class datum_active_bet : datum
                             return;
                         float money_taking_out = existing_amount - betting;
                         total_amount_bet = Dm.num(total_amount_bet) - money_taking_out;
-                        await better.bank_card_talk(I18n.T("Refunded [][] for taking money out of your bet on [].", money_taking_out, MONEY_SYMBOL, name));
-                        better.adjust_money(money_taking_out, I18n.T("Refund from gambling on [].", name));
+                        await better.bank_card_talk(I18n.T(Tx.refunded_for_taking_money_out_of_your, money_taking_out, MONEY_SYMBOL, name));
+                        better.adjust_money(money_taking_out, I18n.T(Tx.refund_from_gambling_on, name));
                         existing_bets[2] = Dm.text("[]", money_betting);
                         return;
                     }
@@ -371,11 +372,11 @@ public partial class datum_active_bet : datum
             }
         }
 
-        if (betting <= 0 || !Dm.truthy(better.adjust_money(-betting, I18n.T("Gambling on []", name))))
+        if (betting <= 0 || !Dm.truthy(better.adjust_money(-betting, I18n.T(Tx.gambling_on_2, name))))
             return;
         total_amount_bet = Dm.num(total_amount_bet) + betting;
         (options[option_betting] as DmList)?.Add(Dm.list(Dm.list(better, Dm.text("[]", money_betting))));
-        await better.bank_card_talk(I18n.T("Deducted [][] for your bet on [].", money_betting, MONEY_SYMBOL, name));
+        await better.bank_card_talk(I18n.T(Tx.deducted_for_your_bet_on, money_betting, MONEY_SYMBOL, name));
     }
 
     ///Cancels your bet, removing your bet and refunding your money.
@@ -390,8 +391,8 @@ public partial class datum_active_bet : datum
                     continue;
                 float money_refunding = Dm.num(text2num(existing_bets[2]));
                 total_amount_bet = Dm.num(total_amount_bet) - money_refunding;
-                await better.bank_card_talk(I18n.T("Refunded [][] for cancelling your bet on [].", money_refunding, MONEY_SYMBOL, name));
-                better.adjust_money(money_refunding, I18n.T("Refunded: changed bet for [].", name));
+                await better.bank_card_talk(I18n.T(Tx.refunded_for_cancelling_your_bet_on, money_refunding, MONEY_SYMBOL, name));
+                better.adjust_money(money_refunding, I18n.T(Tx.refunded_changed_bet_for, name));
                 (options[option] as DmList).Remove(Dm.list(existing_bets)); // -= list(existing_bets): the bet itself, a list
             }
         }

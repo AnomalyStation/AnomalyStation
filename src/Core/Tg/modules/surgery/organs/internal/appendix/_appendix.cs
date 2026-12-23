@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_internal_appendix__appendix;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,7 +60,7 @@ public partial class obj_item_organ_appendix : obj_item_organ
     public override object update_name(float? updates = null)
     {
         object dot = base.update_name(updates);
-        name = Dm.text("[][]", Dm.truthy(inflamation_stage) ? I18n.T("inflamed ") : null, Dm.initial(this, (obj_item_organ_appendix p) => p.name));
+        name = Dm.text("[][]", Dm.truthy(inflamation_stage) ? I18n.T(Tx.inflamed) : null, Dm.initial(this, (obj_item_organ_appendix p) => p.name));
         return dot;
     }
 
@@ -112,9 +113,9 @@ public partial class obj_item_organ_appendix : obj_item_organ
         if (owner.client == null)
             return;
         notify_ghosts(
-            I18n.T("[] has developed spontaneous appendicitis!", owner.real_name),
+            I18n.T(Tx.has_developed_spontaneous_appendicitis, owner.real_name),
             source: owner,
-            header: I18n.T("Whoa, Sick!"));
+            header: I18n.T(Tx.whoa_sick));
     }
 
     // tg: code/modules/surgery/organs/internal/appendix/_appendix.dm:62
@@ -136,7 +137,7 @@ public partial class obj_item_organ_appendix : obj_item_organ
             case 2:
                 if (SPT_PROB(1.5f, seconds_per_tick))
                 {
-                    to_chat(organ_owner, span_warning(I18n.T("You feel a stabbing pain in your abdomen!")));
+                    to_chat(organ_owner, span_warning(I18n.T(Tx.you_feel_a_stabbing_pain_in_your)));
                     await organ_owner.adjust_organ_loss(ORGAN_SLOT_APPENDIX, 5);
                     await organ_owner.Stun(rand(40, 60));
                     await organ_owner.adjust_tox_loss(1, forced: TRUE);
@@ -209,11 +210,11 @@ public partial class obj_item_organ_appendix : obj_item_organ
     {
         float effective_stage = floor(inflamation_stage + (Dm.num(damage) / maxHealth));
         if (effective_stage == 1)
-            return span_warning(I18n.T("Your [] feels a little off.", Dm.truthy(self_aware) ? I18n.T("appendix") : I18n.T("lower abdomen")));
+            return span_warning(I18n.T(Tx.your_feels_a_little_off, Dm.truthy(self_aware) ? I18n.T(Tx.appendix) : I18n.T(Tx.lower_abdomen)));
         if (effective_stage == 2)
-            return span_warning(I18n.T("Your [] feels sore.", Dm.truthy(self_aware) ? I18n.T("appendix") : I18n.T("lower right abdomen")));
+            return span_warning(I18n.T(Tx.your_feels_sore, Dm.truthy(self_aware) ? I18n.T(Tx.appendix) : I18n.T(Tx.lower_right_abdomen)));
         if (3 <= effective_stage)
-            return span_boldwarning(I18n.T("Your [] feels like it's on fire!", Dm.truthy(self_aware) ? I18n.T("appendix") : I18n.T("lower right abdomen")));
+            return span_boldwarning(I18n.T(Tx.your_feels_like_its_on_fire, Dm.truthy(self_aware) ? I18n.T(Tx.appendix) : I18n.T(Tx.lower_right_abdomen)));
         return null;
     }
 }
@@ -225,7 +226,7 @@ public partial class obj_item_organ_appendix : obj_item_organ
     public override object get_status_text(object scanpower = null, object add_tooltips = null, float? colored = null)
     {
         if (!Dm.truthy(Dm.bitand(organ_flags, ORGAN_FAILING)) && Dm.truthy(inflamation_stage))
-            return conditional_tooltip(I18n.T("<font color='#ff9933'>Inflamed</font>"), I18n.T("Remove surgically."), add_tooltips);
+            return conditional_tooltip(I18n.T(Tx.inflamed_2), I18n.T(Tx.remove_surgically), add_tooltips);
         return base.get_status_text(scanpower, add_tooltips, colored);
     }
 }
@@ -238,7 +239,7 @@ public partial class obj_item_organ_appendix_pod : obj_item_organ_appendix
     {
         object dot = base.Initialize(mapload, __extra);
         // this could be anything... anything. still useless though
-        name = Dm.str(pick(I18n.T("pod endoplasmic reticulum"), I18n.T("pod golgi apparatus"), I18n.T("pod plastid"), I18n.T("pod vesicle")));
+        name = Dm.str(pick(I18n.T(Tx.pod_endoplasmic_reticulum), I18n.T(Tx.pod_golgi_apparatus), I18n.T(Tx.pod_plastid), I18n.T(Tx.pod_vesicle)));
         return dot;
     }
 

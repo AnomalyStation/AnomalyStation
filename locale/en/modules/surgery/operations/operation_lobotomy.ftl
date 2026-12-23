@@ -1,0 +1,13 @@
+any-sharp-edged-item = Any sharp edged item
+you-begin-to-perform-a-lobotomy-on = You begin to perform a lobotomy on { $a1 }'s brain...
+begins-to-perform-a-lobotomy-on-s = { $a1 } begins to perform a lobotomy on { $a2 }'s brain.
+begins-to-perform-surgery-on-s-brain = { $a1 } begins to perform surgery on { $a2 }'s brain.
+your-head-pounds-with-unimaginable-pain = Your head pounds with unimaginable pain!
+you-successfully-perform-a-lobotomy-on = You successfully perform a lobotomy on { $a1 }!
+successfully-lobotomizes = { $a1 } successfully lobotomizes { $a2 }!
+finishes-performing-surgery-on-s-brain = { $a1 } finishes performing surgery on { $a2 }'s brain.
+your-head-goes-totally-numb-for-a = Your head goes totally numb for a moment, the pain is overwhelming!
+you-remove-the-wrong-part-causing-more = You remove the wrong part, causing more damage!
+unsuccessfully-attempts-to-lobotomize = { $a1 } unsuccessfully attempts to lobotomize { $a2 }!
+completes-the-surgery-on-s-brain = { $a1 } completes the surgery on { $a2 }'s brain.
+the-pain-in-your-head-only-seems = The pain in your head only seems to get worse!

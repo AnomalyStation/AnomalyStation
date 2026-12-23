@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_robot_robot_upgrades;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,19 +25,19 @@ public partial class obj_item_borg_upgrade : obj_item_borg
         user ??= usr as mob_living;
         if (borg.stat == DEAD)
         {
-            to_chat(user, span_warning(I18n.T("[] will not function on a deceased cyborg!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.will_not_function_on_a_deceased_cyborg, this)));
             return FALSE;
         }
         if (model_type != null && !Dm.truthy(is_type_in_list(borg.model, model_type)))
         {
-            to_chat(borg, span_alert(I18n.T("Upgrade mounting error! No suitable hardpoint detected.")));
-            to_chat(user, span_warning(I18n.T("There's no mounting point for the module!")));
+            to_chat(borg, span_alert(I18n.T(Tx.upgrade_mounting_error_no_suitable_hardp)));
+            to_chat(user, span_warning(I18n.T(Tx.theres_no_mounting_point_for_the_module)));
             return FALSE;
         }
         if (!Dm.truthy(allow_duplicates) && Dm.truthy(Dm.locate_type(GetType(), borg.upgrades)))
         {
-            to_chat(borg, span_alert(I18n.T("Upgrade mounting error! Hardpoint already occupied!")));
-            to_chat(user, span_warning(I18n.T("The mounting point for the module is already occupied!")));
+            to_chat(borg, span_alert(I18n.T(Tx.upgrade_mounting_error_hardpoint_already)));
+            to_chat(user, span_warning(I18n.T(Tx.the_mounting_point_for_the_module_is)));
             return FALSE;
         }
         // Handles adding/removing items.
@@ -95,7 +96,7 @@ public partial class obj_item_borg_upgrade_rename : obj_item_borg_upgrade
     // tg: code/game/objects/items/robot/robot_upgrades.dm:82
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        object new_heldname = await sanitize_name(await tgui_input_text(user, I18n.T("Enter new robot name"), I18n.T("Cyborg Reclassification"), heldname, MAX_NAME_LEN), allow_numbers: TRUE);
+        object new_heldname = await sanitize_name(await tgui_input_text(user, I18n.T(Tx.enter_new_robot_name), I18n.T(Tx.cyborg_reclassification), heldname, MAX_NAME_LEN), allow_numbers: TRUE);
         if (!Dm.truthy(new_heldname) || !Dm.truthy(user.is_holding(this)))
             return null;
         heldname = Dm.str(new_heldname);
@@ -135,13 +136,13 @@ public partial class obj_item_borg_upgrade_disablercooler : obj_item_borg_upgrad
         obj_item_gun_energy_disabler_cyborg disabler = Dm.locate<obj_item_gun_energy_disabler_cyborg>(borg.model.modules);
         if (disabler == null)
         {
-            to_chat(user, span_warning(I18n.T("There's no disabler in this unit!")));
+            to_chat(user, span_warning(I18n.T(Tx.theres_no_disabler_in_this_unit)));
             return FALSE;
         }
         if (Dm.num(disabler.charge_delay) <= 2)
         {
-            to_chat(borg, span_warning(I18n.T("A cooling unit is already installed!")));
-            to_chat(user, span_warning(I18n.T("There's no room for another cooling unit!")));
+            to_chat(borg, span_warning(I18n.T(Tx.a_cooling_unit_is_already_installed)));
+            to_chat(user, span_warning(I18n.T(Tx.theres_no_room_for_another_cooling_unit)));
             return FALSE;
         }
 
@@ -176,7 +177,7 @@ public partial class obj_item_borg_upgrade_thrusters : obj_item_borg_upgrade
             return dot;
         if (Dm.truthy(borg.ionpulse))
         {
-            to_chat(user, span_warning(I18n.T("This unit already has ion thrusters installed!")));
+            to_chat(user, span_warning(I18n.T(Tx.this_unit_already_has_ion_thrusters_inst)));
             return FALSE;
         }
 
@@ -297,12 +298,12 @@ public partial class obj_item_borg_upgrade_selfrepair : obj_item_borg_upgrade
     {
         if (Dm.truthy(on))
         {
-            to_chat(toggle_action.owner, span_notice(I18n.T("You deactivate the self-repair module.")));
+            to_chat(toggle_action.owner, span_notice(I18n.T(Tx.you_deactivate_the_self_repair_module)));
             deactivate_sr();
         }
         else
         {
-            to_chat(toggle_action.owner, span_notice(I18n.T("You activate the self-repair module.")));
+            to_chat(toggle_action.owner, span_notice(I18n.T(Tx.you_activate_the_self_repair_module)));
             activate_sr();
         }
         return null;
@@ -346,14 +347,14 @@ public partial class obj_item_borg_upgrade_selfrepair : obj_item_borg_upgrade
         {
             if (cyborg.cell is not obj_item_stock_parts_power_store cyborg_cell)
             {
-                to_chat(cyborg, span_alert(I18n.T("Self-repair module deactivated. Please insert power cell.")));
+                to_chat(cyborg, span_alert(I18n.T(Tx.self_repair_module_deactivated_please_in)));
                 deactivate_sr();
                 return null;
             }
 
             if (Dm.num(cyborg_cell.charge) < energy_cost * 2)
             {
-                to_chat(cyborg, span_alert(I18n.T("Self-repair module deactivated. Please recharge.")));
+                to_chat(cyborg, span_alert(I18n.T(Tx.self_repair_module_deactivated_please_re)));
                 deactivate_sr();
                 return null;
             }
@@ -388,7 +389,7 @@ public partial class obj_item_borg_upgrade_selfrepair : obj_item_borg_upgrade
                     msgmode = "critical";
                 else if (Dm.num(cyborg.health) < Dm.num(cyborg.maxHealth))
                     msgmode = "normal";
-                to_chat(cyborg, span_notice(I18n.T("Self-repair is active in [] mode.", span_boldnotice(msgmode))));
+                to_chat(cyborg, span_notice(I18n.T(Tx.self_repair_is_active_in_mode, span_boldnotice(msgmode))));
             }
         }
         else
@@ -446,7 +447,7 @@ public partial class obj_item_borg_upgrade_piercing_hypospray : obj_item_borg_up
 
         if (!found_hypo)
         {
-            to_chat(user, span_warning(I18n.T("There are no installed hypospray modules to upgrade with piercing!"))); //check to see if any hyposprays were upgraded
+            to_chat(user, span_warning(I18n.T(Tx.there_are_no_installed_hypospray_modules))); //check to see if any hyposprays were upgraded
             return FALSE;
         }
 
@@ -544,7 +545,7 @@ public partial class obj_item_borg_upgrade_defib : obj_item_borg_upgrade
         if (defib_pack != null)
         {
             await defib_pack.deactivate(borg, user);
-            to_chat(user, span_notice(I18n.T("The defibrillator pops out of the chassis as the compact upgrade installs.")));
+            to_chat(user, span_notice(I18n.T(Tx.the_defibrillator_pops_out_of_the_chassi)));
         }
         return await base.action(borg, user);
     }
@@ -611,7 +612,7 @@ public partial class obj_item_borg_upgrade_ai : obj_item_borg_upgrade
             return dot;
         if (Dm.truthy(borg.key)) //You cannot replace a player unless the key is completely removed.
         {
-            to_chat(user, span_warning(I18n.T("Intelligence patterns detected in this []. Aborting.", borg.braintype)));
+            to_chat(user, span_warning(I18n.T(Tx.intelligence_patterns_detected_in_this_a, borg.braintype)));
             return FALSE;
         }
 
@@ -646,7 +647,7 @@ public partial class obj_item_borg_upgrade_expand : obj_item_borg_upgrade
 
         if (Dm.truthy(borg.hasExpanded))
         {
-            to_chat(usr, span_warning(I18n.T("This unit already has an expand module installed!")));
+            to_chat(usr, span_warning(I18n.T(Tx.this_unit_already_has_an_expand_module)));
             return FALSE;
         }
 
@@ -706,7 +707,7 @@ public partial class obj_item_borg_upgrade_rped : obj_item_borg_upgrade
         obj_item_storage_part_replacer_cyborg_small replacer = Dm.locate<obj_item_storage_part_replacer_cyborg_small>(borg.model.modules);
         if (upgrade != null)
         {
-            to_chat(user, span_notice(I18n.T("The old RPED module is now expanded and gets more space")));
+            to_chat(user, span_notice(I18n.T(Tx.the_old_rped_module_is_now_expanded)));
             await replacer.emptyStorage();
             await replacer.forceMove(get_turf(borg));
             qdel(upgrade);
@@ -781,17 +782,17 @@ public partial class obj_item_borg_restart_board : obj_item
             return await base.pre_attack(target, user, modifiers, attack_modifiers);
         if (!Dm.truthy(borgo.opened))
         {
-            to_chat(user, span_warning(I18n.T("You must access the cyborg's internals!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_must_access_the_cyborgs_internals)));
             return await base.pre_attack(target, user, modifiers, attack_modifiers);
         }
         if (Dm.num(borgo.health) < 0)
         {
-            to_chat(user, span_warning(I18n.T("You have to repair the cyborg before using this module!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_have_to_repair_the_cyborg_before)));
             return await base.pre_attack(target, user, modifiers, attack_modifiers);
         }
         if (!Dm.truthy(Dm.bitand(borgo.stat, DEAD)))
         {
-            to_chat(user, span_warning(I18n.T("This cyborg is already operational!")));
+            to_chat(user, span_warning(I18n.T(Tx.this_cyborg_is_already_operational)));
             return await base.pre_attack(target, user, modifiers, attack_modifiers);
         }
 

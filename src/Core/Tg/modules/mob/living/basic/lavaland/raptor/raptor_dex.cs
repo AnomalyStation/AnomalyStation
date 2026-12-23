@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_raptor_raptor_dex;
 
 namespace Anomaly.Core.Tg;
 
@@ -57,7 +58,7 @@ public partial class obj_item_raptor_dex : obj_item
     {
         if (!(target is mob_living_basic_raptor))
             return NONE;
-        context[SCREENTIP_CONTEXT_LMB] = I18n.T("Scan Raptor");
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.scan_raptor);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_components_admin_signal_handler_signal_list;
 
 namespace Anomaly.Core.Tg;
 
@@ -176,7 +177,7 @@ public partial class obj_item_circuit_component_signal_handler : obj_item_circui
         }
         else
             GLOB.integrated_circuit_signal_ids[signal_id] = sanitized_data;
-        balloon_alert(usr, I18n.T("successfully added [][]", signal_id, extra_info));
+        balloon_alert(usr, I18n.T(Tx.successfully_added, signal_id, extra_info));
         return dot;
     }
 }

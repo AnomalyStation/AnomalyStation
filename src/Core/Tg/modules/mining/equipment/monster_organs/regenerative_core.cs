@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_equipment_monster_organs_regenerative_core;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,12 +60,12 @@ public partial class obj_item_organ_monster_core_regenerative_core : obj_item_or
         Waiting.NoSleep(target.add_mood_event("legion_core", typeof(datum_mood_event_healsbadman)));
         if (target != user)
         {
-            target.visible_message(span_notice(I18n.T("[] forces [] to apply []... Black tendrils entangle and reinforce []!", user, target, this, target.p_them())));
+            target.visible_message(span_notice(I18n.T(Tx.forces_to_apply_black_tendrils_entangle, user, target, this, target.p_them())));
             SSblackbox.record_feedback("nested tally", "hivelord_core", 1, Dm.list(Dm.text("[]", type), "used", "other"));
         }
         else
         {
-            to_chat(user, span_notice(I18n.T("You start to smear [] on yourself. Disgusting tendrils hold you together and allow you to keep moving, but for how long?", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_start_to_smear_on_yourself_disgustin, this)));
             SSblackbox.record_feedback("nested tally", "hivelord_core", 1, Dm.list(Dm.text("[]", type), "used", "self"));
         }
         base.apply_to(target, user);

@@ -1,0 +1,14 @@
+no-reagent-selected = no reagent selected!
+not-enough = not enough { $a1 }!
+is-blocked = { $a1 } is blocked!
+unable-to-inject = unable to inject!
+you-feel-a-tiny-prick = You feel a tiny prick!
+you-inject-with-the-injector = You inject { $a1 } with the injector ({ $a2 }).
+unit-injected = { $a1 } unit\s injected
+dispensing = dispensing { $a1 }
+currently-loaded = Currently loaded: { $a1 }. { $a2 }
+currently-loaded-nothing = Currently loaded: nothing.
+alt-click-to-change-transfer-amount-curr = <i>Alt+Click</i> to change transfer amount. Currently set to { $a1 }u.
+this-unit-has-no-beverage-apparatus-this = This unit has no beverage apparatus. This shouldn't be possible. Delete yourself, NOW!
+its-full = it's full!
+unit-poured = { $a1 } unit\s poured

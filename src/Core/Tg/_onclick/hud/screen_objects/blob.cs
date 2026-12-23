@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts._onclick_hud_screen_objects_blob;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,8 +56,8 @@ public partial class atom_movable_screen_blob_jump_to_core : atom_movable_screen
             mob_eye_blob B = hud.mymob as mob_eye_blob;
             if (!Dm.truthy(B.placed))
             {
-                name = I18n.T("Place Blob Core");
-                desc = I18n.T("Attempt to place your blob core at this location.");
+                name = I18n.T(Tx.place_blob_core);
+                desc = I18n.T(Tx.attempt_to_place_your_blob_core_at);
             }
             else
             {
@@ -87,8 +88,8 @@ public partial class atom_movable_screen_blob_blobbernaut : atom_movable_screen_
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = I18n.T("Produce Blobbernaut ([])", BLOBMOB_BLOBBERNAUT_RESOURCE_COST);
-        desc = I18n.T("Produces a strong, smart blobbernaut from a factory blob for [] resources.<br>The factory blob used will become fragile and unable to produce spores.", BLOBMOB_BLOBBERNAUT_RESOURCE_COST);
+        name = I18n.T(Tx.produce_blobbernaut, BLOBMOB_BLOBBERNAUT_RESOURCE_COST);
+        desc = I18n.T(Tx.produces_a_strong_smart_blobbernaut_from, BLOBMOB_BLOBBERNAUT_RESOURCE_COST);
         return dot;
     }
 
@@ -110,8 +111,8 @@ public partial class atom_movable_screen_blob_resource_blob : atom_movable_scree
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = I18n.T("Produce Resource Blob ([])", BLOB_STRUCTURE_RESOURCE_COST);
-        desc = I18n.T("Produces a resource blob for [] resources.<br>Resource blobs will give you resources every few seconds.", BLOB_STRUCTURE_RESOURCE_COST);
+        name = I18n.T(Tx.produce_resource_blob, BLOB_STRUCTURE_RESOURCE_COST);
+        desc = I18n.T(Tx.produces_a_resource_blob_for_resources_r, BLOB_STRUCTURE_RESOURCE_COST);
         return dot;
     }
 
@@ -133,8 +134,8 @@ public partial class atom_movable_screen_blob_node_blob : atom_movable_screen_bl
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = I18n.T("Produce Node Blob ([])", BLOB_STRUCTURE_NODE_COST);
-        desc = I18n.T("Produces a node blob for [] resources.<br>Node blobs will expand and activate nearby resource and factory blobs.", BLOB_STRUCTURE_NODE_COST);
+        name = I18n.T(Tx.produce_node_blob, BLOB_STRUCTURE_NODE_COST);
+        desc = I18n.T(Tx.produces_a_node_blob_for_resources_node, BLOB_STRUCTURE_NODE_COST);
         return dot;
     }
 
@@ -156,8 +157,8 @@ public partial class atom_movable_screen_blob_factory_blob : atom_movable_screen
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = I18n.T("Produce Factory Blob ([])", BLOB_STRUCTURE_FACTORY_COST);
-        desc = I18n.T("Produces a factory blob for [] resources.<br>Factory blobs will produce spores every few seconds.", BLOB_STRUCTURE_FACTORY_COST);
+        name = I18n.T(Tx.produce_factory_blob, BLOB_STRUCTURE_FACTORY_COST);
+        desc = I18n.T(Tx.produces_a_factory_blob_for_resources_fa, BLOB_STRUCTURE_FACTORY_COST);
         return dot;
     }
 
@@ -183,13 +184,13 @@ public partial class atom_movable_screen_blob_readapt_strain : atom_movable_scre
             mob_eye_blob B = hud.mymob as mob_eye_blob;
             if (Dm.truthy(B.free_strain_rerolls))
             {
-                name = I18n.T("[] (FREE)", Dm.initial(this, (atom_movable_screen_blob_readapt_strain p) => p.name));
-                desc = I18n.T("Randomly rerolls your strain for free.");
+                name = I18n.T(Tx.free, Dm.initial(this, (atom_movable_screen_blob_readapt_strain p) => p.name));
+                desc = I18n.T(Tx.randomly_rerolls_your_strain_for_free);
             }
             else
             {
-                name = I18n.T("[] ([])", Dm.initial(this, (atom_movable_screen_blob_readapt_strain p) => p.name), BLOB_POWER_REROLL_COST);
-                desc = I18n.T("Allows you to choose a new strain from [] random choices for [] resources.", BLOB_POWER_REROLL_CHOICES, BLOB_POWER_REROLL_COST);
+                name = I18n.T(Tx.text, Dm.initial(this, (atom_movable_screen_blob_readapt_strain p) => p.name), BLOB_POWER_REROLL_COST);
+                desc = I18n.T(Tx.allows_you_to_choose_a_new_strain, BLOB_POWER_REROLL_CHOICES, BLOB_POWER_REROLL_COST);
             }
         }
         await base.MouseEntered(location, control, @params);
@@ -214,8 +215,8 @@ public partial class atom_movable_screen_blob_relocate_core : atom_movable_scree
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = I18n.T("Relocate Core ([])", BLOB_POWER_RELOCATE_COST);
-        desc = I18n.T("Swaps a node and your core for [] resources.", BLOB_POWER_RELOCATE_COST);
+        name = I18n.T(Tx.relocate_core, BLOB_POWER_RELOCATE_COST);
+        desc = I18n.T(Tx.swaps_a_node_and_your_core_for, BLOB_POWER_RELOCATE_COST);
         return dot;
     }
 

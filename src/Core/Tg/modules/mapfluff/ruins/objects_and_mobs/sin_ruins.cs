@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mapfluff_ruins_objects_and_mobs_sin_ruins;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,12 +26,12 @@ public partial class obj_effect_gluttony : obj_effect //Gluttony's wall: Used in
         {
             if (H.nutrition >= NUTRITION_LEVEL_FAT)
             {
-                H.visible_message(span_warning(I18n.T("[] pushes through []!", H, this)), span_notice(I18n.T("You've seen and eaten worse than this.")));
+                H.visible_message(span_warning(I18n.T(Tx.pushes_through, H, this)), span_notice(I18n.T(Tx.youve_seen_and_eaten_worse_than_this)));
                 return TRUE;
             }
             else
             {
-                to_chat(H, span_warning(I18n.T("You're repulsed by even looking at []. Only a pig could force themselves to go through it.", this)));
+                to_chat(H, span_warning(I18n.T(Tx.youre_repulsed_by_even_looking_at_only, this)));
             }
         }
         if (mover is mob_living_basic_morph)
@@ -58,7 +59,7 @@ public partial class obj_item_knife_envy : obj_item_knife //Envy's knife: Found 
         await H.dna.copy_dna(human_user.dna, Dm.bitor(COPY_DNA_SE, COPY_DNA_SPECIES));
         await human_user.updateappearance(mutcolor_update: 1);
         await human_user.domutcheck();
-        human_user.visible_message(span_warning(I18n.T("[]'s appearance shifts into []'s!", human_user, H)),
-            span_bolddanger(I18n.T("[] think[] [] <i>sooo</i> much better than you. Not anymore, [] won't.", H.p_They(), H.p_s(), H.p_theyre(), H.p_they())));
+        human_user.visible_message(span_warning(I18n.T(Tx.s_appearance_shifts_into_s, human_user, H)),
+            span_bolddanger(I18n.T(Tx.think_sooo_much_better_than_you_not, H.p_They(), H.p_s(), H.p_theyre(), H.p_they())));
     }
 }

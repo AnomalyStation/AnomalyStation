@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_boombox_boombox;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,11 +47,11 @@ public partial class obj_item_boombox : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("The boombox can be worn in hand or on your shoulder. Alt-Right-click to toggle.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_boombox_can_be_worn_in_hand)));
         if (Dm.truthy(tapedeck))
-            Dm.append(ref dot, I18n.T("It has [] inside.", span_bold(Dm.text("[]", tapedeck))));
+            Dm.append(ref dot, I18n.T(Tx.it_has_inside, span_bold(Dm.text("[]", tapedeck))));
         else
-            Dm.append(ref dot, I18n.T("It has no tapedeck inside."));
+            Dm.append(ref dot, I18n.T(Tx.it_has_no_tapedeck_inside));
         return dot;
     }
 
@@ -58,7 +59,7 @@ public partial class obj_item_boombox : obj_item
     public override async DmTask<object> click_alt_secondary(mob user = null)
     {
         swag_mode = Dm.truthy(swag_mode) ? FALSE : TRUE;
-        balloon_alert(user, I18n.T("wearing []", Dm.truthy(swag_mode) ? I18n.T("on shoulder") : I18n.T("in hand")));
+        balloon_alert(user, I18n.T(Tx.wearing, Dm.truthy(swag_mode) ? I18n.T(Tx.on_shoulder) : I18n.T(Tx.in_hand)));
         if (loc == user)
             playsound(user, pickup_sound, 30);
         update_appearance();
@@ -73,19 +74,19 @@ public partial class obj_item_boombox : obj_item
         {
             if (Dm.truthy(tapedeck))
             {
-                balloon_alert(user, I18n.T("eject first!"));
+                balloon_alert(user, I18n.T(Tx.eject_first));
                 return ITEM_INTERACT_BLOCKING;
             }
             obj_item_music_tape tunes = (obj_item_music_tape)tool;
             await user.transferItemToLoc(tunes, this);
             tapedeck = tunes;
-            balloon_alert(user, I18n.T("tape inserted"));
+            balloon_alert(user, I18n.T(Tx.tape_inserted));
             playsound(this, Dm.resource("sound/items/taperecorder/taperecorder_close.ogg"), 50, FALSE);
             return ITEM_INTERACT_SUCCESS;
         }
         if (tool is obj_item_tape)
         {
-            balloon_alert(user, I18n.T("won't fit!"));
+            balloon_alert(user, I18n.T(Tx.wont_fit));
             return ITEM_INTERACT_BLOCKING;
         }
         return await base.item_interaction(user, tool, modifiers, __extra);
@@ -117,9 +118,9 @@ public partial class obj_item_boombox : obj_item
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         object dot = base.add_context(source, context, held_item, user);
-        context[SCREENTIP_CONTEXT_RMB] = I18n.T("Control boombox");
-        context[SCREENTIP_CONTEXT_LMB] = I18n.T("Pick up (Drag)");
-        context[SCREENTIP_CONTEXT_ALT_RMB] = I18n.T("Change worn style");
+        context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.control_boombox);
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.pick_up_drag);
+        context[SCREENTIP_CONTEXT_ALT_RMB] = I18n.T(Tx.change_worn_style);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -154,7 +155,7 @@ public partial class obj_item_boombox : obj_item
         {
             if (!Dm.truthy(tapedeck))
             {
-                balloon_alert(user, I18n.T("no tape!"));
+                balloon_alert(user, I18n.T(Tx.no_tape));
                 return null;
             }
             boombox_audio = tapedeck.song_inside as datum_looping_sound;
@@ -168,7 +169,7 @@ public partial class obj_item_boombox : obj_item
         {
             if (!Dm.truthy(boombox_audio))
             {
-                balloon_alert(user, I18n.T("nothing playing!"));
+                balloon_alert(user, I18n.T(Tx.nothing_playing));
                 return null;
             }
             stop_music(user);

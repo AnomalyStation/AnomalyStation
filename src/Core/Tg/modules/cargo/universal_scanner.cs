@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_universal_scanner;
 
 namespace Anomaly.Core.Tg;
 
@@ -83,19 +84,19 @@ public partial class obj_item_universal_scanner : obj_item
             obj_item_card_id potential_acc = tool as obj_item_card_id;
             if (potential_acc.registered_account == null)
             {
-                to_chat(user, span_warning(I18n.T("This ID card has no account registered!")));
+                to_chat(user, span_warning(I18n.T(Tx.this_id_card_has_no_account_registered)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (payments_acc == potential_acc.registered_account)
             {
-                to_chat(user, span_notice(I18n.T("ID card already registered.")));
+                to_chat(user, span_notice(I18n.T(Tx.id_card_already_registered)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             payments_acc = potential_acc.registered_account;
             playsound(this, Dm.resource("sound/machines/ping.ogg"), 40, TRUE);
-            to_chat(user, span_notice(I18n.T("[] registers the ID card. Tag a wrapped item to create a barcode.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.registers_the_id_card_tag_a_wrapped, this)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -103,7 +104,7 @@ public partial class obj_item_universal_scanner : obj_item
         {
             if (paper_count >= max_paper_count)
             {
-                to_chat(user, span_notice(I18n.T("[]'s paper supply is full.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.s_paper_supply_is_full, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -112,11 +113,11 @@ public partial class obj_item_universal_scanner : obj_item
             if (paper_count >= max_paper_count)
             {
                 paper_count = max_paper_count;
-                to_chat(user, span_notice(I18n.T("[]'s paper supply is now full.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.s_paper_supply_is_now_full, this)));
                 return ITEM_INTERACT_SUCCESS;
             }
 
-            to_chat(user, span_notice(I18n.T("You refill []'s paper supply, you have [] left.", this, paper_count)));
+            to_chat(user, span_notice(I18n.T(Tx.you_refill_s_paper_supply_you_have, this, paper_count)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -131,17 +132,17 @@ public partial class obj_item_universal_scanner : obj_item
         {
             if (paper_count <= 0)
             {
-                to_chat(user, span_warning(I18n.T("You're out of paper!'.")));
+                to_chat(user, span_warning(I18n.T(Tx.youre_out_of_paper)));
                 return dot;
             }
             if (payments_acc == null)
             {
-                to_chat(user, span_warning(I18n.T("You need to swipe [] with an ID card first.", this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_to_swipe_with_an_id, this)));
                 return dot;
             }
             paper_count--;
             playsound(this, Dm.resource("sound/machines/click.ogg"), 40, TRUE);
-            to_chat(user, span_notice(I18n.T("You print a new barcode.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_print_a_new_barcode)));
             obj_item_barcode new_barcode = Dm.@new<obj_item_barcode>(this);
             new_barcode.payments_acc = payments_acc;		// The sticker gets the scanner's registered account.
             new_barcode.cut_multiplier = cut_multiplier;		// Also the registered percent cut.
@@ -151,14 +152,14 @@ public partial class obj_item_universal_scanner : obj_item
         {
             if (loc != user)
             {
-                to_chat(user, span_warning(I18n.T("You must be holding \\the [] to continue!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_must_be_holding_to_continue, this)));
                 return dot;
             }
-            object chosen_price = await tgui_input_number(user, I18n.T("Set price"), I18n.T("Price"), new_custom_price);
+            object chosen_price = await tgui_input_number(user, I18n.T(Tx.set_price), I18n.T(Tx.price), new_custom_price);
             if (!Dm.truthy(chosen_price) || QDELETED(user) || QDELETED(this) || !Dm.truthy(await user.can_perform_action(this, FORBID_TELEKINESIS_REACH)) || loc != user)
                 return dot;
             new_custom_price = Dm.num(chosen_price);
-            to_chat(user, span_notice(I18n.T("[] will now give things a [] [] tag.", this, new_custom_price, MONEY_SYMBOL)));
+            to_chat(user, span_notice(I18n.T(Tx.will_now_give_things_a_tag, this, new_custom_price, MONEY_SYMBOL)));
         }
         return dot;
     }
@@ -169,7 +170,7 @@ public partial class obj_item_universal_scanner : obj_item
         if (Dm.eq(scanning_mode, SCAN_SALES_TAG))
         {
             payments_acc = null;
-            to_chat(user, span_notice(I18n.T("You clear the registered account.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_clear_the_registered_account)));
             return CLICK_ACTION_SUCCESS;
         }
         return CLICK_ACTION_BLOCKING;
@@ -181,11 +182,11 @@ public partial class obj_item_universal_scanner : obj_item
         // !scanning_mode == SCAN_SALES_TAG in tg: ! binds first and the mode is never 0, so this never blocks (kept)
         if (Dm.eq(Dm.truthy(scanning_mode) ? FALSE : TRUE, SCAN_SALES_TAG))
             return CLICK_ACTION_BLOCKING;
-        object potential_cut = await input(user, I18n.T("How much would you like to pay out to the registered card?"), I18n.T("Percentage Profit ([]% - []%)", round(cut_min * 100), round(cut_max * 100)));
+        object potential_cut = await input(user, I18n.T(Tx.how_much_would_you_like_to_pay), I18n.T(Tx.percentage_profit, round(cut_min * 100), round(cut_max * 100)));
         if (!Dm.truthy(potential_cut))
             cut_multiplier = Dm.num(Dm.initial(type, (obj_item_universal_scanner s) => s.cut_multiplier));
         cut_multiplier = clamp(round(Dm.num(potential_cut) / 100, cut_min), cut_min, cut_max);
-        to_chat(user, span_notice(I18n.T("[]% profit will be received if a package with a barcode is sold.", round(cut_multiplier * 100))));
+        to_chat(user, span_notice(I18n.T(Tx.profit_will_be_received_if_a_package, round(cut_multiplier * 100))));
         return CLICK_ACTION_SUCCESS;
     }
 
@@ -193,17 +194,17 @@ public partial class obj_item_universal_scanner : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("It has []/[] available barcodes. Refill with paper.", paper_count, max_paper_count)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_available_barcodes_refill_with_pa, paper_count, max_paper_count)));
 
         if (Dm.eq(scanning_mode, SCAN_SALES_TAG))
         {
-            Dm.append(ref dot, span_notice(I18n.T("Profit split on sale is currently set to []%. <b>Alt-click</b> to change.", round(cut_multiplier * 100))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.profit_split_on_sale_is_currently_set, round(cut_multiplier * 100))));
             if (payments_acc != null)
-                Dm.append(ref dot, span_notice(I18n.T("<b>Ctrl-click</b> to clear the registered account.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.ctrl_click_to_clear_the_registered_accou)));
         }
 
         if (Dm.eq(scanning_mode, SCAN_PRICE_TAG))
-            Dm.append(ref dot, span_notice(I18n.T("The current custom price is set to [] []. <b>Right-click</b> to change.", new_custom_price, MONEY_SYMBOL)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_current_custom_price_is_set_to, new_custom_price, MONEY_SYMBOL)));
         return dot;
     }
 
@@ -215,19 +216,19 @@ public partial class obj_item_universal_scanner : obj_item
     {
         if (Dm.eq(scanning_mode, SCAN_SALES_TAG))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Tag package");
-            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Change price");
-            context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T("Clear target account");
-            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Change payout %"); // tg overwrites its own Alt line (universal_scanner.dm:167)
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.tag_package);
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.change_price);
+            context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.clear_target_account);
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.change_payout); // tg overwrites its own Alt line (universal_scanner.dm:167)
         }
         else if (Dm.eq(scanning_mode, SCAN_PRICE_TAG))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Price item");
-            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Set price");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.price_item);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.set_price);
         }
         else if (Dm.eq(scanning_mode, SCAN_EXPORTS))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Scan for export value");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.scan_for_export_value);
         }
         return CONTEXTUAL_SCREENTIP_SET;
     }
@@ -240,34 +241,34 @@ public partial class obj_item_universal_scanner : obj_item
         foreach (object exported_datum in Dm.each(report.total_amount))
             price += Dm.num(report.total_value[exported_datum]);
 
-        string message = I18n.T("Scanned []", target);
+        string message = I18n.T(Tx.scanned, target);
         bool warning = false;
         if (Dm.truthy(length(target.contents)))
         {
-            message = I18n.T("Scanned [] and its contents", target);
+            message = I18n.T(Tx.scanned_and_its_contents, target);
             if (price != 0)
-                message += I18n.T(", total value: <b>[]</b> []", price, MONEY_NAME);
+                message += I18n.T(Tx.total_value, price, MONEY_NAME);
             else
             {
-                message += I18n.T(", no export values");
+                message += I18n.T(Tx.no_export_values);
                 warning = true;
             }
             if (!Dm.truthy(report.all_contents_scannable))
-                message += I18n.T(" (Undeterminable value detected, final value may differ)");
+                message += I18n.T(Tx.undeterminable_value_detected_final_valu);
             message += ".";
         }
         else
         {
             if (!Dm.truthy(report.all_contents_scannable))
             {
-                message += I18n.T(", unable to determine value.");
+                message += I18n.T(Tx.unable_to_determine_value);
                 warning = true;
             }
             else if (price != 0)
-                message += I18n.T(", value: <b>[]</b> [].", price, MONEY_NAME);
+                message += I18n.T(Tx.value, price, MONEY_NAME);
             else
             {
-                message += I18n.T(", no export value.");
+                message += I18n.T(Tx.no_export_value);
                 warning = true;
             }
         }
@@ -284,11 +285,11 @@ public partial class obj_item_universal_scanner : obj_item
             if (parcel.sticker == null)
                 return;
             obj_item_barcode parcel_code = parcel.sticker;
-            to_chat(user, span_notice(I18n.T("Export barcode detected! This parcel, upon export, will pay out to [], with a []% split to them (already reflected in above recorded value).", parcel_code.payments_acc.account_holder, parcel_code.cut_multiplier * 100)));
+            to_chat(user, span_notice(I18n.T(Tx.export_barcode_detected_this_parcel_upon, parcel_code.payments_acc.account_holder, parcel_code.cut_multiplier * 100)));
         }
 
         if (target is obj_item_barcode our_code)
-            to_chat(user, span_notice(I18n.T("Export barcode detected! This barcode, if attached to a parcel, will pay out to [], with a []% split to them.", our_code.payments_acc.account_holder, our_code.cut_multiplier * 100)));
+            to_chat(user, span_notice(I18n.T(Tx.export_barcode_detected_this_barcode_if, our_code.payments_acc.account_holder, our_code.cut_multiplier * 100)));
 
         if (user is mob_living_carbon_human scan_human)
         {
@@ -297,27 +298,27 @@ public partial class obj_item_universal_scanner : obj_item
                 var scanner_account = scan_human.get_bank_account() as datum_bank_account;
 
                 if (get_area(cube) is not area_shuttle_supply)
-                    to_chat(user, span_warning(I18n.T("Shuttle placement not detected. Handling tip not registered.")));
+                    to_chat(user, span_warning(I18n.T(Tx.shuttle_placement_not_detected_handling)));
 
                 else if (cube.bounty_handler_account != null)
-                    to_chat(user, span_warning(I18n.T("Bank account for handling tip already registered!")));
+                    to_chat(user, span_warning(I18n.T(Tx.bank_account_for_handling_tip_already_re)));
 
                 else if (scanner_account != null)
                 {
                     await cube.AddComponent(typeof(datum_component_pricetag), Dm.list(scanner_account), cube.handler_tip, FALSE);
 
                     cube.bounty_handler_account = scanner_account;
-                    await cube.bounty_handler_account.bank_card_talk(I18n.T("Bank account for []handling tip successfully registered.", price != 0 ? Dm.text("<b>[]</b> [] ", price * cube.handler_tip, MONEY_NAME_SINGULAR) : ""));
+                    await cube.bounty_handler_account.bank_card_talk(I18n.T(Tx.bank_account_for_handling_tip_successful, price != 0 ? Dm.text("<b>[]</b> [] ", price * cube.handler_tip, MONEY_NAME_SINGULAR) : ""));
 
                     foreach (datum_bank_account shareholder in Dm.each<datum_bank_account>(cube.bounty_holder_accounts))
                     {
                         if (shareholder != cube.bounty_handler_account) //No need to send a tracking update to the person scanning it
-                            await shareholder.bank_card_talk(I18n.T("<b>[]</b> was scanned in \\the <b>[]</b> by <b>[] ([])</b>.", cube, get_area(cube), scan_human, scan_human.job));
+                            await shareholder.bank_card_talk(I18n.T(Tx.was_scanned_in_by, cube, get_area(cube), scan_human, scan_human.job));
                     }
                 }
 
                 else
-                    to_chat(user, span_warning(I18n.T("Bank account not detected. Handling tip not registered.")));
+                    to_chat(user, span_warning(I18n.T(Tx.bank_account_not_detected_handling_tip_n)));
             }
         }
     }
@@ -330,7 +331,7 @@ public partial class obj_item_universal_scanner : obj_item
         {
             obj_item selected_target = target as obj_item;
             selected_target.custom_price = new_custom_price;
-            to_chat(user, span_notice(I18n.T("You set the price of [] to [] [].", selected_target, new_custom_price, MONEY_SYMBOL)));
+            to_chat(user, span_notice(I18n.T(Tx.you_set_the_price_of_to, selected_target, new_custom_price, MONEY_SYMBOL)));
         }
     }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_scanners_gas_analyzer;
 
 namespace Anomaly.Core.Tg;
 
@@ -57,15 +58,15 @@ public partial class obj_item_analyzer : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Right-click [] to open the gas reference.", this)));
-        Dm.append(ref dot, span_notice(I18n.T("Alt-click [] to activate the barometer function.", this)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.right_click_to_open_the_gas_reference, this)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_activate_the_barometer_func, this)));
         return dot;
     }
 
     // tg: code/game/objects/items/devices/scanners/gas_analyzer.dm:64  (gaps DV2)
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins to analyze []self with []! The display shows that [] dead!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_to_analyze_self_with_the_display, user, user.p_them(), this, user.p_theyre())));
         return BRUTELOSS;
     }
 
@@ -74,7 +75,7 @@ public partial class obj_item_analyzer : obj_item
     {
         if (Dm.truthy(cooldown))
         {
-            to_chat(user, span_warning(I18n.T("[]'s barometer function is preparing itself.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.s_barometer_function_is_preparing_itself, this)));
             return CLICK_ACTION_BLOCKING;
         }
 
@@ -88,7 +89,7 @@ public partial class obj_item_analyzer : obj_item
 
         if (!Dm.truthy(user_area.outdoors))
         {
-            to_chat(user, span_warning(I18n.T("[]'s barometer function won't work indoors!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.s_barometer_function_wont_work_indoors, this)));
             return CLICK_ACTION_BLOCKING;
         }
 
@@ -106,23 +107,23 @@ public partial class obj_item_analyzer : obj_item
             if ((ongoing_weather.stage == MAIN_STAGE) || (ongoing_weather.stage == WIND_DOWN_STAGE))
             {
                 to_chat(user, span_warning(ongoing_weather.stage == MAIN_STAGE
-                    ? I18n.T("[]'s barometer function can't trace anything while the storm is already here!", this)
-                    : I18n.T("[]'s barometer function can't trace anything while the storm is winding down.", this)));
+                    ? I18n.T(Tx.s_barometer_function_cant_trace_anything, this)
+                    : I18n.T(Tx.s_barometer_function_cant_trace_anything_2, this)));
                 return CLICK_ACTION_BLOCKING;
             }
 
-            to_chat(user, span_notice(I18n.T("The next [] will hit in [].", ongoing_weather.name, butchertime(ongoing_weather.next_hit_time - world.time))));
+            to_chat(user, span_notice(I18n.T(Tx.the_next_will_hit_in, ongoing_weather.name, butchertime(ongoing_weather.next_hit_time - world.time))));
             if (!Dm.truthy(Dm.bitand(ongoing_weather.weather_flags, FUNCTIONAL_WEATHER)))
-                to_chat(user, span_warning(I18n.T("[]'s barometer function says that the next storm will breeze on by.", this)));
+                to_chat(user, span_warning(I18n.T(Tx.s_barometer_function_says_that_the_next, this)));
         }
         else
         {
             object next_hit = SSweather.next_hit_by_zlevel[Dm.text("[]", T.z)];
             float @fixed = Dm.truthy(next_hit) ? Dm.num(timeleft(next_hit)) : -1;
             if (@fixed < 0)
-                to_chat(user, span_warning(I18n.T("[]'s barometer function was unable to trace any weather patterns.", this)));
+                to_chat(user, span_warning(I18n.T(Tx.s_barometer_function_was_unable_to_trace, this)));
             else
-                to_chat(user, span_warning(I18n.T("[]'s barometer function says a storm will land in approximately [].", this, butchertime(@fixed))));
+                to_chat(user, span_warning(I18n.T(Tx.s_barometer_function_says_a_storm_will, this, butchertime(@fixed))));
         }
         cooldown = TRUE;
         _addtimer(Dm.@new<datum_callback>(this, nameof(ping)), cooldown_time, file: "code/game/objects/items/devices/scanners/gas_analyzer.dm", line: 109);
@@ -135,7 +136,7 @@ public partial class obj_item_analyzer : obj_item
         if (isliving(loc))
         {
             mob_living L = loc as mob_living;
-            to_chat(L, span_notice(I18n.T("[]'s barometer function is ready!", this)));
+            to_chat(L, span_notice(I18n.T(Tx.s_barometer_function_is_ready, this)));
         }
         playsound(this, Dm.resource("sound/machines/click.ogg"), 100);
         cooldown = FALSE;
@@ -301,9 +302,9 @@ public static partial class GlobalProcs
         if (!Dm.truthy(silent) && isliving(user))
         {
             playsound(user, SFX_INDUSTRIAL_SCAN, 20, TRUE, -2, TRUE, FALSE);
-            user.visible_message(span_notice(I18n.T("[] uses the analyzer on [] [].", user, icon2html(icon, viewers(user)), target)), span_notice(I18n.T("You use the analyzer on [] [].", icon2html(icon, user), target)));
+            user.visible_message(span_notice(I18n.T(Tx.uses_the_analyzer_on, user, icon2html(icon, viewers(user)), target)), span_notice(I18n.T(Tx.you_use_the_analyzer_on, icon2html(icon, user), target)));
         }
-        Dm.append(message, span_boldnotice(I18n.T("Results of analysis of [] [].", icon2html(icon, user), target)));
+        Dm.append(message, span_boldnotice(I18n.T(Tx.results_of_analysis_of, icon2html(icon, user), target)));
 
         DmList airs = islist(mixture) ? (DmList)mixture : Dm.list(mixture);
         foreach (datum_gas_mixture air in Dm.each_cast<datum_gas_mixture>(airs))
@@ -312,7 +313,7 @@ public static partial class GlobalProcs
             if (airs.len > 1) //not a unary gas mixture
             {
                 float mix_number = airs.Find(air);
-                Dm.append(message, span_boldnotice(I18n.T("Node []", mix_number)));
+                Dm.append(message, span_boldnotice(I18n.T(Tx.node, mix_number)));
                 mix_name += Dm.text(" - Node []", mix_number);
             }
 
@@ -325,24 +326,24 @@ public static partial class GlobalProcs
 
             if (total_moles > 0)
             {
-                Dm.append(message, span_notice(I18n.T("Moles: [] mol", round(total_moles, 0.01f))));
+                Dm.append(message, span_notice(I18n.T(Tx.moles_mol, round(total_moles, 0.01f))));
 
                 DmList cached_gas_name = (DmList)GLOB.meta_gas_info[META_GAS_NAME]; // GAS_META[META_GAS_NAME]
                 foreach ((object id, object amount) in Dm.pairs(air.moles))
                 {
                     float gas_concentration = Dm.num(Dm.div(amount, total_moles));
-                    Dm.append(message, span_notice(I18n.T("[]: [] mol ([] %)", cached_gas_name[id], round(Dm.num(amount), 0.01f), round(gas_concentration * 100, 0.01f))));
+                    Dm.append(message, span_notice(I18n.T(Tx.mol, cached_gas_name[id], round(Dm.num(amount), 0.01f), round(gas_concentration * 100, 0.01f))));
                 }
-                Dm.append(message, span_notice(I18n.T("Temperature: [] &deg;C ([] K)", round(temperature - T0C, 0.01f), round(temperature, 0.01f))));
-                Dm.append(message, span_notice(I18n.T("Volume: [] L", volume)));
-                Dm.append(message, span_notice(I18n.T("Pressure: [] kPa", round(pressure, 0.01f))));
-                Dm.append(message, span_notice(I18n.T("Heat Capacity: [] / K", display_energy(heat_capacity))));
-                Dm.append(message, span_notice(I18n.T("Thermal Energy: []", display_energy(thermal_energy))));
+                Dm.append(message, span_notice(I18n.T(Tx.temperature_c_k, round(temperature - T0C, 0.01f), round(temperature, 0.01f))));
+                Dm.append(message, span_notice(I18n.T(Tx.volume_l, volume)));
+                Dm.append(message, span_notice(I18n.T(Tx.pressure_kpa, round(pressure, 0.01f))));
+                Dm.append(message, span_notice(I18n.T(Tx.heat_capacity_k, display_energy(heat_capacity))));
+                Dm.append(message, span_notice(I18n.T(Tx.thermal_energy, display_energy(thermal_energy))));
             }
             else
             {
-                Dm.append(message, airs.len > 1 ? span_notice(I18n.T("This node is empty!")) : span_notice(I18n.T("[] is empty!", target)));
-                Dm.append(message, span_notice(I18n.T("Volume: [] L", volume))); // don't want to change the order volume appears in, suck it
+                Dm.append(message, airs.len > 1 ? span_notice(I18n.T(Tx.this_node_is_empty)) : span_notice(I18n.T(Tx.is_empty, target)));
+                Dm.append(message, span_notice(I18n.T(Tx.volume_l, volume))); // don't want to change the order volume appears in, suck it
             }
         }
 

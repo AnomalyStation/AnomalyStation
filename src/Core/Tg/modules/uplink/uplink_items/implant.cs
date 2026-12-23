@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_uplink_uplink_items_implant;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class datum_uplink_item_implants_uplink : datum_uplink_item_impla
     public override async DmTask<object> spawn_item(object spawn_path = null, mob user = null, datum_uplink_handler uplink_handler = null, atom_movable source = null)
     {
         obj_item_storage_box_syndie_kit uplink_box = await base.spawn_item(spawn_path, user, uplink_handler, source) as obj_item_storage_box_syndie_kit;
-        uplink_box.name = I18n.T("Uplink Implant Box");
+        uplink_box.name = I18n.T(Tx.uplink_implant_box);
         await Dm.new_async<obj_item_implanter_uplink>(uplink_box, uplink_handler);
         return uplink_box;
     }

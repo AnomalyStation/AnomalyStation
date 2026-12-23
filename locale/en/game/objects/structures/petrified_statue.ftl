@@ -1,0 +1,12 @@
+s-skin-rapidly-turns-to-marble = { $a1 }'s skin rapidly turns to marble!
+your-body-freezes-up-cant-move-cant = Your body freezes up! Can't... move... can't... think...
+you-slowly-come-back-to-your-senses = You slowly come back to your senses. You are in control of yourself again!
+shatters = { $a1 } shatters!
+petrified = petrified { $a1 }
+this-one-seems-a-bit-more-smooth = { $a1 } This one seems a bit more... smooth than a normal brain. Probably'd still work.
+shatters-a-solid-brain-tumbling-out = { $a1 } shatters, a solid brain tumbling out!
+statue-of = statue of { $a1 }
+you-are-an-animate-statue-you-cannot = You are an animate statue. You cannot move when monitored, but are nearly invincible and deadly when unobserved! { $a1 }.
+do-not-harm-your-creator = Do not harm { $a1 }, your creator
+statue-of-a-corgi = statue of a corgi
+if-it-takes-forever-i-will-wait = If it takes forever, I will wait for you...

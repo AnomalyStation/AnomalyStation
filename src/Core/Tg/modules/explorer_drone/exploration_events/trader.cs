@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_explorer_drone_exploration_events_trader;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,20 +31,20 @@ public partial class datum_exploration_event_simple_trader : datum_exploration_e
     public override object get_discovery_message(obj_item_exodrone drone = null)
     {
         if (Dm.truthy(requires_translator) && !Dm.truthy(drone.has_tool(EXODRONE_TOOL_TRANSLATOR)))
-            return I18n.T("You encountered [] but could not understand what they want without a translator.", name);
+            return I18n.T(Tx.you_encountered_but_could_not_understand, name);
         Type want = required_path as Type;
         Type gives = traded_path as Type;
-        return I18n.T("Encountered [] willing to trade [] for []", name, Dm.initial(gives, (obj o) => o.name), Dm.initial(want, (obj o) => o.name));
+        return I18n.T(Tx.encountered_willing_to_trade_for, name, Dm.initial(gives, (obj o) => o.name), Dm.initial(want, (obj o) => o.name));
     }
 
     // tg: code/modules/explorer_drone/exploration_events/trader.dm:27
     public override object get_description(obj_item_exodrone drone = null)
     {
         if (Dm.truthy(requires_translator) && !Dm.truthy(drone.has_tool(EXODRONE_TOOL_TRANSLATOR)))
-            return I18n.T("You encounter [] but cannot understand what they want without a translator.", name);
+            return I18n.T(Tx.you_encounter_but_cannot_understand_what, name);
         Type want = required_path as Type;
         Type gives = traded_path as Type;
-        return I18n.T("You encounter [] willing to trade [] for [] [].", name, Dm.initial(want, (obj o) => o.name), Dm.initial(gives, (obj o) => o.name), Dm.num(amount) > 1 ? I18n.T("[] times", amount) : "");
+        return I18n.T(Tx.you_encounter_willing_to_trade_for, name, Dm.initial(want, (obj o) => o.name), Dm.initial(gives, (obj o) => o.name), Dm.num(amount) > 1 ? I18n.T(Tx.times, amount) : "");
     }
 
     // tg: code/modules/explorer_drone/exploration_events/trader.dm:34
@@ -77,7 +78,7 @@ public partial class datum_exploration_event_simple_trader : datum_exploration_e
     {
         obj trade_good = Dm.locate_type(required_path as Type, drone.contents) as obj;
         obj loot = await Dm.new_async((Type)traded_path) as obj;
-        drone.drone_log__proc(I18n.T("Traded [] for [].", trade_good, loot));
+        drone.drone_log__proc(I18n.T(Tx.traded_for, trade_good, loot));
         qdel(trade_good);
         await drone.try_transfer(loot);
     }
@@ -89,13 +90,13 @@ public partial class datum_exploration_event_simple_trader_flame_card : datum_ex
     // tg: code/modules/explorer_drone/exploration_events/trader.dm:116
     public override object get_discovery_message(obj_item_exodrone drone = null)
     {
-        return I18n.T("Encountered [] willing to customise any ID card you bring them.", name);
+        return I18n.T(Tx.encountered_willing_to_customise_any_id, name);
     }
 
     // tg: code/modules/explorer_drone/exploration_events/trader.dm:119
     public override object get_description(obj_item_exodrone drone = null)
     {
-        return I18n.T("You encounter a local craftsman willing to customise an ID card for you, free of charge.");
+        return I18n.T(Tx.you_encounter_a_local_craftsman_willing);
     }
 
     // tg: code/modules/explorer_drone/exploration_events/trader.dm:122
@@ -104,7 +105,7 @@ public partial class datum_exploration_event_simple_trader_flame_card : datum_ex
         obj_item_card_id card = Dm.locate_type(required_path as Type, drone.contents) as obj_item_card_id;
         card.icon_state = (string)pick(possible_card_states ??= Dm.list("card_flames", "card_carp", "card_rainbow"));
         await card.update_icon(); //Refresh cached helper image
-        drone.drone_log__proc(I18n.T("Let artisan work on [].", card.name));
+        drone.drone_log__proc(I18n.T(Tx.let_artisan_work_on, card.name));
     }
 
     // tg: code/modules/explorer_drone/exploration_events/trader.dm:114  var/static/list/possible_card_states

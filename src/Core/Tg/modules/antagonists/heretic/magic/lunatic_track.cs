@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_lunatic_track;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,7 +28,7 @@ public partial class datum_action_cooldown_lunatic_track : datum_action_cooldown
         var ascended_heretic = lunatic_datum?.ascended_body;
         if (ascended_heretic == null)
         {
-            owner.balloon_alert(owner, I18n.T("what cruel fate, your master is gone..."));
+            owner.balloon_alert(owner, I18n.T(Tx.what_cruel_fate_your_master_is_gone));
             StartCooldown(1 * SECONDS);
             return FALSE;
         }
@@ -35,7 +36,7 @@ public partial class datum_action_cooldown_lunatic_track : datum_action_cooldown
         owner.balloon_alert(owner, get_balloon_message(ascended_heretic));
 
         if (Dm.eq(ascended_heretic.stat, DEAD))
-            to_chat(owner, span_mansus(I18n.T("[] is dead. Weep for the lie has struck out.", ascended_heretic)));
+            to_chat(owner, span_mansus(I18n.T(Tx.is_dead_weep_for_the_lie_has, ascended_heretic)));
 
         StartCooldown();
         await DmTask.CompletedTask;
@@ -48,7 +49,7 @@ public partial class datum_action_cooldown_lunatic_track : datum_action_cooldown
     {
         string balloon_message = generate_balloon_message(tracked_mob);
         if (Dm.eq(tracked_mob.stat, DEAD))
-            balloon_message = I18n.T("they're dead, ") + balloon_message;
+            balloon_message = I18n.T(Tx.theyre_dead) + balloon_message;
 
         return balloon_message;
     }
@@ -67,37 +68,37 @@ public partial class datum_action_cooldown_lunatic_track : datum_action_cooldown
         object dir = get_dir(our_turf, their_turf);
 
         if (dist <= 15)
-            balloon_message = I18n.T("very near, []!", dir2text(dir));
+            balloon_message = I18n.T(Tx.very_near, dir2text(dir));
         else if (dist <= 31)
-            balloon_message = I18n.T("near, []!", dir2text(dir));
+            balloon_message = I18n.T(Tx.near, dir2text(dir));
         else if (dist <= 127)
-            balloon_message = I18n.T("far, []!", dir2text(dir));
+            balloon_message = I18n.T(Tx.far, dir2text(dir));
         else
-            balloon_message = I18n.T("very far!");
+            balloon_message = I18n.T(Tx.very_far);
 
         // Early returns here if we don't need to tell them the z-levels
         if (our_z == their_z)
             return balloon_message;
 
         if (Dm.truthy(is_mining_level(their_z)))
-            return I18n.T("on lavaland!");
+            return I18n.T(Tx.on_lavaland);
 
         if (Dm.truthy(is_away_level(their_z)) || Dm.truthy(is_secret_level(their_z)))
-            return I18n.T("beyond the gateway!");
+            return I18n.T(Tx.beyond_the_gateway);
 
         // We already checked if they are on lavaland or gateway, so if they arent there or on the station we can early return
         if (!Dm.truthy(is_station_level(their_z)))
-            return I18n.T("on another plane!");
+            return I18n.T(Tx.on_another_plane);
 
         // They must be on station because we have checked every other z-level, and since we arent on station we should go there
         if (!Dm.truthy(is_station_level(our_z)))
-            return I18n.T("on station!");
+            return I18n.T(Tx.on_station);
 
         if (our_z > their_z)
-            return I18n.T("below you!");
+            return I18n.T(Tx.below_you);
 
         if (our_z < their_z)
-            return I18n.T("above you!");
+            return I18n.T(Tx.above_you);
 
         return balloon_message;
     }

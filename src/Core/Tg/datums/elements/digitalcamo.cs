@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_digitalcamo;
 
 namespace Anomaly.Core.Tg;
 
@@ -82,7 +83,7 @@ public partial class datum_element_digitalcamo : datum_element
     [SignalHandler]
     public virtual void on_examine(datum source = null, mob M = null, DmList examine_list = null)
     {
-        Dm.append(ref examine_list, span_warning(I18n.T("[] skin seems to be shifting like something is moving below it.", source.p_their())));
+        Dm.append(ref examine_list, span_warning(I18n.T(Tx.skin_seems_to_be_shifting_like_something, source.p_their())));
     }
 
     // tg: code/datums/elements/digitalcamo.dm:45

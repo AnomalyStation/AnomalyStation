@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_clown_items;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,7 +40,7 @@ public partial class obj_item_bikehorn : obj_item
     // tg: code/game/objects/items/clown_items.dm:229
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] solemnly points [] at [] temple! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.solemnly_points_at_temple_it_looks_like, user, this, user.p_their(), user.p_theyre())));
         playsound(this, Dm.resource("sound/items/bikehorn.ogg"), 50, TRUE);
         return BRUTELOSS;
     }
@@ -106,20 +107,20 @@ public partial class obj_item_soap : obj_item
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         float max_uses = Dm.initial(this, (obj_item_soap s) => s.uses);
-        string msg = I18n.T("It looks like it just came out of the package.");
+        string msg = I18n.T(Tx.it_looks_like_it_just_came_out);
         if (uses != max_uses)
         {
             float percentage_left = uses / max_uses;
             if (percentage_left >= 0 && percentage_left <= 0.15f)
-                msg = I18n.T("There's just a tiny bit left of what it used to be, you're not sure it'll last much longer.");
+                msg = I18n.T(Tx.theres_just_a_tiny_bit_left_of);
             else if (percentage_left >= 0.15f && percentage_left <= 0.30f)
-                msg = I18n.T("It's dissolved quite a bit, but there's still some life to it.");
+                msg = I18n.T(Tx.its_dissolved_quite_a_bit_but_theres);
             else if (percentage_left >= 0.30f && percentage_left <= 0.50f)
-                msg = I18n.T("It's past its prime, but it's definitely still good.");
+                msg = I18n.T(Tx.its_past_its_prime_but_its_definitely);
             else if (percentage_left >= 0.50f && percentage_left <= 0.75f)
-                msg = I18n.T("It's started to get a little smaller than it used to be, but it'll definitely still last for a while.");
+                msg = I18n.T(Tx.its_started_to_get_a_little_smaller);
             else
-                msg = I18n.T("It's seen some light use, but it's still pretty fresh.");
+                msg = I18n.T(Tx.its_seen_some_light_use_but_its);
         }
         dot.Add(span_notice(Dm.text("[]", msg)));
         return dot;
@@ -128,8 +129,8 @@ public partial class obj_item_soap : obj_item
     // tg: code/game/objects/items/clown_items.dm:146
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        await user.say(I18n.T(";FFFFFFFFFFFFFFFFUUUUUUUDGE!!"), forced: "soap suicide");
-        user.visible_message(span_suicide(I18n.T("[] lifts [] to [] mouth and gnaws on it furiously, producing a thick froth! []'ll never get that BB gun now!", user, this, user.p_their(), user.p_They())));
+        await user.say(I18n.T(Tx.ffffffffffffffffuuuuuuudge), forced: "soap suicide");
+        user.visible_message(span_suicide(I18n.T(Tx.lifts_to_mouth_and_gnaws_on_it, user, this, user.p_their(), user.p_They())));
         await do_foam(1, this, get_turf(user));
         return TOXLOSS;
     }
@@ -169,7 +170,7 @@ public partial class obj_item_soap : obj_item
     // tg: code/game/objects/items/clown_items.dm:177
     public virtual void noUses(mob user = null)
     {
-        to_chat(user, span_warning(I18n.T("[] crumbles into tiny bits!", this)));
+        to_chat(user, span_warning(I18n.T(Tx.crumbles_into_tiny_bits, this)));
         qdel(this);
     }
 }
@@ -200,7 +201,7 @@ public partial class obj_item_soap_nanotrasen_cyborg : obj_item_soap_nanotrasen
     // tg: code/game/objects/items/clown_items.dm:184
     public override void noUses(mob user = null)
     {
-        to_chat(user, span_warning(I18n.T("[] has ran out of chemicals! Head to a recharger to refill it.", this)));
+        to_chat(user, span_warning(I18n.T(Tx.has_ran_out_of_chemicals_head_to, this)));
     }
 
     // tg: code/game/objects/items/clown_items.dm:187
@@ -263,7 +264,7 @@ public partial class obj_item_soap_omega : obj_item_soap
     // tg: code/game/objects/items/clown_items.dm:136
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is using [] to scrub themselves from the timeline! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_using_to_scrub_themselves_from_the, user, this, user.p_theyre())));
         await Dm.new_async<obj_structure_chrono_field>(user.loc, user);
         return MANUAL_SUICIDE;
     }
@@ -277,7 +278,7 @@ public partial class obj_item_balloon_mallet : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (HAS_TRAIT(user, TRAIT_BALLOON_SUTRA))
-            Dm.append(ref dot, I18n.T("A sacred weapon of the higher castes from the clown planet, used to strike fear into the hearts of their foes. Wield it with care."));
+            Dm.append(ref dot, I18n.T(Tx.a_sacred_weapon_of_the_higher_castes));
         return dot;
     }
 

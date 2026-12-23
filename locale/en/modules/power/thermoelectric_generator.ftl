@@ -1,0 +1,12 @@
+open-the-panel = open the panel!
+secure = secure
+unsecure = unsecure
+circulators-updated = circulators updated
+anchor-it-down = anchor it down!
+panel = panel { $a1 }
+open = open
+closed = closed
+unable-to-connect-to-the-power-network = Unable to connect to the power network!
+unable-to-locate-any-parts-multitool-the = Unable to locate any parts! Multitool the machine to sync to nearby parts.
+unable-to-locate-cold-circulator = Unable to locate cold circulator!
+unable-to-locate-hot-circulator = Unable to locate hot circulator!

@@ -44,6 +44,27 @@ internal static class MenuStyle
     private sealed class RoleFaces
     {
         public readonly FontVariation Body = Face(), Bold = Face(), Italic = Face(), BoldItalic = Face();
+
+        public void SetBase(Font font)
+        {
+            foreach (FontVariation face in new[] { Body, Bold, Italic, BoldItalic })
+            {
+                face.BaseFont = font;
+                face.Fallbacks = FallbacksOf(font);
+            }
+        }
+    }
+
+    // A variation's own fallbacks are asked before its base font's: the base's come first here, so a letter a pixel face lacks (Cyrillic) is
+    // drawn by its pixel fallback, not by the engine's smooth font.
+    private static Godot.Collections.Array<Font> FallbacksOf(Font font)
+    {
+        var fallbacks = new Godot.Collections.Array<Font>();
+        if (font != ThemeDB.FallbackFont)
+            foreach (Font fallback in font.Fallbacks)
+                fallbacks.Add(fallback);
+        fallbacks.Add(ThemeDB.FallbackFont);
+        return fallbacks;
     }
 
     private static readonly RoleFaces[] Roles = FontRoles.All.Select(_ => new RoleFaces()).ToArray();
@@ -94,7 +115,7 @@ internal static class MenuStyle
             return;
         }
         RoleFaces faces = Roles[(int)role];
-        faces.Body.BaseFont = faces.Bold.BaseFont = faces.Italic.BaseFont = faces.BoldItalic.BaseFont = BaseOf(role, RoleFonts[(int)role]);
+        faces.SetBase(BaseOf(role, RoleFonts[(int)role]));
     }
 
     /// <summary>Takes the player's fonts (null: every role's default); open menus and windows redraw in them.</summary>
@@ -108,7 +129,7 @@ internal static class MenuStyle
                 continue;
             RoleFonts[(int)role] = name;
             RoleFaces faces = Roles[(int)role];
-            faces.Body.BaseFont = faces.Bold.BaseFont = faces.Italic.BaseFont = faces.BoldItalic.BaseFont = BaseOf(role, name);
+            faces.SetBase(BaseOf(role, name));
             changed = true;
         }
         if (!changed)
@@ -278,7 +299,7 @@ internal static class MenuStyle
             face.FixedSize = pixel == MaptextFont.Pixellari ? 16 : 8;
             face.FixedSizeScaleMode = TextServer.FixedSizeScaleMode.IntegerOnly;
             face.Oversampling = 1f;
-            face.Fallbacks = new Godot.Collections.Array<Font> { ThemeDB.FallbackFont };
+            face.Fallbacks = FallbacksOf(face);
             if (bold)
                 HudBolds.Add(face);
         }

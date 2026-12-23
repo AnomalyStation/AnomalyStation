@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_plant_genes;
 
 namespace Anomaly.Core.Tg;
 
@@ -314,7 +315,7 @@ public partial class datum_plant_gene_trait_squash : datum_plant_gene_trait
             misc_smudge.color = "#82b900";
         }
 
-        plant.visible_message(span_warning(I18n.T("[] is squashed.", plant)), span_hear(I18n.T("You hear a smack.")));
+        plant.visible_message(span_warning(I18n.T(Tx.is_squashed, plant)), span_hear(I18n.T(Tx.you_hear_a_smack)));
         if (Dm.truthy(plant._listen_lookup?[COMSIG_PLANT_ON_SQUASH]))
             plant._SendSignal(COMSIG_PLANT_ON_SQUASH, Dm.list(plant, target));
 
@@ -398,7 +399,7 @@ public partial class datum_plant_gene_trait_cell_charge : datum_plant_gene_trait
     [SignalHandler]
     public virtual void recharge_cells(obj_item our_plant = null, mob_living eater = null, mob feeder = null)
     {
-        to_chat(eater, span_notice(I18n.T("You feel energized as you bite into [].", our_plant)));
+        to_chat(eater, span_notice(I18n.T(Tx.you_feel_energized_as_you_bite_into, our_plant)));
         bool batteries_recharged = false;
         obj_item_seeds our_seed = our_plant.get_plant_seed() as obj_item_seeds;
         foreach (obj_item_stock_parts_power_store found_cell in Dm.each<obj_item_stock_parts_power_store>(assoc_to_values(eater.get_all_cells() as DmList)))
@@ -414,7 +415,7 @@ public partial class datum_plant_gene_trait_cell_charge : datum_plant_gene_trait
             }
         }
         if (batteries_recharged)
-            to_chat(eater, span_notice(I18n.T("Your batteries are recharged!")));
+            to_chat(eater, span_notice(I18n.T(Tx.your_batteries_are_recharged)));
     }
 }
 
@@ -524,7 +525,7 @@ public partial class datum_plant_gene_trait_teleport : datum_plant_gene_trait
         obj_item_seeds our_seed = our_plant.get_plant_seed() as obj_item_seeds;
         float teleport_radius = Dm.max(Dm.round(Dm.num(our_seed.potency) / 10), 1);
         turf T = get_turf(target);
-        to_chat(target, span_warning(I18n.T("You slip through spacetime!")));
+        to_chat(target, span_warning(I18n.T(Tx.you_slip_through_spacetime)));
         Waiting.NoSleep(do_teleport(target, T, teleport_radius, channel: TELEPORT_CHANNEL_BLUESPACE));
         if (prob(50))
         {
@@ -619,11 +620,11 @@ public partial class datum_plant_gene_trait_battery : datum_plant_gene_trait
         obj_item_seeds our_seed = our_plant.get_plant_seed() as obj_item_seeds;
         if (!Dm.truthy(Waiting.NoSleep(cabling.use(cables_needed_per_battery))))
         {
-            to_chat(user, span_warning(I18n.T("You need five lengths of cable to make a [] battery!", our_plant)));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_five_lengths_of_cable_to, our_plant)));
             return;
         }
 
-        to_chat(user, span_notice(I18n.T("You add some cable to [] and slide it inside the battery encasing.", our_plant)));
+        to_chat(user, span_notice(I18n.T(Tx.you_add_some_cable_to_and_slide, our_plant)));
         obj_item_stock_parts_power_store_cell_potato pocell = Dm.@new<obj_item_stock_parts_power_store_cell_potato>(user.loc);
         pocell.icon = our_plant.icon; // Just in case the plant icons get spread out in different files eventually, this trait won't cause error sprites (also yay downstreams)
         pocell.icon_state = our_plant.icon_state;
@@ -680,7 +681,7 @@ public partial class datum_plant_gene_trait_stinging : datum_plant_gene_trait
         {
             float injecting_amount = Dm.max(1, Dm.num(our_seed.potency) * 0.2f); // Minimum of 1, max of 20
             Waiting.NoSleep(plant_reagents.trans_to(living_target, injecting_amount, methods: INJECT));
-            to_chat(target, span_danger(I18n.T("You are pricked by []!", our_plant)));
+            to_chat(target, span_danger(I18n.T(Tx.you_are_pricked_by, our_plant)));
             log_combat(our_plant, living_target, Dm.text("pricked and attempted to inject reagents from [] to []. Last touched by: [].", our_plant, living_target, our_plant.fingerprintslast));
             our_plant.investigate_log(Dm.text("pricked and injected [] and injected [] reagents at []. Last touched by: [].", key_name(living_target), injecting_amount, AREACOORD(living_target), our_plant.fingerprintslast), INVESTIGATE_BOTANY);
         }
@@ -807,7 +808,7 @@ public partial class datum_plant_gene_trait_invasive : datum_plant_gene_trait
         {
             if (target_tray.myseed.type == origin_tray.myseed.type && target_tray.plant_status != HYDROTRAY_PLANT_DEAD)
                 return FALSE; // It should not destroy its own kind.
-            target_tray.visible_message(span_warning(I18n.T("The [] is overtaken by []!", target_tray.myseed.plantname, origin_tray.myseed.plantname)));
+            target_tray.visible_message(span_warning(I18n.T(Tx.the_is_overtaken_by, target_tray.myseed.plantname, origin_tray.myseed.plantname)));
             qdel(target_tray.myseed);
             target_tray.myseed = null;
         }
@@ -817,7 +818,7 @@ public partial class datum_plant_gene_trait_invasive : datum_plant_gene_trait
         target_tray.lastcycle = world.time;
         target_tray.set_weedlevel(0, update_icon: FALSE); // Reset
         target_tray.set_pestlevel(0); // Reset
-        target_tray.visible_message(span_warning(I18n.T("The [] spreads!", origin_tray.myseed.plantname)));
+        target_tray.visible_message(span_warning(I18n.T(Tx.the_spreads, origin_tray.myseed.plantname)));
         if (target_tray.myseed != null)
             target_tray.name = Dm.text("[] ([])", Dm.initial(target_tray, (atom a) => a.name), target_tray.myseed.plantname);
         else
@@ -922,7 +923,7 @@ public partial class datum_plant_gene_trait_plant_laughter : datum_plant_gene_tr
     [SignalHandler]
     public virtual void laughter(obj_item our_plant = null, atom target = null)
     {
-        our_plant.audible_message(span_notice(I18n.T("[] lets out burst of laughter.", our_plant)));
+        our_plant.audible_message(span_notice(I18n.T(Tx.lets_out_burst_of_laughter, our_plant)));
         playsound(our_plant, pick(sounds), 100, FALSE, SHORT_RANGE_SOUND_EXTRARANGE);
     }
 }
@@ -1005,7 +1006,7 @@ public partial class datum_plant_gene_trait_chem_heating : datum_plant_gene_trai
     {
         datum_reagents holder = our_plant.reagents as datum_reagents;
         float num_nutriment = Dm.num(holder.get_reagent_amount(typeof(datum_reagent_consumable_nutriment)));
-        our_plant.visible_message(span_notice(I18n.T("[] releases freezing air, consuming its nutriments to heat its contents.", our_plant)));
+        our_plant.visible_message(span_notice(I18n.T(Tx.releases_freezing_air_consuming_its_nutr, our_plant)));
         Waiting.NoSleep(holder.remove_reagent(typeof(datum_reagent_consumable_nutriment), num_nutriment));
         holder.chem_temp = Dm.min(1000, (Dm.num(holder.chem_temp) + num_nutriment * 25));
         Waiting.NoSleep(holder.handle_reactions());
@@ -1037,7 +1038,7 @@ public partial class datum_plant_gene_trait_chem_cooling : datum_plant_gene_trai
     {
         datum_reagents holder = our_plant.reagents as datum_reagents;
         float num_nutriment = Dm.num(holder.get_reagent_amount(typeof(datum_reagent_consumable_nutriment)));
-        our_plant.visible_message(span_notice(I18n.T("[] releases a blast of hot air, consuming its nutriments to cool its contents.", our_plant)));
+        our_plant.visible_message(span_notice(I18n.T(Tx.releases_a_blast_of_hot_air_consuming, our_plant)));
         Waiting.NoSleep(holder.remove_reagent(typeof(datum_reagent_consumable_nutriment), num_nutriment));
         holder.chem_temp = Dm.max(3, (Dm.num(holder.chem_temp) + num_nutriment * -5));
         Waiting.NoSleep(holder.handle_reactions());

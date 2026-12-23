@@ -1,0 +1,17 @@
+places-onto = { $a1 } places { $a2 } onto { $a3 }.
+you-place-onto = You place { $a1 } onto { $a2 }.
+is-buckled-to = { $a1 } is buckled to { $a2 }!
+you-need-a-better-grip-to-do = You need a better grip to do that!
+begins-to-place-onto = { $a1 } begins to place { $a2 } onto { $a3 }...
+expertly = {" "}expertly
+quickly = {" "}quickly
+begins-to-place-onto-2 = { $a1 } begins to{ $a2 } place { $a3 } onto { $a4 }...
+throwing-onto-the-table-might-hurt-them = Throwing { $a1 } onto the table might hurt them!
+slams-onto = { $a1 } slams { $a2 } onto \the { $a3 }!
+slams-you-onto = { $a1 } slams you onto \the { $a2 }!
+smashes-s-against = { $a1 } smashes { $a2 }'s { $a3 } against \the { $a4 }!
+smashes-your-against = { $a1 } smashes your { $a2 } against \the { $a3 }
+shoves-onto = { $a1 } shoves { $a2 } onto \the { $a3 }!
+youre-shoved-onto-by = You're shoved onto \the { $a1 } by { $a2 }!
+you-hear-aggressive-shuffling-followed-b = You hear aggressive shuffling followed by a loud thud!
+you-shove-onto = You shove { $a1 } onto \the { $a2 }!

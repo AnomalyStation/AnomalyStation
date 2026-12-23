@@ -1,0 +1,9 @@
+this-geyser-has-already-been-discovered = This geyser has already been discovered!
+you-discovered-the-geyser-and-mark-it = You discovered the geyser and mark it on the GPS system!
+mining-points-have-been-paid-out = { $a1 } mining points have been paid out!
+the-plunger-slams-into-s-face = The plunger slams into { $a1 }'s face!
+the-plunger-suctions-to-your-face = The plunger suctions to your face!
+you-set-the-plunger-to-plunger-mode = You set the plunger to 'Plunger Mode'.
+you-set-the-plunger-to-layer-mode = You set the plunger to 'Layer Mode'.
+select-a-layer = Select a layer
+layer = Layer

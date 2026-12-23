@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_wizard_minion;
 
 namespace Anomaly.Core.Tg;
 
@@ -60,8 +61,8 @@ public partial class datum_antagonist_wizard_minion : datum_antagonist
             return;
         var custom_objective = Dm.@new<datum_objective_custom>();
         custom_objective.owner = owner;
-        custom_objective.name = I18n.T("Serve []", wiz_team.master_wizard?.owner);
-        custom_objective.explanation_text = I18n.T("Serve []", wiz_team.master_wizard?.owner);
+        custom_objective.name = I18n.T(Tx.serve, wiz_team.master_wizard?.owner);
+        custom_objective.explanation_text = I18n.T(Tx.serve, wiz_team.master_wizard?.owner);
         objectives.Add(custom_objective);
     }
 

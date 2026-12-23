@@ -1,0 +1,13 @@
+splatters-with-disgusting-tendrils-pull = { $a1 } splatters { $a2 } with { $a3 }... Disgusting tendrils pull { $a4 } wounds shut!
+you-smear-on-yourself-disgusting-tendril = You smear { $a1 } on yourself. Disgusting tendrils pull your wounds closed.
+splatters-with-and-it-springs-into-horri = { $a1 } splatters { $a2 } with { $a3 }... and it springs into horrible life!
+you-feel-a-bit-better = You feel a bit better.
+your-chest-spasms = Your chest spasms!
+you-feel-weak = You feel weak.
+something-flexes-under-your-skin = Something flexes under your skin.
+your-muscles-ache = Your muscles ache.
+something-is-moving-under-your-skin = Something is moving under your skin!
+black-tendrils-burst-from-s-flesh-coveri = Black tendrils burst from { $a1 }'s flesh, covering them in amorphous flesh!
+theres-an-enormous-tumour-in-s = There's an enormous tumour in { $a1 }'s { $a2 }!
+its-tendrils-seem-to-twitch-towards-the = Its tendrils seem to twitch towards the light.
+its-pulsing-tendrils-reach-all-throughou = Its pulsing tendrils reach all throughout the body.

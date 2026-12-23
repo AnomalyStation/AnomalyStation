@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_restaurant_generic_venues;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class datum_venue_restaurant : datum_venue
     public override object order_food_line(object order = null)
     {
         Type object_to_order = order as Type;
-        return I18n.T("I'll take \\a []", Dm.initial(object_to_order, (obj_item i) => i.name));
+        return I18n.T(Tx.ill_take, Dm.initial(object_to_order, (obj_item i) => i.name));
     }
 
     // tg: code/modules/food_and_drinks/restaurant/generic_venues.dm:45
@@ -59,8 +60,8 @@ public partial class datum_venue_restaurant : datum_venue
             return null;
 
         customer_pawn.visible_message(
-            span_danger(I18n.T("[] pushes [] into their mouth-shaped hole!", customer_pawn, order_item)),
-            span_danger(I18n.T("You push [] into your mouth-shaped hole.", order_item))
+            span_danger(I18n.T(Tx.pushes_into_their_mouth_shaped_hole, customer_pawn, order_item)),
+            span_danger(I18n.T(Tx.you_push_into_your_mouth_shaped_hole, order_item))
         );
         playsound(customer_pawn, Dm.resource("sound/items/eatfood.ogg"), rand(10, 50), TRUE);
         qdel(order_item);

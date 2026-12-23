@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_keybindings_bindings_client;
 
 namespace Anomaly.Core.Tg;
 
@@ -57,7 +58,7 @@ public partial class client : datum
             }
             else
             {
-                to_chat(this, span_userdanger(I18n.T("Flooding keysends! This could have been caused by lag, or due to a plugged-in game controller. You have been disconnected from the server automatically.")));
+                to_chat(this, span_userdanger(I18n.T(Tx.flooding_keysends_this_could_have_been_c)));
                 log_admin(Dm.text("Client [] was just autokicked for flooding keysends; likely abuse but potentially lagspike.", ckey));
                 message_admins(Dm.text("Client [] was just autokicked for flooding keysends; likely abuse but potentially lagspike.", ckey));
                 qdel(this);
@@ -68,7 +69,7 @@ public partial class client : datum
         ///Check if the key is short enough to even be a real key
         if (LAZYLEN(_key) > MAX_KEYPRESS_COMMANDLENGTH)
         {
-            to_chat(this, span_userdanger(I18n.T("Invalid KeyDown detected! You have been disconnected from the server automatically.")));
+            to_chat(this, span_userdanger(I18n.T(Tx.invalid_keydown_detected_you_have_been_d)));
             log_admin(Dm.text("Client [] just attempted to send an invalid keypress. Keymessage was over [] characters, autokicking due to likely abuse.", ckey, MAX_KEYPRESS_COMMANDLENGTH));
             message_admins(Dm.text("Client [] just attempted to send an invalid keypress. Keymessage was over [] characters, autokicking due to likely abuse.", ckey, MAX_KEYPRESS_COMMANDLENGTH));
             qdel(this);

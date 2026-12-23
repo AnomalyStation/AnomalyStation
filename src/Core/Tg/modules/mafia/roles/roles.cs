@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mafia_roles_roles;
 
 namespace Anomaly.Core.Tg;
 
@@ -99,7 +100,7 @@ public partial class datum_mafia_role : datum
         }
         if (mafia_game_controller.phase == MAFIA_PHASE_NIGHT)
             return;
-        string message = I18n.T("[]: []", source, html_decode(speech_args[SPEECH_MESSAGE]));
+        string message = I18n.T(Tx.text, source, html_decode(speech_args[SPEECH_MESSAGE]));
         mafia_game_controller.send_message(message, log_only: TRUE);
     }
 
@@ -108,7 +109,7 @@ public partial class datum_mafia_role : datum
     [SignalHandler]
     public virtual object handle_speech_dead(datum source = null, object message = null)
     {
-        string message_sent = span_changeling(I18n.T("<b>\\[DEAD CHAT\\] []</b>: []", source, message));
+        string message_sent = span_changeling(I18n.T(Tx.dead_chat, source, message));
         mafia_game_controller.send_message(message_sent, team: MAFIA_TEAM_DEAD);
         return MOB_DEADSAY_SIGNAL_INTERCEPT;
     }
@@ -160,21 +161,21 @@ public partial class datum_mafia_role : datum
     {
         mafia_alert = Dm.@new<atom_movable_screen_mafia_popup>(body, this);
         Dm.output_to(body, sound(Dm.resource("sound/ambience/misc/ambifailure.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
-        to_chat(body, span_danger(I18n.T("You are the [].", name)));
+        to_chat(body, span_danger(I18n.T(Tx.you_are_the, name)));
         to_chat(body, span_danger(Dm.text("[]", desc)));
         switch (Dm.num(team))
         {
             case MAFIA_TEAM_MAFIA:
-                to_chat(body, span_danger(I18n.T("You and your co-conspirators win if you outnumber crewmembers.")));
+                to_chat(body, span_danger(I18n.T(Tx.you_and_your_co_conspirators_win_if)));
                 break;
             case MAFIA_TEAM_TOWN:
-                to_chat(body, span_danger(I18n.T("You are a crewmember. Find out and lynch the changelings!")));
+                to_chat(body, span_danger(I18n.T(Tx.you_are_a_crewmember_find_out_and)));
                 break;
             case MAFIA_TEAM_SOLO:
-                to_chat(body, span_danger(I18n.T("You are not aligned to town or mafia. Accomplish your own objectives!")));
+                to_chat(body, span_danger(I18n.T(Tx.you_are_not_aligned_to_town_or)));
                 break;
         }
-        to_chat(body, I18n.T("<span class='warningplain'><b>Be sure to read <a href=\"https://tgstation13.org/wiki/Mafia\">the wiki page</a> to learn more, if you have no idea what's going on.</b></span>"));
+        to_chat(body, I18n.T(Tx.be_sure_to_read_the_wiki_page));
     }
 
     // tg: code/modules/mafia/roles/roles.dm:172
@@ -184,7 +185,7 @@ public partial class datum_mafia_role : datum
         if (Dm.truthy(Dm.bitand(role_flags, ROLE_REVEALED)))
             return;
         if (Dm.truthy(verbose))
-            game.send_message(I18n.T("<span class='big bold notice'>It is revealed that the true role of [] [] []!</span>", body, game_status == MAFIA_ALIVE ? I18n.T("is") : I18n.T("was"), name));
+            game.send_message(I18n.T(Tx.it_is_revealed_that_the_true_role, body, game_status == MAFIA_ALIVE ? I18n.T(Tx.@is) : I18n.T(Tx.was), name));
         DmList oldoutfit = body.get_equipped_items() as DmList;
         foreach (object thing in Dm.each(oldoutfit))
             qdel(thing);
@@ -209,22 +210,22 @@ public partial class datum_mafia_role : datum
         switch (Dm.num(team))
         {
             case MAFIA_TEAM_TOWN:
-                team_desc = I18n.T("Town");
+                team_desc = I18n.T(Tx.town);
                 team_span = "nicegreen";
                 break;
             case MAFIA_TEAM_MAFIA:
-                team_desc = I18n.T("Mafia");
+                team_desc = I18n.T(Tx.mafia);
                 team_span = "red";
                 break;
             case MAFIA_TEAM_SOLO:
-                team_desc = I18n.T("Nobody");
+                team_desc = I18n.T(Tx.nobody);
                 team_span = "comradio";
                 the = false;
                 break;
         }
-        Dm.append(ref result, span_notice(I18n.T("The [] is aligned with []<span class='[]'>[]</span>", span_bold(Dm.text("[]", name)), the ? I18n.T("the ") : "", team_span, team_desc)));
+        Dm.append(ref result, span_notice(I18n.T(Tx.the_is_aligned_with, span_bold(Dm.text("[]", name)), the ? I18n.T(Tx.the) : "", team_span, team_desc)));
         Dm.append(ref result, Dm.text("<span class='bold notice'>\"[]\"</span>", Dm.initial(this, (datum_mafia_role r) => r.desc)));
-        Dm.append(ref result, span_notice(I18n.T("[] wins when they []", name, win_condition)));
+        Dm.append(ref result, span_notice(I18n.T(Tx.wins_when_they, name, win_condition)));
         to_chat(clueless, result.Join("</br>"));
     }
 }

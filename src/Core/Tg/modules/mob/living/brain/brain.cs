@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_brain_brain;
 
 namespace Anomaly.Core.Tg;
 
@@ -82,7 +83,7 @@ public partial class mob_living_brain : mob_living
     // tg: code/modules/mob/living/brain/brain.dm:46
     public override object get_visible_suicide_message()
     {
-        return I18n.T("[]'s brain is growing dull and lifeless. [] look[] like [] lost the will to live.", this, p_They(), p_s(), p_theyve());
+        return I18n.T(Tx.s_brain_is_growing_dull_and_lifeless, this, p_They(), p_s(), p_theyve());
     }
 
     // we don't really care about applying damage to the brain mob and is just needless work.

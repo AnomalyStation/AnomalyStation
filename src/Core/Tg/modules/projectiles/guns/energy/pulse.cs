@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_energy_pulse;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,7 +40,7 @@ public partial class obj_item_gun_energy_pulse_prize : obj_item_gun_energy_pulse
         log_game(Dm.text("A pulse rifle prize has been created at []", AREACOORD(T)));
 
         notify_ghosts(
-            I18n.T("Someone won a pulse rifle as a prize!"),
+            I18n.T(Tx.someone_won_a_pulse_rifle_as_a),
             source: this,
             header: "Pulse rifle prize"
         );
@@ -63,7 +64,7 @@ public partial class obj_item_gun_energy_pulse_destroyer : obj_item_gun_energy_p
     // tg: code/modules/projectiles/guns/energy/pulse.dm:73
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        to_chat(user, span_danger(I18n.T("[] has three settings, and they are all DESTROY.", name)));
+        to_chat(user, span_danger(I18n.T(Tx.has_three_settings_and_they_are_all, name)));
         return null;
     }
 }

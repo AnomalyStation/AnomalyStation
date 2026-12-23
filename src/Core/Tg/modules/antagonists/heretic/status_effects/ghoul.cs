@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_status_effects_ghoul;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,13 +38,13 @@ public partial class datum_status_effect_ghoul : datum_status_effect
         if (linked_alert == null)
             return dot;
         if (master_mind != null)
-            linked_alert.desc = Dm.add(linked_alert.desc, I18n.T(" You are an eldritch monster reanimated to serve its master, [].", master_mind)) as string;
+            linked_alert.desc = Dm.add(linked_alert.desc, I18n.T(Tx.you_are_an_eldritch_monster_reanimated_t, master_mind)) as string;
         if (Dm.isnum(new_max_health))
         {
             if (Dm.num(new_max_health) > Dm.initial(new_owner, (mob_living p) => p.maxHealth))
-                linked_alert.desc = Dm.add(linked_alert.desc, I18n.T(" You are stronger in this form.")) as string;
+                linked_alert.desc = Dm.add(linked_alert.desc, I18n.T(Tx.you_are_stronger_in_this_form)) as string;
             else
-                linked_alert.desc = Dm.add(linked_alert.desc, I18n.T(" You are more fragile in this form.")) as string;
+                linked_alert.desc = Dm.add(linked_alert.desc, I18n.T(Tx.you_are_more_fragile_in_this_form)) as string;
         }
         return dot;
     }

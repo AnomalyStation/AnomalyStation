@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_client_client_procs;
 
 namespace Anomaly.Core.Tg;
 
@@ -124,7 +125,7 @@ public partial class client : datum
             last_message_count++;
             if (last_message_count >= SPAM_TRIGGER_AUTOMUTE)
             {
-                to_chat(this, span_danger(I18n.T("You have exceeded the spam filter limit for identical messages. A mute was automatically applied for the current round. Contact admins to request its removal.")));
+                to_chat(this, span_danger(I18n.T(Tx.you_have_exceeded_the_spam_filter_limit)));
                 // tg: :225
                 cmd_admin_mute(this, Dm.num(mute_type), 1);
                 return TRUE;
@@ -132,8 +133,8 @@ public partial class client : datum
             if (last_message_count >= SPAM_TRIGGER_WARNING)
             {
                 //"auto-ban" sends the message that the cold and uncaring gamecode has been designed to quiash you like a bug in short measure should you continue, and it's quite intentional that the user isn't told exactly what that entails.
-                to_chat(this, span_userdanger(I18n.T("You are nearing the auto-ban limit for identical messages.")));
-                mob.balloon_alert(mob, I18n.T("stop spamming!"));
+                to_chat(this, span_userdanger(I18n.T(Tx.you_are_nearing_the_auto_ban_limit)));
+                mob.balloon_alert(mob, I18n.T(Tx.stop_spamming));
                 return FALSE;
             }
         }
@@ -340,11 +341,11 @@ public partial class client : datum
         if (Dm.@in(num2text(byond_build), GLOB.blacklisted_builds))
         {
             log_access(Dm.text("Failed login: [] - blacklisted BYOND version", key));
-            to_chat_immediate(this, span_userdanger(I18n.T("Your version of BYOND is blacklisted.")));
-            to_chat_immediate(this, span_danger(I18n.T("BYOND build [] ([].[]) has been blacklisted for the following reason: [].", byond_build, byond_version, byond_build, GLOB.blacklisted_builds[num2text(byond_build)])));
-            to_chat_immediate(this, span_danger(I18n.T("Please download a new version of BYOND. If [] is the latest, you can go to <a href=\"https://secure.byond.com/download/build\">BYOND's website</a> to download other versions.", byond_build)));
+            to_chat_immediate(this, span_userdanger(I18n.T(Tx.your_version_of_byond_is_blacklisted)));
+            to_chat_immediate(this, span_danger(I18n.T(Tx.byond_build_has_been_blacklisted_for_the, byond_build, byond_version, byond_build, GLOB.blacklisted_builds[num2text(byond_build)])));
+            to_chat_immediate(this, span_danger(I18n.T(Tx.please_download_a_new_version_of_byond, byond_build)));
             if (Dm.truthy(connecting_admin))
-                to_chat_immediate(this, I18n.T("As an admin, you are being allowed to continue using this version, but please consider changing BYOND versions."));
+                to_chat_immediate(this, I18n.T(Tx.as_an_admin_you_are_being_allowed));
             else
             {
                 qdel(this);
@@ -384,11 +385,11 @@ public partial class client : datum
             else
             {
                 // If the CID is not ignored, notify the player with the pop-up.
-                string dupe_login_message = I18n.T("Your ComputerID has already logged in with another key this round, please log out of this one NOW or risk being banned!");
+                string dupe_login_message = I18n.T(Tx.your_computerid_has_already_logged_in_wi);
                 // Notify admins if the connecting player's CID is a duplicate of another player's CID
                 if (Dm.truthy(alert_admin_multikey))
                 {
-                    dupe_login_message += I18n.T("\nAdmins have been informed.");
+                    dupe_login_message += I18n.T(Tx.admins_have_been_informed);
                     message_admins(span_danger(Dm.text("<B>MULTIKEYING: </B></span><span class='notice'>[] has a matching CID+IP with another player and is clearly multikeying. They have been warned to leave the server or risk getting banned.", key_name_admin(this))));
                     log_admin_private(Dm.text("MULTIKEYING: [] has a matching CID+IP with another player and is clearly multikeying. They have been warned to leave the server or risk getting banned.", key_name(this)));
                 }
@@ -413,13 +414,13 @@ public partial class client : datum
 
         if (Dm.lt(byond_version, breaking_version) || (Dm.eq(byond_version, breaking_version) && Dm.lt(byond_build, breaking_build))) //Out of date client.
         {
-            to_chat_immediate(this, span_danger(I18n.T("<b>Your version of BYOND is too old:</b>")));
+            to_chat_immediate(this, span_danger(I18n.T(Tx.your_version_of_byond_is_too_old)));
             to_chat_immediate(this, config.Get(typeof(datum_config_entry_string_client_error_message)));
-            to_chat_immediate(this, I18n.T("Your version: [].[]", byond_version, byond_build));
-            to_chat_immediate(this, I18n.T("Required version: [].[] or later", breaking_version, breaking_build));
-            to_chat_immediate(this, I18n.T("Visit <a href=\"https://secure.byond.com/download\">BYOND's website</a> to get the latest version of BYOND."));
+            to_chat_immediate(this, I18n.T(Tx.your_version, byond_version, byond_build));
+            to_chat_immediate(this, I18n.T(Tx.required_version_or_later, breaking_version, breaking_build));
+            to_chat_immediate(this, I18n.T(Tx.visit_byonds_website_to_get_the_latest));
             if (Dm.truthy(connecting_admin))
-                to_chat_immediate(this, I18n.T("Because you are an admin, you are being allowed to walk past this limitation, But it is still STRONGLY suggested you upgrade"));
+                to_chat_immediate(this, I18n.T(Tx.because_you_are_an_admin_you_are));
             else
             {
                 qdel(this);
@@ -435,11 +436,11 @@ public partial class client : datum
             }
             else
             {
-                to_chat(this, span_danger(I18n.T("<b>Your version of byond may be getting out of date:</b>")));
+                to_chat(this, span_danger(I18n.T(Tx.your_version_of_byond_may_be_getting)));
                 to_chat(this, config.Get(typeof(datum_config_entry_string_client_warn_message)));
-                to_chat(this, I18n.T("Your version: [].[]", byond_version, byond_build));
-                to_chat(this, I18n.T("Required version to remove this message: [].[] or later", warn_version, warn_build));
-                to_chat(this, I18n.T("Visit <a href=\"https://secure.byond.com/download\">BYOND's website</a> to get the latest version of BYOND."));
+                to_chat(this, I18n.T(Tx.your_version, byond_version, byond_build));
+                to_chat(this, I18n.T(Tx.required_version_to_remove_this_message, warn_version, warn_build));
+                to_chat(this, I18n.T(Tx.visit_byonds_website_to_get_the_latest));
             }
         }
 
@@ -447,7 +448,7 @@ public partial class client : datum
         {
             if (!Dm.truthy(config.Get(typeof(datum_config_entry_flag_allow_webclient))))
             {
-                to_chat_immediate(this, I18n.T("Web client is disabled"));
+                to_chat_immediate(this, I18n.T(Tx.web_client_is_disabled));
                 qdel(this);
                 return dot;
             }
@@ -480,7 +481,7 @@ public partial class client : datum
             object stealth_admin = mob.client?.holder?.fakekey;
             object announce_leave = mob.client?.prefs?.read_preference(typeof(datum_preference_toggle_broadcast_login_logout));
             if (!Dm.truthy(stealth_admin))
-                deadchat_broadcast(I18n.T(" has reconnected."), Dm.text("<b>[][]</b>", mob, mob.get_realname_string()), follow_target: mob, turf_target: get_turf(mob), message_type: DEADCHAT_LOGIN_LOGOUT, admin_only: Dm.truthy(announce_leave) ? FALSE : TRUE);
+                deadchat_broadcast(I18n.T(Tx.has_reconnected), Dm.text("<b>[][]</b>", mob, mob.get_realname_string()), follow_target: mob, turf_target: get_turf(mob), message_type: DEADCHAT_LOGIN_LOGOUT, admin_only: Dm.truthy(announce_leave) ? FALSE : TRUE);
         }
         // tg: :516
         add_verbs_from_config();
@@ -542,7 +543,7 @@ public partial class client : datum
 
         if (!Dm.eq(prefs.lastchangelog, GLOB.changelog_hash)) //bolds the changelog button on the interface so we know there are updates.
         {
-            to_chat(this, span_info(I18n.T("You have unread updates in the changelog.")));
+            to_chat(this, span_info(I18n.T(Tx.you_have_unread_updates_in_the_changelog)));
             if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_aggressive_changelog))))
                 changelog();
         }
@@ -622,7 +623,7 @@ public partial class client : datum
             object stealth_admin = mob.client?.holder?.fakekey;
             object announce_join = mob.client?.prefs?.read_preference(typeof(datum_preference_toggle_broadcast_login_logout));
             if (!Dm.truthy(stealth_admin))
-                deadchat_broadcast(I18n.T(" has disconnected."), Dm.text("<b>[][]</b>", mob, mob.get_realname_string()), follow_target: mob, turf_target: get_turf(mob), message_type: DEADCHAT_LOGIN_LOGOUT, admin_only: Dm.truthy(announce_join) ? FALSE : TRUE);
+                deadchat_broadcast(I18n.T(Tx.has_disconnected), Dm.text("<b>[][]</b>", mob, mob.get_realname_string()), follow_target: mob, turf_target: get_turf(mob), message_type: DEADCHAT_LOGIN_LOGOUT, admin_only: Dm.truthy(announce_join) ? FALSE : TRUE);
             Waiting.NoSleep(mob.become_uncliented());
         }
 
@@ -929,7 +930,7 @@ public partial class client : datum
         float new_duration = world.realtime + duration.Value;
         if (Dm.num(prefs.hearted_until) > new_duration)
             return;
-        to_chat(this, span_nicegreen(I18n.T("Someone awarded you a heart!")));
+        to_chat(this, span_nicegreen(I18n.T(Tx.someone_awarded_you_a_heart)));
         prefs.hearted_until = new_duration;
         prefs.hearted = TRUE;
         prefs.save_preferences();
@@ -984,7 +985,7 @@ public partial class client : datum
             dm_panel_check_waits = true;
             return;
         }
-        to_chat(this, span_userdanger(I18n.T("Statpanel failed to load, click <a href='byond://?src=[];reload_statbrowser=1'>here</a> to reload the panel ", REF(this))));
+        to_chat(this, span_userdanger(I18n.T(Tx.statpanel_failed_to_load_click_here_to, REF(this))));
     }
 
     /**

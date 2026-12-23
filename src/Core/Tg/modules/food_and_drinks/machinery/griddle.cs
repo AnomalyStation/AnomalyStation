@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_machinery_griddle;
 
 namespace Anomaly.Core.Tg;
 
@@ -76,7 +77,7 @@ public partial class obj_machinery_griddle : obj_machinery
             if (griddled_objects.len >= max_items)
                 break;
         }
-        visible_message(span_notice(I18n.T("[] begins to cook on [].", exposing_reagent, this)));
+        visible_message(span_notice(I18n.T(Tx.begins_to_cook_on, exposing_reagent, this)));
         return NONE;
     }
 
@@ -90,14 +91,14 @@ public partial class obj_machinery_griddle : obj_machinery
         {
             if (Dm.length(griddled_objects) >= max_items)
             {
-                balloon_alert(user, I18n.T("it's full!"));
+                balloon_alert(user, I18n.T(Tx.its_full));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (tool is not obj_item_storage_bag_tray)
             {
                 // Non-tray dumping requires a do_after
-                to_chat(user, span_notice(I18n.T("You start dumping out the contents of [] into []...", tool, this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_start_dumping_out_the_contents_of, tool, this)));
                 if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: tool)))
                     return ITEM_INTERACT_BLOCKING;
             }
@@ -117,14 +118,14 @@ public partial class obj_machinery_griddle : obj_machinery
             }
             if (!Dm.truthy(loaded))
                 return ITEM_INTERACT_BLOCKING;
-            to_chat(user, span_notice(I18n.T("You insert [] item\\s into [].", loaded, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_insert_item_into, loaded, this)));
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
         }
 
         if (griddled_objects.len >= max_items)
         {
-            to_chat(user, span_notice(I18n.T("[] can't fit more items!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.cant_fit_more_items, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -138,7 +139,7 @@ public partial class obj_machinery_griddle : obj_machinery
         //Clamp it so that the icon never moves more than 16 pixels in either direction (thus leaving the table turf)
         tool.pixel_x = clamp(Dm.num(text2num(LAZYACCESS(modifiers, ICON_X))) - 16, -(ICON_SIZE_X / 2), ICON_SIZE_X / 2);
         tool.pixel_y = clamp(Dm.num(text2num(LAZYACCESS(modifiers, ICON_Y))) - 16, -(ICON_SIZE_Y / 2), ICON_SIZE_Y / 2);
-        to_chat(user, span_notice(I18n.T("You place [] on [].", tool, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_place_on, tool, this)));
         AddToGrill(tool, user);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -284,7 +285,7 @@ public partial class obj_machinery_griddle : obj_machinery
             AddToGrill(to_dump, user);
         }
 
-        to_chat(user, span_notice(I18n.T("You dump out [] onto [].", storage.parent, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_dump_out_onto, storage.parent, this)));
         return STORAGE_DUMP_HANDLED;
     }
 
@@ -297,7 +298,7 @@ public partial class obj_machinery_griddle : obj_machinery
                 continue;
             Waiting.NoSleep(griddled_item.fire_act(1000)); //Hot hot hot!
             if (prob(10))
-                visible_message(span_danger(I18n.T("[] doesn't seem to be doing too great on the []!", griddled_item, this)));
+                visible_message(span_danger(I18n.T(Tx.doesnt_seem_to_be_doing_too_great, griddled_item, this)));
 
             Waiting.NoSleep(use_energy(active_power_usage));
         }

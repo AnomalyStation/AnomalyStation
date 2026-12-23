@@ -1,0 +1,9 @@
+is-unsecured = \The { $a1 } is unsecured!
+cant-attach-another = can't attach another { $a1 }!
+is-not-attachable = { $a1 } is not attachable!
+parts-combined = parts combined
+is-ready = \The { $a1 } is ready!
+can-now-be-attached = \The { $a1 } can now be attached!
+text = \The { $a1 } { $a2 }
+is-secured-and-ready-to-be-used = is secured and ready to be used!
+can-be-attached-to-other-things = can be attached to other things.

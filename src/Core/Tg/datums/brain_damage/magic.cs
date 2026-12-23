@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_brain_damage_magic;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,7 +33,7 @@ public partial class datum_brain_trauma_magic_lumiphobia : datum_brain_trauma_ma
 
         if (damage_warning_cooldown <= world.time) // COOLDOWN_FINISHED (__DEFINES/cooldowns.dm:113), inline (rules 11.1 (a))
         {
-            to_chat(owner, span_warning(I18n.T("<b>The light burns you!</b>")));
+            to_chat(owner, span_warning(I18n.T(Tx.the_light_burns_you)));
             damage_warning_cooldown = world.time + 10 * SECONDS; // COOLDOWN_START, inline
         }
         await owner.take_overall_damage(burn: 1.5f * Dm.num(seconds_per_tick));
@@ -140,7 +141,7 @@ public partial class datum_brain_trauma_magic_stalker : datum_brain_trauma_magic
         if (get_dist(owner, stalker) <= 1)
         {
             playsound(owner, Dm.resource("sound/effects/magic/demon_attack1.ogg"), 50);
-            owner.visible_message(span_warning(I18n.T("[] is torn apart by invisible claws!", owner)), span_userdanger(I18n.T("Ghostly claws tear your body apart!")));
+            owner.visible_message(span_warning(I18n.T(Tx.is_torn_apart_by_invisible_claws, owner)), span_userdanger(I18n.T(Tx.ghostly_claws_tear_your_body_apart)));
             await owner.take_bodypart_damage(rand(20, 45), wound_bonus: CANT_WOUND);
         }
         else if (SPT_PROB(30, seconds_per_tick))

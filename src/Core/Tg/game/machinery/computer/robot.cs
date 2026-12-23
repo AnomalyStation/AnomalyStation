@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_robot;
 
 namespace Anomaly.Core.Tg;
 
@@ -131,7 +132,7 @@ public partial class obj_machinery_computer_robotics : obj_machinery_computer
                                 await lock_unlock_borg(R);
                             }
                             else
-                                to_chat(usr, span_danger(I18n.T("Cyborg locked by an user with superior permissions.")));
+                                to_chat(usr, span_danger(I18n.T(Tx.cyborg_locked_by_an_user_with_superior)));
                         }
                         else
                         {
@@ -156,14 +157,14 @@ public partial class obj_machinery_computer_robotics : obj_machinery_computer
                             await lock_unlock_borg(R);
                         }
                         else if (Dm.truthy(R.lockcharge) && locked_down_borg != R)
-                            to_chat(usr, span_danger(I18n.T("The cyborg was locked by a different console.")));
+                            to_chat(usr, span_danger(I18n.T(Tx.the_cyborg_was_locked_by_a_different)));
                         else
-                            to_chat(usr, span_danger(I18n.T("You can lock down only one cyborg at a time.")));
+                            to_chat(usr, span_danger(I18n.T(Tx.you_can_lock_down_only_one_cyborg)));
                     }
                 }
             }
             else
-                to_chat(usr, span_danger(I18n.T("Access Denied.")));
+                to_chat(usr, span_danger(I18n.T(Tx.access_denied)));
             if (locked_down_borg != null)
                 use_power = ACTIVE_POWER_USE;
             else
@@ -204,14 +205,14 @@ public partial class obj_machinery_computer_robotics : obj_machinery_computer
             {
                 mob_living_basic_drone drone = locate_ref_in(@params["ref"], GLOB.mob_list) as mob_living_basic_drone;
                 if (Dm.truthy(drone.hacked))
-                    to_chat(usr, span_danger(I18n.T("ERROR: [] is not responding to external commands.", drone)));
+                    to_chat(usr, span_danger(I18n.T(Tx.error_is_not_responding_to_external_comm, drone)));
                 else
                 {
                     turf T = get_turf(drone);
                     message_admins(Dm.text("[] detonated [] at []!", ADMIN_LOOKUPFLW(usr), key_name_admin(drone), ADMIN_VERBOSEJMP(T)));
                     log_silicon(Dm.text("[] detonated []!", key_name(usr), key_name(drone)));
                     do_sparks(3, Dm.lt(TRUE, drone) ? TRUE : FALSE); // tg's typo: do_sparks(3, TRUE< drone)
-                    drone.visible_message(span_danger(I18n.T("\\the [] self-destructs!", drone)));
+                    drone.visible_message(span_danger(I18n.T(Tx.self_destructs, drone)));
                     drone.investigate_log("has been gibbed by a robotics console.", INVESTIGATE_DEATHS);
                     await drone.gib();
                 }
@@ -233,11 +234,11 @@ public partial class obj_machinery_computer_robotics : obj_machinery_computer
         log_silicon(Dm.text("[] [] []!", key_name(usr), !Dm.truthy(R.lockcharge) ? "locked down" : "released", key_name(R)));
         log_combat(usr, R, Dm.text("[] cyborg", !Dm.truthy(R.lockcharge) ? "locked down" : "released"));
         await R.SetLockdown(!Dm.truthy(R.lockcharge) ? TRUE : FALSE);
-        to_chat(R, !Dm.truthy(R.lockcharge) ? span_notice(I18n.T("Your lockdown has been lifted!")) : span_alert(I18n.T("You have been locked down!")));
+        to_chat(R, !Dm.truthy(R.lockcharge) ? span_notice(I18n.T(Tx.your_lockdown_has_been_lifted)) : span_alert(I18n.T(Tx.you_have_been_locked_down)));
         if (console_location != null)
-            to_chat(R, span_alert(I18n.T("The approximate location of the console that is keeping you locked down is []", console_location)));
+            to_chat(R, span_alert(I18n.T(Tx.the_approximate_location_of_the_console, console_location)));
         if (R.connected_ai != null)
-            to_chat(R.connected_ai, Dm.text("[]: <a href='byond://?src=[];track=[]'>[]</a><br>", !Dm.truthy(R.lockcharge) ? span_notice(I18n.T("NOTICE - Cyborg lockdown lifted")) : span_alert(I18n.T("ALERT - Cyborg lockdown detected")), REF(R.connected_ai), html_encode(R.name), R.name));
+            to_chat(R.connected_ai, Dm.text("[]: <a href='byond://?src=[];track=[]'>[]</a><br>", !Dm.truthy(R.lockcharge) ? span_notice(I18n.T(Tx.notice_cyborg_lockdown_lifted)) : span_alert(I18n.T(Tx.alert_cyborg_lockdown_detected)), REF(R.connected_ai), html_encode(R.name), R.name));
     }
 
     // tg: code/game/machinery/computer/robot.dm:180

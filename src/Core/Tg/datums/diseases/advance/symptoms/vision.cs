@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_vision;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,11 +44,11 @@ public partial class datum_symptom_visionloss : datum_symptom
         if (source_disease.stage == 1 || source_disease.stage == 2)
         {
             if (prob(base_message_chance) && !Dm.truthy(suppress_warning))
-                to_chat(infected_mob, span_warning(I18n.T("Your eyes itch.")));
+                to_chat(infected_mob, span_warning(I18n.T(Tx.your_eyes_itch)));
         }
         else if (source_disease.stage == 3 || source_disease.stage == 4)
         {
-            to_chat(infected_mob, span_boldwarning(I18n.T("Your eyes burn!")));
+            to_chat(infected_mob, span_boldwarning(I18n.T(Tx.your_eyes_burn)));
             await infected_mob.set_eye_blur_if_lower(20 * SECONDS);
             await eyes.apply_organ_damage(1);
         }
@@ -65,20 +66,20 @@ public partial class datum_symptom_visionloss : datum_symptom
                 if (Dm.truthy(remove_eyes))
                 {
                     infected_mob.visible_message(
-                        span_warning(I18n.T("[]'s eyes fall out of their sockets!", infected_mob)),
-                        span_userdanger(I18n.T("Your eyes fall out of their sockets!"))
+                        span_warning(I18n.T(Tx.s_eyes_fall_out_of_their_sockets, infected_mob)),
+                        span_userdanger(I18n.T(Tx.your_eyes_fall_out_of_their_sockets))
                     );
                     await eyes.Remove(infected_mob);
                     await eyes.forceMove(get_turf(infected_mob));
                 }
                 else if (!Dm.truthy(infected_mob.is_blind_from(EYE_DAMAGE)))
                 {
-                    to_chat(infected_mob, span_userdanger(I18n.T("You go blind!")));
+                    to_chat(infected_mob, span_userdanger(I18n.T(Tx.you_go_blind)));
                     await eyes.apply_organ_damage(eyes.maxHealth);
                 }
             }
             else
-                to_chat(infected_mob, span_userdanger(I18n.T("Your eyes burn horrifically!")));
+                to_chat(infected_mob, span_userdanger(I18n.T(Tx.your_eyes_burn_horrifically)));
         }
         return dot;
     }

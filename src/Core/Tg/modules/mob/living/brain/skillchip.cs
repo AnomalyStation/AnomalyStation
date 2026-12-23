@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_brain_skillchip;
 
 namespace Anomaly.Core.Tg;
 
@@ -215,7 +216,7 @@ public partial class obj_item_organ_brain : obj_item_organ
         }
 
         if (Dm.truthy(chip_tally))
-            to_chat(owner, span_warning(I18n.T("Unusual brain biology detected. Failsafe procedure engaged. [] skillchip[] been deactivated.", chip_tally, chip_tally == 1 ? " has" : "s have")));
+            to_chat(owner, span_warning(I18n.T(Tx.unusual_brain_biology_detected_failsafe, chip_tally, chip_tally == 1 ? " has" : "s have")));
     }
 
     /// Disables or re-enables any extra skillchips after skillchip limit changes.

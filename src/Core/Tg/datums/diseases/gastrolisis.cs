@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_gastrolisis;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,8 +60,8 @@ public partial class datum_disease_gastrolosis : datum_disease
             {
                 obj_item_organ_eyes_snail new_eyes = Dm.@new<obj_item_organ_eyes_snail>();
                 await new_eyes.Insert(affected_mob);
-                affected_mob.visible_message(span_warning(I18n.T("[]'s eyes fall out, with snail eyes taking its place!", affected_mob)),
-                span_userdanger(I18n.T("You scream in pain as your eyes are pushed out by your new snail eyes!")));
+                affected_mob.visible_message(span_warning(I18n.T(Tx.s_eyes_fall_out_with_snail_eyes, affected_mob)),
+                span_userdanger(I18n.T(Tx.you_scream_in_pain_as_your_eyes)));
                 await affected_mob.emote("scream");
                 return dot;
             }
@@ -73,8 +74,8 @@ public partial class datum_disease_gastrolosis : datum_disease
                 if (Dm.truthy(await affected_mob.dropItemToGround(affected_mob.get_item_by_slot(ITEM_SLOT_BACK) as obj_item)))
                 {
                     await affected_mob.equip_to_slot_or_del(Dm.@new<obj_item_storage_backpack_snail>(affected_mob), ITEM_SLOT_BACK);
-                    affected_mob.visible_message(span_warning(I18n.T("[] grows a grotesque shell on their back!", affected_mob)),
-                    span_userdanger(I18n.T("You scream in pain as a shell pushes itself out from under your skin!")));
+                    affected_mob.visible_message(span_warning(I18n.T(Tx.grows_a_grotesque_shell_on_their_back, affected_mob)),
+                    span_userdanger(I18n.T(Tx.you_scream_in_pain_as_a_shell)));
                     await affected_mob.emote("scream");
                     return dot;
                 }
@@ -85,7 +86,7 @@ public partial class datum_disease_gastrolosis : datum_disease
             {
                 obj_item_organ_tongue_snail new_tongue = Dm.@new<obj_item_organ_tongue_snail>();
                 await new_tongue.Insert(affected_mob);
-                to_chat(affected_mob, span_userdanger(I18n.T("You feel your speech slow down...")));
+                to_chat(affected_mob, span_userdanger(I18n.T(Tx.you_feel_your_speech_slow_down)));
                 return dot;
             }
 
@@ -93,8 +94,8 @@ public partial class datum_disease_gastrolosis : datum_disease
             {
                 affected_mob.set_species(typeof(datum_species_snail));
                 affected_mob.client?.give_award(typeof(datum_award_achievement_jobs_snail), affected_mob);
-                affected_mob.visible_message(span_warning(I18n.T("[] turns into a snail!", affected_mob)),
-                span_boldnotice(I18n.T("You turned into a snail person! You feel an urge to cccrrraaawwwlll...")));
+                affected_mob.visible_message(span_warning(I18n.T(Tx.turns_into_a_snail, affected_mob)),
+                span_boldnotice(I18n.T(Tx.you_turned_into_a_snail_person_you)));
                 await cure();
                 return FALSE;
             }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.GlobalProcs;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_equipment_enchanted_clown_suit;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class datum_action_cooldown_spell_conjure_item_clown_pockets : da
         {
             if (!Dm.truthy(await do_after(cast_on as atom_movable, cast_time, cast_on)))
             {
-                cast_on.balloon_alert(cast_on as mob, I18n.T("interrupted!"));
+                cast_on.balloon_alert(cast_on as mob, I18n.T(Tx.interrupted));
                 StartCooldown(2 * SECONDS);
                 return Dm.bitor(result, SPELL_CANCEL_CAST);
             }
@@ -70,7 +71,7 @@ public partial class datum_action_cooldown_spell_conjure_item_clown_pockets : da
 
     // tg: code/modules/antagonists/wizard/equipment/enchanted_clown_suit.dm:65
     public override void post_created(atom cast_on = null, atom created = null) =>
-        cast_on.visible_message(span_notice(I18n.T("[] pulls out []!", cast_on, created)), span_notice(I18n.T("You pull out []!", created)));
+        cast_on.visible_message(span_notice(I18n.T(Tx.pulls_out, cast_on, created)), span_notice(I18n.T(Tx.you_pull_out, created)));
 
     // tg: code/modules/antagonists/wizard/equipment/enchanted_clown_suit.dm:68
     public override async DmTask<object> can_cast_spell(float? feedback = null)
@@ -79,22 +80,22 @@ public partial class datum_action_cooldown_spell_conjure_item_clown_pockets : da
         if (!Dm.truthy(result) || !Dm.truthy(casting))
             return result;
         if (Dm.truthy(feedback ?? TRUE))
-            owner.balloon_alert(owner, I18n.T("can't rummage harder!"));
+            owner.balloon_alert(owner, I18n.T(Tx.cant_rummage_harder));
         return FALSE;
     }
 
     // tg: code/modules/antagonists/wizard/equipment/enchanted_clown_suit.dm:78
     public virtual void cast_message(mob caster) =>
-        caster.visible_message(span_notice(I18n.T("[] reaches far deeper into [] pockets than you think should be possible and starts rummaging around for something.", caster, caster.p_their())),
-            span_notice(I18n.T("You reach further down into your pockets than you ever have before and feel around for something.")));
+        caster.visible_message(span_notice(I18n.T(Tx.reaches_far_deeper_into_pockets_than_you, caster, caster.p_their())),
+            span_notice(I18n.T(Tx.you_reach_further_down_into_your_pockets)));
 }
 
 public partial class datum_action_cooldown_spell_conjure_item_clown_pockets_enchantment : datum_action_cooldown_spell_conjure_item_clown_pockets
 {
     // tg: code/modules/antagonists/wizard/equipment/enchanted_clown_suit.dm:87
     public override void cast_message(mob caster) =>
-        caster.visible_message(span_notice(I18n.T("[] starts rummaging around in [] comically large pants.", caster, caster.p_their())),
-            span_notice(I18n.T("You start rummaging around in your comically large pants.")));
+        caster.visible_message(span_notice(I18n.T(Tx.starts_rummaging_around_in_comically_lar, caster, caster.p_their())),
+            span_notice(I18n.T(Tx.you_start_rummaging_around_in_your_comic)));
 }
 
 public partial class obj_item_clothing_under_rank_civilian_clown_magic : obj_item_clothing_under_rank_civilian_clown

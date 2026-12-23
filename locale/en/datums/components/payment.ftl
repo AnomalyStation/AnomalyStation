@@ -1,0 +1,17 @@
+try-pulling-a-valid-id-space-cash = Try pulling a valid ID, space cash, holochip or coin while using \the { $a1 }!
+insufficient-funds-aborting = Insufficient funds. Aborting.
+holochip = { $a1 } { $a2 } holochip
+purchase-completed-with-held = Purchase completed with held { $a1 }.
+no-card-found = No card found.
+theres-no-account-detected-on-your-id = There's no account detected on your ID, how mysterious!
+are-you-joking-you-dont-have-a = ARE YOU JOKING. YOU DON'T HAVE A BANK ACCOUNT ON YOUR ID YOU IDIOT.
+id-card-lacks-a-bank-account-advancing = ID Card lacks a bank account. Advancing.
+no-account-found = No account found.
+departmental-accounts-have-been-blacklis = Departmental accounts have been blacklisted from personal expenses due to embezzlement.
+im-so-sorry-you-dont-seem-to = I'm so sorry... You don't seem to have enough money.
+you-moron-you-absolute-bafoon-you-insuff = YOU MORON. YOU ABSOLUTE BAFOON. YOU INSUFFERABLE TOOL. YOU ARE POOR.
+id-card-lacks-funds-aborting = ID Card lacks funds. Aborting.
+you-do-not-possess-the-funds-to = You do not possess the funds to purchase that.
+needs = needs { $a1 } { $a2 }!
+nanotrasen-usage-of-corporate-machinery = Nanotrasen: Usage of Corporate Machinery
+deducted-from-your-account = { $a1 } { $a2 } deducted from your account.

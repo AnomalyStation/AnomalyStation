@@ -1,0 +1,10 @@
+it-appears-to-be-inactive = It appears to be inactive...
+the-pressure-plate-is-depressed-any-move = The pressure plate is depressed. Any movement you make will set it off now.
+the-pressure-plate-is-depressed-by-any = The pressure plate is depressed by { $a1 }. Any move they make'll set it off now.
+beeps-softly-indicating-it-is-now-active = \The { $a1 } beeps softly, indicating it is now active.
+click = *click*
+sets-off = { $a1 } sets off { $a2 } { $a3 }!
+detonates = { $a1 } { $a2 } detonates!
+you-have-been-kicked-for-no-reisin = You have been kicked FOR NO REISIN!
+you-arm-causing-it-to-shake-it = You arm \the { $a1 }, causing it to shake! It will deploy in 3 seconds.
+releases-a-puff-of-smoke-revealing = \The { $a1 } releases a puff of smoke, revealing \a { $a2 }!

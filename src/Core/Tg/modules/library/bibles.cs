@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_library_bibles;
 
 namespace Anomaly.Core.Tg;
 
@@ -71,7 +72,7 @@ public partial class obj_item_book_bible : obj_item_book
     {
         await victim.add_mood_event("blessing", typeof(datum_mood_event_blessing));
         playsound(victim, Dm.resource("sound/effects/magic/magic_block_holy.ogg"), 50, TRUE);
-        victim.visible_message(span_warning(I18n.T("[] takes [] in []'s place!", this, bullet, victim)));
+        victim.visible_message(span_warning(I18n.T(Tx.takes_in_s_place, this, bullet, victim)));
         obj_structure_fluff_paper_stack pages = Dm.@new<obj_structure_fluff_paper_stack>(get_turf(this));
         await pages.setDir(pick(GLOB.alldirs));
         name = "punctured bible";
@@ -89,13 +90,13 @@ public partial class obj_item_book_bible : obj_item_book
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(deity_name))
-            Dm.append(ref dot, span_notice(I18n.T("This bible has been approved by [].", deity_name)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.this_bible_has_been_approved_by, deity_name)));
         if (Dm.truthy(user.mind?.holy_role))
         {
             if (Dm.truthy(GLOB.chaplain_altars.len))
-                Dm.append(ref dot, span_notice(I18n.T("[] has an expansion pack to replace any broken Altar.", this)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.has_an_expansion_pack_to_replace_any, this)));
             else
-                Dm.append(ref dot, span_notice(I18n.T("[] can be unpacked by hitting the floor of a holy area with it.", this)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.can_be_unpacked_by_hitting_the_floor, this)));
         }
         return dot;
     }
@@ -119,14 +120,14 @@ public partial class obj_item_book_bible : obj_item_book
         //DOUBLE CURSED?! Just straight up gib the guy.
         if (existing_omen != null)
         {
-            to_chat(user, span_userdanger(I18n.T("[] <b>SMITE</b> thee!", deity_name)));
+            to_chat(user, span_userdanger(I18n.T(Tx.smite_thee, deity_name)));
             add_memory_in_range(user, 7, typeof(datum_memory_witnessed_gods_wrath), Dm.named("protagonist", user), Dm.named("deuteragonist", this), Dm.named("antagonist", deity_name));
             user.client?.give_award(typeof(datum_award_achievement_misc_gods_wrath), user);
             Waiting.Detach(user.gib(DROP_ALL_REMAINS));
         }
         else
         {
-            to_chat(user, span_userdanger(I18n.T("[] cast a curse upon thee!", deity_name)));
+            to_chat(user, span_userdanger(I18n.T(Tx.cast_a_curse_upon_thee, deity_name)));
             Waiting.NoSleep(user.AddComponent(typeof(datum_component_omen_bible)));
         }
     }
@@ -134,7 +135,7 @@ public partial class obj_item_book_bible : obj_item_book
     // tg: code/modules/library/bibles.dm:140
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is offering []self to []! It looks like [] trying to commit suicide!", user, user.p_them(), deity_name, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_offering_self_to_it_looks_like, user, user.p_them(), deity_name, user.p_theyre())));
         return BRUTELOSS;
     }
 
@@ -218,7 +219,7 @@ public partial class obj_item_book_bible : obj_item_book
     {
         turf new_altar_area = get_turf(bible_smacked);
 
-        balloon_alert(user, I18n.T("unpacking bible..."));
+        balloon_alert(user, I18n.T(Tx.unpacking_bible));
         if (!Dm.truthy(await do_after(user, 15 * SECONDS, new_altar_area)))
             return;
         Dm.@new<obj_structure_altar_of_gods>(new_altar_area);
@@ -239,7 +240,7 @@ public partial class obj_item_book_bible : obj_item_book
         {
             if (!Dm.truthy(IS_ORGANIC_LIMB(bodypart)))
             {
-                balloon_alert(user, I18n.T("can't heal inorganic!"));
+                balloon_alert(user, I18n.T(Tx.cant_heal_inorganic));
                 return BLESSING_IGNORED;
             }
         }
@@ -255,8 +256,8 @@ public partial class obj_item_book_bible : obj_item_book
                 await built_in_his_image.update_damage_overlays();
         }
 
-        built_in_his_image.visible_message(span_notice(I18n.T("[] heals [] with the power of []!", user, built_in_his_image, deity_name)));
-        to_chat(built_in_his_image, span_boldnotice(I18n.T("May the power of [] compel you to be healed!", deity_name)));
+        built_in_his_image.visible_message(span_notice(I18n.T(Tx.heals_with_the_power_of, user, built_in_his_image, deity_name)));
+        to_chat(built_in_his_image, span_boldnotice(I18n.T(Tx.may_the_power_of_compel_you_to, deity_name)));
         playsound(built_in_his_image, SFX_PUNCH, 25, TRUE, -1);
         await built_in_his_image.add_mood_event("blessing", typeof(datum_mood_event_blessing));
         return BLESSING_SUCCESS;
@@ -269,13 +270,13 @@ public partial class obj_item_book_bible : obj_item_book
         mob_living_carbon_human user = user_living as mob_living_carbon_human;
         if (!ISADVANCEDTOOLUSER(user_living))
         {
-            balloon_alert(user_living, I18n.T("not dextrous enough!"));
+            balloon_alert(user_living, I18n.T(Tx.not_dextrous_enough));
             return null;
         }
 
         if (HAS_TRAIT(user, TRAIT_CLUMSY) && prob(50))
         {
-            to_chat(user, span_danger(I18n.T("[] slips out of your hand and hits your head.", this)));
+            to_chat(user, span_danger(I18n.T(Tx.slips_out_of_your_hand_and_hits, this)));
             await user.take_bodypart_damage(10);
             await user.Unconscious(40 * SECONDS);
             return null;
@@ -283,7 +284,7 @@ public partial class obj_item_book_bible : obj_item_book
 
         if (!Dm.truthy(user.mind?.holy_role))
         {
-            to_chat(user, span_danger(I18n.T("The book sizzles in your hands.")));
+            to_chat(user, span_danger(I18n.T(Tx.the_book_sizzles_in_your_hands)));
             await user.take_bodypart_damage(burn: 10);
             return null;
         }
@@ -295,7 +296,7 @@ public partial class obj_item_book_bible : obj_item_book
         {
             if (GLOB.religious_sect != null && Dm.eq(await GLOB.religious_sect.sect_dead_bless(target_mob, user), BLESSING_FAILED))
             {
-                target_mob.visible_message(span_danger(I18n.T("[] smacks []'s lifeless corpse with [].", user, target_mob, this)));
+                target_mob.visible_message(span_danger(I18n.T(Tx.smacks_s_lifeless_corpse_with, user, target_mob, this)));
                 playsound(target_mob, SFX_PUNCH, 25, TRUE, -1);
             }
             return null;
@@ -303,7 +304,7 @@ public partial class obj_item_book_bible : obj_item_book
 
         if (user == target_mob)
         {
-            balloon_alert(user, I18n.T("can't heal yourself!"));
+            balloon_alert(user, I18n.T(Tx.cant_heal_yourself));
             return null;
         }
 
@@ -328,11 +329,11 @@ public partial class obj_item_book_bible : obj_item_book
             if (human_target.head is not obj_item_clothing_head_helmet)
             {
                 await human_target.adjust_organ_loss(ORGAN_SLOT_BRAIN, 5, 60);
-                human_target.balloon_alert(human_target, I18n.T("you feel dumber!"));
+                human_target.balloon_alert(human_target, I18n.T(Tx.you_feel_dumber));
             }
         }
-        target_mob.visible_message(span_danger(I18n.T("[] beats [] over the head with []!", user, target_mob, this)),
-                span_userdanger(I18n.T("[] beats [] over the head with []!", user, target_mob, this)));
+        target_mob.visible_message(span_danger(I18n.T(Tx.beats_over_the_head_with, user, target_mob, this)),
+                span_userdanger(I18n.T(Tx.beats_over_the_head_with, user, target_mob, this)));
         playsound(target_mob, SFX_PUNCH, 25, TRUE, -1);
         log_combat(user, target_mob, "attacked", this);
         return null;
@@ -355,13 +356,13 @@ public partial class obj_item_book_bible : obj_item_book
             }
             foreach (obj_effect_rune nearby_runes in Dm.each<obj_effect_rune>(range(2, user)))
                 nearby_runes.SetInvisibility(INVISIBILITY_NONE, id: type, priority: INVISIBILITY_PRIORITY_BASIC_ANTI_INVISIBILITY);
-            bible_smacked.balloon_alert(user, I18n.T("floor smacked!"));
+            bible_smacked.balloon_alert(user, I18n.T(Tx.floor_smacked));
             return ITEM_INTERACT_SUCCESS;
         }
 
         if (Dm.truthy((bible_smacked.reagents as datum_reagents)?.has_reagent(typeof(datum_reagent_water)))) // blesses all the water in the holder
         {
-            bible_smacked.balloon_alert(user, I18n.T("blessed"));
+            bible_smacked.balloon_alert(user, I18n.T(Tx.blessed));
             float water2holy = Dm.num(((datum_reagents)bible_smacked.reagents).get_reagent_amount(typeof(datum_reagent_water)));
             await ((datum_reagents)bible_smacked.reagents).del_reagent(typeof(datum_reagent_water));
             await ((datum_reagents)bible_smacked.reagents).add_reagent(typeof(datum_reagent_water_holywater), water2holy);
@@ -369,7 +370,7 @@ public partial class obj_item_book_bible : obj_item_book
         }
         if (Dm.truthy((bible_smacked.reagents as datum_reagents)?.has_reagent(typeof(datum_reagent_fuel_unholywater)))) // yeah yeah, copy pasted code - sue me
         {
-            bible_smacked.balloon_alert(user, I18n.T("purified"));
+            bible_smacked.balloon_alert(user, I18n.T(Tx.purified));
             float unholy2holy = Dm.num(((datum_reagents)bible_smacked.reagents).get_reagent_amount(typeof(datum_reagent_fuel_unholywater)));
             await ((datum_reagents)bible_smacked.reagents).del_reagent(typeof(datum_reagent_fuel_unholywater));
             await ((datum_reagents)bible_smacked.reagents).add_reagent(typeof(datum_reagent_water_holywater), unholy2holy);
@@ -377,7 +378,7 @@ public partial class obj_item_book_bible : obj_item_book
         }
         if (bible_smacked is obj_item_book_bible && bible_smacked is not obj_item_book_bible_syndicate)
         {
-            bible_smacked.balloon_alert(user, I18n.T("converted"));
+            bible_smacked.balloon_alert(user, I18n.T(Tx.converted));
             obj_item_book_bible other_bible = bible_smacked as obj_item_book_bible;
             other_bible.name = name;
             other_bible.icon_state = icon_state;
@@ -391,17 +392,17 @@ public partial class obj_item_book_bible : obj_item_book
             var sword_smacked = (obj_item_melee_cultblade_haunted)bible_smacked;
             if (!Dm.truthy(sword_smacked.bound))
             {
-                sword_smacked.balloon_alert(user, I18n.T("must be bound!"));
+                sword_smacked.balloon_alert(user, I18n.T(Tx.must_be_bound));
                 return ITEM_INTERACT_BLOCKING;
             }
             var sword = sword_smacked;
-            sword.balloon_alert(user, I18n.T("exorcising..."));
+            sword.balloon_alert(user, I18n.T(Tx.exorcising));
             playsound(this, "sound/effects/hallucinations/veryfar_noise.ogg", 40, TRUE);
             if (Dm.truthy(await do_after(user, 12 * SECONDS, target: sword)))
             {
                 playsound(this, "sound/effects/pray_chaplain.ogg", 60, TRUE);
                 Dm.@new<obj_item_nullrod_nullblade>(get_turf(sword));
-                user.visible_message(span_notice(I18n.T("[] exorcises []!", user, sword)));
+                user.visible_message(span_notice(I18n.T(Tx.exorcises, user, sword)));
                 qdel(sword);
                 return ITEM_INTERACT_SUCCESS;
             }
@@ -449,10 +450,10 @@ public partial class obj_item_book_bible_syndicate : obj_item_book_bible
             return null;
         user.mind.set_holy_role(HOLY_ROLE_PRIEST);
         uses -= 1;
-        to_chat(user, span_userdanger(I18n.T("You try to open the book AND IT BITES YOU!")));
+        to_chat(user, span_userdanger(I18n.T(Tx.you_try_to_open_the_book_and)));
         playsound(loc, Dm.resource("sound/effects/snap.ogg"), 50, TRUE);
         await user.apply_damage(5, BRUTE, user.get_active_hand(), attacking_item: this);
-        to_chat(user, span_notice(I18n.T("Your name appears on the inside cover, in blood.")));
+        to_chat(user, span_notice(I18n.T(Tx.your_name_appears_on_the_inside_cover)));
         owner_name = user.real_name;
         return null;
     }
@@ -462,7 +463,7 @@ public partial class obj_item_book_bible_syndicate : obj_item_book_bible
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(owner_name))
-            dot.Add(span_warning(I18n.T("The name [] is written in blood inside the cover.", owner_name)));
+            dot.Add(span_warning(I18n.T(Tx.the_name_is_written_in_blood_inside, owner_name)));
         return dot;
     }
 

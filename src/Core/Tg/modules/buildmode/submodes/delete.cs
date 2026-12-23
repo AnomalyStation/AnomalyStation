@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_buildmode_submodes_delete;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,8 +19,8 @@ public partial class datum_buildmode_mode_delete : datum_buildmode_mode
     public override void show_help(client builder = null)
     {
         to_chat(builder, span_purple(boxed_message(
-            I18n.T("[] -> Left Mouse Button on obj/turf/mob\n[] -> Right Mouse Button on obj/turf/mob",
-                span_bold(I18n.T("Delete an object")), span_bold(I18n.T("Delete all objects of a type"))))));
+            I18n.T(Tx.left_mouse_button_on_obj_turf_mob,
+                span_bold(I18n.T(Tx.delete_an_object)), span_bold(I18n.T(Tx.delete_all_objects_of_a_type))))));
     }
 
     // tg: code/modules/buildmode/submodes/delete.dm:10
@@ -45,14 +46,14 @@ public partial class datum_buildmode_mode_delete : datum_buildmode_mode
                 if (isturf(@object))
                     return null;
                 var deleting = (atom)@object;
-                object action_type = await tgui_alert(usr, I18n.T("Strict type ([]) or type and all subtypes?", deleting.type), null, Dm.list("Strict type", "Type and subtypes", "Cancel"));
+                object action_type = await tgui_alert(usr, I18n.T(Tx.strict_type_or_type_and_all_subtypes, deleting.type), null, Dm.list("Strict type", "Type and subtypes", "Cancel"));
                 if (Dm.eq(action_type, "Cancel") || !Dm.truthy(action_type) || bm_stale())
                     return null;
 
-                if (!Dm.eq(await tgui_alert(usr, I18n.T("Are you really sure you want to delete all instances of type []?", deleting.type), null, Dm.list("Yes", "No")), "Yes") || bm_stale())
+                if (!Dm.eq(await tgui_alert(usr, I18n.T(Tx.are_you_really_sure_you_want_to, deleting.type), null, Dm.list("Yes", "No")), "Yes") || bm_stale())
                     return null;
 
-                if (!Dm.eq(await tgui_alert(usr, I18n.T("Second confirmation required. Delete?"), null, Dm.list("Yes", "No")), "Yes") || bm_stale() || !Dm.truthy(check_rights(R_DEBUG | R_SERVER)))
+                if (!Dm.eq(await tgui_alert(usr, I18n.T(Tx.second_confirmation_required_delete), null, Dm.list("Yes", "No")), "Yes") || bm_stale() || !Dm.truthy(check_rights(R_DEBUG | R_SERVER)))
                     return null;
 
                 Type O_type = deleting.type;
@@ -69,7 +70,7 @@ public partial class datum_buildmode_mode_delete : datum_buildmode_mode
                 }
                 if (i == 0)
                 {
-                    to_chat(usr, I18n.T("No instances of this type exist"));
+                    to_chat(usr, I18n.T(Tx.no_instances_of_this_type_exist));
                     return null;
                 }
                 if (strict)

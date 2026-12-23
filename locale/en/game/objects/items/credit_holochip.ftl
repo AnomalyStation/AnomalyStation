@@ -1,0 +1,11 @@
+its-loaded-with = It's loaded with { $a1 } { $a2 }
+alt-click-to-split = Alt-Click to split.
+merge-into = Merge Into
+extract = Extract { $a1 }
+holochip = \improper { $a1 } { $a2 } holochip
+merged = merged!
+you-must-be-holding-the-holochip-to = You must be holding the holochip to continue!
+how-many-do-you-want-to-extract = How many { $a1 } do you want to extract from the holochip? (Max: { $a2 } { $a3 })
+holochip-2 = Holochip
+you-extract-into-a-new-holochip = You extract { $a1 } { $a2 } into a new holochip.
+fizzles-and-disappears = { $a1 } fizzles and disappears!

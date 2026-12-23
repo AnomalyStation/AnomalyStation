@@ -1,0 +1,14 @@
+cant-enable-camera-mode = can't enable camera mode!
+camera-mode-activated = camera mode activated
+camera-mode-deactivated = camera mode deactivated
+no-stored-photos = no stored photos!
+select-image = Select image
+storage = Storage
+image-recorded = image recorded
+image-recorded-and-uploaded = image recorded and uploaded
+image-recorded-and-saved-locally = image recorded and saved locally
+not-enough-toner = not enough toner!
+invalid-image = invalid image!
+spits-out-a-photograph-from-a-narrow = { $a1 } spits out a photograph from a narrow slot on its chassis.
+you-print-a-photograph = You print a photograph.
+photograph-printed = photograph printed

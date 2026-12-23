@@ -1,0 +1,15 @@
+have-an-implant-case-below-or-inhand = have an implant case below or inhand to store removed implants
+you-search-for-implants-in = You search for implants in { $a1 }...
+searches-for-implants-in = { $a1 } searches for implants in { $a2 }.
+searches-for-something-in = { $a1 } searches for something in { $a2 }.
+you-feel-a-serious-pain-as-digs = You feel a serious pain as { $a1 } digs around inside you!
+you-find-no-implant-to-remove-from = You find no implant to remove from { $a1 }.
+finds-no-implant-to-remove-from = { $a1 } finds no implant to remove from { $a2 }.
+finds-nothing-to-remove-from = { $a1 } finds nothing to remove from { $a2 }.
+you-successfully-remove-from = You successfully remove { $a1 } from { $a2 }.
+successfully-removes-from = { $a1 } successfully removes { $a2 } from { $a3 }!
+successfully-removes-something-from = { $a1 } successfully removes something from { $a2 }!
+you-can-feel-your-pulled-out-of = You can feel your { $a1 } pulled out of you!
+you-place-into = You place { $a1 } into { $a2 }.
+places-into = { $a1 } places { $a2 } into { $a3 }.
+places-something-into = { $a1 } places something into { $a2 }.

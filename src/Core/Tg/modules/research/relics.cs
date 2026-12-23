@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_relics;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
             themed_name_prefix = pick("experimental", "prototype", "artificial", "handcrafted", "ramshackle", "odd");
             themed_name_suffix = pick("device", "assembly", "gadget", "gizmo", "contraption", "machine", "widget", "object");
             real_name = Dm.text("[] []", pick(themed_name_prefix), pick(themed_name_suffix));
-            name = I18n.T("strange []", pick(themed_name_suffix));
+            name = I18n.T(Tx.strange, pick(themed_name_suffix));
         }
         if (Dm.eq(artifact_theme, RELIC_NECROTECH))
         {
@@ -60,7 +61,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
             themed_name_prefix = pick("dark", "bloodied", "unholy", "archeotechnological", "dismal", "ruined", "thrumming");
             themed_name_suffix = pick("instrument", "shard", "fetish", "bibelot", "trinket", "offering", "relic");
             real_name = Dm.text("[] []", pick(themed_name_prefix), pick(themed_name_suffix));
-            name = I18n.T("strange relic");
+            name = I18n.T(Tx.strange_relic);
         }
         update_appearance();
     }
@@ -118,7 +119,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
         object dot = await base.attack_self(user, modifiers, __extra);
         if (!Dm.truthy(activated))
         {
-            to_chat(user, span_notice(I18n.T("You aren't quite sure what this is. Maybe R&D knows what to do with it?")));
+            to_chat(user, span_notice(I18n.T(Tx.you_arent_quite_sure_what_this_is)));
             return dot;
         }
         await activate(user);
@@ -131,7 +132,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
         // COOLDOWN_FINISHED(src, next_activate) (__DEFINES/cooldowns.dm:113), inline (rules 11.1 (a))
         if (!(next_activate <= world.time))
         {
-            to_chat(activator, span_warning(I18n.T("[] does not react!", this)));
+            to_chat(activator, span_warning(I18n.T(Tx.does_not_react, this)));
             return FALSE;
         }
         if (!Dm.truthy(hidden_power))
@@ -169,7 +170,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
             warn_admins(user, "Corgi Cannon", FALSE);
         }
         else
-            to_chat(user, span_notice(I18n.T("[] vibrates a bit, but nothing happens.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.vibrates_a_bit_but_nothing_happens, this)));
     }
 
     /// Spawns cleaning foam
@@ -194,7 +195,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
         warn_admins(user, "Acid Foam", TRUE);
         if (prob(80))
         {
-            to_chat(user, span_warning(I18n.T("[] melts apart!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.melts_apart, this)));
             await acid_melt();
         }
     }
@@ -237,8 +238,8 @@ public partial class obj_item_assembly_relic : obj_item_assembly
                 actually_spawned++;
         }
         object message = actually_spawned != 0
-            ? span_danger(I18n.T("[] begins to shake, and in the distance the sound of rampaging animals arises!", this))
-            : span_warning(I18n.T("[] begins to shake, but nothing happens...", this));
+            ? span_danger(I18n.T(Tx.begins_to_shake_and_in_the_distance, this))
+            : span_warning(I18n.T(Tx.begins_to_shake_but_nothing_happens, this));
         visible_message(message);
         to_chat(user, message);
         if (actually_spawned != 0)
@@ -246,7 +247,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
             warn_admins(user, "Mass Mob Spawn");
             if (prob(60))
             {
-                relic_message(span_warning(I18n.T("[] falls apart!", this)));
+                relic_message(span_warning(I18n.T(Tx.falls_apart, this)));
                 await deconstruct(FALSE);
             }
         }
@@ -286,8 +287,8 @@ public partial class obj_item_assembly_relic : obj_item_assembly
                 actually_spawned++;
         }
         object message = actually_spawned != 0
-            ? span_danger(I18n.T("[] begins to shake, and in the distance the sound of roaring arises!", this))
-            : span_warning(I18n.T("[] begins to shake, but nothing happens...", this));
+            ? span_danger(I18n.T(Tx.begins_to_shake_and_in_the_distance_2, this))
+            : span_warning(I18n.T(Tx.begins_to_shake_but_nothing_happens, this));
         visible_message(message);
         to_chat(user, message);
         if (actually_spawned != 0)
@@ -295,7 +296,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
             warn_admins(user, "Mass Mob Spawn (Monster)");
             if (prob(80))
             {
-                relic_message(span_warning(I18n.T("[] falls apart!", this)));
+                relic_message(span_warning(I18n.T(Tx.falls_apart, this)));
                 await deconstruct(FALSE);
             }
         }
@@ -305,7 +306,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
     // tg: code/modules/research/relics.dm:228
     public virtual async DmTask rapid_self_dupe(mob user = null)
     {
-        audible_message(I18n.T("[] emits a loud pop!", this));
+        audible_message(I18n.T(Tx.emits_a_loud_pop, this));
         DmList dummy_artifacts = Dm.list();
         float count = rand(5, 10);
         for (float counter = 1; counter <= count; counter++)
@@ -328,7 +329,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
     // tg: code/modules/research/relics.dm:245
     public virtual void heat_and_explode(mob user = null)
     {
-        to_chat(user, span_danger(I18n.T("[] begins to heat up!", this)));
+        to_chat(user, span_danger(I18n.T(Tx.begins_to_heat_up, this)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(blow_up), user), rand(3.5f * SECONDS, 10 * SECONDS), file: "code/modules/research/relics.dm", line: 247);
     }
 
@@ -337,7 +338,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
     {
         if (user != null && get(this, typeof(mob_living)) != user)
             return;
-        visible_message(span_notice(I18n.T("\\The []'s top opens, releasing a powerful blast!", this)));
+        visible_message(span_notice(I18n.T(Tx.s_top_opens_releasing_a_powerful_blast, this)));
         await explosion(this, heavy_impact_range: rand(1, 5), light_impact_range: rand(1, 5), flame_range: 2, flash_range: rand(1, 5), adminlog: TRUE);
         warn_admins(user, "Explosion");
         await deconstruct(FALSE); //Comment this line to produce a light grenade (the bomb that keeps on exploding when used)!!
@@ -347,7 +348,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
     // tg: code/modules/research/relics.dm:258
     public virtual void uncontrolled_teleport(mob user = null)
     {
-        to_chat(user, span_notice(I18n.T("[] begins to vibrate!", this)));
+        to_chat(user, span_notice(I18n.T(Tx.begins_to_vibrate, this)));
 
         float teleport_time = rand(1 * SECONDS, 3 * SECONDS);
         _addtimer(Dm.@new<datum_callback>(this, nameof(do_the_teleport), user), teleport_time, file: "code/modules/research/relics.dm", line: 262);
@@ -359,7 +360,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
     {
         turf userturf = get_turf(this);
         atom_movable to_teleport = get_loose_container(this, container_flags: ALL);
-        to_teleport.visible_message(span_notice(I18n.T("[] twists and bends, relocating itself!", to_teleport)));
+        to_teleport.visible_message(span_notice(I18n.T(Tx.twists_and_bends_relocating_itself, to_teleport)));
         await throw_smoke(get_turf(to_teleport));
         await do_teleport(to_teleport, userturf, 8, asoundin: Dm.resource("sound/effects/phasein.ogg"), channel: TELEPORT_CHANNEL_BLUESPACE);
         await throw_smoke(get_turf(to_teleport));
@@ -370,7 +371,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
     // tg: code/modules/research/relics.dm:275
     public virtual void uncontrolled_aoe_teleport(mob user = null)
     {
-        to_chat(user, span_notice(I18n.T("[] begins to vibrate intensely!", this)));
+        to_chat(user, span_notice(I18n.T(Tx.begins_to_vibrate_intensely, this)));
 
         float teleport_time = rand(1 * SECONDS, 3 * SECONDS);
         _addtimer(Dm.@new<datum_callback>(this, nameof(do_the_aoe_teleport), user), teleport_time, file: "code/modules/research/relics.dm", line: 279);
@@ -380,7 +381,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
     // tg: code/modules/research/relics.dm:282
     public virtual async DmTask do_the_aoe_teleport(mob user = null)
     {
-        visible_message(span_notice(I18n.T("[] twists and bends, relocating anything nearby!", this)));
+        visible_message(span_notice(I18n.T(Tx.twists_and_bends_relocating_anything_nea, this)));
         turf teleturf = get_turf(this);
         foreach (atom_movable nearby in Dm.each<atom_movable>(view(2, teleturf)))
         {
@@ -413,7 +414,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
         warn_admins(user, "AOE Teleport");
         if (prob(30))
         {
-            relic_message(span_warning(I18n.T("[] teleports away, never to be seen again!", this)));
+            relic_message(span_warning(I18n.T(Tx.teleports_away_never_to_be_seen_again, this)));
             qdel(this);
         }
     }
@@ -441,7 +442,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
     public virtual void tummy_ache(mob user = null)
     {
         Dm.@new<obj_effect_temp_visual_circle_wave_bioscrambler_light>(get_turf(this));
-        to_chat(user, span_notice(I18n.T("Your stomach starts growling...")));
+        to_chat(user, span_notice(I18n.T(Tx.your_stomach_starts_growling)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(scrambliticus), user), rand(1 * SECONDS, 3 * SECONDS), file: "code/modules/research/relics.dm", line: 332); // throw it away!
     }
 
@@ -455,11 +456,11 @@ public partial class obj_item_assembly_relic : obj_item_assembly
             await nearby.bioscramble(name);
             playsound(nearby, SFX_SPARKS, rand(25, 50), TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
             await throw_smoke(get_turf(nearby));
-            to_chat(nearby, span_notice(I18n.T("You feel weird.")));
+            to_chat(nearby, span_notice(I18n.T(Tx.you_feel_weird)));
         }
         if (prob(33))
         {
-            relic_message(span_warning(I18n.T("[] falls apart!", this)));
+            relic_message(span_warning(I18n.T(Tx.falls_apart, this)));
             await deconstruct(FALSE);
         }
     }
@@ -472,7 +473,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
         var mob_to_charge = get(this, typeof(mob_living)) as mob_living;
         if (mob_to_charge == null)
             return;
-        to_chat(mob_to_charge, span_danger(I18n.T("You're recharged!")));
+        to_chat(mob_to_charge, span_danger(I18n.T(Tx.youre_recharged)));
         float stunner = 1.25f * SECONDS;
         if (iscarbon(mob_to_charge))
         {
@@ -488,7 +489,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
         float recharges = rand(1, 2);
         if (Dm.length(chargeable_items) == 0)
         {
-            to_chat(mob_to_charge, span_notice(I18n.T("You have a strange feeling for a moment, but then it passes.")));
+            to_chat(mob_to_charge, span_notice(I18n.T(Tx.you_have_a_strange_feeling_for_a)));
             return;
         }
         while (Dm.length(chargeable_items) != 0 && recharges != 0)
@@ -499,7 +500,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
             chargeable_items.Remove(to_charge_base);
             to_charge.charge = to_charge.maxcharge;
             to_charge_base.update_appearance(Dm.bitor(UPDATE_ICON, UPDATE_OVERLAYS));
-            to_chat(mob_to_charge, span_notice(I18n.T("[] feels energized!", to_charge_base)));
+            to_chat(mob_to_charge, span_notice(I18n.T(Tx.feels_energized, to_charge_base)));
             lightning_fx(to_charge_base, 0.8f * SECONDS);
         }
     }
@@ -530,9 +531,9 @@ public partial class obj_item_assembly_relic : obj_item_assembly
             Dm.@new<obj_effect_temp_visual_heart>(victim.loc);
         }
         if (Dm.length(huggeds) != 0)
-            to_chat(hugger, span_nicegreen(I18n.T("You feel friendly!")));
+            to_chat(hugger, span_nicegreen(I18n.T(Tx.you_feel_friendly)));
         else
-            to_chat(hugger, pick(span_notice(I18n.T("You hug yourself, for some reason.")), span_notice(I18n.T("You have a strange feeling for a moment, but then it passes."))));
+            to_chat(hugger, pick(span_notice(I18n.T(Tx.you_hug_yourself_for_some_reason)), span_notice(I18n.T(Tx.you_have_a_strange_feeling_for_a))));
     }
 
     /// Converts a 3x3 area into a random dimensional theme.
@@ -555,7 +556,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
         var to_disguise = get(this, typeof(mob_living)) as mob_living;
         if (!iscarbon(to_disguise))
         {
-            to_chat(to_disguise, span_notice(I18n.T("You have a strange feeling for a moment, but then it passes.")));
+            to_chat(to_disguise, span_notice(I18n.T(Tx.you_have_a_strange_feeling_for_a)));
             return;
         }
 
@@ -568,7 +569,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
 
         if (!ishuman(to_disguise))
         {
-            to_chat(to_disguise, span_notice(I18n.T("You have a peculiar feeling for a moment, but then it passes.")));
+            to_chat(to_disguise, span_notice(I18n.T(Tx.you_have_a_peculiar_feeling_for_a)));
             return;
         }
 
@@ -654,7 +655,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
         outermost_item.add_filter("block_shield", 1, outline_filter(0, COLOR_BIOLUMINESCENCE_YELLOW) as DmList);
         outermost_item.transition_filter("block_shield", outline_filter(2, COLOR_BIOLUMINESCENCE_YELLOW) as DmList, Dm.num(activation_cooldown) * 0.5f);
 
-        relic_message(span_notice(I18n.T("[] starts to glow a bright yellow!", outermost_item)));
+        relic_message(span_notice(I18n.T(Tx.starts_to_glow_a_bright_yellow, outermost_item)));
         warn_admins(user, "Shield", FALSE);
     }
 
@@ -688,7 +689,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
         outermost_item.add_filter("block_shield", 1, outline_filter(0, COLOR_BIOLUMINESCENCE_YELLOW) as DmList);
         outermost_item.transition_filter("block_shield", outline_filter(2, COLOR_BIOLUMINESCENCE_YELLOW) as DmList, Dm.num(activation_cooldown) * 0.5f);
 
-        relic_message(span_notice(I18n.T("[] starts to glow a bright yellow!", outermost_item)));
+        relic_message(span_notice(I18n.T(Tx.starts_to_glow_a_bright_yellow, outermost_item)));
         warn_admins(user, "Shield", FALSE);
     }
 
@@ -697,13 +698,13 @@ public partial class obj_item_assembly_relic : obj_item_assembly
     {
         playsound(comp_parent, Dm.resource("sound/items/weapons/marauder.ogg"), 20, TRUE, frequency: 1.25f);
         if (Dm.truthy(owner.is_holding(comp_parent)))
-            owner.visible_message(span_danger(I18n.T("[] holds [] up, blocking [] with a projected shield!", owner, comp_parent, attack_text)));
+            owner.visible_message(span_danger(I18n.T(Tx.holds_up_blocking_with_a_projected_shiel, owner, comp_parent, attack_text)));
         else
-            owner.visible_message(span_danger(I18n.T("[]'s [] blocks [] with a projected shield!", owner, comp_parent.name, attack_text)));
+            owner.visible_message(span_danger(I18n.T(Tx.s_blocks_with_a_projected_shield, owner, comp_parent.name, attack_text)));
         if (Dm.num(current_charges) <= 0)
         {
             await comp_parent.set_light_on(FALSE);
-            relic_message(span_notice(I18n.T("[] stops glowing.", comp_parent)));
+            relic_message(span_notice(I18n.T(Tx.stops_glowing, comp_parent)));
             comp_parent.remove_filter("block_shield");
         }
     }
@@ -715,7 +716,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
             qdel(comp);
         affected.light_system = Dm.initial(GetType(), (atom a) => a.light_system); // tg: initial(light_system), the relic's own
         if (Dm.truthy(affected.light_on))
-            relic_message(span_notice(I18n.T("[] stops glowing.", affected)));
+            relic_message(span_notice(I18n.T(Tx.stops_glowing, affected)));
         affected.remove_filter("block_shield");
     }
 
@@ -723,7 +724,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
     // tg: code/modules/research/relics.dm:562
     public virtual async DmTask place_rocks(mob user = null)
     {
-        relic_message(span_notice(I18n.T("A spire of rock erupts from the ground beneath []!", this)));
+        relic_message(span_notice(I18n.T(Tx.a_spire_of_rock_erupts_from_the, this)));
         playsound(this, Dm.resource("sound/effects/rock/rock_break.ogg"), 50, TRUE);
         turf spawnloc = get_turf(this);
         foreach (turf_open open_turf in Dm.each<turf_open>(RANGE_TURFS(rand(1, 2), spawnloc)))
@@ -731,7 +732,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
             var rock = await open_turf.place_on_top(typeof(turf_closed_mineral_asteroid)) as turf;
             if (rock is turf_closed_mineral_asteroid asteroid)
             {
-                asteroid.name = I18n.T("fragile rock");
+                asteroid.name = I18n.T(Tx.fragile_rock);
                 asteroid.weak_turf = TRUE;
                 asteroid.tool_mine_speed = 2 * SECONDS;
                 asteroid.hand_mine_speed = 10 * SECONDS;
@@ -741,13 +742,13 @@ public partial class obj_item_assembly_relic : obj_item_assembly
                 await within_rock.Paralyze(1 * SECONDS);
                 await within_rock.Knockdown(3 * SECONDS);
                 await within_rock.apply_damage(10, BRUTE, BODY_ZONE_CHEST, blocked: Dm.num(within_rock.getarmor(BODY_ZONE_CHEST, MELEE)), wound_bonus: 10, exposed_wound_bonus: 10);
-                to_chat(within_rock, span_danger(I18n.T("You are smashed by []!", rock)));
+                to_chat(within_rock, span_danger(I18n.T(Tx.you_are_smashed_by, rock)));
             }
         }
         warn_admins(user, "Rocks", FALSE);
         if (prob(20))
         {
-            relic_message(span_warning(I18n.T("[] crumbles into dust!", this)));
+            relic_message(span_warning(I18n.T(Tx.crumbles_into_dust, this)));
             await deconstruct(FALSE);
         }
     }
@@ -761,9 +762,9 @@ public partial class obj_item_assembly_relic : obj_item_assembly
         add_filter("blood_outgoing", 1, outline_filter(0, COLOR_DARK) as DmList);
         transition_filter("blood_outgoing", outline_filter(2, BLOOD_COLOR_RED) as DmList, yeet_time);
         if (user is mob_living && Dm.truthy(CAN_HAVE_BLOOD(user)))
-            to_chat(user, span_danger(I18n.T("[] starts glowing an ominous red!", this)));
+            to_chat(user, span_danger(I18n.T(Tx.starts_glowing_an_ominous_red, this)));
         else
-            to_chat(user, span_danger(I18n.T("[] starts glowing an ominous red...", this)));
+            to_chat(user, span_danger(I18n.T(Tx.starts_glowing_an_ominous_red_2, this)));
 
         _addtimer(Dm.@new<datum_callback>(this, nameof(actually_yeet_blood)), yeet_time, file: "code/modules/research/relics.dm", line: 594);
     }
@@ -788,14 +789,14 @@ public partial class obj_item_assembly_relic : obj_item_assembly
 
         if (splatcount > 0)
         {
-            relic_message(span_warning(I18n.T("Blood sprays out from []!", this)));
+            relic_message(span_warning(I18n.T(Tx.blood_sprays_out_from, this)));
             warn_admins(user, "Blood Dispersal", FALSE);
             playsound(this, Dm.resource("sound/effects/wounds/blood3.ogg"), 50, TRUE);
             if (prob(20))
                 hidden_power = nameof(suck_blood);
         }
         else
-            relic_message(span_warning(I18n.T("[] pulses ominously, but nothing happens!", this)));
+            relic_message(span_warning(I18n.T(Tx.pulses_ominously_but_nothing_happens, this)));
 
         transition_filter("blood_outgoing", outline_filter(0, COLOR_DARK) as DmList, 1 * SECONDS);
         _addtimer(Dm.@new<datum_callback>(this, nameof(remove_filter), "blood_outgoing"), 2 * SECONDS, file: "code/modules/research/relics.dm", line: 618);
@@ -810,9 +811,9 @@ public partial class obj_item_assembly_relic : obj_item_assembly
         add_filter("blood_incoming", 1, outline_filter(0, COLOR_DARK) as DmList);
         transition_filter("blood_incoming", outline_filter(2, BLOOD_COLOR_RED) as DmList, suck_time);
         if (user is mob_living && Dm.truthy(CAN_HAVE_BLOOD(user)))
-            to_chat(user, span_danger(I18n.T("[] starts glowing an ominous red!", this)));
+            to_chat(user, span_danger(I18n.T(Tx.starts_glowing_an_ominous_red, this)));
         else
-            to_chat(user, span_danger(I18n.T("[] starts glowing an ominous red...", this)));
+            to_chat(user, span_danger(I18n.T(Tx.starts_glowing_an_ominous_red_2, this)));
 
         _addtimer(Dm.@new<datum_callback>(this, nameof(actually_suck_blood)), suck_time, file: "code/modules/research/relics.dm", line: 631);
     }
@@ -829,7 +830,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
                 if (nearby == user || !Dm.truthy(CAN_HAVE_BLOOD(nearby)) || Dm.truthy(nearby.can_block_magic(MAGIC_RESISTANCE_HOLY, 1)))
                     continue;
                 await nearby.transfer_blood_to(user, rand(6, 10), ignore_low_blood: TRUE, ignore_incompatibility: TRUE, transfer_viruses: FALSE);
-                to_chat(nearby, span_danger(I18n.T("You feel a sudden weakness as blood is drawn out of you []!", Dm.truthy(nearby.is_blind()) ? "" : I18n.T(" and into []", user))));
+                to_chat(nearby, span_danger(I18n.T(Tx.you_feel_a_sudden_weakness_as_blood, Dm.truthy(nearby.is_blind()) ? "" : I18n.T(Tx.and_into, user))));
                 any_affected = true;
                 nearby.Beam(user, icon_state: "blood", time: 1 * SECONDS);
                 Dm.@new<obj_effect_temp_visual_cult_sparks>(nearby.loc);
@@ -839,13 +840,13 @@ public partial class obj_item_assembly_relic : obj_item_assembly
         if (any_affected)
         {
             playsound(this, Dm.resource("sound/effects/magic/enter_blood.ogg"), 50, TRUE);
-            relic_message(span_warning(I18n.T("Blood from nearby creatures is drawn towards [], and into []!", this, user)));
+            relic_message(span_warning(I18n.T(Tx.blood_from_nearby_creatures_is_drawn_tow, this, user)));
             warn_admins(user, "Blood Suck");
             if (prob(10))
                 hidden_power = nameof(yeet_blood);
         }
         else
-            relic_message(span_warning(I18n.T("[] pulses ominously, but nothing happens!", this)));
+            relic_message(span_warning(I18n.T(Tx.pulses_ominously_but_nothing_happens, this)));
 
         transition_filter("blood_incoming", outline_filter(0, COLOR_DARK) as DmList, 1 * SECONDS);
         _addtimer(Dm.@new<datum_callback>(this, nameof(remove_filter), "blood_incoming"), 2 * SECONDS, file: "code/modules/research/relics.dm", line: 658);

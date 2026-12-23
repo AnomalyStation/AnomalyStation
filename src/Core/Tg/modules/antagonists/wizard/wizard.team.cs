@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_wizard_team;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,10 +30,10 @@ public partial class datum_team_wizard : datum_team
     {
         DmList parts = Dm.list();
 
-        Dm.append(parts, span_header(I18n.T("Wizards/witches of [] team were:", master_wizard.owner.name)));
+        Dm.append(parts, span_header(I18n.T(Tx.wizards_witches_of_team_were, master_wizard.owner.name)));
         Dm.append(parts, master_wizard.roundend_report());
         Dm.append(parts, " ");
-        Dm.append(parts, span_header(I18n.T("[] apprentices and minions were:", master_wizard.owner.name)));
+        Dm.append(parts, span_header(I18n.T(Tx.apprentices_and_minions_were, master_wizard.owner.name)));
         DmList others = members.Copy();
         others.Remove(master_wizard.owner);
         Dm.append(parts, printplayerlist(others));

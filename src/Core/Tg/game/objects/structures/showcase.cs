@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_showcase;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,13 +33,13 @@ public partial class obj_structure_showcase : obj_structure
             return FALSE;
         if (deconstruction_state == SHOWCASE_SCREWDRIVERED)
         {
-            to_chat(user, span_notice(I18n.T("You screw the screws back into the showcase.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_screw_the_screws_back_into_the)));
             tool.play_tool_sound(this, 100);
             deconstruction_state = SHOWCASE_CONSTRUCTED;
         }
         else if (deconstruction_state == SHOWCASE_CONSTRUCTED)
         {
-            to_chat(user, span_notice(I18n.T("You unscrew the screws.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_unscrew_the_screws)));
             tool.play_tool_sound(this, 100);
             deconstruction_state = SHOWCASE_SCREWDRIVERED;
         }
@@ -50,7 +51,7 @@ public partial class obj_structure_showcase : obj_structure
     {
         if (!Dm.truthy(await tool.use_tool(this, user, 2 * SECONDS, volume: 100)))
             return null;
-        to_chat(user, span_notice(I18n.T("You start to crowbar the showcase apart...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_to_crowbar_the_showcase_apart)));
         Dm.@new<obj_item_stack_sheet_iron>(drop_location(), 4);
         qdel(this);
         return ITEM_INTERACT_SUCCESS;
@@ -73,11 +74,11 @@ public partial class obj_structure_showcase : obj_structure
         object dot = await base.examine(user, __extra);
 
         if (deconstruction_state == SHOWCASE_CONSTRUCTED)
-            Dm.append(ref dot, I18n.T("It's fully constructed."));
+            Dm.append(ref dot, I18n.T(Tx.its_fully_constructed));
         else if (deconstruction_state == SHOWCASE_SCREWDRIVERED)
-            Dm.append(ref dot, I18n.T("It has its screws loosened."));
+            Dm.append(ref dot, I18n.T(Tx.it_has_its_screws_loosened));
         else
-            Dm.append(ref dot, I18n.T("If you see this, something is wrong."));
+            Dm.append(ref dot, I18n.T(Tx.if_you_see_this_something_is_wrong));
         return dot;
     }
 }

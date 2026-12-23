@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_lavaland_mining_loot_cursed_katana;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class obj_item_organ_cyberimp_arm_toolkit_shard : obj_item_organ_
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
         object dot = await base.attack_self(user, modifiers, __extra);
-        to_chat(user, span_userdanger(I18n.T("The mass goes up your arm and goes inside it!")));
+        to_chat(user, span_userdanger(I18n.T(Tx.the_mass_goes_up_your_arm_and)));
         playsound(user, Dm.resource("sound/effects/magic/demon_consume.ogg"), 50, TRUE);
         object index = user.get_held_index_of_item(this);
         await swap_zone(IS_LEFT_INDEX(Dm.num(index)) ? BODY_ZONE_L_ARM : BODY_ZONE_R_ARM);
@@ -46,7 +47,7 @@ public partial class obj_item_organ_cyberimp_arm_toolkit_shard_katana : obj_item
             return FALSE;
         if (!Dm.truthy(katana.drew_blood))
         {
-            to_chat(owner, span_userdanger(I18n.T("[] lashes out at you in hunger!", katana)));
+            to_chat(owner, span_userdanger(I18n.T(Tx.lashes_out_at_you_in_hunger, katana)));
             playsound(owner, Dm.resource("sound/effects/magic/demon_attack1.ogg"), 50, TRUE);
             await owner.apply_damage(25, BRUTE, hand, wound_bonus: 10, sharpness: SHARP_EDGED);
         }
@@ -87,7 +88,7 @@ public partial class obj_item_cursed_katana : obj_item
             typeof(datum_component_combo_attacks),
             Dm.named("combos", combo_list),
             Dm.named("max_combo_length", 4),
-            Dm.named("examine_message", span_notice(I18n.T("<i>There seem to be inscriptions on it... you could examine them closer?</i>"))),
+            Dm.named("examine_message", span_notice(I18n.T(Tx.there_seem_to_be_inscriptions_on_it))),
             Dm.named("reset_message", "you return to neutral stance"),
             Dm.named("can_attack_callback", Dm.@new<datum_callback>(this, nameof(can_combo_attack)))));
         return dot;
@@ -97,7 +98,7 @@ public partial class obj_item_cursed_katana : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, Dm.truthy(drew_blood) ? span_nicegreen(I18n.T("It's sated... for now.")) : span_danger(I18n.T("It will not be sated until it tastes blood.")));
+        Dm.append(ref dot, Dm.truthy(drew_blood) ? span_nicegreen(I18n.T(Tx.its_sated_for_now)) : span_danger(I18n.T(Tx.it_will_not_be_sated_until_it)));
         return dot;
     }
 
@@ -144,15 +145,15 @@ public partial class obj_item_cursed_katana : obj_item
     // tg: code/modules/mining/lavaland/mining_loot/cursed_katana.dm:118
     public virtual async DmTask strike(mob_living target = null, mob user = null)
     {
-        user.visible_message(span_warning(I18n.T("[] strikes [] with []'s hilt!", user, target, this)),
-            span_notice(I18n.T("You hilt strike []!", target)));
-        to_chat(target, span_userdanger(I18n.T("You've been struck by []!", user)));
+        user.visible_message(span_warning(I18n.T(Tx.strikes_with_s_hilt, user, target, this)),
+            span_notice(I18n.T(Tx.you_hilt_strike, target)));
+        to_chat(target, span_userdanger(I18n.T(Tx.youve_been_struck_by, user)));
         playsound(this, Dm.resource("sound/items/weapons/genhit3.ogg"), 50, TRUE);
         RegisterSignal(target, COMSIG_MOVABLE_IMPACT, nameof(strike_throw_impact));
         atom throw_target = get_edge_target_turf(target, user.dir) as atom;
         await target.throw_at(throw_target, 5, 3, user, FALSE, gentle: TRUE);
         await target.apply_damage(damage: 17, exposed_wound_bonus: 10);
-        to_chat(target, span_userdanger(I18n.T("You've been struck by []!", user)));
+        to_chat(target, span_userdanger(I18n.T(Tx.youve_been_struck_by, user)));
         await user.do_attack_animation(target, ATTACK_EFFECT_PUNCH);
     }
 
@@ -181,8 +182,8 @@ public partial class obj_item_cursed_katana : obj_item
     // tg: code/modules/mining/lavaland/mining_loot/cursed_katana.dm:144
     public virtual async DmTask slice(mob_living target = null, mob user = null)
     {
-        user.visible_message(span_warning(I18n.T("[] does a wide slice!", user)),
-            span_notice(I18n.T("You do a wide slice!")));
+        user.visible_message(span_warning(I18n.T(Tx.does_a_wide_slice, user)),
+            span_notice(I18n.T(Tx.you_do_a_wide_slice)));
         playsound(this, Dm.resource("sound/items/weapons/bladeslice.ogg"), 50, TRUE);
         user.do_item_attack_animation(target, used_item: this, animation_type: ATTACK_ANIMATION_SLASH);
         turf user_turf = get_turf(user);
@@ -198,7 +199,7 @@ public partial class obj_item_cursed_katana : obj_item
                 if (Dm.truthy(await user.Adjacent(additional_target)) && Dm.truthy(additional_target.density))
                 {
                     await additional_target.apply_damage(damage: 15, sharpness: SHARP_EDGED, exposed_wound_bonus: 10);
-                    to_chat(additional_target, span_userdanger(I18n.T("You've been sliced by []!", user)));
+                    to_chat(additional_target, span_userdanger(I18n.T(Tx.youve_been_sliced_by, user)));
                 }
             }
         }
@@ -212,8 +213,8 @@ public partial class obj_item_cursed_katana : obj_item
         user.SetInvisibility(INVISIBILITY_OBSERVER, id: type); // so hostile mobs cant see us or target us
         RegisterSignal(user, COMSIG_MOB_UPDATE_SIGHT, nameof(on_update_sight));
         user.update_sight();
-        user.visible_message(span_warning(I18n.T("[] vanishes into thin air!", user)),
-            span_notice(I18n.T("You enter the dark cloak.")));
+        user.visible_message(span_warning(I18n.T(Tx.vanishes_into_thin_air, user)),
+            span_notice(I18n.T(Tx.you_enter_the_dark_cloak)));
         Dm.@new<obj_effect_temp_visual_mook_dust>(get_turf(this));
         playsound(this, Dm.resource("sound/effects/magic/smoke.ogg"), 50, TRUE);
         if (ishostile(target))
@@ -239,8 +240,8 @@ public partial class obj_item_cursed_katana : obj_item
         user.RemoveInvisibility(type);
         UnregisterSignal(user, COMSIG_MOB_UPDATE_SIGHT);
         user.update_sight();
-        user.visible_message(span_warning(I18n.T("[] appears from thin air!", user)),
-            span_notice(I18n.T("You exit the dark cloak.")));
+        user.visible_message(span_warning(I18n.T(Tx.appears_from_thin_air, user)),
+            span_notice(I18n.T(Tx.you_exit_the_dark_cloak)));
         playsound(this, Dm.resource("sound/effects/magic/summonitems_generic.ogg"), 50, TRUE);
         Dm.@new<obj_effect_temp_visual_mook_dust>(get_turf(this));
     }
@@ -248,9 +249,9 @@ public partial class obj_item_cursed_katana : obj_item
     // tg: code/modules/mining/lavaland/mining_loot/cursed_katana.dm:190
     public virtual async DmTask cut(mob_living target = null, mob user = null)
     {
-        user.visible_message(span_warning(I18n.T("[] cuts []'s tendons!", user, target)),
-            span_notice(I18n.T("You tendon cut []!", target)));
-        to_chat(target, span_userdanger(I18n.T("Your tendons have been cut by []!", user)));
+        user.visible_message(span_warning(I18n.T(Tx.cuts_s_tendons, user, target)),
+            span_notice(I18n.T(Tx.you_tendon_cut, target)));
+        to_chat(target, span_userdanger(I18n.T(Tx.your_tendons_have_been_cut_by, user)));
         user.do_item_attack_animation(target, used_item: this, animation_type: ATTACK_ANIMATION_SLASH);
         await target.apply_damage(damage: 15, sharpness: SHARP_EDGED, wound_bonus: 15);
         await user.do_attack_animation(target, ATTACK_EFFECT_DISARM);
@@ -265,9 +266,9 @@ public partial class obj_item_cursed_katana : obj_item
     // tg: code/modules/mining/lavaland/mining_loot/cursed_katana.dm:204
     public virtual async DmTask dash(mob_living target = null, mob user = null)
     {
-        user.visible_message(span_warning(I18n.T("[] dashes through []!", user, target)),
-            span_notice(I18n.T("You dash through []!", target)));
-        to_chat(target, span_userdanger(I18n.T("[] dashes through you!", user)));
+        user.visible_message(span_warning(I18n.T(Tx.dashes_through, user, target)),
+            span_notice(I18n.T(Tx.you_dash_through, target)));
+        to_chat(target, span_userdanger(I18n.T(Tx.dashes_through_you, user)));
         playsound(this, Dm.resource("sound/effects/magic/blink.ogg"), 50, TRUE);
         await target.apply_damage(damage: 17, sharpness: SHARP_POINTY, exposed_wound_bonus: 10);
         turf dash_target = get_turf(target);
@@ -288,9 +289,9 @@ public partial class obj_item_cursed_katana : obj_item
     // tg: code/modules/mining/lavaland/mining_loot/cursed_katana.dm:222
     public virtual async DmTask shatter(mob_living target = null, mob user = null)
     {
-        user.visible_message(span_warning(I18n.T("[] shatters [] over []!", user, this, target)),
-            span_notice(I18n.T("You shatter [] over []!", this, target)));
-        to_chat(target, span_userdanger(I18n.T("[] shatters [] over you!", user, this)));
+        user.visible_message(span_warning(I18n.T(Tx.shatters_over, user, this, target)),
+            span_notice(I18n.T(Tx.you_shatter_over, this, target)));
+        to_chat(target, span_userdanger(I18n.T(Tx.shatters_over_you, user, this)));
         await target.apply_damage(damage: ismining(target) ? 75 : 35, wound_bonus: 20);
         await user.do_attack_animation(target, ATTACK_EFFECT_SMASH);
         playsound(this, Dm.resource("sound/effects/glass/glassbr3.ogg"), 100, TRUE);

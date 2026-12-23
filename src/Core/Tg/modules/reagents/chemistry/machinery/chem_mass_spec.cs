@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_machinery_chem_mass_spec;
 
 namespace Anomaly.Core.Tg;
 
@@ -86,12 +87,12 @@ public partial class obj_machinery_chem_mass_spec : obj_machinery
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[]chor", Dm.truthy(anchored) ? "Unan" : "An");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.chor, Dm.truthy(anchored) ? "Unan" : "An");
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] panel", Dm.truthy(panel_open) ? "Close" : "Open");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.panel, Dm.truthy(panel_open) ? "Close" : "Open");
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.truthy(panel_open) && Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
@@ -109,26 +110,26 @@ public partial class obj_machinery_chem_mass_spec : obj_machinery
 
         if (!QDELETED(beaker1))
         {
-            Dm.append(dot, span_notice(I18n.T("Input beaker of []u capacity is inserted.", (beaker1.reagents as datum_reagents).maximum_volume)));
-            Dm.append(dot, span_notice(I18n.T("Its Input beaker Can be ejected with [] click.", EXAMINE_HINT("LMB Alt"))));
+            Dm.append(dot, span_notice(I18n.T(Tx.input_beaker_of_u_capacity_is_inserted, (beaker1.reagents as datum_reagents).maximum_volume)));
+            Dm.append(dot, span_notice(I18n.T(Tx.its_input_beaker_can_be_ejected_with, EXAMINE_HINT("LMB Alt"))));
         }
         else
-            Dm.append(dot, span_warning(I18n.T("Its missing an input beaker. insert with [].", EXAMINE_HINT("Left Click"))));
+            Dm.append(dot, span_warning(I18n.T(Tx.its_missing_an_input_beaker_insert_with, EXAMINE_HINT("Left Click"))));
         if (!QDELETED(beaker2))
         {
-            Dm.append(dot, span_notice(I18n.T("Output beaker of []u capacity is inserted.", (beaker2.reagents as datum_reagents).maximum_volume)));
-            Dm.append(dot, span_notice(I18n.T("Its Output beaker can be ejected with [] click.", EXAMINE_HINT("RMB Alt"))));
+            Dm.append(dot, span_notice(I18n.T(Tx.output_beaker_of_u_capacity_is_inserted, (beaker2.reagents as datum_reagents).maximum_volume)));
+            Dm.append(dot, span_notice(I18n.T(Tx.its_output_beaker_can_be_ejected_with, EXAMINE_HINT("RMB Alt"))));
         }
         else
-            Dm.append(dot, span_warning(I18n.T("Its missing an output beaker, insert with [].", EXAMINE_HINT("Right Click"))));
+            Dm.append(dot, span_warning(I18n.T(Tx.its_missing_an_output_beaker_insert_with, EXAMINE_HINT("Right Click"))));
 
         if (Dm.truthy(anchored))
-            Dm.append(dot, span_notice(I18n.T("Its [] in place.", EXAMINE_HINT("anchored"))));
+            Dm.append(dot, span_notice(I18n.T(Tx.its_in_place, EXAMINE_HINT("anchored"))));
         else
-            Dm.append(dot, span_warning(I18n.T("Needs to be [] to use.", EXAMINE_HINT("wrenched"))));
-        Dm.append(dot, span_notice(I18n.T("Its maintenance panel can be [] [].", EXAMINE_HINT("screwed"), Dm.truthy(panel_open) ? "closed" : "open")));
+            Dm.append(dot, span_warning(I18n.T(Tx.needs_to_be_to_use, EXAMINE_HINT("wrenched"))));
+        Dm.append(dot, span_notice(I18n.T(Tx.its_maintenance_panel_can_be, EXAMINE_HINT("screwed"), Dm.truthy(panel_open) ? "closed" : "open")));
         if (Dm.truthy(panel_open))
-            Dm.append(dot, span_notice(I18n.T("It can be [] apart.", EXAMINE_HINT("pried"))));
+            Dm.append(dot, span_notice(I18n.T(Tx.it_can_be_apart, EXAMINE_HINT("pried"))));
         return dot;
     }
 
@@ -207,7 +208,7 @@ public partial class obj_machinery_chem_mass_spec : obj_machinery
         if (!Dm.truthy(await replace_beaker(user, !Dm.truthy(is_right_clicking) ? TRUE : FALSE, item as obj_item_reagent_containers)))
             return ITEM_INTERACT_BLOCKING;
 
-        to_chat(user, span_notice(I18n.T("You add [] to [] slot.", item, Dm.truthy(is_right_clicking) ? "output" : "input")));
+        to_chat(user, span_notice(I18n.T(Tx.you_add_to_slot, item, Dm.truthy(is_right_clicking) ? "output" : "input")));
         update_appearance();
         await ui_interact(user);
 

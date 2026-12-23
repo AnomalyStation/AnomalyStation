@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.__DEFINES_surgery;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,7 +46,7 @@ public static partial class GlobalProcs
 
     /// Used in string formatting to print a limb as "John's right arm" or "the human right arm"
     // tg: code/__DEFINES/surgery.dm:197  #define FORMAT_LIMB_OWNER(limb) (limb.owner ? "[limb.owner]'s [limb.plaintext_zone]" : limb)
-    public static object FORMAT_LIMB_OWNER(object limb) => Dm.truthy(((obj_item_bodypart)limb).owner) ? I18n.T("[]'s []", ((obj_item_bodypart)limb).owner, ((obj_item_bodypart)limb).plaintext_zone) : limb;
+    public static object FORMAT_LIMB_OWNER(object limb) => Dm.truthy(((obj_item_bodypart)limb).owner) ? I18n.T(Tx.s, ((obj_item_bodypart)limb).owner, ((obj_item_bodypart)limb).plaintext_zone) : limb;
 
     /// Used in string formatting to print an organ's location as "John" or "the human chest"
     // tg: code/__DEFINES/surgery.dm:199  #define FORMAT_ORGAN_OWNER(organ) (organ.owner || organ.loc)

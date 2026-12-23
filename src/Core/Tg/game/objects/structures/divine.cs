@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_divine;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class obj_structure_sacrificealtar : obj_structure
         var buckled_mob = Dm.locate<mob_living>(buckled_mobs);
         if (buckled_mob == null)
             return CLICK_ACTION_BLOCKING;
-        to_chat(user, span_notice(I18n.T("Invoking the sacred ritual, you sacrifice [].", buckled_mob)));
+        to_chat(user, span_notice(I18n.T(Tx.invoking_the_sacred_ritual_you_sacrifice, buckled_mob)));
         buckled_mob.investigate_log("has been sacrificially gibbed on an altar.", INVESTIGATE_DEATHS);
         await buckled_mob.gib(DROP_ALL_REMAINS);
         message_admins(Dm.text("[] has sacrificed [] on the sacrificial altar at [].", ADMIN_LOOKUPFLW(user), key_name_admin(buckled_mob), AREACOORD(this)));
@@ -42,11 +43,11 @@ public partial class obj_structure_healingfountain : obj_structure
             return dot;
         if (last_process + time_between_uses > world.time)
         {
-            to_chat(user, span_notice(I18n.T("The fountain appears to be empty.")));
+            to_chat(user, span_notice(I18n.T(Tx.the_fountain_appears_to_be_empty)));
             return dot;
         }
         last_process = world.time;
-        to_chat(user, span_notice(I18n.T("The water feels warm and soothing as you touch it. The fountain immediately dries up shortly afterwards.")));
+        to_chat(user, span_notice(I18n.T(Tx.the_water_feels_warm_and_soothing_as)));
         await ((datum_reagents)user.reagents).add_reagent(typeof(datum_reagent_medicine_omnizine_godblood), 20);
         update_appearance();
         _addtimer(Dm.@new<datum_callback>(this, nameof(update_appearance)), time_between_uses, file: "code/game/objects/structures/divine.dm", line: 43);

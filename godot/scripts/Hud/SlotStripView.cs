@@ -58,7 +58,8 @@ public partial class SlotStripView : Control
         int size = LiveHudView.HeadingFont(font, UiTokens.PromptFont * _unit * UiTokens.HintShare, _labelPercent, Size.Y - _labelAt.Y - outline);
         float Measure(string value) => font.GetStringSize(value, HorizontalAlignment.Left, -1, size).X;
         float room = 2 * (Math.Min(_labelAt.X, Size.X - _labelAt.X) - outline);
-        string label = _labelPercent != 100 && Measure(_label) > room ? LiveHud.HintName(_label, room, Measure) : _label;
+        string shown = Loc.T(_label);
+        string label = _labelPercent != 100 && Measure(shown) > room ? LiveHud.HintName(shown, room, Measure) : shown;
         if (string.IsNullOrEmpty(label))
             return;
         float width = Measure(label);

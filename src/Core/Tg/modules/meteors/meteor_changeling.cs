@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_meteors_meteor_changeling;
 
 namespace Anomaly.Core.Tg;
 
@@ -70,7 +71,7 @@ public partial class obj_effect_meteor_meaty_changeling : obj_effect_meteor_meat
         {
             await changeling.forceMove(get_turf(this));
             await changeling.throw_at(landing_target, 2, 2);
-            changeling.visible_message(span_warning(I18n.T("[] is launched out from inside of \\the []!", changeling, this)), span_changeling(I18n.T("Sensing that something is terribly wrong, we forcibly eject ourselves from \\the []!", this)));
+            changeling.visible_message(span_warning(I18n.T(Tx.is_launched_out_from_inside_of, changeling, this)), span_changeling(I18n.T(Tx.sensing_that_something_is_terribly_wrong, this)));
             playsound(changeling, Dm.resource("sound/effects/splat.ogg"), 50, pressure_affected: FALSE);
         }
     }

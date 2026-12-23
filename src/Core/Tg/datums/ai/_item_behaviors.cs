@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_ai__item_behaviors;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class datum_bt_node_ai_behavior_throw_attack : datum_bt_node_ai_b
             controller.set_blackboard_key(throw_count_key, 0);
             return Dm.bitor(AI_BEHAVIOR_INSTANT, AI_BEHAVIOR_FAILED);
         }
-        item_pawn.visible_message(span_warning(I18n.T("[] hurls towards []!", item_pawn, throw_target)));
+        item_pawn.visible_message(span_warning(I18n.T(Tx.hurls_towards, item_pawn, throw_target)));
         Waiting.NoSleep(item_pawn.throw_at(throw_target, rand(4, 5), 9));
         playsound(item_pawn.loc, attack_sound, 100, TRUE);
         controller.add_blackboard_key(throw_count_key, 1);

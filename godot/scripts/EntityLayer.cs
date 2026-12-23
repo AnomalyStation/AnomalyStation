@@ -3154,7 +3154,7 @@ public partial class EntityLayer : Node3D
             up = NameTagPlacement.Height(spriteTop, ceiling);
         }
         e.NameTag.Position = new Vector3(0, up, 0);
-        string name = e.Entity.State.Name;
+        string name = Loc.T(e.Entity.State.Name);
         e.NameTag.Visible = !string.IsNullOrEmpty(name);
         if (e.NameTag.Text != name)
             e.NameTag.Text = name ?? string.Empty;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_table_frames;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,7 +52,7 @@ public partial class obj_structure_table_frame : obj_structure
     // tg: code/game/objects/structures/table_frames.dm:42
     public override async DmTask<object> wrench_act(mob_living user = null, obj_item tool = null)
     {
-        balloon_alert(user, I18n.T("deconstructing..."));
+        balloon_alert(user, I18n.T(Tx.deconstructing));
         tool.play_tool_sound(this);
         if (!Dm.truthy(await tool.use_tool(this, user, 3 * SECONDS)))
             return ITEM_INTERACT_BLOCKING;
@@ -78,7 +79,7 @@ public partial class obj_structure_table_frame : obj_structure
 
         if (Dm.num(our_stack.get_amount()) < 1)
         {
-            balloon_alert(user, I18n.T("need more material!"));
+            balloon_alert(user, I18n.T(Tx.need_more_material));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -89,12 +90,12 @@ public partial class obj_structure_table_frame : obj_structure
                 continue;
             if ((Dm.truthy(@object.density) && !Dm.truthy(Dm.bitand(@object.obj_flags, IGNORE_DENSITY))) || Dm.truthy(Dm.bitand(@object.obj_flags, BLOCKS_CONSTRUCTION)))
             {
-                balloon_alert(user, I18n.T("[] is in the way!", @object.name));
+                balloon_alert(user, I18n.T(Tx.is_in_the_way, @object.name));
                 return ITEM_INTERACT_BLOCKING;
             }
         }
 
-        balloon_alert(user, I18n.T("constructing table..."));
+        balloon_alert(user, I18n.T(Tx.constructing_table));
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: this)))
             return ITEM_INTERACT_BLOCKING;
 
@@ -105,7 +106,7 @@ public partial class obj_structure_table_frame : obj_structure
                 continue;
             if ((Dm.truthy(@object.density) && !Dm.truthy(Dm.bitand(@object.obj_flags, IGNORE_DENSITY))) || Dm.truthy(Dm.bitand(@object.obj_flags, BLOCKS_CONSTRUCTION)))
             {
-                balloon_alert(user, I18n.T("[] is in the way!", @object.name));
+                balloon_alert(user, I18n.T(Tx.is_in_the_way, @object.name));
                 return ITEM_INTERACT_BLOCKING;
             }
         }

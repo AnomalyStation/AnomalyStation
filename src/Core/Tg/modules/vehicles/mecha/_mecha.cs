@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha__mecha;
 
 namespace Anomaly.Core.Tg;
 
@@ -200,7 +201,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
         weapons_safety = Dm.truthy(weapons_safety) ? 0 : 1;
         if (!Dm.truthy(safety_sound_custom))
             Dm.output_to(user, sound(Dm.resource("sound/machines/beep/beep.ogg"), volume: 25)); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
-        balloon_alert(user, I18n.T("equipment []", Dm.truthy(weapons_safety) ? "safe" : "ready"));
+        balloon_alert(user, I18n.T(Tx.equipment, Dm.truthy(weapons_safety) ? "safe" : "ready"));
         set_mouse_pointer();
         SEND_SIGNAL(COMSIG_MECH_SAFETIES_TOGGLE, Dm.list(this, user, weapons_safety));
     }
@@ -370,7 +371,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
         foreach (mob mob_occupant in Dm.each<mob>(occupants))
         {
             Dm.output_to(mob_occupant, sound(Dm.resource("sound/items/timer.ogg"), volume: 50)); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
-            to_chat(mob_occupant, span_notice(I18n.T("Equipment control unit has been rebooted successfully.")));
+            to_chat(mob_occupant, span_notice(I18n.T(Tx.equipment_control_unit_has_been_rebooted)));
         }
         set_mouse_pointer();
     }
@@ -394,35 +395,35 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(LAZYLEN(flat_equipment)))
         {
-            Dm.append(ref dot, span_notice(I18n.T("It's equipped with:")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_equipped_with)));
             foreach (obj_item_mecha_parts_mecha_equipment ME in Dm.each<obj_item_mecha_parts_mecha_equipment>(flat_equipment))
             {
                 if (istype(ME, typeof(obj_item_mecha_parts_mecha_equipment_concealed_weapon_bay)))
                     continue;
-                Dm.append(ref dot, span_notice(Dm.text("[] []", icon2html(ME, user), I18n.T("\\A [].", ME))));
+                Dm.append(ref dot, span_notice(Dm.text("[] []", icon2html(ME, user), I18n.T(Tx.text, ME))));
             }
         }
         if (Dm.truthy(Dm.bitand(mecha_flags, PANEL_OPEN)))
         {
             if (servo != null)
-                Dm.append(ref dot, span_notice(I18n.T("Servo reduces movement power usage by []%", 100 - Dm.num(round(100 / Dm.num(servo.rating))))));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.servo_reduces_movement_power_usage_by, 100 - Dm.num(round(100 / Dm.num(servo.rating))))));
             else
-                Dm.append(ref dot, span_warning(I18n.T("It's missing a servo.")));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.its_missing_a_servo)));
             if (capacitor != null)
-                Dm.append(ref dot, span_notice(I18n.T("Capacitor increases armor against energy attacks by [].", Dm.num(capacitor.rating) * 5)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.capacitor_increases_armor_against_energy, Dm.num(capacitor.rating) * 5)));
             else
-                Dm.append(ref dot, span_warning(I18n.T("It's missing a capacitor.")));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.its_missing_a_capacitor)));
             if (scanmod == null)
-                Dm.append(ref dot, span_warning(I18n.T("It's missing a scanning module.")));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.its_missing_a_scanning_module)));
         }
         if (!Dm.truthy(Dm.bitand(mecha_flags, IS_ENCLOSED)))
         {
             if (Dm.truthy(Dm.bitand(mecha_flags, SILICON_PILOT)))
-                Dm.append(ref dot, span_notice(I18n.T("[] appears to be piloting itself...", this)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.appears_to_be_piloting_itself, this)));
             else
             {
                 foreach (object occupante in Dm.each<object>(occupants))
-                    Dm.append(ref dot, span_notice(I18n.T("You can see [] inside.", occupante)));
+                    Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_see_inside, occupante)));
                 if (ishuman(user))
                 {
                     mob_living_carbon_human H = user as mob_living_carbon_human;
@@ -430,18 +431,18 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
                     {
                         if (!isgun(held_item))
                             continue;
-                        Dm.append(ref dot, span_warning(I18n.T("It looks like you can hit the pilot directly if you target the center or above.")));
+                        Dm.append(ref dot, span_warning(I18n.T(Tx.it_looks_like_you_can_hit_the)));
                         break; //in case user is holding two guns
                     }
                 }
             }
         }
-        Dm.append(ref dot, span_notice(I18n.T("It has a <a href='byond://?src=[];list_armor=1'>tag</a> listing its protection classes.", REF(this))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_a_tag_listing_its_protection, REF(this))));
         // tg: code/modules/vehicles/mecha/mecha_defense.dm:377 (a second definition of the proc, chained by ..())
         if (Dm.truthy(Dm.bitand(mecha_flags, PANEL_OPEN)))
-            Dm.append(ref dot, span_notice(I18n.T("The panel is open. You could use a <b>crowbar</b> to eject parts or lock the panel back with a <b>screwdriver</b>.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_panel_is_open_you_could_use)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("You could unlock the maintenance cover with a <b>screwdriver</b>.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_unlock_the_maintenance_cover_w)));
         return dot;
     }
 
@@ -463,7 +464,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
                     continue;
                 if (!added_damage_header)
                 {
-                    readout.Add(I18n.T("<b><u>ARMOR (I-X)</u></b>"));
+                    readout.Add(I18n.T(Tx.armor_i_x));
                     added_damage_header = true;
                 }
                 readout.Add(Dm.text("[] []", armor_to_protection_name(damage_key), armor_to_protection_class(rating)));
@@ -477,17 +478,17 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
                     continue;
                 if (!added_durability_header)
                 {
-                    readout.Add(I18n.T("<b><u>DURABILITY (I-X)</u></b>"));
+                    readout.Add(I18n.T(Tx.durability_i_x));
                     added_durability_header = true;
                 }
                 readout.Add(Dm.text("[] []", armor_to_protection_name(durability_key), armor_to_protection_class(rating)));
             }
 
-            readout.Add(I18n.T("It can withstand temperatures up to []K.", max_temperature));
+            readout.Add(I18n.T(Tx.it_can_withstand_temperatures_up_to_k, max_temperature));
             if (Dm.truthy(Dm.bitand(mecha_flags, IS_ENCLOSED)))
-                readout.Add(I18n.T("It fully encloses its occupants, protecting them from the atmosphere or lack thereof."));
+                readout.Add(I18n.T(Tx.it_fully_encloses_its_occupants_protecti));
 
-            string formatted_readout = span_notice(Dm.text("<b>[]</b><hr>[]", I18n.T("PROTECTION CLASSES"), jointext(readout, "\n")));
+            string formatted_readout = span_notice(Dm.text("<b>[]</b><hr>[]", I18n.T(Tx.protection_classes), jointext(readout, "\n")));
             to_chat(usr, boxed_message(formatted_readout));
         }
         return dot;
@@ -500,15 +501,15 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
         float integrity = Dm.num(atom_integrity) / Dm.num(max_integrity) * 100;
 
         if (Dm.in_to(integrity, 85, 100))
-            examine_text = I18n.T("It's fully intact.");
+            examine_text = I18n.T(Tx.its_fully_intact);
         else if (Dm.in_to(integrity, 65, 85))
-            examine_text = I18n.T("It's slightly damaged.");
+            examine_text = I18n.T(Tx.its_slightly_damaged);
         else if (Dm.in_to(integrity, 45, 65))
-            examine_text = I18n.T("It's badly damaged.");
+            examine_text = I18n.T(Tx.its_badly_damaged);
         else if (Dm.in_to(integrity, 25, 45))
-            examine_text = span_warning(I18n.T("It's heavily damaged."));
+            examine_text = span_warning(I18n.T(Tx.its_heavily_damaged));
         else
-            examine_text = span_warning(I18n.T("It's falling apart!"));
+            examine_text = span_warning(I18n.T(Tx.its_falling_apart));
 
         return examine_text;
     }
@@ -725,7 +726,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
         mob_living livinguser = user as mob_living;
         if (!Dm.@in(livinguser, return_controllers_with_flag(VEHICLE_CONTROL_EQUIPMENT)))
         {
-            balloon_alert(user, I18n.T("wrong seat for equipment!"));
+            balloon_alert(user, I18n.T(Tx.wrong_seat_for_equipment));
             return dot;
         }
         Waiting.Detach(mouseclick_act(user, livinguser, target, modifiers));
@@ -747,7 +748,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
             {
                 if (HAS_TRAIT(livinguser, TRAIT_PACIFISM) && Dm.truthy(selected.harmful))
                 {
-                    to_chat(livinguser, span_warning(I18n.T("You don't want to harm other living beings!")));
+                    to_chat(livinguser, span_warning(I18n.T(Tx.you_dont_want_to_harm_other_living)));
                     return;
                 }
                 if (Dm.truthy(Dm.bitand(SEND_SIGNAL(COMSIG_MECHA_EQUIPMENT_CLICK, Dm.list(this, livinguser, target)), COMPONENT_CANCEL_EQUIPMENT_CLICK)))
@@ -759,7 +760,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
             {
                 if (isliving(target) && Dm.truthy(selected.harmful) && HAS_TRAIT(livinguser, TRAIT_PACIFISM))
                 {
-                    to_chat(livinguser, span_warning(I18n.T("You don't want to harm other living beings!")));
+                    to_chat(livinguser, span_warning(I18n.T(Tx.you_dont_want_to_harm_other_living)));
                     return;
                 }
                 if (Dm.truthy(Dm.bitand(SEND_SIGNAL(COMSIG_MECHA_EQUIPMENT_CLICK, Dm.list(this, livinguser, target)), COMPONENT_CANCEL_EQUIPMENT_CLICK)))
@@ -770,7 +771,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
         }
         if (!Dm.@in(livinguser, return_controllers_with_flag(VEHICLE_CONTROL_MELEE)))
         {
-            to_chat(livinguser, span_warning(I18n.T("You're in the wrong seat to interact with your hands.")));
+            to_chat(livinguser, span_warning(I18n.T(Tx.youre_in_the_wrong_seat_to_interact)));
             return;
         }
         bool on_cooldown = Dm.truthy(TIMER_COOLDOWN_RUNNING(this, COOLDOWN_MECHA_MELEE_ATTACK));
@@ -822,7 +823,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
 
         if (!Dm.@in(user, return_controllers_with_flag(VEHICLE_CONTROL_DRIVE)))
         {
-            to_chat(user, span_warning(I18n.T("You're in the wrong seat to control movement.")));
+            to_chat(user, span_warning(I18n.T(Tx.youre_in_the_wrong_seat_to_control)));
             return dot;
         }
 
@@ -895,13 +896,13 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
     {
         if (!Dm.truthy(Dm.bitand(mecha_flags, IS_ENCLOSED)))
         {
-            balloon_alert(user, I18n.T("cabin can't be sealed!"));
+            balloon_alert(user, I18n.T(Tx.cabin_cant_be_sealed));
             log_message("Tried to seal cabin. This mech can't be airtight.", LOG_MECHA);
             return;
         }
         if (Dm.truthy(TIMER_COOLDOWN_RUNNING(this, COOLDOWN_MECHA_CABIN_SEAL)))
         {
-            balloon_alert(user, I18n.T("on cooldown!"));
+            balloon_alert(user, I18n.T(Tx.on_cooldown));
             return;
         }
         timer_cooldown_start(COOLDOWN_MECHA_CABIN_SEAL, 1 * SECONDS);
@@ -945,7 +946,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
                 await action.build_all_button_icons();
             }
 
-            balloon_alert(occupant, I18n.T("cabin []", Dm.truthy(cabin_sealed) ? "sealed" : "unsealed"));
+            balloon_alert(occupant, I18n.T(Tx.cabin, Dm.truthy(cabin_sealed) ? "sealed" : "unsealed"));
         }
         log_message(Dm.text("Cabin [].", Dm.truthy(cabin_sealed) ? "sealed" : "unsealed"), LOG_MECHA);
         playsound(this, Dm.resource("sound/machines/airlock/airlock.ogg"), 50, TRUE);
@@ -957,7 +958,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
     {
         if (Dm.truthy(Dm.bitand(mecha_flags, HAS_LIGHTS)))
         {
-            visible_message(span_danger(I18n.T("[]'s lights burn out!", this)));
+            visible_message(span_danger(I18n.T(Tx.s_lights_burn_out, this)));
             Dm.mask(ref mecha_flags, Dm.bitnot(HAS_LIGHTS));
         }
         Waiting.Detach(set_light_on(FALSE));
@@ -1013,7 +1014,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
         log_message(Dm.text("Toggled [].", overclock_name), LOG_MECHA);
         foreach (mob occupant in Dm.each<mob>(occupants))
         {
-            balloon_alert(occupant, I18n.T("[] []", overclock_name, Dm.truthy(overclock_mode) ? "on" : "off"));
+            balloon_alert(occupant, I18n.T(Tx.text_2, overclock_name, Dm.truthy(overclock_mode) ? "on" : "off"));
             datum_action act = Dm.locate<datum_action_vehicle_sealed_mecha_mech_overclock>(occupant.actions);
             if (act != null)
                 await act.build_all_button_icons(UPDATE_BUTTON_ICON);
@@ -1022,12 +1023,12 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
         if (Dm.truthy(overclock_mode))
         {
             movedelay = Dm.num(movedelay) / overclock_coeff;
-            visible_message(span_notice(I18n.T("[] starts heating up, making humming sounds.", this)));
+            visible_message(span_notice(I18n.T(Tx.starts_heating_up_making_humming_sounds, this)));
         }
         else
         {
             movedelay = Dm.num(movedelay) * overclock_coeff;
-            visible_message(span_notice(I18n.T("[] cools down and the humming stops.", this)));
+            visible_message(span_notice(I18n.T(Tx.cools_down_and_the_humming_stops, this)));
         }
         update_energy_drain();
         return TRUE;
@@ -1067,13 +1068,13 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
         if (!Dm.truthy(Dm.bitand(mecha_flags, HAS_LIGHTS)))
         {
             if (user != null)
-                balloon_alert(user, I18n.T("mech has no lights!"));
+                balloon_alert(user, I18n.T(Tx.mech_has_no_lights));
             return;
         }
         if (!Dm.truthy(Dm.bitand(mecha_flags, LIGHTS_ON)) && !Dm.eq(forced_state, FALSE) && Dm.num(get_charge()) < Dm.num(power_to_energy(light_power_drain, scheduler: SSobj)))
         {
             if (user != null)
-                balloon_alert(user, I18n.T("no power for lights!"));
+                balloon_alert(user, I18n.T(Tx.no_power_for_lights));
             return;
         }
         mecha_flags = Dm.bitxor(mecha_flags, LIGHTS_ON);
@@ -1087,7 +1088,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
                 act.button_icon_state = "mech_lights_on";
             else
                 act.button_icon_state = "mech_lights_off";
-            balloon_alert(occupant, I18n.T("lights []", Dm.truthy(Dm.bitand(mecha_flags, LIGHTS_ON)) ? "on" : "off"));
+            balloon_alert(occupant, I18n.T(Tx.lights, Dm.truthy(Dm.bitand(mecha_flags, LIGHTS_ON)) ? "on" : "off"));
             await act.build_all_button_icons();
         }
     }

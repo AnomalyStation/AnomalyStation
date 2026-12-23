@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_reagents_drug_reagents;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,7 +48,7 @@ public partial class datum_reagent_drug_space_drugs : datum_reagent_drug
     public override async DmTask overdose_start(mob_living affected_mob = null, object metabolization_ratio = null)
     {
         await base.overdose_start(affected_mob, metabolization_ratio);
-        to_chat(affected_mob, span_userdanger(I18n.T("You start tripping hard!")));
+        to_chat(affected_mob, span_userdanger(I18n.T(Tx.you_start_tripping_hard)));
         await affected_mob.add_mood_event(Dm.text("[]_overdose", type), typeof(datum_mood_event_overdose), name);
     }
 
@@ -73,7 +74,7 @@ public partial class datum_reagent_drug_cannabis : datum_reagent_drug
         await mob.apply_status_effect(typeof(datum_status_effect_stoned));
         if (SPT_PROB(1, seconds_per_tick))
         {
-            object smoke_message = pick(I18n.T("You feel relaxed."), I18n.T("You feel calmed."), I18n.T("Your mouth feels dry."), I18n.T("You could use some water."), I18n.T("Your heart beats quickly."), I18n.T("You feel clumsy."), I18n.T("You crave junk food."), I18n.T("You notice you've been moving more slowly."));
+            object smoke_message = pick(I18n.T(Tx.you_feel_relaxed), I18n.T(Tx.you_feel_calmed), I18n.T(Tx.your_mouth_feels_dry), I18n.T(Tx.you_could_use_some_water), I18n.T(Tx.your_heart_beats_quickly), I18n.T(Tx.you_feel_clumsy), I18n.T(Tx.you_crave_junk_food), I18n.T(Tx.you_notice_youve_been_moving_more_slowly));
             to_chat(mob, span_notice(Dm.text("[]", smoke_message)));
         }
         if (SPT_PROB(2, seconds_per_tick))
@@ -81,12 +82,12 @@ public partial class datum_reagent_drug_cannabis : datum_reagent_drug
         await mob.adjust_nutrition(-0.6f * Dm.num(metabolization_ratio) * Dm.num(seconds_per_tick)); //munchies
         if (SPT_PROB(4, seconds_per_tick) && mob.body_position == LYING_DOWN && !Dm.truthy(mob.IsSleeping())) //chance to fall asleep if lying down
         {
-            to_chat(mob, span_warning(I18n.T("You doze off...")));
+            to_chat(mob, span_warning(I18n.T(Tx.you_doze_off)));
             await mob.Sleeping(10 * SECONDS);
         }
         if (SPT_PROB(4, seconds_per_tick) && mob.buckled != null && mob.body_position != LYING_DOWN && !Dm.truthy(mob.IsParalyzed())) //chance to be couchlocked if sitting
         {
-            to_chat(mob, span_warning(I18n.T("It's too comfy to move...")));
+            to_chat(mob, span_warning(I18n.T(Tx.its_too_comfy_to_move)));
             await mob.Paralyze(10 * SECONDS);
         }
 
@@ -131,7 +132,7 @@ public partial class datum_reagent_drug_nicotine : datum_reagent_drug
         var mob = (mob_living_carbon)affected_mob;
         if (SPT_PROB(0.5f, seconds_per_tick))
         {
-            object smoke_message = pick(I18n.T("You feel relaxed."), I18n.T("You feel calmed."), I18n.T("You feel alert."), I18n.T("You feel rugged."));
+            object smoke_message = pick(I18n.T(Tx.you_feel_relaxed), I18n.T(Tx.you_feel_calmed), I18n.T(Tx.you_feel_alert), I18n.T(Tx.you_feel_rugged));
             to_chat(mob, span_notice(Dm.text("[]", smoke_message)));
         }
         await mob.add_mood_event("smoked", typeof(datum_mood_event_smoked));
@@ -167,7 +168,7 @@ public partial class datum_reagent_drug_krokodil : datum_reagent_drug
     {
         object dot = await base.on_mob_life(affected_mob, seconds_per_tick, metabolization_ratio);
         var mob = (mob_living_carbon)affected_mob;
-        object high_message = pick(I18n.T("You feel calm."), I18n.T("You feel collected."), I18n.T("You feel like you need to relax."));
+        object high_message = pick(I18n.T(Tx.you_feel_calm), I18n.T(Tx.you_feel_collected), I18n.T(Tx.you_feel_like_you_need_to_relax));
         if (SPT_PROB(2.5f, seconds_per_tick))
             to_chat(mob, span_notice(Dm.text("[]", high_message)));
         await mob.add_mood_event("smacked out", typeof(datum_mood_event_narcotic_heavy));
@@ -178,7 +179,7 @@ public partial class datum_reagent_drug_krokodil : datum_reagent_drug
         if (HAS_TRAIT(mob, TRAIT_HUSK))
             return dot;
 
-        to_chat(mob, span_userdanger(I18n.T("Your skin falls off easily!")));
+        to_chat(mob, span_userdanger(I18n.T(Tx.your_skin_falls_off_easily)));
         var affected_human = mob as mob_living_carbon_human;
         affected_human.set_facial_hairstyle("Shaved", update: FALSE);
         affected_human.set_hairstyle("Bald", update: FALSE);
@@ -246,7 +247,7 @@ public partial class datum_reagent_drug_methamphetamine : datum_reagent_drug
         object dot = await base.on_mob_life(affected_mob, seconds_per_tick, metabolization_ratio);
         var mob = (mob_living_carbon)affected_mob;
         float k = Dm.num(metabolization_ratio) * Dm.num(seconds_per_tick);
-        object high_message = pick(I18n.T("You feel hyper."), I18n.T("You feel like you need to go faster."), I18n.T("You feel like you can run the world."), I18n.T("You understand now."));
+        object high_message = pick(I18n.T(Tx.you_feel_hyper), I18n.T(Tx.you_feel_like_you_need_to_go), I18n.T(Tx.you_feel_like_you_can_run_the), I18n.T(Tx.you_understand_now));
         if (SPT_PROB(2.5f, seconds_per_tick))
             to_chat(mob, span_notice(Dm.text("[]", high_message)));
         await mob.add_mood_event("tweaking", typeof(datum_mood_event_stimulant_medium));
@@ -275,7 +276,7 @@ public partial class datum_reagent_drug_methamphetamine : datum_reagent_drug
             await affected_mob.emote("laugh");
         if (SPT_PROB(18, seconds_per_tick))
         {
-            affected_mob.visible_message(span_danger(I18n.T("[]'s hands flip out and flail everywhere!", affected_mob)));
+            affected_mob.visible_message(span_danger(I18n.T(Tx.s_hands_flip_out_and_flail_everywhere, affected_mob)));
             await affected_mob.drop_all_held_items();
         }
         float need_mob_update;
@@ -316,7 +317,7 @@ public partial class datum_reagent_drug_bath_salts : datum_reagent_drug
         object dot = await base.on_mob_life(affected_mob, seconds_per_tick, metabolization_ratio);
         var mob = (mob_living_carbon)affected_mob;
         float k = Dm.num(metabolization_ratio) * Dm.num(seconds_per_tick);
-        object high_message = pick(I18n.T("You feel amped up."), I18n.T("You feel ready."), I18n.T("You feel like you can push it to the limit."));
+        object high_message = pick(I18n.T(Tx.you_feel_amped_up), I18n.T(Tx.you_feel_ready), I18n.T(Tx.you_feel_like_you_can_push_it));
         if (SPT_PROB(2.5f, seconds_per_tick))
             to_chat(mob, span_notice(Dm.text("[]", high_message)));
         await mob.add_mood_event("salted", typeof(datum_mood_event_stimulant_heavy));
@@ -360,7 +361,7 @@ public partial class datum_reagent_drug_aranesp : datum_reagent_drug
         object dot = await base.on_mob_life(affected_mob, seconds_per_tick, metabolization_ratio);
         var mob = (mob_living_carbon)affected_mob;
         float k = Dm.num(metabolization_ratio) * Dm.num(seconds_per_tick);
-        object high_message = pick(I18n.T("You feel amped up."), I18n.T("You feel ready."), I18n.T("You feel like you can push it to the limit."));
+        object high_message = pick(I18n.T(Tx.you_feel_amped_up), I18n.T(Tx.you_feel_ready), I18n.T(Tx.you_feel_like_you_can_push_it));
         if (SPT_PROB(2.5f, seconds_per_tick))
             to_chat(mob, span_notice(Dm.text("[]", high_message)));
         float need_mob_update;
@@ -459,7 +460,7 @@ public partial class datum_reagent_drug_pumpup : datum_reagent_drug
         await mob.set_jitter_if_lower(2.5f * SECONDS * Dm.num(metabolization_ratio) * Dm.num(seconds_per_tick));
 
         if (SPT_PROB(2.5f, seconds_per_tick))
-            to_chat(mob, span_notice(Dm.text("[]", pick(I18n.T("Go! Go! GO!"), I18n.T("You feel ready..."), I18n.T("You feel invincible...")))));
+            to_chat(mob, span_notice(Dm.text("[]", pick(I18n.T(Tx.go_go_go), I18n.T(Tx.you_feel_ready_2), I18n.T(Tx.you_feel_invincible)))));
         if (SPT_PROB(7.5f, seconds_per_tick))
         {
             mob.losebreath++;
@@ -473,7 +474,7 @@ public partial class datum_reagent_drug_pumpup : datum_reagent_drug
     public override async DmTask overdose_start(mob_living affected_mob = null, object metabolization_ratio = null)
     {
         await base.overdose_start(affected_mob, metabolization_ratio);
-        to_chat(affected_mob, span_userdanger(I18n.T("You can't stop shaking, your heart beats faster and faster...")));
+        to_chat(affected_mob, span_userdanger(I18n.T(Tx.you_cant_stop_shaking_your_heart_beats)));
     }
 
     // tg: code/modules/reagents/chemistry/reagents/drug_reagents.dm:388
@@ -849,7 +850,7 @@ public partial class datum_reagent_drug_blastoff : datum_reagent_drug
         flip_count = 0;
         atom throw_target = get_edge_target_turf(dancer, dancer.dir) as atom; //Do a super flip
         dancer.SpinAnimation(speed: 3, loops: 3);
-        dancer.visible_message(span_notice(I18n.T("[] does an extravagant flip!", dancer)), span_nicegreen(I18n.T("You do an extravagant flip!")));
+        dancer.visible_message(span_notice(I18n.T(Tx.does_an_extravagant_flip, dancer)), span_nicegreen(I18n.T(Tx.you_do_an_extravagant_flip)));
         Waiting.NoSleep(dancer.throw_at(throw_target, range: 6, speed: Dm.truthy(overdosed) ? 4 : 1));
     }
 
@@ -866,7 +867,7 @@ public partial class datum_reagent_drug_blastoff : datum_reagent_drug
         if (spin_count < BLASTOFF_DANCE_MOVES_PER_SUPER_MOVE)
             return;
         spin_count = 0; //Do a super spin.
-        dancer.visible_message(span_danger(I18n.T("[] spins around violently!", dancer)), span_danger(I18n.T("You spin around violently!")));
+        dancer.visible_message(span_danger(I18n.T(Tx.spins_around_violently, dancer)), span_danger(I18n.T(Tx.you_spin_around_violently)));
         dancer.spin(30, 2);
         if (dancer.disgust < 40)
             dancer.adjust_disgust(10);
@@ -874,7 +875,7 @@ public partial class datum_reagent_drug_blastoff : datum_reagent_drug
             return;
         turf dancer_turf = get_turf(dancer);
         atom_movable dance_partner = dancer.pulledby;
-        dance_partner.visible_message(span_danger(I18n.T("[] tries to hold onto [], but is thrown back!", dance_partner, dancer)), span_danger(I18n.T("You try to hold onto [], but you are thrown back!", dancer)), null, COMBAT_MESSAGE_RANGE);
+        dance_partner.visible_message(span_danger(I18n.T(Tx.tries_to_hold_onto_but_is_thrown, dance_partner, dancer)), span_danger(I18n.T(Tx.you_try_to_hold_onto_but_you, dancer)), null, COMBAT_MESSAGE_RANGE);
         atom throwtarget = get_edge_target_turf(dancer_turf, get_dir(dancer_turf, get_step_away(dance_partner, dancer_turf))) as atom;
         if (Dm.truthy(overdosed))
             Waiting.NoSleep(dance_partner.throw_at(target: throwtarget, range: 7, speed: 4));
@@ -902,7 +903,7 @@ public partial class datum_reagent_drug_saturnx : datum_reagent_drug
         await base.on_mob_metabolize(affected_mob, __extra);
         mob_living invisible_man = affected_mob;
         playsound(invisible_man, Dm.resource("sound/effects/chemistry/saturnx_fade.ogg"), 40);
-        to_chat(invisible_man, span_nicegreen(I18n.T("You feel pins and needles all over your skin as your body suddenly becomes transparent!")));
+        to_chat(invisible_man, span_nicegreen(I18n.T(Tx.you_feel_pins_and_needles_all_over)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(turn_man_invisible), invisible_man), 1 * SECONDS, file: "code/modules/reagents/chemistry/reagents/drug_reagents.dm", line: 742); //just a quick delay to synch up the sound.
         if (invisible_man.hud_used == null)
             return;
@@ -969,7 +970,7 @@ public partial class datum_reagent_drug_saturnx : datum_reagent_drug
             invisible_man.add_to_all_human_data_huds(); //Is this safe, what do you think, Floyd?
             invisible_man.remove_traits(Dm.list(TRAIT_INVISIBLE_MAN, TRAIT_HIDE_EXTERNAL_ORGANS, TRAIT_NO_BLOOD_OVERLAY), type);
 
-            to_chat(invisible_man, span_notice(I18n.T("As you sober up, opacity once again returns to your body meats.")));
+            to_chat(invisible_man, span_notice(I18n.T(Tx.as_you_sober_up_opacity_once_again)));
         }
 
         invisible_man.sound_environment_override = NONE;
@@ -1056,11 +1057,11 @@ public partial class datum_reagent_drug_kronkaine : datum_reagent_drug
             if (Dm.num(trans_volume) >= 3)
             {
                 Dm.output_to(druggo, sound(Dm.resource("sound/items/weapons/flash_ring.ogg"))); //The efffect is often refered to as the "kronkaine bells". (SEND_SOUND)
-                to_chat(druggo, span_danger(I18n.T("Your ears ring as your blood pressure suddenly spikes!")));
-                to_chat(druggo, span_nicegreen(I18n.T("You feel an amazing rush!")));
+                to_chat(druggo, span_danger(I18n.T(Tx.your_ears_ring_as_your_blood_pressure)));
+                to_chat(druggo, span_nicegreen(I18n.T(Tx.you_feel_an_amazing_rush)));
             }
             else if (prob(15))
-                to_chat(druggo, span_nicegreen(Dm.str(pick(I18n.T("You feel the cowardice melt away..."), I18n.T("You feel unbothered by the judgements of others."), I18n.T("My life feels lovely!"), I18n.T("You lower your snout... and suddenly feel more charitable!")))));
+                to_chat(druggo, span_nicegreen(Dm.str(pick(I18n.T(Tx.you_feel_the_cowardice_melt_away), I18n.T(Tx.you_feel_unbothered_by_the_judgements_of), I18n.T(Tx.my_life_feels_lovely), I18n.T(Tx.you_lower_your_snout_and_suddenly_feel)))));
         }
         else
             stamina_heal_per_unit = 6;
@@ -1080,7 +1081,7 @@ public partial class datum_reagent_drug_kronkaine : datum_reagent_drug
             need_mob_update = UPDATE_MOB_HEALTH;
             if (Dm.num(kronkaine_fiend.get_organ_loss(ORGAN_SLOT_HEART)) >= 75 && prob(15))
             {
-                to_chat(kronkaine_fiend, span_userdanger(I18n.T("You feel like your heart is about to explode!")));
+                to_chat(kronkaine_fiend, span_userdanger(I18n.T(Tx.you_feel_like_your_heart_is_about)));
                 playsound(kronkaine_fiend, Dm.resource("sound/effects/singlebeat.ogg"), 200, TRUE);
             }
         }
@@ -1105,7 +1106,7 @@ public partial class datum_reagent_drug_kronkaine : datum_reagent_drug
                             in_crisis = true;
                     if (in_crisis)
                         break;
-                    kronkaine_fiend.visible_message(span_bolddanger(I18n.T("[] suddenly tenses up, it looks like the shock is causing their body to shut down!", kronkaine_fiend.name)), span_userdanger(I18n.T("The sudden shock in combination with the cocktail of drugs and purgatives in your body makes your adrenal system go haywire. Uh oh!")));
+                    kronkaine_fiend.visible_message(span_bolddanger(I18n.T(Tx.suddenly_tenses_up_it_looks_like_the, kronkaine_fiend.name)), span_userdanger(I18n.T(Tx.the_sudden_shock_in_combination_with_the)));
                     await kronkaine_fiend.ForceContractDisease(Dm.@new<datum_disease_adrenal_crisis>(), FALSE, TRUE); //We punish players for purging, since unchecked purging would allow players to reap the stamina healing benefits without any drawbacks. This also has the benefit of making haloperidol a counter, like it is supposed to be.
                     break;
                 }
@@ -1127,7 +1128,7 @@ public partial class datum_reagent_drug_kronkaine : datum_reagent_drug
             dot = UPDATE_MOB_HEALTH;
         await kronkaine_fiend.set_jitter_if_lower(13.34f * SECONDS * k);
         if (SPT_PROB(10, seconds_per_tick))
-            to_chat(kronkaine_fiend, span_danger(Dm.str(pick(I18n.T("Your heart is racing!"), I18n.T("Your ears are ringing!"), I18n.T("You sweat like a pig!"), I18n.T("You clench your jaw and grind your teeth."), I18n.T("You feel prickles of pain in your chest.")))));
+            to_chat(kronkaine_fiend, span_danger(Dm.str(pick(I18n.T(Tx.your_heart_is_racing), I18n.T(Tx.your_ears_are_ringing), I18n.T(Tx.you_sweat_like_a_pig), I18n.T(Tx.you_clench_your_jaw_and_grind_your), I18n.T(Tx.you_feel_prickles_of_pain_in_your)))));
         return dot;
     }
 
@@ -1148,7 +1149,7 @@ public partial class datum_reagent_drug_kronkaine_gore : datum_reagent_drug_kron
     {
         await base.on_mob_metabolize(affected_mob, __extra);
         if (HAS_TRAIT(affected_mob, TRAIT_ECHOLOCATOR))
-            to_chat(affected_mob, span_nicegreen(I18n.T("OH YEAH! THAT'S THE STUFF! THAT'S GORE!")));
+            to_chat(affected_mob, span_nicegreen(I18n.T(Tx.oh_yeah_thats_the_stuff_thats_gore)));
     }
 
     // tg: code/modules/reagents/chemistry/reagents/drug_reagents.dm:940
@@ -1170,8 +1171,8 @@ public partial class datum_reagent_drug_kronkaine_gore : datum_reagent_drug_kron
         await base.overdose_start(affected_mob, metabolization_ratio);
         mob_living gored = affected_mob;
         gored.visible_message(
-            span_danger(I18n.T("[] explodes in a shower of gore!", gored)),
-            span_userdanger(I18n.T("GORE! GORE! GORE! YOU'RE GORE! TOO MUCH GORE! YOU'RE GORE! GORE! IT'S OVER! GORE! GORE! YOU'RE GORE! TOO MUCH G-")));
+            span_danger(I18n.T(Tx.explodes_in_a_shower_of_gore, gored)),
+            span_userdanger(I18n.T(Tx.gore_gore_gore_youre_gore_too_much)));
         Dm.@new<obj_structure_bouncy_castle>(gored.loc, gored);
         await gored.gib();
     }

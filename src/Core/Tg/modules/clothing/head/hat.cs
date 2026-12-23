@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_head_hat;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,7 +51,7 @@ public partial class obj_item_clothing_head_cowboy : obj_item_clothing_head
     // tg: code/modules/clothing/head/hat.dm:135
     public virtual async DmTask on_intercepted_bullet(mob_living victim = null, obj_projectile bullet = null)
     {
-        victim.visible_message(span_warning(I18n.T("\\The [] sends []'s hat flying!", bullet, victim)));
+        victim.visible_message(span_warning(I18n.T(Tx.sends_s_hat_flying, bullet, victim)));
         await victim.dropItemToGround(this, force: TRUE, silent: TRUE);
         await throw_at(get_edge_target_turf(loc as atom, pick(GLOB.alldirs)) as atom, 3, 3);
         playsound(victim, SFX_RICOCHET, 100, TRUE);
@@ -65,7 +66,7 @@ public partial class obj_item_clothing_head_costume_rice_hat : obj_item_clothing
     {
         reversed = Dm.num(!Dm.truthy(reversed));
         worn_icon_state = Dm.text("[][]", base_icon_state, Dm.truthy(reversed) ? "_kim" : "");
-        to_chat(user, span_notice(I18n.T("You [] the hat.", Dm.truthy(reversed) ? I18n.T("lower") : I18n.T("raise"))));
+        to_chat(user, span_notice(I18n.T(Tx.you_the_hat, Dm.truthy(reversed) ? I18n.T(Tx.lower) : I18n.T(Tx.raise))));
         update_appearance();
         await DmTask.CompletedTask;
         return null;
@@ -100,13 +101,13 @@ public partial class obj_item_clothing_head_costume_ushanka : obj_item_clothing_
         {
             icon_state = upsprite;
             inhand_icon_state = upsprite;
-            to_chat(user, span_notice(I18n.T("You raise the ear flaps on the ushanka.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_raise_the_ear_flaps_on_the)));
         }
         else
         {
             icon_state = downsprite;
             inhand_icon_state = downsprite;
-            to_chat(user, span_notice(I18n.T("You lower the ear flaps on the ushanka.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_lower_the_ear_flaps_on_the)));
         }
         earflaps = Dm.num(!Dm.truthy(earflaps));
         await DmTask.CompletedTask;

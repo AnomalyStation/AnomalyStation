@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_gizmo_gizpuzzle;
 
 namespace Anomaly.Core.Tg;
 
@@ -97,22 +98,22 @@ public partial class datum_gizmo_puzzle : datum
         object sw__1 = solved_type;
         if (Dm.eq(sw__1, GIZMO_PUZZLE_WRONG))
         {
-            holder.balloon_alert_to_viewers(I18n.T("buzz"));
+            holder.balloon_alert_to_viewers(I18n.T(Tx.buzz));
             playsound(holder, "sound/machines/buzz/buzz-sigh.ogg", 30, FALSE);
         }
         else if (Dm.eq(sw__1, GIZMO_PUZZLE_CORRECT))
         {
-            holder.balloon_alert_to_viewers(I18n.T("ping"));
+            holder.balloon_alert_to_viewers(I18n.T(Tx.ping));
             playsound(holder, "sound/machines/ping.ogg", 30, FALSE);
         }
         else if (Dm.eq(sw__1, GIZMO_PUZZLE_SOLVED))
         {
-            holder.balloon_alert_to_viewers(I18n.T("creak"));
+            holder.balloon_alert_to_viewers(I18n.T(Tx.creak));
             playsound(holder, "sound/machines/creak.ogg", 30, FALSE);
         }
         else if (Dm.eq(sw__1, GIZMO_PUZZLE_SOLVED_MODE_CONTROL))
         {
-            holder.balloon_alert_to_viewers(I18n.T("clunk"));
+            holder.balloon_alert_to_viewers(I18n.T(Tx.clunk));
             playsound(holder, "sound/machines/machine_vend.ogg", 30, FALSE);
         }
     }

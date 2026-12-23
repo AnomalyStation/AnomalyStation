@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_blood_siphon;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,16 +29,16 @@ public partial class datum_action_cooldown_spell_pointed_blood_siphon : datum_ac
         playsound(owner, "sound/effects/magic/demon_attack1.ogg", 75, TRUE);
         if (Dm.truthy(cast_on.can_block_magic()))
         {
-            owner.balloon_alert(owner, I18n.T("spell blocked!"));
+            owner.balloon_alert(owner, I18n.T(Tx.spell_blocked));
             cast_on.visible_message(
-                span_danger(I18n.T("The spell bounces off of []!", cast_on)),
-                span_danger(I18n.T("The spell bounces off of you!")));
+                span_danger(I18n.T(Tx.the_spell_bounces_off_of, cast_on)),
+                span_danger(I18n.T(Tx.the_spell_bounces_off_of_you)));
             return FALSE;
         }
 
         cast_on.visible_message(
-            span_danger(I18n.T("[] turns pale as a red glow envelops []!", cast_on, cast_on.p_them())),
-            span_danger(I18n.T("You pale as a red glow enevelops you!")));
+            span_danger(I18n.T(Tx.turns_pale_as_a_red_glow_envelops, cast_on, cast_on.p_them())),
+            span_danger(I18n.T(Tx.you_pale_as_a_red_glow_enevelops)));
 
         var living_owner = (mob_living)owner;
         await cast_on.adjust_brute_loss(20);

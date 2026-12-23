@@ -1,0 +1,10 @@
+thrashes-as-takes-root-in-body = { $a1 } thrashes as { $a2 } takes root in { $a3 } body!
+dances-in-the-shadows-evading = { $a1 } dances in the shadows, evading { $a2 }!
+you-evade-with-the-cover-of-darkness = You evade { $a1 } with the cover of darkness!
+raises-to-mouth-and-tears-into-it = { $a1 } raises { $a2 } to { $a3 } mouth and tears into it with { $a4 } teeth!
+feels-unnaturally-cold-in-your-hands-you = { $a1 } feels unnaturally cold in your hands. You raise { $a2 } to your mouth and devour it!
+blood-erupts-from-s-arm-as-it = Blood erupts from { $a1 }'s arm as it reforms into a weapon!
+icy-blood-pumps-through-your-veins-as = Icy blood pumps through your veins as your arm reforms itself!
+disintegrates = \The { $a1 } disintegrates!
+you-feel-the-shadows-invade-your-skin = You feel the shadows invade your skin, leaping into the center of your chest! You're alive!
+staggers-to-feet = { $a1 } staggers to { $a2 } feet!

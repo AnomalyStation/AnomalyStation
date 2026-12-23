@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_lavaland_mining_loot_godslayer;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class obj_item_clothing_suit_hooded_cloak_godslayer : obj_item_cl
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (loc == user && !(effect_cooldown <= world.time)) // COOLDOWN_FINISHED (__DEFINES/cooldowns.dm:113), inline (rules 11.1 (a))
-            Dm.append(ref dot, I18n.T("You feel like the revival effect will be able to occur again in [] seconds.", (effect_cooldown - world.time) / 10)); // COOLDOWN_TIMELEFT (__DEFINES/cooldowns.dm:121), inline
+            Dm.append(ref dot, I18n.T(Tx.you_feel_like_the_revival_effect_will, (effect_cooldown - world.time) / 10)); // COOLDOWN_TIMELEFT (__DEFINES/cooldowns.dm:121), inline
         return dot;
     }
 
@@ -63,7 +64,7 @@ public partial class obj_item_clothing_suit_hooded_cloak_godslayer : obj_item_cl
         {
             effect_cooldown = world.time + effect_cooldown_time; //This needs to happen first, otherwise there's an infinite loop (COOLDOWN_START, inline)
             Waiting.NoSleep(user.heal_ordered_damage(heal_amount, damage_heal_order));
-            user.visible_message(span_notice(I18n.T("[] suddenly revives, as their armor swirls with demonic energy!", user)), span_notice(I18n.T("You suddenly feel invigorated!")));
+            user.visible_message(span_notice(I18n.T(Tx.suddenly_revives_as_their_armor_swirls_w, user)), span_notice(I18n.T(Tx.you_suddenly_feel_invigorated)));
             playsound(user.loc, Dm.resource("sound/effects/magic/clockwork/ratvar_attack.ogg"), 50);
         }
     }

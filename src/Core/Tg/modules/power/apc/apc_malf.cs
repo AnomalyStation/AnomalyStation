@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_apc_apc_malf;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,10 +39,10 @@ public partial class obj_machinery_power_apc : obj_machinery_power
             return;
         if (Dm.truthy(malf.malfhacking))
         {
-            to_chat(malf, span_warning(I18n.T("You are already hacking an APC!")));
+            to_chat(malf, span_warning(I18n.T(Tx.you_are_already_hacking_an_apc)));
             return;
         }
-        to_chat(malf, span_notice(I18n.T("Beginning override of APC systems. This takes some time, and you cannot perform other actions during the process.")));
+        to_chat(malf, span_notice(I18n.T(Tx.beginning_override_of_apc_systems_this_t)));
         malf.malfhack = this;
         malf.malfhacking = (_addtimer(Dm.@new<datum_callback>(malf, nameof(mob_living_silicon_ai.malfhacked), this), 30 * SECONDS + 10 * malf.hacked_apcs.len * SECONDS, TIMER_STOPPABLE, file: "code/modules/power/apc/apc_malf.dm", line: 22));
 
@@ -56,12 +57,12 @@ public partial class obj_machinery_power_apc : obj_machinery_power
             return;
         if (malf.loc is obj_machinery_power_apc) // Already in an APC
         {
-            to_chat(malf, span_warning(I18n.T("You must evacuate your current APC first!")));
+            to_chat(malf, span_warning(I18n.T(Tx.you_must_evacuate_your_current_apc_first)));
             return;
         }
         if (!Dm.truthy(malf.can_shunt))
         {
-            to_chat(malf, span_warning(I18n.T("You cannot shunt!")));
+            to_chat(malf, span_warning(I18n.T(Tx.you_cannot_shunt)));
             return;
         }
         if (!Dm.truthy(is_station_level(z)))
@@ -137,27 +138,27 @@ public partial class obj_machinery_power_apc : obj_machinery_power
             return dot;
         if (card.AI != null)
         {
-            to_chat(user, span_warning(I18n.T("[] is already occupied!", card)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_occupied, card)));
             return FALSE;
         }
         if (occupier == null)
         {
-            to_chat(user, span_warning(I18n.T("There's nothing in [] to transfer!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.theres_nothing_in_to_transfer, this)));
             return FALSE;
         }
         if (occupier.mind == null || occupier.client == null)
         {
-            to_chat(user, span_warning(I18n.T("[] is either inactive or destroyed!", occupier)));
+            to_chat(user, span_warning(I18n.T(Tx.is_either_inactive_or_destroyed, occupier)));
             return FALSE;
         }
         if (occupier.linked_core != null) //if they have an active linked_core, they can't be transferred from an APC
         {
-            to_chat(user, span_warning(I18n.T("[] is refusing all attempts at transfer!", occupier)));
+            to_chat(user, span_warning(I18n.T(Tx.is_refusing_all_attempts_at_transfer, occupier)));
             return FALSE;
         }
         if (Dm.truthy(transfer_in_progress))
         {
-            to_chat(user, span_warning(I18n.T("There's already a transfer in progress!")));
+            to_chat(user, span_warning(I18n.T(Tx.theres_already_a_transfer_in_progress)));
             return FALSE;
         }
         if (!Dm.eq(interaction, AI_TRANS_TO_CARD) || IS_UNCONSCIOUS_OR_CRIT(occupier))
@@ -166,28 +167,28 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         if (user_turf == null)
             return FALSE;
         transfer_in_progress = TRUE;
-        user.visible_message(span_notice(I18n.T("[] slots [] into []...", user, card, this)), span_notice(I18n.T("Transfer process initiated. Sending request for AI approval...")));
+        user.visible_message(span_notice(I18n.T(Tx.slots_into, user, card, this)), span_notice(I18n.T(Tx.transfer_process_initiated_sending_reque)));
         playsound(this, "sound/machines/click.ogg", 50, TRUE);
         Dm.output_to(occupier, sound("sound/announcer/notice/notice2.ogg")); //To alert the AI that someone's trying to card them if they're tabbed out
         if (Dm.eq(await tgui_alert(occupier, Dm.text("[] is attempting to transfer you to \\a []. Do you consent to this?", user, card.name), "APC Transfer", Dm.list("Yes - Transfer Me", "No - Keep Me Here")), "No - Keep Me Here"))
         {
-            to_chat(user, span_danger(I18n.T("AI denied transfer request. Process terminated.")));
+            to_chat(user, span_danger(I18n.T(Tx.ai_denied_transfer_request_process_termi)));
             playsound(this, "sound/machines/buzz/buzz-sigh.ogg", 50, TRUE);
             transfer_in_progress = FALSE;
             return FALSE;
         }
         if (user.loc != user_turf)
         {
-            to_chat(user, span_danger(I18n.T("Location changed. Process terminated.")));
-            to_chat(occupier, span_warning(I18n.T("[] moved away! Transfer canceled.", user)));
+            to_chat(user, span_danger(I18n.T(Tx.location_changed_process_terminated)));
+            to_chat(occupier, span_warning(I18n.T(Tx.moved_away_transfer_canceled, user)));
             transfer_in_progress = FALSE;
             return FALSE;
         }
-        to_chat(user, span_notice(I18n.T("AI accepted request. Transferring stored intelligence to []...", card)));
-        to_chat(occupier, span_notice(I18n.T("Transfer starting. You will be moved to [] shortly.", card)));
+        to_chat(user, span_notice(I18n.T(Tx.ai_accepted_request_transferring_stored, card)));
+        to_chat(occupier, span_notice(I18n.T(Tx.transfer_starting_you_will_be_moved_to, card)));
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, target: this)))
         {
-            to_chat(occupier, span_warning(I18n.T("[] was interrupted! Transfer canceled.", user)));
+            to_chat(occupier, span_warning(I18n.T(Tx.was_interrupted_transfer_canceled, user)));
             transfer_in_progress = FALSE;
             return FALSE;
         }
@@ -196,8 +197,8 @@ public partial class obj_machinery_power_apc : obj_machinery_power
             transfer_in_progress = FALSE;
             return FALSE;
         }
-        user.visible_message(span_notice(I18n.T("[] transfers [] to []!", user, occupier, card)), span_notice(I18n.T("Transfer complete! [] is now stored in [].", occupier, card)));
-        to_chat(occupier, span_notice(I18n.T("Transfer complete! You've been stored in []'s [].", user, card.name)));
+        user.visible_message(span_notice(I18n.T(Tx.transfers_to, user, occupier, card)), span_notice(I18n.T(Tx.transfer_complete_is_now_stored_in, occupier, card)));
+        to_chat(occupier, span_notice(I18n.T(Tx.transfer_complete_youve_been_stored_in_s, user, card.name)));
         await occupier.forceMove(card);
         card.AI = occupier;
         occupier.shunted = FALSE;

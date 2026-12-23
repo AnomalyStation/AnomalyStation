@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_projectile_bullets_revolver;
 
 namespace Anomaly.Core.Tg;
 
@@ -103,7 +104,7 @@ public partial class obj_projectile_bullet_pea : obj_projectile_bullet
                 return BULLET_ACT_HIT;
             }
             blocked = 100;
-            carbon_target.visible_message(span_danger(I18n.T("\\The [] is deflected!", this)), span_userdanger(I18n.T("You are protected against \\the []!", this)));
+            carbon_target.visible_message(span_danger(I18n.T(Tx.is_deflected, this)), span_userdanger(I18n.T(Tx.you_are_protected_against, this)));
         }
         dot = await base.on_hit(target, blocked, pierce_hit);
         if (Dm.truthy(Dm.bitand(((datum_reagents)reagents).flags, NO_REACT))) //first impact on a noncarbon

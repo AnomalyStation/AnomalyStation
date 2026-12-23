@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_library_book;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class obj_item_book : obj_item
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(carved))
-            Dm.append(ref dot, span_notice(I18n.T("[] has been hollowed out.", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.has_been_hollowed_out, this)));
         return dot;
     }
 
@@ -54,15 +55,15 @@ public partial class obj_item_book : obj_item
 
         if (IS_WRITING_UTENSIL(held_item))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Vandalize");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.vandalize);
             if (Dm.truthy(is_carving_tool(held_item)))
-                context[SCREENTIP_CONTEXT_RMB] = I18n.T("Carve out");
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.carve_out);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.truthy(is_carving_tool(held_item)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Carve out");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.carve_out);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return NONE;
@@ -110,7 +111,7 @@ public partial class obj_item_book : obj_item
     {
         if (Dm.truthy(user.is_blind()))
         {
-            to_chat(user, span_warning(I18n.T("You are blind and can't read anything!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_are_blind_and_cant_read_anything)));
             return FALSE;
         }
 
@@ -119,13 +120,13 @@ public partial class obj_item_book : obj_item
 
         if (Dm.truthy(carved))
         {
-            balloon_alert(user, I18n.T("book is carved out!"));
+            balloon_alert(user, I18n.T(Tx.book_is_carved_out));
             return FALSE;
         }
 
         if (!Dm.truthy(length(book_data.get_content())))
         {
-            balloon_alert(user, I18n.T("book is blank!"));
+            balloon_alert(user, I18n.T(Tx.book_is_blank));
             return FALSE;
         }
 
@@ -154,7 +155,7 @@ public partial class obj_item_book : obj_item
             return null;
 
         playsound(user, Dm.resource("sound/items/handling/paper_pickup.ogg"), 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
-        user.visible_message(span_notice(I18n.T("[] opens a book titled \"[]\" and begins reading intently.", user, book_data.title)));
+        user.visible_message(span_notice(I18n.T(Tx.opens_a_book_titled_and_begins_reading, user, book_data.title)));
         await credit_book_to_reader(user as mob_living);
         await display_content(user as mob_living);
         return null;
@@ -179,17 +180,17 @@ public partial class obj_item_book : obj_item
             return FALSE;
         if (Dm.truthy(user.is_blind()))
         {
-            to_chat(user, span_warning(I18n.T("As you are trying to write on the book, you suddenly feel very stupid!")));
+            to_chat(user, span_warning(I18n.T(Tx.as_you_are_trying_to_write_on)));
             return FALSE;
         }
         if (Dm.truthy(unique))
         {
-            to_chat(user, span_warning(I18n.T("These pages don't seem to take the ink well! Looks like you can't modify it.")));
+            to_chat(user, span_warning(I18n.T(Tx.these_pages_dont_seem_to_take_the)));
             return FALSE;
         }
         if (Dm.truthy(carved))
         {
-            to_chat(user, span_warning(I18n.T("The book has been carved out! There is nothing to be vandalized.")));
+            to_chat(user, span_warning(I18n.T(Tx.the_book_has_been_carved_out_there)));
             return FALSE;
         }
         return TRUE;
@@ -227,7 +228,7 @@ public partial class obj_item_book : obj_item
         if (!Dm.truthy(await can_vandalize(user, tool)))
             return ITEM_INTERACT_BLOCKING;
 
-        object choice = await tgui_input_list(usr, I18n.T("What would you like to change?"), I18n.T("Book Alteration"), Dm.list("Title", "Contents", "Author", "Cancel"));
+        object choice = await tgui_input_list(usr, I18n.T(Tx.what_would_you_like_to_change), I18n.T(Tx.book_alteration), Dm.list("Title", "Contents", "Author", "Cancel"));
         if (choice == null)
             return ITEM_INTERACT_BLOCKING;
         if (!Dm.truthy(await can_vandalize(user, tool)))
@@ -249,15 +250,15 @@ public partial class obj_item_book : obj_item
     // tg: code/modules/library/book.dm:195
     public virtual async DmTask<object> vandalize_title(mob_living user = null, obj_item tool = null)
     {
-        object newtitle = reject_bad_text(await tgui_input_text(user, I18n.T("Write a new title"), I18n.T("Book Title"), max_length: 30));
+        object newtitle = reject_bad_text(await tgui_input_text(user, I18n.T(Tx.write_a_new_title), I18n.T(Tx.book_title), max_length: 30));
         if (!Dm.truthy(newtitle))
         {
-            balloon_alert(user, I18n.T("invalid input!"));
+            balloon_alert(user, I18n.T(Tx.invalid_input));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.num(length_char(newtitle)) > 30)
         {
-            balloon_alert(user, I18n.T("too long!"));
+            balloon_alert(user, I18n.T(Tx.too_long));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await can_vandalize(user, tool)))
@@ -272,10 +273,10 @@ public partial class obj_item_book : obj_item
     // tg: code/modules/library/book.dm:211
     public virtual async DmTask<object> vandalize_contents(mob_living user = null, obj_item tool = null)
     {
-        object content = await tgui_input_text(user, I18n.T("Write your book's contents (HTML NOT allowed)"), I18n.T("Book Contents"), max_length: MAX_PAPER_LENGTH, multiline: TRUE);
+        object content = await tgui_input_text(user, I18n.T(Tx.write_your_books_contents_html_not_allow), I18n.T(Tx.book_contents), max_length: MAX_PAPER_LENGTH, multiline: TRUE);
         if (!Dm.truthy(content))
         {
-            balloon_alert(user, I18n.T("invalid input!"));
+            balloon_alert(user, I18n.T(Tx.invalid_input));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await can_vandalize(user, tool)))
@@ -289,10 +290,10 @@ public partial class obj_item_book : obj_item
     // tg: code/modules/library/book.dm:223
     public virtual async DmTask<object> vandalize_author(mob_living user = null, obj_item tool = null)
     {
-        object author = await tgui_input_text(user, I18n.T("Write the author's name"), I18n.T("Author Name"), max_length: MAX_NAME_LEN);
+        object author = await tgui_input_text(user, I18n.T(Tx.write_the_authors_name), I18n.T(Tx.author_name), max_length: MAX_NAME_LEN);
         if (!Dm.truthy(author))
         {
-            balloon_alert(user, I18n.T("invalid input!"));
+            balloon_alert(user, I18n.T(Tx.invalid_input));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await can_vandalize(user, tool)))
@@ -309,18 +310,18 @@ public partial class obj_item_book : obj_item
     {
         if (Dm.truthy(carved))
         {
-            balloon_alert(user, I18n.T("already carved!"));
+            balloon_alert(user, I18n.T(Tx.already_carved));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        balloon_alert(user, I18n.T("carving out..."));
+        balloon_alert(user, I18n.T(Tx.carving_out));
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, target: this)))
         {
-            balloon_alert(user, I18n.T("interrupted!"));
+            balloon_alert(user, I18n.T(Tx.interrupted));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        balloon_alert(user, I18n.T("carved out"));
+        balloon_alert(user, I18n.T(Tx.carved_out));
         playsound(this, Dm.resource("sound/effects/cloth_rip.ogg"), vol: 75, vary: TRUE);
         await carve_out();
         return ITEM_INTERACT_SUCCESS;
@@ -444,8 +445,8 @@ public partial class obj_item_tgui_book_manual_dsm : obj_item_tgui_book_manual
             foreach (Type addiction_type in Dm.each_cast<Type>(GLOB.addictions))
             {
                 DmList trauma_data = Dm.list();
-                trauma_data["full_name"] = I18n.T("[] Addiction", capitalize(Dm.initial(addiction_type, (datum_addiction p) => p.name)));
-                trauma_data["scan_name"] = I18n.T("[] addiction", Dm.initial(addiction_type, (datum_addiction p) => p.name));
+                trauma_data["full_name"] = I18n.T(Tx.addiction, capitalize(Dm.initial(addiction_type, (datum_addiction p) => p.name)));
+                trauma_data["scan_name"] = I18n.T(Tx.addiction_2, Dm.initial(addiction_type, (datum_addiction p) => p.name));
                 trauma_data["desc"] = Dm.initial(addiction_type, (datum_addiction p) => p.description);
                 trauma_data["symptoms"] = Dm.initial(addiction_type, (datum_addiction p) => p.symptoms);
                 trauma_data["id"] = addiction_type;
@@ -457,7 +458,7 @@ public partial class obj_item_tgui_book_manual_dsm : obj_item_tgui_book_manual
                 DmList trauma_data = Dm.list();
                 trauma_data["full_name"] = phobia_name;
                 trauma_data["scan_name"] = Dm.text("[] of []", Dm.initial(typeof(datum_brain_trauma_mild_phobia), (datum_brain_trauma_mild_phobia p) => p.scan_desc), phobia_type);
-                trauma_data["desc"] = I18n.T("Patient is irrationally afraid of [].", phobia_type);
+                trauma_data["desc"] = I18n.T(Tx.patient_is_irrationally_afraid_of, phobia_type);
                 trauma_data["symptoms"] = Dm.initial(typeof(datum_brain_trauma_mild_phobia), (datum_brain_trauma_mild_phobia p) => p.symptoms);
                 trauma_data["id"] = Dm.text("[]/[]", typeof(datum_brain_trauma_mild_phobia), phobia_type);
                 Dm.append(ref ui_static_data__trauma_info, Dm.list(trauma_data));
@@ -473,12 +474,12 @@ public partial class obj_item_tgui_book_manual_dsm : obj_item_tgui_book_manual
                 // these start as null, so there is a chance they are missing
                 if (!Dm.truthy(trauma_data["desc"]))
                 {
-                    trauma_data["desc"] = I18n.T("No description recorded - this is an error. Report this lack of research.");
+                    trauma_data["desc"] = I18n.T(Tx.no_description_recorded_this_is_an_error);
                     stack_trace(Dm.text("[] - [] lacks a description!", type, trauma_data["id"]), "code/modules/library/book.dm", 375);
                 }
                 if (!Dm.truthy(trauma_data["symptoms"]))
                 {
-                    trauma_data["symptoms"] = I18n.T("No symptoms recorded - this is an error. Report this lack of research.");
+                    trauma_data["symptoms"] = I18n.T(Tx.no_symptoms_recorded_this_is_an_error);
                     stack_trace(Dm.text("[] - [] lacks symptom information!", type, trauma_data["id"]), "code/modules/library/book.dm", 378);
                 }
             }
@@ -542,11 +543,11 @@ public partial class obj_item_tgui_book_manual_idc : obj_item_tgui_book_manual
             DmList advanced_virus_info = Dm.list(
                 Dm.kv("form", "Virus"),
                 Dm.kv("agent", "Microbes"),
-                Dm.kv("name", I18n.T("Advanced Disease")),
-                Dm.kv("desc", I18n.T("A catch-all category for diseases that are too complex to document in their entirety. The Virology department is known for bio-engineering these diseases, as such their danger can vary wildly. These diseases are often a combination of various symptoms, each cataloged in this book individually.")),
+                Dm.kv("name", I18n.T(Tx.advanced_disease)),
+                Dm.kv("desc", I18n.T(Tx.a_catch_all_category_for_diseases_that)),
                 Dm.kv("illness", "N/A"),
-                Dm.kv("spread_by", I18n.T("Varies by symptom combination")),
-                Dm.kv("cured_by", I18n.T("Varies by symptom combination")),
+                Dm.kv("spread_by", I18n.T(Tx.varies_by_symptom_combination)),
+                Dm.kv("cured_by", I18n.T(Tx.varies_by_symptom_combination)),
                 Dm.kv("id", typeof(datum_disease_advance)));
             Dm.append(ref ui_static_data__disease_info, Dm.list(advanced_virus_info));
 
@@ -563,7 +564,7 @@ public partial class obj_item_tgui_book_manual_idc : obj_item_tgui_book_manual
                 // these start as null, so there is a chance they are missing
                 if (!Dm.truthy(disease_data["desc"]))
                 {
-                    disease_data["desc"] = I18n.T("No description recorded - this is an error. Report this lack of research.");
+                    disease_data["desc"] = I18n.T(Tx.no_description_recorded_this_is_an_error);
                     stack_trace(Dm.text("[] - [] lacks a description!", type, disease_data["id"]), "code/modules/library/book.dm", 453);
                 }
                 if (!Dm.truthy(disease_data["cured_by"]) && !ispath(disease_data["id"], typeof(datum_symptom)))

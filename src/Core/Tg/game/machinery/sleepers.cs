@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_sleepers;
 
 namespace Anomaly.Core.Tg;
 
@@ -66,8 +67,8 @@ public partial class obj_machinery_sleeper : obj_machinery
     // tg: code/game/machinery/sleepers.dm:84
     public override async DmTask<object> container_resist_act(mob_living user = null, params object[] __extra)
     {
-        visible_message(span_notice(I18n.T("[] emerges from []!", occupant, this)),
-            span_notice(I18n.T("You climb out of []!", this)));
+        visible_message(span_notice(I18n.T(Tx.emerges_from, occupant, this)),
+            span_notice(I18n.T(Tx.you_climb_out_of, this)));
         await open_machine();
         return null;
     }
@@ -140,14 +141,14 @@ public partial class obj_machinery_sleeper : obj_machinery
         await DmTask.CompletedTask;
         if (occupant != null)
         {
-            to_chat(user, span_warning(I18n.T("[] is currently occupied!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_currently_occupied, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(state_open))
         {
             to_chat(user, Dm.truthy(panel_open)
-                ? span_warning(I18n.T("[] must be closed to close its maintenance hatch!", this))
-                : span_warning(I18n.T("[] must be closed to open its maintenance hatch!", this)));
+                ? span_warning(I18n.T(Tx.must_be_closed_to_close_its_maintenance, this))
+                : span_warning(I18n.T(Tx.must_be_closed_to_open_its_maintenance, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         return default_deconstruction_screwdriver(user, tool);
@@ -206,8 +207,8 @@ public partial class obj_machinery_sleeper : obj_machinery
     {
         object dot = await base.examine(user, __extra);
         Dm.append(ref dot, Dm.truthy(state_open)
-            ? span_notice(I18n.T("Alt-click [] to close it.", this))
-            : span_notice(I18n.T("Alt-click [] to open it.", this)));
+            ? span_notice(I18n.T(Tx.alt_click_to_close_it, this))
+            : span_notice(I18n.T(Tx.alt_click_to_open_it, this)));
         return dot;
     }
 
@@ -319,7 +320,7 @@ public partial class obj_machinery_sleeper : obj_machinery
                 {
                     dot = TRUE;
                     if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)) && prob(5))
-                        to_chat(usr, span_warning(I18n.T("Chemical system re-route detected, results may not be as expected!")));
+                        to_chat(usr, span_warning(I18n.T(Tx.chemical_system_re_route_detected_result)));
                 }
                 break;
         }
@@ -333,7 +334,7 @@ public partial class obj_machinery_sleeper : obj_machinery
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
 
-        balloon_alert(user, I18n.T("interface scrambled"));
+        balloon_alert(user, I18n.T(Tx.interface_scrambled));
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
 
         DmList av_chem = available_chems.Copy();

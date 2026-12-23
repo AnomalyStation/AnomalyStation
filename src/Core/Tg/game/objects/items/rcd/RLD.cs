@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_rcd_RLD;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,15 +70,15 @@ public partial class obj_item_construction_rld : obj_item_construction
         {
             case "Light Fixture":
                 mode = LIGHT_MODE;
-                to_chat(user, span_notice(I18n.T("You change RLD's mode to 'Permanent Light Construction'.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_change_rlds_mode_to_permanent_light)));
                 break;
             case "Glow Stick":
                 mode = GLOW_MODE;
-                to_chat(user, span_notice(I18n.T("You change RLD's mode to 'Light Launcher'.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_change_rlds_mode_to_light_launcher)));
                 break;
             case "Color Pick":
             {
-                object new_choice = await tgui_color_picker(user, "", I18n.T("Choose Color"), color_choice);
+                object new_choice = await tgui_color_picker(user, "", I18n.T(Tx.choose_color), color_choice);
                 if (new_choice == null)
                     return dot;
 
@@ -96,7 +97,7 @@ public partial class obj_item_construction_rld : obj_item_construction
             }
             case "Deconstruct":
                 mode = REMOVE_MODE;
-                to_chat(user, span_notice(I18n.T("You change RLD's mode to 'Deconstruct'.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_change_rlds_mode_to_deconstruct)));
                 break;
             default:
                 toggle_silo(user);
@@ -206,7 +207,7 @@ public partial class obj_item_construction_rld : obj_item_construction
                 }
                 if (!Dm.truthy(winner))
                 {
-                    balloon_alert(user, I18n.T("no valid target!"));
+                    balloon_alert(user, I18n.T(Tx.no_valid_target));
                     return ITEM_INTERACT_BLOCKING;
                 }
                 obj_machinery_light L = Dm.@new<obj_machinery_light>(get_turf(winner));

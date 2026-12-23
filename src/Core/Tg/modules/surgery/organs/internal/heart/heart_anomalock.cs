@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_internal_heart_heart_anomalock;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class obj_item_organ_heart_cybernetic_anomalock : obj_item_organ_
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_info(I18n.T("The voltaic boost will avoid healing toxin damage at all in slime-based humanoids, to prevent harmful side effects.")));
+        Dm.append(ref dot, span_info(I18n.T(Tx.the_voltaic_boost_will_avoid_healing_tox)));
         return dot;
     }
 
@@ -76,8 +77,8 @@ public partial class obj_item_organ_heart_cybernetic_anomalock : obj_item_organ_
     {
         if (Dm.truthy(DOING_INTERACTION(user, DOAFTER_IMPLANTING_HEART)))
             return ITEM_INTERACT_BLOCKING;
-        user.balloon_alert(user, I18n.T("this will hurt..."));
-        to_chat(user, span_userdanger(I18n.T("Black cyberveins tear your skin apart, pulling the heart into your ribcage. This feels unwise..")));
+        user.balloon_alert(user, I18n.T(Tx.this_will_hurt));
+        to_chat(user, span_userdanger(I18n.T(Tx.black_cyberveins_tear_your_skin_apart_pu)));
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, interaction_key: DOAFTER_IMPLANTING_HEART)))
             return ITEM_INTERACT_BLOCKING;
         if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(this)))
@@ -181,7 +182,7 @@ public partial class obj_item_organ_heart_cybernetic_anomalock : obj_item_organ_
     // tg: code/modules/surgery/organs/internal/heart/heart_anomalock.dm:145
     public virtual void notify_cooldown(mob_living_carbon organ_owner = null)
     {
-        balloon_alert(organ_owner, I18n.T("your heart strengthtens"));
+        balloon_alert(organ_owner, I18n.T(Tx.your_heart_strengthtens));
         playsound(organ_owner, Dm.resource("sound/items/eshield_recharge.ogg"), 40);
     }
 
@@ -192,12 +193,12 @@ public partial class obj_item_organ_heart_cybernetic_anomalock : obj_item_organ_
             return NONE;
         if (core != null)
         {
-            balloon_alert(user, I18n.T("core already in!"));
+            balloon_alert(user, I18n.T(Tx.core_already_in));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             return ITEM_INTERACT_BLOCKING;
-        balloon_alert(user, I18n.T("core installed"));
+        balloon_alert(user, I18n.T(Tx.core_installed));
         playsound(this, Dm.resource("sound/machines/click.ogg"), 30, TRUE);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -207,21 +208,21 @@ public partial class obj_item_organ_heart_cybernetic_anomalock : obj_item_organ_
     {
         if (core == null)
         {
-            balloon_alert(user, I18n.T("no core!"));
+            balloon_alert(user, I18n.T(Tx.no_core));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(Dm.bitand(organ_flags, ORGAN_FAILING)) || !Dm.truthy(core_removable))
         {
-            balloon_alert(user, I18n.T("can't remove core!"));
+            balloon_alert(user, I18n.T(Tx.cant_remove_core));
             return ITEM_INTERACT_BLOCKING;
         }
-        balloon_alert(user, I18n.T("removing core..."));
+        balloon_alert(user, I18n.T(Tx.removing_core));
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, target: this)))
         {
-            balloon_alert(user, I18n.T("interrupted!"));
+            balloon_alert(user, I18n.T(Tx.interrupted));
             return ITEM_INTERACT_BLOCKING;
         }
-        balloon_alert(user, I18n.T("core removed"));
+        balloon_alert(user, I18n.T(Tx.core_removed));
         await user.put_in_hands(core);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -268,12 +269,12 @@ public partial class obj_item_organ_heart_cybernetic_anomalock : obj_item_organ_
     public override async DmTask<object> hear_beat_noise(mob_living hearer = null)
     {
         if (prob(1))
-            to_chat(hearer, span_danger(I18n.T("Yeah. Press a metal disk to the chest of a living arc flash hazard. See what that gets you."))); //the guy is LITERALLY sparking like a tesla coil.
+            to_chat(hearer, span_danger(I18n.T(Tx.yeah_press_a_metal_disk_to_the))); //the guy is LITERALLY sparking like a tesla coil.
         else
-            to_chat(hearer, span_danger(I18n.T("An electrical arc strikes your stethoscope, conducting into you!")));
+            to_chat(hearer, span_danger(I18n.T(Tx.an_electrical_arc_strikes_your_stethosco)));
         if (Dm.truthy(await hearer.electrocute_act(15, "stethoscope", flags: SHOCK_NOGLOVES))) //the stethoscope is in your ears. (returns true if it does damage so we only scream in that case)
             await hearer.emote("scream");
-        return span_danger(I18n.T("[] heart produces [].", owner.p_Their(), beat_noise));
+        return span_danger(I18n.T(Tx.heart_produces, owner.p_Their(), beat_noise));
     }
 }
 
@@ -317,7 +318,7 @@ public partial class datum_status_effect_voltaic_overdrive : datum_status_effect
         owner.add_movespeed_mod_immunities(type, typeof(datum_movespeed_modifier_damage_slowdown));
         await ((datum_reagents)owner.reagents).add_reagent(typeof(datum_reagent_medicine_coagulant), 5);
         owner.add_filter("emp_shield", 2, outline_filter(1, "#639BFF") as DmList);
-        to_chat(owner, span_revendanger(I18n.T("You feel a burst of energy! It's do or die!")));
+        to_chat(owner, span_revendanger(I18n.T(Tx.you_feel_a_burst_of_energy_its)));
         owner.add_traits(Dm.list(TRAIT_NOSOFTCRIT, TRAIT_NOHARDCRIT, TRAIT_ANALGESIA), TRAIT_STATUS_EFFECT(id));
         return dot;
     }
@@ -329,7 +330,7 @@ public partial class datum_status_effect_voltaic_overdrive : datum_status_effect
         UnregisterSignal(owner, COMSIG_CARBON_LOSE_ORGAN);
         owner.remove_movespeed_mod_immunities(type, typeof(datum_movespeed_modifier_damage_slowdown));
         owner.remove_filter("emp_shield");
-        owner.balloon_alert(owner, I18n.T("your heart weakens"));
+        owner.balloon_alert(owner, I18n.T(Tx.your_heart_weakens));
         owner.remove_traits(Dm.list(TRAIT_NOSOFTCRIT, TRAIT_NOHARDCRIT, TRAIT_ANALGESIA), TRAIT_STATUS_EFFECT(id));
         return dot;
     }

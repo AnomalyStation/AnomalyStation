@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_dead_observer_ghost_menu;
 
 namespace Anomaly.Core.Tg;
 
@@ -205,7 +206,7 @@ public partial class datum_ghost_menu : datum
     {
         if (zoom_tray_disabled(user))
         {
-            to_chat(user, span_notice(I18n.T("That verb is currently globally disabled.")));
+            to_chat(user, span_notice(I18n.T(Tx.that_verb_is_currently_globally_disabled)));
             return;
         }
         t_ray_scan(user);
@@ -243,7 +244,7 @@ public partial class datum_ghost_menu : datum
     {
         if (zoom_tray_disabled(user))
         {
-            to_chat(user, span_notice(I18n.T("That verb is currently globally disabled.")));
+            to_chat(user, span_notice(I18n.T(Tx.that_verb_is_currently_globally_disabled)));
             return TRUE;
         }
         // :181-184 user.client.view_size.setTo(round(new_view, 1) - GHOST_MIN_VIEW_RANGE): DV390, the client has no view size
@@ -259,11 +260,11 @@ public partial class mob_dead_observer
     {
         if (!Dm.truthy(can_reenter_corpse))
         {
-            to_chat(usr, span_warning(I18n.T("You're already stuck out of your body!")));
+            to_chat(usr, span_warning(I18n.T(Tx.youre_already_stuck_out_of_your_body)));
             return;
         }
 
-        object response = await tgui_alert(usr, I18n.T("Are you sure you want to prevent (almost) all means of resuscitation? This cannot be undone."), I18n.T("Are you sure you want to stay dead?"), Dm.list("DNR", "Save Me"));
+        object response = await tgui_alert(usr, I18n.T(Tx.are_you_sure_you_want_to_prevent), I18n.T(Tx.are_you_sure_you_want_to_stay), Dm.list("DNR", "Save Me"));
         if (Dm.eq(response, "DNR"))
             stay_dead();
     }
@@ -283,7 +284,7 @@ public partial class mob_dead_observer
     {
         if (!Dm.truthy(can_reenter_corpse))
         {
-            to_chat(usr, span_warning(I18n.T("You're already stuck out of your body!")));
+            to_chat(usr, span_warning(I18n.T(Tx.youre_already_stuck_out_of_your_body)));
             return FALSE;
         }
 
@@ -303,7 +304,7 @@ public partial class mob_dead_observer
         // Disassociates observer mind from the body mind
         mind = null;
 
-        to_chat(this, span_boldnotice(I18n.T("You can no longer be brought back into your body.")));
+        to_chat(this, span_boldnotice(I18n.T(Tx.you_can_no_longer_be_brought_back)));
         return TRUE;
     }
 
@@ -335,25 +336,25 @@ public partial class mob_dead_observer
                 possessible.Add(L);
         }
 
-        var target = await tgui_input_list(usr, I18n.T("Your new life begins today!"), I18n.T("Possess Mob"), sort_names(possessible) as DmList) as mob_living;
+        var target = await tgui_input_list(usr, I18n.T(Tx.your_new_life_begins_today), I18n.T(Tx.possess_mob), sort_names(possessible) as DmList) as mob_living;
 
         if (target == null)
             return FALSE;
 
         if (ismegafauna(target))
         {
-            to_chat(this, span_warning(I18n.T("This creature is too powerful for you to possess!")));
+            to_chat(this, span_warning(I18n.T(Tx.this_creature_is_too_powerful_for_you)));
             return FALSE;
         }
 
         if (Dm.truthy(can_reenter_corpse) && mind?.current != null)
         {
-            if (Dm.eq(await tgui_alert(usr, I18n.T("Your soul is still tied to your former life as [], if you go forward there is no going back to that life. Are you sure you wish to continue?", mind.current.name), I18n.T("Move On"), Dm.list("Yes", "No")), "No"))
+            if (Dm.eq(await tgui_alert(usr, I18n.T(Tx.your_soul_is_still_tied_to_your, mind.current.name), I18n.T(Tx.move_on), Dm.list("Yes", "No")), "No"))
                 return FALSE;
         }
         if (Dm.truthy(target.key))
         {
-            to_chat(this, span_warning(I18n.T("Someone has taken this body while you were choosing!")));
+            to_chat(this, span_warning(I18n.T(Tx.someone_has_taken_this_body_while_you)));
             return FALSE;
         }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_dna_infuser_organ_sets_carp_organs;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class obj_item_organ_lungs_carp : obj_item_organ_lungs
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("%PRONOUN_Their neck has odd gills."), BODY_ZONE_HEAD));
+        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.pronoun_their_neck_has_odd_gills), BODY_ZONE_HEAD));
         Waiting.NoSleep(AddElement(typeof(datum_element_organ_set_bonus), typeof(datum_status_effect_organ_set_bonus_carp)));
         return dot;
     }
@@ -36,7 +37,7 @@ public partial class obj_item_organ_fangs_carp : obj_item_organ_fangs
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("%PRONOUN_Their teeth are big and sharp."), BODY_ZONE_PRECISE_MOUTH));
+        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.pronoun_their_teeth_are_big_and_sharp), BODY_ZONE_PRECISE_MOUTH));
         Waiting.NoSleep(AddElement(typeof(datum_element_organ_set_bonus), typeof(datum_status_effect_organ_set_bonus_carp)));
         return dot;
     }
@@ -112,7 +113,7 @@ public partial class obj_item_organ_brain_carp : obj_item_organ_brain
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_organ_set_bonus), typeof(datum_status_effect_organ_set_bonus_carp)));
-        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("%PRONOUN_They seem%PRONOUN_s unable to stay still.")));
+        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.pronoun_they_seem_pronoun_s_unable_to)));
         return dot;
     }
 
@@ -159,7 +160,7 @@ public partial class obj_item_organ_heart_carp : obj_item_organ_heart
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("%PRONOUN_Their skin has small patches of scales growing on it."), BODY_ZONE_CHEST));
+        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.pronoun_their_skin_has_small_patches_of), BODY_ZONE_CHEST));
         Waiting.NoSleep(AddElement(typeof(datum_element_organ_set_bonus), typeof(datum_status_effect_organ_set_bonus_carp)));
         Waiting.NoSleep(AddElement(typeof(datum_element_update_icon_blocker)));
         return dot;

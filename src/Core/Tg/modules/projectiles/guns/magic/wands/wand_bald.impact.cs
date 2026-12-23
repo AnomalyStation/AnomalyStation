@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_magic_wands_wand_bald_impact;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class obj_projectile_magic_bald : obj_projectile_magic
                 await hat.deconstruct(FALSE);
                 if (QDELETED(hat))
                 {
-                    visible_message(span_warning(I18n.T("[]'s \\the [] is shredded by []!", human, hat, this)));
+                    visible_message(span_warning(I18n.T(Tx.s_is_shredded_by, human, hat, this)));
                     log_combat(firer, human, "magically destroyed wig", this);
                 }
                 return result;
@@ -42,7 +43,7 @@ public partial class obj_projectile_magic_bald : obj_projectile_magic
             {
                 if (hat is not obj_item_clothing clothing || !Dm.truthy(Dm.bitand(clothing.clothing_flags, SNUG_FIT)))
                 {
-                    visible_message(span_warning(I18n.T("[] is knocked off []'s head!", hat, human)));
+                    visible_message(span_warning(I18n.T(Tx.is_knocked_off_s_head, hat, human)));
                     await human.dropItemToGround(hat);
                 }
                 return result;
@@ -61,7 +62,7 @@ public partial class obj_projectile_magic_bald : obj_projectile_magic
             return result;
         }
         await human.Knockdown(10);
-        visible_message(span_warning(I18n.T("[]'s hair is instantly shaved away by []!", human, this)));
+        visible_message(span_warning(I18n.T(Tx.s_hair_is_instantly_shaved_away_by, human, this)));
         log_combat(firer, human, "magically shaved bald", this);
         return result;
     }

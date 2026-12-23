@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha_combat_durand;
 
 namespace Anomaly.Core.Tg;
 
@@ -101,7 +102,7 @@ public partial class obj_vehicle_sealed_mecha_durand : obj_vehicle_sealed_mecha
         if (!Dm.truthy(defense_mode) && Dm.num(cell?.charge) < 100) // If it's off, and we have less than 100 units of power
         {
             if (user != null)
-                balloon_alert(user, I18n.T("insufficient power"));
+                balloon_alert(user, I18n.T(Tx.insufficient_power));
             return;
         }
 
@@ -109,7 +110,7 @@ public partial class obj_vehicle_sealed_mecha_durand : obj_vehicle_sealed_mecha
         defense_mode = Dm.truthy(defense_mode) ? 0 : 1;
 
         if (user != null)
-            balloon_alert(user, I18n.T("shield []", Dm.truthy(defense_mode) ? "enabled" : "disabled"));
+            balloon_alert(user, I18n.T(Tx.shield, Dm.truthy(defense_mode) ? "enabled" : "disabled"));
         log_message(Dm.text("User has toggled defense mode -- now [].", Dm.truthy(defense_mode) ? "enabled" : "disabled"), LOG_MECHA);
 
         foreach (mob_living occupant in Dm.each<mob_living>(occupants))

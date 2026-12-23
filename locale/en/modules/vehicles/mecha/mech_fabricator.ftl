@@ -1,0 +1,13 @@
+the-status-display-reads-storing-up-to = The status display reads: Storing up to <b>{ $a1 }</b> material units.<br>Material consumption at <b>{ $a2 }%</b>.<br>Build time reduced by <b>{ $a3 }%</b>.
+currently-configured-to-drop-printed-obj = Currently configured to drop printed objects <b>{ $a1 }</b>.
+printing-started = printing started!
+dropping = dropping { $a1 }
+received-new-design = Received { $a1 } new design{ $a2 }.
+no-access-to-material-storage-please-con = No access to material storage, please contact the quartermaster.
+not-enough-resources-processing-stopped = Not enough resources. Processing stopped.
+its-building = It's building \a { $a1 }.
+obstruction-cleared-the-fabrication-of-i = Obstruction cleared. The fabrication of { $a1 } is now complete.
+error-the-part-outlet-is-obstructed = Error! The part outlet is obstructed.
+its-trying-to-dispense-the-fabricated-bu = It's trying to dispense the fabricated { $a1 }, but the part outlet is obstructed.
+the-fabrication-of-is-now-complete = The fabrication of { $a1 } is now complete.
+is-currently-processing-please-wait-unti = \The { $a1 } is currently processing! Please wait until completion.

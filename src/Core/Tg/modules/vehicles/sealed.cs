@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_sealed;
 
 namespace Anomaly.Core.Tg;
 
@@ -126,7 +127,7 @@ public partial class obj_vehicle_sealed : obj_vehicle
         if (!istype(M, typeof(mob)))
             return FALSE;
         if (!Dm.truthy(silent))
-            M.visible_message(span_notice(I18n.T("[] climbs into \\the []!", M, this)));
+            M.visible_message(span_notice(I18n.T(Tx.climbs_into, M, this)));
         await M.forceMove(this);
         await add_occupant(M);
         return TRUE;
@@ -159,7 +160,7 @@ public partial class obj_vehicle_sealed : obj_vehicle
         }
 
         if (!Dm.truthy(silent))
-            M.visible_message(span_notice(I18n.T("[] drops out of \\the []!", M, this)));
+            M.visible_message(span_notice(I18n.T(Tx.drops_out_of, M, this)));
         return TRUE;
     }
 
@@ -174,11 +175,11 @@ public partial class obj_vehicle_sealed : obj_vehicle
 
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
         {
-            to_chat(user, span_warning(I18n.T("[] seems to be stuck to your hand!", tool)));
+            to_chat(user, span_warning(I18n.T(Tx.seems_to_be_stuck_to_your_hand, tool)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        to_chat(user, span_notice(I18n.T("You insert [] into [].", tool, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_insert_into, tool, this)));
         if (inserted_key != null) // Just in case there's an invalid key
             await inserted_key.forceMove(drop_location() as atom);
         inserted_key = tool;
@@ -191,15 +192,15 @@ public partial class obj_vehicle_sealed : obj_vehicle
     {
         if (inserted_key == null)
         {
-            to_chat(user, span_warning(I18n.T("There is no key in []!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_no_key_in, this)));
             return;
         }
         if (!is_occupant(user) || !Dm.truthy(Dm.bitand(occupants[user], VEHICLE_CONTROL_DRIVE)))
         {
-            to_chat(user, span_warning(I18n.T("You must be driving [] to remove []'s key!", this, this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_must_be_driving_to_remove_s, this, this)));
             return;
         }
-        to_chat(user, span_notice(I18n.T("You remove [] from [].", inserted_key, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_remove_from, inserted_key, this)));
         if (!HAS_TRAIT(user, TRAIT_HANDS_BLOCKED))
             await user.put_in_hands(inserted_key);
         else

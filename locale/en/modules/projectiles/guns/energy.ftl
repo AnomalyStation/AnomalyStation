@@ -1,0 +1,14 @@
+error-unable-to-interface-with = Error: unable to interface with { $a1 }.
+standard-models-of-this-projectile-weapo = Standard models of this projectile weapon have { $a1 }.
+a-theoretically-infinite-number-of-shots = a theoretically infinite number of shots on { $a1 } mode due to esoteric or nonexistent offensive potential.
+on-mode-before-collapsing-from = { $a1 } on { $a2 } mode before collapsing from { $a3 }.
+on-mode-before-collapsing-from-immense-p = { $a1 } on { $a2 } mode before collapsing from immense pain.
+a-theoretically-infinite-number-of-shots-2 = a theoretically infinite number of shots on { $a1 } mode.
+set-to = set to { $a1 }
+is-putting-the-barrel-of-in-mouth = { $a1 } is putting the barrel of { $a2 } in { $a3 } mouth. It looks like { $a4 } trying to commit suicide!
+melts-face-off-with = { $a1 } melts { $a2 } face off with { $a3 }!
+panics-and-starts-choking-to-death = { $a1 } panics and starts choking to death!
+is-pretending-to-melt-face-off-with = { $a1 } is pretending to melt { $a2 } face off with { $a3 }! It looks like { $a4 } trying to commit suicide!</b>
+tries-to-light-with-but-it-doesnt = { $a1 } tries to light { $a2 } with { $a3 }, but it doesn't do anything. Dumbass.
+tries-to-light-with-but-only-succeeds = { $a1 } tries to light { $a2 } with { $a3 }, but only succeeds in utterly destroying it. Dumbass.
+casually-lights-with-damn = { $a1 } casually lights { $a2 } with { $a3 }. Damn.

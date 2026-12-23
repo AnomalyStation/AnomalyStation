@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_rcd_RSF;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,7 +38,7 @@ public partial class obj_item_rsf : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("It currently holds []/[] [].", matter, max_matter, discriptor)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_currently_holds, matter, max_matter, discriptor)));
         return dot;
     }
 
@@ -50,7 +51,7 @@ public partial class obj_item_rsf : obj_item
         float tempMatter = Dm.num(matter_by_item[tool.type]) + matter;
         if (tempMatter > max_matter)
         {
-            to_chat(user, span_warning(I18n.T("\\The [] can't hold any more []!", this, discriptor)));
+            to_chat(user, span_warning(I18n.T(Tx.cant_hold_any_more, this, discriptor)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -63,7 +64,7 @@ public partial class obj_item_rsf : obj_item
             qdel(tool);
         matter = tempMatter; //We add its value
         playsound(loc, Dm.resource("sound/machines/click.ogg"), 10, TRUE);
-        to_chat(user, span_notice(I18n.T("\\The [] now holds []/[] [].", this, matter, max_matter, discriptor)));
+        to_chat(user, span_notice(I18n.T(Tx.now_holds, this, matter, max_matter, discriptor)));
         icon_state = base_icon_state as string; //and set the icon state to the base state
         return ITEM_INTERACT_SUCCESS;
     }
@@ -132,7 +133,7 @@ public partial class obj_item_rsf : obj_item
         {
             playsound(loc, Dm.resource("sound/machines/click.ogg"), 10, TRUE);
             atom meme = Dm.@new(to_dispense, get_turf(interacting_with)) as atom;
-            to_chat(user, span_notice(I18n.T("[] []...", action_type, meme.name)));
+            to_chat(user, span_notice(I18n.T(Tx.text, action_type, meme.name)));
             cooldown = world.time + cooldowndelay;
             return ITEM_INTERACT_SUCCESS;
         }
@@ -149,7 +150,7 @@ public partial class obj_item_rsf : obj_item
             float end_charge = Dm.num(R.cell__obj.charge) - charge;
             if (end_charge < 0)
             {
-                to_chat(user, span_warning(I18n.T("You do not have enough power to use [].", this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_do_not_have_enough_power_to, this)));
                 icon_state = spent_icon_state;
                 return FALSE;
             }
@@ -160,12 +161,12 @@ public partial class obj_item_rsf : obj_item
         {
             if (matter - 1 < 0)
             {
-                to_chat(user, span_warning(I18n.T("\\The [] doesn't have enough [] left.", this, discriptor)));
+                to_chat(user, span_warning(I18n.T(Tx.doesnt_have_enough_left, this, discriptor)));
                 icon_state = spent_icon_state;
                 return FALSE;
             }
             matter--;
-            to_chat(user, span_notice(I18n.T("\\The [] now holds []/[] [].", this, matter, max_matter, discriptor)));
+            to_chat(user, span_notice(I18n.T(Tx.now_holds, this, matter, max_matter, discriptor)));
             return TRUE;
         }
     }
@@ -186,9 +187,9 @@ public partial class obj_item_rsf_cookiesynth : obj_item_rsf
     {
         obj_flags = Dm.bitxor(obj_flags, EMAGGED);
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
-            balloon_alert(user, I18n.T("reagent safety checker shorted out"));
+            balloon_alert(user, I18n.T(Tx.reagent_safety_checker_shorted_out));
         else
-            balloon_alert(user, I18n.T("reagent safety checker reset"));
+            balloon_alert(user, I18n.T(Tx.reagent_safety_checker_reset));
         return TRUE;
     }
 
@@ -202,13 +203,13 @@ public partial class obj_item_rsf_cookiesynth : obj_item_rsf
         {
             toxin = TRUE;
             to_dispense = typeof(obj_item_food_cookie_sleepy);
-            to_chat(user, span_alert(I18n.T("Cookie Synthesizer hacked.")));
+            to_chat(user, span_alert(I18n.T(Tx.cookie_synthesizer_hacked)));
         }
         else
         {
             toxin = FALSE;
             to_dispense = typeof(obj_item_food_cookie);
-            to_chat(user, span_notice(I18n.T("Cookie Synthesizer reset.")));
+            to_chat(user, span_notice(I18n.T(Tx.cookie_synthesizer_reset)));
         }
         return null;
     }

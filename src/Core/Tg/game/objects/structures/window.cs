@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_window;
 
 namespace Anomaly.Core.Tg;
 
@@ -82,15 +83,15 @@ public partial class obj_structure_window : obj_structure
         object dot = await base.examine(user, __extra);
 
         if (Dm.eq(state, WINDOW_SCREWED_TO_FRAME))
-            Dm.append(ref dot, span_notice(I18n.T("The window is <b>screwed</b> to the frame.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_window_is_screwed_to_the_frame)));
         else if (Dm.eq(state, WINDOW_IN_FRAME))
-            Dm.append(ref dot, span_notice(I18n.T("The window is <i>unscrewed</i> but <b>pried</b> into the frame.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_window_is_unscrewed_but_pried_into)));
         else if (Dm.eq(state, WINDOW_OUT_OF_FRAME))
         {
             if (Dm.truthy(anchored))
-                Dm.append(ref dot, span_notice(I18n.T("The window is <b>screwed</b> to the floor. It can be <b>pried</b> into a more secure position.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.the_window_is_screwed_to_the_floor)));
             else
-                Dm.append(ref dot, span_notice(I18n.T("The window is <i>unscrewed</i> from the floor, and could be deconstructed by <b>wrenching</b>.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.the_window_is_unscrewed_from_the_floor)));
         }
         return dot;
     }
@@ -189,14 +190,14 @@ public partial class obj_structure_window : obj_structure
 
         if (!Dm.truthy(((mob_living)user).combat_mode))
         {
-            user.visible_message(span_notice(I18n.T("[] knocks on [].", user, this)),
-                span_notice(I18n.T("You knock on [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.knocks_on, user, this)),
+                span_notice(I18n.T(Tx.you_knock_on, this)));
             playsound(this, knock_sound, 50, TRUE);
         }
         else
         {
-            user.visible_message(span_warning(I18n.T("[] bashes []!", user, this)),
-                span_warning(I18n.T("You bash []!", this)));
+            user.visible_message(span_warning(I18n.T(Tx.bashes, user, this)),
+                span_warning(I18n.T(Tx.you_bash, this)));
             playsound(this, bash_sound, 100, TRUE);
         }
         return dot;
@@ -231,16 +232,16 @@ public partial class obj_structure_window : obj_structure
     {
         if (Dm.ge(atom_integrity, max_integrity))
         {
-            to_chat(user, span_warning(I18n.T("[] is already in good condition!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_in_good_condition, this)));
             return ITEM_INTERACT_SUCCESS;
         }
         if (!Dm.truthy(tool.tool_start_check(user, amount: 0)))
             return FALSE;
-        to_chat(user, span_notice(I18n.T("You begin repairing []...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_repairing, this)));
         if (Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, volume: 50)))
         {
             await repair_damage(max_integrity);
-            to_chat(user, span_notice(I18n.T("You repair [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_repair, this)));
         }
         return ITEM_INTERACT_SUCCESS;
     }
@@ -251,40 +252,40 @@ public partial class obj_structure_window : obj_structure
         object sw__1 = state;
         if (Dm.eq(sw__1, WINDOW_SCREWED_TO_FRAME))
         {
-            to_chat(user, span_notice(I18n.T("You begin to unscrew the window from the frame...")));
+            to_chat(user, span_notice(I18n.T(Tx.you_begin_to_unscrew_the_window_from)));
             if (Dm.truthy(await tool.use_tool(this, user, decon_speed, volume: 75, extra_checks: Dm.@new<datum_callback>(this, nameof(check_state_and_anchored), state, anchored))))
             {
                 state = WINDOW_IN_FRAME;
-                to_chat(user, span_notice(I18n.T("You unfasten the window from the frame.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_unfasten_the_window_from_the_frame)));
             }
         }
         else if (Dm.eq(sw__1, WINDOW_IN_FRAME))
         {
-            to_chat(user, span_notice(I18n.T("You begin to screw the window to the frame...")));
+            to_chat(user, span_notice(I18n.T(Tx.you_begin_to_screw_the_window_to)));
             if (Dm.truthy(await tool.use_tool(this, user, decon_speed, volume: 75, extra_checks: Dm.@new<datum_callback>(this, nameof(check_state_and_anchored), state, anchored))))
             {
                 state = WINDOW_SCREWED_TO_FRAME;
-                to_chat(user, span_notice(I18n.T("You fasten the window to the frame.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_fasten_the_window_to_the_frame)));
             }
         }
         else if (Dm.eq(sw__1, WINDOW_OUT_OF_FRAME))
         {
             if (Dm.truthy(anchored))
             {
-                to_chat(user, span_notice(I18n.T("You begin to unscrew the frame from the floor...")));
+                to_chat(user, span_notice(I18n.T(Tx.you_begin_to_unscrew_the_frame_from)));
                 if (Dm.truthy(await tool.use_tool(this, user, decon_speed, volume: 75, extra_checks: Dm.@new<datum_callback>(this, nameof(check_state_and_anchored), state, anchored))))
                 {
                     await set_anchored(FALSE);
-                    to_chat(user, span_notice(I18n.T("You unfasten the frame from the floor.")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_unfasten_the_frame_from_the_floor)));
                 }
             }
             else
             {
-                to_chat(user, span_notice(I18n.T("You begin to screw the frame to the floor...")));
+                to_chat(user, span_notice(I18n.T(Tx.you_begin_to_screw_the_frame_to)));
                 if (Dm.truthy(await tool.use_tool(this, user, decon_speed, volume: 75, extra_checks: Dm.@new<datum_callback>(this, nameof(check_state_and_anchored), state, anchored))))
                 {
                     await set_anchored(TRUE);
-                    to_chat(user, span_notice(I18n.T("You fasten the frame to the floor.")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_fasten_the_frame_to_the_floor)));
                 }
             }
         }
@@ -299,7 +300,7 @@ public partial class obj_structure_window : obj_structure
         if (Dm.truthy(reinf) && Dm.ge(state, RWINDOW_FRAME_BOLTED))
             return FALSE;
 
-        to_chat(user, span_notice(I18n.T("You begin to disassemble []...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_to_disassemble, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, decon_speed, volume: 75, extra_checks: Dm.@new<datum_callback>(this, nameof(check_state_and_anchored), state, anchored))))
             return ITEM_INTERACT_SUCCESS;
         obj_item_stack_sheet G = await Dm.new_async(glass_type, user.loc, glass_amount) as obj_item_stack_sheet;
@@ -309,7 +310,7 @@ public partial class obj_structure_window : obj_structure
             G.add_fingerprint(user);
         }
         playsound(this, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
-        to_chat(user, span_notice(I18n.T("You successfully disassemble [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_successfully_disassemble, this)));
         qdel(this);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -323,20 +324,20 @@ public partial class obj_structure_window : obj_structure
         object sw__1 = state;
         if (Dm.eq(sw__1, WINDOW_IN_FRAME))
         {
-            to_chat(user, span_notice(I18n.T("You begin to lever the window out of the frame...")));
+            to_chat(user, span_notice(I18n.T(Tx.you_begin_to_lever_the_window_out)));
             if (Dm.truthy(await tool.use_tool(this, user, 10 * SECONDS, volume: 75, extra_checks: Dm.@new<datum_callback>(this, nameof(check_state_and_anchored), state, anchored))))
             {
                 state = WINDOW_OUT_OF_FRAME;
-                to_chat(user, span_notice(I18n.T("You pry the window out of the frame.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_pry_the_window_out_of_the)));
             }
         }
         else if (Dm.eq(sw__1, WINDOW_OUT_OF_FRAME))
         {
-            to_chat(user, span_notice(I18n.T("You begin to lever the window back into the frame...")));
+            to_chat(user, span_notice(I18n.T(Tx.you_begin_to_lever_the_window_back)));
             if (Dm.truthy(await tool.use_tool(this, user, 5 * SECONDS, volume: 75, extra_checks: Dm.@new<datum_callback>(this, nameof(check_state_and_anchored), state, anchored))))
             {
                 state = WINDOW_SCREWED_TO_FRAME;
-                to_chat(user, span_notice(I18n.T("You pry the window back into the frame.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_pry_the_window_back_into_the)));
             }
         }
         else
@@ -626,7 +627,7 @@ public partial class obj_structure_window : obj_structure
         if (Dm.eq(state, RWINDOW_BOLTS_HEATED))
         {
             state = RWINDOW_SECURE;
-            visible_message(span_notice(I18n.T("The bolts on \\the [] look like they've cooled off...", this)));
+            visible_message(span_notice(I18n.T(Tx.the_bolts_on_look_like_theyve_cooled, this)));
         }
     }
 }
@@ -639,7 +640,7 @@ public partial class obj_structure_window_reinforced : obj_structure_window
     {
         if (Dm.truthy(Dm.bitand(resistance_flags, INDESTRUCTIBLE)))
         {
-            balloon_alert(user, I18n.T("too resilient!"));
+            balloon_alert(user, I18n.T(Tx.too_resilient));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -648,15 +649,15 @@ public partial class obj_structure_window_reinforced : obj_structure_window
         // to have gotten to this point, any tool must be innapropriate for its step
         object sw__1 = state;
         if (Dm.eq(sw__1, RWINDOW_SECURE))
-            to_chat(user, span_warning(I18n.T("The security screws need to be heated first!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_security_screws_need_to_be_heated)));
         else if (Dm.eq(sw__1, RWINDOW_BOLTS_HEATED))
-            to_chat(user, span_warning(I18n.T("The security screws need to be removed first!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_security_screws_need_to_be_removed)));
         else if (Dm.eq(sw__1, RWINDOW_BOLTS_OUT))
-            to_chat(user, span_warning(I18n.T("The gap needs to be pried first!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_gap_needs_to_be_pried_first)));
         else if (Dm.eq(sw__1, RWINDOW_POPPED))
-            to_chat(user, span_warning(I18n.T("The bars need to be cut first!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_bars_need_to_be_cut_first)));
         else if (Dm.eq(sw__1, RWINDOW_BARS_CUT))
-            to_chat(user, span_warning(I18n.T("The bolts need to be loosened first!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_bolts_need_to_be_loosened_first)));
 
         return ITEM_INTERACT_BLOCKING;
     }
@@ -668,15 +669,15 @@ public partial class obj_structure_window_reinforced : obj_structure_window
         if (Dm.truthy(Dm.bitand(resistance_flags, INDESTRUCTIBLE)))
             return dot;
         if (Dm.eq(state, RWINDOW_SECURE))
-            Dm.append(ref dot, span_notice(I18n.T("It's been screwed in with one way screws, you'd need to <b>heat them</b> to have any chance of backing them out.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_been_screwed_in_with_one_way)));
         else if (Dm.eq(state, RWINDOW_BOLTS_HEATED))
-            Dm.append(ref dot, span_notice(I18n.T("The screws are glowing white hot, and you'll likely be able to <b>unscrew them</b> now.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_screws_are_glowing_white_hot_and)));
         else if (Dm.eq(state, RWINDOW_BOLTS_OUT))
-            Dm.append(ref dot, span_notice(I18n.T("The screws have been removed, revealing a small gap you could fit a <b>prying tool</b> in.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_screws_have_been_removed_revealing_a)));
         else if (Dm.eq(state, RWINDOW_POPPED))
-            Dm.append(ref dot, span_notice(I18n.T("The main plate of the window has popped out of the frame, exposing some bars that look like they can be <b>cut</b>.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_main_plate_of_the_window_has)));
         else if (Dm.eq(state, RWINDOW_BARS_CUT))
-            Dm.append(ref dot, span_notice(I18n.T("The main pane can be easily moved out of the way to reveal some <b>bolts</b> holding the frame in.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_main_pane_can_be_easily_moved)));
         return dot;
     }
 
@@ -687,12 +688,12 @@ public partial class obj_structure_window_reinforced : obj_structure_window
             return NONE;
         if (!Dm.eq(state, WINDOW_OUT_OF_FRAME))
             return NONE;
-        to_chat(user, span_notice(I18n.T("You begin to lever the window back into the frame...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_to_lever_the_window_back)));
         if (!Dm.truthy(await tool.use_tool(this, user, 10 * SECONDS, volume: 75, extra_checks: Dm.@new<datum_callback>(this, nameof(check_state_and_anchored), state, anchored))))
             return ITEM_INTERACT_BLOCKING;
 
         state = RWINDOW_SECURE;
-        to_chat(user, span_notice(I18n.T("You pry the window back into the frame.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_pry_the_window_back_into_the)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -705,12 +706,12 @@ public partial class obj_structure_window_reinforced : obj_structure_window
         if (!Dm.truthy(tool.tool_start_check(user, heat_required: HIGH_TEMPERATURE_REQUIRED)))
             return ITEM_INTERACT_BLOCKING;
 
-        user.visible_message(span_notice(I18n.T("[] holds \\the [] to the security screws on \\the []...", user, tool, this)),
-            span_notice(I18n.T("You begin heating the security screws on \\the []...", this)));
+        user.visible_message(span_notice(I18n.T(Tx.holds_to_the_security_screws_on, user, tool, this)),
+            span_notice(I18n.T(Tx.you_begin_heating_the_security_screws_on, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 15 * SECONDS, volume: 100)))
             return ITEM_INTERACT_BLOCKING;
 
-        to_chat(user, span_notice(I18n.T("The security screws are glowing white hot and look ready to be removed.")));
+        to_chat(user, span_notice(I18n.T(Tx.the_security_screws_are_glowing_white_ho)));
         state = RWINDOW_BOLTS_HEATED;
         _addtimer(Dm.@new<datum_callback>(this, nameof(cool_bolts)), 30 * SECONDS, file: "code/game/objects/structures/window.dm", line: 582);
         return ITEM_INTERACT_SUCCESS;
@@ -722,13 +723,13 @@ public partial class obj_structure_window_reinforced : obj_structure_window
         if (!Dm.eq(state, RWINDOW_BOLTS_HEATED))
             return NONE;
 
-        user.visible_message(span_notice(I18n.T("[] digs into the heated security screws and starts removing them...", user)),
-            span_notice(I18n.T("You dig into the heated screws hard and they start turning...")));
+        user.visible_message(span_notice(I18n.T(Tx.digs_into_the_heated_security_screws_and, user)),
+            span_notice(I18n.T(Tx.you_dig_into_the_heated_screws_hard)));
         if (!Dm.truthy(await tool.use_tool(this, user, 5 * SECONDS, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
 
         state = RWINDOW_BOLTS_OUT;
-        to_chat(user, span_notice(I18n.T("The screws come out, and a gap forms around the edge of the pane.")));
+        to_chat(user, span_notice(I18n.T(Tx.the_screws_come_out_and_a_gap)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -738,13 +739,13 @@ public partial class obj_structure_window_reinforced : obj_structure_window
         if (!Dm.eq(state, RWINDOW_BOLTS_OUT))
             return NONE;
 
-        user.visible_message(span_notice(I18n.T("[] wedges \\the [] into the gap in the frame and starts prying...", user, tool)),
-            span_notice(I18n.T("You wedge \\the [] into the gap in the frame and start prying...", tool)));
+        user.visible_message(span_notice(I18n.T(Tx.wedges_into_the_gap_in_the_frame, user, tool)),
+            span_notice(I18n.T(Tx.you_wedge_into_the_gap_in_the, tool)));
         if (!Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
 
         state = RWINDOW_POPPED;
-        to_chat(user, span_notice(I18n.T("The panel pops out of the frame, exposing some thin metal bars that looks like they can be cut.")));
+        to_chat(user, span_notice(I18n.T(Tx.the_panel_pops_out_of_the_frame)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -754,13 +755,13 @@ public partial class obj_structure_window_reinforced : obj_structure_window
         if (!Dm.eq(state, RWINDOW_POPPED))
             return NONE;
 
-        user.visible_message(span_notice(I18n.T("[] starts cutting the exposed bars on \\the []...", user, this)),
-            span_notice(I18n.T("You start cutting the exposed bars on \\the []", this)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_cutting_the_exposed_bars_on, user, this)),
+            span_notice(I18n.T(Tx.you_start_cutting_the_exposed_bars_on, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 2 * SECONDS, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
 
         state = RWINDOW_BARS_CUT;
-        to_chat(user, span_notice(I18n.T("The panels falls out of the way exposing the frame bolts.")));
+        to_chat(user, span_notice(I18n.T(Tx.the_panels_falls_out_of_the_way)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -770,12 +771,12 @@ public partial class obj_structure_window_reinforced : obj_structure_window
         if (!Dm.eq(state, RWINDOW_BARS_CUT))
             return NONE;
 
-        user.visible_message(span_notice(I18n.T("[] starts unfastening \\the [] from the frame...", user, this)),
-            span_notice(I18n.T("You start unfastening the bolts from the frame...")));
+        user.visible_message(span_notice(I18n.T(Tx.starts_unfastening_from_the_frame, user, this)),
+            span_notice(I18n.T(Tx.you_start_unfastening_the_bolts_from_the)));
         if (!Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
 
-        to_chat(user, span_notice(I18n.T("You unscrew the bolts from the frame and the window pops loose.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_unscrew_the_bolts_from_the_frame)));
         state = WINDOW_OUT_OF_FRAME;
         await set_anchored(FALSE);
         return ITEM_INTERACT_SUCCESS;
@@ -927,7 +928,7 @@ public partial class obj_structure_window : obj_structure
     public override async DmTask<object> attack_tk(mob user = null)
     {
         user.changeNext_move(CLICK_CD_MELEE);
-        user.visible_message(span_notice(I18n.T("Something knocks on [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.something_knocks_on, this)));
         add_fingerprint(user);
         playsound(this, knock_sound, 50, TRUE);
         await DmTask.CompletedTask;
@@ -1000,7 +1001,7 @@ public partial class obj_structure_window_paperframe : obj_structure_window
     {
         object dot = await base.examine(user, __extra);
         if (Dm.num(atom_integrity) < Dm.num(max_integrity))
-            Dm.append(ref dot, span_info(I18n.T("It looks a bit damaged, you may be able to fix it with some <b>paper</b>.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_looks_a_bit_damaged_you_may)));
         return dot;
     }
 
@@ -1071,13 +1072,13 @@ public partial class obj_structure_window_paperframe : obj_structure_window
         if (!istype(tool, typeof(obj_item_paper)) || Dm.eq(atom_integrity, max_integrity))
             return NONE;
 
-        user.visible_message(span_notice(I18n.T("[] starts to patch the holes in \\the [].", user, this)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_to_patch_the_holes_in, user, this)));
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: this)))
             return ITEM_INTERACT_BLOCKING;
 
         atom_integrity = Dm.min(Dm.num(atom_integrity) + 4, max_integrity);
         qdel(tool);
-        user.visible_message(span_notice(I18n.T("[] patches some of the holes in \\the [].", user, this)));
+        user.visible_message(span_notice(I18n.T(Tx.patches_some_of_the_holes_in, user, this)));
         if (Dm.eq(atom_integrity, max_integrity))
             update_appearance();
         return ITEM_INTERACT_SUCCESS;

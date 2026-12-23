@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_satchel_ore_box;
 
 namespace Anomaly.Core.Tg;
 
@@ -74,7 +75,7 @@ public partial class obj_structure_ore_box : obj_structure
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(in_range(this, user)) || isobserver(user))
         {
-            dot.Add(span_notice(I18n.T("Can be [] apart.", EXAMINE_HINT("pried"))));
+            dot.Add(span_notice(I18n.T(Tx.can_be_apart, EXAMINE_HINT("pried"))));
             await ui_interact(user);
         }
         return dot;
@@ -86,8 +87,8 @@ public partial class obj_structure_ore_box : obj_structure
         object dot = ITEM_INTERACT_BLOCKING;
         if (Dm.truthy(await tool.use_tool(this, user, 50, volume: 50)))
         {
-            user.visible_message(span_notice(I18n.T("[] pries \\the [] apart.", user, this)),
-                span_notice(I18n.T("You pry apart \\the [].", this)),
+            user.visible_message(span_notice(I18n.T(Tx.pries_apart, user, this)),
+                span_notice(I18n.T(Tx.you_pry_apart, this)),
                 span_hear("You hear splitting wood."));
             await deconstruct(TRUE);
             return ITEM_INTERACT_SUCCESS;
@@ -107,7 +108,7 @@ public partial class obj_structure_ore_box : obj_structure
         if (tool.atom_storage != null)
         {
             await tool.atom_storage.remove_type(typeof(obj_item_stack_ore), this, INFINITY, TRUE, FALSE, user, null);
-            to_chat(user, span_notice(I18n.T("You empty the ore in [] into \\the [].", tool, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_empty_the_ore_in_into, tool, this)));
             return ITEM_INTERACT_SUCCESS;
         }
 

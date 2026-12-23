@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_silicon_robot_robot;
 
 namespace Anomaly.Core.Tg;
 
@@ -240,13 +241,13 @@ public partial class mob_living_silicon_robot : mob_living_silicon
 
         if (Dm.truthy(wires.is_cut(WIRE_RESET_MODEL)))
         {
-            to_chat(this, span_userdanger(I18n.T("ERROR: Model installer reply timeout. Please check internal connections.")));
+            to_chat(this, span_userdanger(I18n.T(Tx.error_model_installer_reply_timeout_plea)));
             return;
         }
 
         if (Dm.eq(lockcharge, TRUE))
         {
-            to_chat(this, span_userdanger(I18n.T("ERROR: Lockdown is engaged. Please disengage lockdown to pick module.")));
+            to_chat(this, span_userdanger(I18n.T(Tx.error_lockdown_is_engaged_please_disenga)));
             return;
         }
 
@@ -349,7 +350,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
     {
         if (!Dm.truthy(ionpulse))
         {
-            to_chat(this, span_notice(I18n.T("No thrusters are installed!")));
+            to_chat(this, span_notice(I18n.T(Tx.no_thrusters_are_installed)));
             return;
         }
 
@@ -357,7 +358,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
             ion_trail = Dm.@new<datum_effect_system_trail_follow_ion>(this);
 
         ionpulse_on = Dm.not(ionpulse_on);
-        to_chat(this, span_notice(Dm.truthy(ionpulse_on) ? I18n.T("You activate your ion thrusters.") : I18n.T("You deactivate your ion thrusters.")));
+        to_chat(this, span_notice(Dm.truthy(ionpulse_on) ? I18n.T(Tx.you_activate_your_ion_thrusters) : I18n.T(Tx.you_deactivate_your_ion_thrusters)));
         if (Dm.truthy(ionpulse_on))
             Waiting.NoSleep(ion_trail.start());
         else
@@ -382,14 +383,14 @@ public partial class mob_living_silicon_robot : mob_living_silicon
     [SignalHandler]
     public virtual void alarm_triggered(datum source = null, object alarm_type = null, area source_area = null)
     {
-        queueAlarm(I18n.T("--- [] alarm detected in []!", alarm_type, source_area.name), alarm_type);
+        queueAlarm(I18n.T(Tx.alarm_detected_in, alarm_type, source_area.name), alarm_type);
     }
 
     // tg: code/modules/mob/living/silicon/robot/robot.dm:276
     [SignalHandler]
     public virtual void alarm_cleared(datum source = null, object alarm_type = null, area source_area = null)
     {
-        queueAlarm(I18n.T("--- [] alarm in [] has been cleared.", alarm_type, source_area.name), alarm_type, FALSE);
+        queueAlarm(I18n.T(Tx.alarm_in_has_been_cleared, alarm_type, source_area.name), alarm_type, FALSE);
     }
 
     // tg: code/modules/mob/living/silicon/robot/robot.dm:280
@@ -423,10 +424,10 @@ public partial class mob_living_silicon_robot : mob_living_silicon
     public virtual async DmTask toggle_cover(mob user = null)
     {
         locked = Dm.not(locked);
-        balloon_alert(this, Dm.truthy(locked) ? I18n.T("cover locked") : I18n.T("cover unlocked"));
+        balloon_alert(this, Dm.truthy(locked) ? I18n.T(Tx.cover_locked) : I18n.T(Tx.cover_unlocked));
         await update_icons();
         if (user != null)
-            balloon_alert(user, Dm.truthy(emagged) ? I18n.T("chassis cover lock glitches") : Dm.truthy(locked) ? I18n.T("chassis cover locked") : I18n.T("chassis cover unlocked"));
+            balloon_alert(user, Dm.truthy(emagged) ? I18n.T(Tx.chassis_cover_lock_glitches) : Dm.truthy(locked) ? I18n.T(Tx.chassis_cover_locked) : I18n.T(Tx.chassis_cover_unlocked));
         await logevent(Dm.text("[] cover lock has been []", Dm.truthy(emagged) ? "ChÃ¥vÃis" : "Chassis", Dm.truthy(locked) ? "engaged" : "released"));
     }
 
@@ -551,7 +552,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         log_combat(user, this, "detonated cyborg");
         log_silicon(Dm.text("CYBORG: [] has been detonated by [].", key_name(this), key_name(user)));
         if (connected_ai != null)
-            to_chat(connected_ai, Dm.text("<br><br>[]<br>", span_alert(I18n.T("ALERT - Cyborg detonation detected: []", name))));
+            to_chat(connected_ai, Dm.text("<br><br>[]<br>", span_alert(I18n.T(Tx.alert_cyborg_detonation_detected, name))));
 
         if (Dm.truthy(emagged))
         {
@@ -604,7 +605,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
             if (!Dm.truthy(ai_lockdown))
             {
                 lockdown_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(lockdown_override), FALSE), 10 * MINUTES, Dm.bitor(Dm.bitor(TIMER_UNIQUE, TIMER_OVERRIDE), Dm.bitor(TIMER_DELETE_ME, TIMER_STOPPABLE)), file: "code/modules/mob/living/silicon/robot/robot.dm", line: 429);
-                to_chat(this, Dm.text("<br><br>[]<br>", span_alert(I18n.T("ALERT - Remote system lockdown engaged. Trying to hack the lockdown subsystem..."))));
+                to_chat(this, Dm.text("<br><br>[]<br>", span_alert(I18n.T(Tx.alert_remote_system_lockdown_engaged_try))));
             }
         }
         else
@@ -621,13 +622,13 @@ public partial class mob_living_silicon_robot : mob_living_silicon
     {
         if (Dm.truthy(ai_lockdown))
         {
-            to_chat(this, Dm.text("<br><br>[]<br>", span_alert(I18n.T("ALERT - Remote system lockdown override failed."))));
+            to_chat(this, Dm.text("<br><br>[]<br>", span_alert(I18n.T(Tx.alert_remote_system_lockdown_override_fa))));
             return;
         }
         await set_lockcharge(FALSE);
-        to_chat(this, Dm.text("<br><br>[]<br>", span_notice(I18n.T("ALERT - Remote system lockdown override successful."))));
+        to_chat(this, Dm.text("<br><br>[]<br>", span_notice(I18n.T(Tx.alert_remote_system_lockdown_override_su))));
         if (connected_ai != null)
-            to_chat(connected_ai, Dm.text("<br><br>[]<br>", span_notice(I18n.T("ALERT - Cyborg [] successfully overriden the lockdown system", name))));
+            to_chat(connected_ai, Dm.text("<br><br>[]<br>", span_notice(I18n.T(Tx.alert_cyborg_successfully_overriden_the, name))));
     }
 
     ///Reports the event of the change in value of the lockcharge variable.
@@ -680,7 +681,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         if (Dm.truthy(lamp_enabled))
         {
             await toggle_headlamp(TRUE);
-            balloon_alert(this, I18n.T("headlamp off!"));
+            balloon_alert(this, I18n.T(Tx.headlamp_off));
         }
         disabled_time = world.time + Dm.num(disrupt_duration); // COOLDOWN_START (__DEFINES/cooldowns.dm), inline
         return TRUE;
@@ -701,7 +702,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         lamp_functional = FALSE;
         playsound(this, Dm.resource("sound/effects/footstep/glass_step.ogg"), 50);
         await toggle_headlamp(TRUE);
-        to_chat(this, span_danger(I18n.T("Your headlamp is broken! You'll need a human to help replace it.")));
+        to_chat(this, span_danger(I18n.T(Tx.your_headlamp_is_broken_youll_need_a)));
     }
 
     /**
@@ -725,7 +726,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         //if both lamp is enabled AND the update_color flag is on, keep the lamp on. Otherwise, if anything listed is true, disable the lamp.
         if (!(disabled_time <= world.time)) // COOLDOWN_FINISHED (__DEFINES/cooldowns.dm), inline
         {
-            balloon_alert(this, I18n.T("disrupted!"));
+            balloon_alert(this, I18n.T(Tx.disrupted));
             return FALSE;
         }
 
@@ -822,7 +823,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
 
         else
         {
-            to_chat(this, span_bolddanger(I18n.T("Oops! Something went very wrong, your MMI was unable to receive your mind. You have been ghosted. Please make a bug report so we can fix this bug.")));
+            to_chat(this, span_bolddanger(I18n.T(Tx.oops_something_went_very_wrong_your_mmi)));
             ghostize();
             stack_trace("Borg MMI lacked a brainmob", "code/modules/mob/living/silicon/robot/robot.dm", 593);
         }
@@ -838,19 +839,19 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         switch (Dm.num(notifytype))
         {
             case AI_NOTIFICATION_NEW_BORG: //New Cyborg
-                to_chat(connected_ai, Dm.text("<br><br>[]<br>", span_notice(I18n.T("NOTICE - New cyborg connection detected: <a href='byond://?src=[];track=[]'>[]</a>", REF(connected_ai), html_encode(name), name))));
+                to_chat(connected_ai, Dm.text("<br><br>[]<br>", span_notice(I18n.T(Tx.notice_new_cyborg_connection_detected, REF(connected_ai), html_encode(name), name))));
                 break;
             case AI_NOTIFICATION_NEW_MODEL: //New Model
-                to_chat(connected_ai, Dm.text("<br><br>[]<br>", span_notice(I18n.T("NOTICE - Cyborg model change detected: [] has loaded the [] model.", name, designation))));
+                to_chat(connected_ai, Dm.text("<br><br>[]<br>", span_notice(I18n.T(Tx.notice_cyborg_model_change_detected_has, name, designation))));
                 break;
             case AI_NOTIFICATION_CYBORG_RENAMED: //New Name
-                to_chat(connected_ai, Dm.text("<br><br>[]<br>", span_notice(I18n.T("NOTICE - Cyborg reclassification detected: [] is now designated as [].", oldname, newname))));
+                to_chat(connected_ai, Dm.text("<br><br>[]<br>", span_notice(I18n.T(Tx.notice_cyborg_reclassification_detected, oldname, newname))));
                 break;
             case AI_NOTIFICATION_AI_SHELL: //New Shell
-                to_chat(connected_ai, Dm.text("<br><br>[]<br>", span_notice(I18n.T("NOTICE - New cyborg shell detected: <a href='byond://?src=[];track=[]'>[]</a>", REF(connected_ai), html_encode(name), name))));
+                to_chat(connected_ai, Dm.text("<br><br>[]<br>", span_notice(I18n.T(Tx.notice_new_cyborg_shell_detected, REF(connected_ai), html_encode(name), name))));
                 break;
             case AI_NOTIFICATION_CYBORG_DISCONNECTED: //Tampering with the wires
-                to_chat(connected_ai, Dm.text("<br><br>[]<br>", span_notice(I18n.T("NOTICE - Remote telemetry lost with [].", name))));
+                to_chat(connected_ai, Dm.text("<br><br>[]<br>", span_notice(I18n.T(Tx.notice_remote_telemetry_lost_with, name))));
                 break;
         }
     }
@@ -860,7 +861,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
     {
         if (Dm.truthy(lockcharge) || Dm.truthy(low_power_mode))
         {
-            to_chat(this, span_warning(I18n.T("You can't do that right now!")));
+            to_chat(this, span_warning(I18n.T(Tx.you_cant_do_that_right_now)));
             return FALSE;
         }
         return await base.can_perform_action(target, action_bitflags);
@@ -1067,11 +1068,11 @@ public partial class mob_living_silicon_robot : mob_living_silicon
             return FALSE;
         if (!Dm.truthy(await new_upgrade.action(this, user as mob_living)))
         {
-            to_chat(user, span_danger(I18n.T("Upgrade error.")));
+            to_chat(user, span_danger(I18n.T(Tx.upgrade_error)));
             await new_upgrade.forceMove(loc); //gets lost otherwise
             return FALSE;
         }
-        to_chat(user, span_notice(I18n.T("You apply the upgrade to [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_apply_the_upgrade_to, this)));
         await add_to_upgrades(new_upgrade);
         return null;
     }
@@ -1080,7 +1081,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
     // tg: code/modules/mob/living/silicon/robot/robot.dm:773
     public virtual async DmTask<object> add_to_upgrades(obj_item_borg_upgrade new_upgrade = null)
     {
-        to_chat(this, I18n.T("----------------\nNew hardware detected...Identified as \"<b>[]</b>\"...Setup complete.\n----------------", new_upgrade));
+        to_chat(this, I18n.T(Tx.new_hardware_detected_identified_as_setu, new_upgrade));
         if (Dm.truthy(new_upgrade.one_use))
         {
             await logevent(Dm.text("Firmware [] run successfully.", new_upgrade));
@@ -1192,12 +1193,12 @@ public partial class mob_living_silicon_robot : mob_living_silicon
             return FALSE;
         if (!HAS_TRAIT(target, TRAIT_CAN_MOUNT_CYBORGS))
         {
-            target.visible_message(span_warning(I18n.T("[] really can't seem to mount []...", target, this)));
+            target.visible_message(span_warning(I18n.T(Tx.really_cant_seem_to_mount, target, this)));
             return FALSE;
         }
         if (model != null && !Dm.truthy(model.allow_riding))
         {
-            target.visible_message(span_boldwarning(I18n.T("Unfortunately, [] just can't seem to hold onto []!", target, this)));
+            target.visible_message(span_boldwarning(I18n.T(Tx.unfortunately_just_cant_seem_to_hold_ont, target, this)));
             return FALSE;
         }
 
@@ -1223,7 +1224,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
     {
         if (Dm.truthy(lockcharge))
         {
-            balloon_alert(this, I18n.T("locked down!"));
+            balloon_alert(this, I18n.T(Tx.locked_down));
             return FALSE;
         }
         return base.can_resist();
@@ -1317,7 +1318,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
     // tg: code/modules/mob/living/silicon/robot/robot.dm:1013
     public virtual void untip_roleplay()
     {
-        to_chat(this, span_notice(I18n.T("Your frustration has empowered you! You can now right yourself faster!")));
+        to_chat(this, span_notice(I18n.T(Tx.your_frustration_has_empowered_you_you_c)));
     }
 
     // tg: code/modules/mob/living/silicon/robot/robot.dm:1016
@@ -1348,7 +1349,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
             return;
         foreach (mob_living buckled_mob in Dm.each_cast<mob_living>(buckled_mobs.Copy()))
         {
-            buckled_mob.visible_message(span_warning(I18n.T("[] is knocked off of [] by the charge in []'s chassis induced by the hyperkinetic dampener field!", buckled_mob, this, this)));
+            buckled_mob.visible_message(span_warning(I18n.T(Tx.is_knocked_off_of_by_the_charge, buckled_mob, this, this)));
             await buckled_mob.Paralyze(1 * SECONDS);
             await unbuckle_mob(buckled_mob);
         }

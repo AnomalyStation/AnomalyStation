@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_plumbing__plumbing;
 
 namespace Anomaly.Core.Tg;
 
@@ -346,7 +347,7 @@ public partial class datum_component_plumbing : datum_component
     public virtual void on_examine(atom_movable source = null, mob user = null, DmList examine_list = null)
     {
         if (distinct_reagent_cap != INFINITY)
-            Dm.append(ref examine_list, span_notice(I18n.T("This plumbing component will only accept up to [] distinct reagents at once.", distinct_reagent_cap)));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.this_plumbing_component_will_only_accept, distinct_reagent_cap)));
     }
 
     ///called from in process(). only calls process_request(), but can be overwritten for children with special behaviour

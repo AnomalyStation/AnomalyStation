@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_brain_death;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,8 +25,8 @@ public partial class mob_living_brain : mob_living
         if (!Dm.truthy(gibbed) && container != null) //If not gibbed but in a container.
         {
             obj_item_brain_processor mmi = container;
-            mmi.visible_message(span_warning(I18n.T("[]'s MMI flatlines!", this)),
-                span_hear(I18n.T("You hear something flatline.")));
+            mmi.visible_message(span_warning(I18n.T(Tx.s_mmi_flatlines, this)),
+                span_hear(I18n.T(Tx.you_hear_something_flatline)));
             mmi.update_appearance();
         }
 

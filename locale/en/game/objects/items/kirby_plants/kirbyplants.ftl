@@ -1,0 +1,9 @@
+you-draw-from = You draw { $a1 } from { $a2 }.
+text = { $a1 }{ $a2 }
+dead = dead{" "}
+the-unidentifiable-plant-remnants-make-y = The unidentifiable plant remnants make you feel like planting something new in the pot.
+you-start-trimming = You start trimming { $a1 }.
+you-finish-trimming = You finish trimming { $a1 }.
+you-start-planting-a-new-seed-into = You start planting a new seed into the pot.
+a-gift-from-the-botanical-staff-presente = A gift from the botanical staff, presented after the RD's reassignment. There's a tag on it that says "Y'all come back now, y'hear?"{ $a1 }
+it-doesnt-look-very-healthy = {"\u000A"}It doesn't look very healthy...

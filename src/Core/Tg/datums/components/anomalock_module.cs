@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_anomalock_module;
 
 namespace Anomaly.Core.Tg;
 
@@ -77,7 +78,7 @@ public partial class datum_component_anomaly_locked_module : datum_component
     {
         if (core == null)
         {
-            source.balloon_alert(wearer, I18n.T("no core!"));
+            source.balloon_alert(wearer, I18n.T(Tx.no_core));
             return MOD_ABORT_USE;
         }
         return null;
@@ -91,7 +92,7 @@ public partial class datum_component_anomaly_locked_module : datum_component
             return 0;
         if (core != null)
         {
-            source.balloon_alert(user, I18n.T("already has core!"));
+            source.balloon_alert(user, I18n.T(Tx.already_has_core));
             return ITEM_INTERACT_FAILURE;
         }
         if (Dm.truthy(pre_insert_callback))
@@ -118,7 +119,7 @@ public partial class datum_component_anomaly_locked_module : datum_component
         core = new_core as obj_item_assembly_signaler_anomaly;
         if (user != null)
         {
-            source.balloon_alert(user, I18n.T("core inserted"));
+            source.balloon_alert(user, I18n.T(Tx.core_inserted));
             playsound(source, Dm.resource("sound/machines/click.ogg"), 30, TRUE);
         }
         source.update_appearance(UPDATE_ICON_STATE);
@@ -141,12 +142,12 @@ public partial class datum_component_anomaly_locked_module : datum_component
     {
         if (core == null)
         {
-            source.balloon_alert(user, I18n.T("no core!"));
+            source.balloon_alert(user, I18n.T(Tx.no_core));
             return ITEM_INTERACT_FAILURE;
         }
         // tg quirk kept: an unremovable core only gets the alert, and the removal below still runs (tg has no return here)
         if (!Dm.truthy(core_removable))
-            source.balloon_alert(user, I18n.T("cannot remove core!"));
+            source.balloon_alert(user, I18n.T(Tx.cannot_remove_core));
         Waiting.Detach(try_remove_core(source, user, tool));
         return ITEM_INTERACT_SUCCESS;
     }
@@ -156,10 +157,10 @@ public partial class datum_component_anomaly_locked_module : datum_component
     {
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, source)))
         {
-            source.balloon_alert(user, I18n.T("interrupted!"));
+            source.balloon_alert(user, I18n.T(Tx.interrupted));
             return;
         }
-        source.balloon_alert(user, I18n.T("core removed"));
+        source.balloon_alert(user, I18n.T(Tx.core_removed));
         await core.forceMove(source.drop_location() as atom);
         if (Dm.truthy(await source.Adjacent(user)) && !issilicon(user))
             await user.put_in_hands(core);
@@ -185,15 +186,15 @@ public partial class datum_component_anomaly_locked_module : datum_component
             return;
         if (core != null)
         {
-            Dm.append(ref examine_list, span_notice(I18n.T("There is a [] installed in it. []", core.name, Dm.truthy(core_removable) ? I18n.T("You could remove it with a <b>screwdriver</b>...") : I18n.T("Unfortunately, due to a design quirk, it's unremovable."))));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.there_is_a_installed_in_it, core.name, Dm.truthy(core_removable) ? I18n.T(Tx.you_could_remove_it_with_a_screwdriver) : I18n.T(Tx.unfortunately_due_to_a_design_quirk_its))));
             return;
         }
         DmList core_list = Dm.list();
         foreach (Type core_path in Dm.each<Type>(accepted_anomalies))
             Dm.append(ref core_list, Dm.initial(core_path, (atom p) => p.name));
-        Dm.append(ref examine_list, span_notice(I18n.T("You need to insert \\a [] for this module to function.", english_list(core_list, and_text: I18n.T(" or ")))));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.you_need_to_insert_for_this_module, english_list(core_list, and_text: I18n.T(Tx.or)))));
         if (!Dm.truthy(core_removable))
-            Dm.append(ref examine_list, span_notice(I18n.T("Due to some design quirk, once a core is inserted, it won't be removable.")));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.due_to_some_design_quirk_once_a)));
     }
 
     // tg: code/datums/components/anomalock_module.dm:129

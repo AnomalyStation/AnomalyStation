@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists__common_antag_spawner;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,12 +44,12 @@ public partial class obj_item_antag_spawner_nuke_ops : obj_item_antag_spawner
     {
         if (Dm.truthy(used))
         {
-            to_chat(user, span_warning(I18n.T("[] is out of power!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_out_of_power, this)));
             return FALSE;
         }
         if (!Dm.truthy(user.mind.has_antag_datum(typeof(datum_antagonist_nukeop), TRUE)))
         {
-            to_chat(user, span_danger(I18n.T("AUTHENTICATION FAILURE. ACCESS DENIED.")));
+            to_chat(user, span_danger(I18n.T(Tx.authentication_failure_access_denied)));
             return FALSE;
         }
         return TRUE;
@@ -70,7 +71,7 @@ public partial class obj_item_antag_spawner_nuke_ops : obj_item_antag_spawner
         if (!Dm.truthy(check_usability(user)))
             return null;
 
-        to_chat(user, span_notice(I18n.T("You activate [] and wait for confirmation.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_activate_and_wait_for_confirmation, this)));
         mob chosen_one = await SSpolling.poll_ghost_candidates(
             Dm.text("Do you want to play as a reinforcement []?", special_role_name),
             check_jobban: ROLE_OPERATIVE_MIDROUND,
@@ -90,7 +91,7 @@ public partial class obj_item_antag_spawner_nuke_ops : obj_item_antag_spawner
             qdel(this);
         }
         else
-            to_chat(user, span_warning(I18n.T("Unable to connect to Syndicate command. Please wait and try again later or use the beacon on your uplink to get your points refunded.")));
+            to_chat(user, span_warning(I18n.T(Tx.unable_to_connect_to_syndicate_command_p)));
         return null;
     }
 
@@ -197,7 +198,7 @@ public partial class obj_item_antag_spawner_loadout : obj_item_antag_spawner
     {
         if (Dm.truthy(used))
         {
-            to_chat(user, span_warning(I18n.T("[] is out of power!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_out_of_power, this)));
             return FALSE;
         }
         return TRUE;
@@ -219,7 +220,7 @@ public partial class obj_item_antag_spawner_loadout : obj_item_antag_spawner
         if (!Dm.truthy(check_usability(user)))
             return null;
 
-        to_chat(user, span_notice(I18n.T("You activate [] and wait for confirmation.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_activate_and_wait_for_confirmation, this)));
         mob chosen_one = await SSpolling.poll_ghost_candidates(
             check_jobban: role_to_play,
             poll_time: 10 * SECONDS,
@@ -290,8 +291,8 @@ public partial class obj_item_antag_spawner_loadout_contractor : obj_item_antag_
     // tg: code/modules/antagonists/_common/antag_spawner.dm:409
     public override async DmTask do_special_things(mob_living_carbon_human contractor_support, mob user)
     {
-        to_chat(contractor_support, "\n" + span_alertwarning(I18n.T("[] is your superior. Follow any, and all orders given by them. You're here to support their mission only.", user.real_name)));
-        to_chat(contractor_support, span_alertwarning(I18n.T("Should they perish, or be otherwise unavailable, you're to assist other active agents in this mission area to the best of your ability.")));
+        to_chat(contractor_support, "\n" + span_alertwarning(I18n.T(Tx.is_your_superior_follow_any_and_all, user.real_name)));
+        to_chat(contractor_support, span_alertwarning(I18n.T(Tx.should_they_perish_or_be_otherwise_unava)));
     }
 }
 
@@ -321,7 +322,7 @@ public partial class obj_item_antag_spawner_loadout_monkey_man : obj_item_antag_
         if (HAS_TRAIT(second_lifer, TRAIT_SIMIAN))
             return;
         // timer is long to let them panic and consider their folly, and because allergies take a while
-        second_lifer.visible_message(span_bolddanger(I18n.T("[] starts swelling unhealthily in size. It looks like they had an allergic reaction to becoming a []!", second_lifer, folly_species)), span_userdanger(I18n.T("As your monkey features morph, you feel your allergies coming in. Oh no.")));
+        second_lifer.visible_message(span_bolddanger(I18n.T(Tx.starts_swelling_unhealthily_in_size_it_l, second_lifer, folly_species)), span_userdanger(I18n.T(Tx.as_your_monkey_features_morph_you_feel)));
         // no brain or items. organs are funny though
         second_lifer.inflate_gib(drop_bitflags: DROP_ORGANS | DROP_BODYPARTS, gib_time: 25 * SECONDS, anim_time: 40 * SECONDS);
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_transit_tubes_station;
 
 namespace Anomaly.Core.Tg;
 
@@ -82,7 +83,7 @@ public partial class obj_structure_transit_tube_station : obj_structure_transit_
         R.transfer_fingerprints_to(TP);
         TP.add_fingerprint(user);
         await TP.setDir(turn(dir, -90));
-        user.visible_message(span_notice(I18n.T("[] inserts [].", user, R)), span_notice(I18n.T("You insert [].", R)));
+        user.visible_message(span_notice(I18n.T(Tx.inserts, user, R)), span_notice(I18n.T(Tx.you_insert, R)));
         qdel(R);
         return null;
     }
@@ -104,12 +105,12 @@ public partial class obj_structure_transit_tube_station : obj_structure_transit_
                     {
                         if (Dm.truthy(GM.buckled) || Dm.truthy(GM.has_buckled_mobs()))
                         {
-                            to_chat(user, span_warning(I18n.T("[] is attached to something!", GM)));
+                            to_chat(user, span_warning(I18n.T(Tx.is_attached_to_something, GM)));
                             return dot;
                         }
                         foreach (obj_structure_transit_tube_pod pod in Dm.each<obj_structure_transit_tube_pod>(loc))
                         {
-                            pod.visible_message(span_warning(I18n.T("[] starts putting [] into the []!", user, GM, pod)));
+                            pod.visible_message(span_warning(I18n.T(Tx.starts_putting_into_the, user, GM, pod)));
                             if (Dm.truthy(await do_after(user, 1.5f * SECONDS, target: this)))
                             {
                                 if (open_status == STATION_TUBE_OPEN && Dm.truthy(GM) && user.grab_state >= GRAB_AGGRESSIVE && user.pulling == GM && !Dm.truthy(GM.buckled) && !Dm.truthy(GM.has_buckled_mobs()))
@@ -136,7 +137,7 @@ public partial class obj_structure_transit_tube_station : obj_structure_transit_
                         {
                             if (Dm.truthy(Dm.length(pod.contents)) && user.loc != pod)
                             {
-                                user.visible_message(span_notice(I18n.T("[] starts emptying []'s contents onto the floor.", user, pod)), span_notice(I18n.T("You start emptying []'s contents onto the floor...", pod)));
+                                user.visible_message(span_notice(I18n.T(Tx.starts_emptying_s_contents_onto_the_floo, user, pod)), span_notice(I18n.T(Tx.you_start_emptying_s_contents_onto_the, pod)));
                                 if (Dm.truthy(await do_after(user, 1 * SECONDS, target: this))) //So it doesn't default to close_animation() on fail
                                 {
                                     if (Dm.truthy(pod) && pod.loc == loc)
@@ -167,7 +168,7 @@ public partial class obj_structure_transit_tube_station : obj_structure_transit_
             await victim.deconstruct(FALSE); // tg passes user as a second argument, which atom_deconstruct does not read
             anything_done = true;
         }
-        to_chat(user, span_notice(anything_done ? I18n.T("You empty \\the [].", this) : I18n.T("\\The [] is already empty!", this)));
+        to_chat(user, span_notice(anything_done ? I18n.T(Tx.you_empty, this) : I18n.T(Tx.is_already_empty, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -388,7 +389,7 @@ public partial class obj_structure_transit_tube_station_dispenser : obj_structur
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("This station will create a pod for you to ride, no need to wait for one.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.this_station_will_create_a_pod_for)));
         return dot;
     }
 
@@ -410,7 +411,7 @@ public partial class obj_structure_transit_tube_station_dispenser : obj_structur
                 // COOLDOWN_FINISHED(src, freight_message)
                 if (freight_message <= world.time)
                 {
-                    AM.visible_message(span_notice(I18n.T("Freight pod dispenser is recharging. Please wait.")));
+                    AM.visible_message(span_notice(I18n.T(Tx.freight_pod_dispenser_is_recharging_plea)));
                     // COOLDOWN_START(src, freight_message, 10 SECONDS) (__DEFINES/cooldowns.dm:110), inline (rules 11.1 (a))
                     freight_message = world.time + (10 * SECONDS);
                 }
@@ -421,7 +422,7 @@ public partial class obj_structure_transit_tube_station_dispenser : obj_structur
         }
 
         obj_structure_transit_tube_pod_dispensed pod = Dm.@new<obj_structure_transit_tube_pod_dispensed>(loc);
-        AM.visible_message(span_notice(I18n.T("[] forms around [].", pod, AM)), span_notice(I18n.T("[] materializes around you.", pod)));
+        AM.visible_message(span_notice(I18n.T(Tx.forms_around, pod, AM)), span_notice(I18n.T(Tx.materializes_around_you, pod)));
         playsound(this, Dm.resource("sound/items/weapons/emitter2.ogg"), 50, TRUE);
         await pod.setDir(turn(dir, -90));
         await AM.forceMove(pod);

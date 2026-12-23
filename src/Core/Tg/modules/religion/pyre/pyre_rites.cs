@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_religion_pyre_pyre_rites;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class datum_religion_rites_fireproof : datum_religion_rites
     // tg: code/modules/religion/pyre/pyre_rites.dm:3
     public virtual void apply_fireproof(obj_item_clothing fireproofed = null)
     {
-        fireproofed.name = I18n.T("unmelting []", fireproofed.name);
+        fireproofed.name = I18n.T(Tx.unmelting, fireproofed.name);
         fireproofed.max_heat_protection_temperature = FIRE_IMMUNITY_MAX_TEMP_PROTECT;
         fireproofed.heat_protection = chosen_clothing.body_parts_covered;
         Dm.combine(ref fireproofed.resistance_flags, FIRE_PROOF);
@@ -55,7 +56,7 @@ public partial class datum_religion_rites_fireproof : datum_religion_rites
             return TRUE;
         }
         chosen_clothing = null;
-        to_chat(user, span_warning(I18n.T("The clothing that was chosen for the rite is no longer on the altar!")));
+        to_chat(user, span_warning(I18n.T(Tx.the_clothing_that_was_chosen_for_the)));
         return FALSE;
     }
 }
@@ -68,7 +69,7 @@ public partial class datum_religion_rites_burning_sacrifice : datum_religion_rit
     {
         if (!ismovable(religious_tool))
         {
-            to_chat(user, span_warning(I18n.T("This rite requires a religious device that individuals can be buckled to.")));
+            to_chat(user, span_warning(I18n.T(Tx.this_rite_requires_a_religious_device_th)));
             return FALSE;
         }
         atom_movable movable_reltool = religious_tool as atom_movable;
@@ -76,25 +77,25 @@ public partial class datum_religion_rites_burning_sacrifice : datum_religion_rit
             return FALSE;
         if (!Dm.truthy(LAZYLEN(movable_reltool.buckled_mobs)))
         {
-            to_chat(user, span_warning(I18n.T("Nothing is buckled to the altar!")));
+            to_chat(user, span_warning(I18n.T(Tx.nothing_is_buckled_to_the_altar)));
             return FALSE;
         }
         foreach (object corpse in Dm.each(movable_reltool.buckled_mobs))
         {
             if (!iscarbon(corpse))// only works with carbon corpse since most normal mobs can't be set on fire.
             {
-                to_chat(user, span_warning(I18n.T("Only carbon lifeforms can be properly burned for the sacrifice!")));
+                to_chat(user, span_warning(I18n.T(Tx.only_carbon_lifeforms_can_be_properly_bu)));
                 return FALSE;
             }
             chosen_sacrifice = corpse as mob_living_carbon;
             if (!Dm.eq(chosen_sacrifice.stat, DEAD))
             {
-                to_chat(user, span_warning(I18n.T("You can only sacrifice dead bodies, this one is still alive!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_can_only_sacrifice_dead_bodies_this)));
                 return FALSE;
             }
             if (!Dm.truthy(chosen_sacrifice.on_fire) && !HAS_TRAIT_FROM(chosen_sacrifice, TRAIT_HUSK, BURN))
             {
-                to_chat(user, span_warning(I18n.T("This corpse needs to be on fire or husked to be sacrificed!")));
+                to_chat(user, span_warning(I18n.T(Tx.this_corpse_needs_to_be_on_fire)));
                 return FALSE;
             }
             return await base.perform_rite(user, religious_tool);
@@ -108,25 +109,25 @@ public partial class datum_religion_rites_burning_sacrifice : datum_religion_rit
         await base.invoke_effect(user, religious_tool);
         if (!Dm.@in(chosen_sacrifice, ((atom_movable)religious_tool).buckled_mobs)) //checks one last time if the right corpse is still buckled
         {
-            to_chat(user, span_warning(I18n.T("The right sacrifice is no longer on the altar!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_right_sacrifice_is_no_longer_on)));
             chosen_sacrifice = null;
             return FALSE;
         }
         if (!Dm.truthy(chosen_sacrifice.on_fire) && !HAS_TRAIT_FROM(chosen_sacrifice, TRAIT_HUSK, BURN))
         {
-            to_chat(user, span_warning(I18n.T("The sacrifice has to be on fire or husked to finish the end of the rite!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_sacrifice_has_to_be_on_fire)));
             chosen_sacrifice = null;
             return FALSE;
         }
         if (!Dm.eq(chosen_sacrifice.stat, DEAD))
         {
-            to_chat(user, span_warning(I18n.T("The sacrifice has to stay dead for the rite to work!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_sacrifice_has_to_stay_dead_for)));
             chosen_sacrifice = null;
             return FALSE;
         }
         float favor_gained = 100 + round(Dm.num(chosen_sacrifice.get_fire_loss()));
         GLOB.religious_sect.adjust_favor(favor_gained, user);
-        to_chat(user, span_notice(I18n.T("[] absorbs the charred corpse and any trace of fire with it. [] rewards you with [] favor.", GLOB.deity, GLOB.deity, favor_gained)));
+        to_chat(user, span_notice(I18n.T(Tx.absorbs_the_charred_corpse_and_any_trace, GLOB.deity, GLOB.deity, favor_gained)));
         await chosen_sacrifice.dust(force: TRUE);
         playsound(get_turf(religious_tool), Dm.resource("sound/effects/supermatter.ogg"), 50, TRUE);
         chosen_sacrifice = null;
@@ -162,7 +163,7 @@ public partial class datum_religion_rites_blazing_star : datum_religion_rites
             enchant_target = can_enchant;
             return await base.perform_rite(user, religious_tool);
         }
-        to_chat(user, span_warning(I18n.T("You need to place a holy arrow on [] to do this!", religious_tool)));
+        to_chat(user, span_warning(I18n.T(Tx.you_need_to_place_a_holy_arrow, religious_tool)));
         return FALSE;
     }
 
@@ -175,10 +176,10 @@ public partial class datum_religion_rites_blazing_star : datum_religion_rites
         enchant_target = null;
         if (QDELETED(enchanting) || !(tool_turf == enchanting.loc)) //check if the arrow is still there
         {
-            to_chat(user, span_warning(I18n.T("Your target left the altar!")));
+            to_chat(user, span_warning(I18n.T(Tx.your_target_left_the_altar)));
             return FALSE;
         }
-        enchanting.visible_message(span_notice(I18n.T("[] is blessed by holy fire!", enchant_target)));
+        enchanting.visible_message(span_notice(I18n.T(Tx.is_blessed_by_holy_fire, enchant_target)));
         playsound(tool_turf, Dm.resource("sound/effects/pray.ogg"), 50, TRUE);
         Dm.@new<obj_item_ammo_casing_arrow_holy_blazing>(tool_turf);
         qdel(enchanting);

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_awaymissions_pamphlet;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,7 +56,7 @@ public partial class obj_item_paper_pamphlet_cybernetics : obj_item_paper_pamphl
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
         object dot = await base.attack_self(user, modifiers, __extra);
-        to_chat(user, span_notice(I18n.T("As you read the pamphlet, a free sample falls out!")));
+        to_chat(user, span_notice(I18n.T(Tx.as_you_read_the_pamphlet_a_free)));
         await sample.forceMove(drop_location() as atom);
         playsound(sample, Dm.resource("sound/misc/splort.ogg"), vol: 50, vary: TRUE);
         return dot;

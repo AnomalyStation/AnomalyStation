@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_voidwalker_sunwalkers;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,11 +48,11 @@ public partial class datum_objective_sunwalker : datum_objective
     public override async DmTask New(params object[] __extra)
     {
         DmList explanation_texts = Dm.list(
-            I18n.T("Teach them to fear the void. Overhwelm them with your brilliance, then impart the truth of immolation. Seek to destroy, not enlighten."));
+            I18n.T(Tx.teach_them_to_fear_the_void_overhwelm));
         explanation_text = Dm.str(pick(explanation_texts));
 
         if (prob(5))
-            explanation_text = I18n.T("Man I fucking love glass.");
+            explanation_text = I18n.T(Tx.man_i_fucking_love_glass);
         await base.New(__extra);
     }
 

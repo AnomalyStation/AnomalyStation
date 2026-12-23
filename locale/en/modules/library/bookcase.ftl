@@ -1,0 +1,15 @@
+the-bolts-on-the-bottom-are-unsecured = The <i>bolts</i> on the bottom are unsecured.
+its-secured-in-place-with-bolts = It's secured in place with <b>bolts</b>.
+theres-a-small-crack-visible-on-the = There's a <b>small crack</b> visible on the back panel.
+theres-space-inside-for-a-wooden-shelf = There's space inside for a <i>wooden</i> shelf.
+theres-a-small-crack-visible-on-the-2 = There's a <b>small crack</b> visible on the shelf.
+not-enough-wood = not enough wood
+shelf-added = shelf added
+emptied-into = emptied into { $a1 }
+pried-apart = pried apart
+remove-the-books-first = remove the books first
+pried-the-shelf-out = pried the shelf out
+wrenched-in-place = wrenched in place
+unwrenched-the-frame = unwrenched the frame
+book-to-remove-from-the-shelf = Book to remove from the shelf
+remove-book = Remove Book

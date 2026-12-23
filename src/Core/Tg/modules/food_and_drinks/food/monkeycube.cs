@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_food_monkeycube;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class obj_item_food_monkeycube : obj_item_food
             if (Dm.num(LAZYLEN(datum_controller_subsystem_mobs.cubemonkeys)) < Dm.num(cap))
                 bananas = Dm.@new(spawned_mob, drop_location(), TRUE) as mob_living; // tg's own: TRUE lands in the species slot, not cubespawned
             else if (spammer != null)
-                to_chat(spammer, span_warning(I18n.T("Bluespace harmonics prevent the creation of more than [] monkeys on the station at one time!", cap)));
+                to_chat(spammer, span_warning(I18n.T(Tx.bluespace_harmonics_prevent_the_creation, cap)));
         }
         else
             bananas = Dm.@new(spawned_mob, drop_location()) as mob_living;
@@ -63,7 +64,7 @@ public partial class obj_item_food_monkeycube : obj_item_food
             bananas.set_faction(get_faction());
             bananas.set_allies(allies == null ? null : (allies as DmList).Copy()); // SET_FACTION_AND_ALLIES_FROM (__DEFINES/mobfactions.dm:119), inline
 
-            visible_message(span_notice(I18n.T("[] expands!", this)));
+            visible_message(span_notice(I18n.T(Tx.expands, this)));
             bananas.log_message(Dm.text("spawned via [], Last attached mob: [].", this, key_name(spammer)), LOG_ATTACK);
 
             object alpha_to = bananas.alpha;
@@ -74,7 +75,7 @@ public partial class obj_item_food_monkeycube : obj_item_food
         }
         else if (spammer == null) // Visible message in case there are no fingerprints
         {
-            visible_message(span_notice(I18n.T("[] fails to expand!", this)));
+            visible_message(span_notice(I18n.T(Tx.fails_to_expand, this)));
             return;
         }
 
@@ -86,18 +87,18 @@ public partial class obj_item_food_monkeycube : obj_item_food
     // tg: code/modules/food_and_drinks/food/monkeycube.dm:66
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is putting [] in [] mouth! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_putting_in_mouth_it_looks_like, user, this, user.p_their(), user.p_theyre())));
         object eating_success = await do_after(user, 1 * SECONDS, this);
         if (QDELETED(user)) //qdeletion: the nuclear option of self-harm
             return SHAME;
         if (!Dm.truthy(eating_success) || QDELETED(this)) //checks if src is gone or if they failed to wait for a second
         {
-            user.visible_message(span_suicide(I18n.T("[] chickens out!", user)));
+            user.visible_message(span_suicide(I18n.T(Tx.chickens_out, user)));
             return SHAME;
         }
         if (HAS_TRAIT(user, TRAIT_NOHUNGER)) //plasmamen don't have saliva/stomach acid
         {
-            user.visible_message(span_suicide(I18n.T("[] realizes [] body won't activate []!", user, user.p_their(), this)), span_warning(I18n.T("Your body won't activate []...", this)));
+            user.visible_message(span_suicide(I18n.T(Tx.realizes_body_wont_activate, user, user.p_their(), this)), span_warning(I18n.T(Tx.your_body_wont_activate, this)));
             return SHAME;
         }
         playsound(user, Dm.resource("sound/items/eatfood.ogg"), rand(10, 50), TRUE);
@@ -113,18 +114,18 @@ public partial class obj_item_food_monkeycube : obj_item_food
             return;
         if (loc != user) //how the hell did you manage this
         {
-            to_chat(user, span_warning(I18n.T("Something happened to []...", this)));
+            to_chat(user, span_warning(I18n.T(Tx.something_happened_to, this)));
             return;
         }
         await Expand();
-        user.visible_message(span_danger(I18n.T("[]'s torso bursts open as a primate emerges!", user)));
+        user.visible_message(span_danger(I18n.T(Tx.s_torso_bursts_open_as_a_primate, user)));
         await user.gib(DROP_BRAIN | DROP_BODYPARTS | DROP_ITEMS); // just remove the organs
     }
 
     // tg: code/modules/food_and_drinks/food/monkeycube.dm:93
     public virtual object on_mail_unwrap(atom source = null, mob user = null, object letter = null)
     {
-        to_chat(user, span_danger(I18n.T("As you open [], its contents rapidly expand!", letter)));
+        to_chat(user, span_danger(I18n.T(Tx.as_you_open_its_contents_rapidly_expand, letter)));
         Waiting.Detach(Expand());
         return COMPONENT_TRAITOR_MAIL_HANDLED;
     }

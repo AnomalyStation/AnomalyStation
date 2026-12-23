@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_cytology_vatbeast;
 
 namespace Anomaly.Core.Tg;
 
@@ -72,8 +73,8 @@ public partial class datum_action_cooldown_tentacle_slap : datum_action_cooldown
         if (button.our_hud?.mymob != owner)
         {
             // For buttons given to mobs which are not our owner, give it this alt name
-            button.name = I18n.T("Command Tentacle Slap");
-            button.desc = I18n.T("Command your steed to slap a creature with its tentacles.");
+            button.name = I18n.T(Tx.command_tentacle_slap);
+            button.desc = I18n.T(Tx.command_your_steed_to_slap_a_creature);
             return;
         }
 
@@ -86,7 +87,7 @@ public partial class datum_action_cooldown_tentacle_slap : datum_action_cooldown
         object dot = await base.set_click_ability(on_who);
         if (!Dm.truthy(dot))
             return dot;
-        to_chat(on_who, span_notice(I18n.T("You prepare your []pimp-tentacle. <b>Left-click to slap a target!</b>", on_who == owner ? "" : I18n.T("steed's "))));
+        to_chat(on_who, span_notice(I18n.T(Tx.you_prepare_your_pimp_tentacle_left_clic, on_who == owner ? "" : I18n.T(Tx.steeds))));
         return dot;
     }
 
@@ -98,7 +99,7 @@ public partial class datum_action_cooldown_tentacle_slap : datum_action_cooldown
         if (!Dm.truthy(dot))
             return dot;
         if (Dm.truthy(refund_cooldown))
-            to_chat(on_who, span_notice(I18n.T("You stop preparing your []pimp-tentacle.", on_who == owner ? "" : I18n.T("steed's "))));
+            to_chat(on_who, span_notice(I18n.T(Tx.you_stop_preparing_your_pimp_tentacle, on_who == owner ? "" : I18n.T(Tx.steeds))));
         return dot;
     }
 
@@ -111,7 +112,7 @@ public partial class datum_action_cooldown_tentacle_slap : datum_action_cooldown
 
         if (!Dm.truthy(await owner.Adjacent(target)))
         {
-            owner.balloon_alert(clicker, I18n.T("too far!"));
+            owner.balloon_alert(clicker, I18n.T(Tx.too_far));
             return FALSE;
         }
 
@@ -123,7 +124,7 @@ public partial class datum_action_cooldown_tentacle_slap : datum_action_cooldown
         // Give feedback from the slap.
         // Additional feedback for if a rider did it
         if (clicker != owner)
-            to_chat(clicker, span_notice(I18n.T("You command [] to slap [] with its tentacles.", owner, target)));
+            to_chat(clicker, span_notice(I18n.T(Tx.you_command_to_slap_with_its_tentacles, owner, target)));
 
         return TRUE;
     }
@@ -134,8 +135,8 @@ public partial class datum_action_cooldown_tentacle_slap : datum_action_cooldown
         mob_living living_to_slap = to_slap as mob_living;
 
         owner.visible_message(
-            span_warning(I18n.T("[] slaps [] with its tentacle!", owner, to_slap)),
-            span_notice(I18n.T("You slap [] with your tentacle.", to_slap))
+            span_warning(I18n.T(Tx.slaps_with_its_tentacle, owner, to_slap)),
+            span_notice(I18n.T(Tx.you_slap_with_your_tentacle, to_slap))
         );
         playsound(owner, "sound/effects/emotes/assslap.ogg", 90);
         atom throw_target = get_edge_target_turf(to_slap, owner.dir) as atom;

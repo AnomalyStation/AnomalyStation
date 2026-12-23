@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_debuffs_slime_slimed;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,7 +43,7 @@ public partial class atom_movable_screen_alert_status_effect_slimed : atom_movab
     // tg: code/datums/status_effects/debuffs/slime/slimed.dm:34
     public virtual async DmTask remove_slime()
     {
-        owner.balloon_alert(owner, I18n.T("cleaning off slime..."));
+        owner.balloon_alert(owner, I18n.T(Tx.cleaning_off_slime));
         datum_status_effect_slimed slime_effect = (owner as mob_living).has_status_effect(typeof(datum_status_effect_slimed)) as datum_status_effect_slimed;
         while (!QDELETED(this) && slime_effect != null)
         {
@@ -83,7 +84,7 @@ public partial class datum_status_effect_slimed : datum_status_effect
     {
         if (Dm.num(owner.get_organic_health()) <= MIN_HEALTH)
             return FALSE;
-        to_chat(owner, span_userdanger(I18n.T("You have been covered in a thick layer of slime! Find a way to wash it off!")));
+        to_chat(owner, span_userdanger(I18n.T(Tx.you_have_been_covered_in_a_thick)));
         return await base.on_apply(__extra);
     }
 
@@ -110,13 +111,13 @@ public partial class datum_status_effect_slimed : datum_status_effect
         slime_stacks -= stacks_to_remove.Value; // lose 1 stack per second
         if (slime_stacks <= 0)
         {
-            to_chat(owner, span_notice(I18n.T("You manage to wash off the layer of slime completely.")));
+            to_chat(owner, span_notice(I18n.T(Tx.you_manage_to_wash_off_the_layer)));
             qdel(this);
             return;
         }
 
         if (prob(10))
-            to_chat(owner, span_warning(I18n.T("The layer of slime is slowly getting thinner.")));
+            to_chat(owner, span_warning(I18n.T(Tx.the_layer_of_slime_is_slowly_getting)));
     }
 
     // tg: code/datums/status_effects/debuffs/slime/slimed.dm:88
@@ -126,7 +127,7 @@ public partial class datum_status_effect_slimed : datum_status_effect
         // remove from the mob once we have dealt enough damage
         if (Dm.num(owner.get_organic_health()) <= MIN_HEALTH)
         {
-            to_chat(owner, span_warning(I18n.T("You feel the layer of slime crawling off of your weakened body.")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_feel_the_layer_of_slime_crawling)));
             qdel(this);
             return null;
         }
@@ -147,10 +148,10 @@ public partial class datum_status_effect_slimed : datum_status_effect
         if (SPT_PROB(10, spt))
         {
             string feedback_text = pick(
-                I18n.T("Your entire body screams with pain"),
-                I18n.T("Your skin feels like it's coming off"),
-                I18n.T("Your body feels like it's melting together")) as string;
-            to_chat(owner, span_userdanger(I18n.T("[] as the layer of slime eats away at you!", feedback_text)));
+                I18n.T(Tx.your_entire_body_screams_with_pain),
+                I18n.T(Tx.your_skin_feels_like_its_coming_off),
+                I18n.T(Tx.your_body_feels_like_its_melting_togethe)) as string;
+            to_chat(owner, span_userdanger(I18n.T(Tx.as_the_layer_of_slime_eats_away, feedback_text)));
         }
         return null;
     }
@@ -158,6 +159,6 @@ public partial class datum_status_effect_slimed : datum_status_effect
     // tg: code/datums/status_effects/debuffs/slime/slimed.dm:114
     public override object get_examine_text(mob examiner = null)
     {
-        return span_warning(I18n.T("[] [] covered in bubbling slime!", owner.p_They(), owner.p_are()));
+        return span_warning(I18n.T(Tx.covered_in_bubbling_slime, owner.p_They(), owner.p_are()));
     }
 }

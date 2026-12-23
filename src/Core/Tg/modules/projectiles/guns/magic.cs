@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_magic;
 
 namespace Anomaly.Core.Tg;
 
@@ -97,7 +98,7 @@ public partial class obj_item_gun_magic : obj_item_gun
             if (istype(A, typeof(area_centcom_wizard_station)))
             {
                 add_fingerprint(user);
-                to_chat(user, span_warning(I18n.T("You know better than to violate the security of The Den, best wait until you leave to use [].", this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_know_better_than_to_violate_the, this)));
                 return null;
             }
             else
@@ -182,19 +183,19 @@ public partial class obj_item_gun_magic : obj_item_gun
     // tg: code/modules/projectiles/guns/magic.dm:147
     public override async DmTask shoot_with_empty_chamber(mob_living user = null)
     {
-        to_chat(user, span_warning(I18n.T("\\The [] whizzles quietly.", this)));
+        to_chat(user, span_warning(I18n.T(Tx.whizzles_quietly, this)));
     }
 
     // tg: code/modules/projectiles/guns/magic.dm:150
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is twisting [] above [] head, releasing a magical blast! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_twisting_above_head_releasing_a_magic, user, this, user.p_their(), user.p_theyre())));
         if (Dm.truthy(can_user_shoot(user)))
         {
             charges--;
             return await do_suicide(user);
         }
-        user.visible_message(span_suicide(I18n.T("...but nothing happens.")));
+        user.visible_message(span_suicide(I18n.T(Tx.but_nothing_happens)));
         return SHAME;
     }
 

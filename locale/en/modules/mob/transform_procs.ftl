@@ -1,0 +1,9 @@
+you-are-now = You are now \a { $a1 }.
+you-are-now-a-corgi-yap-yap = You are now a Corgi. Yap Yap!
+you-have-evolved-into-a-crab = You have evolved into a crab!
+you-are-now-a-gorilla-ooga-ooga = You are now a gorilla. Ooga ooga!
+you-are-job-banned-from-cyborg-appeal = <b>You are job banned from cyborg! Appeal your job ban if you want to avoid this in the future!</b>
+do-you-want-to-play-as = Do you want to play as { $a1 }?
+oh-god-sorry-we-cant-find-an = Oh god sorry we can't find an unoccupied AI spawn location, so we're spawning you on top of someone.
+you-are-now-an-alien-hiss = You are now an alien. Hiss.
+you-are-now-a-slime-blorble = You are now a slime. Blorble.

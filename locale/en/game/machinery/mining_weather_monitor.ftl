@@ -1,0 +1,10 @@
+it-has-a-slot-in-which-you = It has a slot in which you could install a weather anomaly core.
+it-has-installed-unlocking-weather-contr = It has \a { $a1 } installed, unlocking weather control.
+the-weather-core-slot-is-already-occupie = The weather core slot is already occupied.
+probably-wont-do-anything-useful-within = { $a1 } probably won't do anything useful within { $a2 }.
+you-cant-seem-to-part-ways-with = You can't seem to part ways with { $a1 }.
+you-install-into = You install { $a1 } into { $a2 }.
+the-hums-as-it-summons-a = The { $a1 } hums as it summons a { $a2 }.
+someone-summoned-weather-on-the-station = Someone summoned weather on the station!
+the-emits-a-frustrated-buzz-as-nothing = The { $a1 } emits a frustrated buzz as nothing happens.
+expends-all-of-its-energy-and-disintegra = { $a1 } expends all of its energy and disintegrates!

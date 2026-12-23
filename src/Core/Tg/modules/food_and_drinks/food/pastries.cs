@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_food_pastries;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,9 +45,9 @@ public partial class obj_item_food_muffin_moffin : obj_item_food_muffin
             return dot;
         mob_living moffin_observer = (mob_living)user;
         if (Dm.truthy(Dm.bitand(moffin_observer.get_liked_foodtypes(), CLOTH)))
-            Dm.append(ref dot, span_nicegreen(I18n.T("Ooh! It's even got bits of clothes on it! Yummy!")));
+            Dm.append(ref dot, span_nicegreen(I18n.T(Tx.ooh_its_even_got_bits_of_clothes)));
         else
-            Dm.append(ref dot, span_warning(I18n.T("You're not too sure what's on top though...")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.youre_not_too_sure_whats_on_top)));
         return dot;
     }
 }
@@ -145,7 +146,7 @@ public partial class obj_item_food_cookie_sugar : obj_item_food_cookie
         if (Dm.truthy(seasonal_changes) && Dm.truthy(check_holidays(FESTIVE_SEASON)))
         {
             object shape = pick("tree", "bear", "santa", "stocking", "present", "cane");
-            desc = I18n.T("A sugar cookie in the shape of a []. I hope Santa likes it!", shape);
+            desc = I18n.T(Tx.a_sugar_cookie_in_the_shape_of, shape);
             icon_state = Dm.text("sugarcookie_[]", shape);
         }
         return dot;

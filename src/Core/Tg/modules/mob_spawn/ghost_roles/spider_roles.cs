@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_spawn_ghost_roles_spider_roles;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,15 +46,15 @@ public partial class obj_structure_spider_eggcluster : obj_structure_spider
         {
             float grown = spawner.amount_grown;
             if (grown >= 0 && grown <= 24)
-                Dm.append(ref dot, span_info(I18n.T("These eggs look shrunken and dormant.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.these_eggs_look_shrunken_and_dormant)));
             else if (grown >= 25 && grown <= 49)
-                Dm.append(ref dot, span_info(I18n.T("These eggs have begun to move, pulsating, gestating...")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.these_eggs_have_begun_to_move_pulsating)));
             else if (grown >= 50 && grown <= 74)
-                Dm.append(ref dot, span_info(I18n.T("These eggs are rippling, unseen life stirring beneath its skin.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.these_eggs_are_rippling_unseen_life_stir)));
             else if (grown >= 75 && grown <= 99)
-                Dm.append(ref dot, span_info(I18n.T("These eggs swell with unseen life. They are almost ready to burst.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.these_eggs_swell_with_unseen_life_they)));
             else if (grown >= 100)
-                Dm.append(ref dot, span_info(I18n.T("These eggs are plump, teeming with life. Any moment now...")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.these_eggs_are_plump_teeming_with_life)));
         }
         return dot;
     }
@@ -92,7 +93,7 @@ public partial class obj_effect_mob_spawn_ghost_role_spider : obj_effect_mob_spa
             if (Dm.truthy(flash_window))
                 notify_flags_to_pass = Dm.bitand(notify_flags_to_pass, GHOST_NOTIFY_FLASH_WINDOW);
             notify_ghosts(
-                I18n.T("[] is ready to hatch!", this),
+                I18n.T(Tx.is_ready_to_hatch, this),
                 source: this,
                 header: "Spider Infestation",
                 click_interact: TRUE,
@@ -131,7 +132,7 @@ public partial class obj_effect_mob_spawn_ghost_role_spider : obj_effect_mob_spa
         if (!Dm.truthy(ready))
         {
             if (!Dm.truthy(silent))
-                to_chat(user, span_warning(I18n.T("\\The [] is not ready to hatch yet!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_not_ready_to_hatch_yet, this)));
             return FALSE;
         }
         return TRUE;
@@ -178,9 +179,9 @@ public partial class obj_effect_mob_spawn_ghost_role_spider : obj_effect_mob_spa
             Type spider_poison = Dm.initial(spider, (mob_living_basic_spider p) => p.poison_type);
             string spider_description = Dm.initial(spider, (mob_living_basic_spider p) => p.menu_description);
             if (Dm.truthy(Dm.initial(spider, (mob_living_basic_spider p) => p.poison_per_bite)))
-                spider_description += I18n.T(" [] injection of []u per bite.", Dm.initial(spider_poison, (datum_reagent r) => r.name), Dm.initial(spider, (mob_living_basic_spider p) => p.poison_per_bite));
+                spider_description += I18n.T(Tx.injection_of_u_per_bite, Dm.initial(spider_poison, (datum_reagent r) => r.name), Dm.initial(spider, (mob_living_basic_spider p) => p.poison_per_bite));
             else
-                spider_description += I18n.T(" Does not inject [].", Dm.initial(spider_poison, (datum_reagent r) => r.name));
+                spider_description += I18n.T(Tx.does_not_inject, Dm.initial(spider_poison, (datum_reagent r) => r.name));
             option.info = span_boldnotice(spider_description);
 
             display_spiders[Dm.initial(spider, (atom p) => p.name)] = option;

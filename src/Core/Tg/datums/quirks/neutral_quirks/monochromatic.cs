@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_neutral_quirks_monochromatic;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class datum_quirk_monochromatic : datum_quirk
     {
         if (istype(quirk_holder.mind.assigned_role, typeof(datum_job_detective))) // is_detective_job
         {
-            to_chat(quirk_holder, span_bolddanger(I18n.T("Mmm. Nothing's ever clear on this station. It's all shades of gray...")));
+            to_chat(quirk_holder, span_bolddanger(I18n.T(Tx.mmm_nothings_ever_clear_on_this_station)));
             quirk_holder.playsound_local(quirk_holder, Dm.resource("sound/ambience/security/ambidet1.ogg"), 50, FALSE);
         }
         return DmTask.CompletedTask;

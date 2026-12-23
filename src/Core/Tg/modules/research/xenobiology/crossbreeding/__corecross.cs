@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_xenobiology_crossbreeding___corecross;
 
 namespace Anomaly.Core.Tg;
 
@@ -128,7 +129,7 @@ public partial class obj_item_slimecrossbeaker : obj_item
     {
         if (!Dm.truthy(((datum_reagents)reagents).total_volume))
         {
-            visible_message(span_notice(I18n.T("[] has been drained completely, and melts away.", this)));
+            visible_message(span_notice(I18n.T(Tx.has_been_drained_completely_and_melts_aw, this)));
             qdel(this);
         }
         return null;
@@ -155,12 +156,12 @@ public partial class obj_item_slimecrossbeaker_autoinjector : obj_item_slimecros
         datum_reagents holder = (datum_reagents)reagents;
         if (!Dm.truthy(holder.total_volume))
         {
-            to_chat(user, span_warning(I18n.T("[] is empty!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_empty, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(self_use_only) && injecting_mob != user)
         {
-            to_chat(user, span_warning(I18n.T("This can only be used on yourself.")));
+            to_chat(user, span_warning(I18n.T(Tx.this_can_only_be_used_on_yourself)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(holder.total_volume) && (Dm.truthy(ignore_flags) || Dm.truthy(injecting_mob.try_inject(user, injection_flags: INJECT_TRY_SHOW_ERROR_MESSAGE))))
@@ -168,16 +169,16 @@ public partial class obj_item_slimecrossbeaker_autoinjector : obj_item_slimecros
             await holder.trans_to(injecting_mob, Dm.num(holder.total_volume), transferred_by: user);
             if (user != injecting_mob)
             {
-                to_chat(injecting_mob, span_warning(I18n.T("[] presses [] against you!", user, this)));
-                to_chat(user, span_notice(I18n.T("You press [] against [], injecting [].", this, injecting_mob, injecting_mob.p_them())));
+                to_chat(injecting_mob, span_warning(I18n.T(Tx.presses_against_you, user, this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_press_against_injecting, this, injecting_mob, injecting_mob.p_them())));
             }
             else
-                to_chat(user, span_notice(I18n.T("You press [] against yourself, and it flattens against you!", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_press_against_yourself_and_it_flatte, this)));
             return ITEM_INTERACT_SUCCESS;
         }
         else
         {
-            to_chat(user, span_warning(I18n.T("There's no place to stick []!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.theres_no_place_to_stick, this)));
             return ITEM_INTERACT_BLOCKING;
         }
     }

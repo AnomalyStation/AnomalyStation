@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_seclight_attachable;
 
 namespace Anomaly.Core.Tg;
 
@@ -252,7 +253,7 @@ public partial class datum_component_seclite_attachable : datum_component
 
         if (light != null)
         {
-            source.balloon_alert(attacker, I18n.T("already has \\a []!", light));
+            source.balloon_alert(attacker, I18n.T(Tx.already_has, light));
             return null;
         }
 
@@ -260,7 +261,7 @@ public partial class datum_component_seclite_attachable : datum_component
             return null;
 
         add_light(attacking_item as obj_item_flashlight_seclite, attacker);
-        source.balloon_alert(attacker, I18n.T("attached []", attacking_item));
+        source.balloon_alert(attacker, I18n.T(Tx.attached, attacking_item));
         return COMPONENT_NO_AFTERATTACK;
     }
 
@@ -281,7 +282,7 @@ public partial class datum_component_seclite_attachable : datum_component
     public virtual async DmTask unscrew_light(obj_item source = null, mob user = null, obj_item tool = null)
     {
         tool?.play_tool_sound(source);
-        source.balloon_alert(user, I18n.T("unscrewed []", light));
+        source.balloon_alert(user, I18n.T(Tx.unscrewed, light));
 
         obj_item_flashlight_seclite to_remove = light;
 
@@ -297,9 +298,9 @@ public partial class datum_component_seclite_attachable : datum_component
     public virtual void on_examine(obj_item source = null, mob examiner = null, DmList examine_list = null)
     {
         if (light != null)
-            examine_list.Add(I18n.T("It has \\a [] [].", light, Dm.truthy(is_light_removable) ? I18n.T("mounted on it with a few <b>screws</b>") : I18n.T("permanently mounted on it")));
+            examine_list.Add(I18n.T(Tx.it_has, light, Dm.truthy(is_light_removable) ? I18n.T(Tx.mounted_on_it_with_a_few_screws) : I18n.T(Tx.permanently_mounted_on_it)));
         else
-            examine_list.Add(I18n.T("It has a mounting point for a <b>seclite</b>."));
+            examine_list.Add(I18n.T(Tx.it_has_a_mounting_point_for_a));
     }
 
     /// Signal proc for [COMSIG_ATOM_UPDATE_OVERLAYS] that updates our parent with our seclite overlays, if we have some.

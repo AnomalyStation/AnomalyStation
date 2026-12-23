@@ -1,0 +1,11 @@
+drone-network-connected = DRONE NETWORK: { $a1 } connected.
+drone-network-is-not-responding = DRONE NETWORK: { $a1 } is not responding.
+it-has-in-its = It has { $a1 } in its { $a2 }.
+it-is-holding-in-its-internal-storage = It is holding { $a1 } in its internal storage.
+it-is-wearing-on-its-head = It is wearing { $a1 } on its head.
+its-status-led-is-blinking-at-a = Its status LED is blinking at a steady rate.
+its-display-is-glowing-red = Its display is glowing red!
+its-screws-are-slightly-loose = Its screws are slightly loose.
+its-screws-are-very-loose = Its screws are very loose!
+a-message-repeatedly-flashes-on-its-disp = A message repeatedly flashes on its display: "REBOOT -- REQUIRED".
+a-message-repeatedly-flashes-on-its-disp-2 = A message repeatedly flashes on its display: "ERROR -- OFFLINE".

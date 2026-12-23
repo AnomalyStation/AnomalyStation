@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_touch_duffelbag_curse;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,8 +25,8 @@ public partial class datum_action_cooldown_spell_touch_duffelbag : datum_action_
     // tg: code/modules/spells/spell_types/touch/duffelbag_curse.dm:31
     public override async DmTask on_antimagic_triggered(obj_item_melee_touch_attack hand = null, atom victim = null, mob_living_carbon caster = null)
     {
-        to_chat(caster, span_warning(I18n.T("The spell can't seem to affect []!", victim)));
-        to_chat(victim, span_warning(I18n.T("You really don't feel like talking about your [] with complete strangers today.",
+        to_chat(caster, span_warning(I18n.T(Tx.the_spell_cant_seem_to_affect, victim)));
+        to_chat(victim, span_warning(I18n.T(Tx.you_really_dont_feel_like_talking_about,
             I18n.T(Dm.str(pick(Dm.list(elaborate_backstory)))))));
     }
 
@@ -40,15 +41,15 @@ public partial class datum_action_cooldown_spell_touch_duffelbag : datum_action_
 
         if (carbon.get_item_by_slot(ITEM_SLOT_BACK) is obj_item_storage_backpack_duffelbag_cursed)
         {
-            to_chat(caster, span_warning(I18n.T("The burden of []'s duffel bag becomes too much, shoving them to the floor!", carbon)));
-            to_chat(carbon, span_warning(I18n.T("The weight of this bag becomes overburdening!")));
+            to_chat(caster, span_warning(I18n.T(Tx.the_burden_of_s_duffel_bag_becomes, carbon)));
+            to_chat(carbon, span_warning(I18n.T(Tx.the_weight_of_this_bag_becomes_overburde)));
             return TRUE;
         }
 
         var conjured_duffel = await Dm.new_async<obj_item_storage_backpack_duffelbag_cursed>(get_turf(carbon));
         carbon.visible_message(
-            span_danger(I18n.T("A growling duffel bag appears on []!", carbon)),
-            span_danger(I18n.T("You feel something attaching itself to you, and a strong desire to discuss your [] at length!",
+            span_danger(I18n.T(Tx.a_growling_duffel_bag_appears_on, carbon)),
+            span_danger(I18n.T(Tx.you_feel_something_attaching_itself_to_y,
                 I18n.T(Dm.str(pick(Dm.list(elaborate_backstory)))))));
         await conjured_duffel.pickup(carbon);
         await conjured_duffel.forceMove(carbon);

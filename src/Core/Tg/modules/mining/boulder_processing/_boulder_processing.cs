@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_boulder_processing__boulder_processing;
 
 namespace Anomaly.Core.Tg;
 
@@ -86,27 +87,27 @@ public partial class obj_machinery_bouldertech : obj_machinery
     {
         DmList dot = await base.examine(user, __extra) as DmList;
 
-        Dm.append(ref dot, span_suppradio(I18n.T("The machine reads that it has [] stored. Swipe an ID to claim them.", EXAMINE_HINT(I18n.T("[] mining points", points_held)))));
+        Dm.append(ref dot, span_suppradio(I18n.T(Tx.the_machine_reads_that_it_has_stored, EXAMINE_HINT(I18n.T(Tx.mining_points, points_held)))));
 
         float boulder_count = 0;
         foreach (obj_item_boulder potential_boulder in Dm.each<obj_item_boulder>(contents))
             boulder_count += 1;
 
         if (boulder_count >= 1)
-            Dm.append(ref dot, span_notice(I18n.T("[] to manually remove a stored boulder.<br />", EXAMINE_HINT(I18n.T("Right Click")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.to_manually_remove_a_stored_boulder, EXAMINE_HINT(I18n.T(Tx.right_click)))));
 
-        Dm.append(ref dot, span_info(I18n.T("Storage capacity = <b>[]/[] boulders</b>.", boulder_count, boulders_held_max)));
-        Dm.append(ref dot, span_info(I18n.T("This machine can process up to [] at a time.", EXAMINE_HINT(I18n.T("[] boulders", boulders_processing_count)))));
+        Dm.append(ref dot, span_info(I18n.T(Tx.storage_capacity_boulders, boulder_count, boulders_held_max)));
+        Dm.append(ref dot, span_info(I18n.T(Tx.this_machine_can_process_up_to_at, EXAMINE_HINT(I18n.T(Tx.boulders, boulders_processing_count)))));
 
         if (Dm.truthy(anchored))
-            Dm.append(ref dot, span_notice(I18n.T("It's [] in place.", EXAMINE_HINT(I18n.T("anchored")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_in_place, EXAMINE_HINT(I18n.T(Tx.anchored)))));
         else
-            Dm.append(ref dot, span_warning(I18n.T("It needs to be [] to start operations.", EXAMINE_HINT(I18n.T("anchored")))));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.it_needs_to_be_to_start_operations, EXAMINE_HINT(I18n.T(Tx.anchored)))));
 
-        Dm.append(ref dot, span_notice(I18n.T("Its maintenance panel can be [] [].", EXAMINE_HINT(I18n.T("screwed")), Dm.truthy(panel_open) ? I18n.T("closed") : I18n.T("open"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_maintenance_panel_can_be, EXAMINE_HINT(I18n.T(Tx.screwed)), Dm.truthy(panel_open) ? I18n.T(Tx.closed) : I18n.T(Tx.open))));
 
         if (Dm.truthy(panel_open))
-            Dm.append(ref dot, span_notice(I18n.T("The whole machine can be [] apart.", EXAMINE_HINT(I18n.T("pried")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_whole_machine_can_be_apart, EXAMINE_HINT(I18n.T(Tx.pried)))));
         return dot;
     }
 
@@ -118,10 +119,10 @@ public partial class obj_machinery_bouldertech : obj_machinery
         DmList booster_list = get_booster_reagents() as DmList;
         if (Dm.truthy(length(booster_list)))
         {
-            Dm.append(ref dot, span_notice(I18n.T("This machine's output is boosted by <b>chemical intake:</b><br>")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.this_machines_output_is_boosted_by_chemi)));
             foreach (object increment in Dm.each(booster_list))
-                Dm.append(ref dot, span_info(I18n.T("&bull; []: Provides []% Boost", Dm.initial((System.Type)increment, "name"), Dm.num(booster_list[increment]) * 10)));
-            Dm.append(ref dot, span_notice(I18n.T("<br>Upon being boosted successfully, \\the [] will produce [].", this, EXAMINE_HINT(Dm.initial(waste_chemical, "name")))));
+                Dm.append(ref dot, span_info(I18n.T(Tx.provides_boost, Dm.initial((System.Type)increment, "name"), Dm.num(booster_list[increment]) * 10)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.upon_being_boosted_successfully_will_pro, this, EXAMINE_HINT(Dm.initial(waste_chemical, "name")))));
         }
         return dot;
     }
@@ -249,7 +250,7 @@ public partial class obj_machinery_bouldertech : obj_machinery
 
         if (!Dm.truthy(await use_energy(active_power_usage * 1.5f, force: FALSE)))
         {
-            await say(I18n.T("Not enough energy!"));
+            await say(I18n.T(Tx.not_enough_energy));
             return;
         }
 
@@ -289,7 +290,7 @@ public partial class obj_machinery_bouldertech : obj_machinery
             {
                 object parts_text = english_list(deleted_part_names);
                 rockman.investigate_log(Dm.text("had [] [] which all had BIO_STONE biological state) destroyed by a []", rockman.p_their(), parts_text, this), INVESTIGATE_CARGO);
-                rockman.visible_message(span_warning(I18n.T("[] is processed by []!", rockman, this)), span_userdanger(I18n.T("Your [] are shred into bits by []!", parts_text, this)));
+                rockman.visible_message(span_warning(I18n.T(Tx.is_processed_by, rockman, this)), span_userdanger(I18n.T(Tx.your_are_shred_into_bits_by, parts_text, this)));
             }
         }
 
@@ -301,7 +302,7 @@ public partial class obj_machinery_bouldertech : obj_machinery
     // tg: code/modules/mining/boulder_processing/_boulder_processing.dm:274
     public virtual async DmTask gib_mob(mob_living rockman = null)
     {
-        rockman.visible_message(span_warning(I18n.T("[] is processed by []!", rockman, this)), span_userdanger(I18n.T("You get processed into bits by []!", this)));
+        rockman.visible_message(span_warning(I18n.T(Tx.is_processed_by, rockman, this)), span_userdanger(I18n.T(Tx.you_get_processed_into_bits_by, this)));
         rockman.investigate_log(Dm.text("was gibbed by [] for having the MOB_MINERAL mob biotype", this), INVESTIGATE_DEATHS);
         await rockman.gib(DROP_ALL_REMAINS);
     }
@@ -361,10 +362,10 @@ public partial class obj_machinery_bouldertech : obj_machinery
             obj_item_boulder my_boulder = (obj_item_boulder)tool;
             if (!Dm.truthy(await accept_boulder(my_boulder)))
             {
-                balloon_alert_to_viewers(I18n.T("cannot accept!"));
+                balloon_alert_to_viewers(I18n.T(Tx.cannot_accept));
                 return ITEM_INTERACT_BLOCKING;
             }
-            balloon_alert_to_viewers(I18n.T("accepted"));
+            balloon_alert_to_viewers(I18n.T(Tx.accepted));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -372,7 +373,7 @@ public partial class obj_machinery_bouldertech : obj_machinery
         {
             if (points_held <= 0)
             {
-                balloon_alert_to_viewers(I18n.T("no points to claim!"));
+                balloon_alert_to_viewers(I18n.T(Tx.no_points_to_claim));
                 if (!(sound_cooldown <= world.time))
                     return ITEM_INTERACT_BLOCKING;
                 sound_cooldown = world.time + 1.5f * SECONDS; // COOLDOWN_START (__DEFINES/cooldowns.dm), inline
@@ -381,7 +382,7 @@ public partial class obj_machinery_bouldertech : obj_machinery
             }
 
             obj_item_card_id id_card = (obj_item_card_id)tool;
-            object amount_answer = await tgui_input_number(user, I18n.T("How many mining points do you wish to claim? ID Balance: [], stored mining points: []", id_card.registered_account.mining_points, points_held), I18n.T("Transfer Points"), Dm.named("max_value", points_held), Dm.named("min_value", 0), Dm.named("round_value", 1));
+            object amount_answer = await tgui_input_number(user, I18n.T(Tx.how_many_mining_points_do_you_wish, id_card.registered_account.mining_points, points_held), I18n.T(Tx.transfer_points), Dm.named("max_value", points_held), Dm.named("min_value", 0), Dm.named("round_value", 1));
             if (!Dm.truthy(amount_answer))
                 return ITEM_INTERACT_BLOCKING;
             float amount = Dm.num(amount_answer);
@@ -389,7 +390,7 @@ public partial class obj_machinery_bouldertech : obj_machinery
                 amount = points_held;
             id_card.registered_account.mining_points += amount;
             points_held = round(points_held - amount);
-            to_chat(user, span_notice(I18n.T("You claim [] mining points from \\the [] to [].", amount, this, id_card)));
+            to_chat(user, span_notice(I18n.T(Tx.you_claim_mining_points_from_to, amount, this, id_card)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -433,24 +434,24 @@ public partial class obj_machinery_bouldertech : obj_machinery
             return dot;
         if (!Dm.truthy(anchored))
         {
-            balloon_alert(user, I18n.T("anchor it first!"));
+            balloon_alert(user, I18n.T(Tx.anchor_it_first));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
         if (Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("close panel!"));
+            balloon_alert(user, I18n.T(Tx.close_panel));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
 
         obj_item_boulder boulder = Dm.locate<obj_item_boulder>(this);
         if (boulder == null)
         {
-            balloon_alert_to_viewers(I18n.T("no boulders to remove!"));
+            balloon_alert_to_viewers(I18n.T(Tx.no_boulders_to_remove));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
         if (!Dm.truthy(await remove_boulder(boulder)))
         {
-            balloon_alert_to_viewers(I18n.T("no space to remove!"));
+            balloon_alert_to_viewers(I18n.T(Tx.no_space_to_remove));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
 
@@ -471,7 +472,7 @@ public partial class obj_machinery_bouldertech : obj_machinery
             return;
         if (!Dm.truthy(await use_energy(active_power_usage, force: FALSE)))
         {
-            await say(I18n.T("Not enough energy!"));
+            await say(I18n.T(Tx.not_enough_energy));
             return;
         }
 

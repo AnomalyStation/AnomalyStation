@@ -1,0 +1,11 @@
+pronoun-they-radiate-pronoun-s-an-aura = %PRONOUN_They radiate%PRONOUN_s an aura of serenity.
+pronoun-their-mouth-is-permanently-affix = %PRONOUN_Their mouth is permanently affixed into a relaxed smile.
+pronoun-their-left-arm-has-small-needles = %PRONOUN_Their left arm has small needles breaching the skin all over it.
+pronoun-their-right-arm-has-small-needle = %PRONOUN_Their right arm has small needles breaching the skin all over it.
+your-arms-grow-terribly-weak-as-small = Your arms grow terribly weak as small, needle-like pricks grow all over them!
+your-arm-grows-terribly-weak-as-small = Your arm grows terribly weak as small, needle-like pricks grow all over it!
+you-feel-like-something-would-be-happeni = You feel like something would be happening to your arms right now... if you still had them.
+hugging-a-target-will-pacify-them-but = Hugging a target will pacify them, but you won't be able to carry much of anything anymore.
+too-weak-to-hold-this = too weak to hold this!
+too-weak-to-pull-this = too weak to pull this!
+you-feel-a-tiny-prick = You feel a tiny prick!

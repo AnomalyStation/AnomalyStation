@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_virtual_domain_virtual_domain;
 
 namespace Anomaly.Core.Tg;
 
@@ -76,7 +77,7 @@ public partial class datum_lazy_template_virtual_domain : datum_lazy_template
             LAZYADD(ref ghost_mobs, new_mob);
 
             object ghostname = lucky_ghost.name;
-            notify_ghosts(I18n.T("[] has been selected to be a []!", ghostname, ghost_spawner.prompt_name), source: new_mob, header: "001010110");
+            notify_ghosts(I18n.T(Tx.has_been_selected_to_be_a, ghostname, ghost_spawner.prompt_name), source: new_mob, header: "001010110");
         }
     }
 

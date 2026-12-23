@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_positive_quirks_pyromania;
 
 namespace Anomaly.Core.Tg;
 
@@ -83,7 +84,7 @@ public partial class datum_quirk_pyromania : datum_quirk
     {
         object pyro_policy = get_policy(Dm.text("[]", type)) is var policy && Dm.truthy(policy)
             ? policy
-            : I18n.T("Please note that your [] does NOT give you any additional right to spread fires.", LOWER_TEXT(name));
+            : I18n.T(Tx.please_note_that_your_does_not_give, LOWER_TEXT(name));
         to_chat(quirk_holder, span_info(Dm.str(pyro_policy)));
         return DmTask.CompletedTask;
     }
@@ -127,7 +128,7 @@ public partial class datum_quirk_pyromania : datum_quirk
             {
                 if (Dm.truthy(lighter.lit))
                     continue;
-                to_chat(quirk_holder, span_warning(I18n.T("You impulsively strike [], trying to start a flame...", lighter)));
+                to_chat(quirk_holder, span_warning(I18n.T(Tx.you_impulsively_strike_trying_to_start_a, lighter)));
                 Waiting.NoSleep(lighter.attack_self(quirk_holder));
                 start_fire_cd = world.time + 4 * SECONDS; // COOLDOWN_START
                 break;

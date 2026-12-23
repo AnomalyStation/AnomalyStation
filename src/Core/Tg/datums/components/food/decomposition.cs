@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_food_decomposition;
 
 namespace Anomaly.Core.Tg;
 
@@ -167,7 +168,7 @@ public partial class datum_component_decomposition : datum_component
                 result._SendSignal(COMSIG_OBJ_DECOMPOSITION_RESULT, Dm.list(result, decomp));
             await UrcRot.StartFood(result); // DEVIATION(DV969): moldy food gives up its contents as miasma and slurry.
         }
-        decomp.visible_message(span_warning(I18n.T("[] gets overtaken by mold[]! Gross!", decomp, Dm.truthy(produce_ants) ? I18n.T(" and ants") : "")));
+        decomp.visible_message(span_warning(I18n.T(Tx.gets_overtaken_by_mold_gross, decomp, Dm.truthy(produce_ants) ? I18n.T(Tx.and_ants) : "")));
         qdel(decomp);
         return;
     }
@@ -180,10 +181,10 @@ public partial class datum_component_decomposition : datum_component
         object time_d = get_time();
         float sw__1 = Dm.num(Dm.div(time_d, original_time));
         if (sw__1 >= 0.5f && sw__1 <= 0.75f) // 25% rotten
-            Dm.append(examine_list, span_notice(I18n.T("[] looks kinda stale.", parent)));
+            Dm.append(examine_list, span_notice(I18n.T(Tx.looks_kinda_stale, parent)));
         else if (sw__1 >= 0.25f && sw__1 <= 0.5f) // 50% rotten
-            Dm.append(examine_list, span_notice(I18n.T("[] is starting to look pretty gross.", parent)));
+            Dm.append(examine_list, span_notice(I18n.T(Tx.is_starting_to_look_pretty_gross, parent)));
         else if (sw__1 >= 0 && sw__1 <= 0.25f) // 75% rotten
-            Dm.append(examine_list, span_danger(I18n.T("[] barely looks edible.", parent)));
+            Dm.append(examine_list, span_danger(I18n.T(Tx.barely_looks_edible, parent)));
     }
 }

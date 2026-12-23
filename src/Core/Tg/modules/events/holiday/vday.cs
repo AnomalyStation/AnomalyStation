@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_holiday_vday;
 
 namespace Anomaly.Core.Tg;
 
@@ -87,18 +88,18 @@ public partial class datum_round_event_valentines : datum_round_event
         }
 
         var candidates_pruned = await SSpolling.poll_candidates(
-            question: I18n.T("Do you want a Valentine?"),
+            question: I18n.T(Tx.do_you_want_a_valentine),
             group: candidates,
             poll_time: 30 * SECONDS,
             flash_window: FALSE,
             start_signed_up: TRUE,
             alert_pic: typeof(obj_item_storage_fancy_heart_box),
             custom_response_messages: Dm.list(
-                Dm.kv(POLL_RESPONSE_SIGNUP, I18n.T("You have signed up for a date!")),
-                Dm.kv(POLL_RESPONSE_ALREADY_SIGNED, I18n.T("You are already signed up for a date.")),
-                Dm.kv(POLL_RESPONSE_NOT_SIGNED, I18n.T("You aren't signed up for a date.")),
-                Dm.kv(POLL_RESPONSE_TOO_LATE_TO_UNREGISTER, I18n.T("It's too late to decide against going on a date.")),
-                Dm.kv(POLL_RESPONSE_UNREGISTERED, I18n.T("You decide against going on a date."))),
+                Dm.kv(POLL_RESPONSE_SIGNUP, I18n.T(Tx.you_have_signed_up_for_a_date)),
+                Dm.kv(POLL_RESPONSE_ALREADY_SIGNED, I18n.T(Tx.you_are_already_signed_up_for_a)),
+                Dm.kv(POLL_RESPONSE_NOT_SIGNED, I18n.T(Tx.you_arent_signed_up_for_a_date)),
+                Dm.kv(POLL_RESPONSE_TOO_LATE_TO_UNREGISTER, I18n.T(Tx.its_too_late_to_decide_against_going)),
+                Dm.kv(POLL_RESPONSE_UNREGISTERED, I18n.T(Tx.you_decide_against_going_on_a_date))),
             chat_text_border_icon: typeof(obj_item_storage_fancy_heart_box)) as DmList;
 
         foreach (mob_living second_check in Dm.each_cast<mob_living>(candidates_pruned))
@@ -112,7 +113,7 @@ public partial class datum_round_event_valentines : datum_round_event
             return null;
         if (Dm.length(candidates_pruned) == 1)
         {
-            to_chat(candidates_pruned[1], span_warning(I18n.T("You are the only one who wanted a Valentine...")));
+            to_chat(candidates_pruned[1], span_warning(I18n.T(Tx.you_are_the_only_one_who_wanted)));
             return null;
         }
 
@@ -145,7 +146,7 @@ public partial class datum_round_event_valentines : datum_round_event
     // tg: code/modules/events/holiday/vday.dm:122
     public override async DmTask announce__proc(object fake = null)
     {
-        priority_announce(I18n.T("It's Valentine's Day! Give a valentine to that special someone!"));
+        priority_announce(I18n.T(Tx.its_valentines_day_give_a_valentine_to));
         await DmTask.CompletedTask;
     }
 }
@@ -157,7 +158,7 @@ public partial class obj_item_paper_valentine : obj_item_paper
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object picked = pick_list(datum_round_event_control_valentines.VALENTINE_FILE, "valentines");
-        default_raw_text = Dm.truthy(picked) ? picked : I18n.T("A generic message of love or whatever.");
+        default_raw_text = Dm.truthy(picked) ? picked : I18n.T(Tx.a_generic_message_of_love_or_whatever);
         return base.Initialize(mapload, __extra);
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_art_paintings;
 
 namespace Anomaly.Core.Tg;
 
@@ -58,7 +59,7 @@ public partial class obj_structure_easel : obj_structure
             await user.transfer_item_to_turf(canvas, get_turf(this), silent: FALSE);
             painting = canvas;
             canvas.layer = layer + 0.1f;
-            user.visible_message(span_notice(I18n.T("[] puts \\the [] on \\the [].", user, canvas, this)), span_notice(I18n.T("You place \\the [] on \\the [].", canvas, this)));
+            user.visible_message(span_notice(I18n.T(Tx.puts_on, user, canvas, this)), span_notice(I18n.T(Tx.you_place_on, canvas, this)));
             return ITEM_INTERACT_SUCCESS;
         }
         return await base.item_interaction(user, tool, modifiers, __extra);
@@ -333,29 +334,29 @@ public partial class obj_item_canvas : obj_item
         var id_card = living_user.get_idcard(TRUE) as obj_item_card_id;
         if (id_card == null)
         {
-            to_chat(user, span_warning(I18n.T("You don't even have a id and you want to be an art patron?")));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_even_have_a_id_and)));
             return;
         }
         if (!Dm.truthy(id_card.can_be_used_in_payment(user)))
         {
-            to_chat(user, span_warning(I18n.T("No valid non-departmental account found.")));
+            to_chat(user, span_warning(I18n.T(Tx.no_valid_non_departmental_account_found)));
             return;
         }
         datum_bank_account account = id_card.registered_account;
         if (!account.has_money(painting_metadata.credit_value))
         {
-            to_chat(user, span_warning(I18n.T("You can't afford this.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_afford_this)));
             return;
         }
         float sniped_amount = painting_metadata.credit_value;
-        object offer_amount = await tgui_input_number(user, I18n.T("How much do you want to offer?"), I18n.T("Patronage Amount"), painting_metadata.credit_value + 1, account.account_balance, painting_metadata.credit_value);
+        object offer_amount = await tgui_input_number(user, I18n.T(Tx.how_much_do_you_want_to_offer), I18n.T(Tx.patronage_amount), painting_metadata.credit_value + 1, account.account_balance, painting_metadata.credit_value);
         if (!Dm.truthy(offer_amount) || QDELETED(user) || QDELETED(this) || loc is not obj_structure_sign_painting || !Dm.truthy(await user.can_perform_action(loc as atom, FORBID_TELEKINESIS_REACH)))
             return;
         if (sniped_amount != painting_metadata.credit_value)
             return;
-        if (!Dm.truthy(account.adjust_money(-Dm.num(offer_amount), I18n.T("Painting: Patron of []", painting_metadata.title))))
+        if (!Dm.truthy(account.adjust_money(-Dm.num(offer_amount), I18n.T(Tx.painting_patron_of, painting_metadata.title))))
         {
-            to_chat(user, span_warning(I18n.T("Transaction failure. Please try again.")));
+            to_chat(user, span_warning(I18n.T(Tx.transaction_failure_please_try_again)));
             return;
         }
 
@@ -373,8 +374,8 @@ public partial class obj_item_canvas : obj_item
                 {
                     foreach (datum_bank_account curator in Dm.each_cast<datum_bank_account>(curator_accounts))
                     {
-                        curator.adjust_money(curator_cut, I18n.T("Painting: Patronage cut"));
-                        await curator.bank_card_talk(I18n.T("Cut on patronage received, account now holds [] [].", curator.account_balance, MONEY_SYMBOL));
+                        curator.adjust_money(curator_cut, I18n.T(Tx.painting_patronage_cut));
+                        await curator.bank_card_talk(I18n.T(Tx.cut_on_patronage_received_account_now_ho, curator.account_balance, MONEY_SYMBOL));
                     }
                 }
             }
@@ -391,7 +392,7 @@ public partial class obj_item_canvas : obj_item
         painting_metadata.credit_value = Dm.num(offer_amount);
         last_patron = WEAKREF(user.mind) as datum_weakref;
 
-        to_chat(user, span_notice(I18n.T("Nanotrasen Trust Foundation thanks you for your contribution. You're now an official patron of this painting.")));
+        to_chat(user, span_notice(I18n.T(Tx.nanotrasen_trust_foundation_thanks_you_f)));
         // HAS_PERSONALITY (__DEFINES/mood.dm:109: LAZYACCESS(mob.personalities, ...)), inline (rules 11.1)
         if (Dm.truthy(LAZYACCESS(user.personalities, typeof(datum_personality_creative))))
             await user.add_mood_event("creative_patronage", typeof(datum_mood_event_creative_patronage));
@@ -400,7 +401,7 @@ public partial class obj_item_canvas : obj_item
         DmList possible_frames = SSpersistent_paintings.get_available_frames(offer_amount);
         if (possible_frames.len <= 1) // Not much room for choices here.
             return;
-        if (!Dm.eq(await tgui_alert(user, I18n.T("Do you want to change the frame appearance now? You can do so later this shift with Alt-Click as long as you're a patron."), I18n.T("Patronage Frame"), Dm.list(I18n.T("Yes"), I18n.T("No"))), I18n.T("Yes")))
+        if (!Dm.eq(await tgui_alert(user, I18n.T(Tx.do_you_want_to_change_the_frame), I18n.T(Tx.patronage_frame), Dm.list(I18n.T(Tx.yes), I18n.T(Tx.no))), I18n.T(Tx.yes)))
             return;
         if (!Dm.truthy(await can_select_frame(user)))
             return;
@@ -685,13 +686,13 @@ public partial class obj_structure_sign_painting : obj_structure_sign
     {
         var dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(persistence_id))
-            dot.Add(span_notice(I18n.T("Any painting placed here will be archived at the end of the shift.")));
+            dot.Add(span_notice(I18n.T(Tx.any_painting_placed_here_will_be_archive)));
         if (current_canvas != null)
         {
             await current_canvas.ui_interact(user);
-            dot.Add(span_notice(I18n.T("Use wirecutters to remove the painting.")));
+            dot.Add(span_notice(I18n.T(Tx.use_wirecutters_to_remove_the_painting)));
             if (IS_WEAKREF_OF(user?.mind, current_canvas.last_patron))
-                dot.Add(span_notice(I18n.T("<b>Alt-Click</b> to change select a new appearance for the frame of this painting.")));
+                dot.Add(span_notice(I18n.T(Tx.alt_click_to_change_select_a_new)));
         }
         return dot;
     }
@@ -703,7 +704,7 @@ public partial class obj_structure_sign_painting : obj_structure_sign
         if (current_canvas != null)
         {
             await current_canvas.forceMove(drop_location() as atom);
-            to_chat(user, span_notice(I18n.T("You remove the painting from the frame.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_remove_the_painting_from_the_frame)));
             return TRUE;
         }
         return dot;
@@ -738,7 +739,7 @@ public partial class obj_structure_sign_painting : obj_structure_sign
     {
         if (!Dm.@in(new_canvas.type, accepted_canvas_types))
         {
-            to_chat(user, span_warning(I18n.T("[] won't fit in this frame.", new_canvas)));
+            to_chat(user, span_warning(I18n.T(Tx.wont_fit_in_this_frame, new_canvas)));
             return FALSE;
         }
         if (Dm.truthy(await user.transferItemToLoc(new_canvas, this)))
@@ -746,7 +747,7 @@ public partial class obj_structure_sign_painting : obj_structure_sign
             current_canvas = new_canvas;
             if (!Dm.truthy(current_canvas.finalized))
                 await current_canvas.finalize(user);
-            to_chat(user, span_notice(I18n.T("You frame [].", current_canvas)));
+            to_chat(user, span_notice(I18n.T(Tx.you_frame, current_canvas)));
             add_art_element();
             update_appearance();
             if (Dm.truthy(HAS_PERSONALITY(user, typeof(datum_personality_creative))))
@@ -930,12 +931,12 @@ public partial class obj_item_wallframe_painting_large : obj_item_wallframe_pain
         float check_dir = Dm.truthy(Dm.bitand(our_dir, Dm.bitor(EAST, WEST))) ? NORTH : EAST;
         if (get_step(on_wall, check_dir) is not turf_closed_wall second_wall || !Dm.truthy(await second_wall.IsReachableBy(user)))
         {
-            to_chat(user, span_warning(I18n.T("You need a reachable wall to the [] of this one to mount this frame!", check_dir == EAST ? "right" : "left")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_a_reachable_wall_to_the, check_dir == EAST ? "right" : "left")));
             return FALSE;
         }
         if (Dm.truthy(check_wall_item(second_wall, our_dir, wall_external)))
         {
-            to_chat(user, span_warning(I18n.T("There's already an item on the wall to the [] of this one!", check_dir == EAST ? "right" : "left")));
+            to_chat(user, span_warning(I18n.T(Tx.theres_already_an_item_on_the_wall, check_dir == EAST ? "right" : "left")));
             return FALSE;
         }
         return dot;

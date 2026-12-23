@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_library_random_books;
 
 namespace Anomaly.Core.Tg;
 
@@ -108,8 +109,8 @@ public static partial class GlobalProcs
         {
             if (existing_book != null && (Dm.truthy(fail_loud) || prob(5)))
             {
-                string error_text = I18n.T("There once was a book from Nantucket<br>But the database failed us, so f*$! it.<br>I tried to be good to you<br>Now this is an I.O.U<br>If you're feeling entitled, well, stuff it!<br><br><font color='gray'>~</font>");
-                existing_book.book_data = Dm.@new<datum_book_info>(I18n.T("Strange Book"), "???", error_text);
+                string error_text = I18n.T(Tx.there_once_was_a_book_from_nantucket);
+                existing_book.book_data = Dm.@new<datum_book_info>(I18n.T(Tx.strange_book), "???", error_text);
             }
             return dot;
         }

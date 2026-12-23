@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_vomit;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,7 +45,7 @@ public partial class datum_symptom_vomit : datum_symptom
         if (A.stage == 1 || A.stage == 2 || A.stage == 3 || A.stage == 4)
         {
             if (prob(base_message_chance) && !Dm.truthy(suppress_warning))
-                to_chat(M, span_warning(I18n.T(Dm.str(pick(Dm.list("You feel nauseated.", "You feel like you're going to throw up!"))))));
+                to_chat(M, span_warning(Dm.str(pick(Dm.list(I18n.T(Tx.you_feel_nauseated), I18n.T(Tx.you_feel_like_youre_going_to_throw))))));
         }
         else
             await vomit(M as mob_living_carbon);

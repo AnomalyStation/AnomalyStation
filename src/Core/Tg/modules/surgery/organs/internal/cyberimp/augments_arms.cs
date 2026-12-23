@@ -9,6 +9,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_internal_cyberimp_augments_arms;
 
 namespace Anomaly.Core.Tg;
 
@@ -168,7 +169,7 @@ public partial class obj_item_organ_cyberimp_arm_toolkit : obj_item_organ_cyberi
             return dot;
         if (prob(15 / Dm.num(severity)) && owner != null)
         {
-            to_chat(owner, span_warning(I18n.T("The electromagnetic pulse causes [] to malfunction!", this)));
+            to_chat(owner, span_warning(I18n.T(Tx.the_electromagnetic_pulse_causes_to_malf, this)));
             // give the owner an idea about why his implant is glitching
             await Retract();
         }
@@ -205,9 +206,9 @@ public partial class obj_item_organ_cyberimp_arm_toolkit : obj_item_organ_cyberi
         if (owner != null)
         {
             owner.visible_message(
-                span_notice(I18n.T("[] retracts [] back into [] [].", owner, item, owner.p_their(), parse_zone(zone))),
-                span_notice(I18n.T("[] snaps back into your [].", item, parse_zone(zone))),
-                span_hear(I18n.T("You hear a short mechanical noise.")));
+                span_notice(I18n.T(Tx.retracts_back_into, owner, item, owner.p_their(), parse_zone(zone))),
+                span_notice(I18n.T(Tx.snaps_back_into_your, item, parse_zone(zone))),
+                span_hear(I18n.T(Tx.you_hear_a_short_mechanical_noise)));
 
             await owner.transferItemToLoc(item, this, TRUE);
         }
@@ -251,10 +252,10 @@ public partial class obj_item_organ_cyberimp_arm_toolkit : obj_item_organ_cyberi
                 obj_item hand_item = hand_items[i] as obj_item;
                 if (!Dm.truthy(await owner.dropItemToGround(hand_item)))
                 {
-                    failure_message.Add(span_warning(I18n.T("Your [] interferes with []!", hand_item, this)));
+                    failure_message.Add(span_warning(I18n.T(Tx.your_interferes_with, hand_item, this)));
                     continue;
                 }
-                to_chat(owner, span_notice(I18n.T("You drop [] to activate []!", hand_item, this)));
+                to_chat(owner, span_notice(I18n.T(Tx.you_drop_to_activate, hand_item, this)));
                 success = await owner.put_in_hand(augment, owner.get_empty_held_index_for_side(side));
                 break;
             }
@@ -265,9 +266,9 @@ public partial class obj_item_organ_cyberimp_arm_toolkit : obj_item_organ_cyberi
                 return;
             }
         }
-        owner.visible_message(span_notice(I18n.T("[] extends [] from [] [].", owner, augment, owner.p_their(), parse_zone(zone))),
-            span_notice(I18n.T("You extend [] from your [].", augment, parse_zone(zone))),
-            span_hear(I18n.T("You hear a short mechanical noise.")));
+        owner.visible_message(span_notice(I18n.T(Tx.extends_from, owner, augment, owner.p_their(), parse_zone(zone))),
+            span_notice(I18n.T(Tx.you_extend_from_your, augment, parse_zone(zone))),
+            span_hear(I18n.T(Tx.you_hear_a_short_mechanical_noise)));
         playsound(get_turf(owner), extend_sound, 50, TRUE);
 
         if (length(items_list) > 1)
@@ -287,7 +288,7 @@ public partial class obj_item_organ_cyberimp_arm_toolkit : obj_item_organ_cyberi
     {
         if (Dm.truthy(Dm.bitand(organ_flags, ORGAN_FAILING)) || (active_item == null && !Dm.truthy(contents.len)))
         {
-            to_chat(owner, span_warning(I18n.T("The implant doesn't respond. It seems to be broken...")));
+            to_chat(owner, span_warning(I18n.T(Tx.the_implant_doesnt_respond_it_seems_to)));
             return null;
         }
 
@@ -339,9 +340,9 @@ public partial class obj_item_organ_cyberimp_arm_toolkit_gun : obj_item_organ_cy
         if (prob(30 / Dm.num(severity)) && owner != null && !Dm.truthy(Dm.bitand(organ_flags, ORGAN_FAILING)))
         {
             await Retract();
-            owner.visible_message(span_danger(I18n.T("A loud bang comes from []'s []!", owner, parse_zone(zone))));
+            owner.visible_message(span_danger(I18n.T(Tx.a_loud_bang_comes_from_s, owner, parse_zone(zone))));
             playsound(get_turf(owner), Dm.resource("sound/items/weapons/flashbang.ogg"), 100, TRUE);
-            to_chat(owner, span_userdanger(I18n.T("You feel an explosion erupt inside your [] as your implant breaks!", parse_zone(zone))));
+            to_chat(owner, span_userdanger(I18n.T(Tx.you_feel_an_explosion_erupt_inside_your, parse_zone(zone))));
             await owner.adjust_fire_stacks(20);
             owner.ignite_mob();
             await owner.adjust_fire_loss(25);
@@ -364,7 +365,7 @@ public partial class obj_item_organ_cyberimp_arm_toolkit_paperwork : obj_item_or
                 return FALSE;
         }
 
-        balloon_alert(user, I18n.T("experimental stamp unlocked"));
+        balloon_alert(user, I18n.T(Tx.experimental_stamp_unlocked));
         items_list.Add(WEAKREF(Dm.@new<obj_item_stamp_chameleon>(this)));
         return TRUE;
     }
@@ -383,7 +384,7 @@ public partial class obj_item_organ_cyberimp_arm_toolkit_toolset : obj_item_orga
                 return FALSE;
         }
 
-        balloon_alert(user, I18n.T("integrated knife unlocked"));
+        balloon_alert(user, I18n.T(Tx.integrated_knife_unlocked));
         items_list.Add(WEAKREF(Dm.@new<obj_item_knife_combat_cyborg>(this)));
         return TRUE;
     }
@@ -505,7 +506,7 @@ public partial class obj_item_organ_cyberimp_arm_strongarm : obj_item_organ_cybe
             return dot;
         if (owner == null)
             return dot; // a runtime in tg: an EMP on a loose implant (owner.balloon_alert on null)
-        owner.balloon_alert(owner, I18n.T("your arm spasms wildly!"));
+        owner.balloon_alert(owner, I18n.T(Tx.your_arm_spasms_wildly));
         organ_flags = Dm.bitor(organ_flags, ORGAN_FAILING);
         _addtimer(Dm.@new<datum_callback>(this, nameof(reboot)), 90 / Dm.num(severity), file: "code/modules/surgery/organs/internal/cyberimp/augments_arms.dm", line: 504);
         return dot;
@@ -515,7 +516,7 @@ public partial class obj_item_organ_cyberimp_arm_strongarm : obj_item_organ_cybe
     public virtual void reboot()
     {
         organ_flags = Dm.bitand(organ_flags, Dm.bitnot(ORGAN_FAILING));
-        owner?.balloon_alert(owner, I18n.T("your arm stops spasming!")); // a runtime in tg once the implant is out (owner null)
+        owner?.balloon_alert(owner, I18n.T(Tx.your_arm_stops_spasming)); // a runtime in tg once the implant is out (owner null)
     }
 
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_arms.dm:510
@@ -544,13 +545,13 @@ public partial class obj_item_organ_cyberimp_arm_strongarm : obj_item_organ_cybe
         {
             if (Dm.num(source.body_position) != LYING_DOWN && living_target != source && prob(50))
             {
-                to_chat(source, span_danger(I18n.T("You try to [] [], but lose your balance and fall!", picked_hit_type, living_target)));
+                to_chat(source, span_danger(I18n.T(Tx.you_try_to_but_lose_your_balance, picked_hit_type, living_target)));
                 Waiting.NoSleep(source.Knockdown(3 * SECONDS));
                 Waiting.NoSleep(source.forceMove(get_turf(living_target)));
             }
             else
             {
-                to_chat(source, span_danger(I18n.T("Your muscles spasm!")));
+                to_chat(source, span_danger(I18n.T(Tx.your_muscles_spasm)));
                 Waiting.NoSleep(source.Paralyze(1 * SECONDS));
             }
             return COMPONENT_CANCEL_ATTACK_CHAIN;
@@ -608,13 +609,13 @@ public partial class obj_item_organ_cyberimp_arm_strongarm : obj_item_organ_cybe
 
         // Some mobs gib when killed, so we're logging early. At this point, we're definitely hitting, so...
         living_target.visible_message(
-            span_danger(I18n.T("[] []ed [][]!", source, picked_hit_type, living_target, ground_bounce ? I18n.T(" into []", target_turf) : "")),
-            span_userdanger(I18n.T("You're []ed by [][]!", picked_hit_type, source, ground_bounce ? I18n.T(" into []", target_turf) : "")),
-            span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")),
+            span_danger(I18n.T(Tx.ed, source, picked_hit_type, living_target, ground_bounce ? I18n.T(Tx.into, target_turf) : "")),
+            span_userdanger(I18n.T(Tx.youre_ed_by, picked_hit_type, source, ground_bounce ? I18n.T(Tx.into, target_turf) : "")),
+            span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)),
             COMBAT_MESSAGE_RANGE,
             source);
 
-        to_chat(source, span_danger(I18n.T("You [] [][]!", picked_hit_type, target, ground_bounce ? I18n.T(" into []", target_turf) : "")));
+        to_chat(source, span_danger(I18n.T(Tx.you, picked_hit_type, target, ground_bounce ? I18n.T(Tx.into, target_turf) : "")));
 
         log_combat(source, target, Dm.text("[]ed", picked_hit_type), "muscle implant");
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_usb_port;
 
 namespace Anomaly.Core.Tg;
 
@@ -187,16 +188,16 @@ public partial class datum_component_usb_port : datum_component
     public virtual void on_examine(datum source = null, mob user = null, DmList examine_text = null)
     {
         if (attached_circuit == null)
-            Dm.append(examine_text, span_notice(I18n.T("There is a USB port on the front.")));
+            Dm.append(examine_text, span_notice(I18n.T(Tx.there_is_a_usb_port_on_the)));
         else
-            Dm.append(examine_text, span_notice(I18n.T("[] is connected to [] by a USB port.", (object)attached_circuit.shell ?? attached_circuit, ((atom)parent).p_them())));
+            Dm.append(examine_text, span_notice(I18n.T(Tx.is_connected_to_by_a_usb_port, (object)attached_circuit.shell ?? attached_circuit, ((atom)parent).p_them())));
     }
 
     // tg: code/datums/components/usb_port.dm:153
     [SignalHandler]
     public virtual void on_examine_shell(datum source = null, mob user = null, DmList examine_text = null)
     {
-        Dm.append(examine_text, span_notice(I18n.T("[] [] attached to [] with a USB cable.", ((atom)source).p_They(), ((atom)source).p_are(), parent)));
+        Dm.append(examine_text, span_notice(I18n.T(Tx.attached_to_with_a_usb_cable, ((atom)source).p_They(), ((atom)source).p_are(), parent)));
     }
 
     // tg: code/datums/components/usb_port.dm:158
@@ -211,27 +212,27 @@ public partial class datum_component_usb_port : datum_component
         if (attached_circuit != null)
         {
             if (user != null)
-                atom_parent.balloon_alert(user, I18n.T("usb already connected"));
+                atom_parent.balloon_alert(user, I18n.T(Tx.usb_already_connected));
             return COMSIG_CANCEL_USB_CABLE_ATTACK;
         }
 
         if (connecting_cable.attached_circuit == null)
         {
             if (user != null)
-                connecting_cable.balloon_alert(user, I18n.T("connect to a shell first"));
+                connecting_cable.balloon_alert(user, I18n.T(Tx.connect_to_a_shell_first));
             return COMSIG_CANCEL_USB_CABLE_ATTACK;
         }
 
         if (!IN_GIVEN_RANGE(connecting_cable.attached_circuit, parent, USB_CABLE_MAX_RANGE))
         {
             if (user != null)
-                connecting_cable.balloon_alert(user, I18n.T("too far away"));
+                connecting_cable.balloon_alert(user, I18n.T(Tx.too_far_away));
             return COMSIG_CANCEL_USB_CABLE_ATTACK;
         }
 
         if (Dm.truthy(connecting_cable.attached_circuit.locked))
         {
-            connecting_cable.balloon_alert(user, I18n.T("shell is locked!"));
+            connecting_cable.balloon_alert(user, I18n.T(Tx.shell_is_locked));
             return COMSIG_CANCEL_USB_CABLE_ATTACK;
         }
 
@@ -334,7 +335,7 @@ public partial class datum_component_usb_port : datum_component
 
         atom atom_parent = parent as atom;
         await usb_cable.forceMove(atom_parent.drop_location() as atom);
-        usb_cable.balloon_alert_to_hearers(I18n.T("*snap*"));
+        usb_cable.balloon_alert_to_hearers(I18n.T(Tx.snap));
 
         physical_object = null;
         attached_circuit = null;

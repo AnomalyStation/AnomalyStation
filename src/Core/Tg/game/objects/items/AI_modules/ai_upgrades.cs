@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_AI_modules_ai_upgrades;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,7 +36,7 @@ public partial class obj_item_ai_module_upgrade : obj_item_ai_module
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_info(I18n.T("Must be inserted into a module rack to function.")));
+        Dm.append(ref dot, span_info(I18n.T(Tx.must_be_inserted_into_a_module_rack)));
         return dot;
     }
 
@@ -96,7 +97,7 @@ public partial class obj_item_ai_module_combat : obj_item_ai_module
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_warning(I18n.T("Must be inserted into a module rack to function.")));
+        Dm.append(ref dot, span_warning(I18n.T(Tx.must_be_inserted_into_a_module_rack)));
         return dot;
     }
 
@@ -121,8 +122,8 @@ public partial class obj_item_ai_module_combat : obj_item_ai_module
             return;
         if (combatai.malf_picker != null)
             return;
-        to_chat(combatai, span_userdanger(I18n.T("Your module rack has been upgraded with combat software!")));
-        to_chat(combatai, span_danger(I18n.T("Your current laws and objectives remain unchanged."))); //this unlocks malf powers, but does not give the license to plasma flood
+        to_chat(combatai, span_userdanger(I18n.T(Tx.your_module_rack_has_been_upgraded_with)));
+        to_chat(combatai, span_danger(I18n.T(Tx.your_current_laws_and_objectives_remain))); //this unlocks malf powers, but does not give the license to plasma flood
         await combatai.add_malf_picker();
         combatai.hack_software = TRUE;
     }

@@ -1,0 +1,9 @@
+map-vote = Map Vote<br><hr>{ $a1 }
+admin-override-is-in-effect-map-will = Admin Override is in effect. Map will not be changed.
+tallies-are-recorded-and-saved = Tallies are recorded and saved.
+map-selected = Map Selected - { $a1 }
+tallies-at-the-time-of-selection = Tallies at the time of selection:
+only-one-map-was-possible-tallies-were = Only one map was possible, tallies were not reset.
+next-map-reverted-voting-re-enabled = Next map reverted. Voting re-enabled.
+a-maps-tallies-are-reset-after-it = A map's tallies are reset after it wins a vote. Otherwise, they are carried over and added onto from the next vote on the next round, until it eventually wins and is reset.
+current-tallies = Current Tallies

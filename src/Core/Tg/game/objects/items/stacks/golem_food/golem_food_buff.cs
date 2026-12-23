@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_stacks_golem_food_golem_food_buff;
 
 namespace Anomaly.Core.Tg;
 
@@ -75,7 +76,7 @@ public partial class datum_golem_food_buff_gibtonite : datum_golem_food_buff
         Waiting.NoSleep(consumed.forceMove(get_turf(consumer)));
         new_hand.held_gibtonite = null;
         qdel(new_hand);
-        consumer.visible_message(span_warning(I18n.T("[] can't keep [] down, and coughs it onto the ground!", consumer, consumed)));
+        consumer.visible_message(span_warning(I18n.T(Tx.cant_keep_down_and_coughs_it_onto, consumer, consumed)));
     }
 }
 
@@ -96,6 +97,6 @@ public partial class datum_golem_food_buff_bluespace : datum_golem_food_buff
         }
         if (Dm.truthy(Waiting.NoSleep(consumer.put_in_hands(new_hand, del_on_fail: TRUE))))
             return;
-        consumer.balloon_alert(consumer, I18n.T("no free hands!"));
+        consumer.balloon_alert(consumer, I18n.T(Tx.no_free_hands));
     }
 }

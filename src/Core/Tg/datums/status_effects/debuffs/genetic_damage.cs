@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_debuffs_genetic_damage;
 
 namespace Anomaly.Core.Tg;
 
@@ -77,16 +78,16 @@ public partial class datum_status_effect_genetic_damage : datum_status_effect
     {
         string message = "";
         if (Dm.num(scanpower) >= SCANPOWER_ADVANCED)
-            message = I18n.T("Genetic damage: []%", round(total_damage / minimum_before_tox_damage * 100, 0.1f));
+            message = I18n.T(Tx.genetic_damage, round(total_damage / minimum_before_tox_damage * 100, 0.1f));
         else if (total_damage >= minimum_before_tox_damage)
-            message = I18n.T("Severe genetic damage detected.");
+            message = I18n.T(Tx.severe_genetic_damage_detected);
         else
-            message = I18n.T("Minor genetic damage detected.");
+            message = I18n.T(Tx.minor_genetic_damage_detected);
 
         if (Dm.truthy(message))
         {
             Dm.append(ref render_list, "<span class='alert ml-1'>");
-            Dm.append(ref render_list, conditional_tooltip(message, I18n.T("Irreparable under normal circumstances - will decay over time."), tochat));
+            Dm.append(ref render_list, conditional_tooltip(message, I18n.T(Tx.irreparable_under_normal_circumstances_w), tochat));
             Dm.append(ref render_list, "</span><br>");
         }
     }

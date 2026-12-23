@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_xenobiology_crossbreeding_charged;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,11 +37,11 @@ public partial class obj_item_slimecross_charged : obj_item_slimecross
         datum_reagents holder = (datum_reagents)reagents;
         if (!Dm.truthy(holder.has_reagent(typeof(datum_reagent_toxin_plasma), 10)))
         {
-            to_chat(user, span_warning(I18n.T("This extract needs to be full of plasma to activate!")));
+            to_chat(user, span_warning(I18n.T(Tx.this_extract_needs_to_be_full_of)));
             return null;
         }
         await holder.remove_reagent(typeof(datum_reagent_toxin_plasma), 10);
-        to_chat(user, span_notice(I18n.T("You squeeze the extract, and it absorbs the plasma!")));
+        to_chat(user, span_notice(I18n.T(Tx.you_squeeze_the_extract_and_it_absorbs)));
         playsound(this, "sound/effects/bubbles/bubbles.ogg", 50, TRUE);
         playsound(this, "sound/effects/light_flicker.ogg", 50, TRUE);
         await do_effect(user);
@@ -62,7 +63,7 @@ public partial class obj_item_slimecross_charged_grey : obj_item_slimecross_char
     public override async DmTask do_effect(mob user = null)
     {
         Dm.@new<obj_item_slimepotion_slime_reviver>(get_turf(user));
-        user.visible_message(span_notice(I18n.T("[] distills into a potion!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.distills_into_a_potion, this)));
         await base.do_effect(user);
     }
 }
@@ -90,7 +91,7 @@ public partial class obj_item_slimecross_charged_purple : obj_item_slimecross_ch
     public override async DmTask do_effect(mob user = null)
     {
         Dm.@new<obj_item_slimecrossbeaker_omnizine>(get_turf(user));
-        user.visible_message(span_notice(I18n.T("[] sparks, and floods with a regenerative solution!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.sparks_and_floods_with_a_regenerative_so, this)));
         await base.do_effect(user);
     }
 }
@@ -102,7 +103,7 @@ public partial class obj_item_slimecross_charged_blue : obj_item_slimecross_char
     public override async DmTask do_effect(mob user = null)
     {
         Dm.@new<obj_item_slimepotion_slime_chargedstabilizer>(get_turf(user));
-        user.visible_message(span_notice(I18n.T("[] distills into a potion!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.distills_into_a_potion, this)));
         await base.do_effect(user);
     }
 }
@@ -115,7 +116,7 @@ public partial class obj_item_slimecross_charged_metal : obj_item_slimecross_cha
     {
         Dm.@new<obj_item_stack_sheet_iron>(get_turf(user), 25);
         Dm.@new<obj_item_stack_sheet_plasteel>(get_turf(user), 10);
-        user.visible_message(span_notice(I18n.T("[] grows into a plethora of metals!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.grows_into_a_plethora_of_metals, this)));
         await base.do_effect(user);
     }
 }
@@ -127,7 +128,7 @@ public partial class obj_item_slimecross_charged_yellow : obj_item_slimecross_ch
     public override async DmTask do_effect(mob user = null)
     {
         Dm.@new<obj_item_stock_parts_power_store_cell_high_slime_hypercharged>(get_turf(user));
-        user.visible_message(span_notice(I18n.T("[] sparks violently, and swells with electric power!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.sparks_violently_and_swells_with_electri, this)));
         await base.do_effect(user);
     }
 }
@@ -139,7 +140,7 @@ public partial class obj_item_slimecross_charged_darkpurple : obj_item_slimecros
     public override async DmTask do_effect(mob user = null)
     {
         Dm.@new<obj_item_stack_sheet_mineral_plasma>(get_turf(user), 10);
-        user.visible_message(span_notice(I18n.T("[] produces a large amount of plasma!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.produces_a_large_amount_of_plasma, this)));
         await base.do_effect(user);
     }
 }
@@ -151,7 +152,7 @@ public partial class obj_item_slimecross_charged_darkblue : obj_item_slimecross_
     public override async DmTask do_effect(mob user = null)
     {
         Dm.@new<obj_item_slimepotion_spaceproof>(get_turf(user));
-        user.visible_message(span_notice(I18n.T("[] distills into a potion!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.distills_into_a_potion, this)));
         await base.do_effect(user);
     }
 }
@@ -168,7 +169,7 @@ public partial class obj_item_slimecross_charged_silver : obj_item_slimecross_ch
             object drink_type = get_random_drink();
             Dm.@new((System.Type)drink_type, get_turf(user));
         }
-        user.visible_message(span_notice(I18n.T("[] produces a party's worth of cake and drinks!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.produces_a_partys_worth_of_cake_and, this)));
         await base.do_effect(user);
     }
 }
@@ -180,7 +181,7 @@ public partial class obj_item_slimecross_charged_bluespace : obj_item_slimecross
     public override async DmTask do_effect(mob user = null)
     {
         Dm.@new<obj_item_stack_sheet_bluespace_crystal>(get_turf(user), 10);
-        user.visible_message(span_notice(I18n.T("[] produces several sheets of polycrystal!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.produces_several_sheets_of_polycrystal, this)));
         await base.do_effect(user);
     }
 }
@@ -192,7 +193,7 @@ public partial class obj_item_slimecross_charged_sepia : obj_item_slimecross_cha
     public override async DmTask do_effect(mob user = null)
     {
         Dm.@new<obj_item_camera_spooky>(get_turf(user));
-        user.visible_message(span_notice(I18n.T("[] flickers in a strange, ethereal manner, and produces a camera!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.flickers_in_a_strange_ethereal_manner_an, this)));
         await base.do_effect(user);
     }
 }
@@ -204,7 +205,7 @@ public partial class obj_item_slimecross_charged_cerulean : obj_item_slimecross_
     public override async DmTask do_effect(mob user = null)
     {
         Dm.@new<obj_item_slimepotion_enhancer_max>(get_turf(user));
-        user.visible_message(span_notice(I18n.T("[] distills into a potion!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.distills_into_a_potion, this)));
         await base.do_effect(user);
     }
 }
@@ -216,7 +217,7 @@ public partial class obj_item_slimecross_charged_pyrite : obj_item_slimecross_ch
     public override async DmTask do_effect(mob user = null)
     {
         Dm.@new<obj_item_stack_sheet_mineral_bananium>(get_turf(user), 10);
-        user.visible_message(span_warning(I18n.T("[] solidifies with a horrifying banana stench!", this)));
+        user.visible_message(span_warning(I18n.T(Tx.solidifies_with_a_horrifying_banana_sten, this)));
         await base.do_effect(user);
     }
 }
@@ -228,7 +229,7 @@ public partial class obj_item_slimecross_charged_red : obj_item_slimecross_charg
     public override async DmTask do_effect(mob user = null)
     {
         Dm.@new<obj_item_slimepotion_lavaproof>(get_turf(user));
-        user.visible_message(span_notice(I18n.T("[] distills into a potion!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.distills_into_a_potion, this)));
         await base.do_effect(user);
     }
 }
@@ -242,16 +243,16 @@ public partial class obj_item_slimecross_charged_green : obj_item_slimecross_cha
         mob_living_carbon_human human_user = user as mob_living_carbon_human;
         if (!(human_user is mob_living_carbon_human))
         {
-            to_chat(user, span_warning(I18n.T("You must be a humanoid to use this!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_must_be_a_humanoid_to_use)));
             return;
         }
         DmList choice_list = Dm.list();
         foreach (Type species_type in Dm.each_cast<Type>(subtypesof(typeof(datum_species_jelly))))
             choice_list[Dm.initial(species_type, (datum_species s) => s.name)] = species_type;
-        object racechoice = await tgui_input_list(human_user, I18n.T("Choose your slime subspecies"), I18n.T("Slime Selection"), sort_list(choice_list) as DmList);
+        object racechoice = await tgui_input_list(human_user, I18n.T(Tx.choose_your_slime_subspecies), I18n.T(Tx.slime_selection), sort_list(choice_list) as DmList);
         if (racechoice == null)
         {
-            to_chat(user, span_notice(I18n.T("You decide not to become a slime for now.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_decide_not_to_become_a_slime)));
             return;
         }
         if (!Dm.truthy(await user.can_perform_action(this)))
@@ -261,11 +262,11 @@ public partial class obj_item_slimecross_charged_green : obj_item_slimecross_cha
         // leaves the body as it is and keeps the extract (with the black extract's fizzle) until the species is ported.
         if (chosen != null && InertSeam.IsInertType(chosen))
         {
-            visible_message(span_notice(I18n.T("[] fizzes uselessly.", this)));
+            visible_message(span_notice(I18n.T(Tx.fizzes_uselessly, this)));
             return;
         }
         human_user.set_species(chosen, icon_update: 1);
-        human_user.visible_message(span_warning(I18n.T("[] suddenly shifts form as [] dissolves into [] skin!", human_user, this, human_user.p_their())));
+        human_user.visible_message(span_warning(I18n.T(Tx.suddenly_shifts_form_as_dissolves_into_s, human_user, this, human_user.p_their())));
         await base.do_effect(user);
     }
 }
@@ -277,7 +278,7 @@ public partial class obj_item_slimecross_charged_pink : obj_item_slimecross_char
     public override async DmTask do_effect(mob user = null)
     {
         Dm.@new<obj_item_slimepotion_lovepotion>(get_turf(user));
-        user.visible_message(span_notice(I18n.T("[] distills into a potion!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.distills_into_a_potion, this)));
         await base.do_effect(user);
     }
 }
@@ -289,7 +290,7 @@ public partial class obj_item_slimecross_charged_gold : obj_item_slimecross_char
     public override async DmTask do_effect(mob user = null)
     {
         await DmTask.CompletedTask;
-        user.visible_message(span_warning(I18n.T("[] starts shuddering violently!", this)));
+        user.visible_message(span_warning(I18n.T(Tx.starts_shuddering_violently, this)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(startTimer)), 5 * SECONDS, file: "code/modules/research/xenobiology/crossbreeding/charged.dm", line: 201);
     }
 
@@ -302,14 +303,14 @@ public partial class obj_item_slimecross_charged_gold : obj_item_slimecross_char
     // tg: code/modules/research/xenobiology/crossbreeding/charged.dm:207
     public override object process(object seconds_per_tick = null, params object[] __extra)
     {
-        visible_message(span_warning(I18n.T("[] lets off a spark, and produces a living creature!", this)));
+        visible_message(span_warning(I18n.T(Tx.lets_off_a_spark_and_produces_a, this)));
         Dm.@new<obj_effect_particle_effect_sparks>(get_turf(this));
         playsound(get_turf(this), SFX_SPARKS, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
         create_random_mob(get_turf(this), HOSTILE_SPAWN);
         spawned++;
         if (spawned >= max_spawn)
         {
-            visible_message(span_warning(I18n.T("[] collapses into a puddle of goo.", this)));
+            visible_message(span_warning(I18n.T(Tx.collapses_into_a_puddle_of_goo, this)));
             qdel(this);
         }
         return null;
@@ -330,7 +331,7 @@ public partial class obj_item_slimecross_charged_oil : obj_item_slimecross_charg
     public override async DmTask do_effect(mob user = null)
     {
         await DmTask.CompletedTask;
-        user.visible_message(span_danger(I18n.T("[] begins to shake with rapidly increasing force!", this)));
+        user.visible_message(span_danger(I18n.T(Tx.begins_to_shake_with_rapidly_increasing, this)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(boom)), 5 * SECONDS, file: "code/modules/research/xenobiology/crossbreeding/charged.dm", line: 227);
     }
 
@@ -351,7 +352,7 @@ public partial class obj_item_slimecross_charged_black : obj_item_slimecross_cha
         mob_living_carbon_human experiment_subject = user as mob_living_carbon_human;
         if (!(experiment_subject is mob_living_carbon_human))
         {
-            balloon_alert(experiment_subject, I18n.T("incompatible biology!"));
+            balloon_alert(experiment_subject, I18n.T(Tx.incompatible_biology));
             return;
         }
         DmList allowed_species = Dm.list();
@@ -367,11 +368,11 @@ public partial class obj_item_slimecross_charged_black : obj_item_slimecross_cha
         // for the empty roll below (the extract fizzes and stays) until the species is ported.
         if (changed == null || InertSeam.IsInertType(changed))
         {
-            visible_message(span_notice(I18n.T("[] fizzes uselessly.", this)));
+            visible_message(span_notice(I18n.T(Tx.fizzes_uselessly, this)));
             return;
         }
         experiment_subject.set_species(changed, icon_update: TRUE);
-        to_chat(experiment_subject, span_danger(I18n.T("You feel very different!")));
+        to_chat(experiment_subject, span_danger(I18n.T(Tx.you_feel_very_different)));
         await base.do_effect(user);
     }
 }
@@ -383,7 +384,7 @@ public partial class obj_item_slimecross_charged_lightpink : obj_item_slimecross
     public override async DmTask do_effect(mob user = null)
     {
         Dm.@new<obj_item_slimepotion_peacepotion>(get_turf(user));
-        user.visible_message(span_notice(I18n.T("[] distills into a potion!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.distills_into_a_potion, this)));
         await base.do_effect(user);
     }
 }
@@ -394,7 +395,7 @@ public partial class obj_item_slimecross_charged_adamantine : obj_item_slimecros
     // tg: code/modules/research/xenobiology/crossbreeding/charged.dm:269
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_notice(I18n.T("[] produces a fully formed golem shell!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.produces_a_fully_formed_golem_shell, this)));
         // tg hands the species in the creator slot and the user in made_of, so the shell has no owner and its golem is free
         Dm.@new<obj_effect_mob_spawn_ghost_role_human_golem_servant>(get_turf(this), typeof(datum_species_golem), user);
         await base.do_effect(user);
@@ -407,7 +408,7 @@ public partial class obj_item_slimecross_charged_rainbow : obj_item_slimecross_c
     // tg: code/modules/research/xenobiology/crossbreeding/charged.dm:278
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_warning(I18n.T("[] swells and splits into three new slimes!", this)));
+        user.visible_message(span_warning(I18n.T(Tx.swells_and_splits_into_three_new_slimes, this)));
         for (int i = 1; i <= 3; i++)
             Dm.@new<mob_living_basic_slime_random>(get_turf(user));
         await base.do_effect(user);

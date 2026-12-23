@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_fishing_aquarium_fish_analyzer;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,7 +51,7 @@ public partial class obj_item_fish_analyzer : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("<b>Alt-Click</b> to access the Experiment Configuration UI")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_access_the_experiment_confi)));
         return dot;
     }
 
@@ -127,12 +128,12 @@ public partial class obj_item_fish_analyzer : obj_item
     {
         if (scanned_object == null)
         {
-            balloon_alert(user, I18n.T("no specimen data!"));
+            balloon_alert(user, I18n.T(Tx.no_specimen_data));
             return TRUE;
         }
         if (user is mob_living living && !specimen_in_reach(living))
         {
-            balloon_alert(user, I18n.T("specimen data lost!"));
+            balloon_alert(user, I18n.T(Tx.specimen_data_lost));
             unregister_scanned();
             return TRUE;
         }
@@ -153,7 +154,7 @@ public partial class obj_item_fish_analyzer : obj_item
             return await base.ui_status(user, state);
         if (scanned_object == null || !specimen_in_reach(living))
         {
-            balloon_alert(user, I18n.T("specimen data lost!"));
+            balloon_alert(user, I18n.T(Tx.specimen_data_lost));
             unregister_scanned();
             return UI_CLOSE;
         }

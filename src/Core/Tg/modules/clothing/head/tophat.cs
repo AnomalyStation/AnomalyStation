@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_head_tophat;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class obj_item_clothing_head_hats_tophat : obj_item_clothing_head
     {
         if (!(rabbit_cooldown <= world.time)) // !COOLDOWN_FINISHED(src, rabbit_cooldown)
         {
-            to_chat(magician, span_warning(I18n.T("You can't find another rabbit in []! Seems another hasn't gotten lost in there yet...", this)));
+            to_chat(magician, span_warning(I18n.T(Tx.you_cant_find_another_rabbit_in_seems, this)));
             return;
         }
 
@@ -43,18 +44,18 @@ public partial class obj_item_clothing_head_hats_tophat : obj_item_clothing_head
 
         if (prob(10))
         {
-            magician.visible_message(span_danger(I18n.T("[] taps [] with [], then reaches in and pulls out a bu- wait, those are bees!", magician, this, hitby_wand)), span_danger(I18n.T("You tap [] with your [] and pull out... <b>BEES!</b>", this, hitby_wand.name)));
+            magician.visible_message(span_danger(I18n.T(Tx.taps_with_then_reaches_in_and_pulls, magician, this, hitby_wand)), span_danger(I18n.T(Tx.you_tap_with_your_and_pull_out, this, hitby_wand.name)));
             float wait_how_many_bees_did_that_guy_pull_out_of_his_hat = rand(4, 8);
             for (float b = 1; b <= wait_how_many_bees_did_that_guy_pull_out_of_his_hat; b++)
             {
                 mob_living_basic_bee barry = Dm.@new<mob_living_basic_bee>(get_turf(magician));
                 if (prob(20))
-                    await barry.say(pick(I18n.T("BUZZ BUZZ"), I18n.T("PULLING A RABBIT OUT OF A HAT IS A TIRED TROPE"), I18n.T("I DIDN'T ASK TO BEE HERE")), forced: "bee hat");
+                    await barry.say(pick(I18n.T(Tx.buzz_buzz), I18n.T(Tx.pulling_a_rabbit_out_of_a_hat), I18n.T(Tx.i_didnt_ask_to_bee_here)), forced: "bee hat");
             }
         }
         else
         {
-            magician.visible_message(span_notice(I18n.T("[] taps [] with [], then reaches in and pulls out a bunny! Cute!", magician, this, hitby_wand)), span_notice(I18n.T("You tap [] with your [] and pull out a cute bunny!", this, hitby_wand.name)));
+            magician.visible_message(span_notice(I18n.T(Tx.taps_with_then_reaches_in_and_pulls_2, magician, this, hitby_wand)), span_notice(I18n.T(Tx.you_tap_with_your_and_pull_out_2, this, hitby_wand.name)));
             mob_living_basic_rabbit bunbun = Dm.@new<mob_living_basic_rabbit>(get_turf(magician));
             await bunbun.mob_try_pickup(magician as mob_living, instant: TRUE);
         }

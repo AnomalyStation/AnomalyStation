@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_weaponry_melee_energy;
 
 namespace Anomaly.Core.Tg;
 
@@ -65,7 +66,7 @@ public partial class obj_item_melee_energy : obj_item_melee
     {
         if (!HAS_TRAIT(this, TRAIT_TRANSFORM_ACTIVE))
             await attack_self(user);
-        user.visible_message(span_suicide(I18n.T("[] is [] []! It looks like [] trying to commit seppuku!", user, pick(I18n.T("slitting [] stomach open with", user.p_their()), I18n.T("falling on")), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_it_looks_like_trying_to_commit, user, pick(I18n.T(Tx.slitting_stomach_open_with, user.p_their()), I18n.T(Tx.falling_on)), this, user.p_theyre())));
         return Dm.bitor(BRUTELOSS, FIRELOSS);
     }
 
@@ -86,8 +87,8 @@ public partial class obj_item_melee_energy : obj_item_melee
 
         string in_mouth = "";
         if (ishuman(user) && user.get_item_by_slot(ITEM_SLOT_MASK) != null)
-            in_mouth = I18n.T(", barely missing [] nose", user.p_their());
-        object dot = span_rose(I18n.T("[] swings [] [][]. [] light[] [] [] in the process.", user, user.p_their(), name, in_mouth, user.p_They(), user.p_s(), user.p_their(), atom.name));
+            in_mouth = I18n.T(Tx.barely_missing_nose, user.p_their());
+        object dot = span_rose(I18n.T(Tx.swings_light_in_the_process, user, user.p_their(), name, in_mouth, user.p_They(), user.p_s(), user.p_their(), atom.name));
         playsound(loc, hitsound, get_clamped_volume(), TRUE, -1);
         add_fingerprint(user);
         return dot;
@@ -141,7 +142,7 @@ public partial class obj_item_melee_energy : obj_item_melee
         }
         tool_behaviour = Dm.truthy(active) ? TOOL_SAW : NONE; //Lets energy weapons cut trees. Also lets them do bonecutting surgery, which is kinda metal!
         if (user != null)
-            balloon_alert(user, I18n.T("[] []", name, Dm.truthy(active) ? I18n.T("enabled") : I18n.T("disabled")));
+            balloon_alert(user, I18n.T(Tx.text, name, Dm.truthy(active) ? I18n.T(Tx.enabled) : I18n.T(Tx.disabled)));
         playsound(this, Dm.truthy(active) ? Dm.resource("sound/items/weapons/saberon.ogg") : Dm.resource("sound/items/weapons/saberoff.ogg"), 35, TRUE);
         Waiting.NoSleep(set_light_on(active));
         update_appearance(UPDATE_ICON_STATE);
@@ -169,7 +170,7 @@ public partial class obj_item_melee_energy_axe : obj_item_melee_energy
     // tg: code/game/objects/items/weaponry/melee/energy.dm:172
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] swings [] towards [] head! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.swings_towards_head_it_looks_like_trying, user, this, user.p_their(), user.p_theyre())));
         return Dm.bitor(BRUTELOSS, FIRELOSS);
     }
 }
@@ -253,12 +254,12 @@ public partial class obj_item_melee_energy_sword_saber : obj_item_melee_energy_s
     {
         if (Dm.truthy(hacked))
         {
-            to_chat(user, span_warning(I18n.T("It's already fabulous!")));
+            to_chat(user, span_warning(I18n.T(Tx.its_already_fabulous)));
             return null;
         }
         hacked = TRUE;
         sword_color_icon = "rainbow";
-        to_chat(user, span_warning(I18n.T("RNBW_ENGAGE")));
+        to_chat(user, span_warning(I18n.T(Tx.rnbw_engage)));
         update_appearance(UPDATE_ICON_STATE);
         return null;
     }
@@ -286,7 +287,7 @@ public partial class obj_item_melee_energy_sword_saber_cyborg : obj_item_melee_e
         if (HAS_TRAIT(this, TRAIT_TRANSFORM_ACTIVE) && !Dm.truthy(await our_cell.use(hitcost)))
         {
             await attack_self(user);
-            to_chat(user, span_notice(I18n.T("It's out of charge!")));
+            to_chat(user, span_notice(I18n.T(Tx.its_out_of_charge)));
             return null;
         }
         return await base.attack__proc(target_mob, user, modifiers, attack_modifiers, __extra);
@@ -355,7 +356,7 @@ public partial class obj_item_melee_energy_sword_surplus : obj_item_melee_energy
         object dot = base.Initialize(mapload, __extra);
         RegisterSignal(this, COMSIG_TRANSFORMING_PRE_TRANSFORM, nameof(check_power));
         Waiting.NoSleep(AddElement(typeof(datum_element_examine_lore),
-            Dm.named("lore", I18n.T("This early iteration of the now infamous energy sword was, supposedly, a Waffle Corp prototype first trialed in a variety of armed conflicts around the interstellar frontier.<br><br>Unfortunately, the success rate of the platform, along with the survival rate of its users, was abysmally low. To make matters worse, initial overestimation of its effectiveness meant that by the time its myriad flaws reared their heads, production had already reached such a level that the company behind its manufacture would have to pay more to properly disassemble and dispose of the swords, than if they started offloading them onto markets of various legitimacy to try and recoup costs. Thus, the Iaito was 'born'.<br><br>As a consequence of its haphazard proliferation and its low market price compared to later, improved energy sword models, examples of the Iaito are typically found in the hands of various grunts, mooks, goons, criminals, wannabe assassins, lunatics, or those otherwise embroiled in a desperate struggle. If you're actually trying to kill someone with this sword, you may or may not fit into one or more of those categories."))));
+            Dm.named("lore", I18n.T(Tx.this_early_iteration_of_the_now_infamous))));
         return dot;
     }
 
@@ -364,11 +365,11 @@ public partial class obj_item_melee_energy_sword_surplus : obj_item_melee_energy
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(charge))
-            dot.Add(span_notice(I18n.T("[] has [] hits left before it must be recharged.", this, charge)));
+            dot.Add(span_notice(I18n.T(Tx.has_hits_left_before_it_must_be, this, charge)));
         else
-            dot.Add(span_warning(I18n.T("[] needs to be recharged.", this)));
+            dot.Add(span_warning(I18n.T(Tx.needs_to_be_recharged, this)));
 
-        dot.Add(span_info(I18n.T("You get the sense that this weapon isn't very effective unless you hit someone while they are exposed in some way, like attacking from behind or while they're staggered.")));
+        dot.Add(span_info(I18n.T(Tx.you_get_the_sense_that_this_weapon)));
         return dot;
     }
 
@@ -379,7 +380,7 @@ public partial class obj_item_melee_energy_sword_surplus : obj_item_melee_energy
 
         if (Dm.num(charge) < Dm.num(max_charge))
         {
-            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Recharge");
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.recharge);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -434,21 +435,21 @@ public partial class obj_item_melee_energy_sword_surplus : obj_item_melee_energy
 
         if (Dm.truthy(DOING_INTERACTION(user, DOAFTER_SOURCE_CHARGING_ESWORD)))
         {
-            user.balloon_alert(user, I18n.T("busy!"));
+            user.balloon_alert(user, I18n.T(Tx.busy));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
 
         if (charge <= max_charge)
         {
-            user.balloon_alert(user, I18n.T("attempting recharge..."));
+            user.balloon_alert(user, I18n.T(Tx.attempting_recharge));
             if (!Dm.truthy(await do_after(user, charge_time, target: this, extra_checks: Dm.@new<datum_callback>(this, nameof(do_jiggle), user), interaction_key: DOAFTER_SOURCE_CHARGING_ESWORD, cog_iconstate: "beat_the_heat")))
             {
-                user.balloon_alert(user, I18n.T("interrupted!"));
+                user.balloon_alert(user, I18n.T(Tx.interrupted));
                 return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
             }
         }
         charge = max_charge;
-        user.balloon_alert(user, I18n.T("recharge successful"));
+        user.balloon_alert(user, I18n.T(Tx.recharge_successful));
         playsound(this, Dm.resource("sound/machines/ping.ogg"), 40, TRUE);
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
     }
@@ -496,7 +497,7 @@ public partial class obj_item_melee_energy_sword_surplus : obj_item_melee_energy
         charge--;
         if (charge <= 0)
         {
-            user.balloon_alert(user, I18n.T("out of charge!"));
+            user.balloon_alert(user, I18n.T(Tx.out_of_charge));
             await attack_self(user);
         }
     }
@@ -507,7 +508,7 @@ public partial class obj_item_melee_energy_sword_surplus : obj_item_melee_energy
     {
         if (charge <= 0 && !HAS_TRAIT(this, TRAIT_TRANSFORM_ACTIVE))
         {
-            balloon_alert(user, I18n.T("no charge!"));
+            balloon_alert(user, I18n.T(Tx.no_charge));
             return COMPONENT_BLOCK_TRANSFORM;
         }
         return null;

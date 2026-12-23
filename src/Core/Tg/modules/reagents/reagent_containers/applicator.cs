@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_reagent_containers_applicator;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class obj_item_reagent_containers_applicator : obj_item_reagent_c
     {
         object dot = base.Initialize(mapload, __extra);
         if (Dm.truthy(((datum_reagents)reagents).total_volume) && Dm.truthy(rename_with_volume))
-            name = Dm.add(name, I18n.T(" ([]u)", ((datum_reagents)reagents).total_volume)) as string;
+            name = Dm.add(name, I18n.T(Tx.u, ((datum_reagents)reagents).total_volume)) as string;
         return dot;
     }
 
@@ -45,22 +46,22 @@ public partial class obj_item_reagent_containers_applicator : obj_item_reagent_c
         user.changeNext_move(CLICK_CD_MELEE);
         if (target_mob == user)
         {
-            target_mob.visible_message(span_notice(I18n.T("[] attempts to [] [].", user, apply_method, this)));
+            target_mob.visible_message(span_notice(I18n.T(Tx.attempts_to, user, apply_method, this)));
             if (Dm.truthy(self_delay))
             {
                 if (!Dm.truthy(await do_after(user, self_delay, target_mob)))
                     return ITEM_INTERACT_BLOCKING;
             }
-            to_chat(target_mob, span_notice(I18n.T("You [] [].", apply_method, this)));
+            to_chat(target_mob, span_notice(I18n.T(Tx.you, apply_method, this)));
             await on_consumption(user, user, modifiers);
             return ITEM_INTERACT_SUCCESS;
         }
 
-        target_mob.visible_message(span_danger(I18n.T("[] attempts to force [] to [] [].", user, target_mob, apply_method, this)), span_userdanger(I18n.T("[] attempts to force you to [] [].", user, apply_method, this)));
+        target_mob.visible_message(span_danger(I18n.T(Tx.attempts_to_force_to, user, target_mob, apply_method, this)), span_userdanger(I18n.T(Tx.attempts_to_force_you_to, user, apply_method, this)));
         if (!Dm.truthy(await do_after(user, CHEM_INTERACT_DELAY(application_delay, user), target_mob)))
             return ITEM_INTERACT_BLOCKING;
 
-        target_mob.visible_message(span_danger(I18n.T("[] forces [] to [] [].", user, target_mob, apply_method, this)), span_userdanger(I18n.T("[] forces you to [] [].", user, apply_method, this)));
+        target_mob.visible_message(span_danger(I18n.T(Tx.forces_to, user, target_mob, apply_method, this)), span_userdanger(I18n.T(Tx.forces_you_to, user, apply_method, this)));
         await on_consumption(target_mob, user, modifiers);
         return ITEM_INTERACT_SUCCESS;
     }

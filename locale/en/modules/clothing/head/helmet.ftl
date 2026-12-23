@@ -1,0 +1,11 @@
+is-in-the-way-remove-it-first = { $a1 } is in the way, remove it first!
+secure-first = Secure { $a1 } first!
+you-add-to = You add { $a1 } to { $a2 }.
+straps = { $a1 } straps...
+loosening = loosening
+tightening = tightening
+straps-2 = { $a1 } straps
+tightened = tightened
+loosened = loosened
+visor-flipped = visor flipped
+looses-a-bit-of-its-shimmer-and = { $a1 } looses a bit of its shimmer and glossiness...

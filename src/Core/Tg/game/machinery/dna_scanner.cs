@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_dna_scanner;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,7 +38,7 @@ public partial class obj_machinery_dna_scannernew : obj_machinery
     {
         object dot = await base.examine(user, __extra);
         if (in_range(user, this) || isobserver(user))
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads: Radiation pulse accuracy increased by factor <b>[]</b>.<br>Radiation pulse damage decreased by factor <b>[]</b>.", Dm.pow(precision_coeff, 2), Dm.pow(damage_coeff, 2))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_radiation_pulse, Dm.pow(precision_coeff, 2), Dm.pow(damage_coeff, 2))));
         return dot;
     }
 
@@ -74,7 +75,7 @@ public partial class obj_machinery_dna_scannernew : obj_machinery
     {
         if (Dm.truthy(panel_open))
         {
-            to_chat(user, span_notice(I18n.T("Close the maintenance panel first.")));
+            to_chat(user, span_notice(I18n.T(Tx.close_the_maintenance_panel_first)));
             return;
         }
 
@@ -86,7 +87,7 @@ public partial class obj_machinery_dna_scannernew : obj_machinery
 
         else if (Dm.truthy(locked))
         {
-            to_chat(user, span_notice(I18n.T("The bolts are locked down, securing the door shut.")));
+            to_chat(user, span_notice(I18n.T(Tx.the_bolts_are_locked_down_securing_the)));
             return;
         }
 
@@ -105,16 +106,16 @@ public partial class obj_machinery_dna_scannernew : obj_machinery
             await open_machine();
 
         user.change_next_special_move(CLICK_CD_BREAKOUT);
-        user.visible_message(span_notice(I18n.T("You see [] kicking against the door of []!", user, this)),
-            span_notice(I18n.T("You lean on the back of [] and start pushing the door open... (this will take about [].)", this, DisplayTimeText(breakout_time))),
-            span_hear(I18n.T("You hear a metallic creaking from [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.you_see_kicking_against_the_door_of, user, this)),
+            span_notice(I18n.T(Tx.you_lean_on_the_back_of_and, this, DisplayTimeText(breakout_time))),
+            span_hear(I18n.T(Tx.you_hear_a_metallic_creaking_from, this)));
         if (Dm.truthy(await do_after(user, breakout_time, target: this)))
         {
             if (user == null || IS_UNCONSCIOUS_OR_CRIT(user) || user.loc != this || Dm.truthy(state_open) || !Dm.truthy(locked) || HAS_TRAIT(user, TRAIT_PRIMITIVE) || user.ai_controller != null)
                 return null;
             locked = FALSE;
-            user.visible_message(span_warning(I18n.T("[] successfully broke out of []!", user, this)),
-                span_notice(I18n.T("You successfully break out of []!", this)));
+            user.visible_message(span_warning(I18n.T(Tx.successfully_broke_out_of, user, this)),
+                span_notice(I18n.T(Tx.you_successfully_break_out_of, this)));
             await open_machine();
         }
         return null;
@@ -177,7 +178,7 @@ public partial class obj_machinery_dna_scannernew : obj_machinery
             if (Dm.num(message_cooldown) <= world.time)
             {
                 message_cooldown = world.time + 50;
-                to_chat(user, span_warning(I18n.T("[]'s door won't budge!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.s_door_wont_budge, this)));
             }
             return null;
         }

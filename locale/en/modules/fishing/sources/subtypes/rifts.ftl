@@ -1,0 +1,10 @@
+s-tendrils-lash-out-and-pull-on = { $a1 }'s tendrils lash out and pull on { $a2 }'s { $a3 }, ripping it clean off and throwing it towards itself!
+tendrils-lash-out-from-and-greedily-drag = Tendrils lash out from { $a1 } and greedily drag { $a2 } inwards. You're probably never seeing { $a3 } again.
+a-is-snatched-up-from-beneath-the = A { $a1 } is snatched up from beneath the eldritch depths of { $a2 }!
+reels-in-catching-a-glimpse-into-the = { $a1 } reels { $a2 } { $a3 } in, catching a glimpse into the world beyond!
+you-catch-a-glimpse-into-the-workings = You catch.. a glimpse into the workings of the Mansus itself!
+you-glimpse-something-fairly-uninteresti = You glimpse something fairly uninteresting.
+text = { $a1 } { $a2 }
+you-hear-a-whisper = You hear a whisper...
+the-higher-i-rise-the-more-i = THE HIGHER I RISE, THE MORE I FISH.
+your-infused-rod-improves-your-knowledge = Your infused rod improves your knowledge gain!

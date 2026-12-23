@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_guillotine;
 
 namespace Anomaly.Core.Tg;
 
@@ -75,20 +76,20 @@ public partial class obj_structure_guillotine : obj_structure
         {
             if (blade_sharpness == GUILLOTINE_BLADE_MAX_SHARP)
             {
-                to_chat(user, span_warning(I18n.T("The guillotine is already fully repaired!")));
+                to_chat(user, span_warning(I18n.T(Tx.the_guillotine_is_already_fully_repaired)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            to_chat(user, span_notice(I18n.T("You start repairing the guillotine with the plasteel...")));
+            to_chat(user, span_notice(I18n.T(Tx.you_start_repairing_the_guillotine_with)));
             if (!Dm.truthy(await do_after(user, 100, target: user)))
             {
-                to_chat(user, span_notice(I18n.T("You stop repairing the guillotine with the plasteel.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_stop_repairing_the_guillotine_with_t)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             blade_sharpness = Math.Min(GUILLOTINE_BLADE_MAX_SHARP, blade_sharpness + 3);
             await plasteel.use(1);
-            to_chat(user, span_notice(I18n.T("You repair the guillotine with the plasteel.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_repair_the_guillotine_with_the_plast)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -100,13 +101,13 @@ public partial class obj_structure_guillotine : obj_structure
 
             if (blade_status != GUILLOTINE_BLADE_RAISED)
             {
-                to_chat(user, span_warning(I18n.T("You need to raise the blade in order to sharpen it!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_to_raise_the_blade_in)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (blade_sharpness == GUILLOTINE_BLADE_MAX_SHARP)
             {
-                to_chat(user, span_warning(I18n.T("The blade is sharp enough!")));
+                to_chat(user, span_warning(I18n.T(Tx.the_blade_is_sharp_enough)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -118,8 +119,8 @@ public partial class obj_structure_guillotine : obj_structure
             }
 
             blade_status = GUILLOTINE_BLADE_RAISED;
-            user.visible_message(span_notice(I18n.T("[] sharpens the large blade of the guillotine.", user)),
-                span_notice(I18n.T("You sharpen the large blade of the guillotine.")));
+            user.visible_message(span_notice(I18n.T(Tx.sharpens_the_large_blade_of_the_guilloti, user)),
+                span_notice(I18n.T(Tx.you_sharpen_the_large_blade_of_the)));
             blade_sharpness += 1;
             playsound(this, Dm.resource("sound/items/unsheath.ogg"), 100, TRUE);
             return ITEM_INTERACT_SUCCESS;
@@ -133,24 +134,24 @@ public partial class obj_structure_guillotine : obj_structure
     {
         DmList dot = await base.examine(user, __extra) as DmList ?? Dm.list();
 
-        string msg = I18n.T("It is []", Dm.truthy(anchored) ? I18n.T("wrenched to the floor.") : I18n.T("unsecured. A wrench should fix that."));
+        string msg = I18n.T(Tx.it_is, Dm.truthy(anchored) ? I18n.T(Tx.wrenched_to_the_floor) : I18n.T(Tx.unsecured_a_wrench_should_fix_that));
 
         if (blade_status == GUILLOTINE_BLADE_RAISED)
         {
-            msg += I18n.T(" The blade is raised, ready to fall, and");
+            msg += I18n.T(Tx.the_blade_is_raised_ready_to_fall);
 
             if (blade_sharpness >= GUILLOTINE_DECAP_MIN_SHARP)
-                msg += I18n.T(" looks sharp enough to decapitate without any resistance.");
+                msg += I18n.T(Tx.looks_sharp_enough_to_decapitate_without);
             else
-                msg += I18n.T(" doesn't look particularly sharp. Perhaps a whetstone can be used to sharpen it.");
+                msg += I18n.T(Tx.doesnt_look_particularly_sharp_perhaps_a);
         }
         else
-            msg += I18n.T("The blade is hidden inside the stocks.");
+            msg += I18n.T(Tx.the_blade_is_hidden_inside_the_stocks);
 
         Dm.append(dot, span_notice(msg));
 
         if (LAZYLEN(buckled_mobs) > 0)
-            Dm.append(dot, span_notice(I18n.T("Someone appears to be strapped in. You can help them out, or you can harm them by activating the guillotine.")));
+            Dm.append(dot, span_notice(I18n.T(Tx.someone_appears_to_be_strapped_in_you)));
         return dot;
     }
 
@@ -178,8 +179,8 @@ public partial class obj_structure_guillotine : obj_structure
             {
                 if (Dm.truthy((user as mob_living)?.combat_mode))
                 {
-                    user.visible_message(span_warning(I18n.T("[] begins to pull the lever!", user)),
-                        span_warning(I18n.T("You begin to the pull the lever.")));
+                    user.visible_message(span_warning(I18n.T(Tx.begins_to_pull_the_lever, user)),
+                        span_warning(I18n.T(Tx.you_begin_to_the_pull_the_lever)));
                     current_action = GUILLOTINE_ACTION_INUSE;
 
                     if (Dm.truthy(await do_after(user, GUILLOTINE_ACTIVATE_DELAY, target: this)) && blade_status == GUILLOTINE_BLADE_RAISED)
@@ -285,19 +286,19 @@ public partial class obj_structure_guillotine : obj_structure
     {
         if (!Dm.truthy(anchored))
         {
-            to_chat(usr, span_warning(I18n.T("[] needs to be wrenched to the floor!", this)));
+            to_chat(usr, span_warning(I18n.T(Tx.needs_to_be_wrenched_to_the_floor, this)));
             return FALSE;
         }
 
         if (!ishuman(M))
         {
-            to_chat(usr, span_warning(I18n.T("It doesn't look like [] can fit into this properly!", M.p_they())));
+            to_chat(usr, span_warning(I18n.T(Tx.it_doesnt_look_like_can_fit_into, M.p_they())));
             return FALSE; // Can't decapitate non-humans
         }
 
         if (blade_status != GUILLOTINE_BLADE_RAISED)
         {
-            to_chat(usr, span_warning(I18n.T("You need to raise the blade before buckling someone in!")));
+            to_chat(usr, span_warning(I18n.T(Tx.you_need_to_raise_the_blade_before)));
             return FALSE;
         }
 
@@ -354,7 +355,7 @@ public partial class obj_structure_guillotine : obj_structure
         if (LAZYLEN(buckled_mobs) > 0)
         {
             if (!Dm.truthy(silent))
-                to_chat(user, span_warning(I18n.T("Can't unfasten, someone's strapped in!")));
+                to_chat(user, span_warning(I18n.T(Tx.cant_unfasten_someones_strapped_in)));
             return FAILED_UNFASTEN;
         }
 

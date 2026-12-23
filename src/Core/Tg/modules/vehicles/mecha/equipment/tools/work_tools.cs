@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha_equipment_tools_work_tools;
 
 namespace Anomaly.Core.Tg;
 
@@ -66,9 +67,9 @@ public partial class obj_item_mecha_parts_mecha_equipment_hydraulic_clamp : obj_
                 }
             }
             if (have_ammo)
-                to_chat(source, I18n.T("No further supplies can be provided to [].", M));
+                to_chat(source, I18n.T(Tx.no_further_supplies_can_be_provided_to, M));
             else
-                to_chat(source, I18n.T("No providable supplies found in cargo hold"));
+                to_chat(source, I18n.T(Tx.no_providable_supplies_found_in_cargo_ho));
             return null;
         }
 
@@ -85,16 +86,16 @@ public partial class obj_item_mecha_parts_mecha_equipment_hydraulic_clamp : obj_
             obj clamptarget = target as obj;
             if (Dm.truthy(clamptarget.anchored))
             {
-                to_chat(source, Dm.text("[][]", icon2html(this, source), span_warning(I18n.T("[] is firmly secured!", target))));
+                to_chat(source, Dm.text("[][]", icon2html(this, source), span_warning(I18n.T(Tx.is_firmly_secured, target))));
                 return null;
             }
             if (Dm.num(workmech.cargo_hold.contents.Count) >= Dm.num(workmech.cargo_hold.cargo_capacity))
             {
-                to_chat(source, Dm.text("[][]", icon2html(this, source), span_warning(I18n.T("Not enough room in cargo compartment!"))));
+                to_chat(source, Dm.text("[][]", icon2html(this, source), span_warning(I18n.T(Tx.not_enough_room_in_cargo_compartment))));
                 return null;
             }
             playsound(chassis, clampsound, 50, FALSE, -6);
-            chassis.visible_message(span_notice(I18n.T("[] lifts [] and starts to load it into cargo compartment.", chassis, target)));
+            chassis.visible_message(span_notice(I18n.T(Tx.lifts_and_starts_to_load_it_into, chassis, target)));
             await clamptarget.set_anchored(TRUE);
             if (!Dm.truthy(await do_after_cooldown(target, source, flags: Dm.bitor(MECH_DO_AFTER_DIR_CHANGE_FLAG, MECH_DO_AFTER_ADJACENCY_FLAG))))
             {
@@ -105,7 +106,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_hydraulic_clamp : obj_
             await clamptarget.forceMove(workmech.cargo_hold);
             if (chassis.ore_box == null && istype(clamptarget, typeof(obj_structure_ore_box)))
                 chassis.ore_box = clamptarget as obj_structure_ore_box;
-            to_chat(source, Dm.text("[][]", icon2html(this, source), span_notice(I18n.T("[] successfully loaded.", target))));
+            to_chat(source, Dm.text("[][]", icon2html(this, source), span_notice(I18n.T(Tx.successfully_loaded, target))));
             log_message(Dm.text("Loaded []. Cargo compartment capacity: []", clamptarget, workmech.cargo_hold.cargo_capacity - workmech.cargo_hold.contents.len), LOG_MECHA);
             return await base.action(source, target, modifiers);
         }
@@ -121,13 +122,13 @@ public partial class obj_item_mecha_parts_mecha_equipment_hydraulic_clamp : obj_
         {
             await step_away(victim, chassis);
             if (Dm.truthy(killer_clamp))
-                target.visible_message(span_danger(I18n.T("[] tosses [] like a piece of paper!", chassis, target)),
-                    span_userdanger(I18n.T("[] tosses you like a piece of paper!", chassis)));
+                target.visible_message(span_danger(I18n.T(Tx.tosses_like_a_piece_of_paper, chassis, target)),
+                    span_userdanger(I18n.T(Tx.tosses_you_like_a_piece_of_paper, chassis)));
             else
             {
-                to_chat(source, Dm.text("[][]", icon2html(this, source), span_notice(I18n.T("You push [] out of the way.", target))));
-                chassis.visible_message(span_notice(I18n.T("[] pushes [] out of the way.", chassis, target)),
-                    span_notice(I18n.T("[] pushes you aside.", chassis)));
+                to_chat(source, Dm.text("[][]", icon2html(this, source), span_notice(I18n.T(Tx.you_push_out_of_the_way, target))));
+                chassis.visible_message(span_notice(I18n.T(Tx.pushes_out_of_the_way, chassis, target)),
+                    span_notice(I18n.T(Tx.pushes_you_aside, chassis)));
             }
             return await base.action(source, target, modifiers);
         }
@@ -154,16 +155,16 @@ public partial class obj_item_mecha_parts_mecha_equipment_hydraulic_clamp : obj_
             if (torn_off)
             {
                 playsound(this, get_dismember_sound(), 80, TRUE);
-                carbon_victim.visible_message(span_danger(I18n.T("[] rips []'s arms off!", chassis, carbon_victim)),
-                    span_userdanger(I18n.T("[] rips your arms off!", chassis)));
+                carbon_victim.visible_message(span_danger(I18n.T(Tx.rips_s_arms_off, chassis, carbon_victim)),
+                    span_userdanger(I18n.T(Tx.rips_your_arms_off, chassis)));
                 log_combat(source, carbon_victim, "removed both arms with a real clamp,", Dm.text("[]", name), Dm.text("(COMBAT MODE: [] (DAMTYPE: [])", uppertext(source.combat_mode), uppertext(damtype)));
                 return await base.action(source, target, modifiers);
             }
         }
         float armor_check = Math.Clamp(Dm.num(victim.run_armor_check(null, MELEE)) / 3, 0, 100); //our target only benefits from a third of their armor. Because it's a huge ass clamp
-        victim.visible_message(span_danger(I18n.T("[] squeezes []!", chassis, victim)),
-            span_userdanger(I18n.T("[] squeezes you!", chassis)),
-            span_hear(I18n.T("You hear something crack.")));
+        victim.visible_message(span_danger(I18n.T(Tx.squeezes, chassis, victim)),
+            span_userdanger(I18n.T(Tx.squeezes_you, chassis)),
+            span_hear(I18n.T(Tx.you_hear_something_crack)));
         log_combat(source, victim, "attacked", Dm.text("[]", name), Dm.text("(Combat mode: []) (DAMTYPE: [])", Dm.truthy(source.combat_mode) ? "On" : "Off", uppertext(damtype)));
         float final_damage = isalien(victim) ? clamp_damage * 3 : clamp_damage;
         await chassis.do_attack_animation(victim);
@@ -221,13 +222,13 @@ public partial class obj_item_mecha_parts_mecha_equipment_extinguisher : obj_ite
         obj_structure_reagent_dispensers_watertank refill_source = Dm.locate<obj_structure_reagent_dispensers_watertank>(in_front);
         if (refill_source == null)
         {
-            to_chat(user, span_notice(I18n.T("Refill failed. No compatible tank found.")));
+            to_chat(user, span_notice(I18n.T(Tx.refill_failed_no_compatible_tank_found)));
             return;
         }
         datum_reagents source_reagents = refill_source.reagents as datum_reagents;
         if (!Dm.truthy(source_reagents?.total_volume))
         {
-            to_chat(user, span_notice(I18n.T("Refill failed. Source tank empty.")));
+            to_chat(user, span_notice(I18n.T(Tx.refill_failed_source_tank_empty)));
             return;
         }
 
@@ -367,7 +368,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_rcd : obj_item_mecha_p
             return null;
         if (Dm.num(get_dist(chassis, target)) > RCD_RANGE)
         {
-            balloon_alert(source, I18n.T("out of range!"));
+            balloon_alert(source, I18n.T(Tx.out_of_range));
             return null;
         }
         initial_location = chassis.loc;
@@ -392,28 +393,28 @@ public partial class obj_item_mecha_parts_mecha_equipment_ripleyupgrade : obj_it
     {
         if (mecha.type != typeof(obj_vehicle_sealed_mecha_ripley))
         {
-            to_chat(user, span_warning(I18n.T("This conversion kit can only be applied to APLU MK-I models.")));
+            to_chat(user, span_warning(I18n.T(Tx.this_conversion_kit_can_only_be_applied)));
             return FALSE;
         }
         obj_vehicle_sealed_mecha_ripley workmech = mecha as obj_vehicle_sealed_mecha_ripley;
         if (workmech.cargo_hold != null && Dm.truthy(LAZYLEN(workmech.cargo_hold.contents)))
         {
-            to_chat(user, span_warning(I18n.T("[]'s cargo hold must be empty before this conversion kit can be applied.", mecha)));
+            to_chat(user, span_warning(I18n.T(Tx.s_cargo_hold_must_be_empty_before, mecha)));
             return FALSE;
         }
         if (!Dm.truthy(Dm.bitand(mecha.mecha_flags, PANEL_OPEN))) //non-removable upgrade, so lets make sure the pilot or owner has their say.
         {
-            to_chat(user, span_warning(I18n.T("[] panel must be open in order to allow this conversion kit.", mecha)));
+            to_chat(user, span_warning(I18n.T(Tx.panel_must_be_open_in_order_to, mecha)));
             return FALSE;
         }
         if (Dm.truthy(LAZYLEN(mecha.occupants))) //We're actually making a new mech and swapping things over, it might get weird if players are involved
         {
-            to_chat(user, span_warning(I18n.T("[] must be unoccupied before this conversion kit can be applied.", mecha)));
+            to_chat(user, span_warning(I18n.T(Tx.must_be_unoccupied_before_this_conversio, mecha)));
             return FALSE;
         }
         if (mecha.cell == null) //Turns out things break if the cell is missing
         {
-            to_chat(user, span_warning(I18n.T("The conversion process requires a cell installed.")));
+            to_chat(user, span_warning(I18n.T(Tx.the_conversion_process_requires_a_cell_i)));
             return FALSE;
         }
         return TRUE;
@@ -486,7 +487,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_ripleyupgrade_paddy : 
     {
         if (Dm.truthy(mecha.equip_by_category[MECHA_L_ARM]) || Dm.truthy(mecha.equip_by_category[MECHA_R_ARM])) //Paddys can't use RIPLEY-type equipment
         {
-            to_chat(user, span_warning(I18n.T("This kit cannot be applied with hardpoint equipment attached.")));
+            to_chat(user, span_warning(I18n.T(Tx.this_kit_cannot_be_applied_with_hardpoin)));
             return FALSE;
         }
         return base.can_attach(mecha, attach_right, user);

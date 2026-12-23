@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_client_client_procs_click;
 
 namespace Anomaly.Core.Tg;
 
@@ -73,17 +74,17 @@ public partial class client : datum
 
             if (Dm.gt(clicklimiter[MINUTE_COUNT], mcl))
             {
-                string msg = I18n.T("Your previous click was ignored because you've done too many in a minute.");
+                string msg = I18n.T(Tx.your_previous_click_was_ignored_because);
                 if (!Dm.eq(minute, clicklimiter[ADMINSWARNED_AT])) //only one admin message per-minute. (if they spam the admins can just boot/ban them)
                 {
                     clicklimiter[ADMINSWARNED_AT] = minute;
 
-                    msg += I18n.T(" Administrators have been informed.");
+                    msg += I18n.T(Tx.administrators_have_been_informed);
                     // tg: :900-903  the aimbot notice is for BYOND's middle click exploit (and writes a database note)
                     log_game(Dm.text("[] Has hit the per-minute click limit of [] clicks in a given game minute", key_name(this), mcl));
                     message_admins(Dm.text("[] [] Has hit the per-minute click limit of [] clicks in a given game minute", ADMIN_LOOKUPFLW(usr), ADMIN_KICK(usr), mcl));
                 }
-                to_chat(this, span_danger(I18n.T("[]", msg)));
+                to_chat(this, span_danger(I18n.T(Tx.text, msg)));
                 return;
             }
         }
@@ -105,7 +106,7 @@ public partial class client : datum
 
             if (Dm.gt(clicklimiter[SECOND_COUNT], scl))
             {
-                to_chat(this, span_danger(I18n.T("Your previous click was ignored because you've done too many in a second")));
+                to_chat(this, span_danger(I18n.T(Tx.your_previous_click_was_ignored_because_2)));
                 return;
             }
         }

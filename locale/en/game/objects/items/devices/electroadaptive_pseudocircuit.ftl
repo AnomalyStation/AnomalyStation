@@ -1,0 +1,9 @@
+it-has-material-for-circuit-use-the = It has material for <b>{ $a1 }</b> circuit{ $a2 }. Use the pseudocircuit on existing circuits to gain material.
+serves-as-a-substitute-for-fire-air = Serves as a substitute for <b>fire/air alarm</b>, <b>firelock</b>, and <b>APC</b> electronics.
+it-can-also-be-used-on-an = It can also be used on an APC with no power cell to <b>fabricate a low-capacity cell</b> at a high power cost.
+you-need-a-power-cell-installed-for = You need a power cell installed for that.
+needs-some-time-to-recharge-first = { $a1 } needs some time to recharge first.
+you-dont-have-the-energy-for-that = You don't have the energy for that (you need { $a1 }.)
+you-need-more-material-use-on-existing = You need more material. Use { $a1 } on existing simple circuits to break them down.
+user-breaks-down-with = User breaks down { $a1 } with { $a2 }.
+you-recycle-into-it-now-has-material = You recycle { $a1 } into { $a2 }. It now has material for <b>{ $a3 }</b> circuits.

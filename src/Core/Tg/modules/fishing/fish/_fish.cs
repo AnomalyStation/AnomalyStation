@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_fishing_fish__fish;
 
 namespace Anomaly.Core.Tg;
 
@@ -123,17 +124,17 @@ public partial class obj_item_fish : obj_item
     {
         if (force == 0)
         {
-            user.visible_message(span_suicide(I18n.T("[] slaps []self with [], but nothing happens!", user, user.p_them(), this)));
+            user.visible_message(span_suicide(I18n.T(Tx.slaps_self_with_but_nothing_happens, user, user.p_them(), this)));
             return SHAME;
         }
-        user.visible_message(span_suicide(I18n.T("[] starts rapidly slapping []self with []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.starts_rapidly_slapping_self_with_it_loo, user, user.p_them(), this, user.p_theyre())));
         user.set_combat_mode(TRUE);
         ADD_TRAIT(user, TRAIT_COMBAT_MODE_LOCK, REF(this));
         await slapperoni(user, iteration: 1);
         REMOVE_TRAIT(user, TRAIT_COMBAT_MODE_LOCK, REF(this));
         if (user.stat == DEAD)
             return MANUAL_SUICIDE;
-        user.visible_message(span_suicide(I18n.T("[] slaps []self with [], but fails to go through with it!", user, user.p_them(), this)));
+        user.visible_message(span_suicide(I18n.T(Tx.slaps_self_with_but_fails_to_go, user, user.p_them(), this)));
         return SHAME;
     }
 
@@ -213,15 +214,15 @@ public partial class obj_item_fish : obj_item
     {
         if (tool is not obj_item_clothing_neck_stethoscope)
             return NONE;
-        user.balloon_alert_to_viewers(I18n.T("checking pulse"));
+        user.balloon_alert_to_viewers(I18n.T(Tx.checking_pulse));
         if (!Dm.truthy(await do_after(user, 2.5f * SECONDS, this)))
             return ITEM_INTERACT_FAILURE;
         // Sir... I'm afraid your fish is dying.
-        user.visible_message(span_notice(I18n.T("[] checks the pulse of [] with [].", user, this, tool)), span_notice(I18n.T("You check the pulse of [] with [].", this, tool)));
+        user.visible_message(span_notice(I18n.T(Tx.checks_the_pulse_of_with, user, this, tool)), span_notice(I18n.T(Tx.you_check_the_pulse_of_with, this, tool)));
         object warns = await get_health_warnings(user, always_deep: TRUE);
         if (!Dm.truthy(warns))
         {
-            to_chat(user, span_notice(I18n.T("[] appears to be perfectly healthy!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.appears_to_be_perfectly_healthy, this)));
             return ITEM_INTERACT_SUCCESS;
         }
         to_chat(user, warns);
@@ -235,19 +236,19 @@ public partial class obj_item_fish : obj_item
             return NONE;
         if (HAS_TRAIT(this, TRAIT_NODROP))
         {
-            balloon_alert(user, I18n.T("[] stuck to your hand!", p_theyre()));
+            balloon_alert(user, I18n.T(Tx.stuck_to_your_hand, p_theyre()));
             return ITEM_INTERACT_BLOCKING;
         }
-        balloon_alert(user, I18n.T("releasing fish..."));
+        balloon_alert(user, I18n.T(Tx.releasing_fish));
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, interacting_with)))
             return ITEM_INTERACT_BLOCKING;
-        balloon_alert(user, I18n.T("fish released"));
-        string goodbye_text = I18n.T("Bye bye [].", name);
+        balloon_alert(user, I18n.T(Tx.fish_released));
+        string goodbye_text = I18n.T(Tx.bye_bye, name);
         if (status == FISH_DEAD && !HAS_MIND_TRAIT(user, TRAIT_NAIVE))
-            goodbye_text = I18n.T("May [] rest in peace...", p_they());
-        user.visible_message(span_notice(I18n.T("[] releases [] into []", user, this, interacting_with)),
-            span_notice(I18n.T("You release [] into []. []", this, interacting_with, goodbye_text)),
-            span_notice(I18n.T("You hear a splash.")));
+            goodbye_text = I18n.T(Tx.may_rest_in_peace, p_they());
+        user.visible_message(span_notice(I18n.T(Tx.releases_into, user, this, interacting_with)),
+            span_notice(I18n.T(Tx.you_release_into, this, interacting_with, goodbye_text)),
+            span_notice(I18n.T(Tx.you_hear_a_splash)));
         released(interacting_with, user);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -396,7 +397,7 @@ public partial class obj_item_fish : obj_item
     {
         if (status == FISH_ALIVE && prob(50) && Dm.truthy(feeder.is_holding(this)) && Dm.truthy(await feeder.dropItemToGround(this)))
         {
-            to_chat(feeder, span_warning(I18n.T("[] slips out of your hands in pain!", this)));
+            to_chat(feeder, span_warning(I18n.T(Tx.slips_out_of_your_hands_in_pain, this)));
             turf target_turf = get_ranged_target_turf(get_turf(this) as atom, pick(GLOB.alldirs), 2) as turf;
             await throw_at(target_turf);
         }
@@ -520,18 +521,18 @@ public partial class obj_item_fish : obj_item
 
         if (!Dm.truthy(((datum_reagents)tool.reagents).total_volume))
         {
-            balloon_alert(user, I18n.T("[] is empty!", tool.name));
+            balloon_alert(user, I18n.T(Tx.is_empty, tool.name));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (status == FISH_DEAD)
         {
-            balloon_alert(user, I18n.T("[] []", name, HAS_MIND_TRAIT(user, TRAIT_NAIVE) ? I18n.T("isn't hungry") : I18n.T("is dead!")));
+            balloon_alert(user, I18n.T(Tx.text, name, HAS_MIND_TRAIT(user, TRAIT_NAIVE) ? I18n.T(Tx.isnt_hungry) : I18n.T(Tx.is_dead)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         await feed(tool.reagents as datum_reagents);
-        balloon_alert(user, I18n.T("fed []", name));
+        balloon_alert(user, I18n.T(Tx.fed, name));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -540,24 +541,24 @@ public partial class obj_item_fish : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(catcher_name) && Dm.truthy(catch_date))
-            Dm.append(ref dot, span_boldnicegreen(I18n.T("Caught by [] on [].", catcher_name, catch_date)));
+            Dm.append(ref dot, span_boldnicegreen(I18n.T(Tx.caught_by_on, catcher_name, catch_date)));
 
         if (HAS_MIND_TRAIT(user, TRAIT_EXAMINE_FISH) || HAS_TRAIT(loc, TRAIT_EXAMINE_FISH))
         {
-            Dm.append(ref dot, span_notice(I18n.T("[] [] cm long.", p_Theyre(), size)));
-            Dm.append(ref dot, span_notice(I18n.T("[] weigh[] [] [].", p_They(), p_s(), weight, span_tooltip(I18n.T("the standard unit of measurement for space age fish"), I18n.T("kiloclam")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.cm_long, p_Theyre(), size)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.weigh, p_They(), p_s(), weight, span_tooltip(I18n.T(Tx.the_standard_unit_of_measurement_for_spa), I18n.T(Tx.kiloclam)))));
 
             if (HAS_TRAIT(this, TRAIT_FISH_GENEGUNNED))
-                Dm.append(ref dot, span_warning(I18n.T("[] been edited by a fish genegun. []'ll die if edited again.", p_Theyve(), p_They())));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.been_edited_by_a_fish_genegun_ll, p_Theyve(), p_They())));
         }
 
         Dm.append(ref dot, await get_health_warnings(user, always_deep: FALSE));
 
         if (HAS_TRAIT(this, TRAIT_FISHING_BAIT))
-            Dm.append(ref dot, span_smallnoticeital(I18n.T("[] can be used as a fishing bait.", p_They())));
+            Dm.append(ref dot, span_smallnoticeital(I18n.T(Tx.can_be_used_as_a_fishing_bait, p_They())));
 
         if (Dm.truthy(bites_amount))
-            Dm.append(ref dot, span_warning(I18n.T("[] been bitten by someone.", p_Theyve())));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.been_bitten_by_someone, p_Theyve())));
         return dot;
     }
 
@@ -569,26 +570,26 @@ public partial class obj_item_fish : obj_item
         if (!HAS_MIND_TRAIT(user, TRAIT_EXAMINE_DEEPER_FISH) && !Dm.truthy(always_deep))
             return dot;
         if (status == FISH_DEAD)
-            return span_deadsay(I18n.T("[] [].", p_Theyre(), HAS_MIND_TRAIT(user, TRAIT_NAIVE) ? I18n.T("taking the big snooze") : I18n.T("dead")));
+            return span_deadsay(I18n.T(Tx.text_2, p_Theyre(), HAS_MIND_TRAIT(user, TRAIT_NAIVE) ? I18n.T(Tx.taking_the_big_snooze) : I18n.T(Tx.dead)));
 
         DmList warnings = Dm.list();
         if (Dm.truthy(get_starvation_mult()))
-            Dm.append(ref warnings, I18n.T("starving"));
+            Dm.append(ref warnings, I18n.T(Tx.starving));
         if (!HAS_TRAIT(this, TRAIT_FISH_STASIS) && !Dm.truthy(await proper_environment()))
-            Dm.append(ref warnings, I18n.T("drowning"));
+            Dm.append(ref warnings, I18n.T(Tx.drowning));
 
         float health_ratio = Dm.num(get_health_percentage());
         if (health_ratio >= 0 && health_ratio <= 0.25f)
-            Dm.append(ref warnings, I18n.T("dying"));
+            Dm.append(ref warnings, I18n.T(Tx.dying));
         else if (health_ratio >= 0.25f && health_ratio <= 0.5f)
-            Dm.append(ref warnings, I18n.T("very unhealthy"));
+            Dm.append(ref warnings, I18n.T(Tx.very_unhealthy));
         else if (health_ratio >= 0.5f && health_ratio <= 0.75f)
-            Dm.append(ref warnings, I18n.T("unhealthy"));
+            Dm.append(ref warnings, I18n.T(Tx.unhealthy));
         else if (health_ratio >= 0.75f && health_ratio <= 0.9f)
-            Dm.append(ref warnings, I18n.T("mostly healthy"));
+            Dm.append(ref warnings, I18n.T(Tx.mostly_healthy));
 
         if (Dm.truthy(length(warnings)))
-            Dm.append(ref dot, span_warning(I18n.T("[] [].", p_Theyre(), english_list(warnings))));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.text_2, p_Theyre(), english_list(warnings))));
 
         return dot;
     }
@@ -1168,7 +1169,7 @@ public partial class obj_item_fish : obj_item
         time_passed_on_safe_turf += Dm.num(seconds_per_tick) * SECONDS;
         if (time_passed_on_safe_turf >= (Dm.truthy(get_starvation_mult()) ? STARVING_FISH_SUBMERGING_THRESHOLD : FISH_SUBMERGING_THRESHOLD))
         {
-            visible_message(span_notice(I18n.T("[] disperses into \\the []", this, loc)), span_notice(I18n.T("You hear a splash.")));
+            visible_message(span_notice(I18n.T(Tx.disperses_into, this, loc)), span_notice(I18n.T(Tx.you_hear_a_splash)));
             released(loc);
         }
         return null;
@@ -1306,7 +1307,7 @@ public partial class obj_item_fish : obj_item
             await set_status(FISH_ALIVE);
         else
         {
-            balloon_alert_to_viewers(I18n.T("twitches for a moment!"));
+            balloon_alert_to_viewers(I18n.T(Tx.twitches_for_a_moment));
             animate(this, Dm.named("pixel_x", 1), Dm.named("time", 0.1f * SECONDS), Dm.named("loop", 2), Dm.named("flags", Dm.bitor(ANIMATION_RELATIVE, ANIMATION_PARALLEL)));
             animate(Dm.named("pixel_x", -1), Dm.named("flags", ANIMATION_RELATIVE));
         }
@@ -1319,12 +1320,12 @@ public partial class obj_item_fish : obj_item
     {
         if (injector.revive_type != SENTIENCE_ORGANIC)
         {
-            balloon_alert(user, I18n.T("invalid creature!"));
+            balloon_alert(user, I18n.T(Tx.invalid_creature));
             return null;
         }
         if (status != FISH_DEAD)
         {
-            balloon_alert(user, I18n.T("[] not dead!", p_theyre()));
+            balloon_alert(user, I18n.T(Tx.not_dead, p_theyre()));
             return null;
         }
         Waiting.NoSleep(set_status(FISH_ALIVE));
@@ -1909,12 +1910,12 @@ public partial class obj_item_fish : obj_item
         bool in_aquarium = loc != null && HAS_TRAIT(loc, TRAIT_IS_AQUARIUM);
         if (status == FISH_DEAD)
         {
-            to_chat(user, span_warning(I18n.T("You try to pet [], but [] motionless!", this, p_theyre())));
+            to_chat(user, span_warning(I18n.T(Tx.you_try_to_pet_but_motionless, this, p_theyre())));
             return FALSE;
         }
         if (!Dm.truthy(await proper_environment()))
         {
-            to_chat(user, span_warning(I18n.T("You try to pet [], but [] not feeling well!", this, p_theyre())));
+            to_chat(user, span_warning(I18n.T(Tx.you_try_to_pet_but_not_feeling, this, p_theyre())));
             return FALSE;
         }
 
@@ -1927,9 +1928,9 @@ public partial class obj_item_fish : obj_item
         if (Dm.truthy(Dm.bitand(fish_flags, FISH_FLAG_PETTED)))
         {
             if (Dm.truthy(in_aquarium))
-                to_chat(user, span_warning(I18n.T("[] runs away from your finger as you dip it into the water!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.runs_away_from_your_finger_as_you, this)));
             else
-                to_chat(user, span_warning(I18n.T("You try to pet [] but [] squirm[] away!", this, p_they(), p_s())));
+                to_chat(user, span_warning(I18n.T(Tx.you_try_to_pet_but_squirm_away, this, p_they(), p_s())));
             return FALSE;
         }
         if (HAS_TRAIT(this, TRAIT_FISH_ELECTROGENESIS) && GET_FISH_ELECTROGENESIS(this) > 15 * MEGA * JOULES)
@@ -1941,15 +1942,15 @@ public partial class obj_item_fish : obj_item
             if (Dm.truthy(in_aquarium))
             {
                 user.visible_message(
-                    span_warning(I18n.T("[] dances around before biting []!", this, user)),
-                    span_warning(I18n.T("[] dances around before biting you!", this)),
+                    span_warning(I18n.T(Tx.dances_around_before_biting, this, user)),
+                    span_warning(I18n.T(Tx.dances_around_before_biting_you, this)),
                     vision_distance: DEFAULT_MESSAGE_RANGE - 3);
             }
             else
             {
                 user.visible_message(
-                    span_warning(I18n.T("[] bites []'s hand!", this, user)),
-                    span_warning(I18n.T("You pet [] as you hold [], only for [] to happily bite back!", this, p_they(), p_them())),
+                    span_warning(I18n.T(Tx.bites_s_hand, this, user)),
+                    span_warning(I18n.T(Tx.you_pet_as_you_hold_only_for, this, p_they(), p_them())),
                     vision_distance: DEFAULT_MESSAGE_RANGE - 3);
             }
             object body_zone = pick(BODY_ZONE_R_ARM, BODY_ZONE_L_ARM);
@@ -1959,9 +1960,9 @@ public partial class obj_item_fish : obj_item
         else
         {
             if (Dm.truthy(in_aquarium))
-                to_chat(user, span_notice(I18n.T("[] dances around!", this)));
+                to_chat(user, span_notice(I18n.T(Tx.dances_around, this)));
             else
-                to_chat(user, span_notice(I18n.T("You pet [] as you hold [].", this, p_they())));
+                to_chat(user, span_notice(I18n.T(Tx.you_pet_as_you_hold, this, p_they())));
             await user.add_mood_event("petted_fish", typeof(datum_mood_event_fish_petting), this, Dm.num(HAS_MIND_TRAIT(user, TRAIT_MORBID)));
             playsound(this, Dm.resource("sound/items/weapons/thudswoosh.ogg"), 30, TRUE, -1);
         }

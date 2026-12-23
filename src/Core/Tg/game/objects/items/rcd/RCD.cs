@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_rcd_RCD;
 
 namespace Anomaly.Core.Tg;
 
@@ -95,7 +96,7 @@ public partial class obj_item_construction_rcd : obj_item_construction
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(construction_upgrades))
         {
-            Dm.append(ref dot, I18n.T("It has the following upgrades installed:"));
+            Dm.append(ref dot, I18n.T(Tx.it_has_the_following_upgrades_installed));
             if (Dm.truthy(Dm.bitand(construction_upgrades, RCD_UPGRADE_FRAMES)))
                 Dm.append(ref dot, Dm.initial(typeof(obj_item_rcd_upgrade_frames), (atom a) => a.name));
             if (Dm.truthy(Dm.bitand(construction_upgrades, RCD_UPGRADE_SIMPLE_CIRCUITS)))
@@ -127,7 +128,7 @@ public partial class obj_item_construction_rcd : obj_item_construction
         // COOLDOWN_FINISHED(src, destructive_scan_cooldown) (__DEFINES/cooldowns.dm:113), inline (rules 11.1 (a))
         if (!(destructive_scan_cooldown <= world.time))
         {
-            to_chat(user, span_warning(I18n.T("[] lets out a low buzz.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.lets_out_a_low_buzz, this)));
             return null;
         }
 
@@ -144,12 +145,12 @@ public partial class obj_item_construction_rcd : obj_item_construction
 
         if (!isopenturf(T)) // Oh fuck
         {
-            user.visible_message(span_suicide(I18n.T("[] is beating []self to death with []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_beating_self_to_death_with_it, user, user.p_them(), this, user.p_theyre())));
             return BRUTELOSS;
         }
 
         mode = RCD_TURF;
-        user.visible_message(span_suicide(I18n.T("[] sets the RCD to 'Wall' and points it down [] throat! It looks like [] trying to commit suicide!", user, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.sets_the_rcd_to_wall_and_points, user, user.p_their(), user.p_theyre())));
         if (Dm.truthy(await useResource(16, user))) // It takes 16 resources to construct a wall
         {
             object success = await T.rcd_act(user, this, Dm.list(Dm.kv(Dm.text("[]", RCD_DESIGN_MODE), RCD_TURF), Dm.kv(Dm.text("[]", RCD_DESIGN_PATH), typeof(turf_open_floor_plating_rcd))));
@@ -163,7 +164,7 @@ public partial class obj_item_construction_rcd : obj_item_construction
             return MANUAL_SUICIDE;
         }
 
-        user.visible_message(span_suicide(I18n.T("[] pulls the trigger... But there is not enough ammo!", user)));
+        user.visible_message(span_suicide(I18n.T(Tx.pulls_the_trigger_but_there_is_not, user)));
         return SHAME;
     }
 
@@ -208,7 +209,7 @@ public partial class obj_item_construction_rcd : obj_item_construction
                 if (Dm.truthy(await target_turf.is_blocked_turf(exclude_mobs: Dm.not(is_full_tile), source_atom: null, ignore_atoms: structures_to_ignore, type_list: TRUE)))
                 {
                     playsound(user, SFX_TOOL_SWITCH, 20, TRUE);
-                    balloon_alert(user, I18n.T("tile is blocked!"));
+                    balloon_alert(user, I18n.T(Tx.tile_is_blocked));
                     return FALSE;
                 }
             }
@@ -234,7 +235,7 @@ public partial class obj_item_construction_rcd : obj_item_construction
                 if (Dm.truthy(ignore_types) && Dm.truthy(await target_turf.is_blocked_turf(exclude_mobs: FALSE, source_atom: null, ignore_atoms: ignore_types, type_list: TRUE)))
                 {
                     playsound(get_turf(user), SFX_TOOL_SWITCH, 20, TRUE);
-                    balloon_alert(user, I18n.T("something is on the girder!"));
+                    balloon_alert(user, I18n.T(Tx.something_is_on_the_girder));
                     return FALSE;
                 }
             }
@@ -264,7 +265,7 @@ public partial class obj_item_construction_rcd : obj_item_construction
                 if (Dm.truthy(await target_turf.is_blocked_turf(exclude_mobs: ignore_mobs, source_atom: null, ignore_atoms: ignored_types, type_list: TRUE)))
                 {
                     playsound(get_turf(user), SFX_TOOL_SWITCH, 20, TRUE);
-                    balloon_alert(user, I18n.T("something is on the tile!"));
+                    balloon_alert(user, I18n.T(Tx.something_is_on_the_tile));
                     return FALSE;
                 }
             }
@@ -313,7 +314,7 @@ public partial class obj_item_construction_rcd : obj_item_construction
         //straight up can't touch this
         if (Dm.eq(mode, RCD_DECONSTRUCT) && Dm.truthy(Dm.bitand(target.resistance_flags, INDESTRUCTIBLE)))
         {
-            balloon_alert(user, I18n.T("too durable!"));
+            balloon_alert(user, I18n.T(Tx.too_durable));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -596,8 +597,8 @@ public partial class obj_item_construction_rcd : obj_item_construction
     // tg: code/game/objects/items/rcd/RCD.dm:475
     public virtual void detonate_pulse()
     {
-        audible_message(span_danger(I18n.T("<b>[] begins to vibrate and buzz loudly!</b>", this)),
-            span_danger(I18n.T("<b>[] begins vibrating violently!</b>", this)));
+        audible_message(span_danger(I18n.T(Tx.begins_to_vibrate_and_buzz_loudly, this)),
+            span_danger(I18n.T(Tx.begins_vibrating_violently, this)));
         // 5 seconds to get rid of it
         _addtimer(Dm.@new<datum_callback>(this, nameof(detonate_pulse_explode)), 5 * SECONDS, file: "code/game/objects/items/rcd/RCD.dm", line: 479);
     }
@@ -663,12 +664,12 @@ public partial class obj_item_construction_rcd_borg : obj_item_construction_rcd
             return FALSE;
         if (borgy.cell__obj == null)
         {
-            balloon_alert(user, I18n.T("no cell found!"));
+            balloon_alert(user, I18n.T(Tx.no_cell_found));
             return FALSE;
         }
         if (Dm.num(borgy.cell__obj.charge) < (Dm.num(amount) * energyfactor))
         {
-            balloon_alert(user, I18n.T("insufficient charge!"));
+            balloon_alert(user, I18n.T(Tx.insufficient_charge));
             return FALSE;
         }
         if (!Dm.truthy(dry_run))
@@ -732,7 +733,7 @@ public partial class obj_item_construction_rcd_exosuit : obj_item_construction_r
         obj_vehicle_sealed_mecha gundam = (obj_vehicle_sealed_mecha)owner;
         if (!gundam.has_charge(Dm.num(amount) * MASS_TO_ENERGY))
         {
-            gundam.balloon_alert(user, I18n.T("insufficient charge!"));
+            gundam.balloon_alert(user, I18n.T(Tx.insufficient_charge));
             return FALSE;
         }
         if (!Dm.truthy(dry_run))
@@ -749,8 +750,8 @@ public partial class obj_item_construction_rcd_exosuit : obj_item_construction_r
         obj_item_mecha_parts_mecha_equipment_rcd ourshell = loc as obj_item_mecha_parts_mecha_equipment_rcd;
         if (ourshell == null)
             return;
-        ourshell.audible_message(span_danger(I18n.T("<b>[] begins to vibrate and buzz loudly!</b>", ourshell)),
-            span_danger(I18n.T("<b>[] begins vibrating violently!</b>", ourshell)));
+        ourshell.audible_message(span_danger(I18n.T(Tx.begins_to_vibrate_and_buzz_loudly, ourshell)),
+            span_danger(I18n.T(Tx.begins_vibrating_violently, ourshell)));
         // 5 seconds to get rid of it
         _addtimer(Dm.@new<datum_callback>(this, nameof(detonate_pulse_explode)), 5 * SECONDS, file: "code/game/objects/items/rcd/RCD.dm", line: 630);
     }

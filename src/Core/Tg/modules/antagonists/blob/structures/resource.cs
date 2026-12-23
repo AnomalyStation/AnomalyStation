@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blob_structures_resource;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class obj_structure_blob_special_resource : obj_structure_blob_sp
     // tg: code/modules/antagonists/blob/structures/resource.dm:15
     public override object scannerreport()
     {
-        return I18n.T("Gradually supplies the blob with resources, increasing the rate of expansion.");
+        return I18n.T(Tx.gradually_supplies_the_blob_with_resourc);
     }
 
     // tg: code/modules/antagonists/blob/structures/resource.dm:18
@@ -46,7 +47,7 @@ public partial class obj_structure_blob_special_resource : obj_structure_blob_sp
         if (overmind != null)
         {
             overmind.add_points(BLOB_RESOURCE_GATHER_AMOUNT);
-            balloon_alert(overmind, I18n.T("+[] resource\\s", BLOB_RESOURCE_GATHER_AMOUNT));
+            balloon_alert(overmind, I18n.T(Tx.resource, BLOB_RESOURCE_GATHER_AMOUNT));
             resource_delay = world.time + BLOB_RESOURCE_GATHER_DELAY + overmind.resource_blobs.len * BLOB_RESOURCE_GATHER_ADDED_DELAY; //4 seconds plus a quarter second for each resource blob the overmind has
         }
         else

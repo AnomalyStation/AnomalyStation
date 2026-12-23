@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_itembound;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,7 +60,7 @@ public partial class datum_component_itembound : datum_component
     [SignalHandler]
     public virtual void on_examined(atom source = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(ref examine_list, span_notice(I18n.T("If you hold it up to your ear, you can hear the screams of the damned.")));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.if_you_hold_it_up_to_your)));
     }
 
     /// Ensure that when we move, we still are in the container. If not in the container, remove all the traits.

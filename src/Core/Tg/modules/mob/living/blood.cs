@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_blood;
 
 namespace Anomaly.Core.Tg;
 
@@ -755,30 +756,30 @@ public partial class mob_living_carbon : mob_living
             return;
         else if (Dm.in_to(sw__1, 0, 1))
         {
-            bleeding_severity = I18n.T("You feel light trickles of blood across your skin");
+            bleeding_severity = I18n.T(Tx.you_feel_light_trickles_of_blood_across);
             next_cooldown *= 2.5f;
         }
         else if (Dm.in_to(sw__1, 1, 3))
         {
-            bleeding_severity = I18n.T("You feel a small stream of blood running across your body");
+            bleeding_severity = I18n.T(Tx.you_feel_a_small_stream_of_blood);
             next_cooldown *= 2;
         }
         else if (Dm.in_to(sw__1, 3, 5))
         {
-            bleeding_severity = I18n.T("You skin feels clammy from the flow of blood leaving your body");
+            bleeding_severity = I18n.T(Tx.you_skin_feels_clammy_from_the_flow);
             next_cooldown *= 1.7f;
         }
         else if (Dm.in_to(sw__1, 5, 7))
         {
-            bleeding_severity = I18n.T("Your body grows more and more numb as blood streams out");
+            bleeding_severity = I18n.T(Tx.your_body_grows_more_and_more_numb);
             next_cooldown *= 1.5f;
         }
         else if (Dm.in_to(sw__1, 7, INFINITY))
-            bleeding_severity = I18n.T("Your heartbeat thrashes wildly trying to keep up with your bloodloss");
+            bleeding_severity = I18n.T(Tx.your_heartbeat_thrashes_wildly_trying_to);
 
-        string rate_of_change = I18n.T(", but it's getting better."); // if there's no wounds actively getting bloodier or maintaining the same flow, we must be getting better!
+        string rate_of_change = I18n.T(Tx.but_its_getting_better); // if there's no wounds actively getting bloodier or maintaining the same flow, we must be getting better!
         if (HAS_TRAIT(this, TRAIT_COAGULATING)) // if we have coagulant, we're getting better quick
-            rate_of_change = I18n.T(", but it's clotting up quickly!");
+            rate_of_change = I18n.T(Tx.but_its_clotting_up_quickly);
         else
         {
             // flick through our wounds to see if there are any bleeding ones getting worse or holding flow (maybe move this to handle_blood and cache it so we don't need to cycle through the wounds so much)
@@ -789,17 +790,17 @@ public partial class mob_living_carbon : mob_living
                 object iter_wound_roc = iter_wound.get_bleed_rate_of_change();
                 if (Dm.eq(iter_wound_roc, BLOOD_FLOW_INCREASING)) // assume the worst, if one wound is getting bloodier, we focus on that
                 {
-                    rate_of_change = I18n.T(", <b>and it's getting worse!</b>");
+                    rate_of_change = I18n.T(Tx.and_its_getting_worse);
                     break;
                 }
                 else if (Dm.eq(iter_wound_roc, BLOOD_FLOW_STEADY)) // our best case now is that our bleeding isn't getting worse
-                    rate_of_change = I18n.T(", and it's holding steady.");
+                    rate_of_change = I18n.T(Tx.and_its_holding_steady);
                 else if (Dm.eq(iter_wound_roc, BLOOD_FLOW_DECREASING)) // this only matters if none of the wounds fit the above two cases, included here for completeness
                     continue;
             }
         }
 
-        to_chat(this, span_warning(I18n.T("[][]", bleeding_severity, rate_of_change)));
+        to_chat(this, span_warning(I18n.T(Tx.text, bleeding_severity, rate_of_change)));
         // COOLDOWN_START(src, bleeding_message_cd, next_cooldown) (__DEFINES/cooldowns.dm:110), inline (rules 11.1 (a))
         this.bleeding_message_cd = world.time + (next_cooldown);
     }
@@ -925,7 +926,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
         {
             if (SPT_PROB(7.5f, seconds_per_tick))
             {
-                to_chat(this, span_userdanger(I18n.T("Blood starts to tear your skin apart. You're going to burst!")));
+                to_chat(this, span_userdanger(I18n.T(Tx.blood_starts_to_tear_your_skin_apart)));
                 investigate_log("has been gibbed by having too much blood.", INVESTIGATE_DEATHS);
                 inflate_gib();
             }
@@ -934,7 +935,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
         else if (Dm.in_to(sw__1, BLOOD_VOLUME_MAXIMUM, BLOOD_VOLUME_EXCESS))
         {
             if (SPT_PROB(5, seconds_per_tick))
-                to_chat(this, span_warning(I18n.T("You feel terribly bloated.")));
+                to_chat(this, span_warning(I18n.T(Tx.you_feel_terribly_bloated)));
         }
         // Low blood but not a big deal in the immediate
         else if (Dm.in_to(sw__1, BLOOD_VOLUME_OKAY, BLOOD_VOLUME_SAFE))
@@ -944,12 +945,12 @@ public partial class mob_living_carbon_human : mob_living_carbon
                 await set_eye_blur_if_lower(2 * SECONDS * determined_mod);
                 if (prob(50))
                 {
-                    to_chat(this, span_danger(I18n.T("You feel []. It's getting a bit hard to breathe.", word)));
+                    to_chat(this, span_danger(I18n.T(Tx.you_feel_its_getting_a_bit_hard, word)));
                     losebreath += 0.5f * determined_mod * Dm.num(seconds_per_tick);
                 }
                 else if (Dm.lt(get_stamina_loss(), 25 * determined_mod))
                 {
-                    to_chat(this, span_danger(I18n.T("You feel []. It's getting a bit hard to focus.", word)));
+                    to_chat(this, span_danger(I18n.T(Tx.you_feel_its_getting_a_bit_hard_2, word)));
                     await adjust_stamina_loss(Dm.mul(5 * determined_mod, seconds_per_tick));
                 }
             }
@@ -963,12 +964,12 @@ public partial class mob_living_carbon_human : mob_living_carbon
                 await set_dizzy_if_lower(2 * SECONDS * determined_mod);
                 if (prob(50))
                 {
-                    to_chat(this, span_bolddanger(I18n.T("You feel very []. It's getting hard to breathe!", word)));
+                    to_chat(this, span_bolddanger(I18n.T(Tx.you_feel_very_its_getting_hard_to, word)));
                     losebreath += 1 * determined_mod;
                 }
                 else if (Dm.lt(get_stamina_loss(), 40 * determined_mod))
                 {
-                    to_chat(this, span_bolddanger(I18n.T("You feel very []. It's getting hard to stay awake!", word)));
+                    to_chat(this, span_bolddanger(I18n.T(Tx.you_feel_very_its_getting_hard_to_2, word)));
                     await adjust_stamina_loss(7.5f * determined_mod);
                 }
             }
@@ -982,12 +983,12 @@ public partial class mob_living_carbon_human : mob_living_carbon
                 await set_dizzy_if_lower(4 * SECONDS * determined_mod);
                 if (prob(50))
                 {
-                    to_chat(this, span_userdanger(I18n.T("You feel extremely []! It's getting very hard to breathe!", word)));
+                    to_chat(this, span_userdanger(I18n.T(Tx.you_feel_extremely_its_getting_very_hard, word)));
                     losebreath += 1.5f * determined_mod;
                 }
                 else if (Dm.lt(get_stamina_loss(), 80 * determined_mod))
                 {
-                    to_chat(this, span_userdanger(I18n.T("You feel extremely []! It's getting very hard to stay awake!", word)));
+                    to_chat(this, span_userdanger(I18n.T(Tx.you_feel_extremely_its_getting_very_hard_2, word)));
                     await adjust_stamina_loss(10 * determined_mod);
                 }
             }
@@ -998,7 +999,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
             if (SPT_PROB(7.5f, seconds_per_tick))
             {
                 await Unconscious(rand(1 * SECONDS, 2 * SECONDS));
-                to_chat(this, span_userdanger(I18n.T("You black out for a moment!")));
+                to_chat(this, span_userdanger(I18n.T(Tx.you_black_out_for_a_moment)));
             }
         }
         // Instantly die upon this threshold

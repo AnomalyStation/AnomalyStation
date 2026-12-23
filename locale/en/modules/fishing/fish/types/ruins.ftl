@@ -1,0 +1,12 @@
+its-bones = It's bones.
+swallows-whole-somehow-it-looks-like-use = { $a1 } swallows { $a2 } whole (somehow)! It looks like user.p_theyre()] trying to commit suicide!
+s-skin-melts-off = { $a1 }'s skin melts off!
+your-skin-melts-off = Your skin melts off!
+swallows-whole-it-looks-like-trying-to = { $a1 } swallows { $a2 } whole! It looks like { $a3 } trying to commit soulcide!
+was-too-pure-for-this-world = { $a1 } was too pure for this world...
+you-finally-feel-at-peace = You finally feel at peace.
+puts-hand-on-and-focuses-intently-it = { $a1 } puts { $a2 } hand on { $a3 } and focuses intently! It looks like { $a4 } trying to transfer { $a5 } skin to { $a6 }!
+has-no-skin-how-embarrassing = { $a1 } has no skin! How embarrassing!
+doesnt-want-s-skin-how-embarrassing = { $a1 } doesn't want { $a2 }'s skin! How embarrassing!
+is-dead-just-looks-like-a-doofus = { $a1 } is dead! { $a2 } just looks like a doofus!
+starts-glowing-eerily = { $a1 } starts glowing eerily...

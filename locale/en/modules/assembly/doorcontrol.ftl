@@ -1,0 +1,11 @@
+you-can-use-a-to-adjust-its = You can use a { $a1 } to adjust its ID.
+multitool = multitool
+you-can-interact-with-another-controller = You can interact with another controller to copy its ID.
+its-channel-id-is = Its channel ID is '{ $a1 }'.
+set-the-s-id = Set the { $a1 }'s ID
+controller-id = Controller ID
+you-change-the-id-to = You change the ID to { $a1 }.
+id-changed = id changed
+interact-with-a-blast-door-or-shutter = Interact with a blast door or shutter to generate a new ID
+set-controller-id = Set Controller ID
+you-now-must-interact-with-a-pod = You now must interact with a pod door to generate a unique ID.

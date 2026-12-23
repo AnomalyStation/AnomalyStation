@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_abductor_equipment_gland;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class obj_item_organ_heart_gland : obj_item_organ_heart
         if (HAS_MIND_TRAIT(user, TRAIT_ABDUCTOR_SCIENTIST_TRAINING) || isobserver(user))
         {
             DmList lines = dot as DmList;
-            Dm.append(ref lines, span_notice(I18n.T("It is \\a []", abductor_hint)));
+            Dm.append(ref lines, span_notice(I18n.T(Tx.it_is, abductor_hint)));
             dot = lines;
         }
         return dot;
@@ -79,8 +80,8 @@ public partial class obj_item_organ_heart_gland : obj_item_organ_heart
         if (!ownerCheck() || !Dm.truthy(mind_control_uses) || Dm.truthy(active_mind_control))
             return FALSE;
         mind_control_uses--;
-        owner.balloon_alert(owner, I18n.T("new compulsion"));
-        to_chat(owner, span_userdanger(I18n.T("You suddenly feel an irresistible compulsion to follow an order...")));
+        owner.balloon_alert(owner, I18n.T(Tx.new_compulsion));
+        to_chat(owner, span_userdanger(I18n.T(Tx.you_suddenly_feel_an_irresistible_compul)));
         to_chat(owner, span_mind_control(Dm.text("[]", command)));
         active_mind_control = TRUE;
         message_admins(Dm.text("[] sent an abductor mind control message to []: []", key_name(user), key_name(owner), command));
@@ -97,8 +98,8 @@ public partial class obj_item_organ_heart_gland : obj_item_organ_heart
     {
         if (!ownerCheck() || !Dm.truthy(active_mind_control))
             return FALSE;
-        owner.balloon_alert(owner, I18n.T("compulsion forgotten"));
-        to_chat(owner, span_userdanger(I18n.T("You feel the compulsion fade, and you <i>completely forget</i> about your previous orders.")));
+        owner.balloon_alert(owner, I18n.T(Tx.compulsion_forgotten));
+        to_chat(owner, span_userdanger(I18n.T(Tx.you_feel_the_compulsion_fade_and_you)));
         owner.clear_alert(ALERT_MIND_CONTROL);
         active_mind_control = FALSE;
         return TRUE;

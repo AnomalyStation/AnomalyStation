@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_xenobiology_crossbreeding_consuming;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,19 +29,19 @@ public partial class obj_item_slimecross_consuming : obj_item_slimecross
 
         if (last_produced + cooldown > world.time)
         {
-            to_chat(user, span_warning(I18n.T("[] is still digesting after its last meal!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_still_digesting_after_its_last_meal, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         datum_reagent nutriments = ((datum_reagents)tool.reagents).has_reagent(typeof(datum_reagent_consumable_nutriment)) as datum_reagent;
         if (nutriments == null)
         {
-            to_chat(user, span_warning(I18n.T("[] burbles unhappily at the offering.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.burbles_unhappily_at_the_offering, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         nutriment_eaten += Dm.num(nutriments.volume);
-        to_chat(user, span_notice(I18n.T("[] opens up and swallows [] whole!", this, tool)));
+        to_chat(user, span_notice(I18n.T(Tx.opens_up_and_swallows_whole, this, tool)));
         qdel(tool);
         playsound(this, "sound/items/eatfood.ogg", 20, TRUE);
 
@@ -48,7 +49,7 @@ public partial class obj_item_slimecross_consuming : obj_item_slimecross
             return ITEM_INTERACT_SUCCESS;
 
         nutriment_eaten = 0;
-        user.visible_message(span_notice(I18n.T("[] swells up and produces a small pile of cookies!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.swells_up_and_produces_a_small_pile, this)));
         playsound(this, "sound/effects/splat.ogg", 40, TRUE);
         last_produced = world.time;
         for (int i = 1; i <= cookies; i++)
@@ -86,22 +87,22 @@ public partial class obj_item_slime_cookie : obj_item
         bool fed = false;
         if (living_mob == user)
         {
-            living_mob.visible_message(span_notice(I18n.T("[] eats []!", user, this)), span_notice(I18n.T("You eat [].", this)));
+            living_mob.visible_message(span_notice(I18n.T(Tx.eats, user, this)), span_notice(I18n.T(Tx.you_eat, this)));
             fed = true;
         }
         else
         {
-            living_mob.visible_message(span_danger(I18n.T("[] tries to force [] to eat []!", user, living_mob, this)), span_userdanger(I18n.T("[] tries to force you to eat []!", user, this)));
+            living_mob.visible_message(span_danger(I18n.T(Tx.tries_to_force_to_eat, user, living_mob, this)), span_userdanger(I18n.T(Tx.tries_to_force_you_to_eat, user, this)));
             if (Dm.truthy(await do_after(user, 2 * SECONDS, target: living_mob)))
             {
                 fed = true;
-                living_mob.visible_message(span_danger(I18n.T("[] forces [] to eat []!", user, living_mob, this)), span_warning(I18n.T("[] forces you to eat [].", user, this)));
+                living_mob.visible_message(span_danger(I18n.T(Tx.forces_to_eat, user, living_mob, this)), span_warning(I18n.T(Tx.forces_you_to_eat, user, this)));
             }
         }
         if (fed)
         {
             if (!HAS_TRAIT(living_mob, TRAIT_AGEUSIA))
-                to_chat(living_mob, span_notice(I18n.T("You can taste [].", taste)));
+                to_chat(living_mob, span_notice(I18n.T(Tx.you_can_taste, taste)));
             playsound(get_turf(living_mob), "sound/items/eatfood.ogg", 20, TRUE);
             if (Dm.truthy(nutrition))
                 await ((datum_reagents)living_mob.reagents).add_reagent(typeof(datum_reagent_consumable_nutriment), nutrition);
@@ -240,8 +241,8 @@ public partial class obj_item_slime_cookie_bluespace : obj_item_slime_cookie
     public virtual async DmTask fail_effect(mob_living eater = null)
     {
         eater.visible_message(
-            message: span_warning(I18n.T("[] briefly vanishes... then slams forcefully into the ground", eater)),
-            self_message: span_warning(I18n.T("You briefly vanish... and are returned forcefully to the ground."))
+            message: span_warning(I18n.T(Tx.briefly_vanishes_then_slams_forcefully_i, eater)),
+            self_message: span_warning(I18n.T(Tx.you_briefly_vanish_and_are_returned_forc))
         );
         await eater.Knockdown(0.1 * SECONDS);
         Dm.@new<obj_effect_particle_effect_sparks>(get_turf(eater));
@@ -267,7 +268,7 @@ public partial class obj_item_slime_cookie_cerulean : obj_item_slime_cookie
         await DmTask.CompletedTask;
         if (prob(50))
         {
-            to_chat(M, span_notice(I18n.T("A piece of [] breaks off while you chew, and falls to the ground.", this)));
+            to_chat(M, span_notice(I18n.T(Tx.a_piece_of_breaks_off_while_you, this)));
             obj_item_slime_cookie_cerulean C = Dm.@new<obj_item_slime_cookie_cerulean>(get_turf(M));
             C.taste = taste + " and a sugar cookie";
         }

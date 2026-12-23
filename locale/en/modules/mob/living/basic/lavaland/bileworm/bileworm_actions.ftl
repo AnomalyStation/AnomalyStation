@@ -1,0 +1,9 @@
+couldnt-burrow-anywhere-near-the-target = Couldn't burrow anywhere near the target!
+youre-hit-by = You're hit by { $a1 }!
+you-cant-eat-yourself = You can't eat yourself!
+thats-not-food = That's not food!
+no-way-youre-eating-that-while-its = No way you're eating that while it's still kicking! It should at least be unconscious first.
+your-target-is-on-something-you-cant = Your target is on something you can't burrow through!
+someone-stole-your-dinner = Someone stole your dinner!
+you-are-consumed-by = You are consumed by { $a1 }!
+consumes = { $a1 } consumes { $a2 }!

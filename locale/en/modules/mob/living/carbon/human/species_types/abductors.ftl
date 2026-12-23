@@ -1,0 +1,15 @@
+abductors-do-not-need-to-breathe-eat = Abductors do not need to breathe, eat, do not have blood, a heart, stomach, or lungs and cannot be infected by human viruses. Their hardy physique prevents their skin from being wounded or dismembered, but their chunky tridactyl hands make it hard to operate human equipment.
+abductors-colloquially-known-as-greys-or = Abductors, colloquially known as "Greys" (or "Grays"), are, three fingered, pale skinned inquisitive aliens who can't communicate well to the average crew-member.
+little-are-known-about-abductors-while-t = Little are known about Abductors. While they (as a species) have been known to abduct other species of 'lesser intellect' for experimentation, some have been known to - on rare occasions - work with the very species they abduct, for reasons unknown.
+lungs-optional = Lungs Optional
+abductors-dont-need-to-breathe-though-ex = Abductors don't need to breathe, though exposure to a vacuum is still a hazard.
+resilient-skin = Resilient Skin
+the-grey-or-gray-skin-of-an = The grey (or gray) skin of an Abductor is tough and resistant. They cannot be wounded or dismembered by conventional means.
+disease-immunity = Disease Immunity
+abductors-are-immune-to-all-viral-infect = Abductors are immune to all viral infections found naturally on the station.
+hungry-for-knowledge = Hungry for Knowledge
+abductors-have-a-greater-hunger-for-know = Abductors have a greater hunger for knowledge than food, and as such don't need to eat. Which is fortunate, as their speech matrix prevents them from consuming food.
+superlingual-matrix = Superlingual Matrix
+abductors-cannot-physically-speak-with-t = Abductors cannot physically speak with their natural tongue. They intead naturally communicate telepathically to other Abductors, a process which all other species cannot hear. Great for secret conversations, not so great for ordering something from the bar.
+tridactyl-hands = Tridactyl Hands
+abductor-hands-are-not-designed-for-huma = Abductor hands are not designed for human equipment. Utilizing the station's equipment is difficult for them.

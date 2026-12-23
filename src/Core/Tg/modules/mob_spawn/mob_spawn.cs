@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_spawn_mob_spawn;
 
 namespace Anomaly.Core.Tg;
 
@@ -178,7 +179,7 @@ public partial class obj_effect_mob_spawn_ghost_role : obj_effect_mob_spawn
             return null;
         if (uses <= 0 && !Dm.truthy(infinite_use))
         {
-            to_chat(user, span_warning(I18n.T("This spawner is out of charges!")));
+            to_chat(user, span_warning(I18n.T(Tx.this_spawner_is_out_of_charges)));
             return FALSE;
         }
         if (!Dm.truthy(can_ghost_take(user)))
@@ -205,7 +206,7 @@ public partial class obj_effect_mob_spawn_ghost_role : obj_effect_mob_spawn
         {
             string static_prompt = Dm.text("Because you haven't taken a role so far, you may spawn in as [] your customized character with a random name. Would you like to?",
                 Dm.truthy(Dm.bitand(allow_custom_character, GHOSTROLE_TAKE_PREFS_SPECIES)) || Dm.eq(species_pref, typeof(datum_species_human)) ? "" : "a human version of");
-            apply_prefs = Dm.eq(await tgui_alert(user, I18n.T(static_prompt), I18n.T("Custom Character"), Dm.list("Yes", "No"), 10 * SECONDS), "Yes") ? TRUE : FALSE;
+            apply_prefs = Dm.eq(await tgui_alert(user, I18n.T(static_prompt), I18n.T(Tx.custom_character), Dm.list("Yes", "No"), 10 * SECONDS), "Yes") ? TRUE : FALSE;
         }
 
         if (!prompt_fail && !Dm.truthy(await pre_ghost_take(user)))
@@ -233,12 +234,12 @@ public partial class obj_effect_mob_spawn_ghost_role : obj_effect_mob_spawn
     {
         if (Dm.truthy(is_banned_from(user.ckey, role_ban)))
         {
-            to_chat(user, span_warning(I18n.T("You are banned from this role!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_are_banned_from_this_role)));
             return FALSE;
         }
         if (!Dm.truthy(Dm.bitand(GLOB.ghost_role_flags, GHOSTROLE_SPAWNER)) && !Dm.truthy(Dm.bitand(flags_1, ADMIN_SPAWNED_1)))
         {
-            to_chat(user, span_warning(I18n.T("An admin has temporarily disabled non-admin ghost roles!")));
+            to_chat(user, span_warning(I18n.T(Tx.an_admin_has_temporarily_disabled_non_ad)));
             return FALSE;
         }
         if (QDELETED(this) || QDELETED(user))

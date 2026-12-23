@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_kneecapping;
 
 namespace Anomaly.Core.Tg;
 
@@ -103,13 +104,13 @@ public partial class datum_element_kneecapping : datum_element
         if (Dm.truthy(LAZYACCESS(attacker.do_afters, weapon)))
             return;
 
-        attacker.visible_message(span_warning(I18n.T("[] carefully aims [] [] for a swing at []'s kneecaps!", attacker, attacker.p_their(), weapon, target)), span_danger(I18n.T("You carefully aim \\the [] for a swing at []'s kneecaps!", weapon, target)));
+        attacker.visible_message(span_warning(I18n.T(Tx.carefully_aims_for_a_swing_at_s, attacker, attacker.p_their(), weapon, target)), span_danger(I18n.T(Tx.you_carefully_aim_for_a_swing_at, weapon, target)));
         log_combat(attacker, target, "started aiming a swing to break the kneecaps of", weapon);
 
         if (!Dm.truthy(await do_after(attacker, 3 * SECONDS, target, interaction_key: weapon)))
             return;
 
-        attacker.visible_message(span_warning(I18n.T("[] swings [] [] at []'s kneecaps!", attacker, attacker.p_their(), weapon, target)), span_danger(I18n.T("You swing \\the [] at []'s kneecaps!", weapon, target)));
+        attacker.visible_message(span_warning(I18n.T(Tx.swings_at_s_kneecaps, attacker, attacker.p_their(), weapon, target)), span_danger(I18n.T(Tx.you_swing_at_s_kneecaps, weapon, target)));
 
         float min_wound = Dm.num(leg.get_wound_threshold_of_wound_type(WOUND_BLUNT, WOUND_SEVERITY_SEVERE, return_value_if_no_wound: 30, wound_source: weapon));
         float max_wound = Dm.num(leg.get_wound_threshold_of_wound_type(WOUND_BLUNT, WOUND_SEVERITY_CRITICAL, return_value_if_no_wound: 50, wound_source: weapon));

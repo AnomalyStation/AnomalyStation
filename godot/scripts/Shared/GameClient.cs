@@ -542,6 +542,11 @@ public sealed class GameClient : IWorldFeed, IDisposable
                     Fail($"protocol error: bad SayModal ({error})");
                 break;
 
+            case MessageId.KeyedText:
+                // version 125: a chat line with the records of its parts, sent because this client asked for another language
+                if (Codec.TryDecode(message, out KeyedText keyed, out error))
+                    ServerTextReceived?.Invoke(new ServerText(keyed.Type, keyed.Html) { Runs = keyed.Runs });
+                break;
             case MessageId.Runechat:
                 if (Codec.TryDecode(message, out RunechatMessage runechat, out error))
                     RunechatReceived?.Invoke(runechat);

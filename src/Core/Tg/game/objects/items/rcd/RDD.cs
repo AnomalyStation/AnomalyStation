@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_rcd_RDD;
 
 namespace Anomaly.Core.Tg;
 
@@ -255,7 +256,7 @@ public partial class obj_item_construction_rdd : obj_item_construction
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_info(I18n.T("Currently set to produce: [].", span_bold(Dm.str(Dm.initial(selected_decoration, (atom a) => a.name))))));
+        Dm.append(ref dot, span_info(I18n.T(Tx.currently_set_to_produce, span_bold(Dm.str(Dm.initial(selected_decoration, (atom a) => a.name))))));
         return dot;
     }
 
@@ -366,7 +367,7 @@ public partial class obj_item_construction_rdd : obj_item_construction
 
         if (Dm.truthy(await target_turf.is_blocked_turf(exclude_mobs: TRUE)))
         {
-            balloon_alert(user, I18n.T("tile is blocked!"));
+            balloon_alert(user, I18n.T(Tx.tile_is_blocked));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -376,7 +377,7 @@ public partial class obj_item_construction_rdd : obj_item_construction
             decoration_count++;
             if (decoration_count >= 3)
             {
-                balloon_alert(user, I18n.T("too many decorations here!"));
+                balloon_alert(user, I18n.T(Tx.too_many_decorations_here));
                 return ITEM_INTERACT_BLOCKING;
             }
         }
@@ -447,12 +448,12 @@ public partial class obj_item_construction_rdd_borg : obj_item_construction_rdd
             return FALSE;
         if (borgy.cell__obj == null)
         {
-            balloon_alert(user, I18n.T("no cell found!"));
+            balloon_alert(user, I18n.T(Tx.no_cell_found));
             return FALSE;
         }
         if (Dm.num(borgy.cell__obj.charge) < Dm.num(amount) * energyfactor)
         {
-            balloon_alert(user, I18n.T("insufficient charge!"));
+            balloon_alert(user, I18n.T(Tx.insufficient_charge));
             return FALSE;
         }
         if (!Dm.truthy(dry_run))

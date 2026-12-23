@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_goldgrub_goldgrub_ai;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class datum_pet_command_grub_spit : datum_pet_command
     // tg: code/modules/mob/living/basic/lavaland/goldgrub/goldgrub_ai.dm:40
     public override object retrieve_command_text(atom living_pet = null, atom target = null)
     {
-        return I18n.T("signals [] to spit its ores!", living_pet);
+        return I18n.T(Tx.signals_to_spit_its_ores, living_pet);
     }
 }
 

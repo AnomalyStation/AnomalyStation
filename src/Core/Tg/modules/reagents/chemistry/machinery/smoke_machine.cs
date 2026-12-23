@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_machinery_smoke_machine;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,12 +56,12 @@ public partial class obj_machinery_smoke_machine : obj_machinery
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] panel", Dm.truthy(panel_open) ? "Close" : "Open");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.panel, Dm.truthy(panel_open) ? "Close" : "Open");
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[]nchor", Dm.truthy(anchored) ? "Una" : "A");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.nchor, Dm.truthy(anchored) ? "Una" : "A");
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR) && Dm.truthy(panel_open))
@@ -77,17 +78,17 @@ public partial class obj_machinery_smoke_machine : obj_machinery
         DmList dot = await base.examine(user, __extra) as DmList;
         datum_reagents holder = reagents as datum_reagents;
 
-        Dm.append(dot, span_notice(I18n.T("Reagent capacity <b>[]/[]</b>.", holder.total_volume, holder.maximum_volume)));
-        Dm.append(dot, span_notice(I18n.T("Operating at <b>[]%</b> efficiency.", round((efficiency / 26) * 100))));
+        Dm.append(dot, span_notice(I18n.T(Tx.reagent_capacity, holder.total_volume, holder.maximum_volume)));
+        Dm.append(dot, span_notice(I18n.T(Tx.operating_at_efficiency, round((efficiency / 26) * 100))));
 
-        Dm.append(dot, span_notice(I18n.T("Its maintenance panel can be [] [].", EXAMINE_HINT("screwed"), Dm.truthy(panel_open) ? "closed" : "open")));
+        Dm.append(dot, span_notice(I18n.T(Tx.its_maintenance_panel_can_be, EXAMINE_HINT("screwed"), Dm.truthy(panel_open) ? "closed" : "open")));
         if (Dm.truthy(panel_open))
-            Dm.append(dot, span_notice(I18n.T("It can be [] apart.", EXAMINE_HINT("pried"))));
+            Dm.append(dot, span_notice(I18n.T(Tx.it_can_be_apart, EXAMINE_HINT("pried"))));
 
         if (Dm.truthy(anchored))
-            Dm.append(dot, span_notice(I18n.T("It can be [] loose.", EXAMINE_HINT("wrenched"))));
+            Dm.append(dot, span_notice(I18n.T(Tx.it_can_be_loose, EXAMINE_HINT("wrenched"))));
         else
-            Dm.append(dot, span_warning(I18n.T("It needs to be [] in place to work.", EXAMINE_HINT("anchored"))));
+            Dm.append(dot, span_warning(I18n.T(Tx.it_needs_to_be_in_place_to, EXAMINE_HINT("anchored"))));
         return dot;
     }
 
@@ -141,7 +142,7 @@ public partial class obj_machinery_smoke_machine : obj_machinery
             object units = await (RC.reagents as datum_reagents).trans_to(this, RC.amount_per_transfer_from_this, transferred_by: user);
             if (Dm.truthy(units))
             {
-                to_chat(user, span_notice(I18n.T("You transfer [] units of the solution to [].", units, this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_transfer_units_of_the_solution_to, units, this)));
                 return ITEM_INTERACT_SUCCESS;
             }
             return ITEM_INTERACT_BLOCKING;
@@ -154,7 +155,7 @@ public partial class obj_machinery_smoke_machine : obj_machinery
     {
         if (Dm.truthy(on))
         {
-            balloon_alert(user, I18n.T("turn off first!"));
+            balloon_alert(user, I18n.T(Tx.turn_off_first));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -169,7 +170,7 @@ public partial class obj_machinery_smoke_machine : obj_machinery
     {
         if (Dm.truthy(on))
         {
-            balloon_alert(user, I18n.T("turn off first!"));
+            balloon_alert(user, I18n.T(Tx.turn_off_first));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -181,7 +182,7 @@ public partial class obj_machinery_smoke_machine : obj_machinery
     {
         if (Dm.truthy(on))
         {
-            balloon_alert(user, I18n.T("turn off first!"));
+            balloon_alert(user, I18n.T(Tx.turn_off_first));
             return ITEM_INTERACT_BLOCKING;
         }
 

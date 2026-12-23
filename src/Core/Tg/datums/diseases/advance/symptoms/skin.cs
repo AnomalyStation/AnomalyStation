@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_skin;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,7 +45,7 @@ public partial class datum_symptom_polyvitiligo : datum_symptom
         else
         {
             if (prob(50)) // spam
-                M.visible_message(span_warning(I18n.T("[] looks rather vibrant...", M)), span_notice(I18n.T("The colors, man, the colors...")));
+                M.visible_message(span_warning(I18n.T(Tx.looks_rather_vibrant, M)), span_notice(I18n.T(Tx.the_colors_man_the_colors)));
         }
         return dot;
     }

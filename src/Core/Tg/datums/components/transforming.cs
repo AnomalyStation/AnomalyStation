@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_transforming;
 
 namespace Anomaly.Core.Tg;
 
@@ -180,7 +181,7 @@ public partial class datum_component_transforming : datum_component
     [SignalHandler]
     public virtual void on_scan(datum source = null, mob user = null, datum_detective_scanner_log entry = null)
     {
-        entry.add_data_entry(DETSCAN_CATEGORY_NOTES, I18n.T("Readings suggest some form of state changing."));
+        entry.add_data_entry(DETSCAN_CATEGORY_NOTES, I18n.T(Tx.readings_suggest_some_form_of_state_chan));
     }
 
     /*
@@ -199,7 +200,7 @@ public partial class datum_component_transforming : datum_component
     {
         if (!(transform_cooldown <= world.time))
         {
-            to_chat(user, span_warning(I18n.T("Wait a bit before trying to use [] again!", source)));
+            to_chat(user, span_warning(I18n.T(Tx.wait_a_bit_before_trying_to_use, source)));
             return null;
         }
 
@@ -250,7 +251,7 @@ public partial class datum_component_transforming : datum_component
     public virtual void default_transform_message(obj_item source = null, mob user = null)
     {
         if (user != null)
-            source.balloon_alert(user, I18n.T("[] []", Dm.truthy(active) ? "enabled" : "disabled", source));
+            source.balloon_alert(user, I18n.T(Tx.text, Dm.truthy(active) ? "enabled" : "disabled", source));
         playsound(source, Dm.resource("sound/items/weapons/batonextend.ogg"), 50, TRUE);
     }
 
@@ -357,8 +358,8 @@ public partial class datum_component_transforming : datum_component
             object hurt_self_verb_simple = Dm.truthy(LAZYLEN(attack_verb_simple_on)) ? pick(attack_verb_simple_on) : "hit";
             object hurt_self_verb_continuous = Dm.truthy(LAZYLEN(attack_verb_continuous_on)) ? pick(attack_verb_continuous_on) : "hits";
             user.visible_message(
-                span_warning(I18n.T("[] triggers [] while holding it backwards and [] themself, like a doofus!", user, parent, hurt_self_verb_continuous)),
-                span_warning(I18n.T("You trigger [] while holding it backwards and [] yourself, like a doofus!", parent, hurt_self_verb_simple))
+                span_warning(I18n.T(Tx.triggers_while_holding_it_backwards_and, user, parent, hurt_self_verb_continuous)),
+                span_warning(I18n.T(Tx.you_trigger_while_holding_it_backwards_a, parent, hurt_self_verb_simple))
             );
             obj_item item_parent = parent as obj_item;
             object sw__1 = item_parent.damtype;

@@ -1,0 +1,15 @@
+you-feel-better = You feel better.
+you-suddenly-feel = You suddenly feel { $a1 }...
+you-feel-like = You feel like { $a1 }.
+looks-terrifyingly-gaunt = { $a1 } looks terrifyingly gaunt...
+you-suddenly-feel-like-your-skin-is = You suddenly feel like your skin is <i>wrong</i>...
+sick-and-tired = sick and tired
+disoriented = disoriented
+tired-and-confused = tired and confused
+nauseated = nauseated
+faint = faint
+dizzy = dizzy
+nothings-worth-it-anymore = nothing's worth it anymore
+nobody-ever-needed-your-help = nobody ever needed your help
+nothing-you-did-mattered = nothing you did mattered
+everything-you-tried-to-do-was-worthless = everything you tried to do was worthless

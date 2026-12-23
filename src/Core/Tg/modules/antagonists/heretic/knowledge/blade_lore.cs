@@ -10,6 +10,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_knowledge_blade_lore;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,7 +36,7 @@ public partial class datum_heretic_knowledge_limited_amount_starting_base_blade 
     {
         await target.AdjustParalyzed(1.5f * SECONDS);
         await target.apply_damage(10, BRUTE, wound_bonus: CANT_WOUND);
-        target.balloon_alert(source, I18n.T("backstab!"));
+        target.balloon_alert(source, I18n.T(Tx.backstab));
         playsound(target, "sound/items/weapons/guillotine.ogg", 100, TRUE);
     }
 
@@ -47,7 +48,7 @@ public partial class datum_heretic_knowledge_limited_amount_starting_base_blade 
         {
             var to_lock_to = get_area(target) as area;
             blade_mark.locked_to = to_lock_to;
-            to_chat(target, span_hypnophrase(I18n.T("An otherworldly force is compelling you to stay in []!", get_area_name(to_lock_to))));
+            to_chat(target, span_hypnophrase(I18n.T(Tx.an_otherworldly_force_is_compelling_you, get_area_name(to_lock_to))));
         }
         return blade_mark;
     }
@@ -103,7 +104,7 @@ public partial class datum_heretic_knowledge_duel_stance : datum_heretic_knowled
     {
         var held_item = source.get_active_held_item() as obj_item;
         if (Dm.truthy(in_duelist_stance))
-            Dm.append(examine_list, span_warning(I18n.T("[] looks unnaturally poised[].", source, held_item != null && held_item.force >= 15 ? " and ready to strike out" : "")));
+            Dm.append(examine_list, span_warning(I18n.T(Tx.looks_unnaturally_poised, source, held_item != null && held_item.force >= 15 ? " and ready to strike out" : "")));
     }
 
     // tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:152
@@ -122,7 +123,7 @@ public partial class datum_heretic_knowledge_duel_stance : datum_heretic_knowled
     {
         if (Dm.truthy(in_duelist_stance) && source.health > source.maxHealth * 0.5f)
         {
-            source.balloon_alert(source, I18n.T("exited duelist stance"));
+            source.balloon_alert(source, I18n.T(Tx.exited_duelist_stance));
             in_duelist_stance = FALSE;
             source.remove_traits(Dm.list(TRAIT_HARDLY_WOUNDED), type);
             source.remove_movespeed_mod_immunities(type, typeof(datum_movespeed_modifier_damage_slowdown), TRUE);
@@ -131,7 +132,7 @@ public partial class datum_heretic_knowledge_duel_stance : datum_heretic_knowled
 
         if (!Dm.truthy(in_duelist_stance) && source.health <= source.maxHealth * 0.5f)
         {
-            source.balloon_alert(source, I18n.T("entered duelist stance"));
+            source.balloon_alert(source, I18n.T(Tx.entered_duelist_stance));
             in_duelist_stance = TRUE;
             ADD_TRAIT(source, TRAIT_HARDLY_WOUNDED, type);
             source.add_movespeed_mod_immunities(type, typeof(datum_movespeed_modifier_damage_slowdown), TRUE);
@@ -324,9 +325,9 @@ public partial class datum_heretic_knowledge_ultimate_blade_final : datum_hereti
         await user.apply_status_effect(typeof(datum_status_effect_protective_blades_recharging), STATUS_EFFECT_PERMANENT, 8, 30, 0.25f * SECONDS, typeof(obj_effect_floating_blade), 60 * SECONDS);
         await user.add_stun_absorption(
             source: name,
-            message: span_warning(I18n.T("%EFFECT_OWNER throws off the stun!")),
-            self_message: span_warning(I18n.T("You throw off the stun!")),
-            examine_message: span_hypnophrase(I18n.T("%EFFECT_OWNER_THEYRE standing stalwartly.")),
+            message: span_warning(I18n.T(Tx.effect_owner_throws_off_the_stun)),
+            self_message: span_warning(I18n.T(Tx.you_throw_off_the_stun)),
+            examine_message: span_hypnophrase(I18n.T(Tx.effect_owner_theyre_standing_stalwartly)),
             // flashbangs are like 5-10 seoncds,
             // a banana peel is ~5 seconds, depending on botany
             // body throws and tackles are less than 5 seconds,

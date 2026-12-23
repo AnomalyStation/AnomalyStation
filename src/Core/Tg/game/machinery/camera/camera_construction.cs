@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_camera_camera_construction;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class obj_machinery_camera : obj_machinery
             if (!Dm.truthy(tool.tool_start_check(user, amount: 1)))
                 return ITEM_INTERACT_BLOCKING;
             user.balloon_alert_to_viewers(Dm.text("[]welding...", camera_construction_state == CAMERA_STATE_WELDED ? "un" : null));
-            audible_message(span_hear(I18n.T("You hear welding.")));
+            audible_message(span_hear(I18n.T(Tx.you_hear_welding)));
             if (!Dm.truthy(await tool.use_tool(this, user, 2 * SECONDS, volume: 50)))
             {
                 user.balloon_alert_to_viewers(Dm.text("stopped []welding!", camera_construction_state == CAMERA_STATE_WELDED ? "un" : null));
@@ -39,11 +40,11 @@ public partial class obj_machinery_camera : obj_machinery
                 return ITEM_INTERACT_BLOCKING;
             if (!Dm.truthy(tool.tool_start_check(user, amount: 2)))
                 return ITEM_INTERACT_BLOCKING;
-            audible_message(span_hear(I18n.T("You hear welding.")));
+            audible_message(span_hear(I18n.T(Tx.you_hear_welding)));
             if (!Dm.truthy(await tool.use_tool(this, user, 100, volume: 50)))
                 return ITEM_INTERACT_BLOCKING;
-            user.visible_message(span_warning(I18n.T("[] unwelds [], leaving it as just a frame bolted to the wall.", user, this)),
-                span_warning(I18n.T("You unweld [], leaving it as just a frame bolted to the wall", this)));
+            user.visible_message(span_warning(I18n.T(Tx.unwelds_leaving_it_as_just_a_frame, user, this)),
+                span_warning(I18n.T(Tx.you_unweld_leaving_it_as_just_a, this)));
             await deconstruct(TRUE);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -62,7 +63,7 @@ public partial class obj_machinery_camera : obj_machinery
             DmList tempnetwork = splittext(input, ",") as DmList;
             if (!Dm.truthy(length(tempnetwork)))
             {
-                to_chat(user, span_warning(I18n.T("No network found, please hang up and try your call again!")));
+                to_chat(user, span_warning(I18n.T(Tx.no_network_found_please_hang_up_and)));
                 return ITEM_INTERACT_BLOCKING;
             }
             foreach (object i in Dm.each(tempnetwork.Copy()))
@@ -78,7 +79,7 @@ public partial class obj_machinery_camera : obj_machinery
         if (camera_construction_state == CAMERA_STATE_FINISHED)
         {
             toggle_panel_open();
-            to_chat(user, span_notice(I18n.T("You screw the camera's panel [].", Dm.truthy(panel_open) ? "open" : "closed")));
+            to_chat(user, span_notice(I18n.T(Tx.you_screw_the_cameras_panel, Dm.truthy(panel_open) ? "open" : "closed")));
             tool.play_tool_sound(this);
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
@@ -93,7 +94,7 @@ public partial class obj_machinery_camera : obj_machinery
         {
             Dm.@new<obj_item_stack_cable_coil>(drop_location(), 2);
             tool.play_tool_sound(this);
-            to_chat(user, span_notice(I18n.T("You cut the wires from the circuits.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_cut_the_wires_from_the_circuits)));
             camera_construction_state = CAMERA_STATE_WELDED;
             return ITEM_INTERACT_SUCCESS;
         }
@@ -116,7 +117,7 @@ public partial class obj_machinery_camera : obj_machinery
         if (camera_construction_state != CAMERA_STATE_WRENCHED)
             return NONE;
         tool.play_tool_sound(this);
-        to_chat(user, span_notice(I18n.T("You detach [] from its place.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_detach_from_its_place, this)));
         await deconstruct(TRUE);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -140,7 +141,7 @@ public partial class obj_machinery_camera : obj_machinery
             return ITEM_INTERACT_BLOCKING;
         if (!Dm.truthy(await user.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
             return ITEM_INTERACT_BLOCKING;
-        to_chat(user, span_notice(I18n.T("You remove [] from [].", choice, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_remove_from, choice, this)));
         if (choice == xray_module)
         {
             drop_upgrade(xray_module);
@@ -167,7 +168,7 @@ public partial class obj_machinery_camera : obj_machinery
             return NONE;
         float initial_view_range = Dm.initial(GetType(), (obj_machinery_camera c) => c.view_range);
         setViewRange(view_range == initial_view_range ? short_range : initial_view_range);
-        to_chat(user, span_notice(I18n.T("You [] the camera's focus.", view_range == initial_view_range ? "restore" : "mess up")));
+        to_chat(user, span_notice(I18n.T(Tx.you_the_cameras_focus, view_range == initial_view_range ? "restore" : "mess up")));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -178,13 +179,13 @@ public partial class obj_machinery_camera : obj_machinery
             return NONE;
         if (Dm.truthy(isXRay(TRUE)))
         {
-            to_chat(user, span_warning(I18n.T("[] already has that upgrade!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.already_has_that_upgrade, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(tool, newloc: this)))
             return ITEM_INTERACT_BLOCKING;
         upgradeXRay(FALSE, TRUE);
-        to_chat(user, span_notice(I18n.T("You attach [] into []'s inner circuits.", tool, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_attach_into_s_inner_circuits, tool, this)));
         qdel(tool);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -196,13 +197,13 @@ public partial class obj_machinery_camera : obj_machinery
             return NONE;
         if (Dm.truthy(isEmpProof(TRUE)))
         {
-            to_chat(user, span_warning(I18n.T("[] already has that upgrade!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.already_has_that_upgrade, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await tool.use_tool(this, user, 0, amount: 1)))
             return ITEM_INTERACT_BLOCKING;
         upgradeEmpProof(FALSE, TRUE);
-        to_chat(user, span_notice(I18n.T("You attach [] into []'s inner circuits.", tool, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_attach_into_s_inner_circuits, tool, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -213,13 +214,13 @@ public partial class obj_machinery_camera : obj_machinery
             return NONE;
         if (Dm.truthy(isMotion()))
         {
-            to_chat(user, span_warning(I18n.T("[] already has that upgrade!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.already_has_that_upgrade, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(tool, newloc: this)))
             return ITEM_INTERACT_BLOCKING;
         upgradeMotion();
-        to_chat(user, span_notice(I18n.T("You attach [] into []'s inner circuits.", tool, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_attach_into_s_inner_circuits, tool, this)));
         qdel(tool);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -232,10 +233,10 @@ public partial class obj_machinery_camera : obj_machinery
         obj_item_stack_cable_coil coil = tool as obj_item_stack_cable_coil;
         if (coil == null || !Dm.truthy(await coil.use(2)))
         {
-            to_chat(user, span_warning(I18n.T("You need two lengths of cable to wire []!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_two_lengths_of_cable_to, this)));
             return ITEM_INTERACT_BLOCKING;
         }
-        to_chat(user, span_notice(I18n.T("You add wires to [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_add_wires_to, this)));
         camera_construction_state = CAMERA_STATE_WIRED;
         return ITEM_INTERACT_SUCCESS;
     }
@@ -273,7 +274,7 @@ public partial class obj_machinery_camera : obj_machinery
     // tg: code/game/machinery/camera/camera_construction.dm:192
     public virtual void display_note(mob_living user = null, object title = null, object text = null, object is_computer = null)
     {
-        to_chat(user, span_notice(I18n.T("You hold up \\the [] up to the camera...", title)));
+        to_chat(user, span_notice(I18n.T(Tx.you_hold_up_up_to_the_camera, title)));
         user.log_talk(title, LOG_GAME, "Pressed to camera", TRUE);
         user.changeNext_move(CLICK_CD_MELEE);
 
@@ -297,9 +298,9 @@ public partial class obj_machinery_camera : obj_machinery
 
                 string href_string = Dm.truthy(is_computer) ? "show_tablet_note=1" : Dm.text("show_paper_note=[]", REF(last_shown_paper));
                 if (Dm.eq(user.name, "Unknown"))
-                    to_chat(ai, I18n.T("[] holds <a href='byond://?_src_=usr;[];'>\\a []</a> up to one of your cameras...", span_name(Dm.text("[]", user)), href_string, title));
+                    to_chat(ai, I18n.T(Tx.holds_up_to_one_of_your_cameras, span_name(Dm.text("[]", user)), href_string, title));
                 else
-                    to_chat(ai, I18n.T("[] holds <a href='byond://?_src_=usr;[];'>\\a []</a> up to one of your cameras...", span_name(Dm.text("<a href='byond://?src=[];track=[]'>[]</a>", REF(ai), html_encode(user.name), user)), href_string, title));
+                    to_chat(ai, I18n.T(Tx.holds_up_to_one_of_your_cameras, span_name(Dm.text("<a href='byond://?src=[];track=[]'>[]</a>", REF(ai), html_encode(user.name), user)), href_string, title));
             }
             // If it's not an AI, eye if the client's eye is set to the camera. I wonder if this even works anymore with tgui camera apps and stuff?
             else if (potential_viewer.client?.eye == this)
@@ -308,7 +309,7 @@ public partial class obj_machinery_camera : obj_machinery
                 if (!Dm.truthy(is_computer))
                 {
                     log_paper(Dm.text("[] held [] up to [], and [] may read it.", key_name(user), last_shown_paper, this, key_name(potential_viewer)));
-                    to_chat(potential_viewer, I18n.T("[] holds <a href='byond://?_src_=usr;show_paper_note=[];'>\\a []</a> up to your camera...", span_name(Dm.text("[]", user)), REF(last_shown_paper), title));
+                    to_chat(potential_viewer, I18n.T(Tx.holds_up_to_your_camera, span_name(Dm.text("[]", user)), REF(last_shown_paper), title));
                 }
                 else
                     ClientSeam.Browse(potential_viewer, Dm.text("<HTML><HEAD><TITLE>[]</TITLE></HEAD><BODY><TT>[]</TT></BODY></HTML>", title, text), Dm.text("window=[]", title));

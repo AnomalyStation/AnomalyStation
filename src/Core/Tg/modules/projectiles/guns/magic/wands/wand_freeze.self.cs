@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_magic_wands_wand_freeze_self;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,7 +17,7 @@ public partial class obj_item_gun_magic_wand_freeze : obj_item_gun_magic_wand
     public override async DmTask zap_self(mob_living user = null, float? suicide = null)
     {
         await base.zap_self(user, suicide);
-        to_chat(user, span_warning(I18n.T("You freeze yourself in a block of ice!")));
+        to_chat(user, span_warning(I18n.T(Tx.you_freeze_yourself_in_a_block_of)));
         var bolt = Dm.@new<obj_projectile_magic_freeze>(user.drop_location());
         bolt.firer = user;
         await user.projectile_hit(bolt, BODY_ZONE_CHEST);

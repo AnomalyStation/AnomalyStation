@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_powers_mimic_voice;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,18 +27,18 @@ public partial class datum_action_changeling_mimicvoice : datum_action_changelin
         {
             changeling.chem_recharge_slowdown -= 0.25f;
             human_user.override_voice = "";
-            to_chat(user, span_notice(I18n.T("We return our vocal glands to their original position.")));
+            to_chat(user, span_notice(I18n.T(Tx.we_return_our_vocal_glands_to_their)));
             return null;
         }
 
-        object mimic_voice = await sanitize_name(await tgui_input_text(user, I18n.T("Enter a name to mimic"), I18n.T("Mimic Voice"), max_length: MAX_NAME_LEN));
+        object mimic_voice = await sanitize_name(await tgui_input_text(user, I18n.T(Tx.enter_a_name_to_mimic), I18n.T(Tx.mimic_voice), max_length: MAX_NAME_LEN));
         if (!Dm.truthy(mimic_voice))
             return null;
         await base.sting_action(user, target);
         changeling.chem_recharge_slowdown += 0.25f;
         human_user.override_voice = Dm.str(mimic_voice);
-        to_chat(user, span_notice(I18n.T("We shape our glands to take the voice of <b>[]</b>, this will slow down regenerating chemicals while active.", mimic_voice)));
-        to_chat(user, span_notice(I18n.T("Use this power again to return to our original voice and return chemical production to normal levels.")));
+        to_chat(user, span_notice(I18n.T(Tx.we_shape_our_glands_to_take_the, mimic_voice)));
+        to_chat(user, span_notice(I18n.T(Tx.use_this_power_again_to_return_to)));
         return TRUE;
     }
 
@@ -50,7 +51,7 @@ public partial class datum_action_changeling_mimicvoice : datum_action_changelin
         {
             changeling?.chem_recharge_slowdown = max(0, changeling.chem_recharge_slowdown - 0.25f);
             human_user.override_voice = "";
-            to_chat(user, span_notice(I18n.T("Our vocal glands return to their original position.")));
+            to_chat(user, span_notice(I18n.T(Tx.our_vocal_glands_return_to_their_origina)));
         }
         await base.Remove(user);
     }

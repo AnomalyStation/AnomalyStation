@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_maintenance_modsuit;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,7 +44,7 @@ public partial class datum_computer_file_program_maintenance_modsuit_control : d
             unsync_modsuit();
         controlled_suit = new_modsuit;
         RegisterSignal(controlled_suit, COMSIG_QDELETING, nameof(unsync_modsuit));
-        user?.balloon_alert(user, I18n.T("suit updated"));
+        user?.balloon_alert(user, I18n.T(Tx.suit_updated));
     }
 
     // tg: code/modules/modular_computers/file_system/programs/maintenance/modsuit.dm:32

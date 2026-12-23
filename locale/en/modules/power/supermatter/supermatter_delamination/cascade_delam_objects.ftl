@@ -1,0 +1,11 @@
+lunges-out-on-touching-body-begins-to = \The { $a1 } lunges out on { $a2 }, touching { $a3 }... { $a4 } body begins to shine with a brilliant light before crystallizing from the inside out and joining \the { $a5 }!
+the-crystal-mass-lunges-on-you-and = The crystal mass lunges on you and hits you in the chest. As your vision is filled with a blinding light, you think to yourself "Damn it."
+screeches-and-closes-away-as-it-is = \The { $a1 } screeches and closes away as it is hit by \a { $a2 }! Too late!
+flies-into-with-a-loud-crack-before = { $a1 } flies into { $a2 } with a loud crack, before rapidly flashing into ash.
+you-hear-a-loud-crack-as-you = You hear a loud crack as you are washed with a wave of heat.
+that-was-a-really-dense-idea = That was a really dense idea.
+walks-into-a-blinding-light-covers-body = \The { $a1 } walks into \the { $a2 }... A blinding light covers { $a3 } body before disappearing completely!
+you-walk-into-as-your-body-is = You walk into \the { $a1 } as your body is washed with a powerful blue light. You contemplate about this decision before landing face first onto the cold, hard floor.
+you-hear-a-loud-crack-as-a = You hear a loud crack as a distortion passes through you.
+smacks-into-and-disappears-out-of-sight = \The { $a1 } smacks into \the { $a2 } and disappears out of sight.
+you-hear-a-loud-crack-as-a-2 = You hear a loud crack as a small distortion passes through you.

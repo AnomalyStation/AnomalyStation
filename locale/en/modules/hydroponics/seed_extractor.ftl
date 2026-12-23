@@ -1,0 +1,11 @@
+the-status-display-reads-extracting-to-s = The status display reads: Extracting <b>{ $a1 } to { $a2 }</b> seed(s) per piece of produce.<br>Machine can store up to <b>{ $a3 }</b> seeds.
+is-full = { $a1 } is full.
+you-put-as-many-seeds-from-into = You put as many seeds from { $a1 } into { $a2 } as you can.
+there-are-no-seeds-in = There are no seeds in { $a1 }.
+you-extract-some-seeds = You extract some seeds.
+you-add-to = You add { $a1 } to { $a2 }.
+you-cant-seem-to-add-to = You can't seem to add { $a1 } to { $a2 }.
+you-cant-extract-any-seeds-from = You can't extract any seeds from { $a1 }!
+you-take-out-of-the-slot = You take { $a1 } out of the slot.
+falls-onto-the-floor = { $a1 } falls onto the floor.
+you-hear-a-soft-clatter = You hear a soft clatter.

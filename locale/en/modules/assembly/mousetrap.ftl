@@ -1,0 +1,15 @@
+the-pressure-plate-is = The pressure plate is { $a1 }.
+primed = primed
+safe = safe
+your-hand-slips-setting-off-the-trigger = Your hand slips, setting off the trigger!
+your-protects-you-from = Your { $a1 } protects you from { $a2 }.
+splat = SPLAT!
+skreeeee = Skreeeee!
+accidentally-sets-off-breaking-their-fin = { $a1 } accidentally sets off { $a2 }, breaking their fingers.
+you-accidentally-trigger = You accidentally trigger { $a1 }!
+you-arm = You arm { $a1 }.
+you-disarm = You disarm { $a1 }.
+accidentally-steps-on = { $a1 } accidentally steps on { $a2 }.
+you-accidentally-step-on = You accidentally step on { $a1 }.
+snaps-shut = { $a1 } snaps shut!
+is-triggered-by = { $a1 } is triggered by { $a2 }.

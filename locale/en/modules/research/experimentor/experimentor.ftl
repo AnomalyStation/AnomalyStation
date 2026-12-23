@@ -1,0 +1,13 @@
+the-status-display-reads = The status display reads:<br>
+malfunction-probability-reduced-by = Malfunction probability reduced by { $a1 }.
+cooldown-interval-between-experiments-at = Cooldown interval between experiments at { $a1 } seconds.
+a-duplicate-of-pops-out = A duplicate of \the { $a1 } pops out!
+s-onboard-detection-system-has-malfuncti = { $a1 }'s onboard detection system has malfunctioned!
+melts-ian-izing-the-air-around-it = { $a1 } melts { $a2 }, ian-izing the air around it!
+experimentor-draws-the-life-essence-of-t = Experimentor draws the life essence of those nearby!
+you-feel-your-flesh-being-torn-from = You feel your flesh being torn from you, mists of blood drifting to { $a1 }!
+encounters-a-run-time-error = { $a1 } encounters a run-time error!
+emits-a-low-hum = { $a1 } emits a low hum.
+begins-to-glow-and-vibrate-its-going = { $a1 } begins to glow and vibrate. It's going to blow!
+is-stuck-to-your-hand = \The { $a1 } is stuck to your hand!
+you-put-in-the-chamber = You put { $a1 } in the chamber.

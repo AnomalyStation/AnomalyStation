@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mod_modules_modules_security;
 
 namespace Anomaly.Core.Tg;
 
@@ -97,7 +98,7 @@ public partial class obj_item_mod_module_magnetic_harness : obj_item_mod_module
         if (!Dm.truthy(await mod.wearer.equip_to_slot_if_possible(item, ITEM_SLOT_SUITSTORE, qdel_on_fail: FALSE, disable_warning: TRUE)))
             return;
         playsound(this, Dm.resource("sound/items/modsuit/magnetic_harness.ogg"), 50, TRUE);
-        balloon_alert(mod.wearer, I18n.T("[] reattached", item));
+        balloon_alert(mod.wearer, I18n.T(Tx.reattached, item));
         await drain_power(use_energy_cost);
     }
 }
@@ -134,7 +135,7 @@ public partial class obj_item_mod_module_pepper_shoulders : obj_item_mod_module
             return;
         if (!Dm.truthy(check_power(use_energy_cost)))
             return;
-        mod.wearer.visible_message(span_warning(I18n.T("[] reacts to the attack with a smoke of pepper spray!", this)), span_notice(I18n.T("Your [] releases a cloud of pepper spray!", this)));
+        mod.wearer.visible_message(span_warning(I18n.T(Tx.reacts_to_the_attack_with_a_smoke, this)), span_notice(I18n.T(Tx.your_releases_a_cloud_of_pepper_spray, this)));
         Waiting.NoSleep(used());
     }
 }
@@ -151,28 +152,28 @@ public partial class obj_item_mod_module_holster : obj_item_mod_module
             obj_item_gun holding = mod.wearer.get_active_held_item() as obj_item_gun;
             if (mod.wearer.get_active_held_item() == null)
             {
-                balloon_alert(mod.wearer, I18n.T("nothing to holster!"));
+                balloon_alert(mod.wearer, I18n.T(Tx.nothing_to_holster));
                 return null;
             }
             if (!istype(holding, typeof(obj_item_gun)) || holding.w_class > WEIGHT_CLASS_BULKY)
             {
-                balloon_alert(mod.wearer, I18n.T("doesn't fit!"));
+                balloon_alert(mod.wearer, I18n.T(Tx.doesnt_fit));
                 return null;
             }
             if (Dm.truthy(await mod.wearer.transferItemToLoc(holding, this, force: FALSE, silent: TRUE)))
             {
                 holstered = holding;
-                balloon_alert(mod.wearer, I18n.T("weapon holstered"));
+                balloon_alert(mod.wearer, I18n.T(Tx.weapon_holstered));
                 playsound(this, Dm.resource("sound/items/weapons/gun/revolver/empty.ogg"), 100, TRUE);
             }
         }
         else if (Dm.truthy(await mod.wearer.put_in_active_hand(holstered, forced: FALSE, ignore_animation: TRUE)))
         {
-            balloon_alert(mod.wearer, I18n.T("weapon drawn"));
+            balloon_alert(mod.wearer, I18n.T(Tx.weapon_drawn));
             playsound(this, Dm.resource("sound/items/weapons/gun/revolver/empty.ogg"), 100, TRUE);
         }
         else
-            balloon_alert(mod.wearer, I18n.T("holster full!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.holster_full));
         return null;
     }
 
@@ -266,7 +267,7 @@ public partial class obj_item_mod_module_criminalcapture : obj_item_mod_module
         {
             playsound(this, Dm.resource("sound/machines/ding.ogg"), 25, TRUE);
             if (!Dm.truthy(await do_after(mod.wearer, packup_time, target: target)))
-                balloon_alert(mod.wearer, I18n.T("interrupted!"));
+                balloon_alert(mod.wearer, I18n.T(Tx.interrupted));
             packup();
             return dot;
         }
@@ -278,7 +279,7 @@ public partial class obj_item_mod_module_criminalcapture : obj_item_mod_module
         playsound(this, Dm.resource("sound/machines/ding.ogg"), 25, TRUE);
         if (!Dm.truthy(await do_after(mod.wearer, capture_time, target: target)))
         {
-            balloon_alert(mod.wearer, I18n.T("interrupted!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.interrupted));
             return dot;
         }
         if (linked_bodybag != null)
@@ -318,7 +319,7 @@ public partial class obj_item_mod_module_criminalcapture : obj_item_mod_module
         if (mod?.wearer != null)
         {
             UnregisterSignal(mod.wearer, COMSIG_MOVABLE_MOVED); // tg passes PROC_REF(check_range) too, an argument UnregisterSignal has no parameter for
-            balloon_alert(mod.wearer, I18n.T("bag dissipated"));
+            balloon_alert(mod.wearer, I18n.T(Tx.bag_dissipated));
         }
         await bag.open(force: TRUE);
         qdel(bag);
@@ -495,12 +496,12 @@ public partial class obj_item_mod_module_active_sonar : obj_item_mod_module
     // tg: code/modules/mod/modules/modules_security.dm:446
     public override async DmTask<object> on_use(mob activator = null)
     {
-        balloon_alert(activator, I18n.T("readying sonar..."));
+        balloon_alert(activator, I18n.T(Tx.readying_sonar));
         playsound(mod.wearer, Dm.resource("sound/vehicles/mecha/skyfall_power_up.ogg"), vol: 20, vary: TRUE, extrarange: SHORT_RANGE_SOUND_EXTRARANGE);
         if (!Dm.truthy(await do_after(mod.wearer, 1.1f * SECONDS, target: mod)))
             return null;
         playsound(this, Dm.resource("sound/effects/ping_hit.ogg"), vol: 75, vary: TRUE); // Should be audible for the radius of the sonar
-        to_chat(mod.wearer, span_notice(I18n.T("You slam your fist into the ground, sending out a sonic wave that detects [] living beings nearby!", detect_living_creatures())));
+        to_chat(mod.wearer, span_notice(I18n.T(Tx.you_slam_your_fist_into_the_ground, detect_living_creatures())));
         foreach (mob_living creature in Dm.each_cast<mob_living>(keyed_creatures))
             Dm.@new<obj_effect_temp_visual_sonar_ping>(mod.wearer.loc, mod.wearer, creature);
         return null;
@@ -534,7 +535,7 @@ public partial class obj_item_mod_module_shooting_assistant : obj_item_mod_modul
     public override object get_configuration(mob user = null)
     {
         DmList dot = base.get_configuration(user) as DmList;
-        dot["shooting_mode"] = add_ui_configuration(I18n.T("Mode"), "list", selected_mode, assoc_to_keys(available_modes) as DmList);
+        dot["shooting_mode"] = add_ui_configuration(I18n.T(Tx.mode), "list", selected_mode, assoc_to_keys(available_modes) as DmList);
         return dot;
     }
 
@@ -556,7 +557,7 @@ public partial class obj_item_mod_module_shooting_assistant : obj_item_mod_modul
             return;
         if (!Dm.eq(new_mode, SHOOTING_ASSISTANT_OFF) && !Dm.truthy(mod.get_charge()))
         {
-            balloon_alert(mod.wearer, I18n.T("no charge!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.no_charge));
             playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
             return;
         }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_spawn_ghost_roles_golem_roles;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_golem : obj_effect_mo
         if (!Dm.truthy(mapload) && init_area != null)
         {
             notify_ghosts(
-                I18n.T("A golem shell has been completed in \\the [].", init_area.name),
+                I18n.T(Tx.a_golem_shell_has_been_completed_in, init_area.name),
                 source: this,
                 header: "Golem Shell",
                 click_interact: TRUE,
@@ -65,7 +66,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_golem : obj_effect_mo
 
         if (Dm.truthy(is_station_level(new_spawn.z)))
             return;
-        to_chat(new_spawn, I18n.T("Build golem shells in the autolathe, and feed refined mineral sheets to the shells to bring them to life! You are generally a peaceful group unless provoked."));
+        to_chat(new_spawn, I18n.T(Tx.build_golem_shells_in_the_autolathe_and));
         try_keep_home(new_spawn);
     }
 
@@ -86,7 +87,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_golem : obj_effect_mo
 
         if (Dm.truthy(user.combat_mode))
             return null;
-        to_chat(user, span_notice(I18n.T("You begin prying load-bearing chunks from the completed shell.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_prying_load_bearing_chunks_fro)));
         playsound(user, Dm.resource("sound/items/tools/crowbar.ogg"), 70);
 
         if (Dm.truthy(await do_after(user, delay: deconstruct_time, target: this)))
@@ -101,7 +102,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_golem : obj_effect_mo
             else
                 Dm.@new<obj_item_stack_sheet_iron_five>(get_turf(this));
 
-            to_chat(user, span_notice(I18n.T("The Golem crumbles in on itself!")));
+            to_chat(user, span_notice(I18n.T(Tx.the_golem_crumbles_in_on_itself)));
             playsound(this, Dm.resource("sound/effects/rock/rock_break.ogg"), 60);
             qdel(this);
         }
@@ -155,7 +156,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_golem_servant : obj_e
             throw Dm.CRASH(Dm.text("[] created a golem without a mind.", type), "code/modules/mob_spawn/ghost_roles/golem_roles.dm", 107);
 
         Waiting.NoSleep(new_spawn.mind.enslave_mind_to_creator(real_owner));
-        to_chat(new_spawn, span_userdanger(I18n.T("Serve [], and assist [] in completing [] goals at any cost.", real_owner.real_name, real_owner.p_them(), real_owner.p_their())));
+        to_chat(new_spawn, span_userdanger(I18n.T(Tx.serve_and_assist_in_completing_goals_at, real_owner.real_name, real_owner.p_them(), real_owner.p_their())));
     }
 
     // tg: code/modules/mob_spawn/ghost_roles/golem_roles.dm:111

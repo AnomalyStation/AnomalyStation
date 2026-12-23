@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_crates_lockers_closets_infinite;
 
 namespace Anomaly.Core.Tg;
 
@@ -58,6 +59,6 @@ public partial class obj_structure_closet_infinite : obj_structure_closet
     public virtual async DmTask close_on_my_own()
     {
         if (Dm.truthy(await close()))
-            visible_message(span_notice(I18n.T("\\The [] closes on its own.", this)));
+            visible_message(span_notice(I18n.T(Tx.closes_on_its_own, this)));
     }
 }

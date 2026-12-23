@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_machinery_microwave;
 
 namespace Anomaly.Core.Tg;
 
@@ -159,7 +160,7 @@ public partial class obj_machinery_microwave : obj_machinery
             if (Dm.num(capacitor.tier) >= 2)
             {
                 vampire_charging_capable = TRUE;
-                visible_message(span_notice(I18n.T("The [] light on \\the [] flickers to life.", EXAMINE_HINT(I18n.T("Charge Ready")), this)));
+                visible_message(span_notice(I18n.T(Tx.the_light_on_flickers_to_life, EXAMINE_HINT(I18n.T(Tx.charge_ready)), this)));
                 break;
             }
         }
@@ -172,38 +173,38 @@ public partial class obj_machinery_microwave : obj_machinery
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(vampire_charging_capable))
         {
-            Dm.append(ref dot, span_info(I18n.T("This model features Wave™: a Nanotrasen exclusive. Our latest and greatest, Wave™ allows your PDA to be charged wirelessly through microwave frequencies! You can Wave-charge your device by placing it inside and selecting the charge mode.")));
-            Dm.append(ref dot, span_info(I18n.T("Because nothing says 'future' like charging your PDA while overcooking your leftovers. Nanotrasen Wave™ - Multitasking, redefined.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.this_model_features_wave_a_nanotrasen_ex)));
+            Dm.append(ref dot, span_info(I18n.T(Tx.because_nothing_says_future_like_chargin)));
         }
 
         if (Dm.truthy(cell_powered))
-            Dm.append(ref dot, span_notice(I18n.T("This model is wireless, powered by portable cells. []", cell == null ? I18n.T("The cell slot is empty.") : I18n.T("[] to remove the power cell.", EXAMINE_HINT(I18n.T("Ctrl-click"))))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.this_model_is_wireless_powered_by_portab, cell == null ? I18n.T(Tx.the_cell_slot_is_empty) : I18n.T(Tx.to_remove_the_power_cell, EXAMINE_HINT(I18n.T(Tx.ctrl_click))))));
 
         if (!Dm.truthy(operating))
         {
             if (!Dm.truthy(operating) && Dm.truthy(vampire_charging_capable))
-                Dm.append(ref dot, span_notice(I18n.T("[] to change default mode.", EXAMINE_HINT(I18n.T("Alt-click")))));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.to_change_default_mode, EXAMINE_HINT(I18n.T(Tx.alt_click)))));
 
-            Dm.append(ref dot, span_notice(I18n.T("[] to start [] cycle.", EXAMINE_HINT(I18n.T("Right-click")), Dm.truthy(vampire_charging_enabled) ? I18n.T("charging") : I18n.T("cooking"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.to_start_cycle, EXAMINE_HINT(I18n.T(Tx.right_click)), Dm.truthy(vampire_charging_enabled) ? I18n.T(Tx.charging) : I18n.T(Tx.cooking))));
         }
 
         if (!in_range(user, this) && !issilicon(user) && !isobserver(user))
         {
-            Dm.append(ref dot, span_warning(I18n.T("You're too far away to examine []'s contents and display!", this)));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.youre_too_far_away_to_examine_s, this)));
             return dot;
         }
         if (Dm.truthy(operating))
         {
-            Dm.append(ref dot, span_notice(I18n.T("\\The [] is operating.", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.is_operating, this)));
             return dot;
         }
 
         if (Dm.truthy(Dm.length(ingredients)))
         {
             if (issilicon(user))
-                Dm.append(ref dot, span_notice(I18n.T("\\The [] camera shows:", this)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.camera_shows, this)));
             else
-                Dm.append(ref dot, span_notice(I18n.T("\\The [] contains:", this)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.contains, this)));
             DmList items_counts = Dm.list();
             foreach (object i in Dm.each(ingredients))
             {
@@ -219,24 +220,24 @@ public partial class obj_machinery_microwave : obj_machinery
                 }
             }
             foreach (object item in Dm.each(items_counts))
-                Dm.append(ref dot, span_notice(I18n.T("- []x [].", items_counts[item], item)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.x, items_counts[item], item)));
         }
         else
-            Dm.append(ref dot, span_notice(I18n.T("\\The [] is empty.", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.is_empty, this)));
 
         if (!Dm.truthy(Dm.bitand(machine_stat, NOPOWER | BROKEN)))
         {
-            Dm.append(ref dot, Dm.text("[]\n", span_notice(I18n.T("The status display reads:"))) +
-                Dm.text("[]\n", span_notice(I18n.T("- Mode: <b>[]</b>.", Dm.truthy(vampire_charging_enabled) ? I18n.T("Charge") : I18n.T("Cook")))) +
-                Dm.text("[]\n", span_notice(I18n.T("- Capacity: <b>[]</b> items.", max_n_of_items))) +
-                span_notice(I18n.T("- Power: <b>[]W</b>.", efficiency * TIER_1_CELL_CHARGE_RATE)));
+            Dm.append(ref dot, Dm.text("[]\n", span_notice(I18n.T(Tx.the_status_display_reads))) +
+                Dm.text("[]\n", span_notice(I18n.T(Tx.mode, Dm.truthy(vampire_charging_enabled) ? I18n.T(Tx.charge) : I18n.T(Tx.cook)))) +
+                Dm.text("[]\n", span_notice(I18n.T(Tx.capacity_items, max_n_of_items))) +
+                span_notice(I18n.T(Tx.power_w, efficiency * TIER_1_CELL_CHARGE_RATE)));
 
             if (Dm.truthy(cell_powered))
             {
                 if (cell == null)
-                    Dm.append(ref dot, span_notice(I18n.T("- Charge: <b>[]</b>.", I18n.T("INSERT CELL"))));
+                    Dm.append(ref dot, span_notice(I18n.T(Tx.charge_2, I18n.T(Tx.insert_cell))));
                 else
-                    Dm.append(ref dot, span_notice(I18n.T("- Charge: <b>[]</b>.", Dm.text("[]%", round(Dm.num(cell.percent()))))));
+                    Dm.append(ref dot, span_notice(I18n.T(Tx.charge_2, Dm.text("[]%", round(Dm.num(cell.percent()))))));
             }
         }
         return dot;
@@ -385,16 +386,16 @@ public partial class obj_machinery_microwave : obj_machinery
             return NONE;
 
         user.visible_message(
-            span_notice(I18n.T("[] starts to fix part of [].", user, this)),
-            span_notice(I18n.T("You start to fix part of []...", this))
+            span_notice(I18n.T(Tx.starts_to_fix_part_of, user, this)),
+            span_notice(I18n.T(Tx.you_start_to_fix_part_of, this))
         );
 
         if (!Dm.truthy(await tool.use_tool(this, user, 2 * SECONDS, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
 
         user.visible_message(
-            span_notice(I18n.T("[] fixes part of [].", user, this)),
-            span_notice(I18n.T("You fix part of [].", this))
+            span_notice(I18n.T(Tx.fixes_part_of, user, this)),
+            span_notice(I18n.T(Tx.you_fix_part_of, this))
         );
         broken = KINDA_BROKEN; // Fix it a bit
         update_appearance();
@@ -408,16 +409,16 @@ public partial class obj_machinery_microwave : obj_machinery
             return NONE;
 
         user.visible_message(
-            span_notice(I18n.T("[] starts to fix part of [].", user, this)),
-            span_notice(I18n.T("You start to fix part of []...", this))
+            span_notice(I18n.T(Tx.starts_to_fix_part_of, user, this)),
+            span_notice(I18n.T(Tx.you_start_to_fix_part_of, this))
         );
 
         if (!Dm.truthy(await tool.use_tool(this, user, 2 * SECONDS, amount: 1, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
 
         user.visible_message(
-            span_notice(I18n.T("[] fixes [].", user, this)),
-            span_notice(I18n.T("You fix [].", this))
+            span_notice(I18n.T(Tx.fixes, user, this)),
+            span_notice(I18n.T(Tx.you_fix, this))
         );
         broken = NOT_BROKEN;
         update_appearance();
@@ -454,7 +455,7 @@ public partial class obj_machinery_microwave : obj_machinery
         {
             if (IS_EDIBLE(item))
             {
-                balloon_alert(user, I18n.T("it's too dirty!"));
+                balloon_alert(user, I18n.T(Tx.its_too_dirty));
                 return ITEM_INTERACT_BLOCKING;
             }
             return NONE;
@@ -464,7 +465,7 @@ public partial class obj_machinery_microwave : obj_machinery
         {
             if (IS_EDIBLE(item))
             {
-                balloon_alert(user, I18n.T("it's broken!"));
+                balloon_alert(user, I18n.T(Tx.its_broken));
                 return ITEM_INTERACT_BLOCKING;
             }
             return NONE;
@@ -487,7 +488,7 @@ public partial class obj_machinery_microwave : obj_machinery
                 return ITEM_INTERACT_BLOCKING;
             }
             cell = item as obj_item_stock_parts_power_store;
-            balloon_alert(user, I18n.T("[] cell", Dm.truthy(swapped) ? I18n.T("swapped") : I18n.T("inserted")));
+            balloon_alert(user, I18n.T(Tx.cell, Dm.truthy(swapped) ? I18n.T(Tx.swapped) : I18n.T(Tx.inserted)));
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
         }
@@ -496,7 +497,7 @@ public partial class obj_machinery_microwave : obj_machinery
         {
             if (IS_EDIBLE(item))
             {
-                balloon_alert(user, I18n.T("not secured!"));
+                balloon_alert(user, I18n.T(Tx.not_secured));
                 return ITEM_INTERACT_BLOCKING;
             }
             return NONE;
@@ -504,7 +505,7 @@ public partial class obj_machinery_microwave : obj_machinery
 
         if (Dm.truthy(vampire_charging_capable) && item is obj_item_modular_computer && ingredients.len > 0)
         {
-            balloon_alert(user, I18n.T("max 1 device!"));
+            balloon_alert(user, I18n.T(Tx.max_1_device));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -512,18 +513,18 @@ public partial class obj_machinery_microwave : obj_machinery
         {
             if (ingredients.len >= max_n_of_items)
             {
-                balloon_alert(user, I18n.T("it's full!"));
+                balloon_alert(user, I18n.T(Tx.its_full));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(item, this)))
             {
-                balloon_alert(user, I18n.T("it's stuck to your hand!"));
+                balloon_alert(user, I18n.T(Tx.its_stuck_to_your_hand));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             Dm.append(ref ingredients, item);
             open__proc(autoclose: 0.6f * SECONDS);
-            user.visible_message(span_notice(I18n.T("[] adds \\a [] to \\the [].", user, item, this)), span_notice(I18n.T("You add [] to \\the [].", item, this)));
+            user.visible_message(span_notice(I18n.T(Tx.adds_to, user, item, this)), span_notice(I18n.T(Tx.you_add_to, item, this)));
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
         }
@@ -549,7 +550,7 @@ public partial class obj_machinery_microwave : obj_machinery
         if (tool is not obj_item_storage_bag_tray)
         {
             // Non-tray dumping requires a do_after
-            to_chat(user, span_notice(I18n.T("You start dumping out the contents of [] into []...", tool, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_start_dumping_out_the_contents_of, tool, this)));
             if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: tool)))
                 return;
         }
@@ -560,7 +561,7 @@ public partial class obj_machinery_microwave : obj_machinery
                 continue;
             if (ingredients.len >= max_n_of_items)
             {
-                balloon_alert(user, I18n.T("it's full!"));
+                balloon_alert(user, I18n.T(Tx.its_full));
                 return;
             }
             if (Dm.truthy(tool.atom_storage.attempt_remove(tray_item as obj_item, this)))
@@ -573,7 +574,7 @@ public partial class obj_machinery_microwave : obj_machinery
         if (Dm.truthy(loaded))
         {
             open__proc(autoclose: 0.6f * SECONDS);
-            to_chat(user, span_notice(I18n.T("You insert [] items into \\the [].", loaded, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_insert_items_into, loaded, this)));
             update_appearance();
         }
     }
@@ -594,7 +595,7 @@ public partial class obj_machinery_microwave : obj_machinery
         {
             if (!Dm.truthy(Dm.length(ingredients)))
             {
-                balloon_alert(user, I18n.T("it's empty!"));
+                balloon_alert(user, I18n.T(Tx.its_empty));
                 return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
             }
 
@@ -611,10 +612,10 @@ public partial class obj_machinery_microwave : obj_machinery
             return NONE;
 
         vampire_charging_enabled = Dm.num(!Dm.truthy(vampire_charging_enabled));
-        balloon_alert(user, I18n.T("set to []", Dm.truthy(vampire_charging_enabled) ? I18n.T("charge") : I18n.T("cook")));
+        balloon_alert(user, I18n.T(Tx.set_to, Dm.truthy(vampire_charging_enabled) ? I18n.T(Tx.charge_3) : I18n.T(Tx.cook_2)));
         playsound(this, Dm.resource("sound/machines/beep/twobeep_high.ogg"), 50, FALSE);
         if (HAS_SILICON_ACCESS(user))
-            visible_message(span_notice(I18n.T("[] sets \\the [] to [].", user, this, Dm.truthy(vampire_charging_enabled) ? I18n.T("charge") : I18n.T("cook"))), blind_message: span_notice(I18n.T("You hear \\the [] make an informative beep!", this)));
+            visible_message(span_notice(I18n.T(Tx.sets_to, user, this, Dm.truthy(vampire_charging_enabled) ? I18n.T(Tx.charge_3) : I18n.T(Tx.cook_2))), blind_message: span_notice(I18n.T(Tx.you_hear_make_an_informative_beep, this)));
         return CLICK_ACTION_SUCCESS;
     }
 
@@ -627,7 +628,7 @@ public partial class obj_machinery_microwave : obj_machinery
         if (Dm.truthy(cell_powered) && cell != null)
         {
             await user.put_in_hands(cell);
-            balloon_alert(user, I18n.T("removed cell"));
+            balloon_alert(user, I18n.T(Tx.removed_cell));
             cell = null;
             update_appearance();
             return CLICK_ACTION_SUCCESS;
@@ -643,7 +644,7 @@ public partial class obj_machinery_microwave : obj_machinery
 
         if (!Dm.truthy(anchored))
         {
-            balloon_alert(user, I18n.T("not secured!"));
+            balloon_alert(user, I18n.T(Tx.not_secured));
             return dot;
         }
         if (Dm.truthy(operating) || Dm.truthy(panel_open) || !Dm.truthy(await user.can_perform_action(this, ALLOW_SILICON_REACH)))
@@ -656,7 +657,7 @@ public partial class obj_machinery_microwave : obj_machinery
             if (HAS_AI_ACCESS(user))
                 user.examinate(this);
             else
-                balloon_alert(user, I18n.T("it's empty!"));
+                balloon_alert(user, I18n.T(Tx.its_empty));
             return dot;
         }
 
@@ -744,7 +745,7 @@ public partial class obj_machinery_microwave : obj_machinery
 
         if (Dm.truthy(wire_disabled))
         {
-            audible_message(I18n.T("[] buzzes.", this));
+            audible_message(I18n.T(Tx.buzzes, this));
             playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, FALSE);
             return;
         }
@@ -752,7 +753,7 @@ public partial class obj_machinery_microwave : obj_machinery
         if (Dm.truthy(cell_powered) && Dm.num(cell?.charge) < TIER_1_CELL_CHARGE_RATE * efficiency)
         {
             playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, FALSE);
-            balloon_alert(cooker, I18n.T("no power draw!"));
+            balloon_alert(cooker, I18n.T(Tx.no_power_draw));
             return;
         }
 
@@ -778,7 +779,7 @@ public partial class obj_machinery_microwave : obj_machinery
             {
                 pda_failure = TRUE;
                 notify_ghosts(
-                    I18n.T("[] has overheated their PDA!", cooker.real_name),
+                    I18n.T(Tx.has_overheated_their_pda, cooker.real_name),
                     source: this,
                     notify_flags: NOTIFY_CATEGORY_NOFLASH,
                     header: "Hunger Games: Catching Fire"
@@ -809,7 +810,7 @@ public partial class obj_machinery_microwave : obj_machinery
             }
         }
 
-        visible_message(span_notice(I18n.T("\\The [] turns on.", this)), null, span_hear(I18n.T("You hear a microwave humming.")));
+        visible_message(span_notice(I18n.T(Tx.turns_on, this)), null, span_hear(I18n.T(Tx.you_hear_a_microwave_humming)));
         operating = TRUE;
         await set_light(l_range: 1.5f, l_power: 1.2f, l_on: TRUE);
         soundloop.start();
@@ -819,7 +820,7 @@ public partial class obj_machinery_microwave : obj_machinery
     // tg: code/modules/food_and_drinks/machinery/microwave.dm:640
     public virtual void spark()
     {
-        visible_message(span_warning(I18n.T("Sparks fly around []!", this)));
+        visible_message(span_warning(I18n.T(Tx.sparks_fly_around, this)));
         do_sparks(2, TRUE, this);
     }
 
@@ -912,7 +913,7 @@ public partial class obj_machinery_microwave : obj_machinery
                     if (HAS_TRAIT(smeller, TRAIT_ANOSMIA))
                         Dm.append(ref cant_smell, smeller);
                 }
-                visible_message(span_danger(I18n.T("You smell a burnt smell coming from []!", this)), ignored_mobs: cant_smell);
+                visible_message(span_danger(I18n.T(Tx.you_smell_a_burnt_smell_coming_from, this)), ignored_mobs: cant_smell);
                 add_shared_particles(typeof(particles_smoke));
                 _addtimer(Dm.@new<datum_callback>(this, nameof(atom_movable.remove_shared_particles), typeof(particles_smoke)), 10 * SECONDS, file: "code/modules/food_and_drinks/machinery/microwave.dm", line: 709);
                 Shake(duration: 1 * SECONDS);
@@ -1012,7 +1013,7 @@ public partial class obj_machinery_microwave : obj_machinery
     // tg: code/modules/food_and_drinks/machinery/microwave.dm:773
     public virtual async DmTask muck_finish()
     {
-        visible_message(span_warning(I18n.T("\\The [] gets covered in muck!", this)));
+        visible_message(span_warning(I18n.T(Tx.gets_covered_in_muck, this)));
 
         dirty = MAX_MICROWAVE_DIRTINESS;
         dirty_anim_playing = FALSE;
@@ -1081,7 +1082,7 @@ public partial class obj_machinery_microwave : obj_machinery
     {
         if (!Dm.truthy(vampire_charging_capable))
         {
-            balloon_alert(cooker, I18n.T("needs upgrade!"));
+            balloon_alert(cooker, I18n.T(Tx.needs_upgrade));
             playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, FALSE);
             return;
         }
@@ -1091,7 +1092,7 @@ public partial class obj_machinery_microwave : obj_machinery
 
         if (Dm.truthy(wire_disabled))
         {
-            audible_message(I18n.T("[] buzzes.", this));
+            audible_message(I18n.T(Tx.buzzes, this));
             playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, FALSE);
             return;
         }
@@ -1101,7 +1102,7 @@ public partial class obj_machinery_microwave : obj_machinery
         {
             if (potential_item is not obj_item_modular_computer)
             {
-                balloon_alert(cooker, I18n.T("pda only!"));
+                balloon_alert(cooker, I18n.T(Tx.pda_only));
                 playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, FALSE);
                 await eject();
                 return;
@@ -1132,7 +1133,7 @@ public partial class obj_machinery_microwave : obj_machinery
         if (Dm.truthy(cell_powered) && (cell == null || !Dm.truthy(cell.charge)))
         {
             playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, FALSE);
-            balloon_alert(cooker, I18n.T("no power draw!"));
+            balloon_alert(cooker, I18n.T(Tx.no_power_draw));
             return;
         }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_bed_tucking;
 
 namespace Anomaly.Core.Tg;
 
@@ -63,7 +64,7 @@ public partial class datum_element_bed_tuckable : datum_element
         if (!Dm.truthy(Waiting.NoSleep(tucker.transfer_item_to_turf(tucked, bed.drop_location() as turf))))
             return null;
 
-        to_chat(tucker, span_notice(I18n.T("You lay [] out on [].", tucked, bed)));
+        to_chat(tucker, span_notice(I18n.T(Tx.you_lay_out_on, tucked, bed)));
         tuck(tucked, bed);
         return COMPONENT_NO_AFTERATTACK;
     }

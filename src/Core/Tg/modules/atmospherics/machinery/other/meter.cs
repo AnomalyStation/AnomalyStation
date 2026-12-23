@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_other_meter;
 
 namespace Anomaly.Core.Tg;
 
@@ -226,12 +227,12 @@ public partial class obj_machinery_meter : obj_machinery
         {
             datum_gas_mixture pipe_air = Waiting.NoSleep(target_atom.return_air()) as datum_gas_mixture;
             if (pipe_air != null)
-                dot = I18n.T("The pressure gauge reads [] kPa; [] K ([]&deg;C).", round(Dm.num(pipe_air.return_pressure()), 0.01f), round(pipe_air.temperature, 0.01f), round(pipe_air.temperature - T0C, 0.01f));
+                dot = I18n.T(Tx.the_pressure_gauge_reads_kpa_k_c, round(Dm.num(pipe_air.return_pressure()), 0.01f), round(pipe_air.temperature, 0.01f), round(pipe_air.temperature - T0C, 0.01f));
             else
-                dot = I18n.T("The sensor error light is blinking.");
+                dot = I18n.T(Tx.the_sensor_error_light_is_blinking);
         }
         else
-            dot = I18n.T("The connect error light is blinking.");
+            dot = I18n.T(Tx.the_connect_error_light_is_blinking);
         return dot;
     }
 
@@ -248,13 +249,13 @@ public partial class obj_machinery_meter : obj_machinery
     public override async DmTask<object> wrench_act(mob_living user = null, obj_item tool = null)
     {
         await base.wrench_act(user, tool);
-        to_chat(user, span_notice(I18n.T("You begin to unfasten \\the []...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_to_unfasten, this)));
         if (Dm.truthy(await tool.use_tool(this, user, 40, volume: 50)))
         {
             user.visible_message(
-                I18n.T("[] unfastens \\the [].", user, this),
-                span_notice(I18n.T("You unfasten \\the [].", this)),
-                span_hear(I18n.T("You hear ratchet.")));
+                I18n.T(Tx.unfastens, user, this),
+                span_notice(I18n.T(Tx.you_unfasten, this)),
+                span_hear(I18n.T(Tx.you_hear_ratchet)));
             dm_unwrencher = user; // DEVIATION(DV356)
             await deconstruct();
         }

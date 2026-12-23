@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_autolathe;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,18 +54,18 @@ public partial class obj_machinery_autolathe : obj_machinery
         if (!Dm.truthy(in_range(user, this)) && !isobserver(user))
             return dot;
 
-        Dm.append(ref dot, span_notice(I18n.T("Material usage cost at <b>[]%</b>.", creation_efficiency * 100)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.material_usage_cost_at, creation_efficiency * 100)));
         if (Dm.truthy(drop_direction))
         {
-            Dm.append(ref dot, span_notice(I18n.T("Currently configured to drop printed objects <b>[]</b>.", dir2text(drop_direction))));
-            Dm.append(ref dot, span_notice(I18n.T("[] to reset.", EXAMINE_HINT("Alt-click"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.currently_configured_to_drop_printed_obj, dir2text(drop_direction))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.to_reset, EXAMINE_HINT("Alt-click"))));
         }
         else
-            Dm.append(ref dot, span_notice(I18n.T("[] towards a direction (while next to it) to change drop direction.", EXAMINE_HINT("Drag"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.towards_a_direction_while_next_to_it, EXAMINE_HINT("Drag"))));
 
-        Dm.append(ref dot, span_notice(I18n.T("Its maintenance panel can be [] [].", EXAMINE_HINT("screwed"), Dm.truthy(panel_open) ? "closed" : "open")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_maintenance_panel_can_be, EXAMINE_HINT("screwed"), Dm.truthy(panel_open) ? "closed" : "open")));
         if (Dm.truthy(panel_open))
-            Dm.append(ref dot, span_notice(I18n.T("The machine can be [] apart.", EXAMINE_HINT("pried"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_machine_can_be_apart, EXAMINE_HINT("pried"))));
         return dot;
     }
 
@@ -293,7 +294,7 @@ public partial class obj_machinery_autolathe : obj_machinery
             //we use initial(active_power_usage) because higher tier parts will have higher active usage but we have no benefit from it
             if (!Dm.truthy(await directly_use_energy(ROUND_UP((Dm.num(amount) / MAX_STACK_SIZE) * 0.4f * Dm.initial(GetType(), (obj_machinery m) => m.active_power_usage)))))
             {
-                await say(I18n.T("No power to dispense sheets"));
+                await say(I18n.T(Tx.no_power_to_dispense_sheets));
                 return dot;
             }
 
@@ -310,13 +311,13 @@ public partial class obj_machinery_autolathe : obj_machinery
 
         if (Dm.truthy(disabled))
         {
-            await say(I18n.T("Unable to print, voltage mismatch in internal wiring."));
+            await say(I18n.T(Tx.unable_to_print_voltage_mismatch_in_inte));
             return dot;
         }
 
         if (Dm.truthy(busy))
         {
-            await say(I18n.T("Currently printing."));
+            await say(I18n.T(Tx.currently_printing));
             return dot;
         }
 
@@ -339,7 +340,7 @@ public partial class obj_machinery_autolathe : obj_machinery
         }
         if (!Dm.truthy(Dm.bitand(design.build_type, AUTOLATHE)))
         {
-            await say(I18n.T("This fabricator does not have the necessary keys to decrypt this design."));
+            await say(I18n.T(Tx.this_fabricator_does_not_have_the_necess));
             return dot;
         }
         // DEVIATION(DV384): the window does not offer a design whose item is inert (handle_designs), nor does the act print one.
@@ -383,14 +384,14 @@ public partial class obj_machinery_autolathe : obj_machinery
 
             if (!Dm.truthy(length(choices)))
             {
-                await say(I18n.T("No valid materials with applicable amounts detected for design."));
+                await say(I18n.T(Tx.no_valid_materials_with_applicable_amoun));
                 return dot;
             }
 
             object chosen = await tgui_input_list(
                 ui.user,
-                I18n.T("Select the material to use[]", slot != null ? I18n.T(" for []", LOWER_TEXT(slot.name)) : ""),
-                I18n.T("Material Selection"),
+                I18n.T(Tx.select_the_material_to_use, slot != null ? I18n.T(Tx.@for, LOWER_TEXT(slot.name)) : ""),
+                I18n.T(Tx.material_selection),
                 sort_list(choices) as DmList
             );
             if (chosen == null || QDELING(this))
@@ -412,7 +413,7 @@ public partial class obj_machinery_autolathe : obj_machinery
         float material_cost_coefficient = (ispath(design.build_path, typeof(obj_item_stack)) || Dm.truthy(design.fixed_cost_efficiency)) ? 1 : creation_efficiency;
         if (!await materials.has_materials(materials_needed, material_cost_coefficient, Dm.num(build_count)))
         {
-            await say(I18n.T("Not enough materials to begin production."));
+            await say(I18n.T(Tx.not_enough_materials_to_begin_production));
             return dot;
         }
 
@@ -480,7 +481,7 @@ public partial class obj_machinery_autolathe : obj_machinery
 
         if (!Dm.truthy(is_operational))
         {
-            await say(I18n.T("Unable to continue production, power failure."));
+            await say(I18n.T(Tx.unable_to_continue_production_power_fail));
             finalize_build();
             return;
         }
@@ -493,12 +494,12 @@ public partial class obj_machinery_autolathe : obj_machinery
             {
                 object charging_wait = my_apc.time_to_charge(charge_per_item);
                 if (charging_wait != null)
-                    await say(I18n.T("Unable to continue production, APC overload. Wait [] and try again.", DisplayTimeText(charging_wait, round_seconds_to: 1)));
+                    await say(I18n.T(Tx.unable_to_continue_production_apc_overlo, DisplayTimeText(charging_wait, round_seconds_to: 1)));
                 else
-                    await say(I18n.T("Unable to continue production, power grid overload."));
+                    await say(I18n.T(Tx.unable_to_continue_production_power_grid));
             }
             else
-                await say(I18n.T("Unable to continue production, no APC in area."));
+                await say(I18n.T(Tx.unable_to_continue_production_no_apc_in));
             finalize_build();
             return;
         }
@@ -506,7 +507,7 @@ public partial class obj_machinery_autolathe : obj_machinery
         bool is_stack = ispath(design.build_path, typeof(obj_item_stack));
         if (!await materials.has_materials(materials_needed, Dm.num(material_cost_coefficient), is_stack ? Dm.num(items_remaining) : 1))
         {
-            await say(I18n.T("Unable to continue production, missing materials."));
+            await say(I18n.T(Tx.unable_to_continue_production_missing_ma));
             finalize_build();
             return;
         }
@@ -576,14 +577,14 @@ public partial class obj_machinery_autolathe : obj_machinery
             return null;
         if (Dm.truthy(busy))
         {
-            balloon_alert(user, I18n.T("printing started!"));
+            balloon_alert(user, I18n.T(Tx.printing_started));
             return null;
         }
         float direction = get_dir(this, over_location as atom);
         if (!Dm.truthy(direction))
             return null;
         drop_direction = direction;
-        balloon_alert(user, I18n.T("dropping []", dir2text(drop_direction)));
+        balloon_alert(user, I18n.T(Tx.dropping, dir2text(drop_direction)));
         return null;
     }
 
@@ -594,10 +595,10 @@ public partial class obj_machinery_autolathe : obj_machinery
             return CLICK_ACTION_BLOCKING;
         if (Dm.truthy(busy))
         {
-            balloon_alert(user, I18n.T("busy printing!"));
+            balloon_alert(user, I18n.T(Tx.busy_printing));
             return CLICK_ACTION_SUCCESS;
         }
-        balloon_alert(user, I18n.T("drop direction reset"));
+        balloon_alert(user, I18n.T(Tx.drop_direction_reset));
         drop_direction = 0;
         return CLICK_ACTION_SUCCESS;
     }
@@ -610,7 +611,7 @@ public partial class obj_machinery_autolathe : obj_machinery
 
         if (Dm.truthy(busy))
         {
-            balloon_alert(user, I18n.T("it's busy!"));
+            balloon_alert(user, I18n.T(Tx.its_busy));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -628,19 +629,19 @@ public partial class obj_machinery_autolathe : obj_machinery
 
         if (Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("close the panel first!"));
+            balloon_alert(user, I18n.T(Tx.close_the_panel_first));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        user.visible_message(span_notice(I18n.T("[] begins to load \\the [] in \\the []...", user, tool, this)), blind_message: span_hear(I18n.T("You hear the chatter of a floppy drive.")));
-        balloon_alert(user, I18n.T("uploading design..."));
+        user.visible_message(span_notice(I18n.T(Tx.begins_to_load_in, user, tool, this)), blind_message: span_hear(I18n.T(Tx.you_hear_the_chatter_of_a_floppy)));
+        balloon_alert(user, I18n.T(Tx.uploading_design));
         busy = TRUE;
 
         if (!Dm.truthy(await do_after(user, 1.5f * SECONDS, target: this)))
         {
             busy = FALSE;
             await update_static_data_for_all_viewers();
-            balloon_alert(user, I18n.T("interrupted!"));
+            balloon_alert(user, I18n.T(Tx.interrupted));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -656,7 +657,7 @@ public partial class obj_machinery_autolathe : obj_machinery
         }
 
         if (not_imported != null)
-            to_chat(user, span_warning(I18n.T("The following design[] couldn't be imported: []", LAZYLEN(not_imported) > 1 ? "s" : "", english_list(not_imported))));
+            to_chat(user, span_warning(I18n.T(Tx.the_following_design_couldnt_be_imported, LAZYLEN(not_imported) > 1 ? "s" : "", english_list(not_imported))));
 
         busy = FALSE;
         await update_static_data_for_all_viewers();

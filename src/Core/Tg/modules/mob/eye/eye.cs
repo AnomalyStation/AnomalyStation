@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_eye_eye;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,7 +39,7 @@ public partial class mob_eye : mob
     public override async DmTask<object> up()
     {
         if (Dm.truthy(await zMove(UP, z_move_flags: ZMOVE_FEEDBACK)))
-            to_chat(this, span_notice(I18n.T("You move upwards.")));
+            to_chat(this, span_notice(I18n.T(Tx.you_move_upwards)));
         return null;
     }
 
@@ -46,7 +47,7 @@ public partial class mob_eye : mob
     public override async DmTask<object> down()
     {
         if (Dm.truthy(await zMove(DOWN, z_move_flags: ZMOVE_FEEDBACK)))
-            to_chat(this, span_notice(I18n.T("You move down.")));
+            to_chat(this, span_notice(I18n.T(Tx.you_move_down)));
         return null;
     }
 

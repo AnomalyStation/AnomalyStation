@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_rtg;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,7 +70,7 @@ public partial class obj_machinery_power_rtg : obj_machinery_power
     {
         object dot = await base.examine(user, __extra);
         if (in_range(user, this) || isobserver(user))
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads: Power generation at <b>[]</b>.", display_power(power_gen, convert: FALSE))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_power_generatio, display_power(power_gen, convert: FALSE))));
         return dot;
     }
 
@@ -107,8 +108,8 @@ public partial class obj_machinery_power_rtg_abductor : obj_machinery_power_rtg
             return;
         going_kaboom = TRUE;
         visible_message(
-            message: span_danger(I18n.T("[] lets out a shower of sparks as it starts to lose stability!", this)),
-            blind_message: span_hear(I18n.T("You hear a loud electrical crack!")));
+            message: span_danger(I18n.T(Tx.lets_out_a_shower_of_sparks_as, this)),
+            blind_message: span_hear(I18n.T(Tx.you_hear_a_loud_electrical_crack)));
         playsound(this, Dm.resource("sound/effects/magic/lightningshock.ogg"), 100, TRUE, extrarange: 5);
         await tesla_zap(source: this, zap_range: 5, power: power_gen * 20);
         _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.explosion), this, 2, 3, 4, null, 8), 10 * SECONDS, file: "code/modules/power/rtg.dm", line: 101); // Not a normal explosion.
@@ -193,7 +194,7 @@ public partial class obj_machinery_power_rtg_old_station : obj_machinery_power_r
     {
         object dot = base.default_deconstruction_screwdriver(user, screwdriver);
         if (Dm.truthy(Dm.bitand(dot, ITEM_INTERACT_SUCCESS)))
-            to_chat(user, span_warning(I18n.T("You feel [] crumbling under your hands!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_feel_crumbling_under_your_hands, this)));
         return dot;
     }
 
@@ -201,11 +202,11 @@ public partial class obj_machinery_power_rtg_old_station : obj_machinery_power_r
     [DmParams("user", "crowbar", "ignore_panel", "custom_deconstruct")]
     public override async DmTask<object> default_deconstruction_crowbar(mob_living user = null, obj_item crowbar = null, params object[] __extra)
     {
-        to_chat(user, span_warning(I18n.T("As you pry, [] starts to fall apart!", this)));
+        to_chat(user, span_warning(I18n.T(Tx.as_you_pry_starts_to_fall_apart, this)));
         if (!Dm.truthy(await crowbar.use_tool(this, user, 3 * SECONDS, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
 
-        to_chat(user, span_warning(I18n.T("You feel like you made a mistake.")));
+        to_chat(user, span_warning(I18n.T(Tx.you_feel_like_you_made_a_mistake)));
         Dm.@new<obj_effect_decal_cleanable_ash_large>(drop_location());
         await deconstruct(FALSE);
         return ITEM_INTERACT_SUCCESS;

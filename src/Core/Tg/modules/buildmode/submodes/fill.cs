@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_buildmode_submodes_fill;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,14 +24,14 @@ public partial class datum_buildmode_mode_fill : datum_buildmode_mode
     public override void show_help(client builder = null)
     {
         to_chat(builder, span_purple(boxed_message(
-            I18n.T("[] -> Left Mouse Button on turf/obj/mob\n[] -> Left Mouse Button + Alt on turf/obj/mob\n[] -> Right Mouse Button on buildmode button",
-                span_bold(I18n.T("Select corner")), span_bold(I18n.T("Delete region")), span_bold(I18n.T("Select object type"))))));
+            I18n.T(Tx.left_mouse_button_on_turf_obj_mob,
+                span_bold(I18n.T(Tx.select_corner)), span_bold(I18n.T(Tx.delete_region)), span_bold(I18n.T(Tx.select_object_type))))));
     }
 
     // tg: code/modules/buildmode/submodes/fill.dm:17
     public override async DmTask change_settings(client c = null)
     {
-        object target_path = await tgui_input_text(c, I18n.T("Enter typepath:"), I18n.T("Typepath"), "/obj/structure/closet");
+        object target_path = await tgui_input_text(c, I18n.T(Tx.enter_typepath), I18n.T(Tx.typepath), "/obj/structure/closet");
         if (target_path == null || bm_gone())
             return;
         objholder = text2path(Dm.str(target_path));
@@ -41,20 +42,20 @@ public partial class datum_buildmode_mode_fill : datum_buildmode_mode
                 return;
             if (objholder == null)
             {
-                await tgui_alert(usr, I18n.T("No path has been selected."));
+                await tgui_alert(usr, I18n.T(Tx.no_path_has_been_selected));
                 return;
             }
         }
         if (ispath(objholder, typeof(area)))
         {
             objholder = null;
-            await tgui_alert(usr, I18n.T("Area paths are not supported for this mode, use the area edit mode instead."));
+            await tgui_alert(usr, I18n.T(Tx.area_paths_are_not_supported_for_this));
             return;
         }
         if (!buildable_type(objholder))
         {
             objholder = null;
-            await tgui_alert(usr, I18n.T("That path is not allowed."));
+            await tgui_alert(usr, I18n.T(Tx.that_path_is_not_allowed));
             return;
         }
         if (bm_gone())
@@ -68,7 +69,7 @@ public partial class datum_buildmode_mode_fill : datum_buildmode_mode
     {
         if (objholder == null)
         {
-            to_chat(c, span_warning(I18n.T("Select an object type first.")));
+            to_chat(c, span_warning(I18n.T(Tx.select_an_object_type_first)));
             deselect_region();
             return null;
         }
@@ -108,7 +109,7 @@ public partial class datum_buildmode_mode_fill : datum_buildmode_mode
 
                 if (selection_size > FILL_WARNING_MIN) // Confirm fill if the number of tiles in the selection is greater than FILL_WARNING_MIN
                 {
-                    object choice = await tgui_alert(usr, I18n.T("Your selected area is [] tiles! Continue?", selection_size), I18n.T("Large Fill Confirmation"), Dm.list("Yes", "No"));
+                    object choice = await tgui_alert(usr, I18n.T(Tx.your_selected_area_is_tiles_continue, selection_size), I18n.T(Tx.large_fill_confirmation), Dm.list("Yes", "No"));
                     if (!Dm.eq(choice, "Yes") || bm_stale())
                         return;
                 }

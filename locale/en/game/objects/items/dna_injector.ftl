@@ -1,0 +1,9 @@
+you-cant-modify-s-dna-while-dead = You can't modify { $a1 }'s DNA while { $a2 } dead.
+you-dont-have-the-dexterity-to-do = You don't have the dexterity to do this!
+this-injector-is-used-up = This injector is used up!
+is-trying-to-inject-with = { $a1 } is trying to inject { $a2 } with { $a3 }!
+is-trying-to-inject-you-with = { $a1 } is trying to inject you with { $a2 }!
+injects-with-the-syringe-with = { $a1 } injects { $a2 } with the syringe with { $a3 }!
+injects-you-with-the-syringe-with = { $a1 } injects you with the syringe with { $a2 }!
+you-inject-yourself-with = You inject yourself with { $a1 }.
+it-appears-that-does-not-have-compatible = It appears that { $a1 } does not have compatible DNA.

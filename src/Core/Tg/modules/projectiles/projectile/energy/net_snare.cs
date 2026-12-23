@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_projectile_energy_net_snare;
 
 namespace Anomaly.Core.Tg;
 
@@ -117,13 +118,13 @@ public partial class obj_item_dragnet_beacon : obj_item
         {
             if (!Dm.truthy(anchored))
             {
-                balloon_alert(user, I18n.T("wrench the beacon first!"));
+                balloon_alert(user, I18n.T(Tx.wrench_the_beacon_first));
                 return null;
             }
 
             if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             {
-                balloon_alert(user, I18n.T("the access control is fried!"));
+                balloon_alert(user, I18n.T(Tx.the_access_control_is_fried));
                 return null;
             }
 
@@ -131,10 +132,10 @@ public partial class obj_item_dragnet_beacon : obj_item
             if (Dm.@in(ACCESS_SECURITY, id_card.GetAccess()))
             {
                 locked = Dm.truthy(locked) ? 0 : 1;
-                balloon_alert(user, I18n.T("beacon []", Dm.truthy(locked) ? I18n.T("locked") : I18n.T("unlocked")));
+                balloon_alert(user, I18n.T(Tx.beacon, Dm.truthy(locked) ? I18n.T(Tx.locked) : I18n.T(Tx.unlocked)));
             }
             else
-                balloon_alert(user, I18n.T("no access!"));
+                balloon_alert(user, I18n.T(Tx.no_access));
         }
         return null;
     }
@@ -144,25 +145,25 @@ public partial class obj_item_dragnet_beacon : obj_item
     {
         if (Dm.truthy(user.is_holding(this)))
         {
-            balloon_alert(user, I18n.T("put it down first!"));
+            balloon_alert(user, I18n.T(Tx.put_it_down_first));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (Dm.truthy(anchored) && Dm.truthy(locked))
         {
-            balloon_alert(user, I18n.T("must be unlocked first!"));
+            balloon_alert(user, I18n.T(Tx.must_be_unlocked_first));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (Dm.truthy(isinspace()) && !Dm.truthy(anchored))
         {
-            balloon_alert(user, I18n.T("nothing to anchor to!"));
+            balloon_alert(user, I18n.T(Tx.nothing_to_anchor_to));
             return ITEM_INTERACT_BLOCKING;
         }
 
         await set_anchored(Dm.truthy(anchored) ? 0 : 1);
         tool.play_tool_sound(this, 75);
-        user.balloon_alert_to_viewers(Dm.truthy(anchored) ? I18n.T("anchored") : I18n.T("unanchored"));
+        user.balloon_alert_to_viewers(Dm.truthy(anchored) ? I18n.T(Tx.anchored) : I18n.T(Tx.unanchored));
         return null;
     }
 
@@ -175,7 +176,7 @@ public partial class obj_item_dragnet_beacon : obj_item
         locked = 0;
         await set_anchored(FALSE);
         do_sparks(3, TRUE, this);
-        balloon_alert(user, I18n.T("beacon unlocked"));
+        balloon_alert(user, I18n.T(Tx.beacon_unlocked));
         return TRUE;
     }
 }

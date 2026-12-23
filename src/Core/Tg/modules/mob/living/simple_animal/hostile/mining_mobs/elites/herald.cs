@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_simple_animal_hostile_mining_mobs_elites_herald;
 
 namespace Anomaly.Core.Tg;
 
@@ -313,7 +314,7 @@ public partial class obj_item_clothing_neck_cloak_herald_cloak : obj_item_clothi
         object dot = await base.hit_reaction(owner, hitby, attack_text, final_block_chance, damage, attack_type, damage_type);
         if (prob(hit_reaction_chance))
             return dot;
-        owner.visible_message(span_danger(I18n.T("[]'s [] emits a loud noise as [] is struck!", owner, this, owner)));
+        owner.visible_message(span_danger(I18n.T(Tx.s_emits_a_loud_noise_as_is, owner, this, owner)));
         // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/herald.dm:290 (var/static/list/directional_shot_angles, unused here)
         playsound(get_turf(owner), Dm.resource("sound/effects/magic/clockwork/invoke_general.ogg"), 20, TRUE);
         _addtimer(Dm.@new<datum_callback>(this, nameof(reactionshot), owner), 1 * SECONDS, file: "code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/herald.dm", line: 292);

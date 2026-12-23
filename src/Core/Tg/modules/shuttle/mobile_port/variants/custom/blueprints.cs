@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_shuttle_mobile_port_variants_custom_blueprints;
 
 namespace Anomaly.Core.Tg;
 
@@ -247,23 +248,23 @@ public partial class obj_item_shuttle_blueprints : obj_item
         obj_item_reagent_containers_cup_glass_bottle bottle = (obj_item_reagent_containers_cup_glass_bottle)source;
         if (!Dm.eq(shuttle.master_blueprint?.resolve(), this))
         {
-            to_chat(user, span_warning(I18n.T("Only the master blueprint for \\the [] grants you the right to rechristen []!", shuttle, shuttle.p_them())));
+            to_chat(user, span_warning(I18n.T(Tx.only_the_master_blueprint_for_grants_you, shuttle, shuttle.p_them())));
             return dot;
         }
         turf user_turf = get_turf(user) as turf;
         if (user_turf != null && isshuttleturf(user_turf))
         {
-            to_chat(user, span_warning(I18n.T("You can't rechristen \\the [] from inside of []!", shuttle, shuttle.p_them())));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_rechristen_from_inside_of, shuttle, shuttle.p_them())));
             return dot;
         }
         if (!Dm.truthy(bottle.isGlass))
         {
-            to_chat(user, span_warning(I18n.T("You can't break [] against []!", bottle, attacked)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_break_against, bottle, attacked)));
             return dot;
         }
         if (Dm.num(((datum_reagents)bottle.reagents).total_volume) < CHEMICAL_QUANTISATION_LEVEL)
         {
-            to_chat(user, span_warning(I18n.T("You should put some christening fluid in []!", bottle)));
+            to_chat(user, span_warning(I18n.T(Tx.you_should_put_some_christening_fluid_in, bottle)));
             return dot;
         }
         Waiting.Detach(christen(user, shuttle, attacked, user.active_hand_index)); // INVOKE_ASYNC
@@ -275,13 +276,13 @@ public partial class obj_item_shuttle_blueprints : obj_item
     {
         object trait_source = REF(shuttle);
         ADD_TRAIT(user, TRAIT_ATTEMPTING_CHRISTENING, trait_source);
-        object new_name = reject_bad_name(await tgui_input_text(user, I18n.T("What would you like to rechristen \\the [] as?", shuttle), I18n.T("Shuttle Rechristening"), max_length: 128), allow_numbers: TRUE, strict: TRUE, cap_after_symbols: FALSE);
+        object new_name = reject_bad_name(await tgui_input_text(user, I18n.T(Tx.what_would_you_like_to_rechristen_as, shuttle), I18n.T(Tx.shuttle_rechristening), max_length: 128), allow_numbers: TRUE, strict: TRUE, cap_after_symbols: FALSE);
         if (QDELETED(user))
             return;
         REMOVE_TRAIT(user, TRAIT_ATTEMPTING_CHRISTENING, trait_source);
         if (!Dm.truthy(new_name))
         {
-            user.balloon_alert(user, I18n.T("cancelled"));
+            user.balloon_alert(user, I18n.T(Tx.cancelled));
             return;
         }
         new_name = apply_text_macros(Dm.str(new_name));
@@ -289,7 +290,7 @@ public partial class obj_item_shuttle_blueprints : obj_item
         hitting_implement ??= user.get_item_for_held_index(hand) as obj_item;
         if (!Dm.truthy(await attacked.IsReachableBy(user, hitting_implement.reach)))
         {
-            user.balloon_alert(user, I18n.T("out of range!"));
+            user.balloon_alert(user, I18n.T(Tx.out_of_range));
             return;
         }
         obj_item_reagent_containers_cup_glass_bottle bottle = hitting_implement as obj_item_reagent_containers_cup_glass_bottle;
@@ -297,7 +298,7 @@ public partial class obj_item_shuttle_blueprints : obj_item
             bottle = null;
         bool shuttle_exists = !QDELETED(shuttle);
         if (!shuttle_exists)
-            to_chat(user, span_warning(I18n.T("Wasn't there supposed to be a shuttle here?")));
+            to_chat(user, span_warning(I18n.T(Tx.wasnt_there_supposed_to_be_a_shuttle)));
         bool has_blueprints = !QDELETED(this) && Dm.@in(this, user.gather_belongings());
         turf attacked_turf = attacked as turf;
         bool is_closed_turf = isclosedturf(attacked_turf);
@@ -394,9 +395,9 @@ public partial class obj_item_shuttle_blueprints : obj_item
         else
         {
             user.visible_message(
-                span_notice(I18n.T("[] christens the shuttle as <b>\\the []</b> with []",
+                span_notice(I18n.T(Tx.christens_the_shuttle_as_with,
                     user, new_name, hitting_implement.get_examine_name()) + (Dm.num(((datum_reagents)bottle.reagents).total_volume) < 30 ? "" : ", though the dearth of christening fluid makes for an unimpressive display") + "."),
-                span_notice(I18n.T("You christen the shuttle as <b>\\the []</b> with [].", new_name, hitting_implement.get_examine_name())));
+                span_notice(I18n.T(Tx.you_christen_the_shuttle_as_with, new_name, hitting_implement.get_examine_name())));
             await user.do_attack_animation(attacked, used_item: bottle);
             await bottle.smash(attacked, user);
             shuttle.name = Dm.str(new_name);
@@ -626,17 +627,17 @@ public partial class obj_item_shuttle_blueprints : obj_item
         DmList dot = Dm.list();
         if (shuttle_ref == null)
         {
-            Dm.append(ref dot, span_notice(I18n.T("It can be used to construct a custom shuttle.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_used_to_construct_a)));
             return dot;
         }
         obj_docking_port_mobile_custom shuttle = shuttle_ref.resolve() as obj_docking_port_mobile_custom;
         if (shuttle == null)
-            Dm.append(ref dot, span_notice(I18n.T("It has the plans for a shuttle that no longer exists. It can be reused to construct a new shuttle.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_the_plans_for_a_shuttle)));
         else
         {
-            Dm.append(ref dot, span_notice(I18n.T("It has the plans for \\the [] on it, and can be used to expand [] or modify [] areas.", shuttle, shuttle.p_them(), shuttle.p_their())));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_the_plans_for_on_it, shuttle, shuttle.p_them(), shuttle.p_their())));
             if (Dm.eq(shuttle.master_blueprint.resolve(), this))
-                Dm.append(ref dot, span_notice(I18n.T("This is the master blueprint for \\the []. You can copy it to a blank set of blueprints, or to an engineering cyborg with a shuttle database module installed.", shuttle)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.this_is_the_master_blueprint_for_you, shuttle)));
         }
         return dot;
     }
@@ -655,14 +656,14 @@ public partial class obj_item_shuttle_blueprints : obj_item
             obj_docking_port_mobile other_shuttle = other_blueprints.shuttle_ref?.resolve() as obj_docking_port_mobile_custom;
             if (other_shuttle != null)
                 return dot;
-            balloon_alert(user, I18n.T("copying blueprints..."));
+            balloon_alert(user, I18n.T(Tx.copying_blueprints));
             if (!Dm.truthy(await do_after(user, 5 * SECONDS, other_blueprints)))
             {
-                balloon_alert(user, I18n.T("interrupted!"));
+                balloon_alert(user, I18n.T(Tx.interrupted));
                 return ITEM_INTERACT_FAILURE;
             }
             other_blueprints.link_to_shuttle(shuttle);
-            balloon_alert(user, I18n.T("copied"));
+            balloon_alert(user, I18n.T(Tx.copied));
             return ITEM_INTERACT_SUCCESS;
         }
         if (interacting_with is mob_living_silicon_robot borg)
@@ -672,17 +673,17 @@ public partial class obj_item_shuttle_blueprints : obj_item
             if (other_blueprints__1 == null)
                 return dot;
             if (Dm.truthy(other_blueprints__1.shuttles.Find(shuttle_ref)))
-                balloon_alert(user, I18n.T("already has these blueprints!"));
-            balloon_alert(user, I18n.T("copying blueprints..."));
+                balloon_alert(user, I18n.T(Tx.already_has_these_blueprints));
+            balloon_alert(user, I18n.T(Tx.copying_blueprints));
             if (!Dm.truthy(await do_after(user, 5 * SECONDS, borg)))
             {
-                balloon_alert(user, I18n.T("interrupted"));
+                balloon_alert(user, I18n.T(Tx.interrupted_2));
                 return ITEM_INTERACT_FAILURE;
             }
             if (QDELETED(other_blueprints__1))
                 return ITEM_INTERACT_FAILURE;
             Dm.combine(other_blueprints__1.shuttles, shuttle_ref);
-            balloon_alert(user, I18n.T("copied"));
+            balloon_alert(user, I18n.T(Tx.copied));
             return ITEM_INTERACT_SUCCESS;
         }
         return dot;
@@ -713,32 +714,32 @@ public partial class obj_item_shuttle_blueprints : obj_item
                 object check_status = shuttle_build_check(shuttle_origin, shuttle_turfs, shuttle_areas);
                 if (Dm.truthy(Dm.bitand(check_status, ORIGIN_NOT_ON_SHUTTLE)))
                 {
-                    balloon_alert(usr, I18n.T("not on shuttle frame!"));
+                    balloon_alert(usr, I18n.T(Tx.not_on_shuttle_frame));
                     return TRUE;
                 }
                 if (Dm.truthy(Dm.bitand(check_status, TOO_MANY_SHUTTLES)))
                 {
-                    balloon_alert(usr, I18n.T("too many shuttles exist!"));
+                    balloon_alert(usr, I18n.T(Tx.too_many_shuttles_exist));
                     return TRUE;
                 }
                 if (Dm.truthy(Dm.bitand(check_status, ABOVE_MAX_SHUTTLE_SIZE)))
                 {
-                    balloon_alert(usr, I18n.T("frame too big!"));
+                    balloon_alert(usr, I18n.T(Tx.frame_too_big));
                     return TRUE;
                 }
                 if (Dm.truthy(Dm.bitand(check_status, CUSTOM_AREA_NOT_COMPLETELY_CONTAINED)))
                 {
-                    balloon_alert(usr, I18n.T("frame must completely enclose custom areas!"));
+                    balloon_alert(usr, I18n.T(Tx.frame_must_completely_enclose_custom_are));
                     return TRUE;
                 }
                 if (Dm.truthy(Dm.bitand(check_status, INTERSECTS_NON_WHITELISTED_AREA)))
                 {
-                    balloon_alert(usr, I18n.T("frame overlaps disallowed areas!"));
+                    balloon_alert(usr, I18n.T(Tx.frame_overlaps_disallowed_areas));
                     return TRUE;
                 }
                 if (Dm.truthy(Dm.bitand(check_status, CONTAINS_APC_OF_NON_CUSTOM_AREA)))
                 {
-                    balloon_alert(usr, I18n.T("frame contains apc of non-custom area!"));
+                    balloon_alert(usr, I18n.T(Tx.frame_contains_apc_of_non_custom_area));
                     return TRUE;
                 }
                 obj_docking_port_mobile_custom shuttle = await create_shuttle(
@@ -747,7 +748,7 @@ public partial class obj_item_shuttle_blueprints : obj_item
                     shuttle_turfs,
                     shuttle_areas,
                     shuttle_dir,
-                    name: I18n.T("\\improper Unnamed Shuttle"),
+                    name: I18n.T(Tx.unnamed_shuttle),
                     id: Dm.text("custom_[]", length(SSshuttle.custom_shuttles) + 1)) as obj_docking_port_mobile_custom;
                 link_to_shuttle(shuttle, TRUE);
                 return TRUE;
@@ -756,25 +757,25 @@ public partial class obj_item_shuttle_blueprints : obj_item
             {
                 if (Dm.truthy(shuttle_ref?.resolve()))
                 {
-                    balloon_alert(usr, I18n.T("already linked!"));
+                    balloon_alert(usr, I18n.T(Tx.already_linked));
                     return TRUE;
                 }
                 object containing_shuttle = SSshuttle.get_containing_shuttle(usr);
                 if (containing_shuttle == null)
                 {
-                    balloon_alert(usr, I18n.T("not on shuttle!"));
+                    balloon_alert(usr, I18n.T(Tx.not_on_shuttle));
                     return TRUE;
                 }
                 if (!(containing_shuttle is obj_docking_port_mobile_custom))
                 {
-                    balloon_alert(usr, I18n.T("incompatible shuttle type!"));
+                    balloon_alert(usr, I18n.T(Tx.incompatible_shuttle_type));
                     return TRUE;
                 }
                 obj_docking_port_mobile_custom shuttle = (obj_docking_port_mobile_custom)containing_shuttle;
                 obj_item_shuttle_blueprints master = shuttle.master_blueprint?.resolve() as obj_item_shuttle_blueprints;
                 if (master != null && master != this)
                 {
-                    balloon_alert(usr, I18n.T("master blueprint already exists!"));
+                    balloon_alert(usr, I18n.T(Tx.master_blueprint_already_exists));
                     return TRUE;
                 }
                 link_to_shuttle(shuttle, TRUE);
@@ -785,13 +786,13 @@ public partial class obj_item_shuttle_blueprints : obj_item
                 obj_docking_port_mobile_custom shuttle = shuttle_ref?.resolve() as obj_docking_port_mobile_custom;
                 if (shuttle == null)
                 {
-                    balloon_alert(usr, I18n.T("not linked!"));
+                    balloon_alert(usr, I18n.T(Tx.not_linked));
                     return TRUE;
                 }
                 obj_item_shuttle_blueprints master = shuttle.master_blueprint?.resolve() as obj_item_shuttle_blueprints;
                 if (master != null)
                 {
-                    balloon_alert(usr, I18n.T("master blueprint already exists!"));
+                    balloon_alert(usr, I18n.T(Tx.master_blueprint_already_exists));
                     return TRUE;
                 }
                 shuttle.master_blueprint = WEAKREF(this) as datum_weakref;
@@ -802,26 +803,26 @@ public partial class obj_item_shuttle_blueprints : obj_item
                 obj_docking_port_mobile_custom shuttle = shuttle_ref?.resolve() as obj_docking_port_mobile_custom;
                 if (shuttle == null)
                 {
-                    balloon_alert(usr, I18n.T("not linked!"));
+                    balloon_alert(usr, I18n.T(Tx.not_linked));
                     return TRUE;
                 }
                 object area_name = @params["name"];
                 if (!Dm.truthy(area_name))
                 {
-                    balloon_alert(usr, I18n.T("no name given!"));
+                    balloon_alert(usr, I18n.T(Tx.no_name_given));
                     return TRUE;
                 }
                 area current_area = get_area(usr) as area;
                 area default_area = shuttle.default_area;
                 if (current_area != default_area)
                 {
-                    balloon_alert(usr, I18n.T("must be in default area!"));
+                    balloon_alert(usr, I18n.T(Tx.must_be_in_default_area));
                     return TRUE;
                 }
                 DmList turfs = await detect_room(get_turf(usr) as turf, max_size: Dm.num(config.Get(typeof(datum_config_entry_number_max_shuttle_size))), extra_check: Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.custom_shuttle_room_check), shuttle, null)) as DmList; // CONFIG_GET(number/max_shuttle_size)
                 if (!Dm.truthy(length(turfs)))
                 {
-                    balloon_alert(usr, I18n.T("invalid room!"));
+                    balloon_alert(usr, I18n.T(Tx.invalid_room));
                     return TRUE;
                 }
                 area_shuttle_custom new_area = Dm.@new<area_shuttle_custom>();
@@ -840,26 +841,26 @@ public partial class obj_item_shuttle_blueprints : obj_item
                 obj_docking_port_mobile_custom shuttle = shuttle_ref?.resolve() as obj_docking_port_mobile_custom;
                 if (shuttle == null)
                 {
-                    balloon_alert(usr, I18n.T("not linked!"));
+                    balloon_alert(usr, I18n.T(Tx.not_linked));
                     return TRUE;
                 }
                 area current_area = get_area(usr) as area;
                 if (!Dm.truthy(shuttle.shuttle_areas[current_area]))
                 {
-                    balloon_alert(usr, I18n.T("not on shuttle!"));
+                    balloon_alert(usr, I18n.T(Tx.not_on_shuttle));
                     return TRUE;
                 }
                 area default_area = shuttle.default_area;
                 if (current_area == default_area)
                 {
-                    balloon_alert(usr, I18n.T("can't release default area!"));
+                    balloon_alert(usr, I18n.T(Tx.cant_release_default_area));
                     return TRUE;
                 }
                 obj_machinery_power_apc current_area_apc = current_area.apc;
                 obj_machinery_power_apc default_area_apc = default_area.apc;
                 if (current_area_apc != null && default_area_apc != null)
                 {
-                    balloon_alert(usr, I18n.T("remove the apc first!"));
+                    balloon_alert(usr, I18n.T(Tx.remove_the_apc_first));
                     return TRUE;
                 }
                 DmList turfs = current_area.get_turfs_by_zlevel(shuttle.z) as DmList;
@@ -875,14 +876,14 @@ public partial class obj_item_shuttle_blueprints : obj_item
                 obj_docking_port_mobile_custom shuttle = shuttle_ref?.resolve() as obj_docking_port_mobile_custom;
                 if (shuttle == null)
                 {
-                    balloon_alert(usr, I18n.T("not linked!"));
+                    balloon_alert(usr, I18n.T(Tx.not_linked));
                     return TRUE;
                 }
                 area current_area = get_area(usr) as area;
                 area default_area = shuttle.default_area;
                 if (current_area != default_area)
                 {
-                    balloon_alert(usr, I18n.T("must be in default area!"));
+                    balloon_alert(usr, I18n.T(Tx.must_be_in_default_area));
                     return TRUE;
                 }
                 area merge_area = Dm.locate_ref(@params["area"]) as area;
@@ -896,17 +897,17 @@ public partial class obj_item_shuttle_blueprints : obj_item
                 DmList turfs = await detect_room(get_turf(usr) as turf, max_size: Dm.num(config.Get(typeof(datum_config_entry_number_max_shuttle_size))), extra_check: Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.custom_shuttle_room_check), shuttle, actual_adjacent_areas)) as DmList; // CONFIG_GET(number/max_shuttle_size)
                 if (!Dm.truthy(length(turfs)))
                 {
-                    balloon_alert(usr, I18n.T("invalid room!"));
+                    balloon_alert(usr, I18n.T(Tx.invalid_room));
                     return TRUE;
                 }
                 if (!Dm.truthy(actual_adjacent_areas[merge_area]))
                 {
-                    balloon_alert(usr, I18n.T("selected area not connected to room!"));
+                    balloon_alert(usr, I18n.T(Tx.selected_area_not_connected_to_room));
                     return TRUE;
                 }
                 if (merge_area.apc != null && default_area.apc != null && Dm.truthy(turfs[get_turf(default_area.apc)]))
                 {
-                    balloon_alert(usr, I18n.T("remove the apc first!"));
+                    balloon_alert(usr, I18n.T(Tx.remove_the_apc_first));
                     return TRUE;
                 }
                 set_turfs_to_area(turfs, merge_area);
@@ -919,25 +920,25 @@ public partial class obj_item_shuttle_blueprints : obj_item
                 obj_docking_port_mobile_custom shuttle = shuttle_ref?.resolve() as obj_docking_port_mobile_custom;
                 if (shuttle == null)
                 {
-                    balloon_alert(usr, I18n.T("not linked!"));
+                    balloon_alert(usr, I18n.T(Tx.not_linked));
                     return TRUE;
                 }
                 area current_area = get_area(usr) as area;
                 if (!Dm.truthy(shuttle.shuttle_areas[current_area]))
                 {
-                    balloon_alert(usr, I18n.T("not on shuttle!"));
+                    balloon_alert(usr, I18n.T(Tx.not_on_shuttle));
                     return TRUE;
                 }
                 area default_area = shuttle.default_area;
                 if (current_area == default_area)
                 {
-                    balloon_alert(usr, I18n.T("can't rename default area!"));
+                    balloon_alert(usr, I18n.T(Tx.cant_rename_default_area));
                     return TRUE;
                 }
                 object new_name = @params["name"];
                 if (!Dm.truthy(new_name))
                 {
-                    balloon_alert(usr, I18n.T("no name given!"));
+                    balloon_alert(usr, I18n.T(Tx.no_name_given));
                     return TRUE;
                 }
                 rename_area(current_area, new_name);
@@ -948,7 +949,7 @@ public partial class obj_item_shuttle_blueprints : obj_item
                 obj_docking_port_mobile_custom shuttle = shuttle_ref?.resolve() as obj_docking_port_mobile_custom;
                 if (shuttle == null)
                 {
-                    balloon_alert(usr, I18n.T("not linked!"));
+                    balloon_alert(usr, I18n.T(Tx.not_linked));
                     return TRUE;
                 }
                 DmList turfs = Dm.list();
@@ -957,32 +958,32 @@ public partial class obj_item_shuttle_blueprints : obj_item
                 object check_status = shuttle_expand_check(origin, shuttle, turfs, areas);
                 if (Dm.truthy(Dm.bitand(check_status, ORIGIN_NOT_ON_SHUTTLE)))
                 {
-                    balloon_alert(usr, I18n.T("not on shuttle frame!"));
+                    balloon_alert(usr, I18n.T(Tx.not_on_shuttle_frame));
                     return TRUE;
                 }
                 if (Dm.truthy(Dm.bitand(check_status, FRAME_NOT_ADJACENT_TO_LINKED_SHUTTLE)))
                 {
-                    balloon_alert(usr, I18n.T("not connected to linked shuttle!"));
+                    balloon_alert(usr, I18n.T(Tx.not_connected_to_linked_shuttle));
                     return TRUE;
                 }
                 if (Dm.truthy(Dm.bitand(check_status, ABOVE_MAX_SHUTTLE_SIZE)))
                 {
-                    balloon_alert(usr, I18n.T("frame too big!"));
+                    balloon_alert(usr, I18n.T(Tx.frame_too_big));
                     return TRUE;
                 }
                 if (Dm.truthy(Dm.bitand(check_status, CUSTOM_AREA_NOT_COMPLETELY_CONTAINED)))
                 {
-                    balloon_alert(usr, I18n.T("frame must completely enclose custom areas!"));
+                    balloon_alert(usr, I18n.T(Tx.frame_must_completely_enclose_custom_are));
                     return TRUE;
                 }
                 if (Dm.truthy(Dm.bitand(check_status, INTERSECTS_NON_WHITELISTED_AREA)))
                 {
-                    balloon_alert(usr, I18n.T("frame overlaps disallowed areas!"));
+                    balloon_alert(usr, I18n.T(Tx.frame_overlaps_disallowed_areas));
                     return TRUE;
                 }
                 if (Dm.truthy(Dm.bitand(check_status, CONTAINS_APC_OF_NON_CUSTOM_AREA)))
                 {
-                    balloon_alert(usr, I18n.T("frame includes apc of non-custom area!"));
+                    balloon_alert(usr, I18n.T(Tx.frame_includes_apc_of_non_custom_area));
                     return TRUE;
                 }
                 await expand_shuttle(usr, shuttle, turfs, areas);
@@ -993,12 +994,12 @@ public partial class obj_item_shuttle_blueprints : obj_item
                 obj_docking_port_mobile_custom shuttle = shuttle_ref?.resolve() as obj_docking_port_mobile_custom;
                 if (shuttle == null)
                 {
-                    balloon_alert(usr, I18n.T("not linked!"));
+                    balloon_alert(usr, I18n.T(Tx.not_linked));
                     return TRUE;
                 }
                 obj_item_shuttle_blueprints master = shuttle.master_blueprint?.resolve() as obj_item_shuttle_blueprints;
                 if (master != null && master != this)
-                    balloon_alert(usr, I18n.T("not master blueprints!"));
+                    balloon_alert(usr, I18n.T(Tx.not_master_blueprints));
                 await clear_empty_shuttle_turfs(shuttle);
                 break;
             }
@@ -1022,20 +1023,20 @@ public partial class obj_item_shuttle_blueprints_borg : obj_item_shuttle_bluepri
         if (shuttle_ref == null)
         {
             if (!Dm.truthy(length(shuttles)))
-                Dm.append(ref dot, span_notice(I18n.T("It does not have any shuttle plans stored.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.it_does_not_have_any_shuttle_plans)));
             else
-                Dm.append(ref dot, span_notice(I18n.T("It does not currently have a shuttle plan loaded.")));
-            Dm.append(ref dot, span_notice(I18n.T("In this mode, it can be used to construct a custom shuttle.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.it_does_not_currently_have_a_shuttle)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.in_this_mode_it_can_be_used)));
             return dot;
         }
         obj_docking_port_mobile_custom shuttle = shuttle_ref.resolve() as obj_docking_port_mobile_custom;
         if (shuttle == null)
-            Dm.append(ref dot, span_notice(I18n.T("The currently loaded plans are for a shuttle that no longer exists. It will default to shuttle construction mode.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_currently_loaded_plans_are_for_a)));
         else
         {
-            Dm.append(ref dot, span_notice(I18n.T("It has the plans for \\the [] currently loaded, and can be used to expand [] or modify [] areas.", shuttle, shuttle.p_them(), shuttle.p_their())));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_the_plans_for_currently_loaded, shuttle, shuttle.p_them(), shuttle.p_their())));
             if (Dm.eq(shuttle.master_blueprint.resolve(), this))
-                Dm.append(ref dot, span_notice(I18n.T("This is the master blueprint for \\the []. You can copy it to a blank set of blueprints, or to another engineering cyborg with a shuttle database module installed.", shuttle)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.this_is_the_master_blueprint_for_you_2, shuttle)));
         }
         return dot;
     }

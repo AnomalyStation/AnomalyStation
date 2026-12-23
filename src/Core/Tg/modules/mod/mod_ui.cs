@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mod_mod_ui;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,8 +60,8 @@ public partial class obj_item_mod_control
         data["suit_status"] = suit_status;
         // User information
         DmList user_status = Dm.list(
-            Dm.kv("user_name", wearer != null ? (wearer.get_authentification_name(I18n.T("Unknown")) is var or__1 && Dm.truthy(or__1) ? or__1 : I18n.T("Unknown")) : ""),
-            Dm.kv("user_assignment", wearer != null ? wearer.get_assignment(I18n.T("Unknown"), I18n.T("Unknown"), FALSE) : "")
+            Dm.kv("user_name", wearer != null ? (wearer.get_authentification_name(I18n.T(Tx.unknown)) is var or__1 && Dm.truthy(or__1) ? or__1 : I18n.T(Tx.unknown)) : ""),
+            Dm.kv("user_assignment", wearer != null ? wearer.get_assignment(I18n.T(Tx.unknown), I18n.T(Tx.unknown), FALSE) : "")
         );
         data["user_status"] = user_status;
         // Module information
@@ -128,7 +129,7 @@ public partial class obj_item_mod_control
             return dot;
         if (Dm.truthy(malfunctioning) && prob(MOD_MALFUNCTION_PROB))
         {
-            balloon_alert(ui.user, I18n.T("button malfunctions!"));
+            balloon_alert(ui.user, I18n.T(Tx.button_malfunctions));
             return dot;
         }
         switch (action as string)
@@ -137,11 +138,11 @@ public partial class obj_item_mod_control
                 if (!Dm.truthy(locked) || Dm.truthy(await allowed__proc(ui.user)))
                 {
                     locked = Dm.num(!Dm.truthy(locked));
-                    balloon_alert(ui.user, Dm.truthy(locked) ? I18n.T("locked") : I18n.T("unlocked"));
+                    balloon_alert(ui.user, Dm.truthy(locked) ? I18n.T(Tx.locked) : I18n.T(Tx.unlocked));
                 }
                 else
                 {
-                    balloon_alert(ui.user, I18n.T("access insufficent!"));
+                    balloon_alert(ui.user, I18n.T(Tx.access_insufficent));
                     playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
                 }
                 break;

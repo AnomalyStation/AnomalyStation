@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_dangerous_surgical_removal;
 
 namespace Anomaly.Core.Tg;
 
@@ -56,11 +57,11 @@ public partial class datum_element_dangerous_organ_removal : datum_element
             return;
         if (user != null && Dm.truthy(Waiting.NoSleep(user.Adjacent(source))))
         {
-            source.audible_message(I18n.T("[] explodes on []'s face!", source, user));
+            source.audible_message(I18n.T(Tx.explodes_on_s_face, source, user));
             Waiting.NoSleep(user.take_bodypart_damage(15));
         }
         else
-            source.audible_message(I18n.T("[] explodes into tiny pieces!", source));
+            source.audible_message(I18n.T(Tx.explodes_into_tiny_pieces, source));
 
         Waiting.NoSleep(explosion(source, light_impact_range: 1, explosion_cause: source));
         qdel(source);

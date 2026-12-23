@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_transport_tram_tram_signals;
 
 namespace Anomaly.Core.Tg;
 
@@ -77,29 +78,29 @@ public partial class obj_machinery_transport_crossing_signal : obj_machinery_tra
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("The maintenance panel is [].", Dm.truthy(panel_open) ? I18n.T("open") : I18n.T("closed"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_maintenance_panel_is, Dm.truthy(panel_open) ? I18n.T(Tx.open) : I18n.T(Tx.closed))));
         if (Dm.truthy(panel_open))
-            Dm.append(ref dot, span_notice(I18n.T("It can be flipped or rotated with a []", EXAMINE_HINT("wrench."))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_flipped_or_rotated_with, EXAMINE_HINT("wrench."))));
         if (Dm.eq(operating_status, TRANSPORT_REMOTE_WARNING))
         {
-            Dm.append(ref dot, span_notice(I18n.T("The orange [] light is on.", EXAMINE_HINT("remote warning"))));
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads: Check track sensor.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_orange_light_is_on, EXAMINE_HINT("remote warning"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_check_track_sen)));
         }
         else if (Dm.eq(operating_status, TRANSPORT_REMOTE_FAULT))
         {
-            Dm.append(ref dot, span_notice(I18n.T("The blue [] light is on.", EXAMINE_HINT("telecoms failure"))));
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads: Check telecommunications network.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_blue_light_is_on, EXAMINE_HINT("telecoms failure"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_check_telecommu)));
         }
         else if (Dm.eq(operating_status, TRANSPORT_LOCAL_FAULT))
         {
-            Dm.append(ref dot, span_notice(I18n.T("The red [] light is on.", EXAMINE_HINT("local fault"))));
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads: Repair required.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_red_light_is_on, EXAMINE_HINT("local fault"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_repair_required)));
         }
         float facing = Dm.num(dir);
         if (facing == NORTH || facing == SOUTH)
-            Dm.append(ref dot, span_notice(I18n.T("The tram configuration display shows EAST/WEST.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_tram_configuration_display_shows_eas)));
         else if (facing == EAST || facing == WEST)
-            Dm.append(ref dot, span_notice(I18n.T("The tram configuration display shows NORTH/SOUTH.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_tram_configuration_display_shows_nor)));
         return dot;
     }
 
@@ -108,7 +109,7 @@ public partial class obj_machinery_transport_crossing_signal : obj_machinery_tra
     {
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
-        balloon_alert(user, I18n.T("disabled motion sensors"));
+        balloon_alert(user, I18n.T(Tx.disabled_motion_sensors));
         operating_status = TRANSPORT_LOCAL_FAULT;
         obj_flags = Dm.num(Dm.bitor(obj_flags, EMAGGED));
         return TRUE;
@@ -123,7 +124,7 @@ public partial class obj_machinery_transport_crossing_signal : obj_machinery_tra
 
         tool.play_tool_sound(this, 50);
         await setDir(turn(Dm.num(dir), -90));
-        balloon_alert(user, I18n.T("rotated"));
+        balloon_alert(user, I18n.T(Tx.rotated));
         find_uplink();
         return CLICK_ACTION_SUCCESS;
     }
@@ -138,7 +139,7 @@ public partial class obj_machinery_transport_crossing_signal : obj_machinery_tra
         else if (Dm.eq(sign_dir, OUTBOUND))
             sign_dir = INBOUND;
 
-        to_chat(user, span_notice(I18n.T("You flip directions on [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_flip_directions_on, this)));
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
     }
@@ -638,23 +639,23 @@ public partial class obj_machinery_transport_guideway_sensor : obj_machinery_tra
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("The maintenance panel is [].", Dm.truthy(panel_open) ? I18n.T("open") : I18n.T("closed"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_maintenance_panel_is, Dm.truthy(panel_open) ? I18n.T(Tx.open) : I18n.T(Tx.closed))));
         if (Dm.truthy(panel_open))
-            Dm.append(ref dot, span_notice(I18n.T("It can be rotated with a []", EXAMINE_HINT("wrench."))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_rotated_with_a, EXAMINE_HINT("wrench."))));
         if (Dm.eq(operating_status, TRANSPORT_REMOTE_WARNING))
         {
-            Dm.append(ref dot, span_notice(I18n.T("The orange [] light is on.", EXAMINE_HINT("remote warning"))));
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads: Check paired sensor.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_orange_light_is_on, EXAMINE_HINT("remote warning"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_check_paired_se)));
         }
         else if (Dm.eq(operating_status, TRANSPORT_REMOTE_FAULT))
         {
-            Dm.append(ref dot, span_notice(I18n.T("The blue [] light is on.", EXAMINE_HINT("remote fault"))));
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads: Paired sensor not found.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_blue_light_is_on, EXAMINE_HINT("remote fault"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_paired_sensor_n)));
         }
         else if (Dm.eq(operating_status, TRANSPORT_LOCAL_FAULT))
         {
-            Dm.append(ref dot, span_notice(I18n.T("The red [] light is on.", EXAMINE_HINT("local fault"))));
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads: Repair required.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_red_light_is_on, EXAMINE_HINT("local fault"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_repair_required)));
         }
         return dot;
     }

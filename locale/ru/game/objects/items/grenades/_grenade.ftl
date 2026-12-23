@@ -1,0 +1,37 @@
+# machine draft
+what-the-is-stuck-to-your-hand = Что за... { CAPITALIZE(CASE($a1, "nom")) } прилип{ GENDER($a1) ->
+       *[male] {""}
+        [female] ла
+        [neuter] ло
+        [plural] ли
+    } к вашей руке!
+# machine draft
+huh-how-does-this-thing-work = А? Как эта штука работает?
+# machine draft
+the-timer-is-set-to = Таймер установлен на { $a1 }.
+# machine draft
+is-set-for-instant-detonation = { CAPITALIZE(CASE($a1, "nom")) } настроен{ GENDER($a1) ->
+       *[male] {""}
+        [female] а
+        [neuter] о
+        [plural] ы
+    } на мгновенный подрыв.
+# machine draft
+it-looks-like-already-been-used = Похоже, { CAPITALIZE(CASE($a1, "nom")) } уже использован{ GENDER($a1) ->
+       *[male] {""}
+        [female] а
+        [neuter] о
+        [plural] ы
+    }.
+# machine draft
+you-try-prying-off-your-hand = Вы пытаетесь стащить { CASE($a1, "acc") } со своей руки...
+# machine draft
+you-manage-to-remove-from-your-hand = Вам удаётся снять { CASE($a1, "acc") } с руки.
+# machine draft
+you-prime = Вы взводите { CASE($a1, "acc") }! { $a2 }!
+# machine draft
+you-modify-the-time-delay-its-set = Вы меняете задержку времени. Она установлена мгновенной.
+# machine draft
+you-modify-the-time-delay-its-set-2 = Вы меняете задержку времени. Установлено: { $a1 }.
+# machine draft
+hits-s-setting-it-off-what-a = { CAPITALIZE(CASE($a1, "nom")) } попадает по { CASE($a3, "acc") } { CASE($a2, "gen") }, запуская его! Какой выстрел!

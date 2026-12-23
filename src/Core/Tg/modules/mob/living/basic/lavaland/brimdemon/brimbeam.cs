@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_brimdemon_brimbeam;
 
 namespace Anomaly.Core.Tg;
 
@@ -93,7 +94,7 @@ public partial class datum_action_cooldown_mob_cooldown_brimbeam : datum_action_
     // tg: code/modules/mob/living/basic/lavaland/brimdemon/brimbeam.dm:80
     public virtual async DmTask<object> fire_laser()
     {
-        owner.visible_message(span_danger(I18n.T("[] fires a brimbeam!", owner)));
+        owner.visible_message(span_danger(I18n.T(Tx.fires_a_brimbeam, owner)));
         playsound(owner, Dm.resource("sound/mobs/non-humanoids/brimdemon/brimdemon.ogg"), 150, FALSE, 0, 3);
         turf target_turf = get_ranged_target_turf(owner, owner.dir, beam_range) as turf;
         turf origin_turf = get_turf(owner) as turf;
@@ -120,7 +121,7 @@ public partial class datum_action_cooldown_mob_cooldown_brimbeam : datum_action_
             foreach (mob_living hit_mob in Dm.each<mob_living>(affected_turf))
             {
                 await hit_mob.apply_damage(25, BURN, blocked: Dm.num(hit_mob.run_armor_check(null, LASER, silent: TRUE)), wound_bonus: CANT_WOUND);
-                to_chat(hit_mob, span_userdanger(I18n.T("You're blasted by []'s brimbeam!", owner)));
+                to_chat(hit_mob, span_userdanger(I18n.T(Tx.youre_blasted_by_s_brimbeam, owner)));
             }
             RegisterSignal(new_brimbeam, COMSIG_QDELETING, nameof(extinguish_laser)); // In case idk a singularity eats it or something
         }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_internal_stomach_stomach_golem;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,7 +41,7 @@ public partial class obj_item_organ_stomach_golem : obj_item_organ_stomach
     {
         if (istype(eating, typeof(obj_item_food_golem_food)))
             return null;
-        source.balloon_alert(source, I18n.T("minerals only!"));
+        source.balloon_alert(source, I18n.T(Tx.minerals_only));
         return BLOCK_EAT_ATTEMPT;
     }
 
@@ -93,7 +94,7 @@ public partial class datum_status_effect_golem_statued : datum_status_effect
         object dot = await base.on_apply(__extra);
         if (!Dm.truthy(dot))
             return FALSE;
-        owner.visible_message(span_warning(I18n.T("[] siezes up and becomes as rigid as a statue!", owner)), span_warning(I18n.T("Your limbs fall still. You no longer have enough energy to move!")));
+        owner.visible_message(span_warning(I18n.T(Tx.siezes_up_and_becomes_as_rigid_as, owner)), span_warning(I18n.T(Tx.your_limbs_fall_still_you_no_longer)));
         owner.add_traits(Dm.list(TRAIT_IMMOBILIZED, TRAIT_FORCED_STANDING, TRAIT_HANDS_BLOCKED, TRAIT_INCAPACITATED), TRAIT_STATUS_EFFECT(id));
         return TRUE;
     }
@@ -101,13 +102,13 @@ public partial class datum_status_effect_golem_statued : datum_status_effect
     // tg: code/modules/surgery/organs/internal/stomach/stomach_golem.dm:77
     public override object get_examine_text(mob examiner = null)
     {
-        return span_warning(I18n.T("[] [] as still as a statue!", owner.p_They(), owner.p_are()));
+        return span_warning(I18n.T(Tx.as_still_as_a_statue, owner.p_They(), owner.p_are()));
     }
 
     // tg: code/modules/surgery/organs/internal/stomach/stomach_golem.dm:80
     public override async DmTask<object> on_remove()
     {
-        owner.visible_message(span_notice(I18n.T("[] slowly stirs back into motion!", owner)), span_notice(I18n.T("You have gathered enough strength to move your body once more.")));
+        owner.visible_message(span_notice(I18n.T(Tx.slowly_stirs_back_into_motion, owner)), span_notice(I18n.T(Tx.you_have_gathered_enough_strength_to_mov)));
         owner.remove_traits(Dm.list(TRAIT_IMMOBILIZED, TRAIT_FORCED_STANDING, TRAIT_HANDS_BLOCKED, TRAIT_INCAPACITATED), TRAIT_STATUS_EFFECT(id));
         return await base.on_remove();
     }

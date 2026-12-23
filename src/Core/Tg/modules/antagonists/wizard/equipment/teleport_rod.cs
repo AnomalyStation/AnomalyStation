@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_equipment_teleport_rod;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,23 +46,23 @@ public partial class obj_item_teleport_rod : obj_item
         var dest = get_turf(interacting_with);
         if (get_dist(start, dest) > max_tp_range)
         {
-            user.balloon_alert(user, I18n.T("too far!"));
+            user.balloon_alert(user, I18n.T(Tx.too_far));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.@in(dest, view(user, user.client?.view ?? Dm.world.view)))
         {
-            user.balloon_alert(user, I18n.T("out of view!"));
+            user.balloon_alert(user, I18n.T(Tx.out_of_view));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(await dest.is_blocked_turf(exclude_mobs: TRUE, source_atom: user)))
         {
-            user.balloon_alert(user, I18n.T("obstructed!"));
+            user.balloon_alert(user, I18n.T(Tx.obstructed));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await do_teleport(user, dest, precision: HAS_MIND_TRAIT(user, TRAIT_MAGICALLY_GIFTED) || !Dm.truthy(apply_debuffs) ? 0 : 2,
             no_effects: TRUE, channel: TELEPORT_CHANNEL_MAGIC)))
         {
-            user.balloon_alert(user, I18n.T("teleport failed!"));
+            user.balloon_alert(user, I18n.T(Tx.teleport_failed));
             return ITEM_INTERACT_BLOCKING;
         }
         var sound_effect = Dm.sound(Dm.resource("sound/effects/magic/summonitems_generic.ogg"));
@@ -81,7 +82,7 @@ public partial class obj_item_teleport_rod : obj_item
         if (!Dm.truthy(user.has_status_effect(typeof(datum_status_effect_teleport_flux_perma))))
         {
             if (Dm.truthy(user.has_status_effect(typeof(datum_status_effect_teleport_flux))))
-                user.balloon_alert(user, I18n.T("too soon!"));
+                user.balloon_alert(user, I18n.T(Tx.too_soon));
             await user.apply_status_effect(typeof(datum_status_effect_teleport_flux));
         }
         return ITEM_INTERACT_SUCCESS;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_shadow_cloak;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class datum_action_cooldown_spell_shadow_cloak : datum_action_coo
     {
         if (HAS_TRAIT(cast_on, TRAIT_HULK)) // Hulks are not stealthy. Need not apply
         {
-            cast_on.balloon_alert(cast_on as mob, I18n.T("cannot cast while hulk!"));
+            cast_on.balloon_alert(cast_on as mob, I18n.T(Tx.cannot_cast_while_hulk));
             return DmTask<object>.FromResult(FALSE);
         }
         return DmTask<object>.FromResult(isliving(cast_on) ? TRUE : FALSE);
@@ -87,8 +88,8 @@ public partial class datum_action_cooldown_spell_shadow_cloak : datum_action_coo
     {
         playsound(cast_on, Dm.resource("sound/effects/chemistry/ahaha.ogg"), 50, TRUE, extrarange: SILENCED_SOUND_EXTRARANGE, frequency: 0.5f);
         cast_on.visible_message(
-            span_warning(I18n.T("[] disappears into the shadows!", cast_on)),
-            span_notice(I18n.T("You disappear into the shadows, becoming unidentifiable.")));
+            span_warning(I18n.T(Tx.disappears_into_the_shadows, cast_on)),
+            span_notice(I18n.T(Tx.you_disappear_into_the_shadows_becoming)));
 
         active_cloak = await cast_on.apply_status_effect(typeof(datum_status_effect_shadow_cloak)) as datum_status_effect_shadow_cloak;
         RegisterSignal(active_cloak, COMSIG_QDELETING, nameof(on_early_cloak_loss));
@@ -109,8 +110,8 @@ public partial class datum_action_cooldown_spell_shadow_cloak : datum_action_coo
         if (Dm.truthy(show_message))
         {
             cast_on.visible_message(
-                span_warning(I18n.T("[] appears from the shadows!", cast_on)),
-                span_notice(I18n.T("You appear from the shadows, identifiable once more.")));
+                span_warning(I18n.T(Tx.appears_from_the_shadows, cast_on)),
+                span_notice(I18n.T(Tx.you_appear_from_the_shadows_identifiable)));
         }
 
         // Clear up the timer
@@ -126,8 +127,8 @@ public partial class datum_action_cooldown_spell_shadow_cloak : datum_action_coo
         mob_living removed = source.owner;
         uncloak_mob(removed, show_message: FALSE);
         removed.visible_message(
-            span_warning(I18n.T("[] is pulled from the shadows!", removed)),
-            span_userdanger(I18n.T("You are pulled out of the shadows!")));
+            span_warning(I18n.T(Tx.is_pulled_from_the_shadows, removed)),
+            span_userdanger(I18n.T(Tx.you_are_pulled_out_of_the_shadows)));
 
         Waiting.NoSleep(removed.Knockdown(0.5f * SECONDS));
         Waiting.NoSleep(removed.add_movespeed_modifier(typeof(datum_movespeed_modifier_shadow_cloak_early_remove)));

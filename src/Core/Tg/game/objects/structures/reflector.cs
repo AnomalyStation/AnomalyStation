@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_reflector;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,16 +53,16 @@ public partial class obj_structure_reflector : obj_structure
         dot = await base.examine(user, __extra);
         if (Dm.truthy(finished))
         {
-            Dm.append(ref dot, I18n.T("It is set to [] degrees, and the rotation is [].", rotation_angle, Dm.truthy(can_rotate) ? "unlocked" : "locked"));
+            Dm.append(ref dot, I18n.T(Tx.it_is_set_to_degrees_and_the, rotation_angle, Dm.truthy(can_rotate) ? "unlocked" : "locked"));
             if (!Dm.truthy(admin))
             {
                 if (Dm.truthy(can_rotate))
                 {
-                    Dm.append(ref dot, span_notice(I18n.T("Use your <b>hand</b> to adjust its direction.")));
-                    Dm.append(ref dot, span_notice(I18n.T("Use a <b>screwdriver</b> to lock the rotation.")));
+                    Dm.append(ref dot, span_notice(I18n.T(Tx.use_your_hand_to_adjust_its_direction)));
+                    Dm.append(ref dot, span_notice(I18n.T(Tx.use_a_screwdriver_to_lock_the_rotation)));
                 }
                 else
-                    Dm.append(ref dot, span_notice(I18n.T("Use <b>screwdriver</b> to unlock the rotation.")));
+                    Dm.append(ref dot, span_notice(I18n.T(Tx.use_screwdriver_to_unlock_the_rotation)));
             }
         }
         return dot;
@@ -122,7 +123,7 @@ public partial class obj_structure_reflector : obj_structure
     public override async DmTask<object> screwdriver_act(mob_living user = null, obj_item tool = null)
     {
         can_rotate = Dm.num(!Dm.truthy(can_rotate));
-        to_chat(user, span_notice(I18n.T("You [] []'s rotation.", Dm.truthy(can_rotate) ? "unlock" : "lock", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_s_rotation, Dm.truthy(can_rotate) ? "unlock" : "lock", this)));
         tool.play_tool_sound(this);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -132,13 +133,13 @@ public partial class obj_structure_reflector : obj_structure
     {
         if (Dm.truthy(anchored))
         {
-            to_chat(user, span_warning(I18n.T("Unweld [] from the floor first!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.unweld_from_the_floor_first, this)));
             return ITEM_INTERACT_SUCCESS;
         }
-        user.visible_message(span_notice(I18n.T("[] starts to dismantle [].", user, this)), span_notice(I18n.T("You start to dismantle []...", this)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_to_dismantle, user, this)), span_notice(I18n.T(Tx.you_start_to_dismantle, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 8 * SECONDS, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
-        to_chat(user, span_notice(I18n.T("You dismantle [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_dismantle, this)));
         Dm.@new(framebuildstacktype, drop_location(), framebuildstackamount);
         if (Dm.truthy(buildstackamount))
             Dm.@new(buildstacktype, drop_location(), buildstackamount);
@@ -153,36 +154,36 @@ public partial class obj_structure_reflector : obj_structure
             return ITEM_INTERACT_BLOCKING;
         if (Dm.num(atom_integrity) < Dm.num(max_integrity))
         {
-            user.visible_message(span_notice(I18n.T("[] starts to repair [].", user, this)),
-                span_notice(I18n.T("You begin repairing []...", this)),
-                span_hear(I18n.T("You hear welding.")));
+            user.visible_message(span_notice(I18n.T(Tx.starts_to_repair, user, this)),
+                span_notice(I18n.T(Tx.you_begin_repairing, this)),
+                span_hear(I18n.T(Tx.you_hear_welding)));
             if (Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, volume: 40)))
             {
                 atom_integrity = max_integrity;
-                user.visible_message(span_notice(I18n.T("[] repairs [].", user, this)),
-                    span_notice(I18n.T("You finish repairing [].", this)));
+                user.visible_message(span_notice(I18n.T(Tx.repairs, user, this)),
+                    span_notice(I18n.T(Tx.you_finish_repairing, this)));
             }
         }
         else if (!Dm.truthy(anchored))
         {
-            user.visible_message(span_notice(I18n.T("[] starts to weld [] to the floor.", user, this)),
-                span_notice(I18n.T("You start to weld [] to the floor...", this)),
-                span_hear(I18n.T("You hear welding.")));
+            user.visible_message(span_notice(I18n.T(Tx.starts_to_weld_to_the_floor, user, this)),
+                span_notice(I18n.T(Tx.you_start_to_weld_to_the_floor, this)),
+                span_hear(I18n.T(Tx.you_hear_welding)));
             if (Dm.truthy(await tool.use_tool(this, user, 2 * SECONDS, volume: 50)))
             {
                 await set_anchored(TRUE);
-                to_chat(user, span_notice(I18n.T("You weld [] to the floor.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_weld_to_the_floor, this)));
             }
         }
         else
         {
-            user.visible_message(span_notice(I18n.T("[] starts to cut [] free from the floor.", user, this)),
-                span_notice(I18n.T("You start to cut [] free from the floor...", this)),
-                span_hear(I18n.T("You hear welding.")));
+            user.visible_message(span_notice(I18n.T(Tx.starts_to_cut_free_from_the_floor, user, this)),
+                span_notice(I18n.T(Tx.you_start_to_cut_free_from_the, this)),
+                span_hear(I18n.T(Tx.you_hear_welding)));
             if (Dm.truthy(await tool.use_tool(this, user, 2 * SECONDS, volume: 50)))
             {
                 await set_anchored(FALSE);
-                to_chat(user, span_notice(I18n.T("You cut [] free from the floor.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_cut_free_from_the_floor, this)));
             }
         }
 
@@ -206,7 +207,7 @@ public partial class obj_structure_reflector : obj_structure
         {
             if (!Dm.truthy(await using_stack.use(5)))
             {
-                to_chat(user, span_warning(I18n.T("You need five sheets of glass to create a reflector!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_five_sheets_of_glass_to)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -219,7 +220,7 @@ public partial class obj_structure_reflector : obj_structure
         {
             if (!Dm.truthy(await using_stack.use(10)))
             {
-                to_chat(user, span_warning(I18n.T("You need ten sheets of reinforced glass to create a double reflector!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_ten_sheets_of_reinforced_glass)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -245,10 +246,10 @@ public partial class obj_structure_reflector : obj_structure
     {
         if (!Dm.truthy(can_rotate) || Dm.truthy(admin))
         {
-            to_chat(user, span_warning(I18n.T("The rotation is locked!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_rotation_is_locked)));
             return FALSE;
         }
-        object new_angle = await tgui_input_number(user, I18n.T("New angle for primary reflection face"), I18n.T("Reflector Angle"), rotation_angle, 360);
+        object new_angle = await tgui_input_number(user, I18n.T(Tx.new_angle_for_primary_reflection_face), I18n.T(Tx.reflector_angle), rotation_angle, 360);
         if (new_angle == null || QDELETED(user) || QDELETED(this) || !Dm.truthy(await usr.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
             return FALSE;
         set_angle(SIMPLIFY_DEGREES(Dm.num(new_angle)));
@@ -279,12 +280,12 @@ public partial class obj_structure_reflector : obj_structure
     {
         if (!Dm.truthy(finished))
         {
-            user.balloon_alert(user, I18n.T("nothing to rotate!"));
+            user.balloon_alert(user, I18n.T(Tx.nothing_to_rotate));
             return null;
         }
         if (!Dm.truthy(can_rotate))
         {
-            user.balloon_alert(user, I18n.T("can't rotate!"));
+            user.balloon_alert(user, I18n.T(Tx.cant_rotate));
             ui?.close();
             return null;
         }

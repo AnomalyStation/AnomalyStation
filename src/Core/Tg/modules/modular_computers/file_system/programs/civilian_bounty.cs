@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_civilian_bounty;
 
 namespace Anomaly.Core.Tg;
 
@@ -85,12 +86,12 @@ public partial class datum_computer_file_program_civilianbounties : datum_comput
         if ((id_account.civilian_bounty != null || Dm.truthy(id_account.bounties)) && !(world.time >= id_account.bounty_timer)) // COOLDOWN_FINISHED
         {
             string time_left = DisplayTimeText(id_account.bounty_timer - world.time, round_seconds_to: 1); // COOLDOWN_TIMELEFT
-            computer.balloon_alert(user, I18n.T("try again in []!", time_left));
+            computer.balloon_alert(user, I18n.T(Tx.try_again_in, time_left));
             return FALSE;
         }
         if (computer.stored_id.trim == null)
         {
-            await computer.say(I18n.T("Requesting ID card has no job assignment registered!"));
+            await computer.say(I18n.T(Tx.requesting_id_card_has_no_job_assignment));
             return FALSE;
         }
 

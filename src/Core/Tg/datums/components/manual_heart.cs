@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_manual_heart;
 
 namespace Anomaly.Core.Tg;
 
@@ -77,7 +78,7 @@ public partial class datum_component_manual_heart : datum_component
             heart_timer = world.time + pump_delay; // COOLDOWN_START (__DEFINES/cooldowns.dm:110), inline
         }
 
-        to_chat(parent, span_userdanger(I18n.T("Your heart no longer beats automatically! You have to pump it manually - otherwise you'll die!")));
+        to_chat(parent, span_userdanger(I18n.T(Tx.your_heart_no_longer_beats_automatically)));
     }
 
     // tg: code/datums/components/manual_heart.dm:65
@@ -85,7 +86,7 @@ public partial class datum_component_manual_heart : datum_component
     {
         UnregisterSignal(parent, Dm.list(COMSIG_CARBON_GAIN_ORGAN, COMSIG_CARBON_LOSE_ORGAN, COMSIG_HEART_MANUAL_PULSE, COMSIG_LIVING_REVIVE, COMSIG_LIVING_DEATH, COMSIG_LIVING_UPDATE_BLOOD_STATUS));
 
-        to_chat(parent, span_userdanger(I18n.T("You feel your heart start beating normally again!")));
+        to_chat(parent, span_userdanger(I18n.T(Tx.you_feel_your_heart_start_beating_normal)));
         mob_living_carbon carbon_parent = parent as mob_living_carbon;
         if (carbon_parent != null)
             carbon_parent.remove_client_colour(REF(this));
@@ -148,7 +149,7 @@ public partial class datum_component_manual_heart : datum_component
             return null;
 
         carbon_parent.adjust_blood_volume(-blood_loss);
-        to_chat(carbon_parent, span_userdanger(I18n.T("You have to keep pumping your blood!")));
+        to_chat(carbon_parent, span_userdanger(I18n.T(Tx.you_have_to_keep_pumping_your_blood)));
         heart_timer = world.time + MANUAL_HEART_GRACE_PERIOD; //give two full seconds before losing more blood
         if (Dm.truthy(add_colour))
         {

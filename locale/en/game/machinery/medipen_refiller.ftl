@@ -1,0 +1,11 @@
+already-interacting = already interacting!
+nothing-to-transfer = nothing to transfer!
+units-transferred = { $a1 } units transferred
+reagent-storage-full = reagent storage full!
+medipen-incompatible = medipen incompatible!
+medipen-full = medipen full!
+not-enough-reagents = not enough reagents!
+refilled = refilled
+furiously-plunging = furiously plunging...
+plunging-medipen-refiller = plunging medipen refiller...
+finished-plunging = finished plunging

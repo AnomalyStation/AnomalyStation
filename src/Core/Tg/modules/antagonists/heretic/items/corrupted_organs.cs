@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_items_corrupted_organs;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class obj_item_organ_eyes_corrupt : obj_item_organ_eyes
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_corrupted_organ), FALSE));
-        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("%PRONOUN_Their eyes have wide dilated pupils, and no iris. Something is moving in the darkness."), BODY_ZONE_PRECISE_EYES));
+        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.pronoun_their_eyes_have_wide_dilated_pup), BODY_ZONE_PRECISE_EYES));
         return dot;
     }
 
@@ -66,7 +67,7 @@ public partial class obj_item_organ_eyes_corrupt : obj_item_organ_eyes
         viewer.playsound_local(this, Dm.resource("sound/effects/magic/magic_block_mind.ogg"), 75, FALSE);
         if (!Dm.truthy(viewer.is_blind()) && !IS_HERETIC_OR_MONSTER(viewer))
         {
-            to_chat(viewer, span_danger(I18n.T("Your eyes sizzle in their sockets as eldritch energies assault them!")));
+            to_chat(viewer, span_danger(I18n.T(Tx.your_eyes_sizzle_in_their_sockets_as)));
             Waiting.Detach(viewer.emote("scream"));
             await viewer.add_mood_event("gates_of_mansus", typeof(datum_mood_event_gates_of_mansus));
             await viewer.adjust_timed_status_effect(15 * SECONDS, typeof(datum_status_effect_speech_slurring_heretic));
@@ -88,7 +89,7 @@ public partial class obj_item_organ_tongue_corrupt : obj_item_organ_tongue
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_corrupted_organ)));
-        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("The inside of %PRONOUN_their mouth is full of stars."), BODY_ZONE_PRECISE_MOUTH));
+        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.the_inside_of_pronoun_their_mouth_is), BODY_ZONE_PRECISE_MOUTH));
         return dot;
     }
 
@@ -159,7 +160,7 @@ public partial class obj_item_organ_liver_corrupt : obj_item_organ_liver
         // tg passes the organ as transferred_by, which only names who did it in the transfer's log; the organ is not a mob
         Waiting.NoSleep(extra_reagents.trans_to(human, amount_added, transferred_by: null, methods: INJECT));
         if (prob(20))
-            to_chat(human, span_warning(I18n.T("As you take a sip, you feel something bubbling in your stomach...")));
+            to_chat(human, span_warning(I18n.T(Tx.as_you_take_a_sip_you_feel)));
     }
 }
 
@@ -172,7 +173,7 @@ public partial class obj_item_organ_stomach_corrupt : obj_item_organ_stomach
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_corrupted_organ)));
-        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("%PRONOUN_They %PRONOUN_have an unhealthy pallor.")));
+        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.pronoun_they_pronoun_have_an_unhealthy_p)));
         return dot;
     }
 
@@ -204,7 +205,7 @@ public partial class obj_item_organ_stomach_corrupt : obj_item_organ_stomach
             return;
 
         if (!Dm.truthy(thirst_satiated))
-            to_chat(source, span_cult_italic(I18n.T("The thirst is satisfied... for now.")));
+            to_chat(source, span_cult_italic(I18n.T(Tx.the_thirst_is_satisfied_for_now)));
         thirst_satiated = TRUE;
         deltimer(thirst_timer);
         thirst_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(quench_thirst_ends)), 3 * MINUTES, Dm.bitor(TIMER_STOPPABLE, TIMER_DELETE_ME), file: "code/modules/antagonists/heretic/items/corrupted_organs.dm", line: 168);
@@ -242,14 +243,14 @@ public partial class obj_item_organ_stomach_corrupt : obj_item_organ_stomach
 
     // tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:181  handle_hunger's var/static/list/blood_messages
     private static DmList blood_messages => TgState.Current.obj_item_organ_stomach_corrupt__handle_hunger__blood_messages ??= Dm.list(
-        I18n.T("Blood..."),
-        I18n.T("Everyone suddenly looks so tasty."),
-        I18n.T("The blood..."),
-        I18n.T("There's an emptiness in you that only blood can fill."),
-        I18n.T("You could really go for some blood right now."),
-        I18n.T("You feel the blood rushing through your veins."),
-        I18n.T("You think about biting someone's throat."),
-        I18n.T("Your stomach growls and you feel a metallic taste in your mouth."));
+        I18n.T(Tx.blood),
+        I18n.T(Tx.everyone_suddenly_looks_so_tasty),
+        I18n.T(Tx.the_blood),
+        I18n.T(Tx.theres_an_emptiness_in_you_that_only),
+        I18n.T(Tx.you_could_really_go_for_some_blood),
+        I18n.T(Tx.you_feel_the_blood_rushing_through_your),
+        I18n.T(Tx.you_think_about_biting_someones_throat),
+        I18n.T(Tx.your_stomach_growls_and_you_feel_a));
 }
 
 /// Occasionally bombards you with spooky hands and lets everyone hear your pulse.
@@ -344,7 +345,7 @@ public partial class obj_item_organ_appendix_corrupt : obj_item_organ_appendix
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_corrupted_organ)));
-        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("%PRONOUN_Their abdomen is distended... and wiggling."), BODY_ZONE_PRECISE_GROIN));
+        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.pronoun_their_abdomen_is_distended_and_w), BODY_ZONE_PRECISE_GROIN));
         return dot;
     }
 

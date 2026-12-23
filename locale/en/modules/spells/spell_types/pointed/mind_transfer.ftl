@@ -1,0 +1,14 @@
+youre-killing-yourself-you-cant-concentr = You're killing yourself! You can't concentrate enough to do this!
+you-can-only-swap-minds-with-living = You can only swap minds with living beings!
+this-creatures-mind-is-somewhere-else-en = This creature's mind is somewhere else entirely!
+this-type-of-magic-cant-operate-on = This type of magic can't operate on { $a1 } mind!
+powerful = powerful
+strange = strange
+arcane = arcane
+obscene = obscene
+this-creature-is-too-to-control = This creature is too { $a1 } to control!
+swapping-minds-with-your-own-guardian-wo = Swapping minds with your own guardian would just put you back into your own head!
+you-dont-particularly-want-to-be-dead = You don't particularly want to be dead!
+nt-appear-to-have-a-mind-to = { $a1 } { $a2 }n't appear to have a mind to swap into!
+appear-to-be-catatonic-not-even-magic = { $a1 } appear{ $a2 } to be catatonic! Not even magic can affect { $a3 } vacant mind.
+mind-is-resisting-your-spell = { $a1 } mind is resisting your spell!

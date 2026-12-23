@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_voidwalker_voidwalker_mob;
 
 namespace Anomaly.Core.Tg;
 
@@ -161,7 +162,7 @@ public partial class mob_living_basic_voidwalker : mob_living_basic
 
             if (Dm.eq(hewmon.stat, HARD_CRIT) && !Dm.truthy(hewmon.has_trauma_type(typeof(datum_brain_trauma_voided))))
             {
-                hewmon.balloon_alert(this, I18n.T("is in crit!"));
+                hewmon.balloon_alert(this, I18n.T(Tx.is_in_crit));
                 await hewmon.Stun(5 * SECONDS); // blocks some crit movement mechanics from a bunch of sources
                 return BASIC_MOB_END_ATTACK_CHAIN_COOLDOWN;
             }
@@ -237,7 +238,7 @@ public partial class mob_living_basic_voidwalker : mob_living_basic
     {
         if (Dm.truthy(victim.has_trauma_type(typeof(datum_brain_trauma_voided))))
         {
-            victim.balloon_alert(this, I18n.T("already voided!"));
+            victim.balloon_alert(this, I18n.T(Tx.already_voided));
             Dm.@new<obj_effect_temp_visual_circle_wave_unsettle>(get_turf(victim));
             await victim.SetSleeping(30 * SECONDS);
             return FALSE;
@@ -245,7 +246,7 @@ public partial class mob_living_basic_voidwalker : mob_living_basic
 
         if (Dm.eq(victim.stat, DEAD))
         {
-            victim.balloon_alert(this, I18n.T("is dead!"));
+            victim.balloon_alert(this, I18n.T(Tx.is_dead));
             return FALSE;
         }
 
@@ -254,7 +255,7 @@ public partial class mob_living_basic_voidwalker : mob_living_basic
 
         if (!istype(get_turf(victim), home_turf) && Dm.locate_type(kidnapping_decal, get_turf(victim)) == null)
         {
-            victim.balloon_alert(this, I18n.T("not in space!"));
+            victim.balloon_alert(this, I18n.T(Tx.not_in_space));
             return FALSE;
         }
 
@@ -360,13 +361,13 @@ public partial class mob_living_basic_voidwalker : mob_living_basic
     {
         if (!Dm.truthy(conversions_remaining))
         {
-            balloon_alert(this, I18n.T("need more kidnaps!"));
+            balloon_alert(this, I18n.T(Tx.need_more_kidnaps));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
 
         if (!(wall_conversion <= world.time)) // COOLDOWN_FINISHED
         {
-            balloon_alert(this, I18n.T("must wait []!", DisplayTimeText(wall_conversion - world.time)));
+            balloon_alert(this, I18n.T(Tx.must_wait, DisplayTimeText(wall_conversion - world.time)));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
 
@@ -377,7 +378,7 @@ public partial class mob_living_basic_voidwalker : mob_living_basic
 
         var particles = Dm.@new<obj_effect_abstract_particle_holder>(our_wall, typeof(particles_void_wall));
 
-        balloon_alert(this, I18n.T("opening window..."));
+        balloon_alert(this, I18n.T(Tx.opening_window));
         if (!Dm.truthy(await do_after(this, 8 * SECONDS, our_wall, cog_icon: null)))
         {
             qdel(particles);
@@ -422,7 +423,7 @@ public partial class mob_living_basic_voidwalker : mob_living_basic
         if (Dm.num(wall_to_check.hardness) < WALL_CONVERT_STRENGTH)
         {
             if (!Dm.truthy(silent))
-                balloon_alert(this, I18n.T("too strong!"));
+                balloon_alert(this, I18n.T(Tx.too_strong));
             return FALSE;
         }
         return TRUE;

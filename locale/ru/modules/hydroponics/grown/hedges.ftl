@@ -1,0 +1,6 @@
+# machine draft
+begins-to-plant = { CAPITALIZE(CASE($a1, "nom")) } начинает сажать { CASE($a2, "acc") }...
+# machine draft
+you-plant = Вы сажаете { CASE($a1, "acc") }.
+# machine draft
+trimming = подрезка...

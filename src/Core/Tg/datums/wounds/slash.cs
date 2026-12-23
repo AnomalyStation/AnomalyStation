@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_wounds_slash;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,13 +30,13 @@ public partial class datum_wound_slash : datum_wound
         switch (severity)
         {
             case WOUND_SEVERITY_TRIVIAL:
-                return span_danger(I18n.T("It's leaking blood from a small [].", LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name)));
+                return span_danger(I18n.T(Tx.its_leaking_blood_from_a_small, LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name)));
             case WOUND_SEVERITY_MODERATE:
-                return span_warning(I18n.T("It's leaking blood from a [].", LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name)));
+                return span_warning(I18n.T(Tx.its_leaking_blood_from_a, LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name)));
             case WOUND_SEVERITY_SEVERE:
-                return span_boldwarning(I18n.T("It's leaking blood from a serious []!", LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name)));
+                return span_boldwarning(I18n.T(Tx.its_leaking_blood_from_a_serious, LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name)));
             case WOUND_SEVERITY_CRITICAL:
-                return span_boldwarning(I18n.T("It's leaking blood from a major []!!", LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name)));
+                return span_boldwarning(I18n.T(Tx.its_leaking_blood_from_a_major, LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name)));
         }
         return null;
     }
@@ -55,7 +56,7 @@ public partial class datum_wound_slash : datum_wound
     // tg: code/datums/wounds/slash.dm:305
     public override object get_limb_examine_description()
     {
-        return span_warning(I18n.T("The flesh on this limb appears badly lacerated."));
+        return span_warning(I18n.T(Tx.the_flesh_on_this_limb_appears_badly));
     }
 }
 
@@ -135,20 +136,20 @@ public partial class datum_wound_slash_flesh : datum_wound_slash
         if (current_gauze == null)
             return base.get_wound_description(user);
 
-        string msg = I18n.T("The cuts on [] [] are wrapped with ", victim.p_their(), limb.plaintext_zone);
+        string msg = I18n.T(Tx.the_cuts_on_are_wrapped_with, victim.p_their(), limb.plaintext_zone);
         // how much life we have left in these bandages
         float capacity = Dm.num(current_gauze.absorption_capacity);
         if (0 <= capacity && capacity <= 1.25f)
-            msg += I18n.T("nearly ruined ");
+            msg += I18n.T(Tx.nearly_ruined);
         else if (1.25f <= capacity && capacity <= 2.75f)
-            msg += I18n.T("badly worn ");
+            msg += I18n.T(Tx.badly_worn);
         else if (2.75f <= capacity && capacity <= 4)
-            msg += I18n.T("slightly bloodied ");
+            msg += I18n.T(Tx.slightly_bloodied);
         else if (4 <= capacity)
-            msg += I18n.T("clean ");
-        msg += I18n.T("[]!", current_gauze.name);
+            msg += I18n.T(Tx.clean);
+        msg += I18n.T(Tx.text, current_gauze.name);
 
-        return I18n.T("<B>[]</B>", msg);
+        return I18n.T(Tx.text_2, msg);
     }
 
     // tg: code/datums/wounds/slash.dm:123
@@ -253,7 +254,7 @@ public partial class datum_wound_slash_flesh : datum_wound_slash
 
         if (Dm.truthy(DOING_INTERACTION_WITH_TARGET(user, victim)))
         {
-            to_chat(user, span_warning(I18n.T("You're already interacting with []!", victim)));
+            to_chat(user, span_warning(I18n.T(Tx.youre_already_interacting_with, victim)));
             return null;
         }
         if (iscarbon(user))
@@ -261,12 +262,12 @@ public partial class datum_wound_slash_flesh : datum_wound_slash
             mob_living_carbon carbon_user = (mob_living_carbon)user;
             if (Dm.truthy(carbon_user.is_mouth_covered()))
             {
-                to_chat(user, span_warning(I18n.T("Your mouth is covered, you can't lick []'s wounds!", victim)));
+                to_chat(user, span_warning(I18n.T(Tx.your_mouth_is_covered_you_cant_lick, victim)));
                 return null;
             }
             if (!Dm.truthy(carbon_user.get_organ_slot(ORGAN_SLOT_TONGUE)))
             {
-                to_chat(user, span_warning(I18n.T("You can't lick wounds without a tongue!"))); // f in chat
+                to_chat(user, span_warning(I18n.T(Tx.you_cant_lick_wounds_without_a_tongue))); // f in chat
                 return null;
             }
         }
@@ -289,20 +290,20 @@ public partial class datum_wound_slash_flesh : datum_wound_slash
         if (Dm.truthy(user.combat_mode))
             return FALSE;
 
-        user.visible_message(span_notice(I18n.T("[] begins licking the wounds on []'s [].", user, victim, limb.plaintext_zone)), span_notice(I18n.T("You begin licking the wounds on []'s []...", victim, limb.plaintext_zone)), ignored_mobs: victim);
-        to_chat(victim, span_notice(I18n.T("[] begins to lick the wounds on your [].", user, limb.plaintext_zone)));
+        user.visible_message(span_notice(I18n.T(Tx.begins_licking_the_wounds_on_s, user, victim, limb.plaintext_zone)), span_notice(I18n.T(Tx.you_begin_licking_the_wounds_on_s, victim, limb.plaintext_zone)), ignored_mobs: victim);
+        to_chat(victim, span_notice(I18n.T(Tx.begins_to_lick_the_wounds_on_your, user, limb.plaintext_zone)));
         if (!Dm.truthy(await do_after(user, base_treat_time, target: victim, extra_checks: Dm.@new<datum_callback>(this, nameof(still_exists)))))
             return FALSE;
 
-        user.visible_message(span_notice(I18n.T("[] licks the wounds on []'s [].", user, victim, limb.plaintext_zone)), span_notice(I18n.T("You lick some of the wounds on []'s []", victim, limb.plaintext_zone)), ignored_mobs: victim);
-        to_chat(victim, span_green(I18n.T("[] licks the wounds on your []!", user, limb.plaintext_zone)));
+        user.visible_message(span_notice(I18n.T(Tx.licks_the_wounds_on_s, user, victim, limb.plaintext_zone)), span_notice(I18n.T(Tx.you_lick_some_of_the_wounds_on, victim, limb.plaintext_zone)), ignored_mobs: victim);
+        to_chat(victim, span_green(I18n.T(Tx.licks_the_wounds_on_your, user, limb.plaintext_zone)));
         mob victim_stored = victim;
         await adjust_blood_flow(-0.5f);
 
         if (Dm.num(blood_flow) > Dm.num(minimum_flow))
             await try_handling(user);
         else if (demotes_to != null)
-            to_chat(user, span_green(I18n.T("You successfully lower the severity of [] cuts.", user == victim_stored ? I18n.T("your") : I18n.T("[]'s", victim_stored))));
+            to_chat(user, span_green(I18n.T(Tx.you_successfully_lower_the_severity_of_c, user == victim_stored ? I18n.T(Tx.your) : I18n.T(Tx.s, victim_stored))));
 
         return TRUE;
     }
@@ -319,7 +320,7 @@ public partial class datum_wound_slash_flesh : datum_wound_slash
                 await replace_wound((datum_wound)await Dm.new_async(demotes_to));
             else
             {
-                to_chat(victim, span_green(I18n.T("The cut on your [] has []!", limb.plaintext_zone, !Dm.truthy(limb.can_bleed()) ? I18n.T("healed up") : I18n.T("stopped bleeding"))));
+                to_chat(victim, span_green(I18n.T(Tx.the_cut_on_your_has, limb.plaintext_zone, !Dm.truthy(limb.can_bleed()) ? I18n.T(Tx.healed_up) : I18n.T(Tx.stopped_bleeding))));
                 qdel(this);
             }
         }
@@ -345,7 +346,7 @@ public partial class datum_wound_slash_flesh : datum_wound_slash
     public virtual async DmTask las_cauterize(obj_item_gun_energy_laser lasgun = null, mob user = null)
     {
         float self_penalty_mult = (user == victim ? 1.25f : 1);
-        user.visible_message(span_warning(I18n.T("[] begins aiming [] directly at []'s []...", user, lasgun, victim, limb.plaintext_zone)), span_userdanger(I18n.T("You begin aiming [] directly at [] []...", lasgun, user == victim ? I18n.T("your") : I18n.T("[]'s", victim), limb.plaintext_zone)));
+        user.visible_message(span_warning(I18n.T(Tx.begins_aiming_directly_at_s, user, lasgun, victim, limb.plaintext_zone)), span_userdanger(I18n.T(Tx.you_begin_aiming_directly_at, lasgun, user == victim ? I18n.T(Tx.your) : I18n.T(Tx.s, victim), limb.plaintext_zone)));
         if (!Dm.truthy(await do_after(user, base_treat_time * self_penalty_mult, target: victim, extra_checks: Dm.@new<datum_callback>(this, nameof(still_exists)))))
             return;
         float damage = Dm.num(lasgun.chambered.loaded_projectile.damage);
@@ -354,7 +355,7 @@ public partial class datum_wound_slash_flesh : datum_wound_slash
         if (!Dm.truthy(await lasgun.process_fire(victim, victim, TRUE, null, limb.body_zone as string)))
             return;
         await victim.emote("scream");
-        victim.visible_message(span_warning(I18n.T("The cuts on []'s [] scar over!", victim, limb.plaintext_zone)));
+        victim.visible_message(span_warning(I18n.T(Tx.the_cuts_on_s_scar_over, victim, limb.plaintext_zone)));
         await adjust_blood_flow(-1 * (damage / (5 * self_penalty_mult))); // 20 / 5 = 4 bloodflow removed, p good
     }
 
@@ -370,10 +371,10 @@ public partial class datum_wound_slash_flesh : datum_wound_slash
         if (HAS_TRAIT(this, TRAIT_WOUND_SCANNED))
         {
             treatment_delay *= 0.5f;
-            user.visible_message(span_danger(I18n.T("[] begins expertly cauterizing []'s [] with []...", user, victim, limb.plaintext_zone, I)), span_warning(I18n.T("You begin cauterizing [] [] with [], keeping the holo-image indications in mind...", user == victim ? I18n.T("your") : I18n.T("[]'s", victim), limb.plaintext_zone, I)));
+            user.visible_message(span_danger(I18n.T(Tx.begins_expertly_cauterizing_s_with, user, victim, limb.plaintext_zone, I)), span_warning(I18n.T(Tx.you_begin_cauterizing_with_keeping_the_h, user == victim ? I18n.T(Tx.your) : I18n.T(Tx.s, victim), limb.plaintext_zone, I)));
         }
         else
-            user.visible_message(span_danger(I18n.T("[] begins cauterizing []'s [] with []...", user, victim, limb.plaintext_zone, I)), span_warning(I18n.T("You begin cauterizing [] [] with []...", user == victim ? I18n.T("your") : I18n.T("[]'s", victim), limb.plaintext_zone, I)));
+            user.visible_message(span_danger(I18n.T(Tx.begins_cauterizing_s_with, user, victim, limb.plaintext_zone, I)), span_warning(I18n.T(Tx.you_begin_cauterizing_with, user == victim ? I18n.T(Tx.your) : I18n.T(Tx.s, victim), limb.plaintext_zone, I)));
 
         playsound(user, Dm.resource("sound/items/handling/surgery/cautery1.ogg"), 75, TRUE);
 
@@ -382,8 +383,8 @@ public partial class datum_wound_slash_flesh : datum_wound_slash
 
         playsound(user, Dm.resource("sound/items/handling/surgery/cautery2.ogg"), 75, TRUE);
 
-        string bleeding_wording = (Dm.truthy(limb.can_bleed()) ? I18n.T("bleeding") : I18n.T("cuts"));
-        user.visible_message(span_green(I18n.T("[] cauterizes some of the [] on [].", user, bleeding_wording, victim)), span_green(I18n.T("You cauterize some of the [] on [].", bleeding_wording, victim)));
+        string bleeding_wording = (Dm.truthy(limb.can_bleed()) ? I18n.T(Tx.bleeding) : I18n.T(Tx.cuts));
+        user.visible_message(span_green(I18n.T(Tx.cauterizes_some_of_the_on, user, bleeding_wording, victim)), span_green(I18n.T(Tx.you_cauterize_some_of_the_on, bleeding_wording, victim)));
         await victim.apply_damage(2 + severity, BURN, limb, wound_bonus: CANT_WOUND);
         if (prob(30))
         {
@@ -397,7 +398,7 @@ public partial class datum_wound_slash_flesh : datum_wound_slash
             try_treating(I, user as mob_living);
 
         else if (demotes_to != null)
-            to_chat(user, span_green(I18n.T("You successfully lower the severity of [] cuts.", user == victim_stored ? I18n.T("your") : I18n.T("[]'s", victim_stored))));
+            to_chat(user, span_green(I18n.T(Tx.you_successfully_lower_the_severity_of_c, user == victim_stored ? I18n.T(Tx.your) : I18n.T(Tx.s, victim_stored))));
     }
 }
 
@@ -408,7 +409,7 @@ public partial class datum_wound_slash_flesh_moderate : datum_wound_slash_flesh
     public override void update_descriptions()
     {
         if (!Dm.truthy(limb.can_bleed()))
-            occur_text = I18n.T("is cut open");
+            occur_text = I18n.T(Tx.is_cut_open);
     }
 }
 
@@ -419,7 +420,7 @@ public partial class datum_wound_slash_flesh_severe : datum_wound_slash_flesh
     public override void update_descriptions()
     {
         if (!Dm.truthy(limb.can_bleed()))
-            occur_text = I18n.T("is ripped open");
+            occur_text = I18n.T(Tx.is_ripped_open);
     }
 }
 
@@ -430,7 +431,7 @@ public partial class datum_wound_slash_flesh_critical : datum_wound_slash_flesh
     public override void update_descriptions()
     {
         if (!Dm.truthy(limb.can_bleed()))
-            occur_text = I18n.T("is torn open");
+            occur_text = I18n.T(Tx.is_torn_open);
     }
 }
 
@@ -442,6 +443,6 @@ public partial class datum_wound_slash_flesh_critical_cleave : datum_wound_slash
     public override void update_descriptions()
     {
         if (!Dm.truthy(limb.can_bleed()))
-            occur_text = I18n.T("is ruptured");
+            occur_text = I18n.T(Tx.is_ruptured);
     }
 }

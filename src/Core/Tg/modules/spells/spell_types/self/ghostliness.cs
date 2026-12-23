@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_self_ghostliness;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class datum_action_cooldown_spell_ghostliness : datum_action_cool
         if (!Dm.truthy(await is_valid_target(owner)))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, I18n.T("no soul!"));
+                owner.balloon_alert(owner, I18n.T(Tx.no_soul));
             return FALSE;
         }
 
@@ -46,24 +47,24 @@ public partial class datum_action_cooldown_spell_ghostliness : datum_action_cool
         object dot = await base.cast(cast_on);
 
         if (HAS_TRAIT(cast_on, TRAIT_GHOSTLY_MOB))
-            to_chat(cast_on, span_green(I18n.T("You begin to focus on loosening the bonds holding you to the material plane.")));
+            to_chat(cast_on, span_green(I18n.T(Tx.you_begin_to_focus_on_loosening_the)));
         else
-            to_chat(cast_on, span_green(I18n.T("You begin to focus on your very being, drawing it out of its corporeal vessel...")));
+            to_chat(cast_on, span_green(I18n.T(Tx.you_begin_to_focus_on_your_very)));
         if (!Dm.truthy(await do_after(cast_on, 5 * SECONDS)))
         {
             if (HAS_TRAIT(cast_on, TRAIT_GHOSTLY_MOB))
-                to_chat(cast_on, span_warning(I18n.T("Your focus is broken, and you feel your material bindings snap tight once more.")));
+                to_chat(cast_on, span_warning(I18n.T(Tx.your_focus_is_broken_and_you_feel)));
             else
-                to_chat(cast_on, span_warning(I18n.T("Your focus is broken, and your soul snaps back into place.")));
+                to_chat(cast_on, span_warning(I18n.T(Tx.your_focus_is_broken_and_your_soul)));
             return dot;
         }
         if (HAS_TRAIT(cast_on, TRAIT_GHOSTLY_MOB))
         {
-            to_chat(cast_on, span_green(I18n.T("You successfully loosen your bonds to the material plane, and can now slip partially out of it.")));
+            to_chat(cast_on, span_green(I18n.T(Tx.you_successfully_loosen_your_bonds_to_th)));
         }
         else
         {
-            to_chat(cast_on, span_danger(I18n.T("As the last trailing filament of your essence ceases intersection with your body, your perspective abruptly snaps to your new, ghostly figure! Your former vessel falls to the ground, vacant and devoid of volition!")));
+            to_chat(cast_on, span_danger(I18n.T(Tx.as_the_last_trailing_filament_of_your)));
             mob_living_carbon_human soulless_husk = Dm.@new<mob_living_carbon_human>(cast_on.drop_location()) as mob_living_carbon_human;
             await soulless_husk.setDir(cast_on.dir);
             await cast_on.dna.copy_dna(soulless_husk.dna, ALL);

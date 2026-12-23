@@ -1,0 +1,9 @@
+its-currently-broken-you-can-use-a = It's currently broken. You can use a piece of { $a1 } to fix it.
+its-currently-set-on = It's currently set on '{ $a1 }'.
+fix-it-first = fix it first!
+select-a-sensor-mode = Select a sensor mode
+suit-sensors = Suit Sensors
+cant-do-that-now = can't do that now!
+sensor-set-to = sensor set to '{ $a1 }'
+not-broken = not broken!
+suit-sensor-repaired = suit sensor repaired

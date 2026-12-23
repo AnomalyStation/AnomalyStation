@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_recycling_disposal_holder;
 
 namespace Anomaly.Core.Tg;
 
@@ -136,7 +137,7 @@ public partial class obj_structure_disposalholder : obj_structure
         last_pipe = null;
         active = FALSE;
         foreach (mob_living piperider in Dm.each<mob_living>(contents))
-            to_chat(piperider, span_notice(I18n.T("Your movement has slowed to a stop. If you tried, you could probably <b>struggle</b> free.")));
+            to_chat(piperider, span_notice(I18n.T(Tx.your_movement_has_slowed_to_a_stop)));
     }
 
     /**
@@ -170,12 +171,12 @@ public partial class obj_structure_disposalholder : obj_structure
         obj_structure_disposalpipe transport_cylinder = loc as obj_structure_disposalpipe;
         if (Dm.truthy(active))
         {
-            to_chat(escapee, span_danger(I18n.T("You slide past [] and are unable to keep your grip!", loc)));
+            to_chat(escapee, span_danger(I18n.T(Tx.you_slide_past_and_are_unable_to, loc)));
             return;
         }
         if (Dm.@in(this, escapee.do_afters))
             return; //already trying to escape
-        to_chat(escapee, span_warning(I18n.T("You push against the thin pipe walls...")));
+        to_chat(escapee, span_warning(I18n.T(Tx.you_push_against_the_thin_pipe_walls)));
         playsound(loc, Dm.resource("sound/machines/airlock/airlock_alien_prying.ogg"), vol: 30, vary: FALSE, extrarange: 3); //yeah I know but at least it sounds like metal being bent.
 
         if (!Dm.truthy(await do_after(escapee, 20 * SECONDS, get_turf(loc))))

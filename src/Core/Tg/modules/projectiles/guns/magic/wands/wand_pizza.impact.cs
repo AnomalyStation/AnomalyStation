@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_magic_wands_wand_pizza_impact;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,7 +41,7 @@ public partial class obj_projectile_magic_pizza : obj_projectile_magic
             {
                 var left = IS_LEFT_INDEX(eater.active_hand_index);
                 await carbon.make_item_prosthetic(slice, left ? BODY_ZONE_L_ARM : BODY_ZONE_R_ARM);
-                carbon.visible_message(span_warning(I18n.T("[]'s [] is transformed into \\a []!", carbon, left ? I18n.T("left arm") : I18n.T("right arm"), slice)));
+                carbon.visible_message(span_warning(I18n.T(Tx.s_is_transformed_into, carbon, left ? I18n.T(Tx.left_arm) : I18n.T(Tx.right_arm), slice)));
             }
         }
         eater.set_combat_mode(FALSE);

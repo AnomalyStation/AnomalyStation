@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.controllers_subsystem_networks_bitrunning;
 
 namespace Anomaly.Core.Tg;
 
@@ -70,7 +71,7 @@ public partial class datum_controller_subsystem_bitrunning : datum_controller_su
             levels.Add(Dm.list(Dm.list(
                 Dm.kv("announce_ghosts", domain.announce_to_ghosts),
                 Dm.kv("cost", domain.cost),
-                Dm.kv("desc", Dm.truthy(can_view) ? domain.desc : I18n.T("Limited scanning capabilities. Cannot infer domain details.")),
+                Dm.kv("desc", Dm.truthy(can_view) ? domain.desc : I18n.T(Tx.limited_scanning_capabilities_cannot_inf)),
                 Dm.kv("difficulty", domain.difficulty),
                 Dm.kv("id", domain.key),
                 Dm.kv("is_modular", domain.is_modular),

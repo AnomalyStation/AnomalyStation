@@ -1,0 +1,2 @@
+a-species-of-space-faring-leech-massive = A species of space-faring leech, massive in size and ferocious in hunting. Your origins are unknown to most, but to some, you are among their greatest creations. A failed Syndicate bioweapons project, snuffed out by benefactors after a "lack of results", and yet... here you find yourself. On a Nanotrasen space station. What a fitting habitat for you, isn't it?
+kill-consume-multiply-conquer = KILL, CONSUME, MULTIPLY, CONQUER.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_alien_adult_alien_powers;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class datum_action_cooldown_alien : datum_action_cooldown
         await base.New(__extra);
         //not free
         if (plasma_cost != 0)
-            name = I18n.T("[] ([]P)", Dm.initial(this, (datum_action p) => p.name), plasma_cost);
+            name = I18n.T(Tx.p, Dm.initial(this, (datum_action p) => p.name), plasma_cost);
     }
 
     // tg: code/modules/mob/living/carbon/alien/adult/alien_powers.dm:26
@@ -147,7 +148,7 @@ public partial class datum_action_cooldown_alien_make_structure : datum_action_c
         obj_structure existing_thing = Dm.locate_type(made_structure_type, build_turf()) as obj_structure;
         if (existing_thing != null)
         {
-            to_chat(owner, span_warning(I18n.T("There is already \\a [] here!", existing_thing)));
+            to_chat(owner, span_warning(I18n.T(Tx.there_is_already_here, existing_thing)));
             return FALSE;
         }
 
@@ -161,7 +162,7 @@ public partial class datum_action_cooldown_alien_make_structure : datum_action_c
         obj_machinery_atmospherics_components_unary atmos_thing = Dm.locate<obj_machinery_atmospherics_components_unary>(build_turf());
         if (atmos_thing != null)
         {
-            object are_you_sure = await tgui_alert(owner, I18n.T("Laying eggs and shaping resin here would block access to []. Do you want to continue?", atmos_thing), I18n.T("Blocking Atmospheric Component"), Dm.list("Yes", "No"));
+            object are_you_sure = await tgui_alert(owner, I18n.T(Tx.laying_eggs_and_shaping_resin_here_would, atmos_thing), I18n.T(Tx.blocking_atmospheric_component), Dm.list("Yes", "No"));
             if (!Dm.eq(are_you_sure, "Yes"))
                 return FALSE;
             if (QDELETED(this) || QDELETED(owner) || !Dm.truthy(check_for_duplicate()))
@@ -178,7 +179,7 @@ public partial class datum_action_cooldown_alien_make_structure_plant_weeds : da
     // tg: code/modules/mob/living/carbon/alien/adult/alien_powers.dm:112
     public override async DmTask<object> Activate(atom target = null)
     {
-        owner.visible_message(span_alertalien(I18n.T("[] plants some alien weeds!", owner)));
+        owner.visible_message(span_alertalien(I18n.T(Tx.plants_some_alien_weeds, owner)));
         return await base.Activate(target);
     }
 }
@@ -195,33 +196,33 @@ public partial class datum_action_cooldown_alien_whisper : datum_action_cooldown
 
         if (!Dm.truthy(Dm.length(possible_recipients)))
         {
-            to_chat(owner, span_noticealien(I18n.T("There's no one around to whisper to.")));
+            to_chat(owner, span_noticealien(I18n.T(Tx.theres_no_one_around_to_whisper_to)));
             return FALSE;
         }
 
-        mob_living chosen_recipient = await tgui_input_list(owner, I18n.T("Select whisper recipient"), I18n.T("Whisper"), sort_names(possible_recipients) as DmList) as mob_living;
+        mob_living chosen_recipient = await tgui_input_list(owner, I18n.T(Tx.select_whisper_recipient), I18n.T(Tx.whisper), sort_names(possible_recipients) as DmList) as mob_living;
         if (chosen_recipient == null)
             return FALSE;
 
-        object to_whisper = await tgui_input_text(owner, title: I18n.T("Alien Whisper"), max_length: MAX_MESSAGE_LEN);
+        object to_whisper = await tgui_input_text(owner, title: I18n.T(Tx.alien_whisper), max_length: MAX_MESSAGE_LEN);
         if (QDELETED(chosen_recipient) || QDELETED(this) || QDELETED(owner) || !Dm.truthy(await IsAvailable(feedback: TRUE)) || !Dm.truthy(to_whisper))
             return FALSE;
         if (Dm.truthy(chosen_recipient.can_block_magic(MAGIC_RESISTANCE_MIND, charge_cost: 0)))
         {
-            to_chat(owner, span_warning(I18n.T("As you reach into []'s mind, you are stopped by a mental blockage. It seems you've been foiled.", chosen_recipient)));
+            to_chat(owner, span_warning(I18n.T(Tx.as_you_reach_into_s_mind_you, chosen_recipient)));
             return FALSE;
         }
 
         log_directed_talk(owner, chosen_recipient, to_whisper, LOG_SAY, tag: "alien whisper");
-        to_chat(chosen_recipient, Dm.text("[][]", span_noticealien(I18n.T("You hear a strange, alien voice in your head...")), to_whisper));
-        to_chat(owner, span_noticealien(I18n.T("You said: \"[]\" to []", to_whisper, chosen_recipient)));
+        to_chat(chosen_recipient, Dm.text("[][]", span_noticealien(I18n.T(Tx.you_hear_a_strange_alien_voice_in)), to_whisper));
+        to_chat(owner, span_noticealien(I18n.T(Tx.you_said_to, to_whisper, chosen_recipient)));
         foreach (mob dead_mob in Dm.each(GLOB.dead_mob_list))
         {
             if (!isobserver(dead_mob))
                 continue;
             string follow_link_user = FOLLOW_LINK(dead_mob, owner);
             string follow_link_whispee = FOLLOW_LINK(dead_mob, chosen_recipient);
-            to_chat(dead_mob, Dm.text("[] [] [] [] [] []", follow_link_user, span_name(Dm.text("[]", owner)), span_alertalien(I18n.T("Alien Whisper --> ")), follow_link_whispee, span_name(Dm.text("[]", chosen_recipient)), span_noticealien(Dm.text("[]", to_whisper))));
+            to_chat(dead_mob, Dm.text("[] [] [] [] [] []", follow_link_user, span_name(Dm.text("[]", owner)), span_alertalien(I18n.T(Tx.alien_whisper_2)), follow_link_whispee, span_name(Dm.text("[]", chosen_recipient)), span_noticealien(Dm.text("[]", to_whisper))));
         }
 
         return TRUE;
@@ -245,29 +246,29 @@ public partial class datum_action_cooldown_alien_transfer : datum_action_cooldow
 
         if (!Dm.truthy(Dm.length(aliens_around)))
         {
-            to_chat(owner, span_noticealien(I18n.T("There are no other aliens around.")));
+            to_chat(owner, span_noticealien(I18n.T(Tx.there_are_no_other_aliens_around)));
             return FALSE;
         }
 
-        mob_living_carbon donation_target = await tgui_input_list(owner, I18n.T("Target to transfer to"), I18n.T("Plasma Donation"), sort_names(aliens_around) as DmList) as mob_living_carbon;
+        mob_living_carbon donation_target = await tgui_input_list(owner, I18n.T(Tx.target_to_transfer_to), I18n.T(Tx.plasma_donation), sort_names(aliens_around) as DmList) as mob_living_carbon;
         if (donation_target == null)
             return FALSE;
 
-        object amount = await tgui_input_number(owner, I18n.T("Amount"), I18n.T("Transfer Plasma to []", donation_target), max_value: Dm.num(carbon_owner.getPlasma()));
+        object amount = await tgui_input_number(owner, I18n.T(Tx.amount), I18n.T(Tx.transfer_plasma_to, donation_target), max_value: Dm.num(carbon_owner.getPlasma()));
         if (QDELETED(donation_target) || QDELETED(this) || QDELETED(owner) || !Dm.truthy(await IsAvailable(feedback: TRUE)) || amount == null || Dm.num(amount) <= 0)
             return FALSE;
 
         if (Dm.num(get_dist(owner, donation_target)) > 1)
         {
-            to_chat(owner, span_noticealien(I18n.T("You need to be closer!")));
+            to_chat(owner, span_noticealien(I18n.T(Tx.you_need_to_be_closer)));
             return FALSE;
         }
 
         await donation_target.adjustPlasma(amount);
         await carbon_owner.adjustPlasma(-Dm.num(amount));
 
-        to_chat(donation_target, span_noticealien(I18n.T("[] has transferred [] plasma to you.", owner, amount)));
-        to_chat(owner, span_noticealien(I18n.T("You transfer [] plasma to [].", amount, donation_target)));
+        to_chat(donation_target, span_noticealien(I18n.T(Tx.has_transferred_plasma_to_you, owner, amount)));
+        to_chat(owner, span_noticealien(I18n.T(Tx.you_transfer_plasma_to, amount, donation_target)));
         return TRUE;
     }
 }
@@ -282,7 +283,7 @@ public partial class datum_action_cooldown_alien_acid_corrosion : datum_action_c
         if (!Dm.truthy(dot))
             return dot;
 
-        to_chat(on_who, span_noticealien(I18n.T("You prepare to vomit acid. <b>Click a target to acid it!</b>")));
+        to_chat(on_who, span_noticealien(I18n.T(Tx.you_prepare_to_vomit_acid_click_a)));
         await on_who.update_icons();
         return dot;
     }
@@ -296,7 +297,7 @@ public partial class datum_action_cooldown_alien_acid_corrosion : datum_action_c
             return dot;
 
         if (Dm.truthy(refund_cooldown))
-            to_chat(on_who, span_noticealien(I18n.T("You empty your corrosive acid glands.")));
+            to_chat(on_who, span_noticealien(I18n.T(Tx.you_empty_your_corrosive_acid_glands)));
         await on_who.update_icons();
         return dot;
     }
@@ -308,7 +309,7 @@ public partial class datum_action_cooldown_alien_acid_corrosion : datum_action_c
             return FALSE;
         if (ismob(target)) //If it could corrode mobs, it would one-shot them.
         {
-            owner.balloon_alert(owner, I18n.T("doesn't work on creatures!"));
+            owner.balloon_alert(owner, I18n.T(Tx.doesnt_work_on_creatures));
             return FALSE;
         }
 
@@ -322,13 +323,13 @@ public partial class datum_action_cooldown_alien_acid_corrosion : datum_action_c
             await target.AddComponent(typeof(datum_component_acid), corrosion_acid_power, corrosion_acid_volume, GLOB.acid_overlay, typeof(particles_acid), Dm.named("turf_acid_ignores_mobs", TRUE));
         else if (!Dm.truthy(await target.acid_act(corrosion_acid_power, corrosion_acid_volume)))
         {
-            to_chat(owner, span_noticealien(I18n.T("You cannot dissolve this object.")));
+            to_chat(owner, span_noticealien(I18n.T(Tx.you_cannot_dissolve_this_object)));
             return FALSE;
         }
 
         owner.visible_message(
-            span_alertalien(I18n.T("[] vomits globs of vile stuff all over []. It begins to sizzle and melt under the bubbling mess of acid!", owner, target)),
-            span_noticealien(I18n.T("You vomit globs of acid over []. It begins to sizzle and melt.", target)));
+            span_alertalien(I18n.T(Tx.vomits_globs_of_vile_stuff_all_over, owner, target)),
+            span_noticealien(I18n.T(Tx.you_vomit_globs_of_acid_over_it, target)));
         return TRUE;
     }
 }
@@ -355,7 +356,7 @@ public partial class datum_action_cooldown_alien_acid_neurotoxin : datum_action_
         if (!Dm.truthy(dot))
             return dot;
 
-        to_chat(on_who, span_notice(I18n.T("You prepare your neurotoxin gland. <B>Left-click to fire at a target!</B>")));
+        to_chat(on_who, span_notice(I18n.T(Tx.you_prepare_your_neurotoxin_gland_left_c)));
 
         button_icon_state = "alien_neurotoxin_1";
         await build_all_button_icons();
@@ -372,7 +373,7 @@ public partial class datum_action_cooldown_alien_acid_neurotoxin : datum_action_
             return dot;
 
         if (Dm.truthy(refund_cooldown))
-            to_chat(on_who, span_notice(I18n.T("You empty your neurotoxin gland.")));
+            to_chat(on_who, span_notice(I18n.T(Tx.you_empty_your_neurotoxin_gland)));
 
         button_icon_state = "alien_neurotoxin_0";
         await build_all_button_icons();
@@ -395,8 +396,8 @@ public partial class datum_action_cooldown_alien_acid_neurotoxin : datum_action_
 
         DmList modifiers = params2list(@params);
         clicker.visible_message(
-            span_danger(I18n.T("[] spits neurotoxin!", clicker)),
-            span_alertalien(I18n.T("You spit neurotoxin.")));
+            span_danger(I18n.T(Tx.spits_neurotoxin, clicker)),
+            span_alertalien(I18n.T(Tx.you_spit_neurotoxin)));
         obj_projectile_neurotoxin neurotoxin = Dm.@new<obj_projectile_neurotoxin>(clicker.loc);
         await neurotoxin.aim_projectile(target, clicker, modifiers);
         neurotoxin.firer = clicker;
@@ -429,7 +430,7 @@ public partial class datum_action_cooldown_alien_make_structure_resin : datum_ac
             Type blocker_type = structures[blocker_name] as Type;
             if (Dm.locate_type(blocker_type, build_turf()) != null)
             {
-                to_chat(owner, span_warning(I18n.T("There is already a resin structure there!")));
+                to_chat(owner, span_warning(I18n.T(Tx.there_is_already_a_resin_structure_there)));
                 return FALSE;
             }
         }
@@ -440,7 +441,7 @@ public partial class datum_action_cooldown_alien_make_structure_resin : datum_ac
     // tg: code/modules/mob/living/carbon/alien/adult/alien_powers.dm:328
     public override async DmTask<object> Activate(atom target = null)
     {
-        object choice = await tgui_input_list(owner, I18n.T("Select a shape to build"), I18n.T("Resin building"), structures);
+        object choice = await tgui_input_list(owner, I18n.T(Tx.select_a_shape_to_build), I18n.T(Tx.resin_building), structures);
         if (choice == null || QDELETED(this) || QDELETED(owner) || !Dm.truthy(check_for_duplicate()) || !Dm.truthy(await IsAvailable(feedback: TRUE)))
             return FALSE;
 
@@ -449,8 +450,8 @@ public partial class datum_action_cooldown_alien_make_structure_resin : datum_ac
             return FALSE;
 
         owner.visible_message(
-            span_notice(I18n.T("[] vomits up a thick purple substance and begins to shape it.", owner)),
-            span_notice(I18n.T("You shape a [] out of resin.", choice)));
+            span_notice(I18n.T(Tx.vomits_up_a_thick_purple_substance_and, owner)),
+            span_notice(I18n.T(Tx.you_shape_a_out_of_resin, choice)));
 
         Dm.@new(choice_path, build_turf());
         return TRUE;
@@ -469,17 +470,17 @@ public partial class datum_action_cooldown_alien_regurgitate : datum_action_cool
         obj_item_organ_stomach_alien melting_pot = alieninated_owner.get_organ_slot(ORGAN_SLOT_STOMACH) as obj_item_organ_stomach_alien;
         if (melting_pot == null)
         {
-            owner.visible_message(span_clown(I18n.T("[] gags, and spits up a bit of purple liquid. Ewwww.", this)),
-                span_alien(I18n.T("You feel a pain in your... chest? There's nothing there there's nothing there no no n-")));
+            owner.visible_message(span_clown(I18n.T(Tx.gags_and_spits_up_a_bit_of, this)),
+                span_alien(I18n.T(Tx.you_feel_a_pain_in_your_chest)));
             return null;
         }
 
         if (!Dm.truthy(Dm.length(melting_pot.stomach_contents)))
         {
-            to_chat(owner, span_alien(I18n.T("There's nothing in your stomach, what exactly do you plan on spitting up?")));
+            to_chat(owner, span_alien(I18n.T(Tx.theres_nothing_in_your_stomach_what_exac)));
             return null;
         }
-        owner.visible_message(span_danger(I18n.T("[] hurls out the contents of their stomach!", owner)));
+        owner.visible_message(span_danger(I18n.T(Tx.hurls_out_the_contents_of_their_stomach, owner)));
         float dir_angle = Dm.num(dir2angle(owner.dir));
 
         playsound(owner, Dm.resource("sound/mobs/non-humanoids/alien/alien_york.ogg"), 100);

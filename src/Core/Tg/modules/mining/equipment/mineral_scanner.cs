@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_equipment_mineral_scanner;
 
 namespace Anomaly.Core.Tg;
 
@@ -118,7 +119,7 @@ public static partial class GlobalProcs
             if (Dm.truthy(undiscovered))
             {
                 playsound(scanner, Dm.resource("sound/machines/radar-ping.ogg"), radar_volume, FALSE);
-                scanner.balloon_alert_to_viewers(I18n.T("ore vent nearby"));
+                scanner.balloon_alert_to_viewers(I18n.T(Tx.ore_vent_nearby));
             }
             else
                 playsound(scanner, Dm.resource("sound/machines/sonar-ping.ogg"), radar_volume, FALSE);

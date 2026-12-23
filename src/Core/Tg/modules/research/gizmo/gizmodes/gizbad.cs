@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_gizmo_gizmodes_gizbad;
 
 namespace Anomaly.Core.Tg;
 
@@ -88,7 +89,7 @@ public partial class datum_gizpulse_ominous : datum_gizpulse
     public override async DmTask activate(atom_movable holder = null, datum_gizmodes master = null, datum_gizmo_interface @interface = null)
     {
         await DmTask.CompletedTask;
-        holder.audible_message(span_hear(I18n.T("You hear an ominous hum.")));
+        holder.audible_message(span_hear(I18n.T(Tx.you_hear_an_ominous_hum)));
     }
 }
 

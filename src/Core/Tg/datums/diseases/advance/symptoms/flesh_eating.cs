@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_flesh_eating;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,11 +54,11 @@ public partial class datum_symptom_flesh_eating : datum_symptom
         if (A.stage == 2 || A.stage == 3)
         {
             if (prob(base_message_chance))
-                to_chat(M, span_warning(I18n.T(Dm.str(pick(Dm.list("You feel a sudden pain across your body.", "Drops of blood appear suddenly on your skin."))))));
+                to_chat(M, span_warning(Dm.str(pick(Dm.list(I18n.T(Tx.you_feel_a_sudden_pain_across_your), I18n.T(Tx.drops_of_blood_appear_suddenly_on_your))))));
         }
         else if (A.stage == 4 || A.stage == 5)
         {
-            to_chat(M, span_userdanger(I18n.T(Dm.str(pick(Dm.list("You cringe as a violent pain takes over your body.", "It feels like your body is eating itself inside out.", "IT HURTS."))))));
+            to_chat(M, span_userdanger(Dm.str(pick(Dm.list(I18n.T(Tx.you_cringe_as_a_violent_pain_takes), I18n.T(Tx.it_feels_like_your_body_is_eating), I18n.T(Tx.it_hurts))))));
             await Flesheat(M, A);
         }
         return dot;
@@ -128,12 +129,12 @@ public partial class datum_symptom_flesh_death : datum_symptom
         if (A.stage == 2 || A.stage == 3)
         {
             if (prob(base_message_chance) && !Dm.truthy(suppress_warning))
-                to_chat(M, span_warning(I18n.T(Dm.str(pick(Dm.list("You feel your body break apart.", "Your skin rubs off like dust."))))));
+                to_chat(M, span_warning(Dm.str(pick(Dm.list(I18n.T(Tx.you_feel_your_body_break_apart), I18n.T(Tx.your_skin_rubs_off_like_dust))))));
         }
         else if (A.stage == 4 || A.stage == 5)
         {
             if (prob(base_message_chance / 2)) //reduce spam
-                to_chat(M, span_userdanger(I18n.T(Dm.str(pick(Dm.list("You feel your muscles weakening.", "Some of your skin detaches itself.", "You feel sandy."))))));
+                to_chat(M, span_userdanger(Dm.str(pick(Dm.list(I18n.T(Tx.you_feel_your_muscles_weakening), I18n.T(Tx.some_of_your_skin_detaches_itself), I18n.T(Tx.you_feel_sandy))))));
             await Flesh_death(M, A);
         }
         return dot;

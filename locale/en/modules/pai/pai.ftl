@@ -1,0 +1,12 @@
+your-holochasis-does-not-allow-you-to = Your holochasis does not allow you to do this!
+flashes-a-message-across-its-screen-wipi = { $a1 } flashes a message across its screen, "Wiping core files. Please acquire a new personality to continue using pAI device functions."
+bleeps-electronically = { $a1 } bleeps electronically.
+its-master-id-string-seems-to-be = Its master ID string seems to be { $a1 }.
+a-hard-light-holographic-avatar-represen = A hard-light holographic avatar representing a pAI. This one appears in the form of a { $a1 }.
+alert-foreign-software-detected = ALERT: Foreign software detected.
+you-have-been-bound-to-a-new = You have been bound to a new master: { $a1 }!
+you-feel-yourself-slipping-away-from-rea = You feel yourself slipping away from reality.
+byte-by-byte-you-lose-your-sense = Byte by byte you lose your sense of self.
+your-mental-faculties-leave-you = Your mental faculties leave you.
+oblivion = oblivion...{" "}
+you-dont-think-this-is-what-narsie = You don't think this is what Nar'Sie had in mind when She asked for blood sacrifices...

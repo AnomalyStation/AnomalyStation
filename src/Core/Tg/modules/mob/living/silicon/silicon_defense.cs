@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_silicon_silicon_defense;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,9 +38,9 @@ public partial class mob_living_silicon : mob_living
         if (prob(90))
         {
             playsound(loc, Dm.resource("sound/items/weapons/slash.ogg"), 25, TRUE, -1);
-            visible_message(span_danger(I18n.T("[] slashes at []!", user, this)),
-                            span_userdanger(I18n.T("[] slashes at you!", user)), null, null, user);
-            to_chat(user, span_danger(I18n.T("You slash at []!", this)));
+            visible_message(span_danger(I18n.T(Tx.slashes_at, user, this)),
+                            span_userdanger(I18n.T(Tx.slashes_at_you, user)), null, null, user);
+            to_chat(user, span_danger(I18n.T(Tx.you_slash_at, this)));
             if (prob(8))
                 await flash_act(affect_silicon: 1);
             await adjust_brute_loss(damage);
@@ -48,9 +49,9 @@ public partial class mob_living_silicon : mob_living
         else
         {
             playsound(loc, Dm.resource("sound/items/weapons/slashmiss.ogg"), 25, TRUE, -1);
-            visible_message(span_danger(I18n.T("[]'s swipe misses []!", user, this)),
-                            span_danger(I18n.T("You avoid []'s swipe!", user)), null, null, user);
-            to_chat(user, span_warning(I18n.T("Your swipe misses []!", this)));
+            visible_message(span_danger(I18n.T(Tx.s_swipe_misses, user, this)),
+                            span_danger(I18n.T(Tx.you_avoid_s_swipe, user)), null, null, user);
+            to_chat(user, span_warning(I18n.T(Tx.your_swipe_misses, this)));
             log_combat(user, this, "attacked and missed");
         }
         return dot;
@@ -68,10 +69,10 @@ public partial class mob_living_silicon : mob_living
                 await buckled.Paralyze(2 * SECONDS);
                 await unbuckle_mob(buckled);
                 buckled.visible_message(
-                    span_danger(I18n.T("[] is knocked off of [] by []!", buckled, this, user)),
-                    span_userdanger(I18n.T("You're knocked off of [] by []!", this, user)),
+                    span_danger(I18n.T(Tx.is_knocked_off_of_by, buckled, this, user)),
+                    span_userdanger(I18n.T(Tx.youre_knocked_off_of_by, this, user)),
                     ignored_mobs: user);
-                to_chat(user, span_danger(I18n.T("You knock [] off of []!", buckled, this)));
+                to_chat(user, span_danger(I18n.T(Tx.you_knock_off_of, buckled, this)));
             }
         }
         return dot;
@@ -88,7 +89,7 @@ public partial class mob_living_silicon : mob_living
     {
         mob_living_carbon_alien_larva L = user as mob_living_carbon_alien_larva;
         if (!Dm.truthy(L.combat_mode))
-            visible_message(span_notice(I18n.T("[] rubs its head against [].", L.name, this)));
+            visible_message(span_notice(I18n.T(Tx.rubs_its_head_against, L.name, this)));
         return null;
     }
 
@@ -100,9 +101,9 @@ public partial class mob_living_silicon : mob_living
             return dot;
         await adjust_brute_loss(rand(10, 15));
         playsound(loc, SFX_PUNCH, 25, TRUE, -1);
-        visible_message(span_danger(I18n.T("[] punches []!", user, this)),
-                        span_userdanger(I18n.T("[] punches you!", user)), null, COMBAT_MESSAGE_RANGE, user);
-        to_chat(user, span_danger(I18n.T("You punch []!", this)));
+        visible_message(span_danger(I18n.T(Tx.punches, user, this)),
+                        span_userdanger(I18n.T(Tx.punches_you, user)), null, COMBAT_MESSAGE_RANGE, user);
+        to_chat(user, span_danger(I18n.T(Tx.you_punch, this)));
         return dot;
     }
 
@@ -129,15 +130,15 @@ public partial class mob_living_silicon : mob_living
         {
             await human_user.do_attack_animation(this, ATTACK_EFFECT_PUNCH);
             playsound(this.loc, Dm.resource("sound/effects/bang.ogg"), 10, TRUE);
-            visible_message(span_danger(I18n.T("[] punches [], but doesn't leave a dent!", user, this)),
-                            span_warning(I18n.T("[] punches you, but doesn't leave a dent!", user)), null, COMBAT_MESSAGE_RANGE, user);
-            to_chat(user, span_danger(I18n.T("You punch [], but don't leave a dent!", this)));
+            visible_message(span_danger(I18n.T(Tx.punches_but_doesnt_leave_a_dent, user, this)),
+                            span_warning(I18n.T(Tx.punches_you_but_doesnt_leave_a_dent, user)), null, COMBAT_MESSAGE_RANGE, user);
+            to_chat(user, span_danger(I18n.T(Tx.you_punch_but_dont_leave_a_dent, this)));
             return TRUE;
         }
         else
         {
-            visible_message(span_notice(I18n.T("[] pets [].", user, this)), span_notice(I18n.T("[] pets you.", user)), null, null, user);
-            to_chat(user, span_notice(I18n.T("You pet [].", this)));
+            visible_message(span_notice(I18n.T(Tx.pets, user, this)), span_notice(I18n.T(Tx.pets_you, user)), null, null, user);
+            to_chat(user, span_notice(I18n.T(Tx.you_pet, this)));
             if (Dm.truthy(user._listen_lookup?[COMSIG_MOB_PAT_BORG]))
                 user._SendSignal(COMSIG_MOB_PAT_BORG, Dm.list(user));
             return TRUE;
@@ -154,7 +155,7 @@ public partial class mob_living_silicon : mob_living
         if (damage_type == BRUTE && Dm.eq(attack_type, UNARMED_ATTACK) && Dm.eq(attack_flag, MELEE) && Dm.le(damage, 10))
         {
             playsound(this, Dm.resource("sound/effects/bang.ogg"), 10, TRUE);
-            visible_message(span_danger(I18n.T("[] doesn't leave a dent on []!", attack_text, this)), vision_distance: COMBAT_MESSAGE_RANGE);
+            visible_message(span_danger(I18n.T(Tx.doesnt_leave_a_dent_on, attack_text, this)), vision_distance: COMBAT_MESSAGE_RANGE);
             return SUCCESSFUL_BLOCK;
         }
         return FAILED_BLOCK;
@@ -180,7 +181,7 @@ public partial class mob_living_silicon : mob_living
     public override async DmTask<object> emp_act(object severity = null, params object[] __extra)
     {
         object dot = await base.emp_act(severity, __extra);
-        to_chat(this, span_danger(I18n.T("Warning: Electromagnetic pulse detected.")));
+        to_chat(this, span_danger(I18n.T(Tx.warning_electromagnetic_pulse_detected)));
         if (Dm.truthy(Dm.bitand(dot, EMP_PROTECT_SELF)) || QDELETED(this))
             return dot;
         object sw__1 = severity;
@@ -188,14 +189,14 @@ public partial class mob_living_silicon : mob_living
             await this.take_bodypart_damage(burn: 20);
         else if (Dm.eq(sw__1, 2))
             await this.take_bodypart_damage(burn: 10);
-        to_chat(this, span_userdanger(I18n.T("*BZZZT*")));
+        to_chat(this, span_userdanger(I18n.T(Tx.bzzzt)));
         foreach (mob_living M in Dm.each<mob_living>(buckled_mobs))
         {
             if (prob(Dm.num(Dm.mul(severity, 50))))
             {
                 await unbuckle_mob(M);
                 await M.Paralyze(40);
-                M.visible_message(span_boldwarning(I18n.T("[] is thrown off of []!", M, this)));
+                M.visible_message(span_boldwarning(I18n.T(Tx.is_thrown_off_of, M, this)));
             }
         }
         await flash_act(affect_silicon: 1);
@@ -222,7 +223,7 @@ public partial class mob_living_silicon : mob_living
         {
             foreach (mob_living buckled in Dm.each<mob_living>(buckled_mobs))
             {
-                buckled.visible_message(span_boldwarning(I18n.T("[] is knocked off of [] by []!", buckled, this, hitting_projectile)));
+                buckled.visible_message(span_boldwarning(I18n.T(Tx.is_knocked_off_of_by, buckled, this, hitting_projectile)));
                 await unbuckle_mob(buckled);
                 await buckled.Paralyze(4 * SECONDS);
             }

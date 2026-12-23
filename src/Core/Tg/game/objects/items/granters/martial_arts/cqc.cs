@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_granters_martial_arts_cqc;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,13 +20,13 @@ public partial class obj_item_book_granter_martial_cqc : obj_item_book_granter_m
     {
         await base.on_reading_finished(user);
         if (uses <= 0)
-            to_chat(user, span_warning(I18n.T("[] beeps ominously...", this)));
+            to_chat(user, span_warning(I18n.T(Tx.beeps_ominously, this)));
     }
 
     // tg: code/game/objects/items/granters/martial_arts/cqc.dm:23
     public override async DmTask recoil(mob_living user = null)
     {
-        to_chat(user, span_warning(I18n.T("[] explodes!", this)));
+        to_chat(user, span_warning(I18n.T(Tx.explodes, this)));
         playsound(this, "sound/effects/explosion/explosion1.ogg", 40, TRUE);
         await user.flash_act(1, 1);
         await user.adjust_brute_loss(6);

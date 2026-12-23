@@ -1,0 +1,14 @@
+ethereals-process-electricity-as-their-p = Ethereals process electricity as their power supply, not food, and are somewhat resistant to it. They do so via their crystal core, their equivalent of a human heart, which will also encase them in a reviving crystal if they die. However, their skin is very thin and easy to pierce with brute weaponry.
+coming-from-the-planet-of-sprout-the = Coming from the planet of Sprout, the theocratic ethereals are separated socially by caste, and espouse a dogma of aiding the weak and downtrodden.
+ethereals-are-a-species-native-to-the = Ethereals are a species native to the planet Sprout. When they were originally discovered, they were at a medieval level of technological progression, but due to their natural acclimation with electricity, they felt easy among the large Nanotrasen installations.
+shockingly-tasty = Shockingly Tasty
+ethereals-can-feed-on-electricity-from-a = Ethereals can feed on electricity from APCs, and do not otherwise need to eat.
+disco-ball = Disco Ball
+ethereals-passively-generate-their-own-l = Ethereals passively generate their own light.
+crystal-core = Crystal Core
+the-ethereals-heart-will-encase-them-in = The Ethereal's heart will encase them in crystal should they die, returning them to life after a time - at the cost of a permanent brain trauma.
+elemental-attacker = Elemental Attacker
+ethereals-deal-burn-damage-with-their-pu = Ethereals deal burn damage with their punches instead of brute.
+starving-artist = Starving Artist
+ethereals-take-toxin-damage-while-starvi = Ethereals take toxin damage while starving.
+lustrous-are-what-remains-of-an-ethereal = Lustrous are what remains of an Ethereal after freebasing esoteric drugs. They are pressure immune, virus immune, can see bluespace tears in reality, and have a really weird scream. They remain vulnerable to physical damage.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_ash_ascension;
 
 namespace Anomaly.Core.Tg;
 
@@ -156,14 +157,14 @@ public partial class datum_action_cooldown_spell_pointed_ash_beams : datum_actio
             {
                 if (Dm.truthy(L.can_block_magic()))
                 {
-                    L.visible_message(span_danger(I18n.T("The spell bounces off of []!", L)), span_danger(I18n.T("The spell bounces off of you!")));
+                    L.visible_message(span_danger(I18n.T(Tx.the_spell_bounces_off_of, L)), span_danger(I18n.T(Tx.the_spell_bounces_off_of_you)));
                     continue;
                 }
                 if (Dm.@in(L, hit_list) || L == source)
                     continue;
                 Dm.append(hit_list, L);
                 await L.adjust_fire_loss(20);
-                to_chat(L, span_userdanger(I18n.T("You're hit by []'s eldritch flames!", source)));
+                to_chat(L, span_userdanger(I18n.T(Tx.youre_hit_by_s_eldritch_flames, source)));
             }
 
             Dm.@new<obj_effect_hotspot>(T);

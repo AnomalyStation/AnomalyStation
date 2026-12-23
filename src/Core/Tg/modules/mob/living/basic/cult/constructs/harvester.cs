@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_cult_constructs_harvester;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,9 +47,9 @@ public partial class mob_living_basic_construct_harvester : mob_living_basic_con
         }
 
         await carbon_target.Paralyze(6 * SECONDS);
-        visible_message(span_danger(I18n.T("[] knocks [] down!", this, carbon_target)));
+        visible_message(span_danger(I18n.T(Tx.knocks_down, this, carbon_target)));
         if (Dm.eq(theme, THEME_CULT))
-            to_chat(this, span_cult_large(I18n.T("\"Bring [] to me.\"", carbon_target.p_them())));
+            to_chat(this, span_cult_large(I18n.T(Tx.bring_to_me, carbon_target.p_them())));
         return null;
     }
 }
@@ -87,19 +88,19 @@ public partial class datum_action_innate_seek_prey : datum_action_innate
             desc = "None can hide from Nar'Sie, activate to track a survivor attempting to flee the red harvest!";
             button_icon_state = "cult_mark";
             the_construct.seeking = FALSE;
-            to_chat(the_construct, span_cult_italic(I18n.T("You are now tracking Nar'Sie, return to reap the harvest!")));
+            to_chat(the_construct, span_cult_italic(I18n.T(Tx.you_are_now_tracking_narsie_return_to)));
             return null;
         }
 
         if (LAZYLEN(GLOB.cult_narsie.souls_needed) == 0)
         {
-            to_chat(the_construct, span_cult_italic(I18n.T("Nar'Sie has completed her harvest!")));
+            to_chat(the_construct, span_cult_italic(I18n.T(Tx.narsie_has_completed_her_harvest)));
             return null;
         }
 
         the_construct.construct_master = pick(GLOB.cult_narsie.souls_needed) as mob;
         var real_target = (mob_living)the_construct.construct_master; //We can typecast this way because Narsie only allows /mob/living into the souls list
-        to_chat(the_construct, span_cult_italic(I18n.T("You are now tracking your prey, [] - harvest []!", real_target.real_name, real_target.p_them())));
+        to_chat(the_construct, span_cult_italic(I18n.T(Tx.you_are_now_tracking_your_prey_harvest, real_target.real_name, real_target.p_them())));
         desc = "Activate to track Nar'Sie!";
         button_icon_state = "sintouch";
         the_construct.seeking = TRUE;
@@ -133,8 +134,8 @@ public partial class mob_living_basic_construct_harvester_heretic : mob_living_b
     [SignalHandler]
     public virtual void on_master_death(mob self = null, mob master = null)
     {
-        to_chat(this, span_userdanger(I18n.T("Your link to the mansus suddenly snaps as your master [] perishes! Without [] support, your body crumbles...", construct_master, construct_master.p_their())));
-        visible_message(span_alert(I18n.T("[] suddenly crumbles to dust!", this)));
+        to_chat(this, span_userdanger(I18n.T(Tx.your_link_to_the_mansus_suddenly_snaps, construct_master, construct_master.p_their())));
+        visible_message(span_alert(I18n.T(Tx.suddenly_crumbles_to_dust, this)));
         Waiting.NoSleep(death());
     }
 
@@ -156,7 +157,7 @@ public partial class mob_living_basic_construct_harvester_heretic : mob_living_b
         Waiting.NoSleep(AddComponent(typeof(datum_component_damage_aura),
             3, null, 0.5f, 0.5f, 0.5f, null, 4, null, null, 1.5f,
             Dm.list(FACTION_HERETIC),
-            span_boldwarning(I18n.T("Your body wilts and withers as it comes near []'s aura.", this)),
+            span_boldwarning(I18n.T(Tx.your_body_wilts_and_withers_as_it, this)),
             7, this));
         var seek = Dm.@new<datum_action_innate_seek_master_heretic>(this);
         Waiting.NoSleep(seek.Grant(this));
@@ -181,7 +182,7 @@ public partial class mob_living_basic_construct_harvester_heretic : mob_living_b
         Waiting.NoSleep(do_rust_heretic_act(land));
 
         if (prob(7))
-            to_chat(this, span_notice(I18n.T("Eldritch energies emanate from your body.")));
+            to_chat(this, span_notice(I18n.T(Tx.eldritch_energies_emanate_from_your_body)));
         return dot;
     }
 

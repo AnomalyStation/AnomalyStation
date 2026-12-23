@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_powers_mmi_talk;
 
 namespace Anomaly.Core.Tg;
 
@@ -149,7 +150,7 @@ public partial class datum_action_changeling_mmi_talk : datum_action_changeling
 
         obj_item_brain_processor_organic mmi = brain_ref.loc as obj_item_brain_processor_organic;
         if (IS_UNCONSCIOUS_OR_CRIT(mmi.brainmob))
-            to_chat(usr, span_warning(I18n.T("Our decoy brain is too damaged to speak.")));
+            to_chat(usr, span_warning(I18n.T(Tx.our_decoy_brain_is_too_damaged_to)));
         else
             // Say will perform input sanitization and such for us
             await mmi.brainmob.say(@params["message"], sanitize: TRUE);

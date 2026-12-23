@@ -1,0 +1,11 @@
+scoops-up = { $a1 } scoops up { $a2 }!
+this-bee-is-homeless = This bee is homeless!
+injects-with-royal-bee-jelly-causing-it = { $a1 } injects { $a2 } with royal bee jelly, causing it to split into two bees, MORE BEES!
+you-inject-with-royal-bee-jelly-causing = You inject { $a1 } with royal bee jelly, causing it to split into two bees, MORE BEES!
+cannot-be-inserted-into-a-bees-genome = { $a1 } cannot be inserted into a bee's genome!
+already-has-this-chemical = { $a1 } already has this chemical!
+you-dont-have-enough-units-of-that = You don't have enough units of that chemical to modify the bee's DNA!
+injects-s-genome-with-mutating-its-dna = { $a1 } injects { $a2 }'s genome with { $a3 }, mutating its DNA!
+you-inject-s-genome-with-mutating-its = You inject { $a1 }'s genome with { $a2 }, mutating its DNA!
+eats-it-looks-like-trying-to-commit = { $a1 } eats { $a2 }! It looks like { $a3 } trying to commit suicide!
+invalid-creature = invalid creature!

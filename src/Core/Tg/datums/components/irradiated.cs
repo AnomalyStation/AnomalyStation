@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_irradiated;
 
 namespace Anomaly.Core.Tg;
 
@@ -191,12 +192,12 @@ public partial class datum_component_irradiated : datum_component
 
         obj_item_bodypart affected_limb = human_parent.get_bodypart(human_parent.get_random_valid_zone() as string) as obj_item_bodypart;
         human_parent.visible_message(
-            span_boldwarning(I18n.T("[]'s [] bubbles unnaturally, then bursts into blisters!", human_parent, affected_limb.plaintext_zone)),
-            span_boldwarning(I18n.T("Your [] bubbles unnaturally, then bursts into blisters!", affected_limb.plaintext_zone))
+            span_boldwarning(I18n.T(Tx.s_bubbles_unnaturally_then_bursts_into_b, human_parent, affected_limb.plaintext_zone)),
+            span_boldwarning(I18n.T(Tx.your_bubbles_unnaturally_then_bursts_int, affected_limb.plaintext_zone))
         );
 
         if (Dm.truthy(human_parent.is_blind()))
-            to_chat(human_parent, span_boldwarning(I18n.T("Your [] feels like it's bubbling, then burns like hell!", affected_limb.plaintext_zone)));
+            to_chat(human_parent, span_boldwarning(I18n.T(Tx.your_feels_like_its_bubbling_then_burns, affected_limb.plaintext_zone)));
 
         await human_parent.apply_damage(RADIATION_BURN_SPLOTCH_DAMAGE, BURN, affected_limb, wound_clothing: FALSE);
         playsound(
@@ -257,12 +258,12 @@ public partial class datum_component_irradiated : datum_component
         if (isliving(source))
         {
             mob_living living_source = (mob_living)source;
-            to_chat(user, span_bolddanger(Dm.text("[] []", icon2html(geiger_counter, user), I18n.T("Subject is irradiated. Contamination traces back to roughly [] ago. Current toxin levels: [].", DisplayTimeText(world.time - Dm.num(beginning_of_irradiation), 5), living_source.get_tox_loss()))));
+            to_chat(user, span_bolddanger(Dm.text("[] []", icon2html(geiger_counter, user), I18n.T(Tx.subject_is_irradiated_contamination_trac, DisplayTimeText(world.time - Dm.num(beginning_of_irradiation), 5), living_source.get_tox_loss()))));
         }
         else
         {
             // In case the green wasn't obvious enough...
-            to_chat(user, span_bolddanger(Dm.text("[] []", icon2html(geiger_counter, user), I18n.T("Target is irradiated."))));
+            to_chat(user, span_bolddanger(Dm.text("[] []", icon2html(geiger_counter, user), I18n.T(Tx.target_is_irradiated))));
         }
 
         return COMSIG_GEIGER_COUNTER_SCAN_SUCCESSFUL;
@@ -276,8 +277,8 @@ public partial class datum_component_irradiated : datum_component
 
         Dm.append(ref render_list, "<span class='alert ml-1'>");
         // conditional_tooltip(normal_text, tooltip_text, condition) (__DEFINES/chat.dm:58), inline
-        string tooltip = I18n.T("Supply antiradiation or antitoxin, such as [] or [].", Dm.initial(typeof(datum_reagent_medicine_potass_iodide), (datum_reagent_medicine_potass_iodide p) => p.name), Dm.initial(typeof(datum_reagent_medicine_pen_acid), (datum_reagent_medicine_pen_acid p) => p.name));
-        Dm.append(ref render_list, Dm.truthy(tochat) ? span_tooltip(tooltip, I18n.T("Subject is irradiated.")) : I18n.T("Subject is irradiated."));
+        string tooltip = I18n.T(Tx.supply_antiradiation_or_antitoxin_such_a, Dm.initial(typeof(datum_reagent_medicine_potass_iodide), (datum_reagent_medicine_potass_iodide p) => p.name), Dm.initial(typeof(datum_reagent_medicine_pen_acid), (datum_reagent_medicine_pen_acid p) => p.name));
+        Dm.append(ref render_list, Dm.truthy(tochat) ? span_tooltip(tooltip, I18n.T(Tx.subject_is_irradiated)) : I18n.T(Tx.subject_is_irradiated));
         Dm.append(ref render_list, "</span><br>");
     }
 }

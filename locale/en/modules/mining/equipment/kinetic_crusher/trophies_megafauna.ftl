@@ -1,0 +1,16 @@
+mark-detonation-to-grant-stun-immunity-a = mark detonation to grant stun immunity and <b>90%</b> damage reduction for <b>1</b> second
+mark-detonation-to-do-damage-to-nearby = mark detonation to do <b>{ $a1 }</b> damage to nearby creatures and push them back
+melee-hits-to-do-more-damage-and = melee hits to do <b>{ $a1 }</b> more damage and heal you for <b>{ $a2 }</b>, with <b>5X</b> effect on mark detonation
+destabilizer-shots-to-be-fire-able-freel = destabilizer shots to be fire-able freely inbetween swings
+mark-detonation-to-create-a-homing-hiero = mark detonation to create a homing hierophant chaser
+mark-detonation-to-freeze-a-creature-in = mark detonation to freeze a creature in a block of ice for a period, preventing them from moving
+melee-hits-to-inflict-twice-as-much = melee hits to inflict twice as much damage
+mark-detonation-to-have-a-chance-to = mark detonation to have a <b>{ $a1 }%</b> chance to summon a patch of goliath tentacles at the target's location
+the-tongue-looks-dried-out-youll-need = <b>The tongue looks dried out. You'll need to wait longer to use it again.</b>
+you-stare-at-the-tongue-you-dont = <b>You stare at the tongue. You don't think this is any use to you.</b>
+you-squeeze-the-tongue-and-some-translus = <b>You squeeze the tongue, and some transluscent liquid shoots out all over you.</b>
+mark-detonation-to-have-a-chance-to-2 = mark detonation to have a <b>{ $a1 }%</b> chance to summon a loyal legion skull
+shakes-the-but-nothing-happens = { $a1 } shakes the { $a2 }, but nothing happens...
+you-need-to-wait-longer-to-use = <b>You need to wait longer to use this again.</b>
+shakes-the-and-summons-a-legion-skull = { $a1 } shakes the { $a2 } and summons a legion skull!
+melee-hits-heal-you-for-and-for = melee hits heal you for <b>{ $a1 }</b>, and for <b>{ $a2 }</b> on mark detonation

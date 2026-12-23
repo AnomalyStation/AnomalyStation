@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_ling_decoy_brain;
 
 namespace Anomaly.Core.Tg;
 
@@ -86,14 +87,14 @@ public partial class datum_component_ling_decoy_brain : datum_component
             }
 
             if (Dm.truthy(the_real_ling.key))
-                to_chat(the_real_ling, span_ghostalert(I18n.T("We detect our decoy brain has been placed within a Man-Machine Interface. We can use the \"MMI Talk\" action to command it to speak.")));
+                to_chat(the_real_ling, span_ghostalert(I18n.T(Tx.we_detect_our_decoy_brain_has_been)));
             else
-                the_real_ling.notify_revival(I18n.T("Your decoy brain has been placed in an MMI, re-enter your body to talk via it!"), source: the_real_ling, flashwindow: TRUE);
+                the_real_ling.notify_revival(I18n.T(Tx.your_decoy_brain_has_been_placed_in), source: the_real_ling, flashwindow: TRUE);
             Waiting.NoSleep(talk_action.Grant(the_real_ling));
         }
         else if (talk_action?.owner == the_real_ling)
         {
-            to_chat(the_real_ling, span_ghostalert(I18n.T("We can no longer detect our decoy brain.")));
+            to_chat(the_real_ling, span_ghostalert(I18n.T(Tx.we_can_no_longer_detect_our_decoy)));
             Waiting.NoSleep(talk_action.Remove(the_real_ling));
         }
     }

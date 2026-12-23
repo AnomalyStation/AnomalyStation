@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,9 +52,9 @@ public partial class obj_structure : obj
         if (!Dm.truthy(Dm.bitand(resistance_flags, INDESTRUCTIBLE)))
         {
             if (Dm.truthy(Dm.bitand(resistance_flags, ON_FIRE)))
-                Dm.append(ref dot, span_warning(I18n.T("It's on fire!")));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.its_on_fire)));
             if (Dm.truthy(broken))
-                Dm.append(ref dot, span_notice(I18n.T("It appears to be broken.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.it_appears_to_be_broken)));
             object examine_status = this.examine_status(user);
             if (Dm.truthy(examine_status))
                 Dm.append(ref dot, examine_status);
@@ -67,13 +68,13 @@ public partial class obj_structure : obj
     {
         float healthpercent = Dm.num(Dm.div(atom_integrity, max_integrity)) * 100;
         if (healthpercent >= 50 && healthpercent <= 99)
-            return I18n.T("It looks slightly damaged.");
+            return I18n.T(Tx.it_looks_slightly_damaged);
         if (healthpercent >= 25 && healthpercent <= 50)
-            return I18n.T("It appears heavily damaged.");
+            return I18n.T(Tx.it_appears_heavily_damaged);
         if (healthpercent >= 0 && healthpercent <= 25)
         {
             if (!Dm.truthy(broken))
-                return span_warning(I18n.T("It's falling apart!"));
+                return span_warning(I18n.T(Tx.its_falling_apart));
         }
         return null;
     }
@@ -81,7 +82,7 @@ public partial class obj_structure : obj
     // tg: code/game/objects/structures.dm:58
     public override object examine_descriptor(mob user = null)
     {
-        return I18n.T("structure");
+        return I18n.T(Tx.structure);
     }
 
     // tg: code/game/objects/structures.dm:61  (gaps ST5)
@@ -116,7 +117,7 @@ public partial class obj_structure : obj
     // tg: code/game/objects/structures.dm:75  (gaps ST5)
     public virtual async DmTask smash_and_injure(mob_living flying_mob = null, atom oldloc = null, object direction = null)
     {
-        flying_mob.balloon_alert_to_viewers(I18n.T("smashed through!"));
+        flying_mob.balloon_alert_to_viewers(I18n.T(Tx.smashed_through));
         await flying_mob.apply_damage(damage: rand(5, 15), damagetype: BRUTE, wound_bonus: 15, exposed_wound_bonus: 25, sharpness: SHARP_EDGED, attack_direction: get_dir(this, oldloc));
         Dm.@new<obj_effect_decal_cleanable_glass>(get_step(flying_mob, flying_mob.dir));
         await deconstruct(disassembled: FALSE);

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_beekeeping_bee_smoker;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,11 +42,11 @@ public partial class obj_item_bee_smoker : obj_item
             return TRUE;
         if (!Dm.truthy(activated) && current_herb_fuel <= 0)
         {
-            user.balloon_alert(user, I18n.T("no fuel!"));
+            user.balloon_alert(user, I18n.T(Tx.no_fuel));
             return TRUE;
         }
         alter_state();
-        user.balloon_alert(user, I18n.T("[]", Dm.truthy(activated) ? "activated" : "deactivated"));
+        user.balloon_alert(user, I18n.T(Tx.text, Dm.truthy(activated) ? "activated" : "deactivated"));
         return TRUE;
     }
 
@@ -58,13 +59,13 @@ public partial class obj_item_bee_smoker : obj_item
         object dot = ITEM_INTERACT_BLOCKING;
         if (!Dm.truthy(activated))
         {
-            user.balloon_alert(user, I18n.T("not activated!"));
+            user.balloon_alert(user, I18n.T(Tx.not_activated));
             return dot;
         }
 
         if (current_herb_fuel < single_use_cost)
         {
-            user.balloon_alert(user, I18n.T("not enough fuel!"));
+            user.balloon_alert(user, I18n.T(Tx.not_enough_fuel));
             return dot;
         }
 
@@ -105,13 +106,13 @@ public partial class obj_item_bee_smoker : obj_item
 
         if (current_herb_fuel == max_herb_fuel)
         {
-            user.balloon_alert(user, I18n.T("already at maximum fuel!"));
+            user.balloon_alert(user, I18n.T(Tx.already_at_maximum_fuel));
             return ITEM_INTERACT_BLOCKING;
         }
 
         float fuel_worth = Dm.num(weed.wine_power) * WEED_WINE_MULTIPLIER;
         current_herb_fuel = (current_herb_fuel + fuel_worth > max_herb_fuel) ? max_herb_fuel : current_herb_fuel + fuel_worth;
-        user.balloon_alert(user, I18n.T("fuel added"));
+        user.balloon_alert(user, I18n.T(Tx.fuel_added));
         qdel(weed);
         return ITEM_INTERACT_SUCCESS;
     }

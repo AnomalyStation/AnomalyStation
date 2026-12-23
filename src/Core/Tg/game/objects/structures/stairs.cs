@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_stairs;
 
 namespace Anomaly.Core.Tg;
 
@@ -397,7 +398,7 @@ public partial class obj_structure_stairs : obj_structure
         {
             if (!Dm.truthy(can_fall_down_stairs(guy)))
                 continue;
-            to_chat(guy, span_warning(I18n.T("You fall down []!", this)));
+            to_chat(guy, span_warning(I18n.T(Tx.you_fall_down, this)));
             await on_fall(guy);
         }
         Dm.combine(ref dot, FALL_INTERCEPTED | FALL_NO_MESSAGE | FALL_RETAIN_PULL);
@@ -465,9 +466,9 @@ public partial class obj_structure_stairs_frame : obj_structure
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(anchored))
-            Dm.append(ref dot, span_notice(I18n.T("The frame is anchored and can be made into proper stairs with 10 sheets of material.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_frame_is_anchored_and_can_be)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("The frame will need to be secured with a wrench before it can be completed.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_frame_will_need_to_be_secured)));
         return dot;
     }
 
@@ -475,7 +476,7 @@ public partial class obj_structure_stairs_frame : obj_structure
     public override async DmTask<object> wrench_act(mob_living user = null, obj_item tool = null)
     {
         obj_item used_tool = tool;
-        user.balloon_alert_to_viewers(I18n.T("securing stairs frame"), I18n.T("securing frame"));
+        user.balloon_alert_to_viewers(I18n.T(Tx.securing_stairs_frame), I18n.T(Tx.securing_frame));
         used_tool.play_tool_sound(this);
         if (!Dm.truthy(await used_tool.use_tool(this, user, 3 * SECONDS)))
             return TRUE;
@@ -494,7 +495,7 @@ public partial class obj_structure_stairs_frame : obj_structure
     public override async DmTask<object> wrench_act_secondary(mob_living user = null, obj_item tool = null)
     {
         obj_item used_tool = tool;
-        to_chat(user, span_notice(I18n.T("You start disassembling []...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_disassembling, this)));
         used_tool.play_tool_sound(this);
         if (!Dm.truthy(await used_tool.use_tool(this, user, 3 * SECONDS)))
             return TRUE;
@@ -516,7 +517,7 @@ public partial class obj_structure_stairs_frame : obj_structure
             return NONE;
         if (!Dm.truthy(anchored))
         {
-            user.balloon_alert(user, I18n.T("secure the frame first!"));
+            user.balloon_alert(user, I18n.T(Tx.secure_the_frame_first));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -525,17 +526,17 @@ public partial class obj_structure_stairs_frame : obj_structure
         {
             if (Dm.num(material.get_amount()) < 10)
             {
-                to_chat(user, span_warning(I18n.T("You need ten [] sheets to do this!", material.name)));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_ten_sheets_to_do_this, material.name)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (Dm.locate<obj_structure_stairs>(loc) != null)
             {
-                to_chat(user, span_warning(I18n.T("There's already stairs built here!")));
+                to_chat(user, span_warning(I18n.T(Tx.theres_already_stairs_built_here)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            to_chat(user, span_notice(I18n.T("You start adding [] to []...", material, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_start_adding_to, material, this)));
             if (!Dm.truthy(await do_after(user, 10 * SECONDS, target: this)) || !Dm.truthy(await material.use(10)) || Dm.locate<obj_structure_table>(loc) != null)
                 return ITEM_INTERACT_BLOCKING;
 
@@ -547,17 +548,17 @@ public partial class obj_structure_stairs_frame : obj_structure
         {
             if (Dm.num(material.get_amount()) < 10)
             {
-                to_chat(user, span_warning(I18n.T("You need ten sheets to do this!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_ten_sheets_to_do_this_2)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (Dm.locate<obj_structure_stairs>(loc) != null)
             {
-                to_chat(user, span_warning(I18n.T("There's already stairs built here!")));
+                to_chat(user, span_warning(I18n.T(Tx.theres_already_stairs_built_here)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            to_chat(user, span_notice(I18n.T("You start adding [] to []...", material, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_start_adding_to, material, this)));
             if (!Dm.truthy(await do_after(user, 10 * SECONDS, target: this)) || !Dm.truthy(await material.use(10)) || Dm.locate<obj_structure_table>(loc) != null)
                 return ITEM_INTERACT_BLOCKING;
 

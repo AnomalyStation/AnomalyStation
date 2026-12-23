@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_library_bookcase;
 
 namespace Anomaly.Core.Tg;
 
@@ -115,15 +116,15 @@ public partial class obj_structure_bookcase : obj_structure
     {
         object dot = await base.examine(user, __extra);
         if (!Dm.truthy(anchored))
-            Dm.append(ref dot, span_notice(I18n.T("The <i>bolts</i> on the bottom are unsecured.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_bolts_on_the_bottom_are_unsecured)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("It's secured in place with <b>bolts</b>.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_secured_in_place_with_bolts)));
         if (state == BOOKCASE_UNANCHORED)
-            Dm.append(ref dot, span_notice(I18n.T("There's a <b>small crack</b> visible on the back panel.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.theres_a_small_crack_visible_on_the)));
         else if (state == BOOKCASE_ANCHORED)
-            Dm.append(ref dot, span_notice(I18n.T("There's space inside for a <i>wooden</i> shelf.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.theres_space_inside_for_a_wooden_shelf)));
         else if (state == BOOKCASE_FINISHED)
-            Dm.append(ref dot, span_notice(I18n.T("There's a <b>small crack</b> visible on the shelf.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.theres_a_small_crack_visible_on_the_2)));
         return dot;
     }
 
@@ -158,12 +159,12 @@ public partial class obj_structure_bookcase : obj_structure
             obj_item_stack_sheet_mineral_wood planks = (obj_item_stack_sheet_mineral_wood)tool;
             if (Dm.lt(planks.get_amount(), 2))
             {
-                balloon_alert(user, I18n.T("not enough wood"));
+                balloon_alert(user, I18n.T(Tx.not_enough_wood));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             await planks.use(2);
-            balloon_alert(user, I18n.T("shelf added"));
+            balloon_alert(user, I18n.T(Tx.shelf_added));
             state = BOOKCASE_FINISHED;
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
@@ -198,7 +199,7 @@ public partial class obj_structure_bookcase : obj_structure
             if (!found_anything)
                 return ITEM_INTERACT_BLOCKING;
 
-            balloon_alert(user, I18n.T("emptied into []", this));
+            balloon_alert(user, I18n.T(Tx.emptied_into, this));
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
         }
@@ -214,7 +215,7 @@ public partial class obj_structure_bookcase : obj_structure
             if (!Dm.truthy(await tool.use_tool(this, user, 2 * SECONDS, volume: 50)))
                 return ITEM_INTERACT_BLOCKING;
 
-            user.balloon_alert(user, I18n.T("pried apart"));
+            user.balloon_alert(user, I18n.T(Tx.pried_apart));
             await deconstruct(TRUE);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -222,12 +223,12 @@ public partial class obj_structure_bookcase : obj_structure
         {
             if (Dm.truthy(length(contents)))
             {
-                balloon_alert(user, I18n.T("remove the books first"));
+                balloon_alert(user, I18n.T(Tx.remove_the_books_first));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             tool.play_tool_sound(this, 100);
-            balloon_alert(user, I18n.T("pried the shelf out"));
+            balloon_alert(user, I18n.T(Tx.pried_the_shelf_out));
             Dm.@new<obj_item_stack_sheet_mineral_wood>(drop_location(), 2);
             state = BOOKCASE_ANCHORED;
             update_appearance();
@@ -245,14 +246,14 @@ public partial class obj_structure_bookcase : obj_structure
             if (!Dm.truthy(await tool.use_tool(this, user, 2 * SECONDS, volume: 50)))
                 return ITEM_INTERACT_BLOCKING;
 
-            balloon_alert(user, I18n.T("wrenched in place"));
+            balloon_alert(user, I18n.T(Tx.wrenched_in_place));
             await set_anchored(TRUE);
             return ITEM_INTERACT_SUCCESS;
         }
         if (state == BOOKCASE_ANCHORED)
         {
             tool.play_tool_sound(this, 100);
-            balloon_alert(user, I18n.T("unwrenched the frame"));
+            balloon_alert(user, I18n.T(Tx.unwrenched_the_frame));
             await set_anchored(FALSE);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -270,7 +271,7 @@ public partial class obj_structure_bookcase : obj_structure
             return dot;
         if (!Dm.truthy(length(contents)))
             return dot;
-        obj_item choice = await tgui_input_list(user, I18n.T("Book to remove from the shelf"), I18n.T("Remove Book"), sort_names(contents.Copy()) as DmList) as obj_item;
+        obj_item choice = await tgui_input_list(user, I18n.T(Tx.book_to_remove_from_the_shelf), I18n.T(Tx.remove_book), sort_names(contents.Copy()) as DmList) as obj_item;
         if (choice == null)
             return dot;
         if (!Dm.truthy(Dm.bitand(living_user.mobility_flags, MOBILITY_USE)) || IS_UNCONSCIOUS_OR_CRIT(living_user) || HAS_TRAIT(living_user, TRAIT_HANDS_BLOCKED) || !in_range(loc, living_user))

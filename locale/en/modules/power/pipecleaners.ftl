@@ -1,0 +1,13 @@
+not-enough-pipe-cleaner = Not enough pipe cleaner!
+pulls-up-the-pipe-cleaner = { $a1 } pulls up the pipe cleaner.
+you-pull-up-the-pipe-cleaner = You pull up the pipe cleaner.
+is-making-a-noose-with-it-looks = { $a1 } is making a noose with { $a2 }! It looks like { $a3 } trying to commit suicide!
+is-strangling-self-with-it-looks-like = { $a1 } is strangling { $a2 }self with { $a3 }! It looks like { $a4 } trying to commit suicide!
+pipe-cleaner = pipe cleaner { $a1 }
+piece = piece
+coil = coil
+you-can-only-lay-pipe-cleaners-on = You can only lay pipe cleaners on a solid floor!
+there-is-no-pipe-cleaner-left = There is no pipe cleaner left!
+you-cant-lay-pipe-cleaner-at-a = You can't lay pipe cleaner at a place that far away!
+theres-already-a-pipe-cleaner-at-that = There's already a pipe cleaner at that position!
+you-can-only-lay-pipe-cleaners-on-2 = You can only lay pipe cleaners on catwalks and plating!

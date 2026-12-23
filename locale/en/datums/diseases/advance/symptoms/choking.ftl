@@ -1,0 +1,15 @@
+you-feel-very = You feel very { $a1 }.
+stops-breathing-as-if-their-lungs-have = { $a1 } stops breathing, as if their lungs have totally collapsed!
+youre-having-difficulty-breathing = You're having difficulty breathing.
+your-breathing-becomes-heavy = Your breathing becomes heavy.
+your-windpipe-feels-like-a-straw = Your windpipe feels like a straw.
+your-breathing-becomes-tremendously-diff = Your breathing becomes tremendously difficult.
+dizzy = dizzy
+woozy = woozy
+faint = faint
+youre-choking = You're choking!
+you-cant-breathe = You can't breathe!
+your-windpipe-feels-thin = Your windpipe feels thin.
+your-lungs-feel-small = Your lungs feel small.
+your-lungs-hurt = Your lungs hurt!
+it-hurts-to-breathe = It hurts to breathe!

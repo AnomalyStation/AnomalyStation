@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_implants_implant_explosive;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class obj_item_implant_explosive : obj_item_implant
             if (Dm.truthy(popup))
                 return FALSE;
             popup = TRUE;
-            object response = await tgui_alert(imp_in, I18n.T("Are you sure you want to activate your []? This will cause you to explode!", name), I18n.T("[] Confirmation", name), Dm.list("Yes", "No"));
+            object response = await tgui_alert(imp_in, I18n.T(Tx.are_you_sure_you_want_to_activate, name), I18n.T(Tx.confirmation, name), Dm.list("Yes", "No"));
             popup = FALSE;
             if (!Dm.eq(response, "Yes"))
                 return FALSE;
@@ -56,7 +57,7 @@ public partial class obj_item_implant_explosive : obj_item_implant
         if (Dm.eq(cause, "death") && HAS_TRAIT(imp_in, TRAIT_PREVENT_IMPLANT_AUTO_EXPLOSION))
             return FALSE;
         if (Dm.truthy(announce_activation))
-            to_chat(imp_in, span_notice(I18n.T("You activate your [].", name)));
+            to_chat(imp_in, span_notice(I18n.T(Tx.you_activate_your, name)));
         active = TRUE;
         var boomturf = get_turf(imp_in) as turf;
         message_admins(Dm.text("[] has activated their [] at [], with cause of [].", ADMIN_LOOKUPFLW(imp_in), name, ADMIN_VERBOSEJMP(boomturf), cause));
@@ -83,7 +84,7 @@ public partial class obj_item_implant_explosive : obj_item_implant
                 obj_item_implant_explosive other_implant = (obj_item_implant_explosive)target_implant;
                 if (Dm.truthy(other_implant.master_implant) && Dm.truthy(master_implant)) //we cant have two master implants at once
                 {
-                    target.balloon_alert(user, I18n.T("cannot fit implant!"));
+                    target.balloon_alert(user, I18n.T(Tx.cannot_fit_implant));
                     return FALSE;
                 }
                 if (Dm.truthy(master_implant))
@@ -136,15 +137,15 @@ public partial class obj_item_implant_explosive : obj_item_implant
     public virtual async DmTask timed_explosion()
     {
         if (imp_in == null)
-            visible_message(span_warning(I18n.T("[] starts beeping ominously!", this)));
+            visible_message(span_warning(I18n.T(Tx.starts_beeping_ominously, this)));
         else
         {
-            imp_in.visible_message(span_warning(I18n.T("[] starts beeping ominously!", imp_in)));
+            imp_in.visible_message(span_warning(I18n.T(Tx.starts_beeping_ominously, imp_in)));
             if (Dm.truthy(notify_ghosts))
                 GlobalProcs.notify_ghosts(
-                    I18n.T("[] is about to detonate their explosive implant!", imp_in.real_name),
+                    I18n.T(Tx.is_about_to_detonate_their_explosive_imp, imp_in.real_name),
                     source: this,
-                    header: I18n.T("Tick Tick Tick..."),
+                    header: I18n.T(Tx.tick_tick_tick),
                     notify_flags: NOTIFY_CATEGORY_NOFLASH,
                     ghost_sound: "sound/machines/warning-buzzer.ogg",
                     notify_volume: 75);
@@ -155,7 +156,7 @@ public partial class obj_item_implant_explosive : obj_item_implant
             await sleep(delay * 0.25f);
         if (imp_in != null && !IS_UNCONSCIOUS_OR_CRIT(imp_in) && !Dm.truthy(no_paralyze))
         {
-            imp_in.visible_message(span_warning(I18n.T("[] doubles over in pain!", imp_in)));
+            imp_in.visible_message(span_warning(I18n.T(Tx.doubles_over_in_pain, imp_in)));
             await imp_in.Paralyze(14 * SECONDS);
         }
 

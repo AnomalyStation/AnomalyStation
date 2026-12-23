@@ -1,0 +1,22 @@
+is-charged = { $a1 } is { $a2 }% charged.
+already-fully-charged = already fully charged!
+cell-recharged = cell recharged
+concentrated-plasma-discharges-from-onto = Concentrated plasma discharges from { $a1 } onto { $a2 }, burning them!
+malfunctions-spewing-concentrated-plasma = { $a1 } malfunctions, spewing concentrated plasma onto you! It burns!
+no-cell-inserted = no cell inserted!
+not-enough-charge = not enough charge!
+is-not-hot-enough-to-complete-this = { $a1 } is not hot enough to complete this task!
+left-click-to-fire-blue-wormholes-and = <b>Left-click</b> to fire blue wormholes and <b><font color=orange>right-click</font></b> to fire orange wormholes.
+already-has-a-core = already has a core!
+you-insert-into-the-wormhole-projector-a = You insert { $a1 } into the wormhole projector and the weapon gently hums to life.
+the-display-says-no-core-installed = The display says, 'NO CORE INSTALLED'.
+you-insert-into-the-gravitational-manipu = You insert { $a1 } into the gravitational manipulator and the weapon gently hums to life.
+electricity-arcing-to-stock = electricity arcing to stock!
+stock = { $a1 } stock
+unfolded = unfolded
+folded = folded
+it-currently-has-out-of-coins-and = It currently has { $a1 } out of { $a2 } coins, and takes { $a3 } seconds to recharge each one.
+it-has-infinite-coins-available-for-use = It has infinite coins available for use.
+you-dont-have-any-coins-right-now = You don't have any coins right now!
+flips-a-coin-towards = { $a1 } flips a coin towards { $a2 }!
+you-flip-a-coin-towards = You flip a coin towards { $a1 }!

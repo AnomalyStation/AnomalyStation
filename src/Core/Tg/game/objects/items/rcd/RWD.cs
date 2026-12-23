@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_rcd_RWD;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,10 +40,10 @@ public partial class obj_item_rwd : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("Dual wield & walk over floors to lay cable."));
-        Dm.append(ref dot, I18n.T("It has [] pieces remaining.", current_amount));
-        Dm.append(ref dot, I18n.T("Right click on it to dispense a custom amount of cable."));
-        Dm.append(ref dot, I18n.T("Alt click to change cable layer."));
+        Dm.append(ref dot, I18n.T(Tx.dual_wield_walk_over_floors_to_lay));
+        Dm.append(ref dot, I18n.T(Tx.it_has_pieces_remaining, current_amount));
+        Dm.append(ref dot, I18n.T(Tx.right_click_on_it_to_dispense_a));
+        Dm.append(ref dot, I18n.T(Tx.alt_click_to_change_cable_layer));
         return dot;
     }
 
@@ -77,11 +78,11 @@ public partial class obj_item_rwd : obj_item
     {
         if (current_amount <= 0)
         {
-            balloon_alert(user, I18n.T("nothing to dispense!"));
+            balloon_alert(user, I18n.T(Tx.nothing_to_dispense));
             return null;
         }
 
-        object amount = await tgui_input_number(user: user, message: I18n.T("Enter amount to dispense"), title: I18n.T("Custom cable"), @default: 0, max_value: min(30, current_amount), min_value: min(1, current_amount), timeout: 0, round_value: TRUE);
+        object amount = await tgui_input_number(user: user, message: I18n.T(Tx.enter_amount_to_dispense), title: I18n.T(Tx.custom_cable), @default: 0, max_value: min(30, current_amount), min_value: min(1, current_amount), timeout: 0, round_value: TRUE);
         if (amount == null || Dm.num(amount) > current_amount)
             return null;
 
@@ -106,7 +107,7 @@ public partial class obj_item_rwd : obj_item
         //spawn the cable. if it merged with the stak below then you pick that up else put it in the user's hand
         obj_item_stack_cable_coil new_cable = Dm.@new<obj_item_stack_cable_coil>(user.drop_location(), amount);
         if (QDELETED(new_cable))
-            balloon_alert(user, I18n.T("merged with stack below!"));
+            balloon_alert(user, I18n.T(Tx.merged_with_stack_below));
         else
             await user.put_in_active_hand(modify_cable(new_cable) as obj_item);
 
@@ -194,7 +195,7 @@ public partial class obj_item_rwd : obj_item
             return FALSE;
         if (!ISADVANCEDTOOLUSER(user))
         {
-            to_chat(user, span_warning(I18n.T("You don't have the dexterity to do this!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_have_the_dexterity_to_do)));
             return FALSE;
         }
         if (Dm.truthy(user.incapacitated) || !Dm.truthy(await user.Adjacent(this)))
@@ -208,7 +209,7 @@ public partial class obj_item_rwd : obj_item
     {
         if (current_amount == max_amount)
         {
-            balloon_alert(user, I18n.T("device is full!"));
+            balloon_alert(user, I18n.T(Tx.device_is_full));
             return;
         }
 
@@ -218,7 +219,7 @@ public partial class obj_item_rwd : obj_item
 
         delta_cable(insert_amount, decrement: FALSE);
         update_appearance(UPDATE_ICON_STATE);
-        balloon_alert(user, I18n.T("inserted [] cable", insert_amount));
+        balloon_alert(user, I18n.T(Tx.inserted_cable, insert_amount));
     }
 
     /// modify cable properties according to its layer

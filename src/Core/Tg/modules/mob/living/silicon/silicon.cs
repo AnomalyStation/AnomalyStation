@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_silicon_silicon;
 
 namespace Anomaly.Core.Tg;
 
@@ -150,7 +151,7 @@ public partial class mob_living_silicon : mob_living
         {
             object msg = "--- ";
             foreach (object alarm_type in Dm.each(alarm_types_show))
-                Dm.append(ref msg, I18n.T("[]: [] alarms detected. - ", uppertext(alarm_type), alarm_types_show[alarm_type]));
+                Dm.append(ref msg, I18n.T(Tx.alarms_detected, uppertext(alarm_type), alarm_types_show[alarm_type]));
 
             Dm.append(ref msg, Dm.text("<A href=byond://?src=[];showalerts=1'>\\[Show Alerts\\]</a>", REF(this)));
             to_chat(this, msg);
@@ -166,7 +167,7 @@ public partial class mob_living_silicon : mob_living
             object msg = "--- ";
 
             foreach (object alarm_type in Dm.each(alarm_types_clear))
-                Dm.append(ref msg, I18n.T("[]: [] alarms cleared. - ", uppertext(alarm_type), alarm_types_clear[alarm_type]));
+                Dm.append(ref msg, I18n.T(Tx.alarms_cleared, uppertext(alarm_type), alarm_types_clear[alarm_type]));
 
             Dm.append(ref msg, Dm.text("<A href=byond://?src=[];showalerts=1'>\\[Show Alerts\\]</a>", REF(this)));
             to_chat(this, msg);
@@ -192,7 +193,7 @@ public partial class mob_living_silicon : mob_living
     {
         object dot = base.try_inject(user, target_zone, injection_flags);
         if (!Dm.truthy(dot) && Dm.truthy(Dm.bitand(injection_flags, INJECT_TRY_SHOW_ERROR_MESSAGE)))
-            to_chat(user, span_alert(I18n.T("[] outer shell is too tough.", p_Their())));
+            to_chat(user, span_alert(I18n.T(Tx.outer_shell_is_too_tough, p_Their())));
         return dot;
     }
 
@@ -223,7 +224,7 @@ public partial class mob_living_silicon : mob_living
         obj_item_radio_borg radio = this.radio as obj_item_radio_borg;
         if (radio == null)
         {
-            to_chat(this, span_alert(I18n.T("Radio not detected.")));
+            to_chat(this, span_alert(I18n.T(Tx.radio_not_detected)));
             return;
         }
 
@@ -250,7 +251,7 @@ public partial class mob_living_silicon : mob_living
             }
         }
 
-        to_chat(this, span_notice(I18n.T("Automatic announcements []", Dm.eq(chosen_channel, "None") ? I18n.T("will not use the radio.") : I18n.T("set to [].", chosen_channel))));
+        to_chat(this, span_notice(I18n.T(Tx.automatic_announcements, Dm.eq(chosen_channel, "None") ? I18n.T(Tx.will_not_use_the_radio) : I18n.T(Tx.set_to, chosen_channel))));
     }
 
     // tg: code/modules/mob/living/silicon/silicon.dm:264
@@ -290,12 +291,12 @@ public partial class mob_living_silicon : mob_living
         sensors_on = Dm.truthy(sensors_on) ? FALSE : TRUE;
         if (!Dm.truthy(sensors_on))
         {
-            to_chat(this, span_notice(I18n.T("Sensor overlay deactivated.")));
+            to_chat(this, span_notice(I18n.T(Tx.sensor_overlay_deactivated)));
             remove_sensors();
             return;
         }
         add_sensors();
-        to_chat(this, span_notice(I18n.T("Sensor overlay activated.")));
+        to_chat(this, span_notice(I18n.T(Tx.sensor_overlay_activated)));
     }
 
     // tg: code/modules/mob/living/silicon/silicon.dm:292
@@ -485,7 +486,7 @@ public partial class mob_living_silicon : mob_living
             mob user = usr as mob;
             if (Dm.truthy(href_list["dead"]) && (!isdead(user) && user.client.holder == null)) // do not print deadchat law notice if the user is now alive
             {
-                to_chat(user, span_warning(I18n.T("You cannot view law changes that were made while you were dead.")));
+                to_chat(user, span_warning(I18n.T(Tx.you_cannot_view_law_changes_that_were)));
                 return null;
             }
             to_chat(user, href_list["printlawtext"]);
@@ -495,7 +496,7 @@ public partial class mob_living_silicon : mob_living
         {
             if (!Dm.truthy(can_track(href_list["track"] as mob_living)))
             {
-                to_chat(this, span_info(I18n.T("This person is not currently on cameras.")));
+                to_chat(this, span_info(I18n.T(Tx.this_person_is_not_currently_on_cameras)));
                 return null;
             }
             mob_living_silicon_ai AI;

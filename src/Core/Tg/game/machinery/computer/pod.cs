@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_pod;
 
 namespace Anomaly.Core.Tg;
 
@@ -62,7 +63,7 @@ public partial class obj_machinery_computer_pod : obj_machinery_computer
 
         if (connected == null)
         {
-            await say(I18n.T("Cannot locate mass driver connector. Cancelling firing sequence!"));
+            await say(I18n.T(Tx.cannot_locate_mass_driver_connector_canc));
             return;
         }
 
@@ -135,7 +136,7 @@ public partial class obj_machinery_computer_pod : obj_machinery_computer
             return dot;
         if (!Dm.truthy(await allowed__proc(usr)))
         {
-            to_chat(usr, span_warning(I18n.T("Access denied.")));
+            to_chat(usr, span_warning(I18n.T(Tx.access_denied)));
             return dot;
         }
 

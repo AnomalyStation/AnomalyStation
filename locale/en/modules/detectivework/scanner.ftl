@@ -1,0 +1,10 @@
+logs-cleared = logs cleared
+scanner-busy = scanner busy!
+scanner-error = scanner error!
+points-at-and-performs-a-forensic-scan = \The { $a1 } points \the { $a2 } at \the { $a3 } and performs a forensic scan.
+you-scan-the-scanner-is-now-analysing = You scan \the { $a1 }. The scanner is now analysing the results...
+alt-click-to-clear-scanner-logs = Alt-click to clear scanner logs.
+forensic-scanner = Forensic Scanner
+log-deleted = log deleted
+no-logs = no logs!
+printing-report = printing report...

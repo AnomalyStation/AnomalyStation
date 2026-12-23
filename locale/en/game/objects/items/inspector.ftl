@@ -1,0 +1,16 @@
+cell-cover = { $a1 } cell cover
+opened = opened
+closed = closed
+already-has-a-cell-installed = { $a1 } already has a cell installed.
+you-successfully-install-into = You successfully install \the { $a1 } into { $a2 }.
+removes-from = { $a1 } removes \the { $a2 } from { $a3 }!
+you-remove = You remove { $a1 }.
+use-on-an-item-to-scan-if = Use on an item to scan if it contains, or is, contraband.
+its-cell-cover-is-closed-it-looks = Its cell cover is closed. It looks like it could be <strong>pried</strong> out, but doing so would require an appropriate tool.
+its-cell-cover-is-open-exposing-the = Its cell cover is open, exposing the cell slot. It looks like it could be <strong>pried</strong> in, but doing so would require an appropriate tool.
+the-slot-for-a-cell-is-empty = The slot for a cell is empty.
+is-firmly-in-place-ctrl-click-with = \The { $a1 } is firmly in place. Ctrl-click with an empty hand to remove it.
+close-cover-first = close cover first!
+check-cell = check cell!
+contraband-detected = contraband detected!
+clear = clear

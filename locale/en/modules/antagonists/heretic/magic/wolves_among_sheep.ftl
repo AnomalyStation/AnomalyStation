@@ -1,0 +1,10 @@
+another-arena-nearby = another arena nearby!
+escape-is-impossible-the-only-way-out = Escape is impossible. The only way out is to defeat another participant in this battle to the death.
+start-killing = start killing!
+your-bloodlust-is-sated = Your bloodlust is sated.
+escape-the-arena = escape the arena!
+the-wall-repels-you-with-tremendous-forc = The wall repels you with tremendous force!
+the-mansus-is-pleased-with-your-performa = The mansus is pleased with your performance, you may leave now.
+you-have-done-well-you-may-leave = You have done well, you may leave now.
+you-have-been-trapped-in-an-arena = You have been trapped in an arena. The only way out is to slaughter someone else. Kill your captor, or betray your friends - the choice is yours.
+escape-is-impossible-the-only-way-out-2 = Escape is impossible. The only way out is to defeat another participant in this battle to the death. A weapon has been bestowed unto you, granting you a fighting chance, it would be quite a shame were you to attempt to break it.

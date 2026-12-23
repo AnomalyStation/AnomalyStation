@@ -1,0 +1,10 @@
+saved-to-buffer = saved to buffer
+it-can-be-loosened-and-rotated-with = It can be loosened and rotated with a screwdriver and wrench. It can be connected to a node or generator with a multitool.
+it-can-be-loosed-and-rotated-with = It can be loosed and rotated with a screwdriver and wrench, rotating it will sever its connection.
+hatch-opened = hatch opened
+hatch-closed = hatch closed
+already-connected-to-something = already connected to something!
+connected-to-generator = connected to generator
+cant-connect = cant connect
+connected-to-node = connected to node
+no-connection = no connection!

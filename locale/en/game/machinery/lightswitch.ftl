@@ -1,0 +1,10 @@
+light-switch = light switch ({ $a1 })
+it-is = It is { $a1 }.
+unpowered = unpowered
+on = on
+off = off
+its-screwed-and-secured-to-the-wall = It's <b>screwed</b> and secured to the wall.
+starts-unscrewing = { $a1 } starts unscrewing { $a2 }...
+you-start-unscrewing = You start unscrewing { $a1 }...
+unscrews = { $a1 } unscrews { $a2 }!
+you-detach-from-the-wall = You detach { $a1 } from the wall.

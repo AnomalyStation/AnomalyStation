@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_boulder_processing_boulder;
 
 namespace Anomaly.Core.Tg;
 
@@ -60,9 +61,9 @@ public partial class obj_item_boulder : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("This boulder would take [] more steps to refine or break.", durability)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.this_boulder_would_take_more_steps_to, durability)));
         if (HAS_TRAIT(user, TRAIT_BOULDER_BREAKER))
-            Dm.append(ref dot, span_notice(I18n.T("You can crush this boulder with your bare hands.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_crush_this_boulder_with_your)));
         return dot;
     }
 
@@ -70,8 +71,8 @@ public partial class obj_item_boulder : obj_item
     public override async DmTask<object> examine_more(mob user = null)
     {
         DmList dot = await base.examine_more(user) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("[] can either be cracked open by [], or processed into sheets with []. Undisturbed boulders can be collected by the [].",
-            span_bold(I18n.T("Boulders")), span_bold(I18n.T("mining tools")), span_bold(I18n.T("refineries or smelters")), span_bold(I18n.T("BRM")))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.can_either_be_cracked_open_by_or,
+            span_bold(I18n.T(Tx.boulders)), span_bold(I18n.T(Tx.mining_tools)), span_bold(I18n.T(Tx.refineries_or_smelters)), span_bold(I18n.T(Tx.brm)))));
         return dot;
     }
 
@@ -194,7 +195,7 @@ public partial class obj_item_boulder : obj_item
         if (Dm.locate<obj_structure_lattice_catwalk_boulder>(interacting_with) != null)
         {
             if (user != null)
-                to_chat(user, span_warning(I18n.T("There is already a boulder platform here!")));
+                to_chat(user, span_warning(I18n.T(Tx.there_is_already_a_boulder_platform_here)));
             return null;
         }
 
@@ -205,7 +206,7 @@ public partial class obj_item_boulder : obj_item
         obj_structure_lattice_catwalk_boulder platform = Dm.@new<obj_structure_lattice_catwalk_boulder>(interacting_with);
         _addtimer(Dm.@new<datum_callback>(platform, nameof(obj_structure_lattice_catwalk_boulder.pre_self_destruct)), active_platform_lifespan, file: "code/modules/mining/boulder_processing/boulder.dm", line: 139);
         // See Lattice.dm for more info
-        visible_message(span_notice(I18n.T("\\The [] floats on \\the [], forming a temporary platform!", this, interacting_with)));
+        visible_message(span_notice(I18n.T(Tx.floats_on_forming_a_temporary_platform, this, interacting_with)));
         qdel(this);
         return platform;
     }
@@ -231,7 +232,7 @@ public partial class obj_item_boulder : obj_item
             process_speed = weapon.toolspeed;
             weapon.play_tool_sound(this, 50);
             if (!Dm.truthy(continued))
-                to_chat(user, span_notice(I18n.T("You swing at \\the []...", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_swing_at, this)));
         }
 
         // Handle user conditions/override conditions.
@@ -245,7 +246,7 @@ public partial class obj_item_boulder : obj_item
                 process_speed = INNATE_BOULDER_SPEED_MULTIPLIER;
             playsound(this, Dm.resource("sound/effects/rock/rocktap1.ogg"), 50);
             if (!Dm.truthy(continued))
-                to_chat(user, span_notice(I18n.T("You scrape away at \\the []...", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_scrape_away_at, this)));
         }
         else
             throw Dm.CRASH("No weapon, acceptable user, or override speed multiplier passed to manual_process()", "code/modules/mining/boulder_processing/boulder.dm", 177);
@@ -261,15 +262,15 @@ public partial class obj_item_boulder : obj_item
         if (durability <= 0)
         {
             await convert_to_ore();
-            to_chat(user, span_notice(I18n.T("You finish working on \\the [], and it crumbles into ore.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_finish_working_on_and_it_crumbles, this)));
             playsound(this, Dm.resource("sound/effects/rock/rock_break.ogg"), 50);
             user.mind?.adjust_experience(typeof(datum_skill_mining), MINING_SKILL_BOULDER_SIZE_XP * 0.2f);
             user.mind?.adjust_experience(typeof(datum_skill_athletics), MINING_SKILL_BOULDER_SIZE_XP * 0.2f);
             qdel(this);
             return;
         }
-        string msg = durability == 1 ? I18n.T("is crumbling!") : I18n.T("looks weaker!");
-        to_chat(user, span_notice(I18n.T("\\The [] []", this, msg)));
+        string msg = durability == 1 ? I18n.T(Tx.is_crumbling) : I18n.T(Tx.looks_weaker);
+        to_chat(user, span_notice(I18n.T(Tx.text, this, msg)));
         await manual_process(weapon, user, override_speed_multiplier, continued: TRUE);
     }
 
@@ -309,7 +310,7 @@ public partial class obj_item_boulder : obj_item
         if (Dm.truthy(length(contents)))
         {
             DmList quips = Dm.list("Clang!", "Crack!", "Bang!", "Clunk!", "Clank!");
-            visible_message(span_notice(I18n.T("[] Something falls out of \\the []!", pick(quips), this)));
+            visible_message(span_notice(I18n.T(Tx.something_falls_out_of, pick(quips), this)));
             playsound(loc, Dm.resource("sound/effects/pickaxe/picaxe1.ogg"), 60, FALSE);
             foreach (obj_item content in Dm.each<obj_item>(contents))
                 await content.forceMove(get_turf(this));

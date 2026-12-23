@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_separatist_nation_creation;
 
 namespace Anomaly.Core.Tg;
 
@@ -72,8 +73,8 @@ public static partial class GlobalProcs
         if (Dm.truthy(notify_admins))
             message_admins(Dm.text("The nation of [] has been formed. Affected jobs are []. Any new crewmembers with these jobs will join the secession.", nation.name, english_list(jobs_to_revolt)));
         if (Dm.truthy(announcement))
-            priority_announce(dept is datum_job_department_assistant ? I18n.T("The assistants of the station have risen to form the new independent state of []!", nation.name)
-                : I18n.T("The new independent state of [] has formed from the ashes of the [] department!", nation.name, dept.department_name),
-                I18n.T("Secession from []", GLOB.station_name), has_important_message: TRUE);
+            priority_announce(dept is datum_job_department_assistant ? I18n.T(Tx.the_assistants_of_the_station_have_risen, nation.name)
+                : I18n.T(Tx.the_new_independent_state_of_has_formed, nation.name, dept.department_name),
+                I18n.T(Tx.secession_from, GLOB.station_name), has_important_message: TRUE);
     }
 }

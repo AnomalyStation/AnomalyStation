@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_heart_eater;
 
 namespace Anomaly.Core.Tg;
 
@@ -66,7 +67,7 @@ public partial class datum_component_heart_eater : datum_component
             return;
         if (!HAS_TRAIT(heart, TRAIT_ORGAN_USED_BY_PLAYER))
         {
-            to_chat(eater, span_warning(I18n.T("This heart is utterly lifeless, you won't receive any boons from consuming it!")));
+            to_chat(eater, span_warning(I18n.T(Tx.this_heart_is_utterly_lifeless_you_wont)));
             return;
         }
         bites_taken = 0;
@@ -92,7 +93,7 @@ public partial class datum_component_heart_eater : datum_component
             current.damage_modifier += 10;
         remember_modifier += 10;
         await healing_heart(eater);
-        to_chat(eater, span_warning(I18n.T("This heart is perfect. You feel a surge of vital energy.")));
+        to_chat(eater, span_warning(I18n.T(Tx.this_heart_is_perfect_you_feel_a)));
     }
 
     // tg: code/datums/components/heart_eater.dm:98
@@ -112,7 +113,7 @@ public partial class datum_component_heart_eater : datum_component
                 continue;
             await eater.dna.add_mutation(mutation, MUTATION_SOURCE_HEART_EATER);
             await healing_heart(eater);
-            to_chat(eater, span_warning(I18n.T("This heart is not right for you. You now have [] mutation.",
+            to_chat(eater, span_warning(I18n.T(Tx.this_heart_is_not_right_for_you,
                 Dm.initial(mutation, (datum_mutation m) => m.name))));
             return;
         }
@@ -162,21 +163,21 @@ public partial class datum_component_heart_eater : datum_component
             extra_checks: Dm.@new<datum_callback>(this, nameof(can_rip_heart), user, target, hand_index),
             interaction_key: Dm.text("[]_[]", DOAFTER_SOURCE_RIP_HEART, hand_index), max_interact_count: 1)))
         {
-            user.balloon_alert(user, I18n.T("interrupted!"));
+            user.balloon_alert(user, I18n.T(Tx.interrupted));
             return;
         }
         if (target.get_bodypart(BODY_ZONE_CHEST) is obj_item_bodypart chest)
             await chest.force_wound_upwards(typeof(datum_wound_blunt_bone_critical), wound_source: "heart ripped");
         if (target.get_organ_slot(ORGAN_SLOT_HEART) is not obj_item_organ heart)
         {
-            target.balloon_alert(user, I18n.T("no heart!?"));
+            target.balloon_alert(user, I18n.T(Tx.no_heart));
             return;
         }
         await heart.Remove(target);
-        to_chat(user, span_warning(I18n.T("You rip []'s [] out of [] chest!", target, heart.name, target.p_their())));
-        target.visible_message(span_warning(I18n.T("[] rips []'s [] out of [] chest!", user, target, heart.name, target.p_their())),
-            span_userdanger(I18n.T("[] rips your [] out of your chest!", user, heart.name)),
-            span_userdanger(I18n.T("You feel something being torn out of your chest!")), ignored_mobs: Dm.list(user));
+        to_chat(user, span_warning(I18n.T(Tx.you_rip_s_out_of_chest, target, heart.name, target.p_their())));
+        target.visible_message(span_warning(I18n.T(Tx.rips_s_out_of_chest, user, target, heart.name, target.p_their())),
+            span_userdanger(I18n.T(Tx.rips_your_out_of_your_chest, user, heart.name)),
+            span_userdanger(I18n.T(Tx.you_feel_something_being_torn_out_of)), ignored_mobs: Dm.list(user));
         if (!Dm.truthy(await user.put_in_hand(heart, hand_index)))
             await heart.forceMove(user.drop_location() as atom);
     }

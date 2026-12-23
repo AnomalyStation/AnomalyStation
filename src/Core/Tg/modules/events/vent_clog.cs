@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_vent_clog;
 
 namespace Anomaly.Core.Tg;
 
@@ -191,7 +192,7 @@ public partial class datum_round_event_vent_clog : datum_round_event
 
         var new_mob = Dm.@new(spawned_mob, vent_loc) as mob; // we spawn it early so we can actually use is_blocked_turf
         Dm.append(ref living_mobs, WEAKREF(new_mob));
-        vent.visible_message(span_warning(I18n.T("[] crawls out of []!", new_mob, vent)));
+        vent.visible_message(span_warning(I18n.T(Tx.crawls_out_of, new_mob, vent)));
 
         DmList potential_locations = Dm.list(vent_loc); // already confirmed to be accessable via the 2nd if check of the proc
 
@@ -225,14 +226,14 @@ public partial class datum_round_event_vent_clog : datum_round_event
     {
         if (Dm.truthy(vent.welded))
         {
-            to_chat(user, span_notice(I18n.T("You cannot pump [] if it's welded shut!", vent)));
+            to_chat(user, span_notice(I18n.T(Tx.you_cannot_pump_if_its_welded_shut, vent)));
             return;
         }
 
-        user.balloon_alert_to_viewers(I18n.T("plunging vent..."), I18n.T("plunging clogged vent..."));
+        user.balloon_alert_to_viewers(I18n.T(Tx.plunging_vent), I18n.T(Tx.plunging_clogged_vent));
         if (Dm.truthy(await do_after(user, 6 * SECONDS, target: vent)))
         {
-            user.balloon_alert_to_viewers(I18n.T("finished plunging"));
+            user.balloon_alert_to_viewers(I18n.T(Tx.finished_plunging));
             clear_signals();
             kill();
         }
@@ -244,10 +245,10 @@ public partial class datum_round_event_vent_clog : datum_round_event
     {
         if (Dm.truthy(vent.welded))
         {
-            Dm.append(examine_list, span_notice(I18n.T("Something's moving around in it, but it's being blocked by the welded opening.")));
+            Dm.append(examine_list, span_notice(I18n.T(Tx.somethings_moving_around_in_it_but_its)));
             return;
         }
-        Dm.append(examine_list, span_warning(I18n.T("Something's trying to get out. You could use a [] to send it back on its way.", span_green(I18n.T("plunger")))));
+        Dm.append(examine_list, span_warning(I18n.T(Tx.somethings_trying_to_get_out_you_could, span_green(I18n.T(Tx.plunger)))));
     }
 
     ///Handles the initial steps of clogging a vent, either at event start or when the vent moves.

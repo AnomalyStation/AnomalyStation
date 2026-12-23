@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_bioware;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public partial class datum_surgery_operation_limb_bioware : datum_surgery_operat
     // tg: code/modules/surgery/operations/operation_bioware.dm:19
     public override object all_required_strings()
     {
-        return Dm.add(Dm.list(I18n.T("operate on [] (target [])", parse_zone(required_zone), parse_zone(required_zone))), base.all_required_strings());
+        return Dm.add(Dm.list(I18n.T(Tx.operate_on_target, parse_zone(required_zone), parse_zone(required_zone))), base.all_required_strings());
     }
 
     // tg: code/modules/surgery/operations/operation_bioware.dm:22
@@ -42,7 +43,7 @@ public partial class datum_surgery_operation_limb_bioware : datum_surgery_operat
             Dm.append(ref incompatible_surgeries, Dm.truthy(other_rnd_name) ? other_rnd_name : Dm.initial(other_bioware, (datum_surgery_operation o) => o.name));
         }
 
-        return Dm.add(base.all_blocked_strings(), Dm.list(I18n.T("the patient must not have undergone [] prior", english_list(incompatible_surgeries, and_text: I18n.T(" OR ")))));
+        return Dm.add(base.all_blocked_strings(), Dm.list(I18n.T(Tx.the_patient_must_not_have_undergone_prio, english_list(incompatible_surgeries, and_text: I18n.T(Tx.or)))));
     }
 
     // tg: code/modules/surgery/operations/operation_bioware.dm:33
@@ -77,10 +78,10 @@ public partial class datum_surgery_operation_limb_bioware_vein_threading : datum
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You start weaving []'s blood vessels.", limb.owner)),
-            span_notice(I18n.T("[] starts weaving []'s blood vessels.", surgeon, limb.owner)),
-            span_notice(I18n.T("[] starts manipulating []'s blood vessels.", surgeon, limb.owner)));
-        await display_pain(limb.owner, I18n.T("Your entire body burns in agony!"));
+            span_notice(I18n.T(Tx.you_start_weaving_s_blood_vessels, limb.owner)),
+            span_notice(I18n.T(Tx.starts_weaving_s_blood_vessels, surgeon, limb.owner)),
+            span_notice(I18n.T(Tx.starts_manipulating_s_blood_vessels, surgeon, limb.owner)));
+        await display_pain(limb.owner, I18n.T(Tx.your_entire_body_burns_in_agony));
     }
 
     // tg: code/modules/surgery/operations/operation_bioware.dm:61
@@ -91,10 +92,10 @@ public partial class datum_surgery_operation_limb_bioware_vein_threading : datum
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You weave []'s blood vessels into a resistant mesh!", limb.owner)),
-            span_notice(I18n.T("[] weaves []'s blood vessels into a resistant mesh!", surgeon, limb.owner)),
-            span_notice(I18n.T("[] finishes manipulating []'s blood vessels.", surgeon, limb.owner)));
-        await display_pain(limb.owner, I18n.T("You can feel your blood pumping through reinforced veins!"));
+            span_notice(I18n.T(Tx.you_weave_s_blood_vessels_into_a, limb.owner)),
+            span_notice(I18n.T(Tx.weaves_s_blood_vessels_into_a_resistant, surgeon, limb.owner)),
+            span_notice(I18n.T(Tx.finishes_manipulating_s_blood_vessels, surgeon, limb.owner)));
+        await display_pain(limb.owner, I18n.T(Tx.you_can_feel_your_blood_pumping_through));
         return dot;
     }
 }
@@ -109,10 +110,10 @@ public partial class datum_surgery_operation_limb_bioware_muscled_veins : datum_
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You start wrapping muscles around []'s blood vessels.", limb.owner)),
-            span_notice(I18n.T("[] starts wrapping muscles around []'s blood vessels.", surgeon, limb.owner)),
-            span_notice(I18n.T("[] starts manipulating []'s blood vessels.", surgeon, limb.owner)));
-        await display_pain(limb.owner, I18n.T("Your entire body burns in agony!"));
+            span_notice(I18n.T(Tx.you_start_wrapping_muscles_around_s_bloo, limb.owner)),
+            span_notice(I18n.T(Tx.starts_wrapping_muscles_around_s_blood_v, surgeon, limb.owner)),
+            span_notice(I18n.T(Tx.starts_manipulating_s_blood_vessels, surgeon, limb.owner)));
+        await display_pain(limb.owner, I18n.T(Tx.your_entire_body_burns_in_agony));
     }
 
     // tg: code/modules/surgery/operations/operation_bioware.dm:94
@@ -123,10 +124,10 @@ public partial class datum_surgery_operation_limb_bioware_muscled_veins : datum_
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You reshape []'s blood vessels, adding a muscled membrane!", limb.owner)),
-            span_notice(I18n.T("[] reshapes []'s blood vessels, adding a muscled membrane!", surgeon, limb.owner)),
-            span_notice(I18n.T("[] finishes manipulating []'s blood vessels.", surgeon, limb.owner)));
-        await display_pain(limb.owner, I18n.T("You can feel your heartbeat's powerful pulses ripple through your body!"));
+            span_notice(I18n.T(Tx.you_reshape_s_blood_vessels_adding_a, limb.owner)),
+            span_notice(I18n.T(Tx.reshapes_s_blood_vessels_adding_a_muscle, surgeon, limb.owner)),
+            span_notice(I18n.T(Tx.finishes_manipulating_s_blood_vessels, surgeon, limb.owner)));
+        await display_pain(limb.owner, I18n.T(Tx.you_can_feel_your_heartbeats_powerful_pu));
         return dot;
     }
 }
@@ -141,10 +142,10 @@ public partial class datum_surgery_operation_limb_bioware_nerve_splicing : datum
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You start splicing together []'s nerves.", limb.owner)),
-            span_notice(I18n.T("[] starts splicing together []'s nerves.", surgeon, limb.owner)),
-            span_notice(I18n.T("[] starts manipulating []'s nervous system.", surgeon, limb.owner)));
-        await display_pain(limb.owner, I18n.T("Your entire body goes numb!"));
+            span_notice(I18n.T(Tx.you_start_splicing_together_s_nerves, limb.owner)),
+            span_notice(I18n.T(Tx.starts_splicing_together_s_nerves, surgeon, limb.owner)),
+            span_notice(I18n.T(Tx.starts_manipulating_s_nervous_system, surgeon, limb.owner)));
+        await display_pain(limb.owner, I18n.T(Tx.your_entire_body_goes_numb));
     }
 
     // tg: code/modules/surgery/operations/operation_bioware.dm:128
@@ -155,10 +156,10 @@ public partial class datum_surgery_operation_limb_bioware_nerve_splicing : datum
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You successfully splice []'s nervous system!", limb.owner)),
-            span_notice(I18n.T("[] successfully splices []'s nervous system!", surgeon, limb.owner)),
-            span_notice(I18n.T("[] finishes manipulating []'s nervous system.", surgeon, limb.owner)));
-        await display_pain(limb.owner, I18n.T("You regain feeling in your body; It feels like everything's happening around you in slow motion!"));
+            span_notice(I18n.T(Tx.you_successfully_splice_s_nervous_system, limb.owner)),
+            span_notice(I18n.T(Tx.successfully_splices_s_nervous_system, surgeon, limb.owner)),
+            span_notice(I18n.T(Tx.finishes_manipulating_s_nervous_system, surgeon, limb.owner)));
+        await display_pain(limb.owner, I18n.T(Tx.you_regain_feeling_in_your_body_it));
         return dot;
     }
 }
@@ -173,10 +174,10 @@ public partial class datum_surgery_operation_limb_bioware_nerve_grounding : datu
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You start rerouting []'s nerves.", limb.owner)),
-            span_notice(I18n.T("[] starts rerouting []'s nerves.", surgeon, limb.owner)),
-            span_notice(I18n.T("[] starts manipulating []'s nervous system.", surgeon, limb.owner)));
-        await display_pain(limb.owner, I18n.T("Your entire body goes numb!"));
+            span_notice(I18n.T(Tx.you_start_rerouting_s_nerves, limb.owner)),
+            span_notice(I18n.T(Tx.starts_rerouting_s_nerves, surgeon, limb.owner)),
+            span_notice(I18n.T(Tx.starts_manipulating_s_nervous_system, surgeon, limb.owner)));
+        await display_pain(limb.owner, I18n.T(Tx.your_entire_body_goes_numb));
     }
 
     // tg: code/modules/surgery/operations/operation_bioware.dm:162
@@ -187,10 +188,10 @@ public partial class datum_surgery_operation_limb_bioware_nerve_grounding : datu
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You successfully reroute []'s nervous system!", limb.owner)),
-            span_notice(I18n.T("[] successfully reroutes []'s nervous system!", surgeon, limb.owner)),
-            span_notice(I18n.T("[] finishes manipulating []'s nervous system.", surgeon, limb.owner)));
-        await display_pain(limb.owner, I18n.T("You regain feeling in your body! You feel energized!"));
+            span_notice(I18n.T(Tx.you_successfully_reroute_s_nervous_syste, limb.owner)),
+            span_notice(I18n.T(Tx.successfully_reroutes_s_nervous_system, surgeon, limb.owner)),
+            span_notice(I18n.T(Tx.finishes_manipulating_s_nervous_system, surgeon, limb.owner)));
+        await display_pain(limb.owner, I18n.T(Tx.you_regain_feeling_in_your_body_you));
         return dot;
     }
 }
@@ -205,10 +206,10 @@ public partial class datum_surgery_operation_limb_bioware_ligament_hook : datum_
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You start reshaping []'s ligaments into a hook-like shape.", limb.owner)),
-            span_notice(I18n.T("[] starts reshaping []'s ligaments into a hook-like shape.", surgeon, limb.owner)),
-            span_notice(I18n.T("[] starts manipulating []'s ligaments.", surgeon, limb.owner)));
-        await display_pain(limb.owner, I18n.T("Your limbs burn with severe pain!"));
+            span_notice(I18n.T(Tx.you_start_reshaping_s_ligaments_into_a, limb.owner)),
+            span_notice(I18n.T(Tx.starts_reshaping_s_ligaments_into_a_hook, surgeon, limb.owner)),
+            span_notice(I18n.T(Tx.starts_manipulating_s_ligaments, surgeon, limb.owner)));
+        await display_pain(limb.owner, I18n.T(Tx.your_limbs_burn_with_severe_pain));
     }
 
     // tg: code/modules/surgery/operations/operation_bioware.dm:195
@@ -219,10 +220,10 @@ public partial class datum_surgery_operation_limb_bioware_ligament_hook : datum_
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You reshape []'s ligaments into a connective hook!", limb.owner)),
-            span_notice(I18n.T("[] reshapes []'s ligaments into a connective hook!", surgeon, limb.owner)),
-            span_notice(I18n.T("[] finishes manipulating []'s ligaments.", surgeon, limb.owner)));
-        await display_pain(limb.owner, I18n.T("Your limbs feel... strangely loose."));
+            span_notice(I18n.T(Tx.you_reshape_s_ligaments_into_a_connectiv, limb.owner)),
+            span_notice(I18n.T(Tx.reshapes_s_ligaments_into_a_connective_h, surgeon, limb.owner)),
+            span_notice(I18n.T(Tx.finishes_manipulating_s_ligaments, surgeon, limb.owner)));
+        await display_pain(limb.owner, I18n.T(Tx.your_limbs_feel_strangely_loose));
         return dot;
     }
 }
@@ -237,10 +238,10 @@ public partial class datum_surgery_operation_limb_bioware_ligament_reinforcement
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You start reinforcing []'s ligaments.", limb.owner)),
-            span_notice(I18n.T("[] starts reinforcing []'s ligaments.", surgeon, limb.owner)),
-            span_notice(I18n.T("[] starts manipulating []'s ligaments.", surgeon, limb.owner)));
-        await display_pain(limb.owner, I18n.T("Your limbs burn with severe pain!"));
+            span_notice(I18n.T(Tx.you_start_reinforcing_s_ligaments, limb.owner)),
+            span_notice(I18n.T(Tx.starts_reinforcing_s_ligaments, surgeon, limb.owner)),
+            span_notice(I18n.T(Tx.starts_manipulating_s_ligaments, surgeon, limb.owner)));
+        await display_pain(limb.owner, I18n.T(Tx.your_limbs_burn_with_severe_pain));
     }
 
     // tg: code/modules/surgery/operations/operation_bioware.dm:229
@@ -251,10 +252,10 @@ public partial class datum_surgery_operation_limb_bioware_ligament_reinforcement
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You reinforce []'s ligaments!", limb.owner)),
-            span_notice(I18n.T("[] reinforces []'s ligaments!", surgeon, limb.owner)),
-            span_notice(I18n.T("[] finishes manipulating []'s ligaments.", surgeon, limb.owner)));
-        await display_pain(limb.owner, I18n.T("Your limbs feel more secure, but also more frail."));
+            span_notice(I18n.T(Tx.you_reinforce_s_ligaments, limb.owner)),
+            span_notice(I18n.T(Tx.reinforces_s_ligaments, surgeon, limb.owner)),
+            span_notice(I18n.T(Tx.finishes_manipulating_s_ligaments, surgeon, limb.owner)));
+        await display_pain(limb.owner, I18n.T(Tx.your_limbs_feel_more_secure_but_also));
         return dot;
     }
 }
@@ -291,10 +292,10 @@ public partial class datum_surgery_operation_limb_bioware_cortex_folding : datum
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You start folding []'s cerebral cortex.", limb.owner)),
-            span_notice(I18n.T("[] starts folding []'s cerebral cortex.", surgeon, limb.owner)),
-            span_notice(I18n.T("[] starts performing surgery on []'s brain.", surgeon, limb.owner)));
-        await display_pain(limb.owner, I18n.T("Your head throbs with gruesome pain, it's nearly too much to handle!"));
+            span_notice(I18n.T(Tx.you_start_folding_s_cerebral_cortex, limb.owner)),
+            span_notice(I18n.T(Tx.starts_folding_s_cerebral_cortex, surgeon, limb.owner)),
+            span_notice(I18n.T(Tx.starts_performing_surgery_on_s_brain, surgeon, limb.owner)));
+        await display_pain(limb.owner, I18n.T(Tx.your_head_throbs_with_gruesome_pain_its));
     }
 
     // tg: code/modules/surgery/operations/operation_bioware.dm:279
@@ -305,10 +306,10 @@ public partial class datum_surgery_operation_limb_bioware_cortex_folding : datum
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You fold []'s cerebral cortex into a fractal pattern!", limb.owner)),
-            span_notice(I18n.T("[] folds []'s cerebral cortex into a fractal pattern!", surgeon, limb.owner)),
-            span_notice(I18n.T("[] completes the surgery on []'s brain.", surgeon, limb.owner)));
-        await display_pain(limb.owner, I18n.T("Your brain feels stronger... and more flexible!"));
+            span_notice(I18n.T(Tx.you_fold_s_cerebral_cortex_into_a, limb.owner)),
+            span_notice(I18n.T(Tx.folds_s_cerebral_cortex_into_a_fractal, surgeon, limb.owner)),
+            span_notice(I18n.T(Tx.completes_the_surgery_on_s_brain, surgeon, limb.owner)));
+        await display_pain(limb.owner, I18n.T(Tx.your_brain_feels_stronger_and_more_flexi));
         return dot;
     }
 
@@ -325,10 +326,10 @@ public partial class datum_surgery_operation_limb_bioware_cortex_folding : datum
         display_results(
             surgeon,
             limb.owner,
-            span_warning(I18n.T("You screw up, damaging the brain!")),
-            span_warning(I18n.T("[] screws up, damaging the brain!", surgeon)),
-            span_notice(I18n.T("[] completes the surgery on []'s brain.", surgeon, limb.owner)));
-        await display_pain(limb.owner, I18n.T("Your head throbs with excruciating pain!"));
+            span_warning(I18n.T(Tx.you_screw_up_damaging_the_brain)),
+            span_warning(I18n.T(Tx.screws_up_damaging_the_brain, surgeon)),
+            span_notice(I18n.T(Tx.completes_the_surgery_on_s_brain, surgeon, limb.owner)));
+        await display_pain(limb.owner, I18n.T(Tx.your_head_throbs_with_excruciating_pain));
         await brain.apply_organ_damage(60);
         await brain.gain_trauma_type(typeof(datum_brain_trauma_severe) /* BRAIN_TRAUMA_SEVERE */, TRAUMA_RESILIENCE_LOBOTOMY);
     }
@@ -344,10 +345,10 @@ public partial class datum_surgery_operation_limb_bioware_cortex_imprint : datum
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You start carving []'s outer cerebral cortex into a self-imprinting pattern.", limb.owner)),
-            span_notice(I18n.T("[] starts carving []'s outer cerebral cortex into a self-imprinting pattern.", surgeon, limb.owner)),
-            span_notice(I18n.T("[] starts performing surgery on []'s brain.", surgeon, limb.owner)));
-        await display_pain(limb.owner, I18n.T("Your head throbs with gruesome pain, it's nearly too much to handle!"));
+            span_notice(I18n.T(Tx.you_start_carving_s_outer_cerebral_corte, limb.owner)),
+            span_notice(I18n.T(Tx.starts_carving_s_outer_cerebral_cortex_i, surgeon, limb.owner)),
+            span_notice(I18n.T(Tx.starts_performing_surgery_on_s_brain, surgeon, limb.owner)));
+        await display_pain(limb.owner, I18n.T(Tx.your_head_throbs_with_gruesome_pain_its));
     }
 
     // tg: code/modules/surgery/operations/operation_bioware.dm:328
@@ -358,10 +359,10 @@ public partial class datum_surgery_operation_limb_bioware_cortex_imprint : datum
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You reshape []'s outer cerebral cortex into a self-imprinting pattern!", limb.owner)),
-            span_notice(I18n.T("[] reshapes []'s outer cerebral cortex into a self-imprinting pattern!", surgeon, limb.owner)),
-            span_notice(I18n.T("[] completes the surgery on []'s brain.", surgeon, limb.owner)));
-        await display_pain(limb.owner, I18n.T("Your brain feels stronger... and more resilient!"));
+            span_notice(I18n.T(Tx.you_reshape_s_outer_cerebral_cortex_into, limb.owner)),
+            span_notice(I18n.T(Tx.reshapes_s_outer_cerebral_cortex_into_a, surgeon, limb.owner)),
+            span_notice(I18n.T(Tx.completes_the_surgery_on_s_brain, surgeon, limb.owner)));
+        await display_pain(limb.owner, I18n.T(Tx.your_brain_feels_stronger_and_more_resil));
         return dot;
     }
 
@@ -377,10 +378,10 @@ public partial class datum_surgery_operation_limb_bioware_cortex_imprint : datum
         display_results(
             surgeon,
             limb.owner,
-            span_warning(I18n.T("You screw up, damaging the brain!")),
-            span_warning(I18n.T("[] screws up, damaging the brain!", surgeon)),
-            span_notice(I18n.T("[] completes the surgery on []'s brain.", surgeon, limb.owner)));
-        await display_pain(limb.owner, I18n.T("Your brain throbs with intense pain; Thinking hurts!"));
+            span_warning(I18n.T(Tx.you_screw_up_damaging_the_brain)),
+            span_warning(I18n.T(Tx.screws_up_damaging_the_brain, surgeon)),
+            span_notice(I18n.T(Tx.completes_the_surgery_on_s_brain, surgeon, limb.owner)));
+        await display_pain(limb.owner, I18n.T(Tx.your_brain_throbs_with_intense_pain_thin));
         await limb.owner.adjust_organ_loss(ORGAN_SLOT_BRAIN, 60);
         await limb.owner.gain_trauma_type(typeof(datum_brain_trauma_severe) /* BRAIN_TRAUMA_SEVERE */, TRAUMA_RESILIENCE_LOBOTOMY);
     }

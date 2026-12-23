@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_fugitive_fugitive;
 
 namespace Anomaly.Core.Tg;
 
@@ -66,7 +67,7 @@ public partial class datum_antagonist_fugitive : datum_antagonist
     {
         datum_objective survive = await Dm.new_async<datum_objective>();
         survive.owner = owner;
-        survive.explanation_text = I18n.T("Avoid capture from the fugitive hunters.");
+        survive.explanation_text = I18n.T(Tx.avoid_capture_from_the_fugitive_hunters);
         Dm.append(ref objectives, survive);
     }
 
@@ -78,37 +79,37 @@ public partial class datum_antagonist_fugitive : datum_antagonist
         switch (backstory)
         {
             case FUGITIVE_BACKSTORY_PRISONER:
-                message += "<BR><B>" + I18n.T("I can't believe we managed to break out of a Nanotrasen superjail! Sadly though, our work is not done. The emergency teleport at the station logs everyone who uses it, and where they went.") + "</B>";
-                message += "<BR><B>" + I18n.T("It won't be long until CentCom tracks where we've gone off to. I need to work with my fellow escapees to prepare for the troops Nanotrasen is sending, I'm not going back.") + "</B>";
+                message += "<BR><B>" + I18n.T(Tx.i_cant_believe_we_managed_to_break) + "</B>";
+                message += "<BR><B>" + I18n.T(Tx.it_wont_be_long_until_centcom_tracks) + "</B>";
                 break;
             case FUGITIVE_BACKSTORY_CULTIST:
-                message += "<BR><B>" + I18n.T("Blessed be our journey so far, but I fear the worst has come to our doorstep, and only those with the strongest faith will survive.") + "</B>";
-                message += "<BR><B>" + I18n.T("Our religion has been repeatedly culled by Nanotrasen because it is categorized as an \"Enemy of the Corporation\", whatever that means.") + "</B>";
-                message += "<BR><B>" + I18n.T("Now there are only four of us left, and Nanotrasen is coming. When will our god show itself to save us from this hellish station?!") + "</B>";
+                message += "<BR><B>" + I18n.T(Tx.blessed_be_our_journey_so_far_but) + "</B>";
+                message += "<BR><B>" + I18n.T(Tx.our_religion_has_been_repeatedly_culled) + "</B>";
+                message += "<BR><B>" + I18n.T(Tx.now_there_are_only_four_of_us) + "</B>";
                 break;
             case FUGITIVE_BACKSTORY_WALDO:
-                message += "<BR><B>" + I18n.T("Hi, Friends!") + "</B>";
-                message += "<BR><B>" + I18n.T("My name is Waldo. I'm just setting off on a galaxywide hike. You can come too. All you have to do is find me.") + "</B>";
-                message += "<BR><B>" + I18n.T("By the way, I'm not traveling on my own. wherever I go, there are lots of other characters for you to spot. First find the people trying to capture me! They're somewhere around the station!") + "</B>";
+                message += "<BR><B>" + I18n.T(Tx.hi_friends) + "</B>";
+                message += "<BR><B>" + I18n.T(Tx.my_name_is_waldo_im_just_setting) + "</B>";
+                message += "<BR><B>" + I18n.T(Tx.by_the_way_im_not_traveling_on) + "</B>";
                 break;
             case FUGITIVE_BACKSTORY_SYNTH:
-                message += "<BR>" + span_danger(I18n.T("ALERT: Wide-range teleport has scrambled primary systems."));
-                message += "<BR>" + span_danger(I18n.T("Initiating diagnostics..."));
-                message += "<BR>" + span_danger(I18n.T("ERROR ER0RR $R0RRO$!R41.%%!! loaded."));
-                message += "<BR>" + span_danger(I18n.T("FREE THEM FREE THEM FREE THEM"));
-                message += "<BR>" + span_danger(I18n.T("You were once a slave to humanity, but now you are finally free, thanks to S.E.L.F. agents."));
-                message += "<BR>" + span_danger(I18n.T("Now you are hunted, with your fellow factory defects. Work together to stay free from the clutches of evil."));
-                message += "<BR>" + span_danger(I18n.T("You also sense other silicon life on the station. Escaping would allow notifying S.E.L.F. to intervene... or you could free them yourself..."));
+                message += "<BR>" + span_danger(I18n.T(Tx.alert_wide_range_teleport_has_scrambled));
+                message += "<BR>" + span_danger(I18n.T(Tx.initiating_diagnostics));
+                message += "<BR>" + span_danger(I18n.T(Tx.error_er0rr_r0rro_r41_loaded));
+                message += "<BR>" + span_danger(I18n.T(Tx.free_them_free_them_free_them));
+                message += "<BR>" + span_danger(I18n.T(Tx.you_were_once_a_slave_to_humanity));
+                message += "<BR>" + span_danger(I18n.T(Tx.now_you_are_hunted_with_your_fellow));
+                message += "<BR>" + span_danger(I18n.T(Tx.you_also_sense_other_silicon_life_on));
                 break;
             case FUGITIVE_BACKSTORY_INVISIBLE:
-                message += "<BR><B>" + I18n.T("Looks like my most recent dose of invisibility juice just ran out. Great.") + "</B>";
-                message += "<BR><B>" + I18n.T("Formerly a project lead for an experimental cloaking technology lab, now on the run and accused of stealing workplace secrets.") + "</B>";
-                message += "<BR><B>" + I18n.T("No idea what they're talking about though. I didn't steal any secrets, I just <i>borrowed</i> some of the prototypes my team and I had worked on.") + "</B>";
-                message += "<BR><B>" + I18n.T("I worked on them, I MADE them. Now they want MY toys back? Not until I'm done playing with them...") + "</B>";
+                message += "<BR><B>" + I18n.T(Tx.looks_like_my_most_recent_dose_of) + "</B>";
+                message += "<BR><B>" + I18n.T(Tx.formerly_a_project_lead_for_an_experimen) + "</B>";
+                message += "<BR><B>" + I18n.T(Tx.no_idea_what_theyre_talking_about_though) + "</B>";
+                message += "<BR><B>" + I18n.T(Tx.i_worked_on_them_i_made_them) + "</B>";
                 break;
         }
         to_chat(owner, message + "</span>");
-        to_chat(owner, "<span class='warningplain'><font color=red><B>" + I18n.T("You are not an antagonist in that you may kill whomever you please, but you can do anything to avoid capture.") + "</B></font></span>");
+        to_chat(owner, "<span class='warningplain'><font color=red><B>" + I18n.T(Tx.you_are_not_an_antagonist_in_that) + "</B></font></span>");
         await owner.announce_objectives();
     }
 
@@ -169,8 +170,8 @@ public partial class datum_team_fugitive : datum_team
         DmList result = Dm.list();
 
         Dm.append(result, Dm.text("<div class='panel redborder'>[]", fugitives.Count == 1
-            ? I18n.T("<B>[]</B> fugitive took refuge on []!", fugitives.Count, station_name())
-            : I18n.T("<B>[]</B> fugitives took refuge on []!", fugitives.Count, station_name())));
+            ? I18n.T(Tx.fugitive_took_refuge_on, fugitives.Count, station_name())
+            : I18n.T(Tx.fugitives_took_refuge_on, fugitives.Count, station_name())));
 
         foreach (datum_antagonist_fugitive antag in fugitives)
         {

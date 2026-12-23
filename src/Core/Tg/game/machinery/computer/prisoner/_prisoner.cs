@@ -10,6 +10,7 @@ using Anomaly.Core.Kernel;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_prisoner__prisoner;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,7 +46,7 @@ public partial class obj_machinery_computer_prisoner : obj_machinery_computer
     {
         object dot = await base.examine(user, __extra);
         if (contained_id != null)
-            Dm.append(ref dot, span_notice(I18n.T("<b>Alt-click</b> to eject the ID card.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_eject_the_id_card)));
         return dot;
     }
 
@@ -70,13 +71,13 @@ public partial class obj_machinery_computer_prisoner : obj_machinery_computer
             return;
         if (contained_id != null)
         {
-            balloon_alert(user, I18n.T("no empty slot!"));
+            balloon_alert(user, I18n.T(Tx.no_empty_slot));
             return;
         }
         if (!Dm.truthy(await user.transferItemToLoc(prisoner_id, this)))
             return;
         contained_id = prisoner_id;
-        balloon_alert_to_viewers(I18n.T("id inserted"));
+        balloon_alert_to_viewers(I18n.T(Tx.id_inserted));
         playsound(this, Dm.resource("sound/machines/terminal/terminal_insert_disc.ogg"), 50, FALSE);
     }
 
@@ -85,7 +86,7 @@ public partial class obj_machinery_computer_prisoner : obj_machinery_computer
     {
         if (contained_id == null)
         {
-            balloon_alert(user, I18n.T("no id!"));
+            balloon_alert(user, I18n.T(Tx.no_id));
             return;
         }
 
@@ -94,7 +95,7 @@ public partial class obj_machinery_computer_prisoner : obj_machinery_computer
         else
             await contained_id.forceMove(drop_location() as atom);
 
-        balloon_alert_to_viewers(I18n.T("id ejected"));
+        balloon_alert_to_viewers(I18n.T(Tx.id_ejected));
         playsound(this, Dm.resource("sound/machines/terminal/terminal_insert_disc.ogg"), 50, FALSE);
     }
 

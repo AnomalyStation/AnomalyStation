@@ -1,0 +1,11 @@
+hotswapping-enabled = hotswapping enabled
+hotswapping-disabled = hotswapping disabled
+dull = DULL
+cool = COOL
+brutal = BRUTAL
+absolute = ABSOLUTE
+spaced = SPACED!
+multiplier-x = MULTIPLIER: { $a1 }X
+unable-to-hotswap = unable to hotswap!
+quickly-swaps-out-with = { $a1 } quickly swaps { $a2 } out with { $a3 }!
+you-quickly-swap-with = You quickly swap { $a1 } with { $a2 }.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_storage_toolboxes_weapons;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,7 +45,7 @@ public partial class obj_item_storage_toolbox_guncase_traitor : obj_item_storage
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        dot.Add(span_notice(I18n.T("Activate the Evidence Disposal Explosive using Alt-Right-Click.")));
+        dot.Add(span_notice(I18n.T(Tx.activate_the_evidence_disposal_explosive)));
         return dot;
     }
 
@@ -53,7 +54,7 @@ public partial class obj_item_storage_toolbox_guncase_traitor : obj_item_storage
     {
         object dot = base.add_context(source, context, held_item, user);
 
-        context[SCREENTIP_CONTEXT_ALT_RMB] = I18n.T("Activate Evidence Disposal Explosive");
+        context[SCREENTIP_CONTEXT_ALT_RMB] = I18n.T(Tx.activate_evidence_disposal_explosive);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -83,17 +84,17 @@ public partial class obj_item_storage_toolbox_guncase_traitor : obj_item_storage
         object dot = await base.click_alt_secondary(user);
         if (Dm.truthy(currently_exploding))
         {
-            user.balloon_alert(user, I18n.T("already exploding!"));
+            user.balloon_alert(user, I18n.T(Tx.already_exploding));
             return dot;
         }
 
-        object i_dont_even_think_once_about_blowing_stuff_up = await tgui_alert(user, I18n.T("Would you like to activate the evidence disposal bomb now?"), I18n.T("BYE BYE"), Dm.list("Yes", "No"));
+        object i_dont_even_think_once_about_blowing_stuff_up = await tgui_alert(user, I18n.T(Tx.would_you_like_to_activate_the_evidence), I18n.T(Tx.bye_bye), Dm.list("Yes", "No"));
 
         if (!Dm.eq(i_dont_even_think_once_about_blowing_stuff_up, "Yes") || Dm.truthy(currently_exploding) || QDELETED(user) || QDELETED(this) || !Dm.truthy(await user.can_perform_action(this, Dm.bitor(Dm.bitor(NEED_DEXTERITY, NEED_HANDS), ALLOW_RESTING))))
             return dot;
 
         explosion_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(think_fast_chucklenuts)), 5 * SECONDS, Dm.bitor(TIMER_UNIQUE, TIMER_OVERRIDE), file: "code/game/objects/items/storage/toolboxes/weapons.dm", line: 129);
-        to_chat(user, span_warning(I18n.T("You prime []'s evidence disposal bomb!", this)));
+        to_chat(user, span_warning(I18n.T(Tx.you_prime_s_evidence_disposal_bomb, this)));
         log_bomber(user, "has activated a", this, "for detonation");
         playsound(this, Dm.resource("sound/items/weapons/armbomb.ogg"), 50, TRUE);
         currently_exploding = TRUE;
@@ -161,11 +162,11 @@ public partial class obj_item_storage_toolbox_guncase_monkeycase : obj_item_stor
         if (HAS_TRAIT(user, TRAIT_SIMIAN))
         {
             atom_storage.locked = STORAGE_NOT_LOCKED;
-            to_chat(user, span_notice(I18n.T("You place your paw on the paw scanner, and hear a soft click as [] unlocks!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_place_your_paw_on_the_paw, this)));
             playsound(this, Dm.resource("sound/items/click.ogg"), 25, TRUE);
             return TRUE;
         }
-        to_chat(user, span_warning(I18n.T("You put your hand on the hand scanner, and it rejects it with an angry chimpanzee screech!")));
+        to_chat(user, span_warning(I18n.T(Tx.you_put_your_hand_on_the_hand)));
         playsound(this, SFX_SCREECH, 75, TRUE);
         return FALSE;
     }
@@ -229,14 +230,14 @@ public partial class obj_item_storage_toolbox_emergency_turret : obj_item_storag
             return NONE;
         if (!Dm.truthy(tool.toolspeed))
             return ITEM_INTERACT_BLOCKING;
-        balloon_alert(user, I18n.T("constructing..."));
+        balloon_alert(user, I18n.T(Tx.constructing));
         if (!Dm.truthy(await tool.use_tool(this, user, 2 * SECONDS, volume: 20)))
             return ITEM_INTERACT_BLOCKING;
 
-        balloon_alert(user, I18n.T("constructed!"));
+        balloon_alert(user, I18n.T(Tx.constructed));
         user.visible_message(
-            span_danger(I18n.T("[] bashes [] with []!", user, this, tool)),
-            span_danger(I18n.T("You bash [] with []!", this, tool)),
+            span_danger(I18n.T(Tx.bashes_with, user, this, tool)),
+            span_danger(I18n.T(Tx.you_bash_with, this, tool)),
             null,
             COMBAT_MESSAGE_RANGE);
 

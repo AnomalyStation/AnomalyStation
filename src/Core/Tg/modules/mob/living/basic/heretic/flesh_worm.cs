@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_heretic_flesh_worm;
 
 namespace Anomaly.Core.Tg;
 
@@ -106,7 +107,7 @@ public partial class mob_living_basic_heretic_summon_armsy : mob_living_basic_he
     {
         if (!(target is obj_item_bodypart_arm))
             return await base.melee_attack(target, modifiers, ignore_cooldown);
-        visible_message(span_warning(I18n.T("[] devours []!", this, target)));
+        visible_message(span_warning(I18n.T(Tx.devours, this, target)));
         playsound(this, "sound/effects/magic/demon_consume.ogg", 50, TRUE);
         qdel(target);
         on_arm_eaten();
@@ -136,7 +137,7 @@ public partial class mob_living_basic_heretic_summon_armsy : mob_living_basic_he
         if (current_stacks < stacks_to_grow)
             return;
 
-        visible_message(span_boldwarning(I18n.T("[] flexes and expands!", this)));
+        visible_message(span_boldwarning(I18n.T(Tx.flexes_and_expands, this)));
         current_stacks = 0;
         new_segment(this);
     }

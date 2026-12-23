@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_eightball;
 
 namespace Anomaly.Core.Tg;
 
@@ -73,11 +74,11 @@ public partial class obj_item_toy_eightball : obj_item_toy
 
         if (Dm.truthy(on_cooldown))
         {
-            to_chat(user, span_warning(I18n.T("[] was shaken recently, it needs time to settle.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.was_shaken_recently_it_needs_time_to, this)));
             return dot;
         }
 
-        user.visible_message(span_notice(I18n.T("[] starts shaking [].", user, this)), span_notice(I18n.T("You start shaking [].", this)), span_hear(I18n.T("You hear shaking and sloshing.")));
+        user.visible_message(span_notice(I18n.T(Tx.starts_shaking, user, this)), span_notice(I18n.T(Tx.you_start_shaking, this)), span_hear(I18n.T(Tx.you_hear_shaking_and_sloshing)));
 
         shaking = TRUE;
 
@@ -170,7 +171,7 @@ public partial class obj_item_toy_eightball_haunted : obj_item_toy_eightball
     {
         if (!Dm.truthy(shaking))
         {
-            to_chat(user, span_warning(I18n.T("[] is not currently being shaken.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_not_currently_being_shaken, this)));
             return null;
         }
         await interact(user);
@@ -182,12 +183,12 @@ public partial class obj_item_toy_eightball_haunted : obj_item_toy_eightball
     {
         // notify ghosts that someone's shaking a haunted eightball
         // and inform them of the message, (hopefully a yes/no question)
-        object question = await tgui_input_text(user, I18n.T("What is your question?"), I18n.T("Eightball"), max_length: CHAT_MESSAGE_MAX_LENGTH);
+        object question = await tgui_input_text(user, I18n.T(Tx.what_is_your_question), I18n.T(Tx.eightball), max_length: CHAT_MESSAGE_MAX_LENGTH);
         selected_message = Dm.truthy(question) ? Dm.str(question) : Dm.initial(this, (obj_item_toy_eightball_haunted p) => p.selected_message);
         if (!Dm.@in(this, user.held_items))
             return FALSE;
         notify_ghosts(
-            I18n.T("[] is shaking [], hoping to get an answer to \"[]\"", user.real_name, this, selected_message),
+            I18n.T(Tx.is_shaking_hoping_to_get_an_answer, user.real_name, this, selected_message),
             source: this,
             header: "Magic eightball",
             click_interact: TRUE

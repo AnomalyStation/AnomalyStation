@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.GlobalProcs;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_grand_ritual_finales_armageddon;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class datum_grand_finale_armageddon : datum_grand_finale
                 GLOB.meteor_mode ??= Dm.@new<datum_meteor_mode_controller>();
                 GLOB.meteor_mode.meteordelay = 0;
                 GLOB.meteor_mode.start_meteor();
-                priority_announce(I18n.T("Meteors have been detected on collision course with the station."), I18n.T("Meteor Alert"), ANNOUNCER_METEORS);
+                priority_announce(I18n.T(Tx.meteors_have_been_detected_on_collision), I18n.T(Tx.meteor_alert), ANNOUNCER_METEORS);
                 break;
         }
         return DmTask.CompletedTask;

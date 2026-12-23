@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_magic_wands_wand_levitate;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,7 +29,7 @@ public partial class datum_status_effect_levitate : datum_status_effect
     // tg: code/modules/projectiles/guns/magic/wands/wand_levitate.dm:58
     public override async DmTask<object> on_apply(params object[] __extra)
     {
-        owner.visible_message(span_warning(I18n.T("[] floats into the air!", owner)));
+        owner.visible_message(span_warning(I18n.T(Tx.floats_into_the_air, owner)));
         await owner.AddElement(typeof(datum_element_forced_gravity), 0);
         owner.add_filter("antigrav_glow", 2, Dm.list(Dm.kv("type", "outline"), Dm.kv("color", "#de3aff48"), Dm.kv("size", 2)));
         return await base.on_apply(__extra);
@@ -37,7 +38,7 @@ public partial class datum_status_effect_levitate : datum_status_effect
     // tg: code/modules/projectiles/guns/magic/wands/wand_levitate.dm:64
     public override async DmTask<object> on_remove()
     {
-        owner.visible_message(span_notice(I18n.T("[] gently descends to the ground", owner)));
+        owner.visible_message(span_notice(I18n.T(Tx.gently_descends_to_the_ground, owner)));
         owner.RemoveElement(typeof(datum_element_forced_gravity), 0);
         owner.remove_filter("antigrav_glow");
         return await base.on_remove();

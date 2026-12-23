@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_right_and_wrong_rituals;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,7 +47,7 @@ public static partial class GlobalProcs
 
         var in_hand = await to_equip.put_in_hands((obj_item)spawned_gun);
 
-        to_chat(to_equip, span_warning(I18n.T("\\A [] appears []!", spawned_gun, Dm.truthy(in_hand) ? I18n.T("in your hand") : I18n.T("at your feet"))));
+        to_chat(to_equip, span_warning(I18n.T(Tx.appears, spawned_gun, Dm.truthy(in_hand) ? I18n.T(Tx.in_your_hand) : I18n.T(Tx.at_your_feet))));
     }
 
     // tg: code/modules/spells/spell_types/right_and_wrong.dm:170
@@ -72,9 +73,9 @@ public static partial class GlobalProcs
 
         var in_hand = await to_equip.put_in_hands(spawned_magic);
 
-        to_chat(to_equip, span_warning(I18n.T("\\A [] appears []!", spawned_magic, Dm.truthy(in_hand) ? I18n.T("in your hand") : I18n.T("at your feet"))));
+        to_chat(to_equip, span_warning(I18n.T(Tx.appears, spawned_magic, Dm.truthy(in_hand) ? I18n.T(Tx.in_your_hand) : I18n.T(Tx.at_your_feet))));
         if (Dm.@in(magic_type, GLOB.summoned_special_magic))
-            to_chat(to_equip, span_notice(I18n.T("You feel incredibly lucky.")));
+            to_chat(to_equip, span_notice(I18n.T(Tx.you_feel_incredibly_lucky)));
     }
 
     // tg: code/modules/spells/spell_types/right_and_wrong.dm:196
@@ -84,7 +85,7 @@ public static partial class GlobalProcs
         {
             if (user != null)
             {
-                to_chat(user, span_warning(I18n.T("You summoned ghosts!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_summoned_ghosts)));
                 message_admins(Dm.text("[] summoned ghosts!", ADMIN_LOOKUPFLW(user)));
                 user.log_message("summoned ghosts!", LOG_GAME);
             }
@@ -100,7 +101,7 @@ public static partial class GlobalProcs
             stack_trace("Unable to run summon ghosts, due to being unable to locate the associated event.",
                 "code/modules/spells/spell_types/right_and_wrong.dm", 209);
             if (user != null)
-                to_chat(user, span_warning(I18n.T("You... try to summon ghosts, but nothing seems to happen. Shame.")));
+                to_chat(user, span_warning(I18n.T(Tx.you_try_to_summon_ghosts_but_nothing)));
         }
     }
 
@@ -109,7 +110,7 @@ public static partial class GlobalProcs
     {
         if (user != null)
         {
-            to_chat(user, span_warning(I18n.T("You summoned magic!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_summoned_magic)));
             message_admins(Dm.text("[] summoned magic!", key_name(user)));
             user.log_message("summoned magic!", LOG_GAME);
         }
@@ -131,7 +132,7 @@ public static partial class GlobalProcs
     {
         if (user != null)
         {
-            to_chat(user, span_warning(I18n.T("You summoned guns!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_summoned_guns)));
             message_admins(Dm.text("[] summoned guns!", key_name(user)));
             user.log_message("summoned guns!", LOG_GAME);
         }

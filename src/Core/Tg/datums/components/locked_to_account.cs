@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_locked_to_account;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,7 +56,7 @@ public partial class datum_component_locked_to_account : datum_component
     // tg: code/datums/components/locked_to_account.dm:35
     public virtual void on_examine(obj_structure_closet source = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(ref examine_list, span_warning(I18n.T("An account lock prevents this from opening except by the purchasing account holder.")));
+        Dm.append(ref examine_list, span_warning(I18n.T(Tx.an_account_lock_prevents_this_from_openi)));
     }
 
     /**
@@ -74,13 +75,13 @@ public partial class datum_component_locked_to_account : datum_component
         var id_card = user.get_idcard(TRUE) as obj_item_card_id; // the ID card the user is holding/wearing, used to check their linked bank account
         if (id_card == null)
         {
-            deny(source, user, I18n.T("No ID detected!"));
+            deny(source, user, I18n.T(Tx.no_id_detected));
             return BLOCK_OPEN;
         }
 
         if (id_card.registered_account == null)
         {
-            deny(source, user, I18n.T("No linked bank account detected!"));
+            deny(source, user, I18n.T(Tx.no_linked_bank_account_detected));
             return BLOCK_OPEN;
         }
 
@@ -92,7 +93,7 @@ public partial class datum_component_locked_to_account : datum_component
 
         if (!account_matches)
         {
-            deny(source, user, I18n.T("Bank account does not match with buyer!"));
+            deny(source, user, I18n.T(Tx.bank_account_does_not_match_with_buyer));
             return BLOCK_OPEN;
         }
 
@@ -117,7 +118,7 @@ public partial class datum_component_locked_to_account : datum_component
     // tg: code/datums/components/locked_to_account.dm:84
     public virtual void on_emag(obj_structure_closet source = null, mob emagger = null)
     {
-        emagger.balloon_alert(emagger, I18n.T("account lock bypassed"));
+        emagger.balloon_alert(emagger, I18n.T(Tx.account_lock_bypassed));
         remove_lock(source, emagger);
     }
 
@@ -125,8 +126,8 @@ public partial class datum_component_locked_to_account : datum_component
     // tg: code/datums/components/locked_to_account.dm:90
     public virtual void remove_lock(obj_structure_closet source = null, mob user = null)
     {
-        source.visible_message(span_notice(I18n.T("[]'s account lock disengages with a soft click.", source)));
-        to_chat(user, span_notice(I18n.T("You unlock [].", source)));
+        source.visible_message(span_notice(I18n.T(Tx.s_account_lock_disengages_with_a_soft, source)));
+        to_chat(user, span_notice(I18n.T(Tx.you_unlock, source)));
         source.update_appearance();
         qdel(this);
     }

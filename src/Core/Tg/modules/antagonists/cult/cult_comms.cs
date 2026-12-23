@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_cult_cult_comms;
 
 namespace Anomaly.Core.Tg;
 
@@ -226,7 +227,7 @@ public partial class datum_action_innate_cult_master_finalreck : datum_action_in
         var summon_objective = Dm.locate<datum_objective_eldergod>(antag.cult_team.objectives);
         if (Dm.@in(place, summon_objective.summon_spots)) //cant do final reckoning in the summon area to prevent abuse, you'll need to get everyone to stand on the circle!
         {
-            to_chat(owner, span_cult_large(I18n.T("The veil is too weak here! Move to an area where it is strong enough to support this magic.")));
+            to_chat(owner, span_cult_large(I18n.T(Tx.the_veil_is_too_weak_here_move)));
             return null;
         }
         for (int i = 1; i <= 4; i++)
@@ -240,7 +241,7 @@ public partial class datum_action_innate_cult_master_finalreck : datum_action_in
             }
             if (destinations.len == 0)
             {
-                to_chat(owner, span_warning(I18n.T("You need more space to summon your cult!")));
+                to_chat(owner, span_warning(I18n.T(Tx.you_need_more_space_to_summon_your)));
                 return null;
             }
             if (Dm.truthy(await do_after(owner, 3 * SECONDS, target: owner)))
@@ -357,20 +358,20 @@ public partial class datum_action_innate_cult_master_cultmark : datum_action_inn
 
         if (cult_team.blood_target != null)
         {
-            to_chat(clicker, span_cult(I18n.T("The cult has already designated a target!")));
+            to_chat(clicker, span_cult(I18n.T(Tx.the_cult_has_already_designated_a_target)));
             return FALSE;
         }
 
         if (Dm.truthy(await cult_team.set_blood_target(clicked_on, clicker, cult_mark_duration)))
         {
-            unset_ranged_ability(clicker, span_cult(I18n.T("The marking rite is complete! It will last for [] seconds.", DisplayTimeText(cult_mark_duration))));
+            unset_ranged_ability(clicker, span_cult(I18n.T(Tx.the_marking_rite_is_complete_it_will, DisplayTimeText(cult_mark_duration))));
             cult_mark_cooldown = world.time + cult_mark_cooldown_duration; // COOLDOWN_START
             await build_all_button_icons();
             _addtimer(Dm.@new<datum_callback>(this, nameof(build_all_button_icons)), cult_mark_cooldown_duration + 1, file: "code/modules/antagonists/cult/cult_comms.dm", line: 270);
             return TRUE;
         }
 
-        unset_ranged_ability(clicker, span_cult(I18n.T("The marking rite failed!")));
+        unset_ranged_ability(clicker, span_cult(I18n.T(Tx.the_marking_rite_failed)));
         return TRUE;
     }
 }
@@ -401,17 +402,17 @@ public partial class datum_action_innate_cult_ghostmark : datum_action_innate_cu
             if (!(cult_mark_cooldown <= world.time))
             {
                 cult_team.unset_blood_target_and_timer();
-                to_chat(owner, span_cult_bold(I18n.T("You have cleared the cult's blood target!")));
+                to_chat(owner, span_cult_bold(I18n.T(Tx.you_have_cleared_the_cults_blood_target)));
                 return TRUE;
             }
 
-            to_chat(owner, span_cult_bold(I18n.T("The cult has already designated a target!")));
+            to_chat(owner, span_cult_bold(I18n.T(Tx.the_cult_has_already_designated_a_target)));
             return FALSE;
         }
 
         if (!(cult_mark_cooldown <= world.time))
         {
-            to_chat(owner, span_cult_bold(I18n.T("You aren't ready to place another blood mark yet!")));
+            to_chat(owner, span_cult_bold(I18n.T(Tx.you_arent_ready_to_place_another_blood)));
             return FALSE;
         }
 
@@ -421,14 +422,14 @@ public partial class datum_action_innate_cult_ghostmark : datum_action_innate_cu
 
         if (Dm.truthy(await cult_team.set_blood_target(mark_target, owner, 60 * SECONDS)))
         {
-            to_chat(owner, span_cult_bold(I18n.T("You have marked [] for the cult! It will last for [].", mark_target, DisplayTimeText(cult_mark_duration))));
+            to_chat(owner, span_cult_bold(I18n.T(Tx.you_have_marked_for_the_cult_it, mark_target, DisplayTimeText(cult_mark_duration))));
             cult_mark_cooldown = world.time + cult_mark_cooldown_duration; // COOLDOWN_START
             await build_all_button_icons(UPDATE_BUTTON_NAME | UPDATE_BUTTON_ICON);
             _addtimer(Dm.@new<datum_callback>(this, nameof(reset_button)), cult_mark_cooldown_duration + 1, file: "code/modules/antagonists/cult/cult_comms.dm", line: 321);
             return TRUE;
         }
 
-        to_chat(owner, span_cult(I18n.T("The marking failed!")));
+        to_chat(owner, span_cult(I18n.T(Tx.the_marking_failed)));
         return FALSE;
     }
 
@@ -463,7 +464,7 @@ public partial class datum_action_innate_cult_ghostmark : datum_action_innate_cu
             return;
 
         Dm.output_to(owner, sound(Dm.resource("sound/effects/magic/enter_blood.ogg"))); // SEND_SOUND
-        to_chat(owner, span_cult_bold(I18n.T("Your previous mark is gone - you are now ready to create a new blood mark.")));
+        to_chat(owner, span_cult_bold(I18n.T(Tx.your_previous_mark_is_gone_you_are)));
         await build_all_button_icons(UPDATE_BUTTON_NAME | UPDATE_BUTTON_ICON);
     }
 }
@@ -501,7 +502,7 @@ public partial class datum_action_innate_cult_master_pulse : datum_action_innate
         var throwee = throwee_ref?.resolve() as atom;
         if (throwee != null && QDELING(throwee))
         {
-            to_chat(clicker, span_cult(I18n.T("You lost your target!")));
+            to_chat(clicker, span_cult(I18n.T(Tx.you_lost_your_target)));
             throwee = null;
             throwee_ref = null;
             return FALSE;
@@ -511,7 +512,7 @@ public partial class datum_action_innate_cult_master_pulse : datum_action_innate
         {
             if (get_dist(throwee, clicked_on) >= 16)
             {
-                to_chat(clicker, span_cult(I18n.T("You can't teleport [] that far!", clicked_on.p_them())));
+                to_chat(clicker, span_cult(I18n.T(Tx.you_cant_teleport_that_far, clicked_on.p_them())));
                 return FALSE;
             }
 
@@ -520,26 +521,26 @@ public partial class datum_action_innate_cult_master_pulse : datum_action_innate
             playsound(throwee_turf, "sound/effects/magic/exit_blood.ogg", 50);
             Dm.@new<obj_effect_temp_visual_cult_sparks>(throwee_turf, clicker.dir);
             throwee.visible_message(
-                span_warning(I18n.T("A pulse of magic whisks [] away!", throwee)),
-                span_cult(I18n.T("A pulse of blood magic whisks you away...")));
+                span_warning(I18n.T(Tx.a_pulse_of_magic_whisks_away, throwee)),
+                span_cult(I18n.T(Tx.a_pulse_of_blood_magic_whisks_you)));
 
             if (!Dm.truthy(await do_teleport(throwee as atom_movable, clicked_on, channel: TELEPORT_CHANNEL_CULT)))
             {
-                to_chat(clicker, span_cult(I18n.T("The teleport fails!")));
+                to_chat(clicker, span_cult(I18n.T(Tx.the_teleport_fails)));
                 throwee.visible_message(
-                    span_warning(I18n.T("...Except they don't go very far")),
-                    span_cult(I18n.T("...Except you don't appear to have moved very far.")));
+                    span_warning(I18n.T(Tx.except_they_dont_go_very_far)),
+                    span_cult(I18n.T(Tx.except_you_dont_appear_to_have_moved)));
                 return FALSE;
             }
 
             throwee_turf.Beam(clicked_on, icon_state: "sendbeam", time: 0.4f * SECONDS);
             Dm.@new<obj_effect_temp_visual_cult_sparks>(get_turf(clicked_on), clicker.dir);
             throwee.visible_message(
-                span_warning(I18n.T("[] appears suddenly in a pulse of magic!", throwee)),
-                span_cult(I18n.T("...And you appear elsewhere.")));
+                span_warning(I18n.T(Tx.appears_suddenly_in_a_pulse_of_magic, throwee)),
+                span_cult(I18n.T(Tx.and_you_appear_elsewhere)));
 
             pulse_cooldown = world.time + pulse_cooldown_duration; // COOLDOWN_START
-            to_chat(clicker, span_cult(I18n.T("A pulse of blood magic surges through you as you shift [] through time and space.", throwee)));
+            to_chat(clicker, span_cult(I18n.T(Tx.a_pulse_of_blood_magic_surges_through, throwee)));
             clicker.click_intercept = null;
             throwee_ref = null;
             await build_all_button_icons();
@@ -554,14 +555,14 @@ public partial class datum_action_innate_cult_master_pulse : datum_action_innate
             if (!Dm.truthy(IS_CULTIST(living_clicked)))
                 return FALSE;
             Dm.output_to(clicker, sound(Dm.resource("sound/items/weapons/thudswoosh.ogg"))); // SEND_SOUND
-            to_chat(clicker, span_cult_bold(I18n.T("You reach through the veil with your mind's eye and seize []! <b>Click anywhere nearby to teleport []!</b>", clicked_on, clicked_on.p_them())));
+            to_chat(clicker, span_cult_bold(I18n.T(Tx.you_reach_through_the_veil_with_your, clicked_on, clicked_on.p_them())));
             throwee_ref = WEAKREF(clicked_on) as datum_weakref;
             return TRUE;
         }
 
         if (clicked_on is obj_structure_destructible_cult)
         {
-            to_chat(clicker, span_cult_bold(I18n.T("You reach through the veil with your mind's eye and lift []! <b>Click anywhere nearby to teleport it!</b>", clicked_on)));
+            to_chat(clicker, span_cult_bold(I18n.T(Tx.you_reach_through_the_veil_with_your_2, clicked_on)));
             throwee_ref = WEAKREF(clicked_on) as datum_weakref;
             return TRUE;
         }

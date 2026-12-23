@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_plumbing_plumbers__plumb_machinery;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class obj_machinery_plumbing : obj_machinery
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[]chor", Dm.truthy(anchored) ? "Unan" : "An");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.chor, Dm.truthy(anchored) ? "Unan" : "An");
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_WELDER) && !Dm.truthy(anchored))
@@ -76,24 +77,24 @@ public partial class obj_machinery_plumbing : obj_machinery
             return dot;
 
         datum_reagents holder = (datum_reagents)reagents;
-        Dm.append(ref dot, span_notice(I18n.T("The maximum volume display reads: <b>[]u capacity</b>. Contains:", holder.maximum_volume)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_maximum_volume_display_reads_u_capac, holder.maximum_volume)));
         if (Dm.truthy(holder.total_volume))
         {
             foreach (datum_reagent reg in Dm.each_cast<datum_reagent>(holder.reagent_list))
-                Dm.append(ref dot, span_notice(I18n.T("[]u of []", round(Dm.num(reg.volume), CHEMICAL_VOLUME_ROUNDING), reg.name)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.u_of, round(Dm.num(reg.volume), CHEMICAL_VOLUME_ROUNDING), reg.name)));
         }
         else
-            Dm.append(ref dot, span_notice(I18n.T("Nothing.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.nothing)));
 
         if (Dm.truthy(anchored))
-            Dm.append(ref dot, span_notice(I18n.T("It's [] in place.", EXAMINE_HINT(I18n.T("anchored")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_in_place, EXAMINE_HINT(I18n.T(Tx.anchored)))));
         else
         {
-            Dm.append(ref dot, span_warning(I18n.T("Needs to be [] to start operations.", EXAMINE_HINT(I18n.T("anchored")))));
-            Dm.append(ref dot, span_notice(I18n.T("It can be [] apart.", EXAMINE_HINT(I18n.T("welded")))));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.needs_to_be_to_start_operations, EXAMINE_HINT(I18n.T(Tx.anchored)))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_apart, EXAMINE_HINT(I18n.T(Tx.welded)))));
         }
 
-        Dm.append(ref dot, span_notice(I18n.T("A [] can be used to flush out reagents.", EXAMINE_HINT(I18n.T("plunger")))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.a_can_be_used_to_flush_out, EXAMINE_HINT(I18n.T(Tx.plunger)))));
         return dot;
     }
 
@@ -130,11 +131,11 @@ public partial class obj_machinery_plumbing : obj_machinery
 
         if (Dm.truthy(I.tool_start_check(user, amount: 1)))
         {
-            to_chat(user, span_notice(I18n.T("You start slicing \\the [] apart.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_start_slicing_apart, this)));
             if (Dm.truthy(await I.use_tool(this, user, 1.5f * SECONDS, volume: 50)))
             {
                 await deconstruct(TRUE);
-                to_chat(user, span_notice(I18n.T("You slice \\the [] apart.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_slice_apart, this)));
                 return ITEM_INTERACT_SUCCESS;
             }
         }

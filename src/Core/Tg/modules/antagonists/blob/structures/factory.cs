@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blob_structures_factory;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,8 +20,8 @@ public partial class obj_structure_blob_special_factory : obj_structure_blob_spe
     public override object scannerreport()
     {
         if (blobbernaut != null)
-            return I18n.T("It is currently sustaining a blobbernaut, making it fragile and unable to produce blob spores.");
-        return I18n.T("Will produce a blob spore every few seconds.");
+            return I18n.T(Tx.it_is_currently_sustaining_a_blobbernaut);
+        return I18n.T(Tx.will_produce_a_blob_spore_every_few);
     }
 
     // tg: code/modules/antagonists/blob/structures/factory.dm:30
@@ -104,7 +105,7 @@ public partial class obj_structure_blob_special_factory : obj_structure_blob_spe
             return;
 
         await modify_max_integrity(Dm.initial(this, (obj_structure_blob_special_factory p) => p.max_integrity) * 0.25f); //factories that produced a blobbernaut have much lower health
-        visible_message(span_boldwarning(I18n.T("The blobbernaut [] its way out of the factory blob!", pick("rips", "tears", "shreds"))));
+        visible_message(span_boldwarning(I18n.T(Tx.the_blobbernaut_its_way_out_of_the, pick("rips", "tears", "shreds"))));
         playsound(loc, Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
 
         blobbernaut = new_naut as mob_living_basic_blob_minion_blobbernaut_minion;

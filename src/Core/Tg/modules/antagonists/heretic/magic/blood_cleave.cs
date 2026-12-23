@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_blood_cleave;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,16 +29,16 @@ public partial class datum_action_cooldown_spell_pointed_cleave : datum_action_c
             if (Dm.truthy(victim.can_block_magic(antimagic_flags)))
             {
                 victim.visible_message(
-                    span_danger(I18n.T("[]'s flashes in a firey glow, but repels the blaze!", victim)),
-                    span_danger(I18n.T("Your body begins to flash a firey glow, but you are protected!!")));
+                    span_danger(I18n.T(Tx.s_flashes_in_a_firey_glow_but, victim)),
+                    span_danger(I18n.T(Tx.your_body_begins_to_flash_a_firey)));
                 continue;
             }
             if (!Dm.truthy(CAN_HAVE_BLOOD(victim)))
                 continue;
 
             victim.visible_message(
-                span_danger(I18n.T("[]'s veins are shredded from within as an unholy blaze erupts from [] blood!", victim, victim.p_their())),
-                span_danger(I18n.T("Your veins burst from within and unholy flame erupts from your blood!")));
+                span_danger(I18n.T(Tx.s_veins_are_shredded_from_within_as, victim, victim.p_their())),
+                span_danger(I18n.T(Tx.your_veins_burst_from_within_and_unholy)));
 
             var bodypart = pick(victim.get_bodyparts()) as obj_item_bodypart;
             var crit_wound = Dm.@new(wound_type) as datum_wound_slash_flesh;

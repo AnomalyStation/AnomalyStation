@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_heretic_star_gazer;
 
 namespace Anomaly.Core.Tg;
 
@@ -83,13 +84,13 @@ public partial class mob_living_basic_heretic_summon_star_gazer : mob_living_bas
             return;
         begging_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(beg_for_ghost)), 2 * MINUTES, Dm.bitor(TIMER_STOPPABLE, TIMER_UNIQUE), file: "code/modules/mob/living/basic/heretic/star_gazer.dm", line: 95); // Keep begging until someone accepts
         var chosen_ghost = await SSpolling.poll_ghost_candidates(
-            I18n.T("Do you want to play as an ascended heretic's stargazer?"),
+            I18n.T(Tx.do_you_want_to_play_as_an),
             check_jobban: ROLE_HERETIC,
             poll_time: 20 * SECONDS,
             ignore_category: POLL_IGNORE_HERETIC_MONSTER,
             alert_pic: mutable_appearance(icon: Dm.resource("icons/effects/eldritch.dmi"), icon_state: "cosmic_diamond"),
             jump_target: this,
-            role_name_text: I18n.T("star gazer"),
+            role_name_text: I18n.T(Tx.star_gazer),
             amount_to_pick: 1) as mob;
         if (chosen_ghost != null)
         {
@@ -128,7 +129,7 @@ public partial class mob_living_basic_heretic_summon_star_gazer : mob_living_bas
                 continue;
             await nearby_mob.apply_status_effect(typeof(datum_status_effect_star_mark));
             await nearby_mob.apply_damage(damage: 10);
-            to_chat(nearby_mob, span_userdanger(I18n.T("[] [] you!", name, attack_verb_continuous)));
+            to_chat(nearby_mob, span_userdanger(I18n.T(Tx.you, name, attack_verb_continuous)));
             await do_attack_animation(nearby_mob, ATTACK_EFFECT_SLASH);
             log_combat(this, nearby_mob, "slashed");
         }
@@ -278,8 +279,8 @@ public partial class datum_action_cooldown_spell_stargazer_laser : datum_action_
                     {
                         playsound(living_victim, Dm.resource("sound/effects/supermatter.ogg"), 80, TRUE);
                         living_victim.visible_message(
-                            span_danger(I18n.T("You see [] engulfed in the scorching wrath of the cosmos. For a moment, you see their silhouette flail in agony before fading to mere atoms.", living_victim)),
-                            span_boldbig(span_hypnophrase(I18n.T("THE POWER OF THE COSMOS ITSELF POURS OUT OVER YOUR FORM. WAVES OF HEAT LATCH ONTO YOUR BODY, PULLING IT APART AT THE SEAMS. YOUR TOTAL ANNIHILATION TAKES ONLY A MOMENT BEFORE YOU ARE REDUCED BACK TO WHAT YOU ALWAYS WERE. MOTES OF MERE DUST..."))));
+                            span_danger(I18n.T(Tx.you_see_engulfed_in_the_scorching_wrath, living_victim)),
+                            span_boldbig(span_hypnophrase(I18n.T(Tx.the_power_of_the_cosmos_itself_pours))));
                         await living_victim.dust();
                     }
                     await living_victim.emote("scream");

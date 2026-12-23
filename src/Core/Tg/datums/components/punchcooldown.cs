@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_punchcooldown;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,7 +51,7 @@ public partial class datum_component_wearertargeting_punchcooldown : datum_compo
     // tg: code/datums/components/punchcooldown.dm:29
     public virtual async DmTask do_changewarcry(mob user = null)
     {
-        object input = await tgui_input_text(user, I18n.T("What do you want your battlecry to be?"), I18n.T("Battle Cry"), max_length: 6);
+        object input = await tgui_input_text(user, I18n.T(Tx.what_do_you_want_your_battlecry_to), I18n.T(Tx.battle_cry), max_length: 6);
         if (!QDELETED(this) && !QDELETED(user) && !Dm.truthy(await user.Adjacent(parent as atom)))
             return;
         if (Dm.truthy(input))

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_reagent_containers_cups_soda;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,7 +43,7 @@ public partial class obj_item_reagent_containers_cup_soda_cans : obj_item_reagen
         var holder = (datum_reagents)reagents;
         if (!Dm.truthy(holder.total_volume))
         {
-            user.visible_message(span_warning(I18n.T("[] is trying to take a big sip from []... The can is empty!", user, this)));
+            user.visible_message(span_warning(I18n.T(Tx.is_trying_to_take_a_big_sip, user, this)));
             return SHAME;
         }
         if (!Dm.truthy(is_drainable()))
@@ -50,7 +51,7 @@ public partial class obj_item_reagent_containers_cup_soda_cans : obj_item_reagen
             await open_soda(user);
             await sleep(1 * SECONDS);
         }
-        user.visible_message(span_suicide(I18n.T("[] takes a big sip from []! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.takes_a_big_sip_from_it_looks, user, this, user.p_theyre())));
         playsound(user, Dm.resource("sound/items/drink.ogg"), 80, TRUE);
         await holder.trans_to(user, holder.total_volume, transferred_by: user); //a big sip
         await sleep(0.5f * SECONDS);
@@ -88,14 +89,14 @@ public partial class obj_item_reagent_containers_cup_soda_cans : obj_item_reagen
         if (target == user)
         {
             user.visible_message(
-                span_warning(I18n.T("[] crushes the can of [] on [] forehead!", user, this, user.p_their())),
-                span_notice(I18n.T("You crush the can of [] on your forehead.", this)));
+                span_warning(I18n.T(Tx.crushes_the_can_of_on_forehead, user, this, user.p_their())),
+                span_notice(I18n.T(Tx.you_crush_the_can_of_on_your, this)));
         }
         else
         {
             user.visible_message(
-                span_warning(I18n.T("[] crushes the can of [] on []'s forehead!", user, this, target)),
-                span_notice(I18n.T("You crush the can of [] on []'s forehead.", this, target)));
+                span_warning(I18n.T(Tx.crushes_the_can_of_on_s_forehead, user, this, target)),
+                span_notice(I18n.T(Tx.you_crush_the_can_of_on_s, this, target)));
         }
         playsound(this, Dm.resource("sound/items/weapons/pierce.ogg"), rand(10, 50), TRUE);
         var crushed_can = Dm.@new<obj_item_trash_can>(target.drop_location());
@@ -127,7 +128,7 @@ public partial class obj_item_reagent_containers_cup_soda_cans : obj_item_reagen
     {
         if (Dm.truthy(tape_color))
         {
-            to_chat(user, I18n.T("You rip off the tape covering []'s hole.", this));
+            to_chat(user, I18n.T(Tx.you_rip_off_the_tape_covering_s, this));
             playsound(user, Dm.resource("sound/items/duct_tape/duct_tape_rip.ogg"), 50, TRUE);
             tape_color = null;
             add_container_flags(OPENCONTAINER);
@@ -137,12 +138,12 @@ public partial class obj_item_reagent_containers_cup_soda_cans : obj_item_reagen
 
         if (prob(fizziness))
         {
-            user.visible_message(span_danger(I18n.T("[] opens [], and is suddenly sprayed by the fizzing contents!", user, this)), span_danger(I18n.T("You pull back the tab of [], and are suddenly sprayed with a torrent of liquid! Ahhh!!", this)));
+            user.visible_message(span_danger(I18n.T(Tx.opens_and_is_suddenly_sprayed_by_the, user, this)), span_danger(I18n.T(Tx.you_pull_back_the_tab_of_and, this)));
             await burst_soda(user);
             return;
         }
 
-        to_chat(user, I18n.T("You pull back the tab of [] with a satisfying pop.", this)); //Ahhhhhhhh
+        to_chat(user, I18n.T(Tx.you_pull_back_the_tab_of_with, this)); //Ahhhhhhhh
         add_container_flags(OPENCONTAINER);
         playsound(this, SFX_CAN_OPEN, 50, TRUE);
         throwforce = 0;
@@ -174,7 +175,7 @@ public partial class obj_item_reagent_containers_cup_soda_cans : obj_item_reagen
 
         playsound(this, Dm.resource("sound/items/can/can_pop.ogg"), 80, TRUE);
         if (!Dm.truthy(hide_message))
-            visible_message(span_danger(I18n.T("[] spills over, fizzing its contents all over []!", this, target)));
+            visible_message(span_danger(I18n.T(Tx.spills_over_fizzing_its_contents_all_ove, this, target)));
 
         add_container_flags(OPENCONTAINER);
         await ((datum_reagents)reagents).expose(target, TOUCH);
@@ -188,7 +189,7 @@ public partial class obj_item_reagent_containers_cup_soda_cans : obj_item_reagen
         await DmTask.CompletedTask;
         if (!Dm.truthy(fuse_color))
             return NONE;
-        to_chat(user, span_notice(I18n.T("You snip []'s fuse off.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_snip_s_fuse_off, this)));
         tool.play_tool_sound(this, 50);
         add_fingerprint(user);
         fuse_color = null;
@@ -211,17 +212,17 @@ public partial class obj_item_reagent_containers_cup_soda_cans : obj_item_reagen
         {
             if (Dm.truthy(fuse_color))
             {
-                to_chat(user, span_warning(I18n.T("[] already has a fuse attached to it!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.already_has_a_fuse_attached_to_it, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.truthy(tape_color))
             {
-                to_chat(user, span_warning(I18n.T("[]'s hole is covered up with tape!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.s_hole_is_covered_up_with_tape, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(is_drainable()))
             {
-                to_chat(user, span_warning(I18n.T("[] hasn't been opened yet!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.hasnt_been_opened_yet, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             object coil_color = GLOB.cable_colors[coil.cable_color];
@@ -232,7 +233,7 @@ public partial class obj_item_reagent_containers_cup_soda_cans : obj_item_reagen
             fuse_color = coil_color;
             // Heating replaced with lighting the fuse
             RemoveElement(typeof(datum_element_reagents_item_heatable));
-            to_chat(user, span_notice(I18n.T("You attach a fuse to [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_attach_a_fuse_to, this)));
             log_bomber(user, "attached a fuse to", this);
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
@@ -242,12 +243,12 @@ public partial class obj_item_reagent_containers_cup_soda_cans : obj_item_reagen
         {
             if (Dm.truthy(tape_color))
             {
-                to_chat(user, span_warning(I18n.T("[]'s hole is already covered up with tape!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.s_hole_is_already_covered_up_with, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(is_drainable()))
             {
-                to_chat(user, span_warning(I18n.T("[] hasn't been opened yet!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.hasnt_been_opened_yet, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             var tape_colors = SSgreyscale.ParseColorString(tape.greyscale_colors) as DmList;
@@ -256,7 +257,7 @@ public partial class obj_item_reagent_containers_cup_soda_cans : obj_item_reagen
                 return ITEM_INTERACT_BLOCKING;
 
             tape_color = tape_colors?[1];
-            to_chat(user, span_notice(I18n.T("You wrap [] up in [].", this, tape)));
+            to_chat(user, span_notice(I18n.T(Tx.you_wrap_up_in, this, tape)));
             reset_container_flags();
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
@@ -267,13 +268,13 @@ public partial class obj_item_reagent_containers_cup_soda_cans : obj_item_reagen
 
         if (fuse_timer != null)
         {
-            to_chat(user, span_warning(I18n.T("[] is already lit!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_lit, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         add_fingerprint(user);
         log_bomber(user, "has primed a rigged", this);
-        to_chat(user, span_warning(I18n.T("You light []'s fuse!", this)));
+        to_chat(user, span_warning(I18n.T(Tx.you_light_s_fuse, this)));
         fuse_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(try_detonate)), rand(2 * SECONDS, 4 * SECONDS), file: "code/modules/reagents/reagent_containers/cups/soda.dm", line: 230);
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
@@ -335,7 +336,7 @@ public partial class obj_item_reagent_containers_cup_soda_cans : obj_item_reagen
             return dot;
 
         Waiting.NoSleep(burst_soda(hit_atom, hide_message: TRUE));
-        visible_message(span_danger(I18n.T("[]'s impact with [] causes it to rupture, spilling everywhere!", this, hit_atom)));
+        visible_message(span_danger(I18n.T(Tx.s_impact_with_causes_it_to_rupture, this, hit_atom)));
         var crushed_can = Dm.@new<obj_item_trash_can>(loc);
         crushed_can.icon_state = icon_state;
         Waiting.NoSleep(moveToNullspace());
@@ -367,7 +368,7 @@ public partial class obj_item_reagent_containers_cup_soda_cans : obj_item_reagen
         if (!Dm.truthy(is_drainable()))
         {
             playsound(this, Dm.resource("sound/items/can/can_shake.ogg"), 50, TRUE);
-            user.visible_message(span_danger(I18n.T("[] shakes []!", user, this)), span_danger(I18n.T("You shake up []!", this)), vision_distance: 2);
+            user.visible_message(span_danger(I18n.T(Tx.shakes, user, this)), span_danger(I18n.T(Tx.you_shake_up, this)), vision_distance: 2);
             fizziness += SODA_FIZZINESS_SHAKE;
             return null;
         }
@@ -382,8 +383,8 @@ public partial class obj_item_reagent_containers_cup_soda_cans : obj_item_reagen
             return dot;
         if (fizziness > 30 && prob(fizziness * 2))
         {
-            Dm.append(ref dot, span_notice(I18n.T("<i>You examine [] closer, and note the following...</i>", this)));
-            Dm.append(ref dot, "\t" + span_warning(I18n.T("You get a menacing aura of fizziness from it...")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_examine_closer_and_note_the_followin, this)));
+            Dm.append(ref dot, "\t" + span_warning(I18n.T(Tx.you_get_a_menacing_aura_of_fizziness)));
         }
         return dot;
     }

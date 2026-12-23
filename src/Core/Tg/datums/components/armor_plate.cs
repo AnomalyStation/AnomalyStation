@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_armor_plate;
 
 namespace Anomaly.Core.Tg;
 
@@ -58,19 +59,19 @@ public partial class datum_component_armor_plate : datum_component
             if (Dm.truthy(amount))
             {
                 if (amount < maxamount)
-                    examine_list.Add(span_notice(I18n.T("Its armor is enhanced with [] [].", amount, upgrade_name)));
+                    examine_list.Add(span_notice(I18n.T(Tx.its_armor_is_enhanced_with, amount, upgrade_name)));
                 else
-                    examine_list.Add(span_notice(I18n.T("It's wearing a fearsome carapace entirely composed of [] - its pilot must be an experienced monster hunter.", upgrade_name)));
+                    examine_list.Add(span_notice(I18n.T(Tx.its_wearing_a_fearsome_carapace_entirely, upgrade_name)));
             }
             else
-                examine_list.Add(span_notice(I18n.T("It has attachment points for strapping monster hide on for added protection.")));
+                examine_list.Add(span_notice(I18n.T(Tx.it_has_attachment_points_for_strapping_m)));
         }
         else
         {
             if (Dm.truthy(amount))
-                examine_list.Add(span_notice(I18n.T("It has been strengthened with []/[] [].", amount, maxamount, upgrade_name)));
+                examine_list.Add(span_notice(I18n.T(Tx.it_has_been_strengthened_with, amount, maxamount, upgrade_name)));
             else
-                examine_list.Add(span_notice(I18n.T("It can be strengthened with up to [] [].", maxamount, upgrade_name)));
+                examine_list.Add(span_notice(I18n.T(Tx.it_can_be_strengthened_with_up_to, maxamount, upgrade_name)));
         }
     }
 
@@ -82,7 +83,7 @@ public partial class datum_component_armor_plate : datum_component
 
         if (amount >= maxamount)
         {
-            to_chat(user, span_warning(I18n.T("You can't improve [] any further!", parent)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_improve_any_further, parent)));
             return;
         }
 
@@ -91,7 +92,7 @@ public partial class datum_component_armor_plate : datum_component
             obj_vehicle_sealed_mecha as_mecha = parent as obj_vehicle_sealed_mecha;
             if (Dm.num(LAZYLEN(as_mecha.equip_by_category[MECHA_ARMOR] as DmList)) >= Dm.num(as_mecha.max_equip_by_category[MECHA_ARMOR]))
             {
-                to_chat(user, span_warning(I18n.T("[] doesn't have any availible armor slots!", as_mecha)));
+                to_chat(user, span_warning(I18n.T(Tx.doesnt_have_any_availible_armor_slots, as_mecha)));
                 return;
             }
         }
@@ -102,7 +103,7 @@ public partial class datum_component_armor_plate : datum_component
         {
             if (Dm.truthy(length(our_upgrade_item.contents)))
             {
-                to_chat(user, span_warning(I18n.T("[] cannot be used for armoring while there's something inside!", our_upgrade_item)));
+                to_chat(user, span_warning(I18n.T(Tx.cannot_be_used_for_armoring_while_theres, our_upgrade_item)));
                 return;
             }
             qdel(our_upgrade_item);
@@ -120,13 +121,13 @@ public partial class datum_component_armor_plate : datum_component
                 target_for_upgrading.name = Dm.text("[] []", upgrade_prefix, target_for_upgrading.name);
                 have_upgraded = TRUE;
             }
-            to_chat(user, span_info(I18n.T("You strengthen [], improving its resistance against attacks.", target_for_upgrading)));
+            to_chat(user, span_info(I18n.T(Tx.you_strengthen_improving_its_resistance, target_for_upgrading)));
             return;
         }
 
         obj_vehicle_sealed_mecha mecha_for_upgrading = target_for_upgrading as obj_vehicle_sealed_mecha;
         mecha_for_upgrading.update_appearance();
-        to_chat(user, span_info(I18n.T("You strengthen [], improving its resistance against attacks.", mecha_for_upgrading)));
+        to_chat(user, span_info(I18n.T(Tx.you_strengthen_improving_its_resistance, mecha_for_upgrading)));
         if (plate_component != null)
             return;
         plate_component = Dm.@new<obj_item_mecha_parts_mecha_equipment_armor_armor_plate>(mecha_for_upgrading);

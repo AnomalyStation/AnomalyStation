@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_machinery__production;
 
 namespace Anomaly.Core.Tg;
 
@@ -78,15 +79,15 @@ public partial class obj_machinery_rnd_production : obj_machinery_rnd
         if (!Dm.truthy(in_range(user, this)) && !isobserver(user))
             return dot;
 
-        Dm.append(ref dot, span_notice(I18n.T("Material usage cost at <b>[]%</b>.", efficiency_coeff * 100)));
-        Dm.append(ref dot, span_notice(I18n.T("Build time at <b>[]%</b>.", efficiency_coeff * 100)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.material_usage_cost_at, efficiency_coeff * 100)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.build_time_at, efficiency_coeff * 100)));
         if (Dm.truthy(drop_direction))
         {
-            Dm.append(ref dot, span_notice(I18n.T("Currently configured to drop printed objects <b>[]</b>.", dir2text(drop_direction))));
-            Dm.append(ref dot, span_notice(I18n.T("[] to reset.", EXAMINE_HINT("Alt-click"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.currently_configured_to_drop_printed_obj, dir2text(drop_direction))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.to_reset, EXAMINE_HINT("Alt-click"))));
         }
         else
-            Dm.append(ref dot, span_notice(I18n.T("[] towards a direction (while next to it) to change drop direction.", EXAMINE_HINT("Drag"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.towards_a_direction_while_next_to_it, EXAMINE_HINT("Drag"))));
         return dot;
     }
 
@@ -146,7 +147,7 @@ public partial class obj_machinery_rnd_production : obj_machinery_rnd
 
         if (design_delta > 0)
         {
-            await say(I18n.T("Received [] new design[].", design_delta, design_delta == 1 ? "" : "s"));
+            await say(I18n.T(Tx.received_new_design, design_delta, design_delta == 1 ? "" : "s"));
             playsound(this, "sound/machines/beep/twobeep_high.ogg", 50, TRUE);
         }
 
@@ -362,7 +363,7 @@ public partial class obj_machinery_rnd_production : obj_machinery_rnd
                 //we use initial(active_power_usage) because higher tier parts will have higher active usage but we have no benifit from it
                 if (!Dm.truthy(await directly_use_energy(ROUND_UP((Dm.num(amount) / MAX_STACK_SIZE) * 0.4f * Dm.initial(GetType(), (obj_machinery m) => m.active_power_usage)))))
                 {
-                    await say(I18n.T("No power to dispense sheets"));
+                    await say(I18n.T(Tx.no_power_to_dispense_sheets));
                     return null;
                 }
 
@@ -374,7 +375,7 @@ public partial class obj_machinery_rnd_production : obj_machinery_rnd
             {
                 if (Dm.truthy(busy))
                 {
-                    await say(I18n.T("Warning: fabricator is busy!"));
+                    await say(I18n.T(Tx.warning_fabricator_is_busy));
                     return null;
                 }
 
@@ -392,12 +393,12 @@ public partial class obj_machinery_rnd_production : obj_machinery_rnd
 
                 if (!(allowed_department_flags == null || Dm.truthy(Dm.bitand(design.departmental_flags, allowed_department_flags))))
                 {
-                    await say(I18n.T("This fabricator does not have the necessary keys to decrypt this design."));
+                    await say(I18n.T(Tx.this_fabricator_does_not_have_the_necess));
                     return FALSE;
                 }
                 if (Dm.truthy(design.build_type) && !Dm.truthy(Dm.bitand(design.build_type, allowed_buildtypes)))
                 {
-                    await say(I18n.T("This fabricator does not have the necessary manipulation systems for this design."));
+                    await say(I18n.T(Tx.this_fabricator_does_not_have_the_necess_2));
                     return FALSE;
                 }
                 // DEVIATION(DV384): the window does not offer a design whose item is inert (update_designs), nor does the act print one.
@@ -418,7 +419,7 @@ public partial class obj_machinery_rnd_production : obj_machinery_rnd
                     return null;
                 if (!await materials.mat_container.has_materials(design.materials, Dm.num(coefficient), Dm.num(print_quantity)))
                 {
-                    await say(I18n.T("Not enough materials to complete prototype[].", Dm.num(print_quantity) > 1 ? "s" : ""));
+                    await say(I18n.T(Tx.not_enough_materials_to_complete_prototy, Dm.num(print_quantity) > 1 ? "s" : ""));
                     return FALSE;
                 }
 
@@ -471,7 +472,7 @@ public partial class obj_machinery_rnd_production : obj_machinery_rnd
 
         if (!Dm.truthy(is_operational))
         {
-            await say(I18n.T("Unable to continue production, power failure."));
+            await say(I18n.T(Tx.unable_to_continue_production_power_fail));
             finalize_build();
             return;
         }
@@ -484,12 +485,12 @@ public partial class obj_machinery_rnd_production : obj_machinery_rnd
             {
                 object charging_wait = my_apc.time_to_charge(charge_per_item);
                 if (charging_wait != null)
-                    await say(I18n.T("Unable to continue production, APC overload. Wait [] and try again.", DisplayTimeText(charging_wait, round_seconds_to: 1)));
+                    await say(I18n.T(Tx.unable_to_continue_production_apc_overlo, DisplayTimeText(charging_wait, round_seconds_to: 1)));
                 else
-                    await say(I18n.T("Unable to continue production, power grid overload."));
+                    await say(I18n.T(Tx.unable_to_continue_production_power_grid));
             }
             else
-                await say(I18n.T("Unable to continue production, no APC in area."));
+                await say(I18n.T(Tx.unable_to_continue_production_no_apc_in));
             finalize_build();
             return;
         }
@@ -504,7 +505,7 @@ public partial class obj_machinery_rnd_production : obj_machinery_rnd
 
         if (!await materials.mat_container.has_materials(design.materials, Dm.num(material_cost_coefficient), is_stack ? Dm.num(items_remaining) : 1))
         {
-            await say(I18n.T("Unable to continue production, missing materials."));
+            await say(I18n.T(Tx.unable_to_continue_production_missing_ma));
             finalize_build();
             return;
         }
@@ -571,14 +572,14 @@ public partial class obj_machinery_rnd_production : obj_machinery_rnd
             return null;
         if (Dm.truthy(busy))
         {
-            balloon_alert(user, I18n.T("busy printing!"));
+            balloon_alert(user, I18n.T(Tx.busy_printing));
             return null;
         }
         float direction = get_dir(this, over_location as atom);
         if (!Dm.truthy(direction))
             return null;
         drop_direction = direction;
-        balloon_alert(user, I18n.T("dropping []", dir2text(drop_direction)));
+        balloon_alert(user, I18n.T(Tx.dropping, dir2text(drop_direction)));
         return null;
     }
 
@@ -589,10 +590,10 @@ public partial class obj_machinery_rnd_production : obj_machinery_rnd
             return CLICK_ACTION_BLOCKING;
         if (Dm.truthy(busy))
         {
-            balloon_alert(user, I18n.T("busy printing!"));
+            balloon_alert(user, I18n.T(Tx.busy_printing));
             return CLICK_ACTION_BLOCKING;
         }
-        balloon_alert(user, I18n.T("drop direction reset"));
+        balloon_alert(user, I18n.T(Tx.drop_direction_reset));
         drop_direction = 0;
         return CLICK_ACTION_SUCCESS;
     }

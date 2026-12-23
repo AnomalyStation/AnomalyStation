@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_pointed_finger_guns;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,13 +28,13 @@ public partial class datum_action_cooldown_spell_pointed_projectile_finger_guns 
             if (Dm.truthy(human_invoker.incapacitated))
             {
                 if (Dm.truthy(feedback))
-                    to_chat(human_invoker, span_warning(I18n.T("You can't properly point your fingers while incapacitated.")));
+                    to_chat(human_invoker, span_warning(I18n.T(Tx.you_cant_properly_point_your_fingers_whi)));
                 return FALSE;
             }
             if (Dm.truthy(human_invoker.get_active_held_item()))
             {
                 if (Dm.truthy(feedback))
-                    to_chat(human_invoker, span_warning(I18n.T("You can't properly fire your finger guns with something in your hand.")));
+                    to_chat(human_invoker, span_warning(I18n.T(Tx.you_cant_properly_fire_your_finger_guns)));
                 return FALSE;
             }
         }

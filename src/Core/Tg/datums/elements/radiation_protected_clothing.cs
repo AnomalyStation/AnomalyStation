@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_radiation_protected_clothing;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,6 +46,6 @@ public partial class datum_element_radiation_protected_clothing : datum_element
     {
         // SIGNAL_HANDLER
 
-        Dm.append(ref examine_text, span_notice(I18n.T("A patch with a hazmat sign on the side suggests it would <b>protect you from radiation</b>.")));
+        Dm.append(ref examine_text, span_notice(I18n.T(Tx.a_patch_with_a_hazmat_sign_on)));
     }
 }

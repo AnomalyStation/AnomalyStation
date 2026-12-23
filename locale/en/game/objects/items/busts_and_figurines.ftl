@@ -1,0 +1,17 @@
+solemn-vow = Solemn Vow
+art-lovers-will-cherish-the-bust-of = Art lovers will cherish the bust of Hippocrates, commemorating a time when medics still thought doing no harm was a good idea.
+you-could-activate-the-bust-in-hand = You could activate the bust in-hand to swear or forswear a Hippocratic Oath... but it seems like somebody decided it was more of a Hippocratic Suggestion. This thing is caked with bits of blood and gore.
+you-can-activate-the-bust-in-hand = You can activate the bust in-hand to swear or forswear a Hippocratic Oath! This has no effects except pacifism or bragging rights. Does not remove other sources of pacifism. Do not eat.
+you-remember-how-the-hippocratic-oath-sp = You remember how the Hippocratic Oath specifies 'my fellow human beings' and realize that it's completely meaningless to you.
+as-you-prepare-yourself-to-swear-the = As you prepare yourself to swear the Oath, you realize that doing so on a blood-caked bust is probably not a good idea.
+youve-sworn-or-forsworn-an-oath-too = You've sworn or forsworn an oath too recently to undo your decisions. The bust looks at you with disgust.
+youve-already-sworn-a-vow-you-start = You've already sworn a vow. You start preparing to rescind it...
+yeah-this-hippopotamus-thing-isnt-workin = Yeah this Hippopotamus thing isn't working out. I quit!
+you-already-dont-want-to-harm-people = You already don't want to harm people, this isn't going to do anything!
+you-remind-yourself-of-the-hippocratic-o = You remind yourself of the Hippocratic Oath's contents and prepare to swear yourself to it...
+i-swear-to-fulfill-to-the-best = I swear to fulfill, to the best of my ability and judgment, this covenant:
+i-will-apply-for-the-benefit-of = I will apply, for the benefit of the sick, all measures that are required, avoiding those twin traps of overtreatment and therapeutic nihilism.
+i-will-remember-that-i-remain-a = I will remember that I remain a member of society, with special obligations to all my fellow human beings, those sound of mind and body as well as the infirm.
+if-i-do-not-violate-this-oath = If I do not violate this oath, may I enjoy life and art, respected while I live and remembered with affection thereafter. May I always act so as to preserve the finest traditions of my calling and may I long experience the joy of healing those who seek my help.
+contentment-understanding-and-purpose-wa = Contentment, understanding, and purpose washes over you as you finish the oath. You consider for a second the concept of harm and shudder.
+you-forget-what-comes-next-like-a = You forget what comes next like a dumbass. The Hippocrates bust looks down on you, disappointed.

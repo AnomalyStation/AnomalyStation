@@ -1,0 +1,17 @@
+its-output-port-is-jammed-and-needs = Its output port is jammed and needs cleaning.
+open-panel-first = open panel first!
+migrated-to-syndienet-2-0 = migrated to syndienet 2.0
+an-image-appears-on-screen-for-a = An image appears on { $a1 } screen for a moment with Ian in the cap of a Syndicate officer.
+enter-a-new-name-for-the-fax = Enter a new name for the fax machine.
+new-fax-name = New Fax Name
+there-is-already-a-fax-machine-with = There is already a fax machine with this name on the network.
+item-already-loaded = item already loaded!
+cleans = { $a1 } cleans \the { $a2 }.
+you-clean = You clean \the { $a1 }.
+starts-to-clean = { $a1 } starts to clean \the { $a2 }.
+you-start-to-clean = You start to clean \the { $a1 }...
+fax-cannot-send-all-above-paper-on = Fax cannot send all above paper on this protected network, sorry.
+destination-port-jammed = destination port jammed
+received-correspondence-from = Received correspondence from { $a1 }.
+s-fax-machine = { $a1 }'s Fax Machine
+fax-machine = { $a1 } Fax Machine

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_reagent_containers_inhaler;
 
 namespace Anomaly.Core.Tg;
 
@@ -66,7 +67,7 @@ public partial class obj_item_inhaler : obj_item
         if (canister == null)
             return dot;
 
-        Dm.append(ref dot, span_blue(I18n.T("It seems to have <b>[]</b> inserted.", canister)));
+        Dm.append(ref dot, span_blue(I18n.T(Tx.it_seems_to_have_inserted, canister)));
         if (!Dm.truthy(show_puffs_left))
             return dot;
 
@@ -75,7 +76,7 @@ public partial class obj_item_inhaler : obj_item
             puffs_left = span_blue(Dm.text("[]", puffs_left));
         else
             puffs_left = span_danger(Dm.text("[]", puffs_left));
-        Dm.append(ref dot, I18n.T("Its rotary display shows its canister can be used [] more times.", puffs_left));
+        Dm.append(ref dot, I18n.T(Tx.its_rotary_display_shows_its_canister_ca, puffs_left));
         return dot;
     }
 
@@ -113,23 +114,23 @@ public partial class obj_item_inhaler : obj_item
         {
             puff_timer = canister.self_administer_delay;
 
-            pre_use_visible_message = span_notice(I18n.T("[] puts [] to [] lips, fingers on the canister...", user, this, user.p_their()));
-            pre_use_self_message = span_notice(I18n.T("You put [] to your lips and put pressure on the canister...", this));
+            pre_use_visible_message = span_notice(I18n.T(Tx.puts_to_lips_fingers_on_the_canister, user, this, user.p_their()));
+            pre_use_self_message = span_notice(I18n.T(Tx.you_put_to_your_lips_and_put, this));
 
-            post_use_visible_message = span_notice(I18n.T("[] takes a puff of []!", user, this));
-            post_use_self_message = span_notice(I18n.T("You take a puff of []!", this));
+            post_use_visible_message = span_notice(I18n.T(Tx.takes_a_puff_of, user, this));
+            post_use_self_message = span_notice(I18n.T(Tx.you_take_a_puff_of, this));
         }
         else
         {
             puff_timer = canister.other_administer_delay;
 
-            pre_use_visible_message = span_warning(I18n.T("[] tries to force [] between []'s lips...", user, this, target_mob));
-            pre_use_self_message = span_notice(I18n.T("You try to put [] to []'s lips...", this, target_mob));
-            pre_use_target_message = span_userdanger(I18n.T("[] tries to force [] between your lips!", user, this));
+            pre_use_visible_message = span_warning(I18n.T(Tx.tries_to_force_between_s_lips, user, this, target_mob));
+            pre_use_self_message = span_notice(I18n.T(Tx.you_try_to_put_to_s_lips, this, target_mob));
+            pre_use_target_message = span_userdanger(I18n.T(Tx.tries_to_force_between_your_lips, user, this));
 
-            post_use_visible_message = span_warning(I18n.T("[] forces [] between []'s lips and pushes the canister down!", user, this, target_mob));
-            post_use_self_message = span_notice(I18n.T("You force [] between []'s lips and press on the canister!", this, target_mob));
-            post_use_target_message = span_userdanger(I18n.T("[] forces [] between your lips and presses on the canister, filling your lungs with aerosol!", user, this));
+            post_use_visible_message = span_warning(I18n.T(Tx.forces_between_s_lips_and_pushes_the, user, this, target_mob));
+            post_use_self_message = span_notice(I18n.T(Tx.you_force_between_s_lips_and_press, this, target_mob));
+            post_use_target_message = span_userdanger(I18n.T(Tx.forces_between_your_lips_and_presses_on, user, this));
         }
 
         if (puff_timer > 0)
@@ -176,18 +177,18 @@ public partial class obj_item_inhaler : obj_item
     {
         if (canister == null)
         {
-            balloon_alert(user, I18n.T("no canister inserted!"));
+            balloon_alert(user, I18n.T(Tx.no_canister_inserted));
             return FALSE;
         }
 
         if (canister.removal_time > 0)
         {
-            balloon_alert(user, I18n.T("removing canister..."));
+            balloon_alert(user, I18n.T(Tx.removing_canister));
             if (!Dm.truthy(await do_after(user, canister.removal_time, this)))
                 return FALSE;
         }
 
-        balloon_alert(user, I18n.T("canister removed"));
+        balloon_alert(user, I18n.T(Tx.canister_removed));
         playsound(this, canister.post_insert_sound, canister.post_insert_volume);
         await set_canister(null, user);
         return null;
@@ -199,16 +200,16 @@ public partial class obj_item_inhaler : obj_item
     {
         if (canister != null)
         {
-            balloon_alert(user, I18n.T("remove the existing canister!"));
+            balloon_alert(user, I18n.T(Tx.remove_the_existing_canister));
             return FALSE;
         }
 
-        balloon_alert(user, I18n.T("inserting canister..."));
+        balloon_alert(user, I18n.T(Tx.inserting_canister));
         playsound(this, new_canister.pre_insert_sound, new_canister.pre_insert_volume);
         if (!Dm.truthy(await do_after(user, new_canister.insertion_time, this)))
             return FALSE;
         playsound(this, new_canister.post_insert_sound, new_canister.post_insert_volume);
-        balloon_alert(user, I18n.T("canister inserted"));
+        balloon_alert(user, I18n.T(Tx.canister_inserted));
         await set_canister(new_canister, user);
 
         return TRUE;
@@ -242,39 +243,39 @@ public partial class obj_item_inhaler : obj_item
         if (canister == null)
         {
             if (!silent)
-                balloon_alert(user, I18n.T("no canister!"));
+                balloon_alert(user, I18n.T(Tx.no_canister));
             return FALSE;
         }
         if (canister.reagents == null || Dm.num(((datum_reagents)canister.reagents).total_volume) <= 0)
         {
             if (!silent)
-                balloon_alert(user, I18n.T("canister is empty!"));
+                balloon_alert(user, I18n.T(Tx.canister_is_empty));
             return FALSE;
         }
         if (!iscarbon(target_mob)) // maybe mix this into a general has mouth check
         {
             if (!silent)
-                balloon_alert(user, I18n.T("not breathing!"));
+                balloon_alert(user, I18n.T(Tx.not_breathing));
             return FALSE;
         }
         mob_living_carbon carbon_target = (mob_living_carbon)target_mob;
         if (Dm.truthy(carbon_target.is_mouth_covered()))
         {
             if (!silent)
-                balloon_alert(user, I18n.T("expose the mouth!"));
+                balloon_alert(user, I18n.T(Tx.expose_the_mouth));
             return FALSE;
         }
         if (HAS_TRAIT(carbon_target, TRAIT_NOBREATH))
         {
             if (!silent)
-                balloon_alert(user, I18n.T("not breathing!"));
+                balloon_alert(user, I18n.T(Tx.not_breathing));
             return FALSE;
         }
         obj_item_organ_lungs lungs = carbon_target.get_organ_slot(ORGAN_SLOT_LUNGS) as obj_item_organ_lungs;
         if (lungs == null || lungs.received_pressure_mult <= 0)
         {
             if (!silent)
-                balloon_alert(user, I18n.T("not breathing!"));
+                balloon_alert(user, I18n.T(Tx.not_breathing));
             return FALSE;
         }
 
@@ -305,13 +306,13 @@ public partial class obj_item_reagent_containers_inhaler_canister : obj_item_rea
     {
         if (!Dm.truthy(((datum_reagents)reagents)?.total_volume))
         {
-            visible_message(span_warning(I18n.T("[] breaks open - but is empty!", this)));
+            visible_message(span_warning(I18n.T(Tx.breaks_open_but_is_empty, this)));
             await base.handle_deconstruct(disassembled);
             return;
         }
 
         await do_chem_smoke(1, this, get_turf(this), carry: (datum_reagents)reagents, log: TRUE);
-        visible_message(span_warning(I18n.T("[] breaks open and sprays its aerosilized contents everywhere!", this)));
+        visible_message(span_warning(I18n.T(Tx.breaks_open_and_sprays_its_aerosilized_c, this)));
         await base.handle_deconstruct(disassembled);
     }
 }

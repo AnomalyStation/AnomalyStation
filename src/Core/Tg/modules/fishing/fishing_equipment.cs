@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_fishing_fishing_equipment;
 
 namespace Anomaly.Core.Tg;
 
@@ -287,7 +288,7 @@ public partial class obj_item_fishing_hook_anomaly : obj_item_fishing_hook
     {
         object dot = await base.examine(user, __extra);
         if (core != null)
-            Dm.append(ref dot, span_info(I18n.T("There's \\a [] slotted into it.", core)));
+            Dm.append(ref dot, span_info(I18n.T(Tx.theres_slotted_into_it, core)));
         return dot;
     }
 
@@ -295,14 +296,14 @@ public partial class obj_item_fishing_hook_anomaly : obj_item_fishing_hook
     public override async DmTask<object> examine_more(mob user = null)
     {
         object dot = await base.examine_more(user);
-        Dm.append(ref dot, I18n.T("&bull; A [] adds a chance for your catch to have its materials altered.", Dm.initial(typeof(obj_item_assembly_signaler_anomaly_dimensional), (atom p) => p.name)));
-        Dm.append(ref dot, I18n.T("&bull; A [] adds a chance for your catch to have its traits or stats altered.", Dm.initial(typeof(obj_item_assembly_signaler_anomaly_bioscrambler), (atom p) => p.name)));
-        Dm.append(ref dot, I18n.T("&bull; A [] adds a chance for your catch to be cooked.", Dm.initial(typeof(obj_item_assembly_signaler_anomaly_pyro), (atom p) => p.name)));
-        Dm.append(ref dot, I18n.T("&bull; A [] adds a chance to catch haunted fish.", Dm.initial(typeof(obj_item_assembly_signaler_anomaly_ectoplasm), (atom p) => p.name)));
-        Dm.append(ref dot, I18n.T("&bull; A [] adds a chance to cause your catches to randomly grow or shrink in size.", Dm.initial(typeof(obj_item_assembly_signaler_anomaly_hallucination), (atom p) => p.name)));
-        Dm.append(ref dot, I18n.T("&bull; A [] reduces the gravity of the bobber, causing it to fall slower.", Dm.initial(typeof(obj_item_assembly_signaler_anomaly_grav), (atom p) => p.name)));
-        Dm.append(ref dot, I18n.T("&bull; A [] reduces the bobber's overall bounciness.", Dm.initial(typeof(obj_item_assembly_signaler_anomaly_vortex), (atom p) => p.name)));
-        Dm.append(ref dot, I18n.T("&bull; Unmentioned cores likely have no unique effect when applied."));
+        Dm.append(ref dot, I18n.T(Tx.a_adds_a_chance_for_your_catch, Dm.initial(typeof(obj_item_assembly_signaler_anomaly_dimensional), (atom p) => p.name)));
+        Dm.append(ref dot, I18n.T(Tx.a_adds_a_chance_for_your_catch_2, Dm.initial(typeof(obj_item_assembly_signaler_anomaly_bioscrambler), (atom p) => p.name)));
+        Dm.append(ref dot, I18n.T(Tx.a_adds_a_chance_for_your_catch_3, Dm.initial(typeof(obj_item_assembly_signaler_anomaly_pyro), (atom p) => p.name)));
+        Dm.append(ref dot, I18n.T(Tx.a_adds_a_chance_to_catch_haunted, Dm.initial(typeof(obj_item_assembly_signaler_anomaly_ectoplasm), (atom p) => p.name)));
+        Dm.append(ref dot, I18n.T(Tx.a_adds_a_chance_to_cause_your, Dm.initial(typeof(obj_item_assembly_signaler_anomaly_hallucination), (atom p) => p.name)));
+        Dm.append(ref dot, I18n.T(Tx.a_reduces_the_gravity_of_the_bobber, Dm.initial(typeof(obj_item_assembly_signaler_anomaly_grav), (atom p) => p.name)));
+        Dm.append(ref dot, I18n.T(Tx.a_reduces_the_bobbers_overall_bounciness, Dm.initial(typeof(obj_item_assembly_signaler_anomaly_vortex), (atom p) => p.name)));
+        Dm.append(ref dot, I18n.T(Tx.unmentioned_cores_likely_have_no_unique));
         return dot;
     }
 
@@ -326,7 +327,7 @@ public partial class obj_item_fishing_hook_anomaly : obj_item_fishing_hook
         else if (core_type == typeof(obj_item_assembly_signaler_anomaly_vortex))
             rod.bounciness_mult *= 0.2f;
         else
-            rod.balloon_alert_to_viewers(I18n.T("no core effect!"), vision_distance: 2);
+            rod.balloon_alert_to_viewers(I18n.T(Tx.no_core_effect), vision_distance: 2);
     }
 
     // tg: code/modules/fishing/fishing_equipment.dm:313
@@ -458,8 +459,8 @@ public partial class obj_item_fishing_hook_anomaly : obj_item_fishing_hook
         Waiting.NoSleep(caught.AddComponent(typeof(datum_component_haunted_item),
             Dm.named("haunt_color", "#52336e"),
             Dm.named("haunt_duration", 6 * MINUTES),
-            Dm.named("spawn_message", span_revenwarning(I18n.T("[] slowly rises upward, flopping menacingly in the air...", caught))),
-            Dm.named("despawn_message", span_revenwarning(I18n.T("[] settles to the floor, looking like a normal fish again...", caught)))));
+            Dm.named("spawn_message", span_revenwarning(I18n.T(Tx.slowly_rises_upward_flopping_menacingly, caught))),
+            Dm.named("despawn_message", span_revenwarning(I18n.T(Tx.settles_to_the_floor_looking_like_a, caught)))));
     }
 
     // tg: code/modules/fishing/fishing_equipment.dm:416
@@ -479,7 +480,7 @@ public partial class obj_item_fishing_hook_anomaly : obj_item_fishing_hook
             return NONE;
         if (core != null)
         {
-            balloon_alert(user, I18n.T("already has a core!"));
+            balloon_alert(user, I18n.T(Tx.already_has_a_core));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(user.is_holding(tool)))
@@ -491,7 +492,7 @@ public partial class obj_item_fishing_hook_anomaly : obj_item_fishing_hook
             await tool.forceMove(this);
 
         core = (obj_item_assembly_signaler_anomaly)tool;
-        balloon_alert(user, I18n.T("core installed"));
+        balloon_alert(user, I18n.T(Tx.core_installed));
         playsound(this, Dm.resource("sound/machines/click.ogg"), 50, TRUE, SILENCED_SOUND_EXTRARANGE);
         update_appearance(UPDATE_OVERLAYS);
         return ITEM_INTERACT_SUCCESS;
@@ -512,7 +513,7 @@ public partial class obj_item_fishing_hook_anomaly : obj_item_fishing_hook
             await core.forceMove(drop_location() as atom);
 
         core = null;
-        balloon_alert(user, I18n.T("core removed"));
+        balloon_alert(user, I18n.T(Tx.core_removed));
         playsound(this, Dm.resource("sound/machines/click.ogg"), 50, TRUE, SILENCED_SOUND_EXTRARANGE);
         update_appearance(UPDATE_OVERLAYS);
         return TRUE;
@@ -564,7 +565,7 @@ public partial class obj_item_fishing_hook_rescue : obj_item_fishing_hook
         if (istype(target_fish_source, typeof(datum_fish_source_chasm)))
             return base.reason_we_cant_fish(target_fish_source);
 
-        return I18n.T("The hook on your fishing rod wasn't meant for traditional fishing, rendering it useless at doing so!");
+        return I18n.T(Tx.the_hook_on_your_fishing_rod_wasnt);
     }
 
     // tg: code/modules/fishing/fishing_equipment.dm:511
@@ -585,7 +586,7 @@ public partial class obj_item_fishing_hook_stabilized : obj_item_fishing_hook
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("While fishing, you can hold the <b>Right</b> Mouse Button to move the bait down, rather than up.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.while_fishing_you_can_hold_the_right)));
         return dot;
     }
 }
@@ -640,7 +641,7 @@ public partial class obj_item_survivalcapsule_fishing : obj_item_survivalcapsule
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         if (held_item == null || held_item == this)
-            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Change fishing spot");
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.change_fishing_spot);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -648,7 +649,7 @@ public partial class obj_item_survivalcapsule_fishing : obj_item_survivalcapsule
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_info(I18n.T("[] to change the selected fishing spot when held.", EXAMINE_HINT(I18n.T("Right-Click")))));
+        Dm.append(ref dot, span_info(I18n.T(Tx.to_change_the_selected_fishing_spot_when, EXAMINE_HINT(I18n.T(Tx.right_click)))));
         return dot;
     }
 
@@ -656,7 +657,7 @@ public partial class obj_item_survivalcapsule_fishing : obj_item_survivalcapsule
     public override async DmTask<object> examine_more(mob user = null)
     {
         object dot = await base.examine_more(user);
-        Dm.append(ref dot, span_tinynotice(I18n.T("A tiny print on the side reads: \"Use a cryptographic sequencer to disable safeties\".")));
+        Dm.append(ref dot, span_tinynotice(I18n.T(Tx.a_tiny_print_on_the_side_reads)));
         return dot;
     }
 
@@ -666,7 +667,7 @@ public partial class obj_item_survivalcapsule_fishing : obj_item_survivalcapsule
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
-        balloon_alert(user, I18n.T("safeties disabled"));
+        balloon_alert(user, I18n.T(Tx.safeties_disabled));
         playsound(this, SFX_SPARKS, 25, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
         await DmTask.CompletedTask;
         return TRUE;
@@ -696,7 +697,7 @@ public partial class obj_item_survivalcapsule_fishing : obj_item_survivalcapsule
             return dot;
         template_id = spot_ids_by_name[choice] as string;
         template = SSmapping.shelter_templates[template_id] as datum_map_template_shelter;
-        to_chat(user, span_notice(I18n.T("You change []'s selected fishing spot to [].", this, choice)));
+        to_chat(user, span_notice(I18n.T(Tx.you_change_s_selected_fishing_spot_to, this, choice)));
         playsound(this, Dm.resource("sound/items/pen_click.ogg"), 20, TRUE, -3);
         return dot;
     }
@@ -716,19 +717,19 @@ public partial class obj_item_survivalcapsule_fishing : obj_item_survivalcapsule
         switch (Dm.str(status))
         {
             case SHELTER_DEPLOY_BAD_AREA:
-                await say(I18n.T("I refuse to deploy in this area."));
+                await say(I18n.T(Tx.i_refuse_to_deploy_in_this_area));
                 break;
             case SHELTER_DEPLOY_BAD_TURFS:
-                await say(I18n.T("The walls are too close! I need []x[] area to deploy.", template.width, template.height));
+                await say(I18n.T(Tx.the_walls_are_too_close_i_need, template.width, template.height));
                 break;
             case SHELTER_DEPLOY_ANCHORED_OBJECTS:
-                await say(I18n.T("Get these anchored objects out of the way! I need []x[] area to deploy.", template.width, template.height));
+                await say(I18n.T(Tx.get_these_anchored_objects_out_of_the, template.width, template.height));
                 break;
             case SHELTER_DEPLOY_BANNED_OBJECTS:
-                await say(I18n.T("Remove all cables and pipes around me in a []x[] area or I won't deploy.", template.width, template.height));
+                await say(I18n.T(Tx.remove_all_cables_and_pipes_around_me, template.width, template.height));
                 break;
             case SHELTER_DEPLOY_OUTSIDE_MAP:
-                await say(I18n.T("For fucks sake, deploy me somewhere less far fatched!"));
+                await say(I18n.T(Tx.for_fucks_sake_deploy_me_somewhere_less));
                 break;
         }
     }
@@ -780,14 +781,14 @@ public partial class obj_item_fish_genegun : obj_item
 
         if (loaded_injector == null)
         {
-            Dm.append(ref dot, span_info(I18n.T("It's currently unloaded. Insert a syringe or fish gene injector.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.its_currently_unloaded_insert_a_syringe)));
             return dot;
         }
-        string info = span_info(I18n.T("It's currently loaded with []. Use it to ", loaded_injector));
+        string info = span_info(I18n.T(Tx.its_currently_loaded_with_use_it_to, loaded_injector));
         if (istype(loaded_injector, typeof(obj_item_reagent_containers_syringe)))
-            info += span_info(I18n.T("[] a gene from a fish or aquatic lifeform.", EXAMINE_HINT(I18n.T("extract"))));
+            info += span_info(I18n.T(Tx.a_gene_from_a_fish_or_aquatic, EXAMINE_HINT(I18n.T(Tx.extract))));
         else
-            info += span_info(I18n.T("[] the gene in a fish or aquatic lifeform.", EXAMINE_HINT(I18n.T("inject"))));
+            info += span_info(I18n.T(Tx.the_gene_in_a_fish_or_aquatic, EXAMINE_HINT(I18n.T(Tx.inject))));
         Dm.append(ref dot, info);
         return dot;
     }
@@ -808,14 +809,14 @@ public partial class obj_item_fish_genegun : obj_item
     {
         if (loaded_injector == null)
         {
-            balloon_alert(user, I18n.T("gene-gun is empty!"));
+            balloon_alert(user, I18n.T(Tx.gene_gun_is_empty));
             return null;
         }
         obj_item loaded = loaded_injector;
         await loaded.forceMove(drop_location() as atom); //this will unset the loaded_injector variable
         if (Dm.truthy(await IsReachableBy(user))) //check that the user can actually reach the loaded injector (telekinesis yadda yadda)
             await user.put_in_hands(loaded);
-        balloon_alert(user, I18n.T("gene-gun unloaded"));
+        balloon_alert(user, I18n.T(Tx.gene_gun_unloaded));
         playsound(this, Dm.resource("sound/items/weapons/gun/general/magazine_remove_full.ogg"), 30, TRUE);
         return null;
     }
@@ -840,20 +841,20 @@ public partial class obj_item_fish_genegun : obj_item
             return NONE;
         if (loaded_injector != null)
         {
-            to_chat(user, span_warning(I18n.T("[] already has [] loaded in it.", this, loaded_injector)));
+            to_chat(user, span_warning(I18n.T(Tx.already_has_loaded_in_it, this, loaded_injector)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (is_syringe && Dm.truthy((item.reagents as datum_reagents).total_volume))
         {
-            to_chat(user, span_warning(I18n.T("[] cannot accept a syringe that isn't empty. Empty it first.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.cannot_accept_a_syringe_that_isnt_empty, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(item, this)))
         {
-            to_chat(user, span_warning(I18n.T("[] is stuck to your hands.", item)));
+            to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hands, item)));
             return ITEM_INTERACT_BLOCKING;
         }
-        to_chat(user, span_info(I18n.T("You load [] into [].", item, this)));
+        to_chat(user, span_info(I18n.T(Tx.you_load_into, item, this)));
         loaded_injector = item;
         update_appearance(UPDATE_ICON);
         playsound(this, Dm.resource("sound/items/weapons/gun/general/magazine_insert_full.ogg"), 30, TRUE);
@@ -867,19 +868,19 @@ public partial class obj_item_fish_genegun : obj_item
             return NONE;
         if (loaded_injector == null)
         {
-            balloon_alert(user, I18n.T("gene-gun is empty!"));
+            balloon_alert(user, I18n.T(Tx.gene_gun_is_empty));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(Dm.bitand(interacting_with.flags_1, HOLOGRAM_1)))
         {
-            to_chat(user, span_warning(I18n.T("[] is incompatible with []", interacting_with, this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_incompatible_with, interacting_with, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         obj_item_fish fish = (obj_item_fish)interacting_with;
         bool is_syringe = istype(loaded_injector, typeof(obj_item_reagent_containers_syringe));
         if (Dm.eq(fish.status, FISH_DEAD))
         {
-            to_chat(user, span_warning(I18n.T("[] cannot [] the deceased [].", this, is_syringe ? I18n.T("extract traits from") : I18n.T("inject traits into"), fish.name)));
+            to_chat(user, span_warning(I18n.T(Tx.cannot_the_deceased, this, is_syringe ? I18n.T(Tx.extract_traits_from) : I18n.T(Tx.inject_traits_into), fish.name)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!is_syringe)
@@ -890,30 +891,30 @@ public partial class obj_item_fish_genegun : obj_item
 
         if (!Dm.truthy(length(fish.fish_traits)))
         {
-            to_chat(user, span_warning(I18n.T("[] has no traits that can be extracted from!", fish)));
+            to_chat(user, span_warning(I18n.T(Tx.has_no_traits_that_can_be_extracted, fish)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         DmList choices = Dm.list();
         foreach (Type trait_type in Dm.each<Type>(fish.fish_traits))
             choices[Dm.initial(trait_type, (datum_fish_trait p) => p.name)] = trait_type;
-        object choice = await tgui_input_list(user, I18n.T("Choose a trait to extract"), I18n.T("Fish Trait Extraction"), choices);
+        object choice = await tgui_input_list(user, I18n.T(Tx.choose_a_trait_to_extract), I18n.T(Tx.fish_trait_extraction), choices);
         if (!Dm.truthy(choice) || QDELETED(fish) || !Dm.truthy(user.is_holding(this)) || !Dm.truthy(await fish.IsReachableBy(user)))
             return ITEM_INTERACT_BLOCKING;
 
         if (!istype(loaded_injector, typeof(obj_item_reagent_containers_syringe))) //The syringe was taken out
         {
-            to_chat(user, span_warning(I18n.T("[] is not loaded with an syringe to extract fish traits with.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_not_loaded_with_an_syringe_to, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.eq(fish.status, FISH_DEAD))
         {
-            to_chat(user, span_warning(I18n.T("[] cannot extract traits from the deceased [].", this, fish.name)));
+            to_chat(user, span_warning(I18n.T(Tx.cannot_extract_traits_from_the_deceased, this, fish.name)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.@in(choices[choice], fish.fish_traits))
         {
-            to_chat(user, span_warning(I18n.T("[] doesn't seem to have the \"[]\" trait anymore.", fish, choice)));
+            to_chat(user, span_warning(I18n.T(Tx.doesnt_seem_to_have_the_trait_anymore, fish, choice)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -923,7 +924,7 @@ public partial class obj_item_fish_genegun : obj_item
         await trait.remove_from_fish(fish);
         loaded_injector = await Dm.new_async<obj_item_fish_gene>(this, chosen_type);
 
-        user.visible_message(span_notice(I18n.T("[] injects [] with [].", user, fish, this)), span_notice(I18n.T("You extract the \"[]\" trait into [].", Dm.initial(chosen_type, (datum_fish_trait p) => p.name), fish)));
+        user.visible_message(span_notice(I18n.T(Tx.injects_with, user, fish, this)), span_notice(I18n.T(Tx.you_extract_the_trait_into, Dm.initial(chosen_type, (datum_fish_trait p) => p.name), fish)));
         if (HAS_TRAIT(fish, TRAIT_FISH_GENEGUNNED))
             await fish.set_status(FISH_DEAD);
         ADD_TRAIT(fish, TRAIT_FISH_GENEGUNNED, TRAIT_GENERIC);
@@ -975,7 +976,7 @@ public partial class obj_item_fish_gene : obj_item
     public override object update_name(float? updates = null)
     {
         object dot = base.update_name(updates);
-        name = I18n.T("fish trait injector ([])", Dm.initial(trait_type, (datum_fish_trait p) => p.name));
+        name = I18n.T(Tx.fish_trait_injector, Dm.initial(trait_type, (datum_fish_trait p) => p.name));
         return dot;
     }
 
@@ -986,13 +987,13 @@ public partial class obj_item_fish_gene : obj_item
             return NONE;
         if (Dm.truthy(Dm.bitand(interacting_with.flags_1, HOLOGRAM_1)))
         {
-            to_chat(user, span_warning(I18n.T("[] is incompatible with []", interacting_with, this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_incompatible_with, interacting_with, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         obj_item_fish fish = (obj_item_fish)interacting_with;
         if (Dm.eq(fish.status, FISH_DEAD))
         {
-            to_chat(user, span_warning(I18n.T("[] cannot inject traits into the deceased [].", this, fish.name)));
+            to_chat(user, span_warning(I18n.T(Tx.cannot_inject_traits_into_the_deceased, this, fish.name)));
             return ITEM_INTERACT_BLOCKING;
         }
         return await inject_into_fish(fish, user, this);
@@ -1005,10 +1006,10 @@ public partial class obj_item_fish_gene : obj_item
         datum_fish_trait trait = GLOB.fish_traits[trait_type] as datum_fish_trait;
         if (!Dm.truthy(await trait.apply_to_fish(fish, initial: FALSE)))
         {
-            to_chat(user, span_warning(I18n.T("You can't inject the \"[]\" trait into []. [] either [] it or [] incompatible with it.", Dm.initial(trait_type, (datum_fish_trait p) => p.name), fish, fish.p_They(), fish.p_have(), fish.p_are())));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_inject_the_trait_into_either, Dm.initial(trait_type, (datum_fish_trait p) => p.name), fish, fish.p_They(), fish.p_have(), fish.p_are())));
             return ITEM_INTERACT_BLOCKING;
         }
-        user.visible_message(span_notice(I18n.T("[] injects [] with [].", user, fish, tool)), span_notice(I18n.T("You inject the \"[]\" trait into [].", Dm.initial(trait_type, (datum_fish_trait p) => p.name), fish)));
+        user.visible_message(span_notice(I18n.T(Tx.injects_with, user, fish, tool)), span_notice(I18n.T(Tx.you_inject_the_trait_into, Dm.initial(trait_type, (datum_fish_trait p) => p.name), fish)));
         qdel(this);
         if (HAS_TRAIT(fish, TRAIT_FISH_GENEGUNNED))
             await fish.set_status(FISH_DEAD);

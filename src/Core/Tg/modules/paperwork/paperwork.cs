@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_paperwork_paperwork;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class obj_item_paperwork : obj_item
     {
         object dot = base.Initialize(mapload, __extra);
 
-        detailed_desc = span_notice(I18n.T("<i>As you sift through the papers, you slowly start to piece together what you're reading.</i>"));
+        detailed_desc = span_notice(I18n.T(Tx.as_you_sift_through_the_papers_you));
         return dot;
     }
 
@@ -47,18 +48,18 @@ public partial class obj_item_paperwork : obj_item
         if (istype(tool, stamp_requested))
         {
             add_stamp();
-            to_chat(user, span_notice(I18n.T("You skim through the papers until you find a field reading 'STAMP HERE', and complete the paperwork.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_skim_through_the_papers_until_you)));
             return ITEM_INTERACT_SUCCESS;
         }
 
         datum_action_item_action_chameleon_change_stamp stamp_action = Dm.locate<datum_action_item_action_chameleon_change_stamp>(tool.actions);
         if (stamp_action == null)
         {
-            to_chat(user, span_warning(I18n.T("You hunt through the papers for somewhere to use [], but can't find anything.", tool)));
+            to_chat(user, span_warning(I18n.T(Tx.you_hunt_through_the_papers_for_somewher, tool)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        to_chat(user, span_notice(I18n.T("[] morphs into the appropriate stamp, which you use to complete the paperwork.", tool)));
+        to_chat(user, span_notice(I18n.T(Tx.morphs_into_the_appropriate_stamp_which, tool)));
         await stamp_action.update_look(stamp_requested as Type);
         add_stamp();
         return ITEM_INTERACT_SUCCESS;
@@ -77,11 +78,11 @@ public partial class obj_item_paperwork : obj_item
             else
             {
                 if (Dm.truthy(stamped))
-                    Dm.append(ref dot, span_info(I18n.T("It looks like these documents have already been stamped. Now they can be returned to Central Command.")));
+                    Dm.append(ref dot, span_info(I18n.T(Tx.it_looks_like_these_documents_have_alrea)));
                 else
                 {
                     object title = stamp_job == null ? null : Dm.initial(stamp_job, (datum_job j) => j.title);
-                    Dm.append(ref dot, span_info(I18n.T("Trying to read through it makes your head spin. Judging by the few words you can make out, this looks like a job for the [].", title)));
+                    Dm.append(ref dot, span_info(I18n.T(Tx.trying_to_read_through_it_makes_your, title)));
                 }
             }
         }
@@ -91,7 +92,7 @@ public partial class obj_item_paperwork : obj_item
     // tg: code/modules/paperwork/paperwork.dm:84
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins insulting the inefficiency of paperwork and bureaucracy. It looks like [] trying to commit suicide!", user, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_insulting_the_inefficiency_of_pap, user, user.p_theyre())));
 
         obj_item_paper new_paper = Dm.@new<obj_item_paper>(get_turf(this));
         turf turf_to_throw_at = get_ranged_target_turf(get_turf(this), pick(GLOB.alldirs)) as turf;
@@ -99,10 +100,10 @@ public partial class obj_item_paperwork : obj_item
 
         obj_item_bodypart BP = user.get_bodypart(pick(BODY_ZONE_HEAD) as string) as obj_item_bodypart;
         if (BP != null && Dm.truthy(await BP.dismember()))
-            new_paper.visible_message(span_alert(I18n.T("The [] launches a sheet of paper, instantly slicing off []'s head!", this, user)));
+            new_paper.visible_message(span_alert(I18n.T(Tx.the_launches_a_sheet_of_paper_instantly, this, user)));
         else
         {
-            user.visible_message(span_suicide(I18n.T("[] panics and starts choking to death!", user)));
+            user.visible_message(span_suicide(I18n.T(Tx.panics_and_starts_choking_to_death, user)));
             return OXYLOSS;
         }
 
@@ -149,10 +150,10 @@ public partial class obj_item_paperwork_cargo : obj_item_paperwork
     {
         object dot = base.Initialize(mapload, __extra);
 
-        detailed_desc += span_info(I18n.T(" The papers are a mess of shipping order paperwork. There's no rhyme or reason to how these documents are sorted at all."));
-        detailed_desc += span_info(I18n.T(" By the looks of it, there's nothing out of the ordinary here besides a high-priority request for a second engine."));
-        detailed_desc += span_info(I18n.T(" The 'priority request reason' field is scribbled out, but a note in the margins reads 'we just want to try two engines, don't worry about it'."));
-        detailed_desc += span_info(I18n.T(" Despite how disorganized the documents are, they're all appropriately filled in. You should probably stamp this."));
+        detailed_desc += span_info(I18n.T(Tx.the_papers_are_a_mess_of_shipping));
+        detailed_desc += span_info(I18n.T(Tx.by_the_looks_of_it_theres_nothing));
+        detailed_desc += span_info(I18n.T(Tx.the_priority_request_reason_field_is_scr));
+        detailed_desc += span_info(I18n.T(Tx.despite_how_disorganized_the_documents_a));
         return dot;
     }
 }
@@ -165,10 +166,10 @@ public partial class obj_item_paperwork_security : obj_item_paperwork
     {
         object dot = base.Initialize(mapload, __extra);
 
-        detailed_desc += span_info(I18n.T(" The stack of documents is related to a civil case being processed by a neighboring installation."));
-        detailed_desc += span_info(I18n.T(" The document requests that you review a conduct report submitted by the lawyer of the station."));
-        detailed_desc += span_info(I18n.T(" The case file details accusations against the station's security department, including misconduct, harassment, an-"));
-        detailed_desc += span_info(I18n.T(" What a bunch of crap, the security team were clearly just doing what they had to. You should probably stamp this."));
+        detailed_desc += span_info(I18n.T(Tx.the_stack_of_documents_is_related_to));
+        detailed_desc += span_info(I18n.T(Tx.the_document_requests_that_you_review_a));
+        detailed_desc += span_info(I18n.T(Tx.the_case_file_details_accusations_agains));
+        detailed_desc += span_info(I18n.T(Tx.what_a_bunch_of_crap_the_security));
         return dot;
     }
 }
@@ -181,10 +182,10 @@ public partial class obj_item_paperwork_service : obj_item_paperwork
     {
         object dot = base.Initialize(mapload, __extra);
 
-        detailed_desc += span_info(I18n.T(" You begin scanning over the document. This is a standard Nanotrasen NT-435Z3 form used for requests to Central Command."));
-        detailed_desc += span_info(I18n.T(" Looks like a nearby station has sent in a MAXIMUM priority request for coal, in seemingly ridiculous quantities."));
-        detailed_desc += span_info(I18n.T(" The reason listed for the request seems to be hastily filled in -- 'Seeking alternative methods to power the station.'"));
-        detailed_desc += span_info(I18n.T(" A MAXIMUM priority request like this is nothing to balk at. You should probably stamp this."));
+        detailed_desc += span_info(I18n.T(Tx.you_begin_scanning_over_the_document_thi));
+        detailed_desc += span_info(I18n.T(Tx.looks_like_a_nearby_station_has_sent));
+        detailed_desc += span_info(I18n.T(Tx.the_reason_listed_for_the_request_seems));
+        detailed_desc += span_info(I18n.T(Tx.a_maximum_priority_request_like_this_is));
         return dot;
     }
 }
@@ -197,10 +198,10 @@ public partial class obj_item_paperwork_medical : obj_item_paperwork
     {
         object dot = base.Initialize(mapload, __extra);
 
-        detailed_desc += span_info(I18n.T(" The stack of documents appears to be a medical report from a nearby station, detailing the autopsy of an unknown xenofauna."));
-        detailed_desc += span_info(I18n.T(" Skipping to the end of the report reveals that the specimen was the station bartender's pet monkey."));
-        detailed_desc += span_info(I18n.T(" The specimen had been exposed to radiation during an 'unrelated incident with the engine', leading to its mutated form."));
-        detailed_desc += span_info(I18n.T(" Regardless, the autopsy results look like they could be useful. You should probably stamp this."));
+        detailed_desc += span_info(I18n.T(Tx.the_stack_of_documents_appears_to_be));
+        detailed_desc += span_info(I18n.T(Tx.skipping_to_the_end_of_the_report));
+        detailed_desc += span_info(I18n.T(Tx.the_specimen_had_been_exposed_to_radiati));
+        detailed_desc += span_info(I18n.T(Tx.regardless_the_autopsy_results_look_like));
         return dot;
     }
 }
@@ -213,10 +214,10 @@ public partial class obj_item_paperwork_engineering : obj_item_paperwork
     {
         object dot = base.Initialize(mapload, __extra);
 
-        detailed_desc += span_info(I18n.T(" These papers are a power output report from a neighboring station. It details the power output and other engineering data regarding the station during a typical shift."));
-        detailed_desc += span_info(I18n.T(" Checking the logs, you notice the energy output and engine temperature spike dramatically, and shortly after, the surrounding department appears to be depressurized by an unknown force."));
-        detailed_desc += span_info(I18n.T(" Clearly the station's engineering department was testing an experimental engine setup, and had to use the air in the nearby rooms to help cool the engine. Totally."));
-        detailed_desc += span_info(I18n.T(" Damn, that's impressive stuff. You should probably stamp this."));
+        detailed_desc += span_info(I18n.T(Tx.these_papers_are_a_power_output_report));
+        detailed_desc += span_info(I18n.T(Tx.checking_the_logs_you_notice_the_energy));
+        detailed_desc += span_info(I18n.T(Tx.clearly_the_stations_engineering_departm));
+        detailed_desc += span_info(I18n.T(Tx.damn_thats_impressive_stuff_you_should_p));
         return dot;
     }
 }
@@ -229,10 +230,10 @@ public partial class obj_item_paperwork_research : obj_item_paperwork
     {
         object dot = base.Initialize(mapload, __extra);
 
-        detailed_desc += span_info(I18n.T(" The documents detail the results of a standard ordnance test that occured on a nearby station."));
-        detailed_desc += span_info(I18n.T(" As you read further, you realize something strange with the results -- The epicenter doesn't seem to be correct."));
-        detailed_desc += span_info(I18n.T(" If your math is correct, this explosion didn't happen at the station's ordnance site, it occured in the station's engine room."));
-        detailed_desc += span_info(I18n.T(" Regardless, they're still perfectly usable test results. You should probably stamp this."));
+        detailed_desc += span_info(I18n.T(Tx.the_documents_detail_the_results_of_a));
+        detailed_desc += span_info(I18n.T(Tx.as_you_read_further_you_realize_somethin));
+        detailed_desc += span_info(I18n.T(Tx.if_your_math_is_correct_this_explosion));
+        detailed_desc += span_info(I18n.T(Tx.regardless_theyre_still_perfectly_usable));
         return dot;
     }
 }
@@ -245,10 +246,10 @@ public partial class obj_item_paperwork_captain : obj_item_paperwork
     {
         object dot = base.Initialize(mapload, __extra);
 
-        detailed_desc += span_info(I18n.T(" The documents are an unsigned correspondence from the captain's desk of a nearby station."));
-        detailed_desc += span_info(I18n.T(" It seems to be a standard check-in message, reporting that the station is functioning at optimal efficiency."));
-        detailed_desc += span_info(I18n.T(" The message repeatedly asserts that the engine is functioning 'perfectly fine' and is generating 'buttloads' of power."));
-        detailed_desc += span_info(I18n.T(" Everything checks out. You should probably stamp this."));
+        detailed_desc += span_info(I18n.T(Tx.the_documents_are_an_unsigned_correspond));
+        detailed_desc += span_info(I18n.T(Tx.it_seems_to_be_a_standard_check));
+        detailed_desc += span_info(I18n.T(Tx.the_message_repeatedly_asserts_that_the));
+        detailed_desc += span_info(I18n.T(Tx.everything_checks_out_you_should_probabl));
         return dot;
     }
 }
@@ -263,7 +264,7 @@ public partial class obj_item_paperwork_photocopy : obj_item_paperwork
     {
         object dot = base.Initialize(mapload, __extra);
 
-        detailed_desc = span_notice(I18n.T("The print job on this paperwork has rendered it almost entirely unreadable."));
+        detailed_desc = span_notice(I18n.T(Tx.the_print_job_on_this_paperwork_has));
         return dot;
     }
 
@@ -275,12 +276,12 @@ public partial class obj_item_paperwork_photocopy : obj_item_paperwork
         if (Dm.truthy(stamped))
         {
             if (Dm.truthy(voided))
-                Dm.append(ref dot, span_notice(I18n.T("It looks like it's been marked as 'VOID' on the front. It's unlikely that anyone will accept these now.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.it_looks_like_its_been_marked_as)));
             else
-                Dm.append(ref dot, span_notice(I18n.T("The stamp on the front appears to be smudged and faded. Central Command will probably still accept these, right?")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.the_stamp_on_the_front_appears_to)));
         }
         else
-            Dm.append(ref dot, span_notice(I18n.T("These appear to just be a photocopy of the original documents.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.these_appear_to_just_be_a_photocopy)));
         return dot;
     }
 
@@ -289,7 +290,7 @@ public partial class obj_item_paperwork_photocopy : obj_item_paperwork
     {
         if (!istype(tool, typeof(obj_item_stamp_void)) || Dm.truthy(stamped) || Dm.truthy(voided))
             return await base.item_interaction(user, tool, modifiers, __extra);
-        to_chat(user, span_notice(I18n.T("You plant the [] firmly onto the front of the documents.", tool)));
+        to_chat(user, span_notice(I18n.T(Tx.you_plant_the_firmly_onto_the_front, tool)));
         stamp_overlay = mutable_appearance(Dm.resource("icons/obj/service/bureaucracy.dmi"), "paper_stamp-void") as mutable_appearance;
         add_overlay(stamp_overlay);
         voided = TRUE;
@@ -308,7 +309,7 @@ public partial class obj_item_paperwork_ancient : obj_item_paperwork
     {
         object dot = base.Initialize(mapload, __extra);
 
-        detailed_desc = span_notice(I18n.T("It's impossible to really tell how old these are or what they're for, but Central Command might appreciate them anyway."));
+        detailed_desc = span_notice(I18n.T(Tx.its_impossible_to_really_tell_how_old));
 
         //Make the ancient paperwork function like one of the main types
         if (Initialize__paperwork_to_use == null)

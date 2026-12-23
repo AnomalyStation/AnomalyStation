@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_pai_software;
 
 namespace Anomaly.Core.Tg;
 
@@ -220,7 +221,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
     {
         if (Dm.truthy(emagged)) // Their master DNA signature is scrambled anyway
         {
-            to_chat(this, span_syndradio(I18n.T("You are not at liberty to do this! All agents are clandestine.")));
+            to_chat(this, span_syndradio(I18n.T(Tx.you_are_not_at_liberty_to_do)));
             return FALSE;
         }
         mob_living_carbon holder = get_holder();
@@ -232,19 +233,19 @@ public partial class mob_living_silicon_pai : mob_living_silicon
             return FALSE;
         }
         balloon_alert(this, "requesting dna sample");
-        if (!Dm.eq(await tgui_alert(holder, I18n.T("[] is requesting a DNA sample from you. Will you allow it to confirm your identity?", this), "Checking DNA", Dm.list("Yes", "No")), "Yes"))
+        if (!Dm.eq(await tgui_alert(holder, I18n.T(Tx.is_requesting_a_dna_sample_from_you, this), "Checking DNA", Dm.list("Yes", "No")), "Yes"))
         {
             balloon_alert(this, "dna sample refused!");
             return FALSE;
         }
-        holder.visible_message(span_notice(I18n.T("[] presses [] thumb against [].", holder, holder.p_their(), this)), span_notice(I18n.T("You press your thumb against [].", this)), span_notice(I18n.T("[] makes a sharp clicking sound as it extracts DNA material from [].", this, holder)));
+        holder.visible_message(span_notice(I18n.T(Tx.presses_thumb_against, holder, holder.p_their(), this)), span_notice(I18n.T(Tx.you_press_your_thumb_against, this)), span_notice(I18n.T(Tx.makes_a_sharp_clicking_sound_as_it, this, holder)));
         if (!Dm.truthy(holder.has_dna()))
         {
             balloon_alert(this, "no dna detected!");
             return FALSE;
         }
-        to_chat(this, span_bolddanger(I18n.T("[]'s UE string: []", holder, holder.dna.unique_enzymes)));
-        to_chat(this, span_notice(I18n.T("DNA [] our stored Master's DNA.", Dm.eq(holder.dna.unique_enzymes, master_dna) ? "matches" : "does not match")));
+        to_chat(this, span_bolddanger(I18n.T(Tx.s_ue_string, holder, holder.dna.unique_enzymes)));
+        to_chat(this, span_notice(I18n.T(Tx.dna_our_stored_masters_dna, Dm.eq(holder.dna.unique_enzymes, master_dna) ? "matches" : "does not match")));
         return TRUE;
     }
 

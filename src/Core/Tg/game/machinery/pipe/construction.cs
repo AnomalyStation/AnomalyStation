@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_pipe_construction;
 
 namespace Anomaly.Core.Tg;
 
@@ -177,7 +178,7 @@ public partial class obj_item_pipe : obj_item
             // Only one dense/requires density object per tile, eg connectors/cryo/heater/coolers.
             if (Dm.truthy(Dm.bitand(Dm.bitand(machine.pipe_flags, flags), PIPING_ONE_PER_TURF)))
             {
-                return I18n.T("Something is hogging the tile!");
+                return I18n.T(Tx.something_is_hogging_the_tile);
             }
             // skip checks if we don't overlap layers, either by being on the same layer or by something being on all layers
             if (!Dm.eq(machine.piping_layer, piping_layer) && !Dm.truthy(Dm.bitand(Dm.bitor(machine.pipe_flags, flags), PIPING_ALL_LAYER)))
@@ -196,7 +197,7 @@ public partial class obj_item_pipe : obj_item
                 if (Dm.length(potentially_conflicting_machines) != 1 || !Dm.truthy(try_smart_reconfiguration(machine, our_init_dirs, user, dry)))
                 {
                     // No solutions found
-                    return I18n.T("There is already a pipe at that location!");
+                    return I18n.T(Tx.there_is_already_a_pipe_at_that);
                 }
             }
         }
@@ -256,9 +257,9 @@ public partial class obj_item_pipe : obj_item
 
         wrench.play_tool_sound(this);
         user.visible_message(
-            span_notice(I18n.T("[] fastens \\the [].", user, this)),
-            span_notice(I18n.T("You fasten \\the [].", this)),
-            span_hear(I18n.T("You hear ratcheting.")));
+            span_notice(I18n.T(Tx.fastens, user, this)),
+            span_notice(I18n.T(Tx.you_fasten, this)),
+            span_hear(I18n.T(Tx.you_hear_ratcheting)));
 
         qdel(this);
         _ = dot;
@@ -281,9 +282,9 @@ public partial class obj_item_pipe : obj_item
         {
             Dm.@new<obj_item_sliced_pipe>(drop_location());
             user.visible_message(
-                I18n.T("[] welds \\the [] in two.", user, this),
-                span_notice(I18n.T("You weld \\the [] in two.", this)),
-                span_hear(I18n.T("You hear welding.")));
+                I18n.T(Tx.welds_in_two, user, this),
+                span_notice(I18n.T(Tx.you_weld_in_two, this)),
+                span_hear(I18n.T(Tx.you_hear_welding)));
 
             qdel(this);
         }
@@ -410,7 +411,7 @@ public partial class obj_item_pipe : obj_item
     // tg: code/game/machinery/pipe/construction.dm:421
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] shoves [] in [] mouth and turns it on! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.shoves_in_mouth_and_turns_it_on, user, this, user.p_their(), user.p_theyre())));
         if (iscarbon(user))
         {
             mob_living_carbon C = (mob_living_carbon)user;
@@ -430,8 +431,8 @@ public partial class obj_item_pipe : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("The pipe layer is set to [].", piping_layer)));
-        Dm.append(ref dot, span_notice(I18n.T("You can change the pipe layer by Right-Clicking the device.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_pipe_layer_is_set_to, piping_layer)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_change_the_pipe_layer_by)));
         return dot;
     }
 
@@ -443,7 +444,7 @@ public partial class obj_item_pipe : obj_item
             return dot;
         float layer_to_set = (piping_layer >= PIPING_LAYER_MAX) ? PIPING_LAYER_MIN : (piping_layer + 1);
         set_piping_layer(layer_to_set);
-        balloon_alert(user, I18n.T("pipe layer set to []", piping_layer));
+        balloon_alert(user, I18n.T(Tx.pipe_layer_set_to, piping_layer));
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
     }
 }
@@ -501,7 +502,7 @@ public partial class obj_item_pipe_trinary_flippable : obj_item_pipe_trinary
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("You can flip the device by Right-Clicking it.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_flip_the_device_by_right)));
         return dot;
     }
 
@@ -512,7 +513,7 @@ public partial class obj_item_pipe_trinary_flippable : obj_item_pipe_trinary
         if (Dm.eq(dot, SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN))
             return dot;
         do_a_flip();
-        balloon_alert(user, I18n.T("pipe was flipped"));
+        balloon_alert(user, I18n.T(Tx.pipe_was_flipped));
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
     }
 }
@@ -554,12 +555,12 @@ public partial class obj_item_pipe_meter : obj_item
         }
         if (pipe == null)
         {
-            to_chat(user, span_warning(I18n.T("You need to fasten it to a pipe!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_fasten_it_to_a)));
             return TRUE;
         }
         Dm.@new<obj_machinery_meter>(loc, piping_layer);
         tool.play_tool_sound(this);
-        to_chat(user, span_notice(I18n.T("You fasten the meter to the pipe.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_fasten_the_meter_to_the_pipe)));
         qdel(this);
         return dot;
     }
@@ -574,13 +575,13 @@ public partial class obj_item_pipe_meter : obj_item
 
         if (!isturf(loc))
         {
-            to_chat(user, span_warning(I18n.T("You need to fasten it to the floor!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_fasten_it_to_the)));
             return TRUE;
         }
 
         Dm.@new<obj_machinery_meter_turf>(loc, piping_layer);
         tool.play_tool_sound(this);
-        to_chat(user, span_notice(I18n.T("You fasten the meter to \\the [].", loc)));
+        to_chat(user, span_notice(I18n.T(Tx.you_fasten_the_meter_to, loc)));
         qdel(this);
         return dot;
     }

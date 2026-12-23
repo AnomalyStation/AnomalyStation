@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_decals_cleanable_food;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,7 +42,7 @@ public partial class obj_effect_decal_cleanable_food_salt : obj_effect_decal_cle
     {
         object dot = base.Bumped(bumped_atom);
         if (Dm.truthy(is_species(bumped_atom, typeof(datum_species_snail))))
-            to_chat(bumped_atom, span_danger(I18n.T("Your path is obstructed by [].", span_phobia(I18n.T("salt")))));
+            to_chat(bumped_atom, span_danger(I18n.T(Tx.your_path_is_obstructed_by, span_phobia(I18n.T(Tx.salt)))));
         return dot;
     }
 

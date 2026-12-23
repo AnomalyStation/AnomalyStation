@@ -12,6 +12,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_wolves_among_sheep;
 
 namespace Anomaly.Core.Tg;
 
@@ -81,7 +82,7 @@ public partial class datum_action_cooldown_spell_wolves_among_sheep : datum_acti
             if (Dm.num(get_dist(owner, nearby_arena)) <= 25)
             {
                 if (Dm.truthy(feedback))
-                    owner.balloon_alert(owner, I18n.T("another arena nearby!"));
+                    owner.balloon_alert(owner, I18n.T(Tx.another_arena_nearby));
                 return FALSE;
             }
         }
@@ -255,8 +256,8 @@ public partial class datum_proximity_monitor_advanced_heretic_arena : datum_prox
                 var new_blade = Dm.@new<obj_item_melee_sickly_blade_training>(get_turf(human_in_range));
                 Dm.append(welfare_blades, new_blade);
                 Waiting.Detach(human_in_range.put_in_hands(new_blade));
-                to_chat(human_in_range, span_boldbig(I18n.T("Escape is impossible. The only way out is to defeat another participant in this battle to the death.")));
-                human_in_range.balloon_alert(human_in_range, I18n.T("start killing!"));
+                to_chat(human_in_range, span_boldbig(I18n.T(Tx.escape_is_impossible_the_only_way_out)));
+                human_in_range.balloon_alert(human_in_range, I18n.T(Tx.start_killing));
             }
             await human_in_range.apply_status_effect(typeof(datum_status_effect_arena_tracker));
             RegisterSignal(human_in_range, COMSIG_CAN_Z_MOVE, nameof(on_try_z_move));
@@ -277,8 +278,8 @@ public partial class datum_proximity_monitor_advanced_heretic_arena : datum_prox
             mob.remove_traits(given_immunities, HERETIC_ARENA_TRAIT);
             mob.remove_status_effect(typeof(datum_status_effect_arena_tracker));
             UnregisterSignal(mob, Dm.list(COMSIG_CAN_Z_MOVE, COMSIG_LADDER_TRAVEL, COMSIG_MOVABLE_PRE_MOVE, COMSIG_MOVABLE_POST_TELEPORT));
-            to_chat(mob, span_boldbig(I18n.T("Your bloodlust is sated.")));
-            mob.balloon_alert(mob, I18n.T("escape the arena!"));
+            to_chat(mob, span_boldbig(I18n.T(Tx.your_bloodlust_is_sated)));
+            mob.balloon_alert(mob, I18n.T(Tx.escape_the_arena));
         }
         foreach (turf to_restore in Dm.each<turf>(border_walls))
             Waiting.NoSleep(to_restore.ChangeTurf(border_walls[to_restore] as Type));
@@ -378,7 +379,7 @@ public partial class turf_closed_indestructible_heretic_wall : turf_closed_indes
         var living_mob = (mob_living)bumped_atom;
         var target = get_edge_target_turf(living_mob, Dm.num(get_dir(this, get_step_away(living_mob, this)))) as atom;
         Waiting.NoSleep(living_mob.throw_at(target, 4, 5));
-        to_chat(living_mob, span_userdanger(I18n.T("The wall repels you with tremendous force!")));
+        to_chat(living_mob, span_userdanger(I18n.T(Tx.the_wall_repels_you_with_tremendous_forc)));
         return dot;
     }
 }
@@ -518,9 +519,9 @@ public partial class datum_status_effect_arena_tracker : datum_status_effect
         if (Dm.truthy(arena_victor)) // No need to spam if we've already killed at least 1 person
             return;
         if (IS_HERETIC(owner))
-            to_chat(owner, span_big(span_hypnophrase(I18n.T("The mansus is pleased with your performance, you may leave now."))));
+            to_chat(owner, span_big(span_hypnophrase(I18n.T(Tx.the_mansus_is_pleased_with_your_performa))));
         else
-            to_chat(owner, span_big(span_hypnophrase(I18n.T("You have done well, you may leave now."))));
+            to_chat(owner, span_big(span_hypnophrase(I18n.T(Tx.you_have_done_well_you_may_leave))));
         arena_victor = TRUE;
     }
 }
@@ -540,11 +541,11 @@ public partial class datum_antagonist_heretic_arena_participant : datum_antagoni
     {
         var survive = Dm.@new<datum_objective>();
         survive.owner = owner;
-        survive.explanation_text = I18n.T("You have been trapped in an arena. The only way out is to slaughter someone else. Kill your captor, or betray your friends - the choice is yours.");
+        survive.explanation_text = I18n.T(Tx.you_have_been_trapped_in_an_arena);
         Dm.append(objectives, survive);
         var fight_to_escape = Dm.@new<datum_objective>();
         fight_to_escape.owner = owner;
-        fight_to_escape.explanation_text = I18n.T("Escape is impossible. The only way out is to defeat another participant in this battle to the death. A weapon has been bestowed unto you, granting you a fighting chance, it would be quite a shame were you to attempt to break it.");
+        fight_to_escape.explanation_text = I18n.T(Tx.escape_is_impossible_the_only_way_out_2);
         Dm.append(objectives, fight_to_escape);
         await DmTask.CompletedTask;
     }

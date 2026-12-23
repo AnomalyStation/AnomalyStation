@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_reagents_drinks_alcohol_reagents;
 
 namespace Anomaly.Core.Tg;
 
@@ -106,7 +107,7 @@ public partial class datum_reagent_consumable_ethanol : datum_reagent_consumable
         {
             obj_item_paper paperaffected = (obj_item_paper)exposed_obj;
             paperaffected.clear_paper();
-            to_chat(usr, span_notice(I18n.T("[]'s ink washes away.", paperaffected)));
+            to_chat(usr, span_notice(I18n.T(Tx.s_ink_washes_away, paperaffected)));
         }
         if (istype(exposed_obj, typeof(obj_item_book)))
         {
@@ -114,11 +115,11 @@ public partial class datum_reagent_consumable_ethanol : datum_reagent_consumable
             {
                 obj_item_book affectedbook = (obj_item_book)exposed_obj;
                 affectedbook.book_data.set_content("");
-                exposed_obj.visible_message(span_notice(I18n.T("[]'s writing is washed away by []!", exposed_obj, name)));
+                exposed_obj.visible_message(span_notice(I18n.T(Tx.s_writing_is_washed_away_by, exposed_obj, name)));
             }
             else
             {
-                exposed_obj.visible_message(span_warning(I18n.T("[]'s ink is smeared by [], but doesn't wash away!", exposed_obj, name)));
+                exposed_obj.visible_message(span_warning(I18n.T(Tx.s_ink_is_smeared_by_but_doesnt, exposed_obj, name)));
             }
         }
         return await base.expose_obj(exposed_obj, reac_volume, methods, show_message);
@@ -244,7 +245,7 @@ public partial class datum_reagent_consumable_ethanol_thirteenloko : datum_reage
     {
         await base.overdose_start(affected_mob, metabolization_ratio);
         mob_living drinker = affected_mob;
-        to_chat(drinker, span_userdanger(I18n.T("Your entire body violently jitters as you start to feel queasy. You really shouldn't have drank all of that []!", name)));
+        to_chat(drinker, span_userdanger(I18n.T(Tx.your_entire_body_violently_jitters_as_yo, name)));
         await drinker.set_jitter_if_lower(40 * SECONDS);
         await drinker.Stun(1.5f * SECONDS);
     }
@@ -260,13 +261,13 @@ public partial class datum_reagent_consumable_ethanol_thirteenloko : datum_reage
             if (held_item != null)
             {
                 await drinker.dropItemToGround(held_item);
-                to_chat(drinker, span_notice(I18n.T("Your hands jitter and you drop what you were holding!")));
+                to_chat(drinker, span_notice(I18n.T(Tx.your_hands_jitter_and_you_drop_what)));
                 await drinker.set_jitter_if_lower(20 * SECONDS);
             }
         }
 
         if (SPT_PROB(3.5f, seconds_per_tick))
-            to_chat(drinker, span_notice(Dm.text("[]", pick(I18n.T("You have a really bad headache."), I18n.T("Your eyes hurt."), I18n.T("You find it hard to stay still."), I18n.T("You feel your heart practically beating out of your chest.")))));
+            to_chat(drinker, span_notice(Dm.text("[]", pick(I18n.T(Tx.you_have_a_really_bad_headache), I18n.T(Tx.your_eyes_hurt), I18n.T(Tx.you_find_it_hard_to_stay_still), I18n.T(Tx.you_feel_your_heart_practically_beating)))));
 
         if (SPT_PROB(2.5f, seconds_per_tick) && iscarbon(drinker))
         {
@@ -278,14 +279,14 @@ public partial class datum_reagent_consumable_ethanol_thirteenloko : datum_reage
                 {
                     await eyes.Remove(carbon_drinker);
                     await eyes.forceMove(get_turf(drinker));
-                    to_chat(drinker, span_userdanger(I18n.T("You double over in pain as you feel your eyeballs liquify in your head!")));
+                    to_chat(drinker, span_userdanger(I18n.T(Tx.you_double_over_in_pain_as_you)));
                     await drinker.emote("scream");
                     if (Dm.truthy(await drinker.adjust_brute_loss(15 * Dm.num(metabolization_ratio), updating_health: FALSE, required_bodytype: affected_bodytype)))
                         dot = UPDATE_MOB_HEALTH;
                 }
                 else
                 {
-                    to_chat(drinker, span_userdanger(I18n.T("You scream in terror as you go blind!")));
+                    to_chat(drinker, span_userdanger(I18n.T(Tx.you_scream_in_terror_as_you_go)));
                     if (Dm.truthy(await eyes.apply_organ_damage(eyes.maxHealth)))
                         dot = UPDATE_MOB_HEALTH;
                     await drinker.emote("scream");
@@ -295,7 +296,7 @@ public partial class datum_reagent_consumable_ethanol_thirteenloko : datum_reage
 
         if (SPT_PROB(1.5f, seconds_per_tick) && iscarbon(drinker))
         {
-            drinker.visible_message(span_danger(I18n.T("[] starts having a seizure!", drinker)), span_userdanger(I18n.T("You have a seizure!")));
+            drinker.visible_message(span_danger(I18n.T(Tx.starts_having_a_seizure, drinker)), span_userdanger(I18n.T(Tx.you_have_a_seizure)));
             if (Dm.truthy(await drinker.Unconscious(10 * SECONDS)))
                 dot = UPDATE_MOB_HEALTH;
             await drinker.set_jitter_if_lower(700 * SECONDS);
@@ -304,7 +305,7 @@ public partial class datum_reagent_consumable_ethanol_thirteenloko : datum_reage
         if (SPT_PROB(0.5f, seconds_per_tick) && iscarbon(drinker))
         {
             await drinker.apply_status_effect(typeof(datum_status_effect_heart_attack));
-            to_chat(drinker, span_userdanger(I18n.T("You're pretty sure you just felt your heart stop for a second there..")));
+            to_chat(drinker, span_userdanger(I18n.T(Tx.youre_pretty_sure_you_just_felt_your)));
             drinker.playsound_local(drinker, Dm.resource("sound/effects/singlebeat.ogg"), 100, 0);
         }
         return dot;
@@ -567,8 +568,8 @@ public partial class datum_reagent_consumable_ethanol_brave_bull : datum_reagent
     {
         await base.on_mob_metabolize(affected_mob, __extra);
         mob_living drinker = affected_mob;
-        tough_text = pick(I18n.T("brawny"), I18n.T("tenacious"), I18n.T("tough"), I18n.T("hardy"), I18n.T("sturdy")); //Tuff stuff
-        to_chat(drinker, span_notice(I18n.T("You feel []!", tough_text)));
+        tough_text = pick(I18n.T(Tx.brawny), I18n.T(Tx.tenacious), I18n.T(Tx.tough), I18n.T(Tx.hardy), I18n.T(Tx.sturdy)); //Tuff stuff
+        to_chat(drinker, span_notice(I18n.T(Tx.you_feel, tough_text)));
         drinker.maxHealth += 10; //Brave Bull makes you sturdier, and thus capable of withstanding a tiny bit more punishment.
         drinker.health += 10;
     }
@@ -578,7 +579,7 @@ public partial class datum_reagent_consumable_ethanol_brave_bull : datum_reagent
     {
         await base.on_mob_end_metabolize(affected_mob, metabolization_ratio);
         mob_living drinker = affected_mob;
-        to_chat(drinker, span_notice(I18n.T("You no longer feel [].", tough_text)));
+        to_chat(drinker, span_notice(I18n.T(Tx.you_no_longer_feel, tough_text)));
         drinker.maxHealth -= 10;
         drinker.health = min(drinker.health - 10, drinker.maxHealth); //This can indeed crit you if you're alive solely based on alchol ingestion
     }
@@ -592,7 +593,7 @@ public partial class datum_reagent_consumable_ethanol_tequila_sunrise : datum_re
     {
         await base.on_mob_metabolize(affected_mob, __extra);
         mob_living drinker = affected_mob;
-        to_chat(drinker, span_notice(I18n.T("You feel gentle warmth spread through your body!")));
+        to_chat(drinker, span_notice(I18n.T(Tx.you_feel_gentle_warmth_spread_through_yo)));
         light_holder = Dm.@new<obj_effect>(drinker);
         await light_holder.set_light(3, 0.7f, COLOR_TANGERINE_YELLOW); //Tequila Sunrise makes you radiate dim light, like a sunrise!
     }
@@ -612,7 +613,7 @@ public partial class datum_reagent_consumable_ethanol_tequila_sunrise : datum_re
     public override async DmTask on_mob_end_metabolize(mob_living affected_mob = null, object metabolization_ratio = null)
     {
         await base.on_mob_end_metabolize(affected_mob, metabolization_ratio);
-        to_chat(affected_mob, span_notice(I18n.T("The warmth in your body fades.")));
+        to_chat(affected_mob, span_notice(I18n.T(Tx.the_warmth_in_your_body_fades)));
         QDEL_NULL(ref light_holder);
     }
 }
@@ -701,7 +702,7 @@ public partial class datum_reagent_consumable_ethanol_manly_dorf : datum_reagent
             mob_living_carbon_human potential_dwarf = (mob_living_carbon_human)affected_mob;
             if (HAS_TRAIT(potential_dwarf, TRAIT_DWARF))
             {
-                to_chat(potential_dwarf, span_notice(I18n.T("Now THAT is MANLY!")));
+                to_chat(potential_dwarf, span_notice(I18n.T(Tx.now_that_is_manly)));
                 boozepwr = 50; // will still smash but not as much.
                 dorf_mode = TRUE;
             }
@@ -807,9 +808,9 @@ public partial class datum_reagent_consumable_ethanol_demonsblood : datum_reagen
     {
         turf jaunt_turf = get_turf(jaunter);
         jaunt_turf.visible_message(
-            span_warning(I18n.T("Something prevents [] from entering []!", source, blood)),
-            blind_message: span_notice(I18n.T("You hear a splash and a thud.")));
-        to_chat(jaunter, span_warning(I18n.T("A strange force is blocking [] from entering!", source)));
+            span_warning(I18n.T(Tx.something_prevents_from_entering, source, blood)),
+            blind_message: span_notice(I18n.T(Tx.you_hear_a_splash_and_a_thud)));
+        to_chat(jaunter, span_warning(I18n.T(Tx.a_strange_force_is_blocking_from_enterin, source)));
         return COMPONENT_STOP_CONSUMPTION;
     }
 }
@@ -837,20 +838,20 @@ public partial class datum_reagent_consumable_ethanol_devilskiss : datum_reagent
     public virtual object on_bloodcrawl_consumed(mob_living source = null, datum_action_cooldown_spell_jaunt_bloodcrawl crawl = null, mob_living jaunter = null)
     {
         object dot = COMPONENT_STOP_CONSUMPTION;
-        to_chat(jaunter, span_boldwarning(I18n.T("AAH! THEIR FLESH! IT BURNS!")));
+        to_chat(jaunter, span_boldwarning(I18n.T(Tx.aah_their_flesh_it_burns)));
         Waiting.NoSleep(jaunter.apply_damage(25, BRUTE, wound_bonus: CANT_WOUND));
         foreach (obj_effect_decal_cleanable nearby_blood in Dm.each<obj_effect_decal_cleanable>(range(1, get_turf(source))))
         {
             if (!Dm.truthy(nearby_blood.can_bloodcrawl_in()))
                 continue;
             Waiting.NoSleep(source.forceMove(get_turf(nearby_blood)));
-            source.visible_message(span_warning(I18n.T("[] violently expels []!", nearby_blood, source)));
+            source.visible_message(span_warning(I18n.T(Tx.violently_expels, nearby_blood, source)));
             crawl.exit_blood_effect(source);
             return dot;
         }
         // Fuck it, just eject them, thanks to some split second cleaning
         Waiting.NoSleep(source.forceMove(get_turf(source)));
-        source.visible_message(span_warning(I18n.T("[] appears from nowhere, covered in blood!", source)));
+        source.visible_message(span_warning(I18n.T(Tx.appears_from_nowhere_covered_in_blood, source)));
         crawl.exit_blood_effect(source);
         return dot;
     }
@@ -1112,7 +1113,7 @@ public partial class datum_reagent_consumable_ethanol_neurotoxin : datum_reagent
         {
             need_mob_update += Dm.num(await drinker.adjust_stamina_loss(5 * Dm.num(metabolization_ratio), updating_stamina: FALSE, required_biotype: affected_biotype));
             await drinker.drop_all_held_items();
-            to_chat(drinker, span_notice(I18n.T("You cant feel your hands!")));
+            to_chat(drinker, span_notice(I18n.T(Tx.you_cant_feel_your_hands)));
         }
         if (current_cycle > 6)
         {
@@ -1131,7 +1132,7 @@ public partial class datum_reagent_consumable_ethanol_neurotoxin : datum_reagent
                     {
                         drinker.set_heartattack(TRUE);
                         if (!IS_UNCONSCIOUS_OR_CRIT(drinker))
-                            drinker.visible_message(span_userdanger(I18n.T("[] clutches at [] chest as if [] heart stopped!", drinker, drinker.p_their(), drinker.p_their())));
+                            drinker.visible_message(span_userdanger(I18n.T(Tx.clutches_at_chest_as_if_heart_stopped, drinker, drinker.p_their(), drinker.p_their())));
                     }
                 }
             }
@@ -1282,9 +1283,9 @@ public partial class datum_reagent_consumable_ethanol_bastion_bourbon : datum_re
         need_mob_update += Dm.num(await drinker.adjust_stamina_loss(max(-heal_amt * 5, -20), updating_stamina: FALSE, required_biotype: affected_biotype));
         if (Dm.truthy(need_mob_update))
             await drinker.updatehealth();
-        drinker.visible_message(span_warning(I18n.T("[] shivers with renewed vigor!", drinker)), span_notice(I18n.T("One taste of [] fills you with energy!", LOWER_TEXT(name))));
+        drinker.visible_message(span_warning(I18n.T(Tx.shivers_with_renewed_vigor, drinker)), span_notice(I18n.T(Tx.one_taste_of_fills_you_with_energy, LOWER_TEXT(name))));
         if (!IS_UNCONSCIOUS_OR_CRIT(drinker) && heal_points == 20) //brought us out of softcrit
-            drinker.visible_message(span_danger(I18n.T("[] lurches to [] feet!", drinker, drinker.p_their())), span_boldnotice(I18n.T("Up and at 'em, kid.")));
+            drinker.visible_message(span_danger(I18n.T(Tx.lurches_to_feet, drinker, drinker.p_their())), span_boldnotice(I18n.T(Tx.up_and_at_em_kid)));
     }
 
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1769
@@ -1374,7 +1375,7 @@ public partial class datum_reagent_consumable_ethanol_alexander : datum_reagent_
             {
                 mighty_shield = WEAKREF(the_shield) as datum_weakref;
                 the_shield.block_chance += 10;
-                to_chat(the_human, span_notice(I18n.T("[] appears polished, although you don't recall polishing it.", the_shield)));
+                to_chat(the_human, span_notice(I18n.T(Tx.appears_polished_although_you_dont_recal, the_shield)));
                 break;
             }
         }
@@ -1402,7 +1403,7 @@ public partial class datum_reagent_consumable_ethanol_alexander : datum_reagent_
         if (the_shield != null)
         {
             the_shield.block_chance -= 10;
-            to_chat(drinker, span_notice(I18n.T("You notice [] looks worn again. Weird.", the_shield)));
+            to_chat(drinker, span_notice(I18n.T(Tx.you_notice_looks_worn_again_weird, the_shield)));
             mighty_shield = null;
         }
     }
@@ -1736,7 +1737,7 @@ public partial class datum_reagent_consumable_ethanol_turbo : datum_reagent_cons
         object dot = await base.on_mob_life(affected_mob, seconds_per_tick, metabolization_ratio);
         mob_living_carbon drinker = (mob_living_carbon)affected_mob;
         if (SPT_PROB(2, seconds_per_tick))
-            to_chat(drinker, span_notice(Dm.text("[]", pick(I18n.T("You feel disregard for the rule of law."), I18n.T("You feel pumped!"), I18n.T("Your head is pounding."), I18n.T("Your thoughts are racing..")))));
+            to_chat(drinker, span_notice(Dm.text("[]", pick(I18n.T(Tx.you_feel_disregard_for_the_rule_of), I18n.T(Tx.you_feel_pumped), I18n.T(Tx.your_head_is_pounding), I18n.T(Tx.your_thoughts_are_racing)))));
         if (Dm.truthy(await drinker.adjust_stamina_loss(-0.5f * Dm.num(drinker.get_drunk_amount()) * Dm.num(metabolization_ratio) * Dm.num(seconds_per_tick), updating_stamina: FALSE, required_biotype: affected_biotype)))
             return UPDATE_MOB_HEALTH;
         return dot;
@@ -1767,7 +1768,7 @@ public partial class datum_reagent_consumable_ethanol_old_timer : datum_reagent_
 
                     if (metabolizer.age > 969) //Best not let people get older than this or i might incur G-ds wrath
                     {
-                        metabolizer.visible_message(span_notice(I18n.T("[] becomes older than any man should be.. and crumbles into dust!", metabolizer)));
+                        metabolizer.visible_message(span_notice(I18n.T(Tx.becomes_older_than_any_man_should_be, metabolizer)));
                         await metabolizer.dust(just_ash: FALSE, drop_items: TRUE, force: FALSE);
                     }
                 }
@@ -1852,16 +1853,16 @@ public partial class datum_reagent_consumable_ethanol_pina_olivada : datum_reage
         object dot = await base.on_mob_life(affected_mob, seconds_per_tick, metabolization_ratio);
         mob_living_carbon drinker = (mob_living_carbon)affected_mob;
         if (SPT_PROB(8, seconds_per_tick))
-            drinker.manual_emote(pick(I18n.T("coughs up some oil"), I18n.T("swallows the lump in [] throat", drinker.p_their()), I18n.T("gags"), I18n.T("chokes up a bit")));
+            drinker.manual_emote(pick(I18n.T(Tx.coughs_up_some_oil), I18n.T(Tx.swallows_the_lump_in_throat, drinker.p_their()), I18n.T(Tx.gags), I18n.T(Tx.chokes_up_a_bit)));
         if (SPT_PROB(3, seconds_per_tick))
         {
             // tg: var/static/list/messages (a cache of constant texts): picked from directly
             to_chat(drinker, span_notice((string)pick(
-                I18n.T("A horrible aftertaste coats your mouth."),
-                I18n.T("You feel like you're going to choke on the oil in your throat."),
-                I18n.T("You start to feel some heartburn coming on."),
-                I18n.T("You want to throw up, but you know that nothing can come out due to the clog in your esophagus."),
-                I18n.T("Your throat feels horrible."))));
+                I18n.T(Tx.a_horrible_aftertaste_coats_your_mouth),
+                I18n.T(Tx.you_feel_like_youre_going_to_choke),
+                I18n.T(Tx.you_start_to_feel_some_heartburn_coming),
+                I18n.T(Tx.you_want_to_throw_up_but_you),
+                I18n.T(Tx.your_throat_feels_horrible))));
         }
         return dot;
     }
@@ -2239,7 +2240,7 @@ public partial class datum_reagent_consumable_ethanol_last_word : datum_reagent_
             return;
 
         ADD_TRAIT(drinker, TRAIT_HAD_LAST_WORD, type);
-        to_chat(drinker, span_notice(I18n.T("You take a moment to silently savor your drink...")));
+        to_chat(drinker, span_notice(I18n.T(Tx.you_take_a_moment_to_silently_savor)));
         await drinker.set_silence_if_lower(5 * SECONDS);
         _addtimer(TRAIT_CALLBACK_REMOVE(drinker, TRAIT_HAD_LAST_WORD, type), 300 * SECONDS, file: "code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm", line: 3384);
     }
@@ -2417,7 +2418,7 @@ public partial class datum_reagent_consumable_ethanol_ramp_rager : datum_reagent
     public virtual object on_stamcrit(mob_living drinker = null)
     {
         Waiting.NoSleep(drinker.set_stamina_loss(90, updating_stamina: TRUE));
-        to_chat(drinker, span_message(I18n.T("This can't end like this... Blood rushes away from your head...")));
+        to_chat(drinker, span_message(I18n.T(Tx.this_cant_end_like_this_blood_rushes)));
         volume -= (min(Dm.num(volume), 6));
         return STAMCRIT_CANCELLED;
     }

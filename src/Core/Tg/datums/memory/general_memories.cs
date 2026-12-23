@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_memory_general_memories;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,27 +32,27 @@ public partial class datum_memory_surgery : datum_memory
     // tg: code/datums/memory/general_memories.dm:19
     public override object get_names()
     {
-        return Dm.list(I18n.T("The [] of [] by [].", surgery_type, deuteragonist_name, protagonist_name));
+        return Dm.list(I18n.T(Tx.the_of_by, surgery_type, deuteragonist_name, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:22
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] carefully performing [] on []", protagonist_name, surgery_type, deuteragonist_name),
-            I18n.T("[] using a bone saw on []", protagonist_name, deuteragonist_name),
-            I18n.T("[] being operated on by []", deuteragonist_name, protagonist_name));
+            I18n.T(Tx.carefully_performing_on, protagonist_name, surgery_type, deuteragonist_name),
+            I18n.T(Tx.using_a_bone_saw_on, protagonist_name, deuteragonist_name),
+            I18n.T(Tx.being_operated_on_by, deuteragonist_name, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:29
     public override object get_moods()
     {
         return Dm.list(
-            I18n.T("[] [] after finishing [].", protagonist_name, mood_verb, surgery_type),
-            I18n.T("[] [] as a blood splatter lands on []'s face.", protagonist_name, mood_verb, protagonist_name),
-            I18n.T("[] [] as the [] continues.", protagonist_name, mood_verb, surgery_type),
-            I18n.T("[] [] as they pick apart [].", protagonist_name, mood_verb, deuteragonist_name),
-            I18n.T("[] [] as they tear into [].", protagonist_name, mood_verb, deuteragonist_name));
+            I18n.T(Tx.after_finishing, protagonist_name, mood_verb, surgery_type),
+            I18n.T(Tx.as_a_blood_splatter_lands_on_s, protagonist_name, mood_verb, protagonist_name),
+            I18n.T(Tx.as_the_continues, protagonist_name, mood_verb, surgery_type),
+            I18n.T(Tx.as_they_pick_apart, protagonist_name, mood_verb, deuteragonist_name),
+            I18n.T(Tx.as_they_tear_into, protagonist_name, mood_verb, deuteragonist_name));
     }
 }
 
@@ -61,32 +62,32 @@ public partial class datum_memory_bomb_planted : datum_memory
     // tg: code/datums/memory/general_memories.dm:44
     public override object get_names()
     {
-        return Dm.list(I18n.T("The arming of [] by [].", antagonist_name, protagonist_name));
+        return Dm.list(I18n.T(Tx.the_arming_of_by, antagonist_name, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:47
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] pressing an ominous button, causing [] to begin beeping", protagonist_name, antagonist_name),
-            I18n.T("[] slapping down []", protagonist_name, antagonist_name),
-            I18n.T("[] being armed by []", antagonist_name, protagonist_name));
+            I18n.T(Tx.pressing_an_ominous_button_causing_to_be, protagonist_name, antagonist_name),
+            I18n.T(Tx.slapping_down, protagonist_name, antagonist_name),
+            I18n.T(Tx.being_armed_by, antagonist_name, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:54
     public override object get_moods()
     {
         return Dm.list(
-            I18n.T("[] [] and begins to walk away from it.", protagonist_name, mood_verb),
-            I18n.T("[] [] as it begins to tick.", protagonist_name, mood_verb),
-            I18n.T("[] [] with it winding down.", protagonist_name, mood_verb),
-            I18n.T("beep... beep... [] [].", protagonist_name, mood_verb));
+            I18n.T(Tx.and_begins_to_walk_away_from_it, protagonist_name, mood_verb),
+            I18n.T(Tx.as_it_begins_to_tick, protagonist_name, mood_verb),
+            I18n.T(Tx.with_it_winding_down, protagonist_name, mood_verb),
+            I18n.T(Tx.beep_beep, protagonist_name, mood_verb));
     }
 
     // tg: code/datums/memory/general_memories.dm:62
     public override object get_happy_moods()
     {
-        return Dm.list(I18n.T("feels too cool to look at []", antagonist_name));
+        return Dm.list(I18n.T(Tx.feels_too_cool_to_look_at, antagonist_name));
     }
 }
 
@@ -112,26 +113,26 @@ public partial class datum_memory_high_five : datum_memory
     // tg: code/datums/memory/general_memories.dm:93
     public override object get_names()
     {
-        return Dm.list(I18n.T("The [] between [] and [].", high_five_type, protagonist_name, deuteragonist_name));
+        return Dm.list(I18n.T(Tx.the_between_and, high_five_type, protagonist_name, deuteragonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:96
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] and [] having a legendary []", protagonist_name, deuteragonist_name, high_five_type),
-            I18n.T("[] giving [] a []", protagonist_name, deuteragonist_name, high_five_type),
-            I18n.T("[] and [] giving each other a []", protagonist_name, deuteragonist_name, high_five_type));
+            I18n.T(Tx.and_having_a_legendary, protagonist_name, deuteragonist_name, high_five_type),
+            I18n.T(Tx.giving_a, protagonist_name, deuteragonist_name, high_five_type),
+            I18n.T(Tx.and_giving_each_other_a, protagonist_name, deuteragonist_name, high_five_type));
     }
 
     // tg: code/datums/memory/general_memories.dm:103
     public override object get_moods()
     {
         return Dm.list(
-            I18n.T("[] [] as the [] connects.", protagonist_name, mood_verb, high_five_type),
-            I18n.T("[] [] at all the compatriotism going on.", protagonist_name, mood_verb),
-            I18n.T("What a []! [] [].", high_five_type, protagonist_name, mood_verb),
-            I18n.T("Wow! [] []!", protagonist_name, mood_verb));
+            I18n.T(Tx.as_the_connects, protagonist_name, mood_verb, high_five_type),
+            I18n.T(Tx.at_all_the_compatriotism_going_on, protagonist_name, mood_verb),
+            I18n.T(Tx.what_a, high_five_type, protagonist_name, mood_verb),
+            I18n.T(Tx.wow, protagonist_name, mood_verb));
     }
 }
 
@@ -141,15 +142,15 @@ public partial class datum_memory_was_cyborged : datum_memory
     // tg: code/datums/memory/general_memories.dm:117
     public override object get_names()
     {
-        return Dm.list(I18n.T("The borging of [].", protagonist_name));
+        return Dm.list(I18n.T(Tx.the_borging_of, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:120
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] having their brain put into a robot", protagonist_name),
-            I18n.T("[] getting turned into a bucket of bolts", protagonist_name));
+            I18n.T(Tx.having_their_brain_put_into_a_robot, protagonist_name),
+            I18n.T(Tx.getting_turned_into_a_bucket_of_bolts, protagonist_name));
     }
 }
 
@@ -159,17 +160,17 @@ public partial class datum_memory_witnessed_death : datum_memory
     // tg: code/datums/memory/general_memories.dm:132
     public override object get_names()
     {
-        return Dm.list(I18n.T("The death of [].", protagonist_name));
+        return Dm.list(I18n.T(Tx.the_death_of, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:135
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] having perished", protagonist_name),
-            I18n.T("[] seizing up and falling limp, their eyes appearing dead and lifeless", protagonist_name),
-            I18n.T("[]'s heart stopping", protagonist_name),
-            I18n.T("the death of []", protagonist_name));
+            I18n.T(Tx.having_perished, protagonist_name),
+            I18n.T(Tx.seizing_up_and_falling_limp_their_eyes, protagonist_name),
+            I18n.T(Tx.s_heart_stopping, protagonist_name),
+            I18n.T(Tx.the_death_of_2, protagonist_name));
     }
 }
 
@@ -179,24 +180,24 @@ public partial class datum_memory_witnessed_creampie : datum_memory
     // tg: code/datums/memory/general_memories.dm:149
     public override object get_names()
     {
-        return Dm.list(I18n.T("The creaming of [].", protagonist_name));
+        return Dm.list(I18n.T(Tx.the_creaming_of, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:152
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[]'s face being covered in cream", protagonist_name),
-            I18n.T("[] getting cream-pied", protagonist_name));
+            I18n.T(Tx.s_face_being_covered_in_cream, protagonist_name),
+            I18n.T(Tx.getting_cream_pied, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:158
     public override object get_moods()
     {
         return Dm.list(
-            I18n.T("[] [] as the cream drips off their face", protagonist_name, mood_verb),
-            I18n.T("[] [] because of their now expanded laundry task.", protagonist_name, mood_verb),
-            I18n.T("[] [] as they lick off some of the pie", protagonist_name, mood_verb));
+            I18n.T(Tx.as_the_cream_drips_off_their_face, protagonist_name, mood_verb),
+            I18n.T(Tx.because_of_their_now_expanded_laundry_ta, protagonist_name, mood_verb),
+            I18n.T(Tx.as_they_lick_off_some_of_the, protagonist_name, mood_verb));
     }
 }
 
@@ -206,24 +207,24 @@ public partial class datum_memory_witnessed_inking : datum_memory
     // tg: code/datums/memory/general_memories.dm:171
     public override object get_names()
     {
-        return Dm.list(I18n.T("The inking of [].", protagonist_name));
+        return Dm.list(I18n.T(Tx.the_inking_of, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:174
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[]'s face being covered in squid ink", protagonist_name),
-            I18n.T("[] getting squid-inked", protagonist_name));
+            I18n.T(Tx.s_face_being_covered_in_squid_ink, protagonist_name),
+            I18n.T(Tx.getting_squid_inked, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:180
     public override object get_moods()
     {
         return Dm.list(
-            I18n.T("[] [] as ink drips off their face", protagonist_name, mood_verb),
-            I18n.T("[] [] because of their now expanded laundry task.", protagonist_name, mood_verb),
-            I18n.T("[] [] as they wipe the ink off their face.", protagonist_name, mood_verb));
+            I18n.T(Tx.as_ink_drips_off_their_face, protagonist_name, mood_verb),
+            I18n.T(Tx.because_of_their_now_expanded_laundry_ta, protagonist_name, mood_verb),
+            I18n.T(Tx.as_they_wipe_the_ink_off_their, protagonist_name, mood_verb));
     }
 }
 
@@ -233,30 +234,30 @@ public partial class datum_memory_was_slipped : datum_memory
     // tg: code/datums/memory/general_memories.dm:193
     public override object get_names()
     {
-        return Dm.list(I18n.T("The slipping of [].", protagonist_name));
+        return Dm.list(I18n.T(Tx.the_slipping_of, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:196
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] not being able to keep standing when faced with []", protagonist_name, antagonist_name),
-            I18n.T("[] tumbling right over []", protagonist_name, antagonist_name),
-            I18n.T("[] which took [] down a notch", antagonist_name, protagonist_name));
+            I18n.T(Tx.not_being_able_to_keep_standing_when, protagonist_name, antagonist_name),
+            I18n.T(Tx.tumbling_right_over, protagonist_name, antagonist_name),
+            I18n.T(Tx.which_took_down_a_notch, antagonist_name, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:203
     public override object get_moods()
     {
         return Dm.list(
-            I18n.T("[] [] as they crawl up from the ground.", protagonist_name, mood_verb),
-            I18n.T("[] [] while on the ground.", protagonist_name, mood_verb));
+            I18n.T(Tx.as_they_crawl_up_from_the_ground, protagonist_name, mood_verb),
+            I18n.T(Tx.while_on_the_ground, protagonist_name, mood_verb));
     }
 
     // tg: code/datums/memory/general_memories.dm:209
     public override object get_sad_moods()
     {
-        return Dm.list(I18n.T("doesn't even want to get up and looks depressed"));
+        return Dm.list(I18n.T(Tx.doesnt_even_want_to_get_up_and));
     }
 
     // tg: code/datums/memory/general_memories.dm:212
@@ -266,7 +267,7 @@ public partial class datum_memory_was_slipped : datum_memory
         if (isturf(character))
         {
             turf place = character as turf;
-            return I18n.T("the [][] []", prob(50) ? I18n.T("perilous ") : "", pick(I18n.T("wet"), I18n.T("lubed"), I18n.T("slippery"), I18n.T("cold")), place.name);
+            return I18n.T(Tx.the, prob(50) ? I18n.T(Tx.perilous) : "", pick(I18n.T(Tx.wet), I18n.T(Tx.lubed), I18n.T(Tx.slippery), I18n.T(Tx.cold)), place.name);
         }
 
         return base.build_story_character(character);
@@ -279,23 +280,23 @@ public partial class datum_memory_lost_spaghetti : datum_memory
     // tg: code/datums/memory/general_memories.dm:226
     public override object get_names()
     {
-        return Dm.list(I18n.T("[]'s spaghetti blunder.", protagonist_name));
+        return Dm.list(I18n.T(Tx.s_spaghetti_blunder, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:229
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[]'s spaghetti pouring out of their pockets", protagonist_name),
-            I18n.T("[]'s pockets not being able to contain their spaghetti", protagonist_name));
+            I18n.T(Tx.s_spaghetti_pouring_out_of_their_pockets, protagonist_name),
+            I18n.T(Tx.s_pockets_not_being_able_to_contain, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:235
     public override object get_moods()
     {
         return Dm.list(
-            I18n.T("[] [] as the spaghetti poured out.", protagonist_name, mood_verb),
-            I18n.T("[] [] as they try to pick up the scraps.", protagonist_name, mood_verb));
+            I18n.T(Tx.as_the_spaghetti_poured_out, protagonist_name, mood_verb),
+            I18n.T(Tx.as_they_try_to_pick_up_the, protagonist_name, mood_verb));
     }
 }
 
@@ -305,23 +306,23 @@ public partial class datum_memory_kissed : datum_memory
     // tg: code/datums/memory/general_memories.dm:249
     public override object get_names()
     {
-        return Dm.list(I18n.T("the kiss blown to []", protagonist_name));
+        return Dm.list(I18n.T(Tx.the_kiss_blown_to, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:252
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[]'s receiving a blown kiss from []", protagonist_name, deuteragonist_name),
-            I18n.T("[] blowing a kiss to []", deuteragonist_name, protagonist_name));
+            I18n.T(Tx.s_receiving_a_blown_kiss_from, protagonist_name, deuteragonist_name),
+            I18n.T(Tx.blowing_a_kiss_to, deuteragonist_name, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:258
     public override object get_moods()
     {
         return Dm.list(
-            I18n.T("[] [] as the kiss lands on their cheek.", protagonist_name, mood_verb),
-            I18n.T("[] [] as it happen.", protagonist_name, mood_verb));
+            I18n.T(Tx.as_the_kiss_lands_on_their_cheek, protagonist_name, mood_verb),
+            I18n.T(Tx.as_it_happen, protagonist_name, mood_verb));
     }
 }
 
@@ -354,24 +355,24 @@ public partial class datum_memory_good_food : datum_memory
     // tg: code/datums/memory/general_memories.dm:281
     public override object get_names()
     {
-        return Dm.list(I18n.T("A delicious [] [] ate", food, protagonist_name));
+        return Dm.list(I18n.T(Tx.a_delicious_ate, food, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:284
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] changing []'s outlook on food", food, protagonist_name),
-            I18n.T("[] is leaving [] round and full", food, protagonist_name),
-            I18n.T("[] leaving a long lasting impression on []", food, protagonist_name),
-            I18n.T("[] enjoying an incredibly good []", protagonist_name, food),
-            I18n.T("[] producing a slice of life anime reaction to eating []", protagonist_name, food));
+            I18n.T(Tx.changing_s_outlook_on_food, food, protagonist_name),
+            I18n.T(Tx.is_leaving_round_and_full, food, protagonist_name),
+            I18n.T(Tx.leaving_a_long_lasting_impression_on, food, protagonist_name),
+            I18n.T(Tx.enjoying_an_incredibly_good, protagonist_name, food),
+            I18n.T(Tx.producing_a_slice_of_life_anime_reaction, protagonist_name, food));
     }
 
     // tg: code/datums/memory/general_memories.dm:293
     public override object get_moods()
     {
-        return Dm.list(I18n.T("[] [] as they take another bite.", protagonist_name, mood_verb));
+        return Dm.list(I18n.T(Tx.as_they_take_another_bite, protagonist_name, mood_verb));
     }
 }
 
@@ -394,23 +395,23 @@ public partial class datum_memory_good_drink : datum_memory
     // tg: code/datums/memory/general_memories.dm:313
     public override object get_names()
     {
-        return Dm.list(I18n.T("a delicious [] [] consumed", drink, protagonist_name));
+        return Dm.list(I18n.T(Tx.a_delicious_consumed, drink, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:316
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] changing []'s outlook on classy drinking", drink, protagonist_name),
-            I18n.T("[] leaving a long lasting impression on []", drink, protagonist_name),
-            I18n.T("[] enjoying an incredibly good []", protagonist_name, drink),
-            I18n.T("[] slurping some tasty []", protagonist_name, drink));
+            I18n.T(Tx.changing_s_outlook_on_classy_drinking, drink, protagonist_name),
+            I18n.T(Tx.leaving_a_long_lasting_impression_on, drink, protagonist_name),
+            I18n.T(Tx.enjoying_an_incredibly_good, protagonist_name, drink),
+            I18n.T(Tx.slurping_some_tasty, protagonist_name, drink));
     }
 
     // tg: code/datums/memory/general_memories.dm:324
     public override object get_moods()
     {
-        return Dm.list(I18n.T("[] [] as they take another sip.", protagonist_name, mood_verb));
+        return Dm.list(I18n.T(Tx.as_they_take_another_sip, protagonist_name, mood_verb));
     }
 }
 
@@ -420,22 +421,22 @@ public partial class datum_memory_was_burning : datum_memory
     // tg: code/datums/memory/general_memories.dm:332
     public override object get_names()
     {
-        return Dm.list(I18n.T("The burning of [].", protagonist_name));
+        return Dm.list(I18n.T(Tx.the_burning_of, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:335
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] bursting into flames", protagonist_name),
-            I18n.T("[] turning into a human torch", protagonist_name),
-            I18n.T("the fire that engulfed []", protagonist_name));
+            I18n.T(Tx.bursting_into_flames, protagonist_name),
+            I18n.T(Tx.turning_into_a_human_torch, protagonist_name),
+            I18n.T(Tx.the_fire_that_engulfed, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:342
     public override object get_moods()
     {
-        return Dm.list(I18n.T("[] [] as their skin melts.", protagonist_name, mood_verb));
+        return Dm.list(I18n.T(Tx.as_their_skin_melts, protagonist_name, mood_verb));
     }
 }
 
@@ -458,24 +459,24 @@ public partial class datum_memory_was_dismembered : datum_memory
     // tg: code/datums/memory/general_memories.dm:362
     public override object get_names()
     {
-        return Dm.list(I18n.T("The loss of []'s [].", protagonist_name, lost_limb));
+        return Dm.list(I18n.T(Tx.the_loss_of_s, protagonist_name, lost_limb));
     }
 
     // tg: code/datums/memory/general_memories.dm:365
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] becoming eligible for handicapped parking", protagonist_name),
-            I18n.T("[]'s [] being shot into the abyss", protagonist_name, lost_limb),
-            I18n.T("[]'s [] flinging away", protagonist_name, lost_limb));
+            I18n.T(Tx.becoming_eligible_for_handicapped_parkin, protagonist_name),
+            I18n.T(Tx.s_being_shot_into_the_abyss, protagonist_name, lost_limb),
+            I18n.T(Tx.s_flinging_away, protagonist_name, lost_limb));
     }
 
     // tg: code/datums/memory/general_memories.dm:372
     public override object get_moods()
     {
         return Dm.list(
-            I18n.T("[] [] after losing [].", protagonist_name, mood_verb, lost_limb),
-            I18n.T("Without [], [] [].", lost_limb, protagonist_name, mood_verb));
+            I18n.T(Tx.after_losing, protagonist_name, mood_verb, lost_limb),
+            I18n.T(Tx.without, lost_limb, protagonist_name, mood_verb));
     }
 }
 
@@ -485,24 +486,24 @@ public partial class datum_memory_pet_died : datum_memory
     // tg: code/datums/memory/general_memories.dm:385
     public override object get_names()
     {
-        return Dm.list(I18n.T("The death of [].", deuteragonist_name));
+        return Dm.list(I18n.T(Tx.the_death_of, deuteragonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:388
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("honoring [], the station's pet", deuteragonist_name),
-            I18n.T("[]'s funeral, which is attended by a group of crew members", deuteragonist_name),
-            I18n.T("a shallow hole, with [] inside", deuteragonist_name));
+            I18n.T(Tx.honoring_the_stations_pet, deuteragonist_name),
+            I18n.T(Tx.s_funeral_which_is_attended_by_a, deuteragonist_name),
+            I18n.T(Tx.a_shallow_hole_with_inside, deuteragonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:395
     public override object get_moods()
     {
         return Dm.list(
-            I18n.T("[] [] without [].", protagonist_name, mood_verb, deuteragonist_name),
-            I18n.T("Without [], [] [].", deuteragonist_name, protagonist_name, mood_verb));
+            I18n.T(Tx.without_2, protagonist_name, mood_verb, deuteragonist_name),
+            I18n.T(Tx.without, deuteragonist_name, protagonist_name, mood_verb));
     }
 }
 
@@ -512,25 +513,25 @@ public partial class datum_memory_revolution_rev_victory : datum_memory
     // tg: code/datums/memory/general_memories.dm:408
     public override object get_names()
     {
-        return Dm.list(I18n.T("The revolution of [] by [].", station_name(), protagonist_name));
+        return Dm.list(I18n.T(Tx.the_revolution_of_by, station_name(), protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:411
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] raising the flag of the revolution over the corpses of the former dictators", protagonist_name),
-            I18n.T("a flag waving above a pile of corpses with [] standing over it", protagonist_name),
-            I18n.T("a poster that says [] with a cross in it, hailing in a new era", station_name()),
-            I18n.T("a statue of the former captain toppled over, with [] next to it", protagonist_name));
+            I18n.T(Tx.raising_the_flag_of_the_revolution_over, protagonist_name),
+            I18n.T(Tx.a_flag_waving_above_a_pile_of, protagonist_name),
+            I18n.T(Tx.a_poster_that_says_with_a_cross, station_name()),
+            I18n.T(Tx.a_statue_of_the_former_captain_toppled, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:419
     public override object get_moods()
     {
         return Dm.list(
-            I18n.T("[] [] at the fall of [].", protagonist_name, mood_verb, station_name()),
-            I18n.T("[] [] at the idea of the new era.", protagonist_name, mood_verb));
+            I18n.T(Tx.at_the_fall_of, protagonist_name, mood_verb, station_name()),
+            I18n.T(Tx.at_the_idea_of_the_new_era, protagonist_name, mood_verb));
     }
 }
 
@@ -540,24 +541,24 @@ public partial class datum_memory_revolution_heads_defeated : datum_memory
     // tg: code/datums/memory/general_memories.dm:431
     public override object get_names()
     {
-        return Dm.list(I18n.T("The defeat of [] at the hands of the revolution", protagonist_name));
+        return Dm.list(I18n.T(Tx.the_defeat_of_at_the_hands_of, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:434
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] fleeing [] in shame due to the success of the revolution", protagonist_name, station_name()),
-            I18n.T("[] looking at a camera feed of rampaging revolutionaries", protagonist_name),
-            I18n.T("a poster with []'s face stratched out", protagonist_name));
+            I18n.T(Tx.fleeing_in_shame_due_to_the_success, protagonist_name, station_name()),
+            I18n.T(Tx.looking_at_a_camera_feed_of_rampaging, protagonist_name),
+            I18n.T(Tx.a_poster_with_s_face_stratched_out, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:441
     public override object get_moods()
     {
         return Dm.list(
-            I18n.T("[] [] at the fall of [].", protagonist_name, mood_verb, station_name()),
-            I18n.T("[] [] at their defeat.", protagonist_name, mood_verb));
+            I18n.T(Tx.at_the_fall_of, protagonist_name, mood_verb, station_name()),
+            I18n.T(Tx.at_their_defeat, protagonist_name, mood_verb));
     }
 }
 
@@ -568,26 +569,26 @@ public partial class datum_memory_revolution_rev_defeat : datum_memory
     public override object get_names()
     {
         return Dm.list(
-            I18n.T("The defeat of [] at the hands of the Nanotrasen", protagonist_name),
-            I18n.T("The end of []'s glorious revolution", protagonist_name));
+            I18n.T(Tx.the_defeat_of_at_the_hands_of_2, protagonist_name),
+            I18n.T(Tx.the_end_of_s_glorious_revolution, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:459
     public override object get_starts()
     {
-        return Dm.list(I18n.T("[] fleeing [] in shame due to the failure of their revolution", protagonist_name, station_name()));
+        return Dm.list(I18n.T(Tx.fleeing_in_shame_due_to_the_failure, protagonist_name, station_name()));
     }
 
     // tg: code/datums/memory/general_memories.dm:462  (tg defines get_moods twice on this type; the later one, :480, wins: rules 7.5)
     public object get_moods__d0()
     {
-        return Dm.list(I18n.T("[] [] at their defeat.", protagonist_name, mood_verb));
+        return Dm.list(I18n.T(Tx.at_their_defeat, protagonist_name, mood_verb));
     }
 
     // tg: code/datums/memory/general_memories.dm:480
     public override object get_moods()
     {
-        return Dm.list(I18n.T("[] [] over the defeat of the revolution by the hands of Nanotrasen.", protagonist_name, mood_verb));
+        return Dm.list(I18n.T(Tx.over_the_defeat_of_the_revolution_by, protagonist_name, mood_verb));
     }
 }
 
@@ -597,15 +598,15 @@ public partial class datum_memory_revolution_heads_victory : datum_memory
     // tg: code/datums/memory/general_memories.dm:471
     public override object get_names()
     {
-        return Dm.list(I18n.T("The success of [] and Nanotrasen over the hateful revolution", protagonist_name));
+        return Dm.list(I18n.T(Tx.the_success_of_and_nanotrasen_over_the, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:474
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] dusting off their hands in victory over the revoution", protagonist_name),
-            I18n.T("the banner of Nanotrasen flying on the bridge of [] with [] proudly beside it", station_name(), protagonist_name));
+            I18n.T(Tx.dusting_off_their_hands_in_victory_over, protagonist_name),
+            I18n.T(Tx.the_banner_of_nanotrasen_flying_on_the, station_name(), protagonist_name));
     }
 }
 
@@ -630,24 +631,24 @@ public partial class datum_memory_received_medal : datum_memory
     // tg: code/datums/memory/general_memories.dm:506
     public override object get_names()
     {
-        return Dm.list(I18n.T("The award ceremony of [] to [].", medal_type, protagonist_name));
+        return Dm.list(I18n.T(Tx.the_award_ceremony_of_to, medal_type, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:509
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] accepting a [] inscribed with \"[]\" from []", protagonist_name, medal_type, medal_text, deuteragonist_name),
-            I18n.T("[] receiving a [] with the inscription \"[]\"", protagonist_name, medal_type, medal_text),
-            I18n.T("a [] with the inscription \"[]\" being awarded to [] by []", medal_type, medal_text, protagonist_name, deuteragonist_name));
+            I18n.T(Tx.accepting_a_inscribed_with_from, protagonist_name, medal_type, medal_text, deuteragonist_name),
+            I18n.T(Tx.receiving_a_with_the_inscription, protagonist_name, medal_type, medal_text),
+            I18n.T(Tx.a_with_the_inscription_being_awarded_to, medal_type, medal_text, protagonist_name, deuteragonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:516
     public override object get_moods()
     {
         return Dm.list(
-            I18n.T("[] [] as they receive their medal.", protagonist_name, mood_verb),
-            I18n.T("[] [] with their newly received award.", protagonist_name, mood_verb));
+            I18n.T(Tx.as_they_receive_their_medal, protagonist_name, mood_verb),
+            I18n.T(Tx.with_their_newly_received_award, protagonist_name, mood_verb));
     }
 }
 
@@ -657,24 +658,24 @@ public partial class datum_memory_megafauna_slayer : datum_memory
     // tg: code/datums/memory/general_memories.dm:528
     public override object get_names()
     {
-        return Dm.list(I18n.T("The slaughter of [].", antagonist_name));
+        return Dm.list(I18n.T(Tx.the_slaughter_of, antagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:531
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] performing the final strike on [], taking it down", protagonist_name, antagonist_name),
-            I18n.T("[] standing with the head of [] in their hand", protagonist_name, antagonist_name),
-            I18n.T("the killing of [], the dangerous megafauna, by []", antagonist_name, protagonist_name));
+            I18n.T(Tx.performing_the_final_strike_on_taking_it, protagonist_name, antagonist_name),
+            I18n.T(Tx.standing_with_the_head_of_in_their, protagonist_name, antagonist_name),
+            I18n.T(Tx.the_killing_of_the_dangerous_megafauna_b, antagonist_name, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:538
     public override object get_moods()
     {
         return Dm.list(
-            I18n.T("[] [] as the blood lust fades from their eyes.", protagonist_name, mood_verb),
-            I18n.T("[] [] as they search the corpse for valuables.", protagonist_name, mood_verb));
+            I18n.T(Tx.as_the_blood_lust_fades_from_their, protagonist_name, mood_verb),
+            I18n.T(Tx.as_they_search_the_corpse_for_valuables, protagonist_name, mood_verb));
     }
 }
 
@@ -684,23 +685,23 @@ public partial class datum_memory_held_at_gunpoint : datum_memory
     // tg: code/datums/memory/general_memories.dm:552
     public override object get_names()
     {
-        return Dm.list(I18n.T("[] being held at gunpoint.", protagonist_name));
+        return Dm.list(I18n.T(Tx.being_held_at_gunpoint, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:555
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] with [] pressed to their skull by []", protagonist_name, antagonist_name, deuteragonist_name),
-            I18n.T("[] whipping out [] and pointing it at []", deuteragonist_name, antagonist_name, protagonist_name));
+            I18n.T(Tx.with_pressed_to_their_skull_by, protagonist_name, antagonist_name, deuteragonist_name),
+            I18n.T(Tx.whipping_out_and_pointing_it_at, deuteragonist_name, antagonist_name, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:561
     public override object get_moods()
     {
         return Dm.list(
-            I18n.T("[] [] as they are faced with the situation.", protagonist_name, mood_verb),
-            I18n.T("[] [] as they stare down []'s barrel.", protagonist_name, mood_verb, antagonist_name));
+            I18n.T(Tx.as_they_are_faced_with_the_situation, protagonist_name, mood_verb),
+            I18n.T(Tx.as_they_stare_down_s_barrel, protagonist_name, mood_verb, antagonist_name));
     }
 }
 
@@ -710,23 +711,23 @@ public partial class datum_memory_won_jackpot : datum_memory
     // tg: code/datums/memory/general_memories.dm:571
     public override object get_names()
     {
-        return Dm.list(I18n.T("[] winning it big.", protagonist_name));
+        return Dm.list(I18n.T(Tx.winning_it_big, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:574
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] hits []'s lever, with money symbols in their eyes.", protagonist_name, deuteragonist_name),
-            I18n.T("[] plays a jingle as [] pulls the lever.", deuteragonist_name, protagonist_name));
+            I18n.T(Tx.hits_s_lever_with_money_symbols_in, protagonist_name, deuteragonist_name),
+            I18n.T(Tx.plays_a_jingle_as_pulls_the_lever, deuteragonist_name, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:580
     public override object get_moods()
     {
         return Dm.list(
-            I18n.T("[] [] as they collect the money from the [].", protagonist_name, mood_verb, deuteragonist_name),
-            I18n.T("[] [] as [] starts spitting out money with a blare.", protagonist_name, mood_verb, deuteragonist_name));
+            I18n.T(Tx.as_they_collect_the_money_from_the, protagonist_name, mood_verb, deuteragonist_name),
+            I18n.T(Tx.as_starts_spitting_out_money_with_a, protagonist_name, mood_verb, deuteragonist_name));
     }
 }
 
@@ -736,15 +737,15 @@ public partial class datum_memory_witness_gib : datum_memory
     // tg: code/datums/memory/general_memories.dm:592
     public override object get_names()
     {
-        return Dm.list(I18n.T("[] exploding into bits.", protagonist_name));
+        return Dm.list(I18n.T(Tx.exploding_into_bits, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:595
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] exploding into little fleshy bits", protagonist_name),
-            I18n.T("[] becoming flesh paste in the blink of an eye", protagonist_name));
+            I18n.T(Tx.exploding_into_little_fleshy_bits, protagonist_name),
+            I18n.T(Tx.becoming_flesh_paste_in_the_blink_of, protagonist_name));
     }
 }
 
@@ -754,24 +755,24 @@ public partial class datum_memory_witness_vendor_crush : datum_memory
     // tg: code/datums/memory/general_memories.dm:608
     public override object get_names()
     {
-        return Dm.list(I18n.T("[] being crushed by [].", protagonist_name, antagonist_name));
+        return Dm.list(I18n.T(Tx.being_crushed_by, protagonist_name, antagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:611
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] being crushed by the []", protagonist_name, antagonist_name),
-            I18n.T("the [] that crashed on top of []", antagonist_name, protagonist_name),
-            I18n.T("the fall of [] onto []", antagonist_name, protagonist_name));
+            I18n.T(Tx.being_crushed_by_the, protagonist_name, antagonist_name),
+            I18n.T(Tx.the_that_crashed_on_top_of, antagonist_name, protagonist_name),
+            I18n.T(Tx.the_fall_of_onto, antagonist_name, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:618
     public override object get_moods()
     {
         return Dm.list(
-            I18n.T("[] [] as they lie under the machine.", protagonist_name, mood_verb),
-            I18n.T("[] [] as a goodie falls out of the [].", protagonist_name, mood_verb, antagonist_name));
+            I18n.T(Tx.as_they_lie_under_the_machine, protagonist_name, mood_verb),
+            I18n.T(Tx.as_a_goodie_falls_out_of_the, protagonist_name, mood_verb, antagonist_name));
     }
 }
 
@@ -781,24 +782,24 @@ public partial class datum_memory_witness_supermatter_dusting : datum_memory
     // tg: code/datums/memory/general_memories.dm:631
     public override object get_names()
     {
-        return Dm.list(I18n.T("The dusting of [] by the [].", protagonist_name, antagonist_name));
+        return Dm.list(I18n.T(Tx.the_dusting_of_by_the, protagonist_name, antagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:634
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] turning into a pile of bones after touching the []", protagonist_name, antagonist_name),
-            I18n.T("The [] turning [] into ash", antagonist_name, protagonist_name),
-            I18n.T("The dusting of [] after they got too close to the []", protagonist_name, antagonist_name));
+            I18n.T(Tx.turning_into_a_pile_of_bones_after, protagonist_name, antagonist_name),
+            I18n.T(Tx.the_turning_into_ash, antagonist_name, protagonist_name),
+            I18n.T(Tx.the_dusting_of_after_they_got_too, protagonist_name, antagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:641
     public override object get_moods()
     {
         return Dm.list(
-            I18n.T("[] [] as they faded way.", protagonist_name, mood_verb),
-            I18n.T("[] [] as they are reduced to atoms.", protagonist_name, mood_verb));
+            I18n.T(Tx.as_they_faded_way, protagonist_name, mood_verb),
+            I18n.T(Tx.as_they_are_reduced_to_atoms, protagonist_name, mood_verb));
     }
 }
 
@@ -828,32 +829,32 @@ public partial class datum_memory_playing_cards : datum_memory
             Dm.append(ref story_players, build_story_character(player));
         }
 
-        this.formatted_players_list = english_list(story_players, nothing_text: I18n.T("no-one"));
+        this.formatted_players_list = english_list(story_players, nothing_text: I18n.T(Tx.no_one));
         await base.New(Dm.forward(__extra, memorizer_mind, protagonist, deuteragonist, antagonist, game, protagonist_held_card, other_players));
     }
 
     // tg: code/datums/memory/general_memories.dm:682
     public override object get_names()
     {
-        return Dm.list(I18n.T("The [] of [] with [].", game, protagonist_name, formatted_players_list));
+        return Dm.list(I18n.T(Tx.the_of_with, game, protagonist_name, formatted_players_list));
     }
 
     // tg: code/datums/memory/general_memories.dm:685
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] waiting for [] to start the []", formatted_players_list, protagonist_name, game),
-            I18n.T("The [] has been setup by []", game, deuteragonist_name),
-            I18n.T("[] starts shuffling the deck for the []", deuteragonist_name, game));
+            I18n.T(Tx.waiting_for_to_start_the, formatted_players_list, protagonist_name, game),
+            I18n.T(Tx.the_has_been_setup_by, game, deuteragonist_name),
+            I18n.T(Tx.starts_shuffling_the_deck_for_the, deuteragonist_name, game));
     }
 
     // tg: code/datums/memory/general_memories.dm:692
     public override object get_moods()
     {
         return Dm.list(
-            I18n.T("[] [] as they hold the [] for the [].", protagonist_name, mood_verb, protagonist_held_card, game),
-            I18n.T("[] [] as they pickup the [].", protagonist_name, mood_verb, protagonist_held_card),
-            I18n.T("[] [] as they put down the [].", protagonist_name, mood_verb, protagonist_held_card));
+            I18n.T(Tx.as_they_hold_the_for_the, protagonist_name, mood_verb, protagonist_held_card, game),
+            I18n.T(Tx.as_they_pickup_the, protagonist_name, mood_verb, protagonist_held_card),
+            I18n.T(Tx.as_they_put_down_the, protagonist_name, mood_verb, protagonist_held_card));
     }
 }
 
@@ -863,23 +864,23 @@ public partial class datum_memory_playing_card_pickup : datum_memory
     // tg: code/datums/memory/general_memories.dm:707
     public override object get_names()
     {
-        return Dm.list(I18n.T("[] tricking [] into playing 52 pickup with [].", protagonist_name, deuteragonist_name, antagonist_name));
+        return Dm.list(I18n.T(Tx.tricking_into_playing_52_pickup_with, protagonist_name, deuteragonist_name, antagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:710
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] tossing the [] at [] spilling cards all over the floor", protagonist_name, antagonist_name, deuteragonist_name),
-            I18n.T("A [] thrown by [] splatters across [] face", antagonist_name, protagonist_name, deuteragonist_name));
+            I18n.T(Tx.tossing_the_at_spilling_cards_all_over, protagonist_name, antagonist_name, deuteragonist_name),
+            I18n.T(Tx.a_thrown_by_splatters_across_face, antagonist_name, protagonist_name, deuteragonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:716
     public override object get_moods()
     {
         return Dm.list(
-            I18n.T("[] [] as they taunt [].", protagonist_name, mood_verb, deuteragonist_name),
-            I18n.T("[] [] as they shamefully pickup the cards.", deuteragonist_name, mood_verb));
+            I18n.T(Tx.as_they_taunt, protagonist_name, mood_verb, deuteragonist_name),
+            I18n.T(Tx.as_they_shamefully_pickup_the_cards, deuteragonist_name, mood_verb));
     }
 }
 
@@ -924,22 +925,22 @@ public partial class datum_memory_witnessed_russian_roulette : datum_memory
     // tg: code/datums/memory/general_memories.dm:755
     public override object get_names()
     {
-        return Dm.list(I18n.T("[] playing a game of russian roulette.", protagonist_name));
+        return Dm.list(I18n.T(Tx.playing_a_game_of_russian_roulette, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:758
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] aiming at their [] right before they pull the trigger.", protagonist_name, aimed_at),
-            I18n.T("The revolver has [] rounds loaded in the chamber.", rounds_loaded),
-            I18n.T("[] is gambling their life as they spin the revolver.", protagonist_name));
+            I18n.T(Tx.aiming_at_their_right_before_they_pull, protagonist_name, aimed_at),
+            I18n.T(Tx.the_revolver_has_rounds_loaded_in_the, rounds_loaded),
+            I18n.T(Tx.is_gambling_their_life_as_they_spin, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:765
     public override object get_moods()
     {
-        return Dm.list(I18n.T("[] [] as they [] the deadly game of roulette.", protagonist_name, mood_verb, result));
+        return Dm.list(I18n.T(Tx.as_they_the_deadly_game_of_roulette, protagonist_name, mood_verb, result));
     }
 }
 
@@ -949,43 +950,43 @@ public partial class datum_memory_heretic_knowledge_ritual : datum_memory
     // tg: code/datums/memory/general_memories.dm:773
     public override object get_names()
     {
-        return Dm.list(I18n.T("[] absorbing boundless knowledge through eldritch research.", protagonist_name));
+        return Dm.list(I18n.T(Tx.absorbing_boundless_knowledge_through_el, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:776
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] laying out a circle of green tar and candles", protagonist_name),
-            I18n.T("multiple books around [] flipping open", protagonist_name),
-            I18n.T("green and purple energy surrounding []", protagonist_name),
-            I18n.T("[], eyes wide open and unblinking, reading a strange book", protagonist_name),
-            I18n.T("a pile of gore and viscera on a complex looking rune"),
-            I18n.T("a wide, strange looking circle, with [] sketching it", protagonist_name));
+            I18n.T(Tx.laying_out_a_circle_of_green_tar, protagonist_name),
+            I18n.T(Tx.multiple_books_around_flipping_open, protagonist_name),
+            I18n.T(Tx.green_and_purple_energy_surrounding, protagonist_name),
+            I18n.T(Tx.eyes_wide_open_and_unblinking_reading_a, protagonist_name),
+            I18n.T(Tx.a_pile_of_gore_and_viscera_on),
+            I18n.T(Tx.a_wide_strange_looking_circle_with_sketc, protagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:786
     public override object get_moods()
     {
-        return Dm.list(I18n.T("[] [] as their hand glows with power.", protagonist_name, mood_verb));
+        return Dm.list(I18n.T(Tx.as_their_hand_glows_with_power, protagonist_name, mood_verb));
     }
 
     // tg: code/datums/memory/general_memories.dm:789
     public override object get_happy_moods()
     {
-        return Dm.list(I18n.T("cackling madly"));
+        return Dm.list(I18n.T(Tx.cackling_madly));
     }
 
     // tg: code/datums/memory/general_memories.dm:792
     public override object get_neutral_moods()
     {
-        return Dm.list(I18n.T("staring blankly with a wide grin"));
+        return Dm.list(I18n.T(Tx.staring_blankly_with_a_wide_grin));
     }
 
     // tg: code/datums/memory/general_memories.dm:795
     public override object get_sad_moods()
     {
-        return Dm.list(I18n.T("cackling insanely"));
+        return Dm.list(I18n.T(Tx.cackling_insanely));
     }
 }
 
@@ -995,22 +996,22 @@ public partial class datum_memory_bomb_defuse_failure : datum_memory
     // tg: code/datums/memory/general_memories.dm:805
     public override object get_names()
     {
-        return Dm.list(I18n.T("[] failing to defuse [].", protagonist_name, antagonist_name));
+        return Dm.list(I18n.T(Tx.failing_to_defuse, protagonist_name, antagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:808
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] cutting the wrong wire on []", protagonist_name, antagonist_name),
-            I18n.T("[] sweating nervously and shielding their face as [] makes a loud noise", protagonist_name, antagonist_name),
-            I18n.T("The clock on [] suddenly jumping to 0 seconds", antagonist_name));
+            I18n.T(Tx.cutting_the_wrong_wire_on, protagonist_name, antagonist_name),
+            I18n.T(Tx.sweating_nervously_and_shielding_their_f, protagonist_name, antagonist_name),
+            I18n.T(Tx.the_clock_on_suddenly_jumping_to_0, antagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:815
     public override object get_moods()
     {
-        return Dm.list(I18n.T("[] [] as they snip a wire on [].", protagonist_name, mood_verb, antagonist_name));
+        return Dm.list(I18n.T(Tx.as_they_snip_a_wire_on, protagonist_name, mood_verb, antagonist_name));
     }
 }
 
@@ -1034,22 +1035,22 @@ public partial class datum_memory_bomb_defuse_success : datum_memory
     // tg: code/datums/memory/general_memories.dm:837
     public override object get_names()
     {
-        return Dm.list(I18n.T("[] successfully defusing [].", protagonist_name, antagonist_name));
+        return Dm.list(I18n.T(Tx.successfully_defusing, protagonist_name, antagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:840
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] cutting the right wire on []", protagonist_name, antagonist_name),
-            I18n.T("[] sweating nervously and shielding their face as [] makes a shrill beep", protagonist_name, antagonist_name),
-            I18n.T("The clock on [] stopping at []", antagonist_name, bomb_time_left));
+            I18n.T(Tx.cutting_the_right_wire_on, protagonist_name, antagonist_name),
+            I18n.T(Tx.sweating_nervously_and_shielding_their_f_2, protagonist_name, antagonist_name),
+            I18n.T(Tx.the_clock_on_stopping_at, antagonist_name, bomb_time_left));
     }
 
     // tg: code/datums/memory/general_memories.dm:847
     public override object get_moods()
     {
-        return Dm.list(I18n.T("[] [] as they snip a wire on [].", protagonist_name, mood_verb, antagonist_name));
+        return Dm.list(I18n.T(Tx.as_they_snip_a_wire_on, protagonist_name, mood_verb, antagonist_name));
     }
 }
 
@@ -1059,15 +1060,15 @@ public partial class datum_memory_helped_up : datum_memory
     // tg: code/datums/memory/general_memories.dm:854
     public override object get_names()
     {
-        return Dm.list(I18n.T("[] gentlemanly helping up [].", protagonist_name, deuteragonist_name));
+        return Dm.list(I18n.T(Tx.gentlemanly_helping_up, protagonist_name, deuteragonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:857
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] helping up []", protagonist_name, deuteragonist_name),
-            I18n.T("[] taking the hand offered graciously by [] to get up", deuteragonist_name, protagonist_name));
+            I18n.T(Tx.helping_up, protagonist_name, deuteragonist_name),
+            I18n.T(Tx.taking_the_hand_offered_graciously_by_to, deuteragonist_name, protagonist_name));
     }
 }
 
@@ -1078,34 +1079,34 @@ public partial class datum_memory_caught_fish : datum_memory
     public override object get_names()
     {
         return Dm.list(
-            I18n.T("[] catching an absolute honker.", protagonist_name),
-            I18n.T("[] caught a [].", protagonist_name, deuteragonist_name));
+            I18n.T(Tx.catching_an_absolute_honker, protagonist_name),
+            I18n.T(Tx.caught_a, protagonist_name, deuteragonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:873
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] reels in the line", protagonist_name),
-            I18n.T("[]'s eye glints, and they begin reeling", protagonist_name),
-            I18n.T("in a fishing trance, [] catches something", protagonist_name),
-            I18n.T("[] begins battle with a fish", protagonist_name),
-            I18n.T("a whole lot of fishing going on"));
+            I18n.T(Tx.reels_in_the_line, protagonist_name),
+            I18n.T(Tx.s_eye_glints_and_they_begin_reeling, protagonist_name),
+            I18n.T(Tx.in_a_fishing_trance_catches_something, protagonist_name),
+            I18n.T(Tx.begins_battle_with_a_fish, protagonist_name),
+            I18n.T(Tx.a_whole_lot_of_fishing_going_on));
     }
 
     // tg: code/datums/memory/general_memories.dm:882
     public override object get_moods()
     {
         return Dm.list(
-            I18n.T("[] [] as a [] flies out of the water!", protagonist_name, mood_verb, deuteragonist_name),
-            I18n.T("[] [] as they catch a []!", protagonist_name, mood_verb, deuteragonist_name),
-            I18n.T("[] [] as they pose holding a []!", protagonist_name, mood_verb, deuteragonist_name));
+            I18n.T(Tx.as_a_flies_out_of_the_water, protagonist_name, mood_verb, deuteragonist_name),
+            I18n.T(Tx.as_they_catch_a, protagonist_name, mood_verb, deuteragonist_name),
+            I18n.T(Tx.as_they_pose_holding_a, protagonist_name, mood_verb, deuteragonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:889
     public override object get_sad_moods()
     {
-        return Dm.list(I18n.T("partakes in therapy fishing"));
+        return Dm.list(I18n.T(Tx.partakes_in_therapy_fishing));
     }
 }
 
@@ -1129,52 +1130,52 @@ public partial class datum_memory_dna_infusion : datum_memory
     public override object get_names()
     {
         return Dm.list(
-            I18n.T("[] infusing with a [].", protagonist_name, deuteragonist_name),
-            I18n.T("[] infusing a [] into themselves.", protagonist_name, deuteragonist_name));
+            I18n.T(Tx.infusing_with_a, protagonist_name, deuteragonist_name),
+            I18n.T(Tx.infusing_a_into_themselves, protagonist_name, deuteragonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:914
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] enters a creepy DNA machine", protagonist_name),
-            I18n.T("[]'s partakes in some mad science", protagonist_name),
-            I18n.T("the DNA infuser closes with [] inside", protagonist_name),
-            I18n.T("a [] is in the infusion slot", deuteragonist_name));
+            I18n.T(Tx.enters_a_creepy_dna_machine, protagonist_name),
+            I18n.T(Tx.s_partakes_in_some_mad_science, protagonist_name),
+            I18n.T(Tx.the_dna_infuser_closes_with_inside, protagonist_name),
+            I18n.T(Tx.a_is_in_the_infusion_slot, deuteragonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:922
     public override object get_moods()
     {
         return Dm.list(
-            I18n.T("[] [] as they infuse with a []!", protagonist_name, mood_verb, deuteragonist_name),
-            I18n.T("[] [] as they become one the [].", protagonist_name, mood_verb, deuteragonist_name),
-            I18n.T("[] [] as their DNA has [] folded into it.", protagonist_name, mood_verb, deuteragonist_name),
-            I18n.T("[] becomes more [] as they infuse with a []!", protagonist_name, mutantlike, deuteragonist_name),
-            I18n.T("[] becomes more [] as they become one the [].", protagonist_name, mutantlike, deuteragonist_name),
-            I18n.T("[] becomes more [] as their DNA has [] folded into it.", protagonist_name, mutantlike, deuteragonist_name));
+            I18n.T(Tx.as_they_infuse_with_a, protagonist_name, mood_verb, deuteragonist_name),
+            I18n.T(Tx.as_they_become_one_the, protagonist_name, mood_verb, deuteragonist_name),
+            I18n.T(Tx.as_their_dna_has_folded_into_it, protagonist_name, mood_verb, deuteragonist_name),
+            I18n.T(Tx.becomes_more_as_they_infuse_with_a, protagonist_name, mutantlike, deuteragonist_name),
+            I18n.T(Tx.becomes_more_as_they_become_one_the, protagonist_name, mutantlike, deuteragonist_name),
+            I18n.T(Tx.becomes_more_as_their_dna_has_folded, protagonist_name, mutantlike, deuteragonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:932
     public override object get_happy_moods()
     {
         return Dm.list(
-            I18n.T("endures the pain for science"),
-            I18n.T("confidently winces through the pain"));
+            I18n.T(Tx.endures_the_pain_for_science),
+            I18n.T(Tx.confidently_winces_through_the_pain));
     }
 
     // tg: code/datums/memory/general_memories.dm:938
     public override object get_neutral_moods()
     {
         return Dm.list(
-            I18n.T("screams with pain"),
-            I18n.T("begins to have second thoughts"));
+            I18n.T(Tx.screams_with_pain),
+            I18n.T(Tx.begins_to_have_second_thoughts));
     }
 
     // tg: code/datums/memory/general_memories.dm:944
     public override object get_sad_moods()
     {
-        return Dm.list(I18n.T("bitterly rejects their humanity"));
+        return Dm.list(I18n.T(Tx.bitterly_rejects_their_humanity));
     }
 }
 
@@ -1184,15 +1185,15 @@ public partial class datum_memory_recruited_by_headrev : datum_memory
     // tg: code/datums/memory/general_memories.dm:950
     public override object get_names()
     {
-        return Dm.list(I18n.T("[] is converted into a revolutionary by []", protagonist_name, antagonist_name));
+        return Dm.list(I18n.T(Tx.is_converted_into_a_revolutionary_by, protagonist_name, antagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:953
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[]'s mind sets itself on a singular, violent purpose as they're flashed by []: Kill the heads.", protagonist_name, antagonist_name),
-            I18n.T("[] lifts an odd device to []'s eyes and flashes him, imprinting murderous instructions.", antagonist_name, protagonist_name));
+            I18n.T(Tx.s_mind_sets_itself_on_a_singular, protagonist_name, antagonist_name),
+            I18n.T(Tx.lifts_an_odd_device_to_s_eyes, antagonist_name, protagonist_name));
     }
 }
 
@@ -1202,15 +1203,15 @@ public partial class datum_memory_recruited_by_blood_brother : datum_memory
     // tg: code/datums/memory/general_memories.dm:962
     public override object get_names()
     {
-        return Dm.list(I18n.T("[] is converted into a blood brother by []", protagonist_name, antagonist_name));
+        return Dm.list(I18n.T(Tx.is_converted_into_a_blood_brother_by, protagonist_name, antagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:965
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] acts just a bit too friendly with [], moments away from converting them into a blood brother.", antagonist_name, protagonist_name),
-            I18n.T("[] is brought into []'s life of crime and espionage.", protagonist_name, antagonist_name));
+            I18n.T(Tx.acts_just_a_bit_too_friendly_with, antagonist_name, protagonist_name),
+            I18n.T(Tx.is_brought_into_s_life_of_crime, protagonist_name, antagonist_name));
     }
 }
 
@@ -1226,49 +1227,49 @@ public partial class datum_memory_witnessed_gods_wrath : datum_memory
     // tg: code/datums/memory/general_memories.dm:983
     public override object get_names()
     {
-        return Dm.list(I18n.T("[] suffering the wrath of [].", protagonist_name, antagonist_name));
+        return Dm.list(I18n.T(Tx.suffering_the_wrath_of, protagonist_name, antagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:986
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] burns [], and [] turns [] into a fine red mist.", protagonist_name, deuteragonist_name, antagonist_name, protagonist_name),
-            I18n.T("[] explodes [] into a million pieces for defiling [].", antagonist_name, protagonist_name, deuteragonist_name),
-            I18n.T("[] angers [] by defiling [], and gets obliterated.", protagonist_name, antagonist_name, deuteragonist_name));
+            I18n.T(Tx.burns_and_turns_into_a_fine_red, protagonist_name, deuteragonist_name, antagonist_name, protagonist_name),
+            I18n.T(Tx.explodes_into_a_million_pieces_for_defil, antagonist_name, protagonist_name, deuteragonist_name),
+            I18n.T(Tx.angers_by_defiling_and_gets_obliterated, protagonist_name, antagonist_name, deuteragonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:993
     public override object get_moods()
     {
-        return Dm.list(I18n.T("[] [] as they get annihilated by [].", protagonist_name, mood_verb, antagonist_name));
+        return Dm.list(I18n.T(Tx.as_they_get_annihilated_by, protagonist_name, mood_verb, antagonist_name));
     }
 
     // tg: code/datums/memory/general_memories.dm:996
     public override object get_happy_moods()
     {
         return Dm.list(
-            I18n.T("cackles hysterically"),
-            I18n.T("laughs maniacally"),
-            I18n.T("grins widely"));
+            I18n.T(Tx.cackles_hysterically),
+            I18n.T(Tx.laughs_maniacally),
+            I18n.T(Tx.grins_widely));
     }
 
     // tg: code/datums/memory/general_memories.dm:1003
     public override object get_neutral_moods()
     {
         return Dm.list(
-            I18n.T("appears concerned"),
-            I18n.T("reconsiders their life decisions"),
-            I18n.T("has a blank expression"));
+            I18n.T(Tx.appears_concerned),
+            I18n.T(Tx.reconsiders_their_life_decisions),
+            I18n.T(Tx.has_a_blank_expression));
     }
 
     // tg: code/datums/memory/general_memories.dm:1010
     public override object get_sad_moods()
     {
         return Dm.list(
-            I18n.T("appears dejected"),
-            I18n.T("is filled with regret"),
-            I18n.T("winces in despair"));
+            I18n.T(Tx.appears_dejected),
+            I18n.T(Tx.is_filled_with_regret),
+            I18n.T(Tx.winces_in_despair));
     }
 }
 

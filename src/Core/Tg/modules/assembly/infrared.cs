@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_assembly_infrared;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,7 +40,7 @@ public partial class obj_item_assembly_infra : obj_item_assembly
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("The infrared trigger is [].", Dm.truthy(on) ? I18n.T("on") : I18n.T("off"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_infrared_trigger_is, Dm.truthy(on) ? I18n.T(Tx.on) : I18n.T(Tx.off))));
         return dot;
     }
 
@@ -199,7 +200,7 @@ public partial class obj_item_assembly_infra : obj_item_assembly
 
         await pulse();
         audible_message(
-            message: span_infoplain(Dm.text("[] []", icon2html(this, hearers((object)holder ?? this)), I18n.T("*beep* *beep* *beep*"))),
+            message: span_infoplain(Dm.text("[] []", icon2html(this, hearers((object)holder ?? this)), I18n.T(Tx.beep_beep_beep))),
             hearing_distance: hearing_range);
         playsound(this, Dm.resource("sound/machines/beep/triple_beep.ogg"), ASSEMBLY_BEEP_VOLUME, TRUE, extrarange: hearing_range - SOUND_RANGE + 1, falloff_distance: hearing_range);
         // COOLDOWN_START(src, next_activate, 3 SECONDS) (__DEFINES/cooldowns.dm:110), inline (rules 11.1 (a))

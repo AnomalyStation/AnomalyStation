@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_masks_animal_masks;
 
 namespace Anomaly.Core.Tg;
 
@@ -111,7 +112,7 @@ public partial class obj_item_clothing_mask_animal : obj_item_clothing_mask
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(Dm.bitand(clothing_flags, VOICEBOX_TOGGLABLE)))
-            Dm.append(ref dot, span_notice(I18n.T("Its voicebox is currently []. <b>Alt-click</b> to toggle it.", Dm.truthy(Dm.bitand(clothing_flags, VOICEBOX_DISABLED)) ? I18n.T("disabled") : I18n.T("enabled"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_voicebox_is_currently_alt_click_to, Dm.truthy(Dm.bitand(clothing_flags, VOICEBOX_DISABLED)) ? I18n.T(Tx.disabled) : I18n.T(Tx.enabled))));
         return dot;
     }
 
@@ -121,7 +122,7 @@ public partial class obj_item_clothing_mask_animal : obj_item_clothing_mask
         if (!Dm.truthy(Dm.bitand(clothing_flags, VOICEBOX_TOGGLABLE)))
             return NONE;
         clothing_flags = Dm.bitxor(clothing_flags, VOICEBOX_DISABLED);
-        to_chat(user, span_notice(I18n.T("You [] []'s voicebox.", Dm.truthy(Dm.bitand(clothing_flags, VOICEBOX_DISABLED)) ? I18n.T("disabled") : I18n.T("enabled"), this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_s_voicebox, Dm.truthy(Dm.bitand(clothing_flags, VOICEBOX_DISABLED)) ? I18n.T(Tx.disabled) : I18n.T(Tx.enabled), this)));
         await DmTask.CompletedTask;
         return CLICK_ACTION_SUCCESS;
     }
@@ -133,8 +134,8 @@ public partial class obj_item_clothing_mask_animal : obj_item_clothing_mask
         clothing_flags = NONE; //force animal sounds to always on.
         if (Dm.eq(flags_inv, Dm.initial(this, (obj_item_clothing_mask_animal p) => p.flags_inv)))
             flags_inv = HIDEFACIALHAIR;
-        name = I18n.T("[] face", animal_type);
-        desc = I18n.T("It looks like a [] mask, but closer inspection reveals it's melded onto this person's face!", animal_type);
+        name = I18n.T(Tx.face, animal_type);
+        desc = I18n.T(Tx.it_looks_like_a_mask_but_closer, animal_type);
         if (Dm.truthy(curse_spawn_sound))
             playsound(this, curse_spawn_sound, 50, TRUE);
         bool update_speech_mod = !Dm.truthy(modifies_speech) && Dm.truthy(LAZYLEN(animal_sounds));
@@ -147,7 +148,7 @@ public partial class obj_item_clothing_mask_animal : obj_item_clothing_mask
             {
                 if (update_speech_mod)
                     RegisterSignal(M, COMSIG_MOB_SAY, nameof(handle_speech));
-                to_chat(M, span_userdanger(I18n.T("[] was cursed!", this)));
+                to_chat(M, span_userdanger(I18n.T(Tx.was_cursed, this)));
                 await M.update_worn_mask();
                 M.refresh_obscured();
             }
@@ -170,7 +171,7 @@ public partial class obj_item_clothing_mask_animal : obj_item_clothing_mask
             mob M = (mob)loc;
             if (M.get_item_by_slot(ITEM_SLOT_MASK) == this)
             {
-                to_chat(M, span_notice(I18n.T("[]'s curse has been lifted!", this)));
+                to_chat(M, span_notice(I18n.T(Tx.s_curse_has_been_lifted, this)));
                 if (update_speech_mod)
                     UnregisterSignal(M, COMSIG_MOB_SAY);
                 await M.update_worn_mask();
@@ -199,7 +200,7 @@ public partial class obj_item_clothing_mask_animal : obj_item_clothing_mask
             return;
         }
         if (Dm.truthy(Dm.bitand(slot, ITEM_SLOT_MASK)) && HAS_TRAIT_FROM(this, TRAIT_NODROP, CURSED_MASK_TRAIT))
-            to_chat(user, span_userdanger(I18n.T("[] was cursed!", this)));
+            to_chat(user, span_userdanger(I18n.T(Tx.was_cursed, this)));
         await equipped__proc__d0(user, slot, initial);
     }
 }

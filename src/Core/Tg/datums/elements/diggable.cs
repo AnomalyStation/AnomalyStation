@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_diggable;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,8 +23,8 @@ public partial class datum_element_diggable : datum_element
         object to_spawn = Dm.arg(__extra, 0);
         object amount = Dm.arg(__extra, 1) ?? 1;
         object worm_chance = Dm.arg(__extra, 2) ?? 30;
-        object action_text = Dm.arg(__extra, 3) ?? I18n.T("dig up");
-        object action_text_third_person = Dm.arg(__extra, 4) ?? I18n.T("digs up");
+        object action_text = Dm.arg(__extra, 3) ?? I18n.T(Tx.dig_up);
+        object action_text_third_person = Dm.arg(__extra, 4) ?? I18n.T(Tx.digs_up);
         object dot = await base.Attach(target, Dm.forward(__extra, to_spawn, amount, worm_chance, action_text, action_text_third_person));
         if (!isturf(target))
             return ELEMENT_INCOMPATIBLE;

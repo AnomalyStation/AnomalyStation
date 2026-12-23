@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_internal_eyes__eyes;
 
 namespace Anomaly.Core.Tg;
 
@@ -294,7 +295,7 @@ public partial class obj_item_organ_eyes : obj_item_organ
             return;
 
         object picked_side = pick(valid_sides);
-        to_chat(owner, span_userdanger(I18n.T("You feel searing pain shoot though your [] eye!", (Dm.eq(picked_side, RIGHT_EYE_SCAR) ? "right" : "left"))));
+        to_chat(owner, span_userdanger(I18n.T(Tx.you_feel_searing_pain_shoot_though_your, (Dm.eq(picked_side, RIGHT_EYE_SCAR) ? "right" : "left"))));
         // oof ouch my eyes
         Waiting.NoSleep(apply_organ_damage(rand((maxHealth - high_threshold) * 0.5f, maxHealth - low_threshold)));
         datum_wound_pierce_bleed_severe_eye eye_puncture = Dm.@new<datum_wound_pierce_bleed_severe_eye>();
@@ -669,7 +670,7 @@ public partial class obj_item_organ_eyes : obj_item_organ
     // tg: code/modules/surgery/organs/internal/eyes/_eyes.dm:584
     public virtual async DmTask<object> penlight_examine(mob_living viewer = null, params object[] __extra)
     {
-        return span_notice(I18n.T("[] eyes [].", owner.p_Their(), penlight_message));
+        return span_notice(I18n.T(Tx.eyes, owner.p_Their(), penlight_message));
     }
 }
 
@@ -792,32 +793,32 @@ public partial class obj_item_organ_eyes : obj_item_organ
             if (Dm.num(scanpower) >= SCANPOWER_ADVANCED)
             {
                 if (Dm.truthy(owner.is_blind_from(QUIRK_TRAIT)))
-                    return conditional_tooltip(I18n.T("Subject is permanently blind."), I18n.T("Irreparable under normal circumstances."), add_tooltips);
+                    return conditional_tooltip(I18n.T(Tx.subject_is_permanently_blind), I18n.T(Tx.irreparable_under_normal_circumstances), add_tooltips);
                 if (Dm.truthy(owner.is_blind_from(EYE_SCARRING_TRAIT)))
-                    return conditional_tooltip(I18n.T("Subject is blind from widespread ocular scarring."), I18n.T("Surgically replace eyes, irreparable otherwise."), add_tooltips);
+                    return conditional_tooltip(I18n.T(Tx.subject_is_blind_from_widespread_ocular), I18n.T(Tx.surgically_replace_eyes_irreparable_othe), add_tooltips);
                 if (Dm.truthy(owner.is_blind_from(TRAUMA_TRAIT)))
-                    return conditional_tooltip(I18n.T("Subject is blind from mental trauma."), I18n.T("Repair via treatment of associated trauma."), add_tooltips);
+                    return conditional_tooltip(I18n.T(Tx.subject_is_blind_from_mental_trauma), I18n.T(Tx.repair_via_treatment_of_associated_traum), add_tooltips);
                 if (Dm.truthy(owner.is_blind_from(GENETIC_MUTATION)))
-                    return conditional_tooltip(I18n.T("Subject is genetically blind."), I18n.T("Use medication such as [].", Dm.initial(typeof(datum_reagent_medicine_mutadone), (datum_reagent_medicine_mutadone r) => r.name)), add_tooltips);
+                    return conditional_tooltip(I18n.T(Tx.subject_is_genetically_blind), I18n.T(Tx.use_medication_such_as, Dm.initial(typeof(datum_reagent_medicine_mutadone), (datum_reagent_medicine_mutadone r) => r.name)), add_tooltips);
                 if (Dm.truthy(owner.is_blind_from(EYE_DAMAGE)))
-                    return conditional_tooltip(I18n.T("Subject is blind from eye damage."), I18n.T("Repair surgically, use medication such as [], or protect eyes with a blindfold.", Dm.initial(typeof(datum_reagent_medicine_oculine), (datum_reagent_medicine_oculine r) => r.name)), add_tooltips);
+                    return conditional_tooltip(I18n.T(Tx.subject_is_blind_from_eye_damage), I18n.T(Tx.repair_surgically_use_medication_such_as, Dm.initial(typeof(datum_reagent_medicine_oculine), (datum_reagent_medicine_oculine r) => r.name)), add_tooltips);
             }
-            return I18n.T("Subject is blind.");
+            return I18n.T(Tx.subject_is_blind);
         }
         if (Dm.truthy(owner.is_nearsighted()))
         {
             if (Dm.num(scanpower) >= SCANPOWER_ADVANCED)
             {
                 if (Dm.truthy(owner.is_nearsighted_from(QUIRK_TRAIT)))
-                    return conditional_tooltip(I18n.T("Subject is permanently nearsighted."), I18n.T("Irreparable under normal circumstances. Prescription glasses will assuage the effects."), add_tooltips);
+                    return conditional_tooltip(I18n.T(Tx.subject_is_permanently_nearsighted), I18n.T(Tx.irreparable_under_normal_circumstances_p), add_tooltips);
                 if (Dm.truthy(owner.is_nearsighted_from(TRAIT_RIGHT_EYE_SCAR)) || Dm.truthy(owner.is_nearsighted_from(TRAIT_LEFT_EYE_SCAR)))
-                    return conditional_tooltip(I18n.T("Subject is nearsighted from severe ocular scarring."), I18n.T("Surgically replace eyes, irreparable otherwise."), add_tooltips);
+                    return conditional_tooltip(I18n.T(Tx.subject_is_nearsighted_from_severe_ocula), I18n.T(Tx.surgically_replace_eyes_irreparable_othe), add_tooltips);
                 if (Dm.truthy(owner.is_nearsighted_from(GENETIC_MUTATION)))
-                    return conditional_tooltip(I18n.T("Subject is genetically nearsighted."), I18n.T("Use medication such as []. Prescription glasses will assuage the effects.", Dm.initial(typeof(datum_reagent_medicine_mutadone), (datum_reagent_medicine_mutadone r) => r.name)), add_tooltips);
+                    return conditional_tooltip(I18n.T(Tx.subject_is_genetically_nearsighted), I18n.T(Tx.use_medication_such_as_prescription_glas, Dm.initial(typeof(datum_reagent_medicine_mutadone), (datum_reagent_medicine_mutadone r) => r.name)), add_tooltips);
                 if (Dm.truthy(owner.is_nearsighted_from(EYE_DAMAGE)))
-                    return conditional_tooltip(I18n.T("Subject is nearsighted from eye damage."), I18n.T("Repair surgically or use medication such as []. Prescription glasses will assuage the effects.", Dm.initial(typeof(datum_reagent_medicine_oculine), (datum_reagent_medicine_oculine r) => r.name)), add_tooltips);
+                    return conditional_tooltip(I18n.T(Tx.subject_is_nearsighted_from_eye_damage), I18n.T(Tx.repair_surgically_or_use_medication_such, Dm.initial(typeof(datum_reagent_medicine_oculine), (datum_reagent_medicine_oculine r) => r.name)), add_tooltips);
             }
-            return I18n.T("Subject is nearsighted.");
+            return I18n.T(Tx.subject_is_nearsighted);
         }
         return "";
     }

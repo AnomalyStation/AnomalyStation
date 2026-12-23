@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_shell_drone;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,12 +38,12 @@ public partial class mob_living_circuit_drone : mob_living
         if (health < maxHealth)
         {
             if (health > maxHealth / 3)
-                Dm.append(dot, I18n.T("[]'s parts look loose.", this));
+                Dm.append(dot, I18n.T(Tx.s_parts_look_loose, this));
             else
-                Dm.append(dot, I18n.T("[]'s parts look very loose!", this));
+                Dm.append(dot, I18n.T(Tx.s_parts_look_very_loose, this));
         }
         else
-            Dm.append(dot, I18n.T("[] is in pristine condition.", this));
+            Dm.append(dot, I18n.T(Tx.is_in_pristine_condition, this));
         return dot;
     }
 
@@ -60,7 +61,7 @@ public partial class mob_living_circuit_drone : mob_living
         object dot = await base.welder_act(user, tool);
         if (health == maxHealth)
         {
-            balloon_alert(user, I18n.T("already at maximum integrity!"));
+            balloon_alert(user, I18n.T(Tx.already_at_maximum_integrity));
             return TRUE;
         }
         if (Dm.truthy(await tool.use_tool(this, user, 1 * SECONDS, volume: 50)))

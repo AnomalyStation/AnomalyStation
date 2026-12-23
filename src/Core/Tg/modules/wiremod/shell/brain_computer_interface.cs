@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_shell_brain_computer_interface;
 
 namespace Anomaly.Core.Tg;
 
@@ -164,7 +165,7 @@ public partial class obj_item_circuit_component_bci_core : obj_item_circuit_comp
         if (bci.owner.stat == DEAD)
             return null;
 
-        to_chat(bci.owner, I18n.T("<i>You hear a strange, robotic voice in your head...</i> \"[]\"", span_robot(Dm.text("[]", html_encode(sent_message)))));
+        to_chat(bci.owner, I18n.T(Tx.you_hear_a_strange_robotic_voice_in, span_robot(Dm.text("[]", html_encode(sent_message)))));
         return null;
     }
 
@@ -214,7 +215,7 @@ public partial class obj_item_circuit_component_bci_core : obj_item_circuit_comp
             return;
 
         Waiting.NoSleep(parent.cell.give(Dm.num(shock_damage) * 2));
-        to_chat(source, span_notice(I18n.T("You absorb some of the shock into your []!", parent.name)));
+        to_chat(source, span_notice(I18n.T(Tx.you_absorb_some_of_the_shock_into, parent.name)));
     }
 
     // tg: code/modules/wiremod/shell/brain_computer_interface.dm:182
@@ -224,7 +225,7 @@ public partial class obj_item_circuit_component_bci_core : obj_item_circuit_comp
         if (isobserver(mob))
         {
             atom source_atom = source as atom;
-            Dm.append(examine_text, span_notice(I18n.T("[] [] <a href='byond://?src=[];open_bci=1'>\\a [] implanted in []</a>.", source_atom.p_They(), source_atom.p_have(), REF(this), parent, source_atom.p_them())));
+            Dm.append(examine_text, span_notice(I18n.T(Tx.implanted_in, source_atom.p_They(), source_atom.p_have(), REF(this), parent, source_atom.p_them())));
         }
     }
 
@@ -287,11 +288,11 @@ public partial class datum_action_innate_bci_charge_action : datum_action_innate
         obj_item_stock_parts_power_store cell = circuit_component.parent.cell;
 
         if (cell == null)
-            to_chat(owner, span_boldwarning(I18n.T("[] has no power cell.", circuit_component.parent)));
+            to_chat(owner, span_boldwarning(I18n.T(Tx.has_no_power_cell, circuit_component.parent)));
         else
         {
-            to_chat(owner, span_info(I18n.T("[]'s [] has <b>[]%</b> charge left.", circuit_component.parent, cell.name, cell.percent())));
-            to_chat(owner, span_info(I18n.T("You can recharge it by using a cyborg recharging station.")));
+            to_chat(owner, span_info(I18n.T(Tx.s_has_charge_left, circuit_component.parent, cell.name, cell.percent())));
+            to_chat(owner, span_info(I18n.T(Tx.you_can_recharge_it_by_using_a)));
         }
         return null;
     }
@@ -343,9 +344,9 @@ public partial class obj_machinery_bci_implanter : obj_machinery
     {
         object dot = await base.examine(user, __extra);
         if (bci_to_implant == null)
-            Dm.append(ref dot, span_notice(I18n.T("There is no BCI inserted.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_is_no_bci_inserted)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("Right-click to remove current BCI.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.right_click_to_remove_current_bci)));
         return dot;
     }
 
@@ -408,16 +409,16 @@ public partial class obj_machinery_bci_implanter : obj_machinery
 
         if (Dm.truthy(locked))
         {
-            balloon_alert(user, I18n.T("it's locked!"));
+            balloon_alert(user, I18n.T(Tx.its_locked));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
 
         if (bci_to_implant == null)
-            balloon_alert(user, I18n.T("no bci inserted!"));
+            balloon_alert(user, I18n.T(Tx.no_bci_inserted));
         else
         {
             await user.put_in_hands(bci_to_implant);
-            balloon_alert(user, I18n.T("ejected bci"));
+            balloon_alert(user, I18n.T(Tx.ejected_bci));
         }
 
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
@@ -432,7 +433,7 @@ public partial class obj_machinery_bci_implanter : obj_machinery
         obj_item_organ_cyberimp_bci new_bci = tool as obj_item_organ_cyberimp_bci;
         if (Dm.locate_type(typeof(obj_item_integrated_circuit), new_bci) == null)
         {
-            balloon_alert(user, I18n.T("bci has no circuit!"));
+            balloon_alert(user, I18n.T(Tx.bci_has_no_circuit));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -440,10 +441,10 @@ public partial class obj_machinery_bci_implanter : obj_machinery
         await user.transferItemToLoc(new_bci, this);
         bci_to_implant = new_bci;
         if (previous_bci_to_implant == null)
-            balloon_alert(user, I18n.T("inserted bci"));
+            balloon_alert(user, I18n.T(Tx.inserted_bci));
         else
         {
-            balloon_alert(user, I18n.T("swapped bci"));
+            balloon_alert(user, I18n.T(Tx.swapped_bci));
             await user.put_in_hands(previous_bci_to_implant);
         }
         return ITEM_INTERACT_SUCCESS;
@@ -504,19 +505,19 @@ public partial class obj_machinery_bci_implanter : obj_machinery
 
             if (bci_to_implant == null)
             {
-                await say(I18n.T("Occupant's previous brain-computer interface has been transferred to internal storage unit."));
+                await say(I18n.T(Tx.occupants_previous_brain_computer_interf));
                 await carbon_occupant.transferItemToLoc(bci_organ, this);
                 bci_to_implant = bci_organ;
             }
             else
             {
-                await say(I18n.T("Occupant's previous brain-computer interface has been ejected."));
+                await say(I18n.T(Tx.occupants_previous_brain_computer_interf_2));
                 await bci_organ.forceMove(drop_location() as atom);
             }
         }
         else if (bci_to_implant != null)
         {
-            await say(I18n.T("Occupant has been injected with [].", bci_to_implant));
+            await say(I18n.T(Tx.occupant_has_been_injected_with, bci_to_implant));
             await bci_to_implant.Insert(carbon_occupant);
         }
     }
@@ -549,7 +550,7 @@ public partial class obj_machinery_bci_implanter : obj_machinery
             obj_item_organ_cyberimp_bci bci_organ = carbon_occupant.get_organ_by_type(typeof(obj_item_organ_cyberimp_bci)) as obj_item_organ_cyberimp_bci;
             if (bci_organ == null && bci_to_implant == null)
             {
-                await say(I18n.T("No brain-computer interface inserted, and occupant does not have one. Insert a BCI to implant one."));
+                await say(I18n.T(Tx.no_brain_computer_interface_inserted_and));
                 playsound(this, "sound/machines/buzz/buzz-sigh.ogg", 30, TRUE);
                 return FALSE;
             }
@@ -565,9 +566,9 @@ public partial class obj_machinery_bci_implanter : obj_machinery
         string message = null;
 
         if (Dm.truthy(locked))
-            message = I18n.T("it won't budge!");
+            message = I18n.T(Tx.it_wont_budge);
         else if (IS_UNCONSCIOUS_OR_CRIT(user))
-            message = I18n.T("you don't have the energy!");
+            message = I18n.T(Tx.you_dont_have_the_energy);
 
         if (message != null)
         {
@@ -595,7 +596,7 @@ public partial class obj_machinery_bci_implanter : obj_machinery
         }
         else if (Dm.truthy(locked))
         {
-            balloon_alert(user, I18n.T("it's locked!"));
+            balloon_alert(user, I18n.T(Tx.its_locked));
             return null;
         }
 

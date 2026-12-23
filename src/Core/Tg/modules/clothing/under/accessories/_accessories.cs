@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_under_accessories__accessories;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,21 +39,21 @@ public partial class obj_item_clothing_accessory : obj_item_clothing
         if (Dm.truthy(atom_storage) && Dm.truthy(attach_to.atom_storage))
         {
             if (Dm.truthy(user))
-                attach_to.balloon_alert(user, I18n.T("isn't compatible!"));
+                attach_to.balloon_alert(user, I18n.T(Tx.isnt_compatible));
             return FALSE;
         }
 
         if (Dm.truthy(attachment_slot) && !Dm.truthy(Dm.bitand(attach_to.body_parts_covered, attachment_slot)))
         {
             if (Dm.truthy(user))
-                attach_to.balloon_alert(user, I18n.T("can't attach there!"));
+                attach_to.balloon_alert(user, I18n.T(Tx.cant_attach_there));
             return FALSE;
         }
 
         if (length(attach_to.attached_accessories) >= attach_to.max_number_of_accessories)
         {
             if (Dm.truthy(user))
-                attach_to.balloon_alert(user, I18n.T("too many accessories!"));
+                attach_to.balloon_alert(user, I18n.T(Tx.too_many_accessories));
             return FALSE;
         }
 
@@ -238,7 +239,7 @@ public partial class obj_item_clothing_accessory : obj_item_clothing
             return;
 
         Waiting.NoSleep(forceMove(source.drop_location() as atom)); //This calls remove_accessory()
-        source.visible_message(span_warning(I18n.T("[] falls off of []!", this, source)));
+        source.visible_message(span_warning(I18n.T(Tx.falls_off_of, this, source)));
     }
 
     /// Signal proc for [COMSIG_ATOM_UPDATE_OVERLAYS] on the uniform we're pinned to to add our overlays to the inventory icon
@@ -262,7 +263,7 @@ public partial class obj_item_clothing_accessory : obj_item_clothing
         if (Dm.truthy(await user.can_perform_action(this, NEED_DEXTERITY)))
         {
             above_suit = Dm.truthy(above_suit) ? FALSE : TRUE;
-            balloon_alert(user, I18n.T("wearing [] suits", Dm.truthy(above_suit) ? I18n.T("above") : I18n.T("below")));
+            balloon_alert(user, I18n.T(Tx.wearing_suits, Dm.truthy(above_suit) ? I18n.T(Tx.above) : I18n.T(Tx.below)));
             return TRUE;
         }
         return dot;
@@ -272,8 +273,8 @@ public partial class obj_item_clothing_accessory : obj_item_clothing
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("It can be attached to a uniform."));
-        Dm.append(ref dot, I18n.T("It can be worn above or below your suit. Right-click to toggle."));
+        Dm.append(ref dot, I18n.T(Tx.it_can_be_attached_to_a_uniform));
+        Dm.append(ref dot, I18n.T(Tx.it_can_be_worn_above_or_below));
         return dot;
     }
 
@@ -284,7 +285,7 @@ public partial class obj_item_clothing_accessory : obj_item_clothing
         if (held_item != source)
             return dot;
 
-        context[SCREENTIP_CONTEXT_RMB] = I18n.T("Wear [] suit", Dm.truthy(above_suit) ? I18n.T("below") : I18n.T("above"));
+        context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.wear_suit, Dm.truthy(above_suit) ? I18n.T(Tx.below) : I18n.T(Tx.above));
         return CONTEXTUAL_SCREENTIP_SET;
     }
 }

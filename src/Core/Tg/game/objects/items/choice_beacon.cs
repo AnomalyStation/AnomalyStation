@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_choice_beacon;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class obj_item_choice_beacon : obj_item
         DmList display_names = generate_display_names() as DmList;
         if (!Dm.truthy(Dm.length(display_names)))
             return;
-        object choice = await tgui_input_list(user, I18n.T("Which item would you like to order?"), I18n.T("Select an Item"), display_names);
+        object choice = await tgui_input_list(user, I18n.T(Tx.which_item_would_you_like_to_order), I18n.T(Tx.select_an_item), display_names);
         if (choice == null || display_names[choice] == null)
             return;
         if (!Dm.truthy(await can_use_beacon(user)))
@@ -65,7 +66,7 @@ public partial class obj_item_choice_beacon : obj_item
     // tg: code/game/objects/items/choice_beacon.dm:50
     public virtual async DmTask consume_use(Type choice_path = null, mob_living user = null)
     {
-        to_chat(user, span_hear(I18n.T("You hear something crackle from the beacon for a moment before a voice speaks. \"Please stand by for a message from []. Message as follows: [] Message ends.\"", company_source, company_message)));
+        to_chat(user, span_hear(I18n.T(Tx.you_hear_something_crackle_from_the_beac, company_source, company_message)));
 
         await spawn_option(choice_path, user);
         uses--;
@@ -76,7 +77,7 @@ public partial class obj_item_choice_beacon : obj_item
             return;
         }
 
-        to_chat(user, span_notice(I18n.T("[] use[] remain[] on [].", uses, uses > 1 ? "s" : "", uses > 1 ? "" : "s", this)));
+        to_chat(user, span_notice(I18n.T(Tx.use_remain_on, uses, uses > 1 ? "s" : "", uses > 1 ? "" : "s", this)));
     }
 
     /// Actually spawns the item selected by the user

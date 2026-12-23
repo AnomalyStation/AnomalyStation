@@ -1,0 +1,10 @@
+starts-charging-a-kick = { $a1 } starts charging a kick!
+you-hear-a-charging-sound = You hear a charging sound.
+you-start-charging = you start charging...
+unit-active = unit active!
+select-look-to-change-into = Select look to change into
+chameleon-settings = Chameleon Settings
+cant-reach-that = can't reach that!
+cant-disable-apc = can't disable apc!
+gets-discharged-from-contact = { $a1 } gets discharged from contact!
+the-wraith-module-does-not-simply-bend = The Wraith Module does not simply bend light around the user to obscure their visual pattern, but actively attacks and overloads surrounding light emitting objects, repurposing this energy to power the suit. It is possible that this technology has its origins in Spider Clan advancements, but the exact source of the Wraith Module is highly disputed. No group has stepped forward to claim it as their handiwork due to the political consequences of having stolen Spider Clan tech and their inevitable retaliation for such transgressions. Most point fingers at Cybersun Industries, but murmurs suggest it could even be even more clandestine organizations amongst the Syndicate branches. Whatever the case, if you are looking at one of these right now, don't show it to a space ninja.

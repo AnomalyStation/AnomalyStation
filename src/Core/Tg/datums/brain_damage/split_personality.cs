@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_brain_damage_split_personality;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,7 +54,7 @@ public partial class datum_brain_trauma_severe_split_personality : datum_brain_t
     public virtual async DmTask get_ghost()
     {
         mob chosen_one = await SSpolling.poll_ghosts_for_target(
-            question: I18n.T("Do you want to play as [] []?", span_danger(Dm.text("[]'s", owner.real_name)), span_notice(poll_role)),
+            question: I18n.T(Tx.do_you_want_to_play_as, span_danger(Dm.text("[]'s", owner.real_name)), span_notice(poll_role)),
             check_jobban: ROLE_PAI,
             poll_time: poll_time,
             checked_target: owner,
@@ -126,8 +127,8 @@ public partial class datum_brain_trauma_severe_split_personality : datum_brain_t
             return;
 
         current_backseat.log_message(Dm.text("assumed control of [] due to []. (Original owner: [])", key_name(owner), this, current_controller == OWNER ? owner.key : current_backseat.key), LOG_GAME);
-        to_chat(owner, span_userdanger(I18n.T("You feel your control being taken away... your other personality is in charge now!")));
-        to_chat(current_backseat, span_userdanger(I18n.T("You manage to take control of your body!")));
+        to_chat(owner, span_userdanger(I18n.T(Tx.you_feel_your_control_being_taken_away)));
+        to_chat(current_backseat, span_userdanger(I18n.T(Tx.you_manage_to_take_control_of_your)));
 
         //Body to backseat
 
@@ -219,8 +220,8 @@ public partial class mob_living_split_personality : mob_living
         object dot = await base.Login();
         if (!Dm.truthy(dot) || client == null)
             return FALSE;
-        to_chat(this, span_notice(I18n.T("As a split personality, you cannot do anything but observe. However, you will eventually gain control of your body, switching places with the current personality.")));
-        to_chat(this, span_warning(I18n.T("<b>Do not commit suicide or put the body in a deadly position. Behave like you care about it as much as the owner.</b>")));
+        to_chat(this, span_notice(I18n.T(Tx.as_a_split_personality_you_cannot_do)));
+        to_chat(this, span_warning(I18n.T(Tx.do_not_commit_suicide_or_put_the)));
         return dot;
     }
 
@@ -228,7 +229,7 @@ public partial class mob_living_split_personality : mob_living
     public override async DmTask<object> try_speak(object message = null, float? ignore_spam = null, object forced = null, float? filterproof = null)
     {
         // SHOULD_CALL_PARENT(FALSE)
-        to_chat(this, span_warning(I18n.T("You cannot speak, your other self is controlling your body!")));
+        to_chat(this, span_warning(I18n.T(Tx.you_cannot_speak_your_other_self_is)));
         await DmTask.CompletedTask;
         return FALSE;
     }
@@ -293,7 +294,7 @@ public partial class datum_brain_trauma_severe_split_personality_brainwashing : 
     // The body of the set waitfor = FALSE wrapper above (waiting-model.md 5.4).
     private async DmTask get_ghost__body()
     {
-        mob chosen_one = await SSpolling.poll_ghosts_for_target(I18n.T("Do you want to play as [] brainwashed mind?", span_danger(Dm.text("[]'s", owner.real_name))), poll_time: 7.5f * SECONDS, checked_target: stranger_backseat, alert_pic: owner, role_name_text: "brainwashed mind") as mob;
+        mob chosen_one = await SSpolling.poll_ghosts_for_target(I18n.T(Tx.do_you_want_to_play_as_brainwashed, span_danger(Dm.text("[]'s", owner.real_name))), poll_time: 7.5f * SECONDS, checked_target: stranger_backseat, alert_pic: owner, role_name_text: "brainwashed mind") as mob;
         if (chosen_one != null)
             stranger_backseat.PossessByPlayer(chosen_one.ckey);
         else
@@ -338,10 +339,10 @@ public partial class mob_living_split_personality_traitor : mob_living_split_per
         object dot = await base.Login();
         if (!Dm.truthy(dot) || client == null)
             return FALSE;
-        to_chat(this, span_notice(I18n.T("As a brainwashed personality, you cannot do anything yet but observe. However, you may gain control of your body if you hear the special codeword, switching places with the current personality.")));
-        to_chat(this, span_notice(I18n.T("Your activation codeword is: <b>[]</b>", codeword)));
+        to_chat(this, span_notice(I18n.T(Tx.as_a_brainwashed_personality_you_cannot)));
+        to_chat(this, span_notice(I18n.T(Tx.your_activation_codeword_is, codeword)));
         if (Dm.truthy(objective))
-            to_chat(this, span_notice(I18n.T("Your master left you an objective: <b>[]</b>. Follow it at all costs when in control.", objective)));
+            to_chat(this, span_notice(I18n.T(Tx.your_master_left_you_an_objective_follow, objective)));
         return dot;
     }
 }
@@ -359,9 +360,9 @@ public partial class datum_brain_trauma_severe_split_personality_blackout : datu
 
         RegisterSignal(owner, COMSIG_ATOM_SPLASHED, nameof(on_splashed));
         notify_ghosts(
-            I18n.T("[] is blacking out!", owner.real_name),
+            I18n.T(Tx.is_blacking_out, owner.real_name),
             source: owner,
-            header: I18n.T("Bro I'm not even drunk right now"),
+            header: I18n.T(Tx.bro_im_not_even_drunk_right_now),
             notify_flags: NOTIFY_CATEGORY_NOFLASH);
         datum_status_effect_inebriated inebriation = owner.has_status_effect(typeof(datum_status_effect_inebriated)) as datum_status_effect_inebriated;
         if (inebriation != null)
@@ -410,14 +411,14 @@ public partial class datum_brain_trauma_severe_split_personality_blackout : datu
             return;
         }
         else if (duration_in_seconds <= 60 && !Dm.truthy(Dm.mod(duration_in_seconds, 20)))
-            to_chat(owner, span_warning(I18n.T("You have [] seconds left before sobering up!", duration_in_seconds)));
+            to_chat(owner, span_warning(I18n.T(Tx.you_have_seconds_left_before_sobering_up, duration_in_seconds)));
         if (prob(10) && !HAS_TRAIT(owner, TRAIT_DISCOORDINATED_TOOL_USER))
         {
             ADD_TRAIT(owner, TRAIT_DISCOORDINATED_TOOL_USER, TRAUMA_TRAIT);
-            owner.balloon_alert(owner, I18n.T("dexterity reduced temporarily!"));
+            owner.balloon_alert(owner, I18n.T(Tx.dexterity_reduced_temporarily));
             //We then send a callback to automatically re-add the trait
             _addtimer(TRAIT_CALLBACK_REMOVE(owner, TRAIT_DISCOORDINATED_TOOL_USER, TRAUMA_TRAIT), 10 * SECONDS, file: "code/datums/brain_damage/split_personality.dm", line: 327);
-            _addtimer(Dm.@new<datum_callback>(owner, nameof(atom.balloon_alert), owner, I18n.T("dexterity regained!")), 10 * SECONDS, file: "code/datums/brain_damage/split_personality.dm", line: 328);
+            _addtimer(Dm.@new<datum_callback>(owner, nameof(atom.balloon_alert), owner, I18n.T(Tx.dexterity_regained)), 10 * SECONDS, file: "code/datums/brain_damage/split_personality.dm", line: 328);
         }
         if (prob(15))
         {
@@ -441,8 +442,8 @@ public partial class mob_living_split_personality_blackout : mob_living_split_pe
         object dot = await base.Login();
         if (!Dm.truthy(dot) || client == null)
             return FALSE;
-        to_chat(this, span_notice(I18n.T("You're the incredibly inebriated leftovers of your host's consciousness! Make sure to act the part and leave a trail of confusion and chaos in your wake.")));
-        to_chat(this, span_boldwarning(I18n.T("While you're drunk, you're not suicidal. Do not commit suicide or put the body in danger. You have a minor license to grief just like a clown, but do not kill anyone or create a situation leading to the body being put in danger or at risk of being harmed.")));
+        to_chat(this, span_notice(I18n.T(Tx.youre_the_incredibly_inebriated_leftover)));
+        to_chat(this, span_boldwarning(I18n.T(Tx.while_youre_drunk_youre_not_suicidal_do)));
         return dot;
     }
 }

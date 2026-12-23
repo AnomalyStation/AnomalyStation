@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_pointed_mind_transfer;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public partial class datum_action_cooldown_spell_pointed_mind_transfer : datum_a
         if (HAS_TRAIT(owner, TRAIT_SUICIDED))
         {
             if (Dm.truthy(feedback))
-                to_chat(owner, span_warning(I18n.T("You're killing yourself! You can't concentrate enough to do this!")));
+                to_chat(owner, span_warning(I18n.T(Tx.youre_killing_yourself_you_cant_concentr)));
             return FALSE;
         }
         return TRUE;
@@ -37,43 +38,43 @@ public partial class datum_action_cooldown_spell_pointed_mind_transfer : datum_a
             return FALSE;
         if (cast_on is not mob_living living_target)
         {
-            to_chat(owner, span_warning(I18n.T("You can only swap minds with living beings!")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_can_only_swap_minds_with_living)));
             return FALSE;
         }
         if (HAS_TRAIT(cast_on, TRAIT_MIND_TEMPORARILY_GONE))
         {
-            to_chat(owner, span_warning(I18n.T("This creature's mind is somewhere else entirely!")));
+            to_chat(owner, span_warning(I18n.T(Tx.this_creatures_mind_is_somewhere_else_en)));
             return FALSE;
         }
         if (HAS_TRAIT(cast_on, TRAIT_NO_MINDSWAP))
         {
-            to_chat(owner, span_warning(I18n.T("This type of magic can't operate on [] mind!", living_target.p_their())));
+            to_chat(owner, span_warning(I18n.T(Tx.this_type_of_magic_cant_operate_on, living_target.p_their())));
             return FALSE;
         }
         if (Array.Exists(blacklisted_mobs, type => type.IsInstanceOfType(cast_on)))
         {
-            var description = pick(I18n.T("powerful"), I18n.T("strange"), I18n.T("arcane"), I18n.T("obscene"));
-            to_chat(owner, span_warning(I18n.T("This creature is too [] to control!", description)));
+            var description = pick(I18n.T(Tx.powerful), I18n.T(Tx.strange), I18n.T(Tx.arcane), I18n.T(Tx.obscene));
+            to_chat(owner, span_warning(I18n.T(Tx.this_creature_is_too_to_control, description)));
             return FALSE;
         }
         if (cast_on is mob_living_basic_guardian stand && stand.summoner == owner)
         {
-            to_chat(owner, span_warning(I18n.T("Swapping minds with your own guardian would just put you back into your own head!")));
+            to_chat(owner, span_warning(I18n.T(Tx.swapping_minds_with_your_own_guardian_wo)));
             return FALSE;
         }
         if (Dm.eq(living_target.stat, DEAD))
         {
-            to_chat(owner, span_warning(I18n.T("You don't particularly want to be dead!")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_dont_particularly_want_to_be_dead)));
             return FALSE;
         }
         if (living_target.mind == null && Dm.truthy(target_requires_mind))
         {
-            to_chat(owner, span_warning(I18n.T("[] []n't appear to have a mind to swap into!", living_target.p_They(), living_target.p_do())));
+            to_chat(owner, span_warning(I18n.T(Tx.nt_appear_to_have_a_mind_to, living_target.p_They(), living_target.p_do())));
             return FALSE;
         }
         if (!Dm.truthy(living_target.key) && Dm.truthy(target_requires_key))
         {
-            to_chat(owner, span_warning(I18n.T("[] appear[] to be catatonic! Not even magic can affect [] vacant mind.",
+            to_chat(owner, span_warning(I18n.T(Tx.appear_to_be_catatonic_not_even_magic,
                 living_target.p_They(), living_target.p_s(), living_target.p_their())));
             return FALSE;
         }
@@ -106,7 +107,7 @@ public partial class datum_action_cooldown_spell_pointed_mind_transfer : datum_a
             Dm.truthy(mind_to_swap.has_antag_datum(typeof(datum_antagonist_rev))) ||
             IS_FAKE_KEY(mind_to_swap.key))
         {
-            to_chat(caster, span_warning(I18n.T("[] mind is resisting your spell!", to_swap.p_Their())));
+            to_chat(caster, span_warning(I18n.T(Tx.mind_is_resisting_your_spell, to_swap.p_Their())));
             return FALSE;
         }
 

@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_fantasy_suffixes;
 
 namespace Anomaly.Core.Tg;
 
@@ -284,7 +285,7 @@ public partial class datum_fantasy_affix_curse_of_hunger : datum_fantasy_affix
         obj_item master = comp.parent as obj_item;
         string filter_color = "#8a0c0ca1"; //clarified args
         object new_name = pick(", eternally hungry", " of the glutton", " cursed with hunger", ", consumer of all", " of the feast");
-        await master.AddElement(typeof(datum_element_curse_announcement), I18n.T("[] is cursed with the curse of hunger!", master), filter_color, "", comp);
+        await master.AddElement(typeof(datum_element_curse_announcement), I18n.T(Tx.is_cursed_with_the_curse_of_hunger, master), filter_color, "", comp);
         comp.appliedComponents.Add(await master.AddComponent(typeof(datum_component_curse_of_hunger)));
         return Dm.text("[][]", newName, new_name);
     }
@@ -325,7 +326,7 @@ public partial class datum_fantasy_affix_curse_of_polymorph : datum_fantasy_affi
             WABBAJACK_XENO,
             WABBAJACK_HUMAN,
             WABBAJACK_ANIMAL);
-        await master.AddElement(typeof(datum_element_curse_announcement), I18n.T("[] is cursed with the curse of polymorph!", master), filter_color, "", comp);
+        await master.AddElement(typeof(datum_element_curse_announcement), I18n.T(Tx.is_cursed_with_the_curse_of_polymorph, master), filter_color, "", comp);
         comp.appliedComponents.Add(await master.AddComponent(typeof(datum_component_curse_of_polymorph), pick(possible_results)));
         return Dm.text("[][]", newName, new_name);
     }

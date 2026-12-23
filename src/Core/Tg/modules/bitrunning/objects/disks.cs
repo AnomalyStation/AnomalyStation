@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_objects_disks;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,16 +47,16 @@ public partial class obj_item_disk_bitrunning : obj_item_disk
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_infoplain(I18n.T("This disk must be carried on your person into a netpod to be used.")));
+        Dm.append(ref dot, span_infoplain(I18n.T(Tx.this_disk_must_be_carried_on_your)));
 
         if (choice_made == null)
         {
-            Dm.append(ref dot, span_notice(I18n.T("To make a selection, toggle the disk in hand.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.to_make_a_selection_toggle_the_disk)));
             return dot;
         }
 
-        Dm.append(ref dot, span_info(I18n.T("It has been used to select: <b>[]</b>.", choice_made)));
-        Dm.append(ref dot, span_notice(I18n.T("It cannot make another selection.")));
+        Dm.append(ref dot, span_info(I18n.T(Tx.it_has_been_used_to_select, choice_made)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_cannot_make_another_selection)));
         return dot;
     }
 
@@ -100,7 +101,7 @@ public partial class obj_item_disk_bitrunning_ability : obj_item_disk_bitrunning
         foreach (Type thing in Dm.each<Type>(selectable_actions))
             Dm.append(ref names, Dm.initial(thing, (datum_action p) => p.name));
 
-        object choice = await tgui_input_list(user, message: I18n.T("Select an ability"), title: I18n.T("Bitrunning Program"), items: names);
+        object choice = await tgui_input_list(user, message: I18n.T(Tx.select_an_ability), title: I18n.T(Tx.bitrunning_program), items: names);
         if (choice == null || !Dm.truthy(user.is_holding(this)))
             return null;
 
@@ -113,7 +114,7 @@ public partial class obj_item_disk_bitrunning_ability : obj_item_disk_bitrunning
         if (granted_action == null)
             return null;
 
-        balloon_alert(user, I18n.T("selected"));
+        balloon_alert(user, I18n.T(Tx.selected));
         playsound(user, Dm.resource("sound/items/click.ogg"), 50, TRUE);
         choice_made = choice;
         return null;
@@ -165,7 +166,7 @@ public partial class obj_item_disk_bitrunning_item : obj_item_disk_bitrunning
         foreach (Type thing in Dm.each<Type>(selectable_items))
             Dm.append(ref names, Dm.initial(thing, (atom p) => p.name));
 
-        object choice = await tgui_input_list(user, message: I18n.T("Select an ability"), title: I18n.T("Bitrunning Program"), items: names);
+        object choice = await tgui_input_list(user, message: I18n.T(Tx.select_an_ability), title: I18n.T(Tx.bitrunning_program), items: names);
         if (choice == null || !Dm.truthy(user.is_holding(this)))
             return dot;
 
@@ -175,7 +176,7 @@ public partial class obj_item_disk_bitrunning_item : obj_item_disk_bitrunning
                 granted_item = thing;
         }
 
-        balloon_alert(user, I18n.T("selected"));
+        balloon_alert(user, I18n.T(Tx.selected));
         playsound(user, Dm.resource("sound/items/click.ogg"), 50, TRUE);
         choice_made = choice;
         return dot;

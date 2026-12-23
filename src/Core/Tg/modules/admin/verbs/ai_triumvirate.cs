@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_admin_verbs_ai_triumvirate;
 
 namespace Anomaly.Core.Tg;
 
@@ -68,14 +69,14 @@ public partial class client
     {
         if (SSticker.current_state > GAME_STATE_PREGAME)
         {
-            to_chat(usr, I18n.T("This option is currently only usable during pregame. This may change at a later date."), confidential: TRUE);
+            to_chat(usr, I18n.T(Tx.this_option_is_currently_only_usable_dur), confidential: TRUE);
             return null;
         }
 
         var job = SSjob.get_job_type(typeof(datum_job_ai)) as datum_job;
         if (job == null)
         {
-            to_chat(usr, I18n.T("Unable to locate the AI job"), confidential: TRUE);
+            to_chat(usr, I18n.T(Tx.unable_to_locate_the_ai_job), confidential: TRUE);
             throw new System.InvalidOperationException("triple_ai() called, no /datum/job/ai to be found.");
         }
 
@@ -83,8 +84,8 @@ public partial class client
             GLOB.triple_ai_controller = Dm.@new<datum_triple_ai_controller>();
         else
             QDEL_NULL(ref GLOB.triple_ai_controller);
-        to_chat(usr, I18n.T("There will[] be an AI Triumvirate at round start.", GLOB.triple_ai_controller != null ? "" : "not"));
-        message_admins(span_adminnotice(I18n.T("[] has toggled [] triple AIs at round start.", key_name_admin(usr), GLOB.triple_ai_controller != null ? "on" : "off")));
+        to_chat(usr, I18n.T(Tx.there_will_be_an_ai_triumvirate_at, GLOB.triple_ai_controller != null ? "" : "not"));
+        message_admins(span_adminnotice(I18n.T(Tx.has_toggled_triple_ais_at_round_start, key_name_admin(usr), GLOB.triple_ai_controller != null ? "on" : "off")));
         await DmTask.CompletedTask;
         return null;
     }

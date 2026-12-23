@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_pointed_dominate;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,8 +32,8 @@ public partial class datum_action_cooldown_spell_pointed_dominate : datum_action
         var animal = (mob_living)cast_on;
         if (Dm.truthy(animal.can_block_magic(antimagic_flags)))
         {
-            to_chat(animal, span_warning(I18n.T("Your feel someone attempting to subject your mind to terrible machinations!")));
-            to_chat(owner, span_warning(I18n.T("[] resists your domination!", animal)));
+            to_chat(animal, span_warning(I18n.T(Tx.your_feel_someone_attempting_to_subject)));
+            to_chat(owner, span_warning(I18n.T(Tx.resists_your_domination, animal)));
             return FALSE;
         }
 

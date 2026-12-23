@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_trooper_trooper;
 
 namespace Anomaly.Core.Tg;
 
@@ -192,7 +193,7 @@ public partial class mob_living_basic_trooper_syndicate_melee : mob_living_basic
     {
         if (prob(projectile_deflect_chance))
         {
-            visible_message(span_danger(I18n.T("[] blocks [] with its shield!", this, hitting_projectile)));
+            visible_message(span_danger(I18n.T(Tx.blocks_with_its_shield, this, hitting_projectile)));
             return BULLET_ACT_BLOCK;
         }
         return await base.projectile_hit(hitting_projectile, def_zone, piercing_hit, blocked);

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_rust;
 
 namespace Anomaly.Core.Tg;
 
@@ -62,7 +63,7 @@ public partial class datum_element_rust : datum_element
     [SignalHandler]
     public virtual void handle_examine(datum source = null, mob user = null, DmList examine_text = null)
     {
-        Dm.append(ref examine_text, span_notice(I18n.T("[] is very rusty, you could probably <i>burn</i> or <i>scrape</i> it off, hell maybe even pour some <i>space cola</i> on it to remove the rust.", source)));
+        Dm.append(ref examine_text, span_notice(I18n.T(Tx.is_very_rusty_you_could_probably_burn, source)));
     }
 
     // tg: code/datums/elements/rust.dm:41
@@ -91,11 +92,11 @@ public partial class datum_element_rust : datum_element
         {
             if (!Dm.truthy(item.tool_start_check(user as mob_living, amount: 1)))
                 return;
-            user.balloon_alert(user, I18n.T("burning off rust..."));
+            user.balloon_alert(user, I18n.T(Tx.burning_off_rust));
 
             if (!Dm.truthy(await item.use_tool(source, user as mob_living, 5 * SECONDS)))
                 return;
-            user.balloon_alert(user, I18n.T("burned off rust"));
+            user.balloon_alert(user, I18n.T(Tx.burned_off_rust));
             Detach(source);
             return;
         }
@@ -103,10 +104,10 @@ public partial class datum_element_rust : datum_element
         {
             if (!Dm.truthy(item.tool_start_check(user as mob_living)))
                 return;
-            user.balloon_alert(user, I18n.T("scraping off rust..."));
+            user.balloon_alert(user, I18n.T(Tx.scraping_off_rust));
             if (!Dm.truthy(await item.use_tool(source, user as mob_living, 2 * SECONDS)))
                 return;
-            user.balloon_alert(user, I18n.T("scraped off rust"));
+            user.balloon_alert(user, I18n.T(Tx.scraped_off_rust));
             Detach(source);
             return;
         }
@@ -131,7 +132,7 @@ public partial class datum_element_rust : datum_element
     {
         if (istype(tool, typeof(obj_item_stack_tile)) || istype(tool, typeof(obj_item_stack_rods)))
         {
-            user.balloon_alert(user, I18n.T("floor too rusted!"));
+            user.balloon_alert(user, I18n.T(Tx.floor_too_rusted));
             return ITEM_INTERACT_BLOCKING;
         }
         return null;

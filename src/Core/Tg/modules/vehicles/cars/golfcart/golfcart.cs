@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_cars_golfcart_golfcart;
 
 namespace Anomaly.Core.Tg;
 
@@ -157,8 +158,8 @@ public partial class obj_vehicle_ridden_golfcart : obj_vehicle_ridden
         Waiting.Detach(mob.throw_at(get_edge_target_turf(mob, Dm.num(dir)) as atom, 2, 3));
         RegisterSignal(mob, COMSIG_MOVABLE_THROW_LANDED, nameof(thrown_mob_landed));
         mob.visible_message(
-            span_danger(I18n.T("[] hits [] at full speed!", this, mob)),
-            span_userdanger(I18n.T("[] slams into you!", this)));
+            span_danger(I18n.T(Tx.hits_at_full_speed, this, mob)),
+            span_userdanger(I18n.T(Tx.slams_into_you, this)));
         return null;
     }
 
@@ -180,8 +181,8 @@ public partial class obj_vehicle_ridden_golfcart : obj_vehicle_ridden
                 playsound(this, Dm.resource("sound/effects/pop_expl.ogg"), 50, TRUE);
                 playsound(this, Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
                 victim.visible_message(
-                    span_danger(I18n.T("[] drives over []!", this, victim)),
-                    span_userdanger(I18n.T("[] drives over you!", this)));
+                    span_danger(I18n.T(Tx.drives_over, this, victim)),
+                    span_userdanger(I18n.T(Tx.drives_over_you, this)));
 
                 float damage = rand(GOLFCART_RUN_OVER_DAMAGE - GOLFCART_RUN_OVER_DAMAGE / 5, GOLFCART_RUN_OVER_DAMAGE + GOLFCART_RUN_OVER_DAMAGE / 5);
                 //adds up to exactly 1
@@ -236,25 +237,25 @@ public partial class obj_vehicle_ridden_golfcart : obj_vehicle_ridden
         {
             if (engine != null || cell != null)
             {
-                balloon_alert(user, I18n.T("already has an engine!"));
+                balloon_alert(user, I18n.T(Tx.already_has_an_engine));
                 return ITEM_INTERACT_BLOCKING;
             }
             await user.transferItemToLoc(attacking_item, this);
             engine = (obj_item_v8_engine)attacking_item;
             engine_state = ENGINE_UNWRENCHED;
-            balloon_alert(user, I18n.T("installed \\the []", engine));
+            balloon_alert(user, I18n.T(Tx.installed, engine));
             return ITEM_INTERACT_SUCCESS;
         }
         if (attacking_item is obj_item_stock_parts_power_store_cell)
         {
             if (cell != null || engine != null)
             {
-                balloon_alert(user, I18n.T("already has an engine!"));
+                balloon_alert(user, I18n.T(Tx.already_has_an_engine));
                 return ITEM_INTERACT_BLOCKING;
             }
             await user.transferItemToLoc(attacking_item, this);
             cell = (obj_item_stock_parts_power_store_cell)attacking_item;
-            balloon_alert(user, I18n.T("installed \\the []", cell));
+            balloon_alert(user, I18n.T(Tx.installed, cell));
             return ITEM_INTERACT_SUCCESS;
         }
         return await base.item_interaction(user, attacking_item, modifiers, __extra);
@@ -347,23 +348,23 @@ public partial class obj_vehicle_ridden_golfcart : obj_vehicle_ridden
         {
             if (Dm.truthy(DOING_INTERACTION(user, this)))
             {
-                balloon_alert(user, I18n.T("already repairing it!"));
+                balloon_alert(user, I18n.T(Tx.already_repairing_it));
                 return dot;
             }
             if (Dm.num(atom_integrity) >= max_integrity)
             {
-                balloon_alert(user, I18n.T("it's not damaged!"));
+                balloon_alert(user, I18n.T(Tx.its_not_damaged));
                 return dot;
             }
             // takes 10 seconds to repair from full
-            balloon_alert(user, I18n.T("started repairing"));
+            balloon_alert(user, I18n.T(Tx.started_repairing));
             if (!Dm.truthy(await tool.use_tool(this, user, (max_integrity - Dm.num(atom_integrity)) / max_integrity * 10 * SECONDS, volume: 50)))
             {
-                balloon_alert(user, I18n.T("repair interrupted!"));
+                balloon_alert(user, I18n.T(Tx.repair_interrupted));
                 return dot;
             }
             await repair_damage(max_integrity - Dm.num(atom_integrity));
-            balloon_alert(user, I18n.T("repaired"));
+            balloon_alert(user, I18n.T(Tx.repaired));
         }
         return dot;
     }
@@ -382,12 +383,12 @@ public partial class obj_vehicle_ridden_golfcart : obj_vehicle_ridden
         if (Dm.@in(user, buckled_mobs))
             return await base.click_alt(user, __extra);
         else
-            to_chat(user, span_warning(I18n.T("You must be sitting down to remove the key!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_must_be_sitting_down_to_remove)));
         toggle_hood();
         if (Dm.truthy(hood_open))
-            to_chat(user, span_notice(I18n.T("You pop \\the []'s hood.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_pop_s_hood, this)));
         else
-            to_chat(user, span_notice(I18n.T("You shut \\the []'s hood.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_shut_s_hood, this)));
         return CLICK_ACTION_SUCCESS;
     }
 
@@ -397,7 +398,7 @@ public partial class obj_vehicle_ridden_golfcart : obj_vehicle_ridden
         DmList dot = await base.examine_more(user) as DmList;
         if (child.cargo == null)
             return dot;
-        Dm.append(ref dot, span_slightly_larger(I18n.T("It is currently transporting the []", child.cargo)));
+        Dm.append(ref dot, span_slightly_larger(I18n.T(Tx.it_is_currently_transporting_the, child.cargo)));
         Dm.append(ref dot, await child.cargo.examine(user));
         return dot;
     }
@@ -406,12 +407,12 @@ public partial class obj_vehicle_ridden_golfcart : obj_vehicle_ridden
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("Pop the hood by alt-clicking while not riding it.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.pop_the_hood_by_alt_clicking_while)));
         if (child.cargo != null)
-            Dm.append(ref dot, span_info(I18n.T("The bed is holding \\the [].", child.cargo)));
+            Dm.append(ref dot, span_info(I18n.T(Tx.the_bed_is_holding, child.cargo)));
         if (!Dm.truthy(in_range(user, this)) && !issilicon(user) && !isobserver(user))
         {
-            Dm.append(ref dot, span_warning(I18n.T("You're too far away to examine [] closely.", this)));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.youre_too_far_away_to_examine_closely, this)));
             return dot;
         }
         if (engine == null)
@@ -419,27 +420,27 @@ public partial class obj_vehicle_ridden_golfcart : obj_vehicle_ridden
             float power = 0;
             if (cell != null)
                 power = Dm.floor(Dm.num(cell.charge) / Dm.num(cell.maxcharge) * 100);
-            Dm.append(ref dot, span_info(I18n.T("It is currently is at []% charge.", power)));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_is_currently_is_at_charge, power)));
         }
         if (Dm.truthy(hood_open))
         {
-            Dm.append(ref dot, span_warning(I18n.T("The hood is open!")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.the_hood_is_open)));
             if (engine != null)
             {
-                Dm.append(ref dot, span_info(I18n.T("You can see \\the [] inside.", engine)));
+                Dm.append(ref dot, span_info(I18n.T(Tx.you_can_see_inside, engine)));
                 if (Dm.eq(engine_state, ENGINE_UNWRENCHED))
-                    Dm.append(ref dot, span_notice(I18n.T("It needs to be [] into place.", EXAMINE_HINT(I18n.T("wrenched")))));
+                    Dm.append(ref dot, span_notice(I18n.T(Tx.it_needs_to_be_into_place, EXAMINE_HINT(I18n.T(Tx.wrenched)))));
                 else if (Dm.eq(engine_state, ENGINE_WRENCHED))
-                    Dm.append(ref dot, span_notice(I18n.T("It needs to be [] down.", EXAMINE_HINT(I18n.T("welded")))));
+                    Dm.append(ref dot, span_notice(I18n.T(Tx.it_needs_to_be_down, EXAMINE_HINT(I18n.T(Tx.welded)))));
                 // last state is ENGINE_WELDED
             }
             else if (cell != null)
             {
-                Dm.append(ref dot, span_info(I18n.T("You can see \\the [] inside.", cell)));
-                Dm.append(ref dot, span_smallnotice(I18n.T("If you remove the cell you could probably install another power source...")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.you_can_see_inside, cell)));
+                Dm.append(ref dot, span_smallnotice(I18n.T(Tx.if_you_remove_the_cell_you_could)));
             }
             else
-                Dm.append(ref dot, span_info(I18n.T("There is no power cell installed.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.there_is_no_power_cell_installed)));
         }
         return dot;
     }
@@ -877,7 +878,7 @@ public partial class obj_item_golfcart_kit : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("The instructions say that it needs to be [] together.", EXAMINE_HINT(I18n.T("screwed")))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_instructions_say_that_it_needs_to, EXAMINE_HINT(I18n.T(Tx.screwed)))));
         return dot;
     }
 
@@ -905,10 +906,10 @@ public partial class obj_item_golfcart_kit : obj_item
     {
         if (!isturf(loc))
         {
-            user.balloon_alert(user, I18n.T("set down first!"));
+            user.balloon_alert(user, I18n.T(Tx.set_down_first));
             return ITEM_INTERACT_BLOCKING;
         }
-        user.visible_message(span_notice(I18n.T("[] starts putting together the []...", user, this)), span_notice(I18n.T("You start assembling the []...", this)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_putting_together_the, user, this)), span_notice(I18n.T(Tx.you_start_assembling_the, this)));
         float unboxing_duration = 7 * SECONDS;
         Waiting.Detach(play_building_noises(user, unboxing_duration * Dm.num(tool.toolspeed))); // INVOKE_ASYNC
         if (!Dm.truthy(await tool.use_tool(this, user, unboxing_duration)))
@@ -916,7 +917,7 @@ public partial class obj_item_golfcart_kit : obj_item
         if (!isturf(loc))
             return ITEM_INTERACT_BLOCKING;
         var cart = Dm.@new<obj_vehicle_ridden_golfcart>(get_turf(this));
-        user.visible_message(span_notice(I18n.T("[] assembles the []!", user, cart)), span_notice(I18n.T("You assemble the [].", cart)));
+        user.visible_message(span_notice(I18n.T(Tx.assembles_the, user, cart)), span_notice(I18n.T(Tx.you_assemble_the, cart)));
         qdel(this);
         return null;
     }

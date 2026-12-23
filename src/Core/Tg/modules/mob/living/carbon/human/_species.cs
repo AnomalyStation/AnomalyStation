@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human__species;
 
 namespace Anomaly.Core.Tg;
 
@@ -780,7 +781,7 @@ public partial class datum_species : datum
                 if (!Dm.truthy(Dm.bitand(I.supports_variations_flags, DIGITIGRADE_VARIATIONS)))
                 {
                     if (!Dm.truthy(disable_warning))
-                        to_chat(H, span_warning(I18n.T("The footwear around here isn't compatible with your feet!")));
+                        to_chat(H, span_warning(I18n.T(Tx.the_footwear_around_here_isnt_compatible)));
                     return FALSE;
                 }
             }
@@ -792,7 +793,7 @@ public partial class datum_species : datum
             if (!Dm.truthy(H.w_uniform) && !HAS_TRAIT(H, TRAIT_NO_JUMPSUIT) && (O == null || Dm.truthy(IS_ORGANIC_LIMB(O))))
             {
                 if (!Dm.truthy(disable_warning))
-                    to_chat(H, span_warning(I18n.T("You need a jumpsuit before you can attach this []!", I.name)));
+                    to_chat(H, span_warning(I18n.T(Tx.you_need_a_jumpsuit_before_you_can, I.name)));
                 return FALSE;
             }
             return await equip_delay_self_check(I, H, bypass_equip_delay_self);
@@ -826,7 +827,7 @@ public partial class datum_species : datum
             if (!Dm.truthy(H.w_uniform) && !HAS_TRAIT(H, TRAIT_NO_JUMPSUIT) && (O == null || Dm.truthy(IS_ORGANIC_LIMB(O))))
             {
                 if (!Dm.truthy(disable_warning))
-                    to_chat(H, span_warning(I18n.T("You need a jumpsuit before you can attach this []!", I.name)));
+                    to_chat(H, span_warning(I18n.T(Tx.you_need_a_jumpsuit_before_you_can, I.name)));
                 return FALSE;
             }
             return await equip_delay_self_check(I, H, bypass_equip_delay_self);
@@ -843,7 +844,7 @@ public partial class datum_species : datum
             if (!Dm.truthy(H.w_uniform) && !HAS_TRAIT(H, TRAIT_NO_JUMPSUIT) && (O == null || Dm.truthy(IS_ORGANIC_LIMB(O))))
             {
                 if (!Dm.truthy(disable_warning))
-                    to_chat(H, span_warning(I18n.T("You need a jumpsuit before you can attach this []!", I.name)));
+                    to_chat(H, span_warning(I18n.T(Tx.you_need_a_jumpsuit_before_you_can, I.name)));
                 return FALSE;
             }
             return TRUE;
@@ -860,7 +861,7 @@ public partial class datum_species : datum
             if (!Dm.truthy(H.w_uniform) && !HAS_TRAIT(H, TRAIT_NO_JUMPSUIT) && (O == null || Dm.truthy(IS_ORGANIC_LIMB(O))))
             {
                 if (!Dm.truthy(disable_warning))
-                    to_chat(H, span_warning(I18n.T("You need a jumpsuit before you can attach this []!", I.name)));
+                    to_chat(H, span_warning(I18n.T(Tx.you_need_a_jumpsuit_before_you_can, I.name)));
                 return FALSE;
             }
             return TRUE;
@@ -874,7 +875,7 @@ public partial class datum_species : datum
             if (!(suit is obj_item_clothing_suit))
             {
                 if (!Dm.truthy(disable_warning))
-                    to_chat(H, span_warning(I18n.T("You need a suit before you can attach this []!", I.name)));
+                    to_chat(H, span_warning(I18n.T(Tx.you_need_a_suit_before_you_can, I.name)));
                 return FALSE;
             }
             bool any_suit_storage = (Dm.truthy(is_type_in_typecache(I, GLOB.any_suit_storage)) || I.w_class == WEIGHT_CLASS_TINY);
@@ -883,7 +884,7 @@ public partial class datum_species : datum
             if (I.w_class > WEIGHT_CLASS_BULKY)
             {
                 if (!Dm.truthy(disable_warning))
-                    to_chat(H, span_warning(I18n.T("\\The [] is too big to attach!", I))); //should be src?
+                    to_chat(H, span_warning(I18n.T(Tx.is_too_big_to_attach, I))); //should be src?
                 return FALSE;
             }
             if (Dm.truthy(is_type_in_list(I, suit.allowed)))
@@ -914,7 +915,7 @@ public partial class datum_species : datum
     {
         if (!Dm.truthy(I.equip_delay_self) || Dm.truthy(bypass_equip_delay_self))
             return TRUE;
-        H.visible_message(span_notice(I18n.T("[] start putting on []...", H, I)), span_notice(I18n.T("You start putting on []...", I)));
+        H.visible_message(span_notice(I18n.T(Tx.start_putting_on, H, I)), span_notice(I18n.T(Tx.you_start_putting_on, I)));
         return await do_after(H, I.equip_delay_self, target: H);
     }
 
@@ -956,7 +957,7 @@ public partial class datum_species : datum
                 await source.emote("collapse");
             }
             await source.Paralyze(RAD_MOB_KNOCKDOWN_AMOUNT);
-            to_chat(source, span_danger(I18n.T("You feel weak.")));
+            to_chat(source, span_danger(I18n.T(Tx.you_feel_weak)));
         }
 
         if (time > RAD_MOB_VOMIT && SPT_PROB(RAD_MOB_VOMIT_PROB, seconds_per_tick))
@@ -964,7 +965,7 @@ public partial class datum_species : datum
 
         if (time > RAD_MOB_MUTATE && SPT_PROB(RAD_MOB_MUTATE_PROB, seconds_per_tick))
         {
-            to_chat(source, span_danger(I18n.T("You mutate!")));
+            to_chat(source, span_danger(I18n.T(Tx.you_mutate)));
             await source.easy_random_mutate(NEGATIVE + MINOR_NEGATIVE);
             await source.emote("gasp");
             await source.domutcheck();
@@ -975,7 +976,7 @@ public partial class datum_species : datum
             obj_item_bodypart_head head = source.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart_head;
             if (!(source.hairstyle == "Bald") && Dm.truthy(Dm.bitand(head?.head_flags, Dm.bitor(HEAD_HAIR, HEAD_FACIAL_HAIR))))
             {
-                to_chat(source, span_danger(I18n.T("Your hair starts to fall out in clumps...")));
+                to_chat(source, span_danger(I18n.T(Tx.your_hair_starts_to_fall_out_in)));
                 _addtimer(Dm.@new<datum_callback>(this, nameof(go_bald), source), 5 * SECONDS, file: "code/modules/mob/living/carbon/human/_species.dm", line: 727);
             }
         }
@@ -1018,7 +1019,7 @@ public partial class datum_species : datum
     {
         if (HAS_TRAIT(user, TRAIT_PACIFISM) && !Dm.truthy(attacker_style?.pacifist_style))
         {
-            to_chat(user, span_warning(I18n.T("You don't want to harm []!", target)));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_want_to_harm, target)));
             return FALSE;
         }
         if (aimed_limb_missing(user, target)) // DEVIATION(DV592)
@@ -1052,7 +1053,7 @@ public partial class datum_species : datum
                 }
                 else //Nothing? Okay. Fail.
                 {
-                    user.balloon_alert(user, I18n.T("can't attack!"));
+                    user.balloon_alert(user, I18n.T(Tx.cant_attack));
                     return FALSE;
                 }
             }
@@ -1140,9 +1141,9 @@ public partial class datum_species : datum
         if (!Dm.truthy(damage) || affecting == null || prob(miss_chance))//future-proofing for species that have 0 damage/weird cases where no zone is targeted
         {
             playsound(target.loc, attacking_bodypart.unarmed_miss_sound, 25, TRUE, -1); // tg: code/modules/mob/living/carbon/human/_species.dm:861
-            target.visible_message(span_danger(I18n.T("[]'s [] misses []!", user, atk_verb, target)),
-                            span_danger(I18n.T("You avoid []'s []!", user, atk_verb)), span_hear(I18n.T("You hear a swoosh!")), COMBAT_MESSAGE_RANGE, user);
-            to_chat(user, span_warning(I18n.T("Your [] misses []!", atk_verb, target)));
+            target.visible_message(span_danger(I18n.T(Tx.s_misses, user, atk_verb, target)),
+                            span_danger(I18n.T(Tx.you_avoid_s, user, atk_verb)), span_hear(I18n.T(Tx.you_hear_a_swoosh)), COMBAT_MESSAGE_RANGE, user);
+            to_chat(user, span_warning(I18n.T(Tx.your_misses, atk_verb, target)));
             log_combat(user, target, "attempted to punch");
             return FALSE;
         }
@@ -1175,9 +1176,9 @@ public partial class datum_species : datum
             atk_verb_continuous = attacking_bodypart.grappled_attack_verb_continuous;
         }
 
-        target.visible_message(span_danger(I18n.T("[] [] []!", user, atk_verb_continuous, target)),
-                        span_userdanger(I18n.T("[] [] you!", user, atk_verb_continuous)), span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")), COMBAT_MESSAGE_RANGE, user);
-        to_chat(user, span_danger(I18n.T("You [] []!", atk_verb, target)));
+        target.visible_message(span_danger(I18n.T(Tx.text, user, atk_verb_continuous, target)),
+                        span_userdanger(I18n.T(Tx.you, user, atk_verb_continuous)), span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)), COMBAT_MESSAGE_RANGE, user);
+        to_chat(user, span_danger(I18n.T(Tx.you_2, atk_verb, target)));
 
         target.lastattacker = user.real_name;
         target.lastattackerckey = user.ckey;
@@ -1245,41 +1246,41 @@ public partial class datum_species : datum
         if (roll_them_bones <= 0) //Mostly a gimmie, this one just keeps them staggered briefly
         {
             await target.adjust_staggered_up_to(1 * SECONDS, 10 * SECONDS);
-            target.visible_message(span_warning(I18n.T("[]'s [] briefly winds []!", user, atk_verb, target)),
-                span_warning(I18n.T("You are briefly winded by []'s []!", user, atk_verb)), span_hear(I18n.T("You hear a thud!")), COMBAT_MESSAGE_RANGE, user);
-            to_chat(user, span_warning(I18n.T("Your [] briefly winds []!", atk_verb, target)));
+            target.visible_message(span_warning(I18n.T(Tx.s_briefly_winds, user, atk_verb, target)),
+                span_warning(I18n.T(Tx.you_are_briefly_winded_by_s, user, atk_verb)), span_hear(I18n.T(Tx.you_hear_a_thud)), COMBAT_MESSAGE_RANGE, user);
+            to_chat(user, span_warning(I18n.T(Tx.your_briefly_winds, atk_verb, target)));
         }
         else if (roll_them_bones >= 1 && roll_them_bones <= 10)
         {
             await target.adjust_eye_blur_up_to(5 * SECONDS, 10 * SECONDS);
-            target.visible_message(span_warning(I18n.T("[]'s [] hits [] so hard, their eyes water! Ouch!", user, atk_verb, target)),
-                span_warning(I18n.T("You are hit viciously by []'s [], and your eyes begin to water!", user, atk_verb)), span_hear(I18n.T("You hear a thud!")), COMBAT_MESSAGE_RANGE, user);
-            to_chat(user, span_warning(I18n.T("Your [] causes [] to tear up!", atk_verb, target)));
+            target.visible_message(span_warning(I18n.T(Tx.s_hits_so_hard_their_eyes_water, user, atk_verb, target)),
+                span_warning(I18n.T(Tx.you_are_hit_viciously_by_s_and, user, atk_verb)), span_hear(I18n.T(Tx.you_hear_a_thud)), COMBAT_MESSAGE_RANGE, user);
+            to_chat(user, span_warning(I18n.T(Tx.your_causes_to_tear_up, atk_verb, target)));
         }
         else if (roll_them_bones >= 11 && roll_them_bones <= 30)
         {
             await target.adjust_dizzy_up_to(5 * SECONDS, 10 * SECONDS);
             await target.adjust_eye_blur_up_to(5 * SECONDS, 10 * SECONDS);
             await target.adjust_confusion_up_to(5 * SECONDS, 10 * SECONDS);
-            target.visible_message(span_warning(I18n.T("[]'s [] hits [] so hard, they are sent reeling in agony! Damn!", user, atk_verb, target)),
-                span_warning(I18n.T("You are hit viciously by []'s [], and everything becomes a dizzying blur!", user, atk_verb)), span_hear(I18n.T("You hear a thud!")), COMBAT_MESSAGE_RANGE, user);
-            to_chat(user, span_warning(I18n.T("Your [] causes [] to go stumbling about in a confuzed daze!", atk_verb, target)));
+            target.visible_message(span_warning(I18n.T(Tx.s_hits_so_hard_they_are_sent, user, atk_verb, target)),
+                span_warning(I18n.T(Tx.you_are_hit_viciously_by_s_and_2, user, atk_verb)), span_hear(I18n.T(Tx.you_hear_a_thud)), COMBAT_MESSAGE_RANGE, user);
+            to_chat(user, span_warning(I18n.T(Tx.your_causes_to_go_stumbling_about_in, atk_verb, target)));
         }
         else if (roll_them_bones >= 31 && roll_them_bones <= 40)
         {
             await target.adjust_dizzy_up_to(5 * SECONDS, 10 * SECONDS);
             await target.adjust_confusion_up_to(5 * SECONDS, 10 * SECONDS);
             await target.adjust_temp_blindness_up_to(5 * SECONDS, 10 * SECONDS);
-            target.visible_message(span_warning(I18n.T("[]'s [] hits [] so hard, they are sent reeling blindly in agony! Goddamn!", user, atk_verb, target)),
-                span_warning(I18n.T("You are hit viciously by []'s [], and everything becomes a dizzying, blinding blur!", user, atk_verb)), span_hear(I18n.T("You hear a thud!")), COMBAT_MESSAGE_RANGE, user);
-            to_chat(user, span_warning(I18n.T("Your [] causes [] to go stumbling about in a confuzed, blind daze!", atk_verb, target)));
+            target.visible_message(span_warning(I18n.T(Tx.s_hits_so_hard_they_are_sent_2, user, atk_verb, target)),
+                span_warning(I18n.T(Tx.you_are_hit_viciously_by_s_and_3, user, atk_verb)), span_hear(I18n.T(Tx.you_hear_a_thud)), COMBAT_MESSAGE_RANGE, user);
+            to_chat(user, span_warning(I18n.T(Tx.your_causes_to_go_stumbling_about_in_2, atk_verb, target)));
         }
         else if (roll_them_bones >= 41 && roll_them_bones <= 45)
         {
             await target.apply_effect(4 * SECONDS, EFFECT_KNOCKDOWN, armor_block);
-            target.visible_message(span_warning(I18n.T("[]'s [] hits [] so hard, you knock them off their feet! Holy shit!", user, atk_verb, target)),
-                span_warning(I18n.T("You are hit viciously by []'s [] and sent toppling head over heels!", user, atk_verb)), span_hear(I18n.T("You hear a sickening thud!")), COMBAT_MESSAGE_RANGE, user);
-            to_chat(user, span_warning(I18n.T("Your [] lands, and you send [] sailing off their feet!", atk_verb, target)));
+            target.visible_message(span_warning(I18n.T(Tx.s_hits_so_hard_you_knock_them, user, atk_verb, target)),
+                span_warning(I18n.T(Tx.you_are_hit_viciously_by_s_and_4, user, atk_verb)), span_hear(I18n.T(Tx.you_hear_a_sickening_thud)), COMBAT_MESSAGE_RANGE, user);
+            to_chat(user, span_warning(I18n.T(Tx.your_lands_and_you_send_sailing_off, atk_verb, target)));
         }
         else if (roll_them_bones >= 46)
         {
@@ -1287,9 +1288,9 @@ public partial class datum_species : datum
             // DEVIATION(DV591): an aimed melee hit lands on the selected zone; tg's 80% zone roll is not made
             obj_item_bodypart affecting = target.get_bodypart(Dm.str(target.get_random_valid_zone(user.zone_selected, 100))) as obj_item_bodypart;
             await target.apply_damage(5, BRUTE, affecting, armor_block, wound_bonus: limb_accuracy * 2); //Mostly for the crunchy wounding effect than actually doing damage
-            target.visible_message(span_warning(I18n.T("[]'s [] hits [] so hard, you hit them off their feet with a loud crunch! Fucking hell!", user, atk_verb, target)),
-                span_warning(I18n.T("You are hit viciously by []'s [], and suddenly feel an overwhelming pain as you topple head over heels!", user, atk_verb)), span_hear(I18n.T("You hear a sickening crack and a loud thud!")), COMBAT_MESSAGE_RANGE, user);
-            to_chat(user, span_warning(I18n.T("Your [] lands, and [] is sent crashing to the floor with the immense force! Good god!", atk_verb, target)));
+            target.visible_message(span_warning(I18n.T(Tx.s_hits_so_hard_you_hit_them, user, atk_verb, target)),
+                span_warning(I18n.T(Tx.you_are_hit_viciously_by_s_and_5, user, atk_verb)), span_hear(I18n.T(Tx.you_hear_a_sickening_crack_and_a)), COMBAT_MESSAGE_RANGE, user);
+            to_chat(user, span_warning(I18n.T(Tx.your_lands_and_is_sent_crashing_to, atk_verb, target)));
         }
     }
 
@@ -1328,9 +1329,9 @@ public partial class datum_species : datum
         if ((owner != target) && Dm.truthy(await target.check_block(owner, 0, owner.name, attack_type: UNARMED_ATTACK)))
         {
             log_combat(owner, target, "attempted to touch");
-            target.visible_message(span_warning(I18n.T("[] attempts to touch []!", owner, target)),
-                            span_danger(I18n.T("[] attempts to touch you!", owner)), span_hear(I18n.T("You hear a swoosh!")), COMBAT_MESSAGE_RANGE, owner);
-            to_chat(owner, span_warning(I18n.T("You attempt to touch []!", target)));
+            target.visible_message(span_warning(I18n.T(Tx.attempts_to_touch, owner, target)),
+                            span_danger(I18n.T(Tx.attempts_to_touch_you, owner)), span_hear(I18n.T(Tx.you_hear_a_swoosh)), COMBAT_MESSAGE_RANGE, owner);
+            to_chat(owner, span_warning(I18n.T(Tx.you_attempt_to_touch, target)));
             return;
         }
 
@@ -1827,21 +1828,21 @@ public partial class datum_species : datum
     // tg: code/modules/mob/living/carbon/human/_species.dm:1453
     public virtual object get_physical_attributes()
     {
-        return I18n.T("An unremarkable species.");
+        return I18n.T(Tx.an_unremarkable_species);
     }
 
     // tg: code/modules/mob/living/carbon/human/_species.dm:1462
     public virtual object get_species_description()
     {
         stack_trace(Dm.text("Species [] ([]) did not have a description set, and is a selectable roundstart race! Override get_species_description.", name, type), "code/modules/mob/living/carbon/human/_species.dm", 1465);
-        return I18n.T("No species description set, file a bug report!");
+        return I18n.T(Tx.no_species_description_set_file_a_bug);
     }
 
     // tg: code/modules/mob/living/carbon/human/_species.dm:1475
     public virtual object get_species_lore()
     {
         stack_trace(Dm.text("Species [] ([]) did not have lore set, and is a selectable roundstart race! Override get_species_lore.", name, type), "code/modules/mob/living/carbon/human/_species.dm", 1479);
-        return Dm.list(I18n.T("No species lore set, file a bug report!"));
+        return Dm.list(I18n.T(Tx.no_species_lore_set_file_a_bug));
     }
 
     // tg: code/modules/mob/living/carbon/human/_species.dm:1488
@@ -1926,52 +1927,52 @@ public partial class datum_species : datum
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "band-aid"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Brutal Weakness")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("[] are weak to brute damage.", plural_form)))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.brutal_weakness)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.are_weak_to_brute_damage, plural_form)))));
 
         if (Dm.initial(fake_chest, (obj_item_bodypart p) => p.brute_modifier) < 1)
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "shield-alt"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Brutal Resilience")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("[] are resilient to brute damage.", plural_form)))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.brutal_resilience)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.are_resilient_to_brute_damage, plural_form)))));
 
         // Burn related
         if (Dm.initial(fake_chest, (obj_item_bodypart p) => p.burn_modifier) > 1)
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "burn"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Burn Weakness")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("[] are weak to burn damage.", plural_form)))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.burn_weakness)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.are_weak_to_burn_damage, plural_form)))));
 
         if (Dm.initial(fake_chest, (obj_item_bodypart p) => p.burn_modifier) < 1)
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "shield-alt"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Burn Resilience")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("[] are resilient to burn damage.", plural_form)))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.burn_resilience)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.are_resilient_to_burn_damage, plural_form)))));
 
         // Shock damage
         if (siemens_coeff > 1)
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "bolt"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Shock Vulnerability")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("[] are vulnerable to being shocked.", plural_form)))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.shock_vulnerability)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.are_vulnerable_to_being_shocked, plural_form)))));
 
         if (siemens_coeff < 1)
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "shield-alt"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Shock Resilience")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("[] are resilient to being shocked.", plural_form)))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.shock_resilience)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.are_resilient_to_being_shocked, plural_form)))));
 
         if (Dm.truthy(Dm.bitand(inherent_biotypes, Dm.bitor(MOB_ROBOTIC, MOB_MINERAL))))
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEUTRAL_PERK),
                 Dm.kv(SPECIES_PERK_ICON, FA_ICON_HAMMER),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Tough Frame")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("[] are more resistant to slashing and stabbing, but more vulnerable to impacts.", plural_form)))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.tough_frame)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.are_more_resistant_to_slashing_and_stabb, plural_form)))));
 
         return to_add;
     }
@@ -1986,30 +1987,30 @@ public partial class datum_species : datum
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "temperature-high"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Heat Vulnerability")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("[] are vulnerable to high temperatures.", plural_form)))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.heat_vulnerability)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.are_vulnerable_to_high_temperatures, plural_form)))));
 
         if (heatmod < 1 || bodytemp_heat_damage_limit > BODYTEMP_HEAT_DAMAGE_LIMIT)
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "thermometer-empty"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Heat Resilience")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("[] are resilient to hotter environments.", plural_form)))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.heat_resilience)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.are_resilient_to_hotter_environments, plural_form)))));
 
         // Cold temperature tolerance
         if (coldmod > 1 || bodytemp_cold_damage_limit > BODYTEMP_COLD_DAMAGE_LIMIT)
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "temperature-low"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Cold Vulnerability")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("[] are vulnerable to cold temperatures.", plural_form)))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.cold_vulnerability)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.are_vulnerable_to_cold_temperatures, plural_form)))));
 
         if (coldmod < 1 || bodytemp_cold_damage_limit < BODYTEMP_COLD_DAMAGE_LIMIT)
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "thermometer-empty"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Cold Resilience")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("[] are resilient to colder environments.", plural_form)))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.cold_resilience)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.are_resilient_to_colder_environments, plural_form)))));
 
         return to_add;
     }
@@ -2025,8 +2026,8 @@ public partial class datum_species : datum
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "tint-slash"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Bloodletted")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("[] do not have blood.", plural_form)))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.bloodletted)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.do_not_have_blood, plural_form)))));
 
         // Otherwise, check if their exotic blood is a valid typepath
         else if (ispath(blood_type?.reagent_type))
@@ -2034,15 +2035,15 @@ public partial class datum_species : datum
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEUTRAL_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "tint"),
                 Dm.kv(SPECIES_PERK_NAME, Dm.initial(blood_type.reagent_type, (datum_reagent r) => r.name)),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("[] blood is [], which can make receiving medical treatment harder.", name, Dm.initial(blood_type.reagent_type, (datum_reagent r) => r.name))))));
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.blood_is_which_can_make_receiving_medica, name, Dm.initial(blood_type.reagent_type, (datum_reagent r) => r.name))))));
 
         // Otherwise otherwise, see if they have an exotic bloodtype set
         else if (exotic_bloodtype != null)
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEUTRAL_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "tint"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Exotic Blood")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("[] have \"[]\" type blood, which can make receiving medical treatment harder.", plural_form, exotic_bloodtype)))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.exotic_blood)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.have_type_blood_which_can_make_receiving, plural_form, exotic_bloodtype)))));
 
         return to_add;
     }
@@ -2056,43 +2057,43 @@ public partial class datum_species : datum
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "user-plus"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Limbs Easily Reattached")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("[] limbs are easily readded, and as such do not require surgery to restore. Simply pick it up and pop it back in, champ!", plural_form)))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.limbs_easily_reattached)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.limbs_are_easily_readded_and_as_such, plural_form)))));
 
         if (Dm.@in(TRAIT_EASYDISMEMBER, inherent_traits))
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "user-times"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Limbs Easily Dismembered")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("[] limbs are not secured well, and as such they are easily dismembered.", plural_form)))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.limbs_easily_dismembered)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.limbs_are_not_secured_well_and_as, plural_form)))));
 
         if (Dm.@in(TRAIT_EASILY_WOUNDED, inherent_traits))
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "user-times"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Easily Wounded")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("[] skin is very weak and fragile. They are much easier to apply serious wounds to.", plural_form)))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.easily_wounded)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.skin_is_very_weak_and_fragile_they, plural_form)))));
 
         if (Dm.@in(TRAIT_TOXINLOVER, inherent_traits))
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEUTRAL_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "syringe"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Toxins Lover")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Toxins damage dealt to [] are reversed - healing toxins will instead cause harm, and causing toxins will instead cause healing. Be careful around purging chemicals!", plural_form)))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.toxins_lover)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.toxins_damage_dealt_to_are_reversed_heal, plural_form)))));
 
         if (Dm.@in(TRAIT_GENELESS, inherent_traits))
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEUTRAL_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "dna"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("No Genes")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("[] have no genes, making genetic scrambling a useless weapon, but also locking them out from getting genetic powers.", plural_form)))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.no_genes)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.have_no_genes_making_genetic_scrambling, plural_form)))));
 
         if (Dm.@in(TRAIT_NOBREATH, inherent_traits))
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "wind"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("No Respiration")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("[] have no need to breathe!", plural_form)))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.no_respiration)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.have_no_need_to_breathe, plural_form)))));
 
         return to_add;
     }
@@ -2106,8 +2107,8 @@ public partial class datum_species : datum
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "skull"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Undead")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("[] are of the undead! The undead do not have the need to eat or breathe, and most viruses will not be able to infect a walking corpse. Their worries mostly stop at remaining in one piece, really.", plural_form)))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.undead)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.are_of_the_undead_the_undead_do, plural_form)))));
 
         return to_add;
     }
@@ -2138,16 +2139,16 @@ public partial class datum_species : datum
         if (tolerance_difference != 0)
         {
             bool difference_positive = tolerance_difference > 0;
-            string more_or_less = difference_positive ? I18n.T("more") : I18n.T("less");
+            string more_or_less = difference_positive ? I18n.T(Tx.more) : I18n.T(Tx.less);
             string perk_type = difference_positive ? SPECIES_NEGATIVE_PERK : SPECIES_POSITIVE_PERK;
-            string perk_name = difference_positive ? I18n.T("Alcohol Weakness") : I18n.T("Alcohol Tolerance"); // "Alcohol " + ...
+            string perk_name = difference_positive ? I18n.T(Tx.alcohol_weakness) : I18n.T(Tx.alcohol_tolerance); // "Alcohol " + ...
             float percent_difference = (alcohol_tolerance / Dm.initial(base_liver, (obj_item_organ_liver p) => p.alcohol_tolerance)) * 100;
 
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, perk_type),
                 Dm.kv(SPECIES_PERK_ICON, "wine-glass"),
                 Dm.kv(SPECIES_PERK_NAME, perk_name),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("[] livers are [] susceptable to alcohol than human livers, by about []%.", name, more_or_less, percent_difference)))));
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.livers_are_susceptable_to_alcohol_than_h, name, more_or_less, percent_difference)))));
         }
 
         float tox_shrugging = Dm.initial(mutantliver, (obj_item_organ_liver p) => p.toxTolerance);
@@ -2155,15 +2156,15 @@ public partial class datum_species : datum
         if (shrugging_difference != 0)
         {
             bool difference_positive = shrugging_difference > 0;
-            string more_or_less = difference_positive ? I18n.T("more") : I18n.T("less");
+            string more_or_less = difference_positive ? I18n.T(Tx.more) : I18n.T(Tx.less);
             string perk_type = difference_positive ? SPECIES_POSITIVE_PERK : SPECIES_NEGATIVE_PERK;
-            string perk_name = difference_positive ? I18n.T("Toxin Resistant Liver") : I18n.T("Toxin Vulnerable Liver"); // ("Toxin " + ...) + " Liver"
+            string perk_name = difference_positive ? I18n.T(Tx.toxin_resistant_liver) : I18n.T(Tx.toxin_vulnerable_liver); // ("Toxin " + ...) + " Liver"
 
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, perk_type),
                 Dm.kv(SPECIES_PERK_ICON, "biohazard"),
                 Dm.kv(SPECIES_PERK_NAME, perk_name),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("[] livers are capable of rapidly shrugging off []u of toxins, which is [] than humans.", name, tox_shrugging, more_or_less)))));
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.livers_are_capable_of_rapidly_shrugging, name, tox_shrugging, more_or_less)))));
         }
 
         return to_add;
@@ -2182,8 +2183,8 @@ public partial class datum_species : datum
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "wind"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("[] Breathing", capitalize(breath_id))),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("[] must breathe [] to survive. You receive a tank when you arrive.", plural_form, breath_id)))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.breathing, capitalize(breath_id))),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.must_breathe_to_survive_you_receive_a, plural_form, breath_id)))));
 
         return to_add;
     }
@@ -2212,15 +2213,15 @@ public partial class datum_species : datum
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "comment"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Native Speaker")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Alongside [], [] gain the ability to speak [].", Dm.initial(common_language, (datum_language p) => p.name), plural_form, english_list(bonus_languages))))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.native_speaker)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.alongside_gain_the_ability_to_speak, Dm.initial(common_language, (datum_language p) => p.name), plural_form, english_list(bonus_languages))))));
 
         else
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEUTRAL_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "comment"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Foreign Speaker")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("[] may not speak [], but they can speak [].", plural_form, Dm.initial(common_language, (datum_language p) => p.name), english_list(bonus_languages))))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.foreign_speaker)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.may_not_speak_but_they_can_speak, plural_form, Dm.initial(common_language, (datum_language p) => p.name), english_list(bonus_languages))))));
 
         return to_add;
     }

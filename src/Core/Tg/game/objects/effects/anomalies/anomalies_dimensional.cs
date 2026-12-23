@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_anomalies_anomalies_dimensional;
 
 
 namespace Anomaly.Core.Tg;
@@ -134,7 +135,7 @@ public partial class obj_effect_anomaly_dimensional : obj_effect_anomaly
         area new_area = placer.findValidArea() as area;
         turf new_turf = await placer.findValidTurf(new_area) as turf;
 
-        priority_announce(I18n.T("Dimensional instability relocated. Expected location: [].", new_area.name), I18n.T("Anomaly Alert"));
+        priority_announce(I18n.T(Tx.dimensional_instability_relocated_expect, new_area.name), I18n.T(Tx.anomaly_alert));
         await forceMove(new_turf);
         prepare_area();
     }

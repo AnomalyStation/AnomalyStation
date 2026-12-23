@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_cult_cult_structures;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,7 +56,7 @@ public partial class obj_structure_destructible_cult : obj_structure_destructibl
     public override object examine_status(mob user = null)
     {
         if (Dm.truthy(is_cultist_check(user)) || isobserver(user))
-            return span_cult(I18n.T("It's at <b>[]%</b> stability.", round(Dm.num(atom_integrity) * 100 / Dm.num(max_integrity))));
+            return span_cult(I18n.T(Tx.its_at_stability, round(Dm.num(atom_integrity) * 100 / Dm.num(max_integrity))));
         return base.examine_status(user);
     }
 
@@ -63,13 +64,13 @@ public partial class obj_structure_destructible_cult : obj_structure_destructibl
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList ?? Dm.list();
-        Dm.append(ref dot, span_notice(I18n.T("[] is [] the floor.", this, Dm.truthy(anchored) ? I18n.T("secured to") : I18n.T("unsecured from"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.is_the_floor, this, Dm.truthy(anchored) ? I18n.T(Tx.secured_to) : I18n.T(Tx.unsecured_from))));
         if (Dm.truthy(is_cultist_check(user)) || isobserver(user))
         {
             if (Dm.truthy(cult_examine_tip))
                 Dm.append(ref dot, span_cult(Dm.str(cult_examine_tip)));
             if (!(use_cooldown_duration <= world.time)) // COOLDOWN_FINISHED(src, use_cooldown_duration), as tg names it
-                Dm.append(ref dot, span_cult_italic(I18n.T("The magic in [] is too weak, it will be ready to use again in <b>[]</b>.", this, DisplayTimeText(max(0, use_cooldown_duration - world.time))))); // COOLDOWN_TIMELEFT
+                Dm.append(ref dot, span_cult_italic(I18n.T(Tx.the_magic_in_is_too_weak_it, this, DisplayTimeText(max(0, use_cooldown_duration - world.time))))); // COOLDOWN_TIMELEFT
         }
         return dot;
     }
@@ -98,7 +99,7 @@ public partial class obj_structure_destructible_cult : obj_structure_destructibl
     public virtual void conceal()
     {
         set_density(FALSE);
-        visible_message(span_danger(I18n.T("[] fades away.", this)));
+        visible_message(span_danger(I18n.T(Tx.fades_away, this)));
         SetInvisibility(INVISIBILITY_OBSERVER, id: type);
         alpha = 100;
         set_light_power(0);
@@ -114,7 +115,7 @@ public partial class obj_structure_destructible_cult : obj_structure_destructibl
     {
         set_density(Dm.initial(this, (atom p) => p.density));
         RemoveInvisibility(type);
-        visible_message(span_danger(I18n.T("[] suddenly appears!", this)));
+        visible_message(span_danger(I18n.T(Tx.suddenly_appears, this)));
         alpha = Dm.initial(this, (atom p) => p.alpha);
         set_light_range(Dm.initial(this, (atom p) => p.light_range));
         set_light_power(Dm.initial(this, (atom p) => p.light_power));
@@ -137,7 +138,7 @@ public partial class obj_structure_destructible_cult_item_dispenser : obj_struct
     // tg: code/modules/antagonists/cult/cult_structures.dm:101
     public override async DmTask<object> rust_heretic_act(object rust_strength = null)
     {
-        visible_message(span_notice(I18n.T("[] crumbles to dust. In its midst, you spot \\a [].", this, Dm.initial(mansus_conversion_path, "name"))));
+        visible_message(span_notice(I18n.T(Tx.crumbles_to_dust_in_its_midst_you, this, Dm.initial(mansus_conversion_path, "name"))));
         turf turfy = get_turf(this);
         Dm.@new(mansus_conversion_path, turfy);
         await turfy.rust_heretic_act();
@@ -152,17 +153,17 @@ public partial class obj_structure_destructible_cult_item_dispenser : obj_struct
             return dot;
         if (!isliving(user) || !Dm.truthy(is_cultist_check(user)))
         {
-            to_chat(user, span_warning(I18n.T("You're pretty sure you know exactly what this is used for and you can't seem to touch it.")));
+            to_chat(user, span_warning(I18n.T(Tx.youre_pretty_sure_you_know_exactly_what)));
             return null;
         }
         if (!Dm.truthy(anchored))
         {
-            to_chat(user, span_cult_italic(I18n.T("You need to anchor [] to the floor first.", this)));
+            to_chat(user, span_cult_italic(I18n.T(Tx.you_need_to_anchor_to_the_floor, this)));
             return null;
         }
         if (!(use_cooldown <= world.time)) // COOLDOWN_FINISHED
         {
-            to_chat(user, span_cult_italic(I18n.T("The magic in [] is too weak, it will be ready to use again in <b>[]</b>.", this, DisplayTimeText(Math.Max(0, use_cooldown - world.time)))));
+            to_chat(user, span_cult_italic(I18n.T(Tx.the_magic_in_is_too_weak_it, this, DisplayTimeText(Math.Max(0, use_cooldown - world.time)))));
             return null;
         }
 
@@ -280,7 +281,7 @@ public partial class obj_structure_destructible_cult_item_dispenser : obj_struct
     // tg: code/modules/antagonists/cult/cult_structures.dm:199
     public virtual void succcess_message(mob_living user = null, obj_item spawned_item = null)
     {
-        to_chat(user, span_cult_italic(I18n.T("[] produces a [].", this, spawned_item.name)));
+        to_chat(user, span_cult_italic(I18n.T(Tx.produces_a, this, spawned_item.name)));
     }
 
     /*
@@ -337,15 +338,15 @@ public partial class obj_structure_destructible_cult_item_dispenser_altar : obj_
             Dm.kv(ELDRITCH_WHETSTONE, dispenser_option(
                 Dm.image(Dm.resource("icons/obj/antags/cult/items.dmi"), icon_state: "cult_sharpener"),
                 Dm.list(typeof(obj_item_sharpener_cult)),
-                I18n.T("Provides \\a [] usable to increase the damage of swords and daggers. One use only.", Dm.initial(typeof(obj_item_sharpener_cult), "name")))),
+                I18n.T(Tx.provides_usable_to_increase_the_damage_o, Dm.initial(typeof(obj_item_sharpener_cult), "name")))),
             Dm.kv(CONSTRUCT_SHELL, dispenser_option(
                 Dm.image(Dm.resource("icons/mob/shells.dmi"), icon_state: "construct_cult"),
                 Dm.list(typeof(obj_structure_constructshell)),
-                I18n.T("Produces \\a [], which - once supplied a shade via a soulstone - will birth a construct. Constructs bring strength, agility, or utility to your team.", Dm.initial(typeof(obj_structure_constructshell), "name")))),
+                I18n.T(Tx.produces_which_once_supplied_a_shade_via, Dm.initial(typeof(obj_structure_constructshell), "name")))),
             Dm.kv(UNHOLY_WATER, dispenser_option(
                 Dm.image(Dm.resource("icons/obj/drinks/bottles.dmi"), icon_state: "unholyflask"),
                 Dm.list(typeof(obj_item_reagent_containers_cup_beaker_unholywater)),
-                I18n.T("Provides \\a [], which can be sipped to heal all damage types, including blood loss. Also acts as a coagulant and mild stimulant (providing token resistance to stuns and stamina damage).", Dm.initial(typeof(obj_item_reagent_containers_cup_beaker_unholywater), "name")))));
+                I18n.T(Tx.provides_which_can_be_sipped_to_heal, Dm.initial(typeof(obj_item_reagent_containers_cup_beaker_unholywater), "name")))));
 
         set_options(altar_items, extra_options());
     }
@@ -358,13 +359,13 @@ public partial class obj_structure_destructible_cult_item_dispenser_altar : obj_
         return Dm.list(Dm.kv(PROTEON_ORB, dispenser_option(
             Dm.image(Dm.resource("icons/obj/antags/cult/items.dmi"), icon_state: "summoning_orb"),
             Dm.list(typeof(obj_item_proteon_orb)),
-            I18n.T("Provides \\a [] which can be used to create a portal, releasing minor constructs into the station.", Dm.initial(typeof(obj_item_proteon_orb), "name")))));
+            I18n.T(Tx.provides_which_can_be_used_to_create, Dm.initial(typeof(obj_item_proteon_orb), "name")))));
     }
 
     // tg: code/modules/antagonists/cult/cult_structure_altar.dm:55
     public override void succcess_message(mob_living user = null, obj_item spawned_item = null)
     {
-        to_chat(user, span_cult_italic(I18n.T("You kneel before [] and your faith is rewarded with []!", this, spawned_item)));
+        to_chat(user, span_cult_italic(I18n.T(Tx.you_kneel_before_and_your_faith_is, this, spawned_item)));
     }
 }
 
@@ -384,15 +385,15 @@ public partial class obj_structure_destructible_cult_item_dispenser_archives : o
             Dm.kv(CULT_BLINDFOLD, dispenser_option(
                 Dm.image(Dm.resource("icons/obj/clothing/glasses.dmi"), icon_state: "blindfold"),
                 Dm.list(typeof(obj_item_clothing_glasses_hud_health_night_cultblind)),
-                I18n.T("Creates \\a [], a special blindfold which does not blind cultists. Additionally, it reports the health of friends and foes alike, offers night vision, and even protects from bright lights.", Dm.initial(typeof(obj_item_clothing_glasses_hud_health_night_cultblind), "name")))),
+                I18n.T(Tx.creates_a_special_blindfold_which_does_n, Dm.initial(typeof(obj_item_clothing_glasses_hud_health_night_cultblind), "name")))),
             Dm.kv(CURSE_ORB, dispenser_option(
                 Dm.image(Dm.resource("icons/obj/antags/cult/items.dmi"), icon_state: "shuttlecurse"),
                 Dm.list(typeof(obj_item_shuttle_curse)),
-                I18n.T("Produces a delicate [] which can be shattered to curse the shuttle if it has been called, delaying its arrival by some time. Only [] can be used.", Dm.initial(typeof(obj_item_shuttle_curse), "name"), MAX_SHUTTLE_CURSES))),
+                I18n.T(Tx.produces_a_delicate_which_can_be_shatter, Dm.initial(typeof(obj_item_shuttle_curse), "name"), MAX_SHUTTLE_CURSES))),
             Dm.kv(VEIL_WALKER, dispenser_option(
                 Dm.image(Dm.resource("icons/obj/antags/cult/items.dmi"), icon_state: "shifter"),
                 Dm.list(typeof(obj_item_cult_shift)),
-                I18n.T("Creates \\a [], a small wand that teleports the user - and anyone the user is dragging - forward some distance.  Has [] uses.", Dm.initial(typeof(obj_item_cult_shift), "name"), Dm.initial(typeof(obj_item_cult_shift), "uses")))));
+                I18n.T(Tx.creates_a_small_wand_that_teleports_the, Dm.initial(typeof(obj_item_cult_shift), "name"), Dm.initial(typeof(obj_item_cult_shift), "uses")))));
 
         set_options(archive_items, extra_options());
     }
@@ -405,13 +406,13 @@ public partial class obj_structure_destructible_cult_item_dispenser_archives : o
         return Dm.list(Dm.kv(CRIMSON_MEDALLION, dispenser_option(
             Dm.image(Dm.resource("icons/obj/clothing/neck.dmi"), icon_state: "crimson_medallion"),
             Dm.list(typeof(obj_item_clothing_neck_heretic_focus_crimson_medallion)),
-            I18n.T("Creates a [], a powerful artifact that provides passive healing and the ability to prepare an additional spell. It can also be squished in hand, consuming it for a powerful healing effect.", Dm.initial(typeof(obj_item_clothing_neck_heretic_focus_crimson_medallion), "name")))));
+            I18n.T(Tx.creates_a_a_powerful_artifact_that_provi, Dm.initial(typeof(obj_item_clothing_neck_heretic_focus_crimson_medallion), "name")))));
     }
 
     // tg: code/modules/antagonists/cult/cult_structure_archives.dm:58
     public override void succcess_message(mob_living user = null, obj_item spawned_item = null)
     {
-        to_chat(user, span_cult_italic(I18n.T("You summon [] from []!", spawned_item, this)));
+        to_chat(user, span_cult_italic(I18n.T(Tx.you_summon_from, spawned_item, this)));
     }
 }
 
@@ -430,11 +431,11 @@ public partial class obj_structure_destructible_cult_item_dispenser_forge : obj_
             Dm.kv(NARSIE_ARMOR, dispenser_option(
                 Dm.image(Dm.resource("icons/obj/clothing/suits/armor.dmi"), icon_state: "cult_armor"),
                 Dm.list(typeof(obj_item_clothing_suit_hooded_cultrobes_hardened)),
-                I18n.T("Smiths a set of [], a robust suit of armor that can withstand space.", Dm.initial(typeof(obj_item_clothing_suit_hooded_cultrobes_hardened), "name")))),
+                I18n.T(Tx.smiths_a_set_of_a_robust_suit, Dm.initial(typeof(obj_item_clothing_suit_hooded_cultrobes_hardened), "name")))),
             Dm.kv(ELDRITCH_SWORD, dispenser_option(
                 Dm.image(Dm.resource("icons/obj/weapons/sword.dmi"), icon_state: "cultblade"),
                 Dm.list(typeof(obj_item_melee_cultblade)),
-                I18n.T("Smiths \\a [], a powerful blade that can cleave through the toughest of armor.", Dm.initial(typeof(obj_item_melee_cultblade), "name")))));
+                I18n.T(Tx.smiths_a_powerful_blade_that_can_cleave, Dm.initial(typeof(obj_item_melee_cultblade), "name")))));
 
         set_options(forge_items, extra_options());
     }
@@ -447,13 +448,13 @@ public partial class obj_structure_destructible_cult_item_dispenser_forge : obj_
         return Dm.list(Dm.kv(CURSED_BLADE, dispenser_option(
             Dm.image(Dm.resource("icons/obj/weapons/khopesh.dmi"), icon_state: "cursed_blade"),
             Dm.list(typeof(obj_item_melee_sickly_blade_cursed)),
-            I18n.T("Smiths a [], an upgraded dagger that can be broken for an emergency teleport.", Dm.initial(typeof(obj_item_melee_sickly_blade_cursed), "name")))));
+            I18n.T(Tx.smiths_a_an_upgraded_dagger_that_can, Dm.initial(typeof(obj_item_melee_sickly_blade_cursed), "name")))));
     }
 
     // tg: code/modules/antagonists/cult/cult_structure_forge.dm:49
     public override void succcess_message(mob_living user = null, obj_item spawned_item = null)
     {
-        to_chat(user, span_cult_italic(I18n.T("You work [] as dark knowledge guides your hands, creating []!", this, spawned_item)));
+        to_chat(user, span_cult_italic(I18n.T(Tx.you_work_as_dark_knowledge_guides_your, this, spawned_item)));
     }
 }
 

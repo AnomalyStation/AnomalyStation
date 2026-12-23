@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_demon_demon_subtypes;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,20 +50,20 @@ public partial class mob_living_basic_demon_slaughter : mob_living_basic_demon
             return;
         if (!Dm.truthy(await Adjacent(victim)))
         {
-            to_chat(this, span_warning(I18n.T("You are too far away to use your slam attack on []!", victim)));
+            to_chat(this, span_warning(I18n.T(Tx.you_are_too_far_away_to_use, victim)));
             return;
         }
         if (slam_cooldown > Dm.world.time)
         {
-            to_chat(this, span_warning(I18n.T("Your slam ability is still on cooldown!")));
+            to_chat(this, span_warning(I18n.T(Tx.your_slam_ability_is_still_on_cooldown)));
             return;
         }
         face_atom(victim);
         await victim.take_bodypart_damage(brute: 20, wound_bonus: wound_bonus);
-        visible_message(span_danger(I18n.T("[] slams into [] with monstrous strength!", this, victim)),
-            span_danger(I18n.T("You slam into [] with monstrous strength!", victim)),
+        visible_message(span_danger(I18n.T(Tx.slams_into_with_monstrous_strength, this, victim)),
+            span_danger(I18n.T(Tx.you_slam_into_with_monstrous_strength, victim)),
             ignored_mobs: victim);
-        to_chat(victim, span_userdanger(I18n.T("[] slams into you with monstrous strength, sending you flying like a ragdoll!", this)));
+        to_chat(victim, span_userdanger(I18n.T(Tx.slams_into_you_with_monstrous_strength_s, this)));
         await victim.throw_at(get_edge_target_turf(victim, dir) as atom, 10, 5, this);
         slam_cooldown = Dm.world.time + slam_cooldown_time;
         log_combat(this, victim, "slaughter slammed");
@@ -109,7 +110,7 @@ public partial class mob_living_basic_demon_slaughter_laughter : mob_living_basi
     /// We do our own special thing on death, which is to spawn a kitten.
     // tg: code/modules/mob/living/basic/space_fauna/demon/demon_subtypes.dm:150
     [SignalHandler]
-    public virtual void on_death() => Dm.@new<mob_living_basic_pet_cat_kitten>(drop_location()).name = I18n.T("Laughter");
+    public virtual void on_death() => Dm.@new<mob_living_basic_pet_cat_kitten>(drop_location()).name = I18n.T(Tx.laughter);
 
     // tg: code/modules/mob/living/basic/space_fauna/demon/demon_subtypes.dm:155
     public override object ex_act(object severity = null, object target = null, params object[] __extra)

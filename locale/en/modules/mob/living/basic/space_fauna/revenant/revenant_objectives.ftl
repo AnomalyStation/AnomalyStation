@@ -1,0 +1,12 @@
+absorb-points-of-essence-from-humans = Absorb { $a1 } points of essence from humans.
+assist-and-exacerbate-existing-threats-a = Assist and exacerbate existing threats at critical moments.
+cause-as-much-chaos-and-anger-as = Cause as much chaos and anger as you can without being killed.
+damage-and-render-as-much-of-the = Damage and render as much of the station rusted and unusable as possible.
+disable-and-cause-malfunctions-in-as-man = Disable and cause malfunctions in as many machines as possible.
+ensure-that-any-holy-weapons-are-rendere = Ensure that any holy weapons are rendered unusable.
+heed-and-obey-the-requests-of-the = Heed and obey the requests of the dead, provided that carrying them out wouldn't be too inconvenient or self-destructive.
+impersonate-or-be-worshipped-as-a-god = Impersonate or be worshipped as a God.
+make-the-crew-as-miserable-as-possible = Make the crew as miserable as possible.
+prevent-the-use-of-energy-weapons-where = Prevent the use of energy weapons where possible.
+make-the-captain-as-miserable-as-possibl = Make the captain as miserable as possible.
+make-the-clown-as-miserable-as-possible = Make the clown as miserable as possible.

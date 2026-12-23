@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_grenades_flashbang;
 
 namespace Anomaly.Core.Tg;
 
@@ -71,7 +72,7 @@ public partial class obj_item_grenade_flashbang : obj_item_grenade
     {
         if (living_mob.stat == DEAD) //They're dead!
             return;
-        living_mob.show_message(span_warning(I18n.T("BANG")), MSG_AUDIBLE);
+        living_mob.show_message(span_warning(I18n.T(Tx.bang)), MSG_AUDIBLE);
         float distance = Dm.num(get_dist(get_turf(this), the_turf));
         float sweetspot_range = clamp(ceil(flashbang_range / sweetspot_divider), 0, flashbang_range);
 
@@ -144,7 +145,7 @@ public partial class obj_item_grenade_stingbang : obj_item_grenade
             {
                 await forceMove(get_turf(user) as atom);
                 object did_dismember = await bodypart.dismember();
-                user.visible_message(Dm.text("<b>[]</b>", span_danger(I18n.T("[] goes off in []'s hand[]!", this, user, Dm.truthy(did_dismember) ? I18n.T(", blowing [] [] to bloody shreds", user.p_their(), bodypart.plaintext_zone) : ""))), span_userdanger(I18n.T("[] goes off in your hand[]!", this, Dm.truthy(did_dismember) ? I18n.T(", blowing your [] to bloody shreds", bodypart.plaintext_zone) : "")));
+                user.visible_message(Dm.text("<b>[]</b>", span_danger(I18n.T(Tx.goes_off_in_s_hand, this, user, Dm.truthy(did_dismember) ? I18n.T(Tx.blowing_to_bloody_shreds, user.p_their(), bodypart.plaintext_zone) : ""))), span_userdanger(I18n.T(Tx.goes_off_in_your_hand, this, Dm.truthy(did_dismember) ? I18n.T(Tx.blowing_your_to_bloody_shreds, bodypart.plaintext_zone) : "")));
             }
         }
 
@@ -170,7 +171,7 @@ public partial class obj_item_grenade_stingbang : obj_item_grenade
     {
         if (living_mob.stat == DEAD) //They're dead!
             return;
-        living_mob.show_message(span_warning(I18n.T("POP")), MSG_AUDIBLE);
+        living_mob.show_message(span_warning(I18n.T(Tx.pop)), MSG_AUDIBLE);
         float distance = Dm.num(get_dist(get_turf(this), the_turf));
         //Flash
         if (Dm.truthy(await living_mob.flash_act(affect_silicon: 1)))
@@ -186,7 +187,7 @@ public partial class obj_item_grenade_stingbang : obj_item_grenade
             await living_mob.Knockdown(20 * SECONDS);
             await living_mob.soundbang_act(SOUNDBANG_NORMAL, 200, 10, 15);
             if (Dm.truthy(await living_mob.apply_damages(brute: 10, burn: 10)))
-                to_chat(living_mob, span_userdanger(I18n.T("The blast from \\the [] bruises and burns you!", this)));
+                to_chat(living_mob, span_userdanger(I18n.T(Tx.the_blast_from_bruises_and_burns_you, this)));
         }
 
         // only checking if they're on top of the tile, cause being one tile over will be its own punishment

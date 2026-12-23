@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_recipes_soup_mixtures;
 
 namespace Anomaly.Core.Tg;
 
@@ -214,7 +215,7 @@ public partial class datum_chemical_reaction_food_soup : datum_chemical_reaction
             // Uh oh we reached the top of the pot, the soup's gonna boil over.
             if (holder.total_volume >= holder.maximum_volume * 0.95f)
             {
-                below_pot.visible_message(span_warning(I18n.T("[] starts to boil over!", pot)));
+                below_pot.visible_message(span_warning(I18n.T(Tx.starts_to_boil_over, pot)));
                 // Create a spread of dirty foam
                 await do_foam(1, pot, below_pot, carry: holder, foam_type: typeof(datum_effect_system_fluid_spread_foam_dirty), stop_reactions: TRUE, reagent_scale: 0.1f);
                 // DEVIATION(DV993): a soup pot's boil-over spills the half it loses onto the floor under it, as a splash lands
@@ -378,7 +379,7 @@ public partial class datum_glass_style_has_foodtype_soup_watery_soup : datum_gla
             return;
         }
 
-        thing.name = I18n.T("Watery bowl of something");
+        thing.name = I18n.T(Tx.watery_bowl_of_something);
     }
 
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:338
@@ -390,7 +391,7 @@ public partial class datum_glass_style_has_foodtype_soup_watery_soup : datum_gla
             return;
         }
 
-        thing.desc = I18n.T("Looks like whatever's in there is very watered down.");
+        thing.desc = I18n.T(Tx.looks_like_whatevers_in_there_is_very);
     }
 }
 
@@ -413,13 +414,13 @@ public partial class datum_chemical_reaction_food_soup_custom : datum_chemical_r
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:371
     public override object describe_recipe_details()
     {
-        return Dm.list(I18n.T("Created from burning soup with at least [] ingredients present", num_ingredients_needed));
+        return Dm.list(I18n.T(Tx.created_from_burning_soup_with_at_least, num_ingredients_needed));
     }
 
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:374
     public override object describe_result()
     {
-        return Dm.list(I18n.T("Whatever's in the pot"));
+        return Dm.list(I18n.T(Tx.whatevers_in_the_pot));
     }
 }
 
@@ -478,7 +479,7 @@ public partial class datum_chemical_reaction_food_soup_mysterysoup : datum_chemi
         foreach (Type extra_type in Dm.each_cast<Type>(extra_reagent_types))
             Dm.append(ref extra_sublist, Dm.text("[]", Dm.initial(extra_type, (datum_reagent r) => r.name)));
 
-        return Dm.list(I18n.T("Will also contain [] units of one randomly: []", num_bonus, Dm.jointext(extra_sublist, ", ")));
+        return Dm.list(I18n.T(Tx.will_also_contain_units_of_one_randomly, num_bonus, Dm.jointext(extra_sublist, ", ")));
     }
 }
 
@@ -488,7 +489,7 @@ public partial class datum_chemical_reaction_food_soup_monkey : datum_chemical_r
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:926
     public override object describe_result()
     {
-        return Dm.list(I18n.T("May contain a monkey."));
+        return Dm.list(I18n.T(Tx.may_contain_a_monkey));
     }
 }
 
@@ -498,7 +499,7 @@ public partial class datum_glass_style_has_foodtype_soup_white_beet : datum_glas
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:969
     public override void set_name(obj_item thing = null)
     {
-        string how_do_you_spell_it = Dm.str(Dm.pick(I18n.T("borsch"), I18n.T("bortsch"), I18n.T("borstch"), I18n.T("borsh"), I18n.T("borshch"), I18n.T("borscht")));
+        string how_do_you_spell_it = Dm.str(Dm.pick(I18n.T(Tx.borsch), I18n.T(Tx.bortsch), I18n.T(Tx.borstch), I18n.T(Tx.borsh), I18n.T(Tx.borshch), I18n.T(Tx.borscht)));
         thing.name = how_do_you_spell_it;
 
         // DM: locate(T) in a /datum/reagents (not a list, not an atom) iterates nothing, so soup is null here as in tg
@@ -521,7 +522,7 @@ public partial class datum_chemical_reaction_food_soup_beetsoup : datum_chemical
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:997
     public override object describe_result()
     {
-        return Dm.list(I18n.T("Changes name randomly to a common misspelling of \"Borscht\"."));
+        return Dm.list(I18n.T(Tx.changes_name_randomly_to_a_common_misspe));
     }
 }
 

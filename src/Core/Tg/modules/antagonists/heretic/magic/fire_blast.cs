@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_fire_blast;
 
 namespace Anomaly.Core.Tg;
 
@@ -87,8 +88,8 @@ public partial class datum_action_cooldown_spell_charged_beam_fire_blast : datum
         if (Dm.truthy(to_beam.can_block_magic(antimagic_flags)))
         {
             to_beam.visible_message(
-                span_warning(I18n.T("[] absorbs the spell, remaining unharmed!", to_beam)),
-                span_userdanger(I18n.T("You absorb the spell, remaining unharmed!")));
+                span_warning(I18n.T(Tx.absorbs_the_spell_remaining_unharmed, to_beam)),
+                span_userdanger(I18n.T(Tx.you_absorb_the_spell_remaining_unharmed)));
             // Apply status effect but with no overlay
             await to_beam.apply_status_effect(typeof(datum_status_effect_fire_blasted));
         }

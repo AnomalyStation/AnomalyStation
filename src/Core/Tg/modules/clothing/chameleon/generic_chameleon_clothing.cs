@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_chameleon_generic_chameleon_clothing;
 
 namespace Anomaly.Core.Tg;
 
@@ -146,7 +147,7 @@ public partial class obj_item_clothing_mask_chameleon : obj_item_clothing_mask
                     object voice_choice = await tgui_input_list(user, "Choose what voice to use as a disguise", "Voice Selection", possible_voices);
                     if (voice_choice == null || !Dm.truthy(await after_input_check(user)))
                     {
-                        to_chat(user, span_warning(I18n.T("No choice selected, audible voice changing disabled.")));
+                        to_chat(user, span_warning(I18n.T(Tx.no_choice_selected_audible_voice_changin)));
                         voice_override = null;
                         return null;
                     }
@@ -158,7 +159,7 @@ public partial class obj_item_clothing_mask_chameleon : obj_item_clothing_mask
                     }
                     else
                     {
-                        to_chat(user, span_warning(I18n.T("Crewmember's record's voice has been changed, please select another.")));
+                        to_chat(user, span_warning(I18n.T(Tx.crewmembers_records_voice_has_been_chang)));
                         return null;
                     }
                 }
@@ -167,7 +168,7 @@ public partial class obj_item_clothing_mask_chameleon : obj_item_clothing_mask
                     object voice_choice = await tgui_input_list(user, "Choose what voice to use as a disguise", "Voice Selection", SStts.available_speakers);
                     if (voice_choice == null || !Dm.truthy(await after_input_check(user)))
                     {
-                        to_chat(user, span_warning(I18n.T("No choice selected, audible voice changing disabled.")));
+                        to_chat(user, span_warning(I18n.T(Tx.no_choice_selected_audible_voice_changin)));
                         voice_override = null;
                         return null;
                     }
@@ -179,7 +180,7 @@ public partial class obj_item_clothing_mask_chameleon : obj_item_clothing_mask
             attach_clothing_traits(TRAIT_VOICE_MATCHES_ID);
         }
         on = !on;
-        to_chat(user, span_notice(I18n.T("The voice changer is now []!", on ? "on" : "off")));
+        to_chat(user, span_notice(I18n.T(Tx.the_voice_changer_is_now, on ? "on" : "off")));
         return null;
     }
 }
@@ -212,7 +213,7 @@ public partial class obj_item_clothing_mask_chameleon_drone : obj_item_clothing_
     // tg: code/modules/clothing/chameleon/generic_chameleon_clothing.dm:263
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        to_chat(user, span_notice(I18n.T("[] does not have a voice changer.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.does_not_have_a_voice_changer, this)));
         return null;
     }
 }

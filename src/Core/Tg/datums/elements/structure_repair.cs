@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_structure_repair;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,8 +52,8 @@ public partial class datum_element_structure_repair : datum_element
         Waiting.NoSleep(target.repair_damage(heal_amount));
         fixer.Beam(target, icon_state: "sendbeam", time: 0.4f * SECONDS);
         fixer.visible_message(
-            span_danger(I18n.T("[] repairs [].", fixer, target)),
-            span_danger(I18n.T("You repair [], leaving it at <b>[]%</b> stability.", target, round(Dm.num(target.get_integrity()) * 100 / Dm.num(target.max_integrity)))));
+            span_danger(I18n.T(Tx.repairs, fixer, target)),
+            span_danger(I18n.T(Tx.you_repair_leaving_it_at_stability, target, round(Dm.num(target.get_integrity()) * 100 / Dm.num(target.max_integrity)))));
 
         return COMPONENT_CANCEL_ATTACK_CHAIN;
     }

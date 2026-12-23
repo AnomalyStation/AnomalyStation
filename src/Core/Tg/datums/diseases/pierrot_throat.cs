@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_pierrot_throat;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,17 +26,17 @@ public partial class datum_disease_pierrot_throat : datum_disease
         if (stage == 1)
         {
             if (SPT_PROB(5, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("You feel a little silly.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_feel_a_little_silly)));
         }
         else if (stage == 2)
         {
             if (SPT_PROB(5, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("You start seeing rainbows.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_start_seeing_rainbows)));
         }
         else if (stage == 3)
         {
             if (SPT_PROB(5, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("Your thoughts are interrupted by a loud <b>HONK!</b>")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_thoughts_are_interrupted_by_a_loud)));
         }
         else if (stage == 4)
         {

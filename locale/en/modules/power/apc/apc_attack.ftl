@@ -1,0 +1,15 @@
+safeties-prevent-draining = safeties prevent draining!
+draining-power = draining power...
+stomach-removed = stomach removed!?
+cell-removed = cell removed!
+safeties-kicked-in = safeties kicked in!
+your-charge-is-full = your charge is full!
+apc-is-empty = apc is empty!
+apc-full = apc full!
+charge-is-too-low = charge is too low!
+transferring-power = transferring power...
+apc-is-full = apc is full!
+out-of-charge = out of charge!
+removes-from = { $a1 } removes \the { $a2 } from { $a3 }!
+cell-removed-2 = cell removed
+its-disabled = it's disabled!

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_vehicle_key;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,12 +21,12 @@ public partial class obj_item_key_security : obj_item_key
     {
         if (!Dm.truthy(await user.emote("spin"))) //In the off chance that someone attempts this suicide while under the effects of mime's bane they deserve the silliness.
         {
-            user.visible_message(span_suicide(I18n.T("[] is putting \\the [] in [] ear and starts [] motor! It looks like [] trying to commit suicide... But [] sputters and stalls out! ",
+            user.visible_message(span_suicide(I18n.T(Tx.is_putting_in_ear_and_starts_motor,
                 user, this, user.p_their(), user.p_their(), user.p_theyre(), user.p_they())));
             playsound(this, Dm.resource("sound/misc/sadtrombone.ogg"), 50, TRUE, -1);
             return SHAME;
         }
-        user.visible_message(span_suicide(I18n.T("[] is putting \\the [] in [] ear and starts [] motor! It looks like [] trying to commit suicide!",
+        user.visible_message(span_suicide(I18n.T(Tx.is_putting_in_ear_and_starts_motor_2,
             user, this, user.p_their(), user.p_their(), user.p_theyre())));
         await user.say("Vroom vroom!!", forced: "secway key suicide"); //Not doing a shamestate here, because even if they fail to speak they're spinning.
         _addtimer(Dm.@new<datum_callback>(user, nameof(mob_living.gib)), 2 * SECONDS, file: "code/modules/vehicles/vehicle_key.dm", line: 28);
@@ -42,7 +43,7 @@ public partial class obj_item_key_janitor : obj_item_key
         object sw__1 = user.mind?.get_skill_level(typeof(datum_skill_cleaning));
         if (Dm.in_to(sw__1, SKILL_LEVEL_APPRENTICE, SKILL_LEVEL_JOURNEYMAN)) //At least they tried
         {
-            user.visible_message(span_suicide(I18n.T("[] is putting \\the [] in [] mouth and has inefficiently become one with the janicart! It looks like [] trying to commit suicide!",
+            user.visible_message(span_suicide(I18n.T(Tx.is_putting_in_mouth_and_has_inefficientl,
                 user, this, user.p_their(), user.p_theyre())));
             await user.AddElement(typeof(datum_element_cleaning));
             _addtimer(Dm.@new<datum_callback>(this, nameof(manual_suicide), user), 5.1f * SECONDS, file: "code/modules/vehicles/vehicle_key.dm", line: 56);
@@ -50,7 +51,7 @@ public partial class obj_item_key_janitor : obj_item_key
         }
         else if (Dm.in_to(sw__1, SKILL_LEVEL_EXPERT, SKILL_LEVEL_MASTER)) //They are worthy enough, but can it go even further beyond?
         {
-            user.visible_message(span_suicide(I18n.T("[] is putting \\the [] in [] mouth and has skillfully become one with the janicart! It looks like [] trying to commit suicide!",
+            user.visible_message(span_suicide(I18n.T(Tx.is_putting_in_mouth_and_has_skillfully,
                 user, this, user.p_their(), user.p_theyre())));
             await user.AddElement(typeof(datum_element_cleaning));
             for (int i = 1; i <= 100; i++)
@@ -61,7 +62,7 @@ public partial class obj_item_key_janitor : obj_item_key
         }
         else if (Dm.in_to(sw__1, SKILL_LEVEL_LEGENDARY, INFINITY)) //Holy shit, look at that janny go!
         {
-            user.visible_message(span_suicide(I18n.T("[] is putting \\the [] in [] mouth and has epically become one with the janicart, and they're even in overdrive mode! It looks like [] trying to commit suicide!",
+            user.visible_message(span_suicide(I18n.T(Tx.is_putting_in_mouth_and_has_epically,
                 user, this, user.p_their(), user.p_theyre())));
             await user.AddElement(typeof(datum_element_cleaning));
             playsound(this, Dm.resource("sound/effects/magic/lightning_chargeup.ogg"), 50, TRUE, -1);
@@ -74,7 +75,7 @@ public partial class obj_item_key_janitor : obj_item_key
         }
 
         //Their mind is too weak to ascend as a janny
-        user.visible_message(span_suicide(I18n.T("[] is putting \\the [] in [] mouth and is trying to become one with the janicart, but has no idea where to start! It looks like [] trying to commit suicide!",
+        user.visible_message(span_suicide(I18n.T(Tx.is_putting_in_mouth_and_is_trying,
             user, this, user.p_their(), user.p_theyre())));
         await user.gib(DROP_ALL_REMAINS);
         return MANUAL_SUICIDE;
@@ -90,7 +91,7 @@ public partial class obj_item_key : obj_item
         if (user != null)
         {
             await user.remove_atom_colour(ADMIN_COLOUR_PRIORITY);
-            user.visible_message(span_suicide(I18n.T("[] forgot [] []n't actually a janicart! That's a paddlin'!", user, user.p_they(), user.p_are())));
+            user.visible_message(span_suicide(I18n.T(Tx.forgot_nt_actually_a_janicart_thats_a, user, user.p_they(), user.p_are())));
             if (Dm.ge(user.mind?.get_skill_level(typeof(datum_skill_cleaning)), SKILL_LEVEL_LEGENDARY)) //Janny janny janny janny janny
                 playsound(this, Dm.resource("sound/effects/adminhelp.ogg"), 50, TRUE, -1);
             await user.adjust_oxy_loss(200);

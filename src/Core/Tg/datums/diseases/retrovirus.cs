@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_retrovirus;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,14 +45,14 @@ public partial class datum_disease_dna_retrovirus : datum_disease
         if (stage == 1)
         {
             if (SPT_PROB(4, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("Your head hurts.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_head_hurts)));
             if (SPT_PROB(4.5f, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("You feel a tingling sensation in your chest.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_feel_a_tingling_sensation_in_your)));
             if (SPT_PROB(4.5f, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("You feel angry.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_feel_angry)));
             if (Dm.truthy(restcure) && affected_mob.body_position == LYING_DOWN && SPT_PROB(16, seconds_per_tick))
             {
-                to_chat(affected_mob, span_notice(I18n.T("You feel better.")));
+                to_chat(affected_mob, span_notice(I18n.T(Tx.you_feel_better)));
                 await cure();
                 return FALSE;
             }
@@ -59,19 +60,19 @@ public partial class datum_disease_dna_retrovirus : datum_disease
         else if (stage == 2)
         {
             if (SPT_PROB(4, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("Your skin feels loose.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_skin_feels_loose)));
             if (SPT_PROB(5, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("You feel very strange.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_feel_very_strange)));
             if (SPT_PROB(2, seconds_per_tick))
             {
-                to_chat(affected_mob, span_danger(I18n.T("You feel a stabbing pain in your head!")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_feel_a_stabbing_pain_in_your)));
                 await affected_mob.Unconscious(40);
             }
             if (SPT_PROB(2, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("Your stomach churns.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_stomach_churns)));
             if (Dm.truthy(restcure) && affected_mob.body_position == LYING_DOWN && SPT_PROB(10, seconds_per_tick))
             {
-                to_chat(affected_mob, span_notice(I18n.T("You feel better.")));
+                to_chat(affected_mob, span_notice(I18n.T(Tx.you_feel_better)));
                 await cure();
                 return FALSE;
             }
@@ -79,7 +80,7 @@ public partial class datum_disease_dna_retrovirus : datum_disease
         else if (stage == 3)
         {
             if (SPT_PROB(5, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("Your entire body vibrates.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_entire_body_vibrates)));
             if (SPT_PROB(19, seconds_per_tick))
             {
                 float sw__1 = rand(1, 3);
@@ -92,7 +93,7 @@ public partial class datum_disease_dna_retrovirus : datum_disease
             }
             if (Dm.truthy(restcure) && affected_mob.body_position == LYING_DOWN && SPT_PROB(10, seconds_per_tick))
             {
-                to_chat(affected_mob, span_notice(I18n.T("You feel better.")));
+                to_chat(affected_mob, span_notice(I18n.T(Tx.you_feel_better)));
                 await cure();
                 return FALSE;
             }
@@ -111,7 +112,7 @@ public partial class datum_disease_dna_retrovirus : datum_disease
             }
             if (Dm.truthy(restcure) && affected_mob.body_position == LYING_DOWN && SPT_PROB(2.5f, seconds_per_tick))
             {
-                to_chat(affected_mob, span_notice(I18n.T("You feel better.")));
+                to_chat(affected_mob, span_notice(I18n.T(Tx.you_feel_better)));
                 await cure();
                 return FALSE;
             }

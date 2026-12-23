@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_seeds;
 
 namespace Anomaly.Core.Tg;
 
@@ -72,10 +73,10 @@ public partial class obj_item_seeds : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("Use a pen on it to rename it or change its description.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.use_a_pen_on_it_to_rename)));
         if (Dm.truthy(reagents_add) && Dm.truthy(user.can_see_reagents()))
         {
-            Dm.append(ref dot, span_notice(I18n.T("- Plant Reagents -")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.plant_reagents)));
             foreach (datum_plant_gene_reagent reagent_gene in Dm.each<datum_plant_gene_reagent>(genes))
                 Dm.append(ref dot, span_notice(Dm.text("- [] -", reagent_gene.get_name())));
         }
@@ -791,6 +792,6 @@ public sealed partial class TgState
     // tg: code/modules/hydroponics/seeds.dm:97  Initialize's var/static/list/hovering_item_typechecks
     internal DmList obj_item_seeds__Initialize__hovering_item_typechecks = Dm.list(
         Dm.kv(typeof(obj_item_plant_analyzer), Dm.list(
-            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T("Scan seed stats")),
-            Dm.kv(SCREENTIP_CONTEXT_RMB, I18n.T("Scan seed chemicals")))));
+            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.scan_seed_stats)),
+            Dm.kv(SCREENTIP_CONTEXT_RMB, I18n.T(Tx.scan_seed_chemicals)))));
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_evolutionary_leap;
 
 namespace Anomaly.Core.Tg;
 
@@ -87,7 +88,7 @@ public partial class datum_component_evolutionary_leap : datum_component
             return;
         Type new_mob = evolve_path;
         object new_mob_name = Dm.initial(new_mob, (mob_living p) => p.name);
-        old_mob.visible_message(span_warning(I18n.T("[] evolves into \\a []!", old_mob, new_mob_name)));
+        old_mob.visible_message(span_warning(I18n.T(Tx.evolves_into, old_mob, new_mob_name)));
         await old_mob.change_mob_type(evolve_path, old_mob.loc, new_name: new_mob_name, delete_old_mob: TRUE);
     }
 }

@@ -1,0 +1,15 @@
+# BandaStation: code/game/objects/items/storage/boxes/job_boxes.dm
+hugs = { $a1 } обнимает { $a2 }.
+# BandaStation: code/game/objects/items/storage/boxes/job_boxes.dm
+you-hug = Вы обнимаете { $a1 }.
+# machine draft
+items-inside = внутри предметы!
+# machine draft
+wheels-added-honk = колёса добавлены, хонк!
+# machine draft
+its-it-looks-like-committed-suicide = Это { $a1 }! Похоже, { $a2 } покончил{ GENDER($a2) ->
+       *[male] {""}
+        [female] а
+        [neuter] о
+        [plural] и
+    } с собой!

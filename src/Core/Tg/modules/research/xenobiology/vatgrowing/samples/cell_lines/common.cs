@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_xenobiology_vatgrowing_samples_cell_lines_common;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,7 +45,7 @@ public partial class datum_micro_organism_cell_line_clown : datum_micro_organism
         if (Dm.truthy((vat.reagents as datum_reagents).has_reagent(typeof(datum_reagent_toxin_mutagen))) && prob(CYTO_SHINY_CHANCE))
         {
             resulting_atom = pick(typeof(mob_living_basic_clown_mutant), typeof(mob_living_basic_clown_fleshclown)) as Type;
-            vat.visible_message(span_warning(I18n.T("The biological sample in [] mutates into something horrific!", vat)));
+            vat.visible_message(span_warning(I18n.T(Tx.the_biological_sample_in_mutates_into_so, vat)));
         }
         else
             resulting_atom = Dm.initial(this, (datum_micro_organism_cell_line_clown p) => p.resulting_atom);
@@ -70,7 +71,7 @@ public partial class datum_micro_organism_cell_line_queen_bee : datum_micro_orga
         {
             resulting_atom_count = 5;
             resulting_atom = typeof(mob_living_basic_bee);
-            vat.visible_message(span_warning(I18n.T("You hear angry buzzing coming from the inside of the vat!")));
+            vat.visible_message(span_warning(I18n.T(Tx.you_hear_angry_buzzing_coming_from_the)));
         }
         else
         {

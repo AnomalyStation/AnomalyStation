@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_capture_the_flag_ctf_panel;
 
 namespace Anomaly.Core.Tg;
 
@@ -120,7 +121,7 @@ public partial class datum_ctf_panel : datum
             {
                 if (ctf_enabled())
                 {
-                    to_chat(user, span_warning(I18n.T("CTF is already enabled!")));
+                    to_chat(user, span_warning(I18n.T(Tx.ctf_is_already_enabled)));
                     return TRUE;
                 }
                 await get_ctf_voting_controller(CTF_GHOST_CTF_GAME_ID).vote(user);
@@ -130,7 +131,7 @@ public partial class datum_ctf_panel : datum
             {
                 if (ctf_enabled())
                 {
-                    to_chat(user, span_warning(I18n.T("CTF is already enabled!")));
+                    to_chat(user, span_warning(I18n.T(Tx.ctf_is_already_enabled)));
                     return TRUE;
                 }
                 get_ctf_voting_controller(CTF_GHOST_CTF_GAME_ID).unvote(user);

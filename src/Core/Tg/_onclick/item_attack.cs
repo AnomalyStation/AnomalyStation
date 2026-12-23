@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts._onclick_item_attack;
 
 namespace Anomaly.Core.Tg;
 
@@ -357,7 +358,7 @@ public partial class obj_item : obj
         float final_force = CALCULATE_FORCE(this, atk_mods);
         if (damtype != STAMINA && Dm.truthy(final_force) && HAS_TRAIT(user, TRAIT_PACIFISM))
         {
-            to_chat(user, span_warning(I18n.T("You don't want to harm other living beings!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_want_to_harm_other_living)));
             return FALSE;
         }
         if (aimed_limb_missing(user, target_mob)) // DEVIATION(DV592)
@@ -461,8 +462,8 @@ public partial class atom : datum
 
         object damage = await take_damage(final_force, attacking_item.damtype, MELEE, 1, get_dir(this, user));
         //only witnesses close by and the victim see a hit message.
-        user.visible_message(span_danger(I18n.T("[] hits [] with [][]", user, this, attacking_item, Dm.truthy(damage) ? "." : I18n.T(", without leaving a mark!"))),
-            span_danger(I18n.T("You hit [] with [][]", this, attacking_item, Dm.truthy(damage) ? "." : I18n.T(", without leaving a mark!"))), null, COMBAT_MESSAGE_RANGE);
+        user.visible_message(span_danger(I18n.T(Tx.hits_with, user, this, attacking_item, Dm.truthy(damage) ? "." : I18n.T(Tx.without_leaving_a_mark))),
+            span_danger(I18n.T(Tx.you_hit_with, this, attacking_item, Dm.truthy(damage) ? "." : I18n.T(Tx.without_leaving_a_mark))), null, COMBAT_MESSAGE_RANGE);
         log_combat(user, this, "attacked", attacking_item);
         return damage;
     }
@@ -499,8 +500,8 @@ public partial class mob_living : mob
         object armor_block = Dm.min(run_armor_check(
                 def_zone: targeting,
                 attack_flag: MELEE,
-                absorb_text: span_notice(I18n.T("Your armor has protected your []!", targeting_human_readable)),
-                soften_text: span_warning(I18n.T("Your armor has softened a hit to your []!", targeting_human_readable)),
+                absorb_text: span_notice(I18n.T(Tx.your_armor_has_protected_your, targeting_human_readable)),
+                soften_text: span_warning(I18n.T(Tx.your_armor_has_softened_a_hit_to, targeting_human_readable)),
                 armour_penetration: attacking_item.armour_penetration,
                 weak_against_armour: attacking_item.weak_against_armour
             ), ARMOR_MAX_BLOCK);
@@ -641,8 +642,8 @@ public partial class mob_living_carbon_human : mob_living_carbon
                     if (!IS_UNCONSCIOUS_OR_CRIT(this))
                     {
                         visible_message(
-                            span_danger(I18n.T("[] is knocked senseless!", this)),
-                            span_userdanger(I18n.T("You're knocked senseless!"))
+                            span_danger(I18n.T(Tx.is_knocked_senseless, this)),
+                            span_userdanger(I18n.T(Tx.youre_knocked_senseless))
                         );
                         await set_confusion_if_lower(20 * SECONDS);
                         await adjust_eye_blur(20 * SECONDS);
@@ -677,8 +678,8 @@ public partial class mob_living_carbon_human : mob_living_carbon
                 if (prob(Dm.num(damage_done)))
                 {
                     visible_message(
-                        span_danger(I18n.T("[] is knocked down!", this)),
-                        span_userdanger(I18n.T("You're knocked down!"))
+                        span_danger(I18n.T(Tx.is_knocked_down, this)),
+                        span_userdanger(I18n.T(Tx.youre_knocked_down))
                     );
                     await apply_effect(6 * SECONDS, EFFECT_KNOCKDOWN, Dm.num_or_null(armor_block));
                 }
@@ -755,21 +756,21 @@ public partial class mob_living : mob
         if (Dm.truthy(picked_index) && Dm.length(weapon.attack_verb_simple) >= picked_index)
             message_verb_simple = weapon.attack_verb_simple[picked_index];
 
-        string attack_message_spectator = I18n.T("[] [][] with []!", this, message_verb_continuous, message_hit_area, weapon);
-        string attack_message_victim = I18n.T("Something [] you[] with []!", message_verb_continuous, message_hit_area, weapon);
-        string attack_message_attacker = I18n.T("You [] [][] with []!", message_verb_simple, this, message_hit_area, weapon);
+        string attack_message_spectator = I18n.T(Tx.with, this, message_verb_continuous, message_hit_area, weapon);
+        string attack_message_victim = I18n.T(Tx.something_you_with, message_verb_continuous, message_hit_area, weapon);
+        string attack_message_attacker = I18n.T(Tx.you_with, message_verb_simple, this, message_hit_area, weapon);
         if (Dm.@in(user, viewers(this, null)))
         {
-            attack_message_spectator = I18n.T("[] [] [][] with []!", user, message_verb_continuous, this, message_hit_area, weapon);
-            attack_message_victim = I18n.T("[] [] you[] with []!", user, message_verb_continuous, message_hit_area, weapon);
+            attack_message_spectator = I18n.T(Tx.with_2, user, message_verb_continuous, this, message_hit_area, weapon);
+            attack_message_victim = I18n.T(Tx.you_with_2, user, message_verb_continuous, message_hit_area, weapon);
         }
         if (user == this)
-            attack_message_victim = I18n.T("You [] yourself[] with [].", message_verb_simple, message_hit_area, weapon);
-        visible_message(span_danger(I18n.T("[]", attack_message_spectator)),
-            span_userdanger(I18n.T("[]", attack_message_victim)), null, COMBAT_MESSAGE_RANGE, user);
+            attack_message_victim = I18n.T(Tx.you_yourself_with, message_verb_simple, message_hit_area, weapon);
+        visible_message(span_danger(I18n.T(Tx.text, attack_message_spectator)),
+            span_userdanger(I18n.T(Tx.text, attack_message_victim)), null, COMBAT_MESSAGE_RANGE, user);
         if (Dm.truthy(is_blind()))
-            to_chat(this, span_danger(I18n.T("Someone hits you[]!", message_hit_area)));
-        to_chat(user, span_danger(I18n.T("[]", attack_message_attacker)));
+            to_chat(this, span_danger(I18n.T(Tx.someone_hits_you, message_hit_area)));
+        to_chat(user, span_danger(I18n.T(Tx.text, attack_message_attacker)));
         return 1;
     }
 
@@ -778,7 +779,7 @@ public partial class mob_living : mob
     public virtual object get_hit_area_message(object input_area = null)
     {
         if (Dm.truthy(input_area))
-            return I18n.T(" in the []", input_area);
+            return I18n.T(Tx.in_the, input_area);
 
         return "";
     }

@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_fishing_spot;
 
 namespace Anomaly.Core.Tg;
 
@@ -72,7 +73,7 @@ public partial class datum_component_fishing_spot : datum_component
         if (!HAS_MIND_TRAIT(user, TRAIT_EXAMINE_FISHING_SPOT) || !Dm.truthy(fish_source.has_known_fishes(source as atom)))
             return;
 
-        Dm.append(examine_text, span_tinynoticeital(I18n.T("This is a fishing spot. You can look again to list its fishes...")));
+        Dm.append(examine_text, span_tinynoticeital(I18n.T(Tx.this_is_a_fishing_spot_you_can)));
     }
 
     // tg: code/datums/components/fishing_spot.dm:45
@@ -94,7 +95,7 @@ public partial class datum_component_fishing_spot : datum_component
             return null;
         if (Dm.truthy(GLOB.fishing_challenges_by_user[user]) || rod.fishing_line != null)
         {
-            user.balloon_alert(user, I18n.T("already fishing"));
+            user.balloon_alert(user, I18n.T(Tx.already_fishing));
             return COMPONENT_NO_AFTERATTACK;
         }
         object denial_reason = fish_source.reason_we_cant_fish(rod, user, parent as atom);

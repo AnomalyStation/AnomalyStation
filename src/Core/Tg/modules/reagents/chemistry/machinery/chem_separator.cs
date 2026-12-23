@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_machinery_chem_separator;
 
 namespace Anomaly.Core.Tg;
 
@@ -112,12 +113,12 @@ public partial class obj_structure_chem_separator : obj_structure
         {
             if (QDELETED(distilled_container))
             {
-                context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] beaker", QDELETED(distilled_container) ? "Insert" : "Replace");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.beaker, QDELETED(distilled_container) ? "Insert" : "Replace");
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             if (QDELETED(fuel_container))
             {
-                context[SCREENTIP_CONTEXT_RMB] = I18n.T("[] fuel", QDELETED(fuel_container) ? "Insert" : "Replace");
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.fuel, QDELETED(fuel_container) ? "Insert" : "Replace");
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }
@@ -137,35 +138,35 @@ public partial class obj_structure_chem_separator : obj_structure
         datum_reagents flask = reagents as datum_reagents;
 
         if (Dm.truthy(flask.total_volume))
-            Dm.append(dot, span_notice(I18n.T("The distilation flask reads <b>[]/[]u</b>.", flask.total_volume, flask.maximum_volume)));
+            Dm.append(dot, span_notice(I18n.T(Tx.the_distilation_flask_reads_u, flask.total_volume, flask.maximum_volume)));
         if (!QDELETED(distilled_container))
         {
             datum_reagents distilled = distilled_container.reagents as datum_reagents;
-            Dm.append(dot, span_notice(I18n.T("The distilation beaker reads <b>[]/[]u</b>.", distilled.total_volume, distilled.maximum_volume)));
-            Dm.append(dot, span_notice(I18n.T("Remove beaker with [].", EXAMINE_HINT("LMB"))));
+            Dm.append(dot, span_notice(I18n.T(Tx.the_distilation_beaker_reads_u, distilled.total_volume, distilled.maximum_volume)));
+            Dm.append(dot, span_notice(I18n.T(Tx.remove_beaker_with, EXAMINE_HINT("LMB"))));
         }
         else
-            Dm.append(dot, span_warning(I18n.T("Its missing a distilation container, insert with []", EXAMINE_HINT("LMB"))));
+            Dm.append(dot, span_warning(I18n.T(Tx.its_missing_a_distilation_container_inse, EXAMINE_HINT("LMB"))));
         if (!QDELETED(fuel_container))
         {
             datum_reagents fuel = fuel_container.reagents as datum_reagents;
-            Dm.append(dot, span_notice(I18n.T("The burner fuel container reads <b>[]/[]u</b>.", fuel.total_volume, fuel.maximum_volume)));
-            Dm.append(dot, span_notice(I18n.T("Remove fuel with [].", EXAMINE_HINT("RMB"))));
+            Dm.append(dot, span_notice(I18n.T(Tx.the_burner_fuel_container_reads_u, fuel.total_volume, fuel.maximum_volume)));
+            Dm.append(dot, span_notice(I18n.T(Tx.remove_fuel_with, EXAMINE_HINT("RMB"))));
         }
         else
-            Dm.append(dot, span_warning(I18n.T("Its missing a beaker containing fuel for the burner, insert with []", EXAMINE_HINT("RMB"))));
+            Dm.append(dot, span_warning(I18n.T(Tx.its_missing_a_beaker_containing_fuel_for, EXAMINE_HINT("RMB"))));
         if (Dm.truthy(burner_on))
-            Dm.append(dot, span_notice(I18n.T("Off burner with [].", EXAMINE_HINT("ALT LMB"))));
+            Dm.append(dot, span_notice(I18n.T(Tx.off_burner_with, EXAMINE_HINT("ALT LMB"))));
         else
-            Dm.append(dot, span_notice(I18n.T("You can start a flame with a combustible device.")));
+            Dm.append(dot, span_notice(I18n.T(Tx.you_can_start_a_flame_with_a)));
 
         if (Dm.truthy(condenser_installed))
-            Dm.append(dot, span_notice(I18n.T("The in-built condenser can facilitate faster cooling but consumes fuel.")));
+            Dm.append(dot, span_notice(I18n.T(Tx.the_in_built_condenser_can_facilitate_fa)));
         else
-            Dm.append(dot, span_notice(I18n.T("You could install a [] for faster cooling.", EXAMINE_HINT("condenser"))));
+            Dm.append(dot, span_notice(I18n.T(Tx.you_could_install_a_for_faster_cooling, EXAMINE_HINT("condenser"))));
 
-        Dm.append(dot, span_notice(I18n.T("You can [] to see reagent boiling points & fuel properties.", EXAMINE_HINT("examine more"))));
-        Dm.append(dot, span_notice(I18n.T("The whole aparatus can be [] apart.", EXAMINE_HINT("pried"))));
+        Dm.append(dot, span_notice(I18n.T(Tx.you_can_to_see_reagent_boiling_points, EXAMINE_HINT("examine more"))));
+        Dm.append(dot, span_notice(I18n.T(Tx.the_whole_aparatus_can_be_apart, EXAMINE_HINT("pried"))));
         return dot;
     }
 
@@ -174,11 +175,11 @@ public partial class obj_structure_chem_separator : obj_structure
     {
         object dot = await base.examine_more(user);
 
-        Dm.append(ref dot, span_notice(I18n.T("For burner fuel Plasma > Oil > Welding Fuel = Oxygen > Ethanol > Monkey Energy")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.for_burner_fuel_plasma_oil_welding_fuel)));
 
-        Dm.append(ref dot, span_notice(I18n.T("Upon cross examining the flasks reagents contents with its chart you see the boiling points of each reagent present.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.upon_cross_examining_the_flasks_reagents)));
         foreach (datum_reagent reg in Dm.each_cast<datum_reagent>((reagents as datum_reagents).reagent_list))
-            Dm.append(ref dot, span_notice(I18n.T("[] []K", reg.name, get_boiling_point(reg))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.k, reg.name, get_boiling_point(reg))));
         return dot;
     }
 
@@ -359,7 +360,7 @@ public partial class obj_structure_chem_separator : obj_structure
             //add new container
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             {
-                to_chat(user, span_warning(I18n.T("[] is stuck in your hand.", tool)));
+                to_chat(user, span_warning(I18n.T(Tx.is_stuck_in_your_hand, tool)));
                 return ITEM_INTERACT_BLOCKING;
             }
             distilled_container = tool as obj_item_reagent_containers;
@@ -375,7 +376,7 @@ public partial class obj_structure_chem_separator : obj_structure
         {
             if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(tool)))
             {
-                to_chat(user, span_warning(I18n.T("[] is stuck in your hand.", tool)));
+                to_chat(user, span_warning(I18n.T(Tx.is_stuck_in_your_hand, tool)));
                 return ITEM_INTERACT_BLOCKING;
             }
             condenser_installed = TRUE;
@@ -414,7 +415,7 @@ public partial class obj_structure_chem_separator : obj_structure
 
             if (Dm.truthy(await (user as mob_living).put_in_hands(distilled_container)))
             {
-                to_chat(user, span_notice(I18n.T("you take out the output flask.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_take_out_the_output_flask)));
                 update_appearance(UPDATE_OVERLAYS);
             }
             return TRUE;
@@ -439,7 +440,7 @@ public partial class obj_structure_chem_separator : obj_structure
             //add new container
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             {
-                to_chat(user, span_warning(I18n.T("[] is stuck in your hand.", tool)));
+                to_chat(user, span_warning(I18n.T(Tx.is_stuck_in_your_hand, tool)));
                 return ITEM_INTERACT_BLOCKING;
             }
             fuel_container = tool as obj_item_reagent_containers;
@@ -464,7 +465,7 @@ public partial class obj_structure_chem_separator : obj_structure
 
             if (Dm.truthy(await (user as mob_living).put_in_hands(fuel_container)))
             {
-                to_chat(user, span_notice(I18n.T("you take out the burner fuel container")));
+                to_chat(user, span_notice(I18n.T(Tx.you_take_out_the_burner_fuel_container)));
                 await toggle_burner(FALSE);
             }
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;

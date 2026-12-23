@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_negative_quirks_chronic_illness;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public partial class datum_quirk_item_quirk_chronic_illness : datum_quirk_item_q
     // tg: code/datums/quirks/negative_quirks/chronic_illness.dm:16
     public override async DmTask add_unique(client client_source = null)
     {
-        await give_item_to_holder(typeof(obj_item_storage_pill_bottle_sansufentanyl), Dm.list(LOCATION_BACKPACK), flavour_text: I18n.T("You've been provided with medication to help manage your condition. Take it regularly to avoid complications."), notify_player: TRUE);
+        await give_item_to_holder(typeof(obj_item_storage_pill_bottle_sansufentanyl), Dm.list(LOCATION_BACKPACK), flavour_text: I18n.T(Tx.youve_been_provided_with_medication_to_h), notify_player: TRUE);
         await give_item_to_holder(typeof(obj_item_healthanalyzer_simple_disease), Dm.list(LOCATION_BACKPACK));
     }
 }

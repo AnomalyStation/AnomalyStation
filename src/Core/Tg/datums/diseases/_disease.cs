@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases__disease;
 
 namespace Anomaly.Core.Tg;
 
@@ -138,7 +139,7 @@ public partial class datum_disease : datum
             if (Dm.truthy(Dm.bitand(disease_flags, CHRONIC)) && SPT_PROB(cure_mod, seconds_per_tick))
             {
                 await update_stage(1);
-                to_chat(affected_mob, span_notice(I18n.T("Your chronic illness is alleviated a little, though it can't be cured!")));
+                to_chat(affected_mob, span_notice(I18n.T(Tx.your_chronic_illness_is_alleviated_a_lit)));
                 return null;
             }
             if (Dm.truthy(Dm.bitand(disease_flags, CURABLE)) && SPT_PROB(cure_mod, seconds_per_tick))

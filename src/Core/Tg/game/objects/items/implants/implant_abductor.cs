@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_implants_implant_abductor;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class obj_item_implant_abductor : obj_item_implant
 
         if (home == null && !link_pad())
         {
-            imp_in.balloon_alert(imp_in, I18n.T("no teleport pads detected!"));
+            imp_in.balloon_alert(imp_in, I18n.T(Tx.no_teleport_pads_detected));
             return null;
         }
 

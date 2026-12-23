@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_silicon_ai_laws;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,7 +36,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         {
             if (Dm.truthy(await borgo.try_sync_laws()))
             {
-                to_chat(borgo, span_bold(I18n.T("Your AI has reminded you of your laws:")));
+                to_chat(borgo, span_bold(I18n.T(Tx.your_ai_has_reminded_you_of_your)));
                 await borgo.show_laws();
             }
         }

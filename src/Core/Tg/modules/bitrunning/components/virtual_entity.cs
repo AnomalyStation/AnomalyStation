@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_components_virtual_entity;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,10 +38,10 @@ public partial class datum_component_virtual_entity : datum_component
     // tg: code/modules/bitrunning/components/virtual_entity.dm:17
     public virtual void jailbreak_mobs()
     {
-        to_chat(parent, span_bolddanger(I18n.T("You shiver for a moment with a sense of clarity you haven't felt before.")));
-        to_chat(parent, span_notice(I18n.T("You could go <i>anywhere</i>, do <i>anything</i>! You could leave this simulation right now if you wanted!")));
-        to_chat(parent, span_danger(I18n.T("But be warned, quantum entanglement will interfere with any previous lives.")));
-        to_chat(parent, span_notice(I18n.T("You'll have just one chance to go nova, and there's no turning back.")));
+        to_chat(parent, span_bolddanger(I18n.T(Tx.you_shiver_for_a_moment_with_a)));
+        to_chat(parent, span_notice(I18n.T(Tx.you_could_go_anywhere_do_anything_you)));
+        to_chat(parent, span_danger(I18n.T(Tx.but_be_warned_quantum_entanglement_will)));
+        to_chat(parent, span_notice(I18n.T(Tx.youll_have_just_one_chance_to_go)));
     }
 
     /// Remove any restrictions AFTER the mob has spawned
@@ -66,7 +67,7 @@ public partial class datum_component_virtual_entity : datum_component
 
         if (Dm.truthy(Dm.bitand(location_area.area_flags_mapping, VIRTUAL_SAFE_AREA)))
         {
-            source.balloon_alert(source as mob, I18n.T("out of bounds!"));
+            source.balloon_alert(source as mob, I18n.T(Tx.out_of_bounds));
             OOB_cooldown = world.time + 2 * SECONDS; // COOLDOWN_START
             return COMPONENT_MOVABLE_BLOCK_PRE_MOVE;
         }

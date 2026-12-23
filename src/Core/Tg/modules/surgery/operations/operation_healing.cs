@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_healing;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,7 +28,7 @@ public partial class datum_surgery_operation_basic_tend_wounds : datum_surgery_o
     // tg: code/modules/surgery/operations/operation_healing.dm:35
     public override object all_required_strings()
     {
-        return Dm.add(base.all_required_strings(), Dm.list(I18n.T("the patient must have brute or burn damage")));
+        return Dm.add(base.all_required_strings(), Dm.list(I18n.T(Tx.the_patient_must_have_brute_or_burn)));
     }
 
     // tg: code/modules/surgery/operations/operation_healing.dm:38
@@ -56,8 +57,8 @@ public partial class datum_surgery_operation_basic_tend_wounds : datum_surgery_o
             {
                 all_healing = Dm.@new<datum_radial_menu_choice>();
                 all_healing.image = image(typeof(obj_item_storage_medkit_advanced));
-                all_healing.name = I18n.T("tend bruises and burns");
-                all_healing.info = I18n.T("Heal a patient's superficial bruises, cuts, and burns.");
+                all_healing.name = I18n.T(Tx.tend_bruises_and_burns);
+                all_healing.info = I18n.T(Tx.heal_a_patients_superficial_bruises_cuts);
                 LAZYSET(ref cached_healing_options, Dm.text("[]", COMBO_SURGERY), all_healing);
             }
 
@@ -76,8 +77,8 @@ public partial class datum_surgery_operation_basic_tend_wounds : datum_surgery_o
             {
                 brute_healing = Dm.@new<datum_radial_menu_choice>();
                 brute_healing.image = image(typeof(obj_item_storage_medkit_brute));
-                brute_healing.name = I18n.T("tend bruises");
-                brute_healing.info = I18n.T("Heal a patient's superficial bruises and cuts.");
+                brute_healing.name = I18n.T(Tx.tend_bruises);
+                brute_healing.info = I18n.T(Tx.heal_a_patients_superficial_bruises_and);
                 LAZYSET(ref cached_healing_options, Dm.text("[]", BRUTE_SURGERY), brute_healing);
             }
 
@@ -94,8 +95,8 @@ public partial class datum_surgery_operation_basic_tend_wounds : datum_surgery_o
             {
                 burn_healing = Dm.@new<datum_radial_menu_choice>();
                 burn_healing.image = image(typeof(obj_item_storage_medkit_fire));
-                burn_healing.name = I18n.T("tend burns");
-                burn_healing.info = I18n.T("Heal a patient's superficial burns.");
+                burn_healing.name = I18n.T(Tx.tend_burns);
+                burn_healing.info = I18n.T(Tx.heal_a_patients_superficial_burns);
                 LAZYSET(ref cached_healing_options, Dm.text("[]", BURN_SURGERY), burn_healing);
             }
 
@@ -133,18 +134,18 @@ public partial class datum_surgery_operation_basic_tend_wounds : datum_surgery_o
         bool brute_heal = Dm.num(operation_args[OPERATION_BRUTE_HEAL]) > 0;
         bool burn_heal = Dm.num(operation_args[OPERATION_BURN_HEAL]) > 0;
         if (brute_heal && burn_heal)
-            woundtype = I18n.T("wounds");
+            woundtype = I18n.T(Tx.wounds);
         else if (brute_heal)
-            woundtype = I18n.T("bruises");
+            woundtype = I18n.T(Tx.bruises);
         else //why are you trying to 0,0...?
-            woundtype = I18n.T("burns");
+            woundtype = I18n.T(Tx.burns);
         display_results(
             surgeon,
             patient,
-            span_notice(I18n.T("You attempt to patch some of []'s [].", patient, woundtype)),
-            span_notice(I18n.T("[] attempts to patch some of []'s [].", surgeon, patient, woundtype)),
-            span_notice(I18n.T("[] attempts to patch some of []'s [].", surgeon, patient, woundtype)));
-        await display_pain(patient, I18n.T("Your [] sting like hell!", woundtype));
+            span_notice(I18n.T(Tx.you_attempt_to_patch_some_of_s, patient, woundtype)),
+            span_notice(I18n.T(Tx.attempts_to_patch_some_of_s, surgeon, patient, woundtype)),
+            span_notice(I18n.T(Tx.attempts_to_patch_some_of_s, surgeon, patient, woundtype)));
+        await display_pain(patient, I18n.T(Tx.your_sting_like_hell, woundtype));
     }
 
     // tg: code/modules/surgery/operations/operation_healing.dm:128  #define CONDITIONAL_DAMAGE_MESSAGE(brute, burn, combo_msg, brute_msg, burn_msg) "[(brute > 0 && burn > 0) ? combo_msg : (brute > 0 ? brute_msg : burn_msg)]"
@@ -166,9 +167,9 @@ public partial class datum_surgery_operation_basic_tend_wounds : datum_surgery_o
         if (Dm.truthy(show_stats(surgeon, patient)))
         {
             if (Dm.num(brute_healed) > 0 && Dm.num(patient.get_brute_loss()) > 0)
-                progress_text = Dm.add(progress_text, I18n.T(". Remaining brute: <font color='#ff3333'>[]</font>", patient.get_brute_loss()));
+                progress_text = Dm.add(progress_text, I18n.T(Tx.remaining_brute, patient.get_brute_loss()));
             if (Dm.num(burn_healed) > 0 && Dm.num(patient.get_fire_loss()) > 0)
-                progress_text = Dm.add(progress_text, I18n.T(". Remaining burn: <font color='#ff9933'>[]</font>", patient.get_fire_loss()));
+                progress_text = Dm.add(progress_text, I18n.T(Tx.remaining_burn, patient.get_fire_loss()));
             return progress_text;
         }
 
@@ -176,17 +177,17 @@ public partial class datum_surgery_operation_basic_tend_wounds : datum_surgery_o
         if (sw__1 <= 1)
             return null;
         else if (sw__1 >= 1 && sw__1 <= 3)
-            progress_text = Dm.add(progress_text, I18n.T(", finishing up the last few []", CONDITIONAL_DAMAGE_MESSAGE(brute_healed, burn_healed, I18n.T("signs of damage"), I18n.T("scrapes"), I18n.T("burn marks"))));
+            progress_text = Dm.add(progress_text, I18n.T(Tx.finishing_up_the_last_few, CONDITIONAL_DAMAGE_MESSAGE(brute_healed, burn_healed, I18n.T(Tx.signs_of_damage), I18n.T(Tx.scrapes), I18n.T(Tx.burn_marks))));
         else if (sw__1 >= 3 && sw__1 <= 6)
-            progress_text = Dm.add(progress_text, I18n.T(", counting down the last few [] left to treat", CONDITIONAL_DAMAGE_MESSAGE(brute_healed, burn_healed, I18n.T("patches of trauma"), I18n.T("bruises"), I18n.T("blisters"))));
+            progress_text = Dm.add(progress_text, I18n.T(Tx.counting_down_the_last_few_left_to, CONDITIONAL_DAMAGE_MESSAGE(brute_healed, burn_healed, I18n.T(Tx.patches_of_trauma), I18n.T(Tx.bruises), I18n.T(Tx.blisters))));
         else if (sw__1 >= 6 && sw__1 <= 9)
-            progress_text = Dm.add(progress_text, I18n.T(", continuing to plug away at [] extensive []", patient.p_their(), CONDITIONAL_DAMAGE_MESSAGE(brute_healed, burn_healed, I18n.T("injuries"), I18n.T("rupturing"), I18n.T("roasting"))));
+            progress_text = Dm.add(progress_text, I18n.T(Tx.continuing_to_plug_away_at_extensive, patient.p_their(), CONDITIONAL_DAMAGE_MESSAGE(brute_healed, burn_healed, I18n.T(Tx.injuries), I18n.T(Tx.rupturing), I18n.T(Tx.roasting))));
         else if (sw__1 >= 9 && sw__1 <= 12)
-            progress_text = Dm.add(progress_text, I18n.T(", steadying yourself for the long surgery ahead"));
+            progress_text = Dm.add(progress_text, I18n.T(Tx.steadying_yourself_for_the_long_surgery));
         else if (sw__1 >= 12 && sw__1 <= 15)
-            progress_text = Dm.add(progress_text, I18n.T(", though [] still look[] more like [] than a person", patient.p_they(), patient.p_s(), CONDITIONAL_DAMAGE_MESSAGE(brute_healed, burn_healed, I18n.T("smooshed baby food"), I18n.T("ground beef"), I18n.T("burnt steak"))));
+            progress_text = Dm.add(progress_text, I18n.T(Tx.though_still_look_more_like_than_a, patient.p_they(), patient.p_s(), CONDITIONAL_DAMAGE_MESSAGE(brute_healed, burn_healed, I18n.T(Tx.smooshed_baby_food), I18n.T(Tx.ground_beef), I18n.T(Tx.burnt_steak))));
         else if (sw__1 >= 15)
-            progress_text = Dm.add(progress_text, I18n.T(", though you feel like you're barely making a dent in treating [] [] body", patient.p_their(), CONDITIONAL_DAMAGE_MESSAGE(brute_healed, burn_healed, I18n.T("broken"), I18n.T("pulped"), I18n.T("charred"))));
+            progress_text = Dm.add(progress_text, I18n.T(Tx.though_you_feel_like_youre_barely_making, patient.p_their(), CONDITIONAL_DAMAGE_MESSAGE(brute_healed, burn_healed, I18n.T(Tx.broken), I18n.T(Tx.pulped), I18n.T(Tx.charred))));
 
         return progress_text;
     }
@@ -219,8 +220,8 @@ public partial class datum_surgery_operation_basic_tend_wounds : datum_surgery_o
     public override async DmTask<object> on_success(atom_movable operating_on = null, mob_living surgeon = null, object tool = null, DmList operation_args = null, params object[] __extra)
     {
         mob_living patient = (mob_living)operating_on;
-        string user_msg = I18n.T("You succeed in fixing some of []'s wounds", patient); //no period, add initial space to "addons"
-        string target_msg = I18n.T("[] fixes some of []'s wounds", surgeon, patient); //see above
+        string user_msg = I18n.T(Tx.you_succeed_in_fixing_some_of_s, patient); //no period, add initial space to "addons"
+        string target_msg = I18n.T(Tx.fixes_some_of_s_wounds, surgeon, patient); //see above
 
         float brute_healed = Dm.num(operation_args[OPERATION_BRUTE_HEAL]);
         float burn_healed = Dm.num(operation_args[OPERATION_BURN_HEAL]);
@@ -230,8 +231,8 @@ public partial class datum_surgery_operation_basic_tend_wounds : datum_surgery_o
         if (!Dm.truthy(patient.is_location_accessible(BODY_ZONE_CHEST, IGNORED_OPERATION_CLOTHING_SLOTS)))
         {
             accessibility_modifier = 0.55f;
-            user_msg += I18n.T(" as best as you can while [] [] clothing on", patient.p_they(), patient.p_have());
-            target_msg += I18n.T(" as best as [] can while [] [] clothing on", surgeon.p_they(), patient.p_they(), patient.p_have());
+            user_msg += I18n.T(Tx.as_best_as_you_can_while_clothing, patient.p_they(), patient.p_have());
+            target_msg += I18n.T(Tx.as_best_as_can_while_clothing_on, surgeon.p_they(), patient.p_they(), patient.p_have());
         }
 
         float brute_multiplier = Dm.num(operation_args[OPERATION_BRUTE_MULTIPLIER]) * dead_multiplier * accessibility_modifier;
@@ -263,9 +264,9 @@ public partial class datum_surgery_operation_basic_tend_wounds : datum_surgery_o
         display_results(
             surgeon,
             patient,
-            span_warning(I18n.T("You screwed up!")),
-            span_warning(I18n.T("[] screws up!", surgeon)),
-            span_notice(I18n.T("[] fixes some of []'s wounds.", surgeon, patient)),
+            span_warning(I18n.T(Tx.you_screwed_up)),
+            span_warning(I18n.T(Tx.screws_up, surgeon)),
+            span_notice(I18n.T(Tx.fixes_some_of_s_wounds_2, surgeon, patient)),
             target_detailed: TRUE);
         float brute_dealt = Dm.num(operation_args[OPERATION_BRUTE_HEAL]) * 0.8f;
         float burn_dealt = Dm.num(operation_args[OPERATION_BURN_HEAL]) * 0.8f;

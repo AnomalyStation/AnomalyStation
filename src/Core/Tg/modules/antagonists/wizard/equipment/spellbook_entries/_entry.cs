@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_equipment_spellbook_entries__entry;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,7 +52,7 @@ public partial class datum_spellbook_entry
                 return FALSE;
         if (Dm.truthy(is_type_in_list(this, wizard_datum.perks)))
         {
-            to_chat(user, span_warning(I18n.T("This perk already learned!")));
+            to_chat(user, span_warning(I18n.T(Tx.this_perk_already_learned)));
             return FALSE;
         }
         return TRUE;
@@ -76,10 +77,10 @@ public partial class datum_spellbook_entry
             var before_name = existing.name;
             if (!Dm.truthy(await existing.level_spell()))
             {
-                to_chat(user, span_warning(I18n.T("This spell cannot be improved further!")));
+                to_chat(user, span_warning(I18n.T(Tx.this_spell_cannot_be_improved_further)));
                 return FALSE;
             }
-            to_chat(user, span_notice(I18n.T("You have improved [] into [].", before_name, existing.name)));
+            to_chat(user, span_notice(I18n.T(Tx.you_have_improved_into, before_name, existing.name)));
             name = existing.name;
             //we'll need to update the cooldowns for the spellbook
             set_spell_info();
@@ -95,7 +96,7 @@ public partial class datum_spellbook_entry
         //No same spell found - just learn it
         var new_spell = (datum_action_cooldown_spell)Dm.@new(spell_type, user.mind ?? (object)user);
         await new_spell.Grant(user);
-        to_chat(user, span_notice(I18n.T("You have learned [].", new_spell.name)));
+        to_chat(user, span_notice(I18n.T(Tx.you_have_learned, new_spell.name)));
         if (Dm.truthy(log_buy))
         {
             log_spellbook(Dm.text("[] learned [] for [] points", key_name(user), new_spell, cost));
@@ -110,7 +111,7 @@ public partial class datum_spellbook_entry
     {
         if (HAS_TRAIT(user, TRAIT_SPELLS_LOTTERY))
         {
-            to_chat(user, span_notice(I18n.T("No refund.")));
+            to_chat(user, span_notice(I18n.T(Tx.no_refund)));
             return FALSE;
         }
         if (!Dm.truthy(refundable))
@@ -129,7 +130,7 @@ public partial class datum_spellbook_entry
         var wizard_home = GLOB.areas_by_type[typeof(area_centcom_wizard_station)];
         if (get_area(user) != wizard_home)
         {
-            to_chat(user, span_warning(I18n.T("You can only refund spells at the wizard lair!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_can_only_refund_spells_at_the)));
             return -1f;
         }
         foreach (var to_refund in Dm.each<datum_action_cooldown_spell>(user.actions))

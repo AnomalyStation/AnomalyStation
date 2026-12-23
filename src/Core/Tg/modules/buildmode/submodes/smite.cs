@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_buildmode_submodes_smite;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,13 +26,13 @@ public partial class datum_buildmode_mode_smite : datum_buildmode_mode
     public override void show_help(client builder = null)
     {
         to_chat(builder, span_purple(boxed_message(
-            I18n.T("[] -> Right Mouse Button on buildmode button\n[] -> Left Mouse Button on mob/living", span_bold(I18n.T("Select smite to use")), span_bold(I18n.T("Smite the mob"))))));
+            I18n.T(Tx.right_mouse_button_on_buildmode_button_l, span_bold(I18n.T(Tx.select_smite_to_use)), span_bold(I18n.T(Tx.smite_the_mob))))));
     }
 
     // tg: code/modules/buildmode/submodes/smite.dm:15
     public override async DmTask change_settings(client user = null)
     {
-        object punishment = await tgui_input_list(user, I18n.T("Choose a punishment"), I18n.T("DIVINE SMITING"), GLOB.smites);
+        object punishment = await tgui_input_list(user, I18n.T(Tx.choose_a_punishment), I18n.T(Tx.divine_smiting), GLOB.smites);
         if (!Dm.truthy(punishment))
             return;
         Type smite_path = GLOB.smites[punishment] as Type;
@@ -60,7 +61,7 @@ public partial class datum_buildmode_mode_smite : datum_buildmode_mode
 
         if (selected_smite == null)
         {
-            to_chat(user, span_notice(I18n.T("No smite selected.")));
+            to_chat(user, span_notice(I18n.T(Tx.no_smite_selected)));
             return null;
         }
 

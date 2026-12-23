@@ -1,0 +1,6 @@
+# machine draft
+sleep-now-flock-of-and-share-in = Спи теперь, паства { CASE($a1, "gen") }, и делись сновидениями друг с другом...
+# machine draft
+our-slumber-shall-rejuvenate-us-for-the = Наш сон обновит нас для испытаний впереди...
+# machine draft
+may-we-all-wake-up-refreshed-and = Пусть мы все проснёмся отдохнувшими и обновлёнными!

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_fugitive_fugitive_equipment;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class obj_item_implant_camouflage : obj_item_implant
 
         if (prob(15 * Dm.num(severity)))
         {
-            visible_message(span_warning(I18n.T("The cloaking systems inside your implant begin to overload!")), blind_message: span_hear(I18n.T("You hear a fizzle, and the snapping of sparks.")));
+            visible_message(span_warning(I18n.T(Tx.the_cloaking_systems_inside_your_implant)), blind_message: span_hear(I18n.T(Tx.you_hear_a_fizzle_and_the_snapping)));
             foreach (datum_action_item_action_camouflage cloaking_ability in Dm.each<datum_action_item_action_camouflage>(actions))
                 cloaking_ability.remove_cloaking();
         }
@@ -54,7 +55,7 @@ public partial class datum_action_item_action_camouflage : datum_action_item_act
         else
         {
             owner.alpha = camouflage_alpha;
-            to_chat(owner, span_notice(I18n.T("You activate your camouflage and blend into your surroundings...")));
+            to_chat(owner, span_notice(I18n.T(Tx.you_activate_your_camouflage_and_blend_i)));
             cloaking = TRUE;
         }
         return dot;
@@ -71,7 +72,7 @@ public partial class datum_action_item_action_camouflage : datum_action_item_act
     {
         do_sparks(2, FALSE, owner);
         owner.alpha = Dm.num(Dm.initial(owner, nameof(atom.alpha)));
-        to_chat(owner, span_notice(I18n.T("You disable your camouflage, and become visible once again.")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_disable_your_camouflage_and_become_v)));
         cloaking = FALSE;
     }
 }

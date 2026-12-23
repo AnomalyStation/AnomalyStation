@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_toys;
 
 namespace Anomaly.Core.Tg;
 
@@ -61,17 +62,17 @@ public partial class obj_item_toy_waterballoon : obj_item_toy
         obj_structure_reagent_dispensers RD = interacting_with as obj_structure_reagent_dispensers;
         if (((datum_reagents)RD.reagents).total_volume <= 0)
         {
-            to_chat(user, span_warning(I18n.T("[] is empty.", RD)));
+            to_chat(user, span_warning(I18n.T(Tx.is_empty, RD)));
         }
         else if (((datum_reagents)reagents).total_volume >= 10)
         {
-            to_chat(user, span_warning(I18n.T("[] is full.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_full, this)));
         }
         else
         {
             await ((datum_reagents)interacting_with.reagents).trans_to(this, 10, transferred_by: user);
-            to_chat(user, span_notice(I18n.T("You fill the balloon with the contents of [].", interacting_with)));
-            desc = I18n.T("A translucent balloon with some form of liquid sloshing around in it.");
+            to_chat(user, span_notice(I18n.T(Tx.you_fill_the_balloon_with_the_contents, interacting_with)));
+            desc = I18n.T(Tx.a_translucent_balloon_with_some_form_of);
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
         }
@@ -85,18 +86,18 @@ public partial class obj_item_toy_waterballoon : obj_item_toy
         {
             if (((datum_reagents)tool.reagents).total_volume <= 0)
             {
-                to_chat(user, span_warning(I18n.T("[] is empty.", tool)));
+                to_chat(user, span_warning(I18n.T(Tx.is_empty, tool)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (((datum_reagents)reagents).total_volume >= 10)
             {
-                to_chat(user, span_warning(I18n.T("[] is full.", this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_full, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            desc = I18n.T("A translucent balloon with some form of liquid sloshing around in it.");
-            to_chat(user, span_notice(I18n.T("You fill the balloon with the contents of [].", tool)));
+            desc = I18n.T(Tx.a_translucent_balloon_with_some_form_of);
+            to_chat(user, span_notice(I18n.T(Tx.you_fill_the_balloon_with_the_contents, tool)));
             await ((datum_reagents)tool.reagents).trans_to(this, 10, transferred_by: user);
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
@@ -135,7 +136,7 @@ public partial class obj_item_toy_waterballoon : obj_item_toy
                 T = get_turf(AT);
             else
                 T = get_turf(this);
-            T.visible_message(span_danger(I18n.T("[] bursts!", this)), span_hear(I18n.T("You hear a pop and a splash.")));
+            T.visible_message(span_danger(I18n.T(Tx.bursts, this)), span_hear(I18n.T(Tx.you_hear_a_pop_and_a_splash)));
             await ((datum_reagents)reagents).expose(T);
             foreach (atom A in Dm.each<atom>(T))
                 await ((datum_reagents)reagents).expose(A);
@@ -265,13 +266,13 @@ public partial class obj_item_toy_balloon_long : obj_item_toy_balloon
         obj_item_toy_balloon_long hit_by = tool as obj_item_toy_balloon_long;
         if (Dm.eq(hit_by.current_color, current_color))
         {
-            to_chat(user, span_warning(I18n.T("You must use balloons of different colours to do that!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_must_use_balloons_of_different_colou)));
             return ITEM_INTERACT_BLOCKING;
         }
         user.visible_message(
-            span_notice(I18n.T("[] starts contorting up a balloon animal!", user.name)),
-            span_notice(I18n.T("You start twisting together a balloon animal!")),
-            span_hear(I18n.T("You hear balloons being contorted.")),
+            span_notice(I18n.T(Tx.starts_contorting_up_a_balloon_animal, user.name)),
+            span_notice(I18n.T(Tx.you_start_twisting_together_a_balloon_an)),
+            span_hear(I18n.T(Tx.you_hear_balloons_being_contorted)),
             vision_distance: 3,
             ignored_mobs: user);
         foreach (DmList pair_of_colors in Dm.each<DmList>(balloon_combos))
@@ -334,7 +335,7 @@ public partial class obj_item_toy_captainsaid : obj_item_toy
     public override async DmTask<object> examine_more(mob user = null)
     {
         object dot = await base.examine_more(user);
-        Dm.append(ref dot, span_notice(I18n.T("You could swear you've been hearing advertisments for the 'soon upcoming' release of a tablet version for the better part of 3 years...")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_swear_youve_been_hearing_adver)));
         return dot;
     }
 
@@ -345,11 +346,11 @@ public partial class obj_item_toy_captainsaid : obj_item_toy
         playsound(this, Dm.resource("sound/items/tools/screwdriver2.ogg"), 50, vary: TRUE);
         if (current_mode <= modes.len)
         {
-            balloon_alert(user, I18n.T("set to []", current_mode));
+            balloon_alert(user, I18n.T(Tx.set_to, current_mode));
         }
         else
         {
-            balloon_alert(user, I18n.T("turned off"));
+            balloon_alert(user, I18n.T(Tx.turned_off));
             current_mode = CAPTAINSAID_MODE_OFF;
         }
         icon_state = Dm.text("captainsaid_[]", modes[current_mode]);
@@ -370,17 +371,17 @@ public partial class obj_item_toy_spinningtoy : obj_item_toy
     {
         if (!iscarbon(user))
         {
-            user.visible_message(span_suicide(I18n.T("[] consumes []! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.consumes_it_looks_like_trying_to_commit, user, this, user.p_theyre())));
             user.spin(8 * SECONDS, 1);
             return BRUTELOSS;
         }
         obj_item_bodypart_head myhead = user.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart_head;
         if (myhead == null)
         {
-            user.visible_message(span_suicide(I18n.T("[] tries consuming []... but [] [] no mouth!", user, this, user.p_they(), user.p_have()))); // and i must scream
+            user.visible_message(span_suicide(I18n.T(Tx.tries_consuming_but_no_mouth, user, this, user.p_they(), user.p_have()))); // and i must scream
             return SHAME;
         }
-        user.visible_message(span_suicide(I18n.T("[] consumes []! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.consumes_it_looks_like_trying_to_commit, user, this, user.p_theyre())));
         playsound(user, Dm.resource("sound/items/eatfood.ogg"), 50, TRUE);
         await user.adjust_nutrition(50); // mmmm delicious
         _addtimer(Dm.@new<datum_callback>(this, nameof(manual_suicide), user), (3 * SECONDS), file: "code/game/objects/items/toys.dm", line: 459);
@@ -403,7 +404,7 @@ public partial class obj_item_toy_spinningtoy : obj_item_toy
             return;
         if (!Dm.truthy(user.is_holding(this))) // Half digestion? Start choking to death
         {
-            user.visible_message(span_suicide(I18n.T("[] panics and starts choking []self to death!", user, user.p_them())));
+            user.visible_message(span_suicide(I18n.T(Tx.panics_and_starts_choking_self_to_death, user, user.p_them())));
             await user.adjust_oxy_loss(200);
             await user.death(FALSE); // unfortunately you have to handle the suiciding yourself with a manual suicide
             user.ghostize(FALSE); // get the fuck out of our body
@@ -412,7 +413,7 @@ public partial class obj_item_toy_spinningtoy : obj_item_toy
         obj_item_bodypart_chest CH = user.get_bodypart(BODY_ZONE_CHEST) as obj_item_bodypart_chest;
         if (CH.cavity_item != null) // if he's (un)bright enough to have a round and full belly...
         {
-            user.visible_message(span_danger(I18n.T("[] regurgitates []!", user, this))); // I swear i dont have a fetish
+            user.visible_message(span_danger(I18n.T(Tx.regurgitates, user, this))); // I swear i dont have a fetish
             await user.vomit(VOMIT_CATEGORY_BLOOD, lost_nutrition: 100, distance: 0);
             await user.adjust_oxy_loss(120);
             await user.dropItemToGround(this); // incase the crit state doesn't drop the singulo to the floor
@@ -437,7 +438,7 @@ public partial class obj_item_toy_gun : obj_item_toy
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("There [] [] cap\\s left.", bullets == 1 ? I18n.T("is") : I18n.T("are"), bullets));
+        Dm.append(ref dot, I18n.T(Tx.there_cap_left, bullets == 1 ? I18n.T(Tx.@is) : I18n.T(Tx.are), bullets));
         return dot;
     }
 
@@ -449,23 +450,23 @@ public partial class obj_item_toy_gun : obj_item_toy
         obj_item_toy_ammo_gun ammunition = tool as obj_item_toy_ammo_gun;
         if (bullets >= 7)
         {
-            to_chat(user, span_warning(I18n.T("It's already fully loaded!")));
+            to_chat(user, span_warning(I18n.T(Tx.its_already_fully_loaded)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (ammunition.amount_left <= 0)
         {
-            to_chat(user, span_warning(I18n.T("There are no more caps!")));
+            to_chat(user, span_warning(I18n.T(Tx.there_are_no_more_caps)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (ammunition.amount_left < (7 - bullets))
         {
             bullets += ammunition.amount_left;
-            to_chat(user, span_notice(I18n.T("You reload [] cap\\s.", ammunition.amount_left)));
+            to_chat(user, span_notice(I18n.T(Tx.you_reload_cap, ammunition.amount_left)));
             ammunition.amount_left = 0;
         }
         else
         {
-            to_chat(user, span_notice(I18n.T("You reload [] cap\\s.", 7 - bullets)));
+            to_chat(user, span_notice(I18n.T(Tx.you_reload_cap, 7 - bullets)));
             ammunition.amount_left -= 7 - bullets;
             bullets = 7;
         }
@@ -479,21 +480,21 @@ public partial class obj_item_toy_gun : obj_item_toy
     {
         if (!ISADVANCEDTOOLUSER(user))
         {
-            to_chat(user, span_warning(I18n.T("You don't have the dexterity to do this!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_have_the_dexterity_to_do)));
             return ITEM_INTERACT_BLOCKING;
         }
         add_fingerprint(user);
         if (bullets < 1)
         {
-            user.show_message(span_warning(I18n.T("*click*")), MSG_AUDIBLE);
+            user.show_message(span_warning(I18n.T(Tx.click)), MSG_AUDIBLE);
             playsound(this, Dm.resource("sound/items/weapons/gun/revolver/dry_fire.ogg"), 30, TRUE);
             return ITEM_INTERACT_SUCCESS;
         }
         playsound(user, Dm.resource("sound/items/weapons/gun/revolver/shot.ogg"), 100, TRUE);
         bullets--;
-        user.visible_message(span_danger(I18n.T("[] fires [] at []!", user, this, interacting_with)),
-            span_danger(I18n.T("You fire [] at []!", this, interacting_with)),
-            span_hear(I18n.T("You hear a gunshot!")));
+        user.visible_message(span_danger(I18n.T(Tx.fires_at, user, this, interacting_with)),
+            span_danger(I18n.T(Tx.you_fire_at, this, interacting_with)),
+            span_hear(I18n.T(Tx.you_hear_a_gunshot)));
         await DmTask.CompletedTask;
         return ITEM_INTERACT_SUCCESS;
     }
@@ -513,7 +514,7 @@ public partial class obj_item_toy_ammo_gun : obj_item_toy_ammo
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("There [] [] cap\\s left.", amount_left == 1 ? I18n.T("is") : I18n.T("are"), amount_left));
+        Dm.append(ref dot, I18n.T(Tx.there_cap_left, amount_left == 1 ? I18n.T(Tx.@is) : I18n.T(Tx.are), amount_left));
         return dot;
     }
 }
@@ -555,7 +556,7 @@ public partial class obj_item_toy_sword : obj_item_toy
     public virtual object on_transform(obj_item source = null, mob user = null, object active = null)
     {
         if (user != null)
-            balloon_alert(user, I18n.T("[] []", Dm.truthy(active) ? I18n.T("flicked out") : I18n.T("pushed in"), this));
+            balloon_alert(user, I18n.T(Tx.text, Dm.truthy(active) ? I18n.T(Tx.flicked_out) : I18n.T(Tx.pushed_in), this));
 
         playsound(this, Dm.truthy(active) ? Dm.resource("sound/items/weapons/saberon.ogg") : Dm.resource("sound/items/weapons/saberoff.ogg"), 20, TRUE);
         update_appearance(UPDATE_ICON);
@@ -566,7 +567,7 @@ public partial class obj_item_toy_sword : obj_item_toy
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("It has a lighting dial currently set to [] which looks like it can be turned with a <b>screwdriver</b>.", saber_color)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_a_lighting_dial_currently_set, saber_color)));
         return dot;
     }
 
@@ -590,7 +591,7 @@ public partial class obj_item_toy_sword : obj_item_toy
             default:
                 return ITEM_INTERACT_SUCCESS;
         }
-        balloon_alert(user, I18n.T("changed to []", saber_color));
+        balloon_alert(user, I18n.T(Tx.changed_to, saber_color));
         update_appearance(UPDATE_ICON);
         await DmTask.CompletedTask;
         return ITEM_INTERACT_SUCCESS;
@@ -620,12 +621,12 @@ public partial class obj_item_toy_sword : obj_item_toy
     {
         if (Dm.truthy(hacked))
         {
-            to_chat(user, span_warning(I18n.T("It's already fabulous!")));
+            to_chat(user, span_warning(I18n.T(Tx.its_already_fabulous)));
             return null;
         }
         hacked = TRUE;
         saber_color = "rainbow";
-        to_chat(user, span_warning(I18n.T("RNBW_ENGAGE")));
+        to_chat(user, span_warning(I18n.T(Tx.rnbw_engage)));
         update_appearance(UPDATE_ICON);
         await DmTask.CompletedTask;
         return null;
@@ -639,16 +640,16 @@ public partial class obj_item_toy_sword : obj_item_toy
         obj_item_toy_sword attatched_sword = tool as obj_item_toy_sword;
         if (HAS_TRAIT(tool, TRAIT_NODROP))
         {
-            to_chat(user, span_warning(I18n.T("[] is stuck to your hand, you can't attach it to []!", tool, this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand_you_cant, tool, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (HAS_TRAIT(this, TRAIT_NODROP))
         {
-            to_chat(user, span_warning(I18n.T("[] is stuck to your hand, you can't attach it to []!", this, tool)));
+            to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand_you_cant, this, tool)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        to_chat(user, span_notice(I18n.T("You attach the ends of the two plastic swords, making a single double-bladed toy! You're fake-cool.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_attach_the_ends_of_the_two)));
         obj_item_dualsaber_toy new_saber = Dm.@new<obj_item_dualsaber_toy>(user.loc);
         if (Dm.truthy(attatched_sword.hacked) || Dm.truthy(hacked))
         {
@@ -697,7 +698,7 @@ public partial class obj_item_toy_windup_toolbox : obj_item_toy
     {
         if (!Dm.truthy(active))
         {
-            to_chat(user, span_notice(I18n.T("You wind up [], it begins to rumble.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_wind_up_it_begins_to_rumble, this)));
             active = TRUE;
             update_appearance();
             playsound(this, Dm.resource("sound/effects/pope_entry.ogg"), 100);
@@ -706,7 +707,7 @@ public partial class obj_item_toy_windup_toolbox : obj_item_toy
         }
         else
         {
-            to_chat(user, span_warning(I18n.T("[] is already active!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_active, this)));
         }
         await DmTask.CompletedTask;
         return null;
@@ -738,7 +739,7 @@ public partial class obj_item_toy_windup_toolbox : obj_item_toy
     {
         active = FALSE;
         update_appearance();
-        visible_message(span_warning(I18n.T("[] slowly stops rattling and falls still, its latch snapping shut.", this))); //subtle difference
+        visible_message(span_warning(I18n.T(Tx.slowly_stops_rattling_and_falls_still_it, this))); //subtle difference
         playsound(loc, Dm.resource("sound/items/weapons/batonextend.ogg"), 100, TRUE);
         animate(this, Dm.named("transform", Dm.matrix()));
     }
@@ -768,7 +769,7 @@ public partial class obj_item_dualsaber_toy : obj_item_dualsaber
     // tg: code/game/objects/items/toys.dm:803
     public override async DmTask impale(mob_living user = null) //Stops Toy Dualsabers from injuring clowns
     {
-        to_chat(user, span_warning(I18n.T("You twirl around a bit before losing your balance and impaling yourself on [].", this)));
+        to_chat(user, span_warning(I18n.T(Tx.you_twirl_around_a_bit_before_losing, this)));
         await user.adjust_stamina_loss(25);
     }
 }
@@ -803,8 +804,8 @@ public partial class obj_item_toy_snappop : obj_item_toy
         c ??= TRUE;
         do_sparks(n, c, this);
         await Dm.new_async(ash_type, loc);
-        visible_message(span_warning(I18n.T("[] explodes!", this)),
-            span_hear(I18n.T("You hear a snap!")));
+        visible_message(span_warning(I18n.T(Tx.explodes, this)),
+            span_hear(I18n.T(Tx.you_hear_a_snap)));
         playsound(this, Dm.resource("sound/effects/snap.ogg"), 50, TRUE);
         qdel(this);
     }
@@ -848,7 +849,7 @@ public partial class obj_item_toy_snappop : obj_item_toy
             object M = H;
             if (issilicon(H) || ((mob_living)M).move_intent == MOVE_INTENT_RUN)
             {
-                to_chat(M, span_danger(I18n.T("You step on the snap pop!")));
+                to_chat(M, span_danger(I18n.T(Tx.you_step_on_the_snap_pop)));
                 Waiting.NoSleep(pop_burst(2, 0));
             }
         }
@@ -912,9 +913,9 @@ public partial class obj_item_toy_talking : obj_item_toy
     public virtual void activation_message(mob user = null)
     {
         user.visible_message(
-            span_notice(I18n.T("[] pulls the string on \\the [].", user, this)),
-            span_notice(I18n.T("You pull the string on \\the [].", this)),
-            span_notice(I18n.T("You hear a string being pulled.")));
+            span_notice(I18n.T(Tx.pulls_the_string_on, user, this)),
+            span_notice(I18n.T(Tx.you_pull_the_string_on, this)),
+            span_notice(I18n.T(Tx.you_hear_a_string_being_pulled)));
     }
 
     // tg: code/game/objects/items/toys.dm:927
@@ -962,9 +963,9 @@ public partial class obj_item_toy_talking_codex_gigas : obj_item_toy_talking
     public override void activation_message(mob user = null)
     {
         user.visible_message(
-            span_notice(I18n.T("[] presses the button on \\the [].", user, this)),
-            span_notice(I18n.T("You press the button on \\the [].", this)),
-            span_notice(I18n.T("You hear a soft click.")));
+            span_notice(I18n.T(Tx.presses_the_button_on, user, this)),
+            span_notice(I18n.T(Tx.you_press_the_button_on, this)),
+            span_notice(I18n.T(Tx.you_hear_a_soft_click)));
     }
 }
 
@@ -980,18 +981,18 @@ public partial class obj_item_toy_nuke : obj_item_toy
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)) && cooldown < world.time)
         {
             cooldown = world.time + 600;
-            user.audible_message(span_hear(I18n.T("You hear the click of a button.")), self_message: span_notice(I18n.T("You activate [], it plays a loud noise!", this)));
+            user.audible_message(span_hear(I18n.T(Tx.you_hear_the_click_of_a_button)), self_message: span_notice(I18n.T(Tx.you_activate_it_plays_a_loud_noise, this)));
             await sleep(0.5f * SECONDS);
             playsound(this, Dm.resource("sound/announcer/alarm/nuke_alarm.ogg"), 20, FALSE);
             await sleep(14 * SECONDS);
-            user.visible_message(span_alert(I18n.T("[] violently explodes!", this)));
+            user.visible_message(span_alert(I18n.T(Tx.violently_explodes, this)));
             await explosion(this, light_impact_range: 1);
             qdel(this);
         }
         else if (cooldown < world.time)
         {
             cooldown = world.time + 600; //1 minute
-            user.visible_message(span_warning(I18n.T("[] presses a button on [].", user, this)), span_notice(I18n.T("You activate [], it plays a loud noise!", this)), span_hear(I18n.T("You hear the click of a button.")));
+            user.visible_message(span_warning(I18n.T(Tx.presses_a_button_on, user, this)), span_notice(I18n.T(Tx.you_activate_it_plays_a_loud_noise, this)), span_hear(I18n.T(Tx.you_hear_the_click_of_a_button)));
             await sleep(0.5f * SECONDS);
             icon_state = "nuketoy";
             playsound(this, Dm.resource("sound/announcer/alarm/nuke_alarm.ogg"), 20, FALSE);
@@ -1003,7 +1004,7 @@ public partial class obj_item_toy_nuke : obj_item_toy
         else
         {
             float timeleft = (cooldown - world.time);
-            to_chat(user, span_alert(I18n.T("Nothing happens, and '</span>[]<span class='alert'>' appears on the small display.", round(timeleft / 10))));
+            to_chat(user, span_alert(I18n.T(Tx.nothing_happens_and_appears_on_the_small, round(timeleft / 10))));
             await sleep(0.5f * SECONDS);
         }
         return null;
@@ -1014,7 +1015,7 @@ public partial class obj_item_toy_nuke : obj_item_toy
     {
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
-        balloon_alert(user, I18n.T("explosive simulation enabled"));
+        balloon_alert(user, I18n.T(Tx.explosive_simulation_enabled));
         Dm.combine(ref obj_flags, EMAGGED);
         await DmTask.CompletedTask;
         return TRUE;
@@ -1032,7 +1033,7 @@ public partial class obj_item_toy_minimeteor : obj_item_toy
     {
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
-        to_chat(user, span_warning(I18n.T("You short circuit whatever electronics exist inside. The \"meteor\" suddenly feels a lot heavier...?")));
+        to_chat(user, span_warning(I18n.T(Tx.you_short_circuit_whatever_electronics_e)));
         // not adding a balloon alert here since its hard to actually describe what this emag does in the balloon
         Dm.combine(ref obj_flags, EMAGGED);
         await DmTask.CompletedTask;
@@ -1072,7 +1073,7 @@ public partial class obj_item_toy_redbutton : obj_item_toy
         if (cooldown < world.time)
         {
             cooldown = (world.time + 300); // Sets cooldown at 30 seconds
-            user.visible_message(span_warning(I18n.T("[] presses the big red button.", user)), span_notice(I18n.T("You press the button, it plays a loud noise!")), span_hear(I18n.T("The button clicks loudly.")));
+            user.visible_message(span_warning(I18n.T(Tx.presses_the_big_red_button, user)), span_notice(I18n.T(Tx.you_press_the_button_it_plays_a)), span_hear(I18n.T(Tx.the_button_clicks_loudly)));
             playsound(this, Dm.resource("sound/effects/explosion/explosionfar.ogg"), 50, FALSE);
             foreach (mob M in Dm.each<mob>(urange(10, this))) // Checks range
             {
@@ -1086,7 +1087,7 @@ public partial class obj_item_toy_redbutton : obj_item_toy
         }
         else
         {
-            to_chat(user, span_alert(I18n.T("Nothing happens.")));
+            to_chat(user, span_alert(I18n.T(Tx.nothing_happens)));
         }
         await DmTask.CompletedTask;
         return null;
@@ -1135,12 +1136,12 @@ public partial class obj_item_toy_clockwork_watch : obj_item_toy
         if (cooldown < world.time)
         {
             cooldown = world.time + 1800; //3 minutes
-            user.visible_message(span_warning(I18n.T("[] rotates a cogwheel on [].", user, this)), span_notice(I18n.T("You rotate a cogwheel on [], it plays a loud noise!", this)), span_hear(I18n.T("You hear cogwheels turning.")));
+            user.visible_message(span_warning(I18n.T(Tx.rotates_a_cogwheel_on, user, this)), span_notice(I18n.T(Tx.you_rotate_a_cogwheel_on_it_plays, this)), span_hear(I18n.T(Tx.you_hear_cogwheels_turning)));
             playsound(this, Dm.resource("sound/effects/magic/clockwork/ark_activation.ogg"), 50, FALSE);
         }
         else
         {
-            to_chat(user, span_alert(I18n.T("The cogwheels are already turning!")));
+            to_chat(user, span_alert(I18n.T(Tx.the_cogwheels_are_already_turning)));
         }
         await DmTask.CompletedTask;
         return null;
@@ -1150,9 +1151,9 @@ public partial class obj_item_toy_clockwork_watch : obj_item_toy
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_info(I18n.T("Station Time: []", server_timestamp(ic_time: TRUE, twelve_hour_clock: user.client?.prefs?.read_preference(typeof(datum_preference_toggle_twelve_hour))))));
+        Dm.append(ref dot, span_info(I18n.T(Tx.station_time, server_timestamp(ic_time: TRUE, twelve_hour_clock: user.client?.prefs?.read_preference(typeof(datum_preference_toggle_twelve_hour))))));
         if (Dm.truthy(user.is_literate()))
-            Dm.append(ref dot, span_info(I18n.T("That means it is currently [] into the shift.", round_timestamp())));
+            Dm.append(ref dot, span_info(I18n.T(Tx.that_means_it_is_currently_into_the, round_timestamp())));
         return dot;
     }
 }
@@ -1174,10 +1175,10 @@ public partial class obj_item_toy_toy_xeno : obj_item_toy
         if (cooldown <= world.time)
         {
             cooldown = (world.time + 50); //5 second cooldown
-            user.visible_message(span_notice(I18n.T("[] pulls back the string on [].", user, this)));
+            user.visible_message(span_notice(I18n.T(Tx.pulls_back_the_string_on, user, this)));
             icon_state = Dm.text("[]_used", Dm.initial(this, (obj_item_toy_toy_xeno p) => p.icon_state));
             await sleep(0.5f * SECONDS);
-            audible_message(span_danger(Dm.text("[] []", icon2html(this, viewers(this)), I18n.T("Hiss!"))));
+            audible_message(span_danger(Dm.text("[] []", icon2html(this, viewers(this)), I18n.T(Tx.hiss))));
             DmList possible_sounds = Dm.list(Dm.resource("sound/mobs/non-humanoids/hiss/hiss1.ogg"), Dm.resource("sound/mobs/non-humanoids/hiss/hiss2.ogg"), Dm.resource("sound/mobs/non-humanoids/hiss/hiss3.ogg"), Dm.resource("sound/mobs/non-humanoids/hiss/hiss4.ogg"));
             object chosen_sound = pick(possible_sounds);
             playsound(get_turf(this), chosen_sound, 50, TRUE);
@@ -1187,7 +1188,7 @@ public partial class obj_item_toy_toy_xeno : obj_item_toy
         }
         else
         {
-            to_chat(user, span_warning(I18n.T("The string on [] hasn't rewound all the way!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.the_string_on_hasnt_rewound_all_the, this)));
             return null;
         }
         return null;
@@ -1211,7 +1212,7 @@ public partial class obj_item_toy_figure : obj_item_toy
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        desc = I18n.T("A \"Space Life\" brand [].", this);
+        desc = I18n.T(Tx.a_space_life_brand, this);
         Waiting.NoSleep(AddElement(typeof(datum_element_toy_talk)));
         return dot;
     }
@@ -1222,7 +1223,7 @@ public partial class obj_item_toy_figure : obj_item_toy
         if (cooldown <= world.time)
         {
             cooldown = world.time + 50;
-            to_chat(user, span_notice(I18n.T("[] says \"[]\"", this, toysay)));
+            to_chat(user, span_notice(I18n.T(Tx.says, this, toysay)));
             playsound(user, toysound, 20, TRUE);
         }
         await DmTask.CompletedTask;
@@ -1237,12 +1238,12 @@ public partial class obj_item_toy_dummy : obj_item_toy
     // tg: code/game/objects/items/toys.dm:1459
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        object new_name = await tgui_input_text(usr, I18n.T("What would you like to name the dummy?"), I18n.T("Doll Name"), doll_name, max_length: MAX_NAME_LEN);
+        object new_name = await tgui_input_text(usr, I18n.T(Tx.what_would_you_like_to_name_the), I18n.T(Tx.doll_name), doll_name, max_length: MAX_NAME_LEN);
         if (!Dm.truthy(new_name) || !Dm.truthy(user.is_holding(this)))
             return null;
         doll_name = (string)new_name;
-        to_chat(user, span_notice(I18n.T("You name the dummy as \"[]\".", doll_name)));
-        name = I18n.T("[] - []", Dm.initial(this, (obj_item_toy_dummy p) => p.name), doll_name);
+        to_chat(user, span_notice(I18n.T(Tx.you_name_the_dummy_as, doll_name)));
+        name = I18n.T(Tx.text_2, Dm.initial(this, (obj_item_toy_dummy p) => p.name), doll_name);
         return null;
     }
 
@@ -1289,12 +1290,12 @@ public partial class obj_item_toy_brokenradio : obj_item_toy
         if (cooldown <= world.time)
         {
             cooldown = (world.time + 300);
-            user.visible_message(span_notice(I18n.T("[] adjusts the dial on [].", user, this)));
+            user.visible_message(span_notice(I18n.T(Tx.adjusts_the_dial_on, user, this)));
             _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.playsound), this, Dm.resource("sound/items/radiostatic.ogg"), 50, FALSE), 0.5f * SECONDS, file: "code/game/objects/items/toys.dm", line: 1502);
         }
         else
         {
-            to_chat(user, span_warning(I18n.T("The dial on [] jams up", this)));
+            to_chat(user, span_warning(I18n.T(Tx.the_dial_on_jams_up, this)));
             return null;
         }
         await DmTask.CompletedTask;
@@ -1375,7 +1376,7 @@ public partial class obj_item_toy_foamfinger : obj_item_toy
         if (!(foamfinger_cooldown <= world.time)) // COOLDOWN_FINISHED
             return null;
         foamfinger_cooldown = world.time + (5 * SECONDS); // COOLDOWN_START
-        user.manual_emote(I18n.T("waves around the foam finger."));
+        user.manual_emote(I18n.T(Tx.waves_around_the_foam_finger));
         float direction = prob(50) ? -1 : 1;
         if (Dm.truthy(NSCOMPONENT(user.dir)))
         {
@@ -1477,7 +1478,7 @@ public partial class obj_item_toy_intento : obj_item_toy
     // tg: code/game/objects/items/toys.dm:1684
     public virtual async DmTask boot()
     {
-        await say(I18n.T("Game starting!"));
+        await say(I18n.T(Tx.game_starting));
         playsound(this, Dm.resource("sound/machines/synth/synth_yes.ogg"), 50, FALSE);
 
         state = STATE_STARTING;
@@ -1597,13 +1598,13 @@ public partial class obj_item_toy_intento : obj_item_toy
                 user.client.give_award(typeof(datum_award_score_intento_score), user, award_score);
         }
 
-        await say(I18n.T("GAME OVER. Your score was []!", score));
+        await say(I18n.T(Tx.game_over_your_score_was, score));
         playsound(this, Dm.resource("sound/machines/synth/synth_no.ogg"), 50, FALSE);
 
         if (user != null && loc == user && Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
             ADD_TRAIT(this, TRAIT_NODROP, type);
-            to_chat(user, span_userdanger(I18n.T("Bad mistake.")));
+            to_chat(user, span_userdanger(I18n.T(Tx.bad_mistake)));
 
             state = STATE_RETALIATION;
             next_process = world.time;
@@ -1630,22 +1631,22 @@ public partial class obj_item_toy_intento : obj_item_toy
         object sw__1 = intent;
         if (Dm.eq(sw__1, HELP))
         {
-            to_chat(victim, span_danger(I18n.T("[] hugs you to make you feel better!", this)));
+            to_chat(victim, span_danger(I18n.T(Tx.hugs_you_to_make_you_feel_better, this)));
             await victim.add_mood_event("hug", typeof(datum_mood_event_hug));
         }
         else if (Dm.eq(sw__1, DISARM))
         {
-            to_chat(victim, span_danger(I18n.T("You're knocked down from a shove by []!", this)));
+            to_chat(victim, span_danger(I18n.T(Tx.youre_knocked_down_from_a_shove_by, this)));
             await victim.Knockdown(2 * SECONDS);
         }
         else if (Dm.eq(sw__1, GRAB))
         {
-            to_chat(victim, span_danger(I18n.T("[] grabs you aggressively!", this)));
+            to_chat(victim, span_danger(I18n.T(Tx.grabs_you_aggressively, this)));
             await victim.Stun(2 * SECONDS);
         }
         else if (Dm.eq(sw__1, HARM))
         {
-            to_chat(victim, span_danger(I18n.T("You're punched by []!", this)));
+            to_chat(victim, span_danger(I18n.T(Tx.youre_punched_by, this)));
             await victim.apply_damage(rand(20, 30), BRUTE);
         }
 
@@ -1682,7 +1683,7 @@ public partial class obj_item_toy_intento : obj_item_toy
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
         Dm.combine(ref obj_flags, EMAGGED);
-        balloon_alert(user, I18n.T("negative feedback loop enabled"));
+        balloon_alert(user, I18n.T(Tx.negative_feedback_loop_enabled));
         await DmTask.CompletedTask;
         return TRUE;
     }
@@ -1710,7 +1711,7 @@ public partial class obj_item_extendohand : obj_item
         float dist = get_dist(M, user);
         if (dist < min_reach)
         {
-            to_chat(user, span_warning(I18n.T("[] is too close to use [] on.", M, this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_too_close_to_use_on, M, this)));
             return null;
         }
         await M.attack_hand(user, modifiers);
@@ -1732,7 +1733,7 @@ public partial class obj_item_banhammer : obj_item
     // tg: code/game/objects/items/toys.dm:1914
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is hitting []self with []! It looks like [] trying to ban []self from life.", user, user.p_them(), this, user.p_theyre(), user.p_them())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_hitting_self_with_it_looks_like, user, user.p_them(), this, user.p_theyre(), user.p_them())));
         await DmTask.CompletedTask;
         return Dm.bitor(Dm.bitor(Dm.bitor(BRUTELOSS, FIRELOSS), TOXLOSS), OXYLOSS);
     }
@@ -1746,9 +1747,9 @@ public partial class obj_item_banhammer : obj_item
     public override async DmTask<object> attack__proc(mob_living M = null, mob_living user = null, DmList modifiers = null, object attack_modifiers = null, params object[] __extra)
     {
         if (user.zone_selected == BODY_ZONE_HEAD)
-            M.visible_message(span_danger(I18n.T("[] are stroking the head of [] with a bangammer.", user, M)), span_userdanger(I18n.T("[] are stroking your head with a bangammer.", user)), span_hear(I18n.T("You hear a bangammer stroking a head."))); // see above comment
+            M.visible_message(span_danger(I18n.T(Tx.are_stroking_the_head_of_with_a, user, M)), span_userdanger(I18n.T(Tx.are_stroking_your_head_with_a_bangammer, user)), span_hear(I18n.T(Tx.you_hear_a_bangammer_stroking_a_head))); // see above comment
         else
-            M.visible_message(span_danger(I18n.T("[] has been banned FOR NO REISIN by []!", M, user)), span_userdanger(I18n.T("You have been banned FOR NO REISIN by []!", user)), span_hear(I18n.T("You hear a banhammer banning someone.")));
+            M.visible_message(span_danger(I18n.T(Tx.has_been_banned_for_no_reisin_by, M, user)), span_userdanger(I18n.T(Tx.you_have_been_banned_for_no_reisin, user)), span_hear(I18n.T(Tx.you_hear_a_banhammer_banning_someone)));
         playsound(loc, Dm.resource("sound/effects/adminhelp.ogg"), 15); //keep it at 15% volume so people don't jump out of their skin too much
         if (Dm.truthy(user.combat_mode))
             return await base.attack__proc(M, user);

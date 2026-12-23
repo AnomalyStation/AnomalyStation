@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_machinery_icecream_vat;
 
 namespace Anomaly.Core.Tg;
 
@@ -143,7 +144,7 @@ public partial class obj_machinery_icecream_vat : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("You can use a [] or [] to spill reagents.", EXAMINE_HINT(I18n.T("spoon")), EXAMINE_HINT(I18n.T("soup ladle"))));
+        Dm.append(ref dot, I18n.T(Tx.you_can_use_a_or_to_spill, EXAMINE_HINT(I18n.T(Tx.spoon)), EXAMINE_HINT(I18n.T(Tx.soup_ladle))));
         return dot;
     }
 
@@ -164,12 +165,12 @@ public partial class obj_machinery_icecream_vat : obj_machinery
         {
             if (!Dm.truthy(await user.transferItemToLoc(beaker, this)))
             {
-                balloon_alert(user, I18n.T("beaker slot full!"));
+                balloon_alert(user, I18n.T(Tx.beaker_slot_full));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             await try_put_in_hand(custom_ice_cream_beaker, user);
-            balloon_alert(user, I18n.T("beakers swapped"));
+            balloon_alert(user, I18n.T(Tx.beakers_swapped));
             custom_ice_cream_beaker = beaker;
             return ITEM_INTERACT_SUCCESS;
         }
@@ -177,7 +178,7 @@ public partial class obj_machinery_icecream_vat : obj_machinery
         if (!Dm.truthy(await user.transferItemToLoc(beaker, this)))
             return ITEM_INTERACT_BLOCKING;
 
-        balloon_alert(user, I18n.T("beaker inserted"));
+        balloon_alert(user, I18n.T(Tx.beaker_inserted));
         custom_ice_cream_beaker = beaker;
         return ITEM_INTERACT_SUCCESS;
     }
@@ -201,11 +202,11 @@ public partial class obj_machinery_icecream_vat : obj_machinery
 
         if (!Dm.truthy(added_reagents))
         {
-            balloon_alert(user, I18n.T("no reagents to transfer!"));
+            balloon_alert(user, I18n.T(Tx.no_reagents_to_transfer));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        balloon_alert(user, I18n.T("refilling reagents"));
+        balloon_alert(user, I18n.T(Tx.refilling_reagents));
         playsound(this, Dm.resource("sound/items/drink.ogg"), 25, TRUE);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -231,7 +232,7 @@ public partial class obj_machinery_icecream_vat : obj_machinery
     {
         if (custom_ice_cream_beaker == null)
             return CLICK_ACTION_BLOCKING;
-        balloon_alert(user, I18n.T("removed beaker"));
+        balloon_alert(user, I18n.T(Tx.removed_beaker));
         await try_put_in_hand(custom_ice_cream_beaker, user as mob_living);
         return CLICK_ACTION_SUCCESS;
     }
@@ -284,7 +285,7 @@ public partial class obj_machinery_icecream_vat : obj_machinery
         if (flavor != null)
         {
             selected_flavour = flavor.name;
-            balloon_alert(user, I18n.T("making []", selected_flavour));
+            balloon_alert(user, I18n.T(Tx.making, selected_flavour));
         }
         obj_item_food_icecream cone = cone_prototypes[choice] as obj_item_food_icecream;
         if (cone != null)
@@ -296,10 +297,10 @@ public partial class obj_machinery_icecream_vat : obj_machinery
     // tg: code/modules/food_and_drinks/machinery/icecream_vat.dm:222
     public virtual async DmTask spill_reagents(mob_living user = null)
     {
-        datum_reagent reagent_to_remove = await tgui_input_list(user, I18n.T("Select a reagent to purge from the vat."), I18n.T("Remove reagent"), ((datum_reagents)reagents).reagent_list, ui_state: GLOB.conscious_state) as datum_reagent;
+        datum_reagent reagent_to_remove = await tgui_input_list(user, I18n.T(Tx.select_a_reagent_to_purge_from_the), I18n.T(Tx.remove_reagent), ((datum_reagents)reagents).reagent_list, ui_state: GLOB.conscious_state) as datum_reagent;
         if (reagent_to_remove == null || !Dm.truthy(await user.can_perform_action(this, action_bitflags: ALLOW_RESTING)))
             return;
-        balloon_alert(user, I18n.T("spilled []", reagent_to_remove.name));
+        balloon_alert(user, I18n.T(Tx.spilled, reagent_to_remove.name));
         await ((datum_reagents)reagents).remove_reagent(reagent_to_remove.type, reagent_to_remove.volume);
     }
 
@@ -333,7 +334,7 @@ public partial class obj_machinery_icecream_vat : obj_machinery
         {
             if (!Dm.truthy(((datum_reagents)reagents).has_reagent(reagents_needed, CONE_REAGENT_NEEDED)))
             {
-                balloon_alert(user, I18n.T("not enough ingredients!"));
+                balloon_alert(user, I18n.T(Tx.not_enough_ingredients));
                 return;
             }
         }
@@ -344,7 +345,7 @@ public partial class obj_machinery_icecream_vat : obj_machinery
 
         foreach (object reagents_used in Dm.each(ingredients))
             await ((datum_reagents)reagents).remove_reagent(reagents_used, CONE_REAGENT_NEEDED);
-        balloon_alert_to_viewers(I18n.T("cooks up []", cone.name), I18n.T("cooks up []", cone.name));
+        balloon_alert_to_viewers(I18n.T(Tx.cooks_up, cone.name), I18n.T(Tx.cooks_up, cone.name));
         await try_put_in_hand(cone, user as mob_living);
     }
 
@@ -360,7 +361,7 @@ public partial class obj_machinery_icecream_vat : obj_machinery
         {
             if (!Dm.truthy(((datum_reagents)reagents).has_reagent(reagents_needed, CONE_REAGENT_NEEDED)))
             {
-                balloon_alert(user, I18n.T("not enough ingredients!"));
+                balloon_alert(user, I18n.T(Tx.not_enough_ingredients));
                 return;
             }
         }
@@ -370,7 +371,7 @@ public partial class obj_machinery_icecream_vat : obj_machinery
         {
             foreach (object reagents_used in Dm.each(flavor.ingredients))
                 await ((datum_reagents)reagents).remove_reagent(reagents_used, CONE_REAGENT_NEEDED);
-            balloon_alert_to_viewers(I18n.T("scoops []", selected_flavour), I18n.T("scoops []", selected_flavour));
+            balloon_alert_to_viewers(I18n.T(Tx.scoops, selected_flavour), I18n.T(Tx.scoops, selected_flavour));
         }
 
         if (cone is obj_item_food_icecream)
@@ -393,7 +394,7 @@ public partial class obj_machinery_icecream_vat : obj_machinery
             vat_mode = VAT_MODE_CONES;
         else if (sw__1 == VAT_MODE_CONES)
             vat_mode = VAT_MODE_ICECREAM;
-        balloon_alert(user, I18n.T("dispensing []", vat_mode));
+        balloon_alert(user, I18n.T(Tx.dispensing, vat_mode));
         return TRUE;
     }
 

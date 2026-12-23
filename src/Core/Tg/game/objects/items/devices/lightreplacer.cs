@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_lightreplacer;
 
 namespace Anomaly.Core.Tg;
 
@@ -84,7 +85,7 @@ public partial class obj_item_lightreplacer : obj_item
     {
         if (uses >= max_uses)
         {
-            user.balloon_alert(user, I18n.T("already full!"));
+            user.balloon_alert(user, I18n.T(Tx.already_full));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -93,11 +94,11 @@ public partial class obj_item_lightreplacer : obj_item
             obj_item_stack_sheet_glass glass_to_insert = tool as obj_item_stack_sheet_glass;
             if (!Dm.truthy(await glass_to_insert.use(LIGHTBULB_COST)))
             {
-                user.balloon_alert(user, I18n.T("need [] glass sheets!", LIGHTBULB_COST));
+                user.balloon_alert(user, I18n.T(Tx.need_glass_sheets, LIGHTBULB_COST));
                 return ITEM_INTERACT_BLOCKING;
             }
             add_uses(GLASS_SHEET_USES);
-            user.balloon_alert(user, I18n.T("glass inserted"));
+            user.balloon_alert(user, I18n.T(Tx.glass_inserted));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -110,7 +111,7 @@ public partial class obj_item_lightreplacer : obj_item
             //remove from player's hand
             if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(light_to_insert)))
             {
-                user.balloon_alert(user, I18n.T("stuck in your hand!"));
+                user.balloon_alert(user, I18n.T(Tx.stuck_in_your_hand));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -121,7 +122,7 @@ public partial class obj_item_lightreplacer : obj_item
             else if (Dm.truthy(await add_shard(user)))
                 display_msg = FALSE;
             if (Dm.truthy(display_msg))
-                user.balloon_alert(user, I18n.T("light inserted"));
+                user.balloon_alert(user, I18n.T(Tx.light_inserted));
             qdel(light_to_insert);
 
             return ITEM_INTERACT_SUCCESS;
@@ -174,11 +175,11 @@ public partial class obj_item_lightreplacer : obj_item
 
             if (!Dm.truthy(replaced_something))
             {
-                user.balloon_alert(user, I18n.T("nothing usable in []!", tool));
+                user.balloon_alert(user, I18n.T(Tx.nothing_usable_in, tool));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            user.balloon_alert(user, I18n.T("lights inserted"));
+            user.balloon_alert(user, I18n.T(Tx.lights_inserted));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -190,18 +191,18 @@ public partial class obj_item_lightreplacer : obj_item
     {
         if (tool.type != typeof(obj_item_shard)) //we don't want to insert plasma, titanium or other types of shards
         {
-            user.balloon_alert(user, I18n.T("too impure!"));
+            user.balloon_alert(user, I18n.T(Tx.too_impure));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(tool)))
         {
-            user.balloon_alert(user, I18n.T("stuck in your hand!"));
+            user.balloon_alert(user, I18n.T(Tx.stuck_in_your_hand));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(await add_shard(user))) //add_shard will display a message if it created a bulb from the shard so only display message when that does not happen
-            user.balloon_alert(user, I18n.T("shard inserted"));
+            user.balloon_alert(user, I18n.T(Tx.shard_inserted));
         qdel(tool);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -214,7 +215,7 @@ public partial class obj_item_lightreplacer : obj_item
         Dm.combine(ref obj_flags, EMAGGED);
         playsound(loc, SFX_SPARKS, 100, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
         update_appearance();
-        to_chat(user, span_warning(I18n.T("[]'s lights are now filled with plasma! Be careful to only install them in disabled light fixtures, lest they explode!", this)));
+        to_chat(user, span_warning(I18n.T(Tx.s_lights_are_now_filled_with_plasma, this)));
         return FALSE;
     }
 
@@ -243,7 +244,7 @@ public partial class obj_item_lightreplacer : obj_item
             on_a_light = TRUE;
         }
         if (!Dm.truthy(on_a_light)) //So we don't give a balloon alert when we just used replace_light
-            user.balloon_alert(user, I18n.T("[] lights, []/[] fragments", uses, bulb_shards, BULB_SHARDS_REQUIRED));
+            user.balloon_alert(user, I18n.T(Tx.lights_fragments, uses, bulb_shards, BULB_SHARDS_REQUIRED));
         return null;
     }
 
@@ -280,7 +281,7 @@ public partial class obj_item_lightreplacer : obj_item
                     beam_to(user, target);
                     playsound(this, Dm.resource("sound/items/pshoom/pshoom.ogg"), 40, 1);
                 }
-                to_chat(user, span_notice(I18n.T("You finish \\the [] with a light tube.", frame)));
+                to_chat(user, span_notice(I18n.T(Tx.you_finish_with_a_light_tube, frame)));
                 qdel(frame);
             }
             return TRUE;
@@ -317,7 +318,7 @@ public partial class obj_item_lightreplacer : obj_item
     // tg: code/game/objects/items/devices/lightreplacer.dm:256
     public virtual object status_string()
     {
-        return I18n.T("It has [] light\\s remaining (plus []/[] fragment\\s).", uses, bulb_shards, BULB_SHARDS_REQUIRED);
+        return I18n.T(Tx.it_has_light_remaining_plus_fragment, uses, bulb_shards, BULB_SHARDS_REQUIRED);
     }
 
     // tg: code/game/objects/items/devices/lightreplacer.dm:259
@@ -349,7 +350,7 @@ public partial class obj_item_lightreplacer : obj_item
         {
             bulb_shards = 0;
             add_uses(1);
-            to_chat(user, span_notice(I18n.T("\\The [] fabricates a new bulb from the broken glass it has stored. []", this, status_string())));
+            to_chat(user, span_notice(I18n.T(Tx.fabricates_a_new_bulb_from_the_broken, this, status_string())));
             playsound(loc, Dm.resource("sound/machines/ding.ogg"), 50, TRUE);
             return TRUE;
         }
@@ -380,14 +381,14 @@ public partial class obj_item_lightreplacer : obj_item
         //If the light source is ok then what are we doing here
         if (Dm.eq(light.status, LIGHT_OK))
         {
-            user.balloon_alert(user, I18n.T("light already installed!"));
+            user.balloon_alert(user, I18n.T(Tx.light_already_installed));
             return FALSE;
         }
         //Were all out
         if (!Dm.truthy(await Use(user)))
         {
             //This balloon alert text is a little redundant, but I want to avoid a new player "yeah i know the light is empty" moment
-            user.balloon_alert(user, I18n.T("light replacer empty!"));
+            user.balloon_alert(user, I18n.T(Tx.light_replacer_empty));
             return FALSE;
         }
 
@@ -441,7 +442,7 @@ public partial class obj_item_lightreplacer_blue : obj_item_lightreplacer
     {
         if (!(lightreplacer_spot_cooldown <= world.time)) // !COOLDOWN_FINISHED (__DEFINES/cooldowns.dm:113), inline (rules 11.1 (a))
         {
-            balloon_alert(user, I18n.T("on cooldown!"));
+            balloon_alert(user, I18n.T(Tx.on_cooldown));
             return null;
         }
         lightreplacer_spot_cooldown = world.time + BLIGHTREPLACER_SPOT_COOLDOWN; // COOLDOWN_START (__DEFINES/cooldowns.dm:111), inline

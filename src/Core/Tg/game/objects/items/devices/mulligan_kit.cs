@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_mulligan_kit;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,8 +20,8 @@ public partial class obj_item_fake_identity_kit : obj_item
     public override async DmTask<object> examine_more(mob user = null)
     {
         DmList dot = await base.examine_more(user) as DmList;
-        Dm.append(dot, span_info(I18n.T("Using this kit after exposure to Mulligan serum will create a fake identity for your new appearance.")));
-        Dm.append(dot, span_info(I18n.T("This will add you to various station manifests, create an Assistant-level ID card, and announce your arrival over the radio.")));
+        Dm.append(dot, span_info(I18n.T(Tx.using_this_kit_after_exposure_to_mulliga)));
+        Dm.append(dot, span_info(I18n.T(Tx.this_will_add_you_to_various_station)));
         return dot;
     }
 
@@ -74,10 +75,10 @@ public partial class obj_item_fake_identity_kit : obj_item
         if (placed_in == null)
         {
             await fake_id.forceMove(human_user.drop_location() as atom);
-            to_chat(human_user, span_warning(I18n.T("You drop your new ID card on the ground.")));
+            to_chat(human_user, span_warning(I18n.T(Tx.you_drop_your_new_id_card_on)));
         }
         else
-            to_chat(human_user, span_notice(I18n.T("You quickly put your new ID card [].", placed_in)));
+            to_chat(human_user, span_notice(I18n.T(Tx.you_quickly_put_your_new_id_card, placed_in)));
 
         human_user.update_ID_card();
 
@@ -102,15 +103,15 @@ public partial class obj_item_fake_identity_kit : obj_item
             {
                 // tg moves the new card here (fake_id.forceMove), not the old one it says it drops: kept as tg has it
                 await fake_id.forceMove(human_user.drop_location() as atom);
-                to_chat(human_user, span_warning(I18n.T("You drop your old ID card on the ground.")));
+                to_chat(human_user, span_warning(I18n.T(Tx.you_drop_your_old_id_card_on)));
             }
             else
-                to_chat(human_user, span_notice(I18n.T("You stash your old ID card [].", returned_to)));
+                to_chat(human_user, span_notice(I18n.T(Tx.you_stash_your_old_id_card, returned_to)));
         }
 
         var announcer = Dm.@new<obj_item_arrival_announcer>(human_user.drop_location());
         await human_user.put_in_hands(announcer);
-        to_chat(human_user, span_notice(I18n.T("You quickly eat the leftover paperwork, leaving only the signaller used to announce your arrival on the station.")));
+        to_chat(human_user, span_notice(I18n.T(Tx.you_quickly_eat_the_leftover_paperwork_l)));
         qdel(this);
         return dot;
     }

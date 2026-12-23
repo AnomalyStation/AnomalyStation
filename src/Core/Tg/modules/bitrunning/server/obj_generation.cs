@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_server_obj_generation;
 
 namespace Anomaly.Core.Tg;
 
@@ -186,15 +187,15 @@ public partial class obj_machinery_quantum_server : obj_machinery
         }
 
         if (Dm.truthy(length(import_ban)))
-            to_chat(neo, span_warning(I18n.T("This domain forbids the use of [], your externally loaded [] will not be granted!", english_list(import_ban), english_list(disk_ban))));
+            to_chat(neo, span_warning(I18n.T(Tx.this_domain_forbids_the_use_of_your, english_list(import_ban), english_list(disk_ban))));
 
         object return_flags = NONE;
         return_flags = neo.SEND_SIGNAL(COMSIG_BITRUNNER_STOCKING_GEAR, Dm.list(neo, avatar, domain_forbids_flags));
 
         if (Dm.truthy(Dm.bitand(return_flags, BITRUNNER_GEAR_LOAD_FAILED)))
-            to_chat(neo, span_warning(I18n.T("At least one of your external data sources has encountered a failure in its loading process. Check for overlapping or inactive disks.")));
+            to_chat(neo, span_warning(I18n.T(Tx.at_least_one_of_your_external_data)));
         if (Dm.truthy(Dm.bitand(return_flags, BITRUNNER_GEAR_LOAD_BLOCKED)))
-            to_chat(neo, span_warning(I18n.T("At least one of your external data sources has been blocked from fully loading. Check domain restrictions.")));
+            to_chat(neo, span_warning(I18n.T(Tx.at_least_one_of_your_external_data_2)));
 
         obj_item_organ_brain neo_brain = neo.get_organ_slot(ORGAN_SLOT_BRAIN) as obj_item_organ_brain;
         foreach (obj_item_skillchip skill_chip in Dm.each_cast<obj_item_skillchip>(neo_brain?.skillchips))

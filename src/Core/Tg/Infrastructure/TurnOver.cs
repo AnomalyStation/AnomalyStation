@@ -4,6 +4,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.Infrastructure_TurnOver;
 
 namespace Anomaly.Core.Tg;
 
@@ -81,13 +82,13 @@ public partial class mob_living
             return;
         if (!await turn_over_allowed(user))
             return;
-        user.visible_message(span_notice(I18n.T("[] starts turning [] over.", user, this)), span_notice(I18n.T("You start turning [] over.", this)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_turning_over, user, this)), span_notice(I18n.T(Tx.you_start_turning_over, this)));
         if (!Dm.truthy(await do_after(user, 1.5f * SECONDS, this, extra_checks: Dm.@new<datum_callback>(this, nameof(turn_over_checks), user))))
             return;
         if (!await turn_over_allowed(user))
             return;
         dm_turned_side = dm_turned_side == SOUTH ? NORTH : SOUTH;
         dm_appearance_changed(AppearanceAspect.Transform); // the replicator reads the posture again (a mob with no capsule is not polled)
-        user.visible_message(span_notice(I18n.T("[] turns [] over.", user, this)), span_notice(I18n.T("You turn [] over.", this)));
+        user.visible_message(span_notice(I18n.T(Tx.turns_over, user, this)), span_notice(I18n.T(Tx.you_turn_over, this)));
     }
 }

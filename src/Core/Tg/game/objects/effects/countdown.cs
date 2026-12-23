@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_countdown;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class obj_effect_countdown : obj_effect
     {
         object dot = null;
         dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("This countdown is displaying: [].", displayed_text));
+        Dm.append(ref dot, I18n.T(Tx.this_countdown_is_displaying, displayed_text));
         return dot;
     }
 

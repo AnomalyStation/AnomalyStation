@@ -8,6 +8,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_flesh_surgery;
 
 namespace Anomaly.Core.Tg;
 
@@ -104,20 +105,20 @@ public partial class datum_action_cooldown_spell_touch_flesh_surgery : datum_act
         {
             if (iscarbon(mob_victim))
             {
-                context[SCREENTIP_CONTEXT_LMB] = held_organ != null ? I18n.T("Insert organ") : I18n.T("Extract organ");
+                context[SCREENTIP_CONTEXT_LMB] = held_organ != null ? I18n.T(Tx.insert_organ) : I18n.T(Tx.extract_organ);
                 dot = CONTEXTUAL_SCREENTIP_SET;
             }
 
             if (HAS_TRAIT(mob_victim, TRAIT_HERETIC_SUMMON))
             {
-                context[SCREENTIP_CONTEXT_RMB] = ishuman(mob_victim) ? I18n.T("Heal minion") : I18n.T("Heal summon");
+                context[SCREENTIP_CONTEXT_RMB] = ishuman(mob_victim) ? I18n.T(Tx.heal_minion) : I18n.T(Tx.heal_summon);
                 dot = CONTEXTUAL_SCREENTIP_SET;
             }
         }
         else if (victim is obj_item_organ)
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Pick up organ");
-            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Heal organ");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.pick_up_organ);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.heal_organ);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -130,17 +131,17 @@ public partial class datum_action_cooldown_spell_touch_flesh_surgery : datum_act
     {
         if (held_organ != null)
         {
-            hand.balloon_alert(caster, I18n.T("already holding organ!"));
+            hand.balloon_alert(caster, I18n.T(Tx.already_holding_organ));
             return ITEM_INTERACT_FAILURE;
         }
         if (Dm.truthy(Dm.bitand(to_grab.organ_flags, ORGAN_ROBOTIC)) && !Dm.truthy(allow_cyber_organs))
         {
-            hand.balloon_alert(caster, I18n.T("cybernetic organs not allowed!"));
+            hand.balloon_alert(caster, I18n.T(Tx.cybernetic_organs_not_allowed));
             return ITEM_INTERACT_FAILURE;
         }
         if (!Dm.truthy(await caster.transferItemToLoc(to_grab, hand)))
         {
-            hand.balloon_alert(caster, I18n.T("couldn't grab organ!"));
+            hand.balloon_alert(caster, I18n.T(Tx.couldnt_grab_organ));
             return ITEM_INTERACT_FAILURE;
         }
         register_held_organ(to_grab, hand);
@@ -186,30 +187,30 @@ public partial class datum_action_cooldown_spell_touch_flesh_surgery : datum_act
     {
         if (held_organ != null)
         {
-            hand.balloon_alert(caster, I18n.T("drop held organ first!"));
+            hand.balloon_alert(caster, I18n.T(Tx.drop_held_organ_first));
             return FALSE;
         }
         if (Dm.num(to_heal.damage) == 0)
         {
-            to_heal.balloon_alert(caster, I18n.T("already in good condition!"));
+            to_heal.balloon_alert(caster, I18n.T(Tx.already_in_good_condition));
             return FALSE;
         }
-        to_heal.balloon_alert(caster, I18n.T("healing organ..."));
+        to_heal.balloon_alert(caster, I18n.T(Tx.healing_organ));
         if (!Dm.truthy(await do_after(caster, 1 * SECONDS, to_heal, extra_checks: Dm.@new<datum_callback>(this, nameof(heal_checks), hand, to_heal, caster))))
         {
-            to_heal.balloon_alert(caster, I18n.T("interrupted!"));
+            to_heal.balloon_alert(caster, I18n.T(Tx.interrupted));
             return FALSE;
         }
 
         float organ_hp_to_heal = Dm.num(to_heal.maxHealth) * Dm.num(organ_percent_healing);
         await to_heal.set_organ_damage(max(0, Dm.num(to_heal.damage) - organ_hp_to_heal));
-        to_heal.balloon_alert(caster, I18n.T("organ healed"));
+        to_heal.balloon_alert(caster, I18n.T(Tx.organ_healed));
         playsound(to_heal, Dm.resource("sound/effects/magic/staff_healing.ogg"), 30);
         Dm.@new<obj_effect_temp_visual_cult_sparks>(get_turf(to_heal));
         string condition = Dm.num(to_heal.damage) > 0 ? "better" : "perfect";
         caster.visible_message(
-            span_warning(I18n.T("[]'s hand glows a brilliant red as [] restore[] \the [] to [] condition!", caster, caster.p_they(), caster.p_s(), to_heal, condition)),
-            span_notice(I18n.T("Your hand glows a brilliant red as you restore \the [] to [] condition!", to_heal, condition)));
+            span_warning(I18n.T(Tx.s_hand_glows_a_brilliant_red_as, caster, caster.p_they(), caster.p_s(), to_heal, condition)),
+            span_notice(I18n.T(Tx.your_hand_glows_a_brilliant_red_as, to_heal, condition)));
 
         return TRUE;
     }
@@ -219,22 +220,22 @@ public partial class datum_action_cooldown_spell_touch_flesh_surgery : datum_act
     public virtual async DmTask<object> heal_heretic_monster(obj_item_melee_touch_attack hand = null, mob_living to_heal = null, mob_living_carbon caster = null)
     {
         string what_are_we = ishuman(to_heal) ? "minion" : "summon";
-        to_heal.balloon_alert(caster, I18n.T("healing []...", what_are_we));
+        to_heal.balloon_alert(caster, I18n.T(Tx.healing, what_are_we));
         if (!Dm.truthy(await do_after(caster, 1 * SECONDS, to_heal, extra_checks: Dm.@new<datum_callback>(this, nameof(heal_checks), hand, to_heal, caster))))
         {
-            to_heal.balloon_alert(caster, I18n.T("interrupted!"));
+            to_heal.balloon_alert(caster, I18n.T(Tx.interrupted));
             return FALSE;
         }
 
         // Keep in mind that, for simplemobs(summons), this will just flat heal the combined value of both brute and burn healing,
         // while for human minions(ghouls), this will heal brute and burn like normal. So be careful adjusting to bigger numbers
-        to_heal.balloon_alert(caster, I18n.T("[] healed", what_are_we));
+        to_heal.balloon_alert(caster, I18n.T(Tx.healed, what_are_we));
         await to_heal.heal_overall_damage(monster_brute_healing, monster_burn_healing);
         playsound(to_heal, Dm.resource("sound/effects/magic/staff_healing.ogg"), 30);
         Dm.@new<obj_effect_temp_visual_cult_sparks>(get_turf(to_heal));
         caster.visible_message(
-            span_warning(I18n.T("[]'s hand glows a brilliant red as [] restore[] [] to good condition!", caster, caster.p_they(), caster.p_s(), to_heal)),
-            span_notice(I18n.T("Your hand glows a brilliant red as you restore [] to good condition!", to_heal)));
+            span_warning(I18n.T(Tx.s_hand_glows_a_brilliant_red_as_2, caster, caster.p_they(), caster.p_s(), to_heal)),
+            span_notice(I18n.T(Tx.your_hand_glows_a_brilliant_red_as_2, to_heal)));
         return TRUE;
     }
 
@@ -245,7 +246,7 @@ public partial class datum_action_cooldown_spell_touch_flesh_surgery : datum_act
         var carbon_victim = victim as mob_living_carbon;
         if (carbon_victim == null || carbon_victim.organs == null || carbon_victim.organs.Count == 0)
         {
-            victim.balloon_alert(caster, I18n.T("no organs!"));
+            victim.balloon_alert(caster, I18n.T(Tx.no_organs));
             return FALSE;
         }
 
@@ -268,11 +269,11 @@ public partial class datum_action_cooldown_spell_touch_flesh_surgery : datum_act
 
         if (organs_we_can_remove.Count == 0)
         {
-            victim.balloon_alert(caster, I18n.T("no organs there!"));
+            victim.balloon_alert(caster, I18n.T(Tx.no_organs_there));
             return FALSE;
         }
 
-        object chosen_organ = await tgui_input_list(caster, I18n.T("Which organ do you want to extract?"), name, sort_list(organs_we_can_remove) as DmList);
+        object chosen_organ = await tgui_input_list(caster, I18n.T(Tx.which_organ_do_you_want_to_extract), name, sort_list(organs_we_can_remove) as DmList);
         if (chosen_organ == null)
             return FALSE;
         var picked_organ = organs_we_can_remove[chosen_organ] as obj_item_organ;
@@ -285,28 +286,28 @@ public partial class datum_action_cooldown_spell_touch_flesh_surgery : datum_act
         // Sure you can remove your own organs, fun party trick
         if (carbon_victim == caster)
         {
-            object are_you_sure = await tgui_alert(caster, I18n.T("Are you sure you want to remove your own []?", chosen_organ), I18n.T("Are you sure?"), Dm.list("Yes", "No"));
+            object are_you_sure = await tgui_alert(caster, I18n.T(Tx.are_you_sure_you_want_to_remove, chosen_organ), I18n.T(Tx.are_you_sure), Dm.list("Yes", "No"));
             if (!Dm.eq(are_you_sure, "Yes") || !Dm.truthy(extraction_checks(picked_organ, hand, victim, caster)))
                 return FALSE;
 
             time_it_takes = 6 * SECONDS;
             caster.visible_message(
-                span_danger(I18n.T("[]'s hand glows a brilliant red as [] reach[] directly into [] own []!", caster, caster.p_they(), caster.p_es(), caster.p_their(), parsed_zone)),
-                span_userdanger(I18n.T("Your hand glows a brilliant red as you reach directly into your own []!", parsed_zone)));
+                span_danger(I18n.T(Tx.s_hand_glows_a_brilliant_red_as_3, caster, caster.p_they(), caster.p_es(), caster.p_their(), parsed_zone)),
+                span_userdanger(I18n.T(Tx.your_hand_glows_a_brilliant_red_as_3, parsed_zone)));
         }
         else
         {
             carbon_victim.visible_message(
-                span_danger(I18n.T("[]'s hand glows a brilliant red as [] reach[] directly into []'s []!", caster, caster.p_they(), caster.p_es(), carbon_victim, parsed_zone)),
-                span_userdanger(I18n.T("[]'s hand glows a brilliant red as [] reach[] directly into your []!", caster, caster.p_they(), caster.p_es(), parsed_zone)));
+                span_danger(I18n.T(Tx.s_hand_glows_a_brilliant_red_as_4, caster, caster.p_they(), caster.p_es(), carbon_victim, parsed_zone)),
+                span_userdanger(I18n.T(Tx.s_hand_glows_a_brilliant_red_as_5, caster, caster.p_they(), caster.p_es(), parsed_zone)));
         }
 
-        carbon_victim.balloon_alert(caster, I18n.T("extracting []...", chosen_organ));
+        carbon_victim.balloon_alert(caster, I18n.T(Tx.extracting, chosen_organ));
         playsound(victim, Dm.resource("sound/items/weapons/slice.ogg"), 50, TRUE);
         await carbon_victim.add_atom_colour(COLOR_DARK_RED, TEMPORARY_COLOUR_PRIORITY);
         if (!Dm.truthy(await do_after(caster, time_it_takes, carbon_victim, extra_checks: Dm.@new<datum_callback>(this, nameof(extraction_checks), picked_organ, hand, victim, caster))))
         {
-            carbon_victim.balloon_alert(caster, I18n.T("interrupted!"));
+            carbon_victim.balloon_alert(caster, I18n.T(Tx.interrupted));
             await carbon_victim.remove_atom_colour(TEMPORARY_COLOUR_PRIORITY, COLOR_DARK_RED);
             return FALSE;
         }
@@ -316,18 +317,18 @@ public partial class datum_action_cooldown_spell_touch_flesh_surgery : datum_act
         if (carbon_victim == caster)
         {
             caster.visible_message(
-                span_bolddanger(I18n.T("[] pulls [] own [] out of [] []!!", caster, caster.p_their(), chosen_organ, caster.p_their(), parsed_zone)),
-                span_userdanger(I18n.T("You pull your own [] out of your []!!", chosen_organ, parsed_zone)));
+                span_bolddanger(I18n.T(Tx.pulls_own_out_of, caster, caster.p_their(), chosen_organ, caster.p_their(), parsed_zone)),
+                span_userdanger(I18n.T(Tx.you_pull_your_own_out_of_your, chosen_organ, parsed_zone)));
         }
         else
         {
             carbon_victim.visible_message(
-                span_bolddanger(I18n.T("[] pulls []'s [] out of [] []!!", caster, carbon_victim, chosen_organ, carbon_victim.p_their(), parsed_zone)),
-                span_userdanger(I18n.T("[] pulls your [] out of your []!!", caster, chosen_organ, parsed_zone)));
+                span_bolddanger(I18n.T(Tx.pulls_s_out_of, caster, carbon_victim, chosen_organ, carbon_victim.p_their(), parsed_zone)),
+                span_userdanger(I18n.T(Tx.pulls_your_out_of_your, caster, chosen_organ, parsed_zone)));
         }
 
         await picked_organ.Remove(carbon_victim);
-        carbon_victim.balloon_alert(caster, I18n.T("[] removed", chosen_organ));
+        carbon_victim.balloon_alert(caster, I18n.T(Tx.removed, chosen_organ));
         await carbon_victim.remove_atom_colour(TEMPORARY_COLOUR_PRIORITY, COLOR_DARK_RED);
         playsound(victim, Dm.resource("sound/effects/dismember.ogg"), 50, TRUE);
         if (!IS_UNCONSCIOUS_OR_CRIT(carbon_victim))
@@ -346,14 +347,14 @@ public partial class datum_action_cooldown_spell_touch_flesh_surgery : datum_act
     {
         if (victim is not mob_living_carbon carbon_victim)
         {
-            hand.balloon_alert(caster, I18n.T("no organs!"));
+            hand.balloon_alert(caster, I18n.T(Tx.no_organs));
             return FALSE;
         }
 
         var zone_organ_goes_in = inserted_organ.zone;
         if (carbon_victim.get_bodypart(deprecise_zone(zone_organ_goes_in) as string) == null)
         {
-            hand.balloon_alert(caster, I18n.T("nowhere for organ to go!"));
+            hand.balloon_alert(caster, I18n.T(Tx.nowhere_for_organ_to_go));
             return FALSE;
         }
 
@@ -362,7 +363,7 @@ public partial class datum_action_cooldown_spell_touch_flesh_surgery : datum_act
         // tg writes `flags & ORGAN_VITAL|ORGAN_UNREMOVABLE`, which is true for every organ; the intent is either flag
         if (organ_victim_already_has != null && Dm.truthy(Dm.bitand(organ_victim_already_has.organ_flags, Dm.bitor(ORGAN_VITAL, ORGAN_UNREMOVABLE))))
         {
-            hand.balloon_alert(caster, I18n.T("can't replace organ!"));
+            hand.balloon_alert(caster, I18n.T(Tx.cant_replace_organ));
             return FALSE;
         }
 
@@ -382,8 +383,8 @@ public partial class datum_action_cooldown_spell_touch_flesh_surgery : datum_act
         if (using_on_self && replacing_with_failing)
         {
             object are_you_sure = await tgui_alert(caster,
-                I18n.T("Are you sure you want to replace your [] with a non-functional []?", organ_victim_already_has?.name, inserted_organ.name),
-                I18n.T("Are you sure?"),
+                I18n.T(Tx.are_you_sure_you_want_to_replace, organ_victim_already_has?.name, inserted_organ.name),
+                I18n.T(Tx.are_you_sure),
                 Dm.list("Yes", "No"));
             if (!Dm.truthy(are_you_sure))
                 return FALSE;
@@ -395,22 +396,22 @@ public partial class datum_action_cooldown_spell_touch_flesh_surgery : datum_act
         if (using_on_self)
         {
             caster.visible_message(
-                span_danger(I18n.T("[]'s hand glows a brilliant red as [] begin[] forcing [] into [] []!!", caster, caster.p_they(), caster.p_s(), inserted_organ, caster.p_their(), zone_organ_goes_in)),
-                span_userdanger(I18n.T("You begin forcing [] into your []!", inserted_organ, zone_organ_goes_in)));
+                span_danger(I18n.T(Tx.s_hand_glows_a_brilliant_red_as_6, caster, caster.p_they(), caster.p_s(), inserted_organ, caster.p_their(), zone_organ_goes_in)),
+                span_userdanger(I18n.T(Tx.you_begin_forcing_into_your, inserted_organ, zone_organ_goes_in)));
         }
         else
         {
             caster.visible_message(
-                span_danger(I18n.T("[]'s hand glows a brilliant red as [] begin[] forcing [] into []'s []!!", caster, caster.p_they(), caster.p_s(), inserted_organ, carbon_victim, zone_organ_goes_in)),
-                span_notice(I18n.T("You begin forcing [] into []'s [].", inserted_organ, carbon_victim, zone_organ_goes_in)));
+                span_danger(I18n.T(Tx.s_hand_glows_a_brilliant_red_as_7, caster, caster.p_they(), caster.p_s(), inserted_organ, carbon_victim, zone_organ_goes_in)),
+                span_notice(I18n.T(Tx.you_begin_forcing_into_s, inserted_organ, carbon_victim, zone_organ_goes_in)));
         }
 
-        carbon_victim.balloon_alert(caster, I18n.T("inserting []...", inserted_organ));
+        carbon_victim.balloon_alert(caster, I18n.T(Tx.inserting, inserted_organ));
         playsound(carbon_victim, Dm.resource("sound/items/weapons/slice.ogg"), 50, TRUE);
         await carbon_victim.add_atom_colour(COLOR_DARK_RED, TEMPORARY_COLOUR_PRIORITY);
         if (!Dm.truthy(await do_after(caster, time_it_takes, carbon_victim, extra_checks: Dm.@new<datum_callback>(this, nameof(insertion_checks), inserted_organ, hand, carbon_victim, caster))))
         {
-            carbon_victim.balloon_alert(caster, I18n.T("interrupted!"));
+            carbon_victim.balloon_alert(caster, I18n.T(Tx.interrupted));
             await carbon_victim.remove_atom_colour(TEMPORARY_COLOUR_PRIORITY, COLOR_DARK_RED);
             return FALSE;
         }
@@ -420,19 +421,19 @@ public partial class datum_action_cooldown_spell_touch_flesh_surgery : datum_act
         if (using_on_self)
         {
             caster.visible_message(
-                span_danger(I18n.T("[] crams [] into [] own []!", caster, inserted_organ, caster.p_their(), zone_organ_goes_in) + (organ_victim_already_has != null ? I18n.T(", forcing out [] []", caster.p_their(), organ_victim_already_has.name) : "")),
-                span_userdanger(I18n.T("You finish inserting [] into your []", inserted_organ, zone_organ_goes_in) + (organ_victim_already_has != null ? I18n.T(", forcing out your []", organ_victim_already_has) : "") + "!"));
+                span_danger(I18n.T(Tx.crams_into_own, caster, inserted_organ, caster.p_their(), zone_organ_goes_in) + (organ_victim_already_has != null ? I18n.T(Tx.forcing_out, caster.p_their(), organ_victim_already_has.name) : "")),
+                span_userdanger(I18n.T(Tx.you_finish_inserting_into_your, inserted_organ, zone_organ_goes_in) + (organ_victim_already_has != null ? I18n.T(Tx.forcing_out_your, organ_victim_already_has) : "") + "!"));
         }
         else
         {
             caster.visible_message(
-                span_danger(I18n.T("[] crams [] into []'s []", caster, inserted_organ, carbon_victim, zone_organ_goes_in) + (organ_victim_already_has != null ? I18n.T(", forcing out [] []", carbon_victim.p_their(), organ_victim_already_has.name) : "") + "!"),
-                span_notice(I18n.T("You finish inserting [] into []'s []", inserted_organ, carbon_victim, zone_organ_goes_in) + (organ_victim_already_has != null ? I18n.T(", forcing out [] []", carbon_victim.p_their(), organ_victim_already_has.name) : "") + "."));
+                span_danger(I18n.T(Tx.crams_into_s, caster, inserted_organ, carbon_victim, zone_organ_goes_in) + (organ_victim_already_has != null ? I18n.T(Tx.forcing_out, carbon_victim.p_their(), organ_victim_already_has.name) : "") + "!"),
+                span_notice(I18n.T(Tx.you_finish_inserting_into_s, inserted_organ, carbon_victim, zone_organ_goes_in) + (organ_victim_already_has != null ? I18n.T(Tx.forcing_out, carbon_victim.p_their(), organ_victim_already_has.name) : "") + "."));
         }
 
         unregister_held_organ(inserted_organ);
         await inserted_organ.Insert(carbon_victim);
-        carbon_victim.balloon_alert(caster, I18n.T("[] inserted", inserted_organ));
+        carbon_victim.balloon_alert(caster, I18n.T(Tx.inserted, inserted_organ));
         await carbon_victim.remove_atom_colour(TEMPORARY_COLOUR_PRIORITY, COLOR_DARK_RED);
         playsound(carbon_victim, Dm.resource("sound/effects/dismember.ogg"), 50, TRUE);
         if (!IS_UNCONSCIOUS_OR_CRIT(carbon_victim))

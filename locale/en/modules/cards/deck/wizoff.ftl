@@ -1,0 +1,9 @@
+remember-the-rules-of-wiz-off = Remember the rules of Wiz-Off!
+each-player-draws-5-cards = Each player draws 5 cards.
+there-are-five-rounds-each-round-a = There are five rounds. Each round, a player selects a card to play, and the winner is selected based on the following rules:
+defensive-beats-offensive = Defensive beats Offensive!
+offensive-beats-utility = Offensive beats Utility!
+utility-beats-defensive = Utility beats Defensive!
+if-both-players-play-the-same-type = If both players play the same type of spell, the higher number wins!
+the-player-who-wins-the-most-of = The player who wins the most of the 5 rounds wins the game!
+now-get-ready-to-battle-for-the = Now get ready to battle for the fate of the universe: Wiz-Off!

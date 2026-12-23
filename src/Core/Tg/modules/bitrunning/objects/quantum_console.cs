@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_objects_quantum_console;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class obj_machinery_computer_quantum_console : obj_machinery_comp
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        desc = I18n.T("Even in the distant year [], Nanotrasen is still using REST APIs. How grim.", CURRENT_STATION_YEAR);
+        desc = I18n.T(Tx.even_in_the_distant_year_nanotrasen_is, CURRENT_STATION_YEAR);
         return dot;
     }
 
@@ -37,7 +38,7 @@ public partial class obj_machinery_computer_quantum_console : obj_machinery_comp
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (server_ref == null)
-            Dm.append(ref dot, span_warning(I18n.T("Please install an quantum server in any tile next to this console.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.please_install_an_quantum_server_in_any)));
         return dot;
     }
 

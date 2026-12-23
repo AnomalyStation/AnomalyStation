@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_mutations_speech;
 
 namespace Anomaly.Core.Tg;
 
@@ -276,12 +277,12 @@ public partial class datum_mutation_elvis : datum_mutation
                 {
                     DmList dancetypes = Dm.list("swinging", "fancy", "stylish", "20'th century", "jivin'", "rock and roller", "cool", "salacious", "bashing", "smashing");
                     object dancemoves = pick(dancetypes);
-                    owner.visible_message(I18n.T("<b>[]</b> busts out some [] moves!", owner, dancemoves));
+                    owner.visible_message(I18n.T(Tx.busts_out_some_moves, owner, dancemoves));
                 }
                 break;
             case 2:
                 if (SPT_PROB(7.5f, seconds_per_tick))
-                    owner.visible_message(I18n.T("<b>[]</b> []!", owner, pick(I18n.T("jiggles their hips"), I18n.T("rotates their hips"), I18n.T("gyrates their hips"), I18n.T("taps their foot"), I18n.T("dances to an imaginary song"), I18n.T("jiggles their legs"), I18n.T("snaps their fingers"))));
+                    owner.visible_message(I18n.T(Tx.text, owner, pick(I18n.T(Tx.jiggles_their_hips), I18n.T(Tx.rotates_their_hips), I18n.T(Tx.gyrates_their_hips), I18n.T(Tx.taps_their_foot), I18n.T(Tx.dances_to_an_imaginary_song), I18n.T(Tx.jiggles_their_legs), I18n.T(Tx.snaps_their_fingers))));
                 break;
         }
     }

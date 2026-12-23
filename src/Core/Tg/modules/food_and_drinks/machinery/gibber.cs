@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_machinery_gibber;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,8 +22,8 @@ public partial class obj_machinery_gibber : obj_machinery
         RegisterSignal(this, COMSIG_COMPONENT_CLEAN_ACT, nameof(on_cleaned));
         if (prob(5))
         {
-            name = I18n.T("meat grinder");
-            desc = I18n.T("Okay, if I... if I chop you up in a meat grinder, and the only thing that comes out, that's left of you, is your eyeball, you'r- you're PROBABLY DEAD! You're probably going to - not you, I'm just sayin', like, if you- if somebody were to, like, push you into a meat grinder, and, like, your- one of your finger bones is still intact, they're not gonna pick it up and go, Well see, yeah it wasn't deadly, it wasn't an instant kill move! You still got, like, this part of your finger left!");
+            name = I18n.T(Tx.meat_grinder);
+            desc = I18n.T(Tx.okay_if_i_if_i_chop_you);
             dirty = TRUE;
             update_appearance(UPDATE_OVERLAYS);
         }
@@ -52,11 +53,11 @@ public partial class obj_machinery_gibber : obj_machinery
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(in_range(user, this)) || isobserver(user))
         {
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads: Outputting <b>[]%</b> of meat after <b>[]</b> seconds of processing.", efficiency, gibtime * 0.1f)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_outputting_of_m, efficiency, gibtime * 0.1f)));
             foreach (datum_stock_part_servo servo in Dm.each<datum_stock_part_servo>(component_parts))
             {
                 if (Dm.num(servo.tier) >= 2)
-                    Dm.append(ref dot, span_notice(I18n.T("[] has been upgraded to process inorganic materials.", this)));
+                    Dm.append(ref dot, span_notice(I18n.T(Tx.has_been_upgraded_to_process_inorganic_m, this)));
             }
         }
         return dot;
@@ -131,13 +132,13 @@ public partial class obj_machinery_gibber : obj_machinery
             return dot;
         if (Dm.truthy(operating))
         {
-            to_chat(user, span_danger(I18n.T("It's locked and running.")));
+            to_chat(user, span_danger(I18n.T(Tx.its_locked_and_running)));
             return dot;
         }
 
         if (!Dm.truthy(anchored))
         {
-            to_chat(user, span_warning(I18n.T("[] cannot be used unless bolted to the ground!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.cannot_be_used_unless_bolted_to_the, this)));
             return dot;
         }
 
@@ -146,13 +147,13 @@ public partial class obj_machinery_gibber : obj_machinery
             mob_living L = (mob_living)user.pulling;
             if (!iscarbon(L))
             {
-                to_chat(user, span_warning(I18n.T("This item is not suitable for []!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.this_item_is_not_suitable_for, this)));
                 return dot;
             }
             mob_living_carbon C = (mob_living_carbon)L;
             if (C.buckled != null || Dm.truthy(C.has_buckled_mobs()))
             {
-                to_chat(user, span_warning(I18n.T("[] is attached to something!", C)));
+                to_chat(user, span_warning(I18n.T(Tx.is_attached_to_something, C)));
                 return dot;
             }
 
@@ -162,13 +163,13 @@ public partial class obj_machinery_gibber : obj_machinery
                 {
                     if (!HAS_TRAIT(I, TRAIT_NODROP))
                     {
-                        to_chat(user, span_warning(I18n.T("Subject may not have abiotic items on!")));
+                        to_chat(user, span_warning(I18n.T(Tx.subject_may_not_have_abiotic_items_on)));
                         return dot;
                     }
                 }
             }
 
-            user.visible_message(span_danger(I18n.T("[] starts to put [] into []!", user, C, this)));
+            user.visible_message(span_danger(I18n.T(Tx.starts_to_put_into, user, C, this)));
 
             add_fingerprint(user);
 
@@ -176,7 +177,7 @@ public partial class obj_machinery_gibber : obj_machinery
             {
                 if (C != null && user.pulling == C && C.buckled == null && !Dm.truthy(C.has_buckled_mobs()) && occupant == null)
                 {
-                    user.visible_message(span_danger(I18n.T("[] stuffs [] into []!", user, C, this)));
+                    user.visible_message(span_danger(I18n.T(Tx.stuffs_into, user, C, this)));
                     await C.forceMove(this);
                     set_occupant(C);
                     update_appearance();
@@ -254,13 +255,13 @@ public partial class obj_machinery_gibber : obj_machinery
 
         if (occupant == null)
         {
-            audible_message(span_hear(I18n.T("You hear a loud metallic grinding sound.")));
+            audible_message(span_hear(I18n.T(Tx.you_hear_a_loud_metallic_grinding_sound)));
             return;
         }
 
         if (Dm.truthy(Dm.bitand(occupant.flags_1, HOLOGRAM_1)))
         {
-            audible_message(span_hear(I18n.T("You hear a very short metallic grinding sound.")));
+            audible_message(span_hear(I18n.T(Tx.you_hear_a_very_short_metallic_grinding)));
             playsound(loc, Dm.resource("sound/machines/hiss.ogg"), 20, TRUE);
             qdel(occupant);
             set_occupant(null);
@@ -268,7 +269,7 @@ public partial class obj_machinery_gibber : obj_machinery
         }
 
         await use_energy(active_power_usage);
-        audible_message(span_hear(I18n.T("You hear a loud squelchy grinding sound.")));
+        audible_message(span_hear(I18n.T(Tx.you_hear_a_loud_squelchy_grinding_sound)));
         playsound(loc, Dm.resource("sound/machines/juicer.ogg"), 50, TRUE);
         operating = TRUE;
         update_appearance();
@@ -400,7 +401,7 @@ public partial class obj_machinery_gibber : obj_machinery
     {
         meat_type ??= typeof(obj_item_food_meat_slab);
         obj_item_food_meat meat = Dm.@new(meat_type, this, blood_dna_info) as obj_item_food_meat;
-        meat.name = I18n.T("[]'s []", victim.real_name, meat.name);
+        meat.name = I18n.T(Tx.s, victim.real_name, meat.name);
         await meat.set_custom_materials(Dm.list(Dm.kv(await SSmaterials.get_material(typeof(datum_material_meat_mob_meat), victim), 4 * SHEET_MATERIAL_AMOUNT)));
         if (meat is not obj_item_food_meat)
             return null;

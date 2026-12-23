@@ -1,0 +1,20 @@
+# machine draft
+starts-charging-a-kick = { CAPITALIZE(CASE($a1, "nom")) } начинает заряжать удар ногой!
+# machine draft
+you-hear-a-charging-sound = Вы слышите звук зарядки.
+# machine draft
+you-start-charging = вы начинаете заряжаться...
+# machine draft
+unit-active = устройство активно!
+# machine draft
+select-look-to-change-into = Выберите облик для превращения
+# machine draft
+chameleon-settings = Настройки хамелеона
+# machine draft
+cant-reach-that = до этого не дотянуться!
+# machine draft
+cant-disable-apc = нельзя отключить ЛКП!
+# BandaStation: code/modules/mod/modules/modules_ninja.dm
+gets-discharged-from-contact = { CAPITALIZE(CASE($a1, "nom")) } отключается от контакта!
+# machine draft
+the-wraith-module-does-not-simply-bend = Модуль Призрака не просто изгибает свет вокруг владельца, чтобы скрыть его визуальный образ, но активно атакует и перегружает окружающие светоизлучающие объекты, перенаправляя эту энергию на питание костюма. Возможно, эта технология берёт начало в разработках Клана Паука, но точный источник модуля Призрака яростно оспаривается. Никакая группа не заявила о авторстве из-за политических последствий кражи технологий Клана Паука и неизбежного возмездия за такие проступки. Большинство указывает на Cybersun Industries, но шепчутся, что это могут быть ещё более тайные организации среди ветвей Синдиката. Как бы то ни было, если вы сейчас смотрите на такой модуль, не показывайте его космическому ниндзя.

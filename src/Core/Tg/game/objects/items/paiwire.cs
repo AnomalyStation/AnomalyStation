@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_paiwire;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class obj_item_pai_cable : obj_item
     {
         if (!Dm.truthy(await user.transferItemToLoc(this, M)))
             return;
-        user.visible_message(span_notice(I18n.T("[] inserts [] into a data port on [].", user, this, M)), span_notice(I18n.T("You insert [] into a data port on [].", this, M)), span_hear(I18n.T("You hear the satisfying click of a wire jack fastening into place.")));
+        user.visible_message(span_notice(I18n.T(Tx.inserts_into_a_data_port_on, user, this, M)), span_notice(I18n.T(Tx.you_insert_into_a_data_port_on, this, M)), span_hear(I18n.T(Tx.you_hear_the_satisfying_click_of_a)));
         hacking_machine = M;
     }
 }

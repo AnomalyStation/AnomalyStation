@@ -1,0 +1,11 @@
+that-verb-is-currently-globally-disabled = That verb is currently globally disabled.
+youre-already-stuck-out-of-your-body = You're already stuck out of your body!
+are-you-sure-you-want-to-prevent = Are you sure you want to prevent (almost) all means of resuscitation? This cannot be undone.
+are-you-sure-you-want-to-stay = Are you sure you want to stay dead?
+you-can-no-longer-be-brought-back = You can no longer be brought back into your body.
+your-new-life-begins-today = Your new life begins today!
+possess-mob = Possess Mob
+this-creature-is-too-powerful-for-you = This creature is too powerful for you to possess!
+your-soul-is-still-tied-to-your = Your soul is still tied to your former life as { $a1 }, if you go forward there is no going back to that life. Are you sure you wish to continue?
+move-on = Move On
+someone-has-taken-this-body-while-you = Someone has taken this body while you were choosing!

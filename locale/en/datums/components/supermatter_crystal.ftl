@@ -1,0 +1,37 @@
+strikes-at-and-flinches-away = \The { $a1 } strikes at \the { $a2 } and flinches away!
+you-hear-a-loud-crack-as-you = You hear a loud crack as you are washed with a wave of heat.
+strikes-at-and-rapidly-flashes-to-ash = \The { $a1 } strikes at \the { $a2 } and rapidly flashes to ash.
+unwisely-and-body-burns-brilliantly-befo = { $a1 } unwisely { $a2 } { $a3 }, and { $a4 } body burns brilliantly before flashing into ash!
+you-unwisely-touch-and-your-vision-glows = You unwisely touch { $a1 }, and your vision glows brightly as your body crumbles to dust. Oops.
+as-tries-to-take-a-bite-out = As { $a1 } tries to take a bite out of { $a2 } everything goes silent before { $a3 } body starts to glow and burst into flames before flashing to ash.
+you-try-to-take-a-bite-out = You try to take a bite out of { $a1 }, but find { $a2 } far too hard to get anywhere before everything starts burning and your ears fill with ringing!
+as-hesitantly-leans-in-and-licks-everyth = As { $a1 } hesitantly leans in and licks { $a2 } everything goes silent before { $a3 } body starts to glow and burst into flames before flashing to ash!
+you-tentatively-lick-but-you-cant-figure = You tentatively lick { $a1 }, but you can't figure out what it tastes like before everything starts burning and your ears fill with ringing!
+as-s-forehead-bumps-into-inducing-a = As { $a1 }'s forehead bumps into { $a2 }, inducing a resonance... Everything goes silent before { $a3 } { $a4 } flashes to ash!
+you-feel-your-forehead-bump-into-and = You feel your forehead bump into { $a1 } and everything suddenly goes silent. As your head fills with ringing you come to realize that that was not a wise decision.
+leans-in-and-tries-to-lick-inducing = { $a1 } leans in and tries to lick { $a2 }, inducing a resonance... { $a3 } body starts to glow and burst into flames before flashing into dust!
+you-lean-in-and-try-to-lick = You lean in and try to lick { $a1 }. Everything starts burning and all you can hear is ringing. Your last thought is "That was not a wise decision."
+the-flashes-out-of-existence-on-contact = The { $a1 } flashes out of existence on contact with \the { $a2 }, resonating with a horrible sound...
+oops-the-flashes-out-of-existence-on = Oops! The { $a1 } flashes out of existence on contact with \the { $a2 }, taking your arm with it! That was clumsy of you!
+a-hideous-sound-echoes-as-is-ashed = A hideous sound echoes as { $a1 } is ashed out on contact with \the { $a2 }. That didn't seem like a good idea...
+as-lights-their-on-silence-fills-the = As { $a1 } lights their { $a2 } on \the { $a3 }, silence fills the room...
+time-seems-to-slow-to-a-crawl = Time seems to slow to a crawl as you touch \the { $a1 } with \the { $a2 }.</span>{"\u000A"}<span class='notice'>\The { $a3 } flashes alight with an eerie energy as you nonchalantly lift your hand away from \the { $a4 }. Damn.
+as-touches-with-silence-fills-the-room = As { $a1 } touches \the { $a2 } with \a { $a3 }, silence fills the room...
+you-touch-with-and-everything-suddenly-g = You touch \the { $a1 } with \the { $a2 }, and everything suddenly goes silent.</span>{"\u000A"}<span class='notice'>\The { $a3 } flashes into dust as you flinch away from \the { $a4 }.
+everything-suddenly-goes-silent = Everything suddenly goes silent.
+reaches-out-and-touches-with-inducing-a = { $a1 } reaches out and touches { $a2 } with { $a3 }, inducing a resonance... { $a4 } starts to glow briefly before the light continues up to { $a5 }'s body. { $a6 } burst{ $a7 } into flames before flashing into dust!
+you-reach-out-and-touch-with-everything = You reach out and touch { $a1 } with { $a2 }. Everything starts burning and all you can hear is ringing. Your last thought is "That was not a wise decision."
+slams-into-inducing-a-resonance-body-sta = \The { $a1 } slams into \the { $a2 } inducing a resonance... { $a3 } body starts to glow and burst into flames before flashing into dust!
+you-slam-into-as-your-ears-are = You slam into \the { $a1 } as your ears are filled with unearthly ringing. Your last thought is "Oh, fuck."
+you-hear-an-unearthly-noise-as-a = You hear an unearthly noise as a wave of heat washes over you.
+smacks-into-and-rapidly-flashes-to-ash = \The { $a1 } smacks into \the { $a2 } and rapidly flashes to ash.
+slams-into-out-of-nowhere-inducing-a = \The { $a1 } slams into \the { $a2 } out of nowhere inducing a resonance... { $a3 } body starts to glow and burst into flames before flashing into dust!
+slams-into-you-out-of-nowhere-as = \The { $a1 } slams into you out of nowhere as your ears are filled with unearthly ringing. Your last thought is "The fuck."
+smacks-into-the-plating-out-of-nowhere = \The { $a1 }, smacks into the plating out of nowhere, reducing everything below to ash.
+reaches-out-and-touches-inducing-a-reson = { $a1 } reaches out and touches { $a2 }, inducing a resonance... { $a3 } body starts to glow and burst into flames before flashing into dust!
+you-reach-out-and-touch-everything-start = You reach out and touch { $a1 }. Everything starts burning and all you can hear is ringing. Your last thought is "That was not a wise decision."
+has-been-dusted-by = { $a1 } has been dusted by { $a2 }!
+polytechnical-difficulties = Polytechnical Difficulties
+as-slowly-stops-resonating-you-find-your = As \the { $a1 } slowly stops resonating, you find your skin covered in new radiation burns.
+the-unearthly-ringing-subsides-and-you-f = The unearthly ringing subsides and you find your skin covered in new radiation burns.
+an-unearthly-ringing-fills-your-ears-and = An unearthly ringing fills your ears, and you find your skin covered in new radiation burns.

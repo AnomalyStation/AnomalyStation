@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_voice_change;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,7 +48,7 @@ public partial class datum_symptom_voice_change : datum_symptom
         if (A.stage == 1 || A.stage == 2 || A.stage == 3 || A.stage == 4)
         {
             if (prob(base_message_chance) && !Dm.truthy(suppress_warning))
-                to_chat(M, span_warning(I18n.T(Dm.str(pick(Dm.list("Your throat hurts.", "You clear your throat."))))));
+                to_chat(M, span_warning(Dm.str(pick(Dm.list(I18n.T(Tx.your_throat_hurts), I18n.T(Tx.you_clear_your_throat))))));
         }
         else
         {

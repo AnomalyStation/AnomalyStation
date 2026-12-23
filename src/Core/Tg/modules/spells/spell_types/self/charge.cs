@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_self_charge;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,17 +35,17 @@ public partial class datum_action_cooldown_spell_charge : datum_action_cooldown_
             }
             if (Dm.truthy(pulled_has_spells))
             {
-                to_chat(pulled_living, span_notice(I18n.T("You feel raw magic flowing through you. It feels good!")));
-                to_chat(living, span_notice(I18n.T("[] suddenly feels very warm!", pulled_living)));
+                to_chat(pulled_living, span_notice(I18n.T(Tx.you_feel_raw_magic_flowing_through_you)));
+                to_chat(living, span_notice(I18n.T(Tx.suddenly_feels_very_warm, pulled_living)));
                 return dot;
             }
-            to_chat(pulled_living, span_notice(I18n.T("You feel very strange for a moment, but then it passes.")));
+            to_chat(pulled_living, span_notice(I18n.T(Tx.you_feel_very_strange_for_a_moment)));
         }
 
         var to_charge = (living.get_active_held_item() ?? living.get_inactive_held_item()) as obj_item;
         if (to_charge == null)
         {
-            to_chat(living, span_notice(I18n.T("You feel magical power surging through your hands, but the feeling rapidly fades.")));
+            to_chat(living, span_notice(I18n.T(Tx.you_feel_magical_power_surging_through_y)));
             return dot;
         }
 
@@ -54,15 +55,15 @@ public partial class datum_action_cooldown_spell_charge : datum_action_cooldown_
 
         if (QDELETED(to_charge))
         {
-            to_chat(living, span_warning(I18n.T("[] seems to react adversely with []!", this, to_charge)));
+            to_chat(living, span_warning(I18n.T(Tx.seems_to_react_adversely_with, this, to_charge)));
             return dot;
         }
         if (Dm.truthy(Dm.bitand(charge_return, COMPONENT_ITEM_BURNT_OUT)))
-            to_chat(living, span_warning(I18n.T("[] seems to react negatively to [], becoming uncomfortably warm!", to_charge, this)));
+            to_chat(living, span_warning(I18n.T(Tx.seems_to_react_negatively_to_becoming_un, to_charge, this)));
         else if (Dm.truthy(Dm.bitand(charge_return, COMPONENT_ITEM_CHARGED)))
-            to_chat(living, span_notice(I18n.T("[] suddenly feels very warm!", to_charge)));
+            to_chat(living, span_notice(I18n.T(Tx.suddenly_feels_very_warm, to_charge)));
         else
-            to_chat(living, span_notice(I18n.T("[] doesn't seem to be react to [].", to_charge, this)));
+            to_chat(living, span_notice(I18n.T(Tx.doesnt_seem_to_be_react_to, to_charge, this)));
 
         return dot;
     }

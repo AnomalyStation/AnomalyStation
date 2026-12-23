@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_granters_magic__spell_granter;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,7 +36,7 @@ public partial class obj_item_book_granter_action_spell : obj_item_book_granter_
         // What're the odds someone uses 2000 uses of an infinite use book?
         if (uses >= INFINITY - 2000)
         {
-            to_chat(caster, span_notice(I18n.T("This book is infinite use and can't be recharged, yet the magic has improved it somehow...")));
+            to_chat(caster, span_notice(I18n.T(Tx.this_book_is_infinite_use_and_cant)));
             pages_to_mastery = Dm.max(pages_to_mastery - 1, 1);
             return Dm.bitor(COMPONENT_ITEM_CHARGED, COMPONENT_ITEM_BURNT_OUT);
         }
@@ -43,7 +44,7 @@ public partial class obj_item_book_granter_action_spell : obj_item_book_granter_
         if (prob(80))
         {
             Waiting.NoSleep(caster.dropItemToGround(this, TRUE));
-            visible_message(span_warning(I18n.T("[] catches fire and burns to ash!", this)));
+            visible_message(span_warning(I18n.T(Tx.catches_fire_and_burns_to_ash, this)));
             Dm.@new<obj_effect_decal_cleanable_ash>(drop_location());
             qdel(this);
             return COMPONENT_ITEM_BURNT_OUT;
@@ -61,9 +62,9 @@ public partial class obj_item_book_granter_action_spell : obj_item_book_granter_
         if (Dm.locate_type(granted_action, user.actions) != null)
         {
             if (HAS_MIND_TRAIT(user, TRAIT_MAGICALLY_GIFTED))
-                to_chat(user, span_warning(I18n.T("You're already far more versed in the spell [] than this flimsy how-to book can provide!", action_name)));
+                to_chat(user, span_warning(I18n.T(Tx.youre_already_far_more_versed_in_the, action_name)));
             else
-                to_chat(user, span_warning(I18n.T("You've already know the spell []!", action_name)));
+                to_chat(user, span_warning(I18n.T(Tx.youve_already_know_the_spell, action_name)));
             return FALSE;
         }
         return TRUE;
@@ -72,25 +73,25 @@ public partial class obj_item_book_granter_action_spell : obj_item_book_granter_
     // tg: code/game/objects/items/granters/magic/_spell_granter.dm:44
     public override async DmTask<object> on_reading_start(mob_living user = null)
     {
-        to_chat(user, span_notice(I18n.T("You start reading about casting []...", action_name)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_reading_about_casting, action_name)));
         return TRUE;
     }
 
     // tg: code/game/objects/items/granters/magic/_spell_granter.dm:48
     public override async DmTask on_reading_finished(mob_living user = null)
     {
-        to_chat(user, span_notice(I18n.T("You feel like you've experienced enough to cast []!", action_name)));
+        to_chat(user, span_notice(I18n.T(Tx.you_feel_like_youve_experienced_enough_t, action_name)));
         datum_action_cooldown_spell new_spell = await Dm.new_async(granted_action, (object)user.mind ?? user) as datum_action_cooldown_spell;
         await new_spell.Grant(user);
         user.log_message(Dm.text("learned the spell [] ([])", action_name, new_spell), LOG_ATTACK, color: "orange");
         if (uses <= 0)
-            user.visible_message(span_warning(I18n.T("[] glows dark for a second!", this)));
+            user.visible_message(span_warning(I18n.T(Tx.glows_dark_for_a_second, this)));
     }
 
     // tg: code/game/objects/items/granters/magic/_spell_granter.dm:56
     public override async DmTask recoil(mob_living user = null)
     {
-        user.visible_message(span_warning(I18n.T("[] glows in a black light!", this)));
+        user.visible_message(span_warning(I18n.T(Tx.glows_in_a_black_light, this)));
     }
 }
 
@@ -150,7 +151,7 @@ public partial class obj_item_book_granter_action_spell_summon_cheese : obj_item
     // tg: code/game/objects/items/granters/magic/summon_cheese.dm:23
     public override async DmTask recoil(mob_living user = null)
     {
-        to_chat(user, span_warning(I18n.T("\\The [] turns into a wedge of cheese!", this)));
+        to_chat(user, span_warning(I18n.T(Tx.turns_into_a_wedge_of_cheese, this)));
         var book_cheese = Dm.@new<obj_item_food_cheese_wedge>();
         await user.temporarilyRemoveItemFromInventory(this, force: TRUE);
         await user.put_in_hands(book_cheese);

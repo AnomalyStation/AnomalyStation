@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_shuttle_misc_special;
 
 namespace Anomaly.Core.Tg;
 
@@ -68,13 +69,13 @@ public partial class obj_machinery_power_emitter_energycannon_magical : obj_mach
         if (active_tables.len >= tables_required)
         {
             if (!Dm.truthy(active))
-                visible_message(I18n.T("<span class='revenboldnotice'>[] opens its eyes.</span>", this));
+                visible_message(I18n.T(Tx.opens_its_eyes, this));
             active = TRUE;
         }
         else
         {
             if (Dm.truthy(active))
-                visible_message(I18n.T("<span class='revenboldnotice'>[] closes its eyes.</span>", this));
+                visible_message(I18n.T(Tx.closes_its_eyes, this));
             active = FALSE;
         }
         update_appearance();
@@ -148,7 +149,7 @@ public partial class obj_structure_table_abductor_wabbajack : obj_structure_tabl
         {
             mob_living L = i as mob_living;
             Waiting.NoSleep(L.add_atom_colour(COLOR_PURPLE, TEMPORARY_COLOUR_PRIORITY));
-            L.visible_message(span_revennotice(I18n.T("A strange purple glow wraps itself around [] as [] suddenly fall[] unconscious.", L, L.p_they(), L.p_s())),
+            L.visible_message(span_revennotice(I18n.T(Tx.a_strange_purple_glow_wraps_itself_aroun, L, L.p_they(), L.p_s())),
                 span_revendanger(Dm.text("[]", desc)));
             // Don't let them sit suround unconscious forever
             _addtimer(Dm.@new<datum_callback>(this, nameof(sleeper_dreams), L), 10 * SECONDS, file: "code/modules/shuttle/misc/special.dm", line: 114);
@@ -166,7 +167,7 @@ public partial class obj_structure_table_abductor_wabbajack : obj_structure_tabl
         {
             mob_living L = i as mob_living;
             Waiting.NoSleep(L.remove_atom_colour(TEMPORARY_COLOUR_PRIORITY, COLOR_PURPLE));
-            L.visible_message(I18n.T("<span class='revennotice'>The glow from [] fades away.</span>", L));
+            L.visible_message(I18n.T(Tx.the_glow_from_fades_away, L));
             L.grab_ghost();
         }
 
@@ -191,7 +192,7 @@ public partial class obj_structure_table_abductor_wabbajack : obj_structure_tabl
     {
         if (Dm.@in(sleeper, sleepers))
         {
-            to_chat(sleeper, span_revennotice(I18n.T("While you slumber, you have the strangest dream, like you can see yourself from the outside.")));
+            to_chat(sleeper, span_revennotice(I18n.T(Tx.while_you_slumber_you_have_the_strangest)));
             sleeper.ghostize(TRUE);
         }
     }
@@ -242,7 +243,7 @@ public partial class obj_structure_table_wood_shuttle_bar : obj_structure_table_
             object throwtarget = get_edge_target_turf(this, boot_dir);
             Waiting.Detach(M.Paralyze(40));
             Waiting.Detach(M.throw_at(throwtarget as atom, 5, 1));
-            to_chat(M, span_notice(I18n.T("No climbing on the bar please.")));
+            to_chat(M, span_notice(I18n.T(Tx.no_climbing_on_the_bar_please)));
         }
     }
 
@@ -295,7 +296,7 @@ public partial class obj_machinery_scanner_gate_luxury_shuttle : obj_machinery_s
                 {
                     if (!Dm.@in(rat, approved_passengers))
                     {
-                        await say(I18n.T("Stowaway detected. Please exit the vehicle first."));
+                        await say(I18n.T(Tx.stowaway_detected_please_exit_the_vehicl));
                         return FALSE;
                     }
                 }
@@ -309,7 +310,7 @@ public partial class obj_machinery_scanner_gate_luxury_shuttle : obj_machinery_s
             var @struct = (obj_structure)mover;
             foreach (mob_living rat in Dm.each<mob_living>(@struct.contents))
             {
-                await say(I18n.T("Stowaway detected. Please exit the structure first."));
+                await say(I18n.T(Tx.stowaway_detected_please_exit_the_struct));
                 return FALSE;
             }
             return TRUE;
@@ -364,7 +365,7 @@ public partial class obj_machinery_scanner_gate_luxury_shuttle : obj_machinery_s
                 account = I.registered_account as datum_bank_account;
             else if (!Dm.truthy(check_times[AM]) || Dm.num(check_times[AM]) < world.time) //Let's not spam the message
             {
-                to_chat(AM, span_notice(I18n.T("This ID card doesn't have an owner associated with it!")));
+                to_chat(AM, span_notice(I18n.T(Tx.this_id_card_doesnt_have_an_owner)));
                 check_times[AM] = world.time + LUXURY_MESSAGE_COOLDOWN;
             }
         }
@@ -470,7 +471,7 @@ public partial class obj_machinery_scanner_gate_luxury_shuttle : obj_machinery_s
                 {
                     if (!Dm.truthy(check_times[AM]) || Dm.num(check_times[AM]) < world.time) //Let's not spam the message
                     {
-                        to_chat(AM, span_notice(I18n.T("Try pulling a valid ID, space cash, holochip or coin into \\the []!", this)));
+                        to_chat(AM, span_notice(I18n.T(Tx.try_pulling_a_valid_id_space_cash, this)));
                         check_times[AM] = world.time + LUXURY_MESSAGE_COOLDOWN;
                     }
                 }
@@ -499,7 +500,7 @@ public partial class obj_machinery_scanner_gate_luxury_shuttle : obj_machinery_s
                 payees[AM] = Dm.num(payees[AM]) - Dm.num(payees[AM]);
             }
 
-            await say(I18n.T("Welcome to first class, []![]", driver_holdout != null ? Dm.text("[]", driver_holdout) : Dm.text("[]", AM), Dm.truthy(change) ? I18n.T(" Here is your change.") : ""));
+            await say(I18n.T(Tx.welcome_to_first_class, driver_holdout != null ? Dm.text("[]", driver_holdout) : Dm.text("[]", AM), Dm.truthy(change) ? I18n.T(Tx.here_is_your_change) : ""));
             DmList approved = approved_passengers;
             Dm.combine(ref approved, AM);
             if (vehicle != null)
@@ -517,7 +518,7 @@ public partial class obj_machinery_scanner_gate_luxury_shuttle : obj_machinery_s
                 qdel(I);
             if (!Dm.truthy(check_times[AM]) || Dm.num(check_times[AM]) < world.time) //Let's not spam the message
             {
-                to_chat(AM, span_notice(I18n.T("[] [] received. You need [] [] more.", payees[AM], MONEY_SYMBOL, Dm.num(threshold) - Dm.num(payees[AM]), MONEY_SYMBOL)));
+                to_chat(AM, span_notice(I18n.T(Tx.received_you_need_more, payees[AM], MONEY_SYMBOL, Dm.num(threshold) - Dm.num(payees[AM]), MONEY_SYMBOL)));
                 check_times[AM] = world.time + LUXURY_MESSAGE_COOLDOWN;
             }
             await alarm_beep(null);

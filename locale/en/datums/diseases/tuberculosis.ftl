@@ -1,0 +1,15 @@
+your-chest-hurts = Your chest hurts.
+your-stomach-violently-rumbles = Your stomach violently rumbles!
+you-feel-a-cold-sweat-form = You feel a cold sweat form.
+you-see-four-of-everything = You see four of everything!
+you-feel-a-sharp-pain-from-your = You feel a sharp pain from your lower chest!
+you-feel-air-escape-from-your-lungs = You feel air escape from your lungs painfully.
+faints = { $a1 } faints!
+you-surrender-yourself-and-feel-at-peace = You surrender yourself and feel at peace...
+you-feel-your-mind-relax-and-your = You feel your mind relax and your thoughts drift!
+you-feel-uncomfortably-hot = You feel uncomfortably hot...
+you-feel-your-heart-slowing = You feel your heart slowing...
+you-relax-and-slow-your-heartbeat = You relax and slow your heartbeat.
+your-stomach-silently-rumbles = Your stomach silently rumbles...
+your-stomach-seizes-up-and-falls-limp = Your stomach seizes up and falls limp, muscles dead and lifeless.
+you-could-eat-a-crayon = You could eat a crayon

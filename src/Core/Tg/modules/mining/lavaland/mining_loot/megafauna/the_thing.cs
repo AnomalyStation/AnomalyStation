@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_lavaland_mining_loot_megafauna_the_thing;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class obj_item_organ_brain_cybernetic_ai : obj_item_organ_brain_c
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("%PRONOUN_Their eyes move with machine precision, their expression completely blank.")));
+        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.pronoun_their_eyes_move_with_machine_pre)));
         return dot;
     }
 
@@ -134,16 +135,16 @@ public partial class obj_item_organ_brain_cybernetic_ai : obj_item_organ_brain_c
             return;
         DmList lines = Dm.list();
         Dm.append(ref lines, span_bold(Dm.text("[]", owner)));
-        Dm.append(ref lines, !HAS_TRAIT(owner, TRAIT_INCAPACITATED) ? I18n.T("Target is currently functional") : I18n.T("Target is currently incapacitated"));
-        Dm.append(ref lines, I18n.T("Estimated organic/inorganic integrity: []", owner.health));
+        Dm.append(ref lines, !HAS_TRAIT(owner, TRAIT_INCAPACITATED) ? I18n.T(Tx.target_is_currently_functional) : I18n.T(Tx.target_is_currently_incapacitated));
+        Dm.append(ref lines, I18n.T(Tx.estimated_organic_inorganic_integrity, owner.health));
         if (mainframe != null)
-            Dm.append(ref lines, span_warning(I18n.T("Already occupied by another digital entity.")));
+            Dm.append(ref lines, span_warning(I18n.T(Tx.already_occupied_by_another_digital_enti)));
         else if (connected_ai != null && connected_ai != user)
-            Dm.append(ref lines, span_warning(I18n.T("Uplink is locked by another digital entity.")));
+            Dm.append(ref lines, span_warning(I18n.T(Tx.uplink_is_locked_by_another_digital_enti)));
         else if (!Dm.truthy(is_sufficiently_augmented()))
-            Dm.append(ref lines, span_warning(I18n.T("Organic organs detected. Robotic organs only, cannot take over.")));
+            Dm.append(ref lines, span_warning(I18n.T(Tx.organic_organs_detected_robotic_organs_o)));
         else
-            Dm.append(ref lines, Dm.text("<a href='byond://?src=[];ai_take_control=[]'>[]</a><br>", REF(this), REF(user), span_boldnotice(I18n.T("Take control?"))));
+            Dm.append(ref lines, Dm.text("<a href='byond://?src=[];ai_take_control=[]'>[]</a><br>", REF(this), REF(user), span_boldnotice(I18n.T(Tx.take_control))));
 
         to_chat(user, boxed_message(Dm.jointext(lines, "\n")), type: MESSAGE_TYPE_INFO);
     }
@@ -159,17 +160,17 @@ public partial class obj_item_organ_brain_cybernetic_ai : obj_item_organ_brain_c
             return null;
         if (AI.controlled_equipment != null)
         {
-            to_chat(AI, span_warning(I18n.T("You are already loaded into an onboard computer!")));
+            to_chat(AI, span_warning(I18n.T(Tx.you_are_already_loaded_into_an_onboard)));
             return null;
         }
         if (!SScameras.is_visible_by_cameras(owner))
         {
-            to_chat(AI, span_warning(I18n.T("Target is no longer near active cameras.")));
+            to_chat(AI, span_warning(I18n.T(Tx.target_is_no_longer_near_active_cameras)));
             return null;
         }
         if (!isturf(AI.loc))
         {
-            to_chat(AI, span_warning(I18n.T("You aren't in your core!")));
+            to_chat(AI, span_warning(I18n.T(Tx.you_arent_in_your_core)));
             return null;
         }
 
@@ -179,7 +180,7 @@ public partial class obj_item_organ_brain_cybernetic_ai : obj_item_organ_brain_c
         ADD_TRAIT(AI.mind, TRAIT_UNCONVERTABLE, REF(this));
         ADD_TRAIT(AI, TRAIT_MIND_TEMPORARILY_GONE, REF(this));
         await AI.mind.transfer_to(owner);
-        to_chat(owner, span_boldbig(I18n.T("You are still considered a silicon/cyborg/AI. Follow your laws.")));
+        to_chat(owner, span_boldbig(I18n.T(Tx.you_are_still_considered_a_silicon_cybor)));
         return null;
     }
 
@@ -259,7 +260,7 @@ public partial class obj_item_organ_brain_cybernetic_ai : obj_item_organ_brain_c
     {
         if (!Dm.truthy(is_sufficiently_augmented()))
         {
-            to_chat(owner, span_danger(I18n.T("Connection failure. Organics detected.")));
+            to_chat(owner, span_danger(I18n.T(Tx.connection_failure_organics_detected)));
             undeploy();
         }
     }
@@ -268,7 +269,7 @@ public partial class obj_item_organ_brain_cybernetic_ai : obj_item_organ_brain_c
     [SignalHandler]
     public virtual void ai_deleted(datum source = null)
     {
-        to_chat(owner, span_danger(I18n.T("Your core has been rendered inoperable...")));
+        to_chat(owner, span_danger(I18n.T(Tx.your_core_has_been_rendered_inoperable)));
         undeploy();
     }
 }

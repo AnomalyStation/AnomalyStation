@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_alien_special_alien_embryo;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,10 +32,10 @@ public partial class obj_item_organ_body_egg_alien_embryo : obj_item_organ_body_
     {
         await base.on_find(finder);
         if (stage < 5)
-            to_chat(finder, span_notice(I18n.T("It's small and weak, barely the size of a foetus.")));
+            to_chat(finder, span_notice(I18n.T(Tx.its_small_and_weak_barely_the_size)));
         else
         {
-            to_chat(finder, span_notice(I18n.T("It's grown quite large, and writhes slightly as you look at it.")));
+            to_chat(finder, span_notice(I18n.T(Tx.its_grown_quite_large_and_writhes_slight)));
             if (prob(10))
                 Waiting.Detach(attempt_grow(gib_on_success: FALSE));
         }
@@ -55,9 +56,9 @@ public partial class obj_item_organ_body_egg_alien_embryo : obj_item_organ_body_
                 if (SPT_PROB(1, seconds_per_tick))
                     await owner.emote("cough");
                 if (SPT_PROB(1, seconds_per_tick))
-                    to_chat(owner, span_danger(I18n.T("Your throat feels sore.")));
+                    to_chat(owner, span_danger(I18n.T(Tx.your_throat_feels_sore)));
                 if (SPT_PROB(1, seconds_per_tick))
-                    to_chat(owner, span_danger(I18n.T("Mucous runs down the back of your throat.")));
+                    to_chat(owner, span_danger(I18n.T(Tx.mucous_runs_down_the_back_of_your)));
                 break;
             case 5:
                 if (SPT_PROB(1, seconds_per_tick))
@@ -66,19 +67,19 @@ public partial class obj_item_organ_body_egg_alien_embryo : obj_item_organ_body_
                     await owner.emote("cough");
                 if (SPT_PROB(2, seconds_per_tick))
                 {
-                    to_chat(owner, span_danger(I18n.T("Your muscles ache.")));
+                    to_chat(owner, span_danger(I18n.T(Tx.your_muscles_ache)));
                     if (prob(20))
                         await owner.take_bodypart_damage(1);
                 }
                 if (SPT_PROB(2, seconds_per_tick))
                 {
-                    to_chat(owner, span_danger(I18n.T("Your stomach hurts.")));
+                    to_chat(owner, span_danger(I18n.T(Tx.your_stomach_hurts)));
                     if (prob(20))
                         await owner.adjust_tox_loss(1);
                 }
                 break;
             case 6:
-                to_chat(owner, span_danger(I18n.T("You feel something tearing its way out of your chest...")));
+                to_chat(owner, span_danger(I18n.T(Tx.you_feel_something_tearing_its_way_out)));
                 await owner.adjust_tox_loss(5 * Dm.num(seconds_per_tick)); // Why is this [TOX]?
                 break;
         }
@@ -88,7 +89,7 @@ public partial class obj_item_organ_body_egg_alien_embryo : obj_item_organ_body_
     public override object get_status_appendix(object scanpower = null, object add_tooltips = null)
     {
         if (Dm.num(scanpower) >= SCANPOWER_SUPER)
-            return I18n.T("Stage: []/6", stage);
+            return I18n.T(Tx.stage_6, stage);
         return null;
     }
 
@@ -135,7 +136,7 @@ public partial class obj_item_organ_body_egg_alien_embryo : obj_item_organ_body_
 
         bursting = TRUE;
         mob chosen_one = await SSpolling.poll_ghosts_for_target(
-            question: I18n.T("An [] is bursting out of []!", span_notice(I18n.T("alien")), span_danger(Dm.str(owner.real_name))),
+            question: I18n.T(Tx.an_is_bursting_out_of, span_notice(I18n.T(Tx.alien)), span_danger(Dm.str(owner.real_name))),
             role: ROLE_ALIEN,
             check_jobban: ROLE_ALIEN,
             poll_time: 20 * SECONDS,
@@ -188,13 +189,13 @@ public partial class obj_item_organ_body_egg_alien_embryo : obj_item_organ_body_
 
         if (Dm.truthy(gib_on_success))
         {
-            new_xeno.visible_message(span_danger(I18n.T("[] bursts out of [] in a shower of gore!", new_xeno, owner)), span_userdanger(I18n.T("You exit [], your previous host.", owner)), span_hear(I18n.T("You hear organic matter ripping and tearing!")));
+            new_xeno.visible_message(span_danger(I18n.T(Tx.bursts_out_of_in_a_shower_of, new_xeno, owner)), span_userdanger(I18n.T(Tx.you_exit_your_previous_host, owner)), span_hear(I18n.T(Tx.you_hear_organic_matter_ripping_and_tear)));
             owner.investigate_log("has been gibbed by an alien larva.", INVESTIGATE_DEATHS);
             await owner.gib(Dm.bitor(DROP_ORGANS, DROP_BODYPARTS));
         }
         else
         {
-            new_xeno.visible_message(span_danger(I18n.T("[] wriggles out of []!", new_xeno, owner)), span_userdanger(I18n.T("You exit [], your previous host.", owner)));
+            new_xeno.visible_message(span_danger(I18n.T(Tx.wriggles_out_of, new_xeno, owner)), span_userdanger(I18n.T(Tx.you_exit_your_previous_host, owner)));
             owner.log_message("had an alien larva within them escape (without being gibbed).", LOG_ATTACK, log_globally: FALSE);
             await owner.adjust_brute_loss(40);
             owner.cut_overlay(overlay);

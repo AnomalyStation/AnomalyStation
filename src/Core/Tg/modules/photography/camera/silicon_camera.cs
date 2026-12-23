@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_photography_camera_silicon_camera;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,7 +51,7 @@ public partial class obj_item_camera_siliconcam : obj_item_camera
             // Trying to turn on camera mode while you have another click intercept active, such as malf abilities
             if (Dm.truthy(sound))
             {
-                balloon_alert(user, I18n.T("can't enable camera mode!"));
+                balloon_alert(user, I18n.T(Tx.cant_enable_camera_mode));
                 playsound(user, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 25, TRUE);
             }
             return;
@@ -59,7 +60,7 @@ public partial class obj_item_camera_siliconcam : obj_item_camera
         if (Dm.truthy(sound))
         {
             playsound(user, Dm.resource("sound/items/tools/wirecutter.ogg"), 50, TRUE);
-            balloon_alert(user, user.click_intercept == this ? I18n.T("camera mode activated") : I18n.T("camera mode deactivated"));
+            balloon_alert(user, user.click_intercept == this ? I18n.T(Tx.camera_mode_activated) : I18n.T(Tx.camera_mode_deactivated));
         }
     }
 
@@ -68,7 +69,7 @@ public partial class obj_item_camera_siliconcam : obj_item_camera
     {
         if (!Dm.truthy(length(stored)))
         {
-            user.balloon_alert(user, I18n.T("no stored photos!"));
+            user.balloon_alert(user, I18n.T(Tx.no_stored_photos));
             return null;
         }
         DmList nametemp = Dm.list();
@@ -78,7 +79,7 @@ public partial class obj_item_camera_siliconcam : obj_item_camera
             Dm.append(ref nametemp, stored_photo.picture_name);
             temp[stored_photo.picture_name] = stored_photo;
         }
-        object find = await tgui_input_list(user, I18n.T("Select image"), I18n.T("Storage"), nametemp);
+        object find = await tgui_input_list(user, I18n.T(Tx.select_image), I18n.T(Tx.storage), nametemp);
         if (find == null || temp[find] == null)
             return null;
         return temp[find];
@@ -128,7 +129,7 @@ public partial class obj_item_camera_siliconcam_ai_camera : obj_item_camera_sili
         float number = length(stored);
         picture.picture_name = Dm.text("Image [] (taken by [])", number, loc.name);
         stored[picture] = TRUE;
-        balloon_alert(user, I18n.T("image recorded"));
+        balloon_alert(user, I18n.T(Tx.image_recorded));
         user.playsound_local(get_turf(user), SFX_POLAROID, 50, TRUE, -3);
     }
 }
@@ -152,14 +153,14 @@ public partial class obj_item_camera_siliconcam_robot_camera : obj_item_camera_s
             float number = robot_user.connected_ai.aicamera.stored.len;
             picture.picture_name = Dm.text("Image [] (taken by [])", number, loc.name);
             robot_user.connected_ai.aicamera.stored[picture] = TRUE;
-            balloon_alert(user, I18n.T("image recorded and uploaded"));
+            balloon_alert(user, I18n.T(Tx.image_recorded_and_uploaded));
         }
         else
         {
             float number = stored.len;
             picture.picture_name = Dm.text("Image [] (taken by [])", number, loc.name);
             stored[picture] = TRUE;
-            balloon_alert(user, I18n.T("image recorded and saved locally"));
+            balloon_alert(user, I18n.T(Tx.image_recorded_and_saved_locally));
         }
         playsound(this, SFX_POLAROID, 75, TRUE, -3);
     }
@@ -180,21 +181,21 @@ public partial class obj_item_camera_siliconcam_robot_camera : obj_item_camera_s
     {
         if (user is not mob_living_silicon_robot || user.toner < printcost)
         {
-            balloon_alert(user, I18n.T("not enough toner!"));
+            balloon_alert(user, I18n.T(Tx.not_enough_toner));
             return;
         }
         datum_picture selection = await selectpicture(user) as datum_picture;
         if (selection is not datum_picture)
         {
-            balloon_alert(user, I18n.T("invalid image!"));
+            balloon_alert(user, I18n.T(Tx.invalid_image));
             return;
         }
         obj_item_photo printed = Dm.@new<obj_item_photo>(user.drop_location(), selection);
         printed.pixel_x = printed.base_pixel_x + rand(-10, 10);
         printed.pixel_y = printed.base_pixel_y + rand(-10, 10);
         user.toner -= printcost; //All fun allowed.
-        user.visible_message(span_notice(I18n.T("[] spits out a photograph from a narrow slot on its chassis.", user.name)), span_notice(I18n.T("You print a photograph.")));
-        balloon_alert(user, I18n.T("photograph printed"));
+        user.visible_message(span_notice(I18n.T(Tx.spits_out_a_photograph_from_a_narrow, user.name)), span_notice(I18n.T(Tx.you_print_a_photograph)));
+        balloon_alert(user, I18n.T(Tx.photograph_printed));
         playsound(this, Dm.resource("sound/items/taperecorder/taperecorder_print.ogg"), 50, TRUE, -3);
     }
 }

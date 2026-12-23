@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_frozen;
 
 namespace Anomaly.Core.Tg;
 
@@ -120,7 +121,7 @@ public partial class datum_element_frozen : datum_element
             log_combat(throwingdatum.thrower.resolve() as atom, target as atom, "shattered", addition: Dm.text("from being thrown due to [] being frozen.", target));
         else
             log_combat(throwingdatum.thrower?.resolve() as atom, target as atom, "launched", addition: "shattering it due to being frozen.");
-        obj_target.visible_message(span_danger(I18n.T("[] shatters into a million pieces!", obj_target)));
+        obj_target.visible_message(span_danger(I18n.T(Tx.shatters_into_a_million_pieces, obj_target)));
         obj_target.obj_flags = Dm.bitor(obj_target.obj_flags, NO_DEBRIS_AFTER_DECONSTRUCTION); // disable item spawning
         Waiting.NoSleep(obj_target.deconstruct(FALSE)); // call pre-deletion specialized code -- internals release gas etc
     }

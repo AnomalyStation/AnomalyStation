@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_gas;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,7 +36,7 @@ public partial class datum_status_effect_freon : datum_status_effect
         ADD_TRAIT(owner, TRAIT_IMMOBILIZED, TRAIT_STATUS_EFFECT(id));
         RegisterSignal(owner, COMSIG_LIVING_RESIST, nameof(owner_resist));
         if (!IS_UNCONSCIOUS_OR_CRIT(owner))
-            to_chat(owner, span_userdanger(I18n.T("You become frozen in a cube!")));
+            to_chat(owner, span_userdanger(I18n.T(Tx.you_become_frozen_in_a_cube)));
         cube = Dm.icon(Dm.resource("icons/effects/freeze.dmi"), "ice_cube");
         owner.add_overlay(cube);
         return dot;
@@ -59,10 +60,10 @@ public partial class datum_status_effect_freon : datum_status_effect
     // tg: code/datums/status_effects/gas.dm:38
     public virtual async DmTask do_resist()
     {
-        to_chat(owner, span_notice(I18n.T("You start breaking out of the ice cube...")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_start_breaking_out_of_the_ice)));
         if (Dm.truthy(await do_after(owner, 4 * SECONDS, target: owner)))
         {
-            to_chat(owner, span_notice(I18n.T("You break out of the ice cube!")));
+            to_chat(owner, span_notice(I18n.T(Tx.you_break_out_of_the_ice_cube)));
             qdel(this);
         }
     }
@@ -71,7 +72,7 @@ public partial class datum_status_effect_freon : datum_status_effect
     public override async DmTask<object> on_remove()
     {
         if (!IS_UNCONSCIOUS_OR_CRIT(owner))
-            to_chat(owner, span_notice(I18n.T("The cube melts!")));
+            to_chat(owner, span_notice(I18n.T(Tx.the_cube_melts)));
         owner.cut_overlay(cube);
         owner.adjust_bodytemperature(100);
         UnregisterSignal(owner, COMSIG_LIVING_RESIST);

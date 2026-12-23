@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_materials_material_container_remote_materials;
 
 namespace Anomaly.Core.Tg;
 
@@ -166,12 +167,12 @@ public partial class datum_remote_materials : datum
         {
             if (silo == M.buffer)
             {
-                to_chat(user, span_warning(I18n.T("[] is already connected to []!", parent, silo)));
+                to_chat(user, span_warning(I18n.T(Tx.is_already_connected_to, parent, silo)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!check_z_level(M.buffer as obj))
             {
-                to_chat(user, span_warning(I18n.T("[] is too far away to get a connection signal!", parent)));
+                to_chat(user, span_warning(I18n.T(Tx.is_too_far_away_to_get_a, parent)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -201,7 +202,7 @@ public partial class datum_remote_materials : datum
                 RegisterSignal(parent, COMSIG_ATOM_ITEM_INTERACTION, nameof(on_item_insert));
                 RegisterSignal(parent, COMSIG_ATOM_ITEM_INTERACTION_SECONDARY, nameof(on_secondary_insert));
             }
-            to_chat(user, span_notice(I18n.T("You connect [] to [] from the multitool's buffer.", parent, silo)));
+            to_chat(user, span_notice(I18n.T(Tx.you_connect_to_from_the_multitools_buffe, parent, silo)));
             return ITEM_INTERACT_SUCCESS;
         }
         return dot;

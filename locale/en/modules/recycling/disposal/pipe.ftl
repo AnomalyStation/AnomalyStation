@@ -1,0 +1,3 @@
+you-start-slicing = You start slicing { $a1 }...
+you-slice = You slice { $a1 }.
+you-need-to-deconstruct-disposal-machine = You need to deconstruct disposal machinery above this pipe!

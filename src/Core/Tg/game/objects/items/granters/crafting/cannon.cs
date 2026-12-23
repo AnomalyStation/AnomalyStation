@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_granters_crafting_cannon;
 
 namespace Anomaly.Core.Tg;
 
@@ -17,7 +18,7 @@ public partial class obj_item_book_granter_crafting_recipe_trash_cannon : obj_it
     // tg: code/game/objects/items/granters/crafting/cannon.dm:17
     public override async DmTask recoil(mob_living user = null)
     {
-        to_chat(user, span_warning(I18n.T("The book turns to dust in your hands.")));
+        to_chat(user, span_warning(I18n.T(Tx.the_book_turns_to_dust_in_your)));
         qdel(this);
         await DmTask.CompletedTask;
     }

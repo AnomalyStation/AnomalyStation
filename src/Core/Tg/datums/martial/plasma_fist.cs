@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_martial_plasma_fist;
 
 namespace Anomaly.Core.Tg;
 
@@ -77,12 +78,12 @@ public partial class datum_martial_art_plasma_fist : datum_martial_art
     public virtual async DmTask<object> Throwback(mob_living attacker = null, mob_living defender = null)
     {
         defender.visible_message(
-            span_danger(I18n.T("[] hits [] with Plasma Punch!", attacker, defender)),
-            span_userdanger(I18n.T("You're hit with a Plasma Punch by []!", attacker)),
-            span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")),
+            span_danger(I18n.T(Tx.hits_with_plasma_punch, attacker, defender)),
+            span_userdanger(I18n.T(Tx.youre_hit_with_a_plasma_punch_by, attacker)),
+            span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)),
             null,
             attacker);
-        to_chat(attacker, span_danger(I18n.T("You hit [] with Plasma Punch!", defender)));
+        to_chat(attacker, span_danger(I18n.T(Tx.you_hit_with_plasma_punch, defender)));
         playsound(defender, "sound/items/weapons/punch1.ogg", 50, TRUE, -1);
         var throw_target = get_edge_target_turf(defender, get_dir(defender, get_step_away(defender, attacker))) as atom;
         await defender.throw_at(throw_target, 200, 4, attacker);
@@ -100,12 +101,12 @@ public partial class datum_martial_art_plasma_fist : datum_martial_art
         playsound(defender, "sound/items/weapons/punch1.ogg", 50, TRUE, -1);
         await attacker.say("PLASMA FIST!", forced: "plasma fist");
         defender.visible_message(
-            span_danger(I18n.T("[] hits [] with THE PLASMA FIST TECHNIQUE!", attacker, defender)),
-            span_userdanger(I18n.T("You're suddenly hit with THE PLASMA FIST TECHNIQUE by []!", attacker)),
-            span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")),
+            span_danger(I18n.T(Tx.hits_with_the_plasma_fist_technique, attacker, defender)),
+            span_userdanger(I18n.T(Tx.youre_suddenly_hit_with_the_plasma_fist, attacker)),
+            span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)),
             null,
             attacker);
-        to_chat(attacker, span_danger(I18n.T("You hit [] with THE PLASMA FIST TECHNIQUE!", defender)));
+        to_chat(attacker, span_danger(I18n.T(Tx.you_hit_with_the_plasma_fist_technique, defender)));
         log_combat(attacker, defender, "gibbed (Plasma Fist)");
         var Dturf = get_turf(defender) as turf;
         defender.investigate_log("has been gibbed by plasma fist.", INVESTIGATE_DEATHS);
@@ -115,18 +116,18 @@ public partial class datum_martial_art_plasma_fist : datum_martial_art
 
         if (!hasclient)
         {
-            to_chat(attacker, span_warning(I18n.T("Taking this plasma energy for your </span>[]<span class='warning'> would bring dishonor to the clan!", span_notice("Apotheosis"))));
+            to_chat(attacker, span_warning(I18n.T(Tx.taking_this_plasma_energy_for_your_would, span_notice("Apotheosis"))));
             Dm.@new<obj_effect_temp_visual_plasma_soul>(Dturf); //doesn't beam to you, so it just hangs around and poofs.
         }
         else if (plasma_power >= plasma_cap)
         {
-            to_chat(attacker, span_warning(I18n.T("You cannot power up your </span>[]<span class='warning'> any more!", span_notice("Apotheosis"))));
+            to_chat(attacker, span_warning(I18n.T(Tx.you_cannot_power_up_your_any_more, span_notice("Apotheosis"))));
             Dm.@new<obj_effect_temp_visual_plasma_soul>(Dturf); //doesn't beam to you, so it just hangs around and poofs.
         }
         else
         {
             plasma_power += plasma_increment;
-            to_chat(attacker, span_nicegreen(I18n.T("Power increasing! Your </span>[]<span class='nicegreen'> is now at power level []!", span_notice("Apotheosis"), plasma_power)));
+            to_chat(attacker, span_nicegreen(I18n.T(Tx.power_increasing_your_is_now_at_power, span_notice("Apotheosis"), plasma_power)));
             Dm.@new<obj_effect_temp_visual_plasma_soul>(Dturf, attacker);
             object oldcolor = attacker.color;
             attacker.color = "#9C00FF";
@@ -157,7 +158,7 @@ public partial class datum_martial_art_plasma_fist : datum_martial_art
         log_combat(user, user, Dm.text("triggered final plasma explosion with size [], [], [] (Plasma Fist)", plasma_power, plasma_power * 2, plasma_power * 4));
         message_admins(Dm.text("[] triggered final plasma explosion with size [], [], [].", key_name_admin(user), plasma_power, plasma_power * 2, plasma_power * 4));
 
-        to_chat(user, span_userdanger(I18n.T("The explosion knocks your soul out of your body!")));
+        to_chat(user, span_userdanger(I18n.T(Tx.the_explosion_knocks_your_soul_out_of)));
         user.ghostize(FALSE); //prevents... horrible memes just believe me
 
         await user.apply_damage(rand(50, 70), BRUTE, wound_bonus: CANT_WOUND);
@@ -200,7 +201,7 @@ public partial class datum_martial_art_plasma_fist : datum_martial_art
             return MARTIAL_ATTACK_SUCCESS;
         if (attacker == defender) //there is no disarming yourself, so we need to let plasma fist user know
         {
-            to_chat(attacker, span_notice(I18n.T("You have added a disarm to your streak.")));
+            to_chat(attacker, span_notice(I18n.T(Tx.you_have_added_a_disarm_to_your)));
             return MARTIAL_ATTACK_FAIL;
         }
         return MARTIAL_ATTACK_INVALID;
@@ -222,12 +223,12 @@ public partial class datum_martial_art_plasma_fist : datum_martial_art
         DmList dot = Dm.list();
 
         var martial = LAZYACCESS(holder.martial_arts, 1) as datum_martial_art_plasma_fist; // GET_ACTIVE_MARTIAL_ART(holder) (__DEFINES/combat.dm:353), inline
-        Dm.append(dot, I18n.T("<b><i>You clench your fists and have a flashback of knowledge...</i></b>"));
-        Dm.append(dot, I18n.T("[]: Punch Punch Shove. Repulses opponent and everyone back.", span_notice("Tornado Sweep")));
-        Dm.append(dot, I18n.T("[]: Shove Punch Shove. Throws the opponent and an item at them.", span_notice("Throwback")));
-        Dm.append(dot, I18n.T("[]: Punch Shove Shove Shove Punch. Instantly gibs an opponent.[]", span_notice("The Plasma Fist"), Dm.truthy(martial.nobomb) ? "" : I18n.T(" Each kill with this grows your [] explosion size.", span_notice("Apotheosis"))));
+        Dm.append(dot, I18n.T(Tx.you_clench_your_fists_and_have_a));
+        Dm.append(dot, I18n.T(Tx.punch_punch_shove_repulses_opponent_and, span_notice("Tornado Sweep")));
+        Dm.append(dot, I18n.T(Tx.shove_punch_shove_throws_the_opponent_an, span_notice("Throwback")));
+        Dm.append(dot, I18n.T(Tx.punch_shove_shove_shove_punch_instantly, span_notice("The Plasma Fist"), Dm.truthy(martial.nobomb) ? "" : I18n.T(Tx.each_kill_with_this_grows_your_explosion, span_notice("Apotheosis"))));
         if (!Dm.truthy(martial.nobomb))
-            Dm.append(dot, I18n.T("[]: Use [] on yourself. Sends you away in a glorious explosion.", span_notice("Apotheosis"), span_notice("The Plasma Fist")));
+            Dm.append(dot, I18n.T(Tx.use_on_yourself_sends_you_away_in, span_notice("Apotheosis"), span_notice("The Plasma Fist")));
         return dot;
     }
 }
@@ -255,7 +256,7 @@ public partial class obj_effect_temp_visual_plasma_soul : obj_effect_temp_visual
     public override object Destroy(float? force = null)
     {
         if (beam_target == null)
-            visible_message(span_notice(I18n.T("[] fades away...", this)));
+            visible_message(span_notice(I18n.T(Tx.fades_away, this)));
         return base.Destroy(force);
     }
 }

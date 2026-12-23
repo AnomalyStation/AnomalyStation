@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_equipment_kinetic_crusher_trophies_megafauna;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class obj_item_crusher_trophy_miner_eye : obj_item_crusher_trophy
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_megafauna.dm:13
     public override string effect_desc()
     {
-        return I18n.T("mark detonation to grant stun immunity and <b>90%</b> damage reduction for <b>1</b> second");
+        return I18n.T(Tx.mark_detonation_to_grant_stun_immunity_a);
     }
 
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_megafauna.dm:16
@@ -41,7 +42,7 @@ public partial class obj_item_crusher_trophy_tail_spike : obj_item_crusher_troph
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_megafauna.dm:27
     public override string effect_desc()
     {
-        return I18n.T("mark detonation to do <b>[]</b> damage to nearby creatures and push them back", bonus_value);
+        return I18n.T(Tx.mark_detonation_to_do_damage_to_nearby, bonus_value);
     }
 
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_megafauna.dm:30
@@ -78,7 +79,7 @@ public partial class obj_item_crusher_trophy_demon_claws : obj_item_crusher_trop
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_megafauna.dm:55
     public override string effect_desc()
     {
-        return I18n.T("melee hits to do <b>[]</b> more damage and heal you for <b>[]</b>, with <b>5X</b> effect on mark detonation", bonus_value * 0.2f, bonus_value * 0.1f);
+        return I18n.T(Tx.melee_hits_to_do_more_damage_and, bonus_value * 0.2f, bonus_value * 0.1f);
     }
 
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_megafauna.dm:58
@@ -127,7 +128,7 @@ public partial class obj_item_crusher_trophy_blaster_tubes : obj_item_crusher_tr
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_megafauna.dm:91
     public override string effect_desc()
     {
-        return I18n.T("destabilizer shots to be fire-able freely inbetween swings");
+        return I18n.T(Tx.destabilizer_shots_to_be_fire_able_freel);
     }
 
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_megafauna.dm:94
@@ -192,7 +193,7 @@ public partial class obj_item_crusher_trophy_vortex_talisman : obj_item_crusher_
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_megafauna.dm:140
     public override string effect_desc()
     {
-        return I18n.T("mark detonation to create a homing hierophant chaser");
+        return I18n.T(Tx.mark_detonation_to_create_a_homing_hiero);
     }
 
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_megafauna.dm:143
@@ -217,7 +218,7 @@ public partial class obj_item_crusher_trophy_ice_block_talisman : obj_item_crush
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_megafauna.dm:160
     public override string effect_desc()
     {
-        return I18n.T("mark detonation to freeze a creature in a block of ice for a period, preventing them from moving");
+        return I18n.T(Tx.mark_detonation_to_freeze_a_creature_in);
     }
 
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_megafauna.dm:163
@@ -236,7 +237,7 @@ public partial class obj_item_crusher_trophy_wendigo_horn : obj_item_crusher_tro
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_megafauna.dm:174
     public override string effect_desc()
     {
-        return I18n.T("melee hits to inflict twice as much damage");
+        return I18n.T(Tx.melee_hits_to_inflict_twice_as_much);
     }
 
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_megafauna.dm:177
@@ -269,7 +270,7 @@ public partial class obj_item_crusher_trophy_broodmother_tongue : obj_item_crush
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_megafauna.dm:203
     public override string effect_desc()
     {
-        return I18n.T("mark detonation to have a <b>[]%</b> chance to summon a patch of goliath tentacles at the target's location", bonus_value);
+        return I18n.T(Tx.mark_detonation_to_have_a_chance_to, bonus_value);
     }
 
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_megafauna.dm:206
@@ -289,16 +290,16 @@ public partial class obj_item_crusher_trophy_broodmother_tongue : obj_item_crush
         mob_living living_user = user as mob_living;
         if (Dm.num(use_time) > world.time)
         {
-            to_chat(living_user, I18n.T("<b>The tongue looks dried out. You'll need to wait longer to use it again.</b>"));
+            to_chat(living_user, I18n.T(Tx.the_tongue_looks_dried_out_youll_need));
             return null;
         }
         else if (HAS_TRAIT(living_user, TRAIT_LAVA_IMMUNE))
         {
-            to_chat(living_user, I18n.T("<b>You stare at the tongue. You don't think this is any use to you.</b>"));
+            to_chat(living_user, I18n.T(Tx.you_stare_at_the_tongue_you_dont));
             return null;
         }
         ADD_TRAIT(living_user, TRAIT_LAVA_IMMUNE, type);
-        to_chat(living_user, I18n.T("<b>You squeeze the tongue, and some transluscent liquid shoots out all over you.</b>"));
+        to_chat(living_user, I18n.T(Tx.you_squeeze_the_tongue_and_some_translus));
         _addtimer(TRAIT_CALLBACK_REMOVE(user, TRAIT_LAVA_IMMUNE, type), 10 * SECONDS, file: "code/modules/mining/equipment/kinetic_crusher/trophies_megafauna.dm", line: 224);
         use_time = world.time + 60 * SECONDS;
         await DmTask.CompletedTask;
@@ -313,7 +314,7 @@ public partial class obj_item_crusher_trophy_legionnaire_spine : obj_item_crushe
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_megafauna.dm:238
     public override string effect_desc()
     {
-        return I18n.T("mark detonation to have a <b>[]%</b> chance to summon a loyal legion skull", bonus_value);
+        return I18n.T(Tx.mark_detonation_to_have_a_chance_to_2, bonus_value);
     }
 
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_megafauna.dm:241
@@ -336,11 +337,11 @@ public partial class obj_item_crusher_trophy_legionnaire_spine : obj_item_crushe
         mob_living LivingUser = user as mob_living;
         if (Dm.num(next_use_time) > world.time)
         {
-            LivingUser.visible_message(span_warning(I18n.T("[] shakes the [], but nothing happens...", LivingUser, this)));
-            to_chat(LivingUser, I18n.T("<b>You need to wait longer to use this again.</b>"));
+            LivingUser.visible_message(span_warning(I18n.T(Tx.shakes_the_but_nothing_happens, LivingUser, this)));
+            to_chat(LivingUser, I18n.T(Tx.you_need_to_wait_longer_to_use));
             return null;
         }
-        LivingUser.visible_message(span_boldwarning(I18n.T("[] shakes the [] and summons a legion skull!", LivingUser, this)));
+        LivingUser.visible_message(span_boldwarning(I18n.T(Tx.shakes_the_and_summons_a_legion_skull, LivingUser, this)));
 
         mob_living_basic_mining_legion_brood minion = Dm.@new<mob_living_basic_mining_legion_brood>(LivingUser.loc);
         minion.assign_creator(LivingUser);
@@ -361,7 +362,7 @@ public partial class obj_item_crusher_trophy_flesh_glob : obj_item_crusher_troph
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_megafauna.dm:275
     public override string effect_desc()
     {
-        return I18n.T("melee hits heal you for <b>[]</b>, and for <b>[]</b> on mark detonation", bonus_value * 0.2f, bonus_value * 0.5f);
+        return I18n.T(Tx.melee_hits_heal_you_for_and_for, bonus_value * 0.2f, bonus_value * 0.5f);
     }
 
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_megafauna.dm:278

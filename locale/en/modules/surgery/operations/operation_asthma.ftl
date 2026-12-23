@@ -1,0 +1,11 @@
+the-patient-must-be-asthmatic = the patient must be asthmatic
+you-begin-to-stretch-s-windpipe-trying = You begin to stretch { $a1 }'s windpipe, trying your best to avoid nearby blood vessels...
+begins-to-stretch-s-windpipe-taking-care = { $a1 } begins to stretch { $a2 }'s windpipe, taking care to avoid any nearby blood vessels.
+begins-to-stretch-s-windpipe = { $a1 } begins to stretch { $a2 }'s windpipe.
+you-feel-an-agonizing-stretching-sensati = You feel an agonizing stretching sensation in your neck!
+you-stretch-s-windpipe-with-managing-to = You stretch { $a1 }'s windpipe with { $a2 }, managing to avoid the nearby blood vessels.
+succeeds-at-stretching-s-windpipe-with-a = { $a1 } succeeds at stretching { $a2 }'s windpipe with { $a3 }, avoiding the nearby blood vessels.
+finishes-stretching-s-windpipe = { $a1 } finishes stretching { $a2 }'s windpipe.
+you-stretch-s-windpipe-with-but-accident = You stretch { $a1 }'s windpipe with { $a2 }, but accidentally clip a few arteries!
+succeeds-at-stretching-s-windpipe-with-b = { $a1 } succeeds at stretching { $a2 }'s windpipe with { $a3 }, but accidentally clips a few arteries!
+finishes-stretching-s-windpipe-but-screw = { $a1 } finishes stretching { $a2 }'s windpipe, but screws up!

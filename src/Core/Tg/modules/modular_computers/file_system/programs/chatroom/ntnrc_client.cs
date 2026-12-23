@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_chatroom_ntnrc_client;
 
 namespace Anomaly.Core.Tg;
 
@@ -175,7 +176,7 @@ public partial class datum_computer_file_program_chatclient : datum_computer_fil
                         // This program shouldn't even be runnable without computer.
                         throw Dm.CRASH("Var computer is null!", "code/modules/modular_computers/file_system/programs/chatroom/ntnrc_client.dm", 143);
                     }
-                    computer.visible_message(span_warning(I18n.T("\\The [] shows an \"I/O Error - Hard drive may be full. Please free some space and try again. Required space: []GQ\" warning.", computer, logfile.size)));
+                    computer.visible_message(span_warning(I18n.T(Tx.shows_an_i_o_error_hard_drive, computer, logfile.size)));
                 }
                 return TRUE;
             }

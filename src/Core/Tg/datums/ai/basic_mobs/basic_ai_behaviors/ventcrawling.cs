@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_ai_basic_mobs_basic_ai_behaviors_ventcrawling;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,8 +29,8 @@ public partial class datum_bt_node_ai_behavior_enter_vent : datum_bt_node_ai_beh
             controller.set_blackboard_key(BB_VENT_ENTRY_TIME, world.time);
             if (prob(50))
                 cached_pawn.visible_message(
-                    span_warning(I18n.T("[] scrambles into the ventilation ducts!", cached_pawn)),
-                    span_hear(I18n.T("You hear something scampering through the ventilation ducts.")));
+                    span_warning(I18n.T(Tx.scrambles_into_the_ventilation_ducts, cached_pawn)),
+                    span_hear(I18n.T(Tx.you_hear_something_scampering_through_th)));
             return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_SUCCEEDED;
         }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_energized;
 
 namespace Anomaly.Core.Tg;
 
@@ -102,7 +103,7 @@ public partial class datum_component_energized : datum_component
             {
                 do_sparks(1, FALSE, source);
                 playsound(parent as atom, SFX_SPARKS, 40, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
-                source.audible_message(span_danger(I18n.T("[] makes an electric crackle...", parent)));
+                source.audible_message(span_danger(I18n.T(Tx.makes_an_electric_crackle, parent)));
             }
             return FALSE;
         }
@@ -143,8 +144,8 @@ public partial class datum_component_energized : datum_component
         // Finally the interesting part where they ACTUALLY get hit!
         do_sparks(4, FALSE, source);
         playsound(parent as atom, SFX_SPARKS, 75, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
-        source.audible_message(span_danger(I18n.T("[] makes a loud electric crackle!", parent)));
-        to_chat(future_tram_victim, span_userdanger(I18n.T("You hear a loud electric crackle!")));
+        source.audible_message(span_danger(I18n.T(Tx.makes_a_loud_electric_crackle, parent)));
+        to_chat(future_tram_victim, span_userdanger(I18n.T(Tx.you_hear_a_loud_electric_crackle)));
         Waiting.Detach(future_tram_victim.electrocute_act(15, parent, 1));
         return TRUE;
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mod_modules_modules_science;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,7 +60,7 @@ public partial class obj_item_mod_module_reagent_scanner_advanced : obj_item_mod
             return;
         if (get_dist(epicenter, wearer_turf) > explosion_detection_dist)
             return;
-        to_chat(mod.wearer, span_notice(I18n.T("Explosion detected! Epicenter: [], Outer: [], Shock: []", devastation_range, heavy_impact_range, light_impact_range)));
+        to_chat(mod.wearer, span_notice(I18n.T(Tx.explosion_detected_epicenter_outer_shock, devastation_range, heavy_impact_range, light_impact_range)));
     }
 }
 
@@ -102,26 +103,26 @@ public partial class obj_item_mod_module_anomaly_locked_teleporter : obj_item_mo
         turf_open target_turf = get_turf(target) as turf_open;
         if (get_dist(get_turf(target), mod.wearer) > Dm.num(max_range))
         {
-            balloon_alert(mod.wearer, I18n.T("too far!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.too_far));
             return dot;
         }
         if (!istype(target_turf, typeof(turf_open)))
         {
-            balloon_alert(mod.wearer, I18n.T("invalid target!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.invalid_target));
             return dot;
         }
         if (Dm.truthy(target_turf.is_blocked_turf_ignore_climbable()) || !Dm.truthy(await los_check(mod.wearer, target, pass_args: Dm.num(Dm.bitor(Dm.bitor(Dm.bitor(Dm.bitor(Dm.bitor(Dm.bitor(Dm.bitor(PASSTABLE, PASSGLASS), PASSGRILLE), PASSMOB), PASSMACHINE), PASSSTRUCTURE), PASSFLAPS), PASSWINDOW)))))
         {
-            balloon_alert(mod.wearer, I18n.T("blocked destination!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.blocked_destination));
             return dot;
         }
         // check early so we don't go through the whole loops
         if (!Dm.truthy(check_teleport_valid(mod.wearer, target_turf, channel: TELEPORT_CHANNEL_BLUESPACE, original_destination: target_turf)))
         {
-            balloon_alert(mod.wearer, I18n.T("something holds you back!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.something_holds_you_back));
             return dot;
         }
-        balloon_alert(mod.wearer, I18n.T("teleporting..."));
+        balloon_alert(mod.wearer, I18n.T(Tx.teleporting));
         matrix pre_matrix = matrix();
         pre_matrix.Scale(4, 0.25f);
         matrix post_matrix = matrix();
@@ -129,7 +130,7 @@ public partial class obj_item_mod_module_anomaly_locked_teleporter : obj_item_mo
         animate(mod.wearer, Dm.named("time", teleport_time), Dm.named("color", COLOR_CYAN), Dm.named("transform", pre_matrix.Multiply(mod.wearer.transform)), Dm.named("easing", Dm.bitor(SINE_EASING, EASE_OUT)));
         if (!Dm.truthy(await do_after(mod.wearer, teleport_time, target: mod)))
         {
-            balloon_alert(mod.wearer, I18n.T("interrupted!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.interrupted));
             animate(mod.wearer, Dm.named("time", teleport_time * 0.1f), Dm.named("color", null), Dm.named("transform", post_matrix.Multiply(mod.wearer.transform)), Dm.named("easing", Dm.bitor(SINE_EASING, EASE_IN)));
             return dot;
         }

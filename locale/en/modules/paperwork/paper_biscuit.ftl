@@ -1,0 +1,12 @@
+tries-to-eat-trying-to-commit-suicide = { $a1 } tries to eat { $a2 }! { $a3 } trying to commit suicide!
+open-first = open first!
+its-been-cracked-open = It's been cracked open.
+youll-need-to-crack-it-open-to = You'll need to crack it open to access its contents.
+this-one-contains = This one contains { $a1 }.
+crack-open = Crack open
+do-you-want-to-crack-it-open = Do you want to crack it open?
+biscuit-cracking = Biscuit Cracking
+this-one-could-be-sealed-in-hand = This one could be sealed <b>in hand</b>. Once sealed, the contents are inaccessible until cracked open again - but once opened this is irreversible.
+seal = Seal
+do-you-want-to-seal-it-this = Do you want to seal it? This can only be done once.
+biscuit-sealing = Biscuit Sealing

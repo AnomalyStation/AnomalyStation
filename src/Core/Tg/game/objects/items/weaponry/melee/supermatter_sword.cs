@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_weaponry_melee_supermatter_sword;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class obj_item_melee_supermatter_sword : obj_item_melee
         qdel(shard.countdown);
         shard.countdown = null;
         START_PROCESSING(SSobj, this);
-        visible_message(span_warning(I18n.T("[] appears, balanced ever so perfectly on its hilt. This isn't ominous at all.", this)));
+        visible_message(span_warning(I18n.T(Tx.appears_balanced_ever_so_perfectly_on_it, this)));
         RegisterSignal(this, COMSIG_ATOM_PRE_BULLET_ACT, nameof(eat_bullets));
         return dot;
     }
@@ -92,8 +93,8 @@ public partial class obj_item_melee_supermatter_sword : obj_item_melee
     public override object ex_act(object severity = null, object target = null, params object[] __extra)
     {
         visible_message(
-            span_danger(I18n.T("The blast wave smacks into [] and rapidly flashes to ash.", this)),
-            span_hear(I18n.T("You hear a loud crack as you are washed with a wave of heat.")));
+            span_danger(I18n.T(Tx.the_blast_wave_smacks_into_and_rapidly, this)),
+            span_hear(I18n.T(Tx.you_hear_a_loud_crack_as_you)));
         Waiting.NoSleep(consume_everything());
         return TRUE;
     }
@@ -101,8 +102,8 @@ public partial class obj_item_melee_supermatter_sword : obj_item_melee
     // tg: code/game/objects/items/weaponry/melee/supermatter_sword.dm:75
     public override async DmTask<object> acid_act(object acidpwr = null, object acid_volume = null, params object[] __extra)
     {
-        visible_message(span_danger(I18n.T("The acid smacks into [] and rapidly flashes to ash.", this)),
-            span_hear(I18n.T("You hear a loud crack as you are washed with a wave of heat.")));
+        visible_message(span_danger(I18n.T(Tx.the_acid_smacks_into_and_rapidly_flashes, this)),
+            span_hear(I18n.T(Tx.you_hear_a_loud_crack_as_you)));
         await consume_everything();
         return TRUE;
     }
@@ -112,9 +113,9 @@ public partial class obj_item_melee_supermatter_sword : obj_item_melee
     public virtual object eat_bullets(datum source = null, obj_projectile hitting_projectile = null)
     {
         visible_message(
-            span_danger(I18n.T("[] smacks into [] and rapidly flashes to ash.", hitting_projectile, source)),
+            span_danger(I18n.T(Tx.smacks_into_and_rapidly_flashes_to_ash, hitting_projectile, source)),
             null,
-            span_hear(I18n.T("You hear a loud crack as you are washed with a wave of heat.")));
+            span_hear(I18n.T(Tx.you_hear_a_loud_crack_as_you)));
         Waiting.NoSleep(consume_everything(hitting_projectile));
         return COMPONENT_BULLET_BLOCKED;
     }
@@ -122,7 +123,7 @@ public partial class obj_item_melee_supermatter_sword : obj_item_melee
     // tg: code/game/objects/items/weaponry/melee/supermatter_sword.dm:92
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] touches []'s blade. It looks like [] tired of waiting for the radiation to kill []!", user, this, user.p_theyre(), user.p_them())));
+        user.visible_message(span_suicide(I18n.T(Tx.touches_s_blade_it_looks_like_tired, user, this, user.p_theyre(), user.p_them())));
         await user.dropItemToGround(this, TRUE);
         shard.Bumped(user);
         return null;
@@ -148,8 +149,8 @@ public partial class obj_item_melee_supermatter_sword : obj_item_melee
             return;
         playsound(turf, Dm.resource("sound/effects/supermatter.ogg"), 50, TRUE);
         turf.visible_message(
-            span_danger(I18n.T("[] smacks into [] and rapidly flashes to ash.", turf, this)),
-            span_hear(I18n.T("You hear a loud crack as you are washed with a wave of heat.")));
+            span_danger(I18n.T(Tx.smacks_into_and_rapidly_flashes_to_ash, turf, this)),
+            span_hear(I18n.T(Tx.you_hear_a_loud_crack_as_you)));
         await shard.Bump(turf);
     }
 }

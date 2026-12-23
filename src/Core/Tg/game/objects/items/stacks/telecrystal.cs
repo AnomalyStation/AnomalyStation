@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_stacks_telecrystal;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class obj_item_stack_telecrystal : obj_item_stack
                 continue;
             hidden_uplink.uplink_handler.add_telecrystals(amount);
             await use(amount);
-            to_chat(user, span_notice(I18n.T("You press [] onto yourself and charge your hidden uplink.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_press_onto_yourself_and_charge_your, this)));
             return ITEM_INTERACT_SUCCESS;
         }
         return ITEM_INTERACT_BLOCKING;

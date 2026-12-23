@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_ruin_defender_flesh;
 
 namespace Anomaly.Core.Tg;
 
@@ -72,7 +73,7 @@ public partial class mob_living_basic_living_limb_flesh : mob_living_basic
             return dot;
         mob_living_carbon_human victim = current_bodypart.owner as mob_living_carbon_human;
         if (SPT_PROB(LIVING_FLESH_WARN_CHANCE, SSMOBS_DT()))
-            to_chat(victim, span_warning(I18n.T("The skin on your [] crawls.", current_bodypart.plaintext_zone)));
+            to_chat(victim, span_warning(I18n.T(Tx.the_skin_on_your_crawls, current_bodypart.plaintext_zone)));
 
         Waiting.NoSleep(victim.adjust_nutrition(-1.5f));
 
@@ -84,7 +85,7 @@ public partial class mob_living_basic_living_limb_flesh : mob_living_basic
             if (HAS_TRAIT(victim, TRAIT_IMMOBILIZED))
                 return dot;
             Waiting.NoSleep(step(victim, Dm.num(pick(GLOB.cardinals))));
-            to_chat(victim, span_warning(I18n.T("Your [] moves on its own!", current_bodypart.plaintext_zone)));
+            to_chat(victim, span_warning(I18n.T(Tx.your_moves_on_its_own, current_bodypart.plaintext_zone)));
             return dot;
         }
 
@@ -105,12 +106,12 @@ public partial class mob_living_basic_living_limb_flesh : mob_living_basic
 
         if (!prob(Dm.truthy(victim.combat_mode) ? LIVING_FLESH_COMBAT_TOUCH_CHANCE : LIVING_FLESH_TOUCH_CHANCE) && Dm.truthy(candidate.can_be_pulled(victim, victim.pull_force)))
         {
-            victim.visible_message(span_warning(I18n.T("[]'s [] suddenly fastens around []!", victim, current_bodypart.plaintext_zone, candidate)));
+            victim.visible_message(span_warning(I18n.T(Tx.s_suddenly_fastens_around, victim, current_bodypart.plaintext_zone, candidate)));
             Waiting.Detach(victim.start_pulling(candidate, supress_message: TRUE)); // INVOKE_ASYNC
             return dot;
         }
 
-        victim.visible_message(span_warning(I18n.T("[]'s [] suddenly spasms towards []!", victim, current_bodypart.plaintext_zone, candidate)));
+        victim.visible_message(span_warning(I18n.T(Tx.s_suddenly_spasms_towards, victim, current_bodypart.plaintext_zone, candidate)));
         object active_hand = victim.active_hand_index;
         float new_index = (Dm.eq(current_bodypart.body_zone, BODY_ZONE_L_ARM)) ? LEFT_HANDS : RIGHT_HANDS;
         if (!Dm.eq(active_hand, new_index))
@@ -171,9 +172,9 @@ public partial class mob_living_basic_living_limb_flesh : mob_living_basic
         }
 
         if (target_part != null)
-            human_target.visible_message(span_danger(I18n.T("[] tears off []'s [] and attaches itself in [] place!", this, human_target, target_part.plaintext_zone, target_part.p_their())), span_userdanger(I18n.T("[] tears off your [] and attaches itself in [] place!", this, target_part.plaintext_zone, target_part.p_their())));
+            human_target.visible_message(span_danger(I18n.T(Tx.tears_off_s_and_attaches_itself_in, this, human_target, target_part.plaintext_zone, target_part.p_their())), span_userdanger(I18n.T(Tx.tears_off_your_and_attaches_itself_in, this, target_part.plaintext_zone, target_part.p_their())));
         else
-            human_target.visible_message(span_danger(I18n.T("[] attaches itself to where []'s [] used to be!", this, human_target, human_target.parse_zone_with_bodypart(target_zone))), span_userdanger(I18n.T("[] attaches itself to where your [] used to be!", this, human_target.parse_zone_with_bodypart(target_zone))));
+            human_target.visible_message(span_danger(I18n.T(Tx.attaches_itself_to_where_s_used_to, this, human_target, human_target.parse_zone_with_bodypart(target_zone))), span_userdanger(I18n.T(Tx.attaches_itself_to_where_your_used_to, this, human_target.parse_zone_with_bodypart(target_zone))));
 
         obj_item_bodypart new_bodypart = Dm.@new(part_type) as obj_item_bodypart;
         await forceMove(new_bodypart);
@@ -193,7 +194,7 @@ public partial class mob_living_basic_living_limb_flesh : mob_living_basic
         if (!detach_self())
             return;
         turf our_location = get_turf(this) as turf;
-        our_location.visible_message(span_warning(I18n.T("[][] [] begins to convulse wildly!", part_owner, part_owner.p_s(), zone)));
+        our_location.visible_message(span_warning(I18n.T(Tx.begins_to_convulse_wildly, part_owner, part_owner.p_s(), zone)));
     }
 
     // tg: code/modules/mob/living/basic/ruin_defender/flesh.dm:161
@@ -252,7 +253,7 @@ public partial class mob_living_basic_living_limb_flesh : mob_living_basic
     {
         if (QDELETED(this))
             return;
-        visible_message(span_warning(I18n.T("[] begins flailing around!", this)));
+        visible_message(span_warning(I18n.T(Tx.begins_flailing_around, this)));
         Shake(6, 6, 0.5f * SECONDS);
         Waiting.NoSleep((ai_controller as datum_ai_controller).clear_forced_off());
         Waiting.NoSleep(forceMove(limb.drop_location() as atom));

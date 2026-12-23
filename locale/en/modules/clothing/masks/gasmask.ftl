@@ -1,0 +1,10 @@
+cig-in-the-way = cig in the way!
+there-is-a-jammed-into-the-filter = There is a { $a1 } jammed into the filter slot.
+has-slot-for-filters = { $a1 } has { $a2 } slot\s for filters.
+currently-there-filter-with-durability = Currently there { $a1 } { $a2 } filter\s with { $a3 }% durability.
+the-filters-can-be-removed-by-right = The filters can be removed by right-clicking with an empty hand on { $a1 }.
+cant-hold-that = can't hold that!
+filters-in-the-mask = filters in the mask!
+your-clown-mask-has-now-morphed-into = Your Clown Mask has now morphed into { $a1 }, all praise the Honkmother!
+your-mime-mask-has-now-morphed-into = Your Mime Mask has now morphed into { $a1 }!
+the-tiki-mask-has-now-changed-into = The Tiki Mask has now changed into the { $a1 } Mask!

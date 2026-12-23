@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_reagent_containers_pill;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,9 +35,9 @@ public partial class obj_item_reagent_containers_applicator_pill : obj_item_reag
     public virtual void reagent_special_examine(datum source = null, mob user = null, DmList examine_list = null, object can_see_insides = null)
     {
         if (Dm.truthy(layers_remaining))
-            examine_list.Add(span_notice(I18n.T("Its sugary shell will last approximately [] seconds in a human stomach.", layers_remaining)));
+            examine_list.Add(span_notice(I18n.T(Tx.its_sugary_shell_will_last_approximately, layers_remaining)));
         else
-            examine_list.Add(span_warning(I18n.T("Its shell is completely dissolved!")));
+            examine_list.Add(span_warning(I18n.T(Tx.its_shell_is_completely_dissolved)));
     }
 
     ///Runs the consumption code, can be overriden for special effects
@@ -44,7 +45,7 @@ public partial class obj_item_reagent_containers_applicator_pill : obj_item_reag
     public override async DmTask<object> on_consumption(mob consumer = null, mob giver = null, DmList modifiers = null)
     {
         if (Dm.eq(icon_state, "pill4") && prob(5)) //you take the red pill - you stay in Wonderland, and I show you how deep the rabbit hole goes
-            _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, nameof(to_chat), consumer, span_notice(I18n.T("[]", pick(strings(REDPILL_FILE, "redpill_questions"))))), 5 * SECONDS, file: "code/modules/reagents/reagent_containers/pill.dm", line: 32);
+            _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, nameof(to_chat), consumer, span_notice(I18n.T(Tx.text, pick(strings(REDPILL_FILE, "redpill_questions"))))), 5 * SECONDS, file: "code/modules/reagents/reagent_containers/pill.dm", line: 32);
 
         if (Dm.truthy(consumer._listen_lookup?[COMSIG_LIVING_PILL_CONSUMED]))
             consumer._SendSignal(COMSIG_LIVING_PILL_CONSUMED, Dm.list(consumer, this, giver));
@@ -86,17 +87,17 @@ public partial class obj_item_reagent_containers_applicator_pill : obj_item_reag
         datum_reagents target_holder = (datum_reagents)target.reagents;
         if (Dm.truthy(target.is_drainable()) && !Dm.truthy(target_holder.total_volume))
         {
-            to_chat(user, span_warning(I18n.T("[] is empty! There's nothing to dissolve [] in.", target, this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_empty_theres_nothing_to_dissolve_in, target, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (Dm.truthy(target_holder.holder_full()))
         {
-            to_chat(user, span_warning(I18n.T("[] is full.", target)));
+            to_chat(user, span_warning(I18n.T(Tx.is_full, target)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        user.visible_message(span_warning(I18n.T("[] slips something into []!", user, target)), span_notice(I18n.T("You dissolve [] in [].", this, target)), null, 2);
+        user.visible_message(span_warning(I18n.T(Tx.slips_something_into, user, target)), span_notice(I18n.T(Tx.you_dissolve_in, this, target)), null, 2);
         await ((datum_reagents)reagents).trans_to(target, ((datum_reagents)reagents).total_volume, transferred_by: user);
         qdel(this);
         return ITEM_INTERACT_SUCCESS;
@@ -121,7 +122,7 @@ public partial class obj_item_reagent_containers_applicator_pill : obj_item_reag
             container = (obj_item_reagent_containers)tool;
             if (!Dm.truthy(container.is_drainable()))
             {
-                to_chat(user, span_warning(I18n.T("You cannot pour []'s contents onto []!", container, this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_cannot_pour_s_contents_onto, container, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             use_verb = "pour";
@@ -135,13 +136,13 @@ public partial class obj_item_reagent_containers_applicator_pill : obj_item_reag
         {
             if (layers_remaining >= PILL_MAX_LAYERS) // Full minute
             {
-                to_chat(user, span_warning(I18n.T("[]'s coating is too thick for you to cover it in any more sugar!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.s_coating_is_too_thick_for_you, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             float to_apply = floor(min(container.amount_per_transfer_from_this, Dm.num(sugar.volume), PILL_MAX_LAYERS - layers_remaining));
             await container_holder.remove_reagent(typeof(datum_reagent_consumable_sugar), to_apply);
             layers_remaining += to_apply;
-            to_chat(user, span_notice(I18n.T("You [] some of []'s contents onto [], thickening its sugary shell.", use_verb, container, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_some_of_s_contents_onto_thickening, use_verb, container, this)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -150,14 +151,14 @@ public partial class obj_item_reagent_containers_applicator_pill : obj_item_reag
 
         if (!Dm.truthy(layers_remaining)) // No coating
         {
-            to_chat(user, span_warning(I18n.T("[] doesn't have any more external layers to dissolve!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.doesnt_have_any_more_external_layers_to, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         float to_apply__1 = floor(min(container.amount_per_transfer_from_this, Dm.num(water.volume), layers_remaining));
         await container_holder.remove_reagent(typeof(datum_reagent_water), to_apply__1);
         layers_remaining -= to_apply__1;
-        to_chat(user, span_notice(I18n.T("You [] some of []'s contents onto [], dissolving its sugary shell.", use_verb, container, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_some_of_s_contents_onto_dissolving, use_verb, container, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -211,7 +212,7 @@ public partial class obj_item_reagent_containers_applicator_pill : obj_item_reag
     {
         discover_after ??= FALSE;
         if (!Dm.eq(victim.get_food_taste_reaction(source_item), FOOD_LIKED)) // If you don't like the food then you notice the pill you just swallowed
-            to_chat(victim, span_warning(I18n.T("You swallow something small. []", source_item != null ? I18n.T("Was that in []?", source_item) : "")));
+            to_chat(victim, span_warning(I18n.T(Tx.you_swallow_something_small, source_item != null ? I18n.T(Tx.was_that_in, source_item) : "")));
         await on_consumption(victim, user);
         return FALSE;
     }
@@ -245,9 +246,9 @@ public partial class obj_item_reagent_containers_applicator_pill_maintenance : o
     {
         list_reagents = Dm.list(Dm.kv(get_random_reagent_id(random_reagent_flag), rand(10, 50))); //list_reagents is called before init, because init generates the reagents using list_reagents
         object dot = base.Initialize(mapload, __extra);
-        name = I18n.T("[]", pick(names));
+        name = I18n.T(Tx.text, pick(names));
         if (prob(30))
-            desc = I18n.T("[]", pick(descs));
+            desc = I18n.T(Tx.text, pick(descs));
         return dot;
     }
 }

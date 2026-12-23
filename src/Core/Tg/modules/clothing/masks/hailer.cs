@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_masks_hailer;
 
 namespace Anomaly.Core.Tg;
 
@@ -63,11 +64,11 @@ public partial class obj_item_clothing_mask_gas_sechailer : obj_item_clothing_ma
         object dot = await base.screwdriver_act(user, tool);
         if (aggressiveness == AGGR_BROKEN)
         {
-            to_chat(user, span_danger(I18n.T("You adjust the restrictor but nothing happens, probably because it's broken.")));
+            to_chat(user, span_danger(I18n.T(Tx.you_adjust_the_restrictor_but_nothing_ha)));
             return dot;
         }
-        string position = aggressiveness == AGGR_GOOD_COP ? I18n.T("middle") : aggressiveness == AGGR_BAD_COP ? I18n.T("last") : I18n.T("first");
-        to_chat(user, span_notice(I18n.T("You set the restrictor to the [] position.", position)));
+        string position = aggressiveness == AGGR_GOOD_COP ? I18n.T(Tx.middle) : aggressiveness == AGGR_BAD_COP ? I18n.T(Tx.last) : I18n.T(Tx.first);
+        to_chat(user, span_notice(I18n.T(Tx.you_set_the_restrictor_to_the_position, position)));
         aggressiveness = aggressiveness % 3 + 1; // loop AGGR_GOOD_COP -> AGGR_SHIT_COP
         return dot;
     }
@@ -78,7 +79,7 @@ public partial class obj_item_clothing_mask_gas_sechailer : obj_item_clothing_ma
         object dot = await base.wirecutter_act(user, tool);
         if (aggressiveness != AGGR_BROKEN)
         {
-            to_chat(user, span_danger(I18n.T("You broke the restrictor!")));
+            to_chat(user, span_danger(I18n.T(Tx.you_broke_the_restrictor)));
             aggressiveness = AGGR_BROKEN;
         }
         return dot;
@@ -97,7 +98,7 @@ public partial class obj_item_clothing_mask_gas_sechailer : obj_item_clothing_ma
         if (Dm.truthy(safety))
         {
             safety = FALSE;
-            balloon_alert(user, I18n.T("vocal circuit fried"));
+            balloon_alert(user, I18n.T(Tx.vocal_circuit_fried));
             return TRUE;
         }
         return FALSE;
@@ -110,7 +111,7 @@ public partial class obj_item_clothing_mask_gas_sechailer : obj_item_clothing_ma
             return;
         if (Dm.truthy(broken_hailer))
         {
-            to_chat(usr, span_warning(I18n.T("\\The []'s hailing system is broken.", this)));
+            to_chat(usr, span_warning(I18n.T(Tx.s_hailing_system_is_broken, this)));
             return;
         }
 
@@ -126,14 +127,14 @@ public partial class obj_item_clothing_mask_gas_sechailer : obj_item_clothing_ma
         switch (recent_uses)
         {
             case 3:
-                to_chat(usr, span_warning(I18n.T("\\The [] is starting to heat up.", this)));
+                to_chat(usr, span_warning(I18n.T(Tx.is_starting_to_heat_up, this)));
                 break;
             case 4:
-                to_chat(usr, span_userdanger(I18n.T("\\The [] is heating up dangerously from overuse!", this)));
+                to_chat(usr, span_userdanger(I18n.T(Tx.is_heating_up_dangerously_from_overuse, this)));
                 break;
             case 5: // overload
                 broken_hailer = TRUE;
-                to_chat(usr, span_userdanger(I18n.T("\\The []'s power modulator overloads and breaks.", this)));
+                to_chat(usr, span_userdanger(I18n.T(Tx.s_power_modulator_overloads_and_breaks, this)));
                 return;
         }
 

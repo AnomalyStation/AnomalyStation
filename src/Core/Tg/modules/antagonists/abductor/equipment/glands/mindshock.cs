@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_abductor_equipment_glands_mindshock;
 
 namespace Anomaly.Core.Tg;
 
@@ -15,7 +16,7 @@ public partial class obj_item_organ_heart_gland_mindshock : obj_item_organ_heart
     // tg: code/modules/antagonists/abductor/equipment/glands/mindshock.dm:11
     public override async DmTask activate()
     {
-        to_chat(owner, span_notice(I18n.T("You get a headache.")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_get_a_headache)));
 
         turf owner_turf = get_turf(owner);
         foreach (object O in Dm.each(orange(4, owner_turf)))
@@ -26,7 +27,7 @@ public partial class obj_item_organ_heart_gland_mindshock : obj_item_organ_heart
                 continue;
             if (HAS_MIND_TRAIT(target, TRAIT_MINDSHIELD))
             {
-                to_chat(target, span_notice(I18n.T("You hear a faint hum fill your ears, which quickly dies down.")));
+                to_chat(target, span_notice(I18n.T(Tx.you_hear_a_faint_hum_fill_your)));
                 continue;
             }
 
@@ -34,11 +35,11 @@ public partial class obj_item_organ_heart_gland_mindshock : obj_item_organ_heart
             switch (Dm.num(pick(1, 3)))
             {
                 case 1:
-                    to_chat(target, span_userdanger(I18n.T("You hear a loud buzz in your head, silencing your thoughts!")));
+                    to_chat(target, span_userdanger(I18n.T(Tx.you_hear_a_loud_buzz_in_your)));
                     await target.Stun(50);
                     break;
                 case 2:
-                    to_chat(target, span_warning(I18n.T("You hear an annoying buzz in your head.")));
+                    to_chat(target, span_warning(I18n.T(Tx.you_hear_an_annoying_buzz_in_your)));
                     await target.adjust_confusion(15 * SECONDS);
                     await target.adjust_organ_loss(ORGAN_SLOT_BRAIN, 10, 160);
                     break;
@@ -65,12 +66,12 @@ public partial class obj_item_organ_heart_gland_mindshock : obj_item_organ_heart
 
             if (HAS_MIND_TRAIT(target_human, TRAIT_UNCONVERTABLE))
             {
-                to_chat(target_human, span_notice(I18n.T("You hear a low drone as something foreign attempts to enter your mind, but the noise fades after a few moments.")));
+                to_chat(target_human, span_notice(I18n.T(Tx.you_hear_a_low_drone_as_something)));
                 continue;
             }
 
             Dm.append(ref broadcasted_mobs, target_human);
-            to_chat(target_human, span_userdanger(I18n.T("You suddenly feel an irresistible compulsion to follow an order...")));
+            to_chat(target_human, span_userdanger(I18n.T(Tx.you_suddenly_feel_an_irresistible_compul)));
             to_chat(target_human, span_mind_control(Dm.text("[]", command)));
 
             message_admins(Dm.text("[] broadcasted an abductor mind control message from [] to []: []", key_name(user), key_name(owner), key_name(target_human), command));
@@ -99,7 +100,7 @@ public partial class obj_item_organ_heart_gland_mindshock : obj_item_organ_heart
         foreach (object target_mob in Dm.each(broadcasted_mobs))
         {
             var target_human = target_mob as mob_living_carbon_human;
-            to_chat(target_human, span_userdanger(I18n.T("You feel the compulsion fade, and you <i>completely forget</i> about your previous orders.")));
+            to_chat(target_human, span_userdanger(I18n.T(Tx.you_feel_the_compulsion_fade_and_you)));
             target_human.clear_alert(ALERT_MIND_CONTROL);
         }
         active_mind_control = FALSE;
@@ -137,8 +138,8 @@ public partial class obj_item_organ_heart_gland_quantum : obj_item_organ_heart_g
         turf T = get_turf(owner);
         await do_teleport(owner, get_turf(entangled_mob), null, channel: TELEPORT_CHANNEL_QUANTUM);
         await do_teleport(entangled_mob, T, null, channel: TELEPORT_CHANNEL_QUANTUM);
-        to_chat(owner, span_warning(I18n.T("You suddenly find yourself somewhere else!")));
-        to_chat(entangled_mob, span_warning(I18n.T("You suddenly find yourself somewhere else!")));
+        to_chat(owner, span_warning(I18n.T(Tx.you_suddenly_find_yourself_somewhere_els)));
+        to_chat(entangled_mob, span_warning(I18n.T(Tx.you_suddenly_find_yourself_somewhere_els)));
         if (!Dm.truthy(active_mind_control)) //Do not reset entangled mob while mind control is active
             entangled_mob = null;
     }
@@ -151,7 +152,7 @@ public partial class obj_item_organ_heart_gland_quantum : obj_item_organ_heart_g
         {
             if (entangled_mob != null && ishuman(entangled_mob) && entangled_mob.stat != DEAD)
             {
-                to_chat(entangled_mob, span_userdanger(I18n.T("You suddenly feel an irresistible compulsion to follow an order...")));
+                to_chat(entangled_mob, span_userdanger(I18n.T(Tx.you_suddenly_feel_an_irresistible_compul)));
                 to_chat(entangled_mob, span_mind_control(Dm.text("[]", command)));
                 var mind_alert = entangled_mob.throw_alert(ALERT_MIND_CONTROL, typeof(atom_movable_screen_alert_mind_control)) as atom_movable_screen_alert_mind_control;
                 mind_alert.command = command;
@@ -168,7 +169,7 @@ public partial class obj_item_organ_heart_gland_quantum : obj_item_organ_heart_g
     {
         if (Dm.truthy(active_mind_control))
         {
-            to_chat(entangled_mob, span_userdanger(I18n.T("You feel the compulsion fade, and you completely forget about your previous orders.")));
+            to_chat(entangled_mob, span_userdanger(I18n.T(Tx.you_feel_the_compulsion_fade_and_you_2)));
             entangled_mob.clear_alert(ALERT_MIND_CONTROL);
         }
         return base.clear_mind_control();

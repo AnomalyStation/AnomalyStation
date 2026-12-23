@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_equipment_mining_tools;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,10 +19,10 @@ public partial class obj_item_pickaxe : obj_item
     // tg: code/modules/mining/equipment/mining_tools.dm:23
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins digging into [] chest! It looks like [] trying to commit suicide!", user, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_digging_into_chest_it_looks_like, user, user.p_their(), user.p_theyre())));
         if (Dm.truthy(await use_tool(user, user, 30, volume: 50)))
             return BRUTELOSS;
-        user.visible_message(span_suicide(I18n.T("[] couldn't do it!", user)));
+        user.visible_message(span_suicide(I18n.T(Tx.couldnt_do_it, user)));
         return SHAME;
     }
 }
@@ -54,10 +55,10 @@ public partial class obj_item_shovel : obj_item
     // tg: code/modules/mining/equipment/mining_tools.dm:144
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins digging their own grave! It looks like [] trying to commit suicide!", user, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_digging_their_own_grave_it_looks, user, user.p_theyre())));
         if (Dm.truthy(await use_tool(user, user, 30, volume: 50)))
             return BRUTELOSS;
-        user.visible_message(span_suicide(I18n.T("[] couldn't do it!", user)));
+        user.visible_message(span_suicide(I18n.T(Tx.couldnt_do_it, user)));
         return SHAME;
     }
 }
@@ -79,7 +80,7 @@ public partial class obj_item_shovel_serrated : obj_item_shovel
         DmList dot = await base.examine(user, __extra) as DmList;
         if (!(user.mind != null && HAS_TRAIT(user.mind, TRAIT_MORBID)))
             return dot;
-        Dm.append(ref dot, span_deadsay(I18n.T("You feel an intense, strange craving to 'dig' straight through living flesh with this shovel. Why else would it be serrated? The thought is mesmerizing...")));
+        Dm.append(ref dot, span_deadsay(I18n.T(Tx.you_feel_an_intense_strange_craving_to)));
         return dot;
     }
 }
@@ -103,9 +104,9 @@ public partial class obj_item_trench_tool : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("Use in hand to switch configuration.")));
-        Dm.append(ref dot, span_notice(I18n.T("It functions as a [] tool.", tool_behaviour)));
-        Dm.append(ref dot, span_danger(I18n.T("<i>This weapon has no random critical hits.</i>")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.use_in_hand_to_switch_configuration)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_functions_as_a_tool, tool_behaviour)));
+        Dm.append(ref dot, span_danger(I18n.T(Tx.this_weapon_has_no_random_critical_hits)));
         return dot;
     }
 
@@ -218,7 +219,7 @@ public partial class obj_item_shovel_giant_wrench : obj_item_shovel
         tool_behaviour = on ? TOOL_WRENCH : Dm.initial(type, (obj_item_shovel_giant_wrench w) => w.tool_behaviour) as string;
         armour_penetration = on ? 30 : Dm.num(Dm.initial(type, (obj_item_shovel_giant_wrench w) => w.armour_penetration));
         if (user != null)
-            balloon_alert(user, I18n.T("folded Big Slappy []", on ? "open" : "closed"));
+            balloon_alert(user, I18n.T(Tx.folded_big_slappy, on ? "open" : "closed"));
         playsound(this, Dm.resource("sound/items/tools/ratchet.ogg"), 50, TRUE);
         return COMPONENT_NO_DEFAULT_MESSAGE;
     }
@@ -237,7 +238,7 @@ public partial class obj_item_shovel_giant_wrench : obj_item_shovel
         }
         object body_zone = pick(user.get_all_limbs());
         await user.apply_damage(force / recoil_factor, BRUTE, body_zone, Dm.num(user.run_armor_check(body_zone, MELEE)));
-        to_chat(user, span_danger(I18n.T("The weight of the Big Slappy recoils!")));
+        to_chat(user, span_danger(I18n.T(Tx.the_weight_of_the_big_slappy_recoils)));
         log_combat(user, user, "recoiled Big Slappy into");
         return null;
     }

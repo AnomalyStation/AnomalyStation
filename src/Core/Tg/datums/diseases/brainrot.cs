@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_brainrot;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class datum_disease_brainrot : datum_disease
             if (SPT_PROB(1, seconds_per_tick))
                 await affected_mob.emote("yawn");
             if (SPT_PROB(1, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("You don't feel like yourself.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_dont_feel_like_yourself)));
             if (SPT_PROB(2.5f, seconds_per_tick))
                 await affected_mob.adjust_organ_loss(ORGAN_SLOT_BRAIN, 1, 170);
         }
@@ -43,7 +44,7 @@ public partial class datum_disease_brainrot : datum_disease
             {
                 await affected_mob.adjust_organ_loss(ORGAN_SLOT_BRAIN, 2, 170);
                 if (prob(2))
-                    to_chat(affected_mob, span_danger(I18n.T("Your try to remember something important...but can't.")));
+                    to_chat(affected_mob, span_danger(I18n.T(Tx.your_try_to_remember_something_important)));
             }
         }
         else if (stage == 4)
@@ -56,13 +57,13 @@ public partial class datum_disease_brainrot : datum_disease
             {
                 await affected_mob.adjust_organ_loss(ORGAN_SLOT_BRAIN, 3, 170);
                 if (prob(2))
-                    to_chat(affected_mob, span_danger(I18n.T("Strange buzzing fills your head, removing all thoughts.")));
+                    to_chat(affected_mob, span_danger(I18n.T(Tx.strange_buzzing_fills_your_head_removing)));
             }
             if (SPT_PROB(1.5f, seconds_per_tick))
             {
-                to_chat(affected_mob, span_danger(I18n.T("You lose consciousness...")));
-                affected_mob.visible_message(span_warning(I18n.T("[] suddenly collapses!", affected_mob)),
-                                            span_userdanger(I18n.T("You suddenly collapse!")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_lose_consciousness)));
+                affected_mob.visible_message(span_warning(I18n.T(Tx.suddenly_collapses, affected_mob)),
+                                            span_userdanger(I18n.T(Tx.you_suddenly_collapse)));
                 await affected_mob.Unconscious(rand(100, 200));
                 if (prob(1))
                     await affected_mob.emote("snore");

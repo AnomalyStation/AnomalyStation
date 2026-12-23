@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_experisci_experiment_types_scanning_machinery;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class datum_experiment_scanning_points_machinery_tiered_scan : da
     public override async DmTask<object> check_progress()
     {
         object dot = await base.check_progress();
-        ((DmList)dot)[1] = EXPERIMENT_PROG_INT(I18n.T("Scan samples of the following machines built with parts of tier [] or better.", required_tier), points, required_points)[1];
+        ((DmList)dot)[1] = EXPERIMENT_PROG_INT(I18n.T(Tx.scan_samples_of_the_following_machines_b, required_tier), points, required_points)[1];
         return dot;
     }
 
@@ -46,7 +47,7 @@ public partial class datum_experiment_scanning_points_machinery_tiered_scan : da
             if (Dm.num(datum_stock_part.tier) >= required_tier)
                 return TRUE;
         }
-        await experiment_handler.announce_message(I18n.T("Scanned machine is missing high enough quality parts. Expecting tier [] parts or better.", required_tier));
+        await experiment_handler.announce_message(I18n.T(Tx.scanned_machine_is_missing_high_enough_q, required_tier));
         return FALSE;
     }
 }
@@ -59,7 +60,7 @@ public partial class datum_experiment_scanning_points_machinery_pinpoint_scan : 
     public override async DmTask<object> check_progress()
     {
         object dot = await base.check_progress();
-        ((DmList)dot)[1] = EXPERIMENT_PROG_INT(I18n.T("Scan samples of the following machines upgraded with \\a [] to accumulate enough points to complete this experiment.", Dm.initial(required_stock_part, (obj_item_stock_parts p) => p.name)), points, required_points)[1];
+        ((DmList)dot)[1] = EXPERIMENT_PROG_INT(I18n.T(Tx.scan_samples_of_the_following_machines_u, Dm.initial(required_stock_part, (obj_item_stock_parts p) => p.name)), points, required_points)[1];
         return dot;
     }
 
@@ -85,7 +86,7 @@ public partial class datum_experiment_scanning_points_machinery_pinpoint_scan : 
         }
         // DEVIATION(DV495): tg reads required_stock_part.name off the typepath, a runtime error in DM that ends the check without the
         // announcement; the port announces the part's initial name.
-        await experiment_handler.announce_message(I18n.T("Scanned machine is missing an exact quality part. Expecting tier [] part.", Dm.initial(required_stock_part, (obj_item_stock_parts p) => p.name)));
+        await experiment_handler.announce_message(I18n.T(Tx.scanned_machine_is_missing_an_exact_qual, Dm.initial(required_stock_part, (obj_item_stock_parts p) => p.name)));
         return FALSE;
     }
 }

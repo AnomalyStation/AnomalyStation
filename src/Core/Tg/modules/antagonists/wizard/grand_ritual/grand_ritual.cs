@@ -6,6 +6,7 @@ using Anomaly.Core.Kernel;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.GlobalProcs;
 using static Anomaly.Core.Tg.Defines;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_grand_ritual_grand_ritual;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,7 +54,7 @@ public partial class datum_action_cooldown_grand_ritual : datum_action_cooldown
         if (owner?.loc is turf)
             return TRUE;
         if (Dm.truthy(feedback))
-            owner?.balloon_alert(owner, I18n.T("can't reach the floor!"));
+            owner?.balloon_alert(owner, I18n.T(Tx.cant_reach_the_floor));
         return FALSE;
     }
 
@@ -77,7 +78,7 @@ public partial class datum_action_cooldown_grand_ritual : datum_action_cooldown
         }
         target_area = candidates.len > 0 ? Dm.pick(candidates) as Type : null;
         if (target_area != null)
-            to_chat(owner, span_alert(I18n.T("The next nexus of power lies within []", Dm.initial(target_area, "name"))));
+            to_chat(owner, span_alert(I18n.T(Tx.the_next_nexus_of_power_lies_within, Dm.initial(target_area, "name"))));
     }
 
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_ritual.dm:97
@@ -115,23 +116,23 @@ public partial class datum_action_cooldown_grand_ritual : datum_action_cooldown
     {
         if (rune?.resolve() != null)
         {
-            owner.balloon_alert(owner, I18n.T("rune already exists!"));
+            owner.balloon_alert(owner, I18n.T(Tx.rune_already_exists));
             return;
         }
         foreach (var tile in Dm.each<turf>(range(1, floor)))
             if (tile is turf_closed_indestructible or turf_open_chasm or turf_open_indestructible or turf_open_lava or turf_open_openspace or turf_open_space)
             {
-                owner.balloon_alert(owner, I18n.T("invalid floor!"));
+                owner.balloon_alert(owner, I18n.T(Tx.invalid_floor));
                 return;
             }
         if (Dm.locate_type(typeof(obj_effect_grand_rune), range(3, floor)) != null)
         {
-            owner.balloon_alert(owner, I18n.T("rune too close!"));
+            owner.balloon_alert(owner, I18n.T(Tx.rune_too_close));
             return;
         }
         if (Dm.truthy(drawing_rune))
         {
-            owner.balloon_alert(owner, I18n.T("already drawing!"));
+            owner.balloon_alert(owner, I18n.T(Tx.already_drawing));
             return;
         }
         Waiting.WaitforFalse(draw_rune(floor));
@@ -144,12 +145,12 @@ public partial class datum_action_cooldown_grand_ritual : datum_action_cooldown
         try
         {
             var path = get_appropriate_rune_typepath();
-            floor.balloon_alert(owner, I18n.T("conjuring rune..."));
+            floor.balloon_alert(owner, I18n.T(Tx.conjuring_rune));
             var cheese = path == typeof(obj_effect_grand_rune_finale_cheesy);
             var drawEffect = (atom)Dm.@new(cheese ? typeof(obj_effect_temp_visual_wizard_rune_drawing_cheese) : typeof(obj_effect_temp_visual_wizard_rune_drawing), floor);
             if (!Dm.truthy(await do_after(owner, 4 * SECONDS, floor)))
             {
-                floor.balloon_alert(owner, I18n.T("interrupted!"));
+                floor.balloon_alert(owner, I18n.T(Tx.interrupted));
                 qdel(drawEffect);
                 Dm.@new(cheese ? typeof(obj_effect_temp_visual_wizard_rune_failed_cheese) : typeof(obj_effect_temp_visual_wizard_rune_failed), floor);
                 return;
@@ -168,7 +169,7 @@ public partial class datum_action_cooldown_grand_ritual : datum_action_cooldown
             }
             if (Dm.truthy(evaporated_obstacles))
                 playsound(floor, "sound/effects/magic/blind.ogg", 100, TRUE);
-            floor.balloon_alert(owner, I18n.T("rune created"));
+            floor.balloon_alert(owner, I18n.T(Tx.rune_created));
             var drawn = (obj_effect_grand_rune)Dm.@new(path, floor, times_completed);
             if (drawn is obj_effect_grand_rune_finale)
                 drew_finale = TRUE;
@@ -194,22 +195,22 @@ public partial class datum_action_cooldown_grand_ritual : datum_action_cooldown
             if (!Dm.truthy(total_cheese_goal_met))
             {
                 total_cheese_goal_met = TRUE;
-                to_chat(owner, span_revenbignotice(I18n.T("YES! CHEESE! CHEESE FOR EVERYONE! SUCH A GRAND FEAST! YOU SHALL HAVE YOUR PRIZE, MY CHAMPION!!")));
+                to_chat(owner, span_revenbignotice(I18n.T(Tx.yes_cheese_cheese_for_everyone_such_a)));
             }
             else
-                to_chat(owner, span_revennotice(I18n.T("You hear maddening laughter as you are hit with an overwhelming odor of fine cheddar...")));
+                to_chat(owner, span_revennotice(I18n.T(Tx.you_hear_maddening_laughter_as_you_are)));
         }
         else if (Dm.truthy(total_cheese_sacrificed))
-            to_chat(owner, span_revendanger(I18n.T("You please me, mortal. Do continue to send cheese, my feast still needs <b>[]</b> more to be magnificent...", 50 - total_cheese_sacrificed)));
+            to_chat(owner, span_revendanger(I18n.T(Tx.you_please_me_mortal_do_continue_to, 50 - total_cheese_sacrificed)));
         rune = null;
         times_completed++;
         set_new_area();
         if (times_completed == GRAND_RITUAL_RUNES_WARNING_POTENCY)
-            to_chat(owner, span_warning(I18n.T("Your collected power is growing, but further rituals will alert your enemies to your position.")));
+            to_chat(owner, span_warning(I18n.T(Tx.your_collected_power_is_growing_but_furt)));
         if (times_completed == GRAND_RITUAL_IMMINENT_FINALE_POTENCY)
             to_chat(owner, span_warning(total_cheese_sacrificed >= 50
-                ? I18n.T("You are overflowing with chaotic energies! Your next Grand Ritual will conjure a powerful artefact for your use, and grant you victory.")
-                : I18n.T("You are overflowing with power! Your next Grand Ritual will allow you to choose a powerful effect, and grant you victory.")));
+                ? I18n.T(Tx.you_are_overflowing_with_chaotic_energie)
+                : I18n.T(Tx.you_are_overflowing_with_power_your_next)));
         if (times_completed == GRAND_RITUAL_FINALE_COUNT)
             SEND_SIGNAL(COMSIG_GRAND_RITUAL_FINAL_COMPLETE, Dm.list(this));
     }
@@ -218,22 +219,22 @@ public partial class datum_action_cooldown_grand_ritual : datum_action_cooldown
     public string get_pinpoint_text(turf destination, turf origin)
     {
         if (!Dm.truthy(destination?.z) || !Dm.truthy(origin?.z))
-            return I18n.T("on another plane!");
+            return I18n.T(Tx.on_another_plane);
         if (destination.z != origin.z)
         {
             if (!Dm.truthy(is_station_level(destination.z)))
-                return I18n.T("something went wrong!");
+                return I18n.T(Tx.something_went_wrong);
             if (!Dm.truthy(is_station_level(origin.z)))
-                return I18n.T("on station!");
-            return origin.z > destination.z ? I18n.T("below you!") : I18n.T("above you!");
+                return I18n.T(Tx.on_station);
+            return origin.z > destination.z ? I18n.T(Tx.below_you) : I18n.T(Tx.above_you);
         }
         var direction = dir2text(get_dir(origin, destination));
         return get_dist(origin, destination) switch
         {
-            <= 15 => I18n.T("very near, []!", direction),
-            <= 31 => I18n.T("near, []!", direction),
-            <= 127 => I18n.T("far, []!", direction),
-            _ => I18n.T("very far!"),
+            <= 15 => I18n.T(Tx.very_near, direction),
+            <= 31 => I18n.T(Tx.near, direction),
+            <= 127 => I18n.T(Tx.far, direction),
+            _ => I18n.T(Tx.very_far),
         };
     }
 }

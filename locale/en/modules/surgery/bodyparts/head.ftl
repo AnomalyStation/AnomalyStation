@@ -1,0 +1,13 @@
+the-brain-has-been-removed-from = The brain has been removed from { $a1 }.
+theres-a-miserable-expression-on-s-face = There's a miserable expression on { $a1 }'s face; they must have really hated life. There's no hope of recovery.
+its-leaking-some-kind-of-clear-fluid = It's leaking some kind of... clear fluid? The brain inside must be in pretty bad shape.
+its-muscles-are-twitching-slightly-it-se = Its muscles are twitching slightly... It seems to have some life still in it.
+its-completely-lifeless-perhaps-therell = It's completely lifeless. Perhaps there'll be a chance for them later.
+its-completely-lifeless = It's completely lifeless.
+s-eyes-have-been-removed = { $a1 }'s eyes have been removed.
+s-ears-have-been-removed = { $a1 }'s ears have been removed.
+s-tongue-has-been-removed = { $a1 }'s tongue has been removed.
+saws-open-and-pulls-out-a-brain = { $a1 } saws { $a2 } open and pulls out a brain!
+you-saw-open-and-pull-out-a = You saw { $a1 } open and pull out a brain.
+was-damaged-in-the-process = { $a1 } was damaged in the process!
+the-head-of = The head of { $a1 }

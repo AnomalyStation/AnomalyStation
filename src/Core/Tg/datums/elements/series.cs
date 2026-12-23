@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_series;
 
 namespace Anomaly.Core.Tg;
 
@@ -57,7 +58,7 @@ public partial class datum_element_series : datum_element
     public virtual void on_examine(datum target = null, mob user = null, DmList examine_list = null)
     {
         object series_number = subtype_list.Find(target.type);
-        Dm.append(ref examine_list, span_boldnotice(I18n.T("[] is part of the \"[]\" series!", target, series_name)));
-        Dm.append(ref examine_list, span_notice(I18n.T("Collect them all: []/[].", series_number, length(subtype_list))));
+        Dm.append(ref examine_list, span_boldnotice(I18n.T(Tx.is_part_of_the_series, target, series_name)));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.collect_them_all, series_number, length(subtype_list))));
     }
 }

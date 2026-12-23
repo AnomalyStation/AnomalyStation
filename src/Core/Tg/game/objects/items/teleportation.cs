@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_teleportation;
 
 namespace Anomaly.Core.Tg;
 
@@ -93,7 +94,7 @@ public partial class obj_item_hand_tele : obj_item
     {
         if (Dm.truthy(is_parent_of_portal(target as obj_effect_portal)))
         {
-            to_chat(user, span_notice(I18n.T("You dispel [] with []!", target, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_dispel_with, target, this)));
             var portal = (obj_effect_portal)target;
             portal.expire();
             return TRUE;
@@ -128,7 +129,7 @@ public partial class obj_item_hand_tele : obj_item
 
         if (portal_location == null)
         {
-            to_chat(user, span_warning(I18n.T("[] flashes briefly. No target is locked in.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.flashes_briefly_no_target_is_locked_in, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -170,14 +171,14 @@ public partial class obj_item_hand_tele : obj_item
                 continue;
 
             if (Dm.truthy(computer.power_station.engaged))
-                locations[I18n.T("[] (Active)", get_area(target))] = computer;
+                locations[I18n.T(Tx.active, get_area(target))] = computer;
             else
-                locations[I18n.T("[] (Inactive)", get_area(target))] = computer;
+                locations[I18n.T(Tx.inactive, get_area(target))] = computer;
         }
 
-        locations[I18n.T("None (Dangerous)")] = PORTAL_LOCATION_DANGEROUS;
+        locations[I18n.T(Tx.none_dangerous)] = PORTAL_LOCATION_DANGEROUS;
 
-        object teleport_location_key = await tgui_input_list(user, I18n.T("Teleporter to lock on"), I18n.T("Hand Teleporter"), (DmList)sort_list(locations));
+        object teleport_location_key = await tgui_input_list(user, I18n.T(Tx.teleporter_to_lock_on), I18n.T(Tx.hand_teleporter), (DmList)sort_list(locations));
         if (teleport_location_key == null)
             return null;
         if (user.get_active_held_item() != this || Dm.truthy(user.incapacitated))
@@ -215,7 +216,7 @@ public partial class obj_item_hand_tele : obj_item
     {
         if (Dm.length(active_portal_pairs) >= max_portal_pairs)
         {
-            user.show_message(span_notice(I18n.T("[] is recharging!", this)));
+            user.show_message(span_notice(I18n.T(Tx.is_recharging, this)));
             return null;
         }
 
@@ -248,13 +249,13 @@ public partial class obj_item_hand_tele : obj_item
 
         if (teleport_target == null)
         {
-            to_chat(user, span_notice(I18n.T("[] vibrates, then stops. Maybe you should try something else.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.vibrates_then_stops_maybe_you_should_try, this)));
             return null;
         }
 
         if (!Dm.truthy(check_teleport_valid(this, teleport_target)))
         {
-            to_chat(user, span_notice(I18n.T("[] is malfunctioning.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.is_malfunctioning, this)));
             return null;
         }
 
@@ -274,7 +275,7 @@ public partial class obj_item_hand_tele : obj_item
         await try_move_adjacent(portal1, user.dir);
         if (QDELETED(portal1) || QDELETED(portal2)) //in the event that something managed to delete the portal objects, i.e. something teleported them
         {
-            to_chat(user, span_notice(I18n.T("[] vibrates, but no portal seems to appear. Maybe you should try something else.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.vibrates_but_no_portal_seems_to_appear, this)));
             return null;
         }
         active_portal_pairs[portal1] = portal2;
@@ -282,7 +283,7 @@ public partial class obj_item_hand_tele : obj_item
         investigate_log(Dm.text("was used by [] at [] to create a portal pair with destinations [] and [].", key_name(user), AREACOORD(user), AREACOORD(portal1), AREACOORD(portal2)), INVESTIGATE_PORTAL);
         add_fingerprint(user);
 
-        user.show_message(span_notice(I18n.T("Locked in.")), MSG_AUDIBLE);
+        user.show_message(span_notice(I18n.T(Tx.locked_in)), MSG_AUDIBLE);
 
         return TRUE;
     }
@@ -296,7 +297,7 @@ public partial class obj_item_hand_tele : obj_item
         var current_location = get_turf(user) as turf;
         if (current_location == null || !Dm.truthy(check_teleport_valid(this, current_location)) || !isturf(user.loc) || (Dm.truthy(away_restricted) && Dm.truthy(is_away_level(current_location.z))))
         {
-            to_chat(user, span_notice(I18n.T("[] is malfunctioning.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.is_malfunctioning, this)));
             return FALSE;
         }
 
@@ -343,7 +344,7 @@ public partial class obj_item_hand_tele : obj_item
     {
         if (iscarbon(user))
         {
-            user.visible_message(span_suicide(I18n.T("[] is creating a weak portal and sticking [] head through! It looks like [] trying to commit suicide!", user, user.p_their(), user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_creating_a_weak_portal_and_sticking, user, user.p_their(), user.p_theyre())));
             var itemUser = (mob_living_carbon)user;
             var head = itemUser.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart_head;
             if (head != null)
@@ -351,10 +352,10 @@ public partial class obj_item_hand_tele : obj_item
                 await head.drop_limb();
                 var safeLevels = SSmapping.levels_by_any_trait(Dm.list(ZTRAIT_SPACE_RUINS, ZTRAIT_LAVA_RUINS, ZTRAIT_STATION, ZTRAIT_MINING)) as DmList;
                 await head.forceMove(locate(rand(1, world.maxx), rand(1, world.maxy), Dm.num(pick(safeLevels))));
-                itemUser.visible_message(span_suicide(I18n.T("The portal snaps closed taking []'s head with it!", user)));
+                itemUser.visible_message(span_suicide(I18n.T(Tx.the_portal_snaps_closed_taking_s_head, user)));
             }
             else
-                itemUser.visible_message(span_suicide(I18n.T("[] looks even further depressed as they realize they do not have a head...and suddenly dies of shame!", user)));
+                itemUser.visible_message(span_suicide(I18n.T(Tx.looks_even_further_depressed_as_they_rea, user)));
             return BRUTELOSS;
         }
         return null;
@@ -383,7 +384,7 @@ public partial class obj_item_syndicate_teleporter : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        dot.Add(span_notice(I18n.T("[] has <b>[]</b> out of [] charges left.", this, charges, max_charges)));
+        dot.Add(span_notice(I18n.T(Tx.has_out_of_charges_left, this, charges, max_charges)));
         return dot;
     }
 
@@ -406,7 +407,7 @@ public partial class obj_item_syndicate_teleporter : obj_item
             if (ishuman(loc))
             {
                 mob_living_carbon_human holder = (mob_living_carbon_human)loc;
-                balloon_alert(holder, I18n.T("teleporter beeps"));
+                balloon_alert(holder, I18n.T(Tx.teleporter_beeps));
             }
             playsound(this, Dm.resource("sound/machines/beep/twobeep.ogg"), 10, TRUE, extrarange: SILENCED_SOUND_EXTRARANGE, falloff_distance: 0);
         }
@@ -423,7 +424,7 @@ public partial class obj_item_syndicate_teleporter : obj_item
         if (ishuman(loc))
         {
             mob_living_carbon_human holder = (mob_living_carbon_human)loc;
-            balloon_alert(holder, I18n.T("teleporter buzzes!"));
+            balloon_alert(holder, I18n.T(Tx.teleporter_buzzes));
             await attempt_teleport(user: holder, triggered_by_emp: TRUE);
         }
         else
@@ -437,7 +438,7 @@ public partial class obj_item_syndicate_teleporter : obj_item
             }
             if (!teleported_something)
             {
-                visible_message(span_danger(I18n.T("[] blinks out of existence!", this)));
+                visible_message(span_danger(I18n.T(Tx.blinks_out_of_existence, this)));
                 do_sparks(2, 1, this);
                 qdel(this);
             }
@@ -458,7 +459,7 @@ public partial class obj_item_syndicate_teleporter : obj_item
         not_holding_tele ??= FALSE;
         if (!Dm.truthy(charges) && !Dm.truthy(triggered_by_emp))
         {
-            balloon_alert(user, I18n.T("recharging!"));
+            balloon_alert(user, I18n.T(Tx.recharging));
             return;
         }
 
@@ -468,7 +469,7 @@ public partial class obj_item_syndicate_teleporter : obj_item
         {
             if (Dm.truthy(not_holding_tele))
                 return;
-            balloon_alert(user, I18n.T("malfunctioning!"));
+            balloon_alert(user, I18n.T(Tx.malfunctioning));
             return;
         }
 
@@ -489,7 +490,7 @@ public partial class obj_item_syndicate_teleporter : obj_item
             else
             {
                 if (bagholdingcheck && !Dm.truthy(not_holding_tele))
-                    to_chat(user, span_warning(I18n.T("The bluespace interface on your bag of holding interferes with the teleport!")));
+                    to_chat(user, span_warning(I18n.T(Tx.the_bluespace_interface_on_your_bag_of)));
                 await get_fragged(user as mob_living, destination, not_holding_tele); //EMP teleported you into a wall? Wearing a BoH? You're dead.
             }
         }
@@ -545,7 +546,7 @@ public partial class obj_item_syndicate_teleporter : obj_item
             charges = max(charges - 1, 0);
             Dm.@new<obj_effect_temp_visual_teleport_abductor_syndi_teleporter>(mobloc);
             Dm.@new<obj_effect_temp_visual_teleport_abductor_syndi_teleporter>(emergency_destination);
-            balloon_alert(user, I18n.T("emergency teleport triggered!"));
+            balloon_alert(user, I18n.T(Tx.emergency_teleport_triggered));
             if (Dm.truthy(await make_bloods(destination, emergency_destination, user as mob_living)))
                 Dm.@new<obj_effect_temp_visual_circle_wave_syndi_teleporter_bloody>(destination);
             else
@@ -574,9 +575,9 @@ public partial class obj_item_syndicate_teleporter : obj_item
         playsound(destination, SFX_PORTAL_ENTER, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
         playsound(destination, Dm.resource("sound/effects/magic/disintegrate.ogg"), 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
         if (!Dm.truthy(not_holding_tele))
-            to_chat(victim, span_userdanger(I18n.T("You teleport into [], [] tries to save you, but...", destination, this)));
+            to_chat(victim, span_userdanger(I18n.T(Tx.you_teleport_into_tries_to_save_you, destination, this)));
         else
-            to_chat(victim, span_userdanger(I18n.T("You teleport into [].", destination)));
+            to_chat(victim, span_userdanger(I18n.T(Tx.you_teleport_into, destination)));
         destination.ex_act(EXPLODE_HEAVY);
         await victim.unequip_everything();
         victim.investigate_log(Dm.text("has been gibbed by [].", this), INVESTIGATE_DEATHS);
@@ -591,7 +592,7 @@ public partial class obj_item_syndicate_teleporter : obj_item
         {
             await victim.apply_damage(20, BRUTE);
             await victim.Paralyze(6 * SECONDS);
-            to_chat(victim, span_warning(I18n.T("[] teleports into you, knocking you to the floor with the bluespace wave!", user)));
+            to_chat(victim, span_warning(I18n.T(Tx.teleports_into_you_knocking_you_to_the, user)));
             await victim.throw_at(get_step_rand(victim), 1, 1, user, spin: TRUE);
         }
     }
@@ -615,8 +616,8 @@ public partial class obj_item_syndicate_teleporter : obj_item
         if (prob(25) && Dm.truthy(bleed_amount))
         {
             playsound(this, Dm.resource("sound/effects/wounds/pierce1.ogg"), 40, vary: TRUE);
-            visible_message(span_warning(I18n.T("Blood visibly spurts out of [] as [] fails to teleport [] body properly!", user, this, user.p_their())),
-                span_boldwarning(I18n.T("Blood visibly spurts out of you as [] fails to teleport your body properly!", this)));
+            visible_message(span_warning(I18n.T(Tx.blood_visibly_spurts_out_of_as_fails, user, this, user.p_their())),
+                span_boldwarning(I18n.T(Tx.blood_visibly_spurts_out_of_you_as, this)));
             await carbon_user.bleed(bleed_amount * 0.75f);
             await carbon_user.spray_blood(pick(GLOB.alldirs), rand(1, 3));
             return TRUE;

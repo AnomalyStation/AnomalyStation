@@ -1,0 +1,16 @@
+you-cant-fit-into-perhaps-you-should = You can't fit { $a1 } into { $a2 }. Perhaps you should break it down first, or find an ore box.
+scoops-ore-into-box = scoops ore into box
+offloads-the-ores-beneath-into = { $a1 } offloads the ores beneath { $a2 } into { $a3 }.
+scoops-ore-into-bag = scoops ore into bag
+scoops-up-the-ores-beneath = { $a1 } scoops up the ores beneath { $a2 }.
+bag-full = bag full!
+make-seeds = Make seeds
+ctrl-click-to-activate-seed-extraction = Ctrl-click to activate seed extraction.
+no-bolts-left = no bolts left!
+no-held-crossbow = no held crossbow!
+no-more-room = no more room!
+dumps-the-contents-of-all-out-on = { $a1 } dumps the contents of { $a2 } all out on \the { $a3 }
+the-remaining-trash-in-falls-out-onto = The remaining trash in \the { $a1 } falls out onto \the { $a2 }
+puts-over-head-and-starts-chomping-at = { $a1 } puts { $a2 } over { $a3 } head and starts chomping at the insides! Disgusting!
+starts-fishing-around-inside = { $a1 } starts fishing around inside { $a2 }.
+you-start-digging-around-in-to-try = You start digging around in { $a1 } to try and pull something out.

@@ -1,0 +1,13 @@
+a-flashbulb-is-already-installed-in = A flashbulb is already installed in { $a1 }!
+installs-into = { $a1 } installs { $a2 } into { $a3 }.
+you-install-into = You install { $a1 } into { $a2 }.
+begins-to-disconnect-s-flashbulb = { $a1 } begins to disconnect { $a2 }'s flashbulb.
+you-begin-to-disconnect-s-flashbulb = You begin to disconnect { $a1 }'s flashbulb...
+disconnects-s-flashbulb = { $a1 } disconnects { $a2 }'s flashbulb!
+you-disconnect-s-flashbulb = You disconnect { $a1 }'s flashbulb.
+remove-a-flashbulb-from-first = Remove a flashbulb from { $a1 } first!
+you-start-unsecuring-the-flasher-frame = You start unsecuring the flasher frame...
+you-unsecure-the-flasher-frame = You unsecure the flasher frame.
+is-now-secured = { $a1 } is now secured.
+can-now-be-moved = { $a1 } can now be moved.
+its-channel-id-is = Its channel ID is '{ $a1 }'.

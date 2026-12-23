@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_equipment_wormhole_jaunter;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class obj_item_wormhole_jaunter : obj_item
     // tg: code/modules/mining/equipment/wormhole_jaunter.dm:17
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        user.visible_message(span_notice(I18n.T("[] activates \\the []!", user.name, this)));
+        user.visible_message(span_notice(I18n.T(Tx.activates, user.name, this)));
         SSblackbox.record_feedback("tally", "jaunter", 1, "User"); // user activated
         await activate(user, TRUE);
         return null;
@@ -32,7 +33,7 @@ public partial class obj_item_wormhole_jaunter : obj_item
         if (device_turf == null || Dm.truthy(is_centcom_level(device_turf.z)) || Dm.truthy(is_reserved_level(device_turf.z)))
         {
             if (user != null)
-                to_chat(user, span_notice(I18n.T("You're having difficulties getting \\the [] to work.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.youre_having_difficulties_getting_to_wor, this)));
             return FALSE;
         }
         return TRUE;
@@ -69,9 +70,9 @@ public partial class obj_item_wormhole_jaunter : obj_item
         if (!Dm.truthy(can_jaunter_teleport()))
         {
             if (user != null)
-                to_chat(user, span_notice(I18n.T("\\The [] found no beacons in the world to anchor a wormhole to.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.found_no_beacons_in_the_world_to, this)));
             else
-                visible_message(span_notice(I18n.T("\\The [] found no beacons in the world to anchor a wormhole to!", this)));
+                visible_message(span_notice(I18n.T(Tx.found_no_beacons_in_the_world_to_2, this)));
             return FALSE;
         }
 
@@ -105,13 +106,13 @@ public partial class obj_item_wormhole_jaunter : obj_item
         var M = loc as mob;
         if (M != null && triggered)
         {
-            M.visible_message(span_userdanger(I18n.T("Your [] overloads and activates!", name)));
+            M.visible_message(span_userdanger(I18n.T(Tx.your_overloads_and_activates, name)));
             SSblackbox.record_feedback("tally", "jaunter", 1, "EMP"); // EMP accidental activation
             await activate(M, FALSE, TRUE);
         }
         else if (triggered)
         {
-            visible_message(span_warning(I18n.T("\\The [] overloads and activates!", this)));
+            visible_message(span_warning(I18n.T(Tx.overloads_and_activates, this)));
             await activate();
         }
         return dot;
@@ -140,8 +141,8 @@ public partial class obj_item_wormhole_jaunter : obj_item
         if (!Dm.truthy(Waiting.NoSleep(activate(user, FALSE, TRUE))))
             return null;
 
-        to_chat(user, span_userdanger(I18n.T("Your [] activates, saving you from \\the []!", this, chasm)));
-        chasm.visible_message(span_boldwarning(I18n.T("[] falls into \\the []!", user, chasm))); // To freak out any bystanders
+        to_chat(user, span_userdanger(I18n.T(Tx.your_activates_saving_you_from, this, chasm)));
+        chasm.visible_message(span_boldwarning(I18n.T(Tx.falls_into, user, chasm))); // To freak out any bystanders
         SSblackbox.record_feedback("tally", "jaunter", 1, "Chasm"); // Chasm automatic activation
         return COMPONENT_NO_CHASM_DROP;
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_self_summonitem;
 
 namespace Anomaly.Core.Tg;
 
@@ -74,7 +75,7 @@ public partial class datum_action_cooldown_spell_summonitem : datum_action_coold
     public virtual void on_marked_item_deleted(datum source = null)
     {
         if (owner != null)
-            to_chat(owner, span_boldwarning(I18n.T("You sense your marked item has been destroyed!")));
+            to_chat(owner, span_boldwarning(I18n.T(Tx.you_sense_your_marked_item_has_been)));
         unmark_item();
     }
 
@@ -116,9 +117,9 @@ public partial class datum_action_cooldown_spell_summonitem : datum_action_coold
         if (potential_mark == null)
         {
             if (Dm.truthy(caster.get_inactive_held_item()))
-                to_chat(caster, span_warning(I18n.T("You must hold the desired item in your hands to mark it for recall!")));
+                to_chat(caster, span_warning(I18n.T(Tx.you_must_hold_the_desired_item_in)));
             else
-                to_chat(caster, span_warning(I18n.T("You aren't holding anything that can be marked for recall!")));
+                to_chat(caster, span_warning(I18n.T(Tx.you_arent_holding_anything_that_can_be)));
             return FALSE;
         }
 
@@ -128,9 +129,9 @@ public partial class datum_action_cooldown_spell_summonitem : datum_action_coold
         if (Dm.truthy(Dm.bitand(potential_mark.SEND_SIGNAL(COMSIG_ITEM_MARK_RETRIEVAL, Dm.list(potential_mark, this, caster)), COMPONENT_BLOCK_MARK_RETRIEVAL)))
             return FALSE;
         if (HAS_TRAIT(potential_mark, TRAIT_NODROP))
-            link_message += I18n.T("Though it feels redundant... ");
+            link_message += I18n.T(Tx.though_it_feels_redundant);
 
-        link_message += I18n.T("You mark [] for recall.", potential_mark);
+        link_message += I18n.T(Tx.you_mark_for_recall, potential_mark);
         to_chat(caster, span_notice(link_message));
         mark_item(potential_mark);
         return TRUE;
@@ -140,14 +141,14 @@ public partial class datum_action_cooldown_spell_summonitem : datum_action_coold
     // tg: code/modules/spells/spell_types/self/summonitem.dm:101
     public virtual async DmTask<object> try_unlink_item(mob_living caster = null)
     {
-        to_chat(caster, span_notice(I18n.T("You begin removing the mark on []...", marked_item)));
+        to_chat(caster, span_notice(I18n.T(Tx.you_begin_removing_the_mark_on, marked_item)));
         if (!Dm.truthy(await do_after(caster, 5 * SECONDS, marked_item)))
         {
-            to_chat(caster, span_notice(I18n.T("You decide to keep [] marked.", marked_item)));
+            to_chat(caster, span_notice(I18n.T(Tx.you_decide_to_keep_marked, marked_item)));
             return FALSE;
         }
 
-        to_chat(caster, span_notice(I18n.T("You remove the mark on [] to use elsewhere.", marked_item)));
+        to_chat(caster, span_notice(I18n.T(Tx.you_remove_the_mark_on_to_use, marked_item)));
         unmark_item();
         return TRUE;
     }
@@ -184,9 +185,9 @@ public partial class datum_action_cooldown_spell_summonitem : datum_action_coold
 
                     // Items in silicons warp the whole silicon
                     mob holding_mark = item_to_retrieve.loc as mob;
-                    holding_mark.loc.visible_message(span_warning(I18n.T("[] suddenly disappears!", holding_mark)));
+                    holding_mark.loc.visible_message(span_warning(I18n.T(Tx.suddenly_disappears, holding_mark)));
                     await holding_mark.forceMove(caster.loc);
-                    holding_mark.loc.visible_message(span_warning(I18n.T("[] suddenly appears!", holding_mark)));
+                    holding_mark.loc.visible_message(span_warning(I18n.T(Tx.suddenly_appears, holding_mark)));
                     holding_mark.SEND_SIGNAL(COMSIG_MAGIC_RECALL, Dm.list(holding_mark, caster, item_to_retrieve));
                     playsound(holding_mark, Dm.resource("sound/effects/magic/summonitems_generic.ogg"), 50, TRUE);
                     return;
@@ -226,14 +227,14 @@ public partial class datum_action_cooldown_spell_summonitem : datum_action_coold
                 return;
         }
 
-        item_to_retrieve.loc?.visible_message(span_warning(I18n.T("[] suddenly disappears!", item_to_retrieve)));
+        item_to_retrieve.loc?.visible_message(span_warning(I18n.T(Tx.suddenly_disappears, item_to_retrieve)));
 
         if (isitem(item_to_retrieve) && Dm.truthy(await caster.put_in_hands(item_to_retrieve as obj_item)))
-            item_to_retrieve.loc.visible_message(span_warning(I18n.T("[] suddenly appears in []'s hand!", item_to_retrieve, caster)));
+            item_to_retrieve.loc.visible_message(span_warning(I18n.T(Tx.suddenly_appears_in_s_hand, item_to_retrieve, caster)));
         else
         {
             await item_to_retrieve.forceMove(caster.drop_location() as atom);
-            item_to_retrieve.loc.visible_message(span_warning(I18n.T("[] suddenly appears!", item_to_retrieve)));
+            item_to_retrieve.loc.visible_message(span_warning(I18n.T(Tx.suddenly_appears, item_to_retrieve)));
         }
 
         playsound(get_turf(item_to_retrieve), Dm.resource("sound/effects/magic/summonitems_generic.ogg"), 50, TRUE);
@@ -252,7 +253,7 @@ public partial class datum_action_cooldown_spell_summonitem_abductor : datum_act
 
         if (!istype(potential_mark, typeof(obj_item_melee_baton_abductor)))
         {
-            to_chat(caster, span_warning(I18n.T("[] has no translocation crystals to link to!", potential_mark)));
+            to_chat(caster, span_warning(I18n.T(Tx.has_no_translocation_crystals_to_link_to, potential_mark)));
             return FALSE;
         }
 
@@ -262,7 +263,7 @@ public partial class datum_action_cooldown_spell_summonitem_abductor : datum_act
     // tg: code/modules/spells/spell_types/self/summonitem.dm:204
     public override async DmTask<object> try_unlink_item(mob_living caster = null)
     {
-        to_chat(caster, span_warning(I18n.T("You can't unlink []'s translocation crystals.", marked_item)));
+        to_chat(caster, span_warning(I18n.T(Tx.you_cant_unlink_s_translocation_crystals, marked_item)));
         await DmTask.CompletedTask;
         return FALSE;
     }

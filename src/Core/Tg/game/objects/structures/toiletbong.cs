@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_toiletbong;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,15 +40,15 @@ public partial class obj_structure_toiletbong : obj_structure
             foreach (obj_item cistern_item in Dm.each<obj_item>(toilet.contents))
             {
                 await cistern_item.forceMove(crafter.drop_location() as atom);
-                to_chat(crafter, span_warning(I18n.T("[] falls out of the toilet!", cistern_item)));
+                to_chat(crafter, span_warning(I18n.T(Tx.falls_out_of_the_toilet, cistern_item)));
             }
             await setDir(toilet.dir);
             await forceMove(toilet.loc);
         }
 
         crafter.visible_message(
-            span_notice(I18n.T("[] attaches the flamethrower to the repurposed toilet.", crafter)),
-            span_notice(I18n.T("You attach the flamethrower to the repurposed toilet.")));
+            span_notice(I18n.T(Tx.attaches_the_flamethrower_to_the_repurpo, crafter)),
+            span_notice(I18n.T(Tx.you_attach_the_flamethrower_to_the_repur)));
         await base.on_craft_completion(components, current_recipe, crafter);
     }
 
@@ -66,15 +67,15 @@ public partial class obj_structure_toiletbong : obj_structure
         object dot = await base.attack_hand(user, modifiers);
         if (!Dm.truthy(anchored))
         {
-            user.balloon_alert(user, I18n.T("secure it first!"));
+            user.balloon_alert(user, I18n.T(Tx.secure_it_first));
             return dot;
         }
         if (!Dm.truthy(LAZYLEN(contents)))
         {
-            user.balloon_alert(user, I18n.T("it's empty!"));
+            user.balloon_alert(user, I18n.T(Tx.its_empty));
             return dot;
         }
-        user.visible_message(span_boldnotice(I18n.T("[] takes a huge drag on the [].", user, this)));
+        user.visible_message(span_boldnotice(I18n.T(Tx.takes_a_huge_drag_on_the, user, this)));
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: this)))
             return dot;
         turf toiletbong_location = loc as turf;
@@ -83,7 +84,7 @@ public partial class obj_structure_toiletbong : obj_structure
         {
             if (Dm.truthy(Dm.bitand(item.resistance_flags, INDESTRUCTIBLE)))
             {
-                user.balloon_alert(user, I18n.T("[] is blocking the pipes!", item.name));
+                user.balloon_alert(user, I18n.T(Tx.is_blocking_the_pipes, item.name));
                 continue;
             }
             playsound(this, Dm.resource("sound/items/modsuit/flamethrower.ogg"), 50);
@@ -94,13 +95,13 @@ public partial class obj_structure_toiletbong : obj_structure
             {
                 if (Dm.truthy(Dm.bitand((user as mob_living)?.get_liked_foodtypes(), GORE)))
                 {
-                    user.balloon_alert(user, I18n.T("a hidden treat!"));
-                    user.visible_message(span_danger(I18n.T("[] fishes a mouse out of the pipes.", user)));
+                    user.balloon_alert(user, I18n.T(Tx.a_hidden_treat));
+                    user.visible_message(span_danger(I18n.T(Tx.fishes_a_mouse_out_of_the_pipes, user)));
                 }
                 else
                 {
-                    to_chat(user, span_userdanger(I18n.T("There was something disgusting in the pipes!")));
-                    user.visible_message(span_danger(I18n.T("[] spits out a mouse.", user)));
+                    to_chat(user, span_userdanger(I18n.T(Tx.there_was_something_disgusting_in_the_pi)));
+                    user.visible_message(span_danger(I18n.T(Tx.spits_out_a_mouse, user)));
                     user.adjust_disgust(50);
                     if (user is mob_living_carbon carbon_user)
                         await carbon_user.vomit(VOMIT_CATEGORY_DEFAULT);
@@ -142,7 +143,7 @@ public partial class obj_structure_toiletbong : obj_structure
         if (Dm.truthy(anchored))
             return FALSE;
         tool.play_tool_sound(this);
-        to_chat(user, span_notice(I18n.T("You begin taking apart the [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_taking_apart_the, this)));
         if (!Dm.truthy(await do_after(user, 10 * SECONDS, target: this)))
             return FALSE;
         Dm.@new<obj_item_flamethrower>(get_turf(this));
@@ -161,9 +162,9 @@ public partial class obj_structure_toiletbong : obj_structure
         obj_flags = Dm.num(Dm.bitor(obj_flags, EMAGGED));
         smokeradius = 2;
         playsound(this, Dm.resource("sound/effects/fish_splash.ogg"), 50);
-        balloon_alert(user, I18n.T("toilet broke"));
+        balloon_alert(user, I18n.T(Tx.toilet_broke));
         if (emag_card != null)
-            to_chat(user, span_boldwarning(I18n.T("The [] falls into the toilet. You fish it back out. Looks like you broke the toilet.", emag_card)));
+            to_chat(user, span_boldwarning(I18n.T(Tx.the_falls_into_the_toilet_you_fish, emag_card)));
         await DmTask.CompletedTask;
         return TRUE;
     }

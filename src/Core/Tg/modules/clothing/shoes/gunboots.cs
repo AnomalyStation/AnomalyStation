@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_shoes_gunboots;
 
 namespace Anomaly.Core.Tg;
 
@@ -91,7 +92,7 @@ public partial class obj_item_clothing_shoes_gunboots : obj_item_clothing_shoes
         shot.def_zone = (string)pick(BODY_ZONE_L_LEG, BODY_ZONE_R_LEG); // they're fired from boots after all
         await shot.aim_projectile(target, wearer);
         if (!Dm.truthy(shot.suppressed))
-            wearer.visible_message(span_danger(I18n.T("[]'s [] fires \\a []!", wearer, name, shot)), "", blind_message: span_hear(I18n.T("You hear a gunshot!")), vision_distance: COMBAT_MESSAGE_RANGE);
+            wearer.visible_message(span_danger(I18n.T(Tx.s_fires, wearer, name, shot)), "", blind_message: span_hear(I18n.T(Tx.you_hear_a_gunshot)), vision_distance: COMBAT_MESSAGE_RANGE);
         await shot.fire();
     }
 }

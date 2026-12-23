@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_void_phase;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class datum_action_cooldown_spell_pointed_void_phase : datum_acti
 
         if (owner != null && get_dist(get_turf(owner), get_turf(cast_on)) < min_cast_range)
         {
-            cast_on.balloon_alert(owner, I18n.T("too close!"));
+            cast_on.balloon_alert(owner, I18n.T(Tx.too_close));
             return Dm.bitor(dot, SPELL_CANCEL_CAST);
         }
         return dot;

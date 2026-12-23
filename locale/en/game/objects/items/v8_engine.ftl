@@ -1,0 +1,9 @@
+darn-thing-its-too-old-to-keep = Darn thing... it's too old to keep on without retrofitting it! Without modifications, it works like it's junk.
+you-peer-at-the-label-on-the = You peer at the label on the side, reading about some unique modifications that could be made to the engine...
+you-learned-how-to-make-the-house = You learned how to make the House Edge.
+no-fire-charges = no fire charges!
+you-take-aim-at = You take aim at { $a1 }...
+charges-lost = charges lost!
+makes-a-blazing-slash-at = { $a1 } makes a{ $a2 } blazing slash at { $a3 }!
+devastating = {" "}devastating
+you-take-a-blazing-swipe-at = You take a blazing swipe at { $a1 }!

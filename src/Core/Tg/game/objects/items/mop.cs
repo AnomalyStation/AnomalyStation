@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_mop;
 
 namespace Anomaly.Core.Tg;
 
@@ -137,7 +138,7 @@ public partial class obj_item_mop_advanced : obj_item_mop
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("The condenser switch is set to <b>[]</b>.", Dm.truthy(refill_enabled) ? "ON" : "OFF")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_condenser_switch_is_set_to, Dm.truthy(refill_enabled) ? "ON" : "OFF")));
         return dot;
     }
 

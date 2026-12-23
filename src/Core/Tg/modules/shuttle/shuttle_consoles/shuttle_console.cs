@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_shuttle_shuttle_consoles_shuttle_console;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,7 +44,7 @@ public partial class obj_machinery_computer_shuttle : obj_machinery_computer
         // IS_HEAD_REVOLUTIONARY(user) (__DEFINES/antagonists.dm:326), expanded inline (gaps V1)
         if (Dm.truthy(is_station_level(user.z)) && user.mind != null && Dm.truthy(user.mind.has_antag_datum(typeof(datum_antagonist_rev_head))) && !Dm.@in(user.mind, dumb_rev_heads)) //Rev heads will get a one-time warning that they shouldn't leave
         {
-            to_chat(user, span_warning(I18n.T("You get a feeling that leaving the station might be a REALLY dumb idea...")));
+            to_chat(user, span_warning(I18n.T(Tx.you_get_a_feeling_that_leaving_the)));
             Dm.append(ref dumb_rev_heads, user.mind);
             return dot;
         }

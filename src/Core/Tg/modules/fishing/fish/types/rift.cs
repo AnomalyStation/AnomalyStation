@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_fishing_fish_types_rift;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class obj_item_fish_starfish_chrystarfish : obj_item_fish_starfis
     {
         if (status != FISH_ALIVE)
             return;
-        to_chat(feeder, span_warning(I18n.T("[] slips out of the spacetime in pain!", this)));
+        to_chat(feeder, span_warning(I18n.T(Tx.slips_out_of_the_spacetime_in_pain, this)));
 
         float tp_range = 6 * clamp(Dm.num(weight) / average_weight, 3, 9); // usually 6, plus or minus fish weight
         // teleports itself if on a turf otherwise its container - whatever it is
@@ -58,7 +59,7 @@ public partial class obj_item_fish_starfish_chrystarfish : obj_item_fish_starfis
     // tg: code/modules/fishing/fish/types/rift.dm:88
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        visible_message(span_suicide(I18n.T("[] swallows [] whole! It looks like they're trying to commit suicide!", user, this)));
+        visible_message(span_suicide(I18n.T(Tx.swallows_whole_it_looks_like_theyre_tryi, user, this)));
         await forceMove(user);
         // *everything*
         foreach (obj thing in Dm.each<obj>(user.get_contents()))
@@ -82,7 +83,7 @@ public partial class datum_embedding_chrystarfish : datum_embedding
     public override async DmTask jostle_effects()
     {
         await do_teleport(owner, get_turf(owner), 3, asoundin: Dm.resource("sound/effects/phasein.ogg"), channel: TELEPORT_CHANNEL_BLUESPACE);
-        owner.visible_message(span_danger(I18n.T("[] teleports as [] jostles inside of []!", owner, parent, owner.p_them())));
+        owner.visible_message(span_danger(I18n.T(Tx.teleports_as_jostles_inside_of, owner, parent, owner.p_them())));
     }
 }
 
@@ -170,7 +171,7 @@ public partial class obj_item_fish_dolphish : obj_item_fish
         if (patience == 0)
         {
             // No check, we always want sharky to bite jerky on 0
-            moc.visible_message(span_bolddanger(I18n.T("[] bites directly into [] and squirms away from [] grasp!", this, moc, moc.p_their())), span_userdanger(I18n.T("[] sinks its fangs into you!!", this)));
+            moc.visible_message(span_bolddanger(I18n.T(Tx.bites_directly_into_and_squirms_away_fro, this, moc, moc.p_their())), span_userdanger(I18n.T(Tx.sinks_its_fangs_into_you, this)));
             await moc.apply_damage(force, BRUTE, moc.get_active_hand(), wound_bonus: wound_bonus, exposed_wound_bonus: exposed_wound_bonus, sharpness: sharpness, attacking_item: this);
             await forceMove(moc.drop_location() as atom);
             moc.painful_scream();
@@ -180,14 +181,14 @@ public partial class obj_item_fish_dolphish : obj_item_fish
         else if (patience >= 1 && patience <= 10)
         {
             // No check, final warning as they struggle, also funny.
-            visible_message(span_bolddanger(I18n.T("[] thrashes against []'s grasp!", this, moc)));
+            visible_message(span_bolddanger(I18n.T(Tx.thrashes_against_s_grasp, this, moc)));
             moc.shake_up_animation();
         }
         else if (patience >= 10 && patience <= 15)
         {
             if (Dm.eq(last_effect, PATIENCE_FLINCH))
                 return;
-            visible_message(span_danger(I18n.T("[] flinches away from []!", this, moc)));
+            visible_message(span_danger(I18n.T(Tx.flinches_away_from, this, moc)));
             moc.shake_up_animation();
             last_effect = PATIENCE_FLINCH;
         }
@@ -195,7 +196,7 @@ public partial class obj_item_fish_dolphish : obj_item_fish
         {
             if (Dm.eq(last_effect, PATIENCE_UNCOMFY))
                 return;
-            visible_message(span_notice(I18n.T("[] seems uncomfortable in []'s grasp.", this, moc)));
+            visible_message(span_notice(I18n.T(Tx.seems_uncomfortable_in_s_grasp, this, moc)));
             last_effect = PATIENCE_UNCOMFY;
         }
     }
@@ -204,8 +205,8 @@ public partial class obj_item_fish_dolphish : obj_item_fish
     public override async DmTask<object> pet_fish(mob_living user = null, object in_aquarium = null)
     {
         user.visible_message(
-            span_warning(I18n.T("[] tries to pet [], but it sinks its fangs into [] hand!", user, this, user.p_their())),
-            span_warning(I18n.T("You try to pet [], but it sinks its fangs into your hand!", this)),
+            span_warning(I18n.T(Tx.tries_to_pet_but_it_sinks_its, user, this, user.p_their())),
+            span_warning(I18n.T(Tx.you_try_to_pet_but_it_sinks, this)),
             vision_distance: DEFAULT_MESSAGE_RANGE - 3);
         await user.apply_damage(force, BRUTE, user.get_active_hand(), wound_bonus: wound_bonus, exposed_wound_bonus: exposed_wound_bonus, sharpness: sharpness, attacking_item: this);
         if (!Dm.truthy(in_aquarium))
@@ -221,7 +222,7 @@ public partial class obj_item_fish_flumpulus : obj_item_fish
     // tg: code/modules/fishing/fish/types/rift.dm:307
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        visible_message(span_suicide(I18n.T("[] swallows [] whole! It looks like they're trying to commit suicide!", user, this)));
+        visible_message(span_suicide(I18n.T(Tx.swallows_whole_it_looks_like_theyre_tryi, user, this)));
         await forceMove(user);
         object dot = MANUAL_SUICIDE;
         float times = rand(5, 15);
@@ -241,7 +242,7 @@ public partial class obj_item_fish_flumpulus : obj_item_fish
         obj_item_organ_eyes new_eyes = await Dm.new_async(new_eyes_type, user) as obj_item_organ_eyes;
         await new_eyes.Insert(user as mob_living_carbon);
         playsound(user, Dm.resource("sound/effects/cartoon_sfx/cartoon_pop.ogg"), 50, TRUE);
-        user.visible_message(I18n.T("[]'s [] suddenly sprout stalks and turn into []!", user, eyes != null ? eyes : I18n.T("eye holes"), new_eyes));
+        user.visible_message(I18n.T(Tx.s_suddenly_sprout_stalks_and_turn_into, user, eyes != null ? eyes : I18n.T(Tx.eye_holes), new_eyes));
         spawn(-1, async () =>
         {
             await user.emote("scream");
@@ -249,7 +250,7 @@ public partial class obj_item_fish_flumpulus : obj_item_fish
             await sleep(5 * SECONDS);
             if (!QDELETED(eyes))
             {
-                eyes.visible_message(span_danger(I18n.T("[] rapidly turn to dust.", eyes)));
+                eyes.visible_message(span_danger(I18n.T(Tx.rapidly_turn_to_dust, eyes)));
                 await eyes.dust();
             }
         });
@@ -273,7 +274,7 @@ public partial class obj_item_fish_flumpulus : obj_item_fish
 
         foreach (mob_living fallen_mob in Dm.each<mob_living>(falling_movables))
         {
-            visible_message(span_danger(I18n.T("[] flattens like a pancake as [] lands on top of it!", this, fallen_mob)));
+            visible_message(span_danger(I18n.T(Tx.flattens_like_a_pancake_as_lands_on, this, fallen_mob)));
             await damage_fish(max_integrity * integrity_failure * 0.9f); // very "durable"
             await AddElement(typeof(datum_element_squish), 15 * SECONDS);
             await fallen_mob.Paralyze(0.5f * SECONDS);
@@ -290,19 +291,19 @@ public partial class obj_item_fish_gullion : obj_item_fish
     // tg: code/modules/fishing/fish/types/rift.dm:395
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        visible_message(span_suicide(I18n.T("[] swallows [] whole! It looks like they're trying to commit suicide!", user, this)));
+        visible_message(span_suicide(I18n.T(Tx.swallows_whole_it_looks_like_theyre_tryi, user, this)));
         await forceMove(user);
         datum_gas_mixture environment = await user.loc.return_air() as datum_gas_mixture;
         object oxygen_in_air = Dm.locate_type(typeof(datum_gas_oxygen), environment.moles);
         if (!Dm.truthy(oxygen_in_air) || (status == FISH_DEAD))
         {
-            visible_message(span_suicide(I18n.T("[] chokes and dies! (Wait, from the fish or from lack of air?)", user)));
+            visible_message(span_suicide(I18n.T(Tx.chokes_and_dies_wait_from_the_fish, user)));
             return OXYLOSS;
         }
 
         await user.petrify(statue_timer: INFINITY);
         await user.death();
-        visible_message(span_suicide(I18n.T("[]'s skin turns into quartz upon contact with the oxygen in the air!'", user)));
+        visible_message(span_suicide(I18n.T(Tx.s_skin_turns_into_quartz_upon_contact, user)));
         qdel(this);
         return MANUAL_SUICIDE;
     }
@@ -336,12 +337,12 @@ public partial class obj_item_fish_mossglob : obj_item_fish
     // tg: code/modules/fishing/fish/types/rift.dm:471
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        visible_message(span_suicide(I18n.T("[] sticks [] arm deep into []! It looks like they're trying to offer themselves to it!", user, user.p_their(), this)));
+        visible_message(span_suicide(I18n.T(Tx.sticks_arm_deep_into_it_looks_like, user, user.p_their(), this)));
         await user.drop_everything();
         await set_status(FISH_ALIVE);
         transform = (transform as matrix).Scale(1.15f, 1.15f);
         await update_size_and_weight(new_size: Dm.num(size) * 1.15f, new_weight: Dm.num(weight) * 1.15f);
-        visible_message(span_suicide(I18n.T("[] is absorbed into []!", user, this)));
+        visible_message(span_suicide(I18n.T(Tx.is_absorbed_into, user, this)));
         await objectify(user, this);
         return MANUAL_SUICIDE_NONLETHAL;
     }
@@ -411,10 +412,10 @@ public partial class obj_item_fish_babbelfish : obj_item_fish
         {
             if (moron_inside != null)
             {
-                visible_message(span_suicide(I18n.T("[] puts [] against their lips, but [] is already full!", user, this, this)));
+                visible_message(span_suicide(I18n.T(Tx.puts_against_their_lips_but_is_already, user, this, this)));
                 return SHAME;
             }
-            visible_message(span_suicide(I18n.T("[] puts [] against their lips, but []'s psychic afterimage sucks [] inward!", user, this, this, user.p_them())));
+            visible_message(span_suicide(I18n.T(Tx.puts_against_their_lips_but_s_psychic, user, this, this, user.p_them())));
             await user.drop_everything();
             await objectify(user, this);
             await user.fully_replace_character_name(null, name); // fish's name
@@ -425,12 +426,12 @@ public partial class obj_item_fish_babbelfish : obj_item_fish
             return MANUAL_SUICIDE_NONLETHAL; // in case they somehow break out
         }
 
-        visible_message(span_suicide(I18n.T("[] puts [] against their lips! It looks like they're preparing to say something!", user, this)));
-        object psychic_speech = await tgui_input_text(user, message: I18n.T("Say something!"), title: I18n.T("What are your last words?"), timeout: 15 * SECONDS);
+        visible_message(span_suicide(I18n.T(Tx.puts_against_their_lips_it_looks_like, user, this)));
+        object psychic_speech = await tgui_input_text(user, message: I18n.T(Tx.say_something), title: I18n.T(Tx.what_are_your_last_words), timeout: 15 * SECONDS);
         if (!Dm.truthy(psychic_speech) || !Dm.@in(this, user.get_contents()))
         {
             await user.say("Err, umm... uhh... erm...", forced: "blustering like a moron due to babbelfish suicide");
-            visible_message(span_suicide(I18n.T("[] dies from shame!", user)));
+            visible_message(span_suicide(I18n.T(Tx.dies_from_shame, user)));
             return OXYLOSS;
         }
 
@@ -496,7 +497,7 @@ public partial class obj_item_fish_babbelfish : obj_item_fish
         {
             if (Dm.truthy(screeched.can_block_magic(MAGIC_RESISTANCE_MIND, charge_cost: 1)))
             {
-                to_chat(screeched, span_notice(I18n.T("You resist the psychic wail!")));
+                to_chat(screeched, span_notice(I18n.T(Tx.you_resist_the_psychic_wail)));
                 continue;
             }
             float power = 1;
@@ -533,7 +534,7 @@ public partial class obj_item_fish_babbelfish : obj_item_fish
             affected++;
         }
         if (affected != 0)
-            visible_message(span_bolddanger(I18n.T("[]'s wail kills [] fish nearby!", this, affected))); // m-m-m-m-m-MONSTER KILL
+            visible_message(span_bolddanger(I18n.T(Tx.s_wail_kills_fish_nearby, this, affected))); // m-m-m-m-m-MONSTER KILL
     }
 
     // tg: code/modules/fishing/fish/types/rift.dm:669
@@ -545,11 +546,11 @@ public partial class obj_item_fish_babbelfish : obj_item_fish
 
         if ((living_user.usable_hands < 2) && !HAS_TRAIT(user, TRAIT_STRENGTH))
         {
-            to_chat(user, span_notice(I18n.T("[] is too dense to twist apart with only one hand.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.is_too_dense_to_twist_apart_with, this)));
             return null;
         }
 
-        to_chat(user, span_danger(I18n.T("You start pulling and twisting [], trying to split it down the middle...", this)));
+        to_chat(user, span_danger(I18n.T(Tx.you_start_pulling_and_twisting_trying_to, this)));
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, this)))
             return null;
 
@@ -577,7 +578,7 @@ public partial class obj_item_organ_ears_babbelfish : obj_item_organ_ears
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("%PRONOUN_They %PRONOUN_have weird, deep-rooted obsidian tubes sticking out of where their ears should be.")));
+        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.pronoun_they_pronoun_have_weird_deep_roo)));
         babbel_overlay = Dm.@new<datum_bodypart_overlay_simple_babbearfish>();
         removal_holder = Dm.@new<datum_language_holder>(this);
         return dot;
@@ -613,16 +614,16 @@ public partial class obj_item_organ_ears_babbelfish : obj_item_organ_ears
         obj_item_organ_ears ears = target_mob.get_organ_slot(ORGAN_SLOT_EARS) as obj_item_organ_ears;
         if (ears == null)
         {
-            to_chat(user, span_notice(I18n.T("[] ears to shove [] into!", target_mob == user ? I18n.T("You don't have") : Dm.add(target_mob, "has no"), this)));
+            to_chat(user, span_notice(I18n.T(Tx.ears_to_shove_into, target_mob == user ? I18n.T(Tx.you_dont_have) : Dm.add(target_mob, "has no"), this)));
             return dot;
         }
 
-        to_chat(user, span_danger(I18n.T("You start shoving [] into [] ears. Probably a bad idea.", this, target_mob == user ? I18n.T("your") : Dm.add(target_mob, "'s"))));
+        to_chat(user, span_danger(I18n.T(Tx.you_start_shoving_into_ears_probably_a, this, target_mob == user ? I18n.T(Tx.your) : Dm.add(target_mob, "'s"))));
         if (!Dm.truthy(await do_after(user, 2.5f * SECONDS * (target_mob == user ? 1 : 3), this)))
             return dot;
 
         await user.apply_damage(25, BRUTE, user.get_bodypart(ears.zone), attacking_item: this);
-        to_chat(user, span_notice(I18n.T("As you're shoving them in, the [] take on a life of their own and brutishly crawl right into [] ears, taking their place entirely while maiming []  []!", this, target_mob == user ? I18n.T("your") : Dm.add(target_mob, "'s"), target_mob == user ? I18n.T("your") : target_mob.p_their(), ears.zone)));
+        to_chat(user, span_notice(I18n.T(Tx.as_youre_shoving_them_in_the_take, this, target_mob == user ? I18n.T(Tx.your) : Dm.add(target_mob, "'s"), target_mob == user ? I18n.T(Tx.your) : target_mob.p_their(), ears.zone)));
         playsound(user, Dm.resource("sound/effects/magic/demon_consume.ogg"), vol: 100, falloff_exponent: 2, vary: TRUE);
         // bad moodlet
         await user.temporarilyRemoveItemFromInventory(this, TRUE);
@@ -644,7 +645,7 @@ public partial class obj_item_organ_ears_babbelfish : obj_item_organ_ears
 
         if (HAS_MIND_TRAIT(organ_owner, TRAIT_TOWER_OF_BABEL))
         {
-            to_chat(organ_owner, span_noticealien(I18n.T("You don't feel that much different this time. Looks like your brain has attuned to the []'s effect.", this)));
+            to_chat(organ_owner, span_noticealien(I18n.T(Tx.you_dont_feel_that_much_different_this, this)));
             return null;
         }
 
@@ -659,7 +660,7 @@ public partial class obj_item_organ_ears_babbelfish : obj_item_organ_ears
             organ_owner.remove_all_languages(source: LANGUAGE_ALL);
             //but speak everything
             organ_owner.grant_all_languages(language_flags: SPOKEN_LANGUAGE, grant_omnitongue: FALSE, source: LANGUAGE_BABEL);
-            to_chat(organ_owner, span_noticealien(I18n.T("You feel like you've been given the first half of a cosmic puzzle!")));
+            to_chat(organ_owner, span_noticealien(I18n.T(Tx.you_feel_like_youve_been_given_the)));
         }
         else if (roll >= 46 && roll <= 90)
         {
@@ -667,14 +668,14 @@ public partial class obj_item_organ_ears_babbelfish : obj_item_organ_ears
             organ_owner.remove_all_languages(source: LANGUAGE_ALL);
             // but understand everything
             organ_owner.grant_all_languages(language_flags: UNDERSTOOD_LANGUAGE, grant_omnitongue: FALSE, source: LANGUAGE_BABEL);
-            to_chat(organ_owner, span_noticealien(I18n.T("You feel like you've been given the second half of a cosmic puzzle!")));
+            to_chat(organ_owner, span_noticealien(I18n.T(Tx.you_feel_like_youve_been_given_the_2)));
         }
         else if (roll >= 91 && roll <= 100)
         {
             // jackpot!
             organ_owner.grant_all_languages(language_flags: ALL, grant_omnitongue: TRUE, source: LANGUAGE_BABEL);
-            to_chat(organ_owner, span_noticealien(I18n.T("You feel like you've been given both halves of a cosmic puzzle!")));
-            to_chat(organ_owner, span_boldnicegreen(I18n.T("So <i>that's</i> what they said to you that one time...")));
+            to_chat(organ_owner, span_noticealien(I18n.T(Tx.you_feel_like_youve_been_given_both)));
+            to_chat(organ_owner, span_boldnicegreen(I18n.T(Tx.so_thats_what_they_said_to_you)));
         }
 
         if (organ_owner.mind != null)
@@ -691,7 +692,7 @@ public partial class obj_item_organ_ears_babbelfish : obj_item_organ_ears
         // Reset
         carbon_owner.remove_all_languages(source: LANGUAGE_ALL);
         carbon_owner.copy_languages(removal_holder);
-        to_chat(carbon_owner, span_notice(I18n.T("You feel significantly more mundane.")));
+        to_chat(carbon_owner, span_notice(I18n.T(Tx.you_feel_significantly_more_mundane)));
         QDEL_NULL(ref removal_holder);
         QDEL_NULL(ref bound_component);
     }
@@ -699,14 +700,14 @@ public partial class obj_item_organ_ears_babbelfish : obj_item_organ_ears
     // tg: code/modules/fishing/fish/types/rift.dm:820
     public virtual void on_drain_magic(mob user = null)
     {
-        to_chat(user, span_noticealien(I18n.T("Your [] pop as they protect your mind from psychic phenomena!", this)));
+        to_chat(user, span_noticealien(I18n.T(Tx.your_pop_as_they_protect_your_mind, this)));
         adjust_temporary_deafness(40 * SECONDS);
     }
 
     // tg: code/modules/fishing/fish/types/rift.dm:824
     public virtual async DmTask on_expire(mob user = null)
     {
-        to_chat(user, span_noticealien(I18n.T("Your [] suddenly burst apart!", this)));
+        to_chat(user, span_noticealien(I18n.T(Tx.your_suddenly_burst_apart, this)));
         await apply_organ_damage(maxHealth, maxHealth);
     }
 }

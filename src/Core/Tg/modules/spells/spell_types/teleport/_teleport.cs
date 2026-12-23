@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_teleport__teleport;
 
 namespace Anomaly.Core.Tg;
 
@@ -137,7 +138,7 @@ public partial class datum_action_cooldown_spell_teleport_area_teleport : datum_
         if (Dm.truthy(randomise_selection))
             target_area = pick(GLOB.teleportlocs);
         else
-            target_area = await tgui_input_list(cast_on, I18n.T("Chose an area to teleport to."), I18n.T("Teleport"), GLOB.teleportlocs);
+            target_area = await tgui_input_list(cast_on, I18n.T(Tx.chose_an_area_to_teleport_to), I18n.T(Tx.teleport), GLOB.teleportlocs);
 
         if (QDELETED(this) || QDELETED(cast_on) || (owner != null && !Dm.truthy(await can_cast_spell())))
             return Dm.bitor(dot, SPELL_CANCEL_CAST);

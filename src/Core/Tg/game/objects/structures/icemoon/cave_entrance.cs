@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_icemoon_cave_entrance;
 
 namespace Anomaly.Core.Tg;
 
@@ -78,7 +79,7 @@ public partial class obj_structure_spawner_ice_moon : obj_structure_spawner
     public virtual void destroy_effect()
     {
         playsound(loc, Dm.resource("sound/effects/explosion/explosionfar.ogg"), 200, TRUE);
-        visible_message(span_bolddanger(I18n.T("[] collapses, sealing everything inside!</span>\n<span class='warning'>Ores fall out of the cave as it is destroyed!", this)));
+        visible_message(span_bolddanger(I18n.T(Tx.collapses_sealing_everything_inside_ores, this)));
     }
 
     /**
@@ -162,7 +163,7 @@ public partial class obj_effect_collapsing_demonic_portal : obj_effect
     {
         object dot = base.Initialize(mapload, __extra);
         playsound(loc, Dm.resource("sound/effects/tendril_destroyed.ogg"), 200, FALSE, 50, TRUE, TRUE);
-        visible_message(span_bolddanger(I18n.T("[] begins to collapse, cutting it off from this world!", this)));
+        visible_message(span_bolddanger(I18n.T(Tx.begins_to_collapse_cutting_it_off_from, this)));
         animate(this, Dm.named("transform", matrix().Scale(0, 1)), Dm.named("alpha", 50), Dm.named("time", 5 * SECONDS));
         _addtimer(Dm.@new<datum_callback>(this, nameof(collapse)), 5 * SECONDS, file: "code/game/objects/structures/icemoon/cave_entrance.dm", line: 128);
         return dot;
@@ -186,7 +187,7 @@ public partial class obj_effect_collapsing_demonic_portal : obj_effect
     // tg: code/game/objects/structures/icemoon/cave_entrance.dm:142
     public virtual void drop_loot()
     {
-        visible_message(span_warning(I18n.T("Something slips out of []!", this)));
+        visible_message(span_warning(I18n.T(Tx.something_slips_out_of, this)));
         float loot = rand(1, 100);
         if (loot >= 1 && loot <= 80)
             Dm.@new<obj_structure_closet_crate_necropolis_tendril_demonic>(loc);

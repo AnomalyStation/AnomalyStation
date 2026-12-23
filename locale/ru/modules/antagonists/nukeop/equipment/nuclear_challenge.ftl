@@ -1,0 +1,22 @@
+# machine draft
+on-second-thought-the-element-of-surpris = Поразмыслив, элемент неожиданности не так уж и плох.
+# machine draft
+youve-attracted-the-attention-of-powerfu = Вы привлекли внимание могущественных сил внутри Синдиката. Вашей команде выдан бонусный набор телекристаллов. Великие дела ждут вас, если вы выполните задание.
+# machine draft
+your-uplink-could-not-be-found-so = Ваш аплинк не найден, поэтому ваша доля бонусных телекристаллов команды отправлена блюспейсом в { CASE($a1, "acc") }.
+# machine draft
+coughs-up-a-half-digested-telecrystal = { CAPITALIZE(CASE($a1, "nom")) } выкашливает наполовину переваренный телекристалл
+# machine draft
+you-cough-up-a-half-digested-telecrystal = Вы выкашливаете наполовину переваренный телекристалл!
+# machine draft
+you-are-already-in-the-process-of = Вы уже в процессе объявления войны! Определитесь.
+# machine draft
+the-enemy-crew-is-too-small-to = Вражеская команда слишком мала, чтобы объявлять ей войну.
+# machine draft
+you-have-to-be-at-your-base = Чтобы использовать это, нужно находиться на своей базе.
+# machine draft
+its-too-late-to-declare-hostilities-your = Слишком поздно объявлять о начале боевых действий. Ваши покровители уже заняты другими планами. Придётся обойтись тем, что есть под рукой.
+# machine draft
+war-has-already-been-declared = Война уже объявлена!
+# machine draft
+you-shouldnt-have-this = У вас не должно быть этого!

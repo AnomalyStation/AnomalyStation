@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_mob_movement;
 
 namespace Anomaly.Core.Tg;
 
@@ -209,7 +210,7 @@ public partial class client : datum
         else if (HAS_TRAIT(mob, TRAIT_RESTRAINED))
         {
             move_delay = world.time + (1 * SECONDS); // COOLDOWN_START(src, move_delay, 1 SECONDS)
-            to_chat(this, span_warning(I18n.T("You're restrained! You can't move!")));
+            to_chat(this, span_warning(I18n.T(Tx.youre_restrained_you_cant_move)));
             return TRUE;
         }
         // tg: :164  (resist_grab is translated since M4b slice 3, living.cs)
@@ -324,7 +325,7 @@ public partial class client : datum
         obj_effect_decal_cleanable_food_salt salt = Dm.locate_type(typeof(obj_effect_decal_cleanable_food_salt), stepTurf) as obj_effect_decal_cleanable_food_salt;
         if (salt != null)
         {
-            to_chat(L, span_warning(I18n.T("[] bars your passage!", salt)));
+            to_chat(L, span_warning(I18n.T(Tx.bars_your_passage, salt)));
             if (isrevenant(L))
             {
                 mob_living_basic_revenant ghostie = (mob_living_basic_revenant)L;
@@ -335,12 +336,12 @@ public partial class client : datum
         }
         if (Dm.truthy(Dm.bitand(stepTurf.turf_flags, NOJAUNT)))
         {
-            to_chat(L, span_warning(I18n.T("Some strange aura is blocking the way.")));
+            to_chat(L, span_warning(I18n.T(Tx.some_strange_aura_is_blocking_the_way)));
             return false;
         }
         if (HAS_TRAIT(stepTurf, TRAIT_TURF_BLESSED))
         {
-            to_chat(L, span_warning(I18n.T("Holy energies block your path!")));
+            to_chat(L, span_warning(I18n.T(Tx.holy_energies_block_your_path)));
             return false;
         }
 
@@ -402,7 +403,7 @@ public partial class mob : atom_movable
         {
             // We set it down here so future calls to Process_Spacemove by the same pair in the same tick don't lead to fucky
             ((atom_movable)backup).last_pushoff = world.time;
-            to_chat(this, span_info(I18n.T("You push off of [] to propel yourself.", backup)));
+            to_chat(this, span_info(I18n.T(Tx.you_push_off_of_to_propel_yourself, backup)));
         }
         return TRUE;
     }
@@ -614,7 +615,7 @@ public partial class mob : atom_movable
         if (!await FlyLevel(UP, 1))
             return null;
         if (Dm.truthy(await zMove(UP, z_move_flags: ZMOVE_FLIGHT_FLAGS | ZMOVE_FEEDBACK)))
-            to_chat(this, span_notice(I18n.T("You move upwards.")));
+            to_chat(this, span_notice(I18n.T(Tx.you_move_upwards)));
         return null;
     }
 
@@ -662,7 +663,7 @@ public partial class mob : atom_movable
         if (!await FlyLevel(DOWN, -1))
             return null;
         if (Dm.truthy(await zMove(DOWN, z_move_flags: ZMOVE_FLIGHT_FLAGS | ZMOVE_FEEDBACK)))
-            to_chat(this, span_notice(I18n.T("You move down.")));
+            to_chat(this, span_notice(I18n.T(Tx.you_move_down)));
         return FALSE;
     }
 }

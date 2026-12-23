@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_harvester;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class obj_machinery_harvester : obj_machinery
     {
         object dot = base.Initialize(mapload, __extra);
         if (prob(1))
-            name = I18n.T("auto-autopsy");
+            name = I18n.T(Tx.auto_autopsy);
         return dot;
     }
 
@@ -95,7 +96,7 @@ public partial class obj_machinery_harvester : obj_machinery
         if (Dm.truthy(panel_open))
         {
             output_dir = turn(output_dir, -90);
-            to_chat(user, span_notice(I18n.T("You change []'s output settings, setting the output to [].", this, dir2text(output_dir))));
+            to_chat(user, span_notice(I18n.T(Tx.you_change_s_output_settings_setting_the, this, dir2text(output_dir))));
             return CLICK_ACTION_SUCCESS;
         }
         if (Dm.truthy(harvesting) || Dm.truthy(state_open) || !Dm.truthy(await can_harvest()))
@@ -122,7 +123,7 @@ public partial class obj_machinery_harvester : obj_machinery
             {
                 if (!HAS_TRAIT(abiotic_item, TRAIT_NODROP))
                 {
-                    await say(I18n.T("Subject may not have abiotic items on."));
+                    await say(I18n.T(Tx.subject_may_not_have_abiotic_items_on));
                     playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 30, TRUE);
                     return null;
                 }
@@ -130,13 +131,13 @@ public partial class obj_machinery_harvester : obj_machinery
         }
         if (!Dm.truthy(Dm.bitand(carbon_occupant.mob_biotypes, MOB_ORGANIC)))
         {
-            await say(I18n.T("Subject is not organic."));
+            await say(I18n.T(Tx.subject_is_not_organic));
             playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 30, TRUE);
             return null;
         }
         if (!Dm.truthy(allow_living) && !IS_DEAD_OR_FAKING(carbon_occupant))
         {
-            await say(I18n.T("Subject is still alive."));
+            await say(I18n.T(Tx.subject_is_still_alive));
             playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 30, TRUE);
             return null;
         }
@@ -154,16 +155,16 @@ public partial class obj_machinery_harvester : obj_machinery
         if (carbon_occupant.client != null && carbon_occupant.stat <= HARD_CRIT)
         {
             notify_ghosts(
-                I18n.T("[] is about to be ground up by a malfunctioning organ harvester!", carbon_occupant.real_name),
+                I18n.T(Tx.is_about_to_be_ground_up_by, carbon_occupant.real_name),
                 source: this,
-                header: I18n.T("Gruesome!"));
+                header: I18n.T(Tx.gruesome));
         }
 
         operation_order = reverse_range(carbon_occupant.get_bodyparts() as DmList) as DmList; //Chest and head are first in bodyparts, so we invert it to make them suffer more
         warming_up = TRUE;
         harvesting = TRUE;
-        visible_message(span_notice(I18n.T("\\The [] begins warming up!", this)));
-        await say(I18n.T("Initializing harvest protocol."));
+        visible_message(span_notice(I18n.T(Tx.begins_warming_up, this)));
+        await say(I18n.T(Tx.initializing_harvest_protocol));
         update_appearance();
         _addtimer(Dm.@new<datum_callback>(this, nameof(harvest)), interval, file: "code/game/machinery/harvester.dm", line: 116);
     }
@@ -216,12 +217,12 @@ public partial class obj_machinery_harvester : obj_machinery
         await open_machine();
         if (!Dm.truthy(success))
         {
-            await say(I18n.T("Protocol interrupted. Aborting harvest."));
+            await say(I18n.T(Tx.protocol_interrupted_aborting_harvest));
             playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 30, TRUE);
         }
         else
         {
-            await say(I18n.T("Subject has been successfully harvested."));
+            await say(I18n.T(Tx.subject_has_been_successfully_harvested));
             playsound(this, Dm.resource("sound/machines/microwave/microwave-end.ogg"), 100, FALSE);
         }
     }
@@ -232,12 +233,12 @@ public partial class obj_machinery_harvester : obj_machinery
         await DmTask.CompletedTask;
         if (occupant != null)
         {
-            to_chat(user, span_warning(I18n.T("[] is currently occupied!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_currently_occupied, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(state_open))
         {
-            to_chat(user, span_warning(I18n.T("[] must be closed to [] its maintenance hatch!", this, Dm.truthy(panel_open) ? I18n.T("close") : I18n.T("open"))));
+            to_chat(user, span_warning(I18n.T(Tx.must_be_closed_to_its_maintenance_hatch, this, Dm.truthy(panel_open) ? I18n.T(Tx.close) : I18n.T(Tx.open))));
             return ITEM_INTERACT_BLOCKING;
         }
         return default_deconstruction_screwdriver(user, tool);
@@ -259,7 +260,7 @@ public partial class obj_machinery_harvester : obj_machinery
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         allow_living = TRUE;
         allow_clothing = TRUE;
-        balloon_alert(user, I18n.T("lifesign scanners overloaded"));
+        balloon_alert(user, I18n.T(Tx.lifesign_scanners_overloaded));
         return TRUE;
     }
 
@@ -268,12 +269,12 @@ public partial class obj_machinery_harvester : obj_machinery
     {
         if (!Dm.truthy(harvesting))
         {
-            visible_message(span_notice(I18n.T("[] emerges from []!", occupant, this)),
-                span_notice(I18n.T("You climb out of []!", this)));
+            visible_message(span_notice(I18n.T(Tx.emerges_from, occupant, this)),
+                span_notice(I18n.T(Tx.you_climb_out_of, this)));
             await open_machine();
         }
         else
-            to_chat(user, span_warning(I18n.T("[] is active and can't be opened!", this))); //rip
+            to_chat(user, span_warning(I18n.T(Tx.is_active_and_cant_be_opened, this))); //rip
         return null;
     }
 
@@ -300,11 +301,11 @@ public partial class obj_machinery_harvester : obj_machinery
         if (Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
             return dot;
         if (Dm.truthy(state_open))
-            Dm.append(ref dot, span_notice(I18n.T("[] must be closed before harvesting.", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.must_be_closed_before_harvesting, this)));
         else if (!Dm.truthy(harvesting))
-            Dm.append(ref dot, span_notice(I18n.T("Alt-click [] to start harvesting.", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_start_harvesting, this)));
         if (Dm.truthy(in_range(user, this)) || isobserver(user))
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads: Harvest speed at <b>[]</b> seconds per organ. Outputting to the <b>[]</b>.", interval * 0.1f, dir2text(output_dir))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_harvest_speed_a, interval * 0.1f, dir2text(output_dir))));
         return dot;
     }
 }

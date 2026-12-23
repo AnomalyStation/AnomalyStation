@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_wires_fax;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,10 +43,10 @@ public partial class datum_wires_fax : datum_wires
     {
         obj_machinery_fax machine = (obj_machinery_fax)holder;
         DmList status = Dm.list();
-        Dm.append(ref status, I18n.T("A red light is [].", machine.seconds_electrified != 0 ? "blinking" : "off"));
-        Dm.append(ref status, I18n.T("The network light is [].", Dm.truthy(machine.visible_to_network) ? "on" : "off"));
-        Dm.append(ref status, I18n.T("The output servo is [].", Dm.truthy(machine.hurl_contents) ? "spinning rapidly" : "on"));
-        Dm.append(ref status, I18n.T("The input servo is [].", Dm.truthy(machine.allow_exotic_faxes) ? "spinning rapidly" : "on"));
+        Dm.append(ref status, I18n.T(Tx.a_red_light_is, machine.seconds_electrified != 0 ? "blinking" : "off"));
+        Dm.append(ref status, I18n.T(Tx.the_network_light_is, Dm.truthy(machine.visible_to_network) ? "on" : "off"));
+        Dm.append(ref status, I18n.T(Tx.the_output_servo_is, Dm.truthy(machine.hurl_contents) ? "spinning rapidly" : "on"));
+        Dm.append(ref status, I18n.T(Tx.the_input_servo_is, Dm.truthy(machine.allow_exotic_faxes) ? "spinning rapidly" : "on"));
         return status;
     }
 

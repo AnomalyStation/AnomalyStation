@@ -1,0 +1,10 @@
+you-start-slicing-the-floorweld-off = You start slicing the floorweld off { $a1 }...
+you-slice-the-floorweld-off = You slice the floorweld off { $a1 }.
+an-led-image-of-a-turtle-is = An LED image of a turtle is displayed on the side of the outlet.
+an-led-image-of-a-bumblebee-is = An LED image of a bumblebee is displayed on the side of the outlet.
+an-led-image-of-a-speeding-bullet = An LED image of a speeding bullet is displayed on the side of the outlet.
+an-led-image-of-a-grawlix-is = An LED image of a grawlix is displayed on the side of the outlet.
+the-led-display-flashes-an-error = The LED display flashes an error!
+you-adjust-the-ejection-force-on = You adjust the ejection force on \the { $a1 }.
+ejection-force-maximized = ejection force maximized
+is-ripped-free-from-the-floor = { $a1 } is ripped free from the floor!

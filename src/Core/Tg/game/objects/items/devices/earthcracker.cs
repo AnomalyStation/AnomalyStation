@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_earthcracker;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,7 +54,7 @@ public partial class obj_item_earthcracker : obj_item
         {
             if (Dm.truthy(activation_timer))
                 return FALSE;
-            bool response = Dm.eq(await tgui_alert(user, I18n.T("Activate the earthcracker?"), I18n.T("Activate?"), Dm.list("Yes", "No")), "Yes");
+            bool response = Dm.eq(await tgui_alert(user, I18n.T(Tx.activate_the_earthcracker), I18n.T(Tx.activate), Dm.list("Yes", "No")), "Yes");
             if (!response)
                 return FALSE;
             if (!Dm.truthy(await user.Adjacent(this)))
@@ -69,7 +70,7 @@ public partial class obj_item_earthcracker : obj_item
         }
         else if (status == EARTHCRACKER_SPENT)
         {
-            balloon_alert(user, I18n.T("used up!"));
+            balloon_alert(user, I18n.T(Tx.used_up));
             return FALSE;
         }
         return dot;
@@ -93,19 +94,19 @@ public partial class obj_item_earthcracker : obj_item
     {
         if (Dm.truthy(anchored) && status == EARTHCRACKER_SPENT)
         {
-            balloon_alert(user, I18n.T("it falls apart"));
+            balloon_alert(user, I18n.T(Tx.it_falls_apart));
             animate(this, 0.6f * SECONDS, Dm.named("alpha", 0), Dm.named("easing", Dm.bitor(CIRCULAR_EASING, EASE_IN)));
             _addtimer(Dm.@new<datum_callback>(this, nameof(post_break)), 0.6f * SECONDS, file: "code/game/objects/items/devices/earthcracker.dm", line: 71);
             return ITEM_INTERACT_SUCCESS;
         }
         if (!Dm.truthy(anchored) && status == EARTHCRACKER_READY)
         {
-            balloon_alert(user, I18n.T("arm in hands first!"));
+            balloon_alert(user, I18n.T(Tx.arm_in_hands_first));
             return ITEM_INTERACT_SUCCESS;
         }
         if (Dm.truthy(anchored) && status == EARTHCRACKER_ACTIVE)
         {
-            balloon_alert(user, I18n.T("unfastening from the floor..."));
+            balloon_alert(user, I18n.T(Tx.unfastening_from_the_floor));
             if (!Dm.truthy(await tool.use_tool(this, user, 8 * SECONDS, volume: 50)))
                 return ITEM_INTERACT_FAILURE;
             anchored = FALSE;
@@ -122,11 +123,11 @@ public partial class obj_item_earthcracker : obj_item
         switch (status)
         {
             case EARTHCRACKER_ACTIVE:
-                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Activate device");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.activate_device);
                 break;
             case EARTHCRACKER_SPENT:
                 if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
-                    context[SCREENTIP_CONTEXT_LMB] = I18n.T("Disassemble device");
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.disassemble_device);
                 break;
         }
         return CONTEXTUAL_SCREENTIP_SET;
@@ -137,9 +138,9 @@ public partial class obj_item_earthcracker : obj_item
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (status == EARTHCRACKER_SPENT)
-            dot.Add(span_warning(I18n.T("This device is toast. You could disassemble the remains using a [].", EXAMINE_HINT(I18n.T("Wrench")))));
+            dot.Add(span_warning(I18n.T(Tx.this_device_is_toast_you_could_disassemb, EXAMINE_HINT(I18n.T(Tx.wrench)))));
         else
-            dot.Add(span_info(I18n.T("This device can be unanchored using a [].", EXAMINE_HINT(I18n.T("Wrench")))));
+            dot.Add(span_info(I18n.T(Tx.this_device_can_be_unanchored_using_a, EXAMINE_HINT(I18n.T(Tx.wrench)))));
         return dot;
     }
 
@@ -151,19 +152,19 @@ public partial class obj_item_earthcracker : obj_item
             return FALSE;
         if (isgroundlessturf(arm_location))
         {
-            balloon_alert(user, I18n.T("can't deploy here"));
+            balloon_alert(user, I18n.T(Tx.cant_deploy_here));
             return FALSE;
         }
 
         if (status == EARTHCRACKER_SPENT)
         {
-            balloon_alert(user, I18n.T("used up!"));
+            balloon_alert(user, I18n.T(Tx.used_up));
             return FALSE;
         }
-        balloon_alert(user, I18n.T("arming..."));
+        balloon_alert(user, I18n.T(Tx.arming));
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, this)))
         {
-            balloon_alert(user, I18n.T("failed to arm"));
+            balloon_alert(user, I18n.T(Tx.failed_to_arm));
             return FALSE;
         }
 

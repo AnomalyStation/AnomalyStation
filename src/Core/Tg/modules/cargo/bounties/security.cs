@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_bounties_security;
 
 namespace Anomaly.Core.Tg;
 
@@ -93,7 +94,7 @@ public partial class datum_bounty_patrol : datum_bounty
     }
 
     // tg: code/modules/cargo/bounties/security.dm:61
-    public override object print_required() => I18n.T("[]/[] meters", get_progress(), needed_coverage);
+    public override object print_required() => I18n.T(Tx.meters, get_progress(), needed_coverage);
 
     // tg: code/modules/cargo/bounties/security.dm:64
     public override object can_claim() => get_progress() >= needed_coverage ? TRUE : FALSE;
@@ -156,7 +157,7 @@ public partial class datum_bounty_patrol : datum_bounty
         if (alerted == 0)
         {
             alerted = 1;
-            Waiting.NoSleep(account.bank_card_talk(I18n.T("Patrol started. Travel [] meters in the area to complete your patrol.", needed_coverage), force: TRUE));
+            Waiting.NoSleep(account.bank_card_talk(I18n.T(Tx.patrol_started_travel_meters_in_the_area, needed_coverage), force: TRUE));
             return;
         }
 
@@ -164,28 +165,28 @@ public partial class datum_bounty_patrol : datum_bounty
         if (progress_percent >= 0.25f && alerted < 2)
         {
             alerted = 2;
-            Waiting.NoSleep(account.bank_card_talk(I18n.T("Patrol 25% complete."), force: TRUE));
+            Waiting.NoSleep(account.bank_card_talk(I18n.T(Tx.patrol_25_complete), force: TRUE));
             return;
         }
 
         if (progress_percent >= 0.5f && alerted < 3)
         {
             alerted = 3;
-            Waiting.NoSleep(account.bank_card_talk(I18n.T("Patrol 50% complete."), force: TRUE));
+            Waiting.NoSleep(account.bank_card_talk(I18n.T(Tx.patrol_50_complete), force: TRUE));
             return;
         }
 
         if (progress_percent >= 0.75f && alerted < 4)
         {
             alerted = 4;
-            Waiting.NoSleep(account.bank_card_talk(I18n.T("Patrol 75% complete."), force: TRUE));
+            Waiting.NoSleep(account.bank_card_talk(I18n.T(Tx.patrol_75_complete), force: TRUE));
             return;
         }
 
         if (progress >= needed_coverage && alerted < 5)
         {
             alerted = 5;
-            Waiting.NoSleep(account.bank_card_talk(I18n.T("Patrol complete. Return to the bounty terminal to claim your reward."), force: TRUE));
+            Waiting.NoSleep(account.bank_card_talk(I18n.T(Tx.patrol_complete_return_to_the_bounty_ter), force: TRUE));
             stop_tracking(id_card); // don't need this anymore
             return;
         }

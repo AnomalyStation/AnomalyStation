@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_air_alarm__air_alarm;
 
 namespace Anomaly.Core.Tg;
 
@@ -176,11 +177,11 @@ public partial class obj_machinery_airalarm : obj_machinery
         object dot = await base.examine(user, __extra);
         float sw__1 = buildstage;
         if (sw__1 == AIR_ALARM_BUILD_NO_CIRCUIT)
-            Dm.append(ref dot, span_notice(I18n.T("It is missing air alarm electronics.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_missing_air_alarm_electronics)));
         else if (sw__1 == AIR_ALARM_BUILD_NO_WIRES)
-            Dm.append(ref dot, span_notice(I18n.T("It is missing wiring.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_missing_wiring)));
         else if (sw__1 == AIR_ALARM_BUILD_COMPLETE)
-            Dm.append(ref dot, span_notice(I18n.T("Right-click to [] the interface.", Dm.truthy(locked) ? I18n.T("unlock") : I18n.T("lock"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.right_click_to_the_interface, Dm.truthy(locked) ? I18n.T(Tx.unlock) : I18n.T(Tx.@lock))));
         return dot;
     }
 
@@ -188,7 +189,7 @@ public partial class obj_machinery_airalarm : obj_machinery
     public override async DmTask<object> ui_status(mob user = null, datum_ui_state state = null)
     {
         if (HAS_SILICON_ACCESS(user) && Dm.truthy(aidisabled))
-            to_chat(user, I18n.T("AI control has been disabled."));
+            to_chat(user, I18n.T(Tx.ai_control_has_been_disabled));
         else if (!Dm.truthy(shorted))
             return await base.ui_status(user, state);
         return UI_CLOSE;
@@ -206,17 +207,17 @@ public partial class obj_machinery_airalarm : obj_machinery
         {
             if (!Dm.truthy(allow_link_change))
             {
-                balloon_alert(user, I18n.T("linking disabled"));
+                balloon_alert(user, I18n.T(Tx.linking_disabled));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (connected_sensor != null || sensor.connected_airalarm != null)
             {
-                balloon_alert(user, I18n.T("sensor already connected!"));
+                balloon_alert(user, I18n.T(Tx.sensor_already_connected));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             connect_sensor(sensor);
-            balloon_alert(user, I18n.T("connected sensor"));
+            balloon_alert(user, I18n.T(Tx.connected_sensor));
             return ITEM_INTERACT_SUCCESS;
         }
         return dot;

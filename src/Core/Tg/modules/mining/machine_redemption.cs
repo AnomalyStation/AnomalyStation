@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_machine_redemption;
 
 namespace Anomaly.Core.Tg;
 
@@ -270,7 +271,7 @@ public partial class obj_machinery_mineral_ore_redemption : obj_machinery_minera
             return CLICK_ACTION_BLOCKING;
         input_dir = Dm.num(turn(input_dir, -90));
         output_dir = Dm.num(turn(output_dir, -90));
-        to_chat(user, span_notice(I18n.T("You change []'s I/O settings, setting the input to [] and the output to [].", this, dir2text(input_dir), dir2text(output_dir))));
+        to_chat(user, span_notice(I18n.T(Tx.you_change_s_i_o_settings_setting, this, dir2text(input_dir), dir2text(output_dir))));
         unregister_input_turf(); // someone just rotated the input and output directions, unregister the old turf
         register_input_turf(); // register the new one
         update_appearance(UPDATE_OVERLAYS);
@@ -457,7 +458,7 @@ public partial class obj_machinery_mineral_ore_redemption : obj_machinery_minera
                     await unload_mineral(output);
                 }
                 else
-                    to_chat(usr, span_warning(I18n.T("Required access not found.")));
+                    to_chat(usr, span_warning(I18n.T(Tx.required_access_not_found)));
                 return TRUE;
             }
         }

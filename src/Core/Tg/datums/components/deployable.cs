@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_deployable;
 
 namespace Anomaly.Core.Tg;
 
@@ -66,8 +67,8 @@ public partial class datum_component_deployable : datum_component
     [SignalHandler]
     public virtual void examine(datum source = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(ref examine_list, span_notice(I18n.T("It can be used <b>in hand</b> to deploy into [] [].",
-            Dm.gt(deployments, 1) && Dm.truthy(multiple_deployments) ? Dm.text("[]", deployments) : I18n.T("a"), deployed_name)));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.it_can_be_used_in_hand_to,
+            Dm.gt(deployments, 1) && Dm.truthy(multiple_deployments) ? Dm.text("[]", deployments) : I18n.T(Tx.a), deployed_name)));
     }
 
     // tg: code/datums/components/deployable.dm:52
@@ -92,11 +93,11 @@ public partial class datum_component_deployable : datum_component
             deploy_location = get_step(user, user.dir) as turf; //Gets spawn location for thing_to_be_deployed if there is a user
             if (Dm.truthy(await deploy_location.is_blocked_turf(TRUE, parent)))
             {
-                source.balloon_alert(user, I18n.T("insufficient room to deploy here."));
+                source.balloon_alert(user, I18n.T(Tx.insufficient_room_to_deploy_here));
                 return;
             }
             new_direction = user.dir; //Gets the direction for thing_to_be_deployed if there is a user
-            source.balloon_alert(user, I18n.T("deploying..."));
+            source.balloon_alert(user, I18n.T(Tx.deploying));
             playsound(source, Dm.resource("sound/items/tools/ratchet.ogg"), 50, TRUE);
             if (!Dm.truthy(await do_after(user, deploy_time)))
                 return;

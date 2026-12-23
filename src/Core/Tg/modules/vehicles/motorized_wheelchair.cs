@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_motorized_wheelchair;
 
 namespace Anomaly.Core.Tg;
 
@@ -94,14 +95,14 @@ public partial class obj_vehicle_ridden_wheelchair_motorized : obj_vehicle_ridde
     {
         if (power_cell == null)
         {
-            to_chat(user, span_warning(I18n.T("There seems to be no cell installed in [].", this)));
+            to_chat(user, span_warning(I18n.T(Tx.there_seems_to_be_no_cell_installed, this)));
             canmove = FALSE;
             _addtimer(Dm.@new<datum_callback>(this, nameof(restore_canmove)), 2 * SECONDS, file: "code/modules/vehicles/motorized_wheelchair.dm", line: 85);
             return FALSE;
         }
         if (power_cell.charge < energy_usage / Dm.max(power_efficiency, 1))
         {
-            to_chat(user, span_warning(I18n.T("The display on [] blinks 'Out of Power'.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.the_display_on_blinks_out_of_power, this)));
             canmove = FALSE;
             _addtimer(Dm.@new<datum_callback>(this, nameof(restore_canmove)), 2 * SECONDS, file: "code/modules/vehicles/motorized_wheelchair.dm", line: 90);
             return FALSE;
@@ -121,7 +122,7 @@ public partial class obj_vehicle_ridden_wheelchair_motorized : obj_vehicle_ridde
     {
         if (power_cell == null || !Dm.truthy(panel_open))
             return await base.attack_hand(user, modifiers, __extra);
-        to_chat(user, span_notice(I18n.T("You remove [] from [].", power_cell, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_remove_from, power_cell, this)));
         await user.put_in_hands(power_cell);
         power_cell = null;
         return null;
@@ -141,13 +142,13 @@ public partial class obj_vehicle_ridden_wheelchair_motorized : obj_vehicle_ridde
         {
             if (power_cell != null)
             {
-                to_chat(user, span_warning(I18n.T("There is a power cell already installed.")));
+                to_chat(user, span_warning(I18n.T(Tx.there_is_a_power_cell_already_installed)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             await tool.forceMove(this);
             power_cell = new_cell;
-            to_chat(user, span_notice(I18n.T("You install the [].", tool)));
+            to_chat(user, span_notice(I18n.T(Tx.you_install_the, tool)));
             refresh_parts();
             return ITEM_INTERACT_SUCCESS;
         }
@@ -183,7 +184,7 @@ public partial class obj_vehicle_ridden_wheelchair_motorized : obj_vehicle_ridde
             await user.put_in_hands(part);
             Dm.remove(ref component_parts, oldstockpart);
             // user message
-            user.visible_message(span_notice(I18n.T("[] replaces [] with [] in [].", user, oldstockpart.name(), newstockpart.name(), this)), span_notice(I18n.T("You replace [] with [].", oldstockpart.name(), newstockpart.name())));
+            user.visible_message(span_notice(I18n.T(Tx.replaces_with_in, user, oldstockpart.name(), newstockpart.name(), this)), span_notice(I18n.T(Tx.you_replace_with, oldstockpart.name(), newstockpart.name())));
             replacement_occured = true;
             break;
         }
@@ -217,7 +218,7 @@ public partial class obj_vehicle_ridden_wheelchair_motorized : obj_vehicle_ridde
         tool.play_tool_sound(this);
         panel_open = Dm.truthy(panel_open) ? FALSE : TRUE;
         bool open = Dm.truthy(panel_open);
-        user.visible_message(span_notice(I18n.T("[] [] the maintenance panel on [].", user, open ? I18n.T("opens") : I18n.T("closes"), this)), span_notice(I18n.T("You [] the maintenance panel.", open ? I18n.T("open") : I18n.T("close"))));
+        user.visible_message(span_notice(I18n.T(Tx.the_maintenance_panel_on, user, open ? I18n.T(Tx.opens) : I18n.T(Tx.closes), this)), span_notice(I18n.T(Tx.you_the_maintenance_panel, open ? I18n.T(Tx.open) : I18n.T(Tx.close))));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -226,14 +227,14 @@ public partial class obj_vehicle_ridden_wheelchair_motorized : obj_vehicle_ridde
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)) && Dm.truthy(panel_open))
-            Dm.append(ref dot, I18n.T("There is a bomb under the maintenance panel."));
+            Dm.append(ref dot, I18n.T(Tx.there_is_a_bomb_under_the_maintenance));
         bool close = Dm.truthy(in_range(user, this)) || isobserver(user);
-        Dm.append(ref dot, I18n.T("There is a small screen on it, []", close ? (power_cell != null ? I18n.T("it reads:") : I18n.T("but it is dark.")) : I18n.T("but you can't see it from here.")));
+        Dm.append(ref dot, I18n.T(Tx.there_is_a_small_screen_on_it, close ? (power_cell != null ? I18n.T(Tx.it_reads) : I18n.T(Tx.but_it_is_dark)) : I18n.T(Tx.but_you_cant_see_it_from_here)));
         if (power_cell == null || !close)
             return dot;
-        Dm.append(ref dot, I18n.T("Speed: []", speed));
-        Dm.append(ref dot, I18n.T("Energy efficiency: []", power_efficiency));
-        Dm.append(ref dot, I18n.T("Power: [] out of []", display_energy(power_cell.charge), display_energy(power_cell.maxcharge)));
+        Dm.append(ref dot, I18n.T(Tx.speed, speed));
+        Dm.append(ref dot, I18n.T(Tx.energy_efficiency, power_efficiency));
+        Dm.append(ref dot, I18n.T(Tx.power_out_of, display_energy(power_cell.charge), display_energy(power_cell.maxcharge)));
         return dot;
     }
 
@@ -259,7 +260,7 @@ public partial class obj_vehicle_ridden_wheelchair_motorized : obj_vehicle_ridde
     {
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            visible_message(span_boldwarning(I18n.T("[] explodes!!", this)));
+            visible_message(span_boldwarning(I18n.T(Tx.explodes, this)));
             Waiting.NoSleep(explosion(this, devastation_range: -1, heavy_impact_range: 1, light_impact_range: 3, flash_range: 2, adminlog: FALSE));
         }
         base.detonate_bomb();
@@ -290,10 +291,10 @@ public partial class obj_vehicle_ridden_wheelchair_motorized : obj_vehicle_ridde
                 await ramtarget.throw_at(throw_target, 2, 3);
                 await ramtarget.Knockdown(8 * SECONDS);
                 await ramtarget.adjust_stamina_loss(35);
-                visible_message(span_danger(I18n.T("[] crashes into [], sending [] and [] flying!", this, ramtarget, disabled, ramtarget)));
+                visible_message(span_danger(I18n.T(Tx.crashes_into_sending_and_flying, this, ramtarget, disabled, ramtarget)));
             }
             else
-                visible_message(span_danger(I18n.T("[] crashes into [], sending [] flying!", this, bumped_atom, disabled)));
+                visible_message(span_danger(I18n.T(Tx.crashes_into_sending_flying, this, bumped_atom, disabled)));
             playsound(this, Dm.resource("sound/effects/bang.ogg"), 50, 1);
         }
         return dot;
@@ -307,14 +308,14 @@ public partial class obj_vehicle_ridden_wheelchair_motorized : obj_vehicle_ridde
 
         if (!Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("panel is closed!"));
+            balloon_alert(user, I18n.T(Tx.panel_is_closed));
             return FALSE;
         }
 
         if (bomb_attached == null)
             RegisterSignal(this, COMSIG_WHEELCHAIR_BELL_RANG, nameof(on_bell_rang));
-        balloon_alert(user, I18n.T("bomb implanted...?"));
-        visible_message(span_warning(I18n.T("A bomb appears in [], what the fuck?", this)));
+        balloon_alert(user, I18n.T(Tx.bomb_implanted));
+        visible_message(span_warning(I18n.T(Tx.a_bomb_appears_in_what_the_fuck, this)));
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         return TRUE;
     }

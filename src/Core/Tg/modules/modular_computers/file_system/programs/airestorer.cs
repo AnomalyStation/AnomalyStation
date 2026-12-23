@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_airestorer;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,15 +22,15 @@ public partial class datum_computer_file_program_ai_restorer : datum_computer_fi
         DmList examine_text = Dm.list();
         if (stored_card == null)
         {
-            Dm.append(ref examine_text, I18n.T("It has a slot installed for an intelliCard."));
+            Dm.append(ref examine_text, I18n.T(Tx.it_has_a_slot_installed_for_an));
             return examine_text;
         }
 
         if (Dm.truthy(Waiting.NoSleep(computer.Adjacent(user))))
-            Dm.append(ref examine_text, I18n.T("It has a slot installed for an intelliCard which contains: []", stored_card.name));
+            Dm.append(ref examine_text, I18n.T(Tx.it_has_a_slot_installed_for_an_2, stored_card.name));
         else
-            Dm.append(ref examine_text, I18n.T("It has a slot installed for an intelliCard, which appears to be occupied."));
-        Dm.append(ref examine_text, span_info(I18n.T("Alt-click to eject the intelliCard.")));
+            Dm.append(ref examine_text, I18n.T(Tx.it_has_a_slot_installed_for_an_3));
+        Dm.append(ref examine_text, span_info(I18n.T(Tx.alt_click_to_eject_the_intellicard)));
         return examine_text;
     }
 
@@ -87,14 +88,14 @@ public partial class datum_computer_file_program_ai_restorer : datum_computer_fi
             return NONE;
         if (stored_card != null)
         {
-            to_chat(user, span_warning(I18n.T("You try to insert \\the [] into \\the [], but the slot is occupied.", used_aicard, computer.name)));
+            to_chat(user, span_warning(I18n.T(Tx.you_try_to_insert_into_but_the, used_aicard, computer.name)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(used_aicard, computer)))
             return ITEM_INTERACT_BLOCKING;
 
         stored_card = used_aicard;
-        to_chat(user, span_notice(I18n.T("You insert \\the [] into \\the [].", used_aicard, computer.name)));
+        to_chat(user, span_notice(I18n.T(Tx.you_insert_into, used_aicard, computer.name)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -105,20 +106,20 @@ public partial class datum_computer_file_program_ai_restorer : datum_computer_fi
         if (stored_card == null)
         {
             if (user != null)
-                to_chat(user, span_warning(I18n.T("There is no card in \\the [].", computer.name)));
+                to_chat(user, span_warning(I18n.T(Tx.there_is_no_card_in, computer.name)));
             return FALSE;
         }
 
         if (Dm.truthy(restoring) && !Dm.truthy(forced))
         {
             if (user != null)
-                to_chat(user, span_warning(I18n.T("Safeties prevent you from removing the card until reconstruction is complete...")));
+                to_chat(user, span_warning(I18n.T(Tx.safeties_prevent_you_from_removing_the_c)));
             return FALSE;
         }
 
         if (user != null && Dm.truthy(await computer.Adjacent(user)))
         {
-            to_chat(user, span_notice(I18n.T("You remove [] from [].", stored_card, computer.name)));
+            to_chat(user, span_notice(I18n.T(Tx.you_remove_from, stored_card, computer.name)));
             await user.put_in_hands(stored_card);
         }
         else

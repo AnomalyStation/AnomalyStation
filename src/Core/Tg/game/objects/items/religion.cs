@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_religion;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class obj_item_banner : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(inspiration_available))
-            Dm.append(ref dot, span_notice(I18n.T("Activate it in your hand to inspire nearby allies of this banner's allegiance!")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.activate_it_in_your_hand_to_inspire)));
         return dot;
     }
 
@@ -37,11 +38,11 @@ public partial class obj_item_banner : obj_item
             return null;
         if (morale_time > world.time)
         {
-            to_chat(user, span_warning(I18n.T("You aren't feeling inspired enough to flourish [] again yet.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_arent_feeling_inspired_enough_to_flo, this)));
             return null;
         }
-        user.visible_message(I18n.T("<span class='big notice'>[] flourishes []!</span>", user, this),
-            span_notice(I18n.T("You raise [] skywards, inspiring your allies!", this)));
+        user.visible_message(I18n.T(Tx.flourishes, user, this),
+            span_notice(I18n.T(Tx.you_raise_skywards_inspiring_your_allies, this)));
         playsound(this, SFX_RUSTLE, 100, FALSE);
         if (Dm.truthy(warcry))
             await user.say(Dm.text("[]", warcry), forced: "banner");
@@ -73,7 +74,7 @@ public partial class obj_item_banner : obj_item
         {
             mob_living_carbon_human H = V as mob_living_carbon_human;
             if (H != user)
-                to_chat(H, span_notice(I18n.T("Your confidence surges as [] flourishes [] []!", user, user.p_their(), name)));
+                to_chat(H, span_notice(I18n.T(Tx.your_confidence_surges_as_flourishes, user, user.p_their(), name)));
             await inspiration(H);
             await special_inspiration(H);
         }
@@ -254,7 +255,7 @@ public partial class obj_item_godstaff : obj_item
         if (staffcooldown + staffwait > world.time)
             return ITEM_INTERACT_BLOCKING;
 
-        user.visible_message(span_notice(I18n.T("[] chants deeply and waves [] staff!", user, user.p_their())));
+        user.visible_message(span_notice(I18n.T(Tx.chants_deeply_and_waves_staff, user, user.p_their())));
         if (Dm.truthy(await do_after(user, 2 * SECONDS, interacting_with)))
             await interacting_with.add_atom_colour(conversion_color, WASHABLE_COLOUR_PRIORITY); //wololo
         staffcooldown = world.time;

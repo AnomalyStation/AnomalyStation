@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_shell_keyboard;
 
 namespace Anomaly.Core.Tg;
 
@@ -62,7 +63,7 @@ public partial class obj_item_circuit_component_keyboard_shell : obj_item_circui
     {
         if (HAS_TRAIT(user, TRAIT_ILLITERATE))
         {
-            to_chat(user, span_warning(I18n.T("You start mashing keys at random!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_start_mashing_keys_at_random)));
             return;
         }
 

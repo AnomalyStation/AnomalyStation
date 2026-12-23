@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_empathy;
 
 namespace Anomaly.Core.Tg;
 
@@ -56,7 +57,7 @@ public partial class datum_component_empathy : datum_component
         if (HAS_TRAIT(target, TRAIT_FAKEDEATH))
         {
             if (Dm.truthy(sense_dead))
-                Dm.append(ref examine_list, I18n.T("Something about this dead body doesn't look right..."));
+                Dm.append(ref examine_list, I18n.T(Tx.something_about_this_dead_body_doesnt_lo));
             else
                 return;
         }
@@ -72,26 +73,26 @@ public partial class datum_component_empathy : datum_component
         object s = p_s();
 
         if (Dm.truthy(Dm.bitand(visible_info, EMPATH_SEE_COMBAT)) && Dm.truthy(target.combat_mode))
-            Dm.append(ref examine_list, I18n.T("[] seem[] to be on guard.", t_They, s));
+            Dm.append(ref examine_list, I18n.T(Tx.seem_to_be_on_guard, t_They, s));
         if (Dm.truthy(Dm.bitand(visible_info, EMPATH_SEE_OXY)) && Dm.num(target.get_oxy_loss()) >= 10)
-            Dm.append(ref examine_list, I18n.T("[] seem[] winded.", t_They, s));
+            Dm.append(ref examine_list, I18n.T(Tx.seem_winded, t_They, s));
         if (Dm.truthy(Dm.bitand(visible_info, EMPATH_SEE_TOX)) && Dm.num(target.get_tox_loss()) >= 10)
-            Dm.append(ref examine_list, I18n.T("[] seem[] sickly.", t_They, s));
+            Dm.append(ref examine_list, I18n.T(Tx.seem_sickly, t_They, s));
         if (Dm.truthy(Dm.bitand(visible_info, EMPATH_SEE_SANITY)) && Dm.num(target.mob_mood.sanity) <= SANITY_DISTURBED)
-            Dm.append(ref examine_list, I18n.T("[] seem[] distressed.", t_They, s));
+            Dm.append(ref examine_list, I18n.T(Tx.seem_distressed, t_They, s));
         if (Dm.truthy(Dm.bitand(visible_info, EMPATH_SEE_BLIND)) && Dm.truthy(target.is_blind()))
-            Dm.append(ref examine_list, I18n.T("[] appear[] to be staring off into space.", t_They, s));
+            Dm.append(ref examine_list, I18n.T(Tx.appear_to_be_staring_off_into_space, t_They, s));
         if (Dm.truthy(Dm.bitand(visible_info, EMPATH_SEE_DEAF)) && HAS_TRAIT(target, TRAIT_DEAF))
-            Dm.append(ref examine_list, I18n.T("[] appear[] to not be responding to noises.", t_They, s));
+            Dm.append(ref examine_list, I18n.T(Tx.appear_to_not_be_responding_to_noises, t_They, s));
         if (Dm.truthy(Dm.bitand(visible_info, EMPATH_SEE_HOT)) && Dm.num(target.bodytemperature) > Dm.num(target.get_body_temp_heat_damage_limit()))
-            Dm.append(ref examine_list, I18n.T("[] [] flushed and wheezing.", t_They, t_are));
+            Dm.append(ref examine_list, I18n.T(Tx.flushed_and_wheezing, t_They, t_are));
         if (Dm.truthy(Dm.bitand(visible_info, EMPATH_SEE_COLD)) && Dm.num(target.bodytemperature) < Dm.num(target.get_body_temp_cold_damage_limit()))
-            Dm.append(ref examine_list, I18n.T("[] [] shivering.", t_They, t_are));
+            Dm.append(ref examine_list, I18n.T(Tx.shivering, t_They, t_are));
         if (Dm.truthy(Dm.bitand(visible_info, EMPATH_SEE_EVIL)) && HAS_TRAIT(target, TRAIT_EVIL))
         {
-            Dm.append(ref examine_list, I18n.T("[] eyes radiate with a unfeeling, cold detachment. There is nothing but darkness within [] soul.", t_Their, t_their));
+            Dm.append(ref examine_list, I18n.T(Tx.eyes_radiate_with_a_unfeeling_cold_detac, t_Their, t_their));
             if (Dm.num(living_parent.mind?.holy_role) >= HOLY_ROLE_PRIEST)
-                Dm.append(ref examine_list, span_warning(I18n.T("PERFECT FOR SMITING!!")));
+                Dm.append(ref examine_list, span_warning(I18n.T(Tx.perfect_for_smiting)));
             else if (!Dm.truthy(seen_it))
             {
                 seen_it = TRUE;

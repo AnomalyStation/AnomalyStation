@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mod_mod_construction;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class obj_item_mod_construction_helmet : obj_item_mod_constructio
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("You could insert it into a <b>MOD shell</b>...")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_insert_it_into_a_mod)));
         return dot;
     }
 }
@@ -34,7 +35,7 @@ public partial class obj_item_mod_construction_chestplate : obj_item_mod_constru
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("You could insert it into a <b>MOD shell</b>...")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_insert_it_into_a_mod)));
         return dot;
     }
 }
@@ -46,7 +47,7 @@ public partial class obj_item_mod_construction_gauntlets : obj_item_mod_construc
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("You could insert these into a <b>MOD shell</b>...")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_insert_these_into_a_mod)));
         return dot;
     }
 }
@@ -58,7 +59,7 @@ public partial class obj_item_mod_construction_boots : obj_item_mod_construction
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("You could insert these into a <b>MOD shell</b>...")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_insert_these_into_a_mod)));
         return dot;
     }
 }
@@ -70,7 +71,7 @@ public partial class obj_item_mod_construction_broken_core : obj_item_mod_constr
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("You could repair it with a <b>screwdriver</b>...")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_repair_it_with_a_screwdriver)));
         return dot;
     }
 
@@ -78,10 +79,10 @@ public partial class obj_item_mod_construction_broken_core : obj_item_mod_constr
     public override async DmTask<object> screwdriver_act(mob_living user = null, obj_item tool = null)
     {
         object dot = await base.screwdriver_act(user, tool);
-        balloon_alert(user, I18n.T("repairing..."));
+        balloon_alert(user, I18n.T(Tx.repairing));
         if (!Dm.truthy(await tool.use_tool(this, user, 5 * SECONDS, volume: 30)))
         {
-            balloon_alert(user, I18n.T("interrupted!"));
+            balloon_alert(user, I18n.T(Tx.interrupted));
             return dot;
         }
         Dm.@new<obj_item_mod_core_standard>(drop_location());
@@ -97,7 +98,7 @@ public partial class obj_item_mod_construction_lavalandcore : obj_item_mod_const
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("You could probably attach some <b>wires</b> to it...")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_probably_attach_some_wires_to)));
         return dot;
     }
 
@@ -110,10 +111,10 @@ public partial class obj_item_mod_construction_lavalandcore : obj_item_mod_const
         if (!Dm.truthy(tool.tool_start_check(user, amount: 2)))
             return ITEM_INTERACT_BLOCKING;
 
-        balloon_alert(user, I18n.T("installing wires..."));
+        balloon_alert(user, I18n.T(Tx.installing_wires));
         if (!Dm.truthy(await tool.use_tool(this, user, 5 * SECONDS, amount: 2, volume: 30)))
         {
-            balloon_alert(user, I18n.T("interrupted!"));
+            balloon_alert(user, I18n.T(Tx.interrupted));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -131,7 +132,7 @@ public partial class obj_item_mod_construction_plating : obj_item_mod_constructi
     {
         object dot = base.Initialize(mapload, __extra);
         datum_mod_theme used_theme = GLOB.mod_themes[theme] as datum_mod_theme;
-        name = I18n.T("\\improper MOD [] external plating", used_theme.name);
+        name = I18n.T(Tx.mod_external_plating, used_theme.name);
         desc = Dm.text("[] []", desc, used_theme.desc);
         icon_state = Dm.text("[]-plating", used_theme.default_skin);
         return dot;
@@ -160,31 +161,31 @@ public partial class obj_item_mod_construction_shell : obj_item_mod_construction
         switch (step)
         {
             case START_STEP:
-                display_text = I18n.T("It looks like it's missing a <b>MOD core</b>...");
+                display_text = I18n.T(Tx.it_looks_like_its_missing_a_mod);
                 break;
             case CORE_STEP:
-                display_text = I18n.T("The core seems <b>loose</b>...");
+                display_text = I18n.T(Tx.the_core_seems_loose);
                 break;
             case SCREWED_CORE_STEP:
-                display_text = I18n.T("It looks like it's missing a <b>helmet</b>...");
+                display_text = I18n.T(Tx.it_looks_like_its_missing_a_helmet);
                 break;
             case HELMET_STEP:
-                display_text = I18n.T("It looks like it's missing a <b>chestplate</b>...");
+                display_text = I18n.T(Tx.it_looks_like_its_missing_a_chestplate);
                 break;
             case CHESTPLATE_STEP:
-                display_text = I18n.T("It looks like it's missing <b>gauntlets</b>...");
+                display_text = I18n.T(Tx.it_looks_like_its_missing_gauntlets);
                 break;
             case GAUNTLETS_STEP:
-                display_text = I18n.T("It looks like it's missing <b>boots</b>...");
+                display_text = I18n.T(Tx.it_looks_like_its_missing_boots);
                 break;
             case BOOTS_STEP:
-                display_text = I18n.T("The assembly seems <b>unsecured</b>...");
+                display_text = I18n.T(Tx.the_assembly_seems_unsecured);
                 break;
             case WRENCHED_ASSEMBLY_STEP:
-                display_text = I18n.T("The assembly seems <b>loose</b>...");
+                display_text = I18n.T(Tx.the_assembly_seems_loose);
                 break;
             case SCREWED_ASSEMBLY_STEP:
-                display_text = I18n.T("All it's missing is <b>external plating</b>...");
+                display_text = I18n.T(Tx.all_its_missing_is_external_plating);
                 break;
         }
         Dm.append(ref dot, span_notice(display_text));
@@ -202,12 +203,12 @@ public partial class obj_item_mod_construction_shell : obj_item_mod_construction
 
                 if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 {
-                    balloon_alert(user, I18n.T("it's stuck!"));
+                    balloon_alert(user, I18n.T(Tx.its_stuck));
                     return ITEM_INTERACT_BLOCKING;
                 }
 
                 playsound(this, Dm.resource("sound/machines/click.ogg"), 30, TRUE);
-                balloon_alert(user, I18n.T("core inserted"));
+                balloon_alert(user, I18n.T(Tx.core_inserted));
                 core = tool;
                 step = CORE_STEP;
                 await update_icon_state();
@@ -219,12 +220,12 @@ public partial class obj_item_mod_construction_shell : obj_item_mod_construction
 
                 if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 {
-                    balloon_alert(user, I18n.T("it's stuck!"));
+                    balloon_alert(user, I18n.T(Tx.its_stuck));
                     return ITEM_INTERACT_BLOCKING;
                 }
 
                 playsound(this, Dm.resource("sound/machines/click.ogg"), 30, TRUE);
-                balloon_alert(user, I18n.T("helmet added"));
+                balloon_alert(user, I18n.T(Tx.helmet_added));
                 helmet = tool;
                 step = HELMET_STEP;
                 await update_icon_state();
@@ -236,12 +237,12 @@ public partial class obj_item_mod_construction_shell : obj_item_mod_construction
 
                 if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 {
-                    balloon_alert(user, I18n.T("it's stuck!"));
+                    balloon_alert(user, I18n.T(Tx.its_stuck));
                     return ITEM_INTERACT_BLOCKING;
                 }
 
                 playsound(this, Dm.resource("sound/machines/click.ogg"), 30, TRUE);
-                balloon_alert(user, I18n.T("chestplate added"));
+                balloon_alert(user, I18n.T(Tx.chestplate_added));
                 chestplate = tool;
                 step = CHESTPLATE_STEP;
                 await update_icon_state();
@@ -253,12 +254,12 @@ public partial class obj_item_mod_construction_shell : obj_item_mod_construction
 
                 if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 {
-                    balloon_alert(user, I18n.T("it's stuck!"));
+                    balloon_alert(user, I18n.T(Tx.its_stuck));
                     return ITEM_INTERACT_BLOCKING;
                 }
 
                 playsound(this, Dm.resource("sound/machines/click.ogg"), 30, TRUE);
-                balloon_alert(user, I18n.T("gauntlets added"));
+                balloon_alert(user, I18n.T(Tx.gauntlets_added));
                 gauntlets = tool;
                 step = GAUNTLETS_STEP;
                 await update_icon_state();
@@ -270,12 +271,12 @@ public partial class obj_item_mod_construction_shell : obj_item_mod_construction
 
                 if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 {
-                    balloon_alert(user, I18n.T("it's stuck!"));
+                    balloon_alert(user, I18n.T(Tx.its_stuck));
                     return ITEM_INTERACT_BLOCKING;
                 }
 
                 playsound(this, Dm.resource("sound/machines/click.ogg"), 30, TRUE);
-                balloon_alert(user, I18n.T("boots added"));
+                balloon_alert(user, I18n.T(Tx.boots_added));
                 boots = tool;
                 step = BOOTS_STEP;
                 await update_icon_state();
@@ -289,7 +290,7 @@ public partial class obj_item_mod_construction_shell : obj_item_mod_construction
                 obj_item_mod_construction_plating external_plating = tool as obj_item_mod_construction_plating;
                 if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 {
-                    balloon_alert(user, I18n.T("it's stuck!"));
+                    balloon_alert(user, I18n.T(Tx.its_stuck));
                     return ITEM_INTERACT_BLOCKING;
                 }
 
@@ -298,7 +299,7 @@ public partial class obj_item_mod_construction_shell : obj_item_mod_construction
                 core = null;
                 qdel(this);
                 await user.put_in_hands(mod);
-                mod.balloon_alert(user, I18n.T("unit finished"));
+                mod.balloon_alert(user, I18n.T(Tx.unit_finished));
                 await update_icon_state();
                 return ITEM_INTERACT_SUCCESS;
             }
@@ -316,7 +317,7 @@ public partial class obj_item_mod_construction_shell : obj_item_mod_construction
                 if (!Dm.truthy(await tool.use_tool(this, user, 0, volume: 30)))
                     return ITEM_INTERACT_BLOCKING;
 
-                balloon_alert(user, I18n.T("core screwed"));
+                balloon_alert(user, I18n.T(Tx.core_screwed));
                 step = SCREWED_CORE_STEP;
                 await update_icon_state();
                 return ITEM_INTERACT_SUCCESS;
@@ -325,7 +326,7 @@ public partial class obj_item_mod_construction_shell : obj_item_mod_construction
                 if (!Dm.truthy(await tool.use_tool(this, user, 0, volume: 30)))
                     return ITEM_INTERACT_BLOCKING;
 
-                balloon_alert(user, I18n.T("core unscrewed"));
+                balloon_alert(user, I18n.T(Tx.core_unscrewed));
                 step = CORE_STEP;
                 await update_icon_state();
                 return ITEM_INTERACT_SUCCESS;
@@ -334,7 +335,7 @@ public partial class obj_item_mod_construction_shell : obj_item_mod_construction
                 if (!Dm.truthy(await tool.use_tool(this, user, 0, volume: 30)))
                     return ITEM_INTERACT_BLOCKING;
 
-                balloon_alert(user, I18n.T("assembly screwed"));
+                balloon_alert(user, I18n.T(Tx.assembly_screwed));
                 step = SCREWED_ASSEMBLY_STEP;
                 await update_icon_state();
                 return ITEM_INTERACT_SUCCESS;
@@ -343,7 +344,7 @@ public partial class obj_item_mod_construction_shell : obj_item_mod_construction
                 if (!Dm.truthy(await tool.use_tool(this, user, 0, volume: 30)))
                     return ITEM_INTERACT_BLOCKING;
 
-                balloon_alert(user, I18n.T("assembly unscrewed"));
+                balloon_alert(user, I18n.T(Tx.assembly_unscrewed));
                 step = WRENCHED_ASSEMBLY_STEP;
                 await update_icon_state();
                 return ITEM_INTERACT_SUCCESS;
@@ -362,7 +363,7 @@ public partial class obj_item_mod_construction_shell : obj_item_mod_construction
                     return ITEM_INTERACT_SUCCESS;
 
                 await core.forceMove(drop_location() as atom);
-                balloon_alert(user, I18n.T("core taken out"));
+                balloon_alert(user, I18n.T(Tx.core_taken_out));
                 step = START_STEP;
                 await update_icon_state();
                 return ITEM_INTERACT_SUCCESS;
@@ -372,7 +373,7 @@ public partial class obj_item_mod_construction_shell : obj_item_mod_construction
                     return ITEM_INTERACT_BLOCKING;
 
                 await helmet.forceMove(drop_location() as atom);
-                balloon_alert(user, I18n.T("helmet removed"));
+                balloon_alert(user, I18n.T(Tx.helmet_removed));
                 helmet = null;
                 step = SCREWED_CORE_STEP;
                 await update_icon_state();
@@ -383,7 +384,7 @@ public partial class obj_item_mod_construction_shell : obj_item_mod_construction
                     return ITEM_INTERACT_BLOCKING;
 
                 await chestplate.forceMove(drop_location() as atom);
-                balloon_alert(user, I18n.T("chestplate removed"));
+                balloon_alert(user, I18n.T(Tx.chestplate_removed));
                 chestplate = null;
                 step = HELMET_STEP;
                 await update_icon_state();
@@ -394,7 +395,7 @@ public partial class obj_item_mod_construction_shell : obj_item_mod_construction
                     return ITEM_INTERACT_BLOCKING;
 
                 await gauntlets.forceMove(drop_location() as atom);
-                balloon_alert(user, I18n.T("gauntlets removed"));
+                balloon_alert(user, I18n.T(Tx.gauntlets_removed));
                 gauntlets = null;
                 step = CHESTPLATE_STEP;
                 await update_icon_state();
@@ -405,7 +406,7 @@ public partial class obj_item_mod_construction_shell : obj_item_mod_construction
                     return ITEM_INTERACT_BLOCKING;
 
                 await boots.forceMove(drop_location() as atom);
-                balloon_alert(user, I18n.T("boots removed"));
+                balloon_alert(user, I18n.T(Tx.boots_removed));
                 boots = null;
                 step = GAUNTLETS_STEP;
                 await update_icon_state();
@@ -424,7 +425,7 @@ public partial class obj_item_mod_construction_shell : obj_item_mod_construction
                 if (!Dm.truthy(await tool.use_tool(this, user, 0, volume: 30)))
                     return ITEM_INTERACT_BLOCKING;
 
-                balloon_alert(user, I18n.T("assembly secured"));
+                balloon_alert(user, I18n.T(Tx.assembly_secured));
                 step = WRENCHED_ASSEMBLY_STEP;
                 await update_icon_state();
                 return ITEM_INTERACT_SUCCESS;
@@ -433,7 +434,7 @@ public partial class obj_item_mod_construction_shell : obj_item_mod_construction
                 if (!Dm.truthy(await tool.use_tool(this, user, 0, volume: 30)))
                     return ITEM_INTERACT_BLOCKING;
 
-                balloon_alert(user, I18n.T("assembly unsecured"));
+                balloon_alert(user, I18n.T(Tx.assembly_unsecured));
                 step = BOOTS_STEP;
                 await update_icon_state();
                 return ITEM_INTERACT_SUCCESS;

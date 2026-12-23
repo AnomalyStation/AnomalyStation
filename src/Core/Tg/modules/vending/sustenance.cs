@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vending_sustenance;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,14 +49,14 @@ public partial class obj_machinery_vending_sustenance_labor_camp : obj_machinery
         var paying_scum_id = paying_id_card as obj_item_card_id_advanced_prisoner;
         if (paying_scum_id == null)
         {
-            await speak(I18n.T("I don't take bribes! Pay with labor points!"));
+            await speak(I18n.T(Tx.i_dont_take_bribes_pay_with_labor));
             return FALSE;
         }
         if (Dm.truthy(LAZYLEN(product_to_vend.returned_products)))
             price_to_use = 0; //returned items are free
         if (Dm.truthy(price_to_use) && !(paying_scum_id.points >= Dm.num(price_to_use))) //not enough good prisoner points
         {
-            await speak(I18n.T("You do not possess enough points to purchase [].", product_to_vend.name));
+            await speak(I18n.T(Tx.you_do_not_possess_enough_points_to, product_to_vend.name));
             flick(icon_deny, this);
             return FALSE;
         }

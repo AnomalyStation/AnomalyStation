@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_silicon_ai_life;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,7 +37,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         // Handle power damage (oxy)
         if (battery <= 0 && lacks_power())
         {
-            to_chat(this, span_warning(I18n.T("Your backup battery's output drops below usable levels. It takes only a moment longer for your systems to fail, corrupted and unusable.")));
+            to_chat(this, span_warning(I18n.T(Tx.your_backup_batterys_output_drops_below)));
             Waiting.NoSleep(adjust_oxy_loss(200));
         }
 
@@ -133,7 +134,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
     // tg: code/modules/mob/living/silicon/ai/life.dm:81
     public virtual async DmTask start_RestorePowerRoutine()
     {
-        to_chat(this, span_notice(I18n.T("Backup battery online. Scanners, camera, and radio interface offline. Beginning fault-detection.")));
+        to_chat(this, span_notice(I18n.T(Tx.backup_battery_online_scanners_camera_an)));
         end_multicam();
         await Dm.sleep(5 * SECONDS);
         turf T = get_turf(this);
@@ -146,18 +147,18 @@ public partial class mob_living_silicon_ai : mob_living_silicon
                 return;
             }
         }
-        to_chat(this, span_notice(I18n.T("Fault confirmed: missing external power. Shutting down main control system to save power.")));
+        to_chat(this, span_notice(I18n.T(Tx.fault_confirmed_missing_external_power_s)));
         await Dm.sleep(2 * SECONDS);
-        to_chat(this, span_notice(I18n.T("Emergency control system online. Verifying connection to power network.")));
+        to_chat(this, span_notice(I18n.T(Tx.emergency_control_system_online_verifyin)));
         await Dm.sleep(5 * SECONDS);
         T = get_turf(this);
         if (isspaceturf(T))
         {
-            to_chat(this, span_alert(I18n.T("Unable to verify! No power connection detected!")));
+            to_chat(this, span_alert(I18n.T(Tx.unable_to_verify_no_power_connection_det)));
             setAiRestorePowerRoutine(POWER_RESTORATION_SEARCH_APC);
             return;
         }
-        to_chat(this, span_notice(I18n.T("Connection verified. Searching for APC in power network.")));
+        to_chat(this, span_notice(I18n.T(Tx.connection_verified_searching_for_apc_in)));
         await Dm.sleep(5 * SECONDS);
         obj_machinery_power_apc theAPC = null;
 
@@ -171,9 +172,9 @@ public partial class mob_living_silicon_ai : mob_living_silicon
             if (theAPC == null)
             {
                 if (PRP == 1)
-                    to_chat(this, span_alert(I18n.T("Unable to locate APC!")));
+                    to_chat(this, span_alert(I18n.T(Tx.unable_to_locate_apc)));
                 else
-                    to_chat(this, span_alert(I18n.T("Lost connection with the APC!")));
+                    to_chat(this, span_alert(I18n.T(Tx.lost_connection_with_the_apc)));
                 setAiRestorePowerRoutine(POWER_RESTORATION_SEARCH_APC);
                 return;
             }
@@ -188,20 +189,20 @@ public partial class mob_living_silicon_ai : mob_living_silicon
             switch (PRP)
             {
                 case 1:
-                    to_chat(this, span_notice(I18n.T("APC located. Optimizing route to APC to avoid needless power waste.")));
+                    to_chat(this, span_notice(I18n.T(Tx.apc_located_optimizing_route_to_apc_to)));
                     break;
                 case 2:
-                    to_chat(this, span_notice(I18n.T("Best route identified. Hacking offline APC power port.")));
+                    to_chat(this, span_notice(I18n.T(Tx.best_route_identified_hacking_offline_ap)));
                     break;
                 case 3:
-                    to_chat(this, span_notice(I18n.T("Power port upload access confirmed. Loading control program into APC power port software.")));
+                    to_chat(this, span_notice(I18n.T(Tx.power_port_upload_access_confirmed_loadi)));
                     break;
                 case 4:
-                    to_chat(this, span_notice(I18n.T("Transfer complete. Forcing APC to execute program.")));
+                    to_chat(this, span_notice(I18n.T(Tx.transfer_complete_forcing_apc_to_execute)));
                     await Dm.sleep(5 * SECONDS);
-                    to_chat(this, span_notice(I18n.T("Receiving control information from APC.")));
+                    to_chat(this, span_notice(I18n.T(Tx.receiving_control_information_from_apc)));
                     await Dm.sleep(0.2f * SECONDS);
-                    to_chat(this, Dm.text("<A href=byond://?src=[];emergencyAPC=[]>", REF(this), TRUE) + I18n.T("APC ready for connection.") + "</A>");
+                    to_chat(this, Dm.text("<A href=byond://?src=[];emergencyAPC=[]>", REF(this), TRUE) + I18n.T(Tx.apc_ready_for_connection) + "</A>");
                     apc_override = theAPC;
                     await apc_override.ui_interact(this);
                     setAiRestorePowerRoutine(POWER_RESTORATION_APC_FOUND);
@@ -219,12 +220,12 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         {
             if (aiRestorePowerRoutine == POWER_RESTORATION_APC_FOUND)
             {
-                to_chat(this, span_notice(I18n.T("Alert cancelled. Power has been restored.")));
+                to_chat(this, span_notice(I18n.T(Tx.alert_cancelled_power_has_been_restored)));
                 if (apc_override != null)
-                    to_chat(this, span_notice(I18n.T("APC backdoor has been closed."))); //Fluff for why we have to hack every time.
+                    to_chat(this, span_notice(I18n.T(Tx.apc_backdoor_has_been_closed))); //Fluff for why we have to hack every time.
             }
             else
-                to_chat(this, span_notice(I18n.T("Alert cancelled. Power has been restored without our assistance.")));
+                to_chat(this, span_notice(I18n.T(Tx.alert_cancelled_power_has_been_restored_2)));
             setAiRestorePowerRoutine(POWER_RESTORATION_OFF);
             remove_status_effect(typeof(datum_status_effect_temporary_blindness));
             apc_override = null;
@@ -239,7 +240,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         setAiRestorePowerRoutine(POWER_RESTORATION_START);
         Waiting.NoSleep(adjust_temp_blindness(2 * SECONDS));
         update_sight();
-        to_chat(this, span_alert(I18n.T("You've lost power!")));
+        to_chat(this, span_alert(I18n.T(Tx.youve_lost_power)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(start_RestorePowerRoutine)), 2 * SECONDS, file: "code/modules/mob/living/silicon/ai/life.dm", line: 162);
     }
 }

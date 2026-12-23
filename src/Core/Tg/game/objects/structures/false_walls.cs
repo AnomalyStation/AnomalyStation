@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_false_walls;
 
 namespace Anomaly.Core.Tg;
 
@@ -140,7 +141,7 @@ public partial class obj_structure_falsewall : obj_structure
     {
         if (!Dm.truthy(opening) || !Dm.truthy(tool.tool_behaviour))
             return await base.tool_act(user, tool, modifiers);
-        to_chat(user, span_warning(I18n.T("You must wait until the door has stopped moving!")));
+        to_chat(user, span_warning(I18n.T(Tx.you_must_wait_until_the_door_has)));
         return ITEM_INTERACT_BLOCKING;
     }
 
@@ -149,21 +150,21 @@ public partial class obj_structure_falsewall : obj_structure
     {
         if (!Dm.truthy(density))
         {
-            to_chat(user, span_warning(I18n.T("You can't reach, close it first!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_reach_close_it_first)));
             return null;
         }
         turf loc_turf = get_turf(this);
         if (Dm.truthy(loc_turf.density))
         {
-            to_chat(user, span_warning(I18n.T("[] is blocked!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_blocked, this)));
             return ITEM_INTERACT_SUCCESS;
         }
         if (!isfloorturf(loc_turf))
         {
-            to_chat(user, span_warning(I18n.T("[] bolts must be tightened on the floor!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.bolts_must_be_tightened_on_the_floor, this)));
             return ITEM_INTERACT_SUCCESS;
         }
-        user.visible_message(span_notice(I18n.T("[] tightens some bolts on the wall.", user)), span_notice(I18n.T("You tighten the bolts on the wall.")));
+        user.visible_message(span_notice(I18n.T(Tx.tightens_some_bolts_on_the_wall, user)), span_notice(I18n.T(Tx.you_tighten_the_bolts_on_the_wall)));
         await ChangeToWall();
         return ITEM_INTERACT_SUCCESS;
     }
@@ -182,7 +183,7 @@ public partial class obj_structure_falsewall : obj_structure
     {
         if (Dm.truthy(opening))
         {
-            to_chat(user, span_warning(I18n.T("You must wait until the door has stopped moving!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_must_wait_until_the_door_has)));
             return ITEM_INTERACT_BLOCKING; // honest to god no idea what the point of this blocker is, I'm just the messenger
         }
         return NONE;
@@ -192,7 +193,7 @@ public partial class obj_structure_falsewall : obj_structure
     public virtual async DmTask dismantle(mob user = null, float? disassembled = null, obj_item tool = null)
     {
         disassembled ??= TRUE;
-        user.visible_message(span_notice(I18n.T("[] dismantles the false wall.", user)), span_notice(I18n.T("You dismantle the false wall.")));
+        user.visible_message(span_notice(I18n.T(Tx.dismantles_the_false_wall, user)), span_notice(I18n.T(Tx.you_dismantle_the_false_wall)));
         if (Dm.truthy(tool))
             tool.play_tool_sound(this, 100);
         else
@@ -229,7 +230,7 @@ public partial class obj_structure_falsewall : obj_structure
     // tg: code/game/objects/structures/false_walls.dm:155
     public override object examine_status(mob user = null)
     {
-        return span_notice(I18n.T("The outer plating is <b>welded</b> firmly in place."));
+        return span_notice(I18n.T(Tx.the_outer_plating_is_welded_firmly_in));
     }
 }
 
@@ -242,7 +243,7 @@ public partial class obj_structure_falsewall_reinforced : obj_structure_falsewal
     // tg: code/game/objects/structures/false_walls.dm:176
     public override object examine_status(mob user = null)
     {
-        return span_notice(I18n.T("The outer <b>grille</b> is fully intact."));
+        return span_notice(I18n.T(Tx.the_outer_grille_is_fully_intact));
     }
 
     // tg: code/game/objects/structures/false_walls.dm:179
@@ -323,7 +324,7 @@ public partial class obj_structure_falsewall_material : obj_structure_falsewall
     public override async DmTask finalize_material_effects(DmList materials = null)
     {
         await base.finalize_material_effects(materials);
-        desc = I18n.T("A huge chunk of [] used to separate rooms.", get_material_english_list(materials));
+        desc = I18n.T(Tx.a_huge_chunk_of_used_to_separate, get_material_english_list(materials));
     }
 
     // tg: code/game/objects/structures/false_walls.dm:452

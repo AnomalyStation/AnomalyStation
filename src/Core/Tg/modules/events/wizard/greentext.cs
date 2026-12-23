@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_wizard_greentext;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class datum_round_event_wizard_greentext : datum_round_event_wiza
         if (pick(candidates) is not mob_living_carbon_human human)
             return FALSE;
         Dm.@new<obj_item_greentext>(human.loc);
-        to_chat(human, I18n.T("<font color='green'>The mythical greentext appear at your feet! Pick it up if you dare...</font>"));
+        to_chat(human, I18n.T(Tx.the_mythical_greentext_appear_at_your_fe));
         return null;
     }
 }
@@ -44,9 +45,9 @@ public partial class obj_item_greentext : obj_item
     public override async DmTask equipped__proc(mob user = null, object slot = null, float? initial = null)
     {
         await base.equipped__proc(user, slot, initial);
-        to_chat(user, span_green(I18n.T("So long as you leave this place with greentext in hand you know will be happy...")));
+        to_chat(user, span_green(I18n.T(Tx.so_long_as_you_leave_this_place)));
         if (user.mind != null && length(user.mind.get_all_objectives()) > 0)
-            to_chat(user, span_warning(I18n.T("... so long as you still perform your other objectives that is!")));
+            to_chat(user, span_warning(I18n.T(Tx.so_long_as_you_still_perform_your)));
         holder = user as mob_living;
         if (!HAS_TRAIT(user, TRAIT_GREENTEXT_CURSED))
         {
@@ -61,7 +62,7 @@ public partial class obj_item_greentext : obj_item
     {
         if (HAS_TRAIT(user, TRAIT_GREENTEXT_CURSED))
         {
-            to_chat(user, span_warning(I18n.T("A sudden wave of failure washes over you...")));
+            to_chat(user, span_warning(I18n.T(Tx.a_sudden_wave_of_failure_washes_over)));
             await user.add_atom_colour("#ff0000", ADMIN_COLOUR_PRIORITY);
         }
         holder = null;
@@ -87,9 +88,9 @@ public partial class obj_item_greentext : obj_item
                 victims.Add(player);
         foreach (var player in Dm.each<mob>(Dm.truthy(quiet) ? victims : GLOB.player_list))
         {
-            var messages = Dm.list(span_warning(I18n.T("A dark temptation has passed from this world!")));
+            var messages = Dm.list(span_warning(I18n.T(Tx.a_dark_temptation_has_passed_from_this)));
             if (HAS_TRAIT(player, TRAIT_GREENTEXT_CURSED))
-                messages.Add(span_green(I18n.T("You're finally able to forgive yourself...")));
+                messages.Add(span_green(I18n.T(Tx.youre_finally_able_to_forgive_yourself)));
             to_chat(player, messages.Join("\n"));
         }
         foreach (var player in Dm.each<mob>(victims))
@@ -108,7 +109,7 @@ public partial class obj_item_greentext : obj_item
             return;
         REMOVE_TRAIT(holder, TRAIT_GREENTEXT_CURSED, REF(this));
         await release_victims();
-        to_chat(holder, span_green(I18n.T("At last it feels like victory is assured!")));
+        to_chat(holder, span_green(I18n.T(Tx.at_last_it_feels_like_victory_is)));
         await holder.mind.add_antag_datum(typeof(datum_antagonist_greentext));
         holder.log_message("won with greentext!!!", LOG_ATTACK, color: "green");
         resistance_flags = Dm.num(Dm.bitor(resistance_flags, ON_FIRE));

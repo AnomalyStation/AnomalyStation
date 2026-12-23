@@ -1,0 +1,11 @@
+is-full = { $a1 } is full.
+you-cannot-transfer-reagents-to = You cannot transfer reagents to { $a1 }!
+tries-to-squirt-something-into-s-eyes = { $a1 } tries to squirt something into { $a2 }'s eyes, but fails!
+tries-to-squirt-something-into-your-eyes = { $a1 } tries to squirt something into your eyes, but fails!
+you-transfer-unit-of-the-solution = You transfer { $a1 } unit\s of the solution.
+does-not-seem-to-have-any-eyes = { $a1 } does not seem to have any eyes!
+squirts-something-into-s-eyes = { $a1 } squirts something into { $a2 }'s eyes!
+squirts-something-into-your-eyes = { $a1 } squirts something into your eyes!
+you-cannot-directly-remove-reagents-from = You cannot directly remove reagents from { $a1 }!
+is-empty = { $a1 } is empty!
+you-fill-with-unit-of-the-solution = You fill { $a1 } with { $a2 } unit\s of the solution.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_cult_constructs_juggernaut;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,8 +29,8 @@ public partial class mob_living_basic_construct_juggernaut : mob_living_basic_co
             return await base.projectile_hit(hitting_projectile, def_zone, piercing_hit, blocked);
 
         await apply_damage(Dm.num(hitting_projectile.damage) * 0.5f, hitting_projectile.damage_type);
-        visible_message(span_danger(I18n.T("\\The [] is reflected by []'s armored shell!", hitting_projectile, this)),
-            span_userdanger(I18n.T("\\The [] is reflected by your armored shell!", hitting_projectile)));
+        visible_message(span_danger(I18n.T(Tx.is_reflected_by_s_armored_shell, hitting_projectile, this)),
+            span_userdanger(I18n.T(Tx.is_reflected_by_your_armored_shell, hitting_projectile)));
         hitting_projectile.reflect(this);
         return BULLET_ACT_FORCE_PIERCE;
     }

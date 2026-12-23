@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_apetravulnera;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,8 +29,8 @@ public partial class datum_action_cooldown_spell_pointed_apetra_vulnera : datum_
         if (Dm.truthy(cast_on.can_block_magic(antimagic_flags)))
         {
             cast_on.visible_message(
-                span_danger(I18n.T("[]'s bruises briefly glow, but repels the effect!", cast_on)),
-                span_danger(I18n.T("Your bruises sting a little, but you are protected!")));
+                span_danger(I18n.T(Tx.s_bruises_briefly_glow_but_repels_the, cast_on)),
+                span_danger(I18n.T(Tx.your_bruises_sting_a_little_but_you)));
             return FALSE;
         }
 
@@ -50,8 +51,8 @@ public partial class datum_action_cooldown_spell_pointed_apetra_vulnera : datum_
         }
 
         cast_on.visible_message(
-            span_danger(I18n.T("[]'s scratches and bruises are torn open by an unholy force!", cast_on)),
-            span_danger(I18n.T("Your scratches and bruises are torn open by some horrible unholy force!")));
+            span_danger(I18n.T(Tx.s_scratches_and_bruises_are_torn_open, cast_on)),
+            span_danger(I18n.T(Tx.your_scratches_and_bruises_are_torn_open)));
         Dm.@new<obj_effect_temp_visual_cleave>(get_turf(cast_on));
         return TRUE;
     }

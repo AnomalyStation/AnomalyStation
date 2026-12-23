@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_inspector;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,7 +54,7 @@ public partial class obj_item_inspector : obj_item
     public override async DmTask<object> crowbar_act(mob_living user = null, obj_item tool = null)
     {
         cell_cover_open = Dm.not(cell_cover_open);
-        balloon_alert(user, I18n.T("[] cell cover", Dm.truthy(cell_cover_open) ? I18n.T("opened") : I18n.T("closed")));
+        balloon_alert(user, I18n.T(Tx.cell_cover, Dm.truthy(cell_cover_open) ? I18n.T(Tx.opened) : I18n.T(Tx.closed)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -64,13 +65,13 @@ public partial class obj_item_inspector : obj_item
         {
             if (Dm.truthy(cell))
             {
-                to_chat(user, span_warning(I18n.T("[] already has a cell installed.", this)));
+                to_chat(user, span_warning(I18n.T(Tx.already_has_a_cell_installed, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.truthy(await user.transferItemToLoc(tool, this)))
             {
                 cell = tool;
-                to_chat(user, span_notice(I18n.T("You successfully install \\the [] into [].", cell, this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_successfully_install_into, cell, this)));
                 return ITEM_INTERACT_SUCCESS;
             }
             return ITEM_INTERACT_BLOCKING;
@@ -83,8 +84,8 @@ public partial class obj_item_inspector : obj_item
     {
         if (!Dm.truthy(cell_cover_open) || !Dm.truthy(cell))
             return CLICK_ACTION_BLOCKING;
-        user.visible_message(span_notice(I18n.T("[] removes \\the [] from []!", user, cell, this)),
-            span_notice(I18n.T("You remove [].", cell)));
+        user.visible_message(span_notice(I18n.T(Tx.removes_from, user, cell, this)),
+            span_notice(I18n.T(Tx.you_remove, cell)));
         ((atom)cell).add_fingerprint(user);
         await user.put_in_hands((obj_item)cell);
         cell = null;
@@ -95,17 +96,17 @@ public partial class obj_item_inspector : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_info(I18n.T("Use on an item to scan if it contains, or is, contraband.")));
+        Dm.append(ref dot, span_info(I18n.T(Tx.use_on_an_item_to_scan_if)));
         if (!Dm.truthy(cell_cover_open))
         {
-            Dm.append(ref dot, span_notice(I18n.T("Its cell cover is closed. It looks like it could be <strong>pried</strong> out, but doing so would require an appropriate tool.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_cell_cover_is_closed_it_looks)));
             return dot;
         }
-        Dm.append(ref dot, span_notice(I18n.T("Its cell cover is open, exposing the cell slot. It looks like it could be <strong>pried</strong> in, but doing so would require an appropriate tool.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_cell_cover_is_open_exposing_the)));
         if (!Dm.truthy(cell))
-            Dm.append(ref dot, span_notice(I18n.T("The slot for a cell is empty.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_slot_for_a_cell_is_empty)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("\\The [] is firmly in place. Ctrl-click with an empty hand to remove it.", cell)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.is_firmly_in_place_ctrl_click_with, cell)));
         return dot;
     }
 
@@ -116,12 +117,12 @@ public partial class obj_item_inspector : obj_item
             return ITEM_INTERACT_BLOCKING;
         if (Dm.truthy(cell_cover_open))
         {
-            balloon_alert(user, I18n.T("close cover first!"));
+            balloon_alert(user, I18n.T(Tx.close_cover_first));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(cell) || !Dm.truthy(await ((obj_item_stock_parts_power_store)cell).use(0.001f * STANDARD_CELL_CHARGE)))
         {
-            balloon_alert(user, I18n.T("check cell!"));
+            balloon_alert(user, I18n.T(Tx.check_cell));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -131,12 +132,12 @@ public partial class obj_item_inspector : obj_item
         if (Dm.truthy(contraband_scan(interacting_with, user)))
         {
             playsound(this, Dm.resource("sound/machines/uplink/uplinkerror.ogg"), 40);
-            balloon_alert(user, I18n.T("contraband detected!"));
+            balloon_alert(user, I18n.T(Tx.contraband_detected));
             return ITEM_INTERACT_SUCCESS;
         }
 
         playsound(this, Dm.resource("sound/machines/ping.ogg"), 20);
-        balloon_alert(user, I18n.T("clear"));
+        balloon_alert(user, I18n.T(Tx.clear));
         return ITEM_INTERACT_SUCCESS;
     }
 

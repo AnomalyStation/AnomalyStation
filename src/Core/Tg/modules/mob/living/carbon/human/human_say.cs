@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_human_say;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,8 +42,8 @@ public partial class mob_living_carbon_human : mob_living_carbon
         if (tongue == null)
         {
             if (HAS_TRAIT(this, TRAIT_SIGN_LANG))
-                return I18n.T("signs");
-            return I18n.T("gurgles");
+                return I18n.T(Tx.signs);
+            return I18n.T(Tx.gurgles);
         }
         return (Dm.truthy(tongue.temp_say_mod) ? tongue.temp_say_mod : Dm.truthy(tongue.say_mod) ? tongue.say_mod : base.get_default_say_verb());
     }
@@ -52,7 +53,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
     {
         add_id_name ??= FALSE;
         if (HAS_TRAIT(this, TRAIT_UNKNOWN_VOICE))
-            return I18n.T("Unknown");
+            return I18n.T(Tx.unknown);
         object id_name = get_id_name("");
         if (HAS_TRAIT(this, TRAIT_VOICE_MATCHES_ID) && Dm.truthy(id_name))
             return id_name;

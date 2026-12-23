@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_supermatter_supermatter_delamination_delamination_effects;
 
 namespace Anomaly.Core.Tg;
 
@@ -71,13 +72,13 @@ public partial class datum_sm_delam : datum
                 string message = "";
                 atom location = victim.loc;
                 if (location is obj_structure_disposalholder) // sometimes your loc can be a disposalsholder when you're inside a disposals type, so let's just pass a message that makes sense.
-                    message = I18n.T("You hear a lot of rattling in the disposal pipes around you as reality itself distorts. Yet, you feel safe.");
+                    message = I18n.T(Tx.you_hear_a_lot_of_rattling_in);
                 else
-                    message = I18n.T("You hold onto \\the [] as hard as you can, as reality distorts around you. You feel safe.", victim.loc);
+                    message = I18n.T(Tx.you_hold_onto_as_hard_as_you, victim.loc);
                 to_chat(victim, span_bolddanger(message));
                 continue;
             }
-            to_chat(victim, span_bolddanger(I18n.T("You feel reality distort for a moment...")));
+            to_chat(victim, span_bolddanger(I18n.T(Tx.you_feel_reality_distort_for_a_moment)));
             if (isliving(victim))
             {
                 mob_living living_victim = (mob_living)victim;
@@ -204,17 +205,17 @@ public partial class datum_sm_delam : datum
         if (!Dm.eq(SSshuttle.emergency.mode, SHUTTLE_ESCAPE))
         {
             priority_announce(
-                text: I18n.T("Fatal error occurred in emergency shuttle uplink during transit. Unable to reestablish connection."),
-                title: I18n.T("Shuttle Failure"),
+                text: I18n.T(Tx.fatal_error_occurred_in_emergency_shuttl),
+                title: I18n.T(Tx.shuttle_failure),
                 sound: Dm.resource("sound/announcer/announcement/announce_dig.ogg"),
-                sender_override: I18n.T("Emergency Shuttle Uplink Alert"),
+                sender_override: I18n.T(Tx.emergency_shuttle_uplink_alert),
                 color_override: "grey");
         }
         else
         {
             // except if you are on it already, then you are safe c:
-            minor_announce(I18n.T("ERROR: Corruption detected in navigation protocols. Connection with Transponder #XCC-P5831-ES13 lost. Backup exit route protocol decrypted. Calibrating route..."),
-                I18n.T("Emergency Shuttle"), TRUE); // wait out until the rift on the station gets destroyed and the final message plays
+            minor_announce(I18n.T(Tx.error_corruption_detected_in_navigation),
+                I18n.T(Tx.emergency_shuttle), TRUE); // wait out until the rift on the station gets destroyed and the final message plays
             DmList mobs = mobs_in_area_type(Dm.list(typeof(area_shuttle_escape))) as DmList;
             foreach (mob_living mob in Dm.each_cast<mob_living>(mobs)) // emulate mob/living/lateShuttleMove() behaviour
             {
@@ -235,7 +236,7 @@ public partial class datum_sm_delam : datum
             if (!isdead(player))
             {
                 mob_living living_player = (mob_living)player;
-                to_chat(player, span_bolddanger(I18n.T("Everything around you is resonating with a powerful energy. This can't be good.")));
+                to_chat(player, span_bolddanger(I18n.T(Tx.everything_around_you_is_resonating_with)));
                 await living_player.add_mood_event("cascade", typeof(datum_mood_event_cascade));
             }
             // SEND_SOUND(player, 'sound/effects/magic/charge.ogg'): BYOND plays a sound file output to a mob as sound(file)
@@ -266,10 +267,10 @@ public partial class datum_sm_delam : datum
     public virtual async DmTask<object> effect_evac_rift_start()
     {
         obj_cascade_portal rift = Dm.@new<obj_cascade_portal>(get_turf(pick(GLOB.generic_event_spawns)));
-        priority_announce(I18n.T("We have been hit by a sector-wide electromagnetic pulse. All of our systems are heavily damaged, including those required for shuttle navigation. We can only reasonably conclude that a supermatter cascade is occurring on or near your station.\n\nEvacuation is no longer possible by conventional means; however, we managed to open a rift near the []. All personnel are hereby required to enter the rift by any means available.\n\n[] []",
+        priority_announce(I18n.T(Tx.we_have_been_hit_by_a_sector,
             get_area_name(rift),
-            Gibberish(I18n.T("Retrieval of survivors will be conducted upon recovery of necessary facilities."), FALSE, 5),
-            Gibberish(I18n.T("Good luck--"), FALSE, 25)));
+            Gibberish(I18n.T(Tx.retrieval_of_survivors_will_be_conducted), FALSE, 5),
+            Gibberish(I18n.T(Tx.good_luck), FALSE, 25)));
         return rift;
     }
 
@@ -277,16 +278,16 @@ public partial class datum_sm_delam : datum
     // tg: code/modules/power/supermatter/supermatter_delamination/delamination_effects.dm:193
     public virtual async DmTask effect_evac_rift_end()
     {
-        priority_announce(Dm.text("[]", Gibberish(I18n.T("The rift has been destroyed, we can no longer help you."), FALSE, 5)));
+        priority_announce(Dm.text("[]", Gibberish(I18n.T(Tx.the_rift_has_been_destroyed_we_can), FALSE, 5)));
 
         await sleep(25 * SECONDS);
 
-        priority_announce(I18n.T("Reports indicate formation of crystalline seeds following resonance shift event. Rapid expansion of crystal mass proportional to rising gravitational force. Matter collapse due to gravitational pull foreseeable."),
-            I18n.T("Nanotrasen Star Observation Association"));
+        priority_announce(I18n.T(Tx.reports_indicate_formation_of_crystallin),
+            I18n.T(Tx.nanotrasen_star_observation_association));
 
         await sleep(25 * SECONDS);
 
-        priority_announce(Dm.text("[]", Gibberish(I18n.T("All attempts at evacuation have now ceased, and all assets have been retrieved from your sector.\n To the remaining survivors of [], farewell.", station_name()), FALSE, 5)));
+        priority_announce(Dm.text("[]", Gibberish(I18n.T(Tx.all_attempts_at_evacuation_have_now_ceas, station_name()), FALSE, 5)));
 
         if (Dm.eq(SSshuttle.emergency.mode, SHUTTLE_ESCAPE))
         {
@@ -296,7 +297,7 @@ public partial class datum_sm_delam : datum
             // garble the special message
             if (Dm.truthy(SSshuttle.emergency.is_hijacked()))
                 shuttle_msg = Dm.str(Gibberish(shuttle_msg, TRUE, 15));
-            minor_announce(shuttle_msg, I18n.T("Emergency Shuttle"), TRUE);
+            minor_announce(shuttle_msg, I18n.T(Tx.emergency_shuttle), TRUE);
             SSshuttle.emergency.setTimer(15 * SECONDS);
             return;
         }

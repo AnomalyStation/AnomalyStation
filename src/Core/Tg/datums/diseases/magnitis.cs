@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_magnitis;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class datum_disease_magnitis : datum_disease
         if (stage == 2)
         {
             if (SPT_PROB(1, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("Your skin tingles with energy.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_skin_tingles_with_energy)));
             if (SPT_PROB(1, seconds_per_tick))
             {
                 foreach (obj nearby_object in Dm.each<obj>(orange(2, affected_mob)))
@@ -48,10 +49,10 @@ public partial class datum_disease_magnitis : datum_disease
         else if (stage == 3)
         {
             if (SPT_PROB(1, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("Your hair stands on end.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_hair_stands_on_end)));
             if (SPT_PROB(2, seconds_per_tick))
             {
-                to_chat(affected_mob, span_danger(I18n.T("You feel a light shock course through your body.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_feel_a_light_shock_course_through)));
                 foreach (obj nearby_object in Dm.each<obj>(orange(4, affected_mob)))
                 {
                     if (Dm.truthy(nearby_object.anchored) || !Dm.truthy(Dm.bitand(nearby_object.obj_flags, CONDUCTS_ELECTRICITY)))
@@ -71,10 +72,10 @@ public partial class datum_disease_magnitis : datum_disease
         else if (stage == 4)
         {
             if (SPT_PROB(1, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("You query upon the nature of miracles.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_query_upon_the_nature_of_miracles)));
             if (SPT_PROB(4, seconds_per_tick))
             {
-                to_chat(affected_mob, span_danger(I18n.T("You feel a powerful shock course through your body.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_feel_a_powerful_shock_course_through)));
                 foreach (obj nearby_object in Dm.each<obj>(orange(6, affected_mob)))
                 {
                     if (Dm.truthy(nearby_object.anchored) || !Dm.truthy(Dm.bitand(nearby_object.obj_flags, CONDUCTS_ELECTRICITY)))

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_bounties_science;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,7 +37,7 @@ public partial class datum_bounty_item_science_genetics : datum_bounty_item_scie
         await base.New(__extra);
         desired_instability = rand(10, 40);
         reward = Dm.num(reward) + desired_instability * (CARGO_CRATE_VALUE * 0.2f);
-        description = Dm.text("[][]", description, I18n.T(" We want a DNA injector whose total instability is higher than [] points.", desired_instability));
+        description = Dm.text("[][]", description, I18n.T(Tx.we_want_a_dna_injector_whose_total, desired_instability));
     }
 
     // tg: code/modules/cargo/bounties/science.dm:39

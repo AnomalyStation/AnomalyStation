@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_holder_mob_life;
 
 namespace Anomaly.Core.Tg;
 
@@ -98,7 +99,7 @@ public partial class datum_reagents : datum
 
         // HAS_NO_TOXIN is 1, so a damaged liver aches with no toxin at all (tg's own reading of its flag)
         if (Dm.truthy(provide_pain_message) && Dm.num(liver.damage) > 10 && SPT_PROB(Dm.num(liver.damage) / 6, seconds_per_tick)) //the higher the damage the higher the probability
-            to_chat(owner, span_warning(I18n.T("You feel a dull pain in your abdomen.")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_feel_a_dull_pain_in_your)));
 
         if (owner != null)
         {

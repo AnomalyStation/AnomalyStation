@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blood_worm_blood_worm_blood_consumption;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,9 +29,9 @@ public partial class mob_living_basic_blood_worm : mob_living_basic
         consumed_synth_blood = Math.Min(consumed_synth_blood + added_synth_blood, maximum_synth_blood);
         consumed_normal_blood += added_normal_blood;
         if (!was_synth_capped && consumed_synth_blood >= maximum_synth_blood)
-            balloon_alert_self(I18n.T("synthetic cap reached!"));
+            balloon_alert_self(I18n.T(Tx.synthetic_cap_reached));
         if (!was_ready_to_mature && get_consumed_blood() >= Dm.num(cocoon_act?.total_blood_required))
-            balloon_alert_self(I18n.T("ready to mature!"));
+            balloon_alert_self(I18n.T(Tx.ready_to_mature));
         if (should_heal)
             adjust_worm_health(blood_amount * BLOOD_WORM_BLOOD_TO_HEALTH);
         this.SEND_SIGNAL(COMSIG_BLOOD_WORM_CONSUMED_BLOOD, Dm.list(this, added_normal_blood, added_synth_blood, added_total_blood));

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_tools_janitorial_broom;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class obj_item_pushbroom : obj_item
     // tg: code/game/objects/items/tools/janitorial/broom.dm:47
     public virtual void on_wield(obj_item source = null, mob user = null)
     {
-        to_chat(user, span_notice(I18n.T("You brace the [] against the ground in a firm sweeping stance.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_brace_the_against_the_ground_in, this)));
         RegisterSignal(user, COMSIG_MOVABLE_PRE_MOVE, nameof(sweep));
     }
 

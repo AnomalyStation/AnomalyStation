@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_order;
 
 namespace Anomaly.Core.Tg;
 
@@ -133,18 +134,18 @@ public partial class datum_supply_order : datum
     {
         var requisition_paper = Dm.@new<obj_item_paper_requisition>(T);
 
-        requisition_paper.name = I18n.T("requisition form - #[] ([])", id, pack.name);
-        string requisition_text = I18n.T("<h2>[] Supply Requisition</h2>", station_name());
+        requisition_paper.name = I18n.T(Tx.requisition_form, id, pack.name);
+        string requisition_text = I18n.T(Tx.supply_requisition, station_name());
         requisition_text += "<hr/>";
-        requisition_text += I18n.T("Order #[]<br/>", id);
-        requisition_text += I18n.T("Time of Order: []<br/>", UNDERLINED_HTML_TEXT(Dm.text("[]", server_timestamp(ic_time: TRUE)), I18n.T("Shift Time: []", round_timestamp())));
-        requisition_text += I18n.T("Item: []<br/>", pack.name);
-        requisition_text += I18n.T("Access Restrictions: []<br/>", SSid_access.get_access_desc(pack.access));
-        requisition_text += I18n.T("Requested by: []<br/>", orderer);
+        requisition_text += I18n.T(Tx.order, id);
+        requisition_text += I18n.T(Tx.time_of_order, UNDERLINED_HTML_TEXT(Dm.text("[]", server_timestamp(ic_time: TRUE)), I18n.T(Tx.shift_time, round_timestamp())));
+        requisition_text += I18n.T(Tx.item, pack.name);
+        requisition_text += I18n.T(Tx.access_restrictions, SSid_access.get_access_desc(pack.access));
+        requisition_text += I18n.T(Tx.requested_by, orderer);
         if (paying_account != null)
-            requisition_text += I18n.T("Paid by: []<br/>", paying_account.account_holder);
-        requisition_text += I18n.T("Rank: []<br/>", orderer_rank);
-        requisition_text += I18n.T("Comment: []<br/>", reason);
+            requisition_text += I18n.T(Tx.paid_by, paying_account.account_holder);
+        requisition_text += I18n.T(Tx.rank, orderer_rank);
+        requisition_text += I18n.T(Tx.comment, reason);
 
         requisition_paper.add_raw_text(requisition_text, advanced_html: TRUE);
         requisition_paper.update_appearance();
@@ -159,20 +160,20 @@ public partial class datum_supply_order : datum
 
         object station_name = Dm.truthy(Dm.bitand(manifest_paper.errors, obj_item_paper_fluff_jobs_cargo_manifest.MANIFEST_ERROR_NAME)) ? new_station_name() : GlobalProcs.station_name();
 
-        manifest_paper.name = I18n.T("shipping manifest - []", Dm.truthy(packname) ? Dm.text("#[] ([])", id, pack.name) : I18n.T("(Grouped Item Crate)"));
+        manifest_paper.name = I18n.T(Tx.shipping_manifest, Dm.truthy(packname) ? Dm.text("#[] ([])", id, pack.name) : I18n.T(Tx.grouped_item_crate));
 
-        string manifest_text = I18n.T("<h2>[] Shipping Manifest</h2>", command_name());
+        string manifest_text = I18n.T(Tx.shipping_manifest_2, command_name());
         manifest_text += "<hr/>";
         if (Dm.truthy(owner) && !Dm.eq(owner, "Cargo"))
         {
-            manifest_text += I18n.T("Direct purchase from []<br/>", owner);
-            manifest_paper.name += I18n.T(" - Purchased by []", owner);
+            manifest_text += I18n.T(Tx.direct_purchase_from, owner);
+            manifest_paper.name += I18n.T(Tx.purchased_by, owner);
         }
-        manifest_text += I18n.T("Order[]: []<br/>", Dm.truthy(packname) ? "" : "s", id);
-        manifest_text += I18n.T("Destination: []<br/>", station_name);
+        manifest_text += I18n.T(Tx.order_2, Dm.truthy(packname) ? "" : "s", id);
+        manifest_text += I18n.T(Tx.destination, station_name);
         if (Dm.truthy(packname))
-            manifest_text += I18n.T("Item: []<br/>", packname);
-        manifest_text += I18n.T("Contents: <br/>");
+            manifest_text += I18n.T(Tx.item, packname);
+        manifest_text += I18n.T(Tx.contents);
         manifest_text += "<ul>";
         DmList container_contents = Dm.list(); // Associative list with the format (item_name = nº of occurrences, ...)
         foreach (atom_movable stuff in Dm.each_cast<atom_movable>(Dm.sub(container.contents, manifest_paper) as DmList))
@@ -203,7 +204,7 @@ public partial class datum_supply_order : datum
         foreach (object item in Dm.each(container_contents))
             manifest_text += Dm.text("<li> [] [][]</li>", container_contents[item], item, Dm.eq(container_contents[item], 1) ? "" : plural_s(item));
         manifest_text += "</ul>";
-        manifest_text += I18n.T("<h4>Stamp below to confirm receipt of goods:</h4>");
+        manifest_text += I18n.T(Tx.stamp_below_to_confirm_receipt_of_goods);
 
         manifest_paper.add_raw_text(manifest_text);
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_transport_elevator_elev_panel;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,7 +29,7 @@ public partial class obj_machinery_elevator_control_panel : obj_machinery
         Initialize__tool_behaviors ??= Dm.list(
             Dm.kv(TOOL_MULTITOOL, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Reset Panel"))));
         Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_tools), Initialize__tool_behaviors));
-        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_bare_hands), Dm.named("lmb_text", I18n.T("Send Elevator"))));
+        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_bare_hands), Dm.named("lmb_text", I18n.T(Tx.send_elevator))));
 
         maploaded = Dm.num(mapload);
         // Maploaded panels link in post_machine_initialize...
@@ -109,7 +110,7 @@ public partial class obj_machinery_elevator_control_panel : obj_machinery
         }
 
         playsound(this, SFX_SPARKS, 100, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
-        balloon_alert(user, I18n.T("safeties overridden"));
+        balloon_alert(user, I18n.T(Tx.safeties_overridden));
         return TRUE;
     }
 
@@ -120,11 +121,11 @@ public partial class obj_machinery_elevator_control_panel : obj_machinery
         if (lift == null)
             return null;
 
-        balloon_alert(user, I18n.T("resetting panel..."));
+        balloon_alert(user, I18n.T(Tx.resetting_panel));
         playsound(this, Dm.resource("sound/machines/locktoggle.ogg"), 50, TRUE);
         if (!Dm.truthy(await do_after(user, 6 * SECONDS, this)))
         {
-            balloon_alert(user, I18n.T("interrupted!"));
+            balloon_alert(user, I18n.T(Tx.interrupted));
             return TRUE;
         }
 
@@ -160,7 +161,7 @@ public partial class obj_machinery_elevator_control_panel : obj_machinery
         reset_doors();
 
         // Be vague about whether something was accomplished or not
-        balloon_alert(user, I18n.T("panel reset"));
+        balloon_alert(user, I18n.T(Tx.panel_reset));
         playsound(this, Dm.resource("sound/machines/locktoggle.ogg"), 50, TRUE);
 
         return TRUE;
@@ -361,7 +362,7 @@ public partial class obj_machinery_elevator_control_panel : obj_machinery
             {
                 if (!Dm.truthy(await allowed__proc(usr)))
                 {
-                    balloon_alert(usr, I18n.T("access denied!"));
+                    balloon_alert(usr, I18n.T(Tx.access_denied));
                     return dot;
                 }
 

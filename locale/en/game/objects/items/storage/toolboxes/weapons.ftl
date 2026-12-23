@@ -1,0 +1,12 @@
+activate-the-evidence-disposal-explosive = Activate the Evidence Disposal Explosive using Alt-Right-Click.
+activate-evidence-disposal-explosive = Activate Evidence Disposal Explosive
+already-exploding = already exploding!
+would-you-like-to-activate-the-evidence = Would you like to activate the evidence disposal bomb now?
+bye-bye = BYE BYE
+you-prime-s-evidence-disposal-bomb = You prime { $a1 }'s evidence disposal bomb!
+you-place-your-paw-on-the-paw = You place your paw on the paw scanner, and hear a soft click as { $a1 } unlocks!
+you-put-your-hand-on-the-hand = You put your hand on the hand scanner, and it rejects it with an angry chimpanzee screech!
+constructing = constructing...
+constructed = constructed!
+bashes-with = { $a1 } bashes { $a2 } with { $a3 }!
+you-bash-with = You bash { $a1 } with { $a2 }!

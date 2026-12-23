@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_doors_door;
 
 namespace Anomaly.Core.Tg;
 
@@ -87,12 +88,12 @@ public partial class obj_machinery_door : obj_machinery
         if (Dm.truthy(red_alert_access))
         {
             if (Dm.num(SSsecurity_level.get_current_level_as_number()) >= SEC_LEVEL_RED)
-                Dm.append(ref dot, span_notice(I18n.T("Due to a security threat, its access requirements have been lifted!")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.due_to_a_security_threat_its_access)));
             else
-                Dm.append(ref dot, span_notice(I18n.T("In the event of a red alert, its access requirements will automatically lift.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.in_the_event_of_a_red_alert)));
         }
         if (Dm.truthy(has_access_panel))
-            Dm.append(ref dot, span_notice(I18n.T("Its maintenance panel is [].", Dm.truthy(panel_open) ? I18n.T("open") : I18n.T("<b>screwed</b> in place"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_maintenance_panel_is, Dm.truthy(panel_open) ? I18n.T(Tx.open) : I18n.T(Tx.screwed_in_place))));
         return dot;
     }
 
@@ -207,7 +208,7 @@ public partial class obj_machinery_door : obj_machinery
             return;
         if (!Dm.truthy(red_alert_access))
             return;
-        audible_message(span_notice(I18n.T("[] whirr[] as [] automatically lift[] access requirements!", this, p_s(), p_they(), p_s())));
+        audible_message(span_notice(I18n.T(Tx.whirr_as_automatically_lift_access_requi, this, p_s(), p_they(), p_s())));
         playsound(this, "sound/machines/airlock/boltsup.ogg", 50, TRUE);
     }
 
@@ -416,7 +417,7 @@ public partial class obj_machinery_door : obj_machinery
         _addtimer(Dm.@new<datum_callback>(this, nameof(deregister_pressure_push_signal), opener), do_after_time + 0.5f * SECONDS, Dm.bitor(TIMER_UNIQUE, TIMER_OVERRIDE), file: "code/game/machinery/doors/door.dm", line: 380); // extra half-second to be safe, else this is just a guarantee we remove the signal.
 
         SSblackbox.record_feedback("tally", "unrestricted_airlock_usage", 1, Dm.text("open attempt ([])", type)); // statcollecting on how often people try to use this.
-        balloon_alert(opener, I18n.T("activating unrestricted latch..."));
+        balloon_alert(opener, I18n.T(Tx.activating_unrestricted_latch));
 
         if (get_area(this) is area_station_maintenance)
             playsound(get_turf(this), Dm.resource("sound/machines/airlock/airlock_latch_hiss.ogg"), 45, vary: TRUE, falloff_exponent: (SOUND_FALLOFF_EXPONENT * 2)); // sound travels further in maintenance muahaha
@@ -447,8 +448,8 @@ public partial class obj_machinery_door : obj_machinery
             return COMSIG_ATOM_BLOCKS_PRESSURE;
 
         // have both since this is a newer mechanic and i want it to be a bit more obvious why for the time being
-        balloon_alert(source, I18n.T("resisting pressure!"));
-        to_chat(source, span_warning(I18n.T("You're holding onto the unrestricted latch, preventing pressure from pushing you away!")));
+        balloon_alert(source, I18n.T(Tx.resisting_pressure));
+        to_chat(source, span_warning(I18n.T(Tx.youre_holding_onto_the_unrestricted_latc)));
         // COOLDOWN_START(src, pressure_push_cooldown, 5 SECONDS) (__DEFINES/cooldowns.dm:110), inline (rules 11.1 (a))
         pressure_push_cooldown = world.time + (5 * SECONDS);
         return COMSIG_ATOM_BLOCKS_PRESSURE;
@@ -857,7 +858,7 @@ public partial class obj_machinery_door : obj_machinery
         {
             foreach (mob_living future_pancake in Dm.each<mob_living>(checked_turf))
             {
-                future_pancake.visible_message(span_warning(I18n.T("[] closes on [], crushing []!", this, future_pancake, future_pancake.p_them())), span_userdanger(I18n.T("[] closes on you and crushes you!", this)));
+                future_pancake.visible_message(span_warning(I18n.T(Tx.closes_on_crushing, this, future_pancake, future_pancake.p_them())), span_userdanger(I18n.T(Tx.closes_on_you_and_crushes_you, this)));
                 object sig_return = !Dm.truthy(future_pancake._listen_lookup?[COMSIG_LIVING_DOORCRUSHED]) ? NONE : future_pancake._SendSignal(COMSIG_LIVING_DOORCRUSHED, Dm.list(future_pancake, this)); // SEND_SIGNAL (__DEFINES/dcs/helpers.dm:5)
                 await future_pancake.add_splatter_floor(loc as turf);
                 log_combat(this, future_pancake, "crushed");

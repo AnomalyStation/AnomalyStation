@@ -1,0 +1,15 @@
+appear-to-be-non-functional = { $a1 } appear{ $a2 } to be non functional.
+floor-bolts-are = { $a1 } floor <b>bolts</b> are { $a2 }.
+tightened = tightened
+loose = loose
+access-panel-is-but-could-be-pried = { $a1 } access panel is { $a2 }, but could be <b>pried</b> open.
+damaged = damaged
+closed-and-locked = closed and locked
+access-panel-lock-is-sparking-the-cover = { $a1 } access panel lock is sparking, the cover can be <b>pried</b> open.
+neural-network-connection-could-be-cut-t = { $a1 } neural network connection could be <b>cut</b>, the access panel cover can be <b>pried</b> back into place.
+look-slightly-dented = { $a1 } look{ $a2 } slightly dented.
+look-severely-dented = <B>{ $a1 } look{ $a2 } severely dented!</B>
+look-slightly-charred = { $a1 } look{ $a2 } slightly charred.
+casing-is-melted-and-heat-warped = <B>{ $a1 } casing is melted and heat-warped!</B>
+the-wireless-networking-light-is-blinkin = The wireless networking light is blinking.
+core-exe-has-stopped-responding-ntos-is = { $a1 }Core.exe has stopped responding! NTOS is searching for a solution to the problem...

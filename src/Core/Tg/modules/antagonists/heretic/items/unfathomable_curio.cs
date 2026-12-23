@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_items_unfathomable_curio;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,7 +39,7 @@ public partial class obj_item_storage_belt_unfathomable_curio : obj_item_storage
         RegisterSignal(user, COMSIG_LIVING_CHECK_BLOCK, nameof(shield_reaction));
 
         if (!IS_HERETIC(user))
-            to_chat(user, span_warning(I18n.T("The curio wraps around you, and you feel the beating of something dark inside it...")));
+            to_chat(user, span_warning(I18n.T(Tx.the_curio_wraps_around_you_and_you)));
     }
 
     // tg: code/modules/antagonists/heretic/items/unfathomable_curio.dm:37
@@ -70,11 +71,11 @@ public partial class obj_item_storage_belt_unfathomable_curio : obj_item_storage
             typeof(datum_brain_trauma_severe_mute),
             typeof(datum_brain_trauma_severe_paralysis),
             typeof(datum_brain_trauma_severe_monophobia));
-        wearer.visible_message(span_danger(I18n.T("[]'s veil makes [] miss, but the force behind the blow causes it to disperse!", wearer, attack_text)));
+        wearer.visible_message(span_danger(I18n.T(Tx.s_veil_makes_miss_but_the_force, wearer, attack_text)));
         if (IS_HERETIC(wearer))
             return;
 
-        to_chat(wearer, span_warning(I18n.T("Laughter echoes in your mind....")));
+        to_chat(wearer, span_warning(I18n.T(Tx.laughter_echoes_in_your_mind)));
         Waiting.NoSleep(wearer.adjust_organ_loss(ORGAN_SLOT_BRAIN, 40));
         Waiting.NoSleep(wearer.dropItemToGround(this, TRUE));
         Waiting.NoSleep(wearer.gain_trauma((Type)pick(brain_traumas), TRAUMA_RESILIENCE_MAGIC));
@@ -90,7 +91,7 @@ public partial class obj_item_storage_belt_unfathomable_curio : obj_item_storage
         var carbon = (mob_living_carbon)user;
         await carbon.adjust_organ_loss(ORGAN_SLOT_BRAIN, 10, 160);
         await carbon.adjust_temp_blindness(5 * SECONDS);
-        Dm.append(ref dot, span_notice(I18n.T("It. It looked. IT WRAPS ITSELF AROUND ME.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_it_looked_it_wraps_itself_around)));
         return dot;
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_basketball_referee;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class datum_action_innate_timeout : datum_action_innate
 
         if (world.time < whistle_cooldown_minigame) // COOLDOWN_FINISHED (__DEFINES/cooldowns.dm), inline (rules 11.1 (a))
         {
-            clicker.balloon_alert(clicker, I18n.T("cant cast for [] seconds!", (whistle_cooldown_minigame - world.time) * 0.1f));
+            clicker.balloon_alert(clicker, I18n.T(Tx.cant_cast_for_seconds, (whistle_cooldown_minigame - world.time) * 0.1f));
             unset_ranged_ability(clicker);
             return FALSE;
         }
@@ -43,7 +44,7 @@ public partial class datum_action_innate_timeout : datum_action_innate
     public override async DmTask<object> do_ability(mob_living clicker = null, atom clicked_on = null)
     {
         mob_living_carbon_human target = clicked_on as mob_living_carbon_human;
-        await clicker.say(I18n.T("FOUL BY []!", target), forced: "whistle");
+        await clicker.say(I18n.T(Tx.foul_by, target), forced: "whistle");
         playsound(clicker, Dm.resource("sound/items/whistle/whistle.ogg"), 30, FALSE, 4);
 
         Dm.@new<obj_effect_timestop>(get_turf(target), 0, 5 * SECONDS, Dm.list(clicker), TRUE, TRUE);
@@ -51,8 +52,8 @@ public partial class datum_action_innate_timeout : datum_action_innate
         whistle_cooldown_minigame = world.time + 1 * MINUTES; // COOLDOWN_START
         unset_ranged_ability(clicker);
 
-        to_chat(target, span_bold(I18n.T("[] has given you a timeout for a foul!", clicker)));
-        to_chat(clicker, span_bold(I18n.T("You put [] in a timeout!", target)));
+        to_chat(target, span_bold(I18n.T(Tx.has_given_you_a_timeout_for_a, clicker)));
+        to_chat(clicker, span_bold(I18n.T(Tx.you_put_in_a_timeout, target)));
         return TRUE;
     }
 }

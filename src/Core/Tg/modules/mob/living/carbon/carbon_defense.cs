@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_carbon_defense;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,7 +29,7 @@ public partial class mob_living_carbon : mob_living
             return null;
         else
         {
-            show_message(span_userdanger(I18n.T("The blob attacks!")));
+            show_message(span_userdanger(I18n.T(Tx.the_blob_attacks)));
             await adjust_brute_loss(10);
         }
         return null;
@@ -72,33 +73,33 @@ public partial class mob_living_carbon : mob_living
             bool interior_ready_to_dismember = (!Dm.truthy(has_interior) || Dm.truthy(Dm.bitand(hit_bodypart.mangled_state, BODYPART_MANGLED_INTERIOR)));
 
             if ((exterior_ready_to_dismember && interior_ready_to_dismember) || Dm.truthy(hit_bodypart.dismemberable_by_total_damage()))
-                extra_wound_details = I18n.T(", threatening to sever it entirely");
+                extra_wound_details = I18n.T(Tx.threatening_to_sever_it_entirely);
             else if (Dm.truthy(has_interior) && (Dm.truthy(has_exterior) && exterior_ready_to_dismember) && Dm.truthy(weapon.get_sharpness()))
             {
                 object bone_text = hit_bodypart.get_internal_description();
-                extra_wound_details = I18n.T(", [] through to the []", Dm.eq(weapon.get_sharpness(), SHARP_EDGED) ? I18n.T("slicing") : I18n.T("piercing"), bone_text);
+                extra_wound_details = I18n.T(Tx.through_to_the, Dm.eq(weapon.get_sharpness(), SHARP_EDGED) ? I18n.T(Tx.slicing) : I18n.T(Tx.piercing), bone_text);
             }
             else if (Dm.truthy(has_exterior) && ((Dm.truthy(has_interior) && interior_ready_to_dismember) && Dm.truthy(weapon.get_sharpness())))
             {
                 object tissue_text = hit_bodypart.get_external_description();
-                extra_wound_details = I18n.T(", [] at the remaining []", Dm.eq(weapon.get_sharpness(), SHARP_EDGED) ? I18n.T("slicing") : I18n.T("piercing"), tissue_text);
+                extra_wound_details = I18n.T(Tx.at_the_remaining, Dm.eq(weapon.get_sharpness(), SHARP_EDGED) ? I18n.T(Tx.slicing) : I18n.T(Tx.piercing), tissue_text);
             }
         }
 
-        string attack_message_spectator = I18n.T("[] [][] with [][]!", this, message_verb_continuous, message_hit_area, weapon, extra_wound_details);
-        string attack_message_victim = I18n.T("You're [][] with [][]!", message_verb_continuous, message_hit_area, weapon, extra_wound_details);
-        string attack_message_attacker = I18n.T("You [] [][] with [][]!", message_verb_simple, this, message_hit_area, weapon, extra_wound_details);
+        string attack_message_spectator = I18n.T(Tx.with, this, message_verb_continuous, message_hit_area, weapon, extra_wound_details);
+        string attack_message_victim = I18n.T(Tx.youre_with, message_verb_continuous, message_hit_area, weapon, extra_wound_details);
+        string attack_message_attacker = I18n.T(Tx.you_with, message_verb_simple, this, message_hit_area, weapon, extra_wound_details);
         if (Dm.@in(user, LinkedLevels.Through(this, c => viewers(c, null)))) // DEVIATION(DV1729)
         {
-            attack_message_spectator = I18n.T("[] [] [][] with [][]!", user, message_verb_continuous, this, message_hit_area, weapon, extra_wound_details);
-            attack_message_victim = I18n.T("[] [] you[] with [][]!", user, message_verb_continuous, message_hit_area, weapon, extra_wound_details);
+            attack_message_spectator = I18n.T(Tx.with_2, user, message_verb_continuous, this, message_hit_area, weapon, extra_wound_details);
+            attack_message_victim = I18n.T(Tx.you_with_2, user, message_verb_continuous, message_hit_area, weapon, extra_wound_details);
         }
         if (user == this)
-            attack_message_victim = I18n.T("You [] yourself[] with [][]!", message_verb_simple, message_hit_area, weapon, extra_wound_details);
-        visible_message(span_danger(I18n.T("[]", attack_message_spectator)),
-            span_userdanger(I18n.T("[]", attack_message_victim)), null, COMBAT_MESSAGE_RANGE, user);
+            attack_message_victim = I18n.T(Tx.you_yourself_with, message_verb_simple, message_hit_area, weapon, extra_wound_details);
+        visible_message(span_danger(I18n.T(Tx.text, attack_message_spectator)),
+            span_userdanger(I18n.T(Tx.text, attack_message_victim)), null, COMBAT_MESSAGE_RANGE, user);
         if (user != this)
-            to_chat(user, span_danger(I18n.T("[]", attack_message_attacker)));
+            to_chat(user, span_danger(I18n.T(Tx.text, attack_message_attacker)));
         return TRUE;
     }
 }
@@ -287,7 +288,7 @@ public partial class mob_living_carbon : mob_living
     {
         if (Dm.truthy(on_fire))
         {
-            to_chat(helper, span_warning(I18n.T("You can't put [] out with just your bare hands!", p_them())));
+            to_chat(helper, span_warning(I18n.T(Tx.you_cant_put_out_with_just_your, p_them())));
             return;
         }
 
@@ -304,43 +305,43 @@ public partial class mob_living_carbon : mob_living
         {
             if (Dm.truthy(buckled))
             {
-                to_chat(helper, span_warning(I18n.T("You need to unbuckle [] first to do that!", this)));
+                to_chat(helper, span_warning(I18n.T(Tx.you_need_to_unbuckle_first_to_do, this)));
                 return;
             }
-            helper.visible_message(span_notice(I18n.T("[] shakes [] trying to get [] up!", helper, this, p_them())),
-                            null, span_hear(I18n.T("You hear the rustling of clothes.")), DEFAULT_MESSAGE_RANGE, Dm.list(helper, this));
-            to_chat(helper, span_notice(I18n.T("You shake [] trying to pick [] up!", this, p_them())));
-            to_chat(this, span_notice(I18n.T("[] shakes you to get you up!", helper)));
+            helper.visible_message(span_notice(I18n.T(Tx.shakes_trying_to_get_up, helper, this, p_them())),
+                            null, span_hear(I18n.T(Tx.you_hear_the_rustling_of_clothes)), DEFAULT_MESSAGE_RANGE, Dm.list(helper, this));
+            to_chat(helper, span_notice(I18n.T(Tx.you_shake_trying_to_pick_up, this, p_them())));
+            to_chat(this, span_notice(I18n.T(Tx.shakes_you_to_get_you_up, helper)));
         }
         else if (Dm.eq(check_zone(helper.zone_selected), BODY_ZONE_HEAD) && Dm.truthy(get_bodypart(BODY_ZONE_HEAD))) //Headpats!
         {
-            helper.visible_message(span_notice(I18n.T("[] gives [] a pat on the head to make [] feel better!", helper, this, p_them())),
-                        null, span_hear(I18n.T("You hear a soft patter.")), DEFAULT_MESSAGE_RANGE, Dm.list(helper, this));
-            to_chat(helper, span_notice(I18n.T("You give [] a pat on the head to make [] feel better!", this, p_them())));
-            to_chat(this, span_notice(I18n.T("[] gives you a pat on the head to make you feel better! ", helper)));
+            helper.visible_message(span_notice(I18n.T(Tx.gives_a_pat_on_the_head_to, helper, this, p_them())),
+                        null, span_hear(I18n.T(Tx.you_hear_a_soft_patter)), DEFAULT_MESSAGE_RANGE, Dm.list(helper, this));
+            to_chat(helper, span_notice(I18n.T(Tx.you_give_a_pat_on_the_head, this, p_them())));
+            to_chat(this, span_notice(I18n.T(Tx.gives_you_a_pat_on_the_head, helper)));
 
             await share_blood_on_touch(helper as mob_living_carbon_human, Dm.bitor(ITEM_SLOT_HEAD, ITEM_SLOT_MASK));
             if (HAS_TRAIT(this, TRAIT_BADTOUCH))
-                to_chat(helper, span_warning(I18n.T("[] looks visibly upset as you pat [] on the head.", this, p_them())));
+                to_chat(helper, span_warning(I18n.T(Tx.looks_visibly_upset_as_you_pat_on, this, p_them())));
         }
         else if (Dm.eq(helper.zone_selected, BODY_ZONE_PRECISE_GROIN) && get_organ_by_type(typeof(obj_item_organ_tail)) != null)
         {
-            helper.visible_message(span_notice(I18n.T("[] pulls on []'s tail!", helper, this)),
-                        null, span_hear(I18n.T("You hear a soft patter.")), DEFAULT_MESSAGE_RANGE, Dm.list(helper, this));
-            to_chat(helper, span_notice(I18n.T("You pull on []'s tail!", this)));
-            to_chat(this, span_notice(I18n.T("[] pulls on your tail!", helper)));
+            helper.visible_message(span_notice(I18n.T(Tx.pulls_on_s_tail, helper, this)),
+                        null, span_hear(I18n.T(Tx.you_hear_a_soft_patter)), DEFAULT_MESSAGE_RANGE, Dm.list(helper, this));
+            to_chat(helper, span_notice(I18n.T(Tx.you_pull_on_s_tail, this)));
+            to_chat(this, span_notice(I18n.T(Tx.pulls_on_your_tail, helper)));
             if (HAS_TRAIT(this, TRAIT_BADTOUCH)) //How dare they!
-                to_chat(helper, span_warning(I18n.T("[] makes a grumbling noise as you pull on [] tail.", this, p_their())));
+                to_chat(helper, span_warning(I18n.T(Tx.makes_a_grumbling_noise_as_you_pull, this, p_their())));
             else
                 await add_mood_event("tailpulled", typeof(datum_mood_event_tailpulled));
         }
         else if (Dm.eq(helper.zone_selected, BODY_ZONE_PRECISE_GROIN) && (get_item_by_slot(ITEM_SLOT_HEAD) is obj_item_clothing_head_costume_kitty || get_item_by_slot(ITEM_SLOT_HEAD) is obj_item_clothing_head_collectable_kitty))
         {
             obj_item_clothing_head faketail = get_item_by_slot(ITEM_SLOT_HEAD) as obj_item_clothing_head; // Should probably be COMSIG_CARBON_PRE_MISC_HELP
-            helper.visible_message(span_danger(I18n.T("[] pulls on []'s tail... and it rips off!", helper, this)),
-                        null, span_hear(I18n.T("You hear a ripping sound.")), DEFAULT_MESSAGE_RANGE, Dm.list(helper, this));
-            to_chat(helper, span_danger(I18n.T("You pull on []'s tail... and it rips off!", this)));
-            to_chat(this, span_userdanger(I18n.T("[] pulls on your tail... and it rips off!", helper)));
+            helper.visible_message(span_danger(I18n.T(Tx.pulls_on_s_tail_and_it_rips, helper, this)),
+                        null, span_hear(I18n.T(Tx.you_hear_a_ripping_sound)), DEFAULT_MESSAGE_RANGE, Dm.list(helper, this));
+            to_chat(helper, span_danger(I18n.T(Tx.you_pull_on_s_tail_and_it, this)));
+            to_chat(this, span_userdanger(I18n.T(Tx.pulls_on_your_tail_and_it_rips, helper)));
             playsound(loc, Dm.resource("sound/effects/cloth_rip.ogg"), 75, TRUE);
             await dropItemToGround(faketail);
             await helper.put_in_hands(faketail);
@@ -350,17 +351,17 @@ public partial class mob_living_carbon : mob_living
         {
             if (helper.grab_state >= GRAB_AGGRESSIVE)
             {
-                helper.visible_message(span_notice(I18n.T("[] embraces [] in a tight bear hug!", helper, this)),
-                            null, span_hear(I18n.T("You hear the rustling of clothes.")), DEFAULT_MESSAGE_RANGE, Dm.list(helper, this));
-                to_chat(helper, span_notice(I18n.T("You wrap [] into a tight bear hug!", this)));
-                to_chat(this, span_notice(I18n.T("[] squeezes you super tightly in a firm bear hug!", helper)));
+                helper.visible_message(span_notice(I18n.T(Tx.embraces_in_a_tight_bear_hug, helper, this)),
+                            null, span_hear(I18n.T(Tx.you_hear_the_rustling_of_clothes)), DEFAULT_MESSAGE_RANGE, Dm.list(helper, this));
+                to_chat(helper, span_notice(I18n.T(Tx.you_wrap_into_a_tight_bear_hug, this)));
+                to_chat(this, span_notice(I18n.T(Tx.squeezes_you_super_tightly_in_a_firm, helper)));
             }
             else
             {
-                helper.visible_message(span_notice(I18n.T("[] hugs [] to make [] feel better!", helper, this, p_them())),
-                            null, span_hear(I18n.T("You hear the rustling of clothes.")), DEFAULT_MESSAGE_RANGE, Dm.list(helper, this));
-                to_chat(helper, span_notice(I18n.T("You hug [] to make [] feel better!", this, p_them())));
-                to_chat(this, span_notice(I18n.T("[] hugs you to make you feel better!", helper)));
+                helper.visible_message(span_notice(I18n.T(Tx.hugs_to_make_feel_better, helper, this, p_them())),
+                            null, span_hear(I18n.T(Tx.you_hear_the_rustling_of_clothes)), DEFAULT_MESSAGE_RANGE, Dm.list(helper, this));
+                to_chat(helper, span_notice(I18n.T(Tx.you_hug_to_make_feel_better, this, p_them())));
+                to_chat(this, span_notice(I18n.T(Tx.hugs_you_to_make_you_feel_better, helper)));
             }
 
             await share_blood_on_touch(helper as mob_living_carbon_human, Dm.bitor(Dm.bitor(ITEM_SLOT_HEAD, ITEM_SLOT_MASK), ITEM_SLOT_GLOVES));
@@ -392,14 +393,14 @@ public partial class mob_living_carbon : mob_living
 
             // Let people know if they hugged someone really warm or really cold
             if (helper.bodytemperature > BODYTEMP_HEAT_DAMAGE_LIMIT)
-                to_chat(this, span_warning(I18n.T("It feels like [] is over heating as [] hug[] you.", helper, helper.p_they(), helper.p_s())));
+                to_chat(this, span_warning(I18n.T(Tx.it_feels_like_is_over_heating_as, helper, helper.p_they(), helper.p_s())));
             else if (helper.bodytemperature < BODYTEMP_COLD_DAMAGE_LIMIT)
-                to_chat(this, span_warning(I18n.T("It feels like [] is freezing as [] hug[] you.", helper, helper.p_they(), helper.p_s())));
+                to_chat(this, span_warning(I18n.T(Tx.it_feels_like_is_freezing_as_hug, helper, helper.p_they(), helper.p_s())));
 
             if (bodytemperature > BODYTEMP_HEAT_DAMAGE_LIMIT)
-                to_chat(helper, span_warning(I18n.T("It feels like [] is over heating as you hug [].", this, p_them())));
+                to_chat(helper, span_warning(I18n.T(Tx.it_feels_like_is_over_heating_as_2, this, p_them())));
             else if (bodytemperature < BODYTEMP_COLD_DAMAGE_LIMIT)
-                to_chat(helper, span_warning(I18n.T("It feels like [] is freezing as you hug [].", this, p_them())));
+                to_chat(helper, span_warning(I18n.T(Tx.it_feels_like_is_freezing_as_you, this, p_them())));
 
             // helper.mob_mood: a moodless friendly helper's read is a runtime in tg; the port skips the friendly hug's mood instead of
             // unwinding the whole help (DV555)
@@ -415,7 +416,7 @@ public partial class mob_living_carbon : mob_living
             }
 
             if (HAS_TRAIT(this, TRAIT_BADTOUCH))
-                to_chat(helper, span_warning(I18n.T("[] looks visibly upset as you hug [].", this, p_them())));
+                to_chat(helper, span_warning(I18n.T(Tx.looks_visibly_upset_as_you_hug, this, p_them())));
         }
 
         if (Dm.truthy(this._listen_lookup?[COMSIG_CARBON_HELP_ACT]))
@@ -451,12 +452,12 @@ public partial class mob_living_carbon : mob_living
                 {
                     embeds = true;
                     // this way, we only visibly try to examine ourselves if we have something embedded, otherwise we'll still hug ourselves :)
-                    visible_message(span_notice(I18n.T("[] examines []self.", this, p_them())),
-                        span_notice(I18n.T("You check yourself for shrapnel.")), visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
+                    visible_message(span_notice(I18n.T(Tx.examines_self, this, p_them())),
+                        span_notice(I18n.T(Tx.you_check_yourself_for_shrapnel)), visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
                 }
                 bool harmless = Dm.truthy(((datum_embedding)weapon.get_embed()).is_harmless());
-                string stuck_wordage = harmless ? I18n.T("stuck to") : I18n.T("embedded in");
-                string embed_text = I18n.T("\t <a href='byond://?src=[];embedded_object=[];embedded_limb=[]'> There is [] \\a [] [] your []!</a>", REF(this), REF(weapon), REF(limb), icon2html(weapon, this), weapon, stuck_wordage, limb.plaintext_zone);
+                string stuck_wordage = harmless ? I18n.T(Tx.stuck_to) : I18n.T(Tx.embedded_in);
+                string embed_text = I18n.T(Tx.there_is_your, REF(this), REF(weapon), REF(limb), icon2html(weapon, this), weapon, stuck_wordage, limb.plaintext_zone);
                 if (harmless)
                     to_chat(this, span_italics(span_notice(embed_text)));
                 else
@@ -598,23 +599,23 @@ public partial class mob_living_carbon : mob_living
         float starting_hand_index = active_hand_index;
         if (starting_hand_index == grasped_part.held_index)
         {
-            to_chat(this, span_danger(I18n.T("You can't grasp your [] with itself!", grasped_part.name)));
+            to_chat(this, span_danger(I18n.T(Tx.you_cant_grasp_your_with_itself, grasped_part.name)));
             return null;
         }
 
         float bleed_rate = grasped_part.cached_bleed_rate;
-        string bleeding_text = (Dm.truthy(bleed_rate) ? I18n.T(", trying to stop the bleeding") : "");
-        to_chat(this, span_warning(I18n.T("You try grasping at your [][]...", grasped_part.name, bleeding_text)));
+        string bleeding_text = (Dm.truthy(bleed_rate) ? I18n.T(Tx.trying_to_stop_the_bleeding) : "");
+        to_chat(this, span_warning(I18n.T(Tx.you_try_grasping_at_your, grasped_part.name, bleeding_text)));
         if (!Dm.truthy(await do_after(this, 0.75f * SECONDS)))
         {
-            to_chat(this, span_danger(I18n.T("You fail to grasp your [].", grasped_part.name)));
+            to_chat(this, span_danger(I18n.T(Tx.you_fail_to_grasp_your, grasped_part.name)));
             return null;
         }
 
         obj_item_hand_item_self_grasp grasp = Dm.@new<obj_item_hand_item_self_grasp>();
         if (starting_hand_index != active_hand_index || !Dm.truthy(await put_in_active_hand(grasp)))
         {
-            to_chat(this, span_danger(I18n.T("You fail to grasp your [].", grasped_part.name)));
+            to_chat(this, span_danger(I18n.T(Tx.you_fail_to_grasp_your, grasped_part.name)));
             QDEL_NULL(ref grasp);
             return null;
         }
@@ -654,7 +655,7 @@ public partial class obj_item_hand_item_self_grasp : obj_item_hand_item
         force ??= FALSE;
         if (user != null)
         {
-            to_chat(user, span_warning(I18n.T("You stop holding onto your[].", grasped_part != null ? Dm.text(" []", grasped_part.name) : I18n.T("self"))));
+            to_chat(user, span_warning(I18n.T(Tx.you_stop_holding_onto_your, grasped_part != null ? Dm.text(" []", grasped_part.name) : I18n.T(Tx.self))));
             UnregisterSignal(user, COMSIG_QDELETING);
         }
         if (grasped_part != null)
@@ -695,8 +696,8 @@ public partial class obj_item_hand_item_self_grasp : obj_item_hand_item
         RegisterSignals(grasped_part, Dm.list(COMSIG_CARBON_REMOVE_LIMB, COMSIG_QDELETING), nameof(qdel_void));
 
         float bleed_rate = grasped_part.cached_bleed_rate;
-        string bleeding_text = (Dm.truthy(bleed_rate) ? I18n.T(", trying to stop the bleeding") : "");
-        user.visible_message(span_danger(I18n.T("[] grasps at [] [][].", user, user.p_their(), grasped_part.name, bleeding_text)), span_notice(I18n.T("You grab hold of your [] tightly.", grasped_part.name)), vision_distance: COMBAT_MESSAGE_RANGE);
+        string bleeding_text = (Dm.truthy(bleed_rate) ? I18n.T(Tx.trying_to_stop_the_bleeding) : "");
+        user.visible_message(span_danger(I18n.T(Tx.grasps_at, user, user.p_their(), grasped_part.name, bleeding_text)), span_notice(I18n.T(Tx.you_grab_hold_of_your_tightly, grasped_part.name)), vision_distance: COMBAT_MESSAGE_RANGE);
         playsound(get_turf(this), Dm.resource("sound/items/weapons/thudswoosh.ogg"), 50, TRUE, -1);
         return TRUE;
     }
@@ -842,18 +843,18 @@ public partial class mob_living_carbon : mob_living
 
             if (damage == 1)
             {
-                to_chat(this, span_warning(I18n.T("Your eyes sting a little.")));
+                to_chat(this, span_warning(I18n.T(Tx.your_eyes_sting_a_little)));
                 if (prob(40))
                     await eyes.apply_organ_damage(1);
             }
             else if (damage == 2)
             {
-                to_chat(this, span_warning(I18n.T("Your eyes burn.")));
+                to_chat(this, span_warning(I18n.T(Tx.your_eyes_burn)));
                 await eyes.apply_organ_damage(rand(2, 4));
             }
             else if (damage >= 3)
             {
-                to_chat(this, span_warning(I18n.T("Your eyes itch and burn severely!")));
+                to_chat(this, span_warning(I18n.T(Tx.your_eyes_itch_and_burn_severely)));
                 await eyes.apply_organ_damage(rand(12, 16));
             }
 
@@ -866,22 +867,22 @@ public partial class mob_living_carbon : mob_living
                 {
                     if (!Dm.truthy(is_nearsighted_from(EYE_DAMAGE)) && prob(Dm.num(eyes.damage) - Dm.num(eyes.low_threshold)))
                     {
-                        to_chat(this, span_warning(I18n.T("Your eyes start to burn badly!")));
+                        to_chat(this, span_warning(I18n.T(Tx.your_eyes_start_to_burn_badly)));
                         await eyes.apply_organ_damage(eyes.low_threshold);
                     }
                     else if (!Dm.truthy(is_blind()) && prob(Dm.num(eyes.damage) - Dm.num(eyes.high_threshold)))
                     {
-                        to_chat(this, span_warning(I18n.T("You can't see anything!")));
+                        to_chat(this, span_warning(I18n.T(Tx.you_cant_see_anything)));
                         await eyes.apply_organ_damage(eyes.maxHealth);
                     }
                 }
                 else
-                    to_chat(this, span_warning(I18n.T("Your eyes are really starting to hurt. This can't be good for you!")));
+                    to_chat(this, span_warning(I18n.T(Tx.your_eyes_are_really_starting_to_hurt)));
             }
             return TRUE;
         }
         else if (damage == 0 && prob(20)) // just enough protection
-            to_chat(this, span_notice(I18n.T("Something bright flashes in the corner of your vision!")));
+            to_chat(this, span_notice(I18n.T(Tx.something_bright_flashes_in_the_corner_o)));
         return dot;
     }
 }
@@ -904,7 +905,7 @@ public partial class mob_living_carbon : mob_living
 
         if (Dm.ge(run_armor_check(attack_flag: BIO, silent: TRUE), 100))
         {
-            to_chat(this, span_warning(I18n.T("Your armor shields you from []!", scramble_source)));
+            to_chat(this, span_warning(I18n.T(Tx.your_armor_shields_you_from, scramble_source)));
             return FALSE;
         }
 
@@ -945,11 +946,11 @@ public partial class mob_living_carbon : mob_living
 
         if (!Dm.truthy(changed_something))
         {
-            to_chat(this, span_notice(I18n.T("Your augmented body protects you from []!", scramble_source)));
+            to_chat(this, span_notice(I18n.T(Tx.your_augmented_body_protects_you_from, scramble_source)));
             return FALSE;
         }
         await update_body(TRUE);
-        balloon_alert(this, I18n.T("something has changed about you"));
+        balloon_alert(this, I18n.T(Tx.something_has_changed_about_you));
         return TRUE;
     }
 

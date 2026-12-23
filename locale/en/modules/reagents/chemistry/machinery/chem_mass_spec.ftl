@@ -1,0 +1,13 @@
+chor = { $a1 }chor
+panel = { $a1 } panel
+input-beaker-of-u-capacity-is-inserted = Input beaker of { $a1 }u capacity is inserted.
+its-input-beaker-can-be-ejected-with = Its Input beaker Can be ejected with { $a1 } click.
+its-missing-an-input-beaker-insert-with = Its missing an input beaker. insert with { $a1 }.
+output-beaker-of-u-capacity-is-inserted = Output beaker of { $a1 }u capacity is inserted.
+its-output-beaker-can-be-ejected-with = Its Output beaker can be ejected with { $a1 } click.
+its-missing-an-output-beaker-insert-with = Its missing an output beaker, insert with { $a1 }.
+its-in-place = Its { $a1 } in place.
+needs-to-be-to-use = Needs to be { $a1 } to use.
+its-maintenance-panel-can-be = Its maintenance panel can be { $a1 } { $a2 }.
+it-can-be-apart = It can be { $a1 } apart.
+you-add-to-slot = You add { $a1 } to { $a2 } slot.

@@ -1,0 +1,12 @@
+this-mecha-doesnt-support-strafing = this mecha doesn't support strafing!
+strafing = strafing { $a1 }
+other-seat-occupied = other seat occupied!
+moving-to-other-seat = moving to other seat...
+interrupted = interrupted!
+controlling-gunner-seat = controlling gunner seat
+controlling-pilot-seat = controlling pilot seat
+text = { $a1 } { $a2 }!
+toggle = Toggle { $a1 }
+cargo-hold-empty = cargo hold empty!
+you-unload = You unload { $a1 }.
+not-enough-water = not enough water!

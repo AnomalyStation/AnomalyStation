@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_signs__signs;
 
 namespace Anomaly.Core.Tg;
 
@@ -71,14 +72,14 @@ public partial class obj_structure_sign : obj_structure
         await base.wrench_act(user, I);
         if (!Dm.truthy(buildable_sign))
             return ITEM_INTERACT_FAILURE;
-        user.visible_message(span_notice(I18n.T("[] starts removing []...", user, this)),
-            span_notice(I18n.T("You start unfastening [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_removing, user, this)),
+            span_notice(I18n.T(Tx.you_start_unfastening, this)));
         I.play_tool_sound(this);
         if (!Dm.truthy(await I.use_tool(this, user, 4 * SECONDS)))
             return ITEM_INTERACT_FAILURE;
         playsound(this, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE); // tg: code/game/objects/structures/signs/_signs.dm:59
-        user.visible_message(span_notice(I18n.T("[] unfastens [].", user, this)),
-            span_notice(I18n.T("You unfasten [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.unfastens, user, this)),
+            span_notice(I18n.T(Tx.you_unfasten, this)));
         await deconstruct(TRUE);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -91,17 +92,17 @@ public partial class obj_structure_sign : obj_structure
             return FALSE;
         if (Dm.eq(atom_integrity, max_integrity))
         {
-            to_chat(user, span_warning(I18n.T("This sign is already in perfect condition.")));
+            to_chat(user, span_warning(I18n.T(Tx.this_sign_is_already_in_perfect_conditio)));
             return TRUE;
         }
         if (!Dm.truthy(I.tool_start_check(user, amount: 1)))
             return TRUE;
-        user.visible_message(span_notice(I18n.T("[] starts repairing []...", user, this)),
-            span_notice(I18n.T("You start repairing [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_repairing, user, this)),
+            span_notice(I18n.T(Tx.you_start_repairing, this)));
         if (!Dm.truthy(await I.use_tool(this, user, 4 * SECONDS, volume: 50)))
             return TRUE;
-        user.visible_message(span_notice(I18n.T("[] finishes repairing [].", user, this)),
-            span_notice(I18n.T("You finish repairing [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.finishes_repairing, user, this)),
+            span_notice(I18n.T(Tx.you_finish_repairing, this)));
         atom_integrity = max_integrity;
         return TRUE;
     }
@@ -143,18 +144,18 @@ public partial class obj_structure_sign : obj_structure
         if (!Dm.truthy(length(GLOB.editable_sign_types)))
             throw Dm.CRASH("GLOB.editable_sign_types failed to populate", "code/game/objects/structures/signs/_signs.dm", 89);
 
-        object choice = await tgui_input_list(user, I18n.T("Select a sign type"), I18n.T("Sign Customization"), GLOB.editable_sign_types);
+        object choice = await tgui_input_list(user, I18n.T(Tx.select_a_sign_type), I18n.T(Tx.sign_customization), GLOB.editable_sign_types);
         if (choice == null)
             return ITEM_INTERACT_BLOCKING;
 
         if (!Dm.truthy(await Adjacent(user))) //Make sure user is adjacent still.
         {
-            to_chat(user, span_warning(I18n.T("You need to stand next to the sign to change it!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_stand_next_to_the)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        user.visible_message(span_notice(I18n.T("[] begins changing [].", user, this)),
-            span_notice(I18n.T("You begin changing [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.begins_changing, user, this)),
+            span_notice(I18n.T(Tx.you_begin_changing, this)));
         if (!Dm.truthy(await do_after(user, 4 * SECONDS, target: this))) //Small delay for changing signs instead of it being instant, so somebody could be shoved or stunned to prevent them from doing so.
             return ITEM_INTERACT_BLOCKING;
 
@@ -167,8 +168,8 @@ public partial class obj_structure_sign : obj_structure
         changedsign.pixel_y = pixel_y;
         changedsign.atom_integrity = atom_integrity;
         qdel(this);
-        user.visible_message(span_notice(I18n.T("[] finishes changing the sign.", user)),
-            span_notice(I18n.T("You finish changing the sign.")));
+        user.visible_message(span_notice(I18n.T(Tx.finishes_changing_the_sign, user)),
+            span_notice(I18n.T(Tx.you_finish_changing_the_sign)));
         return ITEM_INTERACT_SUCCESS;
     }
 }
@@ -231,21 +232,21 @@ public partial class obj_item_sign : obj_item
             return await base.item_interaction(user, tool, modifiers, __extra);
         if (!Dm.truthy(length(GLOB.editable_sign_types)))
             throw Dm.CRASH("GLOB.editable_sign_types failed to populate", "code/game/objects/structures/signs/_signs.dm", 177);
-        object choice = await tgui_input_list(user, I18n.T("Select a sign type"), I18n.T("Sign Customization"), GLOB.editable_sign_types);
+        object choice = await tgui_input_list(user, I18n.T(Tx.select_a_sign_type), I18n.T(Tx.sign_customization), GLOB.editable_sign_types);
         if (choice == null)
             return ITEM_INTERACT_BLOCKING;
         if (!Dm.truthy(await Adjacent(user))) //Make sure user is adjacent still.
         {
-            to_chat(user, span_warning(I18n.T("You need to stand next to the sign to change it!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_stand_next_to_the)));
             return ITEM_INTERACT_BLOCKING;
         }
-        user.visible_message(span_notice(I18n.T("[] begins changing [].", user, this)),
-            span_notice(I18n.T("You begin changing [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.begins_changing, user, this)),
+            span_notice(I18n.T(Tx.you_begin_changing, this)));
         if (!Dm.truthy(await do_after(user, 4 * SECONDS, target: this)))
             return ITEM_INTERACT_BLOCKING;
         set_sign_type(GLOB.editable_sign_types[choice] as Type);
-        user.visible_message(span_notice(I18n.T("[] finishes changing the sign.", user)),
-            span_notice(I18n.T("You finish changing the sign.")));
+        user.visible_message(span_notice(I18n.T(Tx.finishes_changing_the_sign, user)),
+            span_notice(I18n.T(Tx.you_finish_changing_the_sign)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -259,7 +260,7 @@ public partial class obj_item_sign : obj_item
         object dir = get_dir(user_turf, target_turf);
         if (!Dm.@in(dir, GLOB.cardinals))
         {
-            balloon_alert(user, I18n.T("stand in line with wall!"));
+            balloon_alert(user, I18n.T(Tx.stand_in_line_with_wall));
             return ITEM_INTERACT_BLOCKING;
         }
         obj_structure_sign placed_sign = Dm.@new(sign_path, user_turf) as obj_structure_sign; //We place the sign on the turf the user is standing, and pixel shift it to the target wall, as below.
@@ -272,8 +273,8 @@ public partial class obj_item_sign : obj_item
             placed_sign.pixel_x = 32;
         else if (Dm.truthy(Dm.bitand(dir, WEST)))
             placed_sign.pixel_x = -32;
-        user.visible_message(span_notice(I18n.T("[] fastens [] to [].", user, this, target_turf)),
-            span_notice(I18n.T("You attach the sign to [].", target_turf)));
+        user.visible_message(span_notice(I18n.T(Tx.fastens_to, user, this, target_turf)),
+            span_notice(I18n.T(Tx.you_attach_the_sign_to, target_turf)));
         playsound(target_turf, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
         placed_sign.update_integrity(get_integrity());
         await placed_sign.setDir(dir);
@@ -290,17 +291,17 @@ public partial class obj_item_sign : obj_item
             return FALSE;
         if (Dm.eq(atom_integrity, max_integrity))
         {
-            to_chat(user, span_warning(I18n.T("This sign is already in perfect condition.")));
+            to_chat(user, span_warning(I18n.T(Tx.this_sign_is_already_in_perfect_conditio)));
             return TRUE;
         }
         if (!Dm.truthy(I.tool_start_check(user, amount: 1)))
             return TRUE;
-        user.visible_message(span_notice(I18n.T("[] starts repairing []...", user, this)),
-            span_notice(I18n.T("You start repairing [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_repairing, user, this)),
+            span_notice(I18n.T(Tx.you_start_repairing, this)));
         if (!Dm.truthy(await I.use_tool(this, user, 4 * SECONDS, volume: 50)))
             return TRUE;
-        user.visible_message(span_notice(I18n.T("[] finishes repairing [].", user, this)),
-            span_notice(I18n.T("You finish repairing [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.finishes_repairing, user, this)),
+            span_notice(I18n.T(Tx.you_finish_repairing, this)));
         atom_integrity = max_integrity;
         return TRUE;
     }
@@ -316,7 +317,7 @@ public partial class obj_item_sign : obj_item
     {
         name = Dm.initial(fake_type, (obj_structure_sign p) => p.name);
         if (fake_type != typeof(obj_structure_sign_blank))
-            desc = I18n.T("[] It can be placed on a wall.", Dm.initial(fake_type, (obj_structure_sign p) => p.desc));
+            desc = I18n.T(Tx.it_can_be_placed_on_a_wall, Dm.initial(fake_type, (obj_structure_sign p) => p.desc));
         else
             desc = Dm.initial(this, (atom p) => p.desc);
         icon_state = Dm.initial(fake_type, (obj_structure_sign p) => p.icon_state);

@@ -1,0 +1,9 @@
+cannot-place-in-this-area = cannot place in this area!
+you-cannot-place-in-this-area = You cannot place { $a1 } in this area!
+cannot-place-here = cannot place here!
+something-is-in-the-way = something is in the way!
+remove-the-floor-plating = remove the floor plating!
+already-has-a-light = already has a light!
+attaches-to-the-floor = { $a1 } attaches { $a2 } to the floor.
+you-attach-to-the-floor = You attach { $a1 } to the floor.
+you-hear-clicking = You hear clicking.

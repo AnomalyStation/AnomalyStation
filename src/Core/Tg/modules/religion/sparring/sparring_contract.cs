@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_religion_sparring_sparring_contract;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class obj_item_sparring_contract : obj_item
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = I18n.T("[]'s sparring contract", GLOB.deity);
+        name = I18n.T(Tx.s_sparring_contract, GLOB.deity);
         return dot;
     }
 
@@ -104,7 +105,7 @@ public partial class obj_item_sparring_contract : obj_item
 
         if (!ishuman(user))
         {
-            to_chat(user, span_warning(I18n.T("This contract refuses to be signed by a lesser creature such as yourself.")));
+            to_chat(user, span_warning(I18n.T(Tx.this_contract_refuses_to_be_signed_by)));
             return dot;
         }
 
@@ -119,7 +120,7 @@ public partial class obj_item_sparring_contract : obj_item
         }
 
         if ((Dm.@in(user, resolved_opponents)) && Dm.eq(@params["stakes"], STAKES_HOLY_MATCH))
-            to_chat(user, span_warning(I18n.T("This contract refuses to allow a holy match with a previous holy match loser. Pick a different stake!")));
+            to_chat(user, span_warning(I18n.T(Tx.this_contract_refuses_to_allow_a_holy)));
 
         //any updating of the terms should update the UI to display new terms
         dot = TRUE;
@@ -140,7 +141,7 @@ public partial class obj_item_sparring_contract : obj_item
                 return dot;
             if (HAS_TRAIT(left_partner, TRAIT_SPARRING) || HAS_TRAIT(right_partner, TRAIT_SPARRING))
             {
-                to_chat(user, span_warning(I18n.T("One participant is already sparring!")));
+                to_chat(user, span_warning(I18n.T(Tx.one_participant_is_already_sparring)));
                 return dot;
             }
             mob_living_carbon_human chaplain = Dm.truthy(left_partner.mind.holy_role) ? left_partner : right_partner;
@@ -152,7 +153,7 @@ public partial class obj_item_sparring_contract : obj_item
         {
             if (user == left_partner || user == right_partner)
             {
-                to_chat(user, span_warning(I18n.T("You've already signed one side of the contract.")));
+                to_chat(user, span_warning(I18n.T(Tx.youve_already_signed_one_side_of_the)));
                 return dot;
             }
             area arena_condition_area = GLOB.areas_by_type[arena_condition] as area;
@@ -185,7 +186,7 @@ public partial class obj_item_sparring_contract : obj_item
             if (Dm.truthy(terms_changed) && (left_partner != null || right_partner != null))
             {
                 signed_by = Dm.list(null, null);//remove weakrefs
-                to_chat(user, span_warning(I18n.T("You will need to get your sparring partner to sign again under these new terms you've set.")));
+                to_chat(user, span_warning(I18n.T(Tx.you_will_need_to_get_your_sparring)));
             }
             //fluff and signing
             object user_ref = WEAKREF(user);

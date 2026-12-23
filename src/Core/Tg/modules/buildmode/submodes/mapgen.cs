@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_buildmode_submodes_mapgen;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class datum_buildmode_mode_mapgen : datum_buildmode_mode
     public override void show_help(client builder = null)
     {
         to_chat(builder, span_purple(boxed_message(
-            I18n.T("[] -> Left Mouse Button on turf/obj/mob\n[] -> Right Mouse Button on buildmode button", span_bold(I18n.T("Select corner")), span_bold(I18n.T("Select generator"))))));
+            I18n.T(Tx.left_mouse_button_on_turf_obj_mob, span_bold(I18n.T(Tx.select_corner)), span_bold(I18n.T(Tx.select_generator))))));
     }
 
     // tg: code/modules/buildmode/submodes/mapgen.dm:14
@@ -31,7 +32,7 @@ public partial class datum_buildmode_mode_mapgen : datum_buildmode_mode
         {
             options[Dm.str(Dm.initial(path, (datum_map_generator MP) => MP.buildmode_name))] = path;
         }
-        object type = await tgui_input_list(c, I18n.T("Select Generator Type"), I18n.T("Type"), options);
+        object type = await tgui_input_list(c, I18n.T(Tx.select_generator_type), I18n.T(Tx.type), options);
         if (!Dm.truthy(type) || bm_gone())
             return;
 
@@ -44,7 +45,7 @@ public partial class datum_buildmode_mode_mapgen : datum_buildmode_mode
     {
         if (generator_path == null)
         {
-            to_chat(c, span_warning(I18n.T("Select generator type first.")));
+            to_chat(c, span_warning(I18n.T(Tx.select_generator_type_first)));
             deselect_region();
             return null;
         }
@@ -65,13 +66,13 @@ public partial class datum_buildmode_mode_mapgen : datum_buildmode_mode
                 return;
             if (G is datum_map_generator_repair_reload_station_map && Dm.truthy(GLOB.reloading_map))
             {
-                to_chat(c, span_boldwarning(I18n.T("You are already reloading an area! Please wait for it to fully finish loading before trying to load another!")));
+                to_chat(c, span_boldwarning(I18n.T(Tx.you_are_already_reloading_an_area_please)));
                 deselect_region();
                 return;
             }
             G.defineRegion(cornerA, cornerB, 1);
             highlight_region(G.map);
-            object confirm = await tgui_alert(usr, I18n.T("Are you sure you want to run the map generator?"), I18n.T("Run generator"), Dm.list("Yes", "No"));
+            object confirm = await tgui_alert(usr, I18n.T(Tx.are_you_sure_you_want_to_run), I18n.T(Tx.run_generator), Dm.list("Yes", "No"));
             if (bm_stale())
                 return;
             if (Dm.eq(confirm, "Yes"))

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_debuffs_decloning;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class datum_status_effect_decloning : datum_status_effect
     {
         if (Dm.truthy(owner.has_reagent(typeof(datum_reagent_medicine_mutadone))))
             return FALSE;
-        to_chat(owner, span_userdanger(I18n.T("You've noticed your body has begun deforming. This can't be good.")));
+        to_chat(owner, span_userdanger(I18n.T(Tx.youve_noticed_your_body_has_begun_deform)));
         return TRUE;
     }
 
@@ -43,11 +44,11 @@ public partial class datum_status_effect_decloning : datum_status_effect
 
             if (strikes_left <= 50 && strikes_left + strike_restore > 50)
             {
-                to_chat(owner, span_notice(I18n.T("Controlling your muscles feels easier now.")));
+                to_chat(owner, span_notice(I18n.T(Tx.controlling_your_muscles_feels_easier_no)));
                 owner.remove_movespeed_modifier(typeof(datum_movespeed_modifier_decloning));
             }
             else if (SPT_PROB(5, spt))
-                to_chat(owner, span_warning(I18n.T("Your body is growing and shifting back into place.")));
+                to_chat(owner, span_warning(I18n.T(Tx.your_body_is_growing_and_shifting_back)));
 
             strikes_left = min(strikes_left + strike_restore, 100);
 
@@ -65,7 +66,7 @@ public partial class datum_status_effect_decloning : datum_status_effect
         float strike_reduce = 3;
         if (strikes_left > 50 && strikes_left - strike_reduce <= 50)
         {
-            to_chat(owner, span_danger(I18n.T("You're having a hard time controlling your muscles.")));
+            to_chat(owner, span_danger(I18n.T(Tx.youre_having_a_hard_time_controlling_you)));
             await owner.add_movespeed_modifier(typeof(datum_movespeed_modifier_decloning));
         }
 
@@ -73,19 +74,19 @@ public partial class datum_status_effect_decloning : datum_status_effect
 
         if (prob(50))
             to_chat(owner, span_danger((string)pick(
-                I18n.T("Your body is giving in."),
-                I18n.T("You feel some muscles twitching."),
-                I18n.T("Your skin feels sandy."),
-                I18n.T("You feel your limbs shifting around."))));
+                I18n.T(Tx.your_body_is_giving_in),
+                I18n.T(Tx.you_feel_some_muscles_twitching),
+                I18n.T(Tx.your_skin_feels_sandy),
+                I18n.T(Tx.you_feel_your_limbs_shifting_around))));
         else if (prob(33))
         {
-            to_chat(owner, span_danger(I18n.T("You are twitching uncontrollably.")));
+            to_chat(owner, span_danger(I18n.T(Tx.you_are_twitching_uncontrollably)));
             await owner.set_jitter_if_lower(30 * SECONDS);
         }
 
         if (strikes_left == 0)
         {
-            owner.visible_message(span_danger(I18n.T("[]'s skin turns to dust!", owner)), span_boldwarning(I18n.T("Your skin turns to dust!")));
+            owner.visible_message(span_danger(I18n.T(Tx.s_skin_turns_to_dust, owner)), span_boldwarning(I18n.T(Tx.your_skin_turns_to_dust)));
             await owner.dust();
         }
         return null;
@@ -96,11 +97,11 @@ public partial class datum_status_effect_decloning : datum_status_effect
     {
         // DM's `switch` ranges leave the gaps between whole numbers unmatched, where tg shows nothing for that moment
         if (strikes_left >= 68 && strikes_left <= 100)
-            return span_warning(I18n.T("[] body looks a bit deformed.", owner.p_Their()));
+            return span_warning(I18n.T(Tx.body_looks_a_bit_deformed, owner.p_Their()));
         if (strikes_left >= 34 && strikes_left <= 67)
-            return span_warning(I18n.T("[] body looks <b>very</b> deformed.", owner.p_Their()));
+            return span_warning(I18n.T(Tx.body_looks_very_deformed, owner.p_Their()));
         if (strikes_left <= 33)
-            return span_boldwarning(I18n.T("[] body looks severely deformed!", owner.p_Their()));
+            return span_boldwarning(I18n.T(Tx.body_looks_severely_deformed, owner.p_Their()));
         return null;
     }
 }

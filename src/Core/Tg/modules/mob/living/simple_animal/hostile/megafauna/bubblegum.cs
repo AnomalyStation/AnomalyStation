@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_simple_animal_hostile_megafauna_bubblegum;
 
 namespace Anomaly.Core.Tg;
 
@@ -213,7 +214,7 @@ public partial class mob_living_simple_animal_hostile_megafauna_bubblegum : mob_
         {
             if (!Dm.truthy(faction_check_atom(L)))
             {
-                to_chat(L, span_userdanger(I18n.T("[] rends you!", this)));
+                to_chat(L, span_userdanger(I18n.T(Tx.rends_you, this)));
                 playsound(T, attack_sound, 100, TRUE, -1);
                 object limb_to_hit = L.get_bodypart(L.get_random_valid_zone(even_weights: TRUE) as string);
                 await L.apply_damage(10, BRUTE, limb_to_hit, Dm.num(L.run_armor_check(limb_to_hit, MELEE, null, null, armour_penetration)), wound_bonus: CANT_WOUND);
@@ -248,7 +249,7 @@ public partial class mob_living_simple_animal_hostile_megafauna_bubblegum : mob_
             {
                 if (IS_UNCONSCIOUS_OR_CRIT(L))
                 {
-                    to_chat(L, span_userdanger(I18n.T("[] drags you through the blood!", this)));
+                    to_chat(L, span_userdanger(I18n.T(Tx.drags_you_through_the_blood, this)));
                     playsound(T, Dm.resource("sound/effects/magic/enter_blood.ogg"), 100, TRUE, -1);
                     turf targetturf = get_step(this, dir);
                     await L.forceMove(targetturf);
@@ -382,7 +383,7 @@ public partial class mob_living_simple_animal_hostile_megafauna_bubblegum : mob_
     {
         if (BUBBLEGUM_IS_ENRAGED)
         {
-            visible_message(span_danger(I18n.T("[] deflects the []! [] can't be hit with ranged weapons while enraged!", this, hitting_projectile, p_They())), span_userdanger(I18n.T("You deflect the projectile!")));
+            visible_message(span_danger(I18n.T(Tx.deflects_the_cant_be_hit_with_ranged, this, hitting_projectile, p_They())), span_userdanger(I18n.T(Tx.you_deflect_the_projectile)));
             playsound(this, SFX_BULLET_MISS, 300, TRUE);
             return BULLET_ACT_BLOCK;
         }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_ghost_role_sentience;
 
 namespace Anomaly.Core.Tg;
 
@@ -120,8 +121,8 @@ public partial class datum_round_event_ghost_role_sentience : datum_round_event_
             selected.health = selected.maxHealth;
             Dm.append(spawned_mobs, selected);
 
-            to_chat(selected, span_userdanger(I18n.T("Hello world!")));
-            to_chat(selected, span_warning(I18n.T("Due to freak radiation and/or chemicals and/or lucky chance, you have gained human level intelligence and the ability to speak and understand human language!")));
+            to_chat(selected, span_userdanger(I18n.T(Tx.hello_world)));
+            to_chat(selected, span_warning(I18n.T(Tx.due_to_freak_radiation_and_or_chemicals)));
         }
 
         return SUCCESSFUL_SPAWN;

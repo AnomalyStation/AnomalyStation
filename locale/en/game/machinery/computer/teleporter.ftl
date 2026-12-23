@@ -1,0 +1,11 @@
+none = None
+error-unable-to-detect-hub = Error: Unable to detect hub.
+error-calibration-in-progress-stand-by = Error: Calibration in progress. Stand by.
+error-no-target-set-to-calibrate-to = Error: No target set to calibrate to.
+hub-is-already-calibrated = Hub is already calibrated!
+processing-hub-calibration-to-target = Processing hub calibration to target...
+calibration-complete = Calibration complete.
+select-a-location-to-lock-in = Select a location to lock in
+locking-computer = Locking Computer
+no-active-connected-stations-located = No active connected stations located.
+select-a-station-to-lock-in = Select a station to lock in

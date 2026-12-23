@@ -8,6 +8,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_admin_verbs_secrets_fun;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class datum_secrets_menu
         var thunderdome_template = SSmapping.map_templates[THUNDERDOME_TEMPLATE_FILE] as datum_map_template;
         if (thunderdome == null || thunderdome_template == null)
         {
-            to_chat(holder, span_warning(I18n.T("This world has no Thunderdome.")), confidential: TRUE);
+            to_chat(holder, span_warning(I18n.T(Tx.this_world_has_no_thunderdome)), confidential: TRUE);
             return;
         }
 
@@ -81,7 +82,7 @@ public partial class datum_secrets_menu
 
             if (!Dm.eq(((datum_species)human_mob.dna.species).id, SPECIES_HUMAN))
             {
-                to_chat(human_mob, span_warning(I18n.T("You're not kawaii enough for this!")), confidential: TRUE);
+                to_chat(human_mob, span_warning(I18n.T(Tx.youre_not_kawaii_enough_for_this)), confidential: TRUE);
                 continue;
             }
             if (Dm.eq(human_mob.dna.features[FEATURE_TAIL_CAT], "None") || Dm.eq(human_mob.dna.features[FEATURE_EARS], "None"))
@@ -122,8 +123,8 @@ public partial class datum_secrets_menu
             return;
 
         var candidates = await SSpolling.poll_ghost_candidates(
-            I18n.T("Do you wish to be considered for a []?", span_notice(I18n.T("Nanotrasen emergency response drone"))),
-            check_jobban: ROLE_DRONE, alert_pic: typeof(mob_living_basic_drone_classic), role_name_text: I18n.T("Nanotrasen emergency response drone")) as DmList;
+            I18n.T(Tx.do_you_wish_to_be_considered_for, span_notice(I18n.T(Tx.nanotrasen_emergency_response_drone))),
+            check_jobban: ROLE_DRONE, alert_pic: typeof(mob_living_basic_drone_classic), role_name_text: I18n.T(Tx.nanotrasen_emergency_response_drone)) as DmList;
 
         while (Dm.truthy(length(candidates)) && teamsize > 0)
         {
@@ -186,7 +187,7 @@ public partial class datum_secrets_menu
 
         if (amount < 1 || portalnum < 1)
         {
-            to_chat(holder, span_warning(I18n.T("Number of portals and mobs to spawn must be at least 1.")), confidential: TRUE);
+            to_chat(holder, span_warning(I18n.T(Tx.number_of_portals_and_mobs_to_spawn)), confidential: TRUE);
             return;
         }
 
@@ -194,7 +195,7 @@ public partial class datum_secrets_menu
         if (Dm.eq(offerghosts, "Yes"))
         {
             candidates = await SSpolling.poll_ghost_candidates(Dm.str(ghostpoll).Replace("%TYPE%", Dm.str(Dm.initial(path_to_spawn, (atom a) => a.name))),
-                check_jobban: ROLE_TRAITOR, alert_pic: path_to_spawn, role_name_text: I18n.T("portal storm")) as DmList ?? Dm.list();
+                check_jobban: ROLE_TRAITOR, alert_pic: path_to_spawn, role_name_text: I18n.T(Tx.portal_storm)) as DmList ?? Dm.list();
             if (Dm.num(length(candidates)) < Dm.num(minplayers))
             {
                 message_admins(Dm.text("Not enough players signed up to create a portal storm, the minimum was [] and the number of signups []", minplayers, length(candidates)));

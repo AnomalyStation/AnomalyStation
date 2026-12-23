@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_spiders_spiders;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,7 +46,7 @@ public partial class datum_objective_spider : datum_objective
         object directive = Dm.arg(__extra, 0);
         await base.New(__extra);
         if (Dm.truthy(directive))
-            explanation_text = I18n.T("Your queen has given you a directive! Follow it at all costs: []", directive);
+            explanation_text = I18n.T(Tx.your_queen_has_given_you_a_directive, directive);
     }
 
     // tg: code/modules/antagonists/spiders/spiders.dm:31
@@ -76,7 +77,7 @@ public partial class datum_antagonist_spider_flesh : datum_antagonist_spider
     {
         datum_objective_custom destroy = Dm.@new<datum_objective_custom>();
         destroy.owner = owner;
-        destroy.explanation_text = I18n.T("Wreak havoc and consume living flesh.");
+        destroy.explanation_text = I18n.T(Tx.wreak_havoc_and_consume_living_flesh);
         Dm.append(ref objectives, destroy);
 
         datum_objective_survive dont_die = Dm.@new<datum_objective_survive>();
@@ -88,6 +89,6 @@ public partial class datum_antagonist_spider_flesh : datum_antagonist_spider
     public override async DmTask greet()
     {
         await base.greet();
-        to_chat(owner, span_boldwarning(I18n.T("An abomination of flesh set upon the station by changelings, you are aggressive to all living beings outside of your species and know no loyalties... even to your creator. <br>Your malleable flesh quickly regenerates if you can avoid taking damage for a few seconds.")));
+        to_chat(owner, span_boldwarning(I18n.T(Tx.an_abomination_of_flesh_set_upon_the)));
     }
 }

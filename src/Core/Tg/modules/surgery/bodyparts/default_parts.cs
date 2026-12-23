@@ -7,6 +7,7 @@ using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.DwarfDefines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_bodyparts_default_parts;
 
 namespace Anomaly.Core.Tg;
 
@@ -342,7 +343,7 @@ public partial class obj_item_bodypart_arm : obj_item_bodypart
             {
                 owner.set_usable_hands(owner.usable_hands - 1);
                 if (!IS_UNCONSCIOUS(owner))
-                    to_chat(owner, span_userdanger(I18n.T("You lose control of your []!", plaintext_zone)));
+                    to_chat(owner, span_userdanger(I18n.T(Tx.you_lose_control_of_your, plaintext_zone)));
                 if (Dm.truthy(held_index))
                     await owner.dropItemToGround(owner.get_item_for_held_index(held_index) as obj_item);
             }
@@ -660,7 +661,7 @@ public partial class obj_item_bodypart_leg : obj_item_bodypart
             {
                 await owner.set_usable_legs(owner.usable_legs - 1);
                 if (!IS_UNCONSCIOUS(owner))
-                    to_chat(owner, span_userdanger(I18n.T("You lose control of your []!", plaintext_zone)));
+                    to_chat(owner, span_userdanger(I18n.T(Tx.you_lose_control_of_your, plaintext_zone)));
             }
         }
         else if (!Dm.truthy(bodypart_disabled))

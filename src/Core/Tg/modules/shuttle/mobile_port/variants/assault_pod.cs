@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_shuttle_mobile_port_variants_assault_pod;
 
 namespace Anomaly.Core.Tg;
 
@@ -71,7 +72,7 @@ public partial class obj_item_assault_pod : obj_item
                 S.possible_destinations = Dm.text("[]", landing_zone.shuttle_id);
         }
 
-        to_chat(user, span_notice(I18n.T("Landing zone set.")));
+        to_chat(user, span_notice(I18n.T(Tx.landing_zone_set)));
 
         qdel(this);
         return null;

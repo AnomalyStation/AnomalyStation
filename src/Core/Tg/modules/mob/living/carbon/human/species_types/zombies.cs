@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_species_types_zombies;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,19 +42,19 @@ public partial class datum_species_zombie : datum_species
     // tg: code/modules/mob/living/carbon/human/species_types/zombies.dm:21
     public override object get_physical_attributes()
     {
-        return I18n.T("Zombies are undead, and thus completely immune to any environmental hazard, or any physical threat besides blunt force trauma and burns. Their limbs are easy to pop off their joints, but they can somehow just slot them back in.");
+        return I18n.T(Tx.zombies_are_undead_and_thus_completely_i);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/zombies.dm:25
     public override object get_species_description()
     {
-        return I18n.T("A rotting zombie! They descend upon Space Station Thirteen Every year to spook the crew! \"Sincerely, the Zombies!\"");
+        return I18n.T(Tx.a_rotting_zombie_they_descend_upon_space);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/zombies.dm:28
     public override object get_species_lore()
     {
-        return Dm.list(I18n.T("Zombies have long lasting beef with Botanists. Their last incident involving a lawn with defensive plants has left them very unhinged."));
+        return Dm.list(I18n.T(Tx.zombies_have_long_lasting_beef_with_bota));
     }
 
     // Override for the default temperature perks, so we can establish that they don't care about temperature very much
@@ -65,8 +66,8 @@ public partial class datum_species_zombie : datum_species
         Dm.append(ref to_add, Dm.list(Dm.list(
             Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEUTRAL_PERK),
             Dm.kv(SPECIES_PERK_ICON, "thermometer-half"),
-            Dm.kv(SPECIES_PERK_NAME, I18n.T("No Body Temperature")),
-            Dm.kv(SPECIES_PERK_DESC, I18n.T("Having long since departed, Zombies do not have anything regulating their body temperature anymore. This means that the environment decides their body temperature - which they don't mind at all, until it gets a bit too hot.")))));
+            Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.no_body_temperature)),
+            Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.having_long_since_departed_zombies_do_no)))));
 
         return to_add;
     }

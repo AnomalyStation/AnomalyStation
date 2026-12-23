@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mapfluff_ruins_spaceruin_code_TheDerelict;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class obj_machinery_computer_monitor
     {
         object dot = null;
         dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("It appears to be powered via a cable connector.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_appears_to_be_powered_via_a)));
         return dot;
     }
 }
@@ -190,7 +191,7 @@ public partial class obj_machinery_door_airlock_vault_derelict : obj_machinery_d
     public override async DmTask<object> screwdriver_act(mob_living user = null, obj_item tool = null)
     {
         await DmTask.CompletedTask;
-        to_chat(user, span_danger(I18n.T("The robust make of [] makes it impossible to access the panel in any way!", this)));
+        to_chat(user, span_danger(I18n.T(Tx.the_robust_make_of_makes_it_impossible, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 }

@@ -1,0 +1,10 @@
+you-cant-bring-yourself-to-fire-you = You can't bring yourself to fire \the { $a1 }! You don't want to risk harming anyone...
+is-now = { $a1 } is now { $a2 }!
+attached = attached
+you-swap-the-plasma-tank-in = You swap the plasma tank in { $a1 }!
+you-remove-the-plasma-tank-from = You remove the plasma tank from { $a1 }!
+has-attached-alt-click-to-remove-it = \The { $a1 } has \a { $a2 } attached. Alt-click to remove it.
+attach-a-plasma-tank-first = Attach a plasma tank first!
+secure-the-igniter-first = Secure the igniter first!
+you = You { $a1 } { $a2 }!
+hits-the-fuel-tank-on-s-rupturing = \The { $a1 } hits the fuel tank on { $a2 }'s { $a3 }, rupturing it! What a shot!

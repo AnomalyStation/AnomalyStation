@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_cult_constructs__construct;
 
 namespace Anomaly.Core.Tg;
 
@@ -99,9 +100,9 @@ public partial class mob_living_basic_construct : mob_living_basic
         if (health < maxHealth)
         {
             if (health >= maxHealth / 2)
-                Dm.append(ref dot, span_warning(I18n.T("[] look[] slightly dented.", p_They(), p_s())));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.look_slightly_dented, p_They(), p_s())));
             else
-                Dm.append(ref dot, span_warning(span_bold(I18n.T("[] look[] severely dented!", p_They(), p_s()))));
+                Dm.append(ref dot, span_warning(span_bold(I18n.T(Tx.look_severely_dented, p_They(), p_s()))));
         }
 
         return dot;

@@ -1,0 +1,14 @@
+prevents-you-from-entering = { $a1 } prevents you from entering { $a2 }!
+runs-out-of-slack-and-prevents-you = { $a1 } runs out of slack and prevents you from moving!
+catches-on-and-prevents-you-from-moving = { $a1 } catches on { $a2 } and prevents you from moving!
+s-snaps = { $a1 }'s { $a2 } snaps!
+your-snaps = Your { $a1 } snaps!
+you-hear-a-cable-snapping = You hear a cable snapping.
+cannot-reach = cannot reach!
+cutting-the-tether = cutting the tether...
+tether-cut = tether cut!
+your-has-been-cut = Your { $a1 } has been cut!
+no-coil-remaining = no coil remaining!
+tether-extended = tether extended
+too-short = too short!
+tether-shortened = tether shortened

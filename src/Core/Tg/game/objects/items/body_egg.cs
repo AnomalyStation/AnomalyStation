@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_body_egg;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class obj_item_organ_body_egg : obj_item_organ
     public override async DmTask on_find(mob_living finder = null)
     {
         await base.on_find(finder);
-        to_chat(finder, span_warning(I18n.T("You found an unknown alien organism in []'s []!", owner, zone)));
+        to_chat(finder, span_warning(I18n.T(Tx.you_found_an_unknown_alien_organism_in, owner, zone)));
     }
 
     // tg: code/game/objects/items/body_egg.dm:14

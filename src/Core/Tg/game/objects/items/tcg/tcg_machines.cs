@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_tcg_tcg_machines;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public partial class obj_machinery_trading_card_holder : obj_machinery
         card_template = current_card.extract_datum() as datum_card;
         if (card_template.cardtype != "Creature")
         {
-            to_chat(user, span_notice(I18n.T("The [] smartly rejects the non-creature card.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.the_smartly_rejects_the_non_creature_car, this)));
             current_card = null;
             return ITEM_INTERACT_BLOCKING;
         }
@@ -32,7 +33,7 @@ public partial class obj_machinery_trading_card_holder : obj_machinery
         if (!Dm.truthy(await user.transferItemToLoc(current_card, this)))
             return ITEM_INTERACT_BLOCKING;
 
-        to_chat(user, span_notice(I18n.T("You put the [] card in [].", current_card, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_put_the_card_in, current_card, this)));
         icon_state = "card_holder_active";
         update_appearance();
         current_summon = Dm.@new<obj_structure_trading_card_summon>(locate(x + summon_offset_x, y + summon_offset_y, z));
@@ -69,11 +70,11 @@ public partial class obj_machinery_trading_card_holder : obj_machinery
                     if (current_card != null)
                     {
                         await user.put_in_hands(current_card);
-                        to_chat(user, span_notice(I18n.T("You take the [] card out of [].", current_card, this)));
+                        to_chat(user, span_notice(I18n.T(Tx.you_take_the_card_out_of, current_card, this)));
                         current_card = null;
                     }
                     else
-                        to_chat(user, span_notice(I18n.T("The blank card dematerializes.")));
+                        to_chat(user, span_notice(I18n.T(Tx.the_blank_card_dematerializes)));
                     card_template = null;
                     icon_state = "card_holder_inactive";
                     update_appearance();
@@ -94,7 +95,7 @@ public partial class obj_machinery_trading_card_holder : obj_machinery
             }
         }
         else
-            to_chat(user, span_warning(I18n.T("[] is empty!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_empty, this)));
         add_fingerprint(user);
         return await base.attack_hand(user, modifiers, __extra);
     }
@@ -104,7 +105,7 @@ public partial class obj_machinery_trading_card_holder : obj_machinery
     {
         if (current_summon == null)
         {
-            object card_name = await tgui_input_text(user, I18n.T("Insert card name"), I18n.T("Blank Card Naming"), I18n.T("blank card"), max_length: MAX_NAME_LEN);
+            object card_name = await tgui_input_text(user, I18n.T(Tx.insert_card_name), I18n.T(Tx.blank_card_naming), I18n.T(Tx.blank_card), max_length: MAX_NAME_LEN);
             if (card_name == null || !Dm.truthy(await user.can_perform_action(this)))
                 return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
             current_summon = Dm.@new<obj_structure_trading_card_summon_blank>(locate(x + summon_offset_x, y + summon_offset_y, z));
@@ -114,7 +115,7 @@ public partial class obj_machinery_trading_card_holder : obj_machinery
             await current_summon.load_model();
         }
         else
-            to_chat(user, span_notice(I18n.T("The [] already contains a card.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.the_already_contains_a_card, this)));
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
     }
 
@@ -141,13 +142,13 @@ public partial class obj_machinery_trading_card_holder : obj_machinery
     {
         object dot = await base.examine(user, __extra);
         if (card_template != null)
-            Dm.append(ref dot, span_notice(I18n.T("There is currently a [] card inserted.", card_template.name)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_is_currently_a_card_inserted, card_template.name)));
         else
         {
             if (current_summon != null)
-                Dm.append(ref dot, span_notice(I18n.T("There is currently a blank card inserted.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.there_is_currently_a_blank_card_inserted)));
             else
-                Dm.append(ref dot, span_notice(I18n.T("There is no card currently inserted.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.there_is_no_card_currently_inserted)));
         }
         return dot;
     }
@@ -216,12 +217,12 @@ public partial class obj_structure_trading_card_summon : obj_structure
     public override object get_name_chaser(mob user = null, DmList name_chaser = null)
     {
         name_chaser ??= Dm.list();
-        Dm.append(ref name_chaser, I18n.T("Faction: []", template.faction));
-        Dm.append(ref name_chaser, I18n.T("Cost: []", template.summoncost));
-        Dm.append(ref name_chaser, I18n.T("Type: [] - []", template.cardtype, template.cardsubtype));
-        Dm.append(ref name_chaser, I18n.T("Power/Resolve: []/[]", summon_power, summon_resolve));
+        Dm.append(ref name_chaser, I18n.T(Tx.faction, template.faction));
+        Dm.append(ref name_chaser, I18n.T(Tx.cost, template.summoncost));
+        Dm.append(ref name_chaser, I18n.T(Tx.type, template.cardtype, template.cardsubtype));
+        Dm.append(ref name_chaser, I18n.T(Tx.power_resolve, summon_power, summon_resolve));
         if (Dm.truthy(template.rules)) //This can sometimes be empty
-            Dm.append(ref name_chaser, I18n.T("Ruleset: []", template.rules));
+            Dm.append(ref name_chaser, I18n.T(Tx.ruleset, template.rules));
         Dm.append(ref name_chaser, Dm.list(Dm.text("[]", icon2html(card_ref.get_cached_flat_icon(), user, extra_classes: "hugeicon"))));
         return name_chaser;
     }
@@ -285,12 +286,12 @@ public partial class obj_structure_trading_card_summon : obj_structure
     // tg: code/game/objects/items/tcg/tcg_machines.dm:233
     public virtual async DmTask modify_stats(mob_living user = null)
     {
-        summon_power = num2text(Dm.num(await tgui_input_number(user, I18n.T("Please input power value"), I18n.T("Stat Modification"), text2num(template.power), 25)));
+        summon_power = num2text(Dm.num(await tgui_input_number(user, I18n.T(Tx.please_input_power_value), I18n.T(Tx.stat_modification), text2num(template.power), 25)));
         if (Dm.eq(summon_power, template.power))
             power_color = DEFAULT_POWER_COLOR;
         else
             power_color = modified_color;
-        summon_resolve = num2text(Dm.num(await tgui_input_number(user, I18n.T("Please input resolve value"), I18n.T("Stat Modification"), text2num(template.resolve), 25)));
+        summon_resolve = num2text(Dm.num(await tgui_input_number(user, I18n.T(Tx.please_input_resolve_value), I18n.T(Tx.stat_modification), text2num(template.resolve), 25)));
         if (Dm.eq(summon_resolve, template.resolve))
             resolve_color = DEFAULT_RESOLVE_COLOR;
         else
@@ -326,15 +327,15 @@ public partial class obj_structure_trading_card_summon_blank : obj_structure_tra
     // tg: code/game/objects/items/tcg/tcg_machines.dm:269
     public override object get_name_chaser(mob user = null, DmList name_chaser = null)
     {
-        Dm.append(ref name_chaser, I18n.T("Power/Resolve: []/[]", summon_power, summon_resolve));
+        Dm.append(ref name_chaser, I18n.T(Tx.power_resolve, summon_power, summon_resolve));
         return name_chaser;
     }
 
     // tg: code/game/objects/items/tcg/tcg_machines.dm:273
     public override async DmTask modify_stats(mob_living user = null)
     {
-        summon_power = num2text(Dm.num(await tgui_input_number(user, I18n.T("Please input power value"), I18n.T("Stat Modification"), text2num(summon_power), 25)));
-        summon_resolve = num2text(Dm.num(await tgui_input_number(user, I18n.T("Please input resolve value"), I18n.T("Stat Modification"), text2num(summon_resolve), 25)));
+        summon_power = num2text(Dm.num(await tgui_input_number(user, I18n.T(Tx.please_input_power_value), I18n.T(Tx.stat_modification), text2num(summon_power), 25)));
+        summon_resolve = num2text(Dm.num(await tgui_input_number(user, I18n.T(Tx.please_input_resolve_value), I18n.T(Tx.stat_modification), text2num(summon_resolve), 25)));
         update_appearance(UPDATE_OVERLAYS);
     }
 }
@@ -398,12 +399,12 @@ public partial class obj_machinery_trading_card_button : obj_machinery
         switch (choice)
         {
             case "Set Mana":
-                input_value = await tgui_input_number(user, I18n.T("Please input total mana"), I18n.T("Set mana"), display_panel_ref.gems, display_panel_ref.gem_slots, 0);
+                input_value = await tgui_input_number(user, I18n.T(Tx.please_input_total_mana), I18n.T(Tx.set_mana), display_panel_ref.gems, display_panel_ref.gem_slots, 0);
                 if (input_value != null)
                     display_panel_ref.gems = Dm.num(input_value);
                 break;
             case "Set Mana Slots":
-                input_value = await tgui_input_number(user, I18n.T("Please input total mana slots"), I18n.T("Set mana slots"), display_panel_ref.gem_slots, 10, 1);
+                input_value = await tgui_input_number(user, I18n.T(Tx.please_input_total_mana_slots), I18n.T(Tx.set_mana_slots), display_panel_ref.gem_slots, 10, 1);
                 if (Dm.truthy(input_value))
                     display_panel_ref.gem_slots = Dm.num(input_value);
                 break;
@@ -452,12 +453,12 @@ public partial class obj_machinery_trading_card_button_health : obj_machinery_tr
         switch (choice)
         {
             case "Set Life":
-                input_value = await tgui_input_number(user, I18n.T("Please input total life"), I18n.T("Set life"), display_panel_ref.gems, display_panel_ref.gem_slots, 0);
+                input_value = await tgui_input_number(user, I18n.T(Tx.please_input_total_life), I18n.T(Tx.set_life), display_panel_ref.gems, display_panel_ref.gem_slots, 0);
                 if (input_value != null)
                     display_panel_ref.gems = Dm.num(input_value);
                 break;
             case "Inflict Damage":
-                display_panel_ref.gems -= Dm.num(await tgui_input_number(user, I18n.T("Please input total damage"), I18n.T("Inflict damage"), 1, display_panel_ref.gem_slots, 0));
+                display_panel_ref.gems -= Dm.num(await tgui_input_number(user, I18n.T(Tx.please_input_total_damage), I18n.T(Tx.inflict_damage), 1, display_panel_ref.gem_slots, 0));
                 break;
         }
     }
@@ -504,7 +505,7 @@ public partial class obj_effect_trading_card_panel : obj_effect
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("It is currently showing [] out of [] [].", gems, gem_slots, gem_title)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_currently_showing_out_of, gems, gem_slots, gem_title)));
         return dot;
     }
 }

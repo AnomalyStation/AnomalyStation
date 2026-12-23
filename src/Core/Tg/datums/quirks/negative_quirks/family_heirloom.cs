@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_negative_quirks_family_heirloom;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,7 +47,7 @@ public partial class datum_quirk_item_quirk_family_heirloom : datum_quirk_item_q
                 LOCATION_RPOCKET,
                 LOCATION_BACKPACK,
                 LOCATION_HANDS),
-            flavour_text: I18n.T("This is a precious family heirloom, passed down from generation to generation. Keep it safe!"),
+            flavour_text: I18n.T(Tx.this_is_a_precious_family_heirloom_passe),
             notify_player: TRUE);
     }
 
@@ -59,7 +60,7 @@ public partial class datum_quirk_item_quirk_family_heirloom : datum_quirk_item_q
         var family_heirloom = heirloom?.resolve() as obj;
         if (family_heirloom == null)
         {
-            to_chat(quirk_holder, span_boldnotice(I18n.T("A wave of existential dread runs over you as you realize your precious family heirloom is missing. Perhaps the Gods will show mercy on your cursed soul?")));
+            to_chat(quirk_holder, span_boldnotice(I18n.T(Tx.a_wave_of_existential_dread_runs_over)));
             return;
         }
         await family_heirloom.AddComponent(typeof(datum_component_heirloom), quirk_holder.mind, family_name);

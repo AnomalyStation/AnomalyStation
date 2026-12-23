@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_powers_shriek;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class datum_action_changeling_resonant_shriek : datum_action_chan
         await base.sting_action(user, target);
         if (Dm.truthy(Dm.bitand(user.movement_type, VENTCRAWLING)))
         {
-            user.balloon_alert(user, I18n.T("can't shriek in pipes!"));
+            user.balloon_alert(user, I18n.T(Tx.cant_shriek_in_pipes));
             return FALSE;
         }
         playsound(user, Dm.resource("sound/effects/screech.ogg"), 100);
@@ -60,7 +61,7 @@ public partial class datum_action_changeling_dissonant_shriek : datum_action_cha
         await base.sting_action(user, target);
         if (Dm.truthy(Dm.bitand(user.movement_type, VENTCRAWLING)))
         {
-            user.balloon_alert(user, I18n.T("can't shriek in pipes!"));
+            user.balloon_alert(user, I18n.T(Tx.cant_shriek_in_pipes));
             return FALSE;
         }
         // tg passes a fourth positional argument, 1, which the named emp_source replaces (empulse takes epicenter, heavy_range,

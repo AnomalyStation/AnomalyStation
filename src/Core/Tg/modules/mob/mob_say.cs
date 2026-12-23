@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_mob_say;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,7 +46,7 @@ public partial class mob : atom_movable
         object message = structured_args["message"];
         if (Dm.truthy(GLOB.say_disabled)) //This is here to try to identify lag problems
         {
-            to_chat(usr, span_danger(I18n.T("Speech is currently admin-disabled.")));
+            to_chat(usr, span_danger(I18n.T(Tx.speech_is_currently_admin_disabled)));
             return;
         }
 
@@ -72,7 +73,7 @@ public partial class mob : atom_movable
         object message = structured_args["message"];
         if (Dm.truthy(GLOB.say_disabled)) //This is here to try to identify lag problems
         {
-            to_chat(usr, span_danger(I18n.T("Speech is currently admin-disabled.")));
+            to_chat(usr, span_danger(I18n.T(Tx.speech_is_currently_admin_disabled)));
             return;
         }
 
@@ -110,7 +111,7 @@ public partial class mob : atom_movable
         object message = structured_args["message"];
         if (Dm.truthy(GLOB.say_disabled)) //This is here to try to identify lag problems
         {
-            to_chat(usr, span_danger(I18n.T("Speech is currently admin-disabled.")));
+            to_chat(usr, span_danger(I18n.T(Tx.speech_is_currently_admin_disabled)));
             return;
         }
 
@@ -146,7 +147,7 @@ public partial class mob : atom_movable
         if (filter_result != null && !Dm.truthy(filterproof))
         {
             //The filter warning message shows the sanitized message though.
-            to_chat(this, span_warning(I18n.T("That message contained a word prohibited in IC chat! Consider reviewing the server rules.")));
+            to_chat(this, span_warning(I18n.T(Tx.that_message_contained_a_word_prohibited)));
             to_chat(this, span_warning(Dm.text("\"[]\"", message)));
             REPORT_CHAT_FILTER_TO_USER(this, filter_result);
             log_filter("IC", message, filter_result);
@@ -156,7 +157,7 @@ public partial class mob : atom_movable
 
         if (soft_filter_result != null && !Dm.truthy(filterproof))
         {
-            if (!Dm.eq(await tgui_alert(usr, I18n.T("Your message contains \"[]\". \"[]\", Are you sure you want to say it?", soft_filter_result[CHAT_FILTER_INDEX_WORD], soft_filter_result[CHAT_FILTER_INDEX_REASON]), I18n.T("Soft Blocked Word"), Dm.list("Yes", "No")), "Yes"))
+            if (!Dm.eq(await tgui_alert(usr, I18n.T(Tx.your_message_contains_are_you_sure_you, soft_filter_result[CHAT_FILTER_INDEX_WORD], soft_filter_result[CHAT_FILTER_INDEX_REASON]), I18n.T(Tx.soft_blocked_word), Dm.list("Yes", "No")), "Yes"))
             {
                 SSblackbox.record_feedback("tally", "soft_ic_blocked_words", 1, LOWER_TEXT(datum_controller_configuration.soft_ic_filter_regex.match));
                 log_filter("Soft IC", message, soft_filter_result); // DEVIATION(DV1326): tg passes filter_result, null here, and its log line runtimes
@@ -173,7 +174,7 @@ public partial class mob : atom_movable
             // tg: :78
             if (Dm.truthy(Dm.bitand(client.prefs.muted, MUTE_IC)))
             {
-                to_chat(this, span_danger(I18n.T("You cannot speak IC (muted).")));
+                to_chat(this, span_danger(I18n.T(Tx.you_cannot_speak_ic_muted)));
                 return FALSE;
             }
             if (Dm.truthy(client.handle_spam_prevention(message, MUTE_IC)))
@@ -189,9 +190,9 @@ public partial class mob : atom_movable
         if (!Dm.truthy(await base.try_speak(message, ignore_spam, forced, filterproof))) // the can_speak check
         {
             if (HAS_MIND_TRAIT(this, TRAIT_MIMING))
-                to_chat(this, span_green(I18n.T("Your vow of silence prevents you from speaking!")));
+                to_chat(this, span_green(I18n.T(Tx.your_vow_of_silence_prevents_you_from)));
             else
-                to_chat(this, span_warning(I18n.T("You find yourself unable to speak!")));
+                to_chat(this, span_warning(I18n.T(Tx.you_find_yourself_unable_to_speak)));
             return FALSE;
         }
 
@@ -223,7 +224,7 @@ public partial class mob : atom_movable
 
         if (Dm.truthy(GLOB.say_disabled)) //This is here to try to identify lag problems
         {
-            to_chat(usr, span_danger(I18n.T("Speech is currently admin-disabled.")));
+            to_chat(usr, span_danger(I18n.T(Tx.speech_is_currently_admin_disabled)));
             return null;
         }
 
@@ -233,7 +234,7 @@ public partial class mob : atom_movable
 
         if (Dm.truthy(jb))
         {
-            to_chat(this, span_danger(I18n.T("You have been banned from deadchat.")));
+            to_chat(this, span_danger(I18n.T(Tx.you_have_been_banned_from_deadchat)));
             return null;
         }
 
@@ -241,7 +242,7 @@ public partial class mob : atom_movable
         {
             if (Dm.truthy(Dm.bitand(client.prefs.muted, MUTE_DEADCHAT)))
             {
-                to_chat(this, span_danger(I18n.T("You cannot talk in deadchat (muted).")));
+                to_chat(this, span_danger(I18n.T(Tx.you_cannot_talk_in_deadchat_muted)));
                 return null;
             }
 
@@ -249,7 +250,7 @@ public partial class mob : atom_movable
             {
                 if (!(client.say_slowmode <= Dm.world.time)) // COOLDOWN_FINISHED(client, say_slowmode)
                 {
-                    to_chat(this, span_warning(I18n.T("Message not sent due to slowmode. Please wait [] seconds between messages.\n\"[]\"", SSlag_switch.slowmode_cooldown / 10, message)));
+                    to_chat(this, span_warning(I18n.T(Tx.message_not_sent_due_to_slowmode_please, SSlag_switch.slowmode_cooldown / 10, message)));
                     return null;
                 }
                 client.say_slowmode = Dm.num(Dm.world.time) + SSlag_switch.slowmode_cooldown; // COOLDOWN_START(client, say_slowmode, SSlag_switch.slowmode_cooldown)

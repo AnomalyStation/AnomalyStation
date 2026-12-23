@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_pointed_abyssal_gaze;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,12 +24,12 @@ public partial class datum_action_cooldown_spell_pointed_abyssal_gaze : datum_ac
         var victim = (mob_living_carbon)cast_on;
         if (Dm.truthy(victim.can_block_magic(antimagic_flags)))
         {
-            to_chat(owner, span_warning(I18n.T("The spell had no effect!")));
-            to_chat(victim, span_warning(I18n.T("You feel a freezing darkness closing in on you, but it rapidly dissipates.")));
+            to_chat(owner, span_warning(I18n.T(Tx.the_spell_had_no_effect)));
+            to_chat(victim, span_warning(I18n.T(Tx.you_feel_a_freezing_darkness_closing_in)));
             return FALSE;
         }
 
-        to_chat(victim, span_userdanger(I18n.T("A freezing darkness surrounds you...")));
+        to_chat(victim, span_userdanger(I18n.T(Tx.a_freezing_darkness_surrounds_you)));
         victim.playsound_local(get_turf(victim), Dm.resource("sound/effects/hallucinations/i_see_you1.ogg"), 50, 1);
         owner.playsound_local(get_turf(owner), Dm.resource("sound/effects/ghost2.ogg"), 50, 1);
         await victim.adjust_temp_blindness(blind_duration);

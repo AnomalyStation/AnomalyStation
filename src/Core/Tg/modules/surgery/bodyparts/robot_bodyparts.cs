@@ -8,6 +8,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_bodyparts_robot_bodyparts;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,9 +56,9 @@ public partial class obj_item_bodypart_leg_left_robot : obj_item_bodypart_leg_le
         if (prob(80 / Dm.num(severity)))
         {
             if (Dm.eq(owner.body_position, LYING_DOWN)) // So the message isn't duplicated. If they were stunned beforehand by something else, then the message not showing makes more sense anyways.
-                to_chat(owner, span_danger(I18n.T("Your [] suddenly malfunctions!", plaintext_zone)));
+                to_chat(owner, span_danger(I18n.T(Tx.your_suddenly_malfunctions, plaintext_zone)));
             else
-                to_chat(owner, span_danger(I18n.T("As your [] suddenly malfunctions, it causes you to fall to the ground!", plaintext_zone)));
+                to_chat(owner, span_danger(I18n.T(Tx.as_your_suddenly_malfunctions_it_causes, plaintext_zone)));
             await owner.Knockdown(AUGGED_LEG_EMP_KNOCKDOWN_TIME);
         }
         await owner.adjust_staggered(STAGGERED_SLOWDOWN_LENGTH * 3 / Dm.num(severity));
@@ -90,9 +91,9 @@ public partial class obj_item_bodypart_leg_right_robot : obj_item_bodypart_leg_r
         if (prob(80 / Dm.num(severity)))
         {
             if (Dm.eq(owner.body_position, LYING_DOWN)) // So the message isn't duplicated. If they were stunned beforehand by something else, then the message not showing makes more sense anyways.
-                to_chat(owner, span_danger(I18n.T("Your [] suddenly malfunctions!", plaintext_zone)));
+                to_chat(owner, span_danger(I18n.T(Tx.your_suddenly_malfunctions, plaintext_zone)));
             else
-                to_chat(owner, span_danger(I18n.T("As your [] suddenly malfunctions, it causes you to fall to the ground!", plaintext_zone)));
+                to_chat(owner, span_danger(I18n.T(Tx.as_your_suddenly_malfunctions_it_causes, plaintext_zone)));
             await owner.Knockdown(AUGGED_LEG_EMP_KNOCKDOWN_TIME);
         }
         await owner.adjust_staggered(STAGGERED_SLOWDOWN_LENGTH * 3 / Dm.num(severity));
@@ -127,7 +128,7 @@ public partial class obj_item_bodypart_chest_robot : obj_item_bodypart_chest
         float damage_percent_to_max = Dm.num(get_damage()) / max_damage;
         if (damage_percent_to_max >= robotic_emp_paralyze_damage_percent_threshold)
         {
-            to_chat(owner, span_danger(I18n.T("Your []'s logic boards temporarily become unresponsive!", plaintext_zone)));
+            to_chat(owner, span_danger(I18n.T(Tx.your_s_logic_boards_temporarily_become_u, plaintext_zone)));
             await owner.Stun(AUGGED_CHEST_EMP_STUN_TIME / Dm.num(severity));
         }
         await owner.adjust_jitter(AUGGED_CHEST_EMP_SHAKE_TIME / Dm.num(severity));
@@ -201,13 +202,13 @@ public partial class obj_item_bodypart_chest_robot : obj_item_bodypart_chest
         {
             if (cell != null)
             {
-                to_chat(user, span_warning(I18n.T("A cell is already present in []!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.a_cell_is_already_present_in, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 return ITEM_INTERACT_BLOCKING;
             cell = (obj_item_stock_parts_power_store)tool;
-            to_chat(user, span_notice(I18n.T("You insert [] into [].", cell, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_insert_into, cell, this)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -215,16 +216,16 @@ public partial class obj_item_bodypart_chest_robot : obj_item_bodypart_chest
         {
             if (Dm.truthy(wired))
             {
-                to_chat(user, span_warning(I18n.T("[] is already wired up!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_already_wired_up, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await coil.use(1)))
             {
-                to_chat(user, span_warning(I18n.T("You need one length of coil to wire it!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_one_length_of_coil_to)));
                 return ITEM_INTERACT_BLOCKING;
             }
             wired = TRUE;
-            to_chat(user, span_notice(I18n.T("You wire the cell inside of [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_wire_the_cell_inside_of, this)));
             return ITEM_INTERACT_SUCCESS;
         }
         return NONE;
@@ -238,7 +239,7 @@ public partial class obj_item_bodypart_chest_robot : obj_item_bodypart_chest
             return dot;
         dot = TRUE;
         tool.play_tool_sound(this);
-        to_chat(user, span_notice(I18n.T("You cut the wires out of [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_cut_the_wires_out_of, this)));
         Dm.@new<obj_item_stack_cable_coil>(drop_location(), 1);
         wired = FALSE;
         return dot;
@@ -251,11 +252,11 @@ public partial class obj_item_bodypart_chest_robot : obj_item_bodypart_chest
         object dot = TRUE;
         if (cell == null)
         {
-            to_chat(user, span_warning(I18n.T("There's no power cell installed in []!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.theres_no_power_cell_installed_in, this)));
             return dot;
         }
         tool.play_tool_sound(this);
-        to_chat(user, span_notice(I18n.T("Remove [] from [].", cell, this)));
+        to_chat(user, span_notice(I18n.T(Tx.remove_from, cell, this)));
         await cell.forceMove(drop_location() as atom);
         return dot;
     }
@@ -265,13 +266,13 @@ public partial class obj_item_bodypart_chest_robot : obj_item_bodypart_chest
     {
         object dot = await base.examine(user, __extra);
         if (cell != null)
-            Dm.append(ref dot, I18n.T("It has a [] inserted.\n\n\t\t[]", cell, span_info(I18n.T("You can use a <b>screwdriver</b> to remove [].", cell))));
+            Dm.append(ref dot, I18n.T(Tx.it_has_a_inserted, cell, span_info(I18n.T(Tx.you_can_use_a_screwdriver_to_remove, cell))));
         else
-            Dm.append(ref dot, span_info(I18n.T("It has an empty port for a <b>power cell</b>.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_has_an_empty_port_for_a)));
         if (Dm.truthy(wired))
-            Dm.append(ref dot, I18n.T("Its all wired up[].\n", cell != null ? I18n.T(" and ready for usage") : "") + span_info(I18n.T("You can use <b>wirecutters</b> to remove the wiring.")));
+            Dm.append(ref dot, I18n.T(Tx.its_all_wired_up, cell != null ? I18n.T(Tx.and_ready_for_usage) : "") + span_info(I18n.T(Tx.you_can_use_wirecutters_to_remove_the)));
         else
-            Dm.append(ref dot, span_info(I18n.T("It has a couple spots that still need to be <b>wired</b>.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_has_a_couple_spots_that_still)));
         return dot;
     }
 
@@ -307,7 +308,7 @@ public partial class obj_item_bodypart_head_robot : obj_item_bodypart_head
         object dot = await base.emp_effect(severity, protection);
         if (!Dm.truthy(dot) || owner == null)
             return dot;
-        to_chat(owner, span_danger(I18n.T("Your [] hurts...", plaintext_zone)));
+        to_chat(owner, span_danger(I18n.T(Tx.your_hurts, plaintext_zone)));
         // QDEL_IN(owner.add_client_colour(/datum/client_colour/malfunction, HEAD_TRAIT), AUGGED_HEAD_EMP_GLITCH_DURATION / severity), inline (rules 11.1 (f))
         object colour = owner.add_client_colour(typeof(datum_client_colour_malfunction), HEAD_TRAIT);
         float time = AUGGED_HEAD_EMP_GLITCH_DURATION / Dm.num(severity);
@@ -340,18 +341,18 @@ public partial class obj_item_bodypart_head_robot : obj_item_bodypart_head
     {
         object dot = await base.examine(user, __extra);
         if (flash1 == null && flash2 == null)
-            Dm.append(ref dot, span_info(I18n.T("It has two empty eye sockets for <b>flashes</b>.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_has_two_empty_eye_sockets_for)));
         else
         {
             bool single_flash = false;
             if (flash1 == null || flash2 == null)
             {
                 single_flash = true;
-                Dm.append(ref dot, I18n.T("One of its eye sockets is currently occupied by a flash.\n\n\t\t\t[]", span_info(I18n.T("It has an empty eye socket for another <b>flash</b>."))));
+                Dm.append(ref dot, I18n.T(Tx.one_of_its_eye_sockets_is_currently, span_info(I18n.T(Tx.it_has_an_empty_eye_socket_for))));
             }
             else
-                Dm.append(ref dot, I18n.T("It has two eye sockets occupied by flashes."));
-            Dm.append(ref dot, span_notice(I18n.T("You can remove the seated flash[] with a <b>crowbar</b>.", single_flash ? "" : "es")));
+                Dm.append(ref dot, I18n.T(Tx.it_has_two_eye_sockets_occupied_by));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_remove_the_seated_flash_with, single_flash ? "" : "es")));
         }
         return dot;
     }
@@ -364,13 +365,13 @@ public partial class obj_item_bodypart_head_robot : obj_item_bodypart_head
 
         if (flash1 != null && flash2 != null)
         {
-            to_chat(user, span_warning(I18n.T("[] already has both flash-eyes present!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.already_has_both_flash_eyes_present, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (Dm.truthy(flash.burnt_out))
         {
-            to_chat(user, span_warning(I18n.T("You can't use a broken flash!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_use_a_broken_flash)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -381,7 +382,7 @@ public partial class obj_item_bodypart_head_robot : obj_item_bodypart_head
             flash2 = flash;
         else
             flash1 = flash;
-        to_chat(user, span_notice(I18n.T("You insert the flash into the eye socket.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_insert_the_flash_into_the_eye)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -392,14 +393,14 @@ public partial class obj_item_bodypart_head_robot : obj_item_bodypart_head
         if (flash1 != null || flash2 != null)
         {
             tool.play_tool_sound(this);
-            to_chat(user, span_notice(I18n.T("You remove the flash from [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_remove_the_flash_from, this)));
             if (flash1 != null)
                 await flash1.forceMove(drop_location() as atom);
             if (flash2 != null)
                 await flash2.forceMove(drop_location() as atom);
         }
         else
-            to_chat(user, span_warning(I18n.T("There is no flash to remove from [].", this)));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_no_flash_to_remove_from, this)));
         return TRUE;
     }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_bounty_board;
 
 namespace Anomaly.Core.Tg;
 
@@ -113,7 +114,7 @@ public partial class datum_computer_file_program_bounty_board : datum_computer_f
                 {
                     if (Dm.text("[]", i.req_number) == Dm.text("[]", current_user.account_id))
                     {
-                        await computer.say(I18n.T("Account already has active bounty."));
+                        await computer.say(I18n.T(Tx.account_already_has_active_bounty));
                         return TRUE;
                     }
                 }
@@ -121,7 +122,7 @@ public partial class datum_computer_file_program_bounty_board : datum_computer_f
                 Dm.append(ref GLOB.request_list, Dm.list(curr_request));
                 foreach (obj i in Dm.each<obj>(GLOB.allbountyboards))
                 {
-                    await i.say(I18n.T("New bounty has been added!"));
+                    await i.say(I18n.T(Tx.new_bounty_has_been_added));
                     playsound(i.loc, Dm.resource("sound/effects/cashregister.ogg"), 30, TRUE);
                 }
                 return TRUE;
@@ -129,7 +130,7 @@ public partial class datum_computer_file_program_bounty_board : datum_computer_f
             case "apply":
                 if (current_user == null)
                 {
-                    await computer.say(I18n.T("Please swipe a valid ID first."));
+                    await computer.say(I18n.T(Tx.please_swipe_a_valid_id_first));
                     return TRUE;
                 }
                 if (Dm.eq(current_user.account_holder, active_request.owner))
@@ -147,15 +148,15 @@ public partial class datum_computer_file_program_bounty_board : datum_computer_f
                     playsound(computer, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 30, TRUE);
                     return null;
                 }
-                request_target.transfer_money(current_user, active_request.value, I18n.T("Bounties: Request Completed"));
-                await computer.say(I18n.T("Paid out [] [].", active_request.value, MONEY_NAME));
+                request_target.transfer_money(current_user, active_request.value, I18n.T(Tx.bounties_request_completed));
+                await computer.say(I18n.T(Tx.paid_out, active_request.value, MONEY_NAME));
                 GLOB.request_list.Remove(active_request);
                 return TRUE;
             case "clear":
                 if (current_user != null)
                 {
                     current_user = null;
-                    await computer.say(I18n.T("Account Reset."));
+                    await computer.say(I18n.T(Tx.account_reset));
                     return TRUE;
                 }
                 break;
@@ -170,7 +171,7 @@ public partial class datum_computer_file_program_bounty_board : datum_computer_f
                     playsound(computer, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 20, TRUE);
                     return TRUE;
                 }
-                await computer.say(I18n.T("Deleted current request."));
+                await computer.say(I18n.T(Tx.deleted_current_request));
                 GLOB.request_list.Remove(active_request);
                 return TRUE;
             case "bountyVal":

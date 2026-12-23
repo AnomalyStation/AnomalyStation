@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_wires__wires;
 
 namespace Anomaly.Core.Tg;
 
@@ -403,9 +404,9 @@ public partial class datum_wires
 
             float study_length = 1 * SECONDS * Dm.floor(Dm.num(min(photo.picture.psize_x, photo.picture.psize_y)) / 32);
             if (study_length >= 4 * SECONDS)
-                to_chat(user, span_notice(I18n.T("<i>You squint []... Hey, there's blueprints in the frame! Really wish the photo was zoomed in, though. It's rather difficult to make out the wires.</i>", photo)));
+                to_chat(user, span_notice(I18n.T(Tx.you_squint_hey_theres_blueprints_in_the, photo)));
             else
-                to_chat(user, span_notice(I18n.T("<i>You glance at [], looking for wires in the pictured blueprints.</i>", photo)));
+                to_chat(user, span_notice(I18n.T(Tx.you_glance_at_looking_for_wires_in, photo)));
 
             if (Dm.truthy(await do_after(user, study_length, holder, interaction_key: STUDY_INTERACTION_KEY, cog_icon: null)))
                 LAZYSET(ref studied_photos, REF(user.mind), REF(photo));

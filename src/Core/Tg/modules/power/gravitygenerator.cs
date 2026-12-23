@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_gravitygenerator;
 
 namespace Anomaly.Core.Tg;
 
@@ -305,13 +306,13 @@ public partial class obj_machinery_gravity_generator_main : obj_machinery_gravit
             return dot;
         float sw__1 = broken_state;
         if (sw__1 == GRAV_NEEDS_SCREWDRIVER)
-            Dm.append(ref dot, span_notice(I18n.T("The entire frame is barely holding together, the <b>screws</b> need to be refastened.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_entire_frame_is_barely_holding_toget)));
         else if (sw__1 == GRAV_NEEDS_WELDING)
-            Dm.append(ref dot, span_notice(I18n.T("There's lots of broken seals on the framework, it could use some <b>welding</b>.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.theres_lots_of_broken_seals_on_the)));
         else if (sw__1 == GRAV_NEEDS_PLASTEEL)
-            Dm.append(ref dot, span_notice(I18n.T("Some of this damaged plating needs full replacement. <b>10 plasteel</> should be enough.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.some_of_this_damaged_plating_needs_full)));
         else if (sw__1 == GRAV_NEEDS_WRENCH)
-            Dm.append(ref dot, span_notice(I18n.T("The new plating just needs to be <b>bolted</b> into place now.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_new_plating_just_needs_to_be)));
         return dot;
     }
 
@@ -326,11 +327,11 @@ public partial class obj_machinery_gravity_generator_main : obj_machinery_gravit
         var metal = (obj_item_stack_sheet_plasteel)tool;
         if (Dm.num(metal.get_amount()) < 10)
         {
-            to_chat(user, span_warning(I18n.T("You need 10 sheets of plasteel!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_10_sheets_of_plasteel)));
             return ITEM_INTERACT_BLOCKING;
         }
         await metal.use(10);
-        to_chat(user, span_notice(I18n.T("You add the plating to the framework.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_add_the_plating_to_the_framework)));
         playsound(this.loc, Dm.resource("sound/machines/click.ogg"), 75, TRUE); // tg: code/modules/power/gravitygenerator.dm:249
         broken_state++;
         update_appearance();
@@ -344,7 +345,7 @@ public partial class obj_machinery_gravity_generator_main : obj_machinery_gravit
             return NONE;
         if (!Dm.truthy(await tool.use_tool(this, user, 0, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
-        to_chat(user, span_notice(I18n.T("You mend the damaged framework.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_mend_the_damaged_framework)));
         broken_state++;
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
@@ -355,7 +356,7 @@ public partial class obj_machinery_gravity_generator_main : obj_machinery_gravit
     {
         if (!Dm.truthy(Dm.bitand(machine_stat, BROKEN)) || (broken_state != GRAV_NEEDS_WRENCH))
             return NONE;
-        to_chat(user, span_notice(I18n.T("You secure the plating to the framework.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_secure_the_plating_to_the_framework)));
         tool.play_tool_sound(this);
         await set_fix();
         return ITEM_INTERACT_SUCCESS;
@@ -366,7 +367,7 @@ public partial class obj_machinery_gravity_generator_main : obj_machinery_gravit
     {
         if (!Dm.truthy(Dm.bitand(machine_stat, BROKEN)) || (broken_state != GRAV_NEEDS_SCREWDRIVER))
             return NONE;
-        to_chat(user, span_notice(I18n.T("You secure the screws of the framework.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_secure_the_screws_of_the_framework)));
         tool.play_tool_sound(this);
         broken_state++;
         update_appearance();

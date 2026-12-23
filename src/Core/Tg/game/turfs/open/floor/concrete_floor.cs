@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_turfs_open_floor_concrete_floor;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,14 +38,14 @@ public partial class turf_open_floor_concrete : turf_open_floor
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("[] look[] like you could smash [] with <b>[]</b>.", p_They(), p_s(), p_them(), tool_behaviour_name(TOOL_MINING))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.look_like_you_could_smash_with, p_They(), p_s(), p_them(), tool_behaviour_name(TOOL_MINING))));
         // DM's switch ranges, first match: 0.8 to 0.99, 0.4 to 0.8, 0 to 0.4
         if (harden_lvl >= 0.8f && harden_lvl <= 0.99f)
-            Dm.append(ref dot, I18n.T("[] look[] nearly dry.", p_They(), p_s()));
+            Dm.append(ref dot, I18n.T(Tx.look_nearly_dry, p_They(), p_s()));
         else if (harden_lvl >= 0.4f && harden_lvl <= 0.8f)
-            Dm.append(ref dot, I18n.T("[] look[] a little wet.", p_They(), p_s()));
+            Dm.append(ref dot, I18n.T(Tx.look_a_little_wet, p_They(), p_s()));
         else if (harden_lvl >= 0f && harden_lvl <= 0.4f)
-            Dm.append(ref dot, I18n.T("[] look[] freshly poured.", p_They(), p_s()));
+            Dm.append(ref dot, I18n.T(Tx.look_freshly_poured, p_They(), p_s()));
         return dot;
     }
 
@@ -72,7 +73,7 @@ public partial class turf_open_floor_concrete : turf_open_floor
             return dot;
         if (Dm.eq(I.tool_behaviour, TOOL_MINING))
         {
-            to_chat(user, span_notice(I18n.T("You start smashing []...", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_start_smashing, this)));
             float adj_time = (Dm.truthy(broken) || Dm.truthy(burnt)) ? smash_time / 2 : smash_time;
             float cell_x = x, cell_y = y, cell_z = z;
             if (Dm.truthy(await I.use_tool(this, user as mob_living, adj_time, volume: 30)))
@@ -81,7 +82,7 @@ public partial class turf_open_floor_concrete : turf_open_floor
                 if (QDELETED(this))
                     return TRUE;
                 Dm.@new<obj_effect_decal_cleanable_concrete_dust>(this);
-                to_chat(user, span_notice(I18n.T("You break [].", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_break, this)));
                 playsound(this, Dm.resource("sound/effects/break_stone.ogg"), 30, TRUE);
                 await remove_tile(silent: TRUE);
                 return TRUE;
@@ -167,7 +168,7 @@ public partial class turf_open_floor_concrete : turf_open_floor
         // TURF-IDENTITY: tg's src after the menu's sleep is the concrete here (a floor replaced meanwhile is not)
         if (QDELETED(this) || locate(cell_x, cell_y, cell_z) != this)
             return FALSE;
-        to_chat(user, I18n.T("You reshape [].", this));
+        to_chat(user, I18n.T(Tx.you_reshape, this));
         float old_harden = harden_lvl;
         turf_open_floor_concrete newconc = await ChangeTurf(choice, flags: CHANGETURF_INHERIT_AIR) as turf_open_floor_concrete;
         newconc.harden_lvl = old_harden;

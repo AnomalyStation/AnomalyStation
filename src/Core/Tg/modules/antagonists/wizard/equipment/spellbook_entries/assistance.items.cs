@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_equipment_spellbook_entries_assistance_items;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,7 +17,7 @@ public partial class datum_spellbook_entry_item_soulstones : datum_spellbook_ent
     public override async DmTask try_equip_item(mob_living_carbon_human user, obj_item to_equip)
     {
         var equipped = await user.equip_to_slot_if_possible(to_equip, ITEM_SLOT_BELT, disable_warning: TRUE);
-        to_chat(user, span_notice(I18n.T("\\A [] has been summoned [].", to_equip.name, Dm.truthy(equipped) ? I18n.T("on your waist") : I18n.T("at your feet"))));
+        to_chat(user, span_notice(I18n.T(Tx.has_been_summoned, to_equip.name, Dm.truthy(equipped) ? I18n.T(Tx.on_your_waist) : I18n.T(Tx.at_your_feet))));
     }
 
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:48

@@ -9,6 +9,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_items_eldritch_painting;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class obj_structure_sign_painting_eldritch : obj_structure_sign_p
         to_chat(viewer, span_notice(I18n.T(Dm.str(text_to_display))));
         Waiting.NoSleep(viewer.apply_status_effect(applied_status_effect as Type));
         Waiting.Detach(viewer.emote("scream")); // INVOKE_ASYNC
-        to_chat(viewer, span_hypnophrase(I18n.T("Your mind is overcome! The painting leaves a mark on your psyche.")));
+        to_chat(viewer, span_hypnophrase(I18n.T(Tx.your_mind_is_overcome_the_painting_leave)));
     }
 
     // tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:56
@@ -57,7 +58,7 @@ public partial class obj_structure_sign_painting_eldritch : obj_structure_sign_p
         if (!Dm.truthy(user.can_block_magic(MAGIC_RESISTANCE_MOON)))
         {
             await user.add_mood_event("ripped_eldritch_painting", typeof(datum_mood_event_eldritch_painting));
-            to_chat(user, span_hypnophrase(I18n.T("There's an itch in your brain. It's laughing at you...")));
+            to_chat(user, span_hypnophrase(I18n.T(Tx.theres_an_itch_in_your_brain_its)));
         }
         qdel(this);
         return ITEM_INTERACT_SUCCESS;
@@ -83,9 +84,9 @@ public partial class obj_structure_sign_painting_eldritch : obj_structure_sign_p
     public virtual async DmTask examine_effects(mob_living_carbon examiner = null)
     {
         if (IS_HERETIC(examiner))
-            to_chat(examiner, span_notice(I18n.T("What an engrossing painting!")));
+            to_chat(examiner, span_notice(I18n.T(Tx.what_an_engrossing_painting)));
         else
-            to_chat(examiner, span_notice(I18n.T("What a strange painting...")));
+            to_chat(examiner, span_notice(I18n.T(Tx.what_a_strange_painting)));
         await DmTask.CompletedTask;
     }
 }
@@ -99,13 +100,13 @@ public partial class obj_structure_sign_painting_eldritch_weeping : obj_structur
     {
         if (!IS_HERETIC(examiner))
         {
-            to_chat(examiner, span_hypnophrase(I18n.T("Respite, for now....")));
+            to_chat(examiner, span_hypnophrase(I18n.T(Tx.respite_for_now)));
             Dm.remove(examiner.mob_mood.mood_events, "eldritch_weeping");
             await examiner.add_mood_event("weeping_withdrawal", typeof(datum_mood_event_eldritch_painting_weeping_withdrawal));
             return;
         }
 
-        to_chat(examiner, span_notice(I18n.T("Just gazing upon it clears your mind.")));
+        to_chat(examiner, span_notice(I18n.T(Tx.just_gazing_upon_it_clears_your_mind)));
         examiner.remove_status_effect(typeof(datum_status_effect_hallucination));
         await examiner.add_mood_event("heretic_eldritch_painting", typeof(datum_mood_event_eldritch_painting_weeping_heretic));
     }
@@ -123,10 +124,10 @@ public partial class obj_structure_sign_painting_eldritch_desire : obj_structure
         {
             // Gives them some nutrition
             await examiner.adjust_nutrition(50);
-            to_chat(examiner, span_warning(I18n.T("You feel a searing pain in your stomach!")));
+            to_chat(examiner, span_warning(I18n.T(Tx.you_feel_a_searing_pain_in_your)));
             await examiner.adjust_organ_loss(ORGAN_SLOT_STOMACH, 5);
-            to_chat(examiner, span_notice(I18n.T("You feel less hungry.")));
-            to_chat(examiner, span_warning(I18n.T("You should stockpile raw meat and organs, before you get hungry again.")));
+            to_chat(examiner, span_notice(I18n.T(Tx.you_feel_less_hungry)));
+            to_chat(examiner, span_warning(I18n.T(Tx.you_should_stockpile_raw_meat_and_organs)));
             await examiner.add_mood_event("respite_eldritch_hunger", typeof(datum_mood_event_eldritch_painting_desire_examine));
             return;
         }
@@ -147,8 +148,8 @@ public partial class obj_structure_sign_painting_eldritch_desire : obj_structure
             typeof(obj_item_bodypart_leg_right));
         var organ_or_bodypart_to_spawn = pick(random_bodypart_or_organ) as Type;
         Dm.@new(organ_or_bodypart_to_spawn, drop_location());
-        to_chat(examiner, span_notice(I18n.T("A piece of flesh crawls out of the painting and flops onto the floor.")));
-        to_chat(examiner, span_warning(I18n.T("The void screams!")));
+        to_chat(examiner, span_notice(I18n.T(Tx.a_piece_of_flesh_crawls_out_of)));
+        to_chat(examiner, span_warning(I18n.T(Tx.the_void_screams)));
         // Adds a negative mood event to our heretic
         await examiner.add_mood_event("heretic_eldritch_hunger", typeof(datum_mood_event_eldritch_painting_desire_heretic));
     }
@@ -173,14 +174,14 @@ public partial class obj_structure_sign_painting_eldritch_vines : obj_structure_
         if (!IS_HERETIC(examiner))
         {
             Dm.@new<datum_spacevine_controller>(get_turf(examiner), mutations, 0, 10);
-            to_chat(examiner, span_hypnophrase(I18n.T("You are transfixed for a moment by the vines on the painting.")));
-            to_chat(examiner, span_notice(I18n.T("You feel something writhing around you.")));
+            to_chat(examiner, span_hypnophrase(I18n.T(Tx.you_are_transfixed_for_a_moment_by)));
+            to_chat(examiner, span_notice(I18n.T(Tx.you_feel_something_writhing_around_you)));
             return;
         }
 
         var item_to_spawn = pick(items_to_spawn) as Type;
-        to_chat(examiner, span_notice(I18n.T("You are transfixed for a moment by the chaotic patterns the vines make.")));
-        to_chat(examiner, span_notice(I18n.T("You feel life coalesce and bloom beneath you.")));
+        to_chat(examiner, span_notice(I18n.T(Tx.you_are_transfixed_for_a_moment_by_2)));
+        to_chat(examiner, span_notice(I18n.T(Tx.you_feel_life_coalesce_and_bloom_beneath)));
         Dm.@new(item_to_spawn, examiner.drop_location());
         await examiner.add_mood_event("heretic_vines", typeof(datum_mood_event_eldritch_painting_heretic_vines));
     }
@@ -200,12 +201,12 @@ public partial class obj_structure_sign_painting_eldritch_beauty : obj_structure
 
         if (!IS_HERETIC(examiner))
         {
-            to_chat(examiner, span_hypnophrase(I18n.T("You are not yet pure.")));
+            to_chat(examiner, span_hypnophrase(I18n.T(Tx.you_are_not_yet_pure)));
             await examiner.easy_random_mutate(NEGATIVE + MINOR_NEGATIVE);
             return;
         }
 
-        to_chat(examiner, span_notice(I18n.T("Your imperfections are shed.")));
+        to_chat(examiner, span_notice(I18n.T(Tx.your_imperfections_are_shed)));
         await ((datum_reagents)examiner.reagents).add_reagent_list(reagents_to_add);
     }
 }
@@ -222,12 +223,12 @@ public partial class obj_structure_sign_painting_eldritch_rust : obj_structure_s
 
         if (!IS_HERETIC(examiner))
         {
-            to_chat(examiner, span_hypnophrase(I18n.T("You feel the rust. The rot.")));
+            to_chat(examiner, span_hypnophrase(I18n.T(Tx.you_feel_the_rust_the_rot)));
             await examiner.add_mood_event("rusted_examine", typeof(datum_mood_event_eldritch_painting_rust_examine));
             return;
         }
 
-        to_chat(examiner, span_notice(I18n.T("The painting fills you with resolve.")));
+        to_chat(examiner, span_notice(I18n.T(Tx.the_painting_fills_you_with_resolve)));
         await examiner.add_mood_event("rusted_examine", typeof(datum_mood_event_eldritch_painting_rust_heretic_examine));
     }
 }

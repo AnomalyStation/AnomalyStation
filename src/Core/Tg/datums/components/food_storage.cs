@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_food_storage;
 
 namespace Anomaly.Core.Tg;
 
@@ -82,19 +83,19 @@ public partial class datum_component_food_storage : datum_component
 
         if (inserted_item.w_class > minimum_weight_class)
         {
-            to_chat(user, span_warning(I18n.T("[] won't fit in [].", inserted_item, parent)));
+            to_chat(user, span_warning(I18n.T(Tx.wont_fit_in, inserted_item, parent)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!QDELETED(stored_item))
         {
-            to_chat(user, span_warning(I18n.T("There's something in [].", parent)));
+            to_chat(user, span_warning(I18n.T(Tx.theres_something_in, parent)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         user.visible_message(
-            span_notice(I18n.T("[] begins inserting [] into [].", user, inserted_item, parent)),
-            span_notice(I18n.T("You start to insert the [] into [].", inserted_item, parent))
+            span_notice(I18n.T(Tx.begins_inserting_into, user, inserted_item, parent)),
+            span_notice(I18n.T(Tx.you_start_to_insert_the_into, inserted_item, parent))
         );
 
         Waiting.Detach(insert_item(inserted_item, user));
@@ -117,8 +118,8 @@ public partial class datum_component_food_storage : datum_component
         if (!Dm.truthy(Waiting.NoSleep(food.can_interact(user))))
             return CLICK_ACTION_BLOCKING;
 
-        user.visible_message(span_notice(I18n.T("[] begins tearing at [].", user, parent)),
-            span_notice(I18n.T("You start to rip into [].", parent)));
+        user.visible_message(span_notice(I18n.T(Tx.begins_tearing_at, user, parent)),
+            span_notice(I18n.T(Tx.you_start_to_rip_into, parent)));
 
         Waiting.Detach(begin_remove_item(user));
         return CLICK_ACTION_SUCCESS;
@@ -137,12 +138,12 @@ public partial class datum_component_food_storage : datum_component
             return;
         if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(inserted_item)))
         {
-            to_chat(user, span_warning(I18n.T("You can't seem to insert [] into [].", inserted_item, parent)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_seem_to_insert_into, inserted_item, parent)));
             return;
         }
 
         atom food = (atom)parent;
-        to_chat(user, span_notice(I18n.T("You slip [] inside [].", inserted_item, parent)));
+        to_chat(user, span_notice(I18n.T(Tx.you_slip_inside, inserted_item, parent)));
         await inserted_item.forceMove(food);
         user.log_message(Dm.text("inserted [] into [].", inserted_item, parent), LOG_ATTACK);
         food.add_fingerprint(user);
@@ -163,7 +164,7 @@ public partial class datum_component_food_storage : datum_component
             return;
         if (QDELETED(stored_item))
         {
-            to_chat(user, span_warning(I18n.T("There's nothing in [].", parent)));
+            to_chat(user, span_warning(I18n.T(Tx.theres_nothing_in, parent)));
             return;
         }
         await remove_item(user);
@@ -176,10 +177,10 @@ public partial class datum_component_food_storage : datum_component
     public virtual async DmTask remove_item(mob user = null)
     {
         if (Dm.truthy(await user.put_in_hands(stored_item)))
-            user.visible_message(span_warning(I18n.T("[] slowly pulls [] out of [].", user, stored_item, parent)),
-                span_warning(I18n.T("You slowly pull [] out of [].", stored_item, parent)));
+            user.visible_message(span_warning(I18n.T(Tx.slowly_pulls_out_of, user, stored_item, parent)),
+                span_warning(I18n.T(Tx.you_slowly_pull_out_of, stored_item, parent)));
         else
-            stored_item.visible_message(span_warning(I18n.T("[] falls out of [].", stored_item, parent)));
+            stored_item.visible_message(span_warning(I18n.T(Tx.falls_out_of, stored_item, parent)));
 
         update_stored_item();
     }
@@ -216,7 +217,7 @@ public partial class datum_component_food_storage : datum_component
         if (prob(good_chance_of_discovery)) //finding the item, without biting it
         {
             discovered = TRUE;
-            to_chat(target, span_warning(I18n.T("It feels like there's something in []...!", parent)));
+            to_chat(target, span_warning(I18n.T(Tx.it_feels_like_theres_something_in, parent)));
         }
         else if (prob(bad_chance_of_discovery)) //finding the item, BY biting it
         {

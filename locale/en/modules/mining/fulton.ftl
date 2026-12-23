@@ -1,0 +1,17 @@
+it-has-use-remaining = It has { $a1 } use{ $a2 } remaining.
+it-is-not-linked-to-a-beacon = It is not linked to a beacon.
+it-is-linked-to = It is linked to { $a1 }.
+no-beacons = no beacons
+linked = linked!
+not-outdoors = not outdoors!
+unable-to-activate = unable to activate!
+is-not-safe-for-use-with-living = { $a1 } is not safe for use with living creatures, they wouldn't survive the trip back!
+not-safe = not safe!
+too-heavy = too heavy!
+attaching = attaching...
+you-are-being-extracted-stand-still-to = You are being extracted! Stand still to proceed.
+beacon-lost = beacon lost!
+extracting = extracting!
+not-linked = not linked!
+unable-to-deploy = unable to deploy!
+undeploying = undeploying...

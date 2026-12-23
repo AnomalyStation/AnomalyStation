@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_alien_adult_queen;
 
 namespace Anomaly.Core.Tg;
 
@@ -93,7 +94,7 @@ public partial class mob_living_carbon_alien_adult_royal_queen : mob_living_carb
     public override void set_name()
     {
         if (get_alien_type(typeof(mob_living_carbon_alien_adult_royal_queen), ignored: this) != null)
-            name = I18n.T("alien princess");
+            name = I18n.T(Tx.alien_princess);
         base.set_name();
     }
 }
@@ -106,7 +107,7 @@ public partial class datum_action_cooldown_alien_make_structure_lay_egg : datum_
     public override async DmTask<object> Activate(atom target = null)
     {
         object dot = await base.Activate(target);
-        owner.visible_message(span_alertalien(I18n.T("[] lays an egg!", owner)));
+        owner.visible_message(span_alertalien(I18n.T(Tx.lays_an_egg, owner)));
         return dot;
     }
 }
@@ -122,7 +123,7 @@ public partial class datum_action_cooldown_alien_promote : datum_action_cooldown
         await base.New(__extra);
         //not free
         if (promotion_plasma_cost != 0)
-            name = I18n.T("[] ([]P)", Dm.initial(this, (datum_action p) => p.name), promotion_plasma_cost);
+            name = I18n.T(Tx.p, Dm.initial(this, (datum_action p) => p.name), promotion_plasma_cost);
     }
 
     // tg: code/modules/mob/living/carbon/alien/adult/queen.dm:120
@@ -149,7 +150,7 @@ public partial class datum_action_cooldown_alien_promote : datum_action_cooldown
         obj_item_queen_promotion existing_promotion = Dm.locate<obj_item_queen_promotion>(owner.held_items);
         if (existing_promotion != null)
         {
-            to_chat(owner, span_noticealien(I18n.T("You discard [].", existing_promotion)));
+            to_chat(owner, span_noticealien(I18n.T(Tx.you_discard, existing_promotion)));
             await owner.temporarilyRemoveItemFromInventory(existing_promotion);
             qdel(existing_promotion);
             return TRUE;
@@ -157,18 +158,18 @@ public partial class datum_action_cooldown_alien_promote : datum_action_cooldown
 
         if (!Dm.truthy(owner.get_empty_held_indexes()))
         {
-            to_chat(owner, span_warning(I18n.T("You must have an empty hand before preparing the parasite.")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_must_have_an_empty_hand_before)));
             return FALSE;
         }
 
         obj_item_queen_promotion new_promotion = Dm.@new<obj_item_queen_promotion>(owner.loc);
         if (!Dm.truthy(await owner.put_in_hands(new_promotion, del_on_fail: TRUE)))
         {
-            to_chat(owner, span_noticealien(I18n.T("You fail to prepare a parasite.")));
+            to_chat(owner, span_noticealien(I18n.T(Tx.you_fail_to_prepare_a_parasite)));
             return FALSE;
         }
 
-        to_chat(owner, span_noticealien(I18n.T("Use [] on one of your children to promote her to a Praetorian!", new_promotion)));
+        to_chat(owner, span_noticealien(I18n.T(Tx.use_on_one_of_your_children_to, new_promotion)));
         return TRUE;
     }
 }
@@ -192,13 +193,13 @@ public partial class obj_item_queen_promotion : obj_item
 
         if (!isalienadult(to_promote) || isalienroyal(to_promote))
         {
-            to_chat(queen, span_noticealien(I18n.T("You may only use this with your adult, non-royal children!")));
+            to_chat(queen, span_noticealien(I18n.T(Tx.you_may_only_use_this_with_your)));
             return dot;
         }
 
         if (!Dm.truthy(await promotion.IsAvailable()))
         {
-            to_chat(queen, span_noticealien(I18n.T("You cannot promote a child right now!")));
+            to_chat(queen, span_noticealien(I18n.T(Tx.you_cannot_promote_a_child_right_now)));
             return dot;
         }
 
@@ -207,10 +208,10 @@ public partial class obj_item_queen_promotion : obj_item
 
         await queen.adjustPlasma(-promotion.promotion_plasma_cost);
 
-        to_chat(queen, span_noticealien(I18n.T("You have promoted [] to a Praetorian!", to_promote)));
+        to_chat(queen, span_noticealien(I18n.T(Tx.you_have_promoted_to_a_praetorian, to_promote)));
         to_promote.visible_message(
-            span_alertalien(I18n.T("[] begins to expand, twist and contort!", to_promote)),
-            span_noticealien(I18n.T("The queen has granted you a promotion to Praetorian!")));
+            span_alertalien(I18n.T(Tx.begins_to_expand_twist_and_contort, to_promote)),
+            span_noticealien(I18n.T(Tx.the_queen_has_granted_you_a_promotion)));
 
         mob_living_carbon_alien lucky_winner = to_promote as mob_living_carbon_alien;
         mob_living_carbon_alien_adult_royal_praetorian new_prae = Dm.@new<mob_living_carbon_alien_adult_royal_praetorian>(lucky_winner.loc);
@@ -222,7 +223,7 @@ public partial class obj_item_queen_promotion : obj_item
     // tg: code/modules/mob/living/carbon/alien/adult/queen.dm:195
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        to_chat(user, span_noticealien(I18n.T("You discard [].", this)));
+        to_chat(user, span_noticealien(I18n.T(Tx.you_discard, this)));
         qdel(this);
         return null;
     }
@@ -231,7 +232,7 @@ public partial class obj_item_queen_promotion : obj_item
     public override async DmTask<object> dropped(mob user = null, float? silent = null, params object[] __extra)
     {
         if (!Dm.truthy(silent))
-            to_chat(user, span_noticealien(I18n.T("You discard [].", this)));
+            to_chat(user, span_noticealien(I18n.T(Tx.you_discard, this)));
         return await base.dropped(user, silent, __extra);
     }
 }

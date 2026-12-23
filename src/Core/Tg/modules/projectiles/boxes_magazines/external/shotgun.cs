@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_boxes_magazines_external_shotgun;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,8 +39,8 @@ public partial class obj_item_ammo_box_magazine_m12g_donk : obj_item_ammo_box_ma
             return dot;
         if (!HAS_TRAIT(human_sniffer, TRAIT_ANOSMIA) && Dm.truthy(await human_sniffer.can_perform_action(this, NEED_DEXTERITY | NEED_HANDS | ALLOW_RESTING | FORBID_TELEKINESIS_REACH)))
         {
-            Dm.append(ref dot, span_notice(I18n.T("You scratch and sniff the stickers.")));
-            Dm.append(ref dot, span_warning(I18n.T("<i>Oh god, where did they pull this from, a landfill?</i>")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_scratch_and_sniff_the_stickers)));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.oh_god_where_did_they_pull_this)));
             await human_sniffer.add_mood_event("stink-pocket", typeof(datum_mood_event_disgusted));
         }
         return dot;

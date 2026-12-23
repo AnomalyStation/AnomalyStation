@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_food_dunkable;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,18 +46,18 @@ public partial class datum_element_dunkable : datum_element
             return NONE;
         if (!Dm.truthy(target.is_drainable()))
         {
-            to_chat(user, span_warning(I18n.T("[] is unable to be dunked in!", target)));
+            to_chat(user, span_warning(I18n.T(Tx.is_unable_to_be_dunked_in, target)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(Waiting.NoSleep(((datum_reagents)target.reagents).trans_to(source, Dm.num(dunk_amount), transferred_by: user)))) //if reagents were transferred, show the message
         {
-            to_chat(user, span_notice(I18n.T("You dunk \\the [] into \\the [].", target, target)));
+            to_chat(user, span_notice(I18n.T(Tx.you_dunk_into, target, target)));
             return ITEM_INTERACT_SUCCESS;
         }
         if (!Dm.truthy(((datum_reagents)target.reagents).total_volume))
-            to_chat(user, span_warning(I18n.T("[] is empty!", target)));
+            to_chat(user, span_warning(I18n.T(Tx.is_empty, target)));
         else
-            to_chat(user, span_warning(I18n.T("[] is full!", source)));
+            to_chat(user, span_warning(I18n.T(Tx.is_full, source)));
         return ITEM_INTERACT_BLOCKING;
     }
 }

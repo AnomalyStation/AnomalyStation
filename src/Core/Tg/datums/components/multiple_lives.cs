@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_multiple_lives;
 
 namespace Anomaly.Core.Tg;
 
@@ -84,7 +85,7 @@ public partial class datum_component_multiple_lives : datum_component
     {
         // SIGNAL_HANDLER
         if (isobserver(user) || source == user)
-            Dm.append(ref examine_list, I18n.T("[] [] [] extra lives left.", source.p_They(), source.p_have(), lives_left));
+            Dm.append(ref examine_list, I18n.T(Tx.extra_lives_left, source.p_They(), source.p_have(), lives_left));
     }
 
     // tg: code/datums/components/multiple_lives.dm:51  InheritComponent(datum/component/multiple_lives/new_comp, lives_left):

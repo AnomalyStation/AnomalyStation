@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_gamemodes_objective;
 
 namespace Anomaly.Core.Tg;
 
@@ -1235,7 +1236,7 @@ public partial class datum_objective_destroy : datum_objective
             target = new_target?.mind;
         }
         else
-            to_chat(admin, span_boldwarning(I18n.T("No active AIs with minds.")));
+            to_chat(admin, span_boldwarning(I18n.T(Tx.no_active_ais_with_minds)));
         update_explanation_text();
     }
 }

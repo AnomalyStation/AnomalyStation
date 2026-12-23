@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_restaurant__venue;
 
 namespace Anomaly.Core.Tg;
 
@@ -278,7 +279,7 @@ public partial class obj_machinery_restaurant_portal : obj_machinery
 
         if (!Dm.@in(((datum_venue)linked_venue).req_access, used_id.GetAccess()))
         {
-            to_chat(user, span_warning(I18n.T("This card lacks the access to change this venue's status.")));
+            to_chat(user, span_warning(I18n.T(Tx.this_card_lacks_the_access_to_change)));
             return null;
         }
 
@@ -295,7 +296,7 @@ public partial class obj_machinery_restaurant_portal : obj_machinery
 
         if (!Dm.truthy(await allowed__proc(user)))
         {
-            balloon_alert(user, I18n.T("insufficient access!"));
+            balloon_alert(user, I18n.T(Tx.insufficient_access));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -321,7 +322,7 @@ public partial class obj_machinery_restaurant_portal : obj_machinery
 
         turned_on_portal = WEAKREF(user) as datum_weakref;
 
-        balloon_alert(user, I18n.T("venue changed to []", chosen_venue.name));
+        balloon_alert(user, I18n.T(Tx.venue_changed_to, chosen_venue.name));
 
         if (Dm.truthy(linked_venue) && Dm.@in(this, ((datum_venue)linked_venue).restaurant_portals)) //We're already linked, unlink us.
         {
@@ -355,7 +356,7 @@ public partial class obj_machinery_restaurant_portal : obj_machinery
     {
         if (!Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("open the panel first!"));
+            balloon_alert(user, I18n.T(Tx.open_the_panel_first));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -373,7 +374,7 @@ public partial class obj_machinery_restaurant_portal : obj_machinery
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] Panel", Dm.truthy(panel_open) ? "Close" : "Open");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.panel, Dm.truthy(panel_open) ? "Close" : "Open");
             return CONTEXTUAL_SCREENTIP_SET;
         }
 

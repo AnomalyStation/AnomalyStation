@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_brainwashing_brainwashing;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,7 +46,7 @@ public static partial class GlobalProcs
             await brainwash_mind.add_antag_datum(brainwashed_datum);
         }
 
-        string begin_message = I18n.T(" has been brainwashed with the following objectives: ");
+        string begin_message = I18n.T(Tx.has_been_brainwashed_with_the_following);
         string obj_message = Dm.str(english_list(directives as DmList));
         string rendered = begin_message + obj_message;
         if (rendered.Length == 0 || ",:;.?!'-".IndexOf(rendered[^1]) < 0)
@@ -54,7 +55,7 @@ public static partial class GlobalProcs
         if (Dm.truthy(check_holidays(APRIL_FOOLS)))
         {
             // Note: most of the time you're getting brainwashed you're unconscious
-            await brainwash_victim.say(I18n.T("You son of a bitch! I'm in."), forced: "That son of a bitch! They're in. (April Fools)");
+            await brainwash_victim.say(I18n.T(Tx.you_son_of_a_bitch_im_in), forced: "That son of a bitch! They're in. (April Fools)");
         }
     }
 }
@@ -74,8 +75,8 @@ public partial class datum_antagonist_brainwashed : datum_antagonist
     // tg: code/modules/antagonists/brainwashing/brainwashing.dm:50
     public override async DmTask farewell()
     {
-        to_chat(owner, span_warning(I18n.T("Your mind suddenly clears...")));
-        to_chat(owner, Dm.text("<big>[]</big>", span_warning(Dm.text("<b>[]</b>", I18n.T("You feel the weight of the Directives disappear! You no longer have to obey them.")))));
+        to_chat(owner, span_warning(I18n.T(Tx.your_mind_suddenly_clears)));
+        to_chat(owner, Dm.text("<big>[]</big>", span_warning(Dm.text("<b>[]</b>", I18n.T(Tx.you_feel_the_weight_of_the_directives)))));
         if (owner.current != null)
         {
             mob_living owner_mob = owner.current as mob_living;

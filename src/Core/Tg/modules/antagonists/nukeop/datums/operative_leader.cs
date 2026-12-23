@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_nukeop_datums_operative_leader;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,10 +47,10 @@ public partial class datum_antagonist_nukeop_leader : datum_antagonist_nukeop
     public override async DmTask greet()
     {
         play_stinger();
-        to_chat(owner, Dm.text("<span class='warningplain'><B>[]</B></span>", I18n.T("You are the Syndicate [] for this mission. You are responsible for guiding your team.", title)));
-        to_chat(owner, Dm.text("<span class='warningplain'><B>[]</B></span>", I18n.T("If you feel you are not up to this task, trade your headset with another operative.")));
+        to_chat(owner, Dm.text("<span class='warningplain'><B>[]</B></span>", I18n.T(Tx.you_are_the_syndicate_for_this_mission, title)));
+        to_chat(owner, Dm.text("<span class='warningplain'><B>[]</B></span>", I18n.T(Tx.if_you_feel_you_are_not_up)));
         if (!Dm.truthy(config.Get(typeof(datum_config_entry_flag_disable_warops)))) /* CONFIG_GET(flag/disable_warops) */
-            to_chat(owner, Dm.text("<span class='warningplain'><B>[]</B></span>", I18n.T("In your hand you will find a special item capable of triggering a greater challenge for your team. Examine it carefully and consult with your fellow operatives before activating it.")));
+            to_chat(owner, Dm.text("<span class='warningplain'><B>[]</B></span>", I18n.T(Tx.in_your_hand_you_will_find_a)));
         await owner.announce_objectives();
     }
 

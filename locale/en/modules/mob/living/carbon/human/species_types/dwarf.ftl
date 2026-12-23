@@ -1,0 +1,17 @@
+dwarves-are-short-broad-humans-a-head = Dwarves are short, broad humans: a head shorter and a little wider than most, with heavy bones, thick skin and a stomach that takes anything. They walk slower, climb slower and tire faster, but they shrug off blows, poisons and hard work.
+dwarves-are-a-stout-offshoot-of-humanity = Dwarves are a stout offshoot of humanity, bred short and broad by generations of deep mining. Tough, hardy and good with their hands, they are short of breath and short of leg.
+the-dwarves-trace-their-line-to-the = The dwarves trace their line to the first delvers of the Ferric Belt, a ring of iron-rich asteroids worked by hand long before the corporations brought drills. Generations in low tunnels and thin air made the delvers short, broad and stubborn, and the gene-clinics of the mining colonies made sure their children stayed that way.
+a-delver-colony-lives-by-its-seams = A delver colony lives by its seams. Its families keep long records of every vein they opened and every debt they are owed, and a delver who forgets a grudge is thought to have forgotten his family. Beards are worn by all, and kept long; losing one is a disgrace.
+nanotrasen-hires-dwarves-gladly-they-dig = Nanotrasen hires dwarves gladly: they dig faster, eat what they are given and complain only to each other. Station crews learn quickly that a dwarf works best with a mug of ale in reach, and worst when sober.
+stout-frame = Stout Frame
+dwarves-take-10-less-brute-and-burn = Dwarves take 10% less brute and burn damage after armour, half as much toxin damage, and stay knocked down a quarter less.
+delvers-hands = Delver's Hands
+dwarves-work-15-faster-with-tools-welder = Dwarves work 15% faster with tools: welders, wrenches, crowbars, pickaxes and drills.
+subterranean-diet = Subterranean Diet
+dwarves-have-strong-stomachs-food-off-th = Dwarves have strong stomachs: food off the floor makes them neither sick nor disgusted, and raw or gross food tastes fine.
+short = Short
+dwarves-are-short-enough-to-walk-under = Dwarves are short enough to walk under tables, but take half as long again to climb onto anything else.
+short-legs = Short Legs
+dwarves-move-10-slower-and-push-off = Dwarves move 10% slower, and push off 40% slower when floating in zero gravity.
+short-of-breath = Short of Breath
+dwarves-take-35-more-suffocation-damage = Dwarves take 35% more suffocation damage, 12% more stamina damage while sober, and get hungry 20% faster.

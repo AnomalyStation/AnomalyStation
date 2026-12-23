@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_supplypod_beacon;
 
 namespace Anomaly.Core.Tg;
 
@@ -77,11 +78,11 @@ public partial class obj_item_supplypod_beacon : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("It looks like it has a few anchoring bolts.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_looks_like_it_has_a_few)));
         if (express_console == null)
-            Dm.append(ref dot, span_notice(I18n.T("[] is not currently linked to an Express Supply console.", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.is_not_currently_linked_to_an_express, this)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("Alt-click to unlink it from the Express Supply console.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_unlink_it_from_the)));
         return dot;
     }
 
@@ -129,7 +130,7 @@ public partial class obj_item_supplypod_beacon : obj_item
         update_status(SP_LINKED);
         if (Dm.truthy(express_console.using_beacon))
             update_status(SP_READY);
-        to_chat(user, span_notice(I18n.T("[] linked to [].", this, C)));
+        to_chat(user, span_notice(I18n.T(Tx.linked_to, this, C)));
     }
 
     // tg: code/modules/cargo/supplypod_beacon.dm:101
@@ -137,7 +138,7 @@ public partial class obj_item_supplypod_beacon : obj_item
     {
         if (express_console == null)
         {
-            to_chat(user, span_alert(I18n.T("There is no linked console.")));
+            to_chat(user, span_alert(I18n.T(Tx.there_is_no_linked_console)));
             return CLICK_ACTION_BLOCKING;
         }
         unlink_console();

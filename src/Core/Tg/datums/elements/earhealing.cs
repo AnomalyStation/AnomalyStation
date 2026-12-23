@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_earhealing;
 
 namespace Anomaly.Core.Tg;
 
@@ -118,8 +119,8 @@ public partial class datum_component_wearertargeting_earprotection : datum_compo
     public virtual void get_examine_tags(atom source = null, mob user = null, DmList examine_list = null)
     {
         if (Dm.eq(protection_amount, EAR_PROTECTION_NORMAL))
-            examine_list["sound-proof"] = I18n.T("It protects the ears from flashbangs and other loud noises.");
+            examine_list["sound-proof"] = I18n.T(Tx.it_protects_the_ears_from_flashbangs_and);
         else if (protection_amount >= EAR_PROTECTION_HEAVY)
-            examine_list["sound-proof"] = I18n.T("It provides [] protection against flashbangs and other loud noises.", Dm.eq(protection_amount, EAR_PROTECTION_FULL) ? "full" : "heavy");
+            examine_list["sound-proof"] = I18n.T(Tx.it_provides_protection_against_flashbang, Dm.eq(protection_amount, EAR_PROTECTION_FULL) ? "full" : "heavy");
     }
 }

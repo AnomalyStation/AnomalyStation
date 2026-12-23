@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_withdrawal_generic_addictions;
 
 namespace Anomaly.Core.Tg;
 
@@ -173,7 +174,7 @@ public partial class datum_addiction_maintenance_drugs : datum_addiction
         mob_living_carbon_human affected_human = (mob_living_carbon_human)affected_carbon;
         if (affected_human.gender == MALE)
         {
-            to_chat(affected_human, span_warning(I18n.T("Your chin itches.")));
+            to_chat(affected_human, span_warning(I18n.T(Tx.your_chin_itches)));
             affected_human.set_facial_hairstyle("Beard (Full)", update: TRUE);
         }
         //Only like gross food
@@ -191,7 +192,7 @@ public partial class datum_addiction_maintenance_drugs : datum_addiction
         await base.withdrawal_enters_stage_3(affected_carbon);
         if (!ishuman(affected_carbon))
             return;
-        to_chat(affected_carbon, span_warning(I18n.T("You feel yourself adapt to the darkness.")));
+        to_chat(affected_carbon, span_warning(I18n.T(Tx.you_feel_yourself_adapt_to_the_darkness)));
         ADD_TRAIT(affected_carbon, TRAIT_NIGHT_VISION, type);
     }
 
@@ -358,7 +359,7 @@ public partial class datum_addiction_medicine : datum_addiction
             return;
         }
 
-        to_chat(affected_carbon, span_warning(I18n.T("You feel a dull pain in your [].", organ.name)));
+        to_chat(affected_carbon, span_warning(I18n.T(Tx.you_feel_a_dull_pain_in_your, organ.name)));
     }
 
     // tg: code/modules/reagents/withdrawal/generic_addictions.dm:270

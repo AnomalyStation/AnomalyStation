@@ -1,0 +1,10 @@
+slowly-peeks-up-from-the-ground = { $a1 } slowly peeks up from the ground...
+you-stop-hiding = You stop hiding.
+scurries-to-the-ground = { $a1 } scurries to the ground!
+you-are-now-hiding = You are now hiding.
+hunter = Hunter
+hunters-are-the-most-agile-caste-tasked = Hunters are the most agile caste, tasked with hunting for hosts. They are faster than a human and can even pounce, but are not much tougher than a drone.
+sentinel = Sentinel
+sentinels-are-tasked-with-protecting-the = Sentinels are tasked with protecting the hive. With their ranged spit, invisibility, and high health, they make formidable guardians and acceptable secondhand hunters.
+drone = Drone
+drones-are-the-weakest-and-slowest-of = Drones are the weakest and slowest of the castes, but can grow into a praetorian and then queen if no queen exists, and are vital to maintaining a hive with their resin secretion abilities.

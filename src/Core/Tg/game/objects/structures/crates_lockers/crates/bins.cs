@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_crates_lockers_crates_bins;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,7 +51,7 @@ public partial class obj_structure_closet_crate_bin : obj_structure_closet_crate
         if (!(tool is obj_item_storage_bag_trash) || !Dm.truthy(opened))
             return await base.item_interaction(user, tool, modifiers, __extra);
         obj_item_storage_bag_trash garbage_bag = (obj_item_storage_bag_trash)tool;
-        to_chat(user, span_notice(I18n.T("You fill the bag.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_fill_the_bag)));
         foreach (obj_item garbage in Dm.each<obj_item>(contents.Copy()))
             garbage_bag.atom_storage?.attempt_insert(garbage, user, TRUE);
         do_animate();
@@ -85,7 +86,7 @@ public partial class obj_structure_closet_crate_bin : obj_structure_closet_crate
 
         items_to_sweep.Cut();
 
-        to_chat(user, span_notice(I18n.T("You sweep the pile of garbage into [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_sweep_the_pile_of_garbage_into, this)));
         playsound(broom.loc, Dm.resource("sound/items/weapons/thudswoosh.ogg"), 30, TRUE, -1);
     }
 }

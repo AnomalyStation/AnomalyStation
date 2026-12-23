@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_exports_large_objects;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class datum_export_crate : datum_export
         notes ??= TRUE;
         object dot = base.total_printout(ex, notes);
         if (Dm.truthy(dot) && Dm.truthy(notes))
-            dot = Dm.add(dot, I18n.T(" Thanks for participating in Nanotrasen Crates Recycling Program."));
+            dot = Dm.add(dot, I18n.T(Tx.thanks_for_participating_in_nanotrasen_c));
         return dot;
     }
 }

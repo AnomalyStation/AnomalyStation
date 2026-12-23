@@ -1,0 +1,9 @@
+you-remove-the-blackbox-from-the-tapes = You remove the blackbox from { $a1 }. The tapes stop spinning.
+it-seems-that-the-blackbox-is-missing = It seems that the blackbox is missing...
+theres-already-a-blackbox-in = There's already a blackbox in \the { $a1 }.
+is-stuck-to-your-hand = { $a1 } is stuck to your hand!
+clicks-into = { $a1 } clicks { $a2 } into { $a3 }!
+you-press-the-device-into-and-it = You press the device into { $a1 }, and it clicks into place. The tapes begin spinning again.
+calibrating-estimated-wait-time-minutes = Calibrating... Estimated wait time: { $a1 } minutes.
+this-is-an-automated-message-system-cali = This is an automated message. System calibration started at { $a1 } (PT: { $a2 }).
+its-still-calibrating = It's still calibrating.

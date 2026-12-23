@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_slapcrafting;
 
 namespace Anomaly.Core.Tg;
 
@@ -146,12 +147,12 @@ public partial class datum_element_slapcrafting : datum_element
         datum_crafting_recipe chosen = final_recipe as datum_crafting_recipe;
         Type final_result = chosen.result;
 
-        to_chat(user, span_notice(I18n.T("You start crafting \\a []...", Dm.initial(final_result, (atom a) => a.name))));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_crafting, Dm.initial(final_result, (atom a) => a.name))));
 
         object error_string = await craft_sheet.construct_item(user, chosen);
 
         if (istext(error_string))
-            to_chat(user, span_warning(I18n.T("Crafting failed[]", error_string)));
+            to_chat(user, span_warning(I18n.T(Tx.crafting_failed, error_string)));
     }
 
     /// Alerts any examiners to the recipe, if they wish to know more.
@@ -170,10 +171,10 @@ public partial class datum_element_slapcrafting : datum_element
             if (Dm.@in(result_name, already_used_names))
                 continue;
             Dm.append(ref already_used_names, result_name);
-            Dm.append(ref string_results, Dm.list(I18n.T("\\a []", result_name)));
+            Dm.append(ref string_results, Dm.list(I18n.T(Tx.text, result_name)));
         }
 
-        examine_list["crafting component"] = I18n.T("You think [] could be used to make []! Examine again to look at the details...", source, english_list(string_results));
+        examine_list["crafting component"] = I18n.T(Tx.you_think_could_be_used_to_make, source, english_list(string_results));
     }
 
     /// Alerts any examiners to the details of the recipe.
@@ -204,7 +205,7 @@ public partial class datum_element_slapcrafting : datum_element
 
         Type result = Dm.initial(cur_recipe_path, (datum_crafting_recipe r) => r.result) as Type;
 
-        to_chat(user, span_notice(I18n.T("You could craft \\a [] by applying one of these items to it!", Dm.initial(result, (atom a) => a.name))));
+        to_chat(user, span_notice(I18n.T(Tx.you_could_craft_by_applying_one_of, Dm.initial(result, (atom a) => a.name))));
 
         // Gotta instance it to copy the lists over.
         datum_crafting_recipe cur_recipe = Dm.@new(cur_recipe_path) as datum_crafting_recipe;
@@ -241,7 +242,7 @@ public partial class datum_element_slapcrafting : datum_element
         // If we did find ingredients then add them onto the list.
         if (Dm.truthy(Dm.length(string_ingredient_list)))
         {
-            to_chat(user, span_boldnotice(I18n.T("Extra Ingredients:")));
+            to_chat(user, span_boldnotice(I18n.T(Tx.extra_ingredients)));
             to_chat(user, boxed_message(span_notice(string_ingredient_list)));
         }
 
@@ -259,7 +260,7 @@ public partial class datum_element_slapcrafting : datum_element
 
         if (Dm.truthy(Dm.length(tool_list)))
         {
-            to_chat(user, span_boldnotice(I18n.T("Required Tools:")));
+            to_chat(user, span_boldnotice(I18n.T(Tx.required_tools)));
             to_chat(user, boxed_message(span_notice(tool_list)));
         }
 

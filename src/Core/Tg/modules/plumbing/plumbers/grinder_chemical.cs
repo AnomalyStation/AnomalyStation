@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_plumbing_plumbers_grinder_chemical;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class obj_machinery_plumbing_grinder_chemical : obj_machinery_plu
     {
         object dot = await base.examine(user, __extra);
 
-        Dm.append(ref dot, span_notice(I18n.T("Use empty hand to change operation mode. Currently []", Dm.truthy(grinding) ? "Grinding" : "Juicing")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.use_empty_hand_to_change_operation_mode, Dm.truthy(grinding) ? "Grinding" : "Juicing")));
         return dot;
     }
 
@@ -93,11 +94,11 @@ public partial class obj_machinery_plumbing_grinder_chemical : obj_machinery_plu
         {
             if (!Dm.truthy(anchored))
             {
-                to_chat(user, span_warning(I18n.T("Anchor first to start [].", Dm.truthy(grinding) ? "grind" : "juice")));
+                to_chat(user, span_warning(I18n.T(Tx.anchor_first_to_start, Dm.truthy(grinding) ? "grind" : "juice")));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            to_chat(user, span_notice(I18n.T("You dump items from [] into the grinder.", tool)));
+            to_chat(user, span_notice(I18n.T(Tx.you_dump_items_from_into_the_grinder, tool)));
             foreach (obj_item obj_item in Dm.each<obj_item>(tool.contents))
                 await blend(obj_item);
             return ITEM_INTERACT_SUCCESS;
@@ -107,11 +108,11 @@ public partial class obj_machinery_plumbing_grinder_chemical : obj_machinery_plu
             string action = Dm.text("[]", Dm.truthy(grinding) ? "grind" : "juice");
             if (!Dm.truthy(anchored))
             {
-                to_chat(user, span_warning(I18n.T("Anchor first to star [].", action)));
+                to_chat(user, span_warning(I18n.T(Tx.anchor_first_to_star, action)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            to_chat(user, span_notice(I18n.T("You attempt to [] [].", action, tool)));
+            to_chat(user, span_notice(I18n.T(Tx.you_attempt_to, action, tool)));
             await blend(tool);
             return ITEM_INTERACT_SUCCESS;
         }

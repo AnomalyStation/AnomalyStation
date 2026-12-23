@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_crates_lockers_crates_secure;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,7 +41,7 @@ public partial class obj_structure_closet_crate_secure : obj_structure_closet_cr
     {
         if (user != null)
         {
-            to_chat(user, span_danger(I18n.T("The crate's anti-tamper system activates!")));
+            to_chat(user, span_danger(I18n.T(Tx.the_crates_anti_tamper_system_activates)));
             log_bomber(user, "has detonated a", this);
         }
         await dump_contents();

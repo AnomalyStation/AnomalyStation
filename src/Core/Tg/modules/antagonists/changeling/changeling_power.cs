@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_changeling_power;
 
 namespace Anomaly.Core.Tg;
 
@@ -63,7 +64,7 @@ public partial class datum_action_changeling : datum_action
             return FALSE;
         if (Dm.truthy(disabled_by_fire) && Dm.truthy(user.fire_stacks) && Dm.truthy(user.on_fire))
         {
-            user.balloon_alert(user, I18n.T("on fire!"));
+            user.balloon_alert(user, I18n.T(Tx.on_fire));
             return FALSE;
         }
         datum_antagonist_changeling changeling = IS_CHANGELING(user) as datum_antagonist_changeling;
@@ -100,27 +101,27 @@ public partial class datum_action_changeling : datum_action
         datum_antagonist_changeling changeling = IS_CHANGELING(user) as datum_antagonist_changeling;
         if (changeling.chem_charges < chemical_cost)
         {
-            user.balloon_alert(user, I18n.T("needs [] chemicals!", chemical_cost));
+            user.balloon_alert(user, I18n.T(Tx.needs_chemicals, chemical_cost));
             return FALSE;
         }
         if (changeling.absorbed_count < req_dna)
         {
-            user.balloon_alert(user, I18n.T("needs [] dna sample\\s!", req_dna));
+            user.balloon_alert(user, I18n.T(Tx.needs_dna_sample, req_dna));
             return FALSE;
         }
         if (changeling.true_absorbs < req_absorbs)
         {
-            user.balloon_alert(user, I18n.T("needs [] absorption\\s!", req_absorbs));
+            user.balloon_alert(user, I18n.T(Tx.needs_absorption, req_absorbs));
             return FALSE;
         }
         if (req_stat < Dm.num(IS_UNCONSCIOUS_OR_CRIT(user)) || (req_stat == STABLE && IS_UNCONSCIOUS(user)))
         {
-            user.balloon_alert(user, I18n.T("incapacitated!"));
+            user.balloon_alert(user, I18n.T(Tx.incapacitated));
             return FALSE;
         }
         if (HAS_TRAIT(user, TRAIT_DEATHCOMA) && !Dm.truthy(ignores_fakedeath))
         {
-            user.balloon_alert(user, I18n.T("playing dead!"));
+            user.balloon_alert(user, I18n.T(Tx.playing_dead));
             return FALSE;
         }
         return TRUE;
@@ -135,7 +136,7 @@ public partial class datum_action_changeling : datum_action
             return FALSE;
         if (Dm.truthy(req_human) && HAS_TRAIT(user, TRAIT_LESSER_HUMANOID))
         {
-            user.balloon_alert(user, I18n.T("become human!"));
+            user.balloon_alert(user, I18n.T(Tx.become_human));
             return FALSE;
         }
         return TRUE;

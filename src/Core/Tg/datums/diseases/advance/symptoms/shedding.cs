@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_shedding;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class datum_symptom_shedding : datum_symptom
 
         mob_living affected_living = disease.affected_mob;
         if (prob(base_message_chance))
-            to_chat(affected_living, span_warning(I18n.T(Dm.str(pick(Dm.list("Your scalp itches.", "Your skin feels flaky."))))));
+            to_chat(affected_living, span_warning(Dm.str(pick(Dm.list(I18n.T(Tx.your_scalp_itches), I18n.T(Tx.your_skin_feels_flaky))))));
         if (ishuman(affected_living))
         {
             mob_living_carbon_human affected_human = (mob_living_carbon_human)affected_living;
@@ -41,7 +42,7 @@ public partial class datum_symptom_shedding : datum_symptom
             {
                 if ((Dm.eq(affected_human.hairstyle, "Bald")) && (!Dm.eq(affected_human.hairstyle, "Balding Hair")))
                 {
-                    to_chat(affected_human, span_warning(I18n.T("Your hair starts to fall out in clumps...")));
+                    to_chat(affected_human, span_warning(I18n.T(Tx.your_hair_starts_to_fall_out_in)));
                     _addtimer(Dm.@new<datum_callback>(this, nameof(baldify), affected_human, FALSE), 5 * SECONDS, file: "code/datums/diseases/advance/symptoms/shedding.dm", line: 41);
                 }
             }
@@ -50,9 +51,9 @@ public partial class datum_symptom_shedding : datum_symptom
                 if ((!Dm.eq(affected_human.facial_hairstyle, "Shaved")) || (!Dm.eq(affected_human.hairstyle, "Bald")))
                 {
                     if (Dm.eq(affected_human.hairstyle, "Balding Hair"))
-                        to_chat(affected_human, span_warning(I18n.T("The little hair you have left starts to fall out in clumps...")));
+                        to_chat(affected_human, span_warning(I18n.T(Tx.the_little_hair_you_have_left_starts)));
                     else
-                        to_chat(affected_human, span_warning(I18n.T("Your hair starts to fall out in clumps...")));
+                        to_chat(affected_human, span_warning(I18n.T(Tx.your_hair_starts_to_fall_out_in)));
                     _addtimer(Dm.@new<datum_callback>(this, nameof(baldify), affected_human, TRUE), 3 * SECONDS, file: "code/datums/diseases/advance/symptoms/shedding.dm", line: 49);
                 }
             }

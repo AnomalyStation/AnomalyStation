@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_flasher;
 
 namespace Anomaly.Core.Tg;
 
@@ -94,13 +95,13 @@ public partial class obj_machinery_flasher : obj_machinery
             return NONE;
         if (bulb != null)
         {
-            to_chat(user, span_warning(I18n.T("A flashbulb is already installed in []!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.a_flashbulb_is_already_installed_in, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             return ITEM_INTERACT_BLOCKING;
-        user.visible_message(span_notice(I18n.T("[] installs [] into [].", user, tool, this)),
-            span_notice(I18n.T("You install [] into [].", tool, this)));
+        user.visible_message(span_notice(I18n.T(Tx.installs_into, user, tool, this)),
+            span_notice(I18n.T(Tx.you_install_into, tool, this)));
         power_change();
         return ITEM_INTERACT_SUCCESS;
     }
@@ -111,10 +112,10 @@ public partial class obj_machinery_flasher : obj_machinery
         add_fingerprint(user);
         if (bulb == null)
             return NONE;
-        user.visible_message(span_notice(I18n.T("[] begins to disconnect []'s flashbulb.", user, this)), span_notice(I18n.T("You begin to disconnect []'s flashbulb...", this)));
+        user.visible_message(span_notice(I18n.T(Tx.begins_to_disconnect_s_flashbulb, user, this)), span_notice(I18n.T(Tx.you_begin_to_disconnect_s_flashbulb, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 30, volume: 50)) || bulb == null)
             return ITEM_INTERACT_BLOCKING;
-        user.visible_message(span_notice(I18n.T("[] disconnects []'s flashbulb!", user, this)), span_notice(I18n.T("You disconnect []'s flashbulb.", this)));
+        user.visible_message(span_notice(I18n.T(Tx.disconnects_s_flashbulb, user, this)), span_notice(I18n.T(Tx.you_disconnect_s_flashbulb, this)));
         await bulb.forceMove(loc);
         power_change();
         return ITEM_INTERACT_SUCCESS;
@@ -126,13 +127,13 @@ public partial class obj_machinery_flasher : obj_machinery
         add_fingerprint(user);
         if (bulb != null)
         {
-            to_chat(user, span_warning(I18n.T("Remove a flashbulb from [] first!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.remove_a_flashbulb_from_first, this)));
             return ITEM_INTERACT_BLOCKING;
         }
-        to_chat(user, span_notice(I18n.T("You start unsecuring the flasher frame...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_unsecuring_the_flasher_frame)));
         if (!Dm.truthy(await tool.use_tool(this, user, 40, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
-        to_chat(user, span_notice(I18n.T("You unsecure the flasher frame.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_unsecure_the_flasher_frame)));
         await deconstruct(TRUE);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -280,7 +281,7 @@ public partial class obj_machinery_flasher_portable : obj_machinery_flasher
         tool.play_tool_sound(this, 100);
         if (!Dm.truthy(anchored) && !Dm.truthy(isinspace()))
         {
-            to_chat(user, span_notice(I18n.T("[] is now secured.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.is_now_secured, this)));
             add_overlay(Dm.text("[]-s", base_icon_state));
             await set_anchored(TRUE);
             power_change();
@@ -288,7 +289,7 @@ public partial class obj_machinery_flasher_portable : obj_machinery_flasher
             return ITEM_INTERACT_SUCCESS;
         }
 
-        to_chat(user, span_notice(I18n.T("[] can now be moved.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.can_now_be_moved, this)));
         cut_overlays();
         await set_anchored(FALSE);
         power_change();
@@ -308,7 +309,7 @@ public partial class obj_item_wallframe_flasher : obj_item_wallframe
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(dot, span_notice(I18n.T("Its channel ID is '[]'.", id)));
+        Dm.append(dot, span_notice(I18n.T(Tx.its_channel_id_is, id)));
         return dot;
     }
 

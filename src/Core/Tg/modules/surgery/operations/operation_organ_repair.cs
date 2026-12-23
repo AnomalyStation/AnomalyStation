@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_organ_repair;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class datum_surgery_operation_organ_repair : datum_surgery_operat
         if (Dm.truthy(Dm.bitand(operation_flags, OPERATION_LOOPING)))
             repeatable = TRUE; // if it's looping it would necessitate being repeatable
         if (!Dm.truthy(repeatable))
-            desc = Dm.text("[][]", desc, I18n.T(" This procedure can only be performed once per organ."));
+            desc = Dm.text("[][]", desc, I18n.T(Tx.this_procedure_can_only_be_performed_onc));
     }
 
     // tg: code/modules/surgery/operations/operation_organ_repair.dm:24
@@ -40,7 +41,7 @@ public partial class datum_surgery_operation_organ_repair : datum_surgery_operat
     {
         object dot = base.all_required_strings();
         if (!Dm.truthy(repeatable))
-            Dm.append(ref dot, I18n.T("the organ must be moderately damaged"));
+            Dm.append(ref dot, I18n.T(Tx.the_organ_must_be_moderately_damaged));
         return dot;
     }
 
@@ -49,7 +50,7 @@ public partial class datum_surgery_operation_organ_repair : datum_surgery_operat
     {
         object dot = base.all_blocked_strings();
         if (!Dm.truthy(repeatable))
-            Dm.append(ref dot, I18n.T("the organ must not have been surgically repaired prior"));
+            Dm.append(ref dot, I18n.T(Tx.the_organ_must_not_have_been_surgically));
         return dot;
     }
 
@@ -81,10 +82,10 @@ public partial class datum_surgery_operation_organ_repair_lobectomy : datum_surg
         display_results(
             surgeon,
             organ.owner,
-            span_notice(I18n.T("You begin to make an incision in []'s lungs...", FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] begins to make an incision in [].", surgeon, FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] begins to make an incision in [].", surgeon, FORMAT_ORGAN_OWNER(organ))));
-        await display_pain(organ.owner, I18n.T("You feel a stabbing pain in your chest!"));
+            span_notice(I18n.T(Tx.you_begin_to_make_an_incision_in, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.begins_to_make_an_incision_in, surgeon, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.begins_to_make_an_incision_in, surgeon, FORMAT_ORGAN_OWNER(organ))));
+        await display_pain(organ.owner, I18n.T(Tx.you_feel_a_stabbing_pain_in_your));
     }
 
     // tg: code/modules/surgery/operations/operation_organ_repair.dm:74
@@ -95,9 +96,9 @@ public partial class datum_surgery_operation_organ_repair_lobectomy : datum_surg
         display_results(
             surgeon,
             organ.owner,
-            span_notice(I18n.T("You successfully excise []'s most damaged lobe.", FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] successfully excises []'s most damaged lobe.", surgeon, FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] successfully excises []'s most damaged lobe.", surgeon, FORMAT_ORGAN_OWNER(organ))));
+            span_notice(I18n.T(Tx.you_successfully_excise_s_most_damaged_l, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.successfully_excises_s_most_damaged_lobe, surgeon, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.successfully_excises_s_most_damaged_lobe, surgeon, FORMAT_ORGAN_OWNER(organ))));
         return dot;
     }
 
@@ -111,10 +112,10 @@ public partial class datum_surgery_operation_organ_repair_lobectomy : datum_surg
         display_results(
             surgeon,
             organ.owner,
-            span_warning(I18n.T("You screw up, failing to excise []'s damaged lobe!", FORMAT_ORGAN_OWNER(organ))),
-            span_warning(I18n.T("[] screws up!", surgeon)),
-            span_warning(I18n.T("[] screws up!", surgeon)));
-        await display_pain(organ.owner, I18n.T("You feel a sharp stab in your chest; the wind is knocked out of you and it hurts to catch your breath!"));
+            span_warning(I18n.T(Tx.you_screw_up_failing_to_excise_s, FORMAT_ORGAN_OWNER(organ))),
+            span_warning(I18n.T(Tx.screws_up, surgeon)),
+            span_warning(I18n.T(Tx.screws_up, surgeon)));
+        await display_pain(organ.owner, I18n.T(Tx.you_feel_a_sharp_stab_in_your));
     }
 }
 
@@ -128,10 +129,10 @@ public partial class datum_surgery_operation_organ_repair_hepatectomy : datum_su
         display_results(
             surgeon,
             organ.owner,
-            span_notice(I18n.T("You begin to cut out a damaged piece of []'s liver...", FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] begins to make an incision in [].", surgeon, FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] begins to make an incision in [].", surgeon, FORMAT_ORGAN_OWNER(organ))));
-        await display_pain(organ.owner, I18n.T("Your abdomen burns in horrific stabbing pain!"));
+            span_notice(I18n.T(Tx.you_begin_to_cut_out_a_damaged, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.begins_to_make_an_incision_in, surgeon, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.begins_to_make_an_incision_in, surgeon, FORMAT_ORGAN_OWNER(organ))));
+        await display_pain(organ.owner, I18n.T(Tx.your_abdomen_burns_in_horrific_stabbing));
     }
 
     // tg: code/modules/surgery/operations/operation_organ_repair.dm:137
@@ -142,10 +143,10 @@ public partial class datum_surgery_operation_organ_repair_hepatectomy : datum_su
         display_results(
             surgeon,
             organ.owner,
-            span_notice(I18n.T("You successfully remove the damaged part of []'s liver.", FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] successfully removes the damaged part of []'s liver.", surgeon, FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] successfully removes the damaged part of []'s liver.", surgeon, FORMAT_ORGAN_OWNER(organ))));
-        await display_pain(organ.owner, I18n.T("The pain receeds slightly!"));
+            span_notice(I18n.T(Tx.you_successfully_remove_the_damaged_part, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.successfully_removes_the_damaged_part_of, surgeon, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.successfully_removes_the_damaged_part_of, surgeon, FORMAT_ORGAN_OWNER(organ))));
+        await display_pain(organ.owner, I18n.T(Tx.the_pain_receeds_slightly));
         return dot;
     }
 
@@ -157,10 +158,10 @@ public partial class datum_surgery_operation_organ_repair_hepatectomy : datum_su
         display_results(
             surgeon,
             organ.owner,
-            span_warning(I18n.T("You cut the wrong part of []'s liver!", FORMAT_ORGAN_OWNER(organ))),
-            span_warning(I18n.T("[] cuts the wrong part of []'s liver!", surgeon, FORMAT_ORGAN_OWNER(organ))),
-            span_warning(I18n.T("[] cuts the wrong part of []'s liver!", surgeon, FORMAT_ORGAN_OWNER(organ))));
-        await display_pain(organ.owner, I18n.T("The pain in your abdomen intensifies!"));
+            span_warning(I18n.T(Tx.you_cut_the_wrong_part_of_s, FORMAT_ORGAN_OWNER(organ))),
+            span_warning(I18n.T(Tx.cuts_the_wrong_part_of_s_liver, surgeon, FORMAT_ORGAN_OWNER(organ))),
+            span_warning(I18n.T(Tx.cuts_the_wrong_part_of_s_liver, surgeon, FORMAT_ORGAN_OWNER(organ))));
+        await display_pain(organ.owner, I18n.T(Tx.the_pain_in_your_abdomen_intensifies));
     }
 }
 
@@ -174,10 +175,10 @@ public partial class datum_surgery_operation_organ_repair_coronary_bypass : datu
         display_results(
             surgeon,
             organ.owner,
-            span_notice(I18n.T("You begin to graft a bypass onto []'s heart...", FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] begins to graft a bypass onto []'s heart.", surgeon, FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] begins to graft a bypass onto []'s heart.", surgeon, FORMAT_ORGAN_OWNER(organ))));
-        await display_pain(organ.owner, I18n.T("The pain in your chest is unbearable! You can barely take it anymore!"));
+            span_notice(I18n.T(Tx.you_begin_to_graft_a_bypass_onto, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.begins_to_graft_a_bypass_onto_s, surgeon, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.begins_to_graft_a_bypass_onto_s, surgeon, FORMAT_ORGAN_OWNER(organ))));
+        await display_pain(organ.owner, I18n.T(Tx.the_pain_in_your_chest_is_unbearable));
     }
 
     // tg: code/modules/surgery/operations/operation_organ_repair.dm:197
@@ -188,10 +189,10 @@ public partial class datum_surgery_operation_organ_repair_coronary_bypass : datu
         display_results(
             surgeon,
             organ.owner,
-            span_notice(I18n.T("You successfully graft a bypass onto []'s heart.", FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] successfully grafts a bypass onto []'s heart.", surgeon, FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] successfully grafts a bypass onto []'s heart.", surgeon, FORMAT_ORGAN_OWNER(organ))));
-        await display_pain(organ.owner, I18n.T("The pain in your chest throbs, but your heart feels better than ever!"));
+            span_notice(I18n.T(Tx.you_successfully_graft_a_bypass_onto_s, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.successfully_grafts_a_bypass_onto_s_hear, surgeon, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.successfully_grafts_a_bypass_onto_s_hear, surgeon, FORMAT_ORGAN_OWNER(organ))));
+        await display_pain(organ.owner, I18n.T(Tx.the_pain_in_your_chest_throbs_but));
         return dot;
     }
 
@@ -203,14 +204,14 @@ public partial class datum_surgery_operation_organ_repair_coronary_bypass : datu
         organ.bodypart_owner?.adjustBleedStacks(30);
         object blood_name = (organ.owner?.get_bloodtype() as datum_blood_type)?.get_blood_name() is var bn && Dm.truthy(bn) ? LOWER_TEXT(bn) : null;
         if (!Dm.truthy(blood_name))
-            blood_name = I18n.T("blood");
+            blood_name = I18n.T(Tx.blood);
         display_results(
             surgeon,
             organ.owner,
-            span_warning(I18n.T("You screw up in attaching the graft, and it tears off, tearing part of the heart!")),
-            span_warning(I18n.T("[] screws up, causing [] to spurt out of []'s chest profusely!", surgeon, blood_name, FORMAT_ORGAN_OWNER(organ))),
-            span_warning(I18n.T("[] screws up, causing [] to spurt out of []'s chest profusely!", surgeon, blood_name, FORMAT_ORGAN_OWNER(organ))));
-        await display_pain(organ.owner, I18n.T("Your chest burns; you feel like you're going insane!"));
+            span_warning(I18n.T(Tx.you_screw_up_in_attaching_the_graft)),
+            span_warning(I18n.T(Tx.screws_up_causing_to_spurt_out_of, surgeon, blood_name, FORMAT_ORGAN_OWNER(organ))),
+            span_warning(I18n.T(Tx.screws_up_causing_to_spurt_out_of, surgeon, blood_name, FORMAT_ORGAN_OWNER(organ))));
+        await display_pain(organ.owner, I18n.T(Tx.your_chest_burns_you_feel_like_youre));
     }
 }
 
@@ -220,7 +221,7 @@ public partial class datum_surgery_operation_organ_repair_gastrectomy : datum_su
     // tg: code/modules/surgery/operations/operation_organ_repair.dm:252
     public override object get_any_tool()
     {
-        return I18n.T("Any sharp edged item");
+        return I18n.T(Tx.any_sharp_edged_item);
     }
 
     // tg: code/modules/surgery/operations/operation_organ_repair.dm:255
@@ -237,10 +238,10 @@ public partial class datum_surgery_operation_organ_repair_gastrectomy : datum_su
         display_results(
             surgeon,
             organ.owner,
-            span_notice(I18n.T("You begin to cut out a damaged piece of []'s stomach...", FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] begins to make an incision in [].", surgeon, FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] begins to make an incision in [].", surgeon, FORMAT_ORGAN_OWNER(organ))));
-        await display_pain(organ.owner, I18n.T("You feel a horrible stab in your gut!"));
+            span_notice(I18n.T(Tx.you_begin_to_cut_out_a_damaged_2, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.begins_to_make_an_incision_in, surgeon, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.begins_to_make_an_incision_in, surgeon, FORMAT_ORGAN_OWNER(organ))));
+        await display_pain(organ.owner, I18n.T(Tx.you_feel_a_horrible_stab_in_your));
     }
 
     // tg: code/modules/surgery/operations/operation_organ_repair.dm:269
@@ -251,10 +252,10 @@ public partial class datum_surgery_operation_organ_repair_gastrectomy : datum_su
         display_results(
             surgeon,
             organ.owner,
-            span_notice(I18n.T("You successfully remove the damaged part of []'s stomach.", FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] successfully removes the damaged part of []'s stomach.", surgeon, FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] successfully removes the damaged part of []'s stomach.", surgeon, FORMAT_ORGAN_OWNER(organ))));
-        await display_pain(organ.owner, I18n.T("The pain in your gut receeds slightly!"));
+            span_notice(I18n.T(Tx.you_successfully_remove_the_damaged_part_2, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.successfully_removes_the_damaged_part_of_2, surgeon, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.successfully_removes_the_damaged_part_of_2, surgeon, FORMAT_ORGAN_OWNER(organ))));
+        await display_pain(organ.owner, I18n.T(Tx.the_pain_in_your_gut_receeds_slightly));
         return dot;
     }
 
@@ -266,10 +267,10 @@ public partial class datum_surgery_operation_organ_repair_gastrectomy : datum_su
         display_results(
             surgeon,
             organ.owner,
-            span_warning(I18n.T("You cut the wrong part of []'s stomach!", FORMAT_ORGAN_OWNER(organ))),
-            span_warning(I18n.T("[] cuts the wrong part of []'s stomach!", surgeon, FORMAT_ORGAN_OWNER(organ))),
-            span_warning(I18n.T("[] cuts the wrong part of []'s stomach!", surgeon, FORMAT_ORGAN_OWNER(organ))));
-        await display_pain(organ.owner, I18n.T("The pain in your gut intensifies!"));
+            span_warning(I18n.T(Tx.you_cut_the_wrong_part_of_s_2, FORMAT_ORGAN_OWNER(organ))),
+            span_warning(I18n.T(Tx.cuts_the_wrong_part_of_s_stomach, surgeon, FORMAT_ORGAN_OWNER(organ))),
+            span_warning(I18n.T(Tx.cuts_the_wrong_part_of_s_stomach, surgeon, FORMAT_ORGAN_OWNER(organ))));
+        await display_pain(organ.owner, I18n.T(Tx.the_pain_in_your_gut_intensifies));
     }
 }
 
@@ -279,7 +280,7 @@ public partial class datum_surgery_operation_organ_repair_ears : datum_surgery_o
     // tg: code/modules/surgery/operations/operation_organ_repair.dm:321
     public override object all_blocked_strings()
     {
-        return Dm.add(base.all_blocked_strings(), Dm.list(I18n.T("if the limb has bones, they must be intact")));
+        return Dm.add(base.all_blocked_strings(), Dm.list(I18n.T(Tx.if_the_limb_has_bones_they_must)));
     }
 
     // tg: code/modules/surgery/operations/operation_organ_repair.dm:324
@@ -299,10 +300,10 @@ public partial class datum_surgery_operation_organ_repair_ears : datum_surgery_o
         display_results(
             surgeon,
             organ.owner,
-            span_notice(I18n.T("You begin to fix []'s ears...", FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] begins to fix []'s ears.", surgeon, FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] begins to perform surgery on []'s ears.", surgeon, FORMAT_ORGAN_OWNER(organ))));
-        await display_pain(organ.owner, I18n.T("You feel a dizzying pain in your head!"));
+            span_notice(I18n.T(Tx.you_begin_to_fix_s_ears, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.begins_to_fix_s_ears, surgeon, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.begins_to_perform_surgery_on_s_ears, surgeon, FORMAT_ORGAN_OWNER(organ))));
+        await display_pain(organ.owner, I18n.T(Tx.you_feel_a_dizzying_pain_in_your));
     }
 
     // tg: code/modules/surgery/operations/operation_organ_repair.dm:340
@@ -315,10 +316,10 @@ public partial class datum_surgery_operation_organ_repair_ears : datum_surgery_o
         display_results(
             surgeon,
             organ.owner,
-            span_notice(I18n.T("You successfully fix []'s ears.", FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] successfully fixes []'s ears.", surgeon, FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] successfully fixes []'s ears.", surgeon, FORMAT_ORGAN_OWNER(organ))));
-        await display_pain(organ.owner, I18n.T("Your head swims, but it seems like you can feel your hearing coming back!"));
+            span_notice(I18n.T(Tx.you_successfully_fix_s_ears, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.successfully_fixes_s_ears, surgeon, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.successfully_fixes_s_ears, surgeon, FORMAT_ORGAN_OWNER(organ))));
+        await display_pain(organ.owner, I18n.T(Tx.your_head_swims_but_it_seems_like));
         return dot;
     }
 
@@ -332,19 +333,19 @@ public partial class datum_surgery_operation_organ_repair_ears : datum_surgery_o
             display_results(
                 surgeon,
                 organ.owner,
-                span_warning(I18n.T("You accidentally stab [] right in the brain! Or would have, if [] had a brain.", FORMAT_ORGAN_OWNER(organ), FORMAT_ORGAN_OWNER(organ))),
-                span_warning(I18n.T("[] accidentally stabs [] right in the brain! Or would have, if [] had a brain.", surgeon, FORMAT_ORGAN_OWNER(organ), FORMAT_ORGAN_OWNER(organ))),
-                span_warning(I18n.T("[] accidentally stabs [] right in the brain!", surgeon, FORMAT_ORGAN_OWNER(organ))));
+                span_warning(I18n.T(Tx.you_accidentally_stab_right_in_the_brain, FORMAT_ORGAN_OWNER(organ), FORMAT_ORGAN_OWNER(organ))),
+                span_warning(I18n.T(Tx.accidentally_stabs_right_in_the_brain_or, surgeon, FORMAT_ORGAN_OWNER(organ), FORMAT_ORGAN_OWNER(organ))),
+                span_warning(I18n.T(Tx.accidentally_stabs_right_in_the_brain, surgeon, FORMAT_ORGAN_OWNER(organ))));
             return;
         }
 
         display_results(
             surgeon,
             organ.owner,
-            span_warning(I18n.T("You accidentally stab [] right in the brain!", FORMAT_ORGAN_OWNER(organ))),
-            span_warning(I18n.T("[] accidentally stabs [] right in the brain!", surgeon, FORMAT_ORGAN_OWNER(organ))),
-            span_warning(I18n.T("[] accidentally stabs [] right in the brain!", surgeon, FORMAT_ORGAN_OWNER(organ))));
-        await display_pain(organ.owner, I18n.T("You feel a visceral stabbing pain right through your head, into your brain!"));
+            span_warning(I18n.T(Tx.you_accidentally_stab_right_in_the_brain_2, FORMAT_ORGAN_OWNER(organ))),
+            span_warning(I18n.T(Tx.accidentally_stabs_right_in_the_brain, surgeon, FORMAT_ORGAN_OWNER(organ))),
+            span_warning(I18n.T(Tx.accidentally_stabs_right_in_the_brain, surgeon, FORMAT_ORGAN_OWNER(organ))));
+        await display_pain(organ.owner, I18n.T(Tx.you_feel_a_visceral_stabbing_pain_right));
         await organ.apply_organ_damage(70);
     }
 }
@@ -355,7 +356,7 @@ public partial class datum_surgery_operation_organ_repair_eyes : datum_surgery_o
     // tg: code/modules/surgery/operations/operation_organ_repair.dm:390
     public override object all_blocked_strings()
     {
-        return Dm.add(base.all_blocked_strings(), Dm.list(I18n.T("if the limb has bones, they must be intact")));
+        return Dm.add(base.all_blocked_strings(), Dm.list(I18n.T(Tx.if_the_limb_has_bones_they_must)));
     }
 
     // tg: code/modules/surgery/operations/operation_organ_repair.dm:393
@@ -381,10 +382,10 @@ public partial class datum_surgery_operation_organ_repair_eyes : datum_surgery_o
         display_results(
             surgeon,
             organ.owner,
-            span_notice(I18n.T("You begin to fix []'s eyes...", FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] begins to fix []'s eyes.", surgeon, FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] begins to perform surgery on []'s eyes.", surgeon, FORMAT_ORGAN_OWNER(organ))));
-        await display_pain(organ.owner, I18n.T("You feel a stabbing pain in your eyes!"));
+            span_notice(I18n.T(Tx.you_begin_to_fix_s_eyes, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.begins_to_fix_s_eyes, surgeon, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.begins_to_perform_surgery_on_s_eyes, surgeon, FORMAT_ORGAN_OWNER(organ))));
+        await display_pain(organ.owner, I18n.T(Tx.you_feel_a_stabbing_pain_in_your_2));
     }
 
     // tg: code/modules/surgery/operations/operation_organ_repair.dm:412
@@ -398,10 +399,10 @@ public partial class datum_surgery_operation_organ_repair_eyes : datum_surgery_o
         display_results(
             surgeon,
             organ.owner,
-            span_notice(I18n.T("You successfully fix []'s eyes.", FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] successfully fixes []'s eyes.", surgeon, FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] successfully fixes []'s eyes.", surgeon, FORMAT_ORGAN_OWNER(organ))));
-        await display_pain(organ.owner, I18n.T("Your vision blurs, but it seems like you can see a little better now!"));
+            span_notice(I18n.T(Tx.you_successfully_fix_s_eyes, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.successfully_fixes_s_eyes, surgeon, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.successfully_fixes_s_eyes, surgeon, FORMAT_ORGAN_OWNER(organ))));
+        await display_pain(organ.owner, I18n.T(Tx.your_vision_blurs_but_it_seems_like));
         return dot;
     }
 
@@ -415,19 +416,19 @@ public partial class datum_surgery_operation_organ_repair_eyes : datum_surgery_o
             display_results(
                 surgeon,
                 organ.owner,
-                span_warning(I18n.T("You accidentally stab [] right in the brain! Or would have, if [] had a brain.", FORMAT_ORGAN_OWNER(organ), FORMAT_ORGAN_OWNER(organ))),
-                span_warning(I18n.T("[] accidentally stabs [] right in the brain! Or would have, if [] had a brain.", surgeon, FORMAT_ORGAN_OWNER(organ), FORMAT_ORGAN_OWNER(organ))),
-                span_warning(I18n.T("[] accidentally stabs [] right in the brain!", surgeon, FORMAT_ORGAN_OWNER(organ))));
+                span_warning(I18n.T(Tx.you_accidentally_stab_right_in_the_brain, FORMAT_ORGAN_OWNER(organ), FORMAT_ORGAN_OWNER(organ))),
+                span_warning(I18n.T(Tx.accidentally_stabs_right_in_the_brain_or, surgeon, FORMAT_ORGAN_OWNER(organ), FORMAT_ORGAN_OWNER(organ))),
+                span_warning(I18n.T(Tx.accidentally_stabs_right_in_the_brain, surgeon, FORMAT_ORGAN_OWNER(organ))));
             return;
         }
 
         display_results(
             surgeon,
             organ.owner,
-            span_warning(I18n.T("You accidentally stab [] right in the brain!", FORMAT_ORGAN_OWNER(organ))),
-            span_warning(I18n.T("[] accidentally stabs [] right in the brain!", surgeon, FORMAT_ORGAN_OWNER(organ))),
-            span_warning(I18n.T("[] accidentally stabs [] right in the brain!", surgeon, FORMAT_ORGAN_OWNER(organ))));
-        await display_pain(organ.owner, I18n.T("You feel a visceral stabbing pain right through your head, into your brain!"));
+            span_warning(I18n.T(Tx.you_accidentally_stab_right_in_the_brain_2, FORMAT_ORGAN_OWNER(organ))),
+            span_warning(I18n.T(Tx.accidentally_stabs_right_in_the_brain, surgeon, FORMAT_ORGAN_OWNER(organ))),
+            span_warning(I18n.T(Tx.accidentally_stabs_right_in_the_brain, surgeon, FORMAT_ORGAN_OWNER(organ))));
+        await display_pain(organ.owner, I18n.T(Tx.you_feel_a_visceral_stabbing_pain_right));
         await organ.apply_organ_damage(70);
     }
 }
@@ -448,10 +449,10 @@ public partial class datum_surgery_operation_organ_repair_brain : datum_surgery_
         display_results(
             surgeon,
             organ.owner,
-            span_notice(I18n.T("You begin to fix []'s brain...", FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] begins to fix []'s brain.", surgeon, FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] begins to perform surgery on []'s brain.", surgeon, FORMAT_ORGAN_OWNER(organ))));
-        await display_pain(organ.owner, I18n.T("Your head pounds with unimaginable pain!"));
+            span_notice(I18n.T(Tx.you_begin_to_fix_s_brain, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.begins_to_fix_s_brain, surgeon, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.begins_to_perform_surgery_on_s_brain, surgeon, FORMAT_ORGAN_OWNER(organ))));
+        await display_pain(organ.owner, I18n.T(Tx.your_head_pounds_with_unimaginable_pain));
     }
 
     // tg: code/modules/surgery/operations/operation_organ_repair.dm:478
@@ -462,10 +463,10 @@ public partial class datum_surgery_operation_organ_repair_brain : datum_surgery_
         display_results(
             surgeon,
             organ.owner,
-            span_notice(I18n.T("You succeed in fixing []'s brain.", FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] successfully fixes []'s brain!", surgeon, FORMAT_ORGAN_OWNER(organ))),
-            span_notice(I18n.T("[] completes the surgery on []'s brain.", surgeon, FORMAT_ORGAN_OWNER(organ))));
-        await display_pain(organ.owner, I18n.T("The pain in your head receeds, thinking becomes a bit easier!"));
+            span_notice(I18n.T(Tx.you_succeed_in_fixing_s_brain, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.successfully_fixes_s_brain, surgeon, FORMAT_ORGAN_OWNER(organ))),
+            span_notice(I18n.T(Tx.completes_the_surgery_on_s_brain, surgeon, FORMAT_ORGAN_OWNER(organ))));
+        await display_pain(organ.owner, I18n.T(Tx.the_pain_in_your_head_receeds_thinking));
         if (organ.owner != null)
         {
             if (organ.owner.mind != null)
@@ -475,7 +476,7 @@ public partial class datum_surgery_operation_organ_repair_brain : datum_surgery_
             await organ.brainmob.mind.remove_antag_datum(typeof(datum_antagonist_brainwashed));
         organ.cure_all_traumas(TRAUMA_RESILIENCE_SURGERY);
         if (Dm.num(organ.damage) > organ.maxHealth * 0.1f)
-            to_chat(surgeon, I18n.T("[]'s brain looks like it could be fixed further.", FORMAT_ORGAN_OWNER(organ)));
+            to_chat(surgeon, I18n.T(Tx.s_brain_looks_like_it_could_be, FORMAT_ORGAN_OWNER(organ)));
         return null;
     }
 
@@ -487,10 +488,10 @@ public partial class datum_surgery_operation_organ_repair_brain : datum_surgery_
         display_results(
             surgeon,
             organ.owner,
-            span_warning(I18n.T("You screw up, causing more damage!")),
-            span_warning(I18n.T("[] screws up, causing brain damage!", surgeon)),
-            span_notice(I18n.T("[] completes the surgery on []'s brain.", surgeon, FORMAT_ORGAN_OWNER(organ))));
-        await display_pain(organ.owner, I18n.T("Your head throbs with horrible pain; thinking hurts!"));
+            span_warning(I18n.T(Tx.you_screw_up_causing_more_damage)),
+            span_warning(I18n.T(Tx.screws_up_causing_brain_damage, surgeon)),
+            span_notice(I18n.T(Tx.completes_the_surgery_on_s_brain, surgeon, FORMAT_ORGAN_OWNER(organ))));
+        await display_pain(organ.owner, I18n.T(Tx.your_head_throbs_with_horrible_pain_thin));
         await organ.gain_trauma_type(typeof(datum_brain_trauma_severe) /* BRAIN_TRAUMA_SEVERE, a typepath define */, TRAUMA_RESILIENCE_LOBOTOMY);
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_communications;
 
 namespace Anomaly.Core.Tg;
 
@@ -97,14 +98,14 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
             {
                 if (!Dm.truthy(IS_TRAITOR(user)))
                 {
-                    to_chat(user, span_danger(I18n.T("You get the feeling this is a bad idea.")));
+                    to_chat(user, span_danger(I18n.T(Tx.you_get_the_feeling_this_is_a)));
                     return FALSE;
                 }
             }
             if (Dm.truthy(TgState.Current.communications_battlecruiser_called))
             {
                 if (user != null)
-                    to_chat(user, span_danger(I18n.T("The card reports a long-range message already sent to the Syndicate fleet...?")));
+                    to_chat(user, span_danger(I18n.T(Tx.the_card_reports_a_long_range_message)));
                 return FALSE;
             }
             TgState.Current.communications_battlecruiser_called = TRUE;
@@ -220,7 +221,7 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
                 // Only notify people if an actual change happened
                 user.log_message(Dm.text("changed the security level to [] with [].", @params["newSecurityLevel"], this), LOG_GAME);
                 message_admins(Dm.text("[] has changed the security level to [] with [] at [].", ADMIN_LOOKUPFLW(user), @params["newSecurityLevel"], this, AREACOORD(user)));
-                deadchat_broadcast(I18n.T(" has changed the security level to [] with [] at [].", @params["newSecurityLevel"], this, span_name(Dm.text("[]", get_area_name(user, TRUE)))), span_name(Dm.text("[]", user.real_name)), user, message_type: DEADCHAT_ANNOUNCEMENT);
+                deadchat_broadcast(I18n.T(Tx.has_changed_the_security_level_to_with, @params["newSecurityLevel"], this, span_name(Dm.text("[]", get_area_name(user, TRUE)))), span_name(Dm.text("[]", user.real_name)), user, message_type: DEADCHAT_ANNOUNCEMENT);
 
                 alert_level_tick += 1;
                 break;
@@ -276,10 +277,10 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
                     to_chat(user, span_notice("Message transmitted to Central Command."));
                 }
 
-                object associates = emagged || Dm.truthy(syndicate) ? I18n.T("the Syndicate") : I18n.T("CentCom");
+                object associates = emagged || Dm.truthy(syndicate) ? I18n.T(Tx.the_syndicate) : I18n.T(Tx.centcom);
                 // tg: :257
                 user.log_talk(message, LOG_SAY, tag: Dm.text("message to []", associates));
-                deadchat_broadcast(I18n.T(" has messaged [], \"[]\" at [].", associates, message, span_name(Dm.text("[]", get_area_name(user, TRUE)))), span_name(Dm.text("[]", user.real_name)), user, message_type: DEADCHAT_ANNOUNCEMENT);
+                deadchat_broadcast(I18n.T(Tx.has_messaged_at, associates, message, span_name(Dm.text("[]", get_area_name(user, TRUE)))), span_name(Dm.text("[]", user.real_name)), user, message_type: DEADCHAT_ANNOUNCEMENT);
                 important_action_cooldown = Dm.world.time + IMPORTANT_ACTION_COOLDOWN; // COOLDOWN_START (__DEFINES/cooldowns.dm), inline
                 break;
             }
@@ -313,14 +314,14 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
                         float crew_in_department = Dm.num(get_department_employee_count(dept_shuttle.department_type));
                         if (crew_in_department <= 0 || crew_in_department < max_crew_count)
                         {
-                            to_chat(user, span_alert(I18n.T("This shuttle can be buyed only if this department has most employees.")));
+                            to_chat(user, span_alert(I18n.T(Tx.this_shuttle_can_be_buyed_only_if)));
                             return dot;
                         }
                     }
                 }
                 if (!Dm.truthy(shuttle.prerequisites_met()))
                 {
-                    to_chat(user, span_alert(I18n.T("You have not met the requirements for purchasing this shuttle.")));
+                    to_chat(user, span_alert(I18n.T(Tx.you_have_not_met_the_requirements_for)));
                     return dot;
                 }
                 datum_bank_account bank_account = SSeconomy.get_dep_account(ACCOUNT_CAR);
@@ -335,7 +336,7 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
                 bank_account.adjust_money(-shuttle.credit_cost);
 
                 object purchaser_name = Dm.truthy(Dm.bitand(obj_flags, EMAGGED)) ? scramble_message_replace_chars("AUTHENTICATION FAILURE: CVE-2018-17107", 60) : user.real_name;
-                minor_announce(I18n.T("[] has purchased [] for [] [].[]", purchaser_name, shuttle.name, shuttle.credit_cost, MONEY_NAME, Dm.truthy(shuttle.extra_desc) ? Dm.text(" []", shuttle.extra_desc) : ""), I18n.T("Shuttle Purchase"));
+                minor_announce(I18n.T(Tx.has_purchased_for, purchaser_name, shuttle.name, shuttle.credit_cost, MONEY_NAME, Dm.truthy(shuttle.extra_desc) ? Dm.text(" []", shuttle.extra_desc) : ""), I18n.T(Tx.shuttle_purchase));
 
                 message_admins(Dm.text("[] purchased [].", ADMIN_LOOKUPFLW(user), shuttle.name));
                 log_shuttle(Dm.text("[] has purchased [].", key_name(user), shuttle.name));
@@ -359,9 +360,9 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
                     return dot;
                 object reason = trim(html_encode(@params["reason"]), MAX_MESSAGE_LEN);
                 nuke_request(reason, user);
-                to_chat(user, span_notice(I18n.T("Request sent.")));
+                to_chat(user, span_notice(I18n.T(Tx.request_sent)));
                 user.log_message(Dm.text("has requested the nuclear codes from CentCom with reason \"[]\"", reason), LOG_SAY);
-                priority_announce(I18n.T("The codes for the on-station nuclear self-destruct have been requested by []. Confirmation or denial of this request will be sent shortly.", user), I18n.T("Nuclear Self-Destruct Codes Requested"), (SSstation.announcer as datum_centcom_announcer)?.get_rand_report_sound());
+                priority_announce(I18n.T(Tx.the_codes_for_the_on_station_nuclear, user), I18n.T(Tx.nuclear_self_destruct_codes_requested), (SSstation.announcer as datum_centcom_announcer)?.get_rand_report_sound());
                 playsound(this, "sound/machines/terminal/terminal_prompt.ogg", 50, FALSE);
                 important_action_cooldown = Dm.world.time + IMPORTANT_ACTION_COOLDOWN; // COOLDOWN_START (__DEFINES/cooldowns.dm), inline
                 break;
@@ -469,14 +470,14 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
                     await revoke_maint_all_access();
                     user.log_message("disabled emergency maintenance access.", LOG_GAME);
                     message_admins(Dm.text("[] disabled emergency maintenance access.", ADMIN_LOOKUPFLW(user)));
-                    deadchat_broadcast(I18n.T(" disabled emergency maintenance access at [].", span_name(Dm.text("[]", get_area_name(user, TRUE)))), span_name(Dm.text("[]", user.real_name)), user, message_type: DEADCHAT_ANNOUNCEMENT);
+                    deadchat_broadcast(I18n.T(Tx.disabled_emergency_maintenance_access_at, span_name(Dm.text("[]", get_area_name(user, TRUE)))), span_name(Dm.text("[]", user.real_name)), user, message_type: DEADCHAT_ANNOUNCEMENT);
                 }
                 else
                 {
                     await make_maint_all_access();
                     user.log_message("enabled emergency maintenance access.", LOG_GAME);
                     message_admins(Dm.text("[] enabled emergency maintenance access.", ADMIN_LOOKUPFLW(user)));
-                    deadchat_broadcast(I18n.T(" enabled emergency maintenance access at [].", span_name(Dm.text("[]", get_area_name(user, TRUE)))), span_name(Dm.text("[]", user.real_name)), user, message_type: DEADCHAT_ANNOUNCEMENT);
+                    deadchat_broadcast(I18n.T(Tx.enabled_emergency_maintenance_access_at, span_name(Dm.text("[]", get_area_name(user, TRUE)))), span_name(Dm.text("[]", user.real_name)), user, message_type: DEADCHAT_ANNOUNCEMENT);
                 }
                 break;
             }
@@ -485,25 +486,25 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
             {
                 if (Dm.truthy(SSjob.assigned_captain))
                 {
-                    to_chat(user, span_warning(I18n.T("There is already an assigned Captain or Acting Captain on deck!")));
+                    to_chat(user, span_warning(I18n.T(Tx.there_is_already_an_assigned_captain_or)));
                     return dot;
                 }
 
                 if (Dm.truthy(SSjob.safe_code_timer_id))
                 {
-                    to_chat(user, span_warning(I18n.T("The safe code has already been requested and is being delivered to your station!")));
+                    to_chat(user, span_warning(I18n.T(Tx.the_safe_code_has_already_been_requested)));
                     return dot;
                 }
 
                 if (Dm.truthy(SSjob.safe_code_requested))
                 {
-                    to_chat(user, span_warning(I18n.T("The safe code has already been requested and delivered to your station!")));
+                    to_chat(user, span_warning(I18n.T(Tx.the_safe_code_has_already_been_requested_2)));
                     return dot;
                 }
 
                 if (!Dm.truthy(SSid_access.spare_id_safe_code))
                 {
-                    to_chat(user, span_warning(I18n.T("There is no safe code to deliver to your station!")));
+                    to_chat(user, span_warning(I18n.T(Tx.there_is_no_safe_code_to_deliver)));
                     return dot;
                 }
 
@@ -512,7 +513,7 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
                 SSjob.safe_code_request_loc = pod_location;
                 SSjob.safe_code_requested = TRUE;
                 SSjob.safe_code_timer_id = _addtimer(Dm.@new<datum_callback>(SSjob, nameof(datum_controller_subsystem_job.send_spare_id_safe_code), pod_location), 1200, Dm.bitor(TIMER_UNIQUE, TIMER_STOPPABLE), file: "code/game/machinery/computer/communications.dm", line: 471); // 120 SECONDS
-                minor_announce(I18n.T("Due to staff shortages, your station has been approved for delivery of access codes to secure the Captain's Spare ID. Delivery via drop pod at []. ETA 120 seconds.", get_area(pod_location)));
+                minor_announce(I18n.T(Tx.due_to_staff_shortages_your_station_has, get_area(pod_location)));
                 break;
             }
         }
@@ -805,11 +806,11 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
             return FALSE;
 
         if (!Dm.eq(SSshuttle.emergency.mode, SHUTTLE_RECALL) && !Dm.eq(SSshuttle.emergency.mode, SHUTTLE_IDLE))
-            return I18n.T("The shuttle is already in transit.");
+            return I18n.T(Tx.the_shuttle_is_already_in_transit);
         if (Dm.eq(SSshuttle.shuttle_purchased, SHUTTLEPURCHASE_PURCHASED))
-            return I18n.T("A replacement shuttle has already been purchased.");
+            return I18n.T(Tx.a_replacement_shuttle_has_already_been_p);
         if (Dm.eq(SSshuttle.shuttle_purchased, SHUTTLEPURCHASE_FORCED))
-            return I18n.T("Due to unforseen circumstances, shuttle purchasing is no longer available.");
+            return I18n.T(Tx.due_to_unforseen_circumstances_shuttle_p);
         return TRUE;
     }
 
@@ -881,7 +882,7 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
 
         DmList players = get_communication_players();
         await GLOB.communications_controller.make_announcement(user, is_ai ? TRUE : FALSE, input, Dm.truthy(syndicate) || Dm.truthy(Dm.bitand(obj_flags, EMAGGED)) ? TRUE : FALSE, players);
-        deadchat_broadcast(I18n.T(" made a priority announcement from [].", span_name(Dm.text("[]", get_area_name(user, TRUE)))), span_name(Dm.text("[]", user.real_name)), user, message_type: DEADCHAT_ANNOUNCEMENT);
+        deadchat_broadcast(I18n.T(Tx.made_a_priority_announcement_from, span_name(Dm.text("[]", get_area_name(user, TRUE)))), span_name(Dm.text("[]", user.real_name)), user, message_type: DEADCHAT_ANNOUNCEMENT);
     }
 
     // tg: code/game/machinery/computer/communications.dm:804
@@ -969,14 +970,14 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
         if (Dm.truthy(Dm.bitand(machine_stat, Dm.bitor(NOPOWER, BROKEN))))
         {
             if (Dm.truthy(feedback) && hacker != null)
-                balloon_alert(hacker, I18n.T("can't hack!"));
+                balloon_alert(hacker, I18n.T(Tx.cant_hack));
             return FALSE;
         }
         var console_area = get_area(this) as area;
         if (console_area == null || !Dm.truthy(Dm.bitand(console_area.area_flags, VALID_TERRITORY)))
         {
             if (Dm.truthy(feedback) && hacker != null)
-                balloon_alert(hacker, I18n.T("signal too weak!"));
+                balloon_alert(hacker, I18n.T(Tx.signal_too_weak));
             return FALSE;
         }
         return TRUE;
@@ -1024,15 +1025,15 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
         else if (Dm.eq(picked_option, HACK_FUGITIVES)) // Triggers fugitives, which can cause confusion / chaos as the crew decides which side help
         {
             priority_announce(
-                I18n.T("Attention crew: sector monitoring reports a jump-trace from an unidentified vessel destined for your system. Prepare for probable contact."),
-                I18n.T("[] High-Priority Update", command_name()));
+                I18n.T(Tx.attention_crew_sector_monitoring_reports),
+                I18n.T(Tx.high_priority_update, command_name()));
             await SSdynamic.force_run_midround(typeof(datum_dynamic_ruleset_midround_from_ghosts_fugitives));
         }
         else if (Dm.eq(picked_option, HACK_SLEEPER)) // Trigger one or multiple sleeper agents with the crew (or for latejoining crew)
         {
             priority_announce(
-                I18n.T("Attention crew, it appears that someone on your station has hijacked your telecommunications and broadcasted an unknown signal."),
-                I18n.T("[] High-Priority Update", command_name()));
+                I18n.T(Tx.attention_crew_it_appears_that_someone_o),
+                I18n.T(Tx.high_priority_update, command_name()));
             float max_number_of_sleepers = clamp(round(Dm.num(length(GLOB.alive_player_list)) / 40), 1, 3);
             if (!Dm.truthy(await SSdynamic.force_run_midround(typeof(datum_dynamic_ruleset_midround_from_living_traitor), forced_max_cap: max_number_of_sleepers)))
                 await SSdynamic.queue_ruleset(typeof(datum_dynamic_ruleset_latejoin_traitor));

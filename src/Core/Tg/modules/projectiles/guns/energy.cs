@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_energy;
 
 namespace Anomaly.Core.Tg;
 
@@ -62,7 +63,7 @@ public partial class obj_item_gun_energy : obj_item_gun
     {
         if (istype(@interface, typeof(obj_item_inducer)))
         {
-            to_chat(user, span_alert(I18n.T("Error: unable to interface with [].", @interface)));
+            to_chat(user, span_alert(I18n.T(Tx.error_unable_to_interface_with, @interface)));
             return null;
         }
         return cell;
@@ -113,11 +114,11 @@ public partial class obj_item_gun_energy : obj_item_gun
         if (ammo_type.Count == 0)
             return null;
         Type exam_proj;
-        Dm.append(ref readout, Dm.text("\n[]", I18n.T("Standard models of this projectile weapon have [].", span_warning(Dm.text("[] mode\\s", ammo_type.Count)))));
+        Dm.append(ref readout, Dm.text("\n[]", I18n.T(Tx.standard_models_of_this_projectile_weapo, span_warning(Dm.text("[] mode\\s", ammo_type.Count)))));
         Dm.append(ref readout, "Our heroic interns have shown that one can theoretically stay standing after...");
         if (projectile_damage_multiplier <= 0)
         {
-            Dm.append(ref readout, I18n.T("a theoretically infinite number of shots on [] mode due to esoteric or nonexistent offensive potential.", span_warning("every")));
+            Dm.append(ref readout, I18n.T(Tx.a_theoretically_infinite_number_of_shots, span_warning("every")));
             return readout.Join("\n"); // Sending over the singular string, rather than the whole list
         }
         foreach (obj_item_ammo_casing_energy for_ammo in Dm.each_cast<obj_item_ammo_casing_energy>(ammo_type))
@@ -127,13 +128,13 @@ public partial class obj_item_gun_energy : obj_item_gun
                 continue;
             if (Dm.num(Dm.initial(exam_proj, (obj_projectile p) => p.damage)) > 0) // Don't divide by 0!!!!!
             {
-                Dm.append(ref readout, I18n.T("[] on [] mode before collapsing from [].", span_warning(Dm.text("[] shot\\s", HITS_TO_CRIT((Dm.num(Dm.initial(exam_proj, (obj_projectile p) => p.damage)) * projectile_damage_multiplier) * Dm.num(for_ammo.pellets)))), span_warning(for_ammo.select_name), Dm.eq(Dm.initial(exam_proj, (obj_projectile p) => p.damage_type), STAMINA) ? "immense pain" : "their wounds"));
+                Dm.append(ref readout, I18n.T(Tx.on_mode_before_collapsing_from, span_warning(Dm.text("[] shot\\s", HITS_TO_CRIT((Dm.num(Dm.initial(exam_proj, (obj_projectile p) => p.damage)) * projectile_damage_multiplier) * Dm.num(for_ammo.pellets)))), span_warning(for_ammo.select_name), Dm.eq(Dm.initial(exam_proj, (obj_projectile p) => p.damage_type), STAMINA) ? "immense pain" : "their wounds"));
                 if (Dm.num(Dm.initial(exam_proj, (obj_projectile p) => p.stamina)) > 0) // In case a projectile does damage AND stamina damage (Energy Crossbow)
-                    Dm.append(ref readout, I18n.T("[] on [] mode before collapsing from immense pain.", span_warning(Dm.text("[] shot\\s", HITS_TO_CRIT((Dm.num(Dm.initial(exam_proj, (obj_projectile p) => p.stamina)) * projectile_damage_multiplier) * Dm.num(for_ammo.pellets)))), span_warning(for_ammo.select_name)));
+                    Dm.append(ref readout, I18n.T(Tx.on_mode_before_collapsing_from_immense_p, span_warning(Dm.text("[] shot\\s", HITS_TO_CRIT((Dm.num(Dm.initial(exam_proj, (obj_projectile p) => p.stamina)) * projectile_damage_multiplier) * Dm.num(for_ammo.pellets)))), span_warning(for_ammo.select_name)));
             }
             else
             {
-                Dm.append(ref readout, I18n.T("a theoretically infinite number of shots on [] mode.", span_warning(for_ammo.select_name)));
+                Dm.append(ref readout, I18n.T(Tx.a_theoretically_infinite_number_of_shots_2, span_warning(for_ammo.select_name)));
             }
         }
 
@@ -311,7 +312,7 @@ public partial class obj_item_gun_energy : obj_item_gun
         if (Dm.truthy(shot.muzzle_flash_color))
             set_light_color(shot.muzzle_flash_color);
         if (Dm.truthy(shot.select_name) && user != null)
-            balloon_alert(user, I18n.T("set to []", shot.select_name));
+            balloon_alert(user, I18n.T(Tx.set_to, shot.select_name));
         chambered = null;
         await recharge_newshot(TRUE);
         update_appearance();
@@ -399,11 +400,11 @@ public partial class obj_item_gun_energy : obj_item_gun
     {
         if (user != null && Dm.truthy(can_shoot()) && Dm.truthy(await can_trigger_gun(user)) && Dm.truthy(user.get_bodypart(BODY_ZONE_HEAD)))
         {
-            user.visible_message(span_suicide(I18n.T("[] is putting the barrel of [] in [] mouth. It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_putting_the_barrel_of_in_mouth, user, this, user.p_their(), user.p_theyre())));
             await sleep(2.5f * SECONDS);
             if (Dm.truthy(user.is_holding(this)))
             {
-                user.visible_message(span_suicide(I18n.T("[] melts [] face off with []!", user, user.p_their(), this)));
+                user.visible_message(span_suicide(I18n.T(Tx.melts_face_off_with, user, user.p_their(), this)));
                 playsound(loc as atom, fire_sound, 50, TRUE, -1);
                 obj_item_ammo_casing_energy shot = ammo_type[select] as obj_item_ammo_casing_energy;
                 await cell.use(shot.e_cost);
@@ -412,13 +413,13 @@ public partial class obj_item_gun_energy : obj_item_gun
             }
             else
             {
-                user.visible_message(span_suicide(I18n.T("[] panics and starts choking to death!", user)));
+                user.visible_message(span_suicide(I18n.T(Tx.panics_and_starts_choking_to_death, user)));
                 return OXYLOSS;
             }
         }
         else
         {
-            user.visible_message(span_suicide(I18n.T("[] is pretending to melt [] face off with []! It looks like [] trying to commit suicide!</b>", user, user.p_their(), this, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_pretending_to_melt_face_off_with, user, user.p_their(), this, user.p_theyre())));
             playsound(this, dry_fire_sound, 30, TRUE);
             return OXYLOSS;
         }
@@ -443,7 +444,7 @@ public partial class obj_item_gun_energy : obj_item_gun
             }
             else if (loaded_projectile.damage <= 0 || Dm.eq(loaded_projectile.damage_type, STAMINA))
             {
-                user.visible_message(span_danger(I18n.T("[] tries to light [] with [], but it doesn't do anything. Dumbass.", user, A.loc == user ? Dm.text("[] []", user.p_their(), A.name) : A, this)));
+                user.visible_message(span_danger(I18n.T(Tx.tries_to_light_with_but_it_doesnt, user, A.loc == user ? Dm.text("[] []", user.p_their(), A.name) : A, this)));
                 playsound(user, E.fire_sound, 50, TRUE);
                 playsound(user, loaded_projectile.hitsound, 50, TRUE);
                 await cell.use(E.e_cost);
@@ -451,7 +452,7 @@ public partial class obj_item_gun_energy : obj_item_gun
             }
             else if (!Dm.eq(loaded_projectile.damage_type, BURN))
             {
-                user.visible_message(span_danger(I18n.T("[] tries to light [] with [], but only succeeds in utterly destroying it. Dumbass.", user, A.loc == user ? Dm.text("[] []", user.p_their(), A.name) : A, this)));
+                user.visible_message(span_danger(I18n.T(Tx.tries_to_light_with_but_only_succeeds, user, A.loc == user ? Dm.text("[] []", user.p_their(), A.name) : A, this)));
                 playsound(user, E.fire_sound, 50, TRUE);
                 playsound(user, loaded_projectile.hitsound, 50, TRUE);
                 await cell.use(E.e_cost);
@@ -463,7 +464,7 @@ public partial class obj_item_gun_energy : obj_item_gun
                 playsound(user, E.fire_sound, 50, TRUE);
                 playsound(user, loaded_projectile.hitsound, 50, TRUE);
                 await cell.use(E.e_cost);
-                dot = span_rose(I18n.T("[] casually lights [] with []. Damn.", user, A.loc == user ? Dm.text("[] []", user.p_their(), A.name) : A, this));
+                dot = span_rose(I18n.T(Tx.casually_lights_with_damn, user, A.loc == user ? Dm.text("[] []", user.p_their(), A.name) : A, this));
             }
         }
         return dot;

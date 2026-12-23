@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_food_bread;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class obj_item_food_baguette : obj_item_food
         object dot = base.add_context(source, context, held_item, user);
         if (HAS_MIND_TRAIT(user, TRAIT_MIMING) && held_item == this)
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Toggle Swordplay");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.toggle_swordplay);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -40,7 +41,7 @@ public partial class obj_item_food_baguette : obj_item_food
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (HAS_MIND_TRAIT(user, TRAIT_MIMING))
-            dot.Add(span_notice(I18n.T("You can wield this like a sword by using it in your hand.")));
+            dot.Add(span_notice(I18n.T(Tx.you_can_wield_this_like_a_sword)));
         return dot;
     }
 
@@ -61,8 +62,8 @@ public partial class obj_item_food_baguette : obj_item_food
     public virtual void begin_swordplay(mob user = null)
     {
         visible_message(
-            span_notice(I18n.T("[] begins wielding [] like a sword!", user, this)),
-            span_notice(I18n.T("You begin wielding [] like a sword, with a firm grip on the bottom as an imaginary handle.", this)));
+            span_notice(I18n.T(Tx.begins_wielding_like_a_sword, user, this)),
+            span_notice(I18n.T(Tx.you_begin_wielding_like_a_sword_with, this)));
         ADD_TRAIT(this, TRAIT_CUSTOM_TAP_SOUND, SWORDPLAY_TRAIT);
         attack_verb_continuous = Dm.list("slashes", "cuts");
         attack_verb_simple = Dm.list("slash", "cut");
@@ -87,8 +88,8 @@ public partial class obj_item_food_baguette : obj_item_food
         if (user != null)
         {
             visible_message(
-                span_notice(I18n.T("[] no longer holds [] like a sword!", user, this)),
-                span_notice(I18n.T("You go back to holding [] normally.", this)));
+                span_notice(I18n.T(Tx.no_longer_holds_like_a_sword, user, this)),
+                span_notice(I18n.T(Tx.you_go_back_to_holding_normally, this)));
         }
     }
 

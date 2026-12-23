@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_jaunt_bloodcrawl;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,7 +36,7 @@ public partial class datum_action_cooldown_spell_jaunt_bloodcrawl : datum_action
         if (find_nearby_blood(get_turf(owner)) != null)
             return TRUE;
         if (Dm.truthy(feedback ?? TRUE))
-            to_chat(owner, span_warning(I18n.T("There must be a nearby source of blood!")));
+            to_chat(owner, span_warning(I18n.T(Tx.there_must_be_a_nearby_source_of)));
         return FALSE;
     }
 
@@ -74,7 +75,7 @@ public partial class datum_action_cooldown_spell_jaunt_bloodcrawl : datum_action
         if (!Dm.truthy(dot))
         {
             await reset_spell_cooldown();
-            to_chat(jaunter, span_warning(I18n.T("You are unable to blood crawl!")));
+            to_chat(jaunter, span_warning(I18n.T(Tx.you_are_unable_to_blood_crawl)));
         }
         return dot;
     }
@@ -88,7 +89,7 @@ public partial class datum_action_cooldown_spell_jaunt_bloodcrawl : datum_action
     {
         if (!Dm.truthy(forced) && enter_blood_time > 0)
         {
-            blood.visible_message(span_warning(I18n.T("[] starts to sink into []!", jaunter, blood)));
+            blood.visible_message(span_warning(I18n.T(Tx.starts_to_sink_into, jaunter, blood)));
             if (!Dm.truthy(await do_after(jaunter, enter_blood_time, target: blood)))
                 return FALSE;
         }
@@ -108,7 +109,7 @@ public partial class datum_action_cooldown_spell_jaunt_bloodcrawl : datum_action
                 await jaunter.put_in_hands(left);
                 await jaunter.put_in_hands(right);
             }
-            blood.visible_message(span_warning(I18n.T("[] sinks into []!", jaunter, blood)));
+            blood.visible_message(span_warning(I18n.T(Tx.sinks_into, jaunter, blood)));
             playsound(tile, Dm.resource("sound/effects/magic/enter_blood.ogg"), 50, TRUE, -1);
             jaunter.extinguish_mob();
         }
@@ -127,19 +128,19 @@ public partial class datum_action_cooldown_spell_jaunt_bloodcrawl : datum_action
         {
             if (HAS_TRAIT(jaunter, TRAIT_NO_TRANSFORM))
             {
-                to_chat(jaunter, span_warning(I18n.T("You cannot exit yet!!")));
+                to_chat(jaunter, span_warning(I18n.T(Tx.you_cannot_exit_yet)));
                 return FALSE;
             }
             if (exit_blood_time > 0)
             {
-                blood.visible_message(span_warning(I18n.T("[] starts to bubble...", blood)));
+                blood.visible_message(span_warning(I18n.T(Tx.starts_to_bubble, blood)));
                 if (!Dm.truthy(await do_after(jaunter, exit_blood_time, target: blood)))
                     return FALSE;
             }
         }
         if (!Dm.truthy(await exit_jaunt(jaunter, get_turf(blood))))
             return FALSE;
-        blood.visible_message(span_boldwarning(I18n.T("[] rises out of []!", jaunter, blood)));
+        blood.visible_message(span_boldwarning(I18n.T(Tx.rises_out_of, jaunter, blood)));
         return TRUE;
     }
 

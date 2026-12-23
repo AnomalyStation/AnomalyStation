@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_buckling;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class atom_movable : atom
         {
             if (Dm.length(buckled_mobs) > 1)
             {
-                mob_living unbuckled = await tgui_input_list(user, I18n.T("Who do you wish to unbuckle?"), I18n.T("Unbuckle"), sort_names(buckled_mobs) as DmList) as mob_living;
+                mob_living unbuckled = await tgui_input_list(user, I18n.T(Tx.who_do_you_wish_to_unbuckle), I18n.T(Tx.unbuckle), sort_names(buckled_mobs) as DmList) as mob_living;
                 if (unbuckled == null)
                     return null;
                 return await user_unbuckle_mob(unbuckled, user);
@@ -78,7 +79,7 @@ public partial class atom_movable : atom
         {
             if (Dm.length(buckled_mobs) > 1)
             {
-                mob_living unbuckled = await tgui_input_list(user, I18n.T("Who do you wish to unbuckle?"), I18n.T("Unbuckle"), sort_names(buckled_mobs) as DmList) as mob_living;
+                mob_living unbuckled = await tgui_input_list(user, I18n.T(Tx.who_do_you_wish_to_unbuckle), I18n.T(Tx.unbuckle), sort_names(buckled_mobs) as DmList) as mob_living;
                 if (unbuckled == null)
                     return dot;
                 if (Dm.truthy(await user_unbuckle_mob(unbuckled, user)))
@@ -428,9 +429,9 @@ public partial class atom_movable : atom
         // we'll try it with a 2 second do_after delay.
         if (M != user && (get_turf(M) != get_turf(this)))
         {
-            M.visible_message(span_warning(I18n.T("[] starts buckling [] to []!", user, M, this)),
-                span_userdanger(I18n.T("[] starts buckling you to []!", user, this)),
-                span_hear(I18n.T("You hear metal clanking.")));
+            M.visible_message(span_warning(I18n.T(Tx.starts_buckling_to, user, M, this)),
+                span_userdanger(I18n.T(Tx.starts_buckling_you_to, user, this)),
+                span_hear(I18n.T(Tx.you_hear_metal_clanking)));
             if (!Dm.truthy(await do_after(user, buckle_delay, M)))
                 return FALSE;
 
@@ -453,17 +454,17 @@ public partial class atom_movable : atom
         if (being_buckled == buckler)
         {
             being_buckled.visible_message(
-                span_notice(I18n.T("[] buckles []self to [].", buckler, buckler.p_them(), this)),
-                span_notice(I18n.T("You buckle yourself to [].", this)),
-                span_hear(I18n.T("You hear metal clanking."))
+                span_notice(I18n.T(Tx.buckles_self_to, buckler, buckler.p_them(), this)),
+                span_notice(I18n.T(Tx.you_buckle_yourself_to, this)),
+                span_hear(I18n.T(Tx.you_hear_metal_clanking))
             );
         }
         else
         {
             being_buckled.visible_message(
-                span_warning(I18n.T("[] buckles [] to []!", buckler, being_buckled, this)),
-                span_warning(I18n.T("[] buckles you to []!", buckler, this)),
-                span_hear(I18n.T("You hear metal clanking."))
+                span_warning(I18n.T(Tx.buckles_to, buckler, being_buckled, this)),
+                span_warning(I18n.T(Tx.buckles_you_to, buckler, this)),
+                span_hear(I18n.T(Tx.you_hear_metal_clanking))
             );
         }
     }
@@ -503,17 +504,17 @@ public partial class atom_movable : atom
         if (unbuckled_mob == unbuckler)
         {
             unbuckled_mob.visible_message(
-                span_notice(I18n.T("[] unbuckles []self from [].", unbuckler, unbuckler.p_them(), this)),
-                span_notice(I18n.T("You unbuckle yourself from [].", this)),
-                span_hear(I18n.T("You hear metal clanking."))
+                span_notice(I18n.T(Tx.unbuckles_self_from, unbuckler, unbuckler.p_them(), this)),
+                span_notice(I18n.T(Tx.you_unbuckle_yourself_from, this)),
+                span_hear(I18n.T(Tx.you_hear_metal_clanking))
             );
         }
         else
         {
             unbuckled_mob.visible_message(
-                span_notice(I18n.T("[] unbuckles [] from [].", unbuckler, unbuckled_mob, this)),
-                span_notice(I18n.T("[] unbuckles you from [].", unbuckler, this)),
-                span_hear(I18n.T("You hear metal clanking."))
+                span_notice(I18n.T(Tx.unbuckles_from, unbuckler, unbuckled_mob, this)),
+                span_notice(I18n.T(Tx.unbuckles_you_from, unbuckler, this)),
+                span_hear(I18n.T(Tx.you_hear_metal_clanking))
             );
         }
     }

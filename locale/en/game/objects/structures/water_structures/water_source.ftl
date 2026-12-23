@@ -1,0 +1,16 @@
+someones-already-washing-here = Someone's already washing here!
+face = face
+hands = hands
+starts-washing = { $a1 } starts washing { $a2 } { $a3 }...
+you-start-washing-your = You start washing your { $a1 }...
+your-hands-are-covered-by-something = Your hands are covered by something!
+washes-using = { $a1 } washes { $a2 } { $a3 } using { $a4 }.
+you-wash-your-using = You wash your { $a1 } using { $a2 }.
+is-full = \The { $a1 } is full.
+you-fill-from = You fill { $a1 } from { $a2 }.
+shocks-self-while-attempting-to-wash-the = { $a1 } shocks { $a2 }self while attempting to wash the active { $a3 }!
+you-unwisely-attempt-to-wash-while-its = You unwisely attempt to wash { $a1 } while it's still on.
+you-wet-in = You wet { $a1 } in { $a2 }.
+you-start-washing = You start washing { $a1 }...
+washes-using-2 = { $a1 } washes { $a2 } using { $a3 }.
+you-wash-using = You wash { $a1 } using { $a2 }.

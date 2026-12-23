@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_anomaly_anomaly_core;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,7 +48,7 @@ public partial class obj_item_assembly_signaler_anomaly : obj_item_assembly_sign
     {
         datum_mind suicidee = __extra.Length > 0 ? __extra[0] as datum_mind : null;
         mob_living user = suicidee.current as mob_living;
-        user.visible_message(span_suicide(I18n.T("[]'s [] is reacting to the radio signal, warping [] body!", user, name, user.p_their())));
+        user.visible_message(span_suicide(I18n.T(Tx.s_is_reacting_to_the_radio_signal, user, name, user.p_their())));
         user.set_suicide(TRUE);
         await user.gib(DROP_ALL_REMAINS);
     }
@@ -62,7 +63,7 @@ public partial class obj_item_assembly_signaler_anomaly : obj_item_assembly_sign
     // tg: code/modules/research/anomaly/anomaly_core.dm:36
     public override object analyzer_act(mob_living user = null, obj_item tool = null)
     {
-        to_chat(user, span_notice(I18n.T("Analyzing... []'s stabilized field is fluctuating along frequency [], code [].", this, format_frequency(frequency), code)));
+        to_chat(user, span_notice(I18n.T(Tx.analyzing_s_stabilized_field_is_fluctuat, this, format_frequency(frequency), code)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -272,7 +273,7 @@ public partial class obj_item_assembly_signaler_anomaly_weather : obj_item_assem
 
         foreach (mob_living hit_mob in Dm.each<mob_living>(target))
         {
-            to_chat(hit_mob, span_userdanger(I18n.T("You've been struck by lightning!")));
+            to_chat(hit_mob, span_userdanger(I18n.T(Tx.youve_been_struck_by_lightning)));
             await hit_mob.electrocute_act(20, this, flags: Dm.bitor(SHOCK_TESLA, SHOCK_NOSTUN));
         }
 

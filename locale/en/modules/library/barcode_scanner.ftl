@@ -1,0 +1,15 @@
+check-in = Check in
+check-out = Check out
+add-to-inventory = Add to inventory
+toggle-scanning-mode = Toggle scanning mode
+not-connected-to-computer = not connected to computer!
+checked-in = checked in
+isnt-checked-out = isn't checked out!
+already-checked-out = already checked out!
+set-for-check-out = set for check out
+not-in-inventory = not in inventory!
+added-to-inventory = added to inventory
+connect-to-computer = connect to computer!
+check-out-mode = check-out mode
+inventory-adding-mode = inventory adding mode
+check-in-mode = check-in mode

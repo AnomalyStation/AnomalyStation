@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_under_syndicate;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,8 +32,8 @@ public partial class obj_item_clothing_under_syndicate_tacticool : obj_item_clot
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(dot, I18n.T("It has a label that says cleaning this 'genuine' Waffle Corp. product with cleaning solutions other than Grime Liberator telelocational podcrystals will void the warranty."));
-        Dm.append(dot, I18n.T("What on earth is a <font color='red'>tele</font>locational pod<font color='red'>crystal</font>?"));
+        Dm.append(dot, I18n.T(Tx.it_has_a_label_that_says_cleaning));
+        Dm.append(dot, I18n.T(Tx.what_on_earth_is_a_tele_locational));
         return dot;
     }
 

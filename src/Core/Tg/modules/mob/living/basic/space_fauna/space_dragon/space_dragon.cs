@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_space_dragon_space_dragon;
 
 namespace Anomaly.Core.Tg;
 
@@ -65,7 +66,7 @@ public partial class mob_living_basic_space_dragon : mob_living_basic
             return dot;
         if (Dm.truthy(client.get_award_status(typeof(datum_award_achievement_misc_sharkdragon))))
         {
-            if (Dm.eq(await tgui_alert(this, I18n.T("Shall you take the dragon form or the shark form?"), I18n.T("Shark Form Unlocked"), Dm.list(I18n.T("Dragon"), I18n.T("Shark"))), I18n.T("Shark")))
+            if (Dm.eq(await tgui_alert(this, I18n.T(Tx.shall_you_take_the_dragon_form_or), I18n.T(Tx.shark_form_unlocked), Dm.list(I18n.T(Tx.dragon), I18n.T(Tx.shark))), I18n.T(Tx.shark)))
                 sharkify();
         }
         await rename_dragon();
@@ -90,7 +91,7 @@ public partial class mob_living_basic_space_dragon : mob_living_basic
         base_pixel_z -= 3;
         do_jitter_animation(150);
         shark_form = TRUE;
-        desc = I18n.T("A piscine mutation of the fearsome leviathan whose flight defies modern physics. Said to be the other ultimate stage in the life cycle of the Space Carp.");
+        desc = I18n.T(Tx.a_piscine_mutation_of_the_fearsome_levia);
         icon_state = Dm.eq(icon_state, icon_living) ? "sharkdragon" : "sharkdragon_dead";
         icon_living = "sharkdragon";
         icon_dead = "sharkdragon_dead";
@@ -104,14 +105,14 @@ public partial class mob_living_basic_space_dragon : mob_living_basic
     // tg: code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:132
     public virtual async DmTask rename_dragon()
     {
-        object chosen_name = await sanitize_name(reject_bad_text(await tgui_input_text(this, I18n.T("What would you like your name to be?"), I18n.T("Choose Your Name"), real_name, MAX_NAME_LEN)));
+        object chosen_name = await sanitize_name(reject_bad_text(await tgui_input_text(this, I18n.T(Tx.what_would_you_like_your_name_to), I18n.T(Tx.choose_your_name), real_name, MAX_NAME_LEN)));
         if (!Dm.truthy(chosen_name)) // Null or empty or rejected
         {
-            to_chat(this, span_warning(I18n.T("Not a valid name, please try again.")));
+            to_chat(this, span_warning(I18n.T(Tx.not_a_valid_name_please_try_again)));
             await rename_dragon();
             return;
         }
-        to_chat(this, span_notice(I18n.T("Your name is now [], the feared Space Dragon.", span_name(Dm.text("[]", chosen_name)))));
+        to_chat(this, span_notice(I18n.T(Tx.your_name_is_now_the_feared_space, span_name(Dm.text("[]", chosen_name)))));
         await fully_replace_character_name(null, chosen_name, log_new_name: TRUE);
     }
 
@@ -119,17 +120,17 @@ public partial class mob_living_basic_space_dragon : mob_living_basic
     // tg: code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:142
     public virtual async DmTask select_colour()
     {
-        chosen_colour = await tgui_color_picker(this, I18n.T("What colour would you like to be?"), I18n.T("Colour Selection"), COLOR_WHITE);
+        chosen_colour = await tgui_color_picker(this, I18n.T(Tx.what_colour_would_you_like_to_be), I18n.T(Tx.colour_selection), COLOR_WHITE);
         if (!Dm.truthy(chosen_colour)) // Redo proc until we get a color
         {
-            to_chat(this, span_warning(I18n.T("Not a valid colour, please try again.")));
+            to_chat(this, span_warning(I18n.T(Tx.not_a_valid_colour_please_try_again)));
             await select_colour();
             return;
         }
         DmList skin_hsv = rgb2hsv(chosen_colour);
         if (Dm.lt(skin_hsv[3], REJECT_DARK_COLOUR_THRESHOLD))
         {
-            to_chat(this, span_danger(I18n.T("Invalid colour. Your colour is not bright enough.")));
+            to_chat(this, span_danger(I18n.T(Tx.invalid_colour_your_colour_is_not_bright)));
             await select_colour();
             return;
         }
@@ -193,7 +194,7 @@ public partial class mob_living_basic_space_dragon : mob_living_basic
             return COMPONENT_HOSTILE_NO_ATTACK; // Easy to misclick yourself, let's not
         if (Dm.truthy(DOING_INTERACTION(source, DOAFTER_SOURCE_SPACE_DRAGON_INTERACTION)))
         {
-            source.balloon_alert(source, I18n.T("busy!"));
+            source.balloon_alert(source, I18n.T(Tx.busy));
             return COMPONENT_HOSTILE_NO_ATTACK;
         }
         if (isfish(target))
@@ -211,7 +212,7 @@ public partial class mob_living_basic_space_dragon : mob_living_basic
     // tg: code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:206
     public virtual async DmTask try_eat(atom_movable food = null)
     {
-        balloon_alert(this, I18n.T("swallowing..."));
+        balloon_alert(this, I18n.T(Tx.swallowing));
         if (Dm.truthy(await do_after(this, 3 * SECONDS, target: food)))
         {
             if (isliving(food))
@@ -237,7 +238,7 @@ public partial class mob_living_basic_space_dragon : mob_living_basic
         if (QDELETED(food) || food.loc == this)
             return FALSE;
         playsound(this, Dm.resource("sound/effects/magic/demon_attack1.ogg"), 60, TRUE);
-        visible_message(span_boldwarning(I18n.T("[] swallows [] whole!", this, food)));
+        visible_message(span_boldwarning(I18n.T(Tx.swallows_whole, this, food)));
         food.extinguish_mob(); // It's wet in there, and our food is likely to be on fire. Let's be decent and not husk them.
         await food.forceMove(this);
         return TRUE;
@@ -261,11 +262,11 @@ public partial class mob_living_basic_space_dragon : mob_living_basic
         }
         await adjust_brute_loss(round(-health_recovered, 1));
         playsound(this, Dm.resource("sound/effects/magic/demon_attack1.ogg"), 40, TRUE);
-        visible_message(span_boldwarning(I18n.T("[] swallows [] whole!", this, fish)));
+        visible_message(span_boldwarning(I18n.T(Tx.swallows_whole, this, fish)));
         if (HAS_TRAIT(fish, TRAIT_YUCKY_FISH))
         {
-            balloon_alert(this, I18n.T("disgusting!"));
-            to_chat(this, span_warning(I18n.T("that [] tasted awful, you feel like you're about to throw up...", fish.name)));
+            balloon_alert(this, I18n.T(Tx.disgusting));
+            to_chat(this, span_warning(I18n.T(Tx.that_tasted_awful_you_feel_like_youre, fish.name)));
             _addtimer(Dm.@new<datum_callback>(this, nameof(barf_contents)), 3 * SECONDS, file: "code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm", line: 247);
         }
         qdel(fish);
@@ -276,7 +277,7 @@ public partial class mob_living_basic_space_dragon : mob_living_basic
     {
         do_jitter_animation(300);
         _addtimer(Dm.@new<datum_callback>(this, nameof(sharkify)), 1.2f * SECONDS, file: "code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm", line: 252);
-        visible_message(span_warning(I18n.T("[] begins mutating!", this)));
+        visible_message(span_warning(I18n.T(Tx.begins_mutating, this)));
     }
 
     // tg: code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:255
@@ -286,7 +287,7 @@ public partial class mob_living_basic_space_dragon : mob_living_basic
             return;
         Dm.@new<obj_effect_decal_cleanable_vomit>(loc);
         playsound(this, Dm.resource("sound/effects/splat.ogg"), vol: 50, vary: TRUE);
-        visible_message(span_danger(I18n.T("[] vomits up everything it ate so far!", this)));
+        visible_message(span_danger(I18n.T(Tx.vomits_up_everything_it_ate_so_far, this)));
         foreach (atom_movable eaten in Dm.each<atom_movable>(this))
         {
             if (HAS_TRAIT(eaten, TRAIT_NOT_BARFABLE))
@@ -324,7 +325,7 @@ public partial class mob_living_basic_space_dragon : mob_living_basic
             return;
         Dm.@new<obj_effect_decal_cleanable_vomit>(loc);
         playsound(this, Dm.resource("sound/effects/splat.ogg"), vol: 50, vary: TRUE);
-        visible_message(span_danger(I18n.T("[] vomits up []!", this, eaten)));
+        visible_message(span_danger(I18n.T(Tx.vomits_up, this, eaten)));
         Waiting.NoSleep(eaten.forceMove(loc));
         Waiting.NoSleep(eaten.Paralyze(5 * SECONDS));
     }

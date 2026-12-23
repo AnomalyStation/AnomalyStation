@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_projectile_special_floral;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class obj_projectile_energy_flora : obj_projectile_energy
         mob_living hit_plant = target as mob_living;
         if (!Dm.truthy(Dm.bitand(hit_plant.mob_biotypes, MOB_PLANT)))
         {
-            hit_plant.show_message(span_notice(I18n.T("The radiation beam dissipates harmlessly through your body.")));
+            hit_plant.show_message(span_notice(I18n.T(Tx.the_radiation_beam_dissipates_harmlessly)));
             return BULLET_ACT_BLOCK;
         }
 
@@ -51,16 +52,16 @@ public partial class obj_projectile_energy_flora_mut : obj_projectile_energy_flo
         if (prob(85))
         {
             await hit_plant.adjust_fire_loss(rand(5, 15));
-            hit_plant.show_message(span_userdanger(I18n.T("The radiation beam singes you!")));
+            hit_plant.show_message(span_userdanger(I18n.T(Tx.the_radiation_beam_singes_you)));
             return;
         }
 
         await hit_plant.adjust_tox_loss(rand(3, 6));
         await hit_plant.Paralyze(10 * SECONDS);
         hit_plant.visible_message(
-            span_warning(I18n.T("[] writhes in pain as [] vacuoles boil.", hit_plant, hit_plant.p_their())),
-            span_userdanger(I18n.T("You writhe in pain as your vacuoles boil!")),
-            span_hear(I18n.T("You hear the crunching of leaves.")));
+            span_warning(I18n.T(Tx.writhes_in_pain_as_vacuoles_boil, hit_plant, hit_plant.p_their())),
+            span_userdanger(I18n.T(Tx.you_writhe_in_pain_as_your_vacuoles)),
+            span_hear(I18n.T(Tx.you_hear_the_crunching_of_leaves)));
         if (iscarbon(hit_plant) && Dm.truthy(hit_plant.has_dna()))
         {
             mob_living_carbon carbon_plant = hit_plant as mob_living_carbon;
@@ -91,7 +92,7 @@ public partial class obj_projectile_energy_flora_evolution : obj_projectile_ener
     // tg: code/modules/projectiles/projectile/special/floral.dm:63
     public override async DmTask on_hit_plant_effect(mob_living hit_plant = null)
     {
-        hit_plant.show_message(span_notice(I18n.T("The radiation beam leaves you feeling disoriented!")));
+        hit_plant.show_message(span_notice(I18n.T(Tx.the_radiation_beam_leaves_you_feeling_di)));
         await hit_plant.set_dizzy_if_lower(30 * SECONDS);
         await hit_plant.emote("flip");
         await hit_plant.emote("spin");

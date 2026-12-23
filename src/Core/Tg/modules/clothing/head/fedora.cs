@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_head_fedora;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,8 +31,8 @@ public partial class obj_item_clothing_head_fedora : obj_item_clothing_head
         if (Dm.eq(user.gender, FEMALE))
             return null;
         mob_living_carbon_human H = (mob_living_carbon_human)user;
-        user.visible_message(span_suicide(I18n.T("[] is donning []! It looks like [] trying to be nice to girls.", user, this, user.p_theyre())));
-        await user.say(I18n.T("M'lady."), forced: "fedora suicide");
+        user.visible_message(span_suicide(I18n.T(Tx.is_donning_it_looks_like_trying_to, user, this, user.p_theyre())));
+        await user.say(I18n.T(Tx.mlady), forced: "fedora suicide");
         await sleep(1 * SECONDS);
         H.facial_hairstyle = "Neckbeard";
         return BRUTELOSS;

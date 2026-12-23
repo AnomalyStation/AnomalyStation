@@ -1,0 +1,11 @@
+you-pull-back-the-tab-of = You pull back the tab of \the { $a1 }.
+s-lid-hasnt-been-opened = { $a1 }'s lid hasn't been opened!
+you-browse-the-back-of-the-box = <i>You browse the back of the box...</i>
+ready-donk-a-product-of-donk-co = Ready-Donk: a product of Donk Co.
+heating-instructions-open-box-and-pierce = Heating instructions: open box and pierce film, heat in microwave on high for 2 minutes. Allow to stand for 60 seconds prior to eating. Product will be hot.
+per-200g-serving-contains-8g-sodium-25g = Per 200g serving contains: 8g Sodium; 25g Fat, of which 22g are saturated; 2g Sugar.
+chows-down-on = { $a1 } chows down on { $a2 }.
+you-chow-down-on = You chow down on { $a1 }.
+you-hear-sloppy-eating-noises = You hear sloppy eating noises.
+is-inked-by = { $a1 } is inked by { $a2 }!
+youve-been-inked-by = You've been inked by { $a1 }!

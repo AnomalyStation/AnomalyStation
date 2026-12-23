@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha_working_ripley;
 
 namespace Anomaly.Core.Tg;
 
@@ -270,16 +271,16 @@ public partial class obj_item_mecha_parts_mecha_equipment_ejector : obj_item_mec
     // tg: code/modules/vehicles/mecha/working/ripley.dm:327
     public override async DmTask<object> relay_container_resist_act(mob_living user = null, obj container = null)
     {
-        to_chat(user, span_notice(I18n.T("You lean on the back of [] and start pushing so it falls out of [].", container, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_lean_on_the_back_of_and, container, this)));
         if (Dm.truthy(await do_after(user, 30 * SECONDS, target: container)))
         {
             if (user == null || IS_UNCONSCIOUS_OR_CRIT(user) || user.loc != this || container.loc != this)
                 return null;
-            to_chat(user, span_notice(I18n.T("You successfully pushed [] out of []!", container, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_successfully_pushed_out_of, container, this)));
             await container.forceMove(drop_location() as atom);
         }
         else if (user.loc == this) //so we don't get the message if we resisted multiple times and succeeded.
-            to_chat(user, span_warning(I18n.T("You fail to push [] out of []!", container, this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_fail_to_push_out_of, container, this)));
         return null;
     }
 
@@ -307,7 +308,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_ejector : obj_item_mec
             obj crate = Dm.locate_ref(@params["cargoref"]) is obj found && Dm.@in(found, contents) ? found : null;
             if (crate == null)
                 return FALSE;
-            to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_notice(I18n.T("You unload [].", crate))));
+            to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_notice(I18n.T(Tx.you_unload, crate))));
             await crate.forceMove(drop_location() as atom);
             if (crate == chassis.ore_box)
                 chassis.ore_box = null;
@@ -356,7 +357,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_ejector_seccage : obj_
     // tg: code/modules/vehicles/mecha/working/ripley.dm:390
     public virtual object stop_cuff_removal(datum source = null, obj_item cuffs = null)
     {
-        to_chat(source, span_warning(I18n.T("You don't have the room to remove []!", cuffs)));
+        to_chat(source, span_warning(I18n.T(Tx.you_dont_have_the_room_to_remove, cuffs)));
         return COMSIG_MOB_BLOCK_CUFF_REMOVAL;
     }
 
@@ -368,7 +369,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_ejector_seccage : obj_
             mob passenger = Dm.locate_ref(@params["cargoref"]) is mob found && Dm.@in(found, contents) ? found : null;
             if (passenger == null)
                 return FALSE;
-            to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_notice(I18n.T("You unload [].", passenger))));
+            to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_notice(I18n.T(Tx.you_unload, passenger))));
             await passenger.forceMove(drop_location() as atom);
             _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/_step", passenger, chassis.dir), 1, file: "code/modules/vehicles/mecha/working/ripley.dm", line: 401); //That's right, one tick. Just enough to cause the tile move animation.
             playsound(chassis, Dm.resource("sound/items/weapons/tap.ogg"), 50, TRUE);
@@ -386,17 +387,17 @@ public partial class obj_item_mecha_parts_mecha_equipment_ejector_seccage : obj_
         if (Dm.num(user.mob_size) > MOB_SIZE_HUMAN)
             breakout_time = 6 * SECONDS;
 
-        to_chat(user, span_notice(I18n.T("You begin attempting a breakout. (This will take around [] and [] needs to remain stationary.)", DisplayTimeText(breakout_time), chassis)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_attempting_a_breakout_this_wil, DisplayTimeText(breakout_time), chassis)));
         if (!Dm.truthy(await do_after(user, breakout_time, target: chassis)))
             return null;
-        to_chat(user, span_notice(I18n.T("You break out of the [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_break_out_of_the, this)));
         playsound(chassis, Dm.resource("sound/items/tools/crowbar.ogg"), 100, TRUE);
         await cheese_it(user);
         foreach (mob freebird in Dm.each<mob>(contents.Copy()))
         {
             if (user != freebird)
             {
-                to_chat(freebird, span_warning(I18n.T("[] has managed to open the hatch, and you fall out with him. You're free!", user)));
+                to_chat(freebird, span_warning(I18n.T(Tx.has_managed_to_open_the_hatch_and, user)));
                 await cheese_it(freebird as mob_living);
             }
         }

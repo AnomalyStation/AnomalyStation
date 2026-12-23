@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_internal_heart_heart_ethereal;
 
 namespace Anomaly.Core.Tg;
 
@@ -81,11 +82,11 @@ public partial class obj_item_organ_heart_ethereal : obj_item_organ_heart
 
         float sw__1 = Dm.num(timeleft(crystalize_timer_id));
         if (sw__1 >= 0 && sw__1 <= CRYSTALIZE_STAGE_ENGULFING)
-            Dm.append(examine_list, span_warning(I18n.T("Crystals are almost engulfing []! ", examined_human)));
+            Dm.append(examine_list, span_warning(I18n.T(Tx.crystals_are_almost_engulfing, examined_human)));
         else if (sw__1 >= CRYSTALIZE_STAGE_ENGULFING && sw__1 <= CRYSTALIZE_STAGE_ENCROACHING)
-            Dm.append(examine_list, span_notice(I18n.T("Crystals are starting to cover []. ", examined_human)));
+            Dm.append(examine_list, span_notice(I18n.T(Tx.crystals_are_starting_to_cover, examined_human)));
         else if (sw__1 >= CRYSTALIZE_STAGE_SMALL)
-            Dm.append(examine_list, span_notice(I18n.T("Some crystals are coming out of []. ", examined_human)));
+            Dm.append(examine_list, span_notice(I18n.T(Tx.some_crystals_are_coming_out_of, examined_human)));
     }
 
     ///On stat changes, if the victim is no longer dead but they're crystalizing, cancel it, if they become dead, start the crystalizing process if possible
@@ -109,8 +110,8 @@ public partial class obj_item_organ_heart_ethereal : obj_item_organ_heart
         if (HAS_TRAIT(victim, TRAIT_CANNOT_CRYSTALIZE))
             return; // no reviving during mafia, or other inconvenient times.
 
-        to_chat(victim, span_nicegreen(I18n.T("Crystals start forming around your dead body.")));
-        victim.visible_message(span_notice(I18n.T("Crystals start forming around [].", victim)), ignored_mobs: victim);
+        to_chat(victim, span_nicegreen(I18n.T(Tx.crystals_start_forming_around_your_dead)));
+        victim.visible_message(span_notice(I18n.T(Tx.crystals_start_forming_around, victim)), ignored_mobs: victim);
 
         ADD_TRAIT(victim, TRAIT_CORPSELOCKED, SPECIES_TRAIT);
 
@@ -127,8 +128,8 @@ public partial class obj_item_organ_heart_ethereal : obj_item_organ_heart
     public virtual void reset_crystalizing(mob_living defender = null, mob_living attacker = null, object zone = null, obj_item weapon = null)
     {
         defender.visible_message(
-            span_notice(I18n.T("The crystals on [] are gently broken off.", defender)),
-            span_notice(I18n.T("The crystals on your corpse are gently broken off, and will need some time to recover.")));
+            span_notice(I18n.T(Tx.the_crystals_on_are_gently_broken_off, defender)),
+            span_notice(I18n.T(Tx.the_crystals_on_your_corpse_are_gently)));
         deltimer(crystalize_timer_id);
         crystalize_timer_id = _addtimer(Dm.@new<datum_callback>(this, nameof(crystalize), defender), CRYSTALIZE_DISARM_WAIT_TIME, TIMER_STOPPABLE, file: "code/modules/surgery/organs/internal/heart/heart_ethereal.dm", line: 105); //Lets us restart the timer on disarm
     }
@@ -144,7 +145,7 @@ public partial class obj_item_organ_heart_ethereal : obj_item_organ_heart
 
         if (ismob(location) || isitem(location) || iseffect(location) || HAS_TRAIT_FROM(this, TRAIT_HUSK, CHANGELING_DRAIN)) //Stops crystallization if they are eaten by a dragon, turned into a legion, consumed by his grace, etc.
         {
-            to_chat(ethereal, span_warning(I18n.T("You were unable to finish your crystallization, for obvious reasons.")));
+            to_chat(ethereal, span_warning(I18n.T(Tx.you_were_unable_to_finish_your_crystalli)));
             stop_crystalization_process(ethereal, FALSE);
             return;
         }
@@ -201,8 +202,8 @@ public partial class obj_item_organ_heart_ethereal : obj_item_organ_heart
         mob_living_carbon_human ethereal = source as mob_living_carbon_human;
 
         ethereal.visible_message(
-            span_notice(I18n.T("The crystals on [] are completely shattered and stopped growing.", ethereal)),
-            span_warning(I18n.T("The crystals on your body have completely broken.")));
+            span_notice(I18n.T(Tx.the_crystals_on_are_completely_shattered, ethereal)),
+            span_warning(I18n.T(Tx.the_crystals_on_your_body_have_completel)));
 
         stop_crystalization_process(ethereal);
     }
@@ -230,8 +231,8 @@ public partial class obj_structure_ethereal_crystal : obj_structure
             return INITIALIZE_HINT_QDEL;
         }
         this.ethereal_heart = ethereal_heart;
-        ethereal_heart.owner.visible_message(span_notice(I18n.T("The crystals fully encase []!", ethereal_heart.owner)));
-        to_chat(ethereal_heart.owner, span_notice(I18n.T("You are encased in a huge crystal!")));
+        ethereal_heart.owner.visible_message(span_notice(I18n.T(Tx.the_crystals_fully_encase, ethereal_heart.owner)));
+        to_chat(ethereal_heart.owner, span_notice(I18n.T(Tx.you_are_encased_in_a_huge_crystal)));
         playsound(get_turf(this), Dm.resource("sound/mobs/humanoids/ethereal/ethereal_crystalization.ogg"), 50);
         atom_movable possible_chair = ethereal_heart.owner.buckled;
         if (possible_chair != null)
@@ -274,7 +275,7 @@ public partial class obj_structure_ethereal_crystal : obj_structure
         {
             Waiting.NoSleep(living.forceMove(get_turf(this)));
             REMOVE_TRAIT(living, TRAIT_CORPSELOCKED, SPECIES_TRAIT);
-            visible_message(span_notice(I18n.T("The crystals shatters, causing [] to fall out.", living)));
+            visible_message(span_notice(I18n.T(Tx.the_crystals_shatters_causing_to_fall_ou, living)));
         }
 
         deltimer(crystal_heal_timer);
@@ -297,7 +298,7 @@ public partial class obj_structure_ethereal_crystal : obj_structure
         mob_living_carbon regenerating = ethereal_heart.owner;
 
         playsound(get_turf(regenerating), Dm.resource("sound/mobs/humanoids/ethereal/ethereal_revive.ogg"), 100);
-        to_chat(regenerating, span_notice(I18n.T("You burst out of the crystal with vigour... </span><span class='userdanger'>But at a cost.")));
+        to_chat(regenerating, span_notice(I18n.T(Tx.you_burst_out_of_the_crystal_with)));
         await regenerating.revive(Dm.bitand(HEAL_ALL, ~HEAL_REFRESH_ORGANS));
 
         if (prob(10)) //10% chance for a severe trauma

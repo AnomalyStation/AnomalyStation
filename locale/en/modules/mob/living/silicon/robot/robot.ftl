@@ -1,0 +1,35 @@
+error-model-installer-reply-timeout-plea = ERROR: Model installer reply timeout. Please check internal connections.
+error-lockdown-is-engaged-please-disenga = ERROR: Lockdown is engaged. Please disengage lockdown to pick module.
+no-thrusters-are-installed = No thrusters are installed!
+you-activate-your-ion-thrusters = You activate your ion thrusters.
+you-deactivate-your-ion-thrusters = You deactivate your ion thrusters.
+alarm-detected-in = --- { $a1 } alarm detected in { $a2 }!
+alarm-in-has-been-cleared = --- { $a1 } alarm in { $a2 } has been cleared.
+cover-locked = cover locked
+cover-unlocked = cover unlocked
+chassis-cover-lock-glitches = chassis cover lock glitches
+chassis-cover-locked = chassis cover locked
+chassis-cover-unlocked = chassis cover unlocked
+alert-cyborg-detonation-detected = ALERT - Cyborg detonation detected: { $a1 }
+alert-remote-system-lockdown-engaged-try = ALERT - Remote system lockdown engaged. Trying to hack the lockdown subsystem...
+alert-remote-system-lockdown-override-fa = ALERT - Remote system lockdown override failed.
+alert-remote-system-lockdown-override-su = ALERT - Remote system lockdown override successful.
+alert-cyborg-successfully-overriden-the = ALERT - Cyborg { $a1 } successfully overriden the lockdown system
+headlamp-off = headlamp off!
+your-headlamp-is-broken-youll-need-a = Your headlamp is broken! You'll need a human to help replace it.
+disrupted = disrupted!
+oops-something-went-very-wrong-your-mmi = Oops! Something went very wrong, your MMI was unable to receive your mind. You have been ghosted. Please make a bug report so we can fix this bug.
+notice-new-cyborg-connection-detected = NOTICE - New cyborg connection detected: <a href='byond://?src={ $a1 };track={ $a2 }'>{ $a3 }</a>
+notice-cyborg-model-change-detected-has = NOTICE - Cyborg model change detected: { $a1 } has loaded the { $a2 } model.
+notice-cyborg-reclassification-detected = NOTICE - Cyborg reclassification detected: { $a1 } is now designated as { $a2 }.
+notice-new-cyborg-shell-detected = NOTICE - New cyborg shell detected: <a href='byond://?src={ $a1 };track={ $a2 }'>{ $a3 }</a>
+notice-remote-telemetry-lost-with = NOTICE - Remote telemetry lost with { $a1 }.
+you-cant-do-that-right-now = You can't do that right now!
+upgrade-error = Upgrade error.
+you-apply-the-upgrade-to = You apply the upgrade to { $a1 }.
+new-hardware-detected-identified-as-setu = ----------------{"\u000A"}New hardware detected...Identified as "<b>{ $a1 }</b>"...Setup complete.{"\u000A"}----------------
+really-cant-seem-to-mount = { $a1 } really can't seem to mount { $a2 }...
+unfortunately-just-cant-seem-to-hold-ont = Unfortunately, { $a1 } just can't seem to hold onto { $a2 }!
+locked-down = locked down!
+your-frustration-has-empowered-you-you-c = Your frustration has empowered you! You can now right yourself faster!
+is-knocked-off-of-by-the-charge = { $a1 } is knocked off of { $a2 } by the charge in { $a3 }'s chassis induced by the hyperkinetic dampener field!

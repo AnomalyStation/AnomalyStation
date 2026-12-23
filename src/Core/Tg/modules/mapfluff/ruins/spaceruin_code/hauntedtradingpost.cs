@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mapfluff_ruins_spaceruin_code_hauntedtradingpost;
 
 namespace Anomaly.Core.Tg;
 
@@ -214,7 +215,7 @@ public partial class obj_effect_overloader_trap : obj_effect
     {
         if (host_machine != null && host_machine.loc == loc) //if someone breaks or moves the machine before the trap goes off, this should fail to do anything
         {
-            visible_message(span_boldwarning(I18n.T("Sparks fly from [] as it shakes vigorously!", host_machine)));
+            visible_message(span_boldwarning(I18n.T(Tx.sparks_fly_from_as_it_shakes_vigorously, host_machine)));
             do_sparks(number: 3, source: host_machine);
             host_machine.Shake(2, 1, trigger_delay);
             _addtimer(Dm.@new<datum_callback>(this, nameof(trap_effect)), trigger_delay, file: "code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm", line: 295);
@@ -228,7 +229,7 @@ public partial class obj_effect_overloader_trap : obj_effect
         {
             if (Dm.truthy(faction_check_atom(living_mob)))
                 continue;
-            to_chat(living_mob, span_warning(I18n.T("You are struck by an arc of electricity!")));
+            to_chat(living_mob, span_warning(I18n.T(Tx.you_are_struck_by_an_arc_of)));
             Beam(living_mob, icon_state: Dm.text("lightning[]", rand(1, 12)), time: 0.5f * SECONDS);
             // the arguments after the flags are positional, as tg passes them (carbon reads jitter, stutter, then stun)
             await living_mob.electrocute_act(shock_damage, host_machine, 1, SHOCK_NOGLOVES, stun_duration, jitter_time, stutter_time);

@@ -1,0 +1,10 @@
+its-current-color-and-layer-are-and = Its current color and layer are { $a1 } and { $a2 }. Use in-hand to change.
+it-can-be-apart = It can be { $a1 } apart.
+wrenched = wrenched
+ununfastens = { $a1 } ununfastens \the { $a2 }.
+you-unfasten = You unfasten \the { $a1 }.
+you-hear-ratcheting = You hear ratcheting.
+wrench-duct = Wrench duct
+pick-duct = Pick duct
+place-on-ground-to-create-duct = Place on ground & { $a1 } to create duct.
+wrench = wrench

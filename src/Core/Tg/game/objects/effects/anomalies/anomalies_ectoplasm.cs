@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_anomalies_anomalies_ectoplasm;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class obj_effect_anomaly_ectoplasm : obj_effect_anomaly
         object dot = await base.examine(user, __extra);
 
         if (isobserver(user))
-            Dm.append(ref dot, span_info(I18n.T("Orbiting this anomaly will increase the size and intensity of its effects.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.orbiting_this_anomaly_will_increase_the)));
         return dot;
     }
 
@@ -41,11 +42,11 @@ public partial class obj_effect_anomaly_ectoplasm : obj_effect_anomaly
         object dot = await base.examine_more(user);
 
         if (effect_power >= 0 && effect_power <= 25)
-            Dm.append(ref dot, span_notice(I18n.T("The space around the anomaly faintly resonates. It doesn't seem very powerful at the moment.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_space_around_the_anomaly_faintly_res)));
         else if (effect_power >= 26 && effect_power <= 49)
-            Dm.append(ref dot, span_notice(I18n.T("The space around the anomaly seems to vibrate, letting out a noise that sounds like ghastly moaning. Someone should probably do something about that.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_space_around_the_anomaly_seems_to)));
         else if (effect_power >= 50 && effect_power <= 100)
-            Dm.append(ref dot, span_alert(I18n.T("The anomaly pulsates heavily, about to burst with unearthly energy. This can't be good.")));
+            Dm.append(ref dot, span_alert(I18n.T(Tx.the_anomaly_pulsates_heavily_about_to_bu)));
         return dot;
     }
 
@@ -116,7 +117,7 @@ public partial class obj_effect_anomaly_ectoplasm : obj_effect_anomaly
                     var mob_to_infect = (mob_living_carbon_human)impacted_thing;
                     await mob_to_infect.ForceContractDisease(Dm.@new<datum_disease_revblight>(), FALSE, TRUE); // gaps VI1
                     Dm.@new<obj_effect_temp_visual_revenant>(get_turf(mob_to_infect));
-                    to_chat(mob_to_infect, span_revenminor(I18n.T("A cacophony of ghostly wailing floods your ears for a moment. The noise subsides, but a distant whispering continues echoing inside of your head...")));
+                    to_chat(mob_to_infect, span_revenminor(I18n.T(Tx.a_cacophony_of_ghostly_wailing_floods_yo)));
                 }
 
                 if (impacted_thing is obj_structure_window window_to_damage)
@@ -249,7 +250,7 @@ public partial class obj_structure_ghost_portal : obj_structure
             Dm.append(ref candidate_list, GLOB.dead_player_list);
         }
 
-        var candidates = await SSpolling.poll_candidates(I18n.T("Would you like to participate in a spooky ghost swarm? (Warning: you will not be able to return to your body!)"), check_jobban: ROLE_SENTIENCE, poll_time: 10 * SECONDS, group: candidate_list, alert_pic: this, role_name_text: "ghost swarm") as DmList;
+        var candidates = await SSpolling.poll_candidates(I18n.T(Tx.would_you_like_to_participate_in_a), check_jobban: ROLE_SENTIENCE, poll_time: 10 * SECONDS, group: candidate_list, alert_pic: this, role_name_text: "ghost swarm") as DmList;
         foreach (mob_dead_observer candidate_ghost in Dm.each_cast<mob_dead_observer>(candidates))
         {
             var new_ghost = Dm.@new<mob_living_basic_ghost_swarm>(get_turf(this));
@@ -260,7 +261,7 @@ public partial class obj_structure_ghost_portal : obj_structure
             if (Dm.truthy(policy))
                 to_chat(new_ghost, policy);
             else
-                to_chat(new_ghost, span_revenboldnotice(I18n.T("You are a lost soul, brought back to the realm of the living. Your time on this plane is limited, and you will soon be dragged back into the void!")));
+                to_chat(new_ghost, span_revenboldnotice(I18n.T(Tx.you_are_a_lost_soul_brought_back)));
             new_ghost.log_message("was returned to the living world as a ghost by an ectoplasmic anomaly.", LOG_GAME);
         }
     }
@@ -282,7 +283,7 @@ public static partial class GlobalProcs
     {
         foreach (mob_living mob_to_delete in Dm.each_cast<mob_living>(delete_list))
         {
-            mob_to_delete.visible_message(span_alert(I18n.T("The [] wails as it is torn back into the void!", mob_to_delete)), span_alert(I18n.T("You let out one last wail as you are sucked back into the realm of the dead. Then suddenly, you're back in the comforting embrace of the afterlife.")), span_hear(I18n.T("You hear ethereal wailing.")));
+            mob_to_delete.visible_message(span_alert(I18n.T(Tx.the_wails_as_it_is_torn_back, mob_to_delete)), span_alert(I18n.T(Tx.you_let_out_one_last_wail_as)), span_hear(I18n.T(Tx.you_hear_ethereal_wailing)));
             // tg plays pick(delete_list), a ghost mob of the list, as the sound (no sound); the portal's wails are meant
             playsound(mob_to_delete, pick(obj_structure_ghost_portal.SpookyNoises()), 50);
             Dm.@new<obj_effect_temp_visual_revenant_cracks>(get_turf(mob_to_delete));

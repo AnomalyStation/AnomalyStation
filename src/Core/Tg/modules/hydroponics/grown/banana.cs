@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_grown_banana;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,7 +33,7 @@ public partial class obj_item_food_grown_banana : obj_item_food_grown
     {
         object dot = base.Initialize(mapload, __extra);
         if (prob(1))
-            Waiting.NoSleep(AddComponent(typeof(datum_component_boomerang), Dm.named("boomerang_throw_range", throw_range + 4), Dm.named("thrower_easy_catch_enabled", TRUE), Dm.named("examine_message", span_green(I18n.T("The curve on this one looks particularly acute.")))));
+            Waiting.NoSleep(AddComponent(typeof(datum_component_boomerang), Dm.named("boomerang_throw_range", throw_range + 4), Dm.named("thrower_easy_catch_enabled", TRUE), Dm.named("examine_message", span_green(I18n.T(Tx.the_curve_on_this_one_looks_particularly)))));
         return dot;
     }
 
@@ -49,7 +50,7 @@ public partial class obj_item_food_grown_banana : obj_item_food_grown
     // tg: code/modules/hydroponics/grown/banana.dm:48
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is aiming [] at []self! It looks like [] trying to commit suicide!", user, this, user.p_them(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_aiming_at_self_it_looks_like, user, this, user.p_them(), user.p_theyre())));
         playsound(loc, Dm.resource("sound/items/bikehorn.ogg"), 50, TRUE, -1);
         await sleep(2.5f * SECONDS);
         if (user == null)
@@ -58,7 +59,7 @@ public partial class obj_item_food_grown_banana : obj_item_food_grown
         await sleep(2.5f * SECONDS);
         if (user == null)
             return OXYLOSS;
-        user.visible_message(I18n.T("<B>[]</B> laughs so hard they begin to suffocate!", user));
+        user.visible_message(I18n.T(Tx.laughs_so_hard_they_begin_to_suffocate, user));
         return OXYLOSS;
     }
 }
@@ -90,7 +91,7 @@ public partial class obj_item_grown_bananapeel : obj_item_grown
     // tg: code/modules/hydroponics/grown/banana.dm:86
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is deliberately slipping on []! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_deliberately_slipping_on_it_looks_lik, user, this, user.p_theyre())));
         playsound(loc, Dm.resource("sound/misc/slip.ogg"), 50, TRUE, -1);
         return BRUTELOSS;
     }
@@ -161,10 +162,10 @@ public partial class obj_item_food_grown_banana_bunch_monkeybomb : obj_item_food
         object dot = await base.examine(user, __extra);
         if (!HAS_TRAIT(user, TRAIT_SIMIAN))
         {
-            Dm.append(ref dot, span_notice(I18n.T("There's a banana label on one of the 'nanas you can't quite make out the details of.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.theres_a_banana_label_on_one_of)));
             return dot;
         }
-        Dm.append(ref dot, span_notice(I18n.T("The banana label on this bunch indicates that monkeys can use this as a sonic grenade with a 3 second timer!")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_banana_label_on_this_bunch_indicates)));
         return dot;
     }
 
@@ -173,7 +174,7 @@ public partial class obj_item_food_grown_banana_bunch_monkeybomb : obj_item_food
     {
         if (!HAS_TRAIT(user, TRAIT_SIMIAN))
         {
-            to_chat(user, span_notice(I18n.T("You don't really know what to do with this.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_dont_really_know_what_to_do)));
             return null;
         }
         else

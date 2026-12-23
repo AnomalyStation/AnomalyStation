@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_photography_camera_camera;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,24 +50,24 @@ public partial class obj_item_camera : obj_item
     // tg: code/modules/photography/camera/camera.dm:80
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
-        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Adjust Zoom");
-        context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T("Change Printer Mode");
+        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.adjust_zoom);
+        context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.change_printer_mode);
 
         if (held_item is obj_item_camera_film)
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Insert Film");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_film);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (held_item is obj_item_disk_holodisk)
         {
-            context[SCREENTIP_CONTEXT_LMB] = disk != null ? I18n.T("Swap Disks") : I18n.T("Insert Disk");
+            context[SCREENTIP_CONTEXT_LMB] = disk != null ? I18n.T(Tx.swap_disks) : I18n.T(Tx.insert_disk);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if ((held_item == null || held_item == this) && disk != null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Eject Disk");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.eject_disk);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -88,15 +89,15 @@ public partial class obj_item_camera : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        dot.Add(span_notice(I18n.T("It has [] photos left.", pictures_left)));
-        dot.Add(span_notice(I18n.T("Alt-click to change its focusing, allowing you to set how big of an area it will capture.")));
-        dot.Add(span_notice(I18n.T("Ctrl-click to change the printer between color and monochrome.")));
-        dot.Add(span_notice(I18n.T("The present dimensions of the picture are []", EXAMINE_HINT(Dm.text("[]x[]", APERTURE_TO_METERS(picture_size_x), APERTURE_TO_METERS(picture_size_y))))));
+        dot.Add(span_notice(I18n.T(Tx.it_has_photos_left, pictures_left)));
+        dot.Add(span_notice(I18n.T(Tx.alt_click_to_change_its_focusing_allowin)));
+        dot.Add(span_notice(I18n.T(Tx.ctrl_click_to_change_the_printer_between)));
+        dot.Add(span_notice(I18n.T(Tx.the_present_dimensions_of_the_picture_ar, EXAMINE_HINT(Dm.text("[]x[]", APERTURE_TO_METERS(picture_size_x), APERTURE_TO_METERS(picture_size_y))))));
 
         if (disk == null)
-            dot.Add(span_notice(I18n.T("It has a slot for a holorecord disk.")));
+            dot.Add(span_notice(I18n.T(Tx.it_has_a_slot_for_a_holorecord)));
         else
-            dot.Add(span_notice(I18n.T("It has \\an [] inserted.", disk.name)));
+            dot.Add(span_notice(I18n.T(Tx.it_has_inserted, disk.name)));
         return dot;
     }
 
@@ -127,13 +128,13 @@ public partial class obj_item_camera : obj_item
         {
             if (loc != user)
             {
-                to_chat(user, span_warning(I18n.T("You must be holding the camera to continue!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_must_be_holding_the_camera_to)));
                 return FALSE;
             }
-            desired_x = await tgui_input_number(user, I18n.T("Set camera half width Aperture"), I18n.T("Zoom"), picture_size_x, CAMERA_PICTURE_SIZE_HARD_LIMIT, 1);
+            desired_x = await tgui_input_number(user, I18n.T(Tx.set_camera_half_width_aperture), I18n.T(Tx.zoom), picture_size_x, CAMERA_PICTURE_SIZE_HARD_LIMIT, 1);
             if (!Dm.truthy(desired_x) || QDELETED(user) || QDELETED(this) || !Dm.truthy(await user.can_perform_action(this, Dm.bitor(FORBID_TELEKINESIS_REACH, ALLOW_PAI))) || loc != user)
                 return FALSE;
-            desired_y = await tgui_input_number(user, I18n.T("Set camera half height Aperture"), I18n.T("Zoom"), picture_size_y, CAMERA_PICTURE_SIZE_HARD_LIMIT, 1);
+            desired_y = await tgui_input_number(user, I18n.T(Tx.set_camera_half_height_aperture), I18n.T(Tx.zoom), picture_size_y, CAMERA_PICTURE_SIZE_HARD_LIMIT, 1);
             if (!Dm.truthy(desired_y) || QDELETED(user) || QDELETED(this) || !Dm.truthy(await user.can_perform_action(this, Dm.bitor(FORBID_TELEKINESIS_REACH, ALLOW_PAI))) || loc != user)
                 return FALSE;
         }
@@ -142,7 +143,7 @@ public partial class obj_item_camera : obj_item
         picture_size_y = clamp(Dm.num(desired_y), 1, CAMERA_PICTURE_SIZE_HARD_LIMIT);
 
         if (user != null)
-            to_chat(user, span_notice(I18n.T("The dimensions of the picture will be []", EXAMINE_HINT(Dm.text("[]x[]", APERTURE_TO_METERS(picture_size_x), APERTURE_TO_METERS(picture_size_y))))));
+            to_chat(user, span_notice(I18n.T(Tx.the_dimensions_of_the_picture_will_be, EXAMINE_HINT(Dm.text("[]x[]", APERTURE_TO_METERS(picture_size_x), APERTURE_TO_METERS(picture_size_y))))));
 
         return TRUE;
     }
@@ -209,14 +210,14 @@ public partial class obj_item_camera : obj_item
         if (!Dm.truthy(on))
         {
             if (user != null)
-                user.balloon_alert(user, I18n.T("flash still charging!"));
+                user.balloon_alert(user, I18n.T(Tx.flash_still_charging));
             return FALSE;
         }
 
         if (Dm.truthy(blending))
         {
             if (user != null)
-                user.balloon_alert(user, I18n.T("image still blending!"));
+                user.balloon_alert(user, I18n.T(Tx.image_still_blending));
             return FALSE;
         }
 
@@ -306,7 +307,7 @@ public partial class obj_item_camera : obj_item
         // do this before picture is taken so we can reveal revenants for the photo
         await steal_souls(mobs);
 
-        DmList desc_lines = Dm.list(I18n.T("This is a photo of an area of [] meters by [] meters.", width, height));
+        DmList desc_lines = Dm.list(I18n.T(Tx.this_is_a_photo_of_an_area, width, height));
         foreach (mob seen_mob in Dm.each<mob>(mobs))
         {
             mobs_spotted.Add(seen_mob);
@@ -384,23 +385,23 @@ public partial class obj_item_camera : obj_item
         {
             if (!Dm.truthy(pictures_left))
             {
-                to_chat(user, span_warning(I18n.T("No film left.")));
+                to_chat(user, span_warning(I18n.T(Tx.no_film_left)));
                 return;
             }
 
             new_photo = Dm.@new<obj_item_photo>(this, picture);
 
-            to_chat(user, span_notice(I18n.T("[] photos left.", pictures_left)));
+            to_chat(user, span_notice(I18n.T(Tx.photos_left, pictures_left)));
 
             bool name_customized = false;
             if (Dm.truthy(can_customise))
             {
-                object customise = await tgui_alert(user, I18n.T("Do you want to customize the photo?"), I18n.T("Customization"), Dm.list("Yes", "No"));
+                object customise = await tgui_alert(user, I18n.T(Tx.do_you_want_to_customize_the_photo), I18n.T(Tx.customization), Dm.list("Yes", "No"));
                 if (Dm.eq(customise, "Yes"))
                 {
-                    object name1 = await tgui_input_text(user, I18n.T("Set a name for this photo, or leave blank."), I18n.T("Name"), max_length: 32);
-                    object desc1 = await tgui_input_text(user, I18n.T("Set a description to add to photo, or leave blank."), I18n.T("Description"), max_length: 128);
-                    object caption = await tgui_input_text(user, I18n.T("Set a caption for this photo, or leave blank."), I18n.T("Caption"), max_length: 256);
+                    object name1 = await tgui_input_text(user, I18n.T(Tx.set_a_name_for_this_photo_or), I18n.T(Tx.name), max_length: 32);
+                    object desc1 = await tgui_input_text(user, I18n.T(Tx.set_a_description_to_add_to_photo), I18n.T(Tx.description), max_length: 128);
+                    object caption = await tgui_input_text(user, I18n.T(Tx.set_a_caption_for_this_photo_or), I18n.T(Tx.caption), max_length: 256);
                     if (Dm.truthy(name1))
                     {
                         picture.picture_name = Dm.str(name1);
@@ -421,13 +422,13 @@ public partial class obj_item_camera : obj_item
 
             if (!Dm.truthy(pictures_left))
             {
-                to_chat(holder, span_warning(I18n.T("No film left.")));
+                to_chat(holder, span_warning(I18n.T(Tx.no_film_left)));
                 return;
             }
 
             new_photo = Dm.@new<obj_item_photo>(get_turf(this), picture);
 
-            to_chat(holder, span_notice(I18n.T("[] photos left.", pictures_left)));
+            to_chat(holder, span_notice(I18n.T(Tx.photos_left, pictures_left)));
         }
 
         await new_photo.set_picture(picture, TRUE, TRUE);
@@ -463,7 +464,7 @@ public partial class obj_item_camera : obj_item
         {
             if (Dm.truthy(pictures_left))
             {
-                balloon_alert(user, I18n.T("isn't empty!"));
+                balloon_alert(user, I18n.T(Tx.isnt_empty));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(tool)))
@@ -478,16 +479,16 @@ public partial class obj_item_camera : obj_item
         {
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             {
-                balloon_alert(user, I18n.T("stuck in hand!"));
+                balloon_alert(user, I18n.T(Tx.stuck_in_hand));
                 return TRUE;
             }
             if (disk != null)
             {
                 await user.put_in_hands(disk);
-                balloon_alert(user, I18n.T("disks swapped!"));
+                balloon_alert(user, I18n.T(Tx.disks_swapped));
             }
             else
-                balloon_alert(user, I18n.T("disk inserted!"));
+                balloon_alert(user, I18n.T(Tx.disk_inserted));
             playsound(this, Dm.resource("sound/machines/card_slide.ogg"), 50);
             disk = (obj_item_disk_holodisk)tool;
             return ITEM_INTERACT_SUCCESS;
@@ -510,7 +511,7 @@ public partial class obj_item_camera : obj_item
         {
             if (!ismob(interacting_with))
             {
-                to_chat(user, span_warning(I18n.T("Invalid holodisk target.")));
+                to_chat(user, span_warning(I18n.T(Tx.invalid_holodisk_target)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (disk.record != null)
@@ -542,7 +543,7 @@ public partial class obj_item_camera : obj_item
     public override async DmTask<object> item_ctrl_click(mob user = null)
     {
         print_monochrome = Dm.truthy(print_monochrome) ? FALSE : TRUE;
-        user.balloon_alert(user, I18n.T("printing []", Dm.truthy(print_monochrome) ? "monochrome" : "in color"));
+        user.balloon_alert(user, I18n.T(Tx.printing, Dm.truthy(print_monochrome) ? "monochrome" : "in color"));
         if (Dm.truthy(silent)) // Don't out your silent cameras
             user.playsound_local(get_turf(this), Dm.resource("sound/machines/click.ogg"), 50, TRUE);
         else

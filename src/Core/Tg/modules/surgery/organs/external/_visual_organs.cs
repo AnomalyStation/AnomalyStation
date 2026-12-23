@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_external__visual_organs;
 
 namespace Anomaly.Core.Tg;
 
@@ -291,7 +292,7 @@ public partial class obj_item_organ_antennae : obj_item_organ
     {
         if (!Dm.truthy(burnt) && Dm.num(human.bodytemperature) >= 800 && Dm.num(human.fire_stacks) > 0) //do not go into the extremely hot light. you will not survive
         {
-            to_chat(human, span_danger(I18n.T("Your precious antennae burn to a crisp!")));
+            to_chat(human, span_danger(I18n.T(Tx.your_precious_antennae_burn_to_a_crisp)));
 
             burn_antennae();
             Waiting.NoSleep(human.update_body_parts());

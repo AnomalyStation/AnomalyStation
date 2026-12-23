@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_admin_verbs_highlander_datum;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,7 +37,7 @@ public partial class datum_highlander_controller : datum
         await base.New(__extra);
         RegisterSignal(SSdcs, COMSIG_GLOB_CREWMEMBER_JOINED, nameof(new_highlander));
         sound_to_playing_players(Dm.resource("sound/misc/highlander.ogg"));
-        send_to_playing_players(span_bolddanger(I18n.T("<font size=6>THERE CAN BE ONLY ONE</font>")));
+        send_to_playing_players(span_bolddanger(I18n.T(Tx.there_can_be_only_one)));
         foreach (obj_item_disk_nuclear nuke_disk in Dm.each<obj_item_disk_nuclear>(SSpoints_of_interest.real_nuclear_disks))
         {
             var component = nuke_disk.GetComponent(typeof(datum_component_stationloving)) as datum_component_stationloving;
@@ -88,7 +89,7 @@ public partial class datum_highlander_controller : datum
     [SignalHandler]
     public void new_highlander(datum source = null, mob_living new_crewmember = null, object rank = null)
     {
-        to_chat(new_crewmember, span_userdanger(I18n.T("<i>THERE CAN BE ONLY ONE!!!</i>")));
+        to_chat(new_crewmember, span_userdanger(I18n.T(Tx.there_can_be_only_one_2)));
         Waiting.NoSleep(new_crewmember.make_scottish());
     }
 }
@@ -105,19 +106,19 @@ public partial class client
         was_delayed ??= FALSE;
         if (!Dm.truthy(SSticker.HasRoundStarted()))
         {
-            await tgui_alert(usr, I18n.T("The game hasn't started yet!"));
+            await tgui_alert(usr, I18n.T(Tx.the_game_hasnt_started_yet));
             return null;
         }
 
         if (Dm.truthy(was_delayed)) //sends more accurate logs
         {
-            message_admins(span_adminnotice(I18n.T("[]'s delayed THERE CAN ONLY BE ONE started!", key_name_admin(usr))));
-            log_admin(I18n.T("[] delayed THERE CAN ONLY BE ONE started.", key_name(usr)));
+            message_admins(span_adminnotice(I18n.T(Tx.s_delayed_there_can_only_be_one, key_name_admin(usr))));
+            log_admin(I18n.T(Tx.delayed_there_can_only_be_one_started, key_name(usr)));
         }
         else
         {
-            message_admins(span_adminnotice(I18n.T("[] used THERE CAN BE ONLY ONE!", key_name_admin(usr))));
-            log_admin(I18n.T("[] used THERE CAN BE ONLY ONE.", key_name(usr)));
+            message_admins(span_adminnotice(I18n.T(Tx.used_there_can_be_only_one, key_name_admin(usr))));
+            log_admin(I18n.T(Tx.used_there_can_be_only_one_2, key_name(usr)));
         }
 
         GLOB.highlander_controller = Dm.@new<datum_highlander_controller>();
@@ -127,9 +128,9 @@ public partial class client
     // tg: code/modules/admin/verbs/highlander_datum.dm:88
     public virtual object only_one_delayed()
     {
-        send_to_playing_players(span_userdanger(I18n.T("Bagpipes begin to blare. You feel Scottish pride coming over you.")));
-        message_admins(span_adminnotice(I18n.T("[] used (delayed) THERE CAN BE ONLY ONE!", key_name_admin(usr))));
-        log_admin(I18n.T("[] used delayed THERE CAN BE ONLY ONE.", key_name(usr)));
+        send_to_playing_players(span_userdanger(I18n.T(Tx.bagpipes_begin_to_blare_you_feel_scottis)));
+        message_admins(span_adminnotice(I18n.T(Tx.used_delayed_there_can_be_only_one, key_name_admin(usr))));
+        log_admin(I18n.T(Tx.used_delayed_there_can_be_only_one_2, key_name(usr)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(only_one), TRUE), 42 * SECONDS, file: "code/modules/admin/verbs/highlander_datum.dm", line: 92);
         return null;
     }

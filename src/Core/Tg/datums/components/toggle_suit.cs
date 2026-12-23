@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_toggle_suit;
 
 namespace Anomaly.Core.Tg;
 
@@ -66,7 +67,7 @@ public partial class datum_component_toggle_icon : datum_component
 
         if (living_user.usable_hands <= 0)
         {
-            source.balloon_alert(living_user, I18n.T("you don't have hands!"));
+            source.balloon_alert(living_user, I18n.T(Tx.you_dont_have_hands));
             return null;
         }
 
@@ -86,7 +87,7 @@ public partial class datum_component_toggle_icon : datum_component
     [SignalHandler]
     public virtual void on_examine(atom source = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(ref examine_list, span_notice(I18n.T("Alt-click on [] to toggle the [].", source, toggle_noun)));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.alt_click_on_to_toggle_the, source, toggle_noun)));
     }
 
     /*
@@ -97,7 +98,7 @@ public partial class datum_component_toggle_icon : datum_component
     [SignalHandler]
     public virtual object on_adding_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
-        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Toggle []", toggle_noun);
+        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.toggle, toggle_noun);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -111,7 +112,7 @@ public partial class datum_component_toggle_icon : datum_component
     // tg: code/datums/components/toggle_suit.dm:93
     public virtual void do_icon_toggle(atom source = null, mob_living user = null)
     {
-        source.balloon_alert(user, I18n.T("toggled []", toggle_noun));
+        source.balloon_alert(user, I18n.T(Tx.toggled, toggle_noun));
 
         toggled = Dm.truthy(toggled) ? FALSE : TRUE;
 

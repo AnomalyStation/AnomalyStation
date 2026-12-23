@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations__basic_surgery_state;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,7 +43,7 @@ public partial class datum_status_effect_basic_surgery_state : datum_status_effe
     public override object get_examine_text(mob examiner = null)
     {
         if (HAS_SURGERY_STATE(surgery_state, SURGERY_SKIN_OPEN))
-            return I18n.T("[] skin is open[].", owner.p_Their(), HAS_SURGERY_STATE(surgery_state, SURGERY_BONE_SAWED) ? I18n.T(" and bones are sawed opened") : "");
+            return I18n.T(Tx.skin_is_open, owner.p_Their(), HAS_SURGERY_STATE(surgery_state, SURGERY_BONE_SAWED) ? I18n.T(Tx.and_bones_are_sawed_opened) : "");
         // other states are not yet supported
         stack_trace(Dm.text("Surgery state holder had unsupported state(s): []", jointext(bitfield_to_list(surgery_state, SURGERY_STATE_READABLE()), ", ")), "code/modules/surgery/operations/_basic_surgery_state.dm", 25);
         return null;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_say;
 
 namespace Anomaly.Core.Tg;
 
@@ -394,7 +395,7 @@ public partial class atom_movable : atom
     public virtual object translate_language(atom_movable speaker = null, object language = null, object raw_message = null, DmList spans = null, DmList message_mods = null)
     {
         if (!Dm.truthy(language))
-            return I18n.T("makes a strange sound.");
+            return I18n.T(Tx.makes_a_strange_sound);
 
         if (!Dm.truthy(has_language(language)))
         {

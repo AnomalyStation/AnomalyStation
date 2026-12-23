@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_stacks_sheets_mineral;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,13 +43,13 @@ public partial class obj_item_stack_sheet_mineral_titanium : obj_item_stack_shee
             return await base.item_interaction(user, tool, modifiers, __extra);
         if (!Dm.eq(old_rods.merge_type, typeof(obj_item_stack_rods)))
         {
-            to_chat(user, span_warning(I18n.T("You can't craft shuttle frame rods with this type of rod!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_craft_shuttle_frame_rods_with)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (Dm.num(old_rods.get_amount()) < 5 && Dm.num(get_amount()) < 1)
         {
-            to_chat(user, span_warning(I18n.T("You need five rods and one sheet of titanium to make shuttle frame rods!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_five_rods_and_one_sheet)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -138,7 +139,7 @@ public partial class obj_item_stack_sheet_mineral_plasma : obj_item_stack_sheet_
     // tg: code/game/objects/items/stacks/sheets/mineral.dm:186
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins licking \\the []! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_licking_it_looks_like_trying_to, user, this, user.p_theyre())));
         return TOXLOSS;//dont you kids know that stuff is toxic?
     }
 
@@ -235,7 +236,7 @@ public partial class obj_item_emptysandbag : obj_item
         if (tool is not obj_item_stack_ore_glass)
             return NONE;
         obj_item_stack_ore_glass sand = tool as obj_item_stack_ore_glass;
-        to_chat(user, span_notice(I18n.T("You fill the sandbag.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_fill_the_sandbag)));
         obj_item_stack_sheet_mineral_sandbags filled_bag = Dm.@new<obj_item_stack_sheet_mineral_sandbags>(drop_location());
         qdel(this);
         if (Dm.truthy(await Adjacent(user)) && !issilicon(user))

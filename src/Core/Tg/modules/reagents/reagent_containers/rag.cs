@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_reagent_containers_rag;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,14 +34,14 @@ public partial class obj_item_rag : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Adding [] or [] to it would make it a fair bit better at scrubbing.",
+        Dm.append(ref dot, span_notice(I18n.T(Tx.adding_or_to_it_would_make_it,
             Dm.initial(typeof(datum_reagent_water), (datum_reagent p) => p.name), Dm.initial(typeof(datum_reagent_space_cleaner), (datum_reagent p) => p.name))));
         if (blood_level >= 1 && blood_level <= 4)
-            Dm.append(ref dot, span_info(I18n.T("The [] is a bit dirty, but it should still be good for cleaning.", name)));
+            Dm.append(ref dot, span_info(I18n.T(Tx.the_is_a_bit_dirty_but_it, name)));
         else if (blood_level >= 5 && blood_level <= 9)
-            Dm.append(ref dot, span_warning(I18n.T("This [] is dirty! But it still probably has a few wipes left in it.", name)));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.this_is_dirty_but_it_still_probably, name)));
         else if (blood_level >= 10)
-            Dm.append(ref dot, span_warning(I18n.T("This [] is filthy! I couldn't clean a thing with it!", name)));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.this_is_filthy_i_couldnt_clean_a, name)));
         return dot;
     }
 
@@ -51,7 +52,7 @@ public partial class obj_item_rag : obj_item
         if (loc != user || blood_level <= 4)
             return dot;
 
-        balloon_alert(user, I18n.T("wringing out..."));
+        balloon_alert(user, I18n.T(Tx.wringing_out));
         if (!Dm.truthy(await do_after(user, (wrings + 2) * 1 * SECONDS, this)))
             return dot;
 
@@ -76,18 +77,18 @@ public partial class obj_item_rag : obj_item
         {
             if (Dm.num(((datum_reagents)tool.reagents).total_volume) <= 0)
             {
-                balloon_alert(user, I18n.T("spray is empty!"));
+                balloon_alert(user, I18n.T(Tx.spray_is_empty));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (Dm.truthy(holder.holder_full()))
             {
-                balloon_alert(user, I18n.T("[] is full!", name));
+                balloon_alert(user, I18n.T(Tx.is_full, name));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             await ((datum_reagents)tool.reagents).trans_to(holder, Dm.num(((datum_reagents)tool.reagents).total_volume), transferred_by: user);
-            balloon_alert(user, I18n.T("[] spritzed", name));
+            balloon_alert(user, I18n.T(Tx.spritzed, name));
             playsound(this, spray.spray_sound, 33, TRUE, -6);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -110,7 +111,7 @@ public partial class obj_item_rag : obj_item
     // tg: code/modules/reagents/reagent_containers/rag.dm:77
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is smothering []self with []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_smothering_self_with_it_looks_like, user, user.p_them(), this, user.p_theyre())));
         return OXYLOSS;
     }
 
@@ -126,14 +127,14 @@ public partial class obj_item_rag : obj_item
         if (!Dm.truthy(carbon_target.is_mouth_covered()))
         {
             await holder.trans_to(carbon_target, Dm.num(holder.total_volume), transferred_by: user, methods: INGEST);
-            carbon_target.visible_message(span_danger(I18n.T("[] smothers \\the [] with \\the []!", user, carbon_target, this)), span_userdanger(I18n.T("[] smothers you with \\the []!", user, this)), span_hear(I18n.T("You hear some struggling and muffled cries of surprise.")));
+            carbon_target.visible_message(span_danger(I18n.T(Tx.smothers_with, user, carbon_target, this)), span_userdanger(I18n.T(Tx.smothers_you_with, user, this)), span_hear(I18n.T(Tx.you_hear_some_struggling_and_muffled_cri)));
             log_combat(user, carbon_target, "smothered", this, log_object);
         }
         else
         {
             await holder.expose(carbon_target, TOUCH);
             await holder.clear_reagents();
-            carbon_target.visible_message(span_notice(I18n.T("[] touches \\the [] with \\the [].", user, carbon_target, this)));
+            carbon_target.visible_message(span_notice(I18n.T(Tx.touches_with, user, carbon_target, this)));
             log_combat(user, carbon_target, "touched", this, log_object);
         }
         return ITEM_INTERACT_SUCCESS;
@@ -166,7 +167,7 @@ public partial class obj_item_rag : obj_item
             // snowflakeeeee check to make it a bit more intuitive when cleaning the rag.
             if (atom_to_clean is obj_structure_sink)
                 return Dm.bitor(CLEAN_BLOCKED, CLEAN_DONT_BLOCK_INTERACTION);
-            atom_to_clean.balloon_alert(cleaner, I18n.T("[] is too dirty!", name));
+            atom_to_clean.balloon_alert(cleaner, I18n.T(Tx.is_too_dirty, name));
             return CLEAN_BLOCKED;
         }
         if (loc == cleaner)
@@ -210,7 +211,7 @@ public partial class obj_item_rag : obj_item
             await add_blood_DNA(all_blood_dna);
         update_appearance();
         if (blood_level >= 10)
-            to_chat(cleaner, span_warning(I18n.T("[] is too dirty to clean anything else! Wash it first!", this)));
+            to_chat(cleaner, span_warning(I18n.T(Tx.is_too_dirty_to_clean_anything_else, this)));
         if (prob(10 * blood_level))
             await bloody_holder(cleaner);
     }

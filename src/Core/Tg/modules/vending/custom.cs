@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vending_custom;
 
 namespace Anomaly.Core.Tg;
 
@@ -54,7 +55,7 @@ public partial class obj_machinery_vending_custom : obj_machinery_vending
     {
         if (Dm.truthy(panel_open) && refill_canister != null && istype(held_item, refill_canister))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Restock vending machine");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.restock_vending_machine);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -64,12 +65,12 @@ public partial class obj_machinery_vending_custom : obj_machinery_vending
             {
                 if (linked_account == null)
                 {
-                    context[SCREENTIP_CONTEXT_LMB] = I18n.T("Link account");
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.link_account);
                     return ITEM_INTERACT_SUCCESS;
                 }
                 else if (linked_account == card_used.registered_account)
                 {
-                    context[SCREENTIP_CONTEXT_LMB] = I18n.T("Unlink account");
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.unlink_account);
                     return ITEM_INTERACT_SUCCESS;
                 }
             }
@@ -83,7 +84,7 @@ public partial class obj_machinery_vending_custom : obj_machinery_vending
     {
         object dot = await base.examine(user, __extra);
         if (linked_account != null)
-            Dm.append(ref dot, span_warning(I18n.T("Machine is ID locked. Be sure to unlink before deconstructing the machine.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.machine_is_id_locked_be_sure_to)));
         return dot;
     }
 
@@ -127,19 +128,19 @@ public partial class obj_machinery_vending_custom : obj_machinery_vending
         if (Dm.truthy(Dm.bitand(loaded_item.flags_1, HOLOGRAM_1)))
         {
             if (Dm.truthy(send_message))
-                Waiting.NoSleep(speak(I18n.T("This vendor cannot accept nonexistent items.")));
+                Waiting.NoSleep(speak(I18n.T(Tx.this_vendor_cannot_accept_nonexistent_it)));
             return FALSE;
         }
         if (isstack(loaded_item))
         {
             if (Dm.truthy(send_message))
-                Waiting.NoSleep(speak(I18n.T("Loose items may cause problems, try to use it inside wrapping paper.")));
+                Waiting.NoSleep(speak(I18n.T(Tx.loose_items_may_cause_problems_try_to)));
             return FALSE;
         }
         if (!Dm.truthy(loaded_item.custom_price))
         {
             if (Dm.truthy(send_message))
-                Waiting.NoSleep(speak(I18n.T("Item needs to have a custom price set.")));
+                Waiting.NoSleep(speak(I18n.T(Tx.item_needs_to_have_a_custom_price)));
             return FALSE;
         }
         return TRUE;
@@ -153,13 +154,13 @@ public partial class obj_machinery_vending_custom : obj_machinery_vending
 
         if (loaded_items() == Dm.num(max_loaded_items))
         {
-            await speak(I18n.T("There are too many items in stock."));
+            await speak(I18n.T(Tx.there_are_too_many_items_in_stock));
             return FALSE;
         }
 
         if (!Dm.truthy(await user.transferItemToLoc(inserted_item, this)))
         {
-            to_chat(user, span_warning(I18n.T("[] is stuck in your hand!", inserted_item)));
+            to_chat(user, span_warning(I18n.T(Tx.is_stuck_in_your_hand, inserted_item)));
             return FALSE;
         }
 
@@ -238,11 +239,11 @@ public partial class obj_machinery_vending_custom : obj_machinery_vending
     {
         if (restocked == 0)
         {
-            to_chat(user, span_warning(I18n.T("There's nothing to restock!")));
+            to_chat(user, span_warning(I18n.T(Tx.theres_nothing_to_restock)));
             return;
         }
 
-        to_chat(user, span_notice(I18n.T("You loaded [] items in []", restocked, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_loaded_items_in, restocked, this)));
         await DmTask.CompletedTask;
     }
 
@@ -252,12 +253,12 @@ public partial class obj_machinery_vending_custom : obj_machinery_vending
         if (linked_account != null)
         {
             visible_message(
-                span_warning(I18n.T("Security warning")),
-                span_warning(I18n.T("Unauthorized deconstruction of vending machine is prohibited. Please read the warning alert"))
+                span_warning(I18n.T(Tx.security_warning)),
+                span_warning(I18n.T(Tx.unauthorized_deconstruction_of_vending_m))
             );
-            if (Dm.eq(await tgui_alert(user, I18n.T("Vending machine is ID locked.Deconstruction will result in an catrostrophic self destruct.If you are the owner of this machine please unlink your account with an ID swipe before proceeding.Still proceed?"),
-                I18n.T("Vandalism protection protocol"),
-                Dm.list(I18n.T("Yes"), I18n.T("No"))), I18n.T("No")))
+            if (Dm.eq(await tgui_alert(user, I18n.T(Tx.vending_machine_is_id_locked_deconstruct),
+                I18n.T(Tx.vandalism_protection_protocol),
+                Dm.list(I18n.T(Tx.yes), I18n.T(Tx.no))), I18n.T(Tx.no)))
                 return ITEM_INTERACT_FAILURE;
         }
 
@@ -287,17 +288,17 @@ public partial class obj_machinery_vending_custom : obj_machinery_vending
                 if (linked_account == null)
                 {
                     linked_account = card_used.registered_account as datum_bank_account;
-                    await speak(I18n.T("\\The [] has been linked to [].", this, card_used));
+                    await speak(I18n.T(Tx.has_been_linked_to, this, card_used));
                     return ITEM_INTERACT_SUCCESS;
                 }
                 else if (linked_account == card_used.registered_account)
                 {
                     linked_account = null;
-                    await speak(I18n.T("account unlinked."));
+                    await speak(I18n.T(Tx.account_unlinked));
                     return ITEM_INTERACT_SUCCESS;
                 }
                 else
-                    to_chat(user, I18n.T("verification failed. unlinking process has been cancelled."));
+                    to_chat(user, I18n.T(Tx.verification_failed_unlinking_process_ha));
             }
             return ITEM_INTERACT_FAILURE;
         }
@@ -308,7 +309,7 @@ public partial class obj_machinery_vending_custom : obj_machinery_vending
     public override async DmTask<object> descformat(object input = null, mob_living user = null)
     {
         object dot = input;
-        object new_slogan = reject_bad_text(await tgui_input_text(user, I18n.T("Set slogan"), I18n.T("Slogan"), "Epic", max_length: 60));
+        object new_slogan = reject_bad_text(await tgui_input_text(user, I18n.T(Tx.set_slogan), I18n.T(Tx.slogan), "Epic", max_length: 60));
         if (!Dm.truthy(await user.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
             return null;
         if (Dm.truthy(new_slogan))
@@ -366,7 +367,7 @@ public partial class obj_machinery_vending_custom : obj_machinery_vending
     {
         if (linked_account == null)
         {
-            balloon_alert(user, I18n.T("no registered owner!"));
+            balloon_alert(user, I18n.T(Tx.no_registered_owner));
             return FALSE;
         }
         return await base.ui_interact(user, ui, __extra);
@@ -413,7 +414,7 @@ public partial class obj_machinery_vending_custom : obj_machinery_vending
         obj_item_card_id id_card = living_user.get_idcard(TRUE) as obj_item_card_id;
         if (QDELETED(id_card))
         {
-            balloon_alert(user, I18n.T("no card found!"));
+            balloon_alert(user, I18n.T(Tx.no_card_found));
             flick(icon_deny, this);
             return FALSE;
         }
@@ -424,21 +425,21 @@ public partial class obj_machinery_vending_custom : obj_machinery_vending
         {
             if (istype(id_card, typeof(obj_item_card_id_departmental_budget)))
             {
-                balloon_alert(user, I18n.T("invalid payment card"));
-                to_chat(user, span_warning(I18n.T("You cannot use a departmental card for this.")));
+                balloon_alert(user, I18n.T(Tx.invalid_payment_card));
+                to_chat(user, span_warning(I18n.T(Tx.you_cannot_use_a_departmental_card_for)));
                 return FALSE;
             }
             if (payee == null || !payee.has_money(dispensed_item.custom_price))
             {
-                balloon_alert(user, I18n.T("insufficient funds!"));
+                balloon_alert(user, I18n.T(Tx.insufficient_funds));
                 return FALSE;
             }
             /// Make the transaction
             // tg passes the reason as a third argument after an empty one (adjust_money(-price, , "Vending: ...")), so the buyer's
             // transaction has no reason: kept
             payee.adjust_money(Dm.neg(dispensed_item.custom_price), null);
-            linked_account.adjust_money(dispensed_item.custom_price, I18n.T("Vending: [] Bought", dispensed_item));
-            await linked_account.bank_card_talk(I18n.T("[] made a [] [] purchase at your custom vendor.", payee.account_holder, dispensed_item.custom_price, MONEY_SYMBOL));
+            linked_account.adjust_money(dispensed_item.custom_price, I18n.T(Tx.vending_bought, dispensed_item));
+            await linked_account.bank_card_talk(I18n.T(Tx.made_a_purchase_at_your_custom_vendor, payee.account_holder, dispensed_item.custom_price, MONEY_SYMBOL));
             /// Log the transaction
             SSblackbox?.record_feedback("amount", "vending_spent", dispensed_item.custom_price);
             log_econ(Dm.text("[] [] were spent on [] buying a [] by [], owned by [].", dispensed_item.custom_price, MONEY_NAME, this, dispensed_item, payee.account_holder, linked_account.account_holder));
@@ -446,7 +447,7 @@ public partial class obj_machinery_vending_custom : obj_machinery_vending
             object @ref = REF(user);
             if (!Dm.eq(last_shopper, @ref) || Dm.num(purchase_message_cooldown) < world.time)
             {
-                await speak(I18n.T("Thank you for your patronage []!", user));
+                await speak(I18n.T(Tx.thank_you_for_your_patronage, user));
                 purchase_message_cooldown = world.time + 5 * SECONDS;
                 last_shopper = @ref;
             }
@@ -483,9 +484,9 @@ public partial class obj_machinery_vending_custom_greed : obj_machinery_vending_
         Waiting.NoSleep(set_anchored(FALSE));
         set_panel_open(TRUE);
         //and references the deity
-        name = I18n.T("[]'s Consecrated Vendor", GLOB.deity);
-        desc = I18n.T("A vending machine created by [].", GLOB.deity);
-        slogan_list = Dm.list(I18n.T("[] says: It's your divine right to buy!", GLOB.deity));
+        name = I18n.T(Tx.s_consecrated_vendor, GLOB.deity);
+        desc = I18n.T(Tx.a_vending_machine_created_by, GLOB.deity);
+        slogan_list = Dm.list(I18n.T(Tx.says_its_your_divine_right_to_buy, GLOB.deity));
         add_filter("vending_outline", 9, Dm.list(Dm.kv("type", "outline"), Dm.kv("color", COLOR_VERY_SOFT_YELLOW)));
         add_filter("vending_rays", 10, Dm.list(Dm.kv("type", "rays"), Dm.kv("size", 35), Dm.kv("color", COLOR_VIVID_YELLOW)));
         return dot;

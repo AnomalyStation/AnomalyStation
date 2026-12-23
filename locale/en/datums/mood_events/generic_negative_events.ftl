@@ -1,0 +1,14 @@
+this-might-be-a-bit-too-much = This might be a bit too much fire.
+ahh-my-i-was-using-that = AHH! MY { $a1 }! I WAS USING THAT!
+ouch-my-feels-like-i-fell-asleep = Ouch! My { $a1 } feels like I fell asleep on it.
+they-want-to-play-on-the-table = They want to play on the table!
+my-fucking-man-that-hurts = My fucking { $a1 }, man that hurts...
+hurr-durr = Hurr durr... { $a1 }
+they-neeeeeeed = THEY NEEEEEEED { $a1 }!!
+everyone-has-to-start-their-art-journey = Everyone has to start their art journey somewhere!
+i-gambled-my-life-and-lost-truth = I gambled my life and lost! Truth is, the game was rigged from the start...
+cigarette-smoke-is-unpleasant = Cigarette smoke is unpleasant.
+blowing-smoke-in-my-face-really = Blowing smoke in my face, really?
+aww-dang-it = Aww dang it.
+blood-blood-the-geometer-will-be-pleased = Blood, blood! The Geometer will be pleased.
+i-just-got-coated-in-blood-fascinating = I just got coated in blood. Fascinating!

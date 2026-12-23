@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_abductor_abductor_structures;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,7 +56,7 @@ public partial class obj_structure_table_optable_abductor : obj_structure_table_
         if (iscarbon(AM))
         {
             START_PROCESSING(SSobj, this);
-            to_chat(AM, span_danger(I18n.T("You feel a series of tiny pricks!")));
+            to_chat(AM, span_danger(I18n.T(Tx.you_feel_a_series_of_tiny_pricks)));
         }
     }
 

@@ -1,0 +1,32 @@
+# machine draft
+insufficient-funds-aborting = Недостаточно средств. Отмена.
+# BandaStation: code/datums/components/payment.dm
+holochip = голочип с { $a1 }{ $a2 }.
+# machine draft
+purchase-completed-with-held = Покупка завершена с удерживаемым { CASE($a1, "ins") }.
+# machine draft
+no-card-found = Карта не найдена.
+# machine draft
+theres-no-account-detected-on-your-id = На вашей ID-карте не обнаружено счёта, как таинственно!
+# machine draft
+are-you-joking-you-dont-have-a = ТЫ ШУТИШЬ. У ТЕБЯ НЕТ БАНКОВСКОГО СЧЁТА НА ID, ИДИОТ.
+# machine draft
+id-card-lacks-a-bank-account-advancing = У ID-карты нет банковского счёта. Продолжаем.
+# machine draft
+no-account-found = Счёт не найден.
+# machine draft
+departmental-accounts-have-been-blacklis = Счета отделов внесены в чёрный список для личных расходов из-за растраты.
+# machine draft
+im-so-sorry-you-dont-seem-to = Мне так жаль... Похоже, у вас недостаточно денег.
+# machine draft
+you-moron-you-absolute-bafoon-you-insuff = ТЫ ТУПИЦА. ТЫ АБСОЛЮТНЫЙ БОЛВАН. ТЫ НЕВЫНОСИМЫЙ ИДИОТ. ТЫ БЕДЕН.
+# machine draft
+id-card-lacks-funds-aborting = На ID-карте не хватает средств. Отмена.
+# machine draft
+you-do-not-possess-the-funds-to = У вас нет средств на покупку этого.
+# machine draft
+needs = нужно { $a1 } { $a2 }!
+# machine draft
+nanotrasen-usage-of-corporate-machinery = Нанотрейзен: использование корпоративного оборудования
+# machine draft
+deducted-from-your-account = { $a1 } { $a2 } списано с вашего счёта.

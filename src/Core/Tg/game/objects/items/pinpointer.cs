@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_pinpointer;
 
 namespace Anomaly.Core.Tg;
 
@@ -60,7 +61,7 @@ public partial class obj_item_pinpointer : obj_item
         if (!Dm.truthy(process_scan)) //since it's not scanning on process, it scans here.
             scan_for_target();
         toggle_on();
-        user.visible_message(span_notice(I18n.T("[] []activates [] pinpointer.", user, Dm.truthy(active) ? "" : "de", user.p_their())), span_notice(I18n.T("You []activate your pinpointer.", Dm.truthy(active) ? "" : "de")));
+        user.visible_message(span_notice(I18n.T(Tx.activates_pinpointer, user, Dm.truthy(active) ? "" : "de", user.p_their())), span_notice(I18n.T(Tx.you_activate_your_pinpointer, Dm.truthy(active) ? "" : "de")));
         return null;
     }
 
@@ -69,7 +70,7 @@ public partial class obj_item_pinpointer : obj_item
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (target != null)
-            dot.Add(I18n.T("It is currently tracking [].", target));
+            dot.Add(I18n.T(Tx.it_is_currently_tracking, target));
         return dot;
     }
 
@@ -179,7 +180,7 @@ public partial class obj_item_pinpointer_crew : obj_item_pinpointer
         if (Dm.truthy(active))
         {
             toggle_on();
-            user.visible_message(span_notice(I18n.T("[] deactivates [] pinpointer.", user, user.p_their())), span_notice(I18n.T("You deactivate your pinpointer.")));
+            user.visible_message(span_notice(I18n.T(Tx.deactivates_pinpointer, user, user.p_their())), span_notice(I18n.T(Tx.you_deactivate_your_pinpointer)));
             return null;
         }
 
@@ -188,7 +189,7 @@ public partial class obj_item_pinpointer_crew : obj_item_pinpointer
 
         if (pinpointer_owner != null && pinpointer_owner != user)
         {
-            to_chat(user, span_notice(I18n.T("The pinpointer doesn't respond. It seems to only recognise its owner.")));
+            to_chat(user, span_notice(I18n.T(Tx.the_pinpointer_doesnt_respond_it_seems_t)));
             return null;
         }
 
@@ -201,7 +202,7 @@ public partial class obj_item_pinpointer_crew : obj_item_pinpointer
             if (!trackable(H))
                 continue;
 
-            object crewmember_name = I18n.T("Unknown");
+            object crewmember_name = I18n.T(Tx.unknown);
             if (H.wear_id != null)
             {
                 obj_item_card_id I = H.wear_id.GetID() as obj_item_card_id;
@@ -220,10 +221,10 @@ public partial class obj_item_pinpointer_crew : obj_item_pinpointer
 
         if (length(names) == 0)
         {
-            user.visible_message(span_notice(I18n.T("[]'s pinpointer fails to detect a signal.", user)), span_notice(I18n.T("Your pinpointer fails to detect a signal.")));
+            user.visible_message(span_notice(I18n.T(Tx.s_pinpointer_fails_to_detect_a_signal, user)), span_notice(I18n.T(Tx.your_pinpointer_fails_to_detect_a_signal)));
             return null;
         }
-        object pinpoint_target = await tgui_input_list(user, I18n.T("Person to track"), I18n.T("Pinpoint"), sort_list(names) as DmList);
+        object pinpoint_target = await tgui_input_list(user, I18n.T(Tx.person_to_track), I18n.T(Tx.pinpoint), sort_list(names) as DmList);
         if (pinpoint_target == null)
             return null;
         if (names[pinpoint_target] == null)
@@ -232,7 +233,7 @@ public partial class obj_item_pinpointer_crew : obj_item_pinpointer
             return null;
         target = names[pinpoint_target] as atom_movable;
         toggle_on();
-        user.visible_message(span_notice(I18n.T("[] activates [] pinpointer.", user, user.p_their())), span_notice(I18n.T("You activate your pinpointer.")));
+        user.visible_message(span_notice(I18n.T(Tx.activates_pinpointer_2, user, user.p_their())), span_notice(I18n.T(Tx.you_activate_your_pinpointer_2)));
         return null;
     }
 
@@ -259,7 +260,7 @@ public partial class obj_item_pinpointer_nuke : obj_item_pinpointer
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        string msg = I18n.T("Its tracking indicator reads ");
+        string msg = I18n.T(Tx.its_tracking_indicator_reads);
         switch ((int)(mode ?? 0))
         {
             case TRACK_NUKE_DISK:
@@ -272,14 +273,14 @@ public partial class obj_item_pinpointer_nuke : obj_item_pinpointer
                 msg += "\"vasvygengbefuvc\".";
                 break;
             default:
-                msg = I18n.T("Its tracking indicator is blank.");
+                msg = I18n.T(Tx.its_tracking_indicator_is_blank);
                 break;
         }
         dot.Add(msg);
         foreach (obj_machinery_nuclearbomb bomb in Dm.each<obj_machinery_nuclearbomb>(SSmachines.get_machines_by_type_and_subtypes(typeof(obj_machinery_nuclearbomb))))
         {
             if (Dm.truthy(bomb.timing))
-                dot.Add(I18n.T("Extreme danger. Arming signal detected. Time remaining: [].", bomb.get_time_left()));
+                dot.Add(I18n.T(Tx.extreme_danger_arming_signal_detected_ti, bomb.get_time_left()));
         }
         return dot;
     }
@@ -297,7 +298,7 @@ public partial class obj_item_pinpointer_nuke : obj_item_pinpointer
             alert = TRUE;
             playsound(this, Dm.resource("sound/items/nuke_toy_lowpower.ogg"), 50, FALSE);
             if (isliving(loc))
-                to_chat(loc, span_userdanger(I18n.T("Your [] vibrates and lets out an ominous alarm. Uh oh.", name)));
+                to_chat(loc, span_userdanger(I18n.T(Tx.your_vibrates_and_lets_out_an_ominous, name)));
             return null;
         }
         return null;
@@ -342,7 +343,7 @@ public partial class obj_item_pinpointer_nuke : obj_item_pinpointer
         if (isliving(loc))
         {
             mob_living L = loc as mob_living;
-            to_chat(L, span_userdanger(I18n.T("Your [] beeps as it reconfigures its tracking algorithms.", name)));
+            to_chat(L, span_userdanger(I18n.T(Tx.your_beeps_as_it_reconfigures_its_tracki, name)));
             playsound(L, Dm.resource("sound/machines/beep/triple_beep.ogg"), 50, TRUE);
         }
         mode = Dm.num(new_mode);
@@ -378,7 +379,7 @@ public partial class obj_item_pinpointer_pair : obj_item_pinpointer
             holder_walk = holder_walk.loc;
         mob mob_holder = holder_walk as mob;
         if (mob_holder != null)
-            dot.Add(I18n.T("Its pair is being held by [].", mob_holder));
+            dot.Add(I18n.T(Tx.its_pair_is_being_held_by, mob_holder));
         return dot;
     }
 }
@@ -446,7 +447,7 @@ public partial class obj_item_pinpointer_material_sniffer : obj_item_pinpointer
             target = null;
             return;
         }
-        Waiting.Detach(say(I18n.T("Located [] []s!", new_sheet_target.amount, new_sheet_target.singular_name)));
+        Waiting.Detach(say(I18n.T(Tx.located_s, new_sheet_target.amount, new_sheet_target.singular_name)));
         target = new_sheet_target;
     }
 }

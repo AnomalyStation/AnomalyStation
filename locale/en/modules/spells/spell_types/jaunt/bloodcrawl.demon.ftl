@@ -1,0 +1,12 @@
+kicks-free-of-just-before-entering-it = { $a1 } kicks free of { $a2 } just before entering it!
+you-hear-splashing-and-struggling = You hear splashing and struggling.
+drags-into = { $a1 } drags { $a2 } into { $a3 }!
+you-hear-a-splash = You hear a splash.
+you-feel-your-flesh-dissolving-into-the = You feel your flesh dissolving into the sea of blood. You shouldn't stay in Blood Crawl for too long!
+you-lose-your-victim = You lose your victim!
+you-begin-to-feast-on-you-can = You begin to feast on { $a1 }... You can not move while you are doing this.
+you-devour-your-health-is-fully-restored = You devour { $a1 }. Your health is fully restored.
+you-invite-to-your-party-you-can = You invite { $a1 } to your party! You can not move while you are doing this.
+joins-your-party-your-health-is-fully = { $a1 } joins your party! Your health is fully restored.
+you-leave-s-warm-embrace-and-feel = You leave { $a1 }'s warm embrace, and feel ready to take on the world.
+falls-out-of-the-air-covered-in = { $a1 } falls out of the air, covered in blood, with a confused look on their face.

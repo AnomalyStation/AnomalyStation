@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_cold;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,12 +39,12 @@ public partial class datum_disease_cold : datum_disease
             if (SPT_PROB(0.5f, seconds_per_tick))
                 await affected_mob.emote("cough");
             if (SPT_PROB(0.5f, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("Your throat feels sore.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_throat_feels_sore)));
             if (SPT_PROB(0.5f, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("Mucous runs down the back of your throat.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.mucous_runs_down_the_back_of_your)));
             if ((affected_mob.body_position == LYING_DOWN && SPT_PROB(23, seconds_per_tick)) || SPT_PROB(0.025f, seconds_per_tick)) //changed FROM prob(10) until sleeping is fixed // Has sleeping been fixed yet?
             {
-                to_chat(affected_mob, span_notice(I18n.T("You feel better.")));
+                to_chat(affected_mob, span_notice(I18n.T(Tx.you_feel_better)));
                 await cure();
                 return FALSE;
             }
@@ -55,9 +56,9 @@ public partial class datum_disease_cold : datum_disease
             if (SPT_PROB(0.5f, seconds_per_tick))
                 await affected_mob.emote("cough");
             if (SPT_PROB(0.5f, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("Your throat feels sore.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_throat_feels_sore)));
             if (SPT_PROB(0.5f, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("Mucous runs down the back of your throat.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.mucous_runs_down_the_back_of_your)));
             if (SPT_PROB(0.25f, seconds_per_tick) && !Dm.truthy(LAZYFIND(affected_mob.disease_resistances, typeof(datum_disease_flu))))
             {
                 datum_disease Flu = Dm.@new<datum_disease_flu>();
@@ -67,7 +68,7 @@ public partial class datum_disease_cold : datum_disease
             }
             if ((affected_mob.body_position == LYING_DOWN && SPT_PROB(12.5f, seconds_per_tick)) || SPT_PROB(0.005f, seconds_per_tick)) //changed FROM prob(5) until sleeping is fixed
             {
-                to_chat(affected_mob, span_notice(I18n.T("You feel better.")));
+                to_chat(affected_mob, span_notice(I18n.T(Tx.you_feel_better)));
                 await cure();
                 return FALSE;
             }

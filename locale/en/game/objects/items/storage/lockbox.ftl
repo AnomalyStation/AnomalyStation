@@ -1,0 +1,12 @@
+unlock-with-id = Unlock with ID
+lock-with-id = Lock with ID
+access-denied = access denied!
+locked = locked
+unlocked = unlocked
+lock-destroyed = lock destroyed
+swipes-over-breaking-it = { $a1 } swipes { $a2 } over { $a3 }, breaking it!
+it-appears-to-be-broken = It appears to be broken.
+alt-click-to-it = Alt-click to { $a1 } it.
+close = close
+open = open
+incorrect-bank-account = incorrect bank account!

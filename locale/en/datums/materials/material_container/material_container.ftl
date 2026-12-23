@@ -1,0 +1,14 @@
+it-has-sheets-of-stored = It has { $a1 } sheets of { $a2 } stored.
+has-its-storage-locked = { $a1 } has its storage locked
+does-not-have-enough-space-for = { $a1 } does not have enough space for { $a2 }!
+how-much-do-you-want-to-insert = How much do you want to insert?
+inserting-s = Inserting { $a1 }s
+were-added-to = { $a1 } { $a2 }{ $a3 } were added to { $a4 }.
+the-was-added-to = The { $a1 } was added to { $a2 }.
+worth-sheet-were-added-to = { $a1 } { $a2 }{ $a3 }, worth { $a4 } sheet{ $a5 }, were added to { $a6 }.
+worth-sheet-added-to = { $a1 }, worth { $a2 } sheet{ $a3 }, { $a4 } added to { $a5 }.
+has-no-space-to-accept = { $a1 } has no space to accept { $a2 }!
+the-has-no-materials-that-can-be = The { $a1 } has no materials that can be accepted by { $a2 }!
+no-materials-that-can-be-accepted-by = { $a1 }{ $a2 } no materials that can be accepted by { $a3 }!
+the-was-rejected-by = The { $a1 } was rejected by { $a2 }!
+rejected-by = { $a1 }{ $a2 } rejected by { $a3 }!

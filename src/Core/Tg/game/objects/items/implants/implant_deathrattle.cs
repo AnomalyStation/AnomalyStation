@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_implants_implant_deathrattle;
 
 namespace Anomaly.Core.Tg;
 
@@ -118,7 +119,7 @@ public partial class datum_deathrattle_group : datum
 
             // Deliberately the same message framing as ghost deathrattle
             mob_living recipient = implant.imp_in;
-            to_chat(recipient, I18n.T("<i>You hear a strange, robotic voice in your head...</i> \"[]\"", span_robot(I18n.T("<b>[]</b> has died at <b>[]</b>.", name, area_name))));
+            to_chat(recipient, I18n.T(Tx.you_hear_a_strange_robotic_voice_in, span_robot(I18n.T(Tx.has_died_at, name, area_name))));
             recipient.playsound_local(get_turf(recipient), sound, vol: 75, vary: FALSE, pressure_affected: FALSE, use_reverb: FALSE);
         }
     }
@@ -132,7 +133,7 @@ public partial class obj_item_implant_deathrattle : obj_item_implant
     {
         if (current_group == null)
         {
-            balloon_alert(target, I18n.T("deathrattle needs configuration!"));
+            balloon_alert(target, I18n.T(Tx.deathrattle_needs_configuration));
             return FALSE;
         }
         // Can be implanted in anything that's a mob. Syndicate cyborgs, talking fish, humans...

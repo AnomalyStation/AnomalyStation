@@ -1,0 +1,9 @@
+begins-digging-into-chest-it-looks-like = { $a1 } begins digging into { $a2 } chest! It looks like { $a3 } trying to commit suicide!
+couldnt-do-it = { $a1 } couldn't do it!
+begins-digging-their-own-grave-it-looks = { $a1 } begins digging their own grave! It looks like { $a2 } trying to commit suicide!
+you-feel-an-intense-strange-craving-to = You feel an intense, strange craving to 'dig' straight through living flesh with this shovel. Why else would it be serrated? The thought is mesmerizing...
+use-in-hand-to-switch-configuration = Use in hand to switch configuration.
+it-functions-as-a-tool = It functions as a { $a1 } tool.
+this-weapon-has-no-random-critical-hits = <i>This weapon has no random critical hits.</i>
+folded-big-slappy = folded Big Slappy { $a1 }
+the-weight-of-the-big-slappy-recoils = The weight of the Big Slappy recoils!

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_experisci_experiment_types_scanning_points;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class datum_experiment_scanning_points : datum_experiment_scannin
     public override async DmTask<object> check_progress()
     {
         DmList dot = null;
-        dot = EXPERIMENT_PROG_INT(I18n.T("Scan samples of the following objects to accumulate enough points to complete this experiment."), points, required_points);
+        dot = EXPERIMENT_PROG_INT(I18n.T(Tx.scan_samples_of_the_following_objects_to), points, required_points);
         object complete = is_complete();
         object point_val_cache = Dm.list();
         foreach (object a_type in Dm.each(required_atoms))
@@ -40,7 +41,7 @@ public partial class datum_experiment_scanning_points : datum_experiment_scannin
         {
             DmList types = ((DmList)point_val_cache)[point_amt] as DmList;
             object types_joined = types.Join(", ");
-            Dm.append(ref dot, EXPERIMENT_PROG_DETAIL(I18n.T("[] point\\s: []", text2num(point_amt), types_joined), complete));
+            Dm.append(ref dot, EXPERIMENT_PROG_DETAIL(I18n.T(Tx.point, text2num(point_amt), types_joined), complete));
         }
         return dot;
     }

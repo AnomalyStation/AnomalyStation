@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_frontier;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,7 +43,7 @@ public partial class datum_computer_file_program_scipaper_program : datum_comput
         if (QDELETED(used_multitool.buffer as datum) || !istype(used_multitool.buffer, typeof(datum_techweb)))
             return ITEM_INTERACT_BLOCKING;
         linked_techweb = used_multitool.buffer as datum_techweb;
-        computer.balloon_alert(user, I18n.T("buffer linked!"));
+        computer.balloon_alert(user, I18n.T(Tx.buffer_linked));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -302,7 +303,7 @@ public partial class datum_computer_file_program_scipaper_program : datum_comput
                 object possible_boost = partner.purchase_boost(linked_techweb, node);
                 if (Dm.truthy(possible_boost))
                 {
-                    await computer.say(I18n.T("Purchase successful[].", Dm.eq(possible_boost, SCIPAPER_ALREADY_BOUGHT) ? I18n.T(", refunding [] points", partner.boostable_nodes[@params["purchased_boost"]]) : ""));
+                    await computer.say(I18n.T(Tx.purchase_successful, Dm.eq(possible_boost, SCIPAPER_ALREADY_BOUGHT) ? I18n.T(Tx.refunding_points, partner.boostable_nodes[@params["purchased_boost"]]) : ""));
                     playsound(computer, Dm.resource("sound/machines/ping.ogg"), 25);
                     return TRUE;
                 }
@@ -319,7 +320,7 @@ public partial class datum_computer_file_program_scipaper_program : datum_comput
     {
         if (Dm.truthy(await linked_techweb.add_scientific_paper(paper_to_be)))
         {
-            await computer.say(I18n.T("\"[]\" has been published!", paper_to_be.title));
+            await computer.say(I18n.T(Tx.has_been_published, paper_to_be.title));
             paper_to_be = Dm.@new<datum_scientific_paper>();
             UnregisterSignal(selected_file, COMSIG_COMPUTER_FILE_DELETE);
             selected_file = null;

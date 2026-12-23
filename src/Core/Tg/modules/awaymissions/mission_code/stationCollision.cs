@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_awaymissions_mission_code_stationCollision;
 
 namespace Anomaly.Core.Tg;
 
@@ -136,7 +137,7 @@ public partial class obj_item_paper_fluff_awaymissions_stationcollision_safehint
     // tg: code/modules/awaymissions/mission_code/stationCollision.dm:87
     public override object Initialize(object mapload = null, params object[] __extra)
     {
-        default_raw_text = I18n.T("<i>The ink is smudged, you can only make out a couple numbers:</i> '[]**[]*'", GLOB.sc_safecode1, GLOB.sc_safecode4);
+        default_raw_text = I18n.T(Tx.the_ink_is_smudged_you_can_only, GLOB.sc_safecode1, GLOB.sc_safecode4);
         return base.Initialize(mapload, __extra);
     }
 }
@@ -147,7 +148,7 @@ public partial class obj_item_paper_fluff_awaymissions_stationcollision_safehint
     // tg: code/modules/awaymissions/mission_code/stationCollision.dm:94
     public override object Initialize(object mapload = null, params object[] __extra)
     {
-        default_raw_text = I18n.T("<i>Although the paper is shredded, you can clearly see the number:</i> '[]'", GLOB.sc_safecode2);
+        default_raw_text = I18n.T(Tx.although_the_paper_is_shredded_you_can, GLOB.sc_safecode2);
         return base.Initialize(mapload, __extra);
     }
 }
@@ -158,7 +159,7 @@ public partial class obj_item_paper_fluff_awaymissions_stationcollision_safehint
     // tg: code/modules/awaymissions/mission_code/stationCollision.dm:106
     public override object Initialize(object mapload = null, params object[] __extra)
     {
-        default_raw_text = I18n.T("<i>It would appear that the pen hidden with the paper had leaked ink over the paper.\n\t\t\tHowever you can make out the last three digits:</i>'[][][]'\n\t\t\t",
+        default_raw_text = I18n.T(Tx.it_would_appear_that_the_pen_hidden,
             GLOB.sc_safecode3, GLOB.sc_safecode4, GLOB.sc_safecode5);
         return base.Initialize(mapload, __extra);
     }

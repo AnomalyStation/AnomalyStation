@@ -1,0 +1,15 @@
+pronoun-their-eyes-have-wide-dilated-pup = %PRONOUN_Their eyes have wide dilated pupils, and no iris. Something is moving in the darkness.
+your-eyes-sizzle-in-their-sockets-as = Your eyes sizzle in their sockets as eldritch energies assault them!
+the-inside-of-pronoun-their-mouth-is = The inside of %PRONOUN_their mouth is full of stars.
+as-you-take-a-sip-you-feel = As you take a sip, you feel something bubbling in your stomach...
+pronoun-they-pronoun-have-an-unhealthy-p = %PRONOUN_They %PRONOUN_have an unhealthy pallor.
+the-thirst-is-satisfied-for-now = The thirst is satisfied... for now.
+blood = Blood...
+everyone-suddenly-looks-so-tasty = Everyone suddenly looks so tasty.
+the-blood = The blood...
+theres-an-emptiness-in-you-that-only = There's an emptiness in you that only blood can fill.
+you-could-really-go-for-some-blood = You could really go for some blood right now.
+you-feel-the-blood-rushing-through-your = You feel the blood rushing through your veins.
+you-think-about-biting-someones-throat = You think about biting someone's throat.
+your-stomach-growls-and-you-feel-a = Your stomach growls and you feel a metallic taste in your mouth.
+pronoun-their-abdomen-is-distended-and-w = %PRONOUN_Their abdomen is distended... and wiggling.

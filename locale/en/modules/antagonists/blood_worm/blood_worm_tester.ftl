@@ -1,0 +1,11 @@
+already-spent = already spent!
+needs-dexterity = needs dexterity!
+target-a-human = target a human!
+jab-with = \The { $a1 } jab{ $a2 } \the { $a3 } with \the { $a4 }!
+you-jab-with = You jab \the { $a1 } with \the { $a2 }!
+jab-you-with = \The { $a1 } jab{ $a2 } you with \the { $a3 }!
+jab-with-2 = \The { $a1 } jab{ $a2 } { $a3 } with \the { $a4 }.
+you-jab-yourself-with = You jab yourself with \the { $a1 }.
+scanning = Scanning...
+active-hemoparasite-presence-detected = Active hemoparasite presence detected!
+no-anomalous-readings-found = No anomalous readings found.

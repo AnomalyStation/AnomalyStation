@@ -1,0 +1,16 @@
+you-can-slide-under-doors-right-click = You can slide under doors! <b>Right-click on a door to slide under it.</b>
+start-sliding-under = \The { $a1 } start{ $a2 } sliding under \the { $a3 }!
+you-start-sliding-under = You start sliding under \the { $a1 }.
+you-hear-squeezing = You hear squeezing.
+not-on-the-ground = not on the ground!
+cant-reach = can't reach!
+incapacitated = incapacitated!
+impassable = impassable!
+already-open = already open!
+slide-under-with-a-pop = \The { $a1 } slide{ $a2 } under \the { $a3 } with a pop!
+you-slide-under-with-a-pop = You slide under \the { $a1 } with a pop!
+you-hear-a-pop = You hear a pop.
+something-starts-sliding-out-from-under = Something starts sliding out from under \the { $a1 }!
+you-start-sliding-out-from-under = You start sliding out from under \the { $a1 }.
+slide-out-from-under-with-a-pop = \The { $a1 } slide{ $a2 } out from under \the { $a3 } with a pop!
+you-slide-out-from-under-with-a = You slide out from under \the { $a1 } with a pop!

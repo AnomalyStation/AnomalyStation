@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_bonfire;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,24 +47,24 @@ public partial class obj_structure_bonfire : obj_structure
     {
         if (tool is obj_item_stack_rods rods && !Dm.truthy(can_buckle) && !Dm.truthy(grill))
         {
-            object choice = await tgui_alert(user, I18n.T("What would you like to construct?"), I18n.T("Bonfire"), Dm.list(I18n.T("Stake"), I18n.T("Grill")));
+            object choice = await tgui_alert(user, I18n.T(Tx.what_would_you_like_to_construct), I18n.T(Tx.bonfire), Dm.list(I18n.T(Tx.stake), I18n.T(Tx.grill)));
             if (choice == null)
                 return ITEM_INTERACT_BLOCKING;
             await rods.use(1);
-            if (Dm.eq(choice, I18n.T("Stake")))
+            if (Dm.eq(choice, I18n.T(Tx.stake)))
             {
                 can_buckle = TRUE;
                 buckle_requires_restraints = TRUE;
-                to_chat(user, span_notice(I18n.T("You add a rod to \\the [].", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_add_a_rod_to, this)));
                 mutable_appearance rod_underlay = mutable_appearance(Dm.resource("icons/obj/service/hydroponics/equipment.dmi"), "bonfire_rod") as mutable_appearance;
                 rod_underlay.pixel_z = 16;
                 Dm.append(underlays, rod_underlay);
                 return ITEM_INTERACT_SUCCESS;
             }
-            if (Dm.eq(choice, I18n.T("Grill")))
+            if (Dm.eq(choice, I18n.T(Tx.grill)))
             {
                 grill = TRUE;
-                to_chat(user, span_notice(I18n.T("You add a grill to \\the [].", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_add_a_grill_to, this)));
                 add_overlay("bonfire_grill");
                 return ITEM_INTERACT_SUCCESS;
             }
@@ -104,7 +105,7 @@ public partial class obj_structure_bonfire : obj_structure
             return dot;
         if (Dm.truthy(burning))
         {
-            to_chat(user, span_warning(I18n.T("You need to extinguish [] before removing the logs!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_extinguish_before_removing_t, this)));
             return dot;
         }
         if (!Dm.truthy(has_buckled_mobs()) && Dm.truthy(await do_after(user, 5 * SECONDS, target: this)))
@@ -173,13 +174,13 @@ public partial class obj_structure_bonfire : obj_structure
             if (Dm.truthy(burning_body.on_fire))
             {
                 Waiting.NoSleep(start_burning());
-                visible_message(span_notice(I18n.T("[] runs over [], starting its fire!", entered, this)));
+                visible_message(span_notice(I18n.T(Tx.runs_over_starting_its_fire, entered, this)));
             }
         }
         else if (Dm.truthy(Dm.bitand(entered.resistance_flags, ON_FIRE)))
         {
             Waiting.NoSleep(start_burning());
-            visible_message(span_notice(I18n.T("[]'s fire spreads to [], setting it ablaze!", entered, this)));
+            visible_message(span_notice(I18n.T(Tx.s_fire_spreads_to_setting_it_ablaze, entered, this)));
         }
     }
 

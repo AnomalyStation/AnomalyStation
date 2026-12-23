@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_alien_larva_powers;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,8 +23,8 @@ public partial class datum_action_cooldown_alien_hide : datum_action_cooldown_al
         {
             owner.layer = Dm.initial(owner, (atom p) => p.layer);
             owner.visible_message(
-                span_notice(I18n.T("[] slowly peeks up from the ground...", owner)),
-                span_noticealien(I18n.T("You stop hiding.")));
+                span_notice(I18n.T(Tx.slowly_peeks_up_from_the_ground, owner)),
+                span_noticealien(I18n.T(Tx.you_stop_hiding)));
             ADD_TRAIT(owner, TRAIT_IGNORE_ELEVATION, ACTION_TRAIT);
         }
 
@@ -31,8 +32,8 @@ public partial class datum_action_cooldown_alien_hide : datum_action_cooldown_al
         {
             owner.layer = hide_layer;
             owner.visible_message(
-                span_name(I18n.T("[] scurries to the ground!", owner)),
-                span_noticealien(I18n.T("You are now hiding.")));
+                span_name(I18n.T(Tx.scurries_to_the_ground, owner)),
+                span_noticealien(I18n.T(Tx.you_are_now_hiding)));
             REMOVE_TRAIT(owner, TRAIT_IGNORE_ELEVATION, ACTION_TRAIT);
         }
 
@@ -99,25 +100,25 @@ public partial class datum_action_cooldown_alien_larva_evolve : datum_action_coo
             // This can probably be genericized in the future.
             Type hunter_path = typeof(mob_living_carbon_alien_adult_hunter);
             datum_radial_menu_choice hunter = Dm.@new<datum_radial_menu_choice>();
-            hunter.name = I18n.T("Hunter");
+            hunter.name = I18n.T(Tx.hunter);
             hunter.image = Dm.image(icon: Dm.initial(hunter_path, (atom p) => p.icon), icon_state: Dm.initial(hunter_path, (atom p) => p.icon_state));
-            hunter.info = span_info(I18n.T("Hunters are the most agile caste, tasked with hunting for hosts. They are faster than a human and can even pounce, but are not much tougher than a drone."));
+            hunter.info = span_info(I18n.T(Tx.hunters_are_the_most_agile_caste_tasked));
 
             Activate__caste_options["Hunter"] = hunter;
 
             Type sentinel_path = typeof(mob_living_carbon_alien_adult_sentinel);
             datum_radial_menu_choice sentinel = Dm.@new<datum_radial_menu_choice>();
-            sentinel.name = I18n.T("Sentinel");
+            sentinel.name = I18n.T(Tx.sentinel);
             sentinel.image = Dm.image(icon: Dm.initial(sentinel_path, (atom p) => p.icon), icon_state: Dm.initial(sentinel_path, (atom p) => p.icon_state));
-            sentinel.info = span_info(I18n.T("Sentinels are tasked with protecting the hive. With their ranged spit, invisibility, and high health, they make formidable guardians and acceptable secondhand hunters."));
+            sentinel.info = span_info(I18n.T(Tx.sentinels_are_tasked_with_protecting_the));
 
             Activate__caste_options["Sentinel"] = sentinel;
 
             Type drone_path = typeof(mob_living_carbon_alien_adult_drone);
             datum_radial_menu_choice drone = Dm.@new<datum_radial_menu_choice>();
-            drone.name = I18n.T("Drone");
+            drone.name = I18n.T(Tx.drone);
             drone.image = Dm.image(icon: Dm.initial(drone_path, (atom p) => p.icon), icon_state: Dm.initial(drone_path, (atom p) => p.icon_state));
-            drone.info = span_info(I18n.T("Drones are the weakest and slowest of the castes, but can grow into a praetorian and then queen if no queen exists, and are vital to maintaining a hive with their resin secretion abilities."));
+            drone.info = span_info(I18n.T(Tx.drones_are_the_weakest_and_slowest_of));
 
             Activate__caste_options["Drone"] = drone;
         }

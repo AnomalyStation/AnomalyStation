@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_communications_blackout;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,7 +29,7 @@ public partial class datum_round_event_communications_blackout : datum_round_eve
         foreach (mob_living_silicon_ai A in Dm.each<mob_living_silicon_ai>(GLOB.ai_list)) //AIs are always aware of communication blackouts.
         {
             to_chat(A, Dm.text("<br>[]<br>", span_warning(Dm.text("<b>[]</b>", alert))));
-            to_chat(A, span_notice(I18n.T("Remember, you can transmit over holopads by right clicking on them, and can speak through them with \".[]\".", Dm.initial(typeof(datum_saymode_holopad), (datum_saymode p) => p.key))));
+            to_chat(A, span_notice(I18n.T(Tx.remember_you_can_transmit_over_holopads, Dm.initial(typeof(datum_saymode_holopad), (datum_saymode p) => p.key))));
         }
 
         if (prob(30) || Dm.truthy(fake)) //most of the time, we don't want an announcement, so as to allow AIs to fake blackouts.

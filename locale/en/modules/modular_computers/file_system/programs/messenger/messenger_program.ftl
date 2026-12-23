@@ -1,0 +1,12 @@
+enter-a-new-ringtone = Enter a new ringtone
+ringtone = Ringtone
+cant-reach = can't reach!
+error-this-device-has-sending-disabled = ERROR: This device has sending disabled.
+error-this-device-does-not-have-mass = ERROR: This device does not have mass-messaging perms.
+error-recipient-no-longer-exists = ERROR: Recipient no longer exists.
+enter = Enter { $a1 }
+error-recipient-has-receiving-disabled = ERROR: Recipient has receiving disabled.
+error-network-unavailable-please-try-aga = ERROR: Network unavailable, please try again later.
+error-server-is-not-responding = ERROR: Server is not responding.
+pda-message-sent-to = PDA message sent to { $a1 }: "{ $a2 }"
+pda-message-from = <b>PDA message from { $a1 }, </b>"{ $a2 }"{ $a3 } { $a4 }

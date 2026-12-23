@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_space_dragon_carp_rift;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,24 +29,24 @@ public partial class datum_action_innate_summon_rift : datum_action_innate
             area used_location = get_area(rift) as area;
             if (used_location == rift_location)
             {
-                owner.balloon_alert(owner, I18n.T("already summoned a rift here!"));
+                owner.balloon_alert(owner, I18n.T(Tx.already_summoned_a_rift_here));
                 return null;
             }
         }
 
         if (!Dm.@in(rift_location, dragon.chosen_rift_areas))
         {
-            owner.balloon_alert(owner, I18n.T("can't summon a rift here! check your objectives!"));
+            owner.balloon_alert(owner, I18n.T(Tx.cant_summon_a_rift_here_check_your));
             return null;
         }
 
         turf rift_spawn_turf = get_turf(dragon); // tg asks the antagonist datum, not its mob: no turf, so this check never stops a rift
         if (isopenspaceturf(rift_spawn_turf))
         {
-            owner.balloon_alert(dragon.owner.current, I18n.T("needs stable ground!"));
+            owner.balloon_alert(dragon.owner.current, I18n.T(Tx.needs_stable_ground));
             return null;
         }
-        owner.balloon_alert(owner, I18n.T("opening rift..."));
+        owner.balloon_alert(owner, I18n.T(Tx.opening_rift));
         if (!Dm.truthy(await do_after(owner, 10 * SECONDS, target: owner)))
             return null;
         if (Dm.locate<obj_structure_carp_rift>(owner.loc) != null)
@@ -55,11 +56,11 @@ public partial class datum_action_innate_summon_rift : datum_action_innate
         dragon.riftTimer = -1;
         new_rift.dragon = dragon;
         Dm.append(ref dragon.rift_list, new_rift);
-        to_chat(owner, span_boldwarning(I18n.T("The rift has been summoned. Prevent the crew from destroying it at all costs!")));
+        to_chat(owner, span_boldwarning(I18n.T(Tx.the_rift_has_been_summoned_prevent_the)));
         notify_ghosts(
-            I18n.T("The Space Dragon has opened a rift!"),
+            I18n.T(Tx.the_space_dragon_has_opened_a_rift),
             source: new_rift,
-            header: I18n.T("Carp Rift Opened"),
+            header: I18n.T(Tx.carp_rift_opened),
             notify_flags: NOTIFY_CATEGORY_NOFLASH);
         // ASSERT(dragon.rift_ability == src) (__DEFINES/assert.dm:4, expanded inline): Badmin protection.
         if (dragon.rift_ability != this)
@@ -82,16 +83,16 @@ public partial class datum_action_innate_locate_rift : datum_action_innate
             return null;
         if (!Dm.truthy(is_station_level(dragon_mob.z)))
         {
-            dragon_mob.balloon_alert(dragon_mob, I18n.T("too far offstation!"));
+            dragon_mob.balloon_alert(dragon_mob, I18n.T(Tx.too_far_offstation));
             return null;
         }
 
-        area chosen_area = await tgui_input_list(owner, I18n.T("Select the area you'd like to be pointed towards."), I18n.T("Locate Rift"), dragon_datum.chosen_rift_areas) as area;
+        area chosen_area = await tgui_input_list(owner, I18n.T(Tx.select_the_area_youd_like_to_be), I18n.T(Tx.locate_rift), dragon_datum.chosen_rift_areas) as area;
         if (chosen_area == null)
             return null;
         if (chosen_area == get_area(dragon_mob))
         {
-            dragon_mob.balloon_alert(dragon_mob, I18n.T("already here!"));
+            dragon_mob.balloon_alert(dragon_mob, I18n.T(Tx.already_here));
             return null;
         }
 
@@ -99,18 +100,18 @@ public partial class datum_action_innate_locate_rift : datum_action_innate
 
         string message = "";
         if (chosen_turf.z != dragon_mob.z)
-            message = I18n.T("[] you, ", chosen_turf.z > dragon_mob.z ? I18n.T("above") : I18n.T("below"));
+            message = I18n.T(Tx.you, chosen_turf.z > dragon_mob.z ? I18n.T(Tx.above) : I18n.T(Tx.below));
         else
         {
             float dist = get_dist(dragon_mob, chosen_turf); // Exact same numbers as the heretic heart tracker
             if (dist >= 0 && dist <= 15)
-                message = I18n.T("very near, ");
+                message = I18n.T(Tx.very_near);
             else if (dist >= 16 && dist <= 31)
-                message = I18n.T("near, ");
+                message = I18n.T(Tx.near);
             else if (dist >= 32 && dist <= 127)
-                message = I18n.T("far, ");
+                message = I18n.T(Tx.far);
             else
-                message = I18n.T("very far, ");
+                message = I18n.T(Tx.very_far);
         }
 
         message += Dm.str(dir2text(get_dir(dragon_mob, chosen_turf)));
@@ -179,7 +180,7 @@ public partial class obj_structure_carp_rift : obj_structure
         {
             if (dragon != null)
             {
-                to_chat(dragon.owner.current, span_boldwarning(I18n.T("A rift has been destroyed! You have failed, and find yourself weakened.")));
+                to_chat(dragon.owner.current, span_boldwarning(I18n.T(Tx.a_rift_has_been_destroyed_you_have)));
                 Waiting.NoSleep(dragon.destroy_rifts());
             }
         }
@@ -202,12 +203,12 @@ public partial class obj_structure_carp_rift : obj_structure
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (time_charged < max_charge)
-            Dm.append(ref dot, span_notice(I18n.T("It seems to be []% charged.", (time_charged / max_charge) * 100)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_seems_to_be_charged, (time_charged / max_charge) * 100)));
         else
-            Dm.append(ref dot, span_warning(I18n.T("This one is fully charged. In this state, it is poised to transport a much larger amount of carp than normal.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.this_one_is_fully_charged_in_this)));
 
         if (isobserver(user))
-            Dm.append(ref dot, span_notice(I18n.T("It has [] carp available to spawn as.", carp_stored)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_carp_available_to_spawn_as, carp_stored)));
         return dot;
     }
 
@@ -280,9 +281,9 @@ public partial class obj_structure_carp_rift : obj_structure
                 update_light();
             }
             notify_ghosts(
-                I18n.T("The carp rift can summon an additional carp!"),
+                I18n.T(Tx.the_carp_rift_can_summon_an_additional),
                 source: this,
-                header: I18n.T("Carp Spawn Available"),
+                header: I18n.T(Tx.carp_spawn_available),
                 notify_flags: NOTIFY_CATEGORY_NOFLASH);
             last_carp_inc -= carp_interval;
         }
@@ -292,7 +293,7 @@ public partial class obj_structure_carp_rift : obj_structure
         {
             charge_state = CHARGE_COMPLETED;
             area location = get_area(this) as area;
-            priority_announce(I18n.T("Spatial object has reached peak energy charge in [], please stand-by.", Dm.initial(location, (area a) => a.name)), I18n.T("[] Wildlife Observations", command_name()), has_important_message: TRUE);
+            priority_announce(I18n.T(Tx.spatial_object_has_reached_peak_energy_c, Dm.initial(location, (area a) => a.name)), I18n.T(Tx.wildlife_observations, command_name()), has_important_message: TRUE);
             atom_integrity = INFINITY;
             icon_state = "carp_rift_charged";
             set_light_color(LIGHT_COLOR_DIM_YELLOW);
@@ -321,7 +322,7 @@ public partial class obj_structure_carp_rift : obj_structure
         {
             charge_state = CHARGE_FINALWARNING;
             area A = get_area(this) as area;
-            priority_announce(I18n.T("A rift is causing an unnaturally large energy flux in []. Stop it at all costs!", Dm.initial(A, (area a) => a.name)), I18n.T("[] Wildlife Observations", command_name()), ANNOUNCER_SPANOMALIES);
+            priority_announce(I18n.T(Tx.a_rift_is_causing_an_unnaturally_large, Dm.initial(A, (area a) => a.name)), I18n.T(Tx.wildlife_observations, command_name()), ANNOUNCER_SPANOMALIES);
         }
     }
 
@@ -344,17 +345,17 @@ public partial class obj_structure_carp_rift : obj_structure
         {
             if (carp_stored == 1)
             {
-                to_chat(user, span_warning(I18n.T("You've already become a carp using this rift! Either wait for a backlog of carp spawns or until the next rift!")));
+                to_chat(user, span_warning(I18n.T(Tx.youve_already_become_a_carp_using_this)));
                 return FALSE;
             }
             is_listed = true;
         }
-        object carp_ask = await tgui_alert(user, I18n.T("Become a carp?"), I18n.T("Carp Rift"), Dm.list(I18n.T("Yes"), I18n.T("No")));
-        if (!Dm.eq(carp_ask, I18n.T("Yes")) || QDELETED(this) || QDELETED(user))
+        object carp_ask = await tgui_alert(user, I18n.T(Tx.become_a_carp), I18n.T(Tx.carp_rift), Dm.list(I18n.T(Tx.yes), I18n.T(Tx.no)));
+        if (!Dm.eq(carp_ask, I18n.T(Tx.yes)) || QDELETED(this) || QDELETED(user))
             return FALSE;
         if (carp_stored <= 0)
         {
-            to_chat(user, span_warning(I18n.T("The rift already summoned enough carp!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_rift_already_summoned_enough_carp)));
             return FALSE;
         }
 
@@ -365,7 +366,7 @@ public partial class obj_structure_carp_rift : obj_structure
         newcarp.set_faction(dragon.owner.current.get_faction());
         newcarp.set_allies(LAZYLISTDUPLICATE(dragon.owner.current.allies));
         await newcarp.AddElement(typeof(datum_element_nerfed_pulling), GLOB.typecache_general_bad_things_to_easily_move);
-        await newcarp.AddElement(typeof(datum_element_prevent_attacking_of_types), GLOB.typecache_general_bad_hostile_attack_targets, I18n.T("this tastes awful!"));
+        await newcarp.AddElement(typeof(datum_element_prevent_attacking_of_types), GLOB.typecache_general_bad_hostile_attack_targets, I18n.T(Tx.this_tastes_awful));
         dragon.wavespeak?.link_mob(newcarp);
 
         if (!is_listed)
@@ -375,7 +376,7 @@ public partial class obj_structure_carp_rift : obj_structure
         datum_antagonist_space_carp carp_antag = await Dm.new_async<datum_antagonist_space_carp>(this);
         await newcarp.mind.add_antag_datum(carp_antag);
         Dm.append(ref dragon.carp, newcarp.mind);
-        to_chat(newcarp, span_boldwarning(I18n.T("You have arrived in order to assist the space dragon with securing the rifts. Do not jeopardize the mission, and protect the rifts at all costs!")));
+        to_chat(newcarp, span_boldwarning(I18n.T(Tx.you_have_arrived_in_order_to_assist)));
         carp_stored--;
         if (carp_stored <= 0 && charge_state < CHARGE_COMPLETED)
         {
@@ -392,7 +393,7 @@ public partial class obj_structure_carp_rift : obj_structure
         if (HAS_TRAIT(attacking_item, TRAIT_TELEKINESIS_CONTROLLED))
         {
             if (user != null)
-                to_chat(user, span_warning(I18n.T("The gravitational field of [] interferes with the telekenetic control of [], nullifying the hit!", this, user)));
+                to_chat(user, span_warning(I18n.T(Tx.the_gravitational_field_of_interferes_wi, this, user)));
             return FALSE;
         }
         return await base.attackby(attacking_item, user, modifiers, attack_modifiers);
@@ -406,7 +407,7 @@ public partial class obj_structure_carp_rift : obj_structure
         {
             mob thrower = throwingdatum.thrower?.resolve() as mob;
             if (thrower != null && ismob(thrower))
-                to_chat(thrower, span_warning(I18n.T("The gravitational field of [] interferes with the telekenetic control of [], nullifying the hit!", this, hit_by)));
+                to_chat(thrower, span_warning(I18n.T(Tx.the_gravitational_field_of_interferes_wi, this, hit_by)));
             return null;
         }
         return await base.hitby(hitting_atom, skipcatch, hitpush, blocked, throwingdatum);

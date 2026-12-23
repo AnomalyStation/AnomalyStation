@@ -1,0 +1,10 @@
+you-deactivate = You deactivate { $a1 }.
+there-is-already-a-forcefield-in-that = There is already a forcefield in that location!
+target-is-too-close-aborting = Target is too close, aborting!
+cannot-sustain-any-more-forcefields = { $a1 } cannot sustain any more forcefields!
+is-busy-creating-a-forcefield = { $a1 } is busy creating a forcefield.
+projects-a-forcefield = { $a1 } projects a forcefield!
+you-project-a-forcefield = You project a forcefield.
+you-deactivate-disabling-all-active-forc = You deactivate { $a1 }, disabling all active forcefields.
+it-is-currently-sustaining-fields-and-it = It is currently sustaining { $a1 }/{ $a2 } fields, and it's { $a3 }% charged.
+flickers-and-disappears = { $a1 } flickers and disappears!

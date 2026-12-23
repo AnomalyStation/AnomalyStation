@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_silicon_ai_robot_control;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class datum_robot_control : datum
             return false;
         if (Dm.truthy(owner.control_disabled))
         {
-            to_chat(user, span_warning(I18n.T("Wireless control is disabled.")));
+            to_chat(user, span_warning(I18n.T(Tx.wireless_control_is_disabled)));
             return false;
         }
         return true;
@@ -123,7 +124,7 @@ public partial class datum_robot_control : datum
 
                 owner.bot_ref = WEAKREF(bot) as datum_weakref;
                 owner.setting_waypoint = TRUE;
-                to_chat(our_user, span_notice(I18n.T("Set your waypoint by clicking on a valid location free of obstructions.")));
+                to_chat(our_user, span_notice(I18n.T(Tx.set_your_waypoint_by_clicking_on_a)));
                 break;
             }
             case "interface": //Remotely connect to a bot!

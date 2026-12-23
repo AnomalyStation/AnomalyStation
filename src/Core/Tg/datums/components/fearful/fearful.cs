@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_fearful_fearful;
 
 namespace Anomaly.Core.Tg;
 
@@ -197,15 +198,15 @@ public partial class datum_component_fearful : datum_component
             return;
 
         if (terror_buildup >= TERROR_BUILDUP_HEART_ATTACK)
-            Dm.append(examine_list, span_danger(I18n.T("[] [] seizing up, about to collapse in fear!", source.p_They(), source.p_are())));
+            Dm.append(examine_list, span_danger(I18n.T(Tx.seizing_up_about_to_collapse_in_fear, source.p_They(), source.p_are())));
         else if (terror_buildup > TERROR_BUILDUP_PANIC)
-            Dm.append(examine_list, span_boldwarning(I18n.T("[] [] trembling and shaking, barely standing upright!", source.p_They(), source.p_are())));
+            Dm.append(examine_list, span_boldwarning(I18n.T(Tx.trembling_and_shaking_barely_standing_up, source.p_They(), source.p_are())));
         else if (terror_buildup >= TERROR_BUILDUP_TERROR)
-            Dm.append(examine_list, span_boldwarning(I18n.T("[] is visibly trembling and twitching. [] [] clearly in distress!", source, source.p_They(), source.p_are())));
+            Dm.append(examine_list, span_boldwarning(I18n.T(Tx.is_visibly_trembling_and_twitching_clear, source, source.p_They(), source.p_are())));
         else if (terror_buildup >= TERROR_BUILDUP_FEAR)
-            Dm.append(examine_list, span_warning(I18n.T("[] looks very worried about something. [] [] alright?", source, capitalize(source.p_are()), source.p_they())));
+            Dm.append(examine_list, span_warning(I18n.T(Tx.looks_very_worried_about_something_alrig, source, capitalize(source.p_are()), source.p_they())));
         else if (Dm.truthy(terror_buildup))
-            Dm.append(examine_list, span_smallnotice(I18n.T("[] looks rather anxious. [] could probably use a hug...", source, source.p_They())));
+            Dm.append(examine_list, span_smallnotice(I18n.T(Tx.looks_rather_anxious_could_probably_use, source, source.p_They())));
     }
 
     // tg: code/datums/components/fearful/fearful.dm:145
@@ -233,9 +234,9 @@ public partial class datum_component_fearful : datum_component
                 Waiting.NoSleep(source.Knockdown(0.5f * SECONDS));
                 terror_buildup += HUG_TERROR_AMOUNT;
                 source.visible_message(
-                    span_warning(I18n.T("[] recoils in fear as [] waves [] arms and shrieks at []!", source, hugger, hugger.p_their(), source.p_them())),
-                    span_boldwarning(I18n.T("The shadows lash out at you, and you drop to the ground in fear!")),
-                    span_hear(I18n.T("You hear someone shriek in fear. How embarassing!")));
+                    span_warning(I18n.T(Tx.recoils_in_fear_as_waves_arms_and, source, hugger, hugger.p_their(), source.p_them())),
+                    span_boldwarning(I18n.T(Tx.the_shadows_lash_out_at_you_and)),
+                    span_hear(I18n.T(Tx.you_hear_someone_shriek_in_fear_how)));
                 return COMPONENT_BLOCK_MISC_HELP;
             }
         }
@@ -248,18 +249,18 @@ public partial class datum_component_fearful : datum_component
         {
             terror_buildup += hug_buildup;
             source.visible_message(
-                span_warning(I18n.T("[] recoils in fear as [] attempts to hug []!", source, hugger, source.p_them())),
-                span_boldwarning(I18n.T("You recoil in terror as [] attempts to hug you!", hugger)),
-                span_hear(I18n.T("You hear someone shriek in fear. How embarassing!")));
+                span_warning(I18n.T(Tx.recoils_in_fear_as_attempts_to_hug, source, hugger, source.p_them())),
+                span_boldwarning(I18n.T(Tx.you_recoil_in_terror_as_attempts_to, hugger)),
+                span_hear(I18n.T(Tx.you_hear_someone_shriek_in_fear_how)));
             return COMPONENT_BLOCK_MISC_HELP;
         }
 
         if (terror_buildup >= TERROR_BUILDUP_TERROR)
         {
             source.visible_message(
-                span_notice(I18n.T("[] seems to relax as [] gives [] a comforting hug.", source, hugger, source.p_them())),
-                span_nicegreen(I18n.T("You feel yourself calm down as [] gives you a reassuring hug.", hugger)),
-                span_hear(I18n.T("You hear shuffling and a sigh of relief.")));
+                span_notice(I18n.T(Tx.seems_to_relax_as_gives_a_comforting, source, hugger, source.p_them())),
+                span_nicegreen(I18n.T(Tx.you_feel_yourself_calm_down_as_gives, hugger)),
+                span_hear(I18n.T(Tx.you_hear_shuffling_and_a_sigh_of)));
         }
         terror_buildup -= HUG_TERROR_AMOUNT;
         return null;
@@ -278,14 +279,14 @@ public partial class datum_component_fearful : datum_component
     public virtual void on_mood_check(mob_living source = null, DmList mood_list = null)
     {
         if (terror_buildup >= TERROR_BUILDUP_HEART_ATTACK)
-            Dm.append(mood_list, span_boldwarning(I18n.T("You are about to collapse in fear!")));
+            Dm.append(mood_list, span_boldwarning(I18n.T(Tx.you_are_about_to_collapse_in_fear)));
         else if (terror_buildup > TERROR_BUILDUP_PANIC)
-            Dm.append(mood_list, span_boldwarning(I18n.T("You are shaking in fear!")));
+            Dm.append(mood_list, span_boldwarning(I18n.T(Tx.you_are_shaking_in_fear)));
         else if (terror_buildup >= TERROR_BUILDUP_TERROR)
-            Dm.append(mood_list, span_warning(I18n.T("You are trembling in fear.")));
+            Dm.append(mood_list, span_warning(I18n.T(Tx.you_are_trembling_in_fear)));
         else if (terror_buildup >= TERROR_BUILDUP_FEAR)
-            Dm.append(mood_list, span_warning(I18n.T("You feel scared.")));
+            Dm.append(mood_list, span_warning(I18n.T(Tx.you_feel_scared)));
         else if (Dm.truthy(terror_buildup))
-            Dm.append(mood_list, span_notice(I18n.T("You feel on the edge.")));
+            Dm.append(mood_list, span_notice(I18n.T(Tx.you_feel_on_the_edge)));
     }
 }

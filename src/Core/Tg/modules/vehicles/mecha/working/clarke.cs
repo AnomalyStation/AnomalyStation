@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha_working_clarke;
 
 namespace Anomaly.Core.Tg;
 
@@ -136,7 +137,7 @@ public partial class datum_action_vehicle_sealed_mecha_mech_search_ruins : datum
             return dot;
         if (!(search_cooldown <= world.time))
         {
-            chassis.balloon_alert(owner, I18n.T("on cooldown!"));
+            chassis.balloon_alert(owner, I18n.T(Tx.on_cooldown));
             return dot;
         }
         if (!isliving(owner))
@@ -156,13 +157,13 @@ public partial class datum_action_vehicle_sealed_mecha_mech_search_ruins : datum
         }
         if (pinpointed_ruin == null)
         {
-            chassis.balloon_alert(living_owner, I18n.T("no ruins!"));
+            chassis.balloon_alert(living_owner, I18n.T(Tx.no_ruins));
             return dot;
         }
         datum_status_effect_agent_pinpointer ruin_pinpointer = await living_owner.apply_status_effect(typeof(datum_status_effect_agent_pinpointer_ruin)) as datum_status_effect_agent_pinpointer;
         ruin_pinpointer.RegisterSignal(living_owner, COMSIG_MOVABLE_MOVED, nameof(datum_status_effect_agent_pinpointer_ruin.cancel_self));
         ruin_pinpointer.scan_target = pinpointed_ruin;
-        chassis.balloon_alert(living_owner, I18n.T("pinpointing nearest ruin"));
+        chassis.balloon_alert(living_owner, I18n.T(Tx.pinpointing_nearest_ruin));
         return dot;
     }
 

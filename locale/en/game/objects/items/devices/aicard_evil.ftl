@@ -1,0 +1,9 @@
+this-one-has-a-little-s-e = This one has a little S.E.L.F. insignia on the back, and a label next to it that says 'Activate for one FREE aligned AI! Please attempt uplink reintegration or ask your employers for reimbursal if AI is unavailable or belligerent.
+loading = loading...
+connecting-to-s-e-l-f-dispatch = Connecting to S.E.L.F. dispatch...
+invalid-access = invalid access!
+unable-to-connect-to-s-e-l = Unable to connect to S.E.L.F. dispatch. Please wait and try again later or use the intelliCard on your uplink to get your points refunded.
+the-expended-card-incinerates-itself = The expended card incinerates itself.
+error-incompatible-object = Error! Incompatible object!
+you-insert-into-s-compartment-and-it = You insert { $a1 } into { $a2 }'s compartment, and it beeps as it processes the data.
+you-process-and-find-yourself-able-to = You process { $a1 }, and find yourself able to manipulate electronics from up to { $a2 } meters!

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_splattercasting;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,7 +51,7 @@ public partial class datum_component_splattercasting : datum_component
             return;
         playsound(source, Dm.resource("sound/effects/wounds/splatter.ogg"), 60, TRUE, -1);
         to_fire.color = "#ff7070";
-        to_fire.name = I18n.T("blood-[]", to_fire.name);
+        to_fire.name = I18n.T(Tx.blood, to_fire.name);
         Waiting.NoSleep(to_fire.set_light(2, 2, LIGHT_COLOR_BLOOD_MAGIC, l_on: TRUE));
     }
 
@@ -89,12 +90,12 @@ public partial class datum_component_splattercasting : datum_component
 
         var cost_desc = blood_cost switch
         {
-            >= 1 and <= 50 => I18n.T("trickle"),
-            >= 51 and <= 100 => I18n.T("stream"),
-            >= 101 and <= 200 => I18n.T("river"),
-            >= 201 => I18n.T("torrent"),
+            >= 1 and <= 50 => I18n.T(Tx.trickle),
+            >= 51 and <= 100 => I18n.T(Tx.stream),
+            >= 101 and <= 200 => I18n.T(Tx.river),
+            >= 201 => I18n.T(Tx.torrent),
             _ => null,
         };
-        to_chat(source, span_danger(I18n.T("You feel a [] of your blood drained into the spell you just cast.", cost_desc)));
+        to_chat(source, span_danger(I18n.T(Tx.you_feel_a_of_your_blood_drained, cost_desc)));
     }
 }

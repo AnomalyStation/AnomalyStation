@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_AI_modules_freeform;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class obj_item_ai_module_law_core_freeformcore : obj_item_ai_modu
             return dot;
         if (Dm.truthy(is_ic_filtered(targName)))
         {
-            to_chat(user, span_warning(I18n.T("Error: Law contains invalid text.")));
+            to_chat(user, span_warning(I18n.T(Tx.error_law_contains_invalid_text)));
             return dot;
         }
         DmList soft_filter_result = is_soft_ooc_filtered(targName);
@@ -46,7 +47,7 @@ public partial class obj_item_ai_module_law_core_freeformcore : obj_item_ai_modu
     {
         if (!Dm.truthy(laws[1]))
         {
-            to_chat(user, span_warning(I18n.T("No law entered on module, please enter one.")));
+            to_chat(user, span_warning(I18n.T(Tx.no_law_entered_on_module_please_enter)));
             return FALSE;
         }
         return TRUE;
@@ -65,7 +66,7 @@ public partial class obj_item_ai_module_law_supplied_freeform : obj_item_ai_modu
             return dot;
         if (Dm.truthy(is_ic_filtered(targName)))
         {
-            to_chat(user, span_warning(I18n.T("Error: Law contains invalid text.")));
+            to_chat(user, span_warning(I18n.T(Tx.error_law_contains_invalid_text)));
             return dot;
         }
         DmList soft_filter_result = is_soft_ooc_filtered(targName);
@@ -85,7 +86,7 @@ public partial class obj_item_ai_module_law_supplied_freeform : obj_item_ai_modu
     {
         if (!Dm.truthy(laws[1]))
         {
-            to_chat(user, span_warning(I18n.T("No law entered on module, please enter one.")));
+            to_chat(user, span_warning(I18n.T(Tx.no_law_entered_on_module_please_enter)));
             return FALSE;
         }
         return TRUE;

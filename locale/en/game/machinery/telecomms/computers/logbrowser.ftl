@@ -1,0 +1,14 @@
+unintelligible = (Unintelligible)
+unidentifiable = Unidentifiable
+humanoid = Humanoid
+slime = Slime
+artificial-life = Artificial Life
+machinery = Machinery
+domestic-animal = Domestic Animal
+operation-failed-network-id-too-long = OPERATION FAILED: NETWORK ID TOO LONG.
+operation-failed-buffer-already-populate = OPERATION FAILED: BUFFER ALREADY POPULATED. PLEASE CLEAR THE BUFFER.
+operation-failed-unable-to-locate-any-se = OPERATION FAILED: UNABLE TO LOCATE ANY SERVERS IN NETWORK { $a1 }.
+operation-failed-unable-to-locate-server = OPERATION FAILED: UNABLE TO LOCATE SERVER.
+operation-failed-packet-not-found = OPERATION FAILED: PACKET NOT FOUND.
+operation-failed-access-denied = OPERATION FAILED: ACCESS DENIED.
+successfully-deleted = SUCCESSFULLY DELETED { $a1 }.

@@ -1,0 +1,10 @@
+right-mouse-button-on-buildmode-button-l = { $a1 } -> Right Mouse Button on buildmode button{"\u000A"}{ $a2 } -> Left Mouse Button on turf/obj/mob{"\u000A"}{ $a3 } -> Right Mouse Button on turf/obj/mob
+select-var-type-value = Select var(type) & value
+set-var-type-value = Set var(type) & value
+reset-vars-value = Reset var's value
+enter-variable-name = Enter variable name:
+name = Name
+variable-unset = Variable unset.
+choose-a-variable-to-modify-first = Choose a variable to modify first.
+your-edit-was-rejected-by-the-object = Your edit was rejected by the object.
+does-not-have-a-var-called = { $a1 } does not have a var called '{ $a2 }'

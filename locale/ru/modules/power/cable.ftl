@@ -1,0 +1,62 @@
+# machine draft
+cuts-the-cable = { CAPITALIZE(CASE($a1, "nom")) } перерезает кабель.
+# machine draft
+you-cut-the-cable = Вы перерезаете кабель.
+# machine draft
+total-power-load-excess-power = Общая мощность: { $a1 }{"\u000A"}Нагрузка: { $a2 }{"\u000A"}Избыточная мощность: { $a3 }
+# machine draft
+the-cable-is-not-powered = На кабеле нет питания.
+# machine draft
+l1 = L1:{ $a1 }.
+# machine draft
+connect = Подключить
+# BandaStation: code/modules/bitrunning/objects/hololadder.dm
+disconnect = отключить
+# machine draft
+l2 = L2:{ $a1 }.
+# machine draft
+l3 = L3:{ $a1 }.
+# machine draft
+you-toggle-l1-connection = Вы переключаете соединение L1.
+# machine draft
+you-toggle-l2-connection = Вы переключаете соединение L2.
+# machine draft
+you-toggle-l3-connection = Вы переключаете соединение L3.
+# BandaStation: code/game/turfs/closed/walls.dm
+you-dont-have-the-dexterity-to-do = У вас недостаточно ловкости для этого!
+# machine draft
+you-push-the-reset-button = Вы нажимаете кнопку сброса.
+# machine draft
+cable = кабель { CASE($a1, "gen") }
+# BandaStation: code/game/objects/structures/tables_racks.dm
+piece = кусок
+# machine draft
+coil = виток
+# machine draft
+a-of-insulated-power-cable = { $a1 } изолированного силового кабеля.
+# machine draft
+multilayer-cable-hub = многослойный кабельный узел
+# machine draft
+a-multilayer-cable-hub = Многослойный кабельный узел.
+# machine draft
+multi-z-layer-cable-hub = мультиуровневый кабельный узел
+# machine draft
+a-multi-z-layer-cable-hub = Кабельный узел мультиуровня.
+# machine draft
+limb-not-damaged = конечность не повреждена
+# machine draft
+starts-to-fix-some-of-the-wires = { CAPITALIZE(CASE($a1, "nom")) } начинает чинить провода в { $a2 } { $a3 }.
+# machine draft
+s = { CASE($a1, "gen") }
+# machine draft
+you-start-fixing-some-of-the-wires = Вы начинаете чинить провода в { $a1 } { $a2 }.
+# BandaStation: code/datums/wounds/burns.dm
+your = вас
+# machine draft
+you-can-only-lay-cables-on-catwalks = Кабели можно прокладывать только на мостках и обшивке!
+# machine draft
+there-is-no-cable-left = Кабель закончился!
+# machine draft
+you-cant-lay-cable-at-a-place = Вы не можете проложить кабель так далеко!
+# machine draft
+theres-already-a-cable-at-that-position = В этой позиции уже есть кабель!

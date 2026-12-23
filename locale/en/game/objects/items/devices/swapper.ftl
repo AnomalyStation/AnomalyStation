@@ -1,0 +1,11 @@
+is-already-linked-break-the-current-link = { $a1 } is already linked. Break the current link to establish a new one.
+you-establish-a-quantum-link-between-the = You establish a quantum link between the two devices.
+is-still-recharging = { $a1 } is still recharging.
+is-not-linked-with-another-swapper = { $a1 } is not linked with another swapper.
+you-activate = You activate { $a1 }.
+starts-buzzing = { $a1 } starts buzzing.
+time-left-to-recharge = Time left to recharge: { $a1 }.
+linked-alt-click-to-break-the-quantum = <b>Linked.</b> Alt-Click to break the quantum link.
+not-linked-use-on-another-quantum-spin = <b>Not Linked.</b> Use on another quantum spin inverter to establish a quantum link.
+you-break-the-current-quantum-link = You break the current quantum link.
+activates-and-you-find-yourself-somewher = { $a1 } activates, and you find yourself somewhere else.

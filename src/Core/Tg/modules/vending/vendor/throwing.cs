@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vending_vendor_throwing;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,7 +47,7 @@ public partial class obj_machinery_vending
         await pre_throw(thrown_item as obj_item);
 
         await thrown_item.throw_at(target, 16, 3);
-        visible_message(span_danger(I18n.T("[] launches [] at []!", this, thrown_item, target)));
+        visible_message(span_danger(I18n.T(Tx.launches_at, this, thrown_item, target)));
         return TRUE;
     }
 

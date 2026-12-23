@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_equipment_spellbook_entries__entry_items;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,8 +34,8 @@ public partial class datum_spellbook_entry_item : datum_spellbook_entry
     public virtual async DmTask try_equip_item(mob_living_carbon_human user, obj_item to_equip)
     {
         var was_put_in_hands = await user.put_in_hands(to_equip);
-        to_chat(user, span_notice(I18n.T("\\A [] has been summoned [].", to_equip.name,
-            Dm.truthy(was_put_in_hands) ? I18n.T("in your hands") : I18n.T("at your feet"))));
+        to_chat(user, span_notice(I18n.T(Tx.has_been_summoned, to_equip.name,
+            Dm.truthy(was_put_in_hands) ? I18n.T(Tx.in_your_hands) : I18n.T(Tx.at_your_feet))));
     }
 
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/_entry.dm:231
@@ -44,7 +45,7 @@ public partial class datum_spellbook_entry_item : datum_spellbook_entry
         obj_item refunding_item = Dm.arg<obj_item>(__extra, 0);
         if (HAS_TRAIT(user, TRAIT_SPELLS_LOTTERY))
         {
-            to_chat(user, span_notice(I18n.T("No refund.")));
+            to_chat(user, span_notice(I18n.T(Tx.no_refund)));
             return FALSE;
         }
         if (!Dm.truthy(book.refunds_allowed)) // We're not doing a check for refundable here because they're not refundable in-book.

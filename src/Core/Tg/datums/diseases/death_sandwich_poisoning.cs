@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_death_sandwich_poisoning;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,7 +40,7 @@ public partial class datum_disease_death_sandwich_poisoning : datum_disease
                 await affected_mob.emote("gag");
             if (SPT_PROB(1, seconds_per_tick))
             {
-                to_chat(affected_mob, span_danger(I18n.T("Your body feels hot!")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_body_feels_hot)));
                 if (prob(20))
                     await affected_mob.take_bodypart_damage(burn: 1);
             }
@@ -57,7 +58,7 @@ public partial class datum_disease_death_sandwich_poisoning : datum_disease
                 await affected_mob.vomit(VOMIT_CATEGORY_BLOOD, lost_nutrition: 20);
             if (SPT_PROB(2.5f, seconds_per_tick))
             {
-                to_chat(affected_mob, span_danger(I18n.T("Your body feels hot!")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_body_feels_hot)));
                 if (prob(60))
                     await affected_mob.take_bodypart_damage(burn: 2);
             }
@@ -65,7 +66,7 @@ public partial class datum_disease_death_sandwich_poisoning : datum_disease
                 await affected_mob.adjust_tox_loss(15);
             if (SPT_PROB(1.5f, seconds_per_tick))
             {
-                to_chat(affected_mob, span_danger(I18n.T("You try to scream, but nothing comes out!")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_try_to_scream_but_nothing_comes)));
                 await affected_mob.set_silence_if_lower(5 * SECONDS);
             }
         }

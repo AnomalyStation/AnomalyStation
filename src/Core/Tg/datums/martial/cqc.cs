@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_martial_cqc;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,8 +48,8 @@ public partial class datum_martial_art_cqc : datum_martial_art
         if (!Dm.truthy(can_use(cqc_user)))
             return null;
         cqc_user.visible_message(
-            span_danger(I18n.T("[] twists []'s arm, sending their [] back towards them!", cqc_user, attacker, attack_weapon)),
-            span_userdanger(I18n.T("Making sure to avoid []'s [], you twist their arm to send it right back at them!", attacker, attack_weapon)));
+            span_danger(I18n.T(Tx.twists_s_arm_sending_their_back_towards, cqc_user, attacker, attack_weapon)),
+            span_userdanger(I18n.T(Tx.making_sure_to_avoid_s_you_twist, attacker, attack_weapon)));
         var touch_spell = touch_weapon.spell_which_made_us?.resolve() as datum_action_cooldown_spell_touch;
         if (touch_spell == null)
             return null;
@@ -83,15 +84,15 @@ public partial class datum_martial_art_cqc : datum_martial_art
         if (attacker != null && Dm.truthy(Waiting.NoSleep(cqc_user.Adjacent(attacker))))
         {
             cqc_user.visible_message(
-                span_danger(I18n.T("[] [] [] and twists []'s arm behind [] back!", cqc_user, blocking_text_s, attack_text, attacker, attacker.p_their())),
-                span_userdanger(I18n.T("You [] []!", blocking_text, attack_text)));
+                span_danger(I18n.T(Tx.and_twists_s_arm_behind_back, cqc_user, blocking_text_s, attack_text, attacker, attacker.p_their())),
+                span_userdanger(I18n.T(Tx.you, blocking_text, attack_text)));
             Waiting.NoSleep(attacker.Stun(4 * SECONDS));
         }
         else
         {
             cqc_user.visible_message(
-                span_danger(I18n.T("[] [] []!", cqc_user, blocking_text_s, attack_text)),
-                span_userdanger(I18n.T("You [] []!", blocking_text, attack_text)));
+                span_danger(I18n.T(Tx.text, cqc_user, blocking_text_s, attack_text)),
+                span_userdanger(I18n.T(Tx.you, blocking_text, attack_text)));
         }
         return SUCCESSFUL_BLOCK;
     }
@@ -143,12 +144,12 @@ public partial class datum_martial_art_cqc : datum_martial_art
 
         await attacker.do_attack_animation(defender);
         defender.visible_message(
-            span_danger(I18n.T("[] slams [] into the ground!", attacker, defender)),
-            span_userdanger(I18n.T("You're slammed into the ground by []!", attacker)),
-            span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")),
+            span_danger(I18n.T(Tx.slams_into_the_ground, attacker, defender)),
+            span_userdanger(I18n.T(Tx.youre_slammed_into_the_ground_by, attacker)),
+            span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)),
             null,
             attacker);
-        to_chat(attacker, span_danger(I18n.T("You slam [] into the ground!", defender)));
+        to_chat(attacker, span_danger(I18n.T(Tx.you_slam_into_the_ground, defender)));
         playsound(attacker, "sound/items/weapons/slam.ogg", 50, TRUE, -1);
         await defender.apply_damage(10, BRUTE);
         await defender.Paralyze(12 * SECONDS);
@@ -167,12 +168,12 @@ public partial class datum_martial_art_cqc : datum_martial_art
         {
             log_combat(attacker, defender, "knocked out (Head kick)(CQC)");
             defender.visible_message(
-                span_danger(I18n.T("[] kicks []'s head, knocking [] out!", attacker, defender, defender.p_them())),
-                span_userdanger(I18n.T("You're knocked unconscious by []!", attacker)),
-                span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")),
+                span_danger(I18n.T(Tx.kicks_s_head_knocking_out, attacker, defender, defender.p_them())),
+                span_userdanger(I18n.T(Tx.youre_knocked_unconscious_by, attacker)),
+                span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)),
                 null,
                 attacker);
-            to_chat(attacker, span_danger(I18n.T("You kick []'s head, knocking [] out!", defender, defender.p_them())));
+            to_chat(attacker, span_danger(I18n.T(Tx.you_kick_s_head_knocking_out, defender, defender.p_them())));
             playsound(attacker, "sound/items/weapons/genhit1.ogg", 50, TRUE, -1);
 
             float helmet_protection = Dm.num(defender.run_armor_check(BODY_ZONE_HEAD, MELEE));
@@ -183,12 +184,12 @@ public partial class datum_martial_art_cqc : datum_martial_art
         else
         {
             defender.visible_message(
-                span_danger(I18n.T("[] kicks [] back!", attacker, defender)),
-                span_userdanger(I18n.T("You're kicked back by []!", attacker)),
-                span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")),
+                span_danger(I18n.T(Tx.kicks_back, attacker, defender)),
+                span_userdanger(I18n.T(Tx.youre_kicked_back_by, attacker)),
+                span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)),
                 COMBAT_MESSAGE_RANGE,
                 attacker);
-            to_chat(attacker, span_danger(I18n.T("You kick [] back!", defender)));
+            to_chat(attacker, span_danger(I18n.T(Tx.you_kick_back, defender)));
             playsound(attacker, "sound/items/weapons/cqchit1.ogg", 50, TRUE, -1);
             var throw_target = get_edge_target_turf(defender, attacker.dir) as atom;
             await defender.throw_at(throw_target, 1, 14, attacker);
@@ -207,12 +208,12 @@ public partial class datum_martial_art_cqc : datum_martial_art
         await attacker.do_attack_animation(defender);
         log_combat(attacker, defender, "pressured (CQC)");
         defender.visible_message(
-            span_danger(I18n.T("[] punches []'s neck!", attacker, defender)),
-            span_userdanger(I18n.T("Your neck is punched by []!", attacker)),
-            span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")),
+            span_danger(I18n.T(Tx.punches_s_neck, attacker, defender)),
+            span_userdanger(I18n.T(Tx.your_neck_is_punched_by, attacker)),
+            span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)),
             COMBAT_MESSAGE_RANGE,
             attacker);
-        to_chat(attacker, span_danger(I18n.T("You punch []'s neck!", defender)));
+        to_chat(attacker, span_danger(I18n.T(Tx.you_punch_s_neck, defender)));
         await defender.adjust_stamina_loss(60);
         playsound(attacker, "sound/items/weapons/cqchit1.ogg", 50, TRUE, -1);
         return TRUE;
@@ -228,12 +229,12 @@ public partial class datum_martial_art_cqc : datum_martial_art
 
         log_combat(attacker, defender, "restrained (CQC)");
         defender.visible_message(
-            span_warning(I18n.T("[] locks [] into a restraining position!", attacker, defender)),
-            span_userdanger(I18n.T("You're locked into a restraining position by []!", attacker)),
-            span_hear(I18n.T("You hear shuffling and a muffled groan!")),
+            span_warning(I18n.T(Tx.locks_into_a_restraining_position, attacker, defender)),
+            span_userdanger(I18n.T(Tx.youre_locked_into_a_restraining_position, attacker)),
+            span_hear(I18n.T(Tx.you_hear_shuffling_and_a_muffled_groan)),
             null,
             attacker);
-        to_chat(attacker, span_danger(I18n.T("You lock [] into a restraining position!", defender)));
+        to_chat(attacker, span_danger(I18n.T(Tx.you_lock_into_a_restraining_position, defender)));
         await defender.adjust_stamina_loss(20);
         await defender.Stun(10 * SECONDS);
         restraining_mob = WEAKREF(defender) as datum_weakref;
@@ -254,12 +255,12 @@ public partial class datum_martial_art_cqc : datum_martial_art
         await attacker.do_attack_animation(defender);
         log_combat(attacker, defender, "consecutive CQC'd (CQC)");
         defender.visible_message(
-            span_danger(I18n.T("[] strikes []'s abdomen, neck and back consecutively", attacker, defender)),
-            span_userdanger(I18n.T("Your abdomen, neck and back are struck consecutively by []!", attacker)),
-            span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")),
+            span_danger(I18n.T(Tx.strikes_s_abdomen_neck_and_back_consecut, attacker, defender)),
+            span_userdanger(I18n.T(Tx.your_abdomen_neck_and_back_are_struck, attacker)),
+            span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)),
             COMBAT_MESSAGE_RANGE,
             attacker);
-        to_chat(attacker, span_danger(I18n.T("You strike []'s abdomen, neck and back consecutively!", defender)));
+        to_chat(attacker, span_danger(I18n.T(Tx.you_strike_s_abdomen_neck_and_back, defender)));
         playsound(defender, "sound/items/weapons/cqchit2.ogg", 50, TRUE, -1);
         var held_item = defender.get_active_held_item() as obj_item;
         if (held_item != null && Dm.truthy(await defender.temporarilyRemoveItemFromInventory(held_item)))
@@ -291,12 +292,12 @@ public partial class datum_martial_art_cqc : datum_martial_art
             await attacker.setGrabState(GRAB_AGGRESSIVE); //Instant aggressive grab if on grab intent
             log_combat(attacker, defender, "grabbed", addition: "aggressively");
             defender.visible_message(
-                span_warning(I18n.T("[] violently grabs []!", attacker, defender)),
-                span_userdanger(I18n.T("You're grabbed violently by []!", attacker)),
-                span_hear(I18n.T("You hear sounds of aggressive fondling!")),
+                span_warning(I18n.T(Tx.violently_grabs, attacker, defender)),
+                span_userdanger(I18n.T(Tx.youre_grabbed_violently_by, attacker)),
+                span_hear(I18n.T(Tx.you_hear_sounds_of_aggressive_fondling)),
                 COMBAT_MESSAGE_RANGE,
                 attacker);
-            to_chat(attacker, span_danger(I18n.T("You violently grab []!", defender)));
+            to_chat(attacker, span_danger(I18n.T(Tx.you_violently_grab, defender)));
         }
         return MARTIAL_ATTACK_SUCCESS;
     }
@@ -314,11 +315,11 @@ public partial class datum_martial_art_cqc : datum_martial_art
             {
                 playsound(defender, "sound/effects/wounds/crack1.ogg", 100);
                 defender.visible_message(
-                    span_danger(I18n.T("[] snaps the neck of []!", attacker, defender)),
-                    span_userdanger(I18n.T("Your neck is snapped by []!", attacker)),
-                    span_hear(I18n.T("You hear a sickening snap!")),
+                    span_danger(I18n.T(Tx.snaps_the_neck_of, attacker, defender)),
+                    span_userdanger(I18n.T(Tx.your_neck_is_snapped_by, attacker)),
+                    span_hear(I18n.T(Tx.you_hear_a_sickening_snap)),
                     ignored_mobs: attacker);
-                to_chat(attacker, span_danger(I18n.T("In a swift motion, you snap the neck of []!", defender)));
+                to_chat(attacker, span_danger(I18n.T(Tx.in_a_swift_motion_you_snap_the, defender)));
                 log_combat(attacker, defender, "snapped neck");
                 await defender.apply_damage(100, BRUTE, BODY_ZONE_HEAD, wound_bonus: CANT_WOUND);
                 if (!HAS_TRAIT(defender, TRAIT_NODEATH))
@@ -336,12 +337,12 @@ public partial class datum_martial_art_cqc : datum_martial_art
         if (Dm.truthy(attacker.resting) && !Dm.eq(defender.stat, DEAD) && Dm.eq(defender.body_position, STANDING_UP))
         {
             defender.visible_message(
-                span_danger(I18n.T("[] leg sweeps []!", attacker, defender)),
-                span_userdanger(I18n.T("Your legs are sweeped by []!", attacker)),
-                span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")),
+                span_danger(I18n.T(Tx.leg_sweeps, attacker, defender)),
+                span_userdanger(I18n.T(Tx.your_legs_are_sweeped_by, attacker)),
+                span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)),
                 null,
                 attacker);
-            to_chat(attacker, span_danger(I18n.T("You leg sweep []!", defender)));
+            to_chat(attacker, span_danger(I18n.T(Tx.you_leg_sweep, defender)));
             playsound(attacker, "sound/effects/hit_kick.ogg", 50, TRUE, -1);
             await attacker.do_attack_animation(defender);
             await defender.apply_damage(10, BRUTE);
@@ -367,12 +368,12 @@ public partial class datum_martial_art_cqc : datum_martial_art
         playsound(defender, picked_hit_type == "kick" || picked_hit_type == "stomp" ? "sound/items/weapons/cqchit2.ogg" : "sound/items/weapons/cqchit1.ogg", 50, TRUE, -1);
 
         defender.visible_message(
-            span_danger(I18n.T("[] []ed []!", attacker, picked_hit_type, defender)),
-            span_userdanger(I18n.T("You're []ed by []!", picked_hit_type, attacker)),
-            span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")),
+            span_danger(I18n.T(Tx.ed, attacker, picked_hit_type, defender)),
+            span_userdanger(I18n.T(Tx.youre_ed_by, picked_hit_type, attacker)),
+            span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)),
             COMBAT_MESSAGE_RANGE,
             attacker);
-        to_chat(attacker, span_danger(I18n.T("You [] []!", picked_hit_type, defender)));
+        to_chat(attacker, span_danger(I18n.T(Tx.you, picked_hit_type, defender)));
         log_combat(attacker, defender, Dm.text("attacked ([]'d)(CQC)", picked_hit_type));
         return MARTIAL_ATTACK_SUCCESS;
     }
@@ -391,12 +392,12 @@ public partial class datum_martial_art_cqc : datum_martial_art
         {
             log_combat(attacker, defender, "disarmed (CQC)", addition: "knocked out (CQC Chokehold)");
             defender.visible_message(
-                span_danger(I18n.T("[] puts [] into a chokehold!", attacker, defender)),
-                span_userdanger(I18n.T("You're put into a chokehold by []!", attacker)),
-                span_hear(I18n.T("You hear shuffling and a muffled groan!")),
+                span_danger(I18n.T(Tx.puts_into_a_chokehold, attacker, defender)),
+                span_userdanger(I18n.T(Tx.youre_put_into_a_chokehold_by, attacker)),
+                span_hear(I18n.T(Tx.you_hear_shuffling_and_a_muffled_groan)),
                 null,
                 attacker);
-            to_chat(attacker, span_danger(I18n.T("You put [] into a chokehold!", defender)));
+            to_chat(attacker, span_danger(I18n.T(Tx.you_put_into_a_chokehold, defender)));
             await defender.SetSleeping(40 * SECONDS);
             restraining_mob = null;
             if (Dm.num(attacker.grab_state) < GRAB_NECK && !HAS_TRAIT(attacker, TRAIT_PACIFISM))
@@ -422,12 +423,12 @@ public partial class datum_martial_art_cqc : datum_martial_art
             }
 
             defender.visible_message(
-                span_danger(I18n.T("[] strikes []'s jaw with their hand[]!", attacker, defender, disarmed_item != null ? Dm.text(", disarming [] of []", defender.p_them(), disarmed_item) : "")),
-                span_userdanger(I18n.T("[] strikes your jaw,[] leaving you disoriented!", attacker, disarmed_item != null ? Dm.text(" disarming you of [] and", disarmed_item) : "")),
-                span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")),
+                span_danger(I18n.T(Tx.strikes_s_jaw_with_their_hand, attacker, defender, disarmed_item != null ? Dm.text(", disarming [] of []", defender.p_them(), disarmed_item) : "")),
+                span_userdanger(I18n.T(Tx.strikes_your_jaw_leaving_you_disoriented, attacker, disarmed_item != null ? Dm.text(" disarming you of [] and", disarmed_item) : "")),
+                span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)),
                 COMBAT_MESSAGE_RANGE,
                 attacker);
-            to_chat(attacker, span_danger(I18n.T("You strike []'s jaw,[] leaving [] disoriented!", defender, disarmed_item != null ? Dm.text(" disarming [] of [] and", defender.p_them(), disarmed_item) : "", defender.p_them())));
+            to_chat(attacker, span_danger(I18n.T(Tx.you_strike_s_jaw_leaving_disoriented, defender, disarmed_item != null ? Dm.text(" disarming [] of [] and", defender.p_them(), disarmed_item) : "", defender.p_them())));
             playsound(defender, "sound/items/weapons/cqchit1.ogg", 50, TRUE, -1);
             await defender.set_jitter_if_lower(4 * SECONDS);
             await defender.apply_damage(5, Dm.str(attacker.get_attack_type()));
@@ -436,12 +437,12 @@ public partial class datum_martial_art_cqc : datum_martial_art
         }
 
         defender.visible_message(
-            span_danger(I18n.T("[] fails to disarm []!", attacker, defender)),
-            span_userdanger(I18n.T("You're nearly disarmed by []!", attacker)),
-            span_hear(I18n.T("You hear a swoosh!")),
+            span_danger(I18n.T(Tx.fails_to_disarm, attacker, defender)),
+            span_userdanger(I18n.T(Tx.youre_nearly_disarmed_by, attacker)),
+            span_hear(I18n.T(Tx.you_hear_a_swoosh)),
             COMBAT_MESSAGE_RANGE,
             attacker);
-        to_chat(attacker, span_warning(I18n.T("You fail to disarm []!", defender)));
+        to_chat(attacker, span_warning(I18n.T(Tx.you_fail_to_disarm, defender)));
         playsound(defender, "sound/items/weapons/punchmiss.ogg", 25, TRUE, -1);
         log_combat(attacker, defender, "failed to disarm (CQC)");
         return MARTIAL_ATTACK_FAIL;
@@ -452,15 +453,15 @@ public partial class datum_martial_art_cqc : datum_martial_art
     {
         DmList dot = Dm.list();
 
-        Dm.append(dot, I18n.T("<b><i>You try to remember some of the basics of CQC.</i></b>"));
+        Dm.append(dot, I18n.T(Tx.you_try_to_remember_some_of_the));
 
-        Dm.append(dot, I18n.T("[]: Grab Punch. Slam opponent into the ground, knocking them down.", span_notice("Slam")));
-        Dm.append(dot, I18n.T("[]: Punch Punch. Knocks opponent away. Knocks out stunned opponents and does stamina damage.", span_notice("CQC Kick")));
-        Dm.append(dot, I18n.T("[]: Grab Grab. Locks opponents into a restraining position, disarm to knock them out with a chokehold.", span_notice("Restrain")));
-        Dm.append(dot, I18n.T("[]: Shove Grab. Decent stamina damage.", span_notice("Pressure")));
-        Dm.append(dot, I18n.T("[]: Shove Shove Punch. Mainly offensive move, huge damage and decent stamina damage.", span_notice("Consecutive CQC")));
+        Dm.append(dot, I18n.T(Tx.grab_punch_slam_opponent_into_the_ground, span_notice("Slam")));
+        Dm.append(dot, I18n.T(Tx.punch_punch_knocks_opponent_away_knocks, span_notice("CQC Kick")));
+        Dm.append(dot, I18n.T(Tx.grab_grab_locks_opponents_into_a_restrai, span_notice("Restrain")));
+        Dm.append(dot, I18n.T(Tx.shove_grab_decent_stamina_damage, span_notice("Pressure")));
+        Dm.append(dot, I18n.T(Tx.shove_shove_punch_mainly_offensive_move, span_notice("Consecutive CQC")));
 
-        Dm.append(dot, I18n.T("<b><i>In addition, by having your throw mode on when being attacked, you enter an active defense mode where you have a chance to block and sometimes even counter attacks done to you.</i></b>"));
+        Dm.append(dot, I18n.T(Tx.in_addition_by_having_your_throw_mode));
         return dot;
     }
 }

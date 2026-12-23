@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_projectile_beams;
 
 namespace Anomaly.Core.Tg;
 
@@ -157,7 +158,7 @@ public partial class obj_projectile_beam_emitter_hitscan_psy : obj_projectile_be
         if (siphoned.mob_mood == null)
             return dot; // tg reads mob_mood unguarded: a moodless mob's runtime ends on_hit here (kept, without the runtime, DV1)
         await siphoned.mob_mood.adjust_sanity(-25);
-        to_chat(siphoned, span_warning(I18n.T("Suddenly, everything feels just a little bit worse!")));
+        to_chat(siphoned, span_warning(I18n.T(Tx.suddenly_everything_feels_just_a_little)));
         return dot;
     }
 }

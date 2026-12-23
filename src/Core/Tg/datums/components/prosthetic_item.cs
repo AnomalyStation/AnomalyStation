@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_prosthetic_item;
 
 namespace Anomaly.Core.Tg;
 
@@ -72,14 +73,14 @@ public partial class datum_component_item_as_prosthetic_limb : datum_component
         object sw__1 = bodyparent.body_zone;
         if (Dm.eq(sw__1, BODY_ZONE_R_ARM))
         {
-            bodyparent.name = I18n.T("right []", prosthetic_item.name);
-            bodyparent.plaintext_zone = I18n.T("right []", prosthetic_item.name);
+            bodyparent.name = I18n.T(Tx.right, prosthetic_item.name);
+            bodyparent.plaintext_zone = I18n.T(Tx.right, prosthetic_item.name);
             await bodyparent.owner.put_in_r_hand(prosthetic_item);
         }
         else if (Dm.eq(sw__1, BODY_ZONE_L_ARM))
         {
-            bodyparent.name = I18n.T("left []", prosthetic_item.name);
-            bodyparent.plaintext_zone = I18n.T("left []", prosthetic_item.name);
+            bodyparent.name = I18n.T(Tx.left, prosthetic_item.name);
+            bodyparent.plaintext_zone = I18n.T(Tx.left, prosthetic_item.name);
             await bodyparent.owner.put_in_l_hand(prosthetic_item);
         }
         // SEND_SIGNAL(prosthetic_item, COMSIG_ITEM_POST_USED_AS_PROSTHETIC, parent)
@@ -184,8 +185,8 @@ public partial class datum_component_item_as_prosthetic_limb : datum_component
 
         obj_item_bodypart bodyparent = (obj_item_bodypart)parent;
         source.visible_message(
-            span_warning(I18n.T("As [] attempts to swing with [] [], it falls right off!", source, source.p_their(), bodyparent.name)),
-            span_warning(I18n.T("As you attempt to swing with [] [], it falls right off!", source.p_their(), bodyparent.name)),
+            span_warning(I18n.T(Tx.as_attempts_to_swing_with_it_falls, source, source.p_their(), bodyparent.name)),
+            span_warning(I18n.T(Tx.as_you_attempt_to_swing_with_it, source.p_their(), bodyparent.name)),
             visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
         Waiting.NoSleep(bodyparent.dismember(silent: TRUE)); // which removes the limb, which qdels us (which nulls all the references and signals)
         return COMPONENT_CANCEL_ATTACK_CHAIN;

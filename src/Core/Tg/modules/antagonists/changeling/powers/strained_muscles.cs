@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_powers_strained_muscles;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,14 +26,14 @@ public partial class datum_action_changeling_strained_muscles : datum_action_cha
         await base.sting_action(user, target);
         active = Dm.not(active);
         if (Dm.truthy(active))
-            to_chat(user, span_notice(I18n.T("Our muscles tense and strengthen.")));
+            to_chat(user, span_notice(I18n.T(Tx.our_muscles_tense_and_strengthen)));
         else
         {
             user.remove_movespeed_modifier(typeof(datum_movespeed_modifier_strained_muscles));
-            to_chat(user, span_notice(I18n.T("Our muscles relax.")));
+            to_chat(user, span_notice(I18n.T(Tx.our_muscles_relax)));
             if (stacks >= 10)
             {
-                to_chat(user, span_danger(I18n.T("We collapse in exhaustion.")));
+                to_chat(user, span_danger(I18n.T(Tx.we_collapse_in_exhaustion)));
                 await user.Paralyze(60);
                 await user.emote("gasp");
             }
@@ -62,7 +63,7 @@ public partial class datum_action_changeling_strained_muscles : datum_action_cha
             if (IS_UNCONSCIOUS_OR_CRIT(user) || user.staminaloss >= 90)
             {
                 active = Dm.not(active);
-                to_chat(user, span_notice(I18n.T("Our muscles relax without the energy to strengthen them.")));
+                to_chat(user, span_notice(I18n.T(Tx.our_muscles_relax_without_the_energy_to)));
                 await user.Paralyze(40);
                 user.remove_movespeed_modifier(typeof(datum_movespeed_modifier_strained_muscles));
                 break;
@@ -73,7 +74,7 @@ public partial class datum_action_changeling_strained_muscles : datum_action_cha
             await user.adjust_stamina_loss(stacks * 1.3f); //At first the changeling may regenerate stamina fast enough to nullify fatigue, but it will stack
 
             if (stacks == 11) //Warning message that the stacks are getting too high
-                to_chat(user, span_warning(I18n.T("Our legs are really starting to hurt...")));
+                to_chat(user, span_warning(I18n.T(Tx.our_legs_are_really_starting_to_hurt)));
 
             await sleep(4 * SECONDS);
         }

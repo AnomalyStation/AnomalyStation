@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_voidwalker_voidwalker_abilities;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,13 +24,13 @@ public partial class datum_action_cooldown_spell_pointed_unsettle : datum_action
 
         if (!isliving(cast_on))
         {
-            cast_on.balloon_alert(owner, I18n.T("cannot be targeted!"));
+            cast_on.balloon_alert(owner, I18n.T(Tx.cannot_be_targeted));
             return FALSE;
         }
 
         if (!Dm.truthy(check_if_staring(cast_on as mob_living)))
         {
-            owner.balloon_alert(owner, I18n.T("cannot see you!"));
+            owner.balloon_alert(owner, I18n.T(Tx.cannot_see_you));
             return FALSE;
         }
 
@@ -59,12 +60,12 @@ public partial class datum_action_cooldown_spell_pointed_unsettle : datum_action
     {
         if (Dm.truthy(target.is_blind()) || !Dm.@in(owner, view(target, Dm.world.view)))
         {
-            owner.balloon_alert(owner, I18n.T("line of sight broken!"));
+            owner.balloon_alert(owner, I18n.T(Tx.line_of_sight_broken));
             return FALSE;
         }
         if (Dm.truthy(in_combat))
         {
-            owner.balloon_alert(owner, I18n.T("interrupted by combat!"));
+            owner.balloon_alert(owner, I18n.T(Tx.interrupted_by_combat));
             in_combat = FALSE;
         }
         return TRUE;
@@ -137,7 +138,7 @@ public partial class datum_action_cooldown_mob_cooldown_charge_voidwalker : datu
         if (istype(get_turf(target), valid_target_turf))
             return await base.PreActivate(target);
 
-        owner.balloon_alert(owner, I18n.T("must target []!", Dm.initial(valid_target_turf, (turf p) => p.name)));
+        owner.balloon_alert(owner, I18n.T(Tx.must_target, Dm.initial(valid_target_turf, (turf p) => p.name)));
         return FALSE;
     }
 }

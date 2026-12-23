@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_atmosscan;
 
 namespace Anomaly.Core.Tg;
 
@@ -104,7 +105,7 @@ public partial class datum_computer_file_program_atmosscan : datum_computer_file
                 }
                 if (!Dm.truthy(Dm.bitand(computer.hardware_flag, PROGRAM_PDA)))
                 {
-                    await computer.say(I18n.T("Device incompatible for scanning objects!"));
+                    await computer.say(I18n.T(Tx.device_incompatible_for_scanning_objects));
                     return FALSE;
                 }
                 atmozphere_mode = ATMOZPHERE_SCAN_CLICK;

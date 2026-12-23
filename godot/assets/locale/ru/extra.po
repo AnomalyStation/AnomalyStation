@@ -1,0 +1,575 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "airguitar"
+msgstr "гитарист"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "airquote"
+msgstr "воздушные кавычки"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "alarm"
+msgstr "насторожить"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "awesome"
+msgstr "Э.: крутость"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "backflip"
+msgstr "обратное сальто"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "beckon"
+msgstr "подозвать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "beep"
+msgstr "бип"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "bloop"
+msgstr "булькает"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "blueglow"
+msgstr "Э.: синее свечение"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "blush"
+msgstr "краснеть"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "boop"
+msgstr "буп"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "bounce"
+msgstr "подпрыгнуть"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "bsod"
+msgstr "Э.: BSoD"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "burp"
+msgstr "рыгнуть"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "buzz2"
+msgstr "жужжать (раздражённо)"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "chirp"
+msgstr "чирикать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "chitter"
+msgstr "щёлкать (жвала)"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "choke"
+msgstr "подавиться"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "chuckle"
+msgstr "усмехаться"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "circle"
+msgstr "рука (кольцо)"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "clack"
+msgstr "щёлкать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "clap"
+msgstr "хлопать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "cluck"
+msgstr "кудахтать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "confused"
+msgstr "Э.: замешательство"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "crack"
+msgstr "хрустеть пальцами"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "crazy"
+msgstr "палец к виску"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "cross"
+msgstr "скрестить руки"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "cry"
+msgstr "плакать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "dance"
+msgstr "танцевать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "dap"
+msgstr "дать пятюню"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "deathgasp"
+msgstr "последнее дыхание"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "dorfy"
+msgstr "Э.: Dorfy"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "download"
+msgstr "Э.: Загрузка"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "drool"
+msgstr "пускать слюни"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "exhale"
+msgstr "выдох"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "eyebrow"
+msgstr "приподнять бровь"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "facepalm"
+msgstr "Э.: Facepalm"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "flap"
+msgstr "крылья (хлопать)"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "flicker"
+msgstr "мерцать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "friendcomputer"
+msgstr "Э.: дружелюбный компьютер"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "frown"
+msgstr "похмуриться"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "gag"
+msgstr "потужиться"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "gasp"
+msgstr "задохнуться"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "giggle"
+msgstr "похихикать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "glare"
+msgstr "сверление взглядом"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "glow"
+msgstr "начать светиться"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "gnarl"
+msgstr "оскалиться"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "grimace"
+msgstr "гримасничать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "grin"
+msgstr "ухмыльнуться"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "groan"
+msgstr "простонать от боли"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "grumble"
+msgstr "ворчать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "gurgle"
+msgstr "булькать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "handshake"
+msgstr "рукопожатие"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "hiss"
+msgstr "шипеть"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "hop"
+msgstr "скакать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "hug"
+msgstr "обнять"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "inhale"
+msgstr "вдох"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "jiggle"
+msgstr "трястись"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "jump"
+msgstr "прыгнуть"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "laughevil"
+msgstr "смеяться злорадно"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "listen"
+msgstr "прислушаться"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "look"
+msgstr "смотреть"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "meow"
+msgstr "мяукать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "moan"
+msgstr "стонать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "moo"
+msgstr "мычать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "moodangry"
+msgstr "Н.: злой"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "moodcat"
+msgstr "Н.: кот"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "moodnone"
+msgstr "Н.: никакое"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "moodpout"
+msgstr "Н.: надутый"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "moodsad"
+msgstr "Н.: грустный"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "moodsmile"
+msgstr "Н.: улыбающееся"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "moodsneaky"
+msgstr "Н.: хитрое"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "mumble"
+msgstr "бормотать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "nod"
+msgstr "кивнуть"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "oink"
+msgstr "хрюкнуть"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "ooga"
+msgstr "ooga"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "pale"
+msgstr "бледнеть"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "pout"
+msgstr "надуть губы"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "purr"
+msgstr "purr"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "redglow"
+msgstr "Э.: красное свечение"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "roar"
+msgstr "рычать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "roll"
+msgstr "катиться"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "rub"
+msgstr "почесаться"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "salute"
+msgstr "салютировать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "scowl"
+msgstr "смотреть (сердито)"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "scratch"
+msgstr "чесаться"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "scratch_h"
+msgstr "чесать голову"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "scream"
+msgstr "кричать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "screech"
+msgstr "визжать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "shake"
+msgstr "качать головой"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "shiver"
+msgstr "дрожь"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "shoesteal"
+msgstr "рука (ботинкокрад)"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "shrug"
+msgstr "пожать плечами"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "shush"
+msgstr "цыкнуть"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "sigh"
+msgstr "вздох"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "signal"
+msgstr "показать пальцы"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "sit"
+msgstr "сесть"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "slap"
+msgstr "рука (шлепок)"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "slit"
+msgstr "провести пальцем по горлу"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "slowclap"
+msgstr "хлопки (медленные)"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "smile"
+msgstr "улыбнуться"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "smug"
+msgstr "улыбнуться (самодовольно)"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "sneeze"
+msgstr "чихнуть"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "sniff"
+msgstr "шмыгнуть"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "snore"
+msgstr "храпеть"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "snuffle"
+msgstr "нюхать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "spin"
+msgstr "крутиться"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "squeak"
+msgstr "пищать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "squeaks"
+msgstr "пищать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "squint"
+msgstr "прищуриться"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "ssmile"
+msgstr "улыбнуться (медленно)"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "stare"
+msgstr "уставиться"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "stretch"
+msgstr "протянуть руки"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "sulk"
+msgstr "обидеться"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "sway"
+msgstr "покачаться"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "swear"
+msgstr "ругаться"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "tap"
+msgstr "нетерпеливо постукивать ногой"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "taunt"
+msgstr "дразнить"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "think"
+msgstr "задуматься"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "thinking"
+msgstr "Э.: задумчивость"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "thumb_d"
+msgstr "большой палец вниз"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "thumb_u"
+msgstr "большой палец вверх"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "tilt"
+msgstr "наклонить голову"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "time"
+msgstr "проверить время"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "tremble"
+msgstr "дрожь (страх)"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "trollface"
+msgstr "Э.: Trollface"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "tunesing"
+msgstr "подпевать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "twitch"
+msgstr "дёрнуться (сильно)"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "unsure"
+msgstr "Э.: неуверенность"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "veryhappy"
+msgstr "Э.: радостно (очень)"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "vibrate"
+msgstr "вибрировать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "wag"
+msgstr "махать хвостом"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "warn"
+msgstr "издать тревогу"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "wave"
+msgstr "помахать рукой"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "wheeze"
+msgstr "хрипеть"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "whicker"
+msgstr "ржать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "whimper"
+msgstr "хныкать"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "whistle"
+msgstr "свистеть"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "wing"
+msgstr "крылья"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "wink"
+msgstr "подмигнуть"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "woof"
+msgstr "гавкнуть"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "yap"
+msgstr "тявкнуть"
+
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+msgid "yawn"
+msgstr "зевнуть"

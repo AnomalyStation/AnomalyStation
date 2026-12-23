@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_experisci_experiment_types_ordnance;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class datum_experiment_ordnance : datum_experiment
     public override async DmTask<object> check_progress()
     {
         DmList dot = null;
-        string status_message = I18n.T("You must publish a paper on [] using the NT Frontier app", name);
+        string status_message = I18n.T(Tx.you_must_publish_a_paper_on_using, name);
         Dm.append(ref dot, EXPERIMENT_PROG_BOOL(status_message, is_complete()));
         return dot;
     }

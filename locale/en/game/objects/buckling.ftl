@@ -1,0 +1,13 @@
+who-do-you-wish-to-unbuckle = Who do you wish to unbuckle?
+unbuckle = Unbuckle
+starts-buckling-to = { $a1 } starts buckling { $a2 } to { $a3 }!
+starts-buckling-you-to = { $a1 } starts buckling you to { $a2 }!
+you-hear-metal-clanking = You hear metal clanking.
+buckles-self-to = { $a1 } buckles { $a2 }self to { $a3 }.
+you-buckle-yourself-to = You buckle yourself to { $a1 }.
+buckles-to = { $a1 } buckles { $a2 } to { $a3 }!
+buckles-you-to = { $a1 } buckles you to { $a2 }!
+unbuckles-self-from = { $a1 } unbuckles { $a2 }self from { $a3 }.
+you-unbuckle-yourself-from = You unbuckle yourself from { $a1 }.
+unbuckles-from = { $a1 } unbuckles { $a2 } from { $a3 }.
+unbuckles-you-from = { $a1 } unbuckles you from { $a2 }.

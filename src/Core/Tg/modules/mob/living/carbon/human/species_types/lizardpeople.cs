@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_species_types_lizardpeople;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,28 +27,28 @@ public partial class datum_species_lizard : datum_species
     // tg: code/modules/mob/living/carbon/human/species_types/lizardpeople.dm:56
     public override object get_physical_attributes()
     {
-        return I18n.T("Lizardpeople can withstand slightly higher temperatures than most species, but they are very vulnerable to the cold and can't regulate their body-temperature internally, making the vacuum of space extremely deadly to them.");
+        return I18n.T(Tx.lizardpeople_can_withstand_slightly_high);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/lizardpeople.dm:60
     public override object get_species_description()
     {
-        return I18n.T("The militaristic Lizardpeople hail originally from Tizira, but have grown throughout their centuries in the stars to possess a large spacefaring empire: though now they must contend with their younger, more technologically advanced Human neighbours.");
+        return I18n.T(Tx.the_militaristic_lizardpeople_hail_origi);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/lizardpeople.dm:66
     public override object get_species_lore()
     {
         return Dm.list(
-            I18n.T("The face of conspiracy theory was changed forever the day mankind met the lizards."),
+            I18n.T(Tx.the_face_of_conspiracy_theory_was_change),
 
-            I18n.T("Hailing from the arid world of Tizira, lizards were travelling the stars back when mankind was first discovering how neat trains could be. However, much like the space-fable of the space-tortoise and space-hare, lizards have rejected their kin's motto of \"slow and steady\" in favor of resting on their laurels and getting completely surpassed by 'bald apes', due in no small part to their lack of access to plasma."),
+            I18n.T(Tx.hailing_from_the_arid_world_of_tizira),
 
-            I18n.T("The history between lizards and humans has resulted in many conflicts that lizards ended on the losing side of, with the finale being an explosive remodeling of their moon. Today's lizard-human relations are seeing the continuance of a record period of peace."),
+            I18n.T(Tx.the_history_between_lizards_and_humans_h),
 
-            I18n.T("Lizard culture is inherently militaristic, though the influence the military has on lizard culture begins to lessen the further colonies lie from their homeworld - with some distanced colonies finding themselves subsumed by the cultural practices of other species nearby."),
+            I18n.T(Tx.lizard_culture_is_inherently_militaristi),
 
-            I18n.T("On their homeworld, lizards celebrate their 16th birthday by enrolling in a mandatory 5 year military tour of duty. Roles range from combat to civil service and everything in between. As the old slogan goes: \"Your place will be found!\""));
+            I18n.T(Tx.on_their_homeworld_lizards_celebrate_the));
     }
 
     // Override for the default temperature perks, so we can give our specific "cold blooded" perk.
@@ -59,8 +60,8 @@ public partial class datum_species_lizard : datum_species
         Dm.append(ref to_add, Dm.list(Dm.list(
             Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEUTRAL_PERK),
             Dm.kv(SPECIES_PERK_ICON, "thermometer-empty"),
-            Dm.kv(SPECIES_PERK_NAME, I18n.T("Cold-blooded")),
-            Dm.kv(SPECIES_PERK_DESC, I18n.T("Lizardpeople have higher tolerance for hot temperatures, but lower tolerance for cold temperatures. Additionally, they cannot self-regulate their body temperature - they are as cold or as warm as the environment around them is. Stay warm!")))));
+            Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.cold_blooded)),
+            Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.lizardpeople_have_higher_tolerance_for_h)))));
 
         return to_add;
     }
@@ -75,7 +76,7 @@ public partial class datum_species_lizard_ashwalker : datum_species_lizard
     // tg: code/modules/mob/living/carbon/human/species_types/lizardpeople.dm:135
     public override object get_physical_attributes()
     {
-        return I18n.T("Ash Walkers are identical to lizardpeople in almost all aspects. Unlike them, they're always digitigrade, they can breathe Lavaland's often noxious atmosphere and resist viruses. They are usually illiterate.");
+        return I18n.T(Tx.ash_walkers_are_identical_to_lizardpeopl);
     }
 }
 
@@ -88,7 +89,7 @@ public partial class datum_species_lizard_silverscale : datum_species_lizard
     // tg: code/modules/mob/living/carbon/human/species_types/lizardpeople.dm:164
     public override object get_physical_attributes()
     {
-        return I18n.T("Silver Scales are to lizardpeople what angels are to humans. Mostly identical, they are holy, don't breathe, don't get viruses, their hide cannot be pierced, love the taste of wine, and their tongue allows them to turn into a statue, for some reason.");
+        return I18n.T(Tx.silver_scales_are_to_lizardpeople_what_a);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/lizardpeople.dm:169

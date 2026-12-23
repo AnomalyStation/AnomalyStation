@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_supermatter_supermatter_delamination_common_delams;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class datum_sm_delam_singularity : datum_sm_delam
             return FALSE;
         sm.radio.talk_into(
             sm,
-            I18n.T("Warning: Critical coolant mass reached."),
+            I18n.T(Tx.warning_critical_coolant_mass_reached),
             Dm.gt(sm.damage, sm.emergency_point) ? sm.emergency_channel : sm.warning_channel
         );
         return TRUE;
@@ -114,7 +115,7 @@ public partial class datum_sm_delam_tesla : datum_sm_delam
             return FALSE;
         sm.radio.talk_into(
             sm,
-            I18n.T("DANGER: CHARGE INERTIA CHAIN REACTION IN PROGRESS."),
+            I18n.T(Tx.danger_charge_inertia_chain_reaction_in),
             Dm.gt(sm.damage, sm.emergency_point) ? sm.emergency_channel : sm.warning_channel
         );
         return TRUE;

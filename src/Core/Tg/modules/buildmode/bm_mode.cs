@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_buildmode_bm_mode;
 
 namespace Anomaly.Core.Tg;
 
@@ -87,7 +88,7 @@ public partial class datum_buildmode_mode : datum
     // tg: code/modules/buildmode/bm_mode.dm:41
     public virtual async DmTask change_settings(client c = null)
     {
-        to_chat(c, span_warning(I18n.T("There is no configuration available for this mode")));
+        to_chat(c, span_warning(I18n.T(Tx.there_is_no_configuration_available_for)));
         await DmTask.CompletedTask;
     }
 
@@ -174,7 +175,7 @@ public partial class datum_buildmode_mode : datum
         float size = region_size();
         if (size <= BUILDMODE_REGION_MAX)
             return true;
-        to_chat(c, span_warning(I18n.T("That region is [] tiles, more than build mode works on at once ([]).", size, BUILDMODE_REGION_MAX)));
+        to_chat(c, span_warning(I18n.T(Tx.that_region_is_tiles_more_than_build, size, BUILDMODE_REGION_MAX)));
         deselect_region();
         return false;
     }
@@ -195,7 +196,7 @@ public partial class datum_buildmode_mode : datum
                 if (cornerA != null && cornerB == null)
                 {
                     cornerB = select_tile(get_turf(@object), AREASELECT_CORNERB) as turf;
-                    to_chat(c, span_boldwarning(I18n.T("Region selected, if you're happy with your selection left click again, otherwise right click.")));
+                    to_chat(c, span_boldwarning(I18n.T(Tx.region_selected_if_youre_happy_with_your)));
                     return null;
                 }
                 await handle_selected_area(c, @params);
@@ -203,7 +204,7 @@ public partial class datum_buildmode_mode : datum
             }
             else
             {
-                to_chat(c, span_notice(I18n.T("Region selection canceled!")));
+                to_chat(c, span_notice(I18n.T(Tx.region_selection_canceled)));
                 deselect_region();
             }
         }

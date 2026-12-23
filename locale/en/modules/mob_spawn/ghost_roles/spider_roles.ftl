@@ -1,0 +1,9 @@
+these-eggs-look-shrunken-and-dormant = These eggs look shrunken and dormant.
+these-eggs-have-begun-to-move-pulsating = These eggs have begun to move, pulsating, gestating...
+these-eggs-are-rippling-unseen-life-stir = These eggs are rippling, unseen life stirring beneath its skin.
+these-eggs-swell-with-unseen-life-they = These eggs swell with unseen life. They are almost ready to burst.
+these-eggs-are-plump-teeming-with-life = These eggs are plump, teeming with life. Any moment now...
+is-ready-to-hatch = { $a1 } is ready to hatch!
+is-not-ready-to-hatch-yet = \The { $a1 } is not ready to hatch yet!
+injection-of-u-per-bite = {" "}{ $a1 } injection of { $a2 }u per bite.
+does-not-inject = {" "}Does not inject { $a1 }.

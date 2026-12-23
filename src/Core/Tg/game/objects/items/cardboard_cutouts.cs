@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_cardboard_cutouts;
 
 namespace Anomaly.Core.Tg;
 
@@ -72,7 +73,7 @@ public partial class obj_item_cardboard_cutout : obj_item
         mob_living living_user = user as mob_living;
         if (!Dm.truthy(living_user?.combat_mode) || Dm.truthy(pushed_over) || !isturf(loc))
             return await base.attack_hand(user, modifiers, __extra);
-        user.visible_message(span_warning(I18n.T("[] pushes over []!", user, this)), span_danger(I18n.T("You push over []!", this)));
+        user.visible_message(span_warning(I18n.T(Tx.pushes_over, user, this)), span_danger(I18n.T(Tx.you_push_over, this)));
         playsound(this, Dm.resource("sound/items/weapons/genhit.ogg"), 50, TRUE);
         await push_over();
         return null;
@@ -110,7 +111,7 @@ public partial class obj_item_cardboard_cutout : obj_item
     {
         if (!Dm.truthy(pushed_over))
             return null;
-        to_chat(user, span_notice(I18n.T("You right [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_right, this)));
         desc = Dm.initial(this, (obj_item_cardboard_cutout c) => c.desc);
         icon = Dm.initial(this, (obj_item_cardboard_cutout c) => c.icon);
         icon_state = Dm.initial(this, (obj_item_cardboard_cutout c) => c.icon_state); //This resets a cutout to its blank state - this is intentional to allow for resetting
@@ -173,7 +174,7 @@ public partial class obj_item_cardboard_cutout : obj_item
             return FALSE;
         if (!Dm.truthy(check_menu(user, crayon)))
             return FALSE;
-        user.visible_message(span_notice(I18n.T("[] gives [] a new look.", user, this)), span_notice(I18n.T("Voila! You give [] a new look.", this)));
+        user.visible_message(span_notice(I18n.T(Tx.gives_a_new_look, user, this)), span_notice(I18n.T(Tx.voila_you_give_a_new_look, this)));
         // crayon.use_charges(1): tg passes the 1 as the user (the amount is its default 1)
         await crayon.use_charges(null);
         crayon.check_empty(user);
@@ -202,7 +203,7 @@ public partial class obj_item_cardboard_cutout : obj_item
             return FALSE;
         if (Dm.truthy(pushed_over))
         {
-            to_chat(user, span_warning(I18n.T("Right [] first!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.right_first, this)));
             return FALSE;
         }
         if (crayon == null || !Dm.truthy(user.is_holding(crayon)))
@@ -211,7 +212,7 @@ public partial class obj_item_cardboard_cutout : obj_item
             return FALSE;
         if (Dm.truthy(crayon.is_capped))
         {
-            to_chat(user, span_warning(I18n.T("Take the cap off first!")));
+            to_chat(user, span_warning(I18n.T(Tx.take_the_cap_off_first)));
             return FALSE;
         }
         return TRUE;

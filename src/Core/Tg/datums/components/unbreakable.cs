@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_unbreakable;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,7 +56,7 @@ public partial class datum_component_unbreakable : datum_component
         if (!(surge_cooldown <= world.time)) // COOLDOWN_FINISHED(src, surge_cooldown), inline (rules 11.1 (a))
             return;
         surge_cooldown = world.time + 1 * MINUTES; // COOLDOWN_START(src, surge_cooldown, 1 MINUTES)
-        surged.balloon_alert(surged, I18n.T("you refuse to give up!"));//breaks balloon alert conventions by using a "!" for a fail message but that's okay because it's a pretty awesome moment
+        surged.balloon_alert(surged, I18n.T(Tx.you_refuse_to_give_up));//breaks balloon alert conventions by using a "!" for a fail message but that's okay because it's a pretty awesome moment
         Waiting.NoSleep(surged.heal_overall_damage(brute: 15, burn: 15, required_bodytype: BODYTYPE_ORGANIC));
         if (Dm.num(((datum_reagents)surged.reagents).get_reagent_amount(typeof(datum_reagent_medicine_ephedrine))) < 20)
             Waiting.NoSleep(((datum_reagents)surged.reagents).add_reagent(typeof(datum_reagent_medicine_ephedrine), 10));

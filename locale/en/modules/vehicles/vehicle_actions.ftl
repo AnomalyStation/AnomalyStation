@@ -1,0 +1,13 @@
+misses-the-landing-and-falls-on-face = { $a1 } misses the landing and falls on { $a2 } face!
+misses-the-landing-and-falls-on-face-2 = { $a1 } misses the landing and falls on { $a2 } face!)
+you-smack-against-the-board-hard = You smack against the board, hard.
+you-fall-flat-onto-the-board = You fall flat onto the board!
+does-a-sick-kickflip-and-catches-board = { $a1 } does a sick kickflip and catches { $a2 } board in midair.
+you-do-a-sick-kickflip-catching-the = You do a sick kickflip, catching the board in midair! Stylish.
+loudly-honks = { $a1 } loudly honks!
+you-press-s-horn = You press { $a1 }'s horn.
+you-flip-the-switch-for-the-vehicles = You flip the switch for the vehicle's headlights.
+starts-dumping-the-people-inside-of-it = { $a1 } starts dumping the people inside of it.
+you-prepare-to-thank-the-driver-only = You prepare to thank the driver, only to realize that they don't exist.
+on-cooldown = on cooldown!
+text = { $a1 } { $a2 }

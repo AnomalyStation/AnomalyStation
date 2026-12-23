@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_deafness;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class datum_symptom_deafness : datum_symptom
         if (advanced_disease.stage == 3 || advanced_disease.stage == 4)
         {
             if (prob(base_message_chance) && !Dm.truthy(suppress_warning))
-                to_chat(infected_mob, span_warning(I18n.T(Dm.str(pick(Dm.list("You hear a ringing in your ear.", "Your ears pop."))))));
+                to_chat(infected_mob, span_warning(Dm.str(pick(Dm.list(I18n.T(Tx.you_hear_a_ringing_in_your_ear), I18n.T(Tx.your_ears_pop))))));
         }
         else if (advanced_disease.stage == 5)
         {
@@ -56,7 +57,7 @@ public partial class datum_symptom_deafness : datum_symptom
             {
                 if (!HAS_TRAIT_FROM(infected_mob, TRAIT_DEAF, DISEASE_TRAIT))
                 {
-                    to_chat(infected_mob, span_userdanger(I18n.T("Your ears pop painfully and start bleeding!")));
+                    to_chat(infected_mob, span_userdanger(I18n.T(Tx.your_ears_pop_painfully_and_start_bleedi)));
                     // Just absolutely murder me man
                     await infected_mob.adjust_organ_loss(ORGAN_SLOT_EARS, INFINITY);
                     await infected_mob.emote("scream");
@@ -65,7 +66,7 @@ public partial class datum_symptom_deafness : datum_symptom
             }
             else
             {
-                to_chat(infected_mob, span_userdanger(I18n.T("Your ears pop and begin ringing loudly!")));
+                to_chat(infected_mob, span_userdanger(I18n.T(Tx.your_ears_pop_and_begin_ringing_loudly)));
                 obj_item_organ_ears ears = infected_mob.get_organ_slot(ORGAN_SLOT_EARS) as obj_item_organ_ears;
                 float deafness_to_add = min(40 * SECONDS - Dm.num(ears.temporary_deafness), 30 * SECONDS);
                 if (deafness_to_add > 0)

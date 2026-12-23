@@ -1,0 +1,10 @@
+bluespace-harmonics-prevent-the-creation = Bluespace harmonics prevent the creation of more than { $a1 } monkeys on the station at one time!
+expands = { $a1 } expands!
+fails-to-expand = { $a1 } fails to expand!
+is-putting-in-mouth-it-looks-like = { $a1 } is putting { $a2 } in { $a3 } mouth! It looks like { $a4 } trying to commit suicide!
+chickens-out = { $a1 } chickens out!
+realizes-body-wont-activate = { $a1 } realizes { $a2 } body won't activate { $a3 }!
+your-body-wont-activate = Your body won't activate { $a1 }...
+something-happened-to = Something happened to { $a1 }...
+s-torso-bursts-open-as-a-primate = { $a1 }'s torso bursts open as a primate emerges!
+as-you-open-its-contents-rapidly-expand = As you open { $a1 }, its contents rapidly expand!

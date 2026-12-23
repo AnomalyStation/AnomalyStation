@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_equipment_wizard_spellbook;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,13 +40,13 @@ public partial class obj_item_spellbook : obj_item
     [SignalHandler]
     public virtual object on_magic_charge(datum source = null, datum_action_cooldown_spell spell = null, mob_living caster = null)
     {
-        to_chat(caster, span_warning(I18n.T("Glowing red letters appear on the front cover...")));
+        to_chat(caster, span_warning(I18n.T(Tx.glowing_red_letters_appear_on_the_front)));
         to_chat(caster, span_red(Dm.str(pick(
-            I18n.T("NICE TRY BUT NO!"),
-            I18n.T("CLEVER BUT NOT CLEVER ENOUGH!"),
-            I18n.T("SUCH FLAGRANT CHEESING IS WHY WE ACCEPTED YOUR APPLICATION!"),
-            I18n.T("CUTE! VERY CUTE!"),
-            I18n.T("YOU DIDN'T THINK IT'D BE THAT EASY, DID YOU?")))));
+            I18n.T(Tx.nice_try_but_no),
+            I18n.T(Tx.clever_but_not_clever_enough),
+            I18n.T(Tx.such_flagrant_cheesing_is_why_we_accepte),
+            I18n.T(Tx.cute_very_cute),
+            I18n.T(Tx.you_didnt_think_itd_be_that_easy)))));
         return COMPONENT_ITEM_BURNT_OUT;
     }
 
@@ -54,9 +55,9 @@ public partial class obj_item_spellbook : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (owner != null)
-            Dm.append(ref dot, I18n.T("There is a small signature on the front cover: \"[]\".", owner));
+            Dm.append(ref dot, I18n.T(Tx.there_is_a_small_signature_on_the, owner));
         else
-            Dm.append(ref dot, I18n.T("It appears to have no author."));
+            Dm.append(ref dot, I18n.T(Tx.it_appears_to_have_no_author));
         return dot;
     }
 
@@ -67,16 +68,16 @@ public partial class obj_item_spellbook : obj_item
         {
             if (user.mind == null)
                 return null;
-            to_chat(user, span_notice(I18n.T("You bind [] to yourself.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_bind_to_yourself, this)));
             owner = user.mind;
             return null;
         }
         if (user.mind != owner)
         {
             if (Dm.truthy(IS_WIZARD_APPRENTICE(user)))
-                to_chat(user, span_warning(I18n.T("If you got caught sneaking a peek from your teacher's spellbook, you'd likely be expelled from the Wizard Academy. Better not.")));
+                to_chat(user, span_warning(I18n.T(Tx.if_you_got_caught_sneaking_a_peek)));
             else
-                to_chat(user, span_warning(I18n.T("[] does not recognize you as its owner and refuses to open!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.does_not_recognize_you_as_its_owner, this)));
             return null;
         }
         return await base.attack_self(user, modifiers, __extra);
@@ -163,7 +164,7 @@ public partial class obj_item_spellbook : obj_item
             return dot;
         if (usr is not mob_living_carbon_human wizard)
         {
-            to_chat(usr, span_warning(I18n.T("The book doesn't seem to listen to lower life forms.")));
+            to_chat(usr, span_warning(I18n.T(Tx.the_book_doesnt_seem_to_listen_to)));
             return FALSE;
         }
 
@@ -190,7 +191,7 @@ public partial class obj_item_spellbook : obj_item
 
         if (uses < Dm.num(Dm.initial(this, (obj_item_spellbook p) => p.uses)))
         {
-            to_chat(wizard, span_warning(I18n.T("You need to have all your spell points to do this!")));
+            to_chat(wizard, span_warning(I18n.T(Tx.you_need_to_have_all_your_spell)));
             return FALSE;
         }
 
@@ -229,7 +230,7 @@ public partial class obj_item_spellbook : obj_item
         {
             if (Dm.truthy(prob(50 / to_buy.cost)))
             {
-                to_chat(user, span_notice(I18n.T("This spell was given to you for free!")));
+                to_chat(user, span_notice(I18n.T(Tx.this_spell_was_given_to_you_for)));
                 return TRUE;
             }
         }

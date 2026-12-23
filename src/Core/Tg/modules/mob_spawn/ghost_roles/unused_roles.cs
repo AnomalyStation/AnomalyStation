@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_spawn_ghost_roles_unused_roles;
 
 namespace Anomaly.Core.Tg;
 
@@ -76,10 +77,10 @@ public partial class obj_effect_mob_spawn_ghost_role_human_space_bar_patron : ob
     public override async DmTask<object> attack_hand(mob user = null, DmList modifiers = null, params object[] __extra)
     {
         // tg keeps going on a closed alert (null is not "No"): the mob is deleted then too.
-        object despawn = await tgui_alert(usr, I18n.T("Return to cryosleep? (Warning, Your mob will be deleted!)"), null, Dm.list("Yes", "No"));
+        object despawn = await tgui_alert(usr, I18n.T(Tx.return_to_cryosleep_warning_your_mob_wil), null, Dm.list("Yes", "No"));
         if (Dm.eq(despawn, "No") || loc == null || !Dm.truthy(await Adjacent(user)))
             return null;
-        user.visible_message(span_notice(I18n.T("[] climbs back into cryosleep...", user.name)));
+        user.visible_message(span_notice(I18n.T(Tx.climbs_back_into_cryosleep, user.name)));
         qdel(user);
         return null;
     }
@@ -107,17 +108,17 @@ public partial class obj_effect_mob_spawn_ghost_role_human_exile : obj_effect_mo
         switch (wish)
         {
             case 1:
-                message = I18n.T("<b>You wished to kill, and kill you did. You've lost track of how many, but the spark of excitement that murder once held has winked out. You feel only regret.</b>");
+                message = I18n.T(Tx.you_wished_to_kill_and_kill_you);
                 break;
             case 2:
-                message = I18n.T("<b>You wished for unending wealth, but no amount of money was worth this existence. Maybe charity might redeem your soul?</b>");
+                message = I18n.T(Tx.you_wished_for_unending_wealth_but_no);
                 break;
             case 3:
                 // tg reads the spawner's gender here, not the new mob's, so it is always the queen.
-                message = I18n.T("<b>You wished for power. Little good it did you, cast out of the light. You are the [] of a hell that holds no subjects. You feel only remorse.</b>", Dm.eq(gender, MALE) ? I18n.T("king") : I18n.T("queen"));
+                message = I18n.T(Tx.you_wished_for_power_little_good_it, Dm.eq(gender, MALE) ? I18n.T(Tx.king) : I18n.T(Tx.queen));
                 break;
             case 4:
-                message = I18n.T("<b>You wished for immortality, even as your friends lay dying behind you. No matter how many times you cast yourself into the lava, you awaken in this room again within a few days. There is no escape.</b>");
+                message = I18n.T(Tx.you_wished_for_immortality_even_as_your);
                 break;
         }
         to_chat(spawned_mob, span_infoplain(message));

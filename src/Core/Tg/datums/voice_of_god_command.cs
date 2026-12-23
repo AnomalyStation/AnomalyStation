@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_voice_of_god_command;
 
 namespace Anomaly.Core.Tg;
 
@@ -94,7 +95,7 @@ public static partial class GlobalProcs
             {
                 if (Dm.truthy(candidate.can_block_magic(Dm.bitor(MAGIC_RESISTANCE_HOLY, MAGIC_RESISTANCE_MIND), charge_cost: 0)))
                 {
-                    to_chat(user, span_userdanger(I18n.T("Something's wrong! [] seems to be resisting your commands.", candidate)));
+                    to_chat(user, span_userdanger(I18n.T(Tx.somethings_wrong_seems_to_be_resisting_y, candidate)));
                     continue;
                 }
 
@@ -481,7 +482,7 @@ public partial class datum_voice_of_god_command_say_my_name : datum_voice_of_god
             object to_say = user.name;
             // 0.1% chance to be a smartass
             if (Dm.truthy(findtext(LOWER_TEXT(message), smartass_regex)) && prob(0.1f))
-                to_say = I18n.T("My name");
+                to_say = I18n.T(Tx.my_name);
             _addtimer(Dm.@new<datum_callback>(target, nameof(atom_movable.say), to_say), 0.5f * SECONDS * iteration, file: "code/datums/voice_of_god_command.dm", line: 305);
             iteration++;
         }
@@ -500,7 +501,7 @@ public partial class datum_voice_of_god_command_knock_knock : datum_voice_of_god
         float iteration = 1;
         foreach (mob_living target in Dm.each_cast<mob_living>(listeners))
         {
-            _addtimer(Dm.@new<datum_callback>(target, nameof(atom_movable.say), I18n.T("Who's there?")), 0.5f * SECONDS * iteration, file: "code/datums/voice_of_god_command.dm", line: 315);
+            _addtimer(Dm.@new<datum_callback>(target, nameof(atom_movable.say), I18n.T(Tx.whos_there)), 0.5f * SECONDS * iteration, file: "code/datums/voice_of_god_command.dm", line: 315);
             iteration++;
         }
         await DmTask.CompletedTask;
@@ -679,7 +680,7 @@ public partial class datum_voice_of_god_command_jump : datum_voice_of_god_comman
         foreach (mob_living target in Dm.each_cast<mob_living>(listeners))
         {
             if (prob(25))
-                _addtimer(Dm.@new<datum_callback>(target, nameof(atom_movable.say), I18n.T("HOW HIGH?!!")), 0.5f * SECONDS * iteration, file: "code/datums/voice_of_god_command.dm", line: 424);
+                _addtimer(Dm.@new<datum_callback>(target, nameof(atom_movable.say), I18n.T(Tx.how_high)), 0.5f * SECONDS * iteration, file: "code/datums/voice_of_god_command.dm", line: 424);
             else
                 _addtimer(Dm.@new<datum_callback>(target, nameof(mob.emote), "jump"), 0.5f * SECONDS * iteration, file: "code/datums/voice_of_god_command.dm", line: 426);
             iteration++;

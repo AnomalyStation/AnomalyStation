@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_revenant_revenant_blight;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public partial class datum_disease_revblight : datum_disease
             await affected_mob.remove_atom_colour(TEMPORARY_COLOUR_PRIORITY, "#1d2953");
             if (affected_mob.dna != null && affected_mob.dna.species != null)
                 affected_mob.set_haircolor(null, @override: TRUE);
-            to_chat(affected_mob, span_notice(I18n.T("You feel better.")));
+            to_chat(affected_mob, span_notice(I18n.T(Tx.you_feel_better)));
         }
         await base.cure(add_resistance);
     }
@@ -48,7 +49,7 @@ public partial class datum_disease_revblight : datum_disease
             }
             if (SPT_PROB(1.5f * stage, seconds_per_tick))
             {
-                to_chat(affected_mob, span_revennotice(I18n.T("You suddenly feel []...", I18n.T(Dm.str(pick(Dm.list("sick and tired", "disoriented", "tired and confused", "nauseated", "faint", "dizzy")))))));
+                to_chat(affected_mob, span_revennotice(I18n.T(Tx.you_suddenly_feel, Dm.str(pick(Dm.list(I18n.T(Tx.sick_and_tired), I18n.T(Tx.disoriented), I18n.T(Tx.tired_and_confused), I18n.T(Tx.nauseated), I18n.T(Tx.faint), I18n.T(Tx.dizzy)))))));
                 await affected_mob.adjust_confusion(8 * SECONDS);
                 need_mob_update = Dm.add(need_mob_update, await affected_mob.adjust_stamina_loss(20, updating_stamina: FALSE));
                 Dm.@new<obj_effect_temp_visual_revenant>(affected_mob.loc);
@@ -85,12 +86,12 @@ public partial class datum_disease_revblight : datum_disease
             if (!Dm.truthy(finalstage))
             {
                 finalstage = TRUE;
-                to_chat(affected_mob, span_revenbignotice(I18n.T("You feel like [].", I18n.T(Dm.str(pick(Dm.list("nothing's worth it anymore", "nobody ever needed your help", "nothing you did mattered", "everything you tried to do was worthless")))))));
+                to_chat(affected_mob, span_revenbignotice(I18n.T(Tx.you_feel_like, Dm.str(pick(Dm.list(I18n.T(Tx.nothings_worth_it_anymore), I18n.T(Tx.nobody_ever_needed_your_help), I18n.T(Tx.nothing_you_did_mattered), I18n.T(Tx.everything_you_tried_to_do_was_worthless)))))));
                 await affected_mob.adjust_stamina_loss(22.5f * Dm.num(seconds_per_tick), updating_stamina: FALSE);
                 Dm.@new<obj_effect_temp_visual_revenant>(affected_mob.loc);
                 if (affected_mob.dna != null && affected_mob.dna.species != null)
                     affected_mob.set_haircolor("#1d2953", @override: TRUE);
-                affected_mob.visible_message(span_warning(I18n.T("[] looks terrifyingly gaunt...", affected_mob)), span_revennotice(I18n.T("You suddenly feel like your skin is <i>wrong</i>...")));
+                affected_mob.visible_message(span_warning(I18n.T(Tx.looks_terrifyingly_gaunt, affected_mob)), span_revennotice(I18n.T(Tx.you_suddenly_feel_like_your_skin_is)));
                 await affected_mob.add_atom_colour("#1d2953", TEMPORARY_COLOUR_PRIORITY);
                 _addtimer(Dm.@new<datum_callback>(this, nameof(cure)), 10 * SECONDS, file: "code/modules/antagonists/revenant/revenant_blight.dm", line: 73);
             }

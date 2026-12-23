@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_rhumba_beat;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,16 +28,16 @@ public partial class datum_disease_rhumba_beat : datum_disease
             if (SPT_PROB(26, seconds_per_tick))
                 await affected_mob.adjust_fire_loss(5);
             if (SPT_PROB(0.5f, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("You feel strange...")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_feel_strange)));
         }
         else if (stage == 3)
         {
             if (SPT_PROB(2.5f, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("You feel the urge to dance...")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_feel_the_urge_to_dance)));
             else if (SPT_PROB(2.5f, seconds_per_tick))
                 await affected_mob.emote("gasp");
             else if (SPT_PROB(5, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("You feel the need to chick chicky boom...")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_feel_the_need_to_chick_chicky)));
         }
         else if (stage == 4)
         {
@@ -50,13 +51,13 @@ public partial class datum_disease_rhumba_beat : datum_disease
                 else
                 {
                     await affected_mob.emote("gasp");
-                    to_chat(affected_mob, span_danger(I18n.T("You feel a burning beat inside...")));
+                    to_chat(affected_mob, span_danger(I18n.T(Tx.you_feel_a_burning_beat_inside)));
                 }
             }
         }
         else if (stage == 5)
         {
-            to_chat(affected_mob, span_danger(I18n.T("Your body is unable to contain the Rhumba Beat...")));
+            to_chat(affected_mob, span_danger(I18n.T(Tx.your_body_is_unable_to_contain_the)));
             if (SPT_PROB(29, seconds_per_tick))
                 await explosion(affected_mob, devastation_range: -1, light_impact_range: 2, flame_range: 2, flash_range: 3, adminlog: FALSE, explosion_cause: this); // This is equivalent to a lvl 1 fireball
         }

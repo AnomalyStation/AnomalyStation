@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_spawn_ghost_roles_away_roles;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,8 +24,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_skeleton : obj_effect
     public override void special(mob_living spawned_mob = null, mob mob_possessor = null, object apply_prefs = null)
     {
         base.special(spawned_mob, mob_possessor, apply_prefs);
-        to_chat(spawned_mob, I18n.T("<b>You have this horrible lurching feeling deep down that your binding to this world will fail if you abandon this zone... Were you reanimated to protect something?</b>"));
-        Waiting.NoSleep(spawned_mob.AddComponent(typeof(datum_component_stationstuck), PUNISHMENT_MURDER, I18n.T("You experience a feeling like a stressed twine being pulled until it snaps. Then, merciful nothing.")));
+        to_chat(spawned_mob, I18n.T(Tx.you_have_this_horrible_lurching_feeling));
+        Waiting.NoSleep(spawned_mob.AddComponent(typeof(datum_component_stationstuck), PUNISHMENT_MURDER, I18n.T(Tx.you_experience_a_feeling_like_a_stressed)));
     }
 }
 
@@ -36,7 +37,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_zombie : obj_effect_m
     public override void special(mob_living spawned_mob = null, mob mob_possessor = null, object apply_prefs = null)
     {
         base.special(spawned_mob, mob_possessor, apply_prefs);
-        to_chat(spawned_mob, I18n.T("<b>You have this horrible lurching feeling deep down that your binding to this world will fail if you abandon this zone... Were you reanimated to protect something?</b>"));
-        Waiting.NoSleep(spawned_mob.AddComponent(typeof(datum_component_stationstuck), PUNISHMENT_MURDER, I18n.T("You experience a feeling like a stressed twine being pulled until it snaps. Then, merciful nothing.")));
+        to_chat(spawned_mob, I18n.T(Tx.you_have_this_horrible_lurching_feeling));
+        Waiting.NoSleep(spawned_mob.AddComponent(typeof(datum_component_stationstuck), PUNISHMENT_MURDER, I18n.T(Tx.you_experience_a_feeling_like_a_stressed)));
     }
 }

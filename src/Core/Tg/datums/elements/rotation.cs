@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_rotation;
 
 namespace Anomaly.Core.Tg;
 
@@ -63,7 +64,7 @@ public partial class datum_element_simple_rotation : datum_element
     public virtual void ExamineMessage(datum source = null, mob user = null, DmList examine_list = null)
     {
         if (Dm.truthy(Dm.bitand(rotation_flags, ROTATION_REQUIRE_WRENCH)))
-            Dm.append(ref examine_list, span_notice(I18n.T("This requires a wrench to be rotated.")));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.this_requires_a_wrench_to_be_rotated)));
     }
 
     // tg: code/datums/elements/rotation.dm:47
@@ -124,7 +125,7 @@ public partial class datum_element_simple_rotation : datum_element
         if (object_to_rotate is obj_structure_stepladder stepladder && stepladder.occupied())
         {
             if (!Dm.truthy(silent))
-                object_to_rotate.balloon_alert(user, I18n.T("someone is on it!"));
+                object_to_rotate.balloon_alert(user, I18n.T(Tx.someone_is_on_it));
             return FALSE;
         }
 
@@ -136,7 +137,7 @@ public partial class datum_element_simple_rotation : datum_element
             if (tool == null || !Dm.eq(tool.tool_behaviour, TOOL_WRENCH))
             {
                 if (!Dm.truthy(silent))
-                    object_to_rotate.balloon_alert(user, I18n.T("need a wrench!"));
+                    object_to_rotate.balloon_alert(user, I18n.T(Tx.need_a_wrench));
                 return FALSE;
             }
         }
@@ -144,9 +145,9 @@ public partial class datum_element_simple_rotation : datum_element
         if (!Dm.truthy(Dm.bitand(rotation_flags, ROTATION_IGNORE_ANCHORED)) && Dm.truthy(object_to_rotate.anchored))
         {
             if (istype(object_to_rotate, typeof(obj_structure_window)) && !Dm.truthy(silent))
-                object_to_rotate.balloon_alert(user, I18n.T("need to unscrew!"));
+                object_to_rotate.balloon_alert(user, I18n.T(Tx.need_to_unscrew));
             else if (!Dm.truthy(silent))
-                object_to_rotate.balloon_alert(user, I18n.T("need to unwrench!"));
+                object_to_rotate.balloon_alert(user, I18n.T(Tx.need_to_unwrench));
             return FALSE;
         }
 
@@ -158,7 +159,7 @@ public partial class datum_element_simple_rotation : datum_element
             if (!Dm.truthy(valid_build_direction(object_to_rotate.loc as turf, target_dir, is_fulltile: fulltile)))
             {
                 if (!Dm.truthy(silent))
-                    object_to_rotate.balloon_alert(user, I18n.T("can't rotate in that direction!"));
+                    object_to_rotate.balloon_alert(user, I18n.T(Tx.cant_rotate_in_that_direction));
                 return FALSE;
             }
         }
@@ -169,7 +170,7 @@ public partial class datum_element_simple_rotation : datum_element
             if (Dm.truthy(await rotate_turf.is_blocked_turf(source_atom: object_to_rotate)))
             {
                 if (!Dm.truthy(silent))
-                    object_to_rotate.balloon_alert(user, I18n.T("rotation is blocked!"));
+                    object_to_rotate.balloon_alert(user, I18n.T(Tx.rotation_is_blocked));
                 return FALSE;
             }
         }

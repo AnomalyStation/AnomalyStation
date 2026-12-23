@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_beds_chairs_alien_nest;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,15 +44,15 @@ public partial class obj_structure_bed_nest : obj_structure_bed
         if (being_buckled == buckler)
         {
             being_buckled.visible_message(
-                span_notice(I18n.T("[] lays down on [], wrapping []self in a thick, sticky resin.", buckler, this, buckler.p_them())),
-                span_notice(I18n.T("You lay down on [], wrapping yourself in a thick, sticky resin.", this)),
+                span_notice(I18n.T(Tx.lays_down_on_wrapping_self_in_a, buckler, this, buckler.p_them())),
+                span_notice(I18n.T(Tx.you_lay_down_on_wrapping_yourself_in, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
         }
         else
         {
             being_buckled.visible_message(
-                span_notice(I18n.T("[] lays [] down on [], wrapping [] in a thick, sticky resin.", buckler, being_buckled, this, being_buckled.p_them())),
-                span_notice(I18n.T("[] lays you down on [], wrapping you in a thick, sticky resin.", buckler, this)),
+                span_notice(I18n.T(Tx.lays_down_on_wrapping_in_a_thick, buckler, being_buckled, this, being_buckled.p_them())),
+                span_notice(I18n.T(Tx.lays_you_down_on_wrapping_you_in, buckler, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
         }
     }
@@ -62,15 +63,15 @@ public partial class obj_structure_bed_nest : obj_structure_bed
         if (being_unbuckled == unbuckler)
         {
             being_unbuckled.visible_message(
-                span_notice(I18n.T("[] pulls []self free from the sticky nest!", unbuckler, unbuckler.p_them())),
-                span_notice(I18n.T("You pull yourself free from the sticky nest!")),
+                span_notice(I18n.T(Tx.pulls_self_free_from_the_sticky_nest, unbuckler, unbuckler.p_them())),
+                span_notice(I18n.T(Tx.you_pull_yourself_free_from_the_sticky)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
         }
         else
         {
             being_unbuckled.visible_message(
-                span_notice(I18n.T("[] pulls [] free from the sticky nest!", unbuckler, being_unbuckled)),
-                span_notice(I18n.T("[] pulls you free from the sticky nest!", unbuckler)),
+                span_notice(I18n.T(Tx.pulls_free_from_the_sticky_nest, unbuckler, being_unbuckled)),
+                span_notice(I18n.T(Tx.pulls_you_free_from_the_sticky_nest, unbuckler)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
         }
     }
@@ -93,28 +94,28 @@ public partial class obj_structure_bed_nest : obj_structure_bed
 
         if (captive != hero)
         {
-            captive.visible_message(span_notice(I18n.T("[] pulls [] free from the sticky nest!", hero.name, captive.name)),
-                span_notice(I18n.T("[] pulls you free from the gelatinous resin.", hero.name)),
-                span_hear(I18n.T("You hear squelching...")));
+            captive.visible_message(span_notice(I18n.T(Tx.pulls_free_from_the_sticky_nest, hero.name, captive.name)),
+                span_notice(I18n.T(Tx.pulls_you_free_from_the_gelatinous_resin, hero.name)),
+                span_hear(I18n.T(Tx.you_hear_squelching)));
             await unbuckle_mob(captive);
             add_fingerprint(hero);
             return null;
         }
 
-        captive.visible_message(span_warning(I18n.T("[] struggles to break free from the gelatinous resin!", captive.name)),
-            span_notice(I18n.T("You struggle to break free from the gelatinous resin... (Stay still for about a minute and a half.)")),
-            span_hear(I18n.T("You hear squelching...")));
+        captive.visible_message(span_warning(I18n.T(Tx.struggles_to_break_free_from_the_gelatin, captive.name)),
+            span_notice(I18n.T(Tx.you_struggle_to_break_free_from_the)),
+            span_hear(I18n.T(Tx.you_hear_squelching)));
 
         if (!Dm.truthy(await do_after(captive, 100 * SECONDS, target: this, cog_icon: null)))
         {
             if (captive.buckled != null)
-                to_chat(captive, span_warning(I18n.T("You fail to unbuckle yourself!")));
+                to_chat(captive, span_warning(I18n.T(Tx.you_fail_to_unbuckle_yourself)));
             return null;
         }
 
-        captive.visible_message(span_warning(I18n.T("[] breaks free from the gelatinous resin!", captive.name)),
-            span_notice(I18n.T("You break free from the gelatinous resin!")),
-            span_hear(I18n.T("You hear squelching...")));
+        captive.visible_message(span_warning(I18n.T(Tx.breaks_free_from_the_gelatinous_resin, captive.name)),
+            span_notice(I18n.T(Tx.you_break_free_from_the_gelatinous_resin)),
+            span_hear(I18n.T(Tx.you_hear_squelching)));
 
         await unbuckle_mob(captive);
         add_fingerprint(hero);
@@ -138,9 +139,9 @@ public partial class obj_structure_bed_nest : obj_structure_bed
 
         if (Dm.truthy(await buckle_mob(M)))
         {
-            M.visible_message(span_notice(I18n.T("[] secretes a thick vile goo, securing [] into []!", user.name, M.name, this)),
-                span_danger(I18n.T("[] drenches you in a foul-smelling resin, trapping you in []!", user.name, this)),
-                span_hear(I18n.T("You hear squelching...")));
+            M.visible_message(span_notice(I18n.T(Tx.secretes_a_thick_vile_goo_securing_into, user.name, M.name, this)),
+                span_danger(I18n.T(Tx.drenches_you_in_a_foul_smelling_resin, user.name, this)),
+                span_hear(I18n.T(Tx.you_hear_squelching)));
         }
         return null;
     }

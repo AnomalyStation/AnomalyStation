@@ -1,0 +1,9 @@
+it-has-a-slot-installed-for-an = It has a slot installed for an intelliCard.
+it-has-a-slot-installed-for-an-2 = It has a slot installed for an intelliCard which contains: { $a1 }
+it-has-a-slot-installed-for-an-3 = It has a slot installed for an intelliCard, which appears to be occupied.
+alt-click-to-eject-the-intellicard = Alt-click to eject the intelliCard.
+you-try-to-insert-into-but-the = You try to insert \the { $a1 } into \the { $a2 }, but the slot is occupied.
+you-insert-into = You insert \the { $a1 } into \the { $a2 }.
+there-is-no-card-in = There is no card in \the { $a1 }.
+safeties-prevent-you-from-removing-the-c = Safeties prevent you from removing the card until reconstruction is complete...
+you-remove-from = You remove { $a1 } from { $a2 }.

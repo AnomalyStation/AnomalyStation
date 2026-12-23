@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_powers_regenerate;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,12 +21,12 @@ public partial class datum_action_changeling_regenerate : datum_action_changelin
     {
         if (!iscarbon(user))
         {
-            user.balloon_alert(user, I18n.T("nothing missing!"));
+            user.balloon_alert(user, I18n.T(Tx.nothing_missing));
             return FALSE;
         }
 
         await base.sting_action(user, target);
-        to_chat(user, span_notice(I18n.T("You feel an itching, both inside and outside as your tissues knit and reknit.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_feel_an_itching_both_inside_and)));
         mob_living_carbon carbon_user = user as mob_living_carbon;
         float got_limbs_back = Dm.num(length(carbon_user.get_missing_limbs()) >= 1);
         await carbon_user.fully_heal(HEAL_BODY);
@@ -34,9 +35,9 @@ public partial class datum_action_changeling_regenerate : datum_action_changelin
         {
             playsound(user, Dm.resource("sound/effects/magic/demon_consume.ogg"), 50, TRUE);
             carbon_user.visible_message(
-                span_warning(I18n.T("[]'s missing limbs reform, making a loud, grotesque sound!", user)),
-                span_userdanger(I18n.T("Your limbs regrow, making a loud, crunchy sound and giving you great pain!")),
-                span_hear(I18n.T("You hear organic matter ripping and tearing!")));
+                span_warning(I18n.T(Tx.s_missing_limbs_reform_making_a_loud, user)),
+                span_userdanger(I18n.T(Tx.your_limbs_regrow_making_a_loud_crunchy)),
+                span_hear(I18n.T(Tx.you_hear_organic_matter_ripping_and_tear)));
             await carbon_user.emote("scream");
         }
 

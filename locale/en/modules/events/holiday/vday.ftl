@@ -1,0 +1,9 @@
+do-you-want-a-valentine = Do you want a Valentine?
+you-have-signed-up-for-a-date = You have signed up for a date!
+you-are-already-signed-up-for-a = You are already signed up for a date.
+you-arent-signed-up-for-a-date = You aren't signed up for a date.
+its-too-late-to-decide-against-going = It's too late to decide against going on a date.
+you-decide-against-going-on-a-date = You decide against going on a date.
+you-are-the-only-one-who-wanted = You are the only one who wanted a Valentine...
+its-valentines-day-give-a-valentine-to = It's Valentine's Day! Give a valentine to that special someone!
+a-generic-message-of-love-or-whatever = A generic message of love or whatever.

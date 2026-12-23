@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_mechlaunchpad;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,8 +29,8 @@ public partial class obj_machinery_mechpad : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Use a multitool with the panel open to save id to buffer.")));
-        Dm.append(ref dot, span_notice(I18n.T("Use wirecutters with the panel open to [] the lifeform restriction wire.", Dm.truthy(mech_only) ? "cut" : "mend")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.use_a_multitool_with_the_panel_open)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.use_wirecutters_with_the_panel_open_to, Dm.truthy(mech_only) ? "cut" : "mend")));
         return dot;
     }
 
@@ -63,7 +64,7 @@ public partial class obj_machinery_mechpad : obj_machinery
             return NONE;
 
         multitool.set_buffer(this);
-        balloon_alert(user, I18n.T("saved to multitool buffer"));
+        balloon_alert(user, I18n.T(Tx.saved_to_multitool_buffer));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -74,7 +75,7 @@ public partial class obj_machinery_mechpad : obj_machinery
         if (!Dm.truthy(panel_open))
             return NONE;
         mech_only = Dm.not(mech_only);
-        to_chat(user, span_notice(I18n.T("You [] the lifeform restriction wire.", Dm.truthy(mech_only) ? "mend" : "cut")));
+        to_chat(user, span_notice(I18n.T(Tx.you_the_lifeform_restriction_wire, Dm.truthy(mech_only) ? "mend" : "cut")));
         return ITEM_INTERACT_SUCCESS;
     }
 

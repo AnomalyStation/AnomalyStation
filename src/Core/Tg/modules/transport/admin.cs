@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_transport_admin;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class datum_admin_verb_reset_tram : datum_admin_verb
 
         if (broken_controller == null)
         {
-            to_chat(user, span_warning(I18n.T("Couldn't find a transport controller datum with ID []!", selected_transport_id)));
+            to_chat(user, span_warning(I18n.T(Tx.couldnt_find_a_transport_controller_datu, selected_transport_id)));
             return;
         }
 

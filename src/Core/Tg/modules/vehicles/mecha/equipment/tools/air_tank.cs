@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha_equipment_tools_air_tank;
 
 namespace Anomaly.Core.Tg;
 
@@ -113,7 +114,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_air_tank : obj_item_me
     {
         if (connected_port != null && Dm.truthy(Waiting.NoSleep(internal_tank.disconnect())))
         {
-            to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_warning(I18n.T("Air port connection has been severed!"))));
+            to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_warning(I18n.T(Tx.air_port_connection_has_been_severed))));
             log_message("Lost connection to gas port.", LOG_MECHA);
         }
     }
@@ -156,21 +157,21 @@ public partial class obj_item_mecha_parts_mecha_equipment_air_tank : obj_item_me
                 {
                     if (Dm.truthy(await internal_tank.disconnect()))
                     {
-                        to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_notice(I18n.T("Disconnected from the air system port."))));
+                        to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_notice(I18n.T(Tx.disconnected_from_the_air_system_port))));
                         log_message("Disconnected from gas port.", LOG_MECHA);
                         return TRUE;
                     }
-                    to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_warning(I18n.T("Unable to disconnect from the air system port!"))));
+                    to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_warning(I18n.T(Tx.unable_to_disconnect_from_the_air_system))));
                     return null;
                 }
                 obj_machinery_atmospherics_components_unary_portables_connector possible_port = Dm.locate<obj_machinery_atmospherics_components_unary_portables_connector>(chassis.loc);
                 if (Dm.truthy(await internal_tank.connect(possible_port)))
                 {
-                    to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_notice(I18n.T("Connected to the air system port."))));
+                    to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_notice(I18n.T(Tx.connected_to_the_air_system_port))));
                     log_message("Connected to gas port.", LOG_MECHA);
                     return TRUE;
                 }
-                to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_warning(I18n.T("Unable to connect with air system port!"))));
+                to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_warning(I18n.T(Tx.unable_to_connect_with_air_system_port))));
                 return FALSE;
             }
             case "toggle_auto_pressurize":

@@ -1,0 +1,14 @@
+the-limb-must-have-a-second-degree = the limb must have a second degree or worse burn
+preparing-to-remove-the-last-remaining-b = , preparing to remove the last remaining bits of infection
+steadily-narrowing-the-remaining-bits-of = , steadily narrowing the remaining bits of infection
+though-theres-still-quite-a-lot-to = , though there's still quite a lot to excise
+you-begin-to-excise-infected-flesh-from = You begin to excise infected flesh from { $a1 }...
+begins-to-excise-infected-flesh-from-wit = { $a1 } begins to excise infected flesh from { $a2 } with { $a3 }.
+begins-to-excise-infected-flesh-from = { $a1 } begins to excise infected flesh from { $a2 }.
+the-infection-in-your-stings-like-hell = The infection in your { $a1 } stings like hell! It feels like you're being stabbed!
+you-successfully-excise-some-of-the-infe = You successfully excise some of the infected flesh from { $a1 }{ $a2 }.
+successfully-excises-some-of-the-infecte = { $a1 } successfully excises some of the infected flesh from { $a2 } with { $a3 }!
+successfully-excises-some-of-the-infecte-2 = { $a1 } successfully excises some of the infected flesh from  { $a2 }!
+you-carve-away-some-of-the-healthy = You carve away some of the healthy flesh from { $a1 }.
+carves-away-some-of-the-healthy-flesh = { $a1 } carves away some of the healthy flesh from { $a2 } with { $a3 }!
+carves-away-some-of-the-healthy-flesh-2 = { $a1 } carves away some of the healthy flesh from  { $a2 }!

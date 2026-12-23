@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mafia_abilities_killing_kill;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,13 +28,13 @@ public partial class datum_mafia_ability_attack_player : datum_mafia_ability
             return FALSE;
 
         if (!Dm.truthy(await target_role.kill(game, host_role, FALSE)))
-            host_role.send_message_to_player(span_danger(I18n.T("Your attempt at killing [] was prevented!", target_role.body.real_name)));
+            host_role.send_message_to_player(span_danger(I18n.T(Tx.your_attempt_at_killing_was_prevented, target_role.body.real_name)));
         else
         {
-            target_role.send_message_to_player(span_userdanger(I18n.T("You have been [] \\a []!", attack_action, host_role.name)));
+            target_role.send_message_to_player(span_userdanger(I18n.T(Tx.you_have_been, attack_action, host_role.name)));
             if (Dm.truthy(honorable) && Dm.truthy(Dm.bitand(target_role.team, MAFIA_TEAM_TOWN)))
             {
-                host_role.send_message_to_player(span_userdanger(I18n.T("You have killed an innocent crewmember. You will die tomorrow night.")));
+                host_role.send_message_to_player(span_userdanger(I18n.T(Tx.you_have_killed_an_innocent_crewmember_y)));
                 RegisterSignal(game, COMSIG_MAFIA_SUNDOWN, nameof(internal_affairs));
             }
         }
@@ -44,7 +45,7 @@ public partial class datum_mafia_ability_attack_player : datum_mafia_ability
     [SignalHandler]
     public virtual void internal_affairs(datum_mafia_controller game = null)
     {
-        host_role.send_message_to_player(span_userdanger(I18n.T("You have been killed by Nanotrasen Internal Affairs!")));
+        host_role.send_message_to_player(span_userdanger(I18n.T(Tx.you_have_been_killed_by_nanotrasen_inter)));
         Waiting.NoSleep(host_role.reveal_role(game, verbose: TRUE));
         Waiting.NoSleep(host_role.kill(game, host_role, FALSE)); //you technically kill yourself but that shouldn't matter
     }

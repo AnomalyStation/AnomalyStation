@@ -1,0 +1,16 @@
+# machine draft
+what-would-you-like-to-write-on = Что вы хотите написать на обороте?
+# machine draft
+photo-writing = Подпись к фото
+# machine draft
+you-need-to-get-closer-to-get = Вам нужно подойти ближе, чтобы хорошо рассмотреть эту фотографию!
+# machine draft
+seems-to-be-blank = { CAPITALIZE(CASE($a1, "nom")) } кажется пустым...
+# machine draft
+what-would-you-like-to-label-the = Как вы хотите подписать фото?
+# machine draft
+photo-labelling = Подпись на фото
+# machine draft
+photo = фото{ $a1 }
+# machine draft
+text = - '{ $a1 }'

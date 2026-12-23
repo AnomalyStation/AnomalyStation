@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_syndicatebeacon;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,13 +28,13 @@ public partial class obj_machinery_power_singularity_beacon : obj_machinery_powe
         if (Dm.num(surplus()) < 1500)
         {
             if (user != null)
-                to_chat(user, span_notice(I18n.T("The connected wire doesn't have enough current.")));
+                to_chat(user, span_notice(I18n.T(Tx.the_connected_wire_doesnt_have_enough_cu)));
             return;
         }
         icon_state = Dm.text("[]1", icontype);
         active = TRUE;
         if (user != null)
-            to_chat(user, span_notice(I18n.T("You activate the beacon.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_activate_the_beacon)));
     }
 
     // tg: code/game/machinery/syndicatebeacon.dm:33
@@ -47,7 +48,7 @@ public partial class obj_machinery_power_singularity_beacon : obj_machinery_powe
         icon_state = Dm.text("[]0", icontype);
         active = FALSE;
         if (user != null)
-            to_chat(user, span_notice(I18n.T("You deactivate the beacon.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_deactivate_the_beacon)));
     }
 
     // tg: code/game/machinery/syndicatebeacon.dm:45
@@ -65,7 +66,7 @@ public partial class obj_machinery_power_singularity_beacon : obj_machinery_powe
             return null;
         }
         else
-            to_chat(user, span_warning(I18n.T("You need to screw \\the [] to the floor first!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_screw_to_the_floor, this)));
         return dot;
     }
 
@@ -75,7 +76,7 @@ public partial class obj_machinery_power_singularity_beacon : obj_machinery_powe
         object dot = TRUE;
         if (Dm.truthy(active))
         {
-            to_chat(user, span_warning(I18n.T("You need to deactivate \\the [] first!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_deactivate_first, this)));
             return dot;
         }
 
@@ -83,7 +84,7 @@ public partial class obj_machinery_power_singularity_beacon : obj_machinery_powe
         {
             tool.play_tool_sound(this, 50);
             await set_anchored(FALSE);
-            to_chat(user, span_notice(I18n.T("You unbolt \\the [] from the floor and detach it from the cable.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_unbolt_from_the_floor_and_detach, this)));
             disconnect_from_network();
             return dot;
         }
@@ -91,12 +92,12 @@ public partial class obj_machinery_power_singularity_beacon : obj_machinery_powe
         {
             if (!Dm.truthy(connect_to_network()))
             {
-                to_chat(user, span_warning(I18n.T("\\The [] must be placed over an exposed, powered cable node!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.must_be_placed_over_an_exposed_powered, this)));
                 return dot;
             }
             tool.play_tool_sound(this, 50);
             await set_anchored(TRUE);
-            to_chat(user, span_notice(I18n.T("You bolt \\the [] to the floor and attach it to the cable.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_bolt_to_the_floor_and_attach, this)));
             return dot;
         }
     }
@@ -105,8 +106,8 @@ public partial class obj_machinery_power_singularity_beacon : obj_machinery_powe
     public override async DmTask<object> screwdriver_act(mob_living user = null, obj_item tool = null)
     {
         user.visible_message(
-            I18n.T("[] messes with \\the [] for a bit.", user, this),
-            span_notice(I18n.T("You can't fit the screwdriver into \\the []'s bolts! Try using a wrench.", this)));
+            I18n.T(Tx.messes_with_for_a_bit, user, this),
+            span_notice(I18n.T(Tx.you_cant_fit_the_screwdriver_into_s, this)));
         return TRUE;
     }
 
@@ -142,7 +143,7 @@ public partial class obj_machinery_power_singularity_beacon : obj_machinery_powe
                     if (Dm.eq(singulo.z, z))
                     {
                         singulo_component.target = this;
-                        await say(I18n.T("[] is now [] standard lengths away to the []", singulo, get_dist(this, singulo), dir2text(get_dir(this, singulo))));
+                        await say(I18n.T(Tx.is_now_standard_lengths_away_to_the, singulo, get_dist(this, singulo), dir2text(get_dir(this, singulo))));
                     }
                 }
             }
@@ -150,7 +151,7 @@ public partial class obj_machinery_power_singularity_beacon : obj_machinery_powe
         else
         {
             Deactivate();
-            await say(I18n.T("Insufficient charge detected - powering down"));
+            await say(I18n.T(Tx.insufficient_charge_detected_powering_do));
         }
         return null;
     }
@@ -200,9 +201,9 @@ public partial class obj_machinery_power_singularity_beacon_syndicate_no_escape 
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        dot.Add(I18n.T("\\The [] is [].", this, Dm.truthy(active) ? I18n.T("on") : I18n.T("off")));
+        dot.Add(I18n.T(Tx.@is, this, Dm.truthy(active) ? I18n.T(Tx.on) : I18n.T(Tx.off)));
         if (cell != null)
-            dot.Add(I18n.T("The charge meter reads []%.", cell_item != null ? round(Dm.num(cell_item.percent()), 1) : 0));
+            dot.Add(I18n.T(Tx.the_charge_meter_reads, cell_item != null ? round(Dm.num(cell_item.percent()), 1) : 0));
         return dot;
     }
 
@@ -227,7 +228,7 @@ public partial class obj_machinery_power_singularity_beacon_syndicate_no_escape 
     {
         if (!Dm.truthy(cell_item.charge__proc()))
         {
-            await say(I18n.T("Insufficient charge detected"));
+            await say(I18n.T(Tx.insufficient_charge_detected));
             return;
         }
 
@@ -235,7 +236,7 @@ public partial class obj_machinery_power_singularity_beacon_syndicate_no_escape 
         active = TRUE;
         begin_processing();
         if (user != null)
-            to_chat(user, span_notice(I18n.T("You activate the beacon.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_activate_the_beacon)));
     }
 
     // tg: code/game/machinery/syndicatebeacon.dm:150
@@ -245,7 +246,7 @@ public partial class obj_machinery_power_singularity_beacon_syndicate_no_escape 
         active = FALSE;
         end_processing();
         if (user != null)
-            to_chat(user, span_notice(I18n.T("You deactivate the beacon.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_deactivate_the_beacon)));
     }
 
     // tg: code/game/machinery/syndicatebeacon.dm:157
@@ -257,13 +258,13 @@ public partial class obj_machinery_power_singularity_beacon_syndicate_no_escape 
         if (Dm.truthy(anchored))
         {
             await set_anchored(FALSE);
-            to_chat(user, span_notice(I18n.T("You unbolt \\the [] from the floor.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_unbolt_from_the_floor, this)));
             return dot;
         }
         else
         {
             await set_anchored(TRUE);
-            to_chat(user, span_notice(I18n.T("You bolt \\the [] to the floor.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_bolt_to_the_floor, this)));
             return dot;
         }
     }
@@ -312,7 +313,7 @@ public partial class obj_machinery_power_singularity_beacon_syndicate_no_escape 
         else
         {
             Deactivate();
-            await say(I18n.T("Insufficient charge detected - powering down"));
+            await say(I18n.T(Tx.insufficient_charge_detected_powering_do));
         }
         return null;
     }
@@ -327,7 +328,7 @@ public partial class obj_item_sbeacondrop : obj_item
     {
         if (user != null)
         {
-            to_chat(user, span_notice(I18n.T("Locked In.")));
+            to_chat(user, span_notice(I18n.T(Tx.locked_in)));
             Dm.@new(droptype, user.loc);
             playsound(this, Dm.resource("sound/effects/pop.ogg"), 100, TRUE, TRUE);
             qdel(this);

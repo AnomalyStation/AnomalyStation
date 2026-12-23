@@ -148,6 +148,8 @@ public sealed partial class ServerHost
             // nothing of the old world stays with a session: its client would be deleted in the new world when its key joins again
             // (one client per key), and its objects would keep the whole old world alive (M10 slice J)
             s.Client = null;
+            s.Localized = false; // the next round's join says it again
+            RefreshTextRecording();
             s.Login = null;
             s.HoverOutOfReach = null; // DV691: a thing of the old world
             s.Sounds.Discard();

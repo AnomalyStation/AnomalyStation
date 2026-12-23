@@ -1,0 +1,12 @@
+there-are-no-reflective-surfaces-nearby = There are no reflective surfaces nearby to exit the mirror's realm here!
+there-are-no-reflective-surfaces-nearby-2 = There are no reflective surfaces nearby to enter the mirror's realm here!
+something-is-blocking-you-from-exiting-t = Something is blocking you from exiting the mirror's realm here!
+something-is-blocking-you-from-entering = Something is blocking you from entering the mirror's realm here!
+there-are-no-reflective-surfaces-nearby-3 = There are no reflective surfaces nearby to enter the mirror's realm!
+begins-to-shimmer-and-shake-slightly = { $a1 } begins to shimmer and shake slightly!
+phases-out-of-reality-vanishing-before-y = { $a1 } phases out of reality, vanishing before your very eyes!
+you-jump-into-the-reflection-coming-off = You jump into the reflection coming off of { $a1 }, entering the mirror's realm.
+there-are-no-reflective-surfaces-nearby-4 = There are no reflective surfaces nearby to exit from the mirror's realm!
+its-probably-not-a-very-wise-idea = It's probably not a very wise idea to exit the mirror's realm here.
+phases-into-reality-before-your-very-eye = { $a1 } phases into reality before your very eyes!
+you-jump-out-of-the-reflection-coming = You jump out of the reflection coming off of { $a1 }, exiting the mirror's realm.

@@ -1,0 +1,13 @@
+the-status-display-reads-success-chance = The status display reads: Success chance is <b>{ $a1 }%</b>.
+you-cant-use-this-here = You can't use this here!
+cannot-authenticate-locked-on-coordinate = Cannot authenticate locked on coordinates. Please reinstate coordinate matrix.
+you-hear-a-buzzing-in-your-ears = You hear a buzzing in your ears.
+the-panel-is-screwed-in-obstructing-the = The panel is <i>screwed</i> in, obstructing the linking device and wiring panel.
+the-linking-device-is-now-able-to = The <i>linking</i> device is now able to be <i>scanned</i> with a multitool.
+the-status-display-reads-this-station-ca = The status display reads: This station can be linked to <b>{ $a1 }</b> other station(s).
+saved-to-multitool-buffer = saved to multitool buffer
+data-uploaded-from-buffer = data uploaded from buffer
+the-teleporter-hub-isnt-responding = The teleporter hub isn't responding.
+teleporter-engaged = Teleporter { $a1 }engaged!
+dis = dis
+no-target-detected = No target detected.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_stacks_cash;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,7 +37,7 @@ public partial class obj_item_stack_spacecash : obj_item_stack //Don't use base 
         object dot = base.update_desc(updates);
         object total_worth = get_item_credit_value();
         // MONEY_NAME_AUTOPURAL(total_worth) (__DEFINES/economy.dm:99), inline (rules 11.1)
-        desc = I18n.T("It's worth [] [] in total.", total_worth, Dm.text("credit[]", Dm.eq(total_worth, 1) ? "" : "s"));
+        desc = I18n.T(Tx.its_worth_in_total, total_worth, Dm.text("credit[]", Dm.eq(total_worth, 1) ? "" : "s"));
         return dot;
     }
 

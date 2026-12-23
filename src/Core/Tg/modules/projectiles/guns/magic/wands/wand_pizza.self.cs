@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_magic_wands_wand_pizza_self;
 
 namespace Anomaly.Core.Tg;
 
@@ -15,7 +16,7 @@ public partial class obj_item_gun_magic_wand_pizza : obj_item_gun_magic_wand
     // tg: code/modules/projectiles/guns/magic/wands/wand_pizza.dm:14
     public override async DmTask zap_self(mob_living user = null, float? suicide = null)
     {
-        to_chat(user, span_notice(I18n.T("You can't bring yourself to commit to a permanent transformation into pizza right now.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_cant_bring_yourself_to_commit_to)));
     }
 
     // tg: code/modules/projectiles/guns/magic/wands/wand_pizza.dm:18
@@ -32,7 +33,7 @@ public partial class obj_item_gun_magic_wand_pizza : obj_item_gun_magic_wand
         var special_slice = (Type)pick(slice_types);
         var pizza = Dm.@new(special_slice, user_loc) as obj_item;
 
-        pizza.name = I18n.T("[] slice", user.real_name);
+        pizza.name = I18n.T(Tx.slice, user.real_name);
         user.ghostize();
         qdel(user);
 

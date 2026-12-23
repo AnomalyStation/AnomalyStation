@@ -1,0 +1,12 @@
+on-second-thought-the-element-of-surpris = On second thought, the element of surprise isn't so bad after all.
+youve-attracted-the-attention-of-powerfu = You've attracted the attention of powerful forces within the syndicate. A bonus bundle of telecrystals has been granted to your team. Great things await you if you complete the mission.
+your-uplink-could-not-be-found-so = Your uplink could not be found so your share of the team's bonus telecrystals has been bluespaced to your { $a1 }.
+coughs-up-a-half-digested-telecrystal = { $a1 } coughs up a half-digested telecrystal
+you-cough-up-a-half-digested-telecrystal = You cough up a half-digested telecrystal!
+you-are-already-in-the-process-of = You are already in the process of declaring war! Make your mind up.
+the-enemy-crew-is-too-small-to = The enemy crew is too small to be worth declaring war on.
+you-have-to-be-at-your-base = You have to be at your base to use this.
+its-too-late-to-declare-hostilities-your = It's too late to declare hostilities. Your benefactors are already busy with other schemes. You'll have to make do with what you have on hand.
+the-shuttle-has-already-been-moved-you = The shuttle has already been moved! You have forfeit the right to declare war.
+war-has-already-been-declared = War has already been declared!
+you-shouldnt-have-this = You shouldn't have this!

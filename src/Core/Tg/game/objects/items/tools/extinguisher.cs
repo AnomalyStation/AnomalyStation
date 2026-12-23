@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_tools_extinguisher;
 
 namespace Anomaly.Core.Tg;
 
@@ -87,12 +88,12 @@ public partial class obj_item_extinguisher : obj_item
 
         log_combat(user, wallopee, Dm.text("prepared to use a bash attack with a [] against []", this, wallopee));
 
-        wallopee.visible_message(span_danger(I18n.T("[] begins to raise [] above []'s [].", user, this, wallopee, head_name)), span_userdanger(I18n.T("[] begins to raise [], aiming to cave in your []!", user, this, head_name)));
+        wallopee.visible_message(span_danger(I18n.T(Tx.begins_to_raise_above_s, user, this, wallopee, head_name)), span_userdanger(I18n.T(Tx.begins_to_raise_aiming_to_cave_in, user, this, head_name)));
 
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: wallopee)))
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
 
-        wallopee.visible_message(span_danger(I18n.T("[] brings [] heavily down on []'s [].", user, this, wallopee, head_name)), span_userdanger(I18n.T("[] brings [] heavily down on your []!", user, this, head_name)));
+        wallopee.visible_message(span_danger(I18n.T(Tx.brings_heavily_down_on_s, user, this, wallopee, head_name)), span_userdanger(I18n.T(Tx.brings_heavily_down_on_your, user, this, head_name)));
 
         float min_wound = Dm.num(head_to_bash.get_wound_threshold_of_wound_type(WOUND_BLUNT, WOUND_SEVERITY_SEVERE, return_value_if_no_wound: 30, wound_source: this));
         float max_wound = Dm.num(head_to_bash.get_wound_threshold_of_wound_type(WOUND_BLUNT, WOUND_SEVERITY_CRITICAL, return_value_if_no_wound: 50, wound_source: this));
@@ -137,18 +138,18 @@ public partial class obj_item_extinguisher : obj_item
     {
         if (!Dm.truthy(safety) && Dm.num(((datum_reagents)reagents).total_volume) >= 1)
         {
-            user.visible_message(span_suicide(I18n.T("[] puts the nozzle to [] mouth. It looks like [] trying to extinguish the spark of life!", user, user.p_their(), user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.puts_the_nozzle_to_mouth_it_looks, user, user.p_their(), user.p_theyre())));
             await interact_with_atom(user, user);
             return OXYLOSS;
         }
         else if (Dm.truthy(safety) && Dm.num(((datum_reagents)reagents).total_volume) >= 1)
         {
-            user.visible_message(span_warning(I18n.T("[] puts the nozzle to [] mouth... The safety's still on!", user, user.p_their())));
+            user.visible_message(span_warning(I18n.T(Tx.puts_the_nozzle_to_mouth_the_safetys, user, user.p_their())));
             return SHAME;
         }
         else
         {
-            user.visible_message(span_warning(I18n.T("[] puts the nozzle to [] mouth... [] is empty!", user, user.p_their(), this)));
+            user.visible_message(span_warning(I18n.T(Tx.puts_the_nozzle_to_mouth_is_empty, user, user.p_their(), this)));
             return SHAME;
         }
     }
@@ -158,7 +159,7 @@ public partial class obj_item_extinguisher : obj_item
     {
         safety = Dm.not(safety);
         icon_state = Dm.text("[][]", sprite_name, Dm.not(safety));
-        balloon_alert(user, I18n.T("safety []", Dm.truthy(safety) ? I18n.T("on") : I18n.T("off")));
+        balloon_alert(user, I18n.T(Tx.safety, Dm.truthy(safety) ? I18n.T(Tx.on) : I18n.T(Tx.off)));
         return null;
     }
 
@@ -187,10 +188,10 @@ public partial class obj_item_extinguisher : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("The safety is [].", Dm.truthy(safety) ? I18n.T("on") : I18n.T("off")));
+        Dm.append(ref dot, I18n.T(Tx.the_safety_is, Dm.truthy(safety) ? I18n.T(Tx.on) : I18n.T(Tx.off)));
 
         if (Dm.truthy(((datum_reagents)reagents).total_volume))
-            Dm.append(ref dot, span_notice(I18n.T("Alt-click to empty it.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_empty_it)));
         return dot;
     }
 
@@ -202,26 +203,26 @@ public partial class obj_item_extinguisher : obj_item
             datum_reagents holder = (datum_reagents)reagents;
             if (holder.total_volume == holder.maximum_volume)
             {
-                balloon_alert(user, I18n.T("already full!"));
+                balloon_alert(user, I18n.T(Tx.already_full));
                 return TRUE;
             }
             // Make sure we're refilling with the proper chem.
             if (!Dm.truthy(((datum_reagents)target.reagents).has_reagent(chem, check_subtypes: TRUE)))
             {
-                balloon_alert(user, I18n.T("can't refill with this liquid!"));
+                balloon_alert(user, I18n.T(Tx.cant_refill_with_this_liquid));
                 return TRUE;
             }
             obj_structure_reagent_dispensers W = target as obj_structure_reagent_dispensers; //will it work?
             object transferred = await ((datum_reagents)W.reagents).trans_to(this, max_water, transferred_by: user);
             if (Dm.gt(transferred, 0))
             {
-                to_chat(user, span_notice(I18n.T("\\The [] has been refilled by [] units.", this, transferred)));
+                to_chat(user, span_notice(I18n.T(Tx.has_been_refilled_by_units, this, transferred)));
                 playsound(loc, Dm.resource("sound/effects/refill.ogg"), 50, TRUE, -6);
                 foreach (datum_reagent_water R in Dm.each<datum_reagent_water>(holder.reagent_list))
                     R.cooling_temperature = cooling_power;
             }
             else
-                to_chat(user, span_warning(I18n.T("\\The [] is empty!", W)));
+                to_chat(user, span_warning(I18n.T(Tx.is_empty, W)));
 
             return TRUE;
         }
@@ -255,7 +256,7 @@ public partial class obj_item_extinguisher : obj_item
         datum_reagents holder = (datum_reagents)reagents;
         if (holder.total_volume < 1)
         {
-            balloon_alert(user, I18n.T("it's empty!"));
+            balloon_alert(user, I18n.T(Tx.its_empty));
             return dot;
         }
 
@@ -346,7 +347,7 @@ public partial class obj_item_extinguisher : obj_item
     {
         if (!Dm.truthy(user.is_holding(this)))
         {
-            to_chat(user, span_notice(I18n.T("You must be holding [] in your hands to do this!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_must_be_holding_in_your_hands, this)));
             return CLICK_ACTION_BLOCKING;
         }
         await EmptyExtinguisher(user);
@@ -361,7 +362,7 @@ public partial class obj_item_extinguisher : obj_item
         {
             await holder.expose(user.loc, TOUCH);
             await holder.clear_reagents();
-            user.visible_message(span_notice(I18n.T("[] empties out [] onto the floor using the release valve.", user, this)), span_info(I18n.T("You quietly empty out [] using its release valve.", this)));
+            user.visible_message(span_notice(I18n.T(Tx.empties_out_onto_the_floor_using_the, user, this)), span_info(I18n.T(Tx.you_quietly_empty_out_using_its_release, this)));
         }
     }
 
@@ -391,7 +392,7 @@ public partial class obj_item_extinguisher_crafted : obj_item_extinguisher
     {
         safety = Dm.not(safety);
         icon_state = Dm.text("[][]", sprite_name, Dm.not(safety));
-        to_chat(user, I18n.T("[].", Dm.truthy(safety) ? I18n.T("You remove the straw and put it on the side of the cool canister") : I18n.T("You insert the straw, readying it for use")));
+        to_chat(user, I18n.T(Tx.text, Dm.truthy(safety) ? I18n.T(Tx.you_remove_the_straw_and_put_it) : I18n.T(Tx.you_insert_the_straw_readying_it_for)));
         return null;
     }
 }

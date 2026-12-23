@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mod_modules_modules_maint;
 
 namespace Anomaly.Core.Tg;
 
@@ -73,7 +74,7 @@ public partial class obj_item_mod_module_springlock : obj_item_mod_module
         if (!Dm.truthy(found_part))
             return;
 
-        to_chat(mod.wearer, span_danger(I18n.T("[] makes an ominous click sound...", this)));
+        to_chat(mod.wearer, span_danger(I18n.T(Tx.makes_an_ominous_click_sound, this)));
         playsound(this, Dm.resource("sound/items/modsuit/springlock.ogg"), 75, TRUE);
         _addtimer(Dm.@new<datum_callback>(this, nameof(snap_shut)), rand(3 * SECONDS, 5 * SECONDS), file: "code/modules/mod/modules/modules_maint.dm", line: 52);
         RegisterSignals(mod, Dm.list(COMSIG_MOD_ACTIVATE, COMSIG_MOD_PART_RETRACTING), nameof(on_activate_spring_block));
@@ -107,7 +108,7 @@ public partial class obj_item_mod_module_springlock : obj_item_mod_module
     [SignalHandler]
     public virtual object on_activate_spring_block(datum source = null, object user = null)
     {
-        balloon_alert(user as mob, I18n.T("springlocks aren't responding...?"));
+        balloon_alert(user as mob, I18n.T(Tx.springlocks_arent_responding));
         return MOD_CANCEL_ACTIVATE;
     }
 
@@ -118,7 +119,7 @@ public partial class obj_item_mod_module_springlock : obj_item_mod_module
         UnregisterSignal(mod, Dm.list(COMSIG_MOD_ACTIVATE, COMSIG_MOD_PART_RETRACTING));
         if (mod.wearer == null) //while there is a guaranteed user when on_wearer_exposed() fires, that isn't the same case for this proc
             return;
-        mod.wearer.visible_message(I18n.T("[] inside []'s [] snaps shut, mutilating the user inside!", this, mod.wearer, mod.name), span_userdanger(I18n.T("*SNAP*")));
+        mod.wearer.visible_message(I18n.T(Tx.inside_s_snaps_shut_mutilating_the_user, this, mod.wearer, mod.name), span_userdanger(I18n.T(Tx.snap)));
         await mod.wearer.emote("scream");
         playsound(mod.wearer, Dm.resource("sound/effects/snap.ogg"), 75, TRUE, frequency: 0.5f);
         playsound(mod.wearer, Dm.resource("sound/effects/splat.ogg"), 50, TRUE, frequency: 0.5f);
@@ -232,7 +233,7 @@ public partial class obj_item_mod_module_visor_rave : obj_item_mod_module_visor
     {
         DmList dot = base.get_configuration(user) as DmList;
         if (Dm.truthy(length(music_player.songs)))
-            dot["selection"] = add_ui_configuration(I18n.T("Song"), "list", music_player.selection.song_name, music_player.songs);
+            dot["selection"] = add_ui_configuration(I18n.T(Tx.song), "list", music_player.selection.song_name, music_player.songs);
         return dot;
     }
 
@@ -302,11 +303,11 @@ public partial class obj_item_mod_module_paper_dispenser : obj_item_mod_module
             return FALSE;
 
         obj_item_paper crisp_paper = Dm.@new<obj_item_paper>(get_turf(this));
-        crisp_paper.desc = I18n.T("It's crisp and warm to the touch. Must be fresh.");
+        crisp_paper.desc = I18n.T(Tx.its_crisp_and_warm_to_the_touch);
 
         obj_structure_table nearby_table = locate<obj_structure_table>(range(1, mod.wearer));
         playsound(get_turf(this), Dm.resource("sound/machines/click.ogg"), 50, TRUE);
-        balloon_alert(mod.wearer, I18n.T("dispensed paper[]", nearby_table != null ? I18n.T(" onto table") : ""));
+        balloon_alert(mod.wearer, I18n.T(Tx.dispensed_paper, nearby_table != null ? I18n.T(Tx.onto_table) : ""));
 
         await mod.wearer.put_in_hands(crisp_paper);
         if (nearby_table != null)
@@ -317,8 +318,8 @@ public partial class obj_item_mod_module_paper_dispenser : obj_item_mod_module
         {
             if (Dm.@in(crisp_paper, mod.wearer.held_items))
                 await mod.wearer.dropItemToGround(crisp_paper, force: TRUE);
-            crisp_paper.balloon_alert(mod.wearer, I18n.T("PC LOAD LETTER!"));
-            crisp_paper.visible_message(span_warning(I18n.T("[] bursts into flames, it's too crisp!", crisp_paper)));
+            crisp_paper.balloon_alert(mod.wearer, I18n.T(Tx.pc_load_letter));
+            crisp_paper.visible_message(span_warning(I18n.T(Tx.bursts_into_flames_its_too_crisp, crisp_paper)));
             await crisp_paper.fire_act(1000, 100);
         }
 
@@ -375,7 +376,7 @@ public partial class obj_item_mod_module_atrocinator : obj_item_mod_module
         // Auto-unbuckle anyone being carried to avoid lag issues
         if (Dm.truthy(length(mod.wearer.buckled_mobs)))
         {
-            mod.wearer.visible_message(I18n.T("As [] flips, [] flies off of [] back!", mod.wearer, mod.wearer.buckled_mobs[1], mod.wearer.p_their()));
+            mod.wearer.visible_message(I18n.T(Tx.as_flips_flies_off_of_back, mod.wearer, mod.wearer.buckled_mobs[1], mod.wearer.p_their()));
             mod.wearer.unbuckle_all_mobs();
         }
 
@@ -396,7 +397,7 @@ public partial class obj_item_mod_module_atrocinator : obj_item_mod_module
         deleting ??= FALSE;
         if (Dm.truthy(you_fucked_up) && !Dm.truthy(deleting))
         {
-            to_chat(activator, span_danger(I18n.T("It's too late.")));
+            to_chat(activator, span_danger(I18n.T(Tx.its_too_late)));
             return FALSE;
         }
         return await base.deactivate(activator, display_message, deleting);
@@ -468,7 +469,7 @@ public partial class obj_item_mod_module_atrocinator : obj_item_mod_module
     {
         you_fucked_up = TRUE;
         playsound(this, Dm.resource("sound/effects/whirthunk.ogg"), 75);
-        to_chat(mod.wearer, span_userdanger(I18n.T("That was stupid.")));
+        to_chat(mod.wearer, span_userdanger(I18n.T(Tx.that_was_stupid)));
         investigate_log(Dm.text("has flown off into space due to the [].", this), INVESTIGATE_DEATHS);
         await mod.wearer.Stun(FLY_TIME, ignore_canstun: TRUE);
         animate(mod.wearer, Dm.named("time", FLY_TIME), Dm.named("pixel_z", 256), Dm.named("alpha", 0));
@@ -488,7 +489,7 @@ public partial class obj_item_mod_module_atrocinator : obj_item_mod_module
     [SignalHandler]
     public virtual object on_someone_buckled(datum source = null, mob_living buckled_mob = null, mob_living buckler = null)
     {
-        balloon_alert(buckler, buckler == mod.wearer ? I18n.T("you're upside down!") : I18n.T("they're upside down!"));
+        balloon_alert(buckler, buckler == mod.wearer ? I18n.T(Tx.youre_upside_down) : I18n.T(Tx.theyre_upside_down));
         return COMPONENT_BLOCK_BUCKLE;
     }
 }

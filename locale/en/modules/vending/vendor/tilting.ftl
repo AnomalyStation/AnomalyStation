@@ -1,0 +1,15 @@
+is-crushed-by = { $a1 } is crushed by { $a2 }!
+you-are-crushed-by = You are crushed by { $a1 }!
+tips-over-slamming-hard-onto = { $a1 } tips over, slamming hard onto { $a2 }!
+rebounds-comically-as-it-fails-to-slam = { $a1 } rebounds comically as it fails to slam onto { $a2 }!
+s-legs-shatter-with-a-sickening-crunch = { $a1 }'s legs shatter with a sickening crunch!
+s-spinal-cord-is-obliterated-with-a = { $a1 }'s spinal cord is obliterated with a sickening crunch!
+crushed-by = crushed by { $a1 }
+s-body-is-maimed-underneath-the-mass = { $a1 }'s body is maimed underneath the mass of { $a2 }!
+your-body-is-maimed-underneath-the-mass = Your body is maimed underneath the mass of { $a1 }!
+explodes-in-a-shower-of-gore-beneath = { $a1 } explodes in a shower of gore beneath { $a2 }!
+tips-over = { $a1 } tips over!
+is-pinned-underneath = { $a1 } is pinned underneath { $a2 }!
+you-are-pinned-down-by = You are pinned down by { $a1 }!
+rights = { $a1 } rights { $a2 }.
+you-right = You right { $a1 }.

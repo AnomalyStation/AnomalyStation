@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_mansus_grasp;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,8 +26,8 @@ public partial class datum_action_cooldown_spell_touch_mansus_grasp : datum_acti
     public override DmTask on_antimagic_triggered(obj_item_melee_touch_attack hand = null, atom victim = null, mob_living_carbon caster = null)
     {
         victim.visible_message(
-            span_danger(I18n.T("The spell bounces off of []!", victim)),
-            span_danger(I18n.T("The spell bounces off of you!")));
+            span_danger(I18n.T(Tx.the_spell_bounces_off_of, victim)),
+            span_danger(I18n.T(Tx.the_spell_bounces_off_of_you)));
         return DmTask.CompletedTask;
     }
 
@@ -60,9 +61,9 @@ public partial class datum_action_cooldown_spell_touch_mansus_grasp : datum_acti
             carbon_hit.mob_light(range: 1.5f, power: 2.5f, color: COLOR_CULT_RED, duration: 0.5f * SECONDS);
             playsound(carbon_hit, Dm.resource("sound/effects/magic/curse.ogg"), 50, TRUE);
 
-            to_chat(caster, span_warning(I18n.T("An unholy force intervenes as you grasp [], absorbing most of the effects!", carbon_hit)));
-            to_chat(carbon_hit, span_warning(I18n.T("As [] grasps you with eldritch forces, your blood magic absorbs most of the effects!", caster)));
-            carbon_hit.balloon_alert_to_viewers(I18n.T("absorbed!"));
+            to_chat(caster, span_warning(I18n.T(Tx.an_unholy_force_intervenes_as_you_grasp, carbon_hit)));
+            to_chat(carbon_hit, span_warning(I18n.T(Tx.as_grasps_you_with_eldritch_forces_your, caster)));
+            carbon_hit.balloon_alert_to_viewers(I18n.T(Tx.absorbed));
             return TRUE;
         }
 
@@ -119,7 +120,7 @@ public partial class obj_item_melee_touch_attack_mansus_fist : obj_item_melee_to
     // tg: code/modules/antagonists/heretic/magic/mansus_grasp.dm:110
     public override async DmTask<object> ignition_effect(atom A = null, mob user = null)
     {
-        object result = span_rose(I18n.T("[] effortlessly snaps [] fingers near [], igniting it with eldritch energies. Fucking badass!", user, user.p_their(), A));
+        object result = span_rose(I18n.T(Tx.effortlessly_snaps_fingers_near_igniting, user, user.p_their(), A));
         await remove_hand_with_no_refund(user);
         return result;
     }
@@ -127,7 +128,7 @@ public partial class obj_item_melee_touch_attack_mansus_fist : obj_item_melee_to
     // tg: code/modules/antagonists/heretic/magic/mansus_grasp.dm:114
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] covers [] face with [] sickly-looking hand! It looks like [] trying to commit suicide!", user, user.p_their(), user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.covers_face_with_sickly_looking_hand_it, user, user.p_their(), user.p_their(), user.p_theyre())));
         var carbon_user = user as mob_living_carbon; //iscarbon already used in spell's parent
         var source = spell_which_made_us?.resolve() as datum_action_cooldown_spell_touch_mansus_grasp;
         if (QDELETED(source) || !IS_HERETIC(user))

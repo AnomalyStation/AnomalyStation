@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_granters_crafting_death_sandwich;
 
 namespace Anomaly.Core.Tg;
 
@@ -17,7 +18,7 @@ public partial class obj_item_book_granter_crafting_recipe_death_sandwich : obj_
     // tg: code/game/objects/items/granters/crafting/death_sandwich.dm:15
     public override async DmTask recoil(mob_living user = null)
     {
-        to_chat(user, span_warning(I18n.T("The book comically explodes in your hands, leaving no trace.")));
+        to_chat(user, span_warning(I18n.T(Tx.the_book_comically_explodes_in_your_hand)));
         qdel(this);
         await DmTask.CompletedTask;
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_vaporizer;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class obj_item_vaporizer : obj_item
     {
         object dot = base.add_context(source, context, held_item, user);
         if (Dm.eq(held_item?.tool_behaviour, TOOL_SCREWDRIVER) && cell != null)
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Remove []", cell.name);
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.remove, cell.name);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -64,10 +65,10 @@ public partial class obj_item_vaporizer : obj_item
             return dot;
         if (!in_range(this, user) && !isobserver(user))
         {
-            Dm.append(ref dot, span_notice(I18n.T("If you want any more information you'll need to get closer.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.if_you_want_any_more_information_youll)));
             return dot;
         }
-        Dm.append(ref dot, span_notice(I18n.T("The LED display reads its []% charged.", cell.percent())));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_led_display_reads_its_charged, cell.percent())));
         return dot;
     }
 
@@ -119,7 +120,7 @@ public partial class obj_item_vaporizer : obj_item
             return FALSE;
         tool.play_tool_sound(this);
         QDEL_NULL(ref charge_bar);
-        balloon_alert(user, I18n.T("removed []", cell));
+        balloon_alert(user, I18n.T(Tx.removed, cell));
         await cell.forceMove(get_turf(this));
         cell = null;
         return TRUE;
@@ -134,13 +135,13 @@ public partial class obj_item_vaporizer : obj_item
             return NONE;
         if (cell != null)
         {
-            balloon_alert(user, I18n.T("slot occupied!"));
+            balloon_alert(user, I18n.T(Tx.slot_occupied));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(new_cell, this)))
             return NONE;
         cell = new_cell;
-        balloon_alert(user, I18n.T("installed []", new_cell));
+        balloon_alert(user, I18n.T(Tx.installed, new_cell));
         create_charge_bar(user);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -167,7 +168,7 @@ public partial class obj_item_vaporizer : obj_item
         turf tile = get_turf(this);
         if (isclosedturf(tile))
             return dot;
-        to_chat(this, span_warning(I18n.T("[] overloads, spewing out a cloud of hot steam!", this)));
+        to_chat(this, span_warning(I18n.T(Tx.overloads_spewing_out_a_cloud_of_hot, this)));
         playsound(this, Dm.resource("sound/effects/spray.ogg"), rand(50, 80), TRUE);
         tile.atmos_spawn_air(Dm.text("[]=[];[]", GAS_WATER_VAPOR, clamp(cell.maxcharge * 0.1f, 1, 100), TURF_TEMPERATURE(1000)));
         foreach (mob_living nearby_mob in Dm.each<mob_living>(Builtins.range(4, tile)))

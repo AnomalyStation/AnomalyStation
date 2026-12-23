@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_brain_processor__processor;
 
 namespace Anomaly.Core.Tg;
 
@@ -93,17 +94,17 @@ public partial class obj_item_brain_processor : obj_item
     {
         if (IS_UNCONSCIOUS_OR_CRIT(brainmob))
         {
-            to_chat(brainmob, span_warning(I18n.T("Can't do that while incapacitated or dead!")));
+            to_chat(brainmob, span_warning(I18n.T(Tx.cant_do_that_while_incapacitated_or_dead)));
             return;
         }
         if (!Dm.truthy(radio.is_on()))
         {
-            to_chat(brainmob, span_warning(I18n.T("Your radio is disabled!")));
+            to_chat(brainmob, span_warning(I18n.T(Tx.your_radio_is_disabled)));
             return;
         }
 
         radio.set_listening(Dm.not(radio.get_listening()));
-        to_chat(brainmob, span_notice(Dm.truthy(radio.get_listening()) ? I18n.T("Radio is now receiving broadcast.") : I18n.T("Radio is no longer receiving broadcast.")));
+        to_chat(brainmob, span_notice(Dm.truthy(radio.get_listening()) ? I18n.T(Tx.radio_is_now_receiving_broadcast) : I18n.T(Tx.radio_is_no_longer_receiving_broadcast)));
     }
 
     /// Transfers the user into the brain processor, preserving its information (such as name and DNA if applicable)
@@ -155,31 +156,31 @@ public partial class obj_item_brain_processor : obj_item
         if (brainmob == null)
         {
             if (user != null)
-                to_chat(user, span_warning(I18n.T("\\The [] indicates that there is no mind present!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.indicates_that_there_is_no_mind_present, this)));
             return FALSE;
         }
         if (!Dm.truthy(brainmob.key) || brainmob.mind == null)
         {
             if (user != null)
-                to_chat(user, span_warning(I18n.T("\\The [] indicates that their mind is completely unresponsive!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.indicates_that_their_mind_is_completely, this)));
             return FALSE;
         }
         if (brainmob.client == null)
         {
             if (user != null)
-                to_chat(user, span_warning(I18n.T("\\The [] indicates that their mind is currently inactive.", this)));
+                to_chat(user, span_warning(I18n.T(Tx.indicates_that_their_mind_is_currently_i, this)));
             return FALSE;
         }
         if (Dm.truthy(suicided()))
         {
             if (user != null)
-                to_chat(user, span_warning(I18n.T("\\The [] indicates that their mind has no will to live!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.indicates_that_their_mind_has_no_will, this)));
             return FALSE;
         }
         if (brainmob.stat >= DEAD)
         {
             if (user != null)
-                to_chat(user, span_warning(I18n.T("\\The [] indicates that the brain is dead!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.indicates_that_the_brain_is_dead, this)));
             return FALSE;
         }
         return TRUE;

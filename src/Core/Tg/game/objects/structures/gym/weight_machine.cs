@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_gym_weight_machine;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,13 +60,13 @@ public partial class obj_structure_weightmachine : obj_structure
 
         if (being_buckled == buckler)
             being_buckled.visible_message(
-                span_notice(I18n.T("[] lays down on [].", buckler, this)),
-                span_notice(I18n.T("You lay down on [].", this)),
+                span_notice(I18n.T(Tx.lays_down_on, buckler, this)),
+                span_notice(I18n.T(Tx.you_lay_down_on, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
         else
             being_buckled.visible_message(
-                span_notice(I18n.T("[] lays [] down on [].", buckler, being_buckled, this)),
-                span_notice(I18n.T("[] lays you down on [].", buckler, this)),
+                span_notice(I18n.T(Tx.lays_down_on_2, buckler, being_buckled, this)),
+                span_notice(I18n.T(Tx.lays_you_down_on, buckler, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
     }
 
@@ -80,13 +81,13 @@ public partial class obj_structure_weightmachine : obj_structure
 
         if (unbuckled_mob == unbuckler)
             unbuckled_mob.visible_message(
-                span_notice(I18n.T("[] gets up from [].", unbuckler, this)),
-                span_notice(I18n.T("You get up from [].", this)),
+                span_notice(I18n.T(Tx.gets_up_from, unbuckler, this)),
+                span_notice(I18n.T(Tx.you_get_up_from, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
         else
             unbuckled_mob.visible_message(
-                span_notice(I18n.T("[] pulls [] up from [].", unbuckler, unbuckled_mob, this)),
-                span_notice(I18n.T("[] pulls you up from [].", unbuckler, this)),
+                span_notice(I18n.T(Tx.pulls_up_from, unbuckler, unbuckled_mob, this)),
+                span_notice(I18n.T(Tx.pulls_you_up_from, unbuckler, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
     }
 
@@ -110,7 +111,7 @@ public partial class obj_structure_weightmachine : obj_structure
     public override async DmTask<object> wrench_act_secondary(mob_living user = null, obj_item tool = null)
     {
         tool.play_tool_sound(this);
-        balloon_alert(user, Dm.truthy(anchored) ? I18n.T("unsecured") : I18n.T("secured"));
+        balloon_alert(user, Dm.truthy(anchored) ? I18n.T(Tx.unsecured) : I18n.T(Tx.secured));
         anchored = Dm.truthy(anchored) ? FALSE : TRUE;
         return TRUE;
     }
@@ -120,11 +121,11 @@ public partial class obj_structure_weightmachine : obj_structure
     {
         if (Dm.truthy(anchored))
         {
-            balloon_alert(user, I18n.T("still secured!"));
+            balloon_alert(user, I18n.T(Tx.still_secured));
             return FALSE;
         }
         tool.play_tool_sound(this);
-        balloon_alert(user, I18n.T("deconstructing..."));
+        balloon_alert(user, I18n.T(Tx.deconstructing));
         if (!Dm.truthy(await do_after(user, 10 * SECONDS, target: this)))
             return FALSE;
         Dm.@new<obj_item_stack_sheet_iron>(get_turf(this), 5);
@@ -139,7 +140,7 @@ public partial class obj_structure_weightmachine : obj_structure
     {
         if (user.nutrition <= NUTRITION_LEVEL_STARVING)
         {
-            user.balloon_alert(user, I18n.T("too hungry to workout!"));
+            user.balloon_alert(user, I18n.T(Tx.too_hungry_to_workout));
             return;
         }
 
@@ -153,7 +154,7 @@ public partial class obj_structure_weightmachine : obj_structure
             if (HAS_TRAIT(user, TRAIT_CLUMSY) && prob(clumsy_chance))
             {
                 playsound(this, Dm.resource("sound/effects/bang.ogg"), 50, TRUE);
-                to_chat(user, span_warning(I18n.T("Your hand slips, causing \\the [] to smash you!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.your_hand_slips_causing_to_smash_you, this)));
                 await user.take_bodypart_damage(Dm.num(rand(2, 5)));
                 end_workout();
                 return;

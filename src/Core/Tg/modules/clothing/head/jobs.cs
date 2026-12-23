@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_head_jobs;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,7 +36,7 @@ public partial class obj_item_clothing_head_fedora_det_hat : obj_item_clothing_h
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Alt-click to take a candy corn.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_take_a_candy_corn)));
         return dot;
     }
 
@@ -44,7 +45,7 @@ public partial class obj_item_clothing_head_fedora_det_hat : obj_item_clothing_h
     {
         object dot = base.add_context(source, context, held_item, user);
 
-        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Candy Time");
+        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.candy_time);
 
         return CONTEXTUAL_SCREENTIP_SET;
     }
@@ -55,13 +56,13 @@ public partial class obj_item_clothing_head_fedora_det_hat : obj_item_clothing_h
     {
         if (!(candy_cooldown <= world.time)) // COOLDOWN_FINISHED (__DEFINES/cooldowns.dm:113), inline (rules 11.1 (a))
         {
-            to_chat(user, span_warning(I18n.T("A candy corn was just taken! You should wait a couple minutes, lest you burn through the stash.")));
+            to_chat(user, span_warning(I18n.T(Tx.a_candy_corn_was_just_taken_you)));
             return CLICK_ACTION_BLOCKING;
         }
 
         obj_item_food_candy_corn sweets = Dm.@new<obj_item_food_candy_corn>(this);
         await user.put_in_hands(sweets);
-        to_chat(user, span_notice(I18n.T("You slip a candy corn from \\the [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_slip_a_candy_corn_from, this)));
         candy_cooldown = world.time + 2 * MINUTES; // COOLDOWN_START(src, candy_cooldown, CANDY_CD_TIME) (:231), CANDY_CD_TIME 2 MINUTES
 
         return CLICK_ACTION_SUCCESS;
@@ -86,11 +87,11 @@ public partial class obj_item_clothing_head_utility_surgerycap : obj_item_clothi
         object dot = await base.attack_self(user, modifiers, __extra);
         if (Dm.truthy(dot))
             return dot;
-        balloon_alert(user, I18n.T("[] strings...", Dm.truthy(Dm.bitand(flags_inv, HIDEHAIR)) ? I18n.T("loosening") : I18n.T("tightening")));
+        balloon_alert(user, I18n.T(Tx.strings, Dm.truthy(Dm.bitand(flags_inv, HIDEHAIR)) ? I18n.T(Tx.loosening) : I18n.T(Tx.tightening)));
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, this)))
             return dot;
         Dm.bitxor_assign(ref flags_inv, HIDEHAIR);
-        balloon_alert(user, I18n.T("[] strings", Dm.truthy(Dm.bitand(flags_inv, HIDEHAIR)) ? I18n.T("tightened") : I18n.T("loosened ")));
+        balloon_alert(user, I18n.T(Tx.strings_2, Dm.truthy(Dm.bitand(flags_inv, HIDEHAIR)) ? I18n.T(Tx.tightened) : I18n.T(Tx.loosened)));
         return TRUE;
     }
 
@@ -98,7 +99,7 @@ public partial class obj_item_clothing_head_utility_surgerycap : obj_item_clothi
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Use in hand to [] the strings.", Dm.truthy(Dm.bitand(flags_inv, HIDEHAIR)) ? I18n.T("loosen") : I18n.T("tighten"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.use_in_hand_to_the_strings, Dm.truthy(Dm.bitand(flags_inv, HIDEHAIR)) ? I18n.T(Tx.loosen) : I18n.T(Tx.tighten))));
         return dot;
     }
 }
@@ -191,10 +192,10 @@ public partial class obj_item_clothing_head_utility_chefhat : obj_item_clothing_
     // tg: code/modules/clothing/head/jobs.dm:90
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is donning []! It looks like [] trying to become a chef.", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_donning_it_looks_like_trying_to, user, this, user.p_theyre())));
         await user.say("Bork Bork Bork!", forced: "chef hat suicide");
         await sleep(2 * SECONDS);
-        user.visible_message(span_suicide(I18n.T("[] climbs into an imaginary oven!", user)));
+        user.visible_message(span_suicide(I18n.T(Tx.climbs_into_an_imaginary_oven, user)));
         await user.say("BOOORK!", forced: "chef hat suicide");
         playsound(user, Dm.resource("sound/machines/ding.ogg"), 50, TRUE);
         return FIRELOSS;
@@ -247,13 +248,13 @@ public partial class obj_item_clothing_head_fedora_inspector_hat : obj_item_clot
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        dot.Add(span_notice(I18n.T("You can put items inside, and get them out by saying a phrase, or using it in-hand!")));
-        dot.Add(span_notice(I18n.T("The prefix is <b>[]</b>, and you can change it with alt-click!\n", prefix)));
+        dot.Add(span_notice(I18n.T(Tx.you_can_put_items_inside_and_get)));
+        dot.Add(span_notice(I18n.T(Tx.the_prefix_is_and_you_can_change, prefix)));
         foreach (object found_regex in Dm.each(phrases_by_regex))
         {
             object found_phrase = phrases_by_regex[found_regex];
             obj_item found_item = items_by_regex[found_regex] as obj_item;
-            dot.Add(span_notice(Dm.text("[] []", icon2html(found_item, user), I18n.T("You can remove [] by saying <b>\"[] []\"</b>!", found_item, prefix, found_phrase))));
+            dot.Add(span_notice(Dm.text("[] []", icon2html(found_item, user), I18n.T(Tx.you_can_remove_by_saying, found_item, prefix, found_phrase))));
         }
         return dot;
     }
@@ -275,12 +276,12 @@ public partial class obj_item_clothing_head_fedora_inspector_hat : obj_item_clot
             obj_item found_item = items_by_regex[found_regex] as obj_item;
             if (Dm.truthy(await wearer.put_in_hands(found_item)))
             {
-                wearer.visible_message(span_warning(I18n.T("[] drops [] into the hands of []!", this, found_item, wearer)));
+                wearer.visible_message(span_warning(I18n.T(Tx.drops_into_the_hands_of, this, found_item, wearer)));
                 dot = Dm.bitor(HEAR_HEARD, HEAR_UNDERSTOOD);
             }
             else
             {
-                balloon_alert(wearer, I18n.T("can't put in hands!"));
+                balloon_alert(wearer, I18n.T(Tx.cant_put_in_hands));
                 break;
             }
         }
@@ -297,24 +298,24 @@ public partial class obj_item_clothing_head_fedora_inspector_hat : obj_item_clot
 
         if (length(contents) >= max_items)
         {
-            balloon_alert(user, I18n.T("full!"));
+            balloon_alert(user, I18n.T(Tx.full));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (tool.w_class > max_weight)
         {
-            balloon_alert(user, I18n.T("too big!"));
+            balloon_alert(user, I18n.T(Tx.too_big));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        object desired_phrase = await tgui_input_text(user, I18n.T("What is the activation phrase?"), I18n.T("Activation phrase"), "gadget", max_length: 26);
+        object desired_phrase = await tgui_input_text(user, I18n.T(Tx.what_is_the_activation_phrase), I18n.T(Tx.activation_phrase), "gadget", max_length: 26);
         if (!Dm.truthy(desired_phrase) || !Dm.truthy(await user.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
             return ITEM_INTERACT_BLOCKING;
 
         if (tool.loc != user || !Dm.truthy(await user.transferItemToLoc(tool, this)))
             return ITEM_INTERACT_BLOCKING;
 
-        to_chat(user, span_notice(I18n.T("You install [] into the [] slot of [].", tool, thtotext(length(contents)), this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_install_into_the_slot_of, tool, thtotext(length(contents)), this)));
         playsound(this, Dm.resource("sound/machines/click.ogg"), 30, TRUE);
         set_phrase(desired_phrase, tool);
 
@@ -330,7 +331,7 @@ public partial class obj_item_clothing_head_fedora_inspector_hat : obj_item_clot
         DmList found_items = Dm.list();
         foreach (object found_regex in Dm.each(items_by_regex))
             found_items.Add(items_by_regex[found_regex]);
-        obj found_item = await tgui_input_list(user, I18n.T("What item do you want to remove?"), I18n.T("Item Removal"), found_items) as obj;
+        obj found_item = await tgui_input_list(user, I18n.T(Tx.what_item_do_you_want_to_remove), I18n.T(Tx.item_removal), found_items) as obj;
         if (found_item == null || !Dm.truthy(await user.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
             return CLICK_ACTION_BLOCKING;
         await user.put_in_inactive_hand(found_item as obj_item);
@@ -340,7 +341,7 @@ public partial class obj_item_clothing_head_fedora_inspector_hat : obj_item_clot
     // tg: code/modules/clothing/head/jobs.dm:372
     public override async DmTask<object> click_alt(mob user = null, params object[] __extra)
     {
-        object new_prefix = await tgui_input_text(user, I18n.T("What should be the new prefix?"), I18n.T("Activation prefix"), prefix, max_length: 24);
+        object new_prefix = await tgui_input_text(user, I18n.T(Tx.what_should_be_the_new_prefix), I18n.T(Tx.activation_prefix), prefix, max_length: 24);
         if (!Dm.truthy(new_prefix) || !Dm.truthy(await user.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
             return CLICK_ACTION_BLOCKING;
         set_prefix(new_prefix);
@@ -415,19 +416,19 @@ public partial class obj_item_clothing_head_hats_warden_drill : obj_item_clothin
         switch (mode)
         {
             case DRILL_DEFAULT:
-                to_chat(user, span_notice(I18n.T("You set the voice circuit to the middle position.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_set_the_voice_circuit_to_the)));
                 mode = DRILL_SHOUTING;
                 break;
             case DRILL_SHOUTING:
-                to_chat(user, span_notice(I18n.T("You set the voice circuit to the last position.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_set_the_voice_circuit_to_the_2)));
                 mode = DRILL_YELLING;
                 break;
             case DRILL_YELLING:
-                to_chat(user, span_notice(I18n.T("You set the voice circuit to the first position.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_set_the_voice_circuit_to_the_3)));
                 mode = DRILL_DEFAULT;
                 break;
             case DRILL_CANADIAN:
-                to_chat(user, span_danger(I18n.T("You adjust voice circuit but nothing happens, probably because it's broken.")));
+                to_chat(user, span_danger(I18n.T(Tx.you_adjust_voice_circuit_but_nothing_hap)));
                 break;
         }
         return TRUE;
@@ -439,7 +440,7 @@ public partial class obj_item_clothing_head_hats_warden_drill : obj_item_clothin
         await base.wirecutter_act(user, tool);
         if (mode != DRILL_CANADIAN)
         {
-            to_chat(user, span_danger(I18n.T("You broke the voice circuit!")));
+            to_chat(user, span_danger(I18n.T(Tx.you_broke_the_voice_circuit)));
             mode = DRILL_CANADIAN;
         }
         return TRUE;
@@ -517,7 +518,7 @@ public partial class obj_item_clothing_head_utility_head_mirror : obj_item_cloth
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("In a properly lit room, you can use this to examine people's eyes, ears, and mouth <i>closer</i>.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.in_a_properly_lit_room_you_can)));
         return dot;
     }
 
@@ -552,18 +553,18 @@ public partial class obj_item_clothing_head_utility_head_mirror : obj_item_cloth
             return;
         if (!Dm.truthy(examiner.has_light_nearby()))
         {
-            Dm.append(ref examine_list, span_warning(I18n.T("You attempt to use your [] to examine []'s head better... but it's too dark. Should've invested in a head lamp.", name, examining)));
+            Dm.append(ref examine_list, span_warning(I18n.T(Tx.you_attempt_to_use_your_to_examine, name, examining)));
             return;
         }
         if (Dm.eq(examiner.dir, examining.dir)) // disallow examine from behind - every other dir is OK
         {
-            Dm.append(ref examine_list, span_warning(I18n.T("You attempt to use your [] to examine []'s head better... but [] facing the wrong way.", name, examining, examining.p_theyre())));
+            Dm.append(ref examine_list, span_warning(I18n.T(Tx.you_attempt_to_use_your_to_examine_2, name, examining, examining.p_theyre())));
             return;
         }
 
-        DmList final_message = Dm.list(I18n.T("You examine []'s head closer with your [], you notice [] []...", examining, name, examining.p_they(), examining.p_have()));
+        DmList final_message = Dm.list(I18n.T(Tx.you_examine_s_head_closer_with_your, examining, name, examining.p_they(), examining.p_have()));
         if (Dm.truthy(human_examined.is_mouth_covered()))
-            Dm.append(ref final_message, I18n.T("\tYou can't see [] mouth.", examining.p_their()));
+            Dm.append(ref final_message, I18n.T(Tx.you_cant_see_mouth, examining.p_their()));
         else
         {
             obj_item_organ_tongue has_tongue = human_examined.get_organ_slot(ORGAN_SLOT_TONGUE) as obj_item_organ_tongue;
@@ -572,43 +573,43 @@ public partial class obj_item_clothing_head_utility_head_mirror : obj_item_cloth
                 pill_count++;
 
             if (pill_count >= 1 && has_tongue != null)
-                Dm.append(ref final_message, I18n.T("\t[] pill\\s in [] mouth, and \\a [].", pill_count, examining.p_their(), has_tongue));
+                Dm.append(ref final_message, I18n.T(Tx.pill_in_mouth_and, pill_count, examining.p_their(), has_tongue));
             else if (pill_count >= 1)
-                Dm.append(ref final_message, I18n.T("\t[] pill\\s in [] mouth, but oddly no tongue.", pill_count, examining.p_their()));
+                Dm.append(ref final_message, I18n.T(Tx.pill_in_mouth_but_oddly_no_tongue, pill_count, examining.p_their()));
             else if (has_tongue != null)
-                Dm.append(ref final_message, I18n.T("\t\\A [] in [] mouth - go figure.", has_tongue, examining.p_their()));
+                Dm.append(ref final_message, I18n.T(Tx.in_mouth_go_figure, has_tongue, examining.p_their()));
             else
-                Dm.append(ref final_message, I18n.T("\tNo tongue in [] mouth, oddly enough.", examining.p_their()));
+                Dm.append(ref final_message, I18n.T(Tx.no_tongue_in_mouth_oddly_enough, examining.p_their()));
         }
 
         if (Dm.truthy(human_examined.is_ears_covered()))
-            Dm.append(ref final_message, I18n.T("\tYou can't see [] ears.", examining.p_their()));
+            Dm.append(ref final_message, I18n.T(Tx.you_cant_see_ears, examining.p_their()));
         else
         {
             obj_item_organ_ears has_ears = human_examined.get_organ_slot(ORGAN_SLOT_EARS) as obj_item_organ_ears;
             if (has_ears != null)
             {
                 if (Dm.truthy(has_ears.temporary_deafness))
-                    Dm.append(ref final_message, I18n.T("\tDamaged eardrums in [] ear canals.", examining.p_their()));
+                    Dm.append(ref final_message, I18n.T(Tx.damaged_eardrums_in_ear_canals, examining.p_their()));
                 else
-                    Dm.append(ref final_message, I18n.T("\tA set of [][].", Dm.truthy(has_ears.damage) ? "" : I18n.T("healthy "), has_ears.name));
+                    Dm.append(ref final_message, I18n.T(Tx.a_set_of, Dm.truthy(has_ears.damage) ? "" : I18n.T(Tx.healthy), has_ears.name));
             }
             else
-                Dm.append(ref final_message, I18n.T("\tNo eardrums and empty ear canals... how peculiar."));
+                Dm.append(ref final_message, I18n.T(Tx.no_eardrums_and_empty_ear_canals_how));
         }
 
         if (Dm.truthy(human_examined.is_eyes_covered()))
-            Dm.append(ref final_message, I18n.T("\tYou can't see [] eyes.", examining.p_their()));
+            Dm.append(ref final_message, I18n.T(Tx.you_cant_see_eyes, examining.p_their()));
         else
         {
             obj_item_organ_eyes has_eyes = human_examined.get_organ_slot(ORGAN_SLOT_EYES) as obj_item_organ_eyes;
             if (has_eyes != null)
-                Dm.append(ref final_message, I18n.T("\tA pair of [][].", Dm.truthy(has_eyes.damage) ? "" : I18n.T("healthy "), has_eyes.name));
+                Dm.append(ref final_message, I18n.T(Tx.a_pair_of, Dm.truthy(has_eyes.damage) ? "" : I18n.T(Tx.healthy), has_eyes.name));
             else
-                Dm.append(ref final_message, I18n.T("\tEmpty eye sockets."));
+                Dm.append(ref final_message, I18n.T(Tx.empty_eye_sockets));
         }
 
-        Dm.append(ref examine_list, span_notice(I18n.T("<i>[]</i>", jointext(final_message, "\n"))));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.text, jointext(final_message, "\n"))));
     }
 }
 

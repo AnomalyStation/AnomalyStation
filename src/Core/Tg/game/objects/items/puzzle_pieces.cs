@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_puzzle_pieces;
 
 namespace Anomaly.Core.Tg;
 
@@ -116,7 +117,7 @@ public partial class obj_machinery_door_puzzle : obj_machinery_door
             return FALSE;
         if (!Dm.truthy(density))
         {
-            visible_message(span_warning(I18n.T("The door can't seem to be closed.")));
+            visible_message(span_warning(I18n.T(Tx.the_door_cant_seem_to_be_closed)));
             return TRUE;
         }
         if (Dm.truthy(open_message))
@@ -136,7 +137,7 @@ public partial class obj_machinery_door_puzzle_keycard : obj_machinery_door_puzz
             return NONE;
         if (!Dm.truthy(await try_puzzle_open(keycard.puzzle_id)))
         {
-            to_chat(user, span_notice(I18n.T("[] buzzes. This must not be the right key.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.buzzes_this_must_not_be_the_right, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         return ITEM_INTERACT_SUCCESS;
@@ -170,7 +171,7 @@ public partial class obj_item_pressure_plate_hologrid : obj_item_pressure_plate
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(claimed))
-            Dm.append(ref dot, span_notice(I18n.T("This one appears to be spent already.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.this_one_appears_to_be_spent_already)));
         return dot;
     }
 
@@ -294,7 +295,7 @@ public partial class obj_structure_light_puzzle : obj_structure
             if (!Dm.truthy(checking_light))
                 return;
         }
-        visible_message(span_boldnotice(I18n.T("[] becomes fully charged!", this)));
+        visible_message(span_boldnotice(I18n.T(Tx.becomes_fully_charged, this)));
         powered = TRUE;
         SEND_SIGNAL(COMSIG_PUZZLE_COMPLETED, Dm.list(this));
         playsound(this, Dm.resource("sound/machines/synth/synth_yes.ogg"), 100, TRUE);
@@ -363,7 +364,7 @@ public partial class obj_machinery_puzzle_button : obj_machinery_puzzle
             return dot;
         used = single_use;
         await update_icon_state();
-        visible_message(span_notice(I18n.T("[] presses a button on [].", user, this)), span_notice(I18n.T("You press a button on [].", this)));
+        visible_message(span_notice(I18n.T(Tx.presses_a_button_on, user, this)), span_notice(I18n.T(Tx.you_press_a_button_on, this)));
         playsound(this, Dm.resource("sound/machines/terminal/terminal_button07.ogg"), 45, TRUE);
         on_puzzle_complete();
         return dot;
@@ -380,7 +381,7 @@ public partial class obj_machinery_puzzle_keycardpad : obj_machinery_puzzle
         if (attacking_item is not obj_item_keycard key || Dm.truthy(used))
             return dot;
         bool correct_card = Dm.eq(key.puzzle_id, id);
-        balloon_alert_to_viewers(correct_card ? I18n.T("correct card swiped") : I18n.T("incorrect card swiped!"));
+        balloon_alert_to_viewers(correct_card ? I18n.T(Tx.correct_card_swiped) : I18n.T(Tx.incorrect_card_swiped));
         playsound(this, Dm.resource("sound/machines/card_slide.ogg"), 45, TRUE);
         if (!correct_card)
             return dot;
@@ -414,7 +415,7 @@ public partial class obj_machinery_puzzle_password : obj_machinery_puzzle
         if (pass_input == null || !Dm.truthy(await user.can_perform_action(this, ALLOW_SILICON_REACH)) || !Dm.truthy(await user.can_interact_with(this)))
             return null;
         bool correct = Dm.eq(pass_input, password);
-        balloon_alert_to_viewers(correct ? I18n.T("correct password") : I18n.T("wrong password!"));
+        balloon_alert_to_viewers(correct ? I18n.T(Tx.correct_password) : I18n.T(Tx.wrong_password));
         if (!correct)
         {
             playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 45, TRUE);

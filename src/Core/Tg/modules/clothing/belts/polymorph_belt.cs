@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_belts_polymorph_belt;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,9 +38,9 @@ public partial class obj_item_polymorph_belt : obj_item
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(stored_mob_type))
-            Dm.append(ref dot, span_notice(I18n.T("It contains digitised [] DNA.", Dm.initial((Type)stored_mob_type, (mob_living p) => p.name))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_contains_digitised_dna, Dm.initial((Type)stored_mob_type, (mob_living p) => p.name))));
         if (!Dm.truthy(active))
-            Dm.append(ref dot, span_warning(I18n.T("It requires a Bioscrambler Anomaly Core in order to function.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.it_requires_a_bioscrambler_anomaly_core)));
         return dot;
     }
 
@@ -119,10 +120,10 @@ public partial class obj_item_polymorph_belt : obj_item
             return TRUE;
         }
         balloon_alert(user, "scanning...");
-        visible_message(span_notice(I18n.T("[] begins scanning [] with [].", user, target_mob, this)));
+        visible_message(span_notice(I18n.T(Tx.begins_scanning_with, user, target_mob, this)));
         if (!Dm.truthy(await do_after(user, delay: 5 * SECONDS, target: target_mob)))
             return TRUE;
-        visible_message(span_notice(I18n.T("[] scans [] with [].", user, target_mob, this)));
+        visible_message(span_notice(I18n.T(Tx.scans_with, user, target_mob, this)));
         stored_mob_type = target_mob.type;
         await update_transform_action();
         playsound(this, "sound/machines/ping.ogg", 50, FALSE);
@@ -192,7 +193,7 @@ public partial class datum_action_cooldown_spell_shapeshift_polymorph_belt : dat
             cast_on.transform = old_transform;
             return Dm.bitor(dot, SPELL_CANCEL_CAST);
         }
-        cast_on.visible_message(span_warning(I18n.T("[]'s body rearranges itself with a horrible crunching sound!", cast_on)));
+        cast_on.visible_message(span_warning(I18n.T(Tx.s_body_rearranges_itself_with_a_horrible, cast_on)));
         playsound(cast_on, "sound/effects/magic/demon_consume.ogg", 50, TRUE);
         return dot;
     }
@@ -214,7 +215,7 @@ public partial class datum_action_cooldown_spell_shapeshift_polymorph_belt : dat
         unshift_owner();
         shapeshift_type = transform_type as Type;
         possible_shapes = Dm.list(transform_type);
-        desc = I18n.T("Assume your [] form!", Dm.initial((Type)transform_type, (mob_living p) => p.name));
+        desc = I18n.T(Tx.assume_your_form, Dm.initial((Type)transform_type, (mob_living p) => p.name));
         await build_all_button_icons(update_flags: UPDATE_BUTTON_NAME);
     }
 }

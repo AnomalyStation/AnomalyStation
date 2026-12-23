@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_server__parent;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,12 +56,12 @@ public partial class obj_machinery_quantum_server : obj_machinery
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(panel_open) ? I18n.T("Close Panel") : I18n.T("Open Panel");
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(panel_open) ? I18n.T(Tx.close_panel) : I18n.T(Tx.open_panel);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR) && Dm.truthy(panel_open))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Deconstruct");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -71,34 +72,34 @@ public partial class obj_machinery_quantum_server : obj_machinery
     {
         DmList dot = await base.examine(user, __extra) as DmList;
 
-        Dm.append(ref dot, span_infoplain(I18n.T("Can be resource intensive to run. Ensure adequate power supply.")));
+        Dm.append(ref dot, span_infoplain(I18n.T(Tx.can_be_resource_intensive_to_run_ensure)));
 
-        Dm.append(ref dot, span_notice(I18n.T("Its maintenance panel can be [] [].", EXAMINE_HINT(I18n.T("screwed")), Dm.truthy(panel_open) ? I18n.T("close") : I18n.T("open"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_maintenance_panel_can_be, EXAMINE_HINT(I18n.T(Tx.screwed)), Dm.truthy(panel_open) ? I18n.T(Tx.close) : I18n.T(Tx.open))));
         if (Dm.truthy(panel_open))
-            Dm.append(ref dot, span_notice(I18n.T("It can be [] apart.", EXAMINE_HINT(I18n.T("pried")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_apart, EXAMINE_HINT(I18n.T(Tx.pried)))));
 
         float upgraded = FALSE;
         if (capacitor_coefficient < 1)
         {
-            Dm.append(ref dot, span_infoplain(I18n.T("- Its coolant capacity reduces cooldown time by []%.", (1 - capacitor_coefficient) * 100)));
+            Dm.append(ref dot, span_infoplain(I18n.T(Tx.its_coolant_capacity_reduces_cooldown_ti, (1 - capacitor_coefficient) * 100)));
             upgraded = TRUE;
         }
 
         if (servo_bonus > 0.2f)
         {
-            Dm.append(ref dot, span_infoplain(I18n.T("- Its manipulation potential is increasing rewards by []x.", servo_bonus)));
-            Dm.append(ref dot, span_infoplain(I18n.T("- Injury from unsafe ejection reduced []%.", servo_bonus * 100)));
+            Dm.append(ref dot, span_infoplain(I18n.T(Tx.its_manipulation_potential_is_increasing, servo_bonus)));
+            Dm.append(ref dot, span_infoplain(I18n.T(Tx.injury_from_unsafe_ejection_reduced, servo_bonus * 100)));
             upgraded = TRUE;
         }
 
         if (!Dm.truthy(upgraded))
-            Dm.append(ref dot, span_notice(I18n.T("Its output is suboptimal. Improved components will grant domain information, reduce cooldowns and increase rewards.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_output_is_suboptimal_improved_compon)));
 
         if (!Dm.truthy(is_ready))
-            Dm.append(ref dot, span_notice(I18n.T("It is currently cooling down. Give it a few moments.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_currently_cooling_down_give_it)));
 
         if (isobserver(user) && Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
-            Dm.append(ref dot, span_notice(I18n.T("Ominous warning lights are blinking red. This server has been tampered with.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.ominous_warning_lights_are_blinking_red)));
         return dot;
     }
 
@@ -115,7 +116,7 @@ public partial class obj_machinery_quantum_server : obj_machinery
         threat_prob_max *= 2;
 
         add_overlay(mutable_appearance(Dm.resource("icons/obj/machines/bitrunning.dmi"), "emag_overlay"));
-        balloon_alert(user, I18n.T("system jailbroken..."));
+        balloon_alert(user, I18n.T(Tx.system_jailbroken));
         playsound(this, Dm.resource("sound/effects/sparks/sparks1.ogg"), 35, vary: TRUE);
         return dot;
     }
@@ -158,7 +159,7 @@ public partial class obj_machinery_quantum_server : obj_machinery
         if (tool is not obj_item_bitrunning_debug)
             return NONE;
 
-        balloon_alert(user, I18n.T("*hacker voice* i'm in"));
+        balloon_alert(user, I18n.T(Tx.hacker_voice_im_in));
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         glitch_chance = 0.5f;
         capacitor_coefficient = 0.1f;
@@ -172,12 +173,12 @@ public partial class obj_machinery_quantum_server : obj_machinery
         obj_item crowbar = tool;
         if (!Dm.truthy(is_ready))
         {
-            balloon_alert(user, I18n.T("it's scalding hot!"));
+            balloon_alert(user, I18n.T(Tx.its_scalding_hot));
             return ITEM_INTERACT_FAILURE;
         }
         if (Dm.truthy(length(avatar_connection_refs)))
         {
-            balloon_alert(user, I18n.T("all clients must disconnect!"));
+            balloon_alert(user, I18n.T(Tx.all_clients_must_disconnect));
             return ITEM_INTERACT_FAILURE;
         }
         return await default_deconstruction_crowbar(user, crowbar);
@@ -190,7 +191,7 @@ public partial class obj_machinery_quantum_server : obj_machinery
         obj_item screwdriver = tool;
         if (!Dm.truthy(is_ready))
         {
-            balloon_alert(user, I18n.T("it's scalding hot!"));
+            balloon_alert(user, I18n.T(Tx.its_scalding_hot));
             return ITEM_INTERACT_FAILURE;
         }
         return default_deconstruction_screwdriver(user, screwdriver);

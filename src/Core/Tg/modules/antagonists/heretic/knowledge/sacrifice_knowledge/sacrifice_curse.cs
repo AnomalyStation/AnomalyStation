@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_knowledge_sacrifice_knowledge_sacrifice_curse;
 
 namespace Anomaly.Core.Tg;
 
@@ -111,9 +112,9 @@ public partial class datum_status_effect_heretic_curse : datum_status_effect
         var removing_organ = pick(removable_organs) as obj_item_organ;
 
         if (Dm.truthy(await carbon_owner.vomit(vomit_flags: VOMIT_CATEGORY_BLOOD)))
-            carbon_owner.visible_message(span_boldwarning(I18n.T("[] vomits out [] []", carbon_owner, carbon_owner.p_their(), removing_organ)));
+            carbon_owner.visible_message(span_boldwarning(I18n.T(Tx.vomits_out, carbon_owner, carbon_owner.p_their(), removing_organ)));
         else
-            carbon_owner.visible_message(span_boldwarning(I18n.T("[]'s [] rips itself out of `[] chest!", carbon_owner, removing_organ, carbon_owner.p_their())));
+            carbon_owner.visible_message(span_boldwarning(I18n.T(Tx.s_rips_itself_out_of_chest, carbon_owner, removing_organ, carbon_owner.p_their())));
 
         await removing_organ.Remove(carbon_owner);
 

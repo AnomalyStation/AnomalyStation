@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_silicon_ai_ai_portrait_picker;
 
 namespace Anomaly.Core.Tg;
 
@@ -127,19 +128,19 @@ public partial class datum_portrait_picker : datum
 
                 if (w == 23 || h == 23)
                 {
-                    to_chat(ai, span_notice(I18n.T("Small note: 23x23 Portraits are accepted, but they do not fit perfectly inside the display frame.")));
+                    to_chat(ai, span_notice(I18n.T(Tx.small_note_23x23_portraits_are_accepted)));
                     MA.pixel_w = 5;
                     MA.pixel_z = 5;
                 }
                 else if (w == 24 || h == 24)
                 {
-                    to_chat(ai, span_notice(I18n.T("Portrait Accepted. Enjoy!")));
+                    to_chat(ai, span_notice(I18n.T(Tx.portrait_accepted_enjoy)));
                     MA.pixel_w = 4;
                     MA.pixel_z = 4;
                 }
                 else
                 {
-                    to_chat(ai, span_warning(I18n.T("Sorry, only 23x23 and 24x24 Portraits are accepted.")));
+                    to_chat(ai, span_warning(I18n.T(Tx.sorry_only_23x23_and_24x24_portraits_are)));
                     return dot;
                 }
 

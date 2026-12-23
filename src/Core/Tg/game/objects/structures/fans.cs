@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_fans;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,8 +29,8 @@ public partial class obj_structure_fans : obj_structure
     // tg: code/game/objects/structures/fans.dm:17
     public override async DmTask<object> wrench_act(mob_living user = null, obj_item I = null)
     {
-        user.visible_message(span_warning(I18n.T("[] disassembles [].", user, this)),
-            span_notice(I18n.T("You start to disassemble []...", this)), span_hear(I18n.T("You hear clanking and banging noises.")));
+        user.visible_message(span_warning(I18n.T(Tx.disassembles, user, this)),
+            span_notice(I18n.T(Tx.you_start_to_disassemble, this)), span_hear(I18n.T(Tx.you_hear_clanking_and_banging_noises)));
         if (Dm.truthy(await I.use_tool(this, user, 20, volume: 50)))
             await deconstruct(TRUE);
         return TRUE;

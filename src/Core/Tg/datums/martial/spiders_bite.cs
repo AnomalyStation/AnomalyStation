@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_martial_spiders_bite;
 
 namespace Anomaly.Core.Tg;
 
@@ -66,9 +67,9 @@ public partial class datum_martial_art_spiders_bite : datum_martial_art
         if (weapon == null || !Dm.truthy(Waiting.NoSleep(target.dropItemToGround(weapon))))
             return;
         source.visible_message(
-            span_warning(I18n.T("[] knocks []'s [] out of [] hands with a kick!", source, target, weapon.name, target.p_their())),
-            span_notice(I18n.T("You channel the flow of gravity and knock []'s [] out of [] hands with a kick!", target, weapon.name, target.p_their())),
-            span_hear(I18n.T("You hear a thud, followed by a clatter.")));
+            span_warning(I18n.T(Tx.knocks_s_out_of_hands_with_a, source, target, weapon.name, target.p_their())),
+            span_notice(I18n.T(Tx.you_channel_the_flow_of_gravity_and, target, weapon.name, target.p_their())),
+            span_hear(I18n.T(Tx.you_hear_a_thud_followed_by_a)));
     }
 
     // tg: code/datums/martial/spiders_bite.dm:57
@@ -85,7 +86,7 @@ public partial class datum_martial_art_spiders_bite : datum_martial_art
     {
         DmList dot = Dm.list();
 
-        Dm.append(dot, span_info(I18n.T("<b><i>You retreat inward and recall the Spider Clan's techniques...</i></b>\n&bull; Remember, <b>Many Legged Spider</b>: Unarmed attacks against staggered opponents will always be kicks - granting you greater accuracy and damage.\n&bull; Remember, <b>Jump and Climb</b>: Right clicking on throw mode will perform a tackle which is far far less likely to fail.\n&bull; Remember, <b>Flow of Gravity</b>: Kicking opponents will have a chance to knock their weapons to the floor. The chance increases for each sequential kick.\n&bull; Remember, <b>Wrap in Web</b>: Your grabs will be harder to escape from.")));
+        Dm.append(dot, span_info(I18n.T(Tx.you_retreat_inward_and_recall_the_spider)));
         return dot;
     }
 }

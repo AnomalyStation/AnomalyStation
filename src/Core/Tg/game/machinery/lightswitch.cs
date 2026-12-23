@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_lightswitch;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,7 +36,7 @@ public partial class obj_machinery_light_switch : obj_machinery
         if (!Dm.truthy(area))
             area = get_area(this);
         if (Dm.truthy(autoname))
-            name = I18n.T("light switch ([])", the_area.name);
+            name = I18n.T(Tx.light_switch, the_area.name);
         if (Dm.truthy(mapload))
             Waiting.NoSleep(find_and_mount_on_atom());
         register_context();
@@ -97,9 +98,9 @@ public partial class obj_machinery_light_switch : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("It is [].",
-            Dm.truthy(Dm.bitand(machine_stat, NOPOWER)) ? I18n.T("unpowered") : (Dm.truthy(the_area.lightswitch) ? I18n.T("on") : I18n.T("off"))));
-        Dm.append(ref dot, span_notice(I18n.T("It's <b>screwed</b> and secured to the wall.")));
+        Dm.append(ref dot, I18n.T(Tx.it_is,
+            Dm.truthy(Dm.bitand(machine_stat, NOPOWER)) ? I18n.T(Tx.unpowered) : (Dm.truthy(the_area.lightswitch) ? I18n.T(Tx.on) : I18n.T(Tx.off))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_screwed_and_secured_to_the_wall)));
         return dot;
     }
 
@@ -115,10 +116,10 @@ public partial class obj_machinery_light_switch : obj_machinery
     // tg: code/game/machinery/lightswitch.dm:83
     public override async DmTask<object> screwdriver_act(mob_living user = null, obj_item tool = null)
     {
-        user.visible_message(span_notice(I18n.T("[] starts unscrewing []...", user, this)), span_notice(I18n.T("You start unscrewing []...", this)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_unscrewing, user, this)), span_notice(I18n.T(Tx.you_start_unscrewing, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 40, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
-        user.visible_message(span_notice(I18n.T("[] unscrews []!", user, this)), span_notice(I18n.T("You detach [] from the wall.", this)));
+        user.visible_message(span_notice(I18n.T(Tx.unscrews, user, this)), span_notice(I18n.T(Tx.you_detach_from_the_wall, this)));
         playsound(this, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE); // tg: code/game/machinery/lightswitch.dm:88
         await deconstruct(TRUE);
         return ITEM_INTERACT_SUCCESS;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_revenant_revenant_items;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,8 +45,8 @@ public partial class obj_item_ectoplasm_revenant : obj_item_ectoplasm
         if (Dm.truthy(inert))
             return await base.attack_self(user, modifiers, __extra);
         user.visible_message(
-            span_notice(I18n.T("[] scatters [] in all directions.", user, this)),
-            span_notice(I18n.T("You scatter [] across the area.", this)));
+            span_notice(I18n.T(Tx.scatters_in_all_directions, user, this)),
+            span_notice(I18n.T(Tx.you_scatter_across_the_area, this)));
         await user.dropItemToGround(this);
         SEND_SIGNAL(COMSIG_RESIDUE_DISPERSE, Dm.list(this));
         qdel(this);
@@ -58,7 +59,7 @@ public partial class obj_item_ectoplasm_revenant : obj_item_ectoplasm
         object dot = base.throw_impact(hit_atom, throwingdatum, __extra);
         if (Dm.truthy(inert))
             return dot;
-        visible_message(span_notice(I18n.T("[] breaks into particles upon impact, which fade away to nothingness.", this)));
+        visible_message(span_notice(I18n.T(Tx.breaks_into_particles_upon_impact_which, this)));
         SEND_SIGNAL(COMSIG_RESIDUE_DISPERSE, Dm.list(this));
         qdel(this);
         return dot;
@@ -69,16 +70,16 @@ public partial class obj_item_ectoplasm_revenant : obj_item_ectoplasm
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(inert))
-            dot = Dm.add(dot, span_revennotice(I18n.T("It seems inert.")));
+            dot = Dm.add(dot, span_revennotice(I18n.T(Tx.it_seems_inert)));
         else
-            dot = Dm.add(dot, span_revenwarning(I18n.T("It is shifting and distorted. It would be wise to destroy this.")));
+            dot = Dm.add(dot, span_revenwarning(I18n.T(Tx.it_is_shifting_and_distorted_it_would)));
         return dot;
     }
 
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_items.dm:47
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is inhaling []! It looks like [] trying to visit the shadow realm!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_inhaling_it_looks_like_trying_to, user, this, user.p_theyre())));
         qdel(this);
         await DmTask.CompletedTask;
         return OXYLOSS;
@@ -96,7 +97,7 @@ public partial class obj_item_ectoplasm_revenant : obj_item_ectoplasm
             return;
         }
         message_admins("Revenant ectoplasm was left undestroyed for 1 minute and is reforming into a new revenant.");
-        visible_message(span_revenboldnotice(I18n.T("[] suddenly rises into the air before fading away.", this)));
+        visible_message(span_revenboldnotice(I18n.T(Tx.suddenly_rises_into_the_air_before_fadin, this)));
         qdel(this);
     }
 }

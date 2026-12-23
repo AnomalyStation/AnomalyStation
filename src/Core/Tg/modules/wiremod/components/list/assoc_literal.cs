@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_components_list_assoc_literal;
 
 namespace Anomaly.Core.Tg;
 
@@ -71,7 +72,7 @@ public partial class obj_item_circuit_component_assoc_literal : obj_item_circuit
             // To prevent people from infinitely making lists to crash the server
             if (islist(entry_value) && Dm.num(get_list_count(entry_value as DmList, max_list_count)) >= max_list_count)
             {
-                visible_message(I18n.T("[] begins to overheat!", this));
+                visible_message(I18n.T(Tx.begins_to_overheat, this));
                 return null;
             }
             object value_to_add = value_handler.convert_value(port, entry_value);

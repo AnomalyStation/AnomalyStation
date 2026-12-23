@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_food_spaghetti;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,8 +35,8 @@ public partial class obj_item_food_spaghetti : obj_item_food
     public override async DmTask make_microwaveable()
     {
         DmList display_message = Dm.list(
-            span_notice(I18n.T("Something wet falls out of their pocket and hits the ground. Is that... []?", name)),
-            span_warning(I18n.T("Oh shit! All your pocket [] fell out!", name)));
+            span_notice(I18n.T(Tx.something_wet_falls_out_of_their_pocket, name)),
+            span_warning(I18n.T(Tx.oh_shit_all_your_pocket_fell_out, name)));
         await AddComponent(typeof(datum_component_spill), display_message, Dm.resource("sound/effects/splat.ogg"), typeof(datum_memory_lost_spaghetti));
 
         await base.make_microwaveable();

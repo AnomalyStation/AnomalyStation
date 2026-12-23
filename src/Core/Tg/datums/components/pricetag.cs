@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_pricetag;
 
 namespace Anomaly.Core.Tg;
 
@@ -159,8 +160,8 @@ public partial class datum_component_pricetag : datum_component
             // And of course, the cut is removed from what cargo gets. (But not below zero, just in case)
             overall_item_price = Math.Max(0, overall_item_price - payee_cut);
 
-            payee.adjust_money(payee_cut, I18n.T("Pricetag: [] Sale", capitalize(format_text(source.name))));
-            Waiting.NoSleep(payee.bank_card_talk(I18n.T("Sale of [] recorded. [] [] added to account.", source, payee_cut, MONEY_NAME)));
+            payee.adjust_money(payee_cut, I18n.T(Tx.pricetag_sale, capitalize(format_text(source.name))));
+            Waiting.NoSleep(payee.bank_card_talk(I18n.T(Tx.sale_of_recorded_added_to_account, source, payee_cut, MONEY_NAME)));
             running_tally += payee_cut;
         }
         // Update the report with the modified final price

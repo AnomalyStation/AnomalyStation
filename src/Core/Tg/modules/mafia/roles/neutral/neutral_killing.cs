@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mafia_roles_neutral_neutral_killing;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class datum_mafia_role_traitor : datum_mafia_role
     {
         if (game.phase == MAFIA_PHASE_NIGHT && !Dm.truthy(lynch))
         {
-            to_chat(body, span_userdanger(I18n.T("You were attacked, but they'll have to try harder than that to put you down.")));
+            to_chat(body, span_userdanger(I18n.T(Tx.you_were_attacked_but_theyll_have_to)));
             return MAFIA_PREVENT_KILL;
         }
         return null;

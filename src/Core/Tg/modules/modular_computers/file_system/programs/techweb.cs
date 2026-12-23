@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_techweb;
 
 namespace Anomaly.Core.Tg;
 
@@ -74,7 +75,7 @@ public partial class datum_computer_file_program_science : datum_computer_file_p
         // Check if the console is locked to block any actions occuring
         if (Dm.truthy(locked) && !Dm.eq(action, "toggleLock"))
         {
-            await computer.say(I18n.T("Console is locked, cannot perform further actions."));
+            await computer.say(I18n.T(Tx.console_is_locked_cannot_perform_further));
             return TRUE;
         }
 
@@ -82,13 +83,13 @@ public partial class datum_computer_file_program_science : datum_computer_file_p
         {
             if (Dm.truthy(Dm.bitand(computer.obj_flags, EMAGGED)))
             {
-                to_chat(usr, span_boldwarning(I18n.T("Security protocol error: Unable to access locking protocols.")));
+                to_chat(usr, span_boldwarning(I18n.T(Tx.security_protocol_error_unable_to_access)));
                 return TRUE;
             }
             if (Dm.@in(lock_access, computer?.stored_id?.access))
                 locked = Dm.truthy(locked) ? FALSE : TRUE;
             else
-                to_chat(usr, span_boldwarning(I18n.T("Unauthorized Access. Please insert research ID card.")));
+                to_chat(usr, span_boldwarning(I18n.T(Tx.unauthorized_access_please_insert_resear)));
             return TRUE;
         }
         else if (Dm.eq(action, "researchNode"))
@@ -139,7 +140,7 @@ public partial class datum_computer_file_program_science : datum_computer_file_p
     {
         if (stored_research == null || !Dm.truthy(stored_research.available_nodes[node_path]) || Dm.truthy(stored_research.researched_nodes[node_path]))
         {
-            await computer.say(I18n.T("Node enqueue failed: Either no techweb is found, node is already researched or is not available!"));
+            await computer.say(I18n.T(Tx.node_enqueue_failed_either_no_techweb_is));
             return FALSE;
         }
         stored_research.enqueue_node(node_path, user);
@@ -151,7 +152,7 @@ public partial class datum_computer_file_program_science : datum_computer_file_p
     {
         if (stored_research == null || !Dm.truthy(stored_research.available_nodes[node_path]) || Dm.truthy(stored_research.researched_nodes[node_path]))
         {
-            await computer.say(I18n.T("Node dequeue failed: Either no techweb is found, node is already researched or is not available!"));
+            await computer.say(I18n.T(Tx.node_dequeue_failed_either_no_techweb_is));
             return FALSE;
         }
         stored_research.dequeue_node(node_path, user);
@@ -163,37 +164,37 @@ public partial class datum_computer_file_program_science : datum_computer_file_p
     {
         if (stored_research == null)
         {
-            await computer.say(I18n.T("Node unlock failed: No techweb found!"));
+            await computer.say(I18n.T(Tx.node_unlock_failed_no_techweb_found));
             return FALSE;
         }
         if (!Dm.truthy(stored_research.available_nodes[node_path]))
         {
-            await computer.say(I18n.T("Node unlock failed: Node is not available!"));
+            await computer.say(I18n.T(Tx.node_unlock_failed_node_is_not_available));
             return FALSE;
         }
         if (Dm.truthy(stored_research.researched_nodes[node_path]))
         {
-            await computer.say(I18n.T("Node unlock failed: Node is already researched!"));
+            await computer.say(I18n.T(Tx.node_unlock_failed_node_is_already_resea));
             return FALSE;
         }
 
         datum_techweb_node unlocked_node = SSresearch.techweb_nodes[node_path] as datum_techweb_node;
         if (unlocked_node == null)
         {
-            await computer.say(I18n.T("Node unlock failed: Unknown error."));
+            await computer.say(I18n.T(Tx.node_unlock_failed_unknown_error));
             return FALSE;
         }
 
         DmList price = unlocked_node.get_price(stored_research);
         if (!stored_research.can_afford(price))
         {
-            await computer.say(I18n.T("Not enough research points..."));
+            await computer.say(I18n.T(Tx.not_enough_research_points));
             return FALSE;
         }
 
         if (!await stored_research.research_node(unlocked_node, research_source: computer))
         {
-            await computer.say(I18n.T("Failed to research node: Internal database error!"));
+            await computer.say(I18n.T(Tx.failed_to_research_node_internal_databas));
             return FALSE;
         }
 
@@ -201,7 +202,7 @@ public partial class datum_computer_file_program_science : datum_computer_file_p
         if (stored_research is datum_techweb_science)
             SSblackbox.record_feedback("associative", "science_techweb_unlock", 1, Dm.list(Dm.kv("path", Dm.text("[]", node_path)), Dm.kv("name", unlocked_node.display_name), Dm.kv("price", Dm.text("[]", json_encode(price))), Dm.kv("time", ISOtime())));
 
-        await computer.say(I18n.T("Successfully researched [].", unlocked_node.display_name));
+        await computer.say(I18n.T(Tx.successfully_researched, unlocked_node.display_name));
 
         object logname = "Unknown";
         if (HAS_AI_ACCESS(user))

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_under__under;
 
 namespace Anomaly.Core.Tg;
 
@@ -138,7 +139,7 @@ public partial class obj_item_clothing_under : obj_item_clothing
                 return ITEM_INTERACT_BLOCKING;
             obj_item_stack_cable_coil cabling = (obj_item_stack_cable_coil)tool;
             await cabling.use(1);
-            cabling.visible_message(span_notice(I18n.T("[] repairs the suit sensors on [] with [].", user, this, cabling)));
+            cabling.visible_message(span_notice(I18n.T(Tx.repairs_the_suit_sensors_on_with, user, this, cabling)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -150,10 +151,10 @@ public partial class obj_item_clothing_under : obj_item_clothing
             // gaps CL1 (D333): installing a suit sensor
             if (has_sensor != NO_SENSORS)
             {
-                balloon_alert(user, I18n.T("already has sensors!"));
+                balloon_alert(user, I18n.T(Tx.already_has_sensors));
                 return ITEM_INTERACT_BLOCKING;
             }
-            balloon_alert(user, I18n.T("installing sensors..."));
+            balloon_alert(user, I18n.T(Tx.installing_sensors));
             if (!Dm.truthy(await do_after(user, 5 * SECONDS, this)))
                 return ITEM_INTERACT_BLOCKING;
             obj_item_suit_sensor sensor = (obj_item_suit_sensor)tool;
@@ -165,7 +166,7 @@ public partial class obj_item_clothing_under : obj_item_clothing
                 set_sensor_mode(sensor.sensor_mode);
             }
             qdel(tool);
-            balloon_alert(user, I18n.T("sensors installed"));
+            balloon_alert(user, I18n.T(Tx.sensors_installed));
             playsound(source: this, soundin: Dm.resource("sound/effects/sparks/sparks4.ogg"), vol: 50, vary: TRUE, extrarange: SHORT_RANGE_SOUND_EXTRARANGE, ignore_walls: FALSE);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -238,7 +239,7 @@ public partial class obj_item_clothing_under : obj_item_clothing
         await accessory.attach(this);
 
         if (Dm.truthy(user) && Dm.truthy(attach_message))
-            balloon_alert(user, I18n.T("accessory attached"));
+            balloon_alert(user, I18n.T(Tx.accessory_attached));
 
         update_appearance();
         return TRUE;
@@ -257,7 +258,7 @@ public partial class obj_item_clothing_under : obj_item_clothing
 
         await user.put_in_hands(popped_accessory);
         if (Dm.truthy(attach_message))
-            popped_accessory.balloon_alert(user, I18n.T("accessory removed"));
+            popped_accessory.balloon_alert(user, I18n.T(Tx.accessory_removed));
     }
 
     /// Removes the passed accesory from our accessories list
@@ -323,7 +324,7 @@ public partial class obj_item_clothing_under : obj_item_clothing
     {
         if (!Dm.truthy(LAZYLEN(attached_accessories)))
         {
-            balloon_alert(user, I18n.T("no accessories to remove!"));
+            balloon_alert(user, I18n.T(Tx.no_accessories_to_remove));
             return null;
         }
         await pop_accessory(user as mob_living);
@@ -381,17 +382,17 @@ public partial class obj_item_clothing_under : obj_item_clothing
     {
         silent ??= TRUE;
         if (has_sensor == BROKEN_SENSORS)
-            return I18n.T("<font color='#ffcc33'>Non-Functional: Repair with cable coil</font>");
+            return I18n.T(Tx.non_functional_repair_with_cable_coil);
 
         if (Dm.truthy(silent))
             return "";
 
         if (has_sensor == NO_SENSORS)
-            return I18n.T("Not Present");
+            return I18n.T(Tx.not_present);
         if (has_sensor == LOCKED_SENSORS)
-            return I18n.T("Functional, Locked");
+            return I18n.T(Tx.functional_locked);
         if (has_sensor == HAS_SENSORS)
-            return I18n.T("Functional");
+            return I18n.T(Tx.functional);
         return null;
     }
 
@@ -458,28 +459,28 @@ public partial class obj_item_clothing_under : obj_item_clothing
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(can_adjust))
-            Dm.append(ref dot, I18n.T("Alt-click on [] to wear it [].", this, adjusted == ALT_STYLE ? I18n.T("normally") : I18n.T("casually")));
+            Dm.append(ref dot, I18n.T(Tx.alt_click_on_to_wear_it, this, adjusted == ALT_STYLE ? I18n.T(Tx.normally) : I18n.T(Tx.casually)));
         if (has_sensor == BROKEN_SENSORS)
-            Dm.append(ref dot, span_warning(I18n.T("The medical sensors appear to be shorted out. You could repair it with some cabling.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.the_medical_sensors_appear_to_be_shorted)));
         else if (has_sensor > NO_SENSORS)
         {
             if (sensor_mode == SENSOR_OFF)
-                Dm.append(ref dot, I18n.T("Its sensors appear to be disabled."));
+                Dm.append(ref dot, I18n.T(Tx.its_sensors_appear_to_be_disabled));
             else if (sensor_mode == SENSOR_LIVING)
-                Dm.append(ref dot, I18n.T("Its binary life sensors appear to be enabled."));
+                Dm.append(ref dot, I18n.T(Tx.its_binary_life_sensors_appear_to_be));
             else if (sensor_mode == SENSOR_VITALS)
-                Dm.append(ref dot, I18n.T("Its vital tracker appears to be enabled."));
+                Dm.append(ref dot, I18n.T(Tx.its_vital_tracker_appears_to_be_enabled));
             else if (sensor_mode == SENSOR_COORDS)
-                Dm.append(ref dot, I18n.T("Its vital tracker and tracking beacon appear to be enabled."));
+                Dm.append(ref dot, I18n.T(Tx.its_vital_tracker_and_tracking_beacon_ap));
         }
         else
-            Dm.append(ref dot, span_tooltip(I18n.T("You can always get new suit sensors to install from a lathe."), I18n.T("It isn't equipped with medical sensors.")));
+            Dm.append(ref dot, span_tooltip(I18n.T(Tx.you_can_always_get_new_suit_sensors), I18n.T(Tx.it_isnt_equipped_with_medical_sensors)));
 
         if (Dm.truthy(LAZYLEN(attached_accessories)))
         {
             object accessories = list_accessories_with_icon(user);
-            Dm.append(ref dot, I18n.T("It has [] attached.", english_list(accessories as DmList)));
-            Dm.append(ref dot, I18n.T("Alt-Right-Click to remove [].", attached_accessories[1]));
+            Dm.append(ref dot, I18n.T(Tx.it_has_attached, english_list(accessories as DmList)));
+            Dm.append(ref dot, I18n.T(Tx.alt_right_click_to_remove, attached_accessories[1]));
         }
         return dot;
     }
@@ -516,10 +517,10 @@ public partial class obj_item_clothing_under : obj_item_clothing
     {
         if (Dm.eq(has_sensor, NO_SENSORS))
         {
-            balloon_alert(user, I18n.T("doesn't have sensors!"));
+            balloon_alert(user, I18n.T(Tx.doesnt_have_sensors));
             return ITEM_INTERACT_BLOCKING;
         }
-        balloon_alert(user, I18n.T("cutting out sensors..."));
+        balloon_alert(user, I18n.T(Tx.cutting_out_sensors));
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, this)))
             return ITEM_INTERACT_BLOCKING;
         obj_item_suit_sensor sensor = Dm.@new<obj_item_suit_sensor>(drop_location());
@@ -539,7 +540,7 @@ public partial class obj_item_clothing_under : obj_item_clothing
         if (Dm.eq(has_sensor, BROKEN_SENSORS) || Dm.eq(has_sensor, NO_SENSORS))
             return;
 
-        visible_message(span_warning(I18n.T("[]'s medical sensors short out!", this)), blind_message: span_warning(I18n.T("The [] makes an electronic sizzling sound!", this)), vision_distance: COMBAT_MESSAGE_RANGE);
+        visible_message(span_warning(I18n.T(Tx.s_medical_sensors_short_out, this)), blind_message: span_warning(I18n.T(Tx.the_makes_an_electronic_sizzling_sound, this)), vision_distance: COMBAT_MESSAGE_RANGE);
         set_has_sensor(BROKEN_SENSORS);
         sensor_malfunction();
     }
@@ -550,7 +551,7 @@ public partial class obj_item_clothing_under : obj_item_clothing
         if (!Dm.eq(has_sensor, BROKEN_SENSORS))
         {
             if (user != null)
-                balloon_alert(user, I18n.T("sensors []!", Dm.eq(has_sensor, NO_SENSORS) ? "missing" : "not broken"));
+                balloon_alert(user, I18n.T(Tx.sensors, Dm.eq(has_sensor, NO_SENSORS) ? "missing" : "not broken"));
             return FALSE;
         }
         playsound(this, Dm.resource("sound/effects/sparks/sparks4.ogg"), 100, TRUE, SHORT_RANGE_SOUND_EXTRARANGE, ignore_walls: FALSE);
@@ -600,7 +601,7 @@ public partial class obj_item_clothing_under : obj_item_clothing
 
         set_sensor_mode(pick(SENSOR_OFF, SENSOR_OFF, SENSOR_OFF, SENSOR_LIVING, SENSOR_LIVING, SENSOR_VITALS, SENSOR_VITALS, SENSOR_COORDS));
         playsound(this, Dm.resource("sound/effects/sparks/sparks3.ogg"), 75, TRUE, SHORT_RANGE_SOUND_EXTRARANGE, ignore_walls: FALSE);
-        visible_message(span_warning(I18n.T("The []'s medical sensors flash and change rapidly!", this)), blind_message: span_warning(I18n.T("The [] makes an electronic sizzling sound!", this)), vision_distance: COMBAT_MESSAGE_RANGE);
+        visible_message(span_warning(I18n.T(Tx.the_s_medical_sensors_flash_and_change, this)), blind_message: span_warning(I18n.T(Tx.the_makes_an_electronic_sizzling_sound, this)), vision_distance: COMBAT_MESSAGE_RANGE);
         return dot;
     }
 
@@ -612,7 +613,7 @@ public partial class obj_item_clothing_under : obj_item_clothing
             return null;
 
         object current_mode_text = GLOB.suit_sensor_mode_to_defines[Dm.num(sensor_mode) + 1];
-        object new_mode = await tgui_input_list(user_mob, I18n.T("Select a sensor mode"), I18n.T("Suit Sensors"), GLOB.suit_sensor_mode_to_defines, current_mode_text);
+        object new_mode = await tgui_input_list(user_mob, I18n.T(Tx.select_a_sensor_mode), I18n.T(Tx.suit_sensors), GLOB.suit_sensor_mode_to_defines, current_mode_text);
         if (new_mode == null)
             return null;
         if (!Dm.truthy(await can_toggle_sensors(user_mob)))
@@ -624,16 +625,16 @@ public partial class obj_item_clothing_under : obj_item_clothing
             switch ((int)Dm.num(sensor_mode))
             {
                 case SENSOR_OFF:
-                    to_chat(user_mob, span_notice(I18n.T("You disable your suit's remote sensing equipment.")));
+                    to_chat(user_mob, span_notice(I18n.T(Tx.you_disable_your_suits_remote_sensing_eq)));
                     break;
                 case SENSOR_LIVING:
-                    to_chat(user_mob, span_notice(I18n.T("Your suit will now only report whether you are alive or dead.")));
+                    to_chat(user_mob, span_notice(I18n.T(Tx.your_suit_will_now_only_report_whether)));
                     break;
                 case SENSOR_VITALS:
-                    to_chat(user_mob, span_notice(I18n.T("Your suit will now only report your exact vital lifesigns.")));
+                    to_chat(user_mob, span_notice(I18n.T(Tx.your_suit_will_now_only_report_your)));
                     break;
                 case SENSOR_COORDS:
-                    to_chat(user_mob, span_notice(I18n.T("Your suit will now report your exact vital lifesigns as well as your coordinate position.")));
+                    to_chat(user_mob, span_notice(I18n.T(Tx.your_suit_will_now_report_your_exact)));
                     break;
             }
         }
@@ -653,7 +654,7 @@ public partial class obj_item_clothing_under : obj_item_clothing
             return CLICK_ACTION_BLOCKING;
 
         set_sensor_mode(SENSOR_COORDS);
-        balloon_alert(user, I18n.T("set to tracking"));
+        balloon_alert(user, I18n.T(Tx.set_to_tracking));
         return CLICK_ACTION_SUCCESS;
     }
 
@@ -664,20 +665,20 @@ public partial class obj_item_clothing_under : obj_item_clothing
             return FALSE;
         if (Dm.num(get_dist(toggler, this)) > 1)
         {
-            balloon_alert(toggler, I18n.T("too far!"));
+            balloon_alert(toggler, I18n.T(Tx.too_far));
             return FALSE;
         }
 
         switch ((int)Dm.num(has_sensor))
         {
             case LOCKED_SENSORS:
-                balloon_alert(toggler, I18n.T("sensor controls locked!"));
+                balloon_alert(toggler, I18n.T(Tx.sensor_controls_locked));
                 return FALSE;
             case BROKEN_SENSORS:
-                balloon_alert(toggler, I18n.T("sensors shorted!"));
+                balloon_alert(toggler, I18n.T(Tx.sensors_shorted));
                 return FALSE;
             case NO_SENSORS:
-                balloon_alert(toggler, I18n.T("no sensors to adjust!"));
+                balloon_alert(toggler, I18n.T(Tx.no_sensors_to_adjust));
                 return FALSE;
         }
         return TRUE;
@@ -728,26 +729,26 @@ public partial class obj_item_clothing_under : obj_item_clothing
 
         if (Dm.eq(has_sensor, HAS_SENSORS) && (held_item == null || held_item == this))
         {
-            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Toggle suit sensors");
-            context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T("Set suit sensors to tracking");
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.toggle_suit_sensors);
+            context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.set_suit_sensors_to_tracking);
             changed = true;
         }
 
         if (held_item is obj_item_clothing_accessory && Dm.length(attached_accessories) < max_number_of_accessories)
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Attach accessory");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.attach_accessory);
             changed = true;
         }
 
         if (Dm.truthy(LAZYLEN(attached_accessories)))
         {
-            context[SCREENTIP_CONTEXT_ALT_RMB] = I18n.T("Remove accessory");
+            context[SCREENTIP_CONTEXT_ALT_RMB] = I18n.T(Tx.remove_accessory);
             changed = true;
         }
 
         if (Dm.eq(has_sensor, BROKEN_SENSORS) && held_item is obj_item_stack_cable_coil)
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Repair suit sensors");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.repair_suit_sensors);
             changed = true;
         }
 
@@ -755,19 +756,19 @@ public partial class obj_item_clothing_under : obj_item_clothing
         {
             if (held_item is obj_item_suit_sensor)
             {
-                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Install suit sensors");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.install_suit_sensors);
                 changed = true;
             }
         }
         else if (Dm.eq(held_item?.tool_behaviour, TOOL_WIRECUTTER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Cut suit sensors");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.cut_suit_sensors);
             changed = true;
         }
 
         if (Dm.truthy(can_adjust) && !Dm.eq(adjusted, DIGITIGRADE_STYLE))
         {
-            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Wear []", Dm.eq(adjusted, ALT_STYLE) ? I18n.T("normally") : I18n.T("casually"));
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.wear, Dm.eq(adjusted, ALT_STYLE) ? I18n.T(Tx.normally) : I18n.T(Tx.casually));
             changed = true;
         }
 
@@ -843,7 +844,7 @@ public partial class obj_item_clothing_under : obj_item_clothing
     {
         if (!Dm.truthy(can_adjust))
         {
-            balloon_alert(user, I18n.T("can't be adjusted!"));
+            balloon_alert(user, I18n.T(Tx.cant_be_adjusted));
             return CLICK_ACTION_BLOCKING;
         }
         if (!Dm.truthy(await can_use(user)))
@@ -857,7 +858,7 @@ public partial class obj_item_clothing_under : obj_item_clothing
     {
         if (!Dm.truthy(can_adjust))
         {
-            balloon_alert(usr, I18n.T("can't be adjusted!"));
+            balloon_alert(usr, I18n.T(Tx.cant_be_adjusted));
             return;
         }
         if (!Dm.truthy(await can_use(usr)))
@@ -875,9 +876,9 @@ public partial class obj_item_clothing_under : obj_item_clothing
     public virtual void rolldown()
     {
         if (Dm.truthy(toggle_jumpsuit_adjust()))
-            to_chat(usr, span_notice(I18n.T("You adjust the suit to wear it more casually.")));
+            to_chat(usr, span_notice(I18n.T(Tx.you_adjust_the_suit_to_wear_it)));
         else
-            to_chat(usr, span_notice(I18n.T("You adjust the suit back to normal.")));
+            to_chat(usr, span_notice(I18n.T(Tx.you_adjust_the_suit_back_to_normal)));
 
         update_appearance();
     }

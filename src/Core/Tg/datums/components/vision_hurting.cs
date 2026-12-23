@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_vision_hurting;
 
 
 namespace Anomaly.Core.Tg;
@@ -57,7 +58,7 @@ public partial class datum_component_vision_hurting : datum_component
             if (Dm.truthy(silent))
                 return null;
             if (SPT_PROB(50, seconds_per_tick))
-                to_chat(viewer, span_userdanger(I18n.T("[] []!", message, parent)));
+                to_chat(viewer, span_userdanger(I18n.T(Tx.text, message, parent)));
             if (SPT_PROB(20, seconds_per_tick))
             {
                 await viewer.emote("scream");

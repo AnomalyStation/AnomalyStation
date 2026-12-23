@@ -1,0 +1,12 @@
+alien-princess = alien princess
+lays-an-egg = { $a1 } lays an egg!
+p = { $a1 } ({ $a2 }P)
+you-discard = You discard { $a1 }.
+you-must-have-an-empty-hand-before = You must have an empty hand before preparing the parasite.
+you-fail-to-prepare-a-parasite = You fail to prepare a parasite.
+use-on-one-of-your-children-to = Use { $a1 } on one of your children to promote her to a Praetorian!
+you-may-only-use-this-with-your = You may only use this with your adult, non-royal children!
+you-cannot-promote-a-child-right-now = You cannot promote a child right now!
+you-have-promoted-to-a-praetorian = You have promoted { $a1 } to a Praetorian!
+begins-to-expand-twist-and-contort = { $a1 } begins to expand, twist and contort!
+the-queen-has-granted-you-a-promotion = The queen has granted you a promotion to Praetorian!

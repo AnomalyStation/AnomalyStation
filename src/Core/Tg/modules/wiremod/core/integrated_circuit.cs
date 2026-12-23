@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_core_integrated_circuit;
 
 namespace Anomaly.Core.Tg;
 
@@ -73,9 +74,9 @@ public partial class obj_item_integrated_circuit : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (cell != null)
-            Dm.append(ref dot, span_notice(I18n.T("The charge meter reads []%.", cell != null ? round(Dm.num(cell.percent()), 1) : 0)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_charge_meter_reads, cell != null ? round(Dm.num(cell.percent()), 1) : 0)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("There is no power cell installed.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_is_no_power_cell_installed)));
         return dot;
     }
 
@@ -123,7 +124,7 @@ public partial class obj_item_integrated_circuit : obj_item
         {
             if (cell != null)
             {
-                balloon_alert(user, I18n.T("there already is a cell inside!"));
+                balloon_alert(user, I18n.T(Tx.there_already_is_a_cell_inside));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -132,13 +133,13 @@ public partial class obj_item_integrated_circuit : obj_item
 
             set_cell(tool as obj_item_stock_parts_power_store);
             tool.add_fingerprint(user);
-            user.visible_message(span_notice(I18n.T("[] inserts a power cell into [].", user, this)), span_notice(I18n.T("You insert the power cell into [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.inserts_a_power_cell_into, user, this)), span_notice(I18n.T(Tx.you_insert_the_power_cell_into, this)));
             return ITEM_INTERACT_SUCCESS;
         }
 
         if (isidcard(tool))
         {
-            balloon_alert(user, I18n.T("owner id set for []", tool));
+            balloon_alert(user, I18n.T(Tx.owner_id_set_for, tool));
             owner_id = WEAKREF(tool) as datum_weakref;
             return ITEM_INTERACT_SUCCESS;
         }
@@ -151,12 +152,12 @@ public partial class obj_item_integrated_circuit : obj_item
     {
         if (cell == null)
         {
-            balloon_alert(user, I18n.T("power cell missing!"));
+            balloon_alert(user, I18n.T(Tx.power_cell_missing));
             return ITEM_INTERACT_BLOCKING;
         }
 
         tool.play_tool_sound(this);
-        user.visible_message(span_notice(I18n.T("[] unscrews the power cell from [].", user, this)), span_notice(I18n.T("You unscrew the power cell from [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.unscrews_the_power_cell_from, user, this)), span_notice(I18n.T(Tx.you_unscrew_the_power_cell_from, this)));
         await cell.forceMove(drop_location() as atom);
         set_cell(null);
         return ITEM_INTERACT_SUCCESS;
@@ -270,7 +271,7 @@ public partial class obj_item_integrated_circuit : obj_item
         {
             if (Dm.truthy(is_duplicate(to_add)))
             {
-                to_chat(user, span_danger(I18n.T("You can't insert multiple instances of this component into the same circuit!")));
+                to_chat(user, span_danger(I18n.T(Tx.you_cant_insert_multiple_instances_of_th)));
                 return FALSE;
             }
         }
@@ -637,16 +638,16 @@ public partial class obj_item_integrated_circuit : obj_item
                         if (marked_atom == null)
                             return TRUE;
                         port.set_input(marked_atom);
-                        balloon_alert(usr, I18n.T("updated []'s value to marked object.", port.name));
+                        balloon_alert(usr, I18n.T(Tx.updated_s_value_to_marked_object, port.name));
                         return TRUE;
                     }
                     if (marker.marked_atom == null)
                     {
                         port.set_input(null);
-                        await marker.say(I18n.T("Cleared port ('[]')'s value.", port.name));
+                        await marker.say(I18n.T(Tx.cleared_port_s_value, port.name));
                         return TRUE;
                     }
-                    await marker.say(I18n.T("Updated port ('[]')'s value to the marked entity.", port.name));
+                    await marker.say(I18n.T(Tx.updated_port_s_value_to_the_marked, port.name));
                     port.set_input(marker.marked_atom);
                     return TRUE;
                 }
@@ -677,7 +678,7 @@ public partial class obj_item_integrated_circuit : obj_item
                 string string_form = Dm.copytext(Dm.text("[]", value), 1, PORT_MAX_STRING_DISPLAY);
                 if (length(string_form) >= PORT_MAX_STRING_DISPLAY - 1)
                     string_form += "...";
-                balloon_alert(usr, I18n.T("[] value: []", port.name, string_form));
+                balloon_alert(usr, I18n.T(Tx.value, port.name, string_form));
                 dot = TRUE;
                 break;
             }
@@ -763,7 +764,7 @@ public partial class obj_item_integrated_circuit : obj_item
             {
                 if (setter_and_getter_count >= max_setters_and_getters)
                 {
-                    balloon_alert(usr, I18n.T("setter and getter count at maximum capacity"));
+                    balloon_alert(usr, I18n.T(Tx.setter_and_getter_count_at_maximum_capac));
                     return null;
                 }
                 Type designated_type = typeof(obj_item_circuit_component_variable_getter);
@@ -805,13 +806,13 @@ public partial class obj_item_integrated_circuit : obj_item
                     obj_machinery_component_printer printer = linked_component_printer?.resolve() as obj_machinery_component_printer;
                     if (printer == null)
                     {
-                        balloon_alert(ui.user, I18n.T("linked printer not found!"));
+                        balloon_alert(ui.user, I18n.T(Tx.linked_printer_not_found));
                         return null;
                     }
                     component = await printer.print_component(component_path, user_data: ID_DATA(usr)) as obj_item_circuit_component;
                     if (component == null)
                     {
-                        balloon_alert(ui.user, I18n.T("failed to make the component!"));
+                        balloon_alert(ui.user, I18n.T(Tx.failed_to_make_the_component));
                         return null;
                     }
                 }
@@ -854,7 +855,7 @@ public partial class obj_item_integrated_circuit : obj_item
     [SignalHandler]
     public virtual object on_atom_usb_cable_try_attach(datum source = null, obj_item_usb_cable usb_cable = null, mob user = null)
     {
-        usb_cable.balloon_alert(user, I18n.T("circuit needs to be in a compatible shell"));
+        usb_cable.balloon_alert(user, I18n.T(Tx.circuit_needs_to_be_in_a_compatible));
         return COMSIG_CANCEL_USB_CABLE_ATTACK;
     }
 

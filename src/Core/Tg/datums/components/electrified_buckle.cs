@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_electrified_buckle;
 
 namespace Anomaly.Core.Tg;
 
@@ -115,7 +116,7 @@ public partial class datum_component_electrified_buckle : datum_component
             parent_as_movable.add_overlay(requested_overlays);
         }
 
-        parent_as_movable.name = I18n.T("electrified []", Dm.initial(parent_as_movable, (atom p) => p.name));
+        parent_as_movable.name = I18n.T(Tx.electrified, Dm.initial(parent_as_movable, (atom p) => p.name));
 
         shock_damage = Dm.num(damage_on_shock);
 
@@ -247,7 +248,7 @@ public partial class datum_component_electrified_buckle : datum_component
         do_electrocution();
 
         if (Dm.truthy(print_message))
-            parent_as_movable.visible_message(span_danger(I18n.T("[] delivers a powerful shock!", parent_as_movable)), span_hear(I18n.T("You hear a deep sharp shock!")));
+            parent_as_movable.visible_message(span_danger(I18n.T(Tx.delivers_a_powerful_shock, parent_as_movable)), span_hear(I18n.T(Tx.you_hear_a_deep_sharp_shock)));
         return null;
     }
 
@@ -301,13 +302,13 @@ public partial class datum_component_electrified_buckle : datum_component
         {
             shock_on_loop = FALSE;
             STOP_PROCESSING(SSprocessing, this);
-            parent_as_movable.visible_message(span_notice(I18n.T("\\The [] emits a snap as its circuit opens, making it safe for now.", parent_as_movable)));
+            parent_as_movable.visible_message(span_notice(I18n.T(Tx.emits_a_snap_as_its_circuit_opens, parent_as_movable)));
         }
         else
         {
             shock_on_loop = TRUE;
             START_PROCESSING(SSprocessing, this);
-            parent_as_movable.visible_message(span_notice(I18n.T("You hear the sound of an electric circuit closing coming from \\the []!", parent_as_movable)));
+            parent_as_movable.visible_message(span_notice(I18n.T(Tx.you_hear_the_sound_of_an_electric, parent_as_movable)));
         }
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_equipment_kinetic_crusher_trophies_fauna;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class obj_item_crusher_trophy_watcher_wing : obj_item_crusher_tro
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_fauna.dm:16
     public override string effect_desc()
     {
-        return I18n.T("mark detonation to prevent certain creatures from using certain attacks for <b>[]</b> second\\s", bonus_value * 0.1f);
+        return I18n.T(Tx.mark_detonation_to_prevent_certain_creat, bonus_value * 0.1f);
     }
 
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_fauna.dm:19
@@ -54,7 +55,7 @@ public partial class obj_item_crusher_trophy_magma_wing : obj_item_crusher_troph
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_fauna.dm:46
     public override string effect_desc()
     {
-        return I18n.T("attacks of marked enemies to cause mark detonation");
+        return I18n.T(Tx.attacks_of_marked_enemies_to_cause_mark);
     }
 
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_fauna.dm:49
@@ -128,7 +129,7 @@ public partial class obj_item_crusher_trophy_ice_wing : obj_item_crusher_trophy
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_fauna.dm:105
     public override string effect_desc()
     {
-        return I18n.T("user to backstep [] tile\\s when detonating a mark", bonus_value);
+        return I18n.T(Tx.user_to_backstep_tile_when_detonating_a, bonus_value);
     }
 
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_fauna.dm:108
@@ -161,7 +162,7 @@ public partial class obj_item_crusher_trophy_legion_skull : obj_item_crusher_tro
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_fauna.dm:134
     public override string effect_desc()
     {
-        return I18n.T("a kinetic crusher to recharge <b>[]</b> second\\s faster", bonus_value * 0.1f);
+        return I18n.T(Tx.a_kinetic_crusher_to_recharge_second_fas, bonus_value * 0.1f);
     }
 
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_fauna.dm:137
@@ -190,7 +191,7 @@ public partial class obj_item_crusher_trophy_goliath_tentacle : obj_item_crusher
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_fauna.dm:160
     public override string effect_desc()
     {
-        return I18n.T("mark detonation to do <b>[]</b> more damage for every <b>[]</b> health you are missing", bonus_value, 1 / missing_health_ratio);
+        return I18n.T(Tx.mark_detonation_to_do_more_damage_for, bonus_value, 1 / missing_health_ratio);
     }
 
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_fauna.dm:163
@@ -215,7 +216,7 @@ public partial class obj_item_crusher_trophy_lobster_claw : obj_item_crusher_tro
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_fauna.dm:184
     public override string effect_desc()
     {
-        return I18n.T("mark detonation to briefly rebuke the target for [] second[]", bonus_value, bonus_value > 1 ? "s" : "");
+        return I18n.T(Tx.mark_detonation_to_briefly_rebuke_the_ta, bonus_value, bonus_value > 1 ? "s" : "");
     }
 
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_fauna.dm:187
@@ -238,14 +239,14 @@ public partial class obj_item_crusher_trophy_brimdemon_fang : obj_item_crusher_t
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_fauna.dm:202
     public override string effect_desc()
     {
-        return I18n.T("mark detonation to create visual and audiosensory effects at the target");
+        return I18n.T(Tx.mark_detonation_to_create_visual_and_aud);
     }
 
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_fauna.dm:205
     public override async DmTask<object> on_mark_detonation(mob_living target = null, mob_living user = null, obj_item_kinetic_crusher pkc = null)
     {
         object dot = await base.on_mark_detonation(target, user, pkc);
-        target.loc.balloon_alert_to_viewers(I18n.T("[]!", Dm.pick(comic_phrases)));
+        target.loc.balloon_alert_to_viewers(I18n.T(Tx.text, Dm.pick(comic_phrases)));
         playsound(target, Dm.resource("sound/mobs/non-humanoids/brimdemon/brimdemon_crush.ogg"), 100);
         return dot;
     }
@@ -291,7 +292,7 @@ public partial class obj_item_crusher_trophy_bileworm_spewlet : obj_item_crusher
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_fauna.dm:239
     public override string effect_desc()
     {
-        return I18n.T("mark detonation launches projectiles in cardinal directions on a 10 second cooldown. Also gives you an AOE when mining minerals");
+        return I18n.T(Tx.mark_detonation_launches_projectiles_in);
     }
 
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_fauna.dm:242
@@ -360,7 +361,7 @@ public partial class obj_item_crusher_trophy_ice_demon_cube : obj_item_crusher_t
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_fauna.dm:305
     public override string effect_desc()
     {
-        return I18n.T("mark detonation to unleash demonic ice clones upon the target");
+        return I18n.T(Tx.mark_detonation_to_unleash_demonic_ice_c);
     }
 
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_fauna.dm:308
@@ -403,7 +404,7 @@ public partial class obj_item_crusher_trophy_wolf_ear : obj_item_crusher_trophy
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_fauna.dm:338
     public override string effect_desc()
     {
-        return I18n.T("mark detonation to gain a slight speed boost temporarily");
+        return I18n.T(Tx.mark_detonation_to_gain_a_slight_speed);
     }
 
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_fauna.dm:341
@@ -422,7 +423,7 @@ public partial class obj_item_crusher_trophy_bear_paw : obj_item_crusher_trophy
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_fauna.dm:353
     public override string effect_desc()
     {
-        return I18n.T("mark detonation to attack twice if you are below half your life");
+        return I18n.T(Tx.mark_detonation_to_attack_twice_if_you);
     }
 
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_fauna.dm:356
@@ -445,7 +446,7 @@ public partial class obj_item_crusher_trophy_raptor_feather : obj_item_crusher_t
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_fauna.dm:373
     public override string effect_desc()
     {
-        return I18n.T("your shots to go through your allies");
+        return I18n.T(Tx.your_shots_to_go_through_your_allies);
     }
 
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_fauna.dm:376

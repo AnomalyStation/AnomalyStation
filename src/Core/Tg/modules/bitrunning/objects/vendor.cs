@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_objects_vendor;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,7 +52,7 @@ public partial class obj_machinery_computer_order_console_bitrunning : obj_machi
             Dm.named("manifest_can_fail", FALSE),
             Dm.named("cost_type", credit_type),
             Dm.named("can_be_cancelled", FALSE));
-        await say(I18n.T("Thank you for your purchase! It will arrive on the next cargo shuttle!"));
+        await say(I18n.T(Tx.thank_you_for_your_purchase_it_will));
         await aas_config_announce(typeof(datum_aas_config_entry_order_console), Dm.list(), this, Dm.list(radio_channel), capitalize(blackbox_key));
         Dm.append(ref SSshuttle.shopping_list, new_order);
     }

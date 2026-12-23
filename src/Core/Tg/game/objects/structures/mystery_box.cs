@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_mystery_box;
 
 namespace Anomaly.Core.Tg;
 
@@ -249,7 +250,7 @@ public partial class obj_structure_mystery_box : obj_structure
     // tg: code/game/objects/structures/mystery_box.dm:202
     public virtual void present_weapon()
     {
-        visible_message(span_notice(I18n.T("[] presents []!", this, presented_item)), vision_distance: COMBAT_MESSAGE_RANGE);
+        visible_message(span_notice(I18n.T(Tx.presents, this, presented_item)), vision_distance: COMBAT_MESSAGE_RANGE);
         box_state = MYSTERY_BOX_PRESENTING;
         box_expire_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(start_expire_offer)), MBOX_DURATION_PRESENTING, TIMER_STOPPABLE, file: "code/game/objects/structures/mystery_box.dm", line: 205);
     }
@@ -277,7 +278,7 @@ public partial class obj_structure_mystery_box : obj_structure
         _addtimer(Dm.@new<datum_callback>(this, nameof(ready_again)), MBOX_DURATION_STANDBY, file: "code/game/objects/structures/mystery_box.dm", line: 222);
         if (uses_left <= 0)
         {
-            visible_message(I18n.T("[] breaks down.", this));
+            visible_message(I18n.T(Tx.breaks_down, this));
             await deconstruct(disassembled: FALSE);
         }
     }
@@ -297,7 +298,7 @@ public partial class obj_structure_mystery_box : obj_structure
     public virtual async DmTask grant_weapon(mob_living user = null)
     {
         atom_movable instantiated_weapon = Dm.@new(presented_item.selected_path, loc) as atom_movable;
-        user.visible_message(span_notice(I18n.T("[] takes [] from [].", user, presented_item, this)), span_notice(I18n.T("You take [] from [].", presented_item, this)), vision_distance: COMBAT_MESSAGE_RANGE);
+        user.visible_message(span_notice(I18n.T(Tx.takes_from, user, presented_item, this)), span_notice(I18n.T(Tx.you_take_from, presented_item, this)), vision_distance: COMBAT_MESSAGE_RANGE);
         playsound(this, grant_sound, 70, FALSE, channel: Dm.num_or_null(current_sound_channel), falloff_exponent: 10);
         await close_box();
 
@@ -384,7 +385,7 @@ public partial class obj_structure_mystery_box_fishing : obj_structure_mystery_b
     {
         if (user.mind != null && Dm.num(minds_that_opened_us?[WEAKREF(user.mind)]) >= 3)
         {
-            to_chat(user, span_warning(I18n.T("[] refuses to open to you anymore. Perhaps you should present it to someone else...", this)));
+            to_chat(user, span_warning(I18n.T(Tx.refuses_to_open_to_you_anymore_perhaps, this)));
             return;
         }
         base.activate(user);

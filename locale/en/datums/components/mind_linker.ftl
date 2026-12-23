@@ -1,0 +1,14 @@
+your-breaks = Your { $a1 } breaks!
+you-are-now-connected-to-s = You are now connected to { $a1 }'s { $a2 }.
+you-are-no-longer-connected-to-s = You are no longer connected to { $a1 }'s { $a2 }.
+you-establish-a-allowing-you-to-link = You establish a { $a1 }, allowing you to link minds to communicate telepathically.
+you-connect-s-mind-to-your = You connect { $a1 }'s mind to your { $a2 }.
+you-feel-a-new-presence-within-s = You feel a new presence within { $a1 }'s { $a2 }.
+you-feel-someone-disconnect-from-your = You feel someone disconnect from your { $a1 }.
+you-feel-a-pressence-disappear-from-s = You feel a pressence disappear from { $a1 }'s { $a2 }.
+speech = { $a1 } Speech
+send-a-psychic-message-to-everyone-conne = Send a psychic message to everyone connected to your { $a1 }.
+enter-a-message-to-transmit = Enter a message to transmit.
+telepathy = { $a1 } Telepathy
+the-link-seems-to-have-been-severed = The link seems to have been severed.
+you-hear-a-voice-from-your = you hear a voice from your { $a1 }

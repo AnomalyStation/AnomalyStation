@@ -1,0 +1,9 @@
+you-encountered-but-could-not-understand = You encountered { $a1 } but could not understand what they want without a translator.
+encountered-willing-to-trade-for = Encountered { $a1 } willing to trade { $a2 } for { $a3 }
+you-encounter-but-cannot-understand-what = You encounter { $a1 } but cannot understand what they want without a translator.
+you-encounter-willing-to-trade-for = You encounter { $a1 } willing to trade { $a2 } for { $a3 } { $a4 }.
+times = { $a1 } times
+traded-for = Traded { $a1 } for { $a2 }.
+encountered-willing-to-customise-any-id = Encountered { $a1 } willing to customise any ID card you bring them.
+you-encounter-a-local-craftsman-willing = You encounter a local craftsman willing to customise an ID card for you, free of charge.
+let-artisan-work-on = Let artisan work on { $a1 }.

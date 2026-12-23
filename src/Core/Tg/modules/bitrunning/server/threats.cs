@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_server_threats;
 
 namespace Anomaly.Core.Tg;
 
@@ -80,7 +81,7 @@ public partial class obj_machinery_quantum_server : obj_machinery
             alert.name = "Queue Deletion";
             alert.desc = "The server is resetting. Oblivion awaits.";
 
-            to_chat(baddie, span_userdanger(I18n.T("You have been flagged for deletion! Thank you for your service.")));
+            to_chat(baddie, span_userdanger(I18n.T(Tx.you_have_been_flagged_for_deletion_thank)));
         }
     }
 
@@ -164,18 +165,18 @@ public partial class obj_machinery_quantum_server : obj_machinery
     // tg: code/modules/bitrunning/server/threats.dm:131
     public virtual async DmTask station_spawn(mob_living antag = null, obj_machinery_byteforge chosen_forge = null, turf goal_turf = null)
     {
-        antag.balloon_alert(antag, I18n.T("scanning..."));
+        antag.balloon_alert(antag, I18n.T(Tx.scanning));
         chosen_forge.setup_particles(angry: TRUE);
         obj_machinery_announcement_system aas = get_announcement_system(null, this, Dm.list(RADIO_CHANNEL_SUPPLY));
         if (aas != null)
-            await aas.broadcast(I18n.T("QUANTUM SERVER ALERT: Security breach detected. Unauthorized entry sequence in progress..."), Dm.list(RADIO_CHANNEL_SUPPLY));
+            await aas.broadcast(I18n.T(Tx.quantum_server_alert_security_breach_det), Dm.list(RADIO_CHANNEL_SUPPLY));
         SEND_SIGNAL(COMSIG_BITRUNNER_STATION_SPAWN, Dm.list(this));
 
         float timeout = 2 * SECONDS;
         if (!ishuman(antag))
         {
             if (aas != null)
-                await aas.broadcast(I18n.T("QUANTUM SERVER ALERT: Fabrication protocols have crashed unexpectedly. Please evacuate the area."), Dm.list(RADIO_CHANNEL_SUPPLY));
+                await aas.broadcast(I18n.T(Tx.quantum_server_alert_fabrication_protoco), Dm.list(RADIO_CHANNEL_SUPPLY));
             timeout = 10 * SECONDS;
         }
 
@@ -197,7 +198,7 @@ public partial class obj_machinery_quantum_server : obj_machinery
             timeout *= 5;
         }
         if (Dm.truthy(bitrunners_alive))
-            to_chat(antag, span_warning(I18n.T("[] criminals still remain here, pilfering your domain. It will be more difficult to leave until they are handled.", bitrunners_alive)));
+            to_chat(antag, span_warning(I18n.T(Tx.criminals_still_remain_here_pilfering_yo, bitrunners_alive)));
 
         timeout -= 0.5f * SECONDS;
 
@@ -226,7 +227,7 @@ public partial class obj_machinery_quantum_server : obj_machinery
         if (ishuman(antag))
             await reset_equipment(antag as mob_living_carbon_human);
         else if (aas != null)
-            await aas.broadcast(I18n.T("QUANTUM SERVER CRITICAL ALERT: Unregistered mechanical entity deployed."), Dm.list());
+            await aas.broadcast(I18n.T(Tx.quantum_server_critical_alert_unregister), Dm.list());
 
         datum_antagonist antag_datum = antag.mind?.has_antag_datum(typeof(datum_antagonist_bitrunning_glitch)) as datum_antagonist;
         if (antag_datum != null)

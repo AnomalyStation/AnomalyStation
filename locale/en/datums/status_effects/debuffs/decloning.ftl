@@ -1,0 +1,14 @@
+youve-noticed-your-body-has-begun-deform = You've noticed your body has begun deforming. This can't be good.
+controlling-your-muscles-feels-easier-no = Controlling your muscles feels easier now.
+your-body-is-growing-and-shifting-back = Your body is growing and shifting back into place.
+youre-having-a-hard-time-controlling-you = You're having a hard time controlling your muscles.
+your-body-is-giving-in = Your body is giving in.
+you-feel-some-muscles-twitching = You feel some muscles twitching.
+your-skin-feels-sandy = Your skin feels sandy.
+you-feel-your-limbs-shifting-around = You feel your limbs shifting around.
+you-are-twitching-uncontrollably = You are twitching uncontrollably.
+s-skin-turns-to-dust = { $a1 }'s skin turns to dust!
+your-skin-turns-to-dust = Your skin turns to dust!
+body-looks-a-bit-deformed = { $a1 } body looks a bit deformed.
+body-looks-very-deformed = { $a1 } body looks <b>very</b> deformed.
+body-looks-severely-deformed = { $a1 } body looks severely deformed!

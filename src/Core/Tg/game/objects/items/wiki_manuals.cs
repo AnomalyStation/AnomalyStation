@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_wiki_manuals;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class obj_item_book_manual_wiki_security_space_law : obj_item_boo
     // tg: code/game/objects/items/wiki_manuals.dm:91
     public override DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] pretends to read \\the [] intently... then promptly dies of laughter!", user, this)));
+        user.visible_message(span_suicide(I18n.T(Tx.pretends_to_read_intently_then_promptly, user, this)));
         return DmTask<object>.FromResult(OXYLOSS);
     }
 }
@@ -30,7 +31,7 @@ public partial class obj_item_book_manual_wiki_ordnance : obj_item_book_manual_w
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
         mob_living_carbon_human H = user as mob_living_carbon_human;
-        user.visible_message(span_suicide(I18n.T("[] starts dancing to the Rhumba Beat! It looks like [] trying to commit suicide!", user, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.starts_dancing_to_the_rhumba_beat_it, user, user.p_theyre())));
         playsound(loc, Dm.resource("sound/effects/spray.ogg"), 10, TRUE, -3);
         if (QDELETED(H))
             return null;

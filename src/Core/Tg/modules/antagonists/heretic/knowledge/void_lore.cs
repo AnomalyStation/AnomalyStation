@@ -9,6 +9,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_knowledge_void_lore;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,14 +21,14 @@ public static class VoidRitual
     {
         if (!isopenturf(loc))
         {
-            loc.balloon_alert(user, I18n.T("ritual failed, invalid location!"));
+            loc.balloon_alert(user, I18n.T(Tx.ritual_failed_invalid_location));
             return false;
         }
 
         var our_turf = (turf_open)loc;
         if (Dm.num(our_turf.GetTemperature()) > T0C)
         {
-            loc.balloon_alert(user, I18n.T("ritual failed, not cold enough!"));
+            loc.balloon_alert(user, I18n.T(Tx.ritual_failed_not_cold_enough));
             return false;
         }
         return true;
@@ -190,7 +191,7 @@ public partial class datum_heretic_knowledge_void_conduit : datum_heretic_knowle
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
 
-        to_chat(source, span_mansus(I18n.T("[] hums with power, but [] is not cold enough to create a conduit!", sword, target)));
+        to_chat(source, span_mansus(I18n.T(Tx.hums_with_power_but_is_not_cold, sword, target)));
         return NONE;
     }
 
@@ -198,10 +199,10 @@ public partial class datum_heretic_knowledge_void_conduit : datum_heretic_knowle
     public virtual async DmTask create_conduit(turf_open affected_turf = null, mob_living source = null, obj_item sword = null)
     {
         playsound(source, Dm.resource("sound/effects/cloth_rip.ogg"), 50, TRUE); // funny thing is, can't hear sound in a vacuum
-        to_chat(source, span_mansus(I18n.T("You plunge [] deep into [], trying to rip open a conduit to the void!", sword, affected_turf)));
+        to_chat(source, span_mansus(I18n.T(Tx.you_plunge_deep_into_trying_to_rip, sword, affected_turf)));
         source.visible_message(
-            span_hypnophrase(I18n.T("[] plunges [] [] into [] - [], a dark energy begins to flow from the site!", source, source.p_their(), sword.name, affected_turf,
-                isspaceturf(affected_turf) ? I18n.T("but instead of nothing happening") : I18n.T("contrary to what you expected"))),
+            span_hypnophrase(I18n.T(Tx.plunges_into_a_dark_energy_begins_to, source, source.p_their(), sword.name, affected_turf,
+                isspaceturf(affected_turf) ? I18n.T(Tx.but_instead_of_nothing_happening) : I18n.T(Tx.contrary_to_what_you_expected))),
             ignored_mobs: source);
         var animation = Dm.@new<obj_effect_temp_visual_void_conduit_opening>(affected_turf);
         if (!Dm.truthy(await do_after(source, 5 * SECONDS, affected_turf, extra_checks: Dm.@new<datum_callback>(this, nameof(is_valid_turf_callback), affected_turf, source, sword))))
@@ -210,9 +211,9 @@ public partial class datum_heretic_knowledge_void_conduit : datum_heretic_knowle
             _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.qdel), animation), 1 * SECONDS, file: "code/modules/antagonists/heretic/knowledge/void_lore.dm", line: 285); // QDEL_IN
             return;
         }
-        to_chat(source, span_mansus(I18n.T("The conduit opens, releasing a storm of void energy! [] shatters into a million tiny shards!", sword)));
+        to_chat(source, span_mansus(I18n.T(Tx.the_conduit_opens_releasing_a_storm_of, sword)));
         source.visible_message(
-            span_hypnophrase(I18n.T("A conduit to the void opens, releasing a storm of void energy!")),
+            span_hypnophrase(I18n.T(Tx.a_conduit_to_the_void_opens_releasing)),
             ignored_mobs: source);
         Dm.@new<obj_structure_void_conduit>(affected_turf);
         await source.dropItemToGround(sword);
@@ -359,8 +360,8 @@ public partial class datum_heretic_knowledge_ultimate_void_final : datum_heretic
             return NONE;
 
         ascended_heretic.visible_message(
-            span_danger(I18n.T("The void storm surrounding [] deflects []!", ascended_heretic, hitting_projectile)),
-            span_userdanger(I18n.T("The void storm protects you from []!", hitting_projectile)));
+            span_danger(I18n.T(Tx.the_void_storm_surrounding_deflects, ascended_heretic, hitting_projectile)),
+            span_userdanger(I18n.T(Tx.the_void_storm_protects_you_from, hitting_projectile)));
         playsound(ascended_heretic, SFX_VOID_DEFLECT, 75, TRUE);
         hitting_projectile.firer = ascended_heretic;
         if (prob(75))

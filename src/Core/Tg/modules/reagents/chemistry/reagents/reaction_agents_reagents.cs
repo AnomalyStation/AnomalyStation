@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_reagents_reaction_agents_reagents;
 
 namespace Anomaly.Core.Tg;
 
@@ -121,11 +122,11 @@ public partial class datum_reagent_reaction_agent_purity_tester : datum_reagent_
         }
         if (Dm.truthy(is_inverse))
         {
-            target.my_atom.audible_message(span_warning(I18n.T("The beaker bubbles violently as the reagent is added!")));
+            target.my_atom.audible_message(span_warning(I18n.T(Tx.the_beaker_bubbles_violently_as_the_reag)));
             playsound(target.my_atom, Dm.resource("sound/effects/chemistry/bufferadd.ogg"), 50, TRUE);
         }
         else
-            target.my_atom.audible_message(span_warning(I18n.T("The added reagent doesn't seem to do much.")));
+            target.my_atom.audible_message(span_warning(I18n.T(Tx.the_added_reagent_doesnt_seem_to_do)));
         if (!Dm.truthy(copy_only))
         {
             volume = Dm.num(volume) - Dm.num(amount);
@@ -207,11 +208,11 @@ public partial class datum_reagent_reaction_agent_inversing_buffer : datum_reage
         //audible feedback
         if (conversion_buffer < Dm.num(amount) * 10)
         {
-            target.my_atom.audible_message(span_warning(I18n.T("The beaker goes into a rolling boil as the contents begin inversing!")));
+            target.my_atom.audible_message(span_warning(I18n.T(Tx.the_beaker_goes_into_a_rolling_boil)));
             playsound(target.my_atom, Dm.resource("sound/effects/chemistry/catalyst.ogg"), 50, TRUE);
         }
         else
-            target.my_atom.audible_message(span_warning(I18n.T("The buffer fizzles with no effect.")));
+            target.my_atom.audible_message(span_warning(I18n.T(Tx.the_buffer_fizzles_with_no_effect)));
 
         //remove inversening reagent based on total buffer removed
         float volume_to_transfer = Dm.num(amount) - (Dm.num(amount) * (1 - (conversion_buffer / (Dm.num(amount) * 10))));

@@ -1,0 +1,13 @@
+you-rip-off-a-piece-of-tape = You rip off a piece of tape.
+you-could-rip-a-piece-off-by = You could rip a piece off by using an empty hand.
+is-already-coated-in = { $a1 } is already coated in { $a2 }!
+begins-wrapping-with = { $a1 } begins wrapping { $a2 } with { $a3 }.
+you-begin-wrapping-with = You begin wrapping { $a1 } with { $a2 }.
+you-turn-into-with = You turn { $a1 } into { $a2 } with { $a3 }.
+you-finish-wrapping-with = You finish wrapping { $a1 } with { $a2 }.
+text = { $a1 } { $a2 }
+is-not-damaged = { $a1 } is not damaged!
+begins-repairing-with = { $a1 } begins repairing { $a2 } with { $a3 }.
+you-begin-repairing-with = You begin repairing { $a1 } with { $a2 }.
+you-finish-repairing-with = You finish repairing { $a1 } with { $a2 }.
+cannot-be-repaired-with-duct-tape = cannot be repaired with duct tape!

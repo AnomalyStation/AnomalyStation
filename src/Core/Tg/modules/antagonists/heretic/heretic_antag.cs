@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.GlobalProcs;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_heretic_antag;
 
 namespace Anomaly.Core.Tg;
 
@@ -309,9 +310,9 @@ public partial class datum_antagonist_heretic : datum_antagonist
             return null;
         bool confirmed = Dm.eq(await tgui_alert(
             owner.current,
-            message: I18n.T("Are you sure? You will no longer be able to Ascend."),
-            title: I18n.T("Reject the call?"),
-            buttons: Dm.list(I18n.T("Yes"), I18n.T("No"))), I18n.T("Yes"));
+            message: I18n.T(Tx.are_you_sure_you_will_no_longer),
+            title: I18n.T(Tx.reject_the_call),
+            buttons: Dm.list(I18n.T(Tx.yes), I18n.T(Tx.no))), I18n.T(Tx.yes));
         if (!confirmed)
             return null;
         return await base.submit_player_objective(retain_existing, retain_escape, force);
@@ -352,7 +353,7 @@ public partial class datum_antagonist_heretic : datum_antagonist
     public override async DmTask farewell()
     {
         if (!Dm.truthy(silent) && owner.current != null)
-            to_chat(owner.current, span_userdanger(I18n.T("Your mind begins to flare as the otherwordly knowledge escapes your grasp!")));
+            to_chat(owner.current, span_userdanger(I18n.T(Tx.your_mind_begins_to_flare_as_the)));
         await base.farewell();
     }
 
@@ -415,7 +416,7 @@ public partial class datum_antagonist_heretic : datum_antagonist
     public override async DmTask<object> apply_innate_effects(mob_living mob_override = null)
     {
         mob_living our_mob = mob_override ?? owner.current as mob_living;
-        await handle_clown_mutation(our_mob, I18n.T("Ancient knowledge described to you has allowed you to overcome your clownish nature, allowing you to wield weapons without harming yourself."));
+        await handle_clown_mutation(our_mob, I18n.T(Tx.ancient_knowledge_described_to_you_has_a));
         our_mob.add_faction(FACTION_HERETIC);
         await our_mob.apply_status_effect(typeof(datum_status_effect_grouped_heretic_dreams), type);
 
@@ -470,8 +471,8 @@ public partial class datum_antagonist_heretic : datum_antagonist
             return;
         var heretic_mob = owner.current;
         unlimited_blades = TRUE;
-        to_chat(heretic_mob, span_boldwarning(I18n.T("You have gained a lot of power, the mansus will no longer allow you to break your blades, but you can now make as many as you wish.")));
-        heretic_mob.balloon_alert(heretic_mob, I18n.T("blade breaking disabled!"));
+        to_chat(heretic_mob, span_boldwarning(I18n.T(Tx.you_have_gained_a_lot_of_power)));
+        heretic_mob.balloon_alert(heretic_mob, I18n.T(Tx.blade_breaking_disabled));
         update_heretic_aura();
         // tg calls Remove on a null when the cloak was never learned (a runtime there); the port skips it
         if (Dm.locate_type(typeof(datum_action_cooldown_spell_shadow_cloak), heretic_mob.actions) is datum_action cloak)
@@ -515,9 +516,9 @@ public partial class datum_antagonist_heretic : datum_antagonist
         if (!Dm.truthy(should_show_aura()))
             return;
         var heretic_mob = owner.current;
-        string potential_string = I18n.T("[] [] crackling with a swirling green vortex of energy.", heretic_mob.p_They(), heretic_mob.p_are());
+        string potential_string = I18n.T(Tx.crackling_with_a_swirling_green_vortex_o, heretic_mob.p_They(), heretic_mob.p_are());
         if (Dm.eq(can_ascend(), HERETIC_CAN_ASCEND))
-            potential_string += " " + I18n.T("[] [] shedding [] mortal shell!", heretic_mob.p_They(), heretic_mob.p_are(), heretic_mob.p_their());
+            potential_string += " " + I18n.T(Tx.shedding_mortal_shell, heretic_mob.p_They(), heretic_mob.p_are(), heretic_mob.p_their());
         Dm.append(text as DmList, span_green(potential_string));
     }
 
@@ -576,20 +577,20 @@ public partial class datum_antagonist_heretic : datum_antagonist
         {
             if (!isopenturf(nearby_turf) || Dm.truthy(is_type_in_typecache(nearby_turf, blacklisted_rune_turfs)))
             {
-                target_turf.balloon_alert(user, I18n.T("invalid placement for rune!"));
+                target_turf.balloon_alert(user, I18n.T(Tx.invalid_placement_for_rune));
                 return;
             }
         }
 
         if (Dm.locate_type(typeof(obj_effect_heretic_rune), range(3, target_turf)) != null)
         {
-            target_turf.balloon_alert(user, I18n.T("too close to another rune!"));
+            target_turf.balloon_alert(user, I18n.T(Tx.too_close_to_another_rune));
             return;
         }
 
         if (Dm.truthy(drawing_rune))
         {
-            target_turf.balloon_alert(user, I18n.T("already drawing a rune!"));
+            target_turf.balloon_alert(user, I18n.T(Tx.already_drawing_a_rune));
             return;
         }
 
@@ -612,7 +613,7 @@ public partial class datum_antagonist_heretic : datum_antagonist
         drawing_rune = TRUE;
 
         object rune_colour = GLOB.heretic_path_to_color[heretic_path?.route ?? PATH_START];
-        target_turf.balloon_alert(user, I18n.T("drawing rune..."));
+        target_turf.balloon_alert(user, I18n.T(Tx.drawing_rune));
         obj_effect_temp_visual_drawing_heretic_rune drawing_effect;
         if (time < 10 * SECONDS)
             drawing_effect = Dm.@new<obj_effect_temp_visual_drawing_heretic_rune_fast>(target_turf, rune_colour);
@@ -621,7 +622,7 @@ public partial class datum_antagonist_heretic : datum_antagonist
 
         if (!Dm.truthy(await do_after(user, time, target_turf, extra_checks: additional_checks as datum_callback, cog_icon: null)))
         {
-            target_turf.balloon_alert(user, I18n.T("interrupted!"));
+            target_turf.balloon_alert(user, I18n.T(Tx.interrupted));
             Dm.@new<obj_effect_temp_visual_drawing_heretic_rune_fail>(target_turf, rune_colour);
             qdel(drawing_effect);
             drawing_rune = FALSE;
@@ -629,7 +630,7 @@ public partial class datum_antagonist_heretic : datum_antagonist
         }
 
         qdel(drawing_effect);
-        target_turf.balloon_alert(user, I18n.T("rune created"));
+        target_turf.balloon_alert(user, I18n.T(Tx.rune_created));
         Dm.@new<obj_effect_heretic_rune_big>(target_turf, rune_colour);
         drawing_rune = FALSE;
     }
@@ -690,7 +691,7 @@ public partial class datum_antagonist_heretic : datum_antagonist
         haunted_blade.gender_reveal(outline_color: null, ray_color: COLOR_HERETIC_GREEN);
 
         foreach (mob_living culto in Dm.each<mob_living>(invokers))
-            to_chat(culto, span_cult_large(I18n.T("\"A follower of the forgotten gods! You must be rewarded for such a valuable sacrifice.\"")));
+            to_chat(culto, span_cult_large(I18n.T(Tx.a_follower_of_the_forgotten_gods_you)));
 
         // Locate a cultist team (Is there a better way??)
         var random_cultist = pick(invokers) as mob_living;
@@ -718,7 +719,7 @@ public partial class datum_antagonist_heretic : datum_antagonist
                 if (mind.current != null)
                 {
                     Dm.output_to(mind.current, sound(Dm.resource("sound/effects/magic/clockwork/narsie_attack.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
-                    to_chat(mind.current, Dm.add(span_cult_large(span_warning(I18n.T("Arcane and forbidden knowledge floods your forges and archives. The cult has learned how to create the "))), span_cult_large(span_hypnophrase(Dm.text("[]!", result)))));
+                    to_chat(mind.current, Dm.add(span_cult_large(span_warning(I18n.T(Tx.arcane_and_forbidden_knowledge_floods_yo))), span_cult_large(span_hypnophrase(Dm.text("[]!", result)))));
                 }
             }
         }
@@ -819,7 +820,7 @@ public partial class datum_antagonist_heretic : datum_antagonist
     {
         await adjust_knowledge_points(1);
         if (!IS_UNCONSCIOUS(owner?.current))
-            to_chat(owner.current, Dm.text("[] []", span_hear(I18n.T("You hear a whisper...")), span_mansus(Dm.str(pick_list(HERETIC_INFLUENCE_FILE, "drain_message")))));
+            to_chat(owner.current, Dm.text("[] []", span_hear(I18n.T(Tx.you_hear_a_whisper)), span_mansus(Dm.str(pick_list(HERETIC_INFLUENCE_FILE, "drain_message")))));
         _addtimer(Dm.@new<datum_callback>(this, nameof(passive_influence_gain)), passive_gain_timer, file: "code/modules/antagonists/heretic/heretic_antag.dm", line: 764);
     }
 
@@ -907,14 +908,14 @@ public partial class datum_antagonist_heretic : datum_antagonist
     {
         if (admin.client?.holder == null)
         {
-            to_chat(admin, span_warning(I18n.T("You shouldn't be using this!")));
+            to_chat(admin, span_warning(I18n.T(Tx.you_shouldnt_be_using_this)));
             return;
         }
 
         var heart_knowledge = get_knowledge(typeof(datum_heretic_knowledge_living_heart)) as datum_heretic_knowledge_living_heart;
         if (heart_knowledge == null)
         {
-            to_chat(admin, span_warning(I18n.T("The heretic doesn't have a living heart knowledge for some reason. What?")));
+            to_chat(admin, span_warning(I18n.T(Tx.the_heretic_doesnt_have_a_living_heart)));
             return;
         }
 
@@ -929,20 +930,20 @@ public partial class datum_antagonist_heretic : datum_antagonist
     {
         if (admin.client?.holder == null)
         {
-            to_chat(admin, span_warning(I18n.T("You shouldn't be using this!")));
+            to_chat(admin, span_warning(I18n.T(Tx.you_shouldnt_be_using_this)));
             return;
         }
 
         if (admin.client?.holder.marked_datum is not mob_living_carbon_human new_target)
         {
-            to_chat(admin, span_warning(I18n.T("You need to mark a human to do this!")));
+            to_chat(admin, span_warning(I18n.T(Tx.you_need_to_mark_a_human_to)));
             return;
         }
 
-        if (Dm.eq(await tgui_alert(admin, I18n.T("Let them know their targets have been updated?"), I18n.T("Whispers of the Mansus"), Dm.list(I18n.T("Yes"), I18n.T("No"))), I18n.T("Yes")))
+        if (Dm.eq(await tgui_alert(admin, I18n.T(Tx.let_them_know_their_targets_have_been), I18n.T(Tx.whispers_of_the_mansus), Dm.list(I18n.T(Tx.yes), I18n.T(Tx.no))), I18n.T(Tx.yes)))
         {
-            to_chat(owner.current, span_danger(I18n.T("The Mansus has modified your targets. Go find them!")));
-            to_chat(owner.current, span_danger(I18n.T("[], the [].", new_target.real_name, (object)new_target.mind?.assigned_role?.title ?? "human")));
+            to_chat(owner.current, span_danger(I18n.T(Tx.the_mansus_has_modified_your_targets_go)));
+            to_chat(owner.current, span_danger(I18n.T(Tx.the, new_target.real_name, (object)new_target.mind?.assigned_role?.title ?? "human")));
         }
 
         add_sacrifice_target(new_target);
@@ -956,7 +957,7 @@ public partial class datum_antagonist_heretic : datum_antagonist
     {
         if (admin.client?.holder == null)
         {
-            to_chat(admin, span_warning(I18n.T("You shouldn't be using this!")));
+            to_chat(admin, span_warning(I18n.T(Tx.you_shouldnt_be_using_this)));
             return;
         }
 
@@ -964,7 +965,7 @@ public partial class datum_antagonist_heretic : datum_antagonist
         foreach (mob_living_carbon_human old_target in Dm.each<mob_living_carbon_human>(sac_targets))
             removable[old_target.name] = old_target;
 
-        object name_of_removed = await tgui_input_list(admin, I18n.T("Choose a human to remove"), I18n.T("Who to Spare"), removable);
+        object name_of_removed = await tgui_input_list(admin, I18n.T(Tx.choose_a_human_to_remove), I18n.T(Tx.who_to_spare), removable);
         if (QDELETED(this) || admin.client?.holder == null || name_of_removed == null)
             return;
         var chosen_target = removable[name_of_removed] as mob_living_carbon_human;
@@ -973,12 +974,12 @@ public partial class datum_antagonist_heretic : datum_antagonist
 
         if (!Dm.truthy(remove_sacrifice_target(chosen_target)))
         {
-            to_chat(admin, span_warning(I18n.T("Failed to remove [] from []'s sacrifice list. Perhaps they're no longer in the list anyways.", name_of_removed, owner)));
+            to_chat(admin, span_warning(I18n.T(Tx.failed_to_remove_from_s_sacrifice_list, name_of_removed, owner)));
             return;
         }
 
-        if (Dm.eq(await tgui_alert(admin, I18n.T("Let them know their targets have been updated?"), I18n.T("Whispers of the Mansus"), Dm.list(I18n.T("Yes"), I18n.T("No"))), I18n.T("Yes")))
-            to_chat(owner.current, span_danger(I18n.T("The Mansus has modified your targets.")));
+        if (Dm.eq(await tgui_alert(admin, I18n.T(Tx.let_them_know_their_targets_have_been), I18n.T(Tx.whispers_of_the_mansus), Dm.list(I18n.T(Tx.yes), I18n.T(Tx.no))), I18n.T(Tx.yes)))
+            to_chat(owner.current, span_danger(I18n.T(Tx.the_mansus_has_modified_your_targets)));
     }
 
     /**
@@ -989,11 +990,11 @@ public partial class datum_antagonist_heretic : datum_antagonist
     {
         if (admin.client?.holder == null)
         {
-            to_chat(admin, span_warning(I18n.T("You shouldn't be using this!")));
+            to_chat(admin, span_warning(I18n.T(Tx.you_shouldnt_be_using_this)));
             return;
         }
 
-        object change_num = await tgui_input_number(admin, I18n.T("Add or remove knowledge points"), I18n.T("Points"), 0, 100, -100);
+        object change_num = await tgui_input_number(admin, I18n.T(Tx.add_or_remove_knowledge_points), I18n.T(Tx.points), 0, 100, -100);
         if (!Dm.truthy(change_num) || QDELETED(this))
             return;
 
@@ -1008,13 +1009,13 @@ public partial class datum_antagonist_heretic : datum_antagonist
     {
         if (admin.client?.holder == null)
         {
-            to_chat(admin, span_warning(I18n.T("You shouldn't be using this!")));
+            to_chat(admin, span_warning(I18n.T(Tx.you_shouldnt_be_using_this)));
             return;
         }
 
         var pawn = owner.current as mob_living;
         await pawn.equip_to_slot_if_possible(Dm.@new<obj_item_clothing_neck_heretic_focus>(get_turf(pawn)), ITEM_SLOT_NECK, TRUE, TRUE);
-        to_chat(pawn, span_mansus(I18n.T("The Mansus has manifested you a focus.")));
+        to_chat(pawn, span_mansus(I18n.T(Tx.the_mansus_has_manifested_you_a_focus)));
     }
 
     // tg: code/modules/antagonists/heretic/heretic_antag.dm:912
@@ -1224,19 +1225,19 @@ public partial class datum_antagonist_heretic : datum_antagonist
     public virtual object can_ascend()
     {
         if (Dm.truthy(feast_of_owls))
-            return I18n.T("The owls have taken your right of ascension (denied ascension)."); // We sold our ambition for immediate power :/
+            return I18n.T(Tx.the_owls_have_taken_your_right_of); // We sold our ambition for immediate power :/
         if (!Dm.truthy(can_assign_self_objectives))
-            return I18n.T("The Mansus has spurned you (denied ascension).");
+            return I18n.T(Tx.the_mansus_has_spurned_you_denied_ascens);
         foreach (datum_objective must_be_done in Dm.each<datum_objective>(objectives))
         {
             if (!Dm.truthy(must_be_done.check_completion()))
-                return I18n.T("Must complete all objectives before ascending.");
+                return I18n.T(Tx.must_complete_all_objectives_before_asce);
         }
         float config_time = Dm.num(config.Get(typeof(datum_config_entry_number_minimum_ascension_time))) * MINUTES;
 
         float time_passed = STATION_TIME_PASSED();
         if (config_time >= time_passed)
-            return I18n.T("Too early, must wait [] before ascending.", DisplayTimeText(config_time - time_passed));
+            return I18n.T(Tx.too_early_must_wait_before_ascending, DisplayTimeText(config_time - time_passed));
         return HERETIC_CAN_ASCEND;
     }
 
@@ -1275,7 +1276,7 @@ public partial class datum_antagonist_heretic : datum_antagonist
                 removed_any = true;
         }
         if (removed_any)
-            to_chat(affected_mob, span_mansus(I18n.T("Your intricate rituals are distrupted by the holy water scouring your body!")));
+            to_chat(affected_mob, span_mansus(I18n.T(Tx.your_intricate_rituals_are_distrupted_by)));
         return removed_any;
     }
 }
@@ -1371,7 +1372,7 @@ public partial class datum_objective_minor_sacrifice : datum_objective
     public override void update_explanation_text()
     {
         base.update_explanation_text();
-        explanation_text = I18n.T("Sacrifice at least [] crewmembers.", target_amount);
+        explanation_text = I18n.T(Tx.sacrifice_at_least_crewmembers, target_amount);
     }
 
     // tg: code/modules/antagonists/heretic/heretic_antag.dm:1117
@@ -1426,7 +1427,7 @@ public partial class datum_objective_heretic_research : datum_objective
     public override void update_explanation_text()
     {
         base.update_explanation_text();
-        explanation_text = I18n.T("Research at least [] knowledge from the Mansus. You start with [] researched.", target_amount, GLOB.heretic_start_knowledge.len);
+        explanation_text = I18n.T(Tx.research_at_least_knowledge_from_the_man, target_amount, GLOB.heretic_start_knowledge.len);
     }
 
     // tg: code/modules/antagonists/heretic/heretic_antag.dm:1159

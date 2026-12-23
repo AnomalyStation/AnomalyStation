@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_rollertable_dock;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class obj_item_rolling_table_dock : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("The dock is [].", loaded != null ? I18n.T("loaded") : I18n.T("empty")));
+        Dm.append(ref dot, I18n.T(Tx.the_dock_is, loaded != null ? I18n.T(Tx.loaded) : I18n.T(Tx.empty)));
         return dot;
     }
 
@@ -62,10 +63,10 @@ public partial class obj_item_rolling_table_dock : obj_item
         if (loaded != null)
         {
             await loaded.forceMove(location);
-            user.visible_message(span_notice(I18n.T("[] deploys [].", user, loaded)), balloon_alert(user, I18n.T("you deploy the [].", loaded)));
+            user.visible_message(span_notice(I18n.T(Tx.deploys, user, loaded)), balloon_alert(user, I18n.T(Tx.you_deploy_the, loaded)));
             loaded = null;
         }
         else
-            balloon_alert(user, I18n.T("the dock is Empty!"));
+            balloon_alert(user, I18n.T(Tx.the_dock_is_empty));
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_head__head;
 
 namespace Anomaly.Core.Tg;
 
@@ -88,7 +89,7 @@ public partial class obj_item_clothing_head : obj_item_clothing
                 ///check if the item has NODROP
                 if (HAS_TRAIT(WH, TRAIT_NODROP))
                 {
-                    H.visible_message(span_warning(I18n.T("[] bounces off []'s []!", this, H, WH.name)), span_warning(I18n.T("[] bounces off your [], falling to the floor.", this, WH.name)));
+                    H.visible_message(span_warning(I18n.T(Tx.bounces_off_s, this, H, WH.name)), span_warning(I18n.T(Tx.bounces_off_your_falling_to_the_floor, this, WH.name)));
                     return dot;
                 }
                 ///check if the item is an actual clothing head item, since some non-clothing items can be worn
@@ -98,17 +99,17 @@ public partial class obj_item_clothing_head : obj_item_clothing
                     ///SNUG_FIT hats are immune to being knocked off
                     if (Dm.truthy(Dm.bitand(WHH.clothing_flags, SNUG_FIT)))
                     {
-                        H.visible_message(span_warning(I18n.T("[] bounces off []'s []!", this, H, WHH.name)), span_warning(I18n.T("[] bounces off your [], falling to the floor.", this, WHH.name)));
+                        H.visible_message(span_warning(I18n.T(Tx.bounces_off_s, this, H, WHH.name)), span_warning(I18n.T(Tx.bounces_off_your_falling_to_the_floor, this, WHH.name)));
                         return dot;
                     }
                 }
                 ///if the hat manages to knock something off
                 if (Dm.truthy(Waiting.NoSleep(H.dropItemToGround(WH))))
-                    H.visible_message(span_warning(I18n.T("[] knocks [] off []'s head!", this, WH, H)), span_warning(I18n.T("[] is suddenly knocked off your head by []!", WH, this)));
+                    H.visible_message(span_warning(I18n.T(Tx.knocks_off_s_head, this, WH, H)), span_warning(I18n.T(Tx.is_suddenly_knocked_off_your_head_by, WH, this)));
             }
             if (Dm.truthy(Waiting.NoSleep(H.equip_to_slot_if_possible(this, ITEM_SLOT_HEAD, 0, 1, 1))))
             {
-                H.visible_message(span_notice(I18n.T("[] lands neatly on []'s head!", this, H)), span_notice(I18n.T("[] lands perfectly onto your head!", this)));
+                H.visible_message(span_notice(I18n.T(Tx.lands_neatly_on_s_head, this, H)), span_notice(I18n.T(Tx.lands_perfectly_onto_your_head, this)));
                 Waiting.NoSleep(H.update_held_items()); //force update hands to prevent ghost sprites appearing when throw mode is on
             }
             return dot;
@@ -119,17 +120,17 @@ public partial class obj_item_clothing_head : obj_item_clothing
             obj_item worn_hat = R.hat;
             if (worn_hat != null && HAS_TRAIT(worn_hat, TRAIT_NODROP))
             {
-                R.visible_message(span_warning(I18n.T("[] bounces off [], without an effect!", this, worn_hat)), span_warning(I18n.T("[] bounces off your mighty [], falling to the floor in defeat.", this, worn_hat.name)));
+                R.visible_message(span_warning(I18n.T(Tx.bounces_off_without_an_effect, this, worn_hat)), span_warning(I18n.T(Tx.bounces_off_your_mighty_falling_to_the, this, worn_hat.name)));
                 return dot;
             }
             if (Dm.truthy(is_type_in_typecache(this, GLOB.blacklisted_borg_hats))) //hats in the borg's blacklist bounce off
             {
-                R.visible_message(span_warning(I18n.T("[] bounces off []!", this, R)), span_warning(I18n.T("[] bounces off you, falling to the floor.", this)));
+                R.visible_message(span_warning(I18n.T(Tx.bounces_off, this, R)), span_warning(I18n.T(Tx.bounces_off_you_falling_to_the_floor, this)));
                 return dot;
             }
             else
             {
-                R.visible_message(span_notice(I18n.T("[] lands neatly on top of []!", this, R)), span_notice(I18n.T("[] lands perfectly on top of you.", this)));
+                R.visible_message(span_notice(I18n.T(Tx.lands_neatly_on_top_of, this, R)), span_notice(I18n.T(Tx.lands_perfectly_on_top_of_you, this)));
                 Waiting.NoSleep(R.place_on_head(this)); //hats aren't designed to snugly fit borg heads or w/e so they'll always manage to knock eachother off
             }
         }

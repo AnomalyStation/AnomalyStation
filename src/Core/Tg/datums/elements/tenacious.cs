@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_tenacious;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,7 +41,7 @@ public partial class datum_element_tenacious : datum_element
         REMOVE_TRAIT(target, TRAIT_TENACIOUS, ELEMENT_TRAIT(type));
         mob_living_carbon_human valid_target = (mob_living_carbon_human)target;
         if (Dm.truthy(valid_target.remove_movespeed_modifier(typeof(datum_movespeed_modifier_tenacious))))
-            valid_target.balloon_alert(valid_target, I18n.T("your tenacity wears off"));
+            valid_target.balloon_alert(valid_target, I18n.T(Tx.your_tenacity_wears_off));
         return base.Detach(target, __extra);
     }
 
@@ -51,10 +52,10 @@ public partial class datum_element_tenacious : datum_element
     {
         if (Dm.eq(new_stat, SOFT_CRIT))
         {
-            target.balloon_alert(target, I18n.T("your tenacity kicks in"));
+            target.balloon_alert(target, I18n.T(Tx.your_tenacity_kicks_in));
             Waiting.NoSleep(target.add_movespeed_modifier(typeof(datum_movespeed_modifier_tenacious)));
         }
         else if (Dm.truthy(target.remove_movespeed_modifier(typeof(datum_movespeed_modifier_tenacious))))
-            target.balloon_alert(target, I18n.T("your tenacity wears off"));
+            target.balloon_alert(target, I18n.T(Tx.your_tenacity_wears_off));
     }
 }

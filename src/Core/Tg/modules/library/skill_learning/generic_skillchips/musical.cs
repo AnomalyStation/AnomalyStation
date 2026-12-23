@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_library_skill_learning_generic_skillchips_musical;
 
 namespace Anomaly.Core.Tg;
 
@@ -102,7 +103,7 @@ public partial class obj_item_skillchip_musical : obj_item_skillchip
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_tinynoticeital(I18n.T("Huh, looks like it'd fit in a skillchip adapter.")));
+        Dm.append(ref dot, span_tinynoticeital(I18n.T(Tx.huh_looks_like_itd_fit_in_a)));
         return dot;
     }
 
@@ -111,20 +112,20 @@ public partial class obj_item_skillchip_musical : obj_item_skillchip
     {
         object dot = await base.examine_more(user);
         DmList songs = Dm.list();
-        Dm.append(ref songs, I18n.T("&bull; \"The Ballad of Space Station 13\""));
-        Dm.append(ref songs, I18n.T("&bull; \"The Captain's Call\""));
-        Dm.append(ref songs, I18n.T("&bull; \"A Mime's Lament\""));
-        Dm.append(ref songs, I18n.T("&bull; \"Banned from Cargo\""));
-        Dm.append(ref songs, I18n.T("&bull; \"Botany Blues\""));
-        Dm.append(ref songs, I18n.T("&bull; \"Clown Song\""));
-        Dm.append(ref songs, I18n.T("&bull; \"Elegy to an Engineer\""));
-        Dm.append(ref songs, I18n.T("&bull; \"Medical Malpractitioner\""));
-        Dm.append(ref songs, I18n.T("&bull; \"Security Strike\""));
-        Dm.append(ref songs, I18n.T("&bull; \"Send for the Shuttle\""));
-        Dm.append(ref songs, I18n.T("&bull;  And one song scratched out..."));
+        Dm.append(ref songs, I18n.T(Tx.the_ballad_of_space_station_13));
+        Dm.append(ref songs, I18n.T(Tx.the_captains_call));
+        Dm.append(ref songs, I18n.T(Tx.a_mimes_lament));
+        Dm.append(ref songs, I18n.T(Tx.banned_from_cargo));
+        Dm.append(ref songs, I18n.T(Tx.botany_blues));
+        Dm.append(ref songs, I18n.T(Tx.clown_song));
+        Dm.append(ref songs, I18n.T(Tx.elegy_to_an_engineer));
+        Dm.append(ref songs, I18n.T(Tx.medical_malpractitioner));
+        Dm.append(ref songs, I18n.T(Tx.security_strike));
+        Dm.append(ref songs, I18n.T(Tx.send_for_the_shuttle));
+        Dm.append(ref songs, I18n.T(Tx.and_one_song_scratched_out));
 
-        Dm.append(ref dot, span_notice(I18n.T("<i>On the back of the chip, you see a list of songs:</i>")));
-        Dm.append(ref dot, span_smallnotice(I18n.T("<i>[]</i>", jointext(songs, "<br>"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.on_the_back_of_the_chip_you)));
+        Dm.append(ref dot, span_smallnotice(I18n.T(Tx.text, jointext(songs, "<br>"))));
         return dot;
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_shuttle_shuttle_consoles_syndicate;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,7 +37,7 @@ public partial class obj_machinery_computer_shuttle_syndicate : obj_machinery_co
         var board = circuit_value as obj_item_circuitboard_computer_syndicate_shuttle; // (the board instance: _machinery.cs circuit_value)
         if (board != null && Dm.truthy(board.challenge_start_time) && world.time < Dm.num(board.challenge_start_time) + SYNDICATE_CHALLENGE_TIMER)
         {
-            to_chat(user, span_warning(I18n.T("You've issued a combat challenge to the station! You've got to give them at least [] more to allow them to prepare.",
+            to_chat(user, span_warning(I18n.T(Tx.youve_issued_a_combat_challenge_to_the,
                 DisplayTimeText(Dm.num(board.challenge_start_time) + SYNDICATE_CHALLENGE_TIMER - world.time))));
             return FALSE;
         }
@@ -61,7 +62,7 @@ public partial class obj_machinery_computer_shuttle_syndicate_drop_pod : obj_mac
             return FALSE;
         if (!Dm.truthy(is_reserved_level(z)))
         {
-            to_chat(user, span_warning(I18n.T("Pods are one way!")));
+            to_chat(user, span_warning(I18n.T(Tx.pods_are_one_way)));
             return FALSE;
         }
         return TRUE;

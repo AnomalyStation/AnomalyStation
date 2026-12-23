@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_mining_weather_monitor;
 
 namespace Anomaly.Core.Tg;
 
@@ -160,9 +161,9 @@ public partial class obj_machinery_power_weather_tower : obj_machinery_power
     {
         object dot = await base.examine(user, __extra);
         if (core == null)
-            Dm.append(ref dot, span_info(I18n.T("It has a slot in which you could install a weather anomaly core.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_has_a_slot_in_which_you)));
         else
-            Dm.append(ref dot, span_info(I18n.T("It has \\a [] installed, unlocking weather control.", core)));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_has_installed_unlocking_weather_contr, core)));
         return dot;
     }
 
@@ -261,25 +262,25 @@ public partial class obj_machinery_power_weather_tower : obj_machinery_power
         {
             if (core != null)
             {
-                to_chat(user, span_warning(I18n.T("The weather core slot is already occupied.")));
+                to_chat(user, span_warning(I18n.T(Tx.the_weather_core_slot_is_already_occupie)));
                 return ITEM_INTERACT_FAILURE;
             }
 
             if (!Dm.istype(tool, typeof(obj_item_assembly_signaler_anomaly_weather)))
             {
-                to_chat(user, span_warning(I18n.T("[] probably won't do anything useful within [].", tool, this)));
+                to_chat(user, span_warning(I18n.T(Tx.probably_wont_do_anything_useful_within, tool, this)));
                 return ITEM_INTERACT_FAILURE;
             }
 
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             {
-                to_chat(user, span_warning(I18n.T("You can't seem to part ways with [].", tool)));
+                to_chat(user, span_warning(I18n.T(Tx.you_cant_seem_to_part_ways_with, tool)));
                 return ITEM_INTERACT_FAILURE;
             }
 
             core = (obj_item_assembly_signaler_anomaly_weather)tool;
             update_appearance();
-            to_chat(user, span_notice(I18n.T("You install [] into [].", tool, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_install_into, tool, this)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -409,13 +410,13 @@ public partial class obj_machinery_power_weather_tower : obj_machinery_power
         bool success = weather != null;
         if (success)
         {
-            visible_message(span_notice(I18n.T("The [] hums as it summons a [].", this, weather.name)));
+            visible_message(span_notice(I18n.T(Tx.the_hums_as_it_summons_a, this, weather.name)));
             use_core_charge(charge_amount);
             summon_weather_cd = world.time + 8 * MINUTES; // COOLDOWN_START, inline
             clear_weather_cd = world.time + 4 * MINUTES;
             if (is_station)
             {
-                notify_ghosts(I18n.T("Someone summoned weather on the station!"), this);
+                notify_ghosts(I18n.T(Tx.someone_summoned_weather_on_the_station), this);
                 log_game(Dm.text("[] summoned [] weather on the station using [] []", user != null ? key_name(user) : "Unknown", weather.name, this, AREACOORD(this)));
                 message_admins(Dm.text("[] summoned [] weather on the station using [] [].", user != null ? ADMIN_LOOKUPFLW(user) : "Unknown", weather.name, this, ADMIN_COORDJMP(this)));
             }
@@ -424,7 +425,7 @@ public partial class obj_machinery_power_weather_tower : obj_machinery_power
         }
         else
         {
-            audible_message(span_warning(I18n.T("The [] emits a frustrated buzz as nothing happens.", this)));
+            audible_message(span_warning(I18n.T(Tx.the_emits_a_frustrated_buzz_as_nothing, this)));
             summon_weather_cd = world.time + 1 * MINUTES; // COOLDOWN_START, inline
         }
 
@@ -441,7 +442,7 @@ public partial class obj_machinery_power_weather_tower : obj_machinery_power
         core.charges -= Dm.num(amount);
         if (core.charges <= 0)
         {
-            visible_message(span_boldwarning(I18n.T("[] expends all of its energy and disintegrates!", core)));
+            visible_message(span_boldwarning(I18n.T(Tx.expends_all_of_its_energy_and_disintegra, core)));
             Dm.@new<obj_effect_decal_cleanable_ash_large>(loc);
             QDEL_NULL(ref core);
         }

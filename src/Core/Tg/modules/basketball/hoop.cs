@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_basketball_hoop;
 
 namespace Anomaly.Core.Tg;
 
@@ -131,7 +132,7 @@ public partial class obj_structure_hoop : obj_structure
         animate(user, Dm.named("pixel_w", dunk_pixel_w), Dm.named("pixel_z", dunk_pixel_z), Dm.named("time", 0.5f * SECONDS), Dm.named("easing", Dm.bitor(BOUNCE_EASING, Dm.bitor(EASE_IN, EASE_OUT))), Dm.named("flags", Dm.bitor(ANIMATION_PARALLEL, ANIMATION_RELATIVE)));
         animate(Dm.named("pixel_w", -dunk_pixel_w), Dm.named("pixel_z", -dunk_pixel_z), Dm.named("time", 0.5f * SECONDS), Dm.named("flags", ANIMATION_RELATIVE));
 
-        visible_message(span_warning(I18n.T("[] dunks [] into \\the []!", user, tool, this)));
+        visible_message(span_warning(I18n.T(Tx.dunks_into, user, tool, this)));
         await user.add_mood_event("basketball", typeof(datum_mood_event_basketball_dunk));
         score(tool as obj_item_toy_basketball, user, 2);
 
@@ -154,12 +155,12 @@ public partial class obj_structure_hoop : obj_structure
         mob_living loser = (mob_living)baller.pulling;
         if (Dm.num(baller.grab_state) < GRAB_AGGRESSIVE)
         {
-            to_chat(baller, span_warning(I18n.T("You need a better grip to do that!")));
+            to_chat(baller, span_warning(I18n.T(Tx.you_need_a_better_grip_to_do)));
             return dot;
         }
         await loser.forceMove(loc as atom);
         await loser.Paralyze(100);
-        visible_message(span_danger(I18n.T("[] dunks [] into \\the []!", baller, loser, this)));
+        visible_message(span_danger(I18n.T(Tx.dunks_into, baller, loser, this)));
         playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 100, FALSE);
         await baller.adjust_stamina_loss(STAMINA_COST_DUNKING_MOB);
         await baller.stop_pulling();
@@ -169,7 +170,7 @@ public partial class obj_structure_hoop : obj_structure
     // tg: code/modules/basketball/hoop.dm:135
     public override async DmTask<object> click_ctrl(mob user = null)
     {
-        user.balloon_alert_to_viewers(I18n.T("resetting score..."));
+        user.balloon_alert_to_viewers(I18n.T(Tx.resetting_score));
         playsound(this, Dm.resource("sound/machines/locktoggle.ogg"), 50, TRUE);
         if (Dm.truthy(await do_after(user, 5 * SECONDS, target: this)))
         {
@@ -212,10 +213,10 @@ public partial class obj_structure_hoop : obj_structure
             float points = (distance > 2) ? 3 : 2;
             await thrower.add_mood_event("basketball", typeof(datum_mood_event_basketball_score));
             score(AM as obj_item_toy_basketball, thrower, points);
-            visible_message(span_warning(I18n.T("[] [] lands in [].", click_on_hoop ? I18n.T("Swish!") : "", AM, this)));
+            visible_message(span_warning(I18n.T(Tx.lands_in, click_on_hoop ? I18n.T(Tx.swish) : "", AM, this)));
         }
         else
-            visible_message(span_danger(click_on_hoop ? I18n.T("[] bounces off of []'s rim!", AM, this) : I18n.T("[] bounces off of []'s backboard!", AM, this)));
+            visible_message(span_danger(click_on_hoop ? I18n.T(Tx.bounces_off_of_s_rim, AM, this) : I18n.T(Tx.bounces_off_of_s_backboard, AM, this)));
         return null;
     }
 }
@@ -244,7 +245,7 @@ public partial class obj_structure_hoop_minigame : obj_structure_hoop
         bool is_team_hoop = !Dm.@in(baller.ckey, team_ckeys);
         if (is_team_hoop)
         {
-            baller.balloon_alert_to_viewers(I18n.T("cant score own hoop!"));
+            baller.balloon_alert_to_viewers(I18n.T(Tx.cant_score_own_hoop));
             return null;
         }
 

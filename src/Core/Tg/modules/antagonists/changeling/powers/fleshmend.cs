@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_powers_fleshmend;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,11 +24,11 @@ public partial class datum_action_changeling_fleshmend : datum_action_changeling
     {
         if (Dm.truthy(user.has_status_effect(typeof(datum_status_effect_fleshmend))))
         {
-            user.balloon_alert(user, I18n.T("already fleshmending!"));
+            user.balloon_alert(user, I18n.T(Tx.already_fleshmending));
             return null;
         }
         await base.sting_action(user, target);
-        to_chat(user, span_notice(I18n.T("We begin to heal rapidly.")));
+        to_chat(user, span_notice(I18n.T(Tx.we_begin_to_heal_rapidly)));
         await user.apply_status_effect(typeof(datum_status_effect_fleshmend));
         return TRUE;
     }

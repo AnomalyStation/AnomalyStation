@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_embedding;
 
 namespace Anomaly.Core.Tg;
 
@@ -94,9 +95,9 @@ public partial class datum_embedding : datum
     public virtual void examined_tags(obj_item source = null, mob user = null, DmList examine_list = null)
     {
         if (Dm.truthy(is_harmless()))
-            examine_list["sticky"] = I18n.T("[] looks sticky, and could probably get stuck to someone if thrown properly!", parent);
+            examine_list["sticky"] = I18n.T(Tx.looks_sticky_and_could_probably_get_stuc, parent);
         else
-            examine_list["embeddable"] = I18n.T("[] has a fine point, and could probably embed in someone if thrown properly!", parent);
+            examine_list["embeddable"] = I18n.T(Tx.has_a_fine_point_and_could_probably, parent);
     }
 
     /// Is passed victim a valid target for us to embed into?
@@ -221,8 +222,8 @@ public partial class datum_embedding : datum
         chance -= armor;
         if (chance < 0)
         {
-            victim.visible_message(span_danger(I18n.T("[] bounces off []'s armor, unable to embed!", parent, victim)),
-                span_notice(I18n.T("[] bounces off your armor, unable to embed!", parent)), vision_distance: COMBAT_MESSAGE_RANGE);
+            victim.visible_message(span_danger(I18n.T(Tx.bounces_off_s_armor_unable_to_embed, parent, victim)),
+                span_notice(I18n.T(Tx.bounces_off_your_armor_unable_to_embed, parent)), vision_distance: COMBAT_MESSAGE_RANGE);
             return FALSE;
         }
 
@@ -263,8 +264,8 @@ public partial class datum_embedding : datum
         await parent.forceMove(owner);
         RegisterSignal(parent, COMSIG_MOVABLE_MOVED, nameof(weapon_disappeared));
         RegisterSignal(parent, COMSIG_MAGIC_RECALL, nameof(magic_pull));
-        owner.visible_message(span_danger(I18n.T("[] [] []'s []!", parent, Dm.truthy(is_harmless()) ? I18n.T("sticks itself to") : I18n.T("embeds itself in"), owner, owner_limb.plaintext_zone)),
-            span_userdanger(I18n.T("[] [] your []!", parent, Dm.truthy(is_harmless()) ? I18n.T("sticks itself to") : I18n.T("embeds itself in"), owner_limb.plaintext_zone)));
+        owner.visible_message(span_danger(I18n.T(Tx.s, parent, Dm.truthy(is_harmless()) ? I18n.T(Tx.sticks_itself_to) : I18n.T(Tx.embeds_itself_in), owner, owner_limb.plaintext_zone)),
+            span_userdanger(I18n.T(Tx.your, parent, Dm.truthy(is_harmless()) ? I18n.T(Tx.sticks_itself_to) : I18n.T(Tx.embeds_itself_in), owner_limb.plaintext_zone)));
 
         float damage = Dm.num(parent.throwforce);
         if (!Dm.truthy(is_harmless(consider_stamina: TRUE)))
@@ -290,8 +291,8 @@ public partial class datum_embedding : datum
         if (damage <= 0)
             return TRUE;
 
-        object armor = owner.run_armor_check(owner_limb.body_zone, MELEE, I18n.T("Your armor has protected your [].", owner_limb.plaintext_zone),
-            I18n.T("Your armor has softened a hit to your [].", owner_limb.plaintext_zone), parent.armour_penetration,
+        object armor = owner.run_armor_check(owner_limb.body_zone, MELEE, I18n.T(Tx.your_armor_has_protected_your, owner_limb.plaintext_zone),
+            I18n.T(Tx.your_armor_has_softened_a_hit_to, owner_limb.plaintext_zone), parent.armour_penetration,
             weak_against_armour: parent.weak_against_armour);
 
         await owner.apply_damage(
@@ -397,14 +398,14 @@ public partial class datum_embedding : datum
         {
             time_taken *= RIPPING_OUT_HELP_TIME_MULTIPLIER;
             damage_mult *= RIPPING_OUT_HELP_DAMAGE_MULTIPLIER;
-            owner.visible_message(span_warning(I18n.T("[] attempts to remove [] from []'s []!", jack_the_ripper, parent, owner, owner_limb.plaintext_zone)),
-                span_userdanger(I18n.T("[] attempt to remove [] from your []!", jack_the_ripper, parent, owner_limb.plaintext_zone)), ignored_mobs: jack_the_ripper);
-            to_chat(jack_the_ripper, span_notice(I18n.T("You attempt to remove [] from []'s []...", parent, owner, owner_limb.plaintext_zone)));
+            owner.visible_message(span_warning(I18n.T(Tx.attempts_to_remove_from_s, jack_the_ripper, parent, owner, owner_limb.plaintext_zone)),
+                span_userdanger(I18n.T(Tx.attempt_to_remove_from_your, jack_the_ripper, parent, owner_limb.plaintext_zone)), ignored_mobs: jack_the_ripper);
+            to_chat(jack_the_ripper, span_notice(I18n.T(Tx.you_attempt_to_remove_from_s, parent, owner, owner_limb.plaintext_zone)));
         }
         else
         {
-            owner.visible_message(span_warning(I18n.T("[] attempts to remove [] from [] [].", owner, parent, owner.p_their(), owner_limb.plaintext_zone)),
-                span_notice(I18n.T("You attempt to remove [] from your []...", parent, owner_limb.plaintext_zone)));
+            owner.visible_message(span_warning(I18n.T(Tx.attempts_to_remove_from, owner, parent, owner.p_their(), owner_limb.plaintext_zone)),
+                span_notice(I18n.T(Tx.you_attempt_to_remove_from_your, parent, owner_limb.plaintext_zone)));
         }
 
         if (!Dm.truthy(await do_after(jack_the_ripper, time_taken, owner, extra_checks: Dm.@new<datum_callback>(this, nameof(still_in)))))
@@ -415,14 +416,14 @@ public partial class datum_embedding : datum
 
         if (jack_the_ripper == owner)
         {
-            owner.visible_message(span_notice(I18n.T("[] successfully rips [] [] of [] []!", owner, parent, Dm.truthy(is_harmless()) ? I18n.T("off") : I18n.T("out"), owner.p_their(), owner_limb.plaintext_zone)),
-                span_notice(I18n.T("You successfully remove [] from your [].", parent, owner_limb.plaintext_zone)));
+            owner.visible_message(span_notice(I18n.T(Tx.successfully_rips_of, owner, parent, Dm.truthy(is_harmless()) ? I18n.T(Tx.off) : I18n.T(Tx.@out), owner.p_their(), owner_limb.plaintext_zone)),
+                span_notice(I18n.T(Tx.you_successfully_remove_from_your, parent, owner_limb.plaintext_zone)));
         }
         else
         {
-            owner.visible_message(span_notice(I18n.T("[] successfully rips [] [] of []'s []!", jack_the_ripper, parent, Dm.truthy(is_harmless()) ? I18n.T("off") : I18n.T("out"), owner, owner_limb.plaintext_zone)),
-                span_userdanger(I18n.T("[] removes [] from your []!", jack_the_ripper, parent, owner_limb.plaintext_zone)), ignored_mobs: jack_the_ripper);
-            to_chat(jack_the_ripper, span_notice(I18n.T("You successfully remove [] from []'s [].", parent, owner, owner_limb.plaintext_zone)));
+            owner.visible_message(span_notice(I18n.T(Tx.successfully_rips_of_s, jack_the_ripper, parent, Dm.truthy(is_harmless()) ? I18n.T(Tx.off) : I18n.T(Tx.@out), owner, owner_limb.plaintext_zone)),
+                span_userdanger(I18n.T(Tx.removes_from_your, jack_the_ripper, parent, owner_limb.plaintext_zone)), ignored_mobs: jack_the_ripper);
+            to_chat(jack_the_ripper, span_notice(I18n.T(Tx.you_successfully_remove_from_s, parent, owner, owner_limb.plaintext_zone)));
         }
 
         if (!Dm.truthy(is_harmless()))
@@ -488,9 +489,9 @@ public partial class datum_embedding : datum
             damagetype: STAMINA));
 
         if (Dm.truthy(stealthy_embed))
-            to_chat(owner, span_danger(I18n.T("Something in your [] jostles and stings!", owner_limb.plaintext_zone)));
+            to_chat(owner, span_danger(I18n.T(Tx.something_in_your_jostles_and_stings, owner_limb.plaintext_zone)));
         else
-            to_chat(owner, span_userdanger(I18n.T("[] embedded in your [] jostles and stings!", parent, owner_limb.plaintext_zone)));
+            to_chat(owner, span_userdanger(I18n.T(Tx.embedded_in_your_jostles_and_stings, parent, owner_limb.plaintext_zone)));
         Waiting.NoSleep(jostle_effects());
     }
 
@@ -577,9 +578,9 @@ public partial class datum_embedding : datum
             damage: pain_stam_pct * damage,
             damagetype: STAMINA);
         if (Dm.truthy(stealthy_embed))
-            to_chat(owner, span_danger(I18n.T("Something in your [] []", owner_limb.plaintext_zone, pain_stam_pct < 1 ? I18n.T("hurts!") : I18n.T("weighs you down."))));
+            to_chat(owner, span_danger(I18n.T(Tx.something_in_your, owner_limb.plaintext_zone, pain_stam_pct < 1 ? I18n.T(Tx.hurts) : I18n.T(Tx.weighs_you_down))));
         else
-            to_chat(owner, span_userdanger(I18n.T("[] embedded in your [] []", parent, owner_limb.plaintext_zone, pain_stam_pct < 1 ? I18n.T("hurts!") : I18n.T("weighs you down."))));
+            to_chat(owner, span_userdanger(I18n.T(Tx.embedded_in_your, parent, owner_limb.plaintext_zone, pain_stam_pct < 1 ? I18n.T(Tx.hurts) : I18n.T(Tx.weighs_you_down))));
         return dot.Value;
     }
 
@@ -608,31 +609,31 @@ public partial class datum_embedding : datum
 
         if (self_pluck)
         {
-            owner.visible_message(span_danger(I18n.T("[] begins plucking [] from [] [] with []...", owner, parent, owner.p_their(), owner_limb.plaintext_zone, tool)),
-                span_notice(I18n.T("You start plucking [] from your [] with []...", parent, owner_limb.plaintext_zone, tool)), visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
+            owner.visible_message(span_danger(I18n.T(Tx.begins_plucking_from_with, owner, parent, owner.p_their(), owner_limb.plaintext_zone, tool)),
+                span_notice(I18n.T(Tx.you_start_plucking_from_your_with, parent, owner_limb.plaintext_zone, tool)), visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
         }
         else
         {
-            user.visible_message(span_danger(I18n.T("[] begins plucking [] from []'s [] with []...", user, parent, owner, owner_limb.plaintext_zone, tool)),
-                span_notice(I18n.T("You start plucking [] from []'s [] with []...", parent, owner, owner_limb.plaintext_zone, tool)), ignored_mobs: owner);
-            to_chat(owner, span_userdanger(I18n.T("[] begins plucking [] from your [] with []... ", user, parent, owner_limb.plaintext_zone, tool)));
+            user.visible_message(span_danger(I18n.T(Tx.begins_plucking_from_s_with, user, parent, owner, owner_limb.plaintext_zone, tool)),
+                span_notice(I18n.T(Tx.you_start_plucking_from_s_with, parent, owner, owner_limb.plaintext_zone, tool)), ignored_mobs: owner);
+            to_chat(owner, span_userdanger(I18n.T(Tx.begins_plucking_from_your_with, user, parent, owner_limb.plaintext_zone, tool)));
         }
 
         if (!Dm.truthy(await do_after(user, pluck_time, owner, extra_checks: Dm.@new<datum_callback>(this, nameof(still_in)))))
         {
             if (self_pluck)
-                to_chat(user, span_danger(I18n.T("You fail to pluck [] from your [].", parent, owner_limb.plaintext_zone)));
+                to_chat(user, span_danger(I18n.T(Tx.you_fail_to_pluck_from_your, parent, owner_limb.plaintext_zone)));
             else
             {
-                to_chat(user, span_danger(I18n.T("You fail to pluck [] from []'s [].", parent, owner, owner_limb.plaintext_zone)));
-                to_chat(owner, span_danger(I18n.T("[] fails to pluck [] from your [].", user, parent, owner_limb.plaintext_zone)));
+                to_chat(user, span_danger(I18n.T(Tx.you_fail_to_pluck_from_s, parent, owner, owner_limb.plaintext_zone)));
+                to_chat(owner, span_danger(I18n.T(Tx.fails_to_pluck_from_your, user, parent, owner_limb.plaintext_zone)));
             }
             return;
         }
 
         // tg passes the message as to_chat's target (no html), so BYOND shows nothing: kept as tg's
         if (self_pluck)
-            to_chat(span_notice(I18n.T("You pluck [] from your [][]", parent, owner_limb.plaintext_zone, safe_pluck ? "." : span_danger(I18n.T(", but it hurts like hell")))));
+            to_chat(span_notice(I18n.T(Tx.you_pluck_from_your, parent, owner_limb.plaintext_zone, safe_pluck ? "." : span_danger(I18n.T(Tx.but_it_hurts_like_hell)))));
 
         if (!safe_pluck)
             await damaging_removal_effect(min(self_pluck ? 1 : RIPPING_OUT_HELP_DAMAGE_MULTIPLIER, 0.4f * Dm.num(tool.w_class)));
@@ -646,8 +647,8 @@ public partial class datum_embedding : datum
     {
         if (Dm.truthy(is_harmless()))
         {
-            owner.visible_message(span_warning(I18n.T("[] falls off of []'s []!", parent, owner.name, owner_limb.plaintext_zone)),
-                span_warning(I18n.T("[] falls off of your []!", parent, owner_limb.plaintext_zone)));
+            owner.visible_message(span_warning(I18n.T(Tx.falls_off_of_s, parent, owner.name, owner_limb.plaintext_zone)),
+                span_warning(I18n.T(Tx.falls_off_of_your, parent, owner_limb.plaintext_zone)));
             await remove_embedding();
             return;
         }
@@ -665,8 +666,8 @@ public partial class datum_embedding : datum
             damage: pain_stam_pct * damage,
             damagetype: STAMINA);
 
-        owner.visible_message(span_danger(I18n.T("[] falls out of []'s []!", parent, owner.name, owner_limb.plaintext_zone)),
-            span_userdanger(I18n.T("[] falls out of your []!", parent, owner_limb.plaintext_zone)));
+        owner.visible_message(span_danger(I18n.T(Tx.falls_out_of_s, parent, owner.name, owner_limb.plaintext_zone)),
+            span_userdanger(I18n.T(Tx.falls_out_of_your, parent, owner_limb.plaintext_zone)));
         await remove_embedding();
     }
 
@@ -677,7 +678,7 @@ public partial class datum_embedding : datum
     {
         // If something moved it to their limb, its not really *disappearing*, is it?
         if (owner != null && parent.loc != owner_limb)
-            to_chat(owner, span_userdanger(I18n.T("[] that was embedded in your [] disappears!", parent, owner_limb.plaintext_zone)));
+            to_chat(owner, span_userdanger(I18n.T(Tx.that_was_embedded_in_your_disappears, parent, owner_limb.plaintext_zone)));
         Waiting.NoSleep(stop_embedding());
     }
 
@@ -704,7 +705,7 @@ public partial class datum_embedding : datum
     {
         if (Dm.truthy(is_harmless()))
         {
-            owner.visible_message(span_danger(I18n.T("[] vanishes from []'s []!", parent, owner, owner_limb.plaintext_zone)), span_userdanger(I18n.T("[] vanishes from []!", parent, owner_limb.plaintext_zone)));
+            owner.visible_message(span_danger(I18n.T(Tx.vanishes_from_s, parent, owner, owner_limb.plaintext_zone)), span_userdanger(I18n.T(Tx.vanishes_from, parent, owner_limb.plaintext_zone)));
             return;
         }
 
@@ -728,13 +729,13 @@ public partial class datum_embedding : datum
         float dist = Dm.num(get_dist(caster, owner)); //Check if the caster is close enough to yank them in
         if (dist >= 7)
         {
-            owner.visible_message(span_danger(I18n.T("[] is violently torn from []'s []!", parent, owner, owner_limb.plaintext_zone)), span_userdanger(I18n.T("[] is violently torn from your []!", parent, owner_limb.plaintext_zone)));
+            owner.visible_message(span_danger(I18n.T(Tx.is_violently_torn_from_s, parent, owner, owner_limb.plaintext_zone)), span_userdanger(I18n.T(Tx.is_violently_torn_from_your, parent, owner_limb.plaintext_zone)));
             return;
         }
 
         Waiting.NoSleep(owner.throw_at(caster, Dm.num(get_dist(owner, caster)) - 1, 1, caster));
         Waiting.NoSleep(owner.Paralyze(1 * SECONDS));
-        owner.visible_message(span_alert(I18n.T("[] is sent flying towards [] as the [] tears out of them!", owner, caster, parent)), span_alert(I18n.T("You are launched at [] as the [] tears from your body and towards their hand!", caster, parent)));
+        owner.visible_message(span_alert(I18n.T(Tx.is_sent_flying_towards_as_the_tears, owner, caster, parent)), span_alert(I18n.T(Tx.you_are_launched_at_as_the_tears, caster, parent)));
     }
 
     // tg: code/datums/embedding.dm:609

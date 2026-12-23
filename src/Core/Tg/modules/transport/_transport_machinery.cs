@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_transport__transport_machinery;
 
 namespace Anomaly.Core.Tg;
 
@@ -115,10 +116,10 @@ public partial class obj_machinery_transport : obj_machinery
         if (methods_to_fix != null)
         {
             foreach (object tool_method in Dm.each(methods_to_fix))
-                Dm.append(ref dot, span_warning(I18n.T("It needs someone to [].", EXAMINE_HINT(tool_method))));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.it_needs_someone_to, EXAMINE_HINT(tool_method))));
         }
         if (Dm.truthy(panel_open))
-            Dm.append(ref dot, span_notice(I18n.T("It can be deconstructed with a []", EXAMINE_HINT("crowbar."))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_deconstructed_with_a, EXAMINE_HINT("crowbar."))));
         return dot;
     }
 
@@ -138,15 +139,15 @@ public partial class obj_machinery_transport : obj_machinery
     // tg: code/modules/transport/_transport_machinery.dm:121
     public virtual async DmTask<object> try_fix_machine(obj_machinery_transport machine = null, mob_living user = null, obj_item tool = null)
     {
-        machine.balloon_alert(user, I18n.T("percussive maintenance..."));
+        machine.balloon_alert(user, I18n.T(Tx.percussive_maintenance));
         if (!Dm.truthy(await tool.use_tool(machine, user, 7 * SECONDS, volume: 50)))
         {
-            machine.balloon_alert(user, I18n.T("interrupted!"));
+            machine.balloon_alert(user, I18n.T(Tx.interrupted));
             return FALSE;
         }
 
         playsound(this, Dm.resource("sound/machines/synth/synth_yes.ogg"), 75, use_reverb: TRUE);
-        machine.balloon_alert(user, I18n.T("success!"));
+        machine.balloon_alert(user, I18n.T(Tx.success));
         UnregisterSignal(this, repair_signals);
         LAZYNULL(ref repair_signals);
         methods_to_fix = Dm.list();
@@ -164,13 +165,13 @@ public partial class obj_machinery_transport : obj_machinery
             return null;
         if (Dm.num(atom_integrity) >= Dm.num(max_integrity))
         {
-            balloon_alert(user, I18n.T("it doesn't need repairs!"));
+            balloon_alert(user, I18n.T(Tx.it_doesnt_need_repairs));
             return TRUE;
         }
-        balloon_alert(user, I18n.T("repairing..."));
+        balloon_alert(user, I18n.T(Tx.repairing));
         if (!Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, amount: 0, volume: 50)))
             return TRUE;
-        balloon_alert(user, I18n.T("repaired"));
+        balloon_alert(user, I18n.T(Tx.repaired));
         atom_integrity = max_integrity;
         await set_machine_stat(Dm.bitand(machine_stat, ~BROKEN));
         update_appearance();

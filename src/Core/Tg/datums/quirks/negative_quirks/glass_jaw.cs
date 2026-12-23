@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_negative_quirks_glass_jaw;
 
 namespace Anomaly.Core.Tg;
 
@@ -60,8 +61,8 @@ public partial class datum_quirk_glass_jaw : datum_quirk
             //don't display the message if little mac is already KO'd
             if (!IS_UNCONSCIOUS(source))
                 source.visible_message(
-                    span_warning(I18n.T("[] gets knocked out!", source)),
-                    span_userdanger(I18n.T("You get knocked out!")),
+                    span_warning(I18n.T(Tx.gets_knocked_out, source)),
+                    span_userdanger(I18n.T(Tx.you_get_knocked_out)),
                     vision_distance: COMBAT_MESSAGE_RANGE);
             Waiting.NoSleep(source.Unconscious(3 * SECONDS));
         }

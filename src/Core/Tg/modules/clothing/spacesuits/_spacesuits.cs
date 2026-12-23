@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_spacesuits__spacesuits;
 
 namespace Anomaly.Core.Tg;
 
@@ -84,11 +85,11 @@ public partial class obj_item_clothing_head_helmet_space : obj_item_clothing_hea
         datum_gas_mixture environment = await user.loc.return_air() as datum_gas_mixture;
         if (HAS_TRAIT(user, TRAIT_RESISTCOLD) || environment == null || Dm.num(environment.return_temperature()) >= Dm.num(user.get_body_temp_cold_damage_limit()))
         {
-            user.visible_message(span_suicide(I18n.T("[] is beating []self with \\the []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_beating_self_with_it_looks_like, user, user.p_them(), this, user.p_theyre())));
             return BRUTELOSS;
         }
-        await user.say(I18n.T("You want proof? I'll give you proof! Here's proof of what'll happen to you if you stay here with your stuff!"), forced: "space helmet suicide");
-        user.visible_message(span_suicide(I18n.T("[] is removing [] helmet to make a point! Yo, holy shit, [] dead!", user, user.p_their(), user.p_they()))); //the use of p_they() instead of p_their() here is intentional
+        await user.say(I18n.T(Tx.you_want_proof_ill_give_you_proof), forced: "space helmet suicide");
+        user.visible_message(span_suicide(I18n.T(Tx.is_removing_helmet_to_make_a_point, user, user.p_their(), user.p_they()))); //the use of p_they() instead of p_their() here is intentional
         user.adjust_bodytemperature(-300);
         await user.apply_status_effect(typeof(datum_status_effect_freon));
         if (!ishuman(user))
@@ -193,7 +194,7 @@ public partial class obj_item_clothing_suit_space : obj_item_clothing_suit
         {
             Waiting.NoSleep(toggle_spacesuit(user, FALSE));
             update_hud_icon(user);
-            to_chat(user, span_warning(I18n.T("The thermal regulator cuts off as [] runs out of charge.", cell_instance)));
+            to_chat(user, span_warning(I18n.T(Tx.the_thermal_regulator_cuts_off_as_runs, cell_instance)));
             return null;
         }
 
@@ -241,7 +242,7 @@ public partial class obj_item_clothing_suit_space : obj_item_clothing_suit
     {
         if (@interface is obj_item_inducer)
         {
-            to_chat(user, span_alert(I18n.T("Error: unable to interface with [].", @interface)));
+            to_chat(user, span_alert(I18n.T(Tx.error_unable_to_interface_with, @interface)));
             return null;
         }
         return cell_instance;
@@ -255,16 +256,16 @@ public partial class obj_item_clothing_suit_space : obj_item_clothing_suit
         dot = await base.examine(user, __extra);
         if (Dm.truthy(in_range(this, user)) || isobserver(user))
         {
-            Dm.append(ref dot, I18n.T("The thermal regulator is [] and the temperature is set to [] &deg;C ([] &deg;F)",
-                Dm.truthy(thermal_on) ? I18n.T("on") : I18n.T("off"), round(temperature_setting - T0C, 0.1f), round(temperature_setting * 1.8f - 459.67f, 0.1f)));
-            Dm.append(ref dot, I18n.T("The power meter shows [] charge remaining.", cell_instance != null ? Dm.text("[]%", round(Dm.num(cell_instance.percent()), 0.1f)) : I18n.T("!invalid!")));
+            Dm.append(ref dot, I18n.T(Tx.the_thermal_regulator_is_and_the_tempera,
+                Dm.truthy(thermal_on) ? I18n.T(Tx.on) : I18n.T(Tx.off), round(temperature_setting - T0C, 0.1f), round(temperature_setting * 1.8f - 459.67f, 0.1f)));
+            Dm.append(ref dot, I18n.T(Tx.the_power_meter_shows_charge_remaining, cell_instance != null ? Dm.text("[]%", round(Dm.num(cell_instance.percent()), 0.1f)) : I18n.T(Tx.invalid)));
             if (Dm.truthy(cell_cover_open))
             {
-                Dm.append(ref dot, I18n.T("The cell cover is open exposing the cell and setting knobs."));
+                Dm.append(ref dot, I18n.T(Tx.the_cell_cover_is_open_exposing_the));
                 if (cell_instance == null)
-                    Dm.append(ref dot, I18n.T("The slot for a cell is empty."));
+                    Dm.append(ref dot, I18n.T(Tx.the_slot_for_a_cell_is_empty));
                 else
-                    Dm.append(ref dot, I18n.T("\\The [] is firmly in place.", cell_instance));
+                    Dm.append(ref dot, I18n.T(Tx.is_firmly_in_place, cell_instance));
             }
         }
         return dot;
@@ -289,11 +290,11 @@ public partial class obj_item_clothing_suit_space : obj_item_clothing_suit
         }
 
         // input(...) as null|num: the shim's input completes with null until the UI seam (Dm.Waiting.cs, M9)
-        object deg_c = await input(user, I18n.T("What temperature would you like to set the thermal regulator to? ([]-[] degrees celcius)", range_low, range_high));
+        object deg_c = await input(user, I18n.T(Tx.what_temperature_would_you_like_to_set, range_low, range_high));
         if (Dm.truthy(deg_c) && Dm.num(deg_c) >= range_low && Dm.num(deg_c) <= range_high)
         {
             temperature_setting = round(T0C + Dm.num(deg_c), 0.1f);
-            to_chat(user, span_notice(I18n.T("You see the readout change to [] c.", deg_c)));
+            to_chat(user, span_notice(I18n.T(Tx.you_see_the_readout_change_to_c, deg_c)));
         }
         return ITEM_INTERACT_SUCCESS;
     }
@@ -307,14 +308,14 @@ public partial class obj_item_clothing_suit_space : obj_item_clothing_suit
 
         if (cell_instance != null)
         {
-            to_chat(user, span_warning(I18n.T("[] already has a cell installed.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.already_has_a_cell_installed, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             return ITEM_INTERACT_BLOCKING;
         cell_instance = tool as obj_item_stock_parts_power_store;
-        to_chat(user, span_notice(I18n.T("You successfully install \\the [] into [].", cell_instance, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_successfully_install_into, cell_instance, this)));
         update_hud_icon(user);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -355,8 +356,8 @@ public partial class obj_item_clothing_suit_space : obj_item_clothing_suit
     {
         if (!Dm.truthy(cell_cover_open) || cell_instance == null)
             return;
-        user.visible_message(span_notice(I18n.T("[] removes \\the [] from []!", user, cell_instance, this)),
-            span_notice(I18n.T("You remove [].", cell_instance)));
+        user.visible_message(span_notice(I18n.T(Tx.removes_from, user, cell_instance, this)),
+            span_notice(I18n.T(Tx.you_remove, cell_instance)));
         // tg: code/modules/clothing/spacesuits/_spacesuits.dm:285
         cell_instance.add_fingerprint(user);
         await user.put_in_hands(cell_instance);
@@ -369,7 +370,7 @@ public partial class obj_item_clothing_suit_space : obj_item_clothing_suit
     public virtual void toggle_spacesuit_cell(mob user = null)
     {
         cell_cover_open = Dm.truthy(cell_cover_open) ? FALSE : TRUE;
-        to_chat(user, span_notice(I18n.T("You [] the cell cover on \\the [].", Dm.truthy(cell_cover_open) ? I18n.T("open") : I18n.T("close"), this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_the_cell_cover_on, Dm.truthy(cell_cover_open) ? I18n.T(Tx.open) : I18n.T(Tx.close), this)));
     }
 
     /**
@@ -391,7 +392,7 @@ public partial class obj_item_clothing_suit_space : obj_item_clothing_suit
         if (!Dm.truthy(thermal_on) && (cell_instance == null || cell_instance.charge < THERMAL_REGULATOR_COST))
         {
             if (Dm.truthy(toggler))
-                to_chat(toggler, span_warning(I18n.T("The thermal regulator on [] has no charge.", this)));
+                to_chat(toggler, span_warning(I18n.T(Tx.the_thermal_regulator_on_has_no_charge, this)));
             return;
         }
 
@@ -405,9 +406,9 @@ public partial class obj_item_clothing_suit_space : obj_item_clothing_suit
         if (!Dm.truthy(toggler))
             return;
         if (Dm.truthy(manual_toggle))
-            to_chat(toggler, span_notice(I18n.T("You turn [] []'s thermal regulator.", Dm.truthy(thermal_on) ? I18n.T("on") : I18n.T("off"), this)));
+            to_chat(toggler, span_notice(I18n.T(Tx.you_turn_s_thermal_regulator, Dm.truthy(thermal_on) ? I18n.T(Tx.on) : I18n.T(Tx.off), this)));
         else
-            to_chat(toggler, span_danger(I18n.T("You feel []'s thermal regulator switch [] by itself!", this, Dm.truthy(thermal_on) ? I18n.T("on") : I18n.T("off"))));
+            to_chat(toggler, span_danger(I18n.T(Tx.you_feel_s_thermal_regulator_switch_by, this, Dm.truthy(thermal_on) ? I18n.T(Tx.on) : I18n.T(Tx.off))));
     }
 
     // zap the cell if we get hit with an emp

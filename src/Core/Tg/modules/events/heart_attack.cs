@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_heart_attack;
 
 namespace Anomaly.Core.Tg;
 
@@ -87,7 +88,7 @@ public partial class datum_round_event_heart_attack : datum_round_event
 
         if (prob(Dm.num(Dm.mul(fitness_protection_probability, 2)))) //Stuff that should "block" a heart attack rather than just deny eligibility for one goes here.
         {
-            winner.visible_message(span_warning(I18n.T("[] grunts and clutches their chest for a moment, catching [] breath.", winner, winner.p_their())), span_medal(I18n.T("Your chest lurches in pain for a brief moment, which quickly fades. You feel like you've just avoided a serious health disaster.")), span_hear(I18n.T("You hear someone's breathing sharpen for a moment, followed by a sigh of relief.")), 4);
+            winner.visible_message(span_warning(I18n.T(Tx.grunts_and_clutches_their_chest_for_a, winner, winner.p_their())), span_medal(I18n.T(Tx.your_chest_lurches_in_pain_for_a)), span_hear(I18n.T(Tx.you_hear_someones_breathing_sharpen_for)), 4);
             winner.playsound_local(get_turf(winner), Dm.resource("sound/effects/health/slowbeat.ogg"), 40, 0, channel: CHANNEL_HEARTBEAT, use_reverb: FALSE);
             await winner.Stun(3 * SECONDS);
             if (winner.client != null)

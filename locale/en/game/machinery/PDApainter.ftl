@@ -1,0 +1,10 @@
+pda = { $a1 } PDA
+id = { $a1 } ID
+nchor = { $a1 }nchor
+isnt-broken = isn't broken!
+not-enough-fuel = not enough fuel!
+repaired = repaired
+swapped = swapped
+rejected = rejected!
+this-id-card-does-not-appear-to = This ID card does not appear to be compatible with the ID Painter.
+the-trim-you-selected-could-not-be = The trim you selected could not be added to \the { $a1 }. You will need a rarer ID card to imprint that trim data.

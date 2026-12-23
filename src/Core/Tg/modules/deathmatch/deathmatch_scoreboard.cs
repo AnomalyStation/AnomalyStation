@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_deathmatch_deathmatch_scoreboard;
 
 [assembly: DmPortType(typeof(Anomaly.Core.Tg.datum_deathmatch_scoreboard))]
 
@@ -219,9 +220,9 @@ public partial class datum_deathmatch_scoreboard : datum
     private void Draw(client player, atom_movable_screen_text[] columns)
     {
         List<Score> rows = Rows();
-        var names = new System.Text.StringBuilder(Header(I18n.T("Player")));
-        var kills = new System.Text.StringBuilder(Header(I18n.T("Kills")));
-        var deaths = new System.Text.StringBuilder(Header(I18n.T("Deaths")));
+        var names = new System.Text.StringBuilder(Header(I18n.T(Tx.player)));
+        var kills = new System.Text.StringBuilder(Header(I18n.T(Tx.kills)));
+        var deaths = new System.Text.StringBuilder(Header(I18n.T(Tx.deaths)));
         foreach (Score row in rows)
         {
             bool own = row.Name == player.key;

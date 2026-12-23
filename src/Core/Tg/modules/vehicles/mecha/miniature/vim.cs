@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha_miniature_vim;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,14 +24,14 @@ public partial class obj_vehicle_sealed_mecha_vim : obj_vehicle_sealed_mecha
     {
         if (issilicon(rider))
         {
-            rider.balloon_alert(rider, I18n.T("can't fit inside!"));
+            rider.balloon_alert(rider, I18n.T(Tx.cant_fit_inside));
             return FALSE;
         }
 
         mob_living animal_or_basic = rider as mob_living;
         if (Dm.num(animal_or_basic.mob_size) > maximum_mob_size)
         {
-            rider.balloon_alert(rider, I18n.T("can't fit inside!"));
+            rider.balloon_alert(rider, I18n.T(Tx.cant_fit_inside));
             return FALSE;
         }
 

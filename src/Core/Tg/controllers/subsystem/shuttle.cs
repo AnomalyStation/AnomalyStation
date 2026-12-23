@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.controllers_subsystem_shuttle;
 
 namespace Anomaly.Core.Tg;
 
@@ -424,7 +425,7 @@ public partial class datum_controller_subsystem_shuttle : datum_controller_subsy
         call_evac_shuttle(call_reason, signal_origin);
 
         log_shuttle(Dm.text("[] has called the emergency shuttle.", key_name(user)));
-        deadchat_broadcast(I18n.T(" has called the shuttle at [].", span_name(Dm.text("[]", signal_origin?.name))), span_name(Dm.text("[]", user.real_name)), user, message_type: DEADCHAT_ANNOUNCEMENT);
+        deadchat_broadcast(I18n.T(Tx.has_called_the_shuttle_at, span_name(Dm.text("[]", signal_origin?.name))), span_name(Dm.text("[]", user.real_name)), user, message_type: DEADCHAT_ANNOUNCEMENT);
         if (Dm.truthy(call_reason))
         {
             SSblackbox.record_feedback("text", "shuttle_reason", 1, Dm.text("[]", call_reason));
@@ -506,7 +507,7 @@ public partial class datum_controller_subsystem_shuttle : datum_controller_subsy
         log_shuttle(Dm.text("[] has recalled the shuttle.", key_name(user)));
         message_admins(Dm.text("[] has recalled the shuttle.", key_name_admin(user)));
         if (!Dm.truthy(hide_origin))
-            deadchat_broadcast(I18n.T(" has recalled the shuttle from [].", span_name(Dm.text("[]", get_area_name(user, TRUE)))), span_name(Dm.text("[]", user.real_name)), user, message_type: DEADCHAT_ANNOUNCEMENT);
+            deadchat_broadcast(I18n.T(Tx.has_recalled_the_shuttle_from, span_name(Dm.text("[]", get_area_name(user, TRUE)))), span_name(Dm.text("[]", user.real_name)), user, message_type: DEADCHAT_ANNOUNCEMENT);
         return TRUE;
     }
 

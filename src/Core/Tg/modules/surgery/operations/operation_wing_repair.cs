@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_wing_repair;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,13 +24,13 @@ public partial class datum_surgery_operation_organ_fix_wings : datum_surgery_ope
     // tg: code/modules/surgery/operations/operation_wing_repair.dm:21
     public override object all_required_strings()
     {
-        return Dm.add(base.all_required_strings(), Dm.list(I18n.T("the wings must be burnt"), I18n.T("the patient must be dosed with >=5u []", Dm.initial(typeof(datum_reagent_medicine_c2_synthflesh), (datum_reagent o) => o.name))));
+        return Dm.add(base.all_required_strings(), Dm.list(I18n.T(Tx.the_wings_must_be_burnt), I18n.T(Tx.the_patient_must_be_dosed_with_5u, Dm.initial(typeof(datum_reagent_medicine_c2_synthflesh), (datum_reagent o) => o.name))));
     }
 
     // tg: code/modules/surgery/operations/operation_wing_repair.dm:24
     public override object all_blocked_strings()
     {
-        return Dm.add(base.all_blocked_strings(), Dm.list(I18n.T("if the limb has bones, they must be intact")));
+        return Dm.add(base.all_blocked_strings(), Dm.list(I18n.T(Tx.if_the_limb_has_bones_they_must)));
     }
 
     // tg: code/modules/surgery/operations/operation_wing_repair.dm:27
@@ -53,10 +54,10 @@ public partial class datum_surgery_operation_organ_fix_wings : datum_surgery_ope
         display_results(
             surgeon,
             organ.owner,
-            span_notice(I18n.T("You begin to repair []'s damaged wings...", organ.owner)),
-            span_notice(I18n.T("[] begins to repair []'s damaged wings.", surgeon, organ.owner)),
-            span_notice(I18n.T("[] begins to perform surgery on []'s damaged wings.", surgeon, organ.owner)));
-        await display_pain(organ.owner, I18n.T("Your wings sting like hell!"));
+            span_notice(I18n.T(Tx.you_begin_to_repair_s_damaged_wings, organ.owner)),
+            span_notice(I18n.T(Tx.begins_to_repair_s_damaged_wings, surgeon, organ.owner)),
+            span_notice(I18n.T(Tx.begins_to_perform_surgery_on_s_damaged, surgeon, organ.owner)));
+        await display_pain(organ.owner, I18n.T(Tx.your_wings_sting_like_hell));
     }
 
     // tg: code/modules/surgery/operations/operation_wing_repair.dm:47
@@ -66,10 +67,10 @@ public partial class datum_surgery_operation_organ_fix_wings : datum_surgery_ope
         display_results(
             surgeon,
             organ.owner,
-            span_notice(I18n.T("You succeed in repairing []'s wings.", organ.owner)),
-            span_notice(I18n.T("[] successfully repairs []'s wings!", surgeon, organ.owner)),
-            span_notice(I18n.T("[] completes the surgery on []'s wings.", surgeon, organ.owner)));
-        await display_pain(organ.owner, I18n.T("You can feel your wings again!"));
+            span_notice(I18n.T(Tx.you_succeed_in_repairing_s_wings, organ.owner)),
+            span_notice(I18n.T(Tx.successfully_repairs_s_wings, surgeon, organ.owner)),
+            span_notice(I18n.T(Tx.completes_the_surgery_on_s_wings, surgeon, organ.owner)));
+        await display_pain(organ.owner, I18n.T(Tx.you_can_feel_your_wings_again));
         // heal the wings in question
         organ.heal_wings(surgeon, ALL);
 

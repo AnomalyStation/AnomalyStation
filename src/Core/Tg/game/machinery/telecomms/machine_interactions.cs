@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_telecomms_machine_interactions;
 
 namespace Anomaly.Core.Tg;
 
@@ -130,7 +131,7 @@ public partial class obj_machinery_telecomms : obj_machinery
             {
                 if (Dm.num(length(@params["value"])) > 32)
                 {
-                    to_chat(current_user, span_warning(I18n.T("Error: Machine ID too long!")));
+                    to_chat(current_user, span_warning(I18n.T(Tx.error_machine_id_too_long)));
                     playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, TRUE);
                     return dot;
                 }
@@ -148,7 +149,7 @@ public partial class obj_machinery_telecomms : obj_machinery
             {
                 if (Dm.num(length(@params["value"])) > 15)
                 {
-                    to_chat(current_user, span_warning(I18n.T("Error: Network name too long!")));
+                    to_chat(current_user, span_warning(I18n.T(Tx.error_network_name_too_long)));
                     playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, TRUE);
                     return dot;
                 }
@@ -172,7 +173,7 @@ public partial class obj_machinery_telecomms : obj_machinery
         {
             if (Dm.@in(tempfreq, banned_frequencies))
             {
-                to_chat(current_user, span_warning(I18n.T("Error: Interference preventing filtering frequency: \"[] kHz\"", tempfreq / 10)));
+                to_chat(current_user, span_warning(I18n.T(Tx.error_interference_preventing_filtering, tempfreq / 10)));
                 playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, TRUE);
             }
             else
@@ -483,7 +484,7 @@ public partial class obj_machinery_telecomms_server : obj_machinery_telecomms
             DmList info = frequency_infos[freq] as DmList;
             if (info != null)
             {
-                object new_name = await tgui_input_text(usr, I18n.T("Please enter new frequency name"), I18n.T("Modifying Frequency Information"), info["name"], MAX_NAME_LEN);
+                object new_name = await tgui_input_text(usr, I18n.T(Tx.please_enter_new_frequency_name), I18n.T(Tx.modifying_frequency_information), info["name"], MAX_NAME_LEN);
                 if (Dm.truthy(new_name))
                 {
                     foreach (DmList channel in Dm.each<DmList>(get_channels()))
@@ -496,7 +497,7 @@ public partial class obj_machinery_telecomms_server : obj_machinery_telecomms
                 // No color changing for channels with theme settings
                 if (!Dm.truthy(GLOB.freqtospan[Dm.text("[]", freq)]))
                 {
-                    object new_color = await tgui_color_picker(usr, I18n.T("Choose color for frequency"), I18n.T("Modifying Frequency Information"), info["color"]);
+                    object new_color = await tgui_color_picker(usr, I18n.T(Tx.choose_color_for_frequency), I18n.T(Tx.modifying_frequency_information), info["color"]);
                     if (Dm.truthy(new_color))
                         info["color"] = new_color;
                 }
@@ -506,13 +507,13 @@ public partial class obj_machinery_telecomms_server : obj_machinery_telecomms
         }
         else if (Dm.eq(sw__1, "add_freq_info"))
         {
-            object freq = await tgui_input_number(usr, I18n.T("Please enter frequency"), I18n.T("Adding Frequency Information"), 145.9f, 160, 120, round_value: FALSE);
+            object freq = await tgui_input_number(usr, I18n.T(Tx.please_enter_frequency), I18n.T(Tx.adding_frequency_information), 145.9f, 160, 120, round_value: FALSE);
             if (!Dm.truthy(freq))
                 return dot;
             freq = Dm.round(Dm.num(freq) * 10);
             if (!Dm.@in(freq, freq_listening))
                 return dot;
-            object name = await tgui_input_text(usr, I18n.T("Please enter frequency name"), I18n.T("Adding Frequency Information"), max_length: MAX_NAME_LEN);
+            object name = await tgui_input_text(usr, I18n.T(Tx.please_enter_frequency_name), I18n.T(Tx.adding_frequency_information), max_length: MAX_NAME_LEN);
             if (!Dm.truthy(name))
                 return dot;
 
@@ -521,7 +522,7 @@ public partial class obj_machinery_telecomms_server : obj_machinery_telecomms
                 if (Dm.eq(channel["freq"], freq) || Dm.eq(channel["name"], name))
                     return dot;
             }
-            object color = await tgui_color_picker(usr, I18n.T("Choose color for frequency"), I18n.T("Adding Frequency Information"));
+            object color = await tgui_color_picker(usr, I18n.T(Tx.choose_color_for_frequency), I18n.T(Tx.adding_frequency_information));
             if (!Dm.truthy(color))
                 return dot;
             frequency_infos[num2text(Dm.num(freq))] = Dm.list(

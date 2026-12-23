@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_buttons;
 
 namespace Anomaly.Core.Tg;
 
@@ -173,24 +174,24 @@ public partial class obj_machinery_button : obj_machinery
     {
         if (device_instance != null)
         {
-            to_chat(user, span_warning(I18n.T("The button already contains a device!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_button_already_contains_a_device)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(Dm.bitand(new_device.assembly_behavior, ASSEMBLY_FUNCTIONAL_OUTPUT)))
         {
-            to_chat(user, span_warning(I18n.T("\\The [] won't really do anything meaningful inside of the button...", new_device)));
+            to_chat(user, span_warning(I18n.T(Tx.wont_really_do_anything_meaningful_insid, new_device)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(new_device, this, silent: FALSE)))
         {
-            to_chat(user, span_warning(I18n.T("\\The [] is stuck to you!", new_device)));
+            to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_you, new_device)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         device_instance = new_device;
         if (Dm.truthy(new_device._listen_lookup?[COMSIG_ASSEMBLY_ADDED_TO_BUTTON]))
             new_device._SendSignal(COMSIG_ASSEMBLY_ADDED_TO_BUTTON, Dm.list(new_device, this, user));
-        to_chat(user, span_notice(I18n.T("You add \\the [] to the button.", new_device)));
+        to_chat(user, span_notice(I18n.T(Tx.you_add_to_the_button, new_device)));
 
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
@@ -201,12 +202,12 @@ public partial class obj_machinery_button : obj_machinery
     {
         if (board_instance != null)
         {
-            to_chat(user, span_warning(I18n.T("The button already contains a board!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_button_already_contains_a_board)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(new_board, this, silent: FALSE)))
         {
-            to_chat(user, span_warning(I18n.T("\\The [] is stuck to you!", new_board)));
+            to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_you, new_board)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -215,7 +216,7 @@ public partial class obj_machinery_button : obj_machinery
             req_one_access = board_instance.accesses;
         else
             req_access = board_instance.accesses;
-        to_chat(user, span_notice(I18n.T("You add \\the [] to the button.", new_board)));
+        to_chat(user, span_notice(I18n.T(Tx.you_add_to_the_button, new_board)));
 
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
@@ -236,7 +237,7 @@ public partial class obj_machinery_button : obj_machinery
         if (Dm.truthy(panel_open) || Dm.truthy(await allowed__proc(user)))
             return default_deconstruction_screwdriver(user, tool);
 
-        balloon_alert(user, I18n.T("access denied"));
+        balloon_alert(user, I18n.T(Tx.access_denied));
         flick_overlay_view(Dm.text("[]-overlay-error", base_icon_state), 1 * SECONDS);
         return ITEM_INTERACT_BLOCKING;
     }
@@ -246,20 +247,20 @@ public partial class obj_machinery_button : obj_machinery
     {
         if (!Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("open button first!"));
+            balloon_alert(user, I18n.T(Tx.open_button_first));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (device_instance != null || board_instance != null)
         {
-            balloon_alert(user, I18n.T("empty button first!"));
+            balloon_alert(user, I18n.T(Tx.empty_button_first));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        to_chat(user, span_notice(I18n.T("You start unsecuring the button frame...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_unsecuring_the_button_frame)));
         if (Dm.truthy(await tool.use_tool(this, user, 40, volume: 50)))
         {
-            to_chat(user, span_notice(I18n.T("You unsecure the button frame.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_unsecure_the_button_frame)));
             playsound(loc, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE); // tg: code/game/machinery/buttons.dm:197
             await deconstruct(TRUE);
         }
@@ -330,15 +331,15 @@ public partial class obj_machinery_button : obj_machinery
             if (skin == "")
             {
                 skin = "-warning";
-                to_chat(user, span_notice(I18n.T("You change the button frame's front panel to warning lines.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_change_the_button_frames_front_panel)));
             }
             else
             {
                 skin = "";
-                to_chat(user, span_notice(I18n.T("You change the button frame's front panel to default.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_change_the_button_frames_front_panel_2)));
             }
             update_appearance(UPDATE_ICON);
-            balloon_alert(user, I18n.T("style swapped"));
+            balloon_alert(user, I18n.T(Tx.style_swapped));
         }
         return null;
     }
@@ -374,7 +375,7 @@ public partial class obj_machinery_button : obj_machinery
         if (Dm.truthy(device_instance._listen_lookup?[COMSIG_ASSEMBLY_REMOVED_FROM_BUTTON]))
             device_instance._SendSignal(COMSIG_ASSEMBLY_REMOVED_FROM_BUTTON, Dm.list(device_instance, this, user));
         await user.put_in_hands(device_instance);
-        to_chat(user, span_notice(I18n.T("You remove \\the [] from the button frame.", device_instance)));
+        to_chat(user, span_notice(I18n.T(Tx.you_remove_from_the_button_frame, device_instance)));
         device_instance = null;
         update_appearance(UPDATE_ICON);
     }
@@ -383,7 +384,7 @@ public partial class obj_machinery_button : obj_machinery
     public virtual async DmTask remove_airlock_electronics(mob user = null)
     {
         await user.put_in_hands(board_instance);
-        to_chat(user, span_notice(I18n.T("You remove the board from the button frame.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_remove_the_board_from_the_button)));
         req_access = Dm.list();
         req_one_access = Dm.list();
         board_instance = null;
@@ -425,7 +426,7 @@ public partial class obj_machinery_button : obj_machinery
 
         if (!Dm.truthy(await allowed__proc(user)))
         {
-            balloon_alert(user, I18n.T("access denied"));
+            balloon_alert(user, I18n.T(Tx.access_denied));
             flick_overlay_view(Dm.text("[]-overlay-error", base_icon_state), 1 * SECONDS);
             return FALSE;
         }
@@ -453,11 +454,11 @@ public partial class obj_machinery_button : obj_machinery
         if (!Dm.truthy(panel_open))
             return dot;
         if (device_instance != null)
-            Dm.append(ref dot, span_notice(I18n.T("There is \\a [] inside, which could be removed with an <b>empty hand</b>.", device_instance)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_is_inside_which_could_be_removed, device_instance)));
         if (board_instance != null)
-            Dm.append(ref dot, span_notice(I18n.T("There is \\a [] inside, which could be removed with an <b>empty hand</b>.", board_instance)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_is_inside_which_could_be_removed, board_instance)));
         if (board_instance == null && device_instance == null)
-            Dm.append(ref dot, span_notice(I18n.T("There is nothing currently installed in \\the [].", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_is_nothing_currently_installed_in, this)));
         return dot;
     }
 

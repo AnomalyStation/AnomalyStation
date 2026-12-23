@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_rdmachines;
 
 namespace Anomaly.Core.Tg;
 
@@ -54,12 +55,12 @@ public partial class obj_machinery_rnd : obj_machinery
         if (!Dm.truthy(in_range(user, this)) && !isobserver(user))
             return dot;
 
-        Dm.append(ref dot, span_notice(I18n.T("A [] with techweb designs can be uploaded here.", EXAMINE_HINT("multitool"))));
-        Dm.append(ref dot, span_notice(I18n.T("Its maintenance panel can be [] [].", EXAMINE_HINT("screwed"), Dm.truthy(panel_open) ? "closed" : "open")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.a_with_techweb_designs_can_be_uploaded, EXAMINE_HINT("multitool"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_maintenance_panel_can_be, EXAMINE_HINT("screwed"), Dm.truthy(panel_open) ? "closed" : "open")));
         if (Dm.truthy(panel_open))
         {
-            Dm.append(ref dot, span_notice(I18n.T("Use a [] or [] to interact with wires.", EXAMINE_HINT("multitool"), EXAMINE_HINT("wirecutters"))));
-            Dm.append(ref dot, span_notice(I18n.T("The machine can be [] apart.", EXAMINE_HINT("pried"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.use_a_or_to_interact_with_wires, EXAMINE_HINT("multitool"), EXAMINE_HINT("wirecutters"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_machine_can_be_apart, EXAMINE_HINT("pried"))));
         }
         return dot;
     }

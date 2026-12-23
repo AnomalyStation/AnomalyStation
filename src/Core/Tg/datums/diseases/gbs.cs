@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_gbs;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,11 +33,11 @@ public partial class datum_disease_gbs : datum_disease
             if (SPT_PROB(2.5f, seconds_per_tick))
                 await affected_mob.emote("gasp");
             if (SPT_PROB(5, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("Your body hurts all over!")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_body_hurts_all_over)));
         }
         else if (stage == 4)
         {
-            to_chat(affected_mob, span_userdanger(I18n.T("Your body feels as if it's trying to rip itself apart!")));
+            to_chat(affected_mob, span_userdanger(I18n.T(Tx.your_body_feels_as_if_its_trying)));
             if (SPT_PROB(30, seconds_per_tick))
             {
                 affected_mob.investigate_log("has been gibbed by GBS.", INVESTIGATE_DEATHS);

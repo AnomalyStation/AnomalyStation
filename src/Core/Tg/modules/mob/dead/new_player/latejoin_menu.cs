@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_dead_new_player_latejoin_menu;
 
 namespace Anomaly.Core.Tg;
 
@@ -219,7 +220,7 @@ public partial class datum_latejoin_menu : datum
 
             if (lag_switch_measure(DISABLE_NON_OBSJOBS))
             {
-                await tgui_alert(owner, I18n.T("There is an administrative lock on entering the game for non-observers!"), "Oh No!");
+                await tgui_alert(owner, I18n.T(Tx.there_is_an_administrative_lock_on_enter), "Oh No!");
                 return TRUE;
             }
 

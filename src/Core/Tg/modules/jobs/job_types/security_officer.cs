@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_jobs_job_types_security_officer;
 
 namespace Anomaly.Core.Tg;
 
@@ -172,9 +173,9 @@ public partial class datum_job_security_officer : datum_job
         if (player_client != null)
         {
             if (Dm.truthy(department))
-                to_chat(player_client, Dm.text("<b>") + I18n.T("You have been assigned to []!", department) + Dm.text("</b>"));
+                to_chat(player_client, Dm.text("<b>") + I18n.T(Tx.you_have_been_assigned_to, department) + Dm.text("</b>"));
             else
-                to_chat(player_client, Dm.text("<b>") + I18n.T("You have not been assigned to any department. Patrol the halls and help where needed.") + Dm.text("</b>"));
+                to_chat(player_client, Dm.text("<b>") + I18n.T(Tx.you_have_not_been_assigned_to_any) + Dm.text("</b>"));
         }
 
         return department;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_attack_equip;
 
 namespace Anomaly.Core.Tg;
 
@@ -62,7 +63,7 @@ public partial class datum_element_attack_equip : datum_element
     {
         if (HAS_TRAIT(attire, TRAIT_NODROP))
         {
-            to_chat(user, span_warning(I18n.T("You can't put [] on [], it's stuck to your hand!", attire, sharp_dresser)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_put_on_its_stuck_to, attire, sharp_dresser)));
             return;
         }
         object equip_time = attire.equip_delay_other;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_masks_gasmask;
 
 namespace Anomaly.Core.Tg;
 
@@ -91,7 +92,7 @@ public partial class obj_item_clothing_mask_gas : obj_item_clothing_mask
     {
         if (cig != null)
         {
-            balloon_alert(user, I18n.T("cig in the way!"));
+            balloon_alert(user, I18n.T(Tx.cig_in_the_way));
             return FALSE;
         }
         return await base.adjust_visor(user);
@@ -102,13 +103,13 @@ public partial class obj_item_clothing_mask_gas : obj_item_clothing_mask
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (cig != null)
-            Dm.append(ref dot, span_notice(I18n.T("There is a [] jammed into the filter slot.", cig.name)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_is_a_jammed_into_the_filter, cig.name)));
         if (max_filters > 0 && cig == null)
-            Dm.append(ref dot, span_notice(I18n.T("[] has [] slot\\s for filters.", this, max_filters)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.has_slot_for_filters, this, max_filters)));
         if (Dm.num(LAZYLEN(gas_filters)) > 0)
         {
-            Dm.append(ref dot, span_notice(I18n.T("Currently there [] [] filter\\s with []% durability.", Dm.num(LAZYLEN(gas_filters)) == 1 ? "is" : "are", LAZYLEN(gas_filters), get_filter_durability())));
-            Dm.append(ref dot, span_notice(I18n.T("The filters can be removed by right-clicking with an empty hand on [].", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.currently_there_filter_with_durability, Dm.num(LAZYLEN(gas_filters)) == 1 ? "is" : "are", LAZYLEN(gas_filters), get_filter_durability())));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_filters_can_be_removed_by_right, this)));
         }
         return dot;
     }
@@ -138,13 +139,13 @@ public partial class obj_item_clothing_mask_gas : obj_item_clothing_mask
         {
             if (max_filters <= 0 || cig != null)
             {
-                balloon_alert(user, I18n.T("can't hold that!"));
+                balloon_alert(user, I18n.T(Tx.cant_hold_that));
                 return await base.item_interaction(user, tool, modifiers, __extra);
             }
 
             if (Dm.truthy(has_filter))
             {
-                balloon_alert(user, I18n.T("filters in the mask!"));
+                balloon_alert(user, I18n.T(Tx.filters_in_the_mask));
                 return await base.item_interaction(user, tool, modifiers, __extra);
             }
 
@@ -322,7 +323,7 @@ public partial class obj_item_clothing_mask_gas_clown_hat : obj_item_clothing_ma
             icon_state = Dm.str(options[choice]);
             await user.update_worn_mask();
             await update_item_action_buttons();
-            to_chat(user, span_notice(I18n.T("Your Clown Mask has now morphed into [], all praise the Honkmother!", choice)));
+            to_chat(user, span_notice(I18n.T(Tx.your_clown_mask_has_now_morphed_into, choice)));
             return TRUE;
         }
         return null;
@@ -365,7 +366,7 @@ public partial class obj_item_clothing_mask_gas_mime : obj_item_clothing_mask_ga
             icon_state = Dm.str(options[choice]);
             await user.update_worn_mask();
             await update_item_action_buttons();
-            to_chat(user, span_notice(I18n.T("Your Mime Mask has now morphed into []!", choice)));
+            to_chat(user, span_notice(I18n.T(Tx.your_mime_mask_has_now_morphed_into, choice)));
             return TRUE;
         }
         return null;
@@ -408,7 +409,7 @@ public partial class obj_item_clothing_mask_gas_tiki_mask : obj_item_clothing_ma
             icon_state = Dm.str(options[choice]);
             await user.update_worn_mask();
             await update_item_action_buttons();
-            to_chat(M, span_notice(I18n.T("The Tiki Mask has now changed into the [] Mask!", choice)));
+            to_chat(M, span_notice(I18n.T(Tx.the_tiki_mask_has_now_changed_into, choice)));
             return 1;
         }
         return null;

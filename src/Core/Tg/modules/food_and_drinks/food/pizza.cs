@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_food_pizza;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,14 +34,14 @@ public partial class obj_item_food_pizza : obj_item_food
 
         if (held_item != null && Dm.@in(held_item.tool_behaviour, cutting_tools))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Slice");
-            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Slice apart");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.slice);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.slice_apart);
             return TRUE;
         }
 
         if (Dm.truthy(sliced))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Take Slice");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.take_slice);
             return TRUE;
         }
         return dot;
@@ -52,7 +53,7 @@ public partial class obj_item_food_pizza : obj_item_food
         DmList dot = await base.examine(user, __extra) as DmList;
         if (slice_type == null || !Dm.truthy(sliced))
             return dot;
-        dot.Add(span_notice(I18n.T("You can slice this to make it possible to take out slices with an empty hand!")));
+        dot.Add(span_notice(I18n.T(Tx.you_can_slice_this_to_make_it)));
         return dot;
     }
 
@@ -67,7 +68,7 @@ public partial class obj_item_food_pizza : obj_item_food
             slice(user, tool);
             return ITEM_INTERACT_SUCCESS;
         }
-        user.visible_message(span_notice(I18n.T("[] seperates [] into individual slices with [].", user, this, tool)));
+        user.visible_message(span_notice(I18n.T(Tx.seperates_into_individual_slices_with, user, this, tool)));
         await cut_apart();
         return ITEM_INTERACT_SUCCESS;
     }
@@ -78,7 +79,7 @@ public partial class obj_item_food_pizza : obj_item_food
         object dot = NONE;
         if (slice_type == null || !Dm.@in(tool.tool_behaviour, cutting_tools))
             return dot;
-        visible_message(span_notice(I18n.T("[] seperates [] into individual slices with [].", user, this, tool)));
+        visible_message(span_notice(I18n.T(Tx.seperates_into_individual_slices_with, user, this, tool)));
         await cut_apart();
         return ITEM_INTERACT_SUCCESS;
     }
@@ -89,7 +90,7 @@ public partial class obj_item_food_pizza : obj_item_food
         object dot = await base.attack_hand(user, modifiers, __extra);
         if (!Dm.truthy(sliced))
             return dot;
-        user.visible_message(span_notice(I18n.T("[] takes a slice of [].", user, this)), span_notice(I18n.T("You take a slice of [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.takes_a_slice_of, user, this)), span_notice(I18n.T(Tx.you_take_a_slice_of, this)));
         await produce_slice(user);
         return dot;
     }
@@ -108,7 +109,7 @@ public partial class obj_item_food_pizza : obj_item_food
             return;
         tool?.play_tool_sound(this);
         sliced = TRUE;
-        user?.visible_message(span_notice(I18n.T("[] cuts [] into 6 slices with [].", user, this, tool)));
+        user?.visible_message(span_notice(I18n.T(Tx.cuts_into_6_slices_with, user, this, tool)));
         interaction_flags_item = Dm.num(Dm.bitand(interaction_flags_item, Dm.bitnot(INTERACT_ITEM_ATTACK_HAND_PICKUP)));
     }
 
@@ -203,7 +204,7 @@ public partial class obj_item_food_pizzaslice_meat_pizzeria : obj_item_food_pizz
     [SignalHandler]
     public virtual object on_consumed(datum source = null, mob_living eater = null, mob feeder = null)
     {
-        to_chat(eater, span_notice(I18n.T("You finally finish eating that piece of trash, and your stomach pains reflect that. Surely there was a better use for this slice of pizza...")));
+        to_chat(eater, span_notice(I18n.T(Tx.you_finally_finish_eating_that_piece_of)));
 
         return NONE;
     }
@@ -297,8 +298,8 @@ public partial class obj_item_food : obj_item
         object did_the_thing = (left != null ? await left.dismember() : null) is var or__1 && Dm.truthy(or__1) ? or__1 : (right != null ? await right.dismember() : null); //not all limbs can be removed, so important to check that we did. the. thing.
         if (!Dm.truthy(did_the_thing))
             return;
-        to_chat(user, span_userdanger(I18n.T("Maybe I'll give you a pizza, maybe I'll break off your arm."))); //makes the reference more obvious
-        user.visible_message(span_warning(I18n.T("\\The [] breaks off []'s arm!", this, user)), span_warning(I18n.T("\\The [] breaks off your arm!", this)));
+        to_chat(user, span_userdanger(I18n.T(Tx.maybe_ill_give_you_a_pizza_maybe))); //makes the reference more obvious
+        user.visible_message(span_warning(I18n.T(Tx.breaks_off_s_arm, this, user)), span_warning(I18n.T(Tx.breaks_off_your_arm, this)));
         playsound(user, SFX_DESECRATION, 50, TRUE, -1);
     }
 
@@ -307,7 +308,7 @@ public partial class obj_item_food : obj_item
     {
         if (istype(item, typeof(obj_item_food_pineappleslice)))
         {
-            to_chat(user, I18n.T("<font color='red' size='7'>If you want something crazy like pineapple, I'll kill you.</font>")); //this is in bigger text because it's hard to spam something that gibs you, and so that you're perfectly aware of the reason why you died
+            to_chat(user, I18n.T(Tx.if_you_want_something_crazy_like_pineapp)); //this is in bigger text because it's hard to spam something that gibs you, and so that you're perfectly aware of the reason why you died
             user.investigate_log("has been gibbed by putting pineapple on an arnold pizza.", INVESTIGATE_DEATHS);
             await user.gib(DROP_ALL_REMAINS); //if you want something crazy like pineapple, i'll kill you
             return TRUE;
@@ -315,7 +316,7 @@ public partial class obj_item_food : obj_item
 
         if (istype(item, typeof(obj_item_food_grown_mushroom)) && iscarbon(user))
         {
-            to_chat(user, span_userdanger(I18n.T("So, if you want mushroom, shut up."))); //not as large as the pineapple text, because you could in theory spam it
+            to_chat(user, span_userdanger(I18n.T(Tx.so_if_you_want_mushroom_shut_up))); //not as large as the pineapple text, because you could in theory spam it
             mob_living_carbon shutup = user as mob_living_carbon;
             await shutup.gain_trauma(typeof(datum_brain_trauma_severe_mute));
             return TRUE;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_drone_inventory;
 
 namespace Anomaly.Core.Tg;
 
@@ -110,7 +111,7 @@ public partial class mob_living_basic_drone : mob_living_basic
                 update_inv_internal_storage();
                 break;
             default:
-                to_chat(this, span_danger(I18n.T("You are trying to equip this item to an unsupported inventory slot. Report this to a coder!")));
+                to_chat(this, span_danger(I18n.T(Tx.you_are_trying_to_equip_this_item)));
                 return null;
         }
 

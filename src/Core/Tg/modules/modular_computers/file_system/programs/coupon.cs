@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_coupon;
 
 namespace Anomaly.Core.Tg;
 
@@ -80,17 +81,17 @@ public partial class datum_computer_file_program_coupon : datum_computer_file_pr
                 var coupon = SSmodular_computers.discount_coupons?[code] as datum_coupon_code;
                 if (coupon == null)
                 {
-                    await user_id.registered_account.bank_card_talk(I18n.T("Invalid coupon code."), TRUE);
+                    await user_id.registered_account.bank_card_talk(I18n.T(Tx.invalid_coupon_code), TRUE);
                     return TRUE;
                 }
                 if (Dm.truthy(coupon.expires_in) && Dm.num(coupon.expires_in) < Dm.world.time)
                 {
-                    await user_id.registered_account.bank_card_talk(I18n.T("Expired coupon code."), TRUE);
+                    await user_id.registered_account.bank_card_talk(I18n.T(Tx.expired_coupon_code), TRUE);
                     return TRUE;
                 }
                 if (Dm.@in(coupon, user_id.registered_account.redeemed_coupons))
                 {
-                    await user_id.registered_account.bank_card_talk(I18n.T("Coupon [] already redeemed.", code), TRUE);
+                    await user_id.registered_account.bank_card_talk(I18n.T(Tx.coupon_already_redeemed, code), TRUE);
                     return TRUE;
                 }
                 coupon.copy(user_id.registered_account);
@@ -101,7 +102,7 @@ public partial class datum_computer_file_program_coupon : datum_computer_file_pr
                     "Enjoy your discount!",
                     "Congratulations!",
                     "Bye Bye~.");
-                await user_id.registered_account.bank_card_talk(I18n.T("Coupon [] redeemed. []", code, I18n.T(Dm.str(pick(goodbye)))), TRUE);
+                await user_id.registered_account.bank_card_talk(I18n.T(Tx.coupon_redeemed, code, I18n.T(Dm.str(pick(goodbye)))), TRUE);
                 //Well, guess you're redeeming something else too.
                 if (prob(40) && computer.used_capacity < computer.max_capacity)
                 {
@@ -131,7 +132,7 @@ public partial class datum_computer_file_program_coupon : datum_computer_file_pr
         obj_item_card_id user_id = computer.stored_id;
         if (user_id?.registered_account == null)
         {
-            computer.balloon_alert(user, I18n.T("no bank account found!"));
+            computer.balloon_alert(user, I18n.T(Tx.no_bank_account_found));
             return TRUE;
         }
         if (Dm.truthy(copier.check_busy(user)))
@@ -144,7 +145,7 @@ public partial class datum_computer_file_program_coupon : datum_computer_file_pr
         }
         if (num_coupons == 0)
         {
-            computer.balloon_alert(user, I18n.T("no coupon available!"));
+            computer.balloon_alert(user, I18n.T(Tx.no_coupon_available));
             return TRUE;
         }
         copier.do_copies(Dm.@new<datum_callback>(this, nameof(print_coupon), user_id.registered_account), user, COUPON_PAPER_USE, COUPON_TONER_USE, num_coupons);

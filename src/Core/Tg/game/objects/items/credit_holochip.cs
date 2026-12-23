@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_credit_holochip;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,7 +40,7 @@ public partial class obj_item_holochip : obj_item
     {
         object dot = await base.examine(user, __extra);
         // MONEY_NAME_AUTOPURAL(credits) (__DEFINES/economy.dm:99), inline (rules 11.1)
-        Dm.append(ref dot, Dm.text("[]\n", span_notice(I18n.T("It's loaded with [] []", credits, Dm.text("credit[]", credits == 1 ? "" : "s")))) + span_notice(I18n.T("Alt-Click to split.")));
+        Dm.append(ref dot, Dm.text("[]\n", span_notice(I18n.T(Tx.its_loaded_with, credits, Dm.text("credit[]", credits == 1 ? "" : "s")))) + span_notice(I18n.T(Tx.alt_click_to_split)));
         return dot;
     }
 
@@ -47,8 +48,8 @@ public partial class obj_item_holochip : obj_item
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         if (held_item is obj_item_holochip)
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Merge Into");
-        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Extract []", MONEY_NAME_CAPITALIZED);
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.merge_into);
+        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.extract, MONEY_NAME_CAPITALIZED);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -61,7 +62,7 @@ public partial class obj_item_holochip : obj_item
     // tg: code/game/objects/items/credit_holochip.dm:39
     public override object update_name(float? updates = null)
     {
-        name = I18n.T("\\improper [] [] holochip", credits, MONEY_NAME_SINGULAR);
+        name = I18n.T(Tx.holochip, credits, MONEY_NAME_SINGULAR);
         return base.update_name(updates);
     }
 
@@ -146,7 +147,7 @@ public partial class obj_item_holochip : obj_item
             return NONE;
 
         credits += merged_holochip.credits;
-        balloon_alert(user, I18n.T("merged!"));
+        balloon_alert(user, I18n.T(Tx.merged));
         update_appearance();
         qdel(merged_holochip);
         return ITEM_INTERACT_SUCCESS;
@@ -157,10 +158,10 @@ public partial class obj_item_holochip : obj_item
     {
         if (loc != user)
         {
-            to_chat(user, span_warning(I18n.T("You must be holding the holochip to continue!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_must_be_holding_the_holochip_to)));
             return CLICK_ACTION_BLOCKING;
         }
-        object split_amount = await tgui_input_number(user, I18n.T("How many [] do you want to extract from the holochip? (Max: [] [])", MONEY_NAME, credits, MONEY_SYMBOL), I18n.T("Holochip"), max_value: credits);
+        object split_amount = await tgui_input_number(user, I18n.T(Tx.how_many_do_you_want_to_extract, MONEY_NAME, credits, MONEY_SYMBOL), I18n.T(Tx.holochip_2), max_value: credits);
         if (!Dm.truthy(split_amount) || QDELETED(user) || QDELETED(this) || issilicon(user) || !Dm.truthy(await usr.can_perform_action(this, Dm.bitor(NEED_DEXTERITY, FORBID_TELEKINESIS_REACH))) || loc != user)
             return CLICK_ACTION_BLOCKING;
         float new_credits = spend(split_amount, TRUE);
@@ -171,7 +172,7 @@ public partial class obj_item_holochip : obj_item
                 await chip.forceMove(user.drop_location() as atom);
             add_fingerprint(user);
         }
-        to_chat(user, span_notice(I18n.T("You extract [] [] into a new holochip.", split_amount, MONEY_NAME)));
+        to_chat(user, span_notice(I18n.T(Tx.you_extract_into_a_new_holochip, split_amount, MONEY_NAME)));
         return CLICK_ACTION_SUCCESS;
     }
 
@@ -184,7 +185,7 @@ public partial class obj_item_holochip : obj_item
         float wipe_chance = 60 / Dm.num(severity);
         if (prob(wipe_chance))
         {
-            visible_message(span_warning(I18n.T("[] fizzles and disappears!", this)));
+            visible_message(span_warning(I18n.T(Tx.fizzles_and_disappears, this)));
             qdel(this); //rip cash
         }
         return dot;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_dna_infuser_organ_sets_stoat_organs;
 
 namespace Anomaly.Core.Tg;
 
@@ -66,8 +67,8 @@ public partial class datum_status_effect_organ_set_bonus_stoat : datum_status_ef
 
         Waiting.Detach(owner.emote("spin")); // INVOKE_ASYNC
         owner.visible_message(
-            span_warning(I18n.T("[] instinctively dodges [] from []!", owner, the_attack, hit_by)),
-            span_warning(I18n.T("You instinctively dodge out of the way of [] from []!", the_attack, hit_by)),
+            span_warning(I18n.T(Tx.instinctively_dodges_from, owner, the_attack, hit_by)),
+            span_warning(I18n.T(Tx.you_instinctively_dodge_out_of_the_way, the_attack, hit_by)),
             vision_distance: COMBAT_MESSAGE_RANGE);
         Waiting.NoSleep(owner.add_movespeed_modifier(typeof(datum_movespeed_modifier_stoat_dodge)));
         _addtimer(Dm.@new<datum_callback>(owner, nameof(mob.remove_movespeed_modifier), typeof(datum_movespeed_modifier_stoat_dodge)), 1 * SECONDS, file: "code/game/machinery/dna_infuser/organ_sets/stoat_organs.dm", line: 55);
@@ -231,7 +232,7 @@ public partial class obj_item_organ_eyes_stoat : obj_item_organ_eyes
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_organ_set_bonus), typeof(datum_status_effect_organ_set_bonus_stoat)));
-        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("%PRONOUN_Their eyes are black orbs."), zone));
+        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.pronoun_their_eyes_are_black_orbs), zone));
         return dot;
     }
 }
@@ -244,7 +245,7 @@ public partial class obj_item_organ_ears_stoat : obj_item_organ_ears
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_organ_set_bonus), typeof(datum_status_effect_organ_set_bonus_stoat)));
-        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("%PRONOUN_Their ears are furred, and twitch occasionally."), zone));
+        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.pronoun_their_ears_are_furred_and_twitch), zone));
         return dot;
     }
 

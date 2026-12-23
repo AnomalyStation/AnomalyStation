@@ -1,0 +1,10 @@
+raises-arm-looking-for-a-high-five = { $a1 } raises { $a2 } arm, looking for a high-five!
+you-post-up-looking-for-a-high = You post up, looking for a high-five!
+you-cant-with-no-open-hands = You can't { $a1 } { $a2 } with no open hands!
+you-give-high-tenning-your-all = You give high-tenning { $a1 } your all!
+enthusiastically-high-tens = { $a1 } enthusiastically high-tens { $a2 }!
+wow-youre-high-tenned = Wow! You're high-tenned { $a1 }!
+you-hear-a-sickening-sound-of-flesh = You hear a sickening sound of flesh hitting flesh!
+you-high-five = You high-five { $a1 }!
+high-fives = { $a1 } high-fives { $a2 }!
+all-right-youre-high-fived-by = All right! You're high-fived by { $a1 }!

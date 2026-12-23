@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_medical_kiosk;
 
 namespace Anomaly.Core.Tg;
 
@@ -88,7 +89,7 @@ public partial class obj_machinery_medical_kiosk : obj_machinery
         {
             await use_energy(active_power_usage);
             paying_customer = TRUE;
-            await say(I18n.T("Hello, esteemed medical staff!"));
+            await say(I18n.T(Tx.hello_esteemed_medical_staff));
             return;
         }
         float bonus_fee = Dm.truthy(pandemonium) ? rand(10, 30) : 0;
@@ -97,7 +98,7 @@ public partial class obj_machinery_medical_kiosk : obj_machinery
         await use_energy(active_power_usage);
         paying_customer = TRUE;
         icon_state = Dm.text("[]_active", base_icon_state);
-        await say(I18n.T("Thank you for your patronage!"));
+        await say(I18n.T(Tx.thank_you_for_your_patronage));
     }
 
     //Called it enough times to be it's own proc
@@ -161,16 +162,16 @@ public partial class obj_machinery_medical_kiosk : obj_machinery
 
         if (scanner_wand != null)
         {
-            balloon_alert(user, I18n.T("already has a wand!"));
+            balloon_alert(user, I18n.T(Tx.already_has_a_wand));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
         {
-            balloon_alert(user, I18n.T("stuck to your hand!"));
+            balloon_alert(user, I18n.T(Tx.stuck_to_your_hand));
             return ITEM_INTERACT_BLOCKING;
         }
-        user.visible_message(span_notice(I18n.T("[] snaps [] onto []!", user, tool, this)));
-        balloon_alert(user, I18n.T("wand returned"));
+        user.visible_message(span_notice(I18n.T(Tx.snaps_onto, user, tool, this)));
+        balloon_alert(user, I18n.T(Tx.wand_returned));
         //This will be the scanner returning scanner_wand's selected_target variable and assigning it to the altPatient var
         if (Dm.truthy(wand.selected_target))
         {
@@ -178,7 +179,7 @@ public partial class obj_machinery_medical_kiosk : obj_machinery
             if (!ReferenceEquals(patient_ref, target_ref))
                 clearScans();
             patient_ref = target_ref;
-            user.visible_message(span_notice(I18n.T("[] has been set as the current patient.", wand.return_patient())));
+            user.visible_message(span_notice(I18n.T(Tx.has_been_set_as_the_current_patient, wand.return_patient())));
             wand.selected_target = null;
         }
         playsound(this, Dm.resource("sound/machines/click.ogg"), 50, TRUE);
@@ -196,17 +197,17 @@ public partial class obj_machinery_medical_kiosk : obj_machinery
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         if (scanner_wand == null)
         {
-            balloon_alert(user, I18n.T("no scanner wand!"));
+            balloon_alert(user, I18n.T(Tx.no_scanner_wand));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
         if (!Dm.truthy(await user.put_in_hands(scanner_wand)))
         {
-            balloon_alert(user, I18n.T("scanner wand falls!"));
+            balloon_alert(user, I18n.T(Tx.scanner_wand_falls));
             scanner_wand = null;
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
-        user.visible_message(span_notice(I18n.T("[] unhooks the [] from [].", user, scanner_wand, this)));
-        balloon_alert(user, I18n.T("scanner pulled"));
+        user.visible_message(span_notice(I18n.T(Tx.unhooks_the_from, user, scanner_wand, this)));
+        balloon_alert(user, I18n.T(Tx.scanner_pulled));
         playsound(this, Dm.resource("sound/machines/click.ogg"), 60, TRUE);
         scanner_wand = null;
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
@@ -228,8 +229,8 @@ public partial class obj_machinery_medical_kiosk : obj_machinery
         if (user != null)
         {
             if (emag_card != null)
-                user.visible_message(span_warning(I18n.T("[] waves a suspicious card by the []'s biometric scanner!", user, this)));
-            balloon_alert(user, I18n.T("sensors overloaded"));
+                user.visible_message(span_warning(I18n.T(Tx.waves_a_suspicious_card_by_the_s, user, this)));
+            balloon_alert(user, I18n.T(Tx.sensors_overloaded));
         }
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         var board = circuit_value;
@@ -243,9 +244,9 @@ public partial class obj_machinery_medical_kiosk : obj_machinery
     {
         object dot = await base.examine(user, __extra);
         if (scanner_wand == null)
-            Dm.append(ref dot, span_notice(I18n.T("\\The [] is missing its scanner.", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.is_missing_its_scanner, this)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("\\The [] has its scanner clipped to the side. Right Click to remove.", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.has_its_scanner_clipped_to_the_side, this)));
         return dot;
     }
 
@@ -254,7 +255,7 @@ public partial class obj_machinery_medical_kiosk : obj_machinery
     {
         if (!ishuman(user))
         {
-            to_chat(user, span_warning(I18n.T("[] is unable to interface with non-humanoids!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_unable_to_interface_with_non_humanoid, this)));
             if (ui != null)
                 ui.close();
             return null;
@@ -263,13 +264,13 @@ public partial class obj_machinery_medical_kiosk : obj_machinery
         float patient_distance = Dm.num(get_dist(loc, patient));
         if (patient == null)
         {
-            await say(I18n.T("Scanner reset."));
+            await say(I18n.T(Tx.scanner_reset));
             patient_ref = WEAKREF(user) as datum_weakref;
         }
         else if (patient_distance > 5)
         {
             patient_ref = null;
-            await say(I18n.T("Patient out of range. Resetting biometrics."));
+            await say(I18n.T(Tx.patient_out_of_range_resetting_biometric));
             clearScans();
             return null;
         }
@@ -294,7 +295,7 @@ public partial class obj_machinery_medical_kiosk : obj_machinery
         if (patient == null)
             return null;
         object patient_name = patient.name;
-        string patient_status = I18n.T("Alive.");
+        string patient_status = I18n.T(Tx.alive);
         float max_health = Dm.num(patient.maxHealth);
         float total_health = Dm.num(patient.health);
         float brute_loss = Dm.num(patient.get_brute_loss());
@@ -303,11 +304,11 @@ public partial class obj_machinery_medical_kiosk : obj_machinery
         float oxy_loss = Dm.num(patient.get_oxy_loss());
         float chaos_modifier = 0;
 
-        string sickness = I18n.T("Patient does not show signs of disease.");
-        string sickness_data = I18n.T("Not Applicable.");
+        string sickness = I18n.T(Tx.patient_does_not_show_signs_of_disease);
+        string sickness_data = I18n.T(Tx.not_applicable);
 
-        string bleed_status = I18n.T("Patient is not currently bleeding.");
-        string blood_status = I18n.T(" Patient either has no blood, or does not require it to function.");
+        string bleed_status = I18n.T(Tx.patient_is_not_currently_bleeding);
+        string blood_status = I18n.T(Tx.patient_either_has_no_blood_or_does);
         float blood_percent = Dm.round(Dm.num(patient.get_blood_volume(apply_modifiers: TRUE)) / BLOOD_VOLUME_NORMAL * 100);
         var blood_type = patient.get_bloodtype() as datum_blood_type;
         string blood_name = "error";
@@ -318,11 +319,11 @@ public partial class obj_machinery_medical_kiosk : obj_machinery
         {
             if (!Dm.truthy(Dm.bitand(disease.visibility_flags, HIDDEN_SCANNER)))
             {
-                sickness = I18n.T("Warning: Patient is harboring some form of viral disease. Seek further medical attention.");
+                sickness = I18n.T(Tx.warning_patient_is_harboring_some_form_o);
                 object cure_text = disease.cure_text;
                 if (disease is datum_disease_advance advanced_disease)
                     cure_text = advanced_disease.generate_cure_text(2);
-                sickness_data = I18n.T("\nName: [].\nType: [].\nStage: []/[].\nCure: []", disease.name, disease.spread_text, disease.stage, disease.max_stages, cure_text);
+                sickness_data = I18n.T(Tx.name_type_stage_cure, disease.name, disease.spread_text, disease.stage, disease.max_stages, cure_text);
             }
         }
 
@@ -330,38 +331,38 @@ public partial class obj_machinery_medical_kiosk : obj_machinery
         {
             blood_name = LOWER_TEXT(blood_type.get_blood_name());
             if (Dm.truthy(patient.is_bleeding()))
-                bleed_status = I18n.T(" Patient is currently bleeding!");
+                bleed_status = I18n.T(Tx.patient_is_currently_bleeding);
 
             if (blood_percent <= 80)
             {
-                blood_warning = I18n.T(" Patient has [] [] levels.", blood_percent <= 60 ? I18n.T("DANGEROUSLY low") : I18n.T("low"), blood_name);
+                blood_warning = I18n.T(Tx.patient_has_levels, blood_percent <= 60 ? I18n.T(Tx.dangerously_low) : I18n.T(Tx.low), blood_name);
                 DmList treatments = Dm.list();
                 if (blood_percent <= 60)
-                    Dm.append(ref treatments, I18n.T("[] transfusion", blood_name));
+                    Dm.append(ref treatments, I18n.T(Tx.transfusion, blood_name));
                 else if (!HAS_TRAIT(patient, TRAIT_NOHUNGER))
-                    Dm.append(ref treatments, I18n.T("a large meal"));
+                    Dm.append(ref treatments, I18n.T(Tx.a_large_meal));
                 if (blood_type.restoration_chem != null)
                 {
-                    Dm.append(ref treatments, I18n.T("[] supplements", LOWER_TEXT(Dm.initial(blood_type.restoration_chem, (datum_reagent p) => p.name))));
+                    Dm.append(ref treatments, I18n.T(Tx.supplements, LOWER_TEXT(Dm.initial(blood_type.restoration_chem, (datum_reagent p) => p.name))));
                     if (blood_percent <= 60 && blood_type.restoration_chem == typeof(datum_reagent_iron))
-                        Dm.append(ref treatments, I18n.T("saline-glucose immediately"));
+                        Dm.append(ref treatments, I18n.T(Tx.saline_glucose_immediately));
                 }
 
                 if (Dm.length(treatments) > 0)
-                    blood_warning += I18n.T(" Seek []", english_list(treatments, and_text: I18n.T(" or ")));
+                    blood_warning += I18n.T(Tx.seek, english_list(treatments, and_text: I18n.T(Tx.or)));
 
                 if (blood_percent <= 60)
-                    blood_warning += I18n.T(" Ignoring treatment may lead to death!");
+                    blood_warning += I18n.T(Tx.ignoring_treatment_may_lead_to_death);
             }
 
             object type_of_blood = blood_type.get_type();
-            blood_status = I18n.T("Patient [] levels are currently reading []%.[][]", blood_name, blood_percent,
-                Dm.truthy(type_of_blood) ? I18n.T(" Patient has [] type [].", type_of_blood, blood_name) : "", blood_warning);
+            blood_status = I18n.T(Tx.patient_levels_are_currently_reading, blood_name, blood_percent,
+                Dm.truthy(type_of_blood) ? I18n.T(Tx.patient_has_type, type_of_blood, blood_name) : "", blood_warning);
         }
 
-        string trauma_status = I18n.T("Patient is free of unique brain trauma.");
+        string trauma_status = I18n.T(Tx.patient_is_free_of_unique_brain_trauma);
         float brain_loss = Dm.num(patient.get_organ_loss(ORGAN_SLOT_BRAIN));
-        string brain_status = I18n.T("Brain patterns normal.");
+        string brain_status = I18n.T(Tx.brain_patterns_normal);
         if (Dm.truthy(LAZYLEN(patient.get_traumas() as DmList)))
         {
             DmList trauma_text = Dm.list();
@@ -371,26 +372,26 @@ public partial class obj_machinery_medical_kiosk : obj_machinery
                 switch (Dm.num(trauma.resilience))
                 {
                     case TRAUMA_RESILIENCE_SURGERY:
-                        trauma_desc += I18n.T("severe ");
+                        trauma_desc += I18n.T(Tx.severe);
                         break;
                     case TRAUMA_RESILIENCE_LOBOTOMY:
-                        trauma_desc += I18n.T("deep-rooted ");
+                        trauma_desc += I18n.T(Tx.deep_rooted);
                         break;
                     case TRAUMA_RESILIENCE_MAGIC:
                     case TRAUMA_RESILIENCE_ABSOLUTE:
-                        trauma_desc += I18n.T("permanent ");
+                        trauma_desc += I18n.T(Tx.permanent);
                         break;
                 }
                 trauma_desc += Dm.str(trauma.scan_desc);
                 Dm.append(ref trauma_text, trauma_desc);
             }
-            trauma_status = I18n.T("Cerebral traumas detected: patient appears to be suffering from [].", english_list(trauma_text));
+            trauma_status = I18n.T(Tx.cerebral_traumas_detected_patient_appear, english_list(trauma_text));
         }
 
         DmList chemical_list = Dm.list();
         DmList overdose_list = Dm.list();
         DmList addict_list = Dm.list();
-        string hallucination_status = I18n.T("Patient is not hallucinating.");
+        string hallucination_status = I18n.T(Tx.patient_is_not_hallucinating);
 
         var reagents_of_patient = (datum_reagents)patient.reagents;
         if (Dm.length(reagents_of_patient.reagent_list) > 0) //Chemical Analysis details.
@@ -427,40 +428,40 @@ public partial class obj_machinery_medical_kiosk : obj_machinery
 
         if (Dm.truthy(patient.has_status_effect(typeof(datum_status_effect_hallucination))))
         {
-            hallucination_status = I18n.T("Subject appears to be hallucinating. Suggested treatments: Antipsychotic medication, [] or [].",
+            hallucination_status = I18n.T(Tx.subject_appears_to_be_hallucinating_sugg,
                 Dm.initial(typeof(datum_reagent_medicine_haloperidol), (datum_reagent p) => p.name),
                 Dm.initial(typeof(datum_reagent_medicine_synaptizine), (datum_reagent p) => p.name));
         }
 
         if (IS_DEAD_OR_FAKING(patient)) //Patient status checks.
-            patient_status = I18n.T("Dead.");
+            patient_status = I18n.T(Tx.dead);
         if (brute_loss + fire_loss + tox_loss + oxy_loss >= 80)
-            patient_status = I18n.T("Gravely Injured");
+            patient_status = I18n.T(Tx.gravely_injured);
         else if (brute_loss + fire_loss + tox_loss + oxy_loss >= 40)
-            patient_status = I18n.T("Injured");
+            patient_status = I18n.T(Tx.injured);
         else if (brute_loss + fire_loss + tox_loss + oxy_loss >= 20)
-            patient_status = I18n.T("Lightly Injured");
+            patient_status = I18n.T(Tx.lightly_injured);
         bool user_hallucinating = user is mob_living living_user && Dm.truthy(living_user.has_status_effect(typeof(datum_status_effect_hallucination)));
         if (Dm.truthy(pandemonium) || user_hallucinating)
         {
             patient_status = Dm.str(pick(
-                I18n.T("The only kiosk is kiosk, but is the only patient, patient?"),
-                I18n.T("Breathing manually."),
-                I18n.T("Contact NTOS site admin."),
-                I18n.T("97% carbon, 3% natural flavoring"),
-                I18n.T("The ebb and flow wears us all in time."),
-                I18n.T("It's Lupus. You have Lupus."),
-                I18n.T("Undergoing monkey disease.")));
+                I18n.T(Tx.the_only_kiosk_is_kiosk_but_is),
+                I18n.T(Tx.breathing_manually),
+                I18n.T(Tx.contact_ntos_site_admin),
+                I18n.T(Tx.n97_carbon_3_natural_flavoring),
+                I18n.T(Tx.the_ebb_and_flow_wears_us_all),
+                I18n.T(Tx.its_lupus_you_have_lupus),
+                I18n.T(Tx.undergoing_monkey_disease)));
         }
 
         if (brain_loss >= 100) //Brain status checks.
-            brain_status = I18n.T("Grave brain damage detected.");
+            brain_status = I18n.T(Tx.grave_brain_damage_detected);
         else if (brain_loss >= 50)
-            brain_status = I18n.T("Severe brain damage detected.");
+            brain_status = I18n.T(Tx.severe_brain_damage_detected);
         else if (brain_loss >= 20)
-            brain_status = I18n.T("Brain damage detected.");
+            brain_status = I18n.T(Tx.brain_damage_detected);
         else if (brain_loss >= 1)
-            brain_status = I18n.T("Mild brain damage detected."); //You may have a miiiild case of severe brain damage.
+            brain_status = I18n.T(Tx.mild_brain_damage_detected); //You may have a miiiild case of severe brain damage.
 
         if (Dm.truthy(pandemonium))
             chaos_modifier = 1;

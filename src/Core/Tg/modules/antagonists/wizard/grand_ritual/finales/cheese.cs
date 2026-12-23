@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.GlobalProcs;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_grand_ritual_finales_cheese;
 
 namespace Anomaly.Core.Tg;
 
@@ -14,9 +15,9 @@ public partial class datum_grand_finale_cheese : datum_grand_finale
     // tg: code/modules/antagonists/wizard/grand_ritual/finales/cheese.dm:10
     public override async DmTask trigger(mob_living invoker)
     {
-        message_admins(I18n.T("[] has summoned forth The Wabbajack and cursed the crew with madness!", key_name(invoker)));
-        priority_announce(I18n.T("Danger: Extremely potent reality altering object has been summoned on station. Immediate evacuation advised. Brace for impact."),
-            I18n.T("[] Higher Dimensional Affairs", command_name()), "sound/effects/glass/glassbr1.ogg");
+        message_admins(I18n.T(Tx.has_summoned_forth_the_wabbajack_and_cur, key_name(invoker)));
+        priority_announce(I18n.T(Tx.danger_extremely_potent_reality_altering),
+            I18n.T(Tx.higher_dimensional_affairs, command_name()), "sound/effects/glass/glassbr1.ogg");
         foreach (var human in Dm.each<mob_living_carbon_human>(GLOB.human_list))
             await afflict_crewmate(human, invoker);
         await invoker.apply_status_effect(typeof(datum_status_effect_blessing_of_insanity));
@@ -24,13 +25,13 @@ public partial class datum_grand_finale_cheese : datum_grand_finale
         var staff = Dm.@new<obj_item_gun_magic_staff_chaos_true_wabbajack>();
         // DEVIATION(DV1007): Deliver Wabbajack to a free hand or the Wizard's tile when both hands are full.
         if (Dm.truthy(await invoker.put_in_hands(staff)))
-            to_chat(invoker, span_mind_control(I18n.T("Your every single instinct and rational thought is screaming at you as [] appears in your firm grip...", staff)));
+            to_chat(invoker, span_mind_control(I18n.T(Tx.your_every_single_instinct_and_rational, staff)));
         else
         {
             var floor = get_turf(invoker);
             if (staff.loc != floor)
                 await staff.forceMove(floor);
-            to_chat(invoker, span_mind_control(I18n.T("[] appears on the ground at your feet.", staff)));
+            to_chat(invoker, span_mind_control(I18n.T(Tx.appears_on_the_ground_at_your_feet, staff)));
         }
     }
 
@@ -41,8 +42,8 @@ public partial class datum_grand_finale_cheese : datum_grand_finale
             return;
         if (Dm.truthy(human.has_trauma_type(typeof(datum_brain_trauma_mild_hallucinations))))
         {
-            to_chat(human, span_boldwarning(I18n.T("Your surroundings suddenly fill with a cacophony of manic laughter and psychobabble...")));
-            to_chat(human, span_nicegreen(I18n.T("...but as the moment passes, you realise that whatever eldritch power behind the event happened to affect you has resonated within the ruins of your already shattered mind, creating a singularity of mental instability! As it collapses unto itself, you feel... at peace, finally.")));
+            to_chat(human, span_boldwarning(I18n.T(Tx.your_surroundings_suddenly_fill_with_a_c)));
+            to_chat(human, span_nicegreen(I18n.T(Tx.but_as_the_moment_passes_you_realise)));
             if (Dm.truthy(human.has_quirk(typeof(datum_quirk_insanity))))
                 human.remove_quirk(typeof(datum_quirk_insanity));
             else
@@ -50,7 +51,7 @@ public partial class datum_grand_finale_cheese : datum_grand_finale
             return;
         }
         await create_vendetta(human.mind, invoker.mind);
-        to_chat(human, span_boldwarning(I18n.T("Your surroundings suddenly fill with a cacophony of manic laughter and psychobabble. \nYou feel your inner psyche shatter into a myriad pieces of jagged glass of colors unknown to the universe, infinitely reflecting a blinding, maddening light coming from the innermost sanctums of your destroyed mind. \nAfter a brief pause which felt like a millenia, one phrase rebounds ceaselessly in your head, imbued with the false hope of absolution... \n<b>[] must die.</b>", invoker)));
+        to_chat(human, span_boldwarning(I18n.T(Tx.your_surroundings_suddenly_fill_with_a_c_2, invoker)));
         var trauma = Dm.@new<datum_brain_trauma_mild_hallucinations>();
         trauma.resilience = TRAUMA_RESILIENCE_ABSOLUTE;
         await human.adjust_organ_loss(ORGAN_SLOT_BRAIN, BRAIN_DAMAGE_DEATH - 25, BRAIN_DAMAGE_DEATH - 25);

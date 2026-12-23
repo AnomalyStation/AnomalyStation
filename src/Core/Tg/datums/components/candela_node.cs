@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_candela_node;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,13 +56,13 @@ public partial class datum_component_candela_node : datum_component
     // tg: code/datums/components/candela_node.dm:40
     public virtual void on_examine(atom_movable source = null, mob viewer = null, DmList examine_list = null)
     {
-        Dm.append(ref examine_list, span_notice(I18n.T("[] a \"Candela\" mining navigation node, capable of syncronizing various prospecting machinery and equipment, and repelling hostile fauna.", source.p_Theyre())));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.a_candela_mining_navigation_node_capable, source.p_Theyre())));
         if (Dm.truthy(Dm.bitand(power_flags, CANDELA_NETWORK_BOOSTED)))
-            Dm.append(ref examine_list, span_notice(I18n.T("[] additionally act[] as an energy booster for the network, []increasing ore vent outputs.", source.p_They(), source.p_s(), Dm.truthy(Dm.bitand(power_flags, CANDELA_NETWORK_POWERED)) ? "keeping all connected beacons and equipment active and " : "")));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.additionally_act_as_an_energy_booster_fo, source.p_They(), source.p_s(), Dm.truthy(Dm.bitand(power_flags, CANDELA_NETWORK_POWERED)) ? "keeping all connected beacons and equipment active and " : "")));
         else if (Dm.truthy(Dm.bitand(power_flags, CANDELA_NETWORK_POWERED)))
-            Dm.append(ref examine_list, span_notice(I18n.T("[] additionally act[] as a power source for the network, keeping all connected beacons and equipment active.", source.p_They(), source.p_s())));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.additionally_act_as_a_power_source_for, source.p_They(), source.p_s())));
         else
-            Dm.append(ref examine_list, span_notice(I18n.T("The network is currently [].", Dm.truthy(Dm.bitand(network.powered, CANDELA_NETWORK_POWERED)) ? Dm.text("fully operational[]", Dm.truthy(Dm.bitand(network.powered, CANDELA_NETWORK_BOOSTED)) ? " and overclocked" : "") : "missing a power source")));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.the_network_is_currently, Dm.truthy(Dm.bitand(network.powered, CANDELA_NETWORK_POWERED)) ? Dm.text("fully operational[]", Dm.truthy(Dm.bitand(network.powered, CANDELA_NETWORK_BOOSTED)) ? " and overclocked" : "") : "missing a power source")));
     }
 
     // tg: code/datums/components/candela_node.dm:51
@@ -72,7 +73,7 @@ public partial class datum_component_candela_node : datum_component
 
         obj_item_stack_candela_beacon beacon = tool as obj_item_stack_candela_beacon;
         beacon.handler.set_network(network, this);
-        beacon.balloon_alert(user, I18n.T("network linked!"));
+        beacon.balloon_alert(user, I18n.T(Tx.network_linked));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -88,7 +89,7 @@ public partial class datum_component_candela_node : datum_component
             return NONE;
 
         spool.handler.set_network(network, this);
-        spool.mod.wearer.balloon_alert(spool.mod.wearer, I18n.T("network linked!"));
+        spool.mod.wearer.balloon_alert(spool.mod.wearer, I18n.T(Tx.network_linked));
         return COMPONENT_INTERRUPT_MODULE_USE;
     }
 
@@ -576,7 +577,7 @@ public partial class datum_mining_beacon_network : datum
 
         foreach (datum_candela_item_handler handler in Dm.each<datum_candela_item_handler>(all_handlers.Copy()))
             handler.set_network(null);
-        source.balloon_alert(source, I18n.T("connection lost!"));
+        source.balloon_alert(source, I18n.T(Tx.connection_lost));
     }
 }
 

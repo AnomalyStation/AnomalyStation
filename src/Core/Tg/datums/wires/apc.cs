@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_wires_apc;
 
 namespace Anomaly.Core.Tg;
 
@@ -133,12 +134,12 @@ public partial class datum_wires_apc
     {
         obj_machinery_power_apc A = (obj_machinery_power_apc)holder;
         DmList status = Dm.list();
-        Dm.append(ref status, I18n.T("The interface light is [].", Dm.truthy(A.locked) ? "red" : "green"));
-        Dm.append(ref status, I18n.T("The short indicator is [].", Dm.truthy(A.shorted) ? "lit" : "off"));
-        Dm.append(ref status, I18n.T("The channel one light is [].", Dm.truthy(A.equipment) ? "on" : "off"));
-        Dm.append(ref status, I18n.T("The channel two light is [].", Dm.truthy(A.lighting) ? "on" : "off"));
-        Dm.append(ref status, I18n.T("The channel three light is [].", Dm.truthy(A.environ) ? "on" : "off"));
-        Dm.append(ref status, I18n.T("The AI connection light is [].", !Dm.truthy(A.aidisabled) ? "on" : "off"));
+        Dm.append(ref status, I18n.T(Tx.the_interface_light_is, Dm.truthy(A.locked) ? "red" : "green"));
+        Dm.append(ref status, I18n.T(Tx.the_short_indicator_is, Dm.truthy(A.shorted) ? "lit" : "off"));
+        Dm.append(ref status, I18n.T(Tx.the_channel_one_light_is, Dm.truthy(A.equipment) ? "on" : "off"));
+        Dm.append(ref status, I18n.T(Tx.the_channel_two_light_is, Dm.truthy(A.lighting) ? "on" : "off"));
+        Dm.append(ref status, I18n.T(Tx.the_channel_three_light_is, Dm.truthy(A.environ) ? "on" : "off"));
+        Dm.append(ref status, I18n.T(Tx.the_ai_connection_light_is, !Dm.truthy(A.aidisabled) ? "on" : "off"));
         return status;
     }
 

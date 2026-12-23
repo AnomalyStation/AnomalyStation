@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_porta_turret_portable_turret_cover;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,12 +53,12 @@ public partial class obj_machinery_porta_turret_cover : obj_machinery
     {
         if (Dm.truthy(parent_turret.locked))
         {
-            user.balloon_alert(user, I18n.T("controls locked"));
+            user.balloon_alert(user, I18n.T(Tx.controls_locked));
             return ITEM_INTERACT_BLOCKING;
         }
 
         ((obj_item_multitool)tool).set_buffer(parent_turret);
-        balloon_alert(user, I18n.T("saved to multitool buffer"));
+        balloon_alert(user, I18n.T(Tx.saved_to_multitool_buffer));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -70,7 +71,7 @@ public partial class obj_machinery_porta_turret_cover : obj_machinery
         if (Dm.truthy(parent_turret.anchored))
         {
             await parent_turret.set_anchored(FALSE);
-            to_chat(user, span_notice(I18n.T("You unsecure the exterior bolts on the turret.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_unsecure_the_exterior_bolts_on_the)));
             parent_turret.SetInvisibility(INVISIBILITY_NONE, id: parent_turret.type, priority: INVISIBILITY_PRIORITY_TURRET_COVER);
             parent_turret.update_appearance();
             qdel(this);
@@ -78,7 +79,7 @@ public partial class obj_machinery_porta_turret_cover : obj_machinery
         }
 
         await parent_turret.set_anchored(TRUE);
-        to_chat(user, span_notice(I18n.T("You secure the exterior bolts on the turret.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_secure_the_exterior_bolts_on_the)));
         parent_turret.SetInvisibility(INVISIBILITY_MAXIMUM, id: parent_turret.type, priority: INVISIBILITY_PRIORITY_TURRET_COVER);
         parent_turret.update_appearance();
         return ITEM_INTERACT_SUCCESS;
@@ -91,11 +92,11 @@ public partial class obj_machinery_porta_turret_cover : obj_machinery
             return NONE;
         if (!Dm.truthy(await parent_turret.allowed__proc(user)))
         {
-            to_chat(user, span_notice(I18n.T("Access denied.")));
+            to_chat(user, span_notice(I18n.T(Tx.access_denied)));
             return ITEM_INTERACT_BLOCKING;
         }
         parent_turret.locked = Dm.truthy(parent_turret.locked) ? FALSE : TRUE;
-        to_chat(user, span_notice(I18n.T("Controls are now [].", Dm.truthy(parent_turret.locked) ? "locked" : "unlocked")));
+        to_chat(user, span_notice(I18n.T(Tx.controls_are_now, Dm.truthy(parent_turret.locked) ? "locked" : "unlocked")));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -131,8 +132,8 @@ public partial class obj_machinery_porta_turret_cover : obj_machinery
         if (Dm.truthy(Dm.bitand(parent_turret.obj_flags, EMAGGED)))
             return FALSE;
 
-        balloon_alert(user, I18n.T("threat assessment circuits shorted"));
-        audible_message(span_hear(I18n.T("[] hums oddly...", parent_turret)));
+        balloon_alert(user, I18n.T(Tx.threat_assessment_circuits_shorted));
+        audible_message(span_hear(I18n.T(Tx.hums_oddly, parent_turret)));
         Dm.combine(ref parent_turret.obj_flags, EMAGGED);
         parent_turret.on = FALSE;
         _addtimer(Dm.@new<datum_callback>(parent_turret, nameof(obj_machinery_porta_turret.varset_on_true)), 4 * SECONDS, file: "code/game/machinery/porta_turret/portable_turret_cover.dm", line: 97);

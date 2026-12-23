@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_clothing;
 
 namespace Anomaly.Core.Tg;
 
@@ -185,7 +186,7 @@ public partial class obj_item_clothing : obj_item
             moth_snack = create_moth_snack() as obj_item;
         if (moth_snack == null)
         {
-            to_chat(user, span_warning(I18n.T("You can't eat []!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_eat, this)));
             return null;
         }
         await moth_snack.attack__proc(target_mob, user, modifiers);
@@ -229,10 +230,10 @@ public partial class obj_item_clothing : obj_item
                 obj_item_stack cloth_repair = weapon as obj_item_stack;
                 if (Dm.num(cloth_repair.amount) < 3)
                 {
-                    to_chat(user, span_warning(I18n.T("You require 3 [] to repair [].", cloth_repair.name, this)));
+                    to_chat(user, span_warning(I18n.T(Tx.you_require_3_to_repair, cloth_repair.name, this)));
                     return ITEM_INTERACT_BLOCKING;
                 }
-                to_chat(user, span_notice(I18n.T("You begin fixing the damage to [] with []...", this, cloth_repair)));
+                to_chat(user, span_notice(I18n.T(Tx.you_begin_fixing_the_damage_to_with, this, cloth_repair)));
                 if (!Dm.truthy(await do_after(user, 6 * SECONDS, this)) || !Dm.truthy(await cloth_repair.use(3)))
                     return ITEM_INTERACT_BLOCKING;
                 await repair(user);
@@ -255,7 +256,7 @@ public partial class obj_item_clothing : obj_item
         if (user != null)
         {
             UnregisterSignal(user, COMSIG_MOVABLE_MOVED);
-            to_chat(user, span_notice(I18n.T("You fix the damage on [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_fix_the_damage_on, this)));
         }
         update_appearance();
     }
@@ -308,13 +309,13 @@ public partial class obj_item_clothing : obj_item
             return;
 
         object zone_name;
-        string break_verb = (Dm.eq(damage_type, BRUTE) ? I18n.T("torn") : I18n.T("burned"));
+        string break_verb = (Dm.eq(damage_type, BRUTE) ? I18n.T(Tx.torn) : I18n.T(Tx.burned));
 
         if (iscarbon(loc))
         {
             mob_living_carbon carbon_loc = (mob_living_carbon)loc;
             zone_name = carbon_loc.parse_zone_with_bodypart(def_zone);
-            carbon_loc.visible_message(span_danger(I18n.T("The [] on []'s [] is [] away!", zone_name, carbon_loc, name, break_verb)), span_userdanger(I18n.T("The [] on your [] is [] away!", zone_name, name, break_verb)), vision_distance: COMBAT_MESSAGE_RANGE);
+            carbon_loc.visible_message(span_danger(I18n.T(Tx.the_on_s_is_away, zone_name, carbon_loc, name, break_verb)), span_userdanger(I18n.T(Tx.the_on_your_is_away, zone_name, name, break_verb)), vision_distance: COMBAT_MESSAGE_RANGE);
             RegisterSignal(carbon_loc, COMSIG_MOVABLE_MOVED, nameof(bristle), @override: TRUE);
         }
         else
@@ -332,11 +333,11 @@ public partial class obj_item_clothing : obj_item
 
         float sw__1 = Dm.num(zones_disabled);
         if (sw__1 == 1)
-            name = I18n.T("damaged []", Dm.initial(this, (atom p) => p.name));
+            name = I18n.T(Tx.damaged, Dm.initial(this, (atom p) => p.name));
         else if (sw__1 == 2)
-            name = I18n.T("mangy []", Dm.initial(this, (atom p) => p.name));
+            name = I18n.T(Tx.mangy, Dm.initial(this, (atom p) => p.name));
         else if (3 <= sw__1) // take better care of your shit, dude
-            name = I18n.T("tattered []", Dm.initial(this, (atom p) => p.name));
+            name = I18n.T(Tx.tattered, Dm.initial(this, (atom p) => p.name));
 
         await update_clothes_damaged_state(CLOTHING_DAMAGED);
         update_appearance();
@@ -486,7 +487,7 @@ public partial class obj_item_clothing : obj_item
         object dot = await base.examine(user, __extra);
         if (damaged_clothes == CLOTHING_SHREDDED)
         {
-            Dm.append(ref dot, span_warning(I18n.T("<b>[] completely shredded and require[] mending before [] can be worn again!</b>", p_Theyre(), p_s(), p_they())));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.completely_shredded_and_require_mending, p_Theyre(), p_s(), p_they())));
             return dot;
         }
 
@@ -495,37 +496,37 @@ public partial class obj_item_clothing : obj_item
             float pct_damage_part = Dm.num(damage_by_parts[zone]) / limb_integrity * 100;
             object zone_name = parse_zone(zone);
             if (pct_damage_part >= 100)
-                Dm.append(ref dot, span_warning(I18n.T("<b>The [] is useless and requires mending!</b>", zone_name)));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.the_is_useless_and_requires_mending, zone_name)));
             else if (pct_damage_part >= 60 && pct_damage_part <= 99)
-                Dm.append(ref dot, span_warning(I18n.T("The [] is heavily shredded!", zone_name)));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.the_is_heavily_shredded, zone_name)));
             else if (pct_damage_part >= 30 && pct_damage_part <= 59)
-                Dm.append(ref dot, span_danger(I18n.T("The [] is partially shredded.", zone_name)));
+                Dm.append(ref dot, span_danger(I18n.T(Tx.the_is_partially_shredded, zone_name)));
         }
 
         if (atom_storage != null)
         {
             DmList how_cool_are_your_threads = Dm.list("<span class='notice'>");
             if (Dm.truthy(atom_storage.attack_hand_interact))
-                Dm.append(ref how_cool_are_your_threads, I18n.T("[]'s storage opens when clicked.\n", this));
+                Dm.append(ref how_cool_are_your_threads, I18n.T(Tx.s_storage_opens_when_clicked, this));
             else
-                Dm.append(ref how_cool_are_your_threads, I18n.T("[]'s storage opens when dragged to yourself.\n", this));
+                Dm.append(ref how_cool_are_your_threads, I18n.T(Tx.s_storage_opens_when_dragged_to_yourself, this));
             if (Dm.truthy(Dm.length(atom_storage.can_hold))) // If pocket type can hold anything, vs only specific items
-                Dm.append(ref how_cool_are_your_threads, I18n.T("[] can store [] <a href='byond://?src=[];show_valid_pocket_items=1'>item\\s</a>.\n", this, atom_storage.max_slots, REF(this)));
+                Dm.append(ref how_cool_are_your_threads, I18n.T(Tx.can_store_item, this, atom_storage.max_slots, REF(this)));
             else
-                Dm.append(ref how_cool_are_your_threads, I18n.T("[] can store [] item\\s that are [] or smaller.\n", this, atom_storage.max_slots, weight_class_to_text(atom_storage.max_specific_storage)));
+                Dm.append(ref how_cool_are_your_threads, I18n.T(Tx.can_store_item_that_are_or_smaller, this, atom_storage.max_slots, weight_class_to_text(atom_storage.max_specific_storage)));
             if (Dm.truthy(atom_storage.quickdraw))
-                Dm.append(ref how_cool_are_your_threads, I18n.T("You can quickly remove an item from [] using Right-Click.\n", this));
+                Dm.append(ref how_cool_are_your_threads, I18n.T(Tx.you_can_quickly_remove_an_item_from, this));
             if (Dm.truthy(atom_storage.silent))
-                Dm.append(ref how_cool_are_your_threads, I18n.T("Adding or removing items from [] makes no noise.\n", this));
+                Dm.append(ref how_cool_are_your_threads, I18n.T(Tx.adding_or_removing_items_from_makes_no, this));
             Dm.append(ref how_cool_are_your_threads, "</span>");
             Dm.append(ref dot, jointext(how_cool_are_your_threads, ""));
         }
 
         if (Dm.truthy(get_armor().has_any_armor()) || Dm.truthy(Dm.bitand(flags_cover, HEADCOVERSMOUTH | PEPPERPROOF)) || Dm.truthy(Dm.bitand(clothing_flags, STOPSPRESSUREDAMAGE)) || Dm.truthy(Dm.bitand(visor_flags, STOPSPRESSUREDAMAGE)))
-            Dm.append(ref dot, span_notice(I18n.T("It has a <a href='byond://?src=[];list_armor=1'>tag</a> listing its protection classes.", REF(this))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_a_tag_listing_its_protection, REF(this))));
 
         if (Dm.truthy(is_laundered))
-            Dm.append(ref dot, I18n.T("[] looks crisp and pristine.", this));
+            Dm.append(ref dot, I18n.T(Tx.looks_crisp_and_pristine, this));
         return dot;
     }
 
@@ -534,48 +535,48 @@ public partial class obj_item_clothing : obj_item
     {
         DmList dot = base.examine_tags(user) as DmList;
         if (Dm.truthy(Dm.bitand(clothing_flags, THICKMATERIAL)))
-            dot[I18n.T("thick")] = I18n.T("Protects from most injections and sprays.");
+            dot[I18n.T(Tx.thick)] = I18n.T(Tx.protects_from_most_injections_and_sprays);
         if (HAS_TRAIT(this, TRAIT_CASTING_CLOTHING))
-            dot[I18n.T("magical")] = I18n.T("Allows magical beings to cast spells when wearing [].", this);
+            dot[I18n.T(Tx.magical)] = I18n.T(Tx.allows_magical_beings_to_cast_spells_whe, this);
         if (Dm.truthy(Dm.bitand(clothing_flags, STOPSPRESSUREDAMAGE)) || Dm.truthy(Dm.bitand(visor_flags, STOPSPRESSUREDAMAGE)))
-            dot[I18n.T("pressure-proof")] = I18n.T("Protects the wearer from extremely low or high pressure, such as vacuum of space.");
+            dot[I18n.T(Tx.pressure_proof)] = I18n.T(Tx.protects_the_wearer_from_extremely_low_o);
         if (Dm.truthy(Dm.bitand(flags_cover, PEPPERPROOF)))
-            dot[I18n.T("pepper-proof")] = I18n.T("Protects the wearer from the effects of pepperspray.");
+            dot[I18n.T(Tx.pepper_proof)] = I18n.T(Tx.protects_the_wearer_from_the_effects_of);
         if (Dm.truthy(heat_protection) || Dm.truthy(cold_protection))
         {
             object heat_desc = null;
             object cold_desc = null;
             float max_heat = Dm.num(max_heat_protection_temperature);
             if (max_heat >= 400 && max_heat <= 1000)
-                heat_desc = I18n.T("high");
+                heat_desc = I18n.T(Tx.high);
             else if (max_heat >= 1001 && max_heat <= 1600)
-                heat_desc = I18n.T("very high");
+                heat_desc = I18n.T(Tx.very_high);
             else if (max_heat >= 1601 && max_heat <= 35000)
-                heat_desc = I18n.T("extremely high");
+                heat_desc = I18n.T(Tx.extremely_high);
             float min_cold = Dm.num(min_cold_protection_temperature);
             if (min_cold >= 160 && min_cold <= 272)
-                cold_desc = I18n.T("low");
+                cold_desc = I18n.T(Tx.low);
             else if (min_cold >= 72 && min_cold <= 159)
-                cold_desc = I18n.T("very low");
+                cold_desc = I18n.T(Tx.very_low);
             else if (min_cold >= 0 && min_cold <= 71)
-                cold_desc = I18n.T("extremely low");
-            dot[I18n.T("thermally insulated")] = I18n.T("Protects the wearer from [] temperatures.", jointext(Dm.sub(Dm.list(heat_desc, cold_desc), null), I18n.T(" and ")));
+                cold_desc = I18n.T(Tx.extremely_low);
+            dot[I18n.T(Tx.thermally_insulated)] = I18n.T(Tx.protects_the_wearer_from_temperatures, jointext(Dm.sub(Dm.list(heat_desc, cold_desc), null), I18n.T(Tx.and)));
         }
         if (Dm.@in(TRAIT_QUICK_CARRY, clothing_traits) || Dm.@in(TRAIT_QUICKER_CARRY, clothing_traits))
-            dot[I18n.T("tactile")] = I18n.T("Decreases the time it takes to pick up creatures by [].", Dm.@in(TRAIT_QUICKER_CARRY, clothing_traits) ? I18n.T("2 seconds") : I18n.T("1 second"));
+            dot[I18n.T(Tx.tactile)] = I18n.T(Tx.decreases_the_time_it_takes_to_pick, Dm.@in(TRAIT_QUICKER_CARRY, clothing_traits) ? I18n.T(Tx.n2_seconds) : I18n.T(Tx.n1_second));
         if (Dm.@in(TRAIT_FASTMED, clothing_traits))
-            dot[I18n.T("sterile")] = I18n.T("Increases the speed at which reagents are administered to others by []%.", round((1 / NITRILE_GLOVES_MULTIPLIER - 1) * 100, 1));
+            dot[I18n.T(Tx.sterile)] = I18n.T(Tx.increases_the_speed_at_which_reagents_ar, round((1 / NITRILE_GLOVES_MULTIPLIER - 1) * 100, 1));
         if (Dm.@in(TRAIT_FAST_CUFFING, clothing_traits))
-            dot[I18n.T("secure")] = I18n.T("Increases the speed at which you apply restraints.");
+            dot[I18n.T(Tx.secure)] = I18n.T(Tx.increases_the_speed_at_which_you_apply);
         if (emp_protection > EMP_PROTECTION_NONE)
-            dot[I18n.T("emp resistant")] = I18n.T("Reduces the effects of incoming electromagnetic pulses on the wearer.");
+            dot[I18n.T(Tx.emp_resistant)] = I18n.T(Tx.reduces_the_effects_of_incoming_electrom);
         return dot;
     }
 
     // tg: code/modules/clothing/clothing.dm:405
     public override object examine_descriptor(mob user = null)
     {
-        return I18n.T("clothing");
+        return I18n.T(Tx.clothing);
     }
 
     // tg: code/modules/clothing/clothing.dm:408  (the readout behind the examine's "tag" link)
@@ -596,7 +597,7 @@ public partial class obj_item_clothing : obj_item
                     continue;
                 if (!added_damage_header)
                 {
-                    Dm.append(ref readout, I18n.T("<b><u>ARMOR (I-X)</u></b>"));
+                    Dm.append(ref readout, I18n.T(Tx.armor_i_x));
                     added_damage_header = true;
                 }
                 Dm.append(ref readout, Dm.text("[] []", armor_to_protection_name(damage_key), armor_to_protection_class(rating)));
@@ -610,7 +611,7 @@ public partial class obj_item_clothing : obj_item
                     continue;
                 if (!added_durability_header)
                 {
-                    Dm.append(ref readout, I18n.T("<b><u>DURABILITY (I-X)</u></b>"));
+                    Dm.append(ref readout, I18n.T(Tx.durability_i_x));
                     added_durability_header = true;
                 }
                 Dm.append(ref readout, Dm.text("[] []", armor_to_protection_name(durability_key), armor_to_protection_class(rating)));
@@ -620,55 +621,55 @@ public partial class obj_item_clothing : obj_item
             {
                 DmList things_blocked = Dm.list();
                 if (Dm.truthy(Dm.bitand(flags_cover, HEADCOVERSMOUTH)))
-                    Dm.append(ref things_blocked, span_tooltip(I18n.T("Because this item is worn on the head and is covering the mouth, it will block facehugger proboscides, killing facehuggers."), I18n.T("facehuggers")));
+                    Dm.append(ref things_blocked, span_tooltip(I18n.T(Tx.because_this_item_is_worn_on_the), I18n.T(Tx.facehuggers)));
                 if (Dm.truthy(Dm.bitand(flags_cover, PEPPERPROOF)))
-                    Dm.append(ref things_blocked, I18n.T("pepperspray"));
+                    Dm.append(ref things_blocked, I18n.T(Tx.pepperspray));
                 if (Dm.truthy(Dm.length(things_blocked)))
                 {
-                    Dm.append(ref readout, I18n.T("<b><u>COVERAGE</u></b>"));
-                    Dm.append(ref readout, I18n.T("It will block [].", english_list(things_blocked)));
+                    Dm.append(ref readout, I18n.T(Tx.coverage));
+                    Dm.append(ref readout, I18n.T(Tx.it_will_block, english_list(things_blocked)));
                 }
             }
 
             DmList parts_covered = Dm.list();
             if (Dm.truthy(Dm.bitand(body_parts_covered, HEAD)))
-                Dm.append(ref parts_covered, I18n.T("head"));
+                Dm.append(ref parts_covered, I18n.T(Tx.head));
             if (Dm.truthy(Dm.bitand(body_parts_covered, CHEST)))
-                Dm.append(ref parts_covered, I18n.T("torso"));
+                Dm.append(ref parts_covered, I18n.T(Tx.torso));
             if (Dm.truthy(Dm.bitand(body_parts_covered, ARMS | HANDS)))
-                Dm.append(ref parts_covered, I18n.T("arms"));
+                Dm.append(ref parts_covered, I18n.T(Tx.arms));
             if (Dm.truthy(Dm.bitand(body_parts_covered, LEGS | FEET)))
-                Dm.append(ref parts_covered, I18n.T("legs"));
+                Dm.append(ref parts_covered, I18n.T(Tx.legs));
             if (Dm.truthy(Dm.length(parts_covered)))
-                Dm.append(ref readout, I18n.T("It covers the wearer's [].", english_list(parts_covered)));
+                Dm.append(ref readout, I18n.T(Tx.it_covers_the_wearers, english_list(parts_covered)));
 
             if (Dm.truthy(Dm.bitand(clothing_flags, STOPSPRESSUREDAMAGE)) || Dm.truthy(Dm.bitand(visor_flags, STOPSPRESSUREDAMAGE)))
             {
-                string output_string = I18n.T("It");
+                string output_string = I18n.T(Tx.it);
                 if (!Dm.truthy(Dm.bitand(clothing_flags, STOPSPRESSUREDAMAGE)))
-                    output_string = I18n.T("When sealed, it");
-                Dm.append(ref readout, I18n.T("[] will protect the wearer's bodyparts that it covers from [].", output_string, span_tooltip(I18n.T("The extremely low pressure is the biggest danger posed by the vacuum of space."), I18n.T("low pressure"))));
+                    output_string = I18n.T(Tx.when_sealed_it);
+                Dm.append(ref readout, I18n.T(Tx.will_protect_the_wearers_bodyparts_that, output_string, span_tooltip(I18n.T(Tx.the_extremely_low_pressure_is_the_bigges), I18n.T(Tx.low_pressure))));
             }
 
             object heat_prot = null;
             float max_heat = Dm.num(max_heat_protection_temperature);
             if (max_heat >= 400 && max_heat <= 1000)
-                heat_prot = I18n.T("minor");
+                heat_prot = I18n.T(Tx.minor);
             else if (max_heat >= 1001 && max_heat <= 1600)
-                heat_prot = I18n.T("some");
+                heat_prot = I18n.T(Tx.some);
             else if (max_heat >= 1601 && max_heat <= 35000)
-                heat_prot = I18n.T("extreme");
+                heat_prot = I18n.T(Tx.extreme);
             // tg appends this line to the proc's return value, not to the readout, so it never shows (kept as tg has it)
             if (Dm.truthy(heat_prot))
-                Dm.append(ref dot, I18n.T("[] offers the wearer [] protection from heat, up to [] kelvin.", this, heat_protection, max_heat_protection_temperature));
+                Dm.append(ref dot, I18n.T(Tx.offers_the_wearer_protection_from_heat_u, this, heat_protection, max_heat_protection_temperature));
 
             if (Dm.truthy(min_cold_protection_temperature))
-                Dm.append(ref readout, I18n.T("It will insulate the wearer from [].", Dm.num(min_cold_protection_temperature) <= SPACE_SUIT_MIN_TEMP_PROTECT ? span_tooltip(I18n.T("While not as dangerous as the lack of pressure, the extremely low temperature of space is also a hazard."), I18n.T("the cold of space, down to [] kelvin", min_cold_protection_temperature)) : I18n.T("cold, down to [] kelvin", min_cold_protection_temperature)));
+                Dm.append(ref readout, I18n.T(Tx.it_will_insulate_the_wearer_from, Dm.num(min_cold_protection_temperature) <= SPACE_SUIT_MIN_TEMP_PROTECT ? span_tooltip(I18n.T(Tx.while_not_as_dangerous_as_the_lack), I18n.T(Tx.the_cold_of_space_down_to_kelvin, min_cold_protection_temperature)) : I18n.T(Tx.cold_down_to_kelvin, min_cold_protection_temperature)));
 
             if (!Dm.truthy(Dm.length(readout)))
-                Dm.append(ref readout, I18n.T("No armor or durability information available."));
+                Dm.append(ref readout, I18n.T(Tx.no_armor_or_durability_information_avail));
 
-            string formatted_readout = span_notice(I18n.T("<b>PROTECTION CLASSES</b><hr>[]", jointext(readout, "\n")));
+            string formatted_readout = span_notice(I18n.T(Tx.protection_classes, jointext(readout, "\n")));
             to_chat(usr, boxed_message(formatted_readout));
         }
         return dot;
@@ -701,9 +702,9 @@ public partial class obj_item_clothing : obj_item
         {
             mob_living M = (mob_living)loc;
             if (Dm.@in(this, M.get_equipped_items()))
-                to_chat(M, span_warning(I18n.T("Your [] start[] to fall apart!", name, p_s())));
+                to_chat(M, span_warning(I18n.T(Tx.your_start_to_fall_apart, name, p_s())));
             else
-                to_chat(M, span_warning(I18n.T("[] start[] to fall apart!", this, p_s())));
+                to_chat(M, span_warning(I18n.T(Tx.start_to_fall_apart, this, p_s())));
         }
         return dot;
     }
@@ -792,7 +793,7 @@ public partial class obj_item_clothing : obj_item
             if (isliving(loc))
             {
                 mob_living possessing_mob = (mob_living)loc;
-                possessing_mob.visible_message(span_danger(I18n.T("[] is consumed until naught but shreds remains!", this)), span_boldwarning(I18n.T("[] falls apart into little bits!", this)));
+                possessing_mob.visible_message(span_danger(I18n.T(Tx.is_consumed_until_naught_but_shreds_rema, this)), span_boldwarning(I18n.T(Tx.falls_apart_into_little_bits, this)));
             }
             await deconstruct(FALSE);
         }
@@ -806,13 +807,13 @@ public partial class obj_item_clothing : obj_item
                 mob_living M = (mob_living)loc;
                 if (Dm.@in(this, M.get_equipped_items())) //make sure they were wearing it and not attacking the item in their hands
                 {
-                    M.visible_message(span_danger(I18n.T("[]'s [] fall[] off, [] completely shredded!", M, name, p_s(), p_theyre())), span_warning(I18n.T("<b>Your [] fall[] off, [] completely shredded!</b>", name, p_s(), p_theyre())), vision_distance: COMBAT_MESSAGE_RANGE);
+                    M.visible_message(span_danger(I18n.T(Tx.s_fall_off_completely_shredded, M, name, p_s(), p_theyre())), span_warning(I18n.T(Tx.your_fall_off_completely_shredded, name, p_s(), p_theyre())), vision_distance: COMBAT_MESSAGE_RANGE);
                     await M.dropItemToGround(this);
                 }
                 else
-                    M.visible_message(span_danger(I18n.T("[] fall[] apart, completely shredded!", this, p_s())), vision_distance: COMBAT_MESSAGE_RANGE);
+                    M.visible_message(span_danger(I18n.T(Tx.fall_apart_completely_shredded, this, p_s())), vision_distance: COMBAT_MESSAGE_RANGE);
             }
-            name = I18n.T("shredded []", Dm.initial(this, (atom p) => p.name)); // change the name -after- the message, not before.
+            name = I18n.T(Tx.shredded, Dm.initial(this, (atom p) => p.name)); // change the name -after- the message, not before.
             update_appearance();
         }
         // SEND_SIGNAL(src, COMSIG_ATOM_DESTRUCTION, damage_flag) (rules 11.1 (e), a statement)
@@ -828,7 +829,7 @@ public partial class obj_item_clothing : obj_item
         if (L == null)
             return;
         if (prob(0.2f))
-            to_chat(L, span_warning(I18n.T("The damaged threads on your [] chafe!", name)));
+            to_chat(L, span_warning(I18n.T(Tx.the_damaged_threads_on_your_chafe, name)));
     }
 
     // tg: code/modules/clothing/clothing.dm:647
@@ -882,9 +883,9 @@ public partial class obj_item_clothing : obj_item
 
         object message = null;
         if (Dm.truthy(up))
-            message = this.alt_toggle_message is var or__1 && Dm.truthy(or__1) ? or__1 : I18n.T("You push [] out of the way.", this);
+            message = this.alt_toggle_message is var or__1 && Dm.truthy(or__1) ? or__1 : I18n.T(Tx.you_push_out_of_the_way, this);
         else
-            message = this.toggle_message is var or__2 && Dm.truthy(or__2) ? or__2 : I18n.T("You push [] back into place.", this);
+            message = this.toggle_message is var or__2 && Dm.truthy(or__2) ? or__2 : I18n.T(Tx.you_push_back_into_place, this);
 
         to_chat(user, span_notice(Dm.text("[]", message)));
 

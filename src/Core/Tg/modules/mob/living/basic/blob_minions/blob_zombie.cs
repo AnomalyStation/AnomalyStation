@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_blob_minions_blob_zombie;
 
 namespace Anomaly.Core.Tg;
 
@@ -99,7 +100,7 @@ public partial class mob_living_basic_blob_minion_zombie : mob_living_basic_blob
     [SignalHandler]
     public void on_corpse_revived()
     {
-        visible_message(span_boldwarning(I18n.T("[] bursts from the inside!", this)));
+        visible_message(span_boldwarning(I18n.T(Tx.bursts_from_the_inside, this)));
         Waiting.Detach(death());
     }
 }

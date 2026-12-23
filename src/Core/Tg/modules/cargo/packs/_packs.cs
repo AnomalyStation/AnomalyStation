@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_packs__packs;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,7 +60,7 @@ public partial class datum_supply_pack : datum
             throw Dm.CRASH("tried to generate a supply pack without a valid crate type", "code/modules/cargo/packs/_packs.dm", 68);
 
         var C = (obj_structure_closet)Dm.@new(crate_type, A);
-        C.name = Dm.text("[][]", Dm.truthy(crate_name) ? crate_name : C.name, paying_account != null ? I18n.T(" - Purchased by []", paying_account.account_holder) : "");
+        C.name = Dm.text("[][]", Dm.truthy(crate_name) ? crate_name : C.name, paying_account != null ? I18n.T(Tx.purchased_by, paying_account.account_holder) : "");
         if (paying_account != null) // adds component for locking the crate so only the buyer (or their department) can open it
             await C.AddComponent(typeof(datum_component_locked_to_account), paying_account);
 
@@ -147,7 +148,7 @@ public partial class datum_supply_pack_custom : datum_supply_pack
         object cost = __extra.Length > 1 ? __extra[1] : null;
         object contains = __extra.Length > 2 ? __extra[2] : null;
         await base.New();
-        name = I18n.T("[]'s Mining Order", purchaser);
+        name = I18n.T(Tx.s_mining_order, purchaser);
         this.cost = Dm.num(cost);
         this.contains = contains as DmList;
     }
@@ -161,7 +162,7 @@ public partial class datum_supply_pack_custom_minerals : datum_supply_pack_custo
     {
         object purchaser = __extra.Length > 0 ? __extra[0] : null;
         await base.New(__extra);
-        name = I18n.T("[]'s Materials Order", purchaser);
+        name = I18n.T(Tx.s_materials_order, purchaser);
     }
 
     ///Alters material amrkey & adjust order quantities if they exceed whats on the market
@@ -179,11 +180,11 @@ public partial class datum_supply_pack_custom_minerals : datum_supply_pack_custo
             object singular_name = Dm.initial((Type)possible_stack, (obj_item_stack p) => p.singular_name);
             if (available_quantity > market_quantity)
             {
-                string message = I18n.T("[]: requested=[] sheets, available=[] sheets, adjusted=[] sheets.", singular_name, available_quantity, market_quantity, market_quantity - available_quantity);
+                string message = I18n.T(Tx.requested_sheets_available_sheets_adjust, singular_name, available_quantity, market_quantity, market_quantity - available_quantity);
                 available_quantity = market_quantity;
                 if (!Dm.truthy(available_quantity))
                 {
-                    Dm.append(ref result, I18n.T("[]: order cancelled due to insufficient sheets in the market.", singular_name));
+                    Dm.append(ref result, I18n.T(Tx.order_cancelled_due_to_insufficient_shee, singular_name));
                     Dm.remove(ref contains, possible_stack);
                     continue;
                 }

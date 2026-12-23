@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_ai_hauntium_haunted_bt_nodes;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,7 +54,7 @@ public partial class datum_bt_node_ai_behavior_item_escape_grasp : datum_bt_node
         var item_holder = item_pawn.loc as mob;
         if (!ismob(item_holder))
             return Dm.bitor(AI_BEHAVIOR_DELAY, AI_BEHAVIOR_FAILED);
-        item_pawn.visible_message(span_warning(I18n.T("[] slips out of the hands of []!", item_pawn, item_holder)));
+        item_pawn.visible_message(span_warning(I18n.T(Tx.slips_out_of_the_hands_of, item_pawn, item_holder)));
         Waiting.NoSleep(item_holder.dropItemToGround(item_pawn, TRUE));
         return Dm.bitor(AI_BEHAVIOR_DELAY, AI_BEHAVIOR_SUCCEEDED);
     }

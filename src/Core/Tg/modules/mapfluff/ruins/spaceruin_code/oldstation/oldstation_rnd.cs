@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mapfluff_ruins_spaceruin_code_oldstation_oldstation_rnd;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,7 +46,7 @@ public partial class obj_machinery_rnd_server_oldstation : obj_machinery_rnd_ser
         if (!in_range(user, this) && !isobserver(user))
             return dot;
 
-        Dm.append(ref dot, span_notice(I18n.T("Insert [] to generate points.", EXAMINE_HINT(I18n.T("Research Notes")))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.insert_to_generate_points, EXAMINE_HINT(I18n.T(Tx.research_notes)))));
         return dot;
     }
 

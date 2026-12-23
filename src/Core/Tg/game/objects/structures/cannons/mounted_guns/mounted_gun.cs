@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_cannons_mounted_guns_mounted_gun;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,13 +37,13 @@ public partial class obj_structure_mounted_gun : obj_structure
             return null;
 
         if (Dm.truthy(anchorable_gun) && Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? I18n.T("Unanchor") : I18n.T("Anchor");
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? I18n.T(Tx.unanchor) : I18n.T(Tx.anchor);
 
         if (Dm.truthy(is_type_in_list(held_item, accepted_ammo_types)))
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Load weapon");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.load_weapon);
 
         if (held_item == null)
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Fire weapon");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.fire_weapon);
 
         return CONTEXTUAL_SCREENTIP_SET;
     }
@@ -74,20 +75,20 @@ public partial class obj_structure_mounted_gun : obj_structure
 
         if (Dm.truthy(is_firing))
         {
-            balloon_alert(user, I18n.T("gun firing!"));
+            balloon_alert(user, I18n.T(Tx.gun_firing));
             return ITEM_INTERACT_BLOCKING;
         }
 
         bool fully_loaded = shots_in_gun >= max_shots_per_fire;
         if (fully_loaded)
         {
-            balloon_alert(user, I18n.T("already loaded!"));
+            balloon_alert(user, I18n.T(Tx.already_loaded));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (load_delay > 0)
         {
-            user.visible_message(span_warning(I18n.T("[] starts loading [].", user, this)));
+            user.visible_message(span_warning(I18n.T(Tx.starts_loading, user, this)));
             if (!Dm.truthy(await do_after(user, load_delay, target: this)))
                 return ITEM_INTERACT_BLOCKING;
         }
@@ -106,7 +107,7 @@ public partial class obj_structure_mounted_gun : obj_structure
             return dot;
         if (Dm.truthy(is_firing))
         {
-            balloon_alert(user, I18n.T("gun firing!"));
+            balloon_alert(user, I18n.T(Tx.gun_firing));
             return dot;
         }
         await try_firing(user as mob_living);
@@ -127,7 +128,7 @@ public partial class obj_structure_mounted_gun : obj_structure
     {
         if (!Dm.truthy(shots_in_gun))
         {
-            balloon_alert(user, I18n.T("not loaded!"));
+            balloon_alert(user, I18n.T(Tx.not_loaded));
             return;
         }
 
@@ -238,13 +239,13 @@ public partial class obj_structure_mounted_gun_organ_gun : obj_structure_mounted
     public override async DmTask<object> examine_more(mob user = null)
     {
         object dot = await base.examine_more(user);
-        Dm.append(ref dot, span_notice(I18n.T("<b><i>Looking down at \\the [], you recall a tale told to you in some distant memory...</i></b>", this)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.looking_down_at_you_recall_a_tale, this)));
 
-        Dm.append(ref dot, span_info(I18n.T("To commit an act of vengeance is not unlike to enter a blood pact with a devil, ending the life of another, at the cost of your own.")));
-        Dm.append(ref dot, span_info(I18n.T("When humanity first spilled the blood of its own kind, with likely nothing more than a rock, the seal was broken. Vengeance was borne unto the world.")));
-        Dm.append(ref dot, span_info(I18n.T("However, vengeance alone is not enough to carry through the grim deed of murder. One must gain an advantage over their adversary.")));
-        Dm.append(ref dot, span_info(I18n.T("As such, the man who ended another's life with a stone, was in turn smote himself by another wielding a spear. After spears, bows. Swords. Guns. Tanks. Missiles. And on and on Vengeance fed. Growing stronger. Growing Worse.")));
-        Dm.append(ref dot, span_info(I18n.T("Vengeance persists to this day. It sometimes may slumber, seemingly content with having gorged itself, but in the end, its ceaseless hunger can be neither numbed nor sated.")));
+        Dm.append(ref dot, span_info(I18n.T(Tx.to_commit_an_act_of_vengeance_is)));
+        Dm.append(ref dot, span_info(I18n.T(Tx.when_humanity_first_spilled_the_blood_of)));
+        Dm.append(ref dot, span_info(I18n.T(Tx.however_vengeance_alone_is_not_enough_to)));
+        Dm.append(ref dot, span_info(I18n.T(Tx.as_such_the_man_who_ended_anothers)));
+        Dm.append(ref dot, span_info(I18n.T(Tx.vengeance_persists_to_this_day_it_someti)));
         return dot;
     }
 
@@ -270,10 +271,10 @@ public partial class obj_structure_mounted_gun_ratvarian_repeater : obj_structur
             return null;
 
         if (Dm.truthy(anchorable_gun) && Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? I18n.T("Unanchor") : I18n.T("Anchor");
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? I18n.T(Tx.unanchor) : I18n.T(Tx.anchor);
 
         if (held_item == null)
-            context[SCREENTIP_CONTEXT_LMB] = shots_in_gun >= max_shots_per_fire ? I18n.T("Fire weapon") : I18n.T("Crank weapon");
+            context[SCREENTIP_CONTEXT_LMB] = shots_in_gun >= max_shots_per_fire ? I18n.T(Tx.fire_weapon) : I18n.T(Tx.crank_weapon);
 
         return CONTEXTUAL_SCREENTIP_SET;
     }
@@ -291,7 +292,7 @@ public partial class obj_structure_mounted_gun_ratvarian_repeater : obj_structur
 
         if (load_delay > 0)
         {
-            user.visible_message(span_warning(I18n.T("[] starts winding [].", user, this)));
+            user.visible_message(span_warning(I18n.T(Tx.starts_winding, user, this)));
             if (!Dm.truthy(await do_after(user, load_delay, target: this)))
                 return;
         }
@@ -330,20 +331,20 @@ public partial class obj_structure_mounted_gun_ballista : obj_structure_mounted_
 
         if (Dm.truthy(is_firing))
         {
-            balloon_alert(user, I18n.T("gun firing!"));
+            balloon_alert(user, I18n.T(Tx.gun_firing));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (loaded_spear != null)
         {
-            balloon_alert(user, I18n.T("already loaded!"));
+            balloon_alert(user, I18n.T(Tx.already_loaded));
             return ITEM_INTERACT_BLOCKING;
         }
 
         playsound(this, Dm.resource("sound/items/weapons/draw_bow.ogg"), 50, FALSE, 5);
         if (load_delay > 0)
         {
-            user.visible_message(span_warning(I18n.T("[] starts loading [].", user, this)));
+            user.visible_message(span_warning(I18n.T(Tx.starts_loading, user, this)));
             if (!Dm.truthy(await do_after(user, load_delay, target: this)))
                 return ITEM_INTERACT_BLOCKING;
         }

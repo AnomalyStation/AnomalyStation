@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_equipment_lazarus_injector;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,12 +40,12 @@ public partial class obj_item_lazarus_injector : obj_item
         var target_animal = (mob_living)target;
         if (!Dm.truthy(target_animal.compare_sentience_type(revive_type))) // Will also return false if not a basic or simple mob, which are the only two we want anyway
         {
-            balloon_alert(user, I18n.T("invalid creature!"));
+            balloon_alert(user, I18n.T(Tx.invalid_creature));
             return ITEM_INTERACT_BLOCKING;
         }
         if (target_animal.stat != DEAD)
         {
-            balloon_alert(user, I18n.T("it's not dead!"));
+            balloon_alert(user, I18n.T(Tx.its_not_dead));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -56,7 +57,7 @@ public partial class obj_item_lazarus_injector : obj_item
     // tg: code/modules/mining/equipment/lazarus_injector.dm:49
     public virtual void expend(atom revived_target = null, mob user = null)
     {
-        user.visible_message(span_notice(I18n.T("[] injects [] with [], reviving it.", user, revived_target, this)));
+        user.visible_message(span_notice(I18n.T(Tx.injects_with_reviving_it, user, revived_target, this)));
         SSblackbox.record_feedback("tally", "lazarus_injector", 1, revived_target.GetType());
         loaded = FALSE;
         playsound(this, Dm.resource("sound/effects/refill.ogg"), 50, TRUE);
@@ -79,9 +80,9 @@ public partial class obj_item_lazarus_injector : obj_item
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (!Dm.truthy(loaded))
-            Dm.append(ref dot, span_info(I18n.T("[] is empty.", this)));
+            Dm.append(ref dot, span_info(I18n.T(Tx.is_empty, this)));
         if (Dm.truthy(malfunctioning))
-            Dm.append(ref dot, span_info(I18n.T("The display on [] seems to be flickering.", this)));
+            Dm.append(ref dot, span_info(I18n.T(Tx.the_display_on_seems_to_be_flickering, this)));
         return dot;
     }
 }

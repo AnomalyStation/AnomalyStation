@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_cult_cult_objectives;
 
 namespace Anomaly.Core.Tg;
 
@@ -131,9 +132,9 @@ public partial class datum_objective_sacrifice : datum_objective
     public override void update_explanation_text()
     {
         if (target != null)
-            explanation_text = I18n.T("Sacrifice [], the [] via invoking an Offer rune with [] on it and three acolytes around it.", target, target.assigned_role.title, target.p_them());
+            explanation_text = I18n.T(Tx.sacrifice_the_via_invoking_an_offer_rune, target, target.assigned_role.title, target.p_them());
         else
-            explanation_text = I18n.T("The veil has already been weakened here, proceed to the final objective.");
+            explanation_text = I18n.T(Tx.the_veil_has_already_been_weakened_here);
     }
 }
 
@@ -158,7 +159,7 @@ public partial class datum_objective_eldergod : datum_objective
     // tg: code/modules/antagonists/cult/cult_objectives.dm:99
     public override void update_explanation_text()
     {
-        explanation_text = I18n.T("Summon Nar'Sie by invoking the rune 'Summon Nar'Sie'. The summoning can only be accomplished in [] - where the veil is weak enough for the ritual to begin.", english_list(summon_spots));
+        explanation_text = I18n.T(Tx.summon_narsie_by_invoking_the_rune_summo, english_list(summon_spots));
     }
 
     // tg: code/modules/antagonists/cult/cult_objectives.dm:102

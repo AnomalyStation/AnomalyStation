@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_ballistic_launchers;
 
 namespace Anomaly.Core.Tg;
 
@@ -111,8 +112,8 @@ public partial class obj_item_gun_ballistic_rocketlauncher : obj_item_gun_ballis
     // tg: code/modules/projectiles/guns/ballistic/launchers.dm:135
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_warning(I18n.T("[] aims [] at the ground! It looks like [] performing a sick rocket jump!", user, this, user.p_theyre())),
-            span_userdanger(I18n.T("You aim [] at the ground to perform a bisnasty rocket jump...", this)));
+        user.visible_message(span_warning(I18n.T(Tx.aims_at_the_ground_it_looks_like, user, this, user.p_theyre())),
+            span_userdanger(I18n.T(Tx.you_aim_at_the_ground_to_perform, this)));
         if (Dm.truthy(can_shoot()))
         {
             ADD_TRAIT(user, TRAIT_NO_TRANSFORM, REF(this));
@@ -130,8 +131,8 @@ public partial class obj_item_gun_ballistic_rocketlauncher : obj_item_gun_ballis
         await sleep(0.5f * SECONDS);
         await shoot_with_empty_chamber(user);
         await sleep(2 * SECONDS);
-        user.visible_message(span_warning(I18n.T("[] looks about the room realizing [] still there. [] proceed to shove [] down their throat and choke []self with it!", user, user.p_theyre(), user.p_They(), this, user.p_them())),
-            span_userdanger(I18n.T("You look around after realizing you're still here, then proceed to choke yourself to death with []!", this)));
+        user.visible_message(span_warning(I18n.T(Tx.looks_about_the_room_realizing_still_the, user, user.p_theyre(), user.p_They(), this, user.p_them())),
+            span_userdanger(I18n.T(Tx.you_look_around_after_realizing_youre_st, this)));
         await sleep(2 * SECONDS);
         return OXYLOSS;
     }

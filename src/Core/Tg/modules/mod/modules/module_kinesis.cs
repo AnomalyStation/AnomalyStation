@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mod_modules_module_kinesis;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,12 +54,12 @@ public partial class obj_item_mod_module_anomaly_locked_kinesis : obj_item_mod_m
         }
         if (!Dm.truthy(range_check(target)))
         {
-            balloon_alert(mod.wearer, I18n.T("too far!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.too_far));
             return dot;
         }
         if (!Dm.truthy(can_grab(target)))
         {
-            balloon_alert(mod.wearer, I18n.T("can't grab!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.cant_grab));
             return dot;
         }
         await drain_power(use_energy_cost);
@@ -84,7 +85,7 @@ public partial class obj_item_mod_module_anomaly_locked_kinesis : obj_item_mod_m
         }
         if (!Dm.truthy(range_check(grabbed_atom)))
         {
-            balloon_alert(mod.wearer, I18n.T("out of range!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.out_of_range));
             clear_grab();
             return null;
         }
@@ -368,7 +369,7 @@ public partial class obj_item_mod_module_anomaly_locked_kinesis_admin : obj_item
     public override object get_configuration(mob user = null)
     {
         DmList dot = base.get_configuration(user) as DmList;
-        dot["phasing"] = add_ui_configuration(I18n.T("Phasing"), "bool", phasing);
+        dot["phasing"] = add_ui_configuration(I18n.T(Tx.phasing), "bool", phasing);
         return dot;
     }
 

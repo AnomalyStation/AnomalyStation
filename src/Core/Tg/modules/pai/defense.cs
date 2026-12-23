@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_pai_defense;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,15 +38,15 @@ public partial class mob_living_silicon_pai : mob_living_silicon
         {
             case 1:
                 await adjust_stutter(1 * MINUTES / s);
-                to_chat(this, span_danger(I18n.T("Warning: Feedback loop detected in speech module.")));
+                to_chat(this, span_danger(I18n.T(Tx.warning_feedback_loop_detected_in_speech)));
                 break;
             case 2:
                 await adjust_slurring(float.PositiveInfinity);
-                to_chat(this, span_danger(I18n.T("Warning: Audio synthesizer CPU stuck.")));
+                to_chat(this, span_danger(I18n.T(Tx.warning_audio_synthesizer_cpu_stuck)));
                 break;
             case 3:
                 await set_derpspeech(float.PositiveInfinity);
-                to_chat(this, span_danger(I18n.T("Warning: Vocabulary databank corrupted.")));
+                to_chat(this, span_danger(I18n.T(Tx.warning_vocabulary_databank_corrupted)));
                 break;
         }
         if (prob(40))
@@ -82,22 +83,22 @@ public partial class mob_living_silicon_pai : mob_living_silicon
         var human = user as mob_living_carbon_human;
         if (!Dm.truthy(human?.combat_mode))
         {
-            visible_message(span_notice(I18n.T("[] gently pats [] on the head, eliciting an off-putting buzzing from its holographic field.", user, this)));
+            visible_message(span_notice(I18n.T(Tx.gently_pats_on_the_head_eliciting_an, user, this)));
             return null;
         }
         await human.do_attack_animation(this);
         if (!Dm.eq(user.name, master_name))
         {
-            visible_message(span_danger(I18n.T("[] stomps on []!.", user, this)));
+            visible_message(span_danger(I18n.T(Tx.stomps_on, user, this)));
             take_holo_damage(2);
             return null;
         }
-        visible_message(span_notice(I18n.T("Responding to its master's touch, [] disengages its holochassis emitter, rapidly losing coherence.", this)));
+        visible_message(span_notice(I18n.T(Tx.responding_to_its_masters_touch_disengag, this)));
         if (!Dm.truthy(await do_after(user, 1 * SECONDS, this)))
             return null;
         await fold_in();
         if (Dm.truthy(await human.put_in_hands(card)))
-            user.visible_message(span_notice(I18n.T("[] promptly scoops up [] pAI's card.", user, user.p_their())));
+            user.visible_message(span_notice(I18n.T(Tx.promptly_scoops_up_pais_card, user, user.p_their())));
         return null;
     }
 
@@ -108,7 +109,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
         if (Dm.eq(dot, BULLET_ACT_HIT) && (Dm.truthy(hitting_projectile.stun) || Dm.truthy(hitting_projectile.paralyze)))
         {
             await fold_in(force: TRUE);
-            visible_message(span_warning(I18n.T("The electrically-charged projectile disrupts []'s holomatrix, forcing [] to fold in!", this, p_them())));
+            visible_message(span_warning(I18n.T(Tx.the_electrically_charged_projectile_disr, this, p_them())));
         }
         return dot;
     }
@@ -123,7 +124,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
         if (holochassis_health < 0)
             Waiting.Detach(fold_in(force: TRUE));
         if (amount > 0)
-            to_chat(this, span_userdanger(I18n.T("The impact degrades your holochassis!")));
+            to_chat(this, span_userdanger(I18n.T(Tx.the_impact_degrades_your_holochassis)));
         update_health_hud();
         return amount;
     }

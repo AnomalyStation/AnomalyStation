@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.controllers_subsystem_economy;
 
 namespace Anomaly.Core.Tg;
 
@@ -195,10 +196,10 @@ public partial class datum_controller_subsystem_economy : datum_controller_subsy
     {
         string fluff_string = "";
         if (!HAS_TRAIT(SSeconomy, TRAIT_MARKET_CRASHING))
-            fluff_string = I18n.T(", but company countermeasures protect <b>YOU</b> from being affected!");
+            fluff_string = I18n.T(Tx.but_company_countermeasures_protect_you);
         else
-            fluff_string = I18n.T(", and company countermeasures are failing to protect <b>YOU</b> from being affected. We're all doomed!");
-        earning_report = I18n.T("<b>Sector Economic Report</b><br><br> Sector vendor prices is currently at <b>[]%</b>[]<br><br> The station spending power is currently <b>[] []</b>, and the crew's targeted allowance is at <b>[] []</b>.<br><br>[]",
+            fluff_string = I18n.T(Tx.and_company_countermeasures_are_failing);
+        earning_report = I18n.T(Tx.sector_economic_report_sector_vendor_pri,
             SSeconomy.inflation_value__proc() * 100, fluff_string, station_total, MONEY_NAME_CAPITALIZED, station_target, MONEY_NAME_CAPITALIZED, SSstock_market.news_string);
         bool update_alerts = false;
         if (HAS_TRAIT(SSstation, STATION_TRAIT_ECONOMY_ALERTS) && (living_player_count() > 1))
@@ -215,12 +216,12 @@ public partial class datum_controller_subsystem_economy : datum_controller_subsy
             }
             if (moneybags != null)
             {
-                earning_report = Dm.add(earning_report, I18n.T("Our GMM Spotlight would like to alert you that <b>[]</b> is your station's most affulent crewmate! They've hit it big with [] [] saved. ", moneybags.account_holder, moneybags.account_balance, MONEY_NAME));
+                earning_report = Dm.add(earning_report, I18n.T(Tx.our_gmm_spotlight_would_like_to_alert, moneybags.account_holder, moneybags.account_balance, MONEY_NAME));
                 update_alerts = true;
                 await inflict_moneybags(moneybags);
             }
         }
-        earning_report = Dm.add(earning_report, I18n.T("That's all from the <i>Nanotrasen Economist Division</i>."));
+        earning_report = Dm.add(earning_report, I18n.T(Tx.thats_all_from_the_nanotrasen_economist));
         GLOB.news_network.submit_article(earning_report, "Station Earnings Report", NEWSCASTER_STATION_ANNOUNCEMENTS, null, update_alert: update_alerts ? TRUE : FALSE); // silicons SI6b
         return TRUE;
     }

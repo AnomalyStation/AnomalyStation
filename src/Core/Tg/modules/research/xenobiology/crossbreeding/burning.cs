@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_xenobiology_crossbreeding_burning;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,11 +36,11 @@ public partial class obj_item_slimecross_burning : obj_item_slimecross
         datum_reagents holder = (datum_reagents)reagents;
         if (!Dm.truthy(holder.has_reagent(typeof(datum_reagent_toxin_plasma), 10)))
         {
-            to_chat(user, span_warning(I18n.T("This extract needs to be full of plasma to activate!")));
+            to_chat(user, span_warning(I18n.T(Tx.this_extract_needs_to_be_full_of)));
             return null;
         }
         await holder.remove_reagent(typeof(datum_reagent_toxin_plasma), 10);
-        to_chat(user, span_notice(I18n.T("You squeeze the extract, and it absorbs the plasma!")));
+        to_chat(user, span_notice(I18n.T(Tx.you_squeeze_the_extract_and_it_absorbs)));
         playsound(this, "sound/effects/bubbles/bubbles.ogg", 50, TRUE);
         playsound(this, "sound/effects/magic/fireball.ogg", 50, TRUE);
         await do_effect(user);
@@ -61,7 +62,7 @@ public partial class obj_item_slimecross_burning_grey : obj_item_slimecross_burn
     public override async DmTask do_effect(mob user = null)
     {
         mob_living_basic_slime new_slime = Dm.@new<mob_living_basic_slime>(get_turf(user), typeof(datum_slime_type_grey));
-        new_slime.visible_message(span_danger(I18n.T("A baby slime emerges from [], and it nuzzles [] before burbling hungrily!", this, user)));
+        new_slime.visible_message(span_danger(I18n.T(Tx.a_baby_slime_emerges_from_and_it, this, user)));
         await new_slime.befriend((mob_living)user); //Gas, gas, gas
         new_slime.bodytemperature = T0C + 400; //We gonna step on the gas.
         await new_slime.set_nutrition(SLIME_HUNGER_NUTRITION); //Tonight, we fight!
@@ -75,7 +76,7 @@ public partial class obj_item_slimecross_burning_orange : obj_item_slimecross_bu
     // tg: code/modules/research/xenobiology/crossbreeding/burning.dm:46
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_danger(I18n.T("[] boils over with a caustic gas!", this)));
+        user.visible_message(span_danger(I18n.T(Tx.boils_over_with_a_caustic_gas, this)));
         await do_chem_smoke(7, user, get_turf(user), typeof(datum_reagent_consumable_condensedcapsaicin), 100, log: TRUE);
         await base.do_effect(user);
     }
@@ -87,7 +88,7 @@ public partial class obj_item_slimecross_burning_purple : obj_item_slimecross_bu
     // tg: code/modules/research/xenobiology/crossbreeding/burning.dm:55
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_notice(I18n.T("[] fills with a bubbling liquid!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.fills_with_a_bubbling_liquid, this)));
         Dm.@new<obj_item_slimecrossbeaker_autoinjector_slimestimulant>(get_turf(user));
         await base.do_effect(user);
     }
@@ -99,7 +100,7 @@ public partial class obj_item_slimecross_burning_blue : obj_item_slimecross_burn
     // tg: code/modules/research/xenobiology/crossbreeding/burning.dm:64
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_danger(I18n.T("[] flash-freezes the area!", this)));
+        user.visible_message(span_danger(I18n.T(Tx.flash_freezes_the_area, this)));
         foreach (turf_open T in Dm.each<turf_open>(range(3, get_turf(user))))
             await T.MakeSlippery(TURF_WET_PERMAFROST, min_wet_time: 10, wet_time_to_add: 5);
         foreach (mob_living_carbon M in Dm.each<mob_living_carbon>(range(5, get_turf(user))))
@@ -107,7 +108,7 @@ public partial class obj_item_slimecross_burning_blue : obj_item_slimecross_burn
             if (M != user)
             {
                 M.bodytemperature = BODYTEMP_COLD_DAMAGE_LIMIT + 10; //Not quite cold enough to hurt.
-                to_chat(M, span_danger(I18n.T("You feel a chill run down your spine, and the floor feels a bit slippery with frost...")));
+                to_chat(M, span_danger(I18n.T(Tx.you_feel_a_chill_run_down_your)));
             }
         }
         await base.do_effect(user);
@@ -125,7 +126,7 @@ public partial class obj_item_slimecross_burning_metal : obj_item_slimecross_bur
             await W.dismantle_wall(1);
             playsound(W, "sound/effects/break_stone.ogg", 50, TRUE);
         }
-        user.visible_message(span_danger(I18n.T("[] pulses violently, and shatters the walls around it!", this)));
+        user.visible_message(span_danger(I18n.T(Tx.pulses_violently_and_shatters_the_walls, this)));
         await base.do_effect(user);
     }
 }
@@ -136,7 +137,7 @@ public partial class obj_item_slimecross_burning_yellow : obj_item_slimecross_bu
     // tg: code/modules/research/xenobiology/crossbreeding/burning.dm:89
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_danger(I18n.T("[] explodes into an electrical field!", this)));
+        user.visible_message(span_danger(I18n.T(Tx.explodes_into_an_electrical_field, this)));
         playsound(get_turf(this), "sound/items/weapons/zapbang.ogg", 50, TRUE);
         foreach (mob_living M in Dm.each<mob_living>(range(4, get_turf(user))))
         {
@@ -147,7 +148,7 @@ public partial class obj_item_slimecross_burning_yellow : obj_item_slimecross_bu
                     await C.electrocute_act(25, this);
                 else
                     await M.adjust_fire_loss(25);
-                to_chat(M, span_danger(I18n.T("You feel a sharp electrical pulse!")));
+                to_chat(M, span_danger(I18n.T(Tx.you_feel_a_sharp_electrical_pulse)));
             }
         }
         await base.do_effect(user);
@@ -160,7 +161,7 @@ public partial class obj_item_slimecross_burning_darkpurple : obj_item_slimecros
     // tg: code/modules/research/xenobiology/crossbreeding/burning.dm:106
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_danger(I18n.T("[] sublimates into a cloud of plasma!", this)));
+        user.visible_message(span_danger(I18n.T(Tx.sublimates_into_a_cloud_of_plasma, this)));
         turf T = get_turf(user);
         T.atmos_spawn_air(Dm.text("[]=60", GAS_PLASMA));
         await base.do_effect(user);
@@ -173,7 +174,7 @@ public partial class obj_item_slimecross_burning_darkblue : obj_item_slimecross_
     // tg: code/modules/research/xenobiology/crossbreeding/burning.dm:116
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_danger(I18n.T("[] releases a burst of chilling smoke!", this)));
+        user.visible_message(span_danger(I18n.T(Tx.releases_a_burst_of_chilling_smoke, this)));
         await ((datum_reagents)user.reagents).add_reagent(typeof(datum_reagent_medicine_regen_jelly), 10);
         await do_chem_smoke(7, user, get_turf(user), typeof(datum_reagent_consumable_frostoil), 40, log: TRUE);
         await base.do_effect(user);
@@ -197,9 +198,9 @@ public partial class obj_item_slimecross_burning_silver : obj_item_slimecross_bu
             await ((datum_reagents)food.reagents).add_reagent(typeof(datum_reagent_toxin_slimejelly), 5); //Oh god it burns
             ADD_TRAIT(food, TRAIT_FOOD_SILVER, INNATE_TRAIT);
             if (prob(50))
-                food.desc += I18n.T(" It smells strange...");
+                food.desc += I18n.T(Tx.it_smells_strange);
         }
-        user.visible_message(span_danger(I18n.T("[] produces a few pieces of food!", this)));
+        user.visible_message(span_danger(I18n.T(Tx.produces_a_few_pieces_of_food, this)));
         await base.do_effect(user);
     }
 }
@@ -210,7 +211,7 @@ public partial class obj_item_slimecross_burning_bluespace : obj_item_slimecross
     // tg: code/modules/research/xenobiology/crossbreeding/burning.dm:145
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_danger(I18n.T("[] sparks, and lets off a shockwave of bluespace energy!", this)));
+        user.visible_message(span_danger(I18n.T(Tx.sparks_and_lets_off_a_shockwave_of, this)));
         foreach (mob_living L in Dm.each<mob_living>(range(1, get_turf(user))))
         {
             if (L != user)
@@ -230,7 +231,7 @@ public partial class obj_item_slimecross_burning_sepia : obj_item_slimecross_bur
     // tg: code/modules/research/xenobiology/crossbreeding/burning.dm:158
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_notice(I18n.T("[] shapes itself into a camera!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.shapes_itself_into_a_camera, this)));
         Dm.@new<obj_item_camera_rewind>(get_turf(user));
         await base.do_effect(user);
     }
@@ -242,7 +243,7 @@ public partial class obj_item_slimecross_burning_cerulean : obj_item_slimecross_
     // tg: code/modules/research/xenobiology/crossbreeding/burning.dm:167
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_notice(I18n.T("[] produces a potion!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.produces_a_potion, this)));
         Dm.@new<obj_item_slimepotion_extract_cloner>(get_turf(user));
         await base.do_effect(user);
     }
@@ -257,12 +258,12 @@ public partial class obj_item_slimecross_burning_pyrite : obj_item_slimecross_bu
         area user_area = get_area(user) as area;
         if (user_area.apc == null)
         {
-            user.visible_message(span_danger(I18n.T("[] releases a colorful wave of energy, but nothing seems to happen.", this)));
+            user.visible_message(span_danger(I18n.T(Tx.releases_a_colorful_wave_of_energy_but, this)));
             return;
         }
 
         await user_area.apc.break_lights();
-        user.visible_message(span_danger(I18n.T("[] releases a colorful wave of energy, which shatters the lights!", this)));
+        user.visible_message(span_danger(I18n.T(Tx.releases_a_colorful_wave_of_energy_which, this)));
         await base.do_effect(user);
     }
 }
@@ -273,7 +274,7 @@ public partial class obj_item_slimecross_burning_red : obj_item_slimecross_burni
     // tg: code/modules/research/xenobiology/crossbreeding/burning.dm:190
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_danger(I18n.T("[] pulses a hazy red aura for a moment, which wraps around []!", this, user)));
+        user.visible_message(span_danger(I18n.T(Tx.pulses_a_hazy_red_aura_for_a, this, user)));
         foreach (mob_living_basic_slime slime_in_view in Dm.each<mob_living_basic_slime>(view(7, get_turf(user))))
         {
             // DV647: a slime that has no friends has no friends list; tg subtracts the user from that null, a runtime that stops the
@@ -284,7 +285,7 @@ public partial class obj_item_slimecross_burning_red : obj_item_slimecross_burni
             foreach (DmList ex_friend in Dm.each<DmList>(friends))
                 slime_in_view.unfriend((object)ex_friend as mob_living);
             slime_in_view.set_enraged_behaviour();
-            slime_in_view.visible_message(span_danger(I18n.T("The [] is driven into a dangerous frenzy!", slime_in_view)));
+            slime_in_view.visible_message(span_danger(I18n.T(Tx.the_is_driven_into_a_dangerous_frenzy, slime_in_view)));
         }
         await base.do_effect(user);
     }
@@ -305,10 +306,10 @@ public partial class obj_item_slimecross_burning_green : obj_item_slimecross_bur
         if (!Dm.truthy(await L.put_in_hands(blade)))
         {
             qdel(blade);
-            user.visible_message(span_warning(I18n.T("[] melts onto []'s arm, boiling the flesh horribly!", this, user)));
+            user.visible_message(span_warning(I18n.T(Tx.melts_onto_s_arm_boiling_the_flesh, this, user)));
         }
         else
-            user.visible_message(span_danger(I18n.T("[] sublimates the flesh around []'s arm, transforming the bone into a gruesome blade!", this, user)));
+            user.visible_message(span_danger(I18n.T(Tx.sublimates_the_flesh_around_s_arm_transf, this, user)));
         await user.emote("scream");
         await L.apply_damage(30, BURN, L.get_active_hand());
         await base.do_effect(user);
@@ -321,7 +322,7 @@ public partial class obj_item_slimecross_burning_pink : obj_item_slimecross_burn
     // tg: code/modules/research/xenobiology/crossbreeding/burning.dm:224
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_notice(I18n.T("[] shrinks into a small, gel-filled pellet!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.shrinks_into_a_small_gel_filled_pellet, this)));
         Dm.@new<obj_item_slimecrossbeaker_pax>(get_turf(user));
         await base.do_effect(user);
     }
@@ -333,7 +334,7 @@ public partial class obj_item_slimecross_burning_gold : obj_item_slimecross_burn
     // tg: code/modules/research/xenobiology/crossbreeding/burning.dm:233
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_danger(I18n.T("[] shudders violently, and summons an army for []!", this, user)));
+        user.visible_message(span_danger(I18n.T(Tx.shudders_violently_and_summons_an_army_f, this, user)));
         for (int i = 1; i <= 3; i++) //Less than gold normally does, since it's safer and faster.
         {
             mob_living spawned_mob = create_random_mob(get_turf(user), HOSTILE_SPAWN) as mob_living;
@@ -356,7 +357,7 @@ public partial class obj_item_slimecross_burning_oil : obj_item_slimecross_burni
     public override async DmTask do_effect(mob user = null)
     {
         await DmTask.CompletedTask;
-        user.visible_message(span_warning(I18n.T("[] activates []. It's going to explode!", user, this)), span_danger(I18n.T("You activate []. It crackles in anticipation", this)));
+        user.visible_message(span_warning(I18n.T(Tx.activates_its_going_to_explode, user, this)), span_danger(I18n.T(Tx.you_activate_it_crackles_in_anticipation, this)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(boom)), 5 * SECONDS, file: "code/modules/research/xenobiology/crossbreeding/burning.dm", line: 248);
     }
 
@@ -383,7 +384,7 @@ public partial class obj_item_slimecross_burning_black : obj_item_slimecross_bur
     {
         if (!isliving(user))
             return;
-        user.visible_message(span_danger(I18n.T("[] absorbs [], transforming [] into a slime!", this, user, user.p_them())));
+        user.visible_message(span_danger(I18n.T(Tx.absorbs_transforming_into_a_slime, this, user, user.p_them())));
         datum_action_cooldown_spell_shapeshift_slime_form transform = Dm.@new<datum_action_cooldown_spell_shapeshift_slime_form>((object)user.mind ?? user);
         transform.remove_on_restore = TRUE;
         await transform.Grant(user);
@@ -398,7 +399,7 @@ public partial class obj_item_slimecross_burning_lightpink : obj_item_slimecross
     // tg: code/modules/research/xenobiology/crossbreeding/burning.dm:278
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_danger(I18n.T("[] lets off a hypnotizing pink glow!", this)));
+        user.visible_message(span_danger(I18n.T(Tx.lets_off_a_hypnotizing_pink_glow, this)));
         foreach (mob_living_carbon C in Dm.each<mob_living_carbon>(view(7, get_turf(user))))
             await ((datum_reagents)C.reagents).add_reagent(typeof(datum_reagent_pax), 5);
         await base.do_effect(user);
@@ -411,7 +412,7 @@ public partial class obj_item_slimecross_burning_adamantine : obj_item_slimecros
     // tg: code/modules/research/xenobiology/crossbreeding/burning.dm:288
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_notice(I18n.T("[] crystallizes into a large shield!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.crystallizes_into_a_large_shield, this)));
         Dm.@new<obj_item_shield_adamantineshield>(get_turf(user));
         await base.do_effect(user);
     }
@@ -423,7 +424,7 @@ public partial class obj_item_slimecross_burning_rainbow : obj_item_slimecross_b
     // tg: code/modules/research/xenobiology/crossbreeding/burning.dm:297
     public override async DmTask do_effect(mob user = null)
     {
-        user.visible_message(span_notice(I18n.T("[] flattens into a glowing rainbow blade.", this)));
+        user.visible_message(span_notice(I18n.T(Tx.flattens_into_a_glowing_rainbow_blade, this)));
         Dm.@new<obj_item_knife_rainbowknife>(get_turf(user));
         await base.do_effect(user);
     }

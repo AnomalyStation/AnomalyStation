@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_weaponry_melee_dualsaber;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,12 +40,12 @@ public partial class obj_item_dualsaber : obj_item
     {
         if (user != null && HAS_TRAIT(user, TRAIT_HULK))
         {
-            to_chat(user, span_warning(I18n.T("You lack the grace to wield this!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_lack_the_grace_to_wield_this)));
             return COMPONENT_TWOHANDED_BLOCK_WIELD;
         }
         if (HAS_TRAIT_FROM(this, TRAIT_NODROP, HAND_REPLACEMENT_TRAIT))
         {
-            to_chat(user, span_warning(I18n.T("You can't seem to hold [] properly!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_seem_to_hold_properly, this)));
             return COMPONENT_TWOHANDED_BLOCK_WIELD;
         }
         update_weight_class(w_class_on);
@@ -86,7 +87,7 @@ public partial class obj_item_dualsaber : obj_item
     {
         if (HAS_TRAIT(this, TRAIT_WIELDED))
         {
-            user.visible_message(span_suicide(I18n.T("[] begins spinning way too fast! It looks like [] trying to commit suicide!", user, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.begins_spinning_way_too_fast_it_looks, user, user.p_theyre())));
 
             obj_item_bodypart_head myhead = user.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart_head; //stole from chainsaw code
             obj_item_organ_brain mybrain = user.get_organ_slot(ORGAN_SLOT_BRAIN) as obj_item_organ_brain;
@@ -107,14 +108,14 @@ public partial class obj_item_dualsaber : obj_item
                 }
                 else
                 {
-                    user.visible_message(span_suicide(I18n.T("[] panics and starts choking to death!", user)));
+                    user.visible_message(span_suicide(I18n.T(Tx.panics_and_starts_choking_to_death, user)));
                     return OXYLOSS;
                 }
             }
         }
         else
         {
-            user.visible_message(span_suicide(I18n.T("[] begins beating []self to death with \\the []'s handle! It probably would've been cooler if [] turned it on first!", user, user.p_them(), this, user.p_they())));
+            user.visible_message(span_suicide(I18n.T(Tx.begins_beating_self_to_death_with_s, user, user.p_them(), this, user.p_they())));
         }
         return BRUTELOSS;
     }
@@ -151,7 +152,7 @@ public partial class obj_item_dualsaber : obj_item
     {
         if (HAS_TRAIT(user, TRAIT_HULK))
         {
-            to_chat(user, span_warning(I18n.T("You grip the blade too hard and accidentally drop it!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_grip_the_blade_too_hard_and)));
             if (HAS_TRAIT(this, TRAIT_WIELDED))
             {
                 await user.dropItemToGround(this, force: TRUE);
@@ -181,7 +182,7 @@ public partial class obj_item_dualsaber : obj_item
     // tg: code/game/objects/items/weaponry/melee/dualsaber.dm:151
     public virtual async DmTask impale(mob_living user = null)
     {
-        to_chat(user, span_warning(I18n.T("You twirl around a bit before losing your balance and impaling yourself on [].", this)));
+        to_chat(user, span_warning(I18n.T(Tx.you_twirl_around_a_bit_before_losing, this)));
         if (HAS_TRAIT(this, TRAIT_WIELDED))
             await user.take_bodypart_damage(20, 25, check_armor: TRUE);
         else
@@ -250,8 +251,8 @@ public partial class obj_item_dualsaber : obj_item
             return "";
         string in_mouth = "";
         if (iscarbon(user) && user.get_item_by_slot(ITEM_SLOT_MASK) != null)
-            in_mouth = I18n.T(", barely missing [] nose", user.p_their());
-        object dot = span_rose(I18n.T("[] swings [] [][]. [] light[] [] in the process.", user, user.p_their(), name, in_mouth, user.p_They(), user.p_s(), A.loc == user ? Dm.text("[] []", user.p_their(), A.name) : A));
+            in_mouth = I18n.T(Tx.barely_missing_nose, user.p_their());
+        object dot = span_rose(I18n.T(Tx.swings_light_in_the_process, user, user.p_their(), name, in_mouth, user.p_They(), user.p_s(), A.loc == user ? Dm.text("[] []", user.p_their(), A.name) : A));
         playsound(loc, hitsound, get_clamped_volume(), TRUE, -1);
         add_fingerprint(user);
         // Light your candles while spinning around the room
@@ -264,11 +265,11 @@ public partial class obj_item_dualsaber : obj_item
     {
         if (Dm.truthy(hacked))
         {
-            to_chat(user, span_warning(I18n.T("It's starting to look like a triple rainbow - no, nevermind.")));
+            to_chat(user, span_warning(I18n.T(Tx.its_starting_to_look_like_a_triple)));
             return ITEM_INTERACT_BLOCKING;
         }
         hacked = TRUE;
-        to_chat(user, span_warning(I18n.T("2XRNBW_ENGAGE")));
+        to_chat(user, span_warning(I18n.T(Tx.n2xrnbw_engage)));
         saber_color = "rainbow";
         update_appearance();
         return ITEM_INTERACT_SUCCESS;

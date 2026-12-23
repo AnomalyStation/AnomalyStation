@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_fugitive_hunters_hunter_outfits;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,7 +70,7 @@ public partial class datum_outfit_russian_hunter : datum_outfit
 
         if (equip_to.wear_id is obj_item_card_id equipped_card)
         {
-            equipped_card.assignment = I18n.T("Russian Bounty Hunter");
+            equipped_card.assignment = I18n.T(Tx.russian_bounty_hunter);
             equipped_card.registered_name = equip_to.real_name;
             equipped_card.update_label();
             await equipped_card.update_icon();

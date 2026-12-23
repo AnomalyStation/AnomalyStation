@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_parasitic_infection;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,7 +33,7 @@ public partial class datum_disease_parasite : datum_disease
             if (SPT_PROB(5, seconds_per_tick))
             {
                 if (prob(50))
-                    to_chat(affected_mob, span_notice(I18n.T("You feel the weight loss already!")));
+                    to_chat(affected_mob, span_notice(I18n.T(Tx.you_feel_the_weight_loss_already)));
                 await affected_mob.adjust_nutrition(-3);
             }
         }
@@ -41,7 +42,7 @@ public partial class datum_disease_parasite : datum_disease
             if (SPT_PROB(10, seconds_per_tick))
             {
                 if (prob(20))
-                    to_chat(affected_mob, span_notice(I18n.T("You're... REALLY starting to feel the weight loss.")));
+                    to_chat(affected_mob, span_notice(I18n.T(Tx.youre_really_starting_to_feel_the_weight)));
                 await affected_mob.adjust_nutrition(-6);
             }
         }
@@ -52,12 +53,12 @@ public partial class datum_disease_parasite : datum_disease
                 if (affected_mob.nutrition >= 100)
                 {
                     if (prob(10))
-                        to_chat(affected_mob, span_warning(I18n.T("You feel like your body's shedding weight rapidly!")));
+                        to_chat(affected_mob, span_warning(I18n.T(Tx.you_feel_like_your_bodys_shedding_weight)));
                     await affected_mob.adjust_nutrition(-12);
                 }
                 else
                 {
-                    to_chat(affected_mob, span_warning(I18n.T("You feel much, MUCH lighter!")));
+                    to_chat(affected_mob, span_warning(I18n.T(Tx.you_feel_much_much_lighter)));
                     await affected_mob.vomit(VOMIT_CATEGORY_BLOOD, lost_nutrition: 20);
                     // disease code already checks if the liver exists otherwise it is cured
                     obj_item_organ_liver affected_liver = affected_mob.get_organ_slot(ORGAN_SLOT_LIVER) as obj_item_organ_liver;

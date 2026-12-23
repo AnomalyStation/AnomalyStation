@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_spooky;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,14 +46,14 @@ public partial class datum_element_spooky : datum_element
         {
             if (Dm.truthy(rattle_bones(user as mob_living, Dm.num(stam_damage_mult) * 2)))
             {
-                to_chat(user, span_userdanger(I18n.T("Your ears weren't meant for this spectral sound.")));
+                to_chat(user, span_userdanger(I18n.T(Tx.your_ears_werent_meant_for_this_spectral)));
                 if (ishuman(user))
                     Waiting.Detach(spectral_change((mob_living_carbon_human)user, user as mob_living, source as obj_item));
             }
             return;
         }
 
-        to_chat(target, span_userdanger(I18n.T("<b>DOOT</b")));
+        to_chat(target, span_userdanger(I18n.T(Tx.doot_b)));
 
         if (Dm.truthy(rattle_bones(target)))
             Waiting.Detach(spectral_change(target as mob_living_carbon_human, user as mob_living, source as obj_item));
@@ -104,16 +105,16 @@ public partial class datum_element_spooky : datum_element
 
         if (Dm.truthy(single_use))
         {
-            to_chat(user, span_warning(I18n.T("You feel like [] has lost its spookiness...", source)));
+            to_chat(user, span_warning(I18n.T(Tx.you_feel_like_has_lost_its_spookiness, source)));
             Detach(source);
         }
 
         await human.Paralyze(2 * SECONDS);
         human.set_species(typeof(datum_species_skeleton));
-        human.visible_message(span_warning(I18n.T("[] has given up on life as a mortal.", human)));
-        to_chat(human, span_boldnotice(I18n.T("You are a spooky skeleton!")));
+        human.visible_message(span_warning(I18n.T(Tx.has_given_up_on_life_as_a, human)));
+        to_chat(human, span_boldnotice(I18n.T(Tx.you_are_a_spooky_skeleton)));
         to_chat(human,
-            span_boldnotice(I18n.T("A new life and identity has begun.[] You haven't forgotten your past life, and are still beholden to past loyalties.", Dm.truthy(too_spooky) ? " Help your fellow skeletons into bringing out the spooky-pocalypse." : "")));
+            span_boldnotice(I18n.T(Tx.a_new_life_and_identity_has_begun, Dm.truthy(too_spooky) ? " Help your fellow skeletons into bringing out the spooky-pocalypse." : "")));
         Waiting.Detach(change_name(human)); //time for a new name!
 
         if (!Dm.truthy(too_spooky))
@@ -121,7 +122,7 @@ public partial class datum_element_spooky : datum_element
         turf turf = get_turf(human);
         if (!prob(90))
         {
-            to_chat(human, span_boldwarning(I18n.T("The spooky gods forgot to ship your instrument. Better luck next unlife.")));
+            to_chat(human, span_boldwarning(I18n.T(Tx.the_spooky_gods_forgot_to_ship_your)));
             return;
         }
         var instrument = (Type)pick(typeof(obj_item_instrument_saxophone_spectral), typeof(obj_item_instrument_trumpet_spectral), typeof(obj_item_instrument_trombone_spectral));
@@ -131,7 +132,7 @@ public partial class datum_element_spooky : datum_element
     // tg: code/datums/elements/spooky.dm:97
     public virtual async DmTask change_name(mob_living_carbon_human spooked = null)
     {
-        object skeleton_name = spooked.client != null ? await sanitize_name(await tgui_input_text(spooked, I18n.T("Enter your new skeleton name"), I18n.T("Spookifier"), spooked.real_name, MAX_NAME_LEN)) : null;
+        object skeleton_name = spooked.client != null ? await sanitize_name(await tgui_input_text(spooked, I18n.T(Tx.enter_your_new_skeleton_name), I18n.T(Tx.spookifier), spooked.real_name, MAX_NAME_LEN)) : null;
         if (!Dm.truthy(skeleton_name))
             skeleton_name = "spooky skeleton"; // "\improper spooky skeleton"
         await spooked.fully_replace_character_name(null, skeleton_name, log_new_name: TRUE);

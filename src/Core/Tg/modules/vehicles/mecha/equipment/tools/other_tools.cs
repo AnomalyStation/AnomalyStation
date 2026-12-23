@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha_equipment_tools_other_tools;
 
 namespace Anomaly.Core.Tg;
 
@@ -90,7 +91,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_gravcatapult : obj_ite
             {
                 if (target == null || Dm.truthy(target.anchored) || Dm.num(target.move_resist) >= MOVE_FORCE_EXTREMELY_STRONG)
                 {
-                    to_chat(source, Dm.text("[][]", icon2html(this, source), span_warning(I18n.T("Unable to lock on []!", target__atom))));
+                    to_chat(source, Dm.text("[][]", icon2html(this, source), span_warning(I18n.T(Tx.unable_to_lock_on, target__atom))));
                     return null;
                 }
                 if (ismob(target))
@@ -98,12 +99,12 @@ public partial class obj_item_mecha_parts_mecha_equipment_gravcatapult : obj_ite
                     mob M = target as mob;
                     if (Dm.truthy(M.mob_negates_gravity()))
                     {
-                        to_chat(source, Dm.text("[][]", icon2html(this, source), span_warning(I18n.T("[] immune to gravitational impulses, unable to lock!", target))));
+                        to_chat(source, Dm.text("[][]", icon2html(this, source), span_warning(I18n.T(Tx.immune_to_gravitational_impulses_unable, target))));
                         return null;
                     }
                 }
                 movable_target = target;
-                to_chat(source, Dm.text("[][]", icon2html(this, source), span_notice(I18n.T("locked on [].", target))));
+                to_chat(source, Dm.text("[][]", icon2html(this, source), span_notice(I18n.T(Tx.locked_on, target))));
             }
             else if (target__atom != movable_target)
             {
@@ -117,7 +118,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_gravcatapult : obj_ite
                     return await base.action(source, target__atom, modifiers);
                 }
                 movable_target = null;
-                to_chat(source, Dm.text("[][]", icon2html(this, source), span_notice(I18n.T("Lock on [] disengaged.", movable_target))));
+                to_chat(source, Dm.text("[][]", icon2html(this, source), span_notice(I18n.T(Tx.lock_on_disengaged, movable_target))));
             }
         }
         else if (mode == GRAVPUSH_MODE)
@@ -352,13 +353,13 @@ public partial class obj_item_mecha_parts_mecha_equipment_generator : obj_item_m
         {
             if (Dm.truthy(active))
             {
-                to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_warning(I18n.T("Power generation enabled."))));
+                to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_warning(I18n.T(Tx.power_generation_enabled))));
                 START_PROCESSING(SSobj, this);
                 log_message("Activated.", LOG_MECHA);
             }
             else
             {
-                to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_warning(I18n.T("Power generation disabled."))));
+                to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_warning(I18n.T(Tx.power_generation_disabled))));
                 STOP_PROCESSING(SSobj, this);
                 log_message("Deactivated.", LOG_MECHA);
             }
@@ -388,14 +389,14 @@ public partial class obj_item_mecha_parts_mecha_equipment_generator : obj_item_m
         {
             active = FALSE;
             log_message("Deactivated - no fuel.", LOG_MECHA);
-            to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_notice(I18n.T("Fuel reserves depleted."))));
+            to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_notice(I18n.T(Tx.fuel_reserves_depleted))));
             return PROCESS_KILL;
         }
         object current_charge = chassis.get_charge();
         if (current_charge == null)
         {
             active = FALSE;
-            to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_notice(I18n.T("No power cell detected."))));
+            to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_notice(I18n.T(Tx.no_power_cell_detected))));
             log_message("Deactivated.", LOG_MECHA);
             return PROCESS_KILL;
         }
@@ -417,14 +418,14 @@ public partial class obj_item_mecha_parts_mecha_equipment_generator : obj_item_m
     {
         if (Dm.eq(inserted_fuel.amount, 0)) //if we somehow have a sheet of 0 fuel
         {
-            to_chat(user, Dm.text("[][]", icon2html(this, user), span_warning(I18n.T("[] traces in target minimal! [] cannot be used as fuel.", fuel, inserted_fuel))));
+            to_chat(user, Dm.text("[][]", icon2html(this, user), span_warning(I18n.T(Tx.traces_in_target_minimal_cannot_be_used, fuel, inserted_fuel))));
             return;
         }
         //how much fuel is needed to fill the generator to its max capacity, in units
         float units_to_load = fuel == null ? max_fuel : Math.Max(max_fuel - Dm.num(fuel.amount) * SHEET_MATERIAL_AMOUNT, 0);
         if (units_to_load == 0)
         {
-            to_chat(user, Dm.text("[][]", icon2html(this, user), span_notice(I18n.T("Unit is full."))));
+            to_chat(user, Dm.text("[][]", icon2html(this, user), span_notice(I18n.T(Tx.unit_is_full))));
             return;
         }
         //how much new fuel are we inserting, in sheets
@@ -434,7 +435,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_generator : obj_item_m
         else
             fuel = Dm.@new(inserted_fuel.type, this, fuel_to_load) as obj_item_stack_sheet;
         await inserted_fuel.use(fuel_to_load);
-        to_chat(user, Dm.text("[][]", icon2html(this, user), span_notice(I18n.T("[] unit[] of [] successfully loaded.", fuel_to_load, fuel_to_load == 1 ? "" : "s", fuel))));
+        to_chat(user, Dm.text("[][]", icon2html(this, user), span_notice(I18n.T(Tx.unit_of_successfully_loaded, fuel_to_load, fuel_to_load == 1 ? "" : "s", fuel))));
     }
 
     ///Introduces the actual fuel type to be used, as well as the starting amount of said fuel
@@ -467,7 +468,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_thrusters : obj_item_m
         {
             if (istype(part, type))
             {
-                to_chat(user, span_warning(I18n.T("[] already has this thruster package!", mecha)));
+                to_chat(user, span_warning(I18n.T(Tx.already_has_this_thruster_package, mecha)));
                 return ITEM_INTERACT_BLOCKING;
             }
         }
@@ -513,7 +514,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_thrusters : obj_item_m
         if (chassis.active_thrusters == this)
             return;
         chassis.active_thrusters = this;
-        to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_notice(I18n.T("[] enabled.", this))));
+        to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_notice(I18n.T(Tx.enabled, this))));
     }
 
     // tg: code/modules/vehicles/mecha/equipment/tools/other_tools.dm:454
@@ -522,7 +523,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_thrusters : obj_item_m
         if (chassis.active_thrusters != this)
             return;
         chassis.active_thrusters = null;
-        to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_notice(I18n.T("[] disabled.", this))));
+        to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_notice(I18n.T(Tx.disabled, this))));
     }
 
     // tg: code/modules/vehicles/mecha/equipment/tools/other_tools.dm:460
@@ -597,7 +598,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_concealed_weapon_bay :
     {
         if (Dm.truthy(Dm.bitand(M.mech_type, EXOSUIT_MODULE_COMBAT)))
         {
-            to_chat(user, span_warning(I18n.T("[] does not have the correct bolt configuration!", M)));
+            to_chat(user, span_warning(I18n.T(Tx.does_not_have_the_correct_bolt_configura, M)));
             return ITEM_INTERACT_BLOCKING;
         }
         return await base.try_attach_part(user, M, attach_right);
@@ -619,10 +620,10 @@ public partial class obj_item_mecha_parts_mecha_equipment_concealed_weapon_bay :
             icon = existing_equip.icon;
             icon_state = existing_equip.icon_state;
             qdel(existing_equip);
-            user.visible_message(span_notice(I18n.T("[] hollows out [] and puts something in.", user, this)), span_notice(I18n.T("You attach the concealed weapon bay to [] within the shell of [].", mech, this)));
+            user.visible_message(span_notice(I18n.T(Tx.hollows_out_and_puts_something_in, user, this)), span_notice(I18n.T(Tx.you_attach_the_concealed_weapon_bay_to, mech, this)));
         }
         else
-            user.visible_message(span_notice(I18n.T("[] attaches [] to [].", user, this, mech)), span_notice(I18n.T("You attach [] to [].", this, mech)));
+            user.visible_message(span_notice(I18n.T(Tx.attaches_to, user, this, mech)), span_notice(I18n.T(Tx.you_attach_to, this, mech)));
         await attach(mech, attach_right);
         mech.mech_type = Dm.bitor(mech.mech_type, EXOSUIT_MODULE_CONCEALED_WEP_BAY);
         return TRUE;
@@ -649,7 +650,7 @@ public partial class obj_item_mecha_parts_camera_kit : obj_item_mecha_parts
     {
         if (mech.chassis_camera != null)
         {
-            balloon_alert(user, I18n.T("already has a camera!"));
+            balloon_alert(user, I18n.T(Tx.already_has_a_camera));
             return ITEM_INTERACT_BLOCKING;
         }
 

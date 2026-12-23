@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_damage_threshold;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,9 +54,9 @@ public partial class datum_element_damage_threshold : datum_element
             obj_item item_hitting = hitby as obj_item;
             object tap_vol = item_hitting is obj_item ? item_hitting.get_clamped_volume() : 50;
             source.visible_message(
-                span_warning(I18n.T("[] looks unharmed!", source)),
-                span_warning(I18n.T("[] deals no damage to you!", attack_text)),
-                span_hear(I18n.T("You hear a thud.")),
+                span_warning(I18n.T(Tx.looks_unharmed, source)),
+                span_warning(I18n.T(Tx.deals_no_damage_to_you, attack_text)),
+                span_hear(I18n.T(Tx.you_hear_a_thud)),
                 COMBAT_MESSAGE_RANGE);
             playsound(source, "sound/items/weapons/tap.ogg", tap_vol, TRUE, -1);
             return SUCCESSFUL_BLOCK;

@@ -453,6 +453,7 @@ public sealed partial class ServerHost
         if (action.Kind != ActionKind.Say && (action.SayType != null || action.SayChannel != null || action.SayVisible)) { why = "a say's fields on another action"; return false; }
         if (action.Kind != ActionKind.RadialPick && (action.RadialMenu != 0 || action.RadialElement != 0)) { why = "a radial pick's fields on another action"; return false; }
         if (action.Kind != ActionKind.ObjectRange && action.ObjectChunks != 0) { why = "an object range on another action"; return false; }
+        if (action.Kind != ActionKind.Language && action.Localized) { why = "a language choice on another action"; return false; }
         bool ui = action.Kind is ActionKind.UiAct or ActionKind.UiClose;
         if (!ui && (action.UiWindow != 0 || action.UiAction != null || action.UiParams != null)) { why = "a UI action's fields on another action"; return false; }
         if (action.Kind != ActionKind.HotbarPress && action.HotbarCell != 0) { why = "a hotbar cell on another action"; return false; }
@@ -580,6 +581,9 @@ public sealed partial class ServerHost
             case ActionKind.ObjectRange: // version 117: the client's object distance
                 if (!ObjectRange.IsValid(action.ObjectChunks)) { why = "an object range out of range"; return false; }
                 if (action.EffectiveTargetKind != TargetKind.None) { why = "an object range with a target"; return false; }
+                return true;
+            case ActionKind.Language: // version 125: whether the client shows a language other than English
+                if (action.EffectiveTargetKind != TargetKind.None) { why = "a language choice with a target"; return false; }
                 return true;
             case ActionKind.KeyCombo: // version 109: a key in tg's full_key form; what listens for it is the mob's
                 if (!KeybindingNames.IsValidKeyCombo(action.Text)) { why = "a key combo with no valid key"; return false; }
@@ -1129,7 +1133,11 @@ public sealed partial class ServerHost
         {
             if (s.State != SessionState.Joined) continue;
             while (s.Outbox.Count > 0)
-                Send(s, Channel.Control, _codec.Encode(s.Outbox.Dequeue()));
+            {
+                ServerText text = s.Outbox.Dequeue();
+                // version 125: a client that shows another language gets the line with the records of its parts
+                Send(s, Channel.Control, s.Localized && text.Runs != null ? Codec.Encode(new KeyedText(text.Type, text.Html, text.Runs)) : _codec.Encode(text));
+            }
             while (s.ControlOutbox.Count > 0)
                 Send(s, Channel.Control, s.ControlOutbox.Dequeue());
             while (s.SpeechOutbox.Count > 0)

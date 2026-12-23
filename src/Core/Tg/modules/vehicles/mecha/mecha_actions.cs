@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha_mecha_actions;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,7 +29,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
     {
         if (!Dm.truthy(Dm.bitand(mecha_flags, CAN_STRAFE)))
         {
-            to_chat(occupants, I18n.T("this mecha doesn't support strafing!"));
+            to_chat(occupants, I18n.T(Tx.this_mecha_doesnt_support_strafing));
             return;
         }
 
@@ -36,7 +37,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
 
         foreach (mob occupant in Dm.each<mob>(occupants))
         {
-            balloon_alert(occupant, I18n.T("strafing []", Dm.truthy(strafe) ? "on" : "off"));
+            balloon_alert(occupant, I18n.T(Tx.strafing, Dm.truthy(strafe) ? "on" : "off"));
             occupant.playsound_local(this, Dm.resource("sound/machines/terminal/terminal_eject.ogg"), 50, TRUE);
         }
         log_message(Dm.text("Toggled strafing mode [].", Dm.truthy(strafe) ? "on" : "off"), LOG_MECHA);
@@ -203,29 +204,29 @@ public partial class datum_action_vehicle_sealed_mecha_swap_seat : datum_action_
 
         if (Dm.eq(chassis.occupants.Count, chassis.max_occupants))
         {
-            chassis.balloon_alert(owner, I18n.T("other seat occupied!"));
+            chassis.balloon_alert(owner, I18n.T(Tx.other_seat_occupied));
             return dot;
         }
         DmList drivers = chassis.return_drivers();
-        chassis.balloon_alert(owner, I18n.T("moving to other seat..."));
+        chassis.balloon_alert(owner, I18n.T(Tx.moving_to_other_seat));
         chassis.is_currently_ejecting = TRUE;
         if (!Dm.truthy(await do_after(owner, Dm.truthy(chassis.has_gravity()) ? chassis.exit_delay : 0, chassis)))
         {
-            chassis.balloon_alert(owner, I18n.T("interrupted!"));
+            chassis.balloon_alert(owner, I18n.T(Tx.interrupted));
             chassis.is_currently_ejecting = FALSE;
             return dot;
         }
         chassis.is_currently_ejecting = FALSE;
         if (Dm.@in(owner, drivers))
         {
-            chassis.balloon_alert(owner, I18n.T("controlling gunner seat"));
+            chassis.balloon_alert(owner, I18n.T(Tx.controlling_gunner_seat));
             chassis.remove_control_flags(owner, Dm.bitor(VEHICLE_CONTROL_DRIVE, VEHICLE_CONTROL_SETTINGS));
             await chassis.add_control_flags(owner, Dm.bitor(VEHICLE_CONTROL_MELEE, VEHICLE_CONTROL_EQUIPMENT));
             chassis.remove_all_equipment_actions(owner);
         }
         else
         {
-            chassis.balloon_alert(owner, I18n.T("controlling pilot seat"));
+            chassis.balloon_alert(owner, I18n.T(Tx.controlling_pilot_seat));
             chassis.remove_control_flags(owner, Dm.bitor(VEHICLE_CONTROL_MELEE, VEHICLE_CONTROL_EQUIPMENT));
             await chassis.add_control_flags(owner, Dm.bitor(VEHICLE_CONTROL_DRIVE, VEHICLE_CONTROL_SETTINGS));
             await chassis.generate_equipment_actions(owner);
@@ -284,7 +285,7 @@ public partial class datum_action_vehicle_sealed_mecha_equipment : datum_action_
 
         await equipment.set_active(Dm.truthy(equipment.active) ? FALSE : TRUE);
         await equipment.handle_ui_act("toggle");
-        chassis.balloon_alert(owner, I18n.T("[] []!", equipment.name, Dm.truthy(equipment.active) ? "on" : "off"));
+        chassis.balloon_alert(owner, I18n.T(Tx.text, equipment.name, Dm.truthy(equipment.active) ? "on" : "off"));
         return dot;
     }
 
@@ -292,7 +293,7 @@ public partial class datum_action_vehicle_sealed_mecha_equipment : datum_action_
     public virtual async DmTask set_equipment(obj_item_mecha_parts_mecha_equipment passed_equipment = null)
     {
         equipment = passed_equipment;
-        name = I18n.T("Toggle []", equipment.name);
+        name = I18n.T(Tx.toggle, equipment.name);
         desc = equipment.desc;
         target = equipment;
         if (target != null)
@@ -332,7 +333,7 @@ public partial class datum_action_vehicle_sealed_mecha_equipment_cargo_module : 
 
             if (!Dm.truthy(length(cargo_radial)))
             {
-                chassis.balloon_alert(owner, I18n.T("cargo hold empty!"));
+                chassis.balloon_alert(owner, I18n.T(Tx.cargo_hold_empty));
                 return null;
             }
 
@@ -340,7 +341,7 @@ public partial class datum_action_vehicle_sealed_mecha_equipment_cargo_module : 
             if (picked_item == null || !Dm.@in(picked_item, cargo_hold.contents))
                 return null;
 
-            to_chat(chassis.occupants, Dm.text("[][]", icon2html(cargo_hold, chassis.occupants), span_notice(I18n.T("You unload [].", picked_item))));
+            to_chat(chassis.occupants, Dm.text("[][]", icon2html(cargo_hold, chassis.occupants), span_notice(I18n.T(Tx.you_unload, picked_item))));
             await picked_item.forceMove(cargo_hold.drop_location() as atom);
             if (picked_item == chassis.ore_box)
                 chassis.ore_box = null;
@@ -353,7 +354,7 @@ public partial class datum_action_vehicle_sealed_mecha_equipment_cargo_module : 
         if (cargo_hold.contents.Count != 0)
         {
             atom_movable first_item = cargo_hold.contents[1] as atom_movable;
-            to_chat(chassis.occupants, Dm.text("[][]", icon2html(cargo_hold, chassis.occupants), span_notice(I18n.T("You unload [].", first_item))));
+            to_chat(chassis.occupants, Dm.text("[][]", icon2html(cargo_hold, chassis.occupants), span_notice(I18n.T(Tx.you_unload, first_item))));
             await first_item.forceMove(cargo_hold.drop_location() as atom);
             if (first_item == chassis.ore_box)
                 chassis.ore_box = null;
@@ -361,7 +362,7 @@ public partial class datum_action_vehicle_sealed_mecha_equipment_cargo_module : 
             cargo_hold.log_message(Dm.text("Unloaded []. Cargo compartment capacity: []", first_item, cargo_hold.cargo_capacity - cargo_hold.contents.len), LOG_MECHA);
         }
         else
-            chassis.balloon_alert(owner, I18n.T("cargo hold empty!"));
+            chassis.balloon_alert(owner, I18n.T(Tx.cargo_hold_empty));
         return null;
     }
 }
@@ -397,7 +398,7 @@ public partial class datum_action_vehicle_sealed_mecha_equipment_extinguisher_ac
         // Left click - spray
         if (Dm.num((extinguisher.reagents as datum_reagents).total_volume) < Dm.num(extinguisher.required_amount))
         {
-            chassis.balloon_alert(owner, I18n.T("not enough water!"));
+            chassis.balloon_alert(owner, I18n.T(Tx.not_enough_water));
             return null;
         }
 

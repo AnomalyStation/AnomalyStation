@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_revenant_revenant_abilities;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,7 +47,7 @@ public partial class datum_action_mirror_talk : datum_action
         obj_structure_mirror mirror = clicker.loc as obj_structure_mirror;
         if (mirror == null)
             return FALSE;
-        object message = await tgui_input_text(clicker, I18n.T("What do you wish to say?"), I18n.T("Mirror Talk"), max_length: MAX_MESSAGE_LEN);
+        object message = await tgui_input_text(clicker, I18n.T(Tx.what_do_you_wish_to_say), I18n.T(Tx.mirror_talk), max_length: MAX_MESSAGE_LEN);
         if (!Dm.truthy(message) || QDELETED(this) || QDELETED(clicker) || !Dm.truthy(await IsAvailable()))
             return FALSE;
         clicker.log_message(Dm.text("\"[]\"", message), LOG_SAY);
@@ -108,7 +109,7 @@ public partial class datum_action_cooldown_spell_aoe_revenant_overload : datum_a
             if (!Dm.truthy(light.on))
                 continue;
 
-            light.visible_message(span_boldwarning(I18n.T("[] suddenly flares brightly and begins to spark!", light)));
+            light.visible_message(span_boldwarning(I18n.T(Tx.suddenly_flares_brightly_and_begins_to_s, light)));
             do_sparks(4, FALSE, light);
             Dm.@new<obj_effect_temp_visual_revenant>(get_turf(light));
             _addtimer(Dm.@new<datum_callback>(this, nameof(overload_shock), light, caster), 2 * SECONDS, file: "code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm", line: 114);
@@ -290,8 +291,8 @@ public partial class datum_action_cooldown_spell_aoe_revenant_defile : datum_act
         {
             turf_was_defiled = true;
             // the default medipen subtype is epinephrine so we need to use generic hardcoded name/desc
-            cursed_medipen.name = I18n.T("medipen");
-            cursed_medipen.desc = I18n.T("A rapid and safe way to inject reagents into patients for personnel without advanced medical knowledge.");
+            cursed_medipen.name = I18n.T(Tx.medipen);
+            cursed_medipen.desc = I18n.T(Tx.a_rapid_and_safe_way_to_inject);
         }
         foreach (obj_item_reagent_containers_medigel cursed_medigel in Dm.each<obj_item_reagent_containers_medigel>(target_turf))
         {
@@ -391,7 +392,7 @@ public partial class datum_action_cooldown_spell_aoe_revenant_malfunction : datu
                 continue;
             if (Dm.truthy(human.can_block_magic(antimagic_flags)))
                 continue;
-            to_chat(human, span_revenwarning(I18n.T("You feel [].", pick(I18n.T("your sense of direction flicker out"), I18n.T("a stabbing pain in your head"), I18n.T("your mind fill with static")))));
+            to_chat(human, span_revenwarning(I18n.T(Tx.you_feel, pick(I18n.T(Tx.your_sense_of_direction_flicker_out), I18n.T(Tx.a_stabbing_pain_in_your_head), I18n.T(Tx.your_mind_fill_with_static)))));
             Dm.@new<obj_effect_temp_visual_revenant>(human.loc);
             await human.emp_act(EMP_HEAVY);
         }
@@ -429,7 +430,7 @@ public partial class datum_action_cooldown_spell_aoe_revenant_blight : datum_act
                 continue;
             if (Dm.truthy(mob.can_block_magic(antimagic_flags)))
             {
-                to_chat(caster, span_warning(I18n.T("The spell had no effect on []!", mob)));
+                to_chat(caster, span_warning(I18n.T(Tx.the_spell_had_no_effect_on, mob)));
                 continue;
             }
             Dm.@new<obj_effect_temp_visual_revenant>(mob.loc);
@@ -449,7 +450,7 @@ public partial class datum_action_cooldown_spell_aoe_revenant_blight : datum_act
                     if (!blightfound)
                     {
                         await H.ForceContractDisease(Dm.@new<datum_disease_revblight>(), FALSE, TRUE);
-                        to_chat(H, span_revenminor(I18n.T("You feel [].", pick(I18n.T("suddenly sick"), I18n.T("a surge of nausea"), I18n.T("like your skin is <i>wrong</i>")))));
+                        to_chat(H, span_revenminor(I18n.T(Tx.you_feel, pick(I18n.T(Tx.suddenly_sick), I18n.T(Tx.a_surge_of_nausea), I18n.T(Tx.like_your_skin_is_wrong)))));
                     }
                 }
                 else
@@ -528,8 +529,8 @@ public partial class datum_action_cooldown_spell_aoe_revenant_haunt_object : dat
             "#823abb",
             rand(1 * MINUTES, 3 * MINUTES),
             aoe_radius - 1,
-            span_revenwarning(I18n.T("[] begins to float and twirl into the air as it glows a ghastly purple!", victim)),
-            span_revenwarning(I18n.T("[] falls back to the ground, stationary once more.", victim)));
+            span_revenwarning(I18n.T(Tx.begins_to_float_and_twirl_into_the, victim)),
+            span_revenwarning(I18n.T(Tx.falls_back_to_the_ground_stationary_once, victim)));
     }
 }
 

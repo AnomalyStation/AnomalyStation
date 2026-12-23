@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_species_types_plasmamen;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,23 +29,23 @@ public partial class datum_species_plasmaman : datum_species
     // tg: code/modules/mob/living/carbon/human/species_types/plasmamen.dm:78
     public override object get_physical_attributes()
     {
-        return I18n.T("Plasmamen literally breathe and live plasma. They spontaneously combust on contact with oxygen, and besides all the quirks that go with that, they're very vulnerable to all kinds of physical damage due to their brittle structure.");
+        return I18n.T(Tx.plasmamen_literally_breathe_and_live_pla);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/plasmamen.dm:82
     public override object get_species_description()
     {
-        return I18n.T("Found on the Icemoon of Freyja, plasmamen consist of colonial fungal organisms which together form a sentient being. In human space, they're usually attached to skeletons to afford a human touch.");
+        return I18n.T(Tx.found_on_the_icemoon_of_freyja_plasmamen);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/plasmamen.dm:87
     public override object get_species_lore()
     {
         return Dm.list(
-            I18n.T("A confusing species, plasmamen are truly \"a fungus among us\". What appears to be a singular being is actually a colony of millions of organisms surrounding a found (or provided) skeletal structure."),
-            I18n.T("Originally discovered by NT when a researcher fell into an open tank of liquid plasma, the previously unnoticed fungal colony overtook the body creating the first \"true\" plasmaman. The process has since been streamlined via generous donations of convict corpses and plasmamen have been deployed en masse throughout NT to bolster the workforce."),
-            I18n.T("New to the galactic stage, plasmamen are a blank slate. Their appearance, generally regarded as \"ghoulish\", inspires a lot of apprehension in their crewmates. It might be the whole \"flammable purple skeleton\" thing."),
-            I18n.T("The colonids that make up plasmamen require the plasma-rich atmosphere they evolved in. Their psuedo-nervous system runs with externalized electrical impulses that immediately ignite their plasma-based bodies when oxygen is present."));
+            I18n.T(Tx.a_confusing_species_plasmamen_are_truly),
+            I18n.T(Tx.originally_discovered_by_nt_when_a_resea),
+            I18n.T(Tx.new_to_the_galactic_stage_plasmamen_are),
+            I18n.T(Tx.the_colonids_that_make_up_plasmamen_requ));
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/plasmamen.dm:106
@@ -56,33 +57,33 @@ public partial class datum_species_plasmaman : datum_species
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "user-shield"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Protected")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Plasmamen are immune to radiation, poisons, and most diseases."))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.@protected)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.plasmamen_are_immune_to_radiation_poison))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "bone"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Wound Resistance")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Plasmamen have higher tolerance for damage that would wound others."))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.wound_resistance)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.plasmamen_have_higher_tolerance_for_dama))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "wind"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Plasma Healing")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Plasmamen can heal wounds by consuming plasma."))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.plasma_healing)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.plasmamen_can_heal_wounds_by_consuming_p))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "hard-hat"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Protective Helmet")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Plasmamen's helmets provide them shielding from the flashes of welding, as well as an inbuilt flashlight."))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.protective_helmet)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.plasmamens_helmets_provide_them_shieldin))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "fire"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Living Torch")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Plasmamen instantly ignite when their body makes contact with oxygen."))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.living_torch)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.plasmamen_instantly_ignite_when_their_bo))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "briefcase-medical"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Complex Biology")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Plasmamen take specialized medical knowledge to be treated. Do not expect speedy revival, if you are lucky enough to get one at all.")))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.complex_biology)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.plasmamen_take_specialized_medical_knowl)))));
 
         return to_add;
     }

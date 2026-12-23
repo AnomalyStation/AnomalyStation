@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_fishing_sources_subtypes_structures;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class datum_fish_source_holographic : datum_fish_source
     {
         object dot = base.reason_we_cant_fish(rod, fisherman, parent);
         if (!istype(get_area(fisherman), typeof(area_station_holodeck)))
-            return I18n.T("You need to be inside the Holodeck to catch holographic fish.");
+            return I18n.T(Tx.you_need_to_be_inside_the_holodeck);
         return dot;
     }
 
@@ -49,7 +50,7 @@ public partial class datum_fish_source_holographic : datum_fish_source
     public virtual void check_area(mob user = null)
     {
         if (!istype(get_area(user), typeof(area_station_holodeck)))
-            interrupt_challenge(I18n.T("exited holodeck"));
+            interrupt_challenge(I18n.T(Tx.exited_holodeck));
     }
 
     // tg declares this override as (source, user, success) where the signal passes (user, challenge, success) (:77), so its
@@ -74,9 +75,9 @@ public partial class datum_fish_source_hydro_tray : datum_fish_source
 
         obj_machinery_hydroponics_constructable basin = (obj_machinery_hydroponics_constructable)parent;
         if (basin.waterlevel <= 0)
-            return I18n.T("There's no water in [] to fish in.", parent);
+            return I18n.T(Tx.theres_no_water_in_to_fish_in, parent);
         if (basin.myseed != null)
-            return I18n.T("There's a plant growing in [].", parent);
+            return I18n.T(Tx.theres_a_plant_growing_in, parent);
 
         return base.reason_we_cant_fish(rod, fisherman, parent);
     }
@@ -104,7 +105,7 @@ public partial class datum_fish_source_hydro_tray : datum_fish_source
             object created = await base.spawn_reward(reward_path, spawn_location, fishing_spot, __extra);
             if (created is mob_living created_reward)
             {
-                created_reward.name = I18n.T("small []", created_reward.name);
+                created_reward.name = I18n.T(Tx.small, created_reward.name);
                 await created_reward.update_transform(0.75f);
             }
             return created;

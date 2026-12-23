@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cards_deck_deck;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class obj_item_toy_cards_deck : obj_item_toy_cards
     // tg: code/modules/cards/deck/deck.dm:55
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is slitting [] wrists with \\the []! It looks like their luck ran out!", user, user.p_their(), this)));
+        user.visible_message(span_suicide(I18n.T(Tx.is_slitting_wrists_with_it_looks_like, user, user.p_their(), this)));
         playsound(this, "sound/items/cards/cardshuffle.ogg", 50, TRUE);
         return BRUTELOSS;
     }
@@ -59,7 +60,7 @@ public partial class obj_item_toy_cards_deck : obj_item_toy_cards
         DmList dot = await base.examine(user, __extra) as DmList;
 
         if (HAS_TRAIT(user, TRAIT_XRAY_VISION) && count_cards() > 0)
-            dot.Add(span_notice(I18n.T("You scan the deck with your x-ray vision and the top card reads: [].", (fetch_card_atoms()[1] as obj_item_toy_singlecard).cardname)));
+            dot.Add(span_notice(I18n.T(Tx.you_scan_the_deck_with_your_x, (fetch_card_atoms()[1] as obj_item_toy_singlecard).cardname)));
 
         // This can only happen if card_atoms have been generated
         if (LAZYLEN(card_atoms) > 0)
@@ -68,10 +69,10 @@ public partial class obj_item_toy_cards_deck : obj_item_toy_cards
 
             object marked_color = card.getMarkedColor(user as mob_living_carbon);
             if (Dm.truthy(marked_color))
-                dot.Add(span_notice(I18n.T("The top card of the deck has a [] mark on the corner!", marked_color)));
+                dot.Add(span_notice(I18n.T(Tx.the_top_card_of_the_deck_has, marked_color)));
         }
 
-        dot.Add(span_notice(I18n.T("Click and drag the deck to yourself to pickup."))); // This should be a context screentip
+        dot.Add(span_notice(I18n.T(Tx.click_and_drag_the_deck_to_yourself))); // This should be a context screentip
         return dot;
     }
 
@@ -81,28 +82,28 @@ public partial class obj_item_toy_cards_deck : obj_item_toy_cards
         if (this == held_item)
         {
             obj_item_toy_cards_deck dealer_deck = (obj_item_toy_cards_deck)held_item;
-            context[SCREENTIP_CONTEXT_LMB] = HAS_TRAIT(dealer_deck, TRAIT_WIELDED) ? I18n.T("Recycle mode") : I18n.T("Dealer mode");
-            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Shuffle");
+            context[SCREENTIP_CONTEXT_LMB] = HAS_TRAIT(dealer_deck, TRAIT_WIELDED) ? I18n.T(Tx.recycle_mode) : I18n.T(Tx.dealer_mode);
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.shuffle);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (held_item == null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Draw card");
-            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Draw card faceup");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.draw_card);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.draw_card_faceup);
             // add drag & drop screentip here in the future
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (held_item is obj_item_toy_singlecard)
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Recycle card");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.recycle_card);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (held_item is obj_item_toy_cards_cardhand)
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Recycle cards");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.recycle_cards);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -123,7 +124,7 @@ public partial class obj_item_toy_cards_deck : obj_item_toy_cards
         shuffle_cooldown = Dm.num(world.time) + shuffle_time; // COOLDOWN_START
         shuffle_inplace(fetch_card_atoms());
         playsound(this, "sound/items/cards/cardshuffle.ogg", 50, TRUE);
-        user.balloon_alert_to_viewers(I18n.T("shuffles the deck"));
+        user.balloon_alert_to_viewers(I18n.T(Tx.shuffles_the_deck));
         _addtimer(Dm.@new<datum_callback>(this, nameof(CardgameEvent), user), 60 * SECONDS, TIMER_OVERRIDE | TIMER_UNIQUE, file: "code/modules/cards/deck/deck.dm", line: 114);
     }
 
@@ -135,7 +136,7 @@ public partial class obj_item_toy_cards_deck : obj_item_toy_cards
     {
         if (count_cards() == 0)
         {
-            to_chat(user, span_warning(I18n.T("There are no more cards to draw!")));
+            to_chat(user, span_warning(I18n.T(Tx.there_are_no_more_cards_to_draw)));
             return null;
         }
         DmList cards = fetch_card_atoms();
@@ -192,7 +193,7 @@ public partial class obj_item_toy_cards_deck : obj_item_toy_cards
             card.Flip();
         await card.pickup(user);
         await user.put_in_hands(card);
-        user.balloon_alert_to_viewers(I18n.T("draws a card"));
+        user.balloon_alert_to_viewers(I18n.T(Tx.draws_a_card));
         return null;
     }
 
@@ -208,7 +209,7 @@ public partial class obj_item_toy_cards_deck : obj_item_toy_cards
     {
         if (!HAS_TRAIT(this, TRAIT_WIELDED))
         {
-            to_chat(user, span_notice(I18n.T("You must hold the [] with both hands to shuffle.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_must_hold_the_with_both_hands, this)));
             return CLICK_ACTION_BLOCKING;
         }
 
@@ -251,12 +252,12 @@ public partial class obj_item_toy_cards_deck : obj_item_toy_cards
 
         if (insert(tool as obj_item_toy) == null)
         {
-            to_chat(user, span_warning(I18n.T("\\The [] is stacked too high!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_stacked_too_high, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         string card_grammar = tool is obj_item_toy_singlecard ? "card" : "cards";
-        user.balloon_alert_to_viewers(I18n.T("puts [] in deck", card_grammar));
+        user.balloon_alert_to_viewers(I18n.T(Tx.puts_in_deck, card_grammar));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -271,7 +272,7 @@ public partial class obj_item_toy_cards_deck : obj_item_toy_cards
         if (throwingdatum?.get_thrower() is not mob_living thrower) // if a mob didn't throw it (need two people to play 52 pickup)
             return dot;
 
-        target.visible_message(span_warning(I18n.T("[] is forced to play 52 card pickup!", target)), span_warning(I18n.T("You are forced to play 52 card pickup.")));
+        target.visible_message(span_warning(I18n.T(Tx.is_forced_to_play_52_card_pickup, target)), span_warning(I18n.T(Tx.you_are_forced_to_play_52_card)));
         Waiting.NoSleep(target.add_mood_event("lost_52_card_pickup", typeof(datum_mood_event_lost_52_card_pickup)));
         Waiting.NoSleep(thrower.add_mood_event("won_52_card_pickup", typeof(datum_mood_event_won_52_card_pickup)));
         add_memory_in_range(target, 7, typeof(datum_memory_playing_card_pickup), Dm.named("protagonist", thrower), Dm.named("deuteragonist", target), Dm.named("antagonist", this));

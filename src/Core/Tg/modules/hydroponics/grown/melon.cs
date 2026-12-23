@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_grown_melon;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class obj_item_food_grown_melonlike : obj_item_food_grown
         if (our_seed != null)
             pulp_count += Dm.round(Dm.num(our_seed.potency) / 25);
 
-        user.balloon_alert(user, I18n.T("scooped out [] pulp(s)", pulp_count));
+        user.balloon_alert(user, I18n.T(Tx.scooped_out_pulp_s, pulp_count));
         for (float i = 1; i <= pulp_count; i++)
             Dm.@new(pulp_type, user.loc);
 
@@ -37,7 +38,7 @@ public partial class obj_item_food_grown_melonlike : obj_item_food_grown
                 received_armor = Dm.@new(fire_resistant_chestplate_type) as obj_item_clothing;
             else
                 received_armor = Dm.@new(chestplate_type) as obj_item_clothing;
-            to_chat(user, span_notice(I18n.T("You hollow \\the [] into a helmet with [].", this, tool)));
+            to_chat(user, span_notice(I18n.T(Tx.you_hollow_into_a_helmet_with, this, tool)));
         }
         else
         {
@@ -45,7 +46,7 @@ public partial class obj_item_food_grown_melonlike : obj_item_food_grown
                 received_armor = Dm.@new(fire_resistant_helmet_type) as obj_item_clothing;
             else
                 received_armor = Dm.@new(helmet_type) as obj_item_clothing;
-            to_chat(user, span_notice(I18n.T("You hollow \\the [] into a chestplate with [].", this, tool)));
+            to_chat(user, span_notice(I18n.T(Tx.you_hollow_into_a_chestplate_with, this, tool)));
         }
 
         await remove_item_from_storage(user);
@@ -61,7 +62,7 @@ public partial class obj_item_seeds_watermelon : obj_item_seeds
     // tg: code/modules/hydroponics/grown/melon.dm:76
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is swallowing []! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_swallowing_it_looks_like_trying_to, user, this, user.p_theyre())));
         await user.gib(DROP_ALL_REMAINS);
         Dm.@new(product, drop_location());
         qdel(this);
@@ -103,7 +104,7 @@ public partial class obj_item_food_grown_melonlike_holymelon : obj_item_food_gro
         mob_living_carbon_human holy_person = mob_eating as mob_living_carbon_human;
         if (!Dm.truthy(holy_person.mind?.holy_role) || HAS_TRAIT(holy_person, TRAIT_AGEUSIA))
             return null;
-        to_chat(holy_person, span_notice(I18n.T("Truly, a piece of heaven!")));
+        to_chat(holy_person, span_notice(I18n.T(Tx.truly_a_piece_of_heaven)));
         await holy_person.add_mood_event("Divine_chew", typeof(datum_mood_event_holy_consumption));
         return FOOD_LIKED;
     }

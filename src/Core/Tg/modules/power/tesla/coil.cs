@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_tesla_coil;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class obj_machinery_power_energy_accumulator_tesla_coil : obj_mac
             return NONE;
         if (Dm.truthy(anchored))
         {
-            balloon_alert(user, I18n.T("unanchor first!"));
+            balloon_alert(user, I18n.T(Tx.unanchor_first));
             return ITEM_INTERACT_BLOCKING;
         }
         return await base.cable_layer_act(user, tool);
@@ -60,7 +61,7 @@ public partial class obj_machinery_power_energy_accumulator_tesla_coil : obj_mac
         dot = await base.examine(user, __extra);
         if (Dm.truthy(in_range(user, this)) || isobserver(user))
         {
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads:<br>Power generation at <b>[]%</b>.<br>Shock interval at <b>[]</b> seconds.<br>Stored <b>[]</b>.<br>Processing <b>[]</b>.",
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_power_generatio,
                 input_power_multiplier * 100, zap_cooldown * 0.1f, display_energy(get_stored_joules()), display_power(processed_energy))));
         }
         return dot;
@@ -159,7 +160,7 @@ public partial class obj_machinery_power_energy_accumulator_grounding_rod : obj_
         dot = await base.examine(user, __extra);
         if (Dm.truthy(in_range(user, this)) || isobserver(user))
         {
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads:<br>Recently grounded <b>[]</b>.<br>This energy would sustainably release <b>[]</b>.",
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_recently_ground,
                 display_energy(get_stored_joules()), display_power(calculate_sustainable_power(), convert: FALSE))));
         }
         return dot;

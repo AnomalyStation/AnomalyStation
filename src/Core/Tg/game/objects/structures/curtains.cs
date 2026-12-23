@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_curtains;
 
 namespace Anomaly.Core.Tg;
 
@@ -61,7 +62,7 @@ public partial class obj_structure_curtain : obj_structure
     {
         if (!istype(tool, typeof(obj_item_toy_crayon)))
             return NONE;
-        color = await tgui_color_picker(user, "", I18n.T("Choose Color"), color);
+        color = await tgui_color_picker(user, "", I18n.T(Tx.choose_color), color);
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -80,11 +81,11 @@ public partial class obj_structure_curtain : obj_structure
         if (Dm.truthy(anchored))
             return TRUE;
 
-        user.visible_message(span_warning(I18n.T("[] cuts apart [].", user, this)),
-            span_notice(I18n.T("You start to cut apart [].", this)), span_hear(I18n.T("You hear cutting.")));
+        user.visible_message(span_warning(I18n.T(Tx.cuts_apart, user, this)),
+            span_notice(I18n.T(Tx.you_start_to_cut_apart, this)), span_hear(I18n.T(Tx.you_hear_cutting)));
         if (Dm.truthy(await tool.use_tool(this, user, 50, volume: 100)) && !Dm.truthy(anchored))
         {
-            to_chat(user, span_notice(I18n.T("You cut apart [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_cut_apart, this)));
             await deconstruct();
         }
 

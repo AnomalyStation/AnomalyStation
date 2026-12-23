@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_changeling_headslug;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,12 +46,12 @@ public partial class mob_living_basic_headslug : mob_living_basic
         if (stat != DEAD)
         {
             if (client == null)
-                Dm.append(ref dot, span_notice(I18n.T("It appears to be moving around listlessly.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.it_appears_to_be_moving_around_listlessl)));
             else
-                Dm.append(ref dot, span_warning(I18n.T("It's moving around intelligently!")));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.its_moving_around_intelligently)));
         }
         if (Dm.truthy(egg_lain))
-            Dm.append(ref dot, span_notice(I18n.T("Its reproductive equipment appears to have withered.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_reproductive_equipment_appears_to_ha)));
         return dot;
     }
 
@@ -67,19 +68,19 @@ public partial class mob_living_basic_headslug : mob_living_basic
             return;
         if (HAS_TRAIT(victim, TRAIT_XENO_HOST))
         {
-            target.balloon_alert(this, I18n.T("already pregnant!")); // Maybe the worst balloon alert in the codebase
+            target.balloon_alert(this, I18n.T(Tx.already_pregnant)); // Maybe the worst balloon alert in the codebase
             return;
         }
 
         if (!Dm.truthy(Waiting.NoSleep(infect(victim))))
         {
-            target.balloon_alert(this, I18n.T("failed to implant egg!"));
+            target.balloon_alert(this, I18n.T(Tx.failed_to_implant_egg));
             stack_trace(Dm.text("[] in [] failed to implant egg in [], despite all checks suggesting it should have worked!", key, this, victim), "code/modules/mob/living/basic/space_fauna/changeling/headslug.dm", 71);
             return;
         }
 
         egg_lain = TRUE;
-        to_chat(this, span_userdanger(I18n.T("With our egg laid, our death approaches rapidly...")));
+        to_chat(this, span_userdanger(I18n.T(Tx.with_our_egg_laid_our_death_approaches)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(death)), 10 * SECONDS, file: "code/modules/mob/living/basic/space_fauna/changeling/headslug.dm", line: 76);
     }
 
@@ -96,8 +97,8 @@ public partial class mob_living_basic_headslug : mob_living_basic
             await target.forceMove(egg);
 
         visible_message(
-            span_warning(I18n.T("[] plants something in []'s flesh!", this, victim)),
-            span_danger(I18n.T("We inject our egg into []'s body!", victim))
+            span_warning(I18n.T(Tx.plants_something_in_s_flesh, this, victim)),
+            span_danger(I18n.T(Tx.we_inject_our_egg_into_s_body, victim))
         );
 
         return TRUE;

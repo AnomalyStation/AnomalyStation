@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_power;
 
 namespace Anomaly.Core.Tg;
 
@@ -71,10 +72,10 @@ public partial class obj_machinery_power : obj_machinery
         if (Dm.truthy(can_change_cable_layer))
         {
             if (!QDELETED(powernet))
-                Dm.append(ref dot, span_notice(I18n.T("It's operating on the [].", LOWER_TEXT(GLOB.cable_layer_to_name[Dm.text("[]", cable_layer)]))));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.its_operating_on_the, LOWER_TEXT(GLOB.cable_layer_to_name[Dm.text("[]", cable_layer)]))));
             else
-                Dm.append(ref dot, span_warning(I18n.T("It's disconnected from the [].", LOWER_TEXT(GLOB.cable_layer_to_name[Dm.text("[]", cable_layer)]))));
-            Dm.append(ref dot, span_notice(I18n.T("Its power line can be changed with a [].", EXAMINE_HINT(I18n.T("multitool")))));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.its_disconnected_from_the, LOWER_TEXT(GLOB.cable_layer_to_name[Dm.text("[]", cable_layer)]))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_power_line_can_be_changed_with, EXAMINE_HINT(I18n.T(Tx.multitool)))));
         }
         return dot;
     }
@@ -97,12 +98,12 @@ public partial class obj_machinery_power : obj_machinery
     // tg: code/modules/power/power.dm:66
     public virtual async DmTask<object> cable_layer_act(mob_living user = null, obj_item tool = null)
     {
-        object choice = await tgui_input_list(user, I18n.T("Select Power Line For Operation"), I18n.T("Select Cable Layer"), GLOB.cable_name_to_layer);
+        object choice = await tgui_input_list(user, I18n.T(Tx.select_power_line_for_operation), I18n.T(Tx.select_cable_layer), GLOB.cable_name_to_layer);
         if (choice == null || QDELETED(this) || QDELETED(user) || QDELETED(tool) || !Dm.truthy(await user.Adjacent(this)) || !Dm.truthy(user.is_holding(tool)))
             return ITEM_INTERACT_BLOCKING;
 
         cable_layer = Dm.num(GLOB.cable_name_to_layer[choice]);
-        balloon_alert(user, I18n.T("now operating on the []", choice));
+        balloon_alert(user, I18n.T(Tx.now_operating_on_the, choice));
         return ITEM_INTERACT_SUCCESS;
     }
 

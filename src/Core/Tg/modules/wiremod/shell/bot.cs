@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_shell_bot;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,7 +60,7 @@ public partial class obj_item_circuit_component_bot : obj_item_circuit_component
     [SignalHandler]
     public virtual void on_attack_hand(atom source = null, mob user = null)
     {
-        source.balloon_alert(user, I18n.T("pushed button"));
+        source.balloon_alert(user, I18n.T(Tx.pushed_button));
         playsound(source, SFX_TERMINAL_TYPE, 25, FALSE);
         entity.set_output(user);
         signal.set_output(COMPONENT_SIGNAL);

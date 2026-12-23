@@ -1,4 +1,5 @@
 using Anomaly.Core.DmShim;
+using Tx = Anomaly.Core.Tg.Texts.Infrastructure_InertSeam;
 
 namespace Anomaly.Core.Tg;
 
@@ -173,7 +174,7 @@ public static class InertSeam
         string path = A.GetType().GetCustomAttributes(typeof(DmPathAttribute), false) is { Length: > 0 } p ? ((DmPathAttribute)p[0]).Path : A.GetType().Name;
         Dm.Deferred("inert guard: " + path + " " + proc, "not ported yet: the type's own tg " + proc + " is not translated (D132, DV27)");
         if (user != null && A is atom shown)
-            shown.balloon_alert(user, I18n.T("not ported yet"));
+            shown.balloon_alert(user, I18n.T(Tx.not_ported_yet));
         return true;
     }
 
@@ -191,7 +192,7 @@ public static class InertSeam
         string path = DmTypes.PathOf(A.GetType()) ?? A.GetType().Name;
         Dm.Deferred("inert guard: " + path + " " + proc, "not ported yet: the type's own tg code is not translated, so its Initialize, which " + proc + " needs, did not run (D112, DV27)");
         if (user != null)
-            A.balloon_alert(user, I18n.T("not ported yet"));
+            A.balloon_alert(user, I18n.T(Tx.not_ported_yet));
         return true;
     }
 
@@ -282,6 +283,6 @@ public static class InertSeam
         string path = A.GetType().GetCustomAttributes(typeof(DmPathAttribute), false) is { Length: > 0 } p ? ((DmPathAttribute)p[0]).Path : A.GetType().Name;
         Dm.Deferred("inert guard: " + path + " " + proc, "not ported yet: the type's own tg " + proc + " is a live-partial stub (D132, DV27)");
         if (user != null && A is atom shown)
-            shown.balloon_alert(user, I18n.T("not ported yet"));
+            shown.balloon_alert(user, I18n.T(Tx.not_ported_yet));
     }
 }

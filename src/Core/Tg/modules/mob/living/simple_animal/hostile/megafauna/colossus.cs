@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_simple_animal_hostile_megafauna_colossus;
 
 namespace Anomaly.Core.Tg;
 
@@ -70,7 +71,7 @@ public partial class mob_living_simple_animal_hostile_megafauna_colossus : mob_l
         if (Dm.truthy(enrage(target as mob_living)))
         {
             if (move_to_delay == Dm.num(Dm.initial(this, (mob_living_simple_animal_hostile p) => p.move_to_delay)))
-                visible_message(span_colossus(I18n.T("\"<b>You can't dodge.</b>\"")));
+                visible_message(span_colossus(I18n.T(Tx.you_cant_dodge)));
             ranged_cooldown = world.time + 3 * SECONDS;
             telegraph();
             dir_shots.fire_in_directions(this, target, GLOB.alldirs);
@@ -122,14 +123,14 @@ public partial class mob_living_simple_animal_hostile_megafauna_colossus : mob_l
             spiral_shots.enraged = Dm.num(COLOSSUS_ENRAGED);
             telegraph();
             icon_state = "eva_attack";
-            Waiting.Detach(say(I18n.T("Judgement."), null, Dm.list("colossus", "yell"))); // INVOKE_ASYNC
+            Waiting.Detach(say(I18n.T(Tx.judgement), null, Dm.list("colossus", "yell"))); // INVOKE_ASYNC
         }
         else if (activated == random_shots)
-            Waiting.Detach(say(I18n.T("Wrath."), null, Dm.list("colossus", "yell"))); // INVOKE_ASYNC
+            Waiting.Detach(say(I18n.T(Tx.wrath), null, Dm.list("colossus", "yell"))); // INVOKE_ASYNC
         else if (activated == shotgun_blast)
-            Waiting.Detach(say(I18n.T("Retribution."), null, Dm.list("colossus", "yell"))); // INVOKE_ASYNC
+            Waiting.Detach(say(I18n.T(Tx.retribution), null, Dm.list("colossus", "yell"))); // INVOKE_ASYNC
         else if (activated == dir_shots)
-            Waiting.Detach(say(I18n.T("Lament."), null, Dm.list("colossus", "yell"))); // INVOKE_ASYNC
+            Waiting.Detach(say(I18n.T(Tx.lament), null, Dm.list("colossus", "yell"))); // INVOKE_ASYNC
     }
 
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/colossus.dm:149

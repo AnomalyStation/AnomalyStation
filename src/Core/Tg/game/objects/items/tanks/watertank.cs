@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_tanks_watertank;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,7 +50,7 @@ public partial class obj_item_watertank : obj_item
             return;
         if (user.get_item_by_slot(user.getBackSlot()) != this)
         {
-            to_chat(user, span_warning(I18n.T("The watertank must be worn properly to use!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_watertank_must_be_worn_properly_to)));
             return;
         }
         if (Dm.truthy(user.incapacitated))
@@ -65,7 +66,7 @@ public partial class obj_item_watertank : obj_item
             //Detach the nozzle into the user's hands
             if (!Dm.truthy(await user.put_in_hands(noz)))
             {
-                to_chat(user, span_warning(I18n.T("You need a free hand to hold the mister!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_a_free_hand_to_hold)));
                 return;
             }
         }
@@ -97,7 +98,7 @@ public partial class obj_item_watertank : obj_item
     {
         if (mover.loc == this || mover.loc == loc)
             return;
-        balloon_alert(loc as mob, I18n.T("nozzle snaps back"));
+        balloon_alert(loc as mob, I18n.T(Tx.nozzle_snaps_back));
         Waiting.Detach(mover.forceMove(this));
     }
 
@@ -200,7 +201,7 @@ public partial class obj_item_reagent_containers_spray_mister_janitor : obj_item
     // tg: code/game/objects/items/tanks/watertank.dm:158
     public override void mode_change_message(mob user = null)
     {
-        to_chat(user, span_notice(I18n.T("You [] the nozzle. You'll now use [] units per spray.", Dm.eq(amount_per_transfer_from_this, 10) ? "remove" : "affix", amount_per_transfer_from_this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_the_nozzle_youll_now_use_units, Dm.eq(amount_per_transfer_from_this, 10) ? "remove" : "affix", amount_per_transfer_from_this)));
     }
 }
 
@@ -226,7 +227,7 @@ public partial class obj_item_reagent_containers_spray_mister_pepperspray : obj_
     // tg: code/game/objects/items/tanks/watertank.dm:189
     public override void mode_change_message(mob user = null)
     {
-        to_chat(user, span_notice(I18n.T("You [] the nozzle. You'll now use [] units per spray.", Dm.eq(amount_per_transfer_from_this, 10) ? "remove" : "affix", amount_per_transfer_from_this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_the_nozzle_youll_now_use_units, Dm.eq(amount_per_transfer_from_this, 10) ? "remove" : "affix", amount_per_transfer_from_this)));
     }
 }
 
@@ -296,19 +297,19 @@ public partial class obj_item_extinguisher_mini_nozzle : obj_item_extinguisher_m
                 nozzle_mode = RESIN_LAUNCHER;
                 if (uses_pack)
                     tank_item.icon_state = "waterbackpackatmos_1";
-                balloon_alert(user, I18n.T("switched to resin launcher"));
+                balloon_alert(user, I18n.T(Tx.switched_to_resin_launcher));
                 return null;
             case RESIN_LAUNCHER:
                 nozzle_mode = RESIN_FOAM;
                 if (uses_pack)
                     tank_item.icon_state = "waterbackpackatmos_2";
-                balloon_alert(user, I18n.T("switched to resin foam"));
+                balloon_alert(user, I18n.T(Tx.switched_to_resin_foam));
                 return null;
             case RESIN_FOAM:
                 nozzle_mode = EXTINGUISHER;
                 if (uses_pack)
                     tank_item.icon_state = "waterbackpackatmos_0";
-                balloon_alert(user, I18n.T("switched to fire extinguisher"));
+                balloon_alert(user, I18n.T(Tx.switched_to_fire_extinguisher));
                 return null;
         }
         return null;
@@ -336,12 +337,12 @@ public partial class obj_item_extinguisher_mini_nozzle : obj_item_extinguisher_m
             datum_reagents R = reagents as datum_reagents;
             if (Dm.num(R.total_volume) < 100)
             {
-                balloon_alert(user, I18n.T("not enough water!"));
+                balloon_alert(user, I18n.T(Tx.not_enough_water));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!(resin_cooldown <= world.time))
             {
-                balloon_alert(user, I18n.T("still recharging!"));
+                balloon_alert(user, I18n.T(Tx.still_recharging));
                 return ITEM_INTERACT_BLOCKING;
             }
             resin_cooldown = world.time + 10 * SECONDS;
@@ -362,14 +363,14 @@ public partial class obj_item_extinguisher_mini_nozzle : obj_item_extinguisher_m
                 return NONE;
             if (!Adj)
             {
-                balloon_alert(user, I18n.T("too far!"));
+                balloon_alert(user, I18n.T(Tx.too_far));
                 return ITEM_INTERACT_BLOCKING;
             }
             foreach (object thing in Dm.each(interacting_with))
             {
                 if (thing is obj_effect_particle_effect_fluid_foam_metal_resin || thing is obj_structure_foamedmetal_resin)
                 {
-                    balloon_alert(user, I18n.T("already has resin!"));
+                    balloon_alert(user, I18n.T(Tx.already_has_resin));
                     return ITEM_INTERACT_BLOCKING;
                 }
             }
@@ -382,7 +383,7 @@ public partial class obj_item_extinguisher_mini_nozzle : obj_item_extinguisher_m
                 return ITEM_INTERACT_SUCCESS;
             }
 
-            balloon_alert(user, I18n.T("still being synthesized!"));
+            balloon_alert(user, I18n.T(Tx.still_being_synthesized));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -450,7 +451,7 @@ public partial class obj_item_reagent_containers_chemtank : obj_item_reagent_con
             return;
         if (user.get_item_by_slot(ITEM_SLOT_BACK) != this)
         {
-            to_chat(user, span_warning(I18n.T("The chemtank needs to be on your back before you can activate it!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_chemtank_needs_to_be_on_your)));
             return;
         }
         if (Dm.truthy(on))
@@ -490,7 +491,7 @@ public partial class obj_item_reagent_containers_chemtank : obj_item_reagent_con
         on = TRUE;
         START_PROCESSING(SSobj, this);
         if (ismob(loc))
-            to_chat(loc, span_notice(I18n.T("[] turns on.", this)));
+            to_chat(loc, span_notice(I18n.T(Tx.turns_on, this)));
     }
 
     // tg: code/game/objects/items/tanks/watertank.dm:432
@@ -499,7 +500,7 @@ public partial class obj_item_reagent_containers_chemtank : obj_item_reagent_con
         on = FALSE;
         STOP_PROCESSING(SSobj, this);
         if (ismob(loc))
-            to_chat(loc, span_notice(I18n.T("[] turns off.", this)));
+            to_chat(loc, span_notice(I18n.T(Tx.turns_off, this)));
     }
 
     // tg: code/game/objects/items/tanks/watertank.dm:438

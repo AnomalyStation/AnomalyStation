@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_powersink;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,9 +40,9 @@ public partial class obj_item_powersink : obj_item
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(mode))
-            dot.Add(I18n.T("\\The [] is bolted to the floor.", this));
+            dot.Add(I18n.T(Tx.is_bolted_to_the_floor, this));
         if ((in_range(user, this) || isobserver(user)) && internal_heat > max_heat * 0.5f)
-            dot.Add(span_danger(I18n.T("[] is warping the air above it. It must be very hot.", this)));
+            dot.Add(span_danger(I18n.T(Tx.is_warping_the_air_above_it_it, this)));
         return dot;
     }
 
@@ -105,29 +106,29 @@ public partial class obj_item_powersink : obj_item
                 attached = Dm.locate_type(typeof(obj_structure_cable), T) as obj_structure_cable;
                 if (attached == null)
                 {
-                    to_chat(user, span_warning(I18n.T("\\The [] must be placed over an exposed, powered cable node!", this)));
+                    to_chat(user, span_warning(I18n.T(Tx.must_be_placed_over_an_exposed_powered, this)));
                 }
                 else
                 {
                     await set_mode(CLAMPED_OFF);
                     user.visible_message(
-                        I18n.T("[] attaches \\the [] to the cable.", user, this),
-                        span_notice(I18n.T("You bolt \\the [] into the floor and connect it to the cable.", this)),
-                        span_hear(I18n.T("You hear some wires being connected to something.")));
+                        I18n.T(Tx.attaches_to_the_cable, user, this),
+                        span_notice(I18n.T(Tx.you_bolt_into_the_floor_and_connect, this)),
+                        span_hear(I18n.T(Tx.you_hear_some_wires_being_connected_to)));
                 }
             }
             else
             {
-                to_chat(user, span_warning(I18n.T("\\The [] must be placed over an exposed, powered cable node!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.must_be_placed_over_an_exposed_powered, this)));
             }
         }
         else
         {
             await set_mode(DISCONNECTED);
             user.visible_message(
-                I18n.T("[] detaches \\the [] from the cable.", user, this),
-                span_notice(I18n.T("You unbolt \\the [] from the floor and detach it from the cable.", this)),
-                span_hear(I18n.T("You hear some wires being disconnected from something.")));
+                I18n.T(Tx.detaches_from_the_cable, user, this),
+                span_notice(I18n.T(Tx.you_unbolt_from_the_floor_and_detach, this)),
+                span_hear(I18n.T(Tx.you_hear_some_wires_being_disconnected_f)));
         }
         return dot;
     }
@@ -136,8 +137,8 @@ public partial class obj_item_powersink : obj_item
     public override async DmTask<object> screwdriver_act(mob_living user = null, obj_item tool = null)
     {
         user.visible_message(
-            I18n.T("[] messes with \\the [] for a bit.", user, this),
-            span_notice(I18n.T("You can't fit the screwdriver into \\the []'s bolts! Try using a wrench.", this)));
+            I18n.T(Tx.messes_with_for_a_bit, user, this),
+            span_notice(I18n.T(Tx.you_cant_fit_the_screwdriver_into_s, this)));
         return TRUE;
     }
 
@@ -161,23 +162,23 @@ public partial class obj_item_powersink : obj_item
         else if (sw__1 == CLAMPED_OFF)
         {
             user.visible_message(
-                I18n.T("[] activates \\the []!", user, this),
-                span_notice(I18n.T("You activate \\the [].", this)),
-                span_hear(I18n.T("You hear a click.")));
+                I18n.T(Tx.activates, user, this),
+                span_notice(I18n.T(Tx.you_activate, this)),
+                span_hear(I18n.T(Tx.you_hear_a_click)));
             message_admins(Dm.text("Power sink activated by [] at []", ADMIN_LOOKUPFLW(user), ADMIN_VERBOSEJMP(this)));
             user.log_message("activated a powersink", LOG_GAME);
             notify_ghosts(
-                I18n.T("[] has activated a power sink!", user.real_name),
+                I18n.T(Tx.has_activated_a_power_sink, user.real_name),
                 source: this,
-                header: I18n.T("Shocking News!"));
+                header: I18n.T(Tx.shocking_news));
             await set_mode(OPERATING);
         }
         else if (sw__1 == OPERATING)
         {
             user.visible_message(
-                I18n.T("[] deactivates \\the []!", user, this),
-                span_notice(I18n.T("You deactivate \\the [].", this)),
-                span_hear(I18n.T("You hear a click.")));
+                I18n.T(Tx.deactivates, user, this),
+                span_notice(I18n.T(Tx.you_deactivate, this)),
+                span_hear(I18n.T(Tx.you_hear_a_click)));
             user.log_message("deactivated the powersink", LOG_GAME);
             await set_mode(CLAMPED_OFF);
         }
@@ -260,9 +261,9 @@ public partial class obj_item_powersink : obj_item
                 warning_given = TRUE;
                 message_admins(Dm.text("Power sink at ([],[],[] - <A href='byond://?_src_=holder;[];adminplayerobservecoodjump=1;X=[];Y=[];Z=[]'>JMP</a>) has reached []% of max heat. Explosion imminent.", x, y, z, HrefToken(), x, y, z, ALERT));
                 notify_ghosts(
-                    I18n.T("[] is about to reach critical heat capacity!", this),
+                    I18n.T(Tx.is_about_to_reach_critical_heat_capacity, this),
                     source: this,
-                    header: I18n.T("Power Sunk"));
+                    header: I18n.T(Tx.power_sunk));
             }
             playsound(this, Dm.resource("sound/effects/screech.ogg"), 100, TRUE, TRUE);
         }

@@ -1,0 +1,11 @@
+you-see-kicking-against-the-door-of = You see { $a1 } kicking against the door of { $a2 }!
+you-lean-on-the-back-of-and = You lean on the back of { $a1 } and start pushing the door open...
+you-hear-a-metallic-creaking-from = You hear a metallic creaking from { $a1 }.
+breaking-out = breaking out...
+successfully-broke-out-of = { $a1 } successfully broke out of { $a2 }!
+you-successfully-break-out-of = You successfully break out of { $a1 }!
+door-locked = door locked!
+its-locked = it's locked!
+you-start-slicing-apart = You start slicing \the { $a1 } apart.
+you-slice-apart = You slice \the { $a1 } apart.
+frequency-stored = frequency stored

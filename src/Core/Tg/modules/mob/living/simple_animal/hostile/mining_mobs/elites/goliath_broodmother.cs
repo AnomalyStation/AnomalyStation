@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_simple_animal_hostile_mining_mobs_elites_goliath_broodmother;
 
 namespace Anomaly.Core.Tg;
 
@@ -95,7 +96,7 @@ public partial class mob_living_simple_animal_hostile_asteroid_elite_broodmother
         object tturf = get_turf(target as atom);
         if (!isturf(tturf))
             return;
-        visible_message(span_warning(I18n.T("[] digs its tentacles under []!", this, target)));
+        visible_message(span_warning(I18n.T(Tx.digs_its_tentacles_under, this, target)));
         Dm.@new<obj_effect_goliath_tentacle_broodmother_patch>(tturf, this);
     }
 
@@ -103,7 +104,7 @@ public partial class mob_living_simple_animal_hostile_asteroid_elite_broodmother
     public virtual async DmTask spawn_children(object target = null)
     {
         ranged_cooldown = world.time + 40;
-        visible_message(span_boldwarning(I18n.T("The ground churns behind []!", this)));
+        visible_message(span_boldwarning(I18n.T(Tx.the_ground_churns_behind, this)));
         for (float i = 1, i__end = 2; i <= i__end; i++)
         {
             if (children_list.len >= 8)
@@ -113,7 +114,7 @@ public partial class mob_living_simple_animal_hostile_asteroid_elite_broodmother
             // SET_FACTION_AND_ALLIES_FROM(new_child, src) (__DEFINES/mobfactions.dm:119), inline
             new_child.set_faction(get_faction());
             new_child.set_allies(LAZYLISTDUPLICATE(allies));
-            visible_message(span_boldwarning(I18n.T("[] appears below []!", new_child, this)));
+            visible_message(span_boldwarning(I18n.T(Tx.appears_below, new_child, this)));
             register_child(new_child);
         }
         await DmTask.CompletedTask;
@@ -141,7 +142,7 @@ public partial class mob_living_simple_animal_hostile_asteroid_elite_broodmother
     {
         ranged_cooldown = world.time + 100;
         playsound(this, Dm.resource("sound/misc/insane_low_laugh.ogg"), 200, 1);
-        visible_message(span_warning(I18n.T("[] starts picking up speed!", this)));
+        visible_message(span_warning(I18n.T(Tx.starts_picking_up_speed, this)));
         color = COLOR_RED;
         await set_varspeed(0);
         move_to_delay = 3;
@@ -160,7 +161,7 @@ public partial class mob_living_simple_animal_hostile_asteroid_elite_broodmother
     public virtual async DmTask call_children()
     {
         ranged_cooldown = world.time + 60;
-        visible_message(span_warning(I18n.T("The ground shakes near []!", this)));
+        visible_message(span_warning(I18n.T(Tx.the_ground_shakes_near, this)));
         DmList directions = Dm.add(GLOB.cardinals.Copy(), GLOB.diagonals.Copy()) as DmList;
         foreach (mob child in Dm.each<mob>(children_list))
         {
@@ -196,7 +197,7 @@ public partial class mob_living_simple_animal_hostile_asteroid_elite_broodmother
             return;
         if (Dm.num(get_dist(this, target)) <= 7) //Screen range check, so it can't attack people off-screen
         {
-            visible_message(span_warning(I18n.T("[] digs one of its tentacles under []!", this, target)));
+            visible_message(span_warning(I18n.T(Tx.digs_one_of_its_tentacles_under, this, target)));
             Dm.@new<obj_effect_goliath_tentacle_broodmother>(tturf, this);
         }
         await DmTask.CompletedTask;
@@ -206,7 +207,7 @@ public partial class mob_living_simple_animal_hostile_asteroid_elite_broodmother
     public override async DmTask<object> death(object gibbed = null, params object[] __extra)
     {
         object dot = await base.death(gibbed, __extra);
-        visible_message(span_warning(I18n.T("[] explodes!", this)));
+        visible_message(span_warning(I18n.T(Tx.explodes, this)));
         await explosion(this, flame_range: 3, adminlog: FALSE);
         await gib(DROP_ALL_REMAINS);
         return dot;

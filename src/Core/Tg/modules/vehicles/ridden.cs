@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_ridden;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,9 +32,9 @@ public partial class obj_vehicle_ridden : obj_vehicle
         if (key_type == null)
             return null;
         if (inserted_key == null)
-            return span_notice(I18n.T("Put a key inside it by clicking it with the [].", Dm.initial(key_type, (obj o) => o.name)));
+            return span_notice(I18n.T(Tx.put_a_key_inside_it_by_clicking, Dm.initial(key_type, (obj o) => o.name)));
         else
-            return span_notice(I18n.T("Alt-click [] to remove \\the [].", this, inserted_key));
+            return span_notice(I18n.T(Tx.alt_click_to_remove, this, inserted_key));
     }
 
     // tg: code/modules/vehicles/ridden.dm:24
@@ -67,10 +68,10 @@ public partial class obj_vehicle_ridden : obj_vehicle
             return NONE;
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
         {
-            to_chat(user, span_warning(I18n.T("[] seems to be stuck to your hand!", tool)));
+            to_chat(user, span_warning(I18n.T(Tx.seems_to_be_stuck_to_your_hand, tool)));
             return ITEM_INTERACT_BLOCKING;
         }
-        to_chat(user, span_notice(I18n.T("You insert \\the [] into \\the [].", tool, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_insert_into, tool, this)));
         if (inserted_key != null) //just in case there's an invalid key
             await inserted_key.forceMove(drop_location() as atom);
         inserted_key = tool;
@@ -84,10 +85,10 @@ public partial class obj_vehicle_ridden : obj_vehicle
             return CLICK_ACTION_BLOCKING;
         if (!is_occupant(user))
         {
-            to_chat(user, span_warning(I18n.T("You must be riding the [] to remove []'s []!", this, this, inserted_key)));
+            to_chat(user, span_warning(I18n.T(Tx.you_must_be_riding_the_to_remove, this, this, inserted_key)));
             return CLICK_ACTION_BLOCKING;
         }
-        to_chat(user, span_notice(I18n.T("You remove \\the [] from \\the [].", inserted_key, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_remove_from, inserted_key, this)));
         await user.put_in_hands(inserted_key);
         inserted_key = null;
         return CLICK_ACTION_SUCCESS;

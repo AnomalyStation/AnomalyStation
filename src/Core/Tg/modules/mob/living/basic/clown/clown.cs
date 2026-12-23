@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_clown_clown;
 
 namespace Anomaly.Core.Tg;
 
@@ -204,7 +205,7 @@ public partial class mob_living_basic_clown_mutant_glutton : mob_living_basic_cl
         {
             if (prank_pouch.len >= 8)
             {
-                to_chat(this, span_warning(I18n.T("Your prank pouch is filled to the brim! You don't think you can swallow any more morsels right now.")));
+                to_chat(this, span_warning(I18n.T(Tx.your_prank_pouch_is_filled_to_the)));
                 return FALSE;
             }
             return TRUE;
@@ -216,7 +217,7 @@ public partial class mob_living_basic_clown_mutant_glutton : mob_living_basic_cl
     // tg: code/modules/mob/living/basic/clown/clown.dm:450
     public virtual async DmTask eat_atom(atom_movable eaten_atom = null)
     {
-        visible_message(span_warning(I18n.T("[] eats []!", this, eaten_atom)), span_notice(I18n.T("You eat [].", eaten_atom)));
+        visible_message(span_warning(I18n.T(Tx.eats, this, eaten_atom)), span_notice(I18n.T(Tx.you_eat, eaten_atom)));
         if (Dm.truthy(is_type_in_list(eaten_atom, eat_atom__funny_items)))
         {
             await eaten_atom.forceMove(this);
@@ -228,7 +229,7 @@ public partial class mob_living_basic_clown_mutant_glutton : mob_living_basic_cl
             foods_eaten++;
             if (!Dm.truthy(foods_eaten % 5) && foods_eaten <= 100)
             {
-                balloon_alert(this, I18n.T("weight gained!"));
+                balloon_alert(this, I18n.T(Tx.weight_gained));
                 maxHealth += 10;
                 health += 10;
             }
@@ -275,7 +276,7 @@ public partial class datum_action_cooldown_regurgitate : datum_action_cooldown
         if (!Dm.truthy(dot))
             return dot;
 
-        to_chat(on_who, span_notice(I18n.T("Your throat muscles tense up. <B>Left-click to regurgitate a funny morsel!</B>")));
+        to_chat(on_who, span_notice(I18n.T(Tx.your_throat_muscles_tense_up_left_click)));
         on_who.icon_state = "glutton_tongue";
         on_who.update_appearance(UPDATE_ICON);
         return dot;
@@ -290,7 +291,7 @@ public partial class datum_action_cooldown_regurgitate : datum_action_cooldown
             return dot;
 
         if (Dm.truthy(refund_cooldown))
-            to_chat(on_who, span_notice(I18n.T("Your throat muscles relax.")));
+            to_chat(on_who, span_notice(I18n.T(Tx.your_throat_muscles_relax)));
         on_who.icon_state = Dm.str(Dm.initial(on_who, (atom a) => a.icon_state));
         on_who.update_appearance(UPDATE_ICON);
         return dot;
@@ -316,7 +317,7 @@ public partial class datum_action_cooldown_regurgitate : datum_action_cooldown
         if (!Dm.truthy(length(pouch_owner.prank_pouch)))
         {
             pouch_owner.icon_state = Dm.str(Dm.initial(pouch_owner, (atom a) => a.icon_state));
-            to_chat(pouch_owner, span_notice(I18n.T("Your prank pouch is empty.")));
+            to_chat(pouch_owner, span_notice(I18n.T(Tx.your_prank_pouch_is_empty)));
             return TRUE;
         }
 
@@ -391,7 +392,7 @@ public partial class datum_action_cooldown_exquisite_bunch : datum_action_cooldo
             return null;
         if (!Dm.truthy(await bunch_turf.IsReachableBy(owner)) || !isopenturf(bunch_turf))
         {
-            owner.balloon_alert(owner, I18n.T("can't do that here!"));
+            owner.balloon_alert(owner, I18n.T(Tx.cant_do_that_here));
             return null;
         }
         activating = TRUE;

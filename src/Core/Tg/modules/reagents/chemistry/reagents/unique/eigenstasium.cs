@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_reagents_unique_eigenstasium;
 
 namespace Anomaly.Core.Tg;
 
@@ -77,7 +78,7 @@ public partial class datum_reagent_eigenstate : datum_reagent
         eigenstate = make_appearance(living_mob, living_mob.loc);
 
         location_return = get_turf(living_mob) as turf_open; //sets up return point
-        to_chat(living_mob, span_userdanger(I18n.T("You feel like part of yourself has split off!")));
+        to_chat(living_mob, span_userdanger(I18n.T(Tx.you_feel_like_part_of_yourself_has)));
 
         //Teleports you home if it's pure enough
         if (creation_purity > 0.9f && location_created != null && Dm.truthy(((DmList)data)?["ingested"]))
@@ -100,7 +101,7 @@ public partial class datum_reagent_eigenstate : datum_reagent
     public override async DmTask on_mob_delete(mob_living living_mob = null) //returns back to original location
     {
         await base.on_mob_delete(living_mob);
-        to_chat(living_mob, span_userdanger(I18n.T("You feel strangely whole again.")));
+        to_chat(living_mob, span_userdanger(I18n.T(Tx.you_feel_strangely_whole_again)));
         if (Dm.truthy((living_mob.reagents as datum_reagents)?.has_reagent(typeof(datum_reagent_stabilizing_agent))))
         {
             obj_effect_overlay_holo_pad_hologram remaining_spirit = make_appearance(living_mob, eigenstate.loc);
@@ -118,7 +119,7 @@ public partial class datum_reagent_eigenstate : datum_reagent
     public override async DmTask overdose_start(mob_living living_mob = null, object metabolization_ratio = null) //Overdose, makes you teleport randomly
     {
         await base.overdose_start(living_mob, metabolization_ratio);
-        to_chat(living_mob, span_userdanger(I18n.T("You feel like your perspective is being ripped apart as you begin flitting in and out of reality!")));
+        to_chat(living_mob, span_userdanger(I18n.T(Tx.you_feel_like_your_perspective_is_being)));
         await living_mob.set_jitter_if_lower(40 * SECONDS);
         metabolization_rate += 0.5f; //So you're not stuck forever teleporting.
         if (iscarbon(living_mob))

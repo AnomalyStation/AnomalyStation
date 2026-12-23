@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_signs_signs_interactive;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,9 +21,9 @@ public partial class obj_structure_sign_clock : obj_structure_sign
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_info(I18n.T("The current NST (local) time is: [].", server_timestamp(ic_time: TRUE, twelve_hour_clock: user.client?.prefs?.read_preference(typeof(datum_preference_toggle_twelve_hour))))));
+        Dm.append(ref dot, span_info(I18n.T(Tx.the_current_nst_local_time_is, server_timestamp(ic_time: TRUE, twelve_hour_clock: user.client?.prefs?.read_preference(typeof(datum_preference_toggle_twelve_hour))))));
         if (Dm.truthy(user.is_literate()))
-            Dm.append(ref dot, span_info(I18n.T("That means it is currently [] into the shift.", round_timestamp())));
+            Dm.append(ref dot, span_info(I18n.T(Tx.that_means_it_is_currently_into_the, round_timestamp())));
         return dot;
     }
 }
@@ -34,10 +35,10 @@ public partial class obj_structure_sign_calendar : obj_structure_sign
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_info(I18n.T("The current date is: [], [].", time2text(world.realtime, "DDD, MMM DD", world.timezone), CURRENT_STATION_YEAR)));
+        Dm.append(ref dot, span_info(I18n.T(Tx.the_current_date_is, time2text(world.realtime, "DDD, MMM DD", world.timezone), CURRENT_STATION_YEAR)));
         if (Dm.truthy(Dm.length(GLOB.holidays)))
         {
-            Dm.append(ref dot, span_info(I18n.T("Events:")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.events)));
             foreach (object holidayname in Dm.each(GLOB.holidays))
                 Dm.append(ref dot, span_info(Dm.text("[]", holidayname)));
         }

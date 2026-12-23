@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_holiday_easter;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class datum_round_event_easter : datum_round_event
     // tg: code/modules/events/holiday/easter.dm:11
     public override async DmTask announce__proc(object fake = null)
     {
-        priority_announce(pick(I18n.T("Hip-hop into Easter!"), I18n.T("Find some Bunny's stash!"), I18n.T("Today is National 'Hunt a Wabbit' Day."), I18n.T("Be kind, give Chocolate Eggs!")));
+        priority_announce(pick(I18n.T(Tx.hip_hop_into_easter), I18n.T(Tx.find_some_bunnys_stash), I18n.T(Tx.today_is_national_hunt_a_wabbit_day), I18n.T(Tx.be_kind_give_chocolate_eggs)));
         await DmTask.CompletedTask;
     }
 }
@@ -29,7 +30,7 @@ public partial class datum_round_event_rabbitrelease : datum_round_event
     // tg: code/modules/events/holiday/easter.dm:25
     public override async DmTask announce__proc(object fake = null)
     {
-        priority_announce(I18n.T("Unidentified furry objects detected coming aboard []. Beware of Adorable-ness.", station_name()), I18n.T("Fluffy Alert"), ANNOUNCER_ALIENS);
+        priority_announce(I18n.T(Tx.unidentified_furry_objects_detected_comi, station_name()), I18n.T(Tx.fluffy_alert), ANNOUNCER_ALIENS);
         await DmTask.CompletedTask;
     }
 
@@ -90,7 +91,7 @@ public partial class obj_item_surprise_egg : obj_item
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
         await base.attack_self(user, modifiers, __extra);
-        to_chat(user, span_notice(I18n.T("You unwrap [] and find a prize inside!", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_unwrap_and_find_a_prize_inside, this)));
         await dispensePrize(get_turf(this));
         qdel(this);
         return null;

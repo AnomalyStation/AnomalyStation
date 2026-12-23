@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_mind_linker;
 
 namespace Anomaly.Core.Tg;
 
@@ -152,7 +153,7 @@ public partial class datum_component_mind_linker : datum_component
         if (isliving(source))
         {
             mob_living owner = source as mob_living;
-            to_chat(owner, span_boldwarning(I18n.T("Your [] breaks!", network_name)));
+            to_chat(owner, span_boldwarning(I18n.T(Tx.your_breaks, network_name)));
         }
 
         qdel(this);
@@ -178,8 +179,8 @@ public partial class datum_component_mind_linker_active_linking : datum_componen
             return dot;
 
         mob_living owner = parent as mob_living;
-        this.link_message = Dm.truthy(link_message) ? link_message : I18n.T("You are now connected to []'s [].", owner.real_name, network_name);
-        this.unlink_message = Dm.truthy(unlink_message) ? unlink_message : I18n.T("You are no longer connected to []'s [].", owner.real_name, network_name);
+        this.link_message = Dm.truthy(link_message) ? link_message : I18n.T(Tx.you_are_now_connected_to_s, owner.real_name, network_name);
+        this.unlink_message = Dm.truthy(unlink_message) ? unlink_message : I18n.T(Tx.you_are_no_longer_connected_to_s, owner.real_name, network_name);
 
         if (linker_action_path is Type linker_action_type)
         {
@@ -189,7 +190,7 @@ public partial class datum_component_mind_linker_active_linking : datum_componen
         else
             stack_trace(Dm.text("[] was created without a valid linker_action_path. No one will be able to link to it.", type), "code/datums/components/mind_linker.dm", 177);
 
-        to_chat(owner, span_boldnotice(I18n.T("You establish a [], allowing you to link minds to communicate telepathically.", network_name)));
+        to_chat(owner, span_boldnotice(I18n.T(Tx.you_establish_a_allowing_you_to_link, network_name)));
         return dot;
     }
 
@@ -215,9 +216,9 @@ public partial class datum_component_mind_linker_active_linking : datum_componen
         RegisterSignal(to_link, COMSIG_MINDSHIELD_IMPLANTED, nameof(sig_unlink_mob));
         mob_living owner = parent as mob_living;
         to_chat(to_link, span_notice(Dm.str(link_message)));
-        to_chat(owner, span_notice(I18n.T("You connect []'s mind to your [].", to_link, network_name)));
+        to_chat(owner, span_notice(I18n.T(Tx.you_connect_s_mind_to_your, to_link, network_name)));
         foreach (mob_living other_link in Dm.each_cast<mob_living>(linked_mobs))
-            to_chat(other_link, span_notice(I18n.T("You feel a new presence within []'s [].", owner.real_name, network_name)));
+            to_chat(other_link, span_notice(I18n.T(Tx.you_feel_a_new_presence_within_s, owner.real_name, network_name)));
         return dot;
     }
 
@@ -231,9 +232,9 @@ public partial class datum_component_mind_linker_active_linking : datum_componen
         UnregisterSignal(to_unlink, COMSIG_MINDSHIELD_IMPLANTED);
         mob_living owner = parent as mob_living;
         to_chat(to_unlink, span_warning(Dm.str(unlink_message)));
-        to_chat(owner, span_warning(I18n.T("You feel someone disconnect from your [].", network_name)));
+        to_chat(owner, span_warning(I18n.T(Tx.you_feel_someone_disconnect_from_your, network_name)));
         foreach (mob_living other_link in Dm.each_cast<mob_living>(linked_mobs))
-            to_chat(other_link, span_warning(I18n.T("You feel a pressence disappear from []'s [].", owner.real_name, network_name)));
+            to_chat(other_link, span_warning(I18n.T(Tx.you_feel_a_pressence_disappear_from_s, owner.real_name, network_name)));
         return dot;
     }
 }
@@ -256,8 +257,8 @@ public partial class datum_action_innate_linked_speech : datum_action_innate
         }
 
         datum_component_mind_linker linker = Target as datum_component_mind_linker;
-        name = I18n.T("[] Speech", linker.network_name);
-        desc = I18n.T("Send a psychic message to everyone connected to your [].", linker.network_name);
+        name = I18n.T(Tx.speech, linker.network_name);
+        desc = I18n.T(Tx.send_a_psychic_message_to_everyone_conne, linker.network_name);
         button_icon = linker.speech_action_icon;
         button_icon_state = linker.speech_action_icon_state;
         background_icon_state = linker.speech_action_background_icon_state;
@@ -275,13 +276,13 @@ public partial class datum_action_innate_linked_speech : datum_action_innate
         datum_component_mind_linker linker = target as datum_component_mind_linker;
         mob_living linker_parent = linker.parent as mob_living;
 
-        object message = await tgui_input_text(owner, I18n.T("Enter a message to transmit."), I18n.T("[] Telepathy", linker.network_name), max_length: MAX_MESSAGE_LEN);
+        object message = await tgui_input_text(owner, I18n.T(Tx.enter_a_message_to_transmit), I18n.T(Tx.telepathy, linker.network_name), max_length: MAX_MESSAGE_LEN);
         if (!Dm.truthy(message) || QDELETED(this) || QDELETED(owner) || owner.stat == DEAD)
             return null;
 
         if (QDELETED(linker))
         {
-            to_chat(owner, span_warning(I18n.T("The link seems to have been severed.")));
+            to_chat(owner, span_warning(I18n.T(Tx.the_link_seems_to_have_been_severed)));
             return null;
         }
 
@@ -295,7 +296,7 @@ public partial class datum_action_innate_linked_speech : datum_action_innate
             float avoid_highlighting = recipient == owner || recipient == linker_parent ? TRUE : FALSE;
             to_chat(recipient, formatted_message, type: MESSAGE_TYPE_RADIO, avoid_highlighting: avoid_highlighting);
             if (Dm.truthy(linker.show_balloon_alert) && recipient != owner)
-                recipient.balloon_alert(recipient, I18n.T("you hear a voice from your []", linker.network_name));
+                recipient.balloon_alert(recipient, I18n.T(Tx.you_hear_a_voice_from_your, linker.network_name));
         }
 
         foreach (object recipient in Dm.each(GLOB.dead_mob_list))

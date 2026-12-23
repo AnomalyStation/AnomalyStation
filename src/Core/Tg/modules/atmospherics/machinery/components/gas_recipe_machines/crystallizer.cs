@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_components_gas_recipe_machines_crystallizer;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,12 +48,12 @@ public partial class obj_machinery_atmospherics_components_binary_crystallizer :
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         object dot = base.add_context(source, context, held_item, user);
-        context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T("Turn []", Dm.truthy(on) ? "off" : "on");
+        context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.turn, Dm.truthy(on) ? "off" : "on");
         if (held_item == null)
             return CONTEXTUAL_SCREENTIP_SET;
         object sw = held_item.tool_behaviour;
         if (Dm.eq(sw, TOOL_SCREWDRIVER))
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] panel", Dm.truthy(panel_open) ? "Close" : "Open");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.panel, Dm.truthy(panel_open) ? "Close" : "Open");
         else if (Dm.eq(sw, TOOL_WRENCH))
             context[SCREENTIP_CONTEXT_LMB] = "Rotate";
         return CONTEXTUAL_SCREENTIP_SET;
@@ -109,11 +110,11 @@ public partial class obj_machinery_atmospherics_components_binary_crystallizer :
             return CLICK_ACTION_BLOCKING;
         if (Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("close panel!"));
+            balloon_alert(user, I18n.T(Tx.close_panel));
             return CLICK_ACTION_BLOCKING;
         }
         set_on(Dm.truthy(on) ? FALSE : TRUE);
-        balloon_alert(user, I18n.T("turned []", Dm.truthy(on) ? "on" : "off"));
+        balloon_alert(user, I18n.T(Tx.turned, Dm.truthy(on) ? "on" : "off"));
         investigate_log(Dm.text("was turned [] by []", Dm.truthy(on) ? "on" : "off", key_name(user)), INVESTIGATE_ATMOS);
         return CLICK_ACTION_SUCCESS;
     }

@@ -1,0 +1,14 @@
+you-moved-out-of-range-of = You moved out of range of { $a1 }!
+youre-in-love-with-how-lovely = You're in love with { $a1 }! How lovely.
+is-snapped-across-to-a-different-alterna = { $a1 } is snapped across to a different alternative reality!
+you-feel-stable-for-now = You feel stable...for now.
+you-feel-like-youre-being-pulled-across = You feel like you're being pulled across to somewhere else. You feel empty inside.
+you-start-to-convlse-violently-as-you = You start to convlse violently as you feel your consciousness merges across realities, your possessions flying wildy off your body!
+your-eigenstate-starts-to-rip-apart-draw = Your eigenstate starts to rip apart, drawing in alternative reality versions of yourself!
+splits-into-seemingly-two-versions-of-th = { $a1 } splits into seemingly two versions of themselves!
+you-feel-your-eigenstate-settle-as-you = You feel your eigenstate settle, as "you" become an alternative version of yourself!
+flashes-into-reality-suddenly-gasping-as = flashes into reality suddenly, gasping as they gaze around in a bewildered and highly confused fashion!
+one-of-the-s-suddenly-phases-out = One of the { $a1 }s suddenly phases out of reality in front of you!
+you-hear-something-behind-you-talking-yo = You hear something behind you talking... "You have been marked for death by { $a1 }. If you die, they will be rewarded."
+you-hear-something-behind-you-talking-bo = You hear something behind you talking... "Bounty claimed."
+you-feel-a-surge-of-mana-flow = You feel a surge of mana flow into you!

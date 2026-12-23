@@ -41,6 +41,7 @@
     <ProjectReference Include="..\..\tools\Anomaly.Tools.Sounds\Anomaly.Tools.Sounds.csproj" />
     <ProjectReference Include="..\..\src\Core\Tg\Anomaly.Core.Tg.csproj" />
     <ProjectReference Include="..\..\src\Core\Motion\Anomaly.Core.Motion.csproj" />
+    <ProjectReference Include="..\..\src\Core\Locale\Anomaly.Core.Locale.csproj" />
   </ItemGroup>
   <!--
     The Godot client's engine-free logic (P6: input mapping, interpolation helpers) lives in godot/scripts/Shared/. Those

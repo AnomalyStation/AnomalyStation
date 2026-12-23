@@ -1,0 +1,14 @@
+huh-looks-like-itd-fit-in-a = Huh, looks like it'd fit in a skillchip adapter.
+the-ballad-of-space-station-13 = &bull; "The Ballad of Space Station 13"
+the-captains-call = &bull; "The Captain's Call"
+a-mimes-lament = &bull; "A Mime's Lament"
+banned-from-cargo = &bull; "Banned from Cargo"
+botany-blues = &bull; "Botany Blues"
+clown-song = &bull; "Clown Song"
+elegy-to-an-engineer = &bull; "Elegy to an Engineer"
+medical-malpractitioner = &bull; "Medical Malpractitioner"
+security-strike = &bull; "Security Strike"
+send-for-the-shuttle = &bull; "Send for the Shuttle"
+and-one-song-scratched-out = &bull;  And one song scratched out...
+on-the-back-of-the-chip-you = <i>On the back of the chip, you see a list of songs:</i>
+text = <i>{ $a1 }</i>

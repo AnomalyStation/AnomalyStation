@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_teleporter;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class obj_machinery_teleport_hub : obj_machinery_teleport
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (in_range(user, this) || isobserver(user))
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads: Success chance is <b>[]%</b>.", 70 + (accuracy * 10))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_success_chance, 70 + (accuracy * 10))));
         return dot;
     }
 
@@ -78,7 +79,7 @@ public partial class obj_machinery_teleport_hub : obj_machinery_teleport
     {
         if (Dm.truthy(is_centcom_level(z)))
         {
-            to_chat(bumped_atom, span_warning(I18n.T("You can't use this here!")));
+            to_chat(bumped_atom, span_warning(I18n.T(Tx.you_cant_use_this_here)));
             return null;
         }
         if (Dm.truthy(is_ready()))
@@ -120,7 +121,7 @@ public partial class obj_machinery_teleport_hub : obj_machinery_teleport
         if (target == null)
         {
             com.target_ref = null;
-            visible_message(span_alert(I18n.T("Cannot authenticate locked on coordinates. Please reinstate coordinate matrix.")));
+            visible_message(span_alert(I18n.T(Tx.cannot_authenticate_locked_on_coordinate)));
             return;
         }
         if (!ismovable(M))
@@ -141,7 +142,7 @@ public partial class obj_machinery_teleport_hub : obj_machinery_teleport
                     species_to_transform = typeof(datum_species_moth);
                 if (human.dna != null && !Dm.eq((human.dna.species as datum_species)?.id, Dm.initial(species_to_transform, (datum_species s) => s.id)))
                 {
-                    to_chat(M, span_hear(I18n.T("You hear a buzzing in your ears.")));
+                    to_chat(M, span_hear(I18n.T(Tx.you_hear_a_buzzing_in_your_ears)));
                     human.set_species(species_to_transform);
                     human.log_message(Dm.text("was turned into a [] through [].", Dm.initial(species_to_transform, (datum_species s) => s.name), this), LOG_GAME);
                 }
@@ -205,11 +206,11 @@ public partial class obj_machinery_teleport_station : obj_machinery_teleport
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (!Dm.truthy(panel_open))
-            Dm.append(ref dot, span_notice(I18n.T("The panel is <i>screwed</i> in, obstructing the linking device and wiring panel.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_panel_is_screwed_in_obstructing_the)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("The <i>linking</i> device is now able to be <i>scanned</i> with a multitool.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_linking_device_is_now_able_to)));
         if (in_range(user, this) || isobserver(user))
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads: This station can be linked to <b>[]</b> other station(s).", efficiency)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_this_station_ca, efficiency)));
         return dot;
     }
 
@@ -261,7 +262,7 @@ public partial class obj_machinery_teleport_station : obj_machinery_teleport
         if (Dm.truthy(panel_open))
         {
             multitool.set_buffer(this);
-            balloon_alert(user, I18n.T("saved to multitool buffer"));
+            balloon_alert(user, I18n.T(Tx.saved_to_multitool_buffer));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -272,7 +273,7 @@ public partial class obj_machinery_teleport_station : obj_machinery_teleport
         {
             linked_stations.Add(multitool.buffer);
             multitool.set_buffer(null);
-            balloon_alert(user, I18n.T("data uploaded from buffer"));
+            balloon_alert(user, I18n.T(Tx.data_uploaded_from_buffer));
             return ITEM_INTERACT_SUCCESS;
         }
         return NONE;
@@ -305,18 +306,18 @@ public partial class obj_machinery_teleport_station : obj_machinery_teleport
         if (teleporter_console.target_ref?.resolve() != null)
         {
             if (Dm.truthy(teleporter_hub.panel_open) || Dm.truthy(Dm.bitand(teleporter_hub.machine_stat, Dm.bitor(BROKEN, NOPOWER))))
-                to_chat(user, span_alert(I18n.T("The teleporter hub isn't responding.")));
+                to_chat(user, span_alert(I18n.T(Tx.the_teleporter_hub_isnt_responding)));
             else
             {
                 engaged = Dm.truthy(engaged) ? FALSE : TRUE;
                 Waiting.NoSleep(use_energy(active_power_usage));
-                to_chat(user, span_notice(I18n.T("Teleporter []engaged!", Dm.truthy(engaged) ? "" : I18n.T("dis"))));
+                to_chat(user, span_notice(I18n.T(Tx.teleporter_engaged, Dm.truthy(engaged) ? "" : I18n.T(Tx.dis))));
             }
         }
         else
         {
             teleporter_console.target_ref = null;
-            to_chat(user, span_alert(I18n.T("No target detected.")));
+            to_chat(user, span_alert(I18n.T(Tx.no_target_detected)));
             engaged = FALSE;
         }
         teleporter_hub.update_appearance();

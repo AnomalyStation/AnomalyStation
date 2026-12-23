@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_storage_storage;
 
 namespace Anomaly.Core.Tg;
 
@@ -165,6 +166,6 @@ public partial class obj_item_storage : obj_item
             // DEVIATION(DV234): tg's finger.forceMove(user) here (:116) unequips the worn item again (/obj/item/doMove's IN_INVENTORY path, items.dm:1319): the cigarette would drop out of the mouth into the mob's contents
             return;
         }
-        balloon_alert(user, I18n.T("mouth is covered!"));
+        balloon_alert(user, I18n.T(Tx.mouth_is_covered));
     }
 }

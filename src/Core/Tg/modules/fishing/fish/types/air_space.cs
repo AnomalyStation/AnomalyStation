@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_fishing_fish_types_air_space;
 
 namespace Anomaly.Core.Tg;
 
@@ -72,7 +73,7 @@ public partial class obj_item_fish_starfish : obj_item_fish
     // tg: code/modules/fishing/fish/types/air_space.dm:114
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] swallows [], and looks upwards...", user, this)));
+        user.visible_message(span_suicide(I18n.T(Tx.swallows_and_looks_upwards, user, this)));
         if (prob(20))
             await user.say("I must go. My people need me.", forced: "starfish suicide");
         _addtimer(Dm.@new<datum_callback>(this, nameof(ascension), user), 1 * SECONDS, file: "code/modules/fishing/fish/types/air_space.dm", line: 118);
@@ -82,7 +83,7 @@ public partial class obj_item_fish_starfish : obj_item_fish
     // tg: code/modules/fishing/fish/types/air_space.dm:121
     public virtual async DmTask ascension(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] abandons [] corporeal form!", user, user.p_their())));
+        user.visible_message(span_suicide(I18n.T(Tx.abandons_corporeal_form, user, user.p_their())));
         await user.drop_everything();
         user.add_filter("space", 1, layering_filter(icon: Dm.icon(Dm.resource("icons/mob/human/textures.dmi"), "spacey"), blend_mode: BLEND_INSET_OVERLAY) as DmList);
         await user.apply_status_effect(typeof(datum_status_effect_go_away_deletes_mob));
@@ -111,18 +112,18 @@ public partial class obj_item_fish_baby_carp : obj_item_fish
     // tg: code/modules/fishing/fish/types/air_space.dm:173
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] swallows [] whole!", user, this)));
+        user.visible_message(span_suicide(I18n.T(Tx.swallows_whole, user, this)));
         await forceMove(user);
         if (status == FISH_DEAD)
         {
             await user.emote("gasp");
-            user.visible_message(span_suicide(I18n.T("[] chokes on [] and dies!", user, this)));
+            user.visible_message(span_suicide(I18n.T(Tx.chokes_on_and_dies, user, this)));
             return OXYLOSS;
         }
 
         // the fish grows
         _addtimer(Dm.@new<datum_callback>(this, nameof(gestation), user), 20 * SECONDS, file: "code/modules/fishing/fish/types/air_space.dm", line: 183);
-        user.visible_message(span_suicide(I18n.T("[] starts growing unnaturally...", user)));
+        user.visible_message(span_suicide(I18n.T(Tx.starts_growing_unnaturally, user)));
 
         matrix M = Dm.matrix();
         M.Scale(1.8f, 1.2f);

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_equipment_explorer_gear;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,7 +44,7 @@ public partial class obj_item_clothing_mask_gas_explorer : obj_item_clothing_mas
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(up) || Dm.eq(w_class, WEIGHT_CLASS_SMALL))
             return dot;
-        Dm.append(ref dot, span_notice(I18n.T("You could fit this into a box if you adjusted it.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_fit_this_into_a_box)));
         return dot;
     }
 }
@@ -117,12 +118,12 @@ public partial class obj_item_clothing_suit_hooded_cloak_goliath : obj_item_clot
         mob_living_carbon @char = user as mob_living_carbon;
         if (@char.get_item_by_slot(ITEM_SLOT_NECK) == this || @char.get_item_by_slot(ITEM_SLOT_OCLOTHING) == this)
         {
-            to_chat(user, span_warning(I18n.T("You can't adjust [] while wearing it!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_adjust_while_wearing_it, this)));
             return CLICK_ACTION_BLOCKING;
         }
         if (!Dm.truthy(user.is_holding(this)))
         {
-            to_chat(user, span_warning(I18n.T("You must be holding [] in order to adjust it!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_must_be_holding_in_order_to, this)));
             return CLICK_ACTION_BLOCKING;
         }
         if (Dm.truthy(Dm.bitand(slot_flags, ITEM_SLOT_OCLOTHING)))
@@ -131,7 +132,7 @@ public partial class obj_item_clothing_suit_hooded_cloak_goliath : obj_item_clot
             cold_protection = null;
             heat_protection = null;
             set_armor(typeof(datum_armor_none));
-            user.visible_message(span_notice(I18n.T("[] adjusts their [] for ceremonial use.", user, this)), span_notice(I18n.T("You adjust your [] for ceremonial use.", this)));
+            user.visible_message(span_notice(I18n.T(Tx.adjusts_their_for_ceremonial_use, user, this)), span_notice(I18n.T(Tx.you_adjust_your_for_ceremonial_use, this)));
         }
         else
         {
@@ -139,7 +140,7 @@ public partial class obj_item_clothing_suit_hooded_cloak_goliath : obj_item_clot
             cold_protection = Dm.initial(type, (obj_item_clothing_suit_hooded_cloak_goliath c) => c.cold_protection);
             heat_protection = Dm.initial(type, (obj_item_clothing_suit_hooded_cloak_goliath c) => c.heat_protection);
             set_armor(Dm.initial(type, (obj_item_clothing_suit_hooded_cloak_goliath c) => c.armor_type));
-            user.visible_message(span_notice(I18n.T("[] adjusts their [] for defensive use.", user, this)), span_notice(I18n.T("You adjust your [] for defensive use.", this)));
+            user.visible_message(span_notice(I18n.T(Tx.adjusts_their_for_defensive_use, user, this)), span_notice(I18n.T(Tx.you_adjust_your_for_defensive_use, this)));
         }
         return CLICK_ACTION_SUCCESS;
     }

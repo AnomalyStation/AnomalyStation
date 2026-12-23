@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_self_soultap;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class datum_action_cooldown_spell_tap : datum_action_cooldown_spe
         if (!Dm.truthy(await is_valid_target(owner)))
         {
             if (Dm.truthy(feedback))
-                to_chat(owner, span_warning(I18n.T("You have no soul to tap into!")));
+                to_chat(owner, span_warning(I18n.T(Tx.you_have_no_soul_to_tap_into)));
             return FALSE;
         }
         return TRUE;
@@ -46,16 +47,16 @@ public partial class datum_action_cooldown_spell_tap : datum_action_cooldown_spe
 
         if (living.maxHealth <= 0)
         {
-            to_chat(living, span_userdanger(I18n.T("Your weakened soul is completely consumed by the tap!")));
+            to_chat(living, span_userdanger(I18n.T(Tx.your_weakened_soul_is_completely_consume)));
             ADD_TRAIT(living, TRAIT_NO_SOUL, MAGIC_TRAIT);
-            living.visible_message(span_danger(I18n.T("[] suddenly dies!", living)), ignored_mobs: living);
+            living.visible_message(span_danger(I18n.T(Tx.suddenly_dies, living)), ignored_mobs: living);
             living.investigate_log("has been killed by soul tap.", INVESTIGATE_DEATHS);
             await living.death();
         }
         else if (living.maxHealth - tap_health_taken <= 0)
-            to_chat(living, span_bolddanger(I18n.T("Your body feels incredibly drained, and the burning is hard to ignore!")));
+            to_chat(living, span_bolddanger(I18n.T(Tx.your_body_feels_incredibly_drained_and_t)));
         else
-            to_chat(living, span_danger(I18n.T("Your body feels drained and there is a burning pain in your chest.")));
+            to_chat(living, span_danger(I18n.T(Tx.your_body_feels_drained_and_there_is)));
 
         return dot;
     }

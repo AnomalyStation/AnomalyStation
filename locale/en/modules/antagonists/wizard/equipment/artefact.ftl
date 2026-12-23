@@ -1,0 +1,3 @@
+your-otherworldly-vision-fades = Your otherworldly vision fades...
+you-can-see-everything = You can see...everything!
+stares-into-their-eyes-glazing-over = { $a1 } stares into { $a2 }, their eyes glazing over.

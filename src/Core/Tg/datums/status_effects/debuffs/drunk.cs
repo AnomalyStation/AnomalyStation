@@ -7,6 +7,7 @@ using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.DwarfDefines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_debuffs_drunk;
 
 namespace Anomaly.Core.Tg;
 
@@ -56,17 +57,17 @@ public partial class datum_status_effect_inebriated : datum_status_effect
         // .01s are used in case the drunk value ends up to be a small decimal.
         // switch(drunk_value): the first matching range
         if (drunk_value >= 11 && drunk_value <= 21)
-            return span_warning(I18n.T("[] [] slightly flushed.", owner.p_They(), owner.p_are()));
+            return span_warning(I18n.T(Tx.slightly_flushed, owner.p_They(), owner.p_are()));
         if (drunk_value >= 21.01f && drunk_value <= 41)
-            return span_warning(I18n.T("[] [] flushed.", owner.p_They(), owner.p_are()));
+            return span_warning(I18n.T(Tx.flushed, owner.p_They(), owner.p_are()));
         if (drunk_value >= 41.01f && drunk_value <= 51)
-            return span_warning(I18n.T("[] [] quite flushed and [] breath smells of alcohol.", owner.p_They(), owner.p_are(), owner.p_their()));
+            return span_warning(I18n.T(Tx.quite_flushed_and_breath_smells_of_alcoh, owner.p_They(), owner.p_are(), owner.p_their()));
         if (drunk_value >= 51.01f && drunk_value <= 61)
-            return span_warning(I18n.T("[] [] very flushed and [] movements jerky, with breath reeking of alcohol.", owner.p_They(), owner.p_are(), owner.p_their()));
+            return span_warning(I18n.T(Tx.very_flushed_and_movements_jerky_with_br, owner.p_They(), owner.p_are(), owner.p_their()));
         if (drunk_value >= 61.01f && drunk_value <= 91)
-            return span_warning(I18n.T("[] look[] like a drunken mess.", owner.p_They(), owner.p_s()));
+            return span_warning(I18n.T(Tx.look_like_a_drunken_mess, owner.p_They(), owner.p_s()));
         if (drunk_value >= 91.01f && drunk_value <= INFINITY)
-            return span_warning(I18n.T("[] [] a shitfaced, slobbering wreck.", owner.p_They(), owner.p_are()));
+            return span_warning(I18n.T(Tx.a_shitfaced_slobbering_wreck, owner.p_They(), owner.p_are()));
 
         return null;
     }
@@ -306,7 +307,7 @@ public partial class datum_status_effect_inebriated_drunk : datum_status_effect_
         {
             await owner.adjust_tox_loss(1);
             if (!IS_UNCONSCIOUS_OR_CRIT(owner) && prob(5))
-                to_chat(owner, span_warning(I18n.T("Maybe you should lie down for a bit...")));
+                to_chat(owner, span_warning(I18n.T(Tx.maybe_you_should_lie_down_for_a)));
         }
 
         // Over 91, we gain even more toxloss, brain damage, and have a chance of dropping into a long sleep
@@ -331,7 +332,7 @@ public partial class datum_status_effect_inebriated_drunk : datum_status_effect_
         {
             if (prob(10))
             {
-                to_chat(owner, span_warning(I18n.T("You stumbled and fall over!")));
+                to_chat(owner, span_warning(I18n.T(Tx.you_stumbled_and_fall_over)));
                 await owner.slip(1 * SECONDS);
             }
             return;
@@ -343,7 +344,7 @@ public partial class datum_status_effect_inebriated_drunk : datum_status_effect_
         }
         // SSshuttle.emergency?: a world without an emergency shuttle (a test room, a map with none) has no shuttle to miss
         if (Dm.eq(SSshuttle.emergency?.mode, SHUTTLE_DOCKED) && Dm.truthy(is_station_level(owner.z))) // Don't put us in a deep sleep if the shuttle's here. QoL, mainly.
-            to_chat(owner, span_warning(I18n.T("You're so tired... but you can't miss that shuttle...")));
+            to_chat(owner, span_warning(I18n.T(Tx.youre_so_tired_but_you_cant_miss)));
         else
             await owner.Sleeping(90 * SECONDS);
     }

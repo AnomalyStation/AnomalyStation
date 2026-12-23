@@ -1,0 +1,13 @@
+this-device-can-only-scan-slimes = This device can only scan slimes!
+slime-scan-results-nutrition = <b>Slime scan results:</b>{"\u000A"}{ $a1 }{"\u000A"}Nutrition: { $a2 }/{ $a3 }
+slime = { $a1 } { $a2 } slime
+warning-slime-is-starving = Warning: slime is starving!
+warning-slime-is-hungry = Warning: slime is hungry
+electric-charge-strength-health = {"\u000A"}Electric charge strength: { $a1 }{"\u000A"}Health: { $a2 }%
+possible-mutation = {"\u000A"}Possible mutation{ $a1 }:{" "}
+none-detected = {" "}None detected.
+genetic-instability-chance-of-mutation-a = {"\u000A"}Genetic instability: { $a1 } % chance of mutation attempt on splitting.
+multiple-cores-detected = {"\u000A"}Multiple cores detected
+growth-progress = {"\u000A"}Growth progress: { $a1 }/{ $a2 }
+core-mutation-in-progress = Core mutation in progress: { $a1 }
+progress-in-core-mutation = Progress in core mutation: { $a1 } / { $a2 }

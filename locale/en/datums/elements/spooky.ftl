@@ -1,0 +1,9 @@
+your-ears-werent-meant-for-this-spectral = Your ears weren't meant for this spectral sound.
+doot-b = <b>DOOT</b
+you-feel-like-has-lost-its-spookiness = You feel like { $a1 } has lost its spookiness...
+has-given-up-on-life-as-a = { $a1 } has given up on life as a mortal.
+you-are-a-spooky-skeleton = You are a spooky skeleton!
+a-new-life-and-identity-has-begun = A new life and identity has begun.{ $a1 } You haven't forgotten your past life, and are still beholden to past loyalties.
+the-spooky-gods-forgot-to-ship-your = The spooky gods forgot to ship your instrument. Better luck next unlife.
+enter-your-new-skeleton-name = Enter your new skeleton name
+spookifier = Spookifier

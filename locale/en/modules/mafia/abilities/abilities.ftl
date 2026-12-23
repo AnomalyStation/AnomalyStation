@@ -1,0 +1,10 @@
+you-were-roleblocked = You were roleblocked!
+this-can-only-be-used-on-dead = This can only be used on dead players.
+this-can-only-be-used-on-living = This can only be used on living players.
+this-can-only-be-used-on-others = This can only be used on others.
+this-can-only-be-used-on-yourself = This can only be used on yourself.
+your-was-interrupted = Your { $a1 } was interrupted!
+you-will-will-perform-self = You will %WILL_PERFORM% { $a1 }%SELF%
+text = {" "}{ $a1 }.
+not = not
+now = now

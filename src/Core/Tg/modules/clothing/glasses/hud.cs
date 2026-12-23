@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_glasses_hud;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class obj_item_clothing_glasses_hud : obj_item_clothing_glasses
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
         obj_flags = Dm.num(Dm.bitor(obj_flags, EMAGGED));
-        balloon_alert(user, I18n.T("display scrambled"));
+        balloon_alert(user, I18n.T(Tx.display_scrambled));
         desc = Dm.text("[] The display is flickering slightly.", desc);
         return TRUE;
     }
@@ -57,7 +58,7 @@ public partial class obj_item_clothing_glasses_hud : obj_item_clothing_glasses
                 // REMOVE_CLOTHING_TRAIT(eye_owner, hud_trait) (__DEFINES/clothing.dm:41), expanded inline (rules 11.1 (d): it reads src)
                 REMOVE_TRAIT(eye_owner, hud_trait, Dm.text("[]_[]", CLOTHING_TRAIT, REF(this)));
             }
-            balloon_alert(eye_owner, I18n.T("hud disabled"));
+            balloon_alert(eye_owner, I18n.T(Tx.hud_disabled));
             return;
         }
 
@@ -67,7 +68,7 @@ public partial class obj_item_clothing_glasses_hud : obj_item_clothing_glasses
             // ADD_CLOTHING_TRAIT(eye_owner, hud_trait) (__DEFINES/traits/_traits.dm), expanded inline (rules 11.1 (d): it reads src)
             ADD_TRAIT(eye_owner, hud_trait, Dm.text("[]_[]", CLOTHING_TRAIT, REF(this)));
         }
-        balloon_alert(eye_owner, I18n.T("hud enabled"));
+        balloon_alert(eye_owner, I18n.T(Tx.hud_enabled));
     }
 
     // tg: code/modules/clothing/glasses/hud.dm:26
@@ -76,7 +77,7 @@ public partial class obj_item_clothing_glasses_hud : obj_item_clothing_glasses
         if (Dm.truthy(user.is_blind()))
             return SHAME;
         mob_living living_user = user;
-        user.visible_message(span_suicide(I18n.T("[] looks through [] and looks overwhelmed with the information! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.looks_through_and_looks_overwhelmed_with, user, this, user.p_theyre())));
         if (Dm.num(living_user.get_organ_loss(ORGAN_SLOT_BRAIN)) >= BRAIN_DAMAGE_SEVERE)
         {
             // var/mob/thing = pick((/mob in view()) - user)
@@ -87,11 +88,11 @@ public partial class obj_item_clothing_glasses_hud : obj_item_clothing_glasses
             mob thing = length(others) > 0 ? pick(others) as mob : null;
             if (thing != null)
             {
-                await user.say(I18n.T("VALID MAN IS WANTER, ARREST HE!!"));
+                await user.say(I18n.T(Tx.valid_man_is_wanter_arrest_he));
                 await user.pointed(thing);
             }
             else
-                await user.say(I18n.T("WHY IS THERE A BAR ON MY HEAD?!!"));
+                await user.say(I18n.T(Tx.why_is_there_a_bar_on_my));
         }
         return OXYLOSS;
     }

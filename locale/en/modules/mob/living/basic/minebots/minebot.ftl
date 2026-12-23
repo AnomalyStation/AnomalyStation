@@ -1,0 +1,10 @@
+now = now { $a1 }
+look-slightly-dented = { $a1 } look slightly dented.
+look-severely-dented = { $a1 } look severely dented!
+mod-capacity-remaining = <b>{ $a1 }%</b> mod capacity remaining.
+there-is-installed-using-capacity = There is \a { $a1 } installed, using <b>{ $a2 }%</b> capacity.
+the-appears-to-be-in-sleep-mode = The { $a1 } appears to be in <b>sleep mode</b>. You can restore normal functions by <b>tapping</b> it.
+cant-repair-in-attack-mode = can't repair in attack mode!
+at-full-integrity = at full integrity!
+successfully-repaired = successfully repaired!
+you-dump-your-stored-ore = You dump your stored ore.

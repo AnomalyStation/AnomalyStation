@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_reagent_containers_cups_glassbottle;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class obj_item_reagent_containers_cup_glass_bottle : obj_item_rea
             return NONE;
         if (held_item is obj_item_paper || held_item is obj_item_stack_spacecash || held_item is obj_item_photo)
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Insert message");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_message);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return NONE;
@@ -44,7 +45,7 @@ public partial class obj_item_reagent_containers_cup_glass_bottle : obj_item_rea
     {
         if (Dm.truthy(message_in_a_bottle) && HAS_TRAIT(target, TRAIT_MESSAGE_IN_A_BOTTLE_LOCATION))
         {
-            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Toss message");
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.toss_message);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return NONE;
@@ -85,9 +86,9 @@ public partial class obj_item_reagent_containers_cup_glass_bottle : obj_item_rea
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (message_in_a_bottle != null)
-            dot.Add(span_info(I18n.T("there's \\a [] inside it. Break it to take it out, or find a beach or ocean and toss it with [].", message_in_a_bottle, EXAMINE_HINT("right-click"))));
+            dot.Add(span_info(I18n.T(Tx.theres_inside_it_break_it_to_take, message_in_a_bottle, EXAMINE_HINT("right-click"))));
         else if (Dm.truthy(isGlass))
-            dot.Add(span_tinynoticeital(I18n.T("you could place a paper, photo or space cash inside it...")));
+            dot.Add(span_tinynoticeital(I18n.T(Tx.you_could_place_a_paper_photo_or)));
         return dot;
     }
 
@@ -111,10 +112,10 @@ public partial class obj_item_reagent_containers_cup_glass_bottle : obj_item_rea
             return await base.interact_with_atom_secondary(interacting_with, user, modifiers);
         if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(this)))
         {
-            balloon_alert(user, I18n.T("it's stuck to your hand!"));
+            balloon_alert(user, I18n.T(Tx.its_stuck_to_your_hand));
             return ITEM_INTERACT_BLOCKING;
         }
-        user.visible_message(span_notice(I18n.T("[] tosses [] in []", user, this, interacting_with)), span_notice(I18n.T("You toss [] in []", this, interacting_with)), span_notice(I18n.T("you hear a splash.")));
+        user.visible_message(span_notice(I18n.T(Tx.tosses_in, user, this, interacting_with)), span_notice(I18n.T(Tx.you_toss_in, this, interacting_with)), span_notice(I18n.T(Tx.you_hear_a_splash)));
         SSpersistence?.save_message_bottle(message_in_a_bottle, type);
         playsound(interacting_with, Dm.resource("sound/effects/bigsplash.ogg"), 70);
         qdel(this);
@@ -130,15 +131,15 @@ public partial class obj_item_reagent_containers_cup_glass_bottle : obj_item_rea
             return NONE;
         if (message_in_a_bottle != null)
         {
-            balloon_alert(user, I18n.T("has a message already!"));
+            balloon_alert(user, I18n.T(Tx.has_a_message_already));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
         {
-            balloon_alert(user, I18n.T("it's stuck to your hand!"));
+            balloon_alert(user, I18n.T(Tx.its_stuck_to_your_hand));
             return ITEM_INTERACT_BLOCKING;
         }
-        balloon_alert(user, I18n.T("message inserted"));
+        balloon_alert(user, I18n.T(Tx.message_inserted));
         message_in_a_bottle = tool;
         await update_icon(UPDATE_OVERLAYS);
         return ITEM_INTERACT_SUCCESS;
@@ -199,14 +200,14 @@ public partial class obj_item_reagent_containers_cup_glass_bottle : obj_item_rea
         if (target == user)
         {
             user.visible_message(
-                span_warning(I18n.T("[] smashes [] []!", user, this, head_hitter ? I18n.T("over [] head", user.p_their()) : I18n.T("against []selves", user.p_them()))),
-                span_warning(I18n.T("You smash [] []!", this, head_hitter ? I18n.T("over your head") : I18n.T("against yourself"))));
+                span_warning(I18n.T(Tx.smashes, user, this, head_hitter ? I18n.T(Tx.over_head, user.p_their()) : I18n.T(Tx.against_selves, user.p_them()))),
+                span_warning(I18n.T(Tx.you_smash, this, head_hitter ? I18n.T(Tx.over_your_head) : I18n.T(Tx.against_yourself))));
         }
         else
         {
             user.visible_message(
-                span_warning(I18n.T("[] smashes [] []!", user, this, head_hitter ? I18n.T("over []'s head", target) : I18n.T("against []", target))),
-                span_warning(I18n.T("You smash [] []!", this, head_hitter ? I18n.T("over []'s head", target) : I18n.T("against []", target))));
+                span_warning(I18n.T(Tx.smashes, user, this, head_hitter ? I18n.T(Tx.over_s_head, target) : I18n.T(Tx.against, target))),
+                span_warning(I18n.T(Tx.you_smash, this, head_hitter ? I18n.T(Tx.over_s_head, target) : I18n.T(Tx.against, target))));
         }
 
         // Finally, smash the bottle. This kills (del) the bottle and also does all the logging for us
@@ -233,7 +234,7 @@ public partial class obj_item_reagent_containers_cup_glass_bottle : obj_item_rea
         float amount_lost = Dm.num(intensity) * 5;
         await holder.remove_all(amount_lost);
 
-        visible_message(span_warning(I18n.T("Some of []'s contents are let loose!", name)));
+        visible_message(span_warning(I18n.T(Tx.some_of_s_contents_are_let_loose, name)));
         string intensity_state = null;
         switch (Dm.num(intensity))
         {
@@ -276,7 +277,7 @@ public partial class obj_item_broken_bottle : obj_item
         icon drink_icon = Dm.icon(to_mimic.icon, icon_state);
         if (Dm.truthy(break_top)) //if the bottle breaks its top off instead of the bottom
         {
-            desc = I18n.T("A bottle with its neck smashed off.");
+            desc = I18n.T(Tx.a_bottle_with_its_neck_smashed_off);
             drink_icon.Blend(Dm.icon(Dm.resource("icons/obj/drinks/drink_effects.dmi"), "broken-flipped"), ICON_OVERLAY, Dm.rand(5f), 0);
         }
         else
@@ -288,7 +289,7 @@ public partial class obj_item_broken_bottle : obj_item
         {
             force = 0;
             throwforce = 0;
-            desc = I18n.T("A carton with the bottom half burst open. Might give you a papercut.");
+            desc = I18n.T(Tx.a_carton_with_the_bottom_half_burst);
         }
         else
         {
@@ -496,7 +497,7 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_champagne : ob
 
         if (tool != user.get_active_held_item()) //no TK allowed
         {
-            to_chat(user, span_userdanger(I18n.T("Such a feat is beyond your skills of telekinesis!")));
+            to_chat(user, span_userdanger(I18n.T(Tx.such_a_feat_is_beyond_your_skills)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -540,8 +541,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_champagne : ob
         }
 
         user.visible_message(
-            span_danger(I18n.T("[] fumbles the sabrage and cuts [] in half, spilling it over themselves!", user, this)),
-            span_danger(I18n.T("You fail your stunt and cut [] in half, spilling it over you!", this)));
+            span_danger(I18n.T(Tx.fumbles_the_sabrage_and_cuts_in_half, user, this)),
+            span_danger(I18n.T(Tx.you_fail_your_stunt_and_cut_in, this)));
         await user.add_mood_event("sabrage_fail", typeof(datum_mood_event_sabrage_fail));
         return Dm.truthy(await smash(target: user, break_top: TRUE)) ? ITEM_INTERACT_SUCCESS : ITEM_INTERACT_BLOCKING;
     }
@@ -568,15 +569,15 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_champagne : ob
         if (!Dm.truthy(sabrage))
         {
             user.visible_message(
-                span_danger(I18n.T("[] loosens the cork of [], causing it to pop out of the bottle with great force.", user, this)),
-                span_nicegreen(I18n.T("You elegantly loosen the cork of [], causing it to pop out of the bottle with great force.", this)));
+                span_danger(I18n.T(Tx.loosens_the_cork_of_causing_it_to, user, this)),
+                span_nicegreen(I18n.T(Tx.you_elegantly_loosen_the_cork_of_causing, this)));
         }
         else
         {
             sabraged = TRUE;
             user.visible_message(
-                span_danger(I18n.T("[] cleanly slices off the cork of [], causing it to fly off the bottle with great force.", user, this)),
-                span_nicegreen(I18n.T("You elegantly slice the cork off of [], causing it to fly off the bottle with great force.", this)));
+                span_danger(I18n.T(Tx.cleanly_slices_off_the_cork_of_causing, user, this)),
+                span_nicegreen(I18n.T(Tx.you_elegantly_slice_the_cork_off_of, this)));
             foreach (mob_living_carbon stunt_witness in Dm.each<mob_living_carbon>(view(7, user)))
             {
                 stunt_witness.clear_mood_event("sabrage_success");
@@ -695,7 +696,7 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_molotov : obj_
         active = TRUE;
         log_bomber(user, "has primed a", this, "for detonation");
 
-        to_chat(user, span_info(I18n.T("You light [] on fire.", this)));
+        to_chat(user, span_info(I18n.T(Tx.you_light_on_fire, this)));
         add_overlay(custom_fire_overlay__proc() is var custom && Dm.truthy(custom) ? custom : GLOB.fire_overlay);
         if (!Dm.truthy(isGlass))
             _addtimer(Dm.@new<datum_callback>(this, nameof(explode)), 5 * SECONDS, file: "code/modules/reagents/reagent_containers/cups/glassbottle.dm", line: 945);
@@ -728,10 +729,10 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_molotov : obj_
         {
             if (!Dm.truthy(isGlass))
             {
-                to_chat(user, span_danger(I18n.T("The flame's spread too far on it!")));
+                to_chat(user, span_danger(I18n.T(Tx.the_flames_spread_too_far_on_it)));
                 return null;
             }
-            to_chat(user, span_info(I18n.T("You snuff out the flame on [].", this)));
+            to_chat(user, span_info(I18n.T(Tx.you_snuff_out_the_flame_on, this)));
             cut_overlay(custom_fire_overlay__proc() is var custom && Dm.truthy(custom) ? custom : GLOB.fire_overlay);
             active = FALSE;
             return null;
@@ -803,7 +804,7 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_pruno : obj_it
         foreach (mob_living M in Dm.each<mob_living>(view(2, get_turf(this)))) // letting people and/or narcs know when the pruno is done
         {
             if (HAS_TRAIT(M, TRAIT_ANOSMIA))
-                to_chat(M, span_info(I18n.T("A pungent smell emanates from [], like fruit puking out its guts.", this)));
+                to_chat(M, span_info(I18n.T(Tx.a_pungent_smell_emanates_from_like_fruit, this)));
             playsound(get_turf(this), Dm.resource("sound/effects/bubbles/bubbles2.ogg"), 25, TRUE);
         }
     }

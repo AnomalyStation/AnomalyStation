@@ -1,0 +1,13 @@
+right-mouse-button-on-buildmode-button-l = { $a1 } -> Right Mouse Button on buildmode button{"\u000A"}{ $a2 } -> Left Mouse Button + Alt on turf/obj{"\u000A"}{ $a3 } -> Left Mouse Button on turf/obj{"\u000A"}{ $a4 } -> Right Mouse Button{"\u000A"}{"\u000A"}Use the button in the upper left corner to change the direction of built objects.
+set-object-type = Set object type
+copy-object-type = Copy object type
+place-objects = Place objects
+delete-objects = Delete objects
+enter-typepath = Enter typepath:
+typepath = Typepath
+no-path-was-selected = No path was selected
+that-path-is-not-allowed = That path is not allowed.
+is-not-something-that-can-be-built = { $a1 } is not something that can be built.
+selected = { $a1 } ({ $a2 }) selected.
+is-not-a-turf-object-or-mob = { $a1 } is not a turf, object, or mob! Please select again.
+select-object-type-first = Select object type first.

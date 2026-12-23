@@ -1,0 +1,21 @@
+# machine draft
+suicide-attempt-aborted = попытка самоубийства прервана!
+# machine draft
+you-are-already-commiting-suicide = Вы уже совершаете самоубийство!
+# machine draft
+you-cant-commit-suicide-here-you-can = Вы не можете покончить с собой здесь! Можете стать призраком, если хотите.
+# machine draft
+youre-already-dead = Вы уже мертвы!
+# machine draft
+you-need-to-be-conscious-to-commit = Чтобы совершить самоубийство, нужно быть в сознании!
+# machine draft
+you-cant-commit-suicide-while-in-a = Вы не можете покончить с собой в критическом состоянии!
+# machine draft
+begins-to-fall-down-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } начинает падать. Похоже, { $a2 } потерял{ GENDER($a2) ->
+       *[male] {""}
+        [female] а
+        [neuter] о
+        [plural] и
+    } волю к жизни.
+# machine draft
+you-hear-something-hitting-the-floor = Вы слышите, как что-то падает на пол.

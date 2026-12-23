@@ -9,6 +9,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_knowledge_side_knowledge_tier_four;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,7 +60,7 @@ public partial class datum_heretic_knowledge_crimson_cleave : datum_heretic_know
     }
 
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:111
-    public override object get_extra_requirements() => I18n.T("some blood - either a pool or droplets, bloodied rags or bandages, a beaker or vial, or even the cleaver itself stained in blood");
+    public override object get_extra_requirements() => I18n.T(Tx.some_blood_either_a_pool_or_droplets);
 
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:114
     public override DmTask<object> recipe_snowflake_check(mob_living user = null, DmList atoms = null, DmList selected_atoms = null, turf loc = null)
@@ -108,8 +109,8 @@ public partial class datum_heretic_knowledge_crimson_cleave : datum_heretic_know
             }
         }
 
-        loc.balloon_alert(user, I18n.T("ritual failed, no blood!"));
-        to_chat(user, span_mansus(I18n.T("You are missing blood in order to complete the ritual \"[]\".", name)));
+        loc.balloon_alert(user, I18n.T(Tx.ritual_failed_no_blood));
+        to_chat(user, span_mansus(I18n.T(Tx.you_are_missing_blood_in_order_to, name)));
         return DmTask<object>.FromResult(FALSE);
     }
 
@@ -154,7 +155,7 @@ public partial class datum_heretic_knowledge_rifle_ammo : datum_heretic_knowledg
     {
         if (!Dm.truthy(our_heretic.get_knowledge(typeof(datum_heretic_knowledge_rifle))))
         {
-            await tgui_alert(user, I18n.T("You must research the Lionhunter's Rifle knowledge before you can research its ammunition."));
+            await tgui_alert(user, I18n.T(Tx.you_must_research_the_lionhunters_rifle));
             return FALSE;
         }
 

@@ -1,0 +1,10 @@
+the-skin-on-your-crawls = The skin on your { $a1 } crawls.
+your-moves-on-its-own = Your { $a1 } moves on its own!
+s-suddenly-fastens-around = { $a1 }'s { $a2 } suddenly fastens around { $a3 }!
+s-suddenly-spasms-towards = { $a1 }'s { $a2 } suddenly spasms towards { $a3 }!
+tears-off-s-and-attaches-itself-in = { $a1 } tears off { $a2 }'s { $a3 } and attaches itself in { $a4 } place!
+tears-off-your-and-attaches-itself-in = { $a1 } tears off your { $a2 } and attaches itself in { $a3 } place!
+attaches-itself-to-where-s-used-to = { $a1 } attaches itself to where { $a2 }'s { $a3 } used to be!
+attaches-itself-to-where-your-used-to = { $a1 } attaches itself to where your { $a2 } used to be!
+begins-to-convulse-wildly = { $a1 }{ $a2 } { $a3 } begins to convulse wildly!
+begins-flailing-around = { $a1 } begins flailing around!

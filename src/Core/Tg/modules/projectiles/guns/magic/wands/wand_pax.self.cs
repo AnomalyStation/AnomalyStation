@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_magic_wands_wand_pax_self;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,7 +17,7 @@ public partial class obj_item_gun_magic_wand_pax : obj_item_gun_magic_wand
     public override async DmTask zap_self(mob_living user = null, float? suicide = null)
     {
         if (!Dm.truthy(suicide))
-            user.visible_message(span_notice(I18n.T("[] tenderly kisses [] own wand.", user, user.p_their())));
+            user.visible_message(span_notice(I18n.T(Tx.tenderly_kisses_own_wand, user, user.p_their())));
     }
 
     // tg: code/modules/projectiles/guns/magic/wands/wand_pax.dm:14
@@ -35,7 +36,7 @@ public partial class obj_item_gun_magic_wand_pax : obj_item_gun_magic_wand
     public override async DmTask<object> do_suicide(mob_living user = null)
     {
         await base.do_suicide(user);
-        user.visible_message(span_suicide(I18n.T("...but [] can't bring [] to hurt anyone!", user, user.p_themselves())));
+        user.visible_message(span_suicide(I18n.T(Tx.but_cant_bring_to_hurt_anyone, user, user.p_themselves())));
         return SHAME;
     }
 }
@@ -48,7 +49,7 @@ public partial class datum_status_effect_pacify_visible : datum_status_effect_pa
     public override async DmTask<object> on_apply(params object[] __extra)
     {
         if (!HAS_TRAIT(owner, TRAIT_PACIFISM))
-            owner.visible_message(span_notice(I18n.T("[] seems to relax.", owner)), span_notice(I18n.T("You feel your muscles loosen and your will to fight melt away.")));
+            owner.visible_message(span_notice(I18n.T(Tx.seems_to_relax, owner)), span_notice(I18n.T(Tx.you_feel_your_muscles_loosen_and_your)));
         return await base.on_apply(__extra);
     }
 
@@ -59,7 +60,7 @@ public partial class datum_status_effect_pacify_visible : datum_status_effect_pa
         // Might have it from somewhere else
         if (HAS_TRAIT(owner, TRAIT_PACIFISM))
             return dot;
-        owner.visible_message(span_warning(I18n.T("[] suddenly tenses up.", owner)), span_notice(I18n.T("You suddenly remember that violence is an option.")));
+        owner.visible_message(span_warning(I18n.T(Tx.suddenly_tenses_up, owner)), span_notice(I18n.T(Tx.you_suddenly_remember_that_violence_is_a)));
         return dot;
     }
 }

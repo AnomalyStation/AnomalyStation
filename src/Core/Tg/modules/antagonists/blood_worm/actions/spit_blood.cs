@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blood_worm_actions_spit_blood;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,8 +35,8 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_spit : datum_
     public override async DmTask<object> set_click_ability(mob on_who = null)
     {
         object dot = await base.set_click_ability(on_who);
-        string right_click_message = ishuman(owner) ? I18n.T(", right-click to melt restraints") : (burst_projectile_type != null ? I18n.T(", right-click for a burst") : "");
-        to_chat(owner, span_notice(I18n.T("You fill your [] with blood. <b>Left-click to spit corrosive blood[]!</b>", ishuman(owner) ? "mouth" : "maw", right_click_message)));
+        string right_click_message = ishuman(owner) ? I18n.T(Tx.right_click_to_melt_restraints) : (burst_projectile_type != null ? I18n.T(Tx.right_click_for_a_burst) : "");
+        to_chat(owner, span_notice(I18n.T(Tx.you_fill_your_with_blood_left_click, ishuman(owner) ? "mouth" : "maw", right_click_message)));
         return dot;
     }
 
@@ -43,7 +44,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_spit : datum_
     public override async DmTask<object> unset_click_ability(mob on_who = null, float? refund_cooldown = null)
     {
         object dot = await base.unset_click_ability(on_who, refund_cooldown);
-        to_chat(owner, span_notice(I18n.T("You empty your [] of blood.", ishuman(owner) ? "mouth" : "maw")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_empty_your_of_blood, ishuman(owner) ? "mouth" : "maw")));
         return dot;
     }
 
@@ -58,13 +59,13 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_spit : datum_
         if (Dm.truthy(worm.host?.is_mouth_covered()))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, I18n.T("mouth is covered!"));
+                owner.balloon_alert(owner, I18n.T(Tx.mouth_is_covered));
             return FALSE;
         }
         if (worm.get_worm_health() - health_cost < minimum_health)
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, I18n.T("out of blood!"));
+                owner.balloon_alert(owner, I18n.T(Tx.out_of_blood));
             return FALSE;
         }
 
@@ -115,9 +116,9 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_spit : datum_
             return;
 
         owner.visible_message(
-            message: span_danger(I18n.T("\\The [] spit[] corrosive blood!", owner, owner.p_s())),
-            self_message: span_danger(I18n.T("You spit corrosive blood!")),
-            blind_message: span_hear(I18n.T("You hear spitting.")));
+            message: span_danger(I18n.T(Tx.spit_corrosive_blood, owner, owner.p_s())),
+            self_message: span_danger(I18n.T(Tx.you_spit_corrosive_blood)),
+            blind_message: span_hear(I18n.T(Tx.you_hear_spitting)));
 
         await spit(target, modifiers, projectile_type);
 
@@ -135,14 +136,14 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_spit : datum_
         mob_living_basic_blood_worm worm = this.target as mob_living_basic_blood_worm;
         if (worm.get_worm_health() - health_cost * burst_count < minimum_health)
         {
-            owner.balloon_alert(owner, I18n.T("out of blood!"));
+            owner.balloon_alert(owner, I18n.T(Tx.out_of_blood));
             return;
         }
 
         owner.visible_message(
-            message: span_danger(I18n.T("\\The [] spit[] a burst of corrosive blood!", owner, owner.p_s())),
-            self_message: span_danger(I18n.T("You spit a burst of corrosive blood!")),
-            blind_message: span_hear(I18n.T("You hear spitting.")));
+            message: span_danger(I18n.T(Tx.spit_a_burst_of_corrosive_blood, owner, owner.p_s())),
+            self_message: span_danger(I18n.T(Tx.you_spit_a_burst_of_corrosive_blood)),
+            blind_message: span_hear(I18n.T(Tx.you_hear_spitting)));
 
         await spit(target, modifiers, burst_projectile_type, count: burst_count, spread: 10);
 
@@ -218,7 +219,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_spit : datum_
             StartCooldown(20 * SECONDS);
         }
         if (!something_to_melt)
-            host.balloon_alert(host, I18n.T("not restrained!"));
+            host.balloon_alert(host, I18n.T(Tx.not_restrained));
     }
 
     // tg: code/modules/antagonists/blood_worm/actions/spit_blood.dm:166
@@ -230,14 +231,14 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_spit : datum_
             return false;
         if (Dm.truthy(Dm.bitand(restraints.resistance_flags, Dm.bitor(Dm.bitor(INDESTRUCTIBLE, UNACIDABLE), ACID_PROOF))))
         {
-            host.balloon_alert(host, I18n.T("\\the [] [] too tough!", restraints, restraints.p_are()));
+            host.balloon_alert(host, I18n.T(Tx.too_tough, restraints, restraints.p_are()));
             return false;
         }
 
         host.visible_message(
-            message: span_danger(I18n.T("\\The [] spit[] corrosive blood all over \\the []!", host, host.p_s(), restraints)),
-            self_message: span_danger(I18n.T("You spit corrosive blood all over \\the []!", restraints)),
-            blind_message: span_hear(I18n.T("You hear sizzling.")));
+            message: span_danger(I18n.T(Tx.spit_corrosive_blood_all_over, host, host.p_s(), restraints)),
+            self_message: span_danger(I18n.T(Tx.you_spit_corrosive_blood_all_over, restraints)),
+            blind_message: span_hear(I18n.T(Tx.you_hear_sizzling)));
 
         log_combat(host, restraints, "melted", addition: "(Spit Blood)");
 
@@ -248,7 +249,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_spit : datum_
     // tg: code/modules/antagonists/blood_worm/actions/spit_blood.dm:186
     public virtual void finish_melting_restraints(obj restraints = null)
     {
-        restraints.visible_message(span_danger(I18n.T("\\The [] melt[] into a pile of goopy blood!", restraints, restraints.p_s())));
+        restraints.visible_message(span_danger(I18n.T(Tx.melt_into_a_pile_of_goopy_blood, restraints, restraints.p_s())));
         Dm.@new<obj_effect_decal_cleanable_blood_old>(get_turf(restraints));
         qdel(restraints);
     }
@@ -258,16 +259,16 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_spit : datum_
     {
         if (Dm.truthy(Dm.bitand(closet.resistance_flags, Dm.bitor(Dm.bitor(INDESTRUCTIBLE, UNACIDABLE), ACID_PROOF))))
         {
-            host.balloon_alert(host, I18n.T("\\the [] [] too tough!", closet, closet.p_are()));
+            host.balloon_alert(host, I18n.T(Tx.too_tough, closet, closet.p_are()));
             return false;
         }
 
         closet.visible_message(
-            message: span_danger(I18n.T("\\The []'s hinges overflow with corrosive blood and begin to melt!", closet)),
-            blind_message: span_hear(I18n.T("You hear sizzling.")),
+            message: span_danger(I18n.T(Tx.s_hinges_overflow_with_corrosive_blood_a, closet)),
+            blind_message: span_hear(I18n.T(Tx.you_hear_sizzling)),
             ignored_mobs: host);
 
-        to_chat(host, span_danger(I18n.T("You spit corrosive blood all over \\the []'s interior hinges!", closet)));
+        to_chat(host, span_danger(I18n.T(Tx.you_spit_corrosive_blood_all_over_s, closet)));
 
         log_combat(host, closet, "melted", addition: "(Spit Blood)");
 
@@ -278,7 +279,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_spit : datum_
     // tg: code/modules/antagonists/blood_worm/actions/spit_blood.dm:210
     public virtual void finish_melting_closet(obj_structure_closet closet = null)
     {
-        closet.visible_message(span_danger(I18n.T("\\The []'s hinges melt into a pile of goopy blood!", closet)));
+        closet.visible_message(span_danger(I18n.T(Tx.s_hinges_melt_into_a_pile_of, closet)));
         Dm.@new<obj_effect_decal_cleanable_blood_old>(get_turf(closet));
 
         closet.welded = FALSE;
@@ -292,16 +293,16 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_spit : datum_
     {
         if (Dm.truthy(Dm.bitand(cocoon.resistance_flags, Dm.bitor(Dm.bitor(INDESTRUCTIBLE, UNACIDABLE), ACID_PROOF))))
         {
-            host.balloon_alert(host, I18n.T("\\the [] [] too tough!", cocoon, cocoon.p_are()));
+            host.balloon_alert(host, I18n.T(Tx.too_tough, cocoon, cocoon.p_are()));
             return false;
         }
 
         cocoon.visible_message(
-            message: span_danger(I18n.T("\\The []'s threads begin to fall apart!", cocoon)),
-            blind_message: span_hear(I18n.T("You hear sizzling.")),
+            message: span_danger(I18n.T(Tx.s_threads_begin_to_fall_apart, cocoon)),
+            blind_message: span_hear(I18n.T(Tx.you_hear_sizzling)),
             ignored_mobs: host);
 
-        to_chat(host, span_danger(I18n.T("You spit corrosive blood all over the inside of \\the []!", cocoon)));
+        to_chat(host, span_danger(I18n.T(Tx.you_spit_corrosive_blood_all_over_the, cocoon)));
 
         log_combat(host, cocoon, "melted", addition: "(Spit Blood)");
 
@@ -312,7 +313,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_spit : datum_
     // tg: code/modules/antagonists/blood_worm/actions/spit_blood.dm:237
     public virtual void finish_melting_cocoon(obj_structure_spider_cocoon cocoon = null)
     {
-        cocoon.visible_message(span_danger(I18n.T("\\The [] melt[] into a pile of goopy blood!", cocoon, cocoon.p_s())));
+        cocoon.visible_message(span_danger(I18n.T(Tx.melt_into_a_pile_of_goopy_blood, cocoon, cocoon.p_s())));
         Dm.@new<obj_effect_decal_cleanable_blood_old>(get_turf(cocoon));
         qdel(cocoon);
     }

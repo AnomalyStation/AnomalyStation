@@ -1,0 +1,3 @@
+the-world-spins-and-dissolves-your-past = The world spins and dissolves. Your past flashes before your eyes, backwards.{"\u000A"}Life strolls back into the ocean and shrinks into nothingness, planets explode into storms of solar dust, the stars rush back to greet each other at the beginning of things and then... you snap back to the present. {"\u000A"}Everything is just as it was and always has been. {"\u000A"}{"\u000A"}A stray thought sticks in the forefront of your mind. {"\u000A"}{ $a1 } {"\u000A"}Is... that right?
+im-so-glad-that-is-our-legally = I'm so glad that { $a1 } is our legally appointed Captain!
+captain-on-deck = Captain { $a1 } on deck!

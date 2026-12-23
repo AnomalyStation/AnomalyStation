@@ -1,0 +1,12 @@
+not-a-wall-or-floor = not a wall or floor!
+not-rusted = not rusted!
+drags-hand-upwards-as-a-wall-of = <b>{ $a1 }</b> drags { $a2 } hand{ $a3 } upwards as a wall of rust rises out of { $a4 }!
+you-drag-upwards-as-a-wall-of = You drag { $a1 } upwards as a wall of rust rises out of { $a2 }.
+rises-out-of = rises out of { $a1 }
+the-quakes-as-the-rust-causes-it = The { $a1 } quakes as the rust causes it to crumble!
+enchanted = enchanted { $a1 }
+a-and-pushes-along = A { $a1 } { $a2 } and pushes along { $a3 }!
+a-beneath-your-feet-and-pushes-you = A { $a1 } { $a2 } beneath your feet and pushes you along!
+a-and-slams-into = A { $a1 } { $a2 } and slams into { $a3 }!
+a-beneath-your-feet-and-slams-into = A { $a1 } { $a2 } beneath your feet and slams into you!
+a = A { $a1 } { $a2 }!

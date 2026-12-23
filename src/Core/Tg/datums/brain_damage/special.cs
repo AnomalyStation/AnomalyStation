@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_brain_damage_special;
 
 namespace Anomaly.Core.Tg;
 
@@ -175,13 +176,13 @@ public partial class obj_effect_client_image_holder_bluespace_stream : obj_effec
         if (!Dm.@in(user, who_sees_us) || linked_to == null)
             return dot;
 
-        object slip_in_message = pick(I18n.T("slides sideways in an odd way, and disappears"), I18n.T("jumps into an unseen dimension"),
-            I18n.T("sticks one leg straight out, wiggles [] foot, and is suddenly gone", user.p_their()), I18n.T("stops, then blinks out of reality"),
-            I18n.T("is pulled into an invisible vortex, vanishing from sight"));
-        object slip_out_message = pick(I18n.T("silently fades in"), I18n.T("leaps out of thin air"), I18n.T("appears"), I18n.T("walks out of an invisible doorway"),
-            I18n.T("slides out of a fold in spacetime"));
+        object slip_in_message = pick(I18n.T(Tx.slides_sideways_in_an_odd_way_and), I18n.T(Tx.jumps_into_an_unseen_dimension),
+            I18n.T(Tx.sticks_one_leg_straight_out_wiggles_foot, user.p_their()), I18n.T(Tx.stops_then_blinks_out_of_reality),
+            I18n.T(Tx.is_pulled_into_an_invisible_vortex_vanis));
+        object slip_out_message = pick(I18n.T(Tx.silently_fades_in), I18n.T(Tx.leaps_out_of_thin_air), I18n.T(Tx.appears), I18n.T(Tx.walks_out_of_an_invisible_doorway),
+            I18n.T(Tx.slides_out_of_a_fold_in_spacetime));
 
-        to_chat(user, span_notice(I18n.T("You try to align with the bluespace stream...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_try_to_align_with_the_bluespace)));
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: this)))
             return dot;
 
@@ -191,19 +192,19 @@ public partial class obj_effect_client_image_holder_bluespace_stream : obj_effec
         Dm.@new<obj_effect_temp_visual_bluespace_fissure>(source_turf);
         Dm.@new<obj_effect_temp_visual_bluespace_fissure>(destination_turf);
 
-        user.visible_message(span_warning(I18n.T("[] [].", user, slip_in_message)), ignored_mobs: user);
+        user.visible_message(span_warning(I18n.T(Tx.text, user, slip_in_message)), ignored_mobs: user);
 
         if (Dm.truthy(await do_teleport(user, destination_turf, no_effects: TRUE)))
-            user.visible_message(span_warning(I18n.T("[] [].", user, slip_out_message)), span_notice(I18n.T("...and find your way to the other side.")));
+            user.visible_message(span_warning(I18n.T(Tx.text, user, slip_out_message)), span_notice(I18n.T(Tx.and_find_your_way_to_the_other)));
         else
-            user.visible_message(span_warning(I18n.T("[] [], ending up exactly where they left.", user, slip_out_message)), span_notice(I18n.T("...and find yourself where you started?")));
+            user.visible_message(span_warning(I18n.T(Tx.ending_up_exactly_where_they_left, user, slip_out_message)), span_notice(I18n.T(Tx.and_find_yourself_where_you_started)));
         return dot;
     }
 
     // tg: code/datums/brain_damage/special.dm:155
     public override async DmTask<object> attack_tk(mob user = null)
     {
-        to_chat(user, span_warning(I18n.T("\\The [] actively rejects your mind, and the bluespace energies surrounding it disrupt your telekinesis!", this)));
+        to_chat(user, span_warning(I18n.T(Tx.actively_rejects_your_mind_and_the_blues, this)));
         await DmTask.CompletedTask;
         return COMPONENT_CANCEL_ATTACK_CHAIN;
     }
@@ -279,7 +280,7 @@ public partial class datum_brain_trauma_special_quantum_alignment : datum_brain_
     // tg: code/datums/brain_damage/special.dm:215
     public virtual void entangle(atom target = null)
     {
-        to_chat(owner, span_notice(I18n.T("You start feeling a strong sense of connection to [].", target)));
+        to_chat(owner, span_notice(I18n.T(Tx.you_start_feeling_a_strong_sense_of, target)));
         linked_target = target;
         linked = TRUE;
         snapback_cooldown = world.time + rand(45 * SECONDS, 10 * MINUTES); // COOLDOWN_START, inline
@@ -294,7 +295,7 @@ public partial class datum_brain_trauma_special_quantum_alignment : datum_brain_
             linked = FALSE;
             return;
         }
-        to_chat(owner, span_warning(I18n.T("Your connection to [] suddenly feels extremely strong... you can feel it pulling you!", linked_target)));
+        to_chat(owner, span_warning(I18n.T(Tx.your_connection_to_suddenly_feels_extrem, linked_target)));
         owner.playsound_local(owner, Dm.resource("sound/effects/magic/lightning_chargeup.ogg"), 75, FALSE);
         returning = TRUE;
         _addtimer(Dm.@new<datum_callback>(this, nameof(snapback)), 10 * SECONDS, file: "code/datums/brain_damage/special.dm", line: 229);
@@ -306,12 +307,12 @@ public partial class datum_brain_trauma_special_quantum_alignment : datum_brain_
         returning = FALSE;
         if (QDELETED(linked_target))
         {
-            to_chat(owner, span_notice(I18n.T("The connection fades abruptly, and the pull with it.")));
+            to_chat(owner, span_notice(I18n.T(Tx.the_connection_fades_abruptly_and_the_pu)));
             linked_target = null;
             linked = FALSE;
             return;
         }
-        to_chat(owner, span_warning(I18n.T("You're pulled through spacetime!")));
+        to_chat(owner, span_warning(I18n.T(Tx.youre_pulled_through_spacetime)));
         await do_teleport(owner, get_turf(linked_target), null, channel: TELEPORT_CHANNEL_QUANTUM);
         owner.playsound_local(owner, Dm.resource("sound/effects/magic/repulse.ogg"), 100, FALSE);
         linked_target = null;
@@ -423,12 +424,12 @@ public partial class datum_brain_trauma_special_existential_crisis : datum_brain
         float duration = rand(5 * SECONDS, 45 * SECONDS);
         veil = Dm.@new<obj_effect_abstract_sync_holder_veil>(owner.drop_location());
         to_chat(owner, span_warning(Dm.text("[]", pick(Dm.list(
-                I18n.T("Do you even exist?"),
-                I18n.T("To be or not to be..."),
-                I18n.T("Why exist?"),
-                I18n.T("You simply fade away."),
-                I18n.T("You stop keeping it real."),
-                I18n.T("You stop thinking for a moment. Therefore you are not."))))));
+                I18n.T(Tx.do_you_even_exist),
+                I18n.T(Tx.to_be_or_not_to_be),
+                I18n.T(Tx.why_exist),
+                I18n.T(Tx.you_simply_fade_away),
+                I18n.T(Tx.you_stop_keeping_it_real),
+                I18n.T(Tx.you_stop_thinking_for_a_moment_therefore))))));
         await owner.forceMove(veil);
         crisis_cooldown = world.time + 1 * MINUTES; // COOLDOWN_START, inline
         _addtimer(Dm.@new<datum_callback>(this, nameof(fade_in)), duration, file: "code/datums/brain_damage/special.dm", line: 353);
@@ -438,7 +439,7 @@ public partial class datum_brain_trauma_special_existential_crisis : datum_brain
     public virtual void fade_in()
     {
         QDEL_NULL(ref veil);
-        to_chat(owner, span_notice(I18n.T("You fade back into reality.")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_fade_back_into_reality)));
         crisis_cooldown = world.time + 1 * MINUTES; // COOLDOWN_START, inline
     }
 }
@@ -502,7 +503,7 @@ public partial class datum_brain_trauma_special_beepsky : datum_brain_trauma_spe
         if (get_dist(owner, beepsky) <= 1)
         {
             owner.playsound_local(owner, Dm.resource("sound/items/weapons/egloves.ogg"), 50);
-            owner.visible_message(span_warning(I18n.T("[]'s body jerks as if it was shocked.", owner)), span_userdanger(I18n.T("You feel the fist of the LAW.")));
+            owner.visible_message(span_warning(I18n.T(Tx.s_body_jerks_as_if_it_was, owner)), span_userdanger(I18n.T(Tx.you_feel_the_fist_of_the_law)));
             await owner.adjust_stamina_loss(rand(40, 70));
             QDEL_NULL(ref beepsky);
         }
@@ -520,7 +521,7 @@ public partial class obj_effect_client_image_holder_securitron : obj_effect_clie
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = Dm.str(pick(I18n.T("Officer Beepsky"), I18n.T("Officer Johnson"), I18n.T("Officer Pingsky")));
+        name = Dm.str(pick(I18n.T(Tx.officer_beepsky), I18n.T(Tx.officer_johnson), I18n.T(Tx.officer_pingsky)));
         START_PROCESSING(SSfastprocess, this);
         return dot;
     }
@@ -542,8 +543,8 @@ public partial class obj_effect_client_image_holder_securitron : obj_effect_clie
         Waiting.NoSleep(forceMove(get_step_towards(this, victim)));
         if (prob(5))
         {
-            string beepskys_cry = I18n.T("Level 10 infraction alert!");
-            to_chat(victim, I18n.T("[] exclaims, \"[]", span_name(Dm.text("[]", name)), span_robot(Dm.text("[]", beepskys_cry))));
+            string beepskys_cry = I18n.T(Tx.level_10_infraction_alert);
+            to_chat(victim, I18n.T(Tx.exclaims, span_name(Dm.text("[]", name)), span_robot(Dm.text("[]", beepskys_cry))));
             if (Dm.truthy(victim.client?.prefs.read_preference(typeof(datum_preference_toggle_enable_runechat))))
                 victim.create_chat_message(this, raw_message: beepskys_cry, spans: Dm.list(SPAN_ROBOT));
         }
@@ -648,7 +649,7 @@ public partial class datum_brain_trauma_special_primal_instincts : datum_brain_t
         {
             await controller.clear_forced_off();
             owner.log_message(Dm.text("became controlled by monkey instincts ([])", Dm.truthy(controller.blackboard[BB_MONKEY_AGGRESSIVE]) ? "aggressive" : "docile"), LOG_ATTACK, color: "orange");
-            to_chat(owner, span_warning(I18n.T("You feel the urge to act on your primal instincts...")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_feel_the_urge_to_act_on)));
         }
         // extend original timer if we roll the effect while it's already ongoing
         _addtimer(Dm.@new<datum_callback>(this, nameof(primal_instincts_off)), rand(20 * SECONDS, 40 * SECONDS), Dm.bitor(Dm.bitor(Dm.bitor(TIMER_UNIQUE, TIMER_NO_HASH_WAIT), TIMER_OVERRIDE), TIMER_DELETE_ME), file: "code/datums/brain_damage/special.dm", line: 546);
@@ -659,7 +660,7 @@ public partial class datum_brain_trauma_special_primal_instincts : datum_brain_t
     {
         await ((datum_ai_controller)owner.ai_controller).force_ai_off();
         owner.remove_language(typeof(datum_language_monkey), UNDERSTOOD_LANGUAGE, TRAUMA_TRAIT);
-        to_chat(owner, span_green(I18n.T("The urge subsides.")));
+        to_chat(owner, span_green(I18n.T(Tx.the_urge_subsides)));
     }
 }
 
@@ -682,7 +683,7 @@ public partial class datum_brain_trauma_special_axedoration : datum_brain_trauma
         {
             if (SPT_PROB(0.5f, seconds_per_tick))
             {
-                to_chat(owner, span_warning(I18n.T("I've failed my duty...")));
+                to_chat(owner, span_warning(I18n.T(Tx.ive_failed_my_duty)));
                 await owner.set_jitter_if_lower(5 * SECONDS);
                 await owner.set_stutter_if_lower(5 * SECONDS);
                 if (SPT_PROB(20, seconds_per_tick))
@@ -705,11 +706,11 @@ public partial class datum_brain_trauma_special_axedoration : datum_brain_trauma
             datum_job holder_job = axe_holder.mind?.assigned_role as datum_job;
             if (holder_job != null && (Dm.@in(typeof(datum_job_department_command), holder_job.departments_list)))
             {
-                to_chat(owner, span_notice(I18n.T("I hope the axe is in good hands...")));
+                to_chat(owner, span_notice(I18n.T(Tx.i_hope_the_axe_is_in_good)));
                 await owner.add_mood_event("fireaxe", typeof(datum_mood_event_axe_neutral));
                 return;
             }
-            to_chat(owner, span_warning(I18n.T("You start having a bad feeling...")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_start_having_a_bad_feeling)));
             await owner.add_mood_event("fireaxe", typeof(datum_mood_event_axe_missing));
             return;
         }
@@ -722,14 +723,14 @@ public partial class datum_brain_trauma_special_axedoration : datum_brain_trauma
 
         if (istype(axe_location, typeof(area_station_command)))
         {
-            to_chat(owner, span_notice(I18n.T("You feel a sense of relief...")));
+            to_chat(owner, span_notice(I18n.T(Tx.you_feel_a_sense_of_relief)));
             if (istype(GLOB.bridge_axe.loc, typeof(obj_structure_fireaxecabinet)))
                 return;
             await owner.add_mood_event("fireaxe", typeof(datum_mood_event_axe_neutral));
             return;
         }
 
-        to_chat(owner, span_warning(I18n.T("You start having a bad feeling...")));
+        to_chat(owner, span_warning(I18n.T(Tx.you_start_having_a_bad_feeling)));
         await owner.add_mood_event("fireaxe", typeof(datum_mood_event_axe_missing));
     }
 
@@ -769,7 +770,7 @@ public partial class datum_brain_trauma_special_axedoration : datum_brain_trauma
     [SignalHandler]
     public virtual void axe_gone(object source = null)
     {
-        to_chat(owner, span_danger(I18n.T("You feel a great disturbance in the force.")));
+        to_chat(owner, span_danger(I18n.T(Tx.you_feel_a_great_disturbance_in_the)));
         Waiting.NoSleep(owner.add_mood_event("fireaxe", typeof(datum_mood_event_axe_gone)));
         Waiting.NoSleep(owner.set_jitter_if_lower(15 * SECONDS));
         Waiting.NoSleep(owner.set_stutter_if_lower(15 * SECONDS));
@@ -784,12 +785,12 @@ public partial class datum_brain_trauma_special_axedoration : datum_brain_trauma
         Waiting.NoSleep(owner.set_jitter_if_lower(3 * SECONDS));
         if (picked_up == GLOB.bridge_axe)
         {
-            to_chat(owner, span_hypnophrase(I18n.T("I have it. It's time to put it back.")));
+            to_chat(owner, span_hypnophrase(I18n.T(Tx.i_have_it_its_time_to_put)));
             Waiting.NoSleep(owner.add_mood_event("fireaxe", typeof(datum_mood_event_axe_held)));
             return;
         }
         ADD_TRAIT(picked_up, TRAIT_NODROP, GetType());
-        to_chat(owner, span_warning(I18n.T("...This is not the one I'm looking after.")));
+        to_chat(owner, span_warning(I18n.T(Tx.this_is_not_the_one_im_looking)));
         Waiting.NoSleep(owner.Immobilize(2 * SECONDS));
         _addtimer(Dm.@new<datum_callback>(this, nameof(throw_faker), picked_up), 2 * SECONDS, file: "code/datums/brain_damage/special.dm", line: 674);
     }
@@ -801,7 +802,7 @@ public partial class datum_brain_trauma_special_axedoration : datum_brain_trauma
         object held_index = owner.get_held_index_of_item(faker);
         if (!Dm.truthy(held_index))
             return;
-        to_chat(owner, span_warning(I18n.T("Be gone with you.")));
+        to_chat(owner, span_warning(I18n.T(Tx.be_gone_with_you)));
         owner.swap_hand(held_index, silent: TRUE);
         turf target_turf = get_ranged_target_turf(owner, owner.dir, faker.throw_range) as turf;
         await owner.throw_item(target_turf);
@@ -819,16 +820,16 @@ public partial class datum_brain_trauma_special_axedoration : datum_brain_trauma
         {
             if (istype(get_area(new_location as atom), typeof(area_station_command)))
             {
-                to_chat(owner, span_nicegreen(I18n.T("Ah! Back where it belongs!")));
+                to_chat(owner, span_nicegreen(I18n.T(Tx.ah_back_where_it_belongs)));
                 Waiting.NoSleep(owner.add_mood_event("fireaxe", typeof(datum_mood_event_axe_cabinet)));
                 Waiting.Detach(owner.emote("smile"));
                 return;
             }
-            to_chat(owner, span_warning(I18n.T("Leaving it outside of command? Am I sure about that?")));
+            to_chat(owner, span_warning(I18n.T(Tx.leaving_it_outside_of_command_am_i)));
             Waiting.NoSleep(owner.add_mood_event("fireaxe", typeof(datum_mood_event_axe_neutral)));
             return;
         }
-        to_chat(owner, span_warning(I18n.T("Should I really leave it here?")));
+        to_chat(owner, span_warning(I18n.T(Tx.should_i_really_leave_it_here)));
         Waiting.NoSleep(owner.add_mood_event("fireaxe", typeof(datum_mood_event_axe_neutral)));
     }
 
@@ -839,9 +840,9 @@ public partial class datum_brain_trauma_special_axedoration : datum_brain_trauma
         if (!istype(target, typeof(obj_item_fireaxe)))
             return;
         if (target == GLOB.bridge_axe)
-            Dm.append(examine_strings, span_notice(I18n.T("It's the axe I've sworn to protect.")));
+            Dm.append(examine_strings, span_notice(I18n.T(Tx.its_the_axe_ive_sworn_to_protect)));
         else
-            Dm.append(examine_strings, span_warning(I18n.T("It's a simulacra, a fake axe made to fool the masses.")));
+            Dm.append(examine_strings, span_warning(I18n.T(Tx.its_a_simulacra_a_fake_axe_made)));
     }
 
     // tg: code/datums/brain_damage/special.dm:713
@@ -876,26 +877,26 @@ public sealed partial class TgState
 {
     // tg: code/datums/brain_damage/special.dm:562  /datum/brain_trauma/special/axedoration var/static/list/talk_lines
     internal DmList datum_brain_trauma_special_axedoration__talk_lines = Dm.list(
-        I18n.T("I'm proud of you."),
-        I18n.T("I believe in you!"),
-        I18n.T("Do I bother you?"),
-        I18n.T("Praise me!"),
-        I18n.T("Fires burn."),
-        I18n.T("We made it!"),
-        I18n.T("Mother, my body disgusts me."),
-        I18n.T("There's a gap where we meet, where I end and you begin."),
-        I18n.T("Humble yourself."));
+        I18n.T(Tx.im_proud_of_you),
+        I18n.T(Tx.i_believe_in_you),
+        I18n.T(Tx.do_i_bother_you),
+        I18n.T(Tx.praise_me),
+        I18n.T(Tx.fires_burn),
+        I18n.T(Tx.we_made_it),
+        I18n.T(Tx.mother_my_body_disgusts_me),
+        I18n.T(Tx.theres_a_gap_where_we_meet_where),
+        I18n.T(Tx.humble_yourself));
 
     // tg: code/datums/brain_damage/special.dm:573  /datum/brain_trauma/special/axedoration var/static/list/hurt_lines
     internal DmList datum_brain_trauma_special_axedoration__hurt_lines = Dm.list(
-        I18n.T("Ow!"),
-        I18n.T("Ouch!"),
-        I18n.T("Ack!"),
-        I18n.T("It burns!"),
-        I18n.T("Stop!"),
-        I18n.T("Arghh!"),
-        I18n.T("Please!"),
-        I18n.T("End it!"),
-        I18n.T("Cease!"),
-        I18n.T("Ah!"));
+        I18n.T(Tx.ow),
+        I18n.T(Tx.ouch),
+        I18n.T(Tx.ack),
+        I18n.T(Tx.it_burns),
+        I18n.T(Tx.stop),
+        I18n.T(Tx.arghh),
+        I18n.T(Tx.please),
+        I18n.T(Tx.end_it),
+        I18n.T(Tx.cease),
+        I18n.T(Tx.ah));
 }

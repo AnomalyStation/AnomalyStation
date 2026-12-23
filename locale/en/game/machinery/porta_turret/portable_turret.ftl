@@ -1,0 +1,12 @@
+it-has-to-be-secured-first = It has to be secured first!
+saved-to-multitool-buffer = saved to multitool buffer
+you-begin-prying-the-metal-coverings-off = You begin prying the metal coverings off...
+you-remove-the-turret-and-salvage-some = You remove the turret and salvage some components.
+you-remove-the-turret-but-did-not = You remove the turret but did not manage to salvage anything.
+you-secure-the-exterior-bolts-on-the = You secure the exterior bolts on the turret.
+you-unsecure-the-exterior-bolts-on-the = You unsecure the exterior bolts on the turret.
+access-denied = Access denied.
+controls-are-now = Controls are now { $a1 }.
+threat-assessment-circuits-shorted = threat assessment circuits shorted
+hums-oddly = { $a1 } hums oddly...
+your-uplink-to-has-been-severed = Your uplink to { $a1 } has been severed!

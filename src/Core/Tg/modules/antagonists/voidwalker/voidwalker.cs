@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_voidwalker_voidwalker;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,13 +56,13 @@ public partial class datum_objective_voidwalker_objective : datum_objective
     public override async DmTask New(params object[] __extra)
     {
         DmList explanation_texts = Dm.list(
-            I18n.T("Show them the beauty of the void. Drag them into the cosmic abyss, then impart the truth of the void unto them. Seek to enlighten, not destroy."),
-            I18n.T("They must see what you have seen. They must walk where you have walked. Bring them to the void and show them the truth. The dead cannot know what you know."),
-            I18n.T("Recover what you have lost. Bring your children into the inky black and return them to your flock."));
+            I18n.T(Tx.show_them_the_beauty_of_the_void),
+            I18n.T(Tx.they_must_see_what_you_have_seen),
+            I18n.T(Tx.recover_what_you_have_lost_bring_your));
         explanation_text = Dm.str(pick(explanation_texts));
 
         if (prob(5))
-            explanation_text = I18n.T("Man I fucking love glass.");
+            explanation_text = I18n.T(Tx.man_i_fucking_love_glass);
         await base.New(__extra);
     }
 

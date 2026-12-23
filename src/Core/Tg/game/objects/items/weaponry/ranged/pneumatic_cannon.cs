@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_weaponry_ranged_pneumatic_cannon;
 
 namespace Anomaly.Core.Tg;
 
@@ -92,28 +93,28 @@ public partial class obj_item_pneumatic_cannon : obj_item
         DmList @out = Dm.list();
         if (!in_range(user, this))
         {
-            Dm.append(ref @out, span_notice(I18n.T("You'll need to get closer to see any more.")));
+            Dm.append(ref @out, span_notice(I18n.T(Tx.youll_need_to_get_closer_to_see)));
             return dot;
         }
         if (Dm.truthy(selfcharge))
         {
             if (Dm.truthy(length(loadedItems)))
-                Dm.append(ref @out, span_info(Dm.text("[] []", icon2html(pick(loadedItems), user), I18n.T("It has [] [] loaded.", length(loadedItems), Dm.initial(charge_type, (atom p) => p.name)))));
+                Dm.append(ref @out, span_info(Dm.text("[] []", icon2html(pick(loadedItems), user), I18n.T(Tx.it_has_loaded, length(loadedItems), Dm.initial(charge_type, (atom p) => p.name)))));
         }
         else
         {
             foreach (obj_item I in Dm.each<obj_item>(loadedItems))
             {
-                Dm.append(ref @out, span_info(Dm.text("[] []", icon2html(I, user), I18n.T("It has \\a [] loaded.", I))));
+                Dm.append(ref @out, span_info(Dm.text("[] []", icon2html(I, user), I18n.T(Tx.it_has_loaded_2, I))));
                 CHECK_TICK();
             }
         }
         if (!Dm.truthy(length(loadedItems)))
-            Dm.append(ref @out, span_info(I18n.T("The chamber has nothing loaded.")));
+            Dm.append(ref @out, span_info(I18n.T(Tx.the_chamber_has_nothing_loaded)));
         if (tank != null)
-            Dm.append(ref @out, span_notice(Dm.text("[] []", icon2html(tank, user), I18n.T("It has \\a [] mounted onto it. It could be removed with a <b>screwdriver</b>.", tank))));
+            Dm.append(ref @out, span_notice(Dm.text("[] []", icon2html(tank, user), I18n.T(Tx.it_has_mounted_onto_it_it_could, tank))));
         if (needs_air == TRUE)
-            Dm.append(ref dot, span_notice(I18n.T("Use a <b>wrench</b> to change the pressure level. Current output level is <b>[]</b>.", pressure_setting_to_text(pressure_setting))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.use_a_wrench_to_change_the_pressure, pressure_setting_to_text(pressure_setting))));
         Dm.append(ref dot, @out.Join("\n"));
         return dot;
     }
@@ -136,7 +137,7 @@ public partial class obj_item_pneumatic_cannon : obj_item
             return null;
         playsound(this, Dm.resource("sound/items/tools/ratchet.ogg"), 50, TRUE);
         pressure_setting = pressure_setting >= HIGH_PRESSURE ? LOW_PRESSURE : pressure_setting + 1;
-        balloon_alert(user, I18n.T("output level set to []", pressure_setting_to_text(pressure_setting)));
+        balloon_alert(user, I18n.T(Tx.output_level_set_to, pressure_setting_to_text(pressure_setting)));
         return TRUE;
     }
 
@@ -158,7 +159,7 @@ public partial class obj_item_pneumatic_cannon : obj_item
 
             if (Dm.num(new_tank.volume) <= 3)
             {
-                to_chat(user, span_warning(I18n.T("\\The [] is too small for \\the [].", tool, this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_too_small_for, tool, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -168,13 +169,13 @@ public partial class obj_item_pneumatic_cannon : obj_item
 
         if (tool.type == type)
         {
-            to_chat(user, span_warning(I18n.T("You're fairly certain that putting a pneumatic cannon inside another pneumatic cannon would cause a spacetime disruption.")));
+            to_chat(user, span_warning(I18n.T(Tx.youre_fairly_certain_that_putting_a_pneu)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (loadedWeightClass >= maxWeightClass)
         {
-            to_chat(user, span_warning(I18n.T("\\The [] can't hold any more items!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.cant_hold_any_more_items, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -190,19 +191,19 @@ public partial class obj_item_pneumatic_cannon : obj_item
         if (allowed_typecache != null && !Dm.truthy(is_type_in_typecache(item, allowed_typecache)))
         {
             if (user != null)
-                to_chat(user, span_warning(I18n.T("[] won't fit into []!", item, this)));
+                to_chat(user, span_warning(I18n.T(Tx.wont_fit_into, item, this)));
             return null;
         }
         if ((loadedWeightClass + Dm.num(item.w_class)) > maxWeightClass) //Only make messages if there's a user
         {
             if (user != null)
-                to_chat(user, span_warning(I18n.T("\\The [] won't fit into \\the []!", item, this)));
+                to_chat(user, span_warning(I18n.T(Tx.wont_fit_into_2, item, this)));
             return FALSE;
         }
         if (Dm.num(item.w_class) > Dm.num(w_class))
         {
             if (user != null)
-                to_chat(user, span_warning(I18n.T("\\The [] is too large to fit into \\the []!", item, this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_too_large_to_fit_into, item, this)));
             return FALSE;
         }
         return TRUE;
@@ -217,7 +218,7 @@ public partial class obj_item_pneumatic_cannon : obj_item
         {
             if (!Dm.truthy(await user.transferItemToLoc(I as obj_item, this)))
                 return FALSE;
-            to_chat(user, span_notice(I18n.T("You load \\the [] into \\the [].", I, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_load_into, I, this)));
         }
         else
         {
@@ -273,28 +274,28 @@ public partial class obj_item_pneumatic_cannon : obj_item
             return;
         if (loadedItems == null || !Dm.truthy(loadedWeightClass))
         {
-            to_chat(user, span_warning(I18n.T("\\The [] has nothing loaded.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.has_nothing_loaded, this)));
             return;
         }
         if (tank == null && Dm.truthy(needs_air))
         {
-            to_chat(user, span_warning(I18n.T("\\The [] can't fire without a source of gas.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.cant_fire_without_a_source_of_gas, this)));
             return;
         }
         if (HAS_TRAIT(user, TRAIT_PACIFISM))
         {
-            to_chat(user, span_warning(I18n.T("You can't bring yourself to fire \\the []! You don't want to risk harming anyone...", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_bring_yourself_to_fire_you, this)));
             return;
         }
         if (tank != null && !Dm.truthy(tank.remove_air(gasPerThrow * pressure_setting)))
         {
-            to_chat(user, span_warning(I18n.T("\\The [] lets out a weak hiss and doesn't react!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.lets_out_a_weak_hiss_and_doesnt, this)));
             return;
         }
         if (HAS_TRAIT(user, TRAIT_CLUMSY) && prob(75) && Dm.truthy(clumsyCheck) && iscarbon(user))
         {
             mob_living_carbon C = (mob_living_carbon)user;
-            C.visible_message(span_warning(I18n.T("[] loses [] grip on [], causing it to go off!", C, C.p_their(), this)), span_userdanger(I18n.T("[] slips out of your hands and goes off!", this)));
+            C.visible_message(span_warning(I18n.T(Tx.loses_grip_on_causing_it_to_go, C, C.p_their(), this)), span_userdanger(I18n.T(Tx.slips_out_of_your_hands_and_goes, this)));
             await C.dropItemToGround(this, TRUE);
             if (prob(10))
             {
@@ -309,8 +310,8 @@ public partial class obj_item_pneumatic_cannon : obj_item
         }
         if (!Dm.truthy(discharge))
         {
-            user.visible_message(span_danger(I18n.T("[] fires \\the []!", user, this)),
-                span_danger(I18n.T("You fire \\the []!", this)));
+            user.visible_message(span_danger(I18n.T(Tx.fires, user, this)),
+                span_danger(I18n.T(Tx.you_fire, this)));
         }
         log_combat(user, target, "fired at", this);
         atom T = get_target(target, get_turf(this));
@@ -319,7 +320,7 @@ public partial class obj_item_pneumatic_cannon : obj_item
         if (pressure_setting >= 3 && iscarbon(user))
         {
             mob_living_carbon C = (mob_living_carbon)user;
-            C.visible_message(span_warning(I18n.T("[] is thrown down by the force of the cannon!", C)), span_userdanger(I18n.T("[] slams into your shoulder, knocking you down!", this)));
+            C.visible_message(span_warning(I18n.T(Tx.is_thrown_down_by_the_force_of, C)), span_userdanger(I18n.T(Tx.slams_into_your_shoulder_knocking_you_do, this)));
             await C.Paralyze(60);
         }
     }
@@ -407,7 +408,7 @@ public partial class obj_item_pneumatic_cannon : obj_item
         {
             if (tank == null)
                 return;
-            to_chat(user, span_notice(I18n.T("You detach \\the [] from \\the [].", thetank, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_detach_from, thetank, this)));
             await tank.forceMove(user.drop_location() as atom);
             await user.put_in_hands(tank);
             tank = null;
@@ -416,12 +417,12 @@ public partial class obj_item_pneumatic_cannon : obj_item
         {
             if (tank != null)
             {
-                to_chat(user, span_warning(I18n.T("\\The [] already has a tank.", this)));
+                to_chat(user, span_warning(I18n.T(Tx.already_has_a_tank, this)));
                 return;
             }
             if (!Dm.truthy(await user.transferItemToLoc(thetank, this)))
                 return;
-            to_chat(user, span_notice(I18n.T("You hook \\the [] up to \\the [].", thetank, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_hook_up_to, thetank, this)));
             tank = thetank;
         }
         update_appearance();

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_atom_atom_examine;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,11 +33,11 @@ public partial class atom : datum
         dot = Dm.list();
         Dm.append(ref dot, get_name_chaser(user));
         if (Dm.truthy(desc))
-            Dm.append(ref dot, I18n.T("<i>[]</i>", desc));
+            Dm.append(ref dot, I18n.T(Tx.text, desc));
 
         DmList tags_list = examine_tags(user) as DmList;
         DmList post_descriptor = await examine_post_descriptor(user) as DmList;
-        string post_desc_string = Dm.truthy(Dm.length(post_descriptor)) ? I18n.T(" []", jointext(post_descriptor, " ")) : "";
+        string post_desc_string = Dm.truthy(Dm.length(post_descriptor)) ? I18n.T(Tx.text_2, jointext(post_descriptor, " ")) : "";
         if (Dm.truthy(Dm.length(tags_list)))
         {
             object tag_string = Dm.list();
@@ -47,10 +48,10 @@ public partial class atom : datum
             // findtext(text, regex) does: a match anywhere is truthy.
             DmList tag_list = tag_string as DmList;
             tag_string = english_list(tag_list, and_text: System.Text.RegularExpressions.Regex.IsMatch(Dm.str(tag_list[Dm.length(tag_list)]), ">.*?and .*?<") ? " " : " and ");
-            Dm.append(ref dot, I18n.T("[] [] a [] [][].", p_They(), p_are(), tag_string, examine_descriptor(user), post_desc_string));
+            Dm.append(ref dot, I18n.T(Tx.a, p_They(), p_are(), tag_string, examine_descriptor(user), post_desc_string));
         }
         else if (Dm.truthy(post_desc_string))
-            Dm.append(ref dot, I18n.T("[] [] a [][].", p_They(), p_are(), examine_descriptor(user), post_desc_string));
+            Dm.append(ref dot, I18n.T(Tx.a_2, p_They(), p_are(), examine_descriptor(user), post_desc_string));
 
         if (Dm.truthy(reagents))
         {
@@ -66,25 +67,25 @@ public partial class atom : datum
                 {
                     if (Dm.truthy(holder.total_volume))
                     {
-                        Dm.append(ref dot, I18n.T("It contains <b>[]</b> units of various reagents[]", holder.total_volume, Dm.truthy(user_sees_reagents) ? ":" : "."));
+                        Dm.append(ref dot, I18n.T(Tx.it_contains_units_of_various_reagents, holder.total_volume, Dm.truthy(user_sees_reagents) ? ":" : "."));
                         if (Dm.truthy(user_sees_reagents) || Dm.truthy(Dm.bitand(reagent_sigreturn, ALLOW_GENERIC_REAGENT_EXAMINE))) //Show each individual reagent for detailed examination
                         {
                             foreach (datum_reagent current_reagent in Dm.each_cast<datum_reagent>(holder.reagent_list))
-                                Dm.append(ref dot, I18n.T("&bull; [] units of []", round(Dm.num(current_reagent.volume), CHEMICAL_VOLUME_ROUNDING), current_reagent.name));
+                                Dm.append(ref dot, I18n.T(Tx.units_of, round(Dm.num(current_reagent.volume), CHEMICAL_VOLUME_ROUNDING), current_reagent.name));
                             if (Dm.truthy(holder.is_reacting))
-                                Dm.append(ref dot, span_warning(I18n.T("It is currently reacting!")));
-                            Dm.append(ref dot, span_notice(I18n.T("The solution's pH is [] and has a temperature of []K.", round(holder.ph, 0.01f), holder.chem_temp)));
+                                Dm.append(ref dot, span_warning(I18n.T(Tx.it_is_currently_reacting)));
+                            Dm.append(ref dot, span_notice(I18n.T(Tx.the_solutions_ph_is_and_has_a, round(holder.ph, 0.01f), holder.chem_temp)));
                         }
                     }
                     else
-                        Dm.append(ref dot, I18n.T("It contains:<br>Nothing."));
+                        Dm.append(ref dot, I18n.T(Tx.it_contains_nothing));
                 }
                 else if (Dm.truthy(Dm.bitand(holder.flags, AMOUNT_VISIBLE)))
                 {
                     if (Dm.truthy(holder.total_volume))
-                        Dm.append(ref dot, span_notice(I18n.T("It has [] unit\\s left.", holder.total_volume)));
+                        Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_unit_left, holder.total_volume)));
                     else
-                        Dm.append(ref dot, span_danger(I18n.T("It's empty.")));
+                        Dm.append(ref dot, span_danger(I18n.T(Tx.its_empty)));
                 }
             }
 
@@ -114,10 +115,10 @@ public partial class atom : datum
         if (!Dm.truthy(sniffer.get_bodypart(BODY_ZONE_HEAD))) // Need a nose to smell
             return null;
         if (Dm.truthy(sniffer.is_mouth_covered()))
-            return span_warning(I18n.T("You can't get a whiff of [] with your face covered.", this));
+            return span_warning(I18n.T(Tx.you_cant_get_a_whiff_of_with, this));
 
         object smell_message = generate_reagents_taste_message(((datum_reagents)reagents).reagent_list, sniffer, 10);
-        return span_notice(I18n.T("You catch a whiff of []. It smells like [].", this, smell_message));
+        return span_notice(I18n.T(Tx.you_catch_a_whiff_of_it_smells, this, smell_message));
     }
 
     /**
@@ -145,30 +146,30 @@ public partial class atom : datum
     {
         DmList dot = Dm.list();
         if (abstract_type == type)
-            dot[span_hypnophrase(I18n.T("abstract"))] = I18n.T("This is an abstract concept, you should report this to a strange entity called GITHUB!");
+            dot[span_hypnophrase(I18n.T(Tx.@abstract))] = I18n.T(Tx.this_is_an_abstract_concept_you_should);
 
         if (Dm.truthy(Dm.bitand(resistance_flags, INDESTRUCTIBLE)))
-            dot[I18n.T("indestructible")] = I18n.T("It is extremely robust! It'll probably withstand anything that could happen to it!");
+            dot[I18n.T(Tx.indestructible)] = I18n.T(Tx.it_is_extremely_robust_itll_probably_wit);
         else
         {
             if (Dm.truthy(Dm.bitand(resistance_flags, LAVA_PROOF)))
-                dot[I18n.T("lava-proof")] = I18n.T("It is made of an extremely heat-resistant material, it'd probably be able to withstand lava!");
+                dot[I18n.T(Tx.lava_proof)] = I18n.T(Tx.it_is_made_of_an_extremely_heat);
             if (Dm.truthy(Dm.bitand(resistance_flags, Dm.bitor(ACID_PROOF, UNACIDABLE))))
-                dot[I18n.T("acid-proof")] = I18n.T("It looks pretty robust! It'd probably be able to withstand acid!");
+                dot[I18n.T(Tx.acid_proof)] = I18n.T(Tx.it_looks_pretty_robust_itd_probably_be);
             if (Dm.truthy(Dm.bitand(resistance_flags, FREEZE_PROOF)))
-                dot[I18n.T("freeze-proof")] = I18n.T("It is made of cold-resistant materials.");
+                dot[I18n.T(Tx.freeze_proof)] = I18n.T(Tx.it_is_made_of_cold_resistant_materials);
             if (Dm.truthy(Dm.bitand(resistance_flags, FIRE_PROOF)))
-                dot[I18n.T("fire-proof")] = I18n.T("It is made of fire-retardant materials.");
+                dot[I18n.T(Tx.fire_proof)] = I18n.T(Tx.it_is_made_of_fire_retardant_materials);
             if (Dm.truthy(Dm.bitand(resistance_flags, SHUTTLE_CRUSH_PROOF)))
-                dot[I18n.T("crush-proof")] = I18n.T("It is extremely solid. It should be able to withstand being run over by a shuttle!");
+                dot[I18n.T(Tx.crush_proof)] = I18n.T(Tx.it_is_extremely_solid_it_should_be);
             if (Dm.truthy(Dm.bitand(resistance_flags, BOMB_PROOF)))
-                dot[I18n.T("bomb-proof")] = I18n.T("It looks like it could survive an explosion!");
+                dot[I18n.T(Tx.bomb_proof)] = I18n.T(Tx.it_looks_like_it_could_survive_an);
             if (Dm.truthy(Dm.bitand(resistance_flags, FLAMMABLE)))
-                dot[I18n.T("flammable")] = I18n.T("It looks like it could easily catch on fire.");
+                dot[I18n.T(Tx.flammable)] = I18n.T(Tx.it_looks_like_it_could_easily_catch);
         }
 
         if (Dm.truthy(Dm.bitand(flags_1, HOLOGRAM_1)))
-            dot[I18n.T("holographic")] = I18n.T("It looks like a hologram.");
+            dot[I18n.T(Tx.holographic)] = I18n.T(Tx.it_looks_like_a_hologram);
 
         if (Dm.truthy(this._listen_lookup?[COMSIG_ATOM_EXAMINE_TAGS]))
             this._SendSignal(COMSIG_ATOM_EXAMINE_TAGS, Dm.list(this, user, dot));
@@ -179,7 +180,7 @@ public partial class atom : datum
     // tg: code/game/atom/atom_examine.dm:127
     public virtual object examine_descriptor(mob user = null)
     {
-        return I18n.T("object");
+        return I18n.T(Tx.@object);
     }
 
     /// Returns a list of strings to be displayed after the descriptor
@@ -193,9 +194,9 @@ public partial class atom : datum
         foreach (object custom_material in Dm.each(custom_materials))
         {
             datum_material current_material = await SSmaterials.get_material(custom_material) as datum_material;
-            Dm.append(ref mats_list, span_tooltip(I18n.T("It is made out of [].", current_material.name), current_material.name));
+            Dm.append(ref mats_list, span_tooltip(I18n.T(Tx.it_is_made_out_of, current_material.name), current_material.name));
         }
-        Dm.append(ref dot, I18n.T("made of []", english_list(mats_list)));
+        Dm.append(ref dot, I18n.T(Tx.made_of, english_list(mats_list)));
         return dot;
     }
 
@@ -234,11 +235,11 @@ public partial class atom : datum
                 object descriptor = property?.get_descriptor(prop_value);
                 object tooltip_hint = property?.get_tooltip(prop_value);
                 if (Dm.truthy(descriptor)) // Overriden derivative property?
-                    Dm.append(ref material_string, span_tooltip(I18n.T("[]: []", property, tooltip_hint), Dm.str(descriptor)));
+                    Dm.append(ref material_string, span_tooltip(I18n.T(Tx.text_3, property, tooltip_hint), Dm.str(descriptor)));
             }
 
             if (Dm.truthy(Dm.length(material_string)))
-                Dm.append(ref dot, span_info(I18n.T("[] is [].", capitalize(material.name), english_list(material_string))));
+                Dm.append(ref dot, span_info(I18n.T(Tx.@is, capitalize(material.name), english_list(material_string))));
         }
         return dot;
     }
@@ -252,7 +253,7 @@ public partial class atom : datum
     // tg: code/game/atom/atom_examine.dm:181
     public virtual object get_examine_name(mob user = null)
     {
-        DmList @override = Dm.list(article, null, I18n.T("<em>[]</em>", get_visible_name()));
+        DmList @override = Dm.list(article, null, I18n.T(Tx.text_4, get_visible_name()));
         if (Dm.truthy(this._listen_lookup?[COMSIG_ATOM_GET_EXAMINE_NAME]))
             this._SendSignal(COMSIG_ATOM_GET_EXAMINE_NAME, Dm.list(this, user, @override));
         if (@override[EXAMINE_POSITION_ARTICLE] != null)
@@ -263,9 +264,9 @@ public partial class atom : datum
         if (@override[EXAMINE_POSITION_BEFORE] != null)
         {
             Dm.remove(ref @override, null); // There is no article, don't try to join it
-            return I18n.T("\\a []", jointext(@override, " "));
+            return I18n.T(Tx.text_5, jointext(@override, " "));
         }
-        return I18n.T("\\a []", this);
+        return I18n.T(Tx.text_5, this);
     }
 }
 
@@ -304,7 +305,7 @@ public partial class atom : datum
     {
         thats ??= FALSE;
         object examine_icon = get_examine_icon(user);
-        return I18n.T("[][]<em>[]</em>", Dm.truthy(examine_icon) ? I18n.T("[] ", examine_icon) : "", Dm.truthy(thats) ? I18n.T("[] ", examine_thats) : "", get_examine_name(user));
+        return I18n.T(Tx.text_6, Dm.truthy(examine_icon) ? I18n.T(Tx.text_7, examine_icon) : "", Dm.truthy(thats) ? I18n.T(Tx.text_7, examine_thats) : "", get_examine_name(user));
     }
 
     /**

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_newscaster_newscaster_machine;
 
 namespace Anomaly.Core.Tg;
 
@@ -229,7 +230,7 @@ public partial class obj_machinery_newscaster : obj_machinery
         if (current_channel == null)
         {
             data["channelAuthor"] = "Nanotrasen Inc";
-            data["channelDesc"] = I18n.T("Welcome to Newscaster Net. Interface & News networks Operational.");
+            data["channelDesc"] = I18n.T(Tx.welcome_to_newscaster_net_interface_news);
             data["channelLocked"] = TRUE;
             data["receivingCrossSector"] = FALSE;
         }
@@ -335,7 +336,7 @@ public partial class obj_machinery_newscaster : obj_machinery
             {
                 if (current_channel == null)
                 {
-                    balloon_alert(user, I18n.T("select a channel first!"));
+                    balloon_alert(user, I18n.T(Tx.select_a_channel_first));
                     return TRUE;
                 }
                 object current_channel_id = @params["current"];
@@ -393,7 +394,7 @@ public partial class obj_machinery_newscaster : obj_machinery
                     id_card = living_user.get_idcard(hand_first: TRUE) as obj_item_card_id;
                 if (!Dm.@in(admin_access, id_card?.GetAccess() as DmList))
                 {
-                    await say(I18n.T("Clearance not found."));
+                    await say(I18n.T(Tx.clearance_not_found));
                     return TRUE;
                 }
                 object questionable_message = @params["messageID"];
@@ -415,7 +416,7 @@ public partial class obj_machinery_newscaster : obj_machinery
                     id_card = living_user.get_idcard(hand_first: TRUE) as obj_item_card_id;
                 if (!Dm.@in(admin_access, id_card?.GetAccess() as DmList))
                 {
-                    await say(I18n.T("Clearance not found."));
+                    await say(I18n.T(Tx.clearance_not_found));
                     return TRUE;
                 }
                 object questionable_message = @params["messageID"];
@@ -437,7 +438,7 @@ public partial class obj_machinery_newscaster : obj_machinery
                     id_card = living_user.get_idcard(hand_first: TRUE) as obj_item_card_id;
                 if (!Dm.@in(admin_access, id_card?.GetAccess() as DmList))
                 {
-                    await say(I18n.T("Clearance not found."));
+                    await say(I18n.T(Tx.clearance_not_found));
                     return TRUE;
                 }
                 object selected_channel_id = @params["channel"];
@@ -491,7 +492,7 @@ public partial class obj_machinery_newscaster : obj_machinery
 
             case "setCriminalName":
             {
-                object temp_name = await tgui_input_text(user, I18n.T("Write the Criminal's Name"), I18n.T("Warrent Alert Handler"), I18n.T("John Doe"), max_length: MAX_NAME_LEN, multiline: FALSE);
+                object temp_name = await tgui_input_text(user, I18n.T(Tx.write_the_criminals_name), I18n.T(Tx.warrent_alert_handler), I18n.T(Tx.john_doe), max_length: MAX_NAME_LEN, multiline: FALSE);
                 if (!Dm.truthy(temp_name))
                     return TRUE;
                 criminal_name = temp_name;
@@ -500,7 +501,7 @@ public partial class obj_machinery_newscaster : obj_machinery
 
             case "setCrimeData":
             {
-                object temp_desc = await tgui_input_text(user, I18n.T("Write the Criminal's Crimes"), I18n.T("Warrent Alert Handler"), I18n.T("Unknown"), max_length: MAX_BROADCAST_LEN, multiline: TRUE);
+                object temp_desc = await tgui_input_text(user, I18n.T(Tx.write_the_criminals_crimes), I18n.T(Tx.warrent_alert_handler), I18n.T(Tx.unknown), max_length: MAX_BROADCAST_LEN, multiline: TRUE);
                 if (!Dm.truthy(temp_desc))
                     return TRUE;
                 crime_description = temp_desc;
@@ -544,7 +545,7 @@ public partial class obj_machinery_newscaster : obj_machinery
                 {
                     current_user = null;
                     newscaster_username = null;
-                    await say(I18n.T("Account Reset."));
+                    await say(I18n.T(Tx.account_reset));
                     return TRUE;
                 }
                 break;
@@ -587,7 +588,7 @@ public partial class obj_machinery_newscaster : obj_machinery
         if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(tool)))
             return ITEM_INTERACT_BLOCKING;
         paper_remaining++;
-        to_chat(user, span_notice(I18n.T("You insert [] into []! It now holds [] sheet\\s of paper.", tool, this, paper_remaining)));
+        to_chat(user, span_notice(I18n.T(Tx.you_insert_into_it_now_holds_sheet, tool, this, paper_remaining)));
         qdel(tool);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -604,19 +605,19 @@ public partial class obj_machinery_newscaster : obj_machinery
         object dot = ITEM_INTERACT_SUCCESS;
         if (!Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
         {
-            to_chat(user, span_notice(I18n.T("[] does not need repairs.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.does_not_need_repairs, this)));
             return dot;
         }
         if (!Dm.truthy(tool.tool_start_check(user, amount: 1)))
             return dot;
-        user.balloon_alert_to_viewers(I18n.T("started welding..."), I18n.T("started repairing..."));
-        audible_message(span_hear(I18n.T("You hear welding.")));
+        user.balloon_alert_to_viewers(I18n.T(Tx.started_welding), I18n.T(Tx.started_repairing));
+        audible_message(span_hear(I18n.T(Tx.you_hear_welding)));
         if (!Dm.truthy(await tool.use_tool(this, user, 40, volume: 50, extra_checks: Dm.@new<datum_callback>(this, nameof(needs_repair)))))
         {
-            user.balloon_alert_to_viewers(I18n.T("stopped welding!"), I18n.T("interrupted the repair!"));
+            user.balloon_alert_to_viewers(I18n.T(Tx.stopped_welding), I18n.T(Tx.interrupted_the_repair));
             return dot;
         }
-        user.balloon_alert_to_viewers(I18n.T("repaired []", this));
+        user.balloon_alert_to_viewers(I18n.T(Tx.repaired, this));
         atom_integrity = max_integrity;
         await set_machine_stat(Dm.bitand(machine_stat, ~BROKEN));
         return dot;
@@ -625,20 +626,20 @@ public partial class obj_machinery_newscaster : obj_machinery
     // tg: code/game/machinery/newscaster/newscaster_machine.dm:525
     public override async DmTask<object> wrench_act(mob_living user = null, obj_item tool = null)
     {
-        to_chat(user, span_notice(I18n.T("You start []securing []...", Dm.truthy(anchored) ? "un" : "", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_securing, Dm.truthy(anchored) ? "un" : "", this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 60, volume: 50)))
             return null;
         playsound(this, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
         if (Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
         {
-            to_chat(user, span_warning(I18n.T("The broken remains of [] fall on the ground.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.the_broken_remains_of_fall_on_the, this)));
             Dm.@new<obj_item_stack_sheet_iron>(loc, 5);
             Dm.@new<obj_item_shard>(loc);
             Dm.@new<obj_item_shard>(loc);
         }
         else
         {
-            to_chat(user, span_notice(I18n.T("You []secure [].", Dm.truthy(anchored) ? "un" : "", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_secure, Dm.truthy(anchored) ? "un" : "", this)));
             Dm.@new<obj_item_wallframe_newscaster>(loc);
         }
         qdel(this);
@@ -686,7 +687,7 @@ public partial class obj_machinery_newscaster : obj_machinery
     public override async DmTask<object> attack_paw(mob user = null, DmList modifiers = null)
     {
         if (!Dm.truthy(((mob_living)user).combat_mode))
-            to_chat(user, span_warning(I18n.T("The newscaster controls are far too complicated for your tiny brain!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_newscaster_controls_are_far_too_comp)));
         else
             await take_damage(5, BRUTE, MELEE);
         return null;
@@ -739,10 +740,10 @@ public partial class obj_machinery_newscaster : obj_machinery
                     targetcam = R.aicamera;
             }
             else
-                to_chat(user, span_warning(I18n.T("You cannot interface with silicon photo uploading!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_cannot_interface_with_silicon_photo)));
             if (!Dm.truthy(targetcam.stored.len))
             {
-                to_chat(user, span_bolddanger(I18n.T("No images saved.")));
+                to_chat(user, span_bolddanger(I18n.T(Tx.no_images_saved)));
                 return;
             }
             var selection = await targetcam.selectpicture(user) as datum_picture;
@@ -760,7 +761,7 @@ public partial class obj_machinery_newscaster : obj_machinery
     {
         if (paper_remaining <= 0)
         {
-            balloon_alert_to_viewers(I18n.T("out of paper!"));
+            balloon_alert_to_viewers(I18n.T(Tx.out_of_paper));
             return TRUE;
         }
         SSblackbox.record_feedback("amount", "newspapers_printed", 1);
@@ -790,14 +791,14 @@ public partial class obj_machinery_newscaster : obj_machinery
         if (Dm.truthy(channel))
         {
             alert = TRUE;
-            Waiting.Detach(say(I18n.T("Breaking news from []!", channel)));
+            Waiting.Detach(say(I18n.T(Tx.breaking_news_from, channel)));
             playsound(this, Dm.resource("sound/machines/beep/twobeep_high.ogg"), 75, TRUE);
             update_appearance();
             _addtimer(Dm.@new<datum_callback>(this, nameof(remove_alert)), ALERT_DELAY, Dm.bitor(TIMER_UNIQUE, TIMER_OVERRIDE), file: "code/game/machinery/newscaster/newscaster_machine.dm", line: 643);
         }
         else
         {
-            Waiting.Detach(say(I18n.T("Attention! Wanted issue distributed!")));
+            Waiting.Detach(say(I18n.T(Tx.attention_wanted_issue_distributed)));
             playsound(this, Dm.resource("sound/machines/warning-buzzer.ogg"), 75, TRUE);
         }
     }
@@ -824,20 +825,20 @@ public partial class obj_machinery_newscaster : obj_machinery
         var potential_channel = GLOB.news_network.network_channels_by_name[channel_name] as datum_feed_channel;
         if (potential_channel != null)
         {
-            await tgui_alert(user, I18n.T("ERROR: Feed channel with that name already exists on the Network."), null, Dm.list(I18n.T("Okay")));
+            await tgui_alert(user, I18n.T(Tx.error_feed_channel_with_that_name_alread), null, Dm.list(I18n.T(Tx.okay)));
             return TRUE;
         }
 
         DmList hard_filter_result = is_ic_filtered(channel_name);
         if (hard_filter_result != null)
         {
-            await tgui_alert(user, I18n.T("Your channel name contains: (\"[]\"), which is not allowed on this server.", hard_filter_result[CHAT_FILTER_INDEX_WORD]));
+            await tgui_alert(user, I18n.T(Tx.your_channel_name_contains_which_is_not, hard_filter_result[CHAT_FILTER_INDEX_WORD]));
             return TRUE;
         }
 
-        object choice = await tgui_alert(user, I18n.T("Please confirm feed channel creation"), I18n.T("Network Channel Handler"), Dm.list(I18n.T("Confirm"), I18n.T("Cancel")));
+        object choice = await tgui_alert(user, I18n.T(Tx.please_confirm_feed_channel_creation), I18n.T(Tx.network_channel_handler), Dm.list(I18n.T(Tx.confirm), I18n.T(Tx.cancel)));
         creating_channel = FALSE;
-        if (!Dm.eq(choice, I18n.T("Confirm")))
+        if (!Dm.eq(choice, I18n.T(Tx.confirm)))
         {
             await update_static_data(user);
             return null;
@@ -847,7 +848,7 @@ public partial class obj_machinery_newscaster : obj_machinery
         DmList soft_filter_result = is_soft_ooc_filtered(channel_name);
         if (soft_filter_result != null)
         {
-            if (!Dm.eq(await tgui_alert(user, I18n.T("Your channel name contains \"[]\". \"[]\", Are you sure you want to use it?", soft_filter_result[CHAT_FILTER_INDEX_WORD], soft_filter_result[CHAT_FILTER_INDEX_REASON]), I18n.T("Soft Blocked Word"), Dm.list(I18n.T("Yes"), I18n.T("No"))), I18n.T("Yes")))
+            if (!Dm.eq(await tgui_alert(user, I18n.T(Tx.your_channel_name_contains_are_you_sure, soft_filter_result[CHAT_FILTER_INDEX_WORD], soft_filter_result[CHAT_FILTER_INDEX_REASON]), I18n.T(Tx.soft_blocked_word), Dm.list(I18n.T(Tx.yes), I18n.T(Tx.no))), I18n.T(Tx.yes)))
                 return null;
             message_admins(Dm.text("[] has passed the soft filter for \"[]\". They may be using a disallowed term for a cross-station newscaster channel. Increasing delay time to reject.\n\n Channel name: \"[]\"", ADMIN_LOOKUPFLW(user), soft_filter_result[CHAT_FILTER_INDEX_WORD], Dm.html_encode(channel_name)));
             log_admin_private(Dm.text("[] has passed the soft filter for \"[]\". They may be using a disallowed term for a cross-station newscaster channel. Increasing delay time to reject.\n\n Channel name: \"[]\"", key_name(user), soft_filter_result[CHAT_FILTER_INDEX_WORD], channel_name));
@@ -894,7 +895,7 @@ public partial class obj_machinery_newscaster : obj_machinery
 
         if (channel_approval_timer == null)
         {
-            to_chat(usr, span_warning(I18n.T("It's too late!")));
+            to_chat(usr, span_warning(I18n.T(Tx.its_too_late)));
             return null;
         }
 
@@ -947,7 +948,7 @@ public partial class obj_machinery_newscaster : obj_machinery
         if (!Dm.truthy(newscaster_username) || Dm.@in(newscaster_username, existing_authors))
         {
             creating_channel = FALSE;
-            await tgui_alert(user, I18n.T("ERROR: User cannot be found or already has an owned feed channel."), null, Dm.list(I18n.T("Okay")));
+            await tgui_alert(user, I18n.T(Tx.error_user_cannot_be_found_or_already), null, Dm.list(I18n.T(Tx.okay)));
             return TRUE;
         }
         creating_channel = TRUE;
@@ -970,7 +971,7 @@ public partial class obj_machinery_newscaster : obj_machinery
         if (Dm.truthy(current_channel.receiving_cross_sector))
             return null;
 
-        object temp_message = await tgui_input_text(user, I18n.T("Write your Feed story"), I18n.T("Network Channel Handler"), feed_channel_message, max_length: MAX_MESSAGE_LEN, multiline: TRUE);
+        object temp_message = await tgui_input_text(user, I18n.T(Tx.write_your_feed_story), I18n.T(Tx.network_channel_handler), feed_channel_message, max_length: MAX_MESSAGE_LEN, multiline: TRUE);
         if (length(temp_message) <= 1)
             return TRUE;
 
@@ -993,16 +994,16 @@ public partial class obj_machinery_newscaster : obj_machinery
     {
         if (current_image != null)
         {
-            balloon_alert(user, I18n.T("current photo cleared."));
+            balloon_alert(user, I18n.T(Tx.current_photo_cleared));
             current_image = null;
             return TRUE;
         }
 
         await attach_photo(user);
         if (current_image != null)
-            balloon_alert(user, I18n.T("photo selected."));
+            balloon_alert(user, I18n.T(Tx.photo_selected));
         else
-            balloon_alert(user, I18n.T("no photo identified."));
+            balloon_alert(user, I18n.T(Tx.no_photo_identified));
         return null;
     }
 
@@ -1014,7 +1015,7 @@ public partial class obj_machinery_newscaster : obj_machinery
             id_card = living_user.get_idcard(hand_first: TRUE) as obj_item_card_id;
         if (!Dm.@in(security_access, id_card?.GetAccess() as DmList))
         {
-            Waiting.Detach(say(I18n.T("Clearance not found.")));
+            Waiting.Detach(say(I18n.T(Tx.clearance_not_found)));
             return TRUE;
         }
         GLOB.news_network.wanted_issue.active = FALSE;
@@ -1037,7 +1038,7 @@ public partial class obj_machinery_newscaster : obj_machinery
             playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 20, TRUE);
             return TRUE;
         }
-        await say(I18n.T("Deleted current request."));
+        await say(I18n.T(Tx.deleted_current_request));
         GLOB.request_list.Remove(active_request);
         return null;
     }
@@ -1058,7 +1059,7 @@ public partial class obj_machinery_newscaster : obj_machinery
         {
             if (Dm.eq(iterated_station_request.req_number, current_user.account_id))
             {
-                await say(I18n.T("Account already has active bounty."));
+                await say(I18n.T(Tx.account_already_has_active_bounty));
                 return TRUE;
             }
         }
@@ -1066,7 +1067,7 @@ public partial class obj_machinery_newscaster : obj_machinery
         Dm.append(ref GLOB.request_list, Dm.list(curr_request));
         foreach (obj iterated_bounty_board in Dm.each_cast<obj>(GLOB.allbountyboards))
         {
-            await iterated_bounty_board.say(I18n.T("New bounty added!"));
+            await iterated_bounty_board.say(I18n.T(Tx.new_bounty_added));
             playsound(iterated_bounty_board.loc, Dm.resource("sound/effects/cashregister.ogg"), 30, TRUE);
         }
         return null;
@@ -1081,7 +1082,7 @@ public partial class obj_machinery_newscaster : obj_machinery
     {
         if (current_user == null)
         {
-            await say(I18n.T("No ID detected."));
+            await say(I18n.T(Tx.no_id_detected));
             return TRUE;
         }
         if (Dm.eq(current_user.account_holder, active_request.owner))
@@ -1114,8 +1115,8 @@ public partial class obj_machinery_newscaster : obj_machinery
             playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 30, TRUE);
             return TRUE;
         }
-        payment_target.transfer_money(current_user, active_request.value, I18n.T("Bounty Request"));
-        await say(I18n.T("Paid out [] [].", active_request.value, MONEY_NAME));
+        payment_target.transfer_money(current_user, active_request.value, I18n.T(Tx.bounty_request));
+        await say(I18n.T(Tx.paid_out, active_request.value, MONEY_NAME));
         GLOB.request_list.Remove(active_request);
         qdel(active_request);
         return null;

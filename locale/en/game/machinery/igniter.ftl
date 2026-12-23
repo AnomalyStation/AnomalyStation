@@ -1,0 +1,15 @@
+use-a-to-set-its-id-to = Use a { $a1 } to set its ID to match your ignition controller's ID.
+it-could-be-apart = It could be { $a1 } apart.
+not-enough-fuel = not enough fuel!
+dismantling = dismantling { $a1 }
+dismantled = { $a1 } dismantled
+set-the-igniter-controllers-id = Set the igniter controller's ID
+igniter-id = Igniter ID
+id-set-to = id set to { $a1 }
+you-change-the-id-to = You change the ID to { $a1 }.
+set-the-sparker-controllers-id = Set the sparker controller's ID
+sparker-id = Sparker ID
+disables = { $a1 } disables \the { $a2 }!
+you-disable-the-connection-to = You disable the connection to \the { $a1 }.
+reconnects = { $a1 } reconnects \the { $a2 }!
+you-fix-the-connection-to = You fix the connection to \the { $a1 }.

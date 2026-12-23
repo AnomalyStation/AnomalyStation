@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_holocall;
 
 namespace Anomaly.Core.Tg;
 
@@ -312,7 +313,7 @@ public partial class obj_item_disk_holodisk : obj_item_disk
 
         if (holodisk_original.record == null)
         {
-            to_chat(user, span_warning(I18n.T("[] has no record on it!", holodisk_original)));
+            to_chat(user, span_warning(I18n.T(Tx.has_no_record_on_it, holodisk_original)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -323,7 +324,7 @@ public partial class obj_item_disk_holodisk : obj_item_disk
         record.caller_image = holodisk_original.record.caller_image;
         record.entries = holodisk_original.record.entries.Copy();
         record.language = holodisk_original.record.language;
-        to_chat(user, span_notice(I18n.T("You copy the record from [] to [] by connecting the ports!", holodisk_original, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_copy_the_record_from_to_by, holodisk_original, this)));
         name = holodisk_original.name;
 
         return ITEM_INTERACT_SUCCESS;

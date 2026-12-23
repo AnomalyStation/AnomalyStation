@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_supermatter_supermatter_hit_procs;
 
 namespace Anomaly.Core.Tg;
 
@@ -57,7 +58,7 @@ public partial class obj_machinery_power_supermatter_crystal : obj_machinery_pow
             // This isn't clean and we are repeating [/obj/machinery/power/supermatter_crystal/proc/calculate_damage], sorry for this.
             float damage_to_be = Dm.num(damage) + external_damage_immediate * clamp((emergency_point - Dm.num(damage)) / emergency_point, 0, 1);
             if (damage_to_be > danger_point)
-                visible_message(span_notice(I18n.T("[] compresses under stress, resisting further impacts!", this)));
+                visible_message(span_notice(I18n.T(Tx.compresses_under_stress_resisting_furthe, this)));
             playsound(this, Dm.resource("sound/effects/supermatter.ogg"), 50, TRUE);
         }
         if (projectile is obj_projectile_beam_emitter_hitscan)
@@ -84,14 +85,14 @@ public partial class obj_machinery_power_supermatter_crystal : obj_machinery_pow
         float gain = 100;
         investigate_log("was consumed by a singularity.", INVESTIGATE_ENGINE);
         message_admins("Singularity has consumed a supermatter shard and can now become stage six.");
-        visible_message(span_userdanger(I18n.T("[] is consumed by the singularity!", this)));
+        visible_message(span_userdanger(I18n.T(Tx.is_consumed_by_the_singularity, this)));
         turf sm_turf = get_turf(this);
         foreach (mob hearing_mob in Dm.each_cast<mob>(GLOB.player_list))
         {
             if (!Dm.truthy(is_valid_z_level(get_turf(hearing_mob), sm_turf)))
                 continue;
             Dm.output_to(hearing_mob, Dm.resource("sound/effects/supermatter.ogg")); //everyone goan know bout this; SEND_SOUND (DIRECT_OUTPUT, rules 12)
-            to_chat(hearing_mob, span_bolddanger(I18n.T("A horrible screeching fills your ears, and a wave of dread washes over you...")));
+            to_chat(hearing_mob, span_bolddanger(I18n.T(Tx.a_horrible_screeching_fills_your_ears_an)));
         }
         qdel(this);
         return gain;
@@ -104,7 +105,7 @@ public partial class obj_machinery_power_supermatter_crystal : obj_machinery_pow
         if (!iscarbon(user))
             return null;
         mob_living_carbon jedi = (mob_living_carbon)user;
-        to_chat(jedi, span_userdanger(I18n.T("That was a really dense idea.")));
+        to_chat(jedi, span_userdanger(I18n.T(Tx.that_was_a_really_dense_idea)));
         jedi.investigate_log(Dm.text("had [] brain dusted by touching [] with telekinesis.", jedi.p_their(), this), INVESTIGATE_DEATHS);
         jedi.ghostize();
         obj_item_organ_brain rip_u = Dm.locate<obj_item_organ_brain>(jedi.organs);
@@ -122,28 +123,28 @@ public partial class obj_machinery_power_supermatter_crystal : obj_machinery_pow
         if (tool is obj_item_scalpel_supermatter)
         {
             obj_item_scalpel_supermatter scalpel = (obj_item_scalpel_supermatter)tool;
-            to_chat(user, span_notice(I18n.T("You carefully begin to scrape \\the [] with \\the []...", this, scalpel)));
+            to_chat(user, span_notice(I18n.T(Tx.you_carefully_begin_to_scrape_with, this, scalpel)));
             if (!Dm.truthy(await scalpel.use_tool(this, user, 60, volume: 100)))
                 return ITEM_INTERACT_BLOCKING;
             if (!Dm.truthy(scalpel.usesLeft))
             {
-                to_chat(user, span_warning(I18n.T("You fail to extract a sliver from \\the []! \\The [] isn't sharp enough anymore.", this, scalpel)));
+                to_chat(user, span_warning(I18n.T(Tx.you_fail_to_extract_a_sliver_from, this, scalpel)));
                 return ITEM_INTERACT_BLOCKING;
             }
-            to_chat(user, span_danger(I18n.T("You extract a sliver from \\the []. \\The [] begins to react violently!", this, this)));
+            to_chat(user, span_danger(I18n.T(Tx.you_extract_a_sliver_from_begins_to, this, this)));
             Dm.@new<obj_item_nuke_core_supermatter_sliver>(this.drop_location());
             supermatter_sliver_removed = TRUE;
             external_power_trickle += 800;
             log_activation(who: user, how: scalpel);
             scalpel.usesLeft = Dm.num(scalpel.usesLeft) - 1;
             if (!Dm.truthy(scalpel.usesLeft))
-                to_chat(user, span_notice(I18n.T("A tiny piece of \\the [] falls off, rendering it useless!", scalpel)));
+                to_chat(user, span_notice(I18n.T(Tx.a_tiny_piece_of_falls_off_rendering, scalpel)));
             return ITEM_INTERACT_SUCCESS;
         }
 
         if (tool is obj_item_hemostat_supermatter)
         {
-            to_chat(user, span_warning(I18n.T("You poke [] with []'s hyper-noblium tips. Nothing happens.", this, tool)));
+            to_chat(user, span_warning(I18n.T(Tx.you_poke_with_s_hyper_noblium_tips, this, tool)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -153,24 +154,24 @@ public partial class obj_machinery_power_supermatter_crystal : obj_machinery_pow
 
             if (!Dm.truthy(is_main_engine))
             {
-                to_chat(user, span_warning(I18n.T("You can't use \\the [] on \\a [].", destabilizing_crystal, name)));
+                to_chat(user, span_warning(I18n.T(Tx.you_cant_use_on, destabilizing_crystal, name)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (Dm.num(get_integrity_percent()) < SUPERMATTER_CASCADE_PERCENT)
             {
-                to_chat(user, span_warning(I18n.T("You can only apply \\the [] to \\a [] that is at least []% intact.", destabilizing_crystal, name, SUPERMATTER_CASCADE_PERCENT)));
+                to_chat(user, span_warning(I18n.T(Tx.you_can_only_apply_to_that_is, destabilizing_crystal, name, SUPERMATTER_CASCADE_PERCENT)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            to_chat(user, span_warning(I18n.T("You begin to attach \\the [] to \\the []...", destabilizing_crystal, this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_begin_to_attach_to, destabilizing_crystal, this)));
             if (!Dm.truthy(await do_after(user, 3 * SECONDS, this)))
                 return ITEM_INTERACT_BLOCKING;
 
             message_admins(Dm.text("[] attached [] to the supermatter at [].", ADMIN_LOOKUPFLW(user), destabilizing_crystal, ADMIN_VERBOSEJMP(this)));
             user.log_message(Dm.text("attached [] to the supermatter", destabilizing_crystal), LOG_GAME);
             user.investigate_log(Dm.text("attached [] to a supermatter crystal.", destabilizing_crystal), INVESTIGATE_ENGINE);
-            to_chat(user, span_danger(I18n.T("\\The [] snaps onto \\the [].", destabilizing_crystal, this)));
+            to_chat(user, span_danger(I18n.T(Tx.snaps_onto, destabilizing_crystal, this)));
             set_delam(SM_DELAM_PRIO_IN_GAME, typeof(datum_sm_delam_cascade));
             external_damage_immediate += 10;
             external_power_trickle += 500;

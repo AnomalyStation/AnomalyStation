@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_climbable;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,7 +50,7 @@ public partial class datum_element_climbable : datum_element
     [SignalHandler]
     public virtual void get_examine_tags(atom source = null, mob user = null, DmList examine_list = null)
     {
-        examine_list["climbable"] = I18n.T("It looks like it can be climbed on.");
+        examine_list["climbable"] = I18n.T(Tx.it_looks_like_it_can_be_climbed);
     }
 
     // tg: code/datums/elements/climbable.dm:39
@@ -77,7 +78,7 @@ public partial class datum_element_climbable : datum_element
             user.changeNext_move(CLICK_CD_MELEE);
             Waiting.NoSleep(user.do_attack_animation(climbed_thing));
             Waiting.NoSleep(structure_climber.Paralyze(40));
-            structure_climber.visible_message(span_warning(I18n.T("[] is knocked off [].", structure_climber, climbed_thing)), span_warning(I18n.T("You're knocked off []!", climbed_thing)), span_hear(I18n.T("You hear a cry from [], followed by a slam.", structure_climber)));
+            structure_climber.visible_message(span_warning(I18n.T(Tx.is_knocked_off, structure_climber, climbed_thing)), span_warning(I18n.T(Tx.youre_knocked_off, climbed_thing)), span_hear(I18n.T(Tx.you_hear_a_cry_from_followed_by, structure_climber)));
         }
     }
 
@@ -87,8 +88,8 @@ public partial class datum_element_climbable : datum_element
         if (!Dm.truthy(await can_climb(climbed_thing, user)))
             return;
         climbed_thing.add_fingerprint(user);
-        user.visible_message(span_warning(I18n.T("[] starts climbing onto [].", user, climbed_thing)),
-                                span_notice(I18n.T("You start climbing onto []...", climbed_thing)));
+        user.visible_message(span_warning(I18n.T(Tx.starts_climbing_onto, user, climbed_thing)),
+                                span_notice(I18n.T(Tx.you_start_climbing_onto, climbed_thing)));
         // Time in deciseoncds it takes to complete the climb do_after()
         float adjusted_climb_time = Dm.num(climb_time);
         // Time in deciseonds that the mob is stunned after climbing successfully.
@@ -124,8 +125,8 @@ public partial class datum_element_climbable : datum_element
                 return;
             if (Dm.truthy(await do_climb(climbed_thing, user, @params)))
             {
-                user.visible_message(span_warning(I18n.T("[] climbs onto [].", user, climbed_thing)),
-                                    span_notice(I18n.T("You climb onto [].", climbed_thing)));
+                user.visible_message(span_warning(I18n.T(Tx.climbs_onto, user, climbed_thing)),
+                                    span_notice(I18n.T(Tx.you_climb_onto, climbed_thing)));
                 log_combat(user, climbed_thing, "climbed onto");
                 if (Dm.truthy(adjusted_climb_stun))
                     await user.Stun(adjusted_climb_stun);
@@ -137,7 +138,7 @@ public partial class datum_element_climbable : datum_element
                 user.mind?.adjust_experience(typeof(datum_skill_athletics), round(Dm.div(ATHLETICS_SKILL_MISC_EXP, (fitness_level is var or__1 && Dm.truthy(or__1) ? or__1 : 1)), 1)); //Get a bit fitter with every climb. But it has diminishing returns at a certain point.
             }
             else
-                to_chat(user, span_warning(I18n.T("You fail to climb onto [].", climbed_thing)));
+                to_chat(user, span_warning(I18n.T(Tx.you_fail_to_climb_onto, climbed_thing)));
         }
         LAZYREMOVEASSOC(ref current_climbers, climbed_thing, user);
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_taste;
 
 namespace Anomaly.Core.Tg;
 
@@ -93,12 +94,12 @@ public static partial class GlobalProcs
         DmList taste_messages = Dm.list();
 
         if (Dm.truthy(LAZYLEN(strong_tastes)))
-            taste_messages.Add(I18n.T("the strong flavor of []", english_list(strong_tastes, TEXT_NO_TASTE)));
+            taste_messages.Add(I18n.T(Tx.the_strong_flavor_of, english_list(strong_tastes, TEXT_NO_TASTE)));
         if (Dm.truthy(LAZYLEN(mild_tastes)))
             // Prefix "some " if there are strong flavors to avoid seeming like a strong flavor
-            taste_messages.Add(I18n.T("[][]", Dm.truthy(LAZYLEN(strong_tastes)) ? I18n.T("some ") : "", english_list(mild_tastes, TEXT_NO_TASTE)));
+            taste_messages.Add(I18n.T(Tx.text, Dm.truthy(LAZYLEN(strong_tastes)) ? I18n.T(Tx.some) : "", english_list(mild_tastes, TEXT_NO_TASTE)));
         if (Dm.truthy(LAZYLEN(weak_tastes)))
-            taste_messages.Add(I18n.T("a hint of []", english_list(weak_tastes, TEXT_NO_TASTE)));
+            taste_messages.Add(I18n.T(Tx.a_hint_of, english_list(weak_tastes, TEXT_NO_TASTE)));
 
         return english_list(taste_messages, TEXT_NO_TASTE);
     }

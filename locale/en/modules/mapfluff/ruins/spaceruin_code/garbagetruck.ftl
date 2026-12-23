@@ -1,0 +1,10 @@
+presses-against-s-skull = { $a1 } presses { $a2 } against { $a3 }'s skull!
+presses-against-your-skull = { $a1 } presses { $a2 } against your skull!
+you-feel-something-forcing-its-way-into = You feel something forcing its way into your skull!
+pierces-through-s-skull-horribly-mutilat = { $a1 } pierces through { $a2 }'s skull, horribly mutilating their eyes!
+something-penetrates-your-skull-horribly = Something penetrates your skull, horribly mutilating your eyes! Holy fuck!
+you-hear-a-sickening-sound-of-metal = You hear a sickening sound of metal piercing flesh!
+you-suddenly-go-blind = You suddenly go blind!
+at-least-you-got-a-new-pirate = At least you got a new pirate-y look out of it...
+you-successfully-extract-s-eyeballs = You successfully extract { $a1 }'s eyeballs.
+it-has-been-used-up = It has been used up.

@@ -1,0 +1,14 @@
+activate-the-earthcracker = Activate the earthcracker?
+activate = Activate?
+used-up = used up!
+it-falls-apart = it falls apart
+arm-in-hands-first = arm in hands first!
+unfastening-from-the-floor = unfastening from the floor...
+activate-device = Activate device
+disassemble-device = Disassemble device
+this-device-is-toast-you-could-disassemb = This device is toast. You could disassemble the remains using a { $a1 }.
+wrench = Wrench
+this-device-can-be-unanchored-using-a = This device can be unanchored using a { $a1 }.
+cant-deploy-here = can't deploy here
+arming = arming...
+failed-to-arm = failed to arm

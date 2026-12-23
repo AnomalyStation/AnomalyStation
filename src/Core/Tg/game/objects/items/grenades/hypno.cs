@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_grenades_hypno;
 
 namespace Anomaly.Core.Tg;
 
@@ -65,7 +66,7 @@ public partial class obj_item_grenade_hypnotic : obj_item_grenade
         {
             await living_mob.Paralyze(1 * SECONDS);
             await living_mob.Knockdown(10 * SECONDS);
-            to_chat(living_mob, span_hypnophrase(I18n.T("The sound echoes in your brain...")));
+            to_chat(living_mob, span_hypnophrase(I18n.T(Tx.the_sound_echoes_in_your_brain)));
             await living_mob.adjust_hallucinations(150 * SECONDS);
         }
         else
@@ -77,7 +78,7 @@ public partial class obj_item_grenade_hypnotic : obj_item_grenade
             }
             if (hypno_sound)
             {
-                to_chat(living_mob, span_hypnophrase(I18n.T("The sound echoes in your brain...")));
+                to_chat(living_mob, span_hypnophrase(I18n.T(Tx.the_sound_echoes_in_your_brain)));
                 await living_mob.adjust_hallucinations(150 * SECONDS);
             }
         }
@@ -92,7 +93,7 @@ public partial class obj_item_grenade_hypnotic : obj_item_grenade
             await living_mob.apply_status_effect(typeof(datum_status_effect_trance), 10 * SECONDS, TRUE);
             return;
         }
-        to_chat(living_mob, span_hypnophrase(I18n.T("The light is so pretty...")));
+        to_chat(living_mob, span_hypnophrase(I18n.T(Tx.the_light_is_so_pretty)));
         await living_mob.adjust_drowsiness_up_to(20 * SECONDS, 40 * SECONDS);
         await living_mob.adjust_confusion_up_to(10 * SECONDS, 20 * SECONDS);
         await living_mob.adjust_dizzy_up_to(20 * SECONDS, 40 * SECONDS);

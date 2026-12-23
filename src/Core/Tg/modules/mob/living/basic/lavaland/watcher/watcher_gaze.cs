@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_watcher_watcher_gaze;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class datum_action_cooldown_mob_cooldown_watcher_gaze : datum_act
         show_indicator_overlay("eye_open");
         stage_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(show_indicator_overlay), "eye_pulse"), animation_time, TIMER_STOPPABLE, file: "code/modules/mob/living/basic/lavaland/watcher/watcher_gaze.dm", line: 37);
         StartCooldown(360 * SECONDS, 360 * SECONDS);
-        owner.visible_message(span_warning(I18n.T("[]'s eye glows ominously!", owner)));
+        owner.visible_message(span_warning(I18n.T(Tx.s_eye_glows_ominously, owner)));
         if (Dm.truthy(await do_after(owner, delay: wait_delay, target: owner, cog_icon: null)))
         {
             await trigger_effect();
@@ -117,7 +118,7 @@ public partial class datum_action_cooldown_mob_cooldown_watcher_gaze : datum_act
         if (!Dm.truthy(await viewer.flash_act(intensity: 4, affect_silicon: TRUE, visual: TRUE, length: 3 * SECONDS)))
             return FALSE;
         await viewer.set_confusion_if_lower(12 * SECONDS);
-        to_chat(viewer, span_warning(I18n.T("You are blinded by []'s piercing gaze!", owner)));
+        to_chat(viewer, span_warning(I18n.T(Tx.you_are_blinded_by_s_piercing_gaze, owner)));
         return TRUE;
     }
 
@@ -276,7 +277,7 @@ public partial class datum_action_cooldown_mob_cooldown_watcher_gaze_fire : datu
     // tg: code/modules/mob/living/basic/lavaland/watcher/watcher_gaze.dm:206
     public override async DmTask<object> apply_effect(mob_living viewer = null)
     {
-        to_chat(viewer, span_warning(I18n.T("[]'s searing glare forces you to the ground!", owner)));
+        to_chat(viewer, span_warning(I18n.T(Tx.s_searing_glare_forces_you_to_the, owner)));
         await viewer.Paralyze(3 * SECONDS);
         await viewer.adjust_fire_stacks(10);
         viewer.ignite_mob();
@@ -293,7 +294,7 @@ public partial class datum_action_cooldown_mob_cooldown_watcher_gaze_ice : datum
     {
         if (!HAS_TRAIT(viewer, TRAIT_RESISTCOLD))
             return null;
-        to_chat(viewer, span_warning(I18n.T("You are repulsed by the force of []'s cold stare!", owner)));
+        to_chat(viewer, span_warning(I18n.T(Tx.you_are_repulsed_by_the_force_of, owner)));
         await viewer.apply_status_effect(typeof(datum_status_effect_freon_watcher_extended));
         await viewer.safe_throw_at(
             target: get_edge_target_turf(owner, get_dir(owner, get_step_away(viewer, owner))) as atom,

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_wizard_rpgloot;
 
 namespace Anomaly.Core.Tg;
 
@@ -100,7 +101,7 @@ public partial class obj_item_upgradescroll : obj_item
         uses--;
         if (!Dm.truthy(uses))
         {
-            visible_message(span_warning(I18n.T("[] vanishes, its magic completely consumed from the fortification.", this)));
+            visible_message(span_warning(I18n.T(Tx.vanishes_its_magic_completely_consumed_f, this)));
             qdel(this);
         }
         return TRUE;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_paperwork_handlabeler;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class obj_item_hand_labeler : obj_item
     // tg: code/modules/paperwork/handlabeler.dm:22
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is pointing [] at []self. [] going to label [] as a suicide!", user, this, user.p_them(), user.p_Theyre(), user.p_them())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_pointing_at_self_going_to_label, user, this, user.p_them(), user.p_Theyre(), user.p_them())));
         labels_left = max(labels_left - 1, 0);
 
         object old_real_name = user.real_name;
@@ -69,31 +70,31 @@ public partial class obj_item_hand_labeler : obj_item
     {
         if (!Dm.truthy(labels_left))
         {
-            balloon_alert(user, I18n.T("no labels left!"));
+            balloon_alert(user, I18n.T(Tx.no_labels_left));
             return FALSE;
         }
         if (!Dm.truthy(length(label)))
         {
-            balloon_alert(user, I18n.T("no text set!"));
+            balloon_alert(user, I18n.T(Tx.no_text_set));
             return FALSE;
         }
         if (length(interacting_with.name) + length(label) > MAX_LABEL_LEN)
         {
-            balloon_alert(user, I18n.T("label too long!"));
+            balloon_alert(user, I18n.T(Tx.label_too_long));
             return FALSE;
         }
         if (ismob(interacting_with))
         {
-            interacting_with.balloon_alert(user, I18n.T("can't label!"));
+            interacting_with.balloon_alert(user, I18n.T(Tx.cant_label));
             return FALSE;
         }
 
         float? cursor_x = text2num(LAZYACCESS(modifiers, ICON_X));
         float? cursor_y = text2num(LAZYACCESS(modifiers, ICON_Y));
-        interacting_with.balloon_alert_to_viewers(I18n.T("labelled"));
+        interacting_with.balloon_alert_to_viewers(I18n.T(Tx.labelled));
         user.visible_message(
-            span_notice(I18n.T("[] labels [] with \"[]\".", user, interacting_with, label)),
-            span_notice(I18n.T("You label [] with \"[]\".", interacting_with, label)));
+            span_notice(I18n.T(Tx.labels_with, user, interacting_with, label)),
+            span_notice(I18n.T(Tx.you_label_with, interacting_with, label)));
         obj_item_label stick_label = Dm.@new<obj_item_label>(null, label);
         await stick_label.stick_to_atom(interacting_with, cursor_x, cursor_y);
         playsound(interacting_with, Dm.resource("sound/items/handling/component_pickup.ogg"), 20, TRUE);
@@ -109,7 +110,7 @@ public partial class obj_item_hand_labeler : obj_item
             return dot;
         if (!ISADVANCEDTOOLUSER(user))
         {
-            to_chat(user, span_warning(I18n.T("You don't have the dexterity to use []!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_have_the_dexterity_to_use, this)));
             return dot;
         }
 
@@ -117,19 +118,19 @@ public partial class obj_item_hand_labeler : obj_item
         icon_state = Dm.text("labeler[]", mode);
         if (Dm.truthy(mode))
         {
-            to_chat(user, span_notice(I18n.T("You turn on [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_turn_on, this)));
             //Now let them chose the text.
-            object str = reject_bad_text(await tgui_input_text(user, I18n.T("Label text"), I18n.T("Set Label"), label, MAX_NAME_LEN));
+            object str = reject_bad_text(await tgui_input_text(user, I18n.T(Tx.label_text), I18n.T(Tx.set_label), label, MAX_NAME_LEN));
             if (!Dm.truthy(str) || QDELETED(this) || !Dm.truthy(user.is_holding(this)))
             {
-                to_chat(user, span_warning(I18n.T("Invalid text!")));
+                to_chat(user, span_warning(I18n.T(Tx.invalid_text)));
                 return dot;
             }
             label = str;
-            to_chat(user, span_notice(I18n.T("You set the text to '[]'.", str)));
+            to_chat(user, span_notice(I18n.T(Tx.you_set_the_text_to, str)));
         }
         else
-            to_chat(user, span_notice(I18n.T("You turn off [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_turn_off, this)));
         return TRUE;
     }
 
@@ -139,7 +140,7 @@ public partial class obj_item_hand_labeler : obj_item
         if (!istype(tool, typeof(obj_item_hand_labeler_refill)))
             return NONE;
 
-        balloon_alert(user, I18n.T("refilled"));
+        balloon_alert(user, I18n.T(Tx.refilled));
         qdel(tool);
         labels_left = Dm.num(Dm.initial(this, nameof(labels_left))); //Yes, it's capped at its initial value
         return ITEM_INTERACT_SUCCESS;
@@ -150,9 +151,9 @@ public partial class obj_item_hand_labeler : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (labels_left > 0)
-            Dm.append(ref dot, span_notice(I18n.T("It looks like it could label [] more thing\\s.", labels_left)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_looks_like_it_could_label_more, labels_left)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("It's out of labels.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_out_of_labels)));
         return dot;
     }
 }
@@ -216,7 +217,7 @@ public partial class obj_item_label : obj_item
     {
         object dot = base.update_name(updates);
         if (Dm.truthy(label_name))
-            name = I18n.T("label ([])", label_name);
+            name = I18n.T(Tx.label, label_name);
         return dot;
     }
 
@@ -311,28 +312,28 @@ public partial class obj_item_label : obj_item
         {
             if (!Dm.truthy(length(labeler.label)))
             {
-                labeler.balloon_alert(user, I18n.T("no text set!"));
+                labeler.balloon_alert(user, I18n.T(Tx.no_text_set));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.eq(labeler.label, label_name))
             {
-                sticking_to.balloon_alert(user, I18n.T("already labelled!"));
+                sticking_to.balloon_alert(user, I18n.T(Tx.already_labelled));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (length(Dm.initial(sticking_to, nameof(sticking_to.name))) + length(labeler.label) > MAX_LABEL_LEN)
             {
-                sticking_to.balloon_alert(user, I18n.T("label too long!"));
+                sticking_to.balloon_alert(user, I18n.T(Tx.label_too_long));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             update_label_name(labeler.label);
             playsound(sticking_to, Dm.resource("sound/items/handling/component_pickup.ogg"), 20, TRUE);
-            sticking_to.balloon_alert(user, I18n.T("label renamed"));
+            sticking_to.balloon_alert(user, I18n.T(Tx.label_renamed));
         }
         else
         {
             playsound(sticking_to, Dm.resource("sound/items/poster/poster_ripped.ogg"), 20, TRUE);
-            sticking_to.balloon_alert(user, I18n.T("label removed"));
+            sticking_to.balloon_alert(user, I18n.T(Tx.label_removed));
             qdel(this);
         }
         return ITEM_INTERACT_SUCCESS;
@@ -350,7 +351,7 @@ public partial class obj_item_label : obj_item
     // tg: code/modules/paperwork/handlabeler.dm:312
     public virtual void on_examine(datum source = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(examine_list, span_notice(I18n.T("It has a label with some words written on it. Use a hand labeler to remove it.")));
+        Dm.append(examine_list, span_notice(I18n.T(Tx.it_has_a_label_with_some_words)));
     }
 
     /// Applies a label to the name of what we're stuck to in the format of: "parent_name (label)"

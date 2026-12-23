@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_supermatter_crystal;
 
 namespace Anomaly.Core.Tg;
 
@@ -85,14 +86,14 @@ public partial class datum_component_supermatter_crystal : datum_component
         Waiting.NoSleep(consume_returns(damage_increase: Dm.num(blob.get_integrity()) * 0.05f));
         if (Dm.num(blob.get_integrity()) > 100)
         {
-            blob.visible_message(span_danger(I18n.T("\\The [] strikes at \\the [] and flinches away!", blob, atom_source)),
-                span_hear(I18n.T("You hear a loud crack as you are washed with a wave of heat.")));
+            blob.visible_message(span_danger(I18n.T(Tx.strikes_at_and_flinches_away, blob, atom_source)),
+                span_hear(I18n.T(Tx.you_hear_a_loud_crack_as_you)));
             Waiting.NoSleep(blob.take_damage(100, BURN));
         }
         else
         {
-            blob.visible_message(span_danger(I18n.T("\\The [] strikes at \\the [] and rapidly flashes to ash.", blob, atom_source)),
-                span_hear(I18n.T("You hear a loud crack as you are washed with a wave of heat.")));
+            blob.visible_message(span_danger(I18n.T(Tx.strikes_at_and_rapidly_flashes_to_ash, blob, atom_source)),
+                span_hear(I18n.T(Tx.you_hear_a_loud_crack_as_you)));
             Waiting.NoSleep(consume(atom_source, blob));
         }
     }
@@ -128,8 +129,8 @@ public partial class datum_component_supermatter_crystal : datum_component
         else
             murder = user.attack_verb_continuous;
         Waiting.NoSleep(dust_mob(source, user,
-            span_danger(I18n.T("[] unwisely [] [], and [] body burns brilliantly before flashing into ash!", user, murder, atom_source, user.p_their())),
-            span_userdanger(I18n.T("You unwisely touch [], and your vision glows brightly as your body crumbles to dust. Oops.", atom_source)),
+            span_danger(I18n.T(Tx.unwisely_and_body_burns_brilliantly_befo, user, murder, atom_source, user.p_their())),
+            span_userdanger(I18n.T(Tx.you_unwisely_touch_and_your_vision_glows, atom_source)),
             "simple animal attack"));
     }
 
@@ -182,8 +183,8 @@ public partial class datum_component_supermatter_crystal : datum_component
             if (Dm.truthy(user.combat_mode))
             {
                 Waiting.NoSleep(dust_mob(source, user,
-                    span_danger(I18n.T("As [] tries to take a bite out of [] everything goes silent before [] body starts to glow and burst into flames before flashing to ash.", user, atom_source, user.p_their())),
-                    span_userdanger(I18n.T("You try to take a bite out of [], but find [] far too hard to get anywhere before everything starts burning and your ears fill with ringing!", atom_source, p_them())),
+                    span_danger(I18n.T(Tx.as_tries_to_take_a_bite_out, user, atom_source, user.p_their())),
+                    span_userdanger(I18n.T(Tx.you_try_to_take_a_bite_out, atom_source, p_them())),
                     "attempted bite"
                 ));
                 return;
@@ -193,8 +194,8 @@ public partial class datum_component_supermatter_crystal : datum_component
             if (Dm.truthy(licking_tongue))
             {
                 Waiting.NoSleep(dust_mob(source, user,
-                    span_danger(I18n.T("As [] hesitantly leans in and licks [] everything goes silent before [] body starts to glow and burst into flames before flashing to ash!", user, atom_source, user.p_their())),
-                    span_userdanger(I18n.T("You tentatively lick [], but you can't figure out what it tastes like before everything starts burning and your ears fill with ringing!", atom_source)),
+                    span_danger(I18n.T(Tx.as_hesitantly_leans_in_and_licks_everyth, user, atom_source, user.p_their())),
+                    span_userdanger(I18n.T(Tx.you_tentatively_lick_but_you_cant_figure, atom_source)),
                     "attempted lick"
                 ));
                 return;
@@ -205,16 +206,16 @@ public partial class datum_component_supermatter_crystal : datum_component
         if (Dm.truthy(forehead))
         {
             Waiting.NoSleep(dust_mob(source, user,
-                span_danger(I18n.T("As []'s forehead bumps into [], inducing a resonance... Everything goes silent before [] [] flashes to ash!", user, atom_source, user.p_their(), forehead)),
-                span_userdanger(I18n.T("You feel your forehead bump into [] and everything suddenly goes silent. As your head fills with ringing you come to realize that that was not a wise decision.", atom_source)),
+                span_danger(I18n.T(Tx.as_s_forehead_bumps_into_inducing_a, user, atom_source, user.p_their(), forehead)),
+                span_userdanger(I18n.T(Tx.you_feel_your_forehead_bump_into_and, atom_source)),
                 "failed lick"
             ));
             return;
         }
 
         Waiting.NoSleep(dust_mob(source, user,
-            span_danger(I18n.T("[] leans in and tries to lick [], inducing a resonance... [] body starts to glow and burst into flames before flashing into dust!", user, atom_source, user.p_their())),
-            span_userdanger(I18n.T("You lean in and try to lick []. Everything starts burning and all you can hear is ringing. Your last thought is \"That was not a wise decision.\"", atom_source)),
+            span_danger(I18n.T(Tx.leans_in_and_tries_to_lick_inducing, user, atom_source, user.p_their())),
+            span_userdanger(I18n.T(Tx.you_lean_in_and_try_to_lick, atom_source)),
             "failed lick"
         ));
     }
@@ -241,8 +242,8 @@ public partial class datum_component_supermatter_crystal : datum_component
             {
                 obj_item_bodypart dust_arm = user.get_active_hand() as obj_item_bodypart;
                 Waiting.NoSleep(dust_arm.dismember());
-                user.visible_message(span_danger(I18n.T("The [] flashes out of existence on contact with \\the [], resonating with a horrible sound...", item, atom_source)),
-                    span_danger(I18n.T("Oops! The [] flashes out of existence on contact with \\the [], taking your arm with it! That was clumsy of you!", item, atom_source)));
+                user.visible_message(span_danger(I18n.T(Tx.the_flashes_out_of_existence_on_contact, item, atom_source)),
+                    span_danger(I18n.T(Tx.oops_the_flashes_out_of_existence_on, item, atom_source)));
                 playsound(atom_source, Dm.resource("sound/effects/supermatter.ogg"), 150, TRUE);
                 Waiting.NoSleep(consume(atom_source, dust_arm));
                 qdel(item);
@@ -250,14 +251,14 @@ public partial class datum_component_supermatter_crystal : datum_component
             }
             if (Dm.truthy(user.combat_mode) || !Dm.truthy(Waiting.NoSleep(cig.attempt_light((mob_living)user, (obj_item)item, ""))))
             {
-                user.visible_message(span_danger(I18n.T("A hideous sound echoes as [] is ashed out on contact with \\the []. That didn't seem like a good idea...", item, atom_source)));
+                user.visible_message(span_danger(I18n.T(Tx.a_hideous_sound_echoes_as_is_ashed, item, atom_source)));
                 playsound(atom_source, Dm.resource("sound/effects/supermatter.ogg"), 150, TRUE);
                 Waiting.NoSleep(consume(atom_source, item));
                 radiation_pulse(atom_source, max_range: 3, threshold: 0.1f, chance: 50);
                 return null;
             }
-            user.visible_message(span_danger(I18n.T("As [] lights their [] on \\the [], silence fills the room...", user, item, atom_source)),
-                span_danger(I18n.T("Time seems to slow to a crawl as you touch \\the [] with \\the [].</span>\n<span class='notice'>\\The [] flashes alight with an eerie energy as you nonchalantly lift your hand away from \\the []. Damn.", atom_source, item, item, atom_source)));
+            user.visible_message(span_danger(I18n.T(Tx.as_lights_their_on_silence_fills_the, user, item, atom_source)),
+                span_danger(I18n.T(Tx.time_seems_to_slow_to_a_crawl, atom_source, item, item, atom_source)));
             playsound(atom_source, Dm.resource("sound/effects/supermatter.ogg"), 50, TRUE);
             radiation_pulse(atom_source, max_range: 1, threshold: 0, chance: 100);
             return null;
@@ -265,9 +266,9 @@ public partial class datum_component_supermatter_crystal : datum_component
 
         if (Dm.truthy(Waiting.NoSleep(user.dropItemToGround(item))))
         {
-            user.visible_message(span_danger(I18n.T("As [] touches \\the [] with \\a [], silence fills the room...", user, atom_source, item)),
-                span_userdanger(I18n.T("You touch \\the [] with \\the [], and everything suddenly goes silent.</span>\n<span class='notice'>\\The [] flashes into dust as you flinch away from \\the [].", atom_source, item, item, atom_source)),
-                span_hear(I18n.T("Everything suddenly goes silent.")));
+            user.visible_message(span_danger(I18n.T(Tx.as_touches_with_silence_fills_the_room, user, atom_source, item)),
+                span_userdanger(I18n.T(Tx.you_touch_with_and_everything_suddenly_g, atom_source, item, item, atom_source)),
+                span_hear(I18n.T(Tx.everything_suddenly_goes_silent)));
             user.investigate_log(Dm.text("has been attacked ([]) by []", item, key_name(user)), INVESTIGATE_ENGINE);
             Waiting.NoSleep(consume(atom_source, item));
             playsound(get_turf(atom_source), Dm.resource("sound/effects/supermatter.ogg"), 50, TRUE);
@@ -280,8 +281,8 @@ public partial class datum_component_supermatter_crystal : datum_component
         {
             if (Dm.truthy(user.incorporeal_move) || HAS_TRAIT(user, TRAIT_GODMODE))
                 return null;
-            string vis_msg = span_danger(I18n.T("[] reaches out and touches [] with [], inducing a resonance... [] starts to glow briefly before the light continues up to []'s body. [] burst[] into flames before flashing into dust!", user, atom_source, item, item, user, user.p_They(), user.p_s()));
-            string mob_msg = span_userdanger(I18n.T("You reach out and touch [] with []. Everything starts burning and all you can hear is ringing. Your last thought is \"That was not a wise decision.\"", atom_source, item));
+            string vis_msg = span_danger(I18n.T(Tx.reaches_out_and_touches_with_inducing_a, user, atom_source, item, item, user, user.p_They(), user.p_s()));
+            string mob_msg = span_userdanger(I18n.T(Tx.you_reach_out_and_touch_with_everything, atom_source, item));
             Waiting.NoSleep(dust_mob(source, user, vis_msg, mob_msg));
         }
         return null;
@@ -316,14 +317,14 @@ public partial class datum_component_supermatter_crystal : datum_component
             our_supermatter.log_activation(who: hit_object);
         if (isliving(hit_object))
         {
-            hit_object.visible_message(span_danger(I18n.T("\\The [] slams into \\the [] inducing a resonance... [] body starts to glow and burst into flames before flashing into dust!", hit_object, atom_source, hit_object.p_their())),
-                span_userdanger(I18n.T("You slam into \\the [] as your ears are filled with unearthly ringing. Your last thought is \"Oh, fuck.\"", atom_source)),
-                span_hear(I18n.T("You hear an unearthly noise as a wave of heat washes over you.")));
+            hit_object.visible_message(span_danger(I18n.T(Tx.slams_into_inducing_a_resonance_body_sta, hit_object, atom_source, hit_object.p_their())),
+                span_userdanger(I18n.T(Tx.you_slam_into_as_your_ears_are, atom_source)),
+                span_hear(I18n.T(Tx.you_hear_an_unearthly_noise_as_a)));
         }
         else if (isobj(hit_object) && !iseffect(hit_object))
         {
-            hit_object.visible_message(span_danger(I18n.T("\\The [] smacks into \\the [] and rapidly flashes to ash.", hit_object, atom_source)), null,
-                span_hear(I18n.T("You hear a loud crack as you are washed with a wave of heat.")));
+            hit_object.visible_message(span_danger(I18n.T(Tx.smacks_into_and_rapidly_flashes_to_ash, hit_object, atom_source)), null,
+                span_hear(I18n.T(Tx.you_hear_a_loud_crack_as_you)));
         }
         else
             return;
@@ -356,9 +357,9 @@ public partial class datum_component_supermatter_crystal : datum_component
         {
             Waiting.NoSleep(consume(atom_source, poor_target));
             playsound(get_turf(atom_source), Dm.resource("sound/effects/supermatter.ogg"), 50, TRUE);
-            poor_target.visible_message(span_danger(I18n.T("\\The [] slams into \\the [] out of nowhere inducing a resonance... [] body starts to glow and burst into flames before flashing into dust!", atom_source, poor_target, poor_target.p_their())),
-                span_userdanger(I18n.T("\\The [] slams into you out of nowhere as your ears are filled with unearthly ringing. Your last thought is \"The fuck.\"", atom_source)),
-                span_hear(I18n.T("You hear an unearthly noise as a wave of heat washes over you.")));
+            poor_target.visible_message(span_danger(I18n.T(Tx.slams_into_out_of_nowhere_inducing_a, atom_source, poor_target, poor_target.p_their())),
+                span_userdanger(I18n.T(Tx.slams_into_you_out_of_nowhere_as, atom_source)),
+                span_hear(I18n.T(Tx.you_hear_an_unearthly_noise_as_a)));
         }
 
         foreach (atom_movable hit_object in Dm.each_cast<atom_movable>(impacted_turf))
@@ -371,8 +372,8 @@ public partial class datum_component_supermatter_crystal : datum_component
 
             Waiting.NoSleep(consume(atom_source, hit_object));
             playsound(get_turf(atom_source), Dm.resource("sound/effects/supermatter.ogg"), 50, TRUE);
-            atom_source.visible_message(span_danger(I18n.T("\\The [], smacks into the plating out of nowhere, reducing everything below to ash.", atom_source)), null,
-                span_hear(I18n.T("You hear a loud crack as you are washed with a wave of heat.")));
+            atom_source.visible_message(span_danger(I18n.T(Tx.smacks_into_the_plating_out_of_nowhere, atom_source)), null,
+                span_hear(I18n.T(Tx.you_hear_a_loud_crack_as_you)));
         }
     }
 
@@ -383,12 +384,12 @@ public partial class datum_component_supermatter_crystal : datum_component
             return;
         atom atom_source = (atom)source;
         if (!Dm.truthy(vis_msg))
-            vis_msg = span_danger(I18n.T("[] reaches out and touches [], inducing a resonance... [] body starts to glow and burst into flames before flashing into dust!", nom, atom_source, nom.p_their()));
+            vis_msg = span_danger(I18n.T(Tx.reaches_out_and_touches_inducing_a_reson, nom, atom_source, nom.p_their()));
         if (!Dm.truthy(mob_msg))
-            mob_msg = span_userdanger(I18n.T("You reach out and touch []. Everything starts burning and all you can hear is ringing. Your last thought is \"That was not a wise decision.\"", atom_source));
+            mob_msg = span_userdanger(I18n.T(Tx.you_reach_out_and_touch_everything_start, atom_source));
         if (!Dm.truthy(cause))
             cause = "contact";
-        nom.visible_message(vis_msg, mob_msg, span_hear(I18n.T("You hear an unearthly noise as a wave of heat washes over you.")));
+        nom.visible_message(vis_msg, mob_msg, span_hear(I18n.T(Tx.you_hear_an_unearthly_noise_as_a)));
         atom_source.investigate_log(Dm.text("has been attacked ([]) by []", cause, key_name(nom)), INVESTIGATE_ENGINE);
         add_memory_in_range(atom_source, 7, typeof(datum_memory_witness_supermatter_dusting), Dm.named("protagonist", nom), Dm.named("antagonist", atom_source));
         playsound(get_turf(atom_source), Dm.resource("sound/effects/supermatter.ogg"), 50, TRUE);
@@ -424,9 +425,9 @@ public partial class datum_component_supermatter_crystal : datum_component
             {
                 await force_event(typeof(datum_round_event_control_supermatter_surge_poly), "Poly's revenge");
                 notify_ghosts(
-                    I18n.T("[] has been dusted by []!", consumed_mob.real_name, atom_source),
+                    I18n.T(Tx.has_been_dusted_by, consumed_mob.real_name, atom_source),
                     source: atom_source,
-                    header: I18n.T("Polytechnical Difficulties"));
+                    header: I18n.T(Tx.polytechnical_difficulties));
             }
             await consumed_mob.dust(force: TRUE);
             matter_increase += 100 * object_size * 2;
@@ -491,11 +492,11 @@ public partial class datum_component_supermatter_crystal : datum_component
                 continue;
             if (Dm.@in(near_mob, view()))
             {
-                near_mob.show_message(span_danger(I18n.T("As \\the [] slowly stops resonating, you find your skin covered in new radiation burns.", atom_source)), MSG_VISUAL,
-                    span_danger(I18n.T("The unearthly ringing subsides and you find your skin covered in new radiation burns.")), MSG_AUDIBLE);
+                near_mob.show_message(span_danger(I18n.T(Tx.as_slowly_stops_resonating_you_find_your, atom_source)), MSG_VISUAL,
+                    span_danger(I18n.T(Tx.the_unearthly_ringing_subsides_and_you_f)), MSG_AUDIBLE);
             }
             else
-                near_mob.show_message(span_hear(I18n.T("An unearthly ringing fills your ears, and you find your skin covered in new radiation burns.")), MSG_AUDIBLE);
+                near_mob.show_message(span_hear(I18n.T(Tx.an_unearthly_ringing_fills_your_ears_and)), MSG_AUDIBLE);
         }
         await consume_returns(matter_increase, damage_increase);
         obj_machinery_power_supermatter_crystal our_crystal = parent as obj_machinery_power_supermatter_crystal;

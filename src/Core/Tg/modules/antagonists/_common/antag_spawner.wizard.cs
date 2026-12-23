@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists__common_antag_spawner_wizard;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class obj_item_antag_spawner_contract : obj_item_antag_spawner
             return FALSE;
         if (!Dm.truthy(polling))
             return result;
-        balloon_alert(user, I18n.T("already calling an apprentice!"));
+        balloon_alert(user, I18n.T(Tx.already_calling_an_apprentice));
         return FALSE;
     }
 
@@ -61,16 +62,16 @@ public partial class obj_item_antag_spawner_contract : obj_item_antag_spawner
     // tg: code/modules/antagonists/_common/antag_spawner.dm:63
     public virtual async DmTask poll_for_student(mob_living_carbon_human teacher, object school)
     {
-        balloon_alert(teacher, I18n.T("contacting apprentice..."));
+        balloon_alert(teacher, I18n.T(Tx.contacting_apprentice));
         polling = TRUE;
-        var chosen = await SSpolling.poll_ghosts_for_target(I18n.T("Do you want to play as []'s [] apprentice?", teacher, school),
+        var chosen = await SSpolling.poll_ghosts_for_target(I18n.T(Tx.do_you_want_to_play_as_s, teacher, school),
             check_jobban: ROLE_WIZARD_MIDROUND, role: ROLE_WIZARD_MIDROUND, poll_time: 150, checked_target: this,
             alert_pic: typeof(obj_item_clothing_head_wizard_red), jump_target: this, role_name_text: "wizard apprentice",
             chat_text_border_icon: typeof(obj_item_clothing_head_wizard_red)) as mob;
         polling = FALSE;
         if (chosen == null)
         {
-            to_chat(teacher, span_warning(I18n.T("Unable to reach your apprentice! You can either attack the spellbook with the contract to refund your points, or wait and try again later.")));
+            to_chat(teacher, span_warning(I18n.T(Tx.unable_to_reach_your_apprentice_you_can)));
             return;
         }
         if (QDELETED(this) || Dm.truthy(used))
@@ -109,7 +110,7 @@ public partial class obj_item_antag_spawner_slaughter_demon : obj_item_antag_spa
     {
         if (!Dm.truthy(is_station_level(user.z)))
         {
-            to_chat(user, span_warning(I18n.T("You should probably wait until you reach the station.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_should_probably_wait_until_you_reach)));
             return null;
         }
         if (Dm.truthy(used))
@@ -119,7 +120,7 @@ public partial class obj_item_antag_spawner_slaughter_demon : obj_item_antag_spa
             poll_time: 50, checked_target: this, alert_pic: demon_type, jump_target: this, role_name_text: demon_name) as mob;
         if (chosen == null)
         {
-            to_chat(user, span_warning(I18n.T("The bottle's contents usually pop and boil constantly, but right now they're eerily still and calm. Perhaps you should try again later.")));
+            to_chat(user, span_warning(I18n.T(Tx.the_bottles_contents_usually_pop_and_boi)));
             return null;
         }
         if (Dm.truthy(used) || QDELETED(this))

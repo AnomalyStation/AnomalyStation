@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_hazard_area;
 
 namespace Anomaly.Core.Tg;
 
@@ -76,7 +77,7 @@ public partial class datum_component_hazard_area : datum_component
     {
         if (Dm.truthy(check_area_hazardous(get_area(exit_ladder as atom))))
         {
-            entrance_ladder.balloon_alert(parent as mob, I18n.T("the path is too dangerous for you!"));
+            entrance_ladder.balloon_alert(parent as mob, I18n.T(Tx.the_path_is_too_dangerous_for_you));
             return LADDER_TRAVEL_BLOCK;
         }
         return null;
@@ -91,7 +92,7 @@ public partial class datum_component_hazard_area : datum_component
     {
         if (!Dm.truthy(check_area_hazardous(last_parent_area)))
             return null;
-        vehicle.balloon_alert(parent as mob, I18n.T("you slip and fall off!"));
+        vehicle.balloon_alert(parent as mob, I18n.T(Tx.you_slip_and_fall_off));
         if (isliving(parent)) // We don't know for certain if we are a mob/living subtype
         {
             var parent_living = (mob_living)parent;
@@ -165,7 +166,7 @@ public partial class datum_component_hazard_area : datum_component
             await parent_living.apply_status_effect(typeof(datum_status_effect_hazard_area));
             if (parent_living.buckled != null)
             {
-                parent_living.buckled.balloon_alert(parent as mob, I18n.T("you fall off!"));
+                parent_living.buckled.balloon_alert(parent as mob, I18n.T(Tx.you_fall_off));
                 await parent_living.buckled.unbuckle_mob(parent_living, force: TRUE);
             }
             return;
@@ -216,6 +217,6 @@ public partial class datum_status_effect_hazard_area : datum_status_effect
     // tg: code/datums/components/hazard_area.dm:167
     public override object get_examine_text(mob examiner = null)
     {
-        return span_notice(I18n.T("[] appear[] to be largely immobilized through unknown means.", owner.p_They(), owner.p_s()));
+        return span_notice(I18n.T(Tx.appear_to_be_largely_immobilized_through, owner.p_They(), owner.p_s()));
     }
 }

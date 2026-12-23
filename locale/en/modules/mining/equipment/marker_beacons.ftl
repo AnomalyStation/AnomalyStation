@@ -1,0 +1,10 @@
+use-in-hand-to-place-a-alt = Use in-hand to place a { $a1 }.{"\u000A"}Alt-click to select a color. Current color is { $a2 }.
+you-need-more-space-to-place-a = You need more space to place a { $a1 } here.
+there-is-already-a-here = There is already a { $a1 } here.
+you-activate-and-anchor-in-place = You activate and anchor { $a1 } { $a2 } in place.
+choose-a-color = Choose a color
+beacon-color = Beacon Color
+alt-click-to-select-a-color-current = Alt-click to select a color. Current color is { $a1 }.
+you-start-picking-up = You start picking { $a1 } up...
+looks-like-this-used-to-be-some = {"\u000A"}Looks like this used to be { $a1 } some time ago.
+is-disintegrated-by = { $a1 } is disintegrated by { $a2 }!

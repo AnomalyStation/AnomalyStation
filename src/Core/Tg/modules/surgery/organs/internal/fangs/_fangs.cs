@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_internal_fangs__fangs;
 
 namespace Anomaly.Core.Tg;
 
@@ -114,7 +115,7 @@ public partial class obj_item_organ_fangs_cat_cybernetic : obj_item_organ_fangs_
         object tongue_to_bite = owner;
         if (Dm.truthy(tongue_to_bite))
         {
-            to_chat(owner, span_danger(I18n.T("You bite down on your own tongue!")));
+            to_chat(owner, span_danger(I18n.T(Tx.you_bite_down_on_your_own_tongue)));
             await Dm.Call(tongue_to_bite, "apply_organ_damage", bite_high);
         }
         return dot;

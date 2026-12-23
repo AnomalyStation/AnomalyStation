@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_wounds_pierce;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,13 +28,13 @@ public partial class datum_wound_pierce : datum_wound
         switch (severity)
         {
             case WOUND_SEVERITY_TRIVIAL:
-                return span_danger(I18n.T("It's leaking blood from a small [].", LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name)));
+                return span_danger(I18n.T(Tx.its_leaking_blood_from_a_small, LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name)));
             case WOUND_SEVERITY_MODERATE:
-                return span_warning(I18n.T("It's leaking blood from a [].", LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name)));
+                return span_warning(I18n.T(Tx.its_leaking_blood_from_a, LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name)));
             case WOUND_SEVERITY_SEVERE:
-                return span_boldwarning(I18n.T("It's leaking blood from a serious []!", LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name)));
+                return span_boldwarning(I18n.T(Tx.its_leaking_blood_from_a_serious, LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name)));
             case WOUND_SEVERITY_CRITICAL:
-                return span_boldwarning(I18n.T("It's leaking blood from a major []!!", LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name)));
+                return span_boldwarning(I18n.T(Tx.its_leaking_blood_from_a_major, LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name)));
         }
         return null;
     }
@@ -53,7 +54,7 @@ public partial class datum_wound_pierce : datum_wound
     // tg: code/datums/wounds/pierce.dm:197
     public override object get_limb_examine_description()
     {
-        return span_warning(I18n.T("The flesh on this limb appears badly perforated."));
+        return span_warning(I18n.T(Tx.the_flesh_on_this_limb_appears_badly));
     }
 }
 
@@ -79,20 +80,20 @@ public partial class datum_wound_pierce_bleed : datum_wound_pierce
         float blood_bled = sqrt(Dm.num(wounding_dmg)) * internal_bleeding_coefficient * Dm.num(limb.get_splint_factor()) * Dm.num(pick(0.75f, 1, 1.25f, 1.5f));
         if (8 <= blood_bled && blood_bled <= 12)
             victim.visible_message(
-                span_smalldanger(I18n.T("Blood droplets fly from the hole in []'s [].", victim, limb.plaintext_zone)),
-                span_danger(I18n.T("You cough up a bit of blood from the blow to your [].", limb.plaintext_zone)),
+                span_smalldanger(I18n.T(Tx.blood_droplets_fly_from_the_hole_in, victim, limb.plaintext_zone)),
+                span_danger(I18n.T(Tx.you_cough_up_a_bit_of_blood, limb.plaintext_zone)),
                 vision_distance: COMBAT_MESSAGE_RANGE,
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
         else if (12 <= blood_bled && blood_bled <= 18)
             victim.visible_message(
-                span_smalldanger(I18n.T("A small stream of blood spurts from the hole in []'s []!", victim, limb.plaintext_zone)),
-                span_danger(I18n.T("You spit out a string of blood from the blow to your []!", limb.plaintext_zone)),
+                span_smalldanger(I18n.T(Tx.a_small_stream_of_blood_spurts_from, victim, limb.plaintext_zone)),
+                span_danger(I18n.T(Tx.you_spit_out_a_string_of_blood, limb.plaintext_zone)),
                 vision_distance: COMBAT_MESSAGE_RANGE,
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
         else if (18 <= blood_bled)
             victim.visible_message(
-                span_danger(I18n.T("A spray of blood streams from the gash in []'s []!", victim, limb.plaintext_zone)),
-                span_bolddanger(I18n.T("You choke up on a spray of blood from the blow to your []!", limb.plaintext_zone)),
+                span_danger(I18n.T(Tx.a_spray_of_blood_streams_from_the, victim, limb.plaintext_zone)),
+                span_bolddanger(I18n.T(Tx.you_choke_up_on_a_spray_of, limb.plaintext_zone)),
                 vision_distance: COMBAT_MESSAGE_RANGE,
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
         await victim.bleed(blood_bled);
@@ -130,7 +131,7 @@ public partial class datum_wound_pierce_bleed : datum_wound_pierce
                 if (QDELETED(this))
                     return;
                 if (SPT_PROB(2.5f, seconds_per_tick))
-                    to_chat(victim, span_notice(I18n.T("You feel the [] in your [] firming up from the cold!", LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name), limb.plaintext_zone)));
+                    to_chat(victim, span_notice(I18n.T(Tx.you_feel_the_in_your_firming_up, LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name), limb.plaintext_zone)));
             }
 
             if (HAS_TRAIT(victim, TRAIT_BLOOD_FOUNTAIN))
@@ -158,7 +159,7 @@ public partial class datum_wound_pierce_bleed : datum_wound_pierce
             blood_flow = WOUND_MAX_BLOODFLOW;
         if (Dm.num(blood_flow) <= 0 && !QDELETED(this))
         {
-            to_chat(victim, span_green(I18n.T("The holes on your [] have []!", limb.plaintext_zone, !Dm.truthy(limb.can_bleed()) ? I18n.T("healed up") : I18n.T("stopped bleeding"))));
+            to_chat(victim, span_green(I18n.T(Tx.the_holes_on_your_have, limb.plaintext_zone, !Dm.truthy(limb.can_bleed()) ? I18n.T(Tx.healed_up) : I18n.T(Tx.stopped_bleeding))));
             qdel(this);
         }
     }
@@ -208,10 +209,10 @@ public partial class datum_wound_pierce_bleed : datum_wound_pierce
         if (HAS_TRAIT(this, TRAIT_WOUND_SCANNED))
         {
             treatment_delay *= 0.5f;
-            user.visible_message(span_danger(I18n.T("[] begins expertly cauterizing []'s [] with []...", user, victim, limb.plaintext_zone, I)), span_warning(I18n.T("You begin cauterizing [] [] with [], keeping the holo-image indications in mind...", user == victim ? I18n.T("your") : I18n.T("[]'s", victim), limb.plaintext_zone, I)));
+            user.visible_message(span_danger(I18n.T(Tx.begins_expertly_cauterizing_s_with, user, victim, limb.plaintext_zone, I)), span_warning(I18n.T(Tx.you_begin_cauterizing_with_keeping_the_h, user == victim ? I18n.T(Tx.your) : I18n.T(Tx.s, victim), limb.plaintext_zone, I)));
         }
         else
-            user.visible_message(span_danger(I18n.T("[] begins cauterizing []'s [] with []...", user, victim, limb.plaintext_zone, I)), span_warning(I18n.T("You begin cauterizing [] [] with []...", user == victim ? I18n.T("your") : I18n.T("[]'s", victim), limb.plaintext_zone, I)));
+            user.visible_message(span_danger(I18n.T(Tx.begins_cauterizing_s_with, user, victim, limb.plaintext_zone, I)), span_warning(I18n.T(Tx.you_begin_cauterizing_with, user == victim ? I18n.T(Tx.your) : I18n.T(Tx.s, victim), limb.plaintext_zone, I)));
 
         playsound(user, Dm.resource("sound/items/handling/surgery/cautery1.ogg"), 75, TRUE);
 
@@ -220,8 +221,8 @@ public partial class datum_wound_pierce_bleed : datum_wound_pierce
 
         playsound(user, Dm.resource("sound/items/handling/surgery/cautery2.ogg"), 75, TRUE);
 
-        string bleeding_wording = (Dm.truthy(limb.can_bleed()) ? I18n.T("bleeding") : I18n.T("holes"));
-        user.visible_message(span_green(I18n.T("[] cauterizes some of the [] on [].", user, bleeding_wording, victim)), span_green(I18n.T("You cauterize some of the [] on [].", bleeding_wording, victim)));
+        string bleeding_wording = (Dm.truthy(limb.can_bleed()) ? I18n.T(Tx.bleeding) : I18n.T(Tx.holes));
+        user.visible_message(span_green(I18n.T(Tx.cauterizes_some_of_the_on, user, bleeding_wording, victim)), span_green(I18n.T(Tx.you_cauterize_some_of_the_on, bleeding_wording, victim)));
         await victim.apply_damage(2 + severity, BURN, limb, wound_bonus: CANT_WOUND);
         if (prob(30))
         {
@@ -244,8 +245,8 @@ public partial class datum_wound_pierce_bleed_moderate : datum_wound_pierce_blee
     {
         if (!Dm.truthy(limb.can_bleed()))
         {
-            examine_desc = I18n.T("has a small, torn hole");
-            occur_text = I18n.T("splits a small hole open");
+            examine_desc = I18n.T(Tx.has_a_small_torn_hole);
+            occur_text = I18n.T(Tx.splits_a_small_hole_open);
         }
     }
 }
@@ -270,8 +271,8 @@ public partial class datum_wound_pierce_bleed_moderate_projectile : datum_wound_
     {
         if (!Dm.truthy(limb.can_bleed()))
         {
-            examine_desc = I18n.T("has a small, circular hole");
-            occur_text = I18n.T("splits a small hole open");
+            examine_desc = I18n.T(Tx.has_a_small_circular_hole);
+            occur_text = I18n.T(Tx.splits_a_small_hole_open);
         }
     }
 }
@@ -295,7 +296,7 @@ public partial class datum_wound_pierce_bleed_severe : datum_wound_pierce_bleed
     public override void update_descriptions()
     {
         if (!Dm.truthy(limb.can_bleed()))
-            occur_text = I18n.T("tears a hole open");
+            occur_text = I18n.T(Tx.tears_a_hole_open);
     }
 }
 
@@ -336,7 +337,7 @@ public partial class datum_wound_pierce_bleed_severe_eye : datum_wound_pierce_bl
             return FALSE;
         object dot = await base.apply_wound(limb, silent, old_wound, smited, attack_direction, wound_source, replacing, __extra);
         this.right_side = Dm.num(right_side);
-        examine_desc = I18n.T("has its [] eye pierced clean through, blood spewing from the cavity", Dm.truthy(right_side) ? I18n.T("right") : I18n.T("left"));
+        examine_desc = I18n.T(Tx.has_its_eye_pierced_clean_through_blood, Dm.truthy(right_side) ? I18n.T(Tx.right) : I18n.T(Tx.left));
         RegisterSignal(limb, COMSIG_BODYPART_UPDATE_WOUND_OVERLAY, nameof(wound_overlay));
         await limb.update_part_wound_overlay();
         return dot;

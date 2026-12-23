@@ -1,0 +1,3 @@
+youre-already-a-chuunibyou = You're already a chuunibyou!
+you-just-cant-bring-yourself-to-read = You just can't bring yourself to read it... it's just not worth the cringe...
+youve-learned-how-to-cast-spells-in = You've learned how to cast spells in a more chuunibyou-like style!

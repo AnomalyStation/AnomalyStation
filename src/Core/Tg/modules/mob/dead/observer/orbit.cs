@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_dead_observer_orbit;
 
 namespace Anomaly.Core.Tg;
 
@@ -70,7 +71,7 @@ public partial class datum_orbit_menu : datum
             if ((ismob(poi) && !Dm.truthy(await SSpoints_of_interest.is_valid_poi(poi, Dm.@new<datum_callback>(this, nameof(validate_mob_poi)))))
                 || !Dm.truthy(await SSpoints_of_interest.is_valid_poi(poi)))
             {
-                to_chat(usr, span_notice(I18n.T("That point of interest is no longer valid.")));
+                to_chat(usr, span_notice(I18n.T(Tx.that_point_of_interest_is_no_longer)));
                 return TRUE;
             }
 
@@ -339,7 +340,7 @@ public partial class datum_orbit_menu : datum
         if (atom_poi is obj_machinery_power_supermatter_crystal crystal)
         {
             float integrity = round(Dm.num(crystal.get_integrity_percent()));
-            misc["extra"] = I18n.T("Integrity: []%", integrity);
+            misc["extra"] = I18n.T(Tx.integrity, integrity);
 
             if (integrity < 10)
                 critical = TRUE;
@@ -352,7 +353,7 @@ public partial class datum_orbit_menu : datum
         {
             if (Dm.truthy(bomb.timing))
             {
-                misc["extra"] = I18n.T("Timer: []s", bomb.countdown?.displayed_text);
+                misc["extra"] = I18n.T(Tx.timer_s, bomb.countdown?.displayed_text);
                 critical = TRUE;
             }
 
@@ -363,7 +364,7 @@ public partial class datum_orbit_menu : datum
         if (atom_poi is obj_item_disk_nuclear disk)
         {
             mob holder = (disk.pulledby is var or__1 && Dm.truthy(or__1) ? or__1 : get(disk, typeof(mob))) as mob;
-            misc["extra"] = I18n.T("Location: []", holder?.real_name is var or__2 && Dm.truthy(or__2) ? or__2 : I18n.T("Unsecured"));
+            misc["extra"] = I18n.T(Tx.location, holder?.real_name is var or__2 && Dm.truthy(or__2) ? or__2 : I18n.T(Tx.unsecured));
 
             return Dm.list(misc, critical);
         }
@@ -371,7 +372,7 @@ public partial class datum_orbit_menu : datum
         // Display singuloths if they exist
         if (atom_poi is obj_singularity singulo)
         {
-            misc["extra"] = I18n.T("Energy: []", round(singulo.energy));
+            misc["extra"] = I18n.T(Tx.energy, round(singulo.energy));
 
             if (singulo.current_size > 2)
                 critical = TRUE;

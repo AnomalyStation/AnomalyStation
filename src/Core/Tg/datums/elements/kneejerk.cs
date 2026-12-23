@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_kneejerk;
 
 namespace Anomaly.Core.Tg;
 
@@ -67,8 +68,8 @@ public partial class datum_element_kneejerk : datum_element
             return;
 
         await user.do_attack_animation(target);
-        target.visible_message(span_warning(I18n.T("[] gently taps []'s knee with [].", user, target, item)),
-            span_userdanger(I18n.T("[] taps your knee with [].", user, item)));
+        target.visible_message(span_warning(I18n.T(Tx.gently_taps_s_knee_with, user, target, item)),
+            span_userdanger(I18n.T(Tx.taps_your_knee_with, user, item)));
 
         if (target.stat == DEAD) //dead men have no reflexes!
             return;
@@ -81,22 +82,22 @@ public partial class datum_element_kneejerk : datum_element
         if (target_brain_damage < BRAIN_DAMAGE_MILD) //a healthy brain produces a normal reaction
         {
             playsound(target, Dm.resource("sound/items/weapons/punchmiss.ogg"), 25, TRUE, -1);
-            target.visible_message(span_danger(I18n.T("[]'s leg kicks out sharply!", target)),
-                span_danger(I18n.T("Your leg kicks out sharply!")));
+            target.visible_message(span_danger(I18n.T(Tx.s_leg_kicks_out_sharply, target)),
+                span_danger(I18n.T(Tx.your_leg_kicks_out_sharply)));
         }
 
         else if (target_brain_damage < BRAIN_DAMAGE_SEVERE) //a mildly damaged brain produces a delayed reaction
         {
             playsound(target, Dm.resource("sound/items/weapons/punchmiss.ogg"), 15, TRUE, -1);
-            target.visible_message(span_danger(I18n.T("After a moment, []'s leg kicks out sharply!", target)),
-                span_danger(I18n.T("After a moment, your leg kicks out sharply!")));
+            target.visible_message(span_danger(I18n.T(Tx.after_a_moment_s_leg_kicks_out, target)),
+                span_danger(I18n.T(Tx.after_a_moment_your_leg_kicks_out)));
         }
 
         else if (target_brain_damage < BRAIN_DAMAGE_DEATH) //a severely damaged brain produces a delayed + weaker reaction
         {
             playsound(target, Dm.resource("sound/items/weapons/punchmiss.ogg"), 5, TRUE, -1);
-            target.visible_message(span_danger(I18n.T("After a moment, []'s leg kicks out weakly!", target)),
-                span_danger(I18n.T("After a moment, your leg kicks out weakly!")));
+            target.visible_message(span_danger(I18n.T(Tx.after_a_moment_s_leg_kicks_out_2, target)),
+                span_danger(I18n.T(Tx.after_a_moment_your_leg_kicks_out_2)));
         }
 
         return;

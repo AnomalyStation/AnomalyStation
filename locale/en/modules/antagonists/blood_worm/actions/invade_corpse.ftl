@@ -1,0 +1,9 @@
+too-far-away = too far away!
+cant-reach = can't reach!
+starts-entering = \The { $a1 } starts entering \the { $a2 }!
+you-start-entering = You start entering \the { $a1 }.
+you-hear-squeezing = You hear squeezing.
+already-a-host = already a host!
+still-alive = still alive!
+no-blood = no blood!
+not-enough-blood-for-control = not enough blood for control!

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_dresser;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,11 +19,11 @@ public partial class obj_structure_dresser : obj_structure
     // tg: code/game/objects/structures/dresser.dm:11
     public override async DmTask<object> wrench_act(mob_living user = null, obj_item tool = null)
     {
-        to_chat(user, span_notice(Dm.truthy(anchored) ? I18n.T("You begin to unwrench [].", this) : I18n.T("You begin to wrench [].", this)));
+        to_chat(user, span_notice(Dm.truthy(anchored) ? I18n.T(Tx.you_begin_to_unwrench, this) : I18n.T(Tx.you_begin_to_wrench, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 20, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
 
-        to_chat(user, span_notice(Dm.truthy(anchored) ? I18n.T("You successfully unwrench [].", this) : I18n.T("You successfully wrench [].", this)));
+        to_chat(user, span_notice(Dm.truthy(anchored) ? I18n.T(Tx.you_successfully_unwrench, this) : I18n.T(Tx.you_successfully_wrench, this)));
         await set_anchored(!Dm.truthy(anchored) ? TRUE : FALSE);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -46,11 +47,11 @@ public partial class obj_structure_dresser : obj_structure
             return dot;
         if (HAS_TRAIT(dressing_human, TRAIT_NO_UNDERWEAR))
         {
-            to_chat(dressing_human, span_warning(I18n.T("You are not capable of wearing underwear.")));
+            to_chat(dressing_human, span_warning(I18n.T(Tx.you_are_not_capable_of_wearing_underwear)));
             return dot;
         }
 
-        object choice = await tgui_input_list(user, I18n.T("Underwear, Undershirt, or Socks?"), I18n.T("Changing"), Dm.list("Underwear", "Underwear Color", "Undershirt", "Socks"));
+        object choice = await tgui_input_list(user, I18n.T(Tx.underwear_undershirt_or_socks), I18n.T(Tx.changing), Dm.list("Underwear", "Underwear Color", "Undershirt", "Socks"));
         if (choice == null)
             return dot;
 
@@ -60,28 +61,28 @@ public partial class obj_structure_dresser : obj_structure
         {
             case "Underwear":
             {
-                object new_undies = await tgui_input_list(user, I18n.T("Select your underwear"), I18n.T("Changing"), SSaccessories.underwear_list);
+                object new_undies = await tgui_input_list(user, I18n.T(Tx.select_your_underwear), I18n.T(Tx.changing), SSaccessories.underwear_list);
                 if (Dm.truthy(new_undies))
                     dressing_human.underwear = Dm.str(new_undies);
                 break;
             }
             case "Underwear Color":
             {
-                object new_underwear_color = await tgui_color_picker(dressing_human, I18n.T("Choose your underwear color"), I18n.T("Underwear Color"), dressing_human.underwear_color);
+                object new_underwear_color = await tgui_color_picker(dressing_human, I18n.T(Tx.choose_your_underwear_color), I18n.T(Tx.underwear_color), dressing_human.underwear_color);
                 if (Dm.truthy(new_underwear_color))
                     dressing_human.underwear_color = Dm.str(sanitize_hexcolor(new_underwear_color));
                 break;
             }
             case "Undershirt":
             {
-                object new_undershirt = await tgui_input_list(user, I18n.T("Select your undershirt"), I18n.T("Changing"), SSaccessories.undershirt_list);
+                object new_undershirt = await tgui_input_list(user, I18n.T(Tx.select_your_undershirt), I18n.T(Tx.changing), SSaccessories.undershirt_list);
                 if (Dm.truthy(new_undershirt))
                     dressing_human.undershirt = Dm.str(new_undershirt);
                 break;
             }
             case "Socks":
             {
-                object new_socks = await tgui_input_list(user, I18n.T("Select your socks"), I18n.T("Changing"), SSaccessories.socks_list);
+                object new_socks = await tgui_input_list(user, I18n.T(Tx.select_your_socks), I18n.T(Tx.changing), SSaccessories.socks_list);
                 if (Dm.truthy(new_socks))
                     dressing_human.socks = Dm.str(new_socks);
                 break;

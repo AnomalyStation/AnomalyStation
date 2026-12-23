@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_effect_system_fluid_spread_effects_smoke;
 
 namespace Anomaly.Core.Tg;
 
@@ -379,7 +380,7 @@ public partial class datum_effect_system_fluid_spread_smoke_freezing : datum_eff
                 {
                     comp.welded = TRUE;
                     comp.update_appearance();
-                    comp.visible_message(span_danger(I18n.T("[] is frozen shut!", comp)));
+                    comp.visible_message(span_danger(I18n.T(Tx.is_frozen_shut, comp)));
                 }
             }
         }

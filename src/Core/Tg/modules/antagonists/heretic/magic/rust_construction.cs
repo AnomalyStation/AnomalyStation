@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_rust_construction;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,14 +27,14 @@ public partial class datum_action_cooldown_spell_pointed_rust_construction : dat
     {
         if (!isturf(cast_on))
         {
-            cast_on.balloon_alert(owner, I18n.T("not a wall or floor!"));
+            cast_on.balloon_alert(owner, I18n.T(Tx.not_a_wall_or_floor));
             return FALSE;
         }
 
         if (!HAS_TRAIT(cast_on, TRAIT_RUSTY))
         {
             if (owner != null)
-                cast_on.balloon_alert(owner, I18n.T("not rusted!"));
+                cast_on.balloon_alert(owner, I18n.T(Tx.not_rusted));
             return FALSE;
         }
 
@@ -49,8 +50,8 @@ public partial class datum_action_cooldown_spell_pointed_rust_construction : dat
             return dot;
 
         var living_owner = (mob_living)owner;
-        invocation = span_danger(I18n.T("<b>[]</b> drags [] hand[] upwards as a wall of rust rises out of []!", owner, owner.p_their(), living_owner.usable_hands == 1 ? "" : "s", cast_on));
-        invocation_self_message = span_notice(I18n.T("You drag [] upwards as a wall of rust rises out of [].", living_owner.usable_hands == 1 ? "a hand" : "your hands", cast_on));
+        invocation = span_danger(I18n.T(Tx.drags_hand_upwards_as_a_wall_of, owner, owner.p_their(), living_owner.usable_hands == 1 ? "" : "s", cast_on));
+        invocation_self_message = span_notice(I18n.T(Tx.you_drag_upwards_as_a_wall_of, living_owner.usable_hands == 1 ? "a hand" : "your hands", cast_on));
         return dot;
     }
 
@@ -59,12 +60,12 @@ public partial class datum_action_cooldown_spell_pointed_rust_construction : dat
     {
         object dot = await base.cast(cast_on);
         var target_turf = (turf)cast_on;
-        string rises_message = I18n.T("rises out of []", target_turf);
+        string rises_message = I18n.T(Tx.rises_out_of, target_turf);
 
         // If we casted at a wall we'll try to rust it. In the case of an enchanted wall it'll deconstruct it
         if (isclosedturf(target_turf))
         {
-            target_turf.visible_message(span_warning(I18n.T("The [] quakes as the rust causes it to crumble!", target_turf)));
+            target_turf.visible_message(span_warning(I18n.T(Tx.the_quakes_as_the_rust_causes_it, target_turf)));
             var owner_living = owner as mob_living;
             if (owner_living != null)
                 await owner_living.do_rust_heretic_act(target_turf);
@@ -83,7 +84,7 @@ public partial class datum_action_cooldown_spell_pointed_rust_construction : dat
 
         playsound(new_wall, Dm.resource("sound/effects/constructform.ogg"), 50, TRUE);
         await new_wall.rust_heretic_act();
-        new_wall.name = I18n.T("enchanted []", new_wall.name);
+        new_wall.name = I18n.T(Tx.enchanted, new_wall.name);
         await new_wall.AddComponent(typeof(datum_component_torn_wall));
         new_wall.hardness = 60;
         new_wall.sheet_amount = 0;
@@ -103,14 +104,14 @@ public partial class datum_action_cooldown_spell_pointed_rust_construction : dat
             if (IS_HERETIC_OR_MONSTER(living_mob) || living_mob == owner)
             {
                 living_mob.visible_message(
-                    span_warning(I18n.T("A [] [] and pushes along []!", new_wall, rises_message, living_mob)),
-                    span_notice(I18n.T("A [] [] beneath your feet and pushes you along!", new_wall, rises_message)));
+                    span_warning(I18n.T(Tx.a_and_pushes_along, new_wall, rises_message, living_mob)),
+                    span_notice(I18n.T(Tx.a_beneath_your_feet_and_pushes_you, new_wall, rises_message)));
             }
             else
             {
                 living_mob.visible_message(
-                    span_warning(I18n.T("A [] [] and slams into []!", new_wall, rises_message, living_mob)),
-                    span_userdanger(I18n.T("A [] [] beneath your feet and slams into you!", new_wall, rises_message)));
+                    span_warning(I18n.T(Tx.a_and_slams_into, new_wall, rises_message, living_mob)),
+                    span_userdanger(I18n.T(Tx.a_beneath_your_feet_and_slams_into, new_wall, rises_message)));
                 await living_mob.apply_damage(10, BRUTE, wound_bonus: 10);
                 await living_mob.Knockdown(5 * SECONDS);
             }
@@ -138,7 +139,7 @@ public partial class datum_action_cooldown_spell_pointed_rust_construction : dat
         }
 
         if (!message_shown)
-            new_wall.visible_message(span_warning(I18n.T("A [] []!", new_wall, rises_message)));
+            new_wall.visible_message(span_warning(I18n.T(Tx.a, new_wall, rises_message)));
         return dot;
     }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_multiz;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,8 +28,8 @@ public partial class obj_structure_cable_multilayer_multiz : obj_structure_cable
     {
         object dot = await base.examine(user, __extra);
         turf T = get_turf(this);
-        Dm.append(ref dot, span_notice(I18n.T("[] hub UP.", Dm.locate<obj_structure_cable_multilayer_multiz>(GET_TURF_BELOW(T)) != null ? I18n.T("Detected") : I18n.T("Undetected"))));
-        Dm.append(ref dot, span_notice(I18n.T("[] hub DOWN.", Dm.locate<obj_structure_cable_multilayer_multiz>(GET_TURF_ABOVE(T)) != null ? I18n.T("Detected") : I18n.T("Undetected"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.hub_up, Dm.locate<obj_structure_cable_multilayer_multiz>(GET_TURF_BELOW(T)) != null ? I18n.T(Tx.detected) : I18n.T(Tx.undetected))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.hub_down, Dm.locate<obj_structure_cable_multilayer_multiz>(GET_TURF_ABOVE(T)) != null ? I18n.T(Tx.detected) : I18n.T(Tx.undetected))));
         return dot;
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_actions_items_stealth_box;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,7 +33,7 @@ public partial class datum_action_item_action_agent_box : datum_action_item_acti
         //Box closing from here on out.
         if (!isturf(owner.loc)) //Don't let the player use this to escape mechs/welded closets.
         {
-            to_chat(owner, span_warning(I18n.T("You need more space to activate this implant!")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_need_more_space_to_activate_this)));
             return FALSE;
         }
         if (!(box_cooldown <= world.time)) // COOLDOWN_FINISHED (__DEFINES/cooldowns.dm:113), inline (rules 11.1 (a))
@@ -70,7 +71,7 @@ public partial class datum_action_item_action_agent_box : datum_action_item_acti
 
         owner.playsound_local(box, Dm.resource("sound/misc/box_deploy.ogg"), 50, TRUE);
         Waiting.NoSleep(box.open());
-        owner.visible_message(span_suicide(I18n.T("[] falls out of []! It looks like [] committed suicide!", owner, box, owner.p_they())));
+        owner.visible_message(span_suicide(I18n.T(Tx.falls_out_of_it_looks_like_committed, owner, box, owner.p_they())));
         Waiting.NoSleep(owner.throw_at(get_turf(owner)));
         if (isliving(owner))
             ((mob_living)owner).suicide_log();

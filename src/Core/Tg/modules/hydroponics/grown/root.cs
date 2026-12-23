@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_grown_root;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,12 +28,12 @@ public partial class obj_item_food_grown_carrotlike : obj_item_food_grown
         if (prob(sword_chance))
         {
             blade = Dm.@new(blade_type) as obj_item;
-            to_chat(user, span_notice(I18n.T("You sharpen \\the [] into a [] with [].", this, blade_string, tool)));
+            to_chat(user, span_notice(I18n.T(Tx.you_sharpen_into_a_with, this, blade_string, tool)));
         }
         else
         {
             blade = Dm.@new(shiv_type) as obj_item;
-            to_chat(user, span_notice(I18n.T("You sharpen \\the [] into a shiv with [].", this, tool)));
+            to_chat(user, span_notice(I18n.T(Tx.you_sharpen_into_a_shiv_with, this, tool)));
         }
         await remove_item_from_storage(user);
         qdel(this);

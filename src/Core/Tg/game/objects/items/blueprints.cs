@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_blueprints;
 
 namespace Anomaly.Core.Tg;
 
@@ -79,13 +80,13 @@ public partial class obj_item_blueprints : obj_item
         DmList data = Dm.list();
         object sw__1 = get_area_type(user);
         if (Dm.eq(sw__1, AREA_OUTDOORS))
-            data["area_notice"] = I18n.T("You are in unclaimed territory.");
+            data["area_notice"] = I18n.T(Tx.you_are_in_unclaimed_territory);
         else if (Dm.eq(sw__1, AREA_SPECIAL))
-            data["area_notice"] = I18n.T("This area has no notes.");
+            data["area_notice"] = I18n.T(Tx.this_area_has_no_notes);
         else
         {
             area current_area = get_area(user) as area;
-            data["area_notice"] = I18n.T("You are now in \\the []", current_area.name);
+            data["area_notice"] = I18n.T(Tx.you_are_now_in, current_area.name);
         }
         area area_inside_of = get_area(user) as area;
         data["area_name"] = html_encode(area_inside_of.name);
@@ -191,12 +192,12 @@ public partial class obj_item_blueprints : obj_item
             }
             case "view_blueprints":
                 playsound(this, Dm.resource("sound/items/paper_flip.ogg"), 40, TRUE);
-                user.balloon_alert_to_viewers(I18n.T("flips blueprints over"));
+                user.balloon_alert_to_viewers(I18n.T(Tx.flips_blueprints_over));
                 set_viewer(user);
                 break;
             case "hide_blueprints":
                 playsound(this, Dm.resource("sound/items/paper_flip.ogg"), 40, TRUE);
-                user.balloon_alert_to_viewers(I18n.T("flips blueprints over"));
+                user.balloon_alert_to_viewers(I18n.T(Tx.flips_blueprints_over));
                 clear_viewer();
                 break;
             case "refresh":
@@ -275,12 +276,12 @@ public partial class obj_item_blueprints : obj_item
     {
         area area_editing = get_area(this) as area;
         string prevname = Dm.text("[]", area_editing.name);
-        object new_name = await tgui_input_text(user, I18n.T("New area name"), I18n.T("Area Creation"), max_length: MAX_NAME_LEN);
+        object new_name = await tgui_input_text(user, I18n.T(Tx.new_area_name), I18n.T(Tx.area_creation), max_length: MAX_NAME_LEN);
         if (new_name == null || !Dm.truthy(Dm.length(new_name)) || Dm.eq(new_name, prevname))
             return null;
 
         rename_area(area_editing, new_name);
-        user.balloon_alert(user, I18n.T("area renamed to []", new_name));
+        user.balloon_alert(user, I18n.T(Tx.area_renamed_to, new_name));
         user.log_message(Dm.text("has renamed [] to []", prevname, new_name), LOG_GAME);
         return TRUE;
     }

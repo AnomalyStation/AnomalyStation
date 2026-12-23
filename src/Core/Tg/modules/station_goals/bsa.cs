@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_station_goals_bsa;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,11 +28,11 @@ public partial class datum_station_goal_bluespace_cannon : datum_station_goal
     public override object get_report()
     {
         return Dm.list(
-            I18n.T("Our military presence is inadequate in your sector."),
-            I18n.T("We need you to construct BSA-[] Artillery position aboard your station.", rand(1, 99)),
+            I18n.T(Tx.our_military_presence_is_inadequate_in_y),
+            I18n.T(Tx.we_need_you_to_construct_bsa_artillery, rand(1, 99)),
             "",
-            I18n.T("Base parts are available for shipping via cargo."),
-            I18n.T("<i>- Nanotrasen Naval Command</i>")
+            I18n.T(Tx.base_parts_are_available_for_shipping_vi),
+            I18n.T(Tx.nanotrasen_naval_command)
         ).Join("\n");
     }
 
@@ -91,7 +92,7 @@ public partial class obj_machinery_bsa_back : obj_machinery_bsa
     {
         var M = tool as obj_item_multitool; // tg's obj/item/multitool/M (rules 3.3)
         M.set_buffer(this);
-        balloon_alert(user, I18n.T("saved to multitool buffer"));
+        balloon_alert(user, I18n.T(Tx.saved_to_multitool_buffer));
         return ITEM_INTERACT_SUCCESS;
     }
 }
@@ -112,7 +113,7 @@ public partial class obj_machinery_bsa_front : obj_machinery_bsa
     {
         var M = tool as obj_item_multitool; // tg's obj/item/multitool/M (rules 3.3)
         M.set_buffer(this);
-        balloon_alert(user, I18n.T("saved to multitool buffer"));
+        balloon_alert(user, I18n.T(Tx.saved_to_multitool_buffer));
         return ITEM_INTERACT_SUCCESS;
     }
 }
@@ -137,14 +138,14 @@ public partial class obj_machinery_bsa_middle : obj_machinery_bsa
         if (multitool.buffer is obj_machinery_bsa_back)
         {
             back_ref = WEAKREF(multitool.buffer) as datum_weakref;
-            to_chat(user, span_notice(I18n.T("You link [] with [].", this, multitool.buffer)));
+            to_chat(user, span_notice(I18n.T(Tx.you_link_with, this, multitool.buffer)));
             multitool.set_buffer(null);
             return ITEM_INTERACT_SUCCESS;
         }
         else if (multitool.buffer is obj_machinery_bsa_front)
         {
             front_ref = WEAKREF(multitool.buffer) as datum_weakref;
-            to_chat(user, span_notice(I18n.T("You link [] with [].", this, multitool.buffer)));
+            to_chat(user, span_notice(I18n.T(Tx.you_link_with, this, multitool.buffer)));
             multitool.set_buffer(null);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -157,13 +158,13 @@ public partial class obj_machinery_bsa_middle : obj_machinery_bsa
         var front = front_ref?.resolve() as obj_machinery_bsa_front;
         var back = back_ref?.resolve() as obj_machinery_bsa_back;
         if (front == null || back == null)
-            return I18n.T("No linked parts detected!");
+            return I18n.T(Tx.no_linked_parts_detected);
         if (!Dm.truthy(front.anchored) || !Dm.truthy(back.anchored) || !Dm.truthy(anchored))
-            return I18n.T("Linked parts unwrenched!");
+            return I18n.T(Tx.linked_parts_unwrenched);
         if (front.y != y || back.y != y || !(front.x > x && back.x < x || front.x < x && back.x > x) || front.z != z || back.z != z)
-            return I18n.T("Parts misaligned!");
+            return I18n.T(Tx.parts_misaligned);
         if (!Dm.truthy(has_space()))
-            return I18n.T("Not enough free space!");
+            return I18n.T(Tx.not_enough_free_space);
         return null;
     }
 
@@ -349,9 +350,9 @@ public partial class obj_machinery_bsa_full : obj_machinery_bsa
         Dm.@new<obj_effect_temp_visual_bsa_splash>(point, dir);
 
         notify_ghosts(
-            I18n.T("The Bluespace Artillery has been fired!"),
+            I18n.T(Tx.the_bluespace_artillery_has_been_fired),
             source: bullseye,
-            header: I18n.T("KABOOM!"));
+            header: I18n.T(Tx.kaboom));
 
         if (blocker == null)
         {
@@ -468,7 +469,7 @@ public partial class obj_machinery_computer_bsa_control : obj_machinery_computer
                 if (Dm.truthy(await cannon.use_energy(cannon.power_used_per_shot, force: FALSE)))
                     await fire(ui.user);
                 else
-                    to_chat(ui.user, span_warning(I18n.T("Insufficient power!")));
+                    to_chat(ui.user, span_warning(I18n.T(Tx.insufficient_power)));
                 dot = TRUE;
                 break;
             }
@@ -496,7 +497,7 @@ public partial class obj_machinery_computer_bsa_control : obj_machinery_computer
         DmList options = gps_locators;
         if (Dm.truthy(area_aim))
             Dm.append(ref options, GLOB.teleportlocs);
-        object victim = await tgui_input_list(user, I18n.T("Select target"), I18n.T("Artillery Targeting"), options);
+        object victim = await tgui_input_list(user, I18n.T(Tx.select_target), I18n.T(Tx.artillery_targeting), options);
         if (victim == null)
             return;
         if (options[victim] == null)
@@ -539,12 +540,12 @@ public partial class obj_machinery_computer_bsa_control : obj_machinery_computer
         var cannon = cannon_ref?.resolve() as obj_machinery_bsa_full;
         if (cannon == null)
         {
-            notice = I18n.T("No Cannon Exists!");
+            notice = I18n.T(Tx.no_cannon_exists);
             return;
         }
         if (Dm.truthy(cannon.machine_stat))
         {
-            notice = I18n.T("Cannon unpowered!");
+            notice = I18n.T(Tx.cannon_unpowered);
             return;
         }
         notice = null;
@@ -560,7 +561,7 @@ public partial class obj_machinery_computer_bsa_control : obj_machinery_computer
         var centerpiece = Dm.locate<obj_machinery_bsa_middle>(range(7));
         if (centerpiece == null)
         {
-            notice = I18n.T("No BSA parts detected nearby.");
+            notice = I18n.T(Tx.no_bsa_parts_detected_nearby);
             return null;
         }
         notice = centerpiece.check_completion();
@@ -618,12 +619,12 @@ public partial class obj_machinery_computer_bsa_control : obj_machinery_computer
         // These checks must only occur after visualization.
         if (visualization_center != get_turf(centerpiece))
         {
-            notice = I18n.T("The BSA has been moved mid-deployment.");
+            notice = I18n.T(Tx.the_bsa_has_been_moved_mid_deployment);
             return null;
         }
         if (visualization_front != get_turf(centerpiece.front_ref?.resolve() as atom))
         {
-            notice = I18n.T("The BSA has been rotated mid-deployment.");
+            notice = I18n.T(Tx.the_bsa_has_been_rotated_mid_deployment);
             return null;
         }
 
@@ -646,8 +647,8 @@ public partial class obj_machinery_computer_bsa_control : obj_machinery_computer
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
         obj_flags = Dm.num(Dm.bitor(obj_flags, EMAGGED));
-        balloon_alert(user, I18n.T("rigged to explode"));
-        to_chat(user, span_warning(I18n.T("You emag [] and hear the focusing crystal short out. You get the feeling it wouldn't be wise to stand near [] when the BSA fires...", this, this)));
+        balloon_alert(user, I18n.T(Tx.rigged_to_explode));
+        to_chat(user, span_warning(I18n.T(Tx.you_emag_and_hear_the_focusing_crystal, this, this)));
         return TRUE;
     }
 }

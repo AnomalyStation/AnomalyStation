@@ -1,0 +1,9 @@
+it-is-open-will-cleave-enemies-in = It is open, will cleave enemies in a wide arc and deal additional damage to fauna.
+it-is-closed-and-can-be-used = It is closed, and can be used for rapid consecutive attacks that cause fauna to bleed.
+both-modes-will-build-up-existing-bleed = Both modes will build up existing bleed effects, doing a burst of high damage if the bleed is built up high enough.
+transforming-it-immediately-after-an-att = Transforming it immediately after an attack causes the next attack to come out faster.
+is-closing-on-neck-it-looks-like = { $a1 } is closing { $a2 } on { $a3 } neck! It looks like { $a4 } trying to commit suicide!
+is-opening-into-chest-it-looks-like = { $a1 } is opening { $a2 } into { $a3 } chest! It looks like { $a4 } trying to commit suicide!
+opened = opened { $a1 }
+closed = closed { $a1 }
+cutting-trophy = cutting trophy...

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_spawn_ghost_roles_space_roles;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_oldstation : obj_effe
         if (!Dm.truthy(dot))
             return dot;
         notify_ghosts(
-            I18n.T("Someone just woke up on Charlie Station! Why not join them and help out?"),
+            I18n.T(Tx.someone_just_woke_up_on_charlie_station),
             source: dot as atom, //the spawned mob
             header: "Join in, help out!",
             click_interact: TRUE,
@@ -71,7 +72,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_syndicate_battlecruis
         if (!Dm.@in(user.ckey, antag_team.players_spawned))
             return TRUE;
         if (!Dm.truthy(silent))
-            to_chat(user, span_boldwarning(I18n.T("You have already used up your chance to roll as Battlecruiser.")));
+            to_chat(user, span_boldwarning(I18n.T(Tx.you_have_already_used_up_your_chance)));
         return FALSE;
     }
 

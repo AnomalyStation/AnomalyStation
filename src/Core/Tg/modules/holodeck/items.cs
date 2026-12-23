@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_holodeck_items;
 
 namespace Anomaly.Core.Tg;
 
@@ -66,7 +67,7 @@ public partial class obj_item_toy_dodgeball : obj_item_toy
             if (prob(5))
             {
                 Waiting.NoSleep(M.Paralyze(60));
-                visible_message(span_danger(I18n.T("[] is knocked right off [] feet!", M, M.p_their())));
+                visible_message(span_danger(I18n.T(Tx.is_knocked_right_off_feet, M, M.p_their())));
             }
         }
         return null;
@@ -83,21 +84,21 @@ public partial class obj_machinery_readybutton : obj_machinery
     // tg: code/modules/holodeck/items.dm:89
     public override DmTask<object> attack_ai(mob user = null)
     {
-        to_chat(user, span_warning(I18n.T("The station AI is not to interact with these devices!")));
+        to_chat(user, span_warning(I18n.T(Tx.the_station_ai_is_not_to_interact)));
         return DmTask<object>.FromResult(null);
     }
 
     // tg: code/modules/holodeck/items.dm:93
     public override async DmTask<object> attack_paw(mob user = null, DmList modifiers = null)
     {
-        to_chat(user, span_warning(I18n.T("You are too primitive to use this device!")));
+        to_chat(user, span_warning(I18n.T(Tx.you_are_too_primitive_to_use_this)));
         return null;
     }
 
     // tg: code/modules/holodeck/items.dm:97
     public override DmTask<object> attackby(obj_item attacking_item = null, mob user = null, DmList modifiers = null, DmList attack_modifiers = null)
     {
-        to_chat(user, span_warning(I18n.T("The device is a solid button, there's nothing you can do with it!")));
+        to_chat(user, span_warning(I18n.T(Tx.the_device_is_a_solid_button_theres)));
         return DmTask<object>.FromResult(null);
     }
 
@@ -109,7 +110,7 @@ public partial class obj_machinery_readybutton : obj_machinery
             return dot;
         if (Dm.truthy(Dm.bitand(machine_stat, Dm.bitor(NOPOWER, BROKEN))))
         {
-            to_chat(user, span_warning(I18n.T("This device is not powered!")));
+            to_chat(user, span_warning(I18n.T(Tx.this_device_is_not_powered)));
             return dot;
         }
 
@@ -122,7 +123,7 @@ public partial class obj_machinery_readybutton : obj_machinery
 
         if (Dm.truthy(eventstarted))
         {
-            to_chat(usr, span_warning(I18n.T("The event has already begun!")));
+            to_chat(usr, span_warning(I18n.T(Tx.the_event_has_already_begun)));
             return dot;
         }
 
@@ -178,7 +179,7 @@ public partial class obj_machinery_readybutton : obj_machinery
                 }
 
                 foreach (mob contestant in Dm.each<mob>(area_turf))
-                    to_chat(contestant, span_userdanger(I18n.T("FIGHT!")));
+                    to_chat(contestant, span_userdanger(I18n.T(Tx.fight)));
             }
         }
     }

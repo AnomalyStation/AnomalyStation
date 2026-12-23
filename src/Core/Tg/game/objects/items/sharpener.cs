@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_sharpener;
 
 namespace Anomaly.Core.Tg;
 
@@ -17,22 +18,22 @@ public partial class obj_item_sharpener : obj_item
     {
         if (uses == 0)
         {
-            to_chat(user, span_warning(I18n.T("The sharpening block is too worn to use again!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_sharpening_block_is_too_worn_to)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (tool.force >= max || tool.throwforce >= max) //So the whetstone never reduces force or throw_force
         {
-            to_chat(user, span_warning(I18n.T("[] is much too powerful to sharpen further!", tool)));
+            to_chat(user, span_warning(I18n.T(Tx.is_much_too_powerful_to_sharpen_further, tool)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(requires_sharpness) && !Dm.truthy(tool.get_sharpness()))
         {
-            to_chat(user, span_warning(I18n.T("You can only sharpen items that are already sharp, such as knives!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_can_only_sharpen_items_that_are)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(is_type_in_list(tool, Dm.list(typeof(obj_item_melee_energy), typeof(obj_item_dualsaber))))) //You can't sharpen the photons in energy meelee weapons
         {
-            to_chat(user, span_warning(I18n.T("You don't think \\the [] will be the thing getting modified if you use it on \\the []!", tool, this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_think_will_be_the_thing, tool, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -40,17 +41,17 @@ public partial class obj_item_sharpener : obj_item
         object signal_out = (!Dm.truthy(tool._listen_lookup?[COMSIG_ITEM_SHARPEN_ACT]) ? (object)NONE : tool._SendSignal(COMSIG_ITEM_SHARPEN_ACT, Dm.list(tool, increment, max))); //Stores the bitflags returned by SEND_SIGNAL
         if (Dm.truthy(Dm.bitand(signal_out, COMPONENT_BLOCK_SHARPEN_MAXED))) //If the item's components enforce more limits on maximum power from sharpening,  we fail
         {
-            to_chat(user, span_warning(I18n.T("[] is much too powerful to sharpen further!", tool)));
+            to_chat(user, span_warning(I18n.T(Tx.is_much_too_powerful_to_sharpen_further, tool)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(Dm.bitand(signal_out, COMPONENT_BLOCK_SHARPEN_BLOCKED)))
         {
-            to_chat(user, span_warning(I18n.T("[] is not able to be sharpened right now!", tool)));
+            to_chat(user, span_warning(I18n.T(Tx.is_not_able_to_be_sharpened_right, tool)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(Dm.bitand(signal_out, COMPONENT_BLOCK_SHARPEN_ALREADY)) || (tool.force > Dm.num(Dm.initial(tool, "force")) && !Dm.truthy(signal_out))) //No sharpening stuff twice
         {
-            to_chat(user, span_warning(I18n.T("[] has already been refined before. It cannot be sharpened further!", tool)));
+            to_chat(user, span_warning(I18n.T(Tx.has_already_been_refined_before_it_canno, tool)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(Dm.bitand(signal_out, COMPONENT_BLOCK_SHARPEN_APPLIED))) //If the item has a relevant component and COMPONENT_BLOCK_SHARPEN_APPLIED is returned, the item only gets the throw force increase
@@ -58,7 +59,7 @@ public partial class obj_item_sharpener : obj_item
             tool.force = Dm.clamp(tool.force + increment, 0, max);
             tool.wound_bonus = tool.wound_bonus + increment; //wound_bonus has no cap
         }
-        user.visible_message(span_notice(I18n.T("[] sharpens [] with []!", user, tool, this)), span_notice(I18n.T("You sharpen [], making it much more deadly than before.", tool)));
+        user.visible_message(span_notice(I18n.T(Tx.sharpens_with, user, tool, this)), span_notice(I18n.T(Tx.you_sharpen_making_it_much_more_deadly, tool)));
         playsound(this, Dm.resource("sound/items/unsheath.ogg"), 25, TRUE);
         if (!Dm.truthy(Dm.bitand(signal_out, COMPONENT_BLOCK_SHARPEN_SHARPNESS)))
             tool.sharpness = SHARP_EDGED; //When you whetstone something, it becomes an edged weapon, even if it was previously dull or pointy

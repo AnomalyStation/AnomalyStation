@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.GlobalProcs;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_grand_ritual_finales_grand_ritual_finale;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class datum_grand_finale : datum
         choice.info = Dm.text("[]", desc);
         // DEVIATION(DV1020): the countdown is minimum_time less the time the round has run.
         if (minimum_time >= STATION_TIME_PASSED())
-            choice.info += I18n.T(" <i>This ritual will be available to begin invoking in []</i>", DisplayTimeText(minimum_time - STATION_TIME_PASSED()));
+            choice.info += I18n.T(Tx.this_ritual_will_be_available_to_begin, DisplayTimeText(minimum_time - STATION_TIME_PASSED()));
         return choice;
     }
 
@@ -47,9 +48,9 @@ public partial class datum_grand_finale : datum
         var goal = Dm.@new<datum_objective_assassinate>();
         goal.owner = crewmate;
         goal.target = wizard;
-        goal.explanation_text = I18n.T("Kill [], the one who did this.", wizard.current.name);
+        goal.explanation_text = I18n.T(Tx.kill_the_one_who_did_this, wizard.current.name);
         vendetta.objectives.Add(goal);
-        to_chat(crewmate.current, span_warning(I18n.T("No! This isn't right!")));
+        to_chat(crewmate.current, span_warning(I18n.T(Tx.no_this_isnt_right)));
         await crewmate.announce_objectives();
     }
 
@@ -64,7 +65,7 @@ public partial class datum_grand_finale_magic : datum_grand_finale
     // tg: code/modules/antagonists/wizard/grand_ritual/finales/grand_ritual_finale.dm:89
     public override DmTask trigger(mob_living invoker)
     {
-        message_admins(I18n.T("[] summoned magic", key_name(invoker)));
+        message_admins(I18n.T(Tx.summoned_magic, key_name(invoker)));
         summon_magic(survivor_probability: 20);
         return DmTask.CompletedTask;
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_spawn_ghost_roles_mining_roles;
 
 namespace Anomaly.Core.Tg;
 
@@ -102,7 +103,7 @@ public partial class datum_outfit_spacebartender : datum_outfit
         if (bartender.age < AGE_MINOR)
         {
             id_card.registered_age = AGE_MINOR;
-            to_chat(bartender, span_notice(I18n.T("You're not technically old enough to access or serve alcohol, but your ID has been discreetly modified to display your age as []. Try to keep that a secret!", AGE_MINOR)));
+            to_chat(bartender, span_notice(I18n.T(Tx.youre_not_technically_old_enough_to_acce, AGE_MINOR)));
         }
     }
 }
@@ -218,7 +219,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_ash_walker : obj_effe
         if (!Dm.@in(user.ckey, team.players_spawned)) //one per person unless you get a bonus spawn
             return TRUE;
         if (!Dm.truthy(silent))
-            to_chat(user, span_warning(I18n.T("You have exhausted your usefulness to the Necropolis.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_have_exhausted_your_usefulness_to_th)));
         return FALSE;
     }
 
@@ -229,7 +230,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_ash_walker : obj_effe
         base.special(spawned_mob, mob_possessor, apply_prefs);
         var spawned_human = (mob_living_carbon_human)spawned_mob;
         Waiting.NoSleep(spawned_human.fully_replace_character_name(null, spawned_human.generate_random_mob_name(TRUE)));
-        to_chat(spawned_human, I18n.T("<b>Drag the corpses of men and beasts to your nest. It will absorb them to create more of your kind. Invade the strange structure of the outsiders if you must. Do not cause unnecessary destruction, as littering the wastes with ugly wreckage is certain to not gain you favor. Glory to the Necropolis!</b>"));
+        to_chat(spawned_human, I18n.T(Tx.drag_the_corpses_of_men_and_beasts));
 
         Waiting.NoSleep(spawned_human.mind.add_antag_datum(typeof(datum_antagonist_ashwalker), team));
 
@@ -253,7 +254,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_ash_walker : obj_effe
         if (spawner_area != null)
         {
             notify_ghosts(
-                I18n.T("An ash walker egg is ready to hatch in \\the [].", spawner_area.name),
+                I18n.T(Tx.an_ash_walker_egg_is_ready_to, spawner_area.name),
                 source: this,
                 header: "Ash Walker Egg",
                 click_interact: TRUE,

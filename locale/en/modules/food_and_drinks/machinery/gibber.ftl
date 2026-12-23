@@ -1,0 +1,15 @@
+meat-grinder = meat grinder
+okay-if-i-if-i-chop-you = Okay, if I... if I chop you up in a meat grinder, and the only thing that comes out, that's left of you, is your eyeball, you'r- you're PROBABLY DEAD! You're probably going to - not you, I'm just sayin', like, if you- if somebody were to, like, push you into a meat grinder, and, like, your- one of your finger bones is still intact, they're not gonna pick it up and go, Well see, yeah it wasn't deadly, it wasn't an instant kill move! You still got, like, this part of your finger left!
+the-status-display-reads-outputting-of-m = The status display reads: Outputting <b>{ $a1 }%</b> of meat after <b>{ $a2 }</b> seconds of processing.
+has-been-upgraded-to-process-inorganic-m = { $a1 } has been upgraded to process inorganic materials.
+its-locked-and-running = It's locked and running.
+cannot-be-used-unless-bolted-to-the = { $a1 } cannot be used unless bolted to the ground!
+this-item-is-not-suitable-for = This item is not suitable for { $a1 }!
+is-attached-to-something = { $a1 } is attached to something!
+subject-may-not-have-abiotic-items-on = Subject may not have abiotic items on!
+starts-to-put-into = { $a1 } starts to put { $a2 } into { $a3 }!
+stuffs-into = { $a1 } stuffs { $a2 } into { $a3 }!
+you-hear-a-loud-metallic-grinding-sound = You hear a loud metallic grinding sound.
+you-hear-a-very-short-metallic-grinding = You hear a very short metallic grinding sound.
+you-hear-a-loud-squelchy-grinding-sound = You hear a loud squelchy grinding sound.
+s = { $a1 }'s { $a2 }

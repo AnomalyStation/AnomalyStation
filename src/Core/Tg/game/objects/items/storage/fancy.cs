@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_storage_fancy;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,9 +47,9 @@ public partial class obj_item_storage_fancy : obj_item_storage
         if (!Dm.truthy(open_status))
             return dot;
         if (Dm.length(contents) == 1)
-            dot.Add(I18n.T("There is one [] left.", contents_tag));
+            dot.Add(I18n.T(Tx.there_is_one_left, contents_tag));
         else
-            dot.Add(I18n.T("There are [] []s left.", Dm.length(contents) <= 0 ? "no" : Dm.text("[]", Dm.length(contents)), contents_tag));
+            dot.Add(I18n.T(Tx.there_are_s_left, Dm.length(contents) <= 0 ? "no" : Dm.text("[]", Dm.length(contents)), contents_tag));
         return dot;
     }
 
@@ -68,7 +69,7 @@ public partial class obj_item_storage_fancy : obj_item_storage
         if (foldable_result == null || Dm.truthy(Dm.bitand(flags_1, HOLOGRAM_1)))
             return dot;
         obj_item result = Dm.@new(foldable_result, user.drop_location()) as obj_item;
-        balloon_alert(user, I18n.T("folded"));
+        balloon_alert(user, I18n.T(Tx.folded));
         // Gotta delete first, so then the cardboard appears in the same hand
         qdel(this);
         await user.put_in_hands(result);
@@ -181,7 +182,7 @@ public partial class obj_item_storage_fancy_cigarettes : obj_item_storage_fancy
 
         playsound(this, Dm.initial(storage_type, (datum_storage p) => p.rustle_sound), 50, TRUE);
 
-        balloon_alert(user, I18n.T("ooh, free coupon"));
+        balloon_alert(user, I18n.T(Tx.ooh_free_coupon));
         obj_item_coupon attached_coupon = Dm.@new<obj_item_coupon>();
         await user.put_in_hands(attached_coupon);
         await attached_coupon.generate(Dm.truthy(rigged_omen) ? COUPON_OMEN : null, null, user);
@@ -238,8 +239,8 @@ public partial class obj_item_storage_fancy_cigarettes : obj_item_storage_fancy
     {
         object dot = base.add_context(source, context, held_item, user);
         if (Dm.locate<obj_item_lighter>(contents) != null)
-            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Remove lighter");
-        context[SCREENTIP_CONTEXT_RMB] = I18n.T("Remove []", contents_tag);
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.remove_lighter);
+        context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.remove, contents_tag);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -249,7 +250,7 @@ public partial class obj_item_storage_fancy_cigarettes : obj_item_storage_fancy
         DmList dot = await base.examine(user, __extra) as DmList;
 
         if (Dm.truthy(spawn_coupon))
-            dot.Add(span_notice(I18n.T("There's a coupon on the back of the pack! You can tear it off once it's empty.")));
+            dot.Add(span_notice(I18n.T(Tx.theres_a_coupon_on_the_back_of)));
         return dot;
     }
 

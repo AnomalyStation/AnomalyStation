@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_shuttle_mobile_port_variants_supply;
 
 namespace Anomaly.Core.Tg;
 
@@ -253,8 +254,8 @@ public partial class obj_docking_port_mobile_supply : obj_docking_port_mobile
         if (Dm.truthy(SSshuttle.chef_groceries.len))
         {
             var grocery_crate = Dm.@new<obj_structure_closet_crate_freezer>(pick_n_take(empty_turfs));
-            grocery_crate.name = I18n.T("kitchen produce freezer");
-            grocery_crate.desc = I18n.T("Produce order for the Kitchen, deliver to the chef ASAP.");
+            grocery_crate.name = I18n.T(Tx.kitchen_produce_freezer);
+            grocery_crate.desc = I18n.T(Tx.produce_order_for_the_kitchen_deliver_to);
             investigate_log(Dm.text("Chef's [] sized produce order arrived. Cost was deducted from orderer, not cargo.", SSshuttle.chef_groceries.len), INVESTIGATE_CARGO);
             foreach (datum_orderable_item item in Dm.each_cast<datum_orderable_item>(SSshuttle.chef_groceries))//every order
             {
@@ -289,13 +290,13 @@ public partial class obj_docking_port_mobile_supply : obj_docking_port_mobile
                     datum_bank_account paying_for = spawning_order.paying_account ?? SSeconomy.get_dep_account(ACCOUNT_CAR);
                     if (!Dm.truthy(sheets.contains.len)) //no sheets in the market at all
                     {
-                        await paying_for.bank_card_talk(I18n.T("Order #[] ([]) was cancelled due to insufficient materials in the market!.", spawning_order.id, spawning_order.pack.name));
+                        await paying_for.bank_card_talk(I18n.T(Tx.order_was_cancelled_due_to_insufficient, spawning_order.id, spawning_order.pack.name));
                         Dm.remove(ref SSshuttle.shopping_list, spawning_order);
                         Dm.append(ref clean_up_orders, spawning_order);
                         continue;
                     }
                     //some of the orders were adjusted(quantity changed or cancelled) according to the market
-                    await paying_for.bank_card_talk(I18n.T("Order #[] ([]) had the following orders adjusted<br>[]<br>.", spawning_order.id, spawning_order.pack.name, orders_adjusted.Join("<br>")));
+                    await paying_for.bank_card_talk(I18n.T(Tx.order_had_the_following_orders_adjusted, spawning_order.id, spawning_order.pack.name, orders_adjusted.Join("<br>")));
                 }
             }
 
@@ -315,7 +316,7 @@ public partial class obj_docking_port_mobile_supply : obj_docking_port_mobile
                         if (LAZYLEN(current_buyer_orders) == GOODY_FREE_SHIPPING_MAX)
                         {
                             price = round(price + CRATE_TAX);
-                            await paying_for_this.bank_card_talk(I18n.T("Goody order size exceeds free shipping limit: Assessing [] [] S&H fee.", CRATE_TAX, MONEY_NAME_SINGULAR));
+                            await paying_for_this.bank_card_talk(I18n.T(Tx.goody_order_size_exceeds_free_shipping_l, CRATE_TAX, MONEY_NAME_SINGULAR));
                         }
                     }
                 }
@@ -324,10 +325,10 @@ public partial class obj_docking_port_mobile_supply : obj_docking_port_mobile
 
                 if (paying_for_this != null)
                 {
-                    if (!Dm.truthy(paying_for_this.adjust_money(-price, I18n.T("Cargo: []", spawning_order.pack.name))))
+                    if (!Dm.truthy(paying_for_this.adjust_money(-price, I18n.T(Tx.cargo, spawning_order.pack.name))))
                     {
                         if (spawning_order.paying_account != null)
-                            await paying_for_this.bank_card_talk(I18n.T("Cargo order #[] rejected due to lack of funds. [] required: []", spawning_order.id, MONEY_NAME_CAPITALIZED, price));
+                            await paying_for_this.bank_card_talk(I18n.T(Tx.cargo_order_rejected_due_to_lack_of, spawning_order.id, MONEY_NAME_CAPITALIZED, price));
                         if (!Dm.truthy(spawning_order.can_be_cancelled)) //only if it absolutly cannot be canceled by the player do we cancel it for them
                         {
                             Dm.remove(ref SSshuttle.shopping_list, spawning_order);
@@ -348,9 +349,9 @@ public partial class obj_docking_port_mobile_supply : obj_docking_port_mobile
                     LAZYADD(ref buyer_orders, spawning_order);
                     goodies_by_buyer[spawning_order.paying_account] = buyer_orders;
                 }
-                string receiver_message = I18n.T("Cargo order #[] has shipped.", spawning_order.id);
+                string receiver_message = I18n.T(Tx.cargo_order_has_shipped, spawning_order.id);
                 if (Dm.truthy(spawning_order.charge_on_purchase))
-                    receiver_message += I18n.T(" [] [] have been charged to your bank account", price, MONEY_NAME);
+                    receiver_message += I18n.T(Tx.have_been_charged_to_your_bank_account, price, MONEY_NAME);
                 await paying_for_this.bank_card_talk(receiver_message);
                 SSeconomy.add_audit_entry(paying_for_this, price, spawning_order.pack.name);
                 datum_bank_account_department cargo = SSeconomy.get_dep_account(ACCOUNT_CAR);
@@ -367,7 +368,7 @@ public partial class obj_docking_port_mobile_supply : obj_docking_port_mobile
 
             SSblackbox.record_feedback("nested tally", "cargo_imports", 1, Dm.list(Dm.text("[]", spawning_order.pack.get_cost()), Dm.text("[]", spawning_order.pack.name)));
             SSblackbox.record_feedback("nested tally", "cargo_imports_by_rank", 1, Dm.list(Dm.text("[]", spawning_order.pack.name), Dm.text("[]", spawning_order.orderer_rank)));
-            object from_whom = paying_for_this?.account_holder ?? I18n.T("nobody (department order)");
+            object from_whom = paying_for_this?.account_holder ?? I18n.T(Tx.nobody_department_order);
 
             investigate_log(Dm.text("Order #[] ([], placed by []), paid by [] has shipped.", spawning_order.id, spawning_order.pack.name, key_name(spawning_order.orderer_ckey), from_whom), INVESTIGATE_CARGO);
             if (Dm.truthy(Dm.bitand(spawning_order.pack.order_flags, ORDER_DANGEROUS)))
@@ -391,7 +392,7 @@ public partial class obj_docking_port_mobile_supply : obj_docking_port_mobile
             {
                 var our_crate = Dm.@new<obj_structure_closet_crate_secure>(pick_n_take(empty_turfs));
                 await our_crate.AddComponent(typeof(datum_component_locked_to_account), buying_account);
-                our_crate.name = I18n.T("goody crate - purchased by []", buyer);
+                our_crate.name = I18n.T(Tx.goody_crate_purchased_by, buyer);
                 miscboxes[buyer] = our_crate;
             }
             else //free shipping in a case
@@ -399,7 +400,7 @@ public partial class obj_docking_port_mobile_supply : obj_docking_port_mobile
                 var our_case = Dm.@new<obj_item_storage_lockbox_order>(pick_n_take(empty_turfs));
                 miscboxes[buyer] = our_case;
                 our_case.buyer_account = buying_account;
-                our_case.name = I18n.T("goody case - purchased by []", buyer);
+                our_case.name = I18n.T(Tx.goody_case_purchased_by, buyer);
             }
 
             foreach (datum_supply_order our_order in Dm.each_cast<datum_supply_order>(buying_account_orders))

@@ -1,0 +1,12 @@
+carefully-starting-launch-process = carefully starting launch process...
+interrupted = interrupted!
+cannot-handle-any-more-connections = { $a1 } cannot handle any more connections!
+cannot-connect-to-its-own-mechpad = { $a1 } cannot connect to its own mechpad!
+you-connect-the-console-to-the-pad = You connect the console to the pad with data from \the { $a1 }'s buffer.
+you-upload-the-data-from-s-buffer = You upload the data from \the { $a1 }'s buffer.
+no-destination = No destination!
+has-no-connected-pad = { $a1 } has no connected pad!
+pads-are-nonfunctional = Pads are nonfunctional!
+pads-have-open-panels = Pads have open panels!
+detects-no-mecha-on-the-pad = { $a1 } detects no mecha on the pad!
+the-target-pad-does-not-allow-lifeforms = The target pad does not allow lifeforms!

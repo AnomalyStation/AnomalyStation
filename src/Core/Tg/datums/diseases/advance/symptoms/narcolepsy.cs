@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_narcolepsy;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,17 +42,17 @@ public partial class datum_symptom_narcolepsy : datum_symptom
         if (A.stage == 1)
         {
             if (prob(50))
-                to_chat(M, span_warning(I18n.T("You feel tired.")));
+                to_chat(M, span_warning(I18n.T(Tx.you_feel_tired)));
         }
         else if (A.stage == 2)
         {
             if (prob(50))
-                to_chat(M, span_warning(I18n.T("You feel very tired.")));
+                to_chat(M, span_warning(I18n.T(Tx.you_feel_very_tired)));
         }
         else if (A.stage == 3)
         {
             if (prob(50))
-                to_chat(M, span_warning(I18n.T("You try to focus on staying awake.")));
+                to_chat(M, span_warning(I18n.T(Tx.you_try_to_focus_on_staying_awake)));
             await M.adjust_drowsiness_up_to(10 * SECONDS, 140 * SECONDS);
         }
         else if (A.stage == 4)
@@ -59,9 +60,9 @@ public partial class datum_symptom_narcolepsy : datum_symptom
             if (prob(50))
             {
                 if (Dm.truthy(yawning))
-                    to_chat(M, span_warning(I18n.T("You try and fail to suppress a yawn.")));
+                    to_chat(M, span_warning(I18n.T(Tx.you_try_and_fail_to_suppress_a)));
                 else
-                    to_chat(M, span_warning(I18n.T("You nod off for a moment."))); //you can't really yawn while nodding off, can you?
+                    to_chat(M, span_warning(I18n.T(Tx.you_nod_off_for_a_moment))); //you can't really yawn while nodding off, can you?
             }
             await M.adjust_drowsiness_up_to(20 * SECONDS, 140 * SECONDS);
             if (Dm.truthy(yawning))
@@ -73,7 +74,7 @@ public partial class datum_symptom_narcolepsy : datum_symptom
         else if (A.stage == 5)
         {
             if (prob(50))
-                to_chat(M, span_warning(I18n.T(Dm.str(pick(Dm.list("So tired...", "You feel very sleepy.", "You have a hard time keeping your eyes open.", "You try to stay awake."))))));
+                to_chat(M, span_warning(Dm.str(pick(Dm.list(I18n.T(Tx.so_tired), I18n.T(Tx.you_feel_very_sleepy), I18n.T(Tx.you_have_a_hard_time_keeping_your), I18n.T(Tx.you_try_to_stay_awake))))));
             await M.adjust_drowsiness_up_to(80 * SECONDS, 140 * SECONDS);
             if (Dm.truthy(yawning))
             {

@@ -1,0 +1,12 @@
+the-ringing-in-your-ears-grows-louder = The ringing in your ears grows louder, blocking out any external noises for a moment.
+subject-is-permanently-deaf = Subject is permanently deaf.
+irreparable-under-normal-circumstances = Irreparable under normal circumstances.
+subject-is-genetically-deaf = Subject is genetically deaf.
+use-medication-such-as = Use medication such as { $a1 }.
+subject-is-deaf-from-ear-damage = Subject is { $a1 } deaf from ear damage.
+permanently = permanently
+temporarily = temporarily
+repair-surgically-use-medication-such-as = Repair surgically, use medication such as { $a1 }, or protect ears with earmuffs.
+subject-is-deaf = Subject is deaf.
+you-suddenly-feel-like-youve-lost-your = You suddenly feel like you've lost your balance.
+your-sense-of-balance-comes-back-to = Your sense of balance comes back to you.

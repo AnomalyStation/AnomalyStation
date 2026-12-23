@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.controllers_subsystem_map_vote;
 
 namespace Anomaly.Core.Tg;
 
@@ -84,7 +85,7 @@ public partial class datum_controller_subsystem_map_vote : datum_controller_subs
         _last_message_at = world.time;
 
         DmList messages = Dm.list(args);
-        to_chat(world, span_purple(boxed_message(I18n.T("Map Vote<br><hr>[]", messages.Join("<br>")))));
+        to_chat(world, span_purple(boxed_message(I18n.T(Tx.map_vote, messages.Join("<br>")))));
     }
 
     // tg: code/controllers/subsystem/map_vote.dm:64
@@ -110,7 +111,7 @@ public partial class datum_controller_subsystem_map_vote : datum_controller_subs
 
         if (Dm.truthy(admin_override))
         {
-            send_map_vote_notice(I18n.T("Admin Override is in effect. Map will not be changed."), I18n.T("Tallies are recorded and saved."));
+            send_map_vote_notice(I18n.T(Tx.admin_override_is_in_effect_map_will), I18n.T(Tx.tallies_are_recorded_and_saved));
             return;
         }
 
@@ -133,8 +134,8 @@ public partial class datum_controller_subsystem_map_vote : datum_controller_subs
         if (!Dm.truthy(winner))
             throw Dm.CRASH("assertion failed: No winner found in map vote.", "code/controllers/subsystem/map_vote.dm", 94);
         set_next_map(config.maplist[winner] as datum_map_config);
-        DmList messages = Dm.list(I18n.T("Map Selected - []", span_bold(next_map_config.map_name)));
-        messages.Add(I18n.T("Tallies at the time of selection:"));
+        DmList messages = Dm.list(I18n.T(Tx.map_selected, span_bold(next_map_config.map_name)));
+        messages.Add(I18n.T(Tx.tallies_at_the_time_of_selection));
         messages.Add(tally_printout);
 
         // do not reset tallies if only one map is even possible
@@ -145,7 +146,7 @@ public partial class datum_controller_subsystem_map_vote : datum_controller_subs
             update_tally_printout();
         }
         else
-            messages.Add(I18n.T("Only one map was possible, tallies were not reset."));
+            messages.Add(I18n.T(Tx.only_one_map_was_possible_tallies_were));
 
         send_map_vote_notice(Dm.each(messages).ToArray());
     }
@@ -252,7 +253,7 @@ public partial class datum_controller_subsystem_map_vote : datum_controller_subs
             message_admins(Dm.text("[] has reverted the next map selection. Voting re-enabled.", key_name_admin(user)));
             log_admin(Dm.text("[] reverted the next map selection.", key_name_admin(user)));
         }
-        send_map_vote_notice(I18n.T("Next map reverted. Voting re-enabled."));
+        send_map_vote_notice(I18n.T(Tx.next_map_reverted_voting_re_enabled));
     }
 
     // tg: code/controllers/subsystem/map_vote.dm:191
@@ -264,9 +265,7 @@ public partial class datum_controller_subsystem_map_vote : datum_controller_subs
             var map = config.maplist[map_id] as datum_map_config;
             data.Add(Dm.text("[] - []", map.map_name, map_vote_cache[map_id]));
         }
-        string tally_msg = span_tooltip(I18n.T("A map's tallies are reset after it wins a vote. "
-            + "Otherwise, they are carried over and added onto from the next vote on the next round, "
-            + "until it eventually wins and is reset."), I18n.T("Current Tallies"));
+        string tally_msg = span_tooltip(I18n.T(Tx.a_maps_tallies_are_reset_after_it), I18n.T(Tx.current_tallies));
         tally_printout = boxed_message(Dm.text("[]<br><hr>[]", tally_msg, data.Join("<br>")));
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_grown;
 
 namespace Anomaly.Core.Tg;
 
@@ -60,7 +61,7 @@ public partial class obj_item_food_grown : obj_item_food
         }
         else if (seed == null)
         {
-            stack_trace(I18n.T("Grown object created without a seed. WTF"), "code/modules/hydroponics/grown.dm", 62);
+            stack_trace(I18n.T(Tx.grown_object_created_without_a_seed_wtf), "code/modules/hydroponics/grown.dm", 62);
             return INITIALIZE_HINT_QDEL;
         }
 
@@ -132,7 +133,7 @@ public partial class obj_item_food_grown : obj_item_food
         if (!Dm.truthy(dry_grind) || HAS_TRAIT(this, TRAIT_DRIED))
             return TRUE;
         if (user != null)
-            to_chat(user, span_warning(I18n.T("[] needs to be dry before it can be ground up!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.needs_to_be_dry_before_it_can, this)));
         return FALSE;
     }
 

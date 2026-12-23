@@ -1,0 +1,15 @@
+no-cartridge = no cartridge!
+out-of-ink = out of ink!
+is-inhaling-toner-from-it-looks-like = { $a1 } is inhaling toner from { $a2 }! It looks like { $a3 } trying to commit suicide!
+vomits-out = { $a1 } vomits out { $a2 } { $a3 }!
+is-spraying-toner-on-self-from-it = { $a1 } is spraying toner on { $a2 }self from { $a3 }! It looks like { $a4 } trying to commit suicide.
+is-trying-to-inhale-toner-from-it = { $a1 } is trying to inhale toner from { $a2 }! It might be a suicide attempt if { $a3 } had any toner.
+it-doesnt-have-a-toner-cartridge-install = It doesn't have a toner cartridge installed.
+high = high
+empty = empty
+low = low
+dangerously-high = dangerously high
+its-ink-levels-look = Its ink levels look { $a1 }.
+already-contains = { $a1 } already contains \a { $a2 }!
+you-install-into = You install { $a1 } into { $a2 }.
+you-remove-from = You remove { $a1 } from { $a2 }.

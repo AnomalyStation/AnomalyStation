@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_toy_mechs;
 
 namespace Anomaly.Core.Tg;
 
@@ -83,7 +84,7 @@ public partial class obj_item_toy_mecha : obj_item_toy
         {
             if (!in_range(this, attacker_controller))
             {
-                attacker_controller.visible_message(span_suicide(I18n.T("[] is running from []! The coward!", attacker_controller, this)));
+                attacker_controller.visible_message(span_suicide(I18n.T(Tx.is_running_from_the_coward, attacker_controller, this)));
                 return FALSE;
             }
         }
@@ -91,8 +92,8 @@ public partial class obj_item_toy_mecha : obj_item_toy
         {
             if (!in_range(this, attacker)) //and the two toys aren't next to each other, the battle ends
             {
-                attacker_controller.visible_message(span_notice(I18n.T("[] and [] separate, ending the battle.", attacker, this)),
-                    span_notice(I18n.T("[] and [] separate, ending the battle.", attacker, this)));
+                attacker_controller.visible_message(span_notice(I18n.T(Tx.and_separate_ending_the_battle, attacker, this)),
+                    span_notice(I18n.T(Tx.and_separate_ending_the_battle, attacker, this)));
                 return FALSE;
             }
 
@@ -102,8 +103,8 @@ public partial class obj_item_toy_mecha : obj_item_toy
             //if the attacker_controller isn't next to the attacking toy (and doesn't have telekinesis), the battle ends
             if (!in_range(attacker, attacker_controller) && !Dm.truthy(attacker_controller.dna.check_mutation(typeof(datum_mutation_telekinesis))))
             {
-                attacker_controller.visible_message(span_notice(I18n.T("[] separates from [], ending the battle.", attacker_controller.name, attacker)),
-                    span_notice(I18n.T("You separate from [], ending the battle.", attacker)));
+                attacker_controller.visible_message(span_notice(I18n.T(Tx.separates_from_ending_the_battle, attacker_controller.name, attacker)),
+                    span_notice(I18n.T(Tx.you_separate_from_ending_the_battle, attacker)));
                 return FALSE;
             }
 
@@ -114,8 +115,8 @@ public partial class obj_item_toy_mecha : obj_item_toy
                     return FALSE;
                 if (!in_range(this, opponent) && !Dm.truthy(opponent.dna.check_mutation(typeof(datum_mutation_telekinesis))))
                 {
-                    opponent.visible_message(span_notice(I18n.T("[] separates from [], ending the battle.", opponent.name, this)),
-                        span_notice(I18n.T("You separate from [], ending the battle.", this)));
+                    opponent.visible_message(span_notice(I18n.T(Tx.separates_from_ending_the_battle, opponent.name, this)),
+                        span_notice(I18n.T(Tx.you_separate_from_ending_the_battle, this)));
                     return FALSE;
                 }
             }
@@ -124,8 +125,8 @@ public partial class obj_item_toy_mecha : obj_item_toy
             {
                 if (!in_range(this, attacker_controller) && !Dm.truthy(attacker_controller.dna.check_mutation(typeof(datum_mutation_telekinesis))))
                 {
-                    attacker_controller.visible_message(span_notice(I18n.T("[] separates from [] and [], ending the battle.", attacker_controller.name, this, attacker)),
-                        span_notice(I18n.T("You separate [] and [], ending the battle.", attacker, this)));
+                    attacker_controller.visible_message(span_notice(I18n.T(Tx.separates_from_and_ending_the_battle, attacker_controller.name, this, attacker)),
+                        span_notice(I18n.T(Tx.you_separate_and_ending_the_battle, attacker, this)));
                     return FALSE;
                 }
             }
@@ -143,7 +144,7 @@ public partial class obj_item_toy_mecha : obj_item_toy
         object dot = null;
         if (Dm.num(timer) < world.time)
         {
-            to_chat(user, span_notice(I18n.T("You play with [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_play_with, this)));
             timer = world.time + cooldown;
             if (!Dm.truthy(quiet))
                 playsound(user, Dm.resource("sound/vehicles/mecha/mechstep.ogg"), 20, TRUE);
@@ -189,14 +190,14 @@ public partial class obj_item_toy_mecha : obj_item_toy
     {
         if (target == user)
         {
-            to_chat(user, span_notice(I18n.T("Target another toy mech if you want to start a battle with yourself.")));
+            to_chat(user, span_notice(I18n.T(Tx.target_another_toy_mech_if_you_want)));
             return null;
         }
         else if (!Dm.truthy(user.combat_mode))
         {
             if (Dm.truthy(wants_to_battle)) //prevent spamming someone with offers
             {
-                to_chat(user, span_notice(I18n.T("You already are offering battle to someone!")));
+                to_chat(user, span_notice(I18n.T(Tx.you_already_are_offering_battle_to_someo)));
                 return null;
             }
             if (!Dm.truthy(check_battle_start(user as mob_living_carbon))) //if the user's mech isn't ready, don't bother checking
@@ -221,8 +222,8 @@ public partial class obj_item_toy_mecha : obj_item_toy
             }
 
             //extend the offer of battle to the other mech
-            to_chat(user, span_notice(I18n.T("You offer battle to []!", target.name)));
-            to_chat(target, span_notice(I18n.T("<b>[] wants to battle with [] []!</b> <i>Attack them with a toy mech to initiate combat.</i>", user.name, user.p_their(), name)));
+            to_chat(user, span_notice(I18n.T(Tx.you_offer_battle_to, target.name)));
+            to_chat(target, span_notice(I18n.T(Tx.wants_to_battle_with_attack_them_with, user.name, user.p_their(), name)));
             wants_to_battle = TRUE;
             _addtimer(Dm.@new<datum_callback>(this, nameof(withdraw_offer), user), 6 * SECONDS, file: "code/game/objects/items/toy_mechs.dm", line: 184);
             return null;
@@ -240,7 +241,7 @@ public partial class obj_item_toy_mecha : obj_item_toy
     {
         if (Dm.num(timer) < world.time)
         {
-            to_chat(user, span_notice(I18n.T("You telekinetically play with [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_telekinetically_play_with, this)));
             timer = world.time + cooldown;
             if (!Dm.truthy(quiet))
                 playsound(user, Dm.resource("sound/vehicles/mecha/mechstep.ogg"), 20, TRUE);
@@ -262,7 +263,7 @@ public partial class obj_item_toy_mecha : obj_item_toy
         if (Dm.truthy(wants_to_battle))
         {
             wants_to_battle = FALSE;
-            to_chat(user, span_notice(I18n.T("You get the feeling they don't want to battle.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_get_the_feeling_they_dont_want)));
         }
     }
 
@@ -274,11 +275,11 @@ public partial class obj_item_toy_mecha : obj_item_toy
     {
         if (Dm.truthy(in_combat))
         {
-            to_chat(user, span_notice(I18n.T("[] is in battle, let it finish first.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.is_in_battle_let_it_finish_first, this)));
             return null;
         }
 
-        user.visible_message(span_suicide(I18n.T("[] begins a fight [] can't win with []! It looks like [] trying to commit suicide!", user, user.p_they(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_a_fight_cant_win_with_it, user, user.p_they(), this, user.p_theyre())));
 
         in_combat = TRUE;
         await sleep(1.5f * SECONDS);
@@ -305,7 +306,7 @@ public partial class obj_item_toy_mecha : obj_item_toy
 
             if (!Dm.truthy(await combat_sleep(1 * SECONDS, null, user as mob_living_carbon)))
             {
-                await say(I18n.T("PATHETIC."));
+                await say(I18n.T(Tx.pathetic));
                 combat_health = max_combat_health;
                 in_combat = FALSE;
                 return SHAME;
@@ -316,7 +317,7 @@ public partial class obj_item_toy_mecha : obj_item_toy
         await user.adjust_brute_loss(450);
 
         in_combat = FALSE;
-        await say(I18n.T("AN EASY WIN. MY POWER INCREASES.")); // steal a soul, become swole
+        await say(I18n.T(Tx.an_easy_win_my_power_increases)); // steal a soul, become swole
         await add_atom_colour(rgb(255, 115, 115), ADMIN_COLOUR_PRIORITY);
         max_combat_health = round(max_combat_health * 1.5f + 0.1f);
         combat_health = max_combat_health;
@@ -329,19 +330,19 @@ public partial class obj_item_toy_mecha : obj_item_toy
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("This toy's special attack is [], []", special_attack_cry, special_attack_type_message)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.this_toys_special_attack_is, special_attack_cry, special_attack_type_message)));
         if (Dm.truthy(in_combat))
         {
-            Dm.append(ref dot, span_notice(I18n.T("This toy has a maximum health of []. Currently, it's [].", max_combat_health, combat_health)));
-            Dm.append(ref dot, span_notice(I18n.T("Its special move light is []", Dm.truthy(special_attack_cooldown) ? I18n.T("flashing red.") : I18n.T("green and is ready!"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.this_toy_has_a_maximum_health_of, max_combat_health, combat_health)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_special_move_light_is, Dm.truthy(special_attack_cooldown) ? I18n.T(Tx.flashing_red) : I18n.T(Tx.green_and_is_ready))));
         }
         else
         {
-            Dm.append(ref dot, span_notice(I18n.T("This toy has a maximum health of [].", max_combat_health)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.this_toy_has_a_maximum_health_of_2, max_combat_health)));
         }
 
         if (Dm.truthy(wins) || Dm.truthy(losses))
-            Dm.append(ref dot, span_notice(I18n.T("This toy has [] wins, and [] losses.", wins, losses)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.this_toy_has_wins_and_losses, wins, losses)));
         return dot;
     }
 
@@ -368,9 +369,9 @@ public partial class obj_item_toy_mecha : obj_item_toy
     public virtual async DmTask mecha_brawl(obj_item_toy_mecha attacker = null, mob_living_carbon attacker_controller = null, mob_living_carbon opponent = null)
     {
         //A GOOD DAY FOR A SWELL BATTLE!
-        attacker_controller.visible_message(span_danger(I18n.T("[] collides [] with []! Looks like they're preparing for a brawl!", attacker_controller.name, attacker, this)),
-            span_danger(I18n.T("You collide [] into [], sparking a fierce battle!", attacker, this)),
-            span_hear(I18n.T("You hear hard plastic smacking into hard plastic.")), COMBAT_MESSAGE_RANGE);
+        attacker_controller.visible_message(span_danger(I18n.T(Tx.collides_with_looks_like_theyre_preparin, attacker_controller.name, attacker, this)),
+            span_danger(I18n.T(Tx.you_collide_into_sparking_a_fierce_battl, attacker, this)),
+            span_hear(I18n.T(Tx.you_hear_hard_plastic_smacking_into_hard)), COMBAT_MESSAGE_RANGE);
 
         /// Who's in control of the defender (src)?
         mob_living_carbon src_controller = (opponent != null) ? opponent : attacker_controller;
@@ -394,14 +395,14 @@ public partial class obj_item_toy_mecha : obj_item_toy
             //before we do anything - deal with charged attacks
             if (Dm.truthy(special_attack_charged))
             {
-                src_controller.visible_message(span_danger(I18n.T("[] unleashes its special attack!!", this)),
-                    span_danger(I18n.T("You unleash []'s special attack!", this)));
+                src_controller.visible_message(span_danger(I18n.T(Tx.unleashes_its_special_attack, this)),
+                    span_danger(I18n.T(Tx.you_unleash_s_special_attack, this)));
                 await special_attack_move(attacker);
             }
             else if (Dm.truthy(attacker.special_attack_charged))
             {
-                attacker_controller.visible_message(span_danger(I18n.T("[] unleashes its special attack!!", attacker)),
-                    span_danger(I18n.T("You unleash []'s special attack!", attacker)));
+                attacker_controller.visible_message(span_danger(I18n.T(Tx.unleashes_its_special_attack, attacker)),
+                    span_danger(I18n.T(Tx.you_unleash_s_special_attack, attacker)));
                 await attacker.special_attack_move(this);
             }
             else
@@ -419,23 +420,23 @@ public partial class obj_item_toy_mecha : obj_item_toy
                         if (attacker.special_attack_cooldown == 0 && attacker.combat_health <= round(attacker.max_combat_health / 3)) //if health is less than 1/3 and special off CD, use it
                         {
                             attacker.special_attack_charged = TRUE;
-                            attacker_controller.visible_message(span_danger(I18n.T("[] begins charging its special attack!!", attacker)),
-                                span_danger(I18n.T("You begin charging []'s special attack!", attacker)));
+                            attacker_controller.visible_message(span_danger(I18n.T(Tx.begins_charging_its_special_attack, attacker)),
+                                span_danger(I18n.T(Tx.you_begin_charging_s_special_attack, attacker)));
                         }
                         else //just attack
                         {
                             attacker.SpinAnimation(5, 0);
                             playsound(attacker, Dm.resource("sound/vehicles/mecha/mechstep.ogg"), 30, TRUE);
                             combat_health--;
-                            attacker_controller.visible_message(span_danger(I18n.T("[] devastates []!", attacker, this)),
-                                span_danger(I18n.T("You ram [] into []!", attacker, this)),
-                                span_hear(I18n.T("You hear hard plastic smacking hard plastic.")), COMBAT_MESSAGE_RANGE);
+                            attacker_controller.visible_message(span_danger(I18n.T(Tx.devastates, attacker, this)),
+                                span_danger(I18n.T(Tx.you_ram_into, attacker, this)),
+                                span_hear(I18n.T(Tx.you_hear_hard_plastic_smacking_hard_plas)), COMBAT_MESSAGE_RANGE);
                             if (prob(5))
                             {
                                 combat_health--;
                                 playsound(this, Dm.resource("sound/effects/meteorimpact.ogg"), 20, TRUE);
-                                attacker_controller.visible_message(span_boldwarning(I18n.T("...and lands a CRIPPLING BLOW!")),
-                                    span_boldwarning(I18n.T("...and you land a CRIPPLING blow on []!", this)), null, COMBAT_MESSAGE_RANGE);
+                                attacker_controller.visible_message(span_boldwarning(I18n.T(Tx.and_lands_a_crippling_blow)),
+                                    span_boldwarning(I18n.T(Tx.and_you_land_a_crippling_blow_on, this)), null, COMBAT_MESSAGE_RANGE);
                             }
                         }
                         break;
@@ -449,30 +450,30 @@ public partial class obj_item_toy_mecha : obj_item_toy
                         do_sparks(2, FALSE, attacker);
                         if (prob(50))
                         {
-                            attacker_controller.visible_message(span_danger(I18n.T("[] and [] clash dramatically, causing sparks to fly!", attacker, this)),
-                                span_danger(I18n.T("[] and [] clash dramatically, causing sparks to fly!", attacker, this)),
-                                span_hear(I18n.T("You hear hard plastic rubbing against hard plastic.")), COMBAT_MESSAGE_RANGE);
+                            attacker_controller.visible_message(span_danger(I18n.T(Tx.and_clash_dramatically_causing_sparks_to, attacker, this)),
+                                span_danger(I18n.T(Tx.and_clash_dramatically_causing_sparks_to, attacker, this)),
+                                span_hear(I18n.T(Tx.you_hear_hard_plastic_rubbing_against_ha)), COMBAT_MESSAGE_RANGE);
                         }
                         else
                         {
-                            src_controller.visible_message(span_danger(I18n.T("[] and [] clash dramatically, causing sparks to fly!", this, attacker)),
-                                span_danger(I18n.T("[] and [] clash dramatically, causing sparks to fly!", this, attacker)),
-                                span_hear(I18n.T("You hear hard plastic rubbing against hard plastic.")), COMBAT_MESSAGE_RANGE);
+                            src_controller.visible_message(span_danger(I18n.T(Tx.and_clash_dramatically_causing_sparks_to, this, attacker)),
+                                span_danger(I18n.T(Tx.and_clash_dramatically_causing_sparks_to, this, attacker)),
+                                span_hear(I18n.T(Tx.you_hear_hard_plastic_rubbing_against_ha)), COMBAT_MESSAGE_RANGE);
                         }
                         break;
                     case 5: //both win
                         playsound(attacker, Dm.resource("sound/items/weapons/parry.ogg"), 20, TRUE);
                         if (prob(50))
                         {
-                            attacker_controller.visible_message(span_danger(I18n.T("[]'s attack deflects off of [].", this, attacker)),
-                                span_danger(I18n.T("[]'s attack deflects off of [].", this, attacker)),
-                                span_hear(I18n.T("You hear hard plastic bouncing off hard plastic.")), COMBAT_MESSAGE_RANGE);
+                            attacker_controller.visible_message(span_danger(I18n.T(Tx.s_attack_deflects_off_of, this, attacker)),
+                                span_danger(I18n.T(Tx.s_attack_deflects_off_of, this, attacker)),
+                                span_hear(I18n.T(Tx.you_hear_hard_plastic_bouncing_off_hard)), COMBAT_MESSAGE_RANGE);
                         }
                         else
                         {
-                            src_controller.visible_message(span_danger(I18n.T("[]'s attack deflects off of [].", attacker, this)),
-                                span_danger(I18n.T("[]'s attack deflects off of [].", attacker, this)),
-                                span_hear(I18n.T("You hear hard plastic bouncing off hard plastic.")), COMBAT_MESSAGE_RANGE);
+                            src_controller.visible_message(span_danger(I18n.T(Tx.s_attack_deflects_off_of, attacker, this)),
+                                span_danger(I18n.T(Tx.s_attack_deflects_off_of, attacker, this)),
+                                span_hear(I18n.T(Tx.you_hear_hard_plastic_bouncing_off_hard)), COMBAT_MESSAGE_RANGE);
                         }
                         break;
 
@@ -480,29 +481,29 @@ public partial class obj_item_toy_mecha : obj_item_toy
                         if (special_attack_cooldown == 0 && combat_health <= round(max_combat_health / 3)) //if health is less than 1/3 and special off CD, use it
                         {
                             special_attack_charged = TRUE;
-                            src_controller.visible_message(span_danger(I18n.T("[] begins charging its special attack!!", this)),
-                                span_danger(I18n.T("You begin charging []'s special attack!", this)));
+                            src_controller.visible_message(span_danger(I18n.T(Tx.begins_charging_its_special_attack, this)),
+                                span_danger(I18n.T(Tx.you_begin_charging_s_special_attack, this)));
                         }
                         else //just attack
                         {
                             SpinAnimation(5, 0);
                             playsound(this, Dm.resource("sound/vehicles/mecha/mechstep.ogg"), 30, TRUE);
                             attacker.combat_health--;
-                            src_controller.visible_message(span_danger(I18n.T("[] smashes []!", this, attacker)),
-                                span_danger(I18n.T("You smash [] into []!", this, attacker)),
-                                span_hear(I18n.T("You hear hard plastic smashing hard plastic.")), COMBAT_MESSAGE_RANGE);
+                            src_controller.visible_message(span_danger(I18n.T(Tx.smashes, this, attacker)),
+                                span_danger(I18n.T(Tx.you_smash_into, this, attacker)),
+                                span_hear(I18n.T(Tx.you_hear_hard_plastic_smashing_hard_plas)), COMBAT_MESSAGE_RANGE);
                             if (prob(5))
                             {
                                 attacker.combat_health--;
                                 playsound(attacker, Dm.resource("sound/effects/meteorimpact.ogg"), 20, TRUE);
-                                src_controller.visible_message(span_boldwarning(I18n.T("...and lands a CRIPPLING BLOW!")),
-                                    span_boldwarning(I18n.T("...and you land a CRIPPLING blow on []!", attacker)), null, COMBAT_MESSAGE_RANGE);
+                                src_controller.visible_message(span_boldwarning(I18n.T(Tx.and_lands_a_crippling_blow)),
+                                    span_boldwarning(I18n.T(Tx.and_you_land_a_crippling_blow_on, attacker)), null, COMBAT_MESSAGE_RANGE);
                             }
                         }
                         break;
                     default:
-                        attacker_controller.visible_message(span_notice(I18n.T("[] and [] stand around awkwardly.", this, attacker)),
-                            span_notice(I18n.T("You don't know what to do next.")));
+                        attacker_controller.visible_message(span_notice(I18n.T(Tx.and_stand_around_awkwardly, this, attacker)),
+                            span_notice(I18n.T(Tx.you_dont_know_what_to_do_next)));
                         break;
                 }
             }
@@ -512,44 +513,44 @@ public partial class obj_item_toy_mecha : obj_item_toy
         }
 
         /// Lines chosen for the winning mech
-        DmList winlines = Dm.list(I18n.T("YOU'RE NOTHING BUT SCRAP!"), I18n.T("I'LL YIELD TO NONE!"), I18n.T("GLORY IS MINE!"), I18n.T("AN EASY FIGHT."), I18n.T("YOU SHOULD HAVE NEVER FACED ME."), I18n.T("ROCKED AND SOCKED."));
+        DmList winlines = Dm.list(I18n.T(Tx.youre_nothing_but_scrap), I18n.T(Tx.ill_yield_to_none), I18n.T(Tx.glory_is_mine), I18n.T(Tx.an_easy_fight), I18n.T(Tx.you_should_have_never_faced_me), I18n.T(Tx.rocked_and_socked));
 
         if (attacker.combat_health <= 0 && combat_health <= 0) //both lose
         {
             playsound(this, Dm.resource("sound/machines/warning-buzzer.ogg"), 20, TRUE);
-            attacker_controller.visible_message(span_boldnotice(I18n.T("MUTUALLY ASSURED DESTRUCTION!! [] and [] both end up destroyed!", this, attacker)),
-                span_boldnotice(I18n.T("Both [] and [] are destroyed!", this, attacker)));
+            attacker_controller.visible_message(span_boldnotice(I18n.T(Tx.mutually_assured_destruction_and_both_en, this, attacker)),
+                span_boldnotice(I18n.T(Tx.both_and_are_destroyed, this, attacker)));
         }
         else if (attacker.combat_health <= 0) //src wins
         {
             wins++;
             attacker.losses++;
             playsound(attacker, Dm.resource("sound/effects/light_flicker.ogg"), 20, TRUE);
-            attacker_controller.visible_message(span_notice(I18n.T("[] falls apart!", attacker)),
-                span_notice(I18n.T("[] falls apart!", attacker)), null, COMBAT_MESSAGE_RANGE);
+            attacker_controller.visible_message(span_notice(I18n.T(Tx.falls_apart, attacker)),
+                span_notice(I18n.T(Tx.falls_apart, attacker)), null, COMBAT_MESSAGE_RANGE);
             await say(Dm.text("[]", pick(winlines)));
-            src_controller.visible_message(span_notice(I18n.T("[] destroys [] and walks away victorious!", this, attacker)),
-                span_notice(I18n.T("You raise up [] victoriously over []!", this, attacker)));
+            src_controller.visible_message(span_notice(I18n.T(Tx.destroys_and_walks_away_victorious, this, attacker)),
+                span_notice(I18n.T(Tx.you_raise_up_victoriously_over, this, attacker)));
         }
         else if (combat_health <= 0) //attacker wins
         {
             attacker.wins++;
             losses++;
             playsound(this, Dm.resource("sound/effects/light_flicker.ogg"), 20, TRUE);
-            src_controller.visible_message(span_notice(I18n.T("[] collapses!", this)),
-                span_notice(I18n.T("[] collapses!", this)), null, COMBAT_MESSAGE_RANGE);
+            src_controller.visible_message(span_notice(I18n.T(Tx.collapses, this)),
+                span_notice(I18n.T(Tx.collapses, this)), null, COMBAT_MESSAGE_RANGE);
             await attacker.say(Dm.text("[]", pick(winlines)));
-            attacker_controller.visible_message(span_notice(I18n.T("[] demolishes [] and walks away victorious!", attacker, this)),
-                I18n.T("[]!", span_notice(I18n.T("You raise up [] proudly over []", attacker, this))));
+            attacker_controller.visible_message(span_notice(I18n.T(Tx.demolishes_and_walks_away_victorious, attacker, this)),
+                I18n.T(Tx.text, span_notice(I18n.T(Tx.you_raise_up_proudly_over, attacker, this))));
         }
         else //both win?
         {
-            await say(I18n.T("NEXT TIME."));
+            await say(I18n.T(Tx.next_time));
             //don't want to make this a one sided conversation
             if (Dm.truthy(quiet))
-                await attacker.say(I18n.T("I WENT EASY ON YOU."));
+                await attacker.say(I18n.T(Tx.i_went_easy_on_you));
             else
-                await attacker.say(I18n.T("OF COURSE."));
+                await attacker.say(I18n.T(Tx.of_course));
         }
 
         in_combat = FALSE;
@@ -577,26 +578,26 @@ public partial class obj_item_toy_mecha : obj_item_toy
     {
         if (Dm.truthy(attacker?.in_combat))
         {
-            to_chat(user, span_notice(I18n.T("[] [] is in combat.", target != null ? target.p_their() : I18n.T("Your"), attacker.name)));
-            to_chat(target, span_notice(I18n.T("Your [] is in combat.", attacker.name)));
+            to_chat(user, span_notice(I18n.T(Tx.is_in_combat, target != null ? target.p_their() : I18n.T(Tx.your), attacker.name)));
+            to_chat(target, span_notice(I18n.T(Tx.your_is_in_combat, attacker.name)));
             return FALSE;
         }
         if (Dm.truthy(in_combat))
         {
-            to_chat(user, span_notice(I18n.T("Your [] is in combat.", name)));
-            to_chat(target, span_notice(I18n.T("[] [] is in combat.", user.p_their(), name)));
+            to_chat(user, span_notice(I18n.T(Tx.your_is_in_combat, name)));
+            to_chat(target, span_notice(I18n.T(Tx.is_in_combat, user.p_their(), name)));
             return FALSE;
         }
         if (attacker != null && Dm.num(attacker.timer) > world.time)
         {
-            to_chat(user, span_notice(I18n.T("[] [] isn't ready for battle.", target != null ? target.p_their() : I18n.T("Your"), attacker.name)));
-            to_chat(target, span_notice(I18n.T("Your [] isn't ready for battle.", attacker.name)));
+            to_chat(user, span_notice(I18n.T(Tx.isnt_ready_for_battle, target != null ? target.p_their() : I18n.T(Tx.your), attacker.name)));
+            to_chat(target, span_notice(I18n.T(Tx.your_isnt_ready_for_battle, attacker.name)));
             return FALSE;
         }
         if (Dm.num(timer) > world.time)
         {
-            to_chat(user, span_notice(I18n.T("Your [] isn't ready for battle.", name)));
-            to_chat(target, span_notice(I18n.T("[] [] isn't ready for battle.", user.p_their(), name)));
+            to_chat(user, span_notice(I18n.T(Tx.your_isnt_ready_for_battle, name)));
+            to_chat(target, span_notice(I18n.T(Tx.isnt_ready_for_battle, user.p_their(), name)));
             return FALSE;
         }
 
@@ -637,7 +638,7 @@ public partial class obj_item_toy_mecha : obj_item_toy
                 await super_special_attack(victim);
                 break;
             default:
-                await say(I18n.T("I FORGOT MY SPECIAL ATTACK..."));
+                await say(I18n.T(Tx.i_forgot_my_special_attack));
                 break;
         }
     }
@@ -652,7 +653,7 @@ public partial class obj_item_toy_mecha : obj_item_toy
     // tg: code/game/objects/items/toy_mechs.dm:500
     public virtual async DmTask super_special_attack(obj_item_toy_mecha victim = null)
     {
-        visible_message(span_notice(I18n.T("[] does a cool flip.", this)));
+        visible_message(span_notice(I18n.T(Tx.does_a_cool_flip, this)));
         await DmTask.CompletedTask;
     }
 }
@@ -679,7 +680,7 @@ public partial class obj_item_toy_mecha_deathripley : obj_item_toy_mecha
         playsound(this, Dm.resource("sound/items/weapons/sonic_jackhammer.ogg"), 20, TRUE);
         if (victim.combat_health < combat_health) //Instantly kills the other mech if its health is below ours.
         {
-            await say(I18n.T("EXECUTE!!"));
+            await say(I18n.T(Tx.execute));
             victim.combat_health = 0;
         }
         else //Otherwise, just deal one damage.

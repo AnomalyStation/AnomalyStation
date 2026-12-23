@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_supermatter_supermatter;
 
 namespace Anomaly.Core.Tg;
 
@@ -148,18 +149,18 @@ public partial class obj_machinery_power_supermatter_crystal : obj_machinery_pow
         if (isliving(user))
         {
             if (!Dm.truthy(immune) && (get_dist(user, this) < SM_HALLUCINATION_RANGE(internal_energy)))
-                Dm.append(ref dot, span_danger(I18n.T("You get headaches just from looking at it.")));
+                Dm.append(ref dot, span_danger(I18n.T(Tx.you_get_headaches_just_from_looking_at)));
             mob_living living_user = (mob_living)user;
             if (HAS_TRAIT(user, TRAIT_REMOTE_TASTING))
             {
-                to_chat(user, span_warning(I18n.T("The taste is overwhelming and indescribable!")));
+                to_chat(user, span_warning(I18n.T(Tx.the_taste_is_overwhelming_and_indescriba)));
                 await living_user.electrocute_act(shock_damage: 15, source: this, flags: Dm.bitor(SHOCK_KNOCKDOWN, SHOCK_NOGLOVES));
-                Dm.append(ref dot, span_notice(I18n.T("It could use a little more Sodium Chloride...")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.it_could_use_a_little_more_sodium)));
             }
         }
 
         if (Dm.truthy(holiday_lights))
-            Dm.append(ref dot, span_notice(I18n.T("Radiating both festive cheer and actual radiation, it has a dazzling spectacle lights wrapped lovingly around the base transforming it from a potential doomsday device into a cosmic yuletide centerpiece.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.radiating_both_festive_cheer_and_actual)));
 
         Dm.append(ref dot, delamination_strategy.examine(this));
         return dot;
@@ -185,7 +186,7 @@ public partial class obj_machinery_power_supermatter_crystal : obj_machinery_pow
         {
             turf did_it_melt = await local_turf.Melt() as turf;
             if (!isclosedturf(did_it_melt)) //In case some joker finds way to place these on indestructible walls
-                visible_message(span_warning(I18n.T("[] melts through []!", this, local_turf)));
+                visible_message(span_warning(I18n.T(Tx.melts_through, this, local_turf)));
             return dot.Value;
         }
 
@@ -551,9 +552,9 @@ public partial class obj_machinery_power_supermatter_crystal : obj_machinery_pow
         final_countdown = TRUE;
 
         notify_ghosts(
-            I18n.T("[] has begun the delamination process!", this),
+            I18n.T(Tx.has_begun_the_delamination_process, this),
             source: this,
-            header: I18n.T("Meltdown Incoming"));
+            header: I18n.T(Tx.meltdown_incoming));
 
         DmList count_down_messages = delamination_strategy.count_down_messages() as DmList;
 
@@ -571,7 +572,7 @@ public partial class obj_machinery_power_supermatter_crystal : obj_machinery_pow
             delamination_countdown_time = SUPERMATTER_SLIVER_REMOVED_COUNTDOWN_TIME;
             radio.talk_into(
                 this,
-                I18n.T("WARNING: Projected time until full crystal delamination significantly lower than expected. Please inspect crystal for structural abnormalities or sabotage!"),
+                I18n.T(Tx.warning_projected_time_until_full_crysta),
                 emergency_channel,
                 Dm.list(SPAN_COMMAND)
             );
@@ -1007,7 +1008,7 @@ public partial class obj_machinery_power_supermatter_crystal : obj_machinery_pow
     [SignalHandler]
     public virtual void holiday_hat_examine(atom source = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(examine_list, span_info(I18n.T("There's a santa hat placed atop it. How it got there without being dusted is a mystery.")));
+        Dm.append(examine_list, span_info(I18n.T(Tx.theres_a_santa_hat_placed_atop_it)));
     }
 }
 

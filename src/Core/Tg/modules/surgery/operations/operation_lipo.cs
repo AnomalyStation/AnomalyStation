@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_lipo;
 
 namespace Anomaly.Core.Tg;
 
@@ -17,7 +18,7 @@ public partial class datum_surgery_operation_limb_lipoplasty : datum_surgery_ope
     // tg: code/modules/surgery/operations/operation_lipo.dm:26
     public override object get_any_tool()
     {
-        return I18n.T("Any sharp edged item");
+        return I18n.T(Tx.any_sharp_edged_item);
     }
 
     // tg: code/modules/surgery/operations/operation_lipo.dm:29
@@ -30,9 +31,9 @@ public partial class datum_surgery_operation_limb_lipoplasty : datum_surgery_ope
     public override object all_required_strings()
     {
         object dot = Dm.list();
-        Dm.append(ref dot, I18n.T("operate on chest (target chest)"));
+        Dm.append(ref dot, I18n.T(Tx.operate_on_chest_target_chest));
         Dm.append(ref dot, base.all_required_strings());
-        Dm.append(ref dot, I18n.T("the patient must have excess fat to remove"));
+        Dm.append(ref dot, I18n.T(Tx.the_patient_must_have_excess_fat_to));
         return dot;
     }
 
@@ -63,10 +64,10 @@ public partial class datum_surgery_operation_limb_lipoplasty : datum_surgery_ope
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to cut away []'s excess fat...", limb.owner)),
-            span_notice(I18n.T("[] begins to cut away []'s excess fat.", surgeon, limb.owner)),
-            span_notice(I18n.T("[] begins to cut []'s [] with [].", surgeon, limb.owner, limb.plaintext_zone, tool)));
-        await display_pain(limb.owner, I18n.T("You feel a stabbing in your []!", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_begin_to_cut_away_s_excess, limb.owner)),
+            span_notice(I18n.T(Tx.begins_to_cut_away_s_excess_fat, surgeon, limb.owner)),
+            span_notice(I18n.T(Tx.begins_to_cut_s_with, surgeon, limb.owner, limb.plaintext_zone, tool)));
+        await display_pain(limb.owner, I18n.T(Tx.you_feel_a_stabbing_in_your, limb.plaintext_zone));
     }
 
     // tg: code/modules/surgery/operations/operation_lipo.dm:61
@@ -76,9 +77,9 @@ public partial class datum_surgery_operation_limb_lipoplasty : datum_surgery_ope
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You successfully remove excess fat from []'s body!", limb.owner)),
-            span_notice(I18n.T("[] successfully removes excess fat from []'s body!", surgeon, limb.owner)),
-            span_notice(I18n.T("[] finishes cutting away excess fat from []'s [].", surgeon, limb.owner, limb.plaintext_zone)));
+            span_notice(I18n.T(Tx.you_successfully_remove_excess_fat_from, limb.owner)),
+            span_notice(I18n.T(Tx.successfully_removes_excess_fat_from_s_b, surgeon, limb.owner)),
+            span_notice(I18n.T(Tx.finishes_cutting_away_excess_fat_from_s, surgeon, limb.owner, limb.plaintext_zone)));
         float removednutriment = limb.owner.nutrition;
         limb.owner.overeatduration = 0; //patient is unfatted
         await limb.owner.set_nutrition(NUTRITION_LEVEL_WELL_FED);
@@ -101,8 +102,8 @@ public partial class datum_surgery_operation_limb_lipoplasty : datum_surgery_ope
             return null;
 
         obj_item_food_meat_slab newmeat = (obj_item_food_meat_slab)Dm.@new(typeofmeat, limb.owner.drop_location());
-        newmeat.name = I18n.T("fatty meat");
-        newmeat.desc = I18n.T("Extremely fatty tissue taken from a patient.");
+        newmeat.name = I18n.T(Tx.fatty_meat);
+        newmeat.desc = I18n.T(Tx.extremely_fatty_tissue_taken_from_a_pati);
         newmeat.subjectname = Dm.text("[]", limb.owner.real_name);
         newmeat.subjectjob = limb.owner.job;
         await ((datum_reagents)newmeat.reagents).add_reagent(typeof(datum_reagent_consumable_nutriment), (removednutriment / Dm.num(Dm.initial(typeof(datum_reagent_consumable_nutriment), (datum_reagent_consumable_nutriment o) => o.nutriment_factor))));

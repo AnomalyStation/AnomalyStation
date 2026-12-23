@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_beard;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,7 +38,7 @@ public partial class datum_symptom_beard : datum_symptom
             float index = min(max(beard_order.Find(manly_man.facial_hairstyle) + 1, disease.stage - 1), beard_order.len);
             if (index > 0 && !Dm.eq(manly_man.facial_hairstyle, beard_order[index]))
             {
-                to_chat(manly_man, span_warning(I18n.T("Your chin itches.")));
+                to_chat(manly_man, span_warning(I18n.T(Tx.your_chin_itches)));
                 manly_man.set_facial_hairstyle(beard_order[index], update: TRUE);
             }
         }

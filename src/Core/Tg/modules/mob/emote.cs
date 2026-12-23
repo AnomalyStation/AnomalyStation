@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_emote;
 
 namespace Anomaly.Core.Tg;
 
@@ -63,7 +64,7 @@ public partial class mob : atom_movable
                 object custom = trim(copytext_char(typed, 1, MAX_MESSAGE_LEN));
                 if (Dm.truthy(length(custom)))
                     return await emote("me", NONE, custom, TRUE);
-                to_chat(this, span_notice(I18n.T("'[]' emote does not exist. Say *help for a list.", act)));
+                to_chat(this, span_notice(I18n.T(Tx.emote_does_not_exist_say_help_for, act)));
             }
             return FALSE;
         }
@@ -91,7 +92,7 @@ public partial class mob : atom_movable
             return TRUE;
         }
         if (Dm.truthy(intentional) && !silenced && !Dm.truthy(force_silence))
-            to_chat(this, span_notice(I18n.T("Unusable emote '[]'. Say *help for a list.", act)));
+            to_chat(this, span_notice(I18n.T(Tx.unusable_emote_say_help_for_a_list, act)));
         return FALSE;
     }
 }
@@ -104,8 +105,8 @@ public partial class datum_emote_help : datum_emote
     {
         object dot = await base.run_emote(user, @params, type_override, intentional);
         DmList keys = Dm.list();
-        DmList message = Dm.list(I18n.T("Available emotes, you can use them with say [] \n", span_bold("\"*emote\"")));
-        Dm.append(ref message, span_smallnoticeital(I18n.T("Note - emotes highlighted in blue play a sound \n\n")));
+        DmList message = Dm.list(I18n.T(Tx.available_emotes_you_can_use_them_with, span_bold("\"*emote\"")));
+        Dm.append(ref message, span_smallnoticeital(I18n.T(Tx.note_emotes_highlighted_in_blue_play_a)));
 
         foreach (object key in Dm.each(GLOB.emote_list))
         {
@@ -163,16 +164,16 @@ public partial class datum_emote_flip : datum_emote
             {
                 await flippy_mcgee.Knockdown(1 * SECONDS);
                 flippy_mcgee.visible_message(
-                    span_notice(I18n.T("[] attempts to do a flip and falls over, what a doofus!", flippy_mcgee)),
-                    span_notice(I18n.T("You attempt to do a flip while still off balance from the last flip and fall down!")));
+                    span_notice(I18n.T(Tx.attempts_to_do_a_flip_and_falls, flippy_mcgee)),
+                    span_notice(I18n.T(Tx.you_attempt_to_do_a_flip_while)));
                 if (prob(fall_over_prob / 2))
                     await flippy_mcgee.adjust_brute_loss(1);
             }
             else
             {
                 flippy_mcgee.visible_message(
-                    span_notice(I18n.T("[] stumbles a bit after their flip.", flippy_mcgee)),
-                    span_notice(I18n.T("You stumble a bit from still being off balance from your last flip.")));
+                    span_notice(I18n.T(Tx.stumbles_a_bit_after_their_flip, flippy_mcgee)),
+                    span_notice(I18n.T(Tx.you_stumble_a_bit_from_still_being)));
             }
         }
         return dot;
@@ -210,7 +211,7 @@ public partial class datum_emote_spin : datum_emote
 
         if (prob(mob.BEYBLADE_DIZZINESS_PROBABILITY))
         {
-            to_chat(carbon_user, span_warning(I18n.T("You feel woozy from spinning.")));
+            to_chat(carbon_user, span_warning(I18n.T(Tx.you_feel_woozy_from_spinning)));
             await carbon_user.set_dizzy_if_lower(mob.BEYBLADE_DIZZINESS_DURATION);
             await carbon_user.adjust_confusion_up_to(mob.BEYBLADE_CONFUSION_INCREMENT, mob.BEYBLADE_CONFUSION_LIMIT);
         }

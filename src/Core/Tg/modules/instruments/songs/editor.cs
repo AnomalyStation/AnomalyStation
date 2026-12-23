@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_instruments_songs_editor;
 
 namespace Anomaly.Core.Tg;
 
@@ -152,13 +153,13 @@ public partial class datum_song : datum
                 object song_text = "";
                 do
                 {
-                    song_text = await tgui_input_text(user, I18n.T("Please paste the entire song, formatted:"), name, max_length: maxChars, multiline: TRUE);
+                    song_text = await tgui_input_text(user, I18n.T(Tx.please_paste_the_entire_song_formatted), name, max_length: maxChars, multiline: TRUE);
                     if (!in_range(parent, user))
                         return null;
 
                     if (Dm.length(Dm.str(song_text)) >= maxChars)
                     {
-                        object should_continue = await tgui_alert(user, I18n.T("Your message is too long! Would you like to continue editing it?"), I18n.T("Warning"), Dm.list("Yes", "No"));
+                        object should_continue = await tgui_alert(user, I18n.T(Tx.your_message_is_too_long_would_you), I18n.T(Tx.warning), Dm.list("Yes", "No"));
                         if (!Dm.eq(should_continue, "Yes"))
                             break;
                     }
@@ -174,7 +175,7 @@ public partial class datum_song : datum
                 return TRUE;
             case "add_new_line":
             {
-                object newline = await tgui_input_text(user, I18n.T("Enter your line"), parent.name, max_length: datum_controller_subsystem_processing_instruments.musician_maxlinechars);
+                object newline = await tgui_input_text(user, I18n.T(Tx.enter_your_line), parent.name, max_length: datum_controller_subsystem_processing_instruments.musician_maxlinechars);
                 if (!Dm.truthy(newline) || !in_range(parent, user))
                     return null;
                 if (Dm.length(lines) > datum_controller_subsystem_processing_instruments.musician_maxlines)
@@ -198,7 +199,7 @@ public partial class datum_song : datum
                 float line_to_edit = Dm.num(@params["line_editing"]);
                 if (line_to_edit > Dm.length(lines) || line_to_edit < 1)
                     return FALSE;
-                object new_line_text = await tgui_input_text(user, I18n.T("Enter your line "), parent.name, lines[(int)line_to_edit], max_length: datum_controller_subsystem_processing_instruments.musician_maxlinechars);
+                object new_line_text = await tgui_input_text(user, I18n.T(Tx.enter_your_line_2), parent.name, lines[(int)line_to_edit], max_length: datum_controller_subsystem_processing_instruments.musician_maxlinechars);
                 if (new_line_text == null || !in_range(parent, user))
                     return FALSE;
                 lines[(int)line_to_edit] = new_line_text;
@@ -295,7 +296,7 @@ public partial class datum_song : datum
             if (Dm.length(lines) > datum_controller_subsystem_processing_instruments.musician_maxlines)
             {
                 if (user != null)
-                    to_chat(user, I18n.T("Too many lines!"));
+                    to_chat(user, I18n.T(Tx.too_many_lines));
                 lines.Cut((int)datum_controller_subsystem_processing_instruments.musician_maxlines + 1);
             }
             int linenum = 1;
@@ -304,7 +305,7 @@ public partial class datum_song : datum
                 if (Dm.str(l).Length > datum_controller_subsystem_processing_instruments.musician_maxlinechars)
                 {
                     if (user != null)
-                        to_chat(user, I18n.T("Line [] too long!", linenum));
+                        to_chat(user, I18n.T(Tx.line_too_long, linenum));
                     lines.Remove(l);
                 }
                 else

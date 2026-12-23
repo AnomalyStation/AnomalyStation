@@ -1,0 +1,1 @@
+toggle = Toggle { $a1 }

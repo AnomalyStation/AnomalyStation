@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_fugitive_hunters_hunter_gear;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class obj_machinery_fugitive_capture : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("Add a prisoner by dragging them into the machine.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.add_a_prisoner_by_dragging_them_into)));
         return dot;
     }
 
@@ -40,7 +41,7 @@ public partial class obj_machinery_fugitive_capture : obj_machinery
         var fug_antag = fugitive.mind?.has_antag_datum(typeof(datum_antagonist_fugitive)) as datum_antagonist_fugitive;
         if (fug_antag == null)
         {
-            to_chat(fugitive_hunter, span_warning(I18n.T("This is not a wanted fugitive!")));
+            to_chat(fugitive_hunter, span_warning(I18n.T(Tx.this_is_not_a_wanted_fugitive)));
             return null;
         }
         if (Dm.truthy(await do_after(fugitive_hunter, 5 * SECONDS, target: fugitive)))
@@ -53,7 +54,7 @@ public partial class obj_machinery_fugitive_capture : obj_machinery
     {
         await fugitive.forceMove(this);
         antag.is_captured = TRUE;
-        to_chat(fugitive, span_userdanger(I18n.T("You are thrown into a vast void of bluespace, and as you fall further into oblivion the comparatively small entrance to reality gets smaller and smaller until you cannot see it anymore. You have failed to avoid capture.")));
+        to_chat(fugitive, span_userdanger(I18n.T(Tx.you_are_thrown_into_a_vast_void)));
         fugitive.ghostize(TRUE); //so they cannot suicide, round end stuff.
         await use_energy(active_power_usage);
     }
@@ -72,7 +73,7 @@ public partial class obj_machinery_fugitive_capture_psyker : obj_machinery_fugit
             var fug_antag = potential_victim.mind?.has_antag_datum(typeof(datum_antagonist_fugitive)) as datum_antagonist_fugitive;
             if (fug_antag != null)
             {
-                potential_victim.visible_message(span_alert(I18n.T("[] is violently sucked into the []!", potential_victim, this)));
+                potential_victim.visible_message(span_alert(I18n.T(Tx.is_violently_sucked_into_the, potential_victim, this)));
                 Waiting.NoSleep(add_prisoner(potential_victim, fug_antag));
             }
         }
@@ -94,7 +95,7 @@ public partial class obj_item_clothing_suit_armor_reactive_psykerboost : obj_ite
     public override async DmTask<object> reactive_activation(mob_living_carbon_human owner = null, atom_movable hitby = null, string attack_text = null, float? final_block_chance = null, float? damage = null, float? attack_type = null)
     {
         attack_text ??= "the attack";
-        owner.visible_message(span_danger(I18n.T("[] blocks [], psykerboosting []'s mental powers!", this, attack_text, owner)));
+        owner.visible_message(span_danger(I18n.T(Tx.blocks_psykerboosting_s_mental_powers, this, attack_text, owner)));
         foreach (datum_action_cooldown_spell psychic_ability in Dm.each<datum_action_cooldown_spell>(owner.actions))
         {
             if (Dm.eq(psychic_ability.school, SCHOOL_PSYCHIC))
@@ -108,7 +109,7 @@ public partial class obj_item_clothing_suit_armor_reactive_psykerboost : obj_ite
     public override async DmTask<object> emp_activation(mob_living_carbon_human owner = null, atom_movable hitby = null, string attack_text = null, float? final_block_chance = null, float? damage = null, float? attack_type = null)
     {
         attack_text ??= "the attack";
-        owner.visible_message(span_danger(I18n.T("[] blocks [], draining []'s mental powers!", this, attack_text, owner)));
+        owner.visible_message(span_danger(I18n.T(Tx.blocks_draining_s_mental_powers, this, attack_text, owner)));
         foreach (datum_action_cooldown_spell psychic_ability in Dm.each<datum_action_cooldown_spell>(owner.actions))
         {
             if (Dm.eq(psychic_ability.school, SCHOOL_PSYCHIC))
@@ -136,14 +137,14 @@ public partial class obj_machinery_fugitive_locator : obj_machinery
         // COOLDOWN_FINISHED(src, locate_cooldown), inline (rules 11.1 (a))
         if (locate_cooldown > world.time)
         {
-            balloon_alert_to_viewers(I18n.T("locator recharging!"), vision_distance: 3);
+            balloon_alert_to_viewers(I18n.T(Tx.locator_recharging), vision_distance: 3);
             return null;
         }
         mob_living bounty = locate_fugitive();
         if (bounty == null)
-            await say(I18n.T("No bounty targets detected."));
+            await say(I18n.T(Tx.no_bounty_targets_detected));
         else
-            await say(I18n.T("Bounty Target Located. Bounty ID: []. Location: []", bounty.real_name, get_area_name(bounty)));
+            await say(I18n.T(Tx.bounty_target_located_bounty_id_location, bounty.real_name, get_area_name(bounty)));
 
         // COOLDOWN_START(src, locate_cooldown, 40 SECONDS)
         locate_cooldown = world.time + 40 * SECONDS;

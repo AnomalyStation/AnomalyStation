@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_warrant;
 
 namespace Anomaly.Core.Tg;
 
@@ -114,7 +115,7 @@ public partial class obj_machinery_computer_warrant : obj_machinery_computer
 
         if (!isliving(user) || issilicon(user))
         {
-            to_chat(user, span_warning(I18n.T("ACCESS DENIED")));
+            to_chat(user, span_warning(I18n.T(Tx.access_denied)));
             playsound(this, Dm.resource("sound/machines/terminal/terminal_error.ogg"), 100, TRUE);
             return FALSE;
         }
@@ -123,7 +124,7 @@ public partial class obj_machinery_computer_warrant : obj_machinery_computer
         obj_item_card_id auth = player.get_idcard(TRUE) as obj_item_card_id;
         if (auth == null)
         {
-            to_chat(user, span_warning(I18n.T("ACCESS DENIED: No ID card detected.")));
+            to_chat(user, span_warning(I18n.T(Tx.access_denied_no_id_card_detected)));
             playsound(this, Dm.resource("sound/machines/terminal/terminal_error.ogg"), 100, TRUE);
             return FALSE;
         }
@@ -131,20 +132,20 @@ public partial class obj_machinery_computer_warrant : obj_machinery_computer
         datum_bank_account account = auth.registered_account;
         if (!Dm.truthy(account?.account_holder) || Dm.eq(account.account_holder, "Unassigned"))
         {
-            to_chat(user, span_warning(I18n.T("ACCESS DENIED: No account linked to ID.")));
+            to_chat(user, span_warning(I18n.T(Tx.access_denied_no_account_linked_to_id)));
             playsound(this, Dm.resource("sound/machines/terminal/terminal_error.ogg"), 100, TRUE);
             return FALSE;
         }
 
         object amount = @params["amount"];
-        if (!Dm.truthy(amount) || !isnum(amount) || Dm.num(amount) <= 0 || Dm.gt(amount, warrant.fine) || !Dm.truthy(account.adjust_money(-Dm.num(amount), I18n.T("Paid fine for []", target.name))))
+        if (!Dm.truthy(amount) || !isnum(amount) || Dm.num(amount) <= 0 || Dm.gt(amount, warrant.fine) || !Dm.truthy(account.adjust_money(-Dm.num(amount), I18n.T(Tx.paid_fine_for, target.name))))
         {
-            to_chat(user, span_warning(I18n.T("ACCESS DENIED: Invalid amount.")));
+            to_chat(user, span_warning(I18n.T(Tx.access_denied_invalid_amount)));
             playsound(this, Dm.resource("sound/machines/terminal/terminal_error.ogg"), 100, TRUE);
             return FALSE;
         }
 
-        await account.bank_card_talk(I18n.T("You have paid [][] towards []'s fine of [][].", amount, MONEY_SYMBOL, target.name, warrant.fine, MONEY_SYMBOL));
+        await account.bank_card_talk(I18n.T(Tx.you_have_paid_towards_s_fine_of, amount, MONEY_SYMBOL, target.name, warrant.fine, MONEY_SYMBOL));
         log_econ(Dm.text("[][] was transferred from []'s transaction to []'s [][] fine", amount, MONEY_SYMBOL, user, target.name, warrant.fine, MONEY_SYMBOL));
         SSblackbox.record_feedback("amount", "credits_transferred", amount);
         warrant.pay_fine(amount);
@@ -152,13 +153,13 @@ public partial class obj_machinery_computer_warrant : obj_machinery_computer
         if (Dm.num(amount) >= 100 && !Dm.eq(target?.name, user))
         {
             DmList titles = Dm.list(
-                I18n.T("An anonymous benefactor"),
-                I18n.T("A generous citizen"),
-                I18n.T("A kind soul"),
-                I18n.T("A good samaritan"),
-                I18n.T("A friendly face"),
-                I18n.T("A helpful stranger"));
-            warrant.alert_owner(user, this, target.name, I18n.T("[] has paid [][] towards your fine.", pick(titles), amount, MONEY_SYMBOL));
+                I18n.T(Tx.an_anonymous_benefactor),
+                I18n.T(Tx.a_generous_citizen),
+                I18n.T(Tx.a_kind_soul),
+                I18n.T(Tx.a_good_samaritan),
+                I18n.T(Tx.a_friendly_face),
+                I18n.T(Tx.a_helpful_stranger));
+            warrant.alert_owner(user, this, target.name, I18n.T(Tx.has_paid_towards_your_fine, pick(titles), amount, MONEY_SYMBOL));
         }
 
         datum_bank_account sec_account = SSeconomy.get_dep_account(ACCOUNT_SEC);
@@ -168,7 +169,7 @@ public partial class obj_machinery_computer_warrant : obj_machinery_computer
         if (!Dm.eq(warrant.fine, 0) || Dm.eq(target.name, user))
             return TRUE;
 
-        warrant.alert_owner(user, this, target.name, I18n.T("One of your outstanding warrants has been completely paid."));
+        warrant.alert_owner(user, this, target.name, I18n.T(Tx.one_of_your_outstanding_warrants_has_bee));
         warrant.valid = FALSE;
         return TRUE;
     }
@@ -190,7 +191,7 @@ public partial class obj_machinery_computer_warrant : obj_machinery_computer
     {
         if (Dm.truthy(printing))
         {
-            balloon_alert(user, I18n.T("printer busy"));
+            balloon_alert(user, I18n.T(Tx.printer_busy));
             playsound(this, Dm.resource("sound/machines/terminal/terminal_error.ogg"), 100, TRUE);
             return FALSE;
         }
@@ -213,12 +214,12 @@ public partial class obj_machinery_computer_warrant : obj_machinery_computer
         bounty_text += Dm.text("<center><b>FINE:</b> [] []</center>", warrant.fine, MONEY_NAME);
 
         printing = TRUE;
-        balloon_alert(user, I18n.T("printing"));
+        balloon_alert(user, I18n.T(Tx.printing));
         playsound(this, Dm.resource("sound/machines/printer.ogg"), 100, TRUE);
 
         obj_item_paper bounty = Dm.@new<obj_item_paper>(null);
-        bounty.name = I18n.T("Bounty for []", target.name);
-        bounty.desc = I18n.T("A [][] bounty for [].", warrant.fine, MONEY_SYMBOL, target.name);
+        bounty.name = I18n.T(Tx.bounty_for, target.name);
+        bounty.desc = I18n.T(Tx.a_bounty_for, warrant.fine, MONEY_SYMBOL, target.name);
         bounty.add_raw_text(bounty_text);
         await bounty.update_icon();
 

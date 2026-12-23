@@ -1,0 +1,9 @@
+wont-budge-its-impossible-to-put-it = { $a1 } won't budge, it's impossible to put it on!
+you-are-trying-to-equip-this-item = You are trying to equip this item to an unsupported inventory slot. Report this to a coder!
+you-have-no-to-take-something-out = You have no { $a1 } to take something out of!
+you-cant-fit-into-your = You can't fit { $a1 } into your { $a2 }!
+is-locked = \The { $a1 } is locked!
+theres-nothing-in-your-to-take-out = There's nothing in your { $a1 } to take out!
+cant-use = { $a1 } can't use { $a2 }!
+isnt-airtight-you-need-a-mask = { $a1 } isn't airtight! You need a mask!
+you-need-a-mask = You need a mask!

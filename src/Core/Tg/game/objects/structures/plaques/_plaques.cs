@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_plaques__plaques;
 
 namespace Anomaly.Core.Tg;
 
@@ -63,14 +64,14 @@ public partial class obj_structure_plaque : obj_structure
     public override async DmTask<object> wrench_act(mob_living user = null, obj_item tool = null)
     {
         await base.wrench_act(user, tool);
-        user.visible_message(span_notice(I18n.T("[] starts removing []...", user, this)),
-            span_notice(I18n.T("You start unfastening [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_removing, user, this)),
+            span_notice(I18n.T(Tx.you_start_unfastening, this)));
         tool.play_tool_sound(this);
         if (!Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS)))
             return TRUE;
         playsound(this, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
-        user.visible_message(span_notice(I18n.T("[] unfastens [].", user, this)),
-            span_notice(I18n.T("You unfasten [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.unfastens, user, this)),
+            span_notice(I18n.T(Tx.you_unfasten, this)));
         obj_item_plaque unwrenched_plaque = Dm.@new<obj_item_plaque>(get_turf(user));
         if (Dm.truthy(engraved)) //If it's still just a basic unengraved plaque, we can (and should) skip some of the below variable transfers.
         {
@@ -93,17 +94,17 @@ public partial class obj_structure_plaque : obj_structure
             return FALSE;
         if (Dm.eq(atom_integrity, max_integrity))
         {
-            to_chat(user, span_warning(I18n.T("This plaque is already in perfect condition.")));
+            to_chat(user, span_warning(I18n.T(Tx.this_plaque_is_already_in_perfect_condit)));
             return TRUE;
         }
         if (!Dm.truthy(tool.tool_start_check(user, amount: 1)))
             return TRUE;
-        user.visible_message(span_notice(I18n.T("[] starts repairing []...", user, this)),
-            span_notice(I18n.T("You start repairing [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_repairing, user, this)),
+            span_notice(I18n.T(Tx.you_start_repairing, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, volume: 50)))
             return TRUE;
-        user.visible_message(span_notice(I18n.T("[] finishes repairing [].", user, this)),
-            span_notice(I18n.T("You finish repairing [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.finishes_repairing, user, this)),
+            span_notice(I18n.T(Tx.you_finish_repairing, this)));
         atom_integrity = max_integrity;
         return TRUE;
     }
@@ -118,44 +119,44 @@ public partial class obj_structure_plaque : obj_structure
         {
             if (Dm.truthy(engraved))
             {
-                to_chat(user, span_warning(I18n.T("This plaque has already been engraved, and your pen isn't fancy enough to engrave it anyway! Find a fountain pen.")));
+                to_chat(user, span_warning(I18n.T(Tx.this_plaque_has_already_been_engraved_an)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            to_chat(user, span_warning(I18n.T("Your pen isn't fancy enough to engrave this! Find a fountain pen."))); //Go steal the Curator's.
+            to_chat(user, span_warning(I18n.T(Tx.your_pen_isnt_fancy_enough_to_engrave))); //Go steal the Curator's.
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (Dm.truthy(engraved))
         {
-            to_chat(user, span_warning(I18n.T("This plaque has already been engraved.")));
+            to_chat(user, span_warning(I18n.T(Tx.this_plaque_has_already_been_engraved)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        object namechoice = await tgui_input_text(user, I18n.T("Title this plaque. (e.g. 'Best HoP Award', 'Great Ashwalker War Memorial')"), I18n.T("Plaque Customization"), max_length: MAX_NAME_LEN);
+        object namechoice = await tgui_input_text(user, I18n.T(Tx.title_this_plaque_e_g_best_hop), I18n.T(Tx.plaque_customization), max_length: MAX_NAME_LEN);
         if (!Dm.truthy(namechoice))
             return ITEM_INTERACT_BLOCKING;
 
-        object descriptionchoice = await tgui_input_text(user, I18n.T("Engrave this plaque's text"), I18n.T("Plaque Customization"), max_length: MAX_PLAQUE_LEN);
+        object descriptionchoice = await tgui_input_text(user, I18n.T(Tx.engrave_this_plaques_text), I18n.T(Tx.plaque_customization), max_length: MAX_PLAQUE_LEN);
         if (!Dm.truthy(descriptionchoice))
             return ITEM_INTERACT_BLOCKING;
 
         if (!Dm.truthy(await Adjacent(user))) //Make sure user is adjacent still
         {
-            to_chat(user, span_warning(I18n.T("You need to stand next to the plaque to engrave it!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_stand_next_to_the)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        user.visible_message(span_notice(I18n.T("[] begins engraving [].", user, this)),
-            span_notice(I18n.T("You begin engraving [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.begins_engraving, user, this)),
+            span_notice(I18n.T(Tx.you_begin_engraving, this)));
         if (!Dm.truthy(await do_after(user, 4 * SECONDS, target: this))) //This spits out a visible message that somebody is engraving a plaque, then has a delay.
             return ITEM_INTERACT_BLOCKING;
 
         name = Dm.text("\\improper []", namechoice); //We want improper here so examine doesn't get weird if somebody capitalizes the plaque title.
-        desc = I18n.T("The plaque reads: '[]'", descriptionchoice);
+        desc = I18n.T(Tx.the_plaque_reads, descriptionchoice);
         engraved = TRUE; //The plaque now has a name, description, and can't be altered again.
-        user.visible_message(span_notice(I18n.T("[] engraves [].", user, this)),
-            span_notice(I18n.T("You engrave [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.engraves, user, this)),
+            span_notice(I18n.T(Tx.you_engrave, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 }
@@ -171,17 +172,17 @@ public partial class obj_item_plaque : obj_item
             return FALSE;
         if (Dm.eq(atom_integrity, max_integrity))
         {
-            to_chat(user, span_warning(I18n.T("This plaque is already in perfect condition.")));
+            to_chat(user, span_warning(I18n.T(Tx.this_plaque_is_already_in_perfect_condit)));
             return TRUE;
         }
         if (!Dm.truthy(tool.tool_start_check(user, amount: 1)))
             return TRUE;
-        user.visible_message(span_notice(I18n.T("[] starts repairing []...", user, this)),
-            span_notice(I18n.T("You start repairing [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_repairing, user, this)),
+            span_notice(I18n.T(Tx.you_start_repairing, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, volume: 50)))
             return TRUE;
-        user.visible_message(span_notice(I18n.T("[] finishes repairing [].", user, this)),
-            span_notice(I18n.T("You finish repairing [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.finishes_repairing, user, this)),
+            span_notice(I18n.T(Tx.you_finish_repairing, this)));
         atom_integrity = max_integrity;
         return TRUE;
     }
@@ -197,44 +198,44 @@ public partial class obj_item_plaque : obj_item
         {
             if (Dm.truthy(engraved))
             {
-                to_chat(user, span_warning(I18n.T("This plaque has already been engraved, and your pen isn't fancy enough to engrave it anyway! Find a fountain pen.")));
+                to_chat(user, span_warning(I18n.T(Tx.this_plaque_has_already_been_engraved_an)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            to_chat(user, span_warning(I18n.T("Your pen isn't fancy enough to engrave this! Find a fountain pen."))); //Go steal the Curator's.
+            to_chat(user, span_warning(I18n.T(Tx.your_pen_isnt_fancy_enough_to_engrave))); //Go steal the Curator's.
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (Dm.truthy(engraved))
         {
-            to_chat(user, span_warning(I18n.T("This plaque has already been engraved.")));
+            to_chat(user, span_warning(I18n.T(Tx.this_plaque_has_already_been_engraved)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        object namechoice = await tgui_input_text(user, I18n.T("Title this plaque. (e.g. 'Best HoP Award', 'Great Ashwalker War Memorial')"), I18n.T("Plaque Customization"), max_length: MAX_NAME_LEN);
+        object namechoice = await tgui_input_text(user, I18n.T(Tx.title_this_plaque_e_g_best_hop), I18n.T(Tx.plaque_customization), max_length: MAX_NAME_LEN);
         if (!Dm.truthy(namechoice))
             return ITEM_INTERACT_BLOCKING;
 
-        object descriptionchoice = await tgui_input_text(user, I18n.T("Engrave this plaque's text"), I18n.T("Plaque Customization"), max_length: MAX_PLAQUE_LEN);
+        object descriptionchoice = await tgui_input_text(user, I18n.T(Tx.engrave_this_plaques_text), I18n.T(Tx.plaque_customization), max_length: MAX_PLAQUE_LEN);
         if (!Dm.truthy(descriptionchoice))
             return ITEM_INTERACT_BLOCKING;
 
         if (!Dm.truthy(await Adjacent(user))) //Make sure user is adjacent still
         {
-            to_chat(user, span_warning(I18n.T("You need to stand next to the plaque to engrave it!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_stand_next_to_the)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        user.visible_message(span_notice(I18n.T("[] begins engraving [].", user, this)),
-            span_notice(I18n.T("You begin engraving [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.begins_engraving, user, this)),
+            span_notice(I18n.T(Tx.you_begin_engraving, this)));
         if (!Dm.truthy(await do_after(user, 4 * SECONDS, target: this))) //This spits out a visible message that somebody is engraving a plaque, then has a delay.
             return ITEM_INTERACT_BLOCKING;
 
         name = Dm.text("\\improper []", namechoice); //We want improper here so examine doesn't get weird if somebody capitalizes the plaque title.
-        desc = I18n.T("The plaque reads: '[]'", descriptionchoice);
+        desc = I18n.T(Tx.the_plaque_reads, descriptionchoice);
         engraved = TRUE; //The plaque now has a name, description, and can't be altered again.
-        user.visible_message(span_notice(I18n.T("[] engraves [].", user, this)),
-            span_notice(I18n.T("You engrave [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.engraves, user, this)),
+            span_notice(I18n.T(Tx.you_engrave, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -256,8 +257,8 @@ public partial class obj_item_plaque : obj_item
             placed_plaque.pixel_x = 32;
         else if (Dm.truthy(Dm.bitand(dir, WEST)))
             placed_plaque.pixel_x = -32;
-        user.visible_message(span_notice(I18n.T("[] fastens [] to [].", user, this, target_turf)),
-            span_notice(I18n.T("You attach [] to [].", this, target_turf)));
+        user.visible_message(span_notice(I18n.T(Tx.fastens_to, user, this, target_turf)),
+            span_notice(I18n.T(Tx.you_attach_to, this, target_turf)));
         playsound(target_turf, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
         if (Dm.truthy(engraved))
         {

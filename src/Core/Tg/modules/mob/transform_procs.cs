@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_transform_procs;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,7 +60,7 @@ public partial class mob_living_carbon : mob_living
         icon = Dm.initial(type, "icon");
         RemoveInvisibility(type);
         set_species(typeof(datum_species_monkey));
-        to_chat(this, span_boldnotice(I18n.T("You are now \\a [].", ((datum_species)dna.species).name)));
+        to_chat(this, span_boldnotice(I18n.T(Tx.you_are_now, ((datum_species)dna.species).name)));
         name = LOWER_TEXT(((datum_species)dna.species).name as string);
         await regenerate_icons();
         set_name();
@@ -112,7 +113,7 @@ public partial class mob_living_carbon : mob_living
         icon = Dm.initial(type, "icon");
         RemoveInvisibility(type);
         set_species(species);
-        to_chat(this, span_boldnotice(I18n.T("You are now \\a [].", ((datum_species)dna.species).name)));
+        to_chat(this, span_boldnotice(I18n.T(Tx.you_are_now, ((datum_species)dna.species).name)));
         // SEND_SIGNAL(src, COMSIG_MONKEY_HUMANIZE) (rules 11.1 (e), a statement)
         if (Dm.truthy(this._listen_lookup?[COMSIG_MONKEY_HUMANIZE]))
             this._SendSignal(COMSIG_MONKEY_HUMANIZE, Dm.list(this));
@@ -170,7 +171,7 @@ public partial class mob : atom_movable
         if (new_corgi == null)
             return null;
         new_corgi.set_combat_mode(TRUE);
-        to_chat(new_corgi, span_boldnotice(I18n.T("You are now a Corgi. Yap Yap!")));
+        to_chat(new_corgi, span_boldnotice(I18n.T(Tx.you_are_now_a_corgi_yap_yap)));
         return null;
     }
 
@@ -181,7 +182,7 @@ public partial class mob : atom_movable
         mob_living_basic_crab new_crab = await transform_into_mob(typeof(mob_living_basic_crab)) as mob_living_basic_crab;
         if (new_crab == null)
             return null;
-        to_chat(new_crab, span_boldnotice(I18n.T("You have evolved into a crab!")));
+        to_chat(new_crab, span_boldnotice(I18n.T(Tx.you_have_evolved_into_a_crab)));
         new_crab.set_combat_mode(TRUE);
         return null;
     }
@@ -194,7 +195,7 @@ public partial class mob : atom_movable
         if (ideal_body == null)
             return null;
         SSblackbox.record_feedback("amount", "gorillas_created", 1);
-        to_chat(ideal_body, span_boldnotice(I18n.T("You are now a gorilla. Ooga ooga!")));
+        to_chat(ideal_body, span_boldnotice(I18n.T(Tx.you_are_now_a_gorilla_ooga_ooga)));
         ideal_body.set_combat_mode(TRUE);
         return ideal_body;
     }
@@ -230,10 +231,10 @@ public partial class mob_living_silicon_robot : mob_living_silicon
     // tg: code/modules/mob/transform_procs.dm:156
     public virtual async DmTask replace_banned_cyborg()
     {
-        to_chat(this, I18n.T("<b>You are job banned from cyborg! Appeal your job ban if you want to avoid this in the future!</b>"));
+        to_chat(this, I18n.T(Tx.you_are_job_banned_from_cyborg_appeal));
         ghostize(FALSE);
 
-        mob chosen_one = await SSpolling.poll_ghosts_for_target(I18n.T("Do you want to play as []?", span_notice(name)), check_jobban: JOB_CYBORG, poll_time: 5 * SECONDS, checked_target: this, alert_pic: this, role_name_text: "cyborg") as mob;
+        mob chosen_one = await SSpolling.poll_ghosts_for_target(I18n.T(Tx.do_you_want_to_play_as, span_notice(name)), check_jobban: JOB_CYBORG, poll_time: 5 * SECONDS, checked_target: this, alert_pic: this, role_name_text: "cyborg") as mob;
         if (chosen_one != null)
         {
             message_admins(Dm.text("[] has taken control of ([]) to replace a jobbanned player.", key_name_admin(chosen_one), key_name_admin(this)));
@@ -269,7 +270,7 @@ public partial class mob : atom_movable
             }
             if (!Dm.truthy(length(landmark_loc)))
             {
-                to_chat(this, I18n.T("Oh god sorry we can't find an unoccupied AI spawn location, so we're spawning you on top of someone."));
+                to_chat(this, I18n.T(Tx.oh_god_sorry_we_cant_find_an));
                 foreach (obj_effect_landmark_start_ai sloc in Dm.each<obj_effect_landmark_start_ai>(GLOB.landmarks_list))
                     Dm.append(ref landmark_loc, sloc.loc);
             }
@@ -333,7 +334,7 @@ public partial class mob : atom_movable
         if (new_xeno == null)
             return;
 
-        to_chat(new_xeno, span_boldnotice(I18n.T("You are now an alien. Hiss.")));
+        to_chat(new_xeno, span_boldnotice(I18n.T(Tx.you_are_now_an_alien_hiss)));
     }
 
     // tg: code/modules/mob/transform_procs.dm:179
@@ -354,6 +355,6 @@ public partial class mob : atom_movable
         }
 
         new_slime.set_combat_mode(TRUE);
-        to_chat(new_slime, span_boldnotice(I18n.T("You are now a slime. Blorble.")));
+        to_chat(new_slime, span_boldnotice(I18n.T(Tx.you_are_now_a_slime_blorble)));
     }
 }

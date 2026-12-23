@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_weaponry_melee_his_grace;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,7 +40,7 @@ public partial class obj_item_his_grace : obj_item
                     desc = "A toolbox painted bright pink. Looking at it makes you feel uneasy.";
                 icon_state = "pink";
                 inhand_icon_state = "toolbox_pink";
-                T.visible_message(span_boldwarning(I18n.T("[] starts to look a little... girly?", this)));
+                T.visible_message(span_boldwarning(I18n.T(Tx.starts_to_look_a_little_girly, this)));
             }
             else if (gender == FEMALE)
             {
@@ -50,7 +51,7 @@ public partial class obj_item_his_grace : obj_item
                     desc = "A toolbox painted bright green. Looking at it makes you feel uneasy.";
                 icon_state = "green";
                 inhand_icon_state = "toolbox_green";
-                T.visible_message(span_boldwarning(I18n.T("[] begins to look a little more... manly?", this)));
+                T.visible_message(span_boldwarning(I18n.T(Tx.begins_to_look_a_little_more_manly, this)));
             }
             if (holder != null)
                 holder.remove_status_effect(typeof(datum_status_effect_his_grace));
@@ -162,20 +163,20 @@ public partial class obj_item_his_grace : obj_item
         {
             // DM's switch takes the first range that holds the value
             if (bloodthirst >= HIS_GRACE_SATIATED && bloodthirst <= HIS_GRACE_PECKISH)
-                Dm.append(ref dot, span_his_grace(I18n.T("[] isn't very hungry. Not yet.", this)));
+                Dm.append(ref dot, span_his_grace(I18n.T(Tx.isnt_very_hungry_not_yet, this)));
             else if (bloodthirst >= HIS_GRACE_PECKISH && bloodthirst <= HIS_GRACE_HUNGRY)
-                Dm.append(ref dot, span_his_grace(I18n.T("[] would like a snack.", this)));
+                Dm.append(ref dot, span_his_grace(I18n.T(Tx.would_like_a_snack, this)));
             else if (bloodthirst >= HIS_GRACE_HUNGRY && bloodthirst <= HIS_GRACE_FAMISHED)
-                Dm.append(ref dot, span_his_grace(I18n.T("[] is quite hungry now.", this)));
+                Dm.append(ref dot, span_his_grace(I18n.T(Tx.is_quite_hungry_now, this)));
             else if (bloodthirst >= HIS_GRACE_FAMISHED && bloodthirst <= HIS_GRACE_STARVING)
-                Dm.append(ref dot, span_his_grace(I18n.T("[] is openly salivating at the sight of you. Be careful.", this)));
+                Dm.append(ref dot, span_his_grace(I18n.T(Tx.is_openly_salivating_at_the_sight_of, this)));
             else if (bloodthirst >= HIS_GRACE_STARVING && bloodthirst <= HIS_GRACE_CONSUME_OWNER)
-                Dm.append(ref dot, "<span class='his_grace bold'>" + I18n.T("You walk a fine line. [] is very close to devouring you.", this) + "</span>");
+                Dm.append(ref dot, "<span class='his_grace bold'>" + I18n.T(Tx.you_walk_a_fine_line_is_very, this) + "</span>");
             else if (bloodthirst >= HIS_GRACE_CONSUME_OWNER && bloodthirst <= HIS_GRACE_FALL_ASLEEP)
-                Dm.append(ref dot, "<span class='his_grace bold'>" + I18n.T("[] is shaking violently and staring directly at you.", this) + "</span>");
+                Dm.append(ref dot, "<span class='his_grace bold'>" + I18n.T(Tx.is_shaking_violently_and_staring_directl, this) + "</span>");
         }
         else
-            Dm.append(ref dot, span_his_grace(I18n.T("[] is latched closed.", this)));
+            Dm.append(ref dot, span_his_grace(I18n.T(Tx.is_latched_closed, this)));
         return dot;
     }
 
@@ -185,7 +186,7 @@ public partial class obj_item_his_grace : obj_item
         if (!Dm.truthy(awakened))
         {
             await user.forceMove(get_turf(this));
-            user.visible_message(span_warning(I18n.T("[] scrambles out of []!", user, this)), span_notice(I18n.T("You climb out of []!", this)));
+            user.visible_message(span_warning(I18n.T(Tx.scrambles_out_of, user, this)), span_notice(I18n.T(Tx.you_climb_out_of, this)));
         }
         return null;
     }
@@ -209,7 +210,7 @@ public partial class obj_item_his_grace : obj_item
         {
             if (bloodthirst >= HIS_GRACE_CONSUME_OWNER && bloodthirst <= HIS_GRACE_FALL_ASLEEP)
             {
-                master.visible_message(span_boldwarning(I18n.T("[] turns on []!", this, master)), "<span class='his_grace big bold'>" + I18n.T("[] turns on you!", this) + "</span>");
+                master.visible_message(span_boldwarning(I18n.T(Tx.turns_on, this, master)), "<span class='his_grace big bold'>" + I18n.T(Tx.turns_on_you, this) + "</span>");
                 Waiting.NoSleep(do_attack_animation(master, null, this));
                 Waiting.NoSleep(master.emote("scream"));
                 master.remove_status_effect(typeof(datum_status_effect_his_grace));
@@ -241,7 +242,7 @@ public partial class obj_item_his_grace : obj_item
         {
             if (!IS_UNCONSCIOUS_OR_CRIT(L))
             {
-                L.visible_message(span_warning(I18n.T("[] lunges at []!", this, L)), "<span class='his_grace big bold'>" + I18n.T("[] lunges at you!", this) + "</span>");
+                L.visible_message(span_warning(I18n.T(Tx.lunges_at, this, L)), "<span class='his_grace big bold'>" + I18n.T(Tx.lunges_at_you, this) + "</span>");
                 Waiting.NoSleep(do_attack_animation(L, null, this));
                 playsound(L, "sound/items/weapons/smash.ogg", 50, TRUE);
                 playsound(L, "sound/effects/desecration/desecration-01.ogg", 50, TRUE);
@@ -260,15 +261,15 @@ public partial class obj_item_his_grace : obj_item
         if (Dm.truthy(awakened))
             return;
         awakened = TRUE;
-        user.visible_message(span_boldwarning(I18n.T("[] begins to rattle. [] thirsts.", this, p_They())), span_his_grace(I18n.T("You flick []'s latch up. You hope this is a good idea.", this)));
+        user.visible_message(span_boldwarning(I18n.T(Tx.begins_to_rattle_thirsts, this, p_They())), span_his_grace(I18n.T(Tx.you_flick_s_latch_up_you_hope, this)));
         name = Dm.text("[]", p_Their()) + " Grace";
         desc = "A bloodthirsty artifact created by a profane rite.";
         adjust_bloodthirst(1);
         force_bonus = HIS_GRACE_FORCE_BONUS * Dm.num(LAZYLEN(contents));
         notify_ghosts(
-            I18n.T("[] has awoken []!", user.real_name, this),
+            I18n.T(Tx.has_awoken, user.real_name, this),
             source: this,
-            header: I18n.T("All Hail []!", this));
+            header: I18n.T(Tx.all_hail, this));
         playsound(user, "sound/effects/pope_entry.ogg", 100);
         update_appearance();
         move_gracefully();
@@ -290,7 +291,7 @@ public partial class obj_item_his_grace : obj_item
         if (!Dm.truthy(awakened) || Dm.truthy(ascended))
             return;
         turf T = get_turf(this);
-        T.visible_message(span_boldwarning(I18n.T("[] slowly stops rattling and falls still, [] latch snapping shut.", this, p_Their())));
+        T.visible_message(span_boldwarning(I18n.T(Tx.slowly_stops_rattling_and_falls_still_la, this, p_Their())));
         playsound(loc, "sound/items/weapons/batonextend.ogg", 100, TRUE);
         name = Dm.initial(this, (obj_item_his_grace p) => p.name);
         if (gender == MALE)
@@ -311,7 +312,7 @@ public partial class obj_item_his_grace : obj_item
         if (meal == null)
             return;
         int victims = 0;
-        meal.visible_message(span_warning(I18n.T("[] swings open and devours []!", this, meal)), "<span class='his_grace big bold'>" + I18n.T("[] consumes you!", this) + "</span>");
+        meal.visible_message(span_warning(I18n.T(Tx.swings_open_and_devours, this, meal)), "<span class='his_grace big bold'>" + I18n.T(Tx.consumes_you, this) + "</span>");
         await meal.adjust_brute_loss(200);
         playsound(meal, "sound/effects/desecration/desecration-02.ogg", 75, TRUE);
         playsound(this, "sound/items/eatfood.ogg", 100, TRUE);
@@ -354,15 +355,15 @@ public partial class obj_item_his_grace : obj_item
         if (bloodthirst >= HIS_GRACE_CONSUME_OWNER && bloodthirst <= HIS_GRACE_FALL_ASLEEP)
         {
             if (HIS_GRACE_CONSUME_OWNER > prev_bloodthirst)
-                master.visible_message(span_userdanger(I18n.T("[] enters a frenzy!", this)));
+                master.visible_message(span_userdanger(I18n.T(Tx.enters_a_frenzy, this)));
         }
         else if (bloodthirst >= HIS_GRACE_STARVING && bloodthirst <= HIS_GRACE_CONSUME_OWNER)
         {
             ADD_TRAIT(this, TRAIT_NODROP, HIS_GRACE_TRAIT);
             if (HIS_GRACE_STARVING > prev_bloodthirst)
             {
-                master.visible_message(span_boldwarning(I18n.T("[] is starving!", this)), "<span class='his_grace big'>" + I18n.T("[]'s bloodlust overcomes you. [] must be fed, or you will become [] meal.", this, this, p_Their())
-                    + (force_bonus < 15 ? I18n.T(" And still, [] power grows.", p_Their()) : "") + "</span>");
+                master.visible_message(span_boldwarning(I18n.T(Tx.is_starving, this)), "<span class='his_grace big'>" + I18n.T(Tx.s_bloodlust_overcomes_you_must_be_fed, this, this, p_Their())
+                    + (force_bonus < 15 ? I18n.T(Tx.and_still_power_grows, p_Their()) : "") + "</span>");
                 force_bonus = max(force_bonus, 15);
             }
         }
@@ -371,35 +372,35 @@ public partial class obj_item_his_grace : obj_item
             ADD_TRAIT(this, TRAIT_NODROP, HIS_GRACE_TRAIT);
             if (HIS_GRACE_FAMISHED > prev_bloodthirst)
             {
-                master.visible_message(span_warning(I18n.T("[] is very hungry!", this)), "<span class='his_grace big'>" + I18n.T("Spines sink into your hand. [] must feed immediately.", this)
-                    + (force_bonus < 10 ? I18n.T(" [] power grows.", p_Their()) : "") + "</span>");
+                master.visible_message(span_warning(I18n.T(Tx.is_very_hungry, this)), "<span class='his_grace big'>" + I18n.T(Tx.spines_sink_into_your_hand_must_feed, this)
+                    + (force_bonus < 10 ? I18n.T(Tx.power_grows, p_Their()) : "") + "</span>");
                 force_bonus = max(force_bonus, 10);
             }
             if (prev_bloodthirst >= HIS_GRACE_STARVING)
-                master.visible_message(span_warning(I18n.T("[] is now only very hungry!", this)), "<span class='his_grace big'>" + I18n.T("Your bloodlust recedes.") + "</span>");
+                master.visible_message(span_warning(I18n.T(Tx.is_now_only_very_hungry, this)), "<span class='his_grace big'>" + I18n.T(Tx.your_bloodlust_recedes) + "</span>");
         }
         else if (bloodthirst >= HIS_GRACE_HUNGRY && bloodthirst <= HIS_GRACE_FAMISHED)
         {
             if (HIS_GRACE_HUNGRY > prev_bloodthirst)
             {
-                master.visible_message(span_warning(I18n.T("[] is getting hungry.", this)), "<span class='his_grace big'>" + I18n.T("You feel []'s hunger within you.", this)
-                    + (force_bonus < 5 ? I18n.T(" [] power grows.", p_Their()) : "") + "</span>");
+                master.visible_message(span_warning(I18n.T(Tx.is_getting_hungry, this)), "<span class='his_grace big'>" + I18n.T(Tx.you_feel_s_hunger_within_you, this)
+                    + (force_bonus < 5 ? I18n.T(Tx.power_grows, p_Their()) : "") + "</span>");
                 force_bonus = max(force_bonus, 5);
             }
             if (prev_bloodthirst >= HIS_GRACE_FAMISHED)
-                master.visible_message(span_warning(I18n.T("[] is now only somewhat hungry.", this)), span_his_grace(I18n.T("[]'s hunger recedes a little...", this)));
+                master.visible_message(span_warning(I18n.T(Tx.is_now_only_somewhat_hungry, this)), span_his_grace(I18n.T(Tx.s_hunger_recedes_a_little, this)));
         }
         else if (bloodthirst >= HIS_GRACE_PECKISH && bloodthirst <= HIS_GRACE_HUNGRY)
         {
             if (HIS_GRACE_PECKISH > prev_bloodthirst)
-                master.visible_message(span_warning(I18n.T("[] is feeling snackish.", this)), span_his_grace(I18n.T("[] begins to hunger.", this)));
+                master.visible_message(span_warning(I18n.T(Tx.is_feeling_snackish, this)), span_his_grace(I18n.T(Tx.begins_to_hunger, this)));
             if (prev_bloodthirst >= HIS_GRACE_HUNGRY)
-                master.visible_message(span_warning(I18n.T("[] is now only a little peckish.", this)), "<span class='his_grace big'>" + I18n.T("[]'s hunger recedes somewhat...", this) + "</span>");
+                master.visible_message(span_warning(I18n.T(Tx.is_now_only_a_little_peckish, this)), "<span class='his_grace big'>" + I18n.T(Tx.s_hunger_recedes_somewhat, this) + "</span>");
         }
         else if (bloodthirst >= HIS_GRACE_SATIATED && bloodthirst <= HIS_GRACE_PECKISH)
         {
             if (prev_bloodthirst >= HIS_GRACE_PECKISH)
-                master.visible_message(span_warning(I18n.T("[] is satiated.", this)), "<span class='his_grace big'>" + I18n.T("[]'s hunger recedes...", this) + "</span>");
+                master.visible_message(span_warning(I18n.T(Tx.is_satiated, this)), "<span class='his_grace big'>" + I18n.T(Tx.s_hunger_recedes, this) + "</span>");
         }
         force = Dm.initial(this, (obj_item_his_grace p) => p.force) + force_bonus;
     }
@@ -418,8 +419,8 @@ public partial class obj_item_his_grace : obj_item
         if (master != null)
         {
             await master.update_held_items();
-            master.visible_message("<span class='his_grace big bold'>" + I18n.T("Gods will be watching.") + "</span>");
-            name = I18n.T("[]'s mythical toolbox of three powers", master);
+            master.visible_message("<span class='his_grace big bold'>" + I18n.T(Tx.gods_will_be_watching) + "</span>");
+            name = I18n.T(Tx.s_mythical_toolbox_of_three_powers, master);
             master.client?.give_award(typeof(datum_award_achievement_misc_ascension), master);
         }
     }

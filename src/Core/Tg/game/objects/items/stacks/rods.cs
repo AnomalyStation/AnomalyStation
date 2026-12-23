@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_stacks_rods;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class obj_item_stack_rods : obj_item_stack
     // tg: code/game/objects/items/stacks/rods.dm:50
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins to stuff \the [] down [] throat! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));//it looks like theyre ur mum
+        user.visible_message(span_suicide(I18n.T(Tx.begins_to_stuff_he_down_throat_it, user, this, user.p_their(), user.p_theyre())));//it looks like theyre ur mum
         return BRUTELOSS;
     }
 
@@ -108,15 +109,15 @@ public partial class obj_item_stack_rods : obj_item_stack
     {
         if (Dm.num(get_amount()) < 2)
         {
-            balloon_alert(user, I18n.T("not enough rods!"));
+            balloon_alert(user, I18n.T(Tx.not_enough_rods));
             return null;
         }
         if (Dm.truthy(await tool.use_tool(this, user, delay: 0, volume: 40)))
         {
             obj_item_stack_sheet_iron new_item = Dm.@new<obj_item_stack_sheet_iron>(user.loc);
             user.visible_message(
-                span_notice(I18n.T("[] shaped [] into iron sheets with [].", user.name, this, tool)),
-                blind_message: span_hear(I18n.T("You hear welding.")),
+                span_notice(I18n.T(Tx.shaped_into_iron_sheets_with, user.name, this, tool)),
+                blind_message: span_hear(I18n.T(Tx.you_hear_welding)),
                 vision_distance: COMBAT_MESSAGE_RANGE,
                 ignored_mobs: user
             );
@@ -134,8 +135,8 @@ public partial class obj_item_stack_rods : obj_item_stack
         {
             obj_item_stack_tile_iron_two new_item = Dm.@new<obj_item_stack_tile_iron_two>(user.loc);
             user.visible_message(
-                span_notice(I18n.T("[] shaped [] into floor tiles with [].", user.name, this, tool)),
-                blind_message: span_hear(I18n.T("You hear welding.")),
+                span_notice(I18n.T(Tx.shaped_into_floor_tiles_with, user.name, this, tool)),
+                blind_message: span_hear(I18n.T(Tx.you_hear_welding)),
                 vision_distance: COMBAT_MESSAGE_RANGE,
                 ignored_mobs: user
             );
@@ -163,6 +164,6 @@ public sealed partial class TgState
     // tg: code/game/objects/items/stacks/rods.dm:58  Initialize's var/static/list/tool_behaviors
     internal DmList obj_item_stack_rods__tool_behaviors = Dm.list(
         Dm.kv(TOOL_WELDER, Dm.list(
-            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T("Craft iron sheets")),
-            Dm.kv(SCREENTIP_CONTEXT_RMB, I18n.T("Craft floor tiles")))));
+            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.craft_iron_sheets)),
+            Dm.kv(SCREENTIP_CONTEXT_RMB, I18n.T(Tx.craft_floor_tiles)))));
 }

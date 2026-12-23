@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_fishing_fish_types_station;
 
 namespace Anomaly.Core.Tg;
 
@@ -95,7 +96,7 @@ public partial class obj_item_fish_fryish : obj_item_fish
     // tg: code/modules/fishing/fish/types/station.dm:154
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] swallows [] whole! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.swallows_whole_it_looks_like_trying_to, user, this, user.p_theyre())));
         await user.say("Mmmm! Delicious!", forced: "fryfish suicide");
         qdel(this);
         return OXYLOSS;
@@ -202,10 +203,10 @@ public partial class obj_item_fish_fryish_fritterish : obj_item_fish_fryish
         switch (variant)
         {
             case FISH_BERNARD:
-                name = I18n.T("bernard-fish");
+                name = I18n.T(Tx.bernard_fish);
                 break;
             case FISH_MATTHEW:
-                name = I18n.T("matthew-fish");
+                name = I18n.T(Tx.matthew_fish);
                 break;
         }
         return base.update_name(updates);
@@ -217,10 +218,10 @@ public partial class obj_item_fish_fryish_fritterish : obj_item_fish_fryish
         switch (variant)
         {
             case FISH_BERNARD:
-                desc = I18n.T("A <u>deliciously</u> extremophile alien fish shaped like a dinosaur. Children love it.");
+                desc = I18n.T(Tx.a_deliciously_extremophile_alien_fish_sh);
                 break;
             case FISH_MATTHEW:
-                desc = I18n.T("A <u>deliciously</u> extremophile alien fish shaped like a pterodactyl. Children love it.");
+                desc = I18n.T(Tx.a_deliciously_extremophile_alien_fish_sh_2);
                 break;
         }
         return base.update_desc(updates);

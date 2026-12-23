@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_skittish;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,7 +70,7 @@ public partial class datum_element_skittish : datum_element
 
         if (!Dm.truthy(Waiting.NoSleep(closet.close(scooby))))
         {
-            to_chat(scooby, span_warning(I18n.T("You can't get [] to close!", closet)));
+            to_chat(scooby, span_warning(I18n.T(Tx.you_cant_get_to_close, closet)));
             if (Dm.truthy(closet.horizontal))
                 Waiting.NoSleep(scooby.set_resting(FALSE, silent: TRUE));
             return null;
@@ -80,7 +81,7 @@ public partial class datum_element_skittish : datum_element
         if (Dm.truthy(closet.horizontal))
             Waiting.NoSleep(scooby.set_resting(FALSE, silent: TRUE));
 
-        closet_turf.visible_message(span_warning(I18n.T("[] dives into []!", scooby, closet)));
+        closet_turf.visible_message(span_warning(I18n.T(Tx.dives_into, scooby, closet)));
         // If you run into a locker, you don't want to run out immediately
         Waiting.NoSleep(scooby.Immobilize(0.5f * SECONDS));
 

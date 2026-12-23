@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_ballistic_shotgun;
 
 namespace Anomaly.Core.Tg;
 
@@ -83,7 +84,7 @@ public partial class obj_item_gun_ballistic_shotgun_automatic_dual_tube : obj_it
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Alt-click to pump it.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_pump_it)));
         return dot;
     }
 
@@ -122,9 +123,9 @@ public partial class obj_item_gun_ballistic_shotgun_automatic_dual_tube : obj_it
         alternate_magazine = current_mag as obj_item_ammo_box_magazine_internal_shot;
         toggled = Dm.truthy(toggled) ? FALSE : TRUE;
         if (Dm.truthy(toggled))
-            balloon_alert(user, I18n.T("switched to tube B"));
+            balloon_alert(user, I18n.T(Tx.switched_to_tube_b));
         else
-            balloon_alert(user, I18n.T("switched to tube A"));
+            balloon_alert(user, I18n.T(Tx.switched_to_tube_a));
     }
 
     // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:180
@@ -180,14 +181,14 @@ public partial class obj_item_gun_ballistic_shotgun_bulldog : obj_item_gun_balli
         if (secondary_magazine != null)
         {
             float secondary_ammo_count = secondary_magazine.ammo_count();
-            Dm.append(ref dot, I18n.T("There is a secondary magazine."));
-            Dm.append(ref dot, I18n.T("It has [] round[] remaining.", secondary_ammo_count, secondary_ammo_count == 1 ? "" : "s"));
-            Dm.append(ref dot, I18n.T("Shoot with right-click to swap to the secondary magazine after firing."));
-            Dm.append(ref dot, I18n.T("If the magazine is empty, [] will automatically swap to the secondary magazine.", this));
+            Dm.append(ref dot, I18n.T(Tx.there_is_a_secondary_magazine));
+            Dm.append(ref dot, I18n.T(Tx.it_has_round_remaining, secondary_ammo_count, secondary_ammo_count == 1 ? "" : "s"));
+            Dm.append(ref dot, I18n.T(Tx.shoot_with_right_click_to_swap_to));
+            Dm.append(ref dot, I18n.T(Tx.if_the_magazine_is_empty_will_automatica, this));
         }
-        Dm.append(ref dot, I18n.T("You can load a secondary magazine by right-clicking [] with the magazine you want to load.", this));
-        Dm.append(ref dot, I18n.T("You can remove a secondary magazine by alt-right-clicking [].", this));
-        Dm.append(ref dot, I18n.T("Right-click to swap the magazine to the secondary position, and vice versa."));
+        Dm.append(ref dot, I18n.T(Tx.you_can_load_a_secondary_magazine_by, this));
+        Dm.append(ref dot, I18n.T(Tx.you_can_remove_a_secondary_magazine_by, this));
+        Dm.append(ref dot, I18n.T(Tx.right_click_to_swap_the_magazine_to));
         return dot;
     }
 
@@ -253,7 +254,7 @@ public partial class obj_item_gun_ballistic_shotgun_bulldog : obj_item_gun_balli
         secondary_magazine = tool as obj_item_ammo_box_magazine;
         if (old_mag != null)
             await user.put_in_hands(old_mag);
-        balloon_alert(user, I18n.T("secondary [] loaded", magazine_wording));
+        balloon_alert(user, I18n.T(Tx.secondary_loaded, magazine_wording));
         playsound(this, load_empty_sound, load_sound_volume, load_sound_vary);
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
@@ -342,7 +343,7 @@ public partial class obj_item_gun_ballistic_shotgun_hook : obj_item_gun_ballisti
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Right-click to shoot the hook.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.right_click_to_shoot_the_hook)));
         return dot;
     }
 

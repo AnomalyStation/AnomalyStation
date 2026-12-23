@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_tools_control_wand;
 
 namespace Anomaly.Core.Tg;
 
@@ -67,7 +68,7 @@ public partial class obj_item_door_remote : obj_item
         await base.emag_act(user, emag_card, __extra);
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
-        balloon_alert(user, I18n.T("restricted functions unlocked"));
+        balloon_alert(user, I18n.T(Tx.restricted_functions_unlocked));
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         await update_icon_state();
         return TRUE;
@@ -114,7 +115,7 @@ public partial class obj_item_door_remote : obj_item
             WAND_SHOCK => "Shock Door",
             _ => "Depower Door",
         };
-        balloon_alert(user, I18n.T("mode: []", I18n.T(op)));
+        balloon_alert(user, I18n.T(Tx.mode, I18n.T(op)));
         if (mode_switch_sound != null)
             playsound(this, mode_switch_sound, 50, TRUE);
         return null;
@@ -158,14 +159,14 @@ public partial class obj_item_door_remote : obj_item
 
         if (!Dm.truthy(door.check_access_list(access_list)) || !Dm.truthy(door.requiresID()))
         {
-            interacting_with.balloon_alert(user, I18n.T("can't access!"));
+            interacting_with.balloon_alert(user, I18n.T(Tx.cant_access));
             return ITEM_INTERACT_BLOCKING;
         }
 
         area door_area = get_area(door) as area;
         if (Dm.truthy(is_type_in_list(door_area, restricted_areas)) && !is_my_domain(door_area))
         {
-            interacting_with.balloon_alert(user, I18n.T("can't access!"));
+            interacting_with.balloon_alert(user, I18n.T(Tx.cant_access));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -173,7 +174,7 @@ public partial class obj_item_door_remote : obj_item
 
         if (!Dm.truthy(door.hasPower()) || (airlock != null && !Dm.truthy(airlock.canAIControl())))
         {
-            interacting_with.balloon_alert(user, mode == WAND_OPEN ? I18n.T("it won't budge!") : I18n.T("nothing happens!"));
+            interacting_with.balloon_alert(user, mode == WAND_OPEN ? I18n.T(Tx.it_wont_budge) : I18n.T(Tx.nothing_happens));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -189,7 +190,7 @@ public partial class obj_item_door_remote : obj_item
             case WAND_BOLT:
                 if (airlock == null)
                 {
-                    interacting_with.balloon_alert(user, I18n.T("only airlocks!"));
+                    interacting_with.balloon_alert(user, I18n.T(Tx.only_airlocks));
                     return ITEM_INTERACT_BLOCKING;
                 }
 
@@ -208,7 +209,7 @@ public partial class obj_item_door_remote : obj_item
             case WAND_EMERGENCY:
                 if (airlock == null)
                 {
-                    interacting_with.balloon_alert(user, I18n.T("only airlocks!"));
+                    interacting_with.balloon_alert(user, I18n.T(Tx.only_airlocks));
                     return ITEM_INTERACT_BLOCKING;
                 }
 
@@ -219,17 +220,17 @@ public partial class obj_item_door_remote : obj_item
             case WAND_SHOCK:
                 if (airlock == null)
                 {
-                    interacting_with.balloon_alert(user, I18n.T("only airlocks!"));
+                    interacting_with.balloon_alert(user, I18n.T(Tx.only_airlocks));
                     return ITEM_INTERACT_BLOCKING;
                 }
                 if (shock_cooldown > Dm.num(world.time)) // COOLDOWN_FINISHED, inline
                 {
-                    interacting_with.balloon_alert(user, I18n.T("shock pulse resetting!"));
+                    interacting_with.balloon_alert(user, I18n.T(Tx.shock_pulse_resetting));
                     return ITEM_INTERACT_BLOCKING;
                 }
                 if (Dm.truthy(airlock.isElectrified()))
                 {
-                    interacting_with.balloon_alert(user, I18n.T("already electrified!"));
+                    interacting_with.balloon_alert(user, I18n.T(Tx.already_electrified));
                 }
                 else
                 {
@@ -241,7 +242,7 @@ public partial class obj_item_door_remote : obj_item
             case WAND_DEPOWER:
                 if (airlock == null)
                 {
-                    interacting_with.balloon_alert(user, I18n.T("only airlocks!"));
+                    interacting_with.balloon_alert(user, I18n.T(Tx.only_airlocks));
                     return ITEM_INTERACT_BLOCKING;
                 }
                 // First hit disrupts main power, backup comes back in ten seconds, if you stick around you can hit backup for 60 more seconds of downtime.

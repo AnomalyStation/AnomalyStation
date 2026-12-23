@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_alien_alien;
 
 namespace Anomaly.Core.Tg;
 
@@ -74,7 +75,7 @@ public partial class mob_living_carbon_alien : mob_living_carbon
         Waiting.NoSleep(LoadComponent(
             typeof(datum_component_itempicky),
             xeno_allowed_items,
-            span_alien(I18n.T("Your claws lack the dexterity to hold %TARGET.")),
+            span_alien(I18n.T(Tx.your_claws_lack_the_dexterity_to_hold)),
             Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs._has_trait), this, TRAIT_ADVANCEDTOOLUSER)));
         return dot;
     }
@@ -184,21 +185,21 @@ public partial class mob_living_carbon_alien : mob_living_carbon
     // tg: code/modules/mob/living/carbon/alien/alien.dm:130
     public override object get_visible_suicide_message()
     {
-        return I18n.T("[] is thrashing wildly! It looks like [] trying to commit suicide.", this, p_theyre());
+        return I18n.T(Tx.is_thrashing_wildly_it_looks_like_trying, this, p_theyre());
     }
 
     // tg: code/modules/mob/living/carbon/alien/alien.dm:133
     public override object get_blind_suicide_message()
     {
-        return I18n.T("You hear thrashing.");
+        return I18n.T(Tx.you_hear_thrashing);
     }
 
     // tg: code/modules/mob/living/carbon/alien/alien.dm:136
     public virtual async DmTask alien_evolve(mob_living_carbon_alien new_xeno = null)
     {
         visible_message(
-            span_alertalien(I18n.T("[] begins to twist and contort!", this)),
-            span_noticealien(I18n.T("You begin to evolve!")));
+            span_alertalien(I18n.T(Tx.begins_to_twist_and_contort, this)),
+            span_noticealien(I18n.T(Tx.you_begin_to_evolve)));
 
         await new_xeno.setDir(dir);
         new_xeno.change_name(name, real_name, identifier);

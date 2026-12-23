@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks__quirk;
 
 namespace Anomaly.Core.Tg;
 
@@ -241,7 +242,7 @@ public partial class datum_quirk_item_quirk : datum_quirk
     // tg: code/datums/quirks/_quirk.dm:226
     public virtual async DmTask give_item_to_holder(object quirk_item = null, DmList valid_slots = null, object flavour_text = null, string default_location = null, float? notify_player = null)
     {
-        default_location ??= I18n.T("at your feet");
+        default_location ??= I18n.T(Tx.at_your_feet);
         notify_player ??= FALSE;
         if (ispath(quirk_item))
             quirk_item = Dm.@new((Type)quirk_item, get_turf(quirk_holder));
@@ -256,7 +257,7 @@ public partial class datum_quirk_item_quirk : datum_quirk
             open_backpack = TRUE;
 
         if (Dm.truthy(notify_player))
-            LAZYADD(ref where_items_spawned, span_boldnotice(I18n.T("You have \\a [] []. []", quirk_item, where, flavour_text)));
+            LAZYADD(ref where_items_spawned, span_boldnotice(I18n.T(Tx.you_have, quirk_item, where, flavour_text)));
     }
 
     // tg: code/datums/quirks/_quirk.dm:240

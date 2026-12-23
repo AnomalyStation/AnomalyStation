@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_achievements_progress_scores;
 
 namespace Anomaly.Core.Tg;
 
@@ -75,9 +76,9 @@ public partial class datum_award_score_progress_fish : datum_award_score_progres
     public override object get_progress(datum_achievement_data holder = null)
     {
         DmList data = Dm.list(
-            Dm.kv("name", I18n.T("Fishdex")),
+            Dm.kv("name", I18n.T(Tx.fishdex)),
             Dm.kv("percent", 0),
-            Dm.kv("value_text", I18n.T("Subsystems still initializing...")),
+            Dm.kv("value_text", I18n.T(Tx.subsystems_still_initializing)),
             Dm.kv("entries", Dm.list()));
         if (!Dm.truthy(SSfishing.initialized))
             return data;
@@ -110,7 +111,7 @@ public partial class datum_award_score_progress_fish : datum_award_score_progres
 
     // tg: code/datums/achievements/progress_scores.dm:73
     public override object get_progress_string(object progress_string = null)
-        => span_greenannounce(I18n.T("This is the first time you've caught a <B>[]</B>!", progress_string));
+        => span_greenannounce(I18n.T(Tx.this_is_the_first_time_youve_caught, progress_string));
 }
 
 // tg: code/datums/achievements/progress_scores.dm:76
@@ -134,14 +135,14 @@ public partial class datum_award_score_progress_pda_themes : datum_award_score_p
 
     // tg: code/datums/achievements/progress_scores.dm:95
     public override object get_progress_string(object progress_string = null)
-        => span_greenannounce(span_tooltip(I18n.T("You can now select it on future rounds without having to install it again"),
-            I18n.T("New PDA theme unlocked : <B>[]!</B>", progress_string)));
+        => span_greenannounce(span_tooltip(I18n.T(Tx.you_can_now_select_it_on_future),
+            I18n.T(Tx.new_pda_theme_unlocked, progress_string)));
 
     // tg: code/datums/achievements/progress_scores.dm:98
     public override object get_progress(datum_achievement_data holder = null)
     {
         DmList data = Dm.list(
-            Dm.kv("name", I18n.T("PDA Themes")),
+            Dm.kv("name", I18n.T(Tx.pda_themes)),
             Dm.kv("entries", Dm.list()));
 
         var unlocked_themes = holder.data[type] as DmList;

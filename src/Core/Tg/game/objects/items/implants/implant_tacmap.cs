@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_implants_implant_tacmap;
 
 namespace Anomaly.Core.Tg;
 
@@ -125,7 +126,7 @@ public partial class obj_item_implant_tacmap_nuclear : obj_item_implant_tacmap
         turf user_turf = get_turf(user);
         if (Dm.truthy(user_turf.onSyndieBase()))
         {
-            user.balloon_alert(user, I18n.T("can't use implant in the base, go to the holotable!"));
+            user.balloon_alert(user, I18n.T(Tx.cant_use_implant_in_the_base_go));
             return COMSIG_MINIMAP_ACTION_TRIGGER_CANCEL;
         }
         return null;

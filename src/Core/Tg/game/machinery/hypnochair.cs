@@ -11,6 +11,7 @@ using Anomaly.Core.Kernel;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_hypnochair;
 
 namespace Anomaly.Core.Tg;
 
@@ -152,7 +153,7 @@ public partial class obj_machinery_hypnochair : obj_machinery
         victim = C;
         if (Dm.num(C.get_eye_protection()) <= 0)
         {
-            to_chat(C, span_warning(I18n.T("Strobing coloured lights assault you relentlessly! You're losing your ability to think straight!")));
+            to_chat(C, span_warning(I18n.T(Tx.strobing_coloured_lights_assault_you_rel)));
             await C.become_blind(HYPNOCHAIR_TRAIT);
             ADD_TRAIT(C, TRAIT_DEAF, HYPNOCHAIR_TRAIT);
         }
@@ -174,11 +175,11 @@ public partial class obj_machinery_hypnochair : obj_machinery
         if (SPT_PROB(5, seconds_per_tick) && !(Dm.num(C.get_eye_protection()) > 0))
         {
             to_chat(C, span_hypnophrase(Dm.str(pick(
-                I18n.T("...blue... red... green... blue, red, green, blueredgreen[]", span_small(I18n.T("blueredgreen"))),
-                I18n.T("...pretty colors..."),
-                I18n.T("...you keep hearing words, but you can't seem to understand them..."),
-                I18n.T("...so peaceful..."),
-                I18n.T("...an annoying buzz in your ears...")))));
+                I18n.T(Tx.blue_red_green_blue_red_green_blueredgre, span_small(I18n.T(Tx.blueredgreen))),
+                I18n.T(Tx.pretty_colors),
+                I18n.T(Tx.you_keep_hearing_words_but_you_cant),
+                I18n.T(Tx.so_peaceful),
+                I18n.T(Tx.an_annoying_buzz_in_your_ears)))));
         }
 
         Waiting.NoSleep(use_energy(active_power_usage * Dm.num(seconds_per_tick)));
@@ -193,7 +194,7 @@ public partial class obj_machinery_hypnochair : obj_machinery
         update_appearance();
         string temp_trigger = trigger_phrase;
         trigger_phrase = ""; //Erase evidence, in case the subject is able to look at the panel afterwards
-        audible_message(span_notice(I18n.T("[] pings!", this)));
+        audible_message(span_notice(I18n.T(Tx.pings, this)));
         playsound(this, Dm.resource("sound/machines/ping.ogg"), 30, TRUE);
 
         if (QDELETED(victim) || !ReferenceEquals(victim, occupant))
@@ -270,15 +271,15 @@ public partial class obj_machinery_hypnochair : obj_machinery
     public override async DmTask<object> container_resist_act(mob_living user = null, params object[] __extra)
     {
         user.change_next_special_move(CLICK_CD_BREAKOUT);
-        user.visible_message(span_notice(I18n.T("You see [] kicking against the door of []!", user, this)),
-            span_notice(I18n.T("You lean on the back of [] and start pushing the door open... (this will take about [].)", this, DisplayTimeText(600))),
-            span_hear(I18n.T("You hear a metallic creaking from [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.you_see_kicking_against_the_door_of, user, this)),
+            span_notice(I18n.T(Tx.you_lean_on_the_back_of_and, this, DisplayTimeText(600))),
+            span_hear(I18n.T(Tx.you_hear_a_metallic_creaking_from, this)));
         if (Dm.truthy(await do_after(user, 600, target: this)))
         {
             if (user == null || IS_UNCONSCIOUS_OR_CRIT(user) || !ReferenceEquals(user.loc, this) || Dm.truthy(state_open))
                 return null;
-            user.visible_message(span_warning(I18n.T("[] successfully broke out of []!", user, this)),
-                span_notice(I18n.T("You successfully break out of []!", this)));
+            user.visible_message(span_warning(I18n.T(Tx.successfully_broke_out_of, user, this)),
+                span_notice(I18n.T(Tx.you_successfully_break_out_of, this)));
             await open_machine();
         }
         return null;
@@ -290,7 +291,7 @@ public partial class obj_machinery_hypnochair : obj_machinery
         if (message_cooldown <= world.time)
         {
             message_cooldown = world.time + 50;
-            to_chat(user, span_warning(I18n.T("[]'s door won't budge!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.s_door_wont_budge, this)));
         }
         return null;
     }

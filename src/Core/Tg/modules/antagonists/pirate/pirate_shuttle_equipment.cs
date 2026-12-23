@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_pirate_pirate_shuttle_equipment;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,8 +50,8 @@ public partial class obj_machinery_shuttle_scrambler : obj_machinery
         SSshuttle.registerTradeBlockade(this);
         await AddComponent(typeof(datum_component_gps), "Nautical Signal");
         active = TRUE;
-        to_chat(user, span_notice(I18n.T("You toggle [] [].", this, Dm.truthy(active) ? I18n.T("on") : I18n.T("off"))));
-        to_chat(user, span_warning(I18n.T("The scrambling signal can now be tracked by GPS.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_toggle, this, Dm.truthy(active) ? I18n.T(Tx.on) : I18n.T(Tx.off))));
+        to_chat(user, span_warning(I18n.T(Tx.the_scrambling_signal_can_now_be_tracked)));
         START_PROCESSING(SSobj, this);
     }
 
@@ -62,8 +63,8 @@ public partial class obj_machinery_shuttle_scrambler : obj_machinery
             dump_loot(user);
             return null;
         }
-        object scramble_response = await tgui_alert(user, I18n.T("Turning the scrambler on will make the shuttle trackable by GPS. Are you sure you want to do it?"), I18n.T("Scrambler"), Dm.list(I18n.T("Yes"), I18n.T("Cancel")));
-        if (!Dm.eq(scramble_response, I18n.T("Yes")))
+        object scramble_response = await tgui_alert(user, I18n.T(Tx.turning_the_scrambler_on_will_make_the), I18n.T(Tx.scrambler), Dm.list(I18n.T(Tx.yes), I18n.T(Tx.cancel)));
+        if (!Dm.eq(scramble_response, I18n.T(Tx.yes)))
             return null;
         if (Dm.truthy(active) || !Dm.truthy(await user.can_perform_action(this)))
             return null;
@@ -96,18 +97,18 @@ public partial class obj_machinery_shuttle_scrambler : obj_machinery
         if (Dm.truthy(credits_stored)) // Prevents spamming empty holochips
         {
             Dm.@new<obj_item_holochip>(drop_location(), credits_stored);
-            to_chat(user, span_notice(I18n.T("You retrieve the siphoned []!", MONEY_NAME)));
+            to_chat(user, span_notice(I18n.T(Tx.you_retrieve_the_siphoned, MONEY_NAME)));
             credits_stored = 0;
         }
         else
-            to_chat(user, span_notice(I18n.T("There's nothing to withdraw.")));
+            to_chat(user, span_notice(I18n.T(Tx.theres_nothing_to_withdraw)));
     }
 
     /// Alerts the crew about the siphon
     // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:75
     public virtual void send_notification()
     {
-        priority_announce(I18n.T("Data theft signal detected; source registered on local GPS units."));
+        priority_announce(I18n.T(Tx.data_theft_signal_detected_source_regist));
     }
 
     /// Switches off the siphon
@@ -143,14 +144,14 @@ public partial class obj_machinery_loot_locator : obj_machinery
         // COOLDOWN_FINISHED(src, locate_cooldown), inline (rules 11.1 (a))
         if (locate_cooldown > world.time)
         {
-            balloon_alert_to_viewers(I18n.T("locator recharging!"), vision_distance: 3);
+            balloon_alert_to_viewers(I18n.T(Tx.locator_recharging), vision_distance: 3);
             return null;
         }
         atom_movable found_loot = find_random_loot();
         if (found_loot == null)
-            await say(I18n.T("No valuables located. Try again later."));
+            await say(I18n.T(Tx.no_valuables_located_try_again_later));
         else
-            await say(I18n.T("Located: [] at []", found_loot.name, get_area_name(found_loot)));
+            await say(I18n.T(Tx.located_at, found_loot.name, get_area_name(found_loot)));
 
         // COOLDOWN_START(src, locate_cooldown, 10 SECONDS)
         locate_cooldown = world.time + 10 * SECONDS;
@@ -186,7 +187,7 @@ public partial class obj_machinery_piratepad : obj_machinery
         if (tool is obj_item_multitool I)
         {
             I.set_buffer(this);
-            balloon_alert(user, I18n.T("saved to multitool buffer"));
+            balloon_alert(user, I18n.T(Tx.saved_to_multitool_buffer));
             return TRUE;
         }
         return dot;
@@ -260,7 +261,7 @@ public partial class obj_machinery_computer_piratepad_control : obj_machinery_co
         object dot = await multitool_act__d0(user, tool);
         if (tool is obj_item_multitool I && I.buffer is obj_machinery_piratepad)
         {
-            to_chat(user, span_notice(I18n.T("You link [] with [] in [] buffer.", this, I.buffer, I)));
+            to_chat(user, span_notice(I18n.T(Tx.you_link_with_in_buffer, this, I.buffer, I)));
             pad_ref = WEAKREF(I.buffer) as datum_weakref;
             return TRUE;
         }
@@ -347,7 +348,7 @@ public partial class obj_machinery_computer_piratepad_control : obj_machinery_co
         if (Dm.truthy(sending))
             return null;
 
-        status_report = I18n.T("Predicted value: ");
+        status_report = I18n.T(Tx.predicted_value);
         float value = 0;
 
         var pad = pad_ref?.resolve() as obj_machinery_piratepad;
@@ -377,7 +378,7 @@ public partial class obj_machinery_computer_piratepad_control : obj_machinery_co
         var pad = pad_ref?.resolve() as obj_machinery_piratepad;
         datum_export_report report = await pirate_export_loop(pad, dry_run: FALSE);
 
-        status_report = I18n.T("Sold: ");
+        status_report = I18n.T(Tx.sold);
         float value = 0;
         foreach (datum_export exported_datum in Dm.each<datum_export>(report.total_amount))
         {
@@ -406,9 +407,9 @@ public partial class obj_machinery_computer_piratepad_control : obj_machinery_co
         points += value;
 
         if (value == 0)
-            status_report += I18n.T("Nothing");
+            status_report += I18n.T(Tx.nothing);
 
-        pad.visible_message(span_notice(I18n.T("[] activates!", pad)));
+        pad.visible_message(span_notice(I18n.T(Tx.activates, pad)));
         pad.finish_sending();
         sending = FALSE;
         return null;
@@ -460,21 +461,21 @@ public partial class obj_machinery_computer_piratepad_control : obj_machinery_co
         var pad = pad_ref?.resolve() as obj_machinery_piratepad;
         if (pad == null)
         {
-            status_report = I18n.T("No pad detected. Build or link a pad.");
-            pad.audible_message(span_notice(I18n.T("[] beeps.", pad)));
+            status_report = I18n.T(Tx.no_pad_detected_build_or_link_a);
+            pad.audible_message(span_notice(I18n.T(Tx.beeps, pad)));
             return;
         }
         if (Dm.truthy(pad?.panel_open))
         {
-            status_report = I18n.T("Please screwdrive pad closed to send. ");
-            pad.audible_message(span_notice(I18n.T("[] beeps.", pad)));
+            status_report = I18n.T(Tx.please_screwdrive_pad_closed_to_send);
+            pad.audible_message(span_notice(I18n.T(Tx.beeps, pad)));
             return;
         }
         if (Dm.truthy(sending))
             return;
         sending = TRUE;
-        status_report = I18n.T("Sending... ");
-        pad.visible_message(span_notice(I18n.T("[] starts charging up.", pad)));
+        status_report = I18n.T(Tx.sending);
+        pad.visible_message(span_notice(I18n.T(Tx.starts_charging_up, pad)));
         pad.set_is_sending(TRUE);
         sending_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(send), check_global, user), warmup_time, TIMER_STOPPABLE, file: "code/modules/antagonists/pirate/pirate_shuttle_equipment.dm", line: 410);
         if (Dm.truthy(load_holding_facility))
@@ -491,7 +492,7 @@ public partial class obj_machinery_computer_piratepad_control : obj_machinery_co
         if (!Dm.truthy(sending))
             return;
         sending = FALSE;
-        status_report = I18n.T("Ready for delivery.");
+        status_report = I18n.T(Tx.ready_for_delivery);
         if (Dm.truthy(custom_report))
             status_report = Dm.str(custom_report);
         var pad = pad_ref?.resolve() as obj_machinery_piratepad;
@@ -565,7 +566,7 @@ public partial class datum_export_pirate_ransom : datum_export_pirate
         await prisoner.adjust_confusion(10 * SECONDS);
         await prisoner.adjust_dizzy(10 * SECONDS);
         _addtimer(Dm.@new<datum_callback>(this, nameof(send_back_to_station), prisoner), COME_BACK_FROM_CAPTURE_TIME, file: "code/modules/antagonists/pirate/pirate_shuttle_equipment.dm", line: 469);
-        to_chat(prisoner, span_hypnophrase(I18n.T("A million voices echo in your head... <i>\"Yaarrr, thanks for the booty, landlubber. You will be ransomed back to your station, so it's only a matter of time before we ship you back...</i>")));
+        to_chat(prisoner, span_hypnophrase(I18n.T(Tx.a_million_voices_echo_in_your_head)));
 
         return EXPORT_SOLD_DONT_DELETE;
     }

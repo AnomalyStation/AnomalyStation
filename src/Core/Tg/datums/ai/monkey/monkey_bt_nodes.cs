@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_ai_monkey_monkey_bt_nodes;
 
 namespace Anomaly.Core.Tg;
 
@@ -132,7 +133,7 @@ public partial class datum_bt_node_ai_behavior_monkey_equip_pickpocket : datum_b
             return;
         }
 
-        victim.visible_message(span_warning(I18n.T("[] starts trying to take [] from []!", living_pawn, target, victim)), span_danger(I18n.T("[] tries to take []!", living_pawn, target)));
+        victim.visible_message(span_warning(I18n.T(Tx.starts_trying_to_take_from, living_pawn, target, victim)), span_danger(I18n.T(Tx.tries_to_take, living_pawn, target)));
         controller.set_blackboard_key(BB_MONKEY_PICKPOCKETING, TRUE);
 
         object success = FALSE;
@@ -143,7 +144,7 @@ public partial class datum_bt_node_ai_behavior_monkey_equip_pickpocket : datum_b
             {
                 if (I == target)
                 {
-                    victim.visible_message(span_danger(I18n.T("[] snatches [] from [].", living_pawn, target, victim)), span_userdanger(I18n.T("[] snatched []!", living_pawn, target)));
+                    victim.visible_message(span_danger(I18n.T(Tx.snatches_from, living_pawn, target, victim)), span_userdanger(I18n.T(Tx.snatched, living_pawn, target)));
                     if (Dm.truthy(await victim.temporarilyRemoveItemFromInventory(target)))
                     {
                         if (!QDELETED(target) && !Dm.truthy(await equip_item(controller)))
@@ -154,7 +155,7 @@ public partial class datum_bt_node_ai_behavior_monkey_equip_pickpocket : datum_b
                         }
                     }
                     else
-                        victim.visible_message(span_danger(I18n.T("[] tried to snatch [] from [], but failed!", living_pawn, target, victim)), span_userdanger(I18n.T("[] tried to grab []!", living_pawn, target)));
+                        victim.visible_message(span_danger(I18n.T(Tx.tried_to_snatch_from_but_failed, living_pawn, target, victim)), span_userdanger(I18n.T(Tx.tried_to_grab, living_pawn, target)));
                 }
             }
         }

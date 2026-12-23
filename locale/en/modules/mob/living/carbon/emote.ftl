@@ -1,0 +1,10 @@
+you-dont-have-any-free-hands-to = You don't have any free hands to make a circle with.
+you-make-a-circle-with-your-hand = You make a circle with your hand.
+you-ready-your-noogieing-hand = You ready your noogie'ing hand.
+youre-incapable-of-noogieing-in-your-cur = You're incapable of noogie'ing in your current state.
+you-ready-your-slapping-hand = You ready your slapping hand.
+youre-incapable-of-slapping-in-your-curr = You're incapable of slapping in your current state.
+you-ready-your-hand = You ready your hand.
+youre-incapable-of-using-your-hand-in = You're incapable of using your hand in your current state.
+preparing-to-steal-shoes = preparing to steal shoes...
+you-cant-steal-shoes = you can't steal shoes!

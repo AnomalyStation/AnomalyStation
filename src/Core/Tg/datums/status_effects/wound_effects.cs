@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_wound_effects;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class datum_status_effect_determined : datum_status_effect
     {
         object dot = null;
         dot = await base.on_apply(__extra);
-        owner.visible_message(span_danger(I18n.T("[]'s body tenses up noticeably, gritting against [] pain!", owner, owner.p_their())), span_notice(I18n.T("<b>Your senses sharpen as your body tenses up from the wounds you've sustained!</b>")),
+        owner.visible_message(span_danger(I18n.T(Tx.s_body_tenses_up_noticeably_gritting_aga, owner, owner.p_their())), span_notice(I18n.T(Tx.your_senses_sharpen_as_your_body_tenses)),
             vision_distance: COMBAT_MESSAGE_RANGE);
         // MODIFY_PHYSIOLOGY(owner, PHYS_COEFF_BLEED, WOUND_DETERMINATION_BLEED_MOD) (__DEFINES/living.dm:53, a statement macro
         // that assigns the target's var: inline, rules 11.1 (a))
@@ -38,7 +39,7 @@ public partial class datum_status_effect_determined : datum_status_effect
     // tg: code/datums/status_effects/wound_effects.dm:21
     public override async DmTask<object> on_remove()
     {
-        owner.visible_message(span_danger(I18n.T("[]'s body slackens noticeably!", owner)), span_warning(I18n.T("<b>Your adrenaline rush dies off, and the pain from your wounds come aching back in...</b>")), vision_distance: COMBAT_MESSAGE_RANGE);
+        owner.visible_message(span_danger(I18n.T(Tx.s_body_slackens_noticeably, owner)), span_warning(I18n.T(Tx.your_adrenaline_rush_dies_off_and_the)), vision_distance: COMBAT_MESSAGE_RANGE);
         // MODIFY_PHYSIOLOGY(owner, PHYS_COEFF_BLEED, 1/WOUND_DETERMINATION_BLEED_MOD) (inline, as above)
         LAZYINITLIST(ref owner.physiology);
         if (owner.physiology[PHYS_COEFF_BLEED] == null)

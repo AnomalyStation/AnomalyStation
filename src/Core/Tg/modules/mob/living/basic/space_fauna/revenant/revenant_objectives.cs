@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_revenant_revenant_objectives;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class datum_objective_revenant : datum_objective
     public override async DmTask New(params object[] __extra)
     {
         target_amount = rand(350, 600);
-        explanation_text = I18n.T("Absorb [] points of essence from humans.", target_amount);
+        explanation_text = I18n.T(Tx.absorb_points_of_essence_from_humans, target_amount);
         await base.New(__extra);
     }
 
@@ -42,20 +43,20 @@ public partial class datum_objective_revenant_fluff : datum_objective
     public override async DmTask New(params object[] __extra)
     {
         DmList explanation_texts = Dm.list(
-            I18n.T("Assist and exacerbate existing threats at critical moments."),
-            I18n.T("Cause as much chaos and anger as you can without being killed."),
-            I18n.T("Damage and render as much of the station rusted and unusable as possible."),
-            I18n.T("Disable and cause malfunctions in as many machines as possible."),
-            I18n.T("Ensure that any holy weapons are rendered unusable."),
-            I18n.T("Heed and obey the requests of the dead, provided that carrying them out wouldn't be too inconvenient or self-destructive."),
-            I18n.T("Impersonate or be worshipped as a God."),
-            I18n.T("Make the crew as miserable as possible."),
-            I18n.T("Prevent the use of energy weapons where possible."));
+            I18n.T(Tx.assist_and_exacerbate_existing_threats_a),
+            I18n.T(Tx.cause_as_much_chaos_and_anger_as),
+            I18n.T(Tx.damage_and_render_as_much_of_the),
+            I18n.T(Tx.disable_and_cause_malfunctions_in_as_man),
+            I18n.T(Tx.ensure_that_any_holy_weapons_are_rendere),
+            I18n.T(Tx.heed_and_obey_the_requests_of_the),
+            I18n.T(Tx.impersonate_or_be_worshipped_as_a_god),
+            I18n.T(Tx.make_the_crew_as_miserable_as_possible),
+            I18n.T(Tx.prevent_the_use_of_energy_weapons_where));
         if (Dm.truthy(SSjob?.assigned_captain))
-            Dm.append(explanation_texts, I18n.T("Make the captain as miserable as possible."));
+            Dm.append(explanation_texts, I18n.T(Tx.make_the_captain_as_miserable_as_possibl));
         datum_job_clown clown_job = SSjob?.get_job(JOB_CLOWN) as datum_job_clown;
         if (Dm.truthy(clown_job?.current_positions))
-            Dm.append(explanation_texts, I18n.T("Make the clown as miserable as possible."));
+            Dm.append(explanation_texts, I18n.T(Tx.make_the_clown_as_miserable_as_possible));
         explanation_text = Dm.str(pick(explanation_texts));
         await base.New(__extra);
     }

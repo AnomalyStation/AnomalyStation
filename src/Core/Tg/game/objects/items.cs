@@ -7,6 +7,7 @@ using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.DwarfDefines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items;
 
 namespace Anomaly.Core.Tg;
 
@@ -691,9 +692,9 @@ public partial class obj_item : obj
         // up first and wield() then drops it at the user's feet, dragging it off its spot.
         if (HAS_TRAIT(this, TRAIT_NEEDS_TWO_HANDS))
         {
-            string refusal = HAS_TRAIT(user, TRAIT_NO_TWOHANDING) ? I18n.T("can't wield!")
-                : Dm.truthy(user.get_inactive_held_item()) ? I18n.T("can't carry in one hand!")
-                : Dm.lt(user.usable_hands, 2) ? I18n.T("not enough hands!")
+            string refusal = HAS_TRAIT(user, TRAIT_NO_TWOHANDING) ? I18n.T(Tx.cant_wield)
+                : Dm.truthy(user.get_inactive_held_item()) ? I18n.T(Tx.cant_carry_in_one_hand)
+                : Dm.lt(user.usable_hands, 2) ? I18n.T(Tx.not_enough_hands)
                 : null;
             if (refusal != null)
             {
@@ -706,7 +707,7 @@ public partial class obj_item : obj
         // tg's put_in_active_hand fails after the pickup and dropItemToGround drags the item to the user's feet.
         if (!Dm.truthy(user.can_put_in_hand(this, user.active_hand_index)))
         {
-            balloon_alert(user, I18n.T("can't pick up!"));
+            balloon_alert(user, I18n.T(Tx.cant_pick_up));
             return dot;
         }
 
@@ -717,7 +718,7 @@ public partial class obj_item : obj
             if (Dm.gt(grav, STANDARD_GRAVITY))
             {
                 float grav_power = min(3, Dm.num(grav) - STANDARD_GRAVITY);
-                to_chat(user, span_notice(I18n.T("You start picking up []...", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_start_picking_up, this)));
                 if (!Dm.truthy(await do_after(user, 30 * grav_power, this)))
                     return dot;
             }
@@ -793,7 +794,7 @@ public partial class obj_item : obj
 
         if (prob(Dm.num(final_block_chance)))
         {
-            owner.visible_message(span_danger(I18n.T("[] blocks [] with []!", owner, attack_text, this)));
+            owner.visible_message(span_danger(I18n.T(Tx.blocks_with, owner, attack_text, this)));
             object owner_turf = get_turf(owner);
             Dm.@new(block_effect, owner_turf, COLOR_YELLOW);
             playsound(this, block_sound, BLOCK_SOUND_VOLUME, vary: TRUE); // tg: code/game/objects/items.dm:630
@@ -1195,7 +1196,7 @@ public partial class obj_item : obj
     public virtual async DmTask<object> ignition_effect(atom A = null, mob user = null)
     {
         if (Dm.num(get_temperature()) >= FIRE_MINIMUM_TEMPERATURE_TO_EXIST)
-            return span_notice(I18n.T("[] lights [] with [].", user, A, this));
+            return span_notice(I18n.T(Tx.lights_with, user, A, this));
         return "";
     }
 
@@ -1610,7 +1611,7 @@ public partial class obj_item : obj
         // DM parse: (throwforce && HAS_TRAIT(user, TRAIT_PACIFISM)) || HAS_TRAIT(user, TRAIT_NO_THROWING)
         if ((Dm.truthy(throwforce) && HAS_TRAIT(user, TRAIT_PACIFISM)) || HAS_TRAIT(user, TRAIT_NO_THROWING))
         {
-            to_chat(user, span_notice(I18n.T("You set [] down gently on the ground.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_set_down_gently_on_the_ground, this)));
             return null;
         }
         return this;
@@ -1626,8 +1627,8 @@ public partial class obj_item : obj
         if (Dm.truthy(get_sharpness()) && force >= 5) //if we've got something sharp with a decent force (ie, not plastic)
         {
             Waiting.Detach(victim.emote("scream"));
-            victim.visible_message(span_warning(I18n.T("[] looks like [] just bit something they shouldn't have!", victim, victim.p_theyve())),
-                span_boldwarning(I18n.T("OH GOD! Was that a crunch? That didn't feel good at all!!")));
+            victim.visible_message(span_warning(I18n.T(Tx.looks_like_just_bit_something_they_shoul, victim, victim.p_theyve())),
+                span_boldwarning(I18n.T(Tx.oh_god_was_that_a_crunch_that)));
 
             await victim.apply_damage(max(15, force), BRUTE, BODY_ZONE_HEAD, wound_bonus: 10, sharpness: TRUE);
             victim.losebreath += 2;
@@ -1682,14 +1683,14 @@ public partial class obj_item : obj
             }
 
             victim.adjust_disgust(33);
-            victim.visible_message(span_warning(I18n.T("[] looks like [] just bitten into something hard.", victim, victim.p_theyve())),
-                span_warning(I18n.T("Eugh! Did I just bite into something?")));
+            victim.visible_message(span_warning(I18n.T(Tx.looks_like_just_bitten_into_something_ha, victim, victim.p_theyve())),
+                span_warning(I18n.T(Tx.eugh_did_i_just_bite_into_something)));
             return discover_after;
         }
 
         if (w_class > WEIGHT_CLASS_TINY) //small items like soap or toys that don't have mat datums
         {
-            to_chat(victim, span_warning(source_item != null ? I18n.T("Something strange was in \\the []...", source_item) : I18n.T("I just bit something strange...")));
+            to_chat(victim, span_warning(source_item != null ? I18n.T(Tx.something_strange_was_in, source_item) : I18n.T(Tx.i_just_bit_something_strange)));
             return discover_after;
         }
 
@@ -1697,7 +1698,7 @@ public partial class obj_item : obj
         if (stomach != null && Dm.truthy(await stomach.consume_thing(this)))
         {
             victim.losebreath += 2;
-            to_chat(victim, span_warning(I18n.T("You swallow hard. []", source_item != null ? I18n.T("Something small was in \\the []...", source_item) : "")));
+            to_chat(victim, span_warning(I18n.T(Tx.you_swallow_hard, source_item != null ? I18n.T(Tx.something_small_was_in, source_item) : "")));
             return FALSE;
         }
 
@@ -1707,14 +1708,14 @@ public partial class obj_item : obj
         {
             await victim.vomit(vomit_flags: MOB_VOMIT_MESSAGE | MOB_VOMIT_HARM, lost_nutrition: 5, distance: 0);
             await forceMove(drop_location() as atom);
-            to_chat(victim, span_warning(I18n.T("You vomit up a []! []", name, source_item != null ? I18n.T("Was that in \\the []?", source_item) : "")));
+            to_chat(victim, span_warning(I18n.T(Tx.you_vomit_up_a, name, source_item != null ? I18n.T(Tx.was_that_in, source_item) : "")));
             return FALSE;
         }
 
         await victim.transferItemToLoc(this, victim, TRUE);
         victim.losebreath += 2;
         victim_cavity.cavity_item = this;
-        to_chat(victim, span_warning(I18n.T("You swallow hard. []", source_item != null ? I18n.T("Something small was in \\the []...", source_item) : "")));
+        to_chat(victim, span_warning(I18n.T(Tx.you_swallow_hard, source_item != null ? I18n.T(Tx.something_small_was_in, source_item) : "")));
         return FALSE;
     }
 
@@ -2078,7 +2079,7 @@ public partial class obj_item : obj
     public virtual async DmTask pick_painting_tool_color(mob user = null, object default_color = null)
     {
         // engineering E14 (the decal painter's custom colour)
-        object chosen_color = await tgui_color_picker(user, I18n.T("Pick new color"), I18n.T("[]", this), default_color);
+        object chosen_color = await tgui_color_picker(user, I18n.T(Tx.pick_new_color), I18n.T(Tx.text, this), default_color);
         if (!Dm.truthy(chosen_color) || QDELETED(this) || Dm.truthy(user.incapacitated) || !Dm.truthy(user.is_holding(this)))
             return;
         set_painting_tool_color(chosen_color);
@@ -2133,15 +2134,15 @@ public partial class obj_item : obj
             if (HAS_TRAIT(equipping, TRAIT_DANGEROUS_EQUIP))
             {
                 target.visible_message(
-                    span_danger(I18n.T("[] tries to put [] on [].", user, equipping, target)),
-                    span_userdanger(I18n.T("[] tries to put [] on you.", user, equipping)),
+                    span_danger(I18n.T(Tx.tries_to_put_on, user, equipping, target)),
+                    span_userdanger(I18n.T(Tx.tries_to_put_on_you, user, equipping)),
                     ignored_mobs: user);
             }
             else
             {
                 target.visible_message(
-                    span_notice(I18n.T("[] tries to put [] on [].", user, equipping, target)),
-                    span_notice(I18n.T("[] tries to put [] on you.", user, equipping)),
+                    span_notice(I18n.T(Tx.tries_to_put_on, user, equipping, target)),
+                    span_notice(I18n.T(Tx.tries_to_put_on_you, user, equipping)),
                     ignored_mobs: user);
             }
 
@@ -2152,17 +2153,17 @@ public partial class obj_item : obj
                 {
                     if (!IS_UNCONSCIOUS(victim_human) && LAZYLEN(victim_human.afk_thefts) <= AFK_THEFT_MAX_MESSAGES)
                     {
-                        DmList new_entry = Dm.list(Dm.list(user.name, I18n.T("tried equipping you with []", equipping), world.time));
+                        DmList new_entry = Dm.list(Dm.list(user.name, I18n.T(Tx.tried_equipping_you_with, equipping), world.time));
                         LAZYADD(ref victim_human.afk_thefts, new_entry);
                     }
                 }
                 else if (Dm.truthy(victim_human.is_blind()))
-                    to_chat(target, span_userdanger(I18n.T("You feel someone trying to put something on you.")));
+                    to_chat(target, span_userdanger(I18n.T(Tx.you_feel_someone_trying_to_put_something)));
             }
         }
         user.do_item_attack_animation(target, used_item: equipping, animation_type: ATTACK_ANIMATION_BLUNT);
 
-        to_chat(user, span_notice(I18n.T("You try to put [] on []...", equipping, target)));
+        to_chat(user, span_notice(I18n.T(Tx.you_try_to_put_on, equipping, target)));
 
         user.log_message(Dm.text("is putting [] on []", equipping, key_name(target)), LOG_ATTACK, color: "red");
         target.log_message(Dm.text("is having [] put on them by []", equipping, key_name(user)), LOG_VICTIM, color: "orange", log_globally: FALSE);
@@ -2779,7 +2780,7 @@ public partial class obj_item : obj
         {
             if (Dm.@in(this, ayy.contents)) // To stop Aliens having items stuck in their pockets
                 await ayy.dropItemToGround(this);
-            to_chat(user, span_warning(I18n.T("Your claws aren't capable of such fine manipulation!")));
+            to_chat(user, span_warning(I18n.T(Tx.your_claws_arent_capable_of_such_fine)));
             return null;
         }
         await attack_paw(ayy, modifiers);

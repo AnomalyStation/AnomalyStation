@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_robot_robot_parts;
 
 namespace Anomaly.Core.Tg;
 
@@ -118,11 +119,11 @@ public partial class obj_item_robot_suit : obj_item
             if (Dm.truthy(await I.use_tool(this, user, 5, volume: 50)))
             {
                 await drop_all_parts(T);
-                to_chat(user, span_notice(I18n.T("You disassemble the cyborg shell.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_disassemble_the_cyborg_shell)));
             }
         }
         else
-            to_chat(user, span_warning(I18n.T("There is nothing to remove from the endoskeleton!")));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_nothing_to_remove_from_the)));
         update_appearance();
         return dot;
     }
@@ -177,7 +178,7 @@ public partial class obj_item_robot_suit : obj_item
 
         if (chest == null) //can't remove a cell if there's no chest to remove it from.
         {
-            to_chat(user, span_warning(I18n.T("[] has no attached torso!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.has_no_attached_torso, this)));
             return dot;
         }
 
@@ -188,7 +189,7 @@ public partial class obj_item_robot_suit : obj_item
         else if (!Dm.truthy(await user.transferItemToLoc(temp_cell, chest)))
         {
             swap_failed = true;
-            to_chat(user, span_warning(I18n.T("[] is stuck to your hand, you can't put it in []!", temp_cell, this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand_you_cant, temp_cell, this)));
         }
 
         if (chest.cell != null) //drop the chest's current cell no matter what.
@@ -198,15 +199,15 @@ public partial class obj_item_robot_suit : obj_item
         {
             if (chest.cell != null) //old cell ejected, nothing inserted.
             {
-                to_chat(user, span_notice(I18n.T("You remove [] from [].", chest.cell, this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_remove_from, chest.cell, this)));
                 chest.cell = null;
             }
             else
-                to_chat(user, span_warning(I18n.T("The power cell slot in []'s torso is empty!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.the_power_cell_slot_in_s_torso, this)));
             return dot;
         }
 
-        to_chat(user, span_notice(chest.cell != null ? I18n.T("You replace []'s [] with [].", this, chest.cell.name, temp_cell) : I18n.T("You insert [] into [].", temp_cell, this)));
+        to_chat(user, span_notice(chest.cell != null ? I18n.T(Tx.you_replace_s_with, this, chest.cell.name, temp_cell) : I18n.T(Tx.you_insert_into, temp_cell, this)));
         chest.cell = temp_cell;
         return TRUE;
     }
@@ -221,11 +222,11 @@ public partial class obj_item_robot_suit : obj_item
                 return ITEM_INTERACT_BLOCKING;
             if (!Dm.truthy(await iron_sheet.use(1)))
             {
-                to_chat(user, span_warning(I18n.T("You need one sheet of iron to start building ED-209!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_one_sheet_of_iron_to)));
                 return ITEM_INTERACT_BLOCKING;
             }
             obj_item_bot_assembly_ed209 assembly = Dm.@new<obj_item_bot_assembly_ed209>(drop_location() as atom);
-            to_chat(user, span_notice(I18n.T("You arm the robot frame.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_arm_the_robot_frame)));
             object held_index = user.is_holding(this);
             qdel(this);
             if (Dm.truthy(held_index))
@@ -292,13 +293,13 @@ public partial class obj_item_robot_suit : obj_item
 
             if (!Dm.truthy(new_chestpiece.wired))
             {
-                to_chat(user, span_warning(I18n.T("You need to attach wires to it first!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_to_attach_wires_to_it)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (new_chestpiece.cell == null)
             {
-                to_chat(user, span_warning(I18n.T("You need to attach a cell to it first!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_to_attach_a_cell_to)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -316,14 +317,14 @@ public partial class obj_item_robot_suit : obj_item
         {
             if (Dm.locate<obj_item_organ>(new_headpiece) != null)
             {
-                to_chat(user, span_warning(I18n.T("There are organs inside []!", new_headpiece)));
+                to_chat(user, span_warning(I18n.T(Tx.there_are_organs_inside, new_headpiece)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (head != null)
                 return ITEM_INTERACT_BLOCKING;
             if (new_headpiece.flash2 == null || new_headpiece.flash1 == null)
             {
-                to_chat(user, span_warning(I18n.T("You need to attach a flash to it first!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_to_attach_a_flash_to)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(new_headpiece, this)))
@@ -339,17 +340,17 @@ public partial class obj_item_robot_suit : obj_item
         {
             if (!Dm.truthy(check_completion()))
             {
-                to_chat(user, span_warning(I18n.T("The MMI must go in after everything else!")));
+                to_chat(user, span_warning(I18n.T(Tx.the_mmi_must_go_in_after_everything)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (chest.cell == null)
             {
-                to_chat(user, span_warning(I18n.T("The endoskeleton still needs a power cell!")));
+                to_chat(user, span_warning(I18n.T(Tx.the_endoskeleton_still_needs_a_power_cel)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!isturf(loc))
             {
-                to_chat(user, span_warning(I18n.T("You can't put [] in, the frame has to be standing on the ground to be perfectly precise!", potential_brain)));
+                to_chat(user, span_warning(I18n.T(Tx.you_cant_put_in_the_frame_has, potential_brain)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(potential_brain.brain_check(user)))
@@ -359,7 +360,7 @@ public partial class obj_item_robot_suit : obj_item
             if (Dm.truthy(is_banned_from(brainmob.ckey, JOB_CYBORG)) || QDELETED(this) || QDELETED(brainmob) || QDELETED(user) || QDELETED(potential_brain) || !Dm.truthy(await Adjacent(user)))
             {
                 if (!QDELETED(potential_brain))
-                    to_chat(user, span_warning(I18n.T("This [] does not seem to fit!", potential_brain.name)));
+                    to_chat(user, span_warning(I18n.T(Tx.this_does_not_seem_to_fit, potential_brain.name)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(tool)))
@@ -394,8 +395,8 @@ public partial class obj_item_robot_suit : obj_item
 
             if (Dm.truthy(final_product.is_antag()))
             {
-                to_chat(final_product, span_userdanger(I18n.T("You have been robotized!")));
-                to_chat(final_product, span_danger(I18n.T("You must obey your silicon laws and master AI above all else. Your objectives will consider you to be dead.")));
+                to_chat(final_product, span_userdanger(I18n.T(Tx.you_have_been_robotized)));
+                to_chat(final_product, span_danger(I18n.T(Tx.you_must_obey_your_silicon_laws_and)));
             }
 
             SSblackbox.record_feedback("amount", "cyborg_birth", 1);
@@ -408,7 +409,7 @@ public partial class obj_item_robot_suit : obj_item
             if (!Dm.truthy(locomotion))
             {
                 await final_product.set_lockcharge(TRUE);
-                to_chat(final_product, span_warning(I18n.T("Error: Servo motors unresponsive.")));
+                to_chat(final_product, span_warning(I18n.T(Tx.error_servo_motors_unresponsive)));
             }
             return ITEM_INTERACT_SUCCESS;
         }
@@ -419,12 +420,12 @@ public partial class obj_item_robot_suit : obj_item
                 return ITEM_INTERACT_BLOCKING;
             if (!isturf(loc))
             {
-                to_chat(user, span_warning(I18n.T("You cannot install [], the frame has to be standing on the ground to be perfectly precise!", boris_module)));
+                to_chat(user, span_warning(I18n.T(Tx.you_cannot_install_the_frame_has_to, boris_module)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(boris_module)))
             {
-                to_chat(user, span_warning(I18n.T("[] is stuck to your hand!", boris_module)));
+                to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand, boris_module)));
                 return ITEM_INTERACT_BLOCKING;
             }
             qdel(boris_module);
@@ -449,7 +450,7 @@ public partial class obj_item_robot_suit : obj_item
 
         if (IS_WRITING_UTENSIL(tool))
         {
-            to_chat(user, span_warning(I18n.T("You need to use a multitool to name []!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_use_a_multitool_to, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -461,7 +462,7 @@ public partial class obj_item_robot_suit : obj_item
     {
         if (!Dm.truthy(check_completion()))
         {
-            to_chat(user, span_warning(I18n.T("The endoskeleton must be assembled before debugging can begin!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_endoskeleton_must_be_assembled_befor)));
             return ITEM_INTERACT_SKIP_TO_ATTACK;
         }
         await ui_interact(user);
@@ -476,7 +477,7 @@ public partial class obj_item_robot_suit : obj_item
         obj_item held_item = user.get_active_held_item() as obj_item;
         if (Dm.eq(held_item?.tool_behaviour, TOOL_MULTITOOL))
             return await base.ui_status(user, state);
-        to_chat(user, span_warning(I18n.T("You need a multitool to access debug settings!")));
+        to_chat(user, span_warning(I18n.T(Tx.you_need_a_multitool_to_access_debug)));
         return UI_CLOSE;
     }
 
@@ -547,7 +548,7 @@ public partial class obj_item_robot_suit : obj_item
             case "set_ai":
                 if (length(active_ais(check_mind: FALSE, z: z)) <= 0)
                 {
-                    to_chat(user, span_alert(I18n.T("No active AIs detected.")));
+                    to_chat(user, span_alert(I18n.T(Tx.no_active_ais_detected)));
                     return dot;
                 }
 
@@ -562,12 +563,12 @@ public partial class obj_item_robot_suit : obj_item
                 if (forced_ai == selected_ai) // same AI = clear
                 {
                     clear_forced_ai();
-                    to_chat(user, span_notice(I18n.T("You reset []'s AI setting.", this)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_reset_s_ai_setting, this)));
                     return TRUE;
                 }
 
                 set_forced_ai(selected_ai as mob_living_silicon_ai);
-                to_chat(user, span_notice(I18n.T("You set []'s AI setting to [].", this, forced_ai_name)));
+                to_chat(user, span_notice(I18n.T(Tx.you_set_s_ai_setting_to, this, forced_ai_name)));
                 log_silicon(Dm.text("[] set the default AI for a cyborg shell to [] at []", key_name(user), key_name(selected_ai), loc_name(user)));
                 return TRUE;
 

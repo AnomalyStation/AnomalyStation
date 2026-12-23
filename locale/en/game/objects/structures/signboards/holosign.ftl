@@ -1,0 +1,11 @@
+its-locking-mechanisms-appear-to-be-shor = <br>Its locking mechanisms appear to be shorted out!
+it-is-locked-to-the-id-of = <br>It is locked to the ID of { $a1 }.
+no-name-on-id = no name on id!
+lock-shorted-out = lock shorted out!
+id-lock-removed = id lock removed
+locked-to-id = locked to id
+set-sign-color = Set Sign Color
+color-too-dark = color too dark!
+set-color-to = set color to { $a1 }
+unset-color = unset color
+lock-broken = lock broken

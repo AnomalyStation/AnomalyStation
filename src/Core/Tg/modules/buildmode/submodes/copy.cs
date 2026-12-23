@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_buildmode_submodes_copy;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,8 +26,8 @@ public partial class datum_buildmode_mode_copy : datum_buildmode_mode
     public override void show_help(client builder = null)
     {
         to_chat(builder, span_purple(boxed_message(
-            I18n.T("[] -> Left Mouse Button on obj/turf/mob\n[] -> Right Mouse Button on obj/mob",
-                span_bold(I18n.T("Spawn a copy of selected target")), span_bold(I18n.T("Select target to copy"))))));
+            I18n.T(Tx.left_mouse_button_on_obj_turf_mob,
+                span_bold(I18n.T(Tx.spawn_a_copy_of_selected_target)), span_bold(I18n.T(Tx.select_target_to_copy))))));
     }
 
     // tg: code/modules/buildmode/submodes/copy.dm:15
@@ -47,7 +48,7 @@ public partial class datum_buildmode_mode_copy : datum_buildmode_mode
         {
             if (ismovable(@object)) // No copying turfs for now.
             {
-                to_chat(c, span_notice(I18n.T("[] set as template.", @object)));
+                to_chat(c, span_notice(I18n.T(Tx.set_as_template, @object)));
                 stored = @object as atom_movable;
             }
         }

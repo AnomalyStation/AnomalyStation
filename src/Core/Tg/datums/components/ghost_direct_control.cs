@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_ghost_direct_control;
 
 namespace Anomaly.Core.Tg;
 
@@ -179,7 +180,7 @@ public partial class datum_component_ghost_direct_control : datum_component
         }
         if (Dm.truthy(is_banned_from(harbinger.ckey, Dm.list(ban_type))))
         {
-            to_chat(harbinger, span_warning(I18n.T("You are banned from playing as this role!")));
+            to_chat(harbinger, span_warning(I18n.T(Tx.you_are_banned_from_playing_as_this)));
             return;
         }
         if (!Dm.truthy(Dm.bitand(GLOB.ghost_role_flags, GHOSTROLE_SPAWNER)))

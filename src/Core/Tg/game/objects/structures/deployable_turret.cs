@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_deployable_turret;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,7 +52,7 @@ public partial class obj_machinery_deployable_turret : obj_machinery
         if (!ishuman(user))
             return ITEM_INTERACT_SKIP_TO_ATTACK;
         used_wrench.play_tool_sound(user);
-        user.balloon_alert(user, I18n.T("undeploying..."));
+        user.balloon_alert(user, I18n.T(Tx.undeploying));
         if (!Dm.truthy(await do_after(user, undeploy_time, this)))
             return ITEM_INTERACT_BLOCKING;
         obj undeployed_object = Dm.@new(spawned_on_undeploy) as obj;

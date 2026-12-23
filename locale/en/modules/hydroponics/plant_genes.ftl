@@ -1,0 +1,13 @@
+is-squashed = { $a1 } is squashed.
+you-hear-a-smack = You hear a smack.
+you-feel-energized-as-you-bite-into = You feel energized as you bite into { $a1 }.
+your-batteries-are-recharged = Your batteries are recharged!
+you-slip-through-spacetime = You slip through spacetime!
+you-need-five-lengths-of-cable-to = You need five lengths of cable to make a { $a1 } battery!
+you-add-some-cable-to-and-slide = You add some cable to { $a1 } and slide it inside the battery encasing.
+you-are-pricked-by = You are pricked by { $a1 }!
+the-is-overtaken-by = The { $a1 } is overtaken by { $a2 }!
+the-spreads = The { $a1 } spreads!
+lets-out-burst-of-laughter = { $a1 } lets out burst of laughter.
+releases-freezing-air-consuming-its-nutr = { $a1 } releases freezing air, consuming its nutriments to heat its contents.
+releases-a-blast-of-hot-air-consuming = { $a1 } releases a blast of hot air, consuming its nutriments to cool its contents.

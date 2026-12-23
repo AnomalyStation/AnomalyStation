@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_robot_items_storage;
 
 namespace Anomaly.Core.Tg;
 
@@ -188,18 +189,18 @@ public partial class obj_item_borg_apparatus_beaker : obj_item_borg_apparatus
         if (stored != null)
         {
             obj_item_reagent_containers reagent_container = stored as obj_item_reagent_containers;
-            Dm.append(ref dot, I18n.T("The apparatus currently has [] secured, which contains:", reagent_container));
+            Dm.append(ref dot, I18n.T(Tx.the_apparatus_currently_has_secured_whic, reagent_container));
             datum_reagents container_reagents = reagent_container.reagents as datum_reagents;
             if (Dm.truthy(length(container_reagents.reagent_list)))
             {
                 foreach (datum_reagent reagent in Dm.each<datum_reagent>(container_reagents.reagent_list))
-                    Dm.append(ref dot, I18n.T("[] units of []", reagent.volume, reagent.name));
+                    Dm.append(ref dot, I18n.T(Tx.units_of, reagent.volume, reagent.name));
             }
             else
-                Dm.append(ref dot, I18n.T("Nothing."));
+                Dm.append(ref dot, I18n.T(Tx.nothing));
         }
 
-        Dm.append(ref dot, span_notice(I18n.T(" <i>Alt-click</i> will drop the currently stored beaker. ")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_will_drop_the_currently_stored)));
         return dot;
     }
 
@@ -297,15 +298,15 @@ public partial class obj_item_borg_apparatus_organ_storage : obj_item_borg_appar
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, I18n.T("The organ bag currently contains:"));
+        Dm.append(ref dot, I18n.T(Tx.the_organ_bag_currently_contains));
         if (stored != null)
         {
             obj_item organ = stored;
             Dm.append(ref dot, organ.name);
         }
         else
-            Dm.append(ref dot, I18n.T("Nothing."));
-        Dm.append(ref dot, span_notice(I18n.T(" <i>Alt-click</i> will drop the currently stored organ. ")));
+            Dm.append(ref dot, I18n.T(Tx.nothing));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_will_drop_the_currently_stored_2)));
         return dot;
     }
 
@@ -314,12 +315,12 @@ public partial class obj_item_borg_apparatus_organ_storage : obj_item_borg_appar
     {
         if (stored == null)
         {
-            to_chat(user, span_notice(I18n.T("[] is empty.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.is_empty, this)));
             return CLICK_ACTION_BLOCKING;
         }
 
         obj_item organ = stored;
-        user.visible_message(span_notice(I18n.T("[] dumps [] from [].", user, organ, this)), span_notice(I18n.T("You dump [] from [].", organ, this)));
+        user.visible_message(span_notice(I18n.T(Tx.dumps_from, user, organ, this)), span_notice(I18n.T(Tx.you_dump_from, organ, this)));
         await organ.forceMove(drop_location() as atom);
         return CLICK_ACTION_SUCCESS;
     }
@@ -363,8 +364,8 @@ public partial class obj_item_borg_apparatus_sheet_manipulator : obj_item_borg_a
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (stored != null)
-            Dm.append(ref dot, I18n.T("The apparatus currently has [] secured.", stored));
-        Dm.append(ref dot, span_notice(I18n.T(" <i>Alt-click</i> will drop the currently stored sheets. ")));
+            Dm.append(ref dot, I18n.T(Tx.the_apparatus_currently_has_secured, stored));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_will_drop_the_currently_stored_3)));
         return dot;
     }
 }
@@ -411,8 +412,8 @@ public partial class obj_item_borg_apparatus_engineering : obj_item_borg_apparat
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (stored != null)
-            Dm.append(ref dot, I18n.T("The apparatus currently has [] secured.", stored));
-        Dm.append(ref dot, span_notice(I18n.T(" <i>Alt-click</i> will drop the currently stored item. ")));
+            Dm.append(ref dot, I18n.T(Tx.the_apparatus_currently_has_secured, stored));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_will_drop_the_currently_stored_4)));
         return dot;
     }
 
@@ -421,7 +422,7 @@ public partial class obj_item_borg_apparatus_engineering : obj_item_borg_apparat
     {
         if (atom is obj_item_ai_module_law && stored == null) //If an admin wants a borg to upload laws, who am I to stop them? Otherwise, we can hint that it fails
         {
-            to_chat(user, span_warning(I18n.T("This circuit board doesn't seem to have standard robot apparatus pin holes. You're unable to pick it up.")));
+            to_chat(user, span_warning(I18n.T(Tx.this_circuit_board_doesnt_seem_to_have)));
             return TRUE;
         }
         return await base.pre_attack(atom, user, modifiers, attack_modifiers);
@@ -433,7 +434,7 @@ public partial class obj_item_borg_apparatus_engineering : obj_item_borg_apparat
     {
         if (iscyborg(user) && iscyborg(interacting_with))
         {
-            balloon_alert(user, I18n.T("your manipulator isn't dexterous enough to interact with this properly."));
+            balloon_alert(user, I18n.T(Tx.your_manipulator_isnt_dexterous_enough_t));
             return ITEM_INTERACT_FAILURE;
         }
         return null;
@@ -475,8 +476,8 @@ public partial class obj_item_borg_apparatus_service : obj_item_borg_apparatus
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (stored != null)
-            Dm.append(ref dot, I18n.T("The apparatus currently has [] secured.", stored));
-        Dm.append(ref dot, span_notice(I18n.T("<i>Alt-click</i> will drop the currently secured item.")));
+            Dm.append(ref dot, I18n.T(Tx.the_apparatus_currently_has_secured, stored));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_will_drop_the_currently_secure)));
         return dot;
     }
 }

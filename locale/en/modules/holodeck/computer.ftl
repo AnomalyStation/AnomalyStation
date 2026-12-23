@@ -1,0 +1,9 @@
+safeties-reset-restarting = Safeties reset. Restarting...
+error-recalibrating-projection-apparatus = ERROR. Recalibrating projection apparatus.
+special-note-from-1218-ad-developer-i = Special note from "1218 AD" developer: I see you too are interested in the REAL dark ages of humanity! I've made this program also unlock some interesting shuttle designs on any communication console around. Have fun!
+inside-of-you-fades-away = \The { $a1 } inside of you fades away!
+fades-away = { $a1 } fades away!
+no-card-swipe-port = no card swipe port!
+safety-protocols-destroyed = safety protocols destroyed
+you-override-the-safety-and-security-pro = You override the safety and security protocols.
+warning-automatic-shutoff-and-derezzing = Warning. Automatic shutoff and derezzing protocols have been corrupted. Please call Nanotrasen maintenance and do not use the simulator.

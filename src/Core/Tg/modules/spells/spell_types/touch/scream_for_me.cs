@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_touch_scream_for_me;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,8 +17,8 @@ public partial class datum_action_cooldown_spell_touch_scream_for_me : datum_act
     public override async DmTask on_antimagic_triggered(obj_item_melee_touch_attack hand = null, atom victim = null, mob_living_carbon caster = null)
     {
         caster.visible_message(
-            span_warning(I18n.T("The feedback mutilates []'s arm!", caster)),
-            span_userdanger(I18n.T("The spell bounces from []'s skin back into your arm!", victim)));
+            span_warning(I18n.T(Tx.the_feedback_mutilates_s_arm, caster)),
+            span_userdanger(I18n.T(Tx.the_spell_bounces_from_s_skin_back, victim)));
         var to_wound = caster.get_holding_bodypart_of_item(hand) as obj_item_bodypart;
         await caster.cause_wound_of_type_and_severity(WOUND_SLASH, to_wound, WOUND_SEVERITY_MODERATE, WOUND_SEVERITY_CRITICAL);
     }

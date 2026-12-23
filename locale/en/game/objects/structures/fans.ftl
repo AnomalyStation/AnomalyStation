@@ -1,0 +1,3 @@
+disassembles = { $a1 } disassembles { $a2 }.
+you-start-to-disassemble = You start to disassemble { $a1 }...
+you-hear-clanking-and-banging-noises = You hear clanking and banging noises.

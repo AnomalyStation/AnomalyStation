@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_aquarium;
 
 namespace Anomaly.Core.Tg;
 
@@ -244,7 +245,7 @@ public partial class datum_component_aquarium : datum_component
             ((datum_reagents)source.reagents).flags = Dm.bitor(((datum_reagents)source.reagents).flags, Dm.bitor(TRANSPARENT, REFILLABLE));
         }
 
-        source.balloon_alert(user, closing ? I18n.T("panel closed") : I18n.T("panel open"));
+        source.balloon_alert(user, closing ? I18n.T(Tx.panel_closed) : I18n.T(Tx.panel_open));
         source.update_appearance();
         return CLICK_ACTION_SUCCESS;
     }
@@ -260,17 +261,17 @@ public partial class datum_component_aquarium : datum_component
                 return null; //don't block, we'll be transferring reagents to the feed storage.
             if (!Dm.truthy(((datum_reagents)item.reagents).total_volume))
             {
-                source.balloon_alert(user, I18n.T("[] is empty!", item));
+                source.balloon_alert(user, I18n.T(Tx.is_empty, item));
                 return ITEM_INTERACT_BLOCKING;
             }
             DmList fishes = get_fishes() as DmList;
             if (!Dm.truthy(length(fishes)))
             {
-                source.balloon_alert(user, I18n.T("no fish to feed!"));
+                source.balloon_alert(user, I18n.T(Tx.no_fish_to_feed));
                 return ITEM_INTERACT_BLOCKING;
             }
             Waiting.NoSleep(feed_fishes(item, fishes));
-            source.balloon_alert(user, I18n.T("fed the fish"));
+            source.balloon_alert(user, I18n.T(Tx.fed_the_fish));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -282,15 +283,15 @@ public partial class datum_component_aquarium : datum_component
             return ITEM_INTERACT_BLOCKING;
         if (broken)
         {
-            source.balloon_alert(user, I18n.T("aquarium is broken!"));
+            source.balloon_alert(user, I18n.T(Tx.aquarium_is_broken));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(Waiting.NoSleep(user.transferItemToLoc(item, source))))
         {
-            user.balloon_alert(user, I18n.T("stuck to your hand!"));
+            user.balloon_alert(user, I18n.T(Tx.stuck_to_your_hand));
             return ITEM_INTERACT_BLOCKING;
         }
-        source.balloon_alert(user, I18n.T("added to aquarium"));
+        source.balloon_alert(user, I18n.T(Tx.added_to_aquarium));
         source.update_appearance();
         return ITEM_INTERACT_SUCCESS;
     }
@@ -344,7 +345,7 @@ public partial class datum_component_aquarium : datum_component
     {
         if (!HAS_TRAIT(source, TRAIT_AQUARIUM_PANEL_OPEN))
         {
-            source.balloon_alert(user, I18n.T("open panel first!"));
+            source.balloon_alert(user, I18n.T(Tx.open_panel_first));
             return null;
         }
         Waiting.Detach(do_plunging(source, user)); // INVOKE_ASYNC(src, PROC_REF(do_plunging), source, user)
@@ -354,10 +355,10 @@ public partial class datum_component_aquarium : datum_component
     // tg: code/datums/components/aquarium.dm:294
     public virtual async DmTask do_plunging(atom_movable source = null, mob_living user = null)
     {
-        user.balloon_alert_to_viewers(I18n.T("plunging..."));
+        user.balloon_alert_to_viewers(I18n.T(Tx.plunging));
         if (Dm.truthy(await do_after(user, 3 * SECONDS, target: source)))
         {
-            user.balloon_alert_to_viewers(I18n.T("finished plunging"));
+            user.balloon_alert_to_viewers(I18n.T(Tx.finished_plunging));
             await ((datum_reagents)source.reagents).expose(get_turf(source), TOUCH); //splash on the floor
             await ((datum_reagents)source.reagents).clear_reagents();
         }
@@ -367,13 +368,13 @@ public partial class datum_component_aquarium : datum_component
     [SignalHandler]
     public virtual void on_examine(atom_movable source = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(examine_list, span_notice(I18n.T("Its temperature and fluid are currently set to [] and [].", EXAMINE_HINT(Dm.text("[] K", fluid_temp)), EXAMINE_HINT(fluid_type))));
+        Dm.append(examine_list, span_notice(I18n.T(Tx.its_temperature_and_fluid_are_currently, EXAMINE_HINT(Dm.text("[] K", fluid_temp)), EXAMINE_HINT(fluid_type))));
         bool panel_open = HAS_TRAIT(source, TRAIT_AQUARIUM_PANEL_OPEN);
         Dm.append(examine_list, span_notice(panel_open
-            ? I18n.T("[] to close the control and feed panel.", EXAMINE_HINT(I18n.T("Alt-click")))
-            : I18n.T("[] to open the control and feed panel.", EXAMINE_HINT(I18n.T("Alt-click")))));
+            ? I18n.T(Tx.to_close_the_control_and_feed_panel, EXAMINE_HINT(I18n.T(Tx.alt_click)))
+            : I18n.T(Tx.to_open_the_control_and_feed_panel, EXAMINE_HINT(I18n.T(Tx.alt_click)))));
         if (panel_open && Dm.truthy(((datum_reagents)source.reagents).total_volume))
-            Dm.append(examine_list, span_notice(I18n.T("You can use a plunger to empty the feed storage.")));
+            Dm.append(examine_list, span_notice(I18n.T(Tx.you_can_use_a_plunger_to_empty)));
     }
 
     ///Check if an item can be inserted into the aquarium
@@ -396,7 +397,7 @@ public partial class datum_component_aquarium : datum_component
                     continue;
                 if (content.type == item.type)
                 {
-                    source.balloon_alert(user, I18n.T("cannot add to aquarium!"));
+                    source.balloon_alert(user, I18n.T(Tx.cannot_add_to_aquarium));
                     return FALSE;
                 }
             }
@@ -875,7 +876,7 @@ public partial class datum_component_aquarium : datum_component
                 atom_movable item = locate_ref_in(@params["item_reference"], movable.contents) as atom_movable;
                 if (item != null)
                     await item.forceMove((atom)movable.drop_location());
-                to_chat(user, span_notice(I18n.T("You take out [] from [].", item, movable)));
+                to_chat(user, span_notice(I18n.T(Tx.you_take_out_from, item, movable)));
                 break;
             }
             case "rename_fish":
@@ -925,7 +926,7 @@ public partial class datum_component_aquarium : datum_component
     {
         if (!isliving(user))
             return;
-        source.balloon_alert(user, I18n.T("admiring aquarium..."));
+        source.balloon_alert(user, I18n.T(Tx.admiring_aquarium));
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, target: source)))
             return;
         float alive_fish = 0;
@@ -958,25 +959,25 @@ public partial class datum_component_aquarium : datum_component
         {
             bool is_item = isitem(source);
             if (!is_item || is_held_item)
-                context[SCREENTIP_CONTEXT_LMB] = open_panel ? I18n.T("Adjust settings") : I18n.T("Admire");
+                context[SCREENTIP_CONTEXT_LMB] = open_panel ? I18n.T(Tx.adjust_settings) : I18n.T(Tx.admire);
             if (is_item)
-                context[SCREENTIP_CONTEXT_RMB] = I18n.T("Admire");
-            context[SCREENTIP_CONTEXT_ALT_LMB] = !open_panel ? I18n.T("Open settings panel") : I18n.T("Close settings panel");
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.admire);
+            context[SCREENTIP_CONTEXT_ALT_LMB] = !open_panel ? I18n.T(Tx.open_settings_panel) : I18n.T(Tx.close_settings_panel);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (istype(held_item, typeof(obj_item_plunger)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Empty feed storage");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.empty_feed_storage);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (istype(held_item, typeof(obj_item_reagent_containers_cup_fish_feed)) && (((datum_reagents)source.reagents) == null || !open_panel))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Feed fishes");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.feed_fishes);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (HAS_TRAIT(held_item, TRAIT_AQUARIUM_CONTENT))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Insert in aquarium");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_in_aquarium);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return null;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_reagents_toxin_reagents;
 
 namespace Anomaly.Core.Tg;
 
@@ -355,7 +356,7 @@ public partial class datum_reagent_toxin_acid_industrial_waste : datum_reagent_t
         if (exposed_obj is obj_effect_decal_cleanable_greenglow_waste)
         {
             obj_effect_decal_cleanable_greenglow_waste goo = exposed_obj as obj_effect_decal_cleanable_greenglow_waste;
-            goo.visible_message(span_warning(I18n.T("The new waste reactivates []!", goo)));
+            goo.visible_message(span_warning(I18n.T(Tx.the_new_waste_reactivates, goo)));
             goo.pre_dissolve(FALSE);
         }
         return await base.expose_obj(exposed_obj, reac_volume, methods, show_message);
@@ -378,7 +379,7 @@ public partial class datum_reagent_toxin_acid_industrial_waste : datum_reagent_t
         if (disaster_zone == null)
             return;
         if (prob(10))
-            disaster_zone.balloon_alert_to_viewers(I18n.T("hissssssss!"));
+            disaster_zone.balloon_alert_to_viewers(I18n.T(Tx.hissssssss));
         await spew_waste(5); //You can't just dump the industrial waste down the kitchen sink. High range to disincentivize using the chem disposaler.
     }
 
@@ -737,7 +738,7 @@ public partial class datum_reagent_toxin_carnivorousblood : datum_reagent_toxin
         mob.adjust_blood_volume(-2 * multiplier * Dm.num(seconds_per_tick));
         if (SPT_PROB(10, seconds_per_tick))
         {
-            to_chat(mob, span_danger(I18n.T("Your blood is writhing in your veins!")));
+            to_chat(mob, span_danger(I18n.T(Tx.your_blood_is_writhing_in_your_veins)));
             if (SPT_PROB(25, seconds_per_tick))
                 await mob.emote("scream");
         }
@@ -778,7 +779,7 @@ public partial class datum_reagent_toxin_slimejelly : datum_reagent_toxin
         var mob = (mob_living_carbon)affected_mob;
         if (SPT_PROB(5, seconds_per_tick))
         {
-            to_chat(mob, span_danger(I18n.T("Your insides are burning!")));
+            to_chat(mob, span_danger(I18n.T(Tx.your_insides_are_burning)));
             if (Dm.truthy(await mob.adjust_tox_loss(rand(20, 60) * Dm.num(metabolization_ratio), updating_health: FALSE, required_biotype: affected_biotype)))
                 return UPDATE_MOB_HEALTH;
         }
@@ -1127,7 +1128,7 @@ public partial class datum_reagent_toxin_histamine : datum_reagent_toxin
             float sw__1 = Dm.num(pick(1, 2, 3, 4));
             if (sw__1 == 1)
             {
-                to_chat(mob, span_danger(I18n.T("You can barely see!")));
+                to_chat(mob, span_danger(I18n.T(Tx.you_can_barely_see)));
                 await mob.set_eye_blur_if_lower(6 * SECONDS);
             }
             else if (sw__1 == 2)
@@ -1142,7 +1143,7 @@ public partial class datum_reagent_toxin_histamine : datum_reagent_toxin
             {
                 if (prob(75))
                 {
-                    to_chat(mob, span_danger(I18n.T("You scratch at an itch.")));
+                    to_chat(mob, span_danger(I18n.T(Tx.you_scratch_at_an_itch)));
                     if (Dm.truthy(await mob.adjust_brute_loss(4 * Dm.num(metabolization_ratio), updating_health: FALSE, required_bodytype: affected_bodytype)))
                         return UPDATE_MOB_HEALTH;
                 }
@@ -1244,7 +1245,7 @@ public partial class datum_reagent_toxin_cyanide : datum_reagent_toxin
         }
         if (SPT_PROB(4, seconds_per_tick))
         {
-            to_chat(mob, span_danger(I18n.T("You feel horrendously weak!")));
+            to_chat(mob, span_danger(I18n.T(Tx.you_feel_horrendously_weak)));
             await mob.Stun(40);
             need_mob_update += Dm.num(await mob.adjust_tox_loss(8 * Dm.num(normalise_creation_purity()) * Dm.num(metabolization_ratio), updating_health: FALSE, required_biotype: affected_biotype));
         }
@@ -1323,7 +1324,7 @@ public partial class datum_reagent_toxin_initropidril : datum_reagent_toxin
             {
                 mob.set_heartattack(TRUE);
                 if (!IS_UNCONSCIOUS_OR_CRIT(mob))
-                    mob.visible_message(span_userdanger(I18n.T("[] clutches at [] chest as if [] heart stopped!", mob, mob.p_their(), mob.p_their())));
+                    mob.visible_message(span_userdanger(I18n.T(Tx.clutches_at_chest_as_if_heart_stopped, mob, mob.p_their(), mob.p_their())));
             }
             else
             {
@@ -1484,7 +1485,7 @@ public partial class datum_reagent_toxin_spewium : datum_reagent_toxin
             mob_living_carbon carbon = (mob_living_carbon)affected_mob;
             await carbon.spew_organ();
             await carbon.vomit(VOMIT_CATEGORY_BLOOD, lost_nutrition: 0, distance: 4);
-            to_chat(affected_mob, span_userdanger(I18n.T("You feel something lumpy come up as you vomit.")));
+            to_chat(affected_mob, span_userdanger(I18n.T(Tx.you_feel_something_lumpy_come_up_as)));
         }
         return dot;
     }
@@ -1618,7 +1619,7 @@ public partial class datum_reagent_toxin_bonehurtingjuice : datum_reagent_toxin
         else if (sw__1 == 2)
             mob.manual_emote(pick("oofs silently.", Dm.text("looks like [] bones hurt.", mob.p_their()), Dm.text("grimaces, as though [] bones hurt.", mob.p_their())));
         else if (sw__1 == 3)
-            to_chat(mob, span_warning(I18n.T("Your bones hurt!")));
+            to_chat(mob, span_warning(I18n.T(Tx.your_bones_hurt)));
         return dot;
     }
 
@@ -1634,13 +1635,13 @@ public partial class datum_reagent_toxin_bonehurtingjuice : datum_reagent_toxin
             if (BP != null)
             {
                 playsound(affected_mob, SFX_DESECRATION, 50, TRUE, -1);
-                affected_mob.visible_message(span_warning(I18n.T("[]'s bones hurt too much!!", affected_mob)), span_danger(I18n.T("Your bones hurt too much!!")));
+                affected_mob.visible_message(span_warning(I18n.T(Tx.s_bones_hurt_too_much, affected_mob)), span_danger(I18n.T(Tx.your_bones_hurt_too_much)));
                 await affected_mob.say("OOF!!", forced: type);
                 await affected_mob.apply_damage(20, BRUTE, BP, wound_bonus: rand(30, 130));
             }
             else //SUCH A LUST FOR REVENGE!!!
             {
-                to_chat(affected_mob, span_warning(I18n.T("A phantom limb hurts!")));
+                to_chat(affected_mob, span_warning(I18n.T(Tx.a_phantom_limb_hurts)));
                 await affected_mob.say("Why are we still here, just to suffer?", forced: type);
             }
         }
@@ -1703,7 +1704,7 @@ public partial class datum_reagent_toxin_leadacetate : datum_reagent_toxin
             dot = UPDATE_MOB_HEALTH;
         if (SPT_PROB(0.5f, seconds_per_tick))
         {
-            to_chat(mob, span_notice(I18n.T("Ah, what was that? You thought you heard something...")));
+            to_chat(mob, span_notice(I18n.T(Tx.ah_what_was_that_you_thought_you)));
             await mob.adjust_confusion(5 * SECONDS);
         }
         return dot;
@@ -1760,7 +1761,7 @@ public partial class datum_reagent_toxin_tetrodotoxin : datum_reagent_toxin
             {
                 obj_item_organ_tongue tongue = mob.get_organ_slot(ORGAN_SLOT_TONGUE) as obj_item_organ_tongue;
                 if (tongue != null)
-                    to_chat(mob, span_warning(I18n.T("Your [] feels numb...", tongue.name)));
+                    to_chat(mob, span_warning(I18n.T(Tx.your_feels_numb, tongue.name)));
                 await mob.set_slurring_if_lower(25 * SECONDS * mr);
             }
             mob.adjust_disgust(17.5f * k);
@@ -1801,7 +1802,7 @@ public partial class datum_reagent_toxin_tetrodotoxin : datum_reagent_toxin
             mob.adjust_disgust(15 * k);
             await mob.set_slurring_if_lower(15 * SECONDS * k);
             if (SPT_PROB(5, seconds_per_tick))
-                to_chat(mob, span_danger(I18n.T("You feel horribly weak.")));
+                to_chat(mob, span_danger(I18n.T(Tx.you_feel_horribly_weak)));
             need_mob_update += Dm.num(await mob.adjust_stamina_loss(25 * k, updating_stamina: FALSE));
             if (SPT_PROB(8, seconds_per_tick))
             {
@@ -1831,7 +1832,7 @@ public partial class datum_reagent_toxin_tetrodotoxin : datum_reagent_toxin
         if (current_cycle > 38 && !Dm.truthy(Dm.length(traits_not_applied)) && SPT_PROB(5, seconds_per_tick) && !Dm.truthy(mob.undergoing_cardiac_arrest()))
         {
             mob.set_heartattack(TRUE);
-            to_chat(mob, span_bolddanger(I18n.T("You feel a burning pain spread throughout your chest!")));
+            to_chat(mob, span_bolddanger(I18n.T(Tx.you_feel_a_burning_pain_spread_throughou)));
         }
 
         if (Dm.truthy(need_mob_update))
@@ -1922,7 +1923,7 @@ public partial class datum_reagent_toxin_spider_serum : datum_reagent_toxin
         {
             await Dm.new_async<mob_living_basic_spider_growing_spiderling>(get_turf(mob));
             await mob.vomit(VOMIT_CATEGORY_BLOOD, lost_nutrition: 20);
-            to_chat(mob, span_warning(I18n.T("You feel tiny legs climbing up your throat.")));
+            to_chat(mob, span_warning(I18n.T(Tx.you_feel_tiny_legs_climbing_up_your)));
         }
 
         if (current_cycle >= transformation_cycle)
@@ -1977,7 +1978,7 @@ public partial class datum_reagent_toxin_berserker : datum_reagent_toxin
     public virtual object on_stamcrit(mob_living affected_mob = null)
     {
         Waiting.NoSleep(affected_mob.set_stamina_loss(90, updating_stamina: TRUE));
-        to_chat(affected_mob, span_message(I18n.T("This can't end like this... Blood rushes away from your head...")));
+        to_chat(affected_mob, span_message(I18n.T(Tx.this_cant_end_like_this_blood_rushes)));
         volume -= volume;
         return STAMCRIT_CANCELLED;
     }

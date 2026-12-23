@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blood_worm_blood_worm_antag;
 
 namespace Anomaly.Core.Tg;
 
@@ -56,8 +57,8 @@ public partial class datum_antagonist_blood_worm : datum_antagonist
     {
         await base.greet();
 
-        to_chat(owner, span_bold(I18n.T("A species of space-faring leech, massive in size and ferocious in hunting. Your origins are unknown to most, but to some, you are among their greatest creations. A failed Syndicate bioweapons project, snuffed out by benefactors after a \"lack of results\", and yet... here you find yourself. On a Nanotrasen space station. What a fitting habitat for you, isn't it?")));
-        to_chat(owner, span_bolddanger(I18n.T("KILL, CONSUME, MULTIPLY, CONQUER.")));
+        to_chat(owner, span_bold(I18n.T(Tx.a_species_of_space_faring_leech_massive)));
+        to_chat(owner, span_bolddanger(I18n.T(Tx.kill_consume_multiply_conquer)));
 
         await owner.announce_objectives();
     }

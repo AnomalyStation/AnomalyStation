@@ -1,0 +1,10 @@
+you-will-now-apply-the-medigels-contents = You will now apply the medigel's contents in { $a1 }. You'll now use { $a2 } units per use.
+is-empty = { $a1 } is empty!
+attempts-to-on-self = { $a1 } attempts to { $a2 } { $a3 } on { $a4 }self.
+you-yourself-with = You { $a1 } yourself with { $a2 }.
+attempts-to-on = { $a1 } attempts to { $a2 } { $a3 } on { $a4 }.
+attempts-to-on-you = { $a1 } attempts to { $a2 } { $a3 } on you.
+s-down-with = { $a1 } { $a2 }s { $a3 } down with { $a4 }.
+s-you-down-with = { $a1 } { $a2 }s you down with { $a3 }.
+one-full-bottle-can-restore-a-corpse = One full bottle can restore a corpse husked by burns.
+s-burns-need-to-be-repaired-first = { $a1 }'s burns need to be repaired first before synthflesh will unhusk it!

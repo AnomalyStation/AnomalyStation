@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_smooth_tunes;
 
 namespace Anomaly.Core.Tg;
 
@@ -71,7 +72,7 @@ public partial class datum_component_smooth_tunes : datum_component
         if (starting_song.lines.len * starting_song.tempo > FESTIVAL_SONG_LONG_ENOUGH)
             viable_for_final_effect = TRUE;
         else
-            to_chat(parent, span_warning(I18n.T("This song is too short, so it won't include the song finishing effect.")));
+            to_chat(parent, span_warning(I18n.T(Tx.this_song_is_too_short_so_it)));
 
         START_PROCESSING(SSobj, this); //even though WE aren't an object, our parent is!
         if (Dm.truthy(linked_songtuner_rite.song_start_message))
@@ -104,7 +105,7 @@ public partial class datum_component_smooth_tunes : datum_component
     {
         if (Dm.truthy(modified_song.playing) && Dm.truthy(viable_for_final_effect))
         {
-            to_chat(parent, span_warning(I18n.T("Modifying the song mid-performance has removed your ability to perform the song finishing effect.")));
+            to_chat(parent, span_warning(I18n.T(Tx.modifying_the_song_mid_performance_has_r)));
             viable_for_final_effect = FALSE;
         }
     }
@@ -128,7 +129,7 @@ public partial class datum_component_smooth_tunes : datum_component
                 }
             }
             else
-                to_chat(parent, span_warning(I18n.T("The song was interrupted, you cannot activate the finishing ability!")));
+                to_chat(parent, span_warning(I18n.T(Tx.the_song_was_interrupted_you_cannot_acti)));
         }
 
         linked_song.parent?.remove_filter("smooth_tunes_outline");

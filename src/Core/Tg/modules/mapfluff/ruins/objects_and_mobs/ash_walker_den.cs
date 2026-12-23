@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mapfluff_ruins_objects_and_mobs_ash_walker_den;
 
 namespace Anomaly.Core.Tg;
 
@@ -73,20 +74,20 @@ public partial class obj_structure_lavaland_ash_walker : obj_structure_lavaland
             if (issilicon(offeredmob)) //no advantage to sacrificing borgs...
             {
                 offeredmob.investigate_log("has been gibbed by the necropolis tendril.", INVESTIGATE_DEATHS);
-                visible_message(span_notice(I18n.T("Serrated tendrils eagerly pull [] apart, but find nothing of interest.", offeredmob)));
+                visible_message(span_notice(I18n.T(Tx.serrated_tendrils_eagerly_pull_apart_but, offeredmob)));
                 await offeredmob.gib();
                 return;
             }
 
             if (Dm.truthy(offeredmob.mind?.has_antag_datum(typeof(datum_antagonist_ashwalker))) && (Dm.truthy(offeredmob.ckey) || Dm.truthy(offeredmob.get_ghost(FALSE, TRUE)))) //special interactions for dead lava lizards with ghosts attached
             {
-                visible_message(span_warning(I18n.T("Serrated tendrils carefully pull [] to [], absorbing the body and creating it anew.", offeredmob, this)));
+                visible_message(span_warning(I18n.T(Tx.serrated_tendrils_carefully_pull_to_abso, offeredmob, this)));
                 mob deadmob;
                 if (Dm.truthy(offeredmob.ckey))
                     deadmob = offeredmob;
                 else
                     deadmob = offeredmob.get_ghost(FALSE, TRUE) as mob;
-                to_chat(deadmob, I18n.T("Your body has been returned to the nest. You are being remade anew, and will awaken shortly. </br><b>Your memories will remain intact in your new body, as your soul is being salvaged</b>"));
+                to_chat(deadmob, I18n.T(Tx.your_body_has_been_returned_to_the));
                 // SEND_SOUND(deadmob, sound(...)) (__DEFINES/sound.dm: DIRECT_OUTPUT, rules 12)
                 Dm.output_to(deadmob, sound(Dm.resource("sound/effects/magic/enter_blood.ogg"), volume: 100));
                 _addtimer(Dm.@new<datum_callback>(this, nameof(remake_walker), offeredmob), 20 * SECONDS, file: "code/modules/mapfluff/ruins/objects_and_mobs/ash_walker_den.dm", line: 70);
@@ -98,14 +99,14 @@ public partial class obj_structure_lavaland_ash_walker : obj_structure_lavaland
                 meat_counter += 20;
             else
                 meat_counter++;
-            visible_message(span_warning(I18n.T("Serrated tendrils eagerly pull [] to [], tearing the body apart as its blood seeps over the eggs.", offeredmob, this)));
+            visible_message(span_warning(I18n.T(Tx.serrated_tendrils_eagerly_pull_to_tearin, offeredmob, this)));
             playsound(get_turf(this), Dm.resource("sound/effects/magic/demon_consume.ogg"), 100, TRUE);
             object deliverykey = offeredmob.fingerprintslast; //ckey of whoever brought the body
             mob deliverymob = get_mob_by_key(deliverykey); //mob of said ckey
             //there is a 40% chance that the Lava Lizard unlocks their respawn with each sacrifice
             if (deliverymob != null && Dm.truthy(deliverymob.mind?.has_antag_datum(typeof(datum_antagonist_ashwalker))) && Dm.@in(deliverykey, ashies.players_spawned) && prob(40))
             {
-                to_chat(deliverymob, span_warning(I18n.T("<b>The Necropolis is pleased with your sacrifice. You feel confident your existence after death is secure.</b>")));
+                to_chat(deliverymob, span_warning(I18n.T(Tx.the_necropolis_is_pleased_with_your_sacr)));
                 Dm.remove(ref ashies.players_spawned, deliverykey);
             }
             offeredmob.investigate_log("has been gibbed by the necropolis tendril.", INVESTIGATE_DEATHS);
@@ -134,7 +135,7 @@ public partial class obj_structure_lavaland_ash_walker : obj_structure_lavaland
         newwalker.remove_language(typeof(datum_language_common));
         await oldmob.mind.transfer_to(newwalker);
         newwalker.mind.grab_ghost();
-        to_chat(newwalker, I18n.T("<b>You have been pulled back from beyond the grave, with a new body and renewed purpose. Glory to the Necropolis!</b>"));
+        to_chat(newwalker, I18n.T(Tx.you_have_been_pulled_back_from_beyond));
         playsound(get_turf(newwalker), Dm.resource("sound/effects/magic/exit_blood.ogg"), 100, TRUE);
         qdel(oldmob);
     }
@@ -145,7 +146,7 @@ public partial class obj_structure_lavaland_ash_walker : obj_structure_lavaland
         if (meat_counter >= ASH_WALKER_SPAWN_THRESHOLD)
         {
             Dm.@new<obj_effect_mob_spawn_ghost_role_human_ash_walker>(get_step(loc, Dm.num(pick(GLOB.alldirs))), ashies);
-            visible_message(span_danger(I18n.T("One of the eggs swells to an unnatural size and tumbles free. It's ready to hatch!")));
+            visible_message(span_danger(I18n.T(Tx.one_of_the_eggs_swells_to_an)));
             meat_counter -= ASH_WALKER_SPAWN_THRESHOLD;
             ashies.eggs_created++;
         }
@@ -160,8 +161,8 @@ public partial class obj_effect_collapse : obj_effect
     {
         object dot = base.Initialize(mapload, __extra);
         emitted_light = Dm.@new<obj_effect_light_emitter_tendril>(loc);
-        visible_message(span_bolddanger(I18n.T("The tendril writhes in fury as the earth around it begins to crack and break apart! Get back!")));
-        balloon_alert_to_viewers(I18n.T("interact to grab loot before collapse!"), vision_distance: 7);
+        visible_message(span_bolddanger(I18n.T(Tx.the_tendril_writhes_in_fury_as_the)));
+        balloon_alert_to_viewers(I18n.T(Tx.interact_to_grab_loot_before_collapse), vision_distance: 7);
         playsound(loc, Dm.resource("sound/effects/tendril_destroyed.ogg"), 200, FALSE, 50, TRUE, TRUE);
         _addtimer(Dm.@new<datum_callback>(this, nameof(collapse)), 5 * SECONDS, file: "code/modules/mapfluff/ruins/objects_and_mobs/ash_walker_den.dm", line: 150);
         return dot;
@@ -174,9 +175,9 @@ public partial class obj_effect_collapse : obj_effect
         if (isliving(user))
         {
             if (Dm.truthy(has_collected(user)))
-                Dm.append(ref examine_messages, span_boldnotice(I18n.T("You've grabbed what you can, now get out!")));
+                Dm.append(ref examine_messages, span_boldnotice(I18n.T(Tx.youve_grabbed_what_you_can_now_get)));
             else
-                Dm.append(ref examine_messages, span_boldnotice(I18n.T("You might have some time to grab some goodies with an open hand before it collapses!")));
+                Dm.append(ref examine_messages, span_boldnotice(I18n.T(Tx.you_might_have_some_time_to_grab)));
         }
         return examine_messages;
     }
@@ -189,10 +190,10 @@ public partial class obj_effect_collapse : obj_effect
         object dot = await base.attack_hand(user, modifiers, __extra);
         if (Dm.truthy(has_collected(collector)))
         {
-            to_chat(collector, span_danger(I18n.T("You've already gotten some loot, just get out of there with it!")));
+            to_chat(collector, span_danger(I18n.T(Tx.youve_already_gotten_some_loot_just_get)));
             return dot;
         }
-        visible_message(span_warning(I18n.T("Something falls free of the tendril!")));
+        visible_message(span_warning(I18n.T(Tx.something_falls_free_of_the_tendril)));
         var loot = Dm.@new<obj_structure_closet_crate_necropolis_tendril>(loc);
         await collector.start_pulling(loot);
         Dm.append(ref collected, WEAKREF(collector));
@@ -229,7 +230,7 @@ public partial class obj_effect_collapse : obj_effect
         foreach (mob viewer in Dm.each<mob>(range(7, this)))
             shake_camera(viewer, 15, 1);
         playsound(get_turf(this), Dm.resource("sound/effects/explosion/explosionfar.ogg"), 200, TRUE);
-        visible_message(span_bolddanger(I18n.T("The tendril falls inward, the ground around it widening into a yawning chasm!")));
+        visible_message(span_bolddanger(I18n.T(Tx.the_tendril_falls_inward_the_ground_arou)));
         foreach (turf ground in Dm.each<turf>(RANGE_TURFS(2, this)))
         {
             if (HAS_TRAIT(ground, TRAIT_NO_TERRAFORM))

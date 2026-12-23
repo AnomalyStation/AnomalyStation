@@ -1,0 +1,9 @@
+knocks-down = \The { $a1 } knocks down \the { $a2 }!
+knocks-you-down = \The { $a1 } knocks you down!
+as-you-try-to-open-it-nearly = As you try to open { $a1 } it { $a2 }nearly clamps down on your fingers!
+stiffens-up-and = stiffens up and{" "}
+starts-to-move = { $a1 } starts to move!
+too-stiff = too stiff!
+you-loosen-up-allowing-yourself-to-be = You loosen up, allowing yourself to be opened and closed.
+you-stiffen-up-preventing-anyone-from-op = You stiffen up, preventing anyone from opening or closing you.
+resists-polymorphing-into-a-new-creature = { $a1 } resists polymorphing into a new creature!

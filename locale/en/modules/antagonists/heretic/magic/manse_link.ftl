@@ -1,0 +1,6 @@
+theyre-dead = They're dead!
+you-begin-linking-s-mind-to-yours = You begin linking { $a1 }'s mind to yours...
+you-feel-your-mind-being-pulled-somewher = You feel your mind being pulled somewhere... connected... intertwined with the very fabric of reality...
+you-fail-to-link-to-s-mind = You fail to link to { $a1 }'s mind.
+the-foreign-presence-leaves-your-mind = The foreign presence leaves your mind.
+you-cant-seem-to-link-to-s = You can't seem to link to { $a1 }'s mind.

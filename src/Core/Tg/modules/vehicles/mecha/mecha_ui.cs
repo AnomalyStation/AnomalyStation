@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha_mecha_ui;
 
 namespace Anomaly.Core.Tg;
 
@@ -243,17 +244,17 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
                 return TRUE;
             case "changename":
             {
-                object userinput = await tgui_input_text(usr, I18n.T("Choose a new exosuit name"), I18n.T("Rename exosuit"), max_length: MAX_NAME_LEN, @default: name);
+                object userinput = await tgui_input_text(usr, I18n.T(Tx.choose_a_new_exosuit_name), I18n.T(Tx.rename_exosuit), max_length: MAX_NAME_LEN, @default: name);
                 if (!Dm.truthy(userinput))
                     return null;
                 if (Dm.truthy(is_ic_filtered(userinput)) || Dm.truthy(is_soft_ic_filtered(userinput)))
                 {
-                    await tgui_alert(usr, I18n.T("You cannot set a name that contains a word prohibited in IC chat!"));
+                    await tgui_alert(usr, I18n.T(Tx.you_cannot_set_a_name_that_contains));
                     return null;
                 }
                 if (Dm.eq(userinput, format_text(name))) //default mecha names may have improper span artefacts in their name, so we format the name
                 {
-                    to_chat(usr, span_notice(I18n.T("You rename [] to... well, [].", name, userinput)));
+                    to_chat(usr, span_notice(I18n.T(Tx.you_rename_to_well, name, userinput)));
                     return null;
                 }
                 name = Dm.text("\\proper []", userinput);
@@ -268,11 +269,11 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
                 mob_living_carbon user = usr as mob_living_carbon;
                 if (user == null || user.dna == null)
                 {
-                    to_chat(usr, Dm.text("[][]", icon2html(this, occupants), span_notice(I18n.T("You can't create a DNA lock with no DNA!."))));
+                    to_chat(usr, Dm.text("[][]", icon2html(this, occupants), span_notice(I18n.T(Tx.you_cant_create_a_dna_lock_with))));
                     return null;
                 }
                 dna_lock = user.dna.unique_enzymes;
-                to_chat(user, Dm.text("[][]", icon2html(this, occupants), span_notice(I18n.T("You feel a prick as the needle takes your DNA sample."))));
+                to_chat(user, Dm.text("[][]", icon2html(this, occupants), span_notice(I18n.T(Tx.you_feel_a_prick_as_the_needle))));
                 break;
             }
             case "reset_dna":

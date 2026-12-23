@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mod_mod_ai;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,28 +33,28 @@ public partial class obj_item_mod_control
             return dot;
         if (!Dm.truthy(open)) //mod must be open
         {
-            balloon_alert(user, I18n.T("panel closed!"));
+            balloon_alert(user, I18n.T(Tx.panel_closed));
             return dot;
         }
         if (Dm.eq(interaction, AI_TRANS_TO_CARD))
         {
             if (ai_assistant == null)
             {
-                balloon_alert(user, I18n.T("no ai in unit!"));
+                balloon_alert(user, I18n.T(Tx.no_ai_in_unit));
                 return dot;
             }
-            balloon_alert(user, I18n.T("transferring to card..."));
+            balloon_alert(user, I18n.T(Tx.transferring_to_card));
             if (!Dm.truthy(await do_after(user, 5 * SECONDS, target: this)))
             {
-                balloon_alert(user, I18n.T("interrupted!"));
+                balloon_alert(user, I18n.T(Tx.interrupted));
                 return dot;
             }
             if (ai_assistant == null)
             {
-                balloon_alert(user, I18n.T("no ai in unit!"));
+                balloon_alert(user, I18n.T(Tx.no_ai_in_unit));
                 return dot;
             }
-            balloon_alert(user, I18n.T("ai transferred to card"));
+            balloon_alert(user, I18n.T(Tx.ai_transferred_to_card));
             await ai_exit_mod(card);
         }
         else if (Dm.eq(interaction, AI_TRANS_FROM_CARD)) //Using an AI card to upload to the suit.
@@ -61,30 +62,30 @@ public partial class obj_item_mod_control
             intAI = card.AI;
             if (intAI == null)
             {
-                balloon_alert(user, I18n.T("no ai in card!"));
+                balloon_alert(user, I18n.T(Tx.no_ai_in_card));
                 return dot;
             }
             if (ai_assistant != null)
             {
-                balloon_alert(user, I18n.T("already has ai!"));
+                balloon_alert(user, I18n.T(Tx.already_has_ai));
                 return dot;
             }
             if (intAI.deployed_shell != null) //Recall AI if shelled so it can be checked for a client
                 intAI.disconnect_shell();
             if (IS_UNCONSCIOUS_OR_CRIT(intAI) || intAI.client == null)
             {
-                balloon_alert(user, I18n.T("ai unresponsive!"));
+                balloon_alert(user, I18n.T(Tx.ai_unresponsive));
                 return dot;
             }
-            balloon_alert(user, I18n.T("transferring to unit..."));
+            balloon_alert(user, I18n.T(Tx.transferring_to_unit));
             if (!Dm.truthy(await do_after(user, 5 * SECONDS, target: this)))
             {
-                balloon_alert(user, I18n.T("interrupted!"));
+                balloon_alert(user, I18n.T(Tx.interrupted));
                 return dot;
             }
             if (ai_assistant != null)
                 return dot;
-            balloon_alert(user, I18n.T("ai transferred to unit"));
+            balloon_alert(user, I18n.T(Tx.ai_transferred_to_unit));
             await ai_enter_mod(intAI);
             card.AI = null;
         }
@@ -126,26 +127,26 @@ public partial class obj_item_mod_control
     {
         if ((ai_assistant != null))
         {
-            balloon_alert(user, I18n.T("slot occupied!"));
+            balloon_alert(user, I18n.T(Tx.slot_occupied));
             return FALSE;
         }
         if ((card.pai?.mind == null))
         {
-            balloon_alert(user, I18n.T("pAI unresponsive!"));
+            balloon_alert(user, I18n.T(Tx.pai_unresponsive));
             return FALSE;
         }
-        balloon_alert(user, I18n.T("transferring to unit..."));
+        balloon_alert(user, I18n.T(Tx.transferring_to_unit));
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, target: this)))
         {
-            balloon_alert(user, I18n.T("interrupted!"));
+            balloon_alert(user, I18n.T(Tx.interrupted));
             return FALSE;
         }
         if (!Dm.truthy(await user.transferItemToLoc(card, this)))
         {
-            balloon_alert(user, I18n.T("transfer failed!"));
+            balloon_alert(user, I18n.T(Tx.transfer_failed));
             return FALSE;
         }
-        balloon_alert(user, I18n.T("pAI transferred to unit"));
+        balloon_alert(user, I18n.T(Tx.pai_transferred_to_unit));
         mob_living_silicon_pai pai_assistant = card.pai;
         pai_assistant.can_transmit = TRUE;
         pai_assistant.can_receive = TRUE;
@@ -164,25 +165,25 @@ public partial class obj_item_mod_control
         forced ??= FALSE;
         if ((ai_assistant == null))
         {
-            balloon_alert(user, I18n.T("no pAI!"));
+            balloon_alert(user, I18n.T(Tx.no_pai));
             return FALSE;
         }
         if (!Dm.truthy(forced))
         {
             if (!Dm.truthy(open))
             {
-                balloon_alert(user, I18n.T("panel closed!"));
+                balloon_alert(user, I18n.T(Tx.panel_closed));
                 return FALSE;
             }
-            balloon_alert(user, I18n.T("uninstalling card..."));
+            balloon_alert(user, I18n.T(Tx.uninstalling_card));
             if (!Dm.truthy(await do_after(user, 5 * SECONDS, target: this)))
             {
-                balloon_alert(user, I18n.T("interrupted!"));
+                balloon_alert(user, I18n.T(Tx.interrupted));
                 return FALSE;
             }
         }
 
-        balloon_alert(user, I18n.T("pAI removed"));
+        balloon_alert(user, I18n.T(Tx.pai_removed));
         mob_living_silicon_pai pai_helper = ai_assistant as mob_living_silicon_pai;
         pai_helper.can_holo = TRUE;
         await pai_helper.card.forceMove(get_turf(this));
@@ -195,7 +196,7 @@ public partial class obj_item_mod_control
     public virtual async DmTask on_gained_assistant(mob_living_silicon new_helper = null)
     {
         ai_assistant = new_helper;
-        balloon_alert(new_helper, I18n.T("transferred to a mod unit"));
+        balloon_alert(new_helper, I18n.T(Tx.transferred_to_a_mod_unit));
         foreach (datum_action action in Dm.each_cast<datum_action>(actions))
             await action.Grant(new_helper);
     }
@@ -207,7 +208,7 @@ public partial class obj_item_mod_control
         foreach (datum_action action in Dm.each_cast<datum_action>(actions))
             await action.Remove(ai_assistant);
         ai_assistant.remote_control = null;
-        balloon_alert(ai_assistant, I18n.T("transferred to a card"));
+        balloon_alert(ai_assistant, I18n.T(Tx.transferred_to_a_card));
         ai_assistant = null;
     }
 
@@ -279,7 +280,7 @@ public partial class obj_item_mod_ai_minicard : obj_item_mod
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("You see [] stored inside.", stored_ai.resolve() is var or__1 && Dm.truthy(or__1) ? or__1 : I18n.T("no AI"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_see_stored_inside, stored_ai.resolve() is var or__1 && Dm.truthy(or__1) ? or__1 : I18n.T(Tx.no_ai))));
         return dot;
     }
 
@@ -294,20 +295,20 @@ public partial class obj_item_mod_ai_minicard : obj_item_mod
         mob_living_silicon_ai ai = stored_ai.resolve() as mob_living_silicon_ai;
         if (ai == null)
         {
-            balloon_alert(user, I18n.T("no ai!"));
+            balloon_alert(user, I18n.T(Tx.no_ai_2));
             return dot;
         }
-        balloon_alert(user, I18n.T("transferring to card..."));
+        balloon_alert(user, I18n.T(Tx.transferring_to_card));
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, target: this)) || ai == null)
         {
-            balloon_alert(user, I18n.T("interrupted!"));
+            balloon_alert(user, I18n.T(Tx.interrupted));
             return dot;
         }
         icon_state = "minicard";
         await ai.forceMove(card);
         card.AI = ai;
-        ai.notify_revival(I18n.T("You have been recovered from the wreckage!"), source: card);
-        balloon_alert(user, I18n.T("ai transferred to card"));
+        ai.notify_revival(I18n.T(Tx.you_have_been_recovered_from_the_wreckag), source: card);
+        balloon_alert(user, I18n.T(Tx.ai_transferred_to_card));
         stored_ai = null;
         return dot;
     }

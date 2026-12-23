@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_piggy_bank;
 
 namespace Anomaly.Core.Tg;
 
@@ -128,7 +129,7 @@ public partial class obj_item_piggy_bank : obj_item
         object dot = await base.attack_self(user, modifiers, __extra);
         if (Dm.truthy(DOING_INTERACTION_WITH_TARGET(user, this)))
             return dot;
-        balloon_alert(user, I18n.T("rattle rattle..."));
+        balloon_alert(user, I18n.T(Tx.rattle_rattle));
         if (!Dm.truthy(await do_after(user, 0.5f * SECONDS, this)))
             return dot;
         float percentile = round(Dm.num(calculate_dosh_amount()) / maximum_value * 100, 1);
@@ -136,19 +137,19 @@ public partial class obj_item_piggy_bank : obj_item
             playsound(this, SFX_RATTLE, percentile * 0.5f, FALSE, FALSE);
         float sw__1 = percentile;
         if (sw__1 == 0)
-            balloon_alert(user, I18n.T("it's empty"));
+            balloon_alert(user, I18n.T(Tx.its_empty));
         else if (sw__1 >= 1 && sw__1 <= 9)
-            balloon_alert(user, I18n.T("it's almost empty"));
+            balloon_alert(user, I18n.T(Tx.its_almost_empty));
         else if (sw__1 >= 10 && sw__1 <= 25)
-            balloon_alert(user, I18n.T("it's some cash"));
+            balloon_alert(user, I18n.T(Tx.its_some_cash));
         else if (sw__1 >= 25 && sw__1 <= 45)
-            balloon_alert(user, I18n.T("it's plenty of cash"));
+            balloon_alert(user, I18n.T(Tx.its_plenty_of_cash));
         else if (sw__1 >= 45 && sw__1 <= 70)
-            balloon_alert(user, I18n.T("it feels almost full"));
+            balloon_alert(user, I18n.T(Tx.it_feels_almost_full));
         else if (sw__1 >= 70 && sw__1 <= 95)
-            balloon_alert(user, I18n.T("it feels full"));
+            balloon_alert(user, I18n.T(Tx.it_feels_full));
         else if (sw__1 >= 95 && sw__1 <= INFINITY)
-            balloon_alert(user, I18n.T("brimming with cash"));
+            balloon_alert(user, I18n.T(Tx.brimming_with_cash));
         return dot;
     }
 
@@ -163,23 +164,23 @@ public partial class obj_item_piggy_bank : obj_item
 
         if (dosh_amount >= maximum_value)
         {
-            balloon_alert(user, I18n.T("it's full!"));
+            balloon_alert(user, I18n.T(Tx.its_full));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (dosh_amount + Dm.num(creds_value) > maximum_value)
         {
-            balloon_alert(user, I18n.T("too much cash!"));
+            balloon_alert(user, I18n.T(Tx.too_much_cash));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
         {
-            balloon_alert(user, I18n.T("stuck in your hands!"));
+            balloon_alert(user, I18n.T(Tx.stuck_in_your_hands));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        balloon_alert(user, I18n.T("inserted [] creds", creds_value));
+        balloon_alert(user, I18n.T(Tx.inserted_creds, creds_value));
         sanitize_piggy_bank_contents_len();
         return ITEM_INTERACT_SUCCESS;
     }

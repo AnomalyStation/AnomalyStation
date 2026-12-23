@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_wizard_magical_rain;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class datum_round_event_wizard_magical_rain : datum_round_event_w
             if (Dm.truthy(wizard.mind?.has_antag_datum(typeof(datum_antagonist_wizard))) && !HAS_TRAIT_FROM(wizard, TRAIT_RAINSTORM_IMMUNE, MAGIC_TRAIT))
             {
                 ADD_TRAIT(wizard, TRAIT_RAINSTORM_IMMUNE, MAGIC_TRAIT);
-                to_chat(wizard, span_reallybig(span_hypnophrase(I18n.T("You feel a magical force giving you resistance to rain!"))));
+                to_chat(wizard, span_reallybig(span_hypnophrase(I18n.T(Tx.you_feel_a_magical_force_giving_you))));
             }
         }
         if (!Dm.truthy(started))
@@ -39,7 +40,7 @@ public partial class datum_round_event_wizard_magical_rain : datum_round_event_w
             if (Dm.truthy(wizard.mind?.has_antag_datum(typeof(datum_antagonist_wizard))) && HAS_TRAIT_FROM(wizard, TRAIT_RAINSTORM_IMMUNE, MAGIC_TRAIT))
             {
                 REMOVE_TRAIT(wizard, TRAIT_RAINSTORM_IMMUNE, MAGIC_TRAIT);
-                to_chat(wizard, span_notice(I18n.T("You feel your magical resistance to rain fade!")));
+                to_chat(wizard, span_notice(I18n.T(Tx.you_feel_your_magical_resistance_to_rain)));
             }
         }
     }

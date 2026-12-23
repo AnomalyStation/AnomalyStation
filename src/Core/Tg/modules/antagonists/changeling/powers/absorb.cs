@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_powers_absorb;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,18 +28,18 @@ public partial class datum_action_changeling_absorb_dna : datum_action_changelin
 
         if (Dm.truthy(is_absorbing))
         {
-            owner.balloon_alert(owner, I18n.T("already absorbing!"));
+            owner.balloon_alert(owner, I18n.T(Tx.already_absorbing));
             return null;
         }
 
         if (owner.pulling == null || !iscarbon(owner.pulling))
         {
-            owner.balloon_alert(owner, I18n.T("needs grab!"));
+            owner.balloon_alert(owner, I18n.T(Tx.needs_grab));
             return null;
         }
         if (owner.grab_state <= GRAB_NECK)
         {
-            owner.balloon_alert(owner, I18n.T("needs tighter grip!"));
+            owner.balloon_alert(owner, I18n.T(Tx.needs_tighter_grip));
             return null;
         }
 
@@ -61,7 +62,7 @@ public partial class datum_action_changeling_absorb_dna : datum_action_changelin
             return null;
 
         SSblackbox.record_feedback("nested tally", "changeling_powers", 1, Dm.list("Absorb DNA", "4"));
-        owner.visible_message(span_danger(I18n.T("[] sucks the fluids from []!", owner, target__1)), span_notice(I18n.T("We have absorbed [].", target__1)));
+        owner.visible_message(span_danger(I18n.T(Tx.sucks_the_fluids_from, owner, target__1)), span_notice(I18n.T(Tx.we_have_absorbed, target__1)));
 
         if (target__1.client != null && target__1.mind != null)
         {
@@ -76,7 +77,7 @@ public partial class datum_action_changeling_absorb_dna : datum_action_changelin
 
         float true_absorbtion = Dm.num(target__1.client != null || target__1.mind != null || target__1.last_mind != null);
         if (!Dm.truthy(true_absorbtion))
-            to_chat(owner, span_changeling(span_bold(I18n.T("You absorb [], but their weak DNA is not enough to satisfy your hunger.", target__1))));
+            to_chat(owner, span_changeling(span_bold(I18n.T(Tx.you_absorb_but_their_weak_dna_is, target__1))));
 
         if (!Dm.truthy(changeling.has_profile_with_dna(target__1.dna)))
         {
@@ -126,24 +127,24 @@ public partial class datum_action_changeling_absorb_dna : datum_action_changelin
         {
             DmList all_objectives = antagonist_datum.objectives.Copy();
             if (Dm.truthy(antagonist_datum.antag_memory))
-                changeling.antag_memory += I18n.T("[]'s antagonist memories: [].", target, antagonist_datum.antag_memory);
+                changeling.antag_memory += I18n.T(Tx.s_antagonist_memories, target, antagonist_datum.antag_memory);
             if (!Dm.truthy(LAZYLEN(all_objectives)))
                 continue;
-            changeling.antag_memory += I18n.T(" Objectives:");
+            changeling.antag_memory += I18n.T(Tx.objectives);
             float obj_count = 1;
             foreach (datum_objective objective in Dm.each_cast<datum_objective>(all_objectives))
             {
                 if (objective == null) //nulls? in my objective list? it's more likely than you think.
                     continue;
-                changeling.antag_memory += I18n.T(" Objective #[]: [].", obj_count++, objective.explanation_text);
+                changeling.antag_memory += I18n.T(Tx.objective, obj_count++, objective.explanation_text);
                 DmList other_owners = Dm.sub(objective.get_owners(), suckedbrain) as DmList;
                 if (!Dm.truthy(other_owners.len))
                     continue;
                 foreach (datum_mind conspirator in Dm.each_cast<datum_mind>(other_owners))
-                    changeling.antag_memory += I18n.T(" Objective Conspirator: [].", conspirator.name);
+                    changeling.antag_memory += I18n.T(Tx.objective_conspirator, conspirator.name);
             }
         }
-        changeling.antag_memory += I18n.T(" That's all [] had. ", target);
+        changeling.antag_memory += I18n.T(Tx.thats_all_had, target);
 
         //Some of target's recent speech, so the changeling can attempt to imitate them better.
         //Recent as opposed to all because rounds tend to have a LOT of text.
@@ -152,21 +153,21 @@ public partial class datum_action_changeling_absorb_dna : datum_action_changelin
 
         if (Dm.truthy(recent_speech.len))
         {
-            changeling.antag_memory += I18n.T("Some of []'s speech patterns, we should study these to better impersonate []: ", target, target.p_them());
-            to_chat(owner, span_boldnotice(I18n.T("Some of []'s speech patterns, we should study these to better impersonate []!", target, target.p_them())));
+            changeling.antag_memory += I18n.T(Tx.some_of_s_speech_patterns_we_should, target, target.p_them());
+            to_chat(owner, span_boldnotice(I18n.T(Tx.some_of_s_speech_patterns_we_should_2, target, target.p_them())));
             foreach (object spoken_memory in Dm.each(recent_speech))
             {
                 changeling.antag_memory += Dm.text(" \"[]\"", spoken_memory);
                 to_chat(owner, span_notice(Dm.text("\"[]\"", spoken_memory)));
             }
-            changeling.antag_memory += I18n.T(". We have no more knowledge of []'s speech patterns. ", target);
-            to_chat(owner, span_boldnotice(I18n.T("We have no more knowledge of []'s speech patterns.", target)));
+            changeling.antag_memory += I18n.T(Tx.we_have_no_more_knowledge_of_s, target);
+            to_chat(owner, span_boldnotice(I18n.T(Tx.we_have_no_more_knowledge_of_s_2, target)));
         }
 
         datum_antagonist_changeling target_ling = IS_CHANGELING(target) as datum_antagonist_changeling;
         if (target_ling != null)//If the target was a changeling, suck out their extra juice and objective points!
         {
-            to_chat(owner, span_boldnotice(I18n.T("[] was one of us. We have absorbed their power.", target)));
+            to_chat(owner, span_boldnotice(I18n.T(Tx.was_one_of_us_we_have_absorbed, target)));
 
             // Gain half of their genetic points.
             float genetic_points_to_add = round(target_ling.total_genetic_points / 2);
@@ -197,15 +198,15 @@ public partial class datum_action_changeling_absorb_dna : datum_action_changelin
             switch (absorbing_iteration)
             {
                 case 1:
-                    to_chat(owner, span_notice(I18n.T("This creature is compatible. We must hold still...")));
+                    to_chat(owner, span_notice(I18n.T(Tx.this_creature_is_compatible_we_must_hold)));
                     break;
                 case 2:
-                    owner.visible_message(span_warning(I18n.T("[] extends a proboscis!", owner)), span_notice(I18n.T("We extend a proboscis.")));
+                    owner.visible_message(span_warning(I18n.T(Tx.extends_a_proboscis, owner)), span_notice(I18n.T(Tx.we_extend_a_proboscis)));
                     break;
                 case 3:
                     absorbing_loop = Dm.@new<datum_looping_sound_changeling_absorb>(owner, Dm.named("start_immediately", TRUE));
-                    owner.visible_message(span_danger(I18n.T("[] stabs [] with the proboscis!", owner, target)), span_notice(I18n.T("We stab [] with the proboscis.", target)));
-                    to_chat(target, span_userdanger(I18n.T("You feel a sharp stabbing pain!")));
+                    owner.visible_message(span_danger(I18n.T(Tx.stabs_with_the_proboscis, owner, target)), span_notice(I18n.T(Tx.we_stab_with_the_proboscis, target)));
+                    to_chat(target, span_userdanger(I18n.T(Tx.you_feel_a_sharp_stabbing_pain)));
                     await target.take_overall_damage(40);
                     break;
             }
@@ -213,7 +214,7 @@ public partial class datum_action_changeling_absorb_dna : datum_action_changelin
             SSblackbox.record_feedback("nested tally", "changeling_powers", 1, Dm.list("Absorb DNA", Dm.text("[]", absorbing_iteration)));
             if (!Dm.truthy(await do_after(owner, 15 * SECONDS, target, cog_icon: null)))
             {
-                owner.balloon_alert(owner, I18n.T("interrupted!"));
+                owner.balloon_alert(owner, I18n.T(Tx.interrupted));
                 qdel(absorbing_loop);
                 is_absorbing = FALSE;
                 return FALSE;
@@ -248,17 +249,17 @@ public partial class mob_eye_imaginary_friend_hivemind : mob_eye_imaginary_frien
     public override void greet()
     {
         string greet_message = "";
-        greet_message += separator_hr(span_danger(span_slightly_larger(I18n.T("You are absorbed by the changeling!"))));
-        greet_message += I18n.T("You are now a part of the changeling hivemind, and can communicate with them freely by speaking. Your knowledge may be useful to them...");
-        greet_message += I18n.T("<br>You may also choose to <a href='byond://?src=[];exit_hivemind=1'>exit the hivemind</a> if you prefer to observe instead.", REF(this));
-        greet_message += I18n.T("<br>Either way, if your body or brain is revived, you will be returned to it as normal.");
+        greet_message += separator_hr(span_danger(span_slightly_larger(I18n.T(Tx.you_are_absorbed_by_the_changeling))));
+        greet_message += I18n.T(Tx.you_are_now_a_part_of_the);
+        greet_message += I18n.T(Tx.you_may_also_choose_to_exit_the, REF(this));
+        greet_message += I18n.T(Tx.either_way_if_your_body_or_brain);
 
         to_chat(this, boxed_message(span_changeling(greet_message)));
 
         if (!Dm.truthy(alerted))
         {
             alerted = TRUE;
-            alert_hivemind(I18n.T("You sense the presence of [] in the hivemind.", real_name));
+            alert_hivemind(I18n.T(Tx.you_sense_the_presence_of_in_the, real_name));
         }
     }
 
@@ -286,8 +287,8 @@ public partial class mob_eye_imaginary_friend_hivemind : mob_eye_imaginary_frien
     // tg: code/modules/antagonists/changeling/powers/absorb.dm:219
     public virtual async DmTask exit_hivemind()
     {
-        object response = await tgui_alert(this, I18n.T("Are you sure you want to exit the hivemind? You can't re-enter it, though you can still be revived."), I18n.T("Confirm Exit"), Dm.list(I18n.T("Exit"), I18n.T("Stay")));
-        if (!Dm.eq(response, I18n.T("Exit")) || QDELETED(this))
+        object response = await tgui_alert(this, I18n.T(Tx.are_you_sure_you_want_to_exit), I18n.T(Tx.confirm_exit), Dm.list(I18n.T(Tx.exit), I18n.T(Tx.stay)));
+        if (!Dm.eq(response, I18n.T(Tx.exit)) || QDELETED(this))
             return;
         ghostize(TRUE);
     }
@@ -299,7 +300,7 @@ public partial class mob_eye_imaginary_friend_hivemind : mob_eye_imaginary_frien
         if (Dm.truthy(forced))
             return dot;
 
-        alert_hivemind(I18n.T("You sense the presence of [] disappear from the hivemind.", real_name));
+        alert_hivemind(I18n.T(Tx.you_sense_the_presence_of_disappear_from, real_name));
         if (!QDELING(this))
             qdel(this);
         return dot;
@@ -310,7 +311,7 @@ public partial class mob_eye_imaginary_friend_hivemind : mob_eye_imaginary_frien
     {
         datum_saymode_changeling saymode = SSradio.saymodes[Dm.initial(typeof(datum_saymode_changeling), (datum_saymode_changeling p) => p.key)] as datum_saymode_changeling;
         foreach (mob ling_mob in Dm.each_cast<mob>(Dm.sub(saymode.get_lings(), this)))
-            to_chat(ling_mob, span_changeling(I18n.T("<i>[]</i>", message)));
+            to_chat(ling_mob, span_changeling(I18n.T(Tx.text, message)));
     }
 
     // tg: code/modules/antagonists/changeling/powers/absorb.dm:240
@@ -368,12 +369,12 @@ public partial class datum_action_changeling_eject_from_hivemind : datum_action_
             return FALSE;
         }
 
-        object chosen = await tgui_input_list(owner, I18n.T("Choose a member to eject from the hivemind."), I18n.T("Eject Hivemind Member"), freeloaders);
+        object chosen = await tgui_input_list(owner, I18n.T(Tx.choose_a_member_to_eject_from_the), I18n.T(Tx.eject_hivemind_member), freeloaders);
         mob_eye_imaginary_friend_hivemind freeloader__1 = freeloaders[chosen] as mob_eye_imaginary_friend_hivemind;
         if (QDELETED(freeloader__1) || QDELETED(this))
             return FALSE;
 
-        to_chat(freeloader__1, span_userdanger(I18n.T("You have been ejected from the changeling hivemind!")));
+        to_chat(freeloader__1, span_userdanger(I18n.T(Tx.you_have_been_ejected_from_the_changelin)));
         qdel(freeloader__1);
         await base.sting_action(user, target);
         return TRUE;

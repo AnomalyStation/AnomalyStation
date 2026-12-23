@@ -1,0 +1,14 @@
+its-sugary-shell-will-last-approximately = Its sugary shell will last approximately { $a1 } seconds in a human stomach.
+its-shell-is-completely-dissolved = Its shell is completely dissolved!
+text = { $a1 }
+is-empty-theres-nothing-to-dissolve-in = { $a1 } is empty! There's nothing to dissolve { $a2 } in.
+is-full = { $a1 } is full.
+slips-something-into = { $a1 } slips something into { $a2 }!
+you-dissolve-in = You dissolve { $a1 } in { $a2 }.
+you-cannot-pour-s-contents-onto = You cannot pour { $a1 }'s contents onto { $a2 }!
+s-coating-is-too-thick-for-you = { $a1 }'s coating is too thick for you to cover it in any more sugar!
+you-some-of-s-contents-onto-thickening = You { $a1 } some of { $a2 }'s contents onto { $a3 }, thickening its sugary shell.
+doesnt-have-any-more-external-layers-to = { $a1 } doesn't have any more external layers to dissolve!
+you-some-of-s-contents-onto-dissolving = You { $a1 } some of { $a2 }'s contents onto { $a3 }, dissolving its sugary shell.
+you-swallow-something-small = You swallow something small. { $a1 }
+was-that-in = Was that in { $a1 }?

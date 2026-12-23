@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_xenobiology_crossbreeding_recurring;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class obj_item_slimecross_recurring : obj_item_slimecross
     {
         object dot = base.Initialize(mapload, __extra);
         extract = Dm.@new(extract_type as Type, loc) as obj_item_slime_extract;
-        visible_message(span_notice(I18n.T("[] wraps a layer of goo around itself!", this)));
+        visible_message(span_notice(I18n.T(Tx.wraps_a_layer_of_goo_around_itself, this)));
         extract.name = name;
         extract.desc = desc;
         extract.icon = icon;
@@ -49,7 +50,7 @@ public partial class obj_item_slimecross_recurring : obj_item_slimecross
         }
         else if (extract.extract_uses <= 0)
         {
-            extract.visible_message(span_warning(I18n.T("The light inside [] flickers and dies out.", extract)));
+            extract.visible_message(span_warning(I18n.T(Tx.the_light_inside_flickers_and_dies_out, extract)));
             extract.desc = "A tiny, inert core, bleeding dark, cerulean-colored goo.";
             extract.icon_state = "prismatic";
             qdel(this);

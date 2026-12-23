@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_silicon_ai_ai_actions_remote_power;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,7 +36,7 @@ public partial class datum_action_innate_ai_ranged_power_apc : datum_action_inna
 
         if (ai_clicker.battery - 50 <= 0)
         {
-            to_chat(ai_clicker, span_warning(I18n.T("You do not have the battery to charge an APC!")));
+            to_chat(ai_clicker, span_warning(I18n.T(Tx.you_do_not_have_the_battery_to)));
             return FALSE;
         }
 

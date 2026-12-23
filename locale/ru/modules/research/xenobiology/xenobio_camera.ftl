@@ -1,0 +1,64 @@
+# machine draft
+potion = зелье { CASE($a1, "gen") }
+# machine draft
+cant-insert = нельзя вставить!
+# BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
+swapped = заменена
+# BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
+inserted = вставлена
+# machine draft
+cube-stored = { $a1 } { $a1 ->
+        [one] куб
+       *[few] куба
+        [many] кубов
+    } сохранено
+# machine draft
+no-monkey-cubes = нет обезьяньих кубиков!
+# machine draft
+buffer-empty = буфер пуст!
+# machine draft
+can-only-link-recyclers = можно связывать только переработчики!
+# machine draft
+linked-recycler = утилизатор связан
+# machine draft
+outside-of-view = вне поля зрения!
+# machine draft
+invalid-area = неверная зона!
+# machine draft
+the-slime-is-spat-out = Слизь выплюнута!
+# machine draft
+slimes-are-spat-out = { CAPITALIZE(CASE($a1, "nom")) } слаймов выплёвывается!
+# machine draft
+slime-storage-is-full = Хранилище слизи заполнено.
+# machine draft
+storage-full = хранилище заполнено
+# machine draft
+the-slime-wiggled-free = Слайм вырвался!
+# machine draft
+the-slime-gets-sucked-up = Слайма засасывает!
+# machine draft
+not-enough-monkeys = не хватает обезьян
+# machine draft
+bluespace-harmonics-prevent-the-creation = Блюспейс-гармоники не позволяют создавать на станции более { $a1 } { $a1 ->
+        [one] обезьяны
+       *[few] обезьян
+        [many] обезьян
+    } одновременно!
+# machine draft
+there-is-no-connected-monkey-recycler-us = Нет подключённого переработчика обезьян. Используйте мультитул, чтобы связать его.
+# machine draft
+no-recycler-linked = нет связанного переработчика!
+# BandaStation: code/modules/projectiles/pins.dm
+not-a-monkey = вы не мартышка!
+# BandaStation: code/modules/antagonists/blood_worm/actions/revive_host.dm
+not-dead = ещё жив!
+# machine draft
+the-monkey-shoots-up-as-reclaimed-for = Обезьяна подскакивает, пока { CAPITALIZE(CASE($a1, "nom")) } перерабатывается!
+# machine draft
+no-potion-loaded = Зелье не загружено.
+# machine draft
+click-shortcuts = <b>Горячие клики:</b>
+# machine draft
+ctrl-click-a-slime-to-scan-it = &bull; Ctrl-клик по слайму, чтобы просканировать его.
+# machine draft
+alt-click-a-slime-to-feed-it = &bull; Alt-клик по слайму, чтобы скормить ему зелье.

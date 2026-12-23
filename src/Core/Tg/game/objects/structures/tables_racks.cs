@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_tables_racks;
 
 namespace Anomaly.Core.Tg;
 
@@ -246,7 +247,7 @@ public partial class obj_structure_table : obj_structure
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(is_flipped))
-            Dm.append(ref dot, span_notice(I18n.T("It's been flipped on its side!")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_been_flipped_on_its_side)));
         Dm.append(ref dot, deconstruction_hints(user));
         return dot;
     }
@@ -254,7 +255,7 @@ public partial class obj_structure_table : obj_structure
     // tg: code/game/objects/structures/tables_racks.dm:212
     public virtual object deconstruction_hints(mob user = null)
     {
-        return span_notice(I18n.T("The top is <b>screwed</b> on, but the main <b>bolts</b> are also visible."));
+        return span_notice(I18n.T(Tx.the_top_is_screwed_on_but_the));
     }
 
     // DEVIATION(DV420): what the flip throws off the table. tg's throw takes its first step at once (throw_at's TT.tick()), before the
@@ -343,14 +344,14 @@ public partial class obj_structure_table : obj_structure
         if (!Dm.truthy(is_flipped))
         {
             if (!Dm.truthy(LAZYACCESS(user.do_afters, interaction_key))) // To avoid balloon alert spam
-                user.balloon_alert_to_viewers(I18n.T("flipping table..."));
+                user.balloon_alert_to_viewers(I18n.T(Tx.flipping_table));
             if (Dm.truthy(await do_after(user, Dm.num(max_integrity) * 0.25f, this, interaction_key: interaction_key)))
                 await flip_table(get_dir(user, this));
             return;
         }
 
         if (!Dm.truthy(LAZYACCESS(user.do_afters, interaction_key))) // To avoid balloon alert spam
-            user.balloon_alert_to_viewers(I18n.T("flipping table upright..."));
+            user.balloon_alert_to_viewers(I18n.T(Tx.flipping_table_upright));
         if (Dm.truthy(await do_after(user, Dm.num(max_integrity) * 0.25f, this, interaction_key: interaction_key)))
             await unflip_table();
     }
@@ -390,7 +391,7 @@ public partial class obj_structure_table : obj_structure
         foreach (obj_item thing in Dm.each<obj_item>(used_tray.contents))
             AfterPutItemOnTable(thing, user);
         await used_tray.atom_storage.remove_all(drop_location() as atom);
-        user.visible_message(span_notice(I18n.T("[] empties [] on [].", user, used_tray, this)));
+        user.visible_message(span_notice(I18n.T(Tx.empties_on, user, used_tray, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -484,7 +485,7 @@ public partial class obj_structure_table : obj_structure
     {
         if (!Dm.truthy(deconstruction_ready))
             return NONE;
-        to_chat(user, span_notice(I18n.T("You start disassembling []...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_disassembling, this)));
         if (Dm.truthy(await tool.use_tool(this, user, 2 * SECONDS, volume: 50)))
             await deconstruct(TRUE);
         return ITEM_INTERACT_SUCCESS;
@@ -495,7 +496,7 @@ public partial class obj_structure_table : obj_structure
     {
         if (!Dm.truthy(deconstruction_ready))
             return NONE;
-        to_chat(user, span_notice(I18n.T("You start deconstructing []...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_deconstructing, this)));
         if (Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, volume: 50)))
         {
             playsound(loc, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE); // tg: code/game/objects/structures/tables_racks.dm:337
@@ -556,19 +557,19 @@ public partial class obj_structure_table_rolling : obj_structure_table
 
         if (rable.loaded != null)
         {
-            to_chat(user, span_warning(I18n.T("You already have \\a [] docked!", rable.loaded)));
+            to_chat(user, span_warning(I18n.T(Tx.you_already_have_docked, rable.loaded)));
             return ITEM_INTERACT_FAILURE;
         }
 
         if (Dm.locate<mob_living>(loc.get_all_contents()) != null)
         {
-            to_chat(user, span_warning(I18n.T("You can't collect \\the [] with that much on top!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_collect_with_that_much_on, this)));
             return ITEM_INTERACT_FAILURE;
         }
 
         rable.loaded = this;
         await forceMove(rable);
-        user.visible_message(span_notice(I18n.T("[] collects \\the [].", user, this)), span_notice(I18n.T("You collect \\the [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.collects, user, this)), span_notice(I18n.T(Tx.you_collect, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -637,7 +638,7 @@ public partial class obj_structure_table_greyscale : obj_structure_table
     {
         await base.finalize_material_effects(materials);
         object english_list = get_material_english_list(materials);
-        desc = I18n.T("A square [] of [] on four legs. It can not move.", Dm.length(materials) > 1 ? I18n.T("amalgamation") : I18n.T("piece"), english_list);
+        desc = I18n.T(Tx.a_square_of_on_four_legs_it, Dm.length(materials) > 1 ? I18n.T(Tx.amalgamation) : I18n.T(Tx.piece), english_list);
     }
 }
 
@@ -746,8 +747,8 @@ public partial class obj_structure_table_glass : obj_structure_table
     // tg: code/game/objects/structures/tables_racks.dm:575
     public virtual async DmTask table_shatter(mob_living victim = null)
     {
-        visible_message(span_warning(I18n.T("[] breaks!", this)),
-            span_danger(I18n.T("You hear breaking glass.")));
+        visible_message(span_warning(I18n.T(Tx.breaks, this)),
+            span_danger(I18n.T(Tx.you_hear_breaking_glass)));
 
         playsound(loc, SFX_SHATTER, 50, TRUE); // tg: code/game/objects/structures/tables_racks.dm:579
 
@@ -838,9 +839,9 @@ public partial class obj_structure_table_reinforced : obj_structure_table
     public override object deconstruction_hints(mob user = null)
     {
         if (Dm.truthy(deconstruction_ready))
-            return span_notice(I18n.T("The top cover has been <i>welded</i> loose and the main frame's <b>bolts</b> are exposed."));
+            return span_notice(I18n.T(Tx.the_top_cover_has_been_welded_loose));
         else
-            return span_notice(I18n.T("The top cover is firmly <b>welded</b> on."));
+            return span_notice(I18n.T(Tx.the_top_cover_is_firmly_welded_on));
     }
 
     // tg: code/game/objects/structures/tables_racks.dm:784
@@ -853,20 +854,20 @@ public partial class obj_structure_table_reinforced : obj_structure_table
 
             if (Dm.truthy(deconstruction_ready))
             {
-                to_chat(user, span_notice(I18n.T("You start strengthening the reinforced table...")));
+                to_chat(user, span_notice(I18n.T(Tx.you_start_strengthening_the_reinforced_t)));
                 if (Dm.truthy(await tool.use_tool(this, user, 50, volume: 50)))
                 {
-                    to_chat(user, span_notice(I18n.T("You strengthen the table.")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_strengthen_the_table)));
                     deconstruction_ready = FALSE;
                     return ITEM_INTERACT_SUCCESS;
                 }
             }
             else
             {
-                to_chat(user, span_notice(I18n.T("You start weakening the reinforced table...")));
+                to_chat(user, span_notice(I18n.T(Tx.you_start_weakening_the_reinforced_table)));
                 if (Dm.truthy(await tool.use_tool(this, user, 50, volume: 50)))
                 {
-                    to_chat(user, span_notice(I18n.T("You weaken the table.")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_weaken_the_table)));
                     deconstruction_ready = TRUE;
                     return ITEM_INTERACT_SUCCESS;
                 }
@@ -978,16 +979,16 @@ public partial class obj_structure_table_optable : obj_structure_table
         if (being_buckled == buckler)
         {
             being_buckled.visible_message(
-                span_notice(I18n.T("[] lays down on [].", buckler, this)),
-                span_notice(I18n.T("You lay down on [].", this)),
+                span_notice(I18n.T(Tx.lays_down_on, buckler, this)),
+                span_notice(I18n.T(Tx.you_lay_down_on, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
             );
         }
         else
         {
             being_buckled.visible_message(
-                span_notice(I18n.T("[] lays [] down on [].", buckler, being_buckled, this)),
-                span_notice(I18n.T("[] lays you down on [].", buckler, this)),
+                span_notice(I18n.T(Tx.lays_down_on_2, buckler, being_buckled, this)),
+                span_notice(I18n.T(Tx.lays_you_down_on, buckler, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
             );
         }
@@ -1006,16 +1007,16 @@ public partial class obj_structure_table_optable : obj_structure_table
         if (being_unbuckled == unbuckler)
         {
             being_unbuckled.visible_message(
-                span_notice(I18n.T("[] gets up from [].", unbuckler, this)),
-                span_notice(I18n.T("You get up from [].", this)),
+                span_notice(I18n.T(Tx.gets_up_from, unbuckler, this)),
+                span_notice(I18n.T(Tx.you_get_up_from, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
             );
         }
         else
         {
             being_unbuckled.visible_message(
-                span_notice(I18n.T("[] pulls [] up from [].", unbuckler, being_unbuckled, this)),
-                span_notice(I18n.T("[] pulls you up from [].", unbuckler, this)),
+                span_notice(I18n.T(Tx.pulls_up_from, unbuckler, being_unbuckled, this)),
+                span_notice(I18n.T(Tx.pulls_you_up_from, unbuckler, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
             );
         }
@@ -1249,7 +1250,7 @@ public partial class obj_structure_table_optable : obj_structure_table
         {
             if (Dm.truthy(breath_mask) && breath_mask != tool)
             {
-                balloon_alert(user, I18n.T("mask already attached!"));
+                balloon_alert(user, I18n.T(Tx.mask_already_attached));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -1262,7 +1263,7 @@ public partial class obj_structure_table_optable : obj_structure_table
                 RegisterSignal(breath_mask, COMSIG_MOVABLE_MOVED, nameof(on_mask_moved));
             }
 
-            balloon_alert(user, I18n.T("mask attached"));
+            balloon_alert(user, I18n.T(Tx.mask_attached));
             playsound(this, Dm.resource("sound/machines/click.ogg"), 50, TRUE); // tg: code/game/objects/structures/tables_racks.dm:1148
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
@@ -1273,14 +1274,14 @@ public partial class obj_structure_table_optable : obj_structure_table
 
         if (Dm.truthy(air_tank))
         {
-            balloon_alert(user, I18n.T("tank already attached!"));
+            balloon_alert(user, I18n.T(Tx.tank_already_attached));
             return ITEM_INTERACT_BLOCKING;
         }
 
         obj_item_tank as_tank = (obj_item_tank)tool;
         if (!Dm.truthy(as_tank.tank_holder_icon_state))
         {
-            balloon_alert(user, I18n.T("does not fit!"));
+            balloon_alert(user, I18n.T(Tx.does_not_fit));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -1288,7 +1289,7 @@ public partial class obj_structure_table_optable : obj_structure_table
             return ITEM_INTERACT_BLOCKING;
 
         air_tank = as_tank;
-        balloon_alert(user, I18n.T("tank attached"));
+        balloon_alert(user, I18n.T(Tx.tank_attached));
         playsound(this, Dm.resource("sound/machines/click.ogg"), 50, TRUE); // tg: code/game/objects/structures/tables_racks.dm:1169
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
@@ -1305,7 +1306,7 @@ public partial class obj_structure_table_optable : obj_structure_table
 
         await breath_mask.forceMove(drop_location() as atom);
         tool.play_tool_sound(this, 50);
-        balloon_alert(user, I18n.T("mask detached"));
+        balloon_alert(user, I18n.T(Tx.mask_detached));
         UnregisterSignal(breath_mask, Dm.list(COMSIG_MOVABLE_MOVED, COMSIG_ITEM_DROPPED));
         if (Dm.truthy(await breath_mask.IsReachableBy(user)))
             await user.put_in_hands(breath_mask);
@@ -1319,12 +1320,12 @@ public partial class obj_structure_table_optable : obj_structure_table
     {
         if (!Dm.truthy(air_tank))
             return NONE;
-        balloon_alert(user, I18n.T("detaching the tank..."));
+        balloon_alert(user, I18n.T(Tx.detaching_the_tank));
         if (!Dm.truthy(await tool.use_tool(this, user, 3 * SECONDS)))
             return ITEM_INTERACT_BLOCKING;
         await air_tank.forceMove(drop_location() as atom);
         tool.play_tool_sound(this, 50);
-        balloon_alert(user, I18n.T("tank detached"));
+        balloon_alert(user, I18n.T(Tx.tank_detached));
         if (Dm.truthy(await air_tank.IsReachableBy(user)))
             await user.put_in_hands(air_tank);
 
@@ -1354,20 +1355,20 @@ public partial class obj_structure_table_optable : obj_structure_table
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(air_tank))
         {
-            Dm.append(ref dot, span_notice(I18n.T("It has \\a [] secured to it with a couple of [].", air_tank, EXAMINE_HINT(I18n.T("bolts")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_secured_to_it_with_a, air_tank, EXAMINE_HINT(I18n.T(Tx.bolts)))));
             if (Dm.truthy(patient))
-                Dm.append(ref dot, span_info(I18n.T("You can connect []'s internals to \\the [] by dragging \\the [] onto them.", patient, air_tank, this)));
+                Dm.append(ref dot, span_info(I18n.T(Tx.you_can_connect_s_internals_to_by, patient, air_tank, this)));
         }
         else
-            Dm.append(ref dot, span_notice(I18n.T("It has an attachment slot for an air tank underneath.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_an_attachment_slot_for_an)));
         if (Dm.truthy(breath_mask))
         {
-            Dm.append(ref dot, span_notice(I18n.T("It has \\a [] attached to its side, the tube secured with a single [].", breath_mask, EXAMINE_HINT(I18n.T("screw")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_attached_to_its_side_the, breath_mask, EXAMINE_HINT(I18n.T(Tx.screw)))));
             if (breath_mask.loc == this)
-                Dm.append(ref dot, span_info(I18n.T("You can detach the mask by right-clicking \\the [] with an empty hand.", this)));
+                Dm.append(ref dot, span_info(I18n.T(Tx.you_can_detach_the_mask_by_right, this)));
         }
         else
-            Dm.append(ref dot, span_notice(I18n.T("There's a port for a breathing mask tube on its side.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.theres_a_port_for_a_breathing_mask)));
         return dot;
     }
 
@@ -1379,17 +1380,17 @@ public partial class obj_structure_table_optable : obj_structure_table
 
         if (!Dm.truthy(breath_mask))
         {
-            balloon_alert(user, I18n.T("no mask attached!"));
+            balloon_alert(user, I18n.T(Tx.no_mask_attached));
             return TRUE;
         }
 
         if (!Dm.truthy(await user.put_in_hands(breath_mask)))
         {
-            balloon_alert(user, I18n.T("hands busy!"));
+            balloon_alert(user, I18n.T(Tx.hands_busy));
             return TRUE;
         }
 
-        to_chat(user, span_notice(I18n.T("You pull out \\the [] from \\the [].", breath_mask, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_pull_out_from, breath_mask, this)));
         update_appearance();
         return TRUE;
     }
@@ -1402,13 +1403,13 @@ public partial class obj_structure_table_optable : obj_structure_table
 
         if (!iscarbon(patient))
         {
-            balloon_alert(user, I18n.T("no internals connector!"));
+            balloon_alert(user, I18n.T(Tx.no_internals_connector));
             return null;
         }
 
         if (!Dm.truthy(air_tank))
         {
-            balloon_alert(user, I18n.T("no tank attached!"));
+            balloon_alert(user, I18n.T(Tx.no_tank_attached));
             return null;
         }
 
@@ -1416,12 +1417,12 @@ public partial class obj_structure_table_optable : obj_structure_table
         object internals = carbon_patient.can_breathe_internals();
         if (!Dm.truthy(internals))
         {
-            balloon_alert(user, I18n.T("no internals connector!"));
+            balloon_alert(user, I18n.T(Tx.no_internals_connector));
             return null;
         }
 
-        user.visible_message(span_notice(I18n.T("[] begins connecting []'s [] to []'s [].", user, this, air_tank, patient, internals)), span_notice(I18n.T("You begin connecting []'s [] to []'s []...", this, air_tank, patient, internals)), ignored_mobs: patient);
-        to_chat(patient, span_userdanger(I18n.T("[] begins connecting []'s [] to your []!", user, this, air_tank, internals)));
+        user.visible_message(span_notice(I18n.T(Tx.begins_connecting_s_to_s, user, this, air_tank, patient, internals)), span_notice(I18n.T(Tx.you_begin_connecting_s_to_s, this, air_tank, patient, internals)), ignored_mobs: patient);
+        to_chat(patient, span_userdanger(I18n.T(Tx.begins_connecting_s_to_your, user, this, air_tank, internals)));
 
         if (!Dm.truthy(await do_after(user, 4 * SECONDS, patient)))
             return null;
@@ -1430,8 +1431,8 @@ public partial class obj_structure_table_optable : obj_structure_table
             return null;
 
         await carbon_patient.open_internals(air_tank, is_external: TRUE);
-        to_chat(user, span_notice(I18n.T("You connect []'s [] to []'s [].", this, air_tank, patient, internals)));
-        to_chat(patient, span_userdanger(I18n.T("[] connects []'s [] to your []!", user, this, air_tank, internals)));
+        to_chat(user, span_notice(I18n.T(Tx.you_connect_s_to_s, this, air_tank, patient, internals)));
+        to_chat(patient, span_userdanger(I18n.T(Tx.connects_s_to_your, user, this, air_tank, internals)));
         return null;
     }
 
@@ -1466,10 +1467,10 @@ public partial class obj_structure_table_optable : obj_structure_table
         if (isliving(loc))
         {
             mob_living user = loc as mob_living;
-            to_chat(user, span_warning(I18n.T("[]'s tube overextends and it comes out of your hands!", breath_mask)));
+            to_chat(user, span_warning(I18n.T(Tx.s_tube_overextends_and_it_comes_out, breath_mask)));
         }
         else
-            visible_message(span_notice(I18n.T("[] snaps back into \\the [].", breath_mask, this)));
+            visible_message(span_notice(I18n.T(Tx.snaps_back_into, breath_mask, this)));
         snap_mask_back();
     }
 
@@ -1542,7 +1543,7 @@ public partial class obj_structure_rack : obj_structure
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("It's held together by a couple of <b>bolts</b>.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_held_together_by_a_couple_of)));
         return dot;
     }
 
@@ -1596,7 +1597,7 @@ public partial class obj_structure_rack : obj_structure
             return dot;
         living_user.changeNext_move(CLICK_CD_MELEE);
         await living_user.do_attack_animation(this, ATTACK_EFFECT_KICK);
-        living_user.visible_message(span_danger(I18n.T("[] kicks [].", living_user, this)), null, null, COMBAT_MESSAGE_RANGE);
+        living_user.visible_message(span_danger(I18n.T(Tx.kicks, living_user, this)), null, null, COMBAT_MESSAGE_RANGE);
         await take_damage(rand(4, 8), BRUTE, MELEE, 1);
         return dot;
     }
@@ -1689,13 +1690,13 @@ public partial class obj_item_rack_parts : obj_item
         if (Dm.truthy(building))
             return null;
         building = TRUE;
-        to_chat(user, span_notice(I18n.T("You start constructing a rack...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_constructing_a_rack)));
         if (Dm.truthy(await do_after(user, 5 * SECONDS, target: user)))
         {
             if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(this)))
                 return null;
             obj_structure_rack R = Dm.@new<obj_structure_rack>(get_turf(this));
-            user.visible_message(span_notice(I18n.T("[] assembles \\a [].", user, R)), span_notice(I18n.T("You assemble \\a [].", R)));
+            user.visible_message(span_notice(I18n.T(Tx.assembles, user, R)), span_notice(I18n.T(Tx.you_assemble, R)));
             // tg: code/game/objects/structures/tables_racks.dm:1476
             R.add_fingerprint(user);
             qdel(this);
@@ -1770,8 +1771,8 @@ public partial class obj_structure_table_wood : obj_structure_table
         if (QDELETED(this) || QDELETED(smashed_onto) || prob(66))
             return;
         visible_message(
-            span_warning(I18n.T("[] smashes into bits!", this)),
-            blind_message: span_hear(I18n.T("You hear the loud cracking of wood being split.")));
+            span_warning(I18n.T(Tx.smashes_into_bits, this)),
+            blind_message: span_hear(I18n.T(Tx.you_hear_the_loud_cracking_of_wood)));
 
         playsound(this, Dm.resource("sound/effects/wounds/crack2.ogg"), 50, TRUE);
         await smashed_onto.Knockdown(10 * SECONDS);

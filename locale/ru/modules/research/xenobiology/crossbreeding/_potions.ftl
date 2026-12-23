@@ -1,0 +1,88 @@
+# machine draft
+is-too-complex-for-the-potion-to = { CAPITALIZE(CASE($a1, "nom")) } слишком сложн{ GENDER($a1) ->
+       *[male] ый
+        [female] ая
+        [neuter] ое
+        [plural] ые
+    } для клонирования зельем!
+# machine draft
+only-works-on-the-living = { CAPITALIZE(CASE($a1, "nom")) } работает только на живых.
+# machine draft
+does-not-work-on-beings-of-pure = { CAPITALIZE(CASE($a1, "nom")) } не действует на существ чистого зла!
+# machine draft
+starts-to-feed = { CAPITALIZE(CASE($a1, "nom")) } начинает кормить { CASE($a2, "acc") } { CASE($a3, "ins") }!
+# machine draft
+starts-to-feed-you = { CAPITALIZE(CASE($a1, "nom")) } начинает кормить вас { CASE($a2, "ins") }!
+# machine draft
+starts-to-drink = { CAPITALIZE(CASE($a1, "nom")) } начинает пить { CASE($a2, "acc") }!
+# machine draft
+you-start-to-drink = Вы начинаете пить { CASE($a1, "acc") }!
+# machine draft
+you-feed = Вы кормите { CASE($a1, "acc") } { CASE($a2, "ins") }!
+# machine draft
+you-drink = Вы пьёте { CASE($a1, "acc") }!
+# machine draft
+the-love-potion-only-works-on-living = Любовное зелье действует только на живых существ, извращенец!
+# machine draft
+the-love-potion-does-not-work-on = Любовное зелье не действует на существ чистого зла!
+# machine draft
+you-cant-drink-the-love-potion-what = Вы не можете выпить любовное зелье. Что вы, нарцисс?
+# machine draft
+is-already-lovestruck = { CAPITALIZE(CASE($a1, "nom")) } уже влюблён{ GENDER($a1) ->
+       *[male] {""}
+        [female] а
+        [neuter] о
+        [plural] ы
+    }!
+# machine draft
+starts-to-feed-a-love-potion = { CAPITALIZE(CASE($a1, "nom")) } начинает поить { CASE($a2, "acc") } любовным зельем!
+# machine draft
+starts-to-feed-you-a-love-potion = { CAPITALIZE(CASE($a1, "nom")) } начинает поить вас любовным зельем!
+# machine draft
+you-feed-the-love-potion = Вы даёте { CASE($a1, "dat") } любовное зелье!
+# machine draft
+you-develop-feelings-for-and-anyone-like = У вас появляются чувства к { CASE($a1, "dat") } и ко всем, кто { GENDER($a2) ->
+       *[male] ему
+        [female] ей
+        [neuter] ему
+        [plural] им
+    } нравится.
+# machine draft
+the-potion-can-only-be-used-on = Зелье можно использовать только на одежде!
+# machine draft
+the-is-already-pressure-resistant = { CAPITALIZE(CASE($a1, "nom")) } уже устойчив{ GENDER($a1) ->
+       *[male] {""}
+        [female] а
+        [neuter] о
+        [plural] ы
+    } к давлению!
+# machine draft
+you-slather-the-blue-gunk-over-the = Вы намазываете синюю массу на { CASE($a1, "acc") }, делая { GENDER($a1) ->
+       *[male] его
+        [female] её
+        [neuter] его
+        [plural] их
+    } герметичным.
+# machine draft
+you-cant-coat-this-with-lavaproofing-flu = Вы не можете покрыть это жидкостью от лавы!
+# machine draft
+you-slather-the-red-gunk-over-the = Вы намазываете красную массу на { CASE($a1, "acc") }, делая { GENDER($a1) ->
+       *[male] его
+        [female] её
+        [neuter] его
+        [plural] их
+    } лавоупорным.
+# machine draft
+the-potion-only-works-on-slimes = Зелье действует только на слаймов!
+# machine draft
+the-slime-is-still-alive = Слайм ещё жив!
+# machine draft
+the-slime-is-too-unstable-to-return = Слайм слишком нестабилен, чтобы его возвращать!
+# machine draft
+is-filled-with-renewed-vigor-and-blinks = { CAPITALIZE(CASE($a1, "nom")) } наполняется новыми силами и просыпается!
+# machine draft
+the-slime-is-dead = Слизень мёртв!
+# machine draft
+the-slime-already-has-no-chance-of = У слайма уже нет шансов мутировать!
+# machine draft
+you-feed-the-slime-the-omnistabilizer-it = Вы скармливаете слайму омностабилизатор. В этом цикле он не будет мутировать!

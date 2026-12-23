@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_crates_lockers_crates;
 
 namespace Anomaly.Core.Tg;
 
@@ -188,7 +189,7 @@ public partial class obj_structure_closet_crate : obj_structure_closet
             return FALSE;
         }
         if (Dm.truthy(user))
-            to_chat(user, span_notice(I18n.T("You tear the manifest off of [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_tear_the_manifest_off_of, this)));
         playsound(this, Dm.resource("sound/items/poster/poster_ripped.ogg"), 75, TRUE); // tg: code/game/objects/structures/crates_lockers/crates.dm:157
 
         await our_manifest.forceMove(drop_location() as atom);
@@ -213,7 +214,7 @@ public partial class obj_structure_closet_crate_market : obj_structure_closet_cr
     public override async DmTask after_open(mob_living user = null, float? force = null)
     {
         await base.after_open(user, force);
-        visible_message(span_notice(I18n.T("[] pops as [] touches it!", this, user)));
+        visible_message(span_notice(I18n.T(Tx.pops_as_touches_it, this, user)));
         await pop_crate();
     }
 

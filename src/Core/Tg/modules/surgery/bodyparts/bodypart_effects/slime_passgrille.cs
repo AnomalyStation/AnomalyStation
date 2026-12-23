@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_bodyparts_bodypart_effects_slime_passgrille;
 
 namespace Anomaly.Core.Tg;
 
@@ -83,7 +84,7 @@ public partial class datum_status_effect_grouped_bodypart_effect_slime_passgrill
         if (Dm.truthy(Dm.bitand(owner.pass_flags, PASSGRILLE)))
             clear_passgrille();
         if (Dm.truthy(await try_spit_out()))
-            to_chat(owner, span_warning(I18n.T("You get squeezed out of the crevice you were within!")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_get_squeezed_out_of_the_crevice)));
     }
 
     // tg: code/modules/surgery/bodyparts/bodypart_effects/slime_passgrille.dm:58
@@ -127,7 +128,7 @@ public partial class datum_status_effect_grouped_bodypart_effect_slime_passgrill
         if (length(items) != 0)
         {
             squeeze_time += 2 * SECONDS;
-            warning_message = I18n.T(" (This will drop all of your equipment!)");
+            warning_message = I18n.T(Tx.this_will_drop_all_of_your_equipment);
         }
         // another check is made for dangerous_unequip items, which will also add to the squeeze time and give a more specific warning message.
         foreach (obj_item thing in Dm.each_cast<obj_item>(items))
@@ -135,22 +136,22 @@ public partial class datum_status_effect_grouped_bodypart_effect_slime_passgrill
             if (HAS_TRAIT(thing, TRAIT_DANGEROUS_UNEQUIP))
             {
                 squeeze_time += 3 * SECONDS;
-                warning_message = I18n.T(" (This will drop ALL of your equipment, <b>including []</b>!)", thing);
+                warning_message = I18n.T(Tx.this_will_drop_all_of_your_equipment_2, thing);
                 break;
             }
         }
 
         owner.visible_message(
-            span_warning(I18n.T("[] starts squeezing through the crevices within []...", owner, bumped)),
-            span_notice(I18n.T("You start squeezing through the crevices within []...[]", bumped, warning_message)),
+            span_warning(I18n.T(Tx.starts_squeezing_through_the_crevices_wi, owner, bumped)),
+            span_notice(I18n.T(Tx.you_start_squeezing_through_the_crevices, bumped, warning_message)),
             visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
 
         if (!Dm.truthy(await do_after(owner, squeeze_time, bumped)) || QDELETED(this) || !Dm.truthy(is_active))
             return;
 
         owner.visible_message(
-            span_warning(I18n.T("[] squeezes into the crevices within []!", owner, bumped)),
-            span_notice(I18n.T("You squeeze into the crevices within [].", bumped)),
+            span_warning(I18n.T(Tx.squeezes_into_the_crevices_within, owner, bumped)),
+            span_notice(I18n.T(Tx.you_squeeze_into_the_crevices_within, bumped)),
             visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
 
         add_passgrille();

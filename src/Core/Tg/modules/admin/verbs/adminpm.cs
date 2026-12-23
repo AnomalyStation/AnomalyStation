@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_admin_verbs_adminpm;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,7 +33,7 @@ public partial class client : datum
 
         if (Dm.truthy(Dm.bitand(prefs.muted, MUTE_ADMINHELP)))
         {
-            to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T("Error: Admin-PM-Reply: You are unable to use admin PM-s (muted).")), confidential: TRUE);
+            to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T(Tx.error_admin_pm_reply_you_are_unable)), confidential: TRUE);
             return;
         }
 
@@ -44,7 +45,7 @@ public partial class client : datum
         if (ambiguious_recipient is not client)
         {
             if (holder != null)
-                to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T("Error: Admin-PM-Reply: Client not found.")), confidential: TRUE);
+                to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T(Tx.error_admin_pm_reply_client_not_found)), confidential: TRUE);
             return;
         }
 
@@ -111,8 +112,8 @@ public partial class client : datum
                 whom = GLOB.directory[recipient_ckey];
             else
             {
-                to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T("Error: Admin-PM-Reply: Client not found.")), confidential: TRUE);
-                to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: Dm.text("[]<br>[]", span_danger(I18n.T("<b>Message not sent:</b>")), message), confidential: TRUE);
+                to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T(Tx.error_admin_pm_reply_client_not_found)), confidential: TRUE);
+                to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: Dm.text("[]<br>[]", span_danger(I18n.T(Tx.message_not_sent)), message), confidential: TRUE);
                 recipient_ticket?.AddInteraction(Dm.text("<b>No client found, message not sent:</b><br>[]", message));
                 return;
             }
@@ -128,14 +129,14 @@ public partial class client : datum
     {
         if (Dm.truthy(Dm.bitand(prefs.muted, MUTE_ADMINHELP)))
         {
-            to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T("Error: Admin-PM: You are unable to use admin PM-s (muted).")), confidential: TRUE);
+            to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T(Tx.error_admin_pm_you_are_unable_to)), confidential: TRUE);
             return;
         }
 
         if (holder == null && current_ticket == null) //no ticket? https://www.youtube.com/watch?v=iHSPf6x1Fdo
         {
-            to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T("You can no longer reply to this ticket, please open another one by using the Adminhelp verb if need be.")), confidential: TRUE);
-            to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_notice(Dm.text(I18n.T("Message: []"), message)), confidential: TRUE);
+            to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T(Tx.you_can_no_longer_reply_to_this)), confidential: TRUE);
+            to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_notice(Dm.text(I18n.T(Tx.message), message)), confidential: TRUE);
             return;
         }
 
@@ -169,7 +170,7 @@ public partial class client : datum
         {
             if (!Dm.truthy(externalreplyamount)) //to prevent people from spamming irc/discord
             {
-                to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T("Error: Admin-PM-Message: External reply cap hit.")), confidential: TRUE);
+                to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T(Tx.error_admin_pm_message_external_reply_ca)), confidential: TRUE);
                 return null;
             }
             object external_msg = "";
@@ -180,13 +181,13 @@ public partial class client : datum
 
             if (!Dm.truthy(external_msg))
             {
-                to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T("Error: Admin-PM-Message: No message input.")), confidential: TRUE);
+                to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T(Tx.error_admin_pm_message_no_message_input)), confidential: TRUE);
                 return null;
             }
 
             if (holder != null)
             {
-                to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T("Error: Admin-PM-Message: Use the admin IRC/Discord channel, nerd.")), confidential: TRUE);
+                to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T(Tx.error_admin_pm_message_use_the_admin)), confidential: TRUE);
                 return null;
             }
             return external_msg;
@@ -194,7 +195,7 @@ public partial class client : datum
 
         if (ambiguious_recipient is not client)
         {
-            to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T("Error: Admin-PM-Message: Client not found.")), confidential: TRUE);
+            to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T(Tx.error_admin_pm_message_client_not_found)), confidential: TRUE);
             return null;
         }
 
@@ -230,7 +231,7 @@ public partial class client : datum
 
         if (!Dm.truthy(msg))
         {
-            to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T("Error: Admin-PM-Message: No message input.")), confidential: TRUE);
+            to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T(Tx.error_admin_pm_message_no_message_input)), confidential: TRUE);
             return null;
         }
 
@@ -244,8 +245,8 @@ public partial class client : datum
         // Past tickets, and well, admins are the ones who might ban you if you ignore them
         if (holder != null)
         {
-            to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T("Error: Admin-PM-Message: Client not found.")), confidential: TRUE);
-            to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: Dm.text("[]<br>[]", span_danger(I18n.T("<b>Message not sent:</b>")), msg), confidential: TRUE);
+            to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T(Tx.error_admin_pm_message_client_not_found)), confidential: TRUE);
+            to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: Dm.text("[]<br>[]", span_danger(I18n.T(Tx.message_not_sent)), msg), confidential: TRUE);
             recipient_ticket?.AddInteraction(Dm.text("<b>No client found, message not sent:</b><br>[]", msg));
             return null;
         }
@@ -297,7 +298,7 @@ public partial class client : datum
 
         if (ambiguious_recipient is not client)
         {
-            to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T("Error: Admin-PM-Send: Client not found.")), confidential: TRUE);
+            to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T(Tx.error_admin_pm_send_client_not_found)), confidential: TRUE);
             return FALSE;
         }
 
@@ -383,8 +384,8 @@ public partial class client : datum
         {
             if (ticket == null)
             {
-                to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T("Error: Admin-PM-Send: Non-admin to non-admin PM communication is forbidden.")), confidential: TRUE);
-                to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: Dm.text("[]<br>[]", span_danger(I18n.T("<b>Message not sent:</b>")), send_message), confidential: TRUE);
+                to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T(Tx.error_admin_pm_send_non_admin_to)), confidential: TRUE);
+                to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: Dm.text("[]<br>[]", span_danger(I18n.T(Tx.message_not_sent)), send_message), confidential: TRUE);
                 return FALSE;
             }
             ticket.MessageNoRecipient(send_message);
@@ -397,8 +398,8 @@ public partial class client : datum
         // Lets be nice and pass this off to a new ticket, as we recomend above
         if (ticket == null)
         {
-            to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T("Error: Admin-PM-Send: Attempted to send a reply to a closed ticket.")), confidential: TRUE);
-            to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_notice(I18n.T("Relaying message to a new admin help.")), confidential: TRUE);
+            to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T(Tx.error_admin_pm_send_attempted_to_send)), confidential: TRUE);
+            to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_notice(I18n.T(Tx.relaying_message_to_a_new_admin_help)), confidential: TRUE);
             GLOB.admin_help_ui_handler.perform_adminhelp(this, raw_message, FALSE);
             return FALSE;
         }
@@ -498,7 +499,7 @@ public partial class client : datum
         }
         if (ambiguious_recipient is not client)
         {
-            to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T("Error: Admin-PM-Notify: Client not found.")), confidential: TRUE);
+            to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T(Tx.error_admin_pm_notify_client_not_found)), confidential: TRUE);
             return;
         }
 
@@ -531,7 +532,7 @@ public partial class client : datum
     {
         if (Dm.truthy(Dm.bitand(prefs.muted, MUTE_ADMINHELP)))
         {
-            to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T("Error: Admin-PM-Filter: You are unable to use admin PM-s (muted).")), confidential: TRUE);
+            to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T(Tx.error_admin_pm_filter_you_are_unable)), confidential: TRUE);
             return null;
         }
 
@@ -541,7 +542,7 @@ public partial class client : datum
             message = sanitize(copytext_char(message, 1, MAX_MESSAGE_LEN));
             if (!Dm.truthy(message))
             {
-                to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T("Error: Admin-PM-Filter: Your message contained only HTML, it's been sanitized away and the message disregarded.")), confidential: TRUE);
+                to_chat(this, type: MESSAGE_TYPE_ADMINPM, html: span_danger(I18n.T(Tx.error_admin_pm_filter_your_message_conta)), confidential: TRUE);
                 return null;
             }
         }
@@ -556,8 +557,8 @@ public partial class client : datum
             this,
             type: MESSAGE_TYPE_ADMINPM,
             html: fieldset_block(
-                span_adminhelp(I18n.T("Administrator private message")),
-                Dm.text("<span class='[]'>Admin PM from-<b>[]</b></span>\n\n<span class='[]'>[]</span>\n\n<i class='adminsay'>[]</i>", span_class, reply_to, span_class, message, I18n.T("Click on the administrator's name to reply.")),
+                span_adminhelp(I18n.T(Tx.administrator_private_message)),
+                Dm.text("<span class='[]'>Admin PM from-<b>[]</b></span>\n\n<span class='[]'>[]</span>\n\n<i class='adminsay'>[]</i>", span_class, reply_to, span_class, message, I18n.T(Tx.click_on_the_administrators_name_to_repl)),
                 "boxed_message red_box"),
             confidential: TRUE);
 

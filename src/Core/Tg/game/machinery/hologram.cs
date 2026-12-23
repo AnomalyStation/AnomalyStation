@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_hologram;
 
 namespace Anomaly.Core.Tg;
 
@@ -182,15 +183,15 @@ public partial class obj_machinery_holopad : obj_machinery
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (isAI(user) || Dm.truthy(in_range(user, this)) || isobserver(user))
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads: Current projection range: <b>[]</b> units.", holo_range)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_current_project, holo_range)));
 
         if (!isAI(user))
             return dot;
 
-        Dm.append(ref dot, span_info(I18n.T("Use :[] to speak through the projection.", MODE_KEY_HOLOPAD)));
-        Dm.append(ref dot, span_info(I18n.T("Right-click to project or cancel a projection.")));
-        Dm.append(ref dot, span_info(I18n.T("Alt-click to hangup all active and incomming calls.")));
-        Dm.append(ref dot, span_info(I18n.T("Ctrl-click to end projection without jumping to your last location.")));
+        Dm.append(ref dot, span_info(I18n.T(Tx.use_to_speak_through_the_projection, MODE_KEY_HOLOPAD)));
+        Dm.append(ref dot, span_info(I18n.T(Tx.right_click_to_project_or_cancel_a)));
+        Dm.append(ref dot, span_info(I18n.T(Tx.alt_click_to_hangup_all_active_and)));
+        Dm.append(ref dot, span_info(I18n.T(Tx.ctrl_click_to_end_projection_without_jum)));
         return dot;
     }
 
@@ -242,12 +243,12 @@ public partial class obj_machinery_holopad : obj_machinery
         {
             if (disk != null)
             {
-                to_chat(user, span_warning(I18n.T("There's already a disk inside []!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.theres_already_a_disk_inside, this)));
                 return null;
             }
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 return null;
-            to_chat(user, span_notice(I18n.T("You insert [] into [].", tool, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_insert_into, tool, this)));
             disk = new_disk;
             return ITEM_INTERACT_SUCCESS;
         }
@@ -327,25 +328,25 @@ public partial class obj_machinery_holopad : obj_machinery
                 {
                     mob_living_silicon_ai ai_user = user as mob_living_silicon_ai;
                     ai_user.eyeobj.setLoc(get_turf(this));
-                    to_chat(user, span_info(I18n.T("AIs can not request AI presence. Jumping instead.")));
+                    to_chat(user, span_info(I18n.T(Tx.ais_can_not_request_ai_presence_jumping)));
                     return null;
                 }
                 if (last_request + 200 < world.time)
                 {
                     last_request = world.time;
-                    to_chat(user, span_info(I18n.T("You requested an AI's presence.")));
+                    to_chat(user, span_info(I18n.T(Tx.you_requested_an_ais_presence)));
                     area area = get_area(this) as area;
                     foreach (mob_living_silicon_ai AI in Dm.each<mob_living_silicon_ai>(GLOB.silicon_mobs))
                     {
                         if (AI.client == null)
                             continue;
-                        to_chat(AI, span_info(I18n.T("Your presence is requested at <a href='byond://?src=[];jump_to_holopad=[]'>\\the []</a>. <a href='byond://?src=[];project_to_holopad=[]'>Project Hologram?</a>", REF(AI), REF(this), area, REF(AI), REF(this))));
+                        to_chat(AI, span_info(I18n.T(Tx.your_presence_is_requested_at_project_ho, REF(AI), REF(this), area, REF(AI), REF(this))));
                     }
                     return TRUE;
                 }
                 else
                 {
-                    to_chat(user, span_info(I18n.T("A request for AI presence was already sent recently.")));
+                    to_chat(user, span_info(I18n.T(Tx.a_request_for_ai_presence_was_already)));
                     return null;
                 }
             case "holocall":
@@ -382,7 +383,7 @@ public partial class obj_machinery_holopad : obj_machinery
                     }
                 }
                 else
-                    to_chat(user, span_warning(I18n.T("You must stand on the holopad to make a call!")));
+                    to_chat(user, span_warning(I18n.T(Tx.you_must_stand_on_the_holopad_to)));
                 break;
             case "connectcall":
             {
@@ -641,7 +642,7 @@ public partial class obj_machinery_holopad : obj_machinery
         {
             if (AI != null && AI.current is obj_machinery_holopad)
             {
-                to_chat(user, Dm.text("[] \\black Image feed in progress.", span_danger(I18n.T("ERROR:"))));
+                to_chat(user, Dm.text("[] \\black Image feed in progress.", span_danger(I18n.T(Tx.error))));
                 return null;
             }
 
@@ -669,12 +670,12 @@ public partial class obj_machinery_holopad : obj_machinery
             set_holo(user, hologram);
 
             set_holo(user, hologram);
-            visible_message(span_notice(I18n.T("A holographic image of [] flickers to life before your eyes!", user)));
+            visible_message(span_notice(I18n.T(Tx.a_holographic_image_of_flickers_to_life, user)));
 
             return hologram;
         }
         else
-            to_chat(user, Dm.text("[] ", span_danger(I18n.T("ERROR:"))) + I18n.T("Unable to project hologram."));
+            to_chat(user, Dm.text("[] ", span_danger(I18n.T(Tx.error))) + I18n.T(Tx.unable_to_project_hologram));
         return null;
     }
 
@@ -1007,7 +1008,7 @@ public partial class obj_machinery_holopad : obj_machinery
         hologram.name = Dm.text("[] (Hologram)", record.caller_name); //If someone decides to right click.
         set_holo(record, hologram);
 
-        visible_message(span_notice(I18n.T("A holographic image of [] flickers to life before your eyes!", record.caller_name)));
+        visible_message(span_notice(I18n.T(Tx.a_holographic_image_of_flickers_to_life, record.caller_name)));
         return hologram;
     }
 

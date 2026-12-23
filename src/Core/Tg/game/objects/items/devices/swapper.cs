@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_swapper;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,15 +44,15 @@ public partial class obj_item_swapper : obj_item
         obj_item_swapper other_swapper = (obj_item_swapper)tool;
         if (Dm.truthy(other_swapper.linked_swapper))
         {
-            to_chat(user, span_warning(I18n.T("[] is already linked. Break the current link to establish a new one.", other_swapper)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_linked_break_the_current_link, other_swapper)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(linked_swapper))
         {
-            to_chat(user, span_warning(I18n.T("[] is already linked. Break the current link to establish a new one.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_linked_break_the_current_link, this)));
             return ITEM_INTERACT_BLOCKING;
         }
-        to_chat(user, span_notice(I18n.T("You establish a quantum link between the two devices.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_establish_a_quantum_link_between_the)));
         linked_swapper = other_swapper;
         other_swapper.linked_swapper = this;
         update_appearance();
@@ -64,21 +65,21 @@ public partial class obj_item_swapper : obj_item
     {
         if (world.time < next_use)
         {
-            to_chat(user, span_warning(I18n.T("[] is still recharging.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_still_recharging, this)));
             return null;
         }
         if (QDELETED(linked_swapper))
         {
-            to_chat(user, span_warning(I18n.T("[] is not linked with another swapper.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_not_linked_with_another_swapper, this)));
             return null;
         }
         playsound(this, Dm.resource("sound/items/weapons/flash.ogg"), 25, TRUE);
-        to_chat(user, span_notice(I18n.T("You activate [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_activate, this)));
         playsound(linked_swapper, Dm.resource("sound/items/weapons/flash.ogg"), 25, TRUE);
         if (ismob(linked_swapper.loc))
         {
             mob holder = (mob)linked_swapper.loc;
-            to_chat(holder, span_notice(I18n.T("[] starts buzzing.", linked_swapper)));
+            to_chat(holder, span_notice(I18n.T(Tx.starts_buzzing, linked_swapper)));
         }
         next_use = world.time + cooldown; //only the one used goes on cooldown
         _addtimer(Dm.@new<datum_callback>(this, nameof(swap), user), 2.5f * SECONDS, file: "code/game/objects/items/devices/swapper.dm", line: 62);
@@ -90,18 +91,18 @@ public partial class obj_item_swapper : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (world.time < next_use)
-            Dm.append(ref dot, span_warning(I18n.T("Time left to recharge: [].", DisplayTimeText(next_use - world.time))));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.time_left_to_recharge, DisplayTimeText(next_use - world.time))));
         if (Dm.truthy(linked_swapper))
-            Dm.append(ref dot, span_notice(I18n.T("<b>Linked.</b> Alt-Click to break the quantum link.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.linked_alt_click_to_break_the_quantum)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("<b>Not Linked.</b> Use on another quantum spin inverter to establish a quantum link.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.not_linked_use_on_another_quantum_spin)));
         return dot;
     }
 
     // tg: code/game/objects/items/devices/swapper.dm:73
     public override async DmTask<object> click_alt(mob user = null, params object[] __extra)
     {
-        to_chat(user, span_notice(I18n.T("You break the current quantum link.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_break_the_current_quantum_link)));
         if (!QDELETED(linked_swapper))
         {
             linked_swapper.linked_swapper = null;
@@ -135,7 +136,7 @@ public partial class obj_item_swapper : obj_item
             if (ismob(container_B))
             {
                 mob swapped_mob = (mob)container_B;
-                to_chat(swapped_mob, span_warning(I18n.T("[] activates, and you find yourself somewhere else.", linked_swapper)));
+                to_chat(swapped_mob, span_warning(I18n.T(Tx.activates_and_you_find_yourself_somewher, linked_swapper)));
             }
         }
     }

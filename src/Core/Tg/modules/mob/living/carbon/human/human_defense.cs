@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_human_defense;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
     {
         if (stat == DEAD)
             return null;
-        show_message(span_userdanger(I18n.T("The blob attacks you!")));
+        show_message(span_userdanger(I18n.T(Tx.the_blob_attacks_you)));
         object dam_zone = pick(BODY_ZONE_CHEST, BODY_ZONE_L_ARM, BODY_ZONE_R_ARM, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG);
         obj_item_bodypart affecting = get_bodypart((string)get_random_valid_zone(dam_zone)) as obj_item_bodypart;
         await apply_damage(5, BRUTE, affecting, Dm.num_or_null(run_armor_check(affecting, MELEE)));
@@ -127,8 +128,8 @@ public partial class mob_living_carbon_human : mob_living_carbon
             return await base.projectile_hit(hitting_projectile, def_zone, piercing_hit, blocked);
 
         visible_message(
-            span_danger(I18n.T("\\The [] gets reflected by []!", hitting_projectile, this)),
-            span_userdanger(I18n.T("\\The [] gets reflected by []!", hitting_projectile, this))
+            span_danger(I18n.T(Tx.gets_reflected_by, hitting_projectile, this)),
+            span_userdanger(I18n.T(Tx.gets_reflected_by, hitting_projectile, this))
         );
         // Finds and plays the block_sound of item which reflected
         foreach (obj_item held_item in Dm.each<obj_item>(held_items))
@@ -146,7 +147,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
     // tg: code/modules/mob/living/carbon/human/human_defense.dm:61  (the M7 projectiles slice)
     public override async DmTask<object> bullet_act(obj_projectile bullet = null, object def_zone = null, float? piercing_hit = null, float? blocked = null)
     {
-        if (Dm.truthy(await check_block(bullet, bullet.damage, I18n.T("\\the []", bullet), PROJECTILE_ATTACK, bullet.armour_penetration, bullet.damage_type)))
+        if (Dm.truthy(await check_block(bullet, bullet.damage, I18n.T(Tx.text, bullet), PROJECTILE_ATTACK, bullet.armour_penetration, bullet.damage_type)))
             return await base.bullet_act(bullet, def_zone, piercing_hit, 100);
         return await base.bullet_act(bullet, def_zone, piercing_hit, blocked);
     }
@@ -224,9 +225,9 @@ public partial class mob_living_carbon_human : mob_living_carbon
             Waiting.NoSleep(target.Knockdown(SHOVE_KNOCKDOWN_HUMAN, daze_amount: 3 * SECONDS));
         if (!HAS_TRAIT(this, TRAIT_BRAWLING_KNOCKDOWN_BLOCKED))
             Waiting.NoSleep(Knockdown(SHOVE_KNOCKDOWN_COLLATERAL, daze_amount: 3 * SECONDS));
-        target.visible_message(span_danger(I18n.T("[] shoves [] into []!", shover, target.name, name)),
-            span_userdanger(I18n.T("You're shoved into [] by []!", name, shover)), span_hear(I18n.T("You hear aggressive shuffling followed by a loud thud!")), COMBAT_MESSAGE_RANGE, Dm.list(shover));
-        to_chat(shover, span_danger(I18n.T("You shove [] into []!", target.name, name)));
+        target.visible_message(span_danger(I18n.T(Tx.shoves_into, shover, target.name, name)),
+            span_userdanger(I18n.T(Tx.youre_shoved_into_by, name, shover)), span_hear(I18n.T(Tx.you_hear_aggressive_shuffling_followed_b)), COMBAT_MESSAGE_RANGE, Dm.list(shover));
+        to_chat(shover, span_danger(I18n.T(Tx.you_shove_into, target.name, name)));
         log_combat(shover, target, "shoved", addition: Dm.text("into [][]", name, (weapon != null ? Dm.text(" with []", weapon) : "")));
         return COMSIG_LIVING_SHOVE_HANDLED;
     }
@@ -238,9 +239,9 @@ public partial class mob_living_carbon_human : mob_living_carbon
             return null;
         DmList combined_msg = Dm.list();
 
-        visible_message(span_notice(I18n.T("[] examines []self.", this, p_them())));
+        visible_message(span_notice(I18n.T(Tx.examines_self, this, p_them())));
 
-        Dm.append(ref combined_msg, span_notice(I18n.T("<b>You check yourself for injuries.</b>")));
+        Dm.append(ref combined_msg, span_notice(I18n.T(Tx.you_check_yourself_for_injuries)));
 
 
         foreach ((object part_zone, object body_part_untyped) in Dm.pairs(get_bodyparts_by_zones()))
@@ -248,7 +249,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
             obj_item_bodypart body_part = body_part_untyped as obj_item_bodypart;
             if (body_part == null || Dm.truthy(IS_STUMP(body_part)))
             {
-                Dm.append(ref combined_msg, span_boldannounce(I18n.T("&rdsh; Your [] is missing!", parse_zone(body_part?.body_zone is var or__1 && Dm.truthy(or__1) ? or__1 : part_zone))));
+                Dm.append(ref combined_msg, span_boldannounce(I18n.T(Tx.your_is_missing, parse_zone(body_part?.body_zone is var or__1 && Dm.truthy(or__1) ? or__1 : part_zone))));
                 continue;
             }
             if (Dm.truthy(Dm.bitand(body_part.bodypart_flags, BODYPART_PSEUDOPART))) //don't show injury text for fake bodyparts; ie chainsaw arms or synthetic armblades
@@ -256,32 +257,32 @@ public partial class mob_living_carbon_human : mob_living_carbon
 
             object bodypart_report = body_part.check_for_injuries(this);
             if (Dm.truthy(bodypart_report))
-                Dm.append(ref combined_msg, I18n.T("[] []", span_notice("&rdsh;"), bodypart_report));
+                Dm.append(ref combined_msg, I18n.T(Tx.text_2, span_notice("&rdsh;"), bodypart_report));
         }
 
         float tox = Dm.num(get_tox_loss()) + (disgust / 5) + (HAS_TRAIT(this, TRAIT_SELF_AWARE) ? 0 : (rand(-3, 0) * 5));
         if (10 <= tox && tox <= 20)
-            Dm.append(ref combined_msg, span_danger(I18n.T("You feel sick.")));
+            Dm.append(ref combined_msg, span_danger(I18n.T(Tx.you_feel_sick)));
         else if (20 <= tox && tox <= 40)
-            Dm.append(ref combined_msg, span_danger(I18n.T("You feel nauseated.")));
+            Dm.append(ref combined_msg, span_danger(I18n.T(Tx.you_feel_nauseated)));
         else if (40 <= tox)
-            Dm.append(ref combined_msg, span_danger(I18n.T("You feel very unwell!")));
+            Dm.append(ref combined_msg, span_danger(I18n.T(Tx.you_feel_very_unwell)));
 
         float cached_blood_volume = HAS_TRAIT(this, TRAIT_NOBLOOD) ? BLOOD_VOLUME_NORMAL : Dm.num(get_blood_volume(apply_modifiers: TRUE));
         float oxy = Dm.num(get_oxy_loss()) + (losebreath * 4) + (cached_blood_volume < BLOOD_VOLUME_NORMAL ? ((BLOOD_VOLUME_NORMAL - cached_blood_volume) * 0.1f) : 0) + (HAS_TRAIT(this, TRAIT_SELF_AWARE) ? 0 : (rand(-3, 0) * 5));
         if (10 <= oxy && oxy <= 20)
-            Dm.append(ref combined_msg, span_danger(I18n.T("You feel lightheaded.")));
+            Dm.append(ref combined_msg, span_danger(I18n.T(Tx.you_feel_lightheaded)));
         else if (20 <= oxy && oxy <= 40)
-            Dm.append(ref combined_msg, Dm.truthy(losebreath) ? span_danger(I18n.T("You're choking!")) : span_danger(I18n.T("Your thinking is clouded and distant.")));
+            Dm.append(ref combined_msg, Dm.truthy(losebreath) ? span_danger(I18n.T(Tx.youre_choking)) : span_danger(I18n.T(Tx.your_thinking_is_clouded_and_distant)));
         else if (40 <= oxy)
-            Dm.append(ref combined_msg, span_danger(I18n.T("You feel like you're about to pass out!")));
+            Dm.append(ref combined_msg, span_danger(I18n.T(Tx.you_feel_like_youre_about_to_pass)));
 
         if (Dm.truthy(get_stamina_loss()))
         {
             if (Dm.num(get_stamina_loss()) > 30)
-                Dm.append(ref combined_msg, span_info(I18n.T("You're completely exhausted.")));
+                Dm.append(ref combined_msg, span_info(I18n.T(Tx.youre_completely_exhausted)));
             else
-                Dm.append(ref combined_msg, span_info(I18n.T("You feel fatigued.")));
+                Dm.append(ref combined_msg, span_info(I18n.T(Tx.you_feel_fatigued)));
         }
 
         // boxed_message(combined_msg.Join("<br>")) (__DEFINES/chat.dm:48), inline
@@ -431,9 +432,9 @@ public partial class mob_living_carbon_human : mob_living_carbon
             if (I != null && Dm.truthy(await dropItemToGround(I)))
             {
                 playsound(loc, Dm.resource("sound/items/weapons/slash.ogg"), 25, TRUE, -1);
-                visible_message(span_danger(I18n.T("[] disarms []!", user, this)),
-                                span_userdanger(I18n.T("[] disarms you!", user)), span_hear(I18n.T("You hear aggressive shuffling!")), null, user);
-                to_chat(user, span_danger(I18n.T("You disarm []!", this)));
+                visible_message(span_danger(I18n.T(Tx.disarms, user, this)),
+                                span_userdanger(I18n.T(Tx.disarms_you, user)), span_hear(I18n.T(Tx.you_hear_aggressive_shuffling)), null, user);
+                to_chat(user, span_danger(I18n.T(Tx.you_disarm, this)));
             }
             else if (!HAS_TRAIT(this, TRAIT_INCAPACITATED))
             {
@@ -442,17 +443,17 @@ public partial class mob_living_carbon_human : mob_living_carbon
                 await adjust_stamina_loss(35);
                 await throw_at(shovetarget as atom, 4, 2, user, force: MOVE_FORCE_OVERPOWERING);
                 log_combat(user, this, "shoved");
-                visible_message(span_danger(I18n.T("[] tackles [] down!", user, this)),
-                                span_userdanger(I18n.T("[] shoves you with great force!", user)), span_hear(I18n.T("You hear aggressive shuffling followed by a loud thud!")), null, user);
-                to_chat(user, span_danger(I18n.T("You shove [] with great force!", this)));
+                visible_message(span_danger(I18n.T(Tx.tackles_down, user, this)),
+                                span_userdanger(I18n.T(Tx.shoves_you_with_great_force, user)), span_hear(I18n.T(Tx.you_hear_aggressive_shuffling_followed_b)), null, user);
+                to_chat(user, span_danger(I18n.T(Tx.you_shove_with_great_force, this)));
             }
             else
             {
                 await Paralyze(5 * SECONDS);
                 playsound(loc, Dm.resource("sound/items/weapons/punch3.ogg"), 25, TRUE, -1);
-                visible_message(span_danger(I18n.T("[] slams [] into the floor!", user, this)),
-                                span_userdanger(I18n.T("[] slams you into the ground!", user)), span_hear(I18n.T("You hear something slam loudly onto the floor!")), null, user);
-                to_chat(user, span_danger(I18n.T("You slam [] into the floor beneath you!", this)));
+                visible_message(span_danger(I18n.T(Tx.slams_into_the_floor, user, this)),
+                                span_userdanger(I18n.T(Tx.slams_you_into_the_ground, user)), span_hear(I18n.T(Tx.you_hear_something_slam_loudly_onto_the)), null, user);
+                to_chat(user, span_danger(I18n.T(Tx.you_slam_into_the_floor_beneath_you, this)));
                 log_combat(user, this, "slammed into the ground");
             }
             return TRUE;
@@ -468,9 +469,9 @@ public partial class mob_living_carbon_human : mob_living_carbon
             if (!Dm.truthy(damage))
             {
                 playsound(loc, Dm.resource("sound/items/weapons/slashmiss.ogg"), 50, TRUE, -1);
-                visible_message(span_danger(I18n.T("[] lunges at []!", user, this)),
-                                span_userdanger(I18n.T("[] lunges at you!", user)), span_hear(I18n.T("You hear a swoosh!")), null, user);
-                to_chat(user, span_danger(I18n.T("You lunge at []!", this)));
+                visible_message(span_danger(I18n.T(Tx.lunges_at, user, this)),
+                                span_userdanger(I18n.T(Tx.lunges_at_you, user)), span_hear(I18n.T(Tx.you_hear_a_swoosh)), null, user);
+                to_chat(user, span_danger(I18n.T(Tx.you_lunge_at, this)));
                 return FALSE;
             }
             // DEVIATION(DV591): an aimed melee hit lands on the selected zone; tg's 80% zone roll is not made
@@ -478,9 +479,9 @@ public partial class mob_living_carbon_human : mob_living_carbon
             object armor_block = run_armor_check(affecting, MELEE, "", "", 10);
 
             playsound(loc, Dm.resource("sound/items/weapons/slice.ogg"), 25, TRUE, -1);
-            visible_message(span_danger(I18n.T("[] slashes at []!", user, this)),
-                            span_userdanger(I18n.T("[] slashes at you!", user)), span_hear(I18n.T("You hear a sickening sound of a slice!")), null, user);
-            to_chat(user, span_danger(I18n.T("You slash at []!", this)));
+            visible_message(span_danger(I18n.T(Tx.slashes_at, user, this)),
+                            span_userdanger(I18n.T(Tx.slashes_at_you, user)), span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_a)), null, user);
+            to_chat(user, span_danger(I18n.T(Tx.you_slash_at, this)));
             if (Dm.truthy(await dismembering_strike(user, user.zone_selected))) //Dismemberment successful
                 await apply_damage(damage, BRUTE, affecting, Dm.num(armor_block));
             log_combat(user, this, "attacked");
@@ -502,7 +503,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
         float damage = rand(Dm.num(worm.melee_damage_lower), Dm.num(worm.melee_damage_upper));
         if (!Dm.truthy(damage))
             return dot;
-        if (Dm.truthy(await check_block(worm, damage, I18n.T("\\the []", worm), attack_type: UNARMED_ATTACK)))
+        if (Dm.truthy(await check_block(worm, damage, I18n.T(Tx.text, worm), attack_type: UNARMED_ATTACK)))
             return FALSE;
         if (stat != DEAD)
         {
@@ -805,7 +806,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
             {
                 obj_item_organ_heart heart = get_organ_slot(ORGAN_SLOT_HEART) as obj_item_organ_heart;
                 if (Dm.truthy(heart.Restart()) && !IS_UNCONSCIOUS_OR_CRIT(this))
-                    to_chat(this, span_notice(I18n.T("You feel your heart beating again!")));
+                    to_chat(this, span_notice(I18n.T(Tx.you_feel_your_heart_beating_again)));
             }
         }
         if (!Dm.truthy(Dm.bitand(flags, SHOCK_NO_HUMAN_ANIM)))
@@ -844,9 +845,9 @@ public partial class mob_living_carbon_human : mob_living_carbon
             if (I != null && !Dm.truthy(Dm.bitand(I.item_flags, ABSTRACT)) && Dm.truthy(await dropItemToGround(I)))
             {
                 playsound(loc, Dm.resource("sound/items/weapons/slash.ogg"), 25, TRUE, -1);
-                visible_message(span_danger(I18n.T("[] disarmed []!", biter, this)),
-                                span_userdanger(I18n.T("[] disarmed you!", biter)), span_hear("You hear aggressive shuffling!"), null, biter);
-                to_chat(biter, span_danger(I18n.T("You disarm []!", this)));
+                visible_message(span_danger(I18n.T(Tx.disarmed, biter, this)),
+                                span_userdanger(I18n.T(Tx.disarmed_you, biter)), span_hear("You hear aggressive shuffling!"), null, biter);
+                to_chat(biter, span_danger(I18n.T(Tx.you_disarm, this)));
             }
             else if (biter.client == null || prob(5)) // only natural monkeys get to stun reliably, (they only do it occasionaly)
             {
@@ -855,17 +856,17 @@ public partial class mob_living_carbon_human : mob_living_carbon
                 {
                     await Paralyze(40);
                     log_combat(biter, this, "pinned");
-                    visible_message(span_danger(I18n.T("[] pins [] down!", biter, this)),
-                                    span_userdanger(I18n.T("[] pins you down!", biter)), span_hear("You hear shuffling and a muffled groan!"), null, biter);
-                    to_chat(biter, span_danger(I18n.T("You pin [] down!", this)));
+                    visible_message(span_danger(I18n.T(Tx.pins_down, biter, this)),
+                                    span_userdanger(I18n.T(Tx.pins_you_down, biter)), span_hear("You hear shuffling and a muffled groan!"), null, biter);
+                    to_chat(biter, span_danger(I18n.T(Tx.you_pin_down, this)));
                 }
                 else
                 {
                     await Knockdown(30);
                     log_combat(biter, this, "tackled");
-                    visible_message(span_danger(I18n.T("[] tackles [] down!", biter, this)),
-                                    span_userdanger(I18n.T("[] tackles you down!", biter)), span_hear("You hear aggressive shuffling followed by a loud thud!"), null, biter);
-                    to_chat(biter, span_danger(I18n.T("You tackle [] down!", this)));
+                    visible_message(span_danger(I18n.T(Tx.tackles_down, biter, this)),
+                                    span_userdanger(I18n.T(Tx.tackles_you_down, biter)), span_hear("You hear aggressive shuffling followed by a loud thud!"), null, biter);
+                    to_chat(biter, span_danger(I18n.T(Tx.you_tackle_down, this)));
                 }
             }
             return TRUE;
@@ -888,7 +889,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
                 float damage = HAS_TRAIT(biter, TRAIT_PERFECT_ATTACKER) ? monkey_mouth.unarmed_damage_high : rand(monkey_mouth.unarmed_damage_low, monkey_mouth.unarmed_damage_high);
                 if (!Dm.truthy(damage))
                     return FALSE;
-                if (Dm.truthy(await check_block(biter, damage, I18n.T("\\the []", biter), attack_type: UNARMED_ATTACK)))
+                if (Dm.truthy(await check_block(biter, damage, I18n.T(Tx.text, biter), attack_type: UNARMED_ATTACK)))
                     return FALSE;
                 await apply_damage(damage, BRUTE, affecting, Dm.num(run_armor_check(affecting, MELEE)));
             }
@@ -933,7 +934,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
                     await update_worn_head();
                 }
                 else
-                    to_chat(this, span_notice(I18n.T("Your [] protects your head and face from the acid!", head_clothes.name)));
+                    to_chat(this, span_notice(I18n.T(Tx.your_protects_your_head_and_face_from, head_clothes.name)));
             }
             else
             {
@@ -962,7 +963,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
                     await update_worn_oversuit();
                 }
                 else
-                    to_chat(this, span_notice(I18n.T("Your [] protects your body from the acid!", chest_clothes.name)));
+                    to_chat(this, span_notice(I18n.T(Tx.your_protects_your_body_from_the_acid, chest_clothes.name)));
             }
             else
             {
@@ -1002,7 +1003,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
                     await update_worn_oversuit();
                 }
                 else
-                    to_chat(this, span_notice(I18n.T("Your [] protects your arms and hands from the acid!", arm_clothes.name)));
+                    to_chat(this, span_notice(I18n.T(Tx.your_protects_your_arms_and_hands_from, arm_clothes.name)));
             }
             else
             {
@@ -1036,7 +1037,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
                     await update_worn_oversuit();
                 }
                 else
-                    to_chat(this, span_notice(I18n.T("Your [] protects your legs and feet from the acid!", leg_clothes.name)));
+                    to_chat(this, span_notice(I18n.T(Tx.your_protects_your_legs_and_feet_from, leg_clothes.name)));
             }
             else
             {
@@ -1099,9 +1100,9 @@ public partial class mob_living_carbon_human : mob_living_carbon
             return dot;
         obj_item_bodypart_arm active_arm = user.get_active_hand() as obj_item_bodypart_arm;
         playsound(loc, active_arm?.unarmed_attack_sound, 25, TRUE, -1);
-        visible_message(span_danger(I18n.T("[] []ed []!", user, hulk_verb, this)),
-                        span_userdanger(I18n.T("[] []ed []!", user, hulk_verb, this)), span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")), null, user);
-        to_chat(user, span_danger(I18n.T("You [] []!", hulk_verb, this)));
+        visible_message(span_danger(I18n.T(Tx.ed, user, hulk_verb, this)),
+                        span_userdanger(I18n.T(Tx.ed, user, hulk_verb, this)), span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)), null, user);
+        to_chat(user, span_danger(I18n.T(Tx.you, hulk_verb, this)));
         await apply_damage(15, BRUTE, wound_bonus: 10);
         return dot;
     }

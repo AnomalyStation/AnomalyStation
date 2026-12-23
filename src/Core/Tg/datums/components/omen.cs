@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_omen;
 
 namespace Anomaly.Core.Tg;
 
@@ -86,11 +87,11 @@ public partial class datum_component_omen : datum_component
         var person = (mob_living)parent;
         REMOVE_TRAIT(person, TRAIT_CURSED, REF(this));
         REMOVE_TRAIT(person, TRAIT_NO_MIRROR_REFLECTION, REF(this));
-        to_chat(person, span_nicegreen(I18n.T("You feel a horrible omen lifted off your shoulders!")));
+        to_chat(person, span_nicegreen(I18n.T(Tx.you_feel_a_horrible_omen_lifted_off)));
 
         if (vessel != null)
         {
-            vessel.visible_message(span_warning(I18n.T("[] burns up in a sinister flash, taking an evil energy with it...", vessel)));
+            vessel.visible_message(span_warning(I18n.T(Tx.burns_up_in_a_sinister_flash_taking, vessel)));
             UnregisterSignal(vessel, COMSIG_QDELETING);
             Waiting.NoSleep(vessel.burn__proc());
             vessel = null;
@@ -166,7 +167,7 @@ public partial class datum_component_omen : datum_component
             return NONE;
 
         consume_omen();
-        to_chat(parent, span_warning(I18n.T("As you stand in [], it doesn't stop closing like it should...", darth_airlock)));
+        to_chat(parent, span_warning(I18n.T(Tx.as_you_stand_in_it_doesnt_stop, darth_airlock)));
         return AIRLOCK_BLOCK_FORCE_CRUSH;
     }
 
@@ -179,7 +180,7 @@ public partial class datum_component_omen : datum_component
             return NONE;
 
         consume_omen();
-        to_chat(source, span_warning(I18n.T("As you grab [] from the slot, [] wobbles ominously...", vended_item, darth_vendor)));
+        to_chat(source, span_warning(I18n.T(Tx.as_you_grab_from_the_slot_wobbles, vended_item, darth_vendor)));
         Waiting.Detach(darth_vendor.tilt(source)); // INVOKE_ASYNC
         return VENDING_NO_PICKUP;
     }
@@ -243,7 +244,7 @@ public partial class datum_component_omen : datum_component
     {
         if (Dm.truthy(was_ok) && !HAS_TRAIT(parent, TRAIT_SHOCKIMMUNE) && roll_for_accident(25))
         {
-            evil_light.visible_message(span_boldwarning(I18n.T("A bolt of electricity jumps from [] to [] as it breaks!", evil_light, parent)));
+            evil_light.visible_message(span_boldwarning(I18n.T(Tx.a_bolt_of_electricity_jumps_from_to, evil_light, parent)));
             light_zap(evil_light);
             consume_omen();
         }
@@ -260,8 +261,8 @@ public partial class datum_component_omen : datum_component
             return;
 
         evil_light.visible_message(span_boldwarning(Dm.truthy(new_status)
-            ? I18n.T("A bolt of electricity jumps from [] to [] as it turns on!", evil_light, parent)
-            : I18n.T("A bolt of electricity jumps from [] to [] as it turns off!", evil_light, parent)));
+            ? I18n.T(Tx.a_bolt_of_electricity_jumps_from_to_2, evil_light, parent)
+            : I18n.T(Tx.a_bolt_of_electricity_jumps_from_to_3, evil_light, parent)));
         light_zap(evil_light);
         consume_omen();
         // we're about to break it, so untrack to avoid a double zap
@@ -291,8 +292,8 @@ public partial class datum_component_omen : datum_component
             return FALSE;
 
         target.visible_message(
-            span_danger(I18n.T("[] suddenly bursts into flames!", target)),
-            span_userdanger(I18n.T("You suddenly burst into flames!")));
+            span_danger(I18n.T(Tx.suddenly_bursts_into_flames, target)),
+            span_userdanger(I18n.T(Tx.you_suddenly_burst_into_flames)));
         Waiting.Detach(target.emote("scream")); // INVOKE_ASYNC
         consume_omen();
         return TRUE;
@@ -328,8 +329,8 @@ public partial class datum_component_omen : datum_component
 
             var rail = Dm.locate<obj_structure_railing>(mob_turf);
             to_chat(our_guy, span_warning(rail != null
-                ? I18n.T("As you step on [], you lose footing and fall over the railing and off the edge!", mob_turf)
-                : I18n.T("As you step on [], you lose footing and fall off the edge!", mob_turf)));
+                ? I18n.T(Tx.as_you_step_on_you_lose_footing, mob_turf)
+                : I18n.T(Tx.as_you_step_on_you_lose_footing_2, mob_turf)));
             Waiting.NoSleep(our_guy.throw_at(adjacent_turf, 1, 10, force: MOVE_FORCE_EXTREMELY_STRONG));
             consume_omen();
             return true;
@@ -350,17 +351,17 @@ public partial class datum_component_omen : datum_component
             return false;
         }
 
-        to_chat(our_guy, span_warning(I18n.T("You pass by the mirror and glance at it...")));
+        to_chat(our_guy, span_warning(I18n.T(Tx.you_pass_by_the_mirror_and_glance)));
         if (Dm.truthy(evil_mirror.broken))
         {
-            to_chat(our_guy, span_notice(I18n.T("...You feel lucky, somehow.")));
+            to_chat(our_guy, span_notice(I18n.T(Tx.you_feel_lucky_somehow)));
             return true;
         }
 
         switch ((int)rand(1, 5))
         {
             case 1:
-                to_chat(our_guy, span_warning(I18n.T("...The mirror explodes into a million pieces! Wait, does that mean you're even more unlucky?")));
+                to_chat(our_guy, span_warning(I18n.T(Tx.the_mirror_explodes_into_a_million_piece)));
                 Waiting.NoSleep(evil_mirror.take_damage(evil_mirror.max_integrity, BRUTE, MELEE, FALSE));
                 if (roll_for_accident(20))
                 {
@@ -373,10 +374,10 @@ public partial class datum_component_omen : datum_component
             case 3:
                 if (HAS_TRAIT(our_guy, TRAIT_NO_MIRROR_REFLECTION)) // not so living i suppose
                 {
-                    to_chat(our_guy, span_green(I18n.T("...Oh god, you can't see your reflection - wait, that's normal.")));
+                    to_chat(our_guy, span_green(I18n.T(Tx.oh_god_you_cant_see_your_reflection)));
                     return true;
                 }
-                to_chat(our_guy, span_big(span_hypnophrase(I18n.T("...Oh god, you can't see your reflection!!"))));
+                to_chat(our_guy, span_big(span_hypnophrase(I18n.T(Tx.oh_god_you_cant_see_your_reflection_2))));
                 Waiting.Detach(our_guy.emote("scream")); // INVOKE_ASYNC
                 ADD_TRAIT(our_guy, TRAIT_NO_MIRROR_REFLECTION, REF(this));
                 break;
@@ -385,10 +386,10 @@ public partial class datum_component_omen : datum_component
             case 5:
                 if (HAS_TRAIT(our_guy, TRAIT_NO_MIRROR_REFLECTION))
                 {
-                    to_chat(our_guy, span_warning(I18n.T("...but you don't see anything of notice.")));
+                    to_chat(our_guy, span_warning(I18n.T(Tx.but_you_dont_see_anything_of_notice)));
                     return true;
                 }
-                to_chat(our_guy, span_userdanger(I18n.T("You see your reflection, but it is grinning malevolently and staring directly at you!")));
+                to_chat(our_guy, span_userdanger(I18n.T(Tx.you_see_your_reflection_but_it_is)));
                 Waiting.Detach(our_guy.emote("scream")); // INVOKE_ASYNC
                 break;
         }
@@ -396,8 +397,8 @@ public partial class datum_component_omen : datum_component
         Waiting.NoSleep(our_guy.set_jitter_if_lower(25 * SECONDS));
         if (roll_for_accident(2))
         {
-            to_chat(our_guy, span_warning(I18n.T("You are completely shocked by this turn of events!")));
-            to_chat(our_guy, span_userdanger(I18n.T("You clutch at your heart!")));
+            to_chat(our_guy, span_warning(I18n.T(Tx.you_are_completely_shocked_by_this_turn)));
+            to_chat(our_guy, span_userdanger(I18n.T(Tx.you_clutch_at_your_heart)));
             if (our_guy is mob_living_carbon carbon_guy)
                 carbon_guy.set_heartattack(status: TRUE);
         }
@@ -416,8 +417,8 @@ public partial class datum_component_omen : datum_component
 
         playsound(our_guy, Dm.resource("sound/effects/tableheadsmash.ogg"), 90, TRUE);
         our_guy.visible_message(
-            span_danger(I18n.T("[] hits [] head really badly falling down!", our_guy, our_guy.p_their())),
-            span_userdanger(I18n.T("You hit your head really badly falling down!")));
+            span_danger(I18n.T(Tx.hits_head_really_badly_falling_down, our_guy, our_guy.p_their())),
+            span_userdanger(I18n.T(Tx.you_hit_your_head_really_badly_falling)));
         Waiting.NoSleep(our_guy.apply_damage(75 * damage_mod, BRUTE, BODY_ZONE_HEAD, attacking_item: "slipping"));
         Waiting.NoSleep(our_guy.apply_damage(100 * damage_mod, BRAIN));
         consume_omen();
@@ -432,7 +433,7 @@ public partial class datum_component_omen : datum_component
             return;
 
         playsound(our_guy, Dm.resource("sound/effects/pray_chaplain.ogg"), 40, TRUE);
-        to_chat(our_guy, span_green(I18n.T("You feel fantastic!")));
+        to_chat(our_guy, span_green(I18n.T(Tx.you_feel_fantastic)));
         qdel(this);
     }
 

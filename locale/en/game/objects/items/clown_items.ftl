@@ -1,0 +1,13 @@
+solemnly-points-at-temple-it-looks-like = { $a1 } solemnly points { $a2 } at { $a3 } temple! It looks like { $a4 } trying to commit suicide!
+it-looks-like-it-just-came-out = It looks like it just came out of the package.
+theres-just-a-tiny-bit-left-of = There's just a tiny bit left of what it used to be, you're not sure it'll last much longer.
+its-dissolved-quite-a-bit-but-theres = It's dissolved quite a bit, but there's still some life to it.
+its-past-its-prime-but-its-definitely = It's past its prime, but it's definitely still good.
+its-started-to-get-a-little-smaller = It's started to get a little smaller than it used to be, but it'll definitely still last for a while.
+its-seen-some-light-use-but-its = It's seen some light use, but it's still pretty fresh.
+ffffffffffffffffuuuuuuudge = ;FFFFFFFFFFFFFFFFUUUUUUUDGE!!
+lifts-to-mouth-and-gnaws-on-it = { $a1 } lifts { $a2 } to { $a3 } mouth and gnaws on it furiously, producing a thick froth! { $a4 }'ll never get that BB gun now!
+crumbles-into-tiny-bits = { $a1 } crumbles into tiny bits!
+has-ran-out-of-chemicals-head-to = { $a1 } has ran out of chemicals! Head to a recharger to refill it.
+is-using-to-scrub-themselves-from-the = { $a1 } is using { $a2 } to scrub themselves from the timeline! It looks like { $a3 } trying to commit suicide!
+a-sacred-weapon-of-the-higher-castes = A sacred weapon of the higher castes from the clown planet, used to strike fear into the hearts of their foes. Wield it with care.

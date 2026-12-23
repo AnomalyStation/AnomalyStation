@@ -1,0 +1,12 @@
+its-access-panel-is-smoking-slightly = Its access panel is smoking slightly.
+the-could-be-out = The { $a1 } could be { $a2 } out.
+airlock-electronics = airlock electronics
+levered = levered
+you-need-to-open-the-door-to = You need to open the door to access the maintenance panel!
+you-the-maintenance-panel = You { $a1 } the maintenance panel.
+removes-the-electronics-from = { $a1 } removes the electronics from \the { $a2 }.
+you-start-to-remove-electronics-from = You start to remove electronics from \the { $a1 }...
+you-discard-the-damaged-electronics = You discard the damaged electronics.
+you-remove-the-airlock-electronics = You remove the airlock electronics.
+cannot-pry-open = cannot pry open!
+the-doors-motors-resist-your-efforts-to = The door's motors resist your efforts to force it!

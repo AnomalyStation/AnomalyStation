@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_apc_frame;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,19 +24,19 @@ public partial class obj_item_wallframe_apc : obj_item_wallframe
         area A = get_area(user) as area;
         if (Dm.truthy(A.apc))
         {
-            to_chat(user, span_warning(I18n.T("This area already has an APC!")));
+            to_chat(user, span_warning(I18n.T(Tx.this_area_already_has_an_apc)));
             return FALSE; //only one APC per area
         }
         if (!Dm.truthy(A.requires_power) || Dm.truthy(A.always_unpowered))
         {
-            to_chat(user, span_warning(I18n.T("You cannot place [] in this area!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cannot_place_in_this_area, this)));
             return FALSE; //can't place apcs in areas with no power requirement
         }
         foreach (obj_machinery_power_terminal E in Dm.each<obj_machinery_power_terminal>(T))
         {
             if (Dm.truthy(E.master))
             {
-                to_chat(user, span_warning(I18n.T("There is another network terminal here!")));
+                to_chat(user, span_warning(I18n.T(Tx.there_is_another_network_terminal_here)));
                 return FALSE;
             }
         }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_stacks_tiles_tile_types;
 
 namespace Anomaly.Core.Tg;
 
@@ -54,24 +55,24 @@ public partial class obj_item_stack_tile : obj_item_stack
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(tile_reskin_types) || Dm.truthy(tile_rotate_dirs))
-            Dm.append(ref dot, span_notice(I18n.T("Use while in your hand to change what type of [] you want.", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.use_while_in_your_hand_to_change, this)));
         if (Dm.truthy(throwforce) && !Dm.truthy(is_cyborg)) //do not want to divide by zero or show the message to borgs who can't throw
         {
             string damage_value = null;
             float sw__1 = ceil(MAX_LIVING_HEALTH / throwforce); //throws to crit a human
             if (Dm.in_to(sw__1, 1, 3))
-                damage_value = I18n.T("superb");
+                damage_value = I18n.T(Tx.superb);
             else if (Dm.in_to(sw__1, 4, 6))
-                damage_value = I18n.T("great");
+                damage_value = I18n.T(Tx.great);
             else if (Dm.in_to(sw__1, 7, 9))
-                damage_value = I18n.T("good");
+                damage_value = I18n.T(Tx.good);
             else if (Dm.in_to(sw__1, 10, 12))
-                damage_value = I18n.T("fairly decent");
+                damage_value = I18n.T(Tx.fairly_decent);
             else if (Dm.in_to(sw__1, 13, 15))
-                damage_value = I18n.T("mediocre");
+                damage_value = I18n.T(Tx.mediocre);
             if (!Dm.truthy(damage_value))
                 return dot;
-            Dm.append(ref dot, span_notice(I18n.T("Those could work as a [] throwing weapon.", damage_value)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.those_could_work_as_a_throwing_weapon, damage_value)));
         }
         return dot;
     }

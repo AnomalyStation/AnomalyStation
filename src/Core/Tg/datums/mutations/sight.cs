@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_mutations_sight;
 
 namespace Anomaly.Core.Tg;
 
@@ -114,7 +115,7 @@ public partial class datum_action_cooldown_spell_thermal_vision : datum_action_c
         mob_living cast_on = target as mob_living;
         object dot = await base.cast(target);
         ADD_TRAIT(cast_on, TRAIT_THERMAL_VISION, GENETIC_MUTATION);
-        to_chat(cast_on, span_info(I18n.T("You focus your eyes intensely, as your vision becomes filled with heat signatures.")));
+        to_chat(cast_on, span_info(I18n.T(Tx.you_focus_your_eyes_intensely_as_your)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(deactivate), cast_on), thermal_duration, file: "code/datums/mutations/sight.dm", line: 95);
         return dot;
     }
@@ -126,7 +127,7 @@ public partial class datum_action_cooldown_spell_thermal_vision : datum_action_c
             return;
 
         REMOVE_TRAIT(cast_on, TRAIT_THERMAL_VISION, GENETIC_MUTATION);
-        to_chat(cast_on, span_info(I18n.T("You blink a few times, your vision returning to normal as a dull pain settles in your eyes.")));
+        to_chat(cast_on, span_info(I18n.T(Tx.you_blink_a_few_times_your_vision)));
 
         if (iscarbon(cast_on))
         {
@@ -192,7 +193,7 @@ public partial class datum_mutation_laser_eyes : datum_mutation
     {
         if (!Dm.truthy(source.combat_mode))
             return;
-        to_chat(source, span_warning(I18n.T("You shoot with your laser eyes!")));
+        to_chat(source, span_warning(I18n.T(Tx.you_shoot_with_your_laser_eyes)));
         source.changeNext_move(CLICK_CD_RANGE);
         Waiting.NoSleep(source.newtonian_move(get_angle(source, target)));
         obj_projectile_beam_laser_laser_eyes LE = Dm.@new<obj_projectile_beam_laser_laser_eyes>(source.loc);

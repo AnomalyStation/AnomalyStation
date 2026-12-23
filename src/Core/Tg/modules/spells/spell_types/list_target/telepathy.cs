@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_list_target_telepathy;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,13 +23,13 @@ public partial class datum_action_cooldown_spell_list_target_telepathy : datum_a
         if (Dm.truthy(Dm.bitand(dot, SPELL_CANCEL_CAST)))
             return dot;
 
-        message = await tgui_input_text(owner, I18n.T("What do you wish to whisper to []?", cast_on), Dm.text("[]", this), max_length: MAX_MESSAGE_LEN);
+        message = await tgui_input_text(owner, I18n.T(Tx.what_do_you_wish_to_whisper_to, cast_on), Dm.text("[]", this), max_length: MAX_MESSAGE_LEN);
         if (QDELETED(this) || QDELETED(owner) || QDELETED(cast_on) || !Dm.truthy(await can_cast_spell()))
             return Dm.bitor(dot, SPELL_CANCEL_CAST);
 
         if (get_dist(cast_on, owner) > target_radius)
         {
-            owner.balloon_alert(owner as mob, I18n.T("they're too far!"));
+            owner.balloon_alert(owner as mob, I18n.T(Tx.theyre_too_far));
             return Dm.bitor(dot, SPELL_CANCEL_CAST);
         }
 
@@ -51,17 +52,17 @@ public partial class datum_action_cooldown_spell_list_target_telepathy : datum_a
         string formatted_message = Dm.text("<span class='[]'>[]</span>", telepathy_span, message);
         string failure_message_for_ghosts = "";
 
-        to_chat(owner, Dm.text("<span class='[]'>[]</span> []", bold_telepathy_span, I18n.T("You transmit to []:", target), formatted_message));
+        to_chat(owner, Dm.text("<span class='[]'>[]</span> []", bold_telepathy_span, I18n.T(Tx.you_transmit_to, target), formatted_message));
         if (!Dm.truthy(target.can_block_magic(antimagic_flags, charge_cost: 0))) // hear no evil
         {
-            target.balloon_alert(target, I18n.T("you hear a voice"));
-            to_chat(target, Dm.text("<span class='[]'>[]</span> []", bold_telepathy_span, I18n.T("You hear a voice in your head..."), formatted_message));
+            target.balloon_alert(target, I18n.T(Tx.you_hear_a_voice));
+            to_chat(target, Dm.text("<span class='[]'>[]</span> []", bold_telepathy_span, I18n.T(Tx.you_hear_a_voice_in_your_head), formatted_message));
         }
         else
         {
-            owner.balloon_alert(owner as mob, I18n.T("transmission blocked!"));
-            to_chat(owner, span_warning(I18n.T("Something has blocked your transmission!")));
-            failure_message_for_ghosts = Dm.text("<span class='[]'>[]</span>", bold_telepathy_span, I18n.T(" (blocked by antimagic)"));
+            owner.balloon_alert(owner as mob, I18n.T(Tx.transmission_blocked));
+            to_chat(owner, span_warning(I18n.T(Tx.something_has_blocked_your_transmission)));
+            failure_message_for_ghosts = Dm.text("<span class='[]'>[]</span>", bold_telepathy_span, I18n.T(Tx.blocked_by_antimagic));
         }
 
         foreach (mob_dead ghost in Dm.each<mob_dead>(GLOB.dead_mob_list))

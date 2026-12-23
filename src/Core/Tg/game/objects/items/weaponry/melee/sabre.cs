@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_weaponry_melee_sabre;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,8 +50,8 @@ public partial class obj_item_melee_sabre : obj_item_melee
     public virtual void bane_message(mob_living target = null, mob_living attacker = null)
     {
         target.visible_message(
-            span_warning(I18n.T("[] tears through [] with unnatural ease!", this, target)),
-            span_boldwarning(I18n.T("As [] tears into your body, you feel the weight of authority collapse into your wounds!", this)));
+            span_warning(I18n.T(Tx.tears_through_with_unnatural_ease, this, target)),
+            span_boldwarning(I18n.T(Tx.as_tears_into_your_body_you_feel, this)));
         Waiting.Detach(target.emote("scream"));
     }
 
@@ -82,7 +83,7 @@ public partial class obj_item_melee_sabre : obj_item_melee
     // tg: code/game/objects/items/weaponry/melee/sabre.dm:66
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is trying to cut off all [] limbs with []! it looks like [] trying to commit suicide!", user, user.p_their(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_trying_to_cut_off_all_limbs, user, user.p_their(), this, user.p_theyre())));
         float i = 0;
         ADD_TRAIT(this, TRAIT_NODROP, SABRE_SUICIDE_TRAIT);
         if (user is mob_living_carbon Cuser)

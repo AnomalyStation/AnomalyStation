@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha_equipment_weapons_weapons;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon : obj_item_mech
         await bay.detach();
         await bay.forceMove(this); //for later detaching
         await attach(mech, attach_right);
-        user.visible_message(span_notice(I18n.T("[] inserts something into [].", user, this)), span_notice(I18n.T("You attach the [] into the concealed weapon bay.", Dm.initial(this, "name"))));
+        user.visible_message(span_notice(I18n.T(Tx.inserts_something_into, user, this)), span_notice(I18n.T(Tx.you_attach_the_into_the_concealed_weapon, Dm.initial(this, "name"))));
         return TRUE;
     }
 
@@ -105,7 +106,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_energy_thermal_
         {
             if (istype(thegun, typeof(obj_item_mecha_parts_mecha_equipment_weapon_energy_thermal_cryo)))
             {
-                to_chat(user, span_warning(I18n.T("[] already has [] installed!", themech, thegun)));
+                to_chat(user, span_warning(I18n.T(Tx.already_has_installed, themech, thegun)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (istype(thegun, typeof(obj_item_mecha_parts_mecha_equipment_weapon_energy_thermal_inferno)))
@@ -135,7 +136,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_energy_thermal_
         {
             if (istype(thegun, typeof(obj_item_mecha_parts_mecha_equipment_weapon_energy_thermal_inferno)))
             {
-                to_chat(user, span_warning(I18n.T("[] already has [] installed!", themech, thegun)));
+                to_chat(user, span_warning(I18n.T(Tx.already_has_installed, themech, thegun)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (istype(thegun, typeof(obj_item_mecha_parts_mecha_equipment_weapon_energy_thermal_cryo)))
@@ -354,9 +355,9 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launc
         {
             harmful = Dm.truthy(harmful) ? 0 : 1;
             if (Dm.truthy(harmful))
-                to_chat(usr, Dm.text("[][]", icon2html(this, usr), span_warning(I18n.T("Lethal Fisting Enabled."))));
+                to_chat(usr, Dm.text("[][]", icon2html(this, usr), span_warning(I18n.T(Tx.lethal_fisting_enabled))));
             else
-                to_chat(usr, Dm.text("[][]", icon2html(this, usr), span_warning(I18n.T("Lethal Fisting Disabled."))));
+                to_chat(usr, Dm.text("[][]", icon2html(this, usr), span_warning(I18n.T(Tx.lethal_fisting_disabled))));
             return TRUE;
         }
         return dot;
@@ -438,23 +439,23 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_paddy_claw : ob
             mob_living mobtarget = target as mob_living;
             if (Dm.eq(mobtarget.move_resist, MOVE_FORCE_OVERPOWERING)) //No megafauna or bolted AIs, please.
             {
-                balloon_alert(source, I18n.T("too strong!"));
+                balloon_alert(source, I18n.T(Tx.too_strong));
                 return dot;
             }
             if (secmech.cargo_hold.contents.Count >= Dm.num(secmech.cargo_hold.cargo_capacity))
             {
-                balloon_alert(source, I18n.T("no room!"));
+                balloon_alert(source, I18n.T(Tx.no_room));
                 return dot;
             }
 
             playsound(chassis, clampsound, 50, FALSE, -6);
-            mobtarget.visible_message(span_notice(I18n.T("[] lifts [] into its internal holding cell.", chassis, mobtarget)), span_userdanger(I18n.T("[] grips you with [] and prepares to load you into []!", chassis, this, secmech.cargo_hold)));
+            mobtarget.visible_message(span_notice(I18n.T(Tx.lifts_into_its_internal_holding_cell, chassis, mobtarget)), span_userdanger(I18n.T(Tx.grips_you_with_and_prepares_to_load, chassis, this, secmech.cargo_hold)));
             if (!Dm.truthy(await do_after_cooldown(mobtarget, source, flags: Dm.bitor(MECH_DO_AFTER_DIR_CHANGE_FLAG, MECH_DO_AFTER_ADJACENCY_FLAG))))
                 return dot;
             await mobtarget.forceMove(secmech.cargo_hold);
             log_message(Dm.text("Loaded []. Cargo compartment capacity: []", mobtarget, secmech.cargo_hold.cargo_capacity - secmech.cargo_hold.contents.len), LOG_MECHA);
-            to_chat(source, Dm.text("[][]", icon2html(this, source), span_notice(I18n.T("[] successfully loaded.", mobtarget))));
-            to_chat(mobtarget, span_warning(I18n.T("You have been moved into []. You can attempt to resist out if you wish.", secmech.cargo_hold)));
+            to_chat(source, Dm.text("[][]", icon2html(this, source), span_notice(I18n.T(Tx.successfully_loaded, mobtarget))));
+            to_chat(mobtarget, span_warning(I18n.T(Tx.you_have_been_moved_into_you_can, secmech.cargo_hold)));
             if (Dm.truthy(autocuff) && iscarbon(target))
             {
                 mob_living_carbon carbontarget = target as mob_living_carbon;

@@ -1,0 +1,13 @@
+it-has-electromagnetic-interference-shie = It has electromagnetic interference shielding installed.
+it-can-be-shielded-against-electromagnet = It can be shielded against electromagnetic interference with some <b>plasma</b>.
+it-has-an-x-ray-photodiode-installed = It has an X-ray photodiode installed.
+it-can-be-upgraded-with-an-x = It can be upgraded with an X-ray photodiode with an <b>analyzer</b>.
+it-has-a-proximity-sensor-installed = It has a proximity sensor installed.
+it-can-be-upgraded-with-a-proximity = It can be upgraded with a <b>proximity sensor</b>.
+its-currently-deactivated = It's currently deactivated.
+youll-need-to-open-its-maintenance-panel = You'll need to open its maintenance panel with a <b>screwdriver</b> to turn it back on.
+its-maintenance-panel-is-currently-open = Its maintenance panel is currently open.
+it-can-reactivated-with-wirecutters = It can reactivated with <b>wirecutters</b>.
+text = { $a1 } { $a2 } { $a3 }!
+text-2 = \The { $a1 } { $a2 }!
+the-screen-bursts-into-static = The screen bursts into static!

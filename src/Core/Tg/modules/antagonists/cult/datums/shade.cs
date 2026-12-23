@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_cult_datums_shade;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,13 +20,13 @@ public partial class datum_antagonist_cult_shade : datum_antagonist_cult
     {
         if (release_time == null)
         {
-            to_chat(owner.current, span_alert(I18n.T("You cannot invoke runes from inside of a soulstone!")));
+            to_chat(owner.current, span_alert(I18n.T(Tx.you_cannot_invoke_runes_from_inside_of)));
             return FALSE;
         }
 
         if (Dm.num(release_time) + Dm.num(invoke_delay) > world.time)
         {
-            to_chat(owner.current, span_alert(I18n.T("You haven't gathered enough power to invoke runes yet. You need to remain out of your soulstone for a while longer!")));
+            to_chat(owner.current, span_alert(I18n.T(Tx.you_havent_gathered_enough_power_to_invo)));
             return FALSE;
         }
         return TRUE;

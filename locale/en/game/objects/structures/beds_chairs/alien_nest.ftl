@@ -1,0 +1,17 @@
+lays-down-on-wrapping-self-in-a = { $a1 } lays down on { $a2 }, wrapping { $a3 }self in a thick, sticky resin.
+you-lay-down-on-wrapping-yourself-in = You lay down on { $a1 }, wrapping yourself in a thick, sticky resin.
+lays-down-on-wrapping-in-a-thick = { $a1 } lays { $a2 } down on { $a3 }, wrapping { $a4 } in a thick, sticky resin.
+lays-you-down-on-wrapping-you-in = { $a1 } lays you down on { $a2 }, wrapping you in a thick, sticky resin.
+pulls-self-free-from-the-sticky-nest = { $a1 } pulls { $a2 }self free from the sticky nest!
+you-pull-yourself-free-from-the-sticky = You pull yourself free from the sticky nest!
+pulls-free-from-the-sticky-nest = { $a1 } pulls { $a2 } free from the sticky nest!
+pulls-you-free-from-the-sticky-nest = { $a1 } pulls you free from the sticky nest!
+pulls-you-free-from-the-gelatinous-resin = { $a1 } pulls you free from the gelatinous resin.
+you-hear-squelching = You hear squelching...
+struggles-to-break-free-from-the-gelatin = { $a1 } struggles to break free from the gelatinous resin!
+you-struggle-to-break-free-from-the = You struggle to break free from the gelatinous resin... (Stay still for about a minute and a half.)
+you-fail-to-unbuckle-yourself = You fail to unbuckle yourself!
+breaks-free-from-the-gelatinous-resin = { $a1 } breaks free from the gelatinous resin!
+you-break-free-from-the-gelatinous-resin = You break free from the gelatinous resin!
+secretes-a-thick-vile-goo-securing-into = { $a1 } secretes a thick vile goo, securing { $a2 } into { $a3 }!
+drenches-you-in-a-foul-smelling-resin = { $a1 } drenches you in a foul-smelling resin, trapping you in { $a2 }!

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_aoe_spell_sacred_flame;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class datum_action_cooldown_spell_aoe_sacred_flame : datum_action
         await living_victim.adjust_fire_stacks(firestacks_to_give);
         // Let people who got afflicted know they're suddenly a matchstick, but skip the caster.
         if (victim != caster)
-            to_chat(victim, span_warning(I18n.T("You suddenly feel very flammable.")));
+            to_chat(victim, span_warning(I18n.T(Tx.you_suddenly_feel_very_flammable)));
     }
 
     // tg: code/modules/spells/spell_types/aoe_spell/sacred_flame.dm:36
@@ -39,7 +40,7 @@ public partial class datum_action_cooldown_spell_aoe_sacred_flame : datum_action
     {
         object dot = await base.cast(cast_on);
         ((mob_living)cast_on).ignite_mob();
-        to_chat(cast_on, span_danger(I18n.T("You feel a roaring flame build up inside you!")));
+        to_chat(cast_on, span_danger(I18n.T(Tx.you_feel_a_roaring_flame_build_up)));
         return dot;
     }
 }

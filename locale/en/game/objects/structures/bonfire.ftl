@@ -1,0 +1,9 @@
+what-would-you-like-to-construct = What would you like to construct?
+bonfire = Bonfire
+stake = Stake
+grill = Grill
+you-add-a-rod-to = You add a rod to \the { $a1 }.
+you-add-a-grill-to = You add a grill to \the { $a1 }.
+you-need-to-extinguish-before-removing-t = You need to extinguish { $a1 } before removing the logs!
+runs-over-starting-its-fire = { $a1 } runs over { $a2 }, starting its fire!
+s-fire-spreads-to-setting-it-ablaze = { $a1 }'s fire spreads to { $a2 }, setting it ablaze!

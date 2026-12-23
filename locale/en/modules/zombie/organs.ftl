@@ -1,0 +1,10 @@
+inside-the-head-is-a-disgusting-black = Inside the head is a disgusting black web of pus and viscera, bound tightly around the brain like some biological harness.
+you-feel-sick = You feel sick...
+you-can-feel-your-heart-stopping-but = You can feel your heart stopping, but something isn't right... life has not abandoned your broken form. You can only feel a deep and immutable hunger that not even death can stop, you will rise again!
+suddenly-convulses-as-gain-a-ravenous-hu = { $a1 } suddenly convulses, as { $a2 }{ $a3 } gain a ravenous hunger in { $a4 } eyes!
+stagger-to-feet-and = {" "}stagger to { $a1 } feet and
+do-you-want-to-be-a = Do you want to be a { $a1 }?
+mindless-zombie = mindless zombie
+zombie = zombie
+you-hunger = You HUNGER!
+you-are-now-a-zombie-do-not = You are now a zombie! Do not seek to be cured, do not help any non-zombies in any way, do not harm your zombie brethren and spread the disease by killing others. You are a creature of hunger and violence.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_netpod_tools;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,13 +33,13 @@ public partial class obj_machinery_netpod : obj_machinery
         await DmTask.CompletedTask;
         if (occupant != null)
         {
-            balloon_alert(user, I18n.T("in use!"));
+            balloon_alert(user, I18n.T(Tx.in_use));
             return ITEM_INTERACT_SUCCESS;
         }
 
         if (Dm.truthy(state_open))
         {
-            balloon_alert(user, I18n.T("close it first!"));
+            balloon_alert(user, I18n.T(Tx.close_it_first));
             return ITEM_INTERACT_SUCCESS;
         }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_status_effects_dreams;
 
 namespace Anomaly.Core.Tg;
 
@@ -119,8 +120,8 @@ public partial class datum_dream_heretic
     public override object GenerateDream(mob_living_carbon dreamer = null)
     {
         DmList dot = Dm.list();
-        Dm.append(dot, I18n.T("you wander through the forest of Mansus"));
-        Dm.append(dot, I18n.T("there is a ") + Dm.str(pick(I18n.T("pond"), I18n.T("well"), I18n.T("lake"), I18n.T("puddle"), I18n.T("stream"), I18n.T("spring"), I18n.T("brook"), I18n.T("marsh"))));
+        Dm.append(dot, I18n.T(Tx.you_wander_through_the_forest_of_mansus));
+        Dm.append(dot, I18n.T(Tx.there_is_a) + Dm.str(pick(I18n.T(Tx.pond), I18n.T(Tx.well), I18n.T(Tx.lake), I18n.T(Tx.puddle), I18n.T(Tx.stream), I18n.T(Tx.spring), I18n.T(Tx.brook), I18n.T(Tx.marsh))));
 
         if (allowed_typecaches_by_root_type == null)
         {
@@ -138,7 +139,7 @@ public partial class datum_dream_heretic
             {
                 if (!something_found)
                 {
-                    Dm.append(dot, I18n.T("its waters reflect"));
+                    Dm.append(dot, I18n.T(Tx.its_waters_reflect));
                     something_found = true;
                 }
                 var found_object = pick(filtered_objects) as obj;
@@ -146,10 +147,10 @@ public partial class datum_dream_heretic
             }
         }
         if (!something_found)
-            Dm.append(dot, pick(I18n.T("it's pitch black"), I18n.T("ihe reflections are vague"), I18n.T("you stroll aimlessly")));
+            Dm.append(dot, pick(I18n.T(Tx.its_pitch_black), I18n.T(Tx.ihe_reflections_are_vague), I18n.T(Tx.you_stroll_aimlessly)));
         else
-            Dm.append(dot, I18n.T("the images fade in the ripples"));
-        Dm.append(dot, I18n.T("you feel exhausted"));
+            Dm.append(dot, I18n.T(Tx.the_images_fade_in_the_ripples));
+        Dm.append(dot, I18n.T(Tx.you_feel_exhausted));
         return dot;
     }
 }

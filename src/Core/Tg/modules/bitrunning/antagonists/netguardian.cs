@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_antagonists_netguardian;
 
 namespace Anomaly.Core.Tg;
 
@@ -62,7 +63,7 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_rapid_
     {
         mob_living player = owner as mob_living;
         playsound(player, Dm.resource("sound/vehicles/mecha/skyfall_power_up.ogg"), 120);
-        await player.say(I18n.T("target acquired."), "machine");
+        await player.say(I18n.T(Tx.target_acquired), "machine");
 
         object overlay_icon = Dm.resource("icons/mob/nonhuman-player/netguardian.dmi");
         DmList overlays = Dm.list();
@@ -74,7 +75,7 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_rapid_
         StartCooldown();
         if (!Dm.truthy(await do_after(player, 1.5f * SECONDS)))
         {
-            player.balloon_alert(player, I18n.T("cancelled"));
+            player.balloon_alert(player, I18n.T(Tx.cancelled));
             StartCooldown(cooldown_time * 0.2f);
             player.cut_overlay(overlays);
             return TRUE;

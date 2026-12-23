@@ -1,0 +1,12 @@
+is-killing-self-with-it-looks-like = { $a1 } is killing { $a2 }self with { $a3 }! It looks like { $a4 } trying to get closer to god!
+parries-with = { $a1 } parries { $a2 } with { $a3 }!
+is-trying-to-impale-self-with-it = { $a1 } is trying to impale { $a2 }self with { $a3 }! It might be a suicide attempt if it weren't so HOLY.
+you-try-to-impale-yourself-with-but = You try to impale yourself with { $a1 }, but it's TOO HOLY...
+takes-the-place-of-your-arm = { $a1 } takes the place of your arm!
+as-you-lay-your-hands-on-it = As you lay your hands on { $a1 }, it latches onto your arm!
+your-pride-reflects-on-victim = Your pride reflects on %VICTIM.
+you-feel-insecure-taking-on-attackers-bu = You feel insecure, taking on %ATTACKER's burden.
+is-killing-self-with-it-looks-like-2 = { $a1 } is killing { $a2 }self with { $a3 }! It looks like { $a4 } trying to get further from god!
+you-are-blessed-by-carp-sie-wild = You are blessed by Carp-Sie. Wild space carp will no longer attack you.
+sneak-attack-avoided = sneak attack avoided!
+sneak-attack = sneak attack!

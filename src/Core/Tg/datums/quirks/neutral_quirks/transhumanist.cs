@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_neutral_quirks_transhumanist;
 
 namespace Anomaly.Core.Tg;
 
@@ -202,11 +203,11 @@ public partial class datum_quirk_transhumanist : datum_quirk
         if (!Dm.truthy(slot_string))
             return DmTask.CompletedTask;
         if (isbodypart(old_part))
-            to_chat(quirk_holder, span_bolddanger(I18n.T("Your [] has been replaced with a robotic limb. You need to use a welding tool and cables to repair it, instead of sutures and regenerative meshes.", slot_string)));
+            to_chat(quirk_holder, span_bolddanger(I18n.T(Tx.your_has_been_replaced_with_a_robotic, slot_string)));
         else if (Dm.eq(old_part.name, "eyes"))
-            to_chat(quirk_holder, span_bolddanger(I18n.T("You replaced your eyes with flashlights, not cameras. You can't see a thing!")));
+            to_chat(quirk_holder, span_bolddanger(I18n.T(Tx.you_replaced_your_eyes_with_flashlights)));
         else if (isorgan(old_part))
-            to_chat(quirk_holder, span_bolddanger(I18n.T("Your [] brings you one step closer to silicon perfection, but you feel you're not quite there yet.", slot_string)));
+            to_chat(quirk_holder, span_bolddanger(I18n.T(Tx.your_brings_you_one_step_closer_to, slot_string)));
         return DmTask.CompletedTask;
     }
 

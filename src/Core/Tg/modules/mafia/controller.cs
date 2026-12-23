@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mafia_controller;
 
 namespace Anomaly.Core.Tg;
 
@@ -149,7 +150,7 @@ public partial class datum_mafia_controller : datum
                 Dm.append(ref living_roles, new_role);
             }
             Type role_type = rtype as Type;
-            Dm.append(ref current_setup_text, I18n.T("[] x[]", Dm.initial(role_type, (datum_mafia_role r) => r.name), (setup_list as DmList)[role_type]));
+            Dm.append(ref current_setup_text, I18n.T(Tx.x, Dm.initial(role_type, (datum_mafia_role r) => r.name), (setup_list as DmList)[role_type]));
         }
         DmList spawnpoints = landmarks.Copy();
         foreach (datum_mafia_role role in Dm.each_cast<datum_mafia_role>(all_roles))
@@ -200,8 +201,8 @@ public partial class datum_mafia_controller : datum
         if (Dm.truthy(SSdcs._listen_lookup?[COMSIG_MAFIA_GAME_START]))
             SSdcs._SendSignal(COMSIG_MAFIA_GAME_START, Dm.list(SSdcs, this));
         await start_day(can_vote: FALSE);
-        send_message(span_notice(I18n.T("<b>The selected map is []!</b></br> []", current_map.name, current_map.description)));
-        send_message(I18n.T("<b>Day [] started! There is no voting on the first day. Say hello to everybody!</b>", turn));
+        send_message(span_notice(I18n.T(Tx.the_selected_map_is, current_map.name, current_map.description)));
+        send_message(I18n.T(Tx.day_started_there_is_no_voting_on, turn));
         next_phase_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(check_trial), FALSE), FIRST_DAY_PERIOD_LENGTH / time_speedup, TIMER_STOPPABLE, file: "code/modules/mafia/controller.dm", line: 207); //no voting period = no votes = instant night
         foreach (datum_mafia_role roles in Dm.each_cast<datum_mafia_role>(all_roles))
         {
@@ -232,13 +233,13 @@ public partial class datum_mafia_controller : datum
             if (length(living_roles) < length(all_roles) / 2f)
             {
                 time_speedup = MAFIA_SPEEDUP_INCREASE;
-                send_message(I18n.T("<span class='bold notice'>With only [] living players left, the game timers have been sped up.</span>", length(living_roles)));
+                send_message(I18n.T(Tx.with_only_living_players_left_the_game, length(living_roles)));
             }
         }
 
         if (Dm.truthy(can_vote))
         {
-            send_message(I18n.T("<b>Day [] started! Voting will start in 1 minute.</b>", turn));
+            send_message(I18n.T(Tx.day_started_voting_will_start_in_1, turn));
             next_phase_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(start_voting_phase)), DAY_PERIOD_LENGTH / time_speedup, TIMER_STOPPABLE, file: "code/modules/mafia/controller.dm", line: 236);
         }
     }
@@ -251,7 +252,7 @@ public partial class datum_mafia_controller : datum
     {
         phase = MAFIA_PHASE_VOTING;
         next_phase_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(check_trial), TRUE), VOTING_PERIOD_LENGTH / time_speedup, TIMER_STOPPABLE, file: "code/modules/mafia/controller.dm", line: 246); //be verbose!
-        send_message(I18n.T("<b>Voting started! Vote for who you want to see on trial today.</b>"));
+        send_message(I18n.T(Tx.voting_started_vote_for_who_you_want));
     }
 
     /**
@@ -276,7 +277,7 @@ public partial class datum_mafia_controller : datum
             {
                 if (voters == loser)
                     continue;
-                voters.mafia_alert.update_text(I18n.T("[] wins the day vote, Listen to their defense and vote INNOCENT or GUILTY!", loser.body.real_name));
+                voters.mafia_alert.update_text(I18n.T(Tx.wins_the_day_vote_listen_to_their, loser.body.real_name));
                 Dm.append(ref judgement_abstain_votes, voters);
             }
 
@@ -290,7 +291,7 @@ public partial class datum_mafia_controller : datum
         {
             lockdown();
             if (Dm.truthy(verbose))
-                send_message(I18n.T("<b>Not enough people have voted to put someone on trial, nobody will be lynched today.</b>"));
+                send_message(I18n.T(Tx.not_enough_people_have_voted_to_put));
         }
     }
 
@@ -301,31 +302,31 @@ public partial class datum_mafia_controller : datum
     public virtual async DmTask lynch()
     {
         foreach (datum_mafia_role role in Dm.each_cast<datum_mafia_role>(judgement_abstain_votes))
-            send_message(span_comradio(I18n.T("[] abstained.", role.body.real_name)));
+            send_message(span_comradio(I18n.T(Tx.abstained, role.body.real_name)));
 
         object total_innocent_votes = null;
         foreach (datum_mafia_role role in Dm.each_cast<datum_mafia_role>(judgement_innocent_votes))
         {
-            send_message(span_green(I18n.T("[] voted innocent.", role.body.real_name)));
+            send_message(span_green(I18n.T(Tx.voted_innocent, role.body.real_name)));
             total_innocent_votes = Dm.add(total_innocent_votes, role.vote_power);
         }
 
         object total_guilty_votes = null;
         foreach (datum_mafia_role role in Dm.each_cast<datum_mafia_role>(judgement_guilty_votes))
         {
-            send_message(span_red(I18n.T("[] voted guilty.", role.body.real_name)));
+            send_message(span_red(I18n.T(Tx.voted_guilty, role.body.real_name)));
             total_guilty_votes = Dm.add(total_guilty_votes, role.vote_power);
         }
 
         if (Dm.num(total_guilty_votes) > Dm.num(total_innocent_votes)) //strictly need majority guilty to lynch
         {
-            send_message(span_red(I18n.T("<b>Guilty wins majority, [] has been lynched.</b>", on_trial.body.real_name)));
+            send_message(span_red(I18n.T(Tx.guilty_wins_majority_has_been_lynched, on_trial.body.real_name)));
             await on_trial.kill(this, lynch: TRUE);
             next_phase_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(send_home), on_trial), LYNCH_PERIOD_LENGTH / time_speedup, TIMER_STOPPABLE, file: "code/modules/mafia/controller.dm", line: 313);
         }
         else
         {
-            send_message(span_green(I18n.T("<b>Innocent wins majority, [] has been spared.</b>", on_trial.body.real_name)));
+            send_message(span_green(I18n.T(Tx.innocent_wins_majority_has_been_spared, on_trial.body.real_name)));
             await on_trial.body.forceMove(get_turf(on_trial.assigned_landmark));
         }
         on_trial = null;
@@ -392,17 +393,17 @@ public partial class datum_mafia_controller : datum
 
         if (length(living_mafia) + length(living_town) <= 0)
         {
-            victory_message = I18n.T("Draw!</span>"); //this is in-case no neutrals won, but there's no town/mafia left.
+            victory_message = I18n.T(Tx.draw); //this is in-case no neutrals won, but there's no town/mafia left.
             foreach (datum_mafia_role solo in Dm.each_cast<datum_mafia_role>(neutral_killers))
             {
-                victory_message = I18n.T("[] VICTORY!</span>", uppertext(solo.name));
+                victory_message = I18n.T(Tx.victory, uppertext(solo.name));
                 if (!Dm.truthy(early_start))
                     award_role(solo.winner_award, solo);
             }
         }
         else if (!Dm.truthy(length(living_mafia)) && !Dm.truthy(length(neutral_killers)))
         {
-            victory_message = I18n.T("TOWN VICTORY!</span>");
+            victory_message = I18n.T(Tx.town_victory);
             if (!Dm.truthy(early_start))
             {
                 foreach (datum_mafia_role townie in Dm.each_cast<datum_mafia_role>(living_town))
@@ -411,7 +412,7 @@ public partial class datum_mafia_controller : datum
         }
         else if (length(living_mafia) >= anti_mafia_power && !town_can_kill && !Dm.truthy(length(neutral_killers)))
         {
-            victory_message = I18n.T("MAFIA VICTORY!</span>");
+            victory_message = I18n.T(Tx.mafia_victory);
             if (!Dm.truthy(early_start))
             {
                 foreach (datum_mafia_role changeling in Dm.each_cast<datum_mafia_role>(living_mafia))
@@ -506,7 +507,7 @@ public partial class datum_mafia_controller : datum
     public virtual void start_night()
     {
         phase = MAFIA_PHASE_NIGHT;
-        send_message(I18n.T("<b>Night [] started! Lockdown will end in 40 seconds.</b>", turn));
+        send_message(I18n.T(Tx.night_started_lockdown_will_end_in_40, turn));
         if (Dm.truthy(_listen_lookup?[COMSIG_MAFIA_SUNDOWN]))
             _SendSignal(COMSIG_MAFIA_SUNDOWN, Dm.list(this));
         next_phase_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(resolve_night)), NIGHT_PERIOD_LENGTH / time_speedup, TIMER_STOPPABLE, file: "code/modules/mafia/controller.dm", line: 474);
@@ -550,7 +551,7 @@ public partial class datum_mafia_controller : datum
             voter.body.maptext_x = Dm.initial(voter.body, (mob_living_carbon_human b) => b.maptext_x);
             voter.body.maptext_width = Dm.initial(voter.body, (mob_living_carbon_human b) => b.maptext_width);
             voter.body.maptext = null;
-            send_message(span_notice(I18n.T("[] retracts their vote for []!", voter.body.real_name, target.body.real_name)), team: teams);
+            send_message(span_notice(I18n.T(Tx.retracts_their_vote_for, voter.body.real_name, target.body.real_name)), team: teams);
         }
         else
         {
@@ -558,7 +559,7 @@ public partial class datum_mafia_controller : datum
             voter.body.maptext_x = -16;
             voter.body.maptext_width = 64;
             voter.body.maptext = Dm.text("<span class='maptext' style='text-align: center; vertical-align: top'>[]</span>", target.body.real_name);
-            send_message(span_notice(I18n.T("[] voted for []!", voter.body.real_name, target.body.real_name)), team: teams);
+            send_message(span_notice(I18n.T(Tx.voted_for, voter.body.real_name, target.body.real_name)), team: teams);
         }
         if (!Dm.truthy(teams))
         {
@@ -708,7 +709,7 @@ public partial class datum_mafia_controller : datum
     {
         if (!Dm.truthy(SSticker.HasRoundStarted()))
         {
-            to_chat(user, span_warning(I18n.T("Wait for the round to start.")));
+            to_chat(user, span_warning(I18n.T(Tx.wait_for_the_round_to_start)));
             return FALSE;
         }
         if (modpc == null)
@@ -717,12 +718,12 @@ public partial class datum_mafia_controller : datum
             {
                 Dm.remove(ref GLOB.mafia_signup, ghost_client.ckey);
                 Dm.remove(ref GLOB.mafia_early_votes, ghost_client.ckey); //Remove their early start vote as well
-                to_chat(user, span_notice(I18n.T("You unregister from Mafia.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_unregister_from_mafia)));
             }
             else
             {
                 GLOB.mafia_signup[ghost_client.ckey] = TRUE;
-                to_chat(user, span_notice(I18n.T("You sign up for Mafia.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_sign_up_for_mafia)));
             }
         }
         else
@@ -731,13 +732,13 @@ public partial class datum_mafia_controller : datum
             {
                 Dm.remove(ref GLOB.pda_mafia_signup, modpc);
                 Dm.remove(ref GLOB.mafia_early_votes, modpc); //Remove their early start vote as well
-                to_chat(user, span_notice(I18n.T("You unregister from Mafia.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_unregister_from_mafia)));
                 return TRUE;
             }
             else
             {
                 GLOB.pda_mafia_signup[modpc] = TRUE;
-                to_chat(user, span_notice(I18n.T("You sign up for Mafia.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_sign_up_for_mafia)));
             }
         }
         if (phase == MAFIA_PHASE_SETUP)
@@ -891,8 +892,8 @@ public partial class datum_mafia_controller : datum
             if (!Dm.@in(unpicked, GLOB.mafia_signup))
                 continue;
             client unpicked_client = GLOB.directory[unpicked] as client;
-            to_chat(unpicked_client, span_danger(I18n.T("Sorry, the starting mafia game has too many players and you were not picked.")));
-            to_chat(unpicked_client, span_warning(I18n.T("You're still signed up, getting messages from the current round, and have another chance to join when the one starting now finishes.")));
+            to_chat(unpicked_client, span_danger(I18n.T(Tx.sorry_the_starting_mafia_game_has_too)));
+            to_chat(unpicked_client, span_warning(I18n.T(Tx.youre_still_signed_up_getting_messages_f)));
         }
 
         return filtered_keys_and_pdas;

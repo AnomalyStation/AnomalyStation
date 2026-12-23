@@ -1,0 +1,13 @@
+you-sense-your-marked-item-has-been = You sense your marked item has been destroyed!
+you-must-hold-the-desired-item-in = You must hold the desired item in your hands to mark it for recall!
+you-arent-holding-anything-that-can-be = You aren't holding anything that can be marked for recall!
+though-it-feels-redundant = Though it feels redundant...{" "}
+you-mark-for-recall = You mark { $a1 } for recall.
+you-begin-removing-the-mark-on = You begin removing the mark on { $a1 }...
+you-decide-to-keep-marked = You decide to keep { $a1 } marked.
+you-remove-the-mark-on-to-use = You remove the mark on { $a1 } to use elsewhere.
+suddenly-disappears = { $a1 } suddenly disappears!
+suddenly-appears = { $a1 } suddenly appears!
+suddenly-appears-in-s-hand = { $a1 } suddenly appears in { $a2 }'s hand!
+has-no-translocation-crystals-to-link-to = { $a1 } has no translocation crystals to link to!
+you-cant-unlink-s-translocation-crystals = You can't unlink { $a1 }'s translocation crystals.

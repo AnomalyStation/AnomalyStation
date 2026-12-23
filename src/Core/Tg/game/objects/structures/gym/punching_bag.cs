@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_gym_punching_bag;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class obj_structure_punching_bag : obj_structure
     {
         object dot = base.Initialize(mapload, __extra);
 
-        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_bare_hands), Dm.named("lmb_text", I18n.T("Punch"))));
+        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_bare_hands), Dm.named("lmb_text", I18n.T(Tx.punch))));
 
         Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_tools), TgState.Current.obj_structure_punching_bag__Initialize__tool_behaviors));
         return dot;
@@ -68,7 +69,7 @@ public partial class obj_structure_punching_bag : obj_structure
     public override async DmTask<object> wrench_act_secondary(mob_living user = null, obj_item tool = null)
     {
         tool.play_tool_sound(this);
-        balloon_alert(user, Dm.truthy(anchored) ? I18n.T("unsecured") : I18n.T("secured"));
+        balloon_alert(user, Dm.truthy(anchored) ? I18n.T(Tx.unsecured) : I18n.T(Tx.secured));
         anchored = Dm.truthy(anchored) ? FALSE : TRUE;
         return TRUE;
     }
@@ -78,11 +79,11 @@ public partial class obj_structure_punching_bag : obj_structure
     {
         if (Dm.truthy(anchored))
         {
-            balloon_alert(user, I18n.T("still secured!"));
+            balloon_alert(user, I18n.T(Tx.still_secured));
             return FALSE;
         }
         tool.play_tool_sound(this);
-        balloon_alert(user, I18n.T("deconstructing..."));
+        balloon_alert(user, I18n.T(Tx.deconstructing));
         if (!Dm.truthy(await do_after(user, 10 * SECONDS, target: this)))
             return FALSE;
         Dm.@new<obj_item_stack_sheet_iron>(get_turf(this), 2);

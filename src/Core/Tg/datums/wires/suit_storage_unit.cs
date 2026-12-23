@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_wires_suit_storage_unit;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,8 +43,8 @@ public partial class datum_wires_suit_storage_unit : datum_wires
     {
         obj_machinery_suit_storage_unit SSU = (obj_machinery_suit_storage_unit)holder;
         DmList status = Dm.list();
-        Dm.append(ref status, I18n.T("The UV bulb is [].", Dm.truthy(SSU.uv_super) ? "glowing" : "dim"));
-        Dm.append(ref status, I18n.T("The service light is [].", Dm.truthy(SSU.safeties) ? "off" : "on"));
+        Dm.append(ref status, I18n.T(Tx.the_uv_bulb_is, Dm.truthy(SSU.uv_super) ? "glowing" : "dim"));
+        Dm.append(ref status, I18n.T(Tx.the_service_light_is, Dm.truthy(SSU.safeties) ? "off" : "on"));
         return status;
     }
 

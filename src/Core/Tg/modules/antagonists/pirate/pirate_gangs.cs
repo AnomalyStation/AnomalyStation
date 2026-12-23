@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_pirate_pirate_gangs;
 
 namespace Anomaly.Core.Tg;
 
@@ -126,11 +127,11 @@ public partial class datum_pirate_gang_siren : datum_pirate_gang
     public virtual void reveal_yourself()
     {
         ship_name = pick(strings(PIRATE_NAMES_FILE, ship_name_pool));
-        response_received = I18n.T("[] Fufu~ You fell for it. We're not [] at all! [] \n[] Our next show is funded. Sayōnara! []", note(), ship_name, note(), note(), note());
-        response_rejected = I18n.T("[] You must think you're so clever. [] \n[] [] seems like the perfect venue for us anyway!~ []", note(), note(), note(), station_name(), note());
-        response_too_late = I18n.T("[] Surprise!~ [] \n[] ...Awh- don't worry, the autographs are free! []", note(), note(), note(), note());
-        response_not_enough = I18n.T("[]Got you good!~ B-but this is hardly enough, baka! [] \n[] We'll discuss payment after the show. []", note(), note(), note(), note());
-        arrival_announcement = I18n.T("[] Ready to play in the greatest performance of your life? []\n[] Ankōru suru hima wa nai! []", note(), note(), note(), note());
+        response_received = I18n.T(Tx.fufu_you_fell_for_it_were_not, note(), ship_name, note(), note(), note());
+        response_rejected = I18n.T(Tx.you_must_think_youre_so_clever_seems, note(), note(), note(), station_name(), note());
+        response_too_late = I18n.T(Tx.surprise_awh_dont_worry_the_autographs_a, note(), note(), note(), note());
+        response_not_enough = I18n.T(Tx.got_you_good_b_but_this_is, note(), note(), note(), note());
+        arrival_announcement = I18n.T(Tx.ready_to_play_in_the_greatest_performanc, note(), note(), note(), note());
     }
 }
 

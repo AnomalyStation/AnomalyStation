@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_glass_passer;
 
 namespace Anomaly.Core.Tg;
 
@@ -60,7 +61,7 @@ public partial class datum_component_glass_passer : datum_component
             var grillefriend = (obj_structure_grille)crosser;
             if (Dm.truthy(grillefriend.is_shocked())) //prevent passage of shocked
             {
-                crosser.balloon_alert(passer, I18n.T("is shocked!"));
+                crosser.balloon_alert(passer, I18n.T(Tx.is_shocked));
                 return COMPONENT_BLOCK_CROSS;
             }
         }

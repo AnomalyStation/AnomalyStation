@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_magic_wands_wand_animate_self;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,11 +17,11 @@ public partial class obj_item_gun_magic_wand_animate : obj_item_gun_magic_wand
     public override async DmTask zap_self(mob_living user = null, float? suicide = null)
     {
         await base.zap_self(user, suicide);
-        to_chat(user, span_warning(I18n.T("You animate one of your own possessions!")));
+        to_chat(user, span_warning(I18n.T(Tx.you_animate_one_of_your_own_possessions)));
         charges--;
         var items = user.get_equipped_items() as DmList;
         if (items == null || items.len == 0)
-            to_chat(user, span_notice(I18n.T("...but you don't have any.")));
+            to_chat(user, span_notice(I18n.T(Tx.but_you_dont_have_any)));
         else
         {
             var item = (obj_item)pick(items);
@@ -45,7 +46,7 @@ public partial class obj_item_gun_magic_wand_animate : obj_item_gun_magic_wand
         charges--;
         if (!iscarbon(user))
         {
-            user.visible_message(span_suicide(I18n.T("... but [] is already animate!", user)));
+            user.visible_message(span_suicide(I18n.T(Tx.but_is_already_animate, user)));
             return SHAME;
         }
         var suicider = (mob_living_carbon)user;

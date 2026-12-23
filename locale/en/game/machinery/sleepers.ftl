@@ -1,0 +1,9 @@
+emerges-from = { $a1 } emerges from { $a2 }!
+you-climb-out-of = You climb out of { $a1 }!
+is-currently-occupied = { $a1 } is currently occupied!
+must-be-closed-to-close-its-maintenance = { $a1 } must be closed to close its maintenance hatch!
+must-be-closed-to-open-its-maintenance = { $a1 } must be closed to open its maintenance hatch!
+alt-click-to-close-it = Alt-click { $a1 } to close it.
+alt-click-to-open-it = Alt-click { $a1 } to open it.
+chemical-system-re-route-detected-result = Chemical system re-route detected, results may not be as expected!
+interface-scrambled = interface scrambled

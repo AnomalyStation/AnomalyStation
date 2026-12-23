@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_orders_order_computer_mining_order;
 
 namespace Anomaly.Core.Tg;
 
@@ -58,7 +59,7 @@ public partial class obj_machinery_computer_order_console_mining : obj_machinery
             FALSE,
             credit_type,
             FALSE);
-        await say(I18n.T("Thank you for your purchase! It will arrive on the next cargo shuttle!"));
+        await say(I18n.T(Tx.thank_you_for_your_purchase_it_will));
         await aas_config_announce(typeof(datum_aas_config_entry_order_console), Dm.list(), this, Dm.list(radio_channel), capitalize(blackbox_key));
         Dm.append(ref SSshuttle.shopping_list, new_order);
     }
@@ -93,7 +94,7 @@ public partial class obj_item_card_mining_point_card : obj_item_card
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("There's [] point\\s on the card.", points)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.theres_point_on_the_card, points)));
         return dot;
     }
 
@@ -106,11 +107,11 @@ public partial class obj_item_card_mining_point_card : obj_item_card
         // A runtime in tg: an ID with no bank account (a blank card) has no balance to read.
         if (attacking_id.registered_account == null)
             return ITEM_INTERACT_BLOCKING;
-        balloon_alert(user, I18n.T("starting transfer"));
-        object point_movement = await tgui_alert(user, I18n.T("To ID (from card) or to card (from ID)?"), I18n.T("Mining Points Transfer"), Dm.list(TO_USER_ID, TO_POINT_CARD));
+        balloon_alert(user, I18n.T(Tx.starting_transfer));
+        object point_movement = await tgui_alert(user, I18n.T(Tx.to_id_from_card_or_to_card), I18n.T(Tx.mining_points_transfer), Dm.list(TO_USER_ID, TO_POINT_CARD));
         if (!Dm.truthy(point_movement))
             return ITEM_INTERACT_BLOCKING;
-        object amount_answer = await tgui_input_number(user, I18n.T("How much do you want to transfer? ID Balance: [], Card Balance: []", attacking_id.registered_account.mining_points, points), I18n.T("Transfer Points"), Dm.named("min_value", 0), Dm.named("round_value", 1));
+        object amount_answer = await tgui_input_number(user, I18n.T(Tx.how_much_do_you_want_to_transfer, attacking_id.registered_account.mining_points, points), I18n.T(Tx.transfer_points), Dm.named("min_value", 0), Dm.named("round_value", 1));
         if (!Dm.truthy(amount_answer))
             return ITEM_INTERACT_BLOCKING;
         float amount = Dm.num(amount_answer);
@@ -121,14 +122,14 @@ public partial class obj_item_card_mining_point_card : obj_item_card
                     amount = points;
                 attacking_id.registered_account.mining_points = Dm.num(attacking_id.registered_account.mining_points) + amount;
                 points -= amount;
-                to_chat(user, span_notice(I18n.T("You transfer [] mining points from [] to [].", amount, this, attacking_id)));
+                to_chat(user, span_notice(I18n.T(Tx.you_transfer_mining_points_from_to, amount, this, attacking_id)));
                 return ITEM_INTERACT_SUCCESS;
             case TO_POINT_CARD:
                 if (amount > Dm.num(attacking_id.registered_account.mining_points))
                     amount = Dm.num(attacking_id.registered_account.mining_points);
                 attacking_id.registered_account.mining_points = Dm.num(attacking_id.registered_account.mining_points) - amount;
                 points += amount;
-                to_chat(user, span_notice(I18n.T("You transfer [] mining points from [] to [].", amount, attacking_id, this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_transfer_mining_points_from_to, amount, attacking_id, this)));
                 return ITEM_INTERACT_SUCCESS;
         }
         return NONE;

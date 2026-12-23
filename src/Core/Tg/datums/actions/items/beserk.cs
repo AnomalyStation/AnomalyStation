@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_actions_items_beserk;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,13 +38,13 @@ public partial class datum_action_item_action_berserk_mode : datum_action_item_a
         if (Dm.truthy(berserk.berserk_active))
         {
             if (Dm.truthy(feedback))
-                to_chat(owner, span_warning(I18n.T("You are already berserk!")));
+                to_chat(owner, span_warning(I18n.T(Tx.you_are_already_berserk)));
             return FALSE;
         }
         if (berserk.berserk_charge < 100)
         {
             if (Dm.truthy(feedback))
-                to_chat(owner, span_warning(I18n.T("You don't have a full charge.")));
+                to_chat(owner, span_warning(I18n.T(Tx.you_dont_have_a_full_charge)));
             return FALSE;
         }
         return TRUE;

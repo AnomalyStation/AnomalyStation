@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_species_types_humans;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,20 +46,20 @@ public partial class datum_species_human : datum_species
     // tg: code/modules/mob/living/carbon/human/species_types/humans.dm:15
     public override object get_species_description()
     {
-        return I18n.T("Humans are the dominant species in the known galaxy. Their kind extend from old Earth to the edges of known space.");
+        return I18n.T(Tx.humans_are_the_dominant_species_in_the);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/humans.dm:19
     public override object get_species_lore()
     {
         return Dm.list(
-            I18n.T("These primate-descended creatures, originating from the mostly harmless Earth, have long-since outgrown their home and semi-benign designation. The space age has taken humans out of their solar system and into the galaxy-at-large."),
+            I18n.T(Tx.these_primate_descended_creatures_origin),
 
-            I18n.T("In traditional human fashion, this near-record pace from terra firma to the final frontier spat in the face of other races they now shared a stage with. This included the lizards - if anyone was offended by these upstarts, it was certainly lizardkind."),
+            I18n.T(Tx.in_traditional_human_fashion_this_near_r),
 
-            I18n.T("Humanity never managed to find the kind of peace to fully unite under one banner like other species. The pencil and paper pushing of the UN bureaucrat lives on in the mosaic that is TerraGov; a composite of the nation-states that still live on in human society."),
+            I18n.T(Tx.humanity_never_managed_to_find_the_kind),
 
-            I18n.T("The human spirit of opportunity and enterprise continues on in its peak form: the hypercorporation. Acting outside of TerraGov's influence, literally and figuratively, hypercorporations buy the senate votes they need and establish territory far past the Earth Government's reach. In hypercorporation territory company policy is law, giving new meaning to \"employee termination\"."));
+            I18n.T(Tx.the_human_spirit_of_opportunity_and_ente));
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/humans.dm:39
@@ -70,8 +71,8 @@ public partial class datum_species_human : datum_species
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "robot"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Asimov Superiority")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("The AI and their cyborgs are, by default, subservient only to humans. As a human, silicons are required to both protect and obey you.")))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.asimov_superiority)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.the_ai_and_their_cyborgs_are_by)))));
 
         object human_authority_setting = config.Get(typeof(datum_config_entry_string_human_authority));
 
@@ -79,8 +80,8 @@ public partial class datum_species_human : datum_species
             Dm.append(ref to_add, Dm.list(Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "bullhorn"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Chain of Command")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Nanotrasen only recognizes humans for command roles, such as Captain.")))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.chain_of_command)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.nanotrasen_only_recognizes_humans_for_co)))));
 
         return to_add;
     }

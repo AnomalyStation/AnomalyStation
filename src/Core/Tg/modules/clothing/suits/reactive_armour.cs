@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_suits_reactive_armour;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,7 +41,7 @@ public partial class obj_item_reactive_armor_shell : obj_item
             object armour_path = is_path_in_list(anomaly.anomaly_type, anomaly_armour_types, TRUE);
             if (!Dm.truthy(armour_path))
                 armour_path = typeof(obj_item_clothing_suit_armor_reactive_stealth); //Lets not cheat the player if an anomaly type doesnt have its own armour coded
-            to_chat(user, span_notice(I18n.T("You insert [] into the chest plate, and the armour gently hums to life.", anomaly)));
+            to_chat(user, span_notice(I18n.T(Tx.you_insert_into_the_chest_plate_and, anomaly)));
             Dm.@new(armour_path as Type, get_turf(this));
             qdel(this);
             qdel(anomaly);
@@ -74,7 +75,7 @@ public partial class obj_item_clothing_suit_armor_reactive : obj_item_clothing_s
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
         active = Dm.not(active);
-        to_chat(user, span_notice(I18n.T("[] is now [].", this, Dm.truthy(active) ? "active" : "inactive")));
+        to_chat(user, span_notice(I18n.T(Tx.is_now, this, Dm.truthy(active) ? "active" : "inactive")));
         await update_icon();
         add_fingerprint(user);
         return null;
@@ -117,7 +118,7 @@ public partial class obj_item_clothing_suit_armor_reactive : obj_item_clothing_s
     public virtual async DmTask<object> reactive_activation(mob_living_carbon_human owner = null, atom_movable hitby = null, string attack_text = null, float? final_block_chance = null, float? damage = null, float? attack_type = null)
     {
         await DmTask.CompletedTask;
-        owner.visible_message(span_danger(I18n.T("The reactive armor doesn't do much! No surprises here.")));
+        owner.visible_message(span_danger(I18n.T(Tx.the_reactive_armor_doesnt_do_much_no)));
         return TRUE;
     }
 
@@ -130,7 +131,7 @@ public partial class obj_item_clothing_suit_armor_reactive : obj_item_clothing_s
     public virtual async DmTask<object> emp_activation(mob_living_carbon_human owner = null, atom_movable hitby = null, string attack_text = null, float? final_block_chance = null, float? damage = null, float? attack_type = null)
     {
         await DmTask.CompletedTask;
-        owner.visible_message(span_danger(I18n.T("The reactive armor doesn't do much, despite being emp'd! Besides giving off a special message, of course.")));
+        owner.visible_message(span_danger(I18n.T(Tx.the_reactive_armor_doesnt_do_much_despit)));
         return TRUE;
     }
 
@@ -161,7 +162,7 @@ public partial class obj_item_clothing_suit_armor_reactive_teleport : obj_item_c
     public override async DmTask<object> reactive_activation(mob_living_carbon_human owner = null, atom_movable hitby = null, string attack_text = null, float? final_block_chance = null, float? damage = null, float? attack_type = null)
     {
         attack_text ??= "the attack";
-        owner.visible_message(span_danger(I18n.T("The reactive teleport system flings [] clear of []!", owner, attack_text)));
+        owner.visible_message(span_danger(I18n.T(Tx.the_reactive_teleport_system_flings_clea, owner, attack_text)));
         playsound(get_turf(owner), "sound/effects/magic/blink.ogg", 100, TRUE);
         await do_teleport(owner, get_turf(owner), tele_range, no_effects: TRUE, channel: TELEPORT_CHANNEL_BLUESPACE);
         reactivearmor_cooldown = world.time + reactivearmor_cooldown_duration;
@@ -172,7 +173,7 @@ public partial class obj_item_clothing_suit_armor_reactive_teleport : obj_item_c
     public override async DmTask<object> emp_activation(mob_living_carbon_human owner = null, atom_movable hitby = null, string attack_text = null, float? final_block_chance = null, float? damage = null, float? attack_type = null)
     {
         attack_text ??= "the attack";
-        owner.visible_message(span_danger(I18n.T("The reactive teleport system flings itself clear of [], leaving someone behind in the process!", attack_text)));
+        owner.visible_message(span_danger(I18n.T(Tx.the_reactive_teleport_system_flings_itse, attack_text)));
         await owner.dropItemToGround(this, TRUE, TRUE);
         playsound(get_turf(owner), "sound/machines/buzz/buzz-sigh.ogg", 50, TRUE);
         playsound(get_turf(owner), "sound/effects/magic/blink.ogg", 100, TRUE);
@@ -190,7 +191,7 @@ public partial class obj_item_clothing_suit_armor_reactive_fire : obj_item_cloth
     public override async DmTask<object> reactive_activation(mob_living_carbon_human owner = null, atom_movable hitby = null, string attack_text = null, float? final_block_chance = null, float? damage = null, float? attack_type = null)
     {
         attack_text ??= "the attack";
-        owner.visible_message(span_danger(I18n.T("[] blocks [], sending out jets of flame!", this, attack_text)));
+        owner.visible_message(span_danger(I18n.T(Tx.blocks_sending_out_jets_of_flame, this, attack_text)));
         playsound(get_turf(owner), "sound/effects/magic/fireball.ogg", 100, TRUE);
         foreach (mob_living_carbon carbon_victim in Dm.each<mob_living_carbon>(range(6, get_turf(this))))
         {
@@ -209,7 +210,7 @@ public partial class obj_item_clothing_suit_armor_reactive_fire : obj_item_cloth
     public override async DmTask<object> emp_activation(mob_living_carbon_human owner = null, atom_movable hitby = null, string attack_text = null, float? final_block_chance = null, float? damage = null, float? attack_type = null)
     {
         attack_text ??= "the attack";
-        owner.visible_message(span_danger(I18n.T("[] just makes [] worse by spewing molten death on []!", this, attack_text, owner)));
+        owner.visible_message(span_danger(I18n.T(Tx.just_makes_worse_by_spewing_molten_death, this, attack_text, owner)));
         playsound(get_turf(owner), "sound/effects/magic/fireball.ogg", 100, TRUE);
         await owner.adjust_fire_stacks(12);
         owner.ignite_mob();
@@ -247,7 +248,7 @@ public partial class obj_item_clothing_suit_armor_reactive_stealth : obj_item_cl
         );
         owner.alpha = 0;
         in_stealth = TRUE;
-        owner.visible_message(span_danger(I18n.T("[] is hit by [] in the chest!", owner, attack_text))); //We pretend to be hit, since blocking it would stop the message otherwise
+        owner.visible_message(span_danger(I18n.T(Tx.is_hit_by_in_the_chest, owner, attack_text))); //We pretend to be hit, since blocking it would stop the message otherwise
         _addtimer(Dm.@new<datum_callback>(this, nameof(end_stealth), owner), stealth_time, file: "code/modules/clothing/suits/reactive_armour.dm", line: 209);
         reactivearmor_cooldown = world.time + reactivearmor_cooldown_duration;
         return TRUE;
@@ -267,7 +268,7 @@ public partial class obj_item_clothing_suit_armor_reactive_stealth : obj_item_cl
         if (!isliving(hitby))
             return FALSE; //it just doesn't activate
         mob_living attacker = hitby as mob_living;
-        owner.visible_message(span_danger(I18n.T("[] activates, cloaking the wrong person!", this)));
+        owner.visible_message(span_danger(I18n.T(Tx.activates_cloaking_the_wrong_person, this)));
         attacker.alpha = 0;
         // VARSET_CALLBACK(attacker, alpha, initial(attacker.alpha)): ___callbackvarset is not declared (vars is not translated, rules
         // 10.7), so the timer calls alpha__varset (as morgue.cs' layer__varset)
@@ -301,7 +302,7 @@ public partial class obj_item_clothing_suit_armor_reactive_tesla : obj_item_clot
     public override async DmTask<object> reactive_activation(mob_living_carbon_human owner = null, atom_movable hitby = null, string attack_text = null, float? final_block_chance = null, float? damage = null, float? attack_type = null)
     {
         attack_text ??= "the attack";
-        owner.visible_message(span_danger(I18n.T("[] blocks [], sending out arcs of lightning!", this, attack_text)));
+        owner.visible_message(span_danger(I18n.T(Tx.blocks_sending_out_arcs_of_lightning, this, attack_text)));
         await tesla_zap(source: owner, zap_range: zap_range, power: zap_power, cutoff: 1e3f, zap_flags: zap_flags);
         reactivearmor_cooldown = world.time + reactivearmor_cooldown_duration;
         return TRUE;
@@ -311,7 +312,7 @@ public partial class obj_item_clothing_suit_armor_reactive_tesla : obj_item_clot
     public override async DmTask<object> emp_activation(mob_living_carbon_human owner = null, atom_movable hitby = null, string attack_text = null, float? final_block_chance = null, float? damage = null, float? attack_type = null)
     {
         attack_text ??= "the attack";
-        owner.visible_message(span_danger(I18n.T("[] blocks [], but pulls a massive charge of energy into [] from the surrounding environment!", this, attack_text, owner)));
+        owner.visible_message(span_danger(I18n.T(Tx.blocks_but_pulls_a_massive_charge_of, this, attack_text, owner)));
         REMOVE_TRAIT(owner, TRAIT_TESLA_SHOCKIMMUNE, Dm.text("[]_[]", CLOTHING_TRAIT, REF(this))); //oops! can't shock without this! (REMOVE_CLOTHING_TRAIT, expanded inline)
         await electrocute_mob(owner, get_area(this), this, 1);
         ADD_TRAIT(owner, TRAIT_TESLA_SHOCKIMMUNE, Dm.text("[]_[]", CLOTHING_TRAIT, REF(this))); // ADD_CLOTHING_TRAIT, expanded inline (rules 11.1 (d))
@@ -329,7 +330,7 @@ public partial class obj_item_clothing_suit_armor_reactive_repulse : obj_item_cl
     {
         attack_text ??= "the attack";
         playsound(get_turf(owner), "sound/effects/magic/repulse.ogg", 100, TRUE);
-        owner.visible_message(span_danger(I18n.T("[] blocks [], converting the attack into a wave of force!", this, attack_text)));
+        owner.visible_message(span_danger(I18n.T(Tx.blocks_converting_the_attack_into_a_wave, this, attack_text)));
         turf owner_turf = get_turf(owner);
         DmList thrown_items = Dm.list();
         foreach (atom_movable repulsed in Dm.each<atom_movable>(range(owner_turf, 7)))
@@ -350,7 +351,7 @@ public partial class obj_item_clothing_suit_armor_reactive_repulse : obj_item_cl
     {
         attack_text ??= "the attack";
         playsound(get_turf(owner), "sound/effects/magic/repulse.ogg", 100, TRUE);
-        owner.visible_message(span_danger(I18n.T("[] does not block [], and instead generates an attracting force!", this, attack_text)));
+        owner.visible_message(span_danger(I18n.T(Tx.does_not_block_and_instead_generates_an, this, attack_text)));
         turf owner_turf = get_turf(owner);
         DmList thrown_items = Dm.list();
         foreach (atom_movable repulsed in Dm.each<atom_movable>(range(owner_turf, 7)))
@@ -373,8 +374,8 @@ public partial class obj_item_clothing_suit_armor_reactive_table : obj_item_clot
     public override async DmTask<object> reactive_activation(mob_living_carbon_human owner = null, atom_movable hitby = null, string attack_text = null, float? final_block_chance = null, float? damage = null, float? attack_type = null)
     {
         attack_text ??= "the attack";
-        owner.visible_message(span_danger(I18n.T("The reactive teleport system flings [] clear of [] and slams [] into a fabricated table!", owner, attack_text, owner.p_them())));
-        owner.visible_message(Dm.text("<font color='red' size='3'>[]</font>", I18n.T("[] GOES ON THE TABLE!!!", owner)));
+        owner.visible_message(span_danger(I18n.T(Tx.the_reactive_teleport_system_flings_clea_2, owner, attack_text, owner.p_them())));
+        owner.visible_message(Dm.text("<font color='red' size='3'>[]</font>", I18n.T(Tx.goes_on_the_table, owner)));
         await owner.Knockdown(30);
         await owner.apply_damage(10, BRUTE);
         await owner.apply_damage(40, STAMINA);
@@ -390,8 +391,8 @@ public partial class obj_item_clothing_suit_armor_reactive_table : obj_item_clot
     public override async DmTask<object> emp_activation(mob_living_carbon_human owner = null, atom_movable hitby = null, string attack_text = null, float? final_block_chance = null, float? damage = null, float? attack_type = null)
     {
         attack_text ??= "the attack";
-        owner.visible_message(span_danger(I18n.T("The reactive teleport system flings [] clear of [] and slams [] into a fabricated glass table!", owner, attack_text, owner.p_them())));
-        owner.visible_message(Dm.text("<font color='red' size='3'>[]</font>", I18n.T("[] GOES ON THE GLASS TABLE!!!", owner)));
+        owner.visible_message(span_danger(I18n.T(Tx.the_reactive_teleport_system_flings_clea_3, owner, attack_text, owner.p_them())));
+        owner.visible_message(Dm.text("<font color='red' size='3'>[]</font>", I18n.T(Tx.goes_on_the_glass_table, owner)));
         await do_teleport(owner, get_turf(owner), tele_range, no_effects: TRUE, channel: TELEPORT_CHANNEL_BLUESPACE);
         obj_structure_table_glass shattering_table = Dm.@new<obj_structure_table_glass>(get_turf(owner));
         await shattering_table.table_shatter(owner);
@@ -416,7 +417,7 @@ public partial class obj_item_clothing_suit_armor_reactive_hallucinating : obj_i
     public override async DmTask<object> reactive_activation(mob_living_carbon_human owner = null, atom_movable hitby = null, string attack_text = null, float? final_block_chance = null, float? damage = null, float? attack_type = null)
     {
         attack_text ??= "the attack";
-        owner.visible_message(span_danger(I18n.T("[] blocks [], sending out mental pulses!", this, attack_text)));
+        owner.visible_message(span_danger(I18n.T(Tx.blocks_sending_out_mental_pulses, this, attack_text)));
         await visible_hallucination_pulse(
             center: get_turf(owner),
             radius: 3,
@@ -431,7 +432,7 @@ public partial class obj_item_clothing_suit_armor_reactive_hallucinating : obj_i
     public override async DmTask<object> emp_activation(mob_living_carbon_human owner = null, atom_movable hitby = null, string attack_text = null, float? final_block_chance = null, float? damage = null, float? attack_type = null)
     {
         attack_text ??= "the attack";
-        owner.visible_message(span_danger(I18n.T("[] blocks [], but pulls a massive charge of mental energy into [] from the surrounding environment!", this, attack_text, owner)));
+        owner.visible_message(span_danger(I18n.T(Tx.blocks_but_pulls_a_massive_charge_of_2, this, attack_text, owner)));
         await owner.adjust_hallucinations_up_to(50 * SECONDS, 240 * SECONDS);
         reactivearmor_cooldown = world.time + reactivearmor_cooldown_duration;
         return TRUE;
@@ -477,7 +478,7 @@ public partial class obj_item_clothing_suit_armor_reactive_bioscrambling : obj_i
     public override async DmTask<object> reactive_activation(mob_living_carbon_human owner = null, atom_movable hitby = null, string attack_text = null, float? final_block_chance = null, float? damage = null, float? attack_type = null)
     {
         attack_text ??= "the attack";
-        owner.visible_message(span_danger(I18n.T("[] blocks [], biohazard body scramble released!", this, attack_text)));
+        owner.visible_message(span_danger(I18n.T(Tx.blocks_biohazard_body_scramble_released, this, attack_text)));
         await bioscrambler_pulse(owner, FALSE);
         reactivearmor_cooldown = world.time + reactivearmor_cooldown_duration;
         return TRUE;
@@ -487,7 +488,7 @@ public partial class obj_item_clothing_suit_armor_reactive_bioscrambling : obj_i
     public override async DmTask<object> emp_activation(mob_living_carbon_human owner = null, atom_movable hitby = null, string attack_text = null, float? final_block_chance = null, float? damage = null, float? attack_type = null)
     {
         attack_text ??= "the attack";
-        owner.visible_message(span_danger(I18n.T("[] blocks [], but pulls a massive charge of biohazard material into [] from the surrounding environment!", this, attack_text, owner)));
+        owner.visible_message(span_danger(I18n.T(Tx.blocks_but_pulls_a_massive_charge_of_3, this, attack_text, owner)));
         await bioscrambler_pulse(owner, TRUE);
         reactivearmor_cooldown = world.time + reactivearmor_cooldown_duration;
         return TRUE;
@@ -515,7 +516,7 @@ public partial class obj_item_clothing_suit_armor_reactive_barricade : obj_item_
     {
         attack_text ??= "the attack";
         playsound(get_turf(owner), "sound/effects/magic/repulse.ogg", 100, TRUE);
-        owner.visible_message(span_danger(I18n.T("The reactive armor interposes matter from another world between [] and []!", this, attack_text)));
+        owner.visible_message(span_danger(I18n.T(Tx.the_reactive_armor_interposes_matter_fro, this, attack_text)));
         foreach (atom_movable target in Dm.each<atom_movable>(repulse_targets(owner)))
             await repulse(target, owner);
 
@@ -564,7 +565,7 @@ public partial class obj_item_clothing_suit_armor_reactive_barricade : obj_item_
             return;
 
         if (isliving(victim))
-            to_chat(victim, span_userdanger(I18n.T("You're thrown back by a wave of pressure!")));
+            to_chat(victim, span_userdanger(I18n.T(Tx.youre_thrown_back_by_a_wave_of)));
         turf throwtarget = get_edge_target_turf(source, get_dir(source, get_step_away(victim, source, 1))) as turf;
         await victim.safe_throw_at(throwtarget, 1, 1, source, force: MOVE_FORCE_EXTREMELY_STRONG);
     }
@@ -572,7 +573,7 @@ public partial class obj_item_clothing_suit_armor_reactive_barricade : obj_item_
     // tg: code/modules/clothing/suits/reactive_armour.dm:469
     public override async DmTask<object> emp_activation(mob_living_carbon_human owner = null, atom_movable hitby = null, string attack_text = null, float? final_block_chance = null, float? damage = null, float? attack_type = null)
     {
-        owner.visible_message(span_danger(I18n.T("The reactive armor shunts matter from an unstable dimension!")));
+        owner.visible_message(span_danger(I18n.T(Tx.the_reactive_armor_shunts_matter_from_an)));
         datum_armour_dimensional_theme theme = Dm.@new<datum_armour_dimensional_theme>();
         await theme.apply_random(get_turf(owner), dangerous: TRUE);
         qdel(theme);
@@ -589,7 +590,7 @@ public partial class obj_item_clothing_suit_armor_reactive_ectoplasm : obj_item_
     {
         await DmTask.CompletedTask;
         playsound(get_turf(owner), "sound/effects/hallucinations/veryfar_noise.ogg", 100, TRUE);
-        owner.visible_message(span_danger(I18n.T("The [] lets loose a burst of otherworldly energy!", this)));
+        owner.visible_message(span_danger(I18n.T(Tx.the_lets_loose_a_burst_of_otherworldly, this)));
 
         haunt_outburst(epicenter: get_turf(owner), range: 5, haunt_chance: 85, duration: 30 * SECONDS);
 
@@ -613,7 +614,7 @@ public partial class obj_item_clothing_suit_armor_reactive_weather : obj_item_cl
     public override async DmTask<object> reactive_activation(mob_living_carbon_human owner = null, atom_movable hitby = null, string attack_text = null, float? final_block_chance = null, float? damage = null, float? attack_type = null)
     {
         attack_text ??= "the attack";
-        owner.visible_message(span_danger(I18n.T("The reactive armor alters the weather around [], shielding [] from []!", owner, owner.p_them(), attack_text)));
+        owner.visible_message(span_danger(I18n.T(Tx.the_reactive_armor_alters_the_weather_ar, owner, owner.p_them(), attack_text)));
         playsound(this, "sound/effects/magic/lightningshock.ogg", 33, TRUE, extrarange: SHORT_RANGE_SOUND_EXTRARANGE);
 
         datum_effect_system_basic_steam_spread steam = Dm.@new<datum_effect_system_basic_steam_spread>(owner.loc, 10, FALSE);
@@ -640,7 +641,7 @@ public partial class obj_item_clothing_suit_armor_reactive_weather : obj_item_cl
     // tg: code/modules/clothing/suits/reactive_armour.dm:525
     public override async DmTask<object> emp_activation(mob_living_carbon_human owner = null, atom_movable hitby = null, string attack_text = null, float? final_block_chance = null, float? damage = null, float? attack_type = null)
     {
-        owner.visible_message(span_danger(I18n.T("The reactive armor malfunctions, calling down a storm upon []!", owner.p_them())));
+        owner.visible_message(span_danger(I18n.T(Tx.the_reactive_armor_malfunctions_calling, owner.p_them())));
         playsound(this, "sound/effects/magic/lightningshock.ogg", 33, TRUE, extrarange: SHORT_RANGE_SOUND_EXTRARANGE);
 
         datum_effect_system_basic_steam_spread steam = Dm.@new<datum_effect_system_basic_steam_spread>(owner.loc, 2, FALSE);
@@ -673,7 +674,7 @@ public partial class obj_item_clothing_suit_armor_reactive_weather : obj_item_cl
         {
             if (hit_mob == loc) // avoid hitting the wearer
                 continue;
-            to_chat(hit_mob, span_userdanger(I18n.T("You've been struck by lightning!")));
+            to_chat(hit_mob, span_userdanger(I18n.T(Tx.youve_been_struck_by_lightning)));
             await hit_mob.electrocute_act(30, this, flags: Dm.bitor(SHOCK_TESLA, SHOCK_NOSTUN));
             await hit_mob.Knockdown(2.5f * SECONDS, 10 * SECONDS);
         }
@@ -682,7 +683,7 @@ public partial class obj_item_clothing_suit_armor_reactive_weather : obj_item_cl
         {
             if (nearby_target == loc) // avoid hitting the wearer
                 continue;
-            to_chat(nearby_target, span_userdanger(I18n.T("You've been struck by an arc of lightning!")));
+            to_chat(nearby_target, span_userdanger(I18n.T(Tx.youve_been_struck_by_an_arc_of)));
             await nearby_target.electrocute_act(10, this, flags: Dm.bitor(SHOCK_TESLA, SHOCK_NOSTUN));
         }
 

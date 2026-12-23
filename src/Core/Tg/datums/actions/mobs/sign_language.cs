@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_actions_mobs_sign_language;
 
 namespace Anomaly.Core.Tg;
 
@@ -74,7 +75,7 @@ public partial class datum_action_innate_sign_language : datum_action_innate
     {
         active = TRUE;
         ADD_TRAIT(owner, TRAIT_SIGN_LANG, ACTION_TRAIT);
-        to_chat(owner, span_green(I18n.T("You are now communicating with sign language.")));
+        to_chat(owner, span_green(I18n.T(Tx.you_are_now_communicating_with_sign_lang)));
         await build_all_button_icons(UPDATE_BUTTON_BACKGROUND);
         return null;
     }
@@ -84,7 +85,7 @@ public partial class datum_action_innate_sign_language : datum_action_innate
     {
         active = FALSE;
         REMOVE_TRAIT(owner, TRAIT_SIGN_LANG, ACTION_TRAIT);
-        to_chat(owner, span_green(I18n.T("You have stopped using sign language.")));
+        to_chat(owner, span_green(I18n.T(Tx.you_have_stopped_using_sign_language)));
         await build_all_button_icons(UPDATE_BUTTON_BACKGROUND);
         return null;
     }

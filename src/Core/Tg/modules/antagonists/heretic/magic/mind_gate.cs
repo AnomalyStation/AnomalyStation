@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_mind_gate;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,8 +28,8 @@ public partial class datum_action_cooldown_spell_pointed_mind_gate : datum_actio
         await base.cast(cast_on);
         if (Dm.truthy(cast_on.can_block_magic(antimagic_flags)))
         {
-            to_chat(cast_on, span_notice(I18n.T("Your mind feels closed.")));
-            to_chat(owner, span_warning(I18n.T("Their mind doesn't swing open, but neither does yours.")));
+            to_chat(cast_on, span_notice(I18n.T(Tx.your_mind_feels_closed)));
+            to_chat(owner, span_warning(I18n.T(Tx.their_mind_doesnt_swing_open_but_neither)));
             return FALSE;
         }
 
@@ -44,7 +45,7 @@ public partial class datum_action_cooldown_spell_pointed_mind_gate : datum_actio
         /// The duration of these effects are based on sanity, mainly for flavor but also to make it a weaker alpha strike
         float maximum_duration = 15 * SECONDS;
         float mind_gate_duration = ((SANITY_MAXIMUM - Dm.num(cast_on.mob_mood.sanity)) / (SANITY_MAXIMUM - SANITY_INSANE)) * maximum_duration + 1 * SECONDS;
-        to_chat(cast_on, span_warning(I18n.T("Your eyes cry out in pain, your ears bleed and your lips seal! THE MOON SMILES UPON YOU!")));
+        to_chat(cast_on, span_warning(I18n.T(Tx.your_eyes_cry_out_in_pain_your)));
         await cast_on.adjust_temp_blindness(mind_gate_duration);
         await cast_on.set_eye_blur_if_lower(mind_gate_duration + 1 * SECONDS);
 

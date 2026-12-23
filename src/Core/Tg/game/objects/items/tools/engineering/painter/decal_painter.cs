@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_tools_engineering_painter_decal_painter;
 
 namespace Anomaly.Core.Tg;
 
@@ -198,7 +199,7 @@ public partial class obj_item_airlock_painter_decal_cyborg : obj_item_airlock_pa
             await cyborg.cell__obj.use(0.025f * STANDARD_CELL_CHARGE);
         else if (Dm.num(cyborg.cell__obj.charge) <= 0)
         {
-            balloon_alert(user, I18n.T("not enough energy!"));
+            balloon_alert(user, I18n.T(Tx.not_enough_energy));
             return dot;
         }
         return dot;

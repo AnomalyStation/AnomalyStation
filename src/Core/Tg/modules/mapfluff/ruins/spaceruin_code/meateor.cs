@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mapfluff_ruins_spaceruin_code_meateor;
 
 namespace Anomaly.Core.Tg;
 
@@ -113,7 +114,7 @@ public partial class obj_structure_meateor_fluff_flesh_pod : obj_structure_meate
     // tg: code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:108
     public virtual async DmTask cut_open(mob user = null)
     {
-        balloon_alert(user, I18n.T("slicing..."));
+        balloon_alert(user, I18n.T(Tx.slicing));
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, target: this)))
             return;
         await take_damage(max_integrity);

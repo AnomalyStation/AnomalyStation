@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_dna_infuser_organ_sets_goliath_organs;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class obj_item_organ_eyes_night_vision_goliath : obj_item_organ_e
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("%PRONOUN_Their eyes are blood red and stone-like."), BODY_ZONE_PRECISE_EYES));
+        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.pronoun_their_eyes_are_blood_red_and), BODY_ZONE_PRECISE_EYES));
         Waiting.NoSleep(AddElement(typeof(datum_element_organ_set_bonus), typeof(datum_status_effect_organ_set_bonus_goliath)));
         return dot;
     }
@@ -35,7 +36,7 @@ public partial class obj_item_organ_lungs_lavaland_goliath : obj_item_organ_lung
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("%PRONOUN_Their back is covered in small tendrils."), BODY_ZONE_CHEST));
+        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.pronoun_their_back_is_covered_in_small), BODY_ZONE_CHEST));
         Waiting.NoSleep(AddElement(typeof(datum_element_organ_set_bonus), typeof(datum_status_effect_organ_set_bonus_goliath)));
         return dot;
     }
@@ -49,7 +50,7 @@ public partial class obj_item_organ_brain_goliath : obj_item_organ_brain
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("%PRONOUN_Their arm is just a mass of plate and tendrils."), BODY_ZONE_CHEST));
+        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.pronoun_their_arm_is_just_a_mass), BODY_ZONE_CHEST));
         Waiting.NoSleep(AddElement(typeof(datum_element_organ_set_bonus), typeof(datum_status_effect_organ_set_bonus_goliath)));
         return dot;
     }
@@ -86,7 +87,7 @@ public partial class obj_item_organ_brain_goliath : obj_item_organ_brain
         await rec_species.update_no_equip_flags(brain_owner, Dm.initial(rec_species, (datum_species s) => s.no_equip_flags));
         if (hammer != null)
         {
-            brain_owner.visible_message(span_warning(I18n.T("The [] disintegrates!", hammer)));
+            brain_owner.visible_message(span_warning(I18n.T(Tx.the_disintegrates, hammer)));
             QDEL_NULL(ref hammer);
         }
     }
@@ -107,7 +108,7 @@ public partial class obj_item_goliath_infuser_hammer : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("You can use your tendril hammer arm to deliver a devastating blow against mining fauna, but only once every two seconds."));
+        Dm.append(ref dot, I18n.T(Tx.you_can_use_your_tendril_hammer_arm));
         return dot;
     }
 
@@ -162,7 +163,7 @@ public partial class obj_item_organ_heart_goliath : obj_item_organ_heart
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("%PRONOUN_Their skin has visible hard plates growing from within."), BODY_ZONE_CHEST));
+        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.pronoun_their_skin_has_visible_hard_plat), BODY_ZONE_CHEST));
         Waiting.NoSleep(AddElement(typeof(datum_element_organ_set_bonus), typeof(datum_status_effect_organ_set_bonus_goliath)));
         Waiting.NoSleep(AddElement(typeof(datum_element_update_icon_blocker)));
         return dot;

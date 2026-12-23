@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_headache;
 
 namespace Anomaly.Core.Tg;
 
@@ -56,16 +57,16 @@ public partial class datum_symptom_headache : datum_symptom
         if (Dm.num(power) < 2)
         {
             if (prob(base_message_chance) || A.stage >= 4)
-                to_chat(M, span_warning(I18n.T(Dm.str(pick(Dm.list("Your head hurts.", "Your head pounds."))))));
+                to_chat(M, span_warning(Dm.str(pick(Dm.list(I18n.T(Tx.your_head_hurts), I18n.T(Tx.your_head_pounds))))));
         }
         if (Dm.num(power) >= 2 && A.stage >= 4)
         {
-            to_chat(M, span_warning(I18n.T(Dm.str(pick(Dm.list("Your head hurts a lot.", "Your head pounds incessantly."))))));
+            to_chat(M, span_warning(Dm.str(pick(Dm.list(I18n.T(Tx.your_head_hurts_a_lot), I18n.T(Tx.your_head_pounds_incessantly))))));
             await M.adjust_stamina_loss(25);
         }
         if (Dm.num(power) >= 3 && A.stage >= 5)
         {
-            to_chat(M, span_userdanger(I18n.T(Dm.str(pick(Dm.list("Your head hurts!", "You feel a burning knife inside your brain!", "A wave of pain fills your head!"))))));
+            to_chat(M, span_userdanger(Dm.str(pick(Dm.list(I18n.T(Tx.your_head_hurts_2), I18n.T(Tx.you_feel_a_burning_knife_inside_your), I18n.T(Tx.a_wave_of_pain_fills_your_head))))));
             await M.Stun(35);
         }
         return dot;

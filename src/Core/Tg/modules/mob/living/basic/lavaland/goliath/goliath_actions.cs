@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_goliath_goliath_actions;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,7 +37,7 @@ public partial class datum_action_cooldown_mob_cooldown_goliath_tentacles : datu
         }
 
         if (isliving(target))
-            owner.visible_message(span_warning(I18n.T("[] digs its tentacles under []!", owner, target)));
+            owner.visible_message(span_warning(I18n.T(Tx.digs_its_tentacles_under, owner, target)));
         StartCooldown();
         return TRUE;
     }
@@ -56,7 +57,7 @@ public partial class datum_action_cooldown_mob_cooldown_tentacle_burst : datum_a
             if (adjacent_target != null)
                 Dm.@new<obj_effect_goliath_tentacle_drag>(adjacent_target, owner);
         }
-        owner.visible_message(span_warning(I18n.T("[] unleashes tentacles from the ground around it!", owner)));
+        owner.visible_message(span_warning(I18n.T(Tx.unleashes_tentacles_from_the_ground_arou, owner)));
         StartCooldown();
         return TRUE;
     }
@@ -71,7 +72,7 @@ public partial class datum_action_cooldown_mob_cooldown_tentacle_grasp : datum_a
     {
         Dm.@new<obj_effect_temp_visual_effect_trail_burrowed_tentacle>(owner.loc, target, owner);
         if (isliving(target))
-            owner.visible_message(span_warning(I18n.T("[] reaches for [] with its tentacles!", owner, target)));
+            owner.visible_message(span_warning(I18n.T(Tx.reaches_for_with_its_tentacles, owner, target)));
         StartCooldown();
         return TRUE;
     }

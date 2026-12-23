@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_doors_firedoor;
 
 namespace Anomaly.Core.Tg;
 
@@ -99,18 +100,18 @@ public partial class obj_machinery_door_firedoor : obj_machinery_door
     {
         object dot = await base.examine(user, __extra);
         if (!Dm.truthy(density))
-            Dm.append(ref dot, span_notice(I18n.T("It is open, but could be <b>pried</b> closed.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_open_but_could_be_pried)));
         else if (!Dm.truthy(welded))
         {
-            Dm.append(ref dot, span_notice(I18n.T("It is closed, but could be <b>pried</b> open.")));
-            Dm.append(ref dot, span_notice(I18n.T("Hold the firelock temporarily open by prying it with <i>left-click</i> and standing next to it.")));
-            Dm.append(ref dot, span_notice(I18n.T("Prying by <i>right-clicking</i> the firelock will open it permanently.")));
-            Dm.append(ref dot, span_notice(I18n.T("Deconstruction would require it to be <b>welded</b> shut.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_closed_but_could_be_pried)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.hold_the_firelock_temporarily_open_by_pr)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.prying_by_right_clicking_the_firelock_wi)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.deconstruction_would_require_it_to_be_we)));
         }
         else if (Dm.truthy(boltslocked))
-            Dm.append(ref dot, span_notice(I18n.T("It is <i>welded</i> shut. The floor bolts have been locked by <b>screws</b>.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_welded_shut_the_floor_bolts)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("The bolt locks have been <i>unscrewed</i>, but the bolts themselves are still <b>wrenched</b> to the floor.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_bolt_locks_have_been_unscrewed_but)));
         return dot;
     }
 
@@ -627,17 +628,17 @@ public partial class obj_machinery_door_firedoor : obj_machinery_door
 
         if (Dm.truthy(boltslocked))
         {
-            to_chat(user, span_notice(I18n.T("There are screws locking the bolts in place!")));
+            to_chat(user, span_notice(I18n.T(Tx.there_are_screws_locking_the_bolts_in)));
             return ITEM_INTERACT_SUCCESS;
         }
         tool.play_tool_sound(this);
-        user.visible_message(span_notice(I18n.T("[] starts undoing []'s bolts...", user, this)),
-            span_notice(I18n.T("You start unfastening []'s floor bolts...", this)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_undoing_s_bolts, user, this)),
+            span_notice(I18n.T(Tx.you_start_unfastening_s_floor_bolts, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, DEFAULT_STEP_TIME)))
             return ITEM_INTERACT_SUCCESS;
         playsound(get_turf(this), Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE); // tg: code/game/machinery/doors/firedoor.dm:515
-        user.visible_message(span_notice(I18n.T("[] unfastens []'s bolts.", user, this)),
-            span_notice(I18n.T("You undo []'s floor bolts.", this)));
+        user.visible_message(span_notice(I18n.T(Tx.unfastens_s_bolts, user, this)),
+            span_notice(I18n.T(Tx.you_undo_s_floor_bolts, this)));
         await deconstruct(TRUE);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -647,8 +648,8 @@ public partial class obj_machinery_door_firedoor : obj_machinery_door
     {
         if (Dm.truthy(operating) || !Dm.truthy(welded))
             return FALSE;
-        user.visible_message(span_notice(I18n.T("[] [] []'s bolts.", user, Dm.truthy(boltslocked) ? "unlocks" : "locks", this)),
-            span_notice(I18n.T("You [] []'s floor bolts.", Dm.truthy(boltslocked) ? "unlock" : "lock", this)));
+        user.visible_message(span_notice(I18n.T(Tx.s_bolts, user, Dm.truthy(boltslocked) ? "unlocks" : "locks", this)),
+            span_notice(I18n.T(Tx.you_s_floor_bolts, Dm.truthy(boltslocked) ? "unlock" : "lock", this)));
         tool.play_tool_sound(this);
         boltslocked = Dm.truthy(boltslocked) ? FALSE : TRUE;
         return ITEM_INTERACT_SUCCESS;
@@ -1001,12 +1002,12 @@ public partial class obj_structure_firelock_frame : obj_structure
         float sw__1 = constructionStep;
         if (sw__1 == CONSTRUCTION_PANEL_OPEN)
         {
-            Dm.append(ref dot, span_notice(I18n.T("It is <i>unbolted</i> from the floor. The circuit could be removed with a <b>crowbar</b>.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_unbolted_from_the_floor_the)));
             if (!Dm.truthy(reinforced) && !Dm.truthy(directional))
-                Dm.append(ref dot, span_notice(I18n.T("It could be reinforced with plasteel.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.it_could_be_reinforced_with_plasteel)));
         }
         else if (sw__1 == CONSTRUCTION_NO_CIRCUIT)
-            Dm.append(ref dot, span_notice(I18n.T("There are no <i>firelock electronics</i> in the frame. The frame could be <b>welded</b> apart .")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_are_no_firelock_electronics_in_the)));
         return dot;
     }
 
@@ -1027,29 +1028,29 @@ public partial class obj_structure_firelock_frame : obj_structure
                 return NONE;
             if (Dm.truthy(directional))
             {
-                to_chat(user, span_warning(I18n.T("[] can not be reinforced.", this)));
+                to_chat(user, span_warning(I18n.T(Tx.can_not_be_reinforced, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             var plasteel_sheet = (obj_item_stack_sheet_plasteel)tool;
             if (Dm.truthy(reinforced))
             {
-                to_chat(user, span_warning(I18n.T("[] is already reinforced.", this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_already_reinforced, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.num(plasteel_sheet.get_amount()) < 2)
             {
-                to_chat(user, span_warning(I18n.T("You need more plasteel to reinforce [].", this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_more_plasteel_to_reinforce, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
-            user.visible_message(span_notice(I18n.T("[] begins reinforcing []...", user, this)),
-                span_notice(I18n.T("You begin reinforcing []...", this)));
+            user.visible_message(span_notice(I18n.T(Tx.begins_reinforcing, user, this)),
+                span_notice(I18n.T(Tx.you_begin_reinforcing, this)));
             playsound(get_turf(this), Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE); // tg: code/game/machinery/doors/firedoor.dm:852
             if (!Dm.truthy(await do_after(user, DEFAULT_STEP_TIME, target: this)))
                 return ITEM_INTERACT_BLOCKING;
             if (constructionStep != CONSTRUCTION_PANEL_OPEN || Dm.truthy(reinforced) || Dm.num(plasteel_sheet.get_amount()) < 2 || !Dm.truthy(plasteel_sheet))
                 return ITEM_INTERACT_BLOCKING;
-            user.visible_message(span_notice(I18n.T("[] reinforces [].", user, this)),
-                span_notice(I18n.T("You reinforce [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.reinforces, user, this)),
+                span_notice(I18n.T(Tx.you_reinforce, this)));
             playsound(get_turf(this), Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE); // tg: code/game/machinery/doors/firedoor.dm:859
             await plasteel_sheet.use(2);
             reinforced = 1;
@@ -1059,16 +1060,16 @@ public partial class obj_structure_firelock_frame : obj_structure
         {
             if (istype(tool, typeof(obj_item_electronics_firelock)))
             {
-                user.visible_message(span_notice(I18n.T("[] starts adding [] to []...", user, tool, this)),
-                    span_notice(I18n.T("You begin adding a circuit board to []...", this)));
+                user.visible_message(span_notice(I18n.T(Tx.starts_adding_to, user, tool, this)),
+                    span_notice(I18n.T(Tx.you_begin_adding_a_circuit_board_to, this)));
                 playsound(get_turf(this), Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE); // tg: code/game/machinery/doors/firedoor.dm:868
                 if (!Dm.truthy(await do_after(user, DEFAULT_STEP_TIME, target: this)))
                     return ITEM_INTERACT_BLOCKING;
                 if (constructionStep != CONSTRUCTION_NO_CIRCUIT)
                     return ITEM_INTERACT_BLOCKING;
                 qdel(tool);
-                user.visible_message(span_notice(I18n.T("[] adds a circuit to [].", user, this)),
-                    span_notice(I18n.T("You insert and secure [].", tool)));
+                user.visible_message(span_notice(I18n.T(Tx.adds_a_circuit_to, user, this)),
+                    span_notice(I18n.T(Tx.you_insert_and_secure, tool)));
                 playsound(get_turf(this), Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE); // tg: code/game/machinery/doors/firedoor.dm:876
                 constructionStep = CONSTRUCTION_PANEL_OPEN;
                 update_appearance();
@@ -1080,8 +1081,8 @@ public partial class obj_structure_firelock_frame : obj_structure
             {
                 if (!Dm.truthy(await raspberrypi.adapt_circuit(user as mob_living_silicon_robot, circuit_cost: DEFAULT_STEP_TIME * 0.0005f * STANDARD_CELL_CHARGE)))
                     return ITEM_INTERACT_BLOCKING;
-                user.visible_message(span_notice(I18n.T("[] fabricates a circuit and places it into [].", user, this)),
-                    span_notice(I18n.T("You adapt a firelock circuit and slot it into the assembly.")));
+                user.visible_message(span_notice(I18n.T(Tx.fabricates_a_circuit_and_places_it_into, user, this)),
+                    span_notice(I18n.T(Tx.you_adapt_a_firelock_circuit_and_slot)));
                 constructionStep = CONSTRUCTION_PANEL_OPEN;
                 update_appearance();
                 return ITEM_INTERACT_SUCCESS;
@@ -1096,15 +1097,15 @@ public partial class obj_structure_firelock_frame : obj_structure
         if (constructionStep != CONSTRUCTION_PANEL_OPEN)
             return NONE;
         tool.play_tool_sound(this);
-        user.visible_message(span_notice(I18n.T("[] begins removing the circuit board from []...", user, this)),
-            span_notice(I18n.T("You begin prying out the circuit board from []...", this)));
+        user.visible_message(span_notice(I18n.T(Tx.begins_removing_the_circuit_board_from, user, this)),
+            span_notice(I18n.T(Tx.you_begin_prying_out_the_circuit_board, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, DEFAULT_STEP_TIME)))
             return ITEM_INTERACT_BLOCKING;
         if (constructionStep != CONSTRUCTION_PANEL_OPEN)
             return ITEM_INTERACT_BLOCKING;
         playsound(get_turf(this), Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE); // tg: code/game/machinery/doors/firedoor.dm:902
-        user.visible_message(span_notice(I18n.T("[] removes []'s circuit board.", user, this)),
-            span_notice(I18n.T("You remove the circuit board from [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.removes_s_circuit_board, user, this)),
+            span_notice(I18n.T(Tx.you_remove_the_circuit_board_from, this)));
         Dm.@new<obj_item_electronics_firelock>(drop_location());
         constructionStep = CONSTRUCTION_NO_CIRCUIT;
         update_appearance();
@@ -1118,18 +1119,18 @@ public partial class obj_structure_firelock_frame : obj_structure
             return NONE;
         if (Dm.truthy(Dm.locate<obj_machinery_door_firedoor>(get_turf(this))))
         {
-            to_chat(user, span_warning(I18n.T("There's already a firelock there.")));
+            to_chat(user, span_warning(I18n.T(Tx.theres_already_a_firelock_there)));
             return ITEM_INTERACT_BLOCKING;
         }
         tool.play_tool_sound(this);
-        user.visible_message(span_notice(I18n.T("[] starts bolting down []...", user, this)),
-            span_notice(I18n.T("You begin bolting []...", this)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_bolting_down, user, this)),
+            span_notice(I18n.T(Tx.you_begin_bolting, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, DEFAULT_STEP_TIME)))
             return ITEM_INTERACT_BLOCKING;
         if (Dm.truthy(Dm.locate<obj_machinery_door_firedoor>(get_turf(this))))
             return ITEM_INTERACT_BLOCKING;
-        user.visible_message(span_notice(I18n.T("[] finishes the firelock.", user)),
-            span_notice(I18n.T("You finish the firelock.")));
+        user.visible_message(span_notice(I18n.T(Tx.finishes_the_firelock, user)),
+            span_notice(I18n.T(Tx.you_finish_the_firelock)));
         playsound(get_turf(this), Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE); // tg: code/game/machinery/doors/firedoor.dm:925
         if (Dm.truthy(reinforced))
             Dm.@new<obj_machinery_door_firedoor_heavy>(get_turf(this));
@@ -1152,15 +1153,15 @@ public partial class obj_structure_firelock_frame : obj_structure
             return NONE;
         if (!Dm.truthy(tool.tool_start_check(user, amount: 1)))
             return ITEM_INTERACT_BLOCKING;
-        user.visible_message(span_notice(I18n.T("[] begins cutting apart []'s frame...", user, this)),
-            span_notice(I18n.T("You begin slicing [] apart...", this)));
+        user.visible_message(span_notice(I18n.T(Tx.begins_cutting_apart_s_frame, user, this)),
+            span_notice(I18n.T(Tx.you_begin_slicing_apart, this)));
 
         if (!Dm.truthy(await tool.use_tool(this, user, DEFAULT_STEP_TIME, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
         if (constructionStep != CONSTRUCTION_NO_CIRCUIT)
             return ITEM_INTERACT_BLOCKING;
-        user.visible_message(span_notice(I18n.T("[] cuts apart []!", user, this)),
-            span_notice(I18n.T("You cut [] into metal.", this)));
+        user.visible_message(span_notice(I18n.T(Tx.cuts_apart, user, this)),
+            span_notice(I18n.T(Tx.you_cut_into_metal, this)));
         turf targetloc = get_turf(this);
         Dm.@new<obj_item_stack_sheet_iron>(targetloc, Dm.truthy(directional) ? 2 : 3);
         if (Dm.truthy(reinforced))
@@ -1251,7 +1252,7 @@ public partial class obj_structure_firelock_frame : obj_structure
         object sw__1 = rcd_data[RCD_DESIGN_MODE];
         if (Dm.eq(sw__1, RCD_UPGRADE_SIMPLE_CIRCUITS))
         {
-            user.balloon_alert(user, I18n.T("circuit installed"));
+            user.balloon_alert(user, I18n.T(Tx.circuit_installed));
             constructionStep = CONSTRUCTION_PANEL_OPEN;
             update_appearance();
             return TRUE;
@@ -1302,7 +1303,7 @@ public partial class obj_machinery_door_firedoor : obj_machinery_door
         add_fingerprint(user);
         if (Dm.truthy(welded))
         {
-            balloon_alert(user, I18n.T("refuses to budge!"));
+            balloon_alert(user, I18n.T(Tx.refuses_to_budge));
             return null;
         }
         await open(opener: user);

@@ -1,0 +1,14 @@
+serrated-tendrils-eagerly-pull-apart-but = Serrated tendrils eagerly pull { $a1 } apart, but find nothing of interest.
+serrated-tendrils-carefully-pull-to-abso = Serrated tendrils carefully pull { $a1 } to { $a2 }, absorbing the body and creating it anew.
+your-body-has-been-returned-to-the = Your body has been returned to the nest. You are being remade anew, and will awaken shortly. </br><b>Your memories will remain intact in your new body, as your soul is being salvaged</b>
+serrated-tendrils-eagerly-pull-to-tearin = Serrated tendrils eagerly pull { $a1 } to { $a2 }, tearing the body apart as its blood seeps over the eggs.
+the-necropolis-is-pleased-with-your-sacr = <b>The Necropolis is pleased with your sacrifice. You feel confident your existence after death is secure.</b>
+you-have-been-pulled-back-from-beyond = <b>You have been pulled back from beyond the grave, with a new body and renewed purpose. Glory to the Necropolis!</b>
+one-of-the-eggs-swells-to-an = One of the eggs swells to an unnatural size and tumbles free. It's ready to hatch!
+the-tendril-writhes-in-fury-as-the = The tendril writhes in fury as the earth around it begins to crack and break apart! Get back!
+interact-to-grab-loot-before-collapse = interact to grab loot before collapse!
+youve-grabbed-what-you-can-now-get = You've grabbed what you can, now get out!
+you-might-have-some-time-to-grab = You might have some time to grab some goodies with an open hand before it collapses!
+youve-already-gotten-some-loot-just-get = You've already gotten some loot, just get out of there with it!
+something-falls-free-of-the-tendril = Something falls free of the tendril!
+the-tendril-falls-inward-the-ground-arou = The tendril falls inward, the ground around it widening into a yawning chasm!

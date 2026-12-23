@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_equipment_spellbook_entries_defensive_items;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class datum_spellbook_entry_item_wands : datum_spellbook_entry_it
         if (user.belt is not obj_item_storage_belt_wands)
         {
             var equipped = await user.equip_to_slot_if_possible(to_equip, ITEM_SLOT_BELT, disable_warning: TRUE);
-            to_chat(user, span_notice(I18n.T("\\A [] has been summoned [].", to_equip.name, Dm.truthy(equipped) ? I18n.T("on your waist") : I18n.T("at your feet"))));
+            to_chat(user, span_notice(I18n.T(Tx.has_been_summoned, to_equip.name, Dm.truthy(equipped) ? I18n.T(Tx.on_your_waist) : I18n.T(Tx.at_your_feet))));
             return;
         }
         var bandolier = Dm.@new<obj_item_storage_belt_wand_bandolier>(user.drop_location());
@@ -26,7 +27,7 @@ public partial class datum_spellbook_entry_item_wands : datum_spellbook_entry_it
             bandolier.atom_storage.attempt_insert(wand, user, messages: FALSE);
         qdel(to_equip);
         var worn = await user.equip_to_slot_if_possible(bandolier, ITEM_SLOT_SUITSTORE, disable_warning: TRUE);
-        to_chat(user, span_notice(I18n.T("\\A [] has been summoned [].", bandolier.name, Dm.truthy(worn) ? I18n.T("across your chest") : I18n.T("at your feet"))));
+        to_chat(user, span_notice(I18n.T(Tx.has_been_summoned, bandolier.name, Dm.truthy(worn) ? I18n.T(Tx.across_your_chest) : I18n.T(Tx.at_your_feet))));
     }
 }
 

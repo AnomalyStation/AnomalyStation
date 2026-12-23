@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_firealarm;
 
 namespace Anomaly.Core.Tg;
 
@@ -258,7 +259,7 @@ public partial class obj_machinery_firealarm : obj_machinery
             return FALSE;
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         update_appearance();
-        visible_message(span_warning(I18n.T("Sparks fly out of []!", this)));
+        visible_message(span_warning(I18n.T(Tx.sparks_fly_out_of, this)));
         if (user != null)
         {
             balloon_alert(user, "circuitry fried");
@@ -371,19 +372,19 @@ public partial class obj_machinery_firealarm : obj_machinery
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(my_area?.fire) || Dm.truthy(LAZYLEN(my_area?.active_firelocks)))
         {
-            Dm.append(ref dot, I18n.T("The local area hazard light is flashing."));
-            Dm.append(ref dot, I18n.T("The fault location display is [] ([]).", my_area.fault_location, my_area.fault_status == AREA_FAULT_AUTOMATIC ? I18n.T("Automatic Detection") : I18n.T("Manual Trigger")));
+            Dm.append(ref dot, I18n.T(Tx.the_local_area_hazard_light_is_flashing));
+            Dm.append(ref dot, I18n.T(Tx.the_fault_location_display_is, my_area.fault_location, my_area.fault_status == AREA_FAULT_AUTOMATIC ? I18n.T(Tx.automatic_detection) : I18n.T(Tx.manual_trigger)));
             if (Dm.truthy(is_station_level(z)))
-                Dm.append(ref dot, I18n.T("The station security alert level is [].", SSsecurity_level.get_current_level_as_text()));
-            Dm.append(ref dot, I18n.T("<b>Left-Click</b> to activate all firelocks in this area."));
-            Dm.append(ref dot, I18n.T("<b>Right-Click</b> to reset firelocks in this area."));
+                Dm.append(ref dot, I18n.T(Tx.the_station_security_alert_level_is, SSsecurity_level.get_current_level_as_text()));
+            Dm.append(ref dot, I18n.T(Tx.left_click_to_activate_all_firelocks_in));
+            Dm.append(ref dot, I18n.T(Tx.right_click_to_reset_firelocks_in_this));
         }
         else
         {
             if (Dm.truthy(is_station_level(z)))
-                Dm.append(ref dot, I18n.T("The station security alert level is [].", SSsecurity_level.get_current_level_as_text()));
-            Dm.append(ref dot, I18n.T("The local area thermal detection light is [].", Dm.truthy(my_area.fire_detect) ? I18n.T("lit") : I18n.T("unlit")));
-            Dm.append(ref dot, I18n.T("<b>Left-Click</b> to activate all firelocks in this area."));
+                Dm.append(ref dot, I18n.T(Tx.the_station_security_alert_level_is, SSsecurity_level.get_current_level_as_text()));
+            Dm.append(ref dot, I18n.T(Tx.the_local_area_thermal_detection_light_i, Dm.truthy(my_area.fire_detect) ? I18n.T(Tx.lit) : I18n.T(Tx.unlit)));
+            Dm.append(ref dot, I18n.T(Tx.left_click_to_activate_all_firelocks_in));
         }
         return dot;
     }
@@ -530,7 +531,7 @@ public partial class obj_machinery_firealarm : obj_machinery
             return NONE;
         toggle_panel_open();
         tool.play_tool_sound(this);
-        balloon_alert_to_viewers(I18n.T("wires []", Dm.truthy(panel_open) ? "exposed" : "unexposed"));
+        balloon_alert_to_viewers(I18n.T(Tx.wires, Dm.truthy(panel_open) ? "exposed" : "unexposed"));
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
     }
@@ -548,16 +549,16 @@ public partial class obj_machinery_firealarm : obj_machinery
             return NONE;
         if (Dm.num(atom_integrity) >= max_integrity)
         {
-            balloon_alert(user, I18n.T("already in good condition!"));
+            balloon_alert(user, I18n.T(Tx.already_in_good_condition));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(tool.tool_start_check(user, amount: 1)))
             return ITEM_INTERACT_BLOCKING;
-        balloon_alert_to_viewers(I18n.T("repairing..."));
+        balloon_alert_to_viewers(I18n.T(Tx.repairing));
         if (!Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, amount: 1, volume: 50, extra_checks: Dm.@new<datum_callback>(this, nameof(state_callback), null, TRUE))))
             return ITEM_INTERACT_BLOCKING;
         await repair_damage(INFINITY);
-        balloon_alert_to_viewers(I18n.T("repaired"));
+        balloon_alert_to_viewers(I18n.T(Tx.repaired));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -568,13 +569,13 @@ public partial class obj_machinery_firealarm : obj_machinery
             return NONE;
         if (!Dm.eq(buildstage, FIRE_ALARM_BUILD_SECURED))
         {
-            balloon_alert(user, I18n.T("no wires to cut!"));
+            balloon_alert(user, I18n.T(Tx.no_wires_to_cut));
             return ITEM_INTERACT_BLOCKING;
         }
 
         tool.play_tool_sound(this);
         Dm.@new<obj_item_stack_cable_coil>(user.loc, 5);
-        balloon_alert_to_viewers(I18n.T("wires removed"));
+        balloon_alert_to_viewers(I18n.T(Tx.wires_removed));
         buildstage = FIRE_ALARM_BUILD_NO_WIRES;
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
@@ -588,17 +589,17 @@ public partial class obj_machinery_firealarm : obj_machinery
         if (!Dm.eq(buildstage, FIRE_ALARM_BUILD_NO_WIRES))
             return NONE;
 
-        loc.balloon_alert_to_viewers(I18n.T("removing circuit..."));
+        loc.balloon_alert_to_viewers(I18n.T(Tx.removing_circuit));
         if (!Dm.truthy(await tool.use_tool(this, user, 2 * SECONDS, volume: 50, extra_checks: Dm.@new<datum_callback>(this, nameof(state_callback), FIRE_ALARM_BUILD_NO_WIRES, TRUE))))
             return ITEM_INTERACT_BLOCKING;
         if (Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
         {
-            balloon_alert_to_viewers(I18n.T("broken circuit removed"));
+            balloon_alert_to_viewers(I18n.T(Tx.broken_circuit_removed));
             await set_machine_stat(Dm.bitand(machine_stat, Dm.bitnot(BROKEN)));
         }
         else
         {
-            balloon_alert_to_viewers(I18n.T("circuit removed"));
+            balloon_alert_to_viewers(I18n.T(Tx.circuit_removed));
             Dm.@new<obj_item_electronics_firealarm>(user.drop_location());
         }
         buildstage = FIRE_ALARM_BUILD_NO_CIRCUIT;
@@ -619,11 +620,11 @@ public partial class obj_machinery_firealarm : obj_machinery
             return NONE;
         if (!Dm.eq(buildstage, FIRE_ALARM_BUILD_NO_CIRCUIT))
         {
-            balloon_alert(user, I18n.T("remove [] first!", Dm.eq(buildstage, FIRE_ALARM_BUILD_SECURED) ? "wires" : "circuit"));
+            balloon_alert(user, I18n.T(Tx.remove_first, Dm.eq(buildstage, FIRE_ALARM_BUILD_SECURED) ? "wires" : "circuit"));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        loc.balloon_alert_to_viewers(I18n.T("[] removed", Dm.initial(typeof(obj_item_wallframe_firealarm), (obj_item_wallframe_firealarm f) => f.name)));
+        loc.balloon_alert_to_viewers(I18n.T(Tx.removed, Dm.initial(typeof(obj_item_wallframe_firealarm), (obj_item_wallframe_firealarm f) => f.name)));
         Dm.@new<obj_item_wallframe_firealarm>(user.drop_location());
         tool.play_tool_sound(loc);
         qdel(this);
@@ -647,7 +648,7 @@ public partial class obj_machinery_firealarm : obj_machinery
             return NONE;
         if (!Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("expose wires first!"));
+            balloon_alert(user, I18n.T(Tx.expose_wires_first));
             return ITEM_INTERACT_BLOCKING;
         }
         await wires.interact(user);
@@ -661,11 +662,11 @@ public partial class obj_machinery_firealarm : obj_machinery
             return NONE;
         if (!Dm.truthy(await coil.use(5)))
         {
-            balloon_alert(user, I18n.T("need 5 cables!"));
+            balloon_alert(user, I18n.T(Tx.need_5_cables));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        balloon_alert_to_viewers(I18n.T("wires installed"));
+        balloon_alert_to_viewers(I18n.T(Tx.wires_installed));
         buildstage = FIRE_ALARM_BUILD_SECURED;
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
@@ -678,11 +679,11 @@ public partial class obj_machinery_firealarm : obj_machinery
             return NONE;
         if (!Dm.truthy(await user.transferItemToLoc(circuit, this)))
         {
-            balloon_alert(user, I18n.T("can't install!"));
+            balloon_alert(user, I18n.T(Tx.cant_install));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        balloon_alert_to_viewers(I18n.T("circuit installed"));
+        balloon_alert_to_viewers(I18n.T(Tx.circuit_installed));
         qdel(circuit);
         buildstage = FIRE_ALARM_BUILD_NO_WIRES;
         update_appearance();
@@ -697,7 +698,7 @@ public partial class obj_machinery_firealarm : obj_machinery
         if (!Dm.truthy(await pseudocircuit.adapt_circuit(user as mob_living_silicon_robot, circuit_cost: 0.015f * STANDARD_CELL_CHARGE)))
             return ITEM_INTERACT_BLOCKING;
 
-        balloon_alert_to_viewers(I18n.T("circuit installed"));
+        balloon_alert_to_viewers(I18n.T(Tx.circuit_installed));
         buildstage = FIRE_ALARM_BUILD_NO_WIRES;
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
@@ -789,7 +790,7 @@ public partial class obj_item_wallframe_firealarm : obj_item_wallframe
         area A = get_area(user) as area;
         if (Dm.truthy(A.always_unpowered))
         {
-            balloon_alert(user, I18n.T("cannot place in this area!"));
+            balloon_alert(user, I18n.T(Tx.cannot_place_in_this_area));
             return FALSE;
         }
         return await base.try_build(support, user);
@@ -825,7 +826,7 @@ public partial class obj_machinery_firealarm : obj_machinery
         object sw__1 = rcd_data[RCD_DESIGN_MODE];
         if (Dm.eq(sw__1, RCD_WALLFRAME))
         {
-            balloon_alert_to_viewers(I18n.T("circuit installed"));
+            balloon_alert_to_viewers(I18n.T(Tx.circuit_installed));
             buildstage = FIRE_ALARM_BUILD_NO_WIRES;
             update_appearance();
             return TRUE;
@@ -878,7 +879,7 @@ public partial class obj_machinery_firealarm : obj_machinery
     {
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            balloon_alert(user, I18n.T("control circuitry malfunctioning!"));
+            balloon_alert(user, I18n.T(Tx.control_circuitry_malfunctioning));
             return;
         }
         toggle_fire_detect(user);

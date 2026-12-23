@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_rcd_RPLD;
 
 namespace Anomaly.Core.Tg;
 
@@ -105,8 +106,8 @@ public partial class obj_item_construction_plumbing : obj_item_construction
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("You can scroll your mouse wheel to change the piping layer."));
-        Dm.append(ref dot, I18n.T("You can right click a fluid duct to set the Plumbing RPD to its color and layer."));
+        Dm.append(ref dot, I18n.T(Tx.you_can_scroll_your_mouse_wheel_to));
+        Dm.append(ref dot, I18n.T(Tx.you_can_right_click_a_fluid_duct));
         return dot;
     }
 
@@ -369,7 +370,7 @@ public partial class obj_item_construction_plumbing : obj_item_construction
                 current_loc = GLOB.plumbing_layers.len;
             current_layer = GLOB.plumbing_layers[current_loc] as string;
         }
-        to_chat(source, span_notice(I18n.T("You set the layer to [].", current_layer)));
+        to_chat(source, span_notice(I18n.T(Tx.you_set_the_layer_to, current_layer)));
     }
 }
 

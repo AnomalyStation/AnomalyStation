@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_node_drone_node_drone;
 
 namespace Anomaly.Core.Tg;
 
@@ -57,9 +58,9 @@ public partial class mob_living_basic_node_drone : mob_living_basic
         DmList dot = await base.examine(user, __extra) as DmList;
         object sameside = user.faction_check_atom(this, exact_match: FALSE);
         if (Dm.truthy(sameside))
-            Dm.append(ref dot, span_notice(I18n.T("This drone is currently attached to a mineral vent. You should protect it from harm to secure the mineral vent.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.this_drone_is_currently_attached_to_a)));
         else
-            Dm.append(ref dot, span_warning(I18n.T("This vile Nanotrasen trash is trying to destroy the environment. Attack it to free the mineral vent from its grasp.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.this_vile_nanotrasen_trash_is_trying_to)));
         return dot;
     }
 
@@ -98,19 +99,19 @@ public partial class mob_living_basic_node_drone : mob_living_basic
         update_appearance(UPDATE_ICON_STATE);
         if (prob(1))
         {
-            await say(I18n.T("I have to go now, my planet needs me."));
+            await say(I18n.T(Tx.i_have_to_go_now_my_planet));
             funny_ending = true;
         }
         if (Dm.truthy(success))
-            visible_message(span_notice(I18n.T("The drone flies away to safety as the vent is secured.")));
+            visible_message(span_notice(I18n.T(Tx.the_drone_flies_away_to_safety_as)));
         else
-            visible_message(span_danger(I18n.T("The drone flies away after failing to open the vent!")));
+            visible_message(span_danger(I18n.T(Tx.the_drone_flies_away_after_failing_to)));
         animate(this, Dm.named("pixel_z", 400), Dm.named("time", 2 * SECONDS), Dm.named("easing", Dm.bitor(QUAD_EASING, EASE_IN)), Dm.named("flags", ANIMATION_PARALLEL));
         await sleep(2 * SECONDS);
         if (funny_ending)
         {
             playsound(this, Dm.resource("sound/effects/explosion/explosion3.ogg"), 50, FALSE); //node drone died on the way back to his home planet.
-            visible_message(span_notice(I18n.T("...or maybe not.")));
+            visible_message(span_notice(I18n.T(Tx.or_maybe_not)));
         }
         qdel(this);
     }

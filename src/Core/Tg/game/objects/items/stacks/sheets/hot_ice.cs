@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_stacks_sheets_hot_ice;
 
 namespace Anomaly.Core.Tg;
 
@@ -17,7 +18,7 @@ public partial class obj_item_stack_sheet_hot_ice : obj_item_stack_sheet
     // tg: code/game/objects/items/stacks/sheets/hot_ice.dm:11
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins licking \\the []! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_licking_it_looks_like_trying_to, user, this, user.p_theyre())));
         return FIRELOSS;//dont you kids know that stuff is toxic?
     }
 }

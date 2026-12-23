@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_weaponry_melee_soulscythe;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,7 +36,7 @@ public partial class obj_item_soulscythe : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, Dm.truthy(soul.ckey) ? span_nicegreen(I18n.T("There is a soul inhabiting it.")) : span_danger(I18n.T("It's dormant.")));
+        Dm.append(ref dot, Dm.truthy(soul.ckey) ? span_nicegreen(I18n.T(Tx.there_is_a_soul_inhabiting_it)) : span_danger(I18n.T(Tx.its_dormant)));
         return dot;
     }
 
@@ -53,7 +54,7 @@ public partial class obj_item_soulscythe : obj_item
     {
         if (Dm.truthy(soul.ckey) && !Dm.truthy(soul.faction_check_atom(user)))
         {
-            to_chat(user, span_warning(I18n.T("You can't pick up []!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_pick_up, this)));
             return null;
         }
         return await base.attack_hand(user, modifiers, __extra);
@@ -84,11 +85,11 @@ public partial class obj_item_soulscythe : obj_item
             return null;
         if (!Dm.truthy(Dm.bitand(GLOB.ghost_role_flags, GHOSTROLE_STATION_SENTIENCE)))
         {
-            balloon_alert(user, I18n.T("you can't awaken the scythe!"));
+            balloon_alert(user, I18n.T(Tx.you_cant_awaken_the_scythe));
             return null;
         }
         @using = TRUE;
-        balloon_alert(user, I18n.T("you hold the scythe up..."));
+        balloon_alert(user, I18n.T(Tx.you_hold_the_scythe_up));
         ADD_TRAIT(this, TRAIT_NODROP, type);
         mob chosen_one = await SSpolling.poll_ghosts_for_target(
             check_jobban: ROLE_PAI,
@@ -108,7 +109,7 @@ public partial class obj_item_soulscythe : obj_item
     {
         if (ghost == null)
         {
-            balloon_alert(master, I18n.T("the scythe is dormant!"));
+            balloon_alert(master, I18n.T(Tx.the_scythe_is_dormant));
             REMOVE_TRAIT(this, TRAIT_NODROP, type);
             @using = FALSE;
             return;
@@ -118,7 +119,7 @@ public partial class obj_item_soulscythe : obj_item
         soul.copy_languages(master, LANGUAGE_MASTER); //Make sure the sword can understand and communicate with the master.
         soul.set_allies(Dm.list(Dm.text("[]", REF(master))));
         soul.set_faction(null);
-        balloon_alert(master, I18n.T("the scythe glows"));
+        balloon_alert(master, I18n.T(Tx.the_scythe_glows));
         add_overlay("soulscythe_gem");
         density = TRUE;
         if (!ismob(loc))
@@ -135,7 +136,7 @@ public partial class obj_item_soulscythe : obj_item
             return null;
         if (!isturf(loc))
         {
-            balloon_alert(user, I18n.T("resist out!"));
+            balloon_alert(user, I18n.T(Tx.resist_out));
             move_cooldown = world.time + 1 * SECONDS; // COOLDOWN_START(src, move_cooldown, 1 SECONDS)
             return null;
         }
@@ -184,7 +185,7 @@ public partial class obj_item_soulscythe : obj_item
         if (amount > Dm.num(soul.get_blood_volume()))
         {
             if (Dm.truthy(message))
-                to_chat(soul, span_warning(I18n.T("Not enough blood!")));
+                to_chat(soul, span_warning(I18n.T(Tx.not_enough_blood)));
             return FALSE;
         }
         soul.adjust_blood_volume(-amount);
@@ -211,13 +212,13 @@ public partial class obj_item_soulscythe : obj_item
     {
         if (!Dm.truthy(use_blood(10)))
             return;
-        balloon_alert(soul, I18n.T("you resist..."));
+        balloon_alert(soul, I18n.T(Tx.you_resist));
         if (!Dm.truthy(await do_after(soul, 5 * SECONDS, this, timed_action_flags: IGNORE_TARGET_LOC_CHANGE)))
         {
-            balloon_alert(soul, I18n.T("interrupted!"));
+            balloon_alert(soul, I18n.T(Tx.interrupted));
             return;
         }
-        balloon_alert(soul, I18n.T("you break out"));
+        balloon_alert(soul, I18n.T(Tx.you_break_out));
         if (ismob(loc))
         {
             mob holder = (mob)loc;
@@ -264,7 +265,7 @@ public partial class obj_item_soulscythe : obj_item
         await projectile.aim_projectile(attacked_atom, this);
         projectile.firer = this;
         await projectile.fire(null, attacked_atom);
-        visible_message(span_danger(I18n.T("[] fires at []!", this, attacked_atom)), span_notice(I18n.T("You fire at []!", attacked_atom)));
+        visible_message(span_danger(I18n.T(Tx.fires_at, this, attacked_atom)), span_notice(I18n.T(Tx.you_fire_at, attacked_atom)));
         playsound(this, Dm.resource("sound/effects/magic/fireball.ogg"), 50, TRUE);
     }
 
@@ -277,7 +278,7 @@ public partial class obj_item_soulscythe : obj_item
             if (attacked_mob.stat != DEAD)
                 give_blood(15);
             await attacked_mob.apply_damage(damage: force * (ismining(attacked_mob) ? 2 : 1), sharpness: SHARP_EDGED, exposed_wound_bonus: 5);
-            to_chat(attacked_mob, span_userdanger(I18n.T("You're slashed by []!", this)));
+            to_chat(attacked_mob, span_userdanger(I18n.T(Tx.youre_slashed_by, this)));
         }
         else if ((ismachinery(attacked_atom) || isstructure(attacked_atom)) && Dm.truthy(use_blood(5)))
         {
@@ -290,7 +291,7 @@ public partial class obj_item_soulscythe : obj_item
         animate(this);
         SpinAnimation(5);
         _addtimer(Dm.@new<datum_callback>(this, nameof(reset_spin)), 1 * SECONDS, file: "code/game/objects/items/weaponry/melee/soulscythe.dm", line: 221);
-        visible_message(span_danger(I18n.T("[] slashes []!", this, attacked_atom)), span_notice(I18n.T("You slash []!", attacked_atom)));
+        visible_message(span_danger(I18n.T(Tx.slashes, this, attacked_atom)), span_notice(I18n.T(Tx.you_slash, attacked_atom)));
         playsound(this, Dm.resource("sound/items/weapons/bladeslice.ogg"), 50, TRUE);
         await do_attack_animation(attacked_atom, ATTACK_EFFECT_SLASH);
     }
@@ -303,14 +304,14 @@ public partial class obj_item_soulscythe : obj_item
         attack_cooldown = world.time + 5 * SECONDS; // COOLDOWN_START(src, attack_cooldown, 5 SECONDS)
         animate(this);
         charging = TRUE;
-        visible_message(span_danger(I18n.T("[] starts charging...", this)));
-        balloon_alert(soul, I18n.T("you start charging..."));
+        visible_message(span_danger(I18n.T(Tx.starts_charging, this)));
+        balloon_alert(soul, I18n.T(Tx.you_start_charging));
         if (!Dm.truthy(await do_after(soul, 2 * SECONDS, this, timed_action_flags: IGNORE_TARGET_LOC_CHANGE)))
         {
-            balloon_alert(soul, I18n.T("interrupted!"));
+            balloon_alert(soul, I18n.T(Tx.interrupted));
             return;
         }
-        visible_message(span_danger(I18n.T("[] charges at []!", this, attacked_atom)), span_notice(I18n.T("You charge at []!", attacked_atom)));
+        visible_message(span_danger(I18n.T(Tx.charges_at, this, attacked_atom)), span_notice(I18n.T(Tx.you_charge_at, attacked_atom)));
         Dm.@new<obj_effect_temp_visual_mook_dust>(get_turf(this));
         playsound(this, Dm.resource("sound/items/weapons/thudswoosh.ogg"), 50, TRUE);
         SpinAnimation(1);

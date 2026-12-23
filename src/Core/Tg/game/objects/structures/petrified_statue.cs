@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_petrified_statue;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,7 +44,7 @@ public partial class obj_structure_statue_petrified : obj_structure_statue
         petrified_mob = living;
         if (living.buckled != null)
             Waiting.NoSleep(living.buckled.unbuckle_mob(living, force: TRUE));
-        living.visible_message(span_warning(I18n.T("[]'s skin rapidly turns to marble!", living)), span_userdanger(I18n.T("Your body freezes up! Can't... move... can't... think...")));
+        living.visible_message(span_warning(I18n.T(Tx.s_skin_rapidly_turns_to_marble, living)), span_userdanger(I18n.T(Tx.your_body_freezes_up_cant_move_cant)));
         Waiting.NoSleep(living.forceMove(this));
         living.add_traits(Dm.list(TRAIT_GODMODE, TRAIT_MUTE, TRAIT_NOBLOOD), STATUE_MUTE);
         living.add_faction(FACTION_MIMIC); //Stops mimics from instaqdeling people in statues
@@ -103,7 +104,7 @@ public partial class obj_structure_statue_petrified : obj_structure_statue
                 if (petrified_mob != null)
                 {
                     Waiting.NoSleep(statue_mob.mind.transfer_to(petrified_mob));
-                    to_chat(petrified_mob, span_notice(I18n.T("You slowly come back to your senses. You are in control of yourself again!")));
+                    to_chat(petrified_mob, span_notice(I18n.T(Tx.you_slowly_come_back_to_your_senses)));
                 }
             }
             qdel(statue_mob);
@@ -121,7 +122,7 @@ public partial class obj_structure_statue_petrified : obj_structure_statue
     public override async DmTask atom_deconstruct(float? disassembled = null)
     {
         disassembled ??= TRUE;
-        string destruction_message = I18n.T("[] shatters!", this);
+        string destruction_message = I18n.T(Tx.shatters, this);
         if (!Dm.truthy(disassembled))
         {
             if (petrified_mob != null)
@@ -133,10 +134,10 @@ public partial class obj_structure_statue_petrified : obj_structure_statue
                     obj_item_organ_brain carbon_brain = petrified_carbon.get_organ_slot(ORGAN_SLOT_BRAIN) as obj_item_organ_brain;
                     await carbon_brain.Remove(petrified_carbon);
                     await carbon_brain.forceMove(get_turf(this));
-                    carbon_brain.name = I18n.T("petrified []", carbon_brain.name);
-                    carbon_brain.desc = I18n.T("[] This one seems a bit more... smooth than a normal brain. Probably'd still work.", carbon_brain.desc);
+                    carbon_brain.name = I18n.T(Tx.petrified, carbon_brain.name);
+                    carbon_brain.desc = I18n.T(Tx.this_one_seems_a_bit_more_smooth, carbon_brain.desc);
                     await carbon_brain.add_atom_colour(Dm.list(rgb(77, 77, 77), rgb(150, 150, 150), rgb(28, 28, 28), rgb(0, 0, 0)), FIXED_COLOUR_PRIORITY);
-                    destruction_message = I18n.T("[] shatters, a solid brain tumbling out!", this);
+                    destruction_message = I18n.T(Tx.shatters_a_solid_brain_tumbling_out, this);
                 }
                 await petrified_mob.dust();
             }
@@ -150,7 +151,7 @@ public partial class obj_structure_statue_petrified : obj_structure_statue
         if (petrified_mob == null)
             return await base.animate_atom_living(owner);
         mob_living_basic_statue new_statue = Dm.@new<mob_living_basic_statue>(drop_location());
-        new_statue.name = I18n.T("statue of []", petrified_mob.name);
+        new_statue.name = I18n.T(Tx.statue_of, petrified_mob.name);
         if (owner != null)
             await new_statue.befriend(owner);
         new_statue.icon = Dm.resource("icons/blanks/32x32.dmi");
@@ -161,7 +162,7 @@ public partial class obj_structure_statue_petrified : obj_structure_statue
         await new_statue.update_atom_colour();
         if (petrified_mob.mind != null)
             await petrified_mob.mind.transfer_to(new_statue);
-        to_chat(new_statue, span_userdanger(I18n.T("You are an animate statue. You cannot move when monitored, but are nearly invincible and deadly when unobserved! [].", owner != null ? I18n.T("Do not harm [], your creator", owner) : "")));
+        to_chat(new_statue, span_userdanger(I18n.T(Tx.you_are_an_animate_statue_you_cannot, owner != null ? I18n.T(Tx.do_not_harm_your_creator, owner) : "")));
         await forceMove(new_statue);
         return new_statue;
     }
@@ -190,7 +191,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
         if (!isturf(loc))
             return FALSE;
         obj_structure_statue_petrified new_statue = Dm.@new<obj_structure_statue_petrified>(loc, this, statue_timer, save_brain);
-        new_statue.name = I18n.T("statue of []", name);
+        new_statue.name = I18n.T(Tx.statue_of, name);
         new_statue.icon = Dm.resource("icons/blanks/32x32.dmi");
         new_statue.icon_state = "nothing";
         new_statue.appearance_flags = Dm.num(Dm.bitor(new_statue.appearance_flags, KEEP_TOGETHER));
@@ -209,9 +210,9 @@ public partial class mob_living_basic_pet_dog_corgi : mob_living_basic_pet_dog
         if (!isturf(loc))
             return FALSE;
         obj_structure_statue_petrified new_statue = Dm.@new<obj_structure_statue_petrified>(loc, this, statue_timer);
-        new_statue.name = I18n.T("statue of a corgi");
+        new_statue.name = I18n.T(Tx.statue_of_a_corgi);
         new_statue.icon_state = "corgi";
-        new_statue.desc = I18n.T("If it takes forever, I will wait for you...");
+        new_statue.desc = I18n.T(Tx.if_it_takes_forever_i_will_wait);
         await DmTask.CompletedTask;
         return TRUE;
     }

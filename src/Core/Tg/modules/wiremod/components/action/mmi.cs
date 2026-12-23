@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_components_action_mmi;
 
 namespace Anomaly.Core.Tg;
 
@@ -89,9 +90,9 @@ public partial class obj_item_circuit_component_mmi : obj_item_circuit_component
                 return null;
 
             if (isAI(occupant))
-                to_chat(occupant, Dm.text("[][]", span_boldnotice(I18n.T("Message from remote circuit: ")), span_notice(msg_str)));
+                to_chat(occupant, Dm.text("[][]", span_boldnotice(I18n.T(Tx.message_from_remote_circuit)), span_notice(msg_str)));
             else
-                to_chat(occupant, Dm.text("[][]", span_bold(I18n.T("You hear a message: ")), msg_str));
+                to_chat(occupant, Dm.text("[][]", span_bold(I18n.T(Tx.you_hear_a_message)), msg_str));
             message_cooldown = world.time + MMI_MESSAGE_COOLDOWN; // COOLDOWN_START
         }
         return null;
@@ -124,7 +125,7 @@ public partial class obj_item_circuit_component_mmi : obj_item_circuit_component
             target_mmi = item as obj_item_brain_processor;
             if (target_mmi.brainmob == null)
             {
-                shell.balloon_alert(user, I18n.T("no consciousness detected!"));
+                shell.balloon_alert(user, I18n.T(Tx.no_consciousness_detected));
                 return ITEM_INTERACT_FAILURE;
             }
             new_occupant = target_mmi.brainmob;
@@ -136,12 +137,12 @@ public partial class obj_item_circuit_component_mmi : obj_item_circuit_component
         datum_component_shell shell_comp = shell.GetComponent(typeof(datum_component_shell)) as datum_component_shell;
         if (Dm.truthy(shell_comp.locked))
         {
-            shell.balloon_alert(user, I18n.T("locked!"));
+            shell.balloon_alert(user, I18n.T(Tx.locked));
             return ITEM_INTERACT_FAILURE;
         }
         if (brain != null || boris != null)
         {
-            shell.balloon_alert(user, I18n.T("already has brain!"));
+            shell.balloon_alert(user, I18n.T(Tx.already_has_brain));
             return ITEM_INTERACT_FAILURE;
         }
         if (!Dm.truthy(Waiting.NoSleep(user.transferItemToLoc(item, this))))
@@ -246,7 +247,7 @@ public partial class obj_item_circuit_component_mmi : obj_item_circuit_component
     // tg: code/modules/wiremod/components/action/mmi.dm:221
     public virtual async DmTask confirm_ai_connect(mob_living_silicon_ai user = null, atom_movable shell = null)
     {
-        object confirmation = await tgui_alert(user, I18n.T("Connect to []?", shell), buttons: Dm.list("Yes", "No"));
+        object confirmation = await tgui_alert(user, I18n.T(Tx.connect_to, shell), buttons: Dm.list("Yes", "No"));
         if (!Dm.eq(confirmation, "Yes"))
             return;
         if (QDELETED(this) || QDELETED(user) || QDELETED(shell) || parent?.shell == null || !Dm.truthy(await user.can_interact_with(shell)) || boris == null)
@@ -260,7 +261,7 @@ public partial class obj_item_circuit_component_mmi : obj_item_circuit_component
         if (occupant != null)
         {
             if (occupant != user)
-                shell.balloon_alert(user, I18n.T("occupied!"));
+                shell.balloon_alert(user, I18n.T(Tx.occupied));
             return;
         }
         set_occupant(user);
@@ -289,7 +290,7 @@ public partial class obj_item_circuit_component_mmi : obj_item_circuit_component
         foreach (atom_movable location in Dm.each_cast<atom_movable>(Dm.add(get_nested_locs(ai), ai)))
             Waiting.NoSleep(AddComponentFrom(REF(location), typeof(datum_component_shuttle_move_deferred_checks), nameof(post_movement_checks)));
         Waiting.NoSleep(disconnect_action.Grant(ai));
-        to_chat(ai, span_notice(I18n.T("Established connection with remote circuit.")));
+        to_chat(ai, span_notice(I18n.T(Tx.established_connection_with_remote_circu)));
     }
 
     // tg: code/modules/wiremod/components/action/mmi.dm:256
@@ -345,7 +346,7 @@ public partial class obj_item_circuit_component_mmi : obj_item_circuit_component
             foreach (atom_movable location in Dm.each_cast<atom_movable>(Dm.add(get_nested_locs(ai), ai)))
                 RemoveComponentSource(REF(location), typeof(datum_component_shuttle_move_deferred_checks));
             Waiting.NoSleep(ai.reset_perspective(null));
-            to_chat(ai, span_notice(I18n.T("Disconnected from remote circuit.")));
+            to_chat(ai, span_notice(I18n.T(Tx.disconnected_from_remote_circuit)));
         }
         occupant.remote_control = null;
         UnregisterSignal(occupant, Dm.list(COMSIG_MOB_CLICKON, COMSIG_QDELETING));

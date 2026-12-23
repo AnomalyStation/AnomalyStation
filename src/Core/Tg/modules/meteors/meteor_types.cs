@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_meteors_meteor_types;
 
 namespace Anomaly.Core.Tg;
 
@@ -166,7 +167,7 @@ public partial class obj_effect_meteor : obj_effect
         object dot = await base.examine(user, __extra);
 
         if (Dm.ge(user.mind?.get_skill_level(typeof(datum_skill_athletics)), SKILL_LEVEL_LEGENDARY))
-            Dm.append(ref dot, span_notice(I18n.T("On second thought, it doesn't look too tough.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.on_second_thought_it_doesnt_look_too)));
         check_examine_award(user);
         return dot;
     }
@@ -530,7 +531,7 @@ public partial class datum_component_meteor_combat : datum_component
         {
             if (Dm.lt(user.mind?.get_skill_level(typeof(datum_skill_athletics)), SKILL_LEVEL_EXPERT))
             {
-                to_chat(user, span_warning(I18n.T("\\The [] is too heavy for you!", parent)));
+                to_chat(user, span_warning(I18n.T(Tx.is_too_heavy_for_you, parent)));
                 return FALSE;
             }
             playsound((atom)parent, Dm.resource("sound/items/baseballhit.ogg"), 100, TRUE);
@@ -543,13 +544,13 @@ public partial class datum_component_meteor_combat : datum_component
             obj_item_melee_powerfist fist = (obj_item_melee_powerfist)attacking_item;
             if (fist.tank == null)
             {
-                to_chat(user, span_warning(I18n.T("\\The [] has no gas tank!", fist)));
+                to_chat(user, span_warning(I18n.T(Tx.has_no_gas_tank, fist)));
                 return FALSE;
             }
             datum_gas_mixture gas_used = fist.tank.remove_air(fist.gas_per_fist * 3) as datum_gas_mixture; // 3 is HIGH_PRESSURE setting on powerfist.
             if (gas_used == null || !Dm.truthy(molar_cmp_equals(gas_used.total_moles(), fist.gas_per_fist * 3)))
             {
-                to_chat(user, span_warning(I18n.T("\\The [] didn't have enough gas to budge \\the []!", fist, parent)));
+                to_chat(user, span_warning(I18n.T(Tx.didnt_have_enough_gas_to_budge, fist, parent)));
                 return FALSE;
             }
             playsound((atom)parent, Dm.resource("sound/items/weapons/resonator_blast.ogg"), 50, TRUE);

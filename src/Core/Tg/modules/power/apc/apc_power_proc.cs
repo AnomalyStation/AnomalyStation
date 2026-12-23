@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_apc_apc_power_proc;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,12 +52,12 @@ public partial class obj_machinery_power_apc : obj_machinery_power
     {
         if (Dm.truthy(low_power_nightshift_lights))
         {
-            balloon_alert(user, I18n.T("power is too low!"));
+            balloon_alert(user, I18n.T(Tx.power_is_too_low));
             return;
         }
         if (last_nightshift_switch > world.time - 10 * SECONDS) //~10 seconds between each toggle to prevent spamming
         {
-            balloon_alert(user, I18n.T("night breaker is cycling!"));
+            balloon_alert(user, I18n.T(Tx.night_breaker_is_cycling));
             return;
         }
         last_nightshift_switch = world.time;
@@ -91,8 +92,8 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         operating = Dm.not(operating);
         if (Dm.truthy(user))
         {
-            string enabled_or_disabled = Dm.truthy(operating) ? I18n.T("enabled") : I18n.T("disabled");
-            balloon_alert(user, I18n.T("power []", enabled_or_disabled));
+            string enabled_or_disabled = Dm.truthy(operating) ? I18n.T(Tx.enabled) : I18n.T(Tx.disabled);
+            balloon_alert(user, I18n.T(Tx.power, enabled_or_disabled));
             user.log_message(Dm.text("turned [] the []", enabled_or_disabled, this), LOG_GAME);
             add_hiddenprint(user);
         }

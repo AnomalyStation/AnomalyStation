@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_turfs_open__open;
 
 namespace Anomaly.Core.Tg;
 
@@ -1040,7 +1041,7 @@ public partial class turf_open : turf
         if (!Dm.truthy(Dm.bitand(lube, SLIDE_ICE)))
         {
             // Ice slides are intended to be combo'd so don't give the feedback
-            to_chat(slipper, span_notice(Dm.truthy(slippable) ? I18n.T("You slipped on \\the []!", slippable) : I18n.T("You slipped!")));
+            to_chat(slipper, span_notice(Dm.truthy(slippable) ? I18n.T(Tx.you_slipped_on, slippable) : I18n.T(Tx.you_slipped)));
             playsound(slipper.loc, Dm.resource("sound/misc/slip.ogg"), 50, TRUE, -3); // tg: code/game/turfs/open/_open.dm:575
         }
 
@@ -1135,7 +1136,7 @@ public partial class turf_open : turf
         obj_structure_lattice_catwalk existing_catwalk = Dm.locate<obj_structure_lattice_catwalk>(this);
         if (Dm.truthy(existing_catwalk))
         {
-            to_chat(user, span_warning(I18n.T("There is already a catwalk here!")));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_already_a_catwalk_here)));
             return;
         }
 
@@ -1143,25 +1144,25 @@ public partial class turf_open : turf
         {
             if (Dm.truthy(await used_rods.use(1)))
             {
-                to_chat(user, span_notice(I18n.T("You construct a catwalk.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_construct_a_catwalk)));
                 playsound(this, Dm.resource("sound/items/weapons/genhit.ogg"), 50, TRUE);
                 await catwalk_bait.replace_with_catwalk();
             }
             else
-                to_chat(user, span_warning(I18n.T("You need two rods to build a catwalk!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_two_rods_to_build_a)));
             return;
         }
 
         if (Dm.truthy(await used_rods.use(1)))
         {
-            to_chat(user, span_notice(I18n.T("You construct a lattice.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_construct_a_lattice)));
             playsound(this, Dm.resource("sound/items/weapons/genhit.ogg"), 50, TRUE);
             obj_structure_lattice new_lattice = Dm.@new<obj_structure_lattice>(this);
             if (istype(used_rods, typeof(obj_item_stack_rods_shuttle)) && !istype(loc, typeof(area_shuttle)))
                 await new_lattice.AddElement(typeof(datum_element_shuttle_construction_lattice));
         }
         else
-            to_chat(user, span_warning(I18n.T("You need one rod to build a lattice.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_one_rod_to_build_a)));
     }
 
     /// Very similar to build_with_rods, this exists to allow consistent behavior between different types in terms of how
@@ -1172,12 +1173,12 @@ public partial class turf_open : turf
         obj_structure_lattice lattice = Dm.locate<obj_structure_lattice>(this);
         if (!Dm.truthy(has_valid_support()) && !Dm.truthy(lattice))
         {
-            balloon_alert(user as mob, I18n.T("needs support, place rods!"));
+            balloon_alert(user as mob, I18n.T(Tx.needs_support_place_rods));
             return;
         }
         if (!Dm.truthy(await used_tiles.use(1)))
         {
-            balloon_alert(user as mob, I18n.T("need a floor tile to build!"));
+            balloon_alert(user as mob, I18n.T(Tx.need_a_floor_tile_to_build));
             return;
         }
 
@@ -1210,12 +1211,12 @@ public partial class turf_open : turf
         obj_structure_transport_linear platform = locate_transport<obj_structure_transport_linear>(this);
         if (platform == null)
         {
-            balloon_alert(user as mob, I18n.T("no tram base!"));
+            balloon_alert(user as mob, I18n.T(Tx.no_tram_base));
             return;
         }
         if (!Dm.truthy(await used_tiles.use(1)))
         {
-            balloon_alert(user as mob, I18n.T("no tile!"));
+            balloon_alert(user as mob, I18n.T(Tx.no_tile));
             return;
         }
 
@@ -1234,12 +1235,12 @@ public partial class turf_open : turf
         obj_structure_transport_linear platform = locate_transport<obj_structure_transport_linear>(this);
         if (platform == null)
         {
-            to_chat(user, span_warning(I18n.T("There is no transport frame to attach the anchor!")));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_no_transport_frame_to_attach)));
             return;
         }
         if (!Dm.truthy(await used_stack.use(2)))
         {
-            balloon_alert(user as mob, I18n.T("not enough titanium!"));
+            balloon_alert(user as mob, I18n.T(Tx.not_enough_titanium));
             return;
         }
 

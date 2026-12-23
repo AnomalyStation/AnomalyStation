@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_lighting_light;
 
 namespace Anomaly.Core.Tg;
 
@@ -482,15 +483,15 @@ public partial class obj_machinery_light : obj_machinery
         object dot = await base.examine(user, __extra);
         float sw__1 = status;
         if (sw__1 == LIGHT_OK)
-            Dm.append(ref dot, span_notice(I18n.T("It is turned [].", Dm.truthy(on) ? I18n.T("on") : I18n.T("off"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_turned, Dm.truthy(on) ? I18n.T(Tx.on) : I18n.T(Tx.off))));
         else if (sw__1 == LIGHT_EMPTY)
-            Dm.append(ref dot, span_notice(I18n.T("The [] has been removed.", fitting)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_has_been_removed, fitting)));
         else if (sw__1 == LIGHT_BURNED)
-            Dm.append(ref dot, span_danger(I18n.T("The [] is burnt out.", fitting)));
+            Dm.append(ref dot, span_danger(I18n.T(Tx.the_is_burnt_out, fitting)));
         else if (sw__1 == LIGHT_BROKEN)
-            Dm.append(ref dot, span_danger(I18n.T("The [] has been smashed.", fitting)));
+            Dm.append(ref dot, span_danger(I18n.T(Tx.the_has_been_smashed, fitting)));
         if (cell != null || Dm.truthy(has_mock_cell))
-            Dm.append(ref dot, span_notice(I18n.T("Its backup power charge meter reads []%.", Dm.truthy(has_mock_cell) ? 100 : round((cell.charge / cell.maxcharge) * 100, 0.1f))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_backup_power_charge_meter_reads, Dm.truthy(has_mock_cell) ? 100 : round((cell.charge / cell.maxcharge) * 100, 0.1f))));
         return dot;
     }
 
@@ -502,14 +503,14 @@ public partial class obj_machinery_light : obj_machinery
         {
             if (status == LIGHT_OK)
             {
-                to_chat(user, span_warning(I18n.T("There is a [] already inserted!", fitting)));
+                to_chat(user, span_warning(I18n.T(Tx.there_is_a_already_inserted, fitting)));
                 return ITEM_INTERACT_BLOCKING;
             }
             add_fingerprint(user);
             obj_item_light light_object = tool as obj_item_light;
             if (!istype(light_object, light_type))
             {
-                to_chat(user, span_warning(I18n.T("This type of light requires a []!", fitting)));
+                to_chat(user, span_warning(I18n.T(Tx.this_type_of_light_requires_a, fitting)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(light_object)))
@@ -519,10 +520,10 @@ public partial class obj_machinery_light : obj_machinery
             if (status != LIGHT_EMPTY)
             {
                 await drop_light_tube(user);
-                to_chat(user, span_notice(I18n.T("You replace [].", light_object)));
+                to_chat(user, span_notice(I18n.T(Tx.you_replace, light_object)));
             }
             else
-                to_chat(user, span_notice(I18n.T("You insert [].", light_object)));
+                to_chat(user, span_notice(I18n.T(Tx.you_insert, light_object)));
             if (Dm.truthy(Dm.length(((datum_reagents)light_object.reagents)?.reagent_list)))
             {
                 create_reagents(LIGHT_REAGENT_CAPACITY, Dm.bitor(SEALED_CONTAINER, TRANSPARENT));
@@ -546,7 +547,7 @@ public partial class obj_machinery_light : obj_machinery
         if (Dm.truthy(Dm.bitand(tool.item_flags, ABSTRACT)))
             return NONE;
 
-        to_chat(user, span_userdanger(I18n.T("You stick \\the [] into the light socket!", tool)));
+        to_chat(user, span_userdanger(I18n.T(Tx.you_stick_into_the_light_socket, tool)));
         if (Dm.truthy(has_power()) && Dm.truthy(Dm.bitand(tool.obj_flags, CONDUCTS_ELECTRICITY)))
         {
             do_sparks(3, TRUE, this);
@@ -563,9 +564,9 @@ public partial class obj_machinery_light : obj_machinery
         if (status != LIGHT_EMPTY || Dm.truthy(user.combat_mode))
             return NONE;
         tool.play_tool_sound(this, 75);
-        user.visible_message(span_notice(I18n.T("[] opens []'s casing.", user.name, this)),
-            span_notice(I18n.T("You open []'s casing.", this)),
-            span_hear(I18n.T("You hear unscrewing.")));
+        user.visible_message(span_notice(I18n.T(Tx.opens_s_casing, user.name, this)),
+            span_notice(I18n.T(Tx.you_open_s_casing, this)),
+            span_hear(I18n.T(Tx.you_hear_unscrewing)));
         await deconstruct(disassembled: TRUE);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -698,7 +699,7 @@ public partial class obj_machinery_light : obj_machinery
         obj_item_stock_parts_power_store real_cell = get_cell() as obj_item_stock_parts_power_store;
         if (real_cell.charge > 2.5f * Dm.initial(typeof(obj_item_stock_parts_power_store_cell_emergency_light), (obj_item_stock_parts_power_store_cell_emergency_light p) => p.maxcharge)) //it's meant to handle 120 W, ya doofus
         {
-            visible_message(span_warning(I18n.T("[] short-circuits from too powerful of a power cell!", this)));
+            visible_message(span_warning(I18n.T(Tx.short_circuits_from_too_powerful_of_a, this)));
             await burn_out();
             return FALSE;
         }
@@ -767,14 +768,14 @@ public partial class obj_machinery_light : obj_machinery
 
         if (status == LIGHT_EMPTY)
         {
-            to_chat(user, span_warning(I18n.T("There is no [] in this light!", fitting)));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_no_in_this_light, fitting)));
             return dot;
         }
 
         // make it burn hands unless you're wearing heat insulated gloves or have the RESISTHEAT/RESISTHEATHANDS traits
         if (!Dm.truthy(on))
         {
-            to_chat(user, span_notice(I18n.T("You remove the light [].", fitting)));
+            to_chat(user, span_notice(I18n.T(Tx.you_remove_the_light, fitting)));
             // create a light tube/bulb item and put it in the user's hand
             await drop_light_tube(user);
             return dot;
@@ -790,18 +791,18 @@ public partial class obj_machinery_light : obj_machinery
                 obj_item_organ_stomach_ethereal stomach = maybe_stomach as obj_item_organ_stomach_ethereal;
                 if (stomach.drain_time > Dm.num(world.time))
                     return null;
-                to_chat(user, span_notice(I18n.T("You start channeling some power through the [] into your body.", fitting)));
+                to_chat(user, span_notice(I18n.T(Tx.you_start_channeling_some_power_through, fitting)));
                 stomach.drain_time = Dm.num(world.time) + LIGHT_DRAIN_TIME;
                 while (Dm.truthy(await do_after(user, LIGHT_DRAIN_TIME, target: this)))
                 {
                     stomach.drain_time = Dm.num(world.time) + LIGHT_DRAIN_TIME;
                     if (istype(stomach, typeof(obj_item_organ_stomach_ethereal)))
                     {
-                        to_chat(user, span_notice(I18n.T("You receive some charge from the [].", fitting)));
+                        to_chat(user, span_notice(I18n.T(Tx.you_receive_some_charge_from_the, fitting)));
                         await stomach.adjust_charge(LIGHT_POWER_GAIN);
                     }
                     else
-                        to_chat(user, span_warning(I18n.T("You can't receive charge from the []!", fitting)));
+                        to_chat(user, span_warning(I18n.T(Tx.you_cant_receive_charge_from_the, fitting)));
                 }
                 return null;
             }
@@ -817,9 +818,9 @@ public partial class obj_machinery_light : obj_machinery
             @protected = TRUE;
 
         if (Dm.truthy(@protected) || HAS_TRAIT(user, TRAIT_RESISTHEAT) || HAS_TRAIT(user, TRAIT_RESISTHEATHANDS))
-            to_chat(user, span_notice(I18n.T("You remove the light [].", fitting)));
+            to_chat(user, span_notice(I18n.T(Tx.you_remove_the_light, fitting)));
         else if (user is mob_living_carbon_human telekinetic && Dm.truthy(telekinetic.dna.check_mutation(typeof(datum_mutation_telekinesis))))
-            to_chat(user, span_notice(I18n.T("You telekinetically remove the light [].", fitting)));
+            to_chat(user, span_notice(I18n.T(Tx.you_telekinetically_remove_the_light, fitting)));
         else
         {
             mob_living_carbon_human burnt = user as mob_living_carbon_human;
@@ -827,16 +828,16 @@ public partial class obj_machinery_light : obj_machinery
             await burnt.apply_damage(5, BURN, affecting, wound_bonus: CANT_WOUND);
             if (HAS_TRAIT(user, TRAIT_LIGHTBULB_REMOVER))
             {
-                to_chat(user, span_notice(I18n.T("You feel your [] burning, but the light begins to budge...", affecting.plaintext_zone)));
+                to_chat(user, span_notice(I18n.T(Tx.you_feel_your_burning_but_the_light, affecting.plaintext_zone)));
                 if (!Dm.truthy(await do_after(user, 5 * SECONDS, target: this)))
                     return dot;
                 await burnt.apply_damage(10, BURN, burnt.get_active_hand(), wound_bonus: CANT_WOUND);
-                to_chat(user, span_notice(I18n.T("You manage to remove the light [], shattering it in process.", fitting)));
+                to_chat(user, span_notice(I18n.T(Tx.you_manage_to_remove_the_light_shatterin, fitting)));
                 await break_light_tube();
             }
             else
             {
-                to_chat(user, span_warning(I18n.T("You try to remove the light [], but you burn your hand on it!", fitting)));
+                to_chat(user, span_warning(I18n.T(Tx.you_try_to_remove_the_light_but, fitting)));
                 return dot;
             }
         }
@@ -979,11 +980,11 @@ public partial class obj_machinery_light : obj_machinery
     {
         if (status == LIGHT_EMPTY)
         {
-            to_chat(user, span_warning(I18n.T("There is no [] in this light!", fitting)));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_no_in_this_light, fitting)));
             return null;
         }
 
-        to_chat(user, span_notice(I18n.T("You telekinetically remove the light [].", fitting)));
+        to_chat(user, span_notice(I18n.T(Tx.you_telekinetically_remove_the_light, fitting)));
         // create a light tube/bulb item and put it in the user's hand
         obj_item_light light_tube = await drop_light_tube() as obj_item_light;
         return await light_tube.attack_tk(user);
@@ -993,7 +994,7 @@ public partial class obj_machinery_light : obj_machinery
     public override async DmTask<object> attack_ai(mob user = null)
     {
         no_low_power = Dm.num(!Dm.truthy(no_low_power));
-        to_chat(user, span_notice(I18n.T("Emergency lights for this fixture have been [].", Dm.truthy(no_low_power) ? I18n.T("disabled") : I18n.T("enabled"))));
+        to_chat(user, span_notice(I18n.T(Tx.emergency_lights_for_this_fixture_have_b, Dm.truthy(no_low_power) ? I18n.T(Tx.disabled) : I18n.T(Tx.enabled))));
         await update(FALSE);
         return null;
     }

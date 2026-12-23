@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_components_action_laserpointer;
 
 namespace Anomaly.Core.Tg;
 
@@ -64,7 +65,7 @@ public partial class obj_item_circuit_component_laserpointer : obj_item_circuit_
             mob_living_silicon silicon = target as mob_living_silicon;
             log_combat(shell, silicon, "shone in the sensors", this);
             Waiting.NoSleep(silicon.flash_act(affect_silicon: TRUE)); /// no stunning, just a blind
-            to_chat(silicon, span_danger(I18n.T("Your sensors were overloaded by a weakened laser shone by []!", shell)));
+            to_chat(silicon, span_danger(I18n.T(Tx.your_sensors_were_overloaded_by_a_weaken, shell)));
         }
 
         image laser_location = mutable_appearance(Dm.resource("icons/obj/weapons/guns/projectiles.dmi"), Dm.text("[]_laser", pointer_icon_state)) as image;

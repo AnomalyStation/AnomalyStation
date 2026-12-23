@@ -1,0 +1,12 @@
+the-wisp-has-gone-missing = The wisp has gone missing!
+you-release-the-wisp-it-begins-to = You release the wisp. It begins to bob around your head.
+you-return-the-wisp-to-the-lantern = You return the wisp to the lantern.
+has-a-sad-feeling-for-a-moment = { $a1 } has a sad feeling for a moment, then it passes.
+the-wisp-enhances-your-vision = The wisp enhances your vision.
+your-vision-returns-to-normal = Your vision returns to normal.
+you-unfold-the-ladder-it-extends-much = You unfold the ladder. It extends much farther than you were expecting.
+you-are-blind-and-cant-read-anything = You are blind and can't read anything!
+you-flip-through-the-pages-of-the = You flip through the pages of the book, quickly and conveniently learning every language in existence. Somewhat less conveniently, the aging book crumbles to dust in the process. Whoops.
+you-feel-nothing-but-a-terrible-aftertas = <i>You feel nothing but a terrible aftertaste.</i>
+a-terrible-pain-travels-down-your-back = A terrible pain travels down your back as your wings change shape!
+a-terrible-pain-travels-down-your-back-2 = A terrible pain travels down your back as wings burst out!

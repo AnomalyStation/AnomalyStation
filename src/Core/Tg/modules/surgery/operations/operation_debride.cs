@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_debride;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,7 +37,7 @@ public partial class datum_surgery_operation_limb_debride : datum_surgery_operat
     // tg: code/modules/surgery/operations/operation_debride.dm:34
     public override object all_required_strings()
     {
-        return Dm.add(Dm.list(I18n.T("the limb must have a second degree or worse burn")), base.all_required_strings());
+        return Dm.add(Dm.list(I18n.T(Tx.the_limb_must_have_a_second_degree)), base.all_required_strings());
     }
 
     // tg: code/modules/surgery/operations/operation_debride.dm:37
@@ -61,11 +62,11 @@ public partial class datum_surgery_operation_limb_debride : datum_surgery_operat
         if (sw__1 <= 1)
             return null;
         else if (sw__1 >= 1 && sw__1 <= 2)
-            progress_text = I18n.T(", preparing to remove the last remaining bits of infection");
+            progress_text = I18n.T(Tx.preparing_to_remove_the_last_remaining_b);
         else if (sw__1 >= 2 && sw__1 <= 4)
-            progress_text = I18n.T(", steadily narrowing the remaining bits of infection");
+            progress_text = I18n.T(Tx.steadily_narrowing_the_remaining_bits_of);
         else if (sw__1 >= 5)
-            progress_text = I18n.T(", though there's still quite a lot to excise");
+            progress_text = I18n.T(Tx.though_theres_still_quite_a_lot_to);
 
         return progress_text;
     }
@@ -77,10 +78,10 @@ public partial class datum_surgery_operation_limb_debride : datum_surgery_operat
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to excise infected flesh from []...", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to excise infected flesh from [] with [].", surgeon, FORMAT_LIMB_OWNER(limb), tool)),
-            span_notice(I18n.T("[] begins to excise infected flesh from [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("The infection in your [] stings like hell! It feels like you're being stabbed!", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_begin_to_excise_infected_flesh_from, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_excise_infected_flesh_from_wit, surgeon, FORMAT_LIMB_OWNER(limb), tool)),
+            span_notice(I18n.T(Tx.begins_to_excise_infected_flesh_from, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.the_infection_in_your_stings_like_hell, limb.plaintext_zone));
     }
 
     // tg: code/modules/surgery/operations/operation_debride.dm:72
@@ -98,9 +99,9 @@ public partial class datum_surgery_operation_limb_debride : datum_surgery_operat
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You successfully excise some of the infected flesh from [][].", FORMAT_LIMB_OWNER(limb), get_progress(wound))),
-            span_notice(I18n.T("[] successfully excises some of the infected flesh from [] with []!", surgeon, FORMAT_LIMB_OWNER(limb), tool)),
-            span_notice(I18n.T("[] successfully excises some of the infected flesh from  []!", surgeon, FORMAT_LIMB_OWNER(limb))));
+            span_notice(I18n.T(Tx.you_successfully_excise_some_of_the_infe, FORMAT_LIMB_OWNER(limb), get_progress(wound))),
+            span_notice(I18n.T(Tx.successfully_excises_some_of_the_infecte, surgeon, FORMAT_LIMB_OWNER(limb), tool)),
+            span_notice(I18n.T(Tx.successfully_excises_some_of_the_infecte_2, surgeon, FORMAT_LIMB_OWNER(limb))));
         return null;
     }
 
@@ -111,9 +112,9 @@ public partial class datum_surgery_operation_limb_debride : datum_surgery_operat
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You carve away some of the healthy flesh from [].", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] carves away some of the healthy flesh from [] with []!", surgeon, FORMAT_LIMB_OWNER(limb), tool)),
-            span_notice(I18n.T("[] carves away some of the healthy flesh from  []!", surgeon, FORMAT_LIMB_OWNER(limb))));
+            span_notice(I18n.T(Tx.you_carve_away_some_of_the_healthy, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.carves_away_some_of_the_healthy_flesh, surgeon, FORMAT_LIMB_OWNER(limb), tool)),
+            span_notice(I18n.T(Tx.carves_away_some_of_the_healthy_flesh_2, surgeon, FORMAT_LIMB_OWNER(limb))));
         await limb.receive_damage(rand(4, 8), wound_bonus: CANT_WOUND, sharpness: Dm.num(((obj_item)tool).get_sharpness()), damage_source: tool);
     }
 }

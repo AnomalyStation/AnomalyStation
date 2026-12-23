@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_food_ice_cream_holder;
 
 namespace Anomaly.Core.Tg;
 
@@ -88,9 +89,9 @@ public partial class datum_component_ice_cream_holder : datum_component
             object name_to_use = (filled_name is var or__1 && Dm.truthy(or__1) ? or__1 : Dm.initial(source, (atom a) => a.name));
             DmList unique_list = GlobalProcs.unique_list(scoops) as DmList;
             if (scoops_len > 1 && Dm.length(unique_list) == 1) // multiple flavours, and all of the same type
-                source.name = I18n.T("[] [] []", make_tuple(scoops_len), scoops[1], name_to_use); // "double vanilla" sounds cooler than just "vanilla"
+                source.name = I18n.T(Tx.text, make_tuple(scoops_len), scoops[1], name_to_use); // "double vanilla" sounds cooler than just "vanilla"
             else
-                source.name = I18n.T("[] []", english_list(unique_list), name_to_use);
+                source.name = I18n.T(Tx.text_2, english_list(unique_list), name_to_use);
         }
     }
 
@@ -110,10 +111,10 @@ public partial class datum_component_ice_cream_holder : datum_component
             if (!Dm.truthy(flavour?.desc)) //I scream.
                 source.desc = Dm.initial(source, (atom a) => a.desc);
             else
-                source.desc = replacetext(replacetext(I18n.T("[] []", flavour.desc_prefix, flavour.desc), "$CONE_NAME", Dm.initial(source, (atom a) => a.name)), "$CUSTOM_NAME", key);
+                source.desc = replacetext(replacetext(I18n.T(Tx.text_2, flavour.desc_prefix, flavour.desc), "$CONE_NAME", Dm.initial(source, (atom a) => a.name)), "$CUSTOM_NAME", key);
         }
         else /// Many flavours.
-            source.desc = I18n.T("A delicious [] filled with scoops of [] ice cream. That's as many as [] scoops!", Dm.initial(source, (atom a) => a.name), english_list(scoops), scoops_len);
+            source.desc = I18n.T(Tx.a_delicious_filled_with_scoops_of_ice, Dm.initial(source, (atom a) => a.name), english_list(scoops), scoops_len);
     }
 
     // tg: code/datums/components/food/ice_cream_holder.dm:111
@@ -121,7 +122,7 @@ public partial class datum_component_ice_cream_holder : datum_component
     public virtual void on_examine(atom source = null, mob mob = null, DmList examine_list = null)
     {
         if (Dm.length(scoops) < max_scoops)
-            Dm.append(ref examine_list, span_tinynoticeital(I18n.T("you could use a ice cream vat to fill it with yummy ice cream...")));
+            Dm.append(ref examine_list, span_tinynoticeital(I18n.T(Tx.you_could_use_a_ice_cream_vat)));
     }
 
     // tg: code/datums/components/food/ice_cream_holder.dm:116
@@ -136,12 +137,12 @@ public partial class datum_component_ice_cream_holder : datum_component
             object key = scoops[1];
             datum_ice_cream_flavour flavour = GLOB.ice_cream_flavours[LAZYACCESS(special_scoops, key) is var or__1 && Dm.truthy(or__1) ? or__1 : key] as datum_ice_cream_flavour;
             if (Dm.truthy(flavour?.desc)) //I scream.
-                Dm.append(ref examine_list, I18n.T("[] filled with scoops of [] ice cream.", source.p_Theyre(), flavour != null ? flavour.name : I18n.T("broken, unhappy")));
+                Dm.append(ref examine_list, I18n.T(Tx.filled_with_scoops_of_ice_cream, source.p_Theyre(), flavour != null ? flavour.name : I18n.T(Tx.broken_unhappy)));
             else
-                Dm.append(ref examine_list, replacetext(replacetext(I18n.T("[] []", source.p_Theyre(), flavour.desc), "$CONE_NAME", Dm.initial(source, (atom a) => a.name)), "$CUSTOM_NAME", key));
+                Dm.append(ref examine_list, replacetext(replacetext(I18n.T(Tx.text_2, source.p_Theyre(), flavour.desc), "$CONE_NAME", Dm.initial(source, (atom a) => a.name)), "$CUSTOM_NAME", key));
         }
         else /// Many flavours.
-            Dm.append(ref examine_list, I18n.T("[] filled with scoops of [] ice cream. That's as many as [] scoops!", source.p_Theyre(), english_list(scoops), scoops_len));
+            Dm.append(ref examine_list, I18n.T(Tx.filled_with_scoops_of_ice_cream_thats, source.p_Theyre(), english_list(scoops), scoops_len));
     }
 
     // tg: code/datums/components/food/ice_cream_holder.dm:131
@@ -173,7 +174,7 @@ public partial class datum_component_ice_cream_holder : datum_component
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         if (Dm.length(scoops) >= max_scoops)
         {
-            target.balloon_alert(user, I18n.T("too many scoops!"));
+            target.balloon_alert(user, I18n.T(Tx.too_many_scoops));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
         obj_machinery_icecream_vat dispenser = (obj_machinery_icecream_vat)target;

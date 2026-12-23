@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_apc_apc_tool_act;
 
 namespace Anomaly.Core.Tg;
 
@@ -80,7 +81,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
             if (!Dm.truthy(await electrocute_mob(user as mob_living_carbon, shock_source, this, siemens_coeff: 1, dist_check: TRUE)))//People with insulated gloves just attack the APC normally. They're just short of magical anyway
                 return NONE;
             do_sparks(5, TRUE, this);
-            user.visible_message(span_notice(I18n.T("[] shoves [] into the internal components of [], erupting into a cascade of sparks!", user.name, tool, this)));
+            user.visible_message(span_notice(I18n.T(Tx.shoves_into_the_internal_components_of_e, user.name, tool, this)));
             if (Dm.eq(shock_source, cell))//If the shock is coming from the cell just fully discharge it, because it's funny
                 await cell.use(cell.charge);
             return ITEM_INTERACT_SUCCESS;
@@ -97,19 +98,19 @@ public partial class obj_machinery_power_apc : obj_machinery_power
 
         if (cell != null)
         {
-            balloon_alert(user, I18n.T("cell already installed!"));
+            balloon_alert(user, I18n.T(Tx.cell_already_installed));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(Dm.bitand(machine_stat, MAINT)))
         {
-            balloon_alert(user, I18n.T("no connector for a cell!"));
+            balloon_alert(user, I18n.T(Tx.no_connector_for_a_cell));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(new_cell, this)))
             return ITEM_INTERACT_BLOCKING;
         cell = new_cell;
-        user.visible_message(span_notice(I18n.T("[] inserts the power cell to []!", user.name, this.name)));
-        balloon_alert(user, I18n.T("cell inserted"));
+        user.visible_message(span_notice(I18n.T(Tx.inserts_the_power_cell_to, user.name, this.name)));
+        balloon_alert(user, I18n.T(Tx.cell_inserted));
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
     }
@@ -125,31 +126,31 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         if (host_turf.underfloor_accessibility < UNDERFLOOR_INTERACTABLE)
         {
             if (!Dm.truthy(silent) && Dm.truthy(user))
-                balloon_alert(user, I18n.T("remove the floor plating!"));
+                balloon_alert(user, I18n.T(Tx.remove_the_floor_plating));
             return FALSE;
         }
         if (terminal != null)
         {
             if (!Dm.truthy(silent) && Dm.truthy(user))
-                balloon_alert(user, I18n.T("already wired!"));
+                balloon_alert(user, I18n.T(Tx.already_wired));
             return FALSE;
         }
         if (!Dm.truthy(has_electronics))
         {
             if (!Dm.truthy(silent) && Dm.truthy(user))
-                balloon_alert(user, I18n.T("no board to wire!"));
+                balloon_alert(user, I18n.T(Tx.no_board_to_wire));
             return FALSE;
         }
         if (Dm.truthy(panel_open))
         {
             if (!Dm.truthy(silent) && Dm.truthy(user))
-                balloon_alert(user, I18n.T("wires prevent placing a terminal!"));
+                balloon_alert(user, I18n.T(Tx.wires_prevent_placing_a_terminal));
             return FALSE;
         }
         if (Dm.lt(installing_cable.get_amount(), 10))
         {
             if (!Dm.truthy(silent) && Dm.truthy(user))
-                balloon_alert(user, I18n.T("need ten lengths of cable!"));
+                balloon_alert(user, I18n.T(Tx.need_ten_lengths_of_cable));
             return FALSE;
         }
         return TRUE;
@@ -167,7 +168,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         object terminal_cable_layer = cable_layer; // Default to machine's cable layer
         if (Dm.truthy(is_right_clicking))
         {
-            object choice = await tgui_input_list(user, I18n.T("Select Power Input Cable Layer"), I18n.T("Select Cable Layer"), GLOB.cable_name_to_layer);
+            object choice = await tgui_input_list(user, I18n.T(Tx.select_power_input_cable_layer), I18n.T(Tx.select_cable_layer), GLOB.cable_name_to_layer);
             if (choice == null
                 || !Dm.truthy(user.is_holding(installing_cable))
                 || !Dm.truthy(await user.Adjacent(this))
@@ -178,8 +179,8 @@ public partial class obj_machinery_power_apc : obj_machinery_power
             terminal_cable_layer = GLOB.cable_name_to_layer[choice];
         }
 
-        user.visible_message(span_notice(I18n.T("[] starts addding cables to the APC frame.", user.name)));
-        balloon_alert(user, I18n.T("adding cables..."));
+        user.visible_message(span_notice(I18n.T(Tx.starts_addding_cables_to_the_apc_frame, user.name)));
+        balloon_alert(user, I18n.T(Tx.adding_cables));
         playsound(this, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
 
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: this)))
@@ -194,8 +195,8 @@ public partial class obj_machinery_power_apc : obj_machinery_power
             return ITEM_INTERACT_BLOCKING;
         }
         await installing_cable.use(10);
-        user.visible_message(span_notice(I18n.T("[] adds cables to the APC frame.", user.name)));
-        balloon_alert(user, I18n.T("cables added"));
+        user.visible_message(span_notice(I18n.T(Tx.adds_cables_to_the_apc_frame, user.name)));
+        balloon_alert(user, I18n.T(Tx.cables_added));
         make_terminal(terminal_cable_layer);
         terminal.connect_to_network();
         return ITEM_INTERACT_SUCCESS;
@@ -210,18 +211,18 @@ public partial class obj_machinery_power_apc : obj_machinery_power
 
         if (Dm.truthy(has_electronics))
         {
-            balloon_alert(user, I18n.T("there is already a board!"));
+            balloon_alert(user, I18n.T(Tx.there_is_already_a_board));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
         {
-            balloon_alert(user, I18n.T("the frame is damaged!"));
+            balloon_alert(user, I18n.T(Tx.the_frame_is_damaged));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        user.visible_message(span_notice(I18n.T("[] inserts the power control board into [].", user.name, this)));
-        balloon_alert(user, I18n.T("inserting the board..."));
+        user.visible_message(span_notice(I18n.T(Tx.inserts_the_power_control_board_into, user.name, this)));
+        balloon_alert(user, I18n.T(Tx.inserting_the_board));
         playsound(loc, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
 
         if (!Dm.truthy(await do_after(user, 1 * SECONDS, target: this)) || Dm.truthy(has_electronics))
@@ -229,7 +230,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
 
         has_electronics = APC_ELECTRONICS_INSTALLED;
         locked = FALSE;
-        balloon_alert(user, I18n.T("board installed"));
+        balloon_alert(user, I18n.T(Tx.board_installed));
         qdel(installing_board);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -243,16 +244,16 @@ public partial class obj_machinery_power_apc : obj_machinery_power
 
         if (!(Dm.truthy(Dm.bitand(machine_stat, BROKEN)) || opened == APC_COVER_REMOVED || Dm.lt(atom_integrity, max_integrity))) // There is nothing to repair
         {
-            balloon_alert(user, I18n.T("no reason for repairs!"));
+            balloon_alert(user, I18n.T(Tx.no_reason_for_repairs));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(Dm.bitand(machine_stat, BROKEN)) && opened == APC_COVER_REMOVED && Dm.truthy(has_electronics) && terminal != null) // Cover is the only thing broken, we do not need to remove elctronicks to replace cover
         {
-            user.visible_message(span_notice(I18n.T("[] replaces missing APC's cover.", user.name)));
-            balloon_alert(user, I18n.T("replacing APC's cover..."));
+            user.visible_message(span_notice(I18n.T(Tx.replaces_missing_apcs_cover, user.name)));
+            balloon_alert(user, I18n.T(Tx.replacing_apcs_cover));
             if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: this))) // replacing cover is quicker than replacing whole frame
                 return ITEM_INTERACT_BLOCKING;
-            balloon_alert(user, I18n.T("cover replaced"));
+            balloon_alert(user, I18n.T(Tx.cover_replaced));
             qdel(wallframe);
             update_integrity(30); //needs to be welded to fully repair but can work without
             await set_machine_stat(Dm.bitand(machine_stat, Dm.bitnot(Dm.bitor(BROKEN, MAINT))));
@@ -262,14 +263,14 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         }
         if (Dm.truthy(has_electronics))
         {
-            balloon_alert(user, I18n.T("remove the board inside!"));
+            balloon_alert(user, I18n.T(Tx.remove_the_board_inside));
             return ITEM_INTERACT_BLOCKING;
         }
-        user.visible_message(span_notice(I18n.T("[] replaces the damaged APC frame with a new one.", user.name)));
-        balloon_alert(user, I18n.T("replacing damaged frame..."));
+        user.visible_message(span_notice(I18n.T(Tx.replaces_the_damaged_apc_frame_with_a, user.name)));
+        balloon_alert(user, I18n.T(Tx.replacing_damaged_frame));
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, target: this)))
             return ITEM_INTERACT_BLOCKING;
-        balloon_alert(user, I18n.T("replaced frame"));
+        balloon_alert(user, I18n.T(Tx.replaced_frame));
         qdel(wallframe);
         await set_machine_stat(Dm.bitand(machine_stat, Dm.bitnot(BROKEN)));
         atom_integrity = max_integrity;
@@ -289,11 +290,11 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         if ((opened == APC_COVER_CLOSED || opened == APC_COVER_OPENED) && Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
         {
             crowbar.play_tool_sound(this);
-            balloon_alert(user, I18n.T("prying..."));
+            balloon_alert(user, I18n.T(Tx.prying));
             if (!Dm.truthy(await crowbar.use_tool(this, user, 5 * SECONDS)))
                 return dot;
             opened = APC_COVER_REMOVED;
-            balloon_alert(user, I18n.T("cover removed"));
+            balloon_alert(user, I18n.T(Tx.cover_removed));
             update_appearance();
             return dot;
         }
@@ -303,12 +304,12 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         {
             if (Dm.truthy(coverlocked) && !Dm.truthy(Dm.bitand(machine_stat, MAINT))) // locked...
             {
-                balloon_alert(user, I18n.T("cover is locked!"));
+                balloon_alert(user, I18n.T(Tx.cover_is_locked));
                 return dot;
             }
             else if (Dm.truthy(panel_open))
             {
-                balloon_alert(user, I18n.T("wires prevents opening it!"));
+                balloon_alert(user, I18n.T(Tx.wires_prevents_opening_it));
                 return dot;
             }
             else
@@ -323,7 +324,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         {
             opened = APC_COVER_CLOSED;
             coverlocked = TRUE; //closing cover relocks it
-            balloon_alert(user, I18n.T("locking the cover"));
+            balloon_alert(user, I18n.T(Tx.locking_the_cover));
             update_appearance();
             return dot;
         }
@@ -333,7 +334,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
             return dot;
         if (terminal != null)
         {
-            balloon_alert(user, I18n.T("disconnect wires first!"));
+            balloon_alert(user, I18n.T(Tx.disconnect_wires_first));
             return dot;
         }
         crowbar.play_tool_sound(this);
@@ -344,28 +345,28 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         has_electronics = APC_ELECTRONICS_MISSING;
         if (Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
         {
-            user.visible_message(span_notice(I18n.T("[] breaks the power control board inside []!", user.name, name)),
-                span_hear(I18n.T("You hear a crack.")));
-            balloon_alert(user, I18n.T("charred board breaks"));
+            user.visible_message(span_notice(I18n.T(Tx.breaks_the_power_control_board_inside, user.name, name)),
+                span_hear(I18n.T(Tx.you_hear_a_crack)));
+            balloon_alert(user, I18n.T(Tx.charred_board_breaks));
             return dot;
         }
         else if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
             Dm.mask(ref obj_flags, Dm.bitnot(EMAGGED));
-            user.visible_message(span_notice(I18n.T("[] discards an emagged power control board from []!", user.name, name)));
-            balloon_alert(user, I18n.T("emagged board discarded"));
+            user.visible_message(span_notice(I18n.T(Tx.discards_an_emagged_power_control_board, user.name, name)));
+            balloon_alert(user, I18n.T(Tx.emagged_board_discarded));
             return dot;
         }
         else if (Dm.truthy(malfhack))
         {
-            user.visible_message(span_notice(I18n.T("[] discards a strangely programmed power control board from []!", user.name, name)));
-            balloon_alert(user, I18n.T("reprogrammed board discarded"));
+            user.visible_message(span_notice(I18n.T(Tx.discards_a_strangely_programmed_power_co, user.name, name)));
+            balloon_alert(user, I18n.T(Tx.reprogrammed_board_discarded));
             malfai = null;
             malfhack = 0;
             return dot;
         }
-        user.visible_message(span_notice(I18n.T("[] removes the power control board from []!", user.name, name)));
-        balloon_alert(user, I18n.T("removed the board"));
+        user.visible_message(span_notice(I18n.T(Tx.removes_the_power_control_board_from, user.name, name)));
+        balloon_alert(user, I18n.T(Tx.removed_the_board));
         Dm.@new<obj_item_electronics_apc>(loc);
         return dot;
     }
@@ -382,11 +383,11 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         {
             if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             {
-                balloon_alert(user, I18n.T("interface is broken!"));
+                balloon_alert(user, I18n.T(Tx.interface_is_broken));
                 return dot;
             }
             toggle_panel_open();
-            balloon_alert(user, I18n.T("wires []", Dm.truthy(panel_open) ? I18n.T("exposed") : I18n.T("unexposed")));
+            balloon_alert(user, I18n.T(Tx.wires, Dm.truthy(panel_open) ? I18n.T(Tx.exposed) : I18n.T(Tx.unexposed)));
             W.play_tool_sound(this);
             update_appearance();
             return dot;
@@ -394,8 +395,8 @@ public partial class obj_machinery_power_apc : obj_machinery_power
 
         if (cell != null)
         {
-            user.visible_message(span_notice(I18n.T("[] removes \\the [] from []!", user, cell, this)));
-            balloon_alert(user, I18n.T("cell removed"));
+            user.visible_message(span_notice(I18n.T(Tx.removes_from, user, cell, this)));
+            balloon_alert(user, I18n.T(Tx.cell_removed));
             turf user_turf = get_turf(user);
             await cell.forceMove(user_turf);
             cell = null;
@@ -410,18 +411,18 @@ public partial class obj_machinery_power_apc : obj_machinery_power
             has_electronics = APC_ELECTRONICS_SECURED;
             await set_machine_stat(Dm.bitand(machine_stat, Dm.bitnot(MAINT)));
             W.play_tool_sound(this);
-            balloon_alert(user, I18n.T("board fastened"));
+            balloon_alert(user, I18n.T(Tx.board_fastened));
         }
         else if (sw__1 == APC_ELECTRONICS_SECURED)
         {
             has_electronics = APC_ELECTRONICS_INSTALLED;
             await set_machine_stat(Dm.bitor(machine_stat, MAINT));
             W.play_tool_sound(this);
-            balloon_alert(user, I18n.T("board unfastened"));
+            balloon_alert(user, I18n.T(Tx.board_unfastened));
         }
         else
         {
-            balloon_alert(user, I18n.T("no board to fasten!"));
+            balloon_alert(user, I18n.T(Tx.no_board_to_fasten));
             return dot;
         }
         update_appearance();
@@ -452,23 +453,23 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         {
             if (opened == APC_COVER_REMOVED)
             {
-                balloon_alert(user, I18n.T("no cover to repair!"));
+                balloon_alert(user, I18n.T(Tx.no_cover_to_repair));
                 return dot;
             }
             if (Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
             {
-                balloon_alert(user, I18n.T("too damaged to repair!"));
+                balloon_alert(user, I18n.T(Tx.too_damaged_to_repair));
                 return dot;
             }
             if (!Dm.truthy(welder.tool_start_check(user, amount: 1)))
                 return dot;
-            balloon_alert(user, I18n.T("repairing..."));
+            balloon_alert(user, I18n.T(Tx.repairing));
             if (Dm.truthy(await welder.use_tool(this, user, 4 * SECONDS, volume: 50)))
             {
                 // min(atom_integrity += 50, max_integrity): the compound assignment first, then its value (rules 4.3)
                 Dm.append(ref atom_integrity, 50);
                 update_integrity(min(atom_integrity, max_integrity));
-                balloon_alert(user, I18n.T("repaired"));
+                balloon_alert(user, I18n.T(Tx.repaired));
             }
             return ITEM_INTERACT_SUCCESS;
         }
@@ -478,22 +479,22 @@ public partial class obj_machinery_power_apc : obj_machinery_power
             return dot;
         if (!Dm.truthy(welder.tool_start_check(user, amount: 1)))
             return dot;
-        user.visible_message(span_notice(I18n.T("[] welds [].", user.name, this)),
-            span_hear(I18n.T("You hear welding.")));
-        balloon_alert(user, I18n.T("welding the APC frame"));
+        user.visible_message(span_notice(I18n.T(Tx.welds, user.name, this)),
+            span_hear(I18n.T(Tx.you_hear_welding)));
+        balloon_alert(user, I18n.T(Tx.welding_the_apc_frame));
         if (!Dm.truthy(await welder.use_tool(this, user, 50, volume: 50)))
             return dot;
         if (Dm.truthy(Dm.bitand(machine_stat, BROKEN)) || opened == APC_COVER_REMOVED)
         {
             Dm.@new<obj_item_stack_sheet_iron>(loc);
-            user.visible_message(span_notice(I18n.T("[] cuts [] apart with [].", user.name, this, welder)));
-            user.balloon_alert(user, I18n.T("disassembled the broken frame"));
+            user.visible_message(span_notice(I18n.T(Tx.cuts_apart_with, user.name, this, welder)));
+            user.balloon_alert(user, I18n.T(Tx.disassembled_the_broken_frame));
         }
         else
         {
             Dm.@new<obj_item_wallframe_apc>(loc);
-            user.visible_message(span_notice(I18n.T("[] cuts [] from the wall with [].", user.name, this, welder)));
-            user.balloon_alert(user, I18n.T("cut the frame from the wall"));
+            user.visible_message(span_notice(I18n.T(Tx.cuts_from_the_wall_with, user.name, this, welder)));
+            user.balloon_alert(user, I18n.T(Tx.cut_the_frame_from_the_wall));
         }
         qdel(this);
         return TRUE;
@@ -507,17 +508,17 @@ public partial class obj_machinery_power_apc : obj_machinery_power
 
         if (Dm.truthy(opened))
         {
-            balloon_alert(user, I18n.T("close the cover first!"));
+            balloon_alert(user, I18n.T(Tx.close_the_cover_first));
             return FALSE;
         }
         else if (Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("close the panel first!"));
+            balloon_alert(user, I18n.T(Tx.close_the_panel_first));
             return FALSE;
         }
         else if (Dm.truthy(Dm.bitand(machine_stat, Dm.bitor(BROKEN, MAINT))))
         {
-            balloon_alert(user, I18n.T("nothing happens!"));
+            balloon_alert(user, I18n.T(Tx.nothing_happens));
             return FALSE;
         }
         else
@@ -526,7 +527,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
             playsound(this, SFX_SPARKS, 75, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
             Dm.combine(ref obj_flags, EMAGGED);
             locked = FALSE;
-            balloon_alert(user, I18n.T("interface damaged"));
+            balloon_alert(user, I18n.T(Tx.interface_damaged));
             update_appearance();
             flicker_hacked_icon();
             return TRUE;
@@ -561,23 +562,23 @@ public partial class obj_machinery_power_apc : obj_machinery_power
     public virtual void togglelock(mob_living user = null)
     {
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
-            balloon_alert(user, I18n.T("interface is broken!"));
+            balloon_alert(user, I18n.T(Tx.interface_is_broken));
         else if (Dm.truthy(opened))
-            balloon_alert(user, I18n.T("close the cover first!"));
+            balloon_alert(user, I18n.T(Tx.close_the_cover_first));
         else if (Dm.truthy(panel_open))
-            balloon_alert(user, I18n.T("close the panel first!"));
+            balloon_alert(user, I18n.T(Tx.close_the_panel_first));
         else if (Dm.truthy(Dm.bitand(machine_stat, Dm.bitor(BROKEN, MAINT))))
-            balloon_alert(user, I18n.T("nothing happens!"));
+            balloon_alert(user, I18n.T(Tx.nothing_happens));
         else
         {
             if (Dm.truthy(Waiting.NoSleep(allowed__proc(usr))) && !Dm.truthy(wires.is_cut(WIRE_IDSCAN)) && ((!Dm.truthy(malfhack) && remote_control_user == null) || (Dm.truthy(malfhack) && (malfai == user || Dm.@in(user, malfai.connected_robots)))))
             {
                 locked = Dm.not(locked);
-                balloon_alert(user, Dm.truthy(locked) ? I18n.T("locked") : I18n.T("unlocked"));
+                balloon_alert(user, Dm.truthy(locked) ? I18n.T(Tx.locked) : I18n.T(Tx.unlocked));
                 update_appearance();
             }
             else
-                balloon_alert(user, I18n.T("access denied!"));
+                balloon_alert(user, I18n.T(Tx.access_denied));
         }
     }
 
@@ -588,14 +589,14 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         {
             if (Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
             {
-                balloon_alert(user, I18n.T("frame is too damaged!"));
+                balloon_alert(user, I18n.T(Tx.frame_is_too_damaged));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await pseudocircuit.adapt_circuit(user as mob_living_silicon_robot, circuit_cost: 0.05f * STANDARD_CELL_CHARGE)))
                 return ITEM_INTERACT_BLOCKING;
             user.visible_message(
-                span_notice(I18n.T("[] fabricates a circuit and places it into [].", user, this)),
-                span_notice(I18n.T("You adapt a power control board and click it into place in []'s guts.", this)));
+                span_notice(I18n.T(Tx.fabricates_a_circuit_and_places_it_into, user, this)),
+                span_notice(I18n.T(Tx.you_adapt_a_power_control_board_and, this)));
             has_electronics = APC_ELECTRONICS_INSTALLED;
             locked = FALSE;
             return ITEM_INTERACT_SUCCESS;
@@ -605,7 +606,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         {
             if (Dm.truthy(Dm.bitand(machine_stat, MAINT)))
             {
-                balloon_alert(user, I18n.T("no board for a cell!"));
+                balloon_alert(user, I18n.T(Tx.no_board_for_a_cell));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await pseudocircuit.adapt_circuit(user as mob_living_silicon_robot, circuit_cost: 0.5f * STANDARD_CELL_CHARGE)))
@@ -614,13 +615,13 @@ public partial class obj_machinery_power_apc : obj_machinery_power
             await bad_cell.forceMove(this);
             cell = bad_cell;
             user.visible_message(
-                span_notice(I18n.T("[] fabricates a weak power cell and places it into [].", user, this)),
-                span_warning(I18n.T("Your [] whirrs with strain as you create a weak power cell and place it into []!", pseudocircuit.name, this)));
+                span_notice(I18n.T(Tx.fabricates_a_weak_power_cell_and_places, user, this)),
+                span_warning(I18n.T(Tx.your_whirrs_with_strain_as_you_create, pseudocircuit.name, this)));
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
         }
 
-        balloon_alert(user, I18n.T("has both board and cell!"));
+        balloon_alert(user, I18n.T(Tx.has_both_board_and_cell));
         return ITEM_INTERACT_BLOCKING;
     }
 }
@@ -638,7 +639,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         {
             if (Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
             {
-                balloon_alert(user, I18n.T("frame is too damaged!"));
+                balloon_alert(user, I18n.T(Tx.frame_is_too_damaged));
                 return FALSE;
             }
             return Dm.list(Dm.kv("delay", 2 * SECONDS), Dm.kv("cost", 1));
@@ -648,13 +649,13 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         {
             if (Dm.truthy(Dm.bitand(machine_stat, MAINT)))
             {
-                balloon_alert(user, I18n.T("no board for a cell!"));
+                balloon_alert(user, I18n.T(Tx.no_board_for_a_cell));
                 return FALSE;
             }
             return Dm.list(Dm.kv("delay", 5 * SECONDS), Dm.kv("cost", 10));
         }
 
-        balloon_alert(user, I18n.T("has both board and cell!"));
+        balloon_alert(user, I18n.T(Tx.has_both_board_and_cell));
         return FALSE;
     }
 
@@ -668,10 +669,10 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         {
             if (Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
             {
-                balloon_alert(user, I18n.T("frame is too damaged!"));
+                balloon_alert(user, I18n.T(Tx.frame_is_too_damaged));
                 return null;
             }
-            balloon_alert(user, I18n.T("control board placed"));
+            balloon_alert(user, I18n.T(Tx.control_board_placed));
             has_electronics = TRUE;
             locked = TRUE;
             return TRUE;
@@ -681,18 +682,18 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         {
             if (Dm.truthy(Dm.bitand(machine_stat, MAINT)))
             {
-                balloon_alert(user, I18n.T("no board for a cell!"));
+                balloon_alert(user, I18n.T(Tx.no_board_for_a_cell));
                 return FALSE;
             }
             obj_item_stock_parts_power_store_battery_crap_empty C = Dm.@new<obj_item_stock_parts_power_store_battery_crap_empty>(this);
             await C.forceMove(this);
             cell = C;
-            balloon_alert(user, I18n.T("power cell installed"));
+            balloon_alert(user, I18n.T(Tx.power_cell_installed));
             update_appearance();
             return TRUE;
         }
 
-        balloon_alert(user, I18n.T("has both board and cell!"));
+        balloon_alert(user, I18n.T(Tx.has_both_board_and_cell));
         return FALSE;
     }
 }

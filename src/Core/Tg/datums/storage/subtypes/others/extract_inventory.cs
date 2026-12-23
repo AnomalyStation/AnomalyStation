@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_storage_subtypes_others_extract_inventory;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,7 +52,7 @@ public partial class datum_storage_extract_inventory : datum_storage
         float cores = rand(1, 4);
         playsound(parentSlimeExtract, "sound/effects/splat.ogg", 40, TRUE);
         parentSlimeExtract.last_produce = world.time;
-        to_chat(user, span_notice(I18n.T("[] briefly swells to a massive size, and expels [] extract[]!", parentSlimeExtract, cores, cores > 1 ? "s" : "")));
+        to_chat(user, span_notice(I18n.T(Tx.briefly_swells_to_a_massive_size_and, parentSlimeExtract, cores, cores > 1 ? "s" : "")));
         for (int i = 1; i <= cores; i++)
             Dm.@new(parentSlimeExtract.extract_type as Type, parentSlimeExtract.drop_location());
     }

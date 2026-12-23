@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_station_alert;
 
 namespace Anomaly.Core.Tg;
 
@@ -138,7 +139,7 @@ public partial class datum_station_alert : datum
             obj_machinery_camera selected_camera = named_cameras[chosen_camera] as obj_machinery_camera;
             if (!Dm.truthy(selected_camera.can_use()))
             {
-                to_chat(ai, span_warning(I18n.T("Camera is unavailable!")));
+                to_chat(ai, span_warning(I18n.T(Tx.camera_is_unavailable)));
                 return null;
             }
             ai.switchCamera(selected_camera);

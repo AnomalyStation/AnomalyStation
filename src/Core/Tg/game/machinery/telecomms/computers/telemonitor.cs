@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_telecomms_computers_telemonitor;
 
 namespace Anomaly.Core.Tg;
 
@@ -147,7 +148,7 @@ public partial class obj_machinery_computer_telecomms_monitor : obj_machinery_co
             }
 
             if (selected_machine_ref == null)
-                status_message = I18n.T("OPERATION FAILED: UNABLE TO LOCATE MACHINERY.");
+                status_message = I18n.T(Tx.operation_failed_unable_to_locate_machin);
 
             return TRUE;
         }
@@ -156,7 +157,7 @@ public partial class obj_machinery_computer_telecomms_monitor : obj_machinery_co
             object network_id = @params["id"];
             if (Dm.length(network_id) > MAX_NETWORK_ID_LENGTH)
             {
-                status_message = I18n.T("OPERATION FAILED: NETWORK ID TOO LONG.");
+                status_message = I18n.T(Tx.operation_failed_network_id_too_long);
                 return TRUE;
             }
 
@@ -164,7 +165,7 @@ public partial class obj_machinery_computer_telecomms_monitor : obj_machinery_co
 
             if (Dm.length(machine_refs) > 0)
             {
-                status_message = I18n.T("OPERATION FAILED: CANNOT PROBE WHEN BUFFER FULL.");
+                status_message = I18n.T(Tx.operation_failed_cannot_probe_when_buffe);
                 return TRUE;
             }
 
@@ -181,11 +182,11 @@ public partial class obj_machinery_computer_telecomms_monitor : obj_machinery_co
 
             if (Dm.length(machine_refs) == 0)
             {
-                status_message = I18n.T("OPERATION FAILED: UNABLE TO LOCATE NETWORK ENTITIES IN [].", network);
+                status_message = I18n.T(Tx.operation_failed_unable_to_locate_networ, network);
                 return TRUE;
             }
 
-            status_message = I18n.T("[] ENTITIES LOCATED & BUFFERED", Dm.length(machine_refs));
+            status_message = I18n.T(Tx.entities_located_buffered, Dm.length(machine_refs));
             return TRUE;
         }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_wires_roulette;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,10 +40,10 @@ public partial class datum_wires_roulette : datum_wires
     {
         var R = (obj_machinery_roulette)holder;
         DmList status = Dm.list();
-        Dm.append(ref status, I18n.T("The machines bolts []", Dm.truthy(R.anchored) ? I18n.T("have engaged!") : I18n.T("have disengaged.")));
-        Dm.append(ref status, I18n.T("The main circuit is [].", Dm.truthy(R.on) ? "on" : "off"));
-        Dm.append(ref status, I18n.T("The main system lock appears to be [].", Dm.truthy(R.locked) ? "on" : "off"));
-        Dm.append(ref status, I18n.T("The account balance system appears to be [].", R.my_card != null ? I18n.T("connected to []", R.my_card.registered_account.account_holder) : I18n.T("disconnected")));
+        Dm.append(ref status, I18n.T(Tx.the_machines_bolts, Dm.truthy(R.anchored) ? I18n.T(Tx.have_engaged) : I18n.T(Tx.have_disengaged)));
+        Dm.append(ref status, I18n.T(Tx.the_main_circuit_is, Dm.truthy(R.on) ? "on" : "off"));
+        Dm.append(ref status, I18n.T(Tx.the_main_system_lock_appears_to_be, Dm.truthy(R.locked) ? "on" : "off"));
+        Dm.append(ref status, I18n.T(Tx.the_account_balance_system_appears_to_be, R.my_card != null ? I18n.T(Tx.connected_to, R.my_card.registered_account.account_holder) : I18n.T(Tx.disconnected)));
         return status;
     }
 
@@ -62,14 +63,14 @@ public partial class datum_wires_roulette : datum_wires
                 break;
             case WIRE_RESETOWNER:
                 R.my_card = null;
-                R.audible_message(span_warning(I18n.T("Owner reset!")));
+                R.audible_message(span_warning(I18n.T(Tx.owner_reset)));
                 R.locked = FALSE;
                 break;
             case WIRE_PRIZEVEND:
                 await R.shock__proc(usr as mob_living, 70);
                 if (Dm.truthy(R.locked))
                     return;
-                R.audible_message(span_warning(I18n.T("Unauthorized prize vend detected! Locking down machine!")));
+                R.audible_message(span_warning(I18n.T(Tx.unauthorized_prize_vend_detected_locking)));
                 R.prize_theft(0.20f);
                 break;
         }
@@ -100,7 +101,7 @@ public partial class datum_wires_roulette : datum_wires
                 await R.shock__proc(usr as mob_living, 75);
                 if (Dm.truthy(R.locked))
                     return;
-                R.audible_message(span_warning(I18n.T("Unauthorized prize vend detected! Locking down machine!")));
+                R.audible_message(span_warning(I18n.T(Tx.unauthorized_prize_vend_detected_locking)));
                 R.prize_theft(0.10f);
                 break;
         }

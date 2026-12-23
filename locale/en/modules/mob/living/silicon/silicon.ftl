@@ -1,0 +1,11 @@
+alarms-detected = { $a1 }: { $a2 } alarms detected. -{" "}
+alarms-cleared = { $a1 }: { $a2 } alarms cleared. -{" "}
+outer-shell-is-too-tough = { $a1 } outer shell is too tough.
+radio-not-detected = Radio not detected.
+automatic-announcements = Automatic announcements { $a1 }
+will-not-use-the-radio = will not use the radio.
+set-to = set to { $a1 }.
+sensor-overlay-deactivated = Sensor overlay deactivated.
+sensor-overlay-activated = Sensor overlay activated.
+you-cannot-view-law-changes-that-were = You cannot view law changes that were made while you were dead.
+this-person-is-not-currently-on-cameras = This person is not currently on cameras.

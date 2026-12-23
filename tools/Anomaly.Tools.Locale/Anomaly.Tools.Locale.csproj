@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Anomaly.Tools.Locale</RootNamespace>
+    <AssemblyName>Anomaly.Tools.Locale</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Core\Locale\Anomaly.Core.Locale.csproj" />
+    <!-- TextGroup: the reader of the English texts, so what the tool writes is checked by what the game reads -->
+    <ProjectReference Include="..\..\src\Core\DmShim\Anomaly.Core.DmShim.csproj" />
+  </ItemGroup>
+</Project>

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_touch_flesh_to_stone;
 
 namespace Anomaly.Core.Tg;
 
@@ -15,8 +16,8 @@ public partial class datum_action_cooldown_spell_touch_flesh_to_stone : datum_ac
     // tg: code/modules/spells/spell_types/touch/flesh_to_stone.dm:15
     public override async DmTask on_antimagic_triggered(obj_item_melee_touch_attack hand = null, atom victim = null, mob_living_carbon caster = null)
     {
-        to_chat(caster, span_warning(I18n.T("The spell can't seem to affect []!", victim)));
-        to_chat(victim, span_warning(I18n.T("You feel your flesh turn to stone for a moment, then revert back!")));
+        to_chat(caster, span_warning(I18n.T(Tx.the_spell_cant_seem_to_affect, victim)));
+        to_chat(victim, span_warning(I18n.T(Tx.you_feel_your_flesh_turn_to_stone)));
     }
 
     // tg: code/modules/spells/spell_types/touch/flesh_to_stone.dm:19

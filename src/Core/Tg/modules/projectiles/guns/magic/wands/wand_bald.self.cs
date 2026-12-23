@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_magic_wands_wand_bald_self;
 
 namespace Anomaly.Core.Tg;
 
@@ -17,7 +18,7 @@ public partial class obj_item_gun_magic_wand_bald : obj_item_gun_magic_wand
     {
         await base.zap_self(user, suicide);
         if (!Dm.truthy(suicide))
-            visible_message(span_notice(I18n.T("[] gives [] a quick shave.", user, user.p_themselves())));
+            visible_message(span_notice(I18n.T(Tx.gives_a_quick_shave, user, user.p_themselves())));
         var bolt = Dm.@new<obj_projectile_magic_bald>(user.drop_location());
         bolt.firer = user;
         await user.projectile_hit(bolt, BODY_ZONE_HEAD);
@@ -40,14 +41,14 @@ public partial class obj_item_gun_magic_wand_bald : obj_item_gun_magic_wand
         if (dome == null || (Dm.truthy(Dm.bitand(dome.head_flags, HEAD_HAIR)) && !Dm.eq(human.hairstyle, "Bald")))
         {
             await base.do_suicide(user);
-            visible_message(span_suicide(I18n.T("[] desperately attempts to shave [] in a cry for help.", user, user.p_themselves())));
+            visible_message(span_suicide(I18n.T(Tx.desperately_attempts_to_shave_in_a_cry, user, user.p_themselves())));
             return SHAME;
         }
 
         charges--;
         await user.apply_status_effect(typeof(datum_status_effect_bald_flare));
         await dome.dismember(wounding_type: WOUND_SLASH, silent: TRUE);
-        visible_message(span_suicide(I18n.T("As the light fades, it becomes clear that [] has shaved off [] entire head.", user, user.p_their())));
+        visible_message(span_suicide(I18n.T(Tx.as_the_light_fades_it_becomes_clear, user, user.p_their())));
         return null;
     }
 }
@@ -63,7 +64,7 @@ public partial class datum_status_effect_bald_flare : datum_status_effect
     public override async DmTask<object> on_apply(params object[] __extra)
     {
         object dot = await base.on_apply(__extra);
-        owner.visible_message(span_warning(I18n.T("[]'s bald head releases a bright flash of light!", owner)));
+        owner.visible_message(span_warning(I18n.T(Tx.s_bald_head_releases_a_bright_flash, owner)));
         foreach (mob_living viewer in Dm.each<mob_living>(viewers(3, owner)))
         {
             if (viewer != owner)

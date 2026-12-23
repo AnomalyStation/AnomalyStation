@@ -1,0 +1,13 @@
+no-power = no power!
+fish-porter-unlinked = fish-porter unlinked
+fish-porter-linked = fish-porter linked
+nothing-to-unlink = nothing to unlink!
+fishing-spot-unlinked = fishing spot unlinked
+link-to-fish-porter = Link to fish-porter
+cannot-link-more = cannot link more!
+already-linked = already linked!
+unlinkable-fishing-spot = unlinkable fishing spot!
+fishing-spot-linked = fishing spot linked
+you-can-unlock-further-portal-settings-b = You can unlock further portal settings by completing fish scanning experiments, or by connecting it to other fishing spots with a multitool.
+syndicate-setting-loaded = syndicate setting loaded
+cannot-reach-linked = cannot reach linked!

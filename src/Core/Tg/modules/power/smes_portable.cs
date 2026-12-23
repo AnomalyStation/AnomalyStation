@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_smes_portable;
 
 namespace Anomaly.Core.Tg;
 
@@ -96,7 +97,7 @@ public partial class obj_machinery_power_smes_connector : obj_machinery_power_sm
     {
         if (connected_smes != null)
         {
-            balloon_alert(user, I18n.T("disconnect SMES first!"));
+            balloon_alert(user, I18n.T(Tx.disconnect_smes_first));
             return FALSE;
         }
         return TRUE;
@@ -138,7 +139,7 @@ public partial class obj_machinery_power_smes_connector : obj_machinery_power_sm
     {
         if (connected_smes == null)
         {
-            balloon_alert(user, I18n.T("no power bank!"));
+            balloon_alert(user, I18n.T(Tx.no_power_bank));
             return FALSE;
         }
 
@@ -237,14 +238,14 @@ public partial class obj_machinery_smesbank : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("its maintenance panel can be [] [].", EXAMINE_HINT(I18n.T("screwed")), Dm.truthy(panel_open) ? I18n.T("closed") : I18n.T("open"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_maintenance_panel_can_be, EXAMINE_HINT(I18n.T(Tx.screwed)), Dm.truthy(panel_open) ? I18n.T(Tx.closed) : I18n.T(Tx.open))));
         if (connected_port != null)
-            Dm.append(ref dot, span_notice(I18n.T("You need to [] from the port before deconstructing.", EXAMINE_HINT(I18n.T("unwrench")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_need_to_from_the_port_before, EXAMINE_HINT(I18n.T(Tx.unwrench)))));
         else
         {
             if (Dm.truthy(panel_open))
-                Dm.append(ref dot, span_notice(I18n.T("It can be [] apart.", EXAMINE_HINT(I18n.T("pried")))));
-            Dm.append(ref dot, span_notice(I18n.T("It should be [] onto a connector port to operate.", EXAMINE_HINT(I18n.T("wrenched")))));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_apart, EXAMINE_HINT(I18n.T(Tx.pried)))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_should_be_onto_a_connector_port, EXAMINE_HINT(I18n.T(Tx.wrenched)))));
         }
         return dot;
     }
@@ -292,9 +293,9 @@ public partial class obj_machinery_smesbank : obj_machinery
             if (!Dm.truthy(await wrench.use_tool(this, user, 8 * SECONDS)))
                 return ITEM_INTERACT_BLOCKING;
             user.visible_message(
-                I18n.T("[] disconnects [].", user, this),
-                span_notice(I18n.T("You unfasten [] from [].", this, connected_port)),
-                span_hear(I18n.T("You hear a ratchet.")));
+                I18n.T(Tx.disconnects, user, this),
+                span_notice(I18n.T(Tx.you_unfasten_from, this, connected_port)),
+                span_hear(I18n.T(Tx.you_hear_a_ratchet)));
             investigate_log(Dm.text("was disconnected from [] by [].", connected_port, key_name(user)), INVESTIGATE_ENGINE);
             await disconnect_port();
             update_appearance(UPDATE_OVERLAYS);
@@ -307,9 +308,9 @@ public partial class obj_machinery_smesbank : obj_machinery
         if (!Dm.truthy(await connect_port(possible_connector, user)))
             return ITEM_INTERACT_BLOCKING;
         user.visible_message(
-            I18n.T("[] connects [].", user, this),
-            span_notice(I18n.T("You fasten [] to [].", this, possible_connector)),
-            span_hear(I18n.T("You hear a ratchet.")));
+            I18n.T(Tx.connects, user, this),
+            span_notice(I18n.T(Tx.you_fasten_to, this, possible_connector)),
+            span_hear(I18n.T(Tx.you_hear_a_ratchet)));
         update_appearance(UPDATE_OVERLAYS);
         investigate_log(Dm.text("was connected to [] by [].", possible_connector, key_name(user)), INVESTIGATE_ENGINE);
         return ITEM_INTERACT_SUCCESS;
@@ -334,7 +335,7 @@ public partial class obj_machinery_smesbank : obj_machinery
     {
         if (connected_port != null)
         {
-            balloon_alert(user, I18n.T("disconnect from [] first!", connected_port));
+            balloon_alert(user, I18n.T(Tx.disconnect_from_first, connected_port));
             return ITEM_INTERACT_FAILURE;
         }
 
@@ -356,7 +357,7 @@ public partial class obj_machinery_smesbank : obj_machinery
         if (QDELETED(possible_connector))
         {
             if (Dm.truthy(user))
-                balloon_alert(user, I18n.T("no connector!"));
+                balloon_alert(user, I18n.T(Tx.no_connector));
             return FALSE;
         }
 
@@ -364,7 +365,7 @@ public partial class obj_machinery_smesbank : obj_machinery
         if (Dm.truthy(possible_connector.panel_open))
         {
             if (Dm.truthy(user))
-                balloon_alert(user, I18n.T("close connector panel!"));
+                balloon_alert(user, I18n.T(Tx.close_connector_panel));
             return FALSE;
         }
 

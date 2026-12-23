@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_revenant_revenant_harvest;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class mob_living_basic_revenant : mob_living_basic
     {
         if (Dm.truthy(LAZYFIND(drained_mobs, REF(target))))
         {
-            to_chat(this, span_revenwarning(I18n.T("[]'s soul is dead and empty.", target)));
+            to_chat(this, span_revenwarning(I18n.T(Tx.s_soul_is_dead_and_empty, target)));
             return FALSE;
         }
 
@@ -32,13 +33,13 @@ public partial class mob_living_basic_revenant : mob_living_basic
 
         if (Dm.truthy(draining))
         {
-            to_chat(this, span_revenwarning(I18n.T("You are already siphoning the essence of a soul!")));
+            to_chat(this, span_revenwarning(I18n.T(Tx.you_are_already_siphoning_the_essence_of)));
             return FALSE;
         }
 
         if (Dm.truthy(Dm.bitand(target.flags_1, HOLOGRAM_1)))
         {
-            target.balloon_alert(this, I18n.T("doesn't possess a soul!")); // it's a machine generated visual
+            target.balloon_alert(this, I18n.T(Tx.doesnt_possess_a_soul)); // it's a machine generated visual
             return null;
         }
 
@@ -67,9 +68,9 @@ public partial class mob_living_basic_revenant : mob_living_basic
 
         if (!IS_UNCONSCIOUS_OR_CRIT(target))
         {
-            to_chat(this, span_revennotice(I18n.T("[] soul is too strong to harvest.", target_Their)));
+            to_chat(this, span_revennotice(I18n.T(Tx.soul_is_too_strong_to_harvest, target_Their)));
             if (prob(10))
-                to_chat(target, span_revennotice(I18n.T("You feel as if you are being watched.")));
+                to_chat(target, span_revennotice(I18n.T(Tx.you_feel_as_if_you_are_being)));
             return FALSE;
         }
 
@@ -77,7 +78,7 @@ public partial class mob_living_basic_revenant : mob_living_basic
         face_atom(target);
         float essence_drained = rand(15, 20);
 
-        to_chat(this, span_revennotice(I18n.T("You search for the soul of [].", target)));
+        to_chat(this, span_revennotice(I18n.T(Tx.you_search_for_the_soul_of, target)));
 
         if (!Dm.truthy(await do_after(this, rand(10, 20) * DECISECONDS, target, timed_action_flags: IGNORE_HELD_ITEM))) //did they get deleted in that second?
             return FALSE;
@@ -85,82 +86,82 @@ public partial class mob_living_basic_revenant : mob_living_basic
         bool target_has_client = target.client != null;
         if (target_has_client || Dm.truthy(target.ckey)) // any target that has been occupied with a ckey is considered "intelligent"
         {
-            to_chat(this, span_revennotice(I18n.T("[] soul burns with intelligence.", target_Their)));
+            to_chat(this, span_revennotice(I18n.T(Tx.soul_burns_with_intelligence, target_Their)));
             essence_drained += rand(20, 30);
         }
 
         if (target.stat != DEAD && !HAS_TRAIT(target, TRAIT_LESSER_HUMANOID))
         {
-            to_chat(this, span_revennotice(I18n.T("[] soul blazes with life!", target_Their)));
+            to_chat(this, span_revennotice(I18n.T(Tx.soul_blazes_with_life, target_Their)));
             essence_drained += rand(40, 50);
         }
 
         if (!target_has_client && HAS_TRAIT(target, TRAIT_LESSER_HUMANOID))
         {
-            to_chat(this, span_revennotice(I18n.T("[] soul is weak and underdeveloped. They won't be worth very much.", target_Their)));
+            to_chat(this, span_revennotice(I18n.T(Tx.soul_is_weak_and_underdeveloped_they_won, target_Their)));
             essence_drained = 5;
         }
 
-        to_chat(this, span_revennotice(I18n.T("[] soul is weak and faltering. It's time to harvest.", target_Their)));
+        to_chat(this, span_revennotice(I18n.T(Tx.soul_is_weak_and_faltering_its_time, target_Their)));
 
         if (!Dm.truthy(await do_after(this, rand(15, 20) * DECISECONDS, target, timed_action_flags: IGNORE_HELD_ITEM)))
         {
-            to_chat(this, span_revennotice(I18n.T("The harvest is abandoned.")));
+            to_chat(this, span_revennotice(I18n.T(Tx.the_harvest_is_abandoned)));
             return FALSE;
         }
 
         // switch(essence_drained): DM's ranges are inclusive and the first match wins
         if (essence_drained >= 1 && essence_drained <= 30)
-            to_chat(this, span_revennotice(I18n.T("[] will not yield much essence. Still, every bit counts.", target)));
+            to_chat(this, span_revennotice(I18n.T(Tx.will_not_yield_much_essence_still_every, target)));
         else if (essence_drained >= 30 && essence_drained <= 70)
-            to_chat(this, span_revennotice(I18n.T("[] will yield an average amount of essence.", target)));
+            to_chat(this, span_revennotice(I18n.T(Tx.will_yield_an_average_amount_of_essence, target)));
         else if (essence_drained >= 70 && essence_drained <= 90)
-            to_chat(this, span_revenboldnotice(I18n.T("Such a feast! [] will yield much essence to you.", target)));
+            to_chat(this, span_revenboldnotice(I18n.T(Tx.such_a_feast_will_yield_much_essence, target)));
         else if (essence_drained >= 90)
-            to_chat(this, span_revenbignotice(I18n.T("Ah, the perfect soul. [] will yield massive amounts of essence to you.", target)));
+            to_chat(this, span_revenbignotice(I18n.T(Tx.ah_the_perfect_soul_will_yield_massive, target)));
 
         if (!Dm.truthy(await do_after(this, rand(15, 25) * DECISECONDS, target, timed_action_flags: IGNORE_HELD_ITEM))) //how about now
         {
-            to_chat(this, span_revenwarning(I18n.T("You are not close enough to siphon [] soul. The link has been broken.", target != null ? Dm.text("[]'s", target) : target_their)));
+            to_chat(this, span_revenwarning(I18n.T(Tx.you_are_not_close_enough_to_siphon, target != null ? Dm.text("[]'s", target) : target_their)));
             return FALSE;
         }
 
         if (!IS_UNCONSCIOUS_OR_CRIT(target))
         {
-            to_chat(this, span_revenwarning(I18n.T("[] now powerful enough to fight off your draining!", target_Theyre)));
-            to_chat(target, span_bolddanger(I18n.T("You feel something tugging across your body before subsiding."))); //hey, wait a minute...
+            to_chat(this, span_revenwarning(I18n.T(Tx.now_powerful_enough_to_fight_off_your, target_Theyre)));
+            to_chat(target, span_bolddanger(I18n.T(Tx.you_feel_something_tugging_across_your_b))); //hey, wait a minute...
             return FALSE;
         }
 
-        to_chat(this, span_revenminor(I18n.T("You begin siphoning essence from []'s soul.", target)));
+        to_chat(this, span_revenminor(I18n.T(Tx.you_begin_siphoning_essence_from_s_soul, target)));
         if (target.stat != DEAD)
-            to_chat(target, span_warning(I18n.T("You feel a horribly unpleasant draining sensation as your grip on life weakens...")));
+            to_chat(target, span_warning(I18n.T(Tx.you_feel_a_horribly_unpleasant_draining)));
         if (target.stat == SOFT_CRIT)
             await target.Stun(4.6f * SECONDS);
 
         await apply_status_effect(typeof(datum_status_effect_revenant_revealed), 5 * SECONDS);
         await apply_status_effect(typeof(datum_status_effect_incapacitating_paralyzed_revenant), 5 * SECONDS);
 
-        target.visible_message(span_warning(I18n.T("[] suddenly rises slightly into the air, [] skin turning an ashy gray.", target, target_their)));
+        target.visible_message(span_warning(I18n.T(Tx.suddenly_rises_slightly_into_the_air_ski, target, target_their)));
 
         if (Dm.truthy(target.can_block_magic(MAGIC_RESISTANCE_HOLY)))
         {
-            to_chat(this, span_revenminor(I18n.T("Something's wrong! [] seems to be resisting the siphoning, leaving you vulnerable!", target)));
+            to_chat(this, span_revenminor(I18n.T(Tx.somethings_wrong_seems_to_be_resisting_t, target)));
             target.visible_message(
-                span_warning(I18n.T("[] slumps onto the ground.", target)),
-                span_revenwarning(I18n.T("Violet lights, dancing in your vision, receding--")));
+                span_warning(I18n.T(Tx.slumps_onto_the_ground, target)),
+                span_revenwarning(I18n.T(Tx.violet_lights_dancing_in_your_vision_rec)));
             return FALSE;
         }
 
         datum_beam draining_beam = Beam(target, icon_state: "drain_life") as datum_beam;
         if (!Dm.truthy(await do_after(this, 4.6f * SECONDS, target, timed_action_flags: Dm.bitor(IGNORE_HELD_ITEM, IGNORE_INCAPACITATED)))) //As one cannot prove the existence of ghosts, ghosts cannot prove the existence of the target they were draining.
         {
-            to_chat(this, span_revenwarning(I18n.T("[] been drawn out of your grasp. The link has been broken.", target != null ? I18n.T("[]'s soul has", target) : target_They_have)));
+            to_chat(this, span_revenwarning(I18n.T(Tx.been_drawn_out_of_your_grasp_the, target != null ? I18n.T(Tx.s_soul_has, target) : target_They_have)));
             if (target != null)
             {
                 target.visible_message(
-                    span_warning(I18n.T("[] slumps onto the ground.", target)),
-                    span_revenwarning(I18n.T("Violet lights, dancing in your vision, receding--")));
+                    span_warning(I18n.T(Tx.slumps_onto_the_ground, target)),
+                    span_revenwarning(I18n.T(Tx.violet_lights_dancing_in_your_vision_rec)));
             }
             qdel(draining_beam);
             return FALSE;
@@ -171,20 +172,20 @@ public partial class mob_living_basic_revenant : mob_living_basic
         if (essence_drained <= 90 && target.stat != DEAD && !HAS_TRAIT(target, TRAIT_LESSER_HUMANOID))
         {
             max_essence += 5;
-            to_chat(this, span_revenboldnotice(I18n.T("The absorption of []'s living soul has increased your maximum essence level. Your new maximum essence is [].", target, max_essence)));
+            to_chat(this, span_revenboldnotice(I18n.T(Tx.the_absorption_of_s_living_soul_has, target, max_essence)));
         }
 
         if (essence_drained > 90)
         {
             max_essence += 15;
             perfectsouls++;
-            to_chat(this, span_revenboldnotice(I18n.T("The perfection of []'s soul has increased your maximum essence level. Your new maximum essence is [].", target, max_essence)));
+            to_chat(this, span_revenboldnotice(I18n.T(Tx.the_perfection_of_s_soul_has_increased, target, max_essence)));
         }
 
-        to_chat(this, span_revennotice(I18n.T("[]'s soul has been considerably weakened and will yield no more essence for the time being.", target)));
+        to_chat(this, span_revennotice(I18n.T(Tx.s_soul_has_been_considerably_weakened_an, target)));
         target.visible_message(
-            span_warning(I18n.T("[] slumps onto the ground.", target)),
-            span_revenwarning(I18n.T("Violet lights, dancing in your vision, getting clo--")));
+            span_warning(I18n.T(Tx.slumps_onto_the_ground, target)),
+            span_revenwarning(I18n.T(Tx.violet_lights_dancing_in_your_vision_get)));
 
         LAZYADD(ref drained_mobs, REF(target));
         if (target.stat != DEAD)

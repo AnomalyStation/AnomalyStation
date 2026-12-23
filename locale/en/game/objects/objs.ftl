@@ -1,0 +1,10 @@
+with = { $a1 } { $a2 } { $a3 } with { $a4 }{ $a5 }
+you-with = You { $a1 } { $a2 } with { $a3 }{ $a4 }
+renameable = renameable
+use-a-pen-on-it-to-rename = Use a pen on it to rename it or change its description.
+conductive = conductive
+it-appears-to-be-a-good-conductor = It appears to be a good conductor of electricity.
+needs-to-be-on-the-floor-to = { $a1 } needs to be on the floor to be secured!
+you-fail-to-secure = You fail to secure { $a1 }.
+you-begin-securing = You begin { $a1 }securing { $a2 }...
+you-secure = You { $a1 }secure { $a2 }.

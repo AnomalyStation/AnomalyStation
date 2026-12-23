@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_debuffs_speech_debuffs;
 
 namespace Anomaly.Core.Tg;
 
@@ -172,7 +173,7 @@ public partial class datum_status_effect_speech_stutter_obsession : datum_status
         if (Dm.eq(dot, original_word) || !Dm.truthy(should_stutter()))
             return dot;
         datum_brain_trauma_special_obsessed obsession_trauma = get_obsession() as datum_brain_trauma_special_obsessed;
-        to_chat(owner, span_warning(I18n.T("Being near [] makes you nervous and stutter...", obsession_trauma.obsession.real_name)));
+        to_chat(owner, span_warning(I18n.T(Tx.being_near_makes_you_nervous_and_stutter, obsession_trauma.obsession.real_name)));
         stutter_cooldown = world.time + Dm.rand(4, 8) * SECONDS; // COOLDOWN_START (__DEFINES/cooldowns.dm:111), inline
         return dot;
     }

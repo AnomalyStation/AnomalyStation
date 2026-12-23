@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_rechargestation;
 
 namespace Anomaly.Core.Tg;
 
@@ -122,11 +123,11 @@ public partial class obj_machinery_recharge_station : obj_machinery
         object dot = await base.examine(user, __extra);
         if (in_range(user, this) || isobserver(user))
         {
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads: Recharging: <b>[]</b>.", display_power(recharge_speed, convert: FALSE))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_recharging, display_power(recharge_speed, convert: FALSE))));
             if (materials.silo != null)
-                Dm.append(ref dot, span_notice(I18n.T("The ore silo link indicator is lit, and cyborg restocking can be toggled by <b>Right-Clicking</b> [].", this)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.the_ore_silo_link_indicator_is_lit, this)));
             if (Dm.truthy(repairs))
-                Dm.append(ref dot, span_notice(I18n.T("[] has been upgraded to support automatic repairs.", this)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.has_been_upgraded_to_support_automatic_r, this)));
         }
         return dot;
     }
@@ -195,7 +196,7 @@ public partial class obj_machinery_recharge_station : obj_machinery
         if (Dm.truthy(sendmats))
         {
             sendmats = FALSE;
-            await say(I18n.T("Restocking from ore silo: disabled."));
+            await say(I18n.T(Tx.restocking_from_ore_silo_disabled));
             return null;
         }
         if (Dm.truthy(state_open) || occupant == null)
@@ -204,16 +205,16 @@ public partial class obj_machinery_recharge_station : obj_machinery
             return null;
         if (materials.silo == null)
         {
-            await say(I18n.T("Error: ore silo connection offline."));
+            await say(I18n.T(Tx.error_ore_silo_connection_offline));
             return null;
         }
         if (materials.on_hold())
         {
-            await say(I18n.T("Error: ore silo access denied."));
+            await say(I18n.T(Tx.error_ore_silo_access_denied));
             return FALSE;
         }
         sendmats = TRUE;
-        await say(I18n.T("Restocking from ore silo: enabled."));
+        await say(I18n.T(Tx.restocking_from_ore_silo_enabled));
         return null;
     }
 

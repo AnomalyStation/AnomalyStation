@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_xenobiology_xenobiology;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class obj_item_slime_extract : obj_item
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (extract_uses > 1)
-            Dm.append(ref dot, I18n.T("It has [] uses remaining.", extract_uses));
+            Dm.append(ref dot, I18n.T(Tx.it_has_uses_remaining, extract_uses));
         return dot;
     }
 
@@ -41,17 +42,17 @@ public partial class obj_item_slime_extract : obj_item
             return NONE;
         if (extract_uses >= 5 || Dm.truthy(recurring))
         {
-            to_chat(user, span_warning(I18n.T("You cannot enhance this extract further!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_cannot_enhance_this_extract_further)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (tool is obj_item_slimepotion_enhancer_max)
         {
-            to_chat(user, span_notice(I18n.T("You dump the maximizer on the slime extract. It can now be used a total of 5 times!")));
+            to_chat(user, span_notice(I18n.T(Tx.you_dump_the_maximizer_on_the_slime)));
             extract_uses = 5;
         }
         else
         {
-            to_chat(user, span_notice(I18n.T("You apply the enhancer to the slime extract. It may now be reused one more time.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_apply_the_enhancer_to_the_slime)));
             extract_uses++;
         }
         qdel(tool);
@@ -78,7 +79,7 @@ public partial class obj_item_slime_extract : obj_item
     // tg: code/modules/research/xenobiology/xenobiology.dm:60
     public virtual async DmTask<object> activate(mob_living_carbon_human user = null, datum_species_jelly_luminescent species = null, object activation_type = null)
     {
-        to_chat(user, span_warning(I18n.T("Nothing happened... This slime extract cannot be activated this way.")));
+        to_chat(user, span_warning(I18n.T(Tx.nothing_happened_this_slime_extract_cann)));
         return FALSE;
     }
 
@@ -96,17 +97,17 @@ public partial class obj_item_slime_extract : obj_item
 
         if (IS_UNCONSCIOUS_OR_CRIT(target_slime))
         {
-            to_chat(user, span_warning(I18n.T("The slime is dead!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_slime_is_dead)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (target_slime.life_stage != SLIME_LIFE_STAGE_ADULT)
         {
-            to_chat(user, span_warning(I18n.T("The slime must be an adult to cross its core!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_slime_must_be_an_adult_to)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(target_slime.crossbreed_modification) && !Dm.eq(target_slime.crossbreed_modification, crossbreed_modification))
         {
-            to_chat(user, span_warning(I18n.T("The slime is already being crossed with a different extract!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_slime_is_already_being_crossed_with)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -115,7 +116,7 @@ public partial class obj_item_slime_extract : obj_item
 
         target_slime.applied_crossbreed_amount++;
         qdel(this);
-        to_chat(user, span_notice(I18n.T("You feed the slime [], []", this, target_slime.applied_crossbreed_amount == 1 ? I18n.T("starting to mutate its core.") : I18n.T("further mutating its core."))));
+        to_chat(user, span_notice(I18n.T(Tx.you_feed_the_slime, this, target_slime.applied_crossbreed_amount == 1 ? I18n.T(Tx.starting_to_mutate_its_core) : I18n.T(Tx.further_mutating_its_core))));
         playsound(target_slime, "sound/effects/blob/attackblob.ogg", 50, TRUE);
 
         if (target_slime.applied_crossbreed_amount >= SLIME_EXTRACT_CROSSING_REQUIRED)
@@ -231,25 +232,25 @@ public partial class obj_item_slime_extract_adamantine : obj_item_slime_extract
         {
             if (HAS_TRAIT(user, TRAIT_ADAMANTINE_EXTRACT_ARMOR))
             {
-                to_chat(user, span_warning(I18n.T("Your skin is already hardened!")));
+                to_chat(user, span_warning(I18n.T(Tx.your_skin_is_already_hardened)));
                 return null;
             }
             ADD_TRAIT(user, TRAIT_ADAMANTINE_EXTRACT_ARMOR, ADAMANTINE_EXTRACT_TRAIT);
-            to_chat(user, span_notice(I18n.T("You feel your skin harden and become more resistant.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_feel_your_skin_harden_and_become)));
             user.damage_resistance += 25;
             _addtimer(Dm.@new<datum_callback>(this, nameof(reset_armor), user), 120 * SECONDS, file: "code/modules/research/xenobiology/xenobiology.dm", line: 530);
             return 450;
         }
         else if (Dm.eq(sw__1, SLIME_ACTIVATE_MAJOR))
         {
-            to_chat(user, span_warning(I18n.T("You feel your body rapidly hardening...")));
+            to_chat(user, span_warning(I18n.T(Tx.you_feel_your_body_rapidly_hardening)));
             if (Dm.truthy(await do_after(user, 12 * SECONDS, target: user)))
             {
-                to_chat(user, span_warning(I18n.T("You feel solid.")));
+                to_chat(user, span_warning(I18n.T(Tx.you_feel_solid)));
                 user.set_species(typeof(datum_species_golem));
                 return null;
             }
-            to_chat(user, span_notice(I18n.T("You stop feeding [], and your body returns to its slimelike state.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_stop_feeding_and_your_body_returns, this)));
         }
         return null;
     }
@@ -275,7 +276,7 @@ public partial class obj_item_slimepotion : obj_item
     {
         if (is_reagent_container(interacting_with))
         {
-            to_chat(user, span_warning(I18n.T("You cannot transfer [] to []! It appears the potion must be given directly to a slime or other object to absorb.", this, interacting_with)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cannot_transfer_to_it_appears_the, this, interacting_with)));
             return DmTask<object>.FromResult(ITEM_INTERACT_BLOCKING);
         }
         return DmTask<object>.FromResult(NONE);
@@ -295,7 +296,7 @@ public partial class obj_item_slimepotion_slime : obj_item_slimepotion
             return await interact_with_slime((mob_living_basic_slime)interacting_with, user, modifiers);
         else
         {
-            to_chat(user, span_warning(I18n.T("It appears [] must be given directly to a slime to absorb.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.it_appears_must_be_given_directly_to, this)));
             return NONE;
         }
     }
@@ -315,7 +316,7 @@ public partial class obj_item_slimepotion_slime_docility : obj_item_slimepotion_
     {
         if (IS_UNCONSCIOUS_OR_CRIT(interacting_slime))
         {
-            to_chat(user, span_warning(I18n.T("The slime is dead!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_slime_is_dead)));
             return ITEM_INTERACT_BLOCKING;
         }
         // tg tests the return of clear_blackboard_key, which returns nothing: the rabid branch never runs and a docility potion
@@ -324,19 +325,19 @@ public partial class obj_item_slimepotion_slime_docility : obj_item_slimepotion_
         object cleared = null;
         if (Dm.truthy(cleared)) //Stops being rabid, but doesn't become truly docile.
         {
-            to_chat(interacting_slime, span_warning(I18n.T("You absorb the potion, and your rabid hunger finally settles to a normal desire to feed.")));
-            to_chat(user, span_notice(I18n.T("You feed the slime the potion, calming its rabid rage.")));
+            to_chat(interacting_slime, span_warning(I18n.T(Tx.you_absorb_the_potion_and_your_rabid)));
+            to_chat(user, span_notice(I18n.T(Tx.you_feed_the_slime_the_potion_calming)));
             interacting_slime.set_default_behaviour();
             qdel(this);
             return ITEM_INTERACT_SUCCESS;
         }
         interacting_slime.set_pacified_behaviour();
-        to_chat(interacting_slime, span_warning(I18n.T("You absorb the potion and feel your intense desire to feed melt away.")));
-        to_chat(user, span_notice(I18n.T("You feed the slime the potion, removing its hunger and calming it.")));
-        object newname = await sanitize_name(await tgui_input_text(user, I18n.T("Would you like to give the slime a name?"), I18n.T("Name your new pet"), I18n.T("Pet Slime"), MAX_NAME_LEN));
+        to_chat(interacting_slime, span_warning(I18n.T(Tx.you_absorb_the_potion_and_feel_your)));
+        to_chat(user, span_notice(I18n.T(Tx.you_feed_the_slime_the_potion_removing)));
+        object newname = await sanitize_name(await tgui_input_text(user, I18n.T(Tx.would_you_like_to_give_the_slime), I18n.T(Tx.name_your_new_pet), I18n.T(Tx.pet_slime), MAX_NAME_LEN));
 
         if (!Dm.truthy(newname))
-            newname = I18n.T("Pet Slime");
+            newname = I18n.T(Tx.pet_slime);
         interacting_slime.name = Dm.str(newname);
         interacting_slime.real_name = Dm.str(newname);
         qdel(this);
@@ -351,7 +352,7 @@ public partial class obj_item_slimepotion_sentience : obj_item_slimepotion
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("Alt-click to set potion offer reason. []", Dm.truthy(potion_reason) ? I18n.T("Current reason: []", span_warning(Dm.str(potion_reason))) : null)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_set_potion_offer_reason, Dm.truthy(potion_reason) ? I18n.T(Tx.current_reason, span_warning(Dm.str(potion_reason))) : null)));
         return dot;
     }
 
@@ -365,14 +366,14 @@ public partial class obj_item_slimepotion_sentience : obj_item_slimepotion
     // tg: code/modules/research/xenobiology/xenobiology.dm:753
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
-        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Set potion offer reason");
+        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.set_potion_offer_reason);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/modules/research/xenobiology/xenobiology.dm:758
     public override async DmTask<object> click_alt(mob user = null, params object[] __extra)
     {
-        potion_reason = await tgui_input_text(user, I18n.T("Enter reason for offering potion"), I18n.T("Intelligence Potion"), potion_reason, max_length: MAX_MESSAGE_LEN, multiline: TRUE);
+        potion_reason = await tgui_input_text(user, I18n.T(Tx.enter_reason_for_offering_potion), I18n.T(Tx.intelligence_potion), potion_reason, max_length: MAX_MESSAGE_LEN, multiline: TRUE);
         return CLICK_ACTION_SUCCESS;
     }
 
@@ -389,23 +390,23 @@ public partial class obj_item_slimepotion_sentience : obj_item_slimepotion
             return ITEM_INTERACT_BLOCKING;
         if (Dm.truthy(dumb_mob.ckey)) //only works on animals that aren't player controlled
         {
-            balloon_alert(user, I18n.T("already sentient!"));
+            balloon_alert(user, I18n.T(Tx.already_sentient));
             return ITEM_INTERACT_BLOCKING;
         }
         if (IS_UNCONSCIOUS_OR_CRIT(dumb_mob))
         {
-            balloon_alert(user, I18n.T("it's dead!"));
+            balloon_alert(user, I18n.T(Tx.its_dead));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(dumb_mob.compare_sentience_type(sentience_type))) // Will also return false if not a basic or simple mob, which are the only two we want anyway
         {
-            balloon_alert(user, I18n.T("invalid creature!"));
+            balloon_alert(user, I18n.T(Tx.invalid_creature));
             return ITEM_INTERACT_BLOCKING;
         }
-        balloon_alert(user, I18n.T("offering..."));
+        balloon_alert(user, I18n.T(Tx.offering));
         being_used = TRUE;
         mob chosen_one = await SSpolling.poll_ghosts_for_target(
-            question: I18n.T("[] is offering [] an intelligence potion![]", span_danger(user.name), span_notice(dumb_mob.name), Dm.truthy(potion_reason) ? I18n.T(" Reason: []", span_boldnotice(Dm.str(potion_reason))) : ""),
+            question: I18n.T(Tx.is_offering_an_intelligence_potion, span_danger(user.name), span_notice(dumb_mob.name), Dm.truthy(potion_reason) ? I18n.T(Tx.reason, span_boldnotice(Dm.str(potion_reason))) : ""),
             check_jobban: ROLE_SENTIENCE,
             poll_time: 20 * SECONDS,
             checked_target: dumb_mob,
@@ -423,7 +424,7 @@ public partial class obj_item_slimepotion_sentience : obj_item_slimepotion
     {
         if (ghost == null)
         {
-            balloon_alert(user, I18n.T("try again later!"));
+            balloon_alert(user, I18n.T(Tx.try_again_later));
             being_used = FALSE;
             return;
         }
@@ -439,7 +440,7 @@ public partial class obj_item_slimepotion_sentience : obj_item_slimepotion
         }
 
         await dumb_mob.mind.add_antag_datum(typeof(datum_antagonist_sentient_creature));
-        balloon_alert(user, I18n.T("success"));
+        balloon_alert(user, I18n.T(Tx.success));
         await after_success(user as mob_living, dumb_mob);
         qdel(this);
     }
@@ -481,17 +482,17 @@ public partial class obj_item_slimepotion_transference : obj_item_slimepotion
             return ITEM_INTERACT_BLOCKING;
         if (Dm.truthy(switchy_mob.ckey)) //much like sentience, these will not work on something that is already player controlled
         {
-            balloon_alert(user, I18n.T("already sentient!"));
+            balloon_alert(user, I18n.T(Tx.already_sentient));
             return ITEM_INTERACT_BLOCKING;
         }
         if (IS_UNCONSCIOUS_OR_CRIT(switchy_mob))
         {
-            balloon_alert(user, I18n.T("it's dead!"));
+            balloon_alert(user, I18n.T(Tx.its_dead));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(switchy_mob.compare_sentience_type(animal_type)))
         {
-            balloon_alert(user, I18n.T("invalid creature!"));
+            balloon_alert(user, I18n.T(Tx.invalid_creature));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -501,19 +502,19 @@ public partial class obj_item_slimepotion_transference : obj_item_slimepotion
 
         if (Dm.truthy(job_banned))
         {
-            balloon_alert(user, I18n.T("you're banned!"));
+            balloon_alert(user, I18n.T(Tx.youre_banned));
             return ITEM_INTERACT_BLOCKING;
         }
 
         await user.do_attack_animation(interacting_with);
         prompted = 1;
-        if (!Dm.eq(await tgui_alert(usr, I18n.T("This will permanently transfer your consciousness to []. Are you sure you want to do this?", switchy_mob), null, Dm.list(I18n.T("Yes"), I18n.T("No"))), I18n.T("Yes")))
+        if (!Dm.eq(await tgui_alert(usr, I18n.T(Tx.this_will_permanently_transfer_your_cons, switchy_mob), null, Dm.list(I18n.T(Tx.yes), I18n.T(Tx.no))), I18n.T(Tx.yes)))
         {
             prompted = 0;
             return ITEM_INTERACT_BLOCKING;
         }
 
-        to_chat(user, span_notice(I18n.T("You drink the potion then place your hands on []...", switchy_mob)));
+        to_chat(user, span_notice(I18n.T(Tx.you_drink_the_potion_then_place_your, switchy_mob)));
 
         await user.mind.transfer_to(switchy_mob);
         switchy_mob.SEND_SIGNAL(COMSIG_SIMPLEMOB_TRANSFERPOTION, Dm.list(switchy_mob, user));
@@ -522,8 +523,8 @@ public partial class obj_item_slimepotion_transference : obj_item_slimepotion
         switchy_mob.set_allies(LAZYLISTDUPLICATE(user.allies));
         switchy_mob.copy_languages(user, LANGUAGE_MIND);
         await user.death();
-        to_chat(switchy_mob, span_notice(I18n.T("In a quick flash, you feel your consciousness flow into []!", switchy_mob)));
-        to_chat(switchy_mob, span_warning(I18n.T("You are now []. Your allegiances, alliances, and role is still the same as it was prior to consciousness transfer!", switchy_mob)));
+        to_chat(switchy_mob, span_notice(I18n.T(Tx.in_a_quick_flash_you_feel_your, switchy_mob)));
+        to_chat(switchy_mob, span_warning(I18n.T(Tx.you_are_now_your_allegiances_alliances_a, switchy_mob)));
         switchy_mob.name = Dm.text("[]", user.real_name);
         qdel(this);
         if (isanimal(switchy_mob))
@@ -543,21 +544,21 @@ public partial class obj_item_slimepotion_slime_steroid : obj_item_slimepotion_s
     {
         if (interacting_slime.life_stage == SLIME_LIFE_STAGE_ADULT) //Can't steroidify adults
         {
-            to_chat(user, span_warning(I18n.T("Only baby slimes can use the steroid!")));
+            to_chat(user, span_warning(I18n.T(Tx.only_baby_slimes_can_use_the_steroid)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (IS_UNCONSCIOUS_OR_CRIT(interacting_slime))
         {
-            to_chat(user, span_warning(I18n.T("The slime is dead!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_slime_is_dead)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (interacting_slime.cores >= 5)
         {
-            to_chat(user, span_warning(I18n.T("The slime already has the maximum amount of extract!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_slime_already_has_the_maximum_amount)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        to_chat(user, span_notice(I18n.T("You feed the slime the steroid. It will now produce one more extract.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_feed_the_slime_the_steroid_it)));
         interacting_slime.cores++;
         qdel(this);
         return ITEM_INTERACT_SUCCESS;
@@ -572,16 +573,16 @@ public partial class obj_item_slimepotion_slime_stabilizer : obj_item_slimepotio
     {
         if (IS_UNCONSCIOUS_OR_CRIT(interacting_slime))
         {
-            to_chat(user, span_warning(I18n.T("The slime is dead!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_slime_is_dead)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (interacting_slime.mutation_chance == 0)
         {
-            to_chat(user, span_warning(I18n.T("The slime already has no chance of mutating!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_slime_already_has_no_chance_of)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        to_chat(user, span_notice(I18n.T("You feed the slime the stabilizer. It is now less likely to mutate.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_feed_the_slime_the_stabilizer_it)));
         interacting_slime.mutation_chance = clamp(interacting_slime.mutation_chance - 15, 0, 100);
         qdel(this);
         return ITEM_INTERACT_SUCCESS;
@@ -596,21 +597,21 @@ public partial class obj_item_slimepotion_slime_mutator : obj_item_slimepotion_s
     {
         if (IS_UNCONSCIOUS_OR_CRIT(interacting_slime))
         {
-            to_chat(user, span_warning(I18n.T("The slime is dead!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_slime_is_dead)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(interacting_slime.mutator_used))
         {
-            to_chat(user, span_warning(I18n.T("This slime has already consumed a mutator, any more would be far too unstable!")));
+            to_chat(user, span_warning(I18n.T(Tx.this_slime_has_already_consumed_a_mutato)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (interacting_slime.mutation_chance == 100)
         {
-            to_chat(user, span_warning(I18n.T("The slime is already guaranteed to mutate!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_slime_is_already_guaranteed_to_mutat)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        to_chat(user, span_notice(I18n.T("You feed the slime the mutator. It is now more likely to mutate.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_feed_the_slime_the_mutator_it)));
         interacting_slime.mutation_chance = clamp(interacting_slime.mutation_chance + 12, 0, 100);
         interacting_slime.mutator_used = TRUE;
         qdel(this);
@@ -629,13 +630,13 @@ public partial class obj_item_slimepotion_speed : obj_item_slimepotion
             return dot;
         if (!isobj(interacting_with))
         {
-            to_chat(user, span_warning(I18n.T("The potion can only be used on objects!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_potion_can_only_be_used_on)));
             return NONE;
         }
 
         if (HAS_TRAIT(interacting_with, TRAIT_SPEED_POTIONED))
         {
-            to_chat(user, span_warning(I18n.T("[] can't be made any faster!", interacting_with)));
+            to_chat(user, span_warning(I18n.T(Tx.cant_be_made_any_faster, interacting_with)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -646,7 +647,7 @@ public partial class obj_item_slimepotion_speed : obj_item_slimepotion
             {
                 if (interacting_with.atom_storage != null)
                     return NONE; // lets us put the potion in the bag
-                to_chat(user, span_warning(I18n.T("[] can't be made any faster!", apply_to)));
+                to_chat(user, span_warning(I18n.T(Tx.cant_be_made_any_faster, apply_to)));
                 return ITEM_INTERACT_BLOCKING;
             }
         }
@@ -660,7 +661,7 @@ public partial class obj_item_slimepotion_speed : obj_item_slimepotion
             apply_to.slowdown = 0;
         }
 
-        to_chat(user, span_notice(I18n.T("You slather the red gunk over the [], making it faster.", interacting_with)));
+        to_chat(user, span_notice(I18n.T(Tx.you_slather_the_red_gunk_over_the, interacting_with)));
         await interacting_with.remove_atom_colour(WASHABLE_COLOUR_PRIORITY);
         await interacting_with.add_atom_colour(color_transition_filter(COLOR_RED, SATURATION_OVERRIDE), FIXED_COLOUR_PRIORITY);
         ((obj)interacting_with).drag_slowdown = 0;
@@ -687,15 +688,15 @@ public partial class obj_item_slimepotion_fireproof : obj_item_slimepotion
         obj_item_clothing clothing = interacting_with as obj_item_clothing;
         if (!(clothing is obj_item_clothing))
         {
-            to_chat(user, span_warning(I18n.T("The potion can only be used on clothing!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_potion_can_only_be_used_on_2)));
             return NONE;
         }
         if (Dm.num(clothing.max_heat_protection_temperature) >= FIRE_IMMUNITY_MAX_TEMP_PROTECT)
         {
-            to_chat(user, span_warning(I18n.T("The [] is already fireproof!", clothing)));
+            to_chat(user, span_warning(I18n.T(Tx.the_is_already_fireproof, clothing)));
             return ITEM_INTERACT_BLOCKING;
         }
-        to_chat(user, span_notice(I18n.T("You slather the blue gunk over the [], fireproofing it.", clothing)));
+        to_chat(user, span_notice(I18n.T(Tx.you_slather_the_blue_gunk_over_the, clothing)));
         clothing.name = Dm.text("fireproofed []", clothing.name);
         await clothing.remove_atom_colour(WASHABLE_COLOUR_PRIORITY);
         await clothing.add_atom_colour(color_transition_filter(COLOR_NAVY, SATURATION_OVERRIDE), FIXED_COLOUR_PRIORITY);
@@ -723,13 +724,13 @@ public partial class obj_item_slimepotion_genderchange : obj_item_slimepotion
         mob_living living_mob = (mob_living)interacting_with;
         if (living_mob.stat == DEAD)
         {
-            to_chat(user, span_warning(I18n.T("The potion can only be used on living things!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_potion_can_only_be_used_on_3)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.eq(living_mob.gender, MALE) && !Dm.eq(living_mob.gender, FEMALE))
         {
-            to_chat(user, span_warning(I18n.T("The potion can only be used on gendered things!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_potion_can_only_be_used_on_4)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -737,7 +738,7 @@ public partial class obj_item_slimepotion_genderchange : obj_item_slimepotion
         {
             if (!Dm.truthy(await do_after(user, delay: 5 * SECONDS, target: living_mob)))
             {
-                balloon_alert(user, I18n.T("interrupted!"));
+                balloon_alert(user, I18n.T(Tx.interrupted));
                 return ITEM_INTERACT_BLOCKING;
             }
         }
@@ -745,12 +746,12 @@ public partial class obj_item_slimepotion_genderchange : obj_item_slimepotion
         if (Dm.eq(living_mob.gender, MALE))
         {
             living_mob.gender = FEMALE;
-            living_mob.visible_message(span_boldnotice(I18n.T("[] suddenly looks more feminine!", living_mob)), span_boldwarning(I18n.T("You suddenly feel more feminine!")));
+            living_mob.visible_message(span_boldnotice(I18n.T(Tx.suddenly_looks_more_feminine, living_mob)), span_boldwarning(I18n.T(Tx.you_suddenly_feel_more_feminine)));
         }
         else
         {
             living_mob.gender = MALE;
-            living_mob.visible_message(span_boldnotice(I18n.T("[] suddenly looks more masculine!", living_mob)), span_boldwarning(I18n.T("You suddenly feel more masculine!")));
+            living_mob.visible_message(span_boldnotice(I18n.T(Tx.suddenly_looks_more_masculine, living_mob)), span_boldwarning(I18n.T(Tx.you_suddenly_feel_more_masculine)));
         }
         await living_mob.regenerate_icons();
         qdel(this);
@@ -774,15 +775,15 @@ public partial class obj_item_slimepotion_renaming : obj_item_slimepotion
             return ITEM_INTERACT_BLOCKING;
         if (!Dm.truthy(renaming_mob.ckey)) //only works on animals that aren't player controlled
         {
-            to_chat(user, span_warning(I18n.T("[] is not self aware, and cannot pick its own name.", renaming_mob)));
+            to_chat(user, span_warning(I18n.T(Tx.is_not_self_aware_and_cannot_pick, renaming_mob)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         being_used = TRUE;
 
-        to_chat(user, span_notice(I18n.T("You offer [] to []...", this, user)));
+        to_chat(user, span_notice(I18n.T(Tx.you_offer_to, this, user)));
 
-        object new_name = await sanitize_name(await tgui_input_text(renaming_mob, I18n.T("What would you like your name to be?"), I18n.T("Input a name"), renaming_mob.real_name, MAX_NAME_LEN));
+        object new_name = await sanitize_name(await tgui_input_text(renaming_mob, I18n.T(Tx.what_would_you_like_your_name_to), I18n.T(Tx.input_a_name), renaming_mob.real_name, MAX_NAME_LEN));
 
         if (!Dm.truthy(new_name) || QDELETED(this) || QDELETED(renaming_mob) || Dm.eq(new_name, renaming_mob.real_name) || !Dm.truthy(await renaming_mob.Adjacent(user)))
         {
@@ -790,7 +791,7 @@ public partial class obj_item_slimepotion_renaming : obj_item_slimepotion
             return ITEM_INTERACT_BLOCKING;
         }
 
-        renaming_mob.visible_message(span_notice(I18n.T("[] has a new name, [].", span_name(Dm.text("[]", renaming_mob)), span_name(Dm.text("[]", new_name)))), span_notice(I18n.T("Your old name of [] fades away, and your new name [] anchors itself in your mind.", span_name(Dm.text("[]", renaming_mob.real_name)), span_name(Dm.text("[]", new_name)))));
+        renaming_mob.visible_message(span_notice(I18n.T(Tx.has_a_new_name, span_name(Dm.text("[]", renaming_mob)), span_name(Dm.text("[]", new_name)))), span_notice(I18n.T(Tx.your_old_name_of_fades_away_and, span_name(Dm.text("[]", renaming_mob.real_name)), span_name(Dm.text("[]", new_name)))));
         message_admins(Dm.text("[] used [] on [], letting them rename themselves into [].", ADMIN_LOOKUPFLW(user), this, ADMIN_LOOKUPFLW(renaming_mob), new_name));
         user.log_message(Dm.text("used [] on [], letting them rename themselves into [].", this, key_name(renaming_mob), new_name), LOG_GAME);
 
@@ -815,18 +816,18 @@ public partial class obj_item_slimepotion_slimeradio : obj_item_slimepotion
             return NONE;
         if (!isanimal_or_basicmob(interacting_with))
         {
-            to_chat(user, span_warning(I18n.T("[] is too complex for the potion!", interacting_with)));
+            to_chat(user, span_warning(I18n.T(Tx.is_too_complex_for_the_potion, interacting_with)));
             return ITEM_INTERACT_BLOCKING;
         }
         mob_living radio_head = (mob_living)interacting_with;
         if (IS_UNCONSCIOUS_OR_CRIT(radio_head))
         {
-            to_chat(user, span_warning(I18n.T("[] is dead!", radio_head)));
+            to_chat(user, span_warning(I18n.T(Tx.is_dead, radio_head)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        to_chat(user, span_notice(I18n.T("You feed the potion to [].", radio_head)));
-        to_chat(radio_head, span_notice(I18n.T("Your mind tingles as you are fed the potion. You can hear radio waves now!")));
+        to_chat(user, span_notice(I18n.T(Tx.you_feed_the_potion_to, radio_head)));
+        to_chat(radio_head, span_notice(I18n.T(Tx.your_mind_tingles_as_you_are_fed)));
         obj_item_implant_radio_slime imp = Dm.@new<obj_item_implant_radio_slime>(this);
         await imp.implant(radio_head, user);
         qdel(this);
@@ -847,17 +848,17 @@ public partial class obj_item_slime_extract_grey : obj_item_slime_extract
             if (!Dm.truthy(await user.put_in_active_hand(M)))
                 await M.forceMove(user.drop_location() as atom);
             playsound(user, Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
-            to_chat(user, span_notice(I18n.T("You spit out a monkey cube.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_spit_out_a_monkey_cube)));
             return 120;
         }
         else if (Dm.eq(sw__1, SLIME_ACTIVATE_MAJOR))
         {
-            to_chat(user, span_notice(I18n.T("Your [] starts pulsing...", name)));
+            to_chat(user, span_notice(I18n.T(Tx.your_starts_pulsing, name)));
             if (Dm.truthy(await do_after(user, 4 * SECONDS, target: user)))
             {
                 mob_living_basic_slime new_slime = Dm.@new<mob_living_basic_slime>(get_turf(user), typeof(datum_slime_type_grey));
                 playsound(user, Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
-                to_chat(user, span_notice(I18n.T("You spit out [].", new_slime)));
+                to_chat(user, span_notice(I18n.T(Tx.you_spit_out, new_slime)));
                 return 350;
             }
             else
@@ -876,19 +877,19 @@ public partial class obj_item_slime_extract_gold : obj_item_slime_extract
         object sw__1 = activation_type;
         if (Dm.eq(sw__1, SLIME_ACTIVATE_MINOR))
         {
-            user.visible_message(span_warning(I18n.T("[] starts shaking!", user)), span_notice(I18n.T("Your [] starts pulsing gently...", name)));
+            user.visible_message(span_warning(I18n.T(Tx.starts_shaking, user)), span_notice(I18n.T(Tx.your_starts_pulsing_gently, name)));
             if (Dm.truthy(await do_after(user, 4 * SECONDS, target: user)))
             {
                 mob_living spawned_mob = create_random_mob(user.drop_location(), FRIENDLY_SPAWN) as mob_living;
                 spawned_mob.add_faction(FACTION_NEUTRAL);
                 playsound(user, Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
-                user.visible_message(span_warning(I18n.T("[] spits out []!", user, spawned_mob)), span_notice(I18n.T("You spit out []!", spawned_mob)));
+                user.visible_message(span_warning(I18n.T(Tx.spits_out, user, spawned_mob)), span_notice(I18n.T(Tx.you_spit_out_2, spawned_mob)));
                 return 300;
             }
         }
         else if (Dm.eq(sw__1, SLIME_ACTIVATE_MAJOR))
         {
-            user.visible_message(span_warning(I18n.T("[] starts shaking violently!", user)), span_warning(I18n.T("Your [] starts pulsing violently...", name)));
+            user.visible_message(span_warning(I18n.T(Tx.starts_shaking_violently, user)), span_warning(I18n.T(Tx.your_starts_pulsing_violently, name)));
             if (Dm.truthy(await do_after(user, 5 * SECONDS, target: user)))
             {
                 mob_living spawned_mob__1 = create_random_mob(user.drop_location(), HOSTILE_SPAWN) as mob_living;
@@ -897,7 +898,7 @@ public partial class obj_item_slime_extract_gold : obj_item_slime_extract
                 else
                     spawned_mob__1.add_faction(FACTION_SLIME);
                 playsound(user, Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
-                user.visible_message(span_warning(I18n.T("[] spits out []!", user, spawned_mob__1)), span_warning(I18n.T("You spit out []!", spawned_mob__1)));
+                user.visible_message(span_warning(I18n.T(Tx.spits_out, user, spawned_mob__1)), span_warning(I18n.T(Tx.you_spit_out_2, spawned_mob__1)));
                 return 600;
             }
         }
@@ -920,7 +921,7 @@ public partial class obj_item_slime_extract_silver : obj_item_slime_extract
             if (!Dm.truthy(await user.put_in_active_hand(food_item)))
                 await food_item.forceMove(user.drop_location() as atom);
             playsound(user, Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
-            user.visible_message(span_warning(I18n.T("[] spits out []!", user, food_item)), span_notice(I18n.T("You spit out []!", food_item)));
+            user.visible_message(span_warning(I18n.T(Tx.spits_out, user, food_item)), span_notice(I18n.T(Tx.you_spit_out_2, food_item)));
             return 200;
         }
         else if (Dm.eq(sw__1, SLIME_ACTIVATE_MAJOR))
@@ -930,7 +931,7 @@ public partial class obj_item_slime_extract_silver : obj_item_slime_extract
             if (!Dm.truthy(await user.put_in_active_hand(O)))
                 await O.forceMove(user.drop_location() as atom);
             playsound(user, Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
-            user.visible_message(span_warning(I18n.T("[] spits out []!", user, O)), span_notice(I18n.T("You spit out []!", O)));
+            user.visible_message(span_warning(I18n.T(Tx.spits_out, user, O)), span_notice(I18n.T(Tx.you_spit_out_2, O)));
             return 200;
         }
         return null;
@@ -950,7 +951,7 @@ public partial class obj_item_slime_extract_metal : obj_item_slime_extract
             if (!Dm.truthy(await user.put_in_active_hand(O)))
                 await O.forceMove(user.drop_location() as atom);
             playsound(user, Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
-            user.visible_message(span_warning(I18n.T("[] spits out []!", user, O)), span_notice(I18n.T("You spit out []!", O)));
+            user.visible_message(span_warning(I18n.T(Tx.spits_out, user, O)), span_notice(I18n.T(Tx.you_spit_out_2, O)));
             return 150;
         }
         else if (Dm.eq(sw__1, SLIME_ACTIVATE_MAJOR))
@@ -959,7 +960,7 @@ public partial class obj_item_slime_extract_metal : obj_item_slime_extract
             if (!Dm.truthy(await user.put_in_active_hand(O__1)))
                 await O__1.forceMove(user.drop_location() as atom);
             playsound(user, Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
-            user.visible_message(span_warning(I18n.T("[] spits out []!", user, O__1)), span_notice(I18n.T("You spit out []!", O__1)));
+            user.visible_message(span_warning(I18n.T(Tx.spits_out, user, O__1)), span_notice(I18n.T(Tx.you_spit_out_2, O__1)));
             return 200;
         }
         return null;
@@ -977,12 +978,12 @@ public partial class obj_item_slime_extract_purple : obj_item_slime_extract
         {
             await user.adjust_nutrition(50);
             user.adjust_blood_volume(50);
-            to_chat(user, span_notice(I18n.T("You activate [], and your body is refilled with fresh slime jelly!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_activate_and_your_body_is_refilled, this)));
             return 150;
         }
         else if (Dm.eq(sw__1, SLIME_ACTIVATE_MAJOR))
         {
-            to_chat(user, span_notice(I18n.T("You activate [], and it releases regenerative chemicals!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_activate_and_it_releases_regenerativ, this)));
             await ((datum_reagents)user.reagents).add_reagent(typeof(datum_reagent_medicine_regen_jelly), 10);
             return 600;
         }
@@ -1003,7 +1004,7 @@ public partial class obj_item_slime_extract_darkpurple : obj_item_slime_extract
             if (!Dm.truthy(await user.put_in_active_hand(O)))
                 await O.forceMove(user.drop_location() as atom);
             playsound(user, Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
-            user.visible_message(span_warning(I18n.T("[] spits out []!", user, O)), span_notice(I18n.T("You spit out []!", O)));
+            user.visible_message(span_warning(I18n.T(Tx.spits_out, user, O)), span_notice(I18n.T(Tx.you_spit_out_2, O)));
             return 150;
         }
         else if (Dm.eq(sw__1, SLIME_ACTIVATE_MAJOR))
@@ -1011,7 +1012,7 @@ public partial class obj_item_slime_extract_darkpurple : obj_item_slime_extract
             turf_open T = get_turf(user) as turf_open;
             if (T != null)
                 T.atmos_spawn_air(Dm.text("[]=20", GAS_PLASMA));
-            to_chat(user, span_warning(I18n.T("You activate [], and a cloud of plasma bursts out of your skin!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_activate_and_a_cloud_of_plasma, this)));
             return 900;
         }
         return null;
@@ -1027,7 +1028,7 @@ public partial class obj_item_slime_extract_orange : obj_item_slime_extract
         object sw__1 = activation_type;
         if (Dm.eq(sw__1, SLIME_ACTIVATE_MINOR))
         {
-            to_chat(user, span_notice(I18n.T("You activate []. You start feeling hot!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_activate_you_start_feeling_hot, this)));
             await ((datum_reagents)user.reagents).add_reagent(typeof(datum_reagent_consumable_capsaicin), 10);
             return 150;
         }
@@ -1036,7 +1037,7 @@ public partial class obj_item_slime_extract_orange : obj_item_slime_extract
             await ((datum_reagents)user.reagents).add_reagent(typeof(datum_reagent_phosphorus), 5);//
             await ((datum_reagents)user.reagents).add_reagent(typeof(datum_reagent_potassium), 5); // = smoke, along with any reagents inside mr. slime
             await ((datum_reagents)user.reagents).add_reagent(typeof(datum_reagent_consumable_sugar), 5);     //
-            to_chat(user, span_warning(I18n.T("You activate [], and a cloud of smoke bursts out of your skin!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_activate_and_a_cloud_of_smoke, this)));
             return 450;
         }
         return null;
@@ -1054,21 +1055,21 @@ public partial class obj_item_slime_extract_yellow : obj_item_slime_extract
         {
             if (species.glow_intensity != LUMINESCENT_DEFAULT_GLOW)
             {
-                to_chat(user, span_warning(I18n.T("Your glow is already enhanced!")));
+                to_chat(user, span_warning(I18n.T(Tx.your_glow_is_already_enhanced)));
                 return null;
             }
             species.update_glow(user, 5);
             _addtimer(Dm.@new<datum_callback>(species, nameof(datum_species_jelly_luminescent.update_glow), user, LUMINESCENT_DEFAULT_GLOW), 1 * MINUTES, file: "code/modules/research/xenobiology/xenobiology.dm", line: 330);
-            to_chat(user, span_notice(I18n.T("You start glowing brighter.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_start_glowing_brighter)));
         }
         else if (Dm.eq(sw__1, SLIME_ACTIVATE_MAJOR))
         {
-            user.visible_message(span_warning(I18n.T("[]'s skin starts flashing intermittently...", user)), span_warning(I18n.T("Your skin starts flashing intermittently...")));
+            user.visible_message(span_warning(I18n.T(Tx.s_skin_starts_flashing_intermittently, user)), span_warning(I18n.T(Tx.your_skin_starts_flashing_intermittently)));
             if (Dm.truthy(await do_after(user, 2.5f * SECONDS, target: user)))
             {
                 await empulse(user, 1, 2, emp_source: this);
                 user.log_message(Dm.text("triggered EMP using [] in []", this, AREACOORD(this)), LOG_GAME);
-                user.visible_message(span_warning(I18n.T("[]'s skin flashes!", user)), span_warning(I18n.T("Your skin flashes as you emit an electromagnetic pulse!")));
+                user.visible_message(span_warning(I18n.T(Tx.s_skin_flashes, user)), span_warning(I18n.T(Tx.your_skin_flashes_as_you_emit_an)));
                 return 600;
             }
         }
@@ -1085,17 +1086,17 @@ public partial class obj_item_slime_extract_red : obj_item_slime_extract
         object sw__1 = activation_type;
         if (Dm.eq(sw__1, SLIME_ACTIVATE_MINOR))
         {
-            to_chat(user, span_notice(I18n.T("You activate []. You start feeling fast!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_activate_you_start_feeling_fast, this)));
             await ((datum_reagents)user.reagents).add_reagent(typeof(datum_reagent_medicine_ephedrine), 5);
             return 450;
         }
         else if (Dm.eq(sw__1, SLIME_ACTIVATE_MAJOR))
         {
-            user.visible_message(span_warning(I18n.T("[]'s skin flashes red for a moment...", user)), span_warning(I18n.T("Your skin flashes red as you emit rage-inducing pheromones...")));
+            user.visible_message(span_warning(I18n.T(Tx.s_skin_flashes_red_for_a_moment, user)), span_warning(I18n.T(Tx.your_skin_flashes_red_as_you_emit)));
             foreach (mob_living_basic_slime slime in Dm.each<mob_living_basic_slime>(viewers(get_turf(user), null)))
             {
                 (slime.ai_controller as datum_ai_controller)?.set_blackboard_key(BB_SLIME_RABID, TRUE);
-                slime.visible_message(span_danger(I18n.T("The [] is driven into a frenzy!", slime)));
+                slime.visible_message(span_danger(I18n.T(Tx.the_is_driven_into_a_frenzy, slime)));
             }
             return 600;
         }
@@ -1112,7 +1113,7 @@ public partial class obj_item_slime_extract_blue : obj_item_slime_extract
         object sw__1 = activation_type;
         if (Dm.eq(sw__1, SLIME_ACTIVATE_MINOR))
         {
-            to_chat(user, span_notice(I18n.T("You activate []. Your genome feels more stable!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_activate_your_genome_feels_more_stab, this)));
             await ((datum_reagents)user.reagents).add_reagent(typeof(datum_reagent_medicine_mutadone), 10);
             await ((datum_reagents)user.reagents).add_reagent(typeof(datum_reagent_medicine_potass_iodide), 10);
             return 250;
@@ -1120,7 +1121,7 @@ public partial class obj_item_slime_extract_blue : obj_item_slime_extract
         else if (Dm.eq(sw__1, SLIME_ACTIVATE_MAJOR))
         {
             await ((datum_reagents)user.reagents).create_foam(typeof(datum_effect_system_fluid_spread_foam), 20, log: TRUE);
-            user.visible_message(span_danger(I18n.T("Foam spews out from []'s skin!", user)), span_warning(I18n.T("You activate [], and foam bursts out of your skin!", this)));
+            user.visible_message(span_danger(I18n.T(Tx.foam_spews_out_from_s_skin, user)), span_warning(I18n.T(Tx.you_activate_and_foam_bursts_out_of, this)));
             return 600;
         }
         return null;
@@ -1136,7 +1137,7 @@ public partial class obj_item_slime_extract_darkblue : obj_item_slime_extract
         object sw__1 = activation_type;
         if (Dm.eq(sw__1, SLIME_ACTIVATE_MINOR))
         {
-            to_chat(user, span_notice(I18n.T("You activate []. You start feeling colder!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_activate_you_start_feeling_colder, this)));
             user.extinguish_mob();
             await user.adjust_wet_stacks(20);
             await ((datum_reagents)user.reagents).add_reagent(typeof(datum_reagent_consumable_frostoil), 6);
@@ -1148,7 +1149,7 @@ public partial class obj_item_slime_extract_darkblue : obj_item_slime_extract
             turf_open T = get_turf(user) as turf_open;
             if (T != null)
                 T.atmos_spawn_air(Dm.text("[]=40;[]", GAS_N2, TURF_TEMPERATURE(2.7f)));
-            to_chat(user, span_warning(I18n.T("You activate [], and icy air bursts out of your skin!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_activate_and_icy_air_bursts_out, this)));
             return 900;
         }
         return null;
@@ -1166,25 +1167,25 @@ public partial class obj_item_slime_extract_pink : obj_item_slime_extract
         {
             if (user.gender != MALE && user.gender != FEMALE)
             {
-                to_chat(user, span_warning(I18n.T("You can't swap your gender!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_cant_swap_your_gender)));
                 return null;
             }
 
             if (user.gender == MALE)
             {
                 user.gender = FEMALE;
-                user.visible_message(span_boldnotice(I18n.T("[] suddenly looks more feminine!", user)), span_boldwarning(I18n.T("You suddenly feel more feminine!")));
+                user.visible_message(span_boldnotice(I18n.T(Tx.suddenly_looks_more_feminine, user)), span_boldwarning(I18n.T(Tx.you_suddenly_feel_more_feminine)));
             }
             else
             {
                 user.gender = MALE;
-                user.visible_message(span_boldnotice(I18n.T("[] suddenly looks more masculine!", user)), span_boldwarning(I18n.T("You suddenly feel more masculine!")));
+                user.visible_message(span_boldnotice(I18n.T(Tx.suddenly_looks_more_masculine, user)), span_boldwarning(I18n.T(Tx.you_suddenly_feel_more_masculine)));
             }
             return 100;
         }
         else if (Dm.eq(sw__1, SLIME_ACTIVATE_MAJOR))
         {
-            user.visible_message(span_warning(I18n.T("[]'s skin starts flashing hypnotically...", user)), span_notice(I18n.T("Your skin starts forming odd patterns, pacifying creatures around you.")));
+            user.visible_message(span_warning(I18n.T(Tx.s_skin_starts_flashing_hypnotically, user)), span_notice(I18n.T(Tx.your_skin_starts_forming_odd_patterns_pa)));
             foreach (mob_living_carbon C in Dm.each<mob_living_carbon>(viewers(user, null)))
             {
                 if (C != user)
@@ -1205,25 +1206,25 @@ public partial class obj_item_slime_extract_green : obj_item_slime_extract
         object sw__1 = activation_type;
         if (Dm.eq(sw__1, SLIME_ACTIVATE_MINOR))
         {
-            to_chat(user, span_warning(I18n.T("You feel yourself reverting to human form...")));
+            to_chat(user, span_warning(I18n.T(Tx.you_feel_yourself_reverting_to_human_for)));
             if (Dm.truthy(await do_after(user, 12 * SECONDS, target: user)))
             {
-                to_chat(user, span_warning(I18n.T("You feel human again!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_feel_human_again)));
                 user.set_species(typeof(datum_species_human));
                 return null;
             }
-            to_chat(user, span_notice(I18n.T("You stop the transformation.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_stop_the_transformation)));
         }
         else if (Dm.eq(sw__1, SLIME_ACTIVATE_MAJOR))
         {
-            to_chat(user, span_warning(I18n.T("You feel yourself radically changing your slime type...")));
+            to_chat(user, span_warning(I18n.T(Tx.you_feel_yourself_radically_changing_you)));
             if (Dm.truthy(await do_after(user, 12 * SECONDS, target: user)))
             {
-                to_chat(user, span_warning(I18n.T("You feel different!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_feel_different)));
                 user.set_species(pick(typeof(datum_species_jelly_slime), typeof(datum_species_jelly_stargazer)));
                 return null;
             }
-            to_chat(user, span_notice(I18n.T("You stop the transformation.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_stop_the_transformation)));
         }
         return null;
     }
@@ -1242,7 +1243,7 @@ public partial class obj_item_slime_extract_lightpink : obj_item_slime_extract
             if (!Dm.truthy(await user.put_in_active_hand(O)))
                 await O.forceMove(user.drop_location() as atom);
             playsound(user, Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
-            user.visible_message(span_warning(I18n.T("[] spits out []!", user, O)), span_notice(I18n.T("You spit out []!", O)));
+            user.visible_message(span_warning(I18n.T(Tx.spits_out, user, O)), span_notice(I18n.T(Tx.you_spit_out_2, O)));
             return 150;
         }
         else if (Dm.eq(sw__1, SLIME_ACTIVATE_MAJOR))
@@ -1251,7 +1252,7 @@ public partial class obj_item_slime_extract_lightpink : obj_item_slime_extract
             if (!Dm.truthy(await user.put_in_active_hand(O__1)))
                 await O__1.forceMove(user.drop_location() as atom);
             playsound(user, Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
-            user.visible_message(span_warning(I18n.T("[] spits out []!", user, O__1)), span_notice(I18n.T("You spit out []!", O__1)));
+            user.visible_message(span_warning(I18n.T(Tx.spits_out, user, O__1)), span_notice(I18n.T(Tx.you_spit_out_2, O__1)));
             return 450;
         }
         return null;
@@ -1267,20 +1268,20 @@ public partial class obj_item_slime_extract_black : obj_item_slime_extract
         object sw__1 = activation_type;
         if (Dm.eq(sw__1, SLIME_ACTIVATE_MINOR))
         {
-            to_chat(user, span_userdanger(I18n.T("You feel something <i>wrong</i> inside you...")));
+            to_chat(user, span_userdanger(I18n.T(Tx.you_feel_something_wrong_inside_you)));
             await user.ForceContractDisease(Dm.@new<datum_disease_transformation_slime>(), FALSE, TRUE);
             return 100;
         }
         else if (Dm.eq(sw__1, SLIME_ACTIVATE_MAJOR))
         {
-            to_chat(user, span_warning(I18n.T("You feel your own light turning dark...")));
+            to_chat(user, span_warning(I18n.T(Tx.you_feel_your_own_light_turning_dark)));
             if (Dm.truthy(await do_after(user, 12 * SECONDS, target: user)))
             {
-                to_chat(user, span_warning(I18n.T("You feel a longing for darkness.")));
+                to_chat(user, span_warning(I18n.T(Tx.you_feel_a_longing_for_darkness)));
                 user.set_species(pick(typeof(datum_species_shadow)));
                 return null;
             }
-            to_chat(user, span_notice(I18n.T("You stop feeding [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_stop_feeding, this)));
         }
         return null;
     }
@@ -1295,23 +1296,23 @@ public partial class obj_item_slime_extract_oil : obj_item_slime_extract
         object sw__1 = activation_type;
         if (Dm.eq(sw__1, SLIME_ACTIVATE_MINOR))
         {
-            to_chat(user, span_warning(I18n.T("You vomit slippery oil.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_vomit_slippery_oil)));
             playsound(user, Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
             Dm.@new<obj_effect_decal_cleanable_blood_oil_slippery>(get_turf(user));
             return 450;
         }
         else if (Dm.eq(sw__1, SLIME_ACTIVATE_MAJOR))
         {
-            user.visible_message(span_warning(I18n.T("[]'s skin starts pulsing and glowing ominously...", user)), span_userdanger(I18n.T("You feel unstable...")));
+            user.visible_message(span_warning(I18n.T(Tx.s_skin_starts_pulsing_and_glowing_ominou, user)), span_userdanger(I18n.T(Tx.you_feel_unstable)));
             if (Dm.truthy(await do_after(user, 6 * SECONDS, target: user)))
             {
-                to_chat(user, span_userdanger(I18n.T("You explode!")));
+                to_chat(user, span_userdanger(I18n.T(Tx.you_explode)));
                 await explosion(user, devastation_range: 1, heavy_impact_range: 3, light_impact_range: 6, explosion_cause: this);
                 user.investigate_log("has been gibbed by an oil slime extract explosion.", INVESTIGATE_DEATHS);
                 await user.gib(DROP_ALL_REMAINS);
                 return null;
             }
-            to_chat(user, span_notice(I18n.T("You stop feeding [], and the feeling passes.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_stop_feeding_and_the_feeling_passes, this)));
         }
         return null;
     }
@@ -1326,10 +1327,10 @@ public partial class obj_item_slime_extract_bluespace : obj_item_slime_extract
         object sw__1 = activation_type;
         if (Dm.eq(sw__1, SLIME_ACTIVATE_MINOR))
         {
-            to_chat(user, span_warning(I18n.T("You feel your body vibrating...")));
+            to_chat(user, span_warning(I18n.T(Tx.you_feel_your_body_vibrating)));
             if (Dm.truthy(await do_after(user, 2.5f * SECONDS, target: user)))
             {
-                to_chat(user, span_warning(I18n.T("You teleport!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_teleport)));
                 await do_teleport(user, get_turf(user), 6, asoundin: Dm.resource("sound/items/weapons/emitter2.ogg"), channel: TELEPORT_CHANNEL_BLUESPACE);
                 return 300;
             }
@@ -1338,7 +1339,7 @@ public partial class obj_item_slime_extract_bluespace : obj_item_slime_extract
         {
             if (!Dm.truthy(teleport_ready))
             {
-                to_chat(user, span_notice(I18n.T("You feel yourself anchoring to this spot...")));
+                to_chat(user, span_notice(I18n.T(Tx.you_feel_yourself_anchoring_to_this_spot)));
                 turf T = get_turf(user);
                 teleport_x = T.x;
                 teleport_y = T.y;
@@ -1351,7 +1352,7 @@ public partial class obj_item_slime_extract_bluespace : obj_item_slime_extract
                 if (Dm.truthy(teleport_x) && Dm.truthy(teleport_y) && Dm.truthy(teleport_z))
                 {
                     turf T__1 = locate(teleport_x, teleport_y, teleport_z);
-                    to_chat(user, span_notice(I18n.T("You snap back to your anchor point!")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_snap_back_to_your_anchor_point)));
                     await do_teleport(user, T__1, asoundin: Dm.resource("sound/items/weapons/emitter2.ogg"), channel: TELEPORT_CHANNEL_BLUESPACE);
                     return 450;
                 }
@@ -1375,7 +1376,7 @@ public partial class obj_item_slime_extract_pyrite : obj_item_slime_extract
             if (!Dm.truthy(await user.put_in_active_hand(O)))
                 await O.forceMove(user.drop_location() as atom);
             playsound(user, Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
-            user.visible_message(span_warning(I18n.T("[] spits out []!", user, O)), span_notice(I18n.T("You spit out []!", O)));
+            user.visible_message(span_warning(I18n.T(Tx.spits_out, user, O)), span_notice(I18n.T(Tx.you_spit_out_2, O)));
             return 150;
         }
         else if (Dm.eq(sw__1, SLIME_ACTIVATE_MAJOR))
@@ -1386,7 +1387,7 @@ public partial class obj_item_slime_extract_pyrite : obj_item_slime_extract
             if (!Dm.truthy(await user.put_in_active_hand(O__1)))
                 await O__1.forceMove(user.drop_location() as atom);
             playsound(user, Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
-            user.visible_message(span_warning(I18n.T("[] spits out []!", user, O__1)), span_notice(I18n.T("You spit out []!", O__1)));
+            user.visible_message(span_warning(I18n.T(Tx.spits_out, user, O__1)), span_notice(I18n.T(Tx.you_spit_out_2, O__1)));
             return 250;
         }
         return null;
@@ -1403,7 +1404,7 @@ public partial class obj_item_slime_extract_cerulean : obj_item_slime_extract
         if (Dm.eq(sw__1, SLIME_ACTIVATE_MINOR))
         {
             await ((datum_reagents)user.reagents).add_reagent(typeof(datum_reagent_medicine_salbutamol), 15);
-            to_chat(user, span_notice(I18n.T("You feel like you don't need to breathe!")));
+            to_chat(user, span_notice(I18n.T(Tx.you_feel_like_you_dont_need_to)));
             return 150;
         }
         else if (Dm.eq(sw__1, SLIME_ACTIVATE_MAJOR))
@@ -1412,7 +1413,7 @@ public partial class obj_item_slime_extract_cerulean : obj_item_slime_extract
             if (T != null)
             {
                 T.atmos_spawn_air(Dm.text("[]=11;[]=41;[]", GAS_O2, GAS_N2, TURF_TEMPERATURE(T20C)));
-                to_chat(user, span_warning(I18n.T("You activate [], and fresh air bursts out of your skin!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_activate_and_fresh_air_bursts_out, this)));
                 return 600;
             }
         }
@@ -1433,12 +1434,12 @@ public partial class obj_item_slime_extract_sepia : obj_item_slime_extract
             if (!Dm.truthy(await user.put_in_active_hand(O)))
                 await O.forceMove(user.drop_location() as atom);
             playsound(user, Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
-            user.visible_message(span_warning(I18n.T("[] spits out []!", user, O)), span_notice(I18n.T("You spit out []!", O)));
+            user.visible_message(span_warning(I18n.T(Tx.spits_out, user, O)), span_notice(I18n.T(Tx.you_spit_out_2, O)));
             return 150;
         }
         else if (Dm.eq(sw__1, SLIME_ACTIVATE_MAJOR))
         {
-            to_chat(user, span_warning(I18n.T("You feel time slow down...")));
+            to_chat(user, span_warning(I18n.T(Tx.you_feel_time_slow_down)));
             if (Dm.truthy(await do_after(user, 3 * SECONDS, target: user)))
             {
                 Dm.@new<obj_effect_timestop>(get_turf(user), 2, 50, Dm.list(user));
@@ -1462,7 +1463,7 @@ public partial class obj_item_slime_extract_rainbow : obj_item_slime_extract
             user.dna.update_uf_block(typeof(datum_dna_block_feature_mutant_color));
             await user.updateappearance(mutcolor_update: 1);
             species.update_glow(user);
-            to_chat(user, span_notice(I18n.T("You feel different...")));
+            to_chat(user, span_notice(I18n.T(Tx.you_feel_different_2)));
             return 100;
         }
         else if (Dm.eq(sw__1, SLIME_ACTIVATE_MAJOR))
@@ -1472,7 +1473,7 @@ public partial class obj_item_slime_extract_rainbow : obj_item_slime_extract
             if (!Dm.truthy(await user.put_in_active_hand(O)))
                 await O.forceMove(user.drop_location() as atom);
             playsound(user, Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
-            user.visible_message(span_warning(I18n.T("[] spits out []!", user, O)), span_notice(I18n.T("You spit out []!", O)));
+            user.visible_message(span_warning(I18n.T(Tx.spits_out, user, O)), span_notice(I18n.T(Tx.you_spit_out_2, O)));
             return 150;
         }
         return null;

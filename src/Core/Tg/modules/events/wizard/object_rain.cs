@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_wizard_object_rain;
 
 namespace Anomaly.Core.Tg;
 
@@ -56,7 +57,7 @@ public partial class datum_round_event_wizard_object_rain : datum_round_event_wi
     // tg: code/modules/events/wizard/object_rain.dm:83
     public override async DmTask announce__proc(object fake = null)
     {
-        priority_announce(I18n.T("Anomalous weather patterns forecast in the [].", target_region), I18n.T("Janitorial alert"));
+        priority_announce(I18n.T(Tx.anomalous_weather_patterns_forecast_in_t, target_region), I18n.T(Tx.janitorial_alert));
     }
 
     // tg: code/modules/events/wizard/object_rain.dm:87

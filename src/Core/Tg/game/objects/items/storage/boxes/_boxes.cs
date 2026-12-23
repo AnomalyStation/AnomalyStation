@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_storage_boxes__boxes;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,13 +32,13 @@ public partial class obj_item_storage_box : obj_item_storage
         obj_item_bodypart_head myhead = user.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart_head;
         if (Dm.truthy(myhead))
         {
-            user.visible_message(span_suicide(I18n.T("[] puts [] head into \\the [] and begins closing it! It looks like [] trying to commit suicide!", user, user.p_their(), this, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.puts_head_into_and_begins_closing_it, user, user.p_their(), this, user.p_theyre())));
             if (Dm.truthy(await myhead.dismember()))
                 await myhead.forceMove(this); //force your enemies to kill themselves with your head collection box!
             playsound(user, "desecration-01.ogg", 50, TRUE, -1);
             return BRUTELOSS;
         }
-        user.visible_message(span_suicide(I18n.T("[] is beating []self with \\the []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_beating_self_with_it_looks_like, user, user.p_them(), this, user.p_theyre())));
         return BRUTELOSS;
     }
 
@@ -61,14 +62,14 @@ public partial class obj_item_storage_box : obj_item_storage
             return null;
         if (contents.len > 0)
         {
-            balloon_alert(user, I18n.T("items inside!"));
+            balloon_alert(user, I18n.T(Tx.items_inside));
             return null;
         }
         if (!ispath(foldable_result))
             return null;
 
         obj_item result = await Dm.new_async(foldable_result, user.drop_location()) as obj_item;
-        balloon_alert(user, I18n.T("folded"));
+        balloon_alert(user, I18n.T(Tx.folded));
         qdel(this);
         await user.put_in_hands(result);
         return null;

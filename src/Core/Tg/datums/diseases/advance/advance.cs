@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_advance;
 
 namespace Anomaly.Core.Tg;
 
@@ -732,7 +733,7 @@ public static partial class GlobalProcs
                         break;
                     }
                     if (!Dm.truthy(found))
-                        to_chat(user, I18n.T("Could not find a valid target for the disease."));
+                        to_chat(user, I18n.T(Tx.could_not_find_a_valid_target_for));
                 }
             }
             else
@@ -742,7 +743,7 @@ public static partial class GlobalProcs
                     await H.ForceContractDisease(D);
                 else
                 {
-                    to_chat(user, I18n.T("Target could not be infected. Check mob biotype compatibility or resistances."));
+                    to_chat(user, I18n.T(Tx.target_could_not_be_infected_check_mob));
                     return;
                 }
             }

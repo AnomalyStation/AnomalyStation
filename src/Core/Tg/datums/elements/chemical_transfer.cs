@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_chemical_transfer;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,8 +26,8 @@ public partial class datum_element_chemical_transfer : datum_element
 {
     //the default chemical transfer messages if they aren't set
     // tg: code/datums/elements/chemical_transfer.dm:2-3 (file-local #defines)
-    private static string DEFAULT_ATTACKER_MESSAGE => span_notice(I18n.T("You transfer your chemicals to %VICTIM."));
-    private static string DEFAULT_VICTIM_MESSAGE => span_userdanger(I18n.T("Chemicals have been transferred into you from %ATTACKER!"));
+    private static string DEFAULT_ATTACKER_MESSAGE => span_notice(I18n.T(Tx.you_transfer_your_chemicals_to_victim));
+    private static string DEFAULT_VICTIM_MESSAGE => span_userdanger(I18n.T(Tx.chemicals_have_been_transferred_into_you));
 
     // tg: code/datums/elements/chemical_transfer.dm:24
     [DmParams("target", "attacker_message", "victim_message", "transfer_prob")]
@@ -69,7 +70,7 @@ public partial class datum_element_chemical_transfer : datum_element
             probability_description = "often";
         else if (chance == 100)
             probability_description = "always";
-        Dm.append(ref examine_list, span_notice(I18n.T("Attacking with [] will [] transfer reagents inside of you to your victim.", target, I18n.T(probability_description))));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.attacking_with_will_transfer_reagents_in, target, I18n.T(probability_description))));
     }
 
     ///signal called on parent being used to attack a victim

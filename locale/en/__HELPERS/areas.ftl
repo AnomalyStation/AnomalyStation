@@ -1,0 +1,11 @@
+the-new-area-must-be-completely-airtight = The new area must be completely airtight and not a part of a shuttle.
+the-room-youre-in-is-too-big = The room you're in is too big. It is { $a1 }% larger than allowed.
+more-than-100 = more than 100
+multiple-apcs-detected-in-the-vicinity-o = Multiple APC's detected in the vicinity. only 1 is allowed.
+choose-an-area-to-expand-or-make = Choose an area to expand or make a new area
+area-expansion = Area Expansion
+no-choice-selected-the-area-remains-unde = No choice selected. The area remains undefined.
+new-area-name = New area name
+blueprint-editing = Blueprint Editing
+selected-choice-is-same-as-the-area = Selected choice is same as the area your standing in. No area changes were requested.
+you-have-created-a-new-area-named = You have created a new area, named { $a1 }. It is now weather proof, and constructing an APC will allow it to be powered.

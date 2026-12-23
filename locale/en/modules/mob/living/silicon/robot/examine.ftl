@@ -1,0 +1,20 @@
+currently-type-cyborg = { $a1 } currently <b>\a { $a2 }-type</b> cyborg.
+holding = { $a1 } holding { $a2 } \a { $a3 }.
+look-slightly-dented = { $a1 } look{ $a2 } slightly dented.
+look-severely-dented = { $a1 } look{ $a2 } severely dented!
+look-slightly-charred = { $a1 } look{ $a2 } slightly charred.
+look-severely-burnt-and-heat-warped = { $a1 } look{ $a2 } severely burnt and heat-warped!
+look-barely-operational = { $a1 } look{ $a2 } barely operational.
+covered-in-water = { $a1 } covered in water.
+coated-in-something-flammable = { $a1 } coated in something flammable.
+cover-is-open-and-the-power-cell = { $a1 } cover is open and the power cell is installed.
+cover-is-open-and-the-power-cell-2 = { $a1 } cover is open and the power cell is missing.
+cover-is-closed = { $a1 } cover is closed
+though-you-may-unlock-it = , though <a href='byond://?src={ $a1 };unlock_self=1'>you may unlock it</a>
+and-looks-unlocked = , and looks unlocked
+battery-indicator-is-blinking-red = { $a1 } battery indicator is blinking red!
+do-nt-seem-to-be-responding = { $a1 } do{ $a2 }n't seem to be responding.
+appear-to-be-an-active-ai-shell = { $a1 } appear{ $a2 } to be an active AI shell.
+appear-to-be-an-empty-ai-shell = { $a1 } appear{ $a2 } to be an empty AI shell.
+appear-to-be-in-stand-by-mode = { $a1 } appear{ $a2 } to be in stand-by mode.
+look-like-its-system-is-corrupted-and = { $a1 } look{ $a2 } like its system is corrupted and requires a reset.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_pipe_painter;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class obj_item_pipe_painter : obj_item
         {
             await target_pipe.paint(GLOB.pipe_paint_colors[paint_color]);
             playsound(this, Dm.resource("sound/machines/click.ogg"), 50, TRUE);
-            balloon_alert(user, I18n.T("painted in [] color", paint_color));
+            balloon_alert(user, I18n.T(Tx.painted_in_color, paint_color));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -32,7 +33,7 @@ public partial class obj_item_pipe_painter : obj_item
             target_pipe__1.pipe_color = color__1;
             await target_pipe__1.add_atom_colour(color__1, FIXED_COLOUR_PRIORITY);
             playsound(this, Dm.resource("sound/machines/click.ogg"), 50, TRUE);
-            balloon_alert(user, I18n.T("painted in [] color", paint_color));
+            balloon_alert(user, I18n.T(Tx.painted_in_color, paint_color));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -42,7 +43,7 @@ public partial class obj_item_pipe_painter : obj_item
     // tg: code/game/objects/items/devices/pipe_painter.dm:31
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        paint_color = await tgui_input_list(user, I18n.T("Which colour do you want to use?"), I18n.T("Pipe painter"), GLOB.pipe_paint_colors) as string;
+        paint_color = await tgui_input_list(user, I18n.T(Tx.which_colour_do_you_want_to_use), I18n.T(Tx.pipe_painter), GLOB.pipe_paint_colors) as string;
         return null;
     }
 
@@ -50,7 +51,7 @@ public partial class obj_item_pipe_painter : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("It is set to [].", paint_color)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_set_to, paint_color)));
         return dot;
     }
 }

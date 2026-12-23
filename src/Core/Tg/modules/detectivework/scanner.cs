@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_detectivework_scanner;
 
 namespace Anomaly.Core.Tg;
 
@@ -60,7 +61,7 @@ public partial class obj_item_detective_scanner : obj_item
         {
             mob printer = loc as mob;
             await printer.put_in_hands(report_paper);
-            balloon_alert(printer, I18n.T("logs cleared"));
+            balloon_alert(printer, I18n.T(Tx.logs_cleared));
         }
 
         // Clear the logs
@@ -93,11 +94,11 @@ public partial class obj_item_detective_scanner : obj_item
     {
         if (Dm.truthy(scanner_busy))
         {
-            balloon_alert(user, I18n.T("scanner busy!"));
+            balloon_alert(user, I18n.T(Tx.scanner_busy));
             return;
         }
         if (!Dm.truthy(await scan(user, atom_to_scan))) // this should only return FALSE if a runtime occurs during the scan proc, so ideally never
-            balloon_alert(user, I18n.T("scanner error!")); // but in case it does, we 'error' instead of just bricking the scanner
+            balloon_alert(user, I18n.T(Tx.scanner_error)); // but in case it does, we 'error' instead of just bricking the scanner
         scanner_busy = FALSE;
     }
 
@@ -121,8 +122,8 @@ public partial class obj_item_detective_scanner : obj_item
         playsound(this, SFX_INDUSTRIAL_SCAN, 20, TRUE, -2, TRUE, FALSE);
         scanner_busy = TRUE;
 
-        user.visible_message(span_notice(I18n.T("\\The [] points \\the [] at \\the [] and performs a forensic scan.", user, this, scanned_atom)), ignored_mobs: user);
-        to_chat(user, span_notice(I18n.T("You scan \\the []. The scanner is now analysing the results...", scanned_atom)));
+        user.visible_message(span_notice(I18n.T(Tx.points_at_and_performs_a_forensic_scan, user, this, scanned_atom)), ignored_mobs: user);
+        to_chat(user, span_notice(I18n.T(Tx.you_scan_the_scanner_is_now_analysing, scanned_atom)));
 
         // GATHER INFORMATION
 
@@ -214,7 +215,7 @@ public partial class obj_item_detective_scanner : obj_item
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (length(log_data) > 0 && !Dm.truthy(scanner_busy))
-            dot.Add(span_notice(I18n.T("Alt-click to clear scanner logs.")));
+            dot.Add(span_notice(I18n.T(Tx.alt_click_to_clear_scanner_logs)));
         return dot;
     }
 
@@ -224,7 +225,7 @@ public partial class obj_item_detective_scanner : obj_item
         ui = await SStgui.try_update_ui(user, this, ui) as datum_tgui;
         if (!Dm.truthy(ui))
         {
-            ui = Dm.@new<datum_tgui>(user, this, "ForensicScanner", I18n.T("Forensic Scanner"));
+            ui = Dm.@new<datum_tgui>(user, this, "ForensicScanner", I18n.T(Tx.forensic_scanner));
             await ui.open();
         }
         return null;
@@ -282,28 +283,28 @@ public partial class obj_item_detective_scanner : obj_item
                     return dot;
                 if (Dm.truthy(scanner_busy))
                 {
-                    balloon_alert(ui.user, I18n.T("scanner busy!"));
+                    balloon_alert(ui.user, I18n.T(Tx.scanner_busy));
                     return dot;
                 }
                 log_data.Cut(index, index + 1);
-                balloon_alert(ui.user, I18n.T("log deleted"));
+                balloon_alert(ui.user, I18n.T(Tx.log_deleted));
                 await ui.send_update();
                 break;
             }
             case "print":
                 if (length(log_data) == 0)
                 {
-                    balloon_alert(ui.user, I18n.T("no logs!"));
+                    balloon_alert(ui.user, I18n.T(Tx.no_logs));
                     return dot;
                 }
                 if (Dm.truthy(scanner_busy))
                 {
-                    balloon_alert(ui.user, I18n.T("scanner busy!"));
+                    balloon_alert(ui.user, I18n.T(Tx.scanner_busy));
                     return dot;
                 }
                 scanner_busy = TRUE;
                 playsound(this, Dm.resource("sound/machines/printer.ogg"), 50);
-                balloon_alert(ui.user, I18n.T("printing report..."));
+                balloon_alert(ui.user, I18n.T(Tx.printing_report));
                 _addtimer(Dm.@new<datum_callback>(this, nameof(safe_print_report)), 3 * SECONDS, file: "code/modules/detectivework/scanner.dm", line: 251);
                 break;
         }
@@ -315,15 +316,15 @@ public partial class obj_item_detective_scanner : obj_item
     {
         if (length(log_data) == 0)
         {
-            balloon_alert(user, I18n.T("no logs!"));
+            balloon_alert(user, I18n.T(Tx.no_logs));
             return CLICK_ACTION_BLOCKING;
         }
         if (Dm.truthy(scanner_busy))
         {
-            balloon_alert(user, I18n.T("scanner busy!"));
+            balloon_alert(user, I18n.T(Tx.scanner_busy));
             return CLICK_ACTION_BLOCKING;
         }
-        balloon_alert(user, I18n.T("logs cleared"));
+        balloon_alert(user, I18n.T(Tx.logs_cleared));
         log_data = Dm.list();
         return CLICK_ACTION_SUCCESS;
     }

@@ -1,0 +1,12 @@
+items-inside = items inside!
+begins-giving-self-aids-with-it-looks = { $a1 } begins giving { $a2 }self aids with \the { $a3 }! It looks like { $a4 } trying to commit suicide!
+begins-rubbing-against-self-it-looks-lik = { $a1 } begins rubbing \the { $a2 } against { $a3 }self! It looks like { $a4 } trying to start a fire!
+begins-licking-the-lead-paint-off-it = { $a1 } begins licking the lead paint off \the { $a2 }! It looks like { $a3 } trying to commit suicide!
+begins-hitting-neck-with-it-looks-like = { $a1 } begins hitting { $a2 } neck with \the { $a3 }! It looks like { $a4 } trying to commit suicide!
+begins-beating-self-over-the-head-with = { $a1 } begins beating { $a2 }self over the head with \the { $a3 }! It looks like { $a4 } trying to commit suicide!
+u-transferred = { $a1 }u transferred
+plunging = plunging...
+plunged = plunged
+puts-head-into-and-begins-closing-it = { $a1 } puts { $a2 } head into \the { $a3 } and begins closing it! It looks like { $a4 } trying to commit suicide!
+is-beating-self-with-it-looks-like = { $a1 } is beating { $a2 }self with \the { $a3 }! It looks like { $a4 } trying to commit suicide!
+is-putting-head-inside-the-it-looks = { $a1 } is putting { $a2 } head inside the { $a3 }, it looks like { $a4 } trying to commit suicide!

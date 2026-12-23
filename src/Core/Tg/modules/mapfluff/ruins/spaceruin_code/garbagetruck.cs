@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mapfluff_ruins_spaceruin_code_garbagetruck;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,12 +42,12 @@ public partial class obj_item_eyesnatcher : obj_item
 
         await user.do_attack_animation(target, used_item: this);
         target.visible_message(
-            span_warning(I18n.T("[] presses [] against []'s skull!", user, this, target)),
-            span_userdanger(I18n.T("[] presses [] against your skull!", user, this)));
+            span_warning(I18n.T(Tx.presses_against_s_skull, user, this, target)),
+            span_userdanger(I18n.T(Tx.presses_against_your_skull, user, this)));
         if (!Dm.truthy(await do_after(user, eye_snatch_enthusiasm, target: target, extra_checks: Dm.@new<datum_callback>(this, nameof(eyeballs_exist), eyeballies, head, target))))
             return null;
 
-        to_chat(target, span_userdanger(I18n.T("You feel something forcing its way into your skull!")));
+        to_chat(target, span_userdanger(I18n.T(Tx.you_feel_something_forcing_its_way_into)));
         balloon_alert(user, "applying pressure...");
         if (!Dm.truthy(await do_after(user, eye_snatch_enthusiasm, target: target, extra_checks: Dm.@new<datum_callback>(this, nameof(eyeballs_exist), eyeballies, head, target))))
             return null;
@@ -56,9 +57,9 @@ public partial class obj_item_eyesnatcher : obj_item
 
         await target.apply_damage(20, BRUTE, BODY_ZONE_HEAD, wound_bonus: rand(min_wound, max_wound + 10), attacking_item: this);
         target.visible_message(
-            span_danger(I18n.T("[] pierces through []'s skull, horribly mutilating their eyes!", this, target)),
-            span_userdanger(I18n.T("Something penetrates your skull, horribly mutilating your eyes! Holy fuck!")),
-            span_hear(I18n.T("You hear a sickening sound of metal piercing flesh!")));
+            span_danger(I18n.T(Tx.pierces_through_s_skull_horribly_mutilat, this, target)),
+            span_userdanger(I18n.T(Tx.something_penetrates_your_skull_horribly)),
+            span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_metal)));
         await eyeballies.apply_organ_damage(eyeballies.maxHealth);
         await target.emote("scream");
         playsound(target, Dm.resource("sound/effects/wounds/crackandbleed.ogg"), 100);
@@ -68,15 +69,15 @@ public partial class obj_item_eyesnatcher : obj_item
             return null;
 
         if (!Dm.truthy(target.is_blind()))
-            to_chat(target, span_userdanger(I18n.T("You suddenly go blind!")));
+            to_chat(target, span_userdanger(I18n.T(Tx.you_suddenly_go_blind)));
         if (prob(1))
         {
-            to_chat(target, span_notice(I18n.T("At least you got a new pirate-y look out of it...")));
+            to_chat(target, span_notice(I18n.T(Tx.at_least_you_got_a_new_pirate)));
             obj_item_clothing_glasses_eyepatch new_patch = Dm.@new<obj_item_clothing_glasses_eyepatch>(target.loc);
             await target.equip_to_slot_if_possible(new_patch, ITEM_SLOT_EYES, disable_warning: TRUE);
         }
 
-        to_chat(user, span_notice(I18n.T("You successfully extract []'s eyeballs.", target)));
+        to_chat(user, span_notice(I18n.T(Tx.you_successfully_extract_s_eyeballs, target)));
         playsound(target, Dm.resource("sound/items/handling/surgery/retractor2.ogg"), 100, TRUE);
         playsound(target, Dm.resource("sound/effects/pop.ogg"), 100, TRAIT_MUTE);
         await eyeballies.Remove(target);
@@ -98,7 +99,7 @@ public partial class obj_item_eyesnatcher : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(used))
-            Dm.append(ref dot, span_notice(I18n.T("It has been used up.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_been_used_up)));
         return dot;
     }
 

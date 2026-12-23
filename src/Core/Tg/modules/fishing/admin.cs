@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_fishing_admin;
 
 namespace Anomaly.Core.Tg;
 
@@ -80,13 +81,13 @@ public partial class datum_fishing_calculator : datum
                 Type rod_type = text2path(Dm.str(@params["rod"])) as Type;
                 if (rod_type == null)
                 {
-                    to_chat(user, span_warning(I18n.T("A fishing rod is needed in order to fish.")));
+                    to_chat(user, span_warning(I18n.T(Tx.a_fishing_rod_is_needed_in_order)));
                     return null;
                 }
                 Type hook_type = text2path(Dm.str(@params["hook"])) as Type;
                 if (hook_type == null)
                 {
-                    to_chat(user, span_warning(I18n.T("A fishing hook is needed in order to fish.")));
+                    to_chat(user, span_warning(I18n.T(Tx.a_fishing_hook_is_needed_in_order)));
                     return null;
                 }
                 Type bait_type = text2path(Dm.str(@params["bait"])) as Type;

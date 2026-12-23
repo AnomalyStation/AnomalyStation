@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_fluff;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,12 +28,12 @@ public partial class obj_structure_fluff : obj_structure
     {
         if (!Dm.truthy(deconstructible))
             return ITEM_INTERACT_SKIP_TO_ATTACK;
-        user.visible_message(span_notice(I18n.T("[] starts disassembling []...", user, this)),
-            span_notice(I18n.T("You start disassembling []...", this)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_disassembling, user, this)),
+            span_notice(I18n.T(Tx.you_start_disassembling, this)));
         tool.play_tool_sound(this);
         if (!Dm.truthy(await tool.use_tool(this, user, 50)))
             return ITEM_INTERACT_BLOCKING;
-        user.visible_message(span_notice(I18n.T("[] disassembles []!", user, this)), span_notice(I18n.T("You break down [] into scrap metal.", this)));
+        user.visible_message(span_notice(I18n.T(Tx.disassembles, user, this)), span_notice(I18n.T(Tx.you_break_down_into_scrap_metal, this)));
         playsound(user, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
         Dm.@new<obj_item_stack_sheet_iron>(drop_location());
         qdel(this);

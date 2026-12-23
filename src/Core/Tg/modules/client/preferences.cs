@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_client_preferences;
 
 namespace Anomaly.Core.Tg;
 
@@ -325,7 +326,7 @@ public partial class datum_preferences : datum
             // TRUE redraws the menu with the name kept before.
             if (requested_preference is datum_preference_name name_preference && NameRefusal(name_preference, value) is string refusal)
             {
-                Waiting.Detach(tgui_alert(parent, refusal, I18n.T("Invalid name")));
+                Waiting.Detach(tgui_alert(parent, refusal, I18n.T(Tx.invalid_name)));
                 return TRUE;
             }
 
@@ -437,10 +438,10 @@ public partial class datum_preferences : datum
         string typed = string.Join(' ', (Dm.str(value) ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries));
         if (reject_bad_name(typed, preference.allow_numbers) is string kept && string.Equals(kept, typed, StringComparison.OrdinalIgnoreCase))
             return null;
-        string allowed = Dm.truthy(preference.allow_numbers) ? I18n.T("Latin letters, digits, spaces and the signs ' - .") : I18n.T("Latin letters, spaces and the signs ' - .");
+        string allowed = Dm.truthy(preference.allow_numbers) ? I18n.T(Tx.latin_letters_digits_spaces_and_the_sign) : I18n.T(Tx.latin_letters_spaces_and_the_signs);
         return !System.Text.Ascii.IsValid(typed)
-            ? I18n.T("The name \"[]\" can't be used: only Latin letters (A-Z) are allowed, not Cyrillic or other alphabets. A name may use [], with at least two letters.", typed, allowed)
-            : I18n.T("The name \"[]\" can't be used. A name may use [], with at least two letters.", typed, allowed);
+            ? I18n.T(Tx.the_name_cant_be_used_only_latin, typed, allowed)
+            : I18n.T(Tx.the_name_cant_be_used_a_name, typed, allowed);
     }
 
     // tg: code/modules/client/preferences.dm:290
@@ -617,12 +618,12 @@ public partial class datum_preferences : datum
         DmList feedback = null;
         if (Dm.truthy(LAZYLEN(quirks_removed)))
         {
-            LAZYADD(ref feedback, I18n.T("The following quirks are incompatible with your species:"));
+            LAZYADD(ref feedback, I18n.T(Tx.the_following_quirks_are_incompatible_wi));
             LAZYADD(ref feedback, quirks_removed);
         }
         if (Dm.truthy(SSquirks.points_enabled) && GetQuirkBalance() < 0)
         {
-            LAZYADD(ref feedback, I18n.T("Your quirks have been reset."));
+            LAZYADD(ref feedback, I18n.T(Tx.your_quirks_have_been_reset));
             all_quirks = Dm.list();
         }
         if (Dm.truthy(LAZYLEN(feedback)))

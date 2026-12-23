@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_experisci_experiment_handlers_experiment_handler;
 
 namespace Anomaly.Core.Tg;
 
@@ -120,7 +121,7 @@ public partial class datum_component_experiment_handler : datum_component
         if ((selected_experiment == null && !Dm.truthy(Dm.bitand(config_flags, EXPERIMENT_CONFIG_ALWAYS_ACTIVE))) || Dm.truthy(Dm.bitand(config_flags, EXPERIMENT_CONFIG_SILENT_FAIL)))
             return;
         playsound(user, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 25);
-        to_chat(user, span_notice(I18n.T("[] is not related to your currently selected experiment.", target)));
+        to_chat(user, span_notice(I18n.T(Tx.is_not_related_to_your_currently_selecte, target)));
     }
 
     /**
@@ -161,7 +162,7 @@ public partial class datum_component_experiment_handler : datum_component
         if (selected_experiment == null && !Dm.truthy(Dm.bitand(config_flags, EXPERIMENT_CONFIG_ALWAYS_ACTIVE)))
         {
             if (!Dm.truthy(Dm.bitand(config_flags, EXPERIMENT_CONFIG_SILENT_FAIL)))
-                to_chat(user, span_notice(I18n.T("You do not have an experiment selected!")));
+                to_chat(user, span_notice(I18n.T(Tx.you_do_not_have_an_experiment_selected)));
             return;
         }
         if (!Dm.truthy(Dm.bitand(config_flags, EXPERIMENT_CONFIG_IMMEDIATE_ACTION)) && !Dm.truthy(await do_after(user, 1 * SECONDS, target: target)))
@@ -169,12 +170,12 @@ public partial class datum_component_experiment_handler : datum_component
         if (Dm.truthy(await action_experiment(source, target)))
         {
             playsound(user, Dm.resource("sound/machines/ping.ogg"), 25);
-            to_chat(user, span_notice(I18n.T("You scan [].", target)));
+            to_chat(user, span_notice(I18n.T(Tx.you_scan, target)));
         }
         else if (!Dm.truthy(Dm.bitand(config_flags, EXPERIMENT_CONFIG_SILENT_FAIL)))
         {
             playsound(user, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 25);
-            to_chat(user, span_notice(I18n.T("[] is not related to your currently selected experiment.", target)));
+            to_chat(user, span_notice(I18n.T(Tx.is_not_related_to_your_currently_selecte, target)));
         }
     }
 
@@ -191,7 +192,7 @@ public partial class datum_component_experiment_handler : datum_component
             if (!Dm.truthy(Dm.bitand(config_flags, EXPERIMENT_CONFIG_SILENT_FAIL)))
             {
                 playsound(our_scanner, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 25);
-                to_chat(our_scanner, span_notice(I18n.T("No experiment selected!")));
+                to_chat(our_scanner, span_notice(I18n.T(Tx.no_experiment_selected)));
             }
             return;
         }
@@ -204,13 +205,13 @@ public partial class datum_component_experiment_handler : datum_component
         if (Dm.truthy(successful_scan))
         {
             playsound(our_scanner, Dm.resource("sound/machines/ping.ogg"), 25);
-            to_chat(our_scanner, span_notice(I18n.T("The scan succeeds.")));
+            to_chat(our_scanner, span_notice(I18n.T(Tx.the_scan_succeeds)));
         }
         else if (!Dm.truthy(Dm.bitand(config_flags, EXPERIMENT_CONFIG_SILENT_FAIL)))
         {
             // tg passes the component, which has no turf, so tg's playsound returns at once (sound.dm:29): the buzz is not heard.
             playsound((datum)this as atom, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 25);
-            Waiting.NoSleep(our_scanner.say(I18n.T("The scan did not result in anything.")));
+            Waiting.NoSleep(our_scanner.say(I18n.T(Tx.the_scan_did_not_result_in_anything)));
         }
     }
 
@@ -222,7 +223,7 @@ public partial class datum_component_experiment_handler : datum_component
         if (Dm.truthy(Waiting.NoSleep(action_experiment(source, target))))
         {
             playsound(source, Dm.resource("sound/machines/ping.ogg"), 25);
-            Waiting.NoSleep(source.say(I18n.T("New unique autopsy successfully catalogued.")));
+            Waiting.NoSleep(source.say(I18n.T(Tx.new_unique_autopsy_successfully_catalogu)));
         }
     }
 
@@ -416,7 +417,7 @@ public partial class datum_component_experiment_handler : datum_component
         if (!Dm.truthy(ui))
         {
             atom parent_atom = parent as atom;
-            ui = Dm.@new<datum_tgui>(user, this, "ExperimentConfigure", I18n.T("[]Experiment Configuration", Dm.truthy(parent_atom) ? I18n.T("[] | ", parent_atom.name) : ""));
+            ui = Dm.@new<datum_tgui>(user, this, "ExperimentConfigure", I18n.T(Tx.experiment_configuration, Dm.truthy(parent_atom) ? I18n.T(Tx.text, parent_atom.name) : ""));
             await ui.open();
         }
         return null;

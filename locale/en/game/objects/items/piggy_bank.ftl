@@ -1,0 +1,12 @@
+rattle-rattle = rattle rattle...
+its-empty = it's empty
+its-almost-empty = it's almost empty
+its-some-cash = it's some cash
+its-plenty-of-cash = it's plenty of cash
+it-feels-almost-full = it feels almost full
+it-feels-full = it feels full
+brimming-with-cash = brimming with cash
+its-full = it's full!
+too-much-cash = too much cash!
+stuck-in-your-hands = stuck in your hands!
+inserted-creds = inserted { $a1 } creds

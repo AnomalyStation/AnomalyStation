@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_pointed_barnyard;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,9 +31,9 @@ public partial class datum_action_cooldown_spell_pointed_barnyardcurse : datum_a
         if (Dm.truthy(human_target.can_block_magic(antimagic_flags)))
         {
             human_target.visible_message(
-                span_danger(I18n.T("[]'s face bursts into flames, which instantly burst outward, leaving [] unharmed!", human_target, human_target.p_them())),
-                span_danger(I18n.T("Your face starts burning up, but the flames are repulsed by your anti-magic protection!")));
-            to_chat(owner, span_warning(I18n.T("The spell had no effect!")));
+                span_danger(I18n.T(Tx.s_face_bursts_into_flames_which_instantl, human_target, human_target.p_them())),
+                span_danger(I18n.T(Tx.your_face_starts_burning_up_but_the)));
+            to_chat(owner, span_warning(I18n.T(Tx.the_spell_had_no_effect)));
             return FALSE;
         }
 
@@ -40,8 +41,8 @@ public partial class datum_action_cooldown_spell_pointed_barnyardcurse : datum_a
         var cursed_mask = (obj_item_clothing_mask_animal)await Dm.new_async(chosen_type, get_turf(target));
 
         human_target.visible_message(
-            span_danger(I18n.T("[]'s face bursts into flames, and a barnyard animal's head takes its place!", target)),
-            span_userdanger(I18n.T("Your face burns up, and shortly after the fire you realise you have the face of a []!", cursed_mask.animal_type)));
+            span_danger(I18n.T(Tx.s_face_bursts_into_flames_and_a, target)),
+            span_userdanger(I18n.T(Tx.your_face_burns_up_and_shortly_after, cursed_mask.animal_type)));
 
         if (!Dm.truthy(await human_target.dropItemToGround(human_target.wear_mask)))
             qdel(human_target.wear_mask);

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha_equipment_weapons_mecha_ammo;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,11 +42,11 @@ public partial class obj_item_mecha_ammo : obj_item
         await base.attack_self(user, modifiers, __extra);
         if (Dm.truthy(rounds))
         {
-            to_chat(user, span_warning(I18n.T("You cannot flatten the ammo box until it's empty!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_cannot_flatten_the_ammo_box_until)));
             return null;
         }
 
-        to_chat(user, span_notice(I18n.T("You fold [] flat.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_fold_flat, this)));
         obj_item trash = Dm.@new<obj_item_stack_sheet_iron>(user.loc);
         qdel(this);
         await user.put_in_hands(trash);
@@ -57,9 +58,9 @@ public partial class obj_item_mecha_ammo : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(rounds))
-            Dm.append(ref dot, I18n.T("There [] [] [][] left.", Dm.num(rounds) > 1 ? "are" : "is", rounds, ammo_type, Dm.num(rounds) > 1 ? "s" : ""));
+            Dm.append(ref dot, I18n.T(Tx.there_left, Dm.num(rounds) > 1 ? "are" : "is", rounds, ammo_type, Dm.num(rounds) > 1 ? "s" : ""));
         else
-            Dm.append(ref dot, span_notice(I18n.T("Use in-hand to fold it into a sheet of iron.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.use_in_hand_to_fold_it_into)));
         return dot;
     }
 }

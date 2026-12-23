@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_jaunt_ethereal_jaunt;
 
 namespace Anomaly.Core.Tg;
 
@@ -71,7 +72,7 @@ public partial class datum_action_cooldown_spell_jaunt_ethereal_jaunt : datum_ac
         if (found_exit == null)
         {
             if (get_turf(cast_on) != start_point)
-                to_chat(cast_on, span_danger(I18n.T("Unable to find an unobstructed space, you find yourself ripped back to where you started.")));
+                to_chat(cast_on, span_danger(I18n.T(Tx.unable_to_find_an_unobstructed_space_you)));
             found_exit = start_point;
         }
 
@@ -182,7 +183,7 @@ public partial class obj_effect_dummy_phased_mob_spell_jaunt : obj_effect_dummy_
         var next = await base.phased_check(user, direction) as atom;
         if (next != null && HAS_TRAIT(next, TRAIT_TURF_BLESSED))
         {
-            to_chat(user, span_warning(I18n.T("Holy energies block your path!")));
+            to_chat(user, span_warning(I18n.T(Tx.holy_energies_block_your_path)));
             return null;
         }
         return next;

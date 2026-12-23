@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_equipment_kinetic_crusher_kinetic_crusher;
 
 namespace Anomaly.Core.Tg;
 
@@ -58,13 +59,13 @@ public partial class obj_item_kinetic_crusher : obj_item
         object dot = base.add_context(source, context, held_item, user);
         if (held_item == null)
         {
-            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Detach trophy");
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.detach_trophy);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Detach all trophies");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.detach_all_trophies);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -89,10 +90,10 @@ public partial class obj_item_kinetic_crusher : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("Mark a large creature with a destabilizing force with right-click, then hit them in melee to do <b>[]</b> damage.", Dm.num(force_wielded) + detonation_damage)));
-        Dm.append(ref dot, span_notice(I18n.T("Does <b>[]</b> damage if the target is backstabbed, instead of <b>[]</b>.", Dm.num(force_wielded) + detonation_damage + backstab_bonus, Dm.num(force_wielded) + detonation_damage)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.mark_a_large_creature_with_a_destabilizi, Dm.num(force_wielded) + detonation_damage)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.does_damage_if_the_target_is_backstabbed, Dm.num(force_wielded) + detonation_damage + backstab_bonus, Dm.num(force_wielded) + detonation_damage)));
         foreach (obj_item_crusher_trophy crusher_trophy in Dm.each<obj_item_crusher_trophy>(trophies))
-            Dm.append(ref dot, span_notice(I18n.T("It has \\a [] attached, which causes [].", crusher_trophy, crusher_trophy.effect_desc())));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_attached_which_causes, crusher_trophy, crusher_trophy.effect_desc())));
         return dot;
     }
 
@@ -113,10 +114,10 @@ public partial class obj_item_kinetic_crusher : obj_item
         await base.crowbar_act(user, tool);
         if (!Dm.truthy(LAZYLEN(trophies)))
         {
-            user.balloon_alert(user, I18n.T("no trophies!"));
+            user.balloon_alert(user, I18n.T(Tx.no_trophies));
             return ITEM_INTERACT_BLOCKING;
         }
-        user.balloon_alert(user, I18n.T("trophies removed"));
+        user.balloon_alert(user, I18n.T(Tx.trophies_removed));
         tool.play_tool_sound(this);
         foreach (obj_item_crusher_trophy crusher_trophy in Dm.each<obj_item_crusher_trophy>(trophies?.Copy()))
             await crusher_trophy.remove_from(this, user);
@@ -181,7 +182,7 @@ public partial class obj_item_kinetic_crusher : obj_item
             return TRUE;
         if (!HAS_TRAIT(this, TRAIT_WIELDED))
         {
-            user.balloon_alert(user, I18n.T("must be wielded!"));
+            user.balloon_alert(user, I18n.T(Tx.must_be_wielded));
             return TRUE;
         }
         return dot;
@@ -226,12 +227,12 @@ public partial class obj_item_kinetic_crusher : obj_item
     {
         if (!HAS_TRAIT(this, TRAIT_WIELDED))
         {
-            balloon_alert(user, I18n.T("wield it first!"));
+            balloon_alert(user, I18n.T(Tx.wield_it_first));
             return ITEM_INTERACT_BLOCKING;
         }
         if (interacting_with == user)
         {
-            balloon_alert(user, I18n.T("can't aim at yourself!"));
+            balloon_alert(user, I18n.T(Tx.cant_aim_at_yourself));
             return ITEM_INTERACT_BLOCKING;
         }
         await fire_kinetic_blast(interacting_with, user, modifiers);

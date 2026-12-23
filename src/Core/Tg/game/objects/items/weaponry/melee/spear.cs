@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_weaponry_melee_spear;
 
 namespace Anomaly.Core.Tg;
 
@@ -73,7 +74,7 @@ public partial class obj_item_spear : obj_item
     // tg: code/game/objects/items/weaponry/melee/spear.dm:91
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins to sword-swallow \\the []! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_to_sword_swallow_it_looks_like, user, this, user.p_theyre())));
         if (!Dm.truthy(await do_after(user, 4 * SECONDS, target: this)))
             return SHAME;
         obj_item_bodypart_head head = user.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart_head;
@@ -307,7 +308,7 @@ public partial class obj_item_wireprod : obj_item
         await spear.set_material_slot(typeof(datum_material_slot_handle_spear), await get_master_material());
         await spear.set_material_slot(typeof(datum_material_slot_weapon_head_speartip), shard_mat);
         await spear.set_custom_materials(Dm.list(Dm.kv(rod_material, custom_materials[rod_material]), Dm.kv(shard_mat, tool.custom_materials[shard_mat])));
-        to_chat(user, span_notice(I18n.T("You attach [] to []'s tip.", tool, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_attach_to_s_tip, tool, this)));
 
         if (tool is obj_item_stack stack)
             await stack.use(1);
@@ -340,7 +341,7 @@ public partial class obj_item_spear_explosive : obj_item_spear
             QDEL_NULL(ref explosive);
         await G.forceMove(this);
         explosive = G;
-        desc = I18n.T("A makeshift spear with [] attached to it", G);
+        desc = I18n.T(Tx.a_makeshift_spear_with_attached_to_it, G);
     }
 
     // tg: code/game/objects/items/weaponry/melee/spear.dm:313
@@ -360,7 +361,7 @@ public partial class obj_item_spear_explosive : obj_item_spear
     // tg: code/game/objects/items/weaponry/melee/spear.dm:322
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins to sword-swallow \\the []! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_to_sword_swallow_it_looks_like, user, this, user.p_theyre())));
         await user.say(Dm.text("[]", war_cry), forced: "spear warcry");
         await explosive.forceMove(user);
         await explosive.detonate();
@@ -373,14 +374,14 @@ public partial class obj_item_spear_explosive : obj_item_spear
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList ?? Dm.list();
-        Dm.append(dot, span_notice(I18n.T("Alt-click to set your war cry.")));
+        Dm.append(dot, span_notice(I18n.T(Tx.alt_click_to_set_your_war_cry)));
         return dot;
     }
 
     // tg: code/game/objects/items/weaponry/melee/spear.dm:335
     public override async DmTask<object> click_alt(mob user = null, params object[] __extra)
     {
-        object input = await tgui_input_text(user, I18n.T("What do you want your war cry to be? You will shout it when you hit someone in melee."), I18n.T("War Cry"), max_length: 50);
+        object input = await tgui_input_text(user, I18n.T(Tx.what_do_you_want_your_war_cry), I18n.T(Tx.war_cry), max_length: 50);
         if (Dm.truthy(input))
             war_cry = input as string;
         return CLICK_ACTION_SUCCESS;
@@ -528,20 +529,20 @@ public partial class datum_action_item_action_skybulge : datum_action_item_actio
     {
         if (!HAS_TRAIT(target, TRAIT_WIELDED))
         {
-            owner.balloon_alert(owner, I18n.T("not dual-wielded!"));
+            owner.balloon_alert(owner, I18n.T(Tx.not_dual_wielded));
             return null;
         }
         object time_left = S_TIMER_COOLDOWN_TIMELEFT(target, COOLDOWN_SKYBULGE_JUMP);
         if (Dm.truthy(time_left))
         {
-            owner.balloon_alert(owner, I18n.T("[]s cooldown!", FLOOR(Dm.num(time_left) * 0.1f, 0.1f)));
+            owner.balloon_alert(owner, I18n.T(Tx.s_cooldown, FLOOR(Dm.num(time_left) * 0.1f, 0.1f)));
             return null;
         }
         //do after shows the progress bar as feedback, so nothing here.
         if (Dm.truthy(LAZYACCESS(owner.do_afters, target)))
             return null;
 
-        owner.balloon_alert(owner, I18n.T("charging up..."));
+        owner.balloon_alert(owner, I18n.T(Tx.charging_up));
         ADD_TRAIT(target, TRAIT_NEEDS_TWO_HANDS, ACTION_TRAIT);
         Waiting.Detach(jump_up());
         return null;

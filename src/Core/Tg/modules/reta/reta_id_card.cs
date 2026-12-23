@@ -12,6 +12,7 @@ using Anomaly.Core.Kernel;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reta_reta_id_card;
 
 namespace Anomaly.Core.Tg;
 
@@ -67,7 +68,7 @@ public partial class obj_item_card_id
         if (holder != null)
         {
             playsound(holder, Dm.resource("sound/machines/cryo_warning.ogg"), 25, TRUE);
-            holder.balloon_alert(holder, I18n.T("emergency access: []", dept));
+            holder.balloon_alert(holder, I18n.T(Tx.emergency_access, dept));
         }
 
         // Enhanced logging
@@ -93,8 +94,8 @@ public partial class obj_item_card_id
         mob_living_carbon_human holder = get_id_holder();
         if (holder != null)
         {
-            holder.balloon_alert(holder, I18n.T("[] access expired", dept));
-            to_chat(holder, span_warning(I18n.T("Emergency access to [] has expired.", dept)));
+            holder.balloon_alert(holder, I18n.T(Tx.access_expired, dept));
+            to_chat(holder, span_warning(I18n.T(Tx.emergency_access_to_has_expired, dept)));
         }
 
         // Remove department's temporary access from the main access list
@@ -145,8 +146,8 @@ public partial class obj_item_card_id
         mob_living_carbon_human holder = get_id_holder();
         if (holder != null)
         {
-            holder.balloon_alert(holder, I18n.T("emergency access expired"));
-            to_chat(holder, span_warning(I18n.T("Emergency access has expired.")));
+            holder.balloon_alert(holder, I18n.T(Tx.emergency_access_expired));
+            to_chat(holder, span_warning(I18n.T(Tx.emergency_access_has_expired)));
         }
 
         // Collect all temporary access flags for logging

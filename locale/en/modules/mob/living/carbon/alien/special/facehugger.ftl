@@ -1,0 +1,16 @@
+is-not-moving = { $a1 } is not moving.
+seems-to-be-active = { $a1 } seems to be active!
+it-looks-like-the-proboscis-has-been = It looks like the proboscis has been removed.
+leaps-at-s-face = { $a1 } leaps at { $a2 }'s face!
+leaps-at-your-face = { $a1 } leaps at your face!
+smashes-against-s = { $a1 } smashes against { $a2 }'s { $a3 }!
+smashes-against-your = { $a1 } smashes against your { $a2 }!
+tears-off-of-s-face = { $a1 } tears { $a2 } off of { $a3 }'s face!
+tears-off-of-your-face = { $a1 } tears { $a2 } off of your face!
+falls-limp-after-violating-s-face = { $a1 } falls limp after violating { $a2 }'s face!
+falls-limp-after-violating-your-face = { $a1 } falls limp after violating your face!
+violates-s-face = { $a1 } violates { $a2 }'s face!
+violates-your-face = { $a1 } violates your face!
+curls-up-into-a-ball = { $a1 } curls up into a ball!
+is-latched-on-too-tight-get-help = { $a1 } is latched on too tight! Get help or wait for it to let go!
+theres-something-moving-inside-of = There's something moving inside of \the { $a1 }!

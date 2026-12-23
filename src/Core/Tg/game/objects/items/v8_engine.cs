@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_v8_engine;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,7 +40,7 @@ public partial class obj_item_v8_engine : obj_item
             return dot;
         playsound(this, Dm.resource("sound/items/car_engine_start.ogg"), vol: 75, vary: FALSE, extrarange: 3);
         Shake(duration: ENGINE_COOLDOWN);
-        to_chat(user, span_notice(I18n.T("Darn thing... it's too old to keep on without retrofitting it! Without modifications, it works like it's junk.")));
+        to_chat(user, span_notice(I18n.T(Tx.darn_thing_its_too_old_to_keep)));
         engine_sound_cooldown = world.time + ENGINE_COOLDOWN; // COOLDOWN_START
         return dot;
     }
@@ -59,11 +60,11 @@ public partial class obj_item_v8_engine : obj_item
             return;
         if (Dm.truthy(user.mind.has_crafting_recipe(typeof(datum_crafting_recipe_house_edge))))
             return;
-        to_chat(user, span_notice(I18n.T("You peer at the label on the side, reading about some unique modifications that could be made to the engine...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_peer_at_the_label_on_the)));
         if (Dm.truthy(await do_after(user, 15 * SECONDS, this)))
         {
             user.mind.teach_crafting_recipe(typeof(datum_crafting_recipe_house_edge));
-            to_chat(user, span_notice(I18n.T("You learned how to make the House Edge.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_learned_how_to_make_the_house)));
         }
     }
 }
@@ -109,10 +110,10 @@ public partial class obj_item_house_edge : obj_item
             return ITEM_INTERACT_BLOCKING;
         if (fire_charges <= 0)
         {
-            balloon_alert(user, I18n.T("no fire charges!"));
+            balloon_alert(user, I18n.T(Tx.no_fire_charges));
             return ITEM_INTERACT_BLOCKING;
         }
-        to_chat(user, span_boldnotice(I18n.T("You take aim at []...", interacting_with)));
+        to_chat(user, span_boldnotice(I18n.T(Tx.you_take_aim_at, interacting_with)));
         user.add_shared_particles(typeof(particles_bonfire));
 
         if (!Dm.truthy(await do_after(user, SLASH_WINDUP, target: this)))
@@ -158,7 +159,7 @@ public partial class obj_item_house_edge : obj_item
         if (!(fire_charge_cooldown <= world.time) && !Dm.truthy(on_slash)) // COOLDOWN_FINISHED
             return;
         if (Dm.truthy(fire_charges))
-            balloon_alert_to_viewers(I18n.T("charges lost!"));
+            balloon_alert_to_viewers(I18n.T(Tx.charges_lost));
         fire_charges = 0;
         await update_icon(Dm.bitor(UPDATE_OVERLAYS, UPDATE_ICON_STATE));
     }
@@ -192,8 +193,8 @@ public partial class obj_item_house_edge : obj_item
         }
         await projectile.fire(null, interacting_with);
 
-        user.visible_message(span_danger(I18n.T("[] makes a[] blazing slash at []!", user, Dm.truthy(upgraded) ? I18n.T(" devastating") : "", interacting_with)),
-            span_notice(I18n.T("You take a blazing swipe at []!", interacting_with)));
+        user.visible_message(span_danger(I18n.T(Tx.makes_a_blazing_slash_at, user, Dm.truthy(upgraded) ? I18n.T(Tx.devastating) : "", interacting_with)),
+            span_notice(I18n.T(Tx.you_take_a_blazing_swipe_at, interacting_with)));
         playsound(this, Dm.resource("sound/items/modsuit/flamethrower.ogg"), vol: 75, vary: FALSE, extrarange: 3);
         playsound(this, Dm.resource("sound/items/weapons/slash.ogg"), vol: 50, vary: FALSE, extrarange: 3);
 

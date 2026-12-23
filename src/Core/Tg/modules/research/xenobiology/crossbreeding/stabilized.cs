@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_xenobiology_crossbreeding_stabilized;
 
 namespace Anomaly.Core.Tg;
 
@@ -117,7 +118,7 @@ public partial class obj_item_slimecross_stabilized_gold : obj_item_slimecross_s
     // tg: code/modules/research/xenobiology/crossbreeding/stabilized.dm:145
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        object choice = await tgui_input_list(user, I18n.T("Which do you want to reset?"), I18n.T("Familiar Adjustment"), sort_list(Dm.list("Familiar Location", "Familiar Species", "Familiar Sentience", "Familiar Name")) as DmList);
+        object choice = await tgui_input_list(user, I18n.T(Tx.which_do_you_want_to_reset), I18n.T(Tx.familiar_adjustment), sort_list(Dm.list("Familiar Location", "Familiar Species", "Familiar Sentience", "Familiar Name")) as DmList);
         if (choice == null)
             return null;
         if (!Dm.truthy(await user.can_perform_action(this)))
@@ -130,27 +131,27 @@ public partial class obj_item_slimecross_stabilized_gold : obj_item_slimecross_s
         }
         if (Dm.eq(choice, "Familiar Location"))
         {
-            to_chat(user, span_notice(I18n.T("You prod [], and it shudders slightly.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_prod_and_it_shudders_slightly, this)));
             START_PROCESSING(SSobj, this);
         }
         if (Dm.eq(choice, "Familiar Species"))
         {
-            to_chat(user, span_notice(I18n.T("You squeeze [], and a shape seems to shift around inside.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_squeeze_and_a_shape_seems_to, this)));
             generate_mobtype();
             START_PROCESSING(SSobj, this);
         }
         if (Dm.eq(choice, "Familiar Sentience"))
         {
-            to_chat(user, span_notice(I18n.T("You poke [], and it lets out a glowing pulse.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_poke_and_it_lets_out_a, this)));
             saved_mind = null;
             START_PROCESSING(SSobj, this);
         }
         if (Dm.eq(choice, "Familiar Name"))
         {
-            object newname = await sanitize_name(await tgui_input_text(user, I18n.T("Would you like to change the name of []", mob_name), I18n.T("Name change"), mob_name, MAX_NAME_LEN));
+            object newname = await sanitize_name(await tgui_input_text(user, I18n.T(Tx.would_you_like_to_change_the_name, mob_name), I18n.T(Tx.name_change), mob_name, MAX_NAME_LEN));
             if (Dm.truthy(newname))
                 mob_name = Dm.str(newname);
-            to_chat(user, span_notice(I18n.T("You speak softly into [], and it shakes slightly in response.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_speak_softly_into_and_it_shakes, this)));
             START_PROCESSING(SSobj, this);
         }
         return null;
@@ -168,11 +169,11 @@ public partial class obj_item_slimecross_stabilized_rainbow : obj_item_slimecros
 
         if (regencore != null)
         {
-            to_chat(user, span_warning(I18n.T("[] already has a regenerative crossbreed stored in it!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.already_has_a_regenerative_crossbreed_st, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        to_chat(user, span_notice(I18n.T("You place [] in [], prepping the extract for automatic application!", tool, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_place_in_prepping_the_extract_for, tool, this)));
         regencore = (obj_item_slimecross_regenerative)tool;
         await tool.forceMove(this);
         return ITEM_INTERACT_SUCCESS;

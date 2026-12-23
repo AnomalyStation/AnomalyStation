@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.GlobalProcs;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_grand_ritual_grand_side_effect;
 
 namespace Anomaly.Core.Tg;
 
@@ -261,7 +262,7 @@ public partial class datum_grand_side_effect_summon_crewmate : datum_grand_side_
         await human.Immobilize(9 * SECONDS);
         await human.AddElement(typeof(datum_element_forced_gravity), 0);
         human.add_filter("teleport_glow", 2, Dm.list(Dm.kv("type", "outline"), Dm.kv("color", "#de3aff48"), Dm.kv("size", 2)));
-        human.visible_message(span_warning(I18n.T("[] suddenly floats up into the air!", human)), span_warning(I18n.T("You feel a tug in your chest, and are lifted upwards into the air!")));
+        human.visible_message(span_warning(I18n.T(Tx.suddenly_floats_up_into_the_air, human)), span_warning(I18n.T(Tx.you_feel_a_tug_in_your_chest)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(summon_crewmate), human, tile), 9 * SECONDS);
     }
 
@@ -273,10 +274,10 @@ public partial class datum_grand_side_effect_summon_crewmate : datum_grand_side_
         if (Dm.truthy(await do_teleport(human, destination, asoundin: "sound/effects/phasein.ogg", channel: TELEPORT_CHANNEL_MAGIC)))
         {
             Dm.@new<obj_effect_particle_effect_fluid_smoke>(origin).lifetime = 2 * SECONDS;
-            origin.visible_message(span_warning(I18n.T("[] disappears in a puff of smoke!", human)));
+            origin.visible_message(span_warning(I18n.T(Tx.disappears_in_a_puff_of_smoke, human)));
         }
         else
-            human.visible_message(span_notice(I18n.T("[] sinks back to the ground.", human)));
+            human.visible_message(span_notice(I18n.T(Tx.sinks_back_to_the_ground, human)));
     }
 }
 

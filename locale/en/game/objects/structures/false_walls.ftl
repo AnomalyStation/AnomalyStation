@@ -1,0 +1,11 @@
+you-must-wait-until-the-door-has = You must wait until the door has stopped moving!
+you-cant-reach-close-it-first = You can't reach, close it first!
+is-blocked = { $a1 } is blocked!
+bolts-must-be-tightened-on-the-floor = { $a1 } bolts must be tightened on the floor!
+tightens-some-bolts-on-the-wall = { $a1 } tightens some bolts on the wall.
+you-tighten-the-bolts-on-the-wall = You tighten the bolts on the wall.
+dismantles-the-false-wall = { $a1 } dismantles the false wall.
+you-dismantle-the-false-wall = You dismantle the false wall.
+the-outer-plating-is-welded-firmly-in = The outer plating is <b>welded</b> firmly in place.
+the-outer-grille-is-fully-intact = The outer <b>grille</b> is fully intact.
+a-huge-chunk-of-used-to-separate = A huge chunk of { $a1 } used to separate rooms.

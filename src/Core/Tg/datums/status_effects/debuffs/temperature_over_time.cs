@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_debuffs_temperature_over_time;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,9 +54,9 @@ public partial class datum_status_effect_temperature_over_time : datum_status_ef
     public override object get_examine_text(mob examiner = null)
     {
         if (temperature_value > 0)
-            return I18n.T("[] [] sweating bullets!", owner.p_They(), owner.p_are());
+            return I18n.T(Tx.sweating_bullets, owner.p_They(), owner.p_are());
 
-        return I18n.T("[] [] shivering!", owner.p_They(), owner.p_are());
+        return I18n.T(Tx.shivering, owner.p_They(), owner.p_are());
     }
 
     // tg: code/datums/status_effects/debuffs/temperature_over_time.dm:53

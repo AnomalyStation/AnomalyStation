@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_weaponry_melee_fireaxe;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,7 +70,7 @@ public partial class obj_item_fireaxe : obj_item
     // tg: code/game/objects/items/weaponry/melee/fireaxe.dm:64
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] axes []self from head to toe! It looks like [] trying to commit suicide!", user, user.p_them(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.axes_self_from_head_to_toe_it, user, user.p_them(), user.p_theyre())));
         await DmTask.CompletedTask;
         return BRUTELOSS;
     }

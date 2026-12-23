@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts._onclick_hud_screen_objects_action_button;
 
 namespace Anomaly.Core.Tg;
 
@@ -327,9 +328,9 @@ public partial class atom_movable_screen_button_palette : atom_movable_screen
         object dot = null;
         dot = base.update_name(updates);
         if (Dm.truthy(expanded))
-            name = I18n.T("Hide Buttons");
+            name = I18n.T(Tx.hide_buttons);
         else
-            name = I18n.T("Show Buttons");
+            name = I18n.T(Tx.show_buttons);
         return dot;
     }
 
@@ -453,7 +454,7 @@ public partial class atom_movable_screen_button_palette : atom_movable_screen
                     await hud.position_action(button, SCRN_OBJ_DEFAULT);
                 }
             }
-            to_chat(user, span_notice(I18n.T("Action button positions have been reset.")));
+            to_chat(user, span_notice(I18n.T(Tx.action_button_positions_have_been_reset)));
             return TRUE;
         }
 

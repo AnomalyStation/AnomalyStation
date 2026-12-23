@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_emote;
 
 namespace Anomaly.Core.Tg;
 
@@ -77,12 +78,12 @@ public partial class datum_emote_living_carbon_circle : datum_emote_living_carbo
         object dot = await base.run_emote(user, @params, type_override, intentional);
         if (!Dm.truthy(length(user.get_empty_held_indexes())))
         {
-            to_chat(user, span_warning(I18n.T("You don't have any free hands to make a circle with.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_have_any_free_hands_to)));
             return dot;
         }
         var N = Dm.@new<obj_item_hand_item_circlegame>(user);
         if (Dm.truthy(await user.put_in_hands(N)))
-            to_chat(user, span_notice(I18n.T("You make a circle with your hand.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_make_a_circle_with_your_hand)));
         return dot;
     }
 }
@@ -96,11 +97,11 @@ public partial class datum_emote_living_carbon_noogie : datum_emote_living_carbo
         object dot = await base.run_emote(user, @params, type_override, intentional);
         var noogie = Dm.@new<obj_item_hand_item_noogie>(user);
         if (Dm.truthy(await user.put_in_hands(noogie)))
-            to_chat(user, span_notice(I18n.T("You ready your noogie'ing hand.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_ready_your_noogieing_hand)));
         else
         {
             qdel(noogie);
-            to_chat(user, span_warning(I18n.T("You're incapable of noogie'ing in your current state.")));
+            to_chat(user, span_warning(I18n.T(Tx.youre_incapable_of_noogieing_in_your_cur)));
         }
         return dot;
     }
@@ -115,11 +116,11 @@ public partial class datum_emote_living_carbon_slap : datum_emote_living_carbon
         object dot = await base.run_emote(user, @params, type_override, intentional);
         var N = Dm.@new<obj_item_hand_item_slapper>(user);
         if (Dm.truthy(await user.put_in_hands(N)))
-            to_chat(user, span_notice(I18n.T("You ready your slapping hand.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_ready_your_slapping_hand)));
         else
         {
             qdel(N);
-            to_chat(user, span_warning(I18n.T("You're incapable of slapping in your current state.")));
+            to_chat(user, span_warning(I18n.T(Tx.youre_incapable_of_slapping_in_your_curr)));
         }
         return dot;
     }
@@ -134,11 +135,11 @@ public partial class datum_emote_living_carbon_hand : datum_emote_living_carbon
         object dot = await base.run_emote(user, @params, type_override, intentional);
         var hand = Dm.@new<obj_item_hand_item_hand>(user);
         if (Dm.truthy(await user.put_in_hands(hand)))
-            to_chat(user, span_notice(I18n.T("You ready your hand.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_ready_your_hand)));
         else
         {
             qdel(hand);
-            to_chat(user, span_warning(I18n.T("You're incapable of using your hand in your current state.")));
+            to_chat(user, span_warning(I18n.T(Tx.youre_incapable_of_using_your_hand_in)));
         }
         return dot;
     }
@@ -153,11 +154,11 @@ public partial class datum_emote_living_carbon_shoesteal : datum_emote_living_ca
         object dot = await base.run_emote(user, @params, type_override, intentional);
         var stealing_hand = Dm.@new<obj_item_hand_item_stealer>(user);
         if (Dm.truthy(await user.put_in_hands(stealing_hand)))
-            user.balloon_alert(user, I18n.T("preparing to steal shoes..."));
+            user.balloon_alert(user, I18n.T(Tx.preparing_to_steal_shoes));
         else
         {
             qdel(stealing_hand);
-            user.balloon_alert(user, I18n.T("you can't steal shoes!"));
+            user.balloon_alert(user, I18n.T(Tx.you_cant_steal_shoes));
         }
         return dot;
     }

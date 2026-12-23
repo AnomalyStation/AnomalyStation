@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_corrupted_organ;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,14 +60,14 @@ public partial class datum_element_corrupted_organ : datum_element
             Waiting.NoSleep(organ.AddComponent(typeof(datum_component_haunted_item),
                 Dm.named("haunt_color", "#00000000"),
                 Dm.named("aggro_radius", 4),
-                Dm.named("spawn_message", span_revenwarning(I18n.T("[] hovers ominously into the air, pulsating with unnatural vigour!", organ))),
-                Dm.named("despawn_message", span_revenwarning(I18n.T("[] falls motionless to the ground.", organ)))));
+                Dm.named("spawn_message", span_revenwarning(I18n.T(Tx.hovers_ominously_into_the_air_pulsating, organ))),
+                Dm.named("despawn_message", span_revenwarning(I18n.T(Tx.falls_motionless_to_the_ground, organ)))));
             return;
         }
         turf origin_turf = get_turf(organ);
         playsound(organ, Dm.resource("sound/effects/magic/forcewall.ogg"), vol: 100);
         Waiting.NoSleep(Dm.new_async<obj_effect_temp_visual_curse_blast>(origin_turf));
-        organ.visible_message(span_revenwarning(I18n.T("[] explodes in a burst of dark energy!", organ)));
+        organ.visible_message(span_revenwarning(I18n.T(Tx.explodes_in_a_burst_of_dark_energy, organ)));
         foreach (mob_living target in Dm.each<mob_living>(range(1, origin_turf)))
         {
             object armor = target.run_armor_check(attack_flag: BOMB);

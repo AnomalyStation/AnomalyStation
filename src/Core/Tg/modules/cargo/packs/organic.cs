@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_packs_organic;
 
 namespace Anomaly.Core.Tg;
 
@@ -97,6 +98,6 @@ public partial class datum_supply_pack_organic_pizza : datum_supply_pack_organic
     // tg: code/modules/cargo/packs/organic.dm:267
     public virtual void anomalous_pizza_report()
     {
-        print_command_report(I18n.T("[], our anomalous materials divison has reported a missing object that is highly likely to have been sent to your station during a routine cargo delivery. Please search all crates and manifests provided with the delivery and return the object if is located. The object resembles a standard <b>\\[DATA EXPUNGED\\]</b> and is to be considered <b>\\[REDACTED\\]</b> and returned at your leisure. Note that objects the anomaly produces are specifically attuned exactly to the individual opening the anomaly; regardless of species, the individual will find the object edible and it will taste great according to their personal definitions, which vary significantly based on person and species.", station_name()));
+        print_command_report(I18n.T(Tx.our_anomalous_materials_divison_has_repo, station_name()));
     }
 }

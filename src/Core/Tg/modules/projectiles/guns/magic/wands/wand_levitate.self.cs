@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_magic_wands_wand_levitate_self;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class obj_item_gun_magic_wand_levitate : obj_item_gun_magic_wand
 
         charges--;
         playsound(user, fire_sound, 50, TRUE);
-        user.visible_message(span_suicide(I18n.T("[] inverts gravity inside of [] body!", user, user.p_their())));
+        user.visible_message(span_suicide(I18n.T(Tx.inverts_gravity_inside_of_body, user, user.p_their())));
         var organ_haver = (mob_living_carbon)user;
         foreach (obj_item_organ organ in Dm.each<obj_item_organ>(organ_haver.organs))
         {

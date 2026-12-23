@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_actions_mobs_sneak;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,14 +37,14 @@ public partial class datum_action_cooldown_mob_cooldown_sneak : datum_action_coo
             // It's safest to go to the initial alpha of the mob.
             // Otherwise we get permanent invisbility exploits.
             animate(owner, Dm.named("alpha", Dm.initial(owner, (atom p) => p.alpha)), Dm.named("time", animation_time));
-            owner.balloon_alert(owner, I18n.T("you reveal yourself"));
+            owner.balloon_alert(owner, I18n.T(Tx.you_reveal_yourself));
             REMOVE_TRAIT(owner, TRAIT_SNEAK, ACTION_TRAIT);
         }
 
         else
         {
             animate(owner, Dm.named("alpha", sneak_alpha), Dm.named("time", animation_time));
-            owner.balloon_alert(owner, I18n.T("you blend into the environment"));
+            owner.balloon_alert(owner, I18n.T(Tx.you_blend_into_the_environment));
             ADD_TRAIT(owner, TRAIT_SNEAK, ACTION_TRAIT);
         }
 

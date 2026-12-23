@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_reagents_impure_reagents_impure_medicine_reagents;
 
 namespace Anomaly.Core.Tg;
 
@@ -66,7 +67,7 @@ public partial class datum_reagent_inverse_helgrasp : datum_reagent_inverse
     public override async DmTask on_mob_add(mob_living affected_mob = null, object amount = null)
     {
         await base.on_mob_add(affected_mob, amount);
-        to_chat(affected_mob, span_hierophant(I18n.T("You hear laughter as malevolent hands apparate before you, eager to drag you down to hell...! Look out!")));
+        to_chat(affected_mob, span_hierophant(I18n.T(Tx.you_hear_laughter_as_malevolent_hands_ap)));
         playsound(affected_mob.loc, Dm.resource("sound/effects/chemistry/ahaha.ogg"), 80, TRUE, -1); //Very obvious tell so people can be ready
     }
 
@@ -347,7 +348,7 @@ public partial class datum_reagent_inverse_healing_tirimol : datum_reagent_inver
     {
         await base.on_mob_delete(affected_mob);
         if (Dm.truthy(affected_mob.IsSleeping()))
-            affected_mob.visible_message(span_notice(I18n.T("[] [] lets out a hearty snore!", icon2html(affected_mob, viewers(DEFAULT_MESSAGE_RANGE, affected_mob)), affected_mob))); //small way of letting people know the supersnooze is ended
+            affected_mob.visible_message(span_notice(I18n.T(Tx.lets_out_a_hearty_snore, icon2html(affected_mob, viewers(DEFAULT_MESSAGE_RANGE, affected_mob)), affected_mob))); //small way of letting people know the supersnooze is ended
         foreach (datum_reagent reagent in Dm.each_cast<datum_reagent>(cached_reagent_list))
         {
             if (reagent == null)
@@ -597,7 +598,7 @@ public partial class datum_reagent_inverse_penthrite : datum_reagent_inverse
         if (carbon.health < (5 * carbon.dead_threshold) || Dm.truthy(Dm.bitand(heart?.organ_flags, ORGAN_FAILING))) // Honestly commendable if you get -500
         {
             await explosion(carbon, light_impact_range: 1, explosion_cause: this);
-            carbon.visible_message(span_boldwarning(I18n.T("[]'s heart explodes!", carbon)));
+            carbon.visible_message(span_boldwarning(I18n.T(Tx.s_heart_explodes, carbon)));
             qdel(heart);
         }
     }
@@ -619,7 +620,7 @@ public partial class datum_reagent_inverse_penthrite : datum_reagent_inverse
         else
         {
             await explosion(affected_mob, light_impact_range: 1, explosion_cause: this);
-            affected_mob.visible_message(span_boldwarning(I18n.T("[]'s heart explodes!", affected_mob)));
+            affected_mob.visible_message(span_boldwarning(I18n.T(Tx.s_heart_explodes, affected_mob)));
             qdel(heart);
         }
         await base.overdose_start(affected_mob, metabolization_ratio);
@@ -839,7 +840,7 @@ public partial class datum_reagent_inverse_oculine : datum_reagent_inverse
         if (SPT_PROB(100 * creation_purity, seconds_per_tick))
         {
             await mob.become_blind(IMPURE_OCULINE);
-            to_chat(mob, span_danger(I18n.T("You suddenly develop a pounding headache as your vision fluxuates.")));
+            to_chat(mob, span_danger(I18n.T(Tx.you_suddenly_develop_a_pounding_headache)));
             headache = TRUE;
         }
         return dot;
@@ -851,7 +852,7 @@ public partial class datum_reagent_inverse_oculine : datum_reagent_inverse
         await base.on_mob_end_metabolize(affected_mob, metabolization_ratio);
         affected_mob.cure_blind(IMPURE_OCULINE);
         if (Dm.truthy(headache))
-            to_chat(affected_mob, span_notice(I18n.T("Your headache clears up!")));
+            to_chat(affected_mob, span_notice(I18n.T(Tx.your_headache_clears_up)));
     }
 }
 
@@ -864,7 +865,7 @@ public partial class datum_reagent_impurity_inacusiate : datum_reagent_impurity
         await base.on_mob_metabolize(affected_mob, __extra);
         random_span = pick("clown", "small", "big", "hypnophrase", "alien", "cult", "alert", "danger", "emote", "yell", "brass", "sans", "papyrus", "robot", "his_grace", "phobia");
         RegisterSignal(affected_mob, COMSIG_MOVABLE_HEAR, nameof(owner_hear));
-        to_chat(affected_mob, span_warning(!HAS_TRAIT(affected_mob, TRAIT_DEAF) ? I18n.T("Your hearing seems to be a bit off!") : I18n.T("Your hearing seems to be a bit off - wait, that's normal.")));
+        to_chat(affected_mob, span_warning(!HAS_TRAIT(affected_mob, TRAIT_DEAF) ? I18n.T(Tx.your_hearing_seems_to_be_a_bit) : I18n.T(Tx.your_hearing_seems_to_be_a_bit_2)));
     }
 
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:765
@@ -872,7 +873,7 @@ public partial class datum_reagent_impurity_inacusiate : datum_reagent_impurity
     {
         await base.on_mob_end_metabolize(affected_mob, metabolization_ratio);
         UnregisterSignal(affected_mob, COMSIG_MOVABLE_HEAR);
-        to_chat(affected_mob, span_notice(!HAS_TRAIT(affected_mob, TRAIT_DEAF) ? I18n.T("You start hearing things normally again.") : I18n.T("You start hearing things normally again - no, wait, no you don't.")));
+        to_chat(affected_mob, span_notice(!HAS_TRAIT(affected_mob, TRAIT_DEAF) ? I18n.T(Tx.you_start_hearing_things_normally_again) : I18n.T(Tx.you_start_hearing_things_normally_again_2)));
     }
 
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:770
@@ -947,7 +948,7 @@ public partial class datum_reagent_inverse_pen_acid : datum_reagent_inverse
             mob.adjust_disgust(2.4f * k);
             if (SPT_PROB(2.5f, seconds_per_tick))
             {
-                to_chat(mob, span_warning(I18n.T("A horrible ache spreads in your insides!")));
+                to_chat(mob, span_warning(I18n.T(Tx.a_horrible_ache_spreads_in_your_insides)));
                 await mob.adjust_confusion_up_to(10 * SECONDS, 15 * SECONDS);
             }
         }
@@ -1055,12 +1056,12 @@ public partial class datum_reagent_inverse_krokodil : datum_reagent_inverse
             await affected_mob.emote("drool");
         if (SPT_PROB(5, seconds_per_tick))
         {
-            to_chat(affected_mob, span_warning(I18n.T("You briefly lose control of your legs!")));
+            to_chat(affected_mob, span_warning(I18n.T(Tx.you_briefly_lose_control_of_your_legs)));
             await affected_mob.Knockdown(5 * SECONDS);
         }
         if (SPT_PROB(5, seconds_per_tick))
         {
-            to_chat(affected_mob, span_warning(I18n.T("The muscles in your arms give out!")));
+            to_chat(affected_mob, span_warning(I18n.T(Tx.the_muscles_in_your_arms_give_out)));
             await affected_mob.drop_all_held_items();
         }
         return dot;
@@ -1151,19 +1152,19 @@ public partial class datum_reagent_inverse_aranesp : datum_reagent_inverse
         float sw__1 = current_cycle;
         if (sw__1 == 10)
         {
-            to_chat(mob, span_warning(I18n.T("You feel a migraine coming on...")));
+            to_chat(mob, span_warning(I18n.T(Tx.you_feel_a_migraine_coming_on)));
             await mob.adjust_eye_blur(0.16f * SECONDS * k);
         }
         else if (Dm.in_to(sw__1, 15, 30))
         {
             if (SPT_PROB(5, seconds_per_tick))
             {
-                to_chat(mob, span_warning(I18n.T("Your head aches as your vision blurs.")));
+                to_chat(mob, span_warning(I18n.T(Tx.your_head_aches_as_your_vision_blurs)));
                 await mob.adjust_eye_blur(4 * SECONDS * mr);
             }
             if (SPT_PROB(5, seconds_per_tick))
             {
-                to_chat(mob, span_warning(I18n.T("Your face contorts as a sudden pain forms in your head.")));
+                to_chat(mob, span_warning(I18n.T(Tx.your_face_contorts_as_a_sudden_pain)));
                 await mob.Stun(1 * SECONDS);
             }
         }
@@ -1171,20 +1172,20 @@ public partial class datum_reagent_inverse_aranesp : datum_reagent_inverse
         {
             if (SPT_PROB(5, seconds_per_tick))
             {
-                to_chat(mob, span_warning(I18n.T("Intense pressure forms in your head, you can barely see!")));
+                to_chat(mob, span_warning(I18n.T(Tx.intense_pressure_forms_in_your_head_you)));
                 await mob.adjust_eye_blur(8 * SECONDS * mr);
                 await mob.adjust_confusion_up_to(5 * SECONDS, 20 * SECONDS);
                 await mob.adjust_hallucinations(10 * SECONDS);
             }
             if (SPT_PROB(5, seconds_per_tick))
             {
-                to_chat(mob, span_warning(I18n.T("You lose focus and stare ahead.")));
+                to_chat(mob, span_warning(I18n.T(Tx.you_lose_focus_and_stare_ahead)));
                 await mob.Stun(3 * SECONDS);
                 await mob.emote(pick("stare", "drool", "moan", "look"));
             }
             if (SPT_PROB(5, seconds_per_tick))
             {
-                to_chat(mob, span_warning(I18n.T("Your inhaling becomes more stressed, it's getting harder to breathe!")));
+                to_chat(mob, span_warning(I18n.T(Tx.your_inhaling_becomes_more_stressed_its)));
                 await holder.add_reagent(typeof(datum_reagent_toxin_histamine), 3.2f * mr);
             }
         }
@@ -1192,20 +1193,20 @@ public partial class datum_reagent_inverse_aranesp : datum_reagent_inverse
         {
             if (SPT_PROB(5, seconds_per_tick))
             {
-                to_chat(mob, span_warning(I18n.T("It feels like your head is going to implode!")));
+                to_chat(mob, span_warning(I18n.T(Tx.it_feels_like_your_head_is_going)));
                 await mob.adjust_eye_blur(8 * SECONDS * mr);
                 await mob.adjust_confusion_up_to(10 * SECONDS, 20 * SECONDS);
                 await mob.adjust_hallucinations(30 * SECONDS);
             }
             if (SPT_PROB(5, seconds_per_tick))
             {
-                to_chat(mob, span_warning(I18n.T("You can't bring yourself to focus at all!")));
+                to_chat(mob, span_warning(I18n.T(Tx.you_cant_bring_yourself_to_focus_at)));
                 await mob.Stun(5 * SECONDS);
                 await mob.emote(pick("stare", "drool", "tremble", "shake"));
             }
             if (SPT_PROB(5, seconds_per_tick))
             {
-                to_chat(mob, span_warning(I18n.T("Your breathing becomes weak and raspy, you can barely stay conscious!")));
+                to_chat(mob, span_warning(I18n.T(Tx.your_breathing_becomes_weak_and_raspy_yo)));
                 await holder.add_reagent(typeof(datum_reagent_toxin_histamine), 4.8f * mr);
                 mob.losebreath += 3;
             }
@@ -1221,20 +1222,20 @@ public partial class datum_reagent_inverse_aranesp : datum_reagent_inverse
         float need_mob_update = 0;
         if (SPT_PROB(10, seconds_per_tick))
         {
-            to_chat(affected_mob, span_warning(I18n.T("It feels like your head is going to implode!")));
+            to_chat(affected_mob, span_warning(I18n.T(Tx.it_feels_like_your_head_is_going)));
             await affected_mob.adjust_eye_blur(8 * SECONDS * mr);
             await affected_mob.adjust_confusion_up_to(10 * SECONDS, 20 * SECONDS);
             await affected_mob.adjust_hallucinations(30 * SECONDS);
         }
         if (SPT_PROB(10, seconds_per_tick))
         {
-            to_chat(affected_mob, span_warning(I18n.T("You can't bring yourself to focus at all!")));
+            to_chat(affected_mob, span_warning(I18n.T(Tx.you_cant_bring_yourself_to_focus_at)));
             await affected_mob.Stun(50);
             await affected_mob.emote(pick("stare", "drool", "tremble", "shake"));
         }
         if (SPT_PROB(10, seconds_per_tick))
         {
-            to_chat(affected_mob, span_warning(I18n.T("Your breathing becomes weak and raspy, you can barely stay conscious!")));
+            to_chat(affected_mob, span_warning(I18n.T(Tx.your_breathing_becomes_weak_and_raspy_yo)));
             await holder.add_reagent(typeof(datum_reagent_toxin_histamine), 4.8f * mr);
             affected_mob.losebreath += 3;
             need_mob_update = TRUE;
@@ -1316,7 +1317,7 @@ public partial class datum_reagent_inverse_baldium : datum_reagent_inverse
         await base.on_mob_metabolize(affected_mob, __extra);
         affected_mob.add_shared_particles(typeof(particles_smoke_steam_mald));
         affected_mob.manual_emote("inhales sharply.");
-        to_chat(affected_mob, span_warning(I18n.T("You can't help but find everything more irritating.")));
+        to_chat(affected_mob, span_warning(I18n.T(Tx.you_cant_help_but_find_everything_more)));
     }
 
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:1158
@@ -1326,7 +1327,7 @@ public partial class datum_reagent_inverse_baldium : datum_reagent_inverse
         await affected_mob.remove_atom_colour(TEMPORARY_COLOUR_PRIORITY, "#fe0000");
         affected_mob.remove_shared_particles(typeof(particles_smoke_steam_mald));
         affected_mob.manual_emote("exhales sharply.");
-        to_chat(affected_mob, span_warning(I18n.T("You feel an intense burning sensation as your anger subsides!")));
+        to_chat(affected_mob, span_warning(I18n.T(Tx.you_feel_an_intense_burning_sensation_as)));
     }
 
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:1165
@@ -1350,13 +1351,13 @@ public partial class datum_reagent_inverse_baldium : datum_reagent_inverse
             {
                 turf angery_blast = get_turf(mob);
                 await goonchem_vortex(angery_blast, 1, 4);
-                to_chat(mob, span_warning(I18n.T("You can't control yourself as you yell out ANGRILY!!")));
+                to_chat(mob, span_warning(I18n.T(Tx.you_cant_control_yourself_as_you_yell)));
                 await mob.emote("scream");
                 await mob.say(pick("RAGE!! UNLEASH THE RAGE!!", "I'M SO ANGRY!!", "WHY I OUGHTA...", "AAARRRGGHH!!"), forced: type);
             }
             else
             {
-                to_chat(mob, span_warning(I18n.T("You calmly yet firmly state your discontent.")));
+                to_chat(mob, span_warning(I18n.T(Tx.you_calmly_yet_firmly_state_your_discont)));
                 await mob.say(pick("Aaahhhh...", "Rage, woo yeah...", "I'm slightly upset..."), forced: type);
             }
         }
@@ -1528,19 +1529,19 @@ public partial class datum_reagent_inverse_gravitum : datum_reagent_inverse
         {
             foreach (obj_item_bodypart_leg leg in Dm.each<obj_item_bodypart_leg>(mob.get_bodyparts()))
                 await mob.cause_wound_of_type_and_severity(WOUND_BLUNT, leg, WOUND_SEVERITY_MODERATE);
-            to_chat(mob, span_warning(I18n.T("Your legs start to cave in to your overwhelming gravity!")));
+            to_chat(mob, span_warning(I18n.T(Tx.your_legs_start_to_cave_in_to)));
         }
         else if (sw__1 == 20)
         {
             foreach (obj_item_bodypart_leg leg in Dm.each<obj_item_bodypart_leg>(mob.get_bodyparts()))
                 await mob.cause_wound_of_type_and_severity(WOUND_BLUNT, leg, WOUND_SEVERITY_SEVERE);
-            to_chat(mob, span_warning(I18n.T("Your bones fragment horribly as the gravity pounds on you!")));
+            to_chat(mob, span_warning(I18n.T(Tx.your_bones_fragment_horribly_as_the_grav)));
         }
         else if (sw__1 == 30)
         {
             foreach (obj_item_bodypart_leg leg in Dm.each<obj_item_bodypart_leg>(mob.get_bodyparts()))
                 await mob.cause_wound_of_type_and_severity(WOUND_BLUNT, leg, WOUND_SEVERITY_CRITICAL);
-            to_chat(mob, span_warning(I18n.T("The gravity of this situation makes your bones snap like popsicle sticks!")));
+            to_chat(mob, span_warning(I18n.T(Tx.the_gravity_of_this_situation_makes_your)));
         }
         return dot;
     }

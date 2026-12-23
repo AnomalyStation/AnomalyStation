@@ -1581,6 +1581,12 @@ public sealed class PlayOptions
     public void SetFont(FontRole role, string font) =>
         _fonts[(int)role] = Array.IndexOf(FontRoles.Fonts, font) >= 0 ? font : FontRoles.Default;
 
+    /// <summary>
+    /// The interface language: the code of a language folder (<c>ru</c>), <c>en</c> for English, or empty for the
+    /// system's language when the game has it.
+    /// </summary>
+    public string Language { get; set; } = "";
+
     /// <summary>The key bindings.</summary>
     public KeyBindings Bindings
     {
@@ -2017,6 +2023,8 @@ public sealed class PlayOptions
         foreach (FontRole role in FontRoles.All)
             if (FontOf(role) != FontRoles.Default)
                 sb.Append("font.").Append(FontRoles.IdOf(role)).Append('=').Append(FontOf(role)).Append('\n');
+        if (Language.Length > 0)
+            sb.Append("language=").Append(Language).Append('\n');
         if (Theme != UiTheme.Classic)
             sb.Append("ui_theme=").Append(InterfaceColors.IdOf(Theme)).Append('\n'); // DV740: the default writes no line
         sb.Append("chat_scale=").Append(ChatScalePercent.ToString(c)).Append('\n');
@@ -2352,6 +2360,15 @@ public sealed class PlayOptions
                     return true;
                 }
                 problem = $"expected {MinWindowScale} to {MaxWindowScale}";
+                return false;
+            case "language":
+                // any code is taken: a language whose folder is missing shows English
+                if (value.Length <= 16 && value.All(ch => char.IsAsciiLetterOrDigit(ch) || ch == '_' || ch == '-'))
+                {
+                    Language = value;
+                    return true;
+                }
+                problem = "expected a language code such as en or ru";
                 return false;
             case "ui_font":
                 return true; // the former one-choice interface font: the per-text fonts (font.*) replace it, from their defaults

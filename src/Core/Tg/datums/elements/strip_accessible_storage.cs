@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_strip_accessible_storage;
 
 namespace Anomaly.Core.Tg;
 
@@ -77,13 +78,13 @@ public partial class datum_element_strip_accessible_storage : datum_element
     public virtual async DmTask attempt_access(obj_item source = null, atom owner = null, mob_living user = null)
     {
         owner.visible_message(
-            span_warning(I18n.T("[] tries to open []'s []...", user, owner, source)),
-            span_userdanger(I18n.T("[] is trying to open your []!", user, source)),
-            blind_message: span_hear(I18n.T("You hear rustling.")),
+            span_warning(I18n.T(Tx.tries_to_open_s, user, owner, source)),
+            span_userdanger(I18n.T(Tx.is_trying_to_open_your, user, source)),
+            blind_message: span_hear(I18n.T(Tx.you_hear_rustling)),
             ignored_mobs: user);
-        to_chat(user, span_notice(I18n.T("You try to open []'s []...", owner, source)));
+        to_chat(user, span_notice(I18n.T(Tx.you_try_to_open_s, owner, source)));
         if (Dm.truthy((owner as mob)?.is_blind()))
-            to_chat(owner, span_userdanger(I18n.T("Someone is trying to open your []!", source)));
+            to_chat(owner, span_userdanger(I18n.T(Tx.someone_is_trying_to_open_your, source)));
 
         if (!Dm.truthy(await do_after(user, source.strip_delay + 1 * SECONDS, owner, extra_checks: Dm.@new<datum_callback>(this, nameof(can_access_storage), source, owner, user))))
             return;

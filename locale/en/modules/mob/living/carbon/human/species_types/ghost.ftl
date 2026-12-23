@@ -1,0 +1,12 @@
+spirits-are-the-spiritual-remains-of-lon = Spirits are the spiritual remains of long-passed entities. They lack legs, can fly, but still eat, breathe, hear and see.
+spirits-are-spirits-of-long-dead-creatur = Spirits are spirits of long-dead creatures whom, for one reason or another, still roam around.
+spirits-are-the-non-physical-remains-tha = Spirits are the non-physical remains that linger onto their mortal coil. They still need their protein and organs to keep themselves "alive", which leads to many of them still believing they are still part of the living, whether or not they are is a very open-ended debate between philosophers.
+leg-less = Leg-less
+ghosts-lack-legs-and-float-preventing-yo = Ghosts lack legs and float, preventing you from falling into holes in the ground.
+no-feet = No Feet
+you-lack-feet-therefore-the-ability-to = You lack feet, therefore the ability to wear any shoes!
+ghosts-are-the-spiritual-remains-of-long = Ghosts are the spiritual remains of long-passed entities. They lack legs, can fly, can choose at will to become incorporeal, but still eat, breathe, hear and see.
+ghosts-are-one-of-the-spookiest-creature = Ghosts are one of the spookiest creatures known in the galaxy. While they still need their protein to sustain themselves, they are able to control their own bodies, going through walls and getting rid of all their posessions at will. Most knowledge known about them is kept secret by Nanotrasen's top Chaplains, who are keen to keep it private.
+incorporeal = Incorporeal
+ghost-are-able-to-control-their-body = Ghost are able to control their body to the extent where you can willingly make yourself able to phase through anything, including your own equipment.
+holy-energies-block-your-path = Holy energies block your path!

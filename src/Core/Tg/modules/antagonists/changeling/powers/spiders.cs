@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_powers_spiders;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class datum_action_changeling_spiders : datum_action_changeling
         if (!isopenturf(user.loc))
         {
             turf user_turf = get_turf(user);
-            user_turf.balloon_alert(user, I18n.T("not enough space!"));
+            user_turf.balloon_alert(user, I18n.T(Tx.not_enough_space));
             return FALSE;
         }
         return base.can_be_used_by(user);

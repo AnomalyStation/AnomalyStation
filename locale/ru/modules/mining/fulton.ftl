@@ -1,0 +1,32 @@
+# machine draft
+it-has-use-remaining = Осталось использований: { $a1 }.
+# machine draft
+it-is-not-linked-to-a-beacon = Не связано с маяком.
+# machine draft
+it-is-linked-to = Связано с { CASE($a1, "ins") }.
+# machine draft
+no-beacons = нет маяков
+# machine draft
+linked = связано!
+# machine draft
+not-outdoors = не на улице!
+# machine draft
+unable-to-activate = не удаётся активировать!
+# machine draft
+not-safe = небезопасно!
+# machine draft
+too-heavy = слишком тяжело!
+# machine draft
+attaching = присоединение...
+# machine draft
+you-are-being-extracted-stand-still-to = Вас извлекают! Стойте на месте, чтобы продолжить.
+# machine draft
+beacon-lost = маяк потерян!
+# machine draft
+extracting = извлечение!
+# machine draft
+not-linked = не связано!
+# machine draft
+unable-to-deploy = не удалось развернуть!
+# machine draft
+undeploying = сворачивание...

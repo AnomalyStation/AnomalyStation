@@ -1,0 +1,9 @@
+it-is-attached-to = It is attached to { $a1 }.
+wrong-way-god-damnit = wrong way, god damnit
+connected-to-circuit-connect-to-a-port = connected to circuit{"\u000A"}connect to a port
+port = port
+computer = computer
+machine = machine
+connected-to = connected to { $a1 }
+is-wrapping-around-neck-it-looks-like = { $a1 } is wrapping { $a2 } around { $a3 } neck! It looks like { $a4 } trying to commit suicide!
+detached-too-far-away = detached, too far away

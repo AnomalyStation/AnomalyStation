@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_latexballoon;
 
 namespace Anomaly.Core.Tg;
 
@@ -67,10 +68,10 @@ public partial class obj_item_latexballoon : obj_item
         switch (state)
         {
             case INFLATED:
-                desc = I18n.T("It's a blown up latex glove on a string.");
+                desc = I18n.T(Tx.its_a_blown_up_latex_glove_on);
                 break;
             case POPPED:
-                desc = I18n.T("The remains of a latex glove.");
+                desc = I18n.T(Tx.the_remains_of_a_latex_glove);
                 break;
         }
         return dot;
@@ -86,7 +87,7 @@ public partial class obj_item_latexballoon : obj_item
 
         if (air_contents == null)
         {
-            balloon_alert(user, I18n.T("tank is empty!"));
+            balloon_alert(user, I18n.T(Tx.tank_is_empty));
             return;
         }
 
@@ -98,7 +99,7 @@ public partial class obj_item_latexballoon : obj_item
 
         playsound(this, Dm.resource("sound/items/modsuit/inflate_bloon.ogg"), 50, TRUE);
 
-        balloon_alert(user, I18n.T("you blow up the balloon!")); // because it's a balloon obviously
+        balloon_alert(user, I18n.T(Tx.you_blow_up_the_balloon)); // because it's a balloon obviously
 
         set_state(INFLATED);
     }

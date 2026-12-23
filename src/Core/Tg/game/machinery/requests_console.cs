@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_requests_console;
 
 namespace Anomaly.Core.Tg;
 
@@ -114,12 +115,12 @@ public partial class obj_machinery_requests_console : obj_machinery
     {
         object dot = await base.examine(user, __extra);
         if (!Dm.truthy(open))
-            Dm.append(ref dot, span_notice(I18n.T("It looks like you can pry open the panel with <b>a crowbar</b>.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_looks_like_you_can_pry_open)));
         else
-            Dm.append(ref dot, span_warning(I18n.T("The panel was pried open, you can close it with <b>a crowbar</b>.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.the_panel_was_pried_open_you_can)));
 
         if (Dm.truthy(hack_state))
-            Dm.append(ref dot, span_warning(I18n.T("The console seems to have been tampered with!")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.the_console_seems_to_have_been_tampered)));
         return dot;
     }
 
@@ -162,7 +163,7 @@ public partial class obj_machinery_requests_console : obj_machinery
         if (Dm.truthy(auto_name)) // If autonaming, just pick department and name from the area code.
         {
             department = Dm.text("[]", get_area_name(area, TRUE));
-            name = I18n.T("\\improper [] requests console", department);
+            name = I18n.T(Tx.requests_console, department);
         }
         else
         {
@@ -171,10 +172,10 @@ public partial class obj_machinery_requests_console : obj_machinery
             else if (!Dm.truthy(department)) // if we have no department and no name, we'll have to be Unknown.
             {
                 department = "Unknown";
-                name = I18n.T("\\improper [] requests console", department);
+                name = I18n.T(Tx.requests_console, department);
             }
             else
-                name = I18n.T("\\improper [] requests console", department); // and if we have a 'department', our name should reflect that.
+                name = I18n.T(Tx.requests_console, department); // and if we have a 'department', our name should reflect that.
         }
 
         Dm.append(ref GLOB.req_console_all, this);
@@ -269,7 +270,7 @@ public partial class obj_machinery_requests_console : obj_machinery
             {
                 if (!(announcement_cooldown <= world.time)) // COOLDOWN_FINISHED
                 {
-                    to_chat(usr, span_alert(I18n.T("Intercomms recharging. Please stand by.")));
+                    to_chat(usr, span_alert(I18n.T(Tx.intercomms_recharging_please_stand_by)));
                     return dot;
                 }
                 if (!Dm.truthy(can_send_announcements))
@@ -280,7 +281,7 @@ public partial class obj_machinery_requests_console : obj_machinery
                 object message = reject_bad_text(trim(html_encode(@params["message"]), MAX_MESSAGE_LEN), ascii_only: FALSE);
                 if (!Dm.truthy(message))
                 {
-                    to_chat(usr, span_alert(I18n.T("Invalid message.")));
+                    to_chat(usr, span_alert(I18n.T(Tx.invalid_message)));
                     return dot;
                 }
                 if (usr is mob_living L)
@@ -300,7 +301,7 @@ public partial class obj_machinery_requests_console : obj_machinery
             {
                 object recipient = @params["reply_recipient"];
 
-                object reply_message = reject_bad_text(await tgui_input_text(usr, I18n.T("Write a quick reply to []", recipient), I18n.T("Awaiting Input")), ascii_only: FALSE);
+                object reply_message = reject_bad_text(await tgui_input_text(usr, I18n.T(Tx.write_a_quick_reply_to, recipient), I18n.T(Tx.awaiting_input)), ascii_only: FALSE);
                 if (QDELETED(ui) || !Dm.eq(ui.status, UI_INTERACTIVE))
                     return dot;
                 if (!Dm.truthy(reply_message))
@@ -324,7 +325,7 @@ public partial class obj_machinery_requests_console : obj_machinery
                 object message = reject_bad_text(trim(html_encode(@params["message"]), MAX_MESSAGE_LEN), ascii_only: FALSE);
                 if (!Dm.truthy(message))
                 {
-                    to_chat(usr, span_alert(I18n.T("Invalid message.")));
+                    to_chat(usr, span_alert(I18n.T(Tx.invalid_message)));
                     has_mail_send_error = TRUE;
                     return TRUE;
                 }
@@ -366,14 +367,14 @@ public partial class obj_machinery_requests_console : obj_machinery
         object user_dept = reta_get_user_department(usr);
         if (Dm.eq(user_dept, target_dept) && !isAdminGhostAI(usr))
         {
-            to_chat(usr, span_alert(I18n.T("You cannot call your own department for emergency assistance.")));
+            to_chat(usr, span_alert(I18n.T(Tx.you_cannot_call_your_own_department_for)));
             return null;
         }
 
         // Check cooldown RETA
         if (Dm.truthy(origin_dept) && target_dept != null && reta_on_cooldown(origin_dept, target_dept))
         {
-            to_chat(usr, span_alert(I18n.T("Emergency calls to [] are on cooldown.", target_dept)));
+            to_chat(usr, span_alert(I18n.T(Tx.emergency_calls_to_are_on_cooldown, target_dept)));
             return null;
         }
 
@@ -384,23 +385,23 @@ public partial class obj_machinery_requests_console : obj_machinery
         // Aghosts have no IDs, but they hold authorithy so instead calling them Unknowns just drop caller info completely
         if (usr != null && isliving(usr))
         {
-            caller_info = I18n.T("(Identification not provided)");
+            caller_info = I18n.T(Tx.identification_not_provided);
             var caller_mob = (mob_living)usr;
             var ID = caller_mob.get_idcard() as obj_item_card_id;
             if (ID != null)
-                caller_info = I18n.T("(Called by [], [])", ID.registered_name, ID.assignment);
+                caller_info = I18n.T(Tx.called_by, ID.registered_name, ID.assignment);
             // Centcom still refuses to provide IDs to their silicons
             else if (issilicon(caller_mob))
             {
-                caller_info = I18n.T("(Called by [], [])", caller_mob.name, caller_mob.job);
+                caller_info = I18n.T(Tx.called_by, caller_mob.name, caller_mob.job);
                 // Cyborgs do not have their job var set, and this is wrong
                 if (iscyborg(caller_mob) && caller_mob.mind?.assigned_role != null)
-                    caller_info = I18n.T("(Called by [], [])", caller_mob.name, caller_mob.mind.assigned_role.title);
+                    caller_info = I18n.T(Tx.called_by, caller_mob.name, caller_mob.mind.assigned_role.title);
             }
             // If someone swiped their ID before
             else if (Dm.truthy(message_verified_by))
             {
-                caller_info = I18n.T("(Last authentication: [])", message_verified_by);
+                caller_info = I18n.T(Tx.last_authentication, message_verified_by);
                 message_stamped_by = "";
                 message_verified_by = "";
             }
@@ -613,7 +614,7 @@ public partial class obj_machinery_requests_console : obj_machinery
     {
         message_mods ??= Dm.list();
         if (Dm.truthy(spantext_char(input, "!", -3)))
-            return I18n.T("blares");
+            return I18n.T(Tx.blares);
         else
             return base.say_mod__proc(input, message_mods);
     }
@@ -707,12 +708,12 @@ public partial class obj_machinery_requests_console : obj_machinery
         tool.play_tool_sound(this, 50);
         if (Dm.truthy(open))
         {
-            to_chat(user, span_notice(I18n.T("You close the maintenance panel.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_close_the_maintenance_panel)));
             open = FALSE;
         }
         else
         {
-            to_chat(user, span_notice(I18n.T("You open the maintenance panel.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_open_the_maintenance_panel)));
             open = TRUE;
         }
         update_appearance();
@@ -726,14 +727,14 @@ public partial class obj_machinery_requests_console : obj_machinery
         {
             hack_state = Dm.num(!Dm.truthy(hack_state));
             if (Dm.truthy(hack_state))
-                to_chat(user, span_notice(I18n.T("You modify the wiring.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_modify_the_wiring)));
             else
-                to_chat(user, span_notice(I18n.T("You reset the wiring.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_reset_the_wiring)));
             update_appearance();
             tool.play_tool_sound(this, 50);
         }
         else
-            to_chat(user, span_warning(I18n.T("You must open the maintenance panel first!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_must_open_the_maintenance_panel_firs)));
         return TRUE;
     }
 

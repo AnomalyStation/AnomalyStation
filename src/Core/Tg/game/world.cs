@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_world;
 
 namespace Anomaly.Core.Tg;
 
@@ -388,11 +389,11 @@ public static partial class GlobalProcs
         if (Dm.truthy(reason) || Dm.truthy(fast_track)) //special reboot, do none of the normal stuff
         {
             // tg: :356-358  the admins' log and message of a client side debugging restart (M10+)
-            to_chat(world, span_boldannounce(I18n.T("Rebooting World immediately due to host request.")));
+            to_chat(world, span_boldannounce(I18n.T(Tx.rebooting_world_immediately_due_to_host)));
         }
         else
         {
-            to_chat(world, span_boldannounce(I18n.T("Rebooting world...")));
+            to_chat(world, span_boldannounce(I18n.T(Tx.rebooting_world)));
             await Master.Shutdown(); //run SS shutdowns
         }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_pai_candidate;
 
 namespace Anomaly.Core.Tg;
 
@@ -56,7 +57,7 @@ public partial class datum_pai_candidate : datum
         mob usr = World.Current.usr as mob;
         if (is_guest_key(user.key))
         {
-            to_chat(usr, span_warning(I18n.T("You cannot save pAI information as a guest.")));
+            to_chat(usr, span_warning(I18n.T(Tx.you_cannot_save_pai_information_as_a)));
             return FALSE;
         }
         var F = Dm.@new<datum_json_savefile>(savefile_path(user));
@@ -65,7 +66,7 @@ public partial class datum_pai_candidate : datum
         F.set_entry("comments", comments);
         F.set_entry("version", 1);
         F.save();
-        to_chat(usr, span_boldnotice(I18n.T("You have saved pAI information locally.")));
+        to_chat(usr, span_boldnotice(I18n.T(Tx.you_have_saved_pai_information_locally)));
         return TRUE;
     }
 

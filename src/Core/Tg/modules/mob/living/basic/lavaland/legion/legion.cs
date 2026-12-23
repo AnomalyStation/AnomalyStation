@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_legion_legion;
 
 namespace Anomaly.Core.Tg;
 
@@ -119,7 +120,7 @@ public partial class mob_living_basic_mining_legion : mob_living_basic_mining
         controller?.set_blackboard_key(BB_LEGION_CORPSE, consumed);
         controller?.set_blackboard_key(BB_LEGION_RECENT_LINES, consumed.copy_recent_speech(line_chance: 80));
         stored_mob = consumed;
-        visible_message(span_warning(I18n.T("[] staggers to [] feet!", this, p_their())));
+        visible_message(span_warning(I18n.T(Tx.staggers_to_feet, this, p_their())));
         update_appearance(Dm.bitor(UPDATE_NAME, UPDATE_DESC));
         if (prob(75))
             return;

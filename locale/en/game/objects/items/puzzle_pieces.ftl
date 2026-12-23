@@ -1,0 +1,10 @@
+the-door-cant-seem-to-be-closed = The door can't seem to be closed.
+buzzes-this-must-not-be-the-right = { $a1 } buzzes. This must not be the right key.
+this-one-appears-to-be-spent-already = This one appears to be spent already.
+becomes-fully-charged = { $a1 } becomes fully charged!
+presses-a-button-on = { $a1 } presses a button on { $a2 }.
+you-press-a-button-on = You press a button on { $a1 }.
+correct-card-swiped = correct card swiped
+incorrect-card-swiped = incorrect card swiped!
+correct-password = correct password
+wrong-password = wrong password!
